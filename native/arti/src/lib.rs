@@ -239,6 +239,9 @@ fn state() -> &'static Mutex<Option<Running>> {
 fn install_crypto_provider() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
+        // Deprecated upstream for lacking a post-quantum key exchange, a
+        // trade Cargo.toml makes knowingly when it picks ring.
+        #[allow(deprecated)]
         let _already_installed = rustls::crypto::ring::default_provider().install_default();
     });
 }
