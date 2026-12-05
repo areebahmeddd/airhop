@@ -45,7 +45,7 @@ export default function PrivacyPage() {
             <p className="text-[15px] leading-[1.75]">
               Airhop stores data only on your device. None of it is transmitted to us.
             </p>
-            <ul className="marker:text-mute list-disc space-y-2.5 ps-5 text-[15px] leading-[1.75]">
+            <ul className="marker:text-mute list-disc space-y-2 ps-5 text-[15px] leading-[1.75]">
               <li>
                 <strong>Identity keys.</strong> An Ed25519 signing key and a Noise static key are
                 generated locally when you set up the app and stored in your device's secure storage

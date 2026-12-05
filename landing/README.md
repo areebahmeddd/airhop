@@ -20,7 +20,7 @@ React landing page for [airhop.1mindlabs.org](https://airhop.1mindlabs.org).
 
 ## Performance Metrics
 
-[Lighthouse](https://developer.chrome.com/docs/lighthouse) 13.4.1 against the deployed site (`https://airhop.1mindlabs.org/`), using headless Chrome with simulated throttling. Values are the **median of 3 mobile and 2 desktop runs**.
+[Lighthouse](https://developer.chrome.com/docs/lighthouse) 13.7.0 against the deployed site (`https://airhop.1mindlabs.org/`), using headless Chrome with simulated throttling. Values are the **median of 3 mobile and 2 desktop runs**.
 
 | Category         | Mobile | Desktop |
 | ---------------- | ------ | ------- |

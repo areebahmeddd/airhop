@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Tillbaka till startsidan",
   "common.last_updated": "Senast uppdaterad: {date}",
+  "common.swipe": "svep för att utforska",
 
   "nav.aria": "Huvudnavigering",
   "nav.home": "Airhop startsida",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Arkitektur",
-  "footer.link.blogs": "Blogg",
+  "footer.link.brand": "Varumärkespaket",
   "footer.link.faq": "Vanliga frågor",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -137,7 +138,6 @@ const strings: Strings = {
   "home.how.reach.title": "Nå längre",
   "home.how.reach.line":
     "När det finns internet bär Nostr-reläer samma samtal längre, om du vill via Tor.",
-  "home.how.swipe": "svep för att utforska",
   "home.how.diagram": "BLE-mesh · lokalt nätverk mellan enheter",
   "home.how.legend.node": "BLE-mesh-nod (offline)",
   "home.how.legend.relay": "Vidarebefordran över flera hopp (Noise XX-krypterad)",
@@ -314,10 +314,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Frågor som inte besvaras här kan skickas till {email} eller tas upp genom att öppna en diskussion på {github}.",
 
-  "page.blogs.eyebrow": "Blogg",
-  "page.blogs.title": "Kommer snart",
-  "page.blogs.body": "Texter om mesh-nätverk, integritet och offline-first-programvara.",
-
   "page.brand.eyebrow": "Varumärke",
   "page.brand.title": "Varumärkespaket",
   "page.brand.meta":
@@ -350,10 +346,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Svar om Airhops Bluetooth-mesh-meddelanden, kryptering, betalningar offline, Nostr-internetlagret och kompatibiliteten med bitchat.",
   "seo.faq.breadcrumb": "Vanliga frågor",
-
-  "seo.blogs.title": "Blogg — Airhop",
-  "seo.blogs.description": "Texter om mesh-nätverk, integritet och offline-first-programvara.",
-  "seo.blogs.breadcrumb": "Blogg",
 
   "seo.brand.title": "Varumärkespaket — Airhop",
   "seo.brand.description":

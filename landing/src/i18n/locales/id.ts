@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Kembali ke beranda",
   "common.last_updated": "Terakhir diperbarui: {date}",
+  "common.swipe": "geser untuk menjelajah",
 
   "nav.aria": "Utama",
   "nav.home": "Beranda Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Arsitektur",
-  "footer.link.blogs": "Blog",
+  "footer.link.brand": "Kit Merek",
   "footer.link.faq": "Tanya jawab",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -137,7 +138,6 @@ const strings: Strings = {
   "home.how.reach.title": "Menjangkau lebih jauh",
   "home.how.reach.line":
     "Ketika ada internet, relai Nostr membawa percakapan yang sama lebih jauh, opsional lewat Tor.",
-  "home.how.swipe": "geser untuk menjelajah",
   "home.how.diagram": "Mesh BLE · jaringan lokal antarperangkat",
   "home.how.legend.node": "Simpul mesh BLE (luring)",
   "home.how.legend.relay": "Penerusan banyak lompatan (terenkripsi Noise XX)",
@@ -315,10 +315,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Pertanyaan yang belum terjawab di sini bisa dikirim ke {email} atau diajukan dengan membuka diskusi di {github}.",
 
-  "page.blogs.eyebrow": "Blog",
-  "page.blogs.title": "Segera hadir",
-  "page.blogs.body": "Tulisan tentang jaringan mesh, privasi, dan perangkat lunak offline-first.",
-
   "page.brand.eyebrow": "Merek",
   "page.brand.title": "Kit Merek",
   "page.brand.meta":
@@ -351,11 +347,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Jawaban seputar perpesanan mesh Bluetooth Airhop, enkripsi, pembayaran luring, lapisan internet Nostr, dan kompatibilitas dengan bitchat.",
   "seo.faq.breadcrumb": "Tanya jawab",
-
-  "seo.blogs.title": "Blog — Airhop",
-  "seo.blogs.description":
-    "Tulisan tentang jaringan mesh, privasi, dan perangkat lunak offline-first.",
-  "seo.blogs.breadcrumb": "Blog",
 
   "seo.brand.title": "Kit Merek — Airhop",
   "seo.brand.description":

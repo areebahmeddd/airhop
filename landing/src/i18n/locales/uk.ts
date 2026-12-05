@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Повернутися на головну",
   "common.last_updated": "Останнє оновлення: {date}",
+  "common.swipe": "проведіть, щоб роздивитися",
 
   "nav.aria": "Основна навігація",
   "nav.home": "Головна Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Архітектура",
-  "footer.link.blogs": "Блог",
+  "footer.link.brand": "Бренд-кит",
   "footer.link.faq": "Питання та відповіді",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -137,7 +138,6 @@ const strings: Strings = {
   "home.how.reach.title": "Далі",
   "home.how.reach.line":
     "Коли є інтернет, ретранслятори Nostr несуть ту саму розмову далі, за бажанням через Tor.",
-  "home.how.swipe": "проведіть, щоб роздивитися",
   "home.how.diagram": "BLE mesh · локальна мережа між пристроями",
   "home.how.legend.node": "Вузол BLE mesh (офлайн)",
   "home.how.legend.relay": "Багатоперехідне передавання (шифрування Noise XX)",
@@ -309,11 +309,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Запитання, на які тут немає відповіді, можна надіслати на {email} або поставити, відкривши обговорення на {github}.",
 
-  "page.blogs.eyebrow": "Блог",
-  "page.blogs.title": "Незабаром",
-  "page.blogs.body":
-    "Тексти про mesh-мережі, приватність і програми, що працюють насамперед офлайн.",
-
   "page.brand.eyebrow": "Бренд",
   "page.brand.title": "Бренд-кит",
   "page.brand.meta":
@@ -346,11 +341,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Відповіді про листування через Bluetooth-mesh в Airhop, шифрування, офлайн-платежі, інтернет-шар Nostr і сумісність із bitchat.",
   "seo.faq.breadcrumb": "Питання та відповіді",
-
-  "seo.blogs.title": "Блог — Airhop",
-  "seo.blogs.description":
-    "Тексти про mesh-мережі, приватність і програми, що працюють насамперед офлайн.",
-  "seo.blogs.breadcrumb": "Блог",
 
   "seo.brand.title": "Бренд-кит — Airhop",
   "seo.brand.description":

@@ -192,7 +192,7 @@ export default function Features() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.2, delay: gi * 0.04, ease: "easeOut" }}
-              className={`group border-line bg-card hover:border-line-strong relative flex flex-col overflow-hidden rounded-2xl border p-6 transition-colors duration-200 sm:p-7 ${group.span}`}
+              className={`group border-line bg-card hover:border-line-strong relative flex flex-col overflow-hidden rounded-2xl border p-6 transition-colors duration-200 sm:p-8 ${group.span}`}
             >
               <CardTexture Icon={group.Icon} />
 

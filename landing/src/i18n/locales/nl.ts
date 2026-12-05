@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Terug naar home",
   "common.last_updated": "Laatst bijgewerkt: {date}",
+  "common.swipe": "veeg om te verkennen",
 
   "nav.aria": "Hoofdnavigatie",
   "nav.home": "Airhop home",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Architectuur",
-  "footer.link.blogs": "Blog",
+  "footer.link.brand": "Merkkit",
   "footer.link.faq": "FAQ",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -139,7 +140,6 @@ const strings: Strings = {
   "home.how.reach.title": "Verder reiken",
   "home.how.reach.line":
     "Als er internet is, dragen Nostr-relays hetzelfde gesprek verder, desgewenst via Tor.",
-  "home.how.swipe": "veeg om te verkennen",
   "home.how.diagram": "BLE-mesh · lokaal peer-to-peernetwerk",
   "home.how.legend.node": "BLE-mesh-knooppunt (offline)",
   "home.how.legend.relay": "Multi-hop doorsturen (Noise XX-versleuteld)",
@@ -316,10 +316,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Vragen die hier niet beantwoord worden, kun je sturen naar {email} of stellen door een discussie te openen op {github}.",
 
-  "page.blogs.eyebrow": "Blog",
-  "page.blogs.title": "Binnenkort",
-  "page.blogs.body": "Teksten over mesh-netwerken, privacy en offline-first software.",
-
   "page.brand.eyebrow": "Merk",
   "page.brand.title": "Merkkit",
   "page.brand.meta":
@@ -352,10 +348,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Antwoorden over Airhops Bluetooth-mesh-berichten, versleuteling, offline betalingen, de Nostr-internetlaag en bitchat-compatibiliteit.",
   "seo.faq.breadcrumb": "FAQ",
-
-  "seo.blogs.title": "Blog — Airhop",
-  "seo.blogs.description": "Teksten over mesh-netwerken, privacy en offline-first software.",
-  "seo.blogs.breadcrumb": "Blog",
 
   "seo.brand.title": "Merkkit — Airhop",
   "seo.brand.description":

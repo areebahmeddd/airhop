@@ -65,7 +65,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
           <>
             Some things are missing because they are still being built, and some because they cannot
             work without breaking something that matters more. The second kind:
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>No two-way calls.</strong> A call needs a fast link between every pair of
                 phones, and no transport can promise one. Voice and video still go live, one way:
@@ -105,7 +105,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
         a: (
           <>
             There are four kinds of room, and what separates them is who can get in.
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>Public channels:</strong> #bluetooth, the one room for everyone in Bluetooth
                 range. Nothing is registered anywhere, nobody owns it, and it stays on the local
@@ -168,7 +168,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
             Images, voice notes, videos, and any other file format, over Bluetooth or Wi-Fi. Each
             file is sent as one packet, split into fragments for the radio, paced so the radio is
             not overrun, and reassembled on the other side. Each kind has its own budget:
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>Any file:</strong> up to 1 MiB. The ceiling is bitchat&apos;s, enforced the
                 moment it decodes a packet, so raising it would mean every bitchat peer silently
@@ -474,7 +474,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             <br />
             Every alternative pulled the design back toward a single point of control:
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>A server we run</strong>, over plain{" "}
                 <TextLink href="https://en.wikipedia.org/wiki/Transmission_Control_Protocol">
@@ -515,7 +515,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
         a: (
           <>
             Both use the internet to extend the mesh, but they do different jobs.
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>Internet gateway:</strong> lends your connection to a nearby offline phone
                 so it can still reach the location channels.
@@ -607,7 +607,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
               </TextLink>
               : yes.
             </strong>
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>Direct messages:</strong>{" "}
                 <TextLink href="https://noiseprotocol.org/noise.html">Noise XX</TextLink> with{" "}
@@ -648,7 +648,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             <br />
             <strong>Anonymous: partially.</strong>
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>Fully anonymous:</strong> no phone number, email, or sign-up. Your identity
                 is a key pair generated on-device, and nothing registers anywhere.
@@ -744,7 +744,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
         a: (
           <>
             Airhop uses well-studied, standard cryptography rather than anything invented for it:
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>Handshake:</strong> the Noise XX protocol with X25519, also used by
                 WireGuard and WhatsApp.
@@ -895,7 +895,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             <br />
             <strong>What it cannot reach:</strong>
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>Messages already delivered. Those are on other people's phones.</li>
               <li>
                 Anything you published over the internet. Your old identity and its messages stay on
@@ -1018,7 +1018,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
         q: "What else does it ask permission for?",
         a: (
           <>
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>Bluetooth and nearby devices:</strong> to find and talk to peers. The one it
                 cannot work without.
@@ -1085,7 +1085,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             <br />
             Three words come up throughout this section.
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>Coins:</strong> the money sitting in your wallet.
               </li>
@@ -1127,7 +1127,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
           <>
             Any Cashu-compatible mint. You add one by pasting its address into the wallet, and
             Airhop checks it is a real mint before saving it.
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>To try it out:</strong>{" "}
                 <TextLink href="https://testnut.cashu.space">testnut.cashu.space</TextLink> is the

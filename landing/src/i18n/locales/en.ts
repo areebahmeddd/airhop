@@ -1,6 +1,7 @@
 export const strings = {
   "common.back_to_home": "Back to home",
   "common.last_updated": "Last updated: {date}",
+  "common.swipe": "swipe to explore",
 
   "nav.aria": "Main",
   "nav.home": "Airhop home",
@@ -22,7 +23,7 @@ export const strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Architecture",
-  "footer.link.blogs": "Blogs",
+  "footer.link.brand": "Brand Kit",
   "footer.link.faq": "FAQ",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -135,7 +136,6 @@ export const strings = {
   "home.how.reach.title": "Reach further",
   "home.how.reach.line":
     "When there is internet, Nostr relays carry the same conversation further, optionally routed through Tor.",
-  "home.how.swipe": "swipe to explore",
   "home.how.diagram": "BLE mesh · local peer-to-peer network",
   "home.how.legend.node": "BLE mesh node (offline)",
   "home.how.legend.relay": "Multi-hop relay (Noise XX encrypted)",
@@ -301,10 +301,6 @@ export const strings = {
   "page.faq.contact":
     "Questions not answered here can be sent to {email} or raised by opening a discussion on {github}.",
 
-  "page.blogs.eyebrow": "Blog",
-  "page.blogs.title": "Coming soon",
-  "page.blogs.body": "Writing on mesh networking, privacy, and offline-first software.",
-
   "page.brand.eyebrow": "Brand",
   "page.brand.title": "Brand Kit",
   "page.brand.meta":
@@ -337,10 +333,6 @@ export const strings = {
   "seo.faq.description":
     "Answers about Airhop’s Bluetooth mesh messaging, encryption, offline payments, the Nostr internet layer, and bitchat compatibility.",
   "seo.faq.breadcrumb": "FAQ",
-
-  "seo.blogs.title": "Blog — Airhop",
-  "seo.blogs.description": "Writing on mesh networking, privacy, and offline-first software.",
-  "seo.blogs.breadcrumb": "Blog",
 
   "seo.brand.title": "Brand Kit — Airhop",
   "seo.brand.description":

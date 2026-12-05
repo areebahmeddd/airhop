@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "返回首页",
   "common.last_updated": "最后更新：{date}",
+  "common.swipe": "滑动查看",
 
   "nav.aria": "主导航",
   "nav.home": "Airhop 首页",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "架构",
-  "footer.link.blogs": "博客",
+  "footer.link.brand": "品牌资源",
   "footer.link.faq": "常见问题",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -124,7 +125,6 @@ const strings: Strings = {
   "home.how.relay.line": "消息在手机之间跳跃，最多七跳。中间的手机永远看不到自己转发的内容。",
   "home.how.reach.title": "传得更远",
   "home.how.reach.line": "有网络时，Nostr 中继会把同一场对话带得更远，还可以选择经由 Tor 转发。",
-  "home.how.swipe": "滑动查看",
   "home.how.diagram": "BLE 网状网络 · 本地点对点网络",
   "home.how.legend.node": "BLE 网状网络节点（离线）",
   "home.how.legend.relay": "多跳转发（Noise XX 加密）",
@@ -275,10 +275,6 @@ const strings: Strings = {
   "page.faq.meta": "关于 Airhop 的常见疑问。",
   "page.faq.contact": "这里没有解答的问题，可以发送到 {email}，或在 {github} 上发起讨论。",
 
-  "page.blogs.eyebrow": "博客",
-  "page.blogs.title": "即将推出",
-  "page.blogs.body": "关于网状网络、隐私和离线优先软件的文章。",
-
   "page.brand.eyebrow": "品牌",
   "page.brand.title": "品牌资源",
   "page.brand.meta":
@@ -311,10 +307,6 @@ const strings: Strings = {
   "seo.faq.description":
     "关于 Airhop 的 Bluetooth 网状通讯、加密、离线支付、Nostr 互联网层以及 bitchat 兼容性的解答。",
   "seo.faq.breadcrumb": "常见问题",
-
-  "seo.blogs.title": "博客 — Airhop",
-  "seo.blogs.description": "关于网状网络、隐私和离线优先软件的文章。",
-  "seo.blogs.breadcrumb": "博客",
 
   "seo.brand.title": "品牌资源 — Airhop",
   "seo.brand.description":

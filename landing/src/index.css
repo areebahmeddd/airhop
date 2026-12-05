@@ -236,6 +236,54 @@ body {
   animation: heroUnderline 0.45s ease-out forwards;
 }
 
+@keyframes waveRise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+.dither-wave {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: -1;
+  height: max(20rem, 16.667vw);
+  overflow: hidden;
+  pointer-events: none;
+  animation: waveRise 1.2s ease-out 0.2s both;
+}
+
+.dither-wave-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dither-wave-sea {
+  --wave-crest: color-mix(in srgb, var(--t-ink) 52%, var(--t-canvas));
+  --wave-body: color-mix(in srgb, var(--t-ink) 20%, var(--t-canvas));
+}
+
+.dither-wave-foam {
+  --wave-crest: color-mix(in srgb, var(--t-ink) 26%, var(--t-canvas));
+  --wave-body: color-mix(in srgb, var(--t-ink) 10%, var(--t-canvas));
+}
+
+.dither-wave-crest {
+  stop-color: var(--wave-crest);
+}
+
+.dither-wave-body {
+  stop-color: var(--wave-body);
+}
+
+.dither-wave-fade {
+  stop-color: var(--t-canvas);
+  stop-opacity: 0;
+}
+
 @layer utilities {
   .mono {
     font-family: var(--font-mono);

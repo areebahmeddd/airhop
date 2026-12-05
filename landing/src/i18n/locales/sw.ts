@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Rudi mwanzo",
   "common.last_updated": "Sasisho la mwisho: {date}",
+  "common.swipe": "telezesha ili kuchunguza",
 
   "nav.aria": "Urambazaji mkuu",
   "nav.home": "Ukurasa wa mwanzo wa Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Muundo",
-  "footer.link.blogs": "Blogu",
+  "footer.link.brand": "Kifurushi cha Chapa",
   "footer.link.faq": "Maswali ya kawaida",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -138,7 +139,6 @@ const strings: Strings = {
   "home.how.reach.title": "Kufika mbali zaidi",
   "home.how.reach.line":
     "Intaneti ikiwepo, vipeperushi vya Nostr hupeleka mazungumzo yale yale mbali zaidi, kwa hiari kupitia Tor.",
-  "home.how.swipe": "telezesha ili kuchunguza",
   "home.how.diagram": "Mesh ya BLE · mtandao wa hapa kati ya vifaa",
   "home.how.legend.node": "Kituo cha mesh ya BLE (nje ya mtandao)",
   "home.how.legend.relay": "Upitishaji wa hatua nyingi (umefichwa kwa Noise XX)",
@@ -318,11 +318,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Maswali yasiyojibiwa hapa yanaweza kutumwa kwa {email} au kuulizwa kwa kufungua majadiliano kwenye {github}.",
 
-  "page.blogs.eyebrow": "Blogu",
-  "page.blogs.title": "Inakuja hivi karibuni",
-  "page.blogs.body":
-    "Maandishi kuhusu mitandao ya mesh, faragha, na programu zinazotanguliza matumizi nje ya mtandao.",
-
   "page.brand.eyebrow": "Chapa",
   "page.brand.title": "Kifurushi cha Chapa",
   "page.brand.meta":
@@ -355,11 +350,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Majibu kuhusu ujumbe wa mesh ya Bluetooth wa Airhop, ufichaji, malipo nje ya mtandao, tabaka la intaneti la Nostr, na uendanaji na bitchat.",
   "seo.faq.breadcrumb": "Maswali ya kawaida",
-
-  "seo.blogs.title": "Blogu — Airhop",
-  "seo.blogs.description":
-    "Maandishi kuhusu mitandao ya mesh, faragha, na programu zinazotanguliza matumizi nje ya mtandao.",
-  "seo.blogs.breadcrumb": "Blogu",
 
   "seo.brand.title": "Kifurushi cha Chapa — Airhop",
   "seo.brand.description":

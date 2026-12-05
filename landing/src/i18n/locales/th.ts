@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "กลับสู่หน้าแรก",
   "common.last_updated": "อัปเดตล่าสุด: {date}",
+  "common.swipe": "ปัดเพื่อสำรวจ",
 
   "nav.aria": "การนำทางหลัก",
   "nav.home": "หน้าแรกของ Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "สถาปัตยกรรม",
-  "footer.link.blogs": "บล็อก",
+  "footer.link.brand": "ชุดแบรนด์",
   "footer.link.faq": "คำถามที่พบบ่อย",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -125,7 +126,6 @@ const strings: Strings = {
     "ข้อความกระโดดจากเครื่องหนึ่งไปอีกเครื่อง สูงสุดเจ็ดทอด เครื่องที่อยู่ตรงกลางไม่เคยเห็นสิ่งที่ตัวเองพาไป",
   "home.how.reach.title": "ไปได้ไกลขึ้น",
   "home.how.reach.line": "เมื่อมีอินเทอร์เน็ต รีเลย์ของ Nostr จะพาบทสนทนาเดียวกันไปได้ไกลขึ้น และจะผ่าน Tor ก็ได้",
-  "home.how.swipe": "ปัดเพื่อสำรวจ",
   "home.how.diagram": "เมช BLE · เครือข่ายเฉพาะที่ระหว่างเครื่อง",
   "home.how.legend.node": "โหนดเมช BLE (ออฟไลน์)",
   "home.how.legend.relay": "การส่งต่อหลายทอด (เข้ารหัสด้วย Noise XX)",
@@ -278,10 +278,6 @@ const strings: Strings = {
   "page.faq.meta": "คำถามทั่วไปเกี่ยวกับ Airhop",
   "page.faq.contact": "คำถามที่ไม่ได้ตอบไว้ที่นี่ ส่งไปที่ {email} ได้ หรือเปิดการอภิปรายบน {github}",
 
-  "page.blogs.eyebrow": "บล็อก",
-  "page.blogs.title": "เร็ว ๆ นี้",
-  "page.blogs.body": "บทความเกี่ยวกับเครือข่ายเมช ความเป็นส่วนตัว และซอฟต์แวร์ที่ทำงานออฟไลน์เป็นหลัก",
-
   "page.brand.eyebrow": "แบรนด์",
   "page.brand.title": "ชุดแบรนด์",
   "page.brand.meta":
@@ -314,10 +310,6 @@ const strings: Strings = {
   "seo.faq.description":
     "คำตอบเกี่ยวกับการส่งข้อความผ่านเมช Bluetooth ของ Airhop การเข้ารหัส การชำระเงินออฟไลน์ ชั้นอินเทอร์เน็ต Nostr และความเข้ากันได้กับ bitchat",
   "seo.faq.breadcrumb": "คำถามที่พบบ่อย",
-
-  "seo.blogs.title": "บล็อก — Airhop",
-  "seo.blogs.description": "บทความเกี่ยวกับเครือข่ายเมช ความเป็นส่วนตัว และซอฟต์แวร์ที่ทำงานออฟไลน์เป็นหลัก",
-  "seo.blogs.breadcrumb": "บล็อก",
 
   "seo.brand.title": "ชุดแบรนด์ — Airhop",
   "seo.brand.description":

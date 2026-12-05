@@ -130,10 +130,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section
-      id={id}
-      className="border-line scroll-mt-24 border-t pt-12 first:border-t-0 first:pt-0"
-    >
+    <section id={id} className="border-line border-t pt-12 first:border-t-0 first:pt-0">
       <div className="text-mute font-mono text-[10px] font-semibold tracking-[0.25em] uppercase">
         {eyebrow}
       </div>
@@ -258,7 +255,7 @@ export default function ArchitecturePage() {
         <EnglishContent className="mt-14 lg:grid lg:grid-cols-[176px_1fr] lg:gap-14">
           <nav aria-label={T("page.architecture.toc")} className="mb-12 lg:mb-0">
             <div className="no-scrollbar -mx-1 px-1 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
-              <div className="text-mute font-mono text-[10px] font-semibold tracking-[0.18em] uppercase">
+              <div className="label text-mute text-[10px] font-semibold tracking-[0.18em]">
                 {T("page.architecture.toc")}
               </div>
               <ul className="mt-2.5 space-y-3">

@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Bumalik sa home",
   "common.last_updated": "Huling na-update: {date}",
+  "common.swipe": "mag-swipe para tuklasin",
 
   "nav.aria": "Pangunahing nabigasyon",
   "nav.home": "Home ng Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Arkitektura",
-  "footer.link.blogs": "Blog",
+  "footer.link.brand": "Brand Kit",
   "footer.link.faq": "Mga madalas itanong",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -139,7 +140,6 @@ const strings: Strings = {
   "home.how.reach.title": "Mas malayong abot",
   "home.how.reach.line":
     "Kapag may internet, dinadala ng mga relay ng Nostr ang parehong usapan nang mas malayo, puwedeng dumaan sa Tor.",
-  "home.how.swipe": "mag-swipe para tuklasin",
   "home.how.diagram": "BLE mesh · lokal na network sa pagitan ng mga device",
   "home.how.legend.node": "Node ng BLE mesh (offline)",
   "home.how.legend.relay": "Pagpapasa sa maraming hakbang (naka-encrypt na Noise XX)",
@@ -324,11 +324,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Ang mga tanong na hindi nasagot dito ay puwedeng ipadala sa {email} o itanong sa pamamagitan ng pagbubukas ng talakayan sa {github}.",
 
-  "page.blogs.eyebrow": "Blog",
-  "page.blogs.title": "Malapit na",
-  "page.blogs.body":
-    "Mga sulatin tungkol sa mesh networking, privacy at offline-first na software.",
-
   "page.brand.eyebrow": "Brand",
   "page.brand.title": "Brand Kit",
   "page.brand.meta":
@@ -361,11 +356,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Mga sagot tungkol sa pagmemensahe sa Bluetooth mesh ng Airhop, pag-encrypt, offline na bayad, ang Nostr internet layer, at pagiging tugma sa bitchat.",
   "seo.faq.breadcrumb": "Mga madalas itanong",
-
-  "seo.blogs.title": "Blog — Airhop",
-  "seo.blogs.description":
-    "Mga sulatin tungkol sa mesh networking, privacy at offline-first na software.",
-  "seo.blogs.breadcrumb": "Blog",
 
   "seo.brand.title": "Brand Kit — Airhop",
   "seo.brand.description":

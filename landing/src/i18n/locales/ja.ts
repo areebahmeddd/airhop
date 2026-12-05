@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "ホームに戻る",
   "common.last_updated": "最終更新: {date}",
+  "common.swipe": "スワイプして見る",
 
   "nav.aria": "メインナビゲーション",
   "nav.home": "Airhop ホーム",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "アーキテクチャ",
-  "footer.link.blogs": "ブログ",
+  "footer.link.brand": "ブランドキット",
   "footer.link.faq": "よくある質問",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -138,7 +139,6 @@ const strings: Strings = {
   "home.how.reach.title": "さらに遠くへ",
   "home.how.reach.line":
     "インターネットがあれば、Nostr リレーが同じ会話をさらに遠くまで運びます。必要なら Tor 経由で。",
-  "home.how.swipe": "スワイプして見る",
   "home.how.diagram": "BLE メッシュ · ローカルのピアツーピアネットワーク",
   "home.how.legend.node": "BLE メッシュのノード (オフライン)",
   "home.how.legend.relay": "マルチホップ中継 (Noise XX で暗号化)",
@@ -305,11 +305,6 @@ const strings: Strings = {
   "page.faq.contact":
     "ここで答えが見つからない質問は {email} に送るか、{github} でディスカッションを開いてお尋ねください。",
 
-  "page.blogs.eyebrow": "ブログ",
-  "page.blogs.title": "近日公開",
-  "page.blogs.body":
-    "メッシュネットワーク、プライバシー、オフラインファーストのソフトウェアについての記事。",
-
   "page.brand.eyebrow": "ブランド",
   "page.brand.title": "ブランドキット",
   "page.brand.meta":
@@ -342,11 +337,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Airhop の Bluetooth メッシュ通信、暗号化、オフライン決済、Nostr のインターネット層、bitchat との互換性についての回答。",
   "seo.faq.breadcrumb": "よくある質問",
-
-  "seo.blogs.title": "ブログ — Airhop",
-  "seo.blogs.description":
-    "メッシュネットワーク、プライバシー、オフラインファーストのソフトウェアについての記事。",
-  "seo.blogs.breadcrumb": "ブログ",
 
   "seo.brand.title": "ブランドキット — Airhop",
   "seo.brand.description":

@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "ਮੁੱਖ ਪੰਨੇ ’ਤੇ ਵਾਪਸ",
   "common.last_updated": "ਆਖ਼ਰੀ ਵਾਰ ਬਦਲਿਆ: {date}",
+  "common.swipe": "ਦੇਖਣ ਲਈ ਸਵਾਈਪ ਕਰੋ",
 
   "nav.aria": "ਮੁੱਖ",
   "nav.home": "Airhop ਮੁੱਖ ਪੰਨਾ",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "ਬਣਤਰ",
-  "footer.link.blogs": "ਬਲੌਗ",
+  "footer.link.brand": "ਬ੍ਰਾਂਡ ਕਿੱਟ",
   "footer.link.faq": "ਅਕਸਰ ਪੁੱਛੇ ਸਵਾਲ",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -129,7 +130,6 @@ const strings: Strings = {
   "home.how.relay.line": "ਸੁਨੇਹਾ ਫ਼ੋਨ ਤੋਂ ਫ਼ੋਨ ਟੱਪਦਾ ਹੈ, ਸੱਤ ਹੌਪ ਤੱਕ। ਵਿਚਲੇ ਫ਼ੋਨ ਕਦੇ ਨਹੀਂ ਦੇਖਦੇ ਕਿ ਉਹ ਕੀ ਲੈ ਕੇ ਜਾ ਰਹੇ ਹਨ।",
   "home.how.reach.title": "ਹੋਰ ਦੂਰ ਪਹੁੰਚਣਾ",
   "home.how.reach.line": "ਜਦੋਂ ਇੰਟਰਨੈੱਟ ਹੋਵੇ ਤਾਂ Nostr ਰਿਲੇ ਉਹੀ ਗੱਲਬਾਤ ਹੋਰ ਦੂਰ ਲੈ ਜਾਂਦੇ ਹਨ, ਚਾਹੋ ਤਾਂ Tor ਦੇ ਰਾਹੀਂ।",
-  "home.how.swipe": "ਦੇਖਣ ਲਈ ਸਵਾਈਪ ਕਰੋ",
   "home.how.diagram": "BLE ਮੈਸ਼ · ਸਥਾਨਕ ਪੀਅਰ-ਤੋਂ-ਪੀਅਰ ਨੈੱਟਵਰਕ",
   "home.how.legend.node": "BLE ਮੈਸ਼ ਨੋਡ (ਆਫ਼ਲਾਈਨ)",
   "home.how.legend.relay": "ਕਈ-ਹੌਪ ਰਿਲੇ (Noise XX ਨਾਲ ਇਨਕ੍ਰਿਪਟਡ)",
@@ -284,10 +284,6 @@ const strings: Strings = {
   "page.faq.contact":
     "ਜਿਨ੍ਹਾਂ ਸਵਾਲਾਂ ਦਾ ਜਵਾਬ ਇੱਥੇ ਨਹੀਂ, ਉਹ {email} ’ਤੇ ਭੇਜੇ ਜਾ ਸਕਦੇ ਹਨ ਜਾਂ {github} ’ਤੇ ਚਰਚਾ ਖੋਲ੍ਹ ਕੇ ਉਠਾਏ ਜਾ ਸਕਦੇ ਹਨ।",
 
-  "page.blogs.eyebrow": "ਬਲੌਗ",
-  "page.blogs.title": "ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ",
-  "page.blogs.body": "ਮੈਸ਼ ਨੈੱਟਵਰਕਿੰਗ, ਨਿੱਜਤਾ ਅਤੇ ਆਫ਼ਲਾਈਨ-ਪਹਿਲਾਂ ਸਾਫ਼ਟਵੇਅਰ ਬਾਰੇ ਲਿਖਤਾਂ।",
-
   "page.brand.eyebrow": "ਬ੍ਰਾਂਡ",
   "page.brand.title": "ਬ੍ਰਾਂਡ ਕਿੱਟ",
   "page.brand.meta":
@@ -320,10 +316,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Airhop ਦੇ ਬਲੂਟੁੱਥ ਮੈਸ਼ ਸੁਨੇਹਿਆਂ, ਇਨਕ੍ਰਿਪਸ਼ਨ, ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਭੁਗਤਾਨਾਂ, Nostr ਇੰਟਰਨੈੱਟ ਪਰਤ ਅਤੇ bitchat ਮੇਲ ਬਾਰੇ ਜਵਾਬ।",
   "seo.faq.breadcrumb": "ਅਕਸਰ ਪੁੱਛੇ ਸਵਾਲ",
-
-  "seo.blogs.title": "ਬਲੌਗ — Airhop",
-  "seo.blogs.description": "ਮੈਸ਼ ਨੈੱਟਵਰਕਿੰਗ, ਨਿੱਜਤਾ ਅਤੇ ਆਫ਼ਲਾਈਨ-ਪਹਿਲਾਂ ਸਾਫ਼ਟਵੇਅਰ ਬਾਰੇ ਲਿਖਤਾਂ।",
-  "seo.blogs.breadcrumb": "ਬਲੌਗ",
 
   "seo.brand.title": "ਬ੍ਰਾਂਡ ਕਿੱਟ — Airhop",
   "seo.brand.description":

@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "முகப்புக்குத் திரும்பு",
   "common.last_updated": "கடைசி புதுப்பிப்பு: {date}",
+  "common.swipe": "ஆராய இழுக்கவும்",
 
   "nav.aria": "முதன்மை வழிசெலுத்தல்",
   "nav.home": "Airhop முகப்பு",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "கட்டமைப்பு",
-  "footer.link.blogs": "வலைப்பதிவு",
+  "footer.link.brand": "அடையாளத் தொகுப்பு",
   "footer.link.faq": "அடிக்கடி கேட்கப்படும் கேள்விகள்",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -138,7 +139,6 @@ const strings: Strings = {
   "home.how.reach.title": "இன்னும் தொலைவுக்கு",
   "home.how.reach.line":
     "இணையம் இருக்கும்போது, Nostr மறுபரப்பிகள் அதே உரையாடலை இன்னும் தொலைவுக்குக் கொண்டு செல்கின்றன, விரும்பினால் Tor வழியாக.",
-  "home.how.swipe": "ஆராய இழுக்கவும்",
   "home.how.diagram": "BLE மெஷ் · உள்ளூர் சாதனங்களுக்கு இடையிலான வலையமைப்பு",
   "home.how.legend.node": "BLE மெஷ் முனை (இணையம் இல்லை)",
   "home.how.legend.relay": "பல தாவல் கடத்தல் (Noise XX மறையாக்கம்)",
@@ -316,10 +316,6 @@ const strings: Strings = {
   "page.faq.contact":
     "இங்கு பதில் இல்லாத கேள்விகளை {email} க்கு அனுப்பலாம் அல்லது {github} இல் ஒரு விவாதத்தைத் திறந்து கேட்கலாம்.",
 
-  "page.blogs.eyebrow": "வலைப்பதிவு",
-  "page.blogs.title": "விரைவில்",
-  "page.blogs.body": "மெஷ் வலையமைப்பு, தனியுரிமை, இணையமில்லா முன்னுரிமை மென்பொருள் குறித்த எழுத்துகள்.",
-
   "page.brand.eyebrow": "அடையாளம்",
   "page.brand.title": "அடையாளத் தொகுப்பு",
   "page.brand.meta":
@@ -352,11 +348,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Airhop-இன் Bluetooth மெஷ் செய்தி பரிமாற்றம், மறையாக்கம், இணையமில்லா கட்டணங்கள், Nostr இணையத் தளம், bitchat இணக்கம் குறித்த பதில்கள்.",
   "seo.faq.breadcrumb": "அடிக்கடி கேட்கப்படும் கேள்விகள்",
-
-  "seo.blogs.title": "வலைப்பதிவு — Airhop",
-  "seo.blogs.description":
-    "மெஷ் வலையமைப்பு, தனியுரிமை, இணையமில்லா முன்னுரிமை மென்பொருள் குறித்த எழுத்துகள்.",
-  "seo.blogs.breadcrumb": "வலைப்பதிவு",
 
   "seo.brand.title": "அடையாளத் தொகுப்பு — Airhop",
   "seo.brand.description":

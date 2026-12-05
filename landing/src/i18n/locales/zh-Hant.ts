@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "返回首頁",
   "common.last_updated": "最後更新：{date}",
+  "common.swipe": "滑動查看",
 
   "nav.aria": "主導覽",
   "nav.home": "Airhop 首頁",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "架構",
-  "footer.link.blogs": "部落格",
+  "footer.link.brand": "品牌資源",
   "footer.link.faq": "常見問題",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -125,7 +126,6 @@ const strings: Strings = {
   "home.how.relay.line": "訊息在手機之間跳躍，最多七跳。中間的手機永遠看不到自己轉送的內容。",
   "home.how.reach.title": "傳得更遠",
   "home.how.reach.line": "有網路時，Nostr 中繼會把同一場對話帶得更遠，也可以選擇經由 Tor 轉送。",
-  "home.how.swipe": "滑動查看",
   "home.how.diagram": "BLE 網狀網路 · 本地點對點網路",
   "home.how.legend.node": "BLE 網狀網路節點（離線）",
   "home.how.legend.relay": "多跳轉送（Noise XX 加密）",
@@ -276,10 +276,6 @@ const strings: Strings = {
   "page.faq.meta": "關於 Airhop 的常見疑問。",
   "page.faq.contact": "這裡沒有解答的問題，可以寄到 {email}，或在 {github} 上發起討論。",
 
-  "page.blogs.eyebrow": "部落格",
-  "page.blogs.title": "即將推出",
-  "page.blogs.body": "關於網狀網路、隱私與離線優先軟體的文章。",
-
   "page.brand.eyebrow": "品牌",
   "page.brand.title": "品牌資源",
   "page.brand.meta":
@@ -312,10 +308,6 @@ const strings: Strings = {
   "seo.faq.description":
     "關於 Airhop 的 Bluetooth 網狀通訊、加密、離線支付、Nostr 網際網路層以及 bitchat 相容性的解答。",
   "seo.faq.breadcrumb": "常見問題",
-
-  "seo.blogs.title": "部落格 — Airhop",
-  "seo.blogs.description": "關於網狀網路、隱私與離線優先軟體的文章。",
-  "seo.blogs.breadcrumb": "部落格",
 
   "seo.brand.title": "品牌資源 — Airhop",
   "seo.brand.description":

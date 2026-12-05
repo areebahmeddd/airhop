@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Powrót na stronę główną",
   "common.last_updated": "Ostatnia aktualizacja: {date}",
+  "common.swipe": "przesuń, aby zobaczyć",
 
   "nav.aria": "Nawigacja główna",
   "nav.home": "Strona główna Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Architektura",
-  "footer.link.blogs": "Blog",
+  "footer.link.brand": "Materiały marki",
   "footer.link.faq": "FAQ",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -138,7 +139,6 @@ const strings: Strings = {
   "home.how.reach.title": "Dalszy zasięg",
   "home.how.reach.line":
     "Kiedy jest internet, przekaźniki Nostr niosą tę samą rozmowę dalej, w razie potrzeby przez Tor.",
-  "home.how.swipe": "przesuń, aby zobaczyć",
   "home.how.diagram": "Sieć mesh BLE · lokalna sieć między urządzeniami",
   "home.how.legend.node": "Węzeł sieci mesh BLE (offline)",
   "home.how.legend.relay": "Przekazywanie wieloprzeskokowe (szyfrowane Noise XX)",
@@ -313,11 +313,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Pytania bez odpowiedzi tutaj można wysłać na {email} albo zadać, otwierając dyskusję na {github}.",
 
-  "page.blogs.eyebrow": "Blog",
-  "page.blogs.title": "Wkrótce",
-  "page.blogs.body":
-    "Teksty o sieciach mesh, prywatności i oprogramowaniu działającym najpierw offline.",
-
   "page.brand.eyebrow": "Marka",
   "page.brand.title": "Materiały marki",
   "page.brand.meta":
@@ -350,11 +345,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Odpowiedzi o wiadomościach przez sieć mesh Bluetooth w Airhop, szyfrowaniu, płatnościach offline, warstwie internetowej Nostr i zgodności z bitchat.",
   "seo.faq.breadcrumb": "FAQ",
-
-  "seo.blogs.title": "Blog — Airhop",
-  "seo.blogs.description":
-    "Teksty o sieciach mesh, prywatności i oprogramowaniu działającym najpierw offline.",
-  "seo.blogs.breadcrumb": "Blog",
 
   "seo.brand.title": "Materiały marki — Airhop",
   "seo.brand.description":

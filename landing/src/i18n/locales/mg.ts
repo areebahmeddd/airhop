@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Hiverina any an-tokonana",
   "common.last_updated": "Nohavaozina farany: {date}",
+  "common.swipe": "sivano mba hijery",
 
   "nav.aria": "Fototra",
   "nav.home": "Tokonan'ny Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Rafitra",
-  "footer.link.blogs": "Bilaogy",
+  "footer.link.brand": "Fitaovan'ny marika",
   "footer.link.faq": "Fanontaniana matetika",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -140,7 +141,6 @@ const strings: Strings = {
   "home.how.reach.title": "Mahatratra lavitra kokoa",
   "home.how.reach.line":
     "Rehefa misy Internet, dia entin'ny mpanelanelana Nostr lavitra kokoa io resaka io, azo alefa amin'ny Tor raha tiana.",
-  "home.how.swipe": "sivano mba hijery",
   "home.how.diagram": "Harato BLE · tambajotra teboka mankamin'ny teboka eo an-toerana",
   "home.how.legend.node": "Teboka harato BLE (tsy misy Internet)",
   "home.how.legend.relay": "Fampitana dingana maro (voafono amin'ny Noise XX)",
@@ -325,11 +325,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Ny fanontaniana tsy voavaly eto dia azo alefa any amin'ny {email} na apetraka amin'ny fanokafana resaka ao amin'ny {github}.",
 
-  "page.blogs.eyebrow": "Bilaogy",
-  "page.blogs.title": "Ho avy tsy ho ela",
-  "page.blogs.body":
-    "Lahatsoratra momba ny tambajotra harato, ny fiainana manokana, ary ny rindrambaiko tsy mila Internet.",
-
   "page.brand.eyebrow": "Marika",
   "page.brand.title": "Fitaovan'ny marika",
   "page.brand.meta":
@@ -362,11 +357,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Valiny momba ny hafatra amin'ny harato Bluetooth-n'ny Airhop, ny fonosana, ny fandoavam-bola tsy mila Internet, ny sosona Internet Nostr, ary ny fifanarahana amin'ny bitchat.",
   "seo.faq.breadcrumb": "Fanontaniana matetika",
-
-  "seo.blogs.title": "Bilaogy — Airhop",
-  "seo.blogs.description":
-    "Lahatsoratra momba ny tambajotra harato, ny fiainana manokana, ary ny rindrambaiko tsy mila Internet.",
-  "seo.blogs.breadcrumb": "Bilaogy",
 
   "seo.brand.title": "Fitaovan'ny marika — Airhop",
   "seo.brand.description":

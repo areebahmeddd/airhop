@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "होम पर वापस",
   "common.last_updated": "अंतिम अपडेट: {date}",
+  "common.swipe": "देखने के लिए स्वाइप करें",
 
   "nav.aria": "मुख्य",
   "nav.home": "Airhop होम",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "आर्किटेक्चर",
-  "footer.link.blogs": "ब्लॉग",
+  "footer.link.brand": "ब्रांड किट",
   "footer.link.faq": "सामान्य प्रश्न",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -135,7 +136,6 @@ const strings: Strings = {
   "home.how.reach.title": "और दूर तक",
   "home.how.reach.line":
     "जब इंटरनेट हो, Nostr रिले उसी बातचीत को और दूर तक ले जाते हैं, चाहें तो Tor के ज़रिये।",
-  "home.how.swipe": "देखने के लिए स्वाइप करें",
   "home.how.diagram": "BLE मेश · स्थानीय पीयर-टू-पीयर नेटवर्क",
   "home.how.legend.node": "BLE मेश नोड (ऑफ़लाइन)",
   "home.how.legend.relay": "मल्टी-हॉप रिले (Noise XX एन्क्रिप्टेड)",
@@ -294,10 +294,6 @@ const strings: Strings = {
   "page.faq.contact":
     "जिन सवालों के जवाब यहाँ नहीं हैं, उन्हें {email} पर भेजा जा सकता है या {github} पर चर्चा खोलकर उठाया जा सकता है।",
 
-  "page.blogs.eyebrow": "ब्लॉग",
-  "page.blogs.title": "जल्द आ रहा है",
-  "page.blogs.body": "मेश नेटवर्किंग, गोपनीयता और ऑफ़लाइन-फ़र्स्ट सॉफ़्टवेयर पर लेख।",
-
   "page.brand.eyebrow": "ब्रांड",
   "page.brand.title": "ब्रांड किट",
   "page.brand.meta":
@@ -330,10 +326,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Airhop की Bluetooth मेश मैसेजिंग, एन्क्रिप्शन, ऑफ़लाइन भुगतान, Nostr इंटरनेट परत और bitchat संगतता के बारे में जवाब।",
   "seo.faq.breadcrumb": "सामान्य प्रश्न",
-
-  "seo.blogs.title": "ब्लॉग — Airhop",
-  "seo.blogs.description": "मेश नेटवर्किंग, गोपनीयता और ऑफ़लाइन-फ़र्स्ट सॉफ़्टवेयर पर लेख।",
-  "seo.blogs.breadcrumb": "ब्लॉग",
 
   "seo.brand.title": "ब्रांड किट — Airhop",
   "seo.brand.description":

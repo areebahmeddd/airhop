@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "العودة إلى الرئيسية",
   "common.last_updated": "آخر تحديث: {date}",
+  "common.swipe": "اسحب للاستكشاف",
 
   "nav.aria": "التنقل الرئيسي",
   "nav.home": "الصفحة الرئيسية لـ Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "البنية",
-  "footer.link.blogs": "المدونة",
+  "footer.link.brand": "حزمة العلامة",
   "footer.link.faq": "الأسئلة الشائعة",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -133,7 +134,6 @@ const strings: Strings = {
   "home.how.reach.title": "مدى أبعد",
   "home.how.reach.line":
     "حين يتوفر إنترنت، تحمل مُرحّلات Nostr المحادثة نفسها إلى مدى أبعد، وعبر Tor إن رغبت.",
-  "home.how.swipe": "اسحب للاستكشاف",
   "home.how.diagram": "شبكة BLE المتشابكة · شبكة محلية بين الأجهزة",
   "home.how.legend.node": "عقدة في شبكة BLE (دون اتصال)",
   "home.how.legend.relay": "نقل متعدد القفزات (مشفّر بـ Noise XX)",
@@ -288,10 +288,6 @@ const strings: Strings = {
   "page.faq.contact":
     "الأسئلة التي لا تجد إجابتها هنا يمكن إرسالها إلى {email} أو طرحها بفتح نقاش على {github}.",
 
-  "page.blogs.eyebrow": "المدونة",
-  "page.blogs.title": "قريبًا",
-  "page.blogs.body": "كتابات عن الشبكات المتشابكة والخصوصية والبرمجيات التي تعمل دون اتصال أولًا.",
-
   "page.brand.eyebrow": "العلامة",
   "page.brand.title": "حزمة العلامة",
   "page.brand.meta":
@@ -324,11 +320,6 @@ const strings: Strings = {
   "seo.faq.description":
     "إجابات عن المراسلة عبر شبكة Bluetooth المتشابكة في Airhop، والتشفير، والمدفوعات دون اتصال، وطبقة إنترنت Nostr، والتوافق مع bitchat.",
   "seo.faq.breadcrumb": "الأسئلة الشائعة",
-
-  "seo.blogs.title": "المدونة — Airhop",
-  "seo.blogs.description":
-    "كتابات عن الشبكات المتشابكة والخصوصية والبرمجيات التي تعمل دون اتصال أولًا.",
-  "seo.blogs.breadcrumb": "المدونة",
 
   "seo.brand.title": "حزمة العلامة — Airhop",
   "seo.brand.description":

@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Zurück zur Startseite",
   "common.last_updated": "Zuletzt aktualisiert: {date}",
+  "common.swipe": "wischen zum Erkunden",
 
   "nav.aria": "Hauptnavigation",
   "nav.home": "Airhop Startseite",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Architektur",
-  "footer.link.blogs": "Blog",
+  "footer.link.brand": "Brand Kit",
   "footer.link.faq": "FAQ",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -139,7 +140,6 @@ const strings: Strings = {
   "home.how.reach.title": "Weiter reichen",
   "home.how.reach.line":
     "Wenn Internet da ist, tragen Nostr-Relays dieselbe Unterhaltung weiter, auf Wunsch über Tor.",
-  "home.how.swipe": "wischen zum Erkunden",
   "home.how.diagram": "BLE-Mesh · lokales Peer-to-Peer-Netz",
   "home.how.legend.node": "BLE-Mesh-Knoten (offline)",
   "home.how.legend.relay": "Multi-Hop-Weiterleitung (Noise XX verschlüsselt)",
@@ -323,10 +323,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Fragen, die hier nicht beantwortet werden, kannst du an {email} schicken oder als Diskussion auf {github} stellen.",
 
-  "page.blogs.eyebrow": "Blog",
-  "page.blogs.title": "Demnächst",
-  "page.blogs.body": "Texte über Mesh-Netzwerke, Privatsphäre und Offline-First-Software.",
-
   "page.brand.eyebrow": "Marke",
   "page.brand.title": "Brand Kit",
   "page.brand.meta":
@@ -359,10 +355,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Antworten zu Airhops Bluetooth-Mesh-Nachrichten, Verschlüsselung, Offline-Zahlungen, der Nostr-Internetschicht und der bitchat-Kompatibilität.",
   "seo.faq.breadcrumb": "FAQ",
-
-  "seo.blogs.title": "Blog — Airhop",
-  "seo.blogs.description": "Texte über Mesh-Netzwerke, Privatsphäre und Offline-First-Software.",
-  "seo.blogs.breadcrumb": "Blog",
 
   "seo.brand.title": "Brand Kit — Airhop",
   "seo.brand.description":

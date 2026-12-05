@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "गृहपृष्ठमा फर्कनुहोस्",
   "common.last_updated": "पछिल्लो अद्यावधिक: {date}",
+  "common.swipe": "हेर्न स्वाइप गर्नुहोस्",
 
   "nav.aria": "मुख्य नेभिगेसन",
   "nav.home": "Airhop गृहपृष्ठ",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "संरचना",
-  "footer.link.blogs": "ब्लग",
+  "footer.link.brand": "ब्रान्ड किट",
   "footer.link.faq": "बारम्बार सोधिने प्रश्न",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -133,7 +134,6 @@ const strings: Strings = {
   "home.how.reach.title": "अझ टाढासम्म",
   "home.how.reach.line":
     "इन्टरनेट भएका बेला Nostr रिलेहरूले त्यही कुराकानीलाई अझ टाढा पुर्‍याउँछन्, चाहे Tor हुँदै।",
-  "home.how.swipe": "हेर्न स्वाइप गर्नुहोस्",
   "home.how.diagram": "BLE मेस · स्थानीय उपकरणबीचको सञ्जाल",
   "home.how.legend.node": "BLE मेस नोड (अफलाइन)",
   "home.how.legend.relay": "धेरै हपको प्रसारण (Noise XX गुप्तीकरण)",
@@ -293,10 +293,6 @@ const strings: Strings = {
   "page.faq.contact":
     "यहाँ जवाफ नभएका प्रश्नहरू {email} मा पठाउन सकिन्छ वा {github} मा छलफल खोलेर सोध्न सकिन्छ।",
 
-  "page.blogs.eyebrow": "ब्लग",
-  "page.blogs.title": "चाँडै आउँदै",
-  "page.blogs.body": "मेस सञ्जाल, गोपनीयता र अफलाइन-पहिलो सफ्टवेयरबारे लेखहरू।",
-
   "page.brand.eyebrow": "ब्रान्ड",
   "page.brand.title": "ब्रान्ड किट",
   "page.brand.meta":
@@ -329,10 +325,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Airhop को Bluetooth मेस सन्देश, गुप्तीकरण, अफलाइन भुक्तानी, Nostr इन्टरनेट तह र bitchat सँगको मिलानबारे जवाफहरू।",
   "seo.faq.breadcrumb": "बारम्बार सोधिने प्रश्न",
-
-  "seo.blogs.title": "ब्लग — Airhop",
-  "seo.blogs.description": "मेस सञ्जाल, गोपनीयता र अफलाइन-पहिलो सफ्टवेयरबारे लेखहरू।",
-  "seo.blogs.breadcrumb": "ब्लग",
 
   "seo.brand.title": "ब्रान्ड किट — Airhop",
   "seo.brand.description":

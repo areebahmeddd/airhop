@@ -42,14 +42,6 @@ export const SEO: Record<string, PageSeo> = {
     type: "website",
     breadcrumbKey: "seo.faq.breadcrumb",
   },
-  "/blogs": {
-    path: "/blogs",
-    titleKey: "seo.blogs.title",
-    descriptionKey: "seo.blogs.description",
-    type: "website",
-    breadcrumbKey: "seo.blogs.breadcrumb",
-    translated: true,
-  },
   "/brand": {
     path: "/brand",
     titleKey: "seo.brand.title",

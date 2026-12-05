@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "홈으로 돌아가기",
   "common.last_updated": "마지막 업데이트: {date}",
+  "common.swipe": "밀어서 살펴보기",
 
   "nav.aria": "주요 탐색",
   "nav.home": "Airhop 홈",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "아키텍처",
-  "footer.link.blogs": "블로그",
+  "footer.link.brand": "브랜드 키트",
   "footer.link.faq": "자주 묻는 질문",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -135,7 +136,6 @@ const strings: Strings = {
   "home.how.reach.title": "더 멀리",
   "home.how.reach.line":
     "인터넷이 있으면 Nostr 릴레이가 같은 대화를 더 멀리 나릅니다. 원한다면 Tor를 거쳐서.",
-  "home.how.swipe": "밀어서 살펴보기",
   "home.how.diagram": "BLE 메시 · 로컬 기기 간 네트워크",
   "home.how.legend.node": "BLE 메시 노드 (오프라인)",
   "home.how.legend.relay": "다중 홉 전달 (Noise XX 암호화)",
@@ -298,10 +298,6 @@ const strings: Strings = {
   "page.faq.contact":
     "여기서 답을 찾지 못한 질문은 {email}로 보내거나 {github}에서 토론을 열어 물어보세요.",
 
-  "page.blogs.eyebrow": "블로그",
-  "page.blogs.title": "곧 제공",
-  "page.blogs.body": "메시 네트워크, 프라이버시, 오프라인 우선 소프트웨어에 대한 글.",
-
   "page.brand.eyebrow": "브랜드",
   "page.brand.title": "브랜드 키트",
   "page.brand.meta":
@@ -334,10 +330,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Airhop의 Bluetooth 메시 메시징, 암호화, 오프라인 결제, Nostr 인터넷 계층, bitchat 호환성에 대한 답변.",
   "seo.faq.breadcrumb": "자주 묻는 질문",
-
-  "seo.blogs.title": "블로그 — Airhop",
-  "seo.blogs.description": "메시 네트워크, 프라이버시, 오프라인 우선 소프트웨어에 대한 글.",
-  "seo.blogs.breadcrumb": "블로그",
 
   "seo.brand.title": "브랜드 키트 — Airhop",
   "seo.brand.description":

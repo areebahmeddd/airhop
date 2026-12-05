@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Quay lại trang chủ",
   "common.last_updated": "Cập nhật lần cuối: {date}",
+  "common.swipe": "vuốt để xem",
 
   "nav.aria": "Điều hướng chính",
   "nav.home": "Trang chủ Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Kiến trúc",
-  "footer.link.blogs": "Blog",
+  "footer.link.brand": "Bộ nhận diện",
   "footer.link.faq": "Câu hỏi thường gặp",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -138,7 +139,6 @@ const strings: Strings = {
   "home.how.reach.title": "Đi xa hơn",
   "home.how.reach.line":
     "Khi có internet, các relay Nostr đưa cùng cuộc trò chuyện đi xa hơn, có thể qua Tor nếu muốn.",
-  "home.how.swipe": "vuốt để xem",
   "home.how.diagram": "Mạng mesh BLE · mạng ngang hàng cục bộ",
   "home.how.legend.node": "Nút mạng mesh BLE (ngoại tuyến)",
   "home.how.legend.relay": "Chuyển tiếp nhiều chặng (mã hóa Noise XX)",
@@ -312,10 +312,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Những câu hỏi chưa được trả lời ở đây có thể gửi tới {email} hoặc nêu ra bằng cách mở một thảo luận trên {github}.",
 
-  "page.blogs.eyebrow": "Blog",
-  "page.blogs.title": "Sắp có",
-  "page.blogs.body": "Các bài viết về mạng mesh, quyền riêng tư và phần mềm ưu tiên ngoại tuyến.",
-
   "page.brand.eyebrow": "Thương hiệu",
   "page.brand.title": "Bộ nhận diện",
   "page.brand.meta":
@@ -348,11 +344,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Giải đáp về nhắn tin qua mạng mesh Bluetooth của Airhop, mã hóa, thanh toán ngoại tuyến, lớp internet Nostr và khả năng tương thích với bitchat.",
   "seo.faq.breadcrumb": "Câu hỏi thường gặp",
-
-  "seo.blogs.title": "Blog — Airhop",
-  "seo.blogs.description":
-    "Các bài viết về mạng mesh, quyền riêng tư và phần mềm ưu tiên ngoại tuyến.",
-  "seo.blogs.breadcrumb": "Blog",
 
   "seo.brand.title": "Bộ nhận diện — Airhop",
   "seo.brand.description":

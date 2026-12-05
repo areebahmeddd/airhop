@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "მთავარზე დაბრუნება",
   "common.last_updated": "ბოლოს განახლდა: {date}",
+  "common.swipe": "გადაასრიალეთ დასათვალიერებლად",
 
   "nav.aria": "მთავარი",
   "nav.home": "Airhop-ის მთავარი",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "არქიტექტურა",
-  "footer.link.blogs": "ბლოგი",
+  "footer.link.brand": "ბრენდის ნაკრები",
   "footer.link.faq": "ხშირი კითხვები",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -138,7 +139,6 @@ const strings: Strings = {
   "home.how.reach.title": "უფრო შორს მიწვდომა",
   "home.how.reach.line":
     "როცა ინტერნეტია, Nostr-ის რელეები იმავე საუბარს უფრო შორს მიაქვთ, სურვილისამებრ Tor-ის გავლით.",
-  "home.how.swipe": "გადაასრიალეთ დასათვალიერებლად",
   "home.how.diagram": "BLE მეში · ლოკალური კვანძიდან კვანძამდე ქსელი",
   "home.how.legend.node": "BLE მეშის კვანძი (ოფლაინ)",
   "home.how.legend.relay": "მრავალბიჯიანი გადაცემა (Noise XX-ით დაშიფრული)",
@@ -315,11 +315,6 @@ const strings: Strings = {
   "page.faq.contact":
     "კითხვები, რომლებზეც აქ პასუხი არ არის, შეგიძლიათ გამოაგზავნოთ {email}-ზე ან დასვათ {github}-ზე განხილვის გახსნით.",
 
-  "page.blogs.eyebrow": "ბლოგი",
-  "page.blogs.title": "მალე",
-  "page.blogs.body":
-    "ტექსტები მეშ-ქსელებზე, კონფიდენციალურობასა და ოფლაინზე ორიენტირებულ პროგრამებზე.",
-
   "page.brand.eyebrow": "ბრენდი",
   "page.brand.title": "ბრენდის ნაკრები",
   "page.brand.meta":
@@ -352,11 +347,6 @@ const strings: Strings = {
   "seo.faq.description":
     "პასუხები Airhop-ის ბლუთუზ-მეშით მიმოწერაზე, დაშიფვრაზე, ოფლაინ გადახდებზე, Nostr-ის ინტერნეტ-ფენასა და bitchat-თან თავსებადობაზე.",
   "seo.faq.breadcrumb": "ხშირი კითხვები",
-
-  "seo.blogs.title": "ბლოგი — Airhop",
-  "seo.blogs.description":
-    "ტექსტები მეშ-ქსელებზე, კონფიდენციალურობასა და ოფლაინზე ორიენტირებულ პროგრამებზე.",
-  "seo.blogs.breadcrumb": "ბლოგი",
 
   "seo.brand.title": "ბრენდის ნაკრები — Airhop",
   "seo.brand.description":

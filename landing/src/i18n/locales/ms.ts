@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Kembali ke laman utama",
   "common.last_updated": "Kemas kini terakhir: {date}",
+  "common.swipe": "leret untuk meneroka",
 
   "nav.aria": "Utama",
   "nav.home": "Laman utama Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Seni bina",
-  "footer.link.blogs": "Blog",
+  "footer.link.brand": "Kit Jenama",
   "footer.link.faq": "Soalan lazim",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -137,7 +138,6 @@ const strings: Strings = {
   "home.how.reach.title": "Menjangkau lebih jauh",
   "home.how.reach.line":
     "Apabila ada internet, geganti Nostr membawa perbualan yang sama lebih jauh, jika mahu melalui Tor.",
-  "home.how.swipe": "leret untuk meneroka",
   "home.how.diagram": "Mesh BLE · rangkaian tempatan antara peranti",
   "home.how.legend.node": "Nod mesh BLE (luar talian)",
   "home.how.legend.relay": "Penyampaian berbilang lompatan (disulitkan Noise XX)",
@@ -321,11 +321,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Soalan yang tidak dijawab di sini boleh dihantar ke {email} atau dibangkitkan dengan membuka perbincangan di {github}.",
 
-  "page.blogs.eyebrow": "Blog",
-  "page.blogs.title": "Akan datang",
-  "page.blogs.body":
-    "Tulisan tentang rangkaian mesh, privasi dan perisian mengutamakan luar talian.",
-
   "page.brand.eyebrow": "Jenama",
   "page.brand.title": "Kit Jenama",
   "page.brand.meta":
@@ -358,11 +353,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Jawapan tentang pemesejan mesh Bluetooth Airhop, penyulitan, pembayaran luar talian, lapisan internet Nostr dan keserasian dengan bitchat.",
   "seo.faq.breadcrumb": "Soalan lazim",
-
-  "seo.blogs.title": "Blog — Airhop",
-  "seo.blogs.description":
-    "Tulisan tentang rangkaian mesh, privasi dan perisian mengutamakan luar talian.",
-  "seo.blogs.breadcrumb": "Blog",
 
   "seo.brand.title": "Kit Jenama — Airhop",
   "seo.brand.description":

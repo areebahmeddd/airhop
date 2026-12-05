@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Ana sayfaya dön",
   "common.last_updated": "Son güncelleme: {date}",
+  "common.swipe": "keşfetmek için kaydırın",
 
   "nav.aria": "Ana gezinme",
   "nav.home": "Airhop ana sayfa",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Mimari",
-  "footer.link.blogs": "Blog",
+  "footer.link.brand": "Marka Kiti",
   "footer.link.faq": "SSS",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -136,7 +137,6 @@ const strings: Strings = {
   "home.how.reach.title": "Daha uzağa",
   "home.how.reach.line":
     "İnternet olduğunda Nostr röleleri aynı konuşmayı daha uzağa taşır, istenirse Tor üzerinden.",
-  "home.how.swipe": "keşfetmek için kaydırın",
   "home.how.diagram": "BLE mesh · yerel eşler arası ağ",
   "home.how.legend.node": "BLE mesh düğümü (çevrimdışı)",
   "home.how.legend.relay": "Çok sekmeli iletim (Noise XX şifreli)",
@@ -311,10 +311,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Burada yanıtlanmayan sorular {email} adresine gönderilebilir ya da {github} üzerinde bir tartışma açılarak sorulabilir.",
 
-  "page.blogs.eyebrow": "Blog",
-  "page.blogs.title": "Yakında",
-  "page.blogs.body": "Mesh ağları, gizlilik ve çevrimdışı öncelikli yazılım üzerine yazılar.",
-
   "page.brand.eyebrow": "Marka",
   "page.brand.title": "Marka Kiti",
   "page.brand.meta":
@@ -347,10 +343,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Airhop'un Bluetooth mesh mesajlaşması, şifreleme, çevrimdışı ödemeler, Nostr internet katmanı ve bitchat uyumluluğu hakkında yanıtlar.",
   "seo.faq.breadcrumb": "SSS",
-
-  "seo.blogs.title": "Blog — Airhop",
-  "seo.blogs.description": "Mesh ağları, gizlilik ve çevrimdışı öncelikli yazılım üzerine yazılar.",
-  "seo.blogs.breadcrumb": "Blog",
 
   "seo.brand.title": "Marka Kiti — Airhop",
   "seo.brand.description":

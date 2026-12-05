@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Retour à l'accueil",
   "common.last_updated": "Dernière mise à jour : {date}",
+  "common.swipe": "faites glisser pour explorer",
 
   "nav.aria": "Principal",
   "nav.home": "Accueil Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Architecture",
-  "footer.link.blogs": "Blog",
+  "footer.link.brand": "Kit de marque",
   "footer.link.faq": "FAQ",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -139,7 +140,6 @@ const strings: Strings = {
   "home.how.reach.title": "Aller plus loin",
   "home.how.reach.line":
     "Quand il y a internet, les relais Nostr portent la même conversation plus loin, au besoin via Tor.",
-  "home.how.swipe": "faites glisser pour explorer",
   "home.how.diagram": "Mesh BLE · réseau local de pair à pair",
   "home.how.legend.node": "Nœud du mesh BLE (hors ligne)",
   "home.how.legend.relay": "Relais multi-sauts (chiffré Noise XX)",
@@ -324,11 +324,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Les questions sans réponse ici peuvent être envoyées à {email} ou posées en ouvrant une discussion sur {github}.",
 
-  "page.blogs.eyebrow": "Blog",
-  "page.blogs.title": "Bientôt disponible",
-  "page.blogs.body":
-    "Des écrits sur les réseaux mesh, la vie privée et les logiciels hors ligne d'abord.",
-
   "page.brand.eyebrow": "Marque",
   "page.brand.title": "Kit de marque",
   "page.brand.meta":
@@ -361,11 +356,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Des réponses sur la messagerie mesh Bluetooth d'Airhop, le chiffrement, les paiements hors ligne, la couche internet Nostr et la compatibilité bitchat.",
   "seo.faq.breadcrumb": "FAQ",
-
-  "seo.blogs.title": "Blog — Airhop",
-  "seo.blogs.description":
-    "Des écrits sur les réseaux mesh, la vie privée et les logiciels hors ligne d'abord.",
-  "seo.blogs.breadcrumb": "Blog",
 
   "seo.brand.title": "Kit de marque — Airhop",
   "seo.brand.description":

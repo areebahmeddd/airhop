@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "На главную",
   "common.last_updated": "Обновлено: {date}",
+  "common.swipe": "проведите, чтобы посмотреть",
 
   "nav.aria": "Основная навигация",
   "nav.home": "Главная Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Архитектура",
-  "footer.link.blogs": "Блог",
+  "footer.link.brand": "Брендбук",
   "footer.link.faq": "Вопросы и ответы",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -138,7 +139,6 @@ const strings: Strings = {
   "home.how.reach.title": "Дальше",
   "home.how.reach.line":
     "Когда есть интернет, реле Nostr уносят тот же разговор дальше, при желании через Tor.",
-  "home.how.swipe": "проведите, чтобы посмотреть",
   "home.how.diagram": "BLE mesh · локальная одноранговая сеть",
   "home.how.legend.node": "Узел BLE mesh (офлайн)",
   "home.how.legend.relay": "Многопереходная передача (шифрование Noise XX)",
@@ -309,10 +309,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Вопросы, на которые здесь нет ответа, можно отправить на {email} или задать, открыв обсуждение на {github}.",
 
-  "page.blogs.eyebrow": "Блог",
-  "page.blogs.title": "Скоро",
-  "page.blogs.body": "Тексты о mesh-сетях, приватности и offline-first программах.",
-
   "page.brand.eyebrow": "Бренд",
   "page.brand.title": "Брендбук",
   "page.brand.meta":
@@ -345,10 +341,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Ответы о сообщениях через Bluetooth-mesh в Airhop, шифровании, офлайн-платежах, интернет-слое Nostr и совместимости с bitchat.",
   "seo.faq.breadcrumb": "Вопросы и ответы",
-
-  "seo.blogs.title": "Блог — Airhop",
-  "seo.blogs.description": "Тексты о mesh-сетях, приватности и offline-first программах.",
-  "seo.blogs.breadcrumb": "Блог",
 
   "seo.brand.title": "Брендбук — Airhop",
   "seo.brand.description":

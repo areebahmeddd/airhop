@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "ပင်မစာမျက်နှာသို့ ပြန်သွားရန်",
   "common.last_updated": "နောက်ဆုံးမွမ်းမံချိန်: {date}",
+  "common.swipe": "လေ့လာရန် ပွတ်ဆွဲပါ",
 
   "nav.aria": "အဓိကလမ်းညွှန်",
   "nav.home": "Airhop ပင်မစာမျက်နှာ",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "ဖွဲ့စည်းပုံ",
-  "footer.link.blogs": "ဘလော့",
+  "footer.link.brand": "အမှတ်တံဆိပ်အစုံ",
   "footer.link.faq": "မေးလေ့ရှိသောမေးခွန်းများ",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -134,7 +135,6 @@ const strings: Strings = {
   "home.how.reach.title": "ပိုဝေးအောင်",
   "home.how.reach.line":
     "အင်တာနက်ရှိချိန်တွင် Nostr ရီလေများက ထိုစကားပြောဆိုမှုကိုပင် ပိုဝေးအောင် သယ်ဆောင်ပေးသည်၊ လိုအပ်လျှင် Tor မှတစ်ဆင့်။",
-  "home.how.swipe": "လေ့လာရန် ပွတ်ဆွဲပါ",
   "home.how.diagram": "BLE mesh · စက်အချင်းချင်း ဒေသတွင်းကွန်ရက်",
   "home.how.legend.node": "BLE mesh node (အွန်လိုင်းမရှိ)",
   "home.how.legend.relay": "အဆင့်များစွာ ပို့ဆောင်ခြင်း (Noise XX ဖြင့် စာဝှက်ထား)",
@@ -293,10 +293,6 @@ const strings: Strings = {
   "page.faq.contact":
     "ဤနေရာတွင် အဖြေမရသောမေးခွန်းများကို {email} သို့ပို့နိုင်သည် သို့မဟုတ် {github} တွင် ဆွေးနွေးမှုဖွင့်၍ မေးနိုင်သည်။",
 
-  "page.blogs.eyebrow": "ဘလော့",
-  "page.blogs.title": "မကြာမီလာမည်",
-  "page.blogs.body": "Mesh ကွန်ရက်၊ ကိုယ်ရေးလုံခြုံမှုနှင့် အွန်လိုင်းမလိုသောဆော့ဖ်ဝဲအကြောင်း ရေးသားချက်များ။",
-
   "page.brand.eyebrow": "အမှတ်တံဆိပ်",
   "page.brand.title": "အမှတ်တံဆိပ်အစုံ",
   "page.brand.meta":
@@ -329,10 +325,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Airhop ၏ Bluetooth mesh စာပို့ခြင်း၊ စာဝှက်ခြင်း၊ အွန်လိုင်းမလိုသောငွေပေးချေမှု၊ Nostr အင်တာနက်အလွှာနှင့် bitchat တွဲသုံးနိုင်မှုအကြောင်း အဖြေများ။",
   "seo.faq.breadcrumb": "မေးလေ့ရှိသောမေးခွန်းများ",
-
-  "seo.blogs.title": "ဘလော့ — Airhop",
-  "seo.blogs.description": "Mesh ကွန်ရက်၊ ကိုယ်ရေးလုံခြုံမှုနှင့် အွန်လိုင်းမလိုသောဆော့ဖ်ဝဲအကြောင်း ရေးသားချက်များ။",
-  "seo.blogs.breadcrumb": "ဘလော့",
 
   "seo.brand.title": "အမှတ်တံဆိပ်အစုံ — Airhop",
   "seo.brand.description":

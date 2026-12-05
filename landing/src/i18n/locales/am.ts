@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "ወደ መነሻ ተመለስ",
   "common.last_updated": "መጨረሻ የተዘመነው: {date}",
+  "common.swipe": "ለማየት ያንሸራትቱ",
 
   "nav.aria": "ዋና አሰሳ",
   "nav.home": "የ Airhop መነሻ ገጽ",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "አወቃቀር",
-  "footer.link.blogs": "ብሎግ",
+  "footer.link.brand": "የምልክት ስብስብ",
   "footer.link.faq": "ተደጋጋሚ ጥያቄዎች",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -126,7 +127,6 @@ const strings: Strings = {
   "home.how.relay.line": "መልእክት ከስልክ ወደ ስልክ እስከ ሰባት ዝላይ ድረስ ይዘላል። በመሃል ያሉ ስልኮች የሚሸከሙትን ፈጽሞ አያዩም።",
   "home.how.reach.title": "የበለጠ ርቀት",
   "home.how.reach.line": "ኢንተርኔት ሲኖር የ Nostr ማስተላለፊያዎች ያንኑ ውይይት የበለጠ ያርቁታል፤ ከተፈለገም በ Tor በኩል።",
-  "home.how.swipe": "ለማየት ያንሸራትቱ",
   "home.how.diagram": "የ BLE መረብ · በመሣሪያዎች መካከል ያለ አካባቢያዊ መረብ",
   "home.how.legend.node": "የ BLE መረብ መስቀለኛ (ከመስመር ውጭ)",
   "home.how.legend.relay": "የበርካታ ዝላይ ማስተላለፍ (በ Noise XX የተመሰጠረ)",
@@ -278,10 +278,6 @@ const strings: Strings = {
   "page.faq.meta": "ስለ Airhop የተለመዱ ጥያቄዎች።",
   "page.faq.contact": "እዚህ መልስ ያላገኙ ጥያቄዎችን ወደ {email} መላክ ወይም በ {github} ላይ ውይይት በመክፈት ማንሳት ይችላሉ።",
 
-  "page.blogs.eyebrow": "ብሎግ",
-  "page.blogs.title": "በቅርቡ ይመጣል",
-  "page.blogs.body": "ስለ መረብ ግንኙነት፣ ግላዊነትና ከመስመር ውጭ ቅድሚያ ስለሚሰጥ ሶፍትዌር የተጻፉ ጽሑፎች።",
-
   "page.brand.eyebrow": "ምልክት",
   "page.brand.title": "የምልክት ስብስብ",
   "page.brand.meta":
@@ -314,10 +310,6 @@ const strings: Strings = {
   "seo.faq.description":
     "ስለ Airhop የ Bluetooth መረብ መልእክት፣ ምስጠራ፣ ከመስመር ውጭ ክፍያ፣ የ Nostr ኢንተርኔት ንብርብርና ከ bitchat ጋር ስላለው መጣጣም መልሶች።",
   "seo.faq.breadcrumb": "ተደጋጋሚ ጥያቄዎች",
-
-  "seo.blogs.title": "ብሎግ — Airhop",
-  "seo.blogs.description": "ስለ መረብ ግንኙነት፣ ግላዊነትና ከመስመር ውጭ ቅድሚያ ስለሚሰጥ ሶፍትዌር የተጻፉ ጽሑፎች።",
-  "seo.blogs.breadcrumb": "ብሎግ",
 
   "seo.brand.title": "የምልክት ስብስብ — Airhop",
   "seo.brand.description":

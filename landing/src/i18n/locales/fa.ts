@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "بازگشت به خانه",
   "common.last_updated": "آخرین به‌روزرسانی: {date}",
+  "common.swipe": "برای کاوش بکشید",
 
   "nav.aria": "ناوبری اصلی",
   "nav.home": "صفحهٔ خانهٔ Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "معماری",
-  "footer.link.blogs": "بلاگ",
+  "footer.link.brand": "بستهٔ برند",
   "footer.link.faq": "پرسش‌های متداول",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -137,7 +138,6 @@ const strings: Strings = {
   "home.how.reach.title": "دورتر",
   "home.how.reach.line":
     "وقتی اینترنت باشد، رله‌های Nostr همان گفت‌وگو را دورتر می‌برند، در صورت تمایل از راه Tor.",
-  "home.how.swipe": "برای کاوش بکشید",
   "home.how.diagram": "مش BLE · شبکهٔ محلی نظیربه‌نظیر",
   "home.how.legend.node": "گرهٔ مش BLE (آفلاین)",
   "home.how.legend.relay": "بازپخش چندپرشی (رمزگذاری‌شده با Noise XX)",
@@ -305,10 +305,6 @@ const strings: Strings = {
   "page.faq.contact":
     "پرسش‌هایی که اینجا پاسخ داده نشده‌اند را می‌توانید به {email} بفرستید یا با باز کردن یک بحث در {github} مطرح کنید.",
 
-  "page.blogs.eyebrow": "بلاگ",
-  "page.blogs.title": "به‌زودی",
-  "page.blogs.body": "نوشته‌هایی دربارهٔ شبکه‌های مش، حریم خصوصی و نرم‌افزار آفلاین‌محور.",
-
   "page.brand.eyebrow": "برند",
   "page.brand.title": "بستهٔ برند",
   "page.brand.meta":
@@ -341,10 +337,6 @@ const strings: Strings = {
   "seo.faq.description":
     "پاسخ‌هایی دربارهٔ پیام‌رسانی مش Bluetooth در Airhop، رمزنگاری، پرداخت آفلاین، لایهٔ اینترنت Nostr و سازگاری با bitchat.",
   "seo.faq.breadcrumb": "پرسش‌های متداول",
-
-  "seo.blogs.title": "بلاگ — Airhop",
-  "seo.blogs.description": "نوشته‌هایی دربارهٔ شبکه‌های مش، حریم خصوصی و نرم‌افزار آفلاین‌محور.",
-  "seo.blogs.breadcrumb": "بلاگ",
 
   "seo.brand.title": "بستهٔ برند — Airhop",
   "seo.brand.description":

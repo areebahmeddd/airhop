@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "ہوم پر واپس",
   "common.last_updated": "آخری تازہ کاری: {date}",
+  "common.swipe": "دیکھنے کے لیے سوائپ کریں",
 
   "nav.aria": "بنیادی",
   "nav.home": "Airhop ہوم",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "فن تعمیر",
-  "footer.link.blogs": "بلاگ",
+  "footer.link.brand": "برانڈ کٹ",
   "footer.link.faq": "عام سوالات",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -137,7 +138,6 @@ const strings: Strings = {
   "home.how.reach.title": "اور دور تک",
   "home.how.reach.line":
     "جب انٹرنیٹ ہو تو Nostr ریلے اسی گفتگو کو اور دور تک لے جاتے ہیں، چاہیں تو Tor کے ذریعے۔",
-  "home.how.swipe": "دیکھنے کے لیے سوائپ کریں",
   "home.how.diagram": "BLE میش · مقامی آلہ سے آلہ نیٹ ورک",
   "home.how.legend.node": "BLE میش نوڈ (آف لائن)",
   "home.how.legend.relay": "کئی چھلانگوں والی ترسیل (Noise XX خفیہ کاری)",
@@ -306,10 +306,6 @@ const strings: Strings = {
   "page.faq.contact":
     "جن سوالوں کے جواب یہاں نہیں، انہیں {email} پر بھیجا جا سکتا ہے یا {github} پر بحث کھول کر پوچھا جا سکتا ہے۔",
 
-  "page.blogs.eyebrow": "بلاگ",
-  "page.blogs.title": "جلد آ رہا ہے",
-  "page.blogs.body": "میش نیٹ ورکنگ، رازداری اور آف لائن پہلے والے سافٹ ویئر پر تحریریں۔",
-
   "page.brand.eyebrow": "برانڈ",
   "page.brand.title": "برانڈ کٹ",
   "page.brand.meta":
@@ -342,10 +338,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Airhop کی Bluetooth میش پیغام رسانی، خفیہ کاری، آف لائن ادائیگیوں، Nostr انٹرنیٹ تہہ اور bitchat سے ہم آہنگی کے بارے میں جوابات۔",
   "seo.faq.breadcrumb": "عام سوالات",
-
-  "seo.blogs.title": "بلاگ — Airhop",
-  "seo.blogs.description": "میش نیٹ ورکنگ، رازداری اور آف لائن پہلے والے سافٹ ویئر پر تحریریں۔",
-  "seo.blogs.breadcrumb": "بلاگ",
 
   "seo.brand.title": "برانڈ کٹ — Airhop",
   "seo.brand.description":

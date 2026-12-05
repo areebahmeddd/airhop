@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "হোমে ফিরুন",
   "common.last_updated": "সর্বশেষ হালনাগাদ: {date}",
+  "common.swipe": "দেখতে সোয়াইপ করুন",
 
   "nav.aria": "প্রধান",
   "nav.home": "Airhop হোম",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "আর্কিটেকচার",
-  "footer.link.blogs": "ব্লগ",
+  "footer.link.brand": "ব্র্যান্ড কিট",
   "footer.link.faq": "সাধারণ প্রশ্ন",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -137,7 +138,6 @@ const strings: Strings = {
   "home.how.reach.title": "আরও দূরে পৌঁছানো",
   "home.how.reach.line":
     "ইন্টারনেট থাকলে Nostr রিলে একই কথাবার্তা আরও দূরে নিয়ে যায়, চাইলে Tor-এর মধ্য দিয়ে।",
-  "home.how.swipe": "দেখতে সোয়াইপ করুন",
   "home.how.diagram": "BLE মেশ · স্থানীয় পিয়ার-টু-পিয়ার নেটওয়ার্ক",
   "home.how.legend.node": "BLE মেশ নোড (অফলাইন)",
   "home.how.legend.relay": "বহু-হপ রিলে (Noise XX দিয়ে এনক্রিপ্ট করা)",
@@ -297,10 +297,6 @@ const strings: Strings = {
   "page.faq.contact":
     "এখানে উত্তর নেই এমন প্রশ্ন {email}-এ পাঠানো যায়, কিংবা {github}-এ আলোচনা খুলে তোলা যায়।",
 
-  "page.blogs.eyebrow": "ব্লগ",
-  "page.blogs.title": "শীঘ্রই আসছে",
-  "page.blogs.body": "মেশ নেটওয়ার্কিং, গোপনীয়তা আর অফলাইন-প্রথম সফটওয়্যার নিয়ে লেখা।",
-
   "page.brand.eyebrow": "ব্র্যান্ড",
   "page.brand.title": "ব্র্যান্ড কিট",
   "page.brand.meta":
@@ -333,10 +329,6 @@ const strings: Strings = {
   "seo.faq.description":
     "Airhop-এর ব্লুটুথ মেশ বার্তা, এনক্রিপশন, অফলাইন পেমেন্ট, Nostr ইন্টারনেট স্তর আর bitchat সঙ্গতি নিয়ে উত্তর।",
   "seo.faq.breadcrumb": "সাধারণ প্রশ্ন",
-
-  "seo.blogs.title": "ব্লগ — Airhop",
-  "seo.blogs.description": "মেশ নেটওয়ার্কিং, গোপনীয়তা আর অফলাইন-প্রথম সফটওয়্যার নিয়ে লেখা।",
-  "seo.blogs.breadcrumb": "ব্লগ",
 
   "seo.brand.title": "ব্র্যান্ড কিট — Airhop",
   "seo.brand.description":
