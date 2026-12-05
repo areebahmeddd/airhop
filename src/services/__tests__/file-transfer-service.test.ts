@@ -669,6 +669,7 @@ describe("a file still in a Bluetooth queue", () => {
 
   function makeQueuedService(
     queues: () => { linkID: string; depth: number }[],
+    hasFanoutLink?: () => boolean,
   ) {
     const unicast = jest.fn().mockResolvedValue(true);
     const service = new FileTransferService(
@@ -682,6 +683,7 @@ describe("a file still in a Bluetooth queue", () => {
       undefined,
       undefined,
       queues,
+      hasFanoutLink,
     );
     return { service, unicast };
   }
@@ -775,11 +777,14 @@ describe("a file still in a Bluetooth queue", () => {
 
   // A room file reaches every neighbor: one walking away mid-send costs only
   // their copy, and the file fails only once no link is left carrying it.
-  it("fails a room file only when its last Bluetooth link drops", async () => {
-    const { service } = makeQueuedService(() => [
-      { linkID: "c:A", depth: DEPTH },
-      { linkID: "c:B", depth: DEPTH },
-    ]);
+  it("fails a room file only when its last link drops", async () => {
+    const { service } = makeQueuedService(
+      () => [
+        { linkID: "c:A", depth: DEPTH },
+        { linkID: "c:B", depth: DEPTH },
+      ],
+      () => false,
+    );
     const outcome = jest.fn();
     service.sendBytes(FILE, META, "#bluetooth", outcome);
     await tick(service.pendingCount);
@@ -788,6 +793,37 @@ describe("a file still in a Bluetooth queue", () => {
     expect(outcome).not.toHaveBeenCalled();
     service.onLinkGone("c:B");
     expect(outcome).toHaveBeenCalledWith(false);
+  });
+
+  // The LAN neighbor's copy needs no Bluetooth queue, and failing the file
+  // would drop the fragments still owed to it.
+  it("keeps a room file going for a LAN neighbor once the last Bluetooth one leaves", async () => {
+    const broadcast = jest.fn().mockResolvedValue(true);
+    let queues = [{ linkID: "c:A", depth: 3 }];
+    const service = new FileTransferService(
+      IDENTITY,
+      broadcast,
+      jest.fn().mockResolvedValue(true),
+      (peerID) => peerID,
+      SEAL,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      () => queues,
+      () => true,
+    );
+    const outcome = jest.fn();
+    service.sendBytes(FILE, META, "#bluetooth", outcome);
+    await tick(2);
+
+    service.onLinkGone("c:A");
+    queues = [];
+    expect(outcome).not.toHaveBeenCalled();
+    expect(service.pendingCount).toBeGreaterThan(0);
+    await tick(service.pendingCount);
+    expect(service.pendingCount).toBe(0);
+    expect(outcome).toHaveBeenCalledWith(true);
   });
 
   // Wi-Fi Aware and LAN write to a socket with no queue to lose, so the

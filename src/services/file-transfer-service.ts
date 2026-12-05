@@ -296,6 +296,7 @@ export class FileTransferService {
   private readonly getDegree: () => number;
   private readonly ackPrivateFile?: AckPrivateFileFn;
   private readonly bleQueuesFor?: BleQueuesFn;
+  private readonly hasFanoutLink?: () => boolean;
   // Hands a finished live stream's file to the row the stream left; true when
   // it took the row. Set by mesh-service once live video is running.
   absorbLiveVideo?: (
@@ -328,6 +329,9 @@ export class FileTransferService {
     getDegree: () => number = () => 0,
     ackPrivateFile?: AckPrivateFileFn,
     bleQueuesFor?: BleQueuesFn,
+    // Whether any link a room file goes down is still open, on any transport,
+    // asked once a closed link is gone from it. Absent, none is.
+    hasFanoutLink?: () => boolean,
   ) {
     this.identity = identity;
     this.broadcast = broadcast;
@@ -339,6 +343,7 @@ export class FileTransferService {
     this.getDegree = getDegree;
     this.ackPrivateFile = ackPrivateFile;
     this.bleQueuesFor = bleQueuesFor;
+    this.hasFanoutLink = hasFanoutLink;
   }
 
   // Receive a fully reassembled FILE_TRANSFER packet from the fragment layer.
@@ -712,16 +717,21 @@ export class FileTransferService {
   // A link closed. Its native queue went with it, so a DM that still had
   // fragments waiting in it fails, and the bubble offers Retry rather than
   // claiming a file the far side never finished. A room file fails only when
-  // no Bluetooth link is left carrying it: one neighbor walking away mid-send
-  // must not cost everyone else theirs. A link whose share has drained took
-  // everything it was given.
+  // no link of any kind is left carrying it: one neighbor walking away
+  // mid-send must not cost everyone else theirs, and a Wi-Fi Aware or LAN
+  // neighbor still takes the rest once the last Bluetooth one has gone. A link
+  // whose share has drained took everything it was given.
   onLinkGone(linkID: string): void {
     const now = Date.now();
     for (const [transferId, tx] of [...this.outbound]) {
       const drainsBy = tx.drainsBy.get(linkID);
       if (drainsBy === undefined || now >= drainsBy) continue;
       tx.drainsBy.delete(linkID);
-      if (tx.isDM || tx.drainsBy.size === 0) this.failTransfer(transferId);
+      if (tx.isDM) {
+        this.failTransfer(transferId);
+      } else if (tx.drainsBy.size === 0 && this.hasFanoutLink?.() !== true) {
+        this.failTransfer(transferId);
+      }
     }
   }
 

@@ -1162,6 +1162,7 @@ export class MeshService {
           depth: this.links.queueDepth(linkID),
         }));
       },
+      () => this.links.fanoutLinks().length > 0,
     );
 
     this.router = new MessageRouter(
@@ -2015,8 +2016,9 @@ export class MeshService {
     // Pongs are limited per link, so the entry goes with it; otherwise one
     // stays for every link ever pinged over.
     this.lastPongAtByLink.delete(linkID);
-    this.fileXfer.onLinkGone(linkID);
     const peerID = this.links.close(linkID);
+    // After the close, so a room file asks about the links left without it.
+    this.fileXfer.onLinkGone(linkID);
     if (peerID === undefined) return;
     this.registry.markIndirect(peerID);
     usePeerStore.getState().setDirect(peerID, false);
