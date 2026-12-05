@@ -2,7 +2,7 @@
 
 > Loaded by GitHub Copilot for every session in this repository. It points to the project's agent guide rather than repeating it.
 
-**Airhop** is a React Native (Expo bare workflow) iOS and Android app for offline-first, end-to-end encrypted messaging over a Bluetooth mesh, wire-compatible with bitchat.
+**Airhop** is a React Native (Expo bare workflow) iOS and Android app for encrypted peer-to-peer messaging over a Bluetooth mesh, wire-compatible with bitchat.
 
 ## Before Any Suggestion
 

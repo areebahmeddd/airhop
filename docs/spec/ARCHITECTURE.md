@@ -22,7 +22,7 @@ How Airhop fits together and why each layer is built the way it is. Read it befo
 
 ## 1. At a Glance
 
-Airhop is offline-first, end-to-end encrypted messaging over a Bluetooth mesh, with Wi-Fi Aware and LAN links beside it, Nostr for internet reach, embedded Tor and a Cashu wallet.
+Airhop is encrypted peer-to-peer messaging over a Bluetooth mesh, with Wi-Fi Aware and LAN links beside it, Nostr for internet reach, embedded Tor and a Cashu wallet.
 
 ### Ground rules
 

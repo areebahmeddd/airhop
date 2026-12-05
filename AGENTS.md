@@ -4,7 +4,7 @@
 
 ## What You're Working In
 
-**Airhop** is a React Native app (Expo bare workflow, New Architecture) for iOS and Android: offline-first, end-to-end encrypted messaging over a Bluetooth mesh, with Wi-Fi Aware and LAN links, Nostr for internet reach, embedded Tor, and a Cashu wallet. It is wire-compatible with bitchat, so Airhop and bitchat phones talk to each other over BLE with no configuration.
+**Airhop** is a React Native app (Expo bare workflow, New Architecture) for iOS and Android: encrypted peer-to-peer messaging over a Bluetooth mesh, with Wi-Fi Aware and LAN links, Nostr for internet reach, embedded Tor, and a Cashu wallet. It is wire-compatible with bitchat, so Airhop and bitchat phones talk to each other over BLE with no configuration.
 
 The bitchat reference implementations are **not part of this repository**. Clone them into `bitchat/` yourself, which is where every path in this guide, `.github/agents/` and `.github/skills/` expects them:
 

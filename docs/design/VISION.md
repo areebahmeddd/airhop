@@ -4,16 +4,15 @@
 
 ## What Is Airhop
 
-Airhop is an iOS and Android app for private, offline-first, peer-to-peer messaging over a Bluetooth mesh, with Nostr for internet reach and Cashu for offline ecash payments.
+Airhop is an iOS and Android app for encrypted peer-to-peer messaging over a Bluetooth mesh, with Nostr for internet reach and Cashu for offline ecash payments.
 
 It builds on [bitchat](https://github.com/permissionlesstech/bitchat) and shares its BLE wire protocol, service UUIDs, security model and Nostr transport, so the two apps join one mesh. Airhop adds:
 
 - One TypeScript codebase in place of two native apps that drift apart and break cross-platform compatibility
 - Two Wi-Fi transports beside Bluetooth: Wi-Fi Aware as the same-platform fast path, and LAN over mDNS and TCP, which carries the mesh between an iPhone and an Android as no direct-Wi-Fi stack can
+- Double Ratchet on live DMs, so every message has its own key, and one-time prekeys for mail left with a courier on both platforms, so waiting mail survives a key leaking later
 - Bridges and pluggable transports on top of Tor, so the internet half still works where Tor itself is blocked; bitchat routes through Tor but has neither
 - A full Cashu wallet, not a token decoder: balances, mints, Lightning in and out, and value moving device to device with no internet
-- Double Ratchet on live DMs, so every message has its own key, and one-time prekeys for mail left with a courier on both platforms, so waiting mail survives a key leaking later
-- Video that plays inline; bitchat carries it across the wire but opens it on neither platform
 - An interface built for people who are not us, in 35 languages, with QR contact exchange and names derived from keys
 
 The full comparison is in [`ROADMAP.md`](ROADMAP.md), section 1.

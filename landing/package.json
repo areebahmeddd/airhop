@@ -1,7 +1,7 @@
 {
   "name": "airhop-landing",
   "version": "1.0.0",
-  "description": "Landing page for Airhop, a private offline-first peer-to-peer messaging app over Bluetooth mesh.",
+  "description": "Landing page for Airhop, an encrypted peer-to-peer messaging app over Bluetooth mesh.",
   "keywords": [
     "airhop",
     "bluetooth",

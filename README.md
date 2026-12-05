@@ -38,10 +38,11 @@
 
 <br />
 
-Airhop is an iOS + Android app (macOS and Windows coming soon) for private, offline-first peer-to-peer communication over [Bluetooth mesh](https://en.wikipedia.org/wiki/Mesh_networking) networks, with [Nostr](https://nostr.org) internet bridging and [Cashu](https://cashu.space) [ecash](https://en.wikipedia.org/wiki/Ecash) payments. **Our mission is to make censorship-resistant communication available to anyone: during natural disasters, internet blackouts, mass protests, or any situation where networks are unavailable, surveilled, or shut down.**
+Airhop is an iOS + Android app (macOS and Windows coming soon) for encrypted peer-to-peer communication over [Bluetooth mesh](https://en.wikipedia.org/wiki/Mesh_networking) networks, with [Nostr](https://nostr.org) internet bridging and [Cashu](https://cashu.space) [ecash](https://en.wikipedia.org/wiki/Ecash) payments. **Our mission is to make censorship-resistant communication available to anyone: during natural disasters, internet blackouts, mass protests, or any situation where networks are unavailable, surveilled, or shut down.**
 
 I built this at a 24-hour hackathon (July 2026) during my final year of undergrad, on top of the foundation of [bitchat](https://bitchat.free). It uses the same [BLE wire protocol](docs/spec/PROTOCOLS.md) and [service UUIDs](docs/spec/PROTOCOLS.md#1-ble-identifiers), so phones running Airhop automatically discover and join the same mesh as nearby phones running bitchat, relay messages, and exchange DMs with zero setup. It also adds:
 
+- [Wi-Fi Aware](https://wi-fi.org/discover-wi-fi/wi-fi-aware) and [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) LAN links beyond Bluetooth
 - [Double Ratchet](https://signal.org/docs/specifications/doubleratchet) forward secrecy for direct messages
 - [Tor](https://www.torproject.org) built in, with obfs4, Snowflake and WebTunnel bridges
 - A dedicated Cashu wallet for offline ecash payments
@@ -79,15 +80,15 @@ Read the [Airhop whitepaper](docs/paper/airhop/airhop-whitepaper.pdf) for the fu
 |                   | Transfer to a new phone   | Scan a code on the new phone and your identity, chats and wallet move across the local network; the old phone erases itself                             |
 |                   | Panic wipe                | Triple-tap instantly erases keys and local messages (nuke your account)                                                                                 |
 | 🕸️ **Networking** | Bluetooth mesh            | Communicate with nearby devices without internet                                                                                                        |
-|                   | LAN mesh                  | Run the whole mesh over a shared Wi-Fi network or a phone hotspot, discovered by mDNS. Works iPhone to Android, unlike Wi-Fi Aware                      |
-|                   | Wi-Fi Aware               | Faster file transfers between two Android devices, or two iPhones. Not across platforms                                                                 |
 |                   | Multi-hop routing         | Messages automatically relay across nearby devices (up to 7 hops)                                                                                       |
+|                   | Wi-Fi Aware               | Faster file transfers between two Android devices, or two iPhones. Not across platforms                                                                 |
+|                   | LAN mesh                  | Run the whole mesh over a shared Wi-Fi network or a phone hotspot, discovered by mDNS. Works iPhone to Android, unlike Wi-Fi Aware                      |
 |                   | Relay nodes               | [Airlink](https://github.com/areebahmeddd/airlink) turns an ESP32 board into a relay that extends the mesh where nobody stands, with LoRa to link nodes |
 |                   | bitchat compatibility     | Airhop nodes communicate directly with bitchat on iOS and Android                                                                                       |
 | 🌐 **Internet**   | Internet fallback         | DMs and channels keep flowing over Nostr relays when a user moves out of Bluetooth range                                                                |
 |                   | Geo-relay discovery       | Discover location-based channels across hundreds of distributed Nostr relays                                                                            |
-|                   | Internet gateway          | Lend your connection to a nearby offline phone so it can still reach the location (geohash) channels                                                    |
 |                   | Mesh bridge               | Link this area's public #bluetooth chat with another out-of-range Bluetooth crowd over the internet                                                     |
+|                   | Internet gateway          | Lend your connection to a nearby offline phone so it can still reach the location (geohash) channels                                                    |
 |                   | Tor integration           | Route Nostr traffic through Tor, with obfs4, Snowflake and WebTunnel bridges where Tor itself is blocked                                                |
 
 ## Optional Features
