@@ -21,6 +21,24 @@ describe("noise-payload", () => {
       expect(NoisePayloadType.READ_RECEIPT).toBe(0x02);
       expect(NoisePayloadType.DELIVERED).toBe(0x03);
     });
+
+    // bitchat allocates forward from below 0x50, so an Airhop-only type
+    // below that line is one bitchat may later give another meaning.
+    it("keeps every Airhop-only type at 0x50 or above", () => {
+      const airhopOnly = [
+        NoisePayloadType.LOCATION_PIN,
+        NoisePayloadType.RING,
+        NoisePayloadType.RING_ACK,
+        NoisePayloadType.RING_REFUSED,
+        NoisePayloadType.NOSTR_KEY,
+        NoisePayloadType.RATCHET_MESSAGE,
+        NoisePayloadType.LAN_ENDPOINT,
+        NoisePayloadType.DM_PREKEYS,
+        NoisePayloadType.CONTACT_CARD,
+      ];
+      for (const type of airhopOnly) expect(type).toBeGreaterThanOrEqual(0x50);
+      expect(NoisePayloadType.CONTACT_CARD).toBe(0x58);
+    });
   });
 
   // The byte-for-byte vector is under "the courier envelope plaintext" below,
