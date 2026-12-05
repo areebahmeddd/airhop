@@ -567,11 +567,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.online,
       fontWeight: FontWeight.medium,
     },
-    comingSoon: {
-      fontSize: FontSize.sm,
-      color: Colors.textMuted,
-      fontWeight: FontWeight.medium,
-    },
     sheet: {
       width: "100%",
       paddingHorizontal: Spacing.xl,

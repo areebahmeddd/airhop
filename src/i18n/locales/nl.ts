@@ -1947,7 +1947,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Terug",
-  "settings.coming_soon": "Binnenkort",
   "settings.opens_externally": "{label}, opent buiten de app",
   "settings.peer_id": "Peer-ID",
   "settings.share_peer_id": "Deel je peer-ID",
@@ -1992,7 +1991,6 @@ export const strings: Strings = {
   "settings.group.internet": "Internet",
   "settings.group.nearby": "In de buurt",
   "settings.group.sync": "Synchronisatie",
-  "settings.group.features": "Functies",
   "settings.group.messages": "Berichten",
   "settings.group.local": "Lokaal",
   "settings.group.media": "Media",
@@ -2060,8 +2058,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Verzenden ongedaan maken",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "Portemonnee",
   "settings.general.undo_a11y": "Verzenden ongedaan maken: {value}",
   "settings.general.quality_a11y": "Uploadkwaliteit op {value} zetten",
   "settings.general.undo_desc":
@@ -2080,14 +2076,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "Evenwicht tussen detail en snelheid",
   "settings.general.quality_high": "Hoog",
   "settings.general.quality_high_desc": "Behoudt de meeste details",
-  "settings.general.feature_wallet_desc":
-    "Stuur Cashu-ecash van peer naar peer over de mesh",
-  "settings.general.feature_wallet_a11y": "Portemonnee (altijd aan)",
-  "settings.general.feature_ai_desc":
-    "Privéassistent op het toestel zelf, zonder netwerkoproepen",
-  "settings.general.feature_feeds": "Feeds",
-  "settings.general.feature_feeds_desc":
-    "Lees en plaats berichten op Bluesky- en Mastodon-feeds",
   "settings.general.show_media": "Media automatisch tonen",
   "settings.general.show_media_desc":
     "Foto’s en video’s verschijnen in de chat, of blijven achter een tik",

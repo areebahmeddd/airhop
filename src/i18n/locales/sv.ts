@@ -1917,7 +1917,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Tillbaka",
-  "settings.coming_soon": "Kommer snart",
   "settings.opens_externally": "{label}, öppnas utanför appen",
   "settings.peer_id": "Peer-ID",
   "settings.share_peer_id": "Dela ditt peer-ID",
@@ -1962,7 +1961,6 @@ export const strings: Strings = {
   "settings.group.internet": "Internet",
   "settings.group.nearby": "I närheten",
   "settings.group.sync": "Synk",
-  "settings.group.features": "Funktioner",
   "settings.group.messages": "Meddelanden",
   "settings.group.local": "Lokalt",
   "settings.group.media": "Media",
@@ -2028,8 +2026,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Ångra sändning",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "Plånbok",
   "settings.general.undo_a11y": "Ångra sändning: {value}",
   "settings.general.quality_a11y": "Ställ in uppladdningskvalitet på {value}",
   "settings.general.undo_desc":
@@ -2048,14 +2044,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "Balans mellan detaljer och snabbhet",
   "settings.general.quality_high": "Hög",
   "settings.general.quality_high_desc": "Behåller mest detaljer",
-  "settings.general.feature_wallet_desc":
-    "Skicka Cashu-ecash direkt mellan enheter över meshen",
-  "settings.general.feature_wallet_a11y": "Plånbok (alltid på)",
-  "settings.general.feature_ai_desc":
-    "Privat assistent på enheten, inga nätverksanrop",
-  "settings.general.feature_feeds": "Flöden",
-  "settings.general.feature_feeds_desc":
-    "Läs och posta i flöden på Bluesky och Mastodon",
   "settings.general.show_media": "Visa media automatiskt",
   "settings.general.show_media_desc":
     "Foton och videor visas i chatten, eller ligger kvar bakom en tryckning",

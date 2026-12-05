@@ -1925,7 +1925,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Повернутися",
-  "settings.coming_soon": "Незабаром",
   "settings.opens_externally": "{label}, відкривається поза застосунком",
   "settings.peer_id": "Ідентифікатор піра",
   "settings.share_peer_id": "Поділитися своїм ідентифікатором піра",
@@ -1971,7 +1970,6 @@ export const strings: Strings = {
   "settings.group.internet": "Інтернет",
   "settings.group.nearby": "Поблизу",
   "settings.group.sync": "Синхронізація",
-  "settings.group.features": "Функції",
   "settings.group.messages": "Повідомлення",
   "settings.group.local": "Локально",
   "settings.group.media": "Медіа",
@@ -2038,8 +2036,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Скасування надсилання",
-  "settings.general.feature_ai": "ШІ",
-  "settings.general.feature_wallet": "Гаманець",
   "settings.general.undo_a11y": "Скасування надсилання: {value}",
   "settings.general.quality_a11y": "Установити якість вивантаження на {value}",
   "settings.general.undo_desc":
@@ -2058,14 +2054,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "Рівновага деталей і швидкості",
   "settings.general.quality_high": "Висока",
   "settings.general.quality_high_desc": "Зберігає найбільше деталей",
-  "settings.general.feature_wallet_desc":
-    "Надсилайте Cashu ecash від піра до піра через mesh",
-  "settings.general.feature_wallet_a11y": "Гаманець (завжди увімкнено)",
-  "settings.general.feature_ai_desc":
-    "Приватний помічник на пристрої, без звернень до мережі",
-  "settings.general.feature_feeds": "Стрічки",
-  "settings.general.feature_feeds_desc":
-    "Читайте стрічки Bluesky і Mastodon та дописуйте в них",
   "settings.general.show_media": "Показувати медіа автоматично",
   "settings.general.show_media_desc":
     "Фото й відео з’являються в чаті або лишаються за одним дотиком",

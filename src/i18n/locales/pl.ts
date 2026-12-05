@@ -1939,7 +1939,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Wstecz",
-  "settings.coming_soon": "Wkrótce",
   "settings.opens_externally": "{label}, otwiera się poza aplikacją",
   "settings.peer_id": "Identyfikator peera",
   "settings.share_peer_id": "Udostępnij swój identyfikator peera",
@@ -1985,7 +1984,6 @@ export const strings: Strings = {
   "settings.group.internet": "Internet",
   "settings.group.nearby": "W pobliżu",
   "settings.group.sync": "Synchronizacja",
-  "settings.group.features": "Funkcje",
   "settings.group.messages": "Wiadomości",
   "settings.group.local": "Lokalnie",
   "settings.group.media": "Multimedia",
@@ -2051,8 +2049,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Cofanie wysyłki",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "Portfel",
   "settings.general.undo_a11y": "Cofanie wysyłki: {value}",
   "settings.general.quality_a11y": "Ustaw jakość przesyłania na {value}",
   "settings.general.undo_desc":
@@ -2072,14 +2068,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "Równowaga szczegółów i szybkości",
   "settings.general.quality_high": "Wysoka",
   "settings.general.quality_high_desc": "Zachowuje najwięcej szczegółów",
-  "settings.general.feature_wallet_desc":
-    "Wysyłaj ecash Cashu bezpośrednio przez sieć mesh",
-  "settings.general.feature_wallet_a11y": "Portfel (zawsze włączony)",
-  "settings.general.feature_ai_desc":
-    "Prywatny asystent na urządzeniu, bez odwołań do sieci",
-  "settings.general.feature_feeds": "Kanały społecznościowe",
-  "settings.general.feature_feeds_desc":
-    "Czytaj i publikuj w kanałach Bluesky i Mastodona",
   "settings.general.show_media": "Pokazuj multimedia automatycznie",
   "settings.general.show_media_desc":
     "Zdjęcia i filmy pojawiają się w czacie albo czekają na dotknięcie",

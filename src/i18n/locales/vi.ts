@@ -1915,7 +1915,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Quay lại",
-  "settings.coming_soon": "Sắp có",
   "settings.opens_externally": "{label}, mở bên ngoài ứng dụng",
   "settings.peer_id": "ID nút mạng",
   "settings.share_peer_id": "Chia sẻ ID nút mạng của bạn",
@@ -1959,7 +1958,6 @@ export const strings: Strings = {
   "settings.group.internet": "Internet",
   "settings.group.nearby": "Ở gần",
   "settings.group.sync": "Đồng bộ",
-  "settings.group.features": "Tính năng",
   "settings.group.messages": "Tin nhắn",
   "settings.group.local": "Nội bộ",
   "settings.group.media": "Phương tiện",
@@ -2025,8 +2023,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Hoàn tác gửi",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "Ví",
   "settings.general.undo_a11y": "Hoàn tác gửi: {value}",
   "settings.general.quality_a11y": "Đặt chất lượng tải lên thành {value}",
   "settings.general.undo_desc":
@@ -2045,14 +2041,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "Cân bằng giữa chi tiết và tốc độ",
   "settings.general.quality_high": "Cao",
   "settings.general.quality_high_desc": "Giữ được nhiều chi tiết nhất",
-  "settings.general.feature_wallet_desc":
-    "Gửi ecash Cashu ngang hàng qua mạng lưới",
-  "settings.general.feature_wallet_a11y": "Ví (luôn bật)",
-  "settings.general.feature_ai_desc":
-    "Trợ lý riêng tư chạy ngay trên máy, không gọi mạng",
-  "settings.general.feature_feeds": "Bảng tin",
-  "settings.general.feature_feeds_desc":
-    "Đọc và đăng lên bảng tin Bluesky và Mastodon",
   "settings.general.show_media": "Tự động hiện phương tiện",
   "settings.general.show_media_desc":
     "Ảnh và video hiện ngay trong cuộc trò chuyện, hoặc phải chạm mới hiện",

@@ -1792,7 +1792,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "ተመለስ",
-  "settings.coming_soon": "በቅርቡ ይመጣል",
   "settings.opens_externally": "{label}፣ ከመተግበሪያው ውጭ ይከፈታል",
   "settings.peer_id": "የአቻ መለያ",
   "settings.share_peer_id": "የአቻ መለያህን አጋራ",
@@ -1834,7 +1833,6 @@ export const strings: Strings = {
   "settings.group.internet": "ኢንተርኔት",
   "settings.group.nearby": "በአቅራቢያ",
   "settings.group.sync": "ማመሳሰል",
-  "settings.group.features": "ባህሪያት",
   "settings.group.messages": "መልእክቶች",
   "settings.group.local": "አካባቢያዊ",
   "settings.group.media": "ሚዲያ",
@@ -1894,8 +1892,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "መላክን መመለስ",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "ቦርሳ",
   "settings.general.undo_a11y": "መላክን መመለስ፦ {value}",
   "settings.general.quality_a11y": "የመጫኛ ጥራትን ወደ {value} አዘጋጅ",
   "settings.general.undo_desc":
@@ -1914,13 +1910,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "በዝርዝርና በፍጥነት መካከል ሚዛን",
   "settings.general.quality_high": "ከፍተኛ",
   "settings.general.quality_high_desc": "በጣም ብዙ ዝርዝር ይይዛል",
-  "settings.general.feature_wallet_desc": "በሜሽ ላይ ከአቻ ወደ አቻ Cashu ecash ላክ",
-  "settings.general.feature_wallet_a11y": "ቦርሳ (ሁልጊዜ በርቷል)",
-  "settings.general.feature_ai_desc":
-    "በመሣሪያው ላይ የሚሠራ የግል ረዳት፤ ምንም የአውታረ መረብ ጥሪ የለም",
-  "settings.general.feature_feeds": "ምግቦች",
-  "settings.general.feature_feeds_desc":
-    "የBluesky እና የMastodon ምግቦችን አንብብና ለጥፍ",
   "settings.general.show_media": "ሚዲያን በራስ-ሰር አሳይ",
   "settings.general.show_media_desc":
     "ፎቶዎችና ቪዲዮዎች በውይይቱ ውስጥ ይታያሉ፣ ወይም ከአንድ ንክኪ በኋላ ይቀራሉ",

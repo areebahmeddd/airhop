@@ -1924,7 +1924,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Geri dön",
-  "settings.coming_soon": "Yakında",
   "settings.opens_externally": "{label}, uygulamanın dışında açılır",
   "settings.peer_id": "Eş kimliği",
   "settings.share_peer_id": "Eş kimliğini paylaş",
@@ -1969,7 +1968,6 @@ export const strings: Strings = {
   "settings.group.internet": "İnternet",
   "settings.group.nearby": "Yakında",
   "settings.group.sync": "Eşitleme",
-  "settings.group.features": "Özellikler",
   "settings.group.messages": "Mesajlar",
   "settings.group.local": "Yerel",
   "settings.group.media": "Medya",
@@ -2033,8 +2031,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Göndermeyi geri alma",
-  "settings.general.feature_ai": "Yapay zekâ",
-  "settings.general.feature_wallet": "Cüzdan",
   "settings.general.undo_a11y": "Göndermeyi geri alma: {value}",
   "settings.general.quality_a11y": "Yükleme kalitesini {value} yap",
   "settings.general.undo_desc":
@@ -2054,14 +2050,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "Ayrıntı ve hız dengesi",
   "settings.general.quality_high": "Yüksek",
   "settings.general.quality_high_desc": "En çok ayrıntıyı korur",
-  "settings.general.feature_wallet_desc":
-    "Mesh üzerinden eşten eşe Cashu ecash gönder",
-  "settings.general.feature_wallet_a11y": "Cüzdan (her zaman açık)",
-  "settings.general.feature_ai_desc":
-    "Cihaz üzerinde çalışan özel yardımcı, ağ çağrısı yok",
-  "settings.general.feature_feeds": "Akışlar",
-  "settings.general.feature_feeds_desc":
-    "Bluesky ve Mastodon akışlarını oku ve buralara gönderi paylaş",
   "settings.general.show_media": "Medyayı otomatik göster",
   "settings.general.show_media_desc":
     "Fotoğraflar ve videolar sohbette görünür ya da bir dokunuşun ardında bekler",

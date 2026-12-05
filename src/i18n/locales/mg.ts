@@ -1985,7 +1985,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Miverina",
-  "settings.coming_soon": "Ho avy tsy ho ela",
   "settings.opens_externally": "{label}, misokatra ivelan'ny rindranasa",
   "settings.peer_id": "ID-n'ny teboka",
   "settings.share_peer_id": "Zarao ny ID-n'ny tebokanao",
@@ -2032,7 +2031,6 @@ export const strings: Strings = {
   "settings.group.internet": "Aterineto",
   "settings.group.nearby": "Akaiky",
   "settings.group.sync": "Fampifanarahana",
-  "settings.group.features": "Fiasa",
   "settings.group.messages": "Hafatra",
   "settings.group.local": "Eo an-toerana",
   "settings.group.media": "Media",
@@ -2100,8 +2098,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Foano ny fandefasana",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "Kitapom-bola",
   "settings.general.undo_a11y": "Foano ny fandefasana: {value}",
   "settings.general.quality_a11y": "Ataovy {value} ny kalitaon'ny fandefasana",
   "settings.general.undo_desc":
@@ -2123,14 +2119,6 @@ export const strings: Strings = {
   "settings.general.quality_high": "Avo",
   "settings.general.quality_high_desc":
     "Mitazona antsipiriany betsaka indrindra",
-  "settings.general.feature_wallet_desc":
-    "Mandefa ecash Cashu teboka mankamin'ny teboka amin'ny harato",
-  "settings.general.feature_wallet_a11y": "Kitapom-bola (mandeha foana)",
-  "settings.general.feature_ai_desc":
-    "Mpanampy manokana eo amin'ny fitaovana, tsy miantso tambajotra",
-  "settings.general.feature_feeds": "Fandaharana",
-  "settings.general.feature_feeds_desc":
-    "Vakio sy soraty ao amin'ny fandaharan'ny Bluesky sy ny Mastodon",
   "settings.general.show_media": "Asehoy ho azy ny media",
   "settings.general.show_media_desc":
     "Miseho ao amin'ny resaka ny sary sy ny horonan-tsary, na mijanona ao ambadiky ny fitsindriana",

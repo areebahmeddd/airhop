@@ -1903,7 +1903,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "واپس جائیں",
-  "settings.coming_soon": "جلد آ رہا ہے",
   "settings.opens_externally": "{label}، ایپ سے باہر کھلتا ہے",
   "settings.peer_id": "پیئر شناخت",
   "settings.share_peer_id": "اپنی پیئر شناخت شیئر کریں",
@@ -1947,7 +1946,6 @@ export const strings: Strings = {
   "settings.group.internet": "انٹرنیٹ",
   "settings.group.nearby": "قریب",
   "settings.group.sync": "ہم وقت سازی",
-  "settings.group.features": "خصوصیات",
   "settings.group.messages": "پیغامات",
   "settings.group.local": "مقامی",
   "settings.group.media": "میڈیا",
@@ -2012,8 +2010,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "بھیجنا واپس لینا",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "بٹوہ",
   "settings.general.undo_a11y": "بھیجنا واپس لینا: {value}",
   "settings.general.quality_a11y": "اپ لوڈ کا معیار {value} کریں",
   "settings.general.undo_desc":
@@ -2033,14 +2029,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "تفصیل اور رفتار کا توازن",
   "settings.general.quality_high": "زیادہ",
   "settings.general.quality_high_desc": "سب سے زیادہ تفصیل رکھتا ہے",
-  "settings.general.feature_wallet_desc":
-    "میش کے ذریعے پیئر سے پیئر Cashu ecash بھیجیں",
-  "settings.general.feature_wallet_a11y": "بٹوہ (ہمیشہ چالو)",
-  "settings.general.feature_ai_desc":
-    "آلے پر نجی معاون، کوئی نیٹ ورک رابطہ نہیں",
-  "settings.general.feature_feeds": "فیڈز",
-  "settings.general.feature_feeds_desc":
-    "Bluesky اور Mastodon کی فیڈز پڑھیں اور ان پر لکھیں",
   "settings.general.show_media": "میڈیا خودکار طور پر دکھائیں",
   "settings.general.show_media_desc":
     "تصاویر اور ویڈیوز چیٹ میں نظر آتی ہیں، یا ایک ٹچ کے پیچھے رہتی ہیں",

@@ -1929,7 +1929,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Назад",
-  "settings.coming_soon": "Скоро",
   "settings.opens_externally": "{label}, открывается вне приложения",
   "settings.peer_id": "Идентификатор узла",
   "settings.share_peer_id": "Поделиться своим идентификатором узла",
@@ -1975,7 +1974,6 @@ export const strings: Strings = {
   "settings.group.internet": "Интернет",
   "settings.group.nearby": "Поблизости",
   "settings.group.sync": "Синхронизация",
-  "settings.group.features": "Функции",
   "settings.group.messages": "Сообщения",
   "settings.group.local": "Локально",
   "settings.group.media": "Медиа",
@@ -2043,8 +2041,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Отмена отправки",
-  "settings.general.feature_ai": "ИИ",
-  "settings.general.feature_wallet": "Кошелёк",
   "settings.general.undo_a11y": "Отмена отправки: {value}",
   "settings.general.quality_a11y": "Установить качество загрузки: {value}",
   "settings.general.undo_desc":
@@ -2064,14 +2060,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "Баланс детализации и скорости",
   "settings.general.quality_high": "Высокое",
   "settings.general.quality_high_desc": "Сохраняет больше всего деталей",
-  "settings.general.feature_wallet_desc":
-    "Отправляйте ecash Cashu напрямую между устройствами по сети",
-  "settings.general.feature_wallet_a11y": "Кошелёк (всегда включён)",
-  "settings.general.feature_ai_desc":
-    "Приватный помощник на устройстве, без обращений к сети",
-  "settings.general.feature_feeds": "Ленты",
-  "settings.general.feature_feeds_desc":
-    "Читайте и публикуйте в лентах Bluesky и Mastodon",
   "settings.general.show_media": "Показывать медиа автоматически",
   "settings.general.show_media_desc":
     "Фото и видео появляются в чате или остаются за одним касанием",

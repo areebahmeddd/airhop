@@ -1792,7 +1792,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "返回",
-  "settings.coming_soon": "即將推出",
   "settings.opens_externally": "{label}，會在 App 外開啟",
   "settings.peer_id": "節點 ID",
   "settings.share_peer_id": "分享你的節點 ID",
@@ -1833,7 +1832,6 @@ export const strings: Strings = {
   "settings.group.internet": "網際網路",
   "settings.group.nearby": "附近",
   "settings.group.sync": "同步",
-  "settings.group.features": "功能",
   "settings.group.messages": "訊息",
   "settings.group.local": "本機",
   "settings.group.media": "媒體",
@@ -1893,8 +1891,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "收回傳送",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "錢包",
   "settings.general.undo_a11y": "收回傳送：{value}",
   "settings.general.quality_a11y": "把上傳品質設為 {value}",
   "settings.general.undo_desc":
@@ -1913,12 +1909,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "細節與速度兼顧",
   "settings.general.quality_high": "高",
   "settings.general.quality_high_desc": "保留最多細節",
-  "settings.general.feature_wallet_desc": "透過網狀網路點對點傳送 Cashu ecash",
-  "settings.general.feature_wallet_a11y": "錢包（永遠開啟）",
-  "settings.general.feature_ai_desc": "私密的裝置端助理，不發出任何網路請求",
-  "settings.general.feature_feeds": "動態消息",
-  "settings.general.feature_feeds_desc":
-    "閱讀 Bluesky 和 Mastodon 的動態消息並發文",
   "settings.general.show_media": "自動顯示媒體",
   "settings.general.show_media_desc":
     "照片和影片直接出現在聊天裡，或者點一下才顯示",

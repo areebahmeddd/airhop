@@ -1949,7 +1949,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Kembali",
-  "settings.coming_soon": "Akan datang",
   "settings.opens_externally": "{label}, dibuka di luar aplikasi",
   "settings.peer_id": "ID rakan",
   "settings.share_peer_id": "Kongsi ID rakan anda",
@@ -1994,7 +1993,6 @@ export const strings: Strings = {
   "settings.group.internet": "Internet",
   "settings.group.nearby": "Berdekatan",
   "settings.group.sync": "Penyegerakan",
-  "settings.group.features": "Ciri",
   "settings.group.messages": "Mesej",
   "settings.group.local": "Setempat",
   "settings.group.media": "Media",
@@ -2062,8 +2060,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Batalkan hantaran",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "Dompet",
   "settings.general.undo_a11y": "Batalkan hantaran: {value}",
   "settings.general.quality_a11y": "Tetapkan kualiti muat naik kepada {value}",
   "settings.general.undo_desc":
@@ -2084,14 +2080,6 @@ export const strings: Strings = {
     "Seimbang antara perincian dan kelajuan",
   "settings.general.quality_high": "Tinggi",
   "settings.general.quality_high_desc": "Mengekalkan perincian paling banyak",
-  "settings.general.feature_wallet_desc":
-    "Hantar ecash Cashu antara rakan melalui mesh",
-  "settings.general.feature_wallet_a11y": "Dompet (sentiasa hidup)",
-  "settings.general.feature_ai_desc":
-    "Pembantu peribadi pada peranti, tanpa panggilan rangkaian",
-  "settings.general.feature_feeds": "Suapan",
-  "settings.general.feature_feeds_desc":
-    "Baca dan hantar kiriman ke suapan Bluesky dan Mastodon",
   "settings.general.show_media": "Tunjuk media secara automatik",
   "settings.general.show_media_desc":
     "Gambar dan video muncul dalam sembang, atau menunggu di sebalik satu ketikan",
