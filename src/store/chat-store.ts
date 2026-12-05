@@ -263,9 +263,9 @@ interface ChatState {
   // the thread header, the contact sheet), because those all resolve from the
   // pubkey alone and the pubkey does not know it.
   //
-  // Recorded when a conversation with them opens, which is both the moment the
-  // name is in hand and the only reason to keep it. Bounded by conversations
-  // rather than by everyone ever seen in a cell.
+  // Recorded when a conversation with them opens either way, and kept current
+  // as they post in the cell: the conversation is the only reason to keep it.
+  // Bounded by conversations rather than by everyone ever seen in a cell.
   geoDmNames: Record<string, string>;
   // How far a contact-card exchange has got in a location DM, keyed by their
   // per-cell pubkey.

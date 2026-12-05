@@ -18,6 +18,7 @@ import { useChatStore } from "@store/chat-store";
 import { useMeshStateStore } from "@store/mesh-state-store";
 import { useOutboxStore } from "@store/outbox-store";
 import { resolveDisplayName } from "@utils/peer-display-name";
+import { finalizeEvent, type Event as NostrEvent } from "nostr-tools";
 import { GeohashChannelService } from "../geohash-channel-service";
 
 // The position the service resolves cells from. Driven per test so "we have no
@@ -724,5 +725,96 @@ describe("a receipt for a geo DM", () => {
     ).handleGeoDm(bobPublished[0], GEOHASH);
 
     expect(useOutboxStore.getState().pending).toHaveLength(0);
+  });
+});
+
+// Someone who has posted in the cell and then writes to us: the conversation
+// carries the name their posts carried, and follows it when they rename, as
+// bitchat-ios does. A presence heartbeat carries no name and changes nothing.
+describe("the name of a location peer who writes first", () => {
+  const GEOHASH = "u4pruy";
+  // Teleported, so it subscribes with a fixed geohash and no location fix.
+  const CHANNEL = `geohash:${GEOHASH}`;
+
+  async function meetAlice() {
+    useChatStore.getState().clearAll();
+    let onCellEvent: ((event: NostrEvent) => void) | null = null;
+    const bobClient = {
+      ...mockClient([]),
+      subscribe: (
+        filters: { kinds?: number[] }[],
+        onEvent: (event: NostrEvent) => void,
+      ) => {
+        if (filters[0]?.kinds?.includes(20000) === true) onCellEvent = onEvent;
+        return { close: () => undefined };
+      },
+    } as unknown as NostrClient;
+    const bobSigning = ed25519.utils.randomSecretKey();
+    const bob = new GeohashChannelService(bobClient, bobSigning, "bob");
+    useChatStore.getState().addChannel(CHANNEL);
+    await bob.refresh();
+
+    const aliceSigning = ed25519.utils.randomSecretKey();
+    const aliceKey = deriveGeohashIdentity(
+      deriveGeohashSeed(aliceSigning),
+      GEOHASH,
+    );
+    const post = (kind: number, nick?: string): void => {
+      const tags = [["g", GEOHASH]];
+      if (nick !== undefined) tags.push(["n", nick]);
+      onCellEvent!(
+        finalizeEvent(
+          {
+            kind,
+            created_at: Math.floor(Date.now() / 1000),
+            tags,
+            content: kind === 20000 ? "hi all" : "",
+          },
+          aliceKey.privKey,
+        ),
+      );
+    };
+    const sent: { content: string; pubkey: string }[] = [];
+    const alice = new GeohashChannelService(
+      mockClient(sent),
+      aliceSigning,
+      "alice",
+    );
+    const bobCell = deriveGeohashIdentity(
+      deriveGeohashSeed(bobSigning),
+      GEOHASH,
+    ).pubKeyHex;
+    const dm = (id: string): void => {
+      alice.sendGeoDm(GEOHASH, bobCell, id, "hello bob");
+      (
+        bob as unknown as { handleGeoDm: (e: unknown, g: string) => void }
+      ).handleGeoDm(sent[sent.length - 1], GEOHASH);
+    };
+    const aliceID = `nostr_${aliceKey.pubKeyHex}`;
+    return { post, dm, aliceID, tail: aliceKey.pubKeyHex.slice(-4) };
+  }
+
+  it("names their first message with the name the cell knows", async () => {
+    const { post, dm, aliceID, tail } = await meetAlice();
+    post(20000, "alice");
+    dm("m-1");
+
+    expect(resolveDisplayName(aliceID)).toBe(`alice#${tail}`);
+    const row = useChatStore.getState().messages[`dm:${aliceID}`]?.[0];
+    expect(row?.senderNickname).toBe(`alice#${tail}`);
+  });
+
+  it("follows a rename in the cell, and not a heartbeat", async () => {
+    const { post, dm, aliceID, tail } = await meetAlice();
+    post(20000, "alice");
+    dm("m-1");
+    post(20000, "alicia");
+    expect(resolveDisplayName(aliceID)).toBe(`alicia#${tail}`);
+
+    post(20001);
+    dm("m-2");
+    expect(resolveDisplayName(aliceID)).toBe(`alicia#${tail}`);
+    const rows = useChatStore.getState().messages[`dm:${aliceID}`] ?? [];
+    expect(rows.at(-1)?.senderNickname).toBe(`alicia#${tail}`);
   });
 });

@@ -901,9 +901,9 @@ export class GeohashChannelService {
 
   // Bind a participant's geohash pubkey to a cell, so tapping them in a channel
   // and sending first (before they message us) still routes correctly.
-  // `displayName` is the `nick#last4` the channel rendered. Optional because the
-  // inbound path has no nickname to offer: a geo DM carries none, so only the
-  // channel that introduced the two people ever knows it.
+  // `displayName` is the `nick#last4` the channel rendered. Optional because a
+  // geo DM carries no nickname: only the channel that introduced the two people
+  // knows it, and only once they have posted there.
   registerGeoDmPeer(
     pubkey: string,
     geohash: string,
@@ -1063,6 +1063,12 @@ export class GeohashChannelService {
     // for "anything still holding the old name".
     const pseudonymous = `dm:nostr_${dm.senderPubkey}`;
     const channel = useChatStore.getState().resolveChannel(pseudonymous);
+    // A geo DM carries no nickname. One recorded for the conversation is
+    // current (trackParticipant); a first message takes the one their posts
+    // in the cell carried.
+    const name =
+      useChatStore.getState().geoDmNames[dm.senderPubkey] ??
+      this.nameIn(geohash, dm.senderPubkey);
     // Re-bound only while this is still a pseudonymous conversation. Completing
     // a card exchange deliberately drops the cell (once the thread is durable,
     // where we met is a location breadcrumb with nothing left to serve), and a
@@ -1071,7 +1077,7 @@ export class GeohashChannelService {
     // dropped the cell too.
     const bindCell = (): void => {
       if (channel === pseudonymous) {
-        this.registerGeoDmPeer(dm.senderPubkey, geohash);
+        this.registerGeoDmPeer(dm.senderPubkey, geohash, name);
       }
     };
 
@@ -1131,14 +1137,11 @@ export class GeohashChannelService {
       id: env.messageID,
       channel,
       senderID: `nostr_${dm.senderPubkey}`,
-      senderNickname: geohashDisplayName(dm.senderPubkey),
+      senderNickname: name ?? geohashDisplayName(dm.senderPubkey),
       // The name they go by in the cell, which is what their screenshot notice
       // carries. Unknown until they have spoken in the channel, and until then
       // a notice stays an ordinary message.
-      ...inboundText(
-        env.content,
-        useChatStore.getState().geoDmNames[dm.senderPubkey] ?? "",
-      ),
+      ...inboundText(env.content, name ?? ""),
       timestampMs: Math.min(dm.timestamp, Math.floor(Date.now() / 1000)) * 1000,
       isMine: false,
     });
@@ -1193,11 +1196,12 @@ export class GeohashChannelService {
         const nickname = geohashDisplayName(event.pubkey, rawNick);
 
         // Both chat (20000) and presence (20001) prove someone is in the cell.
-        // Only a chat event can carry the teleport marker; presence never does.
+        // Only a chat event can carry the teleport marker; presence never does,
+        // nor a name, so it says nothing about theirs.
         this.trackParticipant(
           channel,
           event.pubkey,
-          nickname,
+          event.kind === KIND_PRESENCE ? undefined : nickname,
           this.isTeleportEvent(event),
         );
 
@@ -1529,10 +1533,23 @@ export class GeohashChannelService {
     }
   }
 
+  // The `nick#last4` someone last posted under in `geohash`, if they have
+  // spoken there lately.
+  private nameIn(geohash: string, pubkey: string): string | undefined {
+    for (const [channel, cell] of this.channelGeohash) {
+      if (cell !== geohash) continue;
+      const name = this.participants.get(channel)?.get(pubkey)?.nickname;
+      if (name !== undefined) return name;
+    }
+    return undefined;
+  }
+
+  // `nickname` is the name a chat event carried, undefined for presence,
+  // which keeps the last one.
   private trackParticipant(
     channel: string,
     pubkey: string,
-    nickname: string,
+    nickname: string | undefined,
     teleported = false,
   ): void {
     let map = this.participants.get(channel);
@@ -1546,7 +1563,21 @@ export class GeohashChannelService {
     for (const [key, p] of map) {
       if (p.lastSeenMs < cutoff) map.delete(key);
     }
-    map.set(pubkey, { pubkey, nickname, lastSeenMs: Date.now(), teleported });
+    map.set(pubkey, {
+      pubkey,
+      nickname:
+        nickname ?? map.get(pubkey)?.nickname ?? geohashDisplayName(pubkey),
+      lastSeenMs: Date.now(),
+      teleported,
+    });
+    if (nickname === undefined) return;
+    // Someone we have a conversation with renamed: the thread follows, as
+    // bitchat-ios's does. Only while it is pseudonymous; a finished card
+    // exchange clears the cell, and with it this.
+    const cell = useChatStore.getState().geoDmCells[pubkey];
+    if (cell !== undefined) {
+      useChatStore.getState().setGeoDmCell(pubkey, cell, nickname);
+    }
   }
 
   // Whether an event was published with a teleport marker (["t","teleport"]).

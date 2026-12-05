@@ -40,7 +40,7 @@ function nostrPseudonym(peerID: string): string {
   const pubkey = peerID.slice(NOSTR_ID_PREFIX.length);
   // Their geohash nickname rides the `n` tag on channel messages and nothing
   // else (a geo DM carries none), so the pubkey alone can only ever produce
-  // "anon#last4". Recorded when the conversation opened; see geoDmNames.
+  // "anon#last4". Recorded for the conversation; see geoDmNames.
   const known = useChatStore.getState().geoDmNames[pubkey];
   if (known !== undefined && known.length > 0) return known;
   return geohashDisplayName(pubkey);
