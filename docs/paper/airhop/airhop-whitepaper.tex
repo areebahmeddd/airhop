@@ -765,7 +765,7 @@ The first step is the field evaluation of Table~\ref{tab:field}, followed by a c
 
 \textbf{Independent audits.} One audit of the cryptography (Noise, the ratchet and its seed, couriers and prekeys, sealed Nostr DMs, signing, key storage, wipe, transfer, wallet) and one of the mesh, Nostr and Tor layers, published in full.
 
-\textbf{Post-quantum key agreement.} Ciphertext kept on relays can be recorded now and broken later. Between Airhop phones, an ML-KEM-768~\cite{fips203} exchange inside the Noise session, mixed into the ratchet seed, would protect it, as Signal's PQXDH~\cite{pqxdh} and post-quantum ratchet~\cite{spqr} do, at a cost of about five BLE fragments per session.
+\textbf{Post-quantum key agreement.} A DM recorded today could be opened later by a quantum computer that breaks X25519. Following Signal's PQXDH~\cite{pqxdh}, Airhop phones would pair X25519 with ML-KEM-768~\cite{fips203}: an exchange inside the Noise session, mixed into the ratchet seed, for live DMs (about five BLE fragments per session), and an ML-KEM prekey beside each X25519 one for mail. The Noise XX handshake bitchat speaks stays unchanged.
 
 \textbf{Forward secrecy for rooms.} Sender-key chains that ratchet per message within each group epoch, and key rotation with fresh invite links for private channels.
 
