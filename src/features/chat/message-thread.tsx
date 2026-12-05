@@ -107,7 +107,7 @@ import { loadDraft, saveDraft } from "@store/composer-drafts";
 import { useContactsStore } from "@store/contacts-store";
 import { groupChannel, useGroupStore } from "@store/group-store";
 import { locationOffBanner, useMeshStateStore } from "@store/mesh-state-store";
-import { isPerson, REACHABLE_TTL_MS, usePeerStore } from "@store/peer-store";
+import { isPerson, isPresent, usePeerStore } from "@store/peer-store";
 import { placeNameKey, usePlaceNamesStore } from "@store/place-names-store";
 import { UPLOAD_QUALITY_VALUES, useSettingsStore } from "@store/settings-store";
 import {
@@ -1828,8 +1828,7 @@ export default function MessageThread({
     return () => clearInterval(timer);
   }, []);
   const onlinePeers = useMemo(() => {
-    const cutoff = peerClock - REACHABLE_TTL_MS;
-    return [...peers.values()].filter((peer) => peer.lastSeenMs >= cutoff);
+    return [...peers.values()].filter((peer) => isPresent(peer, peerClock));
   }, [peerClock, peers]);
   // People: a relay node carries the room but is nobody in it.
   const peerCount = onlinePeers.filter(isPerson).length;

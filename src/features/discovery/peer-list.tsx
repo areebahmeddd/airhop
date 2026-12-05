@@ -16,11 +16,7 @@ import { describePayResult, payPerson } from "@services/payment-router";
 import { showAlert } from "@store/alert-store";
 import { useBlockedStore } from "@store/blocked-store";
 import { useChatStore } from "@store/chat-store";
-import {
-  type NearbyPeer,
-  REACHABLE_TTL_MS,
-  usePeerStore,
-} from "@store/peer-store";
+import { isPresent, type NearbyPeer, usePeerStore } from "@store/peer-store";
 import Avatar from "@ui/components/avatar";
 import BottomSheet from "@ui/components/bottom-sheet";
 import CopyGlyph from "@ui/components/copy-glyph";
@@ -165,7 +161,7 @@ export default function PeerList({
   );
 
   function isOnline(peer: NearbyPeer): boolean {
-    return now - peer.lastSeenMs < REACHABLE_TTL_MS;
+    return isPresent(peer, now);
   }
 
   function handleSendDM(peer: NearbyPeer): void {

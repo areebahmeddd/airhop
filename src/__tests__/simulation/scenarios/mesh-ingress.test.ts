@@ -2,7 +2,9 @@
 // time: its own fragments echoed back, a prekey bundle that outran its owner's
 // announce, live voice from a talker whose clock runs ahead, live voice the
 // listener silenced by playing something else, a DM held up by a handshake
-// that never answers, and a relay node's announce marking it as equipment.
+// that never answers, a relay node's announce marking it as equipment, a
+// neighbor whose announces stop while its link stays up, and a DM queued
+// behind one no route can carry.
 
 jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
@@ -32,7 +34,10 @@ jest.mock("@bridge/NativeAirhopVoice", () => {
 
 import type { Identity } from "@core/crypto/identity";
 import { base64ToBytes, bytesToBase64 } from "@core/encoding/base64";
-import { encodeAnnouncePayload } from "@core/mesh/discovery/announce-manager";
+import {
+  Capability,
+  encodeAnnouncePayload,
+} from "@core/mesh/discovery/announce-manager";
 import {
   encodeBurstData,
   encodeBurstEnd,
@@ -475,6 +480,100 @@ test("MI06 a relay node's announce marks it as equipment until one without the m
     "a newer announce without it makes the node a person again",
     cleared?.isRelay === false && cleared.firmwareVersion === undefined,
     JSON.stringify(cleared),
+  );
+  s.expectNone("process health", noCrashes([alice, bob]));
+  s.assert();
+});
+
+test("MI07 a neighbor that goes quiet on a held link is still reached over the radio", async () => {
+  // A phone in the background announces once a minute or less (bitchat-android
+  // every 60 s to 5 min), far past any announce window. Its link is up, so as
+  // in bitchat-ios it is reachable: still on the radar, and a DM to it still
+  // takes the session rather than waiting for its next announce.
+  const s = (scenario = new Scenario({
+    id: "MI07",
+    title: "quiet neighbor on a held link",
+    seed: 97,
+  }));
+  const { radio, alice, bob } = await pair(s);
+  alice.sendDm(bob.peerID, "hello");
+  const opened = await waitFor(
+    s.world,
+    () => bob.texts(`dm:${alice.peerID}`).includes("hello"),
+    20_000,
+  );
+  s.check("a session carries their first DM", opened, "precondition");
+
+  radio.loseWrites(
+    (fromID, dataBase64) =>
+      fromID === bob.id &&
+      decodePacket(base64ToBytes(dataBase64))?.type === PacketType.ANNOUNCE,
+  );
+  await s.world.advance(5 * 60_000);
+
+  s.check(
+    "bob is still on alice's radar",
+    alice.reachablePeers().includes(bob.peerID),
+    alice.reachablePeers().join(","),
+  );
+  const result = alice.sendDm(bob.peerID, "still there?");
+  s.check("the DM leaves over the radio", result === "sent", result);
+  const arrived = await waitFor(
+    s.world,
+    () => bob.texts(`dm:${alice.peerID}`).includes("still there?"),
+    10_000,
+  );
+  s.check("bob gets it", arrived);
+  s.expectNone("process health", noCrashes([alice, bob]));
+  s.assert();
+});
+
+test("MI08 a DM queued behind a message too long for bitchat still goes", async () => {
+  // Bob plays a bitchat phone: a session and a proof, without the ratchet bit.
+  // A token over 255 bytes has no form bitchat reads (no Noise message, no
+  // relay envelope, no courier seal), so it waits; the short DM queued after
+  // it must not wait with it once bob is back.
+  const s = (scenario = new Scenario({
+    id: "MI08",
+    title: "short DM behind an unsendable one",
+    seed: 98,
+  }));
+  const { radio, alice, bob } = await pair(s);
+  const bobMesh = bob.mesh as unknown as {
+    localCapabilities: (forPeer?: string) => number;
+  };
+  const caps = bobMesh.localCapabilities.bind(bobMesh);
+  bobMesh.localCapabilities = (forPeer?: string) =>
+    caps(forPeer) & ~Capability.doubleRatchet;
+  alice.sendDm(bob.peerID, "hello");
+  const opened = await waitFor(
+    s.world,
+    () => bob.texts(`dm:${alice.peerID}`).includes("hello"),
+    20_000,
+  );
+  s.check("a session carries their first DM", opened, "precondition");
+
+  radio.setIsolated(bob.id, true);
+  await s.world.advance(90_000);
+  alice.sendDm(bob.peerID, `cashuB${"a".repeat(300)}`);
+  alice.sendDm(bob.peerID, "short one");
+  radio.setIsolated(bob.id, false);
+
+  const arrived = await waitFor(
+    s.world,
+    () => bob.texts(`dm:${alice.peerID}`).includes("short one"),
+    60_000,
+  );
+  s.check("the short DM reaches bob", arrived);
+  const settled = await waitFor(
+    s.world,
+    () => alice.outboxSize() === 1,
+    10_000,
+  );
+  s.check(
+    "the long one still waits for a route that can carry it",
+    settled,
+    `outbox=${String(alice.outboxSize())}`,
   );
   s.expectNone("process health", noCrashes([alice, bob]));
   s.assert();

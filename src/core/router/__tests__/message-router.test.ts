@@ -640,6 +640,84 @@ describe("MessageRouter", () => {
     });
   });
 
+  // A phone in the background announces far less often than any registry
+  // window (bitchat-android every 60 s to 5 min), yet the link to it is up. As
+  // in bitchat-ios, a connected peer is reachable, so a DM to it still takes
+  // the radio rather than Nostr or the outbox.
+  describe("a peer on a link we hold", () => {
+    const peerID = "aabbccdd00112233";
+    const LONG_SILENCE_MS = 5 * 60_000;
+
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => jest.useRealTimers());
+
+    function linkedRegistry(links: Set<string>): PeerRegistry {
+      const registry = new PeerRegistry((id) => links.has(id));
+      addPeerEntry(registry, peerID, true);
+      registry.markDirect(peerID);
+      return registry;
+    }
+
+    function addPeerEntry(
+      registry: PeerRegistry,
+      id: string,
+      isDirect: boolean,
+    ): void {
+      registry.update({
+        peerID: id,
+        noisePubKey: new Uint8Array(32),
+        signingPubKey: new Uint8Array(32),
+        nickname: id,
+        isDirect,
+      });
+    }
+
+    test("stays reachable however long ago it announced", () => {
+      const registry = linkedRegistry(new Set([peerID]));
+      jest.advanceTimersByTime(LONG_SILENCE_MS);
+
+      expect(registry.isReachable(peerID)).toBe(true);
+      expect(registry.reachablePeers().map((p) => p.peerID)).toEqual([peerID]);
+      registry.evictStale();
+      expect(registry.size).toBe(1);
+    });
+
+    test("still takes a DM over the session", () => {
+      const registry = linkedRegistry(new Set([peerID]));
+      const { sessionI } = makePeerNoiseSession();
+      registry.setSession(peerID, sessionI);
+      const unicasts: string[] = [];
+      const router = new MessageRouter(
+        makeIdentity(),
+        registry,
+        () => {},
+        (id) => unicasts.push(id),
+      );
+      jest.advanceTimersByTime(LONG_SILENCE_MS);
+
+      expect(router.sendDm(peerID, "still here", "m1")).toBe("sent");
+      expect(unicasts).toEqual([peerID]);
+    });
+
+    test("ages out on its window once the link is gone", () => {
+      const links = new Set([peerID]);
+      const registry = linkedRegistry(links);
+      links.delete(peerID);
+      jest.advanceTimersByTime(LONG_SILENCE_MS);
+
+      expect(registry.isReachable(peerID)).toBe(false);
+    });
+
+    test("a peer we hold no link to keeps the announce window", () => {
+      const other = "0011223344556677";
+      const registry = new PeerRegistry((id) => id === peerID);
+      addPeerEntry(registry, other, false);
+      jest.advanceTimersByTime(LONG_SILENCE_MS);
+
+      expect(registry.isReachable(other)).toBe(false);
+    });
+  });
+
   test("a known Nostr key does not change a session send", () => {
     const identity = makeIdentity();
     const registry = new PeerRegistry();

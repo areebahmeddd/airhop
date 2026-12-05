@@ -155,6 +155,7 @@ import {
   decodePrivateMessagePacket,
   encodeNoisePrivateMessage,
   NoisePayloadType,
+  PRIVATE_MESSAGE_MAX_CONTENT_BYTES,
   type NoisePayloadTypeValue,
 } from "@core/mesh/wire/noise-payload";
 import {
@@ -309,6 +310,7 @@ import {
   resolvePeerOwnName,
 } from "@utils/peer-display-name";
 import { isNostrId } from "@utils/username";
+import { utf8ByteLength } from "@utils/utf8-budget";
 import {
   getPublicKey,
   verifyEvent,
@@ -635,7 +637,10 @@ export class MeshService {
   // LinkRegistry.degree for why that is peers rather than links, and
   // Bluetooth rather than every transport.
   private readonly floodRouter: FloodRouter;
-  private readonly registry = new PeerRegistry();
+  // A peer we hold a link to stays reachable between its announces.
+  private readonly registry = new PeerRegistry((peerID) =>
+    this.links.hasPeer(peerID),
+  );
   private readonly announceManager = new AnnounceManager();
   private readonly router: MessageRouter;
   private nostrClient: NostrClient | null = null;
@@ -1195,8 +1200,9 @@ export class MeshService {
 
     // Periodic ANNOUNCE so nearby peers learn our identity.
     const sendFn = (packet: Packet): void => {
-      // Every link, on every transport. A peer heard from less often than
-      // REACHABLE_TTL_MS is dropped, and the repeat is also what makes the link
+      // Every link, on every transport. A peer a hop or more away that hears
+      // from us less often than REACHABLE_TTL_MS drops us (a neighbor holding
+      // our link does not), and the repeat is also what makes the link
       // binding certain: the announce sent at link-up can be suppressed by a
       // relayed copy arriving first.
       //
@@ -5503,9 +5509,11 @@ export class MeshService {
         lastSeenMs: Date.now(),
         noisePubKeyHex: bytesToHex(info.noisePubKey),
         // Carried through so the radar can protect real neighbors when it has
-        // to trim: an announce relayed across the mesh is cheap to fake in
-        // bulk, one that arrived over a link we hold is not.
-        isDirect: direct,
+        // to trim, and shows one present between its announces: an announce
+        // relayed across the mesh is cheap to fake in bulk, a link we hold is
+        // not. The link, not this announce: a relayed copy that beat the direct
+        // one says nothing about a link still held.
+        isDirect: this.links.hasPeer(peerID),
         // Relay nodes announce like anyone else, so without this they sit in
         // the Mesh tab as a person who never replies. Both written on every
         // announce, absent ones included, so a node that stops claiming the
@@ -8387,10 +8395,10 @@ export class MeshService {
     // fast path is still a neighbor to hand the packet to, and counting it out
     // spends the internet on a hop this node can make itself.
     const canReachMesh = hasDirectLink || this.links.size() > 0;
-    // Every mesh tier needs the peer heard within the registry TTL, as
-    // bitchat-ios needs them reachable before it sends over the mesh. A flood
-    // to a peer who has left is a send nobody receives, and it would keep the
-    // message from ever reaching Nostr or a courier below.
+    // Every mesh tier needs the peer reachable, as bitchat-ios does before it
+    // sends over the mesh: held on a link, or heard within the registry TTL. A
+    // flood to a peer who has left is a send nobody receives, and it would keep
+    // the message from ever reaching Nostr or a courier below.
     const peer = this.registry.get(recipientPeerID);
     // Same gate as the receipt path: a ratchet that has not yet been given a
     // sending chain cannot encrypt, and the Noise transport below is a fully
@@ -8957,11 +8965,17 @@ export class MeshService {
       // spam relays. The mesh tiers are not paced, so a recipient who walks
       // into range still gets it over the radio.
       const nostrDue = nostrResendDue(msg, now);
+      // Longer than any PrivateMessagePacket (a token with its proofs): it has
+      // no Noise, Nostr or courier form, and only the ratchet between two
+      // Airhop phones carries it. Failing to send it says nothing about the
+      // route, so the messages behind it still get theirs.
+      const overPacket =
+        utf8ByteLength(msg.text) > PRIVATE_MESSAGE_MAX_CONTENT_BYTES;
       if (peerID.startsWith("nostr_")) {
         // Relays are the only route to a Nostr-only peer. Not an attempt
         // either way: a relay is not a route that acknowledges, and when none
         // is live the rest of the batch fares the same.
-        if (!nostrDue) continue;
+        if (!nostrDue || overPacket) continue;
         if (!this.sendToNostrPeer(peerID, msg.id, msg.text)) break;
         useChatStore.getState().setMessageStatus(msg.channel, msg.id, "sent");
         continue;
@@ -8989,6 +9003,7 @@ export class MeshService {
         outbox.markAttempted(msg.id);
         continue;
       }
+      if (result === "needs-courier" && overPacket) continue;
       if (result === "needs-courier" && !nostrDue) {
         // The mesh does not reach them and a relay copy is out, so there is
         // nothing to do until it is due again. No courier copy either, as a

@@ -6,7 +6,7 @@ import { t, useT, useTPlural, type TranslationKey } from "@i18n";
 import { acknowledged } from "@platform/haptics";
 import { Feather } from "@react-native-vector-icons/feather/static";
 import { useMeshStateStore, type BleBlocker } from "@store/mesh-state-store";
-import { isPerson, REACHABLE_TTL_MS, type NearbyPeer } from "@store/peer-store";
+import { isPerson, isPresent, type NearbyPeer } from "@store/peer-store";
 import Avatar from "@ui/components/avatar";
 import RelayGlyph from "@ui/components/relay-glyph";
 import StatusDot from "@ui/components/status-dot";
@@ -510,8 +510,8 @@ function relayLabel(name: string): string {
   return tail.length > 0 ? tail : name;
 }
 
-// Presence comes from peer-store's REACHABLE_TTL_MS, so the same peer cannot
-// read "online" here and "offline" in the peer list.
+// Presence comes from peer-store's isPresent, so the same peer cannot read
+// "online" here and "offline" in the peer list.
 function PeerNode({
   peer,
   top,
@@ -523,7 +523,7 @@ function PeerNode({
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
   const username = resolveDisplayName(peer.peerID);
-  const isOnline = now - peer.lastSeenMs < REACHABLE_TTL_MS;
+  const isOnline = isPresent(peer, now);
   return (
     <Pressable
       style={[styles.peerNode, { top, left }]}

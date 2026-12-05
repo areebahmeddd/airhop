@@ -29,7 +29,7 @@ import {
 } from "@services/diagnostics-export";
 import { getMeshService } from "@services/mesh-service";
 import { useMeshStateStore } from "@store/mesh-state-store";
-import { REACHABLE_TTL_MS, usePeerStore } from "@store/peer-store";
+import { isPresent, usePeerStore } from "@store/peer-store";
 import BottomSheet, { afterSheetsClose } from "@ui/components/bottom-sheet";
 import { RELAY_ICON } from "@ui/components/relay-glyph";
 import Toast from "@ui/components/toast";
@@ -150,7 +150,7 @@ export default function DiagnosticsScreen({
   }
 
   const nearby = [...peers.values()]
-    .filter((p) => snapshot.now - p.lastSeenMs < REACHABLE_TTL_MS)
+    .filter((p) => isPresent(p, snapshot.now))
     // Direct first, then strongest signal: the ones a link problem is about.
     .sort((a, b) => {
       if (a.isDirect !== b.isDirect) return a.isDirect ? -1 : 1;

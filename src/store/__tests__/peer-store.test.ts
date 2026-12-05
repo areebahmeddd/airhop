@@ -59,9 +59,9 @@ describe("updateRssi", () => {
   });
 
   it("leaves a peer evictable once its announces stop, despite RSSI polls", () => {
-    // The ghost-peer scenario: the GATT link stays up, so RSSI keeps polling,
-    // but the peer stops announcing. If a reading counted as liveness,
-    // evictStale could never remove it.
+    // The ghost-peer scenario: RSSI keeps polling, but the peer stops
+    // announcing and holds no direct standing. If a reading counted as
+    // liveness, evictStale could never remove it.
     jest.useFakeTimers();
     try {
       jest.setSystemTime(new Date("2026-01-01T00:00:00Z"));
@@ -73,6 +73,28 @@ describe("updateRssi", () => {
       expect(state().getPeer("aabbccdd00112233")?.rssi).toBe(-60);
       state().evictStale();
 
+      expect(state().getPeer("aabbccdd00112233")).toBeUndefined();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+});
+
+describe("a peer on a link we hold", () => {
+  // A phone in the background announces once a minute or less; its link
+  // dropping, not its silence, is what ends its presence.
+  it("keeps a peer on a held link through a sweep until the link drops", () => {
+    jest.useFakeTimers();
+    try {
+      jest.setSystemTime(new Date("2026-01-01T00:00:00Z"));
+      state().upsertPeer(makePeer({ isDirect: true }));
+      jest.setSystemTime(new Date("2026-01-01T00:05:00Z"));
+      state().evictStale();
+      expect(state().getPeer("aabbccdd00112233")).toBeDefined();
+      expect(state().reachablePeers()).toHaveLength(1);
+
+      state().setDirect("aabbccdd00112233", false);
+      state().evictStale();
       expect(state().getPeer("aabbccdd00112233")).toBeUndefined();
     } finally {
       jest.useRealTimers();
@@ -137,6 +159,19 @@ describe("countReachablePeers", () => {
       ["c", makePeer({ peerID: "c", lastSeenMs: now - 120_000 })],
     ]);
     expect(countReachablePeers(peers, now)).toBe(2);
+  });
+
+  // A phone in the background announces once a minute or less, and the link to
+  // it says it is still there.
+  it("counts a peer on a link we hold however long ago it announced", () => {
+    const now = 1_000_000;
+    const peers = new Map<string, NearbyPeer>([
+      [
+        "d",
+        makePeer({ peerID: "d", lastSeenMs: now - 300_000, isDirect: true }),
+      ],
+    ]);
+    expect(countReachablePeers(peers, now)).toBe(1);
   });
 
   it("counts an empty map as an empty mesh", () => {

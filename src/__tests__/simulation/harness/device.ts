@@ -811,7 +811,8 @@ export class SimDevice {
     };
   }
 
-  // Peers heard from inside REACHABLE_TTL_MS, which is what the radar draws.
+  // Peers on a held link or heard from inside REACHABLE_TTL_MS, which is what
+  // the radar draws.
   // The map outlives reachability, so `peers` is the wider set.
   reachablePeers(): string[] {
     const state = this.inner.stores.peerStore.getState() as {

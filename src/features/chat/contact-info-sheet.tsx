@@ -20,7 +20,7 @@ import { getMeshService } from "@services/mesh-service";
 import { useChatStore } from "@store/chat-store";
 import { hasKeys, isVerified, useContactsStore } from "@store/contacts-store";
 import { useMeshStateStore } from "@store/mesh-state-store";
-import { REACHABLE_TTL_MS, usePeerStore } from "@store/peer-store";
+import { isPresent, usePeerStore } from "@store/peer-store";
 import { useRingStore } from "@store/ring-store";
 import {
   useSettingsStore,
@@ -118,8 +118,7 @@ export default function ContactInfoSheet({
     TP,
     timerDays as MessageRetentionDays,
   );
-  const isOnline =
-    peer !== undefined && nowMs - peer.lastSeenMs < REACHABLE_TTL_MS;
+  const isOnline = peer !== undefined && isPresent(peer, nowMs);
   // A relay node in range, in a thread opened from history or a pasted peer
   // ID. Equipment, so the sheet draws its glyph and says what it is in place of
   // the verification line, and drops what assumes a person on the other end:

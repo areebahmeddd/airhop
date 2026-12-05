@@ -16,7 +16,7 @@ import { useBlockedStore } from "@store/blocked-store";
 import { useChatStore } from "@store/chat-store";
 import { loadDraft } from "@store/composer-drafts";
 import { isVerified, useContactsStore } from "@store/contacts-store";
-import { REACHABLE_TTL_MS, usePeerStore } from "@store/peer-store";
+import { isPresent, usePeerStore } from "@store/peer-store";
 import { useSettingsStore } from "@store/settings-store";
 import Avatar from "@ui/components/avatar";
 import BottomSheet from "@ui/components/bottom-sheet";
@@ -243,9 +243,7 @@ export default function DmList({
           isVerified: (peerID) => isVerified(contacts[peerID]),
           isNearby: (peerID) => {
             const entry = peerMap.get(peerID);
-            return (
-              entry !== undefined && nowMs - entry.lastSeenMs < REACHABLE_TTL_MS
-            );
+            return entry !== undefined && isPresent(entry, nowMs);
           },
         }),
     ),
@@ -267,8 +265,7 @@ export default function DmList({
           const draft = loadDraft(item).replace(/\s+/g, " ").trim();
           const peerEntry = peerMap.get(peerID);
           const isOnline =
-            peerEntry !== undefined &&
-            nowMs - peerEntry.lastSeenMs < REACHABLE_TTL_MS;
+            peerEntry !== undefined && isPresent(peerEntry, nowMs);
           // Only while its announces arrive: nothing is kept on the contact,
           // so an old thread with a node out of range reads like any other.
           const isRelay = peerEntry?.isRelay === true;
