@@ -1,6 +1,6 @@
 # bitchat Reference
 
-How the bitchat apps work, for Airhop contributors who need to match or compare against them. Everything here describes bitchat, not Airhop: for Airhop's own design see [ARCHITECTURE.md](../spec/ARCHITECTURE.md), and for its wire constants [PROTOCOLS.md](../spec/PROTOCOLS.md). Where the two disagree on a wire detail, bitchat-ios is the source of truth.
+How the bitchat apps work, for Airhop contributors who need to match or compare against them. Everything here describes bitchat, not Airhop: for Airhop's own design see [ARCHITECTURE.md](../spec/ARCHITECTURE.md), and for its wire constants [PROTOCOLS.md](../spec/PROTOCOLS.md). Where bitchat-ios and bitchat-android disagree on a wire detail, bitchat-ios is the source of truth.
 
 **Checked against:** bitchat-ios 1.8.0 and bitchat-android 2.2.0 (local checkouts), November 2026  
 **Scope:** bitchat-ios, bitchat-android, and the georelays toolchain  
@@ -16,23 +16,22 @@ How the bitchat apps work, for Airhop contributors who need to match or compare 
 6. [Store-and-Forward System](#6-store-and-forward-system)
 7. [Channel Types & Routing Logic](#7-channel-types--routing-logic)
 8. [Media Support: What Really Works](#8-media-support-what-really-works)
-9. [Voice: Current State & Push-to-Talk Design](#9-voice-current-state--push-to-talk-design)
-10. [iOS Codebase Walkthrough](#10-ios-codebase-walkthrough)
-11. [Android Codebase Walkthrough](#11-android-codebase-walkthrough)
-12. [Georelays Infrastructure](#12-georelays-infrastructure)
-13. [Cross-Platform Protocol Compatibility](#13-cross-platform-protocol-compatibility)
-14. [Distance Limitations](#14-distance-limitations)
-15. [Is It Truly Offline?](#15-is-it-truly-offline)
-16. [Privacy & Security Model](#16-privacy--security-model)
-17. [Current Gaps & Known Limitations](#17-current-gaps--known-limitations)
-18. [Roadmap & Future Work](#18-roadmap--future-work)
-19. [Technology Stack Summary](#19-technology-stack-summary)
+9. [iOS Codebase Walkthrough](#9-ios-codebase-walkthrough)
+10. [Android Codebase Walkthrough](#10-android-codebase-walkthrough)
+11. [Georelays Infrastructure](#11-georelays-infrastructure)
+12. [Cross-Platform Protocol Compatibility](#12-cross-platform-protocol-compatibility)
+13. [Distance Limitations](#13-distance-limitations)
+14. [Is It Truly Offline?](#14-is-it-truly-offline)
+15. [Privacy & Security Model](#15-privacy--security-model)
+16. [Current Gaps & Known Limitations](#16-current-gaps--known-limitations)
+17. [Roadmap & Future Work](#17-roadmap--future-work)
+18. [Technology Stack Summary](#18-technology-stack-summary)
 
 ## 1. Project Vision & Core Philosophy
 
 bitchat is a **decentralized, peer-to-peer messaging application** designed for secure, private, censorship-resistant communication that works **with or without the internet**. Its closest cultural reference is IRC, but implemented entirely without servers, accounts, or phone numbers.
 
-### Core Beliefs
+### 1.1 Core Beliefs
 
 - **No accounts.** Identity is a cryptographic key pair stored in the device Keychain; nothing registers anywhere.
 - **No central server.** There is no bitchat server. Messages travel device-to-device.
@@ -57,14 +56,14 @@ The tagline: _"the side-groupchat."_
                            │
           ┌────────────────┴────────────────┐
           │                                 │
- ┌────────▼─────────┐             ┌─────────▼──────────┐
- │  BLE Mesh        │             │  Nostr Transport   │
- │  (Transport 1)   │             │  (Transport 2)     │
- │  - GATT Central  │             │  - NIP-17 gift-wrap│
- │  - GATT Periph.  │             │  - 300+ relays     │
- │  - TTL=7 flood   │             │  - Tor by default  │
- │  - Noise XX E2E  │             │  - Geohash channels│
- └──────────────────┘             └────────────────────┘
+ ┌────────▼─────────┐             ┌─────────▼────────────┐
+ │  BLE Mesh        │             │  Nostr Transport     │
+ │  (Transport 1)   │             │  (Transport 2)       │
+ │  - GATT Central  │             │  - NIP-17 gift-wrap  │
+ │  - GATT Periph.  │             │  - hundreds of relays│
+ │  - TTL=7 flood   │             │  - Tor by default    │
+ │  - Noise XX E2E  │             │  - Geohash channels  │
+ └──────────────────┘             └──────────────────────┘
           │                                 │
           └──────────── Store & Forward ────┘
                   ┌──────────────────────┐
@@ -75,7 +74,7 @@ The tagline: _"the side-groupchat."_
                   └──────────────────────┘
 ```
 
-### Dual Transport Model
+### 2.1 Dual Transport Model
 
 bitchat runs **two fully independent transports in parallel** under a unified `Transport` protocol interface:
 
@@ -118,7 +117,7 @@ Every BLE packet is a compact binary structure:
 
 - **Version 2** packets may carry an explicit **source route** (array of peer ID hops).
 - **Signatures** (Ed25519) exclude the TTL byte so relays can decrement it without invalidating them.
-- Packets are **padded** toward uniform sizes to defeat traffic analysis.
+- Only Noise packets (`noiseHandshake`, `noiseEncrypted`) are **padded** on the air (PKCS#7 to 256, 512, 1,024 or 2,048 bytes), so a ciphertext's length does not reveal its plaintext's. Every other type goes out at its natural size.
 - **Raw [DEFLATE](https://datatracker.ietf.org/doc/html/rfc1951) compression** is applied to message payloads before they are sent (`CompressionUtil.swift` uses `COMPRESSION_ZLIB`; `CompressionUtil.kt` uses `Deflater` in raw, headerless mode).
 - **Receivers cap each packet's decoded payload by type**, compressed or not: about 1.13 MiB for `fileTransfer` and `noiseEncrypted` (10 MiB on bitchat-android), 128 KiB for messages and groups, 64 KiB for courier and carrier envelopes, 8 KiB for `requestSync`, 1,280 bytes for a fragment and 4 KiB for other control types. A declared expansion above 1032:1 is rejected.
 
@@ -128,7 +127,7 @@ Messages propagate through a **deterministic controlled flood** (not pure floodi
 
 **TTL (Time-To-Live):**
 
-- Packets originate with **TTL = 7** (7 hops maximum). A broadcast this phone authored draws from the top three values of its relay ceiling at this phone's degree instead (3 to 5 in a dense mesh), so the maximum alone does not mark the author.
+- Packets originate with **TTL = 7** (7 hops maximum).
 - Dense graphs (≥ 6 links): broadcast TTL clamped to 5.
 - Thin chains (≤ 2 links): relay at full incoming TTL depth.
 - Directed traffic (handshakes, private messages): relayed with TTL − 1.
@@ -161,7 +160,9 @@ Packets exceeding the link MTU are split into **469-byte fragments**:
 
 - Each fragment carries an 8-byte fragment ID plus index/total header.
 - Fragments relay independently through the mesh.
-- Reassembly happens at each receiving node (up to **128 concurrent assemblies**, **30 s timeout**). bitchat-ios caps an assembly at the largest frame its claimed type can decode from, and bitchat-android caps every assembly at **1 MiB**.
+- Reassembly happens at each receiving node (up to **128 concurrent assemblies**, **30 s timeout**). bitchat-ios caps an assembly at the largest frame its claimed type can decode from. bitchat-android caps every assembly at **1 MiB**, but its limit of **256 fragments** per stream (about 117 KiB) binds first.
+
+Both platforms use the same figure (`bleDefaultFragmentSize` on iOS, `MAX_FRAGMENT_SIZE` on Android), sized so a fragment and its header fit a 512-byte write. A client that fragments differently breaks interop with no error on either side. Airhop derives its own figure from the frame budget instead; see [PROTOCOLS.md](../spec/PROTOCOLS.md#34-fragmentation-the-budget-is-the-frame).
 
 ### 3.6 Presence & Discovery
 
@@ -231,7 +232,7 @@ On bitchat-ios:
 
 ### 4.5 Relay Network
 
-- **300+ relays** worldwide (as of mid-2026).
+- **Hundreds of relays** worldwide.
 - The `georelays` repository tracks and geolocates all bitchat-capable relays. A reviewed copy lives in the bitchat-ios repo as `relays/online_relays_gps.csv`, which bitchat-ios fetches at runtime. bitchat-android fetches `nostr_relays.csv` from `georelays` directly.
 - The `GeoRelayDirectory` routes a location channel to the 5 relays nearest the cell, for both publishing and subscribing. bitchat-ios breaks distance ties by relay host; bitchat-android has no explicit tie-break.
 
@@ -334,7 +335,7 @@ The most novel mechanism. When no transport can deliver:
 
 - Mutual favorites: deposit up to **5 envelopes**.
 - Verified strangers (signature-verified announce): deposit up to **2 envelopes**.
-- Pool size: 40 total slots (20 reserved for verified-tier, so favorites can never crowd out stranger mail).
+- Pool size: 40 total slots, at most 20 of them verified-tier, so strangers' mail can never crowd out favorites.
 - Envelope cap: **16 KiB**, **24-hour lifetime**.
 
 **Spray-and-Wait:**
@@ -356,7 +357,7 @@ The most novel mechanism. When no transport can deliver:
 
 ### 6.3 Gossip Sync (Public History)
 
-- Public broadcast messages are **cached (1,000 packets, and 8 MiB of payload on bitchat-ios)** and reconciled between peers every **~15 seconds**.
+- Public broadcast messages are **cached** (1,000 packets and 8 MiB of payload on bitchat-ios, 100 packets on bitchat-android) and reconciled between peers every **15 seconds** on bitchat-ios and **30 seconds** on bitchat-android.
 - Uses **[Golomb-Coded Set](https://en.wikipedia.org/wiki/Golomb_coding) (GCS) filters** (like Bitcoin's compact block filters): each side advertises what it holds, the other returns what is missing.
 - Messages stay sync-able for **6 hours** (fragments and file transfers: 15 minutes).
 - Cache persists to disk so a device that walks between two partitions, or relaunches later, serves the room's recent history.
@@ -371,11 +372,11 @@ The most novel mechanism. When no transport can deliver:
 
 ### 7.1 Three Conversation Types in the App
 
-| Conversation                        | Transport               | Internet? | Scope                                 |
-| ----------------------------------- | ----------------------- | --------- | ------------------------------------- |
-| `mesh #bluetooth`                   | BLE mesh                | No        | All nearby devices in multi-hop range |
-| Location channels (`#dr5rsj7` etc.) | Nostr                   | Yes       | Geographic area by geohash            |
-| Direct Messages                     | BLE -> Nostr -> Courier | Optional  | One specific peer                     |
+| Conversation                                                      | Transport               | Internet? | Scope                                 |
+| ----------------------------------------------------------------- | ----------------------- | --------- | ------------------------------------- |
+| The public mesh room (`#mesh` in bitchat, `#bluetooth` in Airhop) | BLE mesh                | No        | All nearby devices in multi-hop range |
+| Location channels (`#dr5rsj7` etc.)                               | Nostr                   | Yes       | Geographic area by geohash            |
+| Direct Messages                                                   | BLE -> Nostr -> Courier | Optional  | One specific peer                     |
 
 ### 7.2 DM Routing Priority
 
@@ -391,11 +392,13 @@ The `MessageRouter` selects transport in this order:
 
 bitchat-ios 1.8.0 has one public mesh room (`#mesh`) plus the location channels, and IRC-style commands in `CommandProcessor.swift`: `/m` (`/msg`), `/w` (`/who`), `/clear`, `/hug`, `/slap`, `/block`, `/unblock`, `/group`, `/fav`, `/unfav`, `/ping`, `/trace`, `/pay`, `/drop` and `/help`. There are no named or password-protected channels. Private groups (`/group`, `Services/Groups/`) are mesh-only and sealed to their members.
 
+bitchat-ios also ships a bulletin board (`Services/Board/`, `BoardPackets.swift`, packet type `0x23`): signed posts that persist until an author-chosen expiry and spread by gossip sync. It is not in the bitchat-android type registry.
+
 ### 7.4 Gateway Mode
 
 A "gateway" device can bridge the BLE mesh to the Nostr internet:
 
-- The `GatewayService` on iOS and the `TransportBridgeService` on Android act as bridges.
+- `GatewayService` and `BridgeService` on iOS and `TransportBridgeService` on Android act as bridges.
 - A gateway carries a `nostrCarrier` capability bit in its announce.
 - Devices can deposit `nostrCarrier` packets (type `0x28`) into the gateway's BLE uplink for relay to the internet, enabling mesh-only devices to reach the Nostr network.
 
@@ -406,7 +409,7 @@ A "gateway" device can bridge the BLE mesh to the Nostr internet:
 **Status: Supported over the BLE mesh, not over Nostr.**
 
 - Supported formats: JPEG, PNG, GIF, WebP.
-- Images are sent as `fileTransfer` packets (type `0x22`), fragmented into ~469-byte chunks.
+- Images are sent as `fileTransfer` packets (type `0x22`), fragmented for the radio (section 3.5).
 - **Hard size limit: 1 MiB** (enforced by `FileTransferLimits.isValidPayload()`).
 - Explicit user accept before anything touches disk (no auto-download).
 - Magic byte validation: declared MIME type must match actual file header bytes.
@@ -421,7 +424,7 @@ A "gateway" device can bridge the BLE mesh to the Nostr internet:
 
 - Android: `VoiceRecorder.kt` records AAC-LC (16 kHz mono, 20 kbps) to `.m4a` files.
 - iOS: `VoiceRecorder` uses AVAudioRecorder (AAC-LC, 16 kHz mono, 16 kbps).
-- Sent as `fileTransfer` (type `0x22`) after recording is complete; the whole file ships.
+- Hold the mic button to record; on release the whole `.m4a` ships as a `fileTransfer` (type `0x22`), so the receiver hears it only once the entire file arrives.
 - Supported MIME types: `audio/mp4`, `audio/m4a`, `audio/aac`, `audio/mpeg` (mp3), `audio/wav`, `audio/ogg`.
 - PDFs and arbitrary binary (`application/octet-stream`) are also allowed.
 - Subject to the **1 MiB limit**; long recordings will be rejected.
@@ -429,7 +432,9 @@ A "gateway" device can bridge the BLE mesh to the Nostr internet:
 
 ### 8.3 Video
 
-**Status: Live video written on both platforms, in review.** The released builds carry video only as a file. The live video work in review defines LIVE_VIDEO_V1 (`docs/LIVE_VIDEO_V1.md`): `VIDEO_FRAME` (`0x2D`) in the room and Noise payload `0x0A` in a DM, H.264 Constrained Baseline with AAC-LC audio, packets of at most 352 bytes protected by Reed-Solomon parity, and a final `video_<id>.mp4` that replaces viewers' live copy when it fits 100 KiB. Clips and gallery videos are transcoded to fit and named `clip_*.mp4`.
+**Status: File only.** bitchat-ios 1.8.0 and bitchat-android 2.2.0 carry video only as a file: clips and gallery videos are transcoded to fit and named `clip_*.mp4`.
+
+Live video is bitchat's LIVE_VIDEO_V1 spec (`docs/LIVE_VIDEO_V1.md`), written on both platforms but absent from those releases: `VIDEO_FRAME` (`0x2D`) in the room and Noise payload `0x0A` in a DM, H.264 Constrained Baseline with AAC-LC audio, packets of at most 352 bytes protected by Reed-Solomon parity, and a final `video_<id>.mp4` that replaces viewers' live copy when it fits 100 KiB.
 
 ### 8.4 Push-to-Talk / Live Voice Streaming
 
@@ -454,6 +459,14 @@ Scopes:
 - **No delivery acks, no retransmit** for individual frames (live audio; reliability is the fallback voice note).
 - Bandwidth math: BLE mesh moves ~18 KiB/s per link; voice needs ~2 KiB/s; fits with margin.
 
+**Pipeline (bitchat-ios):** the design is in `docs/PUSH-TO-TALK-DESIGN.md` in the bitchat-ios repository.
+
+- `AVAudioEngine` input tap -> `PTTInputResampler` -> `PTTFrameEncoder` -> packetizer -> BLE.
+- Simultaneously writes to `.m4a` for finalized note delivery (no remux needed).
+- 8 concurrent receive assemblies max, 384 KiB per burst cap, and a burst with no frames for 3 s counts as ended.
+- Flood protection: drop inbound frames beyond ~3× realtime per sender.
+- Playback: `ChatLiveVoiceCoordinator` feeding `PTTBurstPlayer` through the jitter buffer.
+
 `VoiceRecorder` and `VoiceVisualizer` cover the recorded voice-note fallback. Live push-to-talk ships on both bitchat platforms: `voiceFrame` (`0x29`) is the only type above `0x22` that the Android `MessageType` registry implements, so a live burst crosses between them.
 
 ### 8.5 Video Calling
@@ -462,28 +475,9 @@ Scopes:
 
 There is no design document, no code, and no packet type for video calling. The BLE mesh's ~18 KiB/s per link makes real-time video impractical: an architectural constraint, not a roadmap gap.
 
-## 9. Voice: Current State & Push-to-Talk Design
+## 9. iOS Codebase Walkthrough
 
-### Voice Notes
-
-- Both iOS and Android support **voice note recording and playback**.
-- Hold mic button -> records AAC `.m4a` -> sends as file transfer on release.
-- The receiver hears the audio only **after the entire file arrives**.
-- This works on BLE mesh. It does **not** work on Nostr or geohash channels.
-
-### Push-to-Talk Pipeline (bitchat-ios)
-
-The design is in `docs/PUSH-TO-TALK-DESIGN.md` in the bitchat-ios repository and the code is in `Features/voice/`. Key elements:
-
-- `AVAudioEngine` input tap -> `PTTInputResampler` -> `PTTFrameEncoder` -> packetizer -> BLE.
-- Simultaneously writes to `.m4a` for finalized note delivery (no remux needed).
-- 8 concurrent receive assemblies max, 384 KiB per burst cap, and a burst with no frames for 3 s counts as ended.
-- Flood protection: drop inbound frames beyond ~3× realtime per sender.
-- Playback: `ChatLiveVoiceCoordinator` feeding `PTTBurstPlayer` with 350 ms jitter buffer.
-
-## 10. iOS Codebase Walkthrough
-
-### iOS Directory Structure
+### 9.1 iOS Directory Structure
 
 ```text
 bitchat/ios/bitchat/
@@ -513,7 +507,7 @@ bitchat/ios/bitchat/
 └── Views/             # SwiftUI views
 ```
 
-### Key Classes
+### 9.2 Key Classes
 
 | Class/File                     | Role                                                             |
 | ------------------------------ | ---------------------------------------------------------------- |
@@ -537,7 +531,7 @@ bitchat/ios/bitchat/
 | `BLEAnnounceHandler.swift`     | Peer discovery via signed announcements                          |
 | `GatewayService.swift`         | Bridges mesh `nostrCarrier` packets to Nostr internet            |
 
-### iOS-Specific Features
+### 9.3 iOS-Specific Features
 
 - **Tor integration** (Arti/Rust xcframework).
 - **macOS support** (a native macOS target in the same project, not Catalyst).
@@ -545,9 +539,9 @@ bitchat/ios/bitchat/
 - **Keychain** for key storage (iOS Keychain API).
 - **Background BLE** via CoreBluetooth state restoration.
 
-## 11. Android Codebase Walkthrough
+## 10. Android Codebase Walkthrough
 
-### Android Directory Structure
+### 10.1 Android Directory Structure
 
 ```text
 bitchat/android/app/src/main/java/com/bitchat/android/
@@ -598,7 +592,7 @@ bitchat/android/app/src/main/java/com/bitchat/android/
 
 A separate `wear/` module holds the Wear OS companion.
 
-### Key Differences from iOS
+### 10.2 Key Differences from iOS
 
 | Aspect         | iOS                             | Android                                  |
 | -------------- | ------------------------------- | ---------------------------------------- |
@@ -608,19 +602,14 @@ A separate `wear/` module holds the Wear OS companion.
 | Background BLE | CoreBluetooth state restoration | Foreground service required              |
 | macOS support  | Yes (native macOS target)       | No                                       |
 | Wi-Fi Aware    | No                              | Off unless enabled in debug settings     |
-| Fragment size  | 469 bytes                       | 469 bytes, matching iOS                  |
 
-### Fragment Size
+## 11. Georelays Infrastructure
 
-Both platforms cap a fragment at 469 bytes (`bleDefaultFragmentSize` on iOS, `MAX_FRAGMENT_SIZE` on Android), sized so a fragment and its header fit a 512-byte write. A client that fragments differently breaks interop with no error on either side. Airhop derives its own figure from the frame budget instead; see [PROTOCOLS.md](../spec/PROTOCOLS.md#34-fragmentation-the-budget-is-the-frame).
-
-## 12. Georelays Infrastructure
-
-### What It Is
+### 11.1 What It Is
 
 The `bitchat/georelays` folder is a **standalone toolchain** for discovering, filtering, and geolocating Nostr relays. It is not part of the app; it is infrastructure that produces the `nostr_relays.csv` dataset that the apps consume.
 
-### Pipeline
+### 11.2 Pipeline
 
 ```text
 1. nostr_relay_discovery.py
@@ -639,7 +628,7 @@ The `bitchat/georelays` folder is a **standalone toolchain** for discovering, fi
    └─ Output: nostr_relays.csv (URL, Latitude, Longitude)
 ```
 
-### Automation
+### 11.3 Automation
 
 A GitHub Actions workflow runs the full pipeline daily and commits the results to `georelays`. bitchat-ios fetches the reviewed copy at runtime from the URL below; bitchat-android fetches `nostr_relays.csv` from `georelays` directly:
 
@@ -647,7 +636,7 @@ A GitHub Actions workflow runs the full pipeline daily and commits the results t
 https://raw.githubusercontent.com/permissionlesstech/bitchat/refs/heads/main/relays/online_relays_gps.csv
 ```
 
-### Usage in the App
+### 11.4 Usage in the App
 
 The iOS `GeoRelayDirectory` class:
 
@@ -656,16 +645,16 @@ The iOS `GeoRelayDirectory` class:
 3. Fetches remote CSV via `TorURLSession` (Tor-proxied).
 4. `closestRelays(toGeohash:count:)` returns the nearest relay URLs by Haversine distance.
 
-### Scale
+### 11.5 Scale
 
-- ~300+ total Nostr relays worldwide.
+- Hundreds of Nostr relays worldwide.
 - Subset support kind 20000 (bitchat-specific).
 - Coverage maps and heatmaps tracked in `georelays/assets/`.
 - IPv4-only geolocation (IPv6-only relays are skipped).
 
-## 13. Cross-Platform Protocol Compatibility
+## 12. Cross-Platform Protocol Compatibility
 
-Android is explicitly designed for **100% protocol compatibility** with iOS. Key shared elements:
+bitchat-android shares bitchat-ios's header layout, framing and core packet types, and implements a subset of the types: its `MessageType` enum carries `0x01` to `0x03`, `0x10`, `0x11`, `0x20` to `0x22` and `0x29`. Everything else is bitchat-ios only: `0x04` courier envelope, `0x23` board post, `0x24` prekey bundle, `0x25` group message, `0x26`/`0x27` ping and pong, `0x28` gateway carrier. bitchat-android ignores those as unknown types. Key shared elements:
 
 | Element                    | Value                                                                                                |
 | -------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -673,16 +662,16 @@ Android is explicitly designed for **100% protocol compatibility** with iOS. Key
 | BLE Characteristic UUID    | `A1B2C3D4-E5F6-4A5B-8C9D-0E1F2A3B4C5D`                                                               |
 | Peer ID format             | First 16 hex chars of Noise identity SHA-256 fingerprint                                             |
 | TTL                        | 7 hops default                                                                                       |
-| Packet types               | Shared `MessageType` enum (same byte values)                                                         |
+| Packet types               | Same byte values for the types both implement                                                        |
 | Announcement format        | Same binary layout (AnnouncementPacket)                                                              |
 | Deduplication              | Same 5-minute window over sender, timestamp, type and payload; the hash form differs and stays local |
-| Fragment size              | 469 bytes on both platforms                                                                          |
+| Fragment size              | Same on both platforms (section 3.5)                                                                 |
 
 bitchat-android's former `CHANGELOG.md`, removed before 2.0.2, mentioned a Rust implementation of the same protocol.
 
-## 14. Distance Limitations
+## 13. Distance Limitations
 
-### BLE Radio Range
+### 13.1 BLE Radio Range
 
 Bluetooth LE typically reaches **10–100 meters** depending on:
 
@@ -692,7 +681,7 @@ Bluetooth LE typically reaches **10–100 meters** depending on:
 
 In practice: **~30–50 meters** in open air, **10–20 meters** through walls.
 
-### Multi-Hop Extension
+### 13.2 Multi-Hop Extension
 
 With TTL = 7, a message can traverse up to **7 hops**. In a dense crowd or city environment where peers are ~30–50 meters apart:
 
@@ -714,37 +703,37 @@ In a dense indoor environment (15 m per hop through walls):
 
 **Key insight:** Range scales with density of users. In a crowded stadium or protest, with hundreds of people all running bitchat, effective range can cover the entire venue. With sparse users (e.g., countryside), range is severely limited.
 
-### The Internet Extension
+### 13.3 The Internet Extension
 
 When BLE cannot reach, the Nostr path has **global range**, but requires internet connectivity. Mutual favorites can exchange messages across continents via Nostr relays.
 
-### The Courier Extension
+### 13.4 The Courier Extension
 
 When neither BLE nor Nostr is available, the courier system relies on **physical movement** of people. If a device carrier walks from one mesh partition to another, messages flow. This has effectively **unlimited range** but **unbounded and unpredictable latency** (could be hours).
 
-## 15. Is It Truly Offline?
+## 14. Is It Truly Offline?
 
 **Partially yes, but with important nuances:**
 
-### Fully Offline (No Internet Needed)
+### 14.1 Fully Offline (No Internet Needed)
 
-- ✅ **BLE mesh chat**: public channels and private DMs within radio range.
-- ✅ **Multi-hop relay**: up to 7 hops through nearby devices.
-- ✅ **Store-and-forward**: messages queued in outbox, delivered on reconnect.
-- ✅ **Courier system**: sealed envelopes physically carried by other users.
-- ✅ **Gossip sync**: public message history reconciled between peers.
-- ✅ **Voice notes**: sent as file transfers over BLE.
-- ✅ **Image sharing**: sent as file transfers over BLE (≤ 1 MiB).
+- **BLE mesh chat**: public channels and private DMs within radio range.
+- **Multi-hop relay**: up to 7 hops through nearby devices.
+- **Store-and-forward**: messages queued in outbox, delivered on reconnect.
+- **Courier system**: sealed envelopes physically carried by other users.
+- **Gossip sync**: public message history reconciled between peers.
+- **Voice notes**: sent as file transfers over BLE.
+- **Image sharing**: sent as file transfers over BLE (≤ 1 MiB).
 
-### Requires Internet
+### 14.2 Requires Internet
 
-- ❌ **Location (geohash) channels**: Nostr relays are internet-only.
-- ❌ **Cross-mesh DMs to non-nearby mutual favorites**: requires Nostr delivery.
-- ❌ **Courier drop on relays**: the internet bridge courier path.
-- ❌ **Relay discovery updates**: fetching fresh `nostr_relays.csv`.
-- ❌ **Tor bootstrapping**: requires initial internet to bootstrap Tor circuits.
+- **Location (geohash) channels**: Nostr relays are internet-only.
+- **Cross-mesh DMs to non-nearby mutual favorites**: requires Nostr delivery.
+- **Courier drop on relays**: the internet bridge courier path.
+- **Relay discovery updates**: fetching fresh `nostr_relays.csv`.
+- **Tor bootstrapping**: requires initial internet to bootstrap Tor circuits.
 
-### The Offline Story in Practice
+### 14.3 The Offline Story in Practice
 
 bitchat is genuinely useful in a fully offline environment, but its feature set degrades:
 
@@ -754,33 +743,33 @@ bitchat is genuinely useful in a fully offline environment, but its feature set 
 
 This makes it valuable for **protests, disaster zones, events, and remote areas**, but not as a full replacement for internet messaging when you need to reach people who are far away.
 
-## 16. Privacy & Security Model
+## 15. Privacy & Security Model
 
-### What Is Private
+### 15.1 What Is Private
 
 - **Message content**: all private messages are E2E encrypted (Noise XX on mesh, NIP-17 on Nostr).
 - **Relay operators**: Nostr relays see only encrypted event blobs; the sender/recipient identities are hidden by the gift-wrap layer.
 - **Courier carriers**: couriers carry opaque ciphertext addressed by a daily-rotating tag; they learn nothing about sender, recipient, or content.
 - **Tor**: all internet traffic is onion-routed, hiding IP address from relay operators. No bridges or pluggable transports on either platform, so the connection to the Tor network is itself visible to anyone inspecting traffic.
 
-### What Is Observable
+### 15.2 What Is Observable
 
 - **BLE proximity and identity**: anyone with a BLE scanner can detect that a device with bitchat is nearby. The peer ID never rotates, and announces carry the nickname and static keys in cleartext, so a passive listener can follow a device between places.
 - **PTT timing fingerprint**: a live burst's steady cadence (about 15 packets a second) reveals that someone is speaking, even under Noise encryption.
 - **Mesh participation**: a relay device is detectable as an active node.
 
-### Relay Node Trust
+### 15.3 Relay Node Trust
 
 - Relay nodes cannot read private traffic (only opaque padded ciphertext).
 - A malicious relay can **drop** messages (mitigated by courier redundancy and outbox retry).
 - A malicious relay **cannot** read private traffic or amplify messages beyond their TTL. It can recognize a device across days, since the peer ID never rotates (see above).
 
-### Replay Protection
+### 15.4 Replay Protection
 
 - Public broadcasts: a 2-minute timestamp window on live packets, 6 hours for ones served by gossip sync, plus deduplication.
 - Private payloads: protected by Noise nonces (replay invalidates MAC).
 
-### Panic Wipe
+### 15.5 Panic Wipe
 
 Triple-tap the app logo and confirm the dialog -> **erases**:
 
@@ -794,9 +783,9 @@ Triple-tap the app logo and confirm the dialog -> **erases**:
 
 No forensic recovery is possible after panic wipe without the Keychain, which is also wiped.
 
-## 17. Current Gaps & Known Limitations
+## 16. Current Gaps & Known Limitations
 
-### Technical Gaps
+### 16.1 Technical Gaps
 
 | Gap                                    | Severity | Notes                                                                   |
 | -------------------------------------- | -------- | ----------------------------------------------------------------------- |
@@ -807,18 +796,18 @@ No forensic recovery is possible after panic wipe without the Keychain, which is
 | **No offline geohash channels**        | Design   | Geohash = Nostr only; no BLE geohash broadcast                          |
 | **Wi-Fi Aware (Android)**              | Low      | Off unless enabled in debug settings; none on iOS                       |
 
-### Operational Gaps
+### 16.2 Operational Gaps
 
-| Gap                              | Notes                                                                                                           |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| **Sparse network problem**       | With few users, mesh range collapses; the network requires critical mass                                        |
-| **Discovery requires proximity** | You cannot find strangers unless they are physically nearby or mutual favorites                                 |
-| **No push server**               | Notifications fire only while the app process is alive, so a force-stopped app stays silent until reopened      |
-| **Large file transfers**         | 1 MiB cap; no chunked streaming or resumable transfers                                                          |
-| **Relay quality variance**       | Not all 300+ relays reliably accept kind 20000; `filter_bitchat_relays.sh` filters but results change over time |
-| **Android battery optimization** | Many Android OEMs aggressively kill background apps, disrupting BLE mesh                                        |
+| Gap                              | Notes                                                                                                        |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Sparse network problem**       | With few users, mesh range collapses; the network requires critical mass                                     |
+| **Discovery requires proximity** | You cannot find strangers unless they are physically nearby or mutual favorites                              |
+| **No push server**               | Notifications fire only while the app process is alive, so a force-stopped app stays silent until reopened   |
+| **Large file transfers**         | 1 MiB cap; no chunked streaming or resumable transfers                                                       |
+| **Relay quality variance**       | Not every relay reliably accepts kind 20000; `filter_bitchat_relays.sh` filters but results change over time |
+| **Android battery optimization** | Many Android OEMs aggressively kill background apps, disrupting BLE mesh                                     |
 
-### Protocol Gaps
+### 16.3 Protocol Gaps
 
 | Gap                                | Notes                                                                                   |
 | ---------------------------------- | --------------------------------------------------------------------------------------- |
@@ -827,11 +816,11 @@ No forensic recovery is possible after panic wipe without the Keychain, which is
 | **Public rooms are not encrypted** | `#mesh` and location channels are signed, not encrypted; only private groups are sealed |
 | **No key rotation**                | Long-lived static keys and a never-rotating peer ID                                     |
 
-## 18. Roadmap & Future Work
+## 17. Roadmap & Future Work
 
 From the whitepaper's "Future Work" section and the code as checked out.
 
-### Planned (Whitepaper, section 9)
+### 17.1 Planned (Whitepaper, section 9)
 
 1. **Prekey-based forward secrecy for courier envelopes**: already shipped on bitchat-ios (section 5.5); the whitepaper has not caught up.
 2. **Couriered media beyond the 16 KiB text cap**: would need a larger envelope and memory-pressure handling.
@@ -841,22 +830,14 @@ From the whitepaper's "Future Work" section and the code as checked out.
 6. **Padding for non-Noise packet types**, and for frames needing more than 255 bytes of padding.
 7. **An optional neighbor list** in announcements, or one restricted to authenticated links.
 
-### Landed Refactors
+### 17.2 Landed Refactors
 
 1. **Architecture V2**: `AppRuntime` is the composition root and feature-scoped models read from `ConversationStore` directly.
 2. **BLE transport architecture V3**: one engine domain with capability ports and feature-owned state, including `BLEEngineScheduler`, `BLERadioController` and `BLELinkAuthState`.
 
-### Other Observations
+## 18. Technology Stack Summary
 
-1. **Android Tor integration**: `ArtiTorManager.kt` embeds Arti, at parity with bitchat-ios.
-2. **Rust client compatibility**: bitchat-android's former `CHANGELOG.md`, removed before 2.0.2, mentioned a Rust implementation.
-3. **Wi-Fi Aware transport (bitchat-android)**: implemented in `wifi-aware/`, off unless enabled in debug settings.
-4. **Bulletin board**: shipped on bitchat-ios as `BoardPackets.swift` (`0x23`). Not in the bitchat-android type registry.
-5. **Gateway and bridge**: `GatewayService` and `BridgeService` on bitchat-ios, `TransportBridgeService` on bitchat-android (section 7.4).
-
-## 19. Technology Stack Summary
-
-### iOS
+### 18.1 iOS
 
 | Layer          | Technology                                                                       |
 | -------------- | -------------------------------------------------------------------------------- |
@@ -873,7 +854,7 @@ From the whitepaper's "Future Work" section and the code as checked out.
 | Geolocation    | DB-IP database via `georelays`                                                   |
 | Min OS         | iOS 16.0, macOS 13.0 (universal)                                                 |
 
-### Android
+### 18.2 Android
 
 | Layer          | Technology                                     |
 | -------------- | ---------------------------------------------- |
@@ -889,7 +870,7 @@ From the whitepaper's "Future Work" section and the code as checked out.
 | Persistence    | Coroutines + ConcurrentHashMap, file system    |
 | Min API        | 26 (Android 8.0)                               |
 
-### Georelays
+### 18.3 Georelays
 
 | Layer       | Technology                            |
 | ----------- | ------------------------------------- |
@@ -901,7 +882,43 @@ From the whitepaper's "Future Work" section and the code as checked out.
 
 ## Appendix: Key Constants Reference
 
-These are bitchat's constants, not Airhop's. Airhop matches every value a carrier or peer can observe, because anything on the wire is judged by the other device's limits. Its only deliberate differences are local:
+These are bitchat's constants, not Airhop's.
+
+| Constant                      | Value                                              | Meaning                                                                                                          |
+| ----------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| TTL default                   | 7                                                  | Max hops for a packet                                                                                            |
+| Dense graph threshold         | 6                                                  | ≥ 6 links = dense; clamp broadcast TTL to 5                                                                      |
+| Jitter range                  | 10–220 ms                                          | Relay wait before re-sending                                                                                     |
+| Dedup seen-set                | 1,000 entries, 5 min expiry                        | Duplicate suppression                                                                                            |
+| Announce interval (isolated)  | 4 s                                                | Presence heartbeat when alone                                                                                    |
+| Announce interval (connected) | 15–30 s jittered                                   | Presence heartbeat when in mesh                                                                                  |
+| Peer reachable window         | 60 s verified, 45 s unverified                     | How long a peer stays "reachable" after last announce                                                            |
+| Fragment size                 | 469 bytes                                          | Per-fragment chunk (BLE MTU limited)                                                                             |
+| Max concurrent assemblies     | 128                                                | Fragment reassembly slots                                                                                        |
+| Fragment timeout              | 30 s                                               | Abandon incomplete fragment sets                                                                                 |
+| Fragment assembly cap         | By type iOS; 256 fragments (about 117 KiB) Android | Reassembled payload hard limit; Android's nominal 1 MiB cap never binds                                          |
+| Outbox TTL                    | 24 h                                               | Max retention for queued DMs                                                                                     |
+| Outbox per-peer cap           | 100 messages                                       |                                                                                                                  |
+| Outbox retry cap              | 8 attempts                                         | After 8 failures: drop + notify user                                                                             |
+| Courier per-favorite          | 5 envelopes                                        | Deposit quota for mutual favorites                                                                               |
+| Courier per-verified          | 2 envelopes                                        | Deposit quota for verified strangers                                                                             |
+| Courier pool                  | 40 total, at most 20 verified                      |                                                                                                                  |
+| Courier envelope max size     | 16 KiB                                             | Text-only; no media                                                                                              |
+| Courier envelope TTL          | 24 h                                               |                                                                                                                  |
+| Copy budget (spray-and-wait)  | 4 initial, 8 max                                   |                                                                                                                  |
+| Gossip sync interval          | 15 s iOS, 30 s Android                             | Public message reconciliation cadence                                                                            |
+| Gossip public message window  | 6 h                                                | How long messages stay sync-able                                                                                 |
+| Gossip fragment/file window   | 15 min                                             | Shorter window for transfers                                                                                     |
+| Gossip cache size             | 1,000 packets and 8 MiB iOS, 100 packets Android   |                                                                                                                  |
+| Nostr lookback on reconnect   | 24 h iOS, 48 h Android                             |                                                                                                                  |
+| Announce neighbor list        | 10 peers                                           | Topology carried in each announce                                                                                |
+| BLE PTT burst content budget  | 210 bytes                                          | A voice packet (at most 298 bytes) fits one 512-byte write, so it never fragments; voice frames are never padded |
+| PTT max burst duration        | 120 s                                              |                                                                                                                  |
+| PTT jitter buffer             | 350 ms                                             | Before starting live playback                                                                                    |
+
+### Where Airhop Differs
+
+Airhop matches every value a carrier or peer can observe, because anything on the wire is judged by the other device's limits. Its only deliberate differences are local:
 
 | Constant                | bitchat | Airhop | Where                          |
 | ----------------------- | ------- | ------ | ------------------------------ |
@@ -909,37 +926,5 @@ These are bitchat's constants, not Airhop's. Airhop matches every value a carrie
 | DM inbox relay lookback | 24 h    | 7 days | `src/services/mesh-service.ts` |
 
 The outbox is the sender's own queue and never goes on the wire. Courier envelopes held by others still expire at 24 h, as bitchat carriers enforce, so the sender's queue is the only thing that can deliver on a later encounter, and a week covers people who do not meet daily. Retries stay bounded by the 8-attempt cap rather than the clock, so the longer life costs no airtime. The inbox lookback follows it, because a sender republishes unacknowledged mail only on a delivery opportunity, so a 24 h window would lose a message to someone away longer than a day.
-
-| Constant                      | Value                          | Meaning                                               |
-| ----------------------------- | ------------------------------ | ----------------------------------------------------- |
-| TTL default                   | 7                              | Max hops for a packet                                 |
-| Dense graph threshold         | 6                              | ≥ 6 links = dense; clamp broadcast TTL to 5           |
-| Jitter range                  | 10–220 ms                      | Relay wait before re-sending                          |
-| Dedup seen-set                | 1,000 entries, 5 min expiry    | Duplicate suppression                                 |
-| Announce interval (isolated)  | 4 s                            | Presence heartbeat when alone                         |
-| Announce interval (connected) | 15–30 s jittered               | Presence heartbeat when in mesh                       |
-| Peer reachable window         | 60 s verified, 45 s unverified | How long a peer stays "reachable" after last announce |
-| Fragment size                 | 469 bytes                      | Per-fragment chunk (BLE MTU limited)                  |
-| Max concurrent assemblies     | 128                            | Fragment reassembly slots                             |
-| Fragment timeout              | 30 s                           | Abandon incomplete fragment sets                      |
-| Fragment assembly cap         | 1 MiB Android, by type iOS     | Reassembled payload hard limit                        |
-| Outbox TTL                    | 24 h                           | Max retention for queued DMs                          |
-| Outbox per-peer cap           | 100 messages                   |                                                       |
-| Outbox retry cap              | 8 attempts                     | After 8 failures: drop + notify user                  |
-| Courier per-favorite          | 5 envelopes                    | Deposit quota for mutual favorites                    |
-| Courier per-verified          | 2 envelopes                    | Deposit quota for verified strangers                  |
-| Courier pool                  | 40 total, 20 for verified tier |                                                       |
-| Courier envelope max size     | 16 KiB                         | Text-only; no media                                   |
-| Courier envelope TTL          | 24 h                           |                                                       |
-| Copy budget (spray-and-wait)  | 4 initial, 8 max               |                                                       |
-| Gossip sync interval          | 15 s                           | Public message reconciliation cadence                 |
-| Gossip public message window  | 6 h                            | How long messages stay sync-able                      |
-| Gossip fragment/file window   | 15 min                         | Shorter window for transfers                          |
-| Gossip cache size             | 1,000 packets, 8 MiB on iOS    |                                                       |
-| Nostr lookback on reconnect   | 24 h iOS, 48 h Android         |                                                       |
-| Announce neighbor list        | 10 peers                       | Topology carried in each announce                     |
-| BLE PTT burst content budget  | 210 bytes                      | Voice frame fits in 256-byte padding bucket           |
-| PTT max burst duration        | 120 s                          |                                                       |
-| PTT jitter buffer             | 350 ms                         | Before starting live playback                         |
 
 _This document reflects bitchat-ios 1.8.0 and bitchat-android 2.2.0. For how Airhop behaves, read `src/` and [ARCHITECTURE.md](../spec/ARCHITECTURE.md). The bitchat protocol is public domain (Unlicense). Airhop is MIT licensed._

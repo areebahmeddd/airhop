@@ -1,11 +1,11 @@
-# Airhop v1.0.10: security and engineering review
+# Airhop: Security Review (v1.0.11)
 
-## 1. Scope and method
+## 1. Scope and Method
 
 |                 |                                                                                                      |
 | --------------- | ---------------------------------------------------------------------------------------------------- |
-| Version         | Airhop 1.0.10                                                                                        |
-| Date            | 2026-11-01                                                                                           |
+| Version         | Airhop 1.0.11                                                                                        |
+| Date            | 2026-12-01                                                                                           |
 | Model           | Claude Opus 5.5                                                                                      |
 | Code in scope   | `src/`, `android/`, `ios/`, `native/`, `scripts/`, `.github/`, `landing/`                            |
 | Source of truth | bitchat-ios for every protocol behavior. bitchat-android deviations are reported, never accommodated |
@@ -15,11 +15,11 @@
 | Area         | Checked against                                                                                                                                                                                                          |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Sessions     | Noise Protocol Framework rev 34 (XX and X patterns, prologue, split); the Signal Double Ratchet specification (section 3.5: a failed message is discarded along with its state changes); the RFC 4303 replay window      |
-| Payments     | Cashu NUT-00, 01, 02, 07, 09, 10, 11, 12, 13 and 19; cashu-ts 4.13.1; reference wallets CDK, Nutshell, cashu.me, Minibits, NDK (for NIP-61), Phoenix and Muun; Rob Woodgate's review (cashubtc/cashu-ts discussion #963) |
-| Nostr        | NIP-01 (replaceable events), NIP-17 and NIP-59 (gift wrap), NIP-44, NIP-61 (nutzaps); nostr-tools 2.26.2                                                                                                                 |
-| Tor          | Arti (arti-client 0.48.0), the Tor SOCKS extensions, IPtProxy 5.9.0, Snowflake v2.15.4, the Go vulnerability database, RustSec and OSV                                                                                   |
+| Payments     | Cashu NUT-00, 01, 02, 07, 09, 10, 11, 12, 13 and 19; cashu-ts 4.14.1; reference wallets CDK, Nutshell, cashu.me, Minibits, NDK (for NIP-61), Phoenix and Muun; Rob Woodgate's review (cashubtc/cashu-ts discussion #963) |
+| Nostr        | NIP-01 (replaceable events), NIP-17 and NIP-59 (gift wrap), NIP-44, NIP-61 (nutzaps); nostr-tools 2.26.1                                                                                                                 |
+| Tor          | Arti (arti-client 0.49.0), the Tor SOCKS extensions, IPtProxy 5.9.0, Snowflake v2.15.4, the Go vulnerability database, RustSec and OSV                                                                                   |
 | Media        | LIVE_VIDEO_V1 and push-to-talk as bitchat-ios ships them, AVFoundation, Android MediaCodec and Media3, the Bluetooth GATT write and notify contracts on both platforms                                                   |
-| Platform     | expo-secure-store, expo-clipboard, expo-image-picker, expo-file-system, react-native-mmkv, OkHttp 4.12, Android and Apple platform documentation                                                                         |
+| Platform     | expo-secure-store, expo-clipboard, expo-image-picker, expo-file-system, react-native-mmkv, OkHttp 4.12.0, Android and Apple platform documentation                                                                       |
 | Supply chain | GitHub Actions hardening guidance, actions/checkout at the pinned SHA, Gradle wrapper verification, Cloudflare DNS and header documentation                                                                              |
 
 **Method.**
@@ -36,7 +36,7 @@
 
 **Ground rules for every fix.** bitchat-ios wire compatibility holds; Airhop-only payloads (the ratchet, the in-session Nostr key, geo contact cards, private channels, device transfer) may change. Existing helpers and installed libraries come first, and a defect upstream gets an upstream report rather than a local reinvention.
 
-## 2. Executive summary
+## 2. Executive Summary
 
 Airhop's cryptographic primitives and wire format match bitchat-ios: the Noise XX pattern and split, low-order point rejection, decode caps, the DEFLATE ratio, the freshness window and dedup.
 
@@ -90,11 +90,11 @@ Each is fixed and pinned by a test.
 | Info      | 28    | 23    | 1             | 3        | 1    |       |
 | **Total** | 259   | 242   | 7             | 7        | 2    | 1     |
 
-## 3. Findings by area
+## 3. Findings by Area
 
 Each row gives the defect as found (Risk) and what the code does about it (What holds). Rows run by severity, then ID.
 
-### 3.1 Crypto, sessions and identity
+### 3.1 Crypto, Sessions and Identity
 
 | ID     | Sev    | Status   | Risk                                                                                                                                                                                                           | What holds                                                                                                                                                                                                                                                                                                                  |
 | ------ | ------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -127,7 +127,7 @@ Each row gives the defect as found (Risk) and what the code does about it (What 
 
 **Checked and sound.** The Noise XX token order, prologue and three-output split match bitchat-ios bit for bit, and the tie-break (lower peer ID initiates) matches too. The ratchet root is seeded from the exporter secret through HKDF. `@noble/curves` 2.4.0 rejects low-order X25519 points and a zero output. `sessionBindsTo` runs on both completion paths before a session is stored. The group creator is pinned. `keychain.ts` is the only `expo-secure-store` importer, every call passes `AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY`, and no secret is logged.
 
-### 3.2 Mesh ingress, relay, sync and courier
+### 3.2 Mesh Ingress, Relay, Sync and Courier
 
 | ID      | Sev    | Status | Risk                                                                                                                                                                                           | What holds                                                                                                                                                                                                                                                                              |
 | ------- | ------ | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -224,7 +224,7 @@ A stored swap preview is cashu-ts's own `serializeSwapPreview` output, wrapped i
 
 **Checked and sound.** Unheld mints are never contacted. Mint URL normalization matches cashu-ts. Keyset IDs are verified on every build. Amounts are bounded and credited from proofs, never from a declared field. Every swap, mint and melt persists its preview or outputs before its single network step, and only a definite refusal releases value. BIP-39 entropy comes from `@scure/bip39`. NUT-13 counters only move forward under one phrase. No proof, secret or phrase is logged.
 
-### 3.4 Nostr, Tor and network egress
+### 3.4 Nostr, Tor and Network Egress
 
 | ID     | Sev    | Status   | Risk                                                                                                                                                                                                        | What holds                                                                                                                                                                                                                                                       |
 | ------ | ------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -268,7 +268,7 @@ A stored swap preview is cashu-ts's own `serializeSwapPreview` output, wrapped i
 
 **Checked and sound.** The seal signature is verified first, and the seal and rumor pubkeys must match. The bitchat NIP-44 variant refuses anything without its `v2:` prefix. Every pool build checks both the internet switch and the Tor hold. iOS URLSession uses the same SOCKS dictionary as bitchat-ios. OkHttp and `socks.rs` resolve DNS at the exit, and Arti refuses local targets. Every Rust FFI entry runs inside `catch_panic`.
 
-### 3.5 Native transports
+### 3.5 Native Transports
 
 | ID     | Sev      | Status   | Risk                                                                                                                                                                                                                                          | What holds                                                                                                                                                                                                                             |
 | ------ | -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -291,7 +291,7 @@ A stored swap preview is cashu-ts's own `serializeSwapPreview` output, wrapped i
 
 **Checked and sound.** Stream framing refuses negative or oversized lengths on both platforms. BLE prepared and long writes refuse gaps and frames over 512 bytes. Only `MainActivity`, the boot receiver and the widget receiver are exported, and the widget redraws from private preferences alone. PendingIntents are immutable. Backup and device-transfer extraction exclude everything, and cleartext traffic is blocked. On-disk attachment names cannot traverse. Diagnostics exports hold no content, names, keys or peer IDs. The iOS Aware listener admits only paired devices. No routing or crypto decision was found in Swift or Kotlin: the native layer carries raw bytes only.
 
-### 3.6 Live and recorded media
+### 3.6 Live and Recorded Media
 
 The live video and push-to-talk core matches bitchat-ios constant for constant (packet format, Reed-Solomon polynomial and coefficients, packetizer, assembler, pacer, congestion controller, presets and caps), and its golden vectors pass. The receiver adds two bounds bitchat-ios lacks: a byte budget, and an expiry for units that never finish.
 
@@ -329,7 +329,7 @@ The findings sat in the radio layer underneath, which has to serialize, prioriti
 
 **Checked and sound.** Hostile input is bounded. Streams are keyed by authenticated sender and an 8-byte stream ID, with locally built paths; forged frames are never relayed, and private video plays only after Noise decryption. Native H.264 and MP4 parsing is bounds-checked Swift and Kotlin. A picked video is always re-encoded, which drops its metadata. Incoming files get MIME and file-signature checks and the strict `video_` and `note_` name rules. The transcode plan matches bitchat-ios at the 100 KiB budget.
 
-### 3.7 App layer
+### 3.7 App Layer
 
 | ID     | Sev    | Status        | Risk                                                                                                                                                                                                           | What holds                                                                                                                                                                                                                                                                                                                                          |
 | ------ | ------ | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -394,7 +394,7 @@ The findings sat in the radio layer underneath, which has to serialize, prioriti
 
 **Checked and sound.** Sent videos from the library are always re-encoded. Location pins share real coordinates only on an explicit tap to one contact. The panic wipe tears down the mesh first, walks the keychain registry, clears every MMKV partition through its single handle, wipes Arti's directory and the cache, reports `keysDestroyed` honestly, and resumes from a marker if killed. Backups are excluded on both platforms. Hidden previews redact DMs, mentions, payments and rings, and the widget and background notice show counts only.
 
-### 3.8 Supply chain, release, tooling and docs
+### 3.8 Supply Chain, Release, Tooling and Docs
 
 | ID     | Sev    | Status        | Risk                                                                                                                                                                                                 | What holds                                                                                                                                                                                                                                                                                                         |
 | ------ | ------ | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -403,7 +403,7 @@ The findings sat in the radio layer underneath, which has to serialize, prioriti
 | SUP-3  | Medium | Fixed         | The signing key sat beside npm and Gradle, checkouts persisted tokens, and CocoaPods was unpinned.                                                                                                   | Android builds unsigned with no secrets, and a separate job that checks out nothing signs (D15). Checkouts do not persist tokens, CocoaPods is pinned in `Gemfile.lock` with every gem's SHA-256, and release jobs use no caches.                                                                                  |
 | SUP-4  | Medium | Fixed         | The Snowflake transport carried pion/stun, pion/dtls and x/text versions with Go panic advisories a malicious Snowflake proxy could reach, and a Go panic ends the whole process, mesh included.     | IPtProxy carries versions past those advisories, as every release since 5.7.0 has, and govulncheck found none reachable in 5.7.0. Rust is 1.99.1 and rustls 0.23.46. A pion advisory ahead of an IPtProxy tag gets a same-major raise (D16).                                                                       |
 | SUP-5  | Medium | Owner         | Signing secrets are repository-wide, with no release Environment gate.                                                                                                                               | SUP-1, SUP-2 and SUP-3 close what does not depend on repository settings. A `release` Environment with a `v*.*.*` tag rule, a tag ruleset and "Automatically delete head branches" are settings the owner holds and treats as optional (D17); immutable releases need the release workflow to draft, then publish. |
-| SUP-6  | Low    | Fixed         | Sideloaded APKs could not be verified, and the verify command was too loose.                                                                                                                         | README, SECURITY.md and the landing FAQ publish the certificate digest and a strict `gh attestation verify` (signer workflow, tag source ref, no self-hosted runners). An in-app display is no proof, since a tampered APK can display any digest.                                                                 |
+| SUP-6  | Low    | Fixed         | Sideloaded APKs could not be verified, and the verify command was too loose.                                                                                                                         | SECURITY.md and the landing FAQ publish the certificate digest and a strict `gh attestation verify` (signer workflow, tag source ref, no self-hosted runners). An in-app display is no proof, since a tampered APK can display any digest.                                                                         |
 | SUP-7  | Low    | Fixed         | verify-vendored tied binaries to a lock rather than to the build, and the docs overclaimed.                                                                                                          | The lock must equal the union of the build scripts' `SHA256SUMS`, and stray binaries outside the vendored paths are refused. The docs claim no tie to source: reproducing the build is the only source binding.                                                                                                    |
 | SUP-8  | Low    | Fixed         | The release tag resolver was open to expression injection.                                                                                                                                           | It takes no tag input; the ref reaches `run:` only through `env:`, and only a tag is accepted.                                                                                                                                                                                                                     |
 | SUP-9  | Low    | Fixed         | `knip` was fetched unpinned at run time.                                                                                                                                                             | It is a locked devDependency.                                                                                                                                                                                                                                                                                      |
@@ -417,7 +417,7 @@ The findings sat in the radio layer underneath, which has to serialize, prioriti
 
 **Checked and sound.** No workflow uses `pull_request_target` or `workflow_run`. Every workflow sets top-level `contents: read` and grants writes per job, and every third-party action is pinned to a full SHA. Installs are locked: `npm ci`, Gradle lock files, `cargo --locked` and `GOTOOLCHAIN=local`. The native build container is pinned by digest, archives are verified by hash, and `SOURCE_DATE_EPOCH` is fixed. The APK, AAB and IPA carry SLSA provenance, verifiable with `gh attestation verify`. The Gradle wrapper jar is validated, and CI runs the Swift tests on macOS.
 
-## 4. Owner decisions
+## 4. Owner Decisions
 
 | #   | Finding      | Decision                                                                                                                                     |
 | --- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -445,7 +445,7 @@ The findings sat in the radio layer underneath, which has to serialize, prioriti
 
 Standing decisions: the gitignored release keystore stays where it is; `package.json` gets no `"private": true`; bridge-list freshness is the owner's; dependencies are upgraded by hand, not by Dependabot.
 
-## 5. Limitations and accepted risks
+## 5. Limitations and Accepted Risks
 
 | Item                                      | Behavior                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Why it is accepted                                                                                                                                                                                                                        |
 | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -483,7 +483,7 @@ Standing decisions: the gitignored release keystore stays where it is; `package.
 | Prekey batch shows a relationship         | The internet DM prekey batch handed over inside a session (`0x57`) is signed and names its recipient, so a contact can show that two phones exchanged keys and when, never what they said                                                                                                                                                                                                                                                                 | The same batch travels in a gift wrap, whose seal is signed anyway, and courier mail is signed too; message content stays deniable                                                                                                        |
 | Expired-DM record                         | The IDs of expired DMs, kept so a resend is refused, are capped at 5,000                                                                                                                                                                                                                                                                                                                                                                                  | The cap keeps the record small; only past 5,000 expiries within a week could a DM its sender is still resending return as new                                                                                                             |
 
-## 6. Needs a physical device
+## 6. Needs a Physical Device
 
 | Item                                               | Platform        | What to check                                                                                                           |
 | -------------------------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------- |
@@ -513,7 +513,7 @@ Standing decisions: the gitignored release keystore stays where it is; `package.
 | A 1 MiB file in a crowd                            | Both            | Count FRAGMENT writes per phone: about 2,245 x (degree - 1) per relay, with no copy relayed twice once a queue backs up |
 | Switching Wi-Fi networks quickly                   | Both            | From one SSID to another within 2.5 s with LAN on: the old mDNS name must not keep publishing on the new network        |
 
-## 7. Future work
+## 7. Future Work
 
 Work deliberately not built yet, ordered by what it buys a user. **Breaking** says who has to change: no one; Airhop only (new behavior between Airhop phones, gated on capability bit 26, bitchat unaffected); or bitchat-wide (works only if bitchat moves too, since going alone would split the network). **Size** is S for days, M for one to three weeks, L for one to three months, XL when bitchat has to move, and External when it takes money and an outside team.
 
@@ -541,7 +541,7 @@ Work deliberately not built yet, ordered by what it buys a user. **Breaking** sa
 - **Rotating radio IDs.** Every packet carries a peer ID derived from the long-term key, so a Bluetooth sniffer can follow a phone across places and days. Peer ID derivation is fixed (AGENTS.md), and gossip sync and DM addressing depend on it, so this waits for bitchat, whose own whitepaper lists it as future work.
 - **Multiple devices per identity.** Device transfer moves an identity and never copies it. The peer ID is one device's key, and prekeys and sessions are per device, so this needs a new identity model shared with bitchat.
 
-## 8. bitchat-ios upstream gaps
+## 8. bitchat-ios Upstream Gaps
 
 Gaps found in bitchat-ios. None is accommodated; where Airhop differs, the difference is local and does not affect the wire.
 

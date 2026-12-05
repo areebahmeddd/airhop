@@ -20,8 +20,7 @@ React landing page for [airhop.1mindlabs.org](https://airhop.1mindlabs.org).
 
 ## Performance Metrics
 
-[Lighthouse](https://developer.chrome.com/docs/lighthouse) 13.4.1 against the deployed site
-(`https://airhop.1mindlabs.org/`), using headless Chrome with simulated throttling. Values are the **median of 3 mobile and 2 desktop runs**.
+[Lighthouse](https://developer.chrome.com/docs/lighthouse) 13.4.1 against the deployed site (`https://airhop.1mindlabs.org/`), using headless Chrome with simulated throttling. Values are the **median of 3 mobile and 2 desktop runs**.
 
 | Category         | Mobile | Desktop |
 | ---------------- | ------ | ------- |
@@ -42,9 +41,9 @@ React landing page for [airhop.1mindlabs.org](https://airhop.1mindlabs.org).
 
 ### Notes
 
-- **TTFB and INP are not measured here.** TTFB depends on the deployed Cloudflare edge, while INP requires real user interactions. Use [CrUX](https://developer.chrome.com/docs/crux) or Search Console Core Web Vitals once the site has traffic. TBT is a lab metric and does not replace INP.
+- **INP is not measured here.** It requires real user interactions, and TBT is a lab metric that does not replace it. Use [CrUX](https://developer.chrome.com/docs/crux) or Search Console Core Web Vitals for field data. TTFB above is a lab figure and depends on the Cloudflare edge that served it.
 - **CLS is effectively zero.** Lazy-loaded sections reserve their space using sized placeholders, including the screenshot frame, relay map, and release badge.
-- **Mobile LCP is above the 2.5 s target at 3.28 s.** The page is client-rendered and the main entry chunk must download and execute before the hero can paint. Cloudflare improved FCP from 2.11 s to 1.74 s, but LCP remained almost unchanged at 3.28 s. The current bottleneck is client-side execution. Prerendering the hero or deferring below-the-fold sections would address this, but neither is currently implemented. Desktop LCP is 0.92 s.
+- **Mobile LCP is above the 2.5 s target at 3.28 s.** The page is client-rendered and the main entry chunk must download and execute before the hero can paint. Cloudflare improved FCP from 2.11 s to 1.74 s, but LCP remained almost unchanged at 3.28 s. The bottleneck is client-side execution, which prerendering the hero or deferring below-the-fold sections would address. Desktop LCP is 0.92 s.
 - **Best Practices is 92 because of Cloudflare Bot Fight Mode.** Its injected bot-detection script is blocked by the site's `script-src 'self'` CSP, producing a console error. The script uses a per-request token, so it cannot be safely allowlisted with a fixed hash. Disabling Bot Fight Mode restores the score to 100. Adding `'unsafe-inline'` to the CSP is not recommended.
 
 ## Internationalization
@@ -60,7 +59,7 @@ React landing page for [airhop.1mindlabs.org](https://airhop.1mindlabs.org).
 - **Mono is Latin-only.** JetBrains Mono carries no Arabic, Devanagari or Han, and letter-spacing breaks Arabic joining, so translated labels take `.label` and translated mono text takes `.mono`, both falling back to sans for every script except Latin and Cyrillic. Written that way round, a new script needs no stylesheet change. Raw `font-mono` is for machine data. Arabic, Persian, Urdu, Burmese and Nepali pin `Intl` to Latin digits so counts read against neighboring version strings.
 - **Deep pages stay English.** Architecture, FAQ, brand and legal bodies are wrapped in `EnglishContent`: legal text is authoritative in English and the specs track `docs/spec/`. Their chrome and metadata are still translated.
 
-## SEO and crawlers
+## SEO and Crawlers
 
 Route metadata lives once in `src/lib/seo.ts` and is emitted twice: by `useSEO` during client-side navigation, and by `plugins/static-html.ts` at build time. Neither owns the data, because the two have to agree.
 

@@ -11,7 +11,7 @@ Read these before writing code:
 1. [`docs/design/VISION.md`](docs/design/VISION.md): what Airhop is and what it will never compromise on
 2. [`docs/spec/ARCHITECTURE.md`](docs/spec/ARCHITECTURE.md): the architecture decisions and why they were made
 3. [`docs/spec/PROTOCOLS.md`](docs/spec/PROTOCOLS.md): the wire format and the constants you must not break
-4. [`docs/dev/PROGRESS.md`](docs/dev/PROGRESS.md): what is done and what is next
+4. [`docs/dev/PROGRESS.md`](docs/dev/PROGRESS.md): what exists, how it is verified, and the accepted gaps
 5. [`AGENTS.md`](AGENTS.md): the rules, and where each part of the code lives
 
 If your change touches one subsystem, also read its skill in [`.github/skills/`](.github/skills/); `AGENTS.md` lists which covers what. Skipping this step causes rework.

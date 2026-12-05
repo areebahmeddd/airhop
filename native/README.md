@@ -2,7 +2,7 @@
 
 The two compiled dependencies Airhop ships. Both are built from source here rather than pulled in as prebuilt binaries, and both outputs are committed.
 
-## Directory layout
+## Directory Layout
 
 | Directory               | Holds                                                                     |
 | ----------------------- | ------------------------------------------------------------------------- |

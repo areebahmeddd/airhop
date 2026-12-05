@@ -40,7 +40,11 @@
 
 Airhop is an iOS + Android app (macOS and Windows coming soon) for private, offline-first peer-to-peer communication over [Bluetooth mesh](https://en.wikipedia.org/wiki/Mesh_networking) networks, with [Nostr](https://nostr.org) internet bridging and [Cashu](https://cashu.space) [ecash](https://en.wikipedia.org/wiki/Ecash) payments. **Our mission is to make censorship-resistant communication available to anyone: during natural disasters, internet blackouts, mass protests, or any situation where networks are unavailable, surveilled, or shut down.**
 
-I built this at a 24-hour hackathon (July 2026) during my final year of undergrad, on top of the foundation of [bitchat](https://bitchat.free). It uses the same [BLE wire protocol](docs/spec/PROTOCOLS.md) and [service UUIDs](docs/spec/PROTOCOLS.md#1-ble-identifiers), so phones running Airhop automatically discover and join the same mesh as nearby phones running bitchat, relay messages, and exchange DMs with zero setup. It also extends the protocol with [Double Ratchet](https://signal.org/docs/specifications/doubleratchet) forward secrecy, offline ecash payments, and offline AI (not present in bitchat _at the time_). [ [Project Trailer](https://youtube.com/watch?v=6gnkkEt1uqY) / [Project Demo](https://youtube.com/watch?v=78kaIALZhKM) ]
+I built this at a 24-hour hackathon (July 2026) during my final year of undergrad, on top of the foundation of [bitchat](https://bitchat.free). It uses the same [BLE wire protocol](docs/spec/PROTOCOLS.md) and [service UUIDs](docs/spec/PROTOCOLS.md#1-ble-identifiers), so phones running Airhop automatically discover and join the same mesh as nearby phones running bitchat, relay messages, and exchange DMs with zero setup. It also adds:
+
+- [Double Ratchet](https://signal.org/docs/specifications/doubleratchet) forward secrecy for direct messages
+- [Tor](https://www.torproject.org) built in, with obfs4, Snowflake and WebTunnel bridges
+- A dedicated Cashu wallet for offline ecash payments
 
 Read the [Airhop whitepaper](docs/paper/airhop/airhop-whitepaper.pdf) for the full design.
 
@@ -60,29 +64,30 @@ Read the [Airhop whitepaper](docs/paper/airhop/airhop-whitepaper.pdf) for the fu
 |                   | Public channels           | IRC-style group chat rooms anyone nearby can join                                                                                                       |
 |                   | Location channels         | Public rooms scoped to a geohash cell, from a block to a region, bridged over the internet. Jump to any cell to read a place you are not in             |
 |                   | Bulletin board            | Signed notices that outlive chat: pin a post to your mesh or location for 1 to 7 days, with urgent flags                                                |
+|                   | Ring                      | Ring a contact in range when a message may sit unseen: their phone rings for 45 seconds or until they look, and only contacts they allow can ring       |
 | 📎 **Sharing**    | Photos & videos           | Send photos and videos over the mesh. Photos support PNG, JPEG, GIF and WebP up to 512 KiB; videos support MP4 and MOV up to 1 MiB                      |
 |                   | Voice notes               | Send a recorded voice note over the mesh in AAC, 16 kHz mono, up to 512 KiB                                                                             |
 |                   | Live voice                | Hold the mic to talk to people in range, walkie-talkie style; recordings land in chat as voice notes                                                    |
 |                   | Live video                | Go live from the camera to people in range or one contact                                                                                               |
 |                   | File transfer             | Send any file format over the mesh, including documents and archives, up to 1 MiB per file                                                              |
 |                   | Store-and-forward courier | Messages are delivered automatically when a route becomes available, sealed to a one-time prekey for forward secrecy                                    |
-| 🔒 **Identity**   | No-account identity       | Identity is an Ed25519 key pair stored only on your device                                                                                              |
+| 🔒 **Identity**   | No-account identity       | Identity keys are created and stored only on your device                                                                                                |
 |                   | Human-readable names      | Deterministic usernames derived from your public key                                                                                                    |
 |                   | QR contacts               | Add a contact by scanning their QR code; carries their public keys, not just an ID                                                                      |
 |                   | End-to-end encryption     | Secure sessions using the Noise XX protocol                                                                                                             |
-|                   | Forward secrecy           | Double Ratchet protects past messages even if keys are later compromised                                                                                |
+|                   | Forward secrecy           | Double Ratchet on live DMs, and one-time prekeys for courier mail and internet DMs between Airhop phones, so a later key leak exposes no past message   |
 |                   | Transfer to a new phone   | Scan a code on the new phone and your identity, chats and wallet move across the local network; the old phone erases itself                             |
 |                   | Panic wipe                | Triple-tap instantly erases keys and local messages (nuke your account)                                                                                 |
 | 🕸️ **Networking** | Bluetooth mesh            | Communicate with nearby devices without internet                                                                                                        |
-|                   | Mesh bridge               | Link this area's public #bluetooth chat with another out-of-range Bluetooth crowd over the internet                                                     |
 |                   | LAN mesh                  | Run the whole mesh over a shared Wi-Fi network or a phone hotspot, discovered by mDNS. Works iPhone to Android, unlike Wi-Fi Aware                      |
 |                   | Wi-Fi Aware               | Faster file transfers between two Android devices, or two iPhones. Not across platforms                                                                 |
 |                   | Multi-hop routing         | Messages automatically relay across nearby devices (up to 7 hops)                                                                                       |
 |                   | Relay nodes               | [Airlink](https://github.com/areebahmeddd/airlink) turns an ESP32 board into a relay that extends the mesh where nobody stands, with LoRa to link nodes |
 |                   | bitchat compatibility     | Airhop nodes communicate directly with bitchat on iOS and Android                                                                                       |
 | 🌐 **Internet**   | Internet fallback         | DMs and channels keep flowing over Nostr relays when a user moves out of Bluetooth range                                                                |
-|                   | Geo-relay discovery       | Discover location-based channels across 300+ distributed Nostr relays                                                                                   |
+|                   | Geo-relay discovery       | Discover location-based channels across hundreds of distributed Nostr relays                                                                            |
 |                   | Internet gateway          | Lend your connection to a nearby offline phone so it can still reach the location (geohash) channels                                                    |
+|                   | Mesh bridge               | Link this area's public #bluetooth chat with another out-of-range Bluetooth crowd over the internet                                                     |
 |                   | Tor integration           | Route Nostr traffic through Tor, with obfs4, Snowflake and WebTunnel bridges where Tor itself is blocked                                                |
 
 ## Optional Features
@@ -93,9 +98,6 @@ Read the [Airhop whitepaper](docs/paper/airhop/airhop-whitepaper.pdf) for the fu
 |                 | Lightning       | Top up from any Lightning wallet, and cash out to any Lightning invoice, through the mint you choose (NUT-04 / NUT-05)                                                                                                                                                                                                                                     |
 |                 | Nutzaps         | Pay a Nostr identity over the internet, locked to their key so only they can spend it (NIP-61, NUT-11). Falls back to an encrypted message if they have not set it up                                                                                                                                                                                      |
 |                 | Wallet recovery | Optional 12-word recovery phrase, off by default. Turn it on and a new phone can rebuild your balance by asking your mints which coins they signed (NUT-13 / NUT-09)                                                                                                                                                                                       |
-| 🤖 **AI**       | Local assistant | On-device inference answers questions with zero network calls, data never leaves your device                                                                                                                                                                                                                                                               |
-| 🔗 **Social**   | AT Protocol     | Opt-in bridge to Bluesky, using your Airhop identity                                                                                                                                                                                                                                                                                                       |
-|                 | ActivityPub     | Opt-in bridge to Mastodon, using your Airhop identity                                                                                                                                                                                                                                                                                                      |
 
 ## Stack
 
@@ -253,6 +255,7 @@ cd .. && npm run android
 | [PROTOCOLS.md](docs/spec/PROTOCOLS.md)            | Wire format, BLE UUIDs, and protocol specifications              |
 | [BITCHAT.md](docs/dev/BITCHAT.md)                 | bitchat codebase deep dive and implementation reference          |
 | [PROGRESS.md](docs/dev/PROGRESS.md)               | Current build and development milestones                         |
+| [CHANGELOG.md](docs/dev/CHANGELOG.md)             | What each release shipped                                        |
 | [SECURITY-REVIEW.md](docs/dev/SECURITY-REVIEW.md) | Threat model, attacks tested, findings, fixes and accepted risks |
 | [GLOSSARY.md](docs/dev/GLOSSARY.md)               | Definitions of technical terms used throughout the documentation |
 | [CONTRIBUTING.md](CONTRIBUTING.md)                | Development workflow and pull request guidelines                 |
