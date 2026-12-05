@@ -73,8 +73,7 @@ const strings: Strings = {
     "እርስዎና ሰዎችዎ ከ Bluetooth ክልል ውጭ ሲሆኑ የ {nostr} ማስተላለፊያዎች በኢንተርኔት በኩል እንደ ድልድይ ያገለግላሉ፤ በ {nip17} ቅርጽ የተጠቀለሉ ቀጥታ መልእክቶችን ይጠቀማሉ። ስለዚህ ሁለታችሁም በመስመር ላይ ስትሆኑ መረቡ ወደ መላው ዓለም ይዘረጋል። የ {tor} ድጋፍ በ iOS እና በ Android ላይ በ {arti} በኩል ይገኛል፤ Tor ለሚያግዱ አውታረ መረቦችም የ {obfs4}፣ የ {snowflake} እና የ {webtunnel} ድልድዮች አሉ።",
   "home.about.optional.title": "Airhop እርስዎ ማብራት የሚችሏቸው አማራጭ ባህሪዎች አሉት:",
   "home.about.optional.payments.label": "ከመስመር ውጭ ክፍያ:",
-  "home.about.optional.payments.body":
-    "የ {cashu} {ecash} ፕሮቶኮልን በመጠቀም በመረቡ ላይ ክፍያ ይላኩ እና ይቀበሉ። (Bitcoin ብቻ)",
+  "home.about.optional.payments.body": "የ {cashu} {ecash} ፕሮቶኮልን በመጠቀም በመረቡ ላይ ክፍያ ይላኩ እና ይቀበሉ።",
   "home.about.body.compatible":
     "Airhop በፕሮቶኮል ደረጃ ከ bitchat ጋር ይጣጣማል። በአንድ መረብ ላይ ያሉ የ Airhop መሣሪያና የ bitchat መሣሪያ እርስ በርስ በራስ ሰር ይገኛኛሉ፤ ያለ ምንም ማዋቀር መልእክቶችን መለዋወጥ ይችላሉ።",
 

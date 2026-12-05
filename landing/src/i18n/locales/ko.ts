@@ -74,7 +74,7 @@ const strings: Strings = {
   "home.about.optional.title": "Airhop에는 직접 켤 수 있는 선택 기능이 있습니다:",
   "home.about.optional.payments.label": "오프라인 결제:",
   "home.about.optional.payments.body":
-    "{cashu} {ecash} 프로토콜을 사용해 메시 위에서 결제를 주고받습니다. (Bitcoin만 지원)",
+    "{cashu} {ecash} 프로토콜을 사용해 메시 위에서 결제를 주고받습니다.",
   "home.about.body.compatible":
     "Airhop은 프로토콜 수준에서 bitchat과 호환됩니다. 같은 메시에 있는 Airhop 기기와 bitchat 기기는 자동으로 서로를 찾고, 아무 설정 없이 메시지를 주고받을 수 있습니다.",
 

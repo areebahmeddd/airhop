@@ -73,8 +73,7 @@ const strings: Strings = {
     "當你和聯絡人都超出 Bluetooth 範圍時，{nostr} 中繼會作為透過網際網路的橋樑，使用 {nip17} 形式包裝的私訊，因此只要你們雙方都在線上，網狀網路就能延伸到全世界。{tor} 支援在 iOS 與 Android 上皆可使用，透過 {arti} 實作，並為封鎖 Tor 的網路提供 {obfs4}、{snowflake} 與 {webtunnel} 橋接。",
   "home.about.optional.title": "Airhop 提供了一些可以自行開啟的功能：",
   "home.about.optional.payments.label": "離線支付：",
-  "home.about.optional.payments.body":
-    "使用 {cashu} {ecash} 協定在網狀網路上收付款項。（僅限 Bitcoin）",
+  "home.about.optional.payments.body": "使用 {cashu} {ecash} 協定在網狀網路上收付款項。",
   "home.about.body.compatible":
     "Airhop 在協定層與 bitchat 相容。同一網狀網路中的 Airhop 裝置與 bitchat 裝置會自動互相發現，無需任何設定即可交換訊息。",
 

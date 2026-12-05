@@ -73,8 +73,7 @@ const strings: Strings = {
     "আপনি আর কোনো পরিচিতি ব্লুটুথের নাগালের বাইরে থাকলে {nostr} রিলে ইন্টারনেট সেতুর কাজ করে, {nip17} ধাঁচের মোড়ানো সরাসরি বার্তা দিয়ে, ফলে আপনারা দুজন অনলাইনে থাকলেই মেশ বিশ্বজুড়ে ছড়িয়ে যায়। iOS আর Android দুটিতেই {arti} দিয়ে {tor} সমর্থন আছে, আর Tor আটকে দেয় এমন নেটওয়ার্কের জন্য {obfs4}, {snowflake} ও {webtunnel} ব্রিজ আছে।",
   "home.about.optional.title": "Airhop-এ কিছু ঐচ্ছিক সুবিধা আছে, যা আপনি চালু করতে পারেন:",
   "home.about.optional.payments.label": "অফলাইন পেমেন্ট:",
-  "home.about.optional.payments.body":
-    "{cashu} {ecash} প্রোটোকল দিয়ে মেশের উপর পেমেন্ট পাঠান ও নিন। (শুধু Bitcoin)",
+  "home.about.optional.payments.body": "{cashu} {ecash} প্রোটোকল দিয়ে মেশের উপর পেমেন্ট পাঠান ও নিন।",
   "home.about.body.compatible":
     "Airhop প্রোটোকল স্তরে bitchat-এর সাথে সঙ্গতিপূর্ণ। একই মেশে থাকা একটি Airhop ডিভাইস আর একটি bitchat ডিভাইস নিজে থেকেই একে অপরকে খুঁজে নেয় এবং কোনো সেটআপ ছাড়াই বার্তা বিনিময় করতে পারে।",
 

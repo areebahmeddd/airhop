@@ -75,7 +75,7 @@ const strings: Strings = {
   "home.about.optional.title": "Manana fiasa safidy azonao alefa ny Airhop:",
   "home.about.optional.payments.label": "Fandoavam-bola tsy misy Internet:",
   "home.about.optional.payments.body":
-    "Mandefa sy mandray fandoavam-bola amin'ny harato amin'ny fitsipika {cashu} {ecash}. (Bitcoin ihany)",
+    "Mandefa sy mandray fandoavam-bola amin'ny harato amin'ny fitsipika {cashu} {ecash}.",
   "home.about.body.compatible":
     "Mifanaraka amin'ny bitchat eo amin'ny fampitana ny Airhop. Ny fitaovana misy Airhop sy ny misy bitchat eo amin'ny harato iray dia mifankahita ho azy ary afaka mifanakalo hafatra tsy mila fandrindrana.",
 

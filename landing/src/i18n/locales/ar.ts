@@ -74,7 +74,7 @@ const strings: Strings = {
   "home.about.optional.title": "في Airhop مزايا اختيارية يمكنك تفعيلها:",
   "home.about.optional.payments.label": "مدفوعات دون اتصال:",
   "home.about.optional.payments.body":
-    "أرسل واستقبل المدفوعات عبر الشبكة المتشابكة باستخدام بروتوكول {cashu} {ecash}. (Bitcoin فقط)",
+    "أرسل واستقبل المدفوعات عبر الشبكة المتشابكة باستخدام بروتوكول {cashu} {ecash}.",
   "home.about.body.compatible":
     "‏Airhop متوافق مع bitchat على مستوى البروتوكول. جهاز يعمل بـ Airhop وآخر بـ bitchat على الشبكة نفسها يكتشف كل منهما الآخر تلقائيًا، ويمكنهما تبادل الرسائل بلا أي إعداد.",
 

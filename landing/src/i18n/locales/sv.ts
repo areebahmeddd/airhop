@@ -74,7 +74,7 @@ const strings: Strings = {
   "home.about.optional.title": "Airhop har valfria funktioner som du kan slå på:",
   "home.about.optional.payments.label": "Betalningar offline:",
   "home.about.optional.payments.body":
-    "Skicka och ta emot betalningar över meshet med {cashu} {ecash}-protokollet. (endast Bitcoin)",
+    "Skicka och ta emot betalningar över meshet med {cashu} {ecash}-protokollet.",
   "home.about.body.compatible":
     "Airhop är kompatibel med bitchat på protokollnivå. En Airhop-enhet och en bitchat-enhet på samma mesh hittar varandra automatiskt och kan utbyta meddelanden helt utan konfiguration.",
 

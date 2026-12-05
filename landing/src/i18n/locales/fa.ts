@@ -74,7 +74,7 @@ const strings: Strings = {
   "home.about.optional.title": "‏Airhop قابلیت‌های اختیاری دارد که می‌توانید فعال کنید:",
   "home.about.optional.payments.label": "پرداخت آفلاین:",
   "home.about.optional.payments.body":
-    "با پروتکل {cashu} {ecash} روی شبکهٔ مش پرداخت بفرستید و دریافت کنید. (فقط Bitcoin)",
+    "با پروتکل {cashu} {ecash} روی شبکهٔ مش پرداخت بفرستید و دریافت کنید.",
   "home.about.body.compatible":
     "‏Airhop در سطح پروتکل با bitchat سازگار است. یک دستگاه Airhop و یک دستگاه bitchat روی یک مش، خودکار همدیگر را پیدا می‌کنند و بدون هیچ پیکربندی می‌توانند پیام رد و بدل کنند.",
 

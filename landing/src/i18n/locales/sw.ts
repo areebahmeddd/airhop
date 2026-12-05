@@ -74,7 +74,7 @@ const strings: Strings = {
   "home.about.optional.title": "Airhop ina vipengele vya hiari unavyoweza kuwasha:",
   "home.about.optional.payments.label": "Malipo nje ya mtandao:",
   "home.about.optional.payments.body":
-    "Tuma na pokea malipo kupitia mesh ukitumia itifaki ya {cashu} {ecash}. (Bitcoin pekee)",
+    "Tuma na pokea malipo kupitia mesh ukitumia itifaki ya {cashu} {ecash}.",
   "home.about.body.compatible":
     "Airhop inaendana na bitchat katika kiwango cha itifaki. Kifaa cha Airhop na kifaa cha bitchat kwenye mesh moja hugunduana kiotomatiki na vinaweza kubadilishana ujumbe bila usanidi wowote.",
 

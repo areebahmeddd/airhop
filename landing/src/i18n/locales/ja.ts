@@ -74,7 +74,7 @@ const strings: Strings = {
   "home.about.optional.title": "Airhop には、自分で有効にできる任意の機能があります:",
   "home.about.optional.payments.label": "オフライン決済:",
   "home.about.optional.payments.body":
-    "{cashu} {ecash} プロトコルを使い、メッシュ上で送金と受け取りができます。（Bitcoin のみ）",
+    "{cashu} {ecash} プロトコルを使い、メッシュ上で送金と受け取りができます。",
   "home.about.body.compatible":
     "Airhop はプロトコルの層で bitchat と互換です。同じメッシュ上の Airhop 端末と bitchat 端末は自動的に互いを検出し、設定なしでメッセージをやり取りできます。",
 

@@ -73,8 +73,7 @@ const strings: Strings = {
     "ਜਦੋਂ ਤੁਸੀਂ ਅਤੇ ਕੋਈ ਸੰਪਰਕ ਬਲੂਟੁੱਥ ਦੀ ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ ਹੋਵੋ, ਤਾਂ {nostr} ਰਿਲੇ ਇੰਟਰਨੈੱਟ ਪੁਲ ਦਾ ਕੰਮ ਕਰਦੇ ਹਨ, {nip17} ਵਾਂਗ ਲਪੇਟੇ ਸਿੱਧੇ ਸੁਨੇਹਿਆਂ ਨਾਲ, ਇਸ ਲਈ ਜਦੋਂ ਵੀ ਤੁਸੀਂ ਦੋਵੇਂ ਆਨਲਾਈਨ ਹੋਵੋ ਮੈਸ਼ ਦੁਨੀਆ ਭਰ ਤੱਕ ਫੈਲ ਜਾਂਦਾ ਹੈ। {tor} ਦਾ ਸਮਰਥਨ iOS ਅਤੇ Android ਦੋਵਾਂ ’ਤੇ {arti} ਰਾਹੀਂ ਮੌਜੂਦ ਹੈ, ਅਤੇ Tor ਨੂੰ ਰੋਕਣ ਵਾਲੇ ਨੈੱਟਵਰਕਾਂ ਲਈ {obfs4}, {snowflake} ਅਤੇ {webtunnel} ਬ੍ਰਿਜ ਵੀ ਹਨ।",
   "home.about.optional.title": "Airhop ਵਿੱਚ ਕੁਝ ਵਿਕਲਪਿਕ ਸਹੂਲਤਾਂ ਹਨ ਜੋ ਤੁਸੀਂ ਚਾਲੂ ਕਰ ਸਕਦੇ ਹੋ:",
   "home.about.optional.payments.label": "ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਭੁਗਤਾਨ:",
-  "home.about.optional.payments.body":
-    "{cashu} {ecash} ਪ੍ਰੋਟੋਕੋਲ ਨਾਲ ਮੈਸ਼ ’ਤੇ ਭੁਗਤਾਨ ਭੇਜੋ ਅਤੇ ਲਵੋ। (ਸਿਰਫ਼ Bitcoin)",
+  "home.about.optional.payments.body": "{cashu} {ecash} ਪ੍ਰੋਟੋਕੋਲ ਨਾਲ ਮੈਸ਼ ’ਤੇ ਭੁਗਤਾਨ ਭੇਜੋ ਅਤੇ ਲਵੋ।",
   "home.about.body.compatible":
     "Airhop ਪ੍ਰੋਟੋਕੋਲ ਦੇ ਪੱਧਰ ’ਤੇ bitchat ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ। ਇੱਕੋ ਮੈਸ਼ ’ਤੇ ਪਿਆ Airhop ਡੀਵਾਈਸ ਅਤੇ bitchat ਡੀਵਾਈਸ ਇੱਕ ਦੂਜੇ ਨੂੰ ਆਪੇ ਲੱਭ ਲੈਂਦੇ ਹਨ ਅਤੇ ਬਿਨਾਂ ਕਿਸੇ ਸੈਟਿੰਗ ਦੇ ਸੁਨੇਹੇ ਵਟਾ ਸਕਦੇ ਹਨ।",
 

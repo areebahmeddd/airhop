@@ -74,7 +74,7 @@ const strings: Strings = {
   "home.about.optional.title": "Airhop'ta açabileceğiniz isteğe bağlı özellikler var:",
   "home.about.optional.payments.label": "Çevrimdışı ödemeler:",
   "home.about.optional.payments.body":
-    "{cashu} {ecash} protokolünü kullanarak mesh ağı üzerinden ödeme gönderin ve alın. (yalnızca Bitcoin)",
+    "{cashu} {ecash} protokolünü kullanarak mesh ağı üzerinden ödeme gönderin ve alın.",
   "home.about.body.compatible":
     "Airhop, protokol düzeyinde bitchat ile uyumludur. Aynı mesh ağındaki bir Airhop cihazı ile bir bitchat cihazı birbirini otomatik olarak bulur ve hiçbir ayar yapmadan mesaj alışverişi yapabilir.",
 

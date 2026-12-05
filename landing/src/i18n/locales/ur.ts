@@ -74,7 +74,7 @@ const strings: Strings = {
   "home.about.optional.title": "Airhop میں کچھ اختیاری خصوصیات ہیں جنہیں آپ آن کر سکتے ہیں:",
   "home.about.optional.payments.label": "آف لائن ادائیگیاں:",
   "home.about.optional.payments.body":
-    "{cashu} {ecash} پروٹوکول کے ذریعے میش پر ادائیگیاں بھیجیں اور وصول کریں۔ (صرف Bitcoin)",
+    "{cashu} {ecash} پروٹوکول کے ذریعے میش پر ادائیگیاں بھیجیں اور وصول کریں۔",
   "home.about.body.compatible":
     "Airhop پروٹوکول کی سطح پر bitchat کے ساتھ ہم آہنگ ہے۔ ایک ہی میش پر موجود Airhop آلہ اور bitchat آلہ ایک دوسرے کو خود بخود ڈھونڈ لیتے ہیں اور بغیر کسی ترتیب کے پیغامات کا تبادلہ کر سکتے ہیں۔",
 

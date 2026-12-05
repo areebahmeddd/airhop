@@ -73,8 +73,7 @@ const strings: Strings = {
     "เมื่อคุณกับผู้ติดต่ออยู่นอกระยะ Bluetooth รีเลย์ของ {nostr} จะทำหน้าที่เป็นสะพานผ่านอินเทอร์เน็ต โดยใช้ข้อความส่วนตัวที่ห่อในรูปแบบ {nip17} เครือข่ายเมชจึงขยายไปทั่วโลกเมื่อทั้งสองฝ่ายออนไลน์ การรองรับ {tor} มีทั้งบน iOS และ Android ผ่าน {arti} และมีบริดจ์ {obfs4} {snowflake} และ {webtunnel} สำหรับเครือข่ายที่บล็อก Tor",
   "home.about.optional.title": "Airhop มีคุณสมบัติเสริมที่คุณเปิดใช้เองได้:",
   "home.about.optional.payments.label": "การชำระเงินออฟไลน์:",
-  "home.about.optional.payments.body":
-    "ส่งและรับเงินผ่านเครือข่ายเมชด้วยโปรโตคอล {cashu} {ecash}. (รองรับเฉพาะ Bitcoin)",
+  "home.about.optional.payments.body": "ส่งและรับเงินผ่านเครือข่ายเมชด้วยโปรโตคอล {cashu} {ecash}.",
   "home.about.body.compatible":
     "Airhop ใช้ร่วมกับ bitchat ได้ในระดับโปรโตคอล เครื่องที่ใช้ Airhop และเครื่องที่ใช้ bitchat บนเมชเดียวกันจะค้นพบกันเองโดยอัตโนมัติ และแลกเปลี่ยนข้อความได้โดยไม่ต้องตั้งค่าใด ๆ",
 

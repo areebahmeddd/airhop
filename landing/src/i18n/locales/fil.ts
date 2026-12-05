@@ -74,7 +74,7 @@ const strings: Strings = {
   "home.about.optional.title": "May mga opsyonal na tampok ang Airhop na puwede mong buksan:",
   "home.about.optional.payments.label": "Offline na bayad:",
   "home.about.optional.payments.body":
-    "Magpadala at tumanggap ng bayad sa mesh gamit ang protokol na {cashu} {ecash}. (Bitcoin lamang)",
+    "Magpadala at tumanggap ng bayad sa mesh gamit ang protokol na {cashu} {ecash}.",
   "home.about.body.compatible":
     "Tugma ang Airhop sa bitchat sa antas ng protokol. Ang isang device na may Airhop at isang device na may bitchat sa iisang mesh ay awtomatikong nagkikita at makapagpapalitan ng mensahe nang walang anumang configuration.",
 

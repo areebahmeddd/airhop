@@ -74,7 +74,7 @@ const strings: Strings = {
   "home.about.optional.title": "Airhop இல் நீங்கள் இயக்கக்கூடிய விருப்ப அம்சங்கள் உள்ளன:",
   "home.about.optional.payments.label": "இணையமில்லா கட்டணங்கள்:",
   "home.about.optional.payments.body":
-    "{cashu} {ecash} நெறிமுறையைப் பயன்படுத்தி மெஷ் வழியாகக் கட்டணங்களை அனுப்பவும் பெறவும். (Bitcoin மட்டும்)",
+    "{cashu} {ecash} நெறிமுறையைப் பயன்படுத்தி மெஷ் வழியாகக் கட்டணங்களை அனுப்பவும் பெறவும்.",
   "home.about.body.compatible":
     "Airhop நெறிமுறை மட்டத்தில் bitchat உடன் இணக்கமானது. ஒரே மெஷில் உள்ள Airhop சாதனமும் bitchat சாதனமும் தானாகவே ஒன்றையொன்று கண்டறிந்து, எந்த அமைப்பும் இல்லாமல் செய்திகளைப் பரிமாறிக்கொள்ள முடியும்.",
 

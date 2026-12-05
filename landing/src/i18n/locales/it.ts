@@ -74,7 +74,7 @@ const strings: Strings = {
   "home.about.optional.title": "Airhop ha funzioni opzionali che puoi attivare:",
   "home.about.optional.payments.label": "Pagamenti offline:",
   "home.about.optional.payments.body":
-    "Invia e ricevi pagamenti sulla rete mesh usando il protocollo {cashu} {ecash}. (solo Bitcoin)",
+    "Invia e ricevi pagamenti sulla rete mesh usando il protocollo {cashu} {ecash}.",
   "home.about.body.compatible":
     "Airhop è compatibile con bitchat a livello di protocollo. Un dispositivo Airhop e uno bitchat sulla stessa rete mesh si scoprono automaticamente e possono scambiare messaggi senza alcuna configurazione.",
 

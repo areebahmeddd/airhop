@@ -74,7 +74,7 @@ const strings: Strings = {
   "home.about.optional.title": "Airhop mempunyai ciri pilihan yang boleh anda hidupkan:",
   "home.about.optional.payments.label": "Pembayaran luar talian:",
   "home.about.optional.payments.body":
-    "Hantar dan terima pembayaran melalui rangkaian mesh menggunakan protokol {cashu} {ecash}. (Bitcoin sahaja)",
+    "Hantar dan terima pembayaran melalui rangkaian mesh menggunakan protokol {cashu} {ecash}.",
   "home.about.body.compatible":
     "Airhop serasi dengan bitchat pada peringkat protokol. Sebuah peranti Airhop dan sebuah peranti bitchat pada rangkaian mesh yang sama menemui satu sama lain secara automatik dan boleh bertukar mesej tanpa sebarang konfigurasi.",
 

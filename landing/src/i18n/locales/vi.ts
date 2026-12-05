@@ -74,7 +74,7 @@ const strings: Strings = {
   "home.about.optional.title": "Airhop có những tính năng tùy chọn mà bạn có thể bật:",
   "home.about.optional.payments.label": "Thanh toán ngoại tuyến:",
   "home.about.optional.payments.body":
-    "Gửi và nhận thanh toán qua mạng mesh bằng giao thức {cashu} {ecash}. (chỉ Bitcoin)",
+    "Gửi và nhận thanh toán qua mạng mesh bằng giao thức {cashu} {ecash}.",
   "home.about.body.compatible":
     "Airhop tương thích với bitchat ở mức giao thức. Một thiết bị Airhop và một thiết bị bitchat trong cùng mạng mesh tự tìm thấy nhau và có thể trao đổi tin nhắn mà không cần cấu hình gì.",
 
