@@ -3135,8 +3135,10 @@ export class MeshService {
     }
     const dmPeer = channel.startsWith("dm:") ? channel.slice(3) : null;
     const ttl = originTtl(PacketType.VIDEO_FRAME, this.links.degree());
-    // Decided once: a neighbor arriving later on Bluetooth alone is met by its
-    // queue filling, which backs the stream off, instead.
+    // Decided at start. A neighbor arriving later on Bluetooth alone does not
+    // slow a room stream: broadcastFastest passes its link by once its queue
+    // is crowded, and the Wi-Fi viewers keep their pace. Only once nothing
+    // faster is left does the stream narrow to Bluetooth (routeBudget).
     const overBluetooth = this.liveVideoOverBluetooth(channel);
     // The studio offers only Low over Bluetooth, but a Wi-Fi link can drop
     // between its check and this one, and High paced to Bluetooth's budget
@@ -3165,8 +3167,8 @@ export class MeshService {
           // wire: it carries a live frame, as stale behind a full queue as a
           // room's. A refusal is a full radio queue, as in the room. On Wi-Fi
           // Aware it is a link gone, as unicastFn reads it, so the next packet
-          // takes the peer's next link. The packet budget stays the one chosen
-          // at start; the queue depth backs the bitrate off instead.
+          // takes the peer's next link, and once that is Bluetooth the stream
+          // narrows to its budget (routeBudget).
           void this.links
             .send(
               link.id,
@@ -3216,6 +3218,10 @@ export class MeshService {
           : null,
       onFailure,
       packetBudget: overBluetooth ? BLE_PACKET_BUDGET : WIFI_PACKET_BUDGET,
+      routeBudget: () =>
+        this.liveVideoOnlyBluetooth(channel)
+          ? BLE_PACKET_BUDGET
+          : WIFI_PACKET_BUDGET,
     });
     this.liveVideoSend = session;
     this.syncLiveMedia();
@@ -3291,6 +3297,18 @@ export class MeshService {
       return (this.links.linkFor(channel.slice(3))?.kind ?? "ble") === "ble";
     }
     return this.links.fastestLinks().some((link) => link.kind === "ble");
+  }
+
+  // Whether a stream in `channel` that started faster has only Bluetooth left:
+  // a DM's peer is on it alone, or a room's every neighbor is. Stricter than
+  // liveVideoOverBluetooth for a room, so one Bluetooth newcomer never slows
+  // the stream for the viewers on Wi-Fi.
+  private liveVideoOnlyBluetooth(channel: string): boolean {
+    if (channel.startsWith("dm:")) {
+      return this.links.linkFor(channel.slice(3))?.kind === "ble";
+    }
+    const links = this.links.fastestLinks();
+    return links.length > 0 && links.every((link) => link.kind === "ble");
   }
 
   // Raises the Bluetooth connection priority while live video is sent or

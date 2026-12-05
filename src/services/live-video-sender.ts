@@ -96,6 +96,11 @@ interface Deps {
   onFailure: () => void;
   // Packets a second the route carries; see live-video-quality.ts.
   packetBudget: number;
+  // The route's budget now, read with every congestion check. Only a lower
+  // one counts, for the rest of the stream: a route that narrows to Bluetooth
+  // and widens again a moment later would otherwise swing the stream between
+  // a picture and sound alone.
+  routeBudget?: () => number;
   // Monotonic milliseconds.
   now?: () => number;
 }
@@ -132,8 +137,9 @@ export class LiveVideoSendSession {
   private writesInWindow = 0;
   private queuedInWindow = 0;
   private lastBacklog = 0;
-  private readonly highWater: number;
-  private readonly skipWater: number;
+  private packetBudget: number;
+  private highWater = 0;
+  private skipWater = 0;
   // Live from start() until stop() is called.
   private running = false;
   // stop()'s answer, shared by every caller: the studio and the mesh can both
@@ -169,12 +175,9 @@ export class LiveVideoSendSession {
       this.streamConfig,
       quality.fec,
     );
-    const budget = deps.packetBudget;
-    this.pacer = LiveVideoPacer.forQuality(quality, budget);
-    // bitchat's marks: back off at 0.6 s of the route's packets queued, drop
-    // video at 1.5 s.
-    this.highWater = Math.max(6, Math.floor((budget * 6) / 10));
-    this.skipWater = Math.max(18, Math.floor((budget * 3) / 2));
+    this.packetBudget = deps.packetBudget;
+    this.pacer = LiveVideoPacer.forQuality(quality, this.packetBudget);
+    this.setMarks();
     this.congestion = new LiveVideoCongestionController(quality.videoBitrate, {
       highWater: this.highWater,
       skipWater: this.skipWater,
@@ -227,7 +230,7 @@ export class LiveVideoSendSession {
       quality: this.quality.name,
       withSound: this.withSound,
       videoBitrate: this.congestion.bitrate,
-      packetBudget: this.deps.packetBudget,
+      packetBudget: this.packetBudget,
     };
   }
 
@@ -425,6 +428,8 @@ export class LiveVideoSendSession {
     const at = this.elapsed();
     if (at - this.lastCongestionMs >= CONGESTION_CHECK_MS) {
       this.lastCongestionMs = at;
+      const budget = this.deps.routeBudget?.() ?? this.packetBudget;
+      if (budget < this.packetBudget) this.narrow(budget);
       this.lastBacklog = Math.max(this.pacer.backlog, this.radioBacklog());
       const decision = this.congestion.onBacklog(this.lastBacklog, at);
       NativeAirhopVideo?.setBitrate(decision.bitrate);
@@ -433,6 +438,23 @@ export class LiveVideoSendSession {
     }
     this.pacer.enqueue(this.packetizer.tick(at), at);
     this.pacer.drain(at, (packet) => this.sendPacket(packet));
+  }
+
+  // bitchat's marks: back off at 0.6 s of the route's packets queued, drop
+  // video at 1.5 s.
+  private setMarks(): void {
+    this.highWater = Math.max(6, Math.floor((this.packetBudget * 6) / 10));
+    this.skipWater = Math.max(18, Math.floor((this.packetBudget * 3) / 2));
+  }
+
+  // The preset is fixed on air, so a stream whose route narrows paces and
+  // backs off as one started on the narrower route would: at Low's rate it
+  // carries on, at High's it falls back to sound alone until the queue drains.
+  private narrow(budget: number): void {
+    this.packetBudget = budget;
+    this.pacer.repace(this.quality, budget);
+    this.setMarks();
+    this.congestion.setMarks(this.highWater, this.skipWater);
   }
 
   private sendPacket(packet: Uint8Array): void {
