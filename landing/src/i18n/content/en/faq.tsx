@@ -89,9 +89,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
                 phone loses the history. That is the trade for having nothing to seize or subpoena.
               </li>
             </ul>
-            Desktop, browser, terminal, and watch clients are not here yet, but those are planned
-            rather than ruled out. The <TextLink href={REPO_LINKS.roadmapDoc}>roadmap</TextLink>{" "}
-            tracks what is next.
+            Desktop, browser, terminal, and watch clients are planned. The{" "}
+            <TextLink href={REPO_LINKS.roadmapDoc}>roadmap</TextLink> tracks what is next.
           </>
         ),
       },
@@ -218,7 +217,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
         q: "Why is there no video or voice calling?",
         a: (
           <>
-            Two reasons, and neither of them is a to-do.
+            Two reasons.
             <br />
             <br />
             <strong>Bandwidth.</strong> Bluetooth Low Energy moves roughly 18 KiB/s on a link,
@@ -291,12 +290,6 @@ export const FAQ_SECTIONS: FaqSection[] = [
             and Android alike. No internet is involved, so a phone hotspot works with no service at
             all, and a file moves in about a second instead of the minute Bluetooth takes. It runs
             while Airhop is open, and in the background Bluetooth carries on alone.
-            <br />
-            <br />
-            Wi-Fi here means the network, not the internet behind it. The router only has to let two
-            phones talk to each other, and whether it can reach the internet makes no difference.
-            That is the opposite of the internet fallback above, which uses Nostr relays to reach
-            somebody who is not nearby at all.
             <br />
             <br />
             It is off by default, because announcing yourself on a network is visible to every
@@ -975,8 +968,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
             up instead of a few seconds. The note exists only so that slowness is explainable,
             because a radar that takes a while to fill looks identical to one that is not working.{" "}
             <strong>Charging the phone or turning Battery Saver off clears it,</strong> and it
-            disappears on its own once the battery recovers. There is nothing to tap and nothing to
-            fix.
+            disappears on its own once the battery recovers.
           </>
         ),
       },
