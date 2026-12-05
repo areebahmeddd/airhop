@@ -163,7 +163,7 @@ The plaintext of `NOISE_ENCRYPTED` is `[type u8][body]` (`NoisePayloadType`). bi
 - A sealed Airhop video note or clip (`note_<UUID>.mp4`, `clip_<UUID>.mp4`) is keyed by `privateVideoStableID` instead: the same shape under Airhop's own domain, `airhop-private-video-message-v1`. bitchat has no video ID and ignores the `DELIVERED`. Never widen it to bitchat's `clip_<8 hex>` names.
 - Capabilities in `0x21` are authoritative; announced bits are a hint that chooses wording, never how to send.
 - Bits 24 to 26 (`ring`, `locationPin`, `doubleRatchet`) travel in `0x21` only, never in an announce. Bit 26 marks an Airhop peer: it gates every Airhop-only session payload (`0x54` to `0x57`) and the timer TLVs `0x50`/`0x51`, so bitchat never receives a type it does not know.
-- Airhop's own Noise payload types start at `0x50`, with no exception, so bitchat keeps everything below that line.
+- Airhop's own Noise payload types start at `0x50`.
 
 A Nostr DM carries the same bytes: an unsigned `NOISE_ENCRYPTED` packet holding a Noise payload, base64url behind `bitchat1:` (`bitchat-envelope.ts`, see [`nostr-gift-wrap.md`](nostr-gift-wrap.md)).
 
