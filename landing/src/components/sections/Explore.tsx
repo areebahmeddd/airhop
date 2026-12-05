@@ -83,7 +83,7 @@ function AuditNotice() {
         <TextLink href={REPO_LINKS.securityReview}>{T("home.explore.audit.link.review")}</TextLink>
       ),
       version: (
-        <TextLink href={`${REPO_LINKS.roadmapDoc}#v170-security-hardening`}>v1.7.0</TextLink>
+        <TextLink href={`${REPO_LINKS.roadmapDoc}#v160-security-hardening`}>v1.6.0</TextLink>
       ),
     }),
     [T],
