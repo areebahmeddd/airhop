@@ -144,7 +144,7 @@ function Swatch({ name, hex, use }: { name: string; hex: string; use: string }) 
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="border-line border-t pt-10">
+    <section className="border-line border-t pt-12 first:border-t-0 first:pt-0">
       <h2 className="text-ink text-lg font-semibold tracking-tight">{title}</h2>
       <div className="mt-6">{children}</div>
     </section>
