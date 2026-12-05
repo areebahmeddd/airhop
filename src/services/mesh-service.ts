@@ -1623,13 +1623,19 @@ export class MeshService {
           this.radio.onPowerStateChanged();
         }),
 
-        // The platform refused a scan after accepting the request. Handed to
-        // the reconciler, which owns both the belief and the retry that
-        // corrects it.
+        // The platform refused a scan, or advertising, after accepting the
+        // request. Handed to the reconciler, which owns both the belief and
+        // the retry that corrects it.
         bleEvents.addListener(
           "AirhopBLE.scanFailed",
           ({ errorCode }: { errorCode: number }) => {
             this.radio.onScanFailed(errorCode);
+          },
+        ),
+        bleEvents.addListener(
+          "AirhopBLE.advertiseFailed",
+          ({ errorCode }: { errorCode: number }) => {
+            this.radio.onAdvertiseFailed(errorCode);
           },
         ),
       );

@@ -603,6 +603,74 @@ describe("cold start and permissions", () => {
     v.assert();
   });
 
+  test("S11b the platform refuses advertising after accepting it", async () => {
+    const os = new DeviceOS({ platform: "android", apiLevel: 34 });
+    androidOS = jest.replaceProperty(Platform, "OS", "android");
+    const v = new Verdict(
+      "S11b",
+      "onStartFailure arrives after startAdvertising resolved: retried on bitchat-android's backoff, never in a tight loop",
+      os,
+    );
+    const native = androidDevice(os);
+    // Another app holds every advertising slot.
+    native.advertiseRefusal = 2;
+
+    app = new AppShell({ os });
+    app.bootJsRuntime();
+    await app.startMeshWithPermissions();
+    await os.advance(60_000);
+
+    v.check("process survived", os.crashed === null, os.crashed ?? undefined);
+    v.check("scanning runs regardless", native.scanning);
+    v.check(
+      "advertising was retried, 3 s longer each time",
+      native.advertiseAttempts > 1 && native.advertiseAttempts <= 7,
+      `startAdvertising called ${String(native.advertiseAttempts)} times in 60s`,
+    );
+
+    // The other app lets its slot go.
+    native.advertiseRefusal = null;
+    await os.advance(31_000);
+    v.check("and advertising recovers on its own", native.advertising);
+    v.check(
+      "the phone is not marked as one that cannot advertise",
+      !useMeshStateStore.getState().bleAdvertisingUnsupported,
+    );
+    v.assert();
+  });
+
+  // FEATURE_UNSUPPORTED through the callback is the UNSUPPORTED of S13, only
+  // later: asked once, and told so.
+  test("S13b a chipset that refuses advertising as unsupported is asked once", async () => {
+    const os = new DeviceOS({ platform: "android", apiLevel: 34 });
+    androidOS = jest.replaceProperty(Platform, "OS", "android");
+    const v = new Verdict(
+      "S13b",
+      "ADVERTISE_FAILED_FEATURE_UNSUPPORTED latches as UNSUPPORTED does",
+      os,
+    );
+    const native = androidDevice(os);
+    native.advertiseRefusal = 5;
+
+    app = new AppShell({ os });
+    app.bootJsRuntime();
+    await app.startMeshWithPermissions();
+    await os.advance(60_000);
+
+    v.check("process survived", os.crashed === null, os.crashed ?? undefined);
+    v.check("scanning runs regardless", native.scanning);
+    v.check(
+      "advertising was asked for once",
+      native.advertiseAttempts === 1,
+      `startAdvertising called ${String(native.advertiseAttempts)} times in 60s`,
+    );
+    v.check(
+      "the Mesh tab says the phone cannot be discovered",
+      useMeshStateStore.getState().bleAdvertisingUnsupported,
+    );
+    v.assert();
+  });
+
   // A chipset that can scan but never advertise must be asked exactly once.
   //
   // Native answers UNSUPPORTED when bluetoothLeAdvertiser is null. Treated as a

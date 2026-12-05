@@ -137,6 +137,7 @@ export interface Spec extends TurboModule {
 //   AirhopBLE.rssiUpdated       { linkID, rssi }
 //   AirhopBLE.adapterStateChanged { enabled }
 //   AirhopBLE.scanFailed        { errorCode }         Android
+//   AirhopBLE.advertiseFailed   { errorCode }         Android
 //   AirhopBLE.powerStateChanged { batteryPercent, charging }  Android
 //   AirhopBLE.meshStopRequested {}                    Android
 //
@@ -151,7 +152,9 @@ export interface Spec extends TurboModule {
 // cannot observe for itself, since it already believes it is scanning, so without
 // the event `actual.scanning` stays true forever and nothing retries. errorCode 6
 // is SCAN_FAILED_SCANNING_TOO_FREQUENTLY and needs a longer stand-down than the
-// usual backoff ladder.
+// usual backoff ladder. advertiseFailed is the same for AdvertiseCallback's
+// onStartFailure, minus ADVERTISE_FAILED_ALREADY_STARTED, which native keeps:
+// the advertiser it names is running.
 //
 // powerStateChanged is coalesced to meaningful battery movement, charger changes
 // and the Battery Saver switch, not the per-1% stream ACTION_BATTERY_CHANGED

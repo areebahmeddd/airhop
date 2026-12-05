@@ -88,6 +88,17 @@ const SCAN_FAILED_SCANNING_TOO_FREQUENTLY = 6;
 // costs another start against the next window's budget.
 const SCAN_THROTTLE_BACKOFF_MS = 30_000;
 
+// AdvertiseCallback.ADVERTISE_FAILED_FEATURE_UNSUPPORTED: no peripheral role,
+// the same answer as native's UNSUPPORTED (see applyRadios).
+const ADVERTISE_FAILED_FEATURE_UNSUPPORTED = 5;
+
+// bitchat-android's advertising retry: 3 s more for each refusal in a row, to
+// 30 s. Not the ladder above, which a refusal never climbs: startAdvertising
+// resolves before the stack answers, so each pass reads as a success, and a
+// slot another app holds would be asked for five times a second.
+const ADVERTISE_RETRY_STEP_MS = 3_000;
+const ADVERTISE_RETRY_MAX_MS = 30_000;
+
 export const BLE_SERVICE_UUID = "F47B5E2D-4A9E-4C5A-9B3F-8E1D2C3A4B5C";
 
 // Turn observed facts into the one thing standing in the way. Pure, so the
@@ -153,6 +164,10 @@ export class RadioController {
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
   private settleTimer: ReturnType<typeof setTimeout> | null = null;
   private attempt = 0;
+  // Advertising refusals since the facts last moved (start, refresh, the
+  // adapter), which is when attempt starts over too. No event says a retry
+  // worked, so a refusal after a success still waits a step longer.
+  private advertiseRefusals = 0;
   // Guards against two reconciles overlapping. Native calls are async, and a
   // resume landing mid-reconcile would otherwise issue a duplicate startScan.
   private reconciling = false;
@@ -176,6 +191,7 @@ export class RadioController {
   start(): void {
     this.desired.running = true;
     this.attempt = 0;
+    this.advertiseRefusals = 0;
     this.transportSub ??= useMeshStateStore.subscribe((state, prev) => {
       if (
         state.wifiFastPath !== prev.wifiFastPath ||
@@ -227,6 +243,7 @@ export class RadioController {
   // know what the others are doing.
   refresh(): void {
     this.attempt = 0;
+    this.advertiseRefusals = 0;
     // Forget what we believe about the background service.
     //
     // An aggressive OEM battery manager can reap a foreground service without
@@ -252,12 +269,14 @@ export class RadioController {
       // rather than discovering it one failed write at a time.
       this.actual = { scanning: false, advertising: false };
       this.attempt = 0;
+      this.advertiseRefusals = 0;
       void this.reconcile();
       return;
     }
     this.settleTimer = setTimeout(() => {
       this.settleTimer = null;
       this.attempt = 0;
+      this.advertiseRefusals = 0;
       void this.reconcile();
     }, ADAPTER_SETTLE_MS);
   }
@@ -508,6 +527,24 @@ export class RadioController {
     );
   }
 
+  // The same for advertising: another app holding every slot, or the stack
+  // failing just after a Bluetooth toggle. The phone still dials out, but
+  // nobody can dial it. Android only.
+  onAdvertiseFailed(errorCode: number): void {
+    this.actual.advertising = false;
+    if (errorCode === ADVERTISE_FAILED_FEATURE_UNSUPPORTED) {
+      this.latchAdvertisingUnsupported();
+      return;
+    }
+    this.advertiseRefusals++;
+    this.scheduleRetry(
+      Math.min(
+        ADVERTISE_RETRY_STEP_MS * this.advertiseRefusals,
+        ADVERTISE_RETRY_MAX_MS,
+      ),
+    );
+  }
+
   // Read what the device says about itself.
   private async readFacts(): Promise<RadioFacts> {
     try {
@@ -591,9 +628,7 @@ export class RadioController {
         this.actual.advertising = wantAdvertise;
       } catch (e) {
         if ((e as { code?: string } | undefined)?.code === "UNSUPPORTED") {
-          this.advertisingUnsupported = true;
-          this.actual.advertising = false;
-          useMeshStateStore.getState().setBleAdvertisingUnsupported(true);
+          this.latchAdvertisingUnsupported();
           // Deliberately NOT a failure. Returning false here would schedule the
           // retry this whole branch exists to stop.
         } else {
@@ -609,6 +644,12 @@ export class RadioController {
   // has no peripheral role and never will. Never cleared, because nothing about
   // a device changes that. See applyRadios.
   private advertisingUnsupported = false;
+
+  private latchAdvertisingUnsupported(): void {
+    this.advertisingUnsupported = true;
+    this.actual.advertising = false;
+    useMeshStateStore.getState().setBleAdvertisingUnsupported(true);
+  }
 
   // Whether the process must outlive the screen. It belongs to the mesh, not to
   // Bluetooth: Wi-Fi Aware and LAN die with a frozen process too. Kept through

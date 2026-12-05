@@ -86,6 +86,9 @@ private const val EVT_ADAPTER_STATE = "AirhopBLE.adapterStateChanged"
 // The platform refused a scan after startScan() returned cleanly. Without it
 // the reconciler believes it is scanning and never retries.
 private const val EVT_SCAN_FAILED = "AirhopBLE.scanFailed"
+// The same for advertising: startAdvertising() returns before the stack answers
+// through AdvertiseCallback.
+private const val EVT_ADVERTISE_FAILED = "AirhopBLE.advertiseFailed"
 // The user tapped "Stop mesh" on the background notification. Handled in JS so
 // the shutdown is the same one the Status picker performs.
 private const val EVT_MESH_STOP_REQUESTED = "AirhopBLE.meshStopRequested"
@@ -1805,6 +1808,17 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
 
             override fun onStartFailure(errorCode: Int) {
                 Log.e(TAG, "Advertising failed: $errorCode")
+                // The advertiser this callback started is already running.
+                if (errorCode == ADVERTISE_FAILED_ALREADY_STARTED) return
+                // Cleared so a power-mode change does not restart an advertiser
+                // that never ran. The retry belongs to the reconciler.
+                advertisingActive = false
+                emitEvent(
+                    EVT_ADVERTISE_FAILED,
+                    WritableNativeMap().apply {
+                        putInt("errorCode", errorCode)
+                    },
+                )
             }
         }
 

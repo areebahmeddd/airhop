@@ -33,6 +33,7 @@ const EVT_MESH_STOP_REQUESTED = "AirhopBLE.meshStopRequested";
 const EVT_PACKET_RECEIVED = "AirhopBLE.packetReceived";
 const EVT_RSSI_UPDATED = "AirhopBLE.rssiUpdated";
 const EVT_SCAN_FAILED = "AirhopBLE.scanFailed";
+const EVT_ADVERTISE_FAILED = "AirhopBLE.advertiseFailed";
 
 // How a device is wired into a shared radio medium (see
 // simulation/harness/radio-fabric.ts). Without one installed, writes resolve
@@ -298,6 +299,10 @@ export class AndroidBleModule implements BleNativeModule {
   // How many times JS has asked. A device that can never advertise must be
   // asked once, not on a five-second loop for the life of the process.
   advertiseAttempts = 0;
+  // While set, the stack takes startAdvertising and then refuses it through
+  // AdvertiseCallback.onStartFailure with this code: 2 while another app holds
+  // every advertising slot, 5 on a chipset with no peripheral role.
+  advertiseRefusal: number | null = null;
 
   // Every precondition the platform will not report.
   async startAdvertising(
@@ -341,6 +346,14 @@ export class AndroidBleModule implements BleNativeModule {
     this.advertising = true;
     this.os.log("native", "ADVERTISING_STARTED");
     this.radioPort?.radiosChanged();
+    const refusal = this.advertiseRefusal;
+    if (refusal === null) return;
+    // The stack answers after startAdvertising() has returned and resolved.
+    this.os.schedule(10, () => {
+      this.advertising = false;
+      this.os.log("native", "ADVERTISE_FAILED", String(refusal));
+      this.emitEvent(EVT_ADVERTISE_FAILED, { errorCode: refusal });
+    });
   }
 
   // Leaves the foreground service alone.
