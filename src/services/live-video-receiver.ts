@@ -200,8 +200,13 @@ export class LiveVideoReceiver {
       this.finished.delete(key);
     }
 
-    if (!this.admit(stream, payload.length, now)) {
-      this.close(stream, "ended");
+    const admitted = this.admit(stream, payload.length, now);
+    if (admitted !== "ok") {
+      // Over the rate is a sender past the format's bound, ended for good. The
+      // total only bounds one recording: a stream over Wi-Fi Aware or LAN
+      // reaches it in minutes, so its next packet opens the next segment, as
+      // one resumed after a silence does.
+      this.close(stream, admitted === "total" ? "reopenable" : "ended");
       return;
     }
     stream.lastPacketMs = now;
@@ -364,8 +369,12 @@ export class LiveVideoReceiver {
   }
 
   // The per-stream byte budget: a sustained rate with a few seconds of burst,
-  // and a total.
-  private admit(stream: Stream, bytes: number, now: number): boolean {
+  // and a total per segment.
+  private admit(
+    stream: Stream,
+    bytes: number,
+    now: number,
+  ): "ok" | "rate" | "total" {
     const elapsed = Math.max(0, now - stream.lastRefillMs) / 1000;
     stream.lastRefillMs = now;
     stream.byteTokens = Math.min(
@@ -374,7 +383,8 @@ export class LiveVideoReceiver {
     );
     stream.byteTokens -= bytes;
     stream.totalBytes += bytes;
-    return stream.byteTokens >= 0 && stream.totalBytes <= MAX_STREAM_BYTES;
+    if (stream.byteTokens < 0) return "rate";
+    return stream.totalBytes <= MAX_STREAM_BYTES ? "ok" : "total";
   }
 
   private apply(stream: Stream, outputs: LiveVideoOutput[], now: number): void {

@@ -520,6 +520,76 @@ describe("LiveVideoReceiver", () => {
     expect(native.releaseDecoder).toHaveBeenCalledWith(`${SENDER}:${streamID}`);
   });
 
+  test("a stream past its byte rate stays ended", () => {
+    const { receiver } = setup();
+    const { packetizer } = stream();
+    for (const p of packetizer.start()) receiver.onPacket(SENDER, ROOM, p);
+    for (let i = 0; i < 1_200; i++) {
+      for (const p of packetizer.add(
+        {
+          track: "video",
+          ptsMs: i,
+          keyframe: false,
+          data: new Uint8Array(300).fill(1),
+        },
+        0,
+      )) {
+        receiver.onPacket(SENDER, ROOM, p);
+      }
+    }
+    expect(receiver.streamCount).toBe(0);
+    feed(receiver, packetizer, 2, 2_000);
+    expect(receiver.streamCount).toBe(0);
+  });
+
+  // High over Wi-Fi Aware or LAN is about 60 kB/s, inside the rate, and passes
+  // a segment's 24 MiB in about seven minutes while the sender is still live.
+  test("a stream past one segment's total goes on in the next", async () => {
+    const { receiver } = setup();
+    const { packetizer, streamID } = stream();
+    for (const p of packetizer.start()) receiver.onPacket(SENDER, ROOM, p);
+    // About 80 kB/s, under the rate, so only the total can close it. A copy
+    // of a packet counts against the budget as the first did, which spares
+    // encoding 24 MiB of parity here.
+    const UNIT_MS = 100;
+    let t = 0;
+    const segmentRows = () =>
+      (useChatStore.getState().messages[ROOM] ?? []).filter((m) =>
+        m.id.startsWith(liveVideoRowID(SENDER, streamID)),
+      );
+    while (segmentRows().length < 2 && t < 600_000) {
+      const packets = [
+        ...packetizer.add(
+          {
+            track: "video",
+            ptsMs: t,
+            keyframe: t % 2_000 === 0,
+            data: new Uint8Array(600).fill(5),
+          },
+          t,
+        ),
+        ...packetizer.tick(t),
+      ];
+      let bytes = 0;
+      for (const p of packets) {
+        receiver.onPacket(SENDER, ROOM, p);
+        bytes += p.length;
+      }
+      const last = packets.at(-1);
+      while (last !== undefined && bytes < 8_000) {
+        receiver.onPacket(SENDER, ROOM, last);
+        bytes += last.length;
+      }
+      now += UNIT_MS;
+      t += UNIT_MS;
+      jest.advanceTimersByTime(UNIT_MS);
+      await Promise.resolve();
+    }
+    expect(t).toBeGreaterThan(250_000);
+    expect(segmentRows()).toHaveLength(2);
+    expect(receiver.streamCount).toBe(1);
+  });
+
   test("live video switched off shows nothing", () => {
     useSettingsStore.setState({ liveVideoEnabled: false });
     const { receiver } = setup();
