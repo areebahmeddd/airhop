@@ -63,22 +63,19 @@ const strings: Strings = {
   "home.about.link.mesh": "የ Bluetooth Low Energy መረብ",
   "home.about.link.wire_protocol": "የማስተላለፊያ ፕሮቶኮል",
   "home.about.body.built":
-    "Airhop ለ iOS እና Android የተዘጋጀ ክፍት ምንጭ መተግበሪያ ሲሆን በ {mesh} ላይ በመሣሪያዎች መካከል በቀጥታ የግል መልእክት ለመላላክ ያገለግላል። በ {bitchat} መሠረት ላይ የተገነባ ሲሆን የእሱን {wire_protocol} እና የደህንነት አሠራር እንደገና ይጠቀማል፤ ከዚያም ከመስመር ውጭ በሆነ የ {ecash} ክፍያ እና ከመስመር ውጭ በሆነ AI ያሰፋቸዋል። ምንም የኢንተርኔት ግንኙነት ሳይኖር ይሠራል፤ መልእክቶችም በአቅራቢያ ባሉ መሣሪያዎች በኩል በራስ ሰር ይተላለፋሉ (በህንፃ ውስጥ በአንድ ዝላይ በግምት ከ 30 እስከ 50 ሜትር፣ በክፍት ቦታ ደግሞ የበለጠ)፣ እስከ 7 ዝላይ ድረስ።",
+    "Airhop ለ iOS እና Android የተዘጋጀ ክፍት ምንጭ መተግበሪያ ሲሆን በ {mesh} ላይ በመሣሪያዎች መካከል በቀጥታ የግል መልእክት ለመላላክ ያገልግላል። በ {bitchat} መሠረት ላይ የተገነባ ሲሆን የእሱን {wire_protocol} እና የደህንነት አሠራር እንደገና ይጠቀማል። ምንም የኢንተርኔት ግንኙነት ሳይኖር ይሠራል፤ መልእክቶችም በአቅራቢያ ባሉ መሣሪያዎች በኩል በራስ ሰር ይተላለፋሉ (በህንፃ ውስጥ በአንድ ዝላይ በግምት ከ 30 እስከ 50 ሜትር፣ በክፍት ቦታ ደግሞ የበለጠ)፣ እስከ 7 ዝላይ ድረስ።",
   "home.about.body.identity":
-    "ማንነትዎ በመሣሪያዎ ላይ የተፈጠረና በ {ios_keychain} ወይም በ {android_keystore} ውስጥ የተቀመጠ የ {ed25519} ቁልፍ ጥንድ ነው። መለያ የለም፣ ምዝገባ የለም፣ አገልጋይን የሚነካ ነገርም የለም። ማለትም ከተሰረዘ በኋላ ወደ እርስዎ የሚመራ ምንም ሳይተው እንደ ጊዜያዊ መተግበሪያ ሊያገለግል ይችላል።",
+    "ማንነትዎ በመሣሪያዎ ላይ የተፈጠረና በ {ios_keychain} ወይም በ {android_keystore} ውስጥ የተቀመጠ የ {ed25519} ቁልፍ ጥንድ ነው። መለያ የለም፣ ምዝገባ የለም፣ አገልጋይን የሚነካ ነገርም የለም። መተግበሪያውን ሲሰርዙት ወደ እርስዎ የሚመራ ምንም አይቀርም።",
   "home.about.body.crypto":
-    "እያንዳንዱ ክፍለ ጊዜ ለተረጋገጠ የመጀመሪያ ልውውጥ የ {noise} ፕሮቶኮልን ይጠቀማል። በAirhop ስልኮች መካከል ያሉ ቀጥታ የግል መልእክቶች የ {ratchet} ስልተ ቀመርን ይጠቀማሉ፤ ማለትም ቁልፍ ወደፊት ቢወጣም እንኳ አስቀድመው የተላኩ መልእክቶችን መክፈት አይችልም። የአስቸኳይ ጊዜ ማጥፋት ሁሉንም ቁልፎችና መልእክቶች በሰከንዶች ውስጥ ያጠፋል።",
+    "እያንዳንዱ ክፍለ ጊዜ ለተረጋገጠ የመጀመሪያ ልውውጥ የ {noise} ፕሮቶኮልን ይጠቀማል። ቀጥታ የግል መልእክቶች የ {ratchet} ስልተ ቀመርን ይጠቀማሉ፤ ማለትም ቁልፍ ወደፊት ቢወጣም እንኳ አስቀድመው የተላኩ መልእክቶችን መክፈት አይችልም። የአስቸኳይ ጊዜ ማጥፋት ሁሉንም ቁልፎችና መልእክቶች በሰከንዶች ውስጥ ያጠፋል።",
   "home.about.body.internet":
     "እርስዎና ሰዎችዎ ከ Bluetooth ክልል ውጭ ሲሆኑ የ {nostr} ማስተላለፊያዎች በኢንተርኔት በኩል እንደ ድልድይ ያገለግላሉ፤ በ {nip17} ቅርጽ የተጠቀለሉ ቀጥታ መልእክቶችን ይጠቀማሉ። ስለዚህ ሁለታችሁም በመስመር ላይ ስትሆኑ መረቡ ወደ መላው ዓለም ይዘረጋል። የ {tor} ድጋፍ በ iOS እና በ Android ላይ በ {arti} በኩል ይገኛል፤ Tor ለሚያግዱ አውታረ መረቦችም የ {obfs4}፣ የ {snowflake} እና የ {webtunnel} ድልድዮች አሉ።",
   "home.about.optional.title": "Airhop እርስዎ ማብራት የሚችሏቸው አማራጭ ባህሪዎች አሉት:",
   "home.about.optional.payments.label": "ከመስመር ውጭ ክፍያ:",
   "home.about.optional.payments.body":
-    "የ {cashu} ፕሮቶኮልን በመጠቀም በመረቡ ላይ ክፍያ ይላኩ እና ይቀበሉ (Bitcoin ብቻ)።",
-  "home.about.optional.ai.label": "ከመስመር ውጭ AI:",
-  "home.about.optional.ai.body":
-    "አስፈላጊ ጥያቄዎችን መመለስ የሚችል በመሣሪያው ላይ የሚሠራ ትንሽ የ AI ረዳት። ሁሉም ሂደትና መረጃ በመሣሪያዎ ላይ ይቆያል።",
+    "የ {cashu} {ecash} ፕሮቶኮልን በመጠቀም በመረቡ ላይ ክፍያ ይላኩ እና ይቀበሉ። (Bitcoin ብቻ)",
   "home.about.body.compatible":
-    "Airhop በፕሮቶኮል ደረጃ ከ bitchat ጋር ይጣጣማል። በአንድ መረብ ላይ ያሉ የ Airhop መሣሪያና የ bitchat መሣሪያ እርስ በርስ በራስ ሰር ይገኛኛሉ፤ ያለ ምንም ማዋቀር መልእክቶችንና ቀጥታ መልእክቶችን መለዋወጥ ይችላሉ።",
+    "Airhop በፕሮቶኮል ደረጃ ከ bitchat ጋር ይጣጣማል። በአንድ መረብ ላይ ያሉ የ Airhop መሣሪያና የ bitchat መሣሪያ እርስ በርስ በራስ ሰር ይገኛኛሉ፤ ያለ ምንም ማዋቀር መልእክቶችን መለዋወጥ ይችላሉ።",
 
   "home.situations.eyebrow": "መቼ እንደሚያስፈልግ",
   "home.situations.title": "መረቡ ለሚቋረጥበት ቀን።",
@@ -212,10 +209,10 @@ const strings: Strings = {
   "home.features.optional.cashu.line": "ማንኛውም ስልክ በመስመር ላይ ሳይሆን አጠገብዎ ላለው ሰው ይክፈሉ።",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "በ Lightning መረብ በኩል በ bitcoin ይሙሉ ወይም ያውጡ።",
-  "home.features.optional.ai.name": "አካባቢያዊ AI",
-  "home.features.optional.ai.line": "በመሣሪያው ላይ መልስ፣ ከስልኩ ምንም አይወጣም።",
-  "home.features.optional.social.name": "የማህበራዊ ድልድዮች",
-  "home.features.optional.social.line": "በዚያው ማንነት Bluesky እና Mastodon።",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line": "ለ Nostr እውቂያ ይክፈሉ፤ እነሱ ብቻ እንዲያወጡት ተቆልፎ።",
+  "home.features.optional.recovery.name": "የቦርሳ መልሶ ማግኛ",
+  "home.features.optional.recovery.line": "አሥራ ሁለት ቃላት ቀሪ ሂሳብዎን በአዲስ ስልክ ላይ መልሰው ይገነባሉ።",
 
   "home.compare.eyebrow": "በንጽጽር",
   "home.compare.title": "ከመስመር ውጭ፣ ያለ ተጨማሪ መሣሪያ፣ እና ክፍት።",
@@ -307,11 +304,11 @@ const strings: Strings = {
 
   "seo.architecture.title": "አወቃቀር — Airhop",
   "seo.architecture.description":
-    "Airhop ከላይ እስከ ታች እንዴት እንደሚሠራ: ማንነት፣ የማስተላለፊያ ምርጫ፣ የ Bluetooth መረብ፣ ምስጠራ፣ የኢንተርኔት ንብርብር፣ Tor፣ ከመስመር ውጭ ecash፣ በመሣሪያው ላይ AI እና ከ bitchat ጋር የሚጣጣም የማስተላለፊያ ቅርጸት።",
+    "Airhop ከላይ እስከ ታች እንዴት እንደሚሠራ: ማንነት፣ የማስተላለፊያ ምርጫ፣ የ Bluetooth መረብ፣ ምስጠራ፣ የኢንተርኔት ንብርብር፣ Tor፣ ከመስመር ውጭ ecash እና ከ bitchat ጋር የሚጣጣም የማስተላለፊያ ቅርጸት።",
   "seo.architecture.breadcrumb": "አወቃቀር",
   "seo.architecture.headline": "የ Airhop አወቃቀር",
   "seo.architecture.summary":
-    "የ Airhop ሙሉ ቴክኒካዊ ትንተና: ማንነት፣ ማስተላለፊያዎች፣ የ Bluetooth መረብ፣ ምስጠራ፣ የ Nostr ኢንተርኔት ንብርብር፣ Tor፣ የ Cashu ቦርሳ፣ በመሣሪያው ላይ ያለ የ AI ረዳት እና የማስተላለፊያ ቅርጸት።",
+    "የ Airhop ሙሉ ቴክኒካዊ ትንተና: ማንነት፣ ማስተላለፊያዎች፣ የ Bluetooth መረብ፣ ምስጠራ፣ የ Nostr ኢንተርኔት ንብርብር፣ Tor፣ የ Cashu ቦርሳ እና የማስተላለፊያ ቅርጸት።",
 
   "seo.faq.title": "በተደጋጋሚ የሚጠየቁ ጥያቄዎች — Airhop",
   "seo.faq.description":

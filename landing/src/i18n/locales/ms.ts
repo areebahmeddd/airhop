@@ -63,22 +63,19 @@ const strings: Strings = {
   "home.about.link.mesh": "rangkaian mesh Bluetooth Low Energy",
   "home.about.link.wire_protocol": "protokol penghantaran",
   "home.about.body.built":
-    "Airhop ialah aplikasi sumber terbuka untuk iOS dan Android bagi pemesejan peribadi antara peranti melalui {mesh}. Ia dibina atas asas {bitchat}, menggunakan semula {wire_protocol} dan model keselamatannya, kemudian meluaskannya dengan pembayaran {ecash} luar talian dan AI luar talian. Ia berfungsi tanpa sebarang sambungan internet, dan mesej dihantar secara automatik melalui peranti berdekatan (kira-kira 30 hingga 50 meter setiap lompatan di dalam bangunan, lebih jauh di kawasan lapang), sehingga 7 lompatan.",
+    "Airhop ialah aplikasi sumber terbuka untuk iOS dan Android bagi pemesejan peribadi antara peranti melalui {mesh}. Ia dibina atas asas {bitchat}, menggunakan semula {wire_protocol} dan model keselamatannya. Ia berfungsi tanpa sebarang sambungan internet, dan mesej dihantar secara automatik melalui peranti berdekatan (kira-kira 30 hingga 50 meter setiap lompatan di dalam bangunan, lebih jauh di kawasan lapang), sehingga 7 lompatan.",
   "home.about.body.identity":
-    "Identiti anda ialah pasangan kunci {ed25519} yang dijana pada peranti anda dan disimpan dalam {ios_keychain} atau {android_keystore}. Tiada akaun, tiada pendaftaran, dan tiada apa-apa yang menyentuh mana-mana pelayan, iaitu ia boleh digunakan sebagai aplikasi sekali guna yang tidak meninggalkan apa-apa yang menjejaki anda selepas dipadamkan.",
+    "Identiti anda ialah pasangan kunci {ed25519} yang dijana pada peranti anda dan disimpan dalam {ios_keychain} atau {android_keystore}. Tiada akaun, tiada pendaftaran, dan tiada apa-apa yang menyentuh mana-mana pelayan, iaitu selepas aplikasi dipadamkan, tiada apa-apa yang menjejaki anda.",
   "home.about.body.crypto":
-    "Setiap sesi menggunakan protokol {noise} untuk jabat tangan yang disahkan. Mesej terus langsung antara telefon Airhop menggunakan algoritma {ratchet}, iaitu kunci yang bocor kemudian tidak dapat membuka mesej yang telah dihantar. Pemadaman kecemasan memusnahkan semua kunci dan mesej dalam beberapa saat.",
+    "Setiap sesi menggunakan protokol {noise} untuk jabat tangan yang disahkan. Mesej terus langsung menggunakan algoritma {ratchet}, iaitu kunci yang bocor kemudian tidak dapat membuka mesej yang telah dihantar. Pemadaman kecemasan memusnahkan semua kunci dan mesej dalam beberapa saat.",
   "home.about.body.internet":
     "Apabila anda dan kenalan anda berada di luar jangkauan Bluetooth, geganti {nostr} bertindak sebagai jambatan melalui internet, menggunakan mesej terus yang dibalut mengikut format {nip17}, jadi rangkaian mesh meluas ke seluruh dunia setiap kali anda berdua dalam talian. Sokongan {tor} tersedia pada iOS dan Android, melalui {arti}, dengan jambatan {obfs4}, {snowflake} dan {webtunnel} untuk rangkaian yang menyekat Tor.",
   "home.about.optional.title": "Airhop mempunyai ciri pilihan yang boleh anda hidupkan:",
   "home.about.optional.payments.label": "Pembayaran luar talian:",
   "home.about.optional.payments.body":
-    "Hantar dan terima pembayaran melalui rangkaian mesh menggunakan protokol {cashu} (Bitcoin sahaja).",
-  "home.about.optional.ai.label": "AI luar talian:",
-  "home.about.optional.ai.body":
-    "Pembantu AI kecil pada peranti yang boleh menjawab soalan penting. Semua pemprosesan dan data kekal pada peranti anda.",
+    "Hantar dan terima pembayaran melalui rangkaian mesh menggunakan protokol {cashu} {ecash}. (Bitcoin sahaja)",
   "home.about.body.compatible":
-    "Airhop serasi dengan bitchat pada peringkat protokol. Sebuah peranti Airhop dan sebuah peranti bitchat pada rangkaian mesh yang sama menemui satu sama lain secara automatik dan boleh bertukar mesej serta mesej terus tanpa sebarang konfigurasi.",
+    "Airhop serasi dengan bitchat pada peringkat protokol. Sebuah peranti Airhop dan sebuah peranti bitchat pada rangkaian mesh yang sama menemui satu sama lain secara automatik dan boleh bertukar mesej tanpa sebarang konfigurasi.",
 
   "home.situations.eyebrow": "Bila anda memerlukannya",
   "home.situations.title": "Untuk hari rangkaian tumbang.",
@@ -245,10 +242,12 @@ const strings: Strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
     "Tambah nilai atau keluarkan dalam bitcoin melalui rangkaian Lightning.",
-  "home.features.optional.ai.name": "AI setempat",
-  "home.features.optional.ai.line": "Jawapan pada peranti, tiada apa keluar dari telefon.",
-  "home.features.optional.social.name": "Jambatan sosial",
-  "home.features.optional.social.line": "Bluesky dan Mastodon dengan identiti yang sama.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Bayar kenalan Nostr, dikunci supaya hanya dia boleh membelanjakannya.",
+  "home.features.optional.recovery.name": "Pemulihan dompet",
+  "home.features.optional.recovery.line":
+    "Dua belas perkataan membina semula baki anda pada telefon baharu.",
 
   "home.compare.eyebrow": "Perbandingan",
   "home.compare.title": "Luar talian, tanpa perkakasan tambahan, dan terbuka.",
@@ -349,11 +348,11 @@ const strings: Strings = {
 
   "seo.architecture.title": "Seni bina — Airhop",
   "seo.architecture.description":
-    "Cara Airhop berfungsi dari atas ke bawah: identiti, pemilihan pengangkutan, rangkaian mesh Bluetooth, penyulitan, lapisan internet, Tor, ecash luar talian, AI pada peranti, dan format penghantaran yang serasi dengan bitchat.",
+    "Cara Airhop berfungsi dari atas ke bawah: identiti, pemilihan pengangkutan, rangkaian mesh Bluetooth, penyulitan, lapisan internet, Tor, ecash luar talian, dan format penghantaran yang serasi dengan bitchat.",
   "seo.architecture.breadcrumb": "Seni bina",
   "seo.architecture.headline": "Seni bina Airhop",
   "seo.architecture.summary":
-    "Pecahan teknikal penuh Airhop: identiti, pengangkutan, rangkaian mesh Bluetooth, penyulitan, lapisan internet Nostr, Tor, dompet Cashu, pembantu AI pada peranti, dan format penghantaran.",
+    "Pecahan teknikal penuh Airhop: identiti, pengangkutan, rangkaian mesh Bluetooth, penyulitan, lapisan internet Nostr, Tor, dompet Cashu, dan format penghantaran.",
 
   "seo.faq.title": "Soalan Lazim — Airhop",
   "seo.faq.description":

@@ -63,22 +63,19 @@ const strings: Strings = {
   "home.about.link.mesh": "Bluetooth Low Energy-mesh",
   "home.about.link.wire_protocol": "wire-protocol",
   "home.about.body.built":
-    "Airhop is een opensource-app voor iOS en Android voor privé peer-to-peer berichten via {mesh}. De app is gebouwd op de basis van {bitchat}, hergebruikt het {wire_protocol} en het beveiligingsmodel, en breidt beide uit met offline {ecash}-betalingen en offline AI. Het werkt zonder enige internetverbinding en berichten worden automatisch doorgestuurd via apparaten in de buurt (ongeveer 30 tot 50 meter per hop binnen, verder in de open lucht), tot 7 hops.",
+    "Airhop is een opensource-app voor iOS en Android voor privé peer-to-peer berichten via {mesh}. De app is gebouwd op de basis van {bitchat}, hergebruikt het {wire_protocol} en het beveiligingsmodel. Het werkt zonder enige internetverbinding en berichten worden automatisch doorgestuurd via apparaten in de buurt (ongeveer 30 tot 50 meter per hop binnen, verder in de open lucht), tot 7 hops.",
   "home.about.body.identity":
-    "Je identiteit is een {ed25519}-sleutelpaar dat op je apparaat wordt aangemaakt en bewaard in {ios_keychain} of {android_keystore}. Er zijn geen accounts, geen registraties en niets dat een server raakt, oftewel je kunt de app als wegwerp-app gebruiken die na verwijdering niets achterlaat dat naar jou leidt.",
+    "Je identiteit is een {ed25519}-sleutelpaar dat op je apparaat wordt aangemaakt en bewaard in {ios_keychain} of {android_keystore}. Er zijn geen accounts, geen registraties en niets dat een server raakt, oftewel na het verwijderen van de app blijft er niets achter dat naar jou leidt.",
   "home.about.body.crypto":
-    "Elke sessie gebruikt het {noise}-protocol voor een geauthenticeerde handshake. Live directe berichten tussen Airhop-telefoons gebruiken het {ratchet}-algoritme, oftewel een sleutel die later uitlekt, kan al verzonden berichten niet openen. Noodwissen vernietigt alle sleutels en berichten in enkele seconden.",
+    "Elke sessie gebruikt het {noise}-protocol voor een geauthenticeerde handshake. Live directe berichten gebruiken het {ratchet}-algoritme, oftewel een sleutel die later uitlekt, kan al verzonden berichten niet openen. Noodwissen vernietigt alle sleutels en berichten in enkele seconden.",
   "home.about.body.internet":
     "Als jij en een contact buiten Bluetooth-bereik zijn, dienen {nostr}-relays als brug via internet, met directe berichten ingepakt volgens {nip17}, zodat de mesh wereldwijd reikt zodra jullie allebei online zijn. Ondersteuning voor {tor} is er op iOS en Android, via {arti}, met {obfs4}-, {snowflake}- en {webtunnel}-bridges voor netwerken die Tor blokkeren.",
   "home.about.optional.title": "Airhop heeft optionele functies die je kunt inschakelen:",
   "home.about.optional.payments.label": "Offline betalingen:",
   "home.about.optional.payments.body":
-    "Verstuur en ontvang betalingen over de mesh met het {cashu}-protocol (alleen Bitcoin).",
-  "home.about.optional.ai.label": "Offline AI:",
-  "home.about.optional.ai.body":
-    "Een kleine AI-assistent op het apparaat die belangrijke vragen kan beantwoorden. Alle verwerking en gegevens blijven op je apparaat.",
+    "Verstuur en ontvang betalingen over de mesh met het {cashu} {ecash}-protocol. (alleen Bitcoin)",
   "home.about.body.compatible":
-    "Airhop is op protocolniveau compatibel met bitchat. Een Airhop-apparaat en een bitchat-apparaat op dezelfde mesh vinden elkaar automatisch en kunnen zonder enige configuratie berichten en directe berichten uitwisselen.",
+    "Airhop is op protocolniveau compatibel met bitchat. Een Airhop-apparaat en een bitchat-apparaat op dezelfde mesh vinden elkaar automatisch en kunnen zonder enige configuratie berichten uitwisselen.",
 
   "home.situations.eyebrow": "Wanneer je het nodig hebt",
   "home.situations.title": "Voor de dag dat het netwerk uitvalt.",
@@ -241,10 +238,12 @@ const strings: Strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
     "Opwaarderen of uitbetalen in bitcoin via het Lightning-netwerk.",
-  "home.features.optional.ai.name": "Lokale AI",
-  "home.features.optional.ai.line": "Antwoorden op het apparaat, niets verlaat de telefoon.",
-  "home.features.optional.social.name": "Sociale bruggen",
-  "home.features.optional.social.line": "Bluesky en Mastodon met dezelfde identiteit.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Betaal een Nostr-contact, vergrendeld zodat alleen die het kan uitgeven.",
+  "home.features.optional.recovery.name": "Wallet herstellen",
+  "home.features.optional.recovery.line":
+    "Twaalf woorden bouwen je saldo opnieuw op op een nieuwe telefoon.",
 
   "home.compare.eyebrow": "Hoe het zich verhoudt",
   "home.compare.title": "Offline, zonder extra hardware en open.",
@@ -343,11 +342,11 @@ const strings: Strings = {
 
   "seo.architecture.title": "Architectuur — Airhop",
   "seo.architecture.description":
-    "Hoe Airhop werkt, van boven tot onder: identiteit, transportkeuze, de Bluetooth-mesh, versleuteling, de internetlaag, Tor, offline ecash, AI op het apparaat en het bitchat-compatibele wire-formaat.",
+    "Hoe Airhop werkt, van boven tot onder: identiteit, transportkeuze, de Bluetooth-mesh, versleuteling, de internetlaag, Tor, offline ecash en het bitchat-compatibele wire-formaat.",
   "seo.architecture.breadcrumb": "Architectuur",
   "seo.architecture.headline": "Airhop-architectuur",
   "seo.architecture.summary":
-    "Een volledige technische uitsplitsing van Airhop: identiteit, transporten, de Bluetooth-mesh, versleuteling, de Nostr-internetlaag, Tor, de Cashu-wallet, de AI-assistent op het apparaat en het wire-formaat.",
+    "Een volledige technische uitsplitsing van Airhop: identiteit, transporten, de Bluetooth-mesh, versleuteling, de Nostr-internetlaag, Tor, de Cashu-wallet en het wire-formaat.",
 
   "seo.faq.title": "Veelgestelde vragen — Airhop",
   "seo.faq.description":

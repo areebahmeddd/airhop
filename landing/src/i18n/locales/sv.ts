@@ -63,22 +63,19 @@ const strings: Strings = {
   "home.about.link.mesh": "Bluetooth Low Energy-mesh",
   "home.about.link.wire_protocol": "överföringsprotokoll",
   "home.about.body.built":
-    "Airhop är en app med öppen källkod för iOS och Android för privata meddelanden direkt mellan enheter över {mesh}. Den bygger på grunden från {bitchat}, återanvänder dess {wire_protocol} och säkerhetsmodell, och utökar båda med {ecash}-betalningar offline och AI offline. Den fungerar helt utan internetuppkoppling, och meddelanden skickas automatiskt vidare mellan enheter i närheten (ungefär 30 till 50 meter per hopp inomhus, längre utomhus), i upp till 7 hopp.",
+    "Airhop är en app med öppen källkod för iOS och Android för privata meddelanden direkt mellan enheter över {mesh}. Den bygger på grunden från {bitchat}, återanvänder dess {wire_protocol} och säkerhetsmodell. Den fungerar helt utan internetuppkoppling, och meddelanden skickas automatiskt vidare mellan enheter i närheten (ungefär 30 till 50 meter per hopp inomhus, längre utomhus), i upp till 7 hopp.",
   "home.about.body.identity":
-    "Din identitet är ett {ed25519}-nyckelpar som skapas på din enhet och sparas i {ios_keychain} eller {android_keystore}. Det finns inga konton, ingen registrering och inget som rör en server, det vill säga appen kan användas som en engångsapp som inte lämnar något som leder tillbaka till dig när den raderats.",
+    "Din identitet är ett {ed25519}-nyckelpar som skapas på din enhet och sparas i {ios_keychain} eller {android_keystore}. Det finns inga konton, ingen registrering och inget som rör en server, det vill säga när appen raderas finns inget kvar som leder tillbaka till dig.",
   "home.about.body.crypto":
-    "Varje session använder {noise}-protokollet för en autentiserad handskakning. Direktmeddelanden i realtid mellan Airhop-telefoner använder {ratchet}-algoritmen, det vill säga en nyckel som läcker senare kan inte öppna redan skickade meddelanden. Nödradering förstör alla nycklar och meddelanden på några sekunder.",
+    "Varje session använder {noise}-protokollet för en autentiserad handskakning. Direktmeddelanden i realtid använder {ratchet}-algoritmen, det vill säga en nyckel som läcker senare kan inte öppna redan skickade meddelanden. Nödradering förstör alla nycklar och meddelanden på några sekunder.",
   "home.about.body.internet":
     "När du och en kontakt är utanför Bluetooth-räckvidd fungerar {nostr}-reläer som en brygga över internet, med direktmeddelanden inslagna enligt {nip17}, så att meshet når hela världen så länge ni båda är uppkopplade. Stöd för {tor} finns på både iOS och Android, via {arti}, med {obfs4}-, {snowflake}- och {webtunnel}-bryggor för nät som blockerar Tor.",
   "home.about.optional.title": "Airhop har valfria funktioner som du kan slå på:",
   "home.about.optional.payments.label": "Betalningar offline:",
   "home.about.optional.payments.body":
-    "Skicka och ta emot betalningar över meshet med {cashu}-protokollet (endast Bitcoin).",
-  "home.about.optional.ai.label": "AI offline:",
-  "home.about.optional.ai.body":
-    "En liten AI-assistent på enheten som kan svara på viktiga frågor. All bearbetning och all data stannar på din enhet.",
+    "Skicka och ta emot betalningar över meshet med {cashu} {ecash}-protokollet. (endast Bitcoin)",
   "home.about.body.compatible":
-    "Airhop är kompatibel med bitchat på protokollnivå. En Airhop-enhet och en bitchat-enhet på samma mesh hittar varandra automatiskt och kan utbyta meddelanden och direktmeddelanden helt utan konfiguration.",
+    "Airhop är kompatibel med bitchat på protokollnivå. En Airhop-enhet och en bitchat-enhet på samma mesh hittar varandra automatiskt och kan utbyta meddelanden helt utan konfiguration.",
 
   "home.situations.eyebrow": "När du behöver det",
   "home.situations.title": "För dagen då nätet går ner.",
@@ -240,10 +237,11 @@ const strings: Strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
     "Fyll på eller ta ut i bitcoin över Lightning-nätverket.",
-  "home.features.optional.ai.name": "Lokal AI",
-  "home.features.optional.ai.line": "Svar på enheten, inget lämnar telefonen.",
-  "home.features.optional.social.name": "Sociala bryggor",
-  "home.features.optional.social.line": "Bluesky och Mastodon med samma identitet.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Betala en Nostr-kontakt, låst så att bara hen kan spendera det.",
+  "home.features.optional.recovery.name": "Återställning av plånbok",
+  "home.features.optional.recovery.line": "Tolv ord bygger upp ditt saldo igen på en ny telefon.",
 
   "home.compare.eyebrow": "Så står den sig",
   "home.compare.title": "Offline, utan extra hårdvara och öppen.",
@@ -342,11 +340,11 @@ const strings: Strings = {
 
   "seo.architecture.title": "Arkitektur — Airhop",
   "seo.architecture.description":
-    "Hur Airhop fungerar, uppifrån och ner: identitet, val av transport, Bluetooth-meshet, kryptering, internetlagret, Tor, ecash offline, AI på enheten och det bitchat-kompatibla överföringsformatet.",
+    "Hur Airhop fungerar, uppifrån och ner: identitet, val av transport, Bluetooth-meshet, kryptering, internetlagret, Tor, ecash offline och det bitchat-kompatibla överföringsformatet.",
   "seo.architecture.breadcrumb": "Arkitektur",
   "seo.architecture.headline": "Airhops arkitektur",
   "seo.architecture.summary":
-    "En fullständig teknisk genomgång av Airhop: identitet, transporter, Bluetooth-meshet, kryptering, Nostr-internetlagret, Tor, Cashu-plånboken, AI-assistenten på enheten och överföringsformatet.",
+    "En fullständig teknisk genomgång av Airhop: identitet, transporter, Bluetooth-meshet, kryptering, Nostr-internetlagret, Tor, Cashu-plånboken och överföringsformatet.",
 
   "seo.faq.title": "Vanliga frågor — Airhop",
   "seo.faq.description":

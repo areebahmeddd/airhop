@@ -63,22 +63,19 @@ const strings: Strings = {
   "home.about.link.mesh": "sieć mesh Bluetooth Low Energy",
   "home.about.link.wire_protocol": "protokół transmisji",
   "home.about.body.built":
-    "Airhop to otwartoźródłowa aplikacja na iOS i Androida do prywatnych wiadomości bezpośrednio między urządzeniami przez {mesh}. Powstała na fundamencie {bitchat}, wykorzystuje jego {wire_protocol} i model bezpieczeństwa, a następnie rozszerza je o płatności {ecash} offline i sztuczną inteligencję offline. Działa całkowicie bez internetu, a wiadomości są automatycznie przekazywane między urządzeniami w pobliżu (około 30 do 50 metrów na przeskok w budynku, dalej na otwartej przestrzeni), nawet przez 7 przeskoków.",
+    "Airhop to otwartoźródłowa aplikacja na iOS i Androida do prywatnych wiadomości bezpośrednio między urządzeniami przez {mesh}. Powstała na fundamencie {bitchat}, wykorzystuje jego {wire_protocol} i model bezpieczeństwa. Działa całkowicie bez internetu, a wiadomości są automatycznie przekazywane między urządzeniami w pobliżu (około 30 do 50 metrów na przeskok w budynku, dalej na otwartej przestrzeni), nawet przez 7 przeskoków.",
   "home.about.body.identity":
-    "Twoja tożsamość to para kluczy {ed25519} generowana na twoim urządzeniu i przechowywana w {ios_keychain} albo {android_keystore}. Nie ma kont, rejestracji ani niczego, co dotyka serwera, czyli można używać aplikacji jak jednorazowej, która po usunięciu nie zostawia nic, co prowadziłoby do ciebie.",
+    "Twoja tożsamość to para kluczy {ed25519} generowana na twoim urządzeniu i przechowywana w {ios_keychain} albo {android_keystore}. Nie ma kont, rejestracji ani niczego, co dotyka serwera, czyli po usunięciu aplikacji nie zostaje nic, co prowadziłoby do ciebie.",
   "home.about.body.crypto":
-    "Każda sesja korzysta z protokołu {noise} do uwierzytelnionego uzgadniania. Wiadomości bezpośrednie na żywo między telefonami z Airhop korzystają z algorytmu {ratchet}, czyli klucz ujawniony później nie otworzy już wysłanych wiadomości. Awaryjne czyszczenie niszczy wszystkie klucze i wiadomości w kilka sekund.",
+    "Każda sesja korzysta z protokołu {noise} do uwierzytelnionego uzgadniania. Wiadomości bezpośrednie na żywo korzystają z algorytmu {ratchet}, czyli klucz ujawniony później nie otworzy już wysłanych wiadomości. Awaryjne czyszczenie niszczy wszystkie klucze i wiadomości w kilka sekund.",
   "home.about.body.internet":
     "Kiedy ty i twój kontakt jesteście poza zasięgiem Bluetootha, przekaźniki {nostr} służą jako most przez internet, z wiadomościami bezpośrednimi zapakowanymi w formacie {nip17}, więc sieć mesh sięga całego świata, kiedy oboje jesteście online. Obsługa {tor} jest dostępna na iOS i Androidzie, przez {arti}, z mostkami {obfs4}, {snowflake} i {webtunnel} dla sieci blokujących Tora.",
   "home.about.optional.title": "Airhop ma opcjonalne funkcje, które możesz włączyć:",
   "home.about.optional.payments.label": "Płatności offline:",
   "home.about.optional.payments.body":
-    "Wysyłaj i odbieraj płatności przez sieć mesh za pomocą protokołu {cashu} (tylko Bitcoin).",
-  "home.about.optional.ai.label": "Sztuczna inteligencja offline:",
-  "home.about.optional.ai.body":
-    "Mały asystent AI działający na urządzeniu, który odpowiada na ważne pytania. Całe przetwarzanie i dane zostają na twoim urządzeniu.",
+    "Wysyłaj i odbieraj płatności przez sieć mesh za pomocą protokołu {cashu} {ecash}. (tylko Bitcoin)",
   "home.about.body.compatible":
-    "Airhop jest zgodny z bitchat na poziomie protokołu. Urządzenie z Airhop i urządzenie z bitchat w tej samej sieci mesh znajdują się automatycznie i mogą wymieniać wiadomości oraz wiadomości bezpośrednie bez żadnej konfiguracji.",
+    "Airhop jest zgodny z bitchat na poziomie protokołu. Urządzenie z Airhop i urządzenie z bitchat w tej samej sieci mesh znajdują się automatycznie i mogą wymieniać wiadomości bez żadnej konfiguracji.",
 
   "home.situations.eyebrow": "Kiedy jest potrzebny",
   "home.situations.title": "Na dzień, w którym sieć padnie.",
@@ -239,10 +236,11 @@ const strings: Strings = {
   "home.features.optional.cashu.line": "Zapłać osobie obok, gdy żaden telefon nie jest online.",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "Doładuj albo wypłać w bitcoinie przez sieć Lightning.",
-  "home.features.optional.ai.name": "Lokalna sztuczna inteligencja",
-  "home.features.optional.ai.line": "Odpowiedzi na urządzeniu, nic nie opuszcza telefonu.",
-  "home.features.optional.social.name": "Mosty społecznościowe",
-  "home.features.optional.social.line": "Bluesky i Mastodon z tą samą tożsamością.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Zapłać kontaktowi z Nostr, z blokadą, by tylko on mógł to wydać.",
+  "home.features.optional.recovery.name": "Odzyskiwanie portfela",
+  "home.features.optional.recovery.line": "Dwanaście słów odtwarza saldo na nowym telefonie.",
 
   "home.compare.eyebrow": "Jak wypada",
   "home.compare.title": "Offline, bez dodatkowego sprzętu i otwarty.",
@@ -342,11 +340,11 @@ const strings: Strings = {
 
   "seo.architecture.title": "Architektura — Airhop",
   "seo.architecture.description":
-    "Jak działa Airhop od góry do dołu: tożsamość, wybór transportu, sieć mesh Bluetooth, szyfrowanie, warstwa internetowa, Tor, ecash offline, sztuczna inteligencja na urządzeniu i format transmisji zgodny z bitchat.",
+    "Jak działa Airhop od góry do dołu: tożsamość, wybór transportu, sieć mesh Bluetooth, szyfrowanie, warstwa internetowa, Tor, ecash offline i format transmisji zgodny z bitchat.",
   "seo.architecture.breadcrumb": "Architektura",
   "seo.architecture.headline": "Architektura Airhop",
   "seo.architecture.summary":
-    "Pełny rozbiór techniczny Airhop: tożsamość, transporty, sieć mesh Bluetooth, szyfrowanie, warstwa internetowa Nostr, Tor, portfel Cashu, asystent AI na urządzeniu i format transmisji.",
+    "Pełny rozbiór techniczny Airhop: tożsamość, transporty, sieć mesh Bluetooth, szyfrowanie, warstwa internetowa Nostr, Tor, portfel Cashu i format transmisji.",
 
   "seo.faq.title": "Najczęstsze pytania — Airhop",
   "seo.faq.description":

@@ -63,22 +63,19 @@ const strings: Strings = {
   "home.about.link.mesh": "Bluetooth Low Energy mesh ağı",
   "home.about.link.wire_protocol": "iletim protokolü",
   "home.about.body.built":
-    "Airhop, {mesh} üzerinden özel eşler arası mesajlaşma için iOS ve Android'e yönelik açık kaynaklı bir uygulamadır. {bitchat} temeli üzerine kurulmuştur; onun {wire_protocol} ve güvenlik modelini yeniden kullanır, ardından bunları çevrimdışı {ecash} ödemeleri ve çevrimdışı yapay zekâ ile genişletir. Hiçbir internet bağlantısı olmadan çalışır ve mesajlar yakındaki cihazlar arasında otomatik olarak iletilir (iç mekânda sekme başına yaklaşık 30 ila 50 metre, açık alanda daha fazla), 7 sekmeye kadar.",
+    "Airhop, {mesh} üzerinden özel eşler arası mesajlaşma için iOS ve Android'e yönelik açık kaynaklı bir uygulamadır. {bitchat} temeli üzerine kurulmuştur; onun {wire_protocol} ve güvenlik modelini yeniden kullanır. Hiçbir internet bağlantısı olmadan çalışır ve mesajlar yakındaki cihazlar arasında otomatik olarak iletilir (iç mekânda sekme başına yaklaşık 30 ila 50 metre, açık alanda daha fazla), 7 sekmeye kadar.",
   "home.about.body.identity":
-    "Kimliğiniz, cihazınızda üretilen ve {ios_keychain} ya da {android_keystore} içinde saklanan bir {ed25519} anahtar çiftidir. Hesap yok, kayıt yok ve herhangi bir sunucuya dokunan hiçbir şey yok; yani silindikten sonra size geri götürecek hiçbir iz bırakmayan tek kullanımlık bir uygulama olarak kullanılabilir.",
+    "Kimliğiniz, cihazınızda üretilen ve {ios_keychain} ya da {android_keystore} içinde saklanan bir {ed25519} anahtar çiftidir. Hesap yok, kayıt yok ve herhangi bir sunucuya dokunan hiçbir şey yok; yani uygulama silindikten sonra size geri götürecek hiçbir iz kalmaz.",
   "home.about.body.crypto":
-    "Her oturum, kimliği doğrulanmış bir el sıkışma için {noise} protokolünü kullanır. Airhop telefonları arasındaki canlı doğrudan mesajlar {ratchet} algoritmasını kullanır; yani daha sonra sızan bir anahtar, önceden gönderilmiş mesajları açamaz. Acil silme, tüm anahtarları ve mesajları saniyeler içinde yok eder.",
+    "Her oturum, kimliği doğrulanmış bir el sıkışma için {noise} protokolünü kullanır. Canlı doğrudan mesajlar {ratchet} algoritmasını kullanır; yani daha sonra sızan bir anahtar, önceden gönderilmiş mesajları açamaz. Acil silme, tüm anahtarları ve mesajları saniyeler içinde yok eder.",
   "home.about.body.internet":
     "Siz ve bir kişiniz Bluetooth menzilinin dışındayken {nostr} röleleri internet üzerinden köprü görevi görür; {nip17} biçiminde paketlenmiş doğrudan mesajlar kullanılır, böylece ikiniz de çevrimiçi olduğunuzda mesh ağı dünya geneline uzanır. {tor} desteği hem iOS'ta hem de Android'de {arti} ile mevcuttur; Tor’u engelleyen ağlar için {obfs4}, {snowflake} ve {webtunnel} köprüleri de var.",
   "home.about.optional.title": "Airhop'ta açabileceğiniz isteğe bağlı özellikler var:",
   "home.about.optional.payments.label": "Çevrimdışı ödemeler:",
   "home.about.optional.payments.body":
-    "{cashu} protokolünü kullanarak mesh ağı üzerinden ödeme gönderin ve alın (yalnızca Bitcoin).",
-  "home.about.optional.ai.label": "Çevrimdışı yapay zekâ:",
-  "home.about.optional.ai.body":
-    "Önemli soruları yanıtlayabilen, cihaz üzerinde çalışan küçük bir yapay zekâ asistanı. Tüm işlem ve veriler cihazınızda kalır.",
+    "{cashu} {ecash} protokolünü kullanarak mesh ağı üzerinden ödeme gönderin ve alın. (yalnızca Bitcoin)",
   "home.about.body.compatible":
-    "Airhop, protokol düzeyinde bitchat ile uyumludur. Aynı mesh ağındaki bir Airhop cihazı ile bir bitchat cihazı birbirini otomatik olarak bulur ve hiçbir ayar yapmadan mesaj ve doğrudan mesaj alışverişi yapabilir.",
+    "Airhop, protokol düzeyinde bitchat ile uyumludur. Aynı mesh ağındaki bir Airhop cihazı ile bir bitchat cihazı birbirini otomatik olarak bulur ve hiçbir ayar yapmadan mesaj alışverişi yapabilir.",
 
   "home.situations.eyebrow": "Ne zaman gerekir",
   "home.situations.title": "Şebekenin çöktüğü gün için.",
@@ -237,10 +234,12 @@ const strings: Strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
     "Lightning ağı üzerinden bitcoin ile yükleyin ya da çekin.",
-  "home.features.optional.ai.name": "Yerel yapay zekâ",
-  "home.features.optional.ai.line": "Cihaz üzerinde yanıtlar, telefondan hiçbir şey çıkmaz.",
-  "home.features.optional.social.name": "Sosyal köprüler",
-  "home.features.optional.social.line": "Aynı kimlikle Bluesky ve Mastodon.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Bir Nostr kişisine ödeme yapın, yalnızca onun harcayabileceği şekilde kilitli.",
+  "home.features.optional.recovery.name": "Cüzdan kurtarma",
+  "home.features.optional.recovery.line":
+    "On iki kelime bakiyenizi yeni bir telefonda yeniden oluşturur.",
 
   "home.compare.eyebrow": "Karşılaştırma",
   "home.compare.title": "Çevrimdışı, ek donanımsız ve açık.",
@@ -338,11 +337,11 @@ const strings: Strings = {
 
   "seo.architecture.title": "Mimari — Airhop",
   "seo.architecture.description":
-    "Airhop'un baştan sona nasıl çalıştığı: kimlik, taşıma seçimi, Bluetooth mesh ağı, şifreleme, internet katmanı, Tor, çevrimdışı ecash, cihaz üstü yapay zekâ ve bitchat uyumlu iletim biçimi.",
+    "Airhop'un baştan sona nasıl çalıştığı: kimlik, taşıma seçimi, Bluetooth mesh ağı, şifreleme, internet katmanı, Tor, çevrimdışı ecash ve bitchat uyumlu iletim biçimi.",
   "seo.architecture.breadcrumb": "Mimari",
   "seo.architecture.headline": "Airhop Mimarisi",
   "seo.architecture.summary":
-    "Airhop'un tam teknik dökümü: kimlik, taşımalar, Bluetooth mesh ağı, şifreleme, Nostr internet katmanı, Tor, Cashu cüzdanı, cihaz üstü yapay zekâ asistanı ve iletim biçimi.",
+    "Airhop'un tam teknik dökümü: kimlik, taşımalar, Bluetooth mesh ağı, şifreleme, Nostr internet katmanı, Tor, Cashu cüzdanı ve iletim biçimi.",
 
   "seo.faq.title": "Sıkça Sorulan Sorular — Airhop",
   "seo.faq.description":

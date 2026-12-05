@@ -121,8 +121,7 @@ export default function TermsPage() {
               about reliability, availability, or fitness for a particular purpose.
             </p>
             <p className="text-[15px] leading-[1.75]">
-              The app has not been formally security-audited by an external firm. An audit is
-              planned but has not been completed.{" "}
+              The app has not been formally security-audited by an external firm.{" "}
               <strong>
                 Do not rely on Airhop as your only means of communication in life-safety situations.
               </strong>

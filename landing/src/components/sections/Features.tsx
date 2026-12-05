@@ -160,10 +160,13 @@ const GROUPS: FeatureGroup[] = [
         nameKey: "home.features.optional.lightning.name",
         lineKey: "home.features.optional.lightning.line",
       },
-      { nameKey: "home.features.optional.ai.name", lineKey: "home.features.optional.ai.line" },
       {
-        nameKey: "home.features.optional.social.name",
-        lineKey: "home.features.optional.social.line",
+        nameKey: "home.features.optional.nutzaps.name",
+        lineKey: "home.features.optional.nutzaps.line",
+      },
+      {
+        nameKey: "home.features.optional.recovery.name",
+        lineKey: "home.features.optional.recovery.line",
       },
     ],
   },

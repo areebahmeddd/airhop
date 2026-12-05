@@ -63,22 +63,19 @@ const strings: Strings = {
   "home.about.link.mesh": "mesh ya Bluetooth Low Energy",
   "home.about.link.wire_protocol": "itifaki ya upitishaji",
   "home.about.body.built":
-    "Airhop ni programu ya chanzo huria kwa iOS na Android kwa ujumbe wa faragha kati ya vifaa moja kwa moja kupitia {mesh}. Imejengwa juu ya msingi wa {bitchat}, ikitumia tena {wire_protocol} na muundo wake wa usalama, kisha ikiviongeza kwa malipo ya {ecash} nje ya mtandao na AI nje ya mtandao. Inafanya kazi bila muunganisho wowote wa intaneti, na ujumbe hupitishwa kiotomatiki kati ya vifaa vilivyo karibu (takriban mita 30 hadi 50 kwa kila hatua ndani ya jengo, zaidi nje), hadi hatua 7.",
+    "Airhop ni programu ya chanzo huria kwa iOS na Android kwa ujumbe wa faragha kati ya vifaa moja kwa moja kupitia {mesh}. Imejengwa juu ya msingi wa {bitchat}, ikitumia tena {wire_protocol} na muundo wake wa usalama. Inafanya kazi bila muunganisho wowote wa intaneti, na ujumbe hupitishwa kiotomatiki kati ya vifaa vilivyo karibu (takriban mita 30 hadi 50 kwa kila hatua ndani ya jengo, zaidi nje), hadi hatua 7.",
   "home.about.body.identity":
-    "Utambulisho wako ni jozi ya funguo za {ed25519} inayotengenezwa kwenye kifaa chako na kuhifadhiwa katika {ios_keychain} au {android_keystore}. Hakuna akaunti, hakuna usajili, wala kitu chochote kinachogusa seva, yaani inaweza kutumika kama programu ya matumizi ya mara moja isiyoacha chochote kinachokuelekea baada ya kufutwa.",
+    "Utambulisho wako ni jozi ya funguo za {ed25519} inayotengenezwa kwenye kifaa chako na kuhifadhiwa katika {ios_keychain} au {android_keystore}. Hakuna akaunti, hakuna usajili, wala kitu chochote kinachogusa seva, yaani programu ikifutwa haibaki chochote kinachokuelekea.",
   "home.about.body.crypto":
-    "Kila kipindi hutumia itifaki ya {noise} kwa uthibitishaji wa awali. Ujumbe wa moja kwa moja kati ya simu za Airhop hutumia algoriti ya {ratchet}, yaani hata ufunguo ukivuja baadaye, hauwezi kufungua ujumbe uliokwisha tumwa. Ufutaji wa dharura huharibu funguo na ujumbe wote ndani ya sekunde chache.",
+    "Kila kipindi hutumia itifaki ya {noise} kwa uthibitishaji wa awali. Ujumbe wa moja kwa moja hutumia algoriti ya {ratchet}, yaani hata ufunguo ukivuja baadaye, hauwezi kufungua ujumbe uliokwisha tumwa. Ufutaji wa dharura huharibu funguo na ujumbe wote ndani ya sekunde chache.",
   "home.about.body.internet":
     "Wewe na mwenzako mkiwa nje ya masafa ya Bluetooth, vipeperushi vya {nostr} hufanya kazi kama daraja kupitia intaneti, vikitumia ujumbe wa moja kwa moja uliofungashwa kwa muundo wa {nip17}, hivyo mesh hufika dunia nzima kila mnapokuwa mtandaoni nyote wawili. Msaada wa {tor} upo kwenye iOS na Android, kupitia {arti}, na madaraja ya {obfs4}, {snowflake} na {webtunnel} kwa mitandao inayozuia Tor.",
   "home.about.optional.title": "Airhop ina vipengele vya hiari unavyoweza kuwasha:",
   "home.about.optional.payments.label": "Malipo nje ya mtandao:",
   "home.about.optional.payments.body":
-    "Tuma na pokea malipo kupitia mesh ukitumia itifaki ya {cashu} (Bitcoin pekee).",
-  "home.about.optional.ai.label": "AI nje ya mtandao:",
-  "home.about.optional.ai.body":
-    "Msaidizi mdogo wa AI kwenye kifaa anayeweza kujibu maswali muhimu. Uchakataji wote na data hubaki kwenye kifaa chako.",
+    "Tuma na pokea malipo kupitia mesh ukitumia itifaki ya {cashu} {ecash}. (Bitcoin pekee)",
   "home.about.body.compatible":
-    "Airhop inaendana na bitchat katika kiwango cha itifaki. Kifaa cha Airhop na kifaa cha bitchat kwenye mesh moja hugunduana kiotomatiki na vinaweza kubadilishana ujumbe na ujumbe wa moja kwa moja bila usanidi wowote.",
+    "Airhop inaendana na bitchat katika kiwango cha itifaki. Kifaa cha Airhop na kifaa cha bitchat kwenye mesh moja hugunduana kiotomatiki na vinaweza kubadilishana ujumbe bila usanidi wowote.",
 
   "home.situations.eyebrow": "Wakati unapoihitaji",
   "home.situations.title": "Kwa siku mtandao unapoanguka.",
@@ -243,10 +240,12 @@ const strings: Strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
     "Ongeza au toa kwa bitcoin kupitia mtandao wa Lightning.",
-  "home.features.optional.ai.name": "AI ya ndani",
-  "home.features.optional.ai.line": "Majibu kwenye kifaa, hakuna kinachotoka kwenye simu.",
-  "home.features.optional.social.name": "Madaraja ya mitandao",
-  "home.features.optional.social.line": "Bluesky na Mastodon kwa utambulisho ule ule.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Mlipe mwasiliani wa Nostr, imefungwa ili yeye tu aweze kuitumia.",
+  "home.features.optional.recovery.name": "Urejeshaji wa pochi",
+  "home.features.optional.recovery.line":
+    "Maneno kumi na mawili hurejesha salio lako kwenye simu mpya.",
 
   "home.compare.eyebrow": "Ulinganisho",
   "home.compare.title": "Nje ya mtandao, bila vifaa vya ziada, na wazi.",
@@ -346,11 +345,11 @@ const strings: Strings = {
 
   "seo.architecture.title": "Muundo — Airhop",
   "seo.architecture.description":
-    "Jinsi Airhop inavyofanya kazi kutoka juu hadi chini: utambulisho, uchaguzi wa usafirishaji, mesh ya Bluetooth, ufichaji, tabaka la intaneti, Tor, ecash nje ya mtandao, AI kwenye kifaa, na muundo wa upitishaji unaoendana na bitchat.",
+    "Jinsi Airhop inavyofanya kazi kutoka juu hadi chini: utambulisho, uchaguzi wa usafirishaji, mesh ya Bluetooth, ufichaji, tabaka la intaneti, Tor, ecash nje ya mtandao, na muundo wa upitishaji unaoendana na bitchat.",
   "seo.architecture.breadcrumb": "Muundo",
   "seo.architecture.headline": "Muundo wa Airhop",
   "seo.architecture.summary":
-    "Uchambuzi kamili wa kiufundi wa Airhop: utambulisho, njia za usafirishaji, mesh ya Bluetooth, ufichaji, tabaka la intaneti la Nostr, Tor, pochi ya Cashu, msaidizi wa AI kwenye kifaa, na muundo wa upitishaji.",
+    "Uchambuzi kamili wa kiufundi wa Airhop: utambulisho, njia za usafirishaji, mesh ya Bluetooth, ufichaji, tabaka la intaneti la Nostr, Tor, pochi ya Cashu, na muundo wa upitishaji.",
 
   "seo.faq.title": "Maswali Yanayoulizwa Mara kwa Mara — Airhop",
   "seo.faq.description":

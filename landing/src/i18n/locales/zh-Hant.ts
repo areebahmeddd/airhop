@@ -63,21 +63,19 @@ const strings: Strings = {
   "home.about.link.mesh": "Bluetooth Low Energy 網狀網路",
   "home.about.link.wire_protocol": "傳輸協定",
   "home.about.body.built":
-    "Airhop 是一款給 iOS 與 Android 的開源應用程式，透過 {mesh} 提供私密的點對點通訊。它建立在 {bitchat} 的基礎之上，沿用其 {wire_protocol} 與安全模型，並在此之上加入離線 {ecash} 支付與離線 AI。它在完全沒有網路的情況下也能運作，訊息會在附近的裝置之間自動轉送（室內每跳約 30 到 50 公尺，空曠處更遠），最多 7 跳。",
+    "Airhop 是一款給 iOS 與 Android 的開源應用程式，透過 {mesh} 提供私密的點對點通訊。它建立在 {bitchat} 的基礎之上，沿用其 {wire_protocol} 與安全模型。它在完全沒有網路的情況下也能運作，訊息會在附近的裝置之間自動轉送（室內每跳約 30 到 50 公尺，空曠處更遠），最多 7 跳。",
   "home.about.body.identity":
-    "你的身分是一組在本機產生的 {ed25519} 金鑰，保存在 {ios_keychain} 或 {android_keystore} 之中。沒有帳號，沒有註冊，也沒有任何東西會接觸伺服器，也就是說它可以當作一次性應用程式使用，刪除後不會留下任何指向你的線索。",
+    "你的身分是一組在本機產生的 {ed25519} 金鑰，保存在 {ios_keychain} 或 {android_keystore} 之中。沒有帳號，沒有註冊，也沒有任何東西會接觸伺服器，也就是說刪除應用程式後，不會留下任何指向你的線索。",
   "home.about.body.crypto":
-    "每個工作階段都使用 {noise} 協定完成經過驗證的交握。Airhop 手機之間的即時私訊使用 {ratchet} 演算法，也就是說即使金鑰日後外洩，也無法開啟已傳送的訊息。緊急抹除會在數秒內銷毀所有金鑰與訊息。",
+    "每個工作階段都使用 {noise} 協定完成經過驗證的交握。即時私訊使用 {ratchet} 演算法，也就是說即使金鑰日後外洩，也無法開啟已傳送的訊息。緊急抹除會在數秒內銷毀所有金鑰與訊息。",
   "home.about.body.internet":
     "當你和聯絡人都超出 Bluetooth 範圍時，{nostr} 中繼會作為透過網際網路的橋樑，使用 {nip17} 形式包裝的私訊，因此只要你們雙方都在線上，網狀網路就能延伸到全世界。{tor} 支援在 iOS 與 Android 上皆可使用，透過 {arti} 實作，並為封鎖 Tor 的網路提供 {obfs4}、{snowflake} 與 {webtunnel} 橋接。",
   "home.about.optional.title": "Airhop 提供了一些可以自行開啟的功能：",
   "home.about.optional.payments.label": "離線支付：",
-  "home.about.optional.payments.body": "使用 {cashu} 協定在網狀網路上收付款項（僅限 Bitcoin）。",
-  "home.about.optional.ai.label": "離線 AI：",
-  "home.about.optional.ai.body":
-    "一個在本機運作的小型 AI 助理，可以回答重要問題。所有處理與資料都留在你的裝置上。",
+  "home.about.optional.payments.body":
+    "使用 {cashu} {ecash} 協定在網狀網路上收付款項。（僅限 Bitcoin）",
   "home.about.body.compatible":
-    "Airhop 在協定層與 bitchat 相容。同一網狀網路中的 Airhop 裝置與 bitchat 裝置會自動互相發現，無需任何設定即可交換訊息與私訊。",
+    "Airhop 在協定層與 bitchat 相容。同一網狀網路中的 Airhop 裝置與 bitchat 裝置會自動互相發現，無需任何設定即可交換訊息。",
 
   "home.situations.eyebrow": "什麼時候用得上",
   "home.situations.title": "為網路中斷的那一天準備。",
@@ -210,10 +208,10 @@ const strings: Strings = {
   "home.features.optional.cashu.line": "雙方手機都沒連網，也能付錢給身邊的人。",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "透過 Lightning 網路用 bitcoin 儲值或提領。",
-  "home.features.optional.ai.name": "本機 AI",
-  "home.features.optional.ai.line": "在裝置上作答，沒有任何內容離開手機。",
-  "home.features.optional.social.name": "社群橋接",
-  "home.features.optional.social.line": "用同一個身分連接 Bluesky 與 Mastodon。",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line": "付款給 Nostr 聯絡人，鎖定後只有對方能花。",
+  "home.features.optional.recovery.name": "錢包復原",
+  "home.features.optional.recovery.line": "十二個單字即可在新手機上復原你的餘額。",
 
   "home.compare.eyebrow": "橫向比較",
   "home.compare.title": "離線可用、無需額外硬體、完全開放。",
@@ -304,11 +302,11 @@ const strings: Strings = {
 
   "seo.architecture.title": "架構 — Airhop",
   "seo.architecture.description":
-    "Airhop 由上而下的運作方式：身分、傳輸方式選擇、Bluetooth 網狀網路、加密、網際網路層、Tor、離線 ecash、裝置端 AI，以及相容 bitchat 的傳輸格式。",
+    "Airhop 由上而下的運作方式：身分、傳輸方式選擇、Bluetooth 網狀網路、加密、網際網路層、Tor、離線 ecash，以及相容 bitchat 的傳輸格式。",
   "seo.architecture.breadcrumb": "架構",
   "seo.architecture.headline": "Airhop 架構",
   "seo.architecture.summary":
-    "Airhop 的完整技術拆解：身分、傳輸方式、Bluetooth 網狀網路、加密、Nostr 網際網路層、Tor、Cashu 錢包、裝置端 AI 助理，以及傳輸格式。",
+    "Airhop 的完整技術拆解：身分、傳輸方式、Bluetooth 網狀網路、加密、Nostr 網際網路層、Tor、Cashu 錢包，以及傳輸格式。",
 
   "seo.faq.title": "常見問題 — Airhop",
   "seo.faq.description":

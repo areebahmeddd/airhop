@@ -63,50 +63,42 @@ const strings: Strings = {
   "home.about.link.mesh": "ਬਲੂਟੁੱਥ ਲੋਅ ਐਨਰਜੀ ਮੈਸ਼",
   "home.about.link.wire_protocol": "ਵਾਇਰ ਪ੍ਰੋਟੋਕੋਲ",
   "home.about.body.built":
-    "Airhop iOS ਅਤੇ Android ਲਈ ਖੁੱਲ੍ਹੇ ਸਰੋਤ ਵਾਲੀ ਐਪ ਹੈ, ਜੋ {mesh} ’ਤੇ ਨਿੱਜੀ ਪੀਅਰ-ਤੋਂ-ਪੀਅਰ ਸੁਨੇਹਿਆਂ ਲਈ ਬਣੀ ਹੈ। ਇਹ {bitchat} ਦੀ ਨੀਂਹ ’ਤੇ ਬਣਾਈ ਗਈ ਹੈ, ਉਸ ਦਾ {wire_protocol} ਅਤੇ ਸੁਰੱਖਿਆ ਢਾਂਚਾ ਦੁਬਾਰਾ ਵਰਤਦੀ ਹੈ, ਅਤੇ ਫਿਰ ਉਸ ਨੂੰ ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ {ecash} ਭੁਗਤਾਨ ਅਤੇ ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ AI ਨਾਲ ਅੱਗੇ ਵਧਾਉਂਦੀ ਹੈ। ਇਹ ਬਿਲਕੁਲ ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਦੇ ਚੱਲਦੀ ਹੈ, ਅਤੇ ਸੁਨੇਹੇ ਨੇੜਲੇ ਡੀਵਾਈਸਾਂ ਵਿੱਚੋਂ ਆਪੇ ਅੱਗੇ ਲੰਘਦੇ ਹਨ (ਅੰਦਰ ਹਰ ਹੌਪ ’ਤੇ ਲਗਭਗ 30 ਤੋਂ 50 ਮੀਟਰ, ਖੁੱਲ੍ਹੇ ਵਿੱਚ ਹੋਰ ਵੀ ਵੱਧ), 7 ਹੌਪ ਤੱਕ।",
+    "Airhop iOS ਅਤੇ Android ਲਈ ਖੁੱਲ੍ਹੇ ਸਰੋਤ ਵਾਲੀ ਐਪ ਹੈ, ਜੋ {mesh} ’ਤੇ ਨਿੱਜੀ ਪੀਅਰ-ਤੋਂ-ਪੀਅਰ ਸੁਨੇਹਿਆਂ ਲਈ ਬਣੀ ਹੈ। ਇਹ {bitchat} ਦੀ ਨੀਂਹ ’ਤੇ ਬਣਾਈ ਗਈ ਹੈ, ਉਸ ਦਾ {wire_protocol} ਅਤੇ ਸੁਰੱਖਿਆ ਢਾਂਚਾ ਦੁਬਾਰਾ ਵਰਤਦੀ ਹੈ। ਇਹ ਬਿਲਕੁਲ ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਦੇ ਚੱਲਦੀ ਹੈ, ਅਤੇ ਸੁਨੇਹੇ ਨੇੜਲੇ ਡੀਵਾਈਸਾਂ ਵਿੱਚੋਂ ਆਪੇ ਅੱਗੇ ਲੰਘਦੇ ਹਨ (ਅੰਦਰ ਹਰ ਹੌਪ ’ਤੇ ਲਗਭਗ 30 ਤੋਂ 50 ਮੀਟਰ, ਖੁੱਲ੍ਹੇ ਵਿੱਚ ਹੋਰ ਵੀ ਵੱਧ), 7 ਹੌਪ ਤੱਕ।",
   "home.about.body.identity":
-    "ਤੁਹਾਡੀ ਪਛਾਣ ਇੱਕ {ed25519} ਕੁੰਜੀ ਜੋੜਾ ਹੈ, ਜੋ ਤੁਹਾਡੇ ਡੀਵਾਈਸ ’ਤੇ ਹੀ ਬਣਦਾ ਹੈ ਅਤੇ {ios_keychain} ਜਾਂ {android_keystore} ਵਿੱਚ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ। ਨਾ ਕੋਈ ਖਾਤਾ ਹੈ, ਨਾ ਕੋਈ ਰਜਿਸਟਰੇਸ਼ਨ, ਅਤੇ ਨਾ ਹੀ ਕੁਝ ਅਜਿਹਾ ਜੋ ਕਿਸੇ ਸਰਵਰ ਨੂੰ ਛੂਹੇ, ਇਸ ਲਈ ਇਸ ਨੂੰ ਅਜਿਹੀ ਵਰਤ-ਸੁੱਟ ਐਪ ਵਾਂਗ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ ਜੋ ਮਿਟਾਉਣ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡੇ ਨਾਲ ਜੁੜਦਾ ਕੁਝ ਵੀ ਪਿੱਛੇ ਨਹੀਂ ਛੱਡਦੀ।",
+    "ਤੁਹਾਡੀ ਪਛਾਣ ਇੱਕ {ed25519} ਕੁੰਜੀ ਜੋੜਾ ਹੈ, ਜੋ ਤੁਹਾਡੇ ਡੀਵਾਈਸ ’ਤੇ ਹੀ ਬਣਦਾ ਹੈ ਅਤੇ {ios_keychain} ਜਾਂ {android_keystore} ਵਿੱਚ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ। ਨਾ ਕੋਈ ਖਾਤਾ ਹੈ, ਨਾ ਕੋਈ ਰਜਿਸਟਰੇਸ਼ਨ, ਅਤੇ ਨਾ ਹੀ ਕੁਝ ਅਜਿਹਾ ਜੋ ਕਿਸੇ ਸਰਵਰ ਨੂੰ ਛੂਹੇ, ਇਸ ਲਈ ਐਪ ਮਿਟਾਉਣ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡੇ ਨਾਲ ਜੁੜਦਾ ਕੁਝ ਵੀ ਪਿੱਛੇ ਨਹੀਂ ਰਹਿੰਦਾ।",
   "home.about.body.crypto":
-    "ਹਰ ਸੈਸ਼ਨ ਪ੍ਰਮਾਣਿਤ ਹੈਂਡਸ਼ੇਕ ਲਈ {noise} ਪ੍ਰੋਟੋਕੋਲ ਵਰਤਦਾ ਹੈ। Airhop ਫ਼ੋਨਾਂ ਵਿਚਕਾਰ ਲਾਈਵ ਸਿੱਧੇ ਸੁਨੇਹੇ {ratchet} ਐਲਗੋਰਿਦਮ ਵਰਤਦੇ ਹਨ, ਇਸ ਲਈ ਜੇ ਬਾਅਦ ਵਿੱਚ ਕੋਈ ਕੁੰਜੀ ਲੀਕ ਹੋ ਵੀ ਜਾਵੇ ਤਾਂ ਪਹਿਲਾਂ ਭੇਜੇ ਸੁਨੇਹੇ ਨਹੀਂ ਖੋਲ੍ਹੇ ਜਾ ਸਕਦੇ। ਸੰਕਟ ਸਫ਼ਾਈ ਕੁਝ ਸਕਿੰਟਾਂ ਵਿੱਚ ਸਾਰੀਆਂ ਕੁੰਜੀਆਂ ਅਤੇ ਸੁਨੇਹੇ ਤਬਾਹ ਕਰ ਦਿੰਦੀ ਹੈ।",
+    "ਹਰ ਸੈਸ਼ਨ ਪ੍ਰਮਾਣਿਤ ਹੈਂਡਸ਼ੇਕ ਲਈ {noise} ਪ੍ਰੋਟੋਕੋਲ ਵਰਤਦਾ ਹੈ। ਲਾਈਵ ਸਿੱਧੇ ਸੁਨੇਹੇ {ratchet} ਐਲਗੋਰਿਦਮ ਵਰਤਦੇ ਹਨ, ਇਸ ਲਈ ਜੇ ਬਾਅਦ ਵਿੱਚ ਕੋਈ ਕੁੰਜੀ ਲੀਕ ਹੋ ਵੀ ਜਾਵੇ ਤਾਂ ਪਹਿਲਾਂ ਭੇਜੇ ਸੁਨੇਹੇ ਨਹੀਂ ਖੋਲ੍ਹੇ ਜਾ ਸਕਦੇ। ਸੰਕਟ ਸਫ਼ਾਈ ਕੁਝ ਸਕਿੰਟਾਂ ਵਿੱਚ ਸਾਰੀਆਂ ਕੁੰਜੀਆਂ ਅਤੇ ਸੁਨੇਹੇ ਤਬਾਹ ਕਰ ਦਿੰਦੀ ਹੈ।",
   "home.about.body.internet":
     "ਜਦੋਂ ਤੁਸੀਂ ਅਤੇ ਕੋਈ ਸੰਪਰਕ ਬਲੂਟੁੱਥ ਦੀ ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ ਹੋਵੋ, ਤਾਂ {nostr} ਰਿਲੇ ਇੰਟਰਨੈੱਟ ਪੁਲ ਦਾ ਕੰਮ ਕਰਦੇ ਹਨ, {nip17} ਵਾਂਗ ਲਪੇਟੇ ਸਿੱਧੇ ਸੁਨੇਹਿਆਂ ਨਾਲ, ਇਸ ਲਈ ਜਦੋਂ ਵੀ ਤੁਸੀਂ ਦੋਵੇਂ ਆਨਲਾਈਨ ਹੋਵੋ ਮੈਸ਼ ਦੁਨੀਆ ਭਰ ਤੱਕ ਫੈਲ ਜਾਂਦਾ ਹੈ। {tor} ਦਾ ਸਮਰਥਨ iOS ਅਤੇ Android ਦੋਵਾਂ ’ਤੇ {arti} ਰਾਹੀਂ ਮੌਜੂਦ ਹੈ, ਅਤੇ Tor ਨੂੰ ਰੋਕਣ ਵਾਲੇ ਨੈੱਟਵਰਕਾਂ ਲਈ {obfs4}, {snowflake} ਅਤੇ {webtunnel} ਬ੍ਰਿਜ ਵੀ ਹਨ।",
   "home.about.optional.title": "Airhop ਵਿੱਚ ਕੁਝ ਵਿਕਲਪਿਕ ਸਹੂਲਤਾਂ ਹਨ ਜੋ ਤੁਸੀਂ ਚਾਲੂ ਕਰ ਸਕਦੇ ਹੋ:",
   "home.about.optional.payments.label": "ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਭੁਗਤਾਨ:",
   "home.about.optional.payments.body":
-    "{cashu} ਪ੍ਰੋਟੋਕੋਲ ਨਾਲ ਮੈਸ਼ ’ਤੇ ਭੁਗਤਾਨ ਭੇਜੋ ਅਤੇ ਲਵੋ (ਸਿਰਫ਼ Bitcoin)।",
-  "home.about.optional.ai.label": "ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ AI:",
-  "home.about.optional.ai.body":
-    "ਡੀਵਾਈਸ ’ਤੇ ਹੀ ਚੱਲਦਾ ਇੱਕ ਛੋਟਾ AI ਸਹਾਇਕ, ਜੋ ਜ਼ਰੂਰੀ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦੇ ਸਕਦਾ ਹੈ। ਸਾਰੀ ਪ੍ਰਕਿਰਿਆ ਅਤੇ ਡਾਟਾ ਤੁਹਾਡੇ ਡੀਵਾਈਸ ’ਤੇ ਹੀ ਰਹਿੰਦਾ ਹੈ।",
+    "{cashu} {ecash} ਪ੍ਰੋਟੋਕੋਲ ਨਾਲ ਮੈਸ਼ ’ਤੇ ਭੁਗਤਾਨ ਭੇਜੋ ਅਤੇ ਲਵੋ। (ਸਿਰਫ਼ Bitcoin)",
   "home.about.body.compatible":
-    "Airhop ਪ੍ਰੋਟੋਕੋਲ ਦੇ ਪੱਧਰ ’ਤੇ bitchat ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ। ਇੱਕੋ ਮੈਸ਼ ’ਤੇ ਪਿਆ Airhop ਡੀਵਾਈਸ ਅਤੇ bitchat ਡੀਵਾਈਸ ਇੱਕ ਦੂਜੇ ਨੂੰ ਆਪੇ ਲੱਭ ਲੈਂਦੇ ਹਨ ਅਤੇ ਬਿਨਾਂ ਕਿਸੇ ਸੈਟਿੰਗ ਦੇ ਸੁਨੇਹੇ ਤੇ ਸਿੱਧੇ ਸੁਨੇਹੇ ਵਟਾ ਸਕਦੇ ਹਨ।",
+    "Airhop ਪ੍ਰੋਟੋਕੋਲ ਦੇ ਪੱਧਰ ’ਤੇ bitchat ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ। ਇੱਕੋ ਮੈਸ਼ ’ਤੇ ਪਿਆ Airhop ਡੀਵਾਈਸ ਅਤੇ bitchat ਡੀਵਾਈਸ ਇੱਕ ਦੂਜੇ ਨੂੰ ਆਪੇ ਲੱਭ ਲੈਂਦੇ ਹਨ ਅਤੇ ਬਿਨਾਂ ਕਿਸੇ ਸੈਟਿੰਗ ਦੇ ਸੁਨੇਹੇ ਵਟਾ ਸਕਦੇ ਹਨ।",
 
   "home.situations.eyebrow": "ਜਦੋਂ ਲੋੜ ਪਵੇ",
   "home.situations.title": "ਉਸ ਦਿਨ ਲਈ ਜਦੋਂ ਨੈੱਟਵਰਕ ਬੈਠ ਜਾਂਦਾ ਹੈ।",
-  "home.situations.sub":
-    "ਕੁਦਰਤੀ ਆਫ਼ਤਾਂ, ਇੰਟਰਨੈੱਟ ਬੰਦ, ਵੱਡੇ ਮੁਜ਼ਾਹਰੇ, ਜਾਂ ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ ਬਿਤਾਇਆ ਇੱਕ ਆਮ ਵੀਕਐਂਡ।",
+  "home.situations.sub": "ਕੁਦਰਤੀ ਆਫ਼ਤਾਂ, ਇੰਟਰਨੈੱਟ ਬੰਦ, ਵੱਡੇ ਮੁਜ਼ਾਹਰੇ, ਜਾਂ ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ ਬਿਤਾਇਆ ਇੱਕ ਆਮ ਵੀਕਐਂਡ।",
   "home.situations.disaster.label": "ਆਫ਼ਤ",
-  "home.situations.disaster.line":
-    "ਟਾਵਰ ਬੈਠ ਗਏ ਹਨ। ਬੋਰਡ ’ਤੇ ਲੱਗਾ ਨੋਟਿਸ ਹਰ ਲੰਘਣ ਵਾਲੇ ਤੱਕ ਪਹੁੰਚਦਾ ਹੈ।",
+  "home.situations.disaster.line": "ਟਾਵਰ ਬੈਠ ਗਏ ਹਨ। ਬੋਰਡ ’ਤੇ ਲੱਗਾ ਨੋਟਿਸ ਹਰ ਲੰਘਣ ਵਾਲੇ ਤੱਕ ਪਹੁੰਚਦਾ ਹੈ।",
   "home.situations.offgrid.label": "ਗਰਿੱਡ ਤੋਂ ਬਾਹਰ",
   "home.situations.offgrid.line": "ਰਾਹ ’ਤੇ ਦੋ ਦਿਨ ਹੋ ਗਏ। ਆਖ਼ਰੀ ਡੰਡੀ ਕੱਲ੍ਹ ਗ਼ਾਇਬ ਹੋ ਗਈ ਸੀ।",
   "home.situations.protest.label": "ਮੁਜ਼ਾਹਰਾ",
   "home.situations.protest.line": "ਇਸ਼ਤਿਹਾਰ ’ਤੇ ਛਪਿਆ QR ਕੋਡ ਮਾਰਚ ਲਈ ਇਨਕ੍ਰਿਪਟਡ ਚੈਨਲ ਖੋਲ੍ਹ ਦਿੰਦਾ ਹੈ।",
   "home.situations.festival.label": "ਮੇਲਾ",
-  "home.situations.festival.line":
-    "ਮੈਦਾਨ ਵਿੱਚ ਕੋਈ ਸਿਗਨਲ ਨਹੀਂ। ਸੁਨੇਹੇ ਓਪਰੇ ਲੋਕਾਂ ਦੇ ਫ਼ੋਨਾਂ ਵਿੱਚੋਂ ਲੰਘ ਜਾਂਦੇ ਹਨ।",
+  "home.situations.festival.line": "ਮੈਦਾਨ ਵਿੱਚ ਕੋਈ ਸਿਗਨਲ ਨਹੀਂ। ਸੁਨੇਹੇ ਓਪਰੇ ਲੋਕਾਂ ਦੇ ਫ਼ੋਨਾਂ ਵਿੱਚੋਂ ਲੰਘ ਜਾਂਦੇ ਹਨ।",
 
   "home.showcase.eyebrow": "ਐਪ ਦੇਖੋ",
   "home.showcase.title": "ਇੱਕ ਆਮ ਮੈਸੰਜਰ, ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ।",
-  "home.showcase.sub":
-    "ਗੱਲਬਾਤਾਂ, ਚੈਨਲ, ਇੱਕ ਵਾਲਿਟ ਅਤੇ ਇੱਕ ਪਛਾਣ। ਉੱਪਰੋਂ ਜਾਣਿਆ-ਪਛਾਣਿਆ, ਹੇਠਾਂ ਕੰਮ ਕਰਦਾ ਇੱਕ ਮੈਸ਼।",
+  "home.showcase.sub": "ਗੱਲਬਾਤਾਂ, ਚੈਨਲ, ਇੱਕ ਵਾਲਿਟ ਅਤੇ ਇੱਕ ਪਛਾਣ। ਉੱਪਰੋਂ ਜਾਣਿਆ-ਪਛਾਣਿਆ, ਹੇਠਾਂ ਕੰਮ ਕਰਦਾ ਇੱਕ ਮੈਸ਼।",
   "home.showcase.mesh.title": "ਮੈਸ਼",
   "home.showcase.mesh.caption":
     "ਪਹੁੰਚ ਵਿਚਲੇ ਸਾਰੇ, ਜਿੰਨੇ ਨੇੜੇ ਹਨ ਉਸੇ ਹਿਸਾਬ ਨਾਲ ਰੱਖੇ। ਕਿਸੇ ਨੂੰ ਪਹਿਲਾਂ ਜੋੜਨ ਦੀ ਲੋੜ ਨਹੀਂ।",
   "home.showcase.mesh.alt":
     "Airhop ਐਪ ਦੀ ਮੈਸ਼ ਸਕ੍ਰੀਨ, ਜਿਸ ਵਿੱਚ ਚਾਰ ਨੇੜਲੇ ਪੀਅਰ ਸਿਗਨਲ ਦੀ ਤਾਕਤ ਮੁਤਾਬਕ ਰਡਾਰ ’ਤੇ ਰੱਖੇ ਹੋਏ ਹਨ।",
   "home.showcase.chats.title": "ਗੱਲਬਾਤਾਂ",
-  "home.showcase.chats.caption":
-    "ਆਮ ਗੱਲਾਂ-ਬਾਤਾਂ। ਜੋ ਫ਼ੋਨ ਹਰ ਸੁਨੇਹਾ ਅੱਗੇ ਲੰਘਾਉਂਦੇ ਹਨ, ਉਹ ਉਸ ਨੂੰ ਖੋਲ੍ਹ ਨਹੀਂ ਸਕਦੇ।",
+  "home.showcase.chats.caption": "ਆਮ ਗੱਲਾਂ-ਬਾਤਾਂ। ਜੋ ਫ਼ੋਨ ਹਰ ਸੁਨੇਹਾ ਅੱਗੇ ਲੰਘਾਉਂਦੇ ਹਨ, ਉਹ ਉਸ ਨੂੰ ਖੋਲ੍ਹ ਨਹੀਂ ਸਕਦੇ।",
   "home.showcase.chats.alt":
     "ਬਿਜਲੀ ਬੰਦ ਹੋਣ ਦੌਰਾਨ Airhop ਵਿੱਚ ਇੱਕ ਸਿੱਧੇ ਸੁਨੇਹੇ ਦੀ ਗੱਲਬਾਤ, ਤਿੰਨ ਫ਼ੋਨਾਂ ਰਾਹੀਂ ਪਹੁੰਚਾਈ ਗਈ।",
   "home.showcase.channels.title": "ਚੈਨਲ",
@@ -120,8 +112,7 @@ const strings: Strings = {
   "home.showcase.wallet.alt":
     "Airhop ਐਪ ਦੀ ਵਾਲਿਟ ਸਕ੍ਰੀਨ, ਜਿਸ ਵਿੱਚ ਬਲੂਟੁੱਥ ’ਤੇ ਭੇਜਿਆ ਜਾ ਸਕਣ ਵਾਲਾ ecash ਬੈਲੰਸ ਦਿੱਸਦਾ ਹੈ।",
   "home.showcase.identity.title": "ਪਛਾਣ",
-  "home.showcase.identity.caption":
-    "ਨਾ ਸਾਈਨ ਅੱਪ, ਨਾ ਫ਼ੋਨ ਨੰਬਰ, ਨਾ ਈਮੇਲ। ਬੱਸ ਇੱਕ ਕੁੰਜੀ ਜੋ ਇਹ ਫ਼ੋਨ ਕਦੇ ਨਹੀਂ ਛੱਡਦੀ।",
+  "home.showcase.identity.caption": "ਨਾ ਸਾਈਨ ਅੱਪ, ਨਾ ਫ਼ੋਨ ਨੰਬਰ, ਨਾ ਈਮੇਲ। ਬੱਸ ਇੱਕ ਕੁੰਜੀ ਜੋ ਇਹ ਫ਼ੋਨ ਕਦੇ ਨਹੀਂ ਛੱਡਦੀ।",
   "home.showcase.identity.alt":
     "Airhop ਐਪ ਦੀ ਪ੍ਰੋਫ਼ਾਈਲ ਸਕ੍ਰੀਨ, ਜਿਸ ਵਿੱਚ ਬਿਨਾਂ ਖਾਤੇ ਦੇ ਡੀਵਾਈਸ ’ਤੇ ਬਣੀ ਪਛਾਣ ਦਿੱਸਦੀ ਹੈ।",
 
@@ -135,11 +126,9 @@ const strings: Strings = {
   "home.how.discover.line":
     "Airhop ਜਾਂ bitchat ਚਲਾਉਂਦੇ ਫ਼ੋਨ ਬਲੂਟੁੱਥ ’ਤੇ ਇੱਕ ਦੂਜੇ ਨੂੰ ਆਪੇ ਲੱਭ ਲੈਂਦੇ ਹਨ। ਨਾ ਪੇਅਰਿੰਗ, ਨਾ ਸੈਟਅੱਪ।",
   "home.how.relay.title": "ਅੱਗੇ ਲੰਘਾਉਣਾ",
-  "home.how.relay.line":
-    "ਸੁਨੇਹਾ ਫ਼ੋਨ ਤੋਂ ਫ਼ੋਨ ਟੱਪਦਾ ਹੈ, ਸੱਤ ਹੌਪ ਤੱਕ। ਵਿਚਲੇ ਫ਼ੋਨ ਕਦੇ ਨਹੀਂ ਦੇਖਦੇ ਕਿ ਉਹ ਕੀ ਲੈ ਕੇ ਜਾ ਰਹੇ ਹਨ।",
+  "home.how.relay.line": "ਸੁਨੇਹਾ ਫ਼ੋਨ ਤੋਂ ਫ਼ੋਨ ਟੱਪਦਾ ਹੈ, ਸੱਤ ਹੌਪ ਤੱਕ। ਵਿਚਲੇ ਫ਼ੋਨ ਕਦੇ ਨਹੀਂ ਦੇਖਦੇ ਕਿ ਉਹ ਕੀ ਲੈ ਕੇ ਜਾ ਰਹੇ ਹਨ।",
   "home.how.reach.title": "ਹੋਰ ਦੂਰ ਪਹੁੰਚਣਾ",
-  "home.how.reach.line":
-    "ਜਦੋਂ ਇੰਟਰਨੈੱਟ ਹੋਵੇ ਤਾਂ Nostr ਰਿਲੇ ਉਹੀ ਗੱਲਬਾਤ ਹੋਰ ਦੂਰ ਲੈ ਜਾਂਦੇ ਹਨ, ਚਾਹੋ ਤਾਂ Tor ਦੇ ਰਾਹੀਂ।",
+  "home.how.reach.line": "ਜਦੋਂ ਇੰਟਰਨੈੱਟ ਹੋਵੇ ਤਾਂ Nostr ਰਿਲੇ ਉਹੀ ਗੱਲਬਾਤ ਹੋਰ ਦੂਰ ਲੈ ਜਾਂਦੇ ਹਨ, ਚਾਹੋ ਤਾਂ Tor ਦੇ ਰਾਹੀਂ।",
   "home.how.swipe": "ਦੇਖਣ ਲਈ ਸਵਾਈਪ ਕਰੋ",
   "home.how.diagram": "BLE ਮੈਸ਼ · ਸਥਾਨਕ ਪੀਅਰ-ਤੋਂ-ਪੀਅਰ ਨੈੱਟਵਰਕ",
   "home.how.legend.node": "BLE ਮੈਸ਼ ਨੋਡ (ਆਫ਼ਲਾਈਨ)",
@@ -160,18 +149,15 @@ const strings: Strings = {
   "home.features.messaging.title": "ਸੁਨੇਹੇ",
   "home.features.messaging.summary": "ਜੋ ਕੁਝ ਇੱਕ ਮੈਸੰਜਰ ਕੋਲ ਹੁੰਦਾ ਹੈ, ਪਿੱਛੇ ਸਿਫ਼ਰ ਢਾਂਚੇ ਨਾਲ।",
   "home.features.messaging.dms.name": "ਨਿੱਜੀ ਸਿੱਧੇ ਸੁਨੇਹੇ",
-  "home.features.messaging.dms.line":
-    "ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਇਨਕ੍ਰਿਪਟਡ, ਪਹੁੰਚਣ ਅਤੇ ਪੜ੍ਹੇ ਜਾਣ ਦੀ ਰਸੀਦ ਸਮੇਤ।",
+  "home.features.messaging.dms.line": "ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਇਨਕ੍ਰਿਪਟਡ, ਪਹੁੰਚਣ ਅਤੇ ਪੜ੍ਹੇ ਜਾਣ ਦੀ ਰਸੀਦ ਸਮੇਤ।",
   "home.features.messaging.location.name": "ਟਿਕਾਣਾ ਚੈਨਲ",
-  "home.features.messaging.location.line":
-    "ਕਿਸੇ ਥਾਂ ਨਾਲ ਬੱਝੇ ਕਮਰੇ, ਇੱਕ ਬਲਾਕ ਤੋਂ ਲੈ ਕੇ ਇੱਕ ਖੇਤਰ ਤੱਕ।",
+  "home.features.messaging.location.line": "ਕਿਸੇ ਥਾਂ ਨਾਲ ਬੱਝੇ ਕਮਰੇ, ਇੱਕ ਬਲਾਕ ਤੋਂ ਲੈ ਕੇ ਇੱਕ ਖੇਤਰ ਤੱਕ।",
   "home.features.messaging.groups.name": "ਨਿੱਜੀ ਚੈਨਲ ਅਤੇ ਗਰੁੱਪ",
   "home.features.messaging.groups.line": "ਕਮਰੇ ਲਈ ਸੱਦਾ ਲਿੰਕ, ਜਾਂ 16 ਤੱਕ ਦੀ ਦਸਤਖ਼ਤੀ ਸੂਚੀ।",
   "home.features.messaging.board.name": "ਸੂਚਨਾ ਪੱਟੀ",
   "home.features.messaging.board.line": "ਕਿਸੇ ਇਲਾਕੇ ਨਾਲ ਸੱਤ ਦਿਨ ਤੱਕ ਟੰਗੇ ਰਹਿੰਦੇ ਨੋਟਿਸ।",
   "home.features.messaging.voice.name": "ਸਿੱਧੀ ਆਵਾਜ਼ ਅਤੇ ਵੀਡੀਓ",
-  "home.features.messaging.voice.line":
-    "ਮਾਈਕ ਦਬਾ ਕੇ ਗੱਲ ਕਰੋ, ਜਾਂ ਕੈਮਰੇ ਨਾਲ ਲਾਈਵ ਹੋਵੋ, ਪਹੁੰਚ ਵਿਚਲੇ ਕਿਸੇ ਲਈ ਵੀ।",
+  "home.features.messaging.voice.line": "ਮਾਈਕ ਦਬਾ ਕੇ ਗੱਲ ਕਰੋ, ਜਾਂ ਕੈਮਰੇ ਨਾਲ ਲਾਈਵ ਹੋਵੋ, ਪਹੁੰਚ ਵਿਚਲੇ ਕਿਸੇ ਲਈ ਵੀ।",
   "home.features.messaging.notes.name": "ਵੌਇਸ ਨੋਟ",
   "home.features.messaging.notes.line": "ਰਿਕਾਰਡ ਕੀਤੀ ਆਵਾਜ਼, ਰਾਹ ਲਿਖ ਕੇ ਦੱਸਣ ਨਾਲੋਂ ਤੇਜ਼।",
   "home.features.messaging.files.name": "ਫ਼ੋਟੋਆਂ, ਵੀਡੀਓ ਅਤੇ ਫ਼ਾਈਲਾਂ",
@@ -185,30 +171,26 @@ const strings: Strings = {
   "home.features.identity.keys.name": "ਕੁੰਜੀ ਜੋੜੇ ਵਾਲੀ ਪਛਾਣ",
   "home.features.identity.keys.line": "ਇਸੇ ਫ਼ੋਨ ’ਤੇ ਬਣੀ, OS ਦੀ ਕੀਚੇਨ ਵਿੱਚ ਰੱਖੀ।",
   "home.features.identity.names.name": "ਪੜ੍ਹਨਯੋਗ ਨਾਂ",
-  "home.features.identity.names.line":
-    "ਤੁਹਾਡੀ ਕੁੰਜੀ ਤੋਂ ਕੱਢੇ, ਨਾ ਚੁਣੇ ਜਾਂਦੇ ਹਨ, ਨਾ ਰਜਿਸਟਰ ਹੁੰਦੇ ਹਨ।",
+  "home.features.identity.names.line": "ਤੁਹਾਡੀ ਕੁੰਜੀ ਤੋਂ ਕੱਢੇ, ਨਾ ਚੁਣੇ ਜਾਂਦੇ ਹਨ, ਨਾ ਰਜਿਸਟਰ ਹੁੰਦੇ ਹਨ।",
   "home.features.identity.qr.name": "QR ਸੰਪਰਕ",
   "home.features.identity.qr.line": "ਇੱਕ ਸਕੈਨ ਉਹਨਾਂ ਦੀਆਂ ਕੁੰਜੀਆਂ ਲੈ ਆਉਂਦਾ ਹੈ, ਸਿਰਫ਼ ਨਾਂ ਨਹੀਂ।",
   "home.features.identity.forward.name": "ਫਾਰਵਰਡ ਸੀਕ੍ਰੇਸੀ",
   "home.features.identity.forward.line": "ਲੀਕ ਹੋਈ ਕੁੰਜੀ ਪੁਰਾਣੇ ਸੁਨੇਹੇ ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਦੀ।",
   "home.features.identity.move.name": "ਨਵੇਂ ਫ਼ੋਨ ’ਤੇ ਤਬਦੀਲੀ",
-  "home.features.identity.move.line":
-    "ਚੈਟਾਂ ਅਤੇ ਵਾਲੇਟ ਨਾਲ ਜਾਂਦੇ ਹਨ, ਫਿਰ ਪੁਰਾਣਾ ਫ਼ੋਨ ਆਪਣੇ ਆਪ ਨੂੰ ਮਿਟਾ ਦਿੰਦਾ ਹੈ।",
+  "home.features.identity.move.line": "ਚੈਟਾਂ ਅਤੇ ਵਾਲੇਟ ਨਾਲ ਜਾਂਦੇ ਹਨ, ਫਿਰ ਪੁਰਾਣਾ ਫ਼ੋਨ ਆਪਣੇ ਆਪ ਨੂੰ ਮਿਟਾ ਦਿੰਦਾ ਹੈ।",
   "home.features.identity.panic.name": "ਸੰਕਟ ਸਫ਼ਾਈ",
   "home.features.identity.panic.line": "ਹਰ ਕੁੰਜੀ ਅਤੇ ਸੁਨੇਹਾ ਕੁਝ ਸਕਿੰਟਾਂ ਵਿੱਚ ਤਬਾਹ।",
 
   "home.features.networking.title": "ਨੈੱਟਵਰਕ",
   "home.features.networking.summary": "ਫ਼ੋਨ ਹੀ ਨੈੱਟਵਰਕ ਹਨ।",
   "home.features.networking.mesh.name": "ਬਲੂਟੁੱਥ ਮੈਸ਼",
-  "home.features.networking.mesh.line":
-    "ਨਾ ਇੰਟਰਨੈੱਟ, ਨਾ ਰਾਊਟਰ, ਉਹਨਾਂ ਫ਼ੋਨਾਂ ’ਤੇ ਜੋ ਲੋਕਾਂ ਕੋਲ ਪਹਿਲਾਂ ਹੀ ਹਨ।",
+  "home.features.networking.mesh.line": "ਨਾ ਇੰਟਰਨੈੱਟ, ਨਾ ਰਾਊਟਰ, ਉਹਨਾਂ ਫ਼ੋਨਾਂ ’ਤੇ ਜੋ ਲੋਕਾਂ ਕੋਲ ਪਹਿਲਾਂ ਹੀ ਹਨ।",
   "home.features.networking.lan.name": "ਲੋਕਲ ਨੈੱਟਵਰਕ",
   "home.features.networking.lan.line": "ਸਾਂਝਾ Wi-Fi ਜਾਂ ਹੌਟਸਪੌਟ, iPhone ਅਤੇ Android ਇਕੱਠੇ।",
   "home.features.networking.hops.name": "ਮਲਟੀ-ਹੌਪ ਰੀਲੇ",
   "home.features.networking.hops.line": "ਹਰ ਫ਼ੋਨ ਸੁਨੇਹੇ ਅੱਗੇ ਤੋਰਦਾ ਹੈ, ਸੱਤ ਹੌਪ ਤੱਕ।",
   "home.features.networking.bridge.name": "ਮੈਸ਼ ਪੁਲ",
-  "home.features.networking.bridge.line":
-    "ਤੁਹਾਡੀ ਜਨਤਕ ਗੱਲਬਾਤ ਨੂੰ ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ ਕਿਸੇ ਨੇੜਲੀ ਭੀੜ ਨਾਲ ਜੋੜਦਾ ਹੈ।",
+  "home.features.networking.bridge.line": "ਤੁਹਾਡੀ ਜਨਤਕ ਗੱਲਬਾਤ ਨੂੰ ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ ਕਿਸੇ ਨੇੜਲੀ ਭੀੜ ਨਾਲ ਜੋੜਦਾ ਹੈ।",
   "home.features.networking.wifi.name": "Wi-Fi ਤੇਜ਼ ਰਾਹ",
   "home.features.networking.wifi.line": "ਦੋ Android ਜਾਂ ਦੋ iPhone ਵਿਚਕਾਰ ਤੇਜ਼ ਤਬਾਦਲਾ।",
   "home.features.networking.bitchat.name": "bitchat ਨਾਲ ਮੇਲ",
@@ -217,28 +199,25 @@ const strings: Strings = {
   "home.features.internet.title": "ਇੰਟਰਨੈੱਟ",
   "home.features.internet.summary": "ਇੱਕ ਵਾਧਾ, ਕਦੇ ਵੀ ਸ਼ਰਤ ਨਹੀਂ।",
   "home.features.internet.nostr.name": "Nostr ਸਹਾਰਾ",
-  "home.features.internet.nostr.line":
-    "ਸਿੱਧੇ ਸੁਨੇਹੇ ਅਤੇ ਟਿਕਾਣਾ ਚੈਨਲ ਰੇਡੀਓ ਦੀ ਪਹੁੰਚ ਤੋਂ ਪਰ੍ਹੇ ਵੀ ਚੱਲਦੇ ਰਹਿੰਦੇ ਹਨ।",
+  "home.features.internet.nostr.line": "ਸਿੱਧੇ ਸੁਨੇਹੇ ਅਤੇ ਟਿਕਾਣਾ ਚੈਨਲ ਰੇਡੀਓ ਦੀ ਪਹੁੰਚ ਤੋਂ ਪਰ੍ਹੇ ਵੀ ਚੱਲਦੇ ਰਹਿੰਦੇ ਹਨ।",
   "home.features.internet.relays.name": "ਭੂ-ਰਿਲੇ ਖੋਜ",
   "home.features.internet.relays.line": "300 ਤੋਂ ਵੱਧ ਸੁਤੰਤਰ ਜਨਤਕ ਰਿਲੇ, ਇੱਕ ਵੀ ਸਾਡਾ ਨਹੀਂ।",
   "home.features.internet.gateway.name": "ਇੰਟਰਨੈੱਟ ਗੇਟਵੇ",
   "home.features.internet.gateway.line":
     "ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਉਧਾਰ ਦਿਓ ਤਾਂ ਜੋ ਨੇੜਲਾ ਕੋਈ ਆਫ਼ਲਾਈਨ ਫ਼ੋਨ ਟਿਕਾਣਾ ਚੈਨਲਾਂ ਤੱਕ ਪਹੁੰਚ ਸਕੇ।",
   "home.features.internet.tor.name": "Tor ਦਾ ਜੋੜ",
-  "home.features.internet.tor.line":
-    "ਦੋਵਾਂ ਪਲੇਟਫ਼ਾਰਮਾਂ ’ਤੇ ਰਾਊਟ ਕੀਤਾ, ਇਸ ਲਈ ਰਿਲੇ ਤੁਹਾਡਾ IP ਕਦੇ ਨਹੀਂ ਦੇਖਦੇ।",
+  "home.features.internet.tor.line": "ਦੋਵਾਂ ਪਲੇਟਫ਼ਾਰਮਾਂ ’ਤੇ ਰਾਊਟ ਕੀਤਾ, ਇਸ ਲਈ ਰਿਲੇ ਤੁਹਾਡਾ IP ਕਦੇ ਨਹੀਂ ਦੇਖਦੇ।",
 
   "home.features.optional.title": "ਵਿਕਲਪਿਕ",
   "home.features.optional.summary": "ਸ਼ੁਰੂ ਵਿੱਚ ਬੰਦ। ਜਦੋਂ ਚਾਹੋ ਚਾਲੂ।",
   "home.features.optional.cashu.name": "Cashu ecash",
-  "home.features.optional.cashu.line":
-    "ਆਪਣੇ ਨਾਲ ਖੜ੍ਹੇ ਬੰਦੇ ਨੂੰ ਪੈਸੇ ਦਿਓ, ਕੋਈ ਫ਼ੋਨ ਆਨਲਾਈਨ ਨਾ ਹੋਵੇ ਤਾਂ ਵੀ।",
+  "home.features.optional.cashu.line": "ਆਪਣੇ ਨਾਲ ਖੜ੍ਹੇ ਬੰਦੇ ਨੂੰ ਪੈਸੇ ਦਿਓ, ਕੋਈ ਫ਼ੋਨ ਆਨਲਾਈਨ ਨਾ ਹੋਵੇ ਤਾਂ ਵੀ।",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "Lightning ਨੈੱਟਵਰਕ ’ਤੇ bitcoin ਪਾਓ ਜਾਂ ਕਢਵਾਓ।",
-  "home.features.optional.ai.name": "ਸਥਾਨਕ AI",
-  "home.features.optional.ai.line": "ਡੀਵਾਈਸ ’ਤੇ ਹੀ ਜਵਾਬ, ਫ਼ੋਨ ਤੋਂ ਕੁਝ ਵੀ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦਾ।",
-  "home.features.optional.social.name": "ਸਮਾਜਿਕ ਪੁਲ",
-  "home.features.optional.social.line": "ਉਸੇ ਪਛਾਣ ਨਾਲ Bluesky ਅਤੇ Mastodon।",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line": "ਕਿਸੇ Nostr ਸੰਪਰਕ ਨੂੰ ਪੈਸੇ ਦਿਓ, ਇਉਂ ਲੌਕ ਕਰਕੇ ਕਿ ਸਿਰਫ਼ ਉਹੀ ਖਰਚ ਸਕੇ।",
+  "home.features.optional.recovery.name": "ਵਾਲਿਟ ਮੁੜ-ਪ੍ਰਾਪਤੀ",
+  "home.features.optional.recovery.line": "ਬਾਰਾਂ ਸ਼ਬਦ ਨਵੇਂ ਫ਼ੋਨ ’ਤੇ ਤੁਹਾਡਾ ਬਕਾਇਆ ਮੁੜ ਬਣਾ ਦਿੰਦੇ ਹਨ।",
 
   "home.compare.eyebrow": "ਤੁਲਨਾ ਵਿੱਚ ਕਿੱਥੇ",
   "home.compare.title": "ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ, ਬਿਨਾਂ ਵਾਧੂ ਯੰਤਰ, ਅਤੇ ਖੁੱਲ੍ਹਾ।",
@@ -262,21 +241,18 @@ const strings: Strings = {
 
   "home.explore.eyebrow": "ਖੁੱਲ੍ਹਾ ਅਤੇ ਈਮਾਨਦਾਰ",
   "home.explore.title": "ਇੱਥੋਂ ਦਾ ਹਰ ਦਾਅਵਾ ਜਾਂਚਿਆ ਜਾ ਸਕਦਾ ਹੈ।",
-  "home.explore.sub":
-    "ਕੋਡ, ਪ੍ਰੋਟੋਕੋਲ ਅਤੇ ਯੋਜਨਾਵਾਂ ਸਭ ਜਨਤਕ ਹਨ। ਹੱਦਾਂ ਵੀ। ਸਾਡੀ ਗੱਲ ਮੰਨਣ ਤੋਂ ਪਹਿਲਾਂ ਖ਼ੁਦ ਜਾਂਚ ਲਵੋ।",
+  "home.explore.sub": "ਕੋਡ, ਪ੍ਰੋਟੋਕੋਲ ਅਤੇ ਯੋਜਨਾਵਾਂ ਸਭ ਜਨਤਕ ਹਨ। ਹੱਦਾਂ ਵੀ। ਸਾਡੀ ਗੱਲ ਮੰਨਣ ਤੋਂ ਪਹਿਲਾਂ ਖ਼ੁਦ ਜਾਂਚ ਲਵੋ।",
   "home.explore.audit.chip": "ਪੜਤਾਲ ਬਾਕੀ",
   "home.explore.audit.headline": "Airhop ਦੀ ਹਾਲੇ ਬਾਹਰੋਂ ਕੋਈ ਸੁਰੱਖਿਆ ਪੜਤਾਲ ਨਹੀਂ ਹੋਈ।",
   "home.explore.audit.body":
     "{headline} ਸਾਰਾ ਕੋਡ ਖ਼ੁਦ ਪੜ੍ਹਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਜਾਰੀ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ {review} ਵਿੱਚੋਂ ਲੰਘਾਇਆ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਜੋ ਕ੍ਰਿਪਟੋਗ੍ਰਾਫ਼ਿਕ ਲਾਇਬ੍ਰੇਰੀ ਇਹ ਵਰਤਦਾ ਹੈ ਉਸ ਦੀ ਪੜਤਾਲ Cure53 ਨੇ ਕੀਤੀ ਹੈ, ਪਰ ਇਹ ਐਪ ਦੀ ਆਪਣੀ ਰਸਮੀ ਪੜਤਾਲ ਦਾ ਬਦਲ ਨਹੀਂ। {version} ਲਈ ਇੱਕ ਪੜਤਾਲ ਵਿਉਂਤੀ ਹੋਈ ਹੈ। ਉਦੋਂ ਤੱਕ ਸੰਵੇਦਨਸ਼ੀਲ ਕੰਮਾਂ ਲਈ ਇਸ ’ਤੇ ਭਰੋਸਾ ਨਾ ਕਰੋ।",
   "home.explore.audit.link.review": "ਸੁਰੱਖਿਆ ਸਮੀਖਿਆ ਏਜੰਟ",
   "home.explore.source.title": "ਸਰੋਤ ਕੋਡ",
-  "home.explore.source.desc":
-    "ਸਭ ਕੁਝ GitHub ’ਤੇ MIT ਹੇਠ। ਇਸ਼ੂ, ਪੁੱਲ ਰਿਕੁਐਸਟ ਅਤੇ ਚਰਚਾਵਾਂ ਖੁੱਲ੍ਹੀਆਂ।",
+  "home.explore.source.desc": "ਸਭ ਕੁਝ GitHub ’ਤੇ MIT ਹੇਠ। ਇਸ਼ੂ, ਪੁੱਲ ਰਿਕੁਐਸਟ ਅਤੇ ਚਰਚਾਵਾਂ ਖੁੱਲ੍ਹੀਆਂ।",
   "home.explore.protocol.title": "ਪ੍ਰੋਟੋਕੋਲ ਦਾ ਵੇਰਵਾ",
   "home.explore.protocol.desc": "ਹੂਬਹੂ ਵਾਇਰ ਰੂਪ, BLE UUID ਅਤੇ ਸਥਿਰ ਮੁੱਲ, bitchat ਨਾਲ ਸਾਂਝੇ।",
   "home.explore.architecture.title": "ਬਣਤਰ",
-  "home.explore.architecture.desc":
-    "ਪੂਰਾ ਤਕਨੀਕੀ ਵੇਰਵਾ, ਭੇਜੋ ਦਬਾਉਣ ਤੋਂ ਲੈ ਕੇ ਰੇਡੀਓ ’ਤੇ ਪਏ ਬਾਈਟਾਂ ਤੱਕ।",
+  "home.explore.architecture.desc": "ਪੂਰਾ ਤਕਨੀਕੀ ਵੇਰਵਾ, ਭੇਜੋ ਦਬਾਉਣ ਤੋਂ ਲੈ ਕੇ ਰੇਡੀਓ ’ਤੇ ਪਏ ਬਾਈਟਾਂ ਤੱਕ।",
   "home.explore.roadmap.title": "ਰਾਹ-ਨਕਸ਼ਾ",
   "home.explore.roadmap.desc": "v0.5.0 ਤੋਂ v2.0.0 ਤੱਕ ਸੰਸਕਰਣਾਂ ਦੇ ਨਿਸ਼ਾਨੇ, ਵਿਉਂਤੀ ਪੜਤਾਲ ਸਮੇਤ।",
   "home.explore.vision.title": "ਦ੍ਰਿਸ਼ਟੀ",
@@ -334,11 +310,11 @@ const strings: Strings = {
 
   "seo.architecture.title": "ਬਣਤਰ — Airhop",
   "seo.architecture.description":
-    "Airhop ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ, ਉੱਪਰੋਂ ਹੇਠਾਂ ਤੱਕ: ਪਛਾਣ, ਢੋਆ-ਢੁਆਈ ਦੀ ਚੋਣ, ਬਲੂਟੁੱਥ ਮੈਸ਼, ਇਨਕ੍ਰਿਪਸ਼ਨ, ਇੰਟਰਨੈੱਟ ਪਰਤ, Tor, ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ecash, ਡੀਵਾਈਸ ’ਤੇ ਚੱਲਦਾ AI, ਅਤੇ bitchat ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਵਾਇਰ ਰੂਪ।",
+    "Airhop ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ, ਉੱਪਰੋਂ ਹੇਠਾਂ ਤੱਕ: ਪਛਾਣ, ਢੋਆ-ਢੁਆਈ ਦੀ ਚੋਣ, ਬਲੂਟੁੱਥ ਮੈਸ਼, ਇਨਕ੍ਰਿਪਸ਼ਨ, ਇੰਟਰਨੈੱਟ ਪਰਤ, Tor, ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ecash, ਅਤੇ bitchat ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਵਾਇਰ ਰੂਪ।",
   "seo.architecture.breadcrumb": "ਬਣਤਰ",
   "seo.architecture.headline": "Airhop ਦੀ ਬਣਤਰ",
   "seo.architecture.summary":
-    "Airhop ਦਾ ਪੂਰਾ ਤਕਨੀਕੀ ਵੇਰਵਾ: ਪਛਾਣ, ਢੋਆ-ਢੁਆਈ, ਬਲੂਟੁੱਥ ਮੈਸ਼, ਇਨਕ੍ਰਿਪਸ਼ਨ, Nostr ਇੰਟਰਨੈੱਟ ਪਰਤ, Tor, Cashu ਵਾਲਿਟ, ਡੀਵਾਈਸ ’ਤੇ ਚੱਲਦਾ AI ਸਹਾਇਕ, ਅਤੇ ਵਾਇਰ ਰੂਪ।",
+    "Airhop ਦਾ ਪੂਰਾ ਤਕਨੀਕੀ ਵੇਰਵਾ: ਪਛਾਣ, ਢੋਆ-ਢੁਆਈ, ਬਲੂਟੁੱਥ ਮੈਸ਼, ਇਨਕ੍ਰਿਪਸ਼ਨ, Nostr ਇੰਟਰਨੈੱਟ ਪਰਤ, Tor, Cashu ਵਾਲਿਟ, ਅਤੇ ਵਾਇਰ ਰੂਪ।",
 
   "seo.faq.title": "ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ — Airhop",
   "seo.faq.description":

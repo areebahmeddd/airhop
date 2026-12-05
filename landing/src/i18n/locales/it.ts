@@ -63,22 +63,19 @@ const strings: Strings = {
   "home.about.link.mesh": "rete mesh Bluetooth Low Energy",
   "home.about.link.wire_protocol": "protocollo di trasmissione",
   "home.about.body.built":
-    "Airhop è un'app open source per iOS e Android per la messaggistica privata peer-to-peer su {mesh}. È costruita sulle fondamenta di {bitchat}, ne riutilizza il {wire_protocol} e il modello di sicurezza, e li estende con pagamenti {ecash} offline e IA offline. Funziona senza alcuna connessione a internet e i messaggi vengono inoltrati automaticamente tra i dispositivi vicini (circa 30-50 metri per salto al chiuso, di più all'aperto), fino a 7 salti.",
+    "Airhop è un'app open source per iOS e Android per la messaggistica privata peer-to-peer su {mesh}. È costruita sulle fondamenta di {bitchat}, ne riutilizza il {wire_protocol} e il modello di sicurezza. Funziona senza alcuna connessione a internet e i messaggi vengono inoltrati automaticamente tra i dispositivi vicini (circa 30-50 metri per salto al chiuso, di più all'aperto), fino a 7 salti.",
   "home.about.body.identity":
-    "La tua identità è una coppia di chiavi {ed25519} generata sul tuo dispositivo e conservata in {ios_keychain} o {android_keystore}. Non ci sono account, né registrazioni, né nulla che tocchi un server: si può usare come app usa e getta che, una volta eliminata, non lascia nulla che risalga a te.",
+    "La tua identità è una coppia di chiavi {ed25519} generata sul tuo dispositivo e conservata in {ios_keychain} o {android_keystore}. Non ci sono account, né registrazioni, né nulla che tocchi un server: una volta eliminata l'app, non resta nulla che risalga a te.",
   "home.about.body.crypto":
-    "Ogni sessione usa il protocollo {noise} per un handshake autenticato. I messaggi diretti in tempo reale tra telefoni con Airhop usano l'algoritmo {ratchet}: anche una chiave trapelata in seguito non permette di aprire i messaggi già inviati. La cancellazione d'emergenza distrugge tutte le chiavi e i messaggi in pochi secondi.",
+    "Ogni sessione usa il protocollo {noise} per un handshake autenticato. I messaggi diretti in tempo reale usano l'algoritmo {ratchet}: anche una chiave trapelata in seguito non permette di aprire i messaggi già inviati. La cancellazione d'emergenza distrugge tutte le chiavi e i messaggi in pochi secondi.",
   "home.about.body.internet":
     "Quando tu e un contatto siete fuori dalla portata del Bluetooth, i relay {nostr} fanno da ponte via internet, con messaggi diretti incartati nel formato {nip17}, così la rete mesh si estende a tutto il mondo ogni volta che siete entrambi online. Il supporto {tor} è disponibile su iOS e Android, tramite {arti}, con bridge {obfs4}, {snowflake} e {webtunnel} per le reti che bloccano Tor.",
   "home.about.optional.title": "Airhop ha funzioni opzionali che puoi attivare:",
   "home.about.optional.payments.label": "Pagamenti offline:",
   "home.about.optional.payments.body":
-    "Invia e ricevi pagamenti sulla rete mesh usando il protocollo {cashu} (solo Bitcoin).",
-  "home.about.optional.ai.label": "IA offline:",
-  "home.about.optional.ai.body":
-    "Un piccolo assistente IA sul dispositivo che risponde a domande importanti. Tutta l'elaborazione e i dati restano sul tuo dispositivo.",
+    "Invia e ricevi pagamenti sulla rete mesh usando il protocollo {cashu} {ecash}. (solo Bitcoin)",
   "home.about.body.compatible":
-    "Airhop è compatibile con bitchat a livello di protocollo. Un dispositivo Airhop e uno bitchat sulla stessa rete mesh si scoprono automaticamente e possono scambiare messaggi e messaggi diretti senza alcuna configurazione.",
+    "Airhop è compatibile con bitchat a livello di protocollo. Un dispositivo Airhop e uno bitchat sulla stessa rete mesh si scoprono automaticamente e possono scambiare messaggi senza alcuna configurazione.",
 
   "home.situations.eyebrow": "Quando serve",
   "home.situations.title": "Per il giorno in cui la rete cade.",
@@ -240,10 +237,12 @@ const strings: Strings = {
     "Paga chi ti sta accanto senza che nessun telefono sia online.",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "Ricarica o preleva in bitcoin sulla rete Lightning.",
-  "home.features.optional.ai.name": "IA locale",
-  "home.features.optional.ai.line": "Risposte sul dispositivo, niente esce dal telefono.",
-  "home.features.optional.social.name": "Ponti social",
-  "home.features.optional.social.line": "Bluesky e Mastodon con la stessa identità.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Paga un contatto Nostr, bloccato in modo che solo lui possa spenderlo.",
+  "home.features.optional.recovery.name": "Recupero del portafoglio",
+  "home.features.optional.recovery.line":
+    "Dodici parole ricostruiscono il saldo su un nuovo telefono.",
 
   "home.compare.eyebrow": "Il confronto",
   "home.compare.title": "Offline, senza hardware e aperta.",
@@ -342,11 +341,11 @@ const strings: Strings = {
 
   "seo.architecture.title": "Architettura — Airhop",
   "seo.architecture.description":
-    "Come funziona Airhop dall'alto in basso: identità, scelta del trasporto, rete mesh Bluetooth, cifratura, livello internet, Tor, ecash offline, IA sul dispositivo e formato di trasmissione compatibile con bitchat.",
+    "Come funziona Airhop dall'alto in basso: identità, scelta del trasporto, rete mesh Bluetooth, cifratura, livello internet, Tor, ecash offline e formato di trasmissione compatibile con bitchat.",
   "seo.architecture.breadcrumb": "Architettura",
   "seo.architecture.headline": "Architettura di Airhop",
   "seo.architecture.summary":
-    "Un'analisi tecnica completa di Airhop: identità, trasporti, rete mesh Bluetooth, cifratura, livello internet Nostr, Tor, portafoglio Cashu, assistente IA sul dispositivo e formato di trasmissione.",
+    "Un'analisi tecnica completa di Airhop: identità, trasporti, rete mesh Bluetooth, cifratura, livello internet Nostr, Tor, portafoglio Cashu e formato di trasmissione.",
 
   "seo.faq.title": "Domande frequenti — Airhop",
   "seo.faq.description":

@@ -28,7 +28,7 @@ export default function PrivacyPage() {
               <li>No project-operated accounts or messaging servers.</li>
               <li>No analytics, advertising, telemetry, or tracking of any kind.</li>
               <li>No sale of user data.</li>
-              <li>Your identity is a cryptographic key pair kept only on your device.</li>
+              <li>Your identity keys are created and kept only on your device.</li>
               <li>
                 All source code is{" "}
                 <TextLink href={REPO_URL} tone="quiet">
@@ -76,7 +76,7 @@ export default function PrivacyPage() {
                 panic wipe or by removing the app.
               </li>
               <li>
-                <strong>Bulletin board notices.</strong> Signed public notices, and the deletion
+                <strong>Bulletin-board notices.</strong> Signed public notices, and the deletion
                 markers that retract them, persist until the author's chosen expiry, at most seven
                 days. These are public to the mesh or area they were posted to, not private
                 messages. A note left in a location channel with no expiry goes only to Nostr
@@ -122,48 +122,55 @@ export default function PrivacyPage() {
             </p>
             <ul className="marker:text-mute list-disc space-y-2 ps-5 text-[15px] leading-[1.75]">
               <li>
-                Your display name, which the app generates from your public key, and your public
-                identity keys. Your Nostr key is never broadcast: it goes only to a contact, or
-                someone you have messaged, inside your encrypted session.
-              </li>
-              <li>Messages you send to public channels or directly to another peer.</li>
-              <li>
-                Public notices you post to the bulletin board, which stay readable until they
-                expire.
+                <strong>Display name and public keys.</strong> Your display name, which the app
+                generates from your public key, and your public identity keys. Your Nostr key is
+                never broadcast: it goes only to a contact, or someone you have messaged, inside
+                your encrypted session.
               </li>
               <li>
-                A batch of single-use public keys, so someone can leave you a protected message
-                while you are offline. These contain no private information.
+                <strong>Messages.</strong> What you send to public channels or directly to another
+                peer.
               </li>
               <li>
-                Encrypted group traffic, which nearby devices relay but cannot read unless they are
-                members of that group.
+                <strong>Bulletin-board notices.</strong> What you post to the board, which stays
+                readable until it expires.
               </li>
               <li>
-                Live voice, only if you turn it on. Holding the mic then streams your voice to
-                everyone in Bluetooth range as you speak. A public burst is signed but not
-                encrypted, the same as a room attachment. In a direct message it stays inside that
-                peer's encrypted session. When you let go, the same audio is also sent as an
+                <strong>Offline-message keys.</strong> A batch of single-use public keys, so someone
+                can leave you a protected message while you are offline. These contain no private
+                information.
+              </li>
+              <li>
+                <strong>Group traffic.</strong> Encrypted group traffic, which nearby devices relay
+                but cannot read unless they are members of that group.
+              </li>
+              <li>
+                <strong>Live voice.</strong> Only if you turn it on. Holding the mic then streams
+                your voice to everyone in Bluetooth range as you speak. A public burst is signed but
+                not encrypted, the same as a room attachment. In a direct message it stays inside
+                that peer's encrypted session. When you let go, the same audio is also sent as an
                 ordinary voice note.
               </li>
               <li>
-                Live video, only if you turn it on, and only while you choose to go live. Your
-                camera, and your microphone unless you mute it, stream to everyone in Bluetooth
-                range. Like live voice, a public stream is signed but not encrypted, and in a direct
-                message it stays inside that peer's encrypted session. When it ends, a short stream
-                is also sent as an ordinary video, and everyone who received it keeps a recording.
+                <strong>Live video.</strong> Only if you turn it on, and only while you choose to go
+                live. Your camera, and your microphone unless you mute it, stream to everyone in
+                Bluetooth range. Like live voice, a public stream is signed but not encrypted, and
+                in a direct message it stays inside that peer's encrypted session. When it ends, a
+                short stream is also sent as an ordinary video, and everyone who received it keeps a
+                recording.
               </li>
               <li>
-                A screenshot notice, in private conversations only. Taking a screenshot in a direct
-                message, private group, or private channel tells the people in it that you did,
-                under your display name. Android 13 is the exception: it cannot detect a screenshot
-                without a media permission Airhop does not hold, so no notice is sent there. In the
-                public mesh room and location channels nothing is sent, because announcing it there
-                would record that you were present. The screenshot itself is never sent.
+                <strong>Screenshot notices.</strong> In private conversations only. Taking a
+                screenshot in a direct message, private group, or private channel tells the people
+                in it that you did, under your display name. Android 13 is the exception: it cannot
+                detect a screenshot without a media permission Airhop does not hold, so no notice is
+                sent there. In the public Bluetooth room and location channels nothing is sent,
+                because announcing it there would record that you were present. The screenshot
+                itself is never sent.
               </li>
               <li>
-                Approximate Bluetooth signal strength (radio metadata visible to any nearby
-                receiver).
+                <strong>Signal strength.</strong> Approximate Bluetooth signal strength, radio
+                metadata visible to any nearby receiver.
               </li>
             </ul>
             <p className="text-[15px] leading-[1.75]">
@@ -241,13 +248,14 @@ export default function PrivacyPage() {
             <ul className="marker:text-mute list-disc space-y-2 ps-5 text-[15px] leading-[1.75]">
               <li>
                 <strong>Private messages.</strong> Fallback messages use NIP-17 gift wraps. Relay
-                operators can observe event timestamps and network metadata, but not message
-                content. Delivery and read receipts go the same way, gift wrapped, when the person
-                who sent the message is out of Bluetooth range.
+                operators can observe event timestamps, network metadata and the recipient's public
+                key, but not the sender or the message content. Delivery and read receipts go the
+                same way, gift wrapped, when the person who sent the message is out of Bluetooth
+                range.
               </li>
               <li>
                 <strong>Public channel messages.</strong> These include a channel identifier,
-                timestamp, and your public key.
+                timestamp, the public key for that cell, and your display name.
               </li>
               <li>
                 <strong>Third-party relays.</strong> Nostr relays are operated by third parties
@@ -288,6 +296,71 @@ export default function PrivacyPage() {
                 then fall back to Bluetooth range only.
               </li>
             </ul>
+          </section>
+
+          <section className="border-line space-y-4 border-t pt-12 first:border-t-0 first:pt-0">
+            <h2 className="text-ink text-base font-semibold">Mesh bridge (optional)</h2>
+            <p className="text-[15px] leading-[1.75]">
+              A device with the mesh bridge enabled links your area's public #bluetooth channel with
+              another Bluetooth crowd out of radio range, carrying that public chat between them
+              over the internet. It only ever touches public #bluetooth traffic, never your private
+              messages.
+            </p>
+            <p className="text-[15px] leading-[1.75]">
+              To find the other crowd, it resolves your rough location and listens on Nostr relays
+              for your area's cell, roughly 1.2 km across, and the cells around it, so those relays
+              learn that area. Each copy it publishes is signed with a key for that cell rather than
+              your main identity, but carries your display name and mesh peer ID, so those relays
+              can see who posted and roughly where.
+            </p>
+            <p className="text-[15px] leading-[1.75]">
+              A per-message "nearby only" control keeps any single message off the internet.
+              Enabling it uses your own data connection and battery. Mesh bridge is off by default.
+            </p>
+          </section>
+
+          <section className="border-line space-y-4 border-t pt-12 first:border-t-0 first:pt-0">
+            <h2 className="text-ink text-base font-semibold">Internet gateway (optional)</h2>
+            <p className="text-[15px] leading-[1.75]">
+              A device with the gateway setting enabled relays location-channel messages on behalf
+              of nearby devices that have no internet connection. The relayed messages are already
+              public to that channel and are signed by their original author, so a gateway cannot
+              read private content or alter what it carries. Enabling it uses your own data
+              connection and battery. Internet gateway is off by default.
+            </p>
+          </section>
+
+          <section className="border-line space-y-4 border-t pt-12 first:border-t-0 first:pt-0">
+            <h2 className="text-ink text-base font-semibold">Tor routing (optional)</h2>
+            <p className="text-[15px] leading-[1.75]">
+              Airhop can route its internet traffic through Tor, using Arti built into the app.
+              There is nothing separate to install. With Tor on,{" "}
+              <strong>relay operators cannot see your IP address.</strong> Coverage differs by
+              platform: on Android, Tor covers every web request the app makes, including mints and
+              downloads. On iOS, it covers only the Nostr connections. Tor is off by default.
+            </p>
+            <p className="text-[15px] leading-[1.75]">
+              Place names for location channels come from your phone's own geocoding service, which
+              no app can route through Tor, so none are looked up while Tor is on or the internet
+              switch is off. Tor also fails closed: if it cannot start, or a bridge you chose is
+              refused, Airhop holds its internet traffic and tells you, rather than falling back to
+              a direct connection.
+            </p>
+            <p className="text-[15px] leading-[1.75]">
+              Tor hides your address from the relay, but not the fact that you are using Tor. On a
+              direct connection the first hop goes to a publicly listed relay, so whoever runs your
+              network can see Tor in use, and may block it. Bridges close that. A bridge is an
+              unlisted entry point, and obfs4, Snowflake or WebTunnel sits in front of it so the
+              connection looks like random noise or ordinary web traffic rather than Tor. All three
+              are built into the app, and bridges are off by default.
+            </p>
+            <p className="text-[15px] leading-[1.75]">
+              A bridge replaces the public relay your connection would normally start from, so it
+              sees your address instead of that relay. Snowflake adds a volunteer's browser in front
+              of the bridge, which sees the same. Neither can read what you send.{" "}
+              <strong>This project operates no bridge and no volunteer proxy</strong>, and the
+              built-in bridge addresses come from the Tor Project.
+            </p>
           </section>
 
           <section className="border-line space-y-4 border-t pt-12 first:border-t-0 first:pt-0">
@@ -336,65 +409,6 @@ export default function PrivacyPage() {
           </section>
 
           <section className="border-line space-y-4 border-t pt-12 first:border-t-0 first:pt-0">
-            <h2 className="text-ink text-base font-semibold">Tor routing (optional)</h2>
-            <p className="text-[15px] leading-[1.75]">
-              Airhop can route its internet traffic through Tor, using Arti built into the app.
-              There is nothing separate to install. With Tor on,{" "}
-              <strong>relay operators cannot see your IP address.</strong> Coverage differs by
-              platform: on Android, Tor covers every web request the app makes, including mints and
-              downloads. On iOS, it covers only the Nostr connections. Tor is off by default.
-            </p>
-            <p className="text-[15px] leading-[1.75]">
-              Place names for location channels come from your phone's own geocoding service, which
-              no app can route through Tor, so none are looked up while Tor is on or the internet
-              switch is off. Tor also fails closed: if it cannot start, or a bridge you chose is
-              refused, Airhop holds its internet traffic and tells you, rather than falling back to
-              a direct connection.
-            </p>
-            <p className="text-[15px] leading-[1.75]">
-              Tor hides your address from the relay, but not the fact that you are using Tor. On a
-              direct connection the first hop goes to a publicly listed relay, so whoever runs your
-              network can see Tor in use, and may block it. Bridges close that. A bridge is an
-              unlisted entry point, and obfs4, Snowflake or WebTunnel sits in front of it so the
-              connection looks like random noise or ordinary web traffic rather than Tor. All three
-              are built into the app, and bridges are off by default.
-            </p>
-            <p className="text-[15px] leading-[1.75]">
-              A bridge replaces the public relay your connection would normally start from, so it
-              sees your address instead of that relay. Snowflake adds a volunteer's browser in front
-              of the bridge, which sees the same. Neither can read what you send.{" "}
-              <strong>This project operates no bridge and no volunteer proxy</strong>, and the
-              built-in bridge addresses come from the Tor Project.
-            </p>
-          </section>
-
-          <section className="border-line space-y-4 border-t pt-12 first:border-t-0 first:pt-0">
-            <h2 className="text-ink text-base font-semibold">Mesh bridge (optional)</h2>
-            <p className="text-[15px] leading-[1.75]">
-              A device with the mesh bridge enabled links your area's public #bluetooth channel with
-              another Bluetooth crowd out of radio range, carrying that public chat between them
-              over the internet. It only ever touches public #bluetooth traffic, never your private
-              messages, and every bridged message stays signed by its original author, so the bridge
-              cannot read private content or alter what it carries. To find the other crowd, it
-              resolves your rough location and listens on Nostr relays for your area's cell, roughly
-              1.2 km across, and the cells around it, so those relays learn that area. A per-message
-              "nearby only" control keeps any single message off the internet. Enabling it uses your
-              own data connection and battery. Mesh bridge is off by default.
-            </p>
-          </section>
-
-          <section className="border-line space-y-4 border-t pt-12 first:border-t-0 first:pt-0">
-            <h2 className="text-ink text-base font-semibold">Internet gateway (optional)</h2>
-            <p className="text-[15px] leading-[1.75]">
-              A device with the gateway setting enabled relays location-channel messages on behalf
-              of nearby devices that have no internet connection. The relayed messages are already
-              public to that channel and are signed by their original author, so a gateway cannot
-              read private content or alter what it carries. Enabling it uses your own data
-              connection and battery. Internet gateway is off by default.
-            </p>
-          </section>
-
-          <section className="border-line space-y-4 border-t pt-12 first:border-t-0 first:pt-0">
             <h2 className="text-ink text-base font-semibold">Cryptography</h2>
             <ul className="marker:text-mute list-disc space-y-2 ps-5 text-[15px] leading-[1.75]">
               <li>
@@ -405,10 +419,17 @@ export default function PrivacyPage() {
                 conversations, and by single-use prekeys for messages left for someone who is
                 offline, so an undelivered message stays protected even if a long-term key is
                 compromised later. That needs their prekeys from the last week; without them, the
-                message is sealed to their long-term key. Over the internet, a message between two
-                Airhop phones that have met is sealed to a key the recipient handed over privately:
-                a single-use key while any is left, otherwise a weekly key deleted 15 days after it
-                was made. Receipts, and messages to someone you have not met, use the long-term key.
+                message is sealed to their long-term key.
+              </li>
+              <li>
+                <strong>Messages over the internet.</strong> Between two Airhop phones that have
+                met, a message is sealed to a key the recipient handed over privately: a single-use
+                key while any is left, otherwise a weekly key deleted 15 days after it was made.
+                Receipts, and messages to someone you have not met, use the long-term key.
+              </li>
+              <li>
+                <strong>Private channels.</strong> Messages use XChaCha20-Poly1305 under a key
+                carried in the invite link, so anyone holding the link can read them.
               </li>
               <li>
                 <strong>Private groups.</strong> Group messages use ChaCha20-Poly1305 under a shared
@@ -462,17 +483,17 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Media attachments:</strong> deleted automatically after the window you
-                choose in General (7 days by default, or 14 or 30). There is no keep-forever option.
-                Also removed by clearing the cache, a panic wipe, or removing the app.
+                choose in General (seven days by default, or 14 or 30). There is no keep-forever
+                option. Also removed by clearing the cache, a panic wipe, or removing the app.
               </li>
               <li>
                 <strong>Messages:</strong> until you delete them, or for 1, 7 or 30 days if you turn
                 on Disappearing messages (off by default). In a direct message with another Airhop
                 phone the timer is shared, so both phones delete their copy, counted from sending on
                 one and from first reading on the other; with a bitchat user, in a chat started from
-                a location channel, and in rooms, channels and groups, it applies to your phone
-                only. Screenshots cannot be prevented. Messages still being delivered, and payments
-                sent to you in a direct message that you have not claimed, stay until they are done.
+                a location channel, and in rooms, channels and groups, and for media in any chat, it
+                applies to your phone only. Messages still being delivered, and payments sent to you
+                in a direct message that you have not claimed, stay until they are done.
               </li>
               <li>
                 <strong>Groups, contacts, and keys:</strong> until you delete them, run a panic
@@ -500,9 +521,10 @@ export default function PrivacyPage() {
                 Settings app.
               </li>
               <li>
-                <strong>Feature controls.</strong> Tor routing, the mesh bridge, and the internet
-                gateway can each be turned on or off in settings, and location channels left
-                unjoined. Anything already published to a relay cannot be recalled.
+                <strong>Feature controls.</strong> Tor routing, local network, the mesh bridge, the
+                internet gateway, live voice and live video can each be turned on or off in
+                settings, and location channels left unjoined. Anything already published to a relay
+                cannot be recalled.
               </li>
               <li>
                 <strong>Wallet.</strong> Remove a mint at any time from the Wallet tab. Removing one

@@ -63,22 +63,19 @@ const strings: Strings = {
   "home.about.link.mesh": "Bluetooth Low Energy mesh",
   "home.about.link.wire_protocol": "protokol ng paghahatid",
   "home.about.body.built":
-    "Ang Airhop ay open source na app para sa iOS at Android para sa pribadong pagmemensahe nang direkta sa pagitan ng mga device sa pamamagitan ng {mesh}. Nakabatay ito sa pundasyon ng {bitchat}, ginagamit muli ang {wire_protocol} at modelo ng seguridad nito, at pinalalawak ang mga ito gamit ang offline na bayad na {ecash} at offline na AI. Gumagana ito nang walang anumang koneksyon sa internet, at ang mga mensahe ay awtomatikong ipinapasa sa mga device na malapit (humigit-kumulang 30 hanggang 50 metro bawat hakbang sa loob ng gusali, mas malayo sa labas), hanggang 7 hakbang.",
+    "Ang Airhop ay open source na app para sa iOS at Android para sa pribadong pagmemensahe nang direkta sa pagitan ng mga device sa pamamagitan ng {mesh}. Nakabatay ito sa pundasyon ng {bitchat}, ginagamit muli ang {wire_protocol} at modelo ng seguridad nito. Gumagana ito nang walang anumang koneksyon sa internet, at ang mga mensahe ay awtomatikong ipinapasa sa mga device na malapit (humigit-kumulang 30 hanggang 50 metro bawat hakbang sa loob ng gusali, mas malayo sa labas), hanggang 7 hakbang.",
   "home.about.body.identity":
-    "Ang iyong pagkakakilanlan ay isang pares ng susing {ed25519} na nilikha sa iyong device at nakaimbak sa {ios_keychain} o {android_keystore}. Walang account, walang pagpaparehistro, at walang anumang dumadaan sa server, ibig sabihin puwede itong gamitin bilang pansamantalang app na walang naiiwang anumang makakaugnay sa iyo matapos itong burahin.",
+    "Ang iyong pagkakakilanlan ay isang pares ng susing {ed25519} na nilikha sa iyong device at nakaimbak sa {ios_keychain} o {android_keystore}. Walang account, walang pagpaparehistro, at walang anumang dumadaan sa server, kaya kapag binura mo ang app, walang naiiwang anumang makakaugnay sa iyo.",
   "home.about.body.crypto":
-    "Bawat sesyon ay gumagamit ng protokol na {noise} para sa napatunayang handshake. Ang mga live na direktang mensahe sa pagitan ng mga telepono na may Airhop ay gumagamit ng algoritmong {ratchet}, ibig sabihin kahit tumagas ang isang susi sa hinaharap, hindi nito mabubuksan ang mga mensaheng naipadala na. Ang panic wipe ay sumisira sa lahat ng susi at mensahe sa loob ng ilang segundo.",
+    "Bawat sesyon ay gumagamit ng protokol na {noise} para sa napatunayang handshake. Ang mga live na direktang mensahe ay gumagamit ng algoritmong {ratchet}, ibig sabihin kahit tumagas ang isang susi sa hinaharap, hindi nito mabubuksan ang mga mensaheng naipadala na. Ang panic wipe ay sumisira sa lahat ng susi at mensahe sa loob ng ilang segundo.",
   "home.about.body.internet":
     "Kapag ikaw at ang iyong kontak ay wala na sa saklaw ng Bluetooth, ang mga relay ng {nostr} ang nagsisilbing tulay sa internet, gamit ang mga direktang mensaheng nakabalot sa anyong {nip17}, kaya umaabot sa buong mundo ang mesh tuwing pareho kayong online. Available ang suporta sa {tor} sa iOS at Android, sa pamamagitan ng {arti}, may mga bridge na {obfs4}, {snowflake} at {webtunnel} para sa mga network na humaharang sa Tor.",
   "home.about.optional.title": "May mga opsyonal na tampok ang Airhop na puwede mong buksan:",
   "home.about.optional.payments.label": "Offline na bayad:",
   "home.about.optional.payments.body":
-    "Magpadala at tumanggap ng bayad sa mesh gamit ang protokol na {cashu} (Bitcoin lamang).",
-  "home.about.optional.ai.label": "Offline na AI:",
-  "home.about.optional.ai.body":
-    "Isang maliit na katulong na AI sa mismong device na kayang sumagot sa mahahalagang tanong. Nananatili sa iyong device ang lahat ng pagproseso at datos.",
+    "Magpadala at tumanggap ng bayad sa mesh gamit ang protokol na {cashu} {ecash}. (Bitcoin lamang)",
   "home.about.body.compatible":
-    "Tugma ang Airhop sa bitchat sa antas ng protokol. Ang isang device na may Airhop at isang device na may bitchat sa iisang mesh ay awtomatikong nagkikita at makapagpapalitan ng mensahe at direktang mensahe nang walang anumang configuration.",
+    "Tugma ang Airhop sa bitchat sa antas ng protokol. Ang isang device na may Airhop at isang device na may bitchat sa iisang mesh ay awtomatikong nagkikita at makapagpapalitan ng mensahe nang walang anumang configuration.",
 
   "home.situations.eyebrow": "Kailan mo ito kailangan",
   "home.situations.title": "Para sa araw na bumagsak ang network.",
@@ -248,10 +245,12 @@ const strings: Strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
     "Mag-top up o mag-cash out sa bitcoin sa Lightning network.",
-  "home.features.optional.ai.name": "Lokal na AI",
-  "home.features.optional.ai.line": "Mga sagot sa mismong device, walang lumalabas sa telepono.",
-  "home.features.optional.social.name": "Mga tulay sa social",
-  "home.features.optional.social.line": "Bluesky at Mastodon sa iisang pagkakakilanlan.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Bayaran ang isang Nostr contact, naka-lock para siya lang ang makagastos.",
+  "home.features.optional.recovery.name": "Pagbawi ng wallet",
+  "home.features.optional.recovery.line":
+    "Labindalawang salita ang bumubuo muli ng balanse mo sa bagong telepono.",
 
   "home.compare.eyebrow": "Paghahambing",
   "home.compare.title": "Offline, walang karagdagang hardware, at bukas.",
@@ -352,11 +351,11 @@ const strings: Strings = {
 
   "seo.architecture.title": "Arkitektura — Airhop",
   "seo.architecture.description":
-    "Kung paano gumagana ang Airhop mula itaas hanggang ibaba: pagkakakilanlan, pagpili ng transport, ang Bluetooth mesh, pag-encrypt, ang internet layer, Tor, offline na ecash, AI sa device, at ang anyo ng paghahatid na tugma sa bitchat.",
+    "Kung paano gumagana ang Airhop mula itaas hanggang ibaba: pagkakakilanlan, pagpili ng transport, ang Bluetooth mesh, pag-encrypt, ang internet layer, Tor, offline na ecash, at ang anyo ng paghahatid na tugma sa bitchat.",
   "seo.architecture.breadcrumb": "Arkitektura",
   "seo.architecture.headline": "Arkitektura ng Airhop",
   "seo.architecture.summary":
-    "Buong teknikal na paliwanag ng Airhop: pagkakakilanlan, mga transport, ang Bluetooth mesh, pag-encrypt, ang Nostr internet layer, Tor, ang Cashu wallet, ang AI na katulong sa device, at ang anyo ng paghahatid.",
+    "Buong teknikal na paliwanag ng Airhop: pagkakakilanlan, mga transport, ang Bluetooth mesh, pag-encrypt, ang Nostr internet layer, Tor, ang Cashu wallet, at ang anyo ng paghahatid.",
 
   "seo.faq.title": "Mga Madalas Itanong — Airhop",
   "seo.faq.description":
