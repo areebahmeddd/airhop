@@ -9,7 +9,11 @@ import {
   type WalletClaims,
 } from "@utils/message-expiry";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import {
+  persist,
+  type PersistStorage,
+  type StorageValue,
+} from "zustand/middleware";
 import { useActivityStore } from "./activity-store";
 import { useChannelMembersStore } from "./channel-members-store";
 import {
@@ -515,52 +519,55 @@ const storage = getStorage("chat-store");
 // How long a burst of writes is allowed to collapse into one. See below.
 const PERSIST_THROTTLE_MS = 400;
 
-const mmkvStorage = {
-  getItem: (name: string): string | null => storage.getString(name) ?? null,
-  setItem: (name: string, value: string): void => storage.set(name, value),
-  removeItem: (name: string): void => {
-    storage.remove(name);
-    pendingWrite = null;
-    if (writeTimer !== null) {
-      clearTimeout(writeTimer);
-      writeTimer = null;
-    }
-  },
-};
-
 // Coalesce persistence: a write costs the size of the whole store, not the size
 // of what changed.
 //
-// zustand/persist serializes the entire persisted slice on every set(), which
-// here is every channel and thread, up to 200 messages each, JSON-stringified
-// and handed to MMKV synchronously on the JS thread. One arriving message pays
-// for the room's entire history.
+// zustand/persist hands over the entire persisted slice on every set(), which
+// here is every channel and thread, up to 200 messages each. One arriving
+// message would pay for a JSON encode of the room's entire history, on the JS
+// thread.
 //
 // Survivable at conversational speed, and not survivable in the case this app
-// exists for: a phone rejoining a busy mesh takes its missed history in a
-// burst, and every packet in that burst re-serializes everything received so
-// far. The same quadratic append bitchat's conversation store avoids.
+// exists for: a phone rejoining a busy mesh, or opening a busy location
+// channel, takes its missed history in a burst, and every message in that
+// burst would re-encode everything received so far. The same quadratic append
+// bitchat's conversation store avoids.
 //
-// Trailing-edge throttle: at most one write per window, and the last value in
-// the window is what lands. Dropping intermediate snapshots is safe because
-// each is a complete picture rather than a delta.
+// Trailing-edge throttle: at most one encode and one write per window, and the
+// last value in the window is what lands. The encode waits with the write, so
+// this storage takes the value itself rather than createJSONStorage's string.
+// Holding it is safe because the store replaces state rather than mutating it,
+// and dropping intermediate snapshots is safe because each is a complete
+// picture rather than a delta.
 let writeTimer: ReturnType<typeof setTimeout> | null = null;
-let pendingWrite: { name: string; value: string } | null = null;
+let pendingWrite: { name: string; value: StorageValue<unknown> } | null = null;
 
-const throttledMmkvStorage = {
-  getItem: mmkvStorage.getItem,
-  removeItem: mmkvStorage.removeItem,
-  setItem: (name: string, value: string): void => {
-    pendingWrite = { name, value };
-    if (writeTimer !== null) return;
-    writeTimer = setTimeout(() => {
-      writeTimer = null;
-      const write = pendingWrite;
-      pendingWrite = null;
-      if (write !== null) storage.set(write.name, write.value);
-    }, PERSIST_THROTTLE_MS);
-  },
-};
+function writePending(): void {
+  const write = pendingWrite;
+  pendingWrite = null;
+  if (write !== null) storage.set(write.name, JSON.stringify(write.value));
+}
+
+function throttledChatStorage<S>(): PersistStorage<S> {
+  return {
+    getItem: (name) => {
+      const raw = storage.getString(name);
+      return raw === undefined ? null : (JSON.parse(raw) as StorageValue<S>);
+    },
+    setItem: (name, value) => {
+      pendingWrite = { name, value };
+      if (writeTimer !== null) return;
+      writeTimer = setTimeout(() => {
+        writeTimer = null;
+        writePending();
+      }, PERSIST_THROTTLE_MS);
+    },
+    removeItem: (name) => {
+      storage.remove(name);
+      dropPendingChatPersistence();
+    },
+  };
+}
 
 // Force anything still in the window to disk. Called when the app is about to
 // stop being able to write (backgrounding, or a deliberate shutdown), because
@@ -571,9 +578,7 @@ export function flushChatPersistence(): void {
     clearTimeout(writeTimer);
     writeTimer = null;
   }
-  const write = pendingWrite;
-  pendingWrite = null;
-  if (write !== null) storage.set(write.name, write.value);
+  writePending();
 }
 
 // Discard anything still in the window without writing it, and drop the
@@ -1279,7 +1284,7 @@ export const useChatStore = create<ChatState>()(
     }),
     {
       name: "airhop-chat",
-      storage: createJSONStorage(() => throttledMmkvStorage),
+      storage: throttledChatStorage(),
       // Only what is worth surviving a restart. `activeChannel` is deliberately
       // excluded: it is where the user is looking right now, not history, and
       // persisting it means every thread switch rewrites the entire store.

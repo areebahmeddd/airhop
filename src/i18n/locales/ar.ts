@@ -553,8 +553,7 @@ export const strings: Strings = {
   "chat.screenshot.peer_took": "التقط {name} لقطة شاشة",
   "chat.screenshot.notified_dm":
     "أُبلغ {name} بأنك التقطت لقطة شاشة لهذه المحادثة.",
-  "chat.screenshot.notified":
-    "أُبلغ كل من في هذه القناة بأنك التقطت لقطة شاشة.",
+  "chat.screenshot.notified": "أُبلغ كل من في هذه القناة بأنك التقطت لقطة شاشة.",
   "chat.screenshot.not_notified":
     "لم يُبلَّغ أحد. هذه القناة عامة، والإعلان عن لقطة شاشة سيسجّل أنك كنت هنا.",
   "chat.thread.error": "خطأ",
@@ -663,8 +662,7 @@ export const strings: Strings = {
   "chat.attach.unavailable": "المرفقات غير متاحة هنا",
   "chat.attach.not_sent": "لم يُرسل المرفق",
   "chat.attach.empty_file": "هذا الملف فارغ، فلا يوجد ما يُرسل.",
-  "chat.attach.read_failed":
-    "حدث خطأ ما أثناء قراءة ذلك الملف. جرّب ملفًا آخر.",
+  "chat.attach.read_failed": "حدث خطأ ما أثناء قراءة ذلك الملف. جرّب ملفًا آخر.",
   "chat.attach.caption": "أضف تعليقًا…",
   "chat.attach.send": "إرسال المرفق",
   "chat.attach.generic": "مرفق",
@@ -715,8 +713,7 @@ export const strings: Strings = {
   "chat.media.not_saved": "لم يُحفظ",
   "chat.media.cant_open": "تعذّر فتح الملف",
   "chat.media.no_app": "لا يوجد على هذا الجهاز تطبيق يفتح هذا الملف أو يشاركه.",
-  "chat.media.open_failed":
-    "تعذّر فتح الملف. ربما مُسح من ذاكرة التخزين المؤقت.",
+  "chat.media.open_failed": "تعذّر فتح الملف. ربما مُسح من ذاكرة التخزين المؤقت.",
   "media.blocked.nostr_only":
     "أنت تعرف هذا الشخص عبر مُرحِّل فقط. النص وحده متاح. الصور والملفات والملاحظات الصوتية تتطلب بلوتوث.",
   "media.blocked.private_channel":
@@ -1028,8 +1025,7 @@ export const strings: Strings = {
   "mesh.banner.location_off_android":
     "الموقع معطّل · يحتاجه Android للعثور على النظراء",
   "mesh.banner.paused": "الشبكة متوقفة · أنت غائب",
-  "mesh.banner.location_off":
-    "الموقع معطّل · قنوات الموقع تصل إلى القريبين فقط",
+  "mesh.banner.location_off": "الموقع معطّل · قنوات الموقع تصل إلى القريبين فقط",
   "mesh.banner.battery_saver": "موفّر الطاقة · بحث أقل تكرارًا",
   "mesh.banner.wipe_incomplete":
     "المسح غير مكتمل · قد تبقى بعض البيانات، وتُعاد المحاولة عند إعادة الفتح",
@@ -1638,8 +1634,7 @@ export const strings: Strings = {
   "wallet.svc.phrase_invalid": "عبارة الاستعادة هذه غير صالحة.",
   "wallet.svc.phrase_invalid_body":
     "تحقق من كلمة مكتوبة خطأ أو ناقصة. للعبارة مجموع تحقق مدمج، فكلمة خاطئة واحدة تبطل العبارة كلها.",
-  "wallet.svc.phrase_unreadable":
-    "تعذّرت قراءة عبارة الاستعادة على هذا الهاتف.",
+  "wallet.svc.phrase_unreadable": "تعذّرت قراءة عبارة الاستعادة على هذا الهاتف.",
   "wallet.svc.phrase_unreadable_body":
     "لم يتغيّر شيء ولم تُنشأ عبارة جديدة. حاول مرة أخرى بعد فتح قفل الهاتف. نقدك الإلكتروني ما زال يعمل في الأثناء.",
   "wallet.svc.need_mint": "أضف دار سك واحدة على الأقل أولًا.",
@@ -1855,7 +1850,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "رجوع",
-  "settings.coming_soon": "قريبًا",
   "settings.opens_externally": "{label}، يفتح خارج التطبيق",
   "settings.peer_id": "معرّف النظير",
   "settings.share_peer_id": "مشاركة معرّف النظير الخاص بك",
@@ -1899,7 +1893,6 @@ export const strings: Strings = {
   "settings.group.internet": "الإنترنت",
   "settings.group.nearby": "بالجوار",
   "settings.group.sync": "المزامنة",
-  "settings.group.features": "الميزات",
   "settings.group.messages": "الرسائل",
   "settings.group.local": "محلي",
   "settings.group.media": "الوسائط",
@@ -1946,8 +1939,7 @@ export const strings: Strings = {
   "settings.diag.share": "مشاركة بيانات التشخيص",
   "settings.diag.share_desc":
     "حالة النقل والإعدادات لتقرير خلل. لا رسائل ولا أسماء ولا مفاتيح أبداً.",
-  "settings.diag.share_fallback":
-    "تعذّر فتح المشاركة. نُسخ التقرير بدلاً من ذلك.",
+  "settings.diag.share_fallback": "تعذّر فتح المشاركة. نُسخ التقرير بدلاً من ذلك.",
   "settings.section.storage_desc": "الاستخدام والتخزين المؤقت",
   "settings.section.appearance": "المظهر",
   "settings.section.appearance_desc": "المظهر والخط واللغة",
@@ -1961,8 +1953,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "التراجع عن الإرسال",
-  "settings.general.feature_ai": "الذكاء الاصطناعي",
-  "settings.general.feature_wallet": "المحفظة",
   "settings.general.undo_a11y": "التراجع عن الإرسال: {value}",
   "settings.general.quality_a11y": "ضبط جودة الرفع على {value}",
   "settings.general.undo_desc":
@@ -1981,14 +1971,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "توازن بين التفاصيل والسرعة",
   "settings.general.quality_high": "عالية",
   "settings.general.quality_high_desc": "تحتفظ بأكبر قدر من التفاصيل",
-  "settings.general.feature_wallet_desc":
-    "أرسل نقد Cashu الإلكتروني من نظير إلى نظير عبر الشبكة",
-  "settings.general.feature_wallet_a11y": "المحفظة (مفعّلة دائمًا)",
-  "settings.general.feature_ai_desc":
-    "مساعد خاص على الجهاز، دون أي اتصال بالشبكة",
-  "settings.general.feature_feeds": "الخلاصات",
-  "settings.general.feature_feeds_desc":
-    "اقرأ وانشر في خلاصات Bluesky وMastodon",
   "settings.general.show_media": "عرض الوسائط تلقائيًا",
   "settings.general.show_media_desc":
     "تظهر الصور ومقاطع الفيديو في المحادثة، أو تبقى خلف ضغطة",
@@ -2457,8 +2439,7 @@ export const strings: Strings = {
 
   // ---- Settings: support ----
   "settings.support.card": "بطاقة أو UPI",
-  "settings.support.card_desc":
-    "الخدمات المصرفية الإلكترونية والمحافظ، عالميًا",
+  "settings.support.card_desc": "الخدمات المصرفية الإلكترونية والمحافظ، عالميًا",
   "settings.support.card_a11y":
     "الدعم ببطاقة أو UPI أو خدمة مصرفية إلكترونية أو محفظة",
   "settings.support.sponsors": "GitHub Sponsors",

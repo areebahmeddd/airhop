@@ -4,13 +4,51 @@ Where the build stands: what exists, how it is verified, and which gaps are acce
 
 ## Current Version: v1.0.0
 
-**Verified by tests:** the packet codec (v1 and v2 headers, padding, compression), fragment format and reassembly, Noise XX, the Double Ratchet, courier envelopes (static and prekey-sealed), one-time prekey bundles, gossip filters (including type-aware board rounds), bulletin-board wire and store quotas, private-group wire and epoch keys, the gateway carrier codec, mesh ping and pong, outbox delivery, contact-card binding, geohash derivation and relay determinism, the geohash DM round trip, Nostr gift wrap and the bitchat envelope, internet DM prekeys and their seal, relay sign-in, the disappearing timer, LAN endpoints, and proof selection. Wire decoders are fuzzed, and where bitchat publishes or implies a byte layout a vector test pins it: packet frames, payloads, courier seals ([`courier-seal-vectors.json`](../spec/courier-seal-vectors.json)), private media IDs and Nostr DMs.
+**Verified by tests:**
 
-**Verified by the multi-device simulation** (`src/__tests__/simulation/`): multi-hop delivery across a chain of phones that cannot hear each other, a 25-phone room converging on one channel, a live mixed Airhop and bitchat mesh in both directions, parallel attachment transfers, live push-to-talk sharing a radio with a file transfer, offline ecash transfer and double-spend refusal against a real BDHKE mint, recovery from a swap whose answer never came back, replay and Sybil floods, panic wipe, crash recovery, and a seeded soak of hundreds of random events across eight phones. Each simulated phone is a fully isolated copy of the app driven through a modeled OS and radio. `conformance.test.ts` checks Airhop's constants against a local bitchat checkout, and skips when there is none.
+- The packet codec (v1 and v2 headers, padding, compression)
+- Fragment format and reassembly
+- Gossip filters (including type-aware board rounds)
+- Bulletin-board wire and store quotas
+- The gateway carrier codec
+- Mesh ping and pong
+- LAN endpoints
+- Noise XX
+- The Double Ratchet
+- One-time prekey bundles
+- Courier envelopes (static and prekey-sealed)
+- Private-group wire and epoch keys
+- Contact-card binding
+- Outbox delivery
+- The disappearing timer
+- Geohash derivation and relay determinism
+- The geohash DM round trip
+- Nostr gift wrap and the bitchat envelope
+- Internet DM prekeys and their seal
+- Relay sign-in
+- Ecash proof selection
+
+Wire decoders are fuzzed, and where bitchat publishes or implies a byte layout a vector test pins it: packet frames, payloads, courier seals ([`courier-seal-vectors.json`](../spec/courier-seal-vectors.json)), private media IDs and Nostr DMs.
+
+**Verified by the multi-device simulation** (`src/__tests__/simulation/`):
+
+- Multi-hop delivery across a chain of phones that cannot hear each other
+- A 25-phone room converging on one channel
+- A live mixed Airhop and bitchat mesh in both directions
+- Parallel attachment transfers
+- Live push-to-talk sharing a radio with a file transfer
+- Offline ecash transfer and double-spend refusal against a real BDHKE mint
+- Recovery from a swap whose answer never came back
+- Replay and Sybil floods
+- Panic wipe
+- Crash recovery
+- A seeded soak of hundreds of random events across eight phones
+
+Each simulated phone is a fully isolated copy of the app driven through a modeled OS and radio. `conformance.test.ts` checks Airhop's constants against a local bitchat checkout, and skips when there is none.
 
 **Still cannot be verified without hardware:** real BLE discovery timing, MTU negotiation, CoreBluetooth on real silicon, OEM battery managers, and real Tor circuits. The simulation models the OS contract; it cannot prove the hardware honors it.
 
-**Built with:** Claude Opus 5 in Claude Code, working against local checkouts of bitchat-ios and bitchat-android as the protocol source of truth. The multi-device simulation, the adversarial scenarios, and the [security review](SECURITY-REVIEW.md) were produced the same way. Every claim here is meant to be checkable against the code rather than taken on trust.
+**Built with:** Claude in Claude Code, working against local checkouts of bitchat-ios and bitchat-android as the protocol source of truth. The multi-device simulation, the adversarial scenarios, and the [security review](SECURITY-REVIEW.md) were produced the same way. Every claim here is meant to be checkable against the code rather than taken on trust.
 
 **Known gaps, accepted:**
 
@@ -18,7 +56,7 @@ Where the build stands: what exists, how it is verified, and which gaps are acce
 - A courier hands mail over on any link bound by a direct announce, where bitchat-ios also requires a Noise session made on that link ([PROTOCOLS.md](../spec/PROTOCOLS.md#61-depositing-and-carrying)).
 - The app-switcher snapshot cover needs Android API 33, leaving API 26 to 32 exposed ([ARCHITECTURE.md](../spec/ARCHITECTURE.md#countermeasures)).
 - A screenshot in a private chat is not announced on Android 13 alone, where detecting one needs a media read permission Airhop does not hold ([ARCHITECTURE.md](../spec/ARCHITECTURE.md#countermeasures)).
-- Posting in a location channel links the cell to this identity: a post carries the mesh name, and an in-place post also goes over Bluetooth under the mesh key ([ARCHITECTURE.md](../spec/ARCHITECTURE.md#key-pair)).
+- Posting in a location channel links the cell to this identity: a post carries the display name, and an in-place post also goes over Bluetooth under the mesh key ([ARCHITECTURE.md](../spec/ARCHITECTURE.md#key-pair)).
 - On Android, a relay WebSocket frame has no inbound size bound, so a hostile relay could send one huge frame ([SECURITY-REVIEW.md](SECURITY-REVIEW.md#5-limitations-and-accepted-risks)).
 - A signed public `#bluetooth` message of 100 bytes or more can be dropped by bitchat-ios 1.8.0, which verifies by re-compressing with Apple's encoder ([PROTOCOLS.md section 2.2](../spec/PROTOCOLS.md#22-compression)). The fix belongs in bitchat-ios.
 - A public `#bluetooth` message retried after an app kill can show twice to a neighbor who had the first copy, since those packets carry no message ID.
@@ -26,7 +64,7 @@ Where the build stands: what exists, how it is verified, and which gaps are acce
 
 ## What Exists
 
-Each milestone lists what it delivered. The plan each one answered is in [ROADMAP.md](../design/ROADMAP.md#2-version-targets).
+What exists, grouped by the milestone that opened each area; later work in an area is filed under it. The plan each one answered is in [ROADMAP.md](../design/ROADMAP.md#2-version-targets).
 
 ### v0.5.0: Foundation
 
@@ -59,7 +97,7 @@ Each milestone lists what it delivered. The plan each one answered is in [ROADMA
 - [x] `src/core/nostr/geo-relay.ts`: Haversine nearest relays from the bundled CSV; the channel info sheet lists the relays carrying a cell and marks the ones the user added
 - [x] `src/core/nostr/geohash-presence.ts`: kind 20001 heartbeats every 40 to 80 s, never finer than precision 5
 - [x] `src/core/nostr/courier-relay.ts`: Nostr courier drops (kind 1401, NIP-40 expiry)
-- [x] Arti embedded on both platforms from one Rust crate (`native/arti/`) behind `AirhopTorModule` (`src/bridge/NativeAirhopTor.ts`): lifecycle, real bootstrap progress, dormancy, per-destination circuit isolation, and a SOCKS5 listener on 39050. Android installs the proxy into React Native's OkHttp client so `fetch` is covered too; iOS adds a WebSocket shim, which is the only thing the two platforms do differently
+- [x] Arti embedded on both platforms from one Rust crate (`native/arti/`) behind `AirhopTorModule` (`src/bridge/NativeAirhopTor.ts`): lifecycle, real bootstrap progress, dormancy, per-destination circuit isolation, and a SOCKS5 listener on 39050. Android installs the proxy into React Native's OkHttp client so `fetch` is covered too; iOS routes only WebSockets through Arti, so with Tor on it refuses the update check, and mint calls unless the clear-net setting allows them, rather than send them in the clear
 - [x] Bridges and pluggable transports: obfs4, Snowflake and WebTunnel compiled in from `native/iptproxy/`, reached over loopback because iOS forbids the child processes Arti would otherwise manage. Built-in bridge lines are synced from the Tor Project; off by default
 - [x] Reproducible native builds: `native/arti/build-in-container.sh` pins Rust, the NDK and a Debian snapshot; `build-apple.sh` produces the xcframework; both verify exported symbols, and Android also verifies 16 KiB page alignment and that no build-machine path survived
 - [x] `src/services/tor-routing.ts`: the single toggle and startup choke point. Every relay connection is dialed through the proxy, so Tor fails closed

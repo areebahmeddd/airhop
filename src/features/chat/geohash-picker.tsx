@@ -1,5 +1,5 @@
 // Choosing a location channel by looking at the world instead of typing a
-// geohash: bitchat-ios's globe picker, in Airhop's chrome.
+// geohash.
 //
 // The cell under the crosshair is the selection, and zoom sets its size. The
 // picker hands back a geohash and decides nothing: the jump sheet that opened

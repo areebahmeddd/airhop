@@ -508,8 +508,8 @@ describe("joinPrivateChannel key clashes", () => {
 
 // Persistence throttling.
 //
-// Writes are coalesced because zustand/persist serializes the WHOLE store on
-// every set(), so one arriving message costs a full JSON encode of every
+// Writes are coalesced because zustand/persist hands over the WHOLE store on
+// every set(), so one arriving message would cost a full JSON encode of every
 // thread. The throttle makes that once per window instead of once per message.
 // What it introduces is a window in which a complete plaintext snapshot lives
 // in a module variable, armed to be written, so the two escape hatches below
@@ -561,6 +561,25 @@ describe("chat persistence window", () => {
     // of the twenty in turn.
     expect(readFile()).toContain("msg-19");
     expect(readFile()).toContain("msg-0");
+  });
+
+  // The encode is the expensive half, and zustand hands the store over on
+  // every set(), so a throttle that only delays the disk write saves nothing.
+  test("a burst encodes the store once, when the window closes", () => {
+    const encode = jest.spyOn(JSON, "stringify");
+    const storeEncodes = (): number =>
+      encode.mock.calls.filter(
+        ([value]) =>
+          typeof value === "object" && value !== null && "state" in value,
+      ).length;
+    try {
+      for (let i = 0; i < 20; i++) say(`msg-${String(i)}`);
+      expect(storeEncodes()).toBe(0);
+      jest.advanceTimersByTime(500);
+      expect(storeEncodes()).toBe(1);
+    } finally {
+      encode.mockRestore();
+    }
   });
 
   test("flush forces the window shut, for backgrounding", () => {

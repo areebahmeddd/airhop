@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Повернутися на головну",
   "common.last_updated": "Останнє оновлення: {date}",
+  "common.swipe": "проведіть, щоб роздивитися",
 
   "nav.aria": "Основна навігація",
   "nav.home": "Головна Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Архітектура",
-  "footer.link.blogs": "Блог",
+  "footer.link.brand": "Бренд-кит",
   "footer.link.faq": "Питання та відповіді",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -63,22 +64,19 @@ const strings: Strings = {
   "home.about.link.mesh": "mesh на Bluetooth Low Energy",
   "home.about.link.wire_protocol": "протокол передавання",
   "home.about.body.built":
-    "Airhop — застосунок з відкритим кодом для iOS та Android для приватного листування напряму між пристроями через {mesh}. Він побудований на основі {bitchat}, повторно використовує його {wire_protocol} і модель безпеки, а потім розширює їх офлайн-платежами {ecash} та офлайн-ШІ. Він працює взагалі без інтернету, а повідомлення автоматично передаються між пристроями поблизу (приблизно 30–50 метрів на перехід у приміщенні, далі на відкритій місцевості), до 7 переходів.",
+    "Airhop — застосунок з відкритим кодом для iOS та Android для приватного листування напряму між пристроями через {mesh}. Він побудований на основі {bitchat}, повторно використовує його {wire_protocol} і модель безпеки. Він працює взагалі без інтернету, а повідомлення автоматично передаються між пристроями поблизу (приблизно 30–50 метрів на перехід у приміщенні, далі на відкритій місцевості), до 7 переходів.",
   "home.about.body.identity":
-    "Ваша особистість — це пара ключів {ed25519}, створена на вашому пристрої та збережена в {ios_keychain} або {android_keystore}. Немає ні облікових записів, ні реєстрації, ні чогось, що торкається сервера, тобто застосунок можна використовувати як одноразовий, який після видалення не лишає нічого, що вело б до вас.",
+    "Ваша особистість — це пара ключів {ed25519}, створена на вашому пристрої та збережена в {ios_keychain} або {android_keystore}. Немає ні облікових записів, ні реєстрації, ні чогось, що торкається сервера, тобто після видалення застосунку не лишається нічого, що вело б до вас.",
   "home.about.body.crypto":
-    "Кожен сеанс використовує протокол {noise} для автентифікованого рукостискання. Живі особисті повідомлення між телефонами з Airhop використовують алгоритм {ratchet}, тобто ключ, що витік згодом, не відкриє вже надісланих повідомлень. Екстрене стирання знищує всі ключі та повідомлення за лічені секунди.",
+    "Кожен сеанс використовує протокол {noise} для автентифікованого рукостискання. Живі особисті повідомлення використовують алгоритм {ratchet}, тобто ключ, що витік згодом, не відкриє вже надісланих повідомлень. Екстрене стирання знищує всі ключі та повідомлення за лічені секунди.",
   "home.about.body.internet":
     "Коли ви та ваш контакт поза межами Bluetooth, ретранслятори {nostr} слугують мостом через інтернет із приватними повідомленнями, загорнутими у форматі {nip17}, тож mesh сягає всього світу, поки ви обоє в мережі. Підтримка {tor} доступна на iOS і Android, через {arti}, з мостами {obfs4}, {snowflake} і {webtunnel} для мереж, які блокують Tor.",
   "home.about.optional.title": "В Airhop є додаткові можливості, які можна ввімкнути:",
   "home.about.optional.payments.label": "Офлайн-платежі:",
   "home.about.optional.payments.body":
-    "Надсилайте й отримуйте платежі через mesh за протоколом {cashu} (лише Bitcoin).",
-  "home.about.optional.ai.label": "Офлайн-ШІ:",
-  "home.about.optional.ai.body":
-    "Невеликий ШІ-помічник на пристрої, який відповідає на важливі запитання. Усі обчислення й дані лишаються на вашому пристрої.",
+    "Надсилайте й отримуйте платежі через mesh за протоколом {cashu} {ecash}.",
   "home.about.body.compatible":
-    "Airhop сумісний із bitchat на рівні протоколу. Пристрій з Airhop і пристрій з bitchat в одному mesh знаходять одне одного автоматично й можуть обмінюватися повідомленнями та приватними повідомленнями без жодних налаштувань.",
+    "Airhop сумісний із bitchat на рівні протоколу. Пристрій з Airhop і пристрій з bitchat в одному mesh знаходять одне одного автоматично й можуть обмінюватися повідомленнями без жодних налаштувань.",
 
   "home.situations.eyebrow": "Коли це потрібно",
   "home.situations.title": "На день, коли мережа впаде.",
@@ -140,7 +138,6 @@ const strings: Strings = {
   "home.how.reach.title": "Далі",
   "home.how.reach.line":
     "Коли є інтернет, ретранслятори Nostr несуть ту саму розмову далі, за бажанням через Tor.",
-  "home.how.swipe": "проведіть, щоб роздивитися",
   "home.how.diagram": "BLE mesh · локальна мережа між пристроями",
   "home.how.legend.node": "Вузол BLE mesh (офлайн)",
   "home.how.legend.relay": "Багатоперехідне передавання (шифрування Noise XX)",
@@ -236,10 +233,11 @@ const strings: Strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
     "Поповнення й виведення в біткоїні через мережу Lightning.",
-  "home.features.optional.ai.name": "Локальний ШІ",
-  "home.features.optional.ai.line": "Відповіді на пристрої, нічого не залишає телефон.",
-  "home.features.optional.social.name": "Мости в соцмережі",
-  "home.features.optional.social.line": "Bluesky та Mastodon з тією самою особистістю.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Платіть контакту в Nostr із блокуванням, щоб витратити міг лише він.",
+  "home.features.optional.recovery.name": "Відновлення гаманця",
+  "home.features.optional.recovery.line": "Дванадцять слів відновлять баланс на новому телефоні.",
 
   "home.compare.eyebrow": "Порівняння",
   "home.compare.title": "Офлайн, без окремого обладнання й відкритий.",
@@ -311,11 +309,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Запитання, на які тут немає відповіді, можна надіслати на {email} або поставити, відкривши обговорення на {github}.",
 
-  "page.blogs.eyebrow": "Блог",
-  "page.blogs.title": "Незабаром",
-  "page.blogs.body":
-    "Тексти про mesh-мережі, приватність і програми, що працюють насамперед офлайн.",
-
   "page.brand.eyebrow": "Бренд",
   "page.brand.title": "Бренд-кит",
   "page.brand.meta":
@@ -338,21 +331,16 @@ const strings: Strings = {
 
   "seo.architecture.title": "Архітектура — Airhop",
   "seo.architecture.description":
-    "Як Airhop влаштований згори донизу: особистість, вибір транспорту, Bluetooth-mesh, шифрування, інтернет-шар, Tor, офлайн-ecash, ШІ на пристрої та формат передавання, сумісний із bitchat.",
+    "Як Airhop влаштований згори донизу: особистість, вибір транспорту, Bluetooth-mesh, шифрування, інтернет-шар, Tor, офлайн-ecash та формат передавання, сумісний із bitchat.",
   "seo.architecture.breadcrumb": "Архітектура",
   "seo.architecture.headline": "Архітектура Airhop",
   "seo.architecture.summary":
-    "Повний технічний розбір Airhop: особистість, транспорти, Bluetooth-mesh, шифрування, інтернет-шар Nostr, Tor, гаманець Cashu, ШІ-помічник на пристрої та формат передавання.",
+    "Повний технічний розбір Airhop: особистість, транспорти, Bluetooth-mesh, шифрування, інтернет-шар Nostr, Tor, гаманець Cashu та формат передавання.",
 
   "seo.faq.title": "Часті запитання — Airhop",
   "seo.faq.description":
     "Відповіді про листування через Bluetooth-mesh в Airhop, шифрування, офлайн-платежі, інтернет-шар Nostr і сумісність із bitchat.",
   "seo.faq.breadcrumb": "Питання та відповіді",
-
-  "seo.blogs.title": "Блог — Airhop",
-  "seo.blogs.description":
-    "Тексти про mesh-мережі, приватність і програми, що працюють насамперед офлайн.",
-  "seo.blogs.breadcrumb": "Блог",
 
   "seo.brand.title": "Бренд-кит — Airhop",
   "seo.brand.description":

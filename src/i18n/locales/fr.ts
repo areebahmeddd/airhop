@@ -1974,7 +1974,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Revenir en arrière",
-  "settings.coming_soon": "Bientôt disponible",
   "settings.opens_externally": "{label}, s’ouvre hors de l’app",
   "settings.peer_id": "Identifiant de pair",
   "settings.share_peer_id": "Partage ton identifiant de pair",
@@ -2020,7 +2019,6 @@ export const strings: Strings = {
   "settings.group.internet": "Internet",
   "settings.group.nearby": "À proximité",
   "settings.group.sync": "Synchronisation",
-  "settings.group.features": "Fonctions",
   "settings.group.messages": "Messages",
   "settings.group.local": "Local",
   "settings.group.media": "Médias",
@@ -2087,8 +2085,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Annuler l’envoi",
-  "settings.general.feature_ai": "IA",
-  "settings.general.feature_wallet": "Portefeuille",
   "settings.general.undo_a11y": "Annuler l’envoi : {value}",
   "settings.general.quality_a11y": "Régler la qualité d’envoi sur {value}",
   "settings.general.undo_desc":
@@ -2109,14 +2105,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "Équilibre entre détail et rapidité",
   "settings.general.quality_high": "Haute",
   "settings.general.quality_high_desc": "Conserve le plus de détail",
-  "settings.general.feature_wallet_desc":
-    "Envoie des ecash Cashu de pair à pair sur le maillage",
-  "settings.general.feature_wallet_a11y": "Portefeuille (toujours actif)",
-  "settings.general.feature_ai_desc":
-    "Assistant privé sur l’appareil, sans aucun appel réseau",
-  "settings.general.feature_feeds": "Flux",
-  "settings.general.feature_feeds_desc":
-    "Lis et publie sur les flux Bluesky et Mastodon",
   "settings.general.show_media": "Afficher les médias automatiquement",
   "settings.general.show_media_desc":
     "Les photos et les vidéos apparaissent dans la discussion, ou restent derrière un appui",

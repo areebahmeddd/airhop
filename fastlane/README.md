@@ -1,4 +1,4 @@
-# Store metadata and release
+# Store Metadata and Release
 
 Store listings for Google Play, the App Store and Zapstore, plus the fastlane lanes that ship the iOS build. Keeping the copy in the repository makes it reviewable and keeps the listings in sync.
 
@@ -29,7 +29,7 @@ fastlane/
             └── marketing_url.txt
 ```
 
-## Who reads what
+## Who Reads What
 
 - **Google Play** reads nothing from the repository. Copy `android/en-US` into the Play Console by hand.
 - **Zapstore** reads `android/en-US` from GitHub on every publish.
@@ -37,7 +37,7 @@ fastlane/
 
 Screenshots and the Android images are rendered by `press/` on the `maintainer/press-kit` branch, not captured. After changing a panel there, run `node press/build.mjs --fastlane=./fastlane` on that branch to refresh both sets.
 
-## Changelog files
+## Changelog Files
 
 Named by the Android `versionCode`, which is also the iOS build number:
 
@@ -53,7 +53,7 @@ major * 10000 + minor * 100 + patch
 
 Add the file before tagging. Without it the release still builds and the App Store version is still created; What's New is left blank.
 
-## iOS release
+## iOS Release
 
 `scripts/release.sh X.Y.Z` stamps the app and the widget extension with `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` before it commits and tags, so the tag already carries both. Pushing the tag `vX.Y.Z` runs `ios-release` in `.github/workflows/release.yml` on a macOS runner:
 
@@ -78,7 +78,7 @@ Submitting for review is done by hand in App Store Connect.
 | `IOS_PROVISIONING_PROFILE_BASE64`        | base64 of the app's App Store `.mobileprovision`    |
 | `IOS_WIDGET_PROVISIONING_PROFILE_BASE64` | base64 of the widget's App Store `.mobileprovision` |
 
-### Making the certificate and profiles
+### Making the Certificate and Profiles
 
 Once, on any machine with `openssl`. Nothing here needs a Mac.
 
@@ -112,7 +112,7 @@ base64 -w0 airhop-widget.mobileprovision
 
 All three expire; the portal shows the dates. Regenerate a profile whenever a capability is added to its App ID, since the profile pins the entitlement set. The group ID is also written in `ios/Airhop/Airhop.entitlements`, `ios/AirhopWidget/AirhopWidget.entitlements` and `MeshWidgetState.swift`; all four must agree, or the widget reads an empty store and shows "Open Airhop".
 
-## Adding a language
+## Adding a Language
 
 Copy `en-US` under `android/` or `ios/` to the new locale and translate each file. Play and App Store locale codes differ; check each console.
 

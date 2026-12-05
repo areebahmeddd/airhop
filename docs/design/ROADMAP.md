@@ -30,9 +30,9 @@ What Airhop adds to bitchat, what each version sets out to do, and the risks the
 
 ### Gap 5: Files and Video
 
-**bitchat:** Accepts 1 MiB of any type, checked as a packet is decoded; bitchat-ios keeps the photos and voice notes it sends under 512 KiB. Live video (LIVE_VIDEO_V1, `0x2D`) is written on both platforms and in review, not yet released.
+**bitchat:** Accepts 1 MiB of any type, checked as a packet is decoded; bitchat-ios keeps the photos and voice notes it sends under 512 KiB. Live video (LIVE_VIDEO_V1, `0x2D`) is written on both platforms; the bitchat-ios 1.8.0 and bitchat-android 2.2.0 releases carry video only as a file.
 
-**Airhop:** Matches the ceiling and the send budgets, and does not raise them: bitchat-ios rejects a packet past the ceiling while decoding it, so a higher one would break interop in both directions. One packet per file, a MIME allow-list, magic bytes checked against the declared type, and the fragment layer splits it for the radio. Video rides that path, shrunk first to bitchat's own 100 KiB clip budget wherever a bitchat phone may receive it, and plays inline on both platforms; a bitchat peer receives an ordinary video file, round video notes included. Live video follows LIVE_VIDEO_V1 exactly, so streams cross between the two: the Low preset costs about the airtime of a live voice burst, erasure-coded packets absorb loss, and a stream that fits 100 KiB is resent as a file.
+**Airhop:** Matches the ceiling and the send budgets, and does not raise them: bitchat-ios rejects a packet past the ceiling while decoding it, so a higher one would break interop in both directions. One packet per file, a MIME allow-list, magic bytes checked against the declared type, and the fragment layer splits it for the radio. Video rides that path, shrunk first to bitchat's own 100 KiB clip budget wherever a bitchat phone may receive it, and plays inline on both platforms; a bitchat peer receives an ordinary video file, round video notes included. Live video follows LIVE_VIDEO_V1 exactly, so a stream plays on any client that implements it: the Low preset costs about the airtime of a live voice burst, erasure-coded packets absorb loss, and a stream that fits 100 KiB is resent as a file.
 
 ### Gap 6: Cashu Wallet
 
@@ -44,13 +44,13 @@ What Airhop adds to bitchat, what each version sets out to do, and the risks the
 
 **bitchat:** The protocol work is excellent. The app around it is hard to use.
 
-**Airhop:** This is priority one. It follows the conventions Apple's Human Interface Guidelines and Material Design agree on, so it behaves the way people expect a messaging app to, and it reads in 50 languages.
+**Airhop:** This is priority one. It follows the conventions Apple's Human Interface Guidelines and Material Design agree on, so it behaves the way people expect a messaging app to, and it reads in 35 languages.
 
 ## 2. Version Targets
 
 ### Shipped
 
-What each milestone delivered, item by item, is in [PROGRESS.md](../dev/PROGRESS.md#what-exists).
+What exists, grouped by the milestone that opened each area, is in [PROGRESS.md](../dev/PROGRESS.md#what-exists).
 
 | Version | Goal                                                          | Milestone                                                                                                                                     |
 | ------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -68,7 +68,7 @@ What each milestone delivered, item by item, is in [PROGRESS.md](../dev/PROGRESS
 | Version | Goal                                       |
 | ------- | ------------------------------------------ |
 | v1.1.0  | Relay hardware and smartwatch companions   |
-| v1.2.0  | Terminal / CLI and languages               |
+| v1.2.0  | Terminal / CLI                             |
 | v1.3.0  | Toolchain upgrade: Expo SDK 60             |
 | v1.4.0  | Web: a Nostr-only browser client           |
 | v1.5.0  | Desktop: macOS, Windows                    |
@@ -82,11 +82,11 @@ What each milestone delivered, item by item, is in [PROGRESS.md](../dev/PROGRESS
 
 **Goal:** Run the relay path against real nodes.
 
-Relay support is written and simulated but has never met hardware; see [PROTOCOLS.md section 10](../spec/PROTOCOLS.md#10-relay-nodes). The firmware is Airlink (C, ESP-IDF, MIT), in its own repository, since it shares nothing with this one but the protocol. It stays bitchat-compatible. Its LoRa trunk carries text, not files or live voice, on a band set per region at provisioning, with no default.
+Relay support is specified in [PROTOCOLS.md section 10](../spec/PROTOCOLS.md#10-relay-nodes) and runs on Airlink nodes. The firmware is Airlink (C, ESP-IDF, MIT), in its own repository, since it shares nothing with this one but the protocol. It stays bitchat-compatible. Its LoRa trunk carries text, not files or live voice, on a band set per region at provisioning, with no default.
 
-- [ ] Airlink on the mesh: Noise XX, courier mailbox, gossip sync, and the `0xB1` relay flag read off a real announce
-- [ ] The LoRa trunk carrying messages between two nodes with no phone bridging the gap
-- [ ] The same runs against bitchat, so one deployed node serves both clients
+- [x] Airlink on the mesh: Noise XX, courier mailbox, gossip sync, and the `0xB1` relay flag read off a real announce
+- [x] The LoRa trunk carrying messages between two nodes with no phone bridging the gap
+- [x] The same runs against bitchat, so one deployed node serves both clients
 
 **Milestone:** An Airlink node relays between an Airhop phone and a bitchat phone, and two nodes carry traffic over LoRa alone.
 
@@ -102,9 +102,7 @@ Neither watchOS nor Wear OS lets an app run the background Bluetooth a mesh node
 
 **Milestone:** A user replies to a message and triggers a panic wipe from their wrist on both Apple Watch and Wear OS.
 
-#### v1.2.0: Terminal / CLI and Languages
-
-##### Terminal / CLI
+#### v1.2.0: Terminal / CLI
 
 **Goal:** A headless Node.js node for Linux, Raspberry Pi, or any server.
 
@@ -118,16 +116,6 @@ A terminal node relays, carries courier mail and bridges to Nostr where phones a
 
 **Milestone:** A Raspberry Pi running Airhop CLI relays BLE packets between two mobile nodes.
 
-##### Languages
-
-**Goal:** 50 languages, up from 35.
-
-- [ ] Fifteen new catalogs, chosen by where the mesh is most needed
-- [ ] Their native strings and store listings
-- [ ] New right-to-left scripts checked like Arabic, Persian and Urdu
-
-**Milestone:** The app ships in 50 languages.
-
 #### v1.3.0: Toolchain Upgrade
 
 **Goal:** Move to Expo SDK 60 and the React Native release it ships with.
@@ -138,7 +126,7 @@ A dependency release with no protocol or feature change, kept separate so a regr
 
 **Milestone:** The app ships on Expo SDK 60.
 
-#### v1.4.0: Web / Browser
+#### v1.4.0: Web
 
 **Goal:** A Nostr-only web client that shares the TypeScript protocol core.
 
@@ -152,7 +140,7 @@ A browser tab cannot advertise as a Bluetooth peripheral, so it cannot join the 
 
 **Milestone:** A browser tab exchanges encrypted DMs with an Airhop mobile node over Nostr.
 
-#### v1.5.0: Desktop (macOS + Windows)
+#### v1.5.0: Desktop
 
 **Goal:** Airhop on the desktop, macOS first.
 
@@ -164,9 +152,9 @@ The iOS app already runs on Apple silicon Macs, as an iPad app or through Mac Ca
 - [ ] `react-native-windows` target scoped, with a WinRT BLE module and a Windows Tor build
 - [ ] Microsoft Store submission
 
-**Milestone:** A Mac joins the BLE mesh alongside iOS and Android peers. Windows target scoped and in progress.
+**Milestone:** A Mac joins the BLE mesh alongside iOS and Android peers, and the Windows target is scoped.
 
-#### v1.6.0: SDK / Library
+#### v1.6.0: SDK
 
 **Goal:** Publish the protocol core as a versioned package.
 
@@ -226,39 +214,6 @@ Private communication should be understandable, not merely trusted. v2.0.0 redes
 - [ ] YouTube deep dives: how the BLE mesh works, how Noise XX is implemented, how Double Ratchet gives forward secrecy, how Cashu tokens move offline
 
 **Milestone:** The redesigned UI ships across iOS, Android, macOS, and web, WCAG 2.2 AA verified, with audit reports and documentation public.
-
-### Future Planning
-
-Designed but not yet given a version. Each takes a number once the releases above are in hand, and neither touches the mesh protocol, wire format or crypto layer.
-
-#### AI Assistant
-
-**Goal:** An assistant that runs entirely on the phone, opt-in behind a tab of its own.
-
-Nothing typed into it leaves the phone. The one network call is the model download, held to the same internet and Tor rules as a mint call. A model can also be imported from a file or shared phone to phone, so someone with no connection can still get one. A small model can be confidently wrong, so it is a general assistant, not a source of medical advice.
-
-- [ ] Off by default: switched on in General, Features, which adds an AI tab
-- [ ] Inference through `llama.rn` (llama.cpp), built from source on both platforms, in the foreground only and released under memory pressure
-- [ ] Pinned model catalog in `src/data/`: small multilingual GGUF models chosen by an eval across the languages Airhop ships, each with its size, RAM and SHA-256
-- [ ] Download, import and share: resumable, hash-verified before the first load, refused on iOS while Tor is on
-- [ ] Device fit: a model the phone lacks the memory or storage for is shown but cannot be downloaded
-- [ ] Pure logic (device fit, context window, prompt) in `src/core/ai/`, the engine and model files in `src/services/`
-- [ ] Chat UI in `src/features/ai/`: streamed answers, stop, and history kept on the phone, cleared by the panic wipe
-- [ ] A bad answer reported by email from inside the app, since Google Play requires in-app reporting for generative AI and Airhop has no server to receive it; every answer labeled as AI-generated, as the EU AI Act requires
-
-**Milestone:** A phone gets a model once, by download or from a nearby phone, then answers questions with no connection at all while the mesh keeps running.
-
-#### Federated Social
-
-**Goal:** Opt-in sharing to Bluesky and Mastodon.
-
-A phone cannot be a Bluesky PDS or an ActivityPub server: both need a public, always-on HTTPS endpoint, the kind of server Airhop never runs. An Airhop key is not an AT Protocol identity either, which is a `did:plc` or `did:web` signed with secp256k1 or P-256. So Airhop acts as a client of accounts the person already has, and nothing changes for anyone who never connects one.
-
-- [ ] Sign in to an existing Bluesky or Mastodon account through its own login, with the token in the keychain
-- [ ] Share your own message or board post, with a preview and a confirmation each time
-- [ ] Never other people's messages, never media, and no contact matching between Airhop and either network
-
-**Milestone:** A user posts their own board notice to Bluesky and Mastodon, with no server run by Airhop.
 
 ## 3. Risk Register
 

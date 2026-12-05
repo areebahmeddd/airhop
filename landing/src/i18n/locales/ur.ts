@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "ہوم پر واپس",
   "common.last_updated": "آخری تازہ کاری: {date}",
+  "common.swipe": "دیکھنے کے لیے سوائپ کریں",
 
   "nav.aria": "بنیادی",
   "nav.home": "Airhop ہوم",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "فن تعمیر",
-  "footer.link.blogs": "بلاگ",
+  "footer.link.brand": "برانڈ کٹ",
   "footer.link.faq": "عام سوالات",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -63,22 +64,19 @@ const strings: Strings = {
   "home.about.link.mesh": "Bluetooth Low Energy میش",
   "home.about.link.wire_protocol": "ترسیلی پروٹوکول",
   "home.about.body.built":
-    "Airhop ایک اوپن سورس ایپ ہے جو iOS اور Android کے لیے {mesh} پر نجی، آلہ سے آلہ پیغام رسانی فراہم کرتی ہے۔ یہ {bitchat} کی بنیاد پر بنی ہے، اس کے {wire_protocol} اور سیکیورٹی ماڈل کو دوبارہ استعمال کرتی ہے، اور پھر انہیں آف لائن {ecash} ادائیگیوں اور آف لائن AI کے ساتھ وسیع کرتی ہے۔ یہ بغیر کسی انٹرنیٹ کنیکشن کے کام کرتی ہے، اور پیغامات قریبی آلات کے ذریعے خود بخود آگے بڑھتے ہیں (عمارت کے اندر ہر چھلانگ تقریباً 30 سے 50 میٹر، کھلی جگہ میں اس سے زیادہ)، 7 چھلانگوں تک۔",
+    "Airhop ایک اوپن سورس ایپ ہے جو iOS اور Android کے لیے {mesh} پر نجی، آلہ سے آلہ پیغام رسانی فراہم کرتی ہے۔ یہ {bitchat} کی بنیاد پر بنی ہے، اس کے {wire_protocol} اور سیکیورٹی ماڈل کو دوبارہ استعمال کرتی ہے۔ یہ بغیر کسی انٹرنیٹ کنیکشن کے کام کرتی ہے، اور پیغامات قریبی آلات کے ذریعے خود بخود آگے بڑھتے ہیں (عمارت کے اندر ہر چھلانگ تقریباً 30 سے 50 میٹر، کھلی جگہ میں اس سے زیادہ)، 7 چھلانگوں تک۔",
   "home.about.body.identity":
-    "آپ کی شناخت ایک {ed25519} کلید جوڑا ہے جو آپ کے آلے پر بنتا ہے اور {ios_keychain} یا {android_keystore} میں محفوظ رہتا ہے۔ نہ کوئی اکاؤنٹ ہے، نہ رجسٹریشن، اور نہ کوئی ایسی چیز جو کسی سرور کو چھوئے، یعنی اسے ایسی عارضی ایپ کے طور پر استعمال کیا جا سکتا ہے جو حذف ہونے کے بعد آپ تک پہنچنے والا کچھ نہیں چھوڑتی۔",
+    "آپ کی شناخت ایک {ed25519} کلید جوڑا ہے جو آپ کے آلے پر بنتا ہے اور {ios_keychain} یا {android_keystore} میں محفوظ رہتا ہے۔ نہ کوئی اکاؤنٹ ہے، نہ رجسٹریشن، اور نہ کوئی ایسی چیز جو کسی سرور کو چھوئے، یعنی ایپ حذف کرنے کے بعد آپ تک پہنچنے والا کچھ باقی نہیں رہتا۔",
   "home.about.body.crypto":
-    "ہر سیشن تصدیق شدہ مصافحے کے لیے {noise} پروٹوکول استعمال کرتا ہے۔ Airhop فونز کے درمیان براہ راست پیغامات {ratchet} الگورتھم استعمال کرتے ہیں، یعنی اگر بعد میں کوئی کلید افشا ہو بھی جائے تو پہلے بھیجے گئے پیغامات نہیں کھولے جا سکتے۔ ہنگامی صفائی چند سیکنڈ میں تمام کلیدیں اور پیغامات تباہ کر دیتی ہے۔",
+    "ہر سیشن تصدیق شدہ مصافحے کے لیے {noise} پروٹوکول استعمال کرتا ہے۔ براہ راست پیغامات {ratchet} الگورتھم استعمال کرتے ہیں، یعنی اگر بعد میں کوئی کلید افشا ہو بھی جائے تو پہلے بھیجے گئے پیغامات نہیں کھولے جا سکتے۔ ہنگامی صفائی چند سیکنڈ میں تمام کلیدیں اور پیغامات تباہ کر دیتی ہے۔",
   "home.about.body.internet":
     "جب آپ اور آپ کا رابطہ Bluetooth کی حد سے باہر ہوں تو {nostr} ریلے انٹرنیٹ کے ذریعے پل کا کام کرتے ہیں، اور {nip17} طرز کے لپٹے ہوئے براہ راست پیغامات استعمال ہوتے ہیں، چنانچہ جب بھی آپ دونوں آن لائن ہوں میش پوری دنیا تک پھیل جاتا ہے۔ {tor} کی سہولت iOS اور Android دونوں پر {arti} کے ذریعے دستیاب ہے، اور Tor کو روکنے والے نیٹ ورکس کے لیے {obfs4}، {snowflake} اور {webtunnel} برجز بھی ہیں۔",
   "home.about.optional.title": "Airhop میں کچھ اختیاری خصوصیات ہیں جنہیں آپ آن کر سکتے ہیں:",
   "home.about.optional.payments.label": "آف لائن ادائیگیاں:",
   "home.about.optional.payments.body":
-    "{cashu} پروٹوکول کے ذریعے میش پر ادائیگیاں بھیجیں اور وصول کریں (صرف Bitcoin)۔",
-  "home.about.optional.ai.label": "آف لائن AI:",
-  "home.about.optional.ai.body":
-    "آلے پر چلنے والا ایک چھوٹا AI معاون جو اہم سوالات کے جواب دے سکتا ہے۔ تمام پروسیسنگ اور ڈیٹا آپ کے آلے پر ہی رہتے ہیں۔",
+    "{cashu} {ecash} پروٹوکول کے ذریعے میش پر ادائیگیاں بھیجیں اور وصول کریں۔",
   "home.about.body.compatible":
-    "Airhop پروٹوکول کی سطح پر bitchat کے ساتھ ہم آہنگ ہے۔ ایک ہی میش پر موجود Airhop آلہ اور bitchat آلہ ایک دوسرے کو خود بخود ڈھونڈ لیتے ہیں اور بغیر کسی ترتیب کے پیغامات اور براہ راست پیغامات کا تبادلہ کر سکتے ہیں۔",
+    "Airhop پروٹوکول کی سطح پر bitchat کے ساتھ ہم آہنگ ہے۔ ایک ہی میش پر موجود Airhop آلہ اور bitchat آلہ ایک دوسرے کو خود بخود ڈھونڈ لیتے ہیں اور بغیر کسی ترتیب کے پیغامات کا تبادلہ کر سکتے ہیں۔",
 
   "home.situations.eyebrow": "کب ضرورت پڑتی ہے",
   "home.situations.title": "اس دن کے لیے جب نیٹ ورک بیٹھ جائے۔",
@@ -140,7 +138,6 @@ const strings: Strings = {
   "home.how.reach.title": "اور دور تک",
   "home.how.reach.line":
     "جب انٹرنیٹ ہو تو Nostr ریلے اسی گفتگو کو اور دور تک لے جاتے ہیں، چاہیں تو Tor کے ذریعے۔",
-  "home.how.swipe": "دیکھنے کے لیے سوائپ کریں",
   "home.how.diagram": "BLE میش · مقامی آلہ سے آلہ نیٹ ورک",
   "home.how.legend.node": "BLE میش نوڈ (آف لائن)",
   "home.how.legend.relay": "کئی چھلانگوں والی ترسیل (Noise XX خفیہ کاری)",
@@ -235,10 +232,11 @@ const strings: Strings = {
     "اپنے ساتھ کھڑے شخص کو ادائیگی کریں، جبکہ کوئی فون آن لائن نہ ہو۔",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "Lightning نیٹ ورک پر bitcoin میں رقم ڈالیں یا نکالیں۔",
-  "home.features.optional.ai.name": "مقامی AI",
-  "home.features.optional.ai.line": "آلے پر ہی جواب، فون سے کچھ باہر نہیں جاتا۔",
-  "home.features.optional.social.name": "سماجی پل",
-  "home.features.optional.social.line": "اسی شناخت سے Bluesky اور Mastodon۔",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "کسی Nostr رابطے کو ادائیگی کریں، اس طرح مقفل کہ صرف وہی خرچ کر سکے۔",
+  "home.features.optional.recovery.name": "والٹ کی بحالی",
+  "home.features.optional.recovery.line": "بارہ الفاظ نئے فون پر آپ کا بیلنس دوبارہ بنا دیتے ہیں۔",
 
   "home.compare.eyebrow": "موازنے میں",
   "home.compare.title": "آف لائن، بغیر اضافی آلات کے، اور کھلا۔",
@@ -308,10 +306,6 @@ const strings: Strings = {
   "page.faq.contact":
     "جن سوالوں کے جواب یہاں نہیں، انہیں {email} پر بھیجا جا سکتا ہے یا {github} پر بحث کھول کر پوچھا جا سکتا ہے۔",
 
-  "page.blogs.eyebrow": "بلاگ",
-  "page.blogs.title": "جلد آ رہا ہے",
-  "page.blogs.body": "میش نیٹ ورکنگ، رازداری اور آف لائن پہلے والے سافٹ ویئر پر تحریریں۔",
-
   "page.brand.eyebrow": "برانڈ",
   "page.brand.title": "برانڈ کٹ",
   "page.brand.meta":
@@ -334,20 +328,16 @@ const strings: Strings = {
 
   "seo.architecture.title": "فن تعمیر — Airhop",
   "seo.architecture.description":
-    "Airhop اوپر سے نیچے تک کیسے کام کرتا ہے: شناخت، ترسیل کا انتخاب، Bluetooth میش، خفیہ کاری، انٹرنیٹ کی تہہ، Tor، آف لائن ecash، آلے پر AI، اور bitchat سے ہم آہنگ ترسیلی فارمیٹ۔",
+    "Airhop اوپر سے نیچے تک کیسے کام کرتا ہے: شناخت، ترسیل کا انتخاب، Bluetooth میش، خفیہ کاری، انٹرنیٹ کی تہہ، Tor، آف لائن ecash، اور bitchat سے ہم آہنگ ترسیلی فارمیٹ۔",
   "seo.architecture.breadcrumb": "فن تعمیر",
   "seo.architecture.headline": "Airhop کا فن تعمیر",
   "seo.architecture.summary":
-    "Airhop کا مکمل تکنیکی جائزہ: شناخت، ترسیل کے ذرائع، Bluetooth میش، خفیہ کاری، Nostr انٹرنیٹ تہہ، Tor، Cashu والٹ، آلے پر AI معاون، اور ترسیلی فارمیٹ۔",
+    "Airhop کا مکمل تکنیکی جائزہ: شناخت، ترسیل کے ذرائع، Bluetooth میش، خفیہ کاری، Nostr انٹرنیٹ تہہ، Tor، Cashu والٹ، اور ترسیلی فارمیٹ۔",
 
   "seo.faq.title": "اکثر پوچھے جانے والے سوالات — Airhop",
   "seo.faq.description":
     "Airhop کی Bluetooth میش پیغام رسانی، خفیہ کاری، آف لائن ادائیگیوں، Nostr انٹرنیٹ تہہ اور bitchat سے ہم آہنگی کے بارے میں جوابات۔",
   "seo.faq.breadcrumb": "عام سوالات",
-
-  "seo.blogs.title": "بلاگ — Airhop",
-  "seo.blogs.description": "میش نیٹ ورکنگ، رازداری اور آف لائن پہلے والے سافٹ ویئر پر تحریریں۔",
-  "seo.blogs.breadcrumb": "بلاگ",
 
   "seo.brand.title": "برانڈ کٹ — Airhop",
   "seo.brand.description":

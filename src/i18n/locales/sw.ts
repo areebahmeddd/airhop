@@ -1950,7 +1950,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Rudi nyuma",
-  "settings.coming_soon": "Inakuja hivi karibuni",
   "settings.opens_externally": "{label}, hufunguka nje ya programu",
   "settings.peer_id": "Kitambulisho cha peer",
   "settings.share_peer_id": "Shiriki kitambulisho chako cha peer",
@@ -1995,7 +1994,6 @@ export const strings: Strings = {
   "settings.group.internet": "Intaneti",
   "settings.group.nearby": "Karibu",
   "settings.group.sync": "Usawazishaji",
-  "settings.group.features": "Vipengele",
   "settings.group.messages": "Jumbe",
   "settings.group.local": "Ndani",
   "settings.group.media": "Midia",
@@ -2064,8 +2062,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Tendua kutuma",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "Pochi",
   "settings.general.undo_a11y": "Tendua kutuma: {value}",
   "settings.general.quality_a11y": "Weka ubora wa upakiaji kuwa {value}",
   "settings.general.undo_desc":
@@ -2085,14 +2081,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "Uwiano wa undani na kasi",
   "settings.general.quality_high": "Juu",
   "settings.general.quality_high_desc": "Huhifadhi undani mwingi zaidi",
-  "settings.general.feature_wallet_desc":
-    "Tuma ecash ya Cashu kutoka peer hadi peer kupitia mesh",
-  "settings.general.feature_wallet_a11y": "Pochi (daima imewashwa)",
-  "settings.general.feature_ai_desc":
-    "Msaidizi wa faragha kwenye kifaa, bila miito ya mtandao",
-  "settings.general.feature_feeds": "Milisho",
-  "settings.general.feature_feeds_desc":
-    "Soma na uchapishe kwenye milisho ya Bluesky na Mastodon",
   "settings.general.show_media": "Onyesha midia kiotomatiki",
   "settings.general.show_media_desc":
     "Picha na video huonekana kwenye gumzo, au hubaki nyuma ya mguso mmoja",

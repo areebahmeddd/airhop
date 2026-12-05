@@ -45,10 +45,10 @@ export const FAQ_SECTIONS: FaqSection[] = [
         a: (
           <>
             Airhop is built on <TextLink href={BITCHAT_URL}>bitchat</TextLink> and stays
-            wire-compatible with it, but adds Double Ratchet forward secrecy, offline ecash
-            payments, and an offline AI assistant, none of which bitchat has today. Beyond the
-            protocol, <strong>user experience is everything to us</strong>. Great privacy tools
-            should be easy to use, not something people have to figure out.
+            wire-compatible with it, but adds Double Ratchet forward secrecy and offline ecash
+            payments, neither of which bitchat has. Beyond the protocol,{" "}
+            <strong>user experience is everything to us</strong>. Great privacy tools should be easy
+            to use, not something people have to figure out.
             <br />
             <br />
             Most other private messengers fall into three groups. Apps like Signal and Session are
@@ -65,12 +65,11 @@ export const FAQ_SECTIONS: FaqSection[] = [
           <>
             Some things are missing because they are still being built, and some because they cannot
             work without breaking something that matters more. The second kind:
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
-                <strong>No voice or video calling.</strong> The fast transports that could carry a
-                call cannot reach every pair: Wi-Fi Aware never links an iPhone to an Android, and
-                LAN needs a shared network, so a call would fail for many pairs. Holding the mic to
-                talk live is what replaces it.
+                <strong>No two-way calls.</strong> A call needs a fast link between every pair of
+                phones, and no transport can promise one. Voice and video still go live, one way:
+                hold the mic to talk like a walkie-talkie, or stream your camera to everyone nearby.
               </li>
               <li>
                 <strong>Only text crosses the internet.</strong> Photos, files, and voice notes ride
@@ -90,9 +89,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
                 phone loses the history. That is the trade for having nothing to seize or subpoena.
               </li>
             </ul>
-            Desktop, browser, terminal, and watch clients are not here yet, but those are planned
-            rather than ruled out. The <TextLink href={REPO_LINKS.roadmapDoc}>roadmap</TextLink>{" "}
-            tracks what is next.
+            Desktop, browser, terminal, and watch clients are planned. The{" "}
+            <TextLink href={REPO_LINKS.roadmapDoc}>roadmap</TextLink> tracks what is next.
           </>
         ),
       },
@@ -106,7 +104,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
         a: (
           <>
             There are four kinds of room, and what separates them is who can get in.
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>Public channels:</strong> #bluetooth, the one room for everyone in Bluetooth
                 range. Nothing is registered anywhere, nobody owns it, and it stays on the local
@@ -130,26 +128,6 @@ export const FAQ_SECTIONS: FaqSection[] = [
                 can forward their way in. Bluetooth only.
               </li>
             </ul>
-          </>
-        ),
-      },
-      {
-        q: "Can I block someone?",
-        a: (
-          <>
-            Yes. Long-press or swipe the conversation in your Direct list and pick Block contact.
-            Everything from that peer is then dropped at a single point before it can reach any
-            chat: channel messages, direct messages, files, and anything arriving over Nostr. They
-            also stop appearing on your Mesh tab. The block is saved, so it survives restarting the
-            app, and you can lift it later under Settings, Privacy &amp; security.
-            <br />
-            <br />
-            <strong>Blocking is one-sided and local to your phone</strong>, so it hides them from
-            you rather than announcing anything to them. It also ends any encrypted session you had
-            with them. Your device still passes on live mesh traffic that happens to route through
-            it, theirs included, because refusing would degrade the network for everyone else
-            routing through you. None of it is ever shown to you, and your phone does not keep their
-            messages to hand on later to people who missed them.
           </>
         ),
       },
@@ -179,6 +157,106 @@ export const FAQ_SECTIONS: FaqSection[] = [
             audio only plays while that conversation is open in front of you. The{" "}
             <TextLink href="/architecture/">architecture page</TextLink> describes how the frames
             travel.
+          </>
+        ),
+      },
+      {
+        q: "What media can I send?",
+        a: (
+          <>
+            Images, voice notes, videos, and any other file format, over Bluetooth or Wi-Fi. Each
+            file is sent as one packet, split into fragments for the radio, paced so the radio is
+            not overrun, and reassembled on the other side. Each kind has its own budget:
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
+              <li>
+                <strong>Any file:</strong> up to 1 MiB. The ceiling is bitchat&apos;s, enforced the
+                moment it decodes a packet, so raising it would mean every bitchat peer silently
+                dropping the file.
+              </li>
+              <li>
+                <strong>Videos:</strong> shrunk on your phone before they go, round video notes
+                included, to 100 KiB for anyone who might be on bitchat and up to 1 MiB between
+                Airhop phones. They play inline.
+              </li>
+              <li>
+                <strong>Voice notes:</strong> up to 512 KiB.
+              </li>
+              <li>
+                <strong>Photos:</strong> fitted to 256 KiB, so they finish inside bitchat&apos;s
+                30-second reassembly window.
+              </li>
+            </ul>
+            Bluetooth carries roughly 18 KiB/s, so a file near the 1 MiB limit takes about 56
+            seconds, but it works with no internet at all. A bitchat phone gives the whole file that
+            same 30 seconds, so past about 350 KiB the app warns you it may not arrive. Over Wi-Fi
+            the gap between fragments is dropped, since it exists for the Bluetooth radio rather
+            than for the protocol, and the same file moves in about a second.
+          </>
+        ),
+      },
+      {
+        q: "Why can I only send up to a minute of video?",
+        a: (
+          <>
+            Because a video on a mesh has to stay small. Anything a bitchat phone might receive is
+            fitted to 100 KiB, the size bitchat sends its own clips at, and that budget is shared
+            across every second you send. A few seconds stays sharp and keeps its sound; a full
+            minute is already a small, silent clip at a few frames a second, and longer than that
+            would leave nothing worth watching. bitchat keeps the same minute.
+            <br />
+            <br />
+            So rather than cutting your video off, Airhop lets you choose: before you send, a
+            trimmer under the preview picks any part up to a minute, and the shorter the part, the
+            better it looks. A video you record in the app, round video notes included, stops at 15
+            seconds for the same reason. Between two Airhop phones the budget is ten times larger,
+            and the minute keeps those sends quick for everyone relaying them.
+          </>
+        ),
+      },
+      {
+        q: "Why is there no video or voice calling?",
+        a: (
+          <>
+            Two reasons.
+            <br />
+            <br />
+            <strong>Bandwidth.</strong> Bluetooth Low Energy moves roughly 18 KiB/s on a link,
+            shared with everyone relaying through it. Live voice fits inside that at about 2 KiB/s,
+            which is exactly why holding the mic works, and one-way live video fits at a small
+            picture. A call doubles that in both directions, so it would have to ride the fast
+            transports instead.
+            <br />
+            <br />
+            <strong>The fast transports cannot reach every pair.</strong> Wi-Fi Aware runs the same
+            protocol on both platforms, but Apple requires a paired data path that Android cannot
+            complete, so it only ever connects Android to Android, or iPhone to iPhone. LAN crosses
+            platforms, but only where both phones share a network. A calling feature that fails on
+            half the pairs is worse than none.
+            <br />
+            <br />
+            What you get instead is live push-to-talk voice, which covers what a call on a mesh is
+            usually for, one-way live video to the room or a direct message, and video notes and
+            video files that play inline in the chat.
+          </>
+        ),
+      },
+      {
+        q: "Can I block someone?",
+        a: (
+          <>
+            Yes. Long-press or swipe the conversation in your Direct list and pick Block contact.
+            Everything from that peer is then dropped at a single point before it can reach any
+            chat: channel messages, direct messages, files, and anything arriving over Nostr. They
+            also stop appearing on your Mesh tab. The block is saved, so it survives restarting the
+            app, and you can lift it later under Settings, Privacy &amp; security.
+            <br />
+            <br />
+            <strong>Blocking is one-sided and local to your phone</strong>, so it hides them from
+            you rather than announcing anything to them. It also ends any encrypted session you had
+            with them. Your device still passes on live mesh traffic that happens to route through
+            it, theirs included, because refusing would degrade the network for everyone else
+            routing through you. None of it is ever shown to you, and your phone does not keep their
+            messages to hand on later to people who missed them.
           </>
         ),
       },
@@ -212,12 +290,6 @@ export const FAQ_SECTIONS: FaqSection[] = [
             and Android alike. No internet is involved, so a phone hotspot works with no service at
             all, and a file moves in about a second instead of the minute Bluetooth takes. It runs
             while Airhop is open, and in the background Bluetooth carries on alone.
-            <br />
-            <br />
-            Wi-Fi here means the network, not the internet behind it. The router only has to let two
-            phones talk to each other, and whether it can reach the internet makes no difference.
-            That is the opposite of the internet fallback above, which uses Nostr relays to reach
-            somebody who is not nearby at all.
             <br />
             <br />
             It is off by default, because announcing yourself on a network is visible to every
@@ -256,44 +328,40 @@ export const FAQ_SECTIONS: FaqSection[] = [
       },
       {
         q: "How does the mesh relay messages?",
-        a: "Every phone listens and announces at the same time, so each one is both a receiver and a relay. When a message arrives, your phone drops it if it has already seen it, and otherwise passes it on to every other device it is linked to with one hop used up, out of at most 7. It waits a random fraction of a second first, somewhere between 10 and 220 milliseconds, so that a room full of phones does not all speak at once and drown each other out. The busier the room, the longer each phone waits and the fewer hops it lets a public message travel, since a crowd has plenty of phones close by to carry it and every extra hop there only multiplies copies. Nothing is shown to you until it checks out: by its signature, or for a direct message, by the encrypted session it arrived in.",
+        a: (
+          <>
+            Every phone listens and announces at the same time, so each one is both a receiver and a
+            relay. When a message arrives, your phone drops it if it has already seen it, and
+            otherwise passes it on to every other device it is linked to with one hop used up, out
+            of at most 7. It waits a random fraction of a second first, somewhere between 10 and 220
+            milliseconds, so that a room full of phones does not all speak at once and drown each
+            other out.
+            <br />
+            <br />
+            The busier the room, the longer each phone waits and the fewer hops it lets a public
+            message travel, since a crowd has plenty of phones close by to carry it and every extra
+            hop there only multiplies copies. Nothing is shown to you until it checks out: by its
+            signature, or for a direct message, by the encrypted session it arrived in.
+          </>
+        ),
       },
       {
         q: "How far can messages travel?",
-        a: "Each hop covers roughly 30 to 50 meters indoors and further in the open, and a message is allowed 7 of them, so it can cross about 350 meters before it stops. The more people around you have Airhop, the further it reaches, because every one of their phones is another relay. Messages held for someone who is not around have no range limit at all: your phone keeps a text message for up to a week until a path to that person exists, and another phone can carry a sealed copy for up to a day until it meets them. That applies to text. An attachment is not carried this way and needs a live link at the moment you send it.",
-      },
-      {
-        q: "What media can I send?",
-        a: "Images, voice notes, videos, and any other file format, over Bluetooth or Wi-Fi. Each file is sent as one packet, split into fragments for the radio, paced so the radio is not overrun, and reassembled on the other side. Videos, round video notes included, are shrunk on your phone before they go and play inline: to 100 KiB for anyone who might be on bitchat, and up to 1 MiB between Airhop phones. The 1 MiB ceiling is bitchat's, enforced the moment it decodes a packet, so raising it would mean every bitchat peer silently dropping the file. Voice notes are capped tighter at 512 KiB, and photos are fitted to 256 KiB so they finish inside bitchat's 30-second reassembly window. Bluetooth carries roughly 18 KiB/s, so a file near the 1 MiB limit takes about 56 seconds, but it works with no internet at all. A bitchat phone gives the whole file that same 30 seconds, so past about 350 KiB the app warns you it may not arrive. Over Wi-Fi the gap between fragments is dropped, since it exists for the Bluetooth radio rather than for the protocol, and the same file moves in about a second.",
-      },
-      {
-        q: "Why can I only send up to a minute of video?",
-        a: "Because a video on a mesh has to stay small. Anything a bitchat phone might receive is fitted to 100 KiB, the size bitchat sends its own clips at, and that budget is shared across every second you send. A few seconds stays sharp and keeps its sound; a full minute is already a small, silent clip at a few frames a second, and longer than that would leave nothing worth watching. bitchat keeps the same minute. So rather than cutting your video off, Airhop lets you choose: before you send, a trimmer under the preview picks any part up to a minute, and the shorter the part, the better it looks. A video you record in the app, round video notes included, stops at 15 seconds for the same reason. Between two Airhop phones the budget is ten times larger, and the minute keeps those sends quick for everyone relaying them.",
-      },
-      {
-        q: "Why is there no video or voice calling?",
         a: (
           <>
-            Two reasons, and neither of them is a to-do.
+            Each hop covers roughly 30 to 50 meters indoors and further in the open, and a message
+            is allowed 7 of them, so it can cross about 350 meters before it stops. The more people
+            around you have Airhop, the further it reaches, because every one of their phones is
+            another relay.
             <br />
             <br />
-            <strong>Bandwidth.</strong> Bluetooth Low Energy moves roughly 18 KiB/s on a link,
-            shared with everyone relaying through it. Live voice fits inside that at about 2 KiB/s,
-            which is exactly why holding the mic works, and one-way live video fits at a small
-            picture. A call doubles that in both directions, so it would have to ride the fast
-            transports instead.
-            <br />
-            <br />
-            <strong>The fast transports cannot reach every pair.</strong> Wi-Fi Aware runs the same
-            protocol on both platforms, but Apple requires a paired data path that Android cannot
-            complete, so it only ever connects Android to Android, or iPhone to iPhone. LAN crosses
-            platforms, but only where both phones share a network. A calling feature that fails on
-            half the pairs is worse than none.
-            <br />
-            <br />
-            What you get instead is live push-to-talk voice, which covers what a call on a mesh is
-            usually for, one-way live video to the room or a direct message, and video notes and
-            video files that play inline in the chat.
+            <strong>
+              Messages held for someone who is not around have no range limit at all.
+            </strong>{" "}
+            Your phone keeps a text message for up to a week until a path to that person exists, and
+            another phone can carry a sealed copy for up to a day until it meets them. That applies
+            to text only: an attachment is not carried this way and needs a live link at the moment
+            you send it.
           </>
         ),
       },
@@ -334,6 +402,14 @@ export const FAQ_SECTIONS: FaqSection[] = [
         ),
       },
       {
+        q: "Does the internet fallback compromise privacy?",
+        a: "No. NIP-17 gift-wrapping encrypts the message content and hides the sender's identity from relay operators. A relay sees only the recipient's key, which it needs to deliver the message. You can also route Nostr traffic through Tor for additional network-level privacy.",
+      },
+      {
+        q: "Do I have to use Nostr?",
+        a: "No. The internet fallback is optional. If you prefer to stay purely on the BLE mesh, you can. The app works fully offline without any Nostr configuration.",
+      },
+      {
         q: "Why can't I send a photo or file over the internet?",
         a: (
           <>
@@ -362,10 +438,6 @@ export const FAQ_SECTIONS: FaqSection[] = [
         ),
       },
       {
-        q: "Do I have to use Nostr?",
-        a: "No. The internet fallback is optional. If you prefer to stay purely on the BLE mesh, you can. The app works fully offline without any Nostr configuration.",
-      },
-      {
         q: "Is Nostr centralized, web3, or decentralized?",
         a: (
           <>
@@ -386,64 +458,95 @@ export const FAQ_SECTIONS: FaqSection[] = [
         q: "Why Nostr, and what else did you consider?",
         a: (
           <>
-            <p>
-              Nostr is a plain publish-and-relay protocol over WebSockets: your identity is just a
-              keypair, there are no accounts or phone numbers, and relays only forward encrypted
-              data they cannot read. Airhop already carries a keypair for the mesh, so it reuses
-              that with nothing extra to set up. Hundreds of public relays already run on
-              independent hosts, so there is nothing for us to operate and no single server to
-              trust, and it is the same protocol bitchat uses, so the two apps meet on the same
-              relays and stay interoperable.
-            </p>
-            <p className="mt-3">
-              Every alternative pulled the design back toward a single point of control. The
-              traditional approach, plain{" "}
-              <TextLink href="https://en.wikipedia.org/wiki/Transmission_Control_Protocol">
-                TCP
-              </TextLink>{" "}
-              or{" "}
-              <TextLink href="https://en.wikipedia.org/wiki/User_Datagram_Protocol">UDP</TextLink>{" "}
-              connections to a server we run, means one machine at a fixed address that everyone
-              must trust and anyone can block or seize, on top of firewall and NAT hurdles.
-              Federated servers like <TextLink href="https://matrix.org">Matrix</TextLink> or{" "}
-              <TextLink href="https://xmpp.org">XMPP</TextLink> soften that but still need accounts
-              and a homeserver you run or trust. Fully peer-to-peer stacks like{" "}
-              <TextLink href="https://waku.org">Waku</TextLink> or{" "}
-              <TextLink href="https://libp2p.io">libp2p</TextLink> match the spirit but carry a
-              heavy peer-discovery layer with far fewer ready public nodes.{" "}
-              <TextLink href="https://scuttlebutt.nz">Secure Scuttlebutt</TextLink> keeps a
-              permanent, fully replicated log of everything, the opposite of an ephemeral messenger.
-              Nostr is the smallest option that stays serverless in practice, asks nothing of us,
-              and already interoperates with bitchat.
-            </p>
+            Nostr is a plain publish-and-relay protocol over WebSockets: your identity is just a
+            keypair, there are no accounts or phone numbers, and relays only forward encrypted data
+            they cannot read. Airhop already carries a keypair for the mesh, so it reuses that with
+            nothing extra to set up. Hundreds of public relays already run on independent hosts, so
+            there is nothing for us to operate and no single server to trust, and it is the same
+            protocol bitchat uses, so the two apps meet on the same relays and stay interoperable.
+            <br />
+            <br />
+            Every alternative pulled the design back toward a single point of control:
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
+              <li>
+                <strong>A server we run</strong>, over plain{" "}
+                <TextLink href="https://en.wikipedia.org/wiki/Transmission_Control_Protocol">
+                  TCP
+                </TextLink>{" "}
+                or{" "}
+                <TextLink href="https://en.wikipedia.org/wiki/User_Datagram_Protocol">UDP</TextLink>
+                : one machine at a fixed address that everyone must trust and anyone can block or
+                seize, on top of firewall and NAT hurdles.
+              </li>
+              <li>
+                <strong>Federated servers</strong> like{" "}
+                <TextLink href="https://matrix.org">Matrix</TextLink> or{" "}
+                <TextLink href="https://xmpp.org">XMPP</TextLink>: soften that, but still need
+                accounts and a homeserver you run or trust.
+              </li>
+              <li>
+                <strong>Peer-to-peer stacks</strong> like{" "}
+                <TextLink href="https://waku.org">Waku</TextLink> or{" "}
+                <TextLink href="https://libp2p.io">libp2p</TextLink>: match the spirit, but carry a
+                heavy peer-discovery layer with far fewer ready public nodes.
+              </li>
+              <li>
+                <strong>
+                  <TextLink href="https://scuttlebutt.nz">Secure Scuttlebutt</TextLink>
+                </strong>
+                : keeps a permanent, fully replicated log of everything, the opposite of an
+                ephemeral messenger.
+              </li>
+            </ul>
+            Nostr is the smallest option that stays serverless in practice, asks nothing of us, and
+            already interoperates with bitchat.
           </>
         ),
       },
       {
-        q: "Does the internet fallback compromise privacy?",
-        a: "No. NIP-17 gift-wrapping encrypts the message content and hides the sender's identity from relay operators. A relay sees only the recipient's key, which it needs to deliver the message. You can also route Nostr traffic through Tor for additional network-level privacy.",
-      },
-      {
         q: "What is the difference between the internet gateway and the mesh bridge?",
-        a: "Both use the internet to extend the mesh, but they do different jobs. The internet gateway lends your connection to a nearby offline phone so it can still reach the location channels. The mesh bridge links your area's public #bluetooth chat with another Bluetooth crowd that is out of radio range, over the internet, so two separated groups share one conversation. Both are off by default, both only ever touch public traffic and never your DMs, and each has its own switch in Settings. A per-message 'nearby only' control keeps any single bridged message off the internet.",
+        a: (
+          <>
+            Both use the internet to extend the mesh, but they do different jobs.
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
+              <li>
+                <strong>Internet gateway:</strong> lends your connection to a nearby offline phone
+                so it can still reach the location channels.
+              </li>
+              <li>
+                <strong>Mesh bridge:</strong> links your area&apos;s public #bluetooth chat with
+                another Bluetooth crowd that is out of radio range, so two separated groups share
+                one conversation.
+              </li>
+            </ul>
+            Both are off by default, both only ever touch public traffic and never your DMs, and
+            each has its own switch in Settings. A per-message &quot;nearby only&quot; control keeps
+            any single bridged message off the internet.
+          </>
+        ),
       },
       {
         q: "Can I run my own Nostr relay?",
         a: (
           <>
-            Yes, and Airhop's custom relay support is built for it. A relay is just a small
+            Yes, and Airhop&apos;s custom relay support is built for it. A relay is just a small
             always-on server, and a 1 GB VPS runs a personal or small-community one for a few
             dollars a month. Popular open-source options are{" "}
             <TextLink href="https://github.com/hoytech/strfry">strfry</TextLink> (fast, C++),
             nostr-rs-relay (lightweight, Rust and SQLite), and{" "}
             <TextLink href="https://github.com/fiatjaf/khatru">khatru</TextLink> (a Go framework
-            from Nostr's creator, for building your own). If you would rather not touch a terminal,
-            the <TextLink href="https://apps.umbrel.com/app/nostr-relay">Umbrel</TextLink> and
-            Start9 app stores install a relay in one click on a home server. One requirement: Airhop
-            accepts only secure public relays, so put yours behind a domain with TLS (a reverse
-            proxy like Caddy, or a Cloudflare Tunnel) and reach it at wss://your-relay.example.com.
-            Plain ws://, IP addresses, and local names are rejected, the same bar other Nostr
-            clients and bitchat use. Then add the URL under Network &amp; relays → Custom relays.
+            from Nostr&apos;s creator, for building your own). If you would rather not touch a
+            terminal, the <TextLink href="https://apps.umbrel.com/app/nostr-relay">Umbrel</TextLink>{" "}
+            and Start9 app stores install a relay in one click on a home server.
+            <br />
+            <br />
+            <strong>One requirement: Airhop accepts only secure public relays.</strong> Put yours
+            behind a domain with TLS (a reverse proxy like Caddy, or a Cloudflare Tunnel) and reach
+            it at wss://your-relay.example.com. Plain ws://, IP addresses, and local names are
+            rejected, the same bar other Nostr clients and bitchat use. Then add the URL under
+            Settings, Network &amp; relays, Custom relays.
+            <br />
+            <br />
             Custom relays carry location channels and the mesh bridge; DMs and private channels
             always use the built-in message relays.
           </>
@@ -497,7 +600,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
               </TextLink>
               : yes.
             </strong>
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>Direct messages:</strong>{" "}
                 <TextLink href="https://noiseprotocol.org/noise.html">Noise XX</TextLink> with{" "}
@@ -528,18 +631,17 @@ export const FAQ_SECTIONS: FaqSection[] = [
                 rotates.
               </li>
             </ul>
-            The exceptions are attachments posted to the public Bluetooth room, which are signed
-            rather than encrypted for bitchat compatibility (nobody can forge or alter one, but any
-            device relaying it can open it), live voice and live video in a public room, which are
-            broadcast the same way while they run, and public geohash channels, which are readable
-            by design since anyone nearby can join them. Attachments and live streams in a direct
-            message are always sealed in the same Noise session as your text. A broadcast has no
-            single session to seal to, which is why neither media nor live streams are offered in a
-            private channel or group.
+            <strong>The exception is public rooms</strong>, which anyone nearby can join and so are
+            readable by design: #bluetooth, location channels, and the attachments, live voice and
+            live video posted in them. Attachments there are signed rather than encrypted for
+            bitchat compatibility, so nobody can forge or alter one, but any device relaying it can
+            open it. In a direct message, attachments and live streams are sealed in the same Noise
+            session as your text. A broadcast has no single session to seal to, which is why media
+            and live streams are not offered in a private channel or group.
             <br />
             <br />
             <strong>Anonymous: partially.</strong>
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>Fully anonymous:</strong> no phone number, email, or sign-up. Your identity
                 is a key pair generated on-device, and nothing registers anywhere.
@@ -603,9 +705,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
               There is no sign-up, no email, no phone number, and nothing that registers with any
               server.
             </strong>{" "}
-            This means Airhop can be used as a burner app. Your identity lives only on your device,
-            so deleting the app erases it, and the next identity you generate has no link to the old
-            one.
+            Your identity lives only on your device, so deleting the app erases it, and the next
+            identity you generate has no link to the old one.
           </>
         ),
       },
@@ -616,16 +717,49 @@ export const FAQ_SECTIONS: FaqSection[] = [
             No. Your identity is your private key, and everything you post publicly is
             Ed25519-signed. Every phone checks the signature against your key before showing or
             acting on anything, so a forged packet claiming to be from you is dropped. A direct
-            message is authenticated by the encrypted session it travels in instead. Airhop names
-            come from your public key, so no Airhop user can take yours. A bitchat user can pick any
-            nickname, so public messages show a short suffix from the sender's ID to tell
-            look-alikes apart. Noise XX mutual authentication prevents man-in-the-middle attacks on
-            direct message sessions.
+            message is authenticated by the encrypted session it travels in instead, and Noise XX
+            mutual authentication stops anyone sitting in the middle of that session.
+            <br />
+            <br />
+            Airhop names come from your public key, so no Airhop user can take yours. A bitchat user
+            can pick any nickname, so public messages show a short suffix from the sender&apos;s ID
+            to tell look-alikes apart.
             <br />
             <br />
             For contacts you want to fully trust, scan their QR code in person, or check safety
-            codes over a call: each of you reads your own six words, and the other checks them
+            codes over a phone call: each of you reads your own six words, and the other checks them
             against Their code. Either marks them verified on your own phone.
+          </>
+        ),
+      },
+      {
+        q: "How strong is Airhop's encryption, and what about quantum computers?",
+        a: (
+          <>
+            Airhop uses well-studied, standard cryptography rather than anything invented for it:
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
+              <li>
+                <strong>Handshake:</strong> the Noise XX protocol with X25519, also used by
+                WireGuard and WhatsApp.
+              </li>
+              <li>
+                <strong>Messages:</strong> ChaCha20-Poly1305, which encrypts and seals each message
+                so any change is caught.
+              </li>
+              <li>
+                <strong>Forward secrecy:</strong> the Double Ratchet, also used by Signal and
+                WhatsApp, so a key leaked later cannot open messages already sent.
+              </li>
+              <li>
+                <strong>Signatures:</strong> Ed25519, which proves who sent a message.
+              </li>
+            </ul>
+            None of these has a known practical attack. The open question for the whole industry is
+            a future quantum computer, which could break today's elliptic-curve keys, and the worry
+            is traffic recorded now and decrypted later. That is why Signal, Apple and Cloudflare
+            are adding post-quantum key exchange, and why Airhop plans to move its handshake to{" "}
+            <TextLink href="https://signal.org/docs/specifications/pqxdh/">PQXDH</TextLink>, which
+            pairs X25519 with the post-quantum ML-KEM.
           </>
         ),
       },
@@ -647,10 +781,13 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <strong>Message history is different.</strong> It sits in the app's own storage,
             protected by the operating system sandbox and whole-device encryption rather than a
             separate app-level cipher, so somebody holding your unlocked phone can read your chats
-            the way they could read any other app's, unless you turn on Lock Airhop in Settings,
-            Privacy &amp; security, which asks for your screen lock to open the app. Delete a
-            conversation at any time, empty everything with panic wipe, or set Disappearing messages
-            for a chat, or as the default for new chats, to clear messages after 1, 7 or 30 days.
+            the way they could read any other app&apos;s. Lock Airhop in Settings, Privacy &amp;
+            security closes that gap by asking for your screen lock to open the app.
+            <br />
+            <br />
+            To clear history, delete a conversation at any time, empty everything with panic wipe,
+            or set Disappearing messages for a chat, or as the default for new chats, to clear
+            messages after 1, 7 or 30 days.
             <br />
             <br />
             The wallet is stricter still, because coins are bearer instruments: its storage is a
@@ -751,7 +888,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             <br />
             <strong>What it cannot reach:</strong>
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>Messages already delivered. Those are on other people's phones.</li>
               <li>
                 Anything you published over the internet. Your old identity and its messages stay on
@@ -780,20 +917,39 @@ export const FAQ_SECTIONS: FaqSection[] = [
     heading: "Everyday use",
     questions: [
       {
+        q: "Can I change my username?",
+        a: (
+          <>
+            No. Your name, like{" "}
+            <code dir="ltr" className={CODE}>
+              swift-falcon-6925
+            </code>
+            , is worked out from your public key, so every phone that sees you computes the same one
+            and nobody else can claim it. That is what makes it hard to impersonate you. Moving to a
+            new phone keeps it. The only way to get a new name is a new identity: panic wipe, or
+            delete and reinstall the app, which also starts your contacts and chats over.
+          </>
+        ),
+      },
+      {
         q: "Will it drain my battery?",
         a: (
           <>
             It uses more than an app sitting idle and far less than maps or video. Airhop stays on
             Bluetooth Low Energy, which listens and announces in short bursts and lets the radio
             sleep in between, and it slows its own announcements down once it can hear other
-            devices. Relaying for other people costs a little more.{" "}
+            devices. Relaying for other people costs a little more.
+            <br />
+            <br />
             <strong>It also works less hard when you are not watching:</strong> put your phone in
             your pocket and Airhop drops to a short look around every half a minute instead of
             listening continuously, and it turns down further as the battery gets low. Plugging it
             in brings back full speed only while the app is open. On an iPhone, iOS throttles
             background Bluetooth by itself as well. Most of a day's saving comes from this
             background slowdown, and none of it changes how the mesh works: messages still arrive,
-            people are still found, the radio just looks less often.{" "}
+            people are still found, the radio just looks less often.
+            <br />
+            <br />
             <strong>
               If you want it to stop entirely, set your status to Away on the You tab:
             </strong>{" "}
@@ -812,14 +968,26 @@ export const FAQ_SECTIONS: FaqSection[] = [
             up instead of a few seconds. The note exists only so that slowness is explainable,
             because a radar that takes a while to fill looks identical to one that is not working.{" "}
             <strong>Charging the phone or turning Battery Saver off clears it,</strong> and it
-            disappears on its own once the battery recovers. There is nothing to tap and nothing to
-            fix.
+            disappears on its own once the battery recovers.
           </>
         ),
       },
       {
         q: "Why is there a notification that stays up?",
-        a: "On Android, that notification is what keeps the mesh alive after you leave the app. Without it the system would suspend Airhop within minutes and you would stop receiving anything. It has a Stop mesh button that shuts the radios down cleanly and takes the notification with it; reopening the app then shows the mesh paused, with a Resume button. To quiet or hide it, use Background notification in Settings, Privacy & security, and message alerts stay on. On Android 14 and later you can also swipe it away. iPhones have no equivalent notification, because iOS keeps Bluetooth apps alive differently.",
+        a: (
+          <>
+            On Android, that notification is what keeps the mesh alive after you leave the app.
+            Without it the system would suspend Airhop within minutes and you would stop receiving
+            anything. It has a Stop mesh button that shuts the radios down cleanly and takes the
+            notification with it; reopening the app then shows the mesh paused, with a Resume
+            button.
+            <br />
+            <br />
+            To quiet or hide it, use Background notification in Settings, Privacy &amp; security,
+            and message alerts stay on. On Android 14 and later you can also swipe it away. iPhones
+            have no equivalent notification, because iOS keeps Bluetooth apps alive differently.
+          </>
+        ),
       },
       {
         q: "Why does a messenger ask for my location?",
@@ -842,7 +1010,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
         q: "What else does it ask permission for?",
         a: (
           <>
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>Bluetooth and nearby devices:</strong> to find and talk to peers. The one it
                 cannot work without.
@@ -909,7 +1077,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             <br />
             Three words come up throughout this section.
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>Coins:</strong> the money sitting in your wallet.
               </li>
@@ -934,10 +1102,10 @@ export const FAQ_SECTIONS: FaqSection[] = [
             floor with nobody watching, and anyone can bring them back to the desk for cash.
             <br />
             <br />
-            <strong>Airhop is a wallet, not a bank.</strong> It holds your coins; it does not issue
-            them. Somebody has to be holding the actual bitcoin, and that is the mint. This is the
-            one trust assumption in the whole system, so Airhop ships with no default mint and never
-            picks one for you.
+            <strong>Airhop is a wallet, not a bank.</strong> Your coins stay on your phone; Airhop
+            does not issue them. Somebody has to be holding the actual bitcoin, and that is the
+            mint. This is the one trust assumption in the whole system, so Airhop ships with no
+            default mint and never picks one for you.
             <br />
             <br />
             What you get in exchange is payments that work with no internet, no account, no ID
@@ -951,8 +1119,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
           <>
             Any Cashu-compatible mint. You add one by pasting its address into the wallet, and
             Airhop checks it is a real mint before saving it.
-            <br />
-            <ul className="my-2 list-disc space-y-1 ps-5">
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>To try it out:</strong>{" "}
                 <TextLink href="https://testnut.cashu.space">testnut.cashu.space</TextLink> is the
@@ -1091,23 +1258,6 @@ export const FAQ_SECTIONS: FaqSection[] = [
         ),
       },
       {
-        q: "Are there fees?",
-        a: (
-          <>
-            Yes, two of them, and neither goes to this project. Handing a payment to someone costs
-            nothing in itself.
-            <br />
-            <br />
-            <strong>Mints:</strong> usually a small fee when coins are swapped. Airhop covers it on
-            your behalf when you send, so "send 100" means they can claim 100, not 97.
-            <br />
-            <br />
-            <strong>Lightning:</strong> deposits and withdrawals pay normal routing fees. You see
-            the estimate before confirming, and any unused reserve is returned.
-          </>
-        ),
-      },
-      {
         q: "Why does Airhop say my balance is split across mints?",
         a: (
           <>
@@ -1141,6 +1291,23 @@ export const FAQ_SECTIONS: FaqSection[] = [
             relays and anyone watching can see that one identity paid another, and how much. If they
             have not published nutzap details, Airhop falls back to an encrypted Nostr message
             instead and tells you which of the two happened.
+          </>
+        ),
+      },
+      {
+        q: "Are there fees?",
+        a: (
+          <>
+            Yes, two of them, and neither goes to this project. Handing a payment to someone costs
+            nothing in itself.
+            <br />
+            <br />
+            <strong>Mints:</strong> usually a small fee when coins are swapped. Airhop covers it on
+            your behalf when you send, so "send 100" means they can claim 100, not 97.
+            <br />
+            <br />
+            <strong>Lightning:</strong> deposits and withdrawals pay normal routing fees. You see
+            the estimate before confirming, and any unused reserve is returned.
           </>
         ),
       },
@@ -1199,32 +1366,6 @@ export const FAQ_SECTIONS: FaqSection[] = [
             all; and coins somebody gave you that you never refreshed, since those carry the
             sender's secrets until they are swapped. The wallet shows exactly how much falls into
             that second category.
-          </>
-        ),
-      },
-    ],
-  },
-  {
-    heading: "AI assistant",
-    questions: [
-      {
-        q: "What is the offline AI assistant?",
-        a: (
-          <>
-            It is a small language model that runs entirely on your phone, so you can ask it things
-            when there is no signal at all: first aid, navigation, general knowledge. It is
-            optional, and nothing happens until you choose a model. Nothing is sent anywhere, there
-            is no API key, and no server sees the question or the answer. Conversation history stays
-            on the device with everything else.
-            <br />
-            <br />
-            <strong>Airhop does not ship a model of its own.</strong> The app lists a few small
-            open-weight models (roughly 1 to 3 billion parameters, in GGUF format) with the size and
-            memory each one needs, and downloads the one you pick from{" "}
-            <TextLink href="https://huggingface.co">Hugging Face</TextLink>. That download is the
-            only part that needs internet, and it happens once. The flow is the same on iOS and
-            Android, and the app blocks a download outright if the device does not have the memory
-            or storage to run it.
           </>
         ),
       },

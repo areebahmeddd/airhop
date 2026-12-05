@@ -1,6 +1,7 @@
 import CardTexture from "@/components/ui/CardTexture";
 import LeaderLabel from "@/components/ui/LeaderLabel";
 import SectionHeader from "@/components/ui/SectionHeader";
+import SwipeHint from "@/components/ui/SwipeHint";
 import { useInView } from "@/hooks/useInView";
 import { useDirection, useT, type TranslationKey } from "@/i18n";
 import { REPO_LINKS } from "@/lib/links";
@@ -105,17 +106,11 @@ export default function HowItWorks() {
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.25, ease: "easeOut" }}
           className="mx-auto mt-4 max-w-6xl select-none"
         >
-          <p
-            dir="ltr"
-            className="label text-secondary mb-2 text-center text-[10px] font-semibold tracking-widest lg:hidden"
-          >
-            <span aria-hidden="true">&#8592;</span> <bdi>{T("home.how.swipe")}</bdi>{" "}
-            <span aria-hidden="true">&#8594;</span>
-          </p>
+          <SwipeHint />
 
           <div className="border-line bg-card overflow-hidden rounded-2xl border">
             <div className="border-line border-b px-6 py-3 select-none">
@@ -134,54 +129,50 @@ export default function HowItWorks() {
               >
                 <style>{`
                   @keyframes blePathFlow { to { stroke-dashoffset: -40; } }
-                  .ble-f { stroke-dasharray: 1 9; stroke-linecap: round; animation: blePathFlow 6s linear infinite; }
-                  .ble-r { stroke-dasharray: 1 9; stroke-linecap: round; animation: blePathFlow 8s linear infinite reverse; }
+                  .ble-f { stroke-dasharray: 5 3; animation: blePathFlow 6s linear infinite; }
+                  .ble-r { stroke-dasharray: 3 7; animation: blePathFlow 8s linear infinite reverse; }
                 `}</style>
 
                 <path
-                  d="M 185,187 Q 285,92 385,187"
+                  d="M 191,184 H 379"
                   fill="none"
                   stroke={ink}
-                  strokeWidth="2.5"
+                  strokeWidth="2"
                   className="ble-f"
                 />
                 <path
-                  d="M 185,193 Q 285,292 385,193"
+                  d="M 191,196 H 379"
                   fill="none"
                   stroke={mute}
-                  strokeWidth="2"
+                  strokeWidth="1.5"
                   className="ble-r"
                 />
                 <path
-                  d="M 465,187 Q 565,92 665,187"
+                  d="M 471,184 H 659"
                   fill="none"
                   stroke={ink}
-                  strokeWidth="2.5"
+                  strokeWidth="2"
                   className="ble-f"
                 />
                 <path
-                  d="M 465,193 Q 565,292 665,193"
+                  d="M 471,196 H 659"
                   fill="none"
                   stroke={mute}
-                  strokeWidth="2"
+                  strokeWidth="1.5"
                   className="ble-r"
                 />
 
                 {!reduceMotion && (
                   <>
                     <circle r="3.5" fill={ink}>
-                      <animateMotion
-                        dur="1.8s"
-                        repeatCount="indefinite"
-                        path="M 185,187 Q 285,92 385,187"
-                      />
+                      <animateMotion dur="1.8s" repeatCount="indefinite" path="M 191,184 H 379" />
                     </circle>
                     <circle r="3.5" fill={ink}>
                       <animateMotion
                         dur="1.8s"
                         repeatCount="indefinite"
                         begin="0.9s"
-                        path="M 465,187 Q 565,92 665,187"
+                        path="M 471,184 H 659"
                       />
                     </circle>
                   </>
@@ -236,7 +227,7 @@ export default function HowItWorks() {
 
                 <rect
                   x="204"
-                  y="103"
+                  y="150"
                   width="162"
                   height="16"
                   rx="2"
@@ -246,7 +237,7 @@ export default function HowItWorks() {
                 />
                 <text
                   x="285"
-                  y="114"
+                  y="161"
                   textAnchor="middle"
                   fontSize="8"
                   fontFamily="JetBrains Mono, monospace"
@@ -389,7 +380,7 @@ export default function HowItWorks() {
               </svg>
             </div>
 
-            <div className="divide-line border-line grid grid-cols-2 divide-x divide-y border-t select-none sm:grid-cols-4 sm:divide-y-0">
+            <div className="divide-line border-line grid grid-cols-2 divide-x divide-y border-t select-none sm:grid-cols-4 sm:divide-y-0 max-sm:[&>:nth-child(2)]:border-e-0 max-sm:[&>:nth-child(3)]:border-b-0">
               <div className="text-secondary mono flex items-center justify-center gap-2.5 px-4 py-4 text-[11px]">
                 <span className="border-ink bg-card h-3 w-3 shrink-0 rounded-full border-2" />
                 <span>{T(LEGEND_KEYS[0])}</span>
@@ -402,7 +393,7 @@ export default function HowItWorks() {
                     x2="32"
                     y2="4"
                     stroke={ink}
-                    strokeWidth="1.5"
+                    strokeWidth="2"
                     strokeDasharray="5 3"
                   />
                 </svg>
@@ -417,7 +408,7 @@ export default function HowItWorks() {
                     y2="4"
                     stroke={mute}
                     strokeWidth="1.5"
-                    strokeDasharray="3 6"
+                    strokeDasharray="3 7"
                   />
                 </svg>
                 <span>{T(LEGEND_KEYS[2])}</span>

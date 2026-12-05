@@ -1790,7 +1790,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "返回",
-  "settings.coming_soon": "即将推出",
   "settings.opens_externally": "{label}，在应用外打开",
   "settings.peer_id": "节点 ID",
   "settings.share_peer_id": "分享你的节点 ID",
@@ -1831,7 +1830,6 @@ export const strings: Strings = {
   "settings.group.internet": "互联网",
   "settings.group.nearby": "附近",
   "settings.group.sync": "同步",
-  "settings.group.features": "功能",
   "settings.group.messages": "消息",
   "settings.group.local": "本地",
   "settings.group.media": "媒体",
@@ -1891,8 +1889,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "撤回发送",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "钱包",
   "settings.general.undo_a11y": "撤回发送：{value}",
   "settings.general.quality_a11y": "把上传质量设为 {value}",
   "settings.general.undo_desc":
@@ -1911,12 +1907,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "细节与速度兼顾",
   "settings.general.quality_high": "高",
   "settings.general.quality_high_desc": "保留最多细节",
-  "settings.general.feature_wallet_desc": "通过网状网络点对点发送 Cashu ecash",
-  "settings.general.feature_wallet_a11y": "钱包（始终开启）",
-  "settings.general.feature_ai_desc": "私密的设备端助手，不发起任何网络请求",
-  "settings.general.feature_feeds": "信息流",
-  "settings.general.feature_feeds_desc":
-    "阅读 Bluesky 和 Mastodon 的信息流并发帖",
   "settings.general.show_media": "自动显示媒体",
   "settings.general.show_media_desc":
     "照片和视频直接出现在聊天里，或者点一下才显示",

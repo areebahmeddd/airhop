@@ -1984,7 +1984,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Bumalik",
-  "settings.coming_soon": "Malapit nang dumating",
   "settings.opens_externally": "{label}, bumubukas sa labas ng app",
   "settings.peer_id": "Peer ID",
   "settings.share_peer_id": "Ibahagi ang iyong peer ID",
@@ -2030,7 +2029,6 @@ export const strings: Strings = {
   "settings.group.internet": "Internet",
   "settings.group.nearby": "Sa malapit",
   "settings.group.sync": "Sync",
-  "settings.group.features": "Mga Feature",
   "settings.group.messages": "Mga Mensahe",
   "settings.group.local": "Lokal",
   "settings.group.media": "Media",
@@ -2098,8 +2096,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "I-undo ang pagpapadala",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "Wallet",
   "settings.general.undo_a11y": "I-undo ang pagpapadala: {value}",
   "settings.general.quality_a11y": "Itakda ang kalidad ng upload sa {value}",
   "settings.general.undo_desc":
@@ -2120,14 +2116,6 @@ export const strings: Strings = {
   "settings.general.quality_high": "Mataas",
   "settings.general.quality_high_desc":
     "Pinapanatili ang pinakamaraming detalye",
-  "settings.general.feature_wallet_desc":
-    "Magpadala ng Cashu ecash nang peer to peer sa mesh",
-  "settings.general.feature_wallet_a11y": "Wallet (laging naka-on)",
-  "settings.general.feature_ai_desc":
-    "Pribadong katulong sa device, walang tawag sa network",
-  "settings.general.feature_feeds": "Mga Feed",
-  "settings.general.feature_feeds_desc":
-    "Magbasa at mag-post sa mga feed ng Bluesky at Mastodon",
   "settings.general.show_media": "Awtomatikong ipakita ang media",
   "settings.general.show_media_desc":
     "Lumilitaw sa chat ang mga larawan at video, o naghihintay sa likod ng isang tap",

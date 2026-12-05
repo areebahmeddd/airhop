@@ -89,7 +89,7 @@ export default function LanguagePicker() {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={panelId}
-        className="border-line bg-inner text-secondary hover:border-line-strong hover:text-ink active:bg-hover flex h-7 items-center gap-1.5 rounded-full border ps-2.5 pe-1.5 font-mono text-[10px] font-semibold tracking-[0.18em] transition-colors duration-150"
+        className="border-line bg-inner text-secondary hover:border-line-strong hover:text-ink active:bg-hover relative flex h-7 items-center gap-1.5 rounded-full border ps-2.5 pe-1.5 font-mono text-[10px] font-semibold tracking-[0.18em] transition-colors duration-150 after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']"
       >
         <Languages size={12} aria-hidden="true" />
         <span className="sr-only">{T("settings.language.label")}</span>

@@ -1918,7 +1918,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "戻る",
-  "settings.coming_soon": "近日対応",
   "settings.opens_externally": "{label}、アプリの外で開きます",
   "settings.peer_id": "ピアID",
   "settings.share_peer_id": "自分のピアIDを共有",
@@ -1962,7 +1961,6 @@ export const strings: Strings = {
   "settings.group.internet": "インターネット",
   "settings.group.nearby": "近く",
   "settings.group.sync": "同期",
-  "settings.group.features": "機能",
   "settings.group.messages": "メッセージ",
   "settings.group.local": "ローカル",
   "settings.group.media": "メディア",
@@ -2024,8 +2022,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "送信の取り消し",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "ウォレット",
   "settings.general.undo_a11y": "送信の取り消し: {value}",
   "settings.general.quality_a11y": "アップロード品質を{value}に設定",
   "settings.general.undo_desc":
@@ -2044,14 +2040,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "画質と速度のバランス",
   "settings.general.quality_high": "高",
   "settings.general.quality_high_desc": "最も多くのディテールを保ちます",
-  "settings.general.feature_wallet_desc":
-    "メッシュ経由で端末間に直接Cashuのecashを送ります",
-  "settings.general.feature_wallet_a11y": "ウォレット（常時オン）",
-  "settings.general.feature_ai_desc":
-    "端末内で完結するプライベートなアシスタントで、ネットワーク通信はありません",
-  "settings.general.feature_feeds": "フィード",
-  "settings.general.feature_feeds_desc":
-    "BlueskyとMastodonのフィードを読み、投稿します",
   "settings.general.show_media": "メディアを自動表示",
   "settings.general.show_media_desc":
     "写真と動画をチャットに表示するか、タップするまで隠しておきます",

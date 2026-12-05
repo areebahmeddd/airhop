@@ -124,8 +124,7 @@ export const strings: Strings = {
   "onboarding.transfer.receiving": "গ্রহণ করা হচ্ছে {percent}%",
   "onboarding.transfer.saving": "এই ফোনে সংরক্ষণ করা হচ্ছে",
   "onboarding.transfer.releasing": "পুরোনো ফোনে শেষ করা হচ্ছে",
-  "onboarding.transfer.keep_open":
-    "এটি শেষ না হওয়া পর্যন্ত দুটি ফোনই খোলা রাখুন।",
+  "onboarding.transfer.keep_open": "এটি শেষ না হওয়া পর্যন্ত দুটি ফোনই খোলা রাখুন।",
   "onboarding.transfer.check_title": "পুরোনো ফোনটি দেখুন",
   "onboarding.transfer.check_body":
     "সবকিছু এই ফোনে চলে এসেছে। এগোনোর আগে নিশ্চিত হন যে পুরোনো ফোনে দেখাচ্ছে সেটি মুছে ফেলা হয়েছে, অথবা সেখানে “এই ফোন মুছুন” বেছে নিন।",
@@ -170,8 +169,7 @@ export const strings: Strings = {
   "permission.bluetooth.label": "ব্লুটুথের অনুমতি",
   "permission.bluetooth.purpose": "মেশে কাছের ডিভাইস খুঁজে পেতে",
   "permission.location.label": "অবস্থানের অনুমতি",
-  "permission.location.purpose":
-    "ব্লুটুথের সীমার বাইরে অবস্থান চ্যানেলে পৌঁছাতে",
+  "permission.location.purpose": "ব্লুটুথের সীমার বাইরে অবস্থান চ্যানেলে পৌঁছাতে",
   "permission.open_settings": "সেটিংস খুলুন",
   "permission.not_now": "এখন নয়",
   "permission.blocked_title": "{label} বন্ধ",
@@ -201,8 +199,7 @@ export const strings: Strings = {
   "chat.channels.default": "ডিফল্ট চ্যানেল",
   "chat.channels.yours": "আপনার চ্যানেল",
   "chat.channels.none": "এখনো কোনো চ্যানেল নেই",
-  "chat.channels.none_hint":
-    "যোগ দিতে বা নতুন তৈরি করতে উপরের {plus} ট্যাপ করুন।",
+  "chat.channels.none_hint": "যোগ দিতে বা নতুন তৈরি করতে উপরের {plus} ট্যাপ করুন।",
   "chat.channels.none_desc":
     "এখনো কোনো চ্যানেল নেই। যোগ দিতে বা নতুন তৈরি করতে হেডারের যোগ বোতামটি ব্যবহার করুন।",
   "chat.channels.show_fewer": "কম ডিফল্ট চ্যানেল দেখান",
@@ -277,14 +274,12 @@ export const strings: Strings = {
     "লিঙ্ক আছে এমন যে কেউ যোগ দিতে পারে এমন একটি ঘর। একটি তৈরি করুন, বা পাঠানো লিঙ্ক দিয়ে যোগ দিন।",
   "chat.new.group": "একটি ব্যক্তিগত গ্রুপ তৈরি করুন",
   "chat.new.group_label": "ব্যক্তিগত গ্রুপ",
-  "chat.new.group_desc":
-    "নির্দিষ্ট লোক বেছে নিন। সর্বোচ্চ 16 জন। ব্লুটুথেই থাকে।",
+  "chat.new.group_desc": "নির্দিষ্ট লোক বেছে নিন। সর্বোচ্চ 16 জন। ব্লুটুথেই থাকে।",
   "chat.new.place": "geohash দিয়ে কোনো জায়গায় যান",
   "chat.new.place_label": "কোনো জায়গায় যান",
   "chat.new.place_desc": "geohash দিয়ে যেকোনো জায়গার অবস্থান চ্যানেল খুলুন।",
   "chat.new.reach": "নাগাল",
-  "chat.new.reach_internet":
-    "ব্লুটুথ ও ইন্টারনেটের মাধ্যমে সদস্যদের কাছে পৌঁছায়।",
+  "chat.new.reach_internet": "ব্লুটুথ ও ইন্টারনেটের মাধ্যমে সদস্যদের কাছে পৌঁছায়।",
   "chat.new.reach_mesh": "ব্লুটুথের নাগালে কাজ করে, ইন্টারনেটে নয়।",
   "chat.new.reach_internet_desc":
     "ইন্টারনেটের মাধ্যমেও সদস্যদের কাছে পৌঁছায়। রিলে দেখতে পায় চ্যানেলটি সক্রিয়, কখনোই এর বার্তা বা কারা আছে তা নয়।",
@@ -308,8 +303,7 @@ export const strings: Strings = {
   // ---- Chats: join by link ----
   "chat.join.title": "লিঙ্ক দিয়ে যোগ দিন",
   "chat.join.not_airhop": "ওটি Airhop-এর লিঙ্ক নয়।",
-  "chat.join.reach_internet":
-    "ব্লুটুথ ও ইন্টারনেটের মাধ্যমে সদস্যদের কাছে পৌঁছায়।",
+  "chat.join.reach_internet": "ব্লুটুথ ও ইন্টারনেটের মাধ্যমে সদস্যদের কাছে পৌঁছায়।",
   "chat.join.reach_mesh": "ব্লুটুথের নাগালেই থাকে।",
   "chat.join.contact_card":
     "একটি পরিচিতি কার্ড। তাদের আপনার পরিচিতিতে যোগ করে চ্যাট খোলে।",
@@ -318,8 +312,7 @@ export const strings: Strings = {
     "পরিচিতি কার্ডটি তার নিজের কী-র সঙ্গে মেলে না, তাই এটি যোগ করা হয়নি। তাদের নতুন একটি পাঠাতে বলুন।",
   "chat.join.paste": "ক্লিপবোর্ড থেকে পেস্ট করুন",
   "chat.join.join": "যোগ দিন",
-  "chat.join.public_channel":
-    "প্রকাশ্য চ্যানেল {name}। কাছের যে কেউ পড়তে পারে।",
+  "chat.join.public_channel": "প্রকাশ্য চ্যানেল {name}। কাছের যে কেউ পড়তে পারে।",
   "chat.join.private_channel": "ব্যক্তিগত চ্যানেল {name}। {reach}",
   "chat.join.dm_with": "{name}-এর সঙ্গে ব্যক্তিগত বার্তা।",
   "chat.join.joined_as": "{name} হিসেবে যোগ দিয়েছেন",
@@ -371,8 +364,7 @@ export const strings: Strings = {
     "geohash খুঁজতে: একটি অবস্থান চ্যানেল খুলুন > এর নামে ট্যাপ করুন > সেখান থেকে কপি করুন।",
 
   // ---- Chats: globe picker ----
-  "chat.globe.hint":
-    "ঘোরাতে টানুন · জুম করতে চিমটি দিন · ফোকাস করতে ট্যাপ করুন",
+  "chat.globe.hint": "ঘোরাতে টানুন · জুম করতে চিমটি দিন · ফোকাস করতে ট্যাপ করুন",
   "chat.globe.zoom_in": "ঘর বেছে নিতে জুম ইন করুন",
   "chat.globe.coverage": "{level} · ~{size}",
   "chat.globe.go_to": "{cell}-এ যান",
@@ -485,8 +477,7 @@ export const strings: Strings = {
   "chat.thread.public_channel": "প্রকাশ্য চ্যানেল",
   "chat.thread.notices": "এই চ্যানেলের নোটিশ",
   "chat.thread.invite": "এই চ্যানেলে কাউকে আমন্ত্রণ জানান",
-  "chat.thread.location_off":
-    "অবস্থান বন্ধ · কেবল কাছের মানুষদের কাছে পৌঁছাচ্ছে",
+  "chat.thread.location_off": "অবস্থান বন্ধ · কেবল কাছের মানুষদের কাছে পৌঁছাচ্ছে",
   "chat.thread.not_in_range": "কাছে নেই। ইন্টারনেটে পৌঁছে দেওয়া হচ্ছে।",
   "chat.thread.not_nearby":
     "কাছে নেই। তারা নাগালে ফিরলে বা অনলাইনে এলে আমরা পৌঁছে দেব।",
@@ -730,8 +721,7 @@ export const strings: Strings = {
   "chat.media.not_saved": "সংরক্ষিত হয়নি",
   "chat.media.cant_open": "ফাইল খোলা যাচ্ছে না",
   "chat.media.no_app": "এই ফাইলটি খুলতে বা ভাগ করতে এই ডিভাইসে কোনো অ্যাপ নেই।",
-  "chat.media.open_failed":
-    "ফাইলটি খোলা গেল না। এটি হয়তো ক্যাশ থেকে মুছে গেছে।",
+  "chat.media.open_failed": "ফাইলটি খোলা গেল না। এটি হয়তো ক্যাশ থেকে মুছে গেছে।",
   "media.blocked.nostr_only":
     "আপনি এই ব্যক্তিকে কেবল একটি রিলের মাধ্যমে চেনেন। কেবল লেখাই পাওয়া যায়। ছবি, ফাইল ও ভয়েস নোটে ব্লুটুথ লাগে।",
   "media.blocked.private_channel":
@@ -781,8 +771,7 @@ export const strings: Strings = {
   "chat.live_video.quality_low": "নিম্ন",
   "chat.live_video.quality_medium": "মাঝারি",
   "chat.live_video.quality_high": "উচ্চ",
-  "chat.live_video.quality_low_hint":
-    "ব্লুটুথে কয়েক হপ দূরের মানুষের কাছে পৌঁছায়",
+  "chat.live_video.quality_low_hint": "ব্লুটুথে কয়েক হপ দূরের মানুষের কাছে পৌঁছায়",
   "chat.live_video.quality_medium_hint":
     "আরও স্পষ্ট, Wi-Fi Aware বা একই Wi-Fi-এ থাকা দর্শকদের জন্য",
   "chat.live_video.quality_high_hint":
@@ -820,8 +809,7 @@ export const strings: Strings = {
   "chat.perm.video_note_purpose": "ভিডিও নোট রেকর্ড করতে",
   "chat.perm.live_video_purpose": "লাইভে যেতে",
   "chat.perm.recording_stopped": "রেকর্ডিং থেমেছে",
-  "chat.perm.record_failed":
-    "রেকর্ডিং শুরু করা গেল না। মাইক্রোফোনের অনুমতি দেখুন।",
+  "chat.perm.record_failed": "রেকর্ডিং শুরু করা গেল না। মাইক্রোফোনের অনুমতি দেখুন।",
 
   // ---- Chats: ecash in a thread ----
   "chat.ecash.claimed": "নেওয়া হয়েছে",
@@ -978,8 +966,7 @@ export const strings: Strings = {
   "chat.search.no_links": "এখনো কোনো লিঙ্ক নেই",
   "chat.search.no_ecash": "এখনো কোনো ecash নেই",
   "chat.search.no_photos_matching": "“{query}”-এর সঙ্গে মেলে এমন কোনো ছবি নেই",
-  "chat.search.no_videos_matching":
-    "“{query}”-এর সঙ্গে মেলে এমন কোনো ভিডিও নেই",
+  "chat.search.no_videos_matching": "“{query}”-এর সঙ্গে মেলে এমন কোনো ভিডিও নেই",
   "chat.search.no_audio_matching": "“{query}”-এর সঙ্গে মেলে এমন কোনো অডিও নেই",
   "chat.search.no_documents_matching":
     "“{query}”-এর সঙ্গে মেলে এমন কোনো নথি নেই",
@@ -1057,15 +1044,13 @@ export const strings: Strings = {
   "mesh.banner.identity_elsewhere":
     "আপনার পরিচয় অন্য একটি ফোনেও আছে · যেটি ব্যবহার করেন না সেটি মুছুন",
   "mesh.banner.wifi_off": "Wi-Fi বন্ধ · বড় ফাইল ধীরে যায়",
-  "mesh.banner.clock_skew":
-    "এই ফোনের ঘড়ি ভুল · তারিখ ও সময় স্বয়ংক্রিয় করুন",
+  "mesh.banner.clock_skew": "এই ফোনের ঘড়ি ভুল · তারিখ ও সময় স্বয়ংক্রিয় করুন",
   "mesh.banner.internet_off": "ইন্টারনেট বন্ধ · কেবল ব্লুটুথ",
   "mesh.banner.relaying": "কাছে কোনো পিয়ার নেই · Nostr দিয়ে পাঠানো হচ্ছে",
   "mesh.banner.tor": "Tor চালু · ইন্টারনেটের যাতায়াত ঘুরিয়ে দেওয়া হচ্ছে",
   "mesh.banner.tor_starting": "Tor চালু হচ্ছে · সংযোগ হচ্ছে",
   "mesh.banner.tor_blocked": "Tor সংযুক্ত হতে পারেনি · মেশ তবুও চলছে",
-  "mesh.banner.gateway":
-    "ইন্টারনেট গেটওয়ে চালু · কাছের পিয়ারদের পার করা হচ্ছে",
+  "mesh.banner.gateway": "ইন্টারনেট গেটওয়ে চালু · কাছের পিয়ারদের পার করা হচ্ছে",
   "mesh.banner.bridge": "মেশ সেতু চালু · প্রকাশ্য চ্যাট যুক্ত",
   "mesh.banner.background_limits": "{brand} পেছনে মেশ থামিয়ে দিতে পারে",
   "mesh.banner.action.turn_on": "চালু করুন",
@@ -1076,8 +1061,7 @@ export const strings: Strings = {
   "mesh.banner.hint.enable_bluetooth": "Android-কে ব্লুটুথ চালু করতে বলে",
   "mesh.banner.hint.location_settings": "সিস্টেমের অবস্থান সেটিংস খোলে",
   "mesh.banner.hint.app_settings": "সিস্টেম সেটিংসে Airhop-এর অনুমতিগুলো খোলে",
-  "mesh.banner.hint.battery_settings":
-    "এই ফোনের পটভূমি কার্যকলাপের সেটিংস খোলে",
+  "mesh.banner.hint.battery_settings": "এই ফোনের পটভূমি কার্যকলাপের সেটিংস খোলে",
   "mesh.banner.hint.tor_settings": "Airhop-এর Tor সেটিংস খোলে",
   "mesh.banner.hint.enable_location":
     "অবস্থানের অনুমতি চায়, অথবা সেটিংসে কীভাবে অনুমতি দেবেন তা বুঝিয়ে দেয়",
@@ -1099,8 +1083,7 @@ export const strings: Strings = {
   "mesh.radar.hint_internet": "বার্তা তবুও ইন্টারনেটে যাতায়াত করে",
   "mesh.radar.hint_turn_on": "পিয়ার খুঁজে পেতে ব্লুটুথ চালু করুন",
   "mesh.radar.hint_allow": "পিয়ার খুঁজে পেতে ব্লুটুথের অনুমতি দিন",
-  "mesh.radar.hint_allow_settings":
-    "পিয়ার খুঁজে পেতে সেটিংসে ব্লুটুথের অনুমতি দিন",
+  "mesh.radar.hint_allow_settings": "পিয়ার খুঁজে পেতে সেটিংসে ব্লুটুথের অনুমতি দিন",
   "mesh.radar.hint_location_permission":
     "Android 11 ও তার আগের সংস্করণে ব্লুটুথে খুঁজতে অবস্থান লাগে",
   "mesh.radar.hint_android_location":
@@ -1112,14 +1095,12 @@ export const strings: Strings = {
   "mesh.radar.sonar_hint": "একবার সোনার ঝাড়ে। খোঁজা এমনিতেই একটানা চলছে।",
   "mesh.radar.paused": "মেশ থেমে আছে · আপনি দূরে",
   "mesh.radar.ring_hint": "বৃত্তে অবস্থান সংকেতের জোর বোঝায়, দূরত্ব নয়",
-  "mesh.radar.set_online":
-    "পিয়ার খুঁজে পেতে প্রোফাইলে নিজের অবস্থা অনলাইন করুন",
+  "mesh.radar.set_online": "পিয়ার খুঁজে পেতে প্রোফাইলে নিজের অবস্থা অনলাইন করুন",
   "mesh.radar.peer_in_range": "{name}, নাগালের মধ্যে",
   "mesh.radar.peer_recent": "{name}, সম্প্রতি দেখা",
   "mesh.radar.relay_in_range": "{name}, রিলে নোড, নাগালের মধ্যে",
   "mesh.radar.relay_recent": "{name}, রিলে নোড, সম্প্রতি দেখা",
-  "mesh.radar.peer_hint":
-    "এই পিয়ারকে বার্তা পাঠানো বা টাকা দেওয়ার বিকল্প খোলে",
+  "mesh.radar.peer_hint": "এই পিয়ারকে বার্তা পাঠানো বা টাকা দেওয়ার বিকল্প খোলে",
 
   // ---- Mesh: peer list ----
   "mesh.peer.none": "কাছে কোনো পিয়ার নেই",
@@ -1172,8 +1153,7 @@ export const strings: Strings = {
     "অফলাইন। আপনি এখনো কাছের মানুষদের টাকা দিতে ও টোকেন পাঠাতে পারেন।",
   "wallet.balance.internet_off":
     "ইন্টারনেট বন্ধ, তাই ওয়ালেট শুধু কাছাকাছি কাজ করে। মিন্টে পৌঁছাতে সেটিংসে {setting} চালু করুন।",
-  "wallet.balance.unconfirmed_note":
-    "{amount} এখনো মিন্টের সঙ্গে নিশ্চিত হয়নি",
+  "wallet.balance.unconfirmed_note": "{amount} এখনো মিন্টের সঙ্গে নিশ্চিত হয়নি",
   "wallet.balance.reserved_note":
     "{amount} পথে থাকা একটি পাঠানোর জন্য সরিয়ে রাখা",
   "wallet.balance.other_mint_note": "{amount} আলাদা একটি মিন্ট অ্যাকাউন্টে",
@@ -1189,8 +1169,7 @@ export const strings: Strings = {
   "wallet.choose.scan": "QR কোড স্ক্যান করুন",
   "wallet.choose.scan_desc": "যেকোনো ওয়ালেটের Cashu টোকেন",
   "wallet.choose.topup": "Lightning দিয়ে টপ আপ",
-  "wallet.choose.topup_desc":
-    "যেকোনো Lightning ওয়ালেট থেকে ইনভয়েস পরিশোধ করুন",
+  "wallet.choose.topup_desc": "যেকোনো Lightning ওয়ালেট থেকে ইনভয়েস পরিশোধ করুন",
   "wallet.choose.token": "টোকেন তৈরি করুন",
   "wallet.choose.token_desc": "শেয়ার করুন বা QR কোড দেখান, অফলাইনেও",
   "wallet.choose.zap": "Nostr পরিচিতিকে zap পাঠান",
@@ -1363,8 +1342,7 @@ export const strings: Strings = {
     "{amount} {unit}-এর এই ইনভয়েসটি মেটান। ওয়ালেট পেমেন্টের দিকে নজর রাখছে আর নিজে থেকেই আপনার ecash ইস্যু করবে।",
   "wallet.ln.expired_body":
     "এই ইনভয়েসের মেয়াদ শেষ। আগেই মিটিয়ে থাকলে ব্যালেন্স নিজে থেকেই জমা হবে।",
-  "wallet.ln.waiting_expires":
-    "পেমেন্টের অপেক্ষায় · {countdown} পরে মেয়াদ শেষ",
+  "wallet.ln.waiting_expires": "পেমেন্টের অপেক্ষায় · {countdown} পরে মেয়াদ শেষ",
   "wallet.ln.withdraw_body":
     "একটি bolt11 ইনভয়েস পেস্ট করুন আর মিন্ট আপনার ecash থেকে সেটি মেটাবে। আগে আপনাকে রাউটিংয়ের জন্য সরিয়ে রাখা অঙ্ক জানানো হয়; রাউটিং যা ব্যবহার করে না তা ব্যালেন্সে ফিরে আসে।",
   "wallet.ln.up_to": "সর্বোচ্চ {amount} {unit}",
@@ -1501,14 +1479,12 @@ export const strings: Strings = {
     "{mints}-এর নাগাল পাওয়া গেল না। বাকি সবই হালনাগাদ।",
   "wallet.refresh.swapped":
     "{amount} {unit} নিশ্চিত হয়ে নতুন ecash-এ বদলানো হয়েছে।",
-  "wallet.refresh.secured":
-    "{amount} {unit} এখন আপনার পুনরুদ্ধার বাক্যের আওতায়।",
+  "wallet.refresh.secured": "{amount} {unit} এখন আপনার পুনরুদ্ধার বাক্যের আওতায়।",
   "wallet.refresh.refused":
     "মিন্ট {amount} {unit} প্রত্যাখ্যান করেছে, তাই তা আপনার ব্যালেন্স থেকে সরানো হয়েছে। টোকেনটি কার্যকলাপে থেকে যায়।",
   "wallet.refresh.still_unconfirmed":
     "{amount} {unit} এখনো মিন্টের অপেক্ষায়, পরে নিশ্চিত হবে।",
-  "wallet.refresh.all_confirmed":
-    "এখানকার সবকিছুই মিন্টের সঙ্গে আগেই নিশ্চিত ছিল।",
+  "wallet.refresh.all_confirmed": "এখানকার সবকিছুই মিন্টের সঙ্গে আগেই নিশ্চিত ছিল।",
   "wallet.pending.reserved_desc":
     "বানানো ও সরিয়ে রাখা, পৌঁছানো নিশ্চিত নয়। মুদ্রাগুলো আপনার ব্যালেন্স থেকে আলাদা রাখা যাতে দুবার খরচ না হয়।",
   "wallet.pending.locked_desc":
@@ -1613,8 +1589,7 @@ export const strings: Strings = {
   "wallet.scan.camera_failed":
     "ক্যামেরা চালু করা গেল না। অন্য ক্যামেরা অ্যাপ বন্ধ করে আবার চেষ্টা করুন।",
   "wallet.scan.close": "স্ক্যানার বন্ধ করুন",
-  "wallet.scan.on_device":
-    "এটি এই ডিভাইসেই পড়া হয়; কিছুই কোথাও পাঠানো হয় না।",
+  "wallet.scan.on_device": "এটি এই ডিভাইসেই পড়া হয়; কিছুই কোথাও পাঠানো হয় না।",
   "wallet.scan.aim_token": "একটি ecash QR কোডের দিকে ধরুন।",
   "wallet.scan.aim_invoice": "একটি Lightning ইনভয়েসের QR কোডের দিকে ধরুন।",
   "wallet.scan.title_token": "ecash স্ক্যান করুন",
@@ -1671,8 +1646,7 @@ export const strings: Strings = {
   "wallet.svc.internet_off_body":
     "সেটিংসে {setting} চালু করুন। কাছাকাছি ecash পাঠানো ও নেওয়া এখনো চলে।",
   "wallet.svc.keys_uncached": "এই মিন্টের কী এই ডিভাইসে জমা নেই।",
-  "wallet.svc.keys_uncached_body":
-    "সেগুলো আনতে অনলাইনে থাকতে একবার ওয়ালেট খুলুন।",
+  "wallet.svc.keys_uncached_body": "সেগুলো আনতে অনলাইনে থাকতে একবার ওয়ালেট খুলুন।",
   "wallet.svc.phrase_invalid": "সেই পুনরুদ্ধার বাক্যটি অকেজো।",
   "wallet.svc.phrase_invalid_body":
     "ভুল বানান বা বাদ পড়া শব্দ আছে কিনা দেখুন। বাক্যটিতে নিজস্ব একটি যাচাই সংখ্যা আছে, তাই একটি শব্দ ভুল হলেই পুরোটা অকেজো।",
@@ -1742,8 +1716,7 @@ export const strings: Strings = {
     "একটি Lightning ইনভয়েসের বিপরীতে ecash ইস্যু করা",
   "wallet.svc.pay_invoice": "একটি Lightning ইনভয়েস মেটানো",
   "wallet.svc.unknown_deposit": "অজানা টপ আপ।",
-  "wallet.svc.invoice_expired_before":
-    "ইনভয়েসটি মেটানোর আগেই মেয়াদ ফুরিয়েছে।",
+  "wallet.svc.invoice_expired_before": "ইনভয়েসটি মেটানোর আগেই মেয়াদ ফুরিয়েছে।",
   "wallet.svc.invoice_expired": "সেই ইনভয়েসের মেয়াদ শেষ।",
   "wallet.svc.invoice_unpaid": "ইনভয়েসটি এখনো মেটানো হয়নি।",
   "wallet.svc.payment_unknown_after":
@@ -1756,8 +1729,7 @@ export const strings: Strings = {
   "wallet.svc.not_an_invoice": "ওটি Lightning ইনভয়েস নয়।",
   "wallet.svc.not_an_invoice_body":
     "lnbc দিয়ে শুরু হওয়া একটি bolt11 ইনভয়েস পেস্ট করুন।",
-  "wallet.svc.insufficient_for_invoice":
-    "এই ইনভয়েসের জন্য যথেষ্ট ব্যালেন্স নেই।",
+  "wallet.svc.insufficient_for_invoice": "এই ইনভয়েসের জন্য যথেষ্ট ব্যালেন্স নেই।",
   "wallet.svc.coins_raced_invoice_body":
     "কিছুই কাটা হয়নি আর ইনভয়েসটিও মেটানো হয়নি। আবার চেষ্টা করুন।",
   "wallet.svc.same_mint": "গন্তব্য হিসেবে অন্য একটি মিন্ট বাছুন।",
@@ -1898,7 +1870,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "ফিরুন",
-  "settings.coming_soon": "শিগগিরই আসছে",
   "settings.opens_externally": "{label}, অ্যাপের বাইরে খোলে",
   "settings.peer_id": "পিয়ার আইডি",
   "settings.share_peer_id": "আপনার পিয়ার আইডি ভাগ করুন",
@@ -1924,16 +1895,14 @@ export const strings: Strings = {
 
   // ---- Settings: hub rows ----
   "settings.section.general": "সাধারণ",
-  "settings.section.general_desc":
-    "ঐচ্ছিক সুবিধা, পাঠানো ফেরানো, মিডিয়া, রিসেট",
+  "settings.section.general_desc": "ঐচ্ছিক সুবিধা, পাঠানো ফেরানো, মিডিয়া, রিসেট",
   "settings.section.privacy": "গোপনীয়তা ও নিরাপত্তা",
   "settings.section.privacy_desc": "Airhop লক, বিজ্ঞপ্তি, ব্লক করা পিয়ার",
   "settings.section.network": "নেটওয়ার্ক ও রিলে",
   "settings.section.network_desc":
     "ইন্টারনেট বিকল্প, Nostr রিলে, bitchat সামঞ্জস্য",
   "settings.section.permissions": "অনুমতি",
-  "settings.section.permissions_desc":
-    "ব্লুটুথ, অবস্থান, বিজ্ঞপ্তি, ক্যামেরা, মাইক",
+  "settings.section.permissions_desc": "ব্লুটুথ, অবস্থান, বিজ্ঞপ্তি, ক্যামেরা, মাইক",
   "settings.section.storage": "সংরক্ষণ ও ডেটা",
   "settings.section.diagnostics": "পরীক্ষা",
 
@@ -1942,7 +1911,6 @@ export const strings: Strings = {
   "settings.group.internet": "ইন্টারনেট",
   "settings.group.nearby": "কাছে",
   "settings.group.sync": "মিলকরণ",
-  "settings.group.features": "সুবিধা",
   "settings.group.messages": "বার্তা",
   "settings.group.local": "স্থানীয়",
   "settings.group.media": "মিডিয়া",
@@ -1970,8 +1938,7 @@ export const strings: Strings = {
   "settings.diag.wifi_unpaired": "কিছুই জোড়া লাগানো নেই",
   "settings.diag.wifi_unknown": "রেডিওর অপেক্ষায়",
   "settings.diag.relays": "Nostr রিলে",
-  "settings.diag.relays_desc":
-    "অবস্থান চ্যানেল ও ইন্টারনেটের নাগালের জন্য ব্যবহৃত",
+  "settings.diag.relays_desc": "অবস্থান চ্যানেল ও ইন্টারনেটের নাগালের জন্য ব্যবহৃত",
   "settings.diag.connected": "যুক্ত",
   "settings.diag.disconnected": "যুক্ত নয়",
   "settings.diag.peer_direct": "সরাসরি সংযোগ",
@@ -1985,15 +1952,13 @@ export const strings: Strings = {
   "settings.diag.gcs_size": "ছাঁকনির আকার",
   "settings.diag.gcs_size_desc": "বাতাসে ছাড়া সবচেয়ে বড় মিলকরণ ছাঁকনি",
   "settings.diag.fpr": "ভুল ইতিবাচকের হার",
-  "settings.diag.fpr_desc":
-    "ছাঁকনি কত ঘন ঘন ভুল করে বলে আমাদের একটি প্যাকেট নেই",
+  "settings.diag.fpr_desc": "ছাঁকনি কত ঘন ঘন ভুল করে বলে আমাদের একটি প্যাকেট নেই",
   "settings.diag.footnote":
     "এখানকার কিছুই বদলানো যায় না। Airhop যাতে bitchat-এর সঙ্গে সামঞ্জস্য রাখে সেজন্য এই মানগুলো নির্দিষ্ট।",
   "settings.diag.share": "ডায়াগনস্টিক শেয়ার করুন",
   "settings.diag.share_desc":
     "বাগ রিপোর্টের জন্য ট্রান্সপোর্ট ও সেটিংসের অবস্থা। কখনও বার্তা, নাম বা কী নয়।",
-  "settings.diag.share_fallback":
-    "শেয়ার খোলা যায়নি। এর বদলে রিপোর্ট কপি হয়েছে।",
+  "settings.diag.share_fallback": "শেয়ার খোলা যায়নি। এর বদলে রিপোর্ট কপি হয়েছে।",
   "settings.section.storage_desc": "ব্যবহার ও ক্যাশ",
   "settings.section.appearance": "চেহারা",
   "settings.section.appearance_desc": "থিম, ফন্ট ও ভাষা",
@@ -2007,8 +1972,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "পাঠানো ফেরান",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "ওয়ালেট",
   "settings.general.undo_a11y": "পাঠানো ফেরান: {value}",
   "settings.general.quality_a11y": "আপলোডের মান {value} করুন",
   "settings.general.undo_desc":
@@ -2027,14 +1990,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "খুঁটিনাটি ও গতির ভারসাম্য",
   "settings.general.quality_high": "উঁচু",
   "settings.general.quality_high_desc": "সবচেয়ে বেশি খুঁটিনাটি রাখে",
-  "settings.general.feature_wallet_desc":
-    "মেশে পিয়ার থেকে পিয়ারে Cashu ecash পাঠান",
-  "settings.general.feature_wallet_a11y": "ওয়ালেট (সবসময় চালু)",
-  "settings.general.feature_ai_desc":
-    "ডিভাইসেই চলা ব্যক্তিগত সহকারী, কোনো নেটওয়ার্ক ডাক নেই",
-  "settings.general.feature_feeds": "ফিড",
-  "settings.general.feature_feeds_desc":
-    "Bluesky ও Mastodon ফিড পড়ুন ও পোস্ট করুন",
   "settings.general.show_media": "মিডিয়া নিজে থেকেই দেখান",
   "settings.general.show_media_desc":
     "ছবি ও ভিডিও চ্যাটেই দেখা যায়, নাকি একটি ট্যাপের পেছনে থাকে",
@@ -2086,8 +2041,7 @@ export const strings: Strings = {
   "settings.security.forward_secrecy_desc":
     "ব্যক্তিগত বার্তায় Double Ratchet সবসময় চালু",
   "settings.security.signed_packets": "সই করা প্যাকেট",
-  "settings.security.signed_packets_desc":
-    "প্রতিটি প্যাকেট Ed25519 দিয়ে সই করা",
+  "settings.security.signed_packets_desc": "প্রতিটি প্যাকেট Ed25519 দিয়ে সই করা",
   "settings.security.hide_previews": "বিজ্ঞপ্তির ঝলক লুকান",
   "settings.security.hide_previews_desc":
     "প্রেরক ও বার্তা লক স্ক্রিন থেকে দূরে রাখে, কারণ সেটি তালা না খুলেই সেগুলো দেখায়",
@@ -2150,8 +2104,7 @@ export const strings: Strings = {
   "settings.network.add_relay": "রিলে যোগ করুন",
   "settings.network.remove_relay": "{url} সরান",
   "settings.network.add_short": "যোগ করুন",
-  "settings.network.relay_duplicate":
-    "সেই রিলেটি ইতিমধ্যেই আপনার তালিকায় আছে।",
+  "settings.network.relay_duplicate": "সেই রিলেটি ইতিমধ্যেই আপনার তালিকায় আছে।",
   "settings.network.relay_invalid":
     "একটি কাজের রিলে হোস্ট লিখুন, যেমন relay.example.com। রিলে আদি পোর্ট ব্যবহার না করলেই কেবল পোর্ট লাগে। IP ঠিকানা ও স্থানীয় নাম চলবে না।",
   "settings.network.lan": "স্থানীয় নেটওয়ার্ক",
@@ -2196,8 +2149,7 @@ export const strings: Strings = {
   "settings.conn.background_off_body":
     "কেবল Airhop খোলা থাকলেই বার্তা পৌঁছাবে, আর এই ফোন কাছের লোকদের জন্য আর পার করবে না। স্থায়ী বিজ্ঞপ্তিটি চলে যাবে।",
   "settings.conn.autostart": "স্বয়ংক্রিয়ভাবে শুরু করুন",
-  "settings.conn.autostart_desc":
-    "আপনার ফোন রিস্টার্ট হওয়ার পর মেশ আবার চালু করে",
+  "settings.conn.autostart_desc": "আপনার ফোন রিস্টার্ট হওয়ার পর মেশ আবার চালু করে",
   "settings.conn.autostart_on_title": "রিস্টার্টের পর Airhop চালু করবেন?",
   "settings.conn.autostart_on_body":
     "আপনার ফোন পরের বার রিস্টার্ট হলে Airhop নিজে থেকেই চালু হয়ে মেশে আবার যুক্ত হবে, এবং তা না হওয়া পর্যন্ত কোনো বিজ্ঞপ্তি দেখাবে না। কিছু ফোন নির্মাতা তাদের নিজস্ব ব্যাটারি সেটিংসেও অনুমতি না দিলে এটি বন্ধ করে দেয়।",
@@ -2205,8 +2157,7 @@ export const strings: Strings = {
   "settings.conn.autostart_off_body":
     "আপনি নিজে না খোলা পর্যন্ত Airhop আপনার ফোন রিস্টার্ট হওয়ার পরও বন্ধ থাকবে।",
   "settings.conn.live_voice": "সরাসরি কথা",
-  "settings.conn.live_voice_desc":
-    "ওয়াকি-টকির মতো কাছের লোকদের সঙ্গে কথা বলুন",
+  "settings.conn.live_voice_desc": "ওয়াকি-টকির মতো কাছের লোকদের সঙ্গে কথা বলুন",
   "settings.conn.live_voice_on_title": "সরাসরি কথা চালু করবেন?",
   "settings.conn.live_voice_on_body":
     "মাইক ধরে রাখলে আপনি বলার সঙ্গে সঙ্গেই আপনার গলা ব্লুটুথের নাগালের সবার কাছে যায়, আর তাদের গলা আপনার ফোনে বাজে। ছেড়ে দিলে একই অডিও ভয়েস নোট হিসেবেও পাঠানো হয়।",
@@ -2235,8 +2186,7 @@ export const strings: Strings = {
   "settings.conn.tor_unavailable": "এই বিল্ডে Tor রাউটিং নেই।",
   "settings.conn.tor_timeout":
     "Tor এখনো যুক্ত হয়নি। এটি চালু থেকে চেষ্টা করে যায়; মেশ ট্যাব জানাবে কখন এটি ঘোরাচ্ছে, বা এই নেটওয়ার্ক এটি আটকাচ্ছে কিনা।",
-  "settings.conn.tor_failed":
-    "Tor চালু করা যায়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।",
+  "settings.conn.tor_failed": "Tor চালু করা যায়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।",
   "settings.conn.tor_bad_bridges":
     "Tor এই ব্রিজ লাইনগুলো ব্যবহার করতে পারেনি। সেগুলো যাচাই করুন, বা অন্য একটি সংযোগ বাছুন।",
   "settings.conn.tor_port_busy":
@@ -2412,14 +2362,12 @@ export const strings: Strings = {
   "settings.transfer.wallet": "ওয়ালেটের ব্যালেন্স",
   "settings.transfer.wallet_desc": "Ecash ও লেনদেনের ইতিহাস",
   "settings.transfer.title": "নতুন ফোনে সরান",
-  "settings.transfer.desc":
-    "আপনার পরিচয়, চ্যাট ও ওয়ালেট অন্য একটি ডিভাইসে সরান",
+  "settings.transfer.desc": "আপনার পরিচয়, চ্যাট ও ওয়ালেট অন্য একটি ডিভাইসে সরান",
   "settings.transfer.intro":
     "নতুন ফোনে Airhop খুলে “অন্য ফোন থেকে আনুন” বেছে নিন। দুটি ফোনই একই Wi-Fi বা হটস্পটে থাকতে হবে, ইন্টারনেট লাগবে না।",
   "settings.transfer.erase_note":
     "নতুন ফোনে সবকিছু পৌঁছালে এই ফোনটি মুছে ফেলা হবে। ছবি ও ফাইল সরানো হয় না।",
-  "settings.transfer.auth_prompt":
-    "আপনার পরিচয় সরাতে নিশ্চিত করুন যে এটি আপনি",
+  "settings.transfer.auth_prompt": "আপনার পরিচয় সরাতে নিশ্চিত করুন যে এটি আপনি",
   "settings.transfer.scan_title": "নতুন ফোনের কোডটি স্ক্যান করুন",
   "settings.transfer.aim": "নতুন ফোনের কোডের দিকে ক্যামেরা ধরুন",
   "settings.transfer.wrong_code":
@@ -2435,8 +2383,7 @@ export const strings: Strings = {
   "settings.transfer.connecting_hint":
     "এই ফোন যদি স্থানীয় নেটওয়ার্কে ডিভাইস খোঁজার অনুমতি চায়, তবে অনুমতি দিন।",
   "settings.transfer.sending": "সরানো হচ্ছে {percent}%",
-  "settings.transfer.keep_open":
-    "এটি শেষ না হওয়া পর্যন্ত দুটি ফোনই খোলা রাখুন।",
+  "settings.transfer.keep_open": "এটি শেষ না হওয়া পর্যন্ত দুটি ফোনই খোলা রাখুন।",
   "settings.transfer.finishing": "নতুন ফোনে শেষ করা হচ্ছে",
   "settings.transfer.erasing": "এই ফোন মোছা হচ্ছে",
   "settings.transfer.done_title": "সরানো হয়েছে",
@@ -2466,8 +2413,7 @@ export const strings: Strings = {
   "settings.qr.saved": "সংরক্ষিত",
   "settings.qr.saved_body": "QR কোড আপনার ছবির লাইব্রেরিতে সংরক্ষিত হয়েছে।",
   "settings.qr.save_failed": "সংরক্ষণ করা গেল না",
-  "settings.qr.save_failed_body":
-    "QR কোডটি সংরক্ষণ করা গেল না। আবার চেষ্টা করুন।",
+  "settings.qr.save_failed_body": "QR কোডটি সংরক্ষণ করা গেল না। আবার চেষ্টা করুন।",
   "settings.qr.share_message": "Airhop-এ আমাকে যোগ করুন",
   "settings.qr.share_body":
     "Airhop-এ আমাকে যোগ করুন — অফলাইন-প্রথম, ব্যক্তিগত মেশ বার্তা।",
@@ -2483,8 +2429,7 @@ export const strings: Strings = {
   "settings.qr.download_short": "QR নামান",
   "settings.qr.show": "QR কোড দেখান",
   "settings.wipe.trigger": "জরুরি মোছা চালু করুন",
-  "settings.wipe.trigger_desc":
-    "নিশ্চিত না করেই সঙ্গে সঙ্গে মুছতে তিনবার ট্যাপ করুন",
+  "settings.wipe.trigger_desc": "নিশ্চিত না করেই সঙ্গে সঙ্গে মুছতে তিনবার ট্যাপ করুন",
   "settings.wipe.title": "জরুরি মোছা",
   "settings.wipe.now": "এখনই মুছুন",
   "settings.wipe.desc": "সব কী, বার্তা ও ecash সঙ্গে সঙ্গে ধ্বংস করে",
@@ -2588,8 +2533,7 @@ export const strings: Strings = {
   // ---- System notifications ----
   "notif.channel.messages": "বার্তা",
   "notif.channel.nearby": "কাছের পিয়ার",
-  "notif.channel.nearby_desc":
-    "মেশ ব্লুটুথের নাগালে লোক পেলে মাঝেমধ্যে একটি খবর।",
+  "notif.channel.nearby_desc": "মেশ ব্লুটুথের নাগালে লোক পেলে মাঝেমধ্যে একটি খবর।",
   "notif.channel.ring": "রিং",
   "notif.channel.ring_desc":
     "আপনি যাদের রিং করার অনুমতি দিয়েছেন তাদের কাছ থেকে সতর্কতা।",
@@ -2829,8 +2773,7 @@ export const plurals: Plurals = {
   },
   "wallet.spent_removed_detail": {
     one: "{count}টি মুদ্রা আগেই খরচ হয়ে গিয়েছিল, আর সেটি সরিয়ে দেওয়া হয়েছে।",
-    other:
-      "{count}টি মুদ্রা আগেই খরচ হয়ে গিয়েছিল, আর সেগুলো সরিয়ে দেওয়া হয়েছে।",
+    other: "{count}টি মুদ্রা আগেই খরচ হয়ে গিয়েছিল, আর সেগুলো সরিয়ে দেওয়া হয়েছে।",
   },
 
   // ---- Settings ----

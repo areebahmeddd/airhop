@@ -84,8 +84,7 @@ export const strings: Strings = {
     "အဆင့်များ: {first}။ {second}။ {third}။ {fourth}။",
   "onboarding.identity.step.x25519": "X25519 အမြဲတမ်းသော့တွဲ ဖန်တီးနေသည်",
   "onboarding.identity.step.ed25519": "Ed25519 လက်မှတ်ထိုးသော့တွဲ ဖန်တီးနေသည်",
-  "onboarding.identity.step.keychain":
-    "သော့များကို စနစ်၏သော့သိမ်းတွင် သိမ်းနေသည်",
+  "onboarding.identity.step.keychain": "သော့များကို စနစ်၏သော့သိမ်းတွင် သိမ်းနေသည်",
   "onboarding.identity.step.peer_id": "လုပ်ဖော်ကိုင်ဖက် ID ကို ထုတ်ယူနေသည်",
 
   // ---- Onboarding: your identity ----
@@ -105,15 +104,13 @@ export const strings: Strings = {
   // ---- Onboarding: transfer from another phone ----
   "onboarding.transfer.title": "အခြားဖုန်းမှ လွှဲပြောင်းပါ",
   "onboarding.transfer.preparing": "ပြင်ဆင်နေသည်",
-  "onboarding.transfer.scan_heading":
-    "ဤကုဒ်ကို သင့်ဖုန်းအဟောင်းဖြင့် စကန်ဖတ်ပါ",
+  "onboarding.transfer.scan_heading": "ဤကုဒ်ကို သင့်ဖုန်းအဟောင်းဖြင့် စကန်ဖတ်ပါ",
   "onboarding.transfer.step_open": "သင့်ဖုန်းအဟောင်းတွင် Airhop ကို ဖွင့်ပါ",
   "onboarding.transfer.step_go": "{tab} သို့သွားပြီး {row} ကို ရွေးပါ",
   "onboarding.transfer.step_scan": "၎င်းကို ဤကုဒ်ဆီ ချိန်ပါ",
   "onboarding.transfer.network_note":
     "ဖုန်းနှစ်လုံးစလုံး တူညီသော Wi-Fi သို့မဟုတ် ဟော့စပေါ့တွင် ရှိရပါမည်။ ဘာမျှ အင်တာနက်မှ မဖြတ်သန်းပါ။",
-  "onboarding.transfer.qr_a11y":
-    "လွှဲပြောင်းကုဒ်။ သင့်ဖုန်းအဟောင်းရှိ Airhop ဖြင့် စကန်ဖတ်ပါ။",
+  "onboarding.transfer.qr_a11y": "လွှဲပြောင်းကုဒ်။ သင့်ဖုန်းအဟောင်းရှိ Airhop ဖြင့် စကန်ဖတ်ပါ။",
   "onboarding.transfer.offline_title": "Wi-Fi သို့ ချိတ်ဆက်ပါ",
   "onboarding.transfer.offline_body":
     "ဖုန်းနှစ်လုံးကို တူညီသော Wi-Fi တွင် ချိတ်ပါ၊ သို့မဟုတ် တစ်လုံးတွင် ဟော့စပေါ့ဖွင့်ပြီး ကျန်တစ်လုံးမှ ချိတ်ဆက်ပါ။ အင်တာနက် မလိုပါ။",
@@ -122,13 +119,11 @@ export const strings: Strings = {
   "onboarding.transfer.confirm_body":
     "သင့်ဖုန်းအဟောင်းတွင်လည်း ဤစကားလုံးများအတိုင်း ပြနေရမည်။ မတူသော စကားလုံးများ ပြနေလျှင် သို့မဟုတ် ဘာမျှ မပြလျှင် ပယ်ဖျက်ပါ။",
   "onboarding.transfer.confirm_cta": "ကိုက်ညီသည်",
-  "onboarding.transfer.waiting_old":
-    "သင့်ဖုန်းအဟောင်းတွင် “{action}” ကို နှိပ်ပါ",
+  "onboarding.transfer.waiting_old": "သင့်ဖုန်းအဟောင်းတွင် “{action}” ကို နှိပ်ပါ",
   "onboarding.transfer.receiving": "လက်ခံနေသည် {percent}%",
   "onboarding.transfer.saving": "ဤဖုန်းတွင် သိမ်းဆည်းနေသည်",
   "onboarding.transfer.releasing": "သင့်ဖုန်းအဟောင်းတွင် အပြီးသတ်နေသည်",
-  "onboarding.transfer.keep_open":
-    "ဤလုပ်ငန်း ပြီးဆုံးသည်အထိ ဖုန်းနှစ်လုံးစလုံးကို ဖွင့်ထားပါ။",
+  "onboarding.transfer.keep_open": "ဤလုပ်ငန်း ပြီးဆုံးသည်အထိ ဖုန်းနှစ်လုံးစလုံးကို ဖွင့်ထားပါ။",
   "onboarding.transfer.check_title": "သင့်ဖုန်းအဟောင်းကို စစ်ဆေးပါ",
   "onboarding.transfer.check_body":
     "အားလုံး ဤဖုန်းပေါ်တွင် ရှိပါပြီ။ ဆက်မလုပ်မီ သင့်ဖုန်းအဟောင်းက ဖျက်ပြီးကြောင်း ပြနေသည်ကို သေချာပါစေ၊ သို့မဟုတ် ၎င်းပေါ်တွင် ဤဖုန်းကို ဖျက်ပါ ကို ရွေးပါ။",
@@ -155,8 +150,7 @@ export const strings: Strings = {
 
   // ---- Onboarding: permission primer ----
   "onboarding.primer.title": "သင့်ဖုန်းက မမေးမီ",
-  "onboarding.primer.lede":
-    "တစ်ခုချင်းစီက ဘာလုပ်ပြီး ဘာမလုပ်သည်ကို ဤတွင် ဖော်ပြထားသည်။",
+  "onboarding.primer.lede": "တစ်ခုချင်းစီက ဘာလုပ်ပြီး ဘာမလုပ်သည်ကို ဤတွင် ဖော်ပြထားသည်။",
   "onboarding.primer.bluetooth.title": "ဘလူးတုသ်",
   "onboarding.primer.bluetooth.body":
     "အနီးအနားရှိ စက်များကို ရှာဖွေပြီး ၎င်းတို့အကြား မက်ဆေ့ဂျ်များကို ထပ်ဆင့်ပို့ပေးသည်။ မက်ရှ်ကို ဤနည်းဖြင့် တည်ဆောက်ပြီး အင်တာနက်မလိုဘဲ အလုပ်လုပ်သည်။",
@@ -172,11 +166,9 @@ export const strings: Strings = {
 
   // ---- Permissions: the ask, and the dead end ----
   "permission.bluetooth.label": "ဘလူးတုသ် အသုံးပြုခွင့်",
-  "permission.bluetooth.purpose":
-    "မက်ရှ်ပေါ်တွင် အနီးအနားရှိစက်များကို ရှာဖွေရန်",
+  "permission.bluetooth.purpose": "မက်ရှ်ပေါ်တွင် အနီးအနားရှိစက်များကို ရှာဖွေရန်",
   "permission.location.label": "တည်နေရာ အသုံးပြုခွင့်",
-  "permission.location.purpose":
-    "ဘလူးတုသ်အကွာအဝေးကို ကျော်၍ တည်နေရာချန်နယ်များထံ ရောက်ရန်",
+  "permission.location.purpose": "ဘလူးတုသ်အကွာအဝေးကို ကျော်၍ တည်နေရာချန်နယ်များထံ ရောက်ရန်",
   "permission.open_settings": "ဆက်တင်များ ဖွင့်ပါ",
   "permission.not_now": "ယခုမဟုတ်သေး",
   "permission.blocked_title": "{label} ပိတ်ထားသည်",
@@ -206,8 +198,7 @@ export const strings: Strings = {
   "chat.channels.default": "မူလ ချန်နယ်များ",
   "chat.channels.yours": "သင့် ချန်နယ်များ",
   "chat.channels.none": "ချန်နယ် မရှိသေးပါ",
-  "chat.channels.none_hint":
-    "ဝင်ရန် သို့မဟုတ် ဖန်တီးရန် အပေါ်က {plus} ကို နှိပ်ပါ။",
+  "chat.channels.none_hint": "ဝင်ရန် သို့မဟုတ် ဖန်တီးရန် အပေါ်က {plus} ကို နှိပ်ပါ။",
   "chat.channels.none_desc":
     "ချန်နယ် မရှိသေးပါ။ ဝင်ရန် သို့မဟုတ် ဖန်တီးရန် ခေါင်းစီးရှိ ထည့်ရန်ခလုတ်ကို သုံးပါ။",
   "chat.channels.show_fewer": "မူလချန်နယ် နည်းနည်း ပြပါ",
@@ -236,8 +227,7 @@ export const strings: Strings = {
     "ဤသည်က စကားပြောကို သင့်စာရင်းမှ ဖယ်ရှားပြီး ၎င်း၏မက်ဆေ့ဂျ်များကို ဖျက်ပါသည်။ အဆက်အသွယ်မှာ ကျန်နေပြီး ၎င်းတို့ထံမှ မက်ဆေ့ဂျ်အသစ်တစ်ခုက စကားပြောအသစ်တစ်ခု စတင်ပါလိမ့်မည်။",
   "chat.dm.in_range": "အကွာအဝေးအတွင်း",
   "chat.dm.row_hint": "ထပ်မံရွေးချယ်စရာများအတွက် နှစ်ချက်နှိပ်ပြီး ဖိထားပါ",
-  "chat.channels.row_hint":
-    "ထပ်မံရွေးချယ်စရာများအတွက် နှစ်ချက်နှိပ်ပြီး ဖိထားပါ",
+  "chat.channels.row_hint": "ထပ်မံရွေးချယ်စရာများအတွက် နှစ်ချက်နှိပ်ပြီး ဖိထားပါ",
   "chat.draft_preview": "မူကြမ်း: {draft}",
   "chat.dm.none": "တိုက်ရိုက်မက်ဆေ့ဂျ် မရှိပါ",
   "chat.dm.none_desc":
@@ -247,8 +237,7 @@ export const strings: Strings = {
   "chat.dm.unpin": "စကားပြော ပင်ဖြုတ်ပါ",
   "chat.dm.mute": "စကားပြော အသံပိတ်ပါ",
   "chat.dm.unmute": "စကားပြော အသံဖွင့်ပါ",
-  "chat.dm.clear_body":
-    "{name} နှင့် မက်ဆေ့ဂျ်အားလုံးကို ဖျက်မလား? ဤအရာကို ပြန်ပြင်၍ မရပါ။",
+  "chat.dm.clear_body": "{name} နှင့် မက်ဆေ့ဂျ်အားလုံးကို ဖျက်မလား? ဤအရာကို ပြန်ပြင်၍ မရပါ။",
   "chat.dm.remove_contact_body":
     "{name} ကို ဖယ်မလား? ဤသည်က စကားပြောကို ဖျက်ပြီး အဆက်အသွယ်ကို မေ့ပစ်ပါသည်။ ၎င်းတို့ ထပ်မံမက်ဆေ့ဂျ်ပို့ပါက သင့်ထံ ရောက်နိုင်ဆဲဖြစ်သည်။",
   "chat.dm.block_body":
@@ -283,17 +272,13 @@ export const strings: Strings = {
     "လင့်ခ်ရှိသူတိုင်း ဝင်နိုင်သော အခန်းတစ်ခု။ တစ်ခု ဖန်တီးပါ၊ သို့မဟုတ် သင့်ထံပို့ထားသော လင့်ခ်ဖြင့် ဝင်ပါ။",
   "chat.new.group": "သီးသန့်အဖွဲ့ ဖန်တီးပါ",
   "chat.new.group_label": "သီးသန့် အဖွဲ့",
-  "chat.new.group_desc":
-    "သီးခြားလူများကို ရွေးပါ။ 16 ဦးအထိ။ ဘလူးတုသ်ပေါ်တွင် ကျန်နေသည်။",
+  "chat.new.group_desc": "သီးခြားလူများကို ရွေးပါ။ 16 ဦးအထိ။ ဘလူးတုသ်ပေါ်တွင် ကျန်နေသည်။",
   "chat.new.place": "ဂျီအိုဟက်ရှ်ဖြင့် နေရာတစ်ခုသို့ သွားပါ",
   "chat.new.place_label": "နေရာတစ်ခုသို့ သွားပါ",
-  "chat.new.place_desc":
-    "မည်သည့်နေရာ၏ တည်နေရာချန်နယ်ကိုမဆို ဂျီအိုဟက်ရှ်ဖြင့် ဖွင့်ပါ။",
+  "chat.new.place_desc": "မည်သည့်နေရာ၏ တည်နေရာချန်နယ်ကိုမဆို ဂျီအိုဟက်ရှ်ဖြင့် ဖွင့်ပါ။",
   "chat.new.reach": "ရောက်ရှိနိုင်မှု",
-  "chat.new.reach_internet":
-    "အဖွဲ့ဝင်များထံ ဘလူးတုသ်နှင့် အင်တာနက်မှတစ်ဆင့် ရောက်သည်။",
-  "chat.new.reach_mesh":
-    "ဘလူးတုသ်အကွာအဝေးအတွင်း အလုပ်လုပ်ပြီး အင်တာနက်မှ မဟုတ်ပါ။",
+  "chat.new.reach_internet": "အဖွဲ့ဝင်များထံ ဘလူးတုသ်နှင့် အင်တာနက်မှတစ်ဆင့် ရောက်သည်။",
+  "chat.new.reach_mesh": "ဘလူးတုသ်အကွာအဝေးအတွင်း အလုပ်လုပ်ပြီး အင်တာနက်မှ မဟုတ်ပါ။",
   "chat.new.reach_internet_desc":
     "အဖွဲ့ဝင်များထံ အင်တာနက်မှလည်း ရောက်သည်။ ထပ်ဆင့်လွှင့်စက်များက ချန်နယ် အသုံးပြုနေကြောင်း မြင်နိုင်သော်လည်း ၎င်း၏မက်ဆေ့ဂျ်များ သို့မဟုတ် မည်သူပါဝင်သည်ကို ဘယ်တော့မှ မမြင်ရပါ။",
   "chat.new.reach_mesh_desc":
@@ -304,8 +289,7 @@ export const strings: Strings = {
   "chat.new.name_required": "ချန်နယ်အမည်ကို အရင်ထည့်ပါ",
   "chat.new.name_taken": "ထိုအမည်ကို သုံးထားပြီးဖြစ်သည်",
   "chat.new.create": "ဖန်တီးပါ",
-  "chat.new.e2ee":
-    "အစမှအဆုံး စာဝှက်ထားသည်။ မက်ဆေ့ဂျ်များကို အဖွဲ့ဝင်များသာ ဖတ်နိုင်သည်။",
+  "chat.new.e2ee": "အစမှအဆုံး စာဝှက်ထားသည်။ မက်ဆေ့ဂျ်များကို အဖွဲ့ဝင်များသာ ဖတ်နိုင်သည်။",
   "chat.new.invite_only":
     "ဖိတ်ကြားမှုဖြင့်သာ။ သင်လင့်ခ်မျှဝေထားသူတိုင်း ဝင်နိုင်သည်။ အခြားသူအားလုံးထံမှ ဖုံးကွယ်ထားပြီး အနီးအနားရှိလုပ်ဖော်ကိုင်ဖက်များထံမှပင် ဖြစ်သည်။",
   "chat.new.name_exists": "ဤအမည်ဖြင့် ချန်နယ်တစ်ခု ရှိပြီးသားဖြစ်သည်။",
@@ -316,8 +300,7 @@ export const strings: Strings = {
   // ---- Chats: join by link ----
   "chat.join.title": "လင့်ခ်ဖြင့် ဝင်ပါ",
   "chat.join.not_airhop": "ထိုအရာသည် Airhop လင့်ခ် မဟုတ်ပါ။",
-  "chat.join.reach_internet":
-    "အဖွဲ့ဝင်များထံ ဘလူးတုသ်နှင့် အင်တာနက်မှတစ်ဆင့် ရောက်သည်။",
+  "chat.join.reach_internet": "အဖွဲ့ဝင်များထံ ဘလူးတုသ်နှင့် အင်တာနက်မှတစ်ဆင့် ရောက်သည်။",
   "chat.join.reach_mesh": "ဘလူးတုသ်အကွာအဝေးအတွင်း ကျန်နေသည်။",
   "chat.join.contact_card":
     "အဆက်အသွယ်ကတ်တစ်ခု။ ၎င်းတို့ကို သင့်အဆက်အသွယ်များထဲ ထည့်ပြီး စကားပြောကို ဖွင့်ပေးသည်။",
@@ -326,8 +309,7 @@ export const strings: Strings = {
     "အဆက်အသွယ်ကတ်သည် ကိုယ့်သော့များနှင့် မကိုက်ညီသဖြင့် မထည့်ခဲ့ပါ။ အသစ်တစ်ခု ပို့ပေးရန် တောင်းဆိုပါ။",
   "chat.join.paste": "ကလစ်ဘုတ်မှ ကူးထည့်ပါ",
   "chat.join.join": "ဝင်ပါ",
-  "chat.join.public_channel":
-    "အများသုံးချန်နယ် {name}။ အနီးအနားရှိသူတိုင်း ဖတ်နိုင်သည်။",
+  "chat.join.public_channel": "အများသုံးချန်နယ် {name}။ အနီးအနားရှိသူတိုင်း ဖတ်နိုင်သည်။",
   "chat.join.private_channel": "သီးသန့်ချန်နယ် {name}။ {reach}",
   "chat.join.dm_with": "{name} နှင့် တိုက်ရိုက်မက်ဆေ့ဂျ်။",
   "chat.join.joined_as": "{name} အဖြစ် ဝင်ပြီးပါပြီ",
@@ -344,8 +326,7 @@ export const strings: Strings = {
   "chat.jump.failed": "ထိုဆဲလ်ကို မဖွင့်နိုင်ခဲ့ပါ။ ခဏနေ ထပ်စမ်းကြည့်ပါ။",
   "chat.jump.title": "နေရာတစ်ခုသို့ သွားပါ",
   "chat.jump.globe": "ကမ္ဘာလုံးပေါ်တွင် ရွေးပါ",
-  "chat.jump.globe_note":
-    "မည်သည့်နေရာသို့မဆို လှည့်ပါ။ အင်တာနက်မလိုဘဲ အလုပ်လုပ်သည်။",
+  "chat.jump.globe_note": "မည်သည့်နေရာသို့မဆို လှည့်ပါ။ အင်တာနက်မလိုဘဲ အလုပ်လုပ်သည်။",
   "chat.jump.saved": "သိမ်းထားသော နေရာများ",
   "chat.jump.nearby": "အနီးအနား",
   "chat.jump.anywhere":
@@ -387,8 +368,7 @@ export const strings: Strings = {
   "chat.globe.larger": "ပိုကြီးသော ဆဲလ်",
   "chat.globe.smaller": "ပိုသေးသော ဆဲလ်",
   "chat.globe.label": "ကမ္ဘာလုံး၊ ဗဟိုတွင် {cell}",
-  "chat.globe.adjust":
-    "ဆဲလ်အရွယ်အစား ပြောင်းရန် အပေါ် သို့မဟုတ် အောက်သို့ ပွတ်ဆွဲပါ",
+  "chat.globe.adjust": "ဆဲလ်အရွယ်အစား ပြောင်းရန် အပေါ် သို့မဟုတ် အောက်သို့ ပွတ်ဆွဲပါ",
 
   // ---- Chats: private groups ----
   "chat.group.unreachable":
@@ -396,23 +376,15 @@ export const strings: Strings = {
   "chat.group.you_were_added": "သင့်ကို {name} ထဲသို့ ထည့်လိုက်ပါပြီ။",
   "chat.timer.you_set_1": "ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 1 ရက် သတ်မှတ်ခဲ့သည်",
   "chat.timer.you_set_7": "ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 7 ရက် သတ်မှတ်ခဲ့သည်",
-  "chat.timer.you_set_30":
-    "ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 30 ရက် သတ်မှတ်ခဲ့သည်",
+  "chat.timer.you_set_30": "ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 30 ရက် သတ်မှတ်ခဲ့သည်",
   "chat.timer.you_off": "ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို ပိတ်ခဲ့သည်",
-  "chat.timer.you_set_local_1":
-    "ဤဖုန်းတွင် ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 1 ရက် သတ်မှတ်ခဲ့သည်",
-  "chat.timer.you_set_local_7":
-    "ဤဖုန်းတွင် ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 7 ရက် သတ်မှတ်ခဲ့သည်",
-  "chat.timer.you_set_local_30":
-    "ဤဖုန်းတွင် ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 30 ရက် သတ်မှတ်ခဲ့သည်",
-  "chat.timer.you_off_local":
-    "ဤဖုန်းတွင် ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို ပိတ်ခဲ့သည်",
-  "chat.timer.peer_set_1":
-    "{name} က ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 1 ရက် သတ်မှတ်ခဲ့သည်",
-  "chat.timer.peer_set_7":
-    "{name} က ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 7 ရက် သတ်မှတ်ခဲ့သည်",
-  "chat.timer.peer_set_30":
-    "{name} က ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 30 ရက် သတ်မှတ်ခဲ့သည်",
+  "chat.timer.you_set_local_1": "ဤဖုန်းတွင် ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 1 ရက် သတ်မှတ်ခဲ့သည်",
+  "chat.timer.you_set_local_7": "ဤဖုန်းတွင် ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 7 ရက် သတ်မှတ်ခဲ့သည်",
+  "chat.timer.you_set_local_30": "ဤဖုန်းတွင် ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 30 ရက် သတ်မှတ်ခဲ့သည်",
+  "chat.timer.you_off_local": "ဤဖုန်းတွင် ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို ပိတ်ခဲ့သည်",
+  "chat.timer.peer_set_1": "{name} က ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 1 ရက် သတ်မှတ်ခဲ့သည်",
+  "chat.timer.peer_set_7": "{name} က ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 7 ရက် သတ်မှတ်ခဲ့သည်",
+  "chat.timer.peer_set_30": "{name} က ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို 30 ရက် သတ်မှတ်ခဲ့သည်",
   "chat.timer.peer_off": "{name} က ပျောက်သွားမည့် မက်ဆေ့ဂျ်များကို ပိတ်ခဲ့သည်",
   "chat.timer.sheet_shared":
     "ယခုမှစ၍ ပို့သော မက်ဆေ့ဂျ်များအတွက် ဖုန်းနှစ်လုံးစလုံးတွင်။ ပို့သူ၏ဖုန်းတွင် မက်ဆေ့ဂျ်တစ်ခုချင်းစီကို ပို့ချိန်မှ ရေတွက်ပြီး အခြားဖုန်းတွင် ပထမဆုံးဖတ်ချိန်မှ ရေတွက်သည်။ စခရင်ရှော့ကို တားဆီး၍ မရပါ။",
@@ -440,8 +412,7 @@ export const strings: Strings = {
     "ဘာမျှ မပြောင်းလဲပါ။ အဖွဲ့တွင် မည်သူပါဝင်သည်ကို ပြောင်းနိုင်သူမှာ အဖွဲ့ဖန်တီးသူသာ ဖြစ်သည်။",
   "chat.group.leave_creator_body":
     "{name} မှ ထွက်မလား? ဤအဖွဲ့ကို သင်ဖန်တီးခဲ့ပြီး အဖွဲ့ဝင်များကို ထည့်ခြင်း၊ ဖယ်ရှားခြင်းကို ဖန်တီးသူသာ လုပ်နိုင်သောကြောင့် သင်ထွက်ပြီးနောက် မည်သူမျှ လုပ်နိုင်တော့မည် မဟုတ်ပါ။ မှတ်တမ်းကိုလည်း ဤစက်မှ ဖယ်ရှားပါမည်။",
-  "chat.group.e2ee":
-    "အစမှအဆုံး စာဝှက်ထားသည်။ မက်ဆေ့ဂျ်များကို အဖွဲ့ဝင်များသာ ဖတ်နိုင်သည်။",
+  "chat.group.e2ee": "အစမှအဆုံး စာဝှက်ထားသည်။ မက်ဆေ့ဂျ်များကို အဖွဲ့ဝင်များသာ ဖတ်နိုင်သည်။",
   "chat.group.cap":
     "သင်ရွေးထားသော 16 ဦးအထိ။ ဖိတ်ကြားလင့်ခ် မရှိသဖြင့် လင့်ခ်ထပ်ဆင့်ရရှိ၍ ဝင်လာသူ မရှိပါ။",
   "chat.group.bluetooth":
@@ -499,10 +470,8 @@ export const strings: Strings = {
   "chat.thread.public_channel": "အများသုံး ချန်နယ်",
   "chat.thread.notices": "ဤချန်နယ်၏ အသိပေးချက်များ",
   "chat.thread.invite": "ဤချန်နယ်သို့ တစ်စုံတစ်ဦးကို ဖိတ်ပါ",
-  "chat.thread.location_off":
-    "တည်နေရာ ပိတ်ထားသည် · အနီးအနားရှိသူများထံသာ ရောက်နေသည်",
-  "chat.thread.not_in_range":
-    "အနီးအနားတွင် မရှိပါ။ အင်တာနက်မှတစ်ဆင့် ပို့နေသည်။",
+  "chat.thread.location_off": "တည်နေရာ ပိတ်ထားသည် · အနီးအနားရှိသူများထံသာ ရောက်နေသည်",
+  "chat.thread.not_in_range": "အနီးအနားတွင် မရှိပါ။ အင်တာနက်မှတစ်ဆင့် ပို့နေသည်။",
   "chat.thread.not_nearby":
     "အနီးအနားတွင် မရှိပါ။ ၎င်းတို့ အကွာအဝေးအတွင်း ပြန်ရောက်လာလျှင် သို့မဟုတ် အွန်လိုင်းရောက်လျှင် ပို့ပေးပါမည်။",
   "chat.thread.no_keys":
@@ -547,20 +516,17 @@ export const strings: Strings = {
   "chat.board.urgent_one_anon": "အရေးပေါ် အသိပေးချက် · {content}",
   "chat.thread.say_something": "{channel} တွင် တစ်ခုခု ပြောပါ။",
   "chat.thread.unconfirmed_since": "{date} ကတည်းက ရောက်ရှိမှု အတည်မပြုရသေးပါ",
-  "chat.thread.no_reach":
-    "အနီးအနားတွင် လုပ်ဖော်ကိုင်ဖက် မရှိပါ · ဤအရာကို မည်သူမျှ မရရှိသေးပါ",
+  "chat.thread.no_reach": "အနီးအနားတွင် လုပ်ဖော်ကိုင်ဖက် မရှိပါ · ဤအရာကို မည်သူမျှ မရရှိသေးပါ",
   "chat.thread.channel_needs_internet":
     "အင်တာနက် ပိတ်ထားသည် · ဤချန်နယ်သည် ဘလူးတုသ်အကွာအဝေးအတွင်းရှိသူများထံသာ ရောက်သည်",
-  "chat.thread.cell_needs_internet":
-    "အင်တာနက် ပိတ်ထားသည် · ဤဆဲလ်သို့ အင်တာနက်မှသာ ရောက်နိုင်သည်",
+  "chat.thread.cell_needs_internet": "အင်တာနက် ပိတ်ထားသည် · ဤဆဲလ်သို့ အင်တာနက်မှသာ ရောက်နိုင်သည်",
   "chat.thread.geo_dm_needs_internet":
     "အင်တာနက် ပိတ်ထားသည် · ဤစကားပြောကို အင်တာနက်မှသာ သယ်ဆောင်သည်",
   "chat.thread.via_gateway":
     "အင်တာနက် ပိတ်ထားသည် · အနီးအနားရှိစက်တစ်ခုက သင့်အတွက် ဤအရာကို အွန်လိုင်းတွင် သယ်ဆောင်ပေးနေသည်",
   "chat.thread.group_queued":
     "ဤအဖွဲ့မှ မည်သူမျှ အနီးအနားတွင် မရှိသေးပါ။ ရှိလာလျှင် ၎င်းတို့ထံ ရောက်ပါမည်။",
-  "chat.thread.no_group_key":
-    "သင်သည် ဤအဖွဲ့တွင် မရှိတော့သဖြင့် ဤအရာကို မပို့နိုင်ပါ",
+  "chat.thread.no_group_key": "သင်သည် ဤအဖွဲ့တွင် မရှိတော့သဖြင့် ဤအရာကို မပို့နိုင်ပါ",
   "chat.thread.no_reach_offline":
     "အင်တာနက် ပိတ်ထားပြီး အနီးအနားတွင်လည်း လုပ်ဖော်ကိုင်ဖက် မရှိပါ · ဤအရာကို မည်သူမျှ မရရှိသေးပါ",
   "chat.thread.mention": "{name} ကို ဖော်ပြပါ",
@@ -574,14 +540,12 @@ export const strings: Strings = {
   "chat.thread.message_peer": "{name} ကို မက်ဆေ့ဂျ်ပို့ပါ",
   "chat.thread.send": "မက်ဆေ့ဂျ် ပို့ပါ",
   "chat.thread.group": "အဖွဲ့",
-  "chat.bridge.nearby_only":
-    "အနီးအနားသာ — ဤမက်ဆေ့ဂျ်ကို မက်ရှ်တံတားမှ ဝေးရာတွင် ထားပါ",
+  "chat.bridge.nearby_only": "အနီးအနားသာ — ဤမက်ဆေ့ဂျ်ကို မက်ရှ်တံတားမှ ဝေးရာတွင် ထားပါ",
   "chat.bridge.nearby_label": "အနီးအနားသာ · ဘလူးတုသ်ပေါ်တွင် ကျန်နေသည်",
   "chat.bridge.bridging_label":
     "အနီးအနားဧရိယာများသို့ ချိတ်ဆက်နေသည် · အနီးအနားသာအတွက် နှိပ်ပါ",
   "chat.screenshot.you_took": "သင် ဖန်သားပြင်ဓာတ်ပုံ ရိုက်ခဲ့သည်",
-  "chat.screenshot.you_took_private":
-    "သင် ဖန်သားပြင်ဓာတ်ပုံ ရိုက်ခဲ့သည် · မည်သူ့ကိုမျှ မပြောပါ",
+  "chat.screenshot.you_took_private": "သင် ဖန်သားပြင်ဓာတ်ပုံ ရိုက်ခဲ့သည် · မည်သူ့ကိုမျှ မပြောပါ",
   "chat.screenshot.peer_took": "{name} က ဖန်သားပြင်ဓာတ်ပုံ ရိုက်ခဲ့သည်",
   "chat.screenshot.notified_dm":
     "ဤစကားပြော၏ ဖန်သားပြင်ဓာတ်ပုံ သင်ရိုက်ခဲ့ကြောင်း {name} ကို အသိပေးထားပါသည်။",
@@ -596,8 +560,7 @@ export const strings: Strings = {
   "chat.bubble.forwarded": "ထပ်ဆင့်ပို့ထားသည်",
   "chat.bubble.attachment": "ပူးတွဲဖိုင်",
   "chat.bubble.a11y": "{sender}: {body}",
-  "chat.bubble.a11y_hint":
-    "ထပ်မံရွေးချယ်စရာများအတွက် နှစ်ချက်နှိပ်ပြီး ဖိထားပါ",
+  "chat.bubble.a11y_hint": "ထပ်မံရွေးချယ်စရာများအတွက် နှစ်ချက်နှိပ်ပြီး ဖိထားပါ",
   "chat.bubble.more_options": "ထပ်မံရွေးချယ်စရာများ",
   "chat.bubble.open_link": "{link} ကို ဖွင့်ပါ",
   "chat.bubble.status_delivered": "ရောက်ပြီး",
@@ -608,8 +571,7 @@ export const strings: Strings = {
   "chat.info.title": "မက်ဆေ့ဂျ် အချက်အလက်",
   "chat.info.delivered_to": "{name} ထံ ရောက်ပြီး",
   "chat.info.read_by": "{name} က ဖတ်ပြီး",
-  "chat.info.group_reach_desc":
-    "ယခုအချိန် ဆက်သွယ်နိုင်သည်၊ ရောက်ရှိမှု အတည်ပြုချက် မဟုတ်ပါ",
+  "chat.info.group_reach_desc": "ယခုအချိန် ဆက်သွယ်နိုင်သည်၊ ရောက်ရှိမှု အတည်ပြုချက် မဟုတ်ပါ",
   "chat.info.group_alone": "အခြားအဖွဲ့ဝင် မရှိပါ",
   "chat.info.today_at": "ယနေ့ {time}",
   "chat.info.sending": "ပို့နေသည်…",
@@ -655,8 +617,7 @@ export const strings: Strings = {
   "chat.location.no_forward": "တည်နေရာများကို ထပ်ဆင့်မပို့ပါ",
   "chat.location.no_forward_body":
     "တည်နေရာကို လူတစ်ဦးထံသာ ပို့သည်။ အခြားသူတစ်ဦး ရစေလိုပါက ယင်းအစား သင့်ကိုယ်ပိုင်တည်နေရာကို မျှဝေပါ။",
-  "chat.location.no_fix":
-    "ဤနေရာ မည်မျှဝေးသည်ကို ကြည့်ရန် တည်နေရာကို ခွင့်ပြုပါ",
+  "chat.location.no_fix": "ဤနေရာ မည်မျှဝေးသည်ကို ကြည့်ရန် တည်နေရာကို ခွင့်ပြုပါ",
   "chat.location.send_title": "သင့်တည်နေရာ ပို့ပါ",
   "chat.location.send_body":
     "{name} သည် အမှတ်တစ်ခုသာ မြင်ရမည် — သင် ယခုရှိသည့်နေရာ။ ဆက်တိုက် အပ်ဒိတ်မလုပ်ပါ။",
@@ -691,16 +652,14 @@ export const strings: Strings = {
   "chat.attach.bitchat_too_big": "ဤအရာ မရောက်နိုင်ပါ",
   "chat.attach.bitchat_too_big_body":
     "{name} သည် bitchat ပေါ်တွင် ရှိပြီး ၎င်းက ဖိုင်ကြီးကို လမ်းတစ်ဝက်တွင် စွန့်ပစ်တတ်သည်။ 350 KiB ခန့်အောက်သည် စိတ်ချရသည်။ Airhop အဆက်အသွယ်ထံ ပို့လျှင် ထိုကန့်သတ်ချက် မရှိပါ။",
-  "chat.attach.bitchat_unopenable":
-    "၎င်းတို့ ဤအရာကို မဖွင့်နိုင်ဘဲ ဖြစ်နိုင်သည်",
+  "chat.attach.bitchat_unopenable": "၎င်းတို့ ဤအရာကို မဖွင့်နိုင်ဘဲ ဖြစ်နိုင်သည်",
   "chat.attach.bitchat_unopenable_body":
     "{name} သည် bitchat ပေါ်တွင် ရှိပြီး ၎င်းက ဓာတ်ပုံနှင့် အသံမှတ်စုများကို ပြသော်လည်း ကျန်အရာများကို မဖွင့်နိုင်သောဖိုင်အဖြစ် စာရင်းပြုစုသည်။ ရောက်ပါလိမ့်မည်၊ သို့သော် ကြည့်၍မရဘဲ ဖြစ်နိုင်သည်။",
   "chat.attach.file": "ဖိုင်တစ်ခု ပူးတွဲပါ",
   "chat.attach.unavailable": "ဤနေရာတွင် ပူးတွဲဖိုင်များ မရနိုင်ပါ",
   "chat.attach.not_sent": "ပူးတွဲဖိုင် မပို့ခဲ့ပါ",
   "chat.attach.empty_file": "ထိုဖိုင်သည် ဗလာဖြစ်နေသဖြင့် ပို့စရာ မရှိပါ။",
-  "chat.attach.read_failed":
-    "ထိုဖိုင်ကို ဖတ်ရာတွင် တစ်ခုခု မှားယွင်းသွားသည်။ အခြားတစ်ခု စမ်းကြည့်ပါ။",
+  "chat.attach.read_failed": "ထိုဖိုင်ကို ဖတ်ရာတွင် တစ်ခုခု မှားယွင်းသွားသည်။ အခြားတစ်ခု စမ်းကြည့်ပါ။",
   "chat.attach.caption": "စာတန်း ထည့်ပါ…",
   "chat.attach.send": "ပူးတွဲဖိုင် ပို့ပါ",
   "chat.attach.generic": "ပူးတွဲဖိုင်",
@@ -708,14 +667,10 @@ export const strings: Strings = {
   "chat.video_prep.retrying": "ထပ်မံ သေးငယ်အောင် ပြုလုပ်နေသည်",
   "chat.video_prep.waiting": "ဗီဒီယို ပြင်ဆင်ရန် စောင့်ဆိုင်းဆဲ",
   "chat.video_prep.cancel": "ဤဗီဒီယို ပြင်ဆင်ခြင်းကို ရပ်ပါ",
-  "chat.video_prep.too_large":
-    "ဤဗီဒီယိုကို ပို့နိုင်လောက်အောင် မသေးငယ်စေနိုင်ခဲ့ပါ။",
-  "chat.video_prep.unreadable":
-    "ဤဗီဒီယိုကို ဖွင့်၍ မရပါ။ အခြားတစ်ခု စမ်းကြည့်ပါ။",
-  "chat.video_prep.failed":
-    "ထိုဗီဒီယိုကို ပြင်ဆင်ရာတွင် တစ်ခုခု မှားယွင်းသွားသည်။ ထပ်စမ်းကြည့်ပါ။",
-  "chat.video_prep.interrupted":
-    "ဗီဒီယို အဆင်သင့်မဖြစ်မီ Airhop မှ ထွက်သွားခဲ့သည်။ ထပ်ပို့ကြည့်ပါ။",
+  "chat.video_prep.too_large": "ဤဗီဒီယိုကို ပို့နိုင်လောက်အောင် မသေးငယ်စေနိုင်ခဲ့ပါ။",
+  "chat.video_prep.unreadable": "ဤဗီဒီယိုကို ဖွင့်၍ မရပါ။ အခြားတစ်ခု စမ်းကြည့်ပါ။",
+  "chat.video_prep.failed": "ထိုဗီဒီယိုကို ပြင်ဆင်ရာတွင် တစ်ခုခု မှားယွင်းသွားသည်။ ထပ်စမ်းကြည့်ပါ။",
+  "chat.video_prep.interrupted": "ဗီဒီယို အဆင်သင့်မဖြစ်မီ Airhop မှ ထွက်သွားခဲ့သည်။ ထပ်ပို့ကြည့်ပါ။",
   "chat.trim.play": "အစမ်းကြည့်ရှုမှု ဖွင့်ပါ",
   "chat.trim.pause": "အစမ်းကြည့်ရှုမှု ခဏရပ်ပါ",
   "chat.trim.start": "ကလစ်၏ အစ",
@@ -725,8 +680,7 @@ export const strings: Strings = {
   "chat.media.gone_video": "ဗီဒီယိုသည် ဤစက်ပေါ်တွင် မရှိပါ",
   "chat.media.gone_voice": "အသံမှတ်စုသည် ဤစက်ပေါ်တွင် မရှိပါ",
   "chat.media.gone_file": "ဖိုင်သည် ဤစက်ပေါ်တွင် မရှိပါ",
-  "chat.media.gone_note":
-    "ဤဖုန်းမှ ရှင်းလင်းခဲ့သည်၊ သို့မဟုတ် ဖုန်းအဟောင်းမှ လွှဲပြောင်းမလာခဲ့ပါ",
+  "chat.media.gone_note": "ဤဖုန်းမှ ရှင်းလင်းခဲ့သည်၊ သို့မဟုတ် ဖုန်းအဟောင်းမှ လွှဲပြောင်းမလာခဲ့ပါ",
   "chat.media.ask_resend": "ထပ်တောင်းပါ",
   "chat.media.resend_draft": "ထို {kind} ကို ထပ်ပို့ပေးနိုင်မလား?",
   "chat.media.kind_photo": "ဓာတ်ပုံ",
@@ -753,10 +707,8 @@ export const strings: Strings = {
   "chat.media.saved_photos": "သင့်ဓာတ်ပုံများသို့ သိမ်းပြီးပါပြီ",
   "chat.media.not_saved": "မသိမ်းခဲ့ပါ",
   "chat.media.cant_open": "ဖိုင်ကို မဖွင့်နိုင်ပါ",
-  "chat.media.no_app":
-    "ဤစက်တွင် ဤဖိုင်ကို ဖွင့်ရန် သို့မဟုတ် မျှဝေရန် အက်ပ် မရှိပါ။",
-  "chat.media.open_failed":
-    "ဖိုင်ကို မဖွင့်နိုင်ခဲ့ပါ။ ကက်ရှ်မှ ရှင်းလင်းခံရနိုင်သည်။",
+  "chat.media.no_app": "ဤစက်တွင် ဤဖိုင်ကို ဖွင့်ရန် သို့မဟုတ် မျှဝေရန် အက်ပ် မရှိပါ။",
+  "chat.media.open_failed": "ဖိုင်ကို မဖွင့်နိုင်ခဲ့ပါ။ ကက်ရှ်မှ ရှင်းလင်းခံရနိုင်သည်။",
   "media.blocked.nostr_only":
     "ဤသူကို ထပ်ဆင့်လွှင့်စက်မှတစ်ဆင့်သာ သင်သိပါသည်။ စာသားသာ ရနိုင်သည်။ ဓာတ်ပုံ၊ ဖိုင်နှင့် အသံမှတ်စုများသည် ဘလူးတုသ် လိုအပ်သည်။",
   "media.blocked.private_channel":
@@ -773,16 +725,12 @@ export const strings: Strings = {
   "chat.voice.cancel_recording": "အသံဖမ်းခြင်း ပယ်ဖျက်ပါ",
   "chat.voice.slide_cancel": "ပယ်ဖျက်ရန် ဆွဲပါ",
   "chat.voice.release_cancel": "ပယ်ဖျက်ရန် လွှတ်ပါ",
-  "chat.voice.a11y_toggle":
-    "စကားပြောခြင်း စတင်ရန် သို့မဟုတ် ရပ်ရန် နှစ်ချက်နှိပ်ပါ။",
-  "chat.voice.limit_reached":
-    "နှစ်မိနစ် ကန့်သတ်ချက် ရောက်ပါပြီ၊ ပို့ရန် လွှတ်ပါ",
-  "chat.voice.limit_sent":
-    "နှစ်မိနစ် ကန့်သတ်ချက်ရောက်၍ မှတ်စုကို ပို့လိုက်ပါပြီ",
+  "chat.voice.a11y_toggle": "စကားပြောခြင်း စတင်ရန် သို့မဟုတ် ရပ်ရန် နှစ်ချက်နှိပ်ပါ။",
+  "chat.voice.limit_reached": "နှစ်မိနစ် ကန့်သတ်ချက် ရောက်ပါပြီ၊ ပို့ရန် လွှတ်ပါ",
+  "chat.voice.limit_sent": "နှစ်မိနစ် ကန့်သတ်ချက်ရောက်၍ မှတ်စုကို ပို့လိုက်ပါပြီ",
   "chat.voice.stop_send": "အသံဖမ်းခြင်း ရပ်ပြီး ပို့ပါ",
   "chat.video_note.hold": "ဗီဒီယိုမှတ်စု ရိုက်ရန် ဖိထားပါ",
-  "chat.video_note.a11y_toggle":
-    "ရိုက်ကူးမှု စတင်ရန် သို့မဟုတ် ရပ်ရန် နှစ်ချက်နှိပ်ပါ။",
+  "chat.video_note.a11y_toggle": "ရိုက်ကူးမှု စတင်ရန် သို့မဟုတ် ရပ်ရန် နှစ်ချက်နှိပ်ပါ။",
   "chat.video_note.not_recorded": "ဗီဒီယိုမှတ်စု မရိုက်ကူးနိုင်ခဲ့ပါ",
   "chat.video_note.limit_sent": "အချိန်ကုန်ပြီ၊ ဗီဒီယိုမှတ်စု ပို့ပြီးပါပြီ",
   "chat.video_note.a11y": "ဗီဒီယိုမှတ်စု၊ အသံအတွက် နှစ်ချက်နှိပ်ပါ",
@@ -791,8 +739,7 @@ export const strings: Strings = {
   "chat.live_video.preview": "တိုက်ရိုက်ဗီဒီယို",
   "chat.live_video.badge": "တိုက်ရိုက်",
   "chat.live_video.reconnecting": "ပြန်ချိတ်ဆက်နေသည်…",
-  "chat.live_video.a11y":
-    "{name} တိုက်ရိုက်ထုတ်လွှင့်နေသည်။ ကြည့်ရန် နှစ်ချက်တို့ပါ။",
+  "chat.live_video.a11y": "{name} တိုက်ရိုက်ထုတ်လွှင့်နေသည်။ ကြည့်ရန် နှစ်ချက်တို့ပါ။",
   "chat.live_video.live_from": "{name} တိုက်ရိုက်ထုတ်လွှင့်နေသည်",
   "chat.live_video.sound": "အသံ",
   "chat.live_video.ended": "ထုတ်လွှင့်မှု ပြီးဆုံးပါပြီ",
@@ -805,8 +752,7 @@ export const strings: Strings = {
     "ရပ်လျှင် မှတ်တမ်းသည် ဤချက်တွင် ကျန်ရှိမည်။ ပယ်ဖျက်လျှင် ကြည့်နေသူအားလုံးကို ဖျက်ရန် ပြောမည်။",
   "chat.live_video.discard": "ပယ်ဖျက်ရန်",
   "chat.live_video.keep": "ဆက်လွှင့်ရန်",
-  "chat.live_video.audience_room":
-    "ဘလူးတုသ်အကွာအဝေးအတွင်းရှိ မည်သူမဆို ကြည့်နိုင်သည်။",
+  "chat.live_video.audience_room": "ဘလူးတုသ်အကွာအဝေးအတွင်းရှိ မည်သူမဆို ကြည့်နိုင်သည်။",
   "chat.live_video.audience_dm": "{name} သာ ကြည့်နိုင်သည်။",
   "chat.live_video.nobody": "ယခု ကြည့်ရန် အကွာအဝေးအတွင်း မည်သူမျှ မရှိပါ။",
   "chat.live_video.quality_low": "နိမ့်",
@@ -828,8 +774,7 @@ export const strings: Strings = {
   "chat.live_video.no_sound": "အသံမပါ",
   "chat.live_video.flip": "ကင်မရာပြောင်းရန်",
   "chat.live_video.camera_failed": "ကင်မရာကို ဖွင့်၍မရပါ",
-  "chat.live_video.camera_lost":
-    "ကင်မရာ ရပ်သွားသဖြင့် ထုတ်လွှင့်မှု ပြီးဆုံးသွားသည်",
+  "chat.live_video.camera_lost": "ကင်မရာ ရပ်သွားသဖြင့် ထုတ်လွှင့်မှု ပြီးဆုံးသွားသည်",
   "chat.live_video.failed": "တိုက်ရိုက်ထုတ်လွှင့်၍ မရပါ",
   "chat.live_video.kept_here":
     "ဖိုင်အဖြစ် ပို့ရန် ရှည်လွန်းသည်။ ကြည့်ခဲ့သူတိုင်း မိမိကိုယ်ပိုင်မိတ္တူကို ထားရှိမည်။",
@@ -852,8 +797,7 @@ export const strings: Strings = {
   "chat.perm.video_note_purpose": "ဗီဒီယိုမှတ်စု ရိုက်ကူးရန်",
   "chat.perm.live_video_purpose": "တိုက်ရိုက်ထုတ်လွှင့်ရန်",
   "chat.perm.recording_stopped": "အသံဖမ်းခြင်း ရပ်သွားသည်",
-  "chat.perm.record_failed":
-    "အသံဖမ်းခြင်း မစတင်နိုင်ပါ။ မိုက်ခရိုဖုန်းခွင့်ပြုချက်များကို စစ်ဆေးပါ။",
+  "chat.perm.record_failed": "အသံဖမ်းခြင်း မစတင်နိုင်ပါ။ မိုက်ခရိုဖုန်းခွင့်ပြုချက်များကို စစ်ဆေးပါ။",
 
   // ---- Chats: ecash in a thread ----
   "chat.ecash.claimed": "ရယူပြီး",
@@ -868,11 +812,9 @@ export const strings: Strings = {
 
   // ---- Chats: channel info ----
   "chat.info.courier_desc": "အတတ်နိုင်ဆုံး ပို့ဆောင်ရန် မက်ရှ်ထံ အပ်နှံထားသည်",
-  "chat.info.queued_desc":
-    "၎င်းတို့ထံ လမ်းကြောင်းရရှိသည်အထိ ဤဖုန်းပေါ်တွင် ထိန်းထားသည်",
+  "chat.info.queued_desc": "၎င်းတို့ထံ လမ်းကြောင်းရရှိသည်အထိ ဤဖုန်းပေါ်တွင် ထိန်းထားသည်",
   "chat.info.reclaimed": "ပြန်ယူပြီး",
-  "chat.info.reclaimed_desc":
-    "ဤငွေပေးချေမှုကို သင့်ပိုက်ဆံအိတ်သို့ ပြန်ယူထားသဖြင့် ပို့ဆောင်မည် မဟုတ်ပါ",
+  "chat.info.reclaimed_desc": "ဤငွေပေးချေမှုကို သင့်ပိုက်ဆံအိတ်သို့ ပြန်ယူထားသဖြင့် ပို့ဆောင်မည် မဟုတ်ပါ",
   "chat.info.about": "အကြောင်း",
   "chat.info.group_desc":
     "သီးသန့်အဖွဲ့တစ်ခု။ ဖန်တီးသူထည့်ထားသော အဖွဲ့ဝင်များသာ ဖတ်နိုင်ပြီး ဘလူးတုသ်ပေါ်တွင် ကျန်နေသည်။",
@@ -910,8 +852,7 @@ export const strings: Strings = {
   "chat.info.geohash": "ဂျီအိုဟက်ရှ်",
   "chat.info.copy_geohash": "ဂျီအိုဟက်ရှ် ကူးပါ",
   "chat.info.relays": "ထပ်ဆင့်လွှင့်စက်များ",
-  "chat.info.show_relays":
-    "ဤချန်နယ်ကို သယ်ဆောင်နေသော ထပ်ဆင့်လွှင့်စက်များကို ပြပါ",
+  "chat.info.show_relays": "ဤချန်နယ်ကို သယ်ဆောင်နေသော ထပ်ဆင့်လွှင့်စက်များကို ပြပါ",
   "chat.info.relay_custom": "စိတ်ကြိုက်",
   "chat.info.relays_none": "မရှိပါ။ ဤဆဲလ်သည် ယခုအချိန် ဘလူးတုသ်သာ ဖြစ်သည်။",
   "chat.info.search_members": "အဖွဲ့ဝင်များ ရှာပါ",
@@ -931,18 +872,15 @@ export const strings: Strings = {
   "chat.contact.chatting_since": "{date} ကတည်းက စကားပြောနေသည်",
   "chat.contact.verified_since": "{date} ကတည်းက အတည်ပြုထားသည်",
   "chat.contact.anonymous": "အမည်မသိ",
-  "chat.contact.anonymous_desc":
-    "အတည်ပြုစရာ တည်မြဲအထောက်အထား မရှိသော ဂျီအိုဟက်ရှ်အမည်ဝှက်",
+  "chat.contact.anonymous_desc": "အတည်ပြုစရာ တည်မြဲအထောက်အထား မရှိသော ဂျီအိုဟက်ရှ်အမည်ဝှက်",
   "chat.contact.verified": "အတည်ပြုပြီး",
   "chat.contact.verified_desc": "၎င်းတို့၏ QR ကုဒ်ကို စကန်ဖတ်ခဲ့သည်",
-  "chat.contact.verified_desc_compared":
-    "၎င်းတို့နှင့် ကုဒ်များ နှိုင်းယှဉ်ခဲ့သည်",
+  "chat.contact.verified_desc_compared": "၎င်းတို့နှင့် ကုဒ်များ နှိုင်းယှဉ်ခဲ့သည်",
   "chat.contact.not_verified": "အတည်မပြုရသေးပါ",
   "chat.contact.not_verified_desc":
     "တကယ်ပင် ၎င်းတို့ဖြစ်ကြောင်း အတည်ပြုရန် ကုဒ်ကို စကန်ဖတ်ပါ သို့မဟုတ် ဖုန်းခေါ်ဆိုစဉ် ကုဒ်တစ်ခုကို နှိုင်းယှဉ်ပါ",
   "chat.contact.e2ee": "အစမှအဆုံး စာဝှက်ထားသည်",
-  "chat.contact.e2ee_nostr":
-    "NIP-17 လက်ဆောင်ထုပ်ပိုးထားသဖြင့် ထပ်ဆင့်လွှင့်စက်များ မဖတ်နိုင်ပါ",
+  "chat.contact.e2ee_nostr": "NIP-17 လက်ဆောင်ထုပ်ပိုးထားသဖြင့် ထပ်ဆင့်လွှင့်စက်များ မဖတ်နိုင်ပါ",
   "chat.contact.e2ee_mesh":
     "Noise XX၊ Airhop စက်များအကြားတွင် Double Ratchet ပါ ထပ်ဆောင်းထားသည်",
   "chat.contact.copy_nostr": "Nostr အများသုံးသော့ ကူးပါ",
@@ -968,12 +906,9 @@ export const strings: Strings = {
     "ဆက်တင်များတွင် {setting} ကို မဖွင့်မချင်း မည်သူမျှ သင့်ဖုန်းကို မြည်စေ၍ မရပါ။",
   "chat.contact.ring_action": "ဖုန်းမြည်စေမည်",
   "chat.contact.ringing": "ဖုန်းမြည်နေသည်…",
-  "chat.contact.ring_hint_nearby":
-    "သူတို့ အနီးအနားရှိမှသာ ဖုန်းမြည်ခြင်း အလုပ်လုပ်သည်",
-  "chat.contact.ring_hint_not_allowed":
-    "သူတို့က သင့်ကို ဖုန်းမြည်ခွင့် မပြုသေးပါ",
-  "chat.contact.ring_hint_snoozed":
-    "သူတို့က ယခုအတွက် ဖုန်းမြည်ခြင်းကို ရွှေ့ဆိုင်းထားသည်",
+  "chat.contact.ring_hint_nearby": "သူတို့ အနီးအနားရှိမှသာ ဖုန်းမြည်ခြင်း အလုပ်လုပ်သည်",
+  "chat.contact.ring_hint_not_allowed": "သူတို့က သင့်ကို ဖုန်းမြည်ခွင့် မပြုသေးပါ",
+  "chat.contact.ring_hint_snoozed": "သူတို့က ယခုအတွက် ဖုန်းမြည်ခြင်းကို ရွှေ့ဆိုင်းထားသည်",
   "chat.contact.ring_hint_too_soon": "သူတို့ကို ခုနကမှ ဖုန်းမြည်ထားသည်",
   "chat.contact.ring_hint_again_in": "{time} အကြာတွင် ထပ်မံ ဖုန်းမြည်နိုင်သည်",
 
@@ -1019,8 +954,7 @@ export const strings: Strings = {
   "chat.search.no_photos_matching": "“{query}” နှင့် ကိုက်ညီသော ဓာတ်ပုံ မရှိပါ",
   "chat.search.no_videos_matching": "“{query}” နှင့် ကိုက်ညီသော ဗီဒီယို မရှိပါ",
   "chat.search.no_audio_matching": "“{query}” နှင့် ကိုက်ညီသော အသံ မရှိပါ",
-  "chat.search.no_documents_matching":
-    "“{query}” နှင့် ကိုက်ညီသော စာရွက်စာတမ်း မရှိပါ",
+  "chat.search.no_documents_matching": "“{query}” နှင့် ကိုက်ညီသော စာရွက်စာတမ်း မရှိပါ",
   "chat.search.no_links_matching": "“{query}” နှင့် ကိုက်ညီသော လင့်ခ် မရှိပါ",
   "chat.search.no_ecash_matching": "“{query}” နှင့် ကိုက်ညီသော ecash မရှိပါ",
   "chat.search.result_a11y": "{chat}၊ {sender} ထံမှ {kind}",
@@ -1079,12 +1013,10 @@ export const strings: Strings = {
   "mesh.banner.starting": "မက်ရှ်ကို စတင်နေသည်…",
   "mesh.banner.no_bluetooth": "ဤစက်တွင် ဘလူးတုသ် မရှိပါ · အင်တာနက်သာ",
   "mesh.banner.bluetooth_off": "ဘလူးတုသ် ပိတ်ထားသည် · မက်ရှ် မရနိုင်ပါ",
-  "mesh.banner.bluetooth_off_wifi":
-    "ဘလူးတုသ် ပိတ်ထားသည် · မက်ရှ်ကို Wi-Fi ဖြင့် သုံးနေသည်",
+  "mesh.banner.bluetooth_off_wifi": "ဘလူးတုသ် ပိတ်ထားသည် · မက်ရှ်ကို Wi-Fi ဖြင့် သုံးနေသည်",
   "mesh.banner.permission_needed": "ဘလူးတုသ် ခွင့်ပြုချက် လိုအပ်သည်",
   "mesh.banner.blocked": "ဘလူးတုသ် ပိတ်ဆို့ထားသည် · ဆက်တင်များတွင် ခွင့်ပြုပါ",
-  "mesh.banner.location_permission":
-    "လုပ်ဖော်ကိုင်ဖက်များ ရှာရန် တည်နေရာ လိုအပ်သည်",
+  "mesh.banner.location_permission": "လုပ်ဖော်ကိုင်ဖက်များ ရှာရန် တည်နေရာ လိုအပ်သည်",
   "mesh.banner.advertising_unsupported":
     "ဤဖုန်းသည် အခြားသူများကို မြင်နိုင်သော်လည်း ကိုယ်တိုင် အတွေ့မခံနိုင်ပါ",
   "mesh.banner.location_off_android":
@@ -1097,34 +1029,26 @@ export const strings: Strings = {
     "ဖျက်ခြင်း မပြီးဆုံးပါ · အချက်အလက်အချို့ ကျန်နိုင်ပြီး ပြန်ဖွင့်လျှင် ထပ်ကြိုးစားပါမည်",
   "mesh.banner.identity_elsewhere":
     "သင့်အထောက်အထားသည် အခြားဖုန်းတွင်လည်း ရှိနေသည် · မသုံးသော ဖုန်းကို ဖျက်ပါ",
-  "mesh.banner.wifi_off":
-    "Wi-Fi ပိတ်ထားသည် · ဖိုင်ကြီးများ ပို့ရာတွင် နှေးပါမည်",
-  "mesh.banner.clock_skew":
-    "ဤဖုန်း၏ နာရီ မမှန်ပါ · ရက်စွဲနှင့် အချိန်ကို အလိုအလျောက်သို့ ပြောင်းပါ",
+  "mesh.banner.wifi_off": "Wi-Fi ပိတ်ထားသည် · ဖိုင်ကြီးများ ပို့ရာတွင် နှေးပါမည်",
+  "mesh.banner.clock_skew": "ဤဖုန်း၏ နာရီ မမှန်ပါ · ရက်စွဲနှင့် အချိန်ကို အလိုအလျောက်သို့ ပြောင်းပါ",
   "mesh.banner.internet_off": "အင်တာနက် ပိတ်ထားသည် · ဘလူးတုသ်သာ",
-  "mesh.banner.relaying":
-    "အနီးအနားတွင် လုပ်ဖော်ကိုင်ဖက် မရှိပါ · Nostr မှတစ်ဆင့် ထပ်ဆင့်ပို့နေသည်",
+  "mesh.banner.relaying": "အနီးအနားတွင် လုပ်ဖော်ကိုင်ဖက် မရှိပါ · Nostr မှတစ်ဆင့် ထပ်ဆင့်ပို့နေသည်",
   "mesh.banner.tor": "Tor ဖွင့်ထားသည် · အင်တာနက်လမ်းကြောင်း ပြောင်းလဲပြီး",
   "mesh.banner.tor_starting": "Tor စတင်နေသည် · ချိတ်ဆက်နေသည်",
   "mesh.banner.tor_blocked": "Tor ချိတ်ဆက်၍ မရပါ · မက်ရှ် ဆက်အလုပ်လုပ်နေဆဲ",
   "mesh.banner.gateway":
     "အင်တာနက်ဝင်ပေါက် ဖွင့်ထားသည် · အနီးအနားရှိ လုပ်ဖော်ကိုင်ဖက်များအတွက် ထပ်ဆင့်ပို့နေသည်",
-  "mesh.banner.bridge":
-    "မက်ရှ်တံတား ဖွင့်ထားသည် · အများသုံးစကားပြော ချိတ်ဆက်ပြီး",
-  "mesh.banner.background_limits":
-    "{brand} သည် နောက်ခံတွင် မက်ရှ်ကို ရပ်တန့်နိုင်သည်",
+  "mesh.banner.bridge": "မက်ရှ်တံတား ဖွင့်ထားသည် · အများသုံးစကားပြော ချိတ်ဆက်ပြီး",
+  "mesh.banner.background_limits": "{brand} သည် နောက်ခံတွင် မက်ရှ်ကို ရပ်တန့်နိုင်သည်",
   "mesh.banner.action.turn_on": "ဖွင့်ပါ",
   "mesh.banner.action.allow": "ခွင့်ပြုပါ",
   "mesh.banner.action.resume": "ဆက်လုပ်ပါ",
   "mesh.banner.action.fix": "ပြင်ပါ",
   "mesh.banner.hint.resume": "မက်ရှ်ကို ပြန်စတင်ပေးသည်",
-  "mesh.banner.hint.enable_bluetooth":
-    "ဘလူးတုသ်ဖွင့်ရန် Android ကို တောင်းဆိုသည်",
+  "mesh.banner.hint.enable_bluetooth": "ဘလူးတုသ်ဖွင့်ရန် Android ကို တောင်းဆိုသည်",
   "mesh.banner.hint.location_settings": "စနစ်၏ တည်နေရာဆက်တင်များကို ဖွင့်သည်",
-  "mesh.banner.hint.app_settings":
-    "စနစ်ဆက်တင်များတွင် Airhop ၏ ခွင့်ပြုချက်များကို ဖွင့်သည်",
-  "mesh.banner.hint.battery_settings":
-    "ဤဖုန်း၏ နောက်ခံလှုပ်ရှားမှုဆက်တင်များကို ဖွင့်သည်",
+  "mesh.banner.hint.app_settings": "စနစ်ဆက်တင်များတွင် Airhop ၏ ခွင့်ပြုချက်များကို ဖွင့်သည်",
+  "mesh.banner.hint.battery_settings": "ဤဖုန်း၏ နောက်ခံလှုပ်ရှားမှုဆက်တင်များကို ဖွင့်သည်",
   "mesh.banner.hint.tor_settings": "Airhop ၏ Tor ဆက်တင်များကို ဖွင့်သည်",
   "mesh.banner.hint.enable_location":
     "တည်နေရာ အသုံးပြုခွင့် တောင်းသည်၊ သို့မဟုတ် ဆက်တင်များတွင် ခွင့်ပြုပုံကို ရှင်းပြသည်",
@@ -1141,11 +1065,9 @@ export const strings: Strings = {
   "mesh.radar.blocked": "ဘလူးတုသ် ပိတ်ဆို့ထားသည်",
   "mesh.radar.location_permission": "တည်နေရာ ခွင့်ပြုချက် လိုအပ်သည်",
   "mesh.radar.location_off": "တည်နေရာ ပိတ်ထားသည် · မရှာဖွေပါ",
-  "mesh.radar.hint_rings":
-    "အကွင်းများသည် အကွာအဝေးမဟုတ်ဘဲ BLE အချက်ပြအားကို ပြသည်",
+  "mesh.radar.hint_rings": "အကွင်းများသည် အကွာအဝေးမဟုတ်ဘဲ BLE အချက်ပြအားကို ပြသည်",
   "mesh.radar.hint_checking": "ဘလူးတုသ်နှင့် ခွင့်ပြုချက်များကို စစ်ဆေးနေသည်",
-  "mesh.radar.hint_internet":
-    "မက်ဆေ့ဂျ်များသည် အင်တာနက်မှတစ်ဆင့် ဆက်လက်သွားလာနေဆဲဖြစ်သည်",
+  "mesh.radar.hint_internet": "မက်ဆေ့ဂျ်များသည် အင်တာနက်မှတစ်ဆင့် ဆက်လက်သွားလာနေဆဲဖြစ်သည်",
   "mesh.radar.hint_turn_on": "လုပ်ဖော်ကိုင်ဖက်များ ရှာရန် ဘလူးတုသ်ကို ဖွင့်ပါ",
   "mesh.radar.hint_allow": "လုပ်ဖော်ကိုင်ဖက်များ ရှာရန် ဘလူးတုသ်ကို ခွင့်ပြုပါ",
   "mesh.radar.hint_allow_settings":
@@ -1158,11 +1080,9 @@ export const strings: Strings = {
   "mesh.radar.signal_medium": "အလယ်အလတ်",
   "mesh.radar.signal_weak": "အားနည်း",
   "mesh.radar.you_center": "သင်၊ မက်ရှ်၏ အလယ်တွင်",
-  "mesh.radar.sonar_hint":
-    "ဆိုနာလှည့်သံကို ဖွင့်ပေးသည်။ ရှာဖွေမှုမှာ အဆက်မပြတ် လုပ်နေပြီးဖြစ်သည်။",
+  "mesh.radar.sonar_hint": "ဆိုနာလှည့်သံကို ဖွင့်ပေးသည်။ ရှာဖွေမှုမှာ အဆက်မပြတ် လုပ်နေပြီးဖြစ်သည်။",
   "mesh.radar.paused": "မက်ရှ် ရပ်ထားသည် · သင် ဝေးနေသည်",
-  "mesh.radar.ring_hint":
-    "အကွင်း၏နေရာသည် အကွာအဝေးမဟုတ်ဘဲ အချက်ပြအားကို ထင်ဟပ်သည်",
+  "mesh.radar.ring_hint": "အကွင်း၏နေရာသည် အကွာအဝေးမဟုတ်ဘဲ အချက်ပြအားကို ထင်ဟပ်သည်",
   "mesh.radar.set_online":
     "လုပ်ဖော်ကိုင်ဖက်များ ရှာရန် ပရိုဖိုင်တွင် သင့်အခြေအနေကို အွန်လိုင်းအဖြစ် ထားပါ",
   "mesh.radar.peer_in_range": "{name}၊ အကွာအဝေးအတွင်း",
@@ -1191,18 +1111,15 @@ export const strings: Strings = {
   "mesh.peer.amount_placeholder": "ပမာဏ sats ဖြင့်",
   "mesh.peer.amount_first": "ecash ပို့ပါ၊ ပမာဏကို အရင်ထည့်ပါ",
   "mesh.peer.cancel_send": "ecash ပို့ခြင်းကို ပယ်ဖျက်ပါ",
-  "mesh.peer.view_peer_online":
-    "လုပ်ဖော်ကိုင်ဖက် {name} ကို ကြည့်ပါ၊ အွန်လိုင်း",
-  "mesh.peer.view_relay_online":
-    "လုပ်ဖော်ကိုင်ဖက် {name} ကို ကြည့်ပါ၊ အွန်လိုင်း၊ ထပ်ဆင့်လွှင့်ဆုံမှတ်",
+  "mesh.peer.view_peer_online": "လုပ်ဖော်ကိုင်ဖက် {name} ကို ကြည့်ပါ၊ အွန်လိုင်း",
+  "mesh.peer.view_relay_online": "လုပ်ဖော်ကိုင်ဖက် {name} ကို ကြည့်ပါ၊ အွန်လိုင်း၊ ထပ်ဆင့်လွှင့်ဆုံမှတ်",
   "mesh.peer.last_seen_at": "နောက်ဆုံး တွေ့ခဲ့ချိန် {ago}",
   "mesh.peer.send_unit_amount": "{amount} {unit} ပို့ပါ",
   "mesh.peer.direct": "တိုက်ရိုက်ချိတ်ဆက်မှု",
   "mesh.peer.check_distance": "အကွာအဝေး စစ်ပါ",
   "mesh.peer.checking": "စစ်ဆေးနေသည်",
   "mesh.peer.no_reply": "အကြောင်းပြန်ခြင်း မရှိပါ",
-  "mesh.peer.no_reply_hint":
-    "ရွှေ့သွားနိုင်သည်၊ သို့မဟုတ် ၎င်းတို့၏အက်ပ်က အကြောင်းမပြန်နိုင်ပါ",
+  "mesh.peer.no_reply_hint": "ရွှေ့သွားနိုင်သည်၊ သို့မဟုတ် ၎င်းတို့၏အက်ပ်က အကြောင်းမပြန်နိုင်ပါ",
   "mesh.peer.rtt": "{ms} ms",
 
   // ---- Mesh: coverage level names ----
@@ -1227,31 +1144,25 @@ export const strings: Strings = {
     "အင်တာနက် ပိတ်ထားသဖြင့် ပိုက်ဆံအိတ်သည် အနီးတွင်သာ အလုပ်လုပ်သည်။ မင့်များသို့ ရောက်ရန် ဆက်တင်များတွင် {setting} ကို ဖွင့်ပါ။",
   "wallet.balance.unconfirmed_note": "{amount} ကို မင့်နှင့် အတည်မပြုရသေးပါ",
   "wallet.balance.reserved_note": "{amount} ကို ပို့နေဆဲငွေအတွက် သီးသန့်ထားသည်",
-  "wallet.balance.other_mint_note":
-    "{amount} သည် သီးခြားမင့်အကောင့်တွင် ရှိသည်",
+  "wallet.balance.other_mint_note": "{amount} သည် သီးခြားမင့်အကောင့်တွင် ရှိသည်",
   "wallet.balance.test_mint_note":
     "စမ်းသပ်မင့်မှ ကစားငွေ ပါဝင်သည်။ ဘစ်ကွိုင် မဟုတ်သလို ငွေအဖြစ် ထုတ်၍လည်း မရပါ။",
   "wallet.token": "တိုကင်",
-  "wallet.action.send_disabled":
-    "ecash တိုကင် ပို့ပါ၊ လက်ကျန်ဗလာဖြစ်နေချိန် မရနိုင်ပါ",
+  "wallet.action.send_disabled": "ecash တိုကင် ပို့ပါ၊ လက်ကျန်ဗလာဖြစ်နေချိန် မရနိုင်ပါ",
   "wallet.action.scan": "စကန်",
-  "wallet.action.scan_a11y":
-    "တိုကင်၊ ငွေတောင်းခံလွှာ သို့မဟုတ် npub စကန်ဖတ်ရန်",
+  "wallet.action.scan_a11y": "တိုကင်၊ ငွေတောင်းခံလွှာ သို့မဟုတ် npub စကန်ဖတ်ရန်",
   "wallet.choose.paste": "တိုကင် ကူးထည့်ရန်",
   "wallet.choose.paste_desc": "အော့ဖ်လိုင်းတွင်လည်း အလုပ်လုပ်သည်",
   "wallet.choose.scan": "QR ကုဒ် စကန်ဖတ်ရန်",
   "wallet.choose.scan_desc": "မည်သည့် ပိုက်ဆံအိတ်မှမဆို Cashu တိုကင်",
   "wallet.choose.topup": "Lightning ဖြင့် ငွေဖြည့်ရန်",
-  "wallet.choose.topup_desc":
-    "မည်သည့် Lightning ပိုက်ဆံအိတ်မှမဆို ငွေတောင်းခံလွှာကို ပေးချေပါ",
+  "wallet.choose.topup_desc": "မည်သည့် Lightning ပိုက်ဆံအိတ်မှမဆို ငွေတောင်းခံလွှာကို ပေးချေပါ",
   "wallet.choose.token": "တိုကင် ဖန်တီးရန်",
-  "wallet.choose.token_desc":
-    "မျှဝေပါ သို့မဟုတ် QR ကုဒ်ပြပါ၊ အော့ဖ်လိုင်းတွင်ပင်",
+  "wallet.choose.token_desc": "မျှဝေပါ သို့မဟုတ် QR ကုဒ်ပြပါ၊ အော့ဖ်လိုင်းတွင်ပင်",
   "wallet.choose.zap": "Nostr အဆက်အသွယ်ထံ zap ပို့ရန်",
   "wallet.choose.zap_desc": "၎င်းတို့၏ npub သို့၊ အင်တာနက်မှတစ်ဆင့်",
   "wallet.choose.invoice": "Lightning ငွေတောင်းခံလွှာ ပေးချေရန်",
-  "wallet.choose.invoice_desc":
-    "မည်သည့် Lightning ပိုက်ဆံအိတ်သို့မဆို ငွေထုတ်ပါ",
+  "wallet.choose.invoice_desc": "မည်သည့် Lightning ပိုက်ဆံအိတ်သို့မဆို ငွေထုတ်ပါ",
   "wallet.choose.tor_paused": "Tor ဖွင့်ထားစဉ် ခေတ္တရပ်ထားသည်",
   "wallet.choose.offline": "အင်တာနက် လိုအပ်သည်",
   "wallet.choose.internet_off": "အင်တာနက် ပိတ်ထားသည်",
@@ -1354,8 +1265,7 @@ export const strings: Strings = {
   "wallet.zap.sending": "ပို့နေသည်…",
   "wallet.nostr.copied_body":
     "ဤအရာကို တစ်စုံတစ်ဦးအား ပေးလိုက်ပါက ဘလူးတုသ်မလိုဘဲ Airhop သို့မဟုတ် အခြားမည်သည့် Nostr ပိုက်ဆံအိတ်မှမဆို သင့်ကို zap ပို့နိုင်ပါသည်။",
-  "wallet.nostr.copy_key":
-    "လူများက သင့်ကို zap ပို့နိုင်ရန် သင့် Nostr သော့ကို ကူးပါ",
+  "wallet.nostr.copy_key": "လူများက သင့်ကို zap ပို့နိုင်ရန် သင့် Nostr သော့ကို ကူးပါ",
   "wallet.nostr.your_key": "သင့် Nostr သော့",
 
   // ---- Wallet: mints ----
@@ -1468,10 +1378,8 @@ export const strings: Strings = {
     "ပြန်လည်ရယူခြင်းသည် မင့်တစ်ခုအား သင့်အတွက် မည်သည့်အကြွေစေ့များကို လက်မှတ်ထိုးပေးခဲ့သည်ဟု မေးခြင်းဖြင့် အလုပ်လုပ်သဖြင့် မည်သည့်မင့်ကို မေးရမည် သိရန် လိုအပ်သည်။ သင်သုံးခဲ့သောမင့်များကို ထည့်ပြီးမှ ပြန်လည်ရယူပါ။",
   "wallet.backup.restore_failed": "ပြန်လည်ရယူခြင်း မအောင်မြင်ပါ",
   "wallet.backup.phrase": "ပြန်လည်ရယူရေး စကားစု",
-  "wallet.backup.auth_prompt":
-    "သင့်ပြန်လည်ရယူရေး စကားစုကို ပြသရန် သင်ဖြစ်ကြောင်း အတည်ပြုပါ",
-  "wallet.backup.state_unconfirmed":
-    "အရန်သိမ်းခြင်း ဖွင့်ထားသော်လည်း အတည်မပြုရသေး",
+  "wallet.backup.auth_prompt": "သင့်ပြန်လည်ရယူရေး စကားစုကို ပြသရန် သင်ဖြစ်ကြောင်း အတည်ပြုပါ",
+  "wallet.backup.state_unconfirmed": "အရန်သိမ်းခြင်း ဖွင့်ထားသော်လည်း အတည်မပြုရသေး",
   "wallet.backup.state_off": "အရန်သိမ်းခြင်း ပိတ်ထားသည်",
   "wallet.backup.badge_on": "ဖွင့်",
   "wallet.backup.badge_unconfirmed": "အတည်မပြုရသေး",
@@ -1491,14 +1399,12 @@ export const strings: Strings = {
     "{amount} ကို မလွှမ်းခြုံရသေးပါ။ သင့်အား ပေးထားသောအကြွေစေ့များသည် ပေးပို့သူ၏ လျှို့ဝှက်ချက်များကို သယ်ဆောင်လာသဖြင့် လဲလှယ်ပြီးမှသာ သင့်စကားစုအောက်သို့ ရောက်လာသည်။ ၎င်းတို့ကို လုံခြုံစေရန် မင့်တစ်ခုကို ပြန်လည်စစ်ဆေးပါ။",
   "wallet.backup.off_body":
     "သင့် ecash သည် ဤဖုန်းပေါ်၌သာ ရှိသည်။ ပျောက်သွားလျှင် သင်အပါအဝင် မည်သူမျှ ငွေကို ပြန်မရနိုင်ပါ။ ပြန်လည်ရယူရေးစကားစုသည် သင့်လက်ကျန်ကို မည်သည့်နေရာတွင်မဆို ပြန်တည်ဆောက်နိုင်သော စကားလုံး 12 လုံး ဖြစ်သည်။",
-  "wallet.backup.about_to_see":
-    "စကားလုံး 12 လုံးကို မြင်တော့မည်။ ၎င်းတို့သည် ငွေပင် ဖြစ်သည်။",
+  "wallet.backup.about_to_see": "စကားလုံး 12 လုံးကို မြင်တော့မည်။ ၎င်းတို့သည် ငွေပင် ဖြစ်သည်။",
   "wallet.backup.exact_order":
     "စကားလုံး 12 လုံး၊ ဤအစီအစဉ်အတိအကျဖြင့်။ ၎င်းတို့ကို ရရှိသူတိုင်း သင့်လက်ကျန်ကို ရရှိသည်။",
   "wallet.backup.verify_body":
     "မည်သူမျှ မချရေးထားသော စကားစုသည် စကားစုမရှိသည်ထက် ဆိုးသည်။ အဘယ်ကြောင့်ဆိုသော် မရှိသော ကယ်တင်ကွန်ရက်တစ်ခုလို ထင်ရသောကြောင့် ဖြစ်သည်။ အတည်ပြုရန် စကားလုံးနှစ်လုံး။",
-  "wallet.backup.verify_mismatch":
-    "ကိုက်ညီမှု မရှိပါ။ သင်ချရေးထားသောမိတ္တူကို စစ်ဆေးပါ။",
+  "wallet.backup.verify_mismatch": "ကိုက်ညီမှု မရှိပါ။ သင်ချရေးထားသောမိတ္တူကို စစ်ဆေးပါ။",
   "wallet.backup.restore_body":
     "စကားလုံး 12 လုံးကို ထည့်ပါ။ Airhop က သင့်အကြွေစေ့များကို ပြန်တွက်ချက်ပြီး မင့်တစ်ခုစီအား မည်သည့်အကြွေစေ့များကို လက်မှတ်ထိုးခဲ့သည်ဟု မေးသဖြင့် လက်ကျန်သည် မင့်သိမ်းထားသောမှတ်တမ်းများမှ ပြန်ရောက်လာသည်။",
   "wallet.backup.warn_secret":
@@ -1519,8 +1425,7 @@ export const strings: Strings = {
   "wallet.backup.check_copy": "သင့်မိတ္တူကို စစ်ဆေးပါ",
   "wallet.backup.confirm": "အတည်ပြုပါ",
   "wallet.backup.restore_title": "စကားစုမှ ပြန်လည်ရယူပါ",
-  "wallet.backup.phrase_placeholder":
-    "စကားလုံး 12 လုံး၊ နေရာလွတ်ဖြင့် ခြားထားသည်",
+  "wallet.backup.phrase_placeholder": "စကားလုံး 12 လုံး၊ နေရာလွတ်ဖြင့် ခြားထားသည်",
   "wallet.backup.no_mints_yet":
     "မင့်များ မထည့်ရသေးပါ။ ပြန်လည်ရယူခြင်းသည် သီးခြားမင့်တစ်ခုကို မေးရသဖြင့် သင်သုံးခဲ့သည်များကို အရင်ထည့်ပါ။",
   "wallet.backup.scanning": "ရှာဖွေနေသည်…",
@@ -1530,8 +1435,7 @@ export const strings: Strings = {
   "wallet.backup.word_n": "စကားလုံး {position}",
   "wallet.backup.unreachable_mints":
     "မဆက်သွယ်နိုင်ခဲ့ပါ — {mints}။ ထိုနေရာရှိ လက်ကျန်များ ရှိနေဆဲဖြစ်သည်။ ချိတ်ဆက်မှုပိုကောင်းသည့်အခါ ထပ်စမ်းကြည့်ပါ။",
-  "wallet.backup.nothing_recovered":
-    "ရှာဖွေခဲ့သောမင့်များမှ ဘာမျှ ပြန်မရခဲ့ပါ။",
+  "wallet.backup.nothing_recovered": "ရှာဖွေခဲ့သောမင့်များမှ ဘာမျှ ပြန်မရခဲ့ပါ။",
 
   // ---- Wallet: pending and activity ----
   "wallet.delivered.title": "လက်ခံရရှိပြီဟု မှတ်သားမလား?",
@@ -1568,8 +1472,7 @@ export const strings: Strings = {
     "{amount} {unit} ကို မင့်က ငြင်းပယ်သဖြင့် သင့်လက်ကျန်မှ ဖယ်ရှားလိုက်ပါပြီ။ တိုကင်ကို လှုပ်ရှားမှုတွင် ဆက်ထားသည်။",
   "wallet.refresh.still_unconfirmed":
     "{amount} {unit} သည် မင့်ကို စောင့်နေဆဲဖြစ်ပြီး နောက်မှ အတည်ပြုပါမည်။",
-  "wallet.refresh.all_confirmed":
-    "ဤနေရာရှိ အားလုံးကို မင့်နှင့် အတည်ပြုပြီးဖြစ်ပါသည်။",
+  "wallet.refresh.all_confirmed": "ဤနေရာရှိ အားလုံးကို မင့်နှင့် အတည်ပြုပြီးဖြစ်ပါသည်။",
   "wallet.pending.reserved_desc":
     "တည်ဆောက်ပြီး သီးသန့်ထားသည်၊ ရောက်ရှိမှုကို အတည်မပြုရသေး။ နှစ်ကြိမ်မသုံးမိစေရန် အကြွေစေ့များကို သင့်လက်ကျန်မှ ခွဲထုတ်ထားသည်။",
   "wallet.pending.locked_desc":
@@ -1609,8 +1512,7 @@ export const strings: Strings = {
   "wallet.mesh_offline": "မက်ရှ် အော့ဖ်လိုင်း",
   "wallet.mesh_offline_body":
     "မက်ရှ်ဝန်ဆောင်မှု အလုပ်မလုပ်နေသဖြင့် တိုကင်ကို ပေးအပ်စရာ မရှိပါ။ လှုပ်ရှားမှုအောက်တွင် သီးသန့်ထားဆဲ ဖြစ်ပါမည်။",
-  "wallet.xfer.route_mesh":
-    "မက်ရှ်မှတစ်ဆင့် ၎င်းတို့၏စက်ထံ တိုက်ရိုက် ပေးအပ်ပြီးပါပြီ။",
+  "wallet.xfer.route_mesh": "မက်ရှ်မှတစ်ဆင့် ၎င်းတို့၏စက်ထံ တိုက်ရိုက် ပေးအပ်ပြီးပါပြီ။",
   "wallet.xfer.route_nostr":
     "၎င်းတို့သည် ဘလူးတုသ်အကွာအဝေးပြင်ပတွင် ရှိနေသဖြင့် ယင်းအစား အင်တာနက်မှတစ်ဆင့် သွားခဲ့သည်။",
   "wallet.xfer.route_courier":
@@ -1638,10 +1540,8 @@ export const strings: Strings = {
     "၎င်းတို့၏သော့ဖြင့် သော့ခတ်ထားသော်လည်း သယ်ဆောင်နိုင်သည့်အရာ မရှိသေးပါ။ တန်းစီထားပြီး တိုကင်မှာ လှုပ်ရှားမှုအောက်တွင် ရှိသည်။",
   "wallet.pay.final":
     "သော့ခတ်ထားသော ငွေပေးချေမှုများကို ပြန်ယူ၍ မရပါ — ယခုအခါ ဤအကြွေစေ့များကို ၎င်းတို့၏သော့သာလျှင် သုံးနိုင်တော့သည်။",
-  "wallet.pay.reclaimable":
-    "ရောက်ကြောင်း သင်အတည်မပြုမချင်း လှုပ်ရှားမှုမှ ပြန်ယူနိုင်ဆဲ ဖြစ်ပါမည်။",
-  "wallet.pay.why_no_relay":
-    "ထပ်ဆင့်လွှင့်စက် ချိတ်ဆက်မှု မရှိသောကြောင့် ဤနည်းဖြင့် ပို့ခဲ့သည်။",
+  "wallet.pay.reclaimable": "ရောက်ကြောင်း သင်အတည်မပြုမချင်း လှုပ်ရှားမှုမှ ပြန်ယူနိုင်ဆဲ ဖြစ်ပါမည်။",
+  "wallet.pay.why_no_relay": "ထပ်ဆင့်လွှင့်စက် ချိတ်ဆက်မှု မရှိသောကြောင့် ဤနည်းဖြင့် ပို့ခဲ့သည်။",
   "wallet.pay.why_no_shared_mint":
     "၎င်းတို့လက်ခံသော မည်သည့်မင့်တွင်မှ သင့်လက်ကျန် မလုံလောက်သောကြောင့် ဤနည်းဖြင့် ပို့ခဲ့သည်။",
   "wallet.pay.why_no_nutzap_info":
@@ -1659,10 +1559,8 @@ export const strings: Strings = {
   "wallet.pay.sending": "ပို့နေသည်…",
   "wallet.pay.action": "ecash ပို့ပါ",
   "wallet.pay.confirm_title": "{name} ထံ {amount} {unit} ပို့မလား?",
-  "wallet.pay.confirm_final":
-    "၎င်းကို သူတို့၏သော့ဖြင့် သော့ခတ်ထားသည်။ ပို့ပြီးပါက ပြန်ယူ၍မရပါ။",
-  "wallet.pay.confirm_reclaimable":
-    "သူတို့ မရယူမချင်း လှုပ်ရှားမှုမှ ပြန်ယူနိုင်သည်။",
+  "wallet.pay.confirm_final": "၎င်းကို သူတို့၏သော့ဖြင့် သော့ခတ်ထားသည်။ ပို့ပြီးပါက ပြန်ယူ၍မရပါ။",
+  "wallet.pay.confirm_reclaimable": "သူတို့ မရယူမချင်း လှုပ်ရှားမှုမှ ပြန်ယူနိုင်သည်။",
 
   // ---- Wallet: QR scanner ----
   "wallet.scan.camera_label": "ကင်မရာ အသုံးပြုခွင့်",
@@ -1675,17 +1573,14 @@ export const strings: Strings = {
   "wallet.scan.camera_failed":
     "ကင်မရာကို စတင်၍ မရပါ။ အခြားကင်မရာအက်ပ်များကို ပိတ်ပြီး ထပ်စမ်းကြည့်ပါ။",
   "wallet.scan.close": "စကင်နာကို ပိတ်ပါ",
-  "wallet.scan.on_device":
-    "ဤစက်ပေါ်တွင်သာ ဖတ်သည်၊ ဘာမျှ မည်သည့်နေရာသို့မျှ မပို့ပါ။",
+  "wallet.scan.on_device": "ဤစက်ပေါ်တွင်သာ ဖတ်သည်၊ ဘာမျှ မည်သည့်နေရာသို့မျှ မပို့ပါ။",
   "wallet.scan.aim_token": "ecash QR ကုဒ်ဆီ ချိန်ပါ။",
   "wallet.scan.aim_invoice": "Lightning ငွေတောင်းခံလွှာ QR ကုဒ်ဆီ ချိန်ပါ။",
   "wallet.scan.title_token": "ecash စကန်ဖတ်ပါ",
   "wallet.scan.title_invoice": "ငွေတောင်းခံလွှာ စကန်ဖတ်ပါ",
   "wallet.scan.title_any": "QR ကုဒ် စကန်ဖတ်ရန်",
-  "wallet.scan.aim_any":
-    "တိုကင်၊ ငွေတောင်းခံလွှာ သို့မဟုတ် npub QR ကုဒ်ဆီ ချိန်ပါ။",
-  "wallet.scan.no_any":
-    "ထိုပုံတွင် တိုကင်၊ ငွေတောင်းခံလွှာ သို့မဟုတ် npub မတွေ့ပါ။",
+  "wallet.scan.aim_any": "တိုကင်၊ ငွေတောင်းခံလွှာ သို့မဟုတ် npub QR ကုဒ်ဆီ ချိန်ပါ။",
+  "wallet.scan.no_any": "ထိုပုံတွင် တိုကင်၊ ငွေတောင်းခံလွှာ သို့မဟုတ် npub မတွေ့ပါ။",
   "wallet.scan.not_usable": "ဤ QR ကုဒ်ကို Airhop က ဤနေရာတွင် အသုံးမပြုနိုင်ပါ။",
   "wallet.scan.use_camera_a11y": "ကင်မရာဖြင့် စကန်ဖတ်ပါ",
   "wallet.scan.use_camera": "ကင်မရာ သုံးပါ",
@@ -1727,21 +1622,18 @@ export const strings: Strings = {
   "wallet.err.change_pending": "ပေးချေပြီး၊ အကြွေ စောင့်ဆိုင်းဆဲ",
   "wallet.svc.mint_unreachable": "မင့်ကို မဆက်သွယ်နိုင်ခဲ့ပါ။",
   "wallet.svc.mint_http_error": "မင့်က အမှားဖြင့် ပြန်ဖြေသည် (HTTP {status})။",
-  "wallet.svc.tor_ios":
-    "iOS ပေါ်တွင် မင့်တောင်းဆိုမှုများသည် Tor မှ မဖြတ်သန်းပါ။",
+  "wallet.svc.tor_ios": "iOS ပေါ်တွင် မင့်တောင်းဆိုမှုများသည် Tor မှ မဖြတ်သန်းပါ။",
   "wallet.svc.tor_ios_body":
     "iOS ပေါ်ရှိ Tor သည် Nostr ကိုသာ လွှမ်းခြုံသဖြင့် ဤတောင်းဆိုမှုသည် ပွင့်လင်းကွန်ရက်မှတစ်ဆင့် မင့်ထံရောက်ပြီး သင့် IP ကို ဤ ecash နှင့် ချိတ်ဆက်စေမည်။ ဆက်တင်များတွင် {setting} ကို ဖွင့်ပါ၊ သို့မဟုတ် Tor ကို အရင်ပိတ်ပါ။ မက်ရှ်ပေါ်တွင် ecash ပို့ခြင်းနှင့် လက်ခံခြင်းမှာ ဆက်လုပ်နိုင်ဆဲဖြစ်သည်။",
   "wallet.svc.internet_off": "အင်တာနက် ပိတ်ထားသဖြင့် မင့်ကို ဆက်သွယ်၍ မရပါ။",
   "wallet.svc.internet_off_body":
     "ဆက်တင်များတွင် {setting} ကို ဖွင့်ပါ။ အနီးရှိ ecash ပို့ခြင်းနှင့် လက်ခံခြင်းမှာ ဆက်အလုပ်လုပ်သည်။",
   "wallet.svc.keys_uncached": "ဤမင့်၏သော့များကို ဤစက်ပေါ်တွင် မသိမ်းထားပါ။",
-  "wallet.svc.keys_uncached_body":
-    "၎င်းတို့ကို ရယူရန် အွန်လိုင်းဖြစ်စဉ် ပိုက်ဆံအိတ်ကို တစ်ကြိမ် ဖွင့်ပါ။",
+  "wallet.svc.keys_uncached_body": "၎င်းတို့ကို ရယူရန် အွန်လိုင်းဖြစ်စဉ် ပိုက်ဆံအိတ်ကို တစ်ကြိမ် ဖွင့်ပါ။",
   "wallet.svc.phrase_invalid": "ထိုပြန်လည်ရယူရေးစကားစု မမှန်ကန်ပါ။",
   "wallet.svc.phrase_invalid_body":
     "စာလုံးမှားနေသော သို့မဟုတ် ကျန်ခဲ့သော စကားလုံးကို ရှာပါ။ စကားစုတွင် အတွင်းစစ်ဆေးရေးတန်ဖိုးပါဝင်သဖြင့် စကားလုံးတစ်လုံးမှားရုံဖြင့် တစ်ခုလုံး မမှန်ကန်တော့ပါ။",
-  "wallet.svc.phrase_unreadable":
-    "ဤဖုန်းပေါ်တွင် သင့်ပြန်လည်ရယူရေးစကားစုကို ဖတ်၍ မရခဲ့ပါ။",
+  "wallet.svc.phrase_unreadable": "ဤဖုန်းပေါ်တွင် သင့်ပြန်လည်ရယူရေးစကားစုကို ဖတ်၍ မရခဲ့ပါ။",
   "wallet.svc.phrase_unreadable_body":
     "ဘာမျှ မပြောင်းလဲခဲ့ဘဲ စကားစုအသစ်လည်း မပြုလုပ်ခဲ့ပါ။ ဖုန်းကို သော့ဖွင့်ပြီးမှ ထပ်စမ်းကြည့်ပါ။ ထိုအတောအတွင်း သင့် ecash ဆက်အလုပ်လုပ်သည်။",
   "wallet.svc.need_mint": "အနည်းဆုံး မင့်တစ်ခုကို အရင်ထည့်ပါ။",
@@ -1753,69 +1645,58 @@ export const strings: Strings = {
     "Airhop သည် သင့် ecash ကို စက်၏သော့သိမ်းတွင် သော့ရှိသည့် စာဝှက်ဖိုင်တစ်ခုအတွင်း သိမ်းထားသည်။ စက်၏သော့ကို ဖွင့်ပြီး အက်ပ်ကို ပြန်ဖွင့်ပါ။",
   "wallet.svc.bad_url": "ထိုအရာသည် မှန်ကန်သောလိပ်စာ မဟုတ်ပါ။",
   "wallet.svc.needs_https": "မင့်လိပ်စာသည် https:// ဖြင့် စတင်ရမည်။",
-  "wallet.svc.refuse_http":
-    "သာမန် http ပေါ်တွင် မင့်ကို သုံးရန် ငြင်းပယ်ပါသည်။",
+  "wallet.svc.refuse_http": "သာမန် http ပေါ်တွင် မင့်ကို သုံးရန် ငြင်းပယ်ပါသည်။",
   "wallet.svc.refuse_http_body":
     "ကွန်ရက်လမ်းကြောင်းပေါ်ရှိ မည်သူမဆို သင့် ecash ကို ဖတ်နိုင် ပြောင်းလဲနိုင်သည်။ https:// မင့်တစ်ခုကို သုံးပါ။",
   "wallet.svc.mint_not_saved": "မင့်ကို မသိမ်းနိုင်ပါ။",
   "wallet.svc.unreadable_token": "ထိုအရာသည် ဖတ်နိုင်သော Cashu တိုကင် မဟုတ်ပါ။",
   "wallet.svc.unreadable_token_body":
     "တိုကင်များသည် cashuA သို့မဟုတ် cashuB ဖြင့် စတင်သည်။ ကူးယူစဉ် ဘာမျှ ဖြတ်တောက်မခံရကြောင်း စစ်ဆေးပါ။",
-  "wallet.svc.keyset_unknown":
-    "ဤတိုကင်သည် ၎င်း၏ မင့်မှ သော့အသစ်များကို အသုံးပြုသည်။",
+  "wallet.svc.keyset_unknown": "ဤတိုကင်သည် ၎င်း၏ မင့်မှ သော့အသစ်များကို အသုံးပြုသည်။",
   "wallet.svc.keyset_unknown_body":
     "၎င်းတို့ကို ရယူရန် ယခု မင့်ကို ဆက်သွယ်၍ မရပါ။ ဘာမှ မဆုံးရှုံးပါ၊ အွန်လိုင်းဖြစ်သည့်အခါ ထပ်မံလက်ခံပါ။",
-  "wallet.svc.keyset_rotated":
-    "မင့်သည် ၎င်း၏ သော့များကို ယခုလေးတင် ပြောင်းလိုက်သည်။",
+  "wallet.svc.keyset_rotated": "မင့်သည် ၎င်း၏ သော့များကို ယခုလေးတင် ပြောင်းလိုက်သည်။",
   "wallet.svc.keyset_rotated_body":
     "မင့်က မည်သည့်အရာမျှ မရွှေ့မီ တောင်းဆိုမှုကို ငြင်းပယ်ခဲ့သဖြင့် သင့်လက်ကျန် မပြောင်းလဲပါ။ တစ်မိနစ်အကြာတွင် ထပ်စမ်းပါ။",
-  "wallet.svc.wrong_mint":
-    "ဤတိုကင်ကို ၎င်းညွှန်းထားသောမင့်က လက်မှတ်မထိုးထားပါ။",
+  "wallet.svc.wrong_mint": "ဤတိုကင်ကို ၎င်းညွှန်းထားသောမင့်က လက်မှတ်မထိုးထားပါ။",
   "wallet.svc.wrong_mint_body":
     "အနည်းဆုံး အကြွေစေ့တစ်ခု၏ လက်မှတ်သည် မင့်၏သော့များနှင့် မကိုက်ညီပါ။ ဘာမျှ မထည့်ခဲ့ပါ။",
   "wallet.svc.unit_mismatch":
     "ဤတိုကင်၏ အကြွေစေ့များသည် ၎င်းဖော်ပြထားသော ငွေကြေးဖြင့် မဟုတ်ပါ။",
   "wallet.svc.unit_mismatch_body":
     "၎င်းကို {label} ဟု ဖော်ပြထားသော်လည်း အကြွေစေ့အချို့ကို {actual} ဖြင့် ထုတ်ပေးခဲ့သည်။ ပေးပို့သူထံ တိုကင်အသစ် တောင်းပါ။ ဘာမျှ မထည့်ခဲ့ပါ။",
-  "wallet.svc.locked_other":
-    "ဤအကြွေစေ့များကို အခြားသူ၏ ပိုက်ဆံအိတ်ဖြင့် သော့ခတ်ထားသည်။",
-  "wallet.svc.locked_other_body":
-    "သော့ခတ်ပေးထားသူသာ ၎င်းတို့ကို ရယူနိုင်သည်။ ဘာမျှ မထည့်ခဲ့ပါ။",
+  "wallet.svc.locked_other": "ဤအကြွေစေ့များကို အခြားသူ၏ ပိုက်ဆံအိတ်ဖြင့် သော့ခတ်ထားသည်။",
+  "wallet.svc.locked_other_body": "သော့ခတ်ပေးထားသူသာ ၎င်းတို့ကို ရယူနိုင်သည်။ ဘာမျှ မထည့်ခဲ့ပါ။",
   "wallet.svc.coins_refused":
     "မင့်က ဤအကြွေစေ့များကို ငြင်းပယ်သဖြင့် ၎င်းတို့ကို ထည့်မတွက်တော့ပါ။ ပြန်ပို့လိုပါက တိုကင်ကို ဤနေရာတွင် သိမ်းထားသည်။",
   "wallet.svc.coins_unredeemable":
     "ဤအကြွေစေ့များကို ဤမင့်တွင် ရွေးနုတ်၍ မရသဖြင့် ၎င်းတို့ကို ထည့်မတွက်တော့ပါ။ ပြန်ပို့လိုပါက တိုကင်ကို ဤနေရာတွင် သိမ်းထားသည်။",
   "wallet.svc.reclaim_refused":
     "မင့်က ဤပို့ငွေမှ အကြွေစေ့များကို ပြန်မယူပေးသဖြင့် ၎င်းတို့ကို ထည့်မတွက်တော့ပါ။ ကူးယူနိုင်ရန် တိုကင်ကို ဤနေရာတွင် သိမ်းထားသည်။",
-  "wallet.svc.locked_ours_offline":
-    "ဤငွေပေးချေမှုကို သင့်ပိုက်ဆံအိတ်ဖြင့် သော့ခတ်ထားသည်။",
+  "wallet.svc.locked_ours_offline": "ဤငွေပေးချေမှုကို သင့်ပိုက်ဆံအိတ်ဖြင့် သော့ခတ်ထားသည်။",
   "wallet.svc.locked_ours_offline_body":
     "အွန်လိုင်းဖြစ်မှ ရယူပါ။ ထိုအတောအတွင်း အခြားမည်သူမျှ ယူ၍ မရပါ။",
   "wallet.svc.offline_cap":
     "အော့ဖ်လိုင်းတွင် အတည်မပြုရသေးသော ecash ကို မင့်တစ်ခုလျှင် {limit} အထိသာ လက်ခံသည်။",
   "wallet.svc.offline_unchecked": "ဤ ecash ကို အော့ဖ်လိုင်းတွင် စစ်ဆေး၍ မရပါ။",
-  "wallet.svc.claim_online_body":
-    "အွန်လိုင်းဖြစ်ပြီး မင့်က အတည်ပြုနိုင်သည့်အခါမှ ဤတစ်ခုကို ရယူပါ။",
+  "wallet.svc.claim_online_body": "အွန်လိုင်းဖြစ်ပြီး မင့်က အတည်ပြုနိုင်သည့်အခါမှ ဤတစ်ခုကို ရယူပါ။",
   "wallet.svc.already_spent": "ဤ ecash ကို သုံးပြီးဖြစ်သည်။",
   "wallet.svc.already_spent_body":
     "ဤတိုကင်ကို ပို့သူက အရင်ရွေးနုတ်လိုက်သည်၊ သို့မဟုတ် တူညီသောတိုကင်ကို အခြားသူတစ်ဦးထံ ပို့ခဲ့သည်။",
   "wallet.svc.amount_positive": "သုညထက်ကြီးသော ပမာဏကို ထည့်ပါ။",
-  "wallet.svc.coins_raced":
-    "ထိုအကြွေစေ့များကို အခြားငွေပေးချေမှုတစ်ခုက ခုနက သုံးလိုက်ပါပြီ။",
+  "wallet.svc.coins_raced": "ထိုအကြွေစေ့များကို အခြားငွေပေးချေမှုတစ်ခုက ခုနက သုံးလိုက်ပါပြီ။",
   "wallet.svc.coins_raced_body":
     "ဘာမျှ မနုတ်ယူပါ။ ထပ်စမ်းကြည့်ပါက ပိုက်ဆံအိတ်က အခြားအစုံတစ်ခုကို ရွေးပါလိမ့်မည်။",
   "wallet.svc.no_ecash": "ecash မရှိသေးပါ။",
   "wallet.svc.no_ecash_body":
     "မင့်တစ်ခုထည့်ပြီး Lightning ဖြင့် ငွေဖြည့်ပါ၊ သို့မဟုတ် တစ်စုံတစ်ဦးထံမှ တိုကင်တစ်ခု လက်ခံပါ။",
   "wallet.svc.split_across_mints": "သင့်လက်ကျန်ကို မင့်များစွာတွင် ခွဲထားသည်။",
-  "wallet.svc.mint_says_spent":
-    "ဤ ecash ကို သုံးပြီးဖြစ်ကြောင်း မင့်က အစီရင်ခံသည်။",
+  "wallet.svc.mint_says_spent": "ဤ ecash ကို သုံးပြီးဖြစ်ကြောင်း မင့်က အစီရင်ခံသည်။",
   "wallet.svc.issue_against_invoice":
     "Lightning ငွေတောင်းခံလွှာအပေါ် အခြေခံ၍ ecash ထုတ်ပေးခြင်း",
   "wallet.svc.pay_invoice": "Lightning ငွေတောင်းခံလွှာ ပေးချေခြင်း",
   "wallet.svc.unknown_deposit": "အမည်မသိ ငွေဖြည့်မှု။",
-  "wallet.svc.invoice_expired_before":
-    "ငွေတောင်းခံလွှာသည် မပေးချေမီ သက်တမ်းကုန်သွားသည်။",
+  "wallet.svc.invoice_expired_before": "ငွေတောင်းခံလွှာသည် မပေးချေမီ သက်တမ်းကုန်သွားသည်။",
   "wallet.svc.invoice_expired": "ထိုငွေတောင်းခံလွှာ သက်တမ်းကုန်သွားပါပြီ။",
   "wallet.svc.invoice_unpaid": "ငွေတောင်းခံလွှာကို မပေးချေရသေးပါ။",
   "wallet.svc.payment_unknown_after":
@@ -1828,17 +1709,13 @@ export const strings: Strings = {
   "wallet.svc.not_an_invoice": "ထိုအရာသည် Lightning ငွေတောင်းခံလွှာ မဟုတ်ပါ။",
   "wallet.svc.not_an_invoice_body":
     "lnbc ဖြင့် စတင်သော bolt11 ငွေတောင်းခံလွှာကို ကူးထည့်ပါ။",
-  "wallet.svc.insufficient_for_invoice":
-    "ဤငွေတောင်းခံလွှာအတွက် လက်ကျန် မလုံလောက်ပါ။",
+  "wallet.svc.insufficient_for_invoice": "ဤငွေတောင်းခံလွှာအတွက် လက်ကျန် မလုံလောက်ပါ။",
   "wallet.svc.coins_raced_invoice_body":
     "ဘာမျှ မနုတ်ယူဘဲ ငွေတောင်းခံလွှာကိုလည်း မပေးချေခဲ့ပါ။ ထပ်စမ်းကြည့်ပါ။",
   "wallet.svc.same_mint": "အခြားဦးတည်ရာမင့်တစ်ခုကို ရွေးပါ။",
-  "wallet.svc.same_mint_body":
-    "မူလနေရာနှင့် ဦးတည်ရာသည် တူညီသောမင့်ဖြစ်၍ ရွှေ့စရာ မရှိပါ။",
-  "wallet.svc.quote_failed_retried":
-    "ခန့်မှန်းချက် မအောင်မြင်၊ စုစည်းခြင်းကို ထပ်ကြိုးစားပြီး",
-  "wallet.svc.amount_unfit_retried":
-    "ပမာဏ မကိုက်ညီ၊ စုစည်းခြင်းကို ထပ်ကြိုးစားပြီး",
+  "wallet.svc.same_mint_body": "မူလနေရာနှင့် ဦးတည်ရာသည် တူညီသောမင့်ဖြစ်၍ ရွှေ့စရာ မရှိပါ။",
+  "wallet.svc.quote_failed_retried": "ခန့်မှန်းချက် မအောင်မြင်၊ စုစည်းခြင်းကို ထပ်ကြိုးစားပြီး",
+  "wallet.svc.amount_unfit_retried": "ပမာဏ မကိုက်ညီ၊ စုစည်းခြင်းကို ထပ်ကြိုးစားပြီး",
   "wallet.svc.cannot_size": "ဤလွှဲပြောင်းမှု၏ ပမာဏကို မသတ်မှတ်နိုင်ပါ။",
   "wallet.svc.insufficient_at_mint": "{mint} တွင် လက်ကျန် မလုံလောက်ပါ။",
   "wallet.svc.inexact_title":
@@ -1861,8 +1738,7 @@ export const strings: Strings = {
     "Lightning လမ်းကြောင်းအခကြေးငွေများပြီးနောက် {from} သည် {to} သို့ အသုံးဝင်သောပမာဏကို မရွှေ့နိုင်ပါ။ ယင်းအစား သီးခြားပမာဏငယ်တစ်ခုကို ရွှေ့ကြည့်ပါ။",
   "wallet.svc.mint_cannot": "{mint} သည် {action} မလုပ်နိုင်ပါ။",
   "wallet.svc.no_nut": "မင့်က NUT-{nut} ကို ထောက်ပံ့ကြောင်း မကြေညာပါ။",
-  "wallet.svc.unknown_mint":
-    "ထိုငွေပေးချေမှုသည် သင်မသုံးသောမင့်တစ်ခုကို ညွှန်းထားသည်။",
+  "wallet.svc.unknown_mint": "ထိုငွေပေးချေမှုသည် သင်မသုံးသောမင့်တစ်ခုကို ညွှန်းထားသည်။",
   "wallet.svc.unknown_mint_body":
     "ယုံကြည်ပါက ထိုမင့်ကို သင်ကိုယ်တိုင် အရင်ထည့်ပါ။ သင်မရွေးထားသောမင့်မှ ဘာမျှ မရွေးနုတ်ပါ။",
   "wallet.svc.locked_undelivered":
@@ -1880,8 +1756,7 @@ export const strings: Strings = {
     "ဤတိုကင်ကို မရယူမီ အကြွေစေ့များကို သင့်ပိုက်ဆံအိတ်ထဲသို့ ပြန်လဲထားပြီးဖြစ်သောကြောင့် ၎င်းကို ရယူ၍မရတော့ပါ။ တန်ဖိုးသည် သင့်လက်ကျန်ထဲတွင်ရှိသည်။",
   "wallet.svc.payment_in_doubt_body":
     "ရလဒ်ကို မင့်က အတည်ပြုသည်အထိ အကြွေစေ့များကို ထိန်းထားပြီး နောက်တစ်ကြိမ် မင့်နှင့် စစ်ဆေးသည့်အခါ ထပ်စစ်မည်။ ထိုအချိန်အထိ ဤငွေတောင်းခံလွှာကို ထပ်မပေးချေပါနှင့်။",
-  "wallet.svc.mint_removed":
-    "သင် ဤမင့်ကို ဖယ်ရှားခဲ့သောကြောင့် ၎င်းကို ခြေရာမခံတော့ပါ။",
+  "wallet.svc.mint_removed": "သင် ဤမင့်ကို ဖယ်ရှားခဲ့သောကြောင့် ၎င်းကို ခြေရာမခံတော့ပါ။",
 
   // ---- Contacts: add and share ----
   "contacts.qr.verified": "QR ဖြင့် အတည်ပြုပြီး",
@@ -1942,8 +1817,7 @@ export const strings: Strings = {
   "contacts.verify.aim": "သင့်ကင်မရာကို ၎င်းတို့၏ QR ကုဒ်ဆီ ချိန်ပါ",
   "contacts.verify.camera_off_body":
     "QR ဖြင့် အတည်ပြုရန် ဆက်တင်များတွင် ကင်မရာအသုံးပြုခွင့်ကို ဖွင့်ပါ။",
-  "contacts.verify.match_body":
-    "{name} ၏ သော့ ကိုက်ညီပါသည်။ ဤအဆက်အသွယ်ကို ယုံကြည်နိုင်ပါသည်။",
+  "contacts.verify.match_body": "{name} ၏ သော့ ကိုက်ညီပါသည်။ ဤအဆက်အသွယ်ကို ယုံကြည်နိုင်ပါသည်။",
   "contacts.verify.different_body":
     "ဤ QR သည် အခြားသူတစ်ဦး၏ ဖြစ်သည်။ {name} ကို ၎င်း၏ကိုယ်ပိုင်ကုဒ်ကို ပြရန် တောင်းဆိုပါ။",
   "contacts.verify.tampered_body":
@@ -1971,7 +1845,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "နောက်သို့ ပြန်သွားပါ",
-  "settings.coming_soon": "မကြာမီ လာမည်",
   "settings.opens_externally": "{label}၊ အက်ပ်ပြင်ပတွင် ဖွင့်သည်",
   "settings.peer_id": "လုပ်ဖော်ကိုင်ဖက် ID",
   "settings.share_peer_id": "သင့်လုပ်ဖော်ကိုင်ဖက် ID ကို မျှဝေပါ",
@@ -2016,7 +1889,6 @@ export const strings: Strings = {
   "settings.group.internet": "အင်တာနက်",
   "settings.group.nearby": "အနီးအနား",
   "settings.group.sync": "ထပ်တူညီစေခြင်း",
-  "settings.group.features": "လုပ်ဆောင်ချက်များ",
   "settings.group.messages": "မက်ဆေ့ဂျ်များ",
   "settings.group.local": "စက်တွင်း",
   "settings.group.media": "မီဒီယာ",
@@ -2028,8 +1900,7 @@ export const strings: Strings = {
   "settings.group.theme": "အပြင်အဆင်",
   "settings.group.font": "ဖောင့်",
   "settings.group.language": "ဘာသာစကား",
-  "settings.section.diagnostics_desc":
-    "ချိတ်ဆက်မှုအခြေအနေနှင့် အနီးအနားရှိစက်များ",
+  "settings.section.diagnostics_desc": "ချိတ်ဆက်မှုအခြေအနေနှင့် အနီးအနားရှိစက်များ",
 
   // ---- Settings: diagnostics ----
   "settings.diag.ble_links": "ဘလူးတုသ် ချိတ်ဆက်မှုများ",
@@ -2045,25 +1916,20 @@ export const strings: Strings = {
   "settings.diag.wifi_unpaired": "တွဲထားမှု မရှိပါ",
   "settings.diag.wifi_unknown": "ရေဒီယိုကို စောင့်နေသည်",
   "settings.diag.relays": "Nostr ထပ်ဆင့်လွှင့်စက်များ",
-  "settings.diag.relays_desc":
-    "တည်နေရာချန်နယ်များနှင့် အင်တာနက်ဆက်သွယ်မှုအတွက် အသုံးပြုသည်",
+  "settings.diag.relays_desc": "တည်နေရာချန်နယ်များနှင့် အင်တာနက်ဆက်သွယ်မှုအတွက် အသုံးပြုသည်",
   "settings.diag.connected": "ချိတ်ဆက်ထားသည်",
   "settings.diag.disconnected": "မချိတ်ဆက်ထားပါ",
   "settings.diag.peer_direct": "တိုက်ရိုက်ချိတ်ဆက်မှု",
   "settings.diag.peer_relayed": "အခြားစက်မှတစ်ဆင့် ကြားရသည်",
-  "settings.diag.peer_relay_direct":
-    "ထပ်ဆင့်လွှင့်ဆုံမှတ် · တိုက်ရိုက်ချိတ်ဆက်မှု",
-  "settings.diag.peer_relay_relayed":
-    "ထပ်ဆင့်လွှင့်ဆုံမှတ် · အခြားစက်မှတစ်ဆင့် ကြားရသည်",
+  "settings.diag.peer_relay_direct": "ထပ်ဆင့်လွှင့်ဆုံမှတ် · တိုက်ရိုက်ချိတ်ဆက်မှု",
+  "settings.diag.peer_relay_relayed": "ထပ်ဆင့်လွှင့်ဆုံမှတ် · အခြားစက်မှတစ်ဆင့် ကြားရသည်",
   "settings.diag.rssi": "{dbm} dBm",
   "settings.diag.no_rssi": "အချက်ပြဖတ်ချက် မရှိပါ",
   "settings.diag.no_peers": "အကွာအဝေးအတွင်း မည်သူမျှ မရှိပါ",
   "settings.diag.gcs_size": "စစ်ထုတ်ကိရိယာ အရွယ်အစား",
-  "settings.diag.gcs_size_desc":
-    "လေထဲသို့ ထုတ်လွှင့်ခဲ့သော အကြီးဆုံး ထပ်တူညီစေမှုစစ်ထုတ်ကိရိယာ",
+  "settings.diag.gcs_size_desc": "လေထဲသို့ ထုတ်လွှင့်ခဲ့သော အကြီးဆုံး ထပ်တူညီစေမှုစစ်ထုတ်ကိရိယာ",
   "settings.diag.fpr": "မှားယွင်းသောအပြုသဘောနှုန်း",
-  "settings.diag.fpr_desc":
-    "ကျွန်ုပ်တို့တွင်မရှိသော ပက်ကတ်ရှိသည်ဟု စစ်ထုတ်ကိရိယာက အခိုက်အတန့်ဆိုသည့်နှုန်း",
+  "settings.diag.fpr_desc": "ကျွန်ုပ်တို့တွင်မရှိသော ပက်ကတ်ရှိသည်ဟု စစ်ထုတ်ကိရိယာက အခိုက်အတန့်ဆိုသည့်နှုန်း",
   "settings.diag.footnote":
     "ဤနေရာတွင် ဘာမျှ ပြောင်းလဲ၍ မရပါ။ Airhop သည် bitchat နှင့် ကိုက်ညီနေစေရန် ဤတန်ဖိုးများကို သတ်မှတ်ထားပါသည်။",
   "settings.diag.share": "ရောဂါရှာဖွေချက် မျှဝေရန်",
@@ -2078,19 +1944,14 @@ export const strings: Strings = {
   "settings.section.help_desc":
     "ဆက်သွယ်ပါ၊ ချွတ်ယွင်းချက်တင်ပြပါ၊ သို့မဟုတ် မေးလေ့ရှိသောမေးခွန်းများကို ဖတ်ပါ",
   "settings.section.support": "ပံ့ပိုးမှု",
-  "settings.section.support_desc":
-    "ဖွံ့ဖြိုးတိုးတက်မှု ဆက်လက်လုပ်ဆောင်နိုင်ရန် ကူညီပါ",
+  "settings.section.support_desc": "ဖွံ့ဖြိုးတိုးတက်မှု ဆက်လက်လုပ်ဆောင်နိုင်ရန် ကူညီပါ",
   "settings.section.about": "အကြောင်း",
-  "settings.section.about_desc":
-    "ဗားရှင်း၊ ပြောင်းလဲမှုမှတ်တမ်းနှင့် အရင်းအမြစ်",
+  "settings.section.about_desc": "ဗားရှင်း၊ ပြောင်းလဲမှုမှတ်တမ်းနှင့် အရင်းအမြစ်",
 
   // ---- Settings: general ----
   "settings.general.undo": "ပို့ခြင်းကို ပြန်ရုပ်သိမ်းပါ",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "ပိုက်ဆံအိတ်",
   "settings.general.undo_a11y": "ပို့ခြင်းပြန်ရုပ်သိမ်းခြင်း — {value}",
-  "settings.general.quality_a11y":
-    "အပ်လုဒ်အရည်အသွေးကို {value} အဖြစ် သတ်မှတ်ပါ",
+  "settings.general.quality_a11y": "အပ်လုဒ်အရည်အသွေးကို {value} အဖြစ် သတ်မှတ်ပါ",
   "settings.general.undo_desc":
     "ပို့လိုက်သောမက်ဆေ့ဂျ်ကို ခဏထိန်းထားပေးသဖြင့် မထွက်သွားမီ ပြန်ရုပ်သိမ်းနိုင်သည်",
   "settings.general.undo_off_desc": "ချက်ချင်းပို့ပါ၊ ပြန်ရုပ်သိမ်း၍ မရပါ",
@@ -2102,20 +1963,11 @@ export const strings: Strings = {
   "settings.general.quality_desc":
     "သင့်ကင်မရာ သို့မဟုတ် ပြခန်းမှ ပို့သောဓာတ်ပုံများအတွက် သက်ဆိုင်သည်။ မည်သို့ပင်ဖြစ်စေ ဓာတ်ပုံတိုင်းကို မက်ရှ်နှင့် ကိုက်ညီအောင် ချိန်ညှိပေးသည်။",
   "settings.general.quality_low": "နိမ့်",
-  "settings.general.quality_low_desc":
-    "အသေးဆုံးဓာတ်ပုံများ၊ အမြန်ဆုံးပို့နိုင်သည်",
+  "settings.general.quality_low_desc": "အသေးဆုံးဓာတ်ပုံများ၊ အမြန်ဆုံးပို့နိုင်သည်",
   "settings.general.quality_medium": "အလယ်အလတ်",
   "settings.general.quality_medium_desc": "အသေးစိတ်နှင့် အမြန်နှုန်း မျှတမှု",
   "settings.general.quality_high": "မြင့်",
   "settings.general.quality_high_desc": "အသေးစိတ်ကို အများဆုံး ထိန်းသိမ်းသည်",
-  "settings.general.feature_wallet_desc":
-    "မက်ရှ်မှတစ်ဆင့် တစ်ဦးမှတစ်ဦးသို့ Cashu ecash ပို့ပါ",
-  "settings.general.feature_wallet_a11y": "ပိုက်ဆံအိတ် (အမြဲဖွင့်ထား)",
-  "settings.general.feature_ai_desc":
-    "စက်ပေါ်တွင်သာ လုပ်ဆောင်သည့် သီးသန့်လက်ထောက်၊ ကွန်ရက်ခေါ်ဆိုမှု မရှိပါ",
-  "settings.general.feature_feeds": "ဖိဒ်များ",
-  "settings.general.feature_feeds_desc":
-    "Bluesky နှင့် Mastodon ဖိဒ်များကို ဖတ်ပြီး ပို့စ်တင်ပါ",
   "settings.general.show_media": "မီဒီယာကို အလိုအလျောက် ပြပါ",
   "settings.general.show_media_desc":
     "ဓာတ်ပုံနှင့် ဗီဒီယိုများကို စကားပြောထဲတွင် ပြသည်၊ သို့မဟုတ် တစ်ချက်နှိပ်မှ ပေါ်စေသည်",
@@ -2135,8 +1987,7 @@ export const strings: Strings = {
   "settings.general.retention_30_desc":
     "စကားပြောများကို အကြာဆုံး ဖတ်နိုင်စေပြီး နေရာလည်း အများဆုံး ယူပါသည်။",
   "settings.general.message_retention": "ပျောက်သွားမည့် မက်ဆေ့ဂျ်များ",
-  "settings.general.message_retention_default":
-    "ချတ်အသစ်များအတွက် မူလ အချိန်တိုင်းကိရိယာ",
+  "settings.general.message_retention_default": "ချတ်အသစ်များအတွက် မူလ အချိန်တိုင်းကိရိယာ",
   "settings.general.message_retention_default_desc":
     "တိုက်ရိုက်မက်ဆေ့ဂျ်အသစ်များအတွက်နှင့် ဤဖုန်းရှိ အခန်း၊ ချန်နယ်နှင့် အုပ်စုများအတွက်",
   "settings.general.message_retention_default_sheet":
@@ -2145,8 +1996,7 @@ export const strings: Strings = {
     "ချက်ကို ရှင်းလင်းခြင်း သို့မဟုတ် ထွက်ခွာခြင်း မပြုမချင်း မက်ဆေ့ဂျ်များ ကျန်နေမည်",
   "settings.general.message_retention_1_desc":
     "ဖုန်းကိုယ်တိုင်က အန္တရာယ်ဖြစ်လျှင် အနည်းဆုံးသာ ကျန်ခဲ့မည်",
-  "settings.general.message_retention_7_desc":
-    "ပြန်ဖတ်ရန် တစ်ပတ်၊ ထို့နောက် ပျောက်သွားမည်",
+  "settings.general.message_retention_7_desc": "ပြန်ဖတ်ရန် တစ်ပတ်၊ ထို့နောက် ပျောက်သွားမည်",
   "settings.general.message_retention_30_desc":
     "စကားဝိုင်းများကို အကြာဆုံး ဖတ်၍ရအောင် ထားသည်",
   "settings.general.message_retention_confirm_title":
@@ -2169,10 +2019,8 @@ export const strings: Strings = {
   "settings.security.forward_secrecy_desc":
     "တိုက်ရိုက်မက်ဆေ့ဂျ်များအတွက် Double Ratchet ကို အမြဲဖွင့်ထားသည်",
   "settings.security.signed_packets": "လက်မှတ်ထိုးထားသော ပက်ကတ်များ",
-  "settings.security.signed_packets_desc":
-    "ပက်ကတ်တိုင်းကို Ed25519 ဖြင့် လက်မှတ်ထိုးထားသည်",
-  "settings.security.hide_previews":
-    "အကြောင်းကြားချက် အကြိုကြည့်ရှုမှုများကို ဖျောက်ပါ",
+  "settings.security.signed_packets_desc": "ပက်ကတ်တိုင်းကို Ed25519 ဖြင့် လက်မှတ်ထိုးထားသည်",
+  "settings.security.hide_previews": "အကြောင်းကြားချက် အကြိုကြည့်ရှုမှုများကို ဖျောက်ပါ",
   "settings.security.hide_previews_desc":
     "လော့ခ်စခရင်သည် သော့မဖွင့်ဘဲ ပြသတတ်သဖြင့် ပေးပို့သူနှင့် မက်ဆေ့ဂျ်ကို ထိုနေရာမှ ဖယ်ထားသည်",
   "settings.security.ring_alerts": "ဖုန်းမြည်သံ သတိပေးချက်များ",
@@ -2192,8 +2040,7 @@ export const strings: Strings = {
   "settings.security.app_lock": "Airhop ကို လော့ခ်ချရန်",
   "settings.security.app_lock_desc":
     "Airhop ကိုဖွင့်ရန် သင့်ဖုန်း၏ မျက်နှာပြင်လော့ခ် (Face ID၊ လက်ဗွေ သို့မဟုတ် လျှို့ဝှက်ကုဒ်) ကို တောင်းပါမည်။ မျက်နှာပြင်လော့ခ်ကို တစ်ချိန်ချိန်တွင် ဖယ်ရှားလိုက်ပါက သင့်ကို ပိတ်မထားဘဲ ဤဆက်တင်က သူ့အလိုလို ပိတ်သွားပါမည်။",
-  "settings.security.app_lock_auth_prompt":
-    "အက်ပ်လော့ခ်ကိုဖွင့်ရန် သင်ဖြစ်ကြောင်း အတည်ပြုပါ",
+  "settings.security.app_lock_auth_prompt": "အက်ပ်လော့ခ်ကိုဖွင့်ရန် သင်ဖြစ်ကြောင်း အတည်ပြုပါ",
   "settings.security.app_lock_after": "အလိုအလျောက် လော့ခ်ချရန်",
   "settings.security.app_lock_after_desc":
     "ထပ်မတောင်းမီ Airhop နောက်ခံတွင် မည်မျှကြာကြာ ရှိနိုင်သည်။",
@@ -2201,8 +2048,7 @@ export const strings: Strings = {
   "settings.security.lock_after_1m": "1 မိနစ်အကြာ",
   "settings.security.lock_after_5m": "5 မိနစ်အကြာ",
   "settings.security.lock_after_30m": "30 မိနစ်အကြာ",
-  "settings.security.app_lock_no_screen_lock":
-    "မျက်နှာပြင်လော့ခ်ကို အရင်သတ်မှတ်ပါ",
+  "settings.security.app_lock_no_screen_lock": "မျက်နှာပြင်လော့ခ်ကို အရင်သတ်မှတ်ပါ",
   "settings.security.app_lock_no_screen_lock_body":
     "အက်ပ်လော့ခ်သည် Airhop ကို သင့်ဖုန်း၏ ကိုယ်ပိုင် မျက်နှာပြင်လော့ခ်ဖြင့် ဖွင့်ပေးသော်လည်း ဤဖုန်းတွင် မရှိပါ။ ဖုန်းဆက်တင်တွင် လျှို့ဝှက်ကုဒ်၊ PIN သို့မဟုတ် ပုံစံတစ်ခု ထည့်ပြီး ၎င်းကို ဖွင့်ပါ။",
 
@@ -2217,12 +2063,10 @@ export const strings: Strings = {
   "settings.network.discovery": "ပထဝီထပ်ဆင့်လွှင့်စက် ရှာဖွေခြင်း",
   "settings.network.discovery_desc":
     "ဖြန့်ကျက်ထားသော ထပ်ဆင့်လွှင့်စက် 300 ကျော်မှ တည်နေရာဆဲလ်အတွက် အနီးဆုံးများကို အလိုအလျောက် ရွေးပါ",
-  "settings.network.discovery_needs_relay":
-    "စိတ်ကြိုက်ထပ်ဆင့်လွှင့်စက်တစ်ခုကို အရင်ထည့်ပါ",
+  "settings.network.discovery_needs_relay": "စိတ်ကြိုက်ထပ်ဆင့်လွှင့်စက်တစ်ခုကို အရင်ထည့်ပါ",
   "settings.network.discovery_needs_relay_body":
     "Airhop ကို အနီးဆုံးထပ်ဆင့်လွှင့်စက်များဆီ ညွှန်းပေးသည်မှာ အလိုအလျောက်ရှာဖွေမှုပင် ဖြစ်သည်။ ၎င်းကို ပိတ်ခြင်းသည် အောက်တွင် သင့်ကိုယ်ပိုင်စက်များကို သတ်မှတ်ပြီးမှသာ အဓိပ္ပာယ်ရှိသဖြင့် အနည်းဆုံး တစ်ခုကို အရင်ထည့်ပါ။",
-  "settings.network.custom_only_title":
-    "သင့်စိတ်ကြိုက်ထပ်ဆင့်လွှင့်စက်များကိုသာ သုံးမလား?",
+  "settings.network.custom_only_title": "သင့်စိတ်ကြိုက်ထပ်ဆင့်လွှင့်စက်များကိုသာ သုံးမလား?",
   "settings.network.custom_only_body":
     "တည်နေရာချန်နယ်များနှင့် မက်ရှ်တံတားသည် အနီးဆုံးထပ်ဆင့်လွှင့်စက်များကို အလိုအလျောက်ရွေးခြင်း ရပ်တန့်ပြီး သင်ထည့်ထားသည်များကိုသာ သုံးပါလိမ့်မည်။ ဤသည်က ဆက်သွယ်နိုင်မှုကို လျော့ကျစေနိုင်ပြီး အနီးဆုံးထပ်ဆင့်လွှင့်စက်များတွင် စုစည်းလေ့ရှိသော bitchat အသုံးပြုသူများနှင့် မတွေ့တော့ဘဲ ဖြစ်နိုင်သည်။",
   "settings.network.custom": "စိတ်ကြိုက်ထပ်ဆင့်လွှင့်စက်များ",
@@ -2231,15 +2075,13 @@ export const strings: Strings = {
   "settings.network.dm_relays": "မက်ဆေ့ဂျ် ထပ်ဆင့်လွှင့်စက်များ",
   "settings.network.dm_relays_desc":
     "တိုက်ရိုက်မက်ဆေ့ဂျ်များနှင့် သီးသန့်ချန်နယ်များသည် ဤစက်များကို အမြဲအသုံးပြုသည်။ စိတ်ကြိုက်ထပ်ဆင့်လွှင့်စက်များက ၎င်းတို့ကို မပြောင်းလဲပါ။",
-  "settings.network.discovery_back_on":
-    "ပထဝီထပ်ဆင့်လွှင့်စက် ရှာဖွေခြင်း ပြန်ဖွင့်ပြီး",
+  "settings.network.discovery_back_on": "ပထဝီထပ်ဆင့်လွှင့်စက် ရှာဖွေခြင်း ပြန်ဖွင့်ပြီး",
   "settings.network.discovery_back_on_body":
     "ထိုသည်မှာ သင့်နောက်ဆုံးစိတ်ကြိုက်ထပ်ဆင့်လွှင့်စက် ဖြစ်ခဲ့သည်။ တည်နေရာချန်နယ်များသည် ထုတ်ဝေရန်နေရာလိုအပ်သဖြင့် Airhop က အနီးဆုံးထပ်ဆင့်လွှင့်စက်များကို ပြန်၍ အလိုအလျောက် ရွေးနေပါသည်။",
   "settings.network.add_relay": "ထပ်ဆင့်လွှင့်စက် ထည့်ပါ",
   "settings.network.remove_relay": "{url} ကို ဖယ်ရှားပါ",
   "settings.network.add_short": "ထည့်ပါ",
-  "settings.network.relay_duplicate":
-    "ထိုထပ်ဆင့်လွှင့်စက်သည် သင့်စာရင်းတွင် ရှိပြီးသားဖြစ်သည်။",
+  "settings.network.relay_duplicate": "ထိုထပ်ဆင့်လွှင့်စက်သည် သင့်စာရင်းတွင် ရှိပြီးသားဖြစ်သည်။",
   "settings.network.relay_invalid":
     "မှန်ကန်သော ထပ်ဆင့်လွှင့်စက်လိပ်စာကို ထည့်ပါ၊ ဥပမာ relay.example.com။ ပို့တ်သည် စက်က မူလတန်ဖိုးကို မသုံးမှသာ လိုအပ်သည်။ IP လိပ်စာများနှင့် ဒေသတွင်းအမည်များကို ခွင့်မပြုပါ။",
   "settings.network.lan": "ဒေသတွင်းကွန်ရက်",
@@ -2248,8 +2090,7 @@ export const strings: Strings = {
   "settings.network.lan_searching": "ဤကွန်ရက်ပေါ်တွင် Airhop စက် မရှိပါ",
   "settings.network.lan_active": "ဤကွန်ရက်တွင် ချိတ်ဆက်ထားသည်",
   "settings.network.lan_unavailable": "Wi-Fi ကွန်ရက်ပေါ်တွင် မရှိပါ",
-  "settings.network.lan_permission":
-    "Airhop အတွက် ဒေသတွင်းကွန်ရက် သုံးခွင့် ပိတ်ထားသည်",
+  "settings.network.lan_permission": "Airhop အတွက် ဒေသတွင်းကွန်ရက် သုံးခွင့် ပိတ်ထားသည်",
   "settings.network.lan_unsupported": "ဤစက်တွင် မရရှိနိုင်ပါ",
   "settings.network.lan_foreground":
     "Airhop နောက်ကွယ်သို့ ရောက်သောအခါ ရပ်သွားသည်။ ဘလူးတုသ်က ဆက်လက်အလုပ်လုပ်သည်။",
@@ -2267,19 +2108,16 @@ export const strings: Strings = {
   "settings.network.wifi_pair_show_desc":
     "အနီးအနားရှိ iPhone အား ဤကိရိယာကို ရှာတွေ့ခွင့်ပြုပါ။ တစ်ဦးက ရှာပြီး နောက်တစ်ဦးက ပြသည်၊ တစ်ချိန်တည်းတွင်။",
   "settings.network.wifi_pair_find_action": "အနီးအနားရှိ iPhone ကို ရွေးပါ",
-  "settings.network.wifi_pair_show_action":
-    "ဤ iPhone ကို ရှာတွေ့နိုင်အောင် လုပ်ပါ",
+  "settings.network.wifi_pair_show_action": "ဤ iPhone ကို ရှာတွေ့နိုင်အောင် လုပ်ပါ",
   "settings.network.wifi_pair_unavailable": "Wi-Fi Aware ကို ယခု မရနိုင်ပါ",
-  "settings.network.wifi_pair_forget":
-    "ဆက်တင်များ အက်ပ်တွင် တွဲထားမှုကို ဖယ်ရှားပါ",
+  "settings.network.wifi_pair_forget": "ဆက်တင်များ အက်ပ်တွင် တွဲထားမှုကို ဖယ်ရှားပါ",
   "settings.network.bitchat": "bitchat ကိုက်ညီမှု",
   "settings.network.bitchat_desc":
     "bitchat နှင့် တူညီသော BLE မက်ရှ်ဖြစ်ပြီး အပြည့်အဝ အတူတကွ အလုပ်လုပ်နိုင်သည်။ ဤအရာကို အမြဲဖွင့်ထားပြီး ပိတ်၍ မရပါ။",
 
   // ---- Settings: connectivity toggles ----
   "settings.conn.background": "နောက်ခံတွင် လုပ်ဆောင်ပါ",
-  "settings.conn.background_desc":
-    "Airhop ပိတ်ထားချိန်တွင်လည်း မက်ရှ်ကို ဆက်လက်လုပ်ဆောင်စေပါ",
+  "settings.conn.background_desc": "Airhop ပိတ်ထားချိန်တွင်လည်း မက်ရှ်ကို ဆက်လက်လုပ်ဆောင်စေပါ",
   "settings.conn.background_on_title": "မက်ရှ်ကို ဆက်လုပ်ဆောင်စေမလား?",
   "settings.conn.background_on_body":
     "Airhop သည် ပိတ်ထားချိန်တွင်လည်း ထပ်ဆင့်ပို့ခြင်းနှင့် လက်ခံခြင်းကို ဆက်လုပ်သဖြင့် သင်မရှိချိန်တွင် မက်ဆေ့ဂျ်များ ရောက်လာပါမည်။ ထိုအချိန်တွင် Android က အကြောင်းကြားချက်တစ်ခု ဆက်တိုက်ပြသနေပါမည်။",
@@ -2287,19 +2125,15 @@ export const strings: Strings = {
   "settings.conn.background_off_body":
     "မက်ဆေ့ဂျ်များသည် Airhop ဖွင့်ထားချိန်တွင်သာ ရောက်လာမည်ဖြစ်ပြီး ဤဖုန်းသည် အနီးအနားရှိသူများအတွက် ထပ်ဆင့်ပို့ခြင်း ရပ်တန့်ပါမည်။ ဆက်တိုက်ပြသနေသော အကြောင်းကြားချက်လည်း ပျောက်သွားပါမည်။",
   "settings.conn.autostart": "အလိုအလျောက် စတင်ရန်",
-  "settings.conn.autostart_desc":
-    "သင့်ဖုန်း ပြန်လည်စတင်ပြီးနောက် မက်ရှ်ကို ပြန်လည်စတင်ပါ",
-  "settings.conn.autostart_on_title":
-    "ပြန်လည်စတင်ပြီးနောက် Airhop ကို စတင်မလား။",
+  "settings.conn.autostart_desc": "သင့်ဖုန်း ပြန်လည်စတင်ပြီးနောက် မက်ရှ်ကို ပြန်လည်စတင်ပါ",
+  "settings.conn.autostart_on_title": "ပြန်လည်စတင်ပြီးနောက် Airhop ကို စတင်မလား။",
   "settings.conn.autostart_on_body":
     "သင့်ဖုန်းကို နောက်တစ်ကြိမ် ပြန်လည်စတင်သောအခါ Airhop သည် အလိုအလျောက် စတင်ပြီး မက်ရှ်ထဲသို့ ပြန်ဝင်ပါမည်၊ ယင်းမပြုလုပ်မချင်း အကြောင်းကြားချက်မပြပါ။ ဖုန်းထုတ်လုပ်သူအချို့သည် ၎င်းတို့၏ ဘက်ထရီဆက်တင်များတွင်လည်း ခွင့်မပြုပါက ဤအရာကို ပိတ်ဆို့ထားနိုင်သည်။",
-  "settings.conn.autostart_off_title":
-    "ပြန်လည်စတင်ပြီးနောက် စတင်ခြင်းကို ရပ်မလား။",
+  "settings.conn.autostart_off_title": "ပြန်လည်စတင်ပြီးနောက် စတင်ခြင်းကို ရပ်မလား။",
   "settings.conn.autostart_off_body":
     "Airhop သည် သင့်ဖုန်း ပြန်လည်စတင်ပြီးနောက် ကိုယ်တိုင်ဖွင့်သည်အထိ ပိတ်လျက် ရှိနေပါမည်။",
   "settings.conn.live_voice": "တိုက်ရိုက်အသံ",
-  "settings.conn.live_voice_desc":
-    "အနီးအနားရှိသူများနှင့် ဝေါ်ကီတော်ကီကဲ့သို့ စကားပြောပါ",
+  "settings.conn.live_voice_desc": "အနီးအနားရှိသူများနှင့် ဝေါ်ကီတော်ကီကဲ့သို့ စကားပြောပါ",
   "settings.conn.live_voice_on_title": "တိုက်ရိုက်အသံကို ဖွင့်မလား?",
   "settings.conn.live_voice_on_body":
     "မိုက်ကို ဖိထားစဉ် သင်စကားပြောသည်နှင့်တစ်ပြိုင်နက် သင့်အသံသည် ဘလူးတုသ်အကွာအဝေးအတွင်းရှိ လူတိုင်းထံ ရောက်သွားပြီး ၎င်းတို့၏အသံလည်း သင့်ဖုန်းတွင် ထွက်ပါမည်။ မိုက်ကို လွှတ်လိုက်သောအခါ တူညီသောအသံကို အသံမှတ်စုအဖြစ်လည်း ပို့ပါမည်။",
@@ -2307,8 +2141,7 @@ export const strings: Strings = {
   "settings.conn.live_voice_off_body":
     "မိုက်ကို ဖိထားလျှင် ယင်းအစား အသံမှတ်စုတစ်ခု အသံဖမ်းပါမည်။ လွှတ်လိုက်လျှင် ပို့ပြီး ၎င်းတို့ဖွင့်နားမထောင်မချင်း မည်သူမျှ မကြားရပါ။",
   "settings.conn.live_video": "တိုက်ရိုက်ဗီဒီယို",
-  "settings.conn.live_video_desc":
-    "အနီးရှိလူများထံ သင့်ကင်မရာကို လွှင့်ပြီး သူတို့၏ကိုလည်း ကြည့်ပါ",
+  "settings.conn.live_video_desc": "အနီးရှိလူများထံ သင့်ကင်မရာကို လွှင့်ပြီး သူတို့၏ကိုလည်း ကြည့်ပါ",
   "settings.conn.live_video_on_title": "တိုက်ရိုက်ဗီဒီယိုကို ဖွင့်မလား?",
   "settings.conn.live_video_on_body":
     "ကင်မရာမှ ဘလူးတုသ်အကွာအဝေးအတွင်းရှိ လူများထံ တိုက်ရိုက်ထုတ်လွှင့်နိုင်ပြီး ၎င်းတို့၏ တိုက်ရိုက်လွှင့်မှုများလည်း သင့်ချက်တွင် ပေါ်ကာ ဤဖုန်းတွင် မှတ်တမ်းတင်ပါမည်။",
@@ -2317,16 +2150,14 @@ export const strings: Strings = {
     "တိုက်ရိုက်ထုတ်လွှင့်၍ မရတော့ဘဲ အခြားသူများ၏ တိုက်ရိုက်လွှင့်မှုများကိုလည်း မပြတော့၊ မှတ်တမ်းမတင်တော့ပါ။ တိုတောင်းသော လွှင့်မှုကိုမူ ရိုးရိုးဗီဒီယိုအဖြစ် ရရှိပါမည်။",
   "settings.conn.tor_short": "Tor",
   "settings.conn.tor": "Tor လမ်းကြောင်း",
-  "settings.conn.tor_desc":
-    "ကိုယ်ရေးလုံခြုံမှု ပိုမိုရရှိရန် Nostr အသွားအလာကို Tor မှတစ်ဆင့် ပို့ပါ",
+  "settings.conn.tor_desc": "ကိုယ်ရေးလုံခြုံမှု ပိုမိုရရှိရန် Nostr အသွားအလာကို Tor မှတစ်ဆင့် ပို့ပါ",
   "settings.conn.tor_on_title": "Nostr အသွားအလာကို Tor မှတစ်ဆင့် ပို့မလား?",
   "settings.conn.tor_on_body":
     "ထပ်ဆင့်လွှင့်စက်များသည် သင့် IP လိပ်စာကို မမြင်တော့ပါ။ ချိတ်ဆက်ရာတွင် ပိုကြာပြီး မက်ဆေ့ဂျ်များလည်း ပိုနှေးပါမည်။ ဘလူးတုသ်ကို မထိခိုက်ပါ။",
   "settings.conn.tor_off_title": "Tor လမ်းကြောင်းကို ပိတ်မလား?",
   "settings.conn.tor_off_body":
     "Nostr အသွားအလာသည် သင့်ပုံမှန်ချိတ်ဆက်မှုသို့ ပြန်သွားမည်ဖြစ်၍ ထပ်ဆင့်လွှင့်စက်များက သင့် IP လိပ်စာကို ပြန်မြင်ပါမည်။ မည်သို့ပင်ဖြစ်စေ ဘလူးတုသ်ကို မထိခိုက်ပါ။",
-  "settings.conn.tor_unavailable":
-    "ဤတည်ဆောက်မှုတွင် Tor လမ်းကြောင်း မရနိုင်ပါ။",
+  "settings.conn.tor_unavailable": "ဤတည်ဆောက်မှုတွင် Tor လမ်းကြောင်း မရနိုင်ပါ။",
   "settings.conn.tor_timeout":
     "Tor မချိတ်ဆက်ရသေးပါ။ ၎င်းသည် ဖွင့်ထားဆဲဖြစ်ပြီး ဆက်ကြိုးစားနေပါသည်။ လမ်းကြောင်းရသည့်အခါ သို့မဟုတ် ဤကွန်ရက်က ပိတ်ဆို့နေသည်ဆိုပါက မက်ရှ်တဘ်က အသိပေးပါလိမ့်မည်။",
   "settings.conn.tor_failed": "Tor ကို စတင်၍မရပါ။ ခဏနေ ထပ်စမ်းပါ။",
@@ -2348,15 +2179,13 @@ export const strings: Strings = {
   "settings.tor.mode_custom": "ကိုယ်ပိုင်တံတားများ",
   "settings.tor.mode_custom_desc":
     "bridges.torproject.org မှ obfs4 သို့မဟုတ် WebTunnel တံတားလိုင်းများကို သုံးပါ။ အခြားနည်းများ မအောင်မြင်လျှင် ဤနည်းကို စမ်းပါ။",
-  "settings.tor.custom_placeholder":
-    "တစ်ကြောင်းလျှင် တံတားတစ်ကြောင်း ကူးထည့်ပါ",
+  "settings.tor.custom_placeholder": "တစ်ကြောင်းလျှင် တံတားတစ်ကြောင်း ကူးထည့်ပါ",
   "settings.tor.custom_apply_hint": "ချိတ်ဆက်ရန် အကွက်ပြင်ပကို တို့ပါ။",
   "settings.tor.custom_empty": "ဦးစွာ တံတားလိုင်း အနည်းဆုံးတစ်ခု ထည့်ပါ။",
   "settings.tor.recovered":
     "ယခင်တစ်ကြိမ်က Tor စတင်ခြင်း မပြီးဆုံးခဲ့သဖြင့် အင်တာနက်အသွားအလာကို ရပ်ထားသည်။ ထပ်စမ်းကြည့်ပါ၊ သို့မဟုတ် Tor မပါဘဲ အွန်လိုင်းတက်ရန် Tor ကို ပိတ်ပါ။",
   "settings.tor.retry": "ထပ်စမ်းကြည့်ပါ",
-  "settings.conn.mint_clearnet":
-    "မင့်အသွားအလာကို ပွင့်လင်းကွန်ရက်ပေါ်တွင် ခွင့်ပြုပါ",
+  "settings.conn.mint_clearnet": "မင့်အသွားအလာကို ပွင့်လင်းကွန်ရက်ပေါ်တွင် ခွင့်ပြုပါ",
   "settings.conn.mint_clearnet_desc":
     "iOS ပေါ်ရှိ Tor သည် Nostr ကိုသာ လွှမ်းခြုံသည်။ မင့်တောင်းဆိုမှုများကို ပိတ်ဆို့ရန် ပိတ်ထားပါ။ မည်သို့ပင်ဖြစ်စေ မက်ရှ်ပေါ်ရှိ ecash မှာ ဆက်လက်အလုပ်လုပ်နေပါမည်။",
   "settings.conn.gateway": "အင်တာနက် ဝင်ပေါက်",
@@ -2408,8 +2237,7 @@ export const strings: Strings = {
   "settings.permissions.microphone_desc":
     "အသံမှတ်စုများ ဖမ်းပြီး ပို့ပါ သို့မဟုတ် တိုက်ရိုက်အသံကို သုံးပါ။ ၎င်းမပါဘဲ အသံမှတ်စုနှင့် တိုက်ရိုက်အသံ အလုပ်မလုပ်ပါ။",
   "settings.permissions.allow": "ဤခွင့်ပြုချက်ကို ခွင့်ပြုပါ",
-  "settings.permissions.open_settings":
-    "ဤခွင့်ပြုချက်ကို ပြောင်းရန် စနစ်ဆက်တင်များကို ဖွင့်ပါ",
+  "settings.permissions.open_settings": "ဤခွင့်ပြုချက်ကို ပြောင်းရန် စနစ်ဆက်တင်များကို ဖွင့်ပါ",
   "settings.permissions.system": "စနစ်",
 
   // ---- Settings: storage and data ----
@@ -2417,8 +2245,7 @@ export const strings: Strings = {
   "settings.storage.storage_usage": "သိုလှောင်မှုအသုံးပြုမှု",
   "settings.storage.storage_usage_desc":
     "မက်ဆေ့ဂျ်များ၊ ecash နှင့် သိမ်းထားသော ပူးတွဲဖိုင်များ",
-  "settings.storage.session_usage":
-    "ဤအကြိမ် · ပို့ပြီး {sent}၊ လက်ခံပြီး {received}",
+  "settings.storage.session_usage": "ဤအကြိမ် · ပို့ပြီး {sent}၊ လက်ခံပြီး {received}",
   "settings.storage.cache": "ကက်ရှ်",
   "settings.storage.cache_desc": "ပူးတွဲဖိုင် {size}",
   "settings.storage.clear_cache": "ပူးတွဲဖိုင်ကက်ရှ်ကို ရှင်းပါ",
@@ -2502,8 +2329,7 @@ export const strings: Strings = {
   "settings.status.edit": "အခြေအနေ ပြင်ပါ",
   "settings.status.desc": "မက်ရှ်ပေါ်တွင် မည်မျှ မြင်သာမည်ကို ရွေးပါ။",
   "settings.transfer.identity": "အထောက်အထားနှင့် သော့များ",
-  "settings.transfer.identity_desc":
-    "သင့်လုပ်ဖော်ကိုင်ဖက် ID၊ အသုံးပြုသူအမည်နှင့် အဆက်အသွယ်များ",
+  "settings.transfer.identity_desc": "သင့်လုပ်ဖော်ကိုင်ဖက် ID၊ အသုံးပြုသူအမည်နှင့် အဆက်အသွယ်များ",
   "settings.transfer.chats": "စကားပြောများနှင့် မှတ်တမ်း",
   "settings.transfer.chats_desc":
     "စကားပြောများ၊ အဖွဲ့များနှင့် သင်ဝင်ရောက်ထားသော ချန်နယ်များ",
@@ -2512,14 +2338,12 @@ export const strings: Strings = {
   "settings.transfer.wallet": "ပိုက်ဆံအိတ် လက်ကျန်",
   "settings.transfer.wallet_desc": "ecash နှင့် ငွေလွှဲမှတ်တမ်း",
   "settings.transfer.title": "ဖုန်းအသစ်သို့ လွှဲပြောင်းပါ",
-  "settings.transfer.desc":
-    "သင့်အထောက်အထား၊ စကားပြောများနှင့် ပိုက်ဆံအိတ်ကို အခြားစက်သို့ ရွှေ့ပါ",
+  "settings.transfer.desc": "သင့်အထောက်အထား၊ စကားပြောများနှင့် ပိုက်ဆံအိတ်ကို အခြားစက်သို့ ရွှေ့ပါ",
   "settings.transfer.intro":
     "ဖုန်းအသစ်တွင် Airhop ကိုဖွင့်ပြီး အခြားဖုန်းမှ လွှဲပြောင်းပါ ကို ရွေးပါ။ ဖုန်းနှစ်လုံးစလုံး တူညီသော Wi-Fi သို့မဟုတ် ဟော့စပေါ့တွင် ရှိရပါမည်၊ အင်တာနက် မလိုပါ။",
   "settings.transfer.erase_note":
     "ဖုန်းအသစ်သို့ အားလုံးရောက်ပြီးသည်နှင့် ဤဖုန်းကို ဖျက်ပါမည်။ ဓာတ်ပုံနှင့် ဖိုင်များကို မရွှေ့ပါ။",
-  "settings.transfer.auth_prompt":
-    "သင့်အထောက်အထားကို လွှဲပြောင်းရန် သင်ဖြစ်ကြောင်း အတည်ပြုပါ",
+  "settings.transfer.auth_prompt": "သင့်အထောက်အထားကို လွှဲပြောင်းရန် သင်ဖြစ်ကြောင်း အတည်ပြုပါ",
   "settings.transfer.scan_title": "သင့်ဖုန်းအသစ်ပေါ်ရှိ ကုဒ်ကို စကန်ဖတ်ပါ",
   "settings.transfer.aim": "ကင်မရာကို သင့်ဖုန်းအသစ်ပေါ်ရှိ ကုဒ်ဆီ ချိန်ပါ",
   "settings.transfer.wrong_code":
@@ -2535,8 +2359,7 @@ export const strings: Strings = {
   "settings.transfer.connecting_hint":
     "ဤဖုန်းက ဒေသတွင်းကွန်ရက်ရှိ စက်များကို ရှာဖွေခွင့် တောင်းလျှင် ခွင့်ပြုပါ။",
   "settings.transfer.sending": "လွှဲပြောင်းနေသည် {percent}%",
-  "settings.transfer.keep_open":
-    "ဤလုပ်ငန်း ပြီးဆုံးသည်အထိ ဖုန်းနှစ်လုံးစလုံးကို ဖွင့်ထားပါ။",
+  "settings.transfer.keep_open": "ဤလုပ်ငန်း ပြီးဆုံးသည်အထိ ဖုန်းနှစ်လုံးစလုံးကို ဖွင့်ထားပါ။",
   "settings.transfer.finishing": "သင့်ဖုန်းအသစ်တွင် အပြီးသတ်နေသည်",
   "settings.transfer.erasing": "ဤဖုန်းကို ဖျက်နေသည်",
   "settings.transfer.done_title": "လွှဲပြောင်းပြီးပါပြီ",
@@ -2551,14 +2374,10 @@ export const strings: Strings = {
     "ပြန်ဖြေသော ဖုန်းသည် သင်စကန်ဖတ်ခဲ့သော ကုဒ်၏ ဖုန်း မဟုတ်ပါ။",
   "settings.transfer.failed_incompatible":
     "သင့်ဖုန်းအသစ်တွင် ပိုဟောင်းသော Airhop ရှိနေသည်။ ၎င်းကို အပ်ဒိတ်လုပ်ပြီး ထပ်စမ်းကြည့်ပါ။",
-  "settings.transfer.failed_cancelled":
-    "လွှဲပြောင်းမှုကို သင့်ဖုန်းအသစ်တွင် ပယ်ဖျက်ခဲ့သည်။",
-  "settings.transfer.failed_storage":
-    "သင့်ဖုန်းအသစ်က အားလုံးကို မသိမ်းဆည်းနိုင်ခဲ့ပါ။",
-  "settings.transfer.failed_interrupted":
-    "အားလုံး မပို့ရသေးမီ ချိတ်ဆက်မှု ပြတ်သွားသည်။",
-  "settings.transfer.unchanged":
-    "ဘာမျှ မရွှေ့ခဲ့ပါ၊ ဤဖုန်းသည် ယခင်အတိုင်း အလုပ်လုပ်ပါသည်။",
+  "settings.transfer.failed_cancelled": "လွှဲပြောင်းမှုကို သင့်ဖုန်းအသစ်တွင် ပယ်ဖျက်ခဲ့သည်။",
+  "settings.transfer.failed_storage": "သင့်ဖုန်းအသစ်က အားလုံးကို မသိမ်းဆည်းနိုင်ခဲ့ပါ။",
+  "settings.transfer.failed_interrupted": "အားလုံး မပို့ရသေးမီ ချိတ်ဆက်မှု ပြတ်သွားသည်။",
+  "settings.transfer.unchanged": "ဘာမျှ မရွှေ့ခဲ့ပါ၊ ဤဖုန်းသည် ယခင်အတိုင်း အလုပ်လုပ်ပါသည်။",
   "settings.transfer.unconfirmed_title": "လွှဲပြောင်းမှု ပြီးဆုံးခဲ့ပါသလား?",
   "settings.transfer.unconfirmed_body":
     "သင့်ဖုန်းအသစ်က အတည်မပြုမီ ဤဖုန်းနှင့် ဆက်သွယ်မှု ပြတ်သွားခဲ့သည်။ သင့်ဖုန်းအသစ်တွင် သင့်အမည် ပြနေပါက ဤဖုန်းကို ဖျက်ပါ။ မပြပါက ဤဖုန်းကို ဆက်သုံးပြီး ထပ်စမ်းကြည့်ပါ။",
@@ -2588,8 +2407,7 @@ export const strings: Strings = {
   "settings.wipe.trigger_desc": "အတည်မပြုဘဲ ချက်ချင်းဖျက်ရန် သုံးကြိမ်နှိပ်ပါ",
   "settings.wipe.title": "အရေးပေါ် ဖျက်ခြင်း",
   "settings.wipe.now": "ယခု ဖျက်ပါ",
-  "settings.wipe.desc":
-    "သော့၊ မက်ဆေ့ဂျ်နှင့် ecash အားလုံးကို ချက်ချင်း ဖျက်ဆီးပါ",
+  "settings.wipe.desc": "သော့၊ မက်ဆေ့ဂျ်နှင့် ecash အားလုံးကို ချက်ချင်း ဖျက်ဆီးပါ",
   "settings.wipe.body":
     "ဤသည်က သင့်သော့၊ မက်ဆေ့ဂျ်နှင့် ecash အားလုံးကို ချက်ချင်း ဖျက်ဆီးပါလိမ့်မည်။ ဤအရာကို ပြန်ပြင်၍ မရပါ။ သင့်ပြခန်းတွင် သိမ်းထားသော ဓာတ်ပုံများမှာ ထိုနေရာတွင် ဆက်ရှိနေမည်။",
   "settings.wipe.in_progress": "ဖျက်နေသည်",
@@ -2615,13 +2433,10 @@ export const strings: Strings = {
 
   // ---- Settings: support ----
   "settings.support.card": "ကတ် သို့မဟုတ် UPI",
-  "settings.support.card_desc":
-    "အွန်လိုင်းဘဏ်နှင့် ပိုက်ဆံအိတ်များ၊ ကမ္ဘာတစ်ဝန်း",
-  "settings.support.card_a11y":
-    "ကတ်၊ UPI၊ အွန်လိုင်းဘဏ် သို့မဟုတ် ပိုက်ဆံအိတ်ဖြင့် ပံ့ပိုးပါ",
+  "settings.support.card_desc": "အွန်လိုင်းဘဏ်နှင့် ပိုက်ဆံအိတ်များ၊ ကမ္ဘာတစ်ဝန်း",
+  "settings.support.card_a11y": "ကတ်၊ UPI၊ အွန်လိုင်းဘဏ် သို့မဟုတ် ပိုက်ဆံအိတ်ဖြင့် ပံ့ပိုးပါ",
   "settings.support.sponsors": "GitHub Sponsors",
-  "settings.support.sponsors_desc":
-    "လစဉ် သို့မဟုတ် တစ်ကြိမ်တည်း၊ ပလက်ဖောင်းအခကြေးငွေ မရှိပါ",
+  "settings.support.sponsors_desc": "လစဉ် သို့မဟုတ် တစ်ကြိမ်တည်း၊ ပလက်ဖောင်းအခကြေးငွေ မရှိပါ",
   "settings.support.sponsors_a11y": "GitHub Sponsors မှတစ်ဆင့် ပံ့ပိုးပါ",
   "settings.support.note":
     "Airhop ကို အားလပ်ချိန်တွင် တည်ဆောက်ပါသည်။ ရင်းနှီးမြှုပ်နှံသူများနှင့် ကြော်ငြာများ မရှိပါ။ သင့်အတွက် အသုံးဝင်ပါက သင့်ပံ့ပိုးမှုသည် ဖွံ့ဖြိုးတိုးတက်မှု ဆက်လက်လုပ်ဆောင်နိုင်ရန် များစွာ အထောက်အကူပြုပါသည်။ မည်သို့ပင်ဖြစ်စေ လုပ်ဆောင်ချက်တိုင်း အခမဲ့ ဖြစ်နေပါမည်။",
@@ -2632,14 +2447,12 @@ export const strings: Strings = {
   "settings.about.version_a11y": "ဗားရှင်းကို ကြည့်ပြီး အပ်ဒိတ်များ စစ်ဆေးပါ",
   "settings.about.release_notes": "ထုတ်ဝေမှု မှတ်စုများ",
   "settings.about.release_notes_desc": "နောက်ဆုံးထုတ်ဝေမှုတွင် ဘာအသစ်ရှိသနည်း",
-  "settings.about.release_notes_a11y":
-    "နောက်ဆုံးထုတ်ဝေမှုမှတ်စုများကို GitHub တွင် ဖွင့်ပါ",
+  "settings.about.release_notes_a11y": "နောက်ဆုံးထုတ်ဝေမှုမှတ်စုများကို GitHub တွင် ဖွင့်ပါ",
   "settings.about.source": "အရင်းအမြစ်ကုဒ်",
   "settings.about.source_a11y": "အရင်းအမြစ်ကုဒ်ကို GitHub တွင် ဖွင့်ပါ",
   "settings.about.licenses": "ပွင့်လင်းအရင်းအမြစ် လိုင်စင်များ",
   "settings.about.open_repo": "{name} သိုလှောင်ရာကို ဖွင့်ပါ",
-  "settings.about.licenses_desc":
-    "တတိယအဖွဲ့အစည်း ပွင့်လင်းအရင်းအမြစ် ပက်ကေ့ဂျ်များ",
+  "settings.about.licenses_desc": "တတိယအဖွဲ့အစည်း ပွင့်လင်းအရင်းအမြစ် ပက်ကေ့ဂျ်များ",
   "settings.about.licenses_a11y": "တတိယအဖွဲ့အစည်း လိုင်စင်များကို ကြည့်ပါ",
   "settings.version.codename": "ကုဒ်အမည်",
   "settings.version.checking": "စစ်ဆေးနေသည်",
@@ -2653,8 +2466,7 @@ export const strings: Strings = {
   "settings.version.update_to": "{version} သို့ အပ်ဒိတ်လုပ်ပါ",
   "settings.version.update_to_a11y": "ဗားရှင်း {version} သို့ အပ်ဒိတ်လုပ်ပါ",
   "settings.version.released_under": "{license} အောက်တွင် ထုတ်ဝေသည်",
-  "settings.version.notes_a11y":
-    "ဗားရှင်း {version} ၏ ထုတ်ဝေမှုမှတ်စုများကို ကြည့်ပါ",
+  "settings.version.notes_a11y": "ဗားရှင်း {version} ၏ ထုတ်ဝေမှုမှတ်စုများကို ကြည့်ပါ",
   "settings.version.tor_paused":
     "သင့် IP မပေါက်ကြားစေရန် Tor ဖွင့်ထားစဉ် အပ်ဒိတ်စစ်ဆေးမှုကို ရပ်ထားသည်။ ထုတ်ဝေမှုစာမျက်နှာကို ဘရောက်ဇာတွင် ကြည့်ပါ။",
   "settings.version.internet_off":
@@ -2667,8 +2479,7 @@ export const strings: Strings = {
     "ဒေါင်းလုဒ်မအောင်မြင်ပါ။ ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။",
 
   // ---- Transfers: attachment kinds and the floating badge ----
-  "transfer.too_large":
-    "{kind} သည် {size} ဖြစ်ပြီး {cap} ကန့်သတ်ချက်ထက် ကျော်လွန်နေသည်။",
+  "transfer.too_large": "{kind} သည် {size} ဖြစ်ပြီး {cap} ကန့်သတ်ချက်ထက် ကျော်လွန်နေသည်။",
   "transfer.failed.malformed":
     "ပူးတွဲဖိုင်တစ်ခု ပျက်စီးလျက် ရောက်လာသဖြင့် မဖွင့်နိုင်ပါ။ ပြန်ပို့ပေးရန် တောင်းဆိုပါ။",
   "transfer.failed.unsupported_type":
@@ -2699,10 +2510,8 @@ export const strings: Strings = {
   "notif.channel.nearby_desc":
     "မက်ရှ်က ဘလူးတုသ်အကွာအဝေးအတွင်း လူများကို တွေ့သည့်အခါ ရံဖန်ရံခါ အသိပေးသည်။",
   "notif.channel.ring": "ဖုန်းမြည်သံ",
-  "notif.channel.ring_desc":
-    "သင့်ကို ဖုန်းမြည်ခွင့်ပြုထားသော အဆက်အသွယ်များထံမှ သတိပေးချက်များ။",
-  "notif.nearby.body":
-    "ယခု ဘလူးတုသ်အကွာအဝေးအတွင်း ရှိနေသည်။ မက်ရှ်ဖွင့်ရန် နှိပ်ပါ။",
+  "notif.channel.ring_desc": "သင့်ကို ဖုန်းမြည်ခွင့်ပြုထားသော အဆက်အသွယ်များထံမှ သတိပေးချက်များ။",
+  "notif.nearby.body": "ယခု ဘလူးတုသ်အကွာအဝေးအတွင်း ရှိနေသည်။ မက်ရှ်ဖွင့်ရန် နှိပ်ပါ။",
   "notif.channel_message": "{sender} — {preview}",
   "notif.someone": "တစ်စုံတစ်ဦး",
   "notif.notice_urgent": "အရေးပေါ် အသိပေးချက် · {content}",
@@ -2726,14 +2535,11 @@ export const strings: Strings = {
   "notif.action.send": "ပို့ပါ",
   "notif.action.mark_read": "ဖတ်ပြီးဟု မှတ်သားပါ",
   "notif.reply.failed_title": "မပို့ရပါ",
-  "notif.reply.failed_body":
-    "{chat} သို့ သင့်ပြန်စာ မပို့နိုင်ခဲ့ပါ။ ထပ်စမ်းရန် ချတ်ကို ဖွင့်ပါ။",
+  "notif.reply.failed_body": "{chat} သို့ သင့်ပြန်စာ မပို့နိုင်ခဲ့ပါ။ ထပ်စမ်းရန် ချတ်ကို ဖွင့်ပါ။",
   "notif.reply.held_title": "ပို့ရန် စောင့်နေသည်",
-  "notif.reply.held_body":
-    "Airhop လည်ပတ်သည့်အခါ {chat} သို့ သင့်ပြန်စာကို ပို့ပါမည်။",
+  "notif.reply.held_body": "Airhop လည်ပတ်သည့်အခါ {chat} သို့ သင့်ပြန်စာကို ပို့ပါမည်။",
   "notif.reply.cut_title": "တစ်စိတ်တစ်ပိုင်း ပို့ပြီး",
-  "notif.reply.cut_body":
-    "{chat} သို့ သင့်ပြန်စာ ရှည်လွန်းသဖြင့် နောက်ဆုံးပိုင်းကို မပို့ရပါ။",
+  "notif.reply.cut_body": "{chat} သို့ သင့်ပြန်စာ ရှည်လွန်းသဖြင့် နောက်ဆုံးပိုင်းကို မပို့ရပါ။",
 };
 
 export const plurals: Plurals = {
@@ -2863,8 +2669,7 @@ export const plurals: Plurals = {
 
   // ---- Wallet: Lightning ----
   "wallet.ln.pending_deposits": {
-    other:
-      "ငွေဖြည့်မှု {count} ခု ငွေပေးချေမှုကို စောင့်နေသည်။ အက်ပ်ဖွင့်တိုင်း ပြန်စစ်ဆေးပါသည်။",
+    other: "ငွေဖြည့်မှု {count} ခု ငွေပေးချေမှုကို စောင့်နေသည်။ အက်ပ်ဖွင့်တိုင်း ပြန်စစ်ဆေးပါသည်။",
   },
 
   // ---- Wallet: recovery phrase ----
@@ -2872,8 +2677,7 @@ export const plurals: Plurals = {
     other: "{mints} မှ မသုံးရသေးသော အကြွေစေ့ {count} ခု ပြန်ရရှိခဲ့သည်။",
   },
   "wallet.backup.already_held": {
-    other:
-      "တွေ့ရှိသော အကြွေစေ့ {count} ခုသည် ဤပိုက်ဆံအိတ်တွင် ရှိပြီးဖြစ်သဖြင့် ထပ်မရေတွက်ပါ။",
+    other: "တွေ့ရှိသော အကြွေစေ့ {count} ခုသည် ဤပိုက်ဆံအိတ်တွင် ရှိပြီးဖြစ်သဖြင့် ထပ်မရေတွက်ပါ။",
   },
   "wallet.backup.already_spent": {
     other:
@@ -2909,8 +2713,7 @@ export const plurals: Plurals = {
     other: "{max} ခုအနက် {count} ခု ထည့်ပြီး",
   },
   "settings.network.relay_limit": {
-    other:
-      "ထပ်ဆင့်လွှင့်စက် {count} ခုအထိ ထည့်နိုင်သည်။ နောက်တစ်ခုထည့်ရန် တစ်ခုကို ဖယ်ပါ။",
+    other: "ထပ်ဆင့်လွှင့်စက် {count} ခုအထိ ထည့်နိုင်သည်။ နောက်တစ်ခုထည့်ရန် တစ်ခုကို ဖယ်ပါ။",
   },
 
   // ---- Transfers ----

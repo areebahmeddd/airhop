@@ -19,6 +19,13 @@ import { NostrClient } from "../nostr-client";
 // straight into whatever onevent the client registered.
 let emit: (event: Event) => void = () => undefined;
 
+// The events here are unsigned, and what is under test is the queue's shape.
+// The signature check the queue runs has its own suite (nostr-client-dedup).
+jest.mock("nostr-tools", () => ({
+  ...(jest.requireActual("nostr-tools") as object),
+  verifyEvent: () => true,
+}));
+
 jest.mock("nostr-tools/pool", () => ({
   SimplePool: class {
     onRelayConnectionSuccess?: () => void;

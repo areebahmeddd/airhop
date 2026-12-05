@@ -6,7 +6,7 @@ PODS:
     - ReactNativeDependencies
   - EXConstants (58.0.16):
     - ExpoModulesCore
-  - Expo (58.0.26):
+  - Expo (58.1.1):
     - ExpoModulesCore
     - ExpoModulesJSI
     - hermes-engine
@@ -49,7 +49,7 @@ PODS:
     - ExpoModulesCore
   - ExpoDomWebView (58.0.2):
     - ExpoModulesCore
-  - ExpoFileSystem (58.0.14):
+  - ExpoFileSystem (58.0.16):
     - ExpoModulesCore
   - ExpoFont (58.0.12):
     - ExpoModulesCore
@@ -65,7 +65,7 @@ PODS:
     - ExpoModulesCore
   - ExpoLocalization (58.0.5):
     - ExpoModulesCore
-  - ExpoLocation (58.0.22):
+  - ExpoLocation (58.0.24):
     - ExpoModulesCore
   - ExpoLogBox (58.0.15):
     - React-Core
@@ -75,7 +75,7 @@ PODS:
   - ExpoMediaLibraryImageLoader (58.0.14):
     - React-Core
     - React-RCTImage
-  - ExpoModulesCore (58.1.0):
+  - ExpoModulesCore (58.2.1):
     - ExpoModulesJSI
     - hermes-engine
     - RCTRequired
@@ -100,26 +100,26 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - ExpoModulesJSI (58.0.23):
+  - ExpoModulesJSI (58.0.24):
     - React-Core
     - ReactCommon
-  - ExpoModulesWorklets (58.1.0):
+  - ExpoModulesWorklets (58.2.1):
     - ExpoModulesCore
     - ExpoModulesJSI
-  - ExpoModulesWorkletsAdapter (58.1.0):
+  - ExpoModulesWorkletsAdapter (58.2.1):
     - ExpoModulesCore
     - ExpoModulesJSI
     - ExpoModulesWorklets
     - RNWorklets
-  - ExpoNetwork (58.0.5):
+  - ExpoNetwork (58.0.6):
     - ExpoModulesCore
-  - ExpoNotifications (58.1.9):
+  - ExpoNotifications (58.1.11):
     - ExpoModulesCore
   - ExpoScreenCapture (58.0.6):
     - ExpoModulesCore
   - ExpoSecureStore (58.0.3):
     - ExpoModulesCore
-  - ExpoSharing (58.0.23):
+  - ExpoSharing (58.0.24):
     - ExpoModulesCore
   - ExpoStatusBar (58.0.5):
     - ExpoModulesCore
@@ -138,7 +138,7 @@ PODS:
   - hermes-engine (260318099.0.5):
     - hermes-engine/Pre-built (= 260318099.0.5)
   - hermes-engine/Pre-built (260318099.0.5)
-  - IPtProxy (5.9.0)
+  - IPtProxy (5.10.0)
   - MMKVCore (2.4.0)
   - NitroMmkv (4.3.2):
     - hermes-engine
@@ -2706,7 +2706,7 @@ SPEC CHECKSUMS:
   boost: 8502bfdc46e2804408af2e163049ece181009af4
   DoubleConversion: 501a575c40c0b50c89685762dd3e415e6bb26fb0
   EXConstants: aeda76f4be923fc719522ae162dd0b8c6483f9cc
-  Expo: 23763d9c59158fd5cae2d5831d3e42576f61f011
+  Expo: 33d33ea37083184aaae88925fc3e685add007fed
   ExpoApplication: c83355b2f69f996b5d26b64fef39228e7f1e1208
   ExpoAsset: eda9e4844b55b78d4e71a0e2de767a038f3a0806
   ExpoAudio: 04b22b00783fe443c15121138f827b808fdf8c71
@@ -2715,7 +2715,7 @@ SPEC CHECKSUMS:
   ExpoClipboard: 244adf0a38b60ec7105e217042dd266a722f5a5e
   ExpoDocumentPicker: 3e8fdb323db3ad2f7c8bbd21fdad3b982f1cf178
   ExpoDomWebView: b2a6d681b9d34c23b1f584321386ca8da1d36afb
-  ExpoFileSystem: 3f4f423755d1ed5ef084caeb3a62c4a3fca0bf12
+  ExpoFileSystem: de2e3209736aae3ca55899e8aaf62f267b7d61b5
   ExpoFont: daea737a2e3742f9a946f2884518e70dd37011f3
   ExpoHaptics: d3a61f836a88c0061644473761a6ca499a14b19a
   ExpoImageManipulator: a480e23723df0ed8d2d67b1251eb3a0afe26a42e
@@ -2723,19 +2723,19 @@ SPEC CHECKSUMS:
   ExpoKeepAwake: 3dc7cce59bdc13796f772ac54d3af1ca6b6954cd
   ExpoLocalAuthentication: bed4d1e82a02a372fc7e2d82d9cde527a9a60e95
   ExpoLocalization: ed930f5d68e7b3c2073a04787358839e1a8e1680
-  ExpoLocation: c218990b798e212f2f2184e11e675637da8ca1ae
+  ExpoLocation: 6167917442602c006084b367eeaf85aa3a875454
   ExpoLogBox: 9bfba7bb99c806b678703e6c62323f3c4785e706
   ExpoMediaLibrary: 2576d9af48cc4c71f71089b4e6c5aeb6b9ade0d1
   ExpoMediaLibraryImageLoader: 0a39917c5154e9c1fcc7330e7e2452ab125a9fe5
-  ExpoModulesCore: 14422e046fbe8669653396d79f8cc2c94dada405
-  ExpoModulesJSI: 6684bdf9d04f2e5e39f6b90189dcb0def22a55d6
-  ExpoModulesWorklets: 03d171c0296cdffc054e9570e9393a7655ef360d
-  ExpoModulesWorkletsAdapter: 33dd492e9c87db147c46e157c36d0761a48577c8
-  ExpoNetwork: d6af33a2d31d3d48652b28ac3d67ac85b1cb04f4
-  ExpoNotifications: fa890b1d743fd72ca15c52ac9f9f23c76860e228
+  ExpoModulesCore: 7be96bfedf3a017fb4f05a2a5d0a16c82ff487d2
+  ExpoModulesJSI: e773ce22fa7cc9fb677dc70a6d31833e8c7f11c6
+  ExpoModulesWorklets: 7dd0ec40ea4a63a77666827d91c360413892574d
+  ExpoModulesWorkletsAdapter: f79f8f7ce07fe279663d4889f3d8ca35c476224d
+  ExpoNetwork: cfb7231304e44a4962719a17cc1fbc1f6bf31b56
+  ExpoNotifications: e39fb39b0680894f604f03e485f42d16813be20d
   ExpoScreenCapture: 9d9d0f0ea42a137396791b9a91d5c5ff3bb3b7eb
   ExpoSecureStore: 76bccb307911bd866852e6161dda9b1e8e281b99
-  ExpoSharing: 4831940284e0dd904b0522e027e85cd286e563d2
+  ExpoSharing: 6a075312411fc3beaeb9a829b29f2656fd764411
   ExpoStatusBar: 38eff05a54229c9a388cb56cef29117b8dc77eb1
   ExpoSystemUI: bfbae2409cccd81019ac00a8f57a8724f0534cfd
   ExpoVideo: c5e2fee14f8121f42077e3bf24ce7739ab3b8d9a
@@ -2744,7 +2744,7 @@ SPEC CHECKSUMS:
   fmt: ba0886e864ebb21d14c98b2e12e164b8002f5b93
   glog: 3cf7cb46f743c4bc758ae3e6d9c15bd1b4cfd6d4
   hermes-engine: 79484fc4e58f328d01b9339ef899ca633d3702ee
-  IPtProxy: 5d03ac4a067e4df72afd78c838ba026d1e7b122e
+  IPtProxy: 4bb124cacb0d11ad050c39d28c0b2f99579fcde2
   MMKVCore: 3d16ce9f7d411e135020915fde98a056859a1efa
   NitroMmkv: 1cbda910413acda474751ac9b2522a6d466f74ad
   NitroModules: f1a11047ebbb0202a7d0033d6e99ad0527d34b00

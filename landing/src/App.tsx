@@ -11,7 +11,6 @@ const ROUTES = [
   { path: "/", Component: HomePage },
   { path: "/architecture", Component: lazy(() => import("@/pages/ArchitecturePage")) },
   { path: "/faq", Component: lazy(() => import("@/pages/FAQPage")) },
-  { path: "/blogs", Component: lazy(() => import("@/pages/BlogsPage")) },
   { path: "/brand", Component: lazy(() => import("@/pages/BrandPage")) },
   { path: "/privacy-policy", Component: lazy(() => import("@/pages/PrivacyPage")) },
   { path: "/terms-of-service", Component: lazy(() => import("@/pages/TermsPage")) },

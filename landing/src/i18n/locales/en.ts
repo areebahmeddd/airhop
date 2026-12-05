@@ -1,6 +1,7 @@
 export const strings = {
   "common.back_to_home": "Back to home",
   "common.last_updated": "Last updated: {date}",
+  "common.swipe": "swipe to explore",
 
   "nav.aria": "Main",
   "nav.home": "Airhop home",
@@ -22,7 +23,7 @@ export const strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Architecture",
-  "footer.link.blogs": "Blogs",
+  "footer.link.brand": "Brand Kit",
   "footer.link.faq": "FAQ",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -61,22 +62,19 @@ export const strings = {
   "home.about.link.mesh": "Bluetooth Low Energy mesh",
   "home.about.link.wire_protocol": "wire protocol",
   "home.about.body.built":
-    "Airhop is an open-source iOS and Android app for private, peer-to-peer messaging over {mesh}. It is built on the foundation of {bitchat}, reusing its {wire_protocol} and security model, then extending it with offline {ecash} payments and offline AI. It works with zero internet connectivity, and messages relay automatically across nearby devices (roughly 30 to 50 meters per hop indoors, further in the open), up to 7 hops.",
+    "Airhop is an open-source iOS and Android app for private, peer-to-peer messaging over {mesh}. It is built on the foundation of {bitchat}, reusing its {wire_protocol} and security model. It works with zero internet connectivity, and messages relay automatically across nearby devices (roughly 30 to 50 meters per hop indoors, further in the open), up to 7 hops.",
   "home.about.body.identity":
-    "Your identity is an {ed25519} key pair generated on your device and stored in {ios_keychain} or {android_keystore}. There are no accounts, no registrations, and nothing that touches any server, so it can be used as a burner app that leaves nothing linking back to you once deleted.",
+    "Your identity is an {ed25519} key pair generated on your device and stored in {ios_keychain} or {android_keystore}. There are no accounts, no registrations, and nothing that touches any server, so deleting the app leaves nothing that links back to you.",
   "home.about.body.crypto":
-    "Every session uses the {noise} protocol for an authenticated handshake. Live direct messages between Airhop phones use the {ratchet} algorithm, so a key leaked later cannot open messages already sent. Panic wipe destroys all keys and messages in seconds.",
+    "Every session uses the {noise} protocol for an authenticated handshake. Live direct messages use the {ratchet} algorithm, so a key leaked later cannot open messages already sent. Panic wipe destroys all keys and messages in seconds.",
   "home.about.body.internet":
     "When you and a contact are out of Bluetooth range, {nostr} relays serve as an internet bridge, using {nip17}-shaped gift-wrapped direct messages, so the mesh extends globally whenever both of you are online. {tor} support is available on both iOS and Android, using {arti}, with {obfs4}, {snowflake} and {webtunnel} bridges for networks that block Tor.",
   "home.about.optional.title": "Airhop has optional features you can enable:",
   "home.about.optional.payments.label": "Offline Payments:",
   "home.about.optional.payments.body":
-    "Send and receive payments over the mesh using the {cashu} protocol (Bitcoin only).",
-  "home.about.optional.ai.label": "Offline AI:",
-  "home.about.optional.ai.body":
-    "A small on-device AI assistant that can answer important questions. All processing and data stay on your device.",
+    "Send and receive payments over the mesh using the {cashu} {ecash} protocol.",
   "home.about.body.compatible":
-    "Airhop is wire-compatible with bitchat. An Airhop device and a bitchat device on the same mesh discover each other automatically and can exchange messages and direct messages with zero configuration.",
+    "Airhop is wire-compatible with bitchat. An Airhop device and a bitchat device on the same mesh discover each other automatically and can exchange messages with zero configuration.",
 
   "home.situations.eyebrow": "When you need it",
   "home.situations.title": "For the day the network goes down.",
@@ -138,7 +136,6 @@ export const strings = {
   "home.how.reach.title": "Reach further",
   "home.how.reach.line":
     "When there is internet, Nostr relays carry the same conversation further, optionally routed through Tor.",
-  "home.how.swipe": "swipe to explore",
   "home.how.diagram": "BLE mesh · local peer-to-peer network",
   "home.how.legend.node": "BLE mesh node (offline)",
   "home.how.legend.relay": "Multi-hop relay (Noise XX encrypted)",
@@ -228,10 +225,10 @@ export const strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
     "Top up or cash out in bitcoin over the Lightning network.",
-  "home.features.optional.ai.name": "Local AI",
-  "home.features.optional.ai.line": "On-device answers, nothing leaves the phone.",
-  "home.features.optional.social.name": "Social bridges",
-  "home.features.optional.social.line": "Bluesky and Mastodon with the same identity.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line": "Pay a Nostr contact, locked so only they can spend it.",
+  "home.features.optional.recovery.name": "Wallet recovery",
+  "home.features.optional.recovery.line": "Twelve words rebuild your balance on a new phone.",
 
   "home.compare.eyebrow": "How it compares",
   "home.compare.title": "Offline, hardware-free, and open.",
@@ -304,10 +301,6 @@ export const strings = {
   "page.faq.contact":
     "Questions not answered here can be sent to {email} or raised by opening a discussion on {github}.",
 
-  "page.blogs.eyebrow": "Blog",
-  "page.blogs.title": "Coming soon",
-  "page.blogs.body": "Writing on mesh networking, privacy, and offline-first software.",
-
   "page.brand.eyebrow": "Brand",
   "page.brand.title": "Brand Kit",
   "page.brand.meta":
@@ -330,20 +323,16 @@ export const strings = {
 
   "seo.architecture.title": "Architecture — Airhop",
   "seo.architecture.description":
-    "How Airhop works, top to bottom: identity, transport selection, the Bluetooth mesh, encryption, the internet layer, Tor, offline ecash, on-device AI, and the bitchat-compatible wire format.",
+    "How Airhop works, top to bottom: identity, transport selection, the Bluetooth mesh, encryption, the internet layer, Tor, offline ecash, and the bitchat-compatible wire format.",
   "seo.architecture.breadcrumb": "Architecture",
   "seo.architecture.headline": "Airhop Architecture",
   "seo.architecture.summary":
-    "A full technical breakdown of Airhop: identity, transports, the Bluetooth mesh, encryption, the Nostr internet layer, Tor, the Cashu wallet, the on-device AI assistant, and the wire format.",
+    "A full technical breakdown of Airhop: identity, transports, the Bluetooth mesh, encryption, the Nostr internet layer, Tor, the Cashu wallet, and the wire format.",
 
   "seo.faq.title": "Frequently Asked Questions — Airhop",
   "seo.faq.description":
     "Answers about Airhop’s Bluetooth mesh messaging, encryption, offline payments, the Nostr internet layer, and bitchat compatibility.",
   "seo.faq.breadcrumb": "FAQ",
-
-  "seo.blogs.title": "Blog — Airhop",
-  "seo.blogs.description": "Writing on mesh networking, privacy, and offline-first software.",
-  "seo.blogs.breadcrumb": "Blog",
 
   "seo.brand.title": "Brand Kit — Airhop",
   "seo.brand.description":

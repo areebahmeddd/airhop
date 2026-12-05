@@ -5,14 +5,25 @@
 // another relay, a rejected or far-future event must not move a relay's resume
 // point, and a gift wrap stamped earlier than the newest one seen must still
 // be asked for. These run the real SimplePool over a scripted socket, so the
-// library's own dedup, verification and reconnect are what is under test.
+// library's own dedup and reconnect, and the client's verification around
+// them, are what is under test.
 
 import type { Event } from "nostr-tools";
-import { finalizeEvent, generateSecretKey } from "nostr-tools";
+import { finalizeEvent, generateSecretKey, verifyEvent } from "nostr-tools";
 import type { Filter } from "nostr-tools/filter";
 import { useWebSocketImplementation } from "nostr-tools/pool";
 import { DEFAULT_DM_RELAYS } from "../geo-relay";
 import { NostrClient } from "../nostr-client";
+
+// The real check, counted: it holds the Schnorr verify, which the client runs
+// in its pump rather than on the socket callback.
+jest.mock("nostr-tools", () => {
+  const actual = jest.requireActual("nostr-tools") as {
+    verifyEvent: (event: Event) => boolean;
+  };
+  return { ...actual, verifyEvent: jest.fn(actual.verifyEvent) };
+});
+const schnorrChecks = jest.mocked(verifyEvent);
 
 const HOSTILE = "wss://hostile.example";
 const HONEST = "wss://honest.example";
@@ -107,8 +118,9 @@ function forgedCopyOf(event: Event): Event {
   return { ...event, sig: "0".repeat(128) };
 }
 
-// The pool's verifier, wrapped so a test can count calls. It is handed to each
-// relay as the relay is created, so this runs before any subscribe.
+// The pool's verifier, the ID check each relay runs on its socket callback,
+// wrapped so a test can stand in for it. It is handed to each relay as the
+// relay is created, so this runs before any subscribe.
 function spyOnVerify(client: NostrClient): jest.Mock {
   const pool = (
     client as unknown as {
@@ -160,9 +172,30 @@ describe("a subscription across several relays", () => {
     client.close();
   });
 
-  it("delivers an honest duplicate once and verifies it once", async () => {
+  it("still delivers an event after a hostile relay sent a copy whose body does not match its ID", async () => {
     const client = new NostrClient();
-    const verify = spyOnVerify(client);
+    const genuine = signed("hello");
+    const seen: string[] = [];
+    client.subscribe(
+      [{ kinds: [1], since: SINCE }],
+      (e) => seen.push(e.content),
+      undefined,
+      [HOSTILE, HONEST],
+    );
+    await settle();
+
+    // The genuine ID and signature over another body, so it shares the
+    // genuine copy's pump key and must be refused before it is queued.
+    socketFor(HOSTILE).push({ ...genuine, content: "goodbye" });
+    socketFor(HONEST).push(genuine);
+    await settle();
+
+    expect(seen).toEqual(["hello"]);
+    client.close();
+  });
+
+  it("delivers an honest duplicate once and checks its signature once", async () => {
+    const client = new NostrClient();
     const genuine = signed("hello");
     const seen: string[] = [];
     client.subscribe(
@@ -172,13 +205,40 @@ describe("a subscription across several relays", () => {
       [HONEST, HOSTILE],
     );
     await settle();
+    schnorrChecks.mockClear();
 
     socketFor(HONEST).push(genuine);
     socketFor(HOSTILE).push(genuine);
     await settle();
 
     expect(seen).toEqual([genuine.id]);
-    expect(verify).toHaveBeenCalledTimes(1);
+    expect(schnorrChecks).toHaveBeenCalledTimes(1);
+    client.close();
+  });
+
+  // A backfill checked on the socket callback holds every tap queued behind
+  // it, so the check waits in the pump with the handler.
+  it("checks signatures in the pump, not on the socket callback", async () => {
+    const client = new NostrClient();
+    const genuine = signed("hello");
+    const seen: string[] = [];
+    client.subscribe(
+      [{ kinds: [1], since: SINCE }],
+      (e) => seen.push(e.content),
+      undefined,
+      [HOSTILE, HONEST],
+    );
+    await settle();
+    schnorrChecks.mockClear();
+
+    socketFor(HOSTILE).push(forgedCopyOf(genuine));
+    socketFor(HONEST).push(genuine);
+    expect(schnorrChecks).not.toHaveBeenCalled();
+
+    // Both copies reached the pump, and only the genuine one the handler.
+    await settle();
+    expect(schnorrChecks).toHaveBeenCalledTimes(2);
+    expect(seen).toEqual(["hello"]);
     client.close();
   });
 

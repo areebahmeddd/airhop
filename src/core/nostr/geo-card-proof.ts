@@ -1,5 +1,5 @@
 // Proof that a contact card handed over in a location DM came from the person
-// it describes (Noise payload 0x22, Airhop-only).
+// it describes (Noise payload 0x58, Airhop-only).
 //
 // Every field of a card is public, so anyone can forward a friend's. The
 // sender signs the card together with the two per-cell Nostr keys of this

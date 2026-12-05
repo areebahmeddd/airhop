@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Volver al inicio",
   "common.last_updated": "Última actualización: {date}",
+  "common.swipe": "desliza para explorar",
 
   "nav.aria": "Principal",
   "nav.home": "Inicio de Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Arquitectura",
-  "footer.link.blogs": "Blog",
+  "footer.link.brand": "Kit de marca",
   "footer.link.faq": "Preguntas frecuentes",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -63,22 +64,19 @@ const strings: Strings = {
   "home.about.link.mesh": "red mesh de Bluetooth Low Energy",
   "home.about.link.wire_protocol": "protocolo de transmisión",
   "home.about.body.built":
-    "Airhop es una app de código abierto para iOS y Android de mensajería privada entre pares sobre {mesh}. Está construida sobre la base de {bitchat}, reutilizando su {wire_protocol} y su modelo de seguridad, y ampliándolo con pagos {ecash} sin conexión e IA sin conexión. Funciona sin ninguna conexión a internet y los mensajes se retransmiten automáticamente entre dispositivos cercanos (unos 30 a 50 metros por salto en interiores, más al aire libre), hasta 7 saltos.",
+    "Airhop es una app de código abierto para iOS y Android de mensajería privada entre pares sobre {mesh}. Está construida sobre la base de {bitchat}, reutilizando su {wire_protocol} y su modelo de seguridad. Funciona sin ninguna conexión a internet y los mensajes se retransmiten automáticamente entre dispositivos cercanos (unos 30 a 50 metros por salto en interiores, más al aire libre), hasta 7 saltos.",
   "home.about.body.identity":
-    "Tu identidad es un par de claves {ed25519} generado en tu dispositivo y guardado en {ios_keychain} o {android_keystore}. No hay cuentas ni registros, y nada que toque ningún servidor, es decir, se puede usar como app desechable que no deja nada que apunte a ti una vez eliminada.",
+    "Tu identidad es un par de claves {ed25519} generado en tu dispositivo y guardado en {ios_keychain} o {android_keystore}. No hay cuentas ni registros, y nada que toque ningún servidor, es decir, al eliminar la app no queda nada que apunte a ti.",
   "home.about.body.crypto":
-    "Cada sesión usa el protocolo {noise} para un handshake autenticado. Los mensajes directos en vivo entre teléfonos con Airhop usan el algoritmo {ratchet}, es decir, una clave filtrada más adelante no permite abrir los mensajes ya enviados. El borrado de pánico destruye todas las claves y mensajes en segundos.",
+    "Cada sesión usa el protocolo {noise} para un handshake autenticado. Los mensajes directos en vivo usan el algoritmo {ratchet}, es decir, una clave filtrada más adelante no permite abrir los mensajes ya enviados. El borrado de pánico destruye todas las claves y mensajes en segundos.",
   "home.about.body.internet":
     "Cuando tú y un contacto estáis fuera del alcance de Bluetooth, los relés de {nostr} sirven de puente por internet, usando mensajes directos envueltos con el formato {nip17}, así que la red mesh se extiende globalmente siempre que ambos estéis en línea. También hay soporte de {tor} en iOS y Android, mediante {arti}, con puentes {obfs4}, {snowflake} y {webtunnel} para las redes que bloquean Tor.",
   "home.about.optional.title": "Airhop tiene funciones opcionales que puedes activar:",
   "home.about.optional.payments.label": "Pagos sin conexión:",
   "home.about.optional.payments.body":
-    "Envía y recibe pagos por la red mesh usando el protocolo {cashu} (solo Bitcoin).",
-  "home.about.optional.ai.label": "IA sin conexión:",
-  "home.about.optional.ai.body":
-    "Un pequeño asistente de IA en el dispositivo que responde preguntas importantes. Todo el procesamiento y los datos se quedan en tu dispositivo.",
+    "Envía y recibe pagos por la red mesh usando el protocolo {cashu} {ecash}.",
   "home.about.body.compatible":
-    "Airhop es compatible a nivel de protocolo con bitchat. Un dispositivo con Airhop y uno con bitchat en la misma red mesh se descubren automáticamente y pueden intercambiar mensajes y mensajes directos sin ninguna configuración.",
+    "Airhop es compatible a nivel de protocolo con bitchat. Un dispositivo con Airhop y uno con bitchat en la misma red mesh se descubren automáticamente y pueden intercambiar mensajes sin ninguna configuración.",
 
   "home.situations.eyebrow": "Cuándo lo necesitas",
   "home.situations.title": "Para el día en que la red se cae.",
@@ -141,7 +139,6 @@ const strings: Strings = {
   "home.how.reach.title": "Llegar más lejos",
   "home.how.reach.line":
     "Cuando hay internet, los relés de Nostr llevan la misma conversación más lejos, opcionalmente a través de Tor.",
-  "home.how.swipe": "desliza para explorar",
   "home.how.diagram": "Red mesh BLE · red local entre pares",
   "home.how.legend.node": "Nodo de la red mesh BLE (sin conexión)",
   "home.how.legend.relay": "Retransmisión multisalto (cifrada con Noise XX)",
@@ -243,10 +240,12 @@ const strings: Strings = {
     "Paga a quien tienes al lado sin que ningún teléfono esté en línea.",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "Recarga o retira en bitcoin por la red Lightning.",
-  "home.features.optional.ai.name": "IA local",
-  "home.features.optional.ai.line": "Respuestas en el dispositivo, nada sale del teléfono.",
-  "home.features.optional.social.name": "Puentes sociales",
-  "home.features.optional.social.line": "Bluesky y Mastodon con la misma identidad.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Paga a un contacto de Nostr, bloqueado para que solo él pueda gastarlo.",
+  "home.features.optional.recovery.name": "Recuperación de la cartera",
+  "home.features.optional.recovery.line":
+    "Doce palabras reconstruyen tu saldo en un teléfono nuevo.",
 
   "home.compare.eyebrow": "Cómo se compara",
   "home.compare.title": "Sin conexión, sin hardware y abierta.",
@@ -319,10 +318,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Las preguntas que no se respondan aquí se pueden enviar a {email} o plantear abriendo una discusión en {github}.",
 
-  "page.blogs.eyebrow": "Blog",
-  "page.blogs.title": "Próximamente",
-  "page.blogs.body": "Artículos sobre redes mesh, privacidad y software offline-first.",
-
   "page.brand.eyebrow": "Marca",
   "page.brand.title": "Kit de marca",
   "page.brand.meta":
@@ -345,20 +340,16 @@ const strings: Strings = {
 
   "seo.architecture.title": "Arquitectura — Airhop",
   "seo.architecture.description":
-    "Cómo funciona Airhop, de arriba abajo: identidad, selección de transporte, la red mesh Bluetooth, el cifrado, la capa de internet, Tor, ecash sin conexión, IA en el dispositivo y el formato de transmisión compatible con bitchat.",
+    "Cómo funciona Airhop, de arriba abajo: identidad, selección de transporte, la red mesh Bluetooth, el cifrado, la capa de internet, Tor, ecash sin conexión y el formato de transmisión compatible con bitchat.",
   "seo.architecture.breadcrumb": "Arquitectura",
   "seo.architecture.headline": "Arquitectura de Airhop",
   "seo.architecture.summary":
-    "Un desglose técnico completo de Airhop: identidad, transportes, la red mesh Bluetooth, el cifrado, la capa de internet Nostr, Tor, la cartera Cashu, el asistente de IA en el dispositivo y el formato de transmisión.",
+    "Un desglose técnico completo de Airhop: identidad, transportes, la red mesh Bluetooth, el cifrado, la capa de internet Nostr, Tor, la cartera Cashu y el formato de transmisión.",
 
   "seo.faq.title": "Preguntas frecuentes — Airhop",
   "seo.faq.description":
     "Respuestas sobre la mensajería por red mesh Bluetooth de Airhop, el cifrado, los pagos sin conexión, la capa de internet Nostr y la compatibilidad con bitchat.",
   "seo.faq.breadcrumb": "Preguntas frecuentes",
-
-  "seo.blogs.title": "Blog — Airhop",
-  "seo.blogs.description": "Artículos sobre redes mesh, privacidad y software offline-first.",
-  "seo.blogs.breadcrumb": "Blog",
 
   "seo.brand.title": "Kit de marca — Airhop",
   "seo.brand.description":

@@ -2,11 +2,13 @@ import CardTexture from "@/components/ui/CardTexture";
 import Chip from "@/components/ui/Chip";
 import SectionHeader from "@/components/ui/SectionHeader";
 import TextLink from "@/components/ui/TextLink";
-import { useT, type TranslationKey } from "@/i18n";
+import { useDirection, useT, type TranslationKey } from "@/i18n";
 import { useRichText } from "@/i18n/rich-text";
 import { REPO_LINKS, REPO_URL } from "@/lib/links";
 import type { LucideIcon } from "lucide-react";
 import {
+  ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   Code,
   Compass,
@@ -78,9 +80,7 @@ function AuditNotice() {
         <strong className="text-ink font-semibold">{T("home.explore.audit.headline")}</strong>
       ),
       review: (
-        <TextLink href={REPO_LINKS.securityReview} tone="quiet">
-          {T("home.explore.audit.link.review")}
-        </TextLink>
+        <TextLink href={REPO_LINKS.securityReview}>{T("home.explore.audit.link.review")}</TextLink>
       ),
       version: (
         <TextLink href={`${REPO_LINKS.roadmapDoc}#v170-security-hardening`}>v1.7.0</TextLink>
@@ -94,6 +94,7 @@ function AuditNotice() {
 
 export default function Explore() {
   const T = useT();
+  const ForwardArrow = useDirection() === "rtl" ? ArrowLeft : ArrowRight;
 
   return (
     <section id="explore" className="px-6 py-12 md:px-10 md:py-16">
@@ -123,6 +124,7 @@ export default function Explore() {
 
         <div className="mx-auto mt-4 grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {LINKS.map((item, i) => {
+            const Arrow = item.internal ? ForwardArrow : ArrowUpRight;
             const body = (
               <>
                 <CardTexture Icon={item.Icon} corner="bottom" />
@@ -133,9 +135,9 @@ export default function Explore() {
                     {T(item.descKey)}
                   </span>
                 </span>
-                <ArrowUpRight
+                <Arrow
                   size={14}
-                  className="text-secondary group-hover:text-ink relative mt-0.5 shrink-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className={`text-secondary group-hover:text-ink relative mt-0.5 shrink-0 transition-all duration-150 group-hover:translate-x-0.5 ${item.internal ? "rtl:group-hover:-translate-x-0.5" : "group-hover:-translate-y-0.5"}`}
                   aria-hidden="true"
                 />
               </>

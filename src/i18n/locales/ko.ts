@@ -1893,7 +1893,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "뒤로 가기",
-  "settings.coming_soon": "곧 제공",
   "settings.opens_externally": "{label}, 앱 외부에서 열림",
   "settings.peer_id": "피어 ID",
   "settings.share_peer_id": "내 피어 ID 공유",
@@ -1935,7 +1934,6 @@ export const strings: Strings = {
   "settings.group.internet": "인터넷",
   "settings.group.nearby": "근처",
   "settings.group.sync": "동기화",
-  "settings.group.features": "기능",
   "settings.group.messages": "메시지",
   "settings.group.local": "로컬",
   "settings.group.media": "미디어",
@@ -1996,8 +1994,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "보내기 취소",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "지갑",
   "settings.general.undo_a11y": "보내기 취소: {value}",
   "settings.general.quality_a11y": "업로드 품질을 {value}(으)로 설정",
   "settings.general.undo_desc":
@@ -2016,14 +2012,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "세부 묘사와 속도의 균형",
   "settings.general.quality_high": "높음",
   "settings.general.quality_high_desc": "세부 묘사를 가장 많이 유지",
-  "settings.general.feature_wallet_desc":
-    "메시를 통해 개인 간에 Cashu ecash 보내기",
-  "settings.general.feature_wallet_a11y": "지갑 (항상 켜짐)",
-  "settings.general.feature_ai_desc":
-    "기기 안에서 동작하는 비공개 어시스턴트, 네트워크 호출 없음",
-  "settings.general.feature_feeds": "피드",
-  "settings.general.feature_feeds_desc":
-    "Bluesky와 Mastodon 피드를 읽고 게시하기",
   "settings.general.show_media": "미디어 자동 표시",
   "settings.general.show_media_desc":
     "사진과 동영상을 채팅에 바로 표시하거나, 탭해야 보이게 둡니다",

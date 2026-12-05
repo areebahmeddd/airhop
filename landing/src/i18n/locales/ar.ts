@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "العودة إلى الرئيسية",
   "common.last_updated": "آخر تحديث: {date}",
+  "common.swipe": "اسحب للاستكشاف",
 
   "nav.aria": "التنقل الرئيسي",
   "nav.home": "الصفحة الرئيسية لـ Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "البنية",
-  "footer.link.blogs": "المدونة",
+  "footer.link.brand": "حزمة العلامة",
   "footer.link.faq": "الأسئلة الشائعة",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -63,22 +64,19 @@ const strings: Strings = {
   "home.about.link.mesh": "شبكة Bluetooth Low Energy المتشابكة",
   "home.about.link.wire_protocol": "بروتوكول النقل",
   "home.about.body.built":
-    "Airhop تطبيق مفتوح المصدر لنظامي iOS و Android للمراسلة الخاصة بين الأجهزة مباشرةً عبر {mesh}. بُني على أساس {bitchat}، مع إعادة استخدام {wire_protocol} ونموذج الأمان الخاص به، ثم توسيعهما بمدفوعات {ecash} دون اتصال وذكاء اصطناعي دون اتصال. يعمل بلا أي اتصال بالإنترنت، وتُنقل الرسائل تلقائيًا عبر الأجهزة القريبة (نحو 30 إلى 50 مترًا لكل قفزة داخل المباني، وأبعد في الأماكن المفتوحة)، حتى 7 قفزات.",
+    "Airhop تطبيق مفتوح المصدر لنظامي iOS و Android للمراسلة الخاصة بين الأجهزة مباشرةً عبر {mesh}. بُني على أساس {bitchat}، مع إعادة استخدام {wire_protocol} ونموذج الأمان الخاص به. يعمل بلا أي اتصال بالإنترنت، وتُنقل الرسائل تلقائيًا عبر الأجهزة القريبة (نحو 30 إلى 50 مترًا لكل قفزة داخل المباني، وأبعد في الأماكن المفتوحة)، حتى 7 قفزات.",
   "home.about.body.identity":
-    "هويتك زوج مفاتيح {ed25519} يُنشأ على جهازك ويُحفظ في {ios_keychain} أو {android_keystore}. لا حسابات ولا تسجيل ولا شيء يمر بأي خادم، أي يمكن استخدامه كتطبيق مؤقت لا يترك بعد حذفه ما يدل عليك.",
+    "هويتك زوج مفاتيح {ed25519} يُنشأ على جهازك ويُحفظ في {ios_keychain} أو {android_keystore}. لا حسابات ولا تسجيل ولا شيء يمر بأي خادم، فحذف التطبيق لا يترك ما يدل عليك.",
   "home.about.body.crypto":
-    "كل جلسة تستخدم بروتوكول {noise} لمصافحة موثّقة. والرسائل المباشرة الحية بين هواتف Airhop تستخدم خوارزمية {ratchet}، أي أن تسرّب مفتاح لاحقًا لا يكفي لفتح الرسائل المرسلة سابقًا. والمسح الطارئ يتلف كل المفاتيح والرسائل في ثوانٍ.",
+    "كل جلسة تستخدم بروتوكول {noise} لمصافحة موثّقة. والرسائل المباشرة الحية تستخدم خوارزمية {ratchet}، أي أن تسرّب مفتاح لاحقًا لا يكفي لفتح الرسائل المرسلة سابقًا. والمسح الطارئ يتلف كل المفاتيح والرسائل في ثوانٍ.",
   "home.about.body.internet":
     "حين تكون أنت وجهة اتصالك خارج نطاق Bluetooth، تعمل مُرحّلات {nostr} كجسر عبر الإنترنت، مستخدمةً رسائل مباشرة مغلّفة بصيغة {nip17}، فتمتد الشبكة المتشابكة عالميًا طالما كنتما متصلين. ودعم {tor} متاح على iOS و Android عبر {arti}، مع جسور {obfs4}، {snowflake} و {webtunnel} للشبكات التي تحجب Tor.",
   "home.about.optional.title": "في Airhop مزايا اختيارية يمكنك تفعيلها:",
   "home.about.optional.payments.label": "مدفوعات دون اتصال:",
   "home.about.optional.payments.body":
-    "أرسل واستقبل المدفوعات عبر الشبكة المتشابكة باستخدام بروتوكول {cashu} (Bitcoin فقط).",
-  "home.about.optional.ai.label": "ذكاء اصطناعي دون اتصال:",
-  "home.about.optional.ai.body":
-    "مساعد ذكاء اصطناعي صغير يعمل على الجهاز ويجيب عن الأسئلة المهمة. كل المعالجة والبيانات تبقى على جهازك.",
+    "أرسل واستقبل المدفوعات عبر الشبكة المتشابكة باستخدام بروتوكول {cashu} {ecash}.",
   "home.about.body.compatible":
-    "‏Airhop متوافق مع bitchat على مستوى البروتوكول. جهاز يعمل بـ Airhop وآخر بـ bitchat على الشبكة نفسها يكتشف كل منهما الآخر تلقائيًا، ويمكنهما تبادل الرسائل والرسائل المباشرة بلا أي إعداد.",
+    "‏Airhop متوافق مع bitchat على مستوى البروتوكول. جهاز يعمل بـ Airhop وآخر بـ bitchat على الشبكة نفسها يكتشف كل منهما الآخر تلقائيًا، ويمكنهما تبادل الرسائل بلا أي إعداد.",
 
   "home.situations.eyebrow": "متى تحتاج إليه",
   "home.situations.title": "ليوم تسقط فيه الشبكة.",
@@ -136,7 +134,6 @@ const strings: Strings = {
   "home.how.reach.title": "مدى أبعد",
   "home.how.reach.line":
     "حين يتوفر إنترنت، تحمل مُرحّلات Nostr المحادثة نفسها إلى مدى أبعد، وعبر Tor إن رغبت.",
-  "home.how.swipe": "اسحب للاستكشاف",
   "home.how.diagram": "شبكة BLE المتشابكة · شبكة محلية بين الأجهزة",
   "home.how.legend.node": "عقدة في شبكة BLE (دون اتصال)",
   "home.how.legend.relay": "نقل متعدد القفزات (مشفّر بـ Noise XX)",
@@ -219,10 +216,10 @@ const strings: Strings = {
   "home.features.optional.cashu.line": "ادفع لمن بجوارك دون أن يكون أي هاتف متصلًا.",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "اشحن أو اسحب بـ bitcoin عبر شبكة Lightning.",
-  "home.features.optional.ai.name": "ذكاء اصطناعي محلي",
-  "home.features.optional.ai.line": "إجابات على الجهاز، ولا شيء يغادر الهاتف.",
-  "home.features.optional.social.name": "جسور اجتماعية",
-  "home.features.optional.social.line": "‏Bluesky و Mastodon بالهوية نفسها.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line": "ادفع لجهة اتصال على Nostr، مقفلًا فلا ينفقه غيرها.",
+  "home.features.optional.recovery.name": "استعادة المحفظة",
+  "home.features.optional.recovery.line": "اثنتا عشرة كلمة تعيد بناء رصيدك على هاتف جديد.",
 
   "home.compare.eyebrow": "المقارنة",
   "home.compare.title": "يعمل دون اتصال، وبلا عتاد إضافي، ومفتوح.",
@@ -291,10 +288,6 @@ const strings: Strings = {
   "page.faq.contact":
     "الأسئلة التي لا تجد إجابتها هنا يمكن إرسالها إلى {email} أو طرحها بفتح نقاش على {github}.",
 
-  "page.blogs.eyebrow": "المدونة",
-  "page.blogs.title": "قريبًا",
-  "page.blogs.body": "كتابات عن الشبكات المتشابكة والخصوصية والبرمجيات التي تعمل دون اتصال أولًا.",
-
   "page.brand.eyebrow": "العلامة",
   "page.brand.title": "حزمة العلامة",
   "page.brand.meta":
@@ -317,21 +310,16 @@ const strings: Strings = {
 
   "seo.architecture.title": "البنية — Airhop",
   "seo.architecture.description":
-    "كيف يعمل Airhop من أعلاه إلى أسفله: الهوية، واختيار الناقل، وشبكة Bluetooth المتشابكة، والتشفير، وطبقة الإنترنت، و Tor، و ecash دون اتصال، والذكاء الاصطناعي على الجهاز، وصيغة النقل المتوافقة مع bitchat.",
+    "كيف يعمل Airhop من أعلاه إلى أسفله: الهوية، واختيار الناقل، وشبكة Bluetooth المتشابكة، والتشفير، وطبقة الإنترنت، و Tor، و ecash دون اتصال، وصيغة النقل المتوافقة مع bitchat.",
   "seo.architecture.breadcrumb": "البنية",
   "seo.architecture.headline": "بنية Airhop",
   "seo.architecture.summary":
-    "تفصيل تقني كامل لـ Airhop: الهوية، والنواقل، وشبكة Bluetooth المتشابكة، والتشفير، وطبقة إنترنت Nostr، و Tor، ومحفظة Cashu، ومساعد الذكاء الاصطناعي على الجهاز، وصيغة النقل.",
+    "تفصيل تقني كامل لـ Airhop: الهوية، والنواقل، وشبكة Bluetooth المتشابكة، والتشفير، وطبقة إنترنت Nostr، و Tor، ومحفظة Cashu، وصيغة النقل.",
 
   "seo.faq.title": "الأسئلة الشائعة — Airhop",
   "seo.faq.description":
     "إجابات عن المراسلة عبر شبكة Bluetooth المتشابكة في Airhop، والتشفير، والمدفوعات دون اتصال، وطبقة إنترنت Nostr، والتوافق مع bitchat.",
   "seo.faq.breadcrumb": "الأسئلة الشائعة",
-
-  "seo.blogs.title": "المدونة — Airhop",
-  "seo.blogs.description":
-    "كتابات عن الشبكات المتشابكة والخصوصية والبرمجيات التي تعمل دون اتصال أولًا.",
-  "seo.blogs.breadcrumb": "المدونة",
 
   "seo.brand.title": "حزمة العلامة — Airhop",
   "seo.brand.description":

@@ -774,8 +774,7 @@ export const strings: Strings = {
     "با پایان دادن، ضبط در همین گفتگو می‌ماند. با دور انداختن، از همه بینندگان خواسته می‌شود آن را پاک کنند.",
   "chat.live_video.discard": "دور انداختن",
   "chat.live_video.keep": "ادامهٔ پخش",
-  "chat.live_video.audience_room":
-    "همه در محدودهٔ بلوتوث می‌توانند تماشا کنند.",
+  "chat.live_video.audience_room": "همه در محدودهٔ بلوتوث می‌توانند تماشا کنند.",
   "chat.live_video.audience_dm": "فقط {name} می‌تواند تماشا کند.",
   "chat.live_video.nobody": "الان کسی در محدوده نیست که تماشا کند.",
   "chat.live_video.quality_low": "کم",
@@ -1907,7 +1906,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "بازگشت",
-  "settings.coming_soon": "به‌زودی",
   "settings.opens_externally": "{label}، بیرون از برنامه باز می‌شود",
   "settings.peer_id": "شناسهٔ همتا",
   "settings.share_peer_id": "هم‌رسانی شناسهٔ همتای شما",
@@ -1951,7 +1949,6 @@ export const strings: Strings = {
   "settings.group.internet": "اینترنت",
   "settings.group.nearby": "نزدیک",
   "settings.group.sync": "همگام‌سازی",
-  "settings.group.features": "قابلیت‌ها",
   "settings.group.messages": "پیام‌ها",
   "settings.group.local": "محلی",
   "settings.group.media": "رسانه",
@@ -2018,8 +2015,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "لغو ارسال",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "کیف پول",
   "settings.general.undo_a11y": "لغو ارسال: {value}",
   "settings.general.quality_a11y": "کیفیت بارگذاری روی {value} تنظیم شود",
   "settings.general.undo_desc":
@@ -2038,14 +2033,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "توازن میان جزئیات و سرعت",
   "settings.general.quality_high": "بالا",
   "settings.general.quality_high_desc": "بیشترین جزئیات را نگه می‌دارد",
-  "settings.general.feature_wallet_desc":
-    "فرستادن Cashu ecash از همتا به همتا روی مش",
-  "settings.general.feature_wallet_a11y": "کیف پول (همیشه روشن)",
-  "settings.general.feature_ai_desc":
-    "دستیار خصوصی روی خود دستگاه، بدون هیچ تماس شبکه‌ای",
-  "settings.general.feature_feeds": "خوراک‌ها",
-  "settings.general.feature_feeds_desc":
-    "خواندن و نوشتن در خوراک‌های Bluesky و Mastodon",
   "settings.general.show_media": "نمایش خودکار رسانه",
   "settings.general.show_media_desc":
     "عکس‌ها و ویدیوها در گفتگو نمایان شوند، یا پشت یک ضربه بمانند",

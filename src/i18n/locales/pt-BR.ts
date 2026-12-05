@@ -1950,7 +1950,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Voltar",
-  "settings.coming_soon": "Em breve",
   "settings.opens_externally": "{label}, abre fora do app",
   "settings.peer_id": "ID de par",
   "settings.share_peer_id": "Compartilhe seu ID de par",
@@ -1996,7 +1995,6 @@ export const strings: Strings = {
   "settings.group.internet": "Internet",
   "settings.group.nearby": "Por perto",
   "settings.group.sync": "Sincronização",
-  "settings.group.features": "Recursos",
   "settings.group.messages": "Mensagens",
   "settings.group.local": "Local",
   "settings.group.media": "Mídia",
@@ -2064,8 +2062,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Desfazer envio",
-  "settings.general.feature_ai": "IA",
-  "settings.general.feature_wallet": "Carteira",
   "settings.general.undo_a11y": "Desfazer envio: {value}",
   "settings.general.quality_a11y": "Definir a qualidade de envio como {value}",
   "settings.general.undo_desc":
@@ -2085,14 +2081,6 @@ export const strings: Strings = {
     "Equilíbrio entre detalhe e velocidade",
   "settings.general.quality_high": "Alta",
   "settings.general.quality_high_desc": "Guarda o máximo de detalhe",
-  "settings.general.feature_wallet_desc":
-    "Envie ecash Cashu de pessoa para pessoa pela malha",
-  "settings.general.feature_wallet_a11y": "Carteira (sempre ligada)",
-  "settings.general.feature_ai_desc":
-    "Assistente privado no aparelho, sem nenhuma chamada de rede",
-  "settings.general.feature_feeds": "Feeds",
-  "settings.general.feature_feeds_desc":
-    "Leia e publique nos feeds do Bluesky e do Mastodon",
   "settings.general.show_media": "Mostrar mídia automaticamente",
   "settings.general.show_media_desc":
     "Fotos e vídeos aparecem na conversa, ou ficam atrás de um toque",

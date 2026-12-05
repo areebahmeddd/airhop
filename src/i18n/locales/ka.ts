@@ -1928,7 +1928,6 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "უკან",
-  "settings.coming_soon": "მალე",
   "settings.opens_externally": "{label}, იხსნება აპლიკაციის გარეთ",
   "settings.peer_id": "კვანძის ID",
   "settings.share_peer_id": "შენი კვანძის ID-ის გაზიარება",
@@ -1974,7 +1973,6 @@ export const strings: Strings = {
   "settings.group.internet": "ინტერნეტი",
   "settings.group.nearby": "ახლოს",
   "settings.group.sync": "სინქრონიზაცია",
-  "settings.group.features": "ფუნქციები",
   "settings.group.messages": "შეტყობინებები",
   "settings.group.local": "ლოკალური",
   "settings.group.media": "მედია",
@@ -2041,8 +2039,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "გაგზავნის გაუქმება",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "საფულე",
   "settings.general.undo_a11y": "გაგზავნის გაუქმება: {value}",
   "settings.general.quality_a11y": "ატვირთვის ხარისხის დაყენება {value}-ზე",
   "settings.general.undo_desc":
@@ -2062,14 +2058,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "დეტალისა და სიჩქარის ბალანსი",
   "settings.general.quality_high": "მაღალი",
   "settings.general.quality_high_desc": "ინარჩუნებს ყველაზე მეტ დეტალს",
-  "settings.general.feature_wallet_desc":
-    "გააგზავნე Cashu ecash კვანძიდან კვანძამდე მეშით",
-  "settings.general.feature_wallet_a11y": "საფულე (ყოველთვის ჩართული)",
-  "settings.general.feature_ai_desc":
-    "პირადი ასისტენტი თავად მოწყობილობაზე, ქსელური მიმართვების გარეშე",
-  "settings.general.feature_feeds": "ნაკადები",
-  "settings.general.feature_feeds_desc":
-    "წაიკითხე და დაწერე Bluesky-სა და Mastodon-ის ნაკადებში",
   "settings.general.show_media": "მედიის ავტომატური ჩვენება",
   "settings.general.show_media_desc":
     "ფოტოები და ვიდეოები ჩნდება მიმოწერაში, ან შეხებამდე დამალული რჩება",

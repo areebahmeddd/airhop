@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "返回首页",
   "common.last_updated": "最后更新：{date}",
+  "common.swipe": "滑动查看",
 
   "nav.aria": "主导航",
   "nav.home": "Airhop 首页",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "架构",
-  "footer.link.blogs": "博客",
+  "footer.link.brand": "品牌资源",
   "footer.link.faq": "常见问题",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -63,21 +64,18 @@ const strings: Strings = {
   "home.about.link.mesh": "Bluetooth Low Energy 网状网络",
   "home.about.link.wire_protocol": "传输协议",
   "home.about.body.built":
-    "Airhop 是一款面向 iOS 和 Android 的开源应用，基于 {mesh} 提供私密的点对点通讯。它建立在 {bitchat} 的基础之上，沿用其 {wire_protocol} 和安全模型，并在此之上加入离线 {ecash} 支付和离线 AI。它在完全没有网络的情况下也能工作，消息会在附近设备之间自动转发（室内每跳约 30 到 50 米，空旷处更远），最多 7 跳。",
+    "Airhop 是一款面向 iOS 和 Android 的开源应用，基于 {mesh} 提供私密的点对点通讯。它建立在 {bitchat} 的基础之上，沿用其 {wire_protocol} 和安全模型。它在完全没有网络的情况下也能工作，消息会在附近设备之间自动转发（室内每跳约 30 到 50 米，空旷处更远），最多 7 跳。",
   "home.about.body.identity":
-    "你的身份是一对在本机生成的 {ed25519} 密钥，保存在 {ios_keychain} 或 {android_keystore} 中。没有账号，没有注册，也没有任何东西会接触服务器，也就是说它可以当作一次性应用使用，删除后不会留下任何指向你的线索。",
+    "你的身份是一对在本机生成的 {ed25519} 密钥，保存在 {ios_keychain} 或 {android_keystore} 中。没有账号，没有注册，也没有任何东西会接触服务器，也就是说删除应用后，不会留下任何指向你的线索。",
   "home.about.body.crypto":
-    "每个会话都使用 {noise} 协议完成经过认证的握手。Airhop 手机之间的实时私信使用 {ratchet} 算法，也就是说即使密钥日后泄露，也无法打开已发送的消息。紧急擦除会在数秒内销毁所有密钥和消息。",
+    "每个会话都使用 {noise} 协议完成经过认证的握手。实时私信使用 {ratchet} 算法，也就是说即使密钥日后泄露，也无法打开已发送的消息。紧急擦除会在数秒内销毁所有密钥和消息。",
   "home.about.body.internet":
     "当你和联系人都超出 Bluetooth 范围时，{nostr} 中继会充当互联网桥梁，使用 {nip17} 形式的礼物包装私信，因此只要你们双方都在线，网状网络就能延伸到全球。{tor} 支持在 iOS 和 Android 上均可用，通过 {arti} 实现，并为封锁 Tor 的网络提供 {obfs4}、{snowflake} 与 {webtunnel} 网桥。",
   "home.about.optional.title": "Airhop 提供了一些可以自行开启的功能：",
   "home.about.optional.payments.label": "离线支付：",
-  "home.about.optional.payments.body": "使用 {cashu} 协议在网状网络上收发款项（仅限 Bitcoin）。",
-  "home.about.optional.ai.label": "离线 AI：",
-  "home.about.optional.ai.body":
-    "一个运行在本机的小型 AI 助手，可以回答重要问题。所有处理和数据都留在你的设备上。",
+  "home.about.optional.payments.body": "使用 {cashu} {ecash} 协议在网状网络上收发款项。",
   "home.about.body.compatible":
-    "Airhop 在协议层与 bitchat 兼容。同一网状网络中的 Airhop 设备和 bitchat 设备会自动互相发现，无需任何配置即可交换消息和私信。",
+    "Airhop 在协议层与 bitchat 兼容。同一网状网络中的 Airhop 设备和 bitchat 设备会自动互相发现，无需任何配置即可交换消息。",
 
   "home.situations.eyebrow": "什么时候用得上",
   "home.situations.title": "为网络中断的那一天准备。",
@@ -126,7 +124,6 @@ const strings: Strings = {
   "home.how.relay.line": "消息在手机之间跳跃，最多七跳。中间的手机永远看不到自己转发的内容。",
   "home.how.reach.title": "传得更远",
   "home.how.reach.line": "有网络时，Nostr 中继会把同一场对话带得更远，还可以选择经由 Tor 转发。",
-  "home.how.swipe": "滑动查看",
   "home.how.diagram": "BLE 网状网络 · 本地点对点网络",
   "home.how.legend.node": "BLE 网状网络节点（离线）",
   "home.how.legend.relay": "多跳转发（Noise XX 加密）",
@@ -209,10 +206,10 @@ const strings: Strings = {
   "home.features.optional.cashu.line": "双方手机都不联网，也能付钱给身边的人。",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "通过 Lightning 网络用 bitcoin 充值或提现。",
-  "home.features.optional.ai.name": "本地 AI",
-  "home.features.optional.ai.line": "在设备上作答，没有任何内容离开手机。",
-  "home.features.optional.social.name": "社交桥接",
-  "home.features.optional.social.line": "用同一个身份连接 Bluesky 和 Mastodon。",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line": "付款给 Nostr 联系人，锁定后只有对方能花。",
+  "home.features.optional.recovery.name": "钱包恢复",
+  "home.features.optional.recovery.line": "十二个单词即可在新手机上恢复你的余额。",
 
   "home.compare.eyebrow": "横向对比",
   "home.compare.title": "离线可用、无需额外硬件、完全开放。",
@@ -277,10 +274,6 @@ const strings: Strings = {
   "page.faq.meta": "关于 Airhop 的常见疑问。",
   "page.faq.contact": "这里没有解答的问题，可以发送到 {email}，或在 {github} 上发起讨论。",
 
-  "page.blogs.eyebrow": "博客",
-  "page.blogs.title": "即将推出",
-  "page.blogs.body": "关于网状网络、隐私和离线优先软件的文章。",
-
   "page.brand.eyebrow": "品牌",
   "page.brand.title": "品牌资源",
   "page.brand.meta":
@@ -303,20 +296,16 @@ const strings: Strings = {
 
   "seo.architecture.title": "架构 — Airhop",
   "seo.architecture.description":
-    "Airhop 自上而下的工作方式：身份、传输方式选择、Bluetooth 网状网络、加密、互联网层、Tor、离线 ecash、设备端 AI，以及兼容 bitchat 的传输格式。",
+    "Airhop 自上而下的工作方式：身份、传输方式选择、Bluetooth 网状网络、加密、互联网层、Tor、离线 ecash，以及兼容 bitchat 的传输格式。",
   "seo.architecture.breadcrumb": "架构",
   "seo.architecture.headline": "Airhop 架构",
   "seo.architecture.summary":
-    "Airhop 的完整技术拆解：身份、传输方式、Bluetooth 网状网络、加密、Nostr 互联网层、Tor、Cashu 钱包、设备端 AI 助手，以及传输格式。",
+    "Airhop 的完整技术拆解：身份、传输方式、Bluetooth 网状网络、加密、Nostr 互联网层、Tor、Cashu 钱包，以及传输格式。",
 
   "seo.faq.title": "常见问题 — Airhop",
   "seo.faq.description":
     "关于 Airhop 的 Bluetooth 网状通讯、加密、离线支付、Nostr 互联网层以及 bitchat 兼容性的解答。",
   "seo.faq.breadcrumb": "常见问题",
-
-  "seo.blogs.title": "博客 — Airhop",
-  "seo.blogs.description": "关于网状网络、隐私和离线优先软件的文章。",
-  "seo.blogs.breadcrumb": "博客",
 
   "seo.brand.title": "品牌资源 — Airhop",
   "seo.brand.description":

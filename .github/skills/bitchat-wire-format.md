@@ -144,17 +144,17 @@ No announce carries a Nostr key; it goes inside the session as `0x54`. Receive r
 
 The plaintext of `NOISE_ENCRYPTED` is `[type u8][body]` (`NoisePayloadType`). bitchat drops an unknown type, so raw text is never valid here. Full table and capability bits: [PROTOCOLS section 3.3](../../docs/spec/PROTOCOLS.md#33-noise-inner-payload-types).
 
-| Type          | Name                                | Type             | Name                                                        |
-| ------------- | ----------------------------------- | ---------------- | ----------------------------------------------------------- |
-| `0x01`        | `PRIVATE_MESSAGE`                   | `0x20`           | `PRIVATE_FILE`                                              |
-| `0x02`        | `READ_RECEIPT`                      | `0x09`           | alias of `0x20`, accepted, never sent                       |
-| `0x03`        | `DELIVERED`                         | `0x21`           | `AUTHENTICATED_PEER_STATE`                                  |
-| `0x06`/`0x07` | `GROUP_INVITE` / `GROUP_KEY_UPDATE` | `0x22`           | `CONTACT_CARD` (Airhop)                                     |
-| `0x08`        | `VOICE_FRAME`                       | `0x50` to `0x53` | `LOCATION_PIN`, `RING`, `RING_ACK`, `RING_REFUSED` (Airhop) |
-| `0x0A`        | `VIDEO_FRAME`                       | `0x54`           | `NOSTR_KEY` (Airhop), 32-byte x-only key                    |
-|               |                                     | `0x55`           | `RATCHET_MESSAGE` (Airhop), one Double Ratchet message      |
-|               |                                     | `0x56`           | `LAN_ENDPOINT` (Airhop), where the LAN transport listens    |
-|               |                                     | `0x57`           | `DM_PREKEYS` (Airhop), a signed internet DM key batch       |
+| Type          | Name                                | Type             | Name                                                          |
+| ------------- | ----------------------------------- | ---------------- | ------------------------------------------------------------- |
+| `0x01`        | `PRIVATE_MESSAGE`                   | `0x20`           | `PRIVATE_FILE`                                                |
+| `0x02`        | `READ_RECEIPT`                      | `0x09`           | alias of `0x20`, accepted, never sent                         |
+| `0x03`        | `DELIVERED`                         | `0x21`           | `AUTHENTICATED_PEER_STATE`                                    |
+| `0x06`/`0x07` | `GROUP_INVITE` / `GROUP_KEY_UPDATE` | `0x50` to `0x53` | `LOCATION_PIN`, `RING`, `RING_ACK`, `RING_REFUSED` (Airhop)   |
+| `0x08`        | `VOICE_FRAME`                       | `0x54`           | `NOSTR_KEY` (Airhop), 32-byte x-only key                      |
+| `0x0A`        | `VIDEO_FRAME`                       | `0x55`           | `RATCHET_MESSAGE` (Airhop), one Double Ratchet message        |
+|               |                                     | `0x56`           | `LAN_ENDPOINT` (Airhop), where the LAN transport listens      |
+|               |                                     | `0x57`           | `DM_PREKEYS` (Airhop), a signed internet DM key batch         |
+|               |                                     | `0x58`           | `CONTACT_CARD` (Airhop), location-DM contact card, Nostr only |
 
 - A `NOISE_ENCRYPTED` packet is unsigned, so a DM over the mesh is deniable (courier mail and internet DMs are not: a courier deposit and a gift wrap's seal are signed; the `0x57` prekey batch inside is signed and names its recipient, so it shows two phones exchanged keys, never what they said); a signature arriving on one (bitchat-ios signs a DM it source-routes) is ignored.
 - `PRIVATE_MESSAGE` fields have one-byte lengths, so message ID and content are each capped at 255 UTF-8 bytes on all three clients. To a peer proven by bit 26, the disappearing timer TLVs `0x50`/`0x51` follow the content.
@@ -163,7 +163,7 @@ The plaintext of `NOISE_ENCRYPTED` is `[type u8][body]` (`NoisePayloadType`). bi
 - A sealed Airhop video note or clip (`note_<UUID>.mp4`, `clip_<UUID>.mp4`) is keyed by `privateVideoStableID` instead: the same shape under Airhop's own domain, `airhop-private-video-message-v1`. bitchat has no video ID and ignores the `DELIVERED`. Never widen it to bitchat's `clip_<8 hex>` names.
 - Capabilities in `0x21` are authoritative; announced bits are a hint that chooses wording, never how to send.
 - Bits 24 to 26 (`ring`, `locationPin`, `doubleRatchet`) travel in `0x21` only, never in an announce. Bit 26 marks an Airhop peer: it gates every Airhop-only session payload (`0x54` to `0x57`) and the timer TLVs `0x50`/`0x51`, so bitchat never receives a type it does not know.
-- Airhop's own Noise payload types start at `0x50`; `0x22` is the one exception.
+- Airhop's own Noise payload types start at `0x50`.
 
 A Nostr DM carries the same bytes: an unsigned `NOISE_ENCRYPTED` packet holding a Noise payload, base64url behind `bitchat1:` (`bitchat-envelope.ts`, see [`nostr-gift-wrap.md`](nostr-gift-wrap.md)).
 

@@ -44,21 +44,11 @@ export const NoisePayloadType = {
   // asserted in an announce. See peer-state-packet.ts for why that difference
   // is the whole point. Permanently assigned; not part of the media migration.
   AUTHENTICATED_PEER_STATE: 0x21,
-  // A contact card handed over inside an existing conversation, so two people
-  // who met under location-channel pseudonyms can choose to become durable
-  // contacts. Body is the same binary a QR encodes (core/crypto/contact-exchange),
-  // so one format serves the camera and the wire.
-  //
-  // Airhop-only, and safe to be: bitchat drops a NoisePayload whose type it does
-  // not know, which is exactly the right outcome for a client that has no
-  // concept of keeping someone from a geohash.
-  CONTACT_CARD: 0x22,
   // A place, sent once, to one person. Body is a LocationPin (location-pin.ts).
   //
   // 0x50, and the gap below it is deliberate: PROTOCOLS.md section 3 starts
   // Airhop's packet types at 0x50 so bitchat keeps room to allocate forward, and
-  // the same applies here. CONTACT_CARD stays at 0x22 below that line, since
-  // moving it would break shipped builds.
+  // the same applies here. Every Airhop-only payload type sits at 0x50 or above.
   LOCATION_PIN: 0x50,
   // A "come check your messages" alert, its acknowledgment, and its refusal.
   // Bodies in ring-payload.ts. Airhop-only: bitchat drops an unknown
@@ -89,6 +79,13 @@ export const NoisePayloadType = {
   // internet DMs (core/nostr/dm-prekeys.ts), inside a session or a gift wrap.
   // Sent only to a peer proven to run Airhop, and never broadcast.
   DM_PREKEYS: 0x57,
+  // A contact card handed over inside a location-channel DM, so two people who
+  // met under pseudonyms can choose to become durable contacts. Body is the
+  // binary a QR encodes (core/crypto/contact-exchange) plus a proof
+  // (core/nostr/geo-card-proof.ts), so one format serves the camera and the
+  // wire. Travels only inside a gift wrap; bitchat drops the unknown type,
+  // which is the right outcome for a client with no such contacts.
+  CONTACT_CARD: 0x58,
 } as const;
 export type NoisePayloadTypeValue =
   (typeof NoisePayloadType)[keyof typeof NoisePayloadType];
