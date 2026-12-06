@@ -1,5 +1,6 @@
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
+import EdgeBlur from "@/components/ui/EdgeBlur";
 import LanguageSuggestion from "@/components/ui/LanguageSuggestion";
 import { useT } from "@/i18n";
 import HomePage from "@/pages/HomePage";
@@ -74,6 +75,7 @@ export default function App() {
         </Suspense>
       </div>
       <Footer />
+      <EdgeBlur />
     </div>
   );
 }

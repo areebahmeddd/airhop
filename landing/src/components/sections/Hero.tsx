@@ -248,7 +248,7 @@ export default function Hero() {
   const ForwardArrow = useDirection() === "rtl" ? ArrowLeft : ArrowRight;
 
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-4.625rem)] flex-col px-6 md:px-10">
+    <section className="relative isolate flex min-h-[calc(100svh-var(--nav-h))] flex-col px-6 md:px-10">
       <DitherWave />
       <motion.div
         initial={{ opacity: 0, y: 8 }}
