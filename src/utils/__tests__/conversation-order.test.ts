@@ -31,6 +31,16 @@ describe("lastActivityMs", () => {
     expect(lastActivityMs("dm:bbb", messages)).toBe(300);
   });
 
+  it("skips a reaction taken back, as the preview does", () => {
+    const react = (ts: number): ChatMessage => ({
+      ...msg("dm:ddd", ts),
+      id: `r${String(ts)}`,
+      text: "[react:dm-ddd-1:👍]",
+    });
+    const thread = { "dm:ddd": [msg("dm:ddd", 1), react(500), react(600)] };
+    expect(lastActivityMs("dm:ddd", thread)).toBe(1);
+  });
+
   it("returns 0 for a conversation with no messages", () => {
     expect(lastActivityMs("dm:empty", messages)).toBe(0);
     expect(lastActivityMs("dm:missing", messages)).toBe(0);

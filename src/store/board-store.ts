@@ -130,6 +130,13 @@ function idEq(a: Uint8Array, b: Uint8Array): boolean {
   return bytesToHex(a) === bytesToHex(b);
 }
 
+// A tombstone is one author's claim about one post ID. Anyone who saw the ID
+// can sign a claim of their own, so both halves name it: keyed on the ID alone,
+// a stranger's tombstone would shut out, or evict, the author's.
+function tombstoneKey(t: BoardTombstone): string {
+  return `${bytesToHex(t.postID)}:${bytesToHex(t.authorSigningKey)}`;
+}
+
 export const useBoardStore = create<BoardState>((set, get) => {
   function persist(): void {
     const { posts, tombstones } = get();
@@ -225,7 +232,8 @@ export const useBoardStore = create<BoardState>((set, get) => {
     posts: BoardPost[];
     tombstones: StoredTombstone[];
   } {
-    if (tombstones.some((t) => idEq(t.tombstone.postID, tombstone.postID))) {
+    const key = tombstoneKey(tombstone);
+    if (tombstones.some((t) => tombstoneKey(t.tombstone) === key)) {
       return { result: "duplicate", posts, tombstones };
     }
 
@@ -240,6 +248,7 @@ export const useBoardStore = create<BoardState>((set, get) => {
     let retainUntil: number;
     let isOrphan: boolean;
     let nextPosts = posts;
+    let kept = tombstones;
 
     const target = posts.find((p) => idEq(p.postID, tombstone.postID));
     if (target !== undefined) {
@@ -252,6 +261,13 @@ export const useBoardStore = create<BoardState>((set, get) => {
       retainUntil = target.expiresAt;
       isOrphan = false;
       nextPosts = posts.filter((p) => !idEq(p.postID, tombstone.postID));
+      // The author has spoken for this ID, so other keys' claims on it are
+      // void, and dropping them frees the orphan slots they held.
+      kept = tombstones.filter(
+        (t) =>
+          !idEq(t.tombstone.postID, tombstone.postID) ||
+          keyEq(t.tombstone.authorSigningKey, tombstone.authorSigningKey),
+      );
       // A geohash post is also bridged to Nostr as a kind-1 note, and the
       // notices sheet hides that note only while this post exists. Removing the
       // post without saying so un-hides the copy. Mesh-board posts (empty
@@ -280,7 +296,7 @@ export const useBoardStore = create<BoardState>((set, get) => {
 
     if (retainUntil <= now) return { result: "rejected", posts, tombstones };
 
-    let nextTombstones = [...tombstones, { tombstone, retainUntil, isOrphan }];
+    let nextTombstones = [...kept, { tombstone, retainUntil, isOrphan }];
     if (isOrphan) {
       nextTombstones = enforceOrphanCaps(
         nextTombstones,
@@ -322,16 +338,16 @@ export const useBoardStore = create<BoardState>((set, get) => {
     return result;
   }
 
+  // Orphans only, so a flood of them under the same post ID cannot evict the
+  // author's tombstone that already removed the post.
   function removeTombstones(
     tombstones: StoredTombstone[],
     victims: StoredTombstone[],
   ): StoredTombstone[] {
     if (victims.length === 0) return tombstones;
-    const victimIDs = new Set(
-      victims.map((t) => bytesToHex(t.tombstone.postID)),
-    );
+    const victimKeys = new Set(victims.map((t) => tombstoneKey(t.tombstone)));
     return tombstones.filter(
-      (t) => !victimIDs.has(bytesToHex(t.tombstone.postID)),
+      (t) => !t.isOrphan || !victimKeys.has(tombstoneKey(t.tombstone)),
     );
   }
 
@@ -522,15 +538,18 @@ function writeRecord(key: string, record: object): void {
 (function loadFromDisk(): void {
   const raw = storage.getString(STORAGE_KEY);
   if (raw === undefined) return;
-  let entries: PersistedEntry[];
+  let entries: unknown;
   try {
-    entries = JSON.parse(raw) as PersistedEntry[];
+    entries = JSON.parse(raw);
   } catch {
     return;
   }
+  // Runs at import, so a value of the wrong shape must not throw.
+  if (!Array.isArray(entries)) return;
   const now = Date.now();
   const store = useBoardStore.getState();
-  for (const entry of entries) {
+  for (const entry of entries as Partial<PersistedEntry>[]) {
+    if (typeof entry?.w !== "string") continue;
     let wire: BoardWire | null;
     try {
       wire = decodeBoardWire(base64ToBytes(entry.w));
@@ -538,6 +557,6 @@ function writeRecord(key: string, record: object): void {
       continue;
     }
     if (wire === null || !verifyBoardWire(wire)) continue;
-    store.ingest(wire, now, entry.r ?? undefined);
+    store.ingest(wire, now, typeof entry.r === "number" ? entry.r : undefined);
   }
 })();

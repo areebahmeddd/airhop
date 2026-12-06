@@ -36,4 +36,13 @@ describe("linkHref", () => {
     expect(linkHref(trimLink("www.x.com,"))).toBe("https://www.x.com");
     expect(linkHref("http://x.com")).toBe("http://x.com");
   });
+
+  it("takes a capitalized scheme or www, and opens it lowercased", () => {
+    expect(findMessageLinks("See Www.x.com and HTTPS://y.com/A", 5)).toEqual([
+      "Www.x.com",
+      "HTTPS://y.com/A",
+    ]);
+    expect(linkHref("Www.x.com")).toBe("https://Www.x.com");
+    expect(linkHref("HTTPS://y.com/A")).toBe("https://y.com/A");
+  });
 });

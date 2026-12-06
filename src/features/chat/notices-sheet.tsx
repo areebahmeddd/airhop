@@ -12,7 +12,11 @@
 // newest. Deleting your own post sends a signed tombstone that outruns stale
 // copies across the mesh and retracts the bridged note.
 
-import { isUrgent, type BoardPost } from "@core/mesh/wire/board-packet";
+import {
+  BoardWireConstants,
+  isUrgent,
+  type BoardPost,
+} from "@core/mesh/wire/board-packet";
 import { t, tPlural, useT, type TranslationKey } from "@i18n";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { Feather } from "@react-native-vector-icons/feather/static";
@@ -30,10 +34,13 @@ import {
 import BottomSheet from "@ui/components/bottom-sheet";
 import UpperText from "@ui/components/upper-text";
 import {
+  CHIP_HIT_SLOP,
+  DISABLED_OPACITY,
   FontSize,
   FontWeight,
   hitSlopFor,
   LineHeight,
+  MIN_TOUCH,
   PRESSED_OPACITY,
   Radius,
   Shadow,
@@ -53,26 +60,29 @@ import {
 
 const CONTENT_MAX = 512;
 
-// Drawn height of the Urgent pill and an expiry chip. They sit side by side, so
-// they grow to the touch floor in height only: sideways slop would overlap a
-// neighbor and let view order, not the finger, pick the target.
-const CONTROL_HEIGHT = 26;
-const { top: CONTROL_SLOP_V } = hitSlopFor(CONTROL_HEIGHT);
-const CONTROL_SLOP = {
-  top: CONTROL_SLOP_V,
-  bottom: CONTROL_SLOP_V,
-  left: 0,
-  right: 0,
-};
+const HOUR_MS = 60 * 60 * 1000;
 
-// days: 0 is the permanent (∞) option, offered only in a location cell (it is a
-// standalone Nostr note with no expiry; the mesh board always expires <= 7 days).
-const EXPIRY_OPTIONS: { labelKey: TranslationKey | null; days: number }[] = [
-  { labelKey: "chat.notices.1_day", days: 1 },
-  { labelKey: "chat.notices.3_days", days: 3 },
-  { labelKey: "chat.notices.7_days", days: 7 },
+// A day: long enough to be read, short enough not to sit in every gossip store
+// for a week.
+const DEFAULT_LIFETIME_MS = 24 * HOUR_MS;
+
+// bitchat-ios's lifetimes, so both apps offer one vocabulary. A null lifetime
+// is the permanent (∞) option, offered only in a location cell: it is a
+// standalone Nostr note with no expiry, while a board post lives at most the
+// wire's 7 days.
+const EXPIRY_OPTIONS: {
+  labelKey: TranslationKey | null;
+  lifetimeMs: number | null;
+}[] = [
+  { labelKey: "chat.notices.1_hour", lifetimeMs: HOUR_MS },
+  { labelKey: "chat.notices.6_hours", lifetimeMs: 6 * HOUR_MS },
+  { labelKey: "chat.notices.24_hours", lifetimeMs: DEFAULT_LIFETIME_MS },
+  {
+    labelKey: "chat.notices.7_days",
+    lifetimeMs: BoardWireConstants.MAX_LIFETIME_MS,
+  },
   // The infinity glyph is a symbol, not a word, and reads the same everywhere.
-  { labelKey: null, days: 0 },
+  { labelKey: null, lifetimeMs: null },
 ];
 
 interface NoticeRow {
@@ -173,15 +183,16 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
 
   const [draft, setDraft] = useState("");
   const [urgent, setUrgent] = useState(false);
-  const [expiryDays, setExpiryDays] = useState(1);
+  const [lifetimeMs, setLifetimeMs] = useState<number | null>(
+    DEFAULT_LIFETIME_MS,
+  );
 
-  // The permanent (∞ = 0) option only exists in a location cell. If it is picked
-  // and the user then switches to the mesh board, treat it as 1 day so the chips
-  // never show an impossible selection and the mesh post gets a valid expiry.
-  const effectiveExpiryDays =
-    scope !== "here" && expiryDays === 0 ? 1 : expiryDays;
+  // The permanent (∞) option exists only in a location cell, so on the mesh
+  // board a pick of it falls back to the default.
+  const effectiveLifetimeMs =
+    scope !== "here" && lifetimeMs === null ? DEFAULT_LIFETIME_MS : lifetimeMs;
   const expiryOptions = EXPIRY_OPTIONS.filter(
-    (opt) => opt.days !== 0 || scope === "here",
+    (opt) => opt.lifetimeMs !== null || scope === "here",
   );
 
   // Re-render on a slow tick so relative times and fade labels stay fresh.
@@ -218,12 +229,12 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
 
   function handlePost() {
     if (!canPost) return;
-    // Permanent (∞) is a location-only, Nostr-only note: no mesh board post and
-    // no NIP-40 expiry, matching bitchat's geo "∞" option. It needs a relay, so
-    // it resolves async and only clears the draft once it is actually published.
+    // Permanent (∞) is a Nostr-only note in a location cell, as bitchat's is:
+    // no mesh board post and no NIP-40 expiry. It needs a relay, so the draft
+    // clears only once it is published.
     if (
       scope === "here" &&
-      effectiveExpiryDays === 0 &&
+      effectiveLifetimeMs === null &&
       scopeGeohash.length > 0
     ) {
       void mesh?.createPermanentNote(draft, scopeGeohash).then((ok) => {
@@ -231,15 +242,14 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
       });
       return;
     }
-    // Urgency is a mesh-board concept in bitchat: a location cell can be huge, so
-    // an "urgent" geohash notice would let anyone shout across a whole city. Only
-    // the local mesh board can carry urgency, so we drop the flag off-mesh even
-    // if it was toggled before the user switched scope.
+    // Urgency belongs to the mesh board, as in bitchat: a location cell can be
+    // huge, and an urgent geohash notice would let anyone shout across a city.
+    // The flag is dropped off-mesh even if it was set before a scope switch.
     const ok = mesh?.createBoardPost(
       draft,
       scopeGeohash,
       scope === "mesh" && urgent,
-      effectiveExpiryDays,
+      effectiveLifetimeMs ?? DEFAULT_LIFETIME_MS,
     );
     if (ok === true) {
       setDraft("");
@@ -285,7 +295,7 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
           <Pressable
             style={({ pressed }) => [
               styles.tab,
-              scope === "here" && styles.tabActive,
+              scope === "here" && styles.thumb,
               pressed && styles.pressed,
             ]}
             onPress={() => setScopeOverride("here")}
@@ -308,7 +318,7 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
           <Pressable
             style={({ pressed }) => [
               styles.tab,
-              scope === "mesh" && styles.tabActive,
+              scope === "mesh" && styles.thumb,
               pressed && styles.pressed,
             ]}
             onPress={() => setScopeOverride("mesh")}
@@ -354,7 +364,7 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
                 pressed && styles.pressed,
               ]}
               onPress={() => setUrgent((u) => !u)}
-              hitSlop={CONTROL_SLOP}
+              hitSlop={CHIP_HIT_SLOP}
               accessibilityRole="switch"
               accessibilityState={{ checked: urgent }}
               accessibilityLabel={T("chat.notices.mark_urgent")}
@@ -365,21 +375,21 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
             </Pressable>
           )}
 
-          {/* Expiry: a connected segmented track with an accent thumb. */}
+          {/* Expiry: the same segmented control as the scope tabs. */}
           <View style={styles.expiryChips} accessibilityRole="radiogroup">
             {expiryOptions.map((opt) => (
               <Pressable
-                key={opt.days}
+                key={opt.lifetimeMs ?? "permanent"}
                 style={({ pressed }) => [
                   styles.chip,
-                  effectiveExpiryDays === opt.days && styles.chipActive,
+                  effectiveLifetimeMs === opt.lifetimeMs && styles.thumb,
                   pressed && styles.pressed,
                 ]}
-                onPress={() => setExpiryDays(opt.days)}
-                hitSlop={CONTROL_SLOP}
+                onPress={() => setLifetimeMs(opt.lifetimeMs)}
+                hitSlop={CHIP_HIT_SLOP}
                 accessibilityRole="radio"
                 accessibilityState={{
-                  checked: effectiveExpiryDays === opt.days,
+                  checked: effectiveLifetimeMs === opt.lifetimeMs,
                 }}
                 // The glyph is not a word a screen reader can say.
                 accessibilityLabel={
@@ -391,7 +401,8 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
                 <Text
                   style={[
                     styles.chipText,
-                    effectiveExpiryDays === opt.days && styles.chipTextActive,
+                    effectiveLifetimeMs === opt.lifetimeMs &&
+                      styles.chipTextActive,
                   ]}
                 >
                   {opt.labelKey === null ? "∞" : T(opt.labelKey)}
@@ -404,7 +415,7 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
             on its own, this one is a standalone Nostr note that relays keep and
             that stays tied to this cell. Say so at the moment it is picked,
             rather than after the fact. */}
-        {effectiveExpiryDays === 0 && (
+        {effectiveLifetimeMs === null && (
           <View style={styles.permanentNote}>
             <Feather
               name="alert-triangle"
@@ -418,7 +429,11 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
           </View>
         )}
         <Pressable
-          style={[styles.postBtn, !canPost && styles.postBtnDisabled]}
+          style={({ pressed }) => [
+            styles.postBtn,
+            !canPost && styles.postBtnDisabled,
+            pressed && styles.pressed,
+          ]}
           onPress={handlePost}
           disabled={!canPost}
           accessibilityRole="button"
@@ -446,7 +461,7 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
                       <Feather
                         name="alert-triangle"
                         size={10}
-                        color={Colors.textInverse}
+                        color={Colors.onStatus}
                       />
                       <UpperText style={styles.urgentBadgeText}>
                         {T("chat.notices.urgent_short")}
@@ -510,7 +525,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       flexDirection: "row",
       backgroundColor: Colors.surfaceRaised,
       borderRadius: Radius.full,
-      padding: 3,
+      padding: Spacing["2xs"],
       marginBottom: Spacing.base,
     },
     tab: {
@@ -526,7 +541,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: "transparent",
     },
-    tabActive: {
+    // The selected segment of both controls.
+    thumb: {
       backgroundColor: Colors.surface,
       borderColor: Colors.border,
       ...Shadow.low,
@@ -551,7 +567,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       maxHeight: 120,
       padding: 0,
     },
-    // Wraps: "Urgent" and three expiry labels overflow a 360pt phone in the
+    // Wraps: "Urgent" and four expiry labels overflow a 360pt phone in the
     // longer languages.
     composerControls: {
       flexDirection: "row",
@@ -570,34 +586,38 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       borderRadius: Radius.full,
       backgroundColor: Colors.surface,
     },
-    urgentToggleOn: { backgroundColor: Colors.danger },
+    urgentToggleOn: { backgroundColor: Colors.dangerFill },
     urgentText: {
       fontSize: FontSize.xs,
       fontWeight: FontWeight.semibold,
       color: Colors.textSecondary,
     },
-    urgentTextOn: { color: Colors.textInverse },
+    urgentTextOn: { color: Colors.onStatus },
+    // The composer is this track's color already, so a hairline outlines it.
     expiryChips: {
       flexDirection: "row",
       marginStart: "auto",
-      backgroundColor: Colors.surface,
-      borderWidth: 1,
+      backgroundColor: Colors.surfaceRaised,
+      borderWidth: StyleSheet.hairlineWidth,
       borderColor: Colors.border,
       borderRadius: Radius.full,
-      padding: 3,
+      padding: Spacing["2xs"],
     },
     chip: {
+      minWidth: MIN_TOUCH,
+      alignItems: "center",
       paddingHorizontal: Spacing.md,
       paddingVertical: Spacing["xs-sm"],
       borderRadius: Radius.full,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: "transparent",
     },
-    chipActive: { backgroundColor: Colors.accent },
     chipText: {
       fontSize: FontSize.xs,
       fontWeight: FontWeight.medium,
       color: Colors.textSecondary,
     },
-    chipTextActive: { color: Colors.textInverse },
+    chipTextActive: { color: Colors.textPrimary },
     permanentNote: {
       flexDirection: "row",
       alignItems: "flex-start",
@@ -622,7 +642,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       paddingVertical: Spacing.md,
       alignItems: "center",
     },
-    postBtnDisabled: { opacity: 0.4 },
+    postBtnDisabled: { opacity: DISABLED_OPACITY },
     postBtnText: {
       fontSize: FontSize.base,
       fontWeight: FontWeight.semibold,
@@ -650,7 +670,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       flexDirection: "row",
       alignItems: "center",
       gap: 3,
-      backgroundColor: Colors.danger,
+      backgroundColor: Colors.dangerFill,
       paddingHorizontal: Spacing["xs-sm"],
       paddingVertical: Spacing["2xs"],
       borderRadius: Radius.sm,
@@ -658,7 +678,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     urgentBadgeText: {
       fontSize: FontSize["2xs"],
       fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
+      color: Colors.onStatus,
       letterSpacing: 0.5,
     },
     rowAuthor: {

@@ -1,6 +1,7 @@
 // Chat state: channels and messages.
 // MMKV-persisted so messages survive app restarts.
 
+import { parseReaction } from "@core/mesh/wire/message-interaction";
 import type { CatalogKey, TranslationVars } from "@i18n";
 import { MAX_CHANNEL_NAME } from "@utils/deep-link";
 import {
@@ -162,6 +163,11 @@ export interface ChatMessage {
   // Set on our own public message the user kept off the mesh bridge, so a
   // retry keeps it radio-only too.
   nearbyOnly?: true;
+  // The ID bitchat-ios knows this message by, which reactions name it by,
+  // when the row is keyed by something else: a location message's Nostr event
+  // ID, or the content-stable ID of our own mesh-room message. Read it
+  // through reactionTargetID in utils/message-reactions.
+  reactionID?: string;
   // A place somebody sent, rendered as a card instead of a bubble.
   //
   // On the message rather than in a store of its own because a pin is a
@@ -348,6 +354,7 @@ interface ChatState {
   // The one way out of "reclaimed": the mint says the recipient redeemed the
   // token before the sender took it back, so the payment did arrive.
   markReclaimedPaid: (channel: string, id: string) => void;
+  setReactionID: (channel: string, id: string, reactionID: string) => void;
   // Remove a single message. Used by Undo Send to pull an outgoing message back
   // during its brief hold window, before it is ever transmitted.
   removeMessage: (channel: string, id: string) => void;
@@ -408,6 +415,12 @@ interface ChatState {
 // observer, not here.
 type InboundListener = (msg: ChatMessage) => void;
 const inboundListeners = new Set<InboundListener>();
+
+// What an unread count counts: someone else's message, but not a reaction,
+// which shows as a chip on the message it names rather than as news of its own.
+function countsAsUnread(m: ChatMessage): boolean {
+  return !m.isMine && parseReaction(m.text) === null;
+}
 
 export function subscribeInboundMessages(fn: InboundListener): () => void {
   inboundListeners.add(fn);
@@ -530,8 +543,7 @@ const PERSIST_THROTTLE_MS = 400;
 // Survivable at conversational speed, and not survivable in the case this app
 // exists for: a phone rejoining a busy mesh, or opening a busy location
 // channel, takes its missed history in a burst, and every message in that
-// burst would re-encode everything received so far. The same quadratic append
-// bitchat's conversation store avoids.
+// burst would re-encode everything received so far.
 //
 // Trailing-edge throttle: at most one encode and one write per window, and the
 // last value in the window is what lands. The encode waits with the write, so
@@ -689,8 +701,8 @@ export const useChatStore = create<ChatState>()(
 
         set((state) => {
           const existing = state.messages[msg.channel] ?? [];
-          // Deduplicate by id, except that radio wins, as in bitchat-ios
-          // BridgeService. A bridged row takes its id from the event's unsigned
+          // Deduplicate by id, except that radio wins, as in bitchat-ios. A
+          // bridged row takes its id from the event's unsigned
           // radio hint, so the signed radio copy replaces it rather than being
           // dropped behind it. Already counted and notified as the bridged row.
           const prior = existing.find((m) => m.id === msg.id);
@@ -762,16 +774,16 @@ export const useChatStore = create<ChatState>()(
           // a trimmed message past that read prefix was still unread; counting
           // every trimmed one would pin the count at the cap's churn rate.
           const prevUnread = state.unreadCounts[msg.channel] ?? 0;
-          const othersBefore = existing.filter((m) => !m.isMine).length;
+          const othersBefore = existing.filter(countsAsUnread).length;
           const readOthers = Math.max(0, othersBefore - prevUnread);
           const droppedOthers = dropped.filter(
-            (m) => m !== arrived && !m.isMine,
+            (m) => m !== arrived && countsAsUnread(m),
           ).length;
           const droppedUnread = Math.max(0, droppedOthers - readOthers);
           const isUnread =
             !replacing &&
             keptNew &&
-            !msg.isMine &&
+            countsAsUnread(msg) &&
             msg.channel !== state.activeChannel;
           const newUnread =
             Math.max(0, prevUnread - droppedUnread) + (isUnread ? 1 : 0);
@@ -848,6 +860,21 @@ export const useChatStore = create<ChatState>()(
         });
       },
 
+      setReactionID(channel, id, reactionID) {
+        set((state) => {
+          const existing = state.messages[channel];
+          if (existing === undefined) return state;
+          let changed = false;
+          const next = existing.map((m) => {
+            if (m.id !== id || m.reactionID === reactionID) return m;
+            changed = true;
+            return { ...m, reactionID };
+          });
+          if (!changed) return state;
+          return { messages: { ...state.messages, [channel]: next } };
+        });
+      },
+
       markReclaimedPaid(channel, id) {
         set((state) => {
           const existing = state.messages[channel];
@@ -902,7 +929,7 @@ export const useChatStore = create<ChatState>()(
               let left = 0;
               let seen = 0;
               for (let i = list.length - 1; i >= 0 && seen < unread; i--) {
-                if (list[i].isMine) continue;
+                if (!countsAsUnread(list[i])) continue;
                 seen++;
                 if (stays.has(list[i])) left++;
               }

@@ -57,6 +57,69 @@ describe("emoteLine", () => {
     expect(emoteLine("* 🫂 bob hugs  *", "bob")).toBeNull();
     expect(emoteLine("* 🐟 bob slaps you *", "bob")).toBeNull();
   });
+
+  // bitchat-ios's rule: a name shows every character it holds.
+  it("rejects a target holding an invisible, bidi or format character", () => {
+    for (const target of [
+      "ali\u200Bce", // zero-width space
+      "\u202Eecila", // right-to-left override
+      "ali\u2066ce\u2069", // isolate
+      "ali\u200Dce", // zero-width joiner
+      "ali\u00ADce", // soft hyphen
+      "ali\uFE0Fce", // variation selector
+      "ali\u2800ce", // braille blank
+      "ali\uE000ce", // private use
+      "ali\u{E0041}ce", // tag
+      "ali\u3000ce", // ideographic space
+    ]) {
+      expect(emoteLine(`* 🫂 bob hugs ${target} *`, "bob")).toBeNull();
+    }
+  });
+
+  it("rejects a target that reads as a link", () => {
+    for (const target of [
+      "https://evil.example",
+      "evil.example/HTTP",
+      "WWW.evil.example",
+      "x://y",
+    ]) {
+      expect(emoteLine(`* 🫂 bob hugs ${target} *`, "bob")).toBeNull();
+    }
+  });
+
+  it("accepts a ZWNJ inside a word, at most twice", () => {
+    // Persian: "mi" + ZWNJ + "ravam".
+    const persian = "\u0645\u06CC\u200C\u0631\u0648\u0645";
+    expect(emoteLine(`* 🫂 bob hugs ${persian} *`, "bob")).toBe(
+      `🫂 bob hugs ${persian}`,
+    );
+    expect(emoteLine("* 🫂 bob hugs a\u200Cb\u200Cc *", "bob")).not.toBeNull();
+    for (const target of [
+      "a\u200Cb\u200Cc\u200Cd", // three
+      "\u200Cab", // leading
+      "ab\u200C", // trailing
+      "a\u200C1", // beside a digit
+    ]) {
+      expect(emoteLine(`* 🫂 bob hugs ${target} *`, "bob")).toBeNull();
+    }
+  });
+
+  it("accepts any visible name up to 32 characters", () => {
+    expect(
+      emoteLine(`* 🫂 bob hugs ${"a".repeat(32)} *`, "bob"),
+    ).not.toBeNull();
+    expect(emoteLine(`* 🫂 bob hugs ${"a".repeat(33)} *`, "bob")).toBeNull();
+    expect(emoteLine("* 🫂 bob hugs @alice *", "bob")).not.toBeNull();
+  });
+
+  it("rejects a sender name that is not a visible name", () => {
+    const actor = "b\u202Eob";
+    expect(emoteLine(`* 🫂 ${actor} hugs you *`, actor)).toBeNull();
+    const long = "b".repeat(51);
+    expect(emoteLine(`* 🫂 ${long} hugs you *`, long)).toBeNull();
+    const fifty = "b".repeat(50);
+    expect(emoteLine(`* 🫂 ${fifty} hugs you *`, fifty)).not.toBeNull();
+  });
 });
 
 describe("screenshotNotice", () => {
@@ -99,6 +162,9 @@ describe("inboundText", () => {
     expect(inboundText("*  took a screenshot *", "")).toEqual({
       text: "*  took a screenshot *",
     });
+    // Nor a name that hides a character.
+    const hidden = "* b\u200Bob took a screenshot *";
+    expect(inboundText(hidden, "b\u200Bob")).toEqual({ text: hidden });
   });
 });
 
@@ -126,6 +192,29 @@ describe("expandEmote", () => {
     expect(expandEmote("/hug", "bob", false)).toEqual({
       kind: "needs-target",
       command: "hug",
+    });
+  });
+
+  it("sends no line a receiver would show as a plain bubble", () => {
+    for (const typed of [
+      "/hug @ali\u202Ece",
+      "/hug https://evil.example",
+      "/slap @www.evil.example",
+      "/hug alice and bob",
+      `/hug @${"a".repeat(33)}`,
+    ]) {
+      expect(expandEmote(typed, "bob", false).kind).toBe("needs-target");
+    }
+  });
+
+  it("sends the bytes it always has", () => {
+    expect(expandEmote("/hug @alice", "bob", false)).toEqual({
+      kind: "emote",
+      text: "* 🫂 bob hugs alice *",
+    });
+    expect(expandEmote("/slap alice", "bob", false)).toEqual({
+      kind: "emote",
+      text: "* 🐟 bob slaps alice around a bit with a large trout *",
     });
   });
 

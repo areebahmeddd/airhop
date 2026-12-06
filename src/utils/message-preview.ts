@@ -5,6 +5,10 @@
 // the text; the bell persists what it logs and takes the key as well, the same
 // contract as `systemKey` on ChatMessage.
 
+import {
+  previewOf,
+  type RemoteMediaKind,
+} from "@core/mesh/wire/message-interaction";
 import { mayContainToken, pureTokenAmount } from "@core/payments/cashu";
 import {
   stripIsolates,
@@ -44,6 +48,46 @@ function attachmentPreviewKey(
   }
 }
 
+// A Blossom file bitchat shared reads as what it is. Nothing here opens one.
+const REMOTE_MEDIA_PREVIEW: Record<RemoteMediaKind, TranslationKey> = {
+  image: "transfer.kind.photo_preview",
+  audio: "transfer.kind.voice_preview",
+  file: "transfer.kind.document_preview",
+};
+
+// What a person's text reads as in one line. A reaction, a media line or a
+// token is named rather than shown, and a reply previews as its body.
+function textPreview(text: string): {
+  key?: TranslationKey;
+  vars?: TranslationVars;
+  literal: string;
+} {
+  const preview = previewOf(text);
+  switch (preview.kind) {
+    case "reaction":
+      return {
+        key: "chat.preview.reaction",
+        vars: { emoji: preview.emoji },
+        literal: "",
+      };
+    case "remote-media":
+      return { key: REMOTE_MEDIA_PREVIEW[preview.media.kind], literal: "" };
+    case "voice":
+      return { key: "transfer.kind.voice_preview", literal: "" };
+    case "photo":
+      return { key: "transfer.kind.photo_preview", literal: "" };
+    case "file":
+      return { key: "transfer.kind.document_preview", literal: "" };
+    case "cashu":
+      return { key: "chat.preview.ecash", literal: "" };
+    case "text":
+      // A one-line summary reads *bold* and `code` as stray punctuation
+      // rather than styled text, so the delimiters come off here; the message
+      // itself still renders them in the thread.
+      return { literal: stripFormatting(preview.text) };
+  }
+}
+
 // A token-only message previews as its amount: the token is bearer money that
 // anyone reading a lock screen or the bell could take, so it is never shown.
 function ecashPreview(
@@ -72,10 +116,11 @@ function resolve(message: ChatMessage): {
   }
   const ecash = ecashPreview(message.text);
   if (ecash !== null) return { ...ecash, literal: "" };
-  // A one-line summary reads *bold* and `code` as stray punctuation rather
-  // than styled text, so the delimiters come off here; the message itself
-  // still renders them in the thread.
-  if (message.text) return { literal: stripFormatting(message.text) };
+  // A caption of nothing but spaces still lets the attachment name itself.
+  if (message.text) {
+    const text = textPreview(message.text);
+    if (text.key !== undefined || text.literal.length > 0) return text;
+  }
   if (message.liveVideo) return { key: "chat.live_video.preview", literal: "" };
   if (message.attachment) {
     const key = attachmentPreviewKey(message.attachment);

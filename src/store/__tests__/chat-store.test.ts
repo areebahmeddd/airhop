@@ -644,6 +644,18 @@ describe("unread while the app is away", () => {
     expect(useChatStore.getState().unreadCounts["#a"] ?? 0).toBe(0);
   });
 
+  // A reaction draws as a chip on the message it names, never as a row.
+  it("never counts a reaction", () => {
+    const s = useChatStore.getState();
+    s.addChannel("#a");
+    s.setActiveChannel("");
+    s.addMessage(makeMessage({ channel: "#a", id: "m-text" }));
+    s.addMessage(
+      makeMessage({ channel: "#a", id: "m-react", text: "[react:m-text:👍]" }),
+    );
+    expect(useChatStore.getState().unreadCounts["#a"]).toBe(1);
+  });
+
   it("clears the backlog when the conversation is opened again", () => {
     const s = useChatStore.getState();
     s.addChannel("#a");

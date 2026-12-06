@@ -12,6 +12,7 @@
 // correct only where the bytes themselves are the point, which is the wire:
 // `sendDm`, `sendChannelMessage`, the retry and forward paths.
 
+import { parseReply } from "@core/mesh/wire/message-interaction";
 import {
   isPluralKey,
   stripIsolates,
@@ -42,6 +43,15 @@ export function messageText(message: ChatMessage): string {
   // Either way `text` is the answer.
   if (message.systemKey === undefined) return message.text;
   return translateStored(message.systemKey, message.systemVars);
+}
+
+// What the sender wrote, without the quote header a reply carries on the wire.
+// The bubble draws that header as a quote block, so copying, forwarding or
+// searching the row works on the body alone, as the reader sees it.
+export function messageBody(message: ChatMessage): string {
+  const text = messageText(message);
+  if (message.systemKey !== undefined) return text;
+  return parseReply(text)?.body ?? text;
 }
 
 // The same rule for the bell. An entry sits in the notification center until a

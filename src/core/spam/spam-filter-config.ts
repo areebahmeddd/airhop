@@ -1,6 +1,8 @@
-// Limits for the public spam filter. Identical to bitchat-android's
-// SpamFilterConfig, apart from the comparison caps below, so a message it hides
-// is hidden here too.
+// Limits for the public spam filter. Identical to the limits both bitchat
+// clients ship, apart from the comparison caps and the mesh backdate
+// below, so a message they hide is hidden here too.
+
+import { MAX_AGE_MESSAGE_MS } from "../mesh/sync/gossip-sync";
 
 export interface TokenBucketConfig {
   capacity: number;
@@ -23,9 +25,25 @@ export const LINK_BUCKET: TokenBucketConfig = {
   refillPerSecond: 2 / 60,
 };
 
+// Gossip sync serves public mesh messages as old as its window, so a mesh
+// sender's timestamps are trusted that far back. Both bitchat clients clamp to
+// an hour, where a sync of the afternoon's history reads as one sender's
+// burst. A relay sender keeps the hour: its `created_at` is its own to pick,
+// and every hour trusted is another hour of refill it can spread a flood over.
+const MESH_MAX_BACKDATE_SECONDS = MAX_AGE_MESSAGE_MS / 1000;
+
+// By the sender key's transport: "mesh:<peer ID>" for the radio, anything
+// else (the "nostr:" keys) for relays.
+export function maxBackdateSecondsFor(senderKey: string): number {
+  return senderKey.startsWith("mesh:")
+    ? MESH_MAX_BACKDATE_SECONDS
+    : SPAM_FILTER_CONFIG.maxBackdateSeconds;
+}
+
 export const SPAM_FILTER_CONFIG = {
   // Relay backfill (an hour of geohash history) and gossip sync deliver history
-  // in bursts, so buckets run on message time, clamped to this window.
+  // in bursts, so buckets run on message time, clamped to this window. A mesh
+  // sender's is wider (maxBackdateSecondsFor).
   maxBackdateSeconds: 60 * 60,
   maxTrackedSenders: 1_000,
   // Verdicts by message ID, so one message arriving over several paths is
@@ -40,6 +58,11 @@ export const SPAM_FILTER_CONFIG = {
   // Near-copies other senders may already have posted, which catches one text
   // spread over many throwaway identities.
   crossUserAllowedRepeats: 2,
+  // The same for a reply's quote header, judged apart from its body: one
+  // sender may answer a message four times in the window, and eight senders
+  // may answer it before a ninth is hidden.
+  allowedQuoteRepeats: 3,
+  crossUserAllowedQuoteRepeats: 7,
   crossUserMinLength: 16,
   crossUserHistorySize: 200,
   // Caps on the work one message can cause against other senders' texts; a

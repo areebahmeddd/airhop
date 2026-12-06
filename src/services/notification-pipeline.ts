@@ -27,6 +27,7 @@ import { useSettingsStore } from "@store/settings-store";
 import { mentionsNickname } from "@utils/mentions";
 import { messagePreviewEntry } from "@utils/message-preview";
 import { systemPreview } from "@utils/message-text";
+import { isRetractedReaction } from "@utils/thread-interactions";
 import { sumUnread } from "@utils/unread";
 import { AppState, Platform } from "react-native";
 import {
@@ -98,6 +99,10 @@ export function startNotificationPipeline(
     ) {
       return;
     }
+    // Taking a reaction back tells nobody anything: no banner, no bell entry.
+    const thread = chat.messages[msg.channel] ?? [];
+    const at = thread.findIndex((m) => m.id === msg.id);
+    if (at !== -1 && isRetractedReaction(thread, at)) return;
     const isMuted = chat.mutedChannels.includes(msg.channel);
     // Being @-mentioned overrides mute, the way every major chat app treats a
     // mention: even a muted channel pings and logs a bell entry when it is you

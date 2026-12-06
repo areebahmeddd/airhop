@@ -1,11 +1,17 @@
-// A single message row: bubble, forwarded tag and the long-press surface that
-// opens the message action sheet.
+// A single message row: bubble, forwarded tag, the quote a reply carries, the
+// reactions under it and the long-press surface that opens the message action
+// sheet.
 //
 // Attachment and Cashu-token rendering stay in message-thread.tsx (they
 // depend on per-thread interactive state: playingMessageId,
 // revealedAttachments, claimingToken) and are handed down as render props.
 
 import { isVideoNoteName } from "@core/mesh/wire/file-packet";
+import {
+  parseRemoteMediaMarker,
+  parseReply,
+  type AggregatedReaction,
+} from "@core/mesh/wire/message-interaction";
 import type { ChatToken } from "@core/payments/cashu";
 import { useT, type TranslationKey } from "@i18n";
 import { contentTextAlign } from "@i18n/layout";
@@ -18,13 +24,16 @@ import type {
   MessageStatus,
 } from "@store/chat-store";
 import Avatar from "@ui/components/avatar";
+import SelectCheck from "@ui/components/select-check";
 import {
   FontFamily,
   FontSize,
   FontWeight,
   hitSlopFor,
+  INVERSE_SECONDARY_OPACITY,
   LineHeight,
   LONG_PRESS_MS,
+  PRESSED_OPACITY,
   Radius,
   Spacing,
   useThemeColors,
@@ -33,6 +42,7 @@ import {
 import { tokenizeFormatting } from "@utils/message-format";
 import { messagePreviewText } from "@utils/message-preview";
 import { messageText } from "@utils/message-text";
+import { sameReactions } from "@utils/thread-interactions";
 import React, { useMemo } from "react";
 import {
   Linking,
@@ -52,6 +62,9 @@ import {
   linkHref,
   trimLink,
 } from "./message-links";
+import ReactionChips from "./reaction-chips";
+import RemoteMediaCard from "./remote-media-card";
+import ReplyQuote from "./reply-quote";
 import {
   screenReaderActions,
   type ScreenReaderAction,
@@ -147,6 +160,16 @@ interface Props {
   // controls drawn inside it are unreachable any other way. A render prop for
   // the same reason as the two above, and kept fresh by `renderState`.
   contentActions?: (item: ChatMessage) => readonly BubbleAction[];
+  // The reactions this message carries, drawn as chips under it. Compared by
+  // value, since every new message rebuilds the thread's summary.
+  reactions?: readonly AggregatedReaction[];
+  // Sends the same reaction again, which toggles it.
+  onReact?: (item: ChatMessage, emoji: string) => void;
+  // Goes to the message a reply quotes.
+  onPressQuote?: (item: ChatMessage) => void;
+  // Whether a shared bitchat file draws as a card. Only where the thread is
+  // private: in a public room the marker stays the text it is.
+  showRemoteMedia?: boolean;
 }
 
 function MessageBubble({
@@ -169,6 +192,10 @@ function MessageBubble({
   onToggleSelect,
   onOpenLiveVideo,
   contentActions,
+  reactions,
+  onReact,
+  onPressQuote,
+  showRemoteMedia,
 }: Props): React.JSX.Element {
   const T = useT();
   const Colors = useThemeColors();
@@ -188,6 +215,24 @@ function MessageBubble({
   function handleToggle(): void {
     onToggleSelect?.(item);
   }
+
+  // A reply shows its quote above and only its body as the message. A row
+  // Airhop wrote holds Airhop's words, so it is never one.
+  const reply =
+    item.isSystem === true || item.systemKey !== undefined
+      ? null
+      : parseReply(item.text);
+  const shownText = reply !== null ? reply.body : messageText(item);
+  const remoteMedia =
+    showRemoteMedia === true && item.systemKey === undefined
+      ? parseRemoteMediaMarker(shownText)
+      : null;
+  const quotePress =
+    selecting === true
+      ? handleToggle
+      : reply !== null && onPressQuote !== undefined
+        ? () => onPressQuote(item)
+        : undefined;
 
   // A round video note stands on its own, as it does in every messenger that
   // has one: a circle inside a bubble reads as a picture of a circle. Its time
@@ -228,11 +273,23 @@ function MessageBubble({
     const content = contentActions?.(item) ?? [];
     const pin = item.locationPin;
     const links =
-      item.text.length > 0 && !isPureToken && pin === undefined
-        ? findMessageLinks(messageText(item), MAX_LINK_ACTIONS)
+      item.text.length > 0 &&
+      !isPureToken &&
+      pin === undefined &&
+      remoteMedia === null
+        ? findMessageLinks(shownText, MAX_LINK_ACTIONS)
         : [];
     const actions: ScreenReaderAction[] = [
       ...content,
+      ...(reply !== null && quotePress !== undefined
+        ? [
+            {
+              name: "quote",
+              label: T("chat.reply.show_quoted"),
+              run: quotePress,
+            },
+          ]
+        : []),
       ...(retry
         ? [{ name: "retry", label: T("common.try_again"), run: retry }]
         : []),
@@ -264,6 +321,22 @@ function MessageBubble({
     );
   }
 
+  // What the bubble says aloud: a shared file by its kind, a reply with its
+  // quote first.
+  function spokenBody(): string {
+    const body =
+      (remoteMedia === null ? shownText : "") ||
+      messagePreviewText(item) ||
+      T("chat.bubble.attachment");
+    return reply === null
+      ? body
+      : T("chat.reply.a11y", {
+          name: reply.quotedSender,
+          snippet: reply.quotedSnippet,
+          body,
+        });
+  }
+
   const status =
     item.isMine && !item.isSystem && item.status !== undefined
       ? T(STATUS_LABEL[item.status])
@@ -293,24 +366,21 @@ function MessageBubble({
           a row control rather than part of the message, and on the same side for
           everyone so a mixed thread has one column of checks. */}
       {selecting === true && (
-        <View
+        <SelectCheck
+          selected={selected === true}
           style={[
             styles.selectCheck,
             // Own rows pack to the end, so the check needs the free space on its
             // trailing side to stay in the same column as the one on a received
             // row. Without it the check hugs the bubble and the column zigzags.
             item.isMine && styles.selectCheckLeading,
-            selected === true && styles.selectCheckOn,
           ]}
-        >
-          {selected === true && (
-            <Feather name="check" size={13} color={Colors.textInverse} />
-          )}
-        </View>
+        />
       )}
       {showAvatar ? (
         isFirstFromSender ? (
           <Pressable
+            style={({ pressed }) => pressed && styles.pressed}
             onPress={senderPress}
             disabled={senderPress === undefined}
             hitSlop={hitSlopFor(AVATAR_TAP_SIZE)}
@@ -324,7 +394,7 @@ function MessageBubble({
             <Avatar
               username={item.senderNickname}
               peerID={item.senderID}
-              size={32}
+              size={AVATAR_TAP_SIZE}
             />
           </Pressable>
         ) : (
@@ -340,6 +410,7 @@ function MessageBubble({
       >
         {showAvatar && isFirstFromSender && (
           <Pressable
+            style={({ pressed }) => pressed && styles.pressed}
             onPress={senderPress}
             disabled={senderPress === undefined}
             hitSlop={hitSlopFor(AVATAR_TAP_SIZE)}
@@ -379,10 +450,7 @@ function MessageBubble({
           }
           accessibilityLabel={T("chat.bubble.a11y", {
             sender: item.isMine ? T("chat.you") : item.senderNickname,
-            body:
-              messageText(item) ||
-              messagePreviewText(item) ||
-              T("chat.bubble.attachment"),
+            body: spokenBody(),
           })}
           // The ticks are drawn, so their meaning is spoken here, read after
           // the label as each platform reads a value.
@@ -398,7 +466,10 @@ function MessageBubble({
           }
           {...bubbleActions()}
         >
+          {/* While selecting, a tap anywhere on the bubble selects it: nothing
+              inside (a photo, a link, a claim button) may act instead. */}
           <View
+            pointerEvents={selecting === true ? "none" : "auto"}
             style={[
               styles.bubble,
               bare
@@ -410,9 +481,22 @@ function MessageBubble({
               // name use, so a run carries exactly one tail either way.
               !item.isMine && isFirstFromSender && styles.bubbleTailTheirs,
               item.isMine && isFirstFromSender && styles.bubbleTailMine,
-              highlighted && styles.bubbleHighlighted,
             ]}
           >
+            {/* Drawn over the bubble rather than as its border, so the flash
+                moves nothing. */}
+            {highlighted && (
+              <View
+                pointerEvents="none"
+                style={[
+                  StyleSheet.absoluteFill,
+                  styles.bubble,
+                  styles.bubbleHighlighted,
+                  !item.isMine && isFirstFromSender && styles.bubbleTailTheirs,
+                  item.isMine && isFirstFromSender && styles.bubbleTailMine,
+                ]}
+              />
+            )}
             {item.forwarded && (
               <View
                 style={[
@@ -473,34 +557,51 @@ function MessageBubble({
               <LocationCard pin={item.locationPin} isMine={item.isMine} />
             )}
 
-            {item.text.length > 0 && !isPureToken && !item.locationPin && (
-              <Text
-                style={[
-                  styles.messageText,
-                  item.isMine
-                    ? styles.messageTextMine
-                    : styles.messageTextTheirs,
-                  { textAlign: contentTextAlign(messageText(item)) },
-                ]}
-              >
-                {renderMessageText(
-                  messageText(item),
-                  item.isMine
-                    ? styles.messageMentionMine
-                    : styles.messageMentionTheirs,
-                  item.isMine ? styles.messageLinkMine : styles.messageLink,
-                  {
-                    bold: styles.messageBold,
-                    italic: styles.messageItalic,
-                    strike: styles.messageStrike,
-                    code: item.isMine
-                      ? styles.messageCodeMine
-                      : styles.messageCodeTheirs,
-                  },
-                  handleLongPress,
-                )}
-              </Text>
+            {reply !== null && (
+              <ReplyQuote
+                sender={reply.quotedSender}
+                snippet={reply.quotedSnippet}
+                isMine={item.isMine}
+                onPress={quotePress}
+                onLongPress={handleLongPress}
+              />
             )}
+
+            {remoteMedia !== null && (
+              <RemoteMediaCard media={remoteMedia} isMine={item.isMine} />
+            )}
+
+            {item.text.length > 0 &&
+              !isPureToken &&
+              !item.locationPin &&
+              remoteMedia === null && (
+                <Text
+                  style={[
+                    styles.messageText,
+                    item.isMine
+                      ? styles.messageTextMine
+                      : styles.messageTextTheirs,
+                    { textAlign: contentTextAlign(shownText) },
+                  ]}
+                >
+                  {renderMessageText(
+                    shownText,
+                    item.isMine
+                      ? styles.messageMentionMine
+                      : styles.messageMentionTheirs,
+                    item.isMine ? styles.messageLinkMine : styles.messageLink,
+                    {
+                      bold: styles.messageBold,
+                      italic: styles.messageItalic,
+                      strike: styles.messageStrike,
+                      code: item.isMine
+                        ? styles.messageCodeMine
+                        : styles.messageCodeTheirs,
+                    },
+                    handleLongPress,
+                  )}
+                </Text>
+              )}
 
             {tokens.map((token) => (
               <React.Fragment key={token.raw}>
@@ -530,6 +631,7 @@ function MessageBubble({
                 item.status !== undefined &&
                 (retry ? (
                   <Pressable
+                    style={({ pressed }) => pressed && styles.pressed}
                     onPress={retry}
                     hitSlop={hitSlopFor(TICK_SIZE)}
                     accessibilityRole="button"
@@ -543,6 +645,17 @@ function MessageBubble({
             </View>
           </View>
         </Pressable>
+        {reactions !== undefined && reactions.length > 0 && (
+          <ReactionChips
+            reactions={reactions}
+            isMine={item.isMine}
+            onToggle={
+              selecting === true || onReact === undefined
+                ? undefined
+                : (emoji) => onReact(item, emoji)
+            }
+          />
+        )}
       </View>
     </Pressable>
   );
@@ -766,31 +879,15 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       gap: Spacing.sm,
     },
     messageRowMine: { justifyContent: "flex-end" },
-    selectCheck: {
-      width: 22,
-      height: 22,
-      borderRadius: Radius.full,
-      borderWidth: 1.5,
-      // A text token doing border duty: a checkbox owes WCAG 1.4.11's 3:1, and
-      // borderStrong measures 1.58:1 on the page in light, 1.81:1 in dark.
-      borderColor: Colors.textMuted,
-      alignItems: "center",
-      justifyContent: "center",
-      flexShrink: 0,
-      // The row aligns to flex-end so an avatar sits by its bubble's tail. A
-      // row control is not part of the message and opts out.
-      alignSelf: "center",
-    },
+    // The row aligns to flex-end so an avatar sits by its bubble's tail. A row
+    // control is not part of the message and opts out.
+    selectCheck: { alignSelf: "center" },
     selectCheckLeading: {
       marginEnd: "auto",
     },
-    selectCheckOn: {
-      backgroundColor: Colors.accent,
-      borderColor: Colors.accent,
-    },
     messageRowTheirs: { justifyContent: "flex-start" },
-    avatarSpacer: { width: 32, flexShrink: 0 },
-    bubbleWrapper: { maxWidth: "75%", gap: 2 },
+    avatarSpacer: { width: AVATAR_TAP_SIZE, flexShrink: 0 },
+    bubbleWrapper: { maxWidth: "75%", gap: Spacing["2xs"] },
     bubbleWrapperMine: { alignItems: "flex-end" },
     bubbleWrapperTheirs: { alignItems: "flex-start" },
     senderNameRow: {
@@ -809,6 +906,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       paddingVertical: Spacing["sm-md"],
       borderRadius: Radius.xl,
     },
+    pressed: { opacity: PRESSED_OPACITY },
     bubbleMine: { backgroundColor: Colors.myBubble },
     bubbleTheirs: { backgroundColor: Colors.theirBubble },
     bubbleBare: { paddingHorizontal: 0, paddingVertical: 0 },
@@ -816,9 +914,11 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     // align by writing direction, or the tail points away in Arabic.
     bubbleTailTheirs: { borderBottomStartRadius: Radius.sm },
     bubbleTailMine: { borderBottomEndRadius: Radius.sm },
+    // Above the content, which a photo fills edge to edge.
     bubbleHighlighted: {
       borderWidth: 2,
       borderColor: Colors.accent,
+      zIndex: 1,
     },
     messageText: {
       fontSize: FontSize.base,
@@ -883,7 +983,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       gap: Spacing.xs,
       marginBottom: Spacing.xs,
     },
-    forwardedTagMine: { opacity: 0.7 },
+    forwardedTagMine: { opacity: INVERSE_SECONDARY_OPACITY },
     forwardedTagText: {
       fontSize: FontSize.xs,
       fontStyle: "italic",
@@ -914,6 +1014,9 @@ export default React.memo(
     prev.isFirstFromSender === next.isFirstFromSender &&
     prev.isPureToken === next.isPureToken &&
     prev.highlighted === next.highlighted &&
+    prev.onPressQuote === next.onPressQuote &&
     prev.selecting === next.selecting &&
-    prev.selected === next.selected,
+    prev.selected === next.selected &&
+    prev.showRemoteMedia === next.showRemoteMedia &&
+    sameReactions(prev.reactions, next.reactions),
 );

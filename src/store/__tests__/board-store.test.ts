@@ -131,6 +131,75 @@ describe("board store", () => {
     expect(useBoardStore.getState().posts).toHaveLength(0);
   });
 
+  // Anyone who saw a post ID can sign a tombstone for it under their own key.
+  it("lets the author's tombstone win over a stranger's for the same post", () => {
+    const a = author();
+    const stranger = author();
+    const p = makePost(a, { createdAt: now - 1000 });
+    const forged = signBoardTombstone(
+      p.postID,
+      stranger.pub,
+      now,
+      stranger.priv,
+    );
+    expect(
+      useBoardStore
+        .getState()
+        .ingest({ kind: "tombstone", tombstone: forged }, now),
+    ).toBe("accepted");
+    // The stranger's claim hides nothing.
+    expect(useBoardStore.getState().ingest(post(p), now)).toBe("accepted");
+    expect(useBoardStore.getState().posts).toHaveLength(1);
+
+    const genuine = signBoardTombstone(p.postID, a.pub, now, a.priv);
+    expect(
+      useBoardStore
+        .getState()
+        .ingest({ kind: "tombstone", tombstone: genuine }, now),
+    ).toBe("accepted");
+    expect(useBoardStore.getState().posts).toHaveLength(0);
+    const held = useBoardStore.getState().tombstones;
+    expect(held).toHaveLength(1);
+    expect(bytesToHex(held[0].tombstone.authorSigningKey)).toBe(
+      bytesToHex(a.pub),
+    );
+    expect(
+      useBoardStore
+        .getState()
+        .ingest({ kind: "tombstone", tombstone: genuine }, now),
+    ).toBe("duplicate");
+    expect(useBoardStore.getState().ingest(post(p), now)).toBe("rejected");
+  });
+
+  it("keeps the author's tombstone through a flood of orphans for its post", () => {
+    const a = author();
+    const p = makePost(a, { createdAt: now - 1000 });
+    useBoardStore.getState().ingest(post(p), now);
+    const genuine = signBoardTombstone(p.postID, a.pub, now, a.priv);
+    useBoardStore
+      .getState()
+      .ingest({ kind: "tombstone", tombstone: genuine }, now);
+    // More than the global orphan cap, all naming the deleted post's ID.
+    for (let i = 0; i < 101; i++) {
+      const s = author();
+      useBoardStore.getState().ingest(
+        {
+          kind: "tombstone",
+          tombstone: signBoardTombstone(p.postID, s.pub, now, s.priv),
+        },
+        now,
+      );
+    }
+    expect(
+      useBoardStore
+        .getState()
+        .tombstones.some(
+          (t) => bytesToHex(t.tombstone.authorSigningKey) === bytesToHex(a.pub),
+        ),
+    ).toBe(true);
+    expect(useBoardStore.getState().ingest(post(p), now)).toBe("rejected");
+  });
+
   it("persists accepted posts to storage and clears them on wipe", () => {
     const a = author();
     useBoardStore
@@ -174,6 +243,24 @@ describe("board store", () => {
 
 // The time rules ingest applies, without a store: what a relay consults before
 // forwarding a post, so it never carries one every board would refuse.
+describe("board store restore", () => {
+  it("skips stored entries of the wrong shape instead of throwing", () => {
+    const odd = JSON.stringify([null, 7, { w: 3 }, { w: "!!", r: "x" }]);
+    for (const stored of ["{}", odd, "nope"]) {
+      jest.isolateModules(() => {
+        const fresh = require("react-native-mmkv") as {
+          createMMKV: typeof createMMKV;
+        };
+        fresh.createMMKV({ id: "board-store" }).set("entries", stored);
+        const restored = (require("../board-store") as typeof BoardStoreModule)
+          .useBoardStore;
+        expect(restored.getState().posts).toEqual([]);
+        expect(restored.getState().tombstones).toEqual([]);
+      });
+    }
+  });
+});
+
 describe("isLivePost", () => {
   const now = NOW;
   const a = author();

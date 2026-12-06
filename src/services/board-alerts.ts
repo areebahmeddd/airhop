@@ -76,6 +76,25 @@ function flush(): void {
   pending.clear();
 }
 
+// Takes back the line for a post its author deleted, or whose author was
+// blocked, so the chat stops quoting what Notices no longer holds. A burst's
+// shared line names no one post and stays.
+export function retractUrgentNotices(postIDs: readonly string[]): void {
+  if (postIDs.length === 0) return;
+  const gone = new Set(postIDs);
+  for (const [channel, notices] of pending) {
+    const kept = notices.filter((n) => !gone.has(n.postID));
+    if (kept.length > 0) pending.set(channel, kept);
+    else pending.delete(channel);
+  }
+  const chat = useChatStore.getState();
+  for (const channel of chat.channels) {
+    for (const postID of gone) {
+      chat.removeMessage(channel, `sys-urgent-${postID}-${channel}`);
+    }
+  }
+}
+
 // The line is a pointer, not the post; Notices has the rest.
 function clip(content: string): string {
   const flat = content.replace(/\s+/g, " ").trim();

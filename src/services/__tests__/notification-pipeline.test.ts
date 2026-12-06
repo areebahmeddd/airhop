@@ -29,6 +29,7 @@ let mockChat = {
   unreadCounts: {} as Record<string, number>,
   activeChannel: "",
   channelKeys: {} as Record<string, string>,
+  messages: {} as Record<string, ChatMessage[]>,
 };
 const mockRecord = jest.fn();
 const mockShowRing = jest.fn();
@@ -133,6 +134,7 @@ beforeEach(() => {
     unreadCounts: {},
     activeChannel: "",
     channelKeys: {},
+    messages: {},
   };
   mockReading = false;
   mockAppActive = false;
@@ -225,6 +227,22 @@ describe("startNotificationPipeline", () => {
     arrive(message({ id: "m2", text: "@carol hi" }));
 
     expect(mockHandleInbound).toHaveBeenCalledTimes(1);
+  });
+
+  // The store holds the reaction before listeners hear of it, so the pipeline
+  // reads the sender's history from there.
+  test("stays quiet for a reaction taken back, not for one added", () => {
+    startNotificationPipeline(() => "alice");
+    const on = message({ id: "r1", text: "[react:m0:👍]" });
+    const off = message({ id: "r2", text: "[react:m0:👍]" });
+
+    mockChat.messages = { "#mesh": [on] };
+    arrive(on);
+    mockChat.messages = { "#mesh": [on, off] };
+    arrive(off);
+
+    expect(mockHandleInbound).toHaveBeenCalledTimes(1);
+    expect(mockHandleInbound.mock.calls[0][0]).toMatchObject({ id: "r1" });
   });
 
   test("lets a muted channel's mention through only with our suffix", () => {

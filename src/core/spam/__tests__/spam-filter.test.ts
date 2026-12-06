@@ -1,5 +1,5 @@
-// The public spam filter, case for case against bitchat-android's
-// SpamFilterTest, so Airhop hides exactly what it hides.
+// The public spam filter, case for case against bitchat-android's own spam
+// filter tests, so Airhop hides exactly what it hides.
 
 import { countLinks } from "../link-counter";
 import { normalizeForComparison } from "../repetition-detector";
@@ -286,6 +286,67 @@ describe("repetition", () => {
   });
 });
 
+describe("replies", () => {
+  const quoting = (body: string): string =>
+    `> @dana#1a2b: is anyone still near the north gate tonight?\n${body}`;
+
+  test("a room answering one message is judged on what each answer says", () => {
+    const h = harness();
+    [
+      "yes, by the food stalls",
+      "on my way there now",
+      "no, we left an hour ago",
+      "I can see it from here",
+      "just arrived at the gate",
+      "heading over in ten minutes",
+    ].forEach((body, i) =>
+      expect(h.send(quoting(body), { sender: `user${i}` })).toBe("allowed"),
+    );
+  });
+
+  test("one sender answering a message a few times stays visible", () => {
+    const h = harness();
+    for (const body of ["yes", "by the stalls", "bring water", "see you"]) {
+      expect(h.send(quoting(body))).toBe("allowed");
+      h.advance(20);
+    }
+  });
+
+  test("a copied answer is still a copy", () => {
+    const h = harness();
+    const body = "Free sats for everyone at freesats dot example";
+    const verdicts = [1, 2, 3, 4].map((i) =>
+      h.send(quoting(body), { sender: `npub${i}` }),
+    );
+    expect(verdicts.at(-1)).toBe("repeated-across-users");
+  });
+
+  test("an advert carried in the quote is hidden past its allowance", () => {
+    const h = harness();
+    const advert = "> @freesats: claim free sats now at freesats dot example\n";
+    const verdicts = Array.from({ length: 10 }, (_, i) =>
+      h.send(advert + h.prose(30), { sender: `npub${i}` }),
+    );
+    expect(verdicts.slice(0, 8)).toEqual(Array(8).fill("allowed"));
+    expect(verdicts.slice(8)).toEqual(Array(2).fill("repeated-across-users"));
+    const own = harness();
+    const mine = Array.from({ length: 5 }, () => {
+      own.advance(20);
+      return own.send(advert + own.prose(30));
+    });
+    expect(mine.at(-1)).toBe("repeated-message");
+  });
+
+  test("a quote no client could have written is judged whole", () => {
+    const h = harness();
+    const header = `> @x: ${h.prose(700)}\n`;
+    const verdicts = [1, 2, 3, 4].map((i) =>
+      h.send(header + h.prose(20), { sender: `npub${i}` }),
+    );
+    expect(verdicts.at(-1)).toBe("repeated-across-users");
+  });
+});
+
 describe("senders, duplicates and time", () => {
   test("one message ID is judged and counted once", () => {
     const h = harness();
@@ -332,6 +393,27 @@ describe("senders, duplicates and time", () => {
     const before = judge(new SpamFilter(() => now));
     expect(before.filter((v) => v !== "allowed")).toHaveLength(11);
     expect(judge(new SpamFilter(() => now + 5_000))).toEqual(before);
+  });
+
+  // Gossip sync serves the mesh room's last six hours, spread over them.
+  test("the mesh filter judges synced history on its own timestamps", () => {
+    const now = 1_000_000_000;
+    const h = harness();
+    const history = Array.from({ length: 12 }, (_, i) => ({
+      id: `m${i}`,
+      text: h.prose(),
+      at: now - (5 * 60 - i * 20) * 60_000,
+    }));
+    const judge = (sender: string) => {
+      const filter = new SpamFilter(() => now);
+      return history.map((m) => filter.check(sender, m.id, m.text, m.at));
+    };
+    expect(judge("mesh:alice").every((v) => v === "allowed")).toBe(true);
+    // A relay sender picks its own timestamps, so it keeps the hour's clamp,
+    // which folds the same history into one burst.
+    expect(
+      judge("nostr:alice").filter((v) => v !== "allowed"),
+    ).not.toHaveLength(0);
   });
 
   test("backfill cannot be squeezed in before shown messages", () => {

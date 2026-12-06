@@ -4,8 +4,9 @@
 // An action renders centered and italic with no sender name, one shade off a
 // system row. Matching on "starts and ends with *" would let any peer put any
 // words in that styling. So only the exact templates the composer emits
-// qualify, the actor must be the wire sender, and the target must be a single
-// name. Anything else is a normal bubble under the sender's real name.
+// qualify, the actor must be the wire sender, and both must be names that show
+// every character they hold and carry no link. Anything else is a normal bubble
+// under the sender's real name.
 //
 // The text on the wire is bitchat's fixed English, which it matches by
 // substring, so none of it is ever translated. Both sides are NFC-normalized
@@ -19,12 +20,48 @@ const TEMPLATES = [
   { emoji: "🫂", verb: "hugs", suffix: "" },
   { emoji: "🐟", verb: "slaps", suffix: " around a bit with a large trout" },
 ] as const;
+// Counted in code points where bitchat-ios counts graphemes (Hermes has no
+// `Intl.Segmenter`), so a name heavy in combining marks or emoji sequences
+// can fail here and pass there, never the reverse.
 const NAME_MAX_CHARS = 32;
+const ACTOR_MAX_CHARS = 50;
 
-function isNameToken(s: string): boolean {
+// A name must show every character it holds, so a target cannot hide words,
+// reverse them or pass as blank. The rule is bitchat-ios's: no separator,
+// control, format, private-use, unassigned or default-ignorable code point,
+// nor one of the few that draw as nothing (braille blank, the object and
+// replacement characters, a null notehead). That rules out the joiners and
+// variation selectors emoji sequences use, as it does there.
+const BLANK =
+  /[\p{Zs}\p{Zl}\p{Zp}\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Cn}\p{Default_Ignorable_Code_Point}\u2800\uFFFC\uFFFD\u{1D159}]/u;
+// Except ZWNJ, which Persian spelling needs, at most twice and only inside a
+// word.
+const ZWNJ = "\u200C";
+const MAX_ZWNJ = 2;
+const LETTER_LIKE = /^[\p{Lu}\p{Ll}\p{Lt}\p{Lm}\p{Lo}\p{Mn}\p{Mc}]$/u;
+
+function isNameToken(s: string, maxChars: number = NAME_MAX_CHARS): boolean {
+  if (s === "you") return true;
+  const chars = Array.from(s);
+  if (chars.length === 0 || chars.length > maxChars) return false;
+  let joiners = 0;
+  for (let i = 0; i < chars.length; i++) {
+    if (chars[i] === ZWNJ) {
+      joiners++;
+      const inWord =
+        i > 0 &&
+        i < chars.length - 1 &&
+        LETTER_LIKE.test(chars[i - 1]) &&
+        LETTER_LIKE.test(chars[i + 1]);
+      if (joiners > MAX_ZWNJ || !inWord) return false;
+    } else if (BLANK.test(chars[i])) {
+      return false;
+    }
+  }
+  // A link in the styling of an action would read as Airhop vouching for it.
+  const lower = s.toLowerCase();
   return (
-    s === "you" ||
-    (s.length > 0 && Array.from(s).length <= NAME_MAX_CHARS && !/\s/.test(s))
+    !lower.includes("://") && !lower.includes("www.") && !lower.includes("http")
   );
 }
 
@@ -38,6 +75,7 @@ export function emoteLine(text: string, senderNickname: string): string | null {
   if (!normalized.startsWith("* ") || !normalized.endsWith(" *")) return null;
   const inner = normalized.slice(2, -2);
   const actor = actorName(senderNickname);
+  if (!isNameToken(actor, ACTOR_MAX_CHARS)) return null;
   for (const { emoji, verb, suffix } of TEMPLATES) {
     const head = `${emoji} ${actor} ${verb} `;
     if (!inner.startsWith(head) || !inner.endsWith(suffix)) continue;
@@ -56,7 +94,8 @@ export type EmoteResult =
 // The line a typed /hug or /slap sends. In a DM the target is always "you",
 // bitchat's second person on its private-chat branch, since a DM has one
 // recipient and the nickname would read as a line about them in their own DM.
-// In a channel it is a trailing @name.
+// In a channel it is a trailing @name, held to the rule a received line is: one
+// that would arrive as a plain bubble on every phone is sent as nothing.
 export function expandEmote(
   text: string,
   nickname: string,
@@ -66,7 +105,7 @@ export function expandEmote(
   if (!emote) return { kind: "plain" };
   const command = emote[1].toLowerCase();
   const target = isDM ? "you" : (emote[2] ?? "").trim().replace(/^@/, "");
-  if (target.length === 0) return { kind: "needs-target", command };
+  if (!isNameToken(target)) return { kind: "needs-target", command };
   const { emoji, verb, suffix } = TEMPLATES[command === "hug" ? 0 : 1];
   return {
     kind: "emote",
@@ -94,7 +133,10 @@ export function inboundText(
   shownName: string = senderNickname,
 ): Pick<ChatMessage, "text" | "systemKey" | "systemVars" | "isSystem"> {
   const actor = actorName(senderNickname);
-  if (actor.length === 0 || text.normalize("NFC") !== screenshotNotice(actor)) {
+  if (
+    !isNameToken(actor, ACTOR_MAX_CHARS) ||
+    text.normalize("NFC") !== screenshotNotice(actor)
+  ) {
     return { text };
   }
   return {
