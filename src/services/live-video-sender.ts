@@ -1,7 +1,6 @@
 // Sending live video: the camera's encoded units and the microphone's AAC
 // frames in, signed packets out, paced to what the route carries, and the same
-// samples recorded into the MP4 that follows the stream as a file. bitchat's
-// LiveVideoSendSession in Airhop's terms.
+// samples recorded into the MP4 that follows the stream as a file.
 //
 // Every 250 ms congestion control reads the deeper of two queues: the pacing
 // queue's, and the radio's, the typical depth of the link queues its writes

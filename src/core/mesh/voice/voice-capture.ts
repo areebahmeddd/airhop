@@ -4,16 +4,22 @@
 // over encoded AAC frames, and this module handles PTT session state, frame
 // sequencing and packet construction.
 //
-// VOICE_FRAME payload format (matches bitchat VoiceBurstPacket.swift):
-//   [burstID: 8 bytes][seq: u16 BE][flags: u8][type-specific payload]
+// VOICE_FRAME payload format (matches bitchat-ios):
+//   [burstID: 8 bytes][seq: u16 BE][flags: u8][groupID?: 16][type-specific payload]
 //
-//   flags 0x01 (START):    payload = [codec: u8]
-//   flags 0x00 (DATA):     payload = [len: u16 BE][AAC frame]... (1+ frames)
-//   flags 0x02 (END):      payload = [totalDataPackets: u16 BE][durationMs: u32 BE]
-//   flags 0x04 (CANCELED): payload empty; receivers discard the burst
+//   flags 0x01 (START):    payload = [codec: u8], exactly
+//   flags 0x00 (DATA):     payload = [len: u16 BE][AAC frame]... (1 to 8 frames)
+//   flags 0x02 (END):      payload = [totalDataPackets: u16 BE][durationMs: u32 BE], exactly
+//   flags 0x04 (CANCELED): payload empty, exactly; receivers discard the burst
+//
+// Bit 0x80 (GROUP_SCOPED) may be ORed onto any of those kinds. When set, the
+// 16-byte group ID sits between the flags byte and the payload, and the burst
+// belongs to that group's thread rather than the one-to-one DM it arrived in.
+// A group burst only ever travels inside a member's Noise session, one copy per
+// member; unset, the bytes are the original one-to-one and public format.
 //
 // seq 0 is reserved for the START packet. DATA packets start at seq 1.
-// Codec 0x01 = AAC-LC 16 kHz mono (matches VoiceBurstCodec.aacLC16kMono).
+// Codec 0x01 = AAC-LC 16 kHz mono.
 //
 // START is sent with the first captured frame, not when the button goes down.
 // A burst is only real once there is audio in it, and announcing one before the
@@ -24,6 +30,7 @@
 // into a single VOICE_FRAME packet up to PTT_MAX_BURST_BYTES (210 bytes) so
 // the packet never needs BLE fragmentation.
 import { bytesToHex, randomBytes } from "@noble/hashes/utils.js";
+import { GROUP_ID_LENGTH } from "../rooms/group-protocol";
 import { originTtl } from "../routing/origin-ttl";
 import {
   Flags,
@@ -34,9 +41,9 @@ import {
 
 // ---- Constants ----
 
-// Codec values: must match VoiceBurstCodec in bitchat.
+// Codec values: must match bitchat's.
 export const VoiceCodec = {
-  AAC_LC_16KHZ_MONO: 0x01, // VoiceBurstCodec.aacLC16kMono
+  AAC_LC_16KHZ_MONO: 0x01,
 } as const;
 
 export type VoiceCodecId = (typeof VoiceCodec)[keyof typeof VoiceCodec];
@@ -49,15 +56,25 @@ export const BurstFlags = {
   CANCELED: 0x04, // Session aborted
 } as const;
 
+// Modifier bit on the flags byte: a 16-byte group ID follows it. The low seven
+// bits still name the kind.
+export const BURST_GROUP_SCOPED = 0x80;
+const BURST_KIND_MASK = 0x7f;
+
+// Largest AAC frame one DATA entry may carry: the 13-bit ADTS frame length
+// (8,191) minus its 7-byte header, so every accepted frame can be written into
+// the finalized voice note without the length field wrapping. bitchat-ios
+// refuses a longer frame on decode, and so does this side.
+export const MAX_FRAME_BYTES = 0x1fff - 7;
+
 // Maximum encoded bytes per DATA packet payload (content budget per packet).
-// Matches TransportConfig.pttMaxBurstContentBytes = 210 in bitchat.
+// bitchat's budget too.
 const PTT_MAX_BURST_BYTES = 210;
 
 // Maximum frames per DATA packet (guard against misconfiguration).
 const MAX_FRAMES_PER_PACKET = 8;
 
-// How long one hold may keep sending. Matches bitchat's
-// PTTCaptureEngine.maxCaptureDuration.
+// How long one hold may keep sending, bitchat's limit.
 //
 // Past this the session stays open but stops encoding: the gesture belongs to
 // the user, so releasing still ends the burst normally with an END packet and
@@ -105,8 +122,8 @@ const RETRACT_REPEAT_MS = [110, 330];
 // should be left with nothing: the talker sees no bubble in their own thread,
 // so a listener must not be holding a third of a second of audio as a voice
 // note. That is why a short burst is RETRACTED and not ended, the same call
-// bitchat makes in PTTLiveVoiceSession.finish(), which sends `.canceled` below
-// its own minimum and deletes the file rather than delivering it.
+// bitchat makes: below its own minimum it sends CANCELED and deletes the file
+// rather than delivering it.
 //
 // The threshold itself is ours, not bitchat's (theirs is 1 s). Airhop's
 // voice-note recorder uses this same floor, so a hold either becomes a message
@@ -131,6 +148,11 @@ export interface VoiceCaptureConfig {
   // Best-effort, like the broadcast path: a frame that cannot go out right now
   // is simply not sent. See emit().
   onDmPayload?: (payload: Uint8Array) => void;
+  // Scopes every packet of the burst to this group (16 bytes): the flag and
+  // the ID go on the wire, and `onDmPayload` is called once per packet for the
+  // caller to seal to each member. Requires `onDmPayload`, since a group
+  // burst is never broadcast.
+  groupID?: Uint8Array;
   // Our neighbor count, which a public burst's TTL follows (see
   // origin-ttl.ts). 0 (sparse) when not given.
   getDegree?: () => number;
@@ -188,11 +210,24 @@ export class VoiceCaptureSession {
   // Pending repeats of this burst's CANCELED packet. See RETRACT_REPEAT_MS.
   private retractTimers: ReturnType<typeof setTimeout>[] = [];
   private readonly senderIDBytes: Uint8Array;
+  private readonly groupID: Uint8Array | undefined;
+  // Bytes in front of the frames in every DATA packet, which the 210-byte
+  // budget has to cover: 27 for a group burst, as bitchat-ios's packetizer
+  // counts.
+  private readonly headerSize: number;
 
   constructor(config: VoiceCaptureConfig, backend: AudioCaptureBackend) {
+    if (config.groupID !== undefined) {
+      assertGroupID(config.groupID);
+      if (config.onDmPayload === undefined) {
+        throw new Error("a group burst needs onDmPayload");
+      }
+    }
     this.config = config;
     this.backend = backend;
     this.codec = config.codec ?? VoiceCodec.AAC_LC_16KHZ_MONO;
+    this.groupID = config.groupID;
+    this.headerSize = burstHeaderSize(config.groupID);
 
     this.senderIDBytes = new Uint8Array(8);
     for (let i = 0; i < 8; i++) {
@@ -278,6 +313,7 @@ export class VoiceCaptureSession {
         this.seq,
         this.dataPacketCount,
         this.recordedDurationMs,
+        this.groupID,
       ),
     );
   }
@@ -315,14 +351,14 @@ export class VoiceCaptureSession {
     // than emitted oversize. The encoder's ~130-byte frames never reach this;
     // it stops a misconfigured encoder from pushing every voice packet into
     // the fragment scheduler, which is the one thing the 210-byte budget
-    // exists to prevent. Matches VoiceBurstPacketizer.add in bitchat.
-    if (BURST_HEADER_SIZE + frameCost > PTT_MAX_BURST_BYTES) return;
+    // exists to prevent. bitchat drops it the same way.
+    if (this.headerSize + frameCost > PTT_MAX_BURST_BYTES) return;
     // This frame is going into the burst, so the burst now exists. Announce it
     // before anything carrying audio can go out ahead of it.
     this.sendStartIfNeeded();
     if (
       this.pendingFrames.length > 0 &&
-      (BURST_HEADER_SIZE + this.pendingSize + frameCost > PTT_MAX_BURST_BYTES ||
+      (this.headerSize + this.pendingSize + frameCost > PTT_MAX_BURST_BYTES ||
         this.pendingFrames.length >= MAX_FRAMES_PER_PACKET)
     ) {
       this.flushPending();
@@ -356,16 +392,14 @@ export class VoiceCaptureSession {
   // open (a stale audio session, a call holding the input, a permission
   // revoked between the check and the press) would otherwise leave a START on
   // the wire with no audio behind it, and both clients turn a bare START into a
-  // live bubble: bitchat opens an assembly for it (ChatLiveVoiceCoordinator
-  // .handle), Airhop opens a session (VoicePlayer.handleBurstPayload). The far
-  // side then shows LIVE for the three seconds its idle timeout takes to give
-  // up. Sending START with the audio means a burst that captured nothing is
-  // simply never mentioned. Matches PTTLiveVoiceSession.start in bitchat, which
-  // sends START from inside its first onFrames callback for the same reason.
+  // live bubble. The far side then shows LIVE for the three seconds its idle
+  // timeout takes to give up. Sending START with the audio means a burst that
+  // captured nothing is simply never mentioned. bitchat sends START with its
+  // first frames for the same reason.
   private sendStartIfNeeded(): void {
     if (this.startSent) return;
     this.startSent = true;
-    this.emit(encodeBurstStart(this.burstID, this.codec));
+    this.emit(encodeBurstStart(this.burstID, this.codec, this.groupID));
   }
 
   // Tell every listener to drop this burst, and keep saying it. See
@@ -380,11 +414,11 @@ export class VoiceCaptureSession {
     // 18 KiB/s, and every receiver would drop them as control packets for a
     // burst they never saw.
     if (!this.startSent) return;
-    this.emit(encodeBurstCanceled(this.burstID, this.seq));
+    this.emit(encodeBurstCanceled(this.burstID, this.seq, this.groupID));
     for (const delay of RETRACT_REPEAT_MS) {
       this.retractTimers.push(
         setTimeout(() => {
-          this.emit(encodeBurstCanceled(this.burstID, this.seq));
+          this.emit(encodeBurstCanceled(this.burstID, this.seq, this.groupID));
         }, delay),
       );
     }
@@ -406,7 +440,12 @@ export class VoiceCaptureSession {
 
   private flushPending(): void {
     if (this.pendingFrames.length === 0) return;
-    const payload = encodeBurstData(this.burstID, this.seq, this.pendingFrames);
+    const payload = encodeBurstData(
+      this.burstID,
+      this.seq,
+      this.pendingFrames,
+      this.groupID,
+    );
     this.seq = (this.seq + 1) & 0xffff;
     this.dataPacketCount = (this.dataPacketCount + 1) & 0xffff;
     this.pendingFrames = [];
@@ -446,39 +485,65 @@ export class VoiceCaptureSession {
 }
 
 // ---- VoiceBurstPacket encode/decode ----
-// Matches VoiceBurstPacket.swift / encode() and decode() exactly.
+// Matches bitchat-ios's encoding exactly. Each
+// encoder takes an optional 16-byte group ID; without one the bytes are the
+// one-to-one and public form, unchanged.
 
+function assertGroupID(groupID: Uint8Array): void {
+  if (groupID.length !== GROUP_ID_LENGTH) {
+    throw new RangeError(`group ID must be ${GROUP_ID_LENGTH} bytes`);
+  }
+}
+
+function burstHeaderSize(groupID: Uint8Array | undefined): number {
+  return BURST_HEADER_SIZE + (groupID === undefined ? 0 : GROUP_ID_LENGTH);
+}
+
+// Writes the header, and the group ID after it when there is one. Returns
+// where the kind's payload starts.
 function writeBurstHeader(
   buf: Uint8Array,
   burstID: Uint8Array,
   seq: number,
-  flags: number,
-): void {
+  kind: number,
+  groupID: Uint8Array | undefined,
+): number {
   buf.set(burstID.slice(0, BURST_ID_SIZE), 0);
   new DataView(buf.buffer).setUint16(BURST_ID_SIZE, seq & 0xffff, false);
-  buf[BURST_ID_SIZE + 2] = flags;
+  if (groupID === undefined) {
+    buf[BURST_ID_SIZE + 2] = kind;
+    return BURST_HEADER_SIZE;
+  }
+  assertGroupID(groupID);
+  buf[BURST_ID_SIZE + 2] = kind | BURST_GROUP_SCOPED;
+  buf.set(groupID, BURST_HEADER_SIZE);
+  return BURST_HEADER_SIZE + GROUP_ID_LENGTH;
 }
 
 export function encodeBurstStart(
   burstID: Uint8Array,
   codec: VoiceCodecId,
+  groupID?: Uint8Array,
 ): Uint8Array {
-  const buf = new Uint8Array(BURST_HEADER_SIZE + 1);
-  writeBurstHeader(buf, burstID, 0, BurstFlags.START);
-  buf[BURST_HEADER_SIZE] = codec;
+  const buf = new Uint8Array(burstHeaderSize(groupID) + 1);
+  const off = writeBurstHeader(buf, burstID, 0, BurstFlags.START, groupID);
+  buf[off] = codec;
   return buf;
 }
 
+// Lenient by design: it writes whatever frames it is given, so tests can build
+// the malformed packets the decoder must refuse. The session never hands it an
+// empty or oversized frame.
 export function encodeBurstData(
   burstID: Uint8Array,
   seq: number,
   frames: readonly Uint8Array[],
+  groupID?: Uint8Array,
 ): Uint8Array {
   let dataSize = 0;
   for (const f of frames) dataSize += 2 + f.length;
-  const buf = new Uint8Array(BURST_HEADER_SIZE + dataSize);
-  writeBurstHeader(buf, burstID, seq, BurstFlags.DATA);
-  let off = BURST_HEADER_SIZE;
+  const buf = new Uint8Array(burstHeaderSize(groupID) + dataSize);
+  let off = writeBurstHeader(buf, burstID, seq, BurstFlags.DATA, groupID);
   for (const f of frames) {
     new DataView(buf.buffer).setUint16(off, f.length, false);
     off += 2;
@@ -493,21 +558,23 @@ export function encodeBurstEnd(
   seq: number,
   totalDataPackets: number,
   durationMs: number,
+  groupID?: Uint8Array,
 ): Uint8Array {
-  const buf = new Uint8Array(BURST_HEADER_SIZE + 6);
-  writeBurstHeader(buf, burstID, seq, BurstFlags.END);
+  const buf = new Uint8Array(burstHeaderSize(groupID) + 6);
+  const off = writeBurstHeader(buf, burstID, seq, BurstFlags.END, groupID);
   const view = new DataView(buf.buffer);
-  view.setUint16(BURST_HEADER_SIZE, totalDataPackets & 0xffff, false);
-  view.setUint32(BURST_HEADER_SIZE + 2, durationMs >>> 0, false);
+  view.setUint16(off, totalDataPackets & 0xffff, false);
+  view.setUint32(off + 2, durationMs >>> 0, false);
   return buf;
 }
 
 export function encodeBurstCanceled(
   burstID: Uint8Array,
   seq: number,
+  groupID?: Uint8Array,
 ): Uint8Array {
-  const buf = new Uint8Array(BURST_HEADER_SIZE);
-  writeBurstHeader(buf, burstID, seq, BurstFlags.CANCELED);
+  const buf = new Uint8Array(burstHeaderSize(groupID));
+  writeBurstHeader(buf, burstID, seq, BurstFlags.CANCELED, groupID);
   return buf;
 }
 
@@ -567,18 +634,28 @@ export function framesToAdtsFile(frames: readonly Uint8Array[]): Uint8Array {
 
 // ---- Parsed burst packet types ----
 
+// `groupID` is present only on a group-scoped burst (flag 0x80). Where it may
+// play is the caller's decision: the sender must be on that group's roster,
+// and the burst belongs to the group's thread, never the DM it arrived in.
+interface BurstHeader {
+  burstID: Uint8Array;
+  seq: number;
+  groupID?: Uint8Array;
+}
+
 export type BurstPacket =
-  | { kind: "start"; burstID: Uint8Array; seq: number; codec: VoiceCodecId }
-  | { kind: "data"; burstID: Uint8Array; seq: number; frames: Uint8Array[] }
-  | {
+  | (BurstHeader & { kind: "start"; codec: VoiceCodecId })
+  | (BurstHeader & { kind: "data"; frames: Uint8Array[] })
+  | (BurstHeader & {
       kind: "end";
-      burstID: Uint8Array;
-      seq: number;
       totalDataPackets: number;
       durationMs: number;
-    }
-  | { kind: "canceled"; burstID: Uint8Array; seq: number };
+    })
+  | (BurstHeader & { kind: "canceled" });
 
+// Strict, as bitchat-ios is: every control packet has an exact
+// length, a trailing or missing byte refuses the packet, and so does any kind
+// bit outside the four the format defines.
 export function decodeBurstPacket(payload: Uint8Array): BurstPacket | null {
   if (payload.length < BURST_HEADER_SIZE) return null;
   const burstID = payload.slice(0, BURST_ID_SIZE);
@@ -587,19 +664,29 @@ export function decodeBurstPacket(payload: Uint8Array): BurstPacket | null {
     payload.byteOffset + BURST_ID_SIZE,
   ).getUint16(0, false);
   const flags = payload[BURST_ID_SIZE + 2];
-  const rest = payload.slice(BURST_HEADER_SIZE);
+  const kind = flags & BURST_KIND_MASK;
 
-  switch (flags) {
+  const header: BurstHeader = { burstID, seq };
+  let payloadStart = BURST_HEADER_SIZE;
+  if ((flags & BURST_GROUP_SCOPED) !== 0) {
+    payloadStart += GROUP_ID_LENGTH;
+    if (payload.length < payloadStart) return null;
+    header.groupID = payload.slice(BURST_HEADER_SIZE, payloadStart);
+  }
+  const rest = payload.slice(payloadStart);
+
+  switch (kind) {
     case BurstFlags.START: {
-      if (rest.length < 1) return null;
+      if (rest.length !== 1) return null;
       const codec = rest[0] as VoiceCodecId;
       if (codec !== VoiceCodec.AAC_LC_16KHZ_MONO) return null;
-      return { kind: "start", burstID, seq, codec };
+      return { ...header, kind: "start", codec };
     }
     case BurstFlags.DATA: {
-      // Strict, as both bitchat decoders are: an empty frame, a byte left over
-      // that cannot hold a length, or a frame past the per-packet cap refuses
-      // the whole packet rather than playing whatever parsed.
+      // Strict, as both bitchat decoders are: an empty or oversized frame, a
+      // byte left over that cannot hold a length, or a frame past the
+      // per-packet cap refuses the whole packet rather than playing whatever
+      // parsed.
       const frames: Uint8Array[] = [];
       let off = 0;
       while (off < rest.length) {
@@ -611,22 +698,25 @@ export function decodeBurstPacket(payload: Uint8Array): BurstPacket | null {
           false,
         );
         off += 2;
-        if (len === 0 || off + len > rest.length) return null;
+        if (len === 0 || len > MAX_FRAME_BYTES || off + len > rest.length) {
+          return null;
+        }
         frames.push(rest.slice(off, off + len));
         off += len;
       }
       if (frames.length === 0) return null;
-      return { kind: "data", burstID, seq, frames };
+      return { ...header, kind: "data", frames };
     }
     case BurstFlags.END: {
-      if (rest.length < 6) return null;
+      if (rest.length !== 6) return null;
       const view = new DataView(rest.buffer, rest.byteOffset);
       const totalDataPackets = view.getUint16(0, false);
       const durationMs = view.getUint32(2, false);
-      return { kind: "end", burstID, seq, totalDataPackets, durationMs };
+      return { ...header, kind: "end", totalDataPackets, durationMs };
     }
     case BurstFlags.CANCELED:
-      return { kind: "canceled", burstID, seq };
+      if (rest.length !== 0) return null;
+      return { ...header, kind: "canceled" };
     default:
       return null;
   }

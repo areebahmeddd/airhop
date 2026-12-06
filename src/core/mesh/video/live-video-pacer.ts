@@ -1,7 +1,7 @@
 // The sender's pacing queue: a byte and a packet token bucket in front of the
 // radio, so the queue a stream builds is one the sender can see and steer by
 // (live-video-congestion.ts) rather than a buffer deep in the Bluetooth stack.
-// bitchat's LiveVideoSendSession pacing, constant for constant.
+// bitchat's pacing, constant for constant.
 //
 // A packet that has waited past the deadline is dropped instead of sent: it
 // would reach viewers after the moment it shows. Pure: the caller supplies

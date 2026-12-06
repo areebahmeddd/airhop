@@ -1,5 +1,5 @@
 // The sending side of a live video stream: encoded audio and video units in,
-// signed-packet payloads out. bitchat's VideoStreamPacketizer, so a viewer on
+// signed-packet payloads out. As bitchat packetizes them, so a viewer on
 // either client rebuilds the same blocks.
 //
 // Small units share one DATA shard and large ones fragment across several, so

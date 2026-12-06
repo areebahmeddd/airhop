@@ -1,7 +1,6 @@
 // bitchat's live video packet, LIVE_VIDEO_V1: the payload of a VIDEO_FRAME
 // (0x2D) broadcast, and of NoisePayloadType 0x0A inside a DM. Byte for byte
-// bitchat's VideoBurstPacket (docs/LIVE_VIDEO_V1.md upstream); the golden
-// vectors in its tests pin it.
+// bitchat's LIVE_VIDEO_V1 spec; the golden vectors in its tests pin it.
 //
 //   [streamID: 8][sequence: u16][kind: u8][body]
 //
