@@ -167,7 +167,7 @@ const strings: Strings = {
     "Mga silid na nakatali sa isang lugar, mula isang bloke hanggang isang rehiyon.",
   "home.features.messaging.groups.name": "Pribadong channel at grupo",
   "home.features.messaging.groups.line":
-    "Link ng imbitasyon para sa silid, o nilagdaang listahan ng hanggang 16.",
+    "Link ng imbitasyon para sa silid, o nilagdaang listahan ng hanggang 64.",
   "home.features.messaging.board.name": "Bulletin board",
   "home.features.messaging.board.line":
     "Mga paskil na nakadikit sa isang lugar nang hanggang pitong araw.",

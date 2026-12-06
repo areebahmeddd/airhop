@@ -160,7 +160,7 @@ export const strings = {
   "home.features.messaging.location.name": "Location channels",
   "home.features.messaging.location.line": "Rooms tied to a place, from one block to a region.",
   "home.features.messaging.groups.name": "Private channels and groups",
-  "home.features.messaging.groups.line": "Invite links for a room, or a signed list of up to 16.",
+  "home.features.messaging.groups.line": "Invite links for a room, or a signed list of up to 64.",
   "home.features.messaging.board.name": "Bulletin board",
   "home.features.messaging.board.line": "Notices pinned to an area for up to seven days.",
   "home.features.messaging.voice.name": "Live voice and video",

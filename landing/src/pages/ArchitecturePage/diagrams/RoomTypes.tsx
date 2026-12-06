@@ -10,7 +10,12 @@ export function RoomTypes() {
       w: "anyone with the link",
       r: "mesh, optionally internet",
     },
-    { t: "Private group", k: "epoch key over Noise", w: "signed roster, max 16", r: "mesh only" },
+    {
+      t: "Private group",
+      k: "epoch key over Noise",
+      w: "signed roster, max 64",
+      r: "mesh, optionally internet",
+    },
   ];
   return (
     <svg

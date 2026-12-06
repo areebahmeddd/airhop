@@ -72,8 +72,10 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Private group state.</strong> Group names, member lists, and the current
-                group key are stored locally so you can keep reading the group. They are removed by
-                panic wipe or by removing the app.
+                group key are stored locally so you can keep reading the group. A change to the
+                group that a member or a relay has not yet accepted waits on your device, for up to
+                seven days, until it can be delivered. They are removed by panic wipe or by removing
+                the app.
               </li>
               <li>
                 <strong>Bulletin-board notices.</strong> Signed public notices, and the deletion
@@ -148,8 +150,9 @@ export default function PrivacyPage() {
                 <strong>Live voice.</strong> Only if you turn it on. Holding the mic then streams
                 your voice to everyone in Bluetooth range as you speak. A public burst is signed but
                 not encrypted, the same as a room attachment. In a direct message it stays inside
-                that peer's encrypted session. When you let go, the same audio is also sent as an
-                ordinary voice note.
+                that peer's encrypted session, and in a private group it is sealed to each member in
+                range inside theirs. When you let go in the room or a direct message, the same audio
+                is also sent as an ordinary voice note.
               </li>
               <li>
                 <strong>Live video.</strong> Only if you turn it on, and only while you choose to go
@@ -251,7 +254,8 @@ export default function PrivacyPage() {
                 operators can observe event timestamps, network metadata and the recipient's public
                 key, but not the sender or the message content. Delivery and read receipts go the
                 same way, gift wrapped, when the person who sent the message is out of Bluetooth
-                range.
+                range. Private group messages and group changes reach a member with no Bluetooth
+                link the same way, gift wrapped to that member.
               </li>
               <li>
                 <strong>Public channel messages.</strong> These include a channel identifier,
@@ -433,7 +437,7 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Private groups.</strong> Group messages use ChaCha20-Poly1305 under a shared
-                group key. The member list is signed by the group's creator with Ed25519.
+                group key. The member list is signed by a group admin with Ed25519.
               </li>
               <li>
                 <strong>Public notices.</strong> Bulletin-board posts are Ed25519-signed so their

@@ -164,7 +164,7 @@ const strings: Strings = {
   "home.features.messaging.location.line": "Комнаты, привязанные к месту, от квартала до региона.",
   "home.features.messaging.groups.name": "Приватные каналы и группы",
   "home.features.messaging.groups.line":
-    "Ссылки-приглашения в комнату или подписанный список до 16 участников.",
+    "Ссылки-приглашения в комнату или подписанный список до 64 участников.",
   "home.features.messaging.board.name": "Доска объявлений",
   "home.features.messaging.board.line": "Объявления, закреплённые за районом на срок до семи дней.",
   "home.features.messaging.voice.name": "Живой голос и видео",

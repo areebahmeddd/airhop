@@ -148,7 +148,7 @@ const strings: Strings = {
   "home.features.messaging.location.name": "位置頻道",
   "home.features.messaging.location.line": "與地點綁定的房間，從一個街區到一整個區域。",
   "home.features.messaging.groups.name": "私密頻道與群組",
-  "home.features.messaging.groups.line": "房間邀請連結，或最多 16 人的簽署名單。",
+  "home.features.messaging.groups.line": "房間邀請連結，或最多 64 人的簽署名單。",
   "home.features.messaging.board.name": "公佈欄",
   "home.features.messaging.board.line": "釘在某個區域最多七天的通知。",
   "home.features.messaging.voice.name": "即時語音和影像",

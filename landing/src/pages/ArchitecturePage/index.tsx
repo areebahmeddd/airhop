@@ -107,7 +107,9 @@ function C({ children }: { children: React.ReactNode }) {
 }
 
 function NUT({ n }: { n: string }) {
-  return <TextLink href={`https://github.com/cashubtc/nuts/blob/main/${n}.md`}>NUT-{n}</TextLink>;
+  return (
+    <TextLink href={`https://github.com/cashubtc/nuts/blob/main/legacy/${n}.md`}>NUT-{n}</TextLink>
+  );
 }
 
 function NIP({ n }: { n: string }) {
@@ -358,8 +360,10 @@ export default function ArchitecturePage() {
                       mesh-service.ts
                     </TextLink>{" "}
                     walks for every direct message. Each tier is tried in order and the first one
-                    that can carry the message wins. Whichever tier carries it, every direct message
-                    also waits in the outbox for up to a week, until a delivery receipt clears it.
+                    that can carry the message wins. A mesh send with no delivery receipt after 4
+                    seconds also goes over Nostr, and so does one whose handshake has not answered
+                    within 34 seconds. Whichever tier carries it, every direct message also waits in
+                    the outbox for up to a week, until a delivery receipt clears it.
                   </>
                 }
               >
@@ -695,7 +699,7 @@ export default function ArchitecturePage() {
                     "Everything, including live voice and video",
                     "Everything BLE carries",
                     "Everything BLE carries, same platform only",
-                    "DMs and location channels",
+                    "DMs, private groups and channels, location channels",
                     "Sealed text envelopes, up to 16 KiB each",
                   ],
                   [
@@ -781,20 +785,22 @@ export default function ArchitecturePage() {
                 <strong className="text-ink">
                   Apple requires a paired data path that Android cannot complete,
                 </strong>{" "}
-                so it links Android to Android (Android 10.0 and up) or iPhone to iPhone (iOS 26.0
-                and up), never across. The two Wi-Fi paths do not overlap: Aware works with no
-                network at all, which LAN cannot do, and LAN reaches every phone on a network across
-                both platforms, which Aware cannot do.
+                so it links Android to Android or iPhone to iPhone (iOS 26.0 and up), never across.
+                The two Wi-Fi paths do not overlap: Aware works with no network at all, which LAN
+                cannot do, and LAN reaches every phone on a network across both platforms, which
+                Aware cannot do.
               </p>
 
               <h3 className="text-ink pt-2 text-base font-bold">Nostr relays</h3>
               <p>
                 When there is internet, small signed events go through public relays, and Tor can
-                sit in front of them. Relays carry DMs and location channel traffic, but never
-                files. The usual workaround is to upload the file to an HTTP host and post a link,
-                and that host is a central server that can log, throttle or remove your files, which
-                is what this project exists to avoid. So attachments travel over Bluetooth, LAN or
-                Wi-Fi Aware, or they do not travel.
+                sit in front of them. Relays carry DMs, private rooms and location channel traffic,
+                but never files. The usual workaround is to upload the file to an HTTP host and post
+                a link, and that host is a central server that can log, throttle or remove your
+                files, which is what this project exists to avoid. So attachments travel over
+                Bluetooth, LAN or Wi-Fi Aware, or they do not travel. A file a bitchat phone shares
+                through such a host, over Blossom, shows as a card saying what arrived, and Airhop
+                never fetches, decrypts or uploads it.
               </p>
 
               <h3 className="text-ink pt-2 text-base font-bold">Courier</h3>
@@ -1155,11 +1161,13 @@ export default function ArchitecturePage() {
               </p>
               <p>
                 <strong className="text-ink">Private groups</strong> are the opposite trade. The
-                creator signs a roster of up to 16 and hands the key to each member individually
+                creator signs a roster of up to 64 and hands the key to each member individually
                 inside their Noise session, so no link exists and nobody can forward their way in.
                 Messages go out as <C>0x25</C> with the group ID and key epoch in the clear, so
                 relays can carry them without being members, and rotating the key bumps the epoch so
-                an old key cannot be replayed.
+                an old key cannot be replayed. With the internet on, a member out of radio range
+                gets each message and roster change over Nostr instead, gift-wrapped to them alone,
+                and a roster change no relay has accepted yet waits on disk until one does.
               </p>
 
               <Note label="Why not relay-hosted groups">
@@ -1332,11 +1340,12 @@ export default function ArchitecturePage() {
                 when someone starts talking.
               </p>
               <p>
-                Live voice is offered only in the public mesh room and in direct messages. A private
-                channel or group would have its audio broadcast in the clear, which would quietly
-                undo the thing that makes it private, so holding the mic there records a voice note
-                instead. Location channels are excluded too, since that would put your voice on
-                public relays.
+                Live voice is offered in the public mesh room, in direct messages and in private
+                groups. In a group each burst is sealed to every member in range inside their own
+                session, with no voice note after it, so a member out of range misses it. A private
+                channel would have its audio broadcast in the clear, which would quietly undo the
+                thing that makes it private, so it has no mic at all. Location channels are excluded
+                too, since that would put your voice on public relays.
               </p>
             </Section>
 
@@ -1423,10 +1432,10 @@ export default function ArchitecturePage() {
                 Watching costs only what you look at. A stream is decoded only while its chat is
                 open, it starts silent until you tap it, and only one stream is heard at a time.
                 Live voice keeps the floor: someone talking takes the speaker, and the stream's
-                sound comes back when they stop. Live video is offered in the same two places as
-                live voice, for the same reasons, and a phone follows at most four streams at once,
-                one per sender. Each holds at most 2 MiB of frames still being assembled, and a
-                frame still unfinished after about 2.7 seconds is let go.
+                sound comes back when they stop. Live video is offered only in the public mesh room
+                and in direct messages, and a phone follows at most four streams at once, one per
+                sender. Each holds at most 2 MiB of frames still being assembled, and a frame still
+                unfinished after about 2.7 seconds is let go.
               </p>
             </Section>
 
@@ -1838,7 +1847,7 @@ export default function ArchitecturePage() {
               id="modules"
               eyebrow="For developers · 17"
               title="Module map"
-              lede="Around 250 TypeScript files across core, services, store and features, arranged so that dependencies only ever point one direction."
+              lede="Around 280 TypeScript files across core, services, store and features, arranged so that dependencies only ever point one direction."
             >
               <Figure caption="The layering rule. src/core is the whole protocol and imports nothing native, which is what makes it testable in CI without a phone.">
                 <ModuleMap />
@@ -1871,11 +1880,11 @@ export default function ArchitecturePage() {
                 <strong className="text-ink">The bridge is kept tiny</strong>, because anything
                 richer would put protocol knowledge on the native side. TypeScript calls down to
                 start and stop advertising, start and stop scanning, open a network listener, and
-                write bytes to a link. Native calls back up with eight events: a packet arrived, a
+                write bytes to a link. Native calls back up with nine events: a packet arrived, a
                 link connected, a link disconnected, a signal reading changed, Bluetooth turned on
-                or off, the battery or charging state changed, a scan failed, and the mesh was
-                stopped from the notification. Bytes cross base64-encoded, because that is the only
-                representation both runtimes agree on safely.
+                or off, the battery or charging state changed, a scan failed, advertising failed,
+                and the mesh was stopped from the notification. Bytes cross base64-encoded, because
+                that is the only representation both runtimes agree on safely.
               </p>
             </Section>
 
@@ -1935,7 +1944,7 @@ export default function ArchitecturePage() {
                   ["FRAGMENT", "0x20", "One piece of a larger message, 467 bytes of data"],
                   ["REQUEST_SYNC", "0x21", "GCS gossip filter, never relayed"],
                   ["FILE_TRANSFER", "0x22", "File, image, voice note, 1 MiB cap"],
-                  ["BOARD_POST", "0x23", "Signed bulletin post, 1 to 7 day expiry"],
+                  ["BOARD_POST", "0x23", "Signed bulletin post, 1 hour to 7 day expiry"],
                   ["PREKEY_BUNDLE", "0x24", "One-time prekeys that courier mail is sealed to"],
                   ["GROUP_MESSAGE", "0x25", "Private group message under an epoch key"],
                   ["PING / PONG", "0x26 / 0x27", "Directed mesh echo, measures hop distance"],

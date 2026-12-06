@@ -148,7 +148,7 @@ const strings: Strings = {
   "home.features.messaging.location.name": "ช่องตามตำแหน่ง",
   "home.features.messaging.location.line": "ห้องที่ผูกกับสถานที่ ตั้งแต่หนึ่งช่วงตึกจนถึงหนึ่งภูมิภาค",
   "home.features.messaging.groups.name": "ช่องและกลุ่มส่วนตัว",
-  "home.features.messaging.groups.line": "ลิงก์เชิญเข้าห้อง หรือรายชื่อที่ลงนามได้สูงสุด 16 คน",
+  "home.features.messaging.groups.line": "ลิงก์เชิญเข้าห้อง หรือรายชื่อที่ลงนามได้สูงสุด 64 คน",
   "home.features.messaging.board.name": "กระดานประกาศ",
   "home.features.messaging.board.line": "ประกาศที่ปักไว้ในพื้นที่หนึ่งได้นานถึงเจ็ดวัน",
   "home.features.messaging.voice.name": "เสียงและวิดีโอสด",

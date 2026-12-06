@@ -157,7 +157,7 @@ const strings: Strings = {
   "home.features.messaging.location.name": "स्थान च्यानल",
   "home.features.messaging.location.line": "ठाउँसँग जोडिएका कोठाहरू, एउटा टोलदेखि एउटा क्षेत्रसम्म।",
   "home.features.messaging.groups.name": "निजी च्यानल र समूह",
-  "home.features.messaging.groups.line": "कोठाका लागि निम्तो लिंक, वा 16 जनासम्मको हस्ताक्षरित सूची।",
+  "home.features.messaging.groups.line": "कोठाका लागि निम्तो लिंक, वा 64 जनासम्मको हस्ताक्षरित सूची।",
   "home.features.messaging.board.name": "सूचना पाटी",
   "home.features.messaging.board.line": "कुनै क्षेत्रमा सात दिनसम्म टाँसिने सूचनाहरू।",
   "home.features.messaging.voice.name": "प्रत्यक्ष आवाज र भिडियो",

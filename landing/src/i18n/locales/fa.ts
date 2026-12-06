@@ -162,7 +162,7 @@ const strings: Strings = {
   "home.features.messaging.location.line":
     "اتاق‌هایی گره‌خورده به یک مکان، از یک بلوک تا یک منطقه.",
   "home.features.messaging.groups.name": "کانال‌ها و گروه‌های خصوصی",
-  "home.features.messaging.groups.line": "پیوند دعوت برای یک اتاق، یا فهرستی امضاشده تا ۱۶ نفر.",
+  "home.features.messaging.groups.line": "پیوند دعوت برای یک اتاق، یا فهرستی امضاشده تا ۶۴ نفر.",
   "home.features.messaging.board.name": "تابلوی اعلانات",
   "home.features.messaging.board.line": "اعلان‌هایی که تا هفت روز به یک محدوده سنجاق می‌شوند.",
   "home.features.messaging.voice.name": "صدا و ویدیوی زنده",

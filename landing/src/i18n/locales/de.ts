@@ -167,7 +167,7 @@ const strings: Strings = {
     "Räume, die an einen Ort gebunden sind, von einem Block bis zu einer Region.",
   "home.features.messaging.groups.name": "Private Kanäle und Gruppen",
   "home.features.messaging.groups.line":
-    "Einladungslinks für einen Raum oder eine signierte Liste von bis zu 16.",
+    "Einladungslinks für einen Raum oder eine signierte Liste von bis zu 64.",
   "home.features.messaging.board.name": "Schwarzes Brett",
   "home.features.messaging.board.line":
     "Aushänge, die bis zu sieben Tage an ein Gebiet geheftet bleiben.",

@@ -38,13 +38,13 @@ const DOWNLOAD_GROUPS: DownloadGroup[] = [
     options: [
       {
         label: "App Store",
-        description: "iOS 16.0+",
+        description: "iOS 17.0+",
         icon: Smartphone,
         href: STORE_LINKS.appStore,
       },
       {
         label: "Google Play",
-        description: "Android 10.0+",
+        description: "Android 12.0+",
         icon: Play,
         href: STORE_LINKS.playStore,
       },

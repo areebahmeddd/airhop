@@ -166,7 +166,7 @@ const strings: Strings = {
     "Vyumba vilivyofungamana na mahali, kutoka mtaa mmoja hadi mkoa.",
   "home.features.messaging.groups.name": "Njia na vikundi vya faragha",
   "home.features.messaging.groups.line":
-    "Viungo vya mwaliko kwa chumba, au orodha iliyotiwa saini ya hadi watu 16.",
+    "Viungo vya mwaliko kwa chumba, au orodha iliyotiwa saini ya hadi watu 64.",
   "home.features.messaging.board.name": "Ubao wa matangazo",
   "home.features.messaging.board.line": "Matangazo yaliyobandikwa eneo fulani hadi siku saba.",
   "home.features.messaging.voice.name": "Sauti na video ya moja kwa moja",

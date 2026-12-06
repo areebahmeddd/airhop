@@ -167,7 +167,7 @@ const strings: Strings = {
     "Des salons liés à un lieu, d'un pâté de maisons à une région.",
   "home.features.messaging.groups.name": "Canaux et groupes privés",
   "home.features.messaging.groups.line":
-    "Des liens d'invitation pour un salon, ou une liste signée jusqu'à 16 personnes.",
+    "Des liens d'invitation pour un salon, ou une liste signée jusqu'à 64 personnes.",
   "home.features.messaging.board.name": "Tableau d'affichage",
   "home.features.messaging.board.line":
     "Des avis épinglés à une zone pendant sept jours au maximum.",

@@ -156,7 +156,7 @@ const strings: Strings = {
   "home.features.messaging.location.name": "قنوات حسب الموقع",
   "home.features.messaging.location.line": "غرف مرتبطة بمكان، من حيّ واحد إلى منطقة كاملة.",
   "home.features.messaging.groups.name": "قنوات ومجموعات خاصة",
-  "home.features.messaging.groups.line": "روابط دعوة لغرفة، أو قائمة موقّعة تصل إلى 16 عضوًا.",
+  "home.features.messaging.groups.line": "روابط دعوة لغرفة، أو قائمة موقّعة تصل إلى 64 عضوًا.",
   "home.features.messaging.board.name": "لوحة إعلانات",
   "home.features.messaging.board.line": "إشعارات مثبّتة على منطقة لمدة تصل إلى سبعة أيام.",
   "home.features.messaging.voice.name": "صوت وفيديو مباشر",

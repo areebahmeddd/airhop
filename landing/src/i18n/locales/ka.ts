@@ -165,7 +165,7 @@ const strings: Strings = {
   "home.features.messaging.location.line": "ადგილთან მიბმული ოთახები, ერთი კვარტლიდან რეგიონამდე.",
   "home.features.messaging.groups.name": "პირადი არხები და ჯგუფები",
   "home.features.messaging.groups.line":
-    "მოსაწვევი ბმულები ოთახისთვის, ან ხელმოწერილი სია 16 კაცამდე.",
+    "მოსაწვევი ბმულები ოთახისთვის, ან ხელმოწერილი სია 64 კაცამდე.",
   "home.features.messaging.board.name": "საინფორმაციო დაფა",
   "home.features.messaging.board.line": "ზონაზე მიმაგრებული განცხადებები შვიდ დღემდე.",
   "home.features.messaging.voice.name": "ცოცხალი ხმა და ვიდეო",

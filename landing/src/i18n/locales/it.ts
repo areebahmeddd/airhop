@@ -165,7 +165,7 @@ const strings: Strings = {
   "home.features.messaging.location.line": "Stanze legate a un posto, da un isolato a una regione.",
   "home.features.messaging.groups.name": "Canali e gruppi privati",
   "home.features.messaging.groups.line":
-    "Link d'invito per una stanza, o un elenco firmato fino a 16 persone.",
+    "Link d'invito per una stanza, o un elenco firmato fino a 64 persone.",
   "home.features.messaging.board.name": "Bacheca",
   "home.features.messaging.board.line": "Avvisi affissi a un'area per un massimo di sette giorni.",
   "home.features.messaging.voice.name": "Voce e video dal vivo",

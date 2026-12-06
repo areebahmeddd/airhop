@@ -168,7 +168,7 @@ const strings: Strings = {
     "Efi-trano mifamatotra amin'ny toerana, hatramin'ny bloka ka hatramin'ny faritra.",
   "home.features.messaging.groups.name": "Fantsona sy vondrona manokana",
   "home.features.messaging.groups.line":
-    "Rohy fanasana ho an'ny efitrano, na lisitra voasonia hatramin'ny 16.",
+    "Rohy fanasana ho an'ny efitrano, na lisitra voasonia hatramin'ny 64.",
   "home.features.messaging.board.name": "Takelaka filazana",
   "home.features.messaging.board.line": "Filazana mipetaka amin'ny faritra hatramin'ny fito andro.",
   "home.features.messaging.voice.name": "Feo sy horonan-tsary mivantana",

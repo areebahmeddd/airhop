@@ -166,7 +166,7 @@ const strings: Strings = {
     "Ruimtes gebonden aan een plek, van één blok tot een regio.",
   "home.features.messaging.groups.name": "Privékanalen en groepen",
   "home.features.messaging.groups.line":
-    "Uitnodigingslinks voor een ruimte, of een ondertekende lijst van maximaal 16.",
+    "Uitnodigingslinks voor een ruimte, of een ondertekende lijst van maximaal 64.",
   "home.features.messaging.board.name": "Prikbord",
   "home.features.messaging.board.line": "Mededelingen die tot zeven dagen aan een gebied hangen.",
   "home.features.messaging.voice.name": "Live spraak en video",

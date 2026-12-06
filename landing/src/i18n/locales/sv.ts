@@ -163,7 +163,7 @@ const strings: Strings = {
     "Rum knutna till en plats, från ett kvarter till en region.",
   "home.features.messaging.groups.name": "Privata kanaler och grupper",
   "home.features.messaging.groups.line":
-    "Inbjudningslänkar till ett rum, eller en signerad lista på upp till 16.",
+    "Inbjudningslänkar till ett rum, eller en signerad lista på upp till 64.",
   "home.features.messaging.board.name": "Anslagstavla",
   "home.features.messaging.board.line": "Anslag fästa vid ett område i upp till sju dagar.",
   "home.features.messaging.voice.name": "Direktsänd röst och video",

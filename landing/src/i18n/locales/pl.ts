@@ -165,7 +165,7 @@ const strings: Strings = {
   "home.features.messaging.location.line": "Pokoje przypisane do miejsca, od przecznicy po region.",
   "home.features.messaging.groups.name": "Prywatne kanały i grupy",
   "home.features.messaging.groups.line":
-    "Linki z zaproszeniem do pokoju albo podpisana lista do 16 osób.",
+    "Linki z zaproszeniem do pokoju albo podpisana lista do 64 osób.",
   "home.features.messaging.board.name": "Tablica ogłoszeń",
   "home.features.messaging.board.line": "Ogłoszenia przypięte do obszaru nawet na siedem dni.",
   "home.features.messaging.voice.name": "Głos i wideo na żywo",

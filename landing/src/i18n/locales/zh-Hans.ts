@@ -147,7 +147,7 @@ const strings: Strings = {
   "home.features.messaging.location.name": "位置频道",
   "home.features.messaging.location.line": "与地点绑定的房间，从一个街区到一整个地区。",
   "home.features.messaging.groups.name": "私密频道和群组",
-  "home.features.messaging.groups.line": "房间邀请链接，或最多 16 人的签名名单。",
+  "home.features.messaging.groups.line": "房间邀请链接，或最多 64 人的签名名单。",
   "home.features.messaging.board.name": "公告栏",
   "home.features.messaging.board.line": "钉在某个区域最多七天的通知。",
   "home.features.messaging.voice.name": "实时语音和视频",

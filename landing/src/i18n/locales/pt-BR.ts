@@ -166,7 +166,7 @@ const strings: Strings = {
     "Salas ligadas a um lugar, de um quarteirão a uma região.",
   "home.features.messaging.groups.name": "Canais e grupos privados",
   "home.features.messaging.groups.line":
-    "Links de convite para uma sala, ou uma lista assinada de até 16.",
+    "Links de convite para uma sala, ou uma lista assinada de até 64.",
   "home.features.messaging.board.name": "Mural de avisos",
   "home.features.messaging.board.line": "Avisos fixados numa área por até sete dias.",
   "home.features.messaging.voice.name": "Voz e vídeo ao vivo",

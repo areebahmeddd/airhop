@@ -160,7 +160,7 @@ const strings: Strings = {
   "home.features.messaging.location.name": "অবস্থান চ্যানেল",
   "home.features.messaging.location.line": "জায়গার সাথে বাঁধা ঘর, এক ব্লক থেকে একটি অঞ্চল পর্যন্ত।",
   "home.features.messaging.groups.name": "ব্যক্তিগত চ্যানেল ও গ্রুপ",
-  "home.features.messaging.groups.line": "ঘরের জন্য আমন্ত্রণ লিঙ্ক, নয়তো 16 জন পর্যন্ত স্বাক্ষরিত তালিকা।",
+  "home.features.messaging.groups.line": "ঘরের জন্য আমন্ত্রণ লিঙ্ক, নয়তো 64 জন পর্যন্ত স্বাক্ষরিত তালিকা।",
   "home.features.messaging.board.name": "নোটিশ বোর্ড",
   "home.features.messaging.board.line": "একটি এলাকায় সাত দিন পর্যন্ত আটকে থাকা নোটিশ।",
   "home.features.messaging.voice.name": "সরাসরি কণ্ঠ ও ভিডিও",

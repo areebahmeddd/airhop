@@ -162,7 +162,7 @@ const strings: Strings = {
   "home.features.messaging.location.name": "مقام کے چینل",
   "home.features.messaging.location.line": "کسی جگہ سے جڑے کمرے، ایک محلے سے پورے خطے تک۔",
   "home.features.messaging.groups.name": "نجی چینل اور گروپ",
-  "home.features.messaging.groups.line": "کمرے کے لیے دعوتی لنک، یا 16 تک کی دستخط شدہ فہرست۔",
+  "home.features.messaging.groups.line": "کمرے کے لیے دعوتی لنک، یا 64 تک کی دستخط شدہ فہرست۔",
   "home.features.messaging.board.name": "اطلاعاتی بورڈ",
   "home.features.messaging.board.line": "کسی علاقے پر سات دن تک لگے رہنے والے اعلانات۔",
   "home.features.messaging.voice.name": "براہ راست آواز اور ویڈیو",

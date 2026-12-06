@@ -165,7 +165,7 @@ const strings: Strings = {
     "Ruang yang terikat pada satu tempat, dari satu blok sampai satu wilayah.",
   "home.features.messaging.groups.name": "Kanal dan grup privat",
   "home.features.messaging.groups.line":
-    "Tautan undangan untuk sebuah ruang, atau daftar bertanda tangan hingga 16 orang.",
+    "Tautan undangan untuk sebuah ruang, atau daftar bertanda tangan hingga 64 orang.",
   "home.features.messaging.board.name": "Papan pengumuman",
   "home.features.messaging.board.line":
     "Pengumuman yang tersemat pada suatu area hingga tujuh hari.",

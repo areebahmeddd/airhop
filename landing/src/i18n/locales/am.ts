@@ -148,7 +148,7 @@ const strings: Strings = {
   "home.features.messaging.location.name": "የቦታ ሰርጦች",
   "home.features.messaging.location.line": "ከአንድ ቦታ ጋር የተሳሰሩ ክፍሎች፣ ከአንድ ሰፈር እስከ አንድ ክልል።",
   "home.features.messaging.groups.name": "የግል ሰርጦችና ቡድኖች",
-  "home.features.messaging.groups.line": "ለክፍል የግብዣ አገናኞች፣ ወይም እስከ 16 ሰዎች የተፈረመ ዝርዝር።",
+  "home.features.messaging.groups.line": "ለክፍል የግብዣ አገናኞች፣ ወይም እስከ 64 ሰዎች የተፈረመ ዝርዝር።",
   "home.features.messaging.board.name": "የማስታወቂያ ሰሌዳ",
   "home.features.messaging.board.line": "እስከ ሰባት ቀናት ድረስ በአንድ አካባቢ ተለጥፈው የሚቆዩ ማስታወቂያዎች።",
   "home.features.messaging.voice.name": "ቀጥታ ድምጽ እና ቪዲዮ",

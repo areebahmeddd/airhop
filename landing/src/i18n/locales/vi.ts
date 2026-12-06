@@ -165,7 +165,7 @@ const strings: Strings = {
     "Các phòng gắn với một nơi, từ một dãy phố tới cả một vùng.",
   "home.features.messaging.groups.name": "Kênh và nhóm riêng",
   "home.features.messaging.groups.line":
-    "Liên kết mời vào phòng, hoặc một danh sách có chữ ký tối đa 16 người.",
+    "Liên kết mời vào phòng, hoặc một danh sách có chữ ký tối đa 64 người.",
   "home.features.messaging.board.name": "Bảng tin",
   "home.features.messaging.board.line": "Thông báo ghim vào một khu vực tối đa bảy ngày.",
   "home.features.messaging.voice.name": "Thoại và video trực tiếp",

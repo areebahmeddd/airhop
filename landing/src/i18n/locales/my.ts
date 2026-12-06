@@ -157,7 +157,7 @@ const strings: Strings = {
   "home.features.messaging.location.name": "တည်နေရာလိုင်းများ",
   "home.features.messaging.location.line": "နေရာတစ်ခုနှင့် ချိတ်ဆက်ထားသောအခန်းများ၊ လမ်းတစ်လမ်းမှ ဒေသတစ်ခုအထိ။",
   "home.features.messaging.groups.name": "သီးသန့်လိုင်းများနှင့် အုပ်စုများ",
-  "home.features.messaging.groups.line": "အခန်းအတွက် ဖိတ်ကြားလင့်ခ်များ၊ သို့မဟုတ် ၁၆ ဦးအထိ လက်မှတ်ထိုးထားသောစာရင်း။",
+  "home.features.messaging.groups.line": "အခန်းအတွက် ဖိတ်ကြားလင့်ခ်များ၊ သို့မဟုတ် ၆၄ ဦးအထိ လက်မှတ်ထိုးထားသောစာရင်း။",
   "home.features.messaging.board.name": "ကြေညာစာအုပ်",
   "home.features.messaging.board.line": "ဧရိယာတစ်ခုတွင် ခုနစ်ရက်အထိ ကပ်ထားသော အကြောင်းကြားချက်များ။",
   "home.features.messaging.voice.name": "တိုက်ရိုက်အသံနှင့် ဗီဒီယို",

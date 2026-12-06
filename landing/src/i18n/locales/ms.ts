@@ -165,7 +165,7 @@ const strings: Strings = {
     "Bilik yang terikat pada sesuatu tempat, dari satu blok hingga satu wilayah.",
   "home.features.messaging.groups.name": "Saluran dan kumpulan peribadi",
   "home.features.messaging.groups.line":
-    "Pautan jemputan untuk sebuah bilik, atau senarai bertandatangan sehingga 16 orang.",
+    "Pautan jemputan untuk sebuah bilik, atau senarai bertandatangan sehingga 64 orang.",
   "home.features.messaging.board.name": "Papan notis",
   "home.features.messaging.board.line":
     "Notis yang disematkan pada sesuatu kawasan sehingga tujuh hari.",

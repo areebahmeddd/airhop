@@ -162,7 +162,7 @@ const strings: Strings = {
   "home.features.messaging.location.line": "Кімнати, прив’язані до місця, від кварталу до регіону.",
   "home.features.messaging.groups.name": "Приватні канали та групи",
   "home.features.messaging.groups.line":
-    "Запрошення до кімнати або підписаний список до 16 учасників.",
+    "Запрошення до кімнати або підписаний список до 64 учасників.",
   "home.features.messaging.board.name": "Дошка оголошень",
   "home.features.messaging.board.line": "Оголошення, закріплені за місцевістю до семи днів.",
   "home.features.messaging.voice.name": "Живий голос і відео",

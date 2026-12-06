@@ -38,7 +38,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       },
       {
         q: "Which phones does it work on?",
-        a: "Android 10.0 or later, and iPhones on iOS 16.0 or later. A handful of older Android models ship Bluetooth chips that can receive but never advertise; those phones can still join a mesh and read everything, they just will not show up in anyone else's peer list. Everything else works the same on both platforms, because the protocol itself is shared code.",
+        a: "Android 12.0 or later, and iPhones on iOS 17.0 or later. A handful of older Android models ship Bluetooth chips that can receive but never advertise; those phones can still join a mesh and read everything, they just will not show up in anyone else's peer list. Everything else works the same on both platforms, because the protocol itself is shared code.",
       },
       {
         q: "How is it different from bitchat and other apps?",
@@ -124,8 +124,9 @@ export const FAQ_SECTIONS: FaqSection[] = [
               </li>
               <li>
                 <strong>Private groups:</strong> a fixed roster instead of a link. The creator signs
-                a member list of up to 16 and hands the key to each person individually, so nobody
-                can forward their way in. Bluetooth only.
+                a member list of up to 64 and hands the key to each person individually, so nobody
+                can forward their way in. Members are reached over Bluetooth, and over the internet
+                when it is on.
               </li>
             </ul>
           </>
@@ -145,12 +146,13 @@ export const FAQ_SECTIONS: FaqSection[] = [
             also lands in the chat as a voice note, so anyone out of range or late still gets it.
             <br />
             <br />
-            It is offered in the public Bluetooth channel and in direct messages.{" "}
-            <strong>Private channels and groups are excluded on purpose</strong>: a live burst in a
-            room is broadcast unencrypted, so streaming one into a room whose text is encrypted
-            would quietly undo the thing that makes it private. Location channels are excluded too,
-            since that would put your voice on public relays. Holding the mic in any of them records
-            a voice note instead, as it does when nobody is in range to hear you live.
+            It is offered in the public Bluetooth channel and in direct messages, where holding the
+            mic records a voice note instead when nobody is in range to hear you live. In a private
+            group it goes to each member in range, sealed inside their own encrypted session, and no
+            voice note follows. <strong>Private channels are excluded on purpose</strong>: a live
+            burst in a room is broadcast unencrypted, so streaming one into a room whose text is
+            encrypted would quietly undo the thing that makes it private. Location channels are
+            excluded too, since that would put your voice on public relays.
             <br />
             <br />
             Live voice is off by default because it streams before you let go, and incoming live
@@ -397,7 +399,10 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <TextLink href="https://github.com/nostr-protocol/nips/blob/master/17.md">
               NIP-17
             </TextLink>{" "}
-            gift-wrapped direct messages, so relay operators cannot read them.
+            gift-wrapped direct messages, so relay operators cannot read them. A message that left
+            over the mesh goes this way too if no delivery receipt comes back within 4 seconds, and
+            so does one to a nearby phone whose encrypted handshake never answers, after about 34
+            seconds.
           </>
         ),
       },
@@ -547,8 +552,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
             Settings, Network &amp; relays, Custom relays.
             <br />
             <br />
-            Custom relays carry location channels and the mesh bridge; DMs and private channels
-            always use the built-in message relays.
+            Custom relays carry location channels and the mesh bridge; DMs, private channels and
+            private groups always use the built-in message relays.
           </>
         ),
       },
@@ -637,7 +642,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
             bitchat compatibility, so nobody can forge or alter one, but any device relaying it can
             open it. In a direct message, attachments and live streams are sealed in the same Noise
             session as your text. A broadcast has no single session to seal to, which is why media
-            and live streams are not offered in a private channel or group.
+            and live video are not offered in a private channel or group, and live voice in a group
+            is sealed to each member in range one at a time instead.
             <br />
             <br />
             <strong>Anonymous: partially.</strong>
@@ -1020,7 +1026,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
                 path.
               </li>
               <li>
-                <strong>Local network:</strong> on iPhone, only to reach phones on the same Wi-Fi.
+                <strong>Local network:</strong> on iPhone, and on Android 17 and later, only to
+                reach phones on the same Wi-Fi.
               </li>
               <li>
                 <strong>Notifications:</strong> so a message can reach you when the app is closed.
@@ -1211,12 +1218,12 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             <br />
             Offline, Airhop still checks the mint's signature on every coin it receives (a{" "}
-            <TextLink href="https://github.com/cashubtc/nuts/blob/main/12.md">DLEQ proof</TextLink>
+            <TextLink href="https://github.com/cashubtc/nuts/blob/main/legacy/12.md">
+              DLEQ proof
+            </TextLink>
             ), so a coin whose proof fails is rejected outright, and a token is only taken when
             every coin in it checks out. That proves the mint issued it.{" "}
-            <strong>
-              It can never prove it is unspent, because only the mint knows that.
-            </strong>{" "}
+            <strong>It can never prove it is unspent, because only the mint knows that.</strong>{" "}
             Once you are back online, Airhop confirms it with the mint by itself and the unconfirmed
             line clears.
           </>

@@ -162,7 +162,7 @@ const strings: Strings = {
   "home.features.messaging.location.line": "Bir yere bağlı odalar, bir sokaktan bir bölgeye kadar.",
   "home.features.messaging.groups.name": "Özel kanallar ve gruplar",
   "home.features.messaging.groups.line":
-    "Bir oda için davet bağlantıları ya da en fazla 16 kişilik imzalı bir liste.",
+    "Bir oda için davet bağlantıları ya da en fazla 64 kişilik imzalı bir liste.",
   "home.features.messaging.board.name": "İlan panosu",
   "home.features.messaging.board.line":
     "Bir alana en fazla yedi gün boyunca iliştirilen duyurular.",

@@ -159,7 +159,7 @@ const strings: Strings = {
   "home.features.messaging.location.name": "स्थान आधारित चैनल",
   "home.features.messaging.location.line": "किसी जगह से जुड़े कमरे, एक ब्लॉक से लेकर पूरे क्षेत्र तक।",
   "home.features.messaging.groups.name": "निजी चैनल और समूह",
-  "home.features.messaging.groups.line": "कमरे के लिए आमंत्रण लिंक, या 16 तक की हस्ताक्षरित सूची।",
+  "home.features.messaging.groups.line": "कमरे के लिए आमंत्रण लिंक, या 64 तक की हस्ताक्षरित सूची।",
   "home.features.messaging.board.name": "सूचना पट्ट",
   "home.features.messaging.board.line": "किसी इलाक़े पर सात दिन तक टँगी रहने वाली सूचनाएँ।",
   "home.features.messaging.voice.name": "लाइव आवाज़ और वीडियो",

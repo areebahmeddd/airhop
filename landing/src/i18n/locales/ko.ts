@@ -159,7 +159,7 @@ const strings: Strings = {
   "home.features.messaging.location.name": "위치 채널",
   "home.features.messaging.location.line": "장소에 묶인 방. 한 블록에서 한 지역까지.",
   "home.features.messaging.groups.name": "비공개 채널과 그룹",
-  "home.features.messaging.groups.line": "방 초대 링크, 또는 최대 16명의 서명된 명단.",
+  "home.features.messaging.groups.line": "방 초대 링크, 또는 최대 64명의 서명된 명단.",
   "home.features.messaging.board.name": "게시판",
   "home.features.messaging.board.line": "한 지역에 최대 7일 동안 붙어 있는 공지.",
   "home.features.messaging.voice.name": "실시간 음성과 영상",

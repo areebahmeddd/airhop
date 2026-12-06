@@ -152,7 +152,7 @@ const strings: Strings = {
   "home.features.messaging.location.name": "ਟਿਕਾਣਾ ਚੈਨਲ",
   "home.features.messaging.location.line": "ਕਿਸੇ ਥਾਂ ਨਾਲ ਬੱਝੇ ਕਮਰੇ, ਇੱਕ ਬਲਾਕ ਤੋਂ ਲੈ ਕੇ ਇੱਕ ਖੇਤਰ ਤੱਕ।",
   "home.features.messaging.groups.name": "ਨਿੱਜੀ ਚੈਨਲ ਅਤੇ ਗਰੁੱਪ",
-  "home.features.messaging.groups.line": "ਕਮਰੇ ਲਈ ਸੱਦਾ ਲਿੰਕ, ਜਾਂ 16 ਤੱਕ ਦੀ ਦਸਤਖ਼ਤੀ ਸੂਚੀ।",
+  "home.features.messaging.groups.line": "ਕਮਰੇ ਲਈ ਸੱਦਾ ਲਿੰਕ, ਜਾਂ 64 ਤੱਕ ਦੀ ਦਸਤਖ਼ਤੀ ਸੂਚੀ।",
   "home.features.messaging.board.name": "ਸੂਚਨਾ ਪੱਟੀ",
   "home.features.messaging.board.line": "ਕਿਸੇ ਇਲਾਕੇ ਨਾਲ ਸੱਤ ਦਿਨ ਤੱਕ ਟੰਗੇ ਰਹਿੰਦੇ ਨੋਟਿਸ।",
   "home.features.messaging.voice.name": "ਸਿੱਧੀ ਆਵਾਜ਼ ਅਤੇ ਵੀਡੀਓ",
