@@ -373,7 +373,7 @@ export default function LiveVideoStudio({
       presentationStyle="fullScreen"
       onRequestClose={requestClose}
     >
-      <SafeAreaView style={styles.root} edges={["top", "bottom"]}>
+      <SafeAreaView style={styles.root}>
         <View style={styles.topBar}>
           <Pressable
             onPress={requestClose}

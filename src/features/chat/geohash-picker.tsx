@@ -184,11 +184,7 @@ function PickerBody({
         accessibilityValue={coverage}
         accessibilityHint={T("chat.globe.adjust")}
       />
-      <SafeAreaView
-        style={themed.chrome}
-        edges={["top", "bottom"]}
-        pointerEvents="box-none"
-      >
+      <SafeAreaView style={themed.chrome} pointerEvents="box-none">
         <View style={themed.topBar} pointerEvents="box-none">
           <Pressable
             onPress={onClose}

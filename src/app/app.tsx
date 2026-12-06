@@ -2317,17 +2317,19 @@ function AppContent(): React.JSX.Element {
 
               {/* box-none so taps in the gaps reach the content beneath.
 
-                  A SafeAreaView for its bottom edge: an absolutely positioned
-                  child is laid out against its parent's PADDING box, so
-                  `bottom: 0` sits within the outer inset rather than above
-                  it, and under three-button navigation (about 48pt) the
-                  system buttons would draw over the tab bar.
+                  A SafeAreaView for its bottom and side edges: an absolutely
+                  positioned child is laid out against its parent's PADDING
+                  box, so `bottom: 0` sits within the outer inset rather than
+                  above it, and under three-button navigation (about 48pt) the
+                  system buttons would draw over the tab bar. The sides matter
+                  in landscape, which Android 16 allows on a large screen
+                  despite the portrait lock, where a cutout can sit beside it.
 
                   Not `useSafeAreaInsets`: the provider renders inside this
                   component, so the hook would sit above it and throw. */}
               {!isInThread && (
                 <SafeAreaView
-                  edges={["bottom"]}
+                  edges={["bottom", "left", "right"]}
                   style={styles.floatingBottom}
                   pointerEvents="box-none"
                 >
