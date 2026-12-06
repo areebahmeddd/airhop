@@ -62,7 +62,7 @@ describe("Nostr DM interop round-trip", () => {
   it("accepts a rumor exactly as bitchat-ios builds it", () => {
     // bitchat-ios encodes its NostrEvent struct with JSONEncoder: an empty
     // `id` (set only on signing), no `sig` (nil is omitted), empty tags, and
-    // fields in declaration order (NostrProtocol.swift, createPrivateMessage).
+    // fields in declaration order.
     const senderPriv = secp256k1.utils.randomSecretKey();
     const recipPriv = secp256k1.utils.randomSecretKey();
     const senderPubHex = bytesToHex(schnorr.getPublicKey(senderPriv));

@@ -2,10 +2,10 @@
 //
 // Message flow (send):
 //   1. Build a rumor (kind 14, unsigned) containing the plaintext.
-//   2. Seal the rumor: encrypt with NIP-44 to the recipient; sign the
-//      seal with the SENDER's real key (required by NIP-17 so recipients
-//      can authenticate who sent the message).
-//   3. Gift-wrap the seal: encrypt with NIP-44 using a fresh throwaway key;
+//   2. Seal the rumor: encrypt with bitchat's legacy cipher to the recipient;
+//      sign the seal with the SENDER's real key (required by NIP-17 so
+//      recipients can authenticate who sent the message).
+//   3. Gift-wrap the seal: encrypt the same way using a fresh throwaway key;
 //      sign the gift wrap with that throwaway key. This hides the sender
 //      identity from relay operators.
 //
@@ -16,12 +16,23 @@
 //   4. Check the rumor is a well-formed kind 14 whose claimed sender is the
 //      seal's signer.
 //
+// Two ciphers open, one is sent. bitchat-ios learns each npub's mode from
+// what that npub sends it: bitchat's legacy "v2:" cipher (bitchat-nip44.ts),
+// or the published NIP-44 v2 a standard Nostr client uses. Every layer whose
+// content starts "v2:" is legacy and anything else is NIP-44, and the seal
+// must use the gift wrap's. Airhop opens both, so a peer whose mode flips, or
+// a standard client, still reaches it, but only ever sends legacy: answering
+// in NIP-44 would make bitchat-ios record the mode and stop speaking legacy to
+// us. The NIP-44 path takes bitchat-ios's checks for that mode: every outer
+// `p` tag names us, the seal has no tags, and the rumor is unsigned, any `id`
+// it carries is its real one, and its `p` tags, if any, name us.
+//
 // Security notes:
 //   - Relay operators see: kind 1059, recipient pubkey, and a timestamp
 //     randomized +/-15 minutes (bitchat's window, not NIP-59's two days).
 //     They cannot read the content or the sender identity.
-//   - No recipient tag is checked on the rumor: the seal is NIP-44 encrypted
-//     to the recipient's key, so only a rumor meant for us can open at all.
+//   - A legacy rumor's recipient tag is not checked: the seal is encrypted to
+//     the recipient's key, so only a rumor meant for us can open at all.
 //   - The seal (kind 13) is signed by the REAL sender key, providing
 //     deniability only at the gift-wrap layer while still authenticating
 //     the sender to the recipient.
@@ -32,12 +43,17 @@ import { hexToBytes } from "@noble/hashes/utils.js";
 import {
   finalizeEvent,
   generateSecretKey,
+  getEventHash,
   getPublicKey,
   validateEvent,
   verifyEvent,
   type Event,
   type UnsignedEvent,
 } from "nostr-tools";
+import {
+  getConversationKey as nip44ConversationKey,
+  decrypt as nip44Decrypt,
+} from "nostr-tools/nip44";
 import { secureRandom } from "../crypto/secure-random";
 import { bitchatNip44Decrypt, bitchatNip44Encrypt } from "./bitchat-nip44";
 
@@ -46,17 +62,25 @@ const KIND_DM_RUMOR = 14;
 const KIND_SEAL = 13;
 export const KIND_GIFT_WRAP = 1059;
 
-// bitchat randomizes seal + gift-wrap timestamps by +/-15 minutes (NostrProtocol
-// randomizedTimestamp), which blurs send timing without moving them so far that
-// relays reject them. Matching it keeps our events indistinguishable from
-// theirs to a relay.
+// bitchat randomizes seal + gift-wrap timestamps by +/-15 minutes, which blurs
+// send timing without moving them so far that relays reject them. Matching it
+// keeps our events indistinguishable from theirs to a relay.
 const TIMESTAMP_JITTER_SECONDS = 15 * 60;
+
+// The cipher a received gift wrap used. Reported, never mirrored: wrapDm
+// answers everyone in legacy.
+export type GiftWrapFormat = "legacy" | "nip44";
 
 export interface DecryptedDm {
   content: string;
   senderPubkey: string;
   // Actual send time from the rumor (not the randomized gift-wrap time).
   timestamp: number;
+  format: GiftWrapFormat;
+  // The rumor's NIP-01 id, computed here whether or not it carried one. A
+  // stable message ID for content with no envelope of its own (a plain NIP-17
+  // DM), the same one bitchat-ios files it under.
+  rumorId: string;
 }
 
 export interface GiftWrapResult {
@@ -176,12 +200,20 @@ export function unwrapDm(
     throw new Error("Gift wrap timestamp outside the plausible window");
   }
 
+  const format = layerFormat(giftWrap.content);
+  // Only the NIP-44 path needs our own key in the clear, for its tag checks.
+  const me = format === "nip44" ? getPublicKey(recipientPrivKey) : "";
+  if (format === "nip44" && !outerTagsAddressOnly(giftWrap.tags, me)) {
+    throw new Error("Gift wrap is not addressed to us alone");
+  }
+
   // Step 1: Unwrap the gift wrap with the recipient key and the ephemeral sender
-  // pubkey embedded in the gift wrap's `pubkey` field (bitchat nip44-v2).
-  const sealJson = bitchatNip44Decrypt(
+  // pubkey embedded in the gift wrap's `pubkey` field.
+  const sealJson = openLayer(
     giftWrap.content,
-    hexToBytes(giftWrap.pubkey),
+    giftWrap.pubkey,
     recipientPrivKey,
+    format,
   );
   if (sealJson === null) throw new Error("Gift wrap decrypt failed");
   const seal: Event = JSON.parse(sealJson) as Event;
@@ -196,12 +228,21 @@ export function unwrapDm(
   if (seal.kind !== KIND_SEAL) {
     throw new Error("Inner event is not a seal");
   }
+  if (format === "nip44" && seal.tags.length !== 0) {
+    throw new Error("Seal carries tags");
+  }
+  // A seal in the other cipher is refused, as bitchat-ios does, so neither
+  // layer can be swapped to steer the other's checks.
+  if (layerFormat(seal.content) !== format) {
+    throw new Error("Seal cipher differs from the gift wrap's");
+  }
 
   // Step 3: Decrypt the seal to reveal the rumor.
-  const rumorJson = bitchatNip44Decrypt(
+  const rumorJson = openLayer(
     seal.content,
-    hexToBytes(seal.pubkey),
+    seal.pubkey,
     recipientPrivKey,
+    format,
   );
   if (rumorJson === null) throw new Error("Seal decrypt failed");
   const rumor: unknown = JSON.parse(rumorJson);
@@ -216,6 +257,11 @@ export function unwrapDm(
   // Ensure the seal's signer is who the rumor claims to be.
   if (seal.pubkey !== rumor.pubkey) {
     throw new Error("Rumor pubkey does not match seal signer");
+  }
+
+  const rumorId = getEventHash(rumor);
+  if (format === "nip44" && !isStandardRumor(rumor, rumorId, me)) {
+    throw new Error("Rumor is not a well-formed NIP-17 DM");
   }
 
   // The rumor's own clock has to be plausible.
@@ -242,7 +288,78 @@ export function unwrapDm(
     content: rumor.content,
     senderPubkey: seal.pubkey,
     timestamp: rumor.created_at,
+    format,
+    rumorId,
   };
+}
+
+// The largest NIP-44 v2 payload, in base64 characters: 65,535 bytes of
+// plaintext. nostr-tools also decodes its extended padding past that, which
+// bitchat-ios refuses, so the cap is checked here before any ECDH.
+const NIP44_MAX_PAYLOAD_CHARS = 87_472;
+
+function layerFormat(content: string): GiftWrapFormat {
+  return content.startsWith("v2:") ? "legacy" : "nip44";
+}
+
+// Decrypt one layer from `senderPubkeyHex` (x-only). Null on any failure.
+function openLayer(
+  content: string,
+  senderPubkeyHex: string,
+  recipientPrivKey: Uint8Array,
+  format: GiftWrapFormat,
+): string | null {
+  try {
+    if (format === "legacy") {
+      return bitchatNip44Decrypt(
+        content,
+        hexToBytes(senderPubkeyHex),
+        recipientPrivKey,
+      );
+    }
+    if (content.length > NIP44_MAX_PAYLOAD_CHARS) return null;
+    return nip44Decrypt(
+      content,
+      nip44ConversationKey(recipientPrivKey, senderPubkeyHex),
+    );
+  } catch {
+    return null;
+  }
+}
+
+// At least one `p` tag, and every one names us (a relay hint may follow).
+function outerTagsAddressOnly(tags: string[][], me: string): boolean {
+  const pTags = tags.filter((tag) => tag[0] === "p");
+  return (
+    pTags.length > 0 &&
+    pTags.every((tag) => tag.length >= 2 && tag[1].toLowerCase() === me)
+  );
+}
+
+// bitchat-ios's NIP-17 rumor rules. No signature, since a signed rumor is
+// evidence the sender could not deny. A claimed `id` must be the real one,
+// or two copies of one message would file twice. Tags may be empty; if not,
+// a `p` tag names us, or names anyone on a copy the sender addressed to
+// itself (a multi-device self-copy).
+function isStandardRumor(
+  rumor: UnsignedEvent & { id?: unknown; sig?: unknown },
+  rumorId: string,
+  me: string,
+): boolean {
+  if (rumor.sig !== undefined && rumor.sig !== null) return false;
+  if (rumor.id !== undefined && rumor.id !== null) {
+    if (typeof rumor.id !== "string") return false;
+    if (rumor.id !== "" && rumor.id !== rumorId) return false;
+  }
+  if (rumor.tags.length === 0) return true;
+  const pTags = rumor.tags.filter((tag) => tag[0] === "p");
+  const toMe = pTags.some(
+    (tag) => tag.length >= 2 && tag[1].toLowerCase() === me,
+  );
+  const selfCopy =
+    rumor.pubkey.toLowerCase() === me &&
+    pTags.some((tag) => tag.length >= 2 && tag[1].length === 64);
+  return toMe || selfCopy;
 }
 
 // Derive a secp256k1 private key from an Ed25519 signing key via HKDF-SHA256.

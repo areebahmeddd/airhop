@@ -9,8 +9,8 @@
 // needs a positive amount) must be able to walk whatever cashu-ts emits, or
 // payments become silent blobs there.
 //
-// `decodeLikeBitchat` is a literal port of `CashuTokenDecoder.decodeV4` and its
-// `CBORReader`, kept diffable against the Swift. A failure here means Airhop
+// `decodeLikeBitchat` is a literal port of bitchat-ios's V4 token decoder and
+// its CBOR reader, kept diffable against the Swift. A failure here means Airhop
 // and bitchat have diverged on payments, with no error on either side.
 
 import { buildToken } from "../cashu";
@@ -37,7 +37,7 @@ type CBOR =
 const MAX_DEPTH = 16;
 const MAX_CONTAINER = 10_000;
 
-// Faithful to CBORReader in CashuTokenDecoder.swift, including its refusal of
+// Faithful to bitchat-ios's CBOR reader, including its refusal of
 // indefinite-length items (info 31) and reserved heads (28-30).
 class Reader {
   private i = 0;
@@ -149,10 +149,13 @@ function sanitizedHost(mint: string): string | null {
   return host.length === 0 ? null : host.toLowerCase().slice(0, 48);
 }
 
-function sanitizedUnit(unit: string): string | null {
+// "omitted", the unit, or "invalid", which voids the amount.
+function parseUnitText(raw: string): string {
+  const trimmed = raw.trim();
+  if (trimmed.length === 0) return "omitted";
   // CharacterSet.alphanumerics is the L, M and N categories.
-  if (unit.length === 0 || unit.length > 12) return null;
-  return /^[\p{L}\p{M}\p{N}]+$/u.test(unit) ? unit : null;
+  if (trimmed.length > 12) return "invalid";
+  return /^[\p{L}\p{M}\p{N}]+$/u.test(trimmed) ? trimmed : "invalid";
 }
 
 function sanitizedMemo(memo: string): string | null {
@@ -174,7 +177,7 @@ interface Chip {
   memo: string | null;
 }
 
-// Port of CashuTokenDecoder.decode(_:strict:) for the V4 path.
+// bitchat-ios's token decoder on the V4 path, non-strict (a chat chip).
 function decodeLikeBitchat(raw: string): Chip | null {
   const token = raw.trim();
   if (token.length < 12 || token.length > 60_000) return null;
@@ -190,42 +193,61 @@ function decodeLikeBitchat(raw: string): Chip | null {
   if (!root || root.k !== "map") return null;
 
   let mintHost: string | null = null;
-  let unit: string | null = null;
+  let parsedUnit = "omitted";
   let memo: string | null = null;
   let total = 0;
   let sawAmount = false;
+  let hasMalformedProof = false;
+  const seenSecrets = new Set<string>();
+  const field = (pairs: [CBOR, CBOR][], name: string): CBOR | undefined =>
+    pairs.find(([k]) => k.k === "text" && k.v === name)?.[1];
 
   for (const [key, value] of root.v) {
     if (key.k !== "text") continue;
     if (key.v === "m" && value.k === "text") {
       mintHost = sanitizedHost(value.v);
-    } else if (key.v === "u" && value.k === "text") {
-      unit = sanitizedUnit(value.v);
+    } else if (key.v === "u") {
+      parsedUnit = value.k === "text" ? parseUnitText(value.v) : "invalid";
     } else if (key.v === "d" && value.k === "text") {
       memo = sanitizedMemo(value.v);
     } else if (key.v === "t" && value.k === "array") {
       for (const group of value.v) {
-        if (group.k !== "map") continue;
-        for (const [gk, gv] of group.v) {
-          if (gk.k !== "text" || gk.v !== "p" || gv.k !== "array") continue;
-          for (const p of gv.v) {
-            if (p.k !== "map") continue;
-            for (const [pk, pv] of p.v) {
-              if (pk.k !== "text" || pk.v !== "a" || pv.k !== "uint") continue;
-              if (pv.v <= 0 || pv.v > MAX_AMOUNT) continue;
-              total += pv.v;
-              if (total > MAX_AMOUNT) return null;
-              sawAmount = true;
-            }
+        const proofs = group.k === "map" ? field(group.v, "p") : undefined;
+        if (proofs?.k !== "array" || proofs.v.length === 0) {
+          hasMalformedProof = true;
+          continue;
+        }
+        for (const p of proofs.v) {
+          const amount = p.k === "map" ? field(p.v, "a") : undefined;
+          if (
+            p.k !== "map" ||
+            amount?.k !== "uint" ||
+            amount.v <= 0 ||
+            amount.v > MAX_AMOUNT
+          ) {
+            hasMalformedProof = true;
+            continue;
           }
+          const secret = field(p.v, "s");
+          if (secret?.k === "text" && secret.v.length > 0) {
+            if (seenSecrets.has(secret.v)) {
+              hasMalformedProof = true;
+              continue;
+            }
+            seenSecrets.add(secret.v);
+          }
+          total += amount.v;
+          if (total > MAX_AMOUNT) return null;
+          sawAmount = true;
         }
       }
     }
   }
+  const unitInvalid = parsedUnit === "invalid";
   return {
     version: "B",
-    amount: sawAmount ? total : null,
-    unit,
+    amount: sawAmount && !hasMalformedProof && !unitInvalid ? total : null,
+    unit: unitInvalid || parsedUnit === "omitted" ? null : parsedUnit,
     mintHost,
     memo,
   };

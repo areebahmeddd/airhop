@@ -209,8 +209,7 @@ export class NostrClient {
 
   // Whether any relay in the pool is currently live. Lets callers skip a doomed
   // publish (which would otherwise block a full PUBLISH_TIMEOUT_MS before
-  // rejecting) and route straight to a mesh gateway uplink. Mirrors bitchat's
-  // synchronous relaysConnected() check.
+  // rejecting) and route straight to a mesh gateway uplink, as bitchat does.
   //
   // Read from the sockets on every call rather than from `connected`, which
   // trails them by up to CONNECTION_POLL_MS: a gateway deciding whether to

@@ -2,8 +2,8 @@
 //
 // When BLE mesh delivery is not possible, sealed courier envelopes can be
 // parked on Nostr relays under a rotating daily recipient tag. The recipient
-// subscribes to matching events when they come online. This mirrors
-// bitchat-ios NostrProtocol.EventKind.courierDrop.
+// subscribes to matching events when they come online. bitchat-ios uses the
+// same event.
 //
 // Event format (kind 1401):
 //   kind:    1401
@@ -25,7 +25,7 @@ import {
 } from "../mesh/courier/courier-store";
 import type { NostrClient } from "./nostr-client";
 
-// Event kind per PROTOCOLS.md section 8 / bitchat NostrProtocol.swift.
+// Event kind per PROTOCOLS.md section 8.
 const KIND_COURIER_DROP = 1401;
 
 // Ceiling on the backfill a relay may replay when the subscription opens,

@@ -27,7 +27,7 @@ import { bytesToHex } from "@noble/hashes/utils.js";
 import { hashToCurve, hexToBytes, MintFabric, simInvoice } from "./mint-fabric";
 import { World } from "./world";
 
-// https://github.com/cashubtc/nuts/blob/main/00.md#hash_to_curve
+// https://github.com/cashubtc/nuts/blob/main/legacy/00.md#hash_to_curve
 const NUT00_ZERO = [
   "0000000000000000000000000000000000000000000000000000000000000000",
   "024cce997d3b518f739663b757deaec95bcd9473c30a14ac2fd04023a739d1a725",

@@ -4,8 +4,9 @@
 // nostr-tools implements): it uses XChaCha20-Poly1305 with a single-step HKDF and
 // a "v2:"+base64url framing. Since the Nostr DM signature covers the encrypted
 // content, we must produce byte-identical output for a bitchat client to decrypt
-// our DMs and vice versa. Reference: NostrProtocol.swift encrypt/decrypt/
-// deriveSharedSecret/deriveNIP44V2Key and XChaCha20Poly1305Compat.swift.
+// our DMs and vice versa. bitchat-ios also speaks the published NIP-44 v2 to
+// standard clients, and gift-wrap.ts opens that too, but only this one is ever
+// sent, so bitchat-ios keeps answering in it.
 //
 // Scheme:
 //   sharedSecret = ECDH(senderPriv, recipientPub) serialized COMPRESSED (33 bytes)
