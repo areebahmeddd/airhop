@@ -7,7 +7,10 @@ import {
 import { NoisePayloadType } from "@core/mesh/wire/noise-payload";
 import {
   clearOwedGroupStates,
+  holdGroupRelayCopy,
+  OWED_STATE_TTL_MS,
   queueOwedGroupState,
+  takeGroupRelayCopies,
   takeOwedGroupStates,
 } from "../group-invite-outbox-store";
 
@@ -50,5 +53,35 @@ describe("queueOwedGroupState", () => {
     queueOwedGroupState("peer", KEY_UPDATE, state(1, 5));
     queueOwedGroupState("peer", KEY_UPDATE, state(2, 1));
     expect(takeOwedGroupStates("peer")).toHaveLength(2);
+  });
+});
+
+describe("group relay copies", () => {
+  const copy = (heldAtMs: number) => ({ npub: "n", envelope: "e", heldAtMs });
+
+  it("keeps the newer copy for a key, whatever order they are put back in", () => {
+    holdGroupRelayCopy("state:n:g", copy(200));
+    holdGroupRelayCopy("state:n:g", copy(100));
+    expect(takeGroupRelayCopies(300)).toEqual([["state:n:g", copy(200)]]);
+    expect(takeGroupRelayCopies(300)).toEqual([]);
+  });
+
+  it("past the cap, drops the oldest copy", () => {
+    for (let i = 1; i <= 257; i++) holdGroupRelayCopy(`state:n:${i}`, copy(i));
+    const kept = takeGroupRelayCopies(300).map(([k]) => k);
+    expect(kept).toHaveLength(256);
+    expect(kept).not.toContain("state:n:1");
+    expect(kept[0]).toBe("state:n:2");
+  });
+
+  it("drops a copy past the TTL, and the wipe clears them", () => {
+    holdGroupRelayCopy("state:n:a", copy(0));
+    holdGroupRelayCopy("state:n:b", copy(OWED_STATE_TTL_MS));
+    expect(takeGroupRelayCopies(OWED_STATE_TTL_MS + 1).map(([k]) => k)).toEqual(
+      ["state:n:b"],
+    );
+    holdGroupRelayCopy("state:n:c", copy(0));
+    clearOwedGroupStates();
+    expect(takeGroupRelayCopies(1)).toEqual([]);
   });
 });

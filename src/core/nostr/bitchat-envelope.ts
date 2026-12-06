@@ -2,10 +2,17 @@
 //
 // bitchat never puts raw text in a Nostr DM. It wraps the message in a binary
 // BitchatPacket (type NOISE_ENCRYPTED, unsigned) whose payload is a NoisePayload
-// (private message or receipt), base64url-encoded behind a "bitchat1:" prefix
-// (NostrEmbeddedBitChat.swift). A bitchat client drops any DM without this
-// prefix, so we must produce and parse it to interoperate. The packet is exactly
-// our BLE wire format, so this reuses packet-codec + noise-payload.
+// (private message or receipt), base64url-encoded behind a "bitchat1:" prefix.
+// bitchat-android drops any DM without this prefix, and bitchat-ios shows one
+// as a plain NIP-17 message and from then on answers that npub in the
+// published NIP-44, so we must produce and parse it to interoperate. The
+// packet is exactly our BLE wire format, so this reuses packet-codec +
+// noise-payload.
+//
+// A private group rides the same envelope two ways: a signed state as a Noise
+// payload (GROUP_INVITE or GROUP_KEY_UPDATE, a key-sync request included), and
+// a post as the sealed GROUP_MESSAGE packet itself, unsigned, since the seal
+// inside authenticates it.
 
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import { base64UrlToBytes, bytesToBase64Url } from "../encoding/base64";
@@ -26,7 +33,7 @@ import {
 
 import type { DmTimer } from "../mesh/wire/dm-timer";
 
-const PREFIX = "bitchat1:";
+export const BITCHAT_ENVELOPE_PREFIX = "bitchat1:";
 
 export interface BitchatDmContent {
   type: number; // NoisePayloadType
@@ -74,7 +81,7 @@ function wrap(
     signature: new Uint8Array(64),
     payload: noisePayload,
   };
-  return PREFIX + bytesToBase64Url(encodePacket(packet));
+  return BITCHAT_ENVELOPE_PREFIX + bytesToBase64Url(encodePacket(packet));
 }
 
 // Build the "bitchat1:" content for a private message. Null when the content is
@@ -136,17 +143,64 @@ export function encodeBitchatCardEnvelope(
   return wrap(senderPeerID, recipientPeerID, payload);
 }
 
-// Parse a "bitchat1:" string into its NoisePayload contents. Null if it is not a
-// bitchat envelope or is malformed.
-export function decodeBitchatEnvelope(s: string): BitchatDmContent | null {
-  if (!s.startsWith(PREFIX)) return null;
+// A signed group state for one member, as bitchat-ios sends it over Nostr.
+export function encodeBitchatGroupStateEnvelope(
+  senderPeerID: string,
+  recipientPeerID: string,
+  type:
+    | typeof NoisePayloadType.GROUP_INVITE
+    | typeof NoisePayloadType.GROUP_KEY_UPDATE,
+  state: Uint8Array,
+): string {
+  const payload = new Uint8Array(1 + state.length);
+  payload[0] = type;
+  payload.set(state, 1);
+  return wrap(senderPeerID, recipientPeerID, payload);
+}
+
+// A sealed group post (the 0x25 payload) for one member.
+export function encodeBitchatGroupMessageEnvelope(
+  senderPeerID: string,
+  recipientPeerID: string,
+  sealed: Uint8Array,
+): string {
+  const packet: Packet = {
+    type: PacketType.GROUP_MESSAGE,
+    ttl: 7,
+    flags: 0,
+    senderID: peerIdBytes(senderPeerID),
+    recipientID: peerIdBytes(recipientPeerID),
+    timestamp: Date.now(),
+    signature: new Uint8Array(64),
+    payload: sealed,
+  };
+  return BITCHAT_ENVELOPE_PREFIX + bytesToBase64Url(encodePacket(packet));
+}
+
+function decodeEnvelopePacket(s: string): Packet | null {
+  if (!s.startsWith(BITCHAT_ENVELOPE_PREFIX)) return null;
   let bytes: Uint8Array;
   try {
-    bytes = base64UrlToBytes(s.slice(PREFIX.length));
+    bytes = base64UrlToBytes(s.slice(BITCHAT_ENVELOPE_PREFIX.length));
   } catch {
     return null;
   }
-  const packet = decodePacket(bytes);
+  return decodePacket(bytes);
+}
+
+// The group post a "bitchat1:" string carries, or null when it carries
+// anything else. Nothing outside the sealed payload is trusted.
+export function decodeBitchatGroupMessageEnvelope(s: string): Packet | null {
+  const packet = decodeEnvelopePacket(s);
+  return packet?.type === PacketType.GROUP_MESSAGE && packet.payload.length > 0
+    ? packet
+    : null;
+}
+
+// Parse a "bitchat1:" string into its NoisePayload contents. Null if it is not
+// a bitchat envelope or is malformed.
+export function decodeBitchatEnvelope(s: string): BitchatDmContent | null {
+  const packet = decodeEnvelopePacket(s);
   if (packet === null || packet.type !== PacketType.NOISE_ENCRYPTED)
     return null;
   const np = decodeNoisePayload(packet.payload);
@@ -177,7 +231,9 @@ export function decodeBitchatEnvelope(s: string): BitchatDmContent | null {
   }
   if (
     np.type === NoisePayloadType.CONTACT_CARD ||
-    np.type === NoisePayloadType.DM_PREKEYS
+    np.type === NoisePayloadType.DM_PREKEYS ||
+    np.type === NoisePayloadType.GROUP_INVITE ||
+    np.type === NoisePayloadType.GROUP_KEY_UPDATE
   ) {
     // Handed back as bytes and validated by the caller, not here: a card is only
     // trustworthy once its peer ID is checked against SHA-256 of its Noise key,

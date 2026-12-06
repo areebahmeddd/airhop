@@ -63,13 +63,13 @@ export function transmitMessage(
     );
     if (result === "needs-courier" || result === "queued") notice("queued");
   } else if (msgChannel.startsWith("group:")) {
-    // Private group: seal under the epoch key and broadcast (0x25).
+    // Private group: seal under the epoch key, broadcast it (0x25), and
+    // gift-wrap it to each member out of range with a Nostr route.
     //
-    // A group is Bluetooth-only, so reach is the same question a channel
-    // broadcast faces, and it gets the same three answers. Reporting "sent"
-    // whenever the packet is merely sealed gives a message to a group nobody is
-    // in range of a tick it has not earned. Groups have no delivery receipts on
-    // either client, so this tick is all the user gets and it has to be true.
+    // Reporting "sent" whenever the packet is merely sealed gives a message to
+    // a group nobody is in range of a tick it has not earned. Groups have no
+    // delivery receipts on either client, so this tick is all the user gets
+    // and it has to be true: a link, or a live relay taking a member's copy.
     const sent = service.sendGroupMessage(
       msgChannel.slice("group:".length),
       msg.text,
@@ -80,14 +80,21 @@ export function transmitMessage(
       // unlike every other failure here, walking around does not fix it.
       fail();
       notice("no-group-key");
-    } else if (sent.meshLinks > 0) {
+    } else if (sent.meshLinks > 0 || sent.relayMembers > 0) {
       setStatus(msgChannel, msg.id, "sent");
+      // Only relays carried it, on the strength of an open socket. If every
+      // one refused, the copies wait for a relay and the packet for sync.
+      if (sent.meshLinks === 0) {
+        void sent.settled?.then((taken) => {
+          if (taken === 0) setStatus(msgChannel, msg.id, "queued");
+        });
+      }
     } else {
-      // Sealed but nobody in range. NOT a failure: the packet stays a gossip
-      // candidate for six hours, so the first member to come into range and
-      // ask for a sync gets it. That is the common case for a group, whose
-      // members are rarely all nearby, so failing it would paint most group
-      // messages red for something that is about to work.
+      // Sealed but nobody in range and no relay route. NOT a failure: the
+      // packet stays a gossip candidate for six hours, so the first member to
+      // come into range and ask for a sync gets it. That is the common case
+      // for a group, whose members are rarely all nearby, so failing it would
+      // paint most group messages red for something that is about to work.
       setStatus(msgChannel, msg.id, "queued");
       notice("group-queued");
     }
@@ -98,7 +105,10 @@ export function transmitMessage(
     // or a location channel on Bluetooth alone shows a sent tick.
     //
     // The row's id is the wire id, so a retry is the same message again and
-    // collapses with the first copy wherever both land.
+    // collapses with the first copy wherever both land. Not in #bluetooth,
+    // which carries no id: there a message is named by its signed fields,
+    // timestamp included, so a retry is a new message to a neighbor who
+    // already had the first.
     const sent = service.sendChannelMessage(
       msgChannel,
       msg.text,

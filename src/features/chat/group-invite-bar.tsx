@@ -19,10 +19,11 @@ import { leaveConversation } from "./leave-conversation";
 export function joinGroupInvite(channel: string): void {
   const groupIDHex = channel.slice("group:".length);
   const groups = useGroupStore.getState();
-  const name = groups.invite(groupIDHex)?.name;
-  if (name === undefined || !groups.acceptInvite(groupIDHex)) return;
+  const invite = groups.invite(groupIDHex);
+  if (invite === undefined || !groups.acceptInvite(groupIDHex)) return;
+  const { name, epoch } = invite;
   useChatStore.getState().addMessage({
-    id: `sys-group-join-${groupIDHex}`,
+    id: `sys-group-join-${groupIDHex}-${epoch}`,
     channel,
     senderID: "",
     senderNickname: "",
@@ -36,29 +37,36 @@ export function joinGroupInvite(channel: string): void {
 // Declining is leaving, so the creator's next rotation does not ask again. An
 // invite from someone who is not a contact also offers to block them, which is
 // what ends a stranger re-inviting: their pending invites go with the block.
+// "Them" is whoever sent the invite, which their session or Nostr route
+// proved, not the creator the roster names.
 function declineGroupInvite(channel: string, onDeclined: () => void): void {
+  const groupIDHex = channel.slice("group:".length);
   const invite = useGroupStore
     .getState()
-    .invite(channel.slice("group:".length));
-  const creator = invite?.members.find(
-    (m) => m.fingerprint === invite.creatorFingerprint,
+    .invites.find((i) => i.groupID === groupIDHex);
+  const inviterID = invite?.invitedBy;
+  const inviter = invite?.members.find(
+    (m) => m.fingerprint.slice(0, 16) === inviterID,
   );
   const decline = (): void => {
     leaveConversation(channel);
     onDeclined();
   };
-  if (invite === undefined || creator === undefined) {
+  if (
+    invite === undefined ||
+    inviterID === undefined ||
+    inviter === undefined
+  ) {
     decline();
     return;
   }
-  const creatorID = creator.fingerprint.slice(0, 16);
-  if (useContactsStore.getState().getContact(creatorID) !== undefined) {
+  if (useContactsStore.getState().getContact(inviterID) !== undefined) {
     decline();
     return;
   }
   showAlert(
     t("chat.group.decline_title", { name: invite.name }),
-    t("chat.group.decline_body", { name: creator.nickname }),
+    t("chat.group.decline_body", { name: inviter.nickname }),
     [
       { text: t("common.cancel"), style: "cancel" },
       { text: t("chat.group.decline"), onPress: decline },
@@ -66,11 +74,11 @@ function declineGroupInvite(channel: string, onDeclined: () => void): void {
         text: t("chat.group.decline_block"),
         style: "destructive",
         onPress: () => {
-          useBlockedStore.getState().blockPeer(creatorID);
-          getMeshService()?.forgetPeer(creatorID);
-          void dismissNotificationsFor(`dm:${creatorID}`);
+          useBlockedStore.getState().blockPeer(inviterID);
+          getMeshService()?.forgetPeer(inviterID);
+          void dismissNotificationsFor(`dm:${inviterID}`);
           for (const pending of useGroupStore.getState().invites) {
-            if (pending.creatorFingerprint === creator.fingerprint) {
+            if (pending.invitedBy === inviterID) {
               leaveConversation(groupChannel(pending.groupID));
             }
           }

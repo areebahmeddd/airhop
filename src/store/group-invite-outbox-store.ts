@@ -8,14 +8,16 @@
 // Persisted, for the same reason the DM outbox is: "they will get this when they
 // are next in range" has to survive an app restart to mean anything. In memory
 // only, closing the app would lose every owed invite and rotation, leaving the
-// creator a working group the member never learns exists. bitchat does not
-// queue these at all (ChatGroupCoordinator only sends to currently-connected
-// members and gives up), so this is deliberately better than upstream rather
-// than a divergence from it.
+// creator a working group the member never learns exists. bitchat-ios keeps
+// its owed invites and key updates across a restart too.
 //
 // The stored payload is a group state, which carries the epoch key. That is the
 // same key group-store already holds for the same group on the same device, so
 // this adds no exposure that was not already there, and panic wipe clears both.
+//
+// One storage key per peer and per relay copy. A roster change to a full
+// group owes the same state to 63 members, and a flush runs on every announce,
+// so one blob for everyone would be rewritten and reparsed whole each time.
 
 import { decodeGroupState } from "@core/mesh/rooms/group-protocol";
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
@@ -40,19 +42,30 @@ export const OWED_STATE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const MAX_PER_PEER = 8;
 
 const STORAGE_ID = "group-invite-outbox";
-const STORAGE_KEY = "owed";
+const OWED_PREFIX = "owed:";
+const RELAY_PREFIX = "relay:";
 const storage = getStorage(STORAGE_ID);
 
-type Owed = Record<string, OwedGroupState[]>;
-
-function load(): Owed {
-  const raw = storage.getString(STORAGE_KEY);
-  if (raw === undefined) return {};
+function parse<T>(raw: string | undefined): T | undefined {
+  if (raw === undefined) return undefined;
   try {
-    return JSON.parse(raw) as Owed;
+    return JSON.parse(raw) as T;
   } catch {
-    return {};
+    return undefined;
   }
+}
+
+function keysWith(prefix: string): string[] {
+  return storage.getAllKeys().filter((k) => k.startsWith(prefix));
+}
+
+function load(peerID: string): OwedGroupState[] {
+  return parse<OwedGroupState[]>(storage.getString(OWED_PREFIX + peerID)) ?? [];
+}
+
+function save(peerID: string, entries: OwedGroupState[]): void {
+  if (entries.length === 0) storage.remove(OWED_PREFIX + peerID);
+  else storage.set(OWED_PREFIX + peerID, JSON.stringify(entries));
 }
 
 function epochOf(
@@ -62,11 +75,6 @@ function epochOf(
   return state === null
     ? null
     : { groupHex: bytesToHex(state.groupID), epoch: state.epoch };
-}
-
-function save(owed: Owed): void {
-  if (Object.keys(owed).length === 0) storage.remove(STORAGE_KEY);
-  else storage.set(STORAGE_KEY, JSON.stringify(owed));
 }
 
 // Hold a state for a peer. Same (type, bytes) twice is one entry: a retry must
@@ -82,9 +90,8 @@ export function queueOwedGroupState(
   stateBytes: Uint8Array,
   nowMs: number = Date.now(),
 ): void {
-  const owed = load();
   const stateHex = bytesToHex(stateBytes);
-  const held = owed[peerID] ?? [];
+  const held = load(peerID);
   if (held.some((e) => e.type === type && e.stateHex === stateHex)) return;
   const incoming = epochOf(stateBytes);
   // The epoch of an entry for the same group, or null for any other entry.
@@ -104,8 +111,7 @@ export function queueOwedGroupState(
     return epoch === null || incoming === null || epoch >= incoming.epoch;
   });
   const next = [...kept, { type, stateHex, queuedAtMs: nowMs }];
-  owed[peerID] = next.length > MAX_PER_PEER ? next.slice(-MAX_PER_PEER) : next;
-  save(owed);
+  save(peerID, next.length > MAX_PER_PEER ? next.slice(-MAX_PER_PEER) : next);
 }
 
 // Everything still owed to a peer, oldest first, expired entries dropped. Takes
@@ -115,33 +121,80 @@ export function takeOwedGroupStates(
   peerID: string,
   nowMs: number = Date.now(),
 ): { type: number; stateBytes: Uint8Array }[] {
-  const owed = load();
-  const entries = owed[peerID];
-  if (entries === undefined || entries.length === 0) return [];
-  delete owed[peerID];
-  save(owed);
+  const entries = load(peerID);
+  if (entries.length === 0) return [];
+  save(peerID, []);
   return entries
     .filter((e) => nowMs - e.queuedAtMs < OWED_STATE_TTL_MS)
     .map((e) => ({ type: e.type, stateBytes: hexToBytes(e.stateHex) }));
 }
 
-// Drop anything past the TTL across every peer. Cheap, and worth doing on
-// startup so a device that was off for a fortnight does not carry dead states.
+// Drop anything past the TTL across every peer, so states owed to someone
+// never seen again do not outlive the week on disk.
 export function evictExpiredOwedGroupStates(nowMs: number = Date.now()): void {
-  const owed = load();
-  let changed = false;
-  for (const [peerID, entries] of Object.entries(owed)) {
+  for (const key of keysWith(OWED_PREFIX)) {
+    const peerID = key.slice(OWED_PREFIX.length);
+    const entries = load(peerID);
     const live = entries.filter(
       (e) => nowMs - e.queuedAtMs < OWED_STATE_TTL_MS,
     );
-    if (live.length === entries.length) continue;
-    changed = true;
-    if (live.length === 0) delete owed[peerID];
-    else owed[peerID] = live;
+    if (live.length !== entries.length) save(peerID, live);
   }
-  if (changed) save(owed);
+}
+
+// The Nostr copy of a state, for a member with a route there, until a relay
+// takes it. Kept beside the states under the same TTL and wipe: an invite to
+// someone reachable only over the internet would otherwise live in memory
+// alone, and a restart before a relay came up would lose it.
+export interface HeldGroupRelayCopy {
+  npub: string;
+  envelope: string;
+  heldAtMs: number;
+}
+
+// One per member of a full group, for a few groups at once.
+const MAX_RELAY_COPIES = 256;
+
+// Keyed per member and group, so a newer state replaces the one it
+// supersedes, and an older copy put back after a failed publish never
+// replaces a newer one held meanwhile. Past the cap the oldest go.
+export function holdGroupRelayCopy(
+  holdKey: string,
+  copy: HeldGroupRelayCopy,
+): void {
+  const key = RELAY_PREFIX + holdKey;
+  const held = parse<HeldGroupRelayCopy>(storage.getString(key));
+  if (held !== undefined && held.heldAtMs > copy.heldAtMs) return;
+  storage.set(key, JSON.stringify(copy));
+  const keys = keysWith(RELAY_PREFIX);
+  if (keys.length <= MAX_RELAY_COPIES) return;
+  const byAge = keys
+    .map((k) => ({
+      k,
+      at: parse<HeldGroupRelayCopy>(storage.getString(k))?.heldAtMs ?? 0,
+    }))
+    .sort((a, b) => a.at - b.at);
+  for (const { k } of byAge.slice(0, keys.length - MAX_RELAY_COPIES)) {
+    storage.remove(k);
+  }
+}
+
+// Everything held, past the TTL dropped, taken out of the store for the
+// caller to publish and put back on failure.
+export function takeGroupRelayCopies(
+  nowMs: number = Date.now(),
+): [string, HeldGroupRelayCopy][] {
+  const taken: [string, HeldGroupRelayCopy][] = [];
+  for (const key of keysWith(RELAY_PREFIX)) {
+    const copy = parse<HeldGroupRelayCopy>(storage.getString(key));
+    storage.remove(key);
+    if (copy !== undefined && nowMs - copy.heldAtMs < OWED_STATE_TTL_MS) {
+      taken.push([key.slice(RELAY_PREFIX.length), copy]);
+    }
+  }
+  return taken.sort(([, a], [, b]) => a.heldAtMs - b.heldAtMs);
 }
 
 export function clearOwedGroupStates(): void {
-  storage.remove(STORAGE_KEY);
+  storage.clearAll();
 }

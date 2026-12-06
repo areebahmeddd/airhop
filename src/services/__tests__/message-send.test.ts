@@ -10,7 +10,7 @@ type Reach = {
 };
 
 let mockDmResult = "sent";
-let mockGroupResult = { sealed: true, meshLinks: 1 };
+let mockGroupResult = { sealed: true, meshLinks: 1, relayMembers: 0 };
 let mockChannelResult: Reach = { meshLinks: 1, nostr: false, gateway: false };
 let mockMesh = true;
 
@@ -63,7 +63,7 @@ beforeEach(() => {
   useChatStore.getState().clearAll();
   mockMesh = true;
   mockDmResult = "sent";
-  mockGroupResult = { sealed: true, meshLinks: 1 };
+  mockGroupResult = { sealed: true, meshLinks: 1, relayMembers: 0 };
   mockChannelResult = { meshLinks: 1, nostr: false, gateway: false };
 });
 
@@ -93,7 +93,7 @@ describe("a DM", () => {
 
 describe("a group message", () => {
   test("fails for good once the key is gone", () => {
-    mockGroupResult = { sealed: false, meshLinks: 0 };
+    mockGroupResult = { sealed: false, meshLinks: 0, relayMembers: 0 };
     const s = send("group:aa");
     expect(s.status()).toBe("failed");
     expect(s.notices).toEqual(["no-group-key"]);
@@ -101,11 +101,18 @@ describe("a group message", () => {
   });
 
   test("waits for a member when nobody is in range", () => {
-    mockGroupResult = { sealed: true, meshLinks: 0 };
+    mockGroupResult = { sealed: true, meshLinks: 0, relayMembers: 0 };
     const s = send("group:aa");
     expect(s.status()).toBe("queued");
     expect(s.notices).toEqual(["group-queued"]);
     expect(s.failed).not.toHaveBeenCalled();
+  });
+
+  test("is sent when a relay took a member's copy", () => {
+    mockGroupResult = { sealed: true, meshLinks: 0, relayMembers: 1 };
+    const s = send("group:aa");
+    expect(s.status()).toBe("sent");
+    expect(s.notices).toEqual([]);
   });
 });
 

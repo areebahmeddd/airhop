@@ -1,46 +1,77 @@
 // Private groups: wire formats and crypto.
 //
-// Byte-compatible with bitchat GroupProtocol.swift. Two wire forms:
+// Byte-compatible with bitchat-ios's group protocol. Two wire forms:
 //
-//   Group state (creator-signed roster + epoch key) travels over Noise as a
+//   Group state (admin-signed roster + epoch key) travels over Noise as a
 //   NoisePayload of type groupInvite (0x06) or groupKeyUpdate (0x07). Every
-//   member verifies the creator's Ed25519 signature over
-//   "bitchat-group-v1" | groupID | epoch | SHA256(key) | SHA256(roster) |
-//   SHA256(name) before trusting it.
+//   member verifies the signer's Ed25519 signature (TLV 0x07) before trusting
+//   it. Which bytes it covers is decided by the state's own fields:
+//     v1 "bitchat-group-v1" | groupID | epoch | SHA256(key) | SHA256(roster) |
+//        SHA256(name), when the founder signs, is the only admin and Crew Mode
+//        is off;
+//     v2 "bitchat-group-v2" | the v1 fields | SHA256(sorted admins joined by
+//        ",") | SHA256(signer hex) | crew byte, otherwise, with TLVs 0x09 to
+//        0x0B carrying those fields.
+//   TLV 0x0C is a supplementary v3 signature that also binds the founder and
+//   the member routing map (TLV 0x08). It is checked whenever present, and a
+//   state carrying 0x08 without it is refused.
 //
 //   Group messages broadcast as MessageType.groupMessage (0x25): a cleartext
 //   groupID + epoch + nonce framing a ChaCha20-Poly1305 body. Only members
 //   holding the epoch key can open it; the inner content is Ed25519-signed by
-//   the author so a member cannot forge another member's messages.
+//   the author so a member cannot forge another member's messages. The v1
+//   signature (0x06) is mandatory; the v2 one (0x0D) also covers the nickname.
 //
-// All TLVs use a 2-byte big-endian length. ChaCha20-Poly1305 is RFC 8439
-// (12-byte nonce, 16-byte tag) with AAD = groupID || epoch(4B BE), matching
-// CryptoKit's ChaChaPoly so the two clients interoperate.
+// All TLVs use a 2-byte big-endian length and unknown types are skipped, so a
+// field bitchat-ios adds later never breaks a signature here. ChaCha20-Poly1305
+// is RFC 8439 (12-byte nonce, 16-byte tag) with AAD = groupID || epoch(4B BE),
+// matching CryptoKit's ChaChaPoly so the two clients interoperate.
 
 import { chacha20poly1305 } from "@noble/ciphers/chacha.js";
 import { equalBytes } from "@noble/ciphers/utils.js";
 import { ed25519 } from "@noble/curves/ed25519.js";
+import { schnorr } from "@noble/curves/secp256k1.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex, concatBytes, hexToBytes } from "@noble/hashes/utils.js";
 
 export const GROUP_ID_LENGTH = 16;
 export const GROUP_KEY_LENGTH = 32;
-export const GROUP_MAX_MEMBERS = 16;
-const FINGERPRINT_LENGTH = 32;
+// bitchat-ios's cap. It bounds the roster, the admin list and the routing map
+// alike.
+export const GROUP_MAX_MEMBERS = 64;
+// bitchat-ios bounds a group's name to 40 characters and 160 UTF-8 bytes. The
+// characters are grapheme clusters, which Hermes cannot count, so a received
+// name is held to the bytes and the name field to 40 UTF-16 units, which is
+// never more lenient.
+export const GROUP_NAME_MAX_CHARACTERS = 40;
+export const GROUP_NAME_MAX_BYTES = 160;
+export const GROUP_FINGERPRINT_LENGTH = 32;
+export const GROUP_SIGNATURE_LENGTH = 64;
 const SIGNING_KEY_LENGTH = 32;
+const NOSTR_PUBKEY_LENGTH = 32;
 const MAX_NICKNAME_BYTES = 64;
 const NONCE_LENGTH = 12;
 const TAG_LENGTH = 16;
 
-const STATE_DOMAIN = new TextEncoder().encode("bitchat-group-v1");
-const MSG_DOMAIN = new TextEncoder().encode("bitchat-group-msg-v1");
 const enc = new TextEncoder();
-const dec = new TextDecoder("utf-8", { fatal: false });
+// Strict, as bitchat-ios decodes every group string: a field that is not valid
+// UTF-8 is absent rather than repaired.
+const strictDec = new TextDecoder("utf-8", { fatal: true });
+
+const STATE_DOMAIN = enc.encode("bitchat-group-v1");
+const STATE_DOMAIN_V2 = enc.encode("bitchat-group-v2");
+const STATE_DOMAIN_V3 = enc.encode("bitchat-group-v3");
+const MSG_DOMAIN = enc.encode("bitchat-group-msg-v1");
+const MSG_DOMAIN_V2 = enc.encode("bitchat-group-msg-v2");
+const NOSTR_BIND_DOMAIN = enc.encode("bitchat-group-nostr-bind-v1");
 
 export interface GroupMember {
   fingerprint: string; // SHA-256 of the member's Noise static key (64 hex)
   signingKey: Uint8Array; // 32-byte Ed25519 public key
   nickname: string;
+  // 64 lowercase hex x-only Nostr key, from the admin-signed routing map
+  // (state TLV 0x08). Absent for a member with no Nostr route.
+  nostrPubkeyHex?: string;
 }
 
 export interface BitchatGroup {
@@ -49,11 +80,20 @@ export interface BitchatGroup {
   epoch: number; // u32
   members: GroupMember[];
   creatorFingerprint: string;
+  // Fingerprints allowed to sign state. Absent means the founder alone, which
+  // is every group Airhop founds.
+  adminFingerprints?: string[];
+  crewModeEnabled?: boolean;
 }
 
 export interface GroupStatePayload extends BitchatGroup {
   key: Uint8Array; // 32-byte epoch key
-  signature: Uint8Array; // 64-byte Ed25519 by the creator
+  // 64-byte Ed25519 by the signer over the v1 or v2 content (TLV 0x07).
+  signature: Uint8Array;
+  // Who signed. Absent means the founder.
+  signerFingerprint?: string;
+  // TLV 0x0C, over the v3 content.
+  signatureV3?: Uint8Array;
 }
 
 export interface GroupMessageEnvelope {
@@ -69,35 +109,52 @@ export interface GroupMessagePlaintext {
   senderNickname: string;
   timestampMs: number;
   content: string;
+  // True only when the v2 signature (0x0D) covered senderNickname. Without it
+  // any member holding the epoch key could have re-sealed the message under
+  // another name, so show the roster nickname instead.
+  nicknameVerified: boolean;
+  // The author's x-only Nostr key, present only when both directions of the
+  // binding proof (inner TLVs 0x07 to 0x09) verified.
+  senderNostrPubkeyHex?: string;
 }
 
-// ---- byte helpers ----
+// Bidirectional proof that a member's Ed25519 group signing key and x-only
+// Nostr key belong to the same person. The Ed25519 half stops another member
+// injecting a route into a message; the Schnorr half stops a member claiming
+// someone else's Nostr key.
+export interface SignedNostrBinding {
+  nostrPubkey: Uint8Array; // 32-byte x-only
+  ed25519Signature: Uint8Array; // by senderSigningKey over the binding content
+  schnorrSignature: Uint8Array; // BIP-340 by nostrPubkey over SHA256(content)
+}
 
-function u32be(value: number): Uint8Array {
+// ---- byte helpers, shared with group-key-sync ----
+
+export function encodeGroupU32(value: number): Uint8Array {
   const out = new Uint8Array(4);
   new DataView(out.buffer).setUint32(0, value >>> 0, false);
   return out;
 }
-function readU32be(v: Uint8Array): number | null {
+export function decodeGroupU32(v: Uint8Array): number | null {
   if (v.length !== 4) return null;
   return new DataView(v.buffer, v.byteOffset, 4).getUint32(0, false);
 }
-function u64be(value: number): Uint8Array {
+export function encodeGroupU64(value: number): Uint8Array {
   const out = new Uint8Array(8);
   new DataView(out.buffer).setBigUint64(0, BigInt(value), false);
   return out;
 }
-function readU64be(v: Uint8Array): number | null {
+export function decodeGroupU64(v: Uint8Array): number | null {
   if (v.length !== 8) return null;
   return Number(new DataView(v.buffer, v.byteOffset, 8).getBigUint64(0, false));
 }
 
-interface TLVField {
+interface GroupTLVField {
   type: number;
   value: Uint8Array;
 }
 
-function putTLV(type: number, value: Uint8Array): Uint8Array {
+export function putGroupTLV(type: number, value: Uint8Array): Uint8Array {
   if (value.length > 0xffff) throw new Error("group TLV value too long");
   const out = new Uint8Array(3 + value.length);
   out[0] = type;
@@ -106,8 +163,8 @@ function putTLV(type: number, value: Uint8Array): Uint8Array {
   return out;
 }
 
-function parseTLV(data: Uint8Array): TLVField[] | null {
-  const fields: TLVField[] = [];
+export function parseGroupTLV(data: Uint8Array): GroupTLVField[] | null {
+  const fields: GroupTLVField[] = [];
   let off = 0;
   const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
   while (off < data.length) {
@@ -120,6 +177,43 @@ function parseTLV(data: Uint8Array): TLVField[] | null {
     off = start + length;
   }
   return fields;
+}
+
+// Raw bytes of a hex fingerprint, or null unless it is exactly 32 bytes.
+export function groupFingerprintBytes(hex: string): Uint8Array | null {
+  const bytes = hexToBytesSafe(hex);
+  return bytes !== null && bytes.length === GROUP_FINGERPRINT_LENGTH
+    ? bytes
+    : null;
+}
+
+function hexToBytesSafe(hex: string): Uint8Array | null {
+  if (hex.length % 2 !== 0 || !/^[0-9a-fA-F]*$/.test(hex)) return null;
+  try {
+    return hexToBytes(hex);
+  } catch {
+    return null;
+  }
+}
+
+function utf8(value: Uint8Array): string | undefined {
+  try {
+    return strictDec.decode(value);
+  } catch {
+    return undefined;
+  }
+}
+
+function verifyEd25519(
+  signature: Uint8Array,
+  content: Uint8Array,
+  publicKey: Uint8Array,
+): boolean {
+  try {
+    return ed25519.verify(signature, content, publicKey);
+  } catch {
+    return false;
+  }
 }
 
 export function groupFingerprint(noiseStaticPubKey: Uint8Array): string {
@@ -143,8 +237,8 @@ export function encodeRoster(members: GroupMember[]): Uint8Array | null {
   if (members.length > GROUP_MAX_MEMBERS) return null;
   const parts: Uint8Array[] = [new Uint8Array([members.length])];
   for (const m of members) {
-    const fp = hexToBytesSafe(m.fingerprint);
-    if (fp === null || fp.length !== FINGERPRINT_LENGTH) return null;
+    const fp = groupFingerprintBytes(m.fingerprint);
+    if (fp === null) return null;
     if (m.signingKey.length !== SIGNING_KEY_LENGTH) return null;
     const nick = truncatedNickname(m.nickname);
     parts.push(fp, m.signingKey, new Uint8Array([nick.length]), nick);
@@ -159,17 +253,20 @@ export function decodeRoster(data: Uint8Array): GroupMember[] | null {
   const members: GroupMember[] = [];
   let off = 1;
   for (let i = 0; i < count; i++) {
-    const fixed = FINGERPRINT_LENGTH + SIGNING_KEY_LENGTH + 1;
+    const fixed = GROUP_FINGERPRINT_LENGTH + SIGNING_KEY_LENGTH + 1;
     if (off + fixed > data.length) return null;
-    const fingerprint = bytesToHex(data.slice(off, off + FINGERPRINT_LENGTH));
-    const signingKey = data.slice(
-      off + FINGERPRINT_LENGTH,
-      off + FINGERPRINT_LENGTH + SIGNING_KEY_LENGTH,
+    const fingerprint = bytesToHex(
+      data.slice(off, off + GROUP_FINGERPRINT_LENGTH),
     );
-    const nickLen = data[off + FINGERPRINT_LENGTH + SIGNING_KEY_LENGTH];
+    const signingKey = data.slice(
+      off + GROUP_FINGERPRINT_LENGTH,
+      off + GROUP_FINGERPRINT_LENGTH + SIGNING_KEY_LENGTH,
+    );
+    const nickLen = data[off + GROUP_FINGERPRINT_LENGTH + SIGNING_KEY_LENGTH];
     const nickStart = off + fixed;
     if (nickStart + nickLen > data.length) return null;
-    const nickname = dec.decode(data.slice(nickStart, nickStart + nickLen));
+    const nickname = utf8(data.slice(nickStart, nickStart + nickLen));
+    if (nickname === undefined) return null;
     members.push({ fingerprint, signingKey, nickname });
     off = nickStart + nickLen;
   }
@@ -177,13 +274,116 @@ export function decodeRoster(data: Uint8Array): GroupMember[] | null {
   return members;
 }
 
-function hexToBytesSafe(hex: string): Uint8Array | null {
-  if (hex.length % 2 !== 0 || !/^[0-9a-fA-F]*$/.test(hex)) return null;
-  try {
-    return hexToBytes(hex);
-  } catch {
-    return null;
+// ---- admins and member routing ----
+
+// The admin list a group signs with: the founder alone when unset or empty,
+// duplicates dropped in order, as bitchat-ios normalizes a group.
+function normalizedAdmins(group: BitchatGroup): string[] {
+  const admins =
+    group.adminFingerprints === undefined ||
+    group.adminFingerprints.length === 0
+      ? [group.creatorFingerprint]
+      : group.adminFingerprints;
+  return [...new Set(admins)];
+}
+
+export function groupAdmins(
+  group: Pick<BitchatGroup, "creatorFingerprint" | "adminFingerprints">,
+): string[] {
+  return group.adminFingerprints ?? [group.creatorFingerprint];
+}
+
+// The founder keeps admin authority whatever the list says.
+export function isGroupAdmin(
+  group: Pick<BitchatGroup, "creatorFingerprint" | "adminFingerprints">,
+  fingerprint: string,
+): boolean {
+  return (
+    fingerprint === group.creatorFingerprint ||
+    groupAdmins(group).includes(fingerprint)
+  );
+}
+
+export function groupStateSigner(
+  state: Pick<GroupStatePayload, "creatorFingerprint" | "signerFingerprint">,
+): string {
+  return state.signerFingerprint ?? state.creatorFingerprint;
+}
+
+// The admin list is compared as an ordered list, not a set: [founder] alone
+// keeps the v1 form, and any other list, even a reordered one, is v2.
+function usesV2Signing(state: GroupStatePayload): boolean {
+  const admins = groupAdmins(state);
+  return (
+    groupStateSigner(state) !== state.creatorFingerprint ||
+    admins.length !== 1 ||
+    admins[0] !== state.creatorFingerprint ||
+    state.crewModeEnabled === true
+  );
+}
+
+// [count:1][fingerprint:32]*, skipping malformed entries; null when none is
+// left, and then TLV 0x09 is left out.
+function encodeAdminFingerprints(fps: string[]): Uint8Array | null {
+  const valid = fps
+    .map(groupFingerprintBytes)
+    .filter((b): b is Uint8Array => b !== null);
+  if (valid.length === 0 || valid.length > GROUP_MAX_MEMBERS) return null;
+  return concatBytes(new Uint8Array([valid.length]), ...valid);
+}
+
+function decodeAdminFingerprints(data: Uint8Array): string[] | undefined {
+  if (data.length < 1) return undefined;
+  const count = data[0];
+  if (count === 0 || count > GROUP_MAX_MEMBERS) return undefined;
+  if (data.length !== 1 + count * GROUP_FINGERPRINT_LENGTH) return undefined;
+  const fps: string[] = [];
+  for (let i = 0; i < count; i++) {
+    const start = 1 + i * GROUP_FINGERPRINT_LENGTH;
+    fps.push(bytesToHex(data.slice(start, start + GROUP_FINGERPRINT_LENGTH)));
   }
+  return fps;
+}
+
+// [count:1][fingerprint:32 || x-only key:32]* in roster order, for members with
+// a Nostr key. The order is canonical: a receiver re-encodes from the roster
+// and refuses a map that differs, so it cannot carry a stranger or a
+// duplicate.
+function encodeMemberRouting(
+  members: readonly GroupMember[],
+): Uint8Array | null {
+  const entries: Uint8Array[] = [];
+  for (const m of members) {
+    const hex = m.nostrPubkeyHex?.toLowerCase();
+    if (hex === undefined || hex.length !== 64) continue;
+    const fp = groupFingerprintBytes(m.fingerprint);
+    const pub = hexToBytesSafe(hex);
+    if (fp === null || pub === null || pub.length !== NOSTR_PUBKEY_LENGTH) {
+      continue;
+    }
+    entries.push(fp, pub);
+  }
+  const count = entries.length / 2;
+  if (count === 0 || count > GROUP_MAX_MEMBERS) return null;
+  return concatBytes(new Uint8Array([count]), ...entries);
+}
+
+function decodeMemberRouting(data: Uint8Array): Map<string, string> | null {
+  if (data.length < 1) return null;
+  const count = data[0];
+  if (count > GROUP_MAX_MEMBERS) return null;
+  const entry = GROUP_FINGERPRINT_LENGTH + NOSTR_PUBKEY_LENGTH;
+  if (data.length !== 1 + count * entry) return null;
+  const map = new Map<string, string>();
+  for (let i = 0; i < count; i++) {
+    const start = 1 + i * entry;
+    const fpEnd = start + GROUP_FINGERPRINT_LENGTH;
+    map.set(
+      bytesToHex(data.slice(start, fpEnd)),
+      bytesToHex(data.slice(fpEnd, start + entry)),
+    );
+  }
+  return map;
 }
 
 // ---- group state (invite / key update) ----
@@ -196,6 +396,11 @@ enum StateField {
   ROSTER = 0x05,
   CREATOR_FINGERPRINT = 0x06,
   SIGNATURE = 0x07,
+  MEMBER_ROUTING = 0x08,
+  ADMIN_FINGERPRINTS = 0x09,
+  SIGNER_FINGERPRINT = 0x0a,
+  CREW_MODE = 0x0b,
+  SIGNATURE_V3 = 0x0c,
 }
 
 export function groupStateSigningContent(
@@ -208,76 +413,300 @@ export function groupStateSigningContent(
   return concatBytes(
     STATE_DOMAIN,
     groupID,
-    u32be(epoch),
+    encodeGroupU32(epoch),
     sha256(key),
     sha256(rosterBlob),
     sha256(enc.encode(name)),
   );
 }
 
+// The admin list hashes as the sorted hex strings joined by ",", and the
+// signer as its hex string, not raw bytes.
+function hashAdmins(adminFingerprints: readonly string[]): Uint8Array {
+  return sha256(enc.encode([...adminFingerprints].sort().join(",")));
+}
+
+function groupStateSigningContentV2(
+  groupID: Uint8Array,
+  epoch: number,
+  key: Uint8Array,
+  rosterBlob: Uint8Array,
+  name: string,
+  adminFingerprints: readonly string[],
+  signerFingerprint: string,
+  crewModeEnabled: boolean,
+): Uint8Array {
+  return concatBytes(
+    STATE_DOMAIN_V2,
+    groupID,
+    encodeGroupU32(epoch),
+    sha256(key),
+    sha256(rosterBlob),
+    sha256(enc.encode(name)),
+    hashAdmins(adminFingerprints),
+    sha256(enc.encode(signerFingerprint)),
+    new Uint8Array([crewModeEnabled ? 0x01 : 0x00]),
+  );
+}
+
+// A state with no routing map hashes the empty string in its place.
+function groupStateSigningContentV3(
+  groupID: Uint8Array,
+  epoch: number,
+  key: Uint8Array,
+  rosterBlob: Uint8Array,
+  name: string,
+  creatorFingerprint: string,
+  adminFingerprints: readonly string[],
+  signerFingerprint: string,
+  crewModeEnabled: boolean,
+  memberRoutingBlob: Uint8Array | null,
+): Uint8Array {
+  return concatBytes(
+    STATE_DOMAIN_V3,
+    groupID,
+    encodeGroupU32(epoch),
+    sha256(key),
+    sha256(rosterBlob),
+    sha256(enc.encode(name)),
+    sha256(enc.encode(creatorFingerprint)),
+    hashAdmins(adminFingerprints),
+    sha256(enc.encode(signerFingerprint)),
+    new Uint8Array([crewModeEnabled ? 0x01 : 0x00]),
+    sha256(memberRoutingBlob ?? new Uint8Array(0)),
+  );
+}
+
+function legacySigningContent(
+  state: GroupStatePayload,
+  rosterBlob: Uint8Array,
+): Uint8Array {
+  if (!usesV2Signing(state)) {
+    return groupStateSigningContent(
+      state.groupID,
+      state.epoch,
+      state.key,
+      rosterBlob,
+      state.name,
+    );
+  }
+  return groupStateSigningContentV2(
+    state.groupID,
+    state.epoch,
+    state.key,
+    rosterBlob,
+    state.name,
+    groupAdmins(state),
+    groupStateSigner(state),
+    state.crewModeEnabled === true,
+  );
+}
+
+function v3SigningContent(
+  state: GroupStatePayload,
+  rosterBlob: Uint8Array,
+  routingBlob: Uint8Array | null,
+): Uint8Array {
+  return groupStateSigningContentV3(
+    state.groupID,
+    state.epoch,
+    state.key,
+    rosterBlob,
+    state.name,
+    state.creatorFingerprint,
+    groupAdmins(state),
+    groupStateSigner(state),
+    state.crewModeEnabled === true,
+    routingBlob,
+  );
+}
+
+// Sign a state as `signerFingerprint` (the founder by default). TLV 0x07 takes
+// the v1 or v2 form exactly as bitchat-ios picks it. bitchat-ios also adds a
+// v3 signature (0x0C) to every state; Airhop adds one only when a member
+// carries a Nostr key, so 0x08 goes out with it, and a founder-only mesh group
+// keeps the v1 bytes every client has always verified.
 export function signGroupState(
   group: BitchatGroup,
   key: Uint8Array,
   signingPrivKey: Uint8Array,
+  signerFingerprint: string = group.creatorFingerprint,
 ): GroupStatePayload | null {
   const rosterBlob = encodeRoster(group.members);
   if (rosterBlob === null) return null;
-  const content = groupStateSigningContent(
-    group.groupID,
-    group.epoch,
+  const draft: GroupStatePayload = {
+    ...group,
+    adminFingerprints: normalizedAdmins(group),
+    crewModeEnabled: group.crewModeEnabled === true,
+    signerFingerprint,
     key,
-    rosterBlob,
-    group.name,
+    signature: new Uint8Array(0),
+  };
+  const signature = ed25519.sign(
+    legacySigningContent(draft, rosterBlob),
+    signingPrivKey,
   );
-  const signature = ed25519.sign(content, signingPrivKey);
-  return { ...group, key, signature };
+  const routingBlob = encodeMemberRouting(group.members);
+  if (routingBlob === null) return { ...draft, signature };
+  const signatureV3 = ed25519.sign(
+    v3SigningContent(draft, rosterBlob, routingBlob),
+    signingPrivKey,
+  );
+  return { ...draft, signature, signatureV3 };
 }
 
-export function verifyGroupState(payload: GroupStatePayload): boolean {
+export interface GroupStateVerifyOptions {
+  // For a group already held: the admins it pins (founder included). The
+  // signer must be one of them, whatever the incoming state lists.
+  authorizedAdmins?: readonly string[];
+  // For a group already held: the signer's signing key from the stored
+  // roster, which the incoming roster must repeat.
+  pinnedSignerSigningKey?: Uint8Array;
+}
+
+// The signature check alone: the signer is in the roster and an admin, 0x07
+// verifies under the v1 or v2 content, and 0x0C verifies whenever it is
+// present or the roster carries routing. Whether the Noise sender may send
+// this is verifyGroupStateFromSender's question.
+export function verifyGroupState(
+  payload: GroupStatePayload,
+  opts: GroupStateVerifyOptions = {},
+): boolean {
   if (payload.members.length > GROUP_MAX_MEMBERS) return false;
-  const creator = payload.members.find(
-    (m) => m.fingerprint === payload.creatorFingerprint,
+  const signerFingerprint = groupStateSigner(payload);
+  const signer = payload.members.find(
+    (m) => m.fingerprint === signerFingerprint,
   );
-  if (creator === undefined) return false;
+  if (signer === undefined) return false;
   const rosterBlob = encodeRoster(payload.members);
   if (rosterBlob === null) return false;
-  const content = groupStateSigningContent(
-    payload.groupID,
-    payload.epoch,
-    payload.key,
-    rosterBlob,
-    payload.name,
-  );
-  try {
-    return ed25519.verify(payload.signature, content, creator.signingKey);
-  } catch {
+  if (opts.authorizedAdmins !== undefined) {
+    if (!opts.authorizedAdmins.includes(signerFingerprint)) return false;
+  } else if (!isGroupAdmin(payload, signerFingerprint)) {
     return false;
   }
+  let verificationKey = signer.signingKey;
+  if (opts.pinnedSignerSigningKey !== undefined) {
+    if (!equalBytes(signer.signingKey, opts.pinnedSignerSigningKey)) {
+      return false;
+    }
+    verificationKey = opts.pinnedSignerSigningKey;
+  }
+  if (
+    !verifyEd25519(
+      payload.signature,
+      legacySigningContent(payload, rosterBlob),
+      verificationKey,
+    )
+  ) {
+    return false;
+  }
+  const routingBlob = encodeMemberRouting(payload.members);
+  if (routingBlob === null && payload.signatureV3 === undefined) return true;
+  if (payload.signatureV3?.length !== GROUP_SIGNATURE_LENGTH) return false;
+  return verifyEd25519(
+    payload.signatureV3,
+    v3SigningContent(payload, rosterBlob, routingBlob),
+    verificationKey,
+  );
 }
 
+// What we already pin for a group: one we hold, or a pending invite.
+export interface HeldGroupAuthority {
+  creatorFingerprint: string;
+  adminFingerprints?: readonly string[];
+  members: readonly GroupMember[];
+}
+
+// Whether the Noise-authenticated sender may hand us this state, then whether
+// its signature holds. The rules bitchat-ios applies on receipt:
+//   - the sender is the signer named in the state;
+//   - for a group we hold, the signer is an admin we already pin (founder
+//     included) and keeps the signing key our stored roster gives it, so a
+//     state cannot promote its own signer;
+//   - for a first contact, the signer is the founder or an admin the state
+//     itself lists.
+// The founder pin, the epoch and the removal branch follow in
+// groupStateAction, which must still run after this.
+export function verifyGroupStateFromSender(
+  state: GroupStatePayload,
+  senderFingerprint: string,
+  held?: HeldGroupAuthority,
+): boolean {
+  const signerFingerprint = groupStateSigner(state);
+  if (senderFingerprint !== signerFingerprint) return false;
+  if (held === undefined) {
+    return (
+      isGroupAdmin(state, signerFingerprint) && verifyGroupState(state, {})
+    );
+  }
+  const authorizedAdmins = [
+    held.creatorFingerprint,
+    ...(held.adminFingerprints ?? []),
+  ];
+  if (!authorizedAdmins.includes(signerFingerprint)) return false;
+  const storedSigner = held.members.find(
+    (m) => m.fingerprint === signerFingerprint,
+  );
+  if (storedSigner === undefined) return false;
+  return verifyGroupState(state, {
+    authorizedAdmins,
+    pinnedSignerSigningKey: storedSigner.signingKey,
+  });
+}
+
+// TLVs in bitchat-ios order: the v1 fields and 0x07, then 0x08 when a member
+// has a Nostr key, then 0x09 to 0x0B for a v2 state, then 0x0C.
 export function encodeGroupState(
   payload: GroupStatePayload,
 ): Uint8Array | null {
   const rosterBlob = encodeRoster(payload.members);
-  const fp = hexToBytesSafe(payload.creatorFingerprint);
-  if (rosterBlob === null || fp === null || fp.length !== 32) return null;
+  const fp = groupFingerprintBytes(payload.creatorFingerprint);
+  if (rosterBlob === null || fp === null) return null;
   try {
-    return concatBytes(
-      putTLV(StateField.GROUP_ID, payload.groupID),
-      putTLV(StateField.NAME, enc.encode(payload.name)),
-      putTLV(StateField.KEY, payload.key),
-      putTLV(StateField.EPOCH, u32be(payload.epoch)),
-      putTLV(StateField.ROSTER, rosterBlob),
-      putTLV(StateField.CREATOR_FINGERPRINT, fp),
-      putTLV(StateField.SIGNATURE, payload.signature),
-    );
+    const parts = [
+      putGroupTLV(StateField.GROUP_ID, payload.groupID),
+      putGroupTLV(StateField.NAME, enc.encode(payload.name)),
+      putGroupTLV(StateField.KEY, payload.key),
+      putGroupTLV(StateField.EPOCH, encodeGroupU32(payload.epoch)),
+      putGroupTLV(StateField.ROSTER, rosterBlob),
+      putGroupTLV(StateField.CREATOR_FINGERPRINT, fp),
+      putGroupTLV(StateField.SIGNATURE, payload.signature),
+    ];
+    const routingBlob = encodeMemberRouting(payload.members);
+    if (routingBlob !== null) {
+      parts.push(putGroupTLV(StateField.MEMBER_ROUTING, routingBlob));
+    }
+    if (usesV2Signing(payload)) {
+      const admins = encodeAdminFingerprints(groupAdmins(payload));
+      if (admins !== null) {
+        parts.push(putGroupTLV(StateField.ADMIN_FINGERPRINTS, admins));
+      }
+      const signer = groupFingerprintBytes(groupStateSigner(payload));
+      if (signer !== null) {
+        parts.push(putGroupTLV(StateField.SIGNER_FINGERPRINT, signer));
+      }
+      parts.push(
+        putGroupTLV(
+          StateField.CREW_MODE,
+          new Uint8Array([payload.crewModeEnabled === true ? 0x01 : 0x00]),
+        ),
+      );
+    }
+    if (payload.signatureV3?.length === GROUP_SIGNATURE_LENGTH) {
+      parts.push(putGroupTLV(StateField.SIGNATURE_V3, payload.signatureV3));
+    }
+    return concatBytes(...parts);
   } catch {
     return null;
   }
 }
 
+// Decodes every field bitchat-ios sends. A decoded state always carries
+// adminFingerprints, signerFingerprint and crewModeEnabled, defaulted to the
+// founder-only v1 values when the wire leaves them out.
 export function decodeGroupState(data: Uint8Array): GroupStatePayload | null {
-  const fields = parseTLV(data);
+  const fields = parseGroupTLV(data);
   if (fields === null) return null;
   let groupID: Uint8Array | undefined;
   let name: string | undefined;
@@ -286,6 +715,12 @@ export function decodeGroupState(data: Uint8Array): GroupStatePayload | null {
   let members: GroupMember[] | null | undefined;
   let creatorFingerprint: string | undefined;
   let signature: Uint8Array | undefined;
+  let signatureV3: Uint8Array | undefined;
+  let rawMemberRouting: Uint8Array | undefined;
+  let routing = new Map<string, string>();
+  let adminFingerprints: string[] | undefined;
+  let signerFingerprint: string | undefined;
+  let crewModeEnabled = false;
 
   for (const { type, value } of fields) {
     switch (type) {
@@ -293,22 +728,52 @@ export function decodeGroupState(data: Uint8Array): GroupStatePayload | null {
         if (value.length === GROUP_ID_LENGTH) groupID = value;
         break;
       case StateField.NAME:
-        name = dec.decode(value);
+        name = utf8(value);
         break;
       case StateField.KEY:
         if (value.length === GROUP_KEY_LENGTH) key = value;
         break;
       case StateField.EPOCH:
-        epoch = readU32be(value);
+        epoch = decodeGroupU32(value);
         break;
       case StateField.ROSTER:
         members = decodeRoster(value);
         break;
       case StateField.CREATOR_FINGERPRINT:
-        if (value.length === 32) creatorFingerprint = bytesToHex(value);
+        if (value.length === GROUP_FINGERPRINT_LENGTH) {
+          creatorFingerprint = bytesToHex(value);
+        }
         break;
       case StateField.SIGNATURE:
-        if (value.length === 64) signature = value;
+        if (value.length === GROUP_SIGNATURE_LENGTH) signature = value;
+        break;
+      case StateField.MEMBER_ROUTING: {
+        if (rawMemberRouting !== undefined) return null;
+        const decoded = decodeMemberRouting(value);
+        if (decoded === null || decoded.size === 0) return null;
+        rawMemberRouting = value;
+        routing = decoded;
+        break;
+      }
+      case StateField.ADMIN_FINGERPRINTS:
+        adminFingerprints = decodeAdminFingerprints(value);
+        break;
+      case StateField.SIGNER_FINGERPRINT:
+        if (value.length === GROUP_FINGERPRINT_LENGTH) {
+          signerFingerprint = bytesToHex(value);
+        }
+        break;
+      case StateField.CREW_MODE:
+        if (value.length === 1) crewModeEnabled = value[0] === 0x01;
+        break;
+      case StateField.SIGNATURE_V3:
+        if (
+          value.length !== GROUP_SIGNATURE_LENGTH ||
+          signatureV3 !== undefined
+        ) {
+          return null;
+        }
+        signatureV3 = value;
         break;
       default:
         break;
@@ -328,7 +793,35 @@ export function decodeGroupState(data: Uint8Array): GroupStatePayload | null {
   ) {
     return null;
   }
-  return { groupID, name, key, epoch, members, creatorFingerprint, signature };
+  if (rawMemberRouting !== undefined) {
+    for (const m of members) {
+      const pub = routing.get(m.fingerprint);
+      if (pub !== undefined) m.nostrPubkeyHex = pub;
+    }
+    // Only a canonical map binds: one entry per roster member, in roster
+    // order, and never without the v3 signature that covers it.
+    const canonical = encodeMemberRouting(members);
+    if (
+      canonical === null ||
+      !equalBytes(canonical, rawMemberRouting) ||
+      signatureV3 === undefined
+    ) {
+      return null;
+    }
+  }
+  return {
+    groupID,
+    name,
+    key,
+    epoch,
+    members,
+    creatorFingerprint,
+    adminFingerprints: adminFingerprints ?? [creatorFingerprint],
+    signerFingerprint: signerFingerprint ?? creatorFingerprint,
+    crewModeEnabled,
+    signature,
+    ...(signatureV3 === undefined ? {} : { signatureV3 }),
+  };
 }
 
 // ---- group message envelope (0x25) ----
@@ -342,17 +835,17 @@ enum EnvField {
 
 export function encodeGroupEnvelope(env: GroupMessageEnvelope): Uint8Array {
   return concatBytes(
-    putTLV(EnvField.GROUP_ID, env.groupID),
-    putTLV(EnvField.EPOCH, u32be(env.epoch)),
-    putTLV(EnvField.NONCE, env.nonce),
-    putTLV(EnvField.CIPHERTEXT, env.ciphertext),
+    putGroupTLV(EnvField.GROUP_ID, env.groupID),
+    putGroupTLV(EnvField.EPOCH, encodeGroupU32(env.epoch)),
+    putGroupTLV(EnvField.NONCE, env.nonce),
+    putGroupTLV(EnvField.CIPHERTEXT, env.ciphertext),
   );
 }
 
 export function decodeGroupEnvelope(
   data: Uint8Array,
 ): GroupMessageEnvelope | null {
-  const fields = parseTLV(data);
+  const fields = parseGroupTLV(data);
   if (fields === null) return null;
   let groupID: Uint8Array | undefined;
   let epoch: number | null | undefined;
@@ -364,7 +857,7 @@ export function decodeGroupEnvelope(
         if (value.length === GROUP_ID_LENGTH) groupID = value;
         break;
       case EnvField.EPOCH:
-        epoch = readU32be(value);
+        epoch = decodeGroupU32(value);
         break;
       case EnvField.NONCE:
         if (value.length === NONCE_LENGTH) nonce = value;
@@ -388,8 +881,72 @@ export function decodeGroupEnvelope(
   return { groupID, epoch, nonce, ciphertext };
 }
 
+// ---- member Nostr binding ----
+
+function groupNostrBindingContent(
+  senderSigningKey: Uint8Array,
+  nostrPubkey: Uint8Array,
+): Uint8Array {
+  return concatBytes(NOSTR_BIND_DOMAIN, senderSigningKey, nostrPubkey);
+}
+
+// The proof a member attaches to its sealed messages so the group learns its
+// Nostr route. Both private keys stay with the caller.
+export function makeSignedNostrBinding(
+  senderSigningKey: Uint8Array,
+  senderSigningPrivKey: Uint8Array,
+  nostrSecretKey: Uint8Array,
+): SignedNostrBinding | null {
+  if (senderSigningKey.length !== SIGNING_KEY_LENGTH) return null;
+  let nostrPubkey: Uint8Array;
+  try {
+    nostrPubkey = schnorr.getPublicKey(nostrSecretKey);
+  } catch {
+    return null;
+  }
+  const content = groupNostrBindingContent(senderSigningKey, nostrPubkey);
+  const ed25519Signature = ed25519.sign(content, senderSigningPrivKey);
+  const schnorrSignature = schnorr.sign(
+    sha256(content),
+    nostrSecretKey,
+    crypto.getRandomValues(new Uint8Array(32)),
+  );
+  return { nostrPubkey, ed25519Signature, schnorrSignature };
+}
+
+export function verifySignedNostrBinding(
+  binding: SignedNostrBinding,
+  senderSigningKey: Uint8Array,
+): boolean {
+  if (
+    senderSigningKey.length !== SIGNING_KEY_LENGTH ||
+    binding.nostrPubkey.length !== NOSTR_PUBKEY_LENGTH ||
+    binding.ed25519Signature.length !== GROUP_SIGNATURE_LENGTH ||
+    binding.schnorrSignature.length !== GROUP_SIGNATURE_LENGTH
+  ) {
+    return false;
+  }
+  const content = groupNostrBindingContent(
+    senderSigningKey,
+    binding.nostrPubkey,
+  );
+  if (!verifyEd25519(binding.ed25519Signature, content, senderSigningKey)) {
+    return false;
+  }
+  try {
+    return schnorr.verify(
+      binding.schnorrSignature,
+      sha256(content),
+      binding.nostrPubkey,
+    );
+  } catch {
+    return false;
+  }
+}
+
 // ---- message crypto ----
 
+// 0x0A to 0x0C are bitchat-ios Crew Radar telemetry, which Airhop skips.
 enum InnerField {
   MESSAGE_ID = 0x01,
   SENDER_SIGNING_KEY = 0x02,
@@ -397,6 +954,10 @@ enum InnerField {
   TIMESTAMP = 0x04,
   CONTENT = 0x05,
   SIGNATURE = 0x06,
+  SENDER_NOSTR_PUBKEY = 0x07,
+  SENDER_NOSTR_SIGNING_SIG = 0x08,
+  SENDER_NOSTR_SCHNORR_SIG = 0x09,
+  SIGNATURE_V2 = 0x0d,
 }
 
 export function groupMessageSigningContent(
@@ -409,20 +970,48 @@ export function groupMessageSigningContent(
   return concatBytes(
     MSG_DOMAIN,
     groupID,
-    u32be(epoch),
+    encodeGroupU32(epoch),
     enc.encode(messageID),
-    u64be(timestampMs),
+    encodeGroupU64(timestampMs),
     enc.encode(content),
   );
 }
 
-// Seal a group message into a 0x25 payload. Returns null on encode failure.
+function lengthPrefixed(bytes: Uint8Array): Uint8Array {
+  return concatBytes(encodeGroupU32(bytes.length), bytes);
+}
+
+// v2 binds the nickname and prefixes every variable field with a u32 length,
+// so neither the name nor a field boundary can shift under one signature.
+function groupMessageSigningContentV2(
+  groupID: Uint8Array,
+  epoch: number,
+  messageID: string,
+  senderNickname: string,
+  timestampMs: number,
+  content: string,
+): Uint8Array {
+  return concatBytes(
+    MSG_DOMAIN_V2,
+    groupID,
+    encodeGroupU32(epoch),
+    lengthPrefixed(enc.encode(messageID)),
+    lengthPrefixed(enc.encode(senderNickname)),
+    encodeGroupU64(timestampMs),
+    lengthPrefixed(enc.encode(content)),
+  );
+}
+
+// Seal a group message into a 0x25 payload, signed v1 (0x06) and v2 (0x0D) as
+// bitchat-ios always does, with the Nostr binding when one is given.
+// Returns null on encode failure.
 export function sealGroupMessage(args: {
   content: string;
   messageID: string;
   senderNickname: string;
   senderSigningKey: Uint8Array;
   senderSigningPrivKey: Uint8Array;
+  senderNostrBinding?: SignedNostrBinding;
   timestampMs: number;
   groupID: Uint8Array;
   epoch: number;
@@ -438,21 +1027,53 @@ export function sealGroupMessage(args: {
     ),
     args.senderSigningPrivKey,
   );
+  const signatureV2 = ed25519.sign(
+    groupMessageSigningContentV2(
+      args.groupID,
+      args.epoch,
+      args.messageID,
+      args.senderNickname,
+      args.timestampMs,
+      args.content,
+    ),
+    args.senderSigningPrivKey,
+  );
   let inner: Uint8Array;
   try {
-    inner = concatBytes(
-      putTLV(InnerField.MESSAGE_ID, enc.encode(args.messageID)),
-      putTLV(InnerField.SENDER_SIGNING_KEY, args.senderSigningKey),
-      putTLV(InnerField.SENDER_NICKNAME, enc.encode(args.senderNickname)),
-      putTLV(InnerField.TIMESTAMP, u64be(args.timestampMs)),
-      putTLV(InnerField.CONTENT, enc.encode(args.content)),
-      putTLV(InnerField.SIGNATURE, signature),
-    );
+    const parts = [
+      putGroupTLV(InnerField.MESSAGE_ID, enc.encode(args.messageID)),
+      putGroupTLV(InnerField.SENDER_SIGNING_KEY, args.senderSigningKey),
+      putGroupTLV(InnerField.SENDER_NICKNAME, enc.encode(args.senderNickname)),
+      putGroupTLV(InnerField.TIMESTAMP, encodeGroupU64(args.timestampMs)),
+      putGroupTLV(InnerField.CONTENT, enc.encode(args.content)),
+      putGroupTLV(InnerField.SIGNATURE, signature),
+      putGroupTLV(InnerField.SIGNATURE_V2, signatureV2),
+    ];
+    const binding = args.senderNostrBinding;
+    if (
+      binding !== undefined &&
+      binding.nostrPubkey.length === NOSTR_PUBKEY_LENGTH &&
+      binding.ed25519Signature.length === GROUP_SIGNATURE_LENGTH &&
+      binding.schnorrSignature.length === GROUP_SIGNATURE_LENGTH
+    ) {
+      parts.push(
+        putGroupTLV(InnerField.SENDER_NOSTR_PUBKEY, binding.nostrPubkey),
+        putGroupTLV(
+          InnerField.SENDER_NOSTR_SIGNING_SIG,
+          binding.ed25519Signature,
+        ),
+        putGroupTLV(
+          InnerField.SENDER_NOSTR_SCHNORR_SIG,
+          binding.schnorrSignature,
+        ),
+      );
+    }
+    inner = concatBytes(...parts);
   } catch {
     return null;
   }
   const nonce = crypto.getRandomValues(new Uint8Array(NONCE_LENGTH));
-  const aad = concatBytes(args.groupID, u32be(args.epoch));
+  const aad = concatBytes(args.groupID, encodeGroupU32(args.epoch));
   const ciphertext = chacha20poly1305(args.key, nonce, aad).encrypt(inner);
   return encodeGroupEnvelope({
     groupID: args.groupID,
@@ -464,20 +1085,21 @@ export function sealGroupMessage(args: {
 
 // Open + verify a group message envelope with the epoch key. Roster membership
 // of the sender is the CALLER's check; this only proves the author holds
-// senderSigningKey. Returns null on any failure.
+// senderSigningKey. The v1 signature is required and the v2 one must verify
+// when present. Returns null on any failure.
 export function openGroupMessage(
   env: GroupMessageEnvelope,
   key: Uint8Array,
 ): GroupMessagePlaintext | null {
   if (env.ciphertext.length <= TAG_LENGTH) return null;
-  const aad = concatBytes(env.groupID, u32be(env.epoch));
+  const aad = concatBytes(env.groupID, encodeGroupU32(env.epoch));
   let inner: Uint8Array;
   try {
     inner = chacha20poly1305(key, env.nonce, aad).decrypt(env.ciphertext);
   } catch {
     return null;
   }
-  const fields = parseTLV(inner);
+  const fields = parseGroupTLV(inner);
   if (fields === null) return null;
   let messageID: string | undefined;
   let senderSigningKey: Uint8Array | undefined;
@@ -485,25 +1107,41 @@ export function openGroupMessage(
   let timestampMs: number | null | undefined;
   let content: string | undefined;
   let signature: Uint8Array | undefined;
+  let signatureV2: Uint8Array | undefined;
+  let nostrPubkey: Uint8Array | undefined;
+  let nostrSigningSig: Uint8Array | undefined;
+  let nostrSchnorrSig: Uint8Array | undefined;
   for (const { type, value } of fields) {
     switch (type) {
       case InnerField.MESSAGE_ID:
-        messageID = dec.decode(value);
+        messageID = utf8(value);
         break;
       case InnerField.SENDER_SIGNING_KEY:
-        if (value.length === 32) senderSigningKey = value;
+        if (value.length === SIGNING_KEY_LENGTH) senderSigningKey = value;
         break;
       case InnerField.SENDER_NICKNAME:
-        senderNickname = dec.decode(value);
+        senderNickname = utf8(value);
         break;
       case InnerField.TIMESTAMP:
-        timestampMs = readU64be(value);
+        timestampMs = decodeGroupU64(value);
         break;
       case InnerField.CONTENT:
-        content = dec.decode(value);
+        content = utf8(value);
         break;
       case InnerField.SIGNATURE:
-        if (value.length === 64) signature = value;
+        if (value.length === GROUP_SIGNATURE_LENGTH) signature = value;
+        break;
+      case InnerField.SIGNATURE_V2:
+        if (value.length === GROUP_SIGNATURE_LENGTH) signatureV2 = value;
+        break;
+      case InnerField.SENDER_NOSTR_PUBKEY:
+        if (value.length === NOSTR_PUBKEY_LENGTH) nostrPubkey = value;
+        break;
+      case InnerField.SENDER_NOSTR_SIGNING_SIG:
+        if (value.length === GROUP_SIGNATURE_LENGTH) nostrSigningSig = value;
+        break;
+      case InnerField.SENDER_NOSTR_SCHNORR_SIG:
+        if (value.length === GROUP_SIGNATURE_LENGTH) nostrSchnorrSig = value;
         break;
       default:
         break;
@@ -528,13 +1166,47 @@ export function openGroupMessage(
     timestampMs,
     content,
   );
-  try {
-    if (!ed25519.verify(signature, signingContent, senderSigningKey))
+  if (!verifyEd25519(signature, signingContent, senderSigningKey)) return null;
+  if (signatureV2 !== undefined) {
+    const signingContentV2 = groupMessageSigningContentV2(
+      env.groupID,
+      env.epoch,
+      messageID,
+      senderNickname,
+      timestampMs,
+      content,
+    );
+    if (!verifyEd25519(signatureV2, signingContentV2, senderSigningKey)) {
       return null;
-  } catch {
-    return null;
+    }
   }
-  return { messageID, senderSigningKey, senderNickname, timestampMs, content };
+  // A binding that fails either half is dropped, not the message: the route
+  // is simply not learned.
+  let senderNostrPubkeyHex: string | undefined;
+  if (
+    nostrPubkey !== undefined &&
+    nostrSigningSig !== undefined &&
+    nostrSchnorrSig !== undefined &&
+    verifySignedNostrBinding(
+      {
+        nostrPubkey,
+        ed25519Signature: nostrSigningSig,
+        schnorrSignature: nostrSchnorrSig,
+      },
+      senderSigningKey,
+    )
+  ) {
+    senderNostrPubkeyHex = bytesToHex(nostrPubkey);
+  }
+  return {
+    messageID,
+    senderSigningKey,
+    senderNickname,
+    timestampMs,
+    content,
+    nicknameVerified: signatureV2 !== undefined,
+    ...(senderNostrPubkeyHex === undefined ? {} : { senderNostrPubkeyHex }),
+  };
 }
 
 export function newGroupID(): Uint8Array {
@@ -547,8 +1219,8 @@ export function newGroupKey(): Uint8Array {
 
 // ---- Applying an inbound group state ----
 
-// What to do with a creator-signed group state that has already passed
-// signature verification and the sender-is-creator check.
+// What to do with a group state that has already passed
+// verifyGroupStateFromSender.
 //
 // Pure, because the bug it prevents is one of ordering rather than of any
 // single check, and the ordering is what the tests pin.
@@ -561,8 +1233,19 @@ export interface GroupStateContext {
   // That creator's signing key and the epoch we hold, for the same group.
   heldCreatorSigningKey?: Uint8Array;
   heldEpoch?: number;
+  // The epoch key we hold, to settle two admins rotating to the same epoch.
+  heldKey?: Uint8Array;
   // Our own group fingerprint, to find ourselves in the roster.
   myFingerprint: string;
+}
+
+// Byte-wise lexicographic order, as Swift's lexicographicallyPrecedes.
+function precedes(a: Uint8Array, b: Uint8Array): boolean {
+  const n = Math.min(a.length, b.length);
+  for (let i = 0; i < n; i++) {
+    if (a[i] !== b[i]) return a[i] < b[i];
+  }
+  return a.length < b.length;
 }
 
 // Decide what an inbound state means for us. The order is the security
@@ -571,11 +1254,13 @@ export interface GroupStateContext {
 //   1. Creator first, by fingerprint and by signing key. Everything the caller
 //      checked is satisfied by an attacker who names themselves creator:
 //      verifyGroupState looks the signing key up inside the roster it is
-//      verifying, and the sender-is-creator test then passes because they are
+//      verifying, and the sender-is-signer test then passes because they are
 //      the peer they named. Neither says anything about the group we hold.
 //   2. Then staleness. An older epoch, even from the real creator, would
-//      otherwise replay a past roster, including one that dropped us.
-//   3. Then removal. A roster that omits us is the creator dropping us.
+//      otherwise replay a past roster, including one that dropped us. Two
+//      co-admins rotating to the same epoch make different keys; the smaller
+//      key wins, so every member converges whatever the arrival order.
+//   3. Then removal. A roster that omits us is an admin dropping us.
 //   4. Then apply.
 //
 // Running 3 before 1 gives a silent eviction primitive. A group ID rides in the
@@ -584,7 +1269,8 @@ export interface GroupStateContext {
 // omits the victim, and the victim's client would destroy its own key and drop
 // the room. bitchat-ios checks in the same order.
 export function groupStateAction(
-  state: Pick<GroupStatePayload, "creatorFingerprint" | "members" | "epoch">,
+  state: Pick<GroupStatePayload, "creatorFingerprint" | "members" | "epoch"> &
+    Partial<Pick<GroupStatePayload, "key">>,
   ctx: GroupStateContext,
 ): GroupStateAction {
   if (
@@ -605,6 +1291,16 @@ export function groupStateAction(
     }
   }
   if (ctx.heldEpoch !== undefined && state.epoch < ctx.heldEpoch) {
+    return "reject";
+  }
+  if (
+    ctx.heldEpoch !== undefined &&
+    state.epoch === ctx.heldEpoch &&
+    ctx.heldKey !== undefined &&
+    state.key !== undefined &&
+    !equalBytes(state.key, ctx.heldKey) &&
+    !precedes(state.key, ctx.heldKey)
+  ) {
     return "reject";
   }
   if (!state.members.some((m) => m.fingerprint === ctx.myFingerprint)) {

@@ -14,7 +14,11 @@ import {
 import { ed25519, x25519 } from "@noble/curves/ed25519.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { createMMKV } from "react-native-mmkv";
-import { groupChannel, useGroupStore } from "../group-store";
+import {
+  RETIRED_KEY_TTL_MS,
+  groupChannel,
+  useGroupStore,
+} from "../group-store";
 
 function member(nick: string): { member: GroupMember; signPriv: Uint8Array } {
   const signPriv = ed25519.utils.randomSecretKey();
@@ -33,7 +37,7 @@ function member(nick: string): { member: GroupMember; signPriv: Uint8Array } {
 
 describe("group store", () => {
   beforeEach(() => {
-    useGroupStore.setState({ groups: [], left: [], invites: [] });
+    useGroupStore.setState({ groups: [], left: {}, invites: [] });
     createMMKV({ id: "group-store" }).clearAll();
   });
 
@@ -270,10 +274,17 @@ describe("group store", () => {
       };
     }
 
+    // Who the invite came from: the peer whose session (or Nostr route)
+    // carried it.
+    const from = (m: { member: { fingerprint: string } }) => ({
+      invitedBy: m.member.fingerprint.slice(0, 16),
+      fromContact: false,
+    });
+
     it("holds an invite without joining, and joins on accept", () => {
-      const { state, id, key } = invite();
+      const { state, id, key, creator } = invite();
       const store = useGroupStore.getState();
-      expect(store.addInvite(state)).toEqual([]);
+      expect(store.addInvite(state, from(creator))).toEqual([]);
       expect(store.get(id)).toBeUndefined();
       expect(store.invite(id)?.name).toBe("trip");
       expect(store.nameForChannel(groupChannel(id))).toBe("trip");
@@ -285,18 +296,22 @@ describe("group store", () => {
     });
 
     it("remembers a declined invite as left, so a rotation does not ask again", () => {
-      const { state, id } = invite();
+      const { state, id, creator } = invite();
       const store = useGroupStore.getState();
-      store.addInvite(state);
+      store.addInvite(state, from(creator));
       store.leave(id);
       expect(useGroupStore.getState().invite(id)).toBeUndefined();
       expect(useGroupStore.getState().hasLeft(id)).toBe(true);
+      // A copy of the same invite by its other route is one already declined;
+      // a re-add rotates the key, so it is newer.
+      expect(useGroupStore.getState().leftAtOrAfter(id, 0)).toBe(true);
+      expect(useGroupStore.getState().leftAtOrAfter(id, 1)).toBe(false);
     });
 
     it("pins an invite to its creator and takes only a newer epoch", () => {
       const { state, group, key, creator } = invite();
       const store = useGroupStore.getState();
-      store.addInvite(state);
+      store.addInvite(state, from(creator));
 
       const impostor = member("impostor");
       const hijack = signGroupState(
@@ -309,15 +324,15 @@ describe("group store", () => {
         key,
         impostor.signPriv,
       )!;
-      expect(store.addInvite(hijack)).toBeNull();
+      expect(store.addInvite(hijack, from(impostor))).toBeNull();
 
       const rotated = signGroupState(
         { ...group, epoch: 2, name: "trip 2" },
         key,
         creator.signPriv,
       )!;
-      expect(store.addInvite(rotated)).toEqual([]);
-      expect(store.addInvite(state)).toBeNull();
+      expect(store.addInvite(rotated, from(creator))).toEqual([]);
+      expect(store.addInvite(state, from(creator))).toBeNull();
       expect(store.invite(bytesToHex(group.groupID))?.epoch).toBe(2);
     });
 
@@ -328,7 +343,9 @@ describe("group store", () => {
       for (let i = 0; i < 25; i++) {
         const next = invite(`g${i}`);
         ids.push(next.id);
-        dropped.push(...(store.addInvite(next.state) ?? []));
+        dropped.push(
+          ...(store.addInvite(next.state, from(next.creator)) ?? []),
+        );
       }
       const names = useGroupStore.getState().invites.map((i) => i.name);
       expect(names).toHaveLength(20);
@@ -337,10 +354,10 @@ describe("group store", () => {
       expect(dropped).toEqual(ids.slice(0, 5));
     });
 
-    it("keeps three per creator, so a flood pushes out only its own", () => {
+    it("keeps three per inviter, so a flood pushes out only its own", () => {
       const store = useGroupStore.getState();
       const friend = invite("friend");
-      store.addInvite(friend.state);
+      store.addInvite(friend.state, from(friend.creator));
 
       const spammer = member("spammer");
       const me = member("me");
@@ -356,7 +373,7 @@ describe("group store", () => {
         };
         ids.push(bytesToHex(group.groupID));
         const state = signGroupState(group, newGroupKey(), spammer.signPriv)!;
-        dropped.push(...(store.addInvite(state) ?? []));
+        dropped.push(...(store.addInvite(state, from(spammer)) ?? []));
       }
 
       const names = useGroupStore.getState().invites.map((i) => i.name);
@@ -364,7 +381,7 @@ describe("group store", () => {
       expect(dropped).toEqual(ids.slice(0, 2));
     });
 
-    it("holds a contact's invites past the per-creator share", () => {
+    it("holds a contact's invites past the per-inviter share", () => {
       const store = useGroupStore.getState();
       const friend = member("friend");
       const me = member("me");
@@ -377,10 +394,54 @@ describe("group store", () => {
           creatorFingerprint: friend.member.fingerprint,
         };
         const state = signGroupState(group, newGroupKey(), friend.signPriv)!;
-        expect(store.addInvite(state, { fromContact: true })).toEqual([]);
+        expect(
+          store.addInvite(state, { ...from(friend), fromContact: true }),
+        ).toEqual([]);
       }
       expect(useGroupStore.getState().invites).toHaveLength(5);
     });
+  });
+
+  // A copy sealed just before a roster change still opens for a day; the key
+  // that replaced it is never kept, and an expired one goes.
+  it("keeps a replaced epoch key for a day, to open only", () => {
+    jest.useFakeTimers();
+    try {
+      jest.setSystemTime(1_000_000);
+      const creator = member("me");
+      const groupID = newGroupID();
+      const hex = bytesToHex(groupID);
+      const base: BitchatGroup = {
+        groupID,
+        name: "g",
+        epoch: 1,
+        members: [creator.member],
+        creatorFingerprint: creator.member.fingerprint,
+      };
+      const first = newGroupKey();
+      const second = newGroupKey();
+      const store = useGroupStore.getState();
+      store.upsertLocal(base, first);
+      store.upsertLocal({ ...base, epoch: 2 }, second);
+      expect([...store.retiredKey(hex, 1)!]).toEqual([...first]);
+      expect(store.retiredKey(hex, 2)).toBeUndefined();
+      expect([...store.get(hex)!.key]).toEqual([...second]);
+
+      // A same-epoch replacement keeps no copy of the losing key.
+      store.upsertLocal({ ...base, epoch: 2 }, newGroupKey());
+      expect(store.retiredKey(hex, 2)).toBeUndefined();
+      expect([...store.retiredKey(hex, 1)!]).toEqual([...first]);
+
+      jest.setSystemTime(1_000_000 + RETIRED_KEY_TTL_MS + 1);
+      expect(store.retiredKey(hex, 1)).toBeUndefined();
+      store.upsertLocal({ ...base, epoch: 3 }, newGroupKey());
+      const stored = JSON.parse(
+        createMMKV({ id: "group-store" }).getString("groups")!,
+      ) as { retired?: { epoch: number }[] }[];
+      expect(stored[0].retired?.map((r) => r.epoch)).toEqual([2]);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it("clears everything on wipe", () => {

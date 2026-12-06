@@ -6,6 +6,10 @@
 // Members must be reachable now (we need their Noise + signing keys to build the
 // roster and deliver the invite). Peers we lack keys for cannot be added yet.
 
+import {
+  GROUP_MAX_MEMBERS,
+  GROUP_NAME_MAX_CHARACTERS,
+} from "@core/mesh/rooms/group-protocol";
 import { t, useT } from "@i18n";
 import { Feather } from "@react-native-vector-icons/feather/static";
 import { getMeshService } from "@services/mesh-service";
@@ -13,13 +17,14 @@ import { groupChannel } from "@store/group-store";
 import { isPerson, usePeerStore } from "@store/peer-store";
 import Avatar from "@ui/components/avatar";
 import BottomSheet from "@ui/components/bottom-sheet";
+import PrimaryButton from "@ui/components/primary-button";
+import SelectCheck from "@ui/components/select-check";
 import UpperText from "@ui/components/upper-text";
 import {
-  BUTTON_HEIGHT,
-  DISABLED_OPACITY,
   FontSize,
   FontWeight,
   LineHeight,
+  PRESSED_OPACITY,
   Radius,
   Spacing,
   useThemeColors,
@@ -43,9 +48,8 @@ interface Props {
   onCreated: (channel: string) => void;
 }
 
-// A group holds at most 16 members (matching bitchat); the creator is always
-// one of them, so the picker offers up to 15 others.
-const MAX_OTHER_MEMBERS = 15;
+// The creator is always one of the members, so the picker offers one fewer.
+const MAX_OTHER_MEMBERS = GROUP_MAX_MEMBERS - 1;
 
 export function NewGroupSheet({ visible, onClose, onBack, onCreated }: Props) {
   const T = useT();
@@ -136,14 +140,12 @@ export function NewGroupSheet({ visible, onClose, onBack, onCreated }: Props) {
         </View>
         <View style={styles.privacyNoteRow}>
           <Feather
-            name="bluetooth"
+            name="radio"
             size={14}
             color={Colors.textMuted}
             style={styles.noteIcon}
           />
-          <Text style={styles.privacyNoteText}>
-            {T("chat.group.bluetooth")}
-          </Text>
+          <Text style={styles.privacyNoteText}>{T("chat.group.reach")}</Text>
         </View>
       </View>
 
@@ -154,7 +156,7 @@ export function NewGroupSheet({ visible, onClose, onBack, onCreated }: Props) {
         placeholder={T("chat.group.name_placeholder")}
         placeholderTextColor={Colors.textMuted}
         selectionColor={Colors.selection}
-        maxLength={40}
+        maxLength={GROUP_NAME_MAX_CHARACTERS}
       />
 
       {/* Label and list are one block: the sheet's own gap would otherwise
@@ -174,7 +176,10 @@ export function NewGroupSheet({ visible, onClose, onBack, onCreated }: Props) {
               return (
                 <Pressable
                   key={peer.peerID}
-                  style={styles.row}
+                  style={({ pressed }) => [
+                    styles.row,
+                    pressed && styles.rowPressed,
+                  ]}
                   onPress={() => toggle(peer.peerID)}
                   accessibilityRole="checkbox"
                   accessibilityState={{ checked: isSel }}
@@ -187,15 +192,7 @@ export function NewGroupSheet({ visible, onClose, onBack, onCreated }: Props) {
                   <Text style={styles.rowName} numberOfLines={1}>
                     {peer.nickname}
                   </Text>
-                  <View style={[styles.check, isSel && styles.checkOn]}>
-                    {isSel && (
-                      <Feather
-                        name="check"
-                        size={14}
-                        color={Colors.textInverse}
-                      />
-                    )}
-                  </View>
+                  <SelectCheck selected={isSel} />
                 </Pressable>
               );
             })}
@@ -206,26 +203,18 @@ export function NewGroupSheet({ visible, onClose, onBack, onCreated }: Props) {
       {error !== null && <Text style={styles.error}>{error}</Text>}
 
       <View style={styles.actions}>
-        <Pressable
-          style={styles.cancel}
+        <PrimaryButton
+          variant="outline"
+          label={T("common.back")}
           onPress={handleBack}
-          accessibilityRole="button"
-          accessibilityLabel={T("common.back")}
-        >
-          <Text style={styles.cancelText}>{T("common.back")}</Text>
-        </Pressable>
-        <Pressable
-          style={[styles.confirm, !canCreate && styles.confirmDisabled]}
+          style={styles.action}
+        />
+        <PrimaryButton
+          label={T("chat.group.create")}
           onPress={handleCreate}
           disabled={!canCreate}
-          accessibilityRole="button"
-          accessibilityLabel={T("chat.group.create")}
-          // Without this a screen reader user taps into what sounds like
-          // plain text.
-          accessibilityState={{ disabled: !canCreate }}
-        >
-          <Text style={styles.confirmText}>{T("chat.group.create")}</Text>
-        </Pressable>
+          style={styles.action}
+        />
       </View>
     </BottomSheet>
   );
@@ -297,24 +286,14 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       gap: Spacing.md,
       paddingVertical: Spacing.sm,
     },
+    // No fill and no side padding, so a darkened row would end flush at the
+    // avatar: it dims, as the add-members picker does.
+    rowPressed: { opacity: PRESSED_OPACITY },
     rowName: {
       flex: 1,
       fontSize: FontSize.base,
       color: Colors.textPrimary,
       fontWeight: FontWeight.medium,
-    },
-    check: {
-      width: 22,
-      height: 22,
-      borderRadius: Radius.full,
-      borderWidth: 1.5,
-      borderColor: Colors.borderStrong,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    checkOn: {
-      backgroundColor: Colors.accent,
-      borderColor: Colors.accent,
     },
     error: {
       fontSize: FontSize.sm,
@@ -325,32 +304,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       gap: Spacing.sm,
       marginTop: Spacing.xs,
     },
-    cancel: {
-      flex: 1,
-      minHeight: BUTTON_HEIGHT,
-      backgroundColor: Colors.surfaceRaised,
-      borderRadius: Radius.full,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    cancelText: {
-      fontSize: FontSize.base,
-      color: Colors.textPrimary,
-      fontWeight: FontWeight.semibold,
-    },
-    confirm: {
-      flex: 1,
-      minHeight: BUTTON_HEIGHT,
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    confirmDisabled: { opacity: DISABLED_OPACITY },
-    confirmText: {
-      fontSize: FontSize.base,
-      color: Colors.textInverse,
-      fontWeight: FontWeight.semibold,
-    },
+    action: { flex: 1 },
   });
 }
