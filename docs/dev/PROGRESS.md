@@ -53,7 +53,7 @@ Each simulated phone is a fully isolated copy of the app driven through a modele
 **Known gaps, accepted:**
 
 - More than 1,000 lost Double Ratchet messages in one chain (`MAX_SKIP`) leave a pair out of step until a restart, a `LEAVE` or the daily rekey, which seeds a fresh ratchet. A ratchet message arrives inside its authenticated session, so healing on the error at once would be safe; it is left to the rekey, since that many losses in a row is rare.
-- The app-switcher snapshot cover needs Android API 33, leaving API 26 to 32 exposed ([ARCHITECTURE.md](../spec/ARCHITECTURE.md#countermeasures)).
+- The app-switcher snapshot cover needs Android API 33, leaving API 31 and 32 exposed ([ARCHITECTURE.md](../spec/ARCHITECTURE.md#countermeasures)).
 - A screenshot in a private chat is not announced on Android 13 alone, where detecting one needs a media read permission Airhop does not hold ([ARCHITECTURE.md](../spec/ARCHITECTURE.md#countermeasures)).
 - Posting in a location channel links the cell to this identity: a post carries the display name, and an in-place post also goes over Bluetooth under the mesh key ([ARCHITECTURE.md](../spec/ARCHITECTURE.md#key-pair)).
 - On Android, a relay WebSocket frame has no inbound size bound, so a hostile relay could send one huge frame ([SECURITY-REVIEW.md](SECURITY-REVIEW.md#5-limitations-and-accepted-risks)).

@@ -64,7 +64,7 @@ Airhop is encrypted peer-to-peer messaging over a Bluetooth mesh, with Wi-Fi Awa
 │                  NATIVE MODULES  (android/, ios/, native/)               │
 │  AirhopBLEModule   CoreBluetooth / BluetoothGatt                         │
 │  AirhopLANModule   Network framework / NsdManager (mDNS)                 │
-│  AirhopWiFiModule  Wi-Fi Aware (Android API 29+, iOS 26+)                │
+│  AirhopWiFiModule  Wi-Fi Aware (Android 12+, iOS 26+)                    │
 │  AirhopVoiceModule AAC capture and playback                              │
 │  AirhopVideoModule H.264 camera, surface decode, MP4 record, transcode   │
 │  AirhopTorModule   Arti (Rust), obfs4, Snowflake, WebTunnel (Go)         │
@@ -191,7 +191,7 @@ Both platforms run Wi-Fi Aware, the Wi-Fi Alliance's NAN: the same service name,
 
 | Platform | Framework                                                                                | Floor             |
 | -------- | ---------------------------------------------------------------------------------------- | ----------------- |
-| Android  | [`WifiAwareManager`](https://developer.android.com/develop/connectivity/wifi/wifi-aware) | API 29            |
+| Android  | [`WifiAwareManager`](https://developer.android.com/develop/connectivity/wifi/wifi-aware) | Android 12        |
 | iOS      | [`WiFiAware`](https://developer.apple.com/documentation/WiFiAware) on Network framework  | iOS 26, iPhone 12 |
 
 Neither has a power policy of its own. The [radio power policy](#radio-power-policy-android) scales the BLE radios and leaves this one alone: the OS withdraws Aware under battery saver, which arrives as `availabilityChanged(false)` and the controller's retry ladder.
@@ -202,7 +202,7 @@ The transport has a switch on the Network screen on both platforms, on by defaul
 
 #### Android
 
-The peer's address is a link-local IPv6 in `WifiAwareNetworkInfo`, which does not exist below 29, so the module is not registered there and TypeScript reads its absence as unsupported. Android 17 drops the socket without `ACCESS_LOCAL_NETWORK`, which is declared and requested at launch on API 37+. Below API 33 discovery needs fine location, which Airhop asks for only on API 30 and below, so Android 12 and 12L go without it: a permission refusal is retried for about 16 s, then left until a grant or the next start.
+The peer's address is a link-local IPv6 in `WifiAwareNetworkInfo`. Android 17 drops the socket without `ACCESS_LOCAL_NETWORK`, which is declared and requested at launch on API 37+. Below API 33 discovery needs fine location, which Airhop does not ask for on the mesh's behalf, so Android 12 and 12L go without it: a permission refusal is retried for about 16 s, then left until a grant or the next start.
 
 Three framework facts decide the module's shape. A subscriber is told about a peer once: the framework subscribes with `MATCH_ONCE` and match expiry off, so `onServiceDiscovered` fires a single time per peer per subscribe session. Follow-up messages are best effort and arrive dropped, reordered or twice. And a data path that is released, replaced or lost destroys every socket on it, which the far side sees as `ECONNABORTED`.
 
@@ -311,7 +311,7 @@ With background running off, leaving the screen stands down Bluetooth, Wi-Fi Awa
 
 #### Android
 
-The foreground service belongs to the mesh, not to Bluetooth. It runs while the background preference allows and something local has work: Bluetooth scanning, LAN up, or Wi-Fi Aware running. It also holds through what the OS hands back unprompted (Bluetooth or location toggled off, airplane mode, Aware withdrawn by doze or battery saver), since only a living process can resume. A refused permission or missing hardware releases it. The `connectedDevice` type is granted against `CHANGE_WIFI_STATE` too, so it starts with Bluetooth refused. Auto-start is synced to native as auto-start and background running together.
+The foreground service belongs to the mesh, not to Bluetooth. It runs while the background preference allows and something local has work: Bluetooth scanning, LAN up, or Wi-Fi Aware running. It also holds through what the OS hands back unprompted (Bluetooth toggled off, airplane mode, Aware withdrawn by doze or battery saver), since only a living process can resume. A refused permission or missing hardware releases it. The `connectedDevice` type is granted against `CHANGE_WIFI_STATE` too, so it starts with Bluetooth refused. Auto-start is synced to native as auto-start and background running together.
 
 Its notice shows how many peers are in range, pushed once a burst settles, since Android drops faster updates, and re-posted only while it still shows: one swiped away on Android 14+ stays away until the service next starts. It has a channel of its own, so Settings opens that channel's system page to quiet or hide it while message alerts carry on.
 
@@ -319,7 +319,7 @@ React Native pauses JS timers on Android once no Activity is resumed, unless a h
 
 The scan flag is what makes the rest deliver. Android treats a BLE scan as a location access unless the manifest says otherwise, and an app counts as foreground for location only with a visible activity or a `location`-typed foreground service. A `connectedDevice` service does not qualify, so without the flag a backgrounded phone would hold its process up, keep its notification, and be handed no scan results.
 
-bitchat-android solves this with `ACCESS_BACKGROUND_LOCATION` and a `location` service type. Airhop asserts `neverForLocation` instead, which is accurate here: a scan result is read for its service UUID, its 8-byte peer ID and its RSSI, none of which is a position. From API 31 that removes the coupling entirely. API 26 to 30 keeps it, since the flag does not exist there; `getRadioState` reports which regime applies through `locationRequiredForScan`, read only by `blockerFor`.
+bitchat-android solves this with `ACCESS_BACKGROUND_LOCATION` and a `location` service type. Airhop asserts `neverForLocation` instead, which is accurate here: a scan result is read for its service UUID, its 8-byte peer ID and its RSSI, none of which is a position. That removes the coupling entirely, and is why `minSdk` is 31: the flag does not exist below it.
 
 #### iOS
 
@@ -992,7 +992,7 @@ Double-spends, fake and inflated tokens, hostile mints and the rest are under [P
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Picked-up unlocked phone       | The optional app lock: the phone's own screen lock before anything shows, from launch and after the chosen time away. Sheets stand down beneath it, and nothing behind it counts as read                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | Physical device seizure        | Panic wipe by triple-tap, with keys in the keychain, hardware-backed on modern devices. Attachments are swept on a schedule (General, Keep media for: 7 days by default, 14 or 30 by choice, with no unbounded option), so a stored photo does not outlive its conversation                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Screen surveillance            | Notification previews can be withheld (Settings, Privacy & security), since the system renders them on the lock screen. The app-switcher snapshot is covered on both platforms, hung off leaving the app rather than losing focus so a system dialog never raises it; Android needs API 33, leaving 26 to 32 exposed. Screenshots stay possible on purpose, and one taken inside a chat is announced to the other side rather than blocked, except on Android 13, where detecting one needs a media read permission Airhop does not hold                                                                                                                                                    |
+| Screen surveillance            | Notification previews can be withheld (Settings, Privacy & security), since the system renders them on the lock screen. The app-switcher snapshot is covered on both platforms, hung off leaving the app rather than losing focus so a system dialog never raises it; Android needs API 33, leaving 31 and 32 exposed. Screenshots stay possible on purpose, and one taken inside a chat is announced to the other side rather than blocked, except on Android 13, where detecting one needs a media read permission Airhop does not hold                                                                                                                                                   |
 | Cloud backup or phone transfer | Nothing on either platform is backed up or moved by the OS, so a backup held by Apple or Google holds no history, contacts or keys. See [Data at rest](#data-at-rest)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Identity lifted by a transfer  | Started only after the OS confirms the owner. The old phone dials only an address on one of its own local subnets, and reaches only the phone whose code it scanned (Noise XX pinned to the key in the code, the token as prologue); nothing is advertised on the network. Both phones show six words from the handshake, and nothing freezes or installs until the person confirms them on the new phone, so a third phone that read the code and connected first is turned away. The old phone erases itself once the new phone commits. A transfer that ends unconfirmed freezes the old phone rather than let two run one identity. See [Moving to a new phone](#moving-to-a-new-phone) |
 
@@ -1146,7 +1146,7 @@ Android:
 | Kotlin                | `2.2.0`         | React Native's `libs.versions.toml`          | No                       |
 | Android Gradle plugin | `9.2.1`         | React Native's catalog                       | No                       |
 | NDK (app)             | `27.1.12297006` | `setup-android/action.yml`                   | No, matches React Native |
-| `minSdk`              | `26`            | `android/gradle.properties`                  | Yes                      |
+| `minSdk`              | `31`            | `android/gradle.properties`                  | Yes                      |
 | `compileSdk`          | Expo's          | the `expo-root-project` plugin               | No, bump Expo            |
 
 React Native caps both. Gradle 9.7 and later embed Kotlin 2.4, which React Native's and Expo's Gradle plugins, compiled with Kotlin 2.2, cannot read, so Gradle stays on 9.6. React Native recommends JDK 17 and warns about newer ones, and compiles every module to Java 17 bytecode whichever JDK runs Gradle, so the JDK stays on the 21 CI already runs.
@@ -1159,7 +1159,7 @@ Apple:
 | ------------------- | -------- | ------------------------------------ | -------------------------------- |
 | Swift language mode | `5.0`    | `SWIFT_VERSION` in `project.pbxproj` | Yes, but mode 6 is a migration   |
 | swift-tools-version | `5.9`    | `ios/Package.swift`                  | Yes, in step with the mode       |
-| Deployment target   | `16.4`   | `project.pbxproj`                    | Yes                              |
+| Deployment target   | `17.0`   | `project.pbxproj`                    | Yes                              |
 | CocoaPods           | `1.17.0` | `Gemfile.lock`                       | Yes, with the Podfile.lock guard |
 
 The Tor client and its transports, all in `native/arti/TOOLCHAIN.env`:
@@ -1176,7 +1176,7 @@ The Tor client and its transports, all in `native/arti/TOOLCHAIN.env`:
 
 One value, several files. Each carries a comment saying so, and a mismatch fails a build rather than drifting quietly:
 
-- **Deployment target.** `project.pbxproj`, `ios/Podfile`, `ios/Arti.podspec`, `ios/IPtProxy.podspec`, `IOS_MIN_VERSION`.
+- **Deployment target.** `project.pbxproj`, `ios/Podfile.properties.json`, `ios/Podfile`, `ios/Package.swift`, `ios/Arti.podspec`, `ios/IPtProxy.podspec`, `IOS_MIN_VERSION`.
 - **`minSdk`.** `android/gradle.properties`, `ANDROID_MIN_SDK`.
 - **Rust.** `TOOLCHAIN.env`, `native/arti/rust-toolchain.toml`, `native/arti/Dockerfile` (base image tag and digest).
 - **Arti client.** `TOOLCHAIN.env`, `native/arti/Cargo.toml`.
@@ -1214,9 +1214,9 @@ The methods of `AirhopBLEModule`:
 - `startScanning` / `stopScanning`: GATT Central. Stopping the scan also disconnects every link this phone dialed, pending dials included, so stopping the mesh leaves no central link up to carry a neighbor's traffic, or a new identity's announce after a wipe. Duty cycling and power changes keep their links; Invisible only stops advertising
 - `writeToLink`: raw bytes to a connected peer, through a per-link FIFO queue the radio's readiness callbacks release. Each write carries a deadline (`ttlMs`, 1.5 s for live voice and video, none otherwise) past which native drops it unsent, and resolves with the link's queue depth
 - `setLiveMediaActive`: raise connection priority while live video is sent or received, and lower it after
-- `getRadioState`: support, power, authorization, location and battery in one answer
+- `getRadioState`: support, power, authorization and battery in one answer
 - `setPowerMode`: how hard to run the radios
-- `requestEnableBluetooth` / `openLocationSettings`: one-tap fixes for the Mesh banner
+- `requestEnableBluetooth`: the one-tap fix for the Mesh banner
 - `setBackgroundServiceEnabled`: hold the process up, independent of advertising
 
 What the foreground service's notice says is not a radio's business. `AirhopAppModule` takes it in `setMeshSnapshot`, one reading of how many people are reachable (relay nodes left out, by the same `isPerson` rule as the radar headline), whether the mesh runs, whether Bluetooth is off, and when. The notice and the home screen widget on both platforms draw it, and `clearMeshSnapshot` puts them back for the panic wipe. On iOS each push reloads the widget against a daily budget, so pushes are held to one per 45 minutes while the app is in the background, and the widget retires a reading after an hour rather than Android's 15 minutes. On Android an alarm redraws the widget when its reading turns stale, so a killed process cannot leave an old count up.

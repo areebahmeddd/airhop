@@ -54,7 +54,7 @@ TurboModule specs are named `Native<Name>.ts` in `src/bridge/`, Codegen's conven
 | Spec                         | Registered as         | Platforms | Purpose                                                                                                             |
 | ---------------------------- | --------------------- | --------- | ------------------------------------------------------------------------------------------------------------------- |
 | `NativeAirhopBLE.ts`         | `"AirhopBLE"`         | Both      | BLE peripheral and central I/O, radio state, power mode                                                             |
-| `NativeAirhopWiFi.ts`        | `"AirhopWiFi"`        | Both      | Wi-Fi Aware I/O; same-platform only (Android API 29+, iOS 26+)                                                      |
+| `NativeAirhopWiFi.ts`        | `"AirhopWiFi"`        | Both      | Wi-Fi Aware I/O; same-platform only (Android 12+, iOS 26+)                                                          |
 | `NativeAirhopWiFiPairing.ts` | `"AirhopWiFiPairing"` | iOS       | Wi-Fi Aware pairing sheet; absent on Android                                                                        |
 | `NativeAirhopLAN.ts`         | `"AirhopLAN"`         | Both      | mDNS discovery and TCP links, and the device-transfer socket                                                        |
 | `NativeAirhopVoice.ts`       | `"AirhopVoice"`       | Both      | AAC-LC capture and playback for live voice                                                                          |
@@ -82,7 +82,6 @@ getRadioState(): Promise<{ supported, poweredOn, authorization, ... }>
 setPowerMode(mode: string): Promise<void>        // no-op on iOS
 setBackgroundServiceEnabled(enabled: boolean): Promise<void>
 requestEnableBluetooth(): Promise<boolean>
-openLocationSettings(): Promise<boolean>
 ```
 
 | Event                           | Payload                                             |
