@@ -1080,11 +1080,8 @@ export const strings: Strings = {
     "Bluetooth imezimwa · mesh inaendelea kwa Wi-Fi",
   "mesh.banner.permission_needed": "Ruhusa ya Bluetooth inahitajika",
   "mesh.banner.blocked": "Bluetooth imezuiwa · iruhusu kwenye Mipangilio",
-  "mesh.banner.location_permission": "Mahali panahitajika ili kupata peer",
   "mesh.banner.advertising_unsupported":
     "Simu hii inaweza kuwaona wengine lakini haiwezi kugunduliwa",
-  "mesh.banner.location_off_android":
-    "Mahali pamezimwa · Android inapahitaji ili kupata peer",
   "mesh.banner.paused": "Mesh imesitishwa · hupo",
   "mesh.banner.location_off":
     "Mahali pamezimwa · vituo vya mahali vinafikia walio karibu pekee",
@@ -1113,8 +1110,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Rekebisha",
   "mesh.banner.hint.resume": "Huanzisha mesh tena",
   "mesh.banner.hint.enable_bluetooth": "Huiomba Android iwashe Bluetooth",
-  "mesh.banner.hint.location_settings":
-    "Hufungua mipangilio ya mahali ya mfumo",
   "mesh.banner.hint.app_settings":
     "Hufungua ruhusa za Airhop kwenye mipangilio ya mfumo",
   "mesh.banner.hint.battery_settings":
@@ -1133,8 +1128,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth imezimwa · haichanganui",
   "mesh.radar.permission_needed": "Ruhusa ya Bluetooth inahitajika",
   "mesh.radar.blocked": "Bluetooth imezuiwa",
-  "mesh.radar.location_permission": "Ruhusa ya mahali inahitajika",
-  "mesh.radar.location_off": "Mahali pamezimwa · haichanganui",
   "mesh.radar.hint_rings": "Pete zinaonyesha nguvu ya ishara ya BLE, si umbali",
   "mesh.radar.hint_checking": "Inakagua Bluetooth na ruhusa",
   "mesh.radar.hint_internet": "Jumbe bado husafiri kupitia intaneti",
@@ -1142,10 +1135,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Ruhusu Bluetooth ili kugundua peer",
   "mesh.radar.hint_allow_settings":
     "Ruhusu Bluetooth kwenye Mipangilio ili kugundua peer",
-  "mesh.radar.hint_location_permission":
-    "Android 11 na za zamani zaidi zinahitaji mahali ili kuchanganua kupitia Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android inahitaji mahali pawe pamewashwa ili kurudisha matokeo ya uchanganuzi wa Bluetooth",
   "mesh.radar.signal_strong": "Kali",
   "mesh.radar.signal_medium": "Wastani",
   "mesh.radar.signal_weak": "Dhaifu",

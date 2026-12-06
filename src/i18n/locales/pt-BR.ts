@@ -1083,12 +1083,8 @@ export const strings: Strings = {
     "Bluetooth desligado · malha funcionando por Wi-Fi",
   "mesh.banner.permission_needed": "É preciso a permissão de Bluetooth",
   "mesh.banner.blocked": "Bluetooth bloqueado · libere nas configurações",
-  "mesh.banner.location_permission":
-    "É preciso a localização para encontrar pares",
   "mesh.banner.advertising_unsupported":
     "Este celular enxerga os outros, mas não pode ser descoberto",
-  "mesh.banner.location_off_android":
-    "Localização desligada · o Android precisa dela para encontrar pares",
   "mesh.banner.paused": "Malha pausada · você está ausente",
   "mesh.banner.location_off":
     "Localização desligada · canais de localização só alcançam quem está perto",
@@ -1119,8 +1115,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Resolver",
   "mesh.banner.hint.resume": "Inicia a malha de novo",
   "mesh.banner.hint.enable_bluetooth": "Pede ao Android para ligar o Bluetooth",
-  "mesh.banner.hint.location_settings":
-    "Abre as configurações de localização do sistema",
   "mesh.banner.hint.app_settings":
     "Abre as permissões do Airhop nas configurações do sistema",
   "mesh.banner.hint.battery_settings":
@@ -1139,8 +1133,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth desligado · sem varredura",
   "mesh.radar.permission_needed": "É preciso a permissão de Bluetooth",
   "mesh.radar.blocked": "Bluetooth bloqueado",
-  "mesh.radar.location_permission": "É preciso a permissão de localização",
-  "mesh.radar.location_off": "Localização desligada · sem varredura",
   "mesh.radar.hint_rings":
     "Os anéis mostram a força do sinal BLE, não a distância",
   "mesh.radar.hint_checking": "Verificando o Bluetooth e as permissões",
@@ -1149,10 +1141,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Libere o Bluetooth para descobrir pares",
   "mesh.radar.hint_allow_settings":
     "Libere o Bluetooth nas configurações para descobrir pares",
-  "mesh.radar.hint_location_permission":
-    "O Android 11 e anteriores precisam da localização para varrer por Bluetooth",
-  "mesh.radar.hint_android_location":
-    "O Android precisa da localização ligada para devolver resultados da varredura Bluetooth",
   "mesh.radar.signal_strong": "Forte",
   "mesh.radar.signal_medium": "Médio",
   "mesh.radar.signal_weak": "Fraco",

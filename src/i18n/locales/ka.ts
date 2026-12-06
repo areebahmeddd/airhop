@@ -1072,11 +1072,8 @@ export const strings: Strings = {
     "ბლუთუზი გამორთულია · მეში მუშაობს Wi-Fi-ით",
   "mesh.banner.permission_needed": "საჭიროა ბლუთუზის ნებართვა",
   "mesh.banner.blocked": "ბლუთუზი დაბლოკილია · დაუშვი პარამეტრებში",
-  "mesh.banner.location_permission": "კვანძების საპოვნელად საჭიროა მდებარეობა",
   "mesh.banner.advertising_unsupported":
     "ეს ტელეფონი სხვებს ხედავს, მაგრამ თვითონ ვერ აღმოაჩენენ",
-  "mesh.banner.location_off_android":
-    "მდებარეობა გამორთულია · Android-ს ის კვანძების საპოვნელად სჭირდება",
   "mesh.banner.paused": "მეში შეჩერებულია · შენ არ ხარ",
   "mesh.banner.location_off":
     "მდებარეობა გამორთულია · მდებარეობის არხები მხოლოდ ახლომდებარეებს წვდება",
@@ -1104,8 +1101,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "გასწორება",
   "mesh.banner.hint.resume": "მეშს ხელახლა რთავს",
   "mesh.banner.hint.enable_bluetooth": "სთხოვს Android-ს ბლუთუზის ჩართვას",
-  "mesh.banner.hint.location_settings":
-    "ხსნის სისტემის მდებარეობის პარამეტრებს",
   "mesh.banner.hint.app_settings":
     "ხსნის Airhop-ის ნებართვებს სისტემის პარამეტრებში",
   "mesh.banner.hint.battery_settings":
@@ -1124,9 +1119,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "ბლუთუზი გამორთულია · სკანირება არ მიმდინარეობს",
   "mesh.radar.permission_needed": "საჭიროა ბლუთუზის ნებართვა",
   "mesh.radar.blocked": "ბლუთუზი დაბლოკილია",
-  "mesh.radar.location_permission": "საჭიროა მდებარეობის ნებართვა",
-  "mesh.radar.location_off":
-    "მდებარეობა გამორთულია · სკანირება არ მიმდინარეობს",
   "mesh.radar.hint_rings":
     "რგოლები BLE სიგნალის სიძლიერეს აჩვენებს, და არა მანძილს",
   "mesh.radar.hint_checking": "მოწმდება ბლუთუზი და ნებართვები",
@@ -1135,10 +1127,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "დაუშვი ბლუთუზი კვანძების აღმოსაჩენად",
   "mesh.radar.hint_allow_settings":
     "დაუშვი ბლუთუზი პარამეტრებში კვანძების აღმოსაჩენად",
-  "mesh.radar.hint_location_permission":
-    "Android 11-სა და უფრო ძველებს ბლუთუზით სკანირებისთვის მდებარეობა სჭირდებათ",
-  "mesh.radar.hint_android_location":
-    "Android-ს ბლუთუზ-სკანირების შედეგების დასაბრუნებლად მდებარეობა ჩართული სჭირდება",
   "mesh.radar.signal_strong": "ძლიერი",
   "mesh.radar.signal_medium": "საშუალო",
   "mesh.radar.signal_weak": "სუსტი",

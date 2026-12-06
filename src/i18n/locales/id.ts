@@ -1084,11 +1084,8 @@ export const strings: Strings = {
     "Bluetooth mati · mesh berjalan lewat Wi-Fi",
   "mesh.banner.permission_needed": "Perlu izin Bluetooth",
   "mesh.banner.blocked": "Bluetooth diblokir · izinkan di Pengaturan",
-  "mesh.banner.location_permission": "Perlu lokasi untuk menemukan rekan",
   "mesh.banner.advertising_unsupported":
     "Ponsel ini bisa melihat yang lain tetapi tidak bisa ditemukan",
-  "mesh.banner.location_off_android":
-    "Lokasi mati · Android membutuhkannya untuk menemukan rekan",
   "mesh.banner.paused": "Mesh dijeda · kamu sedang tidak ada",
   "mesh.banner.location_off":
     "Lokasi mati · kanal lokasi hanya menjangkau yang di dekat sini",
@@ -1117,7 +1114,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Perbaiki",
   "mesh.banner.hint.resume": "Menyalakan mesh lagi",
   "mesh.banner.hint.enable_bluetooth": "Meminta Android menyalakan Bluetooth",
-  "mesh.banner.hint.location_settings": "Membuka pengaturan lokasi sistem",
   "mesh.banner.hint.app_settings": "Membuka izin Airhop di pengaturan sistem",
   "mesh.banner.hint.battery_settings":
     "Membuka pengaturan aktivitas latar belakang ponsel ini",
@@ -1135,8 +1131,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth mati · tidak memindai",
   "mesh.radar.permission_needed": "Perlu izin Bluetooth",
   "mesh.radar.blocked": "Bluetooth diblokir",
-  "mesh.radar.location_permission": "Perlu izin lokasi",
-  "mesh.radar.location_off": "Lokasi mati · tidak memindai",
   "mesh.radar.hint_rings":
     "Lingkaran menunjukkan kekuatan sinyal BLE, bukan jarak",
   "mesh.radar.hint_checking": "Memeriksa Bluetooth dan izin",
@@ -1145,10 +1139,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Izinkan Bluetooth untuk menemukan rekan",
   "mesh.radar.hint_allow_settings":
     "Izinkan Bluetooth di Pengaturan untuk menemukan rekan",
-  "mesh.radar.hint_location_permission":
-    "Android 11 ke bawah butuh lokasi untuk memindai lewat Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android butuh lokasi menyala agar mengembalikan hasil pemindaian Bluetooth",
   "mesh.radar.signal_strong": "Kuat",
   "mesh.radar.signal_medium": "Sedang",
   "mesh.radar.signal_weak": "Lemah",

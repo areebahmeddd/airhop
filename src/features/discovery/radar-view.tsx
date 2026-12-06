@@ -51,10 +51,6 @@ function blockerHeadline(blocker: BleBlocker): string {
       return t("mesh.radar.permission_needed");
     case "permission-blocked":
       return t("mesh.radar.blocked");
-    case "location-permission":
-      return t("mesh.radar.location_permission");
-    case "location-services-off":
-      return t("mesh.radar.location_off");
   }
 }
 
@@ -72,10 +68,6 @@ function blockerHint(blocker: BleBlocker): string {
       return t("mesh.radar.hint_allow");
     case "permission-blocked":
       return t("mesh.radar.hint_allow_settings");
-    case "location-permission":
-      return t("mesh.radar.hint_location_permission");
-    case "location-services-off":
-      return t("mesh.radar.hint_android_location");
   }
 }
 

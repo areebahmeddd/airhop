@@ -92,7 +92,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: "Location channels (optional)",
     paragraphs: [
-      "Location channels let you talk to people in the same area. Location permission is optional and only requested when you use them. Android 11 and older are the exception: they also require it to scan for Bluetooth, and Airhop reads no position for that.",
+      "Location channels let you talk to people in the same area. Location permission is optional and only requested when you use them.",
       {
         bullets: [
           "**Exact coordinates never leave your device** and are never stored. Your position is truncated to a grid cell, and the smallest cell we ever publish is roughly 150 meters across. The one exception is a location pin you choose to send in a direct message, which carries your real coordinates, encrypted to that person.",

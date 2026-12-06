@@ -1054,11 +1054,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "블루투스 꺼짐 · 메시는 Wi-Fi로 동작 중",
   "mesh.banner.permission_needed": "블루투스 권한이 필요합니다",
   "mesh.banner.blocked": "블루투스 차단됨 · 설정에서 허용하세요",
-  "mesh.banner.location_permission": "피어를 찾으려면 위치가 필요합니다",
   "mesh.banner.advertising_unsupported":
     "이 휴대폰은 다른 기기를 볼 수는 있지만 발견되지는 않습니다",
-  "mesh.banner.location_off_android":
-    "위치 꺼짐 · Android는 피어를 찾는 데 위치가 필요합니다",
   "mesh.banner.paused": "메시 일시 중지 · 자리 비움 상태",
   "mesh.banner.location_off": "위치 꺼짐 · 위치 채널은 근처에만 닿음",
   "mesh.banner.battery_saver": "배터리 절약 모드 · 스캔 빈도 감소",
@@ -1086,7 +1083,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "메시를 다시 시작합니다",
   "mesh.banner.hint.enable_bluetooth":
     "Android에 블루투스를 켜달라고 요청합니다",
-  "mesh.banner.hint.location_settings": "시스템 위치 설정을 엽니다",
   "mesh.banner.hint.app_settings": "시스템 설정에서 Airhop의 권한을 엽니다",
   "mesh.banner.hint.battery_settings":
     "이 휴대폰의 백그라운드 활동 설정을 엽니다",
@@ -1104,8 +1100,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "블루투스 꺼짐 · 스캔하지 않음",
   "mesh.radar.permission_needed": "블루투스 권한이 필요합니다",
   "mesh.radar.blocked": "블루투스 차단됨",
-  "mesh.radar.location_permission": "위치 권한이 필요합니다",
-  "mesh.radar.location_off": "위치 꺼짐 · 스캔하지 않음",
   "mesh.radar.hint_rings": "원은 거리가 아니라 BLE 신호 세기를 나타냅니다",
   "mesh.radar.hint_checking": "블루투스와 권한을 확인하는 중",
   "mesh.radar.hint_internet": "메시지는 여전히 인터넷을 통해 오갑니다",
@@ -1113,10 +1107,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "피어를 찾으려면 블루투스를 허용하세요",
   "mesh.radar.hint_allow_settings":
     "피어를 찾으려면 설정에서 블루투스를 허용하세요",
-  "mesh.radar.hint_location_permission":
-    "Android 11 이하는 블루투스로 스캔하려면 위치가 필요합니다",
-  "mesh.radar.hint_android_location":
-    "Android는 블루투스 스캔 결과를 돌려주려면 위치가 켜져 있어야 합니다",
   "mesh.radar.signal_strong": "강함",
   "mesh.radar.signal_medium": "보통",
   "mesh.radar.signal_weak": "약함",

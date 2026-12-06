@@ -1072,11 +1072,8 @@ export const strings: Strings = {
     "Bluetooth выключен · сеть работает через Wi-Fi",
   "mesh.banner.permission_needed": "Нужно разрешение на Bluetooth",
   "mesh.banner.blocked": "Bluetooth заблокирован · разрешите его в настройках",
-  "mesh.banner.location_permission": "Для поиска узлов нужна геопозиция",
   "mesh.banner.advertising_unsupported":
     "Этот телефон видит других, но его самого найти нельзя",
-  "mesh.banner.location_off_android":
-    "Геопозиция выключена · Android нужна она для поиска узлов",
   "mesh.banner.paused": "Сеть приостановлена · вы отошли",
   "mesh.banner.location_off":
     "Геопозиция выключена · каналы местоположения только поблизости",
@@ -1104,8 +1101,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Исправить",
   "mesh.banner.hint.resume": "Снова запускает сеть",
   "mesh.banner.hint.enable_bluetooth": "Просит Android включить Bluetooth",
-  "mesh.banner.hint.location_settings":
-    "Открывает системные настройки геопозиции",
   "mesh.banner.hint.app_settings":
     "Открывает разрешения Airhop в системных настройках",
   "mesh.banner.hint.battery_settings":
@@ -1124,8 +1119,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth выключен · не сканируем",
   "mesh.radar.permission_needed": "Нужно разрешение на Bluetooth",
   "mesh.radar.blocked": "Bluetooth заблокирован",
-  "mesh.radar.location_permission": "Нужно разрешение на геопозицию",
-  "mesh.radar.location_off": "Геопозиция выключена · не сканируем",
   "mesh.radar.hint_rings":
     "Кольца показывают силу сигнала BLE, а не расстояние",
   "mesh.radar.hint_checking": "Проверяем Bluetooth и разрешения",
@@ -1134,10 +1127,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Разрешите Bluetooth, чтобы находить узлы",
   "mesh.radar.hint_allow_settings":
     "Разрешите Bluetooth в настройках, чтобы находить узлы",
-  "mesh.radar.hint_location_permission":
-    "Android 11 и более ранним версиям нужна геопозиция для сканирования по Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android нужна включённая геопозиция, чтобы возвращать результаты сканирования Bluetooth",
   "mesh.radar.signal_strong": "Сильный",
   "mesh.radar.signal_medium": "Средний",
   "mesh.radar.signal_weak": "Слабый",

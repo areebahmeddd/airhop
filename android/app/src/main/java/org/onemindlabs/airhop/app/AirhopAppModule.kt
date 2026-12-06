@@ -28,7 +28,6 @@ import android.media.AudioManager
 import android.media.MediaPlayer
 import android.media.RingtoneManager
 import android.net.Uri
-import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.VibrationEffect
@@ -308,13 +307,8 @@ class AirhopAppModule(private val reactContext: ReactApplicationContext) :
 
     private fun startVibration(context: Context): Boolean {
         val vibrator =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                (context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager)
-                    ?.defaultVibrator
-            } else {
-                @Suppress("DEPRECATION")
-                context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
-            }
+            (context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager)
+                ?.defaultVibrator
         if (vibrator == null || !vibrator.hasVibrator()) return false
         return try {
             vibrator.vibrate(VibrationEffect.createWaveform(RING_VIBRATION, 0))

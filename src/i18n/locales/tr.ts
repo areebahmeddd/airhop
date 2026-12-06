@@ -1073,11 +1073,8 @@ export const strings: Strings = {
     "Bluetooth kapalı · mesh Wi-Fi üzerinden çalışıyor",
   "mesh.banner.permission_needed": "Bluetooth izni gerekiyor",
   "mesh.banner.blocked": "Bluetooth engellendi · Ayarlar'dan izin ver",
-  "mesh.banner.location_permission": "Eşleri bulmak için konum gerekiyor",
   "mesh.banner.advertising_unsupported":
     "Bu telefon başkalarını görebiliyor ama keşfedilemiyor",
-  "mesh.banner.location_off_android":
-    "Konum kapalı · Android eşleri bulmak için buna ihtiyaç duyuyor",
   "mesh.banner.paused": "Mesh duraklatıldı · uzaktasın",
   "mesh.banner.location_off":
     "Konum kapalı · konum kanalları yalnızca yakına ulaşıyor",
@@ -1104,7 +1101,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Düzelt",
   "mesh.banner.hint.resume": "Mesh'i yeniden başlatır",
   "mesh.banner.hint.enable_bluetooth": "Android'den Bluetooth'u açmasını ister",
-  "mesh.banner.hint.location_settings": "Sistemin konum ayarlarını açar",
   "mesh.banner.hint.app_settings": "Airhop izinlerini sistem ayarlarında açar",
   "mesh.banner.hint.battery_settings":
     "Bu telefonun arka plan etkinliği ayarlarını açar",
@@ -1122,8 +1118,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth kapalı · taranmıyor",
   "mesh.radar.permission_needed": "Bluetooth izni gerekiyor",
   "mesh.radar.blocked": "Bluetooth engellendi",
-  "mesh.radar.location_permission": "Konum izni gerekiyor",
-  "mesh.radar.location_off": "Konum kapalı · taranmıyor",
   "mesh.radar.hint_rings":
     "Halkalar uzaklığı değil, BLE sinyal gücünü gösterir",
   "mesh.radar.hint_checking": "Bluetooth ve izinler denetleniyor",
@@ -1132,10 +1126,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Eşleri keşfetmek için Bluetooth'a izin ver",
   "mesh.radar.hint_allow_settings":
     "Eşleri keşfetmek için Ayarlar'dan Bluetooth'a izin ver",
-  "mesh.radar.hint_location_permission":
-    "Android 11 ve öncesi, Bluetooth üzerinden tarama için konuma ihtiyaç duyar",
-  "mesh.radar.hint_android_location":
-    "Android, Bluetooth tarama sonuçlarını döndürmek için konumun açık olmasını ister",
   "mesh.radar.signal_strong": "Güçlü",
   "mesh.radar.signal_medium": "Orta",
   "mesh.radar.signal_weak": "Zayıf",

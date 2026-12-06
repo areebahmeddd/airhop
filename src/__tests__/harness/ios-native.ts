@@ -231,8 +231,6 @@ export class IosBleModule implements BleNativeModule {
       authorization,
       // Never gates BLE on iOS: CoreBluetooth has no location coupling to
       // assert away, so there is nothing for the blocker to consider.
-      locationRequiredForScan: false,
-      locationServicesEnabled: true,
       // CoreBluetooth exposes no scan-rate control, so a battery reading would
       // have nothing to drive.
       batteryPercent: -1,
@@ -243,10 +241,6 @@ export class IosBleModule implements BleNativeModule {
 
   // No such API on iOS; the caller falls back to Settings.
   async requestEnableBluetooth(): Promise<boolean> {
-    return false;
-  }
-
-  async openLocationSettings(): Promise<boolean> {
     return false;
   }
 

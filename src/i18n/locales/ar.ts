@@ -1033,11 +1033,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "البلوتوث معطّل · الشبكة تعمل عبر Wi-Fi",
   "mesh.banner.permission_needed": "إذن البلوتوث مطلوب",
   "mesh.banner.blocked": "البلوتوث محظور · اسمح به من الإعدادات",
-  "mesh.banner.location_permission": "الموقع مطلوب للعثور على النظراء",
   "mesh.banner.advertising_unsupported":
     "هذا الهاتف يرى الآخرين لكن لا يمكن العثور عليه",
-  "mesh.banner.location_off_android":
-    "الموقع معطّل · يحتاجه Android للعثور على النظراء",
   "mesh.banner.paused": "الشبكة متوقفة · أنت غائب",
   "mesh.banner.location_off": "الموقع معطّل · قنوات الموقع تصل إلى القريبين فقط",
   "mesh.banner.battery_saver": "موفّر الطاقة · بحث أقل تكرارًا",
@@ -1062,7 +1059,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "إصلاح",
   "mesh.banner.hint.resume": "يعيد تشغيل الشبكة",
   "mesh.banner.hint.enable_bluetooth": "يطلب من Android تشغيل البلوتوث",
-  "mesh.banner.hint.location_settings": "يفتح إعدادات الموقع في النظام",
   "mesh.banner.hint.app_settings": "يفتح أذونات Airhop في إعدادات النظام",
   "mesh.banner.hint.battery_settings": "يفتح إعدادات نشاط الخلفية لهذا الهاتف",
   "mesh.banner.hint.tor_settings": "يفتح إعدادات Tor في Airhop",
@@ -1079,8 +1075,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "البلوتوث معطّل · لا بحث",
   "mesh.radar.permission_needed": "إذن البلوتوث مطلوب",
   "mesh.radar.blocked": "البلوتوث محظور",
-  "mesh.radar.location_permission": "إذن الموقع مطلوب",
-  "mesh.radar.location_off": "الموقع معطّل · لا بحث",
   "mesh.radar.hint_rings": "الحلقات تعرض قوة إشارة BLE، لا المسافة",
   "mesh.radar.hint_checking": "جارٍ فحص البلوتوث والأذونات",
   "mesh.radar.hint_internet": "ما زالت الرسائل تنتقل عبر الإنترنت",
@@ -1088,10 +1082,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "اسمح بالبلوتوث لاكتشاف النظراء",
   "mesh.radar.hint_allow_settings":
     "اسمح بالبلوتوث من الإعدادات لاكتشاف النظراء",
-  "mesh.radar.hint_location_permission":
-    "يحتاج Android 11 وما قبله إلى الموقع للبحث عبر البلوتوث",
-  "mesh.radar.hint_android_location":
-    "يحتاج Android إلى تفعيل الموقع لإرجاع نتائج بحث البلوتوث",
   "mesh.radar.signal_strong": "قوية",
   "mesh.radar.signal_medium": "متوسطة",
   "mesh.radar.signal_weak": "ضعيفة",

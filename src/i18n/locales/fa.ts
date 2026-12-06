@@ -1058,12 +1058,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "بلوتوث خاموش · مش روی Wi-Fi کار می‌کند",
   "mesh.banner.permission_needed": "به اجازهٔ بلوتوث نیاز است",
   "mesh.banner.blocked": "بلوتوث مسدود است · در تنظیمات اجازه دهید",
-  "mesh.banner.location_permission":
-    "برای یافتن همتاها به موقعیت مکانی نیاز است",
   "mesh.banner.advertising_unsupported":
     "این گوشی دیگران را می‌بیند اما خودش دیده نمی‌شود",
-  "mesh.banner.location_off_android":
-    "موقعیت مکانی خاموش · Android برای یافتن همتاها به آن نیاز دارد",
   "mesh.banner.paused": "مش متوقف است · شما دور هستید",
   "mesh.banner.location_off":
     "موقعیت مکانی خاموش · کانال‌های موقعیت فقط به نزدیکان می‌رسند",
@@ -1090,8 +1086,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "درست کن",
   "mesh.banner.hint.resume": "مش را دوباره راه‌اندازی می‌کند",
   "mesh.banner.hint.enable_bluetooth": "از Android می‌خواهد بلوتوث را روشن کند",
-  "mesh.banner.hint.location_settings":
-    "تنظیمات موقعیت مکانی سیستم را باز می‌کند",
   "mesh.banner.hint.app_settings":
     "دسترسی‌های Airhop را در تنظیمات سیستم باز می‌کند",
   "mesh.banner.hint.battery_settings":
@@ -1110,8 +1104,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "بلوتوث خاموش · پویشی انجام نمی‌شود",
   "mesh.radar.permission_needed": "به اجازهٔ بلوتوث نیاز است",
   "mesh.radar.blocked": "بلوتوث مسدود است",
-  "mesh.radar.location_permission": "به اجازهٔ موقعیت مکانی نیاز است",
-  "mesh.radar.location_off": "موقعیت مکانی خاموش · پویشی انجام نمی‌شود",
   "mesh.radar.hint_rings":
     "حلقه‌ها قدرت سیگنال BLE را نشان می‌دهند، نه فاصله را",
   "mesh.radar.hint_checking": "در حال بررسی بلوتوث و دسترسی‌ها",
@@ -1120,10 +1112,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "برای یافتن همتاها به بلوتوث اجازه دهید",
   "mesh.radar.hint_allow_settings":
     "برای یافتن همتاها در تنظیمات به بلوتوث اجازه دهید",
-  "mesh.radar.hint_location_permission":
-    "Android 11 و پایین‌تر برای پویش با بلوتوث به موقعیت مکانی نیاز دارند",
-  "mesh.radar.hint_android_location":
-    "Android برای برگرداندن نتایج پویش بلوتوث به موقعیت مکانی روشن نیاز دارد",
   "mesh.radar.signal_strong": "قوی",
   "mesh.radar.signal_medium": "متوسط",
   "mesh.radar.signal_weak": "ضعیف",

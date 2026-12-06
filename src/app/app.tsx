@@ -312,9 +312,9 @@ async function startMeshWithPermissions(
   //
   // Android-only in practice, and correctly so: hasBlePermissions() resolves
   // true on iOS, where CoreBluetooth prompts on first use and carries Airhop's
-  // NSBluetoothAlwaysUsageDescription string. That prompt IS the primer there,
-  // and iOS has no location coupling to explain away. The sheet still renders
-  // correctly on iOS if it is ever shown; it simply is not needed.
+  // NSBluetoothAlwaysUsageDescription string. That prompt IS the primer there.
+  // The sheet still renders correctly on iOS if it is ever shown; it simply is
+  // not needed.
   //
   // Both awaits below are time-boxed, and the deadline is the point of them
   // rather than a nicety. Everything from here to initMeshService() is a
@@ -407,12 +407,6 @@ function applyBlePermissionResult(perm: BlePermissionResult): void {
   useMeshStateStore.getState().setBlePermissionBlocked(perm.blockedForever);
   if (perm.granted) {
     blocker("starting");
-  } else if (perm.locationRequired) {
-    // Android 11 and below, where what the user was just shown was a location
-    // dialog. Checked before the blocked/denied split because both of those
-    // resolve to the same action, so naming the right permission matters more
-    // than distinguishing them. See BleBlocker in the mesh state store.
-    blocker("location-permission");
   } else if (perm.blockedForever) {
     blocker("permission-blocked");
   } else {
@@ -577,8 +571,8 @@ function startMeshDependents(): void {
   // mesh has started so BLE is never held up waiting on any of them.
   //   1. Location powers the geohash public channels (#block...#region): without a
   //      position the app cannot resolve its cell, so they stay BLE-only and
-  //      never show internet participants or bitchat traffic. On Android the BLE
-  //      grant above already covers it; on iOS this is the only place it is asked.
+  //      never show internet participants or bitchat traffic. Asked here on
+  //      both platforms, since the Bluetooth grant above carries no location.
   //   2. Notifications, last, so it lands cleanly after the others.
   void (async () => {
     const granted =
@@ -622,12 +616,6 @@ async function handleBannerAction(
         () => false,
       );
       if (!enabled) await Linking.openSettings().catch(() => undefined);
-      break;
-    }
-
-    case "open-location-settings": {
-      const opened = await AirhopBLE.openLocationSettings().catch(() => false);
-      if (!opened) await Linking.openSettings().catch(() => undefined);
       break;
     }
 
@@ -1241,9 +1229,8 @@ function AppContent(): React.JSX.Element {
       //
       // Never compare the BLE permission against the last known value and act
       // only on a change. Every blocker that is not a permission (Bluetooth
-      // switched off, location services switched off, a grant that has not yet
-      // reached the Bluetooth stack) would then come back to a mesh that decided
-      // nothing needed doing. The controller is a reconciler: it reads the
+      // switched off, a grant that has not yet reached the Bluetooth stack)
+      // would then come back to a mesh that decided nothing needed doing. The controller is a reconciler: it reads the
       // device itself and issues only the calls that change something, so calling
       // it on every resume is both correct and free.
       getMeshService()?.retryRadios();

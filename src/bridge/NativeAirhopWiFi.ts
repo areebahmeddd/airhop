@@ -2,7 +2,7 @@
 //
 // Hand-maintained, not Codegen input. See NativeAirhopBLE.ts for why.
 //
-// Backed by AirhopWiFiModule.kt (NAN, API 29+) and AirhopWiFiModule.swift
+// Backed by AirhopWiFiModule.kt (NAN) and AirhopWiFiModule.swift
 // (WiFiAware, iOS 26+). One contract, two implementations of the same radio
 // protocol, and the mesh engine does not know which it has.
 //
@@ -64,8 +64,8 @@ export interface Spec extends TurboModule {
   dumpState?(): Promise<string>;
 }
 
-// `get`, not `getEnforcing`: the Android package does not register below API 29,
-// where the data path does not exist, and a device without the fast path must
-// still run the mesh. iOS always registers and refuses inside `startWiFi`, its
-// floor being a runtime check.
+// `get`, not `getEnforcing`: a device without the fast path must still run
+// the mesh, so a missing module reads as unsupported rather than throwing at
+// import. Both platforms register it; iOS refuses inside `startWiFi`, its floor
+// being a runtime check.
 export default TurboModuleRegistry.get<Spec>("AirhopWiFi");

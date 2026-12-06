@@ -266,9 +266,8 @@ describe("cold start and permissions", () => {
   });
 
   // Picking "Approximate" must not stop the mesh. The manifest gives
-  // BLUETOOTH_SCAN the neverForLocation flag, so from API 31 the scanner is
-  // outside location's reach; without it this is the worst first run the app
-  // can have.
+  // BLUETOOTH_SCAN the neverForLocation flag, so the scanner is outside
+  // location's reach; without it this is the worst first run the app can have.
   test("S04 Android 12+ with location refused and the OS toggle off: the mesh is unaffected", async () => {
     const os = new DeviceOS({
       platform: "android",
@@ -277,7 +276,7 @@ describe("cold start and permissions", () => {
     });
     const v = new Verdict(
       "S04",
-      "location refused on API 31+, where BLUETOOTH_SCAN asserts neverForLocation, so nothing about the mesh depends on it",
+      "location refused, and BLUETOOTH_SCAN asserts neverForLocation, so nothing about the mesh depends on it",
       os,
     );
     const native = androidDevice(os);
@@ -450,52 +449,6 @@ describe("cold start and permissions", () => {
     getMeshService()?.retryRadios();
     await os.advance(1000);
     v.check("the preference still decides", !os.foregroundServiceRunning);
-    v.assert();
-  });
-
-  // API 30 on purpose: neverForLocation does not exist below 31, so this is the
-  // highest level where the OS toggle still withholds scan results. minSdk is
-  // 26, so these devices are supported. S04 covers the same settings on API 34,
-  // where they must change nothing.
-  test("S08 location SERVICES off on API 30, where a scan is still a location access", async () => {
-    const os = new DeviceOS({
-      platform: "android",
-      apiLevel: 30,
-      locationServicesEnabled: false,
-    });
-    const v = new Verdict(
-      "S08",
-      "permission granted, OS location toggle off, the one case that looks like an empty room",
-      os,
-    );
-    const native = androidDevice(os);
-
-    app = new AppShell({ os });
-    app.bootJsRuntime();
-    await app.startMeshWithPermissions();
-    await os.advance(3000);
-
-    v.check("process survived", os.crashed === null, os.crashed ?? undefined);
-    v.check(
-      "the banner distinguishes 'location services off' from 'nobody nearby'",
-      currentBlockerBanner()?.key === "ble-location-services",
-      `banner: ${JSON.stringify(currentBlockerBanner())}`,
-    );
-    v.check(
-      "and offers to open the location settings",
-      currentBlockerBanner()?.action === "open-location-settings",
-    );
-    v.check(
-      "the radar is not claiming to scan",
-      !native.scanning,
-      "a scan that the OS withholds every result from is not a scan",
-    );
-
-    // The user turns location services on and comes back.
-    os.locationServicesEnabled = true;
-    await app.setAppState("active");
-    await os.advance(2000);
-    v.check("scanning starts once location services return", native.scanning);
     v.assert();
   });
 

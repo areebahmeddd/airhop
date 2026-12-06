@@ -1083,11 +1083,8 @@ export const strings: Strings = {
   "mesh.banner.permission_needed": "Bluetooth-toestemming nodig",
   "mesh.banner.blocked":
     "Bluetooth geblokkeerd · sta het toe in de instellingen",
-  "mesh.banner.location_permission": "Locatie nodig om peers te vinden",
   "mesh.banner.advertising_unsupported":
     "Deze telefoon ziet anderen wel, maar kan zelf niet gevonden worden",
-  "mesh.banner.location_off_android":
-    "Locatie uit · Android heeft het nodig om peers te vinden",
   "mesh.banner.paused": "Mesh gepauzeerd · je bent weg",
   "mesh.banner.location_off": "Locatie uit · locatiekanalen alleen in de buurt",
   "mesh.banner.battery_saver": "Batterijbesparing · minder vaak scannen",
@@ -1116,8 +1113,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "Start de mesh opnieuw",
   "mesh.banner.hint.enable_bluetooth":
     "Vraagt Android om Bluetooth aan te zetten",
-  "mesh.banner.hint.location_settings":
-    "Opent de locatie-instellingen van het systeem",
   "mesh.banner.hint.app_settings":
     "Opent de rechten van Airhop in de systeeminstellingen",
   "mesh.banner.hint.battery_settings":
@@ -1136,8 +1131,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth uit · niet aan het scannen",
   "mesh.radar.permission_needed": "Bluetooth-toestemming nodig",
   "mesh.radar.blocked": "Bluetooth geblokkeerd",
-  "mesh.radar.location_permission": "Locatietoestemming nodig",
-  "mesh.radar.location_off": "Locatie uit · niet aan het scannen",
   "mesh.radar.hint_rings":
     "De ringen tonen de sterkte van het BLE-signaal, niet de afstand",
   "mesh.radar.hint_checking": "Bluetooth en rechten worden gecontroleerd",
@@ -1146,10 +1139,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Sta Bluetooth toe om peers te vinden",
   "mesh.radar.hint_allow_settings":
     "Sta Bluetooth toe in de instellingen om peers te vinden",
-  "mesh.radar.hint_location_permission":
-    "Android 11 en ouder hebben locatie nodig om via Bluetooth te scannen",
-  "mesh.radar.hint_android_location":
-    "Android heeft locatie aan nodig om Bluetooth-scanresultaten terug te geven",
   "mesh.radar.signal_strong": "Sterk",
   "mesh.radar.signal_medium": "Gemiddeld",
   "mesh.radar.signal_weak": "Zwak",

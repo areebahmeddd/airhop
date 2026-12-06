@@ -1062,11 +1062,8 @@ export const strings: Strings = {
     "Bluetooth đã tắt · mạng lưới chạy qua Wi-Fi",
   "mesh.banner.permission_needed": "Cần quyền Bluetooth",
   "mesh.banner.blocked": "Bluetooth bị chặn · hãy cho phép trong Cài đặt",
-  "mesh.banner.location_permission": "Cần vị trí để tìm nút mạng",
   "mesh.banner.advertising_unsupported":
     "Điện thoại này thấy được người khác nhưng không để bị tìm thấy",
-  "mesh.banner.location_off_android":
-    "Vị trí đã tắt · Android cần nó để tìm nút mạng",
   "mesh.banner.paused": "Mạng lưới tạm dừng · bạn đang vắng mặt",
   "mesh.banner.location_off":
     "Vị trí đã tắt · kênh vị trí chỉ tới được người ở gần",
@@ -1096,7 +1093,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Sửa",
   "mesh.banner.hint.resume": "Khởi động lại mạng lưới",
   "mesh.banner.hint.enable_bluetooth": "Yêu cầu Android bật Bluetooth",
-  "mesh.banner.hint.location_settings": "Mở phần cài đặt vị trí của hệ thống",
   "mesh.banner.hint.app_settings":
     "Mở phần quyền của Airhop trong cài đặt hệ thống",
   "mesh.banner.hint.battery_settings":
@@ -1115,8 +1111,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth đã tắt · không quét",
   "mesh.radar.permission_needed": "Cần quyền Bluetooth",
   "mesh.radar.blocked": "Bluetooth bị chặn",
-  "mesh.radar.location_permission": "Cần quyền vị trí",
-  "mesh.radar.location_off": "Vị trí đã tắt · không quét",
   "mesh.radar.hint_rings":
     "Các vòng thể hiện cường độ tín hiệu BLE, không phải khoảng cách",
   "mesh.radar.hint_checking": "Đang kiểm tra Bluetooth và các quyền",
@@ -1125,10 +1119,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Hãy cho phép Bluetooth để tìm ra nút mạng",
   "mesh.radar.hint_allow_settings":
     "Hãy cho phép Bluetooth trong Cài đặt để tìm ra nút mạng",
-  "mesh.radar.hint_location_permission":
-    "Android 11 trở về trước cần vị trí mới quét được qua Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android cần bật vị trí mới trả về kết quả quét Bluetooth",
   "mesh.radar.signal_strong": "Mạnh",
   "mesh.radar.signal_medium": "Vừa",
   "mesh.radar.signal_weak": "Yếu",

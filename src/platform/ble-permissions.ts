@@ -4,13 +4,10 @@
 // mesh service swallows it, so the app looks fine and never sees a peer. That
 // silence is why this gate is explicit rather than lazy.
 //
-// What it asks for, per API level:
-//   - API 31+ : BLUETOOTH_SCAN, BLUETOOTH_ADVERTISE, BLUETOOTH_CONNECT, and no
-//     location. neverForLocation on BLUETOOTH_SCAN is accurate (a result is read
-//     for service UUID, peer ID and RSSI, none of them a position) and releases
-//     scanning from the location permission and the OS toggle both.
-//   - API <=30: ACCESS_FINE_LOCATION, since neverForLocation does not exist and
-//     Android withholds every result without it.
+// It asks for BLUETOOTH_SCAN, BLUETOOTH_ADVERTISE and BLUETOOTH_CONNECT, and no
+// location. neverForLocation on BLUETOOTH_SCAN is accurate (a result is read
+// for service UUID, peer ID and RSSI, none of them a position) and releases
+// scanning from the location permission and the OS toggle both.
 //
 // Deliberately unlike bitchat-android, which requires location at every level
 // and so also needs ACCESS_BACKGROUND_LOCATION and a `location` service type:
@@ -26,10 +23,6 @@
 
 import { PermissionsAndroid, Platform, type Permission } from "react-native";
 
-// Below this, BLUETOOTH_SCAN does not exist and a BLE scan is a location
-// access whatever the manifest says about it.
-const NEVER_FOR_LOCATION_MIN_API = 31;
-
 // Android 17.
 const LOCAL_NETWORK_MIN_API = 37;
 
@@ -40,42 +33,31 @@ export interface BlePermissionResult {
   // "Don't ask again" on any required permission. A re-request silently no-ops
   // from here, so the caller has to send them to Settings instead.
   blockedForever: boolean;
-  // True below API 31, where the mesh waits on location rather than Bluetooth,
-  // so the caller can name the permission the user actually saw from the first
-  // frame rather than after the controller's first reconcile.
-  locationRequired: boolean;
 }
 
 // Platform.Version is the API level (number) on Android, but the typings allow
-// a string, so it is normalized in one place rather than at four call sites.
+// a string, so it is normalized in one place.
 function androidApiLevel(): number {
   return typeof Platform.Version === "number"
     ? Platform.Version
     : parseInt(String(Platform.Version), 10);
 }
 
-// The permissions the BLE mesh cannot run without, for this API level.
-function requiredBlePermissions(): Permission[] {
-  if (androidApiLevel() >= NEVER_FOR_LOCATION_MIN_API) {
-    return [
-      PermissionsAndroid.PERMISSIONS.BLUETOOTH_SCAN,
-      PermissionsAndroid.PERMISSIONS.BLUETOOTH_ADVERTISE,
-      PermissionsAndroid.PERMISSIONS.BLUETOOTH_CONNECT,
-    ];
-  }
-  // API <=30: the Bluetooth permissions are install-time, and scanning is
-  // coupled to location with no way to say otherwise.
-  return [PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION];
-}
+// The permissions the BLE mesh cannot run without.
+const REQUIRED_BLE_PERMISSIONS: Permission[] = [
+  PermissionsAndroid.PERMISSIONS.BLUETOOTH_SCAN,
+  PermissionsAndroid.PERMISSIONS.BLUETOOTH_ADVERTISE,
+  PermissionsAndroid.PERMISSIONS.BLUETOOTH_CONNECT,
+];
 
 // Extras for the Wi-Fi Aware fast path, asked for in the same run of dialogs
 // as the required ones but never failing the gate: Wi-Fi is an accelerator,
 // and the mesh must run without it.
 //
 // NEARBY_WIFI_DEVICES is API 33+. Below that Aware discovery needs fine
-// location, which is asked for only on API <=30, where BLE needs it too. On
-// API 31 and 32 Aware goes without rather than raise a location prompt for an
-// accelerator, and wifi-controller.ts stops retrying the refusal.
+// location, so on API 31 and 32 Aware goes without rather than raise a
+// location prompt for an accelerator, and wifi-controller.ts stops retrying
+// the refusal.
 //
 // ACCESS_LOCAL_NETWORK is API 37+. Declared in the manifest, it loses the
 // implicit grant older targets get, and Android 17 drops the Wi-Fi Aware and
@@ -100,7 +82,7 @@ export async function blePermissionGrants(): Promise<
 > {
   if (Platform.OS !== "android") return null;
   const all = [
-    ...requiredBlePermissions(),
+    ...REQUIRED_BLE_PERMISSIONS,
     ...optionalBlePermissions(androidApiLevel()),
   ];
   const granted = await Promise.all(
@@ -123,29 +105,22 @@ export async function blePermissionGrants(): Promise<
 export async function hasBlePermissions(): Promise<boolean> {
   if (Platform.OS !== "android") return true;
   const checks = await Promise.all(
-    requiredBlePermissions().map((p) => PermissionsAndroid.check(p)),
+    REQUIRED_BLE_PERMISSIONS.map((p) => PermissionsAndroid.check(p)),
   );
   return checks.every(Boolean);
 }
 
-// Request every BLE permission required for the current Android API level.
+// Request every BLE permission the mesh needs, and the extras for this API
+// level.
 // Resolves { granted: true } on iOS (handled by CoreBluetooth) and on Android
 // once all required permissions are granted.
 export async function ensureBlePermissions(): Promise<BlePermissionResult> {
   if (Platform.OS !== "android") {
-    return {
-      granted: true,
-      denied: [],
-      blockedForever: false,
-      locationRequired: false,
-    };
+    return { granted: true, denied: [], blockedForever: false };
   }
 
-  const required = requiredBlePermissions();
-  const apiLevel = androidApiLevel();
-  const locationRequired = apiLevel < NEVER_FOR_LOCATION_MIN_API;
-
-  const optional = optionalBlePermissions(apiLevel);
+  const required = REQUIRED_BLE_PERMISSIONS;
+  const optional = optionalBlePermissions(androidApiLevel());
 
   // Fast path: skip the prompt when there is nothing left to ask for.
   //
@@ -162,12 +137,7 @@ export async function ensureBlePermissions(): Promise<BlePermissionResult> {
     [...required, ...optional].map((p) => PermissionsAndroid.check(p)),
   );
   if (alreadyGranted.every(Boolean)) {
-    return {
-      granted: true,
-      denied: [],
-      blockedForever: false,
-      locationRequired,
-    };
+    return { granted: true, denied: [], blockedForever: false };
   }
 
   const result = await PermissionsAndroid.requestMultiple([
@@ -191,6 +161,5 @@ export async function ensureBlePermissions(): Promise<BlePermissionResult> {
     granted: denied.length === 0,
     denied,
     blockedForever,
-    locationRequired,
   };
 }

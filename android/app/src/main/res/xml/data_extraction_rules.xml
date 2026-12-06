@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Nothing leaves the phone through Android's own backup or transfer. On Android 12
-  and later, allowBackup="false" stops cloud backup but, on some manufacturers'
-  devices, not a device-to-device transfer, which would copy chat history,
+  Nothing leaves the phone through Android's own backup or transfer.
+  allowBackup="false" stops cloud backup but, on some manufacturers' devices,
+  not a device-to-device transfer, which would copy chat history,
   contacts, and group and channel keys to the new phone. They would be useless
   there anyway: the identity is a device-bound Keystore secret. Moving phones
   belongs to an in-app transfer that moves the identity rather than cloning it.

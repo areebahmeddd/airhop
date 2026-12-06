@@ -1084,12 +1084,8 @@ export const strings: Strings = {
   "mesh.banner.permission_needed": "Potrzebne uprawnienie do Bluetooth",
   "mesh.banner.blocked":
     "Bluetooth zablokowany · zezwól na niego w Ustawieniach",
-  "mesh.banner.location_permission":
-    "Lokalizacja potrzebna, żeby znaleźć peerów",
   "mesh.banner.advertising_unsupported":
     "Ten telefon widzi innych, ale sam nie da się wykryć",
-  "mesh.banner.location_off_android":
-    "Lokalizacja wyłączona · Android potrzebuje jej, żeby znaleźć peerów",
   "mesh.banner.paused": "Sieć mesh wstrzymana · jesteś niedostępny",
   "mesh.banner.location_off":
     "Lokalizacja wyłączona · kanały lokalizacyjne tylko w pobliżu",
@@ -1117,8 +1113,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Napraw",
   "mesh.banner.hint.resume": "Ponownie uruchamia sieć mesh",
   "mesh.banner.hint.enable_bluetooth": "Prosi Androida o włączenie Bluetooth",
-  "mesh.banner.hint.location_settings":
-    "Otwiera systemowe ustawienia lokalizacji",
   "mesh.banner.hint.app_settings":
     "Otwiera uprawnienia aplikacji Airhop w ustawieniach systemu",
   "mesh.banner.hint.battery_settings":
@@ -1137,8 +1131,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth wyłączony · brak skanowania",
   "mesh.radar.permission_needed": "Potrzebne uprawnienie do Bluetooth",
   "mesh.radar.blocked": "Bluetooth zablokowany",
-  "mesh.radar.location_permission": "Potrzebne uprawnienie do lokalizacji",
-  "mesh.radar.location_off": "Lokalizacja wyłączona · brak skanowania",
   "mesh.radar.hint_rings":
     "Pierścienie pokazują siłę sygnału BLE, nie odległość",
   "mesh.radar.hint_checking": "Sprawdzanie Bluetooth i uprawnień",
@@ -1147,10 +1139,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Zezwól na Bluetooth, żeby znaleźć peerów",
   "mesh.radar.hint_allow_settings":
     "Zezwól na Bluetooth w Ustawieniach, żeby znaleźć peerów",
-  "mesh.radar.hint_location_permission":
-    "Android 11 i starsze potrzebują lokalizacji do skanowania przez Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android potrzebuje włączonej lokalizacji, żeby zwrócić wyniki skanowania Bluetooth",
   "mesh.radar.signal_strong": "Silny",
   "mesh.radar.signal_medium": "Średni",
   "mesh.radar.signal_weak": "Słaby",

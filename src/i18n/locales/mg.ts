@@ -1100,11 +1100,8 @@ export const strings: Strings = {
   "mesh.banner.permission_needed": "Mila alalana Bluetooth",
   "mesh.banner.blocked":
     "Voasakana ny Bluetooth · avelao ao amin'ny Fandrindrana",
-  "mesh.banner.location_permission": "Mila toerana mba hahitana teboka",
   "mesh.banner.advertising_unsupported":
     "Mahita ny hafa ity findy ity, fa tsy hita",
-  "mesh.banner.location_off_android":
-    "Vonoina ny toerana · mila azy ny Android mba hahitana teboka",
   "mesh.banner.paused": "Miato ny harato · lasa ianao",
   "mesh.banner.location_off":
     "Vonoina ny toerana · ny akaiky ihany no tratran'ny fantsonan-toerana",
@@ -1137,8 +1134,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "Manomboka indray ny harato",
   "mesh.banner.hint.enable_bluetooth":
     "Mangataka amin'ny Android handefa ny Bluetooth",
-  "mesh.banner.hint.location_settings":
-    "Manokatra ny fandrindrana toeran'ny rafitra",
   "mesh.banner.hint.app_settings":
     "Manokatra ny alalan'ny Airhop ao amin'ny fandrindran'ny rafitra",
   "mesh.banner.hint.battery_settings":
@@ -1158,8 +1153,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Vonoina ny Bluetooth · tsy mikaroka",
   "mesh.radar.permission_needed": "Mila alalana Bluetooth",
   "mesh.radar.blocked": "Voasakana ny Bluetooth",
-  "mesh.radar.location_permission": "Mila alalana toerana",
-  "mesh.radar.location_off": "Vonoina ny toerana · tsy mikaroka",
   "mesh.radar.hint_rings":
     "Ny faribolana dia mampiseho ny herin'ny famantarana BLE, fa tsy ny halavirana",
   "mesh.radar.hint_checking": "Manamarina ny Bluetooth sy ny alalana",
@@ -1168,10 +1161,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Avelao ny Bluetooth mba hahitana teboka",
   "mesh.radar.hint_allow_settings":
     "Avelao ny Bluetooth ao amin'ny Fandrindrana mba hahitana teboka",
-  "mesh.radar.hint_location_permission":
-    "Ny Android 11 sy ny taloha kokoa dia mila toerana mba hikaroka amin'ny Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Mila toerana mandeha ny Android mba hamerina ny valin'ny fikarohana Bluetooth",
   "mesh.radar.signal_strong": "Matanjaka",
   "mesh.radar.signal_medium": "Antonony",
   "mesh.radar.signal_weak": "Malemy",

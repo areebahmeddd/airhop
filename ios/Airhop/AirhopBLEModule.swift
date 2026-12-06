@@ -499,8 +499,6 @@ final class AirhopBLEModule: RCTEventEmitter {
           "supported": false,
           "poweredOn": false,
           "authorization": "unknown",
-          "locationRequiredForScan": false,
-          "locationServicesEnabled": true,
           // Present here as well as in the full answer below: the
           // reconciler reads every field, and a missing one arrives in
           // JS as undefined rather than as an error anyone would see.
@@ -530,13 +528,6 @@ final class AirhopBLEModule: RCTEventEmitter {
         "supported": manager.state != .unsupported,
         "poweredOn": manager.state == .poweredOn,
         "authorization": authorization,
-        // Both are Android concerns. CoreBluetooth has no location
-        // coupling to assert away, so there is nothing here for the
-        // shared blocker logic to weigh: `locationRequiredForScan` false
-        // is what stops it inventing a blocker that cannot apply on this
-        // platform, and the toggle beside it is then never read.
-        "locationRequiredForScan": false,
-        "locationServicesEnabled": true,
         // Android-only inputs to the power policy. CoreBluetooth
         // exposes no scan-rate control, so a battery reading here would
         // have nothing to drive; -1 tells the policy to leave the mode
@@ -556,15 +547,6 @@ final class AirhopBLEModule: RCTEventEmitter {
   // pretending to offer something the platform will not do.
   @objc
   func requestEnableBluetooth(
-    _ resolve: @escaping RCTPromiseResolveBlock,
-    rejecter reject: @escaping RCTPromiseRejectBlock
-  ) {
-    resolve(false)
-  }
-
-  // Android-only; location never gates BLE scanning here.
-  @objc
-  func openLocationSettings(
     _ resolve: @escaping RCTPromiseResolveBlock,
     rejecter reject: @escaping RCTPromiseRejectBlock
   ) {

@@ -1069,11 +1069,8 @@ export const strings: Strings = {
     "புளூடூத் முடக்கம் · மெஷ் Wi-Fi வழியாக இயங்குகிறது",
   "mesh.banner.permission_needed": "புளூடூத் அனுமதி தேவை",
   "mesh.banner.blocked": "புளூடூத் தடுக்கப்பட்டுள்ளது · அமைப்புகளில் அனுமதியுங்கள்",
-  "mesh.banner.location_permission": "பியர்களைக் கண்டறிய இடம் தேவை",
   "mesh.banner.advertising_unsupported":
     "இந்தத் தொலைபேசி மற்றவர்களைப் பார்க்க முடியும், ஆனால் இதைக் கண்டறிய முடியாது",
-  "mesh.banner.location_off_android":
-    "இடம் முடக்கம் · பியர்களைக் கண்டறிய Android க்கு இது தேவை",
   "mesh.banner.paused": "மெஷ் இடைநிறுத்தம் · நீங்கள் வெளியே இருக்கிறீர்கள்",
   "mesh.banner.location_off": "இடம் முடக்கம் · இடச் சேனல்கள் அருகில் மட்டுமே சென்றடையும்",
   "mesh.banner.battery_saver": "மின்கல சேமிப்பு · குறைவாகத் தேடுகிறது",
@@ -1100,7 +1097,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "மெஷை மீண்டும் தொடங்குகிறது",
   "mesh.banner.hint.enable_bluetooth":
     "புளூடூத்தை இயக்கும்படி Android ஐக் கேட்கிறது",
-  "mesh.banner.hint.location_settings": "அமைப்பின் இட அமைப்புகளைத் திறக்கிறது",
   "mesh.banner.hint.app_settings":
     "அமைப்பு அமைவுகளில் Airhop இன் அனுமதிகளைத் திறக்கிறது",
   "mesh.banner.hint.battery_settings":
@@ -1119,8 +1115,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "புளூடூத் முடக்கம் · தேடவில்லை",
   "mesh.radar.permission_needed": "புளூடூத் அனுமதி தேவை",
   "mesh.radar.blocked": "புளூடூத் தடுக்கப்பட்டுள்ளது",
-  "mesh.radar.location_permission": "இட அனுமதி தேவை",
-  "mesh.radar.location_off": "இடம் முடக்கம் · தேடவில்லை",
   "mesh.radar.hint_rings": "வளையங்கள் BLE சமிக்ஞை வலிமையைக் காட்டுகின்றன, தூரத்தை அல்ல",
   "mesh.radar.hint_checking": "புளூடூத்தும் அனுமதிகளும் சரிபார்க்கப்படுகின்றன",
   "mesh.radar.hint_internet": "செய்திகள் இணையம் வழியாகப் பயணிப்பது தொடரும்",
@@ -1128,10 +1122,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "பியர்களைக் கண்டறியப் புளூடூத்தை அனுமதியுங்கள்",
   "mesh.radar.hint_allow_settings":
     "பியர்களைக் கண்டறிய அமைப்புகளில் புளூடூத்தை அனுமதியுங்கள்",
-  "mesh.radar.hint_location_permission":
-    "Android 11 மற்றும் அதற்கு முந்தையவற்றுக்குப் புளூடூத் வழியாகத் தேட இடம் தேவை",
-  "mesh.radar.hint_android_location":
-    "புளூடூத் தேடல் முடிவுகளைத் தர Android க்கு இடம் இயக்கத்தில் இருக்க வேண்டும்",
   "mesh.radar.signal_strong": "வலிமையானது",
   "mesh.radar.signal_medium": "நடுத்தரம்",
   "mesh.radar.signal_weak": "பலவீனம்",

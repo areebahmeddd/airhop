@@ -1084,12 +1084,8 @@ export const strings: Strings = {
     "Bluetooth desactivado · la malla funciona por Wi-Fi",
   "mesh.banner.permission_needed": "Se necesita permiso de Bluetooth",
   "mesh.banner.blocked": "Bluetooth bloqueado · permítelo en los ajustes",
-  "mesh.banner.location_permission":
-    "Se necesita la ubicación para encontrar pares",
   "mesh.banner.advertising_unsupported":
     "Este teléfono puede ver a otros pero no ser descubierto",
-  "mesh.banner.location_off_android":
-    "Ubicación desactivada · Android la necesita para encontrar pares",
   "mesh.banner.paused": "Malla en pausa · estás ausente",
   "mesh.banner.location_off":
     "Ubicación desactivada · los canales de ubicación solo llegan a quien está cerca",
@@ -1120,8 +1116,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Arreglar",
   "mesh.banner.hint.resume": "Vuelve a iniciar la malla",
   "mesh.banner.hint.enable_bluetooth": "Pide a Android que active el Bluetooth",
-  "mesh.banner.hint.location_settings":
-    "Abre los ajustes de ubicación del sistema",
   "mesh.banner.hint.app_settings":
     "Abre los permisos de Airhop en los ajustes del sistema",
   "mesh.banner.hint.battery_settings":
@@ -1140,8 +1134,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth desactivado · sin buscar",
   "mesh.radar.permission_needed": "Se necesita permiso de Bluetooth",
   "mesh.radar.blocked": "Bluetooth bloqueado",
-  "mesh.radar.location_permission": "Se necesita permiso de ubicación",
-  "mesh.radar.location_off": "Ubicación desactivada · sin buscar",
   "mesh.radar.hint_rings":
     "Los anillos indican la intensidad de la señal BLE, no la distancia",
   "mesh.radar.hint_checking": "Comprobando el Bluetooth y los permisos",
@@ -1150,10 +1142,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Permite el Bluetooth para descubrir pares",
   "mesh.radar.hint_allow_settings":
     "Permite el Bluetooth en los ajustes para descubrir pares",
-  "mesh.radar.hint_location_permission":
-    "Android 11 y anteriores necesitan la ubicación para buscar por Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android necesita la ubicación activada para devolver resultados de búsqueda por Bluetooth",
   "mesh.radar.signal_strong": "Fuerte",
   "mesh.radar.signal_medium": "Media",
   "mesh.radar.signal_weak": "Débil",

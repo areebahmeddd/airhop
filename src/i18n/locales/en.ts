@@ -1091,11 +1091,8 @@ export const strings = {
   "mesh.banner.bluetooth_off_wifi": "Bluetooth off · mesh running over Wi-Fi",
   "mesh.banner.permission_needed": "Bluetooth permission needed",
   "mesh.banner.blocked": "Bluetooth blocked · allow it in Settings",
-  "mesh.banner.location_permission": "Location needed to find peers",
   "mesh.banner.advertising_unsupported":
     "This phone can see others but cannot be discovered",
-  "mesh.banner.location_off_android":
-    "Location off · Android needs it to find peers",
   "mesh.banner.paused": "Mesh paused · you’re away",
   "mesh.banner.location_off":
     "Location off · location channels reach nearby only",
@@ -1122,7 +1119,6 @@ export const strings = {
   "mesh.banner.action.fix": "Fix",
   "mesh.banner.hint.resume": "Starts the mesh again",
   "mesh.banner.hint.enable_bluetooth": "Asks Android to switch Bluetooth on",
-  "mesh.banner.hint.location_settings": "Opens the system location settings",
   "mesh.banner.hint.app_settings":
     "Opens Airhop’s permissions in system settings",
   "mesh.banner.hint.battery_settings":
@@ -1141,8 +1137,6 @@ export const strings = {
   "mesh.radar.bluetooth_off": "Bluetooth off · not scanning",
   "mesh.radar.permission_needed": "Bluetooth permission needed",
   "mesh.radar.blocked": "Bluetooth blocked",
-  "mesh.radar.location_permission": "Location permission needed",
-  "mesh.radar.location_off": "Location off · not scanning",
   "mesh.radar.hint_rings": "Rings show BLE signal strength, not distance",
   "mesh.radar.hint_checking": "Checking Bluetooth and permissions",
   "mesh.radar.hint_internet": "Messages still travel over the internet",
@@ -1150,10 +1144,6 @@ export const strings = {
   "mesh.radar.hint_allow": "Allow Bluetooth to discover peers",
   "mesh.radar.hint_allow_settings":
     "Allow Bluetooth in Settings to discover peers",
-  "mesh.radar.hint_location_permission":
-    "Android 11 and older need location to scan over Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android needs location on to return Bluetooth scan results",
   "mesh.radar.signal_strong": "Strong",
   "mesh.radar.signal_medium": "Medium",
   "mesh.radar.signal_weak": "Weak",

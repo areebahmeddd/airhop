@@ -1063,11 +1063,8 @@ export const strings: Strings = {
   "mesh.banner.permission_needed": "Bluetoothの権限が必要です",
   "mesh.banner.blocked":
     "Bluetoothがブロックされています · 設定で許可してください",
-  "mesh.banner.location_permission": "ピアを見つけるには位置情報が必要です",
   "mesh.banner.advertising_unsupported":
     "この端末は他の端末を見つけられますが、自分は見つけてもらえません",
-  "mesh.banner.location_off_android":
-    "位置情報がオフです · Androidはピアを見つけるためにこれを必要とします",
   "mesh.banner.paused": "メッシュを一時停止中 · 離席中です",
   "mesh.banner.location_off":
     "位置情報がオフです · 位置チャンネルは近くにのみ届きます",
@@ -1101,7 +1098,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "メッシュを再開します",
   "mesh.banner.hint.enable_bluetooth":
     "AndroidにBluetoothをオンにするよう求めます",
-  "mesh.banner.hint.location_settings": "システムの位置情報設定を開きます",
   "mesh.banner.hint.app_settings": "システム設定でAirhopの権限を開きます",
   "mesh.banner.hint.battery_settings":
     "この端末のバックグラウンド動作の設定を開きます",
@@ -1119,8 +1115,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetoothがオフです · スキャンしていません",
   "mesh.radar.permission_needed": "Bluetoothの権限が必要です",
   "mesh.radar.blocked": "Bluetoothがブロックされています",
-  "mesh.radar.location_permission": "位置情報の権限が必要です",
-  "mesh.radar.location_off": "位置情報がオフです · スキャンしていません",
   "mesh.radar.hint_rings": "リングは距離ではなくBLEの電波強度を表します",
   "mesh.radar.hint_checking": "Bluetoothと権限を確認しています",
   "mesh.radar.hint_internet":
@@ -1129,10 +1123,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "ピアを見つけるにはBluetoothを許可してください",
   "mesh.radar.hint_allow_settings":
     "ピアを見つけるには設定でBluetoothを許可してください",
-  "mesh.radar.hint_location_permission":
-    "Android 11以前はBluetoothでスキャンするのに位置情報が必要です",
-  "mesh.radar.hint_android_location":
-    "AndroidはBluetoothのスキャン結果を返すのに位置情報のオンを必要とします",
   "mesh.radar.signal_strong": "強い",
   "mesh.radar.signal_medium": "普通",
   "mesh.radar.signal_weak": "弱い",

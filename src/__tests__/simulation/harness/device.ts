@@ -98,7 +98,7 @@ export interface DeviceSpec {
   locationServicesEnabled?: boolean;
   permissionSettleMs?: number;
   hasBluetooth?: boolean;
-  // Some Android chipsets at the API 26 floor have no BLE peripheral role at
+  // Some Android chipsets have no BLE peripheral role at
   // all: they scan and receive but can never be discovered.
   canAdvertise?: boolean;
   grantPermissions?: boolean;

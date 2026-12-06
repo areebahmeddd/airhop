@@ -38,7 +38,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
-import android.location.LocationManager
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Handler
@@ -46,7 +45,6 @@ import android.os.Looper
 import android.os.ParcelUuid
 import android.os.PowerManager
 import android.os.SystemClock
-import android.provider.Settings
 import android.util.Base64
 import android.util.Log
 import androidx.core.content.ContextCompat
@@ -877,17 +875,12 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         )
     }
 
-    // Everything the device will tell us about whether BLE can run right now.
-    //
-    // More than the adapter's on/off, because on API <=30 a granted scan permission
-    // with the OS location toggle off produces a scan that starts cleanly, reports
-    // no error, and returns results to nobody, which is indistinguishable from
-    // "nobody is nearby" without a banner saying so.
+    // Everything the device will tell us about whether BLE can run right now,
+    // and the power facts the scan rate follows.
     @ReactMethod
     fun getRadioState(promise: Promise) {
         val result = WritableNativeMap()
         val bt = adapter
-        val locationGates = locationRequiredForScan()
 
         result.putBoolean("supported", bt != null)
         result.putBoolean(
@@ -901,11 +894,6 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             },
         )
         result.putString("authorization", currentAuthorization())
-        // Both reported literally. Whether the toggle matters is a separate
-        // fact, so blockerFor decides rather than receiving a decision. Same
-        // split as the power policy, and for the same reason.
-        result.putBoolean("locationRequiredForScan", locationGates)
-        result.putBoolean("locationServicesEnabled", locationServicesEnabled())
         result.putInt("batteryPercent", batteryPercent)
         result.putBoolean("charging", charging)
         result.putBoolean("powerSaveMode", isPowerSaveMode())
@@ -925,56 +913,18 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // so that split is made in JS where the request result is available, and
     // reported back through the same BleBlocker the banner reads.
     //
-    // Answers for what the mesh needs at this API level, which is the same list
-    // platform/ble-permissions.ts requests. The two must stay in step.
+    // The same three permissions platform/ble-permissions.ts requests, and the
+    // two must stay in step. neverForLocation on BLUETOOTH_SCAN keeps location
+    // out of it.
     private fun currentAuthorization(): String {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            // neverForLocation means location is not part of this from API 31:
-            // the three Bluetooth runtime permissions are the requirement.
-            val needed =
-                listOf(
-                    Manifest.permission.BLUETOOTH_SCAN,
-                    Manifest.permission.BLUETOOTH_ADVERTISE,
-                    Manifest.permission.BLUETOOTH_CONNECT,
-                )
-            return if (needed.all(::hasPermission)) "granted" else "denied"
-        }
-        // API <=30: BLUETOOTH and BLUETOOTH_ADMIN are install-time normal
-        // permissions and are always held, but a scan is a location access with
-        // no way to say otherwise, so ACCESS_FINE_LOCATION is the runtime
-        // permission the mesh is really waiting on.
-        return if (hasPermission(Manifest.permission.ACCESS_FINE_LOCATION)) "granted" else "denied"
+        val needed =
+            listOf(
+                Manifest.permission.BLUETOOTH_SCAN,
+                Manifest.permission.BLUETOOTH_ADVERTISE,
+                Manifest.permission.BLUETOOTH_CONNECT,
+            )
+        return if (needed.all(::hasPermission)) "granted" else "denied"
     }
-
-    // Whether a BLE scan on this device counts as a location access.
-    //
-    // The manifest declares neverForLocation on BLUETOOTH_SCAN, which from API
-    // 31 releases scanning from both the location permission and the OS toggle.
-    // Neither the flag nor BLUETOOTH_SCAN exists below that, so on API <=30 a
-    // scan is a location access and results are withheld without both.
-    //
-    // Reported to JS rather than acted on here, so services/radio-controller.ts
-    // keeps deciding what blocks the mesh and stays testable without a device.
-    private fun locationRequiredForScan(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.S
-
-    // The OS-wide location toggle, which is not the location permission. Only
-    // load-bearing while locationRequiredForScan() is true. From API 28 there is
-    // a direct query; below that the provider list is the only signal.
-    private fun locationServicesEnabled(): Boolean =
-        try {
-            val lm = reactContext.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
-            when {
-                lm == null -> true
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.P -> lm.isLocationEnabled
-                else ->
-                    lm.isProviderEnabled(LocationManager.GPS_PROVIDER) ||
-                        lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
-            }
-        } catch (e: Exception) {
-            // Unreadable: assume it is on rather than accusing the user of a
-            // setting we could not check.
-            true
-        }
 
     // Ask the OS to turn Bluetooth on, so the Mesh banner offers a button
     // instead of instructions. Resolves true only once the adapter is actually
@@ -991,11 +941,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             promise.resolve(true)
             return
         }
-        // From API 31 the enable dialog itself requires BLUETOOTH_CONNECT.
-        if (
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                !hasPermission(Manifest.permission.BLUETOOTH_CONNECT)
-        ) {
+        // The enable dialog itself requires BLUETOOTH_CONNECT.
+        if (!hasPermission(Manifest.permission.BLUETOOTH_CONNECT)) {
             promise.resolve(false)
             return
         }
@@ -1040,24 +987,6 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             promise?.resolve(enabled)
         } catch (e: Exception) {
             // Already settled.
-        }
-    }
-
-    // Take the user to the OS location settings. The banner offering this is the
-    // only place the app can explain why an Android phone with Bluetooth on and
-    // every permission granted still finds nobody.
-    @ReactMethod
-    fun openLocationSettings(promise: Promise) {
-        try {
-            val intent =
-                Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-            reactContext.startActivity(intent)
-            promise.resolve(true)
-        } catch (e: Exception) {
-            Log.w(TAG, "Could not open location settings: ${e.message}")
-            promise.resolve(false)
         }
     }
 
@@ -1142,10 +1071,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             promise.reject("RADIO_OFF", "Bluetooth is switched off")
             return
         }
-        if (
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                !hasPermission(Manifest.permission.BLUETOOTH_ADVERTISE)
-        ) {
+        if (!hasPermission(Manifest.permission.BLUETOOTH_ADVERTISE)) {
             promise.reject("PERMISSION_DENIED", "BLUETOOTH_ADVERTISE not granted yet")
             return
         }
@@ -1256,10 +1182,6 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
 
     @ReactMethod
     fun startScanning(serviceUUIDs: ReadableArray, promise: Promise) {
-        // Every precondition the platform will not report. startScan() succeeds
-        // and returns nothing when a location prerequisite is missing, which is
-        // indistinguishable from an empty room. Those prerequisites exist only
-        // below API 31. See locationRequiredForScan().
         val bt = adapter
         if (bt == null) {
             promise.reject("UNSUPPORTED", "This device has no Bluetooth adapter")
@@ -1269,26 +1191,9 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             promise.reject("RADIO_OFF", "Bluetooth is switched off")
             return
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            if (!hasPermission(Manifest.permission.BLUETOOTH_SCAN)) {
-                promise.reject("PERMISSION_DENIED", "BLUETOOTH_SCAN not granted yet")
-                return
-            }
-        } else {
-            if (!hasPermission(Manifest.permission.ACCESS_FINE_LOCATION)) {
-                promise.reject(
-                    "PERMISSION_DENIED",
-                    "Location permission is required for BLE scan results below API 31",
-                )
-                return
-            }
-            if (!locationServicesEnabled()) {
-                promise.reject(
-                    "LOCATION_SERVICES_OFF",
-                    "Android withholds BLE scan results while location services are off",
-                )
-                return
-            }
+        if (!hasPermission(Manifest.permission.BLUETOOTH_SCAN)) {
+            promise.reject("PERMISSION_DENIED", "BLUETOOTH_SCAN not granted yet")
+            return
         }
         val scanner = bt.bluetoothLeScanner
         if (scanner == null) {
@@ -1378,10 +1283,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             promise.reject("UNKNOWN_LINK", "No active link with ID $linkID")
             return
         }
-        if (
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                !hasPermission(Manifest.permission.BLUETOOTH_CONNECT)
-        ) {
+        if (!hasPermission(Manifest.permission.BLUETOOTH_CONNECT)) {
             promise.reject("PERMISSION_DENIED", "BLUETOOTH_CONNECT required")
             return
         }

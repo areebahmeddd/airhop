@@ -1028,11 +1028,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "ब्लुटुथ बन्द · मेश Wi-Fi मा चलिरहेको",
   "mesh.banner.permission_needed": "ब्लुटुथ अनुमति चाहिन्छ",
   "mesh.banner.blocked": "ब्लुटुथ रोकिएको · सेटिङमा अनुमति दिनुहोस्",
-  "mesh.banner.location_permission": "पियर भेट्न स्थान चाहिन्छ",
   "mesh.banner.advertising_unsupported":
     "यो फोनले अरूलाई देख्न सक्छ तर आफू पत्ता लाग्न सक्दैन",
-  "mesh.banner.location_off_android":
-    "स्थान बन्द · पियर भेट्न Android लाई यो चाहिन्छ",
   "mesh.banner.paused": "मेश रोकिएको · तपाईं टाढा हुनुहुन्छ",
   "mesh.banner.location_off": "स्थान बन्द · स्थान च्यानल नजिकसम्म मात्र पुग्छन्",
   "mesh.banner.battery_saver": "ब्याट्री बचत · कम पटक खोज्दै",
@@ -1056,7 +1053,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "मिलाउनुहोस्",
   "mesh.banner.hint.resume": "मेश फेरि सुरु गर्छ",
   "mesh.banner.hint.enable_bluetooth": "Android लाई ब्लुटुथ खोल्न भन्छ",
-  "mesh.banner.hint.location_settings": "प्रणालीको स्थान सेटिङ खोल्छ",
   "mesh.banner.hint.app_settings": "प्रणाली सेटिङमा Airhop का अनुमति खोल्छ",
   "mesh.banner.hint.battery_settings": "यो फोनको पृष्ठभूमि गतिविधि सेटिङ खोल्छ",
   "mesh.banner.hint.tor_settings": "Airhop को Tor सेटिङ खोल्छ",
@@ -1073,8 +1069,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "ब्लुटुथ बन्द · खोज्दै छैन",
   "mesh.radar.permission_needed": "ब्लुटुथ अनुमति चाहिन्छ",
   "mesh.radar.blocked": "ब्लुटुथ रोकिएको",
-  "mesh.radar.location_permission": "स्थान अनुमति चाहिन्छ",
-  "mesh.radar.location_off": "स्थान बन्द · खोज्दै छैन",
   "mesh.radar.hint_rings": "घेराहरूले BLE सङ्केतको बल देखाउँछन्, दूरी होइन",
   "mesh.radar.hint_checking": "ब्लुटुथ र अनुमति जाँच्दै",
   "mesh.radar.hint_internet": "सन्देश अझै इन्टरनेटबाट यात्रा गर्छन्",
@@ -1082,10 +1076,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "पियर पत्ता लगाउन ब्लुटुथलाई अनुमति दिनुहोस्",
   "mesh.radar.hint_allow_settings":
     "पियर पत्ता लगाउन सेटिङमा ब्लुटुथलाई अनुमति दिनुहोस्",
-  "mesh.radar.hint_location_permission":
-    "Android 11 र सोभन्दा पुरानालाई ब्लुटुथबाट खोज्न स्थान चाहिन्छ",
-  "mesh.radar.hint_android_location":
-    "ब्लुटुथ खोजीका नतिजा फर्काउन Android लाई स्थान खुला चाहिन्छ",
   "mesh.radar.signal_strong": "बलियो",
   "mesh.radar.signal_medium": "मध्यम",
   "mesh.radar.signal_weak": "कमजोर",

@@ -1045,11 +1045,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "ব্লুটুথ বন্ধ · মেশ Wi-Fi-তে চলছে",
   "mesh.banner.permission_needed": "ব্লুটুথের অনুমতি দরকার",
   "mesh.banner.blocked": "ব্লুটুথ আটকানো · সেটিংসে অনুমতি দিন",
-  "mesh.banner.location_permission": "পিয়ার খুঁজতে অবস্থান দরকার",
   "mesh.banner.advertising_unsupported":
     "এই ফোন অন্যদের দেখতে পারে কিন্তু নিজে ধরা পড়ে না",
-  "mesh.banner.location_off_android":
-    "অবস্থান বন্ধ · পিয়ার খুঁজতে Android-এর এটি দরকার",
   "mesh.banner.paused": "মেশ থেমে আছে · আপনি দূরে",
   "mesh.banner.location_off":
     "অবস্থান বন্ধ · অবস্থান চ্যানেল কেবল কাছের মানুষদের কাছে পৌঁছায়",
@@ -1074,7 +1071,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "ঠিক করুন",
   "mesh.banner.hint.resume": "মেশ আবার চালু করে",
   "mesh.banner.hint.enable_bluetooth": "Android-কে ব্লুটুথ চালু করতে বলে",
-  "mesh.banner.hint.location_settings": "সিস্টেমের অবস্থান সেটিংস খোলে",
   "mesh.banner.hint.app_settings": "সিস্টেম সেটিংসে Airhop-এর অনুমতিগুলো খোলে",
   "mesh.banner.hint.battery_settings": "এই ফোনের পটভূমি কার্যকলাপের সেটিংস খোলে",
   "mesh.banner.hint.tor_settings": "Airhop-এর Tor সেটিংস খোলে",
@@ -1091,18 +1087,12 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "ব্লুটুথ বন্ধ · খোঁজা হচ্ছে না",
   "mesh.radar.permission_needed": "ব্লুটুথের অনুমতি দরকার",
   "mesh.radar.blocked": "ব্লুটুথ আটকানো",
-  "mesh.radar.location_permission": "অবস্থানের অনুমতি দরকার",
-  "mesh.radar.location_off": "অবস্থান বন্ধ · খোঁজা হচ্ছে না",
   "mesh.radar.hint_rings": "বৃত্তগুলো BLE সংকেতের জোর দেখায়, দূরত্ব নয়",
   "mesh.radar.hint_checking": "ব্লুটুথ ও অনুমতি দেখা হচ্ছে",
   "mesh.radar.hint_internet": "বার্তা তবুও ইন্টারনেটে যাতায়াত করে",
   "mesh.radar.hint_turn_on": "পিয়ার খুঁজে পেতে ব্লুটুথ চালু করুন",
   "mesh.radar.hint_allow": "পিয়ার খুঁজে পেতে ব্লুটুথের অনুমতি দিন",
   "mesh.radar.hint_allow_settings": "পিয়ার খুঁজে পেতে সেটিংসে ব্লুটুথের অনুমতি দিন",
-  "mesh.radar.hint_location_permission":
-    "Android 11 ও তার আগের সংস্করণে ব্লুটুথে খুঁজতে অবস্থান লাগে",
-  "mesh.radar.hint_android_location":
-    "ব্লুটুথে খোঁজার ফল ফেরাতে Android-এর অবস্থান চালু থাকা দরকার",
   "mesh.radar.signal_strong": "জোরালো",
   "mesh.radar.signal_medium": "মাঝারি",
   "mesh.radar.signal_weak": "দুর্বল",

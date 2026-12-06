@@ -1030,11 +1030,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "ဘလူးတုသ် ပိတ်ထားသည် · မက်ရှ်ကို Wi-Fi ဖြင့် သုံးနေသည်",
   "mesh.banner.permission_needed": "ဘလူးတုသ် ခွင့်ပြုချက် လိုအပ်သည်",
   "mesh.banner.blocked": "ဘလူးတုသ် ပိတ်ဆို့ထားသည် · ဆက်တင်များတွင် ခွင့်ပြုပါ",
-  "mesh.banner.location_permission": "လုပ်ဖော်ကိုင်ဖက်များ ရှာရန် တည်နေရာ လိုအပ်သည်",
   "mesh.banner.advertising_unsupported":
     "ဤဖုန်းသည် အခြားသူများကို မြင်နိုင်သော်လည်း ကိုယ်တိုင် အတွေ့မခံနိုင်ပါ",
-  "mesh.banner.location_off_android":
-    "တည်နေရာ ပိတ်ထားသည် · Android သည် လုပ်ဖော်ကိုင်ဖက်ရှာရန် ၎င်းကို လိုအပ်သည်",
   "mesh.banner.paused": "မက်ရှ် ရပ်ထားသည် · သင် ဝေးနေသည်",
   "mesh.banner.location_off":
     "တည်နေရာ ပိတ်ထားသည် · တည်နေရာချန်နယ်များ အနီးအနားသို့သာ ရောက်သည်",
@@ -1060,7 +1057,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "ပြင်ပါ",
   "mesh.banner.hint.resume": "မက်ရှ်ကို ပြန်စတင်ပေးသည်",
   "mesh.banner.hint.enable_bluetooth": "ဘလူးတုသ်ဖွင့်ရန် Android ကို တောင်းဆိုသည်",
-  "mesh.banner.hint.location_settings": "စနစ်၏ တည်နေရာဆက်တင်များကို ဖွင့်သည်",
   "mesh.banner.hint.app_settings": "စနစ်ဆက်တင်များတွင် Airhop ၏ ခွင့်ပြုချက်များကို ဖွင့်သည်",
   "mesh.banner.hint.battery_settings": "ဤဖုန်း၏ နောက်ခံလှုပ်ရှားမှုဆက်တင်များကို ဖွင့်သည်",
   "mesh.banner.hint.tor_settings": "Airhop ၏ Tor ဆက်တင်များကို ဖွင့်သည်",
@@ -1077,8 +1073,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "ဘလူးတုသ် ပိတ်ထားသည် · မရှာဖွေပါ",
   "mesh.radar.permission_needed": "ဘလူးတုသ် ခွင့်ပြုချက် လိုအပ်သည်",
   "mesh.radar.blocked": "ဘလူးတုသ် ပိတ်ဆို့ထားသည်",
-  "mesh.radar.location_permission": "တည်နေရာ ခွင့်ပြုချက် လိုအပ်သည်",
-  "mesh.radar.location_off": "တည်နေရာ ပိတ်ထားသည် · မရှာဖွေပါ",
   "mesh.radar.hint_rings": "အကွင်းများသည် အကွာအဝေးမဟုတ်ဘဲ BLE အချက်ပြအားကို ပြသည်",
   "mesh.radar.hint_checking": "ဘလူးတုသ်နှင့် ခွင့်ပြုချက်များကို စစ်ဆေးနေသည်",
   "mesh.radar.hint_internet": "မက်ဆေ့ဂျ်များသည် အင်တာနက်မှတစ်ဆင့် ဆက်လက်သွားလာနေဆဲဖြစ်သည်",
@@ -1086,10 +1080,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "လုပ်ဖော်ကိုင်ဖက်များ ရှာရန် ဘလူးတုသ်ကို ခွင့်ပြုပါ",
   "mesh.radar.hint_allow_settings":
     "လုပ်ဖော်ကိုင်ဖက်များ ရှာရန် ဆက်တင်များတွင် ဘလူးတုသ်ကို ခွင့်ပြုပါ",
-  "mesh.radar.hint_location_permission":
-    "Android 11 နှင့် အောက်ပိုင်းများသည် ဘလူးတုသ်ဖြင့် ရှာဖွေရန် တည်နေရာ လိုအပ်သည်",
-  "mesh.radar.hint_android_location":
-    "Android သည် ဘလူးတုသ်ရှာဖွေမှုရလဒ်များ ပြန်ပေးရန် တည်နေရာ ဖွင့်ထားရန် လိုအပ်သည်",
   "mesh.radar.signal_strong": "အားကောင်း",
   "mesh.radar.signal_medium": "အလယ်အလတ်",
   "mesh.radar.signal_weak": "အားနည်း",

@@ -1034,11 +1034,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "ਬਲੂਟੁੱਥ ਬੰਦ · ਮੈਸ਼ Wi-Fi ਉੱਤੇ ਚੱਲ ਰਿਹਾ ਹੈ",
   "mesh.banner.permission_needed": "ਬਲੂਟੁੱਥ ਦੀ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ",
   "mesh.banner.blocked": "ਬਲੂਟੁੱਥ ਰੋਕਿਆ ਹੋਇਆ · ਸੈਟਿੰਗਾਂ ਵਿੱਚੋਂ ਇਜਾਜ਼ਤ ਦਿਓ",
-  "mesh.banner.location_permission": "ਪੀਅਰ ਲੱਭਣ ਲਈ ਟਿਕਾਣਾ ਚਾਹੀਦਾ ਹੈ",
   "mesh.banner.advertising_unsupported":
     "ਇਹ ਫ਼ੋਨ ਹੋਰਾਂ ਨੂੰ ਦੇਖ ਸਕਦਾ ਹੈ ਪਰ ਆਪ ਲੱਭਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ",
-  "mesh.banner.location_off_android":
-    "ਟਿਕਾਣਾ ਬੰਦ · ਪੀਅਰ ਲੱਭਣ ਲਈ Android ਨੂੰ ਇਹ ਚਾਹੀਦਾ ਹੈ",
   "mesh.banner.paused": "ਮੈਸ਼ ਰੁਕਿਆ · ਤੁਸੀਂ ਦੂਰ ਹੋ",
   "mesh.banner.location_off": "ਟਿਕਾਣਾ ਬੰਦ · ਟਿਕਾਣਾ ਚੈਨਲ ਸਿਰਫ਼ ਨੇੜੇ ਤੱਕ ਪਹੁੰਚਦੇ ਹਨ",
   "mesh.banner.battery_saver": "ਬੈਟਰੀ ਬਚਾਊ · ਘੱਟ ਵਾਰ ਖੋਜ ਰਹੇ ਹਾਂ",
@@ -1062,7 +1059,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "ਠੀਕ ਕਰੋ",
   "mesh.banner.hint.resume": "ਮੈਸ਼ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ",
   "mesh.banner.hint.enable_bluetooth": "Android ਨੂੰ ਬਲੂਟੁੱਥ ਚਾਲੂ ਕਰਨ ਲਈ ਕਹਿੰਦਾ ਹੈ",
-  "mesh.banner.hint.location_settings": "ਸਿਸਟਮ ਦੀਆਂ ਟਿਕਾਣਾ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹਦਾ ਹੈ",
   "mesh.banner.hint.app_settings": "ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਵਿੱਚ Airhop ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਖੋਲ੍ਹਦਾ ਹੈ",
   "mesh.banner.hint.battery_settings": "ਇਸ ਫ਼ੋਨ ਦੀਆਂ ਪਿਛੋਕੜ ਸਰਗਰਮੀ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹਦਾ ਹੈ",
   "mesh.banner.hint.tor_settings": "Airhop ਦੀਆਂ Tor ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹਦਾ ਹੈ",
@@ -1079,18 +1075,12 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "ਬਲੂਟੁੱਥ ਬੰਦ · ਖੋਜ ਨਹੀਂ ਰਹੇ",
   "mesh.radar.permission_needed": "ਬਲੂਟੁੱਥ ਦੀ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ",
   "mesh.radar.blocked": "ਬਲੂਟੁੱਥ ਰੋਕਿਆ ਹੋਇਆ",
-  "mesh.radar.location_permission": "ਟਿਕਾਣੇ ਦੀ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ",
-  "mesh.radar.location_off": "ਟਿਕਾਣਾ ਬੰਦ · ਖੋਜ ਨਹੀਂ ਰਹੇ",
   "mesh.radar.hint_rings": "ਛੱਲੇ BLE ਸਿਗਨਲ ਦੀ ਤਾਕਤ ਦਿਖਾਉਂਦੇ ਹਨ, ਦੂਰੀ ਨਹੀਂ",
   "mesh.radar.hint_checking": "ਬਲੂਟੁੱਥ ਅਤੇ ਇਜਾਜ਼ਤਾਂ ਦੇਖ ਰਹੇ ਹਾਂ",
   "mesh.radar.hint_internet": "ਸੁਨੇਹੇ ਫਿਰ ਵੀ ਇੰਟਰਨੈੱਟ ’ਤੇ ਸਫ਼ਰ ਕਰਦੇ ਹਨ",
   "mesh.radar.hint_turn_on": "ਪੀਅਰ ਲੱਭਣ ਲਈ ਬਲੂਟੁੱਥ ਚਾਲੂ ਕਰੋ",
   "mesh.radar.hint_allow": "ਪੀਅਰ ਲੱਭਣ ਲਈ ਬਲੂਟੁੱਥ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ",
   "mesh.radar.hint_allow_settings": "ਪੀਅਰ ਲੱਭਣ ਲਈ ਸੈਟਿੰਗਾਂ ਵਿੱਚੋਂ ਬਲੂਟੁੱਥ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ",
-  "mesh.radar.hint_location_permission":
-    "Android 11 ਅਤੇ ਇਸ ਤੋਂ ਪੁਰਾਣਿਆਂ ਨੂੰ ਬਲੂਟੁੱਥ ’ਤੇ ਖੋਜਣ ਲਈ ਟਿਕਾਣਾ ਚਾਹੀਦਾ ਹੈ",
-  "mesh.radar.hint_android_location":
-    "ਬਲੂਟੁੱਥ ਖੋਜ ਦੇ ਨਤੀਜੇ ਦੇਣ ਲਈ Android ਨੂੰ ਟਿਕਾਣਾ ਚਾਲੂ ਚਾਹੀਦਾ ਹੈ",
   "mesh.radar.signal_strong": "ਤਕੜਾ",
   "mesh.radar.signal_medium": "ਦਰਮਿਆਨਾ",
   "mesh.radar.signal_weak": "ਕਮਜ਼ੋਰ",

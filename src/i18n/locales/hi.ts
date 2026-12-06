@@ -1037,11 +1037,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "ब्लूटूथ बंद · मेश Wi-Fi पर चल रहा है",
   "mesh.banner.permission_needed": "ब्लूटूथ की अनुमति चाहिए",
   "mesh.banner.blocked": "ब्लूटूथ रुका है · सेटिंग्स में अनुमति दें",
-  "mesh.banner.location_permission": "पीअर ढूँढ़ने के लिए स्थान चाहिए",
   "mesh.banner.advertising_unsupported":
     "यह फ़ोन दूसरों को देख सकता है पर खुद नहीं दिखता",
-  "mesh.banner.location_off_android":
-    "स्थान बंद · Android को पीअर ढूँढ़ने के लिए यह चाहिए",
   "mesh.banner.paused": "मेश रुका है · आप दूर हैं",
   "mesh.banner.location_off": "स्थान बंद · स्थान चैनल सिर्फ़ आस-पास तक पहुँचते हैं",
   "mesh.banner.battery_saver": "बैटरी सेवर · कम बार स्कैन",
@@ -1066,7 +1063,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "ठीक करें",
   "mesh.banner.hint.resume": "मेश फिर से शुरू करता है",
   "mesh.banner.hint.enable_bluetooth": "Android से ब्लूटूथ चालू करने को कहता है",
-  "mesh.banner.hint.location_settings": "सिस्टम की स्थान सेटिंग्स खोलता है",
   "mesh.banner.hint.app_settings": "सिस्टम सेटिंग्स में Airhop की अनुमतियाँ खोलता है",
   "mesh.banner.hint.battery_settings": "इस फ़ोन की पृष्ठभूमि गतिविधि सेटिंग्स खोलता है",
   "mesh.banner.hint.tor_settings": "Airhop की Tor सेटिंग्स खोलता है",
@@ -1083,18 +1079,12 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "ब्लूटूथ बंद · स्कैन नहीं हो रहा",
   "mesh.radar.permission_needed": "ब्लूटूथ की अनुमति चाहिए",
   "mesh.radar.blocked": "ब्लूटूथ रुका है",
-  "mesh.radar.location_permission": "स्थान की अनुमति चाहिए",
-  "mesh.radar.location_off": "स्थान बंद · स्कैन नहीं हो रहा",
   "mesh.radar.hint_rings": "छल्ले BLE सिग्नल की मज़बूती दिखाते हैं, दूरी नहीं",
   "mesh.radar.hint_checking": "ब्लूटूथ और अनुमतियाँ जाँची जा रही हैं",
   "mesh.radar.hint_internet": "संदेश फिर भी इंटरनेट से जाते हैं",
   "mesh.radar.hint_turn_on": "पीअर ढूँढ़ने के लिए ब्लूटूथ चालू करें",
   "mesh.radar.hint_allow": "पीअर ढूँढ़ने के लिए ब्लूटूथ की अनुमति दें",
   "mesh.radar.hint_allow_settings": "पीअर ढूँढ़ने के लिए सेटिंग्स में ब्लूटूथ की अनुमति दें",
-  "mesh.radar.hint_location_permission":
-    "Android 11 और पुराने को ब्लूटूथ से स्कैन करने के लिए स्थान चाहिए",
-  "mesh.radar.hint_android_location":
-    "ब्लूटूथ स्कैन के नतीजे देने के लिए Android को स्थान चालू चाहिए",
   "mesh.radar.signal_strong": "मज़बूत",
   "mesh.radar.signal_medium": "मध्यम",
   "mesh.radar.signal_weak": "कमज़ोर",

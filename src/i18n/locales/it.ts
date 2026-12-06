@@ -1090,11 +1090,8 @@ export const strings: Strings = {
     "Bluetooth disattivato · mesh attiva via Wi-Fi",
   "mesh.banner.permission_needed": "Serve il permesso Bluetooth",
   "mesh.banner.blocked": "Bluetooth bloccato · consentilo nelle impostazioni",
-  "mesh.banner.location_permission": "Serve la posizione per trovare i peer",
   "mesh.banner.advertising_unsupported":
     "Questo telefono può vedere gli altri ma non essere scoperto",
-  "mesh.banner.location_off_android":
-    "Posizione disattivata · Android ne ha bisogno per trovare i peer",
   "mesh.banner.paused": "Mesh in pausa · sei assente",
   "mesh.banner.location_off":
     "Posizione disattivata · canali di posizione solo per chi è vicino",
@@ -1125,8 +1122,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "Riavvia la mesh",
   "mesh.banner.hint.enable_bluetooth":
     "Chiede ad Android di attivare il Bluetooth",
-  "mesh.banner.hint.location_settings":
-    "Apre le impostazioni di posizione del sistema",
   "mesh.banner.hint.app_settings":
     "Apre i permessi di Airhop nelle impostazioni di sistema",
   "mesh.banner.hint.battery_settings":
@@ -1145,8 +1140,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth disattivato · nessuna scansione",
   "mesh.radar.permission_needed": "Serve il permesso Bluetooth",
   "mesh.radar.blocked": "Bluetooth bloccato",
-  "mesh.radar.location_permission": "Serve il permesso di posizione",
-  "mesh.radar.location_off": "Posizione disattivata · nessuna scansione",
   "mesh.radar.hint_rings":
     "Gli anelli indicano la potenza del segnale BLE, non la distanza",
   "mesh.radar.hint_checking": "Controllo del Bluetooth e dei permessi",
@@ -1155,10 +1148,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Consenti il Bluetooth per trovare i peer",
   "mesh.radar.hint_allow_settings":
     "Consenti il Bluetooth nelle impostazioni per trovare i peer",
-  "mesh.radar.hint_location_permission":
-    "Android 11 e versioni precedenti richiedono la posizione per la scansione Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android richiede la posizione attiva per restituire i risultati della scansione Bluetooth",
   "mesh.radar.signal_strong": "Forte",
   "mesh.radar.signal_medium": "Medio",
   "mesh.radar.signal_weak": "Debole",

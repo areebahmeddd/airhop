@@ -1076,12 +1076,8 @@ export const strings: Strings = {
   "mesh.banner.permission_needed": "Потрібен дозвіл на Bluetooth",
   "mesh.banner.blocked":
     "Bluetooth заблоковано · дозвольте його в Налаштуваннях",
-  "mesh.banner.location_permission":
-    "Щоб знаходити пірів, потрібне місцезнаходження",
   "mesh.banner.advertising_unsupported":
     "Цей телефон бачить інших, але сам не може бути виявлений",
-  "mesh.banner.location_off_android":
-    "Місцезнаходження вимкнено · Android потребує його, щоб знаходити пірів",
   "mesh.banner.paused": "Mesh призупинено · вас немає",
   "mesh.banner.location_off":
     "Місцезнаходження вимкнено · канали місцевості лише поблизу",
@@ -1108,8 +1104,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Виправити",
   "mesh.banner.hint.resume": "Знову запускає mesh",
   "mesh.banner.hint.enable_bluetooth": "Просить Android увімкнути Bluetooth",
-  "mesh.banner.hint.location_settings":
-    "Відкриває системні налаштування місцезнаходження",
   "mesh.banner.hint.app_settings":
     "Відкриває дозволи Airhop у системних налаштуваннях",
   "mesh.banner.hint.battery_settings":
@@ -1128,8 +1122,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth вимкнено · не скануємо",
   "mesh.radar.permission_needed": "Потрібен дозвіл на Bluetooth",
   "mesh.radar.blocked": "Bluetooth заблоковано",
-  "mesh.radar.location_permission": "Потрібен дозвіл на місцезнаходження",
-  "mesh.radar.location_off": "Місцезнаходження вимкнено · не скануємо",
   "mesh.radar.hint_rings": "Кільця показують силу сигналу BLE, а не відстань",
   "mesh.radar.hint_checking": "Перевіряємо Bluetooth і дозволи",
   "mesh.radar.hint_internet": "Повідомлення все одно ходять через інтернет",
@@ -1137,10 +1129,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Дозвольте Bluetooth, щоб знаходити пірів",
   "mesh.radar.hint_allow_settings":
     "Дозвольте Bluetooth у Налаштуваннях, щоб знаходити пірів",
-  "mesh.radar.hint_location_permission":
-    "Android 11 і старіші потребують місцезнаходження, щоб сканувати через Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android потребує увімкненого місцезнаходження, щоб повертати результати сканування Bluetooth",
   "mesh.radar.signal_strong": "Сильний",
   "mesh.radar.signal_medium": "Середній",
   "mesh.radar.signal_weak": "Слабкий",

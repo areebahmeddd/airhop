@@ -65,25 +65,15 @@ export interface Spec extends TurboModule {
 
   // Everything the device will report about whether BLE can run right now.
   //
-  // Needed at startup, since adapterStateChanged only fires on a change, and
-  // needed as one answer, since the facts are not independent: on Android 11 and
-  // below a granted permission does not imply a scan returns results, because the
-  // OS location toggle gates them separately. Must answer before any native
-  // manager exists, or a healthy phone reports Bluetooth off on every cold launch.
+  // Needed at startup, since adapterStateChanged only fires on a change. Must
+  // answer before any native manager exists, or a healthy phone reports
+  // Bluetooth off on every cold launch.
   getRadioState(): Promise<{
     supported: boolean;
     poweredOn: boolean;
     // "unknown" means the platform has not answered yet, not that it refused.
-    // Android reports what the mesh needs at this API level: the three Bluetooth
-    // runtime permissions from API 31, ACCESS_FINE_LOCATION below it.
+    // Android reports the three Bluetooth runtime permissions together.
     authorization: "granted" | "denied" | "blocked" | "unknown";
-    // Android: whether a scan counts as a location access here, and so whether
-    // the toggle below is load-bearing. True only below API 31, where
-    // `neverForLocation` does not exist. Always false on iOS.
-    locationRequiredForScan: boolean;
-    // Android: the OS location toggle, reported literally. Only matters while
-    // locationRequiredForScan is true. Always true on iOS.
-    locationServicesEnabled: boolean;
     // 0 to 100, or -1 when unreported. Feeds services/power-policy.ts. Always -1
     // on iOS, which exposes no scan-rate control for it to inform.
     batteryPercent: number;
@@ -109,9 +99,6 @@ export interface Spec extends TurboModule {
   // rather than describing where to go. Android shows the system dialog; iOS has
   // no such API and resolves false, leaving the caller to open Settings.
   requestEnableBluetooth(): Promise<boolean>;
-
-  // Open OS location settings (Android). Resolves false on iOS.
-  openLocationSettings(): Promise<boolean>;
 
   // Hold the process up so BLE and the relay socket survive backgrounding.
   //

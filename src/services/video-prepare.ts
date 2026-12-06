@@ -298,9 +298,8 @@ async function transcode(job: Job, video: VideoToSend): Promise<PreparedVideo> {
   return { ok: false, reason: "too_large" };
 }
 
-// A pass native gave up on. Android rejects a source it cannot decode (HDR
-// below Android 10, where Media3 will not tone map) as UNREADABLE, which no
-// retry can fix; anything else may go on a second try.
+// A pass native gave up on. A source the device cannot decode comes back as
+// UNREADABLE, which no retry can fix; anything else may go on a second try.
 function passFailure(error: unknown): VideoPrepFailure {
   const code = (error as { code?: unknown } | undefined)?.code;
   return failureReason(code === "UNREADABLE" ? "unreadable" : "failed");

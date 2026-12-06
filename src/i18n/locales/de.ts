@@ -1097,11 +1097,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "Bluetooth aus · Mesh läuft über WLAN",
   "mesh.banner.permission_needed": "Bluetooth-Berechtigung nötig",
   "mesh.banner.blocked": "Bluetooth blockiert · in den Einstellungen erlauben",
-  "mesh.banner.location_permission": "Standort nötig, um Peers zu finden",
   "mesh.banner.advertising_unsupported":
     "Dieses Telefon sieht andere, kann aber nicht gefunden werden",
-  "mesh.banner.location_off_android":
-    "Standort aus · Android braucht ihn, um Peers zu finden",
   "mesh.banner.paused": "Mesh pausiert · du bist abwesend",
   "mesh.banner.location_off": "Standort aus · Standortkanäle nur in der Nähe",
   "mesh.banner.battery_saver": "Energiesparmodus · seltenere Suche",
@@ -1130,8 +1127,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "Startet das Mesh wieder",
   "mesh.banner.hint.enable_bluetooth":
     "Bittet Android, Bluetooth einzuschalten",
-  "mesh.banner.hint.location_settings":
-    "Öffnet die Standorteinstellungen des Systems",
   "mesh.banner.hint.app_settings":
     "Öffnet die Berechtigungen von Airhop in den Systemeinstellungen",
   "mesh.banner.hint.battery_settings":
@@ -1150,8 +1145,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth aus · keine Suche",
   "mesh.radar.permission_needed": "Bluetooth-Berechtigung nötig",
   "mesh.radar.blocked": "Bluetooth blockiert",
-  "mesh.radar.location_permission": "Standortberechtigung nötig",
-  "mesh.radar.location_off": "Standort aus · keine Suche",
   "mesh.radar.hint_rings":
     "Die Ringe zeigen die BLE-Signalstärke, nicht die Entfernung",
   "mesh.radar.hint_checking": "Bluetooth und Berechtigungen werden geprüft",
@@ -1160,10 +1153,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Erlaube Bluetooth, um Peers zu finden",
   "mesh.radar.hint_allow_settings":
     "Erlaube Bluetooth in den Einstellungen, um Peers zu finden",
-  "mesh.radar.hint_location_permission":
-    "Android 11 und älter brauchen den Standort, um über Bluetooth zu suchen",
-  "mesh.radar.hint_android_location":
-    "Android braucht den Standort eingeschaltet, um Bluetooth-Suchergebnisse zu liefern",
   "mesh.radar.signal_strong": "Stark",
   "mesh.radar.signal_medium": "Mittel",
   "mesh.radar.signal_weak": "Schwach",

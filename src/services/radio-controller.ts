@@ -21,7 +21,7 @@
 // The shape that prevents all three is a reconciler, not a set of commands:
 //
 //   - There is a DESIRED state (running? discoverable?) and a set of DEVICE
-//     FACTS (radio on? permission held? location services on?).
+//     FACTS (radio on? permission held?).
 //   - reconcile() computes the single reason we cannot run, publishes it, and
 //     issues only the native calls needed to close the gap.
 //   - It is idempotent. Calling it when nothing has changed does nothing, which
@@ -52,14 +52,6 @@ export interface RadioFacts {
   // Whether the app may use Bluetooth. "unknown" is the honest answer before
   // the platform has told us, and is treated as "keep trying", not as denial.
   authorization: "granted" | "denied" | "blocked" | "unknown";
-  // Android: whether a BLE scan on this device counts as a location access.
-  // True only below API 31, where usesPermissionFlags="neverForLocation" does
-  // not exist on BLUETOOTH_SCAN. Always false on iOS.
-  locationRequiredForScan: boolean;
-  // Android: the OS-wide location toggle, as the device reports it. Scan
-  // results are withheld without it however healthy everything else looks,
-  // but only while locationRequiredForScan is true. Always true on iOS.
-  locationServicesEnabled: boolean;
   // 0-100, or null when unknown (iOS always, Android before the first battery
   // broadcast). Drives how hard the radios run: see power-policy.ts.
   batteryPercent: number | null;
@@ -114,11 +106,6 @@ export function blockerFor(
   if (!facts.supported) return "unsupported";
   if (facts.authorization === "blocked") return "permission-blocked";
   if (facts.authorization === "denied") {
-    // Below API 31 the permission the mesh waits on is location, and the app
-    // settings page has no Bluetooth row to point at. Checked before the
-    // denied/blocked split because both resolve to the same action, so only a
-    // label nuance is lost and the label is what this case exists to correct.
-    if (facts.locationRequiredForScan) return "location-permission";
     return permissionBlocked ? "permission-blocked" : "permission-denied";
   }
   // "unknown" means the platform has not reported yet, which means it has not
@@ -127,16 +114,7 @@ export function blockerFor(
   // open every iOS cold launch with "Bluetooth off · mesh unavailable" on a
   // perfectly healthy phone.
   if (facts.authorization === "unknown") return "starting";
-  // Order matters below: a radio that is off is the more actionable complaint,
-  // and telling someone their location settings are wrong while Bluetooth is
-  // off sends them to fix the wrong thing.
   if (!facts.poweredOn) return "adapter-off";
-  // Android 11 and below only: from API 31 neverForLocation stops the toggle
-  // gating the scanner. Read as a fact rather than a Platform.Version test so
-  // the decision stays in this one pure function.
-  if (facts.locationRequiredForScan && !facts.locationServicesEnabled) {
-    return "location-services-off";
-  }
   return "none";
 }
 
@@ -552,8 +530,6 @@ export class RadioController {
         supported: state.supported,
         poweredOn: state.poweredOn,
         authorization: state.authorization,
-        locationRequiredForScan: state.locationRequiredForScan,
-        locationServicesEnabled: state.locationServicesEnabled,
         // Native reports -1 when it has nothing to say (iOS, or Android before
         // the first battery broadcast). Normalized to null here so the policy
         // has one "unknown" to reason about instead of a magic number.
@@ -568,8 +544,6 @@ export class RadioController {
         supported: true,
         poweredOn: false,
         authorization: "unknown",
-        locationRequiredForScan: false,
-        locationServicesEnabled: true,
         batteryPercent: null,
         charging: false,
         powerSaveMode: false,
@@ -605,7 +579,7 @@ export class RadioController {
 
     // A device with no BLE peripheral role never gets asked again.
     //
-    // Some chipsets at the API 26 floor report a null bluetoothLeAdvertiser, and
+    // Some chipsets report a null bluetoothLeAdvertiser, and
     // native answers UNSUPPORTED. That is not a transient refusal. Treated as
     // one, applyRadios would return false, reconcileOnce would schedule a retry,
     // and with the backoff capped at five seconds startAdvertising would go out
@@ -652,16 +626,14 @@ export class RadioController {
 
   // Whether the process must outlive the screen. It belongs to the mesh, not to
   // Bluetooth: Wi-Fi Aware and LAN die with a frozen process too. Kept through
-  // what the OS hands back unprompted (Bluetooth or location toggled off,
-  // airplane mode, Aware withdrawn by doze or battery saver), since only a
+  // what the OS hands back unprompted (Bluetooth toggled off, airplane mode,
+  // Aware withdrawn by doze or battery saver), since only a
   // living process can resume when it does. A refused permission or missing
   // hardware waits on the user, so nothing engaged means no notification.
   private backgroundWanted(blocker: BleBlocker): boolean {
     if (!useSettingsStore.getState().backgroundMeshEnabled) return false;
     if (this.actual.scanning) return true;
-    if (blocker === "adapter-off" || blocker === "location-services-off") {
-      return true;
-    }
+    if (blocker === "adapter-off") return true;
     const { wifiFastPath, lanState } = useMeshStateStore.getState();
     return (
       wifiFastPath === "active" ||

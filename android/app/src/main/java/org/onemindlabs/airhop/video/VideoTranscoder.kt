@@ -5,11 +5,11 @@
 //
 // Media3 Transformer does the work on the GPU: it decodes whatever the phone
 // can (HEVC and 10-bit included), applies the track's rotation, tone maps HDR
-// to SDR (API 29+; below that an HDR source is refused as unreadable), drops
-// frames to the target rate and scales with a center crop. A portrait picture
-// is encoded portrait, so its pixels are upright with no rotation flag, as
-// bitchat-ios writes it. Source metadata is stripped at the muxer, since
-// Transformer otherwise copies the source's location into the output.
+// to SDR, drops frames to the target rate and scales with a center crop. A
+// portrait picture is encoded portrait, so its pixels are upright with no
+// rotation flag, as bitchat-ios writes it. Source metadata is stripped at the
+// muxer, since Transformer otherwise copies the source's location into the
+// output.
 //
 // Threading: Transformer is driven from its own looper thread, which this owns;
 // probes and frame grabs block, so they run on a separate one.
@@ -20,7 +20,6 @@ import android.graphics.Bitmap
 import android.media.MediaCodecInfo
 import android.media.MediaMetadataRetriever
 import android.net.Uri
-import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
 import android.util.Log
@@ -48,7 +47,6 @@ import androidx.media3.transformer.Transformer
 import androidx.media3.transformer.VideoEncoderSettings
 import java.io.File
 import java.util.concurrent.Executors
-import kotlin.math.roundToInt
 
 internal class TranscodePlan(
     val startMs: Long,
@@ -81,9 +79,8 @@ internal object TranscodeMedia {
     const val CODE_CANCELLED = "CANCELLED"
     const val CODE_FAILED = "TRANSCODE_FAILED"
 
-    // A source this phone cannot decode is unreadable here, whatever the reason.
-    // That covers HDR below API 29, where Media3 refuses to decode it rather
-    // than tone map, and which would otherwise read as a generic failure.
+    // A source this phone cannot decode is unreadable here, whatever the
+    // reason, rather than a generic failure.
     fun failureCode(exportErrorCode: Int): String =
         if (exportErrorCode == ExportException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED) {
             CODE_UNREADABLE
@@ -368,8 +365,8 @@ internal class VideoTranscoder(context: Context) {
             }
         }
 
-    // Frames come back upright. API 27 can scale while it decodes, which spares
-    // a full-size 4K bitmap per frame; API 26 scales after.
+    // Frames come back upright, scaled while they decode, which spares a
+    // full-size 4K bitmap per frame.
     private fun writeFrame(
         retriever: MediaMetadataRetriever,
         timeMs: Long,
@@ -378,28 +375,9 @@ internal class VideoTranscoder(context: Context) {
     ) {
         val timeUs = timeMs * 1_000
         val option = MediaMetadataRetriever.OPTION_CLOSEST_SYNC
-        val frame =
-            if (Build.VERSION.SDK_INT >= 27) {
-                retriever.getScaledFrameAtTime(timeUs, option, maxEdge, maxEdge)
-            } else {
-                retriever.getFrameAtTime(timeUs, option)?.let { scaledTo(it, maxEdge) }
-            } ?: return
+        val frame = retriever.getScaledFrameAtTime(timeUs, option, maxEdge, maxEdge) ?: return
         output.outputStream().use { frame.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, it) }
         frame.recycle()
-    }
-
-    private fun scaledTo(frame: Bitmap, maxEdge: Int): Bitmap {
-        val scale = maxEdge.toFloat() / maxOf(frame.width, frame.height)
-        if (scale >= 1f) return frame
-        val scaled =
-            Bitmap.createScaledBitmap(
-                frame,
-                (frame.width * scale).roundToInt().coerceAtLeast(1),
-                (frame.height * scale).roundToInt().coerceAtLeast(1),
-                true,
-            )
-        frame.recycle()
-        return scaled
     }
 
     private fun readProbe(uri: Uri): VideoProbe {

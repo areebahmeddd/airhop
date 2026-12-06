@@ -1105,12 +1105,8 @@ export const strings: Strings = {
   "mesh.banner.permission_needed": "Kailangan ng pahintulot sa Bluetooth",
   "mesh.banner.blocked":
     "Naka-block ang Bluetooth · payagan ito sa Mga Setting",
-  "mesh.banner.location_permission":
-    "Kailangan ng lokasyon para makahanap ng peer",
   "mesh.banner.advertising_unsupported":
     "Nakikita ng teleponong ito ang iba pero hindi ito matutuklasan",
-  "mesh.banner.location_off_android":
-    "Naka-off ang lokasyon · kailangan ito ng Android para makahanap ng peer",
   "mesh.banner.paused": "Naka-pause ang mesh · wala ka rito",
   "mesh.banner.location_off":
     "Naka-off ang lokasyon · sa malapit lang umaabot ang mga channel ng lokasyon",
@@ -1143,8 +1139,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "Muling sinisimulan ang mesh",
   "mesh.banner.hint.enable_bluetooth":
     "Hinihiling sa Android na i-on ang Bluetooth",
-  "mesh.banner.hint.location_settings":
-    "Binubuksan ang mga setting ng lokasyon ng sistema",
   "mesh.banner.hint.app_settings":
     "Binubuksan ang mga pahintulot ng Airhop sa mga setting ng sistema",
   "mesh.banner.hint.battery_settings":
@@ -1164,8 +1158,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Naka-off ang Bluetooth · hindi nag-i-scan",
   "mesh.radar.permission_needed": "Kailangan ng pahintulot sa Bluetooth",
   "mesh.radar.blocked": "Naka-block ang Bluetooth",
-  "mesh.radar.location_permission": "Kailangan ng pahintulot sa lokasyon",
-  "mesh.radar.location_off": "Naka-off ang lokasyon · hindi nag-i-scan",
   "mesh.radar.hint_rings":
     "Lakas ng signal ng BLE ang ipinapakita ng mga singsing, hindi distansya",
   "mesh.radar.hint_checking": "Sinusuri ang Bluetooth at mga pahintulot",
@@ -1174,10 +1166,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Payagan ang Bluetooth para makatuklas ng peer",
   "mesh.radar.hint_allow_settings":
     "Payagan ang Bluetooth sa Mga Setting para makatuklas ng peer",
-  "mesh.radar.hint_location_permission":
-    "Kailangan ng lokasyon ng Android 11 pababa para mag-scan sa Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Kailangan ng Android na naka-on ang lokasyon para maibalik ang resulta ng pag-scan sa Bluetooth",
   "mesh.radar.signal_strong": "Malakas",
   "mesh.radar.signal_medium": "Katamtaman",
   "mesh.radar.signal_weak": "Mahina",

@@ -35,7 +35,7 @@ import { Platform } from "react-native";
 export type BatterySettingsTarget =
   { kind: "intent"; action: string } | { kind: "url"; uri: string };
 
-// The standard battery-optimization list, present on every Android 6+ device
+// The standard battery-optimization list, present on every Android device
 // including all the skins below.
 //
 // Deliberately the LIST action rather than ACTION_REQUEST_IGNORE_BATTERY_-

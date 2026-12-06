@@ -194,14 +194,13 @@ export default function VersionScreen({ onBack }: Props): React.JSX.Element {
 
   // Open the system installer on a downloaded APK.
   //
-  // ACTION_VIEW with the archive type, not ACTION_INSTALL_PACKAGE: that one is
-  // deprecated from API 29, and this pair resolves to the package installer on
-  // every version from the minimum of 26 up.
+  // ACTION_VIEW with the archive type, not ACTION_INSTALL_PACKAGE, which is
+  // deprecated; this pair resolves to the package installer on every version.
   //
-  // A content:// URI carrying the read grant, since a file:// one handed to
-  // another process is refused from Android 7. Everything past that point
-  // belongs to the OS: its own confirm dialog, and on 8+ a detour through
-  // "Install unknown apps" when that is not yet allowed for Airhop.
+  // A content:// URI carrying the read grant, since Android refuses a file://
+  // one handed to another process. Everything past that point belongs to the
+  // OS: its own confirm dialog, and a detour through "Install unknown apps"
+  // when that is not yet allowed for Airhop.
   //
   // Returns whether the installer opened, so a device that cannot show one says
   // so rather than leaving a tap with nothing behind it. A canceled install

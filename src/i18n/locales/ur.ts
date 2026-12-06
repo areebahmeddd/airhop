@@ -1062,11 +1062,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "بلوٹوتھ بند · میش Wi-Fi پر چل رہا ہے",
   "mesh.banner.permission_needed": "بلوٹوتھ کی اجازت درکار ہے",
   "mesh.banner.blocked": "بلوٹوتھ مسدود · ترتیبات میں اس کی اجازت دیں",
-  "mesh.banner.location_permission": "پیئرز ڈھونڈنے کے لیے مقام درکار ہے",
   "mesh.banner.advertising_unsupported":
     "یہ فون دوسروں کو دیکھ سکتا ہے مگر خود دریافت نہیں ہو سکتا",
-  "mesh.banner.location_off_android":
-    "مقام بند · Android کو پیئرز ڈھونڈنے کے لیے یہ درکار ہے",
   "mesh.banner.paused": "میش موقوف · آپ موجود نہیں",
   "mesh.banner.location_off": "مقام بند · مقامی چینل صرف قریب تک پہنچتے ہیں",
   "mesh.banner.battery_saver": "بیٹری بچت · کم بار تلاش کر رہا ہے",
@@ -1095,7 +1092,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "میش دوبارہ شروع کرتا ہے",
   "mesh.banner.hint.enable_bluetooth":
     "Android سے بلوٹوتھ چالو کرنے کو کہتا ہے",
-  "mesh.banner.hint.location_settings": "نظام کی مقام ترتیبات کھولتا ہے",
   "mesh.banner.hint.app_settings":
     "نظام کی ترتیبات میں Airhop کی اجازتیں کھولتا ہے",
   "mesh.banner.hint.battery_settings":
@@ -1114,8 +1110,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "بلوٹوتھ بند · تلاش نہیں کر رہا",
   "mesh.radar.permission_needed": "بلوٹوتھ کی اجازت درکار ہے",
   "mesh.radar.blocked": "بلوٹوتھ مسدود",
-  "mesh.radar.location_permission": "مقام کی اجازت درکار ہے",
-  "mesh.radar.location_off": "مقام بند · تلاش نہیں کر رہا",
   "mesh.radar.hint_rings": "حلقے BLE سگنل کی قوت دکھاتے ہیں، فاصلہ نہیں",
   "mesh.radar.hint_checking": "بلوٹوتھ اور اجازتیں جانچی جا رہی ہیں",
   "mesh.radar.hint_internet": "پیغامات پھر بھی انٹرنیٹ سے سفر کرتے ہیں",
@@ -1123,10 +1117,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "پیئرز دریافت کرنے کے لیے بلوٹوتھ کی اجازت دیں",
   "mesh.radar.hint_allow_settings":
     "پیئرز دریافت کرنے کے لیے ترتیبات میں بلوٹوتھ کی اجازت دیں",
-  "mesh.radar.hint_location_permission":
-    "Android 11 اور اس سے پرانے کو بلوٹوتھ سے تلاش کے لیے مقام درکار ہوتا ہے",
-  "mesh.radar.hint_android_location":
-    "بلوٹوتھ تلاش کے نتائج دینے کے لیے Android کو مقام چالو چاہیے",
   "mesh.radar.signal_strong": "مضبوط",
   "mesh.radar.signal_medium": "درمیانہ",
   "mesh.radar.signal_weak": "کمزور",

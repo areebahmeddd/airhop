@@ -1070,11 +1070,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "Bluetooth av · meshen körs över Wi-Fi",
   "mesh.banner.permission_needed": "Bluetooth-behörighet krävs",
   "mesh.banner.blocked": "Bluetooth blockerat · tillåt det i Inställningar",
-  "mesh.banner.location_permission": "Plats krävs för att hitta peers",
   "mesh.banner.advertising_unsupported":
     "Telefonen kan se andra men kan inte upptäckas",
-  "mesh.banner.location_off_android":
-    "Plats av · Android behöver den för att hitta peers",
   "mesh.banner.paused": "Meshen pausad · du är borta",
   "mesh.banner.location_off": "Plats av · platskanaler når bara närheten",
   "mesh.banner.battery_saver": "Batterisparläge · skannar mer sällan",
@@ -1100,7 +1097,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Åtgärda",
   "mesh.banner.hint.resume": "Startar meshen igen",
   "mesh.banner.hint.enable_bluetooth": "Ber Android slå på Bluetooth",
-  "mesh.banner.hint.location_settings": "Öppnar systemets platsinställningar",
   "mesh.banner.hint.app_settings":
     "Öppnar behörigheterna för Airhop i systeminställningarna",
   "mesh.banner.hint.battery_settings":
@@ -1119,8 +1115,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth av · skannar inte",
   "mesh.radar.permission_needed": "Bluetooth-behörighet krävs",
   "mesh.radar.blocked": "Bluetooth blockerat",
-  "mesh.radar.location_permission": "Platsbehörighet krävs",
-  "mesh.radar.location_off": "Plats av · skannar inte",
   "mesh.radar.hint_rings": "Ringarna visar BLE-signalstyrka, inte avstånd",
   "mesh.radar.hint_checking": "Kontrollerar Bluetooth och behörigheter",
   "mesh.radar.hint_internet": "Meddelanden går fortfarande över internet",
@@ -1128,10 +1122,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Tillåt Bluetooth för att hitta peers",
   "mesh.radar.hint_allow_settings":
     "Tillåt Bluetooth i Inställningar för att hitta peers",
-  "mesh.radar.hint_location_permission":
-    "Android 11 och äldre behöver plats för att skanna över Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android behöver plats påslagen för att lämna ut Bluetooth-träffar",
   "mesh.radar.signal_strong": "Stark",
   "mesh.radar.signal_medium": "Medel",
   "mesh.radar.signal_weak": "Svag",

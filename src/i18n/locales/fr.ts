@@ -1095,12 +1095,8 @@ export const strings: Strings = {
     "Bluetooth désactivé · maillage via le Wi-Fi",
   "mesh.banner.permission_needed": "L’autorisation Bluetooth est nécessaire",
   "mesh.banner.blocked": "Bluetooth bloqué · autorise-le dans les réglages",
-  "mesh.banner.location_permission":
-    "La localisation est nécessaire pour trouver des pairs",
   "mesh.banner.advertising_unsupported":
     "Ce téléphone peut voir les autres mais pas être découvert",
-  "mesh.banner.location_off_android":
-    "Localisation désactivée · Android en a besoin pour trouver des pairs",
   "mesh.banner.paused": "Maillage en pause · tu es absent",
   "mesh.banner.location_off":
     "Localisation désactivée · canaux de localisation à proximité seulement",
@@ -1132,8 +1128,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "Redémarre le maillage",
   "mesh.banner.hint.enable_bluetooth":
     "Demande à Android d’activer le Bluetooth",
-  "mesh.banner.hint.location_settings":
-    "Ouvre les réglages de localisation du système",
   "mesh.banner.hint.app_settings":
     "Ouvre les autorisations d’Airhop dans les réglages système",
   "mesh.banner.hint.battery_settings":
@@ -1152,9 +1146,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth désactivé · aucun balayage",
   "mesh.radar.permission_needed": "L’autorisation Bluetooth est nécessaire",
   "mesh.radar.blocked": "Bluetooth bloqué",
-  "mesh.radar.location_permission":
-    "L’autorisation de localisation est nécessaire",
-  "mesh.radar.location_off": "Localisation désactivée · aucun balayage",
   "mesh.radar.hint_rings":
     "Les anneaux indiquent la force du signal BLE, pas la distance",
   "mesh.radar.hint_checking": "Vérification du Bluetooth et des autorisations",
@@ -1164,10 +1155,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Autorise le Bluetooth pour découvrir des pairs",
   "mesh.radar.hint_allow_settings":
     "Autorise le Bluetooth dans les réglages pour découvrir des pairs",
-  "mesh.radar.hint_location_permission":
-    "Android 11 et versions antérieures exigent la localisation pour balayer en Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android exige la localisation activée pour renvoyer les résultats du balayage Bluetooth",
   "mesh.radar.signal_strong": "Fort",
   "mesh.radar.signal_medium": "Moyen",
   "mesh.radar.signal_weak": "Faible",
