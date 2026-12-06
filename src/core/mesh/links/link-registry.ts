@@ -193,7 +193,7 @@ export class LinkRegistry {
     if (!this.kindByLink.has(linkID)) return;
     // A link claimed by a different peer keeps one owner: drop the old claim
     // first, or the two indexes stop agreeing and every query below inherits
-    // the disagreement. The announce handler will not do this today, since it
+    // the disagreement. The announce handler does not do this, since it
     // refuses a direct announce from a peer other than the bound one.
     const previous = this.peerByLink.get(linkID);
     if (previous !== undefined && previous !== peerID) {

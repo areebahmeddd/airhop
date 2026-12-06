@@ -1,6 +1,6 @@
 // Store-and-forward courier system.
 //
-// Compatible with bitchat-ios CourierStore.swift.
+// Compatible with bitchat-ios's courier.
 //
 // When no transport can reach a recipient, a message is sealed (Noise X) into
 // a courier envelope and handed to connected peers who may physically encounter
@@ -14,7 +14,7 @@
 // one envelope, so nothing here may re-seal.
 //
 // Envelope wire format (COURIER_ENV payload, and a kind 1401 drop's content):
-// TLVs of [type u8][length u16 BE][value], as bitchat's CourierEnvelope.
+// TLVs of [type u8][length u16 BE][value], as bitchat's envelope.
 //   0x01  recipient tag   HMAC-SHA256(recipientNoisePub, dayEpoch)[0:16]
 //   0x02  expiry          Unix milliseconds, u64 BE
 //   0x03  ciphertext      Noise X sealed payload
@@ -27,39 +27,36 @@ import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import { getStorage } from "@store/mmkv";
 import { base64ToBytes, bytesToBase64 } from "../../encoding/base64";
 
-// Constants per PROTOCOLS.md section 6. Every value here matches bitchat's
-// CourierStore.Limits and CourierEnvelope, because a carrier applies its own
+// Constants per PROTOCOLS.md section 6. Every value here matches bitchat's,
+// because a carrier applies its own
 // limits to envelopes it did not write: anything we exceed is simply dropped by
 // the other side, and anything we fail to enforce is a slot someone else can
 // take from us.
 const POOL_SIZE = 40;
 // Verified-tier mail can never crowd out favorites' share of the pool.
 const VERIFIED_POOL_SIZE = 20;
-// How long an envelope is worth carrying, matching CourierEnvelope
-// .maxLifetimeSeconds. Exported because mesh-service stamps the envelopes it
-// originates and the two must not drift.
+// How long an envelope is worth carrying, matching bitchat. Exported because
+// mesh-service stamps the envelopes it originates and the two must not drift.
 export const ENVELOPE_TTL_MS = 24 * 60 * 60 * 1000;
-// Tolerance on a depositor's expiry, matching Limits.maxExpirySlack. Absorbs
+// Tolerance on a depositor's expiry, matching bitchat. Absorbs
 // clock skew between two phones without letting anyone park mail indefinitely.
 const EXPIRY_SLACK_MS = 60 * 60 * 1000;
 const MAX_ENVELOPE_BYTES = 16 * 1024; // 16 KiB plaintext cap
 const FAVORITE_QUOTA = 5;
 const VERIFIED_QUOTA = 2;
 
-// Spray-and-wait: initial copy budget per envelope, matching bitchat's
-// TransportConfig.courierInitialCopies. Exported so the sender stamps the same
+// Spray-and-wait: initial copy budget per envelope, matching bitchat's.
+// Exported so the sender stamps the same
 // number every carrier clamps against.
 export const COURIER_INITIAL_COPIES = 4;
 
-// Hard ceiling on a decoded spray budget, matching bitchat's
-// CourierEnvelope.maxCopies. `copies` is unauthenticated input deciding how
-// often a carrier re-emits, so an unclamped byte makes every carrier an
-// amplifier for whoever claims 255.
+// Hard ceiling on a decoded spray budget, matching bitchat's. `copies` is
+// unauthenticated input deciding how often a carrier re-emits, so an unclamped
+// byte makes every carrier an amplifier for whoever claims 255.
 const MAX_COPIES = 8;
 
 // How long an envelope waits before it is flooded toward its recipient again
-// after one of their relayed announces, matching bitchat's
-// TransportConfig.courierRemoteHandoverCooldownSeconds. They announce every
+// after one of their relayed announces, matching bitchat's. They announce every
 // 15 to 30 s, and each flood crosses the whole mesh.
 const REMOTE_HANDOVER_COOLDOWN_MS = 10 * 60 * 1000;
 
@@ -90,7 +87,7 @@ export function sealPrologue(prekeyID: number | undefined): Uint8Array {
 
 // ---- Recipient tag ----
 
-// Matches CourierEnvelope.recipientTag(noiseStaticKey:epochDay:) in BitFoundation.
+// Matches bitchat's recipient tag:
 // HMAC-SHA256(key=noiseStaticKey,
 //             message="bitchat-courier-tag-v1" || epochDay_BE4)[0:16]
 // epochDay = floor(unixSeconds / 86400) as u32 BE (rotates daily).
@@ -101,7 +98,7 @@ export function computeRecipientTag(
   nowMs: number = Date.now(),
 ): Uint8Array {
   const epochDay = Math.floor(nowMs / (86400 * 1000));
-  // 4-byte BE u32 epoch day (matches Swift epochDay(for:) which returns UInt32)
+  // 4-byte BE u32 epoch day, as bitchat writes it.
   const dayBuf = new Uint8Array(4);
   new DataView(dayBuf.buffer).setUint32(0, epochDay >>> 0, false);
   const message = new Uint8Array(TAG_CONTEXT.length + 4);

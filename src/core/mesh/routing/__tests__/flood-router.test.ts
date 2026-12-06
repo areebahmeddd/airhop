@@ -355,8 +355,8 @@ describe("FloodRouter time-critical relay policy", () => {
   });
 });
 
-// A transcription of bitchat-ios RelayController.decide, fed the inputs
-// BLEReceivePipeline.relayDecision derives. Each row: the packet, the degree,
+// A transcription of bitchat-ios's relay decision, fed the inputs it derives
+// from the packet. Each row: the packet, the degree,
 // the TTL the relayed copy carries (null for no relay) and the delay window.
 describe("relayDecision", () => {
   const PEER = new Uint8Array(8).fill(0x11);

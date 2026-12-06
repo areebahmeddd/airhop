@@ -6,7 +6,7 @@
 // The freshness window is the only thing stopping a captured announce being
 // replayed later to fake a presence, and phone clocks disagree, so it has to be
 // generous in both directions without being loose. The capability bytes must
-// match bitchat's PeerCapabilities encoding exactly, so a bitchat gateway reads
+// match bitchat's capability encoding exactly, so a bitchat gateway reads
 // our advertisement and we read its.
 import { ed25519, x25519 } from "@noble/curves/ed25519.js";
 import { sha256 } from "@noble/hashes/sha2.js";
@@ -39,7 +39,7 @@ function makeIdentity(): Identity {
   };
 }
 
-// bitchat PeerCapabilities.localSupported = [.vouch, .prekeys, .groups]
+// What a bitchat client advertises: vouch, prekeys and groups.
 //   prekeys 1<<0 | groups 1<<3 | vouch 1<<5 = 0x01 | 0x08 | 0x20 = 0x29
 const BITCHAT_LOCAL_SUPPORTED = 0x29;
 
@@ -99,8 +99,8 @@ describe("isAnnounceFresh", () => {
   });
 
   test("is never tighter than either upstream in the direction it checks", () => {
-    // iOS BLEPacketFreshnessPolicy: 900s, backwards only.
-    // Android AnnouncementIdentityValidator: 600s, symmetric.
+    // bitchat-ios: 900s, backwards only.
+    // bitchat-android: 600s, symmetric.
     // Anything either upstream accepts, we must accept, or we drop legitimate
     // bitchat traffic.
     expect(ANNOUNCE_MAX_SKEW_MS).toBeGreaterThanOrEqual(900 * 1000);

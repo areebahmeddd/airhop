@@ -303,6 +303,15 @@ test("BL04 couriered mail from a blocked peer still spends its one-time key", as
   );
   // Long enough for every announce and prekey bundle to land.
   await s.world.advance(10_000);
+  // A bundle is sealed to only once its owner has proven their key in a
+  // session, as it is for anyone alice has talked to.
+  alice.sendDm(bob.peerID, "before the block");
+  const talked = await waitForCoarse(
+    s.world,
+    () => bob.texts(`dm:${alice.peerID}`).includes("before the block"),
+    30_000,
+  );
+  s.check("alice and bob have talked", talked, "precondition");
 
   block(bob, alice.peerID);
   radio.setTopology([["alice", "carrier"]]);

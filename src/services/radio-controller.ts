@@ -32,11 +32,10 @@
 //     instead of being discarded.
 //
 // The backoff is deliberately not a fixed sleep. bitchat-android waits a flat
-// second after granting permissions ("This solves the issue where app needs
-// restart to work on first install", MainActivity.kt). A flat wait is both
-// too long on a fast device and too short on a slow one; retrying until the
-// stack actually accepts the call is correct on every device and instant on
-// most.
+// second after permissions are granted, so a first install works without a
+// restart. A flat wait is both too long on a fast device and too short on a
+// slow one; retrying until the stack actually accepts the call is correct on
+// every device and instant on most.
 
 import AirhopBLE from "@bridge/NativeAirhopBLE";
 import { useMeshStateStore, type BleBlocker } from "@store/mesh-state-store";
@@ -685,19 +684,5 @@ export class RadioController {
       // The mesh runs fine in the foreground either way, and the next
       // reconcile, which a resume always triggers, will try again.
     }
-  }
-
-  // ---- introspection, for tests and diagnostics ----
-
-  get currentBlocker(): BleBlocker | null {
-    return this.lastBlocker;
-  }
-
-  get isScanning(): boolean {
-    return this.actual.scanning;
-  }
-
-  get isAdvertising(): boolean {
-    return this.actual.advertising;
   }
 }

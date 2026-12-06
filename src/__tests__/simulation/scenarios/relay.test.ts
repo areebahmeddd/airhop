@@ -33,7 +33,10 @@ jest.mock("@bridge/NativeAirhopVoice", () => {
 });
 
 import { base64ToBytes, bytesToBase64 } from "@core/encoding/base64";
-import { ANNOUNCE_TTL } from "@core/mesh/discovery/announce-manager";
+import {
+  ANNOUNCE_TTL,
+  encodeAnnouncePayload,
+} from "@core/mesh/discovery/announce-manager";
 import {
   encodeBoardWire,
   newPostID,
@@ -48,6 +51,10 @@ import {
   signPacket,
   type Packet,
 } from "@core/mesh/wire/packet-codec";
+import {
+  encodeAirhopChannelPayload,
+  encodeMeshPublicPayload,
+} from "@core/router/message-router";
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import { SimDevice } from "../harness/device";
 import {
@@ -81,6 +88,7 @@ afterAll(() => {
 });
 
 const CHANNEL = "#bluetooth";
+const SIDE_CHANNEL = "#side";
 
 function phones(s: Scenario, ids: string[]): SimDevice[] {
   return ids.map((id, i) =>
@@ -727,5 +735,99 @@ test("R10 a packet under a phone's own ID is not relayed by it, and still warns 
   );
 
   s.expectNone("process health", noCrashes([alice, twin, bob]));
+  s.assert();
+});
+
+test("R11 a forged announce or public message is relayed by no one", async () => {
+  // bitchat-ios relays these only once its handler accepted them. A forged
+  // one costs nothing to make, and a copy reaching a phone first would take
+  // the packet ID, which leaves the signature out, from the genuine one.
+  const s = (scenario = new Scenario({
+    id: "R11",
+    title: "the relay checks announces and public messages",
+    seed: 511,
+  }));
+  const radio = new RadioFabric(s.world);
+  const [alice, bob, carol, mallory] = phones(s, [
+    "alice",
+    "bob",
+    "carol",
+    "mallory",
+  ]);
+  for (const n of [alice, bob, carol, mallory]) radio.add(n);
+  s.track(alice, bob, carol, mallory);
+  // Carol hears only bob, so anything reaching her crossed his relay.
+  radio.setTopology([
+    ["alice", "bob"],
+    ["bob", "carol"],
+    ["mallory", "bob"],
+  ]);
+  for (const d of [alice, bob, carol, mallory]) d.launch();
+  for (const d of [alice, bob, carol]) {
+    d.joinChannel(CHANNEL);
+    d.joinChannel(SIDE_CHANNEL);
+  }
+
+  const known = await waitFor(
+    s.world,
+    () =>
+      bob.peers().includes(alice.peerID) &&
+      bob.peers().includes(mallory.peerID) &&
+      carol.peers().includes(alice.peerID),
+    60_000,
+  );
+  s.check("everyone has heard alice's announce", known);
+
+  const air = watchAir(radio, bob.id);
+  const forgedAt = s.world.wallClock();
+  const fromMallory = (type: PacketType, payload: Uint8Array): void => {
+    radio.injectTo(
+      bob.id,
+      mallory.id,
+      broadcastAs(alice, mallory, type, payload, forgedAt),
+    );
+  };
+  // Alice's own keys, signed with mallory's, so nothing but the signature
+  // gives it away.
+  fromMallory(
+    PacketType.ANNOUNCE,
+    encodeAnnouncePayload(alice.identity, "alice"),
+  );
+  fromMallory(PacketType.CHANNEL_MSG, encodeMeshPublicPayload("forged hello"));
+  fromMallory(
+    PacketType.CHANNEL_MSG_AIRHOP,
+    encodeAirhopChannelPayload(SIDE_CHANNEL, "forged aside", "forged-1"),
+  );
+  await advanceFor(s.world, 10_000);
+
+  const forged = (type: PacketType): boolean =>
+    air.some(
+      (p) => p.type === type && sentBy(p, alice) && p.timestamp === forgedAt,
+    );
+  s.check("bob relayed no forged announce", !forged(PacketType.ANNOUNCE));
+  s.check(
+    "bob relayed neither forged message",
+    !forged(PacketType.CHANNEL_MSG) && !forged(PacketType.CHANNEL_MSG_AIRHOP),
+  );
+  s.check(
+    "carol shows neither",
+    !carol.texts(CHANNEL).includes("forged hello") &&
+      !carol.texts(SIDE_CHANNEL).includes("forged aside"),
+  );
+
+  // Genuinely alice's, they cross the same relay.
+  alice.send(CHANNEL, "genuine hello");
+  alice.send(SIDE_CHANNEL, "genuine aside");
+  const heard = await waitFor(
+    s.world,
+    () =>
+      carol.texts(CHANNEL).includes("genuine hello") &&
+      carol.texts(SIDE_CHANNEL).includes("genuine aside"),
+    60_000,
+  );
+  s.check("alice's messages reached carol through bob", heard);
+
+  s.expectNone("no forged senders", noForgedSenders([alice, bob, carol]));
+  s.expectNone("process health", noCrashes([alice, bob, carol, mallory]));
   s.assert();
 });

@@ -5,9 +5,9 @@
 // pocket all day it is the single largest battery cost there is. So how hard the
 // radios run depends on whether the app is on screen and on the battery left.
 //
-// The bands and the mode table follow bitchat-android's PowerProfileResolver
-// (mesh/PowerManager.kt) deliberately: its thresholds are field-tested, and
-// inventing different numbers would be guessing. Two things are ours:
+// The bands and the mode table follow bitchat-android's deliberately: its
+// thresholds are field-tested, and different numbers would be a guess. Two
+// things are ours:
 //
 //   * Hysteresis. bitchat-android re-resolves on every ACTION_BATTERY_CHANGED,
 //     which fires on every 1% step. A phone sitting at 20% while discharging, or
@@ -24,7 +24,7 @@
 export type PowerMode =
   "performance" | "balanced" | "power-saver" | "ultra-low-power";
 
-// Matches bitchat-android's AppConstants.Power.
+// bitchat-android's thresholds.
 const CRITICAL_BATTERY_PERCENT = 10;
 const LOW_BATTERY_PERCENT = 20;
 

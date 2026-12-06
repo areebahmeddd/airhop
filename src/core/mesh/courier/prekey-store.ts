@@ -1,6 +1,6 @@
 // One-time prekey stores for forward-secret asynchronous first contact.
 //
-// Two halves, mirroring bitchat's LocalPrekeyStore + PrekeyBundleStore:
+// Two halves, as bitchat splits them:
 //
 //   LocalPrekeyStore: our own one-time Curve25519 private prekeys. We publish
 //   their public halves in a signed bundle (0x24); a sender seals courier mail
@@ -28,7 +28,6 @@ import {
   writeSecretSync,
 } from "../../crypto/keychain";
 import { base64ToBytes, bytesToBase64 } from "../../encoding/base64";
-import { ANNOUNCE_MAX_SKEW_MS } from "../discovery/announce-manager";
 import {
   PREKEY_MAX_PREKEYS,
   signPrekeyBundle,
@@ -48,8 +47,12 @@ const MAX_CONSUMED = PREKEY_MAX_PREKEYS;
 const MAX_PEERS = 200;
 // The oldest bundle a message is sealed to. Past it the owner may have retired
 // the prekey, so the envelope would be dropped unread; the static-key seal
-// always opens. bitchat-ios PrekeyBundleStore.maxBundleAgeForSealingSeconds.
+// always opens. bitchat-ios's limit.
 const MAX_BUNDLE_AGE_FOR_SEALING_MS = 7 * 24 * 60 * 60 * 1000;
+// How far ahead of our clock a bundle may be dated. "Newer" is judged by that
+// date and bundles are persisted, so one stamped far ahead would shut out every
+// genuine one after it. bitchat-ios's allowance.
+const MAX_FUTURE_SKEW_MS = 5 * 60 * 1000;
 // Our own bundle is re-dated well inside that age, so a quiet pool is still
 // sealed to: without it senders would fall back to the static seal and lose
 // forward secrecy after a week.
@@ -67,6 +70,16 @@ const RETIRED_GRACE_MS = MAX_BUNDLE_AGE_FOR_SEALING_MS + 25 * 60 * 60 * 1000;
 // while unused). Public keys are derived on load.
 const HEADER_BYTES = 12;
 const RECORD_BYTES = 52;
+
+// Time since a stamp. One further ahead than the bundle skew allowance is no
+// live window but a clock stepped back, and counts as infinitely old so a spent
+// or listed key cannot outlive the step; a smaller gap counts as none, as on
+// bitchat-ios.
+function elapsed(stamp: number, now: number): number {
+  const delta = now - stamp;
+  if (delta >= 0) return delta;
+  return -delta > MAX_FUTURE_SKEW_MS ? Infinity : 0;
+}
 
 interface LocalPrekey {
   id: number;
@@ -264,16 +277,19 @@ export class LocalPrekeyStore {
   privForId(id: number, now: number = Date.now()): Uint8Array | null {
     const state = this.load();
     if (state === null) return null;
-    const live = state.prekeys.find((p) => p.id === id);
-    if (live !== undefined) return live.priv;
-    const retired = state.retired.find((p) => p.id === id);
-    if (retired !== undefined) {
-      return now - retired.createdAt > LISTED_MS + RETIRED_GRACE_MS
+    const unused =
+      state.prekeys.find((p) => p.id === id) ??
+      state.retired.find((p) => p.id === id);
+    if (unused !== undefined) {
+      return elapsed(unused.createdAt, now) > LISTED_MS + RETIRED_GRACE_MS
         ? null
-        : retired.priv;
+        : unused.priv;
     }
     const spent = state.consumed.find((p) => p.id === id);
-    if (spent === undefined || now - spent.consumedAt > CONSUMED_GRACE_MS) {
+    if (
+      spent === undefined ||
+      elapsed(spent.consumedAt, now) > CONSUMED_GRACE_MS
+    ) {
       return null;
     }
     return spent.priv;
@@ -302,13 +318,15 @@ export class LocalPrekeyStore {
   // Retire published keys past LISTED_MS, drop retired and consumed keys past
   // their grace, and keep at most the newest batch of the consumed.
   private prune(state: LocalState, now: number): boolean {
-    const due = state.prekeys.filter((p) => now - p.createdAt >= LISTED_MS);
-    state.prekeys = state.prekeys.filter((p) => now - p.createdAt < LISTED_MS);
+    const listed = (p: LocalPrekey): boolean =>
+      elapsed(p.createdAt, now) < LISTED_MS;
+    const due = state.prekeys.filter((p) => !listed(p));
+    state.prekeys = state.prekeys.filter(listed);
     const retired = [...state.retired, ...due].filter(
-      (p) => now - p.createdAt <= LISTED_MS + RETIRED_GRACE_MS,
+      (p) => elapsed(p.createdAt, now) <= LISTED_MS + RETIRED_GRACE_MS,
     );
     const consumed = state.consumed
-      .filter((p) => now - p.consumedAt <= CONSUMED_GRACE_MS)
+      .filter((p) => elapsed(p.consumedAt, now) <= CONSUMED_GRACE_MS)
       .slice(-MAX_CONSUMED);
     const changed =
       due.length > 0 ||
@@ -329,6 +347,11 @@ interface StoredPeerBundle {
   // still offers are kept, so this never outgrows the bundle.
   assignments?: Record<string, number>;
   receivedAt: number;
+  // The owner's signing key the bundle verified under, hex. A seal to a
+  // prekey is Noise X to that prekey alone, so this key decides who reads the
+  // mail. A record without one was not checked against a proven key, and is
+  // never sealed to.
+  signingKey?: string;
 }
 
 export class PeerPrekeyStore {
@@ -357,19 +380,25 @@ export class PeerPrekeyStore {
     this.storage.set(this.key, JSON.stringify(this.peers));
   }
 
-  // Store a (caller-verified) bundle, replacing an older one for the same noise
-  // key. What we sealed to a prekey the new bundle still offers stays spent:
-  // an owner's top-up keeps its unconsumed keys, and forgetting would seal a
-  // second message to a key already in flight. bitchat-ios carries both the
-  // same way (PrekeyBundleStore.ingest).
+  // Store a bundle the caller verified under `signingKey`, replacing an older
+  // one for the same noise key. What we sealed to a prekey the new bundle still
+  // offers stays spent: an owner's top-up keeps its unconsumed keys, and
+  // forgetting would seal a second message to a key already in flight.
+  // bitchat-ios carries both the same way.
   //
-  // One dated past the announce skew is refused, since "newer" is judged by
-  // that date: a bundle stamped years ahead would shut out every genuine one
-  // after it, and it is persisted. bitchat-ios has no future bound here.
-  ingest(bundle: PrekeyBundle, now: number = Date.now()): void {
-    if (bundle.generatedAt > now + ANNOUNCE_MAX_SKEW_MS) return;
+  // One held under another key is replaced whatever its date, and nothing of
+  // it carries over: its signer was not the owner, so neither its date nor
+  // what was sealed to it says anything about the owner's bundle.
+  ingest(
+    bundle: PrekeyBundle,
+    signingKey: Uint8Array,
+    now: number = Date.now(),
+  ): void {
+    if (bundle.generatedAt > now + MAX_FUTURE_SKEW_MS) return;
     const noiseHex = bytesToHex(bundle.noiseStaticPublicKey);
-    const existing = this.peers[noiseHex];
+    const signingHex = bytesToHex(signingKey);
+    const held = this.peers[noiseHex];
+    const existing = held?.signingKey === signingHex ? held : undefined;
     if (existing !== undefined && bundle.generatedAt <= existing.generatedAt) {
       return; // not newer
     }
@@ -387,6 +416,7 @@ export class PeerPrekeyStore {
         ),
       ),
       receivedAt: Date.now(),
+      signingKey: signingHex,
     };
     this.enforceCap();
     this.persist();
@@ -395,8 +425,8 @@ export class PeerPrekeyStore {
   // The prekey to seal this message to: the one it was already assigned, else
   // an unused one, marked used so a later message picks a different one. A
   // message is re-sealed for every courier sweep, and one message spending
-  // exactly one prekey is bitchat-ios's rule (assignRecipientPrekey). Null
-  // when we hold no fresh prekey, or only a bundle too old to trust.
+  // exactly one prekey is bitchat-ios's rule. Null when we hold no fresh
+  // prekey, or only a bundle too old or unproven to trust.
   assign(
     noiseStaticPubKey: Uint8Array,
     messageID: string,
@@ -404,7 +434,7 @@ export class PeerPrekeyStore {
   ): { id: number; publicKey: Uint8Array } | null {
     const noiseHex = bytesToHex(noiseStaticPubKey);
     const peer = this.peers[noiseHex];
-    if (peer === undefined) return null;
+    if (peer?.signingKey === undefined) return null;
     if (now - peer.generatedAt > MAX_BUNDLE_AGE_FOR_SEALING_MS) return null;
     const assigned = peer.assignments?.[messageID];
     const prior = peer.prekeys.find((p) => p.id === assigned);
@@ -424,11 +454,17 @@ export class PeerPrekeyStore {
     return this.peers[bytesToHex(noiseStaticPubKey)] !== undefined;
   }
 
-  // Drop what we hold for one peer, when it was checked against a signing key
-  // that turned out not to be theirs.
-  forget(noiseStaticPubKey: Uint8Array): void {
+  // Drop what we hold for one peer unless it verified under `signingKey`, the
+  // key they just proved inside a session, as bitchat-ios does.
+  forgetUnlessSignedBy(
+    noiseStaticPubKey: Uint8Array,
+    signingKey: Uint8Array,
+  ): void {
     const noiseHex = bytesToHex(noiseStaticPubKey);
-    if (this.peers[noiseHex] === undefined) return;
+    const peer = this.peers[noiseHex];
+    if (peer === undefined || peer.signingKey === bytesToHex(signingKey)) {
+      return;
+    }
     delete this.peers[noiseHex];
     this.persist();
   }

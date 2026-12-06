@@ -1,10 +1,10 @@
 // What a phone does with packets arriving in an awkward order or at an awkward
-// time: its own fragments echoed back, a prekey bundle that outran its owner's
-// announce, live voice from a talker whose clock runs ahead, live voice the
-// listener silenced by playing something else, a DM held up by a handshake
-// that never answers, a relay node's announce marking it as equipment, a
-// neighbor whose announces stop while its link stays up, and a DM queued
-// behind one no route can carry.
+// time: its own fragments echoed back, a prekey bundle that arrived before its
+// owner proved their key, live voice from a talker whose clock runs ahead,
+// live voice the listener silenced by playing something else, a DM held up by
+// a handshake that never answers, a relay node's announce marking it as
+// equipment, a neighbor whose announces stop while its link stays up, and a DM
+// queued behind one no route can carry.
 
 jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
@@ -145,26 +145,20 @@ function signed(
   return bytesToBase64(encodePacket(packet));
 }
 
-function bundleFrom(
-  owner: Identity,
-  prekeyByte: number,
-  at: number,
-  signWith: Uint8Array = owner.signingPrivKey,
-): string {
+function bundleFrom(owner: Identity, prekeyByte: number, at: number): string {
   const bundle = signPrekeyBundle(
     {
       noiseStaticPublicKey: owner.noiseStaticPubKey,
       prekeys: [{ id: 1, publicKey: new Uint8Array(32).fill(prekeyByte) }],
       generatedAt: at,
     },
-    signWith,
+    owner.signingPrivKey,
   );
   return signed(
     owner,
     PacketType.PREKEY_BUNDLE,
     encodePrekeyBundle(bundle)!,
     at,
-    signWith,
   );
 }
 
@@ -227,13 +221,14 @@ test("MI01 our own fragments echoed back open no assembly", async () => {
   s.assert();
 });
 
-test("MI02 a prekey bundle that outran its owner's announce is kept and used", async () => {
-  // The owner's announce and bundle go out together and are relayed with
-  // independent jitter, so a node two hops away often gets the bundle first.
-  // Bundles are never synced, so one dropped then may never come again.
+test("MI02 a prekey bundle is kept only once its owner proves their key", async () => {
+  // Courier mail sealed to a prekey opens under that prekey alone, so whoever
+  // signed the bundle reads it. An announce proves nothing, since it can pair
+  // anyone's Noise key with any signing key, so a bundle waits for its owner's
+  // proof inside a session and is then checked against the key proved.
   const s = (scenario = new Scenario({
     id: "MI02",
-    title: "prekey bundle before announce",
+    title: "prekey bundle held until proof",
     seed: 92,
   }));
   const { radio, alice, bob } = await pair(s);
@@ -241,12 +236,6 @@ test("MI02 a prekey bundle that outran its owner's announce is kept and used", a
   const now = (): number => s.world.wallClock();
 
   radio.injectTo(bob.id, alice.id, bundleFrom(dave, 9, now()));
-  await s.world.advance(500);
-  s.check(
-    "nothing is kept before dave's key is known",
-    prekeysHeldFor(bob, dave.noiseStaticPubKey).length === 0,
-  );
-
   radio.injectTo(
     bob.id,
     alice.id,
@@ -260,37 +249,22 @@ test("MI02 a prekey bundle that outran its owner's announce is kept and used", a
   await s.world.advance(500);
   s.check("bob heard dave's announce", bob.peers().includes(dave.peerID));
   s.check(
-    "dave's held bundle was checked and kept once his key was pinned",
-    prekeysHeldFor(bob, dave.noiseStaticPubKey).includes("09".repeat(32)),
-    `held: ${JSON.stringify(prekeysHeldFor(bob, dave.noiseStaticPubKey))}`,
+    "dave's bundle is not kept on his announce alone",
+    prekeysHeldFor(bob, dave.noiseStaticPubKey).length === 0,
   );
 
-  // The held bundle is checked against the key the announce pins, so one
-  // signed by anybody else is still refused when the real owner turns up.
-  const erin = stranger(81);
-  const mallory = stranger(91);
-  radio.injectTo(
-    bob.id,
-    alice.id,
-    bundleFrom(erin, 7, now(), mallory.signingPrivKey),
-  );
-  await s.world.advance(500);
-  radio.injectTo(
-    bob.id,
-    alice.id,
-    signed(
-      erin,
-      PacketType.ANNOUNCE,
-      encodeAnnouncePayload(erin, "erin"),
-      now(),
-    ),
-  );
-  await s.world.advance(500);
-  s.check("bob heard erin's announce", bob.peers().includes(erin.peerID));
+  const aliceNoise = alice.identity.noiseStaticPubKey;
   s.check(
-    "a held bundle erin did not sign is refused",
-    prekeysHeldFor(bob, erin.noiseStaticPubKey).length === 0,
+    "alice's bundle from the link-up is not kept before a session",
+    prekeysHeldFor(bob, aliceNoise).length === 0,
   );
+  bob.sendDm(alice.peerID, "hello");
+  const kept = await waitFor(
+    s.world,
+    () => prekeysHeldFor(bob, aliceNoise).length > 0,
+    20_000,
+  );
+  s.check("it is kept once her session proves her key", kept);
   s.expectNone("process health", noCrashes([alice, bob]));
   s.assert();
 });

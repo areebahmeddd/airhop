@@ -53,10 +53,8 @@ export const ANNOUNCE_TTL = 7;
 // peer who left hours ago keeps reappearing in the room.
 //
 // Both upstreams bound this, but differently, so this is a choice rather than a
-// port. bitchat-ios uses 900s and only looks backwards
-// (BLEPacketFreshnessPolicy: `timestamp < now - maxAge`); bitchat-android uses
-// 10 minutes and compares the absolute difference
-// (AnnouncementIdentityValidator MAX_CLOCK_SKEW_MS), which also rejects
+// port. bitchat-ios uses 900s and only looks backwards; bitchat-android uses
+// 10 minutes and compares the absolute difference, which also rejects
 // timestamps from the future.
 //
 // We take 15 minutes AND make it symmetric, which is the union of what the two
@@ -83,7 +81,7 @@ export function isAnnounceFresh(
   return Math.abs(nowMs - timestampMs) <= maxSkewMs;
 }
 
-// ANNOUNCE TLV types. 0x01-0x06 are bitchat's (Packets.swift TLVType); we must
+// ANNOUNCE TLV types. 0x01-0x06 are bitchat's; we must
 // not reuse them. bitchat's 0x05 is a capabilities bitfield and 0x06 is a bridge
 // geohash. An unknown tag is skipped, and no announce carries a Nostr key.
 const TLV_NICKNAME = 0x01;
@@ -116,7 +114,7 @@ const RELAY_ROLE_DEDICATED = 1 << 0;
 // this decoder does not know how to read, so it is skipped like an unknown tag.
 const FIRMWARE_VERSION_BYTES = 4;
 
-// Capability bits, byte-for-byte with bitchat PeerCapabilities (BitFoundation).
+// Capability bits, byte-for-byte with bitchat's.
 // Advertised in ANNOUNCE TLV 0x05 so peers can degrade per-feature.
 export const Capability = {
   prekeys: 1 << 0,
@@ -169,8 +167,8 @@ export const Capability = {
 } as const;
 
 // Minimal little-endian encoding with trailing zero bytes dropped, always at
-// least one byte so an empty set stays distinct from an absent TLV. Mirrors
-// bitchat PeerCapabilities.encoded().
+// least one byte so an empty set stays distinct from an absent TLV, as bitchat
+// encodes it.
 export function encodeCapabilities(bits: number): Uint8Array {
   let value = bits >>> 0;
   const bytes: number[] = [];
@@ -182,7 +180,7 @@ export function encodeCapabilities(bits: number): Uint8Array {
 }
 
 // Reads the low bytes into a JS-safe integer; bytes beyond the defined bits are
-// ignored for forward compatibility. Mirrors bitchat PeerCapabilities(encoded:).
+// ignored for forward compatibility, as bitchat decodes them.
 export function decodeCapabilities(value: Uint8Array): number {
   let bits = 0;
   const n = Math.min(value.length, 6); // stay within 2^48 to avoid float loss

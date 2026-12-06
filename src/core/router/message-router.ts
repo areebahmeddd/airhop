@@ -34,7 +34,7 @@ import {
 // Derived rather than a literal, because ANNOUNCE is the only thing that
 // refreshes lastSeenMs: a window narrower than one announce interval expires
 // peers that are still there. Close to bitchat's 45-60 s reachability
-// retention (TransportConfig.bleReachabilityRetention*Seconds).
+// retention.
 const DIRECT_PEER_TTL_MS = ANNOUNCE_CONNECTED_MAX_MS * 1.5;
 
 // Timeout for mesh peers learned via relayed ANNOUNCEs (not directly connected).
@@ -83,7 +83,7 @@ export interface PeerEntry {
   session?: NoiseSession;
 }
 
-// Capability bits (bitchat PeerCapabilities). Kept here so registry queries need
+// Capability bits, bitchat's. Kept here so registry queries need
 // not import announce-manager.
 const CAPABILITY_GATEWAY = 1 << 2;
 const CAPABILITY_BRIDGE = 1 << 7;
@@ -149,7 +149,7 @@ export class PeerRegistry {
     // announce come from the same unverified source, so accepting any of it
     // would still let an attacker rewrite how that peer is presented.
     //
-    // Mirrors bitchat BLEAnnounceTrustPolicy .signingKeyMismatch / .keyMismatch.
+    // bitchat refuses a conflicting announce the same way.
     if (existing !== undefined && entry.trusted !== true) {
       if (!sameKey(existing.signingPubKey, entry.signingPubKey)) return;
       if (!sameKey(existing.noisePubKey, entry.noisePubKey)) return;
@@ -448,19 +448,18 @@ export const MESH_PUBLIC_CHANNEL = "#bluetooth";
 // payload. No marker byte, no heuristic: 0x02 is bare text, 0x51 is framed.
 //
 //   0x02  the mesh room. Payload is the message text as UTF-8 and nothing
-//         else, matching bitchat (BLEService.sendMessage,
-//         BLEPublicMessageHandler). bitchat renders the whole payload, so
+//         else, matching bitchat. bitchat renders the whole payload, so
 //         anything wrapped around the text is displayed as part of it.
 //   0x51  a named Airhop channel, i.e. a location cell. bitchat has the same
 //         location channels but publishes them to Nostr, never over Bluetooth,
 //         so its BLE mesh has one public room and a peer already receives the
 //         Nostr copy. Under 0x02 this would land in that room as well,
 //         addressed to an audience its author never chose. As an unknown type
-//         both bitchat clients relay it without reading it.
+//         bitchat relays it unread.
 //
 // The mesh room carries no message ID because both implementations derive the
-// same content-stable one from sender, timestamp and content (`bridgeStableID`
-// here, `MeshMessageIdentity.stableID` there). Named channels carry one for two
+// same content-stable one from sender, timestamp and content
+// (`bridgeStableID`). Named channels carry one for two
 // reasons: a location cell goes out over BLE and Nostr signed by different
 // keys, so a shared ID is what collapses the copies; and packet dedup hashes
 // the payload, so an ID is what distinguishes "ok" sent twice in one second.

@@ -500,10 +500,9 @@ describe("startup priming on iOS", () => {
 
 // The live bootstrap signal, which is what iOS has instead of Android's probe.
 //
-// bitchat-ios reports the same three moments as system messages in
-// ChatViewModel+Tor: starting, started, and "tor could not connect - this
-// network may be blocking it. mesh messaging still works". Airhop's surface is
-// the Mesh banner, but the states and the honesty are the same.
+// bitchat-ios reports the same three moments as system messages: starting,
+// started, and could not connect. Airhop's surface is the Mesh banner, but the
+// states are the same.
 describe("bootstrap reporting on iOS", () => {
   it("reports blocked, and drops the claim, when Arti gives up", async () => {
     mockTorEnabled = true;
@@ -571,8 +570,7 @@ describe("bootstrap reporting on iOS", () => {
 // connections do not survive it. Nothing in the manager notices: the bootstrap
 // poll stops at 100% and the SOCKS probe never runs again, so readiness stays
 // latched and both the status re-check and the restart path decline on the
-// strength of it. The two edges are what break that latch. bitchat drives the
-// same pair from its scene-phase handler.
+// strength of it. The two edges are what break that latch.
 describe("app lifecycle on iOS", () => {
   beforeEach(() => {
     mockSetAppForeground.mockResolvedValue(undefined);

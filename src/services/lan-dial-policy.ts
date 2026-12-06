@@ -16,9 +16,9 @@ import {
 
 // Links one phone opens on a network.
 //
-// Sized against Bluetooth rather than the network: bitchat caps central links at
-// 6 (`bleMaxCentralLinks`), so eight keeps a LAN room reading the way a
-// Bluetooth room does to the flood router's jitter bands and TTL cap.
+// Sized against Bluetooth rather than the network: bitchat caps central links
+// at 6, so eight keeps a LAN room reading the way a Bluetooth room does to the
+// flood router's jitter bands and TTL cap.
 //
 // Even, because the ring below takes half on each side.
 export const MAX_LAN_LINKS = 8;

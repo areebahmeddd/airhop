@@ -318,7 +318,7 @@ interface MeshLike {
     content: string,
     geohash: string,
     urgent: boolean,
-    expiryDays: number,
+    lifetimeMs: number,
   ) => boolean;
   sendMeshPing: (peerID: string) => Promise<unknown>;
   getNostrPubKeyHex: () => string;
@@ -1014,11 +1014,11 @@ export class SimDevice {
     content: string,
     geohash = "",
     urgent = false,
-    expiryDays = 1,
+    lifetimeMs = 24 * 60 * 60 * 1000,
   ): boolean {
     this.log("POST_NOTICE", content);
     return (
-      this.mesh?.createBoardPost(content, geohash, urgent, expiryDays) === true
+      this.mesh?.createBoardPost(content, geohash, urgent, lifetimeMs) === true
     );
   }
 

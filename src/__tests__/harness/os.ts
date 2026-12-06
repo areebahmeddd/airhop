@@ -12,9 +12,8 @@
 //   - A runtime permission is granted to the APP before it is enforced by the
 //     Bluetooth STACK. PermissionsAndroid resolves on the first; BLE calls are
 //     checked against the second. bitchat-android papers over the window with
-//     `delay(1000)` and the comment "This solves the issue where app needs
-//     restart to work on first install" (MainActivity.kt). Modeled as
-//     `permissionSettleMs`.
+//     a flat one-second delay, without which it needs a restart to work on
+//     first install. Modeled as `permissionSettleMs`.
 //   - Turning the adapter off invalidates every GATT handle the app holds. The
 //     handles stay non-null and look alive; every call through them fails.
 //   - An uncaught exception on any Android thread kills the process. There is no
@@ -107,7 +106,7 @@ export interface DeviceOptions {
   locationServicesEnabled?: boolean;
   // How long after the user taps "Allow" the Bluetooth stack actually honors
   // the grant. Zero models an ideal device; real hardware is not ideal, and
-  // this is the window bitchat's delay(1000) exists to clear.
+  // this is the window bitchat-android's one-second delay exists to clear.
   permissionSettleMs?: number;
   // Whether the device has a Bluetooth adapter at all.
   hasBluetooth?: boolean;

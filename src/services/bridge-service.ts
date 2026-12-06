@@ -7,8 +7,8 @@
 // share one public chat. Mesh-only peers (no internet) reach the rendezvous
 // through a nearby bridge peer via toBridge/fromBridge carriers.
 //
-// This mirrors bitchat-ios BridgeService's design (rendezvous events, the loop
-// caches, per-role rate limits, a jittered downlink) but keeps the dedup
+// The design is bitchat-ios's (rendezvous events, the loop caches, per-role
+// rate limits, a jittered downlink) but keeps the dedup
 // simple: both the radio copy and the bridged copy key the timeline row on the
 // same content-derived stable ID, so duplicates collapse in either arrival
 // order without bitchat's alias-removal bookkeeping. The radio copy still wins
@@ -71,7 +71,7 @@ import { verifyEvent, type Event as NostrEvent } from "nostr-tools";
 import { getCoarseLocation } from "./location-service";
 
 // Geohash precision of the rendezvous cell (~1.2 km neighborhood), matching
-// bitchat BridgeService.Limits.cellPrecision.
+// bitchat-ios so both meet in the same cell.
 export const CELL_PRECISION = 6;
 // Relays to publish/subscribe per cell. Shared with the geohash channels so
 // both converge on the same rendezvous set.
@@ -99,7 +99,7 @@ export const DOWNLINK_HOLDOFF_MAX_MS = 1_500;
 // Uplink deposits accepted per depositor per rolling minute.
 export const UPLINK_EVENTS_PER_MINUTE_PER_DEPOSITOR = 10;
 // Deposits held while no relay is live, bounded in total and per depositor so
-// one peer cannot fill the bag (bitchat-ios BridgeService.Limits).
+// one peer cannot fill the bag. bitchat-ios's limits.
 export const MAX_QUEUED_UPLINKS = 20;
 export const MAX_QUEUED_UPLINKS_PER_DEPOSITOR = 5;
 // Accepted rendezvous events per rolling minute, in total and per signer.
@@ -116,14 +116,14 @@ const PRESENCE_MIN_INTERVAL_MS = 30_000;
 // Maintenance tick while bridging: presence, participant pruning, and a cell
 // re-resolve that recovers a launch which raced the location permission.
 const PRESENCE_INTERVAL_MS = 4 * 60 * 1000;
-// Event and radio-copy IDs each loop-prevention set remembers, as bitchat-ios
-// (BridgeService.Limits.maxTrackedEventIDs).
+// Event and radio-copy IDs each loop-prevention set remembers, as in
+// bitchat-ios.
 export const ID_SET_CAP = 512;
 // Prefix that separates the rendezvous identity from the location-channel
 // identity for the same cell. Without it the bridge would sign with the user's
 // #neighborhood key, and its events, which carry the durable mesh peer ID in
 // the `m` tag, would tie that pseudonym to the peer ID. Same label as
-// bitchat-ios deriveIdentity(forBridgeRendezvous:).
+// bitchat-ios, so both derive the same rendezvous key.
 const RENDEZVOUS_IDENTITY_PREFIX = "bridge|";
 
 // The key every accepted-event count is held under. One limiter instance is the
@@ -666,8 +666,7 @@ export class BridgeService {
     if (typeof event.id !== "string") return;
 
     // The Schnorr check is the expensive part, so each direction runs its
-    // cheap gates first, in bitchat-ios's order (BridgeService
-    // handleUplinkDeposit, handleDownlinkBroadcast).
+    // cheap gates first, in bitchat-ios's order.
     if (carrier.direction === CarrierDirection.TO_BRIDGE) {
       this.handleUplinkDeposit(carrier, event, fromPeerID);
     } else {
