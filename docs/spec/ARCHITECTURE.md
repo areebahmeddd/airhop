@@ -1125,6 +1125,8 @@ Android is automated end to end. `ci.yml` builds a full R8-minified release on e
 
 iOS is automated up to review submission. `ci.yml` compiles an unsigned Release build on a macOS runner, so native and release-only breakage fails the same pull request Android does. The `ios-release` job in `release.yml` signs with the distribution certificate, uploads to TestFlight through fastlane and pushes the listing; submitting for review is done by hand.
 
+A release candidate, tagged `vX.Y.Z-rc.N` from a commit off main, runs the same workflow as a GitHub pre-release: the signed APK, a TestFlight build and the Play bundle, but no App Store listing. A pre-release is never GitHub's latest release, so the landing page and the in-app update check stay on the last final. A candidate's build number sorts below its final's, so the final installs over it.
+
 Neither platform uses EAS: its main draws are prebuild and managed credentials, and this project does not run prebuild.
 
 ### Building the Tor client

@@ -33,25 +33,27 @@ fastlane/
 
 - **Google Play** reads nothing from the repository. Copy `android/en-US` into the Play Console by hand.
 - **Zapstore** reads `android/en-US` from GitHub on every publish.
-- **App Store** is pushed by `fastlane ios metadata` after every TestFlight upload: `metadata/ios` plus `screenshots/`. What's New comes from `android/en-US/changelogs/<versionCode>.txt`, so one changelog file serves both stores.
+- **App Store** is pushed by `fastlane ios metadata` after a final release's TestFlight upload: `metadata/ios` plus `screenshots/`. What's New comes from `android/en-US/changelogs/<versionCode>.txt`, so one changelog file serves both stores.
 
 Screenshots and the Android images are rendered by `press/` on the `maintainer/press-kit` branch, not captured. After changing a panel there, run `node press/build.mjs --fastlane=./fastlane` on that branch to refresh both sets.
 
 ## Changelog Files
 
-Named by the Android `versionCode`, which is also the iOS build number:
+Named by the Android `versionCode`, which is also the iOS build number. `scripts/release.sh` computes it and stamps it into `app.json` and the iOS project:
 
 ```text
-major * 10000 + minor * 100 + patch
+major * 1000000 + minor * 10000 + patch * 100 + 99
 ```
 
-| Version  | File        |
-| -------- | ----------- |
-| `v1.0.0` | `10000.txt` |
-| `v1.2.3` | `10203.txt` |
-| `v2.5.1` | `20501.txt` |
+The last two digits are 99 for a final release and N for its release candidate `-rc.N`, so every candidate sorts below its final.
 
-Add the file before tagging. Without it the release still builds and the App Store version is still created; What's New is left blank.
+| Version  | File          |
+| -------- | ------------- |
+| `v1.1.0` | `1010099.txt` |
+| `v1.2.3` | `1020399.txt` |
+| `v2.5.1` | `2050199.txt` |
+
+Add the file before tagging a final release. Without it the release still builds and the App Store version is still created; What's New is left blank. A release candidate needs none. `10000.txt` is v1.0.0's, numbered by an earlier scheme.
 
 ## iOS Release
 
@@ -61,9 +63,15 @@ Add the file before tagging. Without it the release still builds and the App Sto
 2. Decode the distribution certificate and the two App Store profiles, the app's and the widget extension's, from secrets.
 3. `fastlane ios beta`: import them into a temporary keychain, sign both targets for `APPLE_TEAM_ID`, archive, upload to TestFlight.
 4. Attest the IPA and keep it as a workflow artifact for 90 days.
-5. `fastlane ios metadata`: create or update the App Store version, listing and screenshots.
+5. `fastlane ios metadata`: create or update the App Store version, listing and screenshots. Skipped for a release candidate.
 
 Submitting for review is done by hand in App Store Connect.
+
+### Release Candidates
+
+`scripts/release.sh X.Y.Z-rc.N` stamps version `X.Y.Z`, with a build number ending in `N`, on a commit off main and tags it `vX.Y.Z-rc.N`; only the tag is pushed. The workflow publishes a GitHub pre-release with the signed APK, uploads the build to TestFlight and keeps the AAB as an artifact for the Play Console's closed testing track. The landing page, the in-app update check and the App Store listing stay on the last final release, and Zapstore is not published for a candidate. A fix found in testing lands on main and goes out as `rc.N+1`; the final `vX.Y.Z` is tagged from main, and installs over every candidate.
+
+Pre-releases stay until deleted by hand. Delete the release and keep its tag: `scripts/release.sh` numbers the next candidate from the tags, and the stores refuse a build number they have seen. A TestFlight build expires on its own after 90 days.
 
 ### Secrets
 

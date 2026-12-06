@@ -46,6 +46,6 @@ commit_parsers = [
   { message = "^[a-z]+(\\(.+?\\))?!?:", group = "others" },
   { message = ".*", skip = true },
 ]
-tag_pattern = "v[0-9].*"
+tag_pattern = "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
 topo_order = false
 sort_commits = "newest"

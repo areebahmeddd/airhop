@@ -4,13 +4,16 @@ apply plugin: "com.facebook.react"
 
 def projectRoot = rootDir.getAbsoluteFile().getParentFile().getAbsolutePath()
 
-// The version comes from app.json's expo.version, which the release workflow
-// stamps from the git tag, so versionName and versionCode cannot drift from
-// it. versionCode is major*10000 + minor*100 + patch, so 1.0.4 -> 10004.
-def expoVersion = new groovy.json.JsonSlurper()
-    .parseText(new File(projectRoot, "app.json").text).expo.version
-def (verMajor, verMinor, verPatch) = expoVersion.tokenize('.').collect { it.toInteger() }
-def computedVersionCode = verMajor * 10000 + verMinor * 100 + verPatch
+// versionName and versionCode come from app.json, which scripts/release.sh
+// stamps in the commit it tags. The code is stored rather than derived from
+// the name, since a release candidate and its final share a name.
+def expoConfig = new groovy.json.JsonSlurper()
+    .parseText(new File(projectRoot, "app.json").text).expo
+def expoVersion = expoConfig.version
+def expoVersionCode = expoConfig.android?.versionCode
+if (!(expoVersionCode instanceof Integer) || expoVersionCode <= 0) {
+    throw new GradleException("app.json expo.android.versionCode must be a positive integer, got ${expoVersionCode}")
+}
 
 // The React Native Gradle plugin's configuration. Every path is resolved
 // through node so the build follows whatever `npm install` put in
@@ -46,7 +49,7 @@ android {
         applicationId = 'org.onemindlabs.airhop'
         minSdk = rootProject.ext.minSdkVersion
         targetSdk = rootProject.ext.targetSdkVersion
-        versionCode = computedVersionCode
+        versionCode = expoVersionCode
         versionName = expoVersion
 
         buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL", "\"${findProperty('reactNativeReleaseLevel') ?: 'stable'}\""

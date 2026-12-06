@@ -12,8 +12,10 @@
 // APK and hands it to the system installer, iOS hands off to the App Store.
 
 import {
+  APP_RELEASE_CANDIDATE,
   APP_STORE_URL,
   APP_VERSION,
+  APP_VERSION_LABEL,
   AUTHOR_NAME,
   AUTHOR_URL,
   LATEST_RELEASE_API,
@@ -282,7 +284,9 @@ export default function VersionScreen({ onBack }: Props): React.JSX.Element {
         setCheck({ status: "error" });
         return;
       }
-      if (compareVersions(latest, APP_VERSION) > 0) {
+      // A candidate's final shares its version and is still the update.
+      const order = compareVersions(latest, APP_VERSION);
+      if (order > 0 || (order === 0 && APP_RELEASE_CANDIDATE !== null)) {
         const apk =
           Platform.OS === "android"
             ? (data.assets ?? []).find((a) => a.name === APK_ASSET_NAME)
@@ -328,7 +332,7 @@ export default function VersionScreen({ onBack }: Props): React.JSX.Element {
           <Text style={styles.wordmark}>airhop</Text>
           <View style={styles.versionBlock}>
             <Text style={styles.version}>
-              {T("settings.version.number", { version: APP_VERSION })}
+              {T("settings.version.number", { version: APP_VERSION_LABEL })}
             </Text>
             {bird ? (
               <View style={styles.codenameRow}>

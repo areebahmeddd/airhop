@@ -8,8 +8,24 @@
 import appConfig from "../../app.json";
 
 // This build's version, not the newest release on GitHub. The Version screen
-// fetches that separately when the user asks it to check for updates.
+// fetches that separately when the user asks it to check for updates. Always
+// plain X.Y.Z, a release candidate included, since iOS takes nothing else and
+// device transfer compares it numerically.
 export const APP_VERSION: string = appConfig.expo.version;
+
+// The last two digits of the build number (the Android versionCode and iOS
+// build number): N for release candidate rc.N, or 99 for a final.
+const BUILD_SUFFIX = appConfig.expo.android.versionCode % 100;
+
+export const APP_RELEASE_CANDIDATE: number | null =
+  BUILD_SUFFIX === 99 ? null : BUILD_SUFFIX;
+
+// The version as its tag spells it (1.1.0-rc.2), so a tester can tell a
+// candidate from its final.
+export const APP_VERSION_LABEL =
+  APP_RELEASE_CANDIDATE === null
+    ? APP_VERSION
+    : `${APP_VERSION}-rc.${APP_RELEASE_CANDIDATE}`;
 
 const GITHUB_REPO = "areebahmeddd/airhop";
 

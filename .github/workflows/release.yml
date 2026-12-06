@@ -28,6 +28,8 @@ jobs:
     outputs:
       tag: ${{ steps.resolve.outputs.tag }}
       version: ${{ steps.resolve.outputs.version }}
+      version_code: ${{ steps.resolve.outputs.version_code }}
+      prerelease: ${{ steps.resolve.outputs.prerelease }}
       sha: ${{ steps.resolve.outputs.sha }}
 
     steps:
@@ -48,15 +50,29 @@ jobs:
             echo "::error::Run this on a tag (Use workflow from: v1.2.3)."
             exit 1
           fi
-          # The version written into app.json is the tag without its leading v,
-          # so the tag has to be a plain three-part version and nothing else.
-          if ! printf '%s' "$TAG" | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
-            echo "::error::Tag '$TAG' must look like v1.2.3."
+          # Must match scripts/release.sh, which stamped this version and build
+          # number into the tagged commit.
+          if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]?)\.(0|[1-9][0-9]?)(-rc\.([1-9][0-9]?))?$ ]] || [ "${BASH_REMATCH[5]:-0}" -gt 98 ]; then
+            echo "::error::Tag '$TAG' must look like v1.2.3 or v1.2.3-rc.1."
             exit 1
+          fi
+          MAJOR="${BASH_REMATCH[1]}"
+          MINOR="${BASH_REMATCH[2]}"
+          PATCH="${BASH_REMATCH[3]}"
+          RC="${BASH_REMATCH[5]}"
+          if [ -n "$RC" ]; then
+            PRERELEASE=true
+            NOTES_ARGS="--unreleased --tag ${TAG}"
+          else
+            PRERELEASE=false
+            NOTES_ARGS="--latest"
           fi
           {
             echo "tag=$TAG"
-            echo "version=${TAG#v}"
+            echo "version=${MAJOR}.${MINOR}.${PATCH}"
+            echo "version_code=$((MAJOR * 1000000 + MINOR * 10000 + PATCH * 100 + ${RC:-99}))"
+            echo "prerelease=$PRERELEASE"
+            echo "notes_args=$NOTES_ARGS"
             echo "sha=$(git rev-parse "refs/tags/${TAG}^{commit}")"
           } >> "$GITHUB_OUTPUT"
 
@@ -64,7 +80,7 @@ jobs:
         uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
         with:
           config: cliff.toml
-          args: --latest --strip header --output RELEASE_NOTES.md
+          args: ${{ steps.resolve.outputs.notes_args }} --strip header --output RELEASE_NOTES.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -138,6 +154,7 @@ jobs:
           tag_name: ${{ steps.resolve.outputs.tag }}
           name: ${{ steps.title.outputs.name }}
           body_path: RELEASE_NOTES.md
+          prerelease: ${{ steps.resolve.outputs.prerelease }}
 
   # Runs npm and Gradle, and so thousands of packages' code, which is why it
   # gets no secret and no write token. The key lives only in android-sign.
@@ -180,11 +197,12 @@ jobs:
             -PreactNativeArchitectures=arm64-v8a,armeabi-v7a \
             -Pairhop.unsignedRelease=true
 
-      # versionName is stamped from app.json, which only the release commit
-      # sets, so a mismatch means this is not the tagged code.
+      # versionName and versionCode are stamped from app.json, which only the
+      # release commit sets, so a mismatch means this is not the tagged code.
       - name: Check the version and stage
         env:
           VERSION: ${{ needs.release.outputs.version }}
+          VERSION_CODE: ${{ needs.release.outputs.version_code }}
         run: |
           set -euo pipefail
           BUILD_TOOLS="$(ls -d "${ANDROID_HOME}"/build-tools/* | sort -V | tail -1)"
@@ -193,8 +211,8 @@ jobs:
           mv android/app/build/outputs/bundle/release/app-release.aab unsigned/airhop.aab
 
           badging="$("${BUILD_TOOLS}/aapt2" dump badging unsigned/airhop.apk)"
-          if ! grep -q "^package: name='org.onemindlabs.airhop' .*versionName='${VERSION}'" <<<"$badging"; then
-            echo "::error::The APK is not org.onemindlabs.airhop ${VERSION}."
+          if ! grep -q "^package: name='org.onemindlabs.airhop' versionCode='${VERSION_CODE}' versionName='${VERSION}'" <<<"$badging"; then
+            echo "::error::The APK is not org.onemindlabs.airhop ${VERSION} (${VERSION_CODE})."
             grep '^package:' <<<"$badging" || true
             exit 1
           fi
@@ -474,8 +492,8 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-      # After the upload, so a listing error never blocks the build.
       - name: Push App Store listing
+        if: needs.release.outputs.prerelease != 'true'
         env:
           APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}

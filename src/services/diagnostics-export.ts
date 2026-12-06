@@ -11,7 +11,7 @@
 import NativeAirhopApp from "@bridge/NativeAirhopApp";
 import NativeAirhopWiFi from "@bridge/NativeAirhopWiFi";
 import type { TransportKind } from "@core/mesh/links/link-registry";
-import { APP_VERSION } from "@data/app-info";
+import { APP_VERSION_LABEL } from "@data/app-info";
 import { t } from "@i18n";
 import { blePermissionGrants } from "@platform/ble-permissions";
 import { useMeshStateStore } from "@store/mesh-state-store";
@@ -263,7 +263,7 @@ async function collectDiagnostics(): Promise<DiagnosticsSnapshot> {
   const now = new Date();
   return {
     generatedAt: now.toISOString(),
-    app: APP_VERSION,
+    app: APP_VERSION_LABEL,
     platform: platformLabel(),
     device: deviceLabel(),
     timeZone: timeZoneLabel(now.getTimezoneOffset()),
