@@ -103,3 +103,25 @@ export function resolveLandingSettle({
   if (distanceFromBottom === null) return "correct";
   return distanceFromBottom > tolerance ? "correct" : "finish";
 }
+
+// Where a conversation opened with unread messages lands: on the oldest of
+// them, so the reader starts where they left off rather than below messages
+// they have not seen. The chat store counts the newest `unread` messages from
+// others as unread, so this walks back over that many. Fewer than that on
+// screen (some blocked or expired) lands on the oldest one left.
+//
+// Null when the newest row is the only one unread, since landing at the end
+// shows it just the same.
+export function firstUnreadIndex(
+  rows: readonly { isMine: boolean }[],
+  unread: number,
+): number | null {
+  let found: number | null = null;
+  let left = unread;
+  for (let i = rows.length - 1; i >= 0 && left > 0; i--) {
+    if (rows[i].isMine) continue;
+    found = i;
+    left--;
+  }
+  return found === null || found === rows.length - 1 ? null : found;
+}

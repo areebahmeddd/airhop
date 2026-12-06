@@ -190,6 +190,7 @@ import {
   threadReactions,
 } from "@utils/thread-interactions";
 import {
+  firstUnreadIndex,
   resolveLandingSettle,
   resolveThreadScroll,
 } from "@utils/thread-scroll";
@@ -2796,11 +2797,22 @@ export default function MessageThread({
   const atBottomRef = useRef(true);
   // True until the reader takes hold of the list, by dragging it or by being
   // sent to a specific message. Until then we are still placing them at the
-  // newest message, and every layout measurement the list reports is another
-  // chance to do that: opening a thread is not one event, it is one per batch
-  // FlatList renders. Treating those as the reader's own position would scroll a
-  // reopened thread down two or three times over.
+  // newest message (or the first unread, below), and every layout measurement
+  // the list reports is another chance to do that: opening a thread is not one
+  // event, it is one per batch FlatList renders. Treating those as the reader's
+  // own position would scroll a reopened thread down two or three times over.
   const landingRef = useRef(true);
+  // The oldest unread message in a DM or group opened with several waiting,
+  // where the landing places the reader instead of the end. Read once, at
+  // mount, before opening the thread clears the count. A public room lands at
+  // the end: a busy one would open deep in old talk. Cleared by a send, which
+  // is the request to be at the end.
+  const unreadLandingRef = useRef<string | null | undefined>(undefined);
+  if (unreadLandingRef.current === undefined) {
+    const unread = useChatStore.getState().unreadCounts[channel] ?? 0;
+    const index = isDM || isGroup ? firstUnreadIndex(msgs, unread) : null;
+    unreadLandingRef.current = index === null ? null : msgs[index].id;
+  }
   // Message count the list has already been scrolled for, seeded with what is
   // on screen at mount so the first measurement counts as landing, not as new
   // content. This is what separates "a message arrived" from "the list is still
@@ -2892,6 +2904,17 @@ export default function MessageThread({
       settleTimerRef.current = null;
       // The reader took hold while we were waiting. Their position is theirs.
       if (!landingRef.current) return;
+      const unreadIndex = landOnFirstUnread();
+      if (unreadIndex !== -1) {
+        landingRef.current = false;
+        // Everything from the first unread down is news, so the pill counts
+        // it, and shows now rather than on the reader's first scroll.
+        if (!atBottomRef.current) {
+          setAwayAfterID(msgs[unreadIndex - 1]?.id ?? "");
+          setShowJumpToLatest(true);
+        }
+        return;
+      }
       const settle = resolveLandingSettle({
         distanceFromBottom: distanceFromBottomRef.current,
         tolerance: LANDED_TOLERANCE,
@@ -2909,6 +2932,20 @@ export default function MessageThread({
     },
     [],
   );
+
+  // Put the first unread message at the top of the screen, returning its
+  // index, or -1 when there is no such landing and the end is the place.
+  function landOnFirstUnread(): number {
+    const id = unreadLandingRef.current;
+    if (id == null) return -1;
+    const index = msgs.findIndex((m) => m.id === id);
+    if (index === -1) {
+      unreadLandingRef.current = null;
+      return -1;
+    }
+    listRef.current?.scrollToIndex({ index, viewPosition: 0, animated: false });
+    return index;
+  }
 
   // Take the reader to the end and treat them as being there from now on.
   //
@@ -6427,6 +6464,11 @@ export default function MessageThread({
             // next image that finishes loading.
             const ownMessage = ownSendRef.current;
             ownSendRef.current = false;
+            if (ownMessage) unreadLandingRef.current = null;
+            if (landingRef.current && landOnFirstUnread() !== -1) {
+              scheduleLandingSettle();
+              return;
+            }
 
             const scroll = resolveThreadScroll({
               landing: landingRef.current,
@@ -6452,14 +6494,20 @@ export default function MessageThread({
             // scrollToIndex can fail before layout has measured that far.
             // Jump to the estimated offset, then retry once layout catches up,
             // a few times at most: each jump renders the rows around it, so
-            // the estimate closes in.
+            // the estimate closes in. A landing on the first unread needs no
+            // timer: the rows that jump renders re-place it as they measure.
+            const unreadLanding =
+              landingRef.current && unreadLandingRef.current != null;
             const target = scrollTargetRef.current;
-            if (target === null || target.retries <= 0) return;
-            target.retries--;
+            if (!unreadLanding && (target === null || target.retries <= 0)) {
+              return;
+            }
             listRef.current?.scrollToOffset({
               offset: info.averageItemLength * info.index,
               animated: false,
             });
+            if (unreadLanding || target === null) return;
+            target.retries--;
             setTimeout(() => {
               if (scrollTargetRef.current !== target) return;
               const index = msgs.findIndex((m) => m.id === target.id);
