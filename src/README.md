@@ -121,7 +121,7 @@ The test suite follows four principles:
 | `utils/`         | Stateless utilities                                                                                                           | None                        |
 | `__tests__/`     | Whole-app lifecycle and multi-device simulation                                                                               | Physical radios (simulated) |
 
-Most of the application's behavioral coverage is in `src/__tests__/`, because those suites exercise the system as a whole rather than any single component.
+Most of the application's behavioral coverage is in `src/__tests__/`.
 
 ### Multi-Device Simulation
 
@@ -147,7 +147,7 @@ Rather than asserting a fixed transcript, scenarios verify invariants that must 
 - unread counts remain consistent
 - no value is created or destroyed during payments
 
-Current scenarios cover:
+Scenarios cover:
 
 - **Delivery:** multi-hop routing, large mesh rooms, network partitions, gossip recovery, and source routing.
 - **bitchat interoperability:** mixed Airhop/bitchat meshes, unknown packet handling, and cross-network voice delivery.
@@ -158,9 +158,9 @@ Current scenarios cover:
 - **Recovery:** panic wipe, crash recovery, and long-running seeded soak tests.
 - **Complex network behavior:** private groups, delayed bulletin delivery, store-and-forward messaging, internet gateways, mesh bridges, and Tor fail-closed behavior.
 
-Gateway and bridge behavior is tested separately in `simulation/scenarios/gateway-bridge.test.ts`. These scenarios depend on a location model, because both features operate on geohash cells. Without a location fix there is no shared cell to uplink or route between.
+Gateway and bridge behavior is tested separately in `simulation/scenarios/gateway-bridge.test.ts`, with a location model, since both features work on geohash cells.
 
-`smoke.test.ts` validates the simulator itself. If those tests fail, the simulation harness cannot be trusted, making every other simulation result meaningless.
+`smoke.test.ts` validates the simulator itself. If it fails, no other simulation result can be trusted.
 
 ### Hardware Validation
 

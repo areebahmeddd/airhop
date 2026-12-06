@@ -4,7 +4,8 @@ description: >
   the bitchat1: envelope inside them, courier drops (kind 1401) and relay
   subscriptions. Read this before touching src/core/nostr/. The layering has
   key and verification requirements that are not obvious from the NIPs alone,
-  and the cipher is deliberately not the published NIP-44.
+  and the cipher sent is deliberately not the published NIP-44, though the
+  published one is opened on receive.
 ---
 
 # Nostr Gift Wrap and Courier Relay
@@ -45,7 +46,9 @@ content (a bitchat1: envelope)
   -> Gift wrap kind 1059, signed by a fresh throwaway key, tags [["p", recipient]]
 ```
 
-- **Cipher.** Both layers use `bitchatNip44Encrypt`: XChaCha20-Poly1305, key `HKDF(compressed ECDH point, salt empty, info "nip44-v2")`, no padding, framed `"v2:" + base64url(nonce24 || ciphertext || tag)`. It is not NIP-44 and must stay byte-identical to bitchat's, since the event signature covers the ciphertext. Reaching for `nip44` in nostr-tools produces DMs no bitchat or Airhop peer can open, silently at both ends.
+- **Cipher.** Both layers use `bitchatNip44Encrypt`: XChaCha20-Poly1305, key `HKDF(compressed ECDH point, salt empty, info "nip44-v2")`, no padding, framed `"v2:" + base64url(nonce24 || ciphertext || tag)`. It is not NIP-44 and must stay byte-identical to bitchat's, since the event signature covers the ciphertext. Reaching for `nip44` in nostr-tools to send produces DMs bitchat-android cannot open, and moves a bitchat-ios peer onto NIP-44 for every later reply, silently at both ends.
+- **Receiving the published NIP-44 v2.** bitchat-ios also speaks it, to standard Nostr clients, and learns each npub's mode from what it receives, so Airhop opens it (nostr-tools) but never sends it. Every layer whose content starts `"v2:"` is legacy and anything else is NIP-44, and the seal must match its gift wrap. The NIP-44 path takes bitchat-ios's checks for that mode: every outer `p` tag names us, the seal has no tags, and the rumor is unsigned, its `id` is its real one, and its `p` tags, if any, name us.
+- **Plain NIP-17.** A rumor without the `bitchat1:` envelope, from another Nostr app, shows as text under the sender's npub, keyed by the rumor ID, with no receipts. It is dropped when empty, over 16 KiB, prefixed `verify:`, or our own self-copy.
 - **Keys.** Private keys are normalized to even Y before ECDH, and decrypt tries both parities of the sender's x-only key, as bitchat does.
 - **Timestamps.** Seal and wrap `created_at` are randomized ±15 minutes (bitchat's window, not NIP-59's two days). The rumor keeps the real send time.
 - **The throwaway key** is new for every wrap, so relays see neither sender nor linkage between wraps.

@@ -1,24 +1,24 @@
 # Airhop: Roadmap
 
-What Airhop adds to bitchat, what each version sets out to do, and the risks the plan carries. Read it before proposing a feature. Why Airhop exists is in [VISION.md](VISION.md), how it is built in [ARCHITECTURE.md](../spec/ARCHITECTURE.md), where the build stands today in [PROGRESS.md](../dev/PROGRESS.md), and what each release shipped in [CHANGELOG.md](../dev/CHANGELOG.md).
+What Airhop adds to bitchat, what each version sets out to do, and the risks the plan carries. Read it before proposing a feature. Why Airhop exists is in [VISION.md](VISION.md), how it is built in [ARCHITECTURE.md](../spec/ARCHITECTURE.md), where the build stands in [PROGRESS.md](../dev/PROGRESS.md), and what each release shipped in [CHANGELOG.md](../dev/CHANGELOG.md).
 
 ## 1. Where Airhop Fits: Gap Analysis vs bitchat
 
 ### Gap 1: Unified Codebase
 
-**bitchat:** bitchat-ios and bitchat-android are separate native codebases that drift. bitchat-android has no courier and no packet type for board posts, prekey bundles or private groups, so those bitchat-ios features never reach an Android user, and a constant changed on one side alone breaks interop with no error on either.
+**bitchat:** bitchat-ios and bitchat-android are separate native codebases that drift. A feature can ship on one platform and never reach the other, and a constant changed on one side alone breaks interop with no error on either.
 
 **Airhop:** One TypeScript protocol stack. A protocol bug surfaces on both platforms at once, and a fix lands on both at once.
 
 ### Gap 2: Transports Beyond Bluetooth
 
-**bitchat:** Bluetooth only in practice, around 18 KiB/s. bitchat-android has Wi-Fi Aware behind a debug setting that is off by default, bitchat-ios has none, and neither can use an ordinary Wi-Fi network.
+**bitchat:** Bluetooth only in practice, around 18 KiB/s, with no way to use an ordinary Wi-Fi network.
 
 **Airhop:** Two transports beside Bluetooth, picked per link, with Bluetooth as the fallback that always works. Wi-Fi Aware ships enabled on both platforms as the fast path between two Androids or two iPhones; Apple requires a paired data path Android cannot complete, so it never crosses platforms. LAN closes that gap with mDNS discovery and plain TCP links, carrying the same packets the radio carries. It stays off until the user turns it on, since announcing yourself on a network is visible to everyone on it.
 
 ### Gap 3: Per-Message Forward Secrecy
 
-**bitchat:** A live DM runs on one Noise XX session, so a leaked session key exposes the whole session. Courier mail exists only on bitchat-ios, sealed to a one-time prekey when it holds one and to the recipient's long-term key otherwise, where a leak of that key exposes every piece of mail still waiting.
+**bitchat:** A live DM runs on one Noise XX session, so a leaked session key exposes the whole session. bitchat-ios seals courier mail to a one-time prekey when it holds one and to the recipient's long-term key otherwise, where a leak of that key exposes every piece of mail still waiting.
 
 **Airhop:** Signal's Double Ratchet inside the Noise session for Airhop-to-Airhop DMs, so every message has its own key. One-time prekeys for courier mail on both platforms, in bitchat-ios's format: bundles travel signed over the mesh and never touch Nostr, and an envelope seals to a one-time prekey, so waiting mail survives the long-term key leaking later. Internet DMs between Airhop phones seal to keys each phone hands the other privately.
 
@@ -38,7 +38,7 @@ What Airhop adds to bitchat, what each version sets out to do, and the risks the
 
 **bitchat:** The protocol work is excellent. The app around it is hard to use.
 
-**Airhop:** This is priority one. It follows the conventions Apple's Human Interface Guidelines and Material Design agree on, so it behaves the way people expect a messaging app to, and it reads in 35 languages.
+**Airhop:** This is priority one. It follows the conventions Apple's Human Interface Guidelines and Material Design agree on, so it behaves the way people expect a messaging app to, in their own language.
 
 ## 2. Version Targets
 
@@ -53,7 +53,7 @@ What exists, grouped by the milestone that opened each area, is in [PROGRESS.md]
 | v0.7.0  | Internet bridge and live voice                                | DMs across a city over Nostr, through embedded Arti on both platforms; live push-to-talk over BLE, interoperating with bitchat                |
 | v0.8.0  | Identity and forward secrecy                                  | Double Ratchet passing its tests; courier mail survives the recipient's long-term key leaking; a scanned card is trusted, a linked one is not |
 | v0.9.0  | Two transports beside Bluetooth, one fast, one cross-platform | Attachments over same-platform Wi-Fi Aware; an iPhone and an Android carrying the mesh over shared Wi-Fi with Bluetooth idle                  |
-| v0.9.5  | 35 languages, with the compiler enforcing completeness        | Every screen reads from the catalogs, and CI cannot regress it                                                                                |
+| v0.9.5  | Localization, with the compiler enforcing completeness        | Every screen reads from the catalogs, and CI cannot regress it                                                                                |
 | v0.9.6  | A real wallet, not a token viewer                             | Ecash sent and received offline over BLE, topped up and cashed out over Lightning, and rebuilt on a new phone from twelve words               |
 | v1.0.0  | Production UI and public release                              | UI complete, accessibility audited, submitted to both stores                                                                                  |
 
@@ -101,7 +101,7 @@ Relay support is specified in [PROTOCOLS.md section 10](../spec/PROTOCOLS.md#10-
 
 **Goal:** A headless Node.js node for Linux, Raspberry Pi, or any server.
 
-A terminal node relays, carries courier mail and bridges to Nostr where phones are not always present. It is its own identity, never a copy of a phone's, and lives in this repository so the app and the CLI run one engine. The protocol pieces in `src/core/` are close to running in Node.js, but the node that drives them is `src/services/mesh-service.ts`, bound to the app's stores, so the engine moves into `src/core/` first. The web client and the SDK build on that move.
+A terminal node relays, carries courier mail and bridges to Nostr where phones are not always present. It is its own identity, never a copy of a phone's, and lives in this repository so the app and the CLI run one engine. The protocol pieces in `src/core/` are close to running in Node.js, but the mesh service that drives them is bound to the app's stores, so the engine moves into `src/core/` first. The web client and the SDK build on that move.
 
 - [ ] The mesh engine moved into `src/core/`, with storage and the keychain behind interfaces the app implements
 - [ ] Linux BLE through the maintained `noble` (central) and `bleno` (peripheral) forks, which need raw HCI access
@@ -156,14 +156,14 @@ The iOS app already runs on Apple silicon Macs, as an iPad app or through Mac Ca
 
 **Goal:** Keep recorded direct messages safe from a future quantum computer.
 
-Every DM key today comes from X25519, which a large enough quantum computer would break. The exposure is traffic recorded now and opened later: a live DM sniffed over Bluetooth, and, kept far longer, a courier drop or an internet DM sitting on a relay. Signal answered this with [PQXDH](https://signal.org/docs/specifications/pqxdh/), which pairs X25519 with the post-quantum [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), so an attacker has to break both. Airhop follows it between Airhop phones, announced by a capability bit in the authenticated peer state, so a session with a bitchat phone is unchanged:
+Every DM key comes from X25519, which a large enough quantum computer would break. The exposure is traffic recorded now and opened later: a live DM sniffed over Bluetooth, and, kept far longer, a courier drop or an internet DM sitting on a relay. Signal answered this with [PQXDH](https://signal.org/docs/specifications/pqxdh/), which pairs X25519 with the post-quantum [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), so an attacker has to break both. Airhop follows it between Airhop phones, announced by a capability bit in the authenticated peer state, so a session with a bitchat phone is unchanged:
 
 - **Live DMs.** An ML-KEM-768 exchange inside the established Noise session, its secret mixed into the Double Ratchet seed. Running it after the handshake rather than in it keeps the Noise XX bytes bitchat speaks exactly as they are. It costs about 2.2 KiB, five BLE fragments, once per session.
 - **Mail.** An ML-KEM prekey beside each X25519 one, as PQXDH does, so a courier envelope or an internet DM sealed to it holds too. Internet DM prekeys already travel inside the Noise session; courier bundles are bitchat-ios's format and flood in the clear, so they need an Airhop-only form. Each ML-KEM key is 1,184 bytes, and each envelope grows by 1,088.
 
 Out of scope: signatures, since a forged Ed25519 signature needs a quantum computer at the moment of forging and recorded traffic gives it nothing, and Signal's Triple Ratchet ([SPQR](https://signal.org/blog/spqr/)), which keeps adding ML-KEM secrets as a conversation runs at a cost in bytes on every message.
 
-- [ ] ML-KEM-768 through [`@noble/post-quantum`](https://github.com/paulmillr/noble-post-quantum), added to the crypto allow-list in [AGENTS.md](../../AGENTS.md); it is not yet independently audited, so the v1.6.0 audit covers it
+- [ ] ML-KEM-768 through [`@noble/post-quantum`](https://github.com/paulmillr/noble-post-quantum), added to the crypto allow-list in [AGENTS.md](../../AGENTS.md) and covered by the v1.6.0 audit
 - [ ] Live DMs: the exchange inside the Noise session, gated on the new capability bit, its secret mixed into the ratchet seed
 - [ ] Mail: ML-KEM prekeys for internet DMs and courier envelopes, with the bundle and envelope sizes measured against Bluetooth and the LoRa trunk
 - [ ] FIPS 203 test vectors, and the exchange timed on the oldest supported phone
@@ -244,7 +244,7 @@ Private communication should be understandable, not merely trusted. v2.0.0 redes
 
 - **Probability:** Medium. OEM BLE stacks differ, and many OEM battery managers kill background apps.
 - **Impact:** Dual-role GATT or the background mesh fails on some devices.
-- **Mitigation:** The foreground service holds the process; the battery optimization flow flags 10 OEM skins and deep-links to the right setting where one exists. Field reports from the Samsung testers drive the Wi-Fi Aware and BLE quirk handling. Device checks stay manual, since the simulation models the OS contract rather than the silicon.
+- **Mitigation:** The foreground service holds the process; the battery optimization flow flags the OEM skins known to kill background apps and deep-links to the right setting where one exists. Field reports from the Samsung testers drive the Wi-Fi Aware and BLE quirk handling. Device checks stay manual, since the simulation models the OS contract rather than the silicon.
 
 ### Risk 3: Crypto Cost on Old Phones
 
@@ -256,7 +256,7 @@ Private communication should be understandable, not merely trusted. v2.0.0 redes
 
 - **Probability:** Medium. bitchat ships often, and bitchat-ios and bitchat-android disagree with each other.
 - **Impact:** A changed constant or a new packet type breaks interop silently.
-- **Mitigation:** bitchat-ios is the reference. Vector tests pin every byte layout bitchat defines, `conformance.test.ts` checks constants against a local bitchat checkout, and the multi-device simulation runs a bitchat actor in both directions. The `@upstream-sync` agent turns each bitchat release into an integration checklist.
+- **Mitigation:** bitchat-ios is the reference. Vector tests pin every byte layout bitchat defines, a conformance test checks constants against a local bitchat checkout, and the multi-device simulation runs a bitchat actor in both directions. The `@upstream-sync` agent turns each bitchat release into an integration checklist.
 
 ### Risk 5: Self-Certified Cryptography
 
@@ -266,4 +266,4 @@ Private communication should be understandable, not merely trusted. v2.0.0 redes
 
 ## 4. Porting From bitchat
 
-bitchat is public domain, so Airhop ports its logic freely. Which bitchat-ios and bitchat-android file each Airhop module follows is kept with the `@upstream-sync` agent (`.github/agents/upstream-sync.md`), which uses that map to check each bitchat release. Everything bitchat has no equivalent for, from dual-role GATT in React Native to Noise XX and the GCS filter in TypeScript, was written for Airhop.
+bitchat is public domain, so Airhop ports its logic freely. Which bitchat-ios and bitchat-android file each Airhop module follows is kept with the `@upstream-sync` agent, which uses that map to check each bitchat release. Everything bitchat has no equivalent for, from dual-role GATT in React Native to Noise XX and the GCS filter in TypeScript, was written for Airhop.

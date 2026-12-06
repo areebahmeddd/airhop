@@ -10,10 +10,10 @@ It builds on [bitchat](https://github.com/permissionlesstech/bitchat) and shares
 
 - One TypeScript codebase in place of two native apps that drift apart and break cross-platform compatibility
 - Two Wi-Fi transports beside Bluetooth: Wi-Fi Aware as the same-platform fast path, and LAN over mDNS and TCP, which carries the mesh between an iPhone and an Android as no direct-Wi-Fi stack can
-- Double Ratchet on live DMs, so every message has its own key, and one-time prekeys for mail left with a courier on both platforms, so waiting mail survives a key leaking later
-- Bridges and pluggable transports on top of Tor, so the internet half still works where Tor itself is blocked; bitchat routes through Tor but has neither
+- Double Ratchet on live DMs, so every message has its own key, and one-time prekeys for mail left with a courier, so waiting mail survives a key leaking later
+- Bridges and pluggable transports on top of Tor, so the internet half still works where Tor itself is blocked
 - A full Cashu wallet, not a token decoder: balances, mints, Lightning in and out, and value moving device to device with no internet
-- An interface built for people who are not us, in 35 languages, with QR contact exchange and names derived from keys
+- An interface built for people who are not us, in their own language, with QR contact exchange and names derived from keys
 
 The full comparison is in [`ROADMAP.md`](ROADMAP.md), section 1.
 
@@ -33,7 +33,7 @@ These do not change under schedule pressure or feature requests.
 
 6. **bitchat wire compatibility.** Airhop nodes must communicate with bitchat nodes. The BLE packet wire format, service UUIDs, and peer ID derivation algorithm are fixed. Breaking this requires a protocol version bump and explicit compatibility testing.
 
-7. **Protocol compliance over clever shortcuts.** When in doubt, do what bitchat does. The bitchat team are smart engineers who made deliberate choices.
+7. **Protocol compliance over clever shortcuts.** When in doubt, do what bitchat does: its choices are deliberate.
 
 ## Features in Practice
 
@@ -42,7 +42,7 @@ What each feature is for, and when someone would reach for it.
 ### Messaging
 
 - Private DMs. One to one, encrypted end to end, with delivery and read receipts. You message a friend across a festival ground with no signal and it hops through other people's phones to reach them.
-- Private groups. A fixed roster the creator signs, up to 16. There is no link to forward, so nobody joins by accident. Your four friends at that march, rather than the whole crowd.
+- Private groups. A fixed roster the creator signs. It reaches members over Bluetooth, and over Nostr when the internet is on. There is no link to forward, so nobody joins by accident. Your four friends at that march, rather than the whole crowd.
 - Private channels. An invite-only room where the key rides inside the invite link, so anyone you send it to can read. No member cap. Put a QR on a flyer and a few hundred people join through the day.
 - Public channels. Open rooms anyone nearby can join. `#bluetooth` stays inside Bluetooth range.
 - Location channels. Rooms scoped to a cell, from a block to a region, bridged over the internet, so `#city` works when you are the only person on your street with the app. Open any cell by its geohash to follow a place you are not in.

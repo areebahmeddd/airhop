@@ -28,7 +28,7 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 **[Double Ratchet](https://signal.org/docs/specifications/doubleratchet/)**: Signal's per-message key agreement, which gives each message its own key so one leaked key exposes no other message. Airhop runs it on live DMs between two Airhop phones, seeded from and bound to their Noise session. Courier mail and internet DMs get their forward secrecy from one-time prekeys instead.
 
-**[Ed25519](https://ed25519.cr.yp.to/)**: An elliptic curve signature scheme. Packets are signed with the sender's Ed25519 key, apart from Noise traffic, fragments, ping and pong, and carriers, and a signature is verified before a packet is displayed or acted on; `LEAVE`, files, board posts, and voice and video frames are also verified before they are relayed.
+**[Ed25519](https://ed25519.cr.yp.to/)**: An elliptic curve signature scheme. Packets are signed with the sender's Ed25519 key, apart from Noise traffic, fragments, ping and pong, and carriers, and a signature is verified before a packet is displayed or acted on; announces, public messages, `LEAVE`, files, board posts, and voice and video frames are also verified before they are relayed.
 
 **[HKDF](https://datatracker.ietf.org/doc/html/rfc5869)**: HMAC-based Key Derivation Function. Derives keys from Diffie-Hellman outputs inside Noise, the Double Ratchet and the Nostr DM construction.
 
@@ -46,11 +46,11 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 **[BLE (Bluetooth Low Energy)](https://en.wikipedia.org/wiki/Bluetooth_Low_Energy)**: Low-power, short-range Bluetooth, and Airhop's primary offline transport. Every phone is a GATT Central and a GATT Peripheral at once.
 
-**[DEFLATE (raw)](https://datatracker.ietf.org/doc/html/rfc1951)**: Lossless compression applied to packet payloads so more fits in a 512-byte BLE write. `packet-compression.ts` uses pako's `deflateRaw` and a raw `Inflate` stream, matching bitchat's headerless zlib stream.
+**[DEFLATE (raw)](https://datatracker.ietf.org/doc/html/rfc1951)**: Lossless compression applied to packet payloads so more fits in a 512-byte BLE write. Airhop uses pako's `deflateRaw` and a raw `Inflate` stream, matching bitchat's headerless zlib stream.
 
 **[GATT (Generic Attribute Profile)](https://www.bluetooth.com/specifications/specs/)**: The client-server protocol on top of BLE. A Central scans and connects; a Peripheral advertises and accepts connections. Running both roles on one phone is what makes a mesh.
 
-**GCS (Golomb-Coded Set)**: A compact probabilistic set of hashes, smaller than a Bloom filter. Gossip sync uses one so two peers can see which packets each holds and exchange only what is missing (`gossip-sync.ts`). See [Golomb coding](https://en.wikipedia.org/wiki/Golomb_coding).
+**GCS (Golomb-Coded Set)**: A compact probabilistic set of hashes, smaller than a Bloom filter. Gossip sync uses one so two peers can see which packets each holds and exchange only what is missing. See [Golomb coding](https://en.wikipedia.org/wiki/Golomb_coding).
 
 **LAN transport**: Airhop's mesh over a shared Wi-Fi network or hotspot, found by mDNS, or by a direct dial between phones already in a session where mDNS is filtered, and carried over TCP. It carries the same packets as Bluetooth and works between an iPhone and an Android. Off by default.
 
@@ -58,7 +58,7 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 **[MultipeerConnectivity](https://developer.apple.com/documentation/multipeerconnectivity)**: Apple's older peer-to-peer framework, over the proprietary AWDL radio. Airhop does not use it; the iOS fast path is Apple's standards-based `WiFiAware` framework.
 
-**[NFC (Near Field Communication)](https://en.wikipedia.org/wiki/Near-field_communication)**: Tap-to-exchange radio with a range of a few centimeters. Not used: contact exchange is a camera QR scan (`add-contact-screen.tsx`), which gives the same in-person guarantee and works on every phone.
+**[NFC (Near Field Communication)](https://en.wikipedia.org/wiki/Near-field_communication)**: Tap-to-exchange radio with a range of a few centimeters. Not used: contact exchange is a camera QR scan, which gives the same in-person guarantee and works on every phone.
 
 **TTL (Time To Live)**: A hop counter in each packet, decremented by every relay; the packet stops at zero. The ceiling is 7 hops. An announce always starts at 7, other broadcasts start a little below the relay ceiling for the sender's link count, and relays clamp broadcasts lower in dense meshes ([PROTOCOLS.md section 4](../spec/PROTOCOLS.md#4-routing-constants)).
 
@@ -70,7 +70,7 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 **[Gift wrap (NIP-59)](https://github.com/nostr-protocol/nips/blob/master/59.md)**: A metadata-hiding envelope for Nostr events. The message is sealed inside two nested layers, and the outer one is signed by a throwaway key, so relay operators cannot see who is talking to whom.
 
-**[Haversine formula](https://en.wikipedia.org/wiki/Haversine_formula)**: Great-circle distance between two coordinates. `geo-relay.ts` uses it to pick the relays nearest a geohash from `assets/data/nostr_relays.csv`.
+**[Haversine formula](https://en.wikipedia.org/wiki/Haversine_formula)**: Great-circle distance between two coordinates. Airhop uses it to pick the relays nearest a geohash from its bundled relay list.
 
 **NIP (Nostr Implementation Possibility)**: A numbered Nostr specification. The full list is at [github.com/nostr-protocol/nips](https://github.com/nostr-protocol/nips).
 
@@ -88,7 +88,7 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 **[Cashu](https://cashu.space)**: Chaumian ecash backed by bitcoin. Tokens are signed bearer instruments that move between phones with no internet; a connection is needed only to move value in or out over Lightning and to redeem a received token at its mint.
 
-**[DLEQ (Discrete Log Equality proof)](https://github.com/cashubtc/nuts/blob/main/12.md)**: A proof that a mint signed a coin correctly, checkable with the mint's public keys and no network. It proves a coin is genuine, not that it is unspent: only the mint knows that.
+**[DLEQ (Discrete Log Equality proof)](https://github.com/cashubtc/nuts/blob/main/legacy/12.md)**: A proof that a mint signed a coin correctly, checkable with the mint's public keys and no network. It proves a coin is genuine, not that it is unspent: only the mint knows that.
 
 **Mint**: The server that issues and redeems ecash and holds the bitcoin behind it, and the only trusted party in the payment system. Airhop ships with no default mint.
 
@@ -102,22 +102,22 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 **[AAC (Advanced Audio Coding)](https://en.wikipedia.org/wiki/Advanced_Audio_Coding)**: Lossy audio compression. Push-to-talk and voice notes are both AAC-LC at 16 kHz mono and 16 kbps: push-to-talk is sent live as `VOICE_FRAME` (`0x29`) bursts, a voice note as a file once recorded.
 
-**[Arti](https://gitlab.torproject.org/tpo/core/arti)**: The Tor Project's Rust Tor client. Airhop embeds it on both platforms from `native/arti/`, as an xcframework on iOS and a JNI library on Android. Off by default; when on, it runs a SOCKS5 listener on loopback that every relay connection is dialed through.
+**[Arti](https://gitlab.torproject.org/tpo/core/arti)**: The Tor Project's Rust Tor client. Airhop embeds it on both platforms, as an xcframework on iOS and a JNI library on Android. Off by default; when on, it runs a SOCKS5 listener on loopback that every relay connection is dialed through.
 
-**[TurboModule](https://reactnative.dev/docs/turbo-native-modules-introduction)**: React Native's native module system. The specs in `src/bridge/` are hand-maintained TypeScript interfaces over the Swift and Kotlin modules, resolved through the interop layer rather than generated by Codegen.
+**[TurboModule](https://reactnative.dev/docs/turbo-native-modules-introduction)**: React Native's native module system. Airhop's specs are hand-maintained TypeScript interfaces over the Swift and Kotlin modules, resolved through the interop layer rather than generated by Codegen.
 
 ## Localization
 
-**[BCP 47](https://www.rfc-editor.org/info/bcp47)**: The standard for language tags (`en`, `pt-BR`, `zh-Hans`). `src/i18n/languages.ts` is keyed on them.
+**[BCP 47](https://www.rfc-editor.org/info/bcp47)**: The standard for language tags (`en`, `pt-BR`, `zh-Hans`). Airhop's language list is keyed on them.
 
-**[CLDR plural category](https://cldr.unicode.org/index/cldr-spec/plural-rules)**: The grammatical number forms a language uses. English has `one` and `other`, Russian four, Arabic six, Chinese only `other`. `tPlural` picks one per call through the rules in `src/i18n/plurals.ts`.
+**[CLDR plural category](https://cldr.unicode.org/index/cldr-spec/plural-rules)**: The grammatical number forms a language uses. English has `one` and `other`, Russian four, Arabic six, Chinese only `other`. `tPlural` picks one per call.
 
 **Endonym**: A language's name in its own script (`فارسی`, `русский`, `简体中文`). What the language picker lists.
 
-**[ICU](https://icu.unicode.org/)**: The Unicode internationalization library behind `Intl`. It backs date, time and number formatting, so `src/utils/format.ts` pins the locale and numbering system to keep output stable across OS versions. Hermes exposes `DateTimeFormat`, `NumberFormat` and `Collator` from it, but not `PluralRules`.
+**[ICU](https://icu.unicode.org/)**: The Unicode internationalization library behind `Intl`. It backs date, time and number formatting, so Airhop's formatters pin the locale and numbering system to keep output stable across OS versions. Hermes exposes `DateTimeFormat`, `NumberFormat` and `Collator` from it, but not `PluralRules`.
 
-**Locale**: A language plus its formatting conventions. In Airhop a locale is a TypeScript module under `src/i18n/locales/`, compiled into the bundle rather than fetched; 35 ship.
+**Locale**: A language plus its formatting conventions. In Airhop a locale is a TypeScript module compiled into the bundle rather than fetched.
 
-**LTR / RTL**: Left-to-right and right-to-left layout. `I18nManager` sets the direction once per process, so switching between them applies on the next launch; layout uses logical properties plus the helpers in `src/i18n/layout.ts`.
+**LTR / RTL**: Left-to-right and right-to-left layout. `I18nManager` sets the direction once per process, so switching between them applies on the next launch; layout uses logical properties (start and end) rather than left and right.
 
-**Translation key**: The identifier a string is looked up by (`chat.dm.clear`). Code holds keys, never sentences; `TranslationKey` is derived from `en.ts`, so an unknown key is a compile error.
+**Translation key**: The identifier a string is looked up by (`chat.dm.clear`). Code holds keys, never sentences; `TranslationKey` is derived from the English catalog, so an unknown key is a compile error.
