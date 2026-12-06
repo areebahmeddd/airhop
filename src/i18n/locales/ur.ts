@@ -279,7 +279,8 @@ export const strings: Strings = {
     "ایک کمرہ جس میں ربط رکھنے والا کوئی بھی شامل ہو سکتا ہے۔ ایک بنائیں، یا جو ربط آپ کو بھیجا گیا اس سے شامل ہوں۔",
   "chat.new.group": "نجی گروپ بنائیں",
   "chat.new.group_label": "نجی گروپ",
-  "chat.new.group_desc": "مخصوص لوگ چنیں۔ 16 تک۔ بلوٹوتھ پر ہی رہتا ہے۔",
+  "chat.new.group_desc":
+    "مخصوص لوگ چنیں۔ 64 تک۔ بلوٹوتھ کے ذریعے، اور انٹرنیٹ آن ہو تو اس کے ذریعے بھی۔",
   "chat.new.place": "geohash سے کسی جگہ جائیں",
   "chat.new.place_label": "کسی جگہ جائیں",
   "chat.new.place_desc": "کسی بھی جگہ کا مقامی چینل اس کے geohash سے کھولیں۔",
@@ -419,7 +420,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "آپ کو {name} سے نکال دیا",
   "chat.group.add_failed": "انہیں شامل نہ کیا جا سکا",
   "chat.group.add_failed_body":
-    "کچھ نہیں بدلا۔ یا تو ابھی ان تک رسائی نہیں، یا گروپ 16 پر بھر چکا ہے، یا آپ اس کے بنانے والے نہیں۔",
+    "کچھ نہیں بدلا۔ یا تو ابھی ان تک رسائی نہیں، یا گروپ 64 پر بھر چکا ہے، یا آپ اس کے بنانے والے نہیں۔",
   "chat.group.remove_failed": "انہیں نکالا نہ جا سکا",
   "chat.group.remove_failed_body":
     "کچھ نہیں بدلا۔ گروپ میں کون ہو گا یہ صرف اس کا بنانے والا بدل سکتا ہے۔",
@@ -427,9 +428,9 @@ export const strings: Strings = {
     "{name} چھوڑیں؟ یہ گروپ آپ نے بنایا ہے، اور صرف بنانے والا ہی ارکان شامل کر سکتا ہے یا نکال سکتا ہے، اس لیے آپ کے چھوڑنے کے بعد کوئی ایسا نہیں کر سکے گا۔ اس کی تاریخ اس آلے سے ہٹا دی جائے گی۔",
   "chat.group.e2ee": "سرے سے سرے تک خفیہ۔ پیغام صرف ارکان پڑھ سکتے ہیں۔",
   "chat.group.cap":
-    "16 تک لوگ، آپ کے چنے ہوئے۔ کوئی دعوتی ربط نہیں، سو کوئی ربط آگے بھیجے جانے سے شامل نہیں ہوتا۔",
-  "chat.group.bluetooth":
-    "صرف بلوٹوتھ۔ حدود سے باہر موجود ارکان کو پیغام تب ملتے ہیں جب وہ لوٹ آئیں۔",
+    "64 تک لوگ، آپ کے چنے ہوئے۔ کوئی دعوتی ربط نہیں، سو کوئی ربط آگے بھیجے جانے سے شامل نہیں ہوتا۔",
+  "chat.group.reach":
+    "بلوٹوتھ کی حد میں موجود ارکان کو پیغام براہ راست ملتے ہیں۔ باقیوں کو انٹرنیٹ آن ہو تو اس کے ذریعے، یا حد میں لوٹنے پر ملتے ہیں۔",
   "chat.group.members_label": "ارکان",
   "chat.group.none_in_range":
     "حدود میں کوئی نہیں۔ گروپ بناتے وقت ارکان کا قریب ہونا ضروری ہے۔",
@@ -602,6 +603,17 @@ export const strings: Strings = {
   "chat.action.forward": "آگے بھیجیں",
   "chat.action.select": "منتخب کریں",
   "chat.select.cancel": "انتخاب منسوخ کریں",
+  "chat.action.reply": "جواب دیں",
+  "chat.action.react": "{emoji} سے ردعمل دیں",
+  "chat.reply.replying_to": "{name} کو جواب دے رہے ہیں",
+  "chat.reply.cancel": "جواب منسوخ کریں",
+  "chat.reply.a11y": "{name} کے جواب میں ({snippet}): {body}",
+  "chat.reply.show_quoted": "اقتباس شدہ پیغام دکھائیں",
+  "chat.reaction.chip": "{emoji} ردعمل",
+  "chat.preview.reaction": "{emoji} سے ردعمل دیا",
+  "chat.preview.ecash": "ecash",
+  "chat.remote_media.body":
+    "bitchat سے شیئر کیا گیا۔ Airhop اسے نہیں کھول سکتا۔",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "کیمرا",
@@ -737,6 +749,10 @@ export const strings: Strings = {
     "نشریاتی منسلکہ پر دستخط ہوتے ہیں مگر وہ خفیہ نہیں ہوتا، اس لیے اسے نجی چینل میں بھیجنا اسے کھلا چھوڑ دیتا جبکہ یہاں کا متن خفیہ ہی رہتا ہے۔",
   "media.blocked.private_group":
     "نشریاتی منسلکہ پر دستخط ہوتے ہیں مگر وہ خفیہ نہیں ہوتا، اس لیے اسے نجی گروپ میں بھیجنا اسے کھلا چھوڑ دیتا جبکہ یہاں کا متن خفیہ ہی رہتا ہے۔",
+  "media.blocked.group_voice":
+    "براہ راست آواز بلوٹوتھ کی حد میں موجود گروپ ممبران تک پہنچتی ہے۔ ابھی اس گروپ کا کوئی بھی حد میں نہیں ہے۔",
+  "media.blocked.group_voice_off":
+    "گروپ میں بات کرنے کے لیے براہ راست آواز درکار ہے، جو بند ہے۔ بلوٹوتھ کی حد میں موجود ممبران تک پہنچنے کے لیے اسے ترتیبات میں آن کریں۔",
   "media.blocked.location_channel":
     "مقامی چینل لوگوں تک انٹرنیٹ سے پہنچتا ہے، اور تصاویر، فائلیں اور صوتی نوٹ بلوٹوتھ سے سفر کرتے ہیں، اس لیے وہ کبھی نہ پہنچتے۔",
 
@@ -843,15 +859,13 @@ export const strings: Strings = {
     "آپ نے یہ ادائیگی اپنے بٹوے میں واپس لے لی، سو یہ نہیں پہنچائی جائے گی",
   "chat.info.about": "تعارف",
   "chat.info.group_desc":
-    "ایک نجی گروپ۔ اسے صرف وہی ارکان پڑھ سکتے ہیں جو بنانے والے نے شامل کیے، اور یہ بلوٹوتھ پر ہی رہتا ہے۔",
+    "ایک نجی گروپ۔ اسے صرف اس کے ارکان پڑھ سکتے ہیں، بلوٹوتھ یا انٹرنیٹ کے ذریعے۔",
   "chat.info.teleported_desc":
     "اس geohash خانے کا عوامی مقامی چینل۔ اس خانے میں موجود ہر شخص، چاہے Airhop پر ہو یا bitchat پر، اسے انٹرنیٹ سے بانٹتا ہے۔ آپ منتقل شدہ ہیں، جسمانی طور پر یہاں نہیں۔",
   "chat.info.custom_desc":
     "اپنا بنایا ہوا چینل۔ نام جاننے والا کوئی بھی Airhop یا bitchat والے کسی بھی آلے سے شامل ہو سکتا ہے۔",
   "chat.info.private_e2ee": "نجی · سرے سے سرے تک خفیہ",
   "chat.info.public_plain": "عوامی · غیر خفیہ",
-  "chat.info.group_privacy":
-    "اس گروپ کو صرف نیچے دکھائے گئے ارکان پڑھ سکتے ہیں۔ پیغام بلوٹوتھ پر ہی رہتے ہیں، سو حدود سے باہر موجود ارکان کو وہ لوٹنے پر ملتے ہیں۔",
   "chat.info.teleport_privacy":
     "ایک جگہ جہاں آپ منتقل ہوئے۔ یہ اس خانے کے سب لوگوں تک انٹرنیٹ سے پہنچتا ہے، اور بلوٹوتھ کی حدود میں کسی تک نہیں۔",
   "chat.info.location_off_privacy":
@@ -955,8 +969,9 @@ export const strings: Strings = {
     "جس کے پاس بھی یہ ہے اس سے اسے ہٹانے کو کہا جائے گا۔ یہ عمل واپس نہیں ہو سکتا۔",
   "chat.notices.permanent": "مستقل",
   "chat.notices.fades_soon": "جلد مٹ جائے گا",
-  "chat.notices.1_day": "1 دن",
-  "chat.notices.3_days": "3 دن",
+  "chat.notices.1_hour": "1 گھنٹہ",
+  "chat.notices.6_hours": "6 گھنٹے",
+  "chat.notices.24_hours": "24 گھنٹے",
   "chat.notices.7_days": "7 دن",
   "chat.notices.fading": "مٹ رہا ہے",
   "chat.notices.scope_geo": "جیو",
@@ -1296,7 +1311,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "npub1… یا 64 حروف کی سولہ عددی Nostr عوامی کلید درج کریں۔",
   "wallet.zap.sent": "nutzap بھیج دیا گیا",
-  "wallet.zap.failed": "zap ناکام",
   "wallet.zap.body":
     "اگر وہ NIP-61 کی nutzap معلومات شائع کرتے ہیں تو ecash ان کی کلید سے بندھ جاتا ہے، سو کوئی اور اسے خرچ نہیں کر سکتا اور اسے واپس بھی نہیں لیا جا سکتا۔ اگر نہیں، تو یہ ایسے ٹوکن کے طور پر جاتا ہے جو واپس لیا جا سکے۔ آپ کو بتا دیا جائے گا کہ کیا ہوا۔",
   "wallet.zap.contact": "{name} کو zap بھیجیں",
@@ -1904,7 +1918,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "واپس جائیں",
   "settings.opens_externally": "{label}، ایپ سے باہر کھلتا ہے",
-  "settings.peer_id": "پیئر شناخت",
   "settings.share_peer_id": "اپنی پیئر شناخت شیئر کریں",
   "settings.share_id_short": "شناخت شیئر کریں",
   "settings.share_app": "Airhop ایپ شیئر کریں",

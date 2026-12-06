@@ -18,6 +18,11 @@ import {
   videoNoteName,
   wireMediaName,
 } from "@core/mesh/wire/file-packet";
+import {
+  encodeReaction,
+  encodeReply,
+  parseReply,
+} from "@core/mesh/wire/message-interaction";
 import { PRIVATE_MESSAGE_MAX_CONTENT_BYTES } from "@core/mesh/wire/noise-payload";
 import { privateMediaStableID } from "@core/mesh/wire/private-media-id";
 import { privateVideoStableID } from "@core/mesh/wire/private-video-id";
@@ -123,7 +128,9 @@ import BottomSheet from "@ui/components/bottom-sheet";
 import CopyGlyph from "@ui/components/copy-glyph";
 import MeshStatusBar from "@ui/components/mesh-status-bar";
 import RelayGlyph from "@ui/components/relay-glyph";
+import SelectCheck, { SELECT_CHECK_SIZE } from "@ui/components/select-check";
 import Toast from "@ui/components/toast";
+import UnreadBadge from "@ui/components/unread-badge";
 import UpperText from "@ui/components/upper-text";
 import { useAnnounce } from "@ui/hooks/use-announce";
 import { useCopy } from "@ui/hooks/use-copy";
@@ -139,6 +146,7 @@ import {
   HIT_SLOP,
   hitSlopFor,
   LineHeight,
+  LONG_PRESS_MS,
   MaxFontScale,
   MIN_TOUCH,
   PRESSED_OPACITY,
@@ -172,8 +180,15 @@ import {
   messageRetentionWindowMs,
   withoutExpired,
 } from "@utils/message-expiry";
-import { messageText, systemRow } from "@utils/message-text";
-import { resolveDisplayName } from "@utils/peer-display-name";
+import { messagePreviewText } from "@utils/message-preview";
+import { reactionTargetID } from "@utils/message-reactions";
+import { messageBody, messageText, systemRow } from "@utils/message-text";
+import { quotedSenderName, resolveDisplayName } from "@utils/peer-display-name";
+import {
+  findQuotedMessage,
+  replyQuote,
+  threadReactions,
+} from "@utils/thread-interactions";
 import {
   resolveLandingSettle,
   resolveThreadScroll,
@@ -273,6 +288,8 @@ import MessageActionSheet from "./message-action-sheet";
 import MessageBubble, { type BubbleAction } from "./message-bubble";
 import MessageInfoSheet from "./message-info-sheet";
 import { NoticesSheet } from "./notices-sheet";
+import ReactionChips from "./reaction-chips";
+import ReplyBanner from "./reply-banner";
 import { activateOnly } from "./screen-reader-actions";
 import SendLocationSheet from "./send-location-sheet";
 import { useAwaitingReceipt } from "./use-awaiting-receipt";
@@ -1386,7 +1403,8 @@ function DocumentAttachment({
 
   return (
     <Pressable
-      style={styles.attachDoc}
+      // No fill of its own on the bubble, so it dims.
+      style={({ pressed }) => [styles.attachDoc, pressed && styles.pressed]}
       onPress={onOpen}
       accessibilityRole="button"
       accessibilityLabel={t("chat.media.open_document", {
@@ -1611,8 +1629,8 @@ function VoiceNoteBubble({
 
   // How long the clip runs. The sender's own figure is authoritative when it is
   // there, but a voice note from bitchat has none: bitchat's file packet has no
-  // duration field, so those arrived reading 0:00. The player knows the real
-  // answer once the file is loaded, which covers every source.
+  // duration field. The player knows the real answer once the file is loaded,
+  // which covers every source.
   const totalSecs =
     durationMs > 0
       ? Math.round(durationMs / 1000)
@@ -1629,8 +1647,8 @@ function VoiceNoteBubble({
   const progress =
     status.duration > 0 ? Math.min(1, status.currentTime / status.duration) : 0;
 
-  // Tap anywhere on the bars to jump there, the same gesture bitchat supports
-  // and the one people expect from a voice note. Deliberately a tap and not a
+  // Tap anywhere on the bars to jump there, the gesture people expect from a
+  // voice note. Deliberately a tap and not a
   // drag: these bubbles live inside a scrolling list, and a scrubber that
   // swallows vertical movement would make the thread feel stuck. The row is
   // held left to right, as the trimmer's strip is, because `locationX` is
@@ -1798,6 +1816,28 @@ function VoiceWave({
         />
       ))}
     </View>
+  );
+}
+
+// A DM quote may spend at most half the message, so a reply always has room
+// to say something.
+const DM_QUOTE_MAX_BYTES = Math.floor(PRIVATE_MESSAGE_MAX_CONTENT_BYTES / 2);
+
+// What a quote of this row reads as: its one-line preview, a photo or a voice
+// note by its label. It crosses the wire, so it leaves without isolates.
+function quotePreviewText(row: ChatMessage): string {
+  return stripIsolates(messagePreviewText(row));
+}
+
+// Reactions go on somebody's words. Not on a row Airhop wrote, a live stream
+// still in progress, or a payment, where a stray tap would read as an answer
+// to money.
+function canReactTo(row: ChatMessage): boolean {
+  return (
+    row.isSystem !== true &&
+    row.systemKey === undefined &&
+    row.liveVideo === undefined &&
+    !mayContainToken(row.text)
   );
 }
 
@@ -2156,6 +2196,11 @@ export default function MessageThread({
   // text is selected, null for the end of the draft. Tracked only while the
   // draft holds an "@", so other typing does not render the thread twice a key.
   const [caret, setCaret] = useState<number | "range" | null>(null);
+  // The message the next send answers. Kept with its channel so a target from
+  // another conversation can never leak into this one.
+  const [replyTo, setReplyTo] = useState<ChatMessage | null>(null);
+  const replyTarget =
+    replyTo !== null && replyTo.channel === channel ? replyTo : null;
 
   // @-mention suggestions. Who can be tagged depends on the thread: a group's
   // roster, a location cell's active participants, or a channel's nearby peers.
@@ -2538,6 +2583,9 @@ export default function MessageThread({
     string | null
   >(null);
   const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // The message a scroll is headed for, with the retries left once the list
+  // has to render its way there: a search result, a pin or a quoted message.
+  const scrollTargetRef = useRef<{ id: string; retries: number } | null>(null);
   const prevScrollTrigger = useRef(targetMessageTrigger ?? 0);
 
   useEffect(() => {
@@ -2562,7 +2610,8 @@ export default function MessageThread({
   const expiryClock =
     retentionWindowMs > 0 || channel.startsWith("dm:") ? peerClock : 0;
   const awaitingReceipt = useAwaitingReceipt();
-  const msgs = useMemo(() => {
+  // Every row the thread may show, reaction rows included.
+  const threadMsgs = useMemo(() => {
     const all = withoutExpired(
       messages[channel] ?? [],
       expiryClock,
@@ -2585,6 +2634,39 @@ export default function MessageThread({
     retentionWindowMs,
     awaitingReceipt,
   ]);
+  // Reactions draw as chips under the message they name, never as rows of
+  // their own, so the list is the thread less every reaction.
+  const reactionSummary = useMemo(
+    () => threadReactions(threadMsgs),
+    [threadMsgs],
+  );
+  const msgs = useMemo(
+    () =>
+      reactionSummary.hiddenMessageIDs.size === 0
+        ? threadMsgs
+        : threadMsgs.filter((m) => !reactionSummary.hiddenMessageIDs.has(m.id)),
+    [threadMsgs, reactionSummary],
+  );
+  // The message each reply quotes, where the thread still holds it. A quote
+  // whose original has aged out or was never here is drawn but not tappable,
+  // so a tap never lands on nothing.
+  const quotedTargets = useMemo(() => {
+    const targets = new Map<string, string>();
+    msgs.forEach((m, index) => {
+      if (m.systemKey !== undefined) return;
+      const parsed = parseReply(m.text);
+      if (parsed === null) return;
+      const target = findQuotedMessage(
+        msgs,
+        index,
+        parsed,
+        quotePreviewText,
+        quotedSenderName,
+      );
+      if (target !== null) targets.set(m.id, target.id);
+    });
+    return targets;
+  }, [msgs]);
   // A token under an uncached keyset reads from its metadata until the fetch
   // updates `mints` and it decodes in full.
   useEffect(() => {
@@ -2626,8 +2708,8 @@ export default function MessageThread({
   // Recomputed on the peer clock so it appears without needing the thread
   // reopened; the value changes once a week at most, so the cost is a compare.
   const unconfirmedFrom = useMemo(
-    () => (isDM ? unconfirmedSince(msgs, peerClock) : null),
-    [isDM, msgs, peerClock],
+    () => (isDM ? unconfirmedSince(threadMsgs, peerClock) : null),
+    [isDM, threadMsgs, peerClock],
   );
 
   // The live selection, narrowed to messages actually in this thread. Derived
@@ -2707,7 +2789,7 @@ export default function MessageThread({
       // Opening the thread also acknowledges any ring waiting in it.
       getMeshService()?.acknowledgeRingsIn(channel, peerID);
     }
-  }, [isDM, channel, msgs, present]);
+  }, [isDM, channel, threadMsgs, present]);
 
   // Where the reader is in the thread. Refs, not state: these are read inside
   // scroll handlers on every frame and must never themselves cause a render.
@@ -2736,10 +2818,11 @@ export default function MessageThread({
   const ownSendRef = useRef(false);
   // The one piece of it the UI needs, so the jump-to-latest pill can appear.
   const [showJumpToLatest, setShowJumpToLatest] = useState(false);
-  // msgs.length when the reader last left the end, so the pill can say how many
-  // messages have arrived while they were reading back. Null while they are at
-  // the end, where nothing is waiting by definition.
-  const [awayAtCount, setAwayAtCount] = useState<number | null>(null);
+  // The newest message when the reader last left the end, so the pill can say
+  // how many have arrived while they were reading back. An ID, not a count: a
+  // full thread trims one row for each that arrives, so its length stays put.
+  // Null while they are at the end, where nothing is waiting by definition.
+  const [awayAfterID, setAwayAfterID] = useState<string | null>(null);
 
   function handleListScroll(e: NativeSyntheticEvent<NativeScrollEvent>): void {
     const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
@@ -2759,17 +2842,22 @@ export default function MessageThread({
     // Mark where they left, once, and forget it the moment they are back. Only
     // the first step away counts: re-marking on every scroll event while they
     // read would keep resetting the tally to zero.
-    setAwayAtCount((at) => {
+    setAwayAfterID((at) => {
       if (atBottom) return null;
-      return at ?? msgs.length;
+      return at ?? msgs[msgs.length - 1]?.id ?? "";
     });
   }
 
-  // How many messages have arrived since the reader left the end. Clamped at
-  // zero so history trimming, which shortens the list without anything new
-  // arriving, cannot show a negative tally.
+  // How many messages have arrived since the reader left the end: everything
+  // after the marker, or the whole list once the marker has been trimmed out.
+  const awayIndex =
+    awayAfterID === null ? -1 : msgs.findIndex((m) => m.id === awayAfterID);
   const newWhileAway =
-    awayAtCount === null ? 0 : Math.max(0, msgs.length - awayAtCount);
+    awayAfterID === null
+      ? 0
+      : awayIndex === -1
+        ? msgs.length
+        : msgs.length - 1 - awayIndex;
 
   // Take the reader to their own message.
   //
@@ -2785,7 +2873,7 @@ export default function MessageThread({
     // read the stale "scrolled away" position and decline to follow it down.
     atBottomRef.current = true;
     setShowJumpToLatest(false);
-    setAwayAtCount(null);
+    setAwayAfterID(null);
   }
 
   // Confirm the landing once the list stops resizing under it, then give the
@@ -2831,7 +2919,7 @@ export default function MessageThread({
   const jumpToLatest = useCallback((): void => {
     atBottomRef.current = true;
     setShowJumpToLatest(false);
-    setAwayAtCount(null);
+    setAwayAfterID(null);
     listRef.current?.scrollToEnd({ animated: true });
   }, []);
 
@@ -2887,6 +2975,7 @@ export default function MessageThread({
       // Being sent to a message ends the landing: the reader is looking at a
       // specific point in the thread now, so nothing may pull them off it.
       landingRef.current = false;
+      scrollTargetRef.current = { id, retries: 3 };
       listRef.current?.scrollToIndex({
         index,
         animated: true,
@@ -3011,13 +3100,31 @@ export default function MessageThread({
   // shape for a hard protocol limit: the text is already written, and the only
   // thing left to say is "delete some of that". This is what `maxLength` would
   // do if it could count bytes.
-  const draftBudget = isDM ? PRIVATE_MESSAGE_MAX_CONTENT_BYTES : null;
+  //
+  // A reply's quote rides in the same message, so it spends from the same
+  // budget. In a DM it may take at most half, cutting its snippet first, so a
+  // reply always has room to say something.
+  //
+  // Worked out per render rather than memoized: the snippet is the preview in
+  // the language being read, as bitchat sends it, so it follows a switch.
+  const quote =
+    replyTarget === null
+      ? null
+      : replyQuote(
+          quotedSenderName(replyTarget),
+          quotePreviewText(replyTarget),
+          isDM ? DM_QUOTE_MAX_BYTES : undefined,
+        );
+  const quotePrefix = quote?.prefix ?? "";
+  const draftBudget = isDM
+    ? PRIVATE_MESSAGE_MAX_CONTENT_BYTES - utf8ByteLength(quotePrefix)
+    : null;
   const publicRoom = isPublicRoom(channel, isPrivate);
   const draftLeft =
     draftBudget !== null
       ? draftBudget - utf8ByteLength(draft)
       : publicRoom
-        ? publicCharsLeft(draft)
+        ? publicCharsLeft(quotePrefix + draft)
         : null;
 
   // Only near the end. An always-on counter turns a one-line reply into a
@@ -3028,7 +3135,11 @@ export default function MessageThread({
 
   function clampDraft(text: string): string {
     if (draftBudget !== null) return truncateToUtf8Bytes(text, draftBudget);
-    return publicRoom ? clampPublicText(text) : text;
+    // Clamped with the quote in front, then the quote comes back off: the
+    // limit is the whole message's.
+    return publicRoom
+      ? clampPublicText(quotePrefix + text).slice(quotePrefix.length)
+      : text;
   }
 
   function handleDraftChange(next: string): void {
@@ -3091,15 +3202,18 @@ export default function MessageThread({
       // turns it into a line in their own (`inboundText`).
       const text = screenshotNotice(localNickname);
       const service = getMeshService();
+      // A group with no key (an invite not yet joined, or one we were removed
+      // from) seals nothing, so nobody was told.
+      let told = tellsPeersOnScreenshot;
       if (service && tellsPeersOnScreenshot) {
         if (isDM) {
           service.sendDm(channel.slice(3), text);
         } else if (isGroup) {
-          service.sendGroupMessage(
+          told = service.sendGroupMessage(
             channel.slice("group:".length),
             text,
             newMessageId(),
-          );
+          ).sealed;
         } else {
           // Private channel: sealed under the channel key, so this reaches
           // holders of the invite link and nobody else in radio range.
@@ -3108,7 +3222,7 @@ export default function MessageThread({
       }
       // Say which of the two happened. Claiming the room was told when it was
       // not is the same class of mistake as the broadcast itself.
-      const screenshotKey = tellsPeersOnScreenshot
+      const screenshotKey = told
         ? "chat.screenshot.you_took"
         : "chat.screenshot.you_took_private";
       addMessage({
@@ -3132,7 +3246,7 @@ export default function MessageThread({
           ? t("chat.screenshot.notified_dm", {
               name: resolveDisplayName(channel.slice(3)),
             })
-          : tellsPeersOnScreenshot
+          : told
             ? t("chat.screenshot.notified")
             : t("chat.screenshot.not_notified"),
         icon: "camera",
@@ -3242,6 +3356,19 @@ export default function MessageThread({
       // again rather than refuse: the emote is decoration, and a trimmed trout
       // beats a message that encodes to null and vanishes.
       text = clampDraft(emote.text);
+    } else if (replyTarget !== null) {
+      // An emote is matched by its exact shape on arrival, so only plain text
+      // carries a quote. Clamped again: the target may have been picked after
+      // the draft was written to a budget that had no quote in it. A name too
+      // long to quote in a DM leaves the reply as plain text.
+      if (quote !== null && quote.snippet.length > 0) {
+        text = encodeReply(
+          quotedSenderName(replyTarget),
+          quote.snippet,
+          clampDraft(text),
+        );
+      }
+      setReplyTo(null);
     }
     // At most one message is ever held: commit the previous one first.
     commitHeld();
@@ -3295,8 +3422,27 @@ export default function MessageThread({
     setHeldMessage(null);
     useChatStore.getState().removeMessage(pending.msg.channel, pending.msg.id);
     // Only pull the recalled text back into the input when it is empty, so an
-    // undo never clobbers a new message the user has started typing since.
-    if (draft.trim().length === 0) setDraft(pending.msg.text);
+    // undo never clobbers a new message the user has started typing since. A
+    // reply comes back as its body, with its target picked again when the
+    // thread still holds it.
+    if (draft.trim().length === 0) {
+      const reply = parseReply(pending.msg.text);
+      setDraft(reply?.body ?? pending.msg.text);
+      if (reply !== null) {
+        // Searched from the recalled row, which this render still lists, so
+        // it can never be taken for its own quote.
+        const at = msgs.findIndex((m) => m.id === pending.msg.id);
+        setReplyTo(
+          findQuotedMessage(
+            msgs,
+            at === -1 ? msgs.length : at,
+            reply,
+            quotePreviewText,
+            quotedSenderName,
+          ),
+        );
+      }
+    }
   }
 
   // Flush a held message when the thread unmounts, so leaving a chat still sends
@@ -3726,6 +3872,9 @@ export default function MessageThread({
     // A stream still running has nothing to send yet; its recording, once it
     // ends, forwards like any video.
     if (source.liveVideo !== undefined) return false;
+    // A forward is a message of its own, not a reply in a thread that may not
+    // hold the original, so the quote header stays behind.
+    const body = messageBody(source);
     if (source.attachment) {
       // Attachments live in a cache that retention, the received-media quota
       // and Clear all empty. The bubble already says the file is gone; say the
@@ -3741,7 +3890,7 @@ export default function MessageThread({
         void sendVideoAttachment(source.attachment, "forward", {
           targetChannel,
           forwarded: true,
-          caption: source.text || undefined,
+          caption: body || undefined,
         });
         return true;
       }
@@ -3758,7 +3907,7 @@ export default function MessageThread({
         {
           targetChannel,
           forwarded: true,
-          caption: source.text || undefined,
+          caption: body || undefined,
           sizeBytes: source.attachment.sizeBytes,
         },
       );
@@ -3769,7 +3918,7 @@ export default function MessageThread({
     // forwardTextFits.
     const sealed =
       useChatStore.getState().channelKeys[targetChannel] !== undefined;
-    if (!forwardTextFits(targetChannel, source.text, sealed)) {
+    if (!forwardTextFits(targetChannel, body, sealed)) {
       showAlert(
         t("chat.forward.cant_send_here"),
         t(
@@ -3785,7 +3934,7 @@ export default function MessageThread({
       channel: targetChannel,
       senderID: localPeerID,
       senderNickname: localNickname,
-      text: source.text,
+      text: body,
       timestampMs: Date.now(),
       isMine: true,
       forwarded: true,
@@ -3845,6 +3994,67 @@ export default function MessageThread({
   function handleLongPressMessage(item: ChatMessage): void {
     setActionSheet(item);
   }
+
+  // A reaction is an ordinary message in the same conversation, sent at once:
+  // an undo window would hold a row nobody can see. Sending the same one again
+  // is how it is taken back.
+  function sendReaction(target: ChatMessage, emoji: string): void {
+    const msg: ChatMessage = {
+      id: newMessageId(),
+      channel: target.channel,
+      senderID: localPeerID,
+      senderNickname: localNickname,
+      text: encodeReaction(emoji, reactionTargetID(target)),
+      timestampMs: Date.now(),
+      isMine: true,
+      status: "sending",
+    };
+    useChatStore.getState().addChannel(target.channel);
+    addMessage(msg);
+    transmit(msg);
+  }
+
+  // Focus waits for the action sheet to leave: a modal still on screen holds
+  // the window's focus, and the keyboard would not come up under it.
+  function startReply(target: ChatMessage): void {
+    setReplyTo(target);
+    scheduleSheetHandoff(() => composerRef.current?.focus());
+  }
+
+  // Back from the reply to what it quotes.
+  function jumpToQuoted(reply: ChatMessage): void {
+    const targetID = quotedTargets.get(reply.id);
+    if (targetID !== undefined) scrollToMessage(targetID);
+  }
+
+  // The emoji this user already has on a message, which the palette shows as
+  // chosen.
+  function ownReactionsOn(
+    row: ChatMessage | null,
+  ): ReadonlySet<string> | undefined {
+    if (row === null) return undefined;
+    const chips = reactionSummary.reactionsByMessageID.get(row.id);
+    if (chips === undefined) return undefined;
+    return new Set(
+      chips.filter((c) => c.includesCurrentUser).map((c) => c.emoji),
+    );
+  }
+
+  // A memoized bubble keeps the callbacks of the render it last drew, so these
+  // go through a ref to the latest rather than capture a stale thread.
+  const interactionRef = useRef({ sendReaction, jumpToQuoted });
+  useEffect(() => {
+    interactionRef.current = { sendReaction, jumpToQuoted };
+  });
+  const handleReact = useCallback(
+    (item: ChatMessage, emoji: string) =>
+      interactionRef.current.sendReaction(item, emoji),
+    [],
+  );
+  const handlePressQuote = useCallback(
+    (item: ChatMessage) => interactionRef.current.jumpToQuoted(item),
+    [],
+  );
 
   function handlePressSender(item: ChatMessage): void {
     setSenderInfoTarget({
@@ -4213,6 +4423,9 @@ export default function MessageThread({
     durationMs: number,
     burstIDHex: string,
   ): Promise<void> {
+    // A group burst is heard live by the members in range and kept nowhere: a
+    // group carries no attachments, which would go out signed but unsealed.
+    if (isGroup) return;
     try {
       // Named after the burst it is a recording of, in bitchat's
       // `voice_<16 hex>` shape.
@@ -4221,10 +4434,9 @@ export default function MessageThread({
       // listener already has on screen. bitchat matches the two by burst ID and
       // swaps the finished audio into the existing row; a name it cannot parse
       // matches nothing, and the same few seconds of speech arrive twice: once
-      // as the burst they heard, once as a note repeating it. See
-      // ChatLiveVoiceCoordinator.burstID(fromVoiceFileName:) in bitchat-ios and
-      // LiveVoiceManager.burstIDFromVoiceFileName in bitchat-android; both take the
-      // 16 characters after `voice_` and require every one of them to be hex.
+      // as the burst they heard, once as a note repeating it. bitchat-ios and
+      // bitchat-android both take the 16 characters after `voice_` and require
+      // every one of them to be hex.
       //
       // The extension stays `.aac`, because that is what the bytes are: a live
       // burst finalizes as ADTS AAC, not an MP4 container. Only the stem is
@@ -4359,6 +4571,11 @@ export default function MessageThread({
 
     const service = getMeshService();
     const canGoLive = service?.canSendLiveVoice(channel) === true;
+    // A group carries live voice only, never a note: nothing to fall back to.
+    if (!canGoLive && isGroup) {
+      setIsPTTActive(false);
+      return false;
+    }
     if (!canGoLive) {
       // A microphone that never opened leaves the button armed and red with
       // nothing behind it until the finger lifts. The permission itself is
@@ -4465,6 +4682,12 @@ export default function MessageThread({
     }
     // Live was offered and could not start. Fall back rather than dropping the
     // press: the user held the button and expects to have said something.
+    // Except in a group, which takes no note.
+    if (isGroup) {
+      await releaseAudioSession();
+      setIsPTTActive(false);
+      return false;
+    }
     const started = await startRecording(hold);
     if (!started) setIsPTTActive(false);
     return started;
@@ -4973,6 +5196,24 @@ export default function MessageThread({
     const timer = setInterval(sample, LIVE_AVAILABILITY_POLL_MS);
     return () => clearInterval(timer);
   }, [channel, liveVoiceEnabled]);
+  // The mic in a group is live voice alone, sealed to each member in range, so
+  // it is offered exactly while that can go out; media stays off there.
+  const micAllowed = mediaAllowed || (isGroup && liveAvailable);
+  function explainMicBlocked(): void {
+    // A group carries no voice notes, so the mic there is live voice or nothing.
+    if (isGroup) {
+      showAlert(
+        t("chat.thread.not_available"),
+        t(
+          liveVoiceEnabled
+            ? "media.blocked.group_voice"
+            : "media.blocked.group_voice_off",
+        ),
+      );
+      return;
+    }
+    explainMediaBlocked();
+  }
 
   // Inbound bursts only make sound while THIS conversation is what the user is
   // looking at, with the app in front of them. The service compares the burst's
@@ -5749,18 +5990,11 @@ export default function MessageThread({
             color={Colors.textPrimary}
           />
           {!selecting && backUnreadCount > 0 && (
-            <View
+            <UnreadBadge
+              count={backUnreadCount}
+              variant="ring"
               style={styles.backBadge}
-              importantForAccessibility="no-hide-descendants"
-              accessibilityElementsHidden
-            >
-              <Text
-                style={styles.backBadgeText}
-                maxFontSizeMultiplier={MaxFontScale.badge}
-              >
-                {backUnreadCount > 99 ? "99+" : String(backUnreadCount)}
-              </Text>
-            </View>
+            />
           )}
         </Pressable>
 
@@ -5830,7 +6064,10 @@ export default function MessageThread({
             without opening the info sheet. */}
         {isMeshDM && !dmWithRelay && !selecting && dmTimerDays > 0 && (
           <Pressable
-            style={styles.headerAction}
+            style={({ pressed }) => [
+              styles.headerAction,
+              pressed && styles.headerActionPressed,
+            ]}
             onPress={() => setPickingTimer(true)}
             hitSlop={hitSlopFor(HEADER_ICON_SIZE)}
             accessibilityRole="button"
@@ -5848,7 +6085,10 @@ export default function MessageThread({
         {!isDM && !isGroup && !selecting && (
           <View style={styles.headerActions}>
             <Pressable
-              style={styles.headerAction}
+              style={({ pressed }) => [
+                styles.headerAction,
+                pressed && styles.headerActionPressed,
+              ]}
               onPress={openNotices}
               hitSlop={hitSlopFor(HEADER_ICON_SIZE)}
               accessibilityRole="button"
@@ -5869,7 +6109,10 @@ export default function MessageThread({
                 only way in. */}
             {isPrivate && (
               <Pressable
-                style={styles.headerAction}
+                style={({ pressed }) => [
+                  styles.headerAction,
+                  pressed && styles.headerActionPressed,
+                ]}
                 onPress={handleInvite}
                 hitSlop={hitSlopFor(HEADER_ICON_SIZE)}
                 accessibilityRole="button"
@@ -5943,9 +6186,16 @@ export default function MessageThread({
             // every received bubble only repeats it, and would repeat whatever
             // name the message was stored under rather than the current one.
             const showAvatar = !item.isMine && !isDM;
+            // A run also restarts after a date line, a system row or an
+            // emote, so the bubble under one still says who wrote it.
+            const prev = index === 0 ? undefined : msgs[index - 1];
             const isFirstFromSender =
-              index === 0 ||
-              (msgs[index - 1]?.senderID ?? "") !== item.senderID;
+              prev === undefined ||
+              prev.senderID !== item.senderID ||
+              prev.isSystem === true ||
+              (prev.attachment === undefined &&
+                emoteLine(prev.text, prev.senderNickname) !== null) ||
+              needsDateSeparator(index);
             // Only rows this phone wrote render as a system row, never text
             // sniffed here. A peer's screenshot notice is one of them only
             // because `inboundText` matched it exactly, naming its sender, when
@@ -5969,7 +6219,10 @@ export default function MessageThread({
                     </View>
                   )}
                   <Pressable
-                    style={styles.systemRow}
+                    style={({ pressed }) => [
+                      styles.systemRow,
+                      pressed && styles.pressed,
+                    ]}
                     onPress={isUrgentNotice ? openNotices : undefined}
                     disabled={!isUrgentNotice}
                     accessibilityRole={isUrgentNotice ? "button" : undefined}
@@ -5994,6 +6247,11 @@ export default function MessageThread({
                 ? emoteLine(item.text, item.senderNickname)
                 : null;
             if (emote !== null) {
+              // A bitchat peer can react to an emote like any message, so its
+              // chips show, centered under the line.
+              const emoteReactions = reactionSummary.reactionsByMessageID.get(
+                item.id,
+              );
               return (
                 <View>
                   {needsDateSeparator(index) && (
@@ -6005,9 +6263,63 @@ export default function MessageThread({
                       <View style={styles.dateLine} />
                     </View>
                   )}
-                  <View style={styles.systemRow}>
+                  {/* A message like any other: held for its menu, so it can be
+                      reacted to, replied to, or its sender blocked. */}
+                  <Pressable
+                    style={[
+                      styles.systemRow,
+                      selecting && styles.emoteRowSelecting,
+                    ]}
+                    onPress={selecting ? () => toggleSelected(item) : undefined}
+                    onLongPress={() => {
+                      held();
+                      if (selecting) toggleSelected(item);
+                      else handleLongPressMessage(item);
+                    }}
+                    delayLongPress={LONG_PRESS_MS}
+                    accessibilityRole={selecting ? "checkbox" : undefined}
+                    accessibilityState={
+                      selecting
+                        ? { checked: selectedIds.has(item.id) }
+                        : undefined
+                    }
+                    // While selecting, a tap toggles the row and the menu waits.
+                    accessibilityActions={
+                      selecting
+                        ? undefined
+                        : [
+                            {
+                              name: "longpress",
+                              label: T("chat.bubble.more_options"),
+                            },
+                          ]
+                    }
+                    onAccessibilityAction={
+                      selecting ? undefined : () => handleLongPressMessage(item)
+                    }
+                  >
+                    {selecting && (
+                      <SelectCheck
+                        selected={selectedIds.has(item.id)}
+                        style={styles.emoteCheck}
+                      />
+                    )}
                     <Text style={styles.emoteText}>{emote}</Text>
-                  </View>
+                  </Pressable>
+                  {emoteReactions !== undefined &&
+                    emoteReactions.length > 0 && (
+                      <View style={styles.emoteReactions}>
+                        <ReactionChips
+                          reactions={emoteReactions}
+                          isMine={false}
+                          onToggle={
+                            selecting
+                              ? undefined
+                              : (emoji) => handleReact(item, emoji)
+                          }
+                        />
+                      </View>
+                    )}
                 </View>
               );
             }
@@ -6017,8 +6329,10 @@ export default function MessageThread({
             const tokens = mayContainToken(item.text)
               ? findChatTokens(item.text, keysetRefs)
               : [];
+            // A reply's quote is not part of what it pays.
+            const body = parseReply(item.text)?.body ?? item.text;
             const isPureToken =
-              tokens.length > 0 && tokens[0]!.raw.trim() === item.text.trim();
+              tokens.length > 0 && tokens[0]!.raw.trim() === body.trim();
 
             // What the render props below will draw for this row beyond the
             // message itself; see MessageBubble's `renderState`. `claimingToken`
@@ -6077,6 +6391,12 @@ export default function MessageThread({
                   onRetry={handleRetryMessage}
                   onPressSender={isDM ? handlePressDMSender : handlePressSender}
                   highlighted={item.id === highlightedMessageId}
+                  reactions={reactionSummary.reactionsByMessageID.get(item.id)}
+                  onReact={canReactTo(item) ? handleReact : undefined}
+                  onPressQuote={
+                    quotedTargets.has(item.id) ? handlePressQuote : undefined
+                  }
+                  showRemoteMedia={isDM || isGroup}
                 />
               </View>
             );
@@ -6130,13 +6450,19 @@ export default function MessageThread({
           onScrollToIndexFailed={(info) => {
             // Bubble heights vary (attachments/tokens/multi-line text), so
             // scrollToIndex can fail before layout has measured that far.
-            // Jump to the estimated offset, then retry once layout catches up.
+            // Jump to the estimated offset, then retry once layout catches up,
+            // a few times at most: each jump renders the rows around it, so
+            // the estimate closes in.
+            const target = scrollTargetRef.current;
+            if (target === null || target.retries <= 0) return;
+            target.retries--;
             listRef.current?.scrollToOffset({
               offset: info.averageItemLength * info.index,
               animated: false,
             });
             setTimeout(() => {
-              const index = msgs.findIndex((m) => m.id === targetMessageId);
+              if (scrollTargetRef.current !== target) return;
+              const index = msgs.findIndex((m) => m.id === target.id);
               if (index !== -1) {
                 listRef.current?.scrollToIndex({
                   index,
@@ -6169,7 +6495,10 @@ export default function MessageThread({
             since, because that count is the reason to take the trip. */}
         {showJumpToLatest && msgs.length > 0 && (
           <Pressable
-            style={styles.jumpToLatest}
+            style={({ pressed }) => [
+              styles.jumpToLatest,
+              pressed && styles.jumpToLatestPressed,
+            ]}
             onPress={jumpToLatest}
             hitSlop={hitSlopFor(JUMP_BUTTON_SIZE)}
             accessibilityRole="button"
@@ -6181,18 +6510,11 @@ export default function MessageThread({
           >
             <Feather name="chevron-down" size={20} color={Colors.textPrimary} />
             {newWhileAway > 0 && (
-              <View
+              <UnreadBadge
+                count={newWhileAway}
+                variant="ring"
                 style={styles.jumpBadge}
-                importantForAccessibility="no-hide-descendants"
-                accessibilityElementsHidden
-              >
-                <Text
-                  style={styles.jumpBadgeText}
-                  maxFontSizeMultiplier={MaxFontScale.badge}
-                >
-                  {newWhileAway > 99 ? "99+" : String(newWhileAway)}
-                </Text>
-              </View>
+              />
             )}
           </Pressable>
         )}
@@ -6648,11 +6970,23 @@ export default function MessageThread({
       {/* The compose row and the recording bar under it, measured as one: a
           video note's camera stops above both. */}
       <View onLayout={(e) => setComposeAreaHeight(e.nativeEvent.layout.height)}>
+        {!selecting && !invitePending && replyTarget !== null && (
+          <ReplyBanner
+            name={replyTarget.senderNickname}
+            snippet={quote?.snippet ?? ""}
+            onDismiss={() => setReplyTo(null)}
+          />
+        )}
         {!selecting && invitePending && (
           <GroupInviteBar channel={channel} onDeclined={onBack} />
         )}
         {!selecting && !invitePending && (
-          <View style={styles.composeBar}>
+          <View
+            style={[
+              styles.composeBar,
+              replyTarget !== null && styles.composeBarUnderBanner,
+            ]}
+          >
             {/* Attach. Always present, grayed where media cannot be delivered, so
             the bar keeps its shape and the reason is one tap away. */}
             <Pressable
@@ -6718,12 +7052,12 @@ export default function MessageThread({
               >
                 <Feather name="arrow-up" size={18} color={Colors.textInverse} />
               </Pressable>
-            ) : !mediaAllowed ? (
+            ) : !micAllowed ? (
               // Voice is media, so it is off wherever attachments are, and it says
               // so the same way rather than leaving a gap in the bar.
               <Pressable
                 style={[styles.pttButton, styles.composeDisabled]}
-                onPress={explainMediaBlocked}
+                onPress={explainMicBlocked}
                 hitSlop={hitSlopFor(COMPOSE_BUTTON_SIZE)}
                 accessibilityRole="button"
                 accessibilityLabel={T("chat.voice.unavailable")}
@@ -6734,9 +7068,12 @@ export default function MessageThread({
             ) : (
               // PTT button: hold to talk, slide back to cancel. The video note
               // sits beside it while nothing is being said.
-              mediaAllowed && (
+              micAllowed && (
                 <>
-                  {!isRecording && !isTalkingLive && videoNote.button}
+                  {mediaAllowed &&
+                    !isRecording &&
+                    !isTalkingLive &&
+                    videoNote.button}
                   <GestureDetector gesture={talkGesture}>
                     {/* A padded wrapper, not `hitSlop`: gesture handlers ignore
                     it, so the 44pt target must be a real view. The negative
@@ -7218,7 +7555,7 @@ export default function MessageThread({
           // it hands over the previous language after a switch. Stripped because
           // a clipboard is somewhere else's input. A message carrying an ecash
           // token is a bearer secret like the wallet's.
-          const text = stripIsolates(messageText(actionSheet));
+          const text = stripIsolates(messageBody(actionSheet));
           void (
             mayContainToken(text)
               ? copySecret(text)
@@ -7240,6 +7577,17 @@ export default function MessageThread({
           const target = actionSheet;
           if (target) setPickedIds(new Set([target.id]));
         }}
+        onReply={
+          actionSheet !== null && actionSheet.isSystem !== true
+            ? () => startReply(actionSheet)
+            : undefined
+        }
+        onReact={
+          actionSheet !== null && canReactTo(actionSheet)
+            ? (emoji) => sendReaction(actionSheet, emoji)
+            : undefined
+        }
+        ownReactions={ownReactionsOn(actionSheet)}
         onBlock={
           actionSheet !== null &&
           publicRoom &&
@@ -7325,22 +7673,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       position: "absolute",
       top: 0,
       end: 0,
-      minWidth: 16,
-      height: 16,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: 3,
-      borderWidth: 1.5,
-      borderColor: Colors.bg,
-    },
-    backBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontVariant: ["tabular-nums"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-      lineHeight: LineHeight["2xsTight"],
     },
     headerCenter: {
       flex: 1,
@@ -7358,18 +7690,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontSize: FontSize.xs,
       color: Colors.textMuted,
     },
-    encryptedBadge: {
-      backgroundColor: Colors.surfaceRaised,
-      borderRadius: Radius.sm,
-      paddingHorizontal: 5,
-      paddingVertical: Spacing["2xs"],
-    },
-    encryptedBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textMuted,
-      letterSpacing: 0.5,
-    },
     headerActions: {
       flexDirection: "row",
       alignItems: "center",
@@ -7383,6 +7703,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       justifyContent: "center",
       backgroundColor: Colors.surfaceRaised,
     },
+    headerActionPressed: { backgroundColor: Colors.surfacePressed },
     headerDmId: {
       flexDirection: "row",
       alignItems: "center",
@@ -7401,6 +7722,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     listFooter: {
       height: Spacing.sm,
     },
+    pressed: { opacity: PRESSED_OPACITY },
     jumpToLatest: {
       position: "absolute",
       end: Spacing.base,
@@ -7415,26 +7737,11 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       justifyContent: "center",
       ...Shadow.medium,
     },
+    jumpToLatestPressed: { backgroundColor: Colors.surfacePressed },
     jumpBadge: {
       position: "absolute",
       top: -2,
       end: -2,
-      minWidth: 16,
-      height: 16,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: 3,
-      borderWidth: 1.5,
-      borderColor: Colors.bg,
-    },
-    jumpBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontVariant: ["tabular-nums"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-      lineHeight: LineHeight["2xsTight"],
     },
     dateSeparator: {
       flexDirection: "row",
@@ -7452,6 +7759,13 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.textMuted,
       letterSpacing: 0.4,
     },
+    emoteReactions: { alignItems: "center" },
+    // The check sits at the leading edge, in the bubbles' column, and the
+    // centered line keeps clear of it on both sides.
+    emoteRowSelecting: {
+      paddingHorizontal: SELECT_CHECK_SIZE + Spacing.sm,
+    },
+    emoteCheck: { position: "absolute", start: 0 },
     systemRow: {
       flexDirection: "row",
       alignItems: "center",
@@ -7595,6 +7909,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       gap: Spacing.sm,
       backgroundColor: Colors.bg,
     },
+    // The reply banner above carries the top edge for both.
+    composeBarUnderBanner: { borderTopWidth: 0 },
     nearbyOnlyRow: {
       flexDirection: "row",
       alignItems: "center",
@@ -7861,16 +8177,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     attachImagePlaceholderText: {
       fontSize: FontSize.sm,
       color: Colors.textMuted,
-    },
-    attachVideoPlaceholder: {
-      width: 200,
-      height: 120,
-      borderRadius: Radius.md,
-      backgroundColor: Colors.surfaceRaised,
-      alignItems: "center",
-      justifyContent: "center",
-      gap: Spacing.xs,
-      marginBottom: Spacing.xs,
     },
     attachGone: {
       flexDirection: "row",

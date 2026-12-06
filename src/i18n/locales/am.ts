@@ -266,7 +266,7 @@ export const strings: Strings = {
     "አገናኙ ያለው ማንኛውም ሰው ሊቀላቀለው የሚችል ክፍል። አንድ ፍጠር፣ ወይም በተላከልህ አገናኝ ተቀላቀል።",
   "chat.new.group": "የግል ቡድን ፍጠር",
   "chat.new.group_label": "የግል ቡድን",
-  "chat.new.group_desc": "የተወሰኑ ሰዎችን ምረጥ። እስከ 16። በብሉቱዝ ላይ ይቆያል።",
+  "chat.new.group_desc": "የተወሰኑ ሰዎችን ይምረጡ። እስከ 64። በብሉቱዝ፣ ኢንተርኔት ሲበራም በእሱ።",
   "chat.new.place": "በጂኦሃሽ ወደ አንድ ቦታ ሂድ",
   "chat.new.place_label": "ወደ አንድ ቦታ ሂድ",
   "chat.new.place_desc": "የየትኛውንም ቦታ የአካባቢ ሰርጥ በጂኦሃሹ ክፈት።",
@@ -392,7 +392,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "ከ{name} አስወግዶሃል",
   "chat.group.add_failed": "እነሱን መጨመር አልተቻለም",
   "chat.group.add_failed_body":
-    "ምንም አልተቀየረም። ወይ አሁን ሊደረስባቸው አልተቻለም፣ ወይ ቡድኑ በ16 ሞልቷል፣ ወይም አንተ ፈጣሪው አይደለህም።",
+    "ምንም አልተቀየረም። ወይ አሁን ሊደረስባቸው አልተቻለም፣ ወይ ቡድኑ በ64 ሞልቷል፣ ወይም አንተ ፈጣሪው አይደለህም።",
   "chat.group.remove_failed": "እነሱን ማስወገድ አልተቻለም",
   "chat.group.remove_failed_body":
     "ምንም አልተቀየረም። በቡድኑ ውስጥ ማን እንዳለ መቀየር የሚችለው ቡድኑን የፈጠረው ሰው ብቻ ነው።",
@@ -400,8 +400,9 @@ export const strings: Strings = {
     "{name} ን ትለቃለህ? ይህን ቡድን የፈጠርከው አንተ ነህ፤ አባላትን መጨመርም ሆነ ማስወገድ የሚችለው ፈጣሪው ብቻ ስለሆነ ከለቀቅህ በኋላ ማንም ሊያደርገው አይችልም። ታሪኩም ከዚህ መሣሪያ ይወገዳል።",
   "chat.group.e2ee": "ከጫፍ እስከ ጫፍ የተመሰጠረ። መልእክቶቹን ማንበብ የሚችሉት አባላት ብቻ ናቸው።",
   "chat.group.cap":
-    "እስከ 16 ሰዎች፣ በአንተ የተመረጡ። የግብዣ አገናኝ የለም፤ ስለዚህ አገናኝ ተላልፎለት የሚቀላቀል የለም።",
-  "chat.group.bluetooth": "ብሉቱዝ ብቻ። ከክልል ውጭ ያሉ አባላት ሲመለሱ መልእክቶቹን ይቀበላሉ።",
+    "እስከ 64 ሰዎች፣ በአንተ የተመረጡ። የግብዣ አገናኝ የለም፤ ስለዚህ አገናኝ ተላልፎለት የሚቀላቀል የለም።",
+  "chat.group.reach":
+    "በብሉቱዝ ክልል ውስጥ ያሉ አባላት መልእክቶቹን በቀጥታ ይቀበላሉ። ሌሎቹ ኢንተርኔት ሲበራ በእሱ፣ አለበለዚያ ወደ ክልል ሲመለሱ ይቀበላሉ።",
   "chat.group.members_label": "አባላት",
   "chat.group.none_in_range":
     "በክልል ውስጥ ማንም የለም። ቡድኑን ስትፈጥር አባላት በአቅራቢያ መሆን አለባቸው።",
@@ -566,6 +567,16 @@ export const strings: Strings = {
   "chat.action.forward": "አስተላልፍ",
   "chat.action.select": "ምረጥ",
   "chat.select.cancel": "ምርጫን ሰርዝ",
+  "chat.action.reply": "መልስ",
+  "chat.action.react": "በ{emoji} ምላሽ ስጥ",
+  "chat.reply.replying_to": "ለ{name} መልስ እየሰጡ ነው",
+  "chat.reply.cancel": "መልሱን ሰርዝ",
+  "chat.reply.a11y": "ለ{name} የተሰጠ መልስ ({snippet})፦ {body}",
+  "chat.reply.show_quoted": "የተጠቀሰውን መልእክት አሳይ",
+  "chat.reaction.chip": "{emoji} ምላሽ",
+  "chat.preview.reaction": "በ{emoji} ምላሽ ሰጥቷል",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "ከ bitchat የተጋራ። Airhop ሊከፍተው አይችልም።",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "ካሜራ",
@@ -694,6 +705,10 @@ export const strings: Strings = {
     "የስርጭት አባሪ ይፈረማል እንጂ አይመሰጠርም፤ ስለዚህ ወደ የግል ሰርጥ መላኩ ግልጽ ሆኖ ይተወዋል፤ እዚህ ያለው ጽሑፍ ግን የተመሰጠረ ሆኖ ይቀጥላል።",
   "media.blocked.private_group":
     "የስርጭት አባሪ ይፈረማል እንጂ አይመሰጠርም፤ ስለዚህ ወደ የግል ቡድን መላኩ ግልጽ ሆኖ ይተወዋል፤ እዚህ ያለው ጽሑፍ ግን የተመሰጠረ ሆኖ ይቀጥላል።",
+  "media.blocked.group_voice":
+    "የቀጥታ ድምፅ በብሉቱዝ ክልል ውስጥ ያሉ የቡድን አባላትን ይደርሳል። አሁን ከዚህ ቡድን በክልል ውስጥ ማንም የለም።",
+  "media.blocked.group_voice_off":
+    "በቡድን ውስጥ መናገር የቀጥታ ድምፅን ይጠቀማል፣ እሱም ጠፍቷል። በብሉቱዝ ክልል ውስጥ ያሉ አባላትን ለመድረስ በቅንብሮች ውስጥ ያብሩት።",
   "media.blocked.location_channel":
     "የአካባቢ ሰርጥ ሰዎችን የሚደርሰው በኢንተርኔት ነው፤ ፎቶዎች፣ ፋይሎችና የድምፅ መልእክቶች ደግሞ በብሉቱዝ ይጓዛሉ፤ ስለዚህ ፈጽሞ አይደርሱም።",
 
@@ -794,16 +809,13 @@ export const strings: Strings = {
   "chat.info.reclaimed": "መልሶ ተገኝቷል",
   "chat.info.reclaimed_desc": "ይህን ክፍያ ወደ ቦርሳህ መልሰኸዋል፤ ስለዚህ አይደርስም",
   "chat.info.about": "ስለ",
-  "chat.info.group_desc":
-    "የግል ቡድን። ማንበብ የሚችሉት ፈጣሪው የጨመራቸው አባላት ብቻ ናቸው፤ በብሉቱዝ ላይም ይቆያል።",
+  "chat.info.group_desc": "የግል ቡድን። ማንበብ የሚችሉት አባላቱ ብቻ ናቸው፤ በብሉቱዝም ሆነ በኢንተርኔት።",
   "chat.info.teleported_desc":
     "ለዚህ የጂኦሃሽ ሕዋስ የተዘጋጀ ይፋዊ የአካባቢ ሰርጥ። በሕዋሱ ውስጥ ያለ ማንኛውም ሰው፣ በAirhop ይሁን በbitchat፣ በኢንተርኔት ይጋራዋል። አንተ በአካል እዚህ አይደለህም፤ ከርቀት ነህ።",
   "chat.info.custom_desc":
     "ብጁ ሰርጥ። ስሙን የሚያውቅ ማንኛውም ሰው ከማንኛውም የAirhop ወይም የbitchat መሣሪያ ሊቀላቀል ይችላል።",
   "chat.info.private_e2ee": "የግል · ከጫፍ እስከ ጫፍ የተመሰጠረ",
   "chat.info.public_plain": "ይፋዊ · ያልተመሰጠረ",
-  "chat.info.group_privacy":
-    "ይህን ቡድን ማንበብ የሚችሉት ከታች የሚታዩት አባላት ብቻ ናቸው። መልእክቶች በብሉቱዝ ላይ ይቆያሉ፤ ስለዚህ ከክልል ውጭ ያሉ አባላት ሲመለሱ ይቀበሏቸዋል።",
   "chat.info.teleport_privacy":
     "ከርቀት የሄድክበት ቦታ። በዚህ ሕዋስ ውስጥ ያሉትን ሁሉ በኢንተርኔት ይደርሳል፤ በብሉቱዝ ክልል ውስጥ ያለን ማንንም ግን አይደርስም።",
   "chat.info.location_off_privacy":
@@ -900,8 +912,9 @@ export const strings: Strings = {
     "ማስታወቂያው ያለው ሁሉ እንዲያስወግደው ይጠየቃል። ይህን መቀልበስ አትችልም።",
   "chat.notices.permanent": "ቋሚ",
   "chat.notices.fades_soon": "በቅርቡ ይጠፋል",
-  "chat.notices.1_day": "1 ቀን",
-  "chat.notices.3_days": "3 ቀናት",
+  "chat.notices.1_hour": "1 ሰዓት",
+  "chat.notices.6_hours": "6 ሰዓታት",
+  "chat.notices.24_hours": "24 ሰዓታት",
   "chat.notices.7_days": "7 ቀናት",
   "chat.notices.fading": "እየጠፋ",
   "chat.notices.scope_geo": "ጂኦ",
@@ -1220,7 +1233,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "npub1… ወይም የ64 ቁምፊ ሄክስ የNostr pubkey አስገባ።",
   "wallet.zap.sent": "Nutzap ተልኳል",
-  "wallet.zap.failed": "Zap አልተሳካም",
   "wallet.zap.body":
     "የNIP-61 nutzap መረጃ አሳትመው ከሆነ ecash ሌላ ሰው እንዳያወጣው በቁልፋቸው ይቆለፋል፤ መልሶም አይገኝም። ካላሳተሙ ደግሞ በምትኩ መልሶ ሊገኝ በሚችል ቶከን ይሄዳል። የትኛው እንደሆነ ይነገርሃል።",
   "wallet.zap.contact": "ለ{name} zap ላክ",
@@ -1793,7 +1805,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "ተመለስ",
   "settings.opens_externally": "{label}፣ ከመተግበሪያው ውጭ ይከፈታል",
-  "settings.peer_id": "የአቻ መለያ",
   "settings.share_peer_id": "የአቻ መለያህን አጋራ",
   "settings.share_id_short": "መለያ አጋራ",
   "settings.share_app": "የAirhop መተግበሪያውን አጋራ",

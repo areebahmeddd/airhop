@@ -279,7 +279,7 @@ export const strings: Strings = {
   "chat.new.group": "プライベートグループを作成",
   "chat.new.group_label": "プライベートグループ",
   "chat.new.group_desc":
-    "特定の人を選びます。最大16人。Bluetoothの中だけで動きます。",
+    "特定の人を選びます。最大64人。Bluetooth で、インターネットがオンならそちらでも届きます。",
   "chat.new.place": "ジオハッシュで場所へ移動",
   "chat.new.place_label": "場所へ移動",
   "chat.new.place_desc":
@@ -420,7 +420,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "{name}からあなたを削除しました",
   "chat.group.add_failed": "追加できませんでした",
   "chat.group.add_failed_body":
-    "何も変わっていません。相手が今つながらないか、グループが16人でいっぱいか、あなたが作成者ではないかのいずれかです。",
+    "何も変わっていません。相手が今つながらないか、グループが64人でいっぱいか、あなたが作成者ではないかのいずれかです。",
   "chat.group.remove_failed": "削除できませんでした",
   "chat.group.remove_failed_body":
     "何も変わっていません。メンバーを変更できるのはグループを作った人だけです。",
@@ -429,9 +429,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "エンドツーエンド暗号化。メッセージを読めるのはメンバーだけです。",
   "chat.group.cap":
-    "あなたが選んだ最大16人です。招待リンクはないので、転送されて誰かが入ってくることはありません。",
-  "chat.group.bluetooth":
-    "Bluetoothのみ。圏外のメンバーには、戻ってきた時点でメッセージが届きます。",
+    "あなたが選んだ最大64人です。招待リンクはないので、転送されて誰かが入ってくることはありません。",
+  "chat.group.reach":
+    "Bluetooth の届く範囲のメンバーには直接届きます。それ以外のメンバーには、インターネットがオンならそちらで、または範囲に戻った時点で届きます。",
   "chat.group.members_label": "メンバー",
   "chat.group.none_in_range":
     "圏内に誰もいません。グループを作るときはメンバーが近くにいる必要があります。",
@@ -606,6 +606,16 @@ export const strings: Strings = {
   "chat.action.forward": "転送",
   "chat.action.select": "選択",
   "chat.select.cancel": "選択を解除",
+  "chat.action.reply": "返信",
+  "chat.action.react": "{emoji}でリアクション",
+  "chat.reply.replying_to": "{name}に返信",
+  "chat.reply.cancel": "返信をキャンセル",
+  "chat.reply.a11y": "{name}への返信（{snippet}）：{body}",
+  "chat.reply.show_quoted": "引用元のメッセージを表示",
+  "chat.reaction.chip": "{emoji}のリアクション",
+  "chat.preview.reaction": "{emoji}でリアクションしました",
+  "chat.preview.ecash": "ecash",
+  "chat.remote_media.body": "bitchatから共有されました。Airhopでは開けません。",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "カメラ",
@@ -743,6 +753,10 @@ export const strings: Strings = {
     "ブロードキャストの添付は署名はされますが暗号化はされないため、プライベートチャンネルに送ると、ここのテキストが暗号化されたままなのに添付だけ平文になってしまいます。",
   "media.blocked.private_group":
     "ブロードキャストの添付は署名はされますが暗号化はされないため、プライベートグループに送ると、ここのテキストが暗号化されたままなのに添付だけ平文になってしまいます。",
+  "media.blocked.group_voice":
+    "ライブ通話は Bluetooth の届く範囲にいるグループのメンバーに届きます。今、このグループのメンバーは範囲内にいません。",
+  "media.blocked.group_voice_off":
+    "グループでの会話にはライブ通話を使いますが、オフになっています。Bluetooth の届く範囲のメンバーに届けるには、設定でオンにしてください。",
   "media.blocked.location_channel":
     "位置チャンネルはインターネット経由で人に届き、写真、ファイル、ボイスメモはBluetoothを通るため、決して届きません。",
 
@@ -846,15 +860,13 @@ export const strings: Strings = {
     "この支払いをウォレットに戻したため、配信されません",
   "chat.info.about": "概要",
   "chat.info.group_desc":
-    "プライベートグループです。作成者が追加したメンバーだけが読め、Bluetoothの中に留まります。",
+    "プライベートグループです。メンバーだけが読めます。Bluetooth でもインターネットでも同じです。",
   "chat.info.teleported_desc":
     "このジオハッシュセルの公開位置チャンネルです。Airhopでもbitchatでも、このセルにいる人全員がインターネット経由で共有します。あなたはテレポート中で、実際にここにいるわけではありません。",
   "chat.info.custom_desc":
     "カスタムチャンネルです。名前を知っていれば、どのAirhopまたはbitchatの端末からでも参加できます。",
   "chat.info.private_e2ee": "プライベート · エンドツーエンド暗号化",
   "chat.info.public_plain": "公開 · 暗号化なし",
-  "chat.info.group_privacy":
-    "このグループを読めるのは下に表示されているメンバーだけです。メッセージはBluetoothに留まるため、圏外のメンバーには戻ってきた時点で届きます。",
   "chat.info.teleport_privacy":
     "テレポートしてきた場所です。インターネット経由でこのセルの全員に届き、Bluetooth圏内の誰にも届きません。",
   "chat.info.location_off_privacy":
@@ -956,8 +968,9 @@ export const strings: Strings = {
     "受け取った全員に削除を依頼します。この操作は取り消せません。",
   "chat.notices.permanent": "無期限",
   "chat.notices.fades_soon": "まもなく消えます",
-  "chat.notices.1_day": "1日",
-  "chat.notices.3_days": "3日",
+  "chat.notices.1_hour": "1時間",
+  "chat.notices.6_hours": "6時間",
+  "chat.notices.24_hours": "24時間",
   "chat.notices.7_days": "7日",
   "chat.notices.fading": "消えかけ",
   "chat.notices.scope_geo": "ジオ",
@@ -1306,7 +1319,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "npub1…または64文字の16進数のNostr公開鍵を入力してください。",
   "wallet.zap.sent": "nutzapを送信しました",
-  "wallet.zap.failed": "zapに失敗しました",
   "wallet.zap.body":
     "相手がNIP-61のnutzap情報を公開していれば、ecashはその鍵に結び付けられ、他の誰にも使えず、取り消すこともできません。公開していなければ、回収できるトークンとして送られます。どちらになったかはお知らせします。",
   "wallet.zap.contact": "{name}にzapを送る",
@@ -1919,7 +1931,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "戻る",
   "settings.opens_externally": "{label}、アプリの外で開きます",
-  "settings.peer_id": "ピアID",
   "settings.share_peer_id": "自分のピアIDを共有",
   "settings.share_id_short": "IDを共有",
   "settings.share_app": "Airhopアプリを共有",

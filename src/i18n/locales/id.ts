@@ -282,7 +282,7 @@ export const strings: Strings = {
   "chat.new.group": "Buat grup pribadi",
   "chat.new.group_label": "Grup pribadi",
   "chat.new.group_desc":
-    "Pilih orang tertentu. Sampai 16. Bertahan di Bluetooth.",
+    "Pilih orang tertentu. Sampai 64. Lewat Bluetooth, dan internet saat aktif.",
   "chat.new.place": "Pergi ke suatu tempat lewat geohash",
   "chat.new.place_label": "Pergi ke suatu tempat",
   "chat.new.place_desc": "Buka kanal lokasi di mana pun lewat geohash-nya.",
@@ -424,7 +424,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Mengeluarkanmu dari {name}",
   "chat.group.add_failed": "Mereka tidak bisa ditambahkan",
   "chat.group.add_failed_body":
-    "Tidak ada yang berubah. Entah mereka sedang tidak bisa dijangkau, grupnya sudah penuh di 16, atau kamu bukan pembuatnya.",
+    "Tidak ada yang berubah. Entah mereka sedang tidak bisa dijangkau, grupnya sudah penuh di 64, atau kamu bukan pembuatnya.",
   "chat.group.remove_failed": "Mereka tidak bisa dikeluarkan",
   "chat.group.remove_failed_body":
     "Tidak ada yang berubah. Hanya orang yang membuat grupnya yang bisa mengubah isinya.",
@@ -433,9 +433,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "Terenkripsi ujung ke ujung. Hanya anggota yang bisa membaca pesannya.",
   "chat.group.cap":
-    "Sampai 16 orang, kamu yang memilih. Tidak ada tautan undangan, jadi tidak ada yang masuk gara-gara diteruskan tautan.",
-  "chat.group.bluetooth":
-    "Hanya Bluetooth. Anggota di luar jangkauan menerima pesannya begitu mereka kembali.",
+    "Sampai 64 orang, kamu yang memilih. Tidak ada tautan undangan, jadi tidak ada yang masuk gara-gara diteruskan tautan.",
+  "chat.group.reach":
+    "Anggota dalam jangkauan Bluetooth menerima pesan secara langsung. Yang lain menerimanya lewat internet saat aktif, atau begitu mereka kembali ke jangkauan.",
   "chat.group.members_label": "Anggota",
   "chat.group.none_in_range":
     "Tidak ada siapa pun dalam jangkauan. Anggota harus ada di dekat sini saat kamu membuat grupnya.",
@@ -613,6 +613,17 @@ export const strings: Strings = {
   "chat.action.forward": "Teruskan",
   "chat.action.select": "Pilih",
   "chat.select.cancel": "Batalkan pemilihan",
+  "chat.action.reply": "Balas",
+  "chat.action.react": "Beri reaksi {emoji}",
+  "chat.reply.replying_to": "Membalas {name}",
+  "chat.reply.cancel": "Batalkan balasan",
+  "chat.reply.a11y": "Membalas {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Tampilkan pesan yang dikutip",
+  "chat.reaction.chip": "Reaksi {emoji}",
+  "chat.preview.reaction": "Memberi reaksi {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body":
+    "Dibagikan dari bitchat. Airhop tidak dapat membukanya.",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -750,6 +761,10 @@ export const strings: Strings = {
     "Lampiran siaran ditandatangani tetapi tidak dienkripsi, jadi mengirimnya ke kanal pribadi akan membuatnya terbuka sementara teks di sini tetap terenkripsi.",
   "media.blocked.private_group":
     "Lampiran siaran ditandatangani tetapi tidak dienkripsi, jadi mengirimnya ke grup pribadi akan membuatnya terbuka sementara teks di sini tetap terenkripsi.",
+  "media.blocked.group_voice":
+    "Suara langsung menjangkau anggota grup dalam jangkauan Bluetooth. Saat ini tidak ada anggota grup ini dalam jangkauan.",
+  "media.blocked.group_voice_off":
+    "Berbicara di grup memakai suara langsung, yang sedang nonaktif. Aktifkan di Pengaturan untuk menjangkau anggota dalam jangkauan Bluetooth.",
   "media.blocked.location_channel":
     "Kanal lokasi menjangkau orang lewat internet, sedangkan foto, berkas, dan catatan suara berjalan lewat Bluetooth, jadi semuanya tidak akan pernah sampai.",
 
@@ -860,15 +875,13 @@ export const strings: Strings = {
     "Kamu menarik pembayaran ini kembali ke dompetmu, jadi ia tidak akan dikirimkan",
   "chat.info.about": "Tentang",
   "chat.info.group_desc":
-    "Sebuah grup pribadi. Hanya anggota yang ditambahkan pembuatnya yang bisa membacanya, dan ia bertahan di Bluetooth.",
+    "Sebuah grup pribadi. Hanya anggotanya yang bisa membacanya, lewat Bluetooth atau internet.",
   "chat.info.teleported_desc":
     "Kanal lokasi publik untuk sel geohash ini. Siapa pun di sel itu, di Airhop maupun bitchat, berbagi kanalnya lewat internet. Kamu berteleportasi, tidak berada di sini secara fisik.",
   "chat.info.custom_desc":
     "Kanal buatan sendiri. Siapa pun yang tahu namanya bisa bergabung dari perangkat Airhop atau bitchat mana pun.",
   "chat.info.private_e2ee": "Pribadi · terenkripsi ujung ke ujung",
   "chat.info.public_plain": "Publik · tanpa enkripsi",
-  "chat.info.group_privacy":
-    "Hanya anggota yang ditampilkan di bawah yang bisa membaca grup ini. Pesan bertahan di Bluetooth, jadi anggota di luar jangkauan menerimanya begitu mereka kembali.",
   "chat.info.teleport_privacy":
     "Tempat yang kamu tuju lewat teleportasi. Ia menjangkau semua orang di sel ini lewat internet, dan tidak seorang pun dalam jangkauan Bluetooth.",
   "chat.info.location_off_privacy":
@@ -972,8 +985,9 @@ export const strings: Strings = {
     "Semua yang memilikinya akan diminta menghapusnya. Tindakan ini tidak bisa dibatalkan.",
   "chat.notices.permanent": "Permanen",
   "chat.notices.fades_soon": "segera memudar",
-  "chat.notices.1_day": "1 hari",
-  "chat.notices.3_days": "3 hari",
+  "chat.notices.1_hour": "1 jam",
+  "chat.notices.6_hours": "6 jam",
+  "chat.notices.24_hours": "24 jam",
   "chat.notices.7_days": "7 hari",
   "chat.notices.fading": "memudar",
   "chat.notices.scope_geo": "Geo",
@@ -1322,7 +1336,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Masukkan npub1… atau kunci publik Nostr heksadesimal 64 karakter.",
   "wallet.zap.sent": "Nutzap terkirim",
-  "wallet.zap.failed": "Zap gagal",
   "wallet.zap.body":
     "Kalau mereka menerbitkan info nutzap NIP-61, ecash-nya dikunci ke kunci mereka sehingga tidak ada orang lain yang bisa membelanjakannya, dan tidak bisa ditarik kembali. Kalau tidak, ia dikirim sebagai token yang bisa ditarik kembali. Kamu akan diberi tahu mana yang terjadi.",
   "wallet.zap.contact": "Zap {name}",
@@ -1937,7 +1950,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "Kembali",
   "settings.opens_externally": "{label}, terbuka di luar aplikasi",
-  "settings.peer_id": "ID rekan",
   "settings.share_peer_id": "Bagikan ID rekanmu",
   "settings.share_id_short": "Bagikan ID",
   "settings.share_app": "Bagikan aplikasi Airhop",

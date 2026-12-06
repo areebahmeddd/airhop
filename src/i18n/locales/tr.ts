@@ -285,7 +285,7 @@ export const strings: Strings = {
   "chat.new.group": "Özel bir grup oluştur",
   "chat.new.group_label": "Özel grup",
   "chat.new.group_desc":
-    "Belirli kişileri seç. En fazla 16. Bluetooth üzerinde kalır.",
+    "Belirli kişileri seç. En fazla 64. Bluetooth üzerinden ve açıkken internet üzerinden.",
   "chat.new.place": "Geohash ile bir yere git",
   "chat.new.place_label": "Bir yere git",
   "chat.new.place_desc": "Geohash'iyle herhangi bir yerdeki konum kanalını aç.",
@@ -424,7 +424,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Seni {name} grubundan çıkardı",
   "chat.group.add_failed": "Eklenemediler",
   "chat.group.add_failed_body":
-    "Hiçbir şey değişmedi. Ya şu anda ulaşılabilir değiller, ya grup 16 ile dolu, ya da grubu sen oluşturmadın.",
+    "Hiçbir şey değişmedi. Ya şu anda ulaşılabilir değiller, ya grup 64 ile dolu, ya da grubu sen oluşturmadın.",
   "chat.group.remove_failed": "Çıkarılamadılar",
   "chat.group.remove_failed_body":
     "Hiçbir şey değişmedi. Grubun kimlerden oluştuğunu yalnızca onu oluşturan kişi değiştirebilir.",
@@ -432,9 +432,9 @@ export const strings: Strings = {
     "{name} grubundan ayrılınsın mı? Bu grubu sen oluşturdun ve yalnızca onu oluşturan kişi üye ekleyip çıkarabilir, bu yüzden sen ayrıldıktan sonra kimse bunu yapamayacak. Geçmişi bu cihazdan kaldırılacak.",
   "chat.group.e2ee": "Uçtan uca şifreli. Mesajları yalnızca üyeler okuyabilir.",
   "chat.group.cap":
-    "Senin seçtiğin en fazla 16 kişi. Davet bağlantısı yoktur, bu yüzden kimse iletilen bir bağlantıyla katılamaz.",
-  "chat.group.bluetooth":
-    "Yalnızca Bluetooth. Menzil dışındaki üyeler geri döndüklerinde mesajları alır.",
+    "Senin seçtiğin en fazla 64 kişi. Davet bağlantısı yoktur, bu yüzden kimse iletilen bir bağlantıyla katılamaz.",
+  "chat.group.reach":
+    "Bluetooth menzilindeki üyeler mesajları doğrudan alır. Diğerleri onları açıkken internet üzerinden ya da menzile döndüklerinde alır.",
   "chat.group.members_label": "Üyeler",
   "chat.group.none_in_range":
     "Menzilde kimse yok. Grubu oluştururken üyelerin yakında olması gerekir.",
@@ -611,6 +611,16 @@ export const strings: Strings = {
   "chat.action.forward": "İlet",
   "chat.action.select": "Seç",
   "chat.select.cancel": "Seçimi iptal et",
+  "chat.action.reply": "Yanıtla",
+  "chat.action.react": "{emoji} ile tepki ver",
+  "chat.reply.replying_to": "{name} kişisine yanıt veriliyor",
+  "chat.reply.cancel": "Yanıtı iptal et",
+  "chat.reply.a11y": "{name} kişisine yanıt ({snippet}): {body}",
+  "chat.reply.show_quoted": "Alıntılanan mesajı göster",
+  "chat.reaction.chip": "{emoji} tepkisi",
+  "chat.preview.reaction": "{emoji} ile tepki verdi",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "bitchat üzerinden paylaşıldı. Airhop bunu açamaz.",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -747,6 +757,10 @@ export const strings: Strings = {
     "Yayınlanan bir ek imzalanır ama şifrelenmez, bu yüzden onu özel bir kanala göndermek açıkta bırakırdı; buradaki metin ise şifreli kalır.",
   "media.blocked.private_group":
     "Yayınlanan bir ek imzalanır ama şifrelenmez, bu yüzden onu özel bir gruba göndermek açıkta bırakırdı; buradaki metin ise şifreli kalır.",
+  "media.blocked.group_voice":
+    "Canlı ses, Bluetooth menzilindeki grup üyelerine ulaşır. Şu anda bu gruptan kimse menzilde değil.",
+  "media.blocked.group_voice_off":
+    "Grupta konuşmak canlı sesi kullanır ve bu kapalı. Bluetooth menzilindeki üyelere ulaşmak için Ayarlar'dan aç.",
   "media.blocked.location_channel":
     "Bir konum kanalı insanlara internet üzerinden ulaşır, fotoğraflar, dosyalar ve sesli notlar ise Bluetooth üzerinden gider, dolayısıyla hiçbir zaman varmazlardı.",
 
@@ -857,15 +871,13 @@ export const strings: Strings = {
     "Bu ödemeyi cüzdanına geri aldın, bu yüzden teslim edilmeyecek",
   "chat.info.about": "Hakkında",
   "chat.info.group_desc":
-    "Özel bir grup. Yalnızca oluşturanın eklediği üyeler okuyabilir ve grup Bluetooth üzerinde kalır.",
+    "Özel bir grup. Yalnızca üyeleri okuyabilir, Bluetooth ya da internet üzerinden.",
   "chat.info.teleported_desc":
     "Bu geohash hücresi için herkese açık bir konum kanalı. Hücredeki herkes, Airhop ya da bitchat üzerinde, kanalı internet üzerinden paylaşır. Sen ışınlandın, fiziksel olarak burada değilsin.",
   "chat.info.custom_desc":
     "Özel bir kanal. Adı bilen herkes herhangi bir Airhop ya da bitchat cihazından katılabilir.",
   "chat.info.private_e2ee": "Özel · uçtan uca şifreli",
   "chat.info.public_plain": "Herkese açık · şifresiz",
-  "chat.info.group_privacy":
-    "Bu grubu yalnızca aşağıda gösterilen üyeler okuyabilir. Mesajlar Bluetooth üzerinde kalır, bu yüzden menzil dışındaki üyeler geri döndüklerinde alır.",
   "chat.info.teleport_privacy":
     "Işınlandığın bir yer. Bu hücredeki herkese internet üzerinden ulaşır, Bluetooth menzilindeki hiç kimseye ulaşmaz.",
   "chat.info.location_off_privacy":
@@ -967,8 +979,9 @@ export const strings: Strings = {
     "Duyuru kimde varsa ondan kaldırması istenir. Bu geri alınamaz.",
   "chat.notices.permanent": "Kalıcı",
   "chat.notices.fades_soon": "yakında solar",
-  "chat.notices.1_day": "1 gün",
-  "chat.notices.3_days": "3 gün",
+  "chat.notices.1_hour": "1 saat",
+  "chat.notices.6_hours": "6 saat",
+  "chat.notices.24_hours": "24 saat",
   "chat.notices.7_days": "7 gün",
   "chat.notices.fading": "soluyor",
   "chat.notices.scope_geo": "Coğrafi",
@@ -1309,7 +1322,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Bir npub1… ya da 64 karakterlik onaltılık Nostr açık anahtarı gir.",
   "wallet.zap.sent": "Nutzap gönderildi",
-  "wallet.zap.failed": "Zap başarısız",
   "wallet.zap.body":
     "NIP-61 nutzap bilgisi yayımlıyorlarsa ecash onların anahtarına kilitlenir, böylece başka kimse harcayamaz ve geri alınamaz. Yayımlamıyorlarsa bunun yerine geri alınabilir bir jeton olarak gider. Hangisi olduğu sana söylenir.",
   "wallet.zap.contact": "{name} kişisine zap gönder",
@@ -1925,7 +1937,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "Geri dön",
   "settings.opens_externally": "{label}, uygulamanın dışında açılır",
-  "settings.peer_id": "Eş kimliği",
   "settings.share_peer_id": "Eş kimliğini paylaş",
   "settings.share_id_short": "Kimliği paylaş",
   "settings.share_app": "Airhop uygulamasını paylaş",

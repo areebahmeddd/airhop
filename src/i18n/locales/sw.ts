@@ -285,7 +285,7 @@ export const strings: Strings = {
   "chat.new.group": "Tengeneza kikundi cha faragha",
   "chat.new.group_label": "Kikundi cha faragha",
   "chat.new.group_desc":
-    "Chagua watu mahususi. Hadi 16. Hubaki kwenye Bluetooth.",
+    "Chagua watu mahususi. Hadi 64. Kupitia Bluetooth, na intaneti ikiwa imewashwa.",
   "chat.new.place": "Nenda mahali kwa geohash",
   "chat.new.place_label": "Nenda mahali",
   "chat.new.place_desc": "Fungua kituo cha mahali popote kwa geohash yake.",
@@ -429,7 +429,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Amekuondoa kwenye {name}",
   "chat.group.add_failed": "Hawakuweza kuongezwa",
   "chat.group.add_failed_body":
-    "Hakuna kilichobadilika. Ama hawafikiki kwa sasa, au kikundi kimejaa kwa 16, au si wewe uliyekitengeneza.",
+    "Hakuna kilichobadilika. Ama hawafikiki kwa sasa, au kikundi kimejaa kwa 64, au si wewe uliyekitengeneza.",
   "chat.group.remove_failed": "Hawakuweza kuondolewa",
   "chat.group.remove_failed_body":
     "Hakuna kilichobadilika. Ni mtu aliyetengeneza kikundi pekee anayeweza kubadilisha nani yumo ndani yake.",
@@ -438,9 +438,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "Imesimbwa mwanzo hadi mwisho. Wanachama pekee ndio wanaoweza kusoma jumbe.",
   "chat.group.cap":
-    "Hadi watu 16, uliowachagua wewe. Hakuna kiungo cha mwaliko, kwa hivyo hakuna anayejiunga kwa kutumiwa kiungo na mtu.",
-  "chat.group.bluetooth":
-    "Bluetooth pekee. Wanachama walio nje ya masafa hupokea jumbe watakaporudi.",
+    "Hadi watu 64, uliowachagua wewe. Hakuna kiungo cha mwaliko, kwa hivyo hakuna anayejiunga kwa kutumiwa kiungo na mtu.",
+  "chat.group.reach":
+    "Wanachama walio ndani ya masafa ya Bluetooth hupokea jumbe moja kwa moja. Wengine huzipokea kupitia intaneti ikiwa imewashwa, au watakaporudi ndani ya masafa.",
   "chat.group.members_label": "Wanachama",
   "chat.group.none_in_range":
     "Hakuna aliye ndani ya masafa. Wanachama lazima wawe karibu unapotengeneza kikundi.",
@@ -616,6 +616,17 @@ export const strings: Strings = {
   "chat.action.forward": "Sambaza",
   "chat.action.select": "Chagua",
   "chat.select.cancel": "Ghairi uteuzi",
+  "chat.action.reply": "Jibu",
+  "chat.action.react": "Toa hisia {emoji}",
+  "chat.reply.replying_to": "Unamjibu {name}",
+  "chat.reply.cancel": "Ghairi jibu",
+  "chat.reply.a11y": "Kujibu {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Onyesha ujumbe uliodondolewa",
+  "chat.reaction.chip": "Hisia {emoji}",
+  "chat.preview.reaction": "Ametoa hisia {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body":
+    "Imeshirikiwa kutoka bitchat. Airhop haiwezi kuifungua.",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -753,6 +764,10 @@ export const strings: Strings = {
     "Kiambatisho cha matangazo hutiwa saini lakini hakisimbwi, kwa hivyo kukituma kwenye kituo cha faragha kungekiweka wazi ilhali maandishi hapa yanabaki yakiwa yamesimbwa.",
   "media.blocked.private_group":
     "Kiambatisho cha matangazo hutiwa saini lakini hakisimbwi, kwa hivyo kukituma kwenye kikundi cha faragha kungekiweka wazi ilhali maandishi hapa yanabaki yakiwa yamesimbwa.",
+  "media.blocked.group_voice":
+    "Sauti ya moja kwa moja huwafikia wanachama wa kikundi walio ndani ya masafa ya Bluetooth. Hakuna mtu wa kikundi hiki aliye ndani ya masafa sasa hivi.",
+  "media.blocked.group_voice_off":
+    "Kuzungumza kwenye kikundi hutumia sauti ya moja kwa moja, ambayo imezimwa. Iwashe kwenye Mipangilio ili kuwafikia wanachama walio ndani ya masafa ya Bluetooth.",
   "media.blocked.location_channel":
     "Kituo cha mahali hufika kwa watu kupitia intaneti, na picha, faili na noti za sauti husafiri kupitia Bluetooth, kwa hivyo hazingefika kamwe.",
 
@@ -863,15 +878,13 @@ export const strings: Strings = {
     "Umerudisha malipo haya kwenye pochi yako, kwa hivyo hayatafikishwa",
   "chat.info.about": "Kuhusu",
   "chat.info.group_desc":
-    "Kikundi cha faragha. Ni wanachama aliowaongeza mtengenezaji pekee wanaoweza kukisoma, na hubaki kwenye Bluetooth.",
+    "Kikundi cha faragha. Ni wanachama wake pekee wanaoweza kukisoma, kupitia Bluetooth au intaneti.",
   "chat.info.teleported_desc":
     "Kituo cha umma cha mahali kwa seli hii ya geohash. Yeyote aliye kwenye seli, kwenye Airhop au bitchat, hukishiriki kupitia intaneti. Umehamishwa, hupo hapa kimwili.",
   "chat.info.custom_desc":
     "Kituo cha kujitengenezea. Yeyote anayejua jina anaweza kujiunga kutoka kifaa chochote chenye Airhop au bitchat.",
   "chat.info.private_e2ee": "Cha faragha · kimesimbwa mwanzo hadi mwisho",
   "chat.info.public_plain": "Cha umma · hakijasimbwa",
-  "chat.info.group_privacy":
-    "Ni wanachama walioonyeshwa hapa chini pekee wanaoweza kusoma kikundi hiki. Jumbe hubaki kwenye Bluetooth, kwa hivyo wanachama walio nje ya masafa huzipokea watakaporudi.",
   "chat.info.teleport_privacy":
     "Mahali ulipohamia. Hufikia kila mtu aliye kwenye seli hii kupitia intaneti, na hakuna aliye ndani ya masafa ya Bluetooth.",
   "chat.info.location_off_privacy":
@@ -973,8 +986,9 @@ export const strings: Strings = {
     "Kila aliye nalo ataombwa aliondoe. Huwezi kutendua hatua hii.",
   "chat.notices.permanent": "La kudumu",
   "chat.notices.fades_soon": "litafifia hivi karibuni",
-  "chat.notices.1_day": "Siku 1",
-  "chat.notices.3_days": "Siku 3",
+  "chat.notices.1_hour": "Saa 1",
+  "chat.notices.6_hours": "Saa 6",
+  "chat.notices.24_hours": "Saa 24",
   "chat.notices.7_days": "Siku 7",
   "chat.notices.fading": "linafifia",
   "chat.notices.scope_geo": "Geo",
@@ -1321,7 +1335,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Weka npub1… au ufunguo wa umma wa Nostr wa herufi 64 za hex.",
   "wallet.zap.sent": "Nutzap imetumwa",
-  "wallet.zap.failed": "Zap imeshindwa",
   "wallet.zap.body":
     "Kama wanachapisha taarifa za nutzap za NIP-61, ecash hufungwa kwenye ufunguo wao ili mtu mwingine asiweze kuitumia, na haiwezi kurudishwa. Kama hawachapishi, hutumwa kama tokeni inayoweza kurudishwa. Utaambiwa lipi lililotokea.",
   "wallet.zap.contact": "Mtumie zap {name}",
@@ -1951,7 +1964,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "Rudi nyuma",
   "settings.opens_externally": "{label}, hufunguka nje ya programu",
-  "settings.peer_id": "Kitambulisho cha peer",
   "settings.share_peer_id": "Shiriki kitambulisho chako cha peer",
   "settings.share_id_short": "Shiriki kitambulisho",
   "settings.share_app": "Shiriki programu ya Airhop",

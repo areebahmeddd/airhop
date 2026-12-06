@@ -280,7 +280,7 @@ export const strings: Strings = {
   "chat.new.group": "Tạo một nhóm riêng tư",
   "chat.new.group_label": "Nhóm riêng tư",
   "chat.new.group_desc":
-    "Chọn từng người cụ thể. Tối đa 16. Chỉ chạy trên Bluetooth.",
+    "Chọn từng người cụ thể. Tối đa 64. Qua Bluetooth, và qua internet khi bật.",
   "chat.new.place": "Đến một nơi bằng geohash",
   "chat.new.place_label": "Đến một nơi",
   "chat.new.place_desc":
@@ -417,7 +417,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Đã gỡ bạn khỏi {name}",
   "chat.group.add_failed": "Không thêm được họ",
   "chat.group.add_failed_body":
-    "Không có gì thay đổi. Có thể hiện không liên lạc được với họ, hoặc nhóm đã đủ 16 người, hoặc bạn không phải người tạo nhóm.",
+    "Không có gì thay đổi. Có thể hiện không liên lạc được với họ, hoặc nhóm đã đủ 64 người, hoặc bạn không phải người tạo nhóm.",
   "chat.group.remove_failed": "Không gỡ được họ",
   "chat.group.remove_failed_body":
     "Không có gì thay đổi. Chỉ người tạo nhóm mới đổi được thành phần nhóm.",
@@ -425,9 +425,9 @@ export const strings: Strings = {
     "Rời {name}? Bạn đã tạo nhóm này, và chỉ người tạo mới thêm hoặc gỡ được thành viên, nên sau khi bạn rời sẽ không ai làm được việc đó nữa. Lịch sử của nhóm bị gỡ khỏi thiết bị này.",
   "chat.group.e2ee": "Mã hóa đầu cuối. Chỉ thành viên đọc được tin nhắn.",
   "chat.group.cap":
-    "Tối đa 16 người, do bạn chọn. Không có liên kết mời, nên không ai vào được nhờ được chuyển tiếp một liên kết.",
-  "chat.group.bluetooth":
-    "Chỉ Bluetooth. Thành viên ngoài tầm sẽ nhận tin nhắn khi họ quay lại.",
+    "Tối đa 64 người, do bạn chọn. Không có liên kết mời, nên không ai vào được nhờ được chuyển tiếp một liên kết.",
+  "chat.group.reach":
+    "Thành viên trong tầm Bluetooth nhận tin nhắn trực tiếp. Những người khác nhận qua internet khi bật, hoặc khi họ quay lại trong tầm.",
   "chat.group.members_label": "Thành viên",
   "chat.group.none_in_range":
     "Không có ai trong tầm. Thành viên phải ở gần khi bạn tạo nhóm.",
@@ -604,6 +604,16 @@ export const strings: Strings = {
   "chat.action.forward": "Chuyển tiếp",
   "chat.action.select": "Chọn",
   "chat.select.cancel": "Hủy chọn",
+  "chat.action.reply": "Trả lời",
+  "chat.action.react": "Bày tỏ cảm xúc {emoji}",
+  "chat.reply.replying_to": "Đang trả lời {name}",
+  "chat.reply.cancel": "Hủy trả lời",
+  "chat.reply.a11y": "Trả lời {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Hiện tin nhắn được trích dẫn",
+  "chat.reaction.chip": "Cảm xúc {emoji}",
+  "chat.preview.reaction": "Đã bày tỏ cảm xúc {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "Được chia sẻ từ bitchat. Airhop không thể mở.",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Máy ảnh",
@@ -739,6 +749,10 @@ export const strings: Strings = {
     "Tệp đính kèm phát quảng bá thì được ký nhưng không được mã hóa, nên gửi một tệp như vậy vào kênh riêng tư sẽ để nó phơi ra rõ ràng trong khi văn bản ở đây vẫn được mã hóa.",
   "media.blocked.private_group":
     "Tệp đính kèm phát quảng bá thì được ký nhưng không được mã hóa, nên gửi một tệp như vậy vào nhóm riêng tư sẽ để nó phơi ra rõ ràng trong khi văn bản ở đây vẫn được mã hóa.",
+  "media.blocked.group_voice":
+    "Thoại trực tiếp đến được các thành viên nhóm trong phạm vi Bluetooth. Hiện không có ai trong nhóm này ở trong phạm vi.",
+  "media.blocked.group_voice_off":
+    "Nói trong nhóm dùng thoại trực tiếp, hiện đang tắt. Hãy bật trong Cài đặt để đến được các thành viên trong phạm vi Bluetooth.",
   "media.blocked.location_channel":
     "Kênh vị trí tới được mọi người qua Internet, còn ảnh, tệp và tin nhắn thoại thì đi bằng Bluetooth, nên chúng sẽ chẳng bao giờ tới nơi.",
 
@@ -845,15 +859,13 @@ export const strings: Strings = {
     "Bạn đã lấy khoản thanh toán này về ví của mình, nên nó sẽ không được chuyển đi",
   "chat.info.about": "Giới thiệu",
   "chat.info.group_desc":
-    "Một nhóm riêng tư. Chỉ những thành viên do người tạo thêm vào mới đọc được, và nó chỉ chạy trên Bluetooth.",
+    "Một nhóm riêng tư. Chỉ thành viên mới đọc được, qua Bluetooth hay internet.",
   "chat.info.teleported_desc":
     "Một kênh vị trí công khai cho ô geohash này. Bất kỳ ai trong ô, dù dùng Airhop hay bitchat, đều dùng chung nó qua Internet. Bạn đến từ xa, không có mặt trực tiếp ở đây.",
   "chat.info.custom_desc":
     "Một kênh tùy chỉnh. Ai biết tên đều có thể tham gia từ bất kỳ thiết bị Airhop hay bitchat nào.",
   "chat.info.private_e2ee": "Riêng tư · mã hóa đầu cuối",
   "chat.info.public_plain": "Công khai · không mã hóa",
-  "chat.info.group_privacy":
-    "Chỉ những thành viên hiện bên dưới mới đọc được nhóm này. Tin nhắn ở lại trên Bluetooth, nên thành viên ngoài tầm sẽ nhận được khi họ quay lại.",
   "chat.info.teleport_privacy":
     "Một nơi bạn đến từ xa. Nó tới được mọi người trong ô này qua Internet, và không tới được ai trong tầm Bluetooth.",
   "chat.info.location_off_privacy":
@@ -956,8 +968,9 @@ export const strings: Strings = {
     "Mọi người đang có bản tin này sẽ được yêu cầu gỡ nó. Bạn không thể hoàn tác việc này.",
   "chat.notices.permanent": "Vĩnh viễn",
   "chat.notices.fades_soon": "sắp mờ đi",
-  "chat.notices.1_day": "1 ngày",
-  "chat.notices.3_days": "3 ngày",
+  "chat.notices.1_hour": "1 giờ",
+  "chat.notices.6_hours": "6 giờ",
+  "chat.notices.24_hours": "24 giờ",
   "chat.notices.7_days": "7 ngày",
   "chat.notices.fading": "đang mờ đi",
   "chat.notices.scope_geo": "Địa lý",
@@ -1303,7 +1316,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Hãy nhập một npub1… hoặc một khóa công khai Nostr dạng hex 64 ký tự.",
   "wallet.zap.sent": "Đã gửi Nutzap",
-  "wallet.zap.failed": "Zap thất bại",
   "wallet.zap.body":
     "Nếu họ công bố thông tin nutzap NIP-61, khoản ecash sẽ bị khóa vào khóa của họ nên không ai khác tiêu được, và cũng không lấy lại được. Nếu không, nó đi dưới dạng một token có thể thu hồi. Bạn sẽ được báo là trường hợp nào đã xảy ra.",
   "wallet.zap.contact": "Zap {name}",
@@ -1916,7 +1928,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "Quay lại",
   "settings.opens_externally": "{label}, mở bên ngoài ứng dụng",
-  "settings.peer_id": "ID nút mạng",
   "settings.share_peer_id": "Chia sẻ ID nút mạng của bạn",
   "settings.share_id_short": "Chia sẻ ID",
   "settings.share_app": "Chia sẻ ứng dụng Airhop",

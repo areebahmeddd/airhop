@@ -277,7 +277,7 @@ export const strings: Strings = {
   "chat.new.group": "ساخت یک گروه خصوصی",
   "chat.new.group_label": "گروه خصوصی",
   "chat.new.group_desc":
-    "افراد مشخصی را برگزینید. تا 16 نفر. روی بلوتوث می‌ماند.",
+    "افراد مشخصی را برگزینید. تا 64 نفر. از راه بلوتوث، و وقتی اینترنت روشن است از راه آن.",
   "chat.new.place": "رفتن به جایی با ژئوهش",
   "chat.new.place_label": "رفتن به یک جا",
   "chat.new.place_desc": "کانال موقعیت هر جایی را با ژئوهش آن باز کنید.",
@@ -418,7 +418,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "شما را از {name} برداشت",
   "chat.group.add_failed": "افزودنشان ممکن نشد",
   "chat.group.add_failed_body":
-    "چیزی تغییر نکرد. یا همین حالا در دسترس نیستند، یا گروه با 16 نفر پر است، یا شما سازنده‌اش نیستید.",
+    "چیزی تغییر نکرد. یا همین حالا در دسترس نیستند، یا گروه با 64 نفر پر است، یا شما سازنده‌اش نیستید.",
   "chat.group.remove_failed": "برداشتنشان ممکن نشد",
   "chat.group.remove_failed_body":
     "چیزی تغییر نکرد. تنها کسی که گروه را ساخته می‌تواند اعضایش را عوض کند.",
@@ -427,9 +427,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "سرتاسر رمزگذاری‌شده. تنها اعضا می‌توانند پیام‌ها را بخوانند.",
   "chat.group.cap":
-    "تا 16 نفر، به انتخاب شما. پیوند دعوتی در کار نیست، پس کسی با هدایت پیوند وارد نمی‌شود.",
-  "chat.group.bluetooth":
-    "فقط بلوتوث. اعضایی که بیرون از محدوده‌اند همین که بازگردند پیام‌ها را می‌گیرند.",
+    "تا 64 نفر، به انتخاب شما. پیوند دعوتی در کار نیست، پس کسی با هدایت پیوند وارد نمی‌شود.",
+  "chat.group.reach":
+    "اعضای درون محدودهٔ بلوتوث پیام‌ها را مستقیم می‌گیرند. بقیه وقتی اینترنت روشن است از راه آن، یا همین که به محدوده برگردند، می‌گیرندشان.",
   "chat.group.members_label": "اعضا",
   "chat.group.none_in_range":
     "کسی در محدوده نیست. هنگام ساخت گروه، اعضا باید نزدیک باشند.",
@@ -601,6 +601,17 @@ export const strings: Strings = {
   "chat.action.forward": "هدایت",
   "chat.action.select": "انتخاب",
   "chat.select.cancel": "لغو انتخاب",
+  "chat.action.reply": "پاسخ",
+  "chat.action.react": "واکنش با {emoji}",
+  "chat.reply.replying_to": "در پاسخ به {name}",
+  "chat.reply.cancel": "لغو پاسخ",
+  "chat.reply.a11y": "در پاسخ به {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "نمایش پیام نقل‌شده",
+  "chat.reaction.chip": "واکنش {emoji}",
+  "chat.preview.reaction": "با {emoji} واکنش نشان داد",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body":
+    "از bitchat هم‌رسانی شده است. Airhop نمی‌تواند آن را باز کند.",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "دوربین",
@@ -736,6 +747,10 @@ export const strings: Strings = {
     "پیوست همگانی امضا می‌شود اما رمزگذاری نمی‌شود، پس فرستادن آن به یک کانال خصوصی آن را آشکار می‌گذارد، در حالی که متن اینجا رمزگذاری‌شده می‌ماند.",
   "media.blocked.private_group":
     "پیوست همگانی امضا می‌شود اما رمزگذاری نمی‌شود، پس فرستادن آن به یک گروه خصوصی آن را آشکار می‌گذارد، در حالی که متن اینجا رمزگذاری‌شده می‌ماند.",
+  "media.blocked.group_voice":
+    "صدای زنده به اعضای گروه در محدودهٔ بلوتوث می‌رسد. الان هیچ‌کس از این گروه در محدوده نیست.",
+  "media.blocked.group_voice_off":
+    "صحبت در گروه از صدای زنده استفاده می‌کند که خاموش است. برای رسیدن به اعضای درون محدودهٔ بلوتوث، آن را در تنظیمات روشن کنید.",
   "media.blocked.location_channel":
     "کانال موقعیت از راه اینترنت به مردم می‌رسد، و عکس و فایل و پیام صوتی از راه بلوتوث می‌روند، پس هرگز نمی‌رسند.",
 
@@ -842,15 +857,13 @@ export const strings: Strings = {
     "شما این پرداخت را به کیف پول خود بازگرداندید، پس تحویل نخواهد شد",
   "chat.info.about": "درباره",
   "chat.info.group_desc":
-    "یک گروه خصوصی. تنها اعضایی که سازنده افزوده می‌توانند بخوانندش، و روی بلوتوث می‌ماند.",
+    "یک گروه خصوصی. تنها اعضایش می‌توانند بخوانندش، از راه بلوتوث یا اینترنت.",
   "chat.info.teleported_desc":
     "یک کانال موقعیت عمومی برای این سلول ژئوهش. هر کس در این سلول باشد، چه روی Airhop چه bitchat، از راه اینترنت در آن شریک است. شما از راه دور آمده‌اید، نه اینکه واقعاً اینجا باشید.",
   "chat.info.custom_desc":
     "یک کانال دلخواه. هر کس نامش را بداند می‌تواند از هر دستگاه Airhop یا bitchat بپیوندد.",
   "chat.info.private_e2ee": "خصوصی · سرتاسر رمزگذاری‌شده",
   "chat.info.public_plain": "عمومی · رمزگذاری‌نشده",
-  "chat.info.group_privacy":
-    "تنها اعضایی که پایین نشان داده شده‌اند می‌توانند این گروه را بخوانند. پیام‌ها روی بلوتوث می‌مانند، پس اعضای بیرون از محدوده همین که بازگردند آن‌ها را می‌گیرند.",
   "chat.info.teleport_privacy":
     "جایی که از راه دور به آن رفته‌اید. از راه اینترنت به همهٔ کسانی که در این سلول‌اند می‌رسد، و به هیچ‌کس در محدودهٔ بلوتوث.",
   "chat.info.location_off_privacy":
@@ -953,8 +966,9 @@ export const strings: Strings = {
     "از همهٔ کسانی که آن را دارند خواسته می‌شود پاکش کنند. این کار برگشت‌پذیر نیست.",
   "chat.notices.permanent": "دائمی",
   "chat.notices.fades_soon": "به‌زودی محو می‌شود",
-  "chat.notices.1_day": "1 روز",
-  "chat.notices.3_days": "3 روز",
+  "chat.notices.1_hour": "1 ساعت",
+  "chat.notices.6_hours": "6 ساعت",
+  "chat.notices.24_hours": "24 ساعت",
   "chat.notices.7_days": "7 روز",
   "chat.notices.fading": "در حال محو شدن",
   "chat.notices.scope_geo": "جغرافیایی",
@@ -1296,7 +1310,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "یک npub1… یا یک کلید عمومی Nostr شانزده‌شانزدهی 64 نویسه‌ای وارد کنید.",
   "wallet.zap.sent": "Nutzap فرستاده شد",
-  "wallet.zap.failed": "زپ ناموفق بود",
   "wallet.zap.body":
     "اگر آن‌ها اطلاعات nutzap مطابق NIP-61 منتشر کرده باشند، ecash به کلیدشان قفل می‌شود تا کس دیگری نتواند خرجش کند، و دیگر پس گرفته نمی‌شود. اگر نه، به جایش به شکل توکنی پس‌گرفتنی می‌رود. به شما گفته می‌شود کدام یک رخ داده است.",
   "wallet.zap.contact": "زپ به {name}",
@@ -1907,7 +1920,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "بازگشت",
   "settings.opens_externally": "{label}، بیرون از برنامه باز می‌شود",
-  "settings.peer_id": "شناسهٔ همتا",
   "settings.share_peer_id": "هم‌رسانی شناسهٔ همتای شما",
   "settings.share_id_short": "هم‌رسانی شناسه",
   "settings.share_app": "هم‌رسانی برنامهٔ Airhop",

@@ -276,7 +276,7 @@ export const strings: Strings = {
   "chat.new.group": "비공개 그룹 만들기",
   "chat.new.group_label": "비공개 그룹",
   "chat.new.group_desc":
-    "원하는 사람을 직접 고릅니다. 최대 16명. 블루투스에만 머무릅니다.",
+    "원하는 사람을 직접 고릅니다. 최대 64명. 블루투스로, 인터넷이 켜져 있으면 인터넷으로도 전달됩니다.",
   "chat.new.place": "지오해시로 장소 이동",
   "chat.new.place_label": "장소로 이동",
   "chat.new.place_desc": "지오해시로 어디든 위치 채널을 엽니다.",
@@ -415,7 +415,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "{name}에서 나를 제외했습니다",
   "chat.group.add_failed": "추가하지 못했습니다",
   "chat.group.add_failed_body":
-    "바뀐 것은 없습니다. 지금 연결할 수 없거나, 그룹이 16명으로 가득 찼거나, 내가 만든 그룹이 아닐 수 있습니다.",
+    "바뀐 것은 없습니다. 지금 연결할 수 없거나, 그룹이 64명으로 가득 찼거나, 내가 만든 그룹이 아닐 수 있습니다.",
   "chat.group.remove_failed": "제외하지 못했습니다",
   "chat.group.remove_failed_body":
     "바뀐 것은 없습니다. 그룹 구성원을 바꿀 수 있는 사람은 그룹을 만든 사람뿐입니다.",
@@ -423,9 +423,9 @@ export const strings: Strings = {
     "{name}에서 나갈까요? 이 그룹은 내가 만들었으며, 멤버를 추가하거나 제외할 수 있는 사람은 만든 사람뿐이므로 나간 후에는 아무도 할 수 없습니다. 기록은 이 기기에서 제거됩니다.",
   "chat.group.e2ee": "종단 간 암호화. 멤버만 메시지를 읽을 수 있습니다.",
   "chat.group.cap":
-    "내가 고른 최대 16명. 초대 링크가 없으므로 링크를 전달받아 들어오는 사람은 없습니다.",
-  "chat.group.bluetooth":
-    "블루투스 전용. 범위 밖의 멤버는 돌아오면 메시지를 받습니다.",
+    "내가 고른 최대 64명. 초대 링크가 없으므로 링크를 전달받아 들어오는 사람은 없습니다.",
+  "chat.group.reach":
+    "블루투스 범위 안의 멤버는 메시지를 바로 받습니다. 나머지는 인터넷이 켜져 있으면 인터넷으로, 아니면 범위로 돌아왔을 때 받습니다.",
   "chat.group.members_label": "멤버",
   "chat.group.none_in_range":
     "범위 안에 아무도 없습니다. 그룹을 만들 때 멤버가 근처에 있어야 합니다.",
@@ -597,6 +597,17 @@ export const strings: Strings = {
   "chat.action.forward": "전달",
   "chat.action.select": "선택",
   "chat.select.cancel": "선택 취소",
+  "chat.action.reply": "답장",
+  "chat.action.react": "{emoji}(으)로 반응",
+  "chat.reply.replying_to": "{name}에게 답장",
+  "chat.reply.cancel": "답장 취소",
+  "chat.reply.a11y": "{name}에게 보낸 답장({snippet}): {body}",
+  "chat.reply.show_quoted": "인용된 메시지 보기",
+  "chat.reaction.chip": "{emoji} 반응",
+  "chat.preview.reaction": "{emoji}(으)로 반응함",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body":
+    "bitchat에서 공유되었습니다. Airhop에서는 열 수 없습니다.",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "카메라",
@@ -733,6 +744,10 @@ export const strings: Strings = {
     "브로드캐스트 첨부 파일은 서명은 되지만 암호화되지 않습니다. 비공개 채널로 보내면 여기 텍스트는 암호화된 채로 남는데 첨부 파일만 그대로 노출됩니다.",
   "media.blocked.private_group":
     "브로드캐스트 첨부 파일은 서명은 되지만 암호화되지 않습니다. 비공개 그룹으로 보내면 여기 텍스트는 암호화된 채로 남는데 첨부 파일만 그대로 노출됩니다.",
+  "media.blocked.group_voice":
+    "실시간 음성은 블루투스 범위 안에 있는 그룹 멤버에게 전달됩니다. 지금은 이 그룹의 누구도 범위 안에 없습니다.",
+  "media.blocked.group_voice_off":
+    "그룹에서 말하려면 실시간 음성이 필요한데, 지금 꺼져 있습니다. 블루투스 범위 안의 멤버에게 닿으려면 설정에서 켜세요.",
   "media.blocked.location_channel":
     "위치 채널은 인터넷으로 사람들에게 도달하고, 사진과 파일과 음성 메모는 블루투스로 오갑니다. 그래서 결코 도착하지 못합니다.",
 
@@ -838,15 +853,13 @@ export const strings: Strings = {
     "이 결제를 지갑으로 되돌렸으므로 전달되지 않습니다",
   "chat.info.about": "정보",
   "chat.info.group_desc":
-    "비공개 그룹입니다. 만든 사람이 추가한 멤버만 읽을 수 있고 블루투스에 머무릅니다.",
+    "비공개 그룹입니다. 멤버만 읽을 수 있으며, 블루투스로든 인터넷으로든 마찬가지입니다.",
   "chat.info.teleported_desc":
     "이 지오해시 셀의 공개 위치 채널입니다. Airhop이든 bitchat이든 이 셀에 있는 누구나 인터넷으로 함께 씁니다. 나는 실제로 여기 있는 것이 아니라 텔레포트한 상태입니다.",
   "chat.info.custom_desc":
     "사용자 지정 채널입니다. 이름을 아는 사람은 어떤 Airhop 또는 bitchat 기기에서든 참여할 수 있습니다.",
   "chat.info.private_e2ee": "비공개 · 종단 간 암호화",
   "chat.info.public_plain": "공개 · 암호화되지 않음",
-  "chat.info.group_privacy":
-    "아래 표시된 멤버만 이 그룹을 읽을 수 있습니다. 메시지는 블루투스에 머무르므로 범위 밖의 멤버는 돌아왔을 때 받습니다.",
   "chat.info.teleport_privacy":
     "텔레포트해서 온 장소입니다. 인터넷으로 이 셀의 모두에게 닿으며, 블루투스 범위 안의 누구에게도 닿지 않습니다.",
   "chat.info.location_off_privacy":
@@ -950,8 +963,9 @@ export const strings: Strings = {
     "공지를 가진 모든 사람에게 삭제를 요청합니다. 되돌릴 수 없습니다.",
   "chat.notices.permanent": "영구",
   "chat.notices.fades_soon": "곧 사라짐",
-  "chat.notices.1_day": "1일",
-  "chat.notices.3_days": "3일",
+  "chat.notices.1_hour": "1시간",
+  "chat.notices.6_hours": "6시간",
+  "chat.notices.24_hours": "24시간",
   "chat.notices.7_days": "7일",
   "chat.notices.fading": "사라지는 중",
   "chat.notices.scope_geo": "지오",
@@ -1289,7 +1303,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "npub1… 또는 64자 16진수 Nostr pubkey를 입력하세요.",
   "wallet.zap.sent": "Nutzap을 보냈습니다",
-  "wallet.zap.failed": "Zap 실패",
   "wallet.zap.body":
     "상대가 NIP-61 nutzap 정보를 게시했다면 ecash가 상대의 키에 잠겨 다른 사람은 쓸 수 없게 되고, 되돌릴 수도 없습니다. 게시하지 않았다면 회수 가능한 토큰으로 전달됩니다. 어느 쪽인지 알려드립니다.",
   "wallet.zap.contact": "{name}에게 zap 보내기",
@@ -1894,7 +1907,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "뒤로 가기",
   "settings.opens_externally": "{label}, 앱 외부에서 열림",
-  "settings.peer_id": "피어 ID",
   "settings.share_peer_id": "내 피어 ID 공유",
   "settings.share_id_short": "ID 공유",
   "settings.share_app": "Airhop 앱 공유",

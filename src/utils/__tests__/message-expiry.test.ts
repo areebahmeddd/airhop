@@ -38,6 +38,16 @@ describe("isMessageExpired", () => {
     expect(isMessageExpired(late, NOW + DAY + 1, DAY)).toBe(true);
   });
 
+  it("expires a room post a gateway carried, which nothing moves on", () => {
+    const carried = msg({
+      channel: "geo:city",
+      receivedAtMs: 0,
+      isMine: true,
+      status: "carried",
+    });
+    expect(isMessageExpired(carried, NOW, DAY)).toBe(true);
+  });
+
   it("falls back to the sender's clock for a row without an arrival time", () => {
     const unstamped = msg({
       timestampMs: NOW - 2 * DAY,

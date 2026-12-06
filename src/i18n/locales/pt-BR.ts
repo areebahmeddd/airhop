@@ -282,7 +282,7 @@ export const strings: Strings = {
   "chat.new.group": "Criar um grupo privado",
   "chat.new.group_label": "Grupo privado",
   "chat.new.group_desc":
-    "Escolha pessoas específicas. Até 16. Fica no Bluetooth.",
+    "Escolha pessoas específicas. Até 64. Pelo Bluetooth, e pela internet quando ela está ligada.",
   "chat.new.place": "Ir a um lugar por geohash",
   "chat.new.place_label": "Ir a um lugar",
   "chat.new.place_desc":
@@ -430,7 +430,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Removeu você de {name}",
   "chat.group.add_failed": "Não foi possível adicionar",
   "chat.group.add_failed_body":
-    "Nada mudou. Ou a pessoa não está acessível agora, ou o grupo está cheio com 16, ou você não é quem criou.",
+    "Nada mudou. Ou a pessoa não está acessível agora, ou o grupo está cheio com 64, ou você não é quem criou.",
   "chat.group.remove_failed": "Não foi possível remover",
   "chat.group.remove_failed_body":
     "Nada mudou. Só quem criou o grupo pode mudar quem está nele.",
@@ -439,9 +439,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "Criptografado de ponta a ponta. Só os membros conseguem ler as mensagens.",
   "chat.group.cap":
-    "Até 16 pessoas, escolhidas por você. Não existe link de convite, então ninguém entra por ter recebido um encaminhado.",
-  "chat.group.bluetooth":
-    "Só Bluetooth. Os membros fora de alcance recebem as mensagens quando voltarem.",
+    "Até 64 pessoas, escolhidas por você. Não existe link de convite, então ninguém entra por ter recebido um encaminhado.",
+  "chat.group.reach":
+    "Os membros no alcance do Bluetooth recebem as mensagens diretamente. Os demais recebem pela internet quando ela está ligada, ou quando voltarem ao alcance.",
   "chat.group.members_label": "Membros",
   "chat.group.none_in_range":
     "Ninguém está ao alcance. Os membros precisam estar por perto quando você cria o grupo.",
@@ -617,6 +617,17 @@ export const strings: Strings = {
   "chat.action.forward": "Encaminhar",
   "chat.action.select": "Selecionar",
   "chat.select.cancel": "Cancelar a seleção",
+  "chat.action.reply": "Responder",
+  "chat.action.react": "Reagir com {emoji}",
+  "chat.reply.replying_to": "Respondendo a {name}",
+  "chat.reply.cancel": "Cancelar a resposta",
+  "chat.reply.a11y": "Em resposta a {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Mostrar a mensagem citada",
+  "chat.reaction.chip": "Reação {emoji}",
+  "chat.preview.reaction": "Reagiu com {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body":
+    "Compartilhado do bitchat. O Airhop não consegue abrir.",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Câmera",
@@ -755,6 +766,10 @@ export const strings: Strings = {
     "Um anexo de difusão é assinado mas não é criptografado, então mandá-lo para um canal privado o deixaria aberto enquanto o texto daqui continua criptografado.",
   "media.blocked.private_group":
     "Um anexo de difusão é assinado mas não é criptografado, então mandá-lo para um grupo privado o deixaria aberto enquanto o texto daqui continua criptografado.",
+  "media.blocked.group_voice":
+    "A voz ao vivo chega aos membros do grupo no alcance do Bluetooth. Ninguém deste grupo está no alcance agora.",
+  "media.blocked.group_voice_off":
+    "Falar em um grupo usa a voz ao vivo, que está desligada. Ative-a nas Configurações para alcançar os membros no alcance do Bluetooth.",
   "media.blocked.location_channel":
     "Um canal de localização alcança as pessoas pela internet, e fotos, arquivos e notas de voz viajam por Bluetooth, então nunca chegariam.",
 
@@ -864,15 +879,13 @@ export const strings: Strings = {
     "Você trouxe este pagamento de volta para sua carteira, então ele não será entregue",
   "chat.info.about": "Sobre",
   "chat.info.group_desc":
-    "Um grupo privado. Só os membros que quem criou adicionou conseguem ler, e ele fica no Bluetooth.",
+    "Um grupo privado. Só os membros conseguem ler, pelo Bluetooth ou pela internet.",
   "chat.info.teleported_desc":
     "Um canal de localização público para esta célula de geohash. Qualquer um na célula, no Airhop ou no bitchat, compartilha ele pela internet. Você está teletransportado, não fisicamente aqui.",
   "chat.info.custom_desc":
     "Um canal personalizado. Qualquer um que saiba o nome pode entrar de qualquer aparelho com Airhop ou bitchat.",
   "chat.info.private_e2ee": "Privado · criptografado de ponta a ponta",
   "chat.info.public_plain": "Público · sem criptografia",
-  "chat.info.group_privacy":
-    "Só os membros mostrados abaixo conseguem ler este grupo. As mensagens ficam no Bluetooth, então membros fora de alcance recebem quando voltarem.",
   "chat.info.teleport_privacy":
     "Um lugar para onde você se teletransportou. Alcança todo mundo nesta célula pela internet, e ninguém dentro do alcance do Bluetooth.",
   "chat.info.location_off_privacy":
@@ -976,8 +989,9 @@ export const strings: Strings = {
     "Todos que o têm vão receber um pedido para removê-lo. Não dá para desfazer.",
   "chat.notices.permanent": "Permanente",
   "chat.notices.fades_soon": "some logo",
-  "chat.notices.1_day": "1 dia",
-  "chat.notices.3_days": "3 dias",
+  "chat.notices.1_hour": "1 hora",
+  "chat.notices.6_hours": "6 horas",
+  "chat.notices.24_hours": "24 horas",
   "chat.notices.7_days": "7 dias",
   "chat.notices.fading": "sumindo",
   "chat.notices.scope_geo": "Geo",
@@ -1328,7 +1342,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Digite um npub1… ou uma chave pública do Nostr em hexadecimal de 64 caracteres.",
   "wallet.zap.sent": "Nutzap enviado",
-  "wallet.zap.failed": "O zap falhou",
   "wallet.zap.body":
     "Se a pessoa publicar informações de nutzap do NIP-61, o ecash fica travado na chave dela para que mais ninguém possa gastar, e não dá para retomar. Se não, ele vai como um token retomável. Você será avisado do que aconteceu.",
   "wallet.zap.contact": "Mandar um zap para {name}",
@@ -1951,7 +1964,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "Voltar",
   "settings.opens_externally": "{label}, abre fora do app",
-  "settings.peer_id": "ID de par",
   "settings.share_peer_id": "Compartilhe seu ID de par",
   "settings.share_id_short": "Compartilhar ID",
   "settings.share_app": "Compartilhe o app Airhop",

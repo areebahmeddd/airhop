@@ -278,7 +278,7 @@ export const strings: Strings = {
   "chat.new.group": "Skapa en privat grupp",
   "chat.new.group_label": "Privat grupp",
   "chat.new.group_desc":
-    "Välj bestämda personer. Upp till 16. Stannar på Bluetooth.",
+    "Välj bestämda personer. Upp till 64. Via Bluetooth, och via internet när det är på.",
   "chat.new.place": "Gå till en plats via geohash",
   "chat.new.place_label": "Gå till en plats",
   "chat.new.place_desc": "Öppna en platskanal var som helst via dess geohash.",
@@ -423,7 +423,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Tog bort dig från {name}",
   "chat.group.add_failed": "Kunde inte lägga till dem",
   "chat.group.add_failed_body":
-    "Inget ändrades. Antingen går de inte att nå just nu, eller så är gruppen full vid 16, eller så är det inte du som skapade den.",
+    "Inget ändrades. Antingen går de inte att nå just nu, eller så är gruppen full vid 64, eller så är det inte du som skapade den.",
   "chat.group.remove_failed": "Kunde inte ta bort dem",
   "chat.group.remove_failed_body":
     "Inget ändrades. Bara den som skapade gruppen kan ändra vilka som är med.",
@@ -432,9 +432,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "Krypterad hela vägen. Bara medlemmar kan läsa meddelandena.",
   "chat.group.cap":
-    "Upp till 16 personer, valda av dig. Det finns ingen inbjudningslänk, så ingen kommer in genom att få en vidarebefordrad.",
-  "chat.group.bluetooth":
-    "Endast Bluetooth. Medlemmar utom räckhåll får meddelandena när de är tillbaka.",
+    "Upp till 64 personer, valda av dig. Det finns ingen inbjudningslänk, så ingen kommer in genom att få en vidarebefordrad.",
+  "chat.group.reach":
+    "Medlemmar inom Bluetooth-räckhåll får meddelandena direkt. Övriga får dem via internet när det är på, eller när de är tillbaka inom räckhåll.",
   "chat.group.members_label": "Medlemmar",
   "chat.group.none_in_range":
     "Ingen är inom räckhåll. Medlemmar måste vara i närheten när du skapar gruppen.",
@@ -610,6 +610,16 @@ export const strings: Strings = {
   "chat.action.forward": "Vidarebefordra",
   "chat.action.select": "Välj",
   "chat.select.cancel": "Avbryt markeringen",
+  "chat.action.reply": "Svara",
+  "chat.action.react": "Reagera med {emoji}",
+  "chat.reply.replying_to": "Svarar {name}",
+  "chat.reply.cancel": "Avbryt svaret",
+  "chat.reply.a11y": "Svar till {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Visa det citerade meddelandet",
+  "chat.reaction.chip": "Reaktion {emoji}",
+  "chat.preview.reaction": "Reagerade med {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "Delat från bitchat. Airhop kan inte öppna det.",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -745,6 +755,10 @@ export const strings: Strings = {
     "En utsänd bilaga signeras men krypteras inte, så att skicka en till en privat kanal skulle lägga den i klartext medan texten här förblir krypterad.",
   "media.blocked.private_group":
     "En utsänd bilaga signeras men krypteras inte, så att skicka en till en privat grupp skulle lägga den i klartext medan texten här förblir krypterad.",
+  "media.blocked.group_voice":
+    "Direktröst når gruppmedlemmar inom Bluetooth-räckvidd. Ingen från den här gruppen är inom räckvidd just nu.",
+  "media.blocked.group_voice_off":
+    "Att prata i en grupp använder direktröst, som är avstängd. Slå på den i Inställningar för att nå medlemmar inom Bluetooth-räckvidd.",
   "media.blocked.location_channel":
     "En platskanal når fram över internet, och foton, filer och röstmeddelanden går över Bluetooth, så de skulle aldrig komma fram.",
 
@@ -853,15 +867,13 @@ export const strings: Strings = {
     "Du tog tillbaka betalningen till din plånbok, så den levereras inte",
   "chat.info.about": "Om",
   "chat.info.group_desc":
-    "En privat grupp. Bara medlemmarna som skaparen lade till kan läsa den, och den stannar på Bluetooth.",
+    "En privat grupp. Bara medlemmarna kan läsa den, via Bluetooth eller internet.",
   "chat.info.teleported_desc":
     "En öppen platskanal för den här geohash-cellen. Alla i cellen, på Airhop eller bitchat, delar den över internet. Du är teleporterad, inte fysiskt här.",
   "chat.info.custom_desc":
     "En egen kanal. Alla som känner till namnet kan gå med från vilken Airhop- eller bitchat-enhet som helst.",
   "chat.info.private_e2ee": "Privat · krypterad hela vägen",
   "chat.info.public_plain": "Öppen · okrypterad",
-  "chat.info.group_privacy":
-    "Bara medlemmarna nedan kan läsa den här gruppen. Meddelanden stannar på Bluetooth, så medlemmar utom räckhåll får dem när de är tillbaka.",
   "chat.info.teleport_privacy":
     "En plats du teleporterat till. Den når alla i den här cellen över internet, och ingen inom Bluetooth-räckhåll.",
   "chat.info.location_off_privacy":
@@ -966,8 +978,9 @@ export const strings: Strings = {
     "Alla som har det ombeds ta bort det. Det går inte att ångra.",
   "chat.notices.permanent": "Permanent",
   "chat.notices.fades_soon": "bleknar snart",
-  "chat.notices.1_day": "1 dag",
-  "chat.notices.3_days": "3 dagar",
+  "chat.notices.1_hour": "1 timme",
+  "chat.notices.6_hours": "6 timmar",
+  "chat.notices.24_hours": "24 timmar",
   "chat.notices.7_days": "7 dagar",
   "chat.notices.fading": "bleknar",
   "chat.notices.scope_geo": "Geo",
@@ -1305,7 +1318,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Ange en npub1… eller en publik Nostr-nyckel på 64 hex-tecken.",
   "wallet.zap.sent": "Nutzap skickad",
-  "wallet.zap.failed": "Zappen misslyckades",
   "wallet.zap.body":
     "Om de publicerar NIP-61-nutzapuppgifter låses ecashen till deras nyckel så att ingen annan kan göra av med den, och då går den inte att ta tillbaka. Om inte går den i stället som ett token du kan ta tillbaka. Du får veta vilket det blev.",
   "wallet.zap.contact": "Zappa {name}",
@@ -1918,7 +1930,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "Tillbaka",
   "settings.opens_externally": "{label}, öppnas utanför appen",
-  "settings.peer_id": "Peer-ID",
   "settings.share_peer_id": "Dela ditt peer-ID",
   "settings.share_id_short": "Dela ID",
   "settings.share_app": "Dela Airhop-appen",

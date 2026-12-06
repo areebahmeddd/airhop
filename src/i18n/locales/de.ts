@@ -286,7 +286,7 @@ export const strings: Strings = {
   "chat.new.group": "Private Gruppe erstellen",
   "chat.new.group_label": "Private Gruppe",
   "chat.new.group_desc":
-    "Wähle bestimmte Personen. Bis zu 16. Bleibt auf Bluetooth.",
+    "Wähle bestimmte Personen. Bis zu 64. Über Bluetooth und, wenn es an ist, über das Internet.",
   "chat.new.place": "Zu einem Ort per Geohash",
   "chat.new.place_label": "Zu einem Ort",
   "chat.new.place_desc":
@@ -440,7 +440,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Hat dich aus {name} entfernt",
   "chat.group.add_failed": "Hinzufügen nicht möglich",
   "chat.group.add_failed_body":
-    "Nichts hat sich geändert. Entweder ist die Person gerade nicht erreichbar, die Gruppe ist mit 16 voll, oder du bist nicht ihr Ersteller.",
+    "Nichts hat sich geändert. Entweder ist die Person gerade nicht erreichbar, die Gruppe ist mit 64 voll, oder du bist nicht ihr Ersteller.",
   "chat.group.remove_failed": "Entfernen nicht möglich",
   "chat.group.remove_failed_body":
     "Nichts hat sich geändert. Nur wer die Gruppe erstellt hat, kann ändern, wer darin ist.",
@@ -449,9 +449,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "Ende-zu-Ende-verschlüsselt. Nur Mitglieder können die Nachrichten lesen.",
   "chat.group.cap":
-    "Bis zu 16 Personen, von dir ausgewählt. Es gibt keinen Einladungslink, also tritt niemand bei, weil ihm einer weitergeleitet wurde.",
-  "chat.group.bluetooth":
-    "Nur Bluetooth. Mitglieder außer Reichweite erhalten Nachrichten, sobald sie zurück sind.",
+    "Bis zu 64 Personen, von dir ausgewählt. Es gibt keinen Einladungslink, also tritt niemand bei, weil ihm einer weitergeleitet wurde.",
+  "chat.group.reach":
+    "Mitglieder in Bluetooth-Reichweite erhalten Nachrichten direkt. Die anderen erhalten sie über das Internet, wenn es an ist, oder sobald sie wieder in Reichweite sind.",
   "chat.group.members_label": "Mitglieder",
   "chat.group.none_in_range":
     "Niemand ist in Reichweite. Mitglieder müssen in der Nähe sein, wenn du die Gruppe erstellst.",
@@ -627,6 +627,16 @@ export const strings: Strings = {
   "chat.action.forward": "Weiterleiten",
   "chat.action.select": "Auswählen",
   "chat.select.cancel": "Auswahl aufheben",
+  "chat.action.reply": "Antworten",
+  "chat.action.react": "Mit {emoji} reagieren",
+  "chat.reply.replying_to": "Antwort an {name}",
+  "chat.reply.cancel": "Antwort verwerfen",
+  "chat.reply.a11y": "Antwort an {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Zitierte Nachricht anzeigen",
+  "chat.reaction.chip": "Reaktion {emoji}",
+  "chat.preview.reaction": "Hat mit {emoji} reagiert",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "Aus bitchat geteilt. Airhop kann es nicht öffnen.",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -767,6 +777,10 @@ export const strings: Strings = {
     "Ein gesendeter Anhang ist signiert, aber nicht verschlüsselt. In einen privaten Kanal geschickt läge er also offen, während der Text hier verschlüsselt bleibt.",
   "media.blocked.private_group":
     "Ein gesendeter Anhang ist signiert, aber nicht verschlüsselt. In eine private Gruppe geschickt läge er also offen, während der Text hier verschlüsselt bleibt.",
+  "media.blocked.group_voice":
+    "Live-Sprache erreicht Gruppenmitglieder in Bluetooth-Reichweite. Gerade ist niemand aus dieser Gruppe in Reichweite.",
+  "media.blocked.group_voice_off":
+    "Sprechen in einer Gruppe nutzt Live-Sprache, und die ist aus. Schalte sie in den Einstellungen ein, um Mitglieder in Bluetooth-Reichweite zu erreichen.",
   "media.blocked.location_channel":
     "Ein Standortkanal erreicht Menschen über das Internet, und Fotos, Dateien und Sprachnotizen laufen über Bluetooth, würden also nie ankommen.",
 
@@ -878,15 +892,13 @@ export const strings: Strings = {
     "Du hast diese Zahlung in deine Wallet zurückgeholt, sie wird also nicht zugestellt",
   "chat.info.about": "Info",
   "chat.info.group_desc":
-    "Eine private Gruppe. Nur die Mitglieder, die der Ersteller hinzugefügt hat, können mitlesen, und sie bleibt auf Bluetooth.",
+    "Eine private Gruppe. Nur ihre Mitglieder können mitlesen, über Bluetooth oder das Internet.",
   "chat.info.teleported_desc":
     "Ein öffentlicher Standortkanal für diese Geohash-Zelle. Alle in der Zelle, ob auf Airhop oder bitchat, teilen ihn über das Internet. Du bist teleportiert, nicht wirklich hier.",
   "chat.info.custom_desc":
     "Ein eigener Kanal. Alle, die den Namen kennen, können von jedem Airhop- oder bitchat-Gerät beitreten.",
   "chat.info.private_e2ee": "Privat · Ende-zu-Ende-verschlüsselt",
   "chat.info.public_plain": "Öffentlich · unverschlüsselt",
-  "chat.info.group_privacy":
-    "Nur die unten gezeigten Mitglieder können diese Gruppe lesen. Nachrichten bleiben auf Bluetooth, deshalb erhalten Mitglieder außer Reichweite sie, sobald sie zurück sind.",
   "chat.info.teleport_privacy":
     "Ein Ort, zu dem du teleportiert bist. Er erreicht alle in dieser Zelle über das Internet und niemanden in Bluetooth-Reichweite.",
   "chat.info.location_off_privacy":
@@ -993,8 +1005,9 @@ export const strings: Strings = {
     "Alle, die ihn haben, werden gebeten, ihn zu entfernen. Das lässt sich nicht rückgängig machen.",
   "chat.notices.permanent": "Dauerhaft",
   "chat.notices.fades_soon": "verblasst bald",
-  "chat.notices.1_day": "1 Tag",
-  "chat.notices.3_days": "3 Tage",
+  "chat.notices.1_hour": "1 Stunde",
+  "chat.notices.6_hours": "6 Stunden",
+  "chat.notices.24_hours": "24 Stunden",
   "chat.notices.7_days": "7 Tage",
   "chat.notices.fading": "verblasst",
   "chat.notices.scope_geo": "Geo",
@@ -1340,7 +1353,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Gib einen npub1… oder einen 64-stelligen Nostr-Pubkey in Hex ein.",
   "wallet.zap.sent": "Nutzap gesendet",
-  "wallet.zap.failed": "Zap fehlgeschlagen",
   "wallet.zap.body":
     "Wenn die Person NIP-61-Nutzap-Infos veröffentlicht, wird das Ecash an ihren Schlüssel gebunden, sodass es niemand sonst ausgeben kann und es sich nicht zurückholen lässt. Andernfalls geht es als zurückholbarer Token raus. Du erfährst, was davon passiert ist.",
   "wallet.zap.contact": "{name} zappen",
@@ -1978,7 +1990,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "Zurück",
   "settings.opens_externally": "{label}, öffnet außerhalb der App",
-  "settings.peer_id": "Peer-ID",
   "settings.share_peer_id": "Deine Peer-ID teilen",
   "settings.share_id_short": "ID teilen",
   "settings.share_app": "Die Airhop-App teilen",

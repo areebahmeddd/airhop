@@ -314,7 +314,8 @@ export const strings = {
     "A room anyone with the link can join. Create one, or join with a link you were sent.",
   "chat.new.group": "Create a private group",
   "chat.new.group_label": "Private group",
-  "chat.new.group_desc": "Pick specific people. Up to 16. Stays on Bluetooth.",
+  "chat.new.group_desc":
+    "Pick specific people. Up to 64. Over Bluetooth, and the internet when it is on.",
   "chat.new.place": "Go to a place by geohash",
   "chat.new.place_label": "Go to a place",
   "chat.new.place_desc": "Open a location channel anywhere by its geohash.",
@@ -454,7 +455,7 @@ export const strings = {
   "chat.group.removed_you": "Removed you from {name}",
   "chat.group.add_failed": "Could not add them",
   "chat.group.add_failed_body":
-    "Nothing changed. Either they are not reachable right now, the group is full at 16, or you are not its creator.",
+    "Nothing changed. Either they are not reachable right now, the group is full at 64, or you are not its creator.",
   "chat.group.remove_failed": "Could not remove them",
   "chat.group.remove_failed_body":
     "Nothing changed. Only the person who created the group can change who is in it.",
@@ -463,9 +464,9 @@ export const strings = {
   "chat.group.e2ee":
     "End-to-end encrypted. Only members can read the messages.",
   "chat.group.cap":
-    "Up to 16 people, chosen by you. There is no invite link, so nobody joins by being forwarded one.",
-  "chat.group.bluetooth":
-    "Bluetooth only. Members out of range receive messages once they are back.",
+    "Up to 64 people, chosen by you. There is no invite link, so nobody joins by being forwarded one.",
+  "chat.group.reach":
+    "Members in Bluetooth range get messages directly. The rest get them over the internet when it is on, or once they are back in range.",
   "chat.group.members_label": "Members",
   "chat.group.none_in_range":
     "No one is in range. Members must be nearby when you create the group.",
@@ -638,6 +639,16 @@ export const strings = {
   "chat.action.forward": "Forward",
   "chat.action.select": "Select",
   "chat.select.cancel": "Cancel selection",
+  "chat.action.reply": "Reply",
+  "chat.action.react": "React with {emoji}",
+  "chat.reply.replying_to": "Replying to {name}",
+  "chat.reply.cancel": "Cancel reply",
+  "chat.reply.a11y": "In reply to {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Show quoted message",
+  "chat.reaction.chip": "{emoji} reaction",
+  "chat.preview.reaction": "Reacted {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "Shared from bitchat. Airhop can’t open it.",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Camera",
@@ -776,6 +787,10 @@ export const strings = {
     "A broadcast attachment is signed but not encrypted, so sending one into a private channel would put it in the clear while the text here stays encrypted.",
   "media.blocked.private_group":
     "A broadcast attachment is signed but not encrypted, so sending one into a private group would put it in the clear while the text here stays encrypted.",
+  "media.blocked.group_voice":
+    "Live voice reaches group members in Bluetooth range. Nobody from this group is in range right now.",
+  "media.blocked.group_voice_off":
+    "Talking in a group uses live voice, which is off. Turn it on in Settings to reach members in Bluetooth range.",
   "media.blocked.location_channel":
     "A location channel reaches people over the internet, and photos, files and voice notes travel over Bluetooth, so they would never arrive.",
 
@@ -879,15 +894,13 @@ export const strings = {
     "You took this payment back into your wallet, so it will not be delivered",
   "chat.info.about": "About",
   "chat.info.group_desc":
-    "A private group. Only the members the creator added can read it, and it stays on Bluetooth.",
+    "A private group. Only its members can read it, over Bluetooth or the internet.",
   "chat.info.teleported_desc":
     "A public location channel for this geohash cell. Anyone in the cell, on Airhop or bitchat, shares it over the internet. You are teleported, not physically here.",
   "chat.info.custom_desc":
     "A custom channel. Anyone who knows the name can join from any Airhop or bitchat device.",
   "chat.info.private_e2ee": "Private · end-to-end encrypted",
   "chat.info.public_plain": "Public · unencrypted",
-  "chat.info.group_privacy":
-    "Only the members shown below can read this group. Messages stay on Bluetooth, so members out of range receive them once they are back.",
   "chat.info.teleport_privacy":
     "A place you teleported to. It reaches everyone in this cell over the internet, and nobody in Bluetooth range.",
   "chat.info.location_off_privacy":
@@ -988,8 +1001,9 @@ export const strings = {
     "Everyone who has it is asked to remove it. You cannot undo this.",
   "chat.notices.permanent": "Permanent",
   "chat.notices.fades_soon": "fades soon",
-  "chat.notices.1_day": "1 day",
-  "chat.notices.3_days": "3 days",
+  "chat.notices.1_hour": "1 hour",
+  "chat.notices.6_hours": "6 hours",
+  "chat.notices.24_hours": "24 hours",
   "chat.notices.7_days": "7 days",
   "chat.notices.fading": "fading",
   "chat.notices.scope_geo": "Geo",
@@ -1324,7 +1338,6 @@ export const strings = {
   "wallet.zap.invalid_pubkey_body":
     "Enter an npub1… or a 64-character hex Nostr pubkey.",
   "wallet.zap.sent": "Nutzap sent",
-  "wallet.zap.failed": "Zap failed",
   "wallet.zap.body":
     "If they publish NIP-61 nutzap info, the ecash is locked to their key so nobody else can spend it, and cannot be taken back. If not, it goes as a reclaimable token instead. You will be told which happened.",
   "wallet.zap.contact": "Zap {name}",
@@ -1930,7 +1943,6 @@ export const strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "Go back",
   "settings.opens_externally": "{label}, opens outside the app",
-  "settings.peer_id": "Peer ID",
   "settings.share_peer_id": "Share your peer ID",
   "settings.share_id_short": "Share ID",
   "settings.share_app": "Share the Airhop app",

@@ -1,6 +1,7 @@
 // Geohash channels: which channels are location channels and at what
 // precision, what a typed geohash is accepted as, where the presence heartbeat
-// goes and when, and how a flood in a cell is limited.
+// goes and when, how a flood in a cell is limited, and which location notes
+// are shown.
 //
 // The cell math and relay selection underneath live in core and are pinned by
 // geohash-presence.test.ts and geo-relay.test.ts.
@@ -12,7 +13,9 @@ import {
 import { KIND_PRESENCE } from "@core/nostr/geohash-presence";
 import type { NostrClient } from "@core/nostr/nostr-client";
 import { ed25519 } from "@noble/curves/ed25519.js";
+import { useActivityStore } from "@store/activity-store";
 import { useChatStore } from "@store/chat-store";
+import { useLocationNotesStore } from "@store/location-notes-store";
 import { useSettingsStore } from "@store/settings-store";
 import type { Event } from "nostr-tools";
 import {
@@ -69,23 +72,24 @@ describe("teleport: typed geohashes", () => {
     expect(normalizeGeohash("bcdefghjkmnpqrstuvwxyz")).toHaveLength(12);
   });
 
-  it("accepts geohashes of 2 to 12 valid chars", () => {
+  it("accepts geohashes of 1 to 12 valid chars, as bitchat-ios does", () => {
+    expect(isValidGeohash("u")).toBe(true);
     expect(isValidGeohash("td")).toBe(true);
     expect(isValidGeohash("tdr1k")).toBe(true);
     expect(isValidGeohash("u4pruydqqvj8")).toBe(true); // 12
   });
 
-  it("rejects too short, too long, or out-of-alphabet geohashes", () => {
-    expect(isValidGeohash("t")).toBe(false); // 1 char
+  it("rejects empty, too long, or out-of-alphabet geohashes", () => {
     expect(isValidGeohash("u4pruydqqvj8x")).toBe(false); // 13 chars
+    expect(isValidGeohash("a")).toBe(false); // a is not in the alphabet
     expect(isValidGeohash("tail")).toBe(false); // a, i, l not allowed
     expect(isValidGeohash("")).toBe(false);
   });
 
   it("maps geohash length to the same coverage level as bitchat", () => {
-    // bitchat GeohashChannelLevel.level(forLength:): 0-2 region, 3-4 province,
-    // 5 city, 6 neighborhood, 7 block, 8+ building. Same buckets; the length-7
-    // label reads "City block" to match the #block default channel's wording.
+    // bitchat-ios's buckets: 0-2 region, 3-4 province, 5 city, 6
+    // neighborhood, 7 block, 8+ building. The length-7 label reads "City
+    // block" to match the #block default channel's wording.
     expect(geohashLevelName("t")).toBe("Region");
     expect(geohashLevelName("td")).toBe("Region");
     expect(geohashLevelName("tdr")).toBe("Province");
@@ -317,6 +321,173 @@ describe("location channel flood limit", () => {
       service.ingestCarriedEvent({ ...chat(i), tags: [["g", geohash!]] });
     }
     expect(useChatStore.getState().messages["#city"]).toHaveLength(5);
+    service.stop();
+  });
+
+  // NIP-13 work buys a flooder nothing, as in bitchat-ios. The IDs below lead
+  // with far more than 8 zero bits.
+  it("limits a sender whatever proof of work it carries", async () => {
+    const subs: Subscription[] = [];
+    const service = newService(subs);
+    await service.refresh();
+    const room = subs.find((s) => s.kinds.includes(20000))!;
+    room.onEose?.();
+
+    for (let i = 0; i < 20; i++) {
+      room.onEvent({ ...chat(i), tags: [["nonce", String(i), "8"]] });
+    }
+    expect(useChatStore.getState().messages["#city"]).toHaveLength(5);
+    service.stop();
+  });
+});
+
+// Location notes (kind 1): what reaches the notices sheet and the bell, and
+// how a note is retracted.
+describe("location notes", () => {
+  interface Subscription {
+    onEvent: (event: Event) => void;
+    kinds: number[];
+  }
+
+  function newService(
+    subs: Subscription[],
+    published: Event[] = [],
+  ): GeohashChannelService {
+    const client = {
+      subscribe: (
+        filters: { kinds: number[] }[],
+        onEvent: (event: Event) => void,
+      ) => {
+        subs.push({ onEvent, kinds: filters[0].kinds });
+        return { close: () => undefined };
+      },
+      publish: async (event: Event) => {
+        published.push(event);
+        return { relay: "", ok: true };
+      },
+    } as unknown as NostrClient;
+    return new GeohashChannelService(
+      client,
+      ed25519.utils.randomSecretKey(),
+      "alice",
+    );
+  }
+
+  let serial = 0;
+  function note(geohash: string, content: string, tags: string[][]): Event {
+    serial += 1;
+    return {
+      id: serial.toString(16).padStart(64, "0"),
+      pubkey: "b".repeat(64),
+      created_at: Math.floor(Date.now() / 1000),
+      kind: 1,
+      tags: [["g", geohash], ...tags],
+      content,
+      sig: "",
+    };
+  }
+
+  async function openCell(
+    subs: Subscription[],
+    service: GeohashChannelService,
+  ) {
+    await service.refresh();
+    const geohash = service.geohashFor("#city")!;
+    const feed = subs.find((s) => s.kinds.includes(1))!;
+    return { geohash, deliver: (event: Event) => feed.onEvent(event) };
+  }
+
+  function shown(geohash: string): string[] {
+    return (useLocationNotesStore.getState().notesByGeohash[geohash] ?? []).map(
+      (n) => n.content,
+    );
+  }
+
+  beforeEach(() => {
+    useSettingsStore.getState().setGeoRelayDiscovery(true);
+    useChatStore.setState({ channels: ["#city"], messages: {} });
+    useLocationNotesStore.getState().clearAll();
+    useActivityStore.getState().clearAll();
+  });
+
+  // Any key can write the tag, so urgency comes only from a signed board post.
+  it("never marks a received note urgent", async () => {
+    const subs: Subscription[] = [];
+    const service = newService(subs);
+    const { geohash, deliver } = await openCell(subs, service);
+
+    deliver(note(geohash, "road closed", [["t", "urgent"]]));
+    const notes = useLocationNotesStore.getState().notesByGeohash[geohash];
+    expect(notes.map((n) => n.isUrgent)).toEqual([false]);
+    const entries = useActivityStore.getState().entries;
+    expect(entries.map((e) => e.previewKey)).toEqual(["notif.notice"]);
+    service.stop();
+  });
+
+  it("hides Place Feed replies, photo notes and empty notes, and does not notify", async () => {
+    const subs: Subscription[] = [];
+    const service = newService(subs);
+    const { geohash, deliver } = await openCell(subs, service);
+    const parent = "c".repeat(64);
+
+    deliver(note(geohash, "marked reply", [["e", parent, "", "root"]]));
+    deliver(note(geohash, "positional reply", [["e", parent]]));
+    deliver(
+      note(geohash, "look at this", [
+        ["imeta", "url https://example.com/a.jpg", "x " + "d".repeat(64)],
+      ]),
+    );
+    deliver(note(geohash, "  ", []));
+    expect(shown(geohash)).toEqual([]);
+    expect(useActivityStore.getState().entries).toEqual([]);
+    service.stop();
+  });
+
+  it("keeps a teleported note and one that only mentions another", async () => {
+    const subs: Subscription[] = [];
+    const service = newService(subs);
+    const { geohash, deliver } = await openCell(subs, service);
+
+    deliver(note(geohash, "from afar", [["t", "teleport"]]));
+    deliver(note(geohash, "as noted", [["e", "c".repeat(64), "", "mention"]]));
+    deliver(note(geohash, "not an id", [["e", "not hex"]]));
+    expect(shown(geohash).sort()).toEqual([
+      "as noted",
+      "from afar",
+      "not an id",
+    ]);
+    service.stop();
+  });
+
+  // bitchat-ios asks for deletions by cell, so one without `g` never reaches
+  // it.
+  it("tags a deletion with the note's cell", async () => {
+    const subs: Subscription[] = [];
+    const published: Event[] = [];
+    const service = newService(subs, published);
+    const { geohash } = await openCell(subs, service);
+
+    const target = "e".repeat(64);
+    expect(await service.deleteBoardNote(geohash, target)).toBe(true);
+    const deletion = published.find((e) => e.kind === 5);
+    expect(deletion?.tags).toEqual([
+      ["e", target],
+      ["g", geohash],
+    ]);
+    service.stop();
+  });
+
+  // Hidden notes key on an `e` tag, so Airhop's own must never carry one.
+  it("writes a note bitchat-ios reads as a top-level post", async () => {
+    const subs: Subscription[] = [];
+    const published: Event[] = [];
+    const service = newService(subs, published);
+    const { geohash } = await openCell(subs, service);
+
+    await service.publishBoardNote(geohash, "hello", "alice", null, true);
+    const sent = published.find((e) => e.kind === 1);
+    expect(sent?.tags.map(([name]) => name)).toEqual(["g", "n", "t"]);
+    expect(sent?.tags).toContainEqual(["t", "urgent"]);
     service.stop();
   });
 });

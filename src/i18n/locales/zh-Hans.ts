@@ -267,7 +267,8 @@ export const strings: Strings = {
     "拿到链接的人都能加入的房间。可以新建一个，也可以用别人发来的链接加入。",
   "chat.new.group": "创建私密群组",
   "chat.new.group_label": "私密群组",
-  "chat.new.group_desc": "挑选特定的人，最多 16 位。只走蓝牙。",
+  "chat.new.group_desc":
+    "选择特定的人。最多 64 人。走蓝牙，开启互联网时也走互联网。",
   "chat.new.place": "按 geohash 前往某地",
   "chat.new.place_label": "前往某地",
   "chat.new.place_desc": "用 geohash 打开任意地点的位置频道。",
@@ -397,7 +398,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "把你移出了 {name}",
   "chat.group.add_failed": "无法添加对方",
   "chat.group.add_failed_body":
-    "没有任何变化。可能是现在联系不上对方，或者群组已满 16 人，又或者你不是它的创建者。",
+    "没有任何变化。可能是现在联系不上对方，或者群组已满 64 人，又或者你不是它的创建者。",
   "chat.group.remove_failed": "无法移除对方",
   "chat.group.remove_failed_body":
     "没有任何变化。只有创建群组的人才能更改群成员。",
@@ -405,8 +406,9 @@ export const strings: Strings = {
     "退出 {name}？这个群组是你创建的，只有创建者才能添加或移除成员，所以你退出后就没有人能这样做了。它的历史记录会从这台设备上移除。",
   "chat.group.e2ee": "端到端加密。只有成员能读到消息。",
   "chat.group.cap":
-    "由你挑选，最多 16 人。没有邀请链接，所以不会有人靠转发来的链接进来。",
-  "chat.group.bluetooth": "仅蓝牙。超出范围的成员回来后就会收到消息。",
+    "由你挑选，最多 64 人。没有邀请链接，所以不会有人靠转发来的链接进来。",
+  "chat.group.reach":
+    "在蓝牙范围内的成员直接收到消息。其他成员在互联网开启时通过互联网收到，或回到范围内后收到。",
   "chat.group.members_label": "成员",
   "chat.group.none_in_range": "范围内没有人。创建群组时成员必须在附近。",
   "chat.group.create_title": "创建群组",
@@ -566,6 +568,16 @@ export const strings: Strings = {
   "chat.action.forward": "转发",
   "chat.action.select": "选择",
   "chat.select.cancel": "取消选择",
+  "chat.action.reply": "回复",
+  "chat.action.react": "用 {emoji} 回应",
+  "chat.reply.replying_to": "回复 {name}",
+  "chat.reply.cancel": "取消回复",
+  "chat.reply.a11y": "回复 {name}（{snippet}）：{body}",
+  "chat.reply.show_quoted": "显示被引用的消息",
+  "chat.reaction.chip": "{emoji} 回应",
+  "chat.preview.reaction": "回应了 {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "从 bitchat 分享。Airhop 无法打开。",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "相机",
@@ -696,6 +708,10 @@ export const strings: Strings = {
     "广播附件只有签名而没有加密，所以把它发进私密频道会让它以明文形式暴露，而这里的文字仍然是加密的。",
   "media.blocked.private_group":
     "广播附件只有签名而没有加密，所以把它发进私密群组会让它以明文形式暴露，而这里的文字仍然是加密的。",
+  "media.blocked.group_voice":
+    "实时语音会传到蓝牙范围内的群组成员。现在这个群组里没有人在范围内。",
+  "media.blocked.group_voice_off":
+    "在群组里说话需要实时语音，而它已关闭。在设置中打开它，即可传到蓝牙范围内的成员。",
   "media.blocked.location_channel":
     "位置频道通过互联网触达他人，而照片、文件和语音留言走的是蓝牙，所以它们永远送不到。",
 
@@ -796,15 +812,13 @@ export const strings: Strings = {
   "chat.info.reclaimed_desc": "你已把这笔付款收回自己的钱包，因此它不会送达",
   "chat.info.about": "关于",
   "chat.info.group_desc":
-    "一个私密群组。只有创建者添加的成员能读到，而且它只走蓝牙。",
+    "一个私密群组。只有成员能读到，无论经由蓝牙还是互联网。",
   "chat.info.teleported_desc":
     "这个 geohash 网格的公开位置频道。网格内的任何人，无论用 Airhop 还是 bitchat，都通过互联网共享它。你是远程接入的，人并不在这里。",
   "chat.info.custom_desc":
     "一个自定义频道。知道名称的人都能从任意 Airhop 或 bitchat 设备加入。",
   "chat.info.private_e2ee": "私密 · 端到端加密",
   "chat.info.public_plain": "公开 · 未加密",
-  "chat.info.group_privacy":
-    "只有下面列出的成员能读到这个群组。消息只走蓝牙，所以超出范围的成员回来后就会收到。",
   "chat.info.teleport_privacy":
     "你远程接入的一个地方。它通过互联网触达这个网格里的每个人，而不会触达蓝牙范围内的任何人。",
   "chat.info.location_off_privacy":
@@ -902,8 +916,9 @@ export const strings: Strings = {
     "所有收到它的人都会被请求删除它。此操作无法撤销。",
   "chat.notices.permanent": "永久",
   "chat.notices.fades_soon": "即将消退",
-  "chat.notices.1_day": "1 天",
-  "chat.notices.3_days": "3 天",
+  "chat.notices.1_hour": "1 小时",
+  "chat.notices.6_hours": "6 小时",
+  "chat.notices.24_hours": "24 小时",
   "chat.notices.7_days": "7 天",
   "chat.notices.fading": "消退中",
   "chat.notices.scope_geo": "地理",
@@ -1219,7 +1234,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "请输入 npub1… 开头的公钥，或者 64 位十六进制的 Nostr 公钥。",
   "wallet.zap.sent": "Nutzap 已发送",
-  "wallet.zap.failed": "打闪失败",
   "wallet.zap.body":
     "如果对方公布了 NIP-61 nutzap 信息，这笔 ecash 会锁定到对方的密钥上，别人花不了，也收不回来。如果没有，它会改为以可收回的代币形式发出。系统会告诉你实际走了哪一种。",
   "wallet.zap.contact": "给 {name} 打闪",
@@ -1791,7 +1805,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "返回",
   "settings.opens_externally": "{label}，在应用外打开",
-  "settings.peer_id": "节点 ID",
   "settings.share_peer_id": "分享你的节点 ID",
   "settings.share_id_short": "分享 ID",
   "settings.share_app": "分享 Airhop 应用",

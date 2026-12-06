@@ -288,7 +288,7 @@ export const strings: Strings = {
   "chat.new.group": "Gumawa ng pribadong grupo",
   "chat.new.group_label": "Pribadong grupo",
   "chat.new.group_desc":
-    "Pumili ng partikular na mga tao. Hanggang 16. Nananatili sa Bluetooth.",
+    "Pumili ng partikular na mga tao. Hanggang 64. Sa Bluetooth, at sa internet kapag naka-on ito.",
   "chat.new.place": "Pumunta sa isang lugar sa pamamagitan ng geohash",
   "chat.new.place_label": "Pumunta sa isang lugar",
   "chat.new.place_desc":
@@ -438,7 +438,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Inalis ka sa {name}",
   "chat.group.add_failed": "Hindi sila naidagdag",
   "chat.group.add_failed_body":
-    "Walang nagbago. Alinman sa hindi sila maabot ngayon, puno na ang grupo sa 16, o hindi ikaw ang gumawa nito.",
+    "Walang nagbago. Alinman sa hindi sila maabot ngayon, puno na ang grupo sa 64, o hindi ikaw ang gumawa nito.",
   "chat.group.remove_failed": "Hindi sila naalis",
   "chat.group.remove_failed_body":
     "Walang nagbago. Ang gumawa lang ng grupo ang makakapagpalit kung sino ang nandoon.",
@@ -447,9 +447,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "Naka-encrypt nang dulo-sa-dulo. Mga miyembro lang ang makakabasa ng mga mensahe.",
   "chat.group.cap":
-    "Hanggang 16 na tao, ikaw ang pipili. Walang link ng imbitasyon, kaya walang nakakasali dahil lang may nagpasa nito sa kanila.",
-  "chat.group.bluetooth":
-    "Bluetooth lang. Natatanggap ng mga miyembrong wala sa saklaw ang mga mensahe kapag nakabalik na sila.",
+    "Hanggang 64 na tao, ikaw ang pipili. Walang link ng imbitasyon, kaya walang nakakasali dahil lang may nagpasa nito sa kanila.",
+  "chat.group.reach":
+    "Direktang natatanggap ng mga miyembrong abot ng Bluetooth ang mga mensahe. Natatanggap ng iba ang mga ito sa internet kapag naka-on ito, o kapag nakabalik na sila sa saklaw.",
   "chat.group.members_label": "Mga miyembro",
   "chat.group.none_in_range":
     "Walang taong nasa saklaw. Dapat nasa malapit ang mga miyembro kapag gumawa ka ng grupo.",
@@ -629,6 +629,17 @@ export const strings: Strings = {
   "chat.action.forward": "Ipasa",
   "chat.action.select": "Piliin",
   "chat.select.cancel": "Kanselahin ang pagpili",
+  "chat.action.reply": "Sumagot",
+  "chat.action.react": "Mag-react ng {emoji}",
+  "chat.reply.replying_to": "Sumasagot kay {name}",
+  "chat.reply.cancel": "Kanselahin ang sagot",
+  "chat.reply.a11y": "Bilang sagot kay {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Ipakita ang sinipi na mensahe",
+  "chat.reaction.chip": "Reaksyong {emoji}",
+  "chat.preview.reaction": "Nag-react ng {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body":
+    "Ibinahagi mula sa bitchat. Hindi ito mabubuksan ng Airhop.",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Camera",
@@ -768,6 +779,10 @@ export const strings: Strings = {
     "Nilalagdaan pero hindi ini-encrypt ang isang broadcast na attachment, kaya kapag ipinadala ito sa pribadong channel, mailalantad ito samantalang nananatiling naka-encrypt ang teksto rito.",
   "media.blocked.private_group":
     "Nilalagdaan pero hindi ini-encrypt ang isang broadcast na attachment, kaya kapag ipinadala ito sa pribadong grupo, mailalantad ito samantalang nananatiling naka-encrypt ang teksto rito.",
+  "media.blocked.group_voice":
+    "Umaabot ang live na boses sa mga miyembro ng grupo na abot ng Bluetooth. Walang sinuman mula sa grupong ito ang nasa abot ngayon.",
+  "media.blocked.group_voice_off":
+    "Gumagamit ng live na boses ang pagsasalita sa grupo, at naka-off ito. I-on ito sa Mga Setting para maabot ang mga miyembrong abot ng Bluetooth.",
   "media.blocked.location_channel":
     "Umaabot ang channel ng lokasyon sa mga tao sa pamamagitan ng internet, at dumadaan sa Bluetooth ang larawan, file at voice note, kaya hindi talaga ito makakarating.",
 
@@ -881,15 +896,13 @@ export const strings: Strings = {
     "Ibinalik mo ang bayad na ito sa wallet mo, kaya hindi ito maihahatid",
   "chat.info.about": "Tungkol dito",
   "chat.info.group_desc":
-    "Isang pribadong grupo. Ang mga miyembrong idinagdag ng gumawa lang ang makakabasa nito, at nananatili ito sa Bluetooth.",
+    "Isang pribadong grupo. Ang mga miyembro lang nito ang makakabasa nito, sa Bluetooth man o sa internet.",
   "chat.info.teleported_desc":
     "Isang pampublikong channel ng lokasyon para sa cell na geohash na ito. Ibinabahagi ito sa internet ng sinumang nasa cell, nasa Airhop man o bitchat. Nagteleport ka, hindi ka pisikal na nandito.",
   "chat.info.custom_desc":
     "Isang custom na channel. Makakasali ang sinumang nakakaalam ng pangalan mula sa kahit anong device na may Airhop o bitchat.",
   "chat.info.private_e2ee": "Pribado · naka-encrypt nang dulo-sa-dulo",
   "chat.info.public_plain": "Pampubliko · hindi naka-encrypt",
-  "chat.info.group_privacy":
-    "Ang mga miyembrong nakalista sa ibaba lang ang makakabasa ng grupong ito. Nananatili sa Bluetooth ang mga mensahe, kaya natatanggap ng mga miyembrong wala sa saklaw ang mga ito kapag nakabalik na sila.",
   "chat.info.teleport_privacy":
     "Isang lugar na tinelepotran mo. Umaabot ito sa lahat ng nasa cell na ito sa internet, at wala kahit isa sa saklaw ng Bluetooth.",
   "chat.info.location_off_privacy":
@@ -995,8 +1008,9 @@ export const strings: Strings = {
     "Hihilingin sa lahat ng may hawak nito na alisin ito. Hindi mo na ito maa-undo.",
   "chat.notices.permanent": "Permanente",
   "chat.notices.fades_soon": "malapit nang kumupas",
-  "chat.notices.1_day": "1 araw",
-  "chat.notices.3_days": "3 araw",
+  "chat.notices.1_hour": "1 oras",
+  "chat.notices.6_hours": "6 oras",
+  "chat.notices.24_hours": "24 oras",
   "chat.notices.7_days": "7 araw",
   "chat.notices.fading": "kumukupas",
   "chat.notices.scope_geo": "Geo",
@@ -1354,7 +1368,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Maglagay ng npub1… o 64-karakter na hex na pampublikong susi ng Nostr.",
   "wallet.zap.sent": "Naipadala ang nutzap",
-  "wallet.zap.failed": "Nabigo ang zap",
   "wallet.zap.body":
     "Kung naglalathala sila ng impormasyong nutzap ng NIP-61, nakakandado ang ecash sa susi nila kaya walang ibang makakagastos nito, at hindi na ito mababawi. Kung hindi, ipinapadala ito bilang tokeng puwedeng bawiin. Sasabihin sa iyo kung alin ang nangyari.",
   "wallet.zap.contact": "I-zap si {name}",
@@ -1985,7 +1998,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "Bumalik",
   "settings.opens_externally": "{label}, bumubukas sa labas ng app",
-  "settings.peer_id": "Peer ID",
   "settings.share_peer_id": "Ibahagi ang iyong peer ID",
   "settings.share_id_short": "Ibahagi ang ID",
   "settings.share_app": "Ibahagi ang app ng Airhop",

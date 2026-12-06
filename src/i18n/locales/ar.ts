@@ -273,7 +273,8 @@ export const strings: Strings = {
     "غرفة يمكن لأي شخص لديه الرابط الانضمام إليها. أنشئ واحدة، أو انضم برابط وصلك.",
   "chat.new.group": "إنشاء مجموعة خاصة",
   "chat.new.group_label": "مجموعة خاصة",
-  "chat.new.group_desc": "اختر أشخاصًا بعينهم. حتى 16. تبقى على البلوتوث.",
+  "chat.new.group_desc":
+    "اختر أشخاصًا بعينهم. حتى 64. عبر البلوتوث، وعبر الإنترنت حين يكون مفعّلًا.",
   "chat.new.place": "اذهب إلى مكان عبر الجيوهاش",
   "chat.new.place_label": "اذهب إلى مكان",
   "chat.new.place_desc": "افتح قناة موقع في أي مكان عبر الجيوهاش الخاص بها.",
@@ -408,7 +409,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "أزالك من {name}",
   "chat.group.add_failed": "تعذّرت إضافتهم",
   "chat.group.add_failed_body":
-    "لم يتغير شيء. إما أنهم غير متاحين الآن، أو أن المجموعة مكتملة عند 16، أو أنك لست منشئها.",
+    "لم يتغير شيء. إما أنهم غير متاحين الآن، أو أن المجموعة مكتملة عند 64، أو أنك لست منشئها.",
   "chat.group.remove_failed": "تعذّرت إزالتهم",
   "chat.group.remove_failed_body":
     "لم يتغير شيء. من أنشأ المجموعة وحده يمكنه تغيير من فيها.",
@@ -417,9 +418,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "مشفّرة من طرف إلى طرف. الأعضاء وحدهم يمكنهم قراءة الرسائل.",
   "chat.group.cap":
-    "حتى 16 شخصًا تختارهم بنفسك. لا يوجد رابط دعوة، فلا ينضم أحد لأن أحدهم أعاد توجيه رابط إليه.",
-  "chat.group.bluetooth":
-    "البلوتوث فقط. الأعضاء خارج النطاق يستلمون الرسائل بمجرد عودتهم.",
+    "حتى 64 شخصًا تختارهم بنفسك. لا يوجد رابط دعوة، فلا ينضم أحد لأن أحدهم أعاد توجيه رابط إليه.",
+  "chat.group.reach":
+    "الأعضاء ضمن نطاق البلوتوث يستلمون الرسائل مباشرة. والبقية يستلمونها عبر الإنترنت حين يكون مفعّلًا، أو بمجرد عودتهم إلى النطاق.",
   "chat.group.members_label": "الأعضاء",
   "chat.group.none_in_range":
     "لا أحد ضمن النطاق. يجب أن يكون الأعضاء بالجوار عند إنشائك المجموعة.",
@@ -589,6 +590,16 @@ export const strings: Strings = {
   "chat.action.forward": "إعادة توجيه",
   "chat.action.select": "تحديد",
   "chat.select.cancel": "إلغاء التحديد",
+  "chat.action.reply": "رد",
+  "chat.action.react": "التفاعل بـ {emoji}",
+  "chat.reply.replying_to": "الرد على {name}",
+  "chat.reply.cancel": "إلغاء الرد",
+  "chat.reply.a11y": "ردًا على {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "عرض الرسالة المقتبسة",
+  "chat.reaction.chip": "تفاعل {emoji}",
+  "chat.preview.reaction": "تفاعل بـ {emoji}",
+  "chat.preview.ecash": "النقد الإلكتروني",
+  "chat.remote_media.body": "تمت مشاركته من bitchat. لا يستطيع Airhop فتحه.",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "الكاميرا",
@@ -720,6 +731,10 @@ export const strings: Strings = {
     "المرفق المُذاع موقَّع لكنه غير مشفّر، لذا إرساله إلى قناة خاصة سيضعه في العلن بينما يبقى النص هنا مشفّرًا.",
   "media.blocked.private_group":
     "المرفق المُذاع موقَّع لكنه غير مشفّر، لذا إرساله إلى مجموعة خاصة سيضعه في العلن بينما يبقى النص هنا مشفّرًا.",
+  "media.blocked.group_voice":
+    "يصل الصوت المباشر إلى أعضاء المجموعة ضمن نطاق البلوتوث. لا أحد من هذه المجموعة ضمن النطاق الآن.",
+  "media.blocked.group_voice_off":
+    "التحدث في مجموعة يستخدم الصوت المباشر، وهو متوقف. شغّله من الإعدادات للوصول إلى الأعضاء ضمن نطاق البلوتوث.",
   "media.blocked.location_channel":
     "قناة الموقع تصل إلى الناس عبر الإنترنت، والصور والملفات والملاحظات الصوتية تنتقل عبر البلوتوث، فلن تصل أبدًا.",
 
@@ -822,15 +837,13 @@ export const strings: Strings = {
   "chat.info.reclaimed_desc": "استرجعت هذه الدفعة إلى محفظتك، لذلك لن تُسلَّم",
   "chat.info.about": "حول",
   "chat.info.group_desc":
-    "مجموعة خاصة. الأعضاء الذين أضافهم المنشئ وحدهم يمكنهم قراءتها، وتبقى على البلوتوث.",
+    "مجموعة خاصة. لا يقرؤها إلا أعضاؤها، عبر البلوتوث أو الإنترنت.",
   "chat.info.teleported_desc":
     "قناة موقع عامة لخلية الجيوهاش هذه. كل من في الخلية، على Airhop أو bitchat، يشاركها عبر الإنترنت. أنت منتقل عن بُعد، لست هنا فعليًا.",
   "chat.info.custom_desc":
     "قناة مخصصة. أي شخص يعرف الاسم يمكنه الانضمام من أي جهاز Airhop أو bitchat.",
   "chat.info.private_e2ee": "خاصة · مشفّرة من طرف إلى طرف",
   "chat.info.public_plain": "عامة · غير مشفّرة",
-  "chat.info.group_privacy":
-    "الأعضاء الظاهرون أدناه وحدهم يمكنهم قراءة هذه المجموعة. تبقى الرسائل على البلوتوث، لذا يستلمها الأعضاء خارج النطاق بمجرد عودتهم.",
   "chat.info.teleport_privacy":
     "مكان انتقلت إليه عن بُعد. يصل إلى كل من في هذه الخلية عبر الإنترنت، ولا يصل إلى أحد ضمن نطاق البلوتوث.",
   "chat.info.location_off_privacy":
@@ -930,8 +943,9 @@ export const strings: Strings = {
     "سيُطلب من كل من لديه إزالته. لا يمكنك التراجع عن ذلك.",
   "chat.notices.permanent": "دائم",
   "chat.notices.fades_soon": "يختفي قريبًا",
-  "chat.notices.1_day": "يوم واحد",
-  "chat.notices.3_days": "3 أيام",
+  "chat.notices.1_hour": "ساعة واحدة",
+  "chat.notices.6_hours": "6 ساعات",
+  "chat.notices.24_hours": "24 ساعة",
   "chat.notices.7_days": "7 أيام",
   "chat.notices.fading": "يختفي",
   "chat.notices.scope_geo": "جغرافي",
@@ -1258,7 +1272,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "أدخل npub1… أو مفتاح Nostr عامًا من 64 خانة ست عشرية.",
   "wallet.zap.sent": "أُرسل النَتزاب",
-  "wallet.zap.failed": "فشل الزاب",
   "wallet.zap.body":
     "إن نشروا معلومات نَتزاب وفق NIP-61، يُقفل النقد الإلكتروني على مفتاحهم فلا يستطيع أحد غيرهم إنفاقه، ولا يمكن استرجاعه. وإن لم يفعلوا، يذهب كتوكن قابل للاسترجاع بدلًا من ذلك. وسنخبرك بأيهما حدث.",
   "wallet.zap.contact": "إرسال زاب إلى {name}",
@@ -1851,7 +1864,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "رجوع",
   "settings.opens_externally": "{label}، يفتح خارج التطبيق",
-  "settings.peer_id": "معرّف النظير",
   "settings.share_peer_id": "مشاركة معرّف النظير الخاص بك",
   "settings.share_id_short": "مشاركة المعرّف",
   "settings.share_app": "مشاركة تطبيق Airhop",

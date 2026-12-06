@@ -282,7 +282,7 @@ export const strings: Strings = {
   "chat.new.group": "Створити приватну групу",
   "chat.new.group_label": "Приватна група",
   "chat.new.group_desc":
-    "Виберіть конкретних людей. До 16. Лишається на Bluetooth.",
+    "Виберіть конкретних людей. До 64. Через Bluetooth, а коли інтернет увімкнено, то й через нього.",
   "chat.new.place": "Перейти до місця за geohash",
   "chat.new.place_label": "Перейти до місця",
   "chat.new.place_desc": "Відкрийте канал місцевості будь-де за його geohash.",
@@ -423,7 +423,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Вилучає вас із {name}",
   "chat.group.add_failed": "Не вдалося їх додати",
   "chat.group.add_failed_body":
-    "Нічого не змінилося. Або зараз до них не дістатися, або група заповнена на 16, або творець не ви.",
+    "Нічого не змінилося. Або зараз до них не дістатися, або група заповнена на 64, або творець не ви.",
   "chat.group.remove_failed": "Не вдалося їх вилучити",
   "chat.group.remove_failed_body":
     "Нічого не змінилося. Змінювати склад групи може лише той, хто її створив.",
@@ -432,9 +432,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "Наскрізне шифрування. Читати повідомлення можуть лише учасники.",
   "chat.group.cap":
-    "До 16 людей, вибраних вами. Посилання-запрошення немає, тож ніхто не потрапляє сюди через переслане посилання.",
-  "chat.group.bluetooth":
-    "Лише Bluetooth. Учасники поза радіусом отримають повідомлення, щойно повернуться.",
+    "До 64 людей, вибраних вами. Посилання-запрошення немає, тож ніхто не потрапляє сюди через переслане посилання.",
+  "chat.group.reach":
+    "Учасники в радіусі Bluetooth отримують повідомлення напряму. Решта отримує їх через інтернет, коли його увімкнено, або щойно повернуться в радіус.",
   "chat.group.members_label": "Учасники",
   "chat.group.none_in_range":
     "У радіусі нікого немає. Учасники мають бути поблизу, коли ви створюєте групу.",
@@ -613,6 +613,16 @@ export const strings: Strings = {
   "chat.action.forward": "Переслати",
   "chat.action.select": "Вибрати",
   "chat.select.cancel": "Скасувати вибір",
+  "chat.action.reply": "Відповісти",
+  "chat.action.react": "Відреагувати {emoji}",
+  "chat.reply.replying_to": "Відповідь для {name}",
+  "chat.reply.cancel": "Скасувати відповідь",
+  "chat.reply.a11y": "У відповідь {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Показати цитоване повідомлення",
+  "chat.reaction.chip": "Реакція {emoji}",
+  "chat.preview.reaction": "Додано реакцію {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "Надіслано з bitchat. Airhop не може це відкрити.",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Камера",
@@ -750,6 +760,10 @@ export const strings: Strings = {
     "Транслюване вкладення підписується, але не шифрується, тож надсилання його в приватний канал залишило б його відкритим, тоді як текст тут лишається зашифрованим.",
   "media.blocked.private_group":
     "Транслюване вкладення підписується, але не шифрується, тож надсилання його в приватну групу залишило б його відкритим, тоді як текст тут лишається зашифрованим.",
+  "media.blocked.group_voice":
+    "Живий голос доходить до учасників групи в радіусі Bluetooth. Зараз нікого з цієї групи немає в радіусі.",
+  "media.blocked.group_voice_off":
+    "Розмова в групі йде через живий голос, а він вимкнений. Увімкніть його в налаштуваннях, щоб дістатися учасників у радіусі Bluetooth.",
   "media.blocked.location_channel":
     "Канал місцевості дістає людей через інтернет, а фото, файли та голосові нотатки йдуть через Bluetooth, тож вони ніколи б не дійшли.",
 
@@ -859,15 +873,13 @@ export const strings: Strings = {
     "Ви забрали цей платіж назад у гаманець, тож доставлено його не буде",
   "chat.info.about": "Про це",
   "chat.info.group_desc":
-    "Приватна група. Читати її можуть лише учасники, яких додав творець, і вона лишається на Bluetooth.",
+    "Приватна група. Читати її можуть лише учасники, через Bluetooth або інтернет.",
   "chat.info.teleported_desc":
     "Публічний канал місцевості для цієї комірки geohash. Ним діляться через інтернет усі в комірці, і на Airhop, і на bitchat. Ви телепортовані, а не тут фізично.",
   "chat.info.custom_desc":
     "Власний канал. Приєднатися може будь-хто, хто знає назву, з будь-якого пристрою з Airhop чи bitchat.",
   "chat.info.private_e2ee": "Приватний · наскрізне шифрування",
   "chat.info.public_plain": "Публічний · без шифрування",
-  "chat.info.group_privacy":
-    "Читати цю групу можуть лише учасники, показані нижче. Повідомлення лишаються на Bluetooth, тож учасники поза радіусом отримають їх, щойно повернуться.",
   "chat.info.teleport_privacy":
     "Місце, куди ви телепортувалися. Воно дістає всіх у цій комірці через інтернет і нікого в радіусі Bluetooth.",
   "chat.info.location_off_privacy":
@@ -969,8 +981,9 @@ export const strings: Strings = {
     "Усіх, у кого воно є, попросять його видалити. Цю дію не можна скасувати.",
   "chat.notices.permanent": "Безстроково",
   "chat.notices.fades_soon": "скоро зникне",
-  "chat.notices.1_day": "1 день",
-  "chat.notices.3_days": "3 дні",
+  "chat.notices.1_hour": "1 година",
+  "chat.notices.6_hours": "6 годин",
+  "chat.notices.24_hours": "24 години",
   "chat.notices.7_days": "7 днів",
   "chat.notices.fading": "зникає",
   "chat.notices.scope_geo": "Гео",
@@ -1313,7 +1326,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Введіть npub1… або 64-символьний шістнадцятковий відкритий ключ Nostr.",
   "wallet.zap.sent": "Nutzap надіслано",
-  "wallet.zap.failed": "Zap не вдався",
   "wallet.zap.body":
     "Якщо вони публікують дані nutzap за NIP-61, ecash прив’язується до їхнього ключа, тож ніхто інший його не витратить, і забрати його назад не вийде. Якщо ні, він піде як токен, який можна забрати. Вам скажуть, що саме сталося.",
   "wallet.zap.contact": "Надіслати zap: {name}",
@@ -1926,7 +1938,6 @@ export const strings: Strings = {
   // ---- Settings: shared chrome ----
   "settings.back": "Повернутися",
   "settings.opens_externally": "{label}, відкривається поза застосунком",
-  "settings.peer_id": "Ідентифікатор піра",
   "settings.share_peer_id": "Поділитися своїм ідентифікатором піра",
   "settings.share_id_short": "Поділитися ID",
   "settings.share_app": "Поділитися застосунком Airhop",
