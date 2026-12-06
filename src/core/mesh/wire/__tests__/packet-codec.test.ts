@@ -4,7 +4,7 @@
 // encoding.
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { deflateRaw } from "pako";
-import { optimalBlockSize, pad } from "../message-padding";
+import { optimalBlockSize, pad, signingBlockSize } from "../message-padding";
 import {
   BROADCAST_ID,
   computePacketId,
@@ -14,6 +14,7 @@ import {
   isBroadcast,
   isForMe,
   PacketType,
+  padsBLEFrame,
   signPacket,
   verifyPacket,
   type Packet,
@@ -151,6 +152,48 @@ describe("packet-codec", () => {
       const encoded = encodePacket(makePacket({ payload: big, flags: 0 }));
       expect((encoded[11] & Flags.COMPRESSED) !== 0).toBe(false);
     });
+
+    // bitchat-ios refuses a file or Noise frame expanding past 32:1, so a
+    // repetitive file compressed further would never arrive there.
+    it("leaves a file uncompressed past 32:1, and compresses it below", () => {
+      const flat = new Uint8Array(8 * 1024);
+      const isCompressed = (type: PacketType, payload: Uint8Array): boolean =>
+        (encodePacket(makePacket({ type, payload, flags: 0 }))[11] &
+          Flags.COMPRESSED) !==
+        0;
+      expect(isCompressed(PacketType.CHANNEL_MSG, flat)).toBe(true);
+      expect(isCompressed(PacketType.FILE_TRANSFER, flat)).toBe(false);
+      expect(isCompressed(PacketType.NOISE_ENCRYPTED, flat)).toBe(false);
+
+      const text = new TextEncoder().encode(
+        "the mesh is up near the north gate, relay running all evening. ".repeat(
+          4,
+        ),
+      );
+      expect(isCompressed(PacketType.FILE_TRANSFER, text)).toBe(true);
+      const decoded = decodePacket(
+        encodePacket(
+          makePacket({ type: PacketType.FILE_TRANSFER, payload: flat }),
+        ),
+      );
+      expect(decoded!.payload).toEqual(flat);
+    });
+
+    it("refuses a file frame that declares more than 32:1", () => {
+      const encoded = encodePacket(
+        makePacket({
+          type: PacketType.CHANNEL_MSG,
+          payload: new Uint8Array(8 * 1024),
+          flags: 0,
+        }),
+      );
+      expect((encoded[11] & Flags.COMPRESSED) !== 0).toBe(true);
+      expect(decodePacket(encoded)).not.toBeNull();
+      // Byte 1 is the type, outside the compressed payload.
+      const asFile = encoded.slice();
+      asFile[1] = PacketType.FILE_TRANSFER;
+      expect(decodePacket(asFile)).toBeNull();
+    });
   });
 
   describe("signing and verification", () => {
@@ -209,6 +252,115 @@ describe("packet-codec", () => {
     });
   });
 
+  // The wire pads to the next multiple of 256, as bitchat-ios does; the signing
+  // preimage keeps the power-of-two blocks with 16 bytes of headroom. The two
+  // disagree at exactly the sizes below, which is where swapping them would
+  // show.
+  describe("wire padding versus the signing preimage", () => {
+    const RECIPIENT = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]);
+    // v2 header 16, sender 8, recipient 8.
+    const OVERHEAD = 32;
+
+    // An unsigned directed Noise frame of exactly `size` bytes unpadded. The
+    // coprime step keeps every byte value distinct, so nothing compresses.
+    function noiseFrame(size: number, type = PacketType.NOISE_ENCRYPTED) {
+      const payload = new Uint8Array(size - OVERHEAD);
+      for (let i = 0; i < payload.length; i++) {
+        payload[i] = (i * 167 + 13) & 0xff;
+      }
+      return makePacket({ type, payload, flags: 0, recipientID: RECIPIENT });
+    }
+
+    it.each([
+      // [unpadded, on the wire]
+      [100, 256],
+      [240, 256],
+      [241, 256],
+      [255, 256],
+      [256, 256],
+      [257, 512],
+      [497, 512],
+      [512, 512],
+      [513, 768],
+      [767, 768],
+      [800, 1024],
+      [1009, 1024],
+      [1100, 1280],
+      [1300, 1536],
+      [1600, 1792],
+      [1800, 2048],
+      [2040, 2048],
+      [2048, 2048],
+      [2100, 2100],
+    ])("pads a %i-byte Noise frame to %i on the wire", (size, wire) => {
+      const p = noiseFrame(size);
+      expect(encodePacket(p, false)).toHaveLength(size);
+      const encoded = encodePacket(p);
+      expect(encoded).toHaveLength(wire);
+      expect(Array.from(decodePacket(encoded)!.payload)).toEqual(
+        Array.from(p.payload),
+      );
+    });
+
+    it("pads exactly the Noise and private-channel types on the wire", () => {
+      const padded = new Set<number>([
+        PacketType.NOISE_HANDSHAKE,
+        PacketType.NOISE_ENCRYPTED,
+        PacketType.CHANNEL_ENC,
+      ]);
+      for (let type = 0; type <= 0xff; type++) {
+        expect(padsBLEFrame(type as PacketType)).toBe(padded.has(type));
+      }
+      expect(
+        encodePacket(noiseFrame(300, PacketType.NOISE_HANDSHAKE)),
+      ).toHaveLength(512);
+      expect(
+        encodePacket(noiseFrame(300, PacketType.CHANNEL_MSG)),
+      ).toHaveLength(300);
+    });
+
+    // Each size is unsigned-encoding length: 241 to 255, 497 to 767, 1009 to
+    // 1791 and 2033 to 2047 are where the wire block and the signing block
+    // differ.
+    it.each([100, 241, 255, 300, 497, 600, 800, 1009, 1100, 1800, 2040])(
+      "signs a %i-byte unsigned encoding over the signing-rule preimage",
+      (size) => {
+        const priv = ed25519.utils.randomSecretKey();
+        const pub = ed25519.getPublicKey(priv);
+        const p = { ...noiseFrame(size), flags: Flags.SIGNED };
+        const unsigned = encodePacket({ ...p, flags: 0, ttl: 0 }, false);
+        expect(unsigned).toHaveLength(size);
+        const preimage = pad(unsigned, signingBlockSize(size));
+
+        p.signature = signPacket(p, priv);
+        expect(ed25519.verify(p.signature, preimage, pub)).toBe(true);
+        expect(verifyPacket(p, pub)).toBe(true);
+
+        // Two bitchat-ios releases signed the wire-padded encoding instead,
+        // which Airhop does not accept (no workaround for that upstream bug).
+        const wirePadded = pad(unsigned, optimalBlockSize(size));
+        if (wirePadded.length !== preimage.length) {
+          const other = ed25519.sign(wirePadded, priv);
+          expect(verifyPacket({ ...p, signature: other }, pub)).toBe(false);
+        }
+      },
+    );
+
+    it("decodes a frame padded by either block rule, or by any PKCS#7 tail", () => {
+      const p = noiseFrame(300);
+      const bare = encodePacket(p, false);
+      for (const target of [
+        optimalBlockSize(300),
+        signingBlockSize(300),
+        301,
+        555,
+      ]) {
+        const decoded = decodePacket(pad(bare, target));
+        expect(Array.from(decoded!.payload)).toEqual(Array.from(p.payload));
+      }
+    });
+  });
+
   // bitchat signs and verifies over the RE-ENCODED packet, so a re-encode has
   // to reproduce the originator's exact bytes. DEFLATE output is not canonical
   // and the three implementations use three different encoders (Apple's
@@ -239,19 +391,18 @@ describe("packet-codec", () => {
     // going through encodePacket. Building the fixture with our own encoder
     // would be circular: it would re-compress and the frame would stop being
     // foreign, so the tests would pass even without the wire-form reuse.
-    // `padded` separates the two senses of padding that the protocol keeps
+    // `blockSize` separates the two senses of padding that the protocol keeps
     // apart. The SIGNING PREIMAGE is padded for every type on every
-    // implementation (toBinaryDataForSigning encodes with padding on), so a
-    // preimage is always built with padded=true. The wire frame follows the
-    // per-type policy, and ANNOUNCE, which this fixture builds, is one of the
-    // types bitchat does not pad. Getting these the same way round is the whole
-    // point of the fixture.
+    // implementation, by the signing rule, so a preimage is always built with
+    // signingBlockSize. The wire frame follows the per-type policy, and
+    // ANNOUNCE, which this fixture builds, is one of the types bitchat does not
+    // pad. Getting these the same way round is the whole point of the fixture.
     function buildFrame(
       ttl: number,
       compressedPayload: Uint8Array,
       originalSize: number,
       signature: Uint8Array | null,
-      padded = false,
+      blockSize?: (size: number) => number,
     ): Uint8Array {
       const isSigned = signature !== null;
       const payloadDataSize = compressedPayload.length + 4; // + originalSize field
@@ -275,7 +426,7 @@ describe("packet-codec", () => {
       buf.set(compressedPayload, off);
       off += compressedPayload.length;
       if (signature !== null) buf.set(signature, off);
-      return padded ? pad(buf, optimalBlockSize(buf.length)) : buf;
+      return blockSize ? pad(buf, blockSize(buf.length)) : buf;
     }
 
     // A frame exactly as another implementation would have put it on the wire:
@@ -287,7 +438,13 @@ describe("packet-codec", () => {
       const pub = ed25519.getPublicKey(priv);
       // Signing preimage: same frame with ttl=0 and no signature (bitchat
       // toBinaryDataForSigning), always padded whatever the wire form is.
-      const preimage = buildFrame(0, foreignBytes, payload.length, null, true);
+      const preimage = buildFrame(
+        0,
+        foreignBytes,
+        payload.length,
+        null,
+        signingBlockSize,
+      );
       const signature = ed25519.sign(preimage, priv);
       const frame = buildFrame(ttl, foreignBytes, payload.length, signature);
       return { frame, payload, foreignBytes, pub };
@@ -336,14 +493,20 @@ describe("packet-codec", () => {
       const foreignBytes = deflateRaw(payload, LEGACY_ENCODER);
       const priv = ed25519.utils.randomSecretKey();
       const pub = ed25519.getPublicKey(priv);
-      const preimage = buildFrame(0, foreignBytes, payload.length, null, true);
+      const preimage = buildFrame(
+        0,
+        foreignBytes,
+        payload.length,
+        null,
+        signingBlockSize,
+      );
       const signature = ed25519.sign(preimage, priv);
       const padded = buildFrame(
         7,
         foreignBytes,
         payload.length,
         signature,
-        true,
+        optimalBlockSize,
       );
 
       const decoded = decodePacket(padded)!;

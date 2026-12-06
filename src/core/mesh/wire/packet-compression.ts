@@ -1,5 +1,4 @@
-// Payload compression in bitchat's CompressionUtil format: raw DEFLATE plus the
-// original size.
+// Payload compression in bitchat's format: raw DEFLATE plus the original size.
 //
 // bitchat compresses payloads with raw DEFLATE (RFC 1951, no zlib header) and
 // stores the original size so the receiver can restore it. bitchat-ios uses

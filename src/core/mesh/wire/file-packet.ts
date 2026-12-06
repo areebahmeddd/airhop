@@ -1,5 +1,4 @@
-// Attachment wire format, byte-compatible with bitchat's BitchatFilePacket
-// (BitchatFilePacket.swift / MimeType.swift / FileTransferLimits.swift).
+// Attachment wire format, byte-compatible with bitchat's file packet.
 //
 // A whole file travels as ONE FILE_TRANSFER (0x22) packet whose payload is a TLV
 // blob, and the fragment layer splits it into frames that fit a single BLE write.
@@ -9,7 +8,7 @@
 // skips as unknown, so multi-channel routing, voice-note durations and captions
 // survive without breaking its parsing.
 
-// Limits. MAX_FILE_BYTES is bitchat's FileTransferLimits ceiling, which both
+// Limits. MAX_FILE_BYTES is bitchat's ceiling, which both
 // clients accept on receive for a file of any type. The per-type figures are
 // send-side budgets matching the ones bitchat-ios applies when it prepares
 // media; neither client applies them on receive.
@@ -22,8 +21,8 @@ export const MAX_IMAGE_BYTES = 512 * 1024;
 // two differ because of a receiver-side limit on the other client.
 //
 // bitchat expires a half-built assembly 30 seconds after the FIRST fragment
-// arrives, not 30 seconds after the last: BLEFragmentAssemblyBuffer stamps its
-// `timestamp` once at startAssemblyIfNeeded and never refreshes it. At the
+// arrives, not 30 seconds after the last: it stamps an assembly once and never
+// refreshes the stamp. At the
 // fragment spacing both clients use, 25 ms to one peer and 30 ms to the room,
 // 512 KiB is around 1,120 frames: 28.1 s in a DM and 33.7 s in the room, so a
 // photo at the budget misses the window in the room and lands in a DM only if
@@ -58,9 +57,9 @@ export const MAX_BITCHAT_VIDEO_BYTES = 100 * 1024;
 export const MAX_BITCHAT_TRANSFER_BYTES = 350 * 1024;
 
 // Worst-case reassembled frame: the 1 MiB payload plus the TLV metadata (max
-// fileName + mimeType) and the binary packet envelope. Mirrors bitchat's
-// FileTransferLimits.maxFramedFileBytes so the fragment reassembler and packet
-// decoder accept the largest file a bitchat peer can send.
+// fileName + mimeType) and the binary packet envelope. Matches bitchat's, so
+// the fragment reassembler and packet decoder accept the largest file a bitchat
+// peer can send.
 export const MAX_FRAMED_FILE_BYTES =
   MAX_FILE_BYTES + 0xffff * 2 + 18 + (16 + 8 + 8 + 64);
 
@@ -220,12 +219,11 @@ function uuidV4(): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-// ---- MIME allow-list (bitchat MimeType.allowed, plus video for Airhop) ----
+// ---- MIME allow-list (bitchat's, plus video for Airhop) ----
 
 // bitchat accepts every one of these, including video, but only renders images
-// and voice notes: MimeType resolves an unrecognized type through
-// application/octet-stream (whose UTType is public.data, which everything
-// conforms to), and BitchatMessage.mediaKind only surfaces .image and .voice.
+// and voice notes: an unrecognized type resolves to application/octet-stream,
+// and only images and voice surface as media.
 // So a video or a document reaches a bitchat peer and lands as a plain
 // "[file] name.ext" line it cannot open. Airhop renders both properly, and there
 // is no bitchat feature to break either way.

@@ -1,20 +1,62 @@
-// Byte-parity tests for PKCS#7 padding, matching bitchat MessagePadding.swift.
-import { optimalBlockSize, pad, unpad } from "../message-padding";
+// Byte-parity tests for PKCS#7 padding, matching bitchat-ios.
+import {
+  optimalBlockSize,
+  pad,
+  signingBlockSize,
+  unpad,
+} from "../message-padding";
 
 describe("message-padding", () => {
-  describe("optimalBlockSize (dataSize + 16 overhead)", () => {
-    it("picks the smallest block that fits", () => {
+  describe("optimalBlockSize (the wire rule)", () => {
+    it("rounds up to the next multiple of 256", () => {
       expect(optimalBlockSize(1)).toBe(256);
-      expect(optimalBlockSize(240)).toBe(256); // 240+16 = 256
-      expect(optimalBlockSize(241)).toBe(512); // 257 -> next block
-      expect(optimalBlockSize(496)).toBe(512); // 512
-      expect(optimalBlockSize(497)).toBe(1024);
-      expect(optimalBlockSize(1008)).toBe(1024);
-      expect(optimalBlockSize(2032)).toBe(2048);
+      expect(optimalBlockSize(241)).toBe(256);
+      expect(optimalBlockSize(256)).toBe(256);
+      expect(optimalBlockSize(257)).toBe(512);
+      expect(optimalBlockSize(497)).toBe(512);
+      expect(optimalBlockSize(513)).toBe(768);
+      expect(optimalBlockSize(1009)).toBe(1024);
+      expect(optimalBlockSize(1281)).toBe(1536);
+      expect(optimalBlockSize(2033)).toBe(2048);
+      expect(optimalBlockSize(2048)).toBe(2048);
+    });
+
+    it("never needs more than 255 pad bytes up to 2048", () => {
+      for (let n = 1; n <= 2048; n++) {
+        const padded = pad(new Uint8Array(n), optimalBlockSize(n));
+        expect(padded.length % 256).toBe(0);
+        expect(padded.length - n).toBeLessThanOrEqual(255);
+      }
     });
 
     it("returns the data size itself when larger than the biggest block", () => {
+      expect(optimalBlockSize(2049)).toBe(2049);
       expect(optimalBlockSize(5000)).toBe(5000);
+    });
+  });
+
+  describe("signingBlockSize (the signing rule, dataSize + 16 headroom)", () => {
+    it("picks the smallest of 256, 512, 1024 and 2048 that fits", () => {
+      expect(signingBlockSize(1)).toBe(256);
+      expect(signingBlockSize(240)).toBe(256); // 240+16 = 256
+      expect(signingBlockSize(241)).toBe(512); // 257 -> next block
+      expect(signingBlockSize(496)).toBe(512);
+      expect(signingBlockSize(497)).toBe(1024);
+      expect(signingBlockSize(1008)).toBe(1024);
+      expect(signingBlockSize(1009)).toBe(2048);
+      expect(signingBlockSize(2032)).toBe(2048);
+    });
+
+    it("returns the data size itself when larger than the biggest block", () => {
+      expect(signingBlockSize(2033)).toBe(2033);
+      expect(signingBlockSize(5000)).toBe(5000);
+    });
+
+    // The jump to the next block is over 255 bytes, so pad() refuses.
+    it("leaves the sizes a single pad byte cannot reach unpadded", () => {
+      for (const n of [241, 256, 497, 768, 1009, 1792]) {
+        expect(pad(new Uint8Array(n), signingBlockSize(n)).length).toBe(n);
+      }
     });
   });
 

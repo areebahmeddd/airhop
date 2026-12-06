@@ -2,15 +2,16 @@
 //
 // This is the closest thing to a cross-client field test that CI can run.
 // `decodeLikeBitchatIOS` and `decodeLikeBitchatAndroid` below are faithful ports
-// of `BitchatFilePacket.decode` from bitchat-ios and bitchat-android, kept
+// of the file packet decoders in bitchat-ios and bitchat-android, kept
 // literal so they can be diffed against the originals. Airhop's real encoder is
 // run through both.
 //
 // Two clients rather than one, because they do not agree with each other:
 //
-//   * iOS declares `fileName: String?` and accepts a packet without one.
-//   * Android does `val n = name ?: return null`, so a missing filename drops
-//     the whole transfer.
+//   * bitchat-ios declares `fileName: String?` and accepts a packet without
+//     one.
+//   * bitchat-android does `val n = name ?: return null`, so a missing
+//     filename drops the whole transfer.
 //
 // Anything Airhop emits has to satisfy the stricter of the two, and a change
 // that only ever gets tested against an iPhone would not reveal that.
@@ -34,7 +35,7 @@ interface Decoded {
   content: Uint8Array;
 }
 
-// ---- Port of bitchat-ios BitchatFilePacket.decode ----
+// ---- Port of bitchat-ios's decoder ----
 
 const TLV_FILENAME = 0x01;
 const TLV_FILESIZE = 0x02;
@@ -49,8 +50,8 @@ function be(data: Uint8Array, at: number, bytes: number): number | null {
   return v;
 }
 
-// iOS: unknown tags hit `case nil: continue`, having already read a 2-byte
-// length. Content prefers a 4-byte length and falls back to 2 bytes.
+// bitchat-ios: unknown tags hit `case nil: continue`, having already read a
+// 2-byte length. Content prefers a 4-byte length and falls back to 2 bytes.
 function decodeLikeBitchatIOS(data: Uint8Array): Decoded | null {
   let cursor = 0;
   let fileName: string | undefined;
@@ -114,11 +115,11 @@ function decodeLikeBitchatIOS(data: Uint8Array): Decoded | null {
   return { fileName, fileSize: fileSize ?? total, mimeType, content };
 }
 
-// ---- Port of bitchat-android BitchatFilePacket.decode ----
+// ---- Port of bitchat-android's decoder ----
 
-// Android differs in three ways that matter: content length is ALWAYS 4 bytes
-// with no 2-byte fallback, FILE_SIZE must be exactly 4 bytes or the packet is
-// rejected, and the filename is mandatory.
+// bitchat-android differs in three ways that matter: content length is ALWAYS 4
+// bytes with no 2-byte fallback, FILE_SIZE must be exactly 4 bytes or the
+// packet is rejected, and the filename is mandatory.
 function decodeLikeBitchatAndroid(data: Uint8Array): Decoded | null {
   let off = 0;
   let name: string | undefined;
@@ -289,9 +290,9 @@ describe.each(CLIENTS)(
 // heard and then a second bubble repeating it, and the sender has no way to
 // know.
 //
-// Ports of ChatLiveVoiceCoordinator.burstID(fromVoiceFileName:) on iOS and
-// LiveVoiceManager.burstIDFromVoiceFileName on Android. They agree, and are
-// kept apart so they can be diffed against the originals.
+// Ports of how bitchat-ios and bitchat-android read a burst ID out of a voice
+// file name. They agree, and are kept apart so they can be diffed against the
+// originals.
 function burstIDLikeBitchatIOS(fileName: string): string | null {
   if (!fileName.startsWith("voice_")) return null;
   const afterPrefix = fileName.slice("voice_".length);

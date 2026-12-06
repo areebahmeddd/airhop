@@ -1,6 +1,6 @@
 // Wire payload shared by the ping (0x26) and pong (0x27) mesh-diagnostic types.
 //
-// Byte-identical to bitchat MeshPingPayload.swift so an Airhop /ping resolves
+// Byte-identical to bitchat's, so an Airhop /ping resolves
 // against a bitchat node and vice versa.
 //
 // Layout (9 bytes):

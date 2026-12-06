@@ -145,7 +145,7 @@ describe("board wire", () => {
   });
 });
 
-// The relay's peek, bitchat-ios BoardWire.urgentFlag(in:): the flags TLV
+// The relay's peek, as bitchat-ios does it: the flags TLV
 // alone, with no decode and no signature check.
 describe("boardUrgentFlag", () => {
   it("reads the urgent bit from a post's flags", () => {

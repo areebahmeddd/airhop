@@ -1,6 +1,6 @@
 // One-time prekey bundles (MessageType 0x24).
 //
-// Byte-identical to bitchat PrekeyBundle.swift. A bundle publishes a batch of
+// Byte-identical to bitchat's. A bundle publishes a batch of
 // one-time Curve25519 public prekeys bound to the owner's Noise static key by an
 // Ed25519 signature over domain-prefixed canonical bytes. Anyone holding the
 // owner's announce-verified signing key can verify a bundle offline, which is
@@ -84,7 +84,7 @@ function concat(parts: Uint8Array[]): Uint8Array {
 
 // Canonical bytes covered by the Ed25519 signature: domain context, owner key,
 // prekey count, each (id, key) pair, and the generation time. Encoders and
-// verifiers must derive these identically (matches Swift signableBytes()).
+// verifiers must derive these identically (as bitchat derives them).
 export function prekeyBundleSignableBytes(
   fields: Omit<PrekeyBundle, "signature">,
 ): Uint8Array {

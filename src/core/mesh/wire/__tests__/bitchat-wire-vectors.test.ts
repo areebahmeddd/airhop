@@ -1,10 +1,15 @@
 // Replays bitchat-ios's shared wire vectors (fixtures/bitchat-ios.json) against
 // Airhop's own codecs.
 //
-// The file is bitchat-ios's, copied byte for byte from its test target, where
-// BitchatVectorReplayTests and BitchatAppVectorReplayTests replay the same cases
-// against the iOS codecs. Never edit or regenerate it here: refresh it from
-// upstream, then fix whatever stops passing.
+// The file is bitchat-ios's, copied byte for byte from its test target, which
+// replays the same cases against the iOS codecs. Never edit or regenerate it
+// here: refresh it from upstream, then fix whatever stops passing.
+//
+// It predates the conformance fixture that wire-format-vectors.test.ts replays,
+// and what stays here is the edge cases that file does not hold. Wire padding
+// is the conformance fixture's alone: this file pads on the wire by the older
+// rule, which now serves only the signing preimage, so its block sizes and
+// padded encodings are not replayed, and its padded frames are only decoded.
 //
 // Three outcomes per case. A plain test asserts bitchat-ios's expected value,
 // adapted in place where a comment says why (DEFLATE streams, noise payload
@@ -27,7 +32,7 @@ import {
 } from "../../discovery/announce-manager";
 import { FragmentManager } from "../../routing/fragment-manager";
 import { decodeFilePacket, encodeFilePacket } from "../file-packet";
-import { optimalBlockSize, pad, unpad } from "../message-padding";
+import { pad, unpad } from "../message-padding";
 import {
   decodeNoisePayload,
   decodePrivateMessagePacket,
@@ -142,6 +147,7 @@ describe("the vector file", () => {
         "file_packet_tlv",
         "fragment_payload",
         "noise_payload",
+        // The older rule, superseded on the wire. See the header.
         "optimal_block_size",
         "packet_decode_accept",
         "packet_decode_reject",
@@ -167,15 +173,6 @@ describe("padding", () => {
     "padding",
     ({ data, target }, { padded }) => {
       expect(hex(pad(bytes(data), target))).toBe(expand(padded));
-    },
-  );
-});
-
-describe("optimal_block_size", () => {
-  replay<{ size: number }, { block: number }>(
-    "optimal_block_size",
-    ({ size }, { block }) => {
-      expect(optimalBlockSize(size)).toBe(block);
     },
   );
 });
@@ -286,7 +283,6 @@ describe("packet_encode", () => {
     if (deflateDiffers.has(name)) {
       expect(hex(decodePacket(ours)?.payload)).toBe(hex(p.payload));
     } else {
-      expect(hex(encodePacket(p, true))).toBe(expand(e.padded));
       expect(hex(ours)).toBe(expand(e.unpadded));
     }
     if (e.padded === null || e.unpadded === null) return;
@@ -297,6 +293,7 @@ describe("packet_encode", () => {
     }
 
     // Decoding bitchat's own frame, which is what a receiver and a relay see.
+    // Padded by the older rule, which a decoder still has to take.
     const d = decodePacket(bytes(e.padded))!;
     expect(d).not.toBeNull();
     expect(hex(d.payload)).toBe(expand(e.decoded_payload));
@@ -613,7 +610,15 @@ describe("fragment_payload", () => {
     { full_data: Hex; fragments: Fragment[] }
   >("fragment_payload", ({ packet, pad: padded }, e) => {
     const inner = packetOf({ ...packet, signature: null });
-    expect(hex(encodePacket(inner, padded))).toBe(e.full_data);
+    // A padded inner frame and the padded fragment frames follow the older wire
+    // rule, so they are decoded rather than reproduced.
+    if (padded) {
+      expect(hex(decodePacket(bytes(e.full_data))?.payload)).toBe(
+        hex(inner.payload),
+      );
+    } else {
+      expect(hex(encodePacket(inner, false))).toBe(e.full_data);
+    }
 
     const frames = e.fragments.map((f) => {
       const p = packetOf({
@@ -622,7 +627,6 @@ describe("fragment_payload", () => {
         signature: null,
       });
       expect(hex(encodePacket(p, false))).toBe(f.encoded_unpadded);
-      expect(hex(encodePacket(p, true))).toBe(f.encoded_padded);
       return decodePacket(bytes(f.encoded_padded))!;
     });
 

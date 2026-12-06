@@ -1,10 +1,10 @@
-// Inner payload of a NOISE_ENCRYPTED direct message, byte-identical to bitchat
-// (NoisePayload.swift, BLENoisePayloadFactory.swift, Packets.swift).
+// Inner payload of a NOISE_ENCRYPTED direct message, byte-identical to
+// bitchat's.
 //
 // Once the Noise session decrypts the packet, the plaintext is a NoisePayload: a
 // single type byte followed by a body. That byte is what distinguishes a private
 // message from a receipt on the same encrypted channel. It is not optional:
-// bitchat's NoisePayload.decode rejects an unknown first byte, so raw text here
+// bitchat rejects an unknown first byte, so raw text here
 // is dropped outright.
 
 import {
@@ -14,7 +14,7 @@ import {
   type DmTimer,
 } from "./dm-timer";
 
-// bitchat NoisePayloadType (BitchatProtocol.swift). 0x04/0x05 are reserved;
+// bitchat's Noise payload types. 0x04/0x05 are reserved;
 // Airhop has no verify (0x10/0x11) or vouch (0x12) payloads.
 export const NoisePayloadType = {
   PRIVATE_MESSAGE: 0x01,
@@ -42,8 +42,13 @@ export const NoisePayloadType = {
   PRIVATE_FILE_LEGACY_ALIAS: 0x09,
   // Capabilities and signing key, proven inside the session instead of
   // asserted in an announce. See peer-state-packet.ts for why that difference
-  // is the whole point. Permanently assigned; not part of the media migration.
+  // is the whole point.
   AUTHENTICATED_PEER_STATE: 0x21,
+  // bitchat-ios's nostrRouteExchange: its Nostr key, signed by that key over
+  // its Noise and signing keys, so a contact stays reachable over the internet
+  // once out of range. Body in nostr-route-exchange.ts. bitchat's value, so
+  // wire-identical; bitchat-android drops it as an unknown type.
+  NOSTR_ROUTE_EXCHANGE: 0x22,
   // A place, sent once, to one person. Body is a LocationPin (location-pin.ts).
   //
   // 0x50, and the gap below it is deliberate: PROTOCOLS.md section 3 starts
@@ -95,14 +100,14 @@ export interface NoisePayload {
   body: Uint8Array;
 }
 
-// PrivateMessagePacket TLV type bytes (Packets.swift).
+// PrivateMessagePacket TLV type bytes.
 const TLV_MESSAGE_ID = 0x00;
 const TLV_CONTENT = 0x01;
 
 // How much text one DM can carry, in BYTES of UTF-8 rather than characters.
 //
-// bitchat's number, not a product decision: `PrivateMessagePacket` in
-// Packets.swift writes one byte of length per field, and both clients refuse
+// bitchat's number, not a product decision: its private message packet writes
+// one byte of length per field, and both clients refuse
 // anything longer. Raising it needs a versioned or negotiated format agreed
 // across bitchat-ios and bitchat-android; reinterpreting the existing length
 // byte in place corrupts a legitimate 255-byte DM from every deployed client.

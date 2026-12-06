@@ -9,17 +9,10 @@
 // A test that encodes and decodes with Airhop's own codec proves only that we
 // agree with ourselves.
 //
-// The expected bytes below were written by reading bitchat's OWN encoders, not by
-// running ours and recording the output. Each block names the Swift type and the
-// rule it encodes. If either implementation drifts, these fail; if they are
-// regenerated from our own output they stop being worth anything, so don't.
-//
-// The bitchat-ios source for each:
-//   public message BLEService.sendMessage() and BLEPublicMessageHandler.handle()
-//   file packet    BitchatFilePacket.encode()
-//   fragment       BLEFragmentAssemblyBuffer, the header it reads
-//   voice burst    VoiceBurstPacket.encode()
-//   group state    GroupProtocol.encode()
+// The expected bytes below were written by reading bitchat-ios's OWN encoders,
+// not by running ours and recording the output. Each block states the rule it
+// encodes. If either implementation drifts, these fail; if they are regenerated
+// from our own output they stop being worth anything, so don't.
 
 import { bytesToHex } from "@noble/hashes/utils.js";
 import {
@@ -52,7 +45,7 @@ function hex(bytes: Uint8Array): string {
 }
 
 describe("bitchat vector: file packet TLV", () => {
-  // BitchatFilePacket.encode() emits, in this order and no other:
+  // bitchat's file packet encoder emits, in this order and no other:
   //   0x01  fileName   u16 length
   //   0x02  fileSize   u16 length, ALWAYS the literal 4, then a u32 value
   //   0x03  mimeType   u16 length
@@ -123,7 +116,7 @@ describe("bitchat vector: fragment", () => {
     };
   }
 
-  // BLEFragmentAssemblyBuffer reads the payload as
+  // bitchat's fragment reassembly reads the payload as
   //   [0..8)  stream ID
   //   [8..10) index, u16 big-endian
   //   [10..12) total, u16 big-endian
@@ -151,9 +144,9 @@ describe("bitchat vector: fragment", () => {
 describe("bitchat vector: voice burst", () => {
   const burstID = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]);
 
-  // VoiceBurstPacket.encode() writes [burstID:8][seq hi][seq lo][flags], then
-  // per-kind bytes. START is flag 0x01 followed by the codec byte; AAC-LC 16 kHz
-  // mono is codec 0x01.
+  // bitchat's voice burst encoder writes [burstID:8][seq hi][seq lo][flags],
+  // then per-kind bytes. START is flag 0x01 followed by the codec byte; AAC-LC
+  // 16 kHz mono is codec 0x01.
   test("START is burstID, seq, 0x01, codec", () => {
     const b = encodeBurstStart(burstID, VoiceCodec.AAC_LC_16KHZ_MONO);
     expect(hex(b)).toBe("0102030405060708" + "0000" + "01" + "01");
@@ -182,10 +175,10 @@ describe("bitchat vector: voice burst", () => {
 });
 
 describe("bitchat vector: group state TLV", () => {
-  // GroupProtocol.encode() emits its tags in this exact order, all with u16
-  // lengths: groupID(16) name key(32) epoch(u32 BE) roster creatorFingerprint(32)
-  // signature(64). The roster blob is count(1) then, per member,
-  // fingerprint(32) || signingKey(32) || nickLen(1) || nickname.
+  // bitchat's group state encoder emits its tags in this exact order, all with
+  // u16 lengths: groupID(16) name key(32) epoch(u32 BE) roster
+  // creatorFingerprint(32) signature(64). The roster blob is count(1) then, per
+  // member, fingerprint(32) || signingKey(32) || nickLen(1) || nickname.
   test("tags appear in bitchat's order with u16 lengths", () => {
     const state: GroupStatePayload = {
       groupID: new Uint8Array(16).fill(0xa1),
@@ -242,11 +235,9 @@ describe("bitchat vector: group state TLV", () => {
 });
 
 // bitchat's public message payload is the message text as UTF-8 and nothing
-// else. BLEService.sendMessage builds the packet with
-// `payload: Data(content.utf8)`, and BLEPublicMessageHandler decodes it with
-// `String(data: packet.payload, encoding: .utf8)`, treating the whole payload
-// as the body. There is no channel field and no message ID: the mesh has one
-// public room, and the ID is derived by MeshMessageIdentity.stableID.
+// else, sent and decoded whole as the body. There is no channel field and no
+// message ID: the mesh has one public room, and every phone derives the ID
+// from the signed fields.
 //
 // The round-trip tests in core/router cannot stand in for this. They prove the
 // codec agrees with itself, which is not the claim.
@@ -298,9 +289,9 @@ describe("bitchat vector: public channel message payload", () => {
     }
   });
 
-  // Clear of bitchat's frontier, which is at 0x2D and moves forward. The
-  // margin itself is checked against bitchat's own enum in conformance.test.ts;
-  // this only pins the value so a change here is deliberate.
+  // Clear of bitchat's frontier, which moves forward. conformance.test.ts
+  // checks the margin against bitchat's own enum; this only pins the value so
+  // a change here is deliberate.
   test("the Airhop channel type sits in the Airhop range", () => {
     expect(PacketType.CHANNEL_MSG_AIRHOP).toBe(0x51);
   });

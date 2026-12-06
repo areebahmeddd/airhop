@@ -1,4 +1,4 @@
-// Raw-DEFLATE payload compression, at parity with bitchat's CompressionUtil.
+// Raw-DEFLATE payload compression, at parity with bitchat's.
 import { deflateRaw } from "pako";
 import {
   compress,
@@ -150,9 +150,9 @@ describe("packet-compression", () => {
 // packet declaring 100 bytes can carry a stream that expands to a gigabyte, and
 // any unauthenticated peer in radio range can crash the app with one.
 //
-// Both bitchat clients bound the output the same way: iOS inflates into a buffer
-// allocated at exactly originalSize, Android does the same and then probes for
-// one byte more.
+// Both bitchat clients bound the output the same way: bitchat-ios inflates into
+// a buffer allocated at exactly originalSize, and bitchat-android does the same
+// and then probes for one byte more.
 describe("decompress bounds a lying size claim", () => {
   // Highly compressible, so a small stream expands a long way. 4 MiB of zeros
   // deflates to a few KB and is enough to show the cap working without making

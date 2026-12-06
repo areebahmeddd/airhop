@@ -1,5 +1,4 @@
-// The NOISE_ENCRYPTED inner payload, matching bitchat's NoisePayload,
-// PrivateMessagePacket and BLENoisePayloadFactory.
+// The NOISE_ENCRYPTED inner payload, matching bitchat's byte for byte.
 import {
   decodeNoisePayload,
   decodePrivateMessagePacket,
@@ -20,6 +19,8 @@ describe("noise-payload", () => {
       expect(NoisePayloadType.PRIVATE_MESSAGE).toBe(0x01);
       expect(NoisePayloadType.READ_RECEIPT).toBe(0x02);
       expect(NoisePayloadType.DELIVERED).toBe(0x03);
+      expect(NoisePayloadType.AUTHENTICATED_PEER_STATE).toBe(0x21);
+      expect(NoisePayloadType.NOSTR_ROUTE_EXCHANGE).toBe(0x22);
     });
 
     // bitchat allocates forward from below 0x50, so an Airhop-only type
@@ -98,8 +99,8 @@ describe("noise-payload", () => {
 // envelope sealed as raw UTF-8 is dropped by every bitchat recipient, and one
 // read as raw UTF-8 renders a binary structure as message text.
 //
-// These are the bytes bitchat's `BLENoisePayloadFactory.privateMessage` writes
-// and its `openCourierEnvelope` reads. Pinned as literal hex rather than a
+// These are the bytes bitchat writes for a private message and reads out of a
+// courier envelope. Pinned as literal hex rather than a
 // round trip through our own encoder, because a round trip agrees with itself
 // whatever it produces.
 describe("the courier envelope plaintext", () => {
