@@ -578,6 +578,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "برای گزینه‌های بیشتر دو بار بزنید و نگه دارید",
   "chat.bubble.more_options": "گزینه‌های بیشتر",
   "chat.bubble.open_link": "باز کردن {link}",
+  "chat.bubble.link_confirm_body":
+    "در مرورگر شما باز می‌شود، بیرون از Airhop. سایت می‌تواند نشانی IP شما را ببیند.",
+  "chat.bubble.link_confirm_open": "باز کردن",
   "chat.bubble.status_delivered": "رسیده",
   "chat.bubble.status_read": "خوانده‌شده",
   "chat.bubble.failed_retry": "فرستادن ناموفق بود. برای تلاش دوباره بزنید.",

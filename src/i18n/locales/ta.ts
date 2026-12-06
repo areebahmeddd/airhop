@@ -583,6 +583,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "மேலும் தேர்வுகளுக்கு இருமுறை தட்டிப் பிடித்திருங்கள்",
   "chat.bubble.more_options": "மேலும் தேர்வுகள்",
   "chat.bubble.open_link": "{link} ஐத் திற",
+  "chat.bubble.link_confirm_body":
+    "உங்கள் உலாவியில், Airhop-க்கு வெளியே திறக்கும். தளம் உங்கள் IP முகவரியைப் பார்க்க முடியும்.",
+  "chat.bubble.link_confirm_open": "திற",
   "chat.bubble.status_delivered": "சேர்ப்பிக்கப்பட்டது",
   "chat.bubble.status_read": "படிக்கப்பட்டது",
   "chat.bubble.failed_retry": "அனுப்ப முடியவில்லை. மீண்டும் முயலத் தட்டுங்கள்.",

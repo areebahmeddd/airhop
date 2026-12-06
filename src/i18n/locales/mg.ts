@@ -600,6 +600,9 @@ export const strings: Strings = {
     "Tsindrio indroa ary hazony raha te hahita safidy fanampiny",
   "chat.bubble.more_options": "Safidy fanampiny",
   "chat.bubble.open_link": "Sokafy ny {link}",
+  "chat.bubble.link_confirm_body":
+    "Hisokatra ao amin'ny mpitety tranonkala anao, ivelan'ny Airhop. Hitan'ilay tranonkala ny adiresy IP-nao.",
+  "chat.bubble.link_confirm_open": "Sokafy",
   "chat.bubble.status_delivered": "Tonga",
   "chat.bubble.status_read": "Voavaky",
   "chat.bubble.failed_retry": "Tsy voalefa. Tsindrio hanandrana indray.",

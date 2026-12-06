@@ -582,6 +582,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "ダブルタップして長押しでその他の操作",
   "chat.bubble.more_options": "その他の操作",
   "chat.bubble.open_link": "{link}を開く",
+  "chat.bubble.link_confirm_body":
+    "Airhopの外、ブラウザで開きます。サイトからあなたのIPアドレスが見えます。",
+  "chat.bubble.link_confirm_open": "開く",
   "chat.bubble.status_delivered": "配信済み",
   "chat.bubble.status_read": "既読",
   "chat.bubble.failed_retry": "送信できませんでした。タップで再試行。",

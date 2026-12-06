@@ -544,6 +544,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "ለተጨማሪ አማራጮች ሁለቴ ንካና ያዝ",
   "chat.bubble.more_options": "ተጨማሪ አማራጮች",
   "chat.bubble.open_link": "{link} ክፈት",
+  "chat.bubble.link_confirm_body":
+    "በአሳሽህ ውስጥ ይከፈታል፣ ከAirhop ውጭ። ጣቢያው የIP አድራሻህን ማየት ይችላል።",
+  "chat.bubble.link_confirm_open": "ክፈት",
   "chat.bubble.status_delivered": "ደርሷል",
   "chat.bubble.status_read": "ተነቧል",
   "chat.bubble.failed_retry": "መላክ አልተሳካም። እንደገና ለመሞከር ንካ።",

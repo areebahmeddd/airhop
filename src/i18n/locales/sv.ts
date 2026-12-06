@@ -586,6 +586,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Tryck två gånger och håll kvar för fler val",
   "chat.bubble.more_options": "Fler val",
   "chat.bubble.open_link": "Öppna {link}",
+  "chat.bubble.link_confirm_body":
+    "Öppnas i din webbläsare, utanför Airhop. Webbplatsen kan se din IP-adress.",
+  "chat.bubble.link_confirm_open": "Öppna",
   "chat.bubble.status_delivered": "Levererat",
   "chat.bubble.status_read": "Läst",
   "chat.bubble.failed_retry":

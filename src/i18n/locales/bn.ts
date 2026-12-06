@@ -573,6 +573,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "আরও বিকল্পের জন্য দুবার ট্যাপ করে ধরে রাখুন",
   "chat.bubble.more_options": "আরও বিকল্প",
   "chat.bubble.open_link": "{link} খুলুন",
+  "chat.bubble.link_confirm_body":
+    "আপনার ব্রাউজারে খুলবে, Airhop-এর বাইরে। সাইটটি আপনার IP ঠিকানা দেখতে পাবে।",
+  "chat.bubble.link_confirm_open": "খুলুন",
   "chat.bubble.status_delivered": "পৌঁছেছে",
   "chat.bubble.status_read": "পড়া হয়েছে",
   "chat.bubble.failed_retry": "পাঠানো যায়নি। আবার চেষ্টা করতে ট্যাপ করুন।",

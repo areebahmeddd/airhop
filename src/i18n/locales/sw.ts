@@ -593,6 +593,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Gusa mara mbili na ushikilie kwa chaguo zaidi",
   "chat.bubble.more_options": "Chaguo zaidi",
   "chat.bubble.open_link": "Fungua {link}",
+  "chat.bubble.link_confirm_body":
+    "Itafunguka kwenye kivinjari chako, nje ya Airhop. Tovuti inaweza kuona anwani yako ya IP.",
+  "chat.bubble.link_confirm_open": "Fungua",
   "chat.bubble.status_delivered": "Umefikishwa",
   "chat.bubble.status_read": "Umesomwa",
   "chat.bubble.failed_retry": "Imeshindwa kutuma. Gusa ili kujaribu tena.",

@@ -590,6 +590,9 @@ export const strings: Strings = {
     "Naciśnij dwukrotnie i przytrzymaj, żeby zobaczyć więcej opcji",
   "chat.bubble.more_options": "Więcej opcji",
   "chat.bubble.open_link": "Otwórz {link}",
+  "chat.bubble.link_confirm_body":
+    "Otworzy się w przeglądarce, poza Airhop. Strona może zobaczyć twój adres IP.",
+  "chat.bubble.link_confirm_open": "Otwórz",
   "chat.bubble.status_delivered": "Dostarczono",
   "chat.bubble.status_read": "Przeczytano",
   "chat.bubble.failed_retry":

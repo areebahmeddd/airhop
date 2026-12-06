@@ -604,6 +604,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Doppelt tippen und halten für weitere Optionen",
   "chat.bubble.more_options": "Weitere Optionen",
   "chat.bubble.open_link": "{link} öffnen",
+  "chat.bubble.link_confirm_body":
+    "Öffnet sich in deinem Browser, außerhalb von Airhop. Die Website kann deine IP-Adresse sehen.",
+  "chat.bubble.link_confirm_open": "Öffnen",
   "chat.bubble.status_delivered": "Zugestellt",
   "chat.bubble.status_read": "Gelesen",
   "chat.bubble.failed_retry": "Senden fehlgeschlagen. Zum Wiederholen tippen.",

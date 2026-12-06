@@ -573,6 +573,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "두 번 탭한 뒤 길게 눌러 추가 옵션 보기",
   "chat.bubble.more_options": "추가 옵션",
   "chat.bubble.open_link": "{link} 열기",
+  "chat.bubble.link_confirm_body":
+    "Airhop 밖, 브라우저에서 열립니다. 사이트에서 내 IP 주소를 볼 수 있습니다.",
+  "chat.bubble.link_confirm_open": "열기",
   "chat.bubble.status_delivered": "전달됨",
   "chat.bubble.status_read": "읽음",
   "chat.bubble.failed_retry": "보내지 못했습니다. 탭하여 다시 시도하세요.",

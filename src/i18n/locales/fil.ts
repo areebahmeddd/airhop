@@ -605,6 +605,9 @@ export const strings: Strings = {
     "I-tap nang dalawang beses at pindutin nang matagal para sa iba pang opsyon",
   "chat.bubble.more_options": "Iba pang opsyon",
   "chat.bubble.open_link": "Buksan ang {link}",
+  "chat.bubble.link_confirm_body":
+    "Bubuksan ito sa browser mo, labas sa Airhop. Makikita ng site ang IP address mo.",
+  "chat.bubble.link_confirm_open": "Buksan",
   "chat.bubble.status_delivered": "Naihatid",
   "chat.bubble.status_read": "Nabasa na",
   "chat.bubble.failed_retry": "Nabigong maipadala. I-tap para subukan ulit.",

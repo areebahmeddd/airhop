@@ -1,6 +1,11 @@
 // The links a screen reader is offered are the links the bubble draws.
 
-import { findMessageLinks, linkHref, trimLink } from "../message-links";
+import {
+  findMessageLinks,
+  linkHost,
+  linkHref,
+  trimLink,
+} from "../message-links";
 
 describe("findMessageLinks", () => {
   it("finds links in reading order, without sentence punctuation", () => {
@@ -44,5 +49,33 @@ describe("linkHref", () => {
     ]);
     expect(linkHref("Www.x.com")).toBe("https://Www.x.com");
     expect(linkHref("HTTPS://y.com/A")).toBe("https://y.com/A");
+  });
+});
+
+describe("linkHost", () => {
+  it("names the host, lowercased, without port, path or query", () => {
+    expect(linkHost("https://Example.COM:8443/a?b=1#c")).toBe("example.com");
+    expect(linkHost(linkHref("www.x.org/path"))).toBe("www.x.org");
+  });
+
+  it("names the site that loads, not a user part made to look like one", () => {
+    expect(linkHost("https://bank.example@evil.example/login")).toBe(
+      "evil.example",
+    );
+    expect(linkHost("https://a@b@evil.example")).toBe("evil.example");
+  });
+
+  it("ends the host at a backslash, as a browser does", () => {
+    expect(linkHost("https://evil.example\\@bank.example")).toBe(
+      "evil.example",
+    );
+  });
+
+  it("drops a bidi override that would draw the host backwards", () => {
+    expect(linkHost("https://\u202Eelpmaxe.live")).toBe("elpmaxe.live");
+  });
+
+  it("keeps a bracketed IPv6 host whole", () => {
+    expect(linkHost("http://[::1]:8080/")).toBe("[::1]");
   });
 });

@@ -565,6 +565,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "ਹੋਰ ਵਿਕਲਪਾਂ ਲਈ ਦੋ ਵਾਰ ਦਬਾ ਕੇ ਰੱਖੋ",
   "chat.bubble.more_options": "ਹੋਰ ਵਿਕਲਪ",
   "chat.bubble.open_link": "{link} ਖੋਲ੍ਹੋ",
+  "chat.bubble.link_confirm_body":
+    "ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ, Airhop ਤੋਂ ਬਾਹਰ ਖੁੱਲ੍ਹਦਾ ਹੈ। ਸਾਈਟ ਤੁਹਾਡਾ IP ਪਤਾ ਦੇਖ ਸਕਦੀ ਹੈ।",
+  "chat.bubble.link_confirm_open": "ਖੋਲ੍ਹੋ",
   "chat.bubble.status_delivered": "ਪਹੁੰਚ ਗਿਆ",
   "chat.bubble.status_read": "ਪੜ੍ਹ ਲਿਆ ਗਿਆ",
   "chat.bubble.failed_retry": "ਭੇਜਿਆ ਨਹੀਂ ਗਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਲਈ ਦਬਾਓ।",

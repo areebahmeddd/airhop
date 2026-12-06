@@ -549,6 +549,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "แตะสองครั้งค้างไว้เพื่อดูตัวเลือกเพิ่มเติม",
   "chat.bubble.more_options": "ตัวเลือกเพิ่มเติม",
   "chat.bubble.open_link": "เปิด {link}",
+  "chat.bubble.link_confirm_body":
+    "เปิดในเบราว์เซอร์ของคุณ นอก Airhop เว็บไซต์จะเห็นที่อยู่ IP ของคุณ",
+  "chat.bubble.link_confirm_open": "เปิด",
   "chat.bubble.status_delivered": "ส่งถึงแล้ว",
   "chat.bubble.status_read": "อ่านแล้ว",
   "chat.bubble.failed_retry": "ส่งไม่สำเร็จ แตะเพื่อลองใหม่",

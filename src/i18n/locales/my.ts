@@ -564,6 +564,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "ထပ်မံရွေးချယ်စရာများအတွက် နှစ်ချက်နှိပ်ပြီး ဖိထားပါ",
   "chat.bubble.more_options": "ထပ်မံရွေးချယ်စရာများ",
   "chat.bubble.open_link": "{link} ကို ဖွင့်ပါ",
+  "chat.bubble.link_confirm_body":
+    "Airhop အပြင်ဘက်၊ သင့်ဘရောက်ဇာတွင် ဖွင့်ပါမည်။ ဆိုက်က သင့် IP လိပ်စာကို မြင်နိုင်ပါသည်။",
+  "chat.bubble.link_confirm_open": "ဖွင့်ရန်",
   "chat.bubble.status_delivered": "ရောက်ပြီး",
   "chat.bubble.status_read": "ဖတ်ပြီး",
   "chat.bubble.failed_retry": "ပို့၍ မရပါ။ ထပ်စမ်းရန် နှိပ်ပါ။",

@@ -588,6 +588,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Diğer seçenekler için iki kez dokunup basılı tut",
   "chat.bubble.more_options": "Diğer seçenekler",
   "chat.bubble.open_link": "{link} bağlantısını aç",
+  "chat.bubble.link_confirm_body":
+    "Tarayıcında, Airhop dışında açılır. Site IP adresini görebilir.",
+  "chat.bubble.link_confirm_open": "Aç",
   "chat.bubble.status_delivered": "Teslim edildi",
   "chat.bubble.status_read": "Okundu",
   "chat.bubble.failed_retry": "Gönderilemedi. Yeniden denemek için dokun.",

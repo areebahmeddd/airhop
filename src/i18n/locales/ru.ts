@@ -586,6 +586,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Дважды коснитесь и удерживайте для других действий",
   "chat.bubble.more_options": "Другие действия",
   "chat.bubble.open_link": "Открыть {link}",
+  "chat.bubble.link_confirm_body":
+    "Откроется в браузере, вне Airhop. Сайт сможет увидеть ваш IP-адрес.",
+  "chat.bubble.link_confirm_open": "Открыть",
   "chat.bubble.status_delivered": "Доставлено",
   "chat.bubble.status_read": "Прочитано",
   "chat.bubble.failed_retry": "Не отправлено. Нажмите, чтобы повторить.",

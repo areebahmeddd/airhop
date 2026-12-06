@@ -589,6 +589,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Ketuk dua kali lalu tahan untuk pilihan lain",
   "chat.bubble.more_options": "Pilihan lain",
   "chat.bubble.open_link": "Buka {link}",
+  "chat.bubble.link_confirm_body":
+    "Terbuka di peramban, di luar Airhop. Situs itu bisa melihat alamat IP-mu.",
+  "chat.bubble.link_confirm_open": "Buka",
   "chat.bubble.status_delivered": "Tersampaikan",
   "chat.bubble.status_read": "Dibaca",
   "chat.bubble.failed_retry": "Gagal terkirim. Ketuk untuk mencoba lagi.",

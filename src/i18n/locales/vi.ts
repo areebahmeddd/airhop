@@ -580,6 +580,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Chạm hai lần rồi giữ để xem thêm tùy chọn",
   "chat.bubble.more_options": "Thêm tùy chọn",
   "chat.bubble.open_link": "Mở {link}",
+  "chat.bubble.link_confirm_body":
+    "Mở trong trình duyệt của bạn, bên ngoài Airhop. Trang web có thể thấy địa chỉ IP của bạn.",
+  "chat.bubble.link_confirm_open": "Mở",
   "chat.bubble.status_delivered": "Đã chuyển",
   "chat.bubble.status_read": "Đã đọc",
   "chat.bubble.failed_retry": "Gửi thất bại. Chạm để thử lại.",

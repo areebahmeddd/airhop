@@ -588,6 +588,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "შეეხე ორჯერ და დააკავე დამატებითი პარამეტრებისთვის",
   "chat.bubble.more_options": "დამატებითი პარამეტრები",
   "chat.bubble.open_link": "ბმულის გახსნა: {link}",
+  "chat.bubble.link_confirm_body":
+    "გაიხსნება შენს ბრაუზერში, Airhop-ის გარეთ. საიტი შენს IP მისამართს დაინახავს.",
+  "chat.bubble.link_confirm_open": "გახსნა",
   "chat.bubble.status_delivered": "მიწოდებულია",
   "chat.bubble.status_read": "წაკითხულია",
   "chat.bubble.failed_retry": "გაგზავნა ვერ მოხერხდა. შეეხე ხელახლა საცდელად.",

@@ -45,7 +45,6 @@ import { messageText } from "@utils/message-text";
 import { sameReactions } from "@utils/thread-interactions";
 import React, { useMemo } from "react";
 import {
-  Linking,
   Platform,
   Pressable,
   StyleSheet,
@@ -59,9 +58,9 @@ import LocationCard, { openInMaps } from "./location-card";
 import {
   findMessageLinks,
   inlineTokenPattern,
-  linkHref,
   trimLink,
 } from "./message-links";
+import { openMessageLink } from "./open-message-link";
 import ReactionChips from "./reaction-chips";
 import RemoteMediaCard from "./remote-media-card";
 import ReplyQuote from "./reply-quote";
@@ -216,6 +215,10 @@ function MessageBubble({
     onToggleSelect?.(item);
   }
 
+  function openLink(link: string): void {
+    openMessageLink(link, !item.isMine);
+  }
+
   // A reply shows its quote above and only its body as the message. A row
   // Airhop wrote holds Airhop's words, so it is never one.
   const reply =
@@ -305,7 +308,7 @@ function MessageBubble({
       ...links.map((link, i) => ({
         name: `link${String(i)}`,
         label: T("chat.bubble.open_link", { link }),
-        run: () => void Linking.openURL(linkHref(link)).catch(() => {}),
+        run: () => openLink(link),
       })),
       {
         name: "longpress",
@@ -599,6 +602,7 @@ function MessageBubble({
                         : styles.messageCodeTheirs,
                     },
                     handleLongPress,
+                    openLink,
                   )}
                 </Text>
               )}
@@ -678,10 +682,17 @@ function renderMessageText(
     code: StyleProp<TextStyle>;
   },
   onLongPress: () => void,
+  onPressLink: (link: string) => void,
 ): React.ReactNode {
   const tokens = tokenizeFormatting(text);
   if (tokens.length === 1 && tokens[0].kind === "text") {
-    return renderInlineTokens(text, mentionStyle, linkStyle, onLongPress);
+    return renderInlineTokens(
+      text,
+      mentionStyle,
+      linkStyle,
+      onLongPress,
+      onPressLink,
+    );
   }
   let key = 0;
   return tokens.map((token) => {
@@ -693,6 +704,7 @@ function renderMessageText(
             mentionStyle,
             linkStyle,
             onLongPress,
+            onPressLink,
           )}
         </React.Fragment>
       );
@@ -706,7 +718,13 @@ function renderMessageText(
     }
     return (
       <Text key={key++} style={formatStyle[token.kind]}>
-        {renderInlineTokens(token.value, mentionStyle, linkStyle, onLongPress)}
+        {renderInlineTokens(
+          token.value,
+          mentionStyle,
+          linkStyle,
+          onLongPress,
+          onPressLink,
+        )}
       </Text>
     );
   });
@@ -718,13 +736,14 @@ const MENTION_SUFFIX_STYLE: TextStyle = { fontWeight: FontWeight.regular };
 // every chat app does. A mention is an "@" at a word start followed by nickname
 // characters; anything else (an email's "@", a lone "@") is left plain.
 // Highlighting is syntactic, so it does not need the roster. A link opens in
-// the system browser; it keeps the bubble's long-press so a message that is
-// nothing but a link can still reach the action sheet.
+// the system browser (see openMessageLink); it keeps the bubble's long-press so
+// a message that is nothing but a link can still reach the action sheet.
 function renderInlineTokens(
   text: string,
   mentionStyle: StyleProp<TextStyle>,
   linkStyle: StyleProp<TextStyle>,
   onLongPress: () => void,
+  onPressLink: (link: string) => void,
 ): React.ReactNode {
   // Every @name that notifies is highlighted, in any script. A location
   // channel's "#abcd" belongs to the mention, drawn lighter as in bitchat.
@@ -757,9 +776,7 @@ function renderInlineTokens(
       <Text
         key={key++}
         style={linkStyle}
-        onPress={() => {
-          void Linking.openURL(linkHref(trimmed)).catch(() => {});
-        }}
+        onPress={() => onPressLink(trimmed)}
         // Holding a link opens the message actions rather than dead-ending.
         // Text has no delayLongPress, so it crosses at the platform default
         // rather than LONG_PRESS_MS.

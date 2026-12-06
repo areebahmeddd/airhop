@@ -588,6 +588,9 @@ export const strings: Strings = {
     "Торкніться двічі й утримуйте, щоб побачити більше варіантів",
   "chat.bubble.more_options": "Більше варіантів",
   "chat.bubble.open_link": "Відкрити {link}",
+  "chat.bubble.link_confirm_body":
+    "Відкриється в браузері, поза Airhop. Сайт зможе побачити вашу IP-адресу.",
+  "chat.bubble.link_confirm_open": "Відкрити",
   "chat.bubble.status_delivered": "Доставлено",
   "chat.bubble.status_read": "Прочитано",
   "chat.bubble.failed_retry":

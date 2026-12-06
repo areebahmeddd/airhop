@@ -591,6 +591,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Ketik dua kali dan tahan untuk pilihan lain",
   "chat.bubble.more_options": "Pilihan lain",
   "chat.bubble.open_link": "Buka {link}",
+  "chat.bubble.link_confirm_body":
+    "Dibuka dalam pelayar anda, di luar Airhop. Laman itu boleh melihat alamat IP anda.",
+  "chat.bubble.link_confirm_open": "Buka",
   "chat.bubble.status_delivered": "Sudah sampai",
   "chat.bubble.status_read": "Sudah dibaca",
   "chat.bubble.failed_retry": "Gagal dihantar. Ketik untuk mencuba lagi.",

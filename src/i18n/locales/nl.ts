@@ -591,6 +591,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Tik twee keer en houd vast voor meer opties",
   "chat.bubble.more_options": "Meer opties",
   "chat.bubble.open_link": "{link} openen",
+  "chat.bubble.link_confirm_body":
+    "Opent in je browser, buiten Airhop. De site kan je IP-adres zien.",
+  "chat.bubble.link_confirm_open": "Openen",
   "chat.bubble.status_delivered": "Bezorgd",
   "chat.bubble.status_read": "Gelezen",
   "chat.bubble.failed_retry":

@@ -562,6 +562,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "थप विकल्पका लागि दुई पटक थिचेर समाउनुहोस्",
   "chat.bubble.more_options": "थप विकल्प",
   "chat.bubble.open_link": "{link} खोल्नुहोस्",
+  "chat.bubble.link_confirm_body":
+    "तपाईंको ब्राउजरमा, Airhop बाहिर खुल्छ। साइटले तपाईंको IP ठेगाना देख्न सक्छ।",
+  "chat.bubble.link_confirm_open": "खोल्नुहोस्",
   "chat.bubble.status_delivered": "पुगेको",
   "chat.bubble.status_read": "पढिएको",
   "chat.bubble.failed_retry": "पठाउन सकिएन। फेरि प्रयास गर्न थिच्नुहोस्।",

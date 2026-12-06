@@ -545,6 +545,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "双击并按住可查看更多选项",
   "chat.bubble.more_options": "更多选项",
   "chat.bubble.open_link": "打开 {link}",
+  "chat.bubble.link_confirm_body":
+    "将在浏览器中打开，离开 Airhop。该网站能看到你的 IP 地址。",
+  "chat.bubble.link_confirm_open": "打开",
   "chat.bubble.status_delivered": "已送达",
   "chat.bubble.status_read": "已读",
   "chat.bubble.failed_retry": "发送失败。点按重试。",
