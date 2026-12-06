@@ -27,6 +27,7 @@ import {
   FontWeight,
   LineHeight,
   MIN_TOUCH,
+  PRESSED_OPACITY,
   Radius,
   Spacing,
   useThemeColors,
@@ -208,6 +209,7 @@ export default function ChatSearchResults({
         author: p.authorNickname || "anon",
         timestampMs: p.createdAt,
         isUrgent: isUrgent(p),
+        expiresAtMs: p.expiresAt,
       });
     }
     for (const [gh, notes] of Object.entries(notesByGeohash)) {
@@ -220,6 +222,7 @@ export default function ChatSearchResults({
           author: n.nickname || "anon",
           timestampMs: n.createdAtMs,
           isUrgent: n.isUrgent,
+          expiresAtMs: n.expiresAtMs,
         });
       }
     }
@@ -227,8 +230,8 @@ export default function ChatSearchResults({
   }, [boardPosts, notesByGeohash]);
 
   const noticeHits = useMemo(
-    () => searchNotices(debouncedQuery, searchableNotices),
-    [debouncedQuery, searchableNotices],
+    () => searchNotices(debouncedQuery, searchableNotices, askedAt),
+    [debouncedQuery, searchableNotices, askedAt],
   );
 
   // Active media filter (Photos / Links / ...), or null for plain text search.
@@ -293,7 +296,12 @@ export default function ChatSearchResults({
           return (
             <Pressable
               key={f.key}
-              style={[styles.chip, selected && styles.chipSelected]}
+              style={({ pressed }) => [
+                styles.chip,
+                selected && styles.chipSelected,
+                pressed &&
+                  (selected ? styles.chipSelectedPressed : styles.chipPressed),
+              ]}
               onPress={() => setFilter(selected ? null : f.key)}
               accessibilityRole="tab"
               accessibilityState={{ selected }}
@@ -415,7 +423,7 @@ function ChatResultRow({
   const isDM = hit.channel.startsWith("dm:");
   return (
     <Pressable
-      style={styles.row}
+      style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
       onPress={() => onPress(hit.channel)}
       accessibilityRole="button"
       accessibilityLabel={t("chat.search.open_chat", { name: hit.displayName })}
@@ -489,7 +497,7 @@ function MessageResultRow({
   const T = useT();
   return (
     <Pressable
-      style={styles.row}
+      style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
       onPress={() => onPress(hit.channel, hit.messageId)}
       accessibilityRole="button"
       accessibilityLabel={
@@ -547,7 +555,7 @@ function NoticeResultRow({
   const T = useT();
   return (
     <Pressable
-      style={styles.row}
+      style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
       onPress={() => onPress(hit.channel)}
       accessibilityRole="button"
       accessibilityLabel={t("chat.search.notice_a11y", {
@@ -605,7 +613,7 @@ function MediaResultRow({
   const showThumbnail = hit.isMine || autoDownloadMedia;
   return (
     <Pressable
-      style={styles.row}
+      style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
       onPress={() => onPress(hit.channel, hit.messageId)}
       accessibilityRole="button"
       accessibilityLabel={
@@ -686,6 +694,9 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       backgroundColor: Colors.accent,
       borderColor: Colors.accent,
     },
+    chipPressed: { backgroundColor: Colors.surfacePressed },
+    // The accent fill cannot darken, so a selected chip dims.
+    chipSelectedPressed: { opacity: PRESSED_OPACITY },
     chipText: {
       fontSize: FontSize.sm,
       fontWeight: FontWeight.medium,
@@ -727,6 +738,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       backgroundColor: Colors.surfaceRaised,
       marginBottom: Spacing.xs,
     },
+    rowPressed: { backgroundColor: Colors.surfacePressed },
     channelIcon: {
       width: 36,
       height: 36,

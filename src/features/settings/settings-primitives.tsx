@@ -48,10 +48,8 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { SettingId } from "./settings-index";
 
-// Circle diameters for the two round shapes in the shared sheet vocabulary: the
-// icon medallion at the top of a confirm sheet, and an option row's leading dot.
-// Named so their radii cannot drift off center.
-const SHEET_ICON_SIZE = 48;
+// The diameter of an option row's leading dot, named so its radius cannot drift
+// off center.
 const OPTION_DOT_SIZE = 34;
 
 // The fixed leading column every row reserves for its icon, with or without
@@ -562,28 +560,12 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     settingControl: {
       flexShrink: 0,
     },
-    alwaysOn: {
-      fontSize: FontSize.sm,
-      color: Colors.online,
-      fontWeight: FontWeight.medium,
-    },
     sheet: {
       width: "100%",
       paddingHorizontal: Spacing.xl,
       paddingBottom: Spacing["2xl"],
       alignItems: "center",
       gap: Spacing.md,
-    },
-    sheetIconWrap: {
-      width: SHEET_ICON_SIZE,
-      height: SHEET_ICON_SIZE,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.surfaceRaised,
-      borderWidth: 1,
-      borderColor: Colors.border,
-      alignItems: "center",
-      justifyContent: "center",
-      marginTop: Spacing.xs,
     },
     sheetTitle: {
       alignSelf: "stretch",
@@ -642,12 +624,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     sheetBtnPrimaryPressed: {
       opacity: PRESSED_OPACITY,
     },
-    // A sheet whose option list is longer than the sheet, such as the language
-    // picker.
-    sheetScroll: {
-      width: "100%",
-      maxHeight: 380,
-    },
     // Grouped modal option list: one bounded box holding every choice, rows
     // separated by hairlines rather than each row carrying its own border.
     // Selection reads from the check plus a raised row background.
@@ -666,28 +642,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       paddingHorizontal: Spacing.base,
       paddingVertical: Spacing.md,
       minHeight: 60,
-    },
-    optionList: {
-      width: "100%",
-      gap: Spacing.sm,
-    },
-    optionRow: {
-      minHeight: 60,
-      justifyContent: "center",
-      padding: Spacing.sm,
-      borderRadius: Radius.lg,
-      borderWidth: 1,
-      borderColor: Colors.border,
-      backgroundColor: Colors.surfaceRaised,
-    },
-    optionRowSelected: {
-      borderColor: Colors.textPrimary,
-      backgroundColor: Colors.surface,
-    },
-    optionRowInner: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: Spacing.md,
     },
     optionDot: {
       width: OPTION_DOT_SIZE,

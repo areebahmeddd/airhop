@@ -22,6 +22,7 @@ import { getMeshService } from "@services/mesh-service";
 import { useGeohashBookmarksStore } from "@store/geohash-bookmarks-store";
 import { placeNameKey, usePlaceNamesStore } from "@store/place-names-store";
 import BottomSheet from "@ui/components/bottom-sheet";
+import PrimaryButton from "@ui/components/primary-button";
 import UpperText from "@ui/components/upper-text";
 import {
   BUTTON_HEIGHT,
@@ -404,26 +405,18 @@ export function GeohashJumpSheet({
       <Text style={styles.footNote}>{T("chat.jump.how")}</Text>
 
       <View style={styles.actions}>
-        <Pressable
-          style={styles.cancel}
+        <PrimaryButton
+          variant="outline"
+          label={T("common.back")}
           onPress={handleBack}
-          accessibilityRole="button"
-          accessibilityLabel={t("common.back")}
-        >
-          <Text style={styles.cancelText}>{t("common.back")}</Text>
-        </Pressable>
-        <Pressable
-          style={[styles.confirm, !valid && styles.confirmDisabled]}
+          style={styles.action}
+        />
+        <PrimaryButton
+          label={T("chat.jump.go")}
           onPress={handleGo}
           disabled={!valid}
-          accessibilityRole="button"
-          accessibilityLabel={T("chat.jump.go")}
-          // Without this a screen reader user taps into what sounds like
-          // plain text.
-          accessibilityState={{ disabled: !valid }}
-        >
-          <Text style={styles.confirmText}>{T("chat.jump.go")}</Text>
-        </Pressable>
+          style={styles.action}
+        />
       </View>
 
       {/* Inside the sheet, so iOS presents it over the sheet rather than
@@ -613,32 +606,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       gap: Spacing.sm,
       marginTop: Spacing.xs,
     },
-    cancel: {
-      flex: 1,
-      minHeight: BUTTON_HEIGHT,
-      backgroundColor: Colors.surfaceRaised,
-      borderRadius: Radius.full,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    cancelText: {
-      fontSize: FontSize.base,
-      color: Colors.textPrimary,
-      fontWeight: FontWeight.semibold,
-    },
-    confirm: {
-      flex: 1,
-      minHeight: BUTTON_HEIGHT,
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    confirmDisabled: { opacity: 0.4 },
-    confirmText: {
-      fontSize: FontSize.base,
-      color: Colors.textInverse,
-      fontWeight: FontWeight.semibold,
-    },
+    action: { flex: 1 },
   });
 }

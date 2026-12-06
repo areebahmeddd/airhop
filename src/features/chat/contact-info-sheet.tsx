@@ -151,8 +151,8 @@ export default function ContactInfoSheet({
   // to "can I call them something else", and the answer is a real path rather
   // than a no: swap cards, then rename. The note below names the step.
   const canRename = peerID !== null;
-  // Renaming needs their keys, not their verification, matching bitchat's
-  // `canEditLocalAlias`. See setLocalNickname for why that is the whole gate.
+  // Renaming needs their keys, not their verification, as in bitchat. See
+  // setLocalNickname for why that is the whole gate.
   const renameable = hasKeys(contact);
   // The ring grant needs the same keys, and a person to grant it to.
   const ringGrantable = renameable && !isRelay;
@@ -754,11 +754,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.textPrimary,
       marginTop: Spacing.sm,
     },
-    peerIDRow: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: Spacing.xs,
-    },
     cornerBtn: {
       position: "absolute",
       top: Spacing.base,
@@ -840,12 +835,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       lineHeight: LineHeight["2xs"],
       color: Colors.textMuted,
       marginTop: Spacing.sm,
-    },
-    peerID: {
-      fontSize: FontSize.xs,
-      fontFamily: FontFamily.mono,
-      color: Colors.textMuted,
-      letterSpacing: 0.3,
     },
     keyBox: {
       alignSelf: "stretch",

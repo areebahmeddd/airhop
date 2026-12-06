@@ -162,6 +162,7 @@ import MeshStatusBar from "@ui/components/mesh-status-bar";
 import RingAlertSheet from "@ui/components/ring-alert-sheet";
 import SearchField from "@ui/components/search-field";
 import TransferBadge from "@ui/components/transfer-badge";
+import UnreadBadge from "@ui/components/unread-badge";
 import {
   FontSize,
   FontWeight,
@@ -1846,20 +1847,11 @@ function AppContent(): React.JSX.Element {
                               {T("chat.subtab.channels")}
                             </Text>
                             {channelsUnread > 0 && (
-                              <View
+                              <UnreadBadge
+                                count={channelsUnread}
+                                variant="ring"
                                 style={styles.segBadge}
-                                // Already spoken by the label above; left
-                                // visible it would be read a second time.
-                                importantForAccessibility="no-hide-descendants"
-                                accessibilityElementsHidden
-                              >
-                                <Text
-                                  style={styles.segBadgeText}
-                                  maxFontSizeMultiplier={MaxFontScale.badge}
-                                >
-                                  {channelsUnread > 99 ? "99+" : channelsUnread}
-                                </Text>
-                              </View>
+                              />
                             )}
                           </Pressable>
                           <Pressable
@@ -1902,18 +1894,11 @@ function AppContent(): React.JSX.Element {
                               {T("chat.subtab.direct")}
                             </Text>
                             {dmsUnread > 0 && (
-                              <View
+                              <UnreadBadge
+                                count={dmsUnread}
+                                variant="ring"
                                 style={styles.segBadge}
-                                importantForAccessibility="no-hide-descendants"
-                                accessibilityElementsHidden
-                              >
-                                <Text
-                                  style={styles.segBadgeText}
-                                  maxFontSizeMultiplier={MaxFontScale.badge}
-                                >
-                                  {dmsUnread > 99 ? "99+" : dmsUnread}
-                                </Text>
-                              </View>
+                              />
                             )}
                           </Pressable>
                         </View>
@@ -1939,18 +1924,11 @@ function AppContent(): React.JSX.Element {
                             color={Colors.textSecondary}
                           />
                           {activityUnseen > 0 && (
-                            <View
+                            <UnreadBadge
+                              count={activityUnseen}
+                              variant="ring"
                               style={styles.bellBadge}
-                              importantForAccessibility="no-hide-descendants"
-                              accessibilityElementsHidden
-                            >
-                              <Text
-                                style={styles.bellBadgeText}
-                                maxFontSizeMultiplier={MaxFontScale.badge}
-                              >
-                                {activityUnseen > 99 ? "99+" : activityUnseen}
-                              </Text>
-                            </View>
+                            />
                           )}
                         </Pressable>
                         {/* On both sub-tabs, so the header keeps its shape
@@ -2427,18 +2405,11 @@ function AppContent(): React.JSX.Element {
                                 />
                               )}
                               {unread > 0 && (
-                                <View
+                                <UnreadBadge
+                                  count={unread}
+                                  variant="ring"
                                   style={styles.tabBadge}
-                                  importantForAccessibility="no-hide-descendants"
-                                  accessibilityElementsHidden
-                                >
-                                  <Text
-                                    style={styles.tabBadgeText}
-                                    maxFontSizeMultiplier={MaxFontScale.badge}
-                                  >
-                                    {unread > 99 ? "99+" : String(unread)}
-                                  </Text>
-                                </View>
+                                />
                               )}
                             </View>
                             <Text
@@ -2496,17 +2467,6 @@ const EDGE_BACK_ZONE = 44;
 // The drawn size of a header icon button. Deliberately smaller than MIN_TOUCH so
 // the header stays light; hitSlopFor() makes up the difference for the thumb.
 const HEADER_ICON_SIZE = 32;
-
-// Shared by the three count badges (tab, bell, segment), which are the same
-// 16pt circle holding the same 10pt digit and must center it identically.
-//
-// includeFontPadding is Android-only and on by default: the box reserves
-// ascender and descender room a digit never uses, so a numeral that centers on
-// iOS sits low on Android.
-const BADGE_DIGIT = {
-  includeFontPadding: false,
-  lineHeight: LineHeight["2xsTight"],
-} as const;
 
 // ---- Styles ----
 
@@ -2656,24 +2616,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       position: "absolute",
       top: -4,
       end: -4,
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      minWidth: 16,
-      height: 16,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: Spacing.xs,
-      borderWidth: 1.5,
-      borderColor: Colors.bg,
-    },
-    bellBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-      // Fixed-width digits so a count ticking 9 -> 10 -> 11 does not make the
-      // badge breathe. Same on all three badge styles below.
-      fontVariant: ["tabular-nums"],
-      ...BADGE_DIGIT,
     },
     content: {
       flex: 1,
@@ -2739,49 +2681,19 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       borderWidth: 1.5,
       borderColor: Colors.surface,
     },
+    // The ring is cut from the surface each badge sits on: the tab bar here,
+    // the segmented track below.
     tabBadge: {
       position: "absolute",
       top: -4,
       end: -8,
-      minWidth: 16,
-      height: 16,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: 3,
-      borderWidth: 1.5,
       borderColor: Colors.surface,
     },
-    tabBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-      fontVariant: ["tabular-nums"],
-      ...BADGE_DIGIT,
-    },
-    // The unread badge on the Channels/Direct control: 16pt, like the tab and
-    // bell badges, since all three sit on chrome.
     segBadge: {
       position: "absolute",
       top: -5,
       end: -6,
-      minWidth: 16,
-      height: 16,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: 3,
-      borderWidth: 1.5,
       borderColor: Colors.surfaceRaised,
-    },
-    segBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-      fontVariant: ["tabular-nums"],
-      ...BADGE_DIGIT,
     },
     tabLabel: {
       fontSize: FontSize["2xs"],

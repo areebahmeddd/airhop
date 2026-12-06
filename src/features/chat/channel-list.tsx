@@ -25,11 +25,12 @@ import { showAlert } from "@store/alert-store";
 import { useChatStore } from "@store/chat-store";
 import { loadDraft } from "@store/composer-drafts";
 import { useGroupStore } from "@store/group-store";
-import { isPerson, usePeerStore } from "@store/peer-store";
+import { countReachablePeers, usePeerStore } from "@store/peer-store";
 import { placeNameKey, usePlaceNamesStore } from "@store/place-names-store";
 import { useSettingsStore } from "@store/settings-store";
 import BottomSheet from "@ui/components/bottom-sheet";
 import EmptyState from "@ui/components/empty-state";
+import UnreadBadge from "@ui/components/unread-badge";
 import UpperText from "@ui/components/upper-text";
 import { usePullRefreshColors } from "@ui/hooks/use-pull-refresh";
 import {
@@ -37,7 +38,6 @@ import {
   FontSize,
   FontWeight,
   LONG_PRESS_MS,
-  MaxFontScale,
   MIN_TOUCH,
   Radius,
   Spacing,
@@ -53,6 +53,7 @@ import {
   withoutExpiredInAll,
 } from "@utils/message-expiry";
 import { messagePreviewText } from "@utils/message-preview";
+import { previewRow } from "@utils/thread-interactions";
 import { sumUnread } from "@utils/unread";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -91,6 +92,9 @@ let persistedCollapsedSections = new Set<string>();
 // One side inset for both the section headers and the rows, so their leading
 // text ("DEFAULT CHANNELS", "#bluetooth") lines up and cannot drift apart.
 const ROW_INSET = Spacing.base;
+
+// The leading glyph of a row in the More sheet.
+const MORE_ICON_SIZE = 18;
 
 // ---- Types ----
 
@@ -168,12 +172,19 @@ export default function ChannelList({
   );
   // Live BLE peer count. This is the right number ONLY for #bluetooth, the
   // local-mesh channel; the geohash channels are populated over Nostr, not BLE.
-  // People in the room: a relay node carries it but posts nothing.
-  const peerCount = usePeerStore((s) => {
-    let people = 0;
-    for (const peer of s.peers.values()) if (isPerson(peer)) people++;
-    return people;
-  });
+  // People still reachable, as the thread header counts them: a peer who
+  // walked off without a LEAVE stays in the store until something evicts it.
+  // Ticked like the header, since presence lapses without a store change.
+  const peers = usePeerStore((s) => s.peers);
+  const [presenceClock, setPresenceClock] = useState(Date.now);
+  useEffect(() => {
+    const id = setInterval(() => setPresenceClock(Date.now()), 30_000);
+    return () => clearInterval(id);
+  }, []);
+  const peerCount = useMemo(
+    () => countReachablePeers(peers, presenceClock),
+    [peers, presenceClock],
+  );
   // Live participant count per geohash channel, from Nostr presence + recent
   // posts in the cell (kind 20000/20001), polled since it updates off a network
   // subscription rather than a store. #bluetooth is absent here: it is BLE-only
@@ -376,7 +387,8 @@ export default function ChannelList({
     isYourChannel: boolean,
   ): React.JSX.Element {
     const msgs = shownMessages[item] ?? [];
-    const last = msgs[msgs.length - 1];
+    // A reaction taken back is not news, so the row reads what came before it.
+    const last = previewRow(msgs);
     // One line, as a preview is: newlines and runs of spaces collapse.
     const draft = loadDraft(item).replace(/\s+/g, " ").trim();
     const unread = unreadCounts[item] ?? 0;
@@ -550,13 +562,7 @@ export default function ChannelList({
                 {T("chat.no_messages")}
               </Text>
             )}
-            {unread > 0 && (
-              <View style={styles.channelUnreadBadge}>
-                <Text style={styles.channelUnreadBadgeText}>
-                  {unread > 99 ? "99+" : unread}
-                </Text>
-              </View>
-            )}
+            {unread > 0 && <UnreadBadge count={unread} />}
           </View>
         </View>
       </Pressable>
@@ -635,18 +641,11 @@ export default function ChannelList({
             >
               <UpperText style={styles.sectionTitle}>{section.title}</UpperText>
               {section.unread > 0 && (
-                <View
+                <UnreadBadge
+                  count={section.unread}
+                  variant="compact"
                   style={styles.sectionBadge}
-                  importantForAccessibility="no-hide-descendants"
-                  accessibilityElementsHidden
-                >
-                  <Text
-                    style={styles.sectionBadgeText}
-                    maxFontSizeMultiplier={MaxFontScale.badge}
-                  >
-                    {section.unread > 99 ? "99+" : section.unread}
-                  </Text>
-                </View>
+                />
               )}
               <View style={styles.sectionHeaderSpacer} />
               <View style={styles.trailingIconBtn}>
@@ -743,7 +742,11 @@ export default function ChannelList({
                 }}
                 accessibilityRole="button"
               >
-                <Feather name="info" size={18} color={Colors.textSecondary} />
+                <Feather
+                  name="info"
+                  size={MORE_ICON_SIZE}
+                  color={Colors.textSecondary}
+                />
                 <Text style={styles.moreRowText}>
                   {T("chat.channels.info")}
                 </Text>
@@ -769,7 +772,7 @@ export default function ChannelList({
                           ? "pin-off"
                           : "pin"
                       }
-                      size={18}
+                      size={MORE_ICON_SIZE}
                       color={Colors.textSecondary}
                     />
                     <Text style={styles.moreRowText}>
@@ -796,7 +799,7 @@ export default function ChannelList({
                       ? "bell"
                       : "bell-off"
                   }
-                  size={18}
+                  size={MORE_ICON_SIZE}
                   color={Colors.textSecondary}
                 />
                 <Text style={styles.moreRowText}>
@@ -817,7 +820,7 @@ export default function ChannelList({
               >
                 <Feather
                   name="x-circle"
-                  size={18}
+                  size={MORE_ICON_SIZE}
                   color={Colors.textSecondary}
                 />
                 <Text style={styles.moreRowText}>
@@ -838,7 +841,11 @@ export default function ChannelList({
                   onPress={() => handleLeaveChannel(moreOptionsChannel)}
                   accessibilityRole="button"
                 >
-                  <Feather name="log-out" size={18} color={Colors.danger} />
+                  <Feather
+                    name="log-out"
+                    size={MORE_ICON_SIZE}
+                    color={Colors.danger}
+                  />
                   <Text style={[styles.moreRowText, styles.moreRowTextDanger]}>
                     {T("chat.channels.leave")}
                   </Text>
@@ -889,20 +896,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       flex: 1,
     },
     sectionBadge: {
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      minWidth: 16,
-      height: 16,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: Spacing.xs,
       marginStart: Spacing.xs,
-    },
-    sectionBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-      fontVariant: ["tabular-nums"],
     },
     trailingIconBtn: {
       width: 20,
@@ -988,24 +982,11 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.textMuted,
       fontStyle: "italic",
     },
-    channelUnreadBadge: {
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      minWidth: 18,
-      height: 18,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: 5,
-    },
-    channelUnreadBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-      fontVariant: ["tabular-nums"],
-    },
+    // A channel row has no leading glyph, so its text starts at the padding.
     separator: {
       height: StyleSheet.hairlineWidth,
       backgroundColor: Colors.border,
+      marginStart: ROW_INSET,
     },
     swipeActions: {
       flexDirection: "row",
@@ -1043,7 +1024,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     moreDivider: {
       height: StyleSheet.hairlineWidth,
       backgroundColor: Colors.border,
-      marginStart: Spacing.base,
+      // Where the label starts: the row's padding, icon and gap.
+      marginStart: Spacing.base + MORE_ICON_SIZE + Spacing.md,
     },
     moreRowText: {
       fontSize: FontSize.base,

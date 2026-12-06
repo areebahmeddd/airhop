@@ -1,8 +1,8 @@
 // Where the globe picker is looking, and every way that changes: drags,
 // pinches, taps, flings, the + and - buttons, and the opening flight.
 //
-// A port of bitchat-ios's GlobeState with its constants, so a gesture moves
-// the globe the same distance in both apps. The selection is always the cell
+// bitchat-ios's constants, so a gesture moves the globe the same distance in
+// both apps. The selection is always the cell
 // under the screen center at the current precision; nothing selects by where
 // a finger landed. Plain data and worklets: the camera lives in a shared value
 // on the UI thread, and the tests drive the same functions on JS.

@@ -22,6 +22,8 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 type Filter = DmFilter | ChannelFilter;
 
+const ICON_SIZE = 18;
+
 const ICONS: Record<Filter, FeatherIconName> = {
   all: "list",
   unread: "inbox",
@@ -74,14 +76,14 @@ export default function ChatFilterSheet<K extends Filter>({
               >
                 <Feather
                   name={ICONS[option]}
-                  size={18}
+                  size={ICON_SIZE}
                   color={Colors.textSecondary}
                 />
                 <Text style={styles.label}>{T(`chat.filter.${option}`)}</Text>
                 {active && (
                   <Feather
                     name="check"
-                    size={18}
+                    size={ICON_SIZE}
                     color={Colors.textPrimary}
                     style={styles.check}
                   />
@@ -126,7 +128,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     divider: {
       height: StyleSheet.hairlineWidth,
       backgroundColor: Colors.border,
-      marginStart: Spacing.base,
+      // Where the label starts: the row's padding, icon and gap.
+      marginStart: Spacing.base + ICON_SIZE + Spacing.md,
     },
     label: {
       fontSize: FontSize.base,

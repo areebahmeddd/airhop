@@ -70,6 +70,8 @@ type ProbeState = MeshPingResult | "pending" | "no-reply" | null;
 // icon buttons. Referenced once each, so the row cannot drift out of alignment.
 const SEND_SATS_ROW_HEIGHT = 44;
 
+const AVATAR_SIZE = 46;
+
 interface Props {
   onOpenDM?: (channel: string) => void;
   viewMode: ViewMode;
@@ -296,12 +298,12 @@ export default function PeerList({
               >
                 <View style={styles.avatarWrapper}>
                   {item.isRelay === true ? (
-                    <RelayGlyph size={46} />
+                    <RelayGlyph size={AVATAR_SIZE} />
                   ) : (
                     <Avatar
                       username={username}
                       peerID={item.peerID}
-                      size={46}
+                      size={AVATAR_SIZE}
                     />
                   )}
                   <View style={styles.rowStatusBadge}>
@@ -756,9 +758,9 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     rowSeparator: {
       height: StyleSheet.hairlineWidth,
       backgroundColor: Colors.border,
-      // Aligned to the text, past the avatar: avatar (46) + gap (16). Same
-      // inset the DM list uses, so the two read as one list style.
-      marginStart: 62,
+      // Where the name starts: the row's padding, avatar and gap, as in the
+      // DM list, so the two read as one list style.
+      marginStart: Spacing.base + AVATAR_SIZE + Spacing.md,
     },
     sheet: {
       paddingHorizontal: Spacing.xl,

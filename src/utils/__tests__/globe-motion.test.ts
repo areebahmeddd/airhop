@@ -1,5 +1,5 @@
-// The detail levels and the governor that picks between them, ported from
-// bitchat-ios's GlobePickerTests with its thresholds.
+// The detail levels and the governor that picks between them, at bitchat-ios's
+// thresholds.
 
 import {
   DETAIL_BALANCED,

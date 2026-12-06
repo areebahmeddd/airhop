@@ -22,6 +22,10 @@ import {
   FontFamily,
   FontSize,
   FontWeight,
+  INVERSE_SECONDARY_OPACITY,
+  LineHeight,
+  MIN_TOUCH,
+  PRESSED_OPACITY,
   Radius,
   Spacing,
   useThemeColors,
@@ -45,6 +49,17 @@ import {
 } from "react-native";
 
 type Pin = NonNullable<ChatMessage["locationPin"]>;
+
+// The "Open in Maps" row's drawn height. Its slop grows upward only, into the
+// inert header: below it sit a reply quote and a retry tick, each a target of
+// its own.
+const OPEN_MAPS_HEIGHT = Spacing.xs + LineHeight.sm;
+const OPEN_MAPS_HIT_SLOP = {
+  top: MIN_TOUCH - OPEN_MAPS_HEIGHT,
+  bottom: 0,
+  left: 0,
+  right: 0,
+} as const;
 
 // SI symbols read the same in every language; the number follows the locale.
 function formatMeters(meters: number): string {
@@ -128,7 +143,9 @@ export default function LocationCard({
         {/* A ring with a north mark and an arrow rotated to the bearing, so
             the drawing carries the same fact the words do. */}
         <View style={styles.dial}>
-          <Text style={styles.northMark}>N</Text>
+          <Text style={[styles.northMark, isMine && styles.secondaryMine]}>
+            N
+          </Text>
           <View
             style={[
               styles.arrow,
@@ -146,7 +163,9 @@ export default function LocationCard({
         </View>
 
         <View style={styles.text}>
-          <UpperText style={styles.title}>{T("chat.location.title")}</UpperText>
+          <UpperText style={[styles.title, isMine && styles.secondaryMine]}>
+            {T("chat.location.title")}
+          </UpperText>
           {isMine ? null : relative !== null ? (
             <Text style={styles.distance}>
               {t("chat.location.away", {
@@ -162,7 +181,7 @@ export default function LocationCard({
           {/* The age of the fix, not of the message, and its accuracy when
               the OS gave one: a stale or approximate point is the one way
               this card can mislead. */}
-          <Text style={styles.muted}>
+          <Text style={[styles.muted, isMine && styles.secondaryMine]}>
             {pin.accuracyM === undefined
               ? formatAgo(pin.takenAtMs)
               : `${formatAgo(pin.takenAtMs)} · ${t("chat.location.accuracy", {
@@ -175,8 +194,9 @@ export default function LocationCard({
       {/* Both sides: checking what you sent is as reasonable as opening what
           you were sent. */}
       <Pressable
-        style={styles.action}
+        style={({ pressed }) => [styles.action, pressed && styles.pressed]}
         onPress={() => openInMaps(pin)}
+        hitSlop={OPEN_MAPS_HIT_SLOP}
         accessibilityRole="button"
         accessibilityLabel={T("chat.location.open_maps")}
       >
@@ -211,9 +231,11 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     },
     northMark: {
       position: "absolute",
-      top: 2,
+      top: Spacing["2xs"],
       fontFamily: FontFamily.mono,
-      fontSize: 8,
+      fontSize: FontSize["2xs"],
+      lineHeight: LineHeight["2xsTight"],
+      includeFontPadding: false,
       color: Colors.textMuted,
     },
     arrow: {
@@ -239,6 +261,12 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontSize: FontSize.xs,
       color: Colors.textMuted,
     },
+    // textMuted fails contrast on the inverse bubble.
+    secondaryMine: {
+      color: Colors.textInverse,
+      opacity: INVERSE_SECONDARY_OPACITY,
+    },
+    pressed: { opacity: PRESSED_OPACITY },
     action: {
       flexDirection: "row",
       alignItems: "center",
@@ -249,6 +277,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     },
     actionText: {
       fontSize: FontSize.sm,
+      lineHeight: LineHeight.sm,
       color: Colors.accent,
     },
     actionMine: {

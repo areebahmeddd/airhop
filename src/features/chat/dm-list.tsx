@@ -22,13 +22,13 @@ import Avatar from "@ui/components/avatar";
 import BottomSheet from "@ui/components/bottom-sheet";
 import EmptyState from "@ui/components/empty-state";
 import RelayGlyph from "@ui/components/relay-glyph";
+import UnreadBadge from "@ui/components/unread-badge";
 import { usePullRefreshColors } from "@ui/hooks/use-pull-refresh";
 import {
   Duration,
   FontSize,
   FontWeight,
   LONG_PRESS_MS,
-  MaxFontScale,
   MIN_TOUCH,
   Radius,
   Spacing,
@@ -44,6 +44,7 @@ import {
 } from "@utils/message-expiry";
 import { messagePreviewText } from "@utils/message-preview";
 import { resolveDisplayName } from "@utils/peer-display-name";
+import { previewRow } from "@utils/thread-interactions";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   FlatList,
@@ -60,6 +61,11 @@ import Animated, { FadeIn, LinearTransition } from "react-native-reanimated";
 import ContactInfoSheet from "./contact-info-sheet";
 import { leaveConversation } from "./leave-conversation";
 import { useAwaitingReceipt } from "./use-awaiting-receipt";
+
+const AVATAR_SIZE = 46;
+
+// The leading glyph of a row in the More sheet.
+const MORE_ICON_SIZE = 18;
 
 interface Props {
   onSelectDM: (channel: string) => void;
@@ -260,7 +266,8 @@ export default function DmList({
           const peerID = item.slice(3);
           const username = resolveDisplayName(peerID);
           const msgs = shownMessages[item] ?? [];
-          const last = msgs[msgs.length - 1];
+          // A reaction taken back is not news, so the row skips it.
+          const last = previewRow(msgs);
           // One line, as a preview is: newlines and runs of spaces collapse.
           const draft = loadDraft(item).replace(/\s+/g, " ").trim();
           const peerEntry = peerMap.get(peerID);
@@ -325,14 +332,14 @@ export default function DmList({
               {/* Avatar with presence dot (green in range, gray otherwise) */}
               {isRelay ? (
                 <RelayGlyph
-                  size={46}
+                  size={AVATAR_SIZE}
                   presence={isOnline ? "online" : "offline"}
                 />
               ) : (
                 <Avatar
                   username={username}
                   peerID={peerID}
-                  size={46}
+                  size={AVATAR_SIZE}
                   presence={isOnline ? "online" : "offline"}
                 />
               )}
@@ -415,20 +422,10 @@ export default function DmList({
                     </Text>
                   )}
                   {(unreadCounts[item] ?? 0) > 0 && (
-                    <View
+                    <UnreadBadge
+                      count={unreadCounts[item] ?? 0}
                       style={styles.badge}
-                      importantForAccessibility="no-hide-descendants"
-                      accessibilityElementsHidden
-                    >
-                      <Text
-                        style={styles.badgeText}
-                        maxFontSizeMultiplier={MaxFontScale.badge}
-                      >
-                        {(unreadCounts[item] ?? 0) > 99
-                          ? "99+"
-                          : String(unreadCounts[item] ?? 0)}
-                      </Text>
-                    </View>
+                    />
                   )}
                 </View>
               </View>
@@ -543,7 +540,11 @@ export default function DmList({
                 onPress={() => handleContactInfo(moreOptionsDM)}
                 accessibilityRole="button"
               >
-                <Feather name="info" size={18} color={Colors.textSecondary} />
+                <Feather
+                  name="info"
+                  size={MORE_ICON_SIZE}
+                  color={Colors.textSecondary}
+                />
                 <Text style={styles.moreRowText}>
                   {T("chat.dm.contact_info")}
                 </Text>
@@ -562,7 +563,7 @@ export default function DmList({
                   name={
                     pinnedChannels.includes(moreOptionsDM) ? "pin-off" : "pin"
                   }
-                  size={18}
+                  size={MORE_ICON_SIZE}
                   color={Colors.textSecondary}
                 />
                 <Text style={styles.moreRowText}>
@@ -585,7 +586,7 @@ export default function DmList({
                   name={
                     mutedChannels.includes(moreOptionsDM) ? "bell" : "bell-off"
                   }
-                  size={18}
+                  size={MORE_ICON_SIZE}
                   color={Colors.textSecondary}
                 />
                 <Text style={styles.moreRowText}>
@@ -606,7 +607,7 @@ export default function DmList({
               >
                 <Feather
                   name="x-circle"
-                  size={18}
+                  size={MORE_ICON_SIZE}
                   color={Colors.textSecondary}
                 />
                 <Text style={styles.moreRowText}>{T("chat.dm.clear")}</Text>
@@ -623,7 +624,11 @@ export default function DmList({
                 onPress={() => handleRemoveContactDM(moreOptionsDM)}
                 accessibilityRole="button"
               >
-                <Feather name="user-x" size={18} color={Colors.danger} />
+                <Feather
+                  name="user-x"
+                  size={MORE_ICON_SIZE}
+                  color={Colors.danger}
+                />
                 <Text style={[styles.moreRowText, styles.moreRowTextDanger]}>
                   {T("chat.dm.remove_contact_short")}
                 </Text>
@@ -638,7 +643,11 @@ export default function DmList({
                 onPress={() => handleBlockDM(moreOptionsDM)}
                 accessibilityRole="button"
               >
-                <Feather name="slash" size={18} color={Colors.danger} />
+                <Feather
+                  name="slash"
+                  size={MORE_ICON_SIZE}
+                  color={Colors.danger}
+                />
                 <Text style={[styles.moreRowText, styles.moreRowTextDanger]}>
                   {T("chat.dm.block_short")}
                 </Text>
@@ -653,7 +662,11 @@ export default function DmList({
                 onPress={() => handleDeleteDM(moreOptionsDM)}
                 accessibilityRole="button"
               >
-                <Feather name="trash-2" size={18} color={Colors.danger} />
+                <Feather
+                  name="trash-2"
+                  size={MORE_ICON_SIZE}
+                  color={Colors.danger}
+                />
                 <Text style={[styles.moreRowText, styles.moreRowTextDanger]}>
                   {T("chat.dm.delete_short")}
                 </Text>
@@ -754,24 +767,11 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     separator: {
       height: StyleSheet.hairlineWidth,
       backgroundColor: Colors.border,
-      marginStart: 62, // avatar (46) + gap (16)
+      // Where the name starts: the row's padding, avatar and gap.
+      marginStart: Spacing.base + AVATAR_SIZE + Spacing.md,
     },
     badge: {
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      minWidth: 18,
-      height: 18,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: 5,
       marginStart: Spacing.sm,
-      flexShrink: 0,
-    },
-    badgeText: {
-      fontSize: FontSize["2xs"],
-      fontVariant: ["tabular-nums"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
     },
     swipeActions: {
       flexDirection: "row",
@@ -826,7 +826,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     moreDivider: {
       height: StyleSheet.hairlineWidth,
       backgroundColor: Colors.border,
-      marginStart: Spacing.base,
+      // Where the label starts: the row's padding, icon and gap.
+      marginStart: Spacing.base + MORE_ICON_SIZE + Spacing.md,
     },
     moreRowText: {
       fontSize: FontSize.base,
