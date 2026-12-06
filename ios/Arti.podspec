@@ -17,7 +17,7 @@ Pod::Spec.new do |s|
   s.homepage         = 'https://gitlab.torproject.org/tpo/core/arti'
   s.license          = { :type => 'MIT OR Apache-2.0' }
   s.author           = { 'Tor Project' => 'https://www.torproject.org' }
-  s.platform         = :ios, '16.4'
+  s.platform         = :ios, '17.0'
 
   s.source             = { :path => '.' }
   s.vendored_frameworks = 'Frameworks/arti.xcframework'

@@ -17,7 +17,7 @@ Pod::Spec.new do |s|
   s.homepage         = 'https://github.com/tladesignz/IPtProxy'
   s.license          = { :type => 'MIT' }
   s.author           = { 'Benjamin Erhart' => 'berhart@netzarchitekten.com' }
-  s.platform         = :ios, '16.4'
+  s.platform         = :ios, '17.0'
 
   s.source             = { :path => '.' }
   s.vendored_frameworks = 'Frameworks/IPtProxy.xcframework'
