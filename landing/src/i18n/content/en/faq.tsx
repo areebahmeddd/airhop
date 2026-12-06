@@ -999,12 +999,9 @@ export const FAQ_SECTIONS: FaqSection[] = [
         q: "Why does a messenger ask for my location?",
         a: (
           <>
-            Android 11 and older tie Bluetooth scanning to the location permission at the system
-            level, so on those phones any app that looks for nearby devices has to ask for it,
-            whether or not it cares where you are. From Android 12 the mesh needs no location at
-            all. Airhop does not read your position for the mesh. It uses location only for the
-            optional location channels and the mesh bridge, which need a rough area to work out
-            which cell you are in, and you can decline that and still use everything else.{" "}
+            Only for the optional location channels and the mesh bridge, which need a rough area to
+            work out which cell you are in. The Bluetooth mesh needs no location at all, so you can
+            decline it and still use everything else.{" "}
             <strong>
               Nothing about your position is ever sent to us, because there is no server to send it
               to.

@@ -275,8 +275,7 @@ export default function PrivacyPage() {
             <h2 className="text-ink text-base font-semibold">Location channels (optional)</h2>
             <p className="text-[15px] leading-[1.75]">
               Location channels let you talk to people in the same area. Location permission is
-              optional and only requested when you use them. Android 11 and older are the exception:
-              they also require it to scan for Bluetooth, and Airhop reads no position for that.
+              optional and only requested when you use them.
             </p>
             <ul className="marker:text-mute list-disc space-y-2 ps-5 text-[15px] leading-[1.75]">
               <li>
