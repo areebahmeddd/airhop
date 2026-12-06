@@ -14,9 +14,8 @@
 //     broadcasting unencrypted media would quietly break that privacy.
 //   - Geohash DMs (`dm:nostr_<pubkey>`) are Nostr-only pseudonym chats.
 //
-// This mirrors bitchat's `canSendMediaInCurrentContext` (media only in `.mesh`
-// and mesh peer DMs), so the two apps behave the same about what a channel can
-// carry.
+// bitchat draws the same line (media only in the mesh room and mesh peer DMs),
+// so the two apps agree on what a channel can carry.
 
 import { MESH_PUBLIC_CHANNEL } from "@core/router/message-router";
 import { t } from "@i18n";

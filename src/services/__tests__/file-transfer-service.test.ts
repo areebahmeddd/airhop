@@ -27,6 +27,7 @@ import {
   CACHE_FILE_PREFIX,
   enforceIncomingQuota,
   INCOMING_FILE_PREFIX,
+  INCOMING_PRIVATE_FILE_PREFIX,
 } from "../attachment-cache";
 import { FileTransferService } from "../file-transfer-service";
 import { sweepMediaIfDue } from "../media-retention";
@@ -906,7 +907,16 @@ describe("receiving a file", () => {
     const names = [...globalThis.__cache.keys()];
     expect(names).toHaveLength(1);
     expect(names[0].startsWith(INCOMING_FILE_PREFIX)).toBe(true);
+    expect(names[0].startsWith(INCOMING_PRIVATE_FILE_PREFIX)).toBe(false);
     expect(useChatStore.getState().messages["#bluetooth"]).toHaveLength(1);
+  });
+
+  it("stores a file sealed to us under the private prefix", async () => {
+    makeService().service.onSealedFile("1122334455667788", photo());
+    await settle();
+    const names = [...globalThis.__cache.keys()];
+    expect(names).toHaveLength(1);
+    expect(names[0].startsWith(INCOMING_PRIVATE_FILE_PREFIX)).toBe(true);
   });
 
   // A phone receiving in the background for weeks never returns to the app,
@@ -1151,7 +1161,7 @@ describe("receiving a file", () => {
       put(`${INCOMING_FILE_PREFIX}1_old.jpg`, 40 * MiB, 1_000);
       put(`${INCOMING_FILE_PREFIX}2_mid.jpg`, 40 * MiB, 2_000);
       put(`${INCOMING_FILE_PREFIX}3_new.jpg`, 19 * MiB, 3_000);
-      enforceIncomingQuota(2 * MiB);
+      enforceIncomingQuota(2 * MiB, false);
       const left = [...globalThis.__cache.keys()];
       expect(left).not.toContain(`${INCOMING_FILE_PREFIX}1_old.jpg`);
       expect(left).toContain(`${INCOMING_FILE_PREFIX}2_mid.jpg`);
@@ -1161,7 +1171,7 @@ describe("receiving a file", () => {
     it("never touches a file this phone sent, however large", () => {
       put(`${CACHE_FILE_PREFIX}sent.mp4`, 200 * MiB, 1);
       put(`${INCOMING_FILE_PREFIX}1_in.jpg`, 1 * MiB, 5);
-      enforceIncomingQuota(1 * MiB);
+      enforceIncomingQuota(1 * MiB, false);
       expect(globalThis.__cache.has(`${CACHE_FILE_PREFIX}sent.mp4`)).toBe(true);
       expect(globalThis.__cache.has(`${INCOMING_FILE_PREFIX}1_in.jpg`)).toBe(
         true,
@@ -1171,13 +1181,52 @@ describe("receiving a file", () => {
     it("counts a file with no readable age as the oldest", () => {
       put(`${INCOMING_FILE_PREFIX}1_dated.jpg`, 60 * MiB, 1_000);
       put(`${INCOMING_FILE_PREFIX}2_undated.jpg`, 40 * MiB, null);
-      enforceIncomingQuota(1 * MiB);
+      enforceIncomingQuota(1 * MiB, false);
       expect(
         globalThis.__cache.has(`${INCOMING_FILE_PREFIX}2_undated.jpg`),
       ).toBe(false);
       expect(globalThis.__cache.has(`${INCOMING_FILE_PREFIX}1_dated.jpg`)).toBe(
         true,
       );
+    });
+
+    it("makes room for a public file from public files alone", () => {
+      put(`${INCOMING_PRIVATE_FILE_PREFIX}1_dm.jpg`, 40 * MiB, 1_000);
+      put(`${INCOMING_FILE_PREFIX}2_room.jpg`, 40 * MiB, 2_000);
+      put(`${INCOMING_FILE_PREFIX}3_room.jpg`, 19 * MiB, 3_000);
+      enforceIncomingQuota(2 * MiB, false);
+      const left = [...globalThis.__cache.keys()];
+      expect(left).toContain(`${INCOMING_PRIVATE_FILE_PREFIX}1_dm.jpg`);
+      expect(left).not.toContain(`${INCOMING_FILE_PREFIX}2_room.jpg`);
+      expect(left).toContain(`${INCOMING_FILE_PREFIX}3_room.jpg`);
+    });
+
+    // The next public arrival evicts it, so the overrun is one file.
+    it("evicts no private file for a public one, even when only they are left", () => {
+      put(`${INCOMING_PRIVATE_FILE_PREFIX}1_dm.jpg`, 60 * MiB, 1_000);
+      put(`${INCOMING_PRIVATE_FILE_PREFIX}2_dm.jpg`, 40 * MiB, 2_000);
+      enforceIncomingQuota(1 * MiB, false);
+      expect(globalThis.__cache.size).toBe(2);
+    });
+
+    it("makes room for a private file from public files first, however new", () => {
+      put(`${INCOMING_PRIVATE_FILE_PREFIX}1_dm.jpg`, 40 * MiB, 1_000);
+      put(`${INCOMING_PRIVATE_FILE_PREFIX}2_dm.jpg`, 40 * MiB, 2_000);
+      put(`${INCOMING_FILE_PREFIX}3_room.jpg`, 19 * MiB, 3_000);
+      enforceIncomingQuota(2 * MiB, true);
+      const left = [...globalThis.__cache.keys()];
+      expect(left).not.toContain(`${INCOMING_FILE_PREFIX}3_room.jpg`);
+      expect(left).toContain(`${INCOMING_PRIVATE_FILE_PREFIX}1_dm.jpg`);
+      expect(left).toContain(`${INCOMING_PRIVATE_FILE_PREFIX}2_dm.jpg`);
+    });
+
+    it("then the oldest private file, when the public ones are not enough", () => {
+      put(`${INCOMING_PRIVATE_FILE_PREFIX}1_dm.jpg`, 40 * MiB, 1_000);
+      put(`${INCOMING_PRIVATE_FILE_PREFIX}2_dm.jpg`, 40 * MiB, 2_000);
+      put(`${INCOMING_FILE_PREFIX}3_room.jpg`, 1 * MiB, 3_000);
+      enforceIncomingQuota(30 * MiB, true);
+      const left = [...globalThis.__cache.keys()];
+      expect(left).toEqual([`${INCOMING_PRIVATE_FILE_PREFIX}2_dm.jpg`]);
     });
   });
 });

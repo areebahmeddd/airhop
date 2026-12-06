@@ -27,17 +27,28 @@ export const CACHE_FILE_PREFIX = "airhop_";
 // Clear treat them like any other attachment.
 export const INCOMING_FILE_PREFIX = `${CACHE_FILE_PREFIX}in_`;
 
-// The most received media kept on disk, bitchat-ios's defaultQuotaBytes
-// (BLEIncomingFileStore). Retention is the age bound and this the size bound;
+// The most received media kept on disk, bitchat-ios's quota. Retention is the
+// age bound and this the size bound;
 // whichever is reached first wins. Without it anyone who announces once could
 // fill the phone's storage, a 1 MiB file at a time.
 export const INCOMING_QUOTA_BYTES = 100 * 1024 * 1024;
 
-// Make room for a received file of `reservingBytes` by deleting the oldest
-// received files first, before every save. Sent files are
-// never touched: the person chose to keep those. A file that is evicted shows
-// as no longer on this device, the same as one retention removed.
-export function enforceIncomingQuota(reservingBytes: number): void {
+// Received in a DM. Kept apart so a busy public room cannot evict a contact's
+// photos and voice notes.
+export const INCOMING_PRIVATE_FILE_PREFIX = `${INCOMING_FILE_PREFIX}dm_`;
+
+// Make room for a received file of `reservingBytes` before every save. A public
+// arrival evicts only public files, oldest first; a private one evicts public
+// files first, then the oldest private ones. Sent files are never touched: the
+// person chose to keep those. When only private files are left, a public file
+// is written anyway, as bitchat-ios does: the next public arrival evicts it, so
+// the overrun is one file, and refusing it would read as the sender's fault. A
+// file that is evicted shows as no longer on this device, the same as one
+// retention removed.
+export function enforceIncomingQuota(
+  reservingBytes: number,
+  isPrivate: boolean,
+): void {
   const dir = new FileSystem.Directory(FileSystem.Paths.cache);
   if (!dir.exists) return;
   const received = dir
@@ -49,11 +60,19 @@ export function enforceIncomingQuota(reservingBytes: number): void {
     );
   let used = received.reduce((sum, file) => sum + file.size, 0);
   if (used + reservingBytes <= INCOMING_QUOTA_BYTES) return;
+  const privateFile = (file: FileSystem.File): boolean =>
+    file.name.startsWith(INCOMING_PRIVATE_FILE_PREFIX);
   // An unreadable age sorts first: it can only be older than one we can read.
   const writtenAt = (file: FileSystem.File): number =>
     file.lastModified ?? file.creationTime ?? 0;
-  received.sort((a, b) => writtenAt(a) - writtenAt(b));
-  for (const file of received) {
+  const evictable = received
+    .filter((file) => isPrivate || !privateFile(file))
+    .sort(
+      (a, b) =>
+        Number(privateFile(a)) - Number(privateFile(b)) ||
+        writtenAt(a) - writtenAt(b),
+    );
+  for (const file of evictable) {
     if (used + reservingBytes <= INCOMING_QUOTA_BYTES) return;
     const size = file.size;
     try {

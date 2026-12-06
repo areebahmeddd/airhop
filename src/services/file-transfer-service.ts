@@ -61,6 +61,7 @@ import {
   enforceIncomingQuota,
   holdAttachmentFile,
   INCOMING_FILE_PREFIX,
+  INCOMING_PRIVATE_FILE_PREFIX,
 } from "./attachment-cache";
 import { sweepMediaIfDue } from "./media-retention";
 
@@ -71,15 +72,10 @@ import { sweepMediaIfDue } from "./media-retention";
 //
 // Two values, because the cost of a fragment is not the same on both paths: a
 // directed one is a single write, a broadcast one is a write per connected link,
-// so the same timer costs N times the airtime in a room of N peers. Matches
-// bitchat's bleFragmentSpacingDirectedMs / bleFragmentSpacingMs
-// (TransportConfig.swift), chosen the same way it chooses them in
-// BLEOutboundFragmentPlanner.spacingMs: addressed packets get the shorter one.
-//
-// Not bitchat's 20ms bleExpectedWritePerFragmentMs, which is not a spacing at
-// all: it estimates how long a write takes, and sizes a timeout. bitchat's own
-// note on the real constants: "Aggressive pacing causes packet loss; needs
-// 25-30ms between fragments for reliable delivery."
+// so the same timer costs N times the airtime in a room of N peers. Both are
+// bitchat-ios's fragment spacings, and as there, addressed packets get the
+// shorter one. Its 20 ms per-fragment figure is a write-time estimate that
+// sizes a timeout, not a spacing; anything under 25 ms loses packets.
 const FRAGMENT_SPACING_DIRECTED_MS = 25;
 export const FRAGMENT_SPACING_MS = 30;
 
@@ -808,8 +804,7 @@ export class FileTransferService {
     // A directed attachment is for its addressee alone. A relay forwards it
     // (handleRaw already has) but must not deliver it: otherwise every node on
     // the path writes a private file to its own cache and renders it in its own
-    // thread with the sender. bitchat scopes it the same way in
-    // BLEFileTransferPolicy.deliveryPlan ("relay only, do not deliver").
+    // thread with the sender. bitchat-ios scopes it the same way.
     if (!sealed && !isBroadcast(packet) && !directedToMe) {
       return;
     }
@@ -893,14 +888,14 @@ export class FileTransferService {
     );
     const file = new FileSystem.File(
       FileSystem.Paths.cache,
-      `${INCOMING_FILE_PREFIX}${String(Date.now())}_${safeName}`,
+      `${isDM ? INCOMING_PRIVATE_FILE_PREFIX : INCOMING_FILE_PREFIX}${String(Date.now())}_${safeName}`,
     );
     try {
       // The age bound beside the size bound. A phone left receiving in the
       // background for weeks never comes back to the app, where the sweep
       // otherwise runs; throttled, so nearly every arrival skips it.
       sweepMediaIfDue();
-      enforceIncomingQuota(fp.content.length);
+      enforceIncomingQuota(fp.content.length, isDM);
       file.create({ overwrite: true, intermediates: true });
       // Sync on purpose: from the duplicate and joined-room checks above to
       // the store below must not yield, or a retry arriving meanwhile is
