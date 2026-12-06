@@ -1,3 +1,3 @@
-5de89f6597efabf7cd232dcc39469b2c1cf16cfbe89fd045f20e440c6d93900e  android/app/src/main/jniLibs/arm64-v8a/libarti_airhop.so
-f2b7692a489eecd8c53d2c2c422339edf69e9a4f1a56b313201e7dddfe6f5acb  android/app/src/main/jniLibs/armeabi-v7a/libarti_airhop.so
-0443af4bb87d97662f7cdfd1d79d90bf95ef7721ceef2c5389f4ef2e832f32d5  android/app/src/main/jniLibs/x86_64/libarti_airhop.so
+4bfac1d817c8c863b1efa9670ba7f69c97ac3a055c0d7fd41496698805de4133  android/app/src/main/jniLibs/arm64-v8a/libarti_airhop.so
+a6bffe128a5f6290e4fa620910181d7f416510108de5f890ee6d29ba3454f3e0  android/app/src/main/jniLibs/armeabi-v7a/libarti_airhop.so
+32b309f984f6bc5179a3e77f9c06118a48d1e0e1ec59fb7dd7a3c1b8c3544e38  android/app/src/main/jniLibs/x86_64/libarti_airhop.so
