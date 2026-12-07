@@ -68,7 +68,11 @@ export const Colors = {
 
   // ---- Semantic ----
   // Only where meaning is conveyed, never for decoration.
-  online: "#16A34A", // peer is reachable
+  //
+  // The greens are also text ("Online", "Claimed", "end-to-end encrypted"),
+  // so they owe the grays' 4.5:1 on all four surfaces: 4.8:1 against
+  // theirBubble, the worst of them.
+  online: "#147638", // peer is reachable
   // A status dot is a meaningful UI indicator, so it owes 3:1 against its own
   // background (WCAG 1.4.11). A pale #CCCCCC measures 1.6:1 on a white row and
   // cannot be seen, which makes "this peer has gone quiet" unreadable at exactly
@@ -81,13 +85,13 @@ export const Colors = {
   // A red fill carrying white text (onStatus), such as the LIVE pill: 4.8:1.
   // Its own token because `danger` is tuned as ink, see the dark palette.
   dangerFill: "#DC2626",
-  success: "#16A34A",
+  success: "#147638",
 
   // ---- Trust indicators ----
   // The only two colors security UI may use. Green means end-to-end encrypted
   // and blue means a verified contact, never anything else, so a green padlock
   // always reads as "encrypted" and a blue shield as "verified".
-  e2ee: "#16A34A", // padlock + "end-to-end encrypted" text
+  e2ee: "#147638", // padlock + "end-to-end encrypted" text
   verified: "#2563EB", // verified-contact shield/badge
 
   // ---- Mesh-status banner accents ----

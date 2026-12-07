@@ -34,7 +34,7 @@ const DARK_COLORS = [
 ];
 
 const SEMANTIC_COLORS = [
-  { name: "Green", hex: "#16A34A", use: "In range, and end-to-end encrypted" },
+  { name: "Green", hex: "#147638", use: "In range, and end-to-end encrypted" },
   { name: "Blue", hex: "#2563EB", use: "Verified contact, and traffic over a relay" },
   { name: "Violet", hex: "#7C3AED", use: "Onion-routed traffic (Tor)" },
   { name: "Teal", hex: "#0D9488", use: "This device is acting as an internet gateway" },
