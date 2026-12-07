@@ -165,6 +165,8 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "लाइव आवाज़ और वीडियो",
   "home.features.messaging.voice.line":
     "माइक दबाकर बात करें, या कैमरे से लाइव जाएँ, सीमा के भीतर किसी के भी लिए।",
+  "home.features.messaging.ring.name": "घंटी बजाएँ",
+  "home.features.messaging.ring.line": "पास के किसी संपर्क का फ़ोन बजाएँ, ताकि वे अपने संदेश देखें।",
   "home.features.messaging.notes.name": "वॉइस नोट",
   "home.features.messaging.notes.line": "रिकॉर्ड किया गया ऑडियो, रास्ता टाइप करने से तेज़।",
   "home.features.messaging.files.name": "फ़ोटो, वीडियो और फ़ाइलें",
@@ -198,7 +200,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "हर फ़ोन संदेश आगे बढ़ाता है, सात हॉप तक।",
   "home.features.networking.bridge.name": "मेश पुल",
   "home.features.networking.bridge.line":
-    "आपकी सार्वजनिक चैट को सीमा से बाहर मौजूद पास की भीड़ से जोड़ता है।",
+    "आपकी सार्वजनिक चैट को इंटरनेट के ज़रिए सीमा से बाहर की भीड़ से जोड़ता है।",
   "home.features.networking.wifi.name": "Wi-Fi फ़ास्ट पाथ",
   "home.features.networking.wifi.line": "दो Android या दो iPhone के बीच तेज़ ट्रांसफ़र।",
   "home.features.networking.bitchat.name": "bitchat के साथ संगत",
@@ -224,7 +226,7 @@ const strings: Strings = {
   "home.features.optional.lightning.line": "Lightning नेटवर्क पर bitcoin में टॉप अप या कैश आउट करें।",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "किसी Nostr संपर्क को भुगतान करें, ऐसे लॉक करके कि केवल वही खर्च कर सके।",
+    "किसी Nostr संपर्क को भुगतान करें, उनकी कुंजी से लॉक करके ताकि केवल वही खर्च कर सकें।",
   "home.features.optional.recovery.name": "वॉलेट रिकवरी",
   "home.features.optional.recovery.line": "बारह शब्द नए फ़ोन पर आपका बैलेंस फिर से बना देते हैं।",
 

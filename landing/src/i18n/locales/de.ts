@@ -174,6 +174,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "Live-Sprache und -Video",
   "home.features.messaging.voice.line":
     "Mikro gedrückt halten zum Sprechen oder live mit der Kamera senden, an alle in Reichweite.",
+  "home.features.messaging.ring.name": "Klingeln",
+  "home.features.messaging.ring.line":
+    "Lass das Handy eines Kontakts in der Nähe klingeln, damit er seine Nachrichten liest.",
   "home.features.messaging.notes.name": "Sprachnachrichten",
   "home.features.messaging.notes.line":
     "Aufgenommenes Audio, schneller als eine Wegbeschreibung zu tippen.",
@@ -214,7 +217,7 @@ const strings: Strings = {
     "Jedes Handy reicht Nachrichten weiter, bis zu sieben Hops.",
   "home.features.networking.bridge.name": "Mesh-Brücke",
   "home.features.networking.bridge.line":
-    "Verbindet deinen öffentlichen Chat mit einer Gruppe in der Nähe außerhalb der Reichweite.",
+    "Verbindet deinen öffentlichen Chat über das Internet mit einer Gruppe außerhalb der Reichweite.",
   "home.features.networking.wifi.name": "Wi-Fi-Schnellweg",
   "home.features.networking.wifi.line":
     "Schnellere Übertragungen zwischen zwei Androids oder zwei iPhones.",
@@ -246,7 +249,7 @@ const strings: Strings = {
     "Über das Lightning-Netzwerk in Bitcoin aufladen oder auszahlen.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Bezahl einen Nostr-Kontakt, so gesperrt, dass nur er es ausgeben kann.",
+    "Bezahl einen Nostr-Kontakt, an seinen Schlüssel gebunden, sodass nur er es ausgeben kann.",
   "home.features.optional.recovery.name": "Wallet-Wiederherstellung",
   "home.features.optional.recovery.line":
     "Zwölf Wörter stellen dein Guthaben auf einem neuen Handy wieder her.",

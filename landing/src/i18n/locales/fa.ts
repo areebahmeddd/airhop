@@ -168,6 +168,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "صدا و ویدیوی زنده",
   "home.features.messaging.voice.line":
     "میکروفون را نگه دارید و حرف بزنید، یا با دوربین پخش زنده کنید، برای هر کسی در برد.",
+  "home.features.messaging.ring.name": "زنگ زدن",
+  "home.features.messaging.ring.line":
+    "تلفن مخاطبی در نزدیکی را به صدا درآورید تا پیام‌هایش را ببیند.",
   "home.features.messaging.notes.name": "پیام صوتی",
   "home.features.messaging.notes.line": "صدای ضبط‌شده، سریع‌تر از تایپ کردن مسیر.",
   "home.features.messaging.files.name": "عکس، ویدیو و فایل",
@@ -203,7 +206,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "هر گوشی پیام‌ها را جلو می‌برد، تا هفت پرش.",
   "home.features.networking.bridge.name": "پل مش",
   "home.features.networking.bridge.line":
-    "گفت‌وگوی عمومی شما را به جمعی نزدیک اما بیرون از برد وصل می‌کند.",
+    "گفت‌وگوی عمومی شما را از راه اینترنت به جمعی بیرون از برد وصل می‌کند.",
   "home.features.networking.wifi.name": "مسیر سریع Wi-Fi",
   "home.features.networking.wifi.line": "انتقال سریع‌تر میان دو Android یا دو iPhone.",
   "home.features.networking.bitchat.name": "سازگار با bitchat",
@@ -232,7 +235,7 @@ const strings: Strings = {
   "home.features.optional.lightning.line": "شارژ یا برداشت با bitcoin روی شبکهٔ Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "به یک مخاطب Nostr پرداخت کنید، قفل‌شده تا فقط خودش بتواند خرجش کند.",
+    "به یک مخاطب Nostr پرداخت کنید، قفل‌شده با کلید خودش تا فقط خودش بتواند خرجش کند.",
   "home.features.optional.recovery.name": "بازیابی کیف پول",
   "home.features.optional.recovery.line": "دوازده کلمه موجودی شما را روی گوشی تازه بازمی‌سازد.",
 

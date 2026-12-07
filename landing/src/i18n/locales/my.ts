@@ -163,6 +163,8 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "တိုက်ရိုက်အသံနှင့် ဗီဒီယို",
   "home.features.messaging.voice.line":
     "မိုက်ကို ဖိပြီး စကားပြောပါ၊ သို့မဟုတ် ကင်မရာဖြင့် တိုက်ရိုက်ထုတ်လွှင့်ပါ၊ အကွာအဝေးအတွင်းရှိ မည်သူ့ထံမဆို။",
+  "home.features.messaging.ring.name": "ဖုန်းမြည်စေမည်",
+  "home.features.messaging.ring.line": "အနီးရှိ အဆက်အသွယ်၏ ဖုန်းကို မြည်စေ၍ မက်ဆေ့ချ်များကို စစ်ဆေးစေပါ။",
   "home.features.messaging.notes.name": "အသံမှတ်စု",
   "home.features.messaging.notes.line": "အသံသွင်းထားသောအရာ၊ လမ်းညွှန်ရိုက်ထည့်ရသည်ထက် မြန်သည်။",
   "home.features.messaging.files.name": "ဓာတ်ပုံ၊ ဗီဒီယိုနှင့် ဖိုင်များ",
@@ -195,7 +197,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "ဖုန်းတိုင်းက စာများကို ဆက်ပို့ပေးပြီး ခုနစ်ဆင့်အထိ။",
   "home.features.networking.bridge.name": "Mesh တံတား",
   "home.features.networking.bridge.line":
-    "သင့်အများပြည်သူစကားပြောခန်းကို အကွာအဝေးပြင်ပရှိ အနီးအနားလူစုနှင့် ချိတ်ဆက်ပေးသည်။",
+    "သင့်အများပြည်သူစကားပြောခန်းကို အင်တာနက်မှတစ်ဆင့် အကွာအဝေးပြင်ပရှိ လူစုနှင့် ချိတ်ဆက်ပေးသည်။",
   "home.features.networking.wifi.name": "Wi-Fi အမြန်လမ်း",
   "home.features.networking.wifi.line": "Android နှစ်လုံး သို့မဟုတ် iPhone နှစ်လုံးကြား ပိုမြန်သောလွှဲပြောင်းမှု။",
   "home.features.networking.bitchat.name": "bitchat နှင့် တွဲသုံးနိုင်",
@@ -222,7 +224,8 @@ const strings: Strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "Lightning ကွန်ရက်မှတစ်ဆင့် bitcoin ဖြင့် ဖြည့်ပါ သို့မဟုတ် ထုတ်ယူပါ။",
   "home.features.optional.nutzaps.name": "Nutzaps",
-  "home.features.optional.nutzaps.line": "Nostr အဆက်အသွယ်ကို ငွေပေးပါ၊ သူတစ်ဦးတည်းသာ သုံးနိုင်အောင် သော့ခတ်ထားသည်။",
+  "home.features.optional.nutzaps.line":
+    "Nostr အဆက်အသွယ်ကို ငွေပေးပါ၊ သူ၏ကီးဖြင့် သော့ခတ်ထား၍ သူတစ်ဦးတည်းသာ သုံးနိုင်သည်။",
   "home.features.optional.recovery.name": "ပိုက်ဆံအိတ် ပြန်လည်ရယူခြင်း",
   "home.features.optional.recovery.line": "စကားလုံး ဆယ့်နှစ်လုံးဖြင့် ဖုန်းအသစ်ပေါ်တွင် လက်ကျန်ငွေကို ပြန်တည်ဆောက်သည်။",
 

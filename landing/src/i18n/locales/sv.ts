@@ -169,6 +169,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "Direktsänd röst och video",
   "home.features.messaging.voice.line":
     "Håll in mikrofonen för att prata, eller sänd live med kameran, till alla inom räckhåll.",
+  "home.features.messaging.ring.name": "Ring",
+  "home.features.messaging.ring.line":
+    "Låt telefonen hos en kontakt i närheten ringa så att hen kollar sina meddelanden.",
   "home.features.messaging.notes.name": "Röstmeddelanden",
   "home.features.messaging.notes.line": "Inspelat ljud, snabbare än att skriva en vägbeskrivning.",
   "home.features.messaging.files.name": "Foton, video och filer",
@@ -207,7 +210,7 @@ const strings: Strings = {
     "Varje telefon skickar meddelanden vidare, upp till sju hopp.",
   "home.features.networking.bridge.name": "Mesh-brygga",
   "home.features.networking.bridge.line":
-    "Kopplar din öppna chatt till en grupp i närheten utanför räckvidd.",
+    "Kopplar din öppna chatt till en grupp utanför räckvidd via internet.",
   "home.features.networking.wifi.name": "Snabb väg via Wi-Fi",
   "home.features.networking.wifi.line":
     "Snabbare överföringar mellan två Android eller två iPhone.",
@@ -239,7 +242,7 @@ const strings: Strings = {
     "Fyll på eller ta ut i bitcoin över Lightning-nätverket.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Betala en Nostr-kontakt, låst så att bara hen kan spendera det.",
+    "Betala en Nostr-kontakt, låst till hens nyckel så att bara hen kan spendera det.",
   "home.features.optional.recovery.name": "Återställning av plånbok",
   "home.features.optional.recovery.line": "Tolv ord bygger upp ditt saldo igen på en ny telefon.",
 

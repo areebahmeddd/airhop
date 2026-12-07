@@ -168,6 +168,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "ライブ音声と映像",
   "home.features.messaging.voice.line":
     "マイクを押して話すか、カメラでライブ配信。圏内の相手に届きます。",
+  "home.features.messaging.ring.name": "呼び出す",
+  "home.features.messaging.ring.line":
+    "近くの連絡先の電話を鳴らして、メッセージを確認してもらいます。",
   "home.features.messaging.notes.name": "ボイスメモ",
   "home.features.messaging.notes.line": "録音した音声。道順を打ち込むより速い。",
   "home.features.messaging.files.name": "写真・動画・ファイル",
@@ -202,7 +205,8 @@ const strings: Strings = {
   "home.features.networking.hops.name": "マルチホップ中継",
   "home.features.networking.hops.line": "各端末がメッセージを受け渡し、最大 7 ホップ。",
   "home.features.networking.bridge.name": "メッシュブリッジ",
-  "home.features.networking.bridge.line": "公開チャットを、圏外にいる近くの集団とつなぎます。",
+  "home.features.networking.bridge.line":
+    "公開チャットを、インターネット経由で圏外の集団とつなぎます。",
   "home.features.networking.wifi.name": "Wi-Fi の高速経路",
   "home.features.networking.wifi.line": "Android どうし、iPhone どうしなら転送がより速く。",
   "home.features.networking.bitchat.name": "bitchat と互換",
@@ -232,7 +236,7 @@ const strings: Strings = {
     "Lightning ネットワーク経由で bitcoin をチャージ、または引き出し。",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Nostr の連絡先に支払い、本人しか使えないようロックします。",
+    "Nostr の連絡先に支払い、相手の鍵でロックして本人しか使えないようにします。",
   "home.features.optional.recovery.name": "ウォレットの復元",
   "home.features.optional.recovery.line": "12 個の単語で、新しい端末に残高を復元できます。",
 

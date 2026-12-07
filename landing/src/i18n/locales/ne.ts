@@ -163,6 +163,8 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "प्रत्यक्ष आवाज र भिडियो",
   "home.features.messaging.voice.line":
     "माइक थिचेर बोल्नुहोस्, वा क्यामेराबाट प्रत्यक्ष प्रसारण गर्नुहोस्, पहुँचभित्रका जोसुकैलाई।",
+  "home.features.messaging.ring.name": "घण्टी बजाउनुहोस्",
+  "home.features.messaging.ring.line": "नजिकको सम्पर्कको फोनमा घण्टी बजाउनुहोस्, ताकि उनले सन्देश हेरून्।",
   "home.features.messaging.notes.name": "आवाज सन्देश",
   "home.features.messaging.notes.line": "रेकर्ड गरिएको आवाज, बाटो टाइप गर्नुभन्दा छिटो।",
   "home.features.messaging.files.name": "फोटो, भिडियो र फाइल",
@@ -195,7 +197,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "हरेक फोनले सन्देश अघि बढाउँछ, सात हपसम्म।",
   "home.features.networking.bridge.name": "मेस पुल",
   "home.features.networking.bridge.line":
-    "तपाईंको सार्वजनिक कुराकानीलाई पहुँचबाहिर रहेको नजिकको भीडसँग जोड्छ।",
+    "तपाईंको सार्वजनिक कुराकानीलाई इन्टरनेटमार्फत पहुँचबाहिरको भीडसँग जोड्छ।",
   "home.features.networking.wifi.name": "Wi-Fi छिटो बाटो",
   "home.features.networking.wifi.line": "दुई Android वा दुई iPhone बीच छिटो पठाउने।",
   "home.features.networking.bitchat.name": "bitchat सँग मिल्ने",
@@ -224,7 +226,7 @@ const strings: Strings = {
   "home.features.optional.lightning.line": "Lightning सञ्जालमार्फत bitcoin मा थप्नुहोस् वा निकाल्नुहोस्।",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Nostr सम्पर्कलाई भुक्तानी गर्नुहोस्, उनी मात्र खर्च गर्न सक्ने गरी ताल्चा लगाएर।",
+    "Nostr सम्पर्कलाई भुक्तानी गर्नुहोस्, उनकै कुञ्जीमा ताल्चा लगाएर, ताकि उनी मात्र खर्च गर्न सकून्।",
   "home.features.optional.recovery.name": "वालेट पुनःप्राप्ति",
   "home.features.optional.recovery.line": "बाह्र शब्दले नयाँ फोनमा तपाईंको ब्यालेन्स फेरि बनाउँछन्।",
 

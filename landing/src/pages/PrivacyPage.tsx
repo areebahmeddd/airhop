@@ -59,8 +59,8 @@ export default function PrivacyPage() {
                 your local network, encrypted, after your phone confirms it is you.
               </li>
               <li>
-                <strong>Display name and preferences.</strong> Your generated display name and app
-                settings are stored locally.
+                <strong>Display name and preferences.</strong> Your generated display name, any
+                names you give your contacts, and app settings are stored locally.
               </li>
               <li>
                 <strong>Message history.</strong> Conversations are stored locally on your device

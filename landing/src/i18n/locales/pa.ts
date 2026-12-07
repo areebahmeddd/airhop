@@ -157,6 +157,8 @@ const strings: Strings = {
   "home.features.messaging.board.line": "ਕਿਸੇ ਇਲਾਕੇ ਨਾਲ ਸੱਤ ਦਿਨ ਤੱਕ ਟੰਗੇ ਰਹਿੰਦੇ ਨੋਟਿਸ।",
   "home.features.messaging.voice.name": "ਸਿੱਧੀ ਆਵਾਜ਼ ਅਤੇ ਵੀਡੀਓ",
   "home.features.messaging.voice.line": "ਮਾਈਕ ਦਬਾ ਕੇ ਗੱਲ ਕਰੋ, ਜਾਂ ਕੈਮਰੇ ਨਾਲ ਲਾਈਵ ਹੋਵੋ, ਪਹੁੰਚ ਵਿਚਲੇ ਕਿਸੇ ਲਈ ਵੀ।",
+  "home.features.messaging.ring.name": "ਘੰਟੀ ਵਜਾਓ",
+  "home.features.messaging.ring.line": "ਨੇੜਲੇ ਸੰਪਰਕ ਦਾ ਫ਼ੋਨ ਵਜਾਓ, ਤਾਂ ਜੋ ਉਹ ਆਪਣੇ ਸੁਨੇਹੇ ਵੇਖੇ।",
   "home.features.messaging.notes.name": "ਵੌਇਸ ਨੋਟ",
   "home.features.messaging.notes.line": "ਰਿਕਾਰਡ ਕੀਤੀ ਆਵਾਜ਼, ਰਾਹ ਲਿਖ ਕੇ ਦੱਸਣ ਨਾਲੋਂ ਤੇਜ਼।",
   "home.features.messaging.files.name": "ਫ਼ੋਟੋਆਂ, ਵੀਡੀਓ ਅਤੇ ਫ਼ਾਈਲਾਂ",
@@ -189,7 +191,8 @@ const strings: Strings = {
   "home.features.networking.hops.name": "ਮਲਟੀ-ਹੌਪ ਰੀਲੇ",
   "home.features.networking.hops.line": "ਹਰ ਫ਼ੋਨ ਸੁਨੇਹੇ ਅੱਗੇ ਤੋਰਦਾ ਹੈ, ਸੱਤ ਹੌਪ ਤੱਕ।",
   "home.features.networking.bridge.name": "ਮੈਸ਼ ਪੁਲ",
-  "home.features.networking.bridge.line": "ਤੁਹਾਡੀ ਜਨਤਕ ਗੱਲਬਾਤ ਨੂੰ ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ ਕਿਸੇ ਨੇੜਲੀ ਭੀੜ ਨਾਲ ਜੋੜਦਾ ਹੈ।",
+  "home.features.networking.bridge.line":
+    "ਤੁਹਾਡੀ ਜਨਤਕ ਗੱਲਬਾਤ ਨੂੰ ਇੰਟਰਨੈੱਟ ਰਾਹੀਂ ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ ਦੀ ਭੀੜ ਨਾਲ ਜੋੜਦਾ ਹੈ।",
   "home.features.networking.wifi.name": "Wi-Fi ਤੇਜ਼ ਰਾਹ",
   "home.features.networking.wifi.line": "ਦੋ Android ਜਾਂ ਦੋ iPhone ਵਿਚਕਾਰ ਤੇਜ਼ ਤਬਾਦਲਾ।",
   "home.features.networking.bitchat.name": "bitchat ਨਾਲ ਮੇਲ",
@@ -214,7 +217,8 @@ const strings: Strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "Lightning ਨੈੱਟਵਰਕ ’ਤੇ bitcoin ਪਾਓ ਜਾਂ ਕਢਵਾਓ।",
   "home.features.optional.nutzaps.name": "Nutzaps",
-  "home.features.optional.nutzaps.line": "ਕਿਸੇ Nostr ਸੰਪਰਕ ਨੂੰ ਪੈਸੇ ਦਿਓ, ਇਉਂ ਲੌਕ ਕਰਕੇ ਕਿ ਸਿਰਫ਼ ਉਹੀ ਖਰਚ ਸਕੇ।",
+  "home.features.optional.nutzaps.line":
+    "ਕਿਸੇ Nostr ਸੰਪਰਕ ਨੂੰ ਪੈਸੇ ਦਿਓ, ਉਸਦੀ ਕੁੰਜੀ ਨਾਲ ਲੌਕ ਕਰਕੇ ਤਾਂ ਜੋ ਸਿਰਫ਼ ਉਹੀ ਖਰਚ ਸਕੇ।",
   "home.features.optional.recovery.name": "ਵਾਲਿਟ ਮੁੜ-ਪ੍ਰਾਪਤੀ",
   "home.features.optional.recovery.line": "ਬਾਰਾਂ ਸ਼ਬਦ ਨਵੇਂ ਫ਼ੋਨ ’ਤੇ ਤੁਹਾਡਾ ਬਕਾਇਆ ਮੁੜ ਬਣਾ ਦਿੰਦੇ ਹਨ।",
 

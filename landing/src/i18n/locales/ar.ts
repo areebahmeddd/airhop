@@ -162,6 +162,8 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "صوت وفيديو مباشر",
   "home.features.messaging.voice.line":
     "اضغط على الميكروفون لتتحدث، أو ابدأ بثًا مباشرًا بالكاميرا، إلى كل من في النطاق.",
+  "home.features.messaging.ring.name": "رنّ",
+  "home.features.messaging.ring.line": "اجعل هاتف جهة اتصال قريبة يرنّ لتتفقد رسائلها.",
   "home.features.messaging.notes.name": "رسائل صوتية",
   "home.features.messaging.notes.line": "صوت مسجّل، أسرع من كتابة الاتجاهات.",
   "home.features.messaging.files.name": "صور وفيديو وملفات",
@@ -193,7 +195,7 @@ const strings: Strings = {
   "home.features.networking.hops.name": "ترحيل متعدد القفزات",
   "home.features.networking.hops.line": "كل هاتف يمرّر الرسائل، حتى سبع قفزات.",
   "home.features.networking.bridge.name": "جسر بين الشبكات",
-  "home.features.networking.bridge.line": "يربط محادثتك العامة بحشد قريب خارج النطاق.",
+  "home.features.networking.bridge.line": "يربط محادثتك العامة بحشد خارج النطاق عبر الإنترنت.",
   "home.features.networking.wifi.name": "مسار Wi-Fi السريع",
   "home.features.networking.wifi.line": "نقل أسرع بين جهازي Android أو جهازي iPhone.",
   "home.features.networking.bitchat.name": "متوافق مع bitchat",
@@ -217,7 +219,8 @@ const strings: Strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "اشحن أو اسحب بـ bitcoin عبر شبكة Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
-  "home.features.optional.nutzaps.line": "ادفع لجهة اتصال على Nostr، مقفلًا فلا ينفقه غيرها.",
+  "home.features.optional.nutzaps.line":
+    "ادفع لجهة اتصال على Nostr، مقفلًا بمفتاحها فلا ينفقه غيرها.",
   "home.features.optional.recovery.name": "استعادة المحفظة",
   "home.features.optional.recovery.line": "اثنتا عشرة كلمة تعيد بناء رصيدك على هاتف جديد.",
 

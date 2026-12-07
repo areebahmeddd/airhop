@@ -20,7 +20,7 @@ const GROUPS: FeatureGroup[] = [
     titleKey: "home.features.messaging.title",
     summaryKey: "home.features.messaging.summary",
     span: "lg:col-span-12",
-    cols: "sm:grid-cols-2 lg:grid-cols-4",
+    cols: "sm:grid-cols-2 lg:grid-cols-3",
     Icon: MessageCircle,
     items: [
       {
@@ -28,28 +28,32 @@ const GROUPS: FeatureGroup[] = [
         lineKey: "home.features.messaging.dms.line",
       },
       {
-        nameKey: "home.features.messaging.location.name",
-        lineKey: "home.features.messaging.location.line",
-      },
-      {
         nameKey: "home.features.messaging.groups.name",
         lineKey: "home.features.messaging.groups.line",
+      },
+      {
+        nameKey: "home.features.messaging.location.name",
+        lineKey: "home.features.messaging.location.line",
       },
       {
         nameKey: "home.features.messaging.board.name",
         lineKey: "home.features.messaging.board.line",
       },
       {
-        nameKey: "home.features.messaging.voice.name",
-        lineKey: "home.features.messaging.voice.line",
+        nameKey: "home.features.messaging.files.name",
+        lineKey: "home.features.messaging.files.line",
       },
       {
         nameKey: "home.features.messaging.notes.name",
         lineKey: "home.features.messaging.notes.line",
       },
       {
-        nameKey: "home.features.messaging.files.name",
-        lineKey: "home.features.messaging.files.line",
+        nameKey: "home.features.messaging.voice.name",
+        lineKey: "home.features.messaging.voice.line",
+      },
+      {
+        nameKey: "home.features.messaging.ring.name",
+        lineKey: "home.features.messaging.ring.line",
       },
       {
         nameKey: "home.features.messaging.forward.name",
@@ -99,20 +103,20 @@ const GROUPS: FeatureGroup[] = [
         lineKey: "home.features.networking.mesh.line",
       },
       {
-        nameKey: "home.features.networking.lan.name",
-        lineKey: "home.features.networking.lan.line",
-      },
-      {
         nameKey: "home.features.networking.hops.name",
         lineKey: "home.features.networking.hops.line",
       },
       {
-        nameKey: "home.features.networking.bridge.name",
-        lineKey: "home.features.networking.bridge.line",
-      },
-      {
         nameKey: "home.features.networking.wifi.name",
         lineKey: "home.features.networking.wifi.line",
+      },
+      {
+        nameKey: "home.features.networking.lan.name",
+        lineKey: "home.features.networking.lan.line",
+      },
+      {
+        nameKey: "home.features.networking.bridge.name",
+        lineKey: "home.features.networking.bridge.line",
       },
       {
         nameKey: "home.features.networking.bitchat.name",

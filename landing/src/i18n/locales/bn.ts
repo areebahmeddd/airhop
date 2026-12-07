@@ -166,6 +166,8 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "সরাসরি কণ্ঠ ও ভিডিও",
   "home.features.messaging.voice.line":
     "মাইক চেপে ধরে কথা বলুন, বা ক্যামেরায় সরাসরি দেখান, নাগালের যে কাউকে।",
+  "home.features.messaging.ring.name": "রিং করুন",
+  "home.features.messaging.ring.line": "কাছের কোনো পরিচিতের ফোন বাজান, যাতে তিনি বার্তা দেখেন।",
   "home.features.messaging.notes.name": "ভয়েস নোট",
   "home.features.messaging.notes.line": "রেকর্ড করা অডিও, পথের নির্দেশ টাইপ করার চেয়ে দ্রুত।",
   "home.features.messaging.files.name": "ছবি, ভিডিও ও ফাইল",
@@ -199,7 +201,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "প্রতিটি ফোন বার্তা এগিয়ে দেয়, সাত হপ পর্যন্ত।",
   "home.features.networking.bridge.name": "মেশ সেতু",
   "home.features.networking.bridge.line":
-    "আপনার প্রকাশ্য আড্ডাকে নাগালের বাইরে থাকা কাছের একটি দলের সাথে জোড়ে।",
+    "আপনার প্রকাশ্য আড্ডাকে ইন্টারনেটের মাধ্যমে নাগালের বাইরে থাকা একটি দলের সাথে জোড়ে।",
   "home.features.networking.wifi.name": "Wi-Fi দ্রুত পথ",
   "home.features.networking.wifi.line": "দুটি Android বা দুটি iPhone-এর মধ্যে দ্রুততর স্থানান্তর।",
   "home.features.networking.bitchat.name": "bitchat সঙ্গতিপূর্ণ",
@@ -226,7 +228,7 @@ const strings: Strings = {
   "home.features.optional.lightning.line": "Lightning নেটওয়ার্কে bitcoin ভরুন বা তুলে নিন।",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Nostr পরিচিতকে টাকা দিন, এমনভাবে লক করা যে কেবল তিনিই খরচ করতে পারেন।",
+    "Nostr পরিচিতকে টাকা দিন, তাঁর কী-তে লক করা, যাতে কেবল তিনিই খরচ করতে পারেন।",
   "home.features.optional.recovery.name": "ওয়ালেট পুনরুদ্ধার",
   "home.features.optional.recovery.line": "বারোটি শব্দে নতুন ফোনে আপনার ব্যালান্স আবার গড়ে ওঠে।",
 

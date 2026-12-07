@@ -171,6 +171,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "நேரடிக் குரல் மற்றும் காணொளி",
   "home.features.messaging.voice.line":
     "ஒலிவாங்கியை அழுத்திப் பேசுங்கள், அல்லது கேமராவில் நேரலை செய்யுங்கள், எல்லைக்குள் உள்ள எவருக்கும்.",
+  "home.features.messaging.ring.name": "அழை",
+  "home.features.messaging.ring.line":
+    "அருகிலுள்ள தொடர்பின் தொலைபேசியை ஒலிக்கச் செய்து, அவர் செய்திகளைப் பார்க்கச் செய்யுங்கள்.",
   "home.features.messaging.notes.name": "குரல் குறிப்புகள்",
   "home.features.messaging.notes.line": "பதிவு செய்யப்பட்ட ஒலி, வழியைத் தட்டச்சு செய்வதைவிட வேகமானது.",
   "home.features.messaging.files.name": "படங்கள், காணொலி, கோப்புகள்",
@@ -209,7 +212,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "ஒவ்வொரு தொலைபேசியும் செய்திகளை அனுப்புகிறது, ஏழு தாவல்கள் வரை.",
   "home.features.networking.bridge.name": "மெஷ் பாலம்",
   "home.features.networking.bridge.line":
-    "உங்கள் பொது உரையாடலை எல்லைக்கு வெளியே உள்ள அருகிலுள்ள கூட்டத்துடன் இணைக்கிறது.",
+    "உங்கள் பொது உரையாடலை இணையம் வழியாக எல்லைக்கு வெளியே உள்ள கூட்டத்துடன் இணைக்கிறது.",
   "home.features.networking.wifi.name": "Wi-Fi விரைவுப் பாதை",
   "home.features.networking.wifi.line": "இரண்டு Android அல்லது இரண்டு iPhone இடையே வேகமான பரிமாற்றம்.",
   "home.features.networking.bitchat.name": "bitchat உடன் இணக்கம்",
@@ -240,7 +243,7 @@ const strings: Strings = {
     "Lightning வலையமைப்பு வழியாக bitcoin இல் நிரப்பவும் அல்லது எடுக்கவும்.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "ஒரு Nostr தொடர்புக்குப் பணம் கொடுங்கள், அவர் மட்டுமே செலவிடும்படி பூட்டப்பட்டு.",
+    "ஒரு Nostr தொடர்புக்குப் பணம் கொடுங்கள், அவரது விசையில் பூட்டப்பட்டு, அவர் மட்டுமே செலவிடும்படி.",
   "home.features.optional.recovery.name": "பணப்பை மீட்பு",
   "home.features.optional.recovery.line":
     "பன்னிரண்டு சொற்கள் புதிய தொலைபேசியில் உங்கள் இருப்பை மீண்டும் உருவாக்குகின்றன.",

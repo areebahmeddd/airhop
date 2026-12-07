@@ -171,6 +171,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "Głos i wideo na żywo",
   "home.features.messaging.voice.line":
     "Przytrzymaj mikrofon, by mówić, albo nadawaj na żywo z kamery, do wszystkich w zasięgu.",
+  "home.features.messaging.ring.name": "Zadzwoń",
+  "home.features.messaging.ring.line":
+    "Zadzwoń na telefon pobliskiego kontaktu, by sprawdził wiadomości.",
   "home.features.messaging.notes.name": "Notatki głosowe",
   "home.features.messaging.notes.line": "Nagrany dźwięk, szybszy niż pisanie wskazówek.",
   "home.features.messaging.files.name": "Zdjęcia, wideo i pliki",
@@ -207,7 +210,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "Każdy telefon podaje wiadomości dalej, do siedmiu skoków.",
   "home.features.networking.bridge.name": "Most mesh",
   "home.features.networking.bridge.line":
-    "Łączy twoją publiczną rozmowę z pobliskim tłumem poza zasięgiem.",
+    "Łączy twoją publiczną rozmowę z tłumem poza zasięgiem przez internet.",
   "home.features.networking.wifi.name": "Szybka ścieżka Wi-Fi",
   "home.features.networking.wifi.line":
     "Szybsze przesyłanie między dwoma Androidami albo dwoma iPhone'ami.",
@@ -238,7 +241,7 @@ const strings: Strings = {
   "home.features.optional.lightning.line": "Doładuj albo wypłać w bitcoinie przez sieć Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Zapłać kontaktowi z Nostr, z blokadą, by tylko on mógł to wydać.",
+    "Zapłać kontaktowi z Nostr, z blokadą na jego klucz, by tylko on mógł to wydać.",
   "home.features.optional.recovery.name": "Odzyskiwanie portfela",
   "home.features.optional.recovery.line": "Dwanaście słów odtwarza saldo na nowym telefonie.",
 

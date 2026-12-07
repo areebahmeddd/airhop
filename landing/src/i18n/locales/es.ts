@@ -173,6 +173,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "Voz y vídeo en directo",
   "home.features.messaging.voice.line":
     "Mantén pulsado el micro para hablar, o emite en directo con la cámara, a quien esté al alcance.",
+  "home.features.messaging.ring.name": "Llamar",
+  "home.features.messaging.ring.line":
+    "Haz sonar el teléfono de un contacto cercano para que revise sus mensajes.",
   "home.features.messaging.notes.name": "Notas de voz",
   "home.features.messaging.notes.line": "Audio grabado, más rápido que escribir indicaciones.",
   "home.features.messaging.files.name": "Fotos, vídeo y archivos",
@@ -210,7 +213,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "Cada teléfono reenvía los mensajes, hasta siete saltos.",
   "home.features.networking.bridge.name": "Puente mesh",
   "home.features.networking.bridge.line":
-    "Conecta tu chat público con un grupo cercano fuera de alcance.",
+    "Conecta tu chat público con un grupo fuera de alcance a través de internet.",
   "home.features.networking.wifi.name": "Vía rápida Wi-Fi",
   "home.features.networking.wifi.line":
     "Transferencias más rápidas entre dos Android o dos iPhone.",
@@ -242,7 +245,7 @@ const strings: Strings = {
   "home.features.optional.lightning.line": "Recarga o retira en bitcoin por la red Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Paga a un contacto de Nostr, bloqueado para que solo él pueda gastarlo.",
+    "Paga a un contacto de Nostr, bloqueado con su clave para que solo él pueda gastarlo.",
   "home.features.optional.recovery.name": "Recuperación de la cartera",
   "home.features.optional.recovery.line":
     "Doce palabras reconstruyen tu saldo en un teléfono nuevo.",

@@ -168,6 +168,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "Живий голос і відео",
   "home.features.messaging.voice.line":
     "Утримуйте мікрофон, щоб говорити, або ведіть пряму трансляцію з камери для всіх поблизу.",
+  "home.features.messaging.ring.name": "Подзвонити",
+  "home.features.messaging.ring.line":
+    "Змусьте телефон контакту поблизу задзвонити, щоб він перевірив повідомлення.",
   "home.features.messaging.notes.name": "Голосові нотатки",
   "home.features.messaging.notes.line": "Записаний звук, швидше, ніж набирати вказівки.",
   "home.features.messaging.files.name": "Фото, відео та файли",
@@ -205,7 +208,7 @@ const strings: Strings = {
     "Кожен телефон передає повідомлення далі, до семи переходів.",
   "home.features.networking.bridge.name": "Міст між mesh",
   "home.features.networking.bridge.line":
-    "Зв’язує ваш публічний чат із групою поблизу поза межами досяжності.",
+    "Зв’язує ваш публічний чат із групою поза межами досяжності через інтернет.",
   "home.features.networking.wifi.name": "Швидкий шлях через Wi-Fi",
   "home.features.networking.wifi.line": "Швидша передача між двома Android або двома iPhone.",
   "home.features.networking.bitchat.name": "Сумісність із bitchat",
@@ -235,7 +238,7 @@ const strings: Strings = {
     "Поповнення й виведення в біткоїні через мережу Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Платіть контакту в Nostr із блокуванням, щоб витратити міг лише він.",
+    "Платіть контакту в Nostr із блокуванням на його ключ, щоб витратити міг лише він.",
   "home.features.optional.recovery.name": "Відновлення гаманця",
   "home.features.optional.recovery.line": "Дванадцять слів відновлять баланс на новому телефоні.",
 

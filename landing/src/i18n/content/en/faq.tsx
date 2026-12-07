@@ -763,9 +763,9 @@ export const FAQ_SECTIONS: FaqSection[] = [
             None of these has a known practical attack. The open question for the whole industry is
             a future quantum computer, which could break today's elliptic-curve keys, and the worry
             is traffic recorded now and decrypted later. That is why Signal, Apple and Cloudflare
-            are adding post-quantum key exchange, and why Airhop plans to move its handshake to{" "}
-            <TextLink href="https://signal.org/docs/specifications/pqxdh/">PQXDH</TextLink>, which
-            pairs X25519 with the post-quantum ML-KEM.
+            are adding post-quantum key exchange, and why Airhop plans to add the post-quantum
+            ML-KEM to its direct messages, paired with X25519 the way{" "}
+            <TextLink href="https://signal.org/docs/specifications/pqxdh/">PQXDH</TextLink> does.
           </>
         ),
       },
@@ -923,17 +923,23 @@ export const FAQ_SECTIONS: FaqSection[] = [
     heading: "Everyday use",
     questions: [
       {
-        q: "Can I change my username?",
+        q: "Can I change my username, or rename someone?",
         a: (
           <>
-            No. Your name, like{" "}
+            <strong>Your own, no.</strong> Your name, like{" "}
             <code dir="ltr" className={CODE}>
               swift-falcon-6925
             </code>
             , is worked out from your public key, so every phone that sees you computes the same one
-            and nobody else can claim it. That is what makes it hard to impersonate you. Moving to a
-            new phone keeps it. The only way to get a new name is a new identity: panic wipe, or
-            delete and reinstall the app, which also starts your contacts and chats over.
+            and nobody else can claim it. Moving to a new phone keeps it. The only way to get a new
+            name is a new identity: panic wipe, or delete and reinstall the app, which also starts
+            your contacts and chats over.
+            <br />
+            <br />
+            <strong>Other people, yes.</strong> Open the contact info of someone you have messaged
+            or scanned, and tap the pencil to give them a name only you see, like Mom or Sam from
+            work. It is never sent to anyone. The name they chose stays on their contact info, so
+            you can always tell who they really are, and clearing the field hands it back.
           </>
         ),
       },

@@ -171,6 +171,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "Thoại và video trực tiếp",
   "home.features.messaging.voice.line":
     "Giữ micro để nói, hoặc phát trực tiếp bằng camera, tới bất kỳ ai trong tầm.",
+  "home.features.messaging.ring.name": "Gọi chuông",
+  "home.features.messaging.ring.line":
+    "Làm điện thoại của một liên hệ ở gần đổ chuông để họ xem tin nhắn.",
   "home.features.messaging.notes.name": "Tin nhắn thoại",
   "home.features.messaging.notes.line": "Âm thanh đã ghi, nhanh hơn gõ chỉ đường.",
   "home.features.messaging.files.name": "Ảnh, video và tệp",
@@ -207,7 +210,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "Mỗi điện thoại chuyển tin đi tiếp, tối đa bảy chặng.",
   "home.features.networking.bridge.name": "Cầu mesh",
   "home.features.networking.bridge.line":
-    "Nối cuộc trò chuyện công khai của bạn với một nhóm ở gần nhưng ngoài tầm.",
+    "Nối cuộc trò chuyện công khai của bạn với một nhóm ngoài tầm qua internet.",
   "home.features.networking.wifi.name": "Đường nhanh Wi-Fi",
   "home.features.networking.wifi.line": "Truyền nhanh hơn giữa hai máy Android hoặc hai iPhone.",
   "home.features.networking.bitchat.name": "Tương thích bitchat",
@@ -237,7 +240,7 @@ const strings: Strings = {
   "home.features.optional.lightning.line": "Nạp hoặc rút bằng bitcoin qua mạng Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Trả tiền cho một liên hệ Nostr, được khóa để chỉ người đó tiêu được.",
+    "Trả tiền cho một liên hệ Nostr, được khóa bằng khóa của họ để chỉ người đó tiêu được.",
   "home.features.optional.recovery.name": "Khôi phục ví",
   "home.features.optional.recovery.line": "Mười hai từ dựng lại số dư của bạn trên điện thoại mới.",
 

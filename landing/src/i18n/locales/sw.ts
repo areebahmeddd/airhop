@@ -172,6 +172,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "Sauti na video ya moja kwa moja",
   "home.features.messaging.voice.line":
     "Shikilia kipaza sauti uzungumze, au tangaza moja kwa moja kwa kamera, kwa yeyote aliye ndani ya masafa.",
+  "home.features.messaging.ring.name": "Piga kengele",
+  "home.features.messaging.ring.line":
+    "Piga kengele kwenye simu ya mwasiliani aliye karibu ili aangalie ujumbe wake.",
   "home.features.messaging.notes.name": "Ujumbe wa sauti",
   "home.features.messaging.notes.line": "Sauti iliyorekodiwa, haraka kuliko kuandika maelekezo.",
   "home.features.messaging.files.name": "Picha, video na faili",
@@ -209,7 +212,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "Kila simu hupitisha jumbe, hadi hatua saba.",
   "home.features.networking.bridge.name": "Daraja la mesh",
   "home.features.networking.bridge.line":
-    "Huunganisha mazungumzo yako ya wazi na kundi lililo karibu nje ya masafa.",
+    "Huunganisha mazungumzo yako ya wazi na kundi lililo nje ya masafa kupitia intaneti.",
   "home.features.networking.wifi.name": "Njia ya haraka ya Wi-Fi",
   "home.features.networking.wifi.line":
     "Uhamishaji wa haraka zaidi kati ya Android mbili au iPhone mbili.",
@@ -242,7 +245,7 @@ const strings: Strings = {
     "Ongeza au toa kwa bitcoin kupitia mtandao wa Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Mlipe mwasiliani wa Nostr, imefungwa ili yeye tu aweze kuitumia.",
+    "Mlipe mwasiliani wa Nostr, imefungwa kwa ufunguo wake ili yeye tu aweze kuitumia.",
   "home.features.optional.recovery.name": "Urejeshaji wa pochi",
   "home.features.optional.recovery.line":
     "Maneno kumi na mawili hurejesha salio lako kwenye simu mpya.",

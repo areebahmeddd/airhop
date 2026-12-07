@@ -165,6 +165,8 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "실시간 음성과 영상",
   "home.features.messaging.voice.line":
     "마이크를 눌러 말하거나 카메라로 라이브를 켜세요. 범위 안의 누구에게나 닿습니다.",
+  "home.features.messaging.ring.name": "벨 울리기",
+  "home.features.messaging.ring.line": "가까운 연락처의 휴대폰 벨을 울려 메시지를 확인하게 합니다.",
   "home.features.messaging.notes.name": "음성 메모",
   "home.features.messaging.notes.line": "녹음된 음성. 길 안내를 입력하는 것보다 빠릅니다.",
   "home.features.messaging.files.name": "사진, 영상, 파일",
@@ -197,7 +199,7 @@ const strings: Strings = {
   "home.features.networking.hops.name": "멀티홉 중계",
   "home.features.networking.hops.line": "휴대폰마다 메시지를 넘겨 최대 7홉까지.",
   "home.features.networking.bridge.name": "메시 브리지",
-  "home.features.networking.bridge.line": "공개 대화를 범위 밖에 있는 가까운 무리와 잇습니다.",
+  "home.features.networking.bridge.line": "공개 대화를 인터넷을 통해 범위 밖의 무리와 잇습니다.",
   "home.features.networking.wifi.name": "Wi-Fi 고속 경로",
   "home.features.networking.wifi.line": "Android끼리 또는 iPhone끼리는 더 빠르게 주고받습니다.",
   "home.features.networking.bitchat.name": "bitchat 호환",
@@ -226,7 +228,7 @@ const strings: Strings = {
   "home.features.optional.lightning.line": "Lightning 네트워크로 bitcoin을 충전하거나 인출합니다.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Nostr 연락처에게 지불하며, 그 사람만 쓸 수 있게 잠급니다.",
+    "Nostr 연락처에게 지불하며, 그 사람의 키로 잠가 그 사람만 쓸 수 있게 합니다.",
   "home.features.optional.recovery.name": "지갑 복구",
   "home.features.optional.recovery.line": "단어 열두 개로 새 휴대폰에서 잔액을 다시 만듭니다.",
 

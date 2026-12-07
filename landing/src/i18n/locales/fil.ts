@@ -174,6 +174,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "Live na boses at video",
   "home.features.messaging.voice.line":
     "Pindutin ang mikropono para makipag-usap, o mag-live sa camera, sa sinumang nasa saklaw.",
+  "home.features.messaging.ring.name": "Tumawag",
+  "home.features.messaging.ring.line":
+    "Patunugin ang telepono ng kalapit na contact para tingnan niya ang kanyang mga mensahe.",
   "home.features.messaging.notes.name": "Voice note",
   "home.features.messaging.notes.line": "Naitalang audio, mas mabilis kaysa mag-type ng direksyon.",
   "home.features.messaging.files.name": "Larawan, video at file",
@@ -214,7 +217,7 @@ const strings: Strings = {
     "Ipinapasa ng bawat telepono ang mensahe, hanggang pitong hop.",
   "home.features.networking.bridge.name": "Tulay ng mesh",
   "home.features.networking.bridge.line":
-    "Ikinokonekta ang iyong pampublikong usapan sa kalapit na pangkat na wala sa saklaw.",
+    "Ikinokonekta ang iyong pampublikong usapan sa pangkat na wala sa saklaw, sa pamamagitan ng internet.",
   "home.features.networking.wifi.name": "Mabilis na daan sa Wi-Fi",
   "home.features.networking.wifi.line":
     "Mas mabilis na paglipat sa pagitan ng dalawang Android o dalawang iPhone.",
@@ -247,7 +250,7 @@ const strings: Strings = {
     "Mag-top up o mag-cash out sa bitcoin sa Lightning network.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Bayaran ang isang Nostr contact, naka-lock para siya lang ang makagastos.",
+    "Bayaran ang isang Nostr contact, naka-lock sa kanyang key para siya lang ang makagastos.",
   "home.features.optional.recovery.name": "Pagbawi ng wallet",
   "home.features.optional.recovery.line":
     "Labindalawang salita ang bumubuo muli ng balanse mo sa bagong telepono.",

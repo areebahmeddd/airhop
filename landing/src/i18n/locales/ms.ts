@@ -172,6 +172,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "Suara dan video langsung",
   "home.features.messaging.voice.line":
     "Tekan dan tahan mikrofon untuk bercakap, atau siarkan secara langsung dengan kamera, kepada sesiapa dalam jangkauan.",
+  "home.features.messaging.ring.name": "Dering",
+  "home.features.messaging.ring.line":
+    "Deringkan telefon kenalan berdekatan supaya dia menyemak mesejnya.",
   "home.features.messaging.notes.name": "Nota suara",
   "home.features.messaging.notes.line":
     "Audio yang dirakam, lebih pantas daripada menaip arah jalan.",
@@ -212,7 +215,7 @@ const strings: Strings = {
     "Setiap telefon menghantar mesej seterusnya, sehingga tujuh lompatan.",
   "home.features.networking.bridge.name": "Jambatan mesh",
   "home.features.networking.bridge.line":
-    "Menghubungkan perbualan awam anda dengan kumpulan berdekatan yang di luar jangkauan.",
+    "Menghubungkan perbualan awam anda dengan kumpulan di luar jangkauan melalui internet.",
   "home.features.networking.wifi.name": "Laluan pantas Wi-Fi",
   "home.features.networking.wifi.line":
     "Pemindahan lebih pantas antara dua Android atau dua iPhone.",
@@ -244,7 +247,7 @@ const strings: Strings = {
     "Tambah nilai atau keluarkan dalam bitcoin melalui rangkaian Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Bayar kenalan Nostr, dikunci supaya hanya dia boleh membelanjakannya.",
+    "Bayar kenalan Nostr, dikunci pada kuncinya supaya hanya dia boleh membelanjakannya.",
   "home.features.optional.recovery.name": "Pemulihan dompet",
   "home.features.optional.recovery.line":
     "Dua belas perkataan membina semula baki anda pada telefon baharu.",

@@ -172,6 +172,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "Voz e vídeo ao vivo",
   "home.features.messaging.voice.line":
     "Prima o microfone para falar, ou transmita em direto pela câmara, para quem estiver ao alcance.",
+  "home.features.messaging.ring.name": "Tocar",
+  "home.features.messaging.ring.line":
+    "Faça tocar o telemóvel de um contacto próximo para ele ver as mensagens.",
   "home.features.messaging.notes.name": "Notas de voz",
   "home.features.messaging.notes.line": "Áudio gravado, mais rápido do que escrever indicações.",
   "home.features.messaging.files.name": "Fotos, vídeo e ficheiros",
@@ -208,7 +211,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "Cada telemóvel passa as mensagens, até sete saltos.",
   "home.features.networking.bridge.name": "Ponte mesh",
   "home.features.networking.bridge.line":
-    "Liga a sua conversa pública a um grupo próximo fora de alcance.",
+    "Liga a sua conversa pública a um grupo fora de alcance através da internet.",
   "home.features.networking.wifi.name": "Atalho por Wi-Fi",
   "home.features.networking.wifi.line":
     "Transferências mais rápidas entre dois Androids ou dois iPhones.",
@@ -239,7 +242,7 @@ const strings: Strings = {
   "home.features.optional.lightning.line": "Carregue ou levante em bitcoin pela rede Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Pague a um contacto do Nostr, bloqueado para que só ele possa gastar.",
+    "Pague a um contacto do Nostr, bloqueado na chave dele para que só ele possa gastar.",
   "home.features.optional.recovery.name": "Recuperação da carteira",
   "home.features.optional.recovery.line":
     "Doze palavras reconstroem o seu saldo num telemóvel novo.",

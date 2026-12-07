@@ -170,6 +170,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "Живой голос и видео",
   "home.features.messaging.voice.line":
     "Удерживайте микрофон, чтобы говорить, или ведите прямой эфир с камеры для всех в зоне действия.",
+  "home.features.messaging.ring.name": "Позвонить",
+  "home.features.messaging.ring.line":
+    "Заставьте телефон контакта поблизости зазвонить, чтобы он проверил сообщения.",
   "home.features.messaging.notes.name": "Голосовые заметки",
   "home.features.messaging.notes.line": "Запись голоса, быстрее, чем набирать указания.",
   "home.features.messaging.files.name": "Фото, видео и файлы",
@@ -206,7 +209,7 @@ const strings: Strings = {
     "Каждый телефон передаёт сообщения дальше, до семи переходов.",
   "home.features.networking.bridge.name": "Мост между mesh",
   "home.features.networking.bridge.line":
-    "Связывает ваш публичный чат с группой поблизости за пределами зоны действия.",
+    "Связывает ваш публичный чат с группой за пределами зоны действия через интернет.",
   "home.features.networking.wifi.name": "Быстрый путь по Wi-Fi",
   "home.features.networking.wifi.line": "Быстрее передача между двумя Android или двумя iPhone.",
   "home.features.networking.bitchat.name": "Совместимость с bitchat",
@@ -235,7 +238,7 @@ const strings: Strings = {
   "home.features.optional.lightning.line": "Пополнение и вывод в биткоине через сеть Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Платите контакту в Nostr с блокировкой, чтобы потратить мог только он.",
+    "Платите контакту в Nostr с блокировкой на его ключ, чтобы потратить мог только он.",
   "home.features.optional.recovery.name": "Восстановление кошелька",
   "home.features.optional.recovery.line": "Двенадцать слов восстановят баланс на новом телефоне.",
 

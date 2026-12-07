@@ -171,6 +171,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "ცოცხალი ხმა და ვიდეო",
   "home.features.messaging.voice.line":
     "დააჭირეთ მიკროფონს და ილაპარაკეთ, ან გადაეცით პირდაპირ კამერით, ყველას, ვინც მიწვდომაშია.",
+  "home.features.messaging.ring.name": "დარეკვა",
+  "home.features.messaging.ring.line":
+    "დაარეკინეთ ახლომდებარე კონტაქტის ტელეფონი, რომ შეტყობინებები შეამოწმოს.",
   "home.features.messaging.notes.name": "ხმოვანი ჩანაწერები",
   "home.features.messaging.notes.line": "ჩაწერილი აუდიო, მიმართულებების აკრეფაზე სწრაფი.",
   "home.features.messaging.files.name": "ფოტოები, ვიდეო და ფაილები",
@@ -208,7 +211,7 @@ const strings: Strings = {
     "ყოველი ტელეფონი შეტყობინებებს გადასცემს, შვიდ საფეხურამდე.",
   "home.features.networking.bridge.name": "მეშ-ხიდი",
   "home.features.networking.bridge.line":
-    "აკავშირებს თქვენს საჯარო მიმოწერას ახლომდებარე, მიწვდომის მიღმა მყოფ ჯგუფთან.",
+    "აკავშირებს თქვენს საჯარო მიმოწერას მიწვდომის მიღმა მყოფ ჯგუფთან ინტერნეტით.",
   "home.features.networking.wifi.name": "Wi-Fi-ის სწრაფი გზა",
   "home.features.networking.wifi.line": "უფრო სწრაფი გადაცემა ორ Android-ს ან ორ iPhone-ს შორის.",
   "home.features.networking.bitchat.name": "bitchat-თან თავსებადი",
@@ -239,7 +242,7 @@ const strings: Strings = {
   "home.features.optional.lightning.line": "შეავსეთ ან გაიტანეთ bitcoin-ში Lightning-ის ქსელით.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "გადაუხადეთ Nostr-ის კონტაქტს, ისე ჩაკეტილად, რომ მხოლოდ მან შეძლოს მისი დახარჯვა.",
+    "გადაუხადეთ Nostr-ის კონტაქტს, მის გასაღებზე ჩაკეტილად, რომ მხოლოდ მან შეძლოს მისი დახარჯვა.",
   "home.features.optional.recovery.name": "საფულის აღდგენა",
   "home.features.optional.recovery.line": "თორმეტი სიტყვა ახალ ტელეფონზე თქვენს ნაშთს აღადგენს.",
 

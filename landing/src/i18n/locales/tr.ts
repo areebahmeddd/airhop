@@ -169,6 +169,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "Canlı ses ve görüntü",
   "home.features.messaging.voice.line":
     "Konuşmak için mikrofonu basılı tutun ya da kamerayla canlı yayın açın, menzildeki herkese.",
+  "home.features.messaging.ring.name": "Çağır",
+  "home.features.messaging.ring.line":
+    "Yakındaki bir kişinin telefonunu çaldırın, mesajlarına baksın.",
   "home.features.messaging.notes.name": "Sesli notlar",
   "home.features.messaging.notes.line": "Kaydedilmiş ses, tarif yazmaktan daha hızlı.",
   "home.features.messaging.files.name": "Fotoğraf, video ve dosyalar",
@@ -205,7 +208,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "Her telefon mesajları iletir, en fazla yedi atlama.",
   "home.features.networking.bridge.name": "Mesh köprüsü",
   "home.features.networking.bridge.line":
-    "Açık sohbetinizi menzil dışındaki yakın bir kalabalıkla birleştirir.",
+    "Açık sohbetinizi internet üzerinden menzil dışındaki bir kalabalıkla birleştirir.",
   "home.features.networking.wifi.name": "Wi-Fi hızlı yolu",
   "home.features.networking.wifi.line": "İki Android ya da iki iPhone arasında daha hızlı aktarım.",
   "home.features.networking.bitchat.name": "bitchat uyumlu",
@@ -236,7 +239,7 @@ const strings: Strings = {
     "Lightning ağı üzerinden bitcoin ile yükleyin ya da çekin.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Bir Nostr kişisine ödeme yapın, yalnızca onun harcayabileceği şekilde kilitli.",
+    "Bir Nostr kişisine ödeme yapın, yalnızca onun harcayabileceği şekilde onun anahtarına kilitli.",
   "home.features.optional.recovery.name": "Cüzdan kurtarma",
   "home.features.optional.recovery.line":
     "On iki kelime bakiyenizi yeni bir telefonda yeniden oluşturur.",

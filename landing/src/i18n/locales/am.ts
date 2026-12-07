@@ -154,6 +154,8 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "ቀጥታ ድምጽ እና ቪዲዮ",
   "home.features.messaging.voice.line":
     "ማይክሮፎኑን ተጭነው ይነጋገሩ፣ ወይም በካሜራ ቀጥታ ያስተላልፉ፣ በክልሉ ውስጥ ላለ ማንኛውም ሰው።",
+  "home.features.messaging.ring.name": "ደውል",
+  "home.features.messaging.ring.line": "መልእክቶቻቸውን እንዲያዩ በአቅራቢያ ያለ እውቂያ ስልክ እንዲጮህ ያድርጉ።",
   "home.features.messaging.notes.name": "የድምጽ መልእክቶች",
   "home.features.messaging.notes.line": "የተቀዳ ድምጽ፣ አቅጣጫ ከመተየብ ይፈጥናል።",
   "home.features.messaging.files.name": "ፎቶዎች፣ ቪዲዮና ፋይሎች",
@@ -185,7 +187,7 @@ const strings: Strings = {
   "home.features.networking.hops.name": "ባለብዙ ዝላይ ቅብብል",
   "home.features.networking.hops.line": "እያንዳንዱ ስልክ መልእክቶችን ያስተላልፋል፣ እስከ ሰባት ዝላይ።",
   "home.features.networking.bridge.name": "የመረብ ድልድይ",
-  "home.features.networking.bridge.line": "የሕዝብ ውይይትዎን ከክልል ውጭ ካለ በአቅራቢያው ካለ ስብስብ ጋር ያገናኛል።",
+  "home.features.networking.bridge.line": "የሕዝብ ውይይትዎን ከክልል ውጭ ካለ ስብስብ ጋር በኢንተርኔት ያገናኛል።",
   "home.features.networking.wifi.name": "የ Wi-Fi ፈጣን መንገድ",
   "home.features.networking.wifi.line": "በሁለት Android ወይም በሁለት iPhone መካከል ፈጣን ዝውውር።",
   "home.features.networking.bitchat.name": "ከ bitchat ጋር ይጣጣማል",
@@ -209,7 +211,7 @@ const strings: Strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "በ Lightning መረብ በኩል በ bitcoin ይሙሉ ወይም ያውጡ።",
   "home.features.optional.nutzaps.name": "Nutzaps",
-  "home.features.optional.nutzaps.line": "ለ Nostr እውቂያ ይክፈሉ፤ እነሱ ብቻ እንዲያወጡት ተቆልፎ።",
+  "home.features.optional.nutzaps.line": "ለ Nostr እውቂያ ይክፈሉ፤ እነሱ ብቻ እንዲያወጡት በቁልፋቸው ተቆልፎ።",
   "home.features.optional.recovery.name": "የቦርሳ መልሶ ማግኛ",
   "home.features.optional.recovery.line": "አሥራ ሁለት ቃላት ቀሪ ሂሳብዎን በአዲስ ስልክ ላይ መልሰው ይገነባሉ።",
 

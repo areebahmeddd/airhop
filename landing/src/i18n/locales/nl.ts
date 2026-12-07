@@ -172,6 +172,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "Live spraak en video",
   "home.features.messaging.voice.line":
     "Houd de microfoon ingedrukt om te praten, of ga live met de camera, voor iedereen binnen bereik.",
+  "home.features.messaging.ring.name": "Bellen",
+  "home.features.messaging.ring.line":
+    "Laat de telefoon van een contact in de buurt overgaan zodat die de berichten bekijkt.",
   "home.features.messaging.notes.name": "Spraakberichten",
   "home.features.messaging.notes.line": "Opgenomen audio, sneller dan een route uittypen.",
   "home.features.messaging.files.name": "Foto's, video en bestanden",
@@ -208,7 +211,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "Elke telefoon geeft berichten door, tot zeven hops.",
   "home.features.networking.bridge.name": "Mesh-brug",
   "home.features.networking.bridge.line":
-    "Verbindt je openbare chat met een groep in de buurt buiten bereik.",
+    "Verbindt je openbare chat via internet met een groep buiten bereik.",
   "home.features.networking.wifi.name": "Wi-Fi-sneltraject",
   "home.features.networking.wifi.line": "Snellere overdracht tussen twee Androids of twee iPhones.",
   "home.features.networking.bitchat.name": "bitchat-compatibel",
@@ -240,7 +243,7 @@ const strings: Strings = {
     "Opwaarderen of uitbetalen in bitcoin via het Lightning-netwerk.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Betaal een Nostr-contact, vergrendeld zodat alleen die het kan uitgeven.",
+    "Betaal een Nostr-contact, vergrendeld op hun sleutel zodat alleen die het kan uitgeven.",
   "home.features.optional.recovery.name": "Wallet herstellen",
   "home.features.optional.recovery.line":
     "Twaalf woorden bouwen je saldo opnieuw op op een nieuwe telefoon.",

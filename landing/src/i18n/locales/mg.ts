@@ -174,6 +174,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "Feo sy horonan-tsary mivantana",
   "home.features.messaging.voice.line":
     "Tazony ny mikrô hiresahana, na mandefasa mivantana amin'ny fakantsary, ho an'izay ao anatin'ny fetra.",
+  "home.features.messaging.ring.name": "Antsoy",
+  "home.features.messaging.ring.line":
+    "Ampanenoy ny findain'ny fifandraisana akaiky mba hijereny ny hafany.",
   "home.features.messaging.notes.name": "Naoty feo",
   "home.features.messaging.notes.line":
     "Feo voarakitra, haingana kokoa noho ny manoratra toromarika.",
@@ -214,7 +217,7 @@ const strings: Strings = {
     "Mampita ny hafatra ny findy tsirairay, hatramin'ny dingana fito.",
   "home.features.networking.bridge.name": "Tetezan'ny harato",
   "home.features.networking.bridge.line":
-    "Mampifandray ny resakao ho an'ny daholobe amin'ny vondrona akaiky lavitra ny fetra.",
+    "Mampifandray ny resakao ho an'ny daholobe amin'ny vondrona lavitra ny fetra, amin'ny alalan'ny aterineto.",
   "home.features.networking.wifi.name": "Lalana haingana Wi-Fi",
   "home.features.networking.wifi.line":
     "Famindrana haingana kokoa eo amin'ny Android roa na iPhone roa.",
@@ -247,7 +250,7 @@ const strings: Strings = {
     "Mametraha na manaisora bitcoin amin'ny tambajotra Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "Aloavy ny fifandraisana Nostr, voahidy ka izy ihany no afaka mandany azy.",
+    "Aloavy ny fifandraisana Nostr, voahidy amin'ny lakileny ka izy ihany no afaka mandany azy.",
   "home.features.optional.recovery.name": "Famerenana ny kitapom-bola",
   "home.features.optional.recovery.line":
     "Teny roa ambin'ny folo no mamerina ny volanao amin'ny finday vaovao.",

@@ -2002,6 +2002,10 @@ export default function ArchitecturePage() {
                   ],
                   ["Man in the middle", "Noise XX mutual authentication on every session"],
                   [
+                    "Forcing media into the clear",
+                    "An attachment is sealed only to a peer that proved inside its session it can open one, and is never sent unsealed, so announcing a capability away changes nothing",
+                  ],
+                  [
                     "Relay tampering",
                     "The signature covers the route field, so any edit invalidates it",
                   ],
@@ -2014,8 +2018,12 @@ export default function ArchitecturePage() {
                     "Inbound handshakes capped at 10 a minute per claimed peer and 30 a minute in total, and a forged reply cannot end a genuine exchange",
                   ],
                   [
-                    "Forcing media into the clear",
-                    "An attachment is sealed only to a peer that proved inside its session it can open one, and is never sent unsealed, so announcing a capability away changes nothing",
+                    "Sybil flooding",
+                    "TTL bounds propagation, and peer tables are capped with eviction that never drops a real BLE neighbor",
+                  ],
+                  [
+                    "Misbehaving BLE devices",
+                    "Connection slots reclaimed from peers that never announce",
                   ],
                   [
                     "Storage exhaustion",
@@ -2032,14 +2040,6 @@ export default function ArchitecturePage() {
                   [
                     "Relay censorship",
                     "Several relays queried in parallel, any one failing is invisible",
-                  ],
-                  [
-                    "Sybil flooding",
-                    "TTL bounds propagation, and peer tables are capped with eviction that never drops a real BLE neighbor",
-                  ],
-                  [
-                    "Misbehaving BLE devices",
-                    "Connection slots reclaimed from peers that never announce",
                   ],
                   ["Device seizure", "Panic wipe, keys in hardware-backed storage"],
                   [
@@ -2068,13 +2068,6 @@ export default function ArchitecturePage() {
                 are throwaway, and only until you post in that area.
                 <br />
                 <br />
-                <strong className="text-ink">Attachments in a public room.</strong> A photo, file or
-                voice note posted to the public Bluetooth room is signed but not encrypted, exactly
-                like the text beside it, so every device relaying it can open it. A direct one is
-                sealed to its recipient instead. Media stays on the mesh either way, and is never
-                sent over the internet.
-                <br />
-                <br />
                 <strong className="text-ink">Timing correlation.</strong> An observer watching
                 several radios at once can infer patterns from when packets move, even without
                 reading them.
@@ -2088,12 +2081,19 @@ export default function ArchitecturePage() {
                 attributable to the radio that sent them.
                 <br />
                 <br />
-                <strong className="text-ink">A compromised operating system.</strong> If the OS is
-                owned, every guarantee above is void.
+                <strong className="text-ink">Attachments in a public room.</strong> A photo, file or
+                voice note posted to the public Bluetooth room is signed but not encrypted, exactly
+                like the text beside it, so every device relaying it can open it. A direct one is
+                sealed to its recipient instead. Media stays on the mesh either way, and is never
+                sent over the internet.
                 <br />
                 <br />
                 <strong className="text-ink">Mint trust.</strong> Ecash requires trusting a mint to
                 hold the bitcoin and keep an honest list of what has been spent.
+                <br />
+                <br />
+                <strong className="text-ink">A compromised operating system.</strong> If the OS is
+                owned, every guarantee above is void.
               </Note>
             </Section>
 

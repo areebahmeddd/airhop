@@ -168,6 +168,9 @@ const strings: Strings = {
   "home.features.messaging.voice.name": "براہ راست آواز اور ویڈیو",
   "home.features.messaging.voice.line":
     "مائیک دبا کر بات کریں، یا کیمرے سے براہ راست نشر کریں، حد کے اندر کسی کے لیے بھی۔",
+  "home.features.messaging.ring.name": "گھنٹی بجائیں",
+  "home.features.messaging.ring.line":
+    "قریبی رابطے کے فون کی گھنٹی بجائیں تاکہ وہ اپنے پیغامات دیکھیں۔",
   "home.features.messaging.notes.name": "صوتی پیغامات",
   "home.features.messaging.notes.line": "ریکارڈ شدہ آواز، راستہ ٹائپ کرنے سے تیز۔",
   "home.features.messaging.files.name": "تصاویر، ویڈیو اور فائلیں",
@@ -203,7 +206,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "ہر فون پیغامات آگے بڑھاتا ہے، سات ہاپ تک۔",
   "home.features.networking.bridge.name": "میش پل",
   "home.features.networking.bridge.line":
-    "آپ کی عوامی گفتگو کو حد سے باہر موجود قریبی ہجوم سے جوڑتا ہے۔",
+    "آپ کی عوامی گفتگو کو انٹرنیٹ کے ذریعے حد سے باہر موجود ہجوم سے جوڑتا ہے۔",
   "home.features.networking.wifi.name": "Wi-Fi تیز راستہ",
   "home.features.networking.wifi.line": "دو Android یا دو iPhone کے درمیان تیز منتقلی۔",
   "home.features.networking.bitchat.name": "bitchat کے ساتھ ہم آہنگ",
@@ -234,7 +237,7 @@ const strings: Strings = {
   "home.features.optional.lightning.line": "Lightning نیٹ ورک پر bitcoin میں رقم ڈالیں یا نکالیں۔",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
-    "کسی Nostr رابطے کو ادائیگی کریں، اس طرح مقفل کہ صرف وہی خرچ کر سکے۔",
+    "کسی Nostr رابطے کو ادائیگی کریں، ان کی کلید سے مقفل تاکہ صرف وہی خرچ کر سکے۔",
   "home.features.optional.recovery.name": "والٹ کی بحالی",
   "home.features.optional.recovery.line": "بارہ الفاظ نئے فون پر آپ کا بیلنس دوبارہ بنا دیتے ہیں۔",
 

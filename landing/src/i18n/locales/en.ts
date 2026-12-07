@@ -166,6 +166,9 @@ export const strings = {
   "home.features.messaging.voice.name": "Live voice and video",
   "home.features.messaging.voice.line":
     "Hold the mic to talk, or go live on camera, to anyone in range.",
+  "home.features.messaging.ring.name": "Ring",
+  "home.features.messaging.ring.line":
+    "Make a nearby contact's phone ring so they check their messages.",
   "home.features.messaging.notes.name": "Voice notes",
   "home.features.messaging.notes.line": "Recorded audio, faster than typing directions.",
   "home.features.messaging.files.name": "Photos, video and files",
@@ -200,7 +203,7 @@ export const strings = {
   "home.features.networking.hops.line": "Every phone passes messages on, up to seven hops.",
   "home.features.networking.bridge.name": "Mesh bridge",
   "home.features.networking.bridge.line":
-    "Links your public chat with a nearby crowd out of range.",
+    "Links your public chat with a crowd out of range, over the internet.",
   "home.features.networking.wifi.name": "Wi-Fi fast path",
   "home.features.networking.wifi.line": "Faster transfers between two Androids or two iPhones.",
   "home.features.networking.bitchat.name": "bitchat compatible",
@@ -226,7 +229,8 @@ export const strings = {
   "home.features.optional.lightning.line":
     "Top up or cash out in bitcoin over the Lightning network.",
   "home.features.optional.nutzaps.name": "Nutzaps",
-  "home.features.optional.nutzaps.line": "Pay a Nostr contact, locked so only they can spend it.",
+  "home.features.optional.nutzaps.line":
+    "Pay a Nostr contact, locked to their key so only they can spend it.",
   "home.features.optional.recovery.name": "Wallet recovery",
   "home.features.optional.recovery.line": "Twelve words rebuild your balance on a new phone.",
 
