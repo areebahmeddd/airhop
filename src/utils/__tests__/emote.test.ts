@@ -8,6 +8,7 @@ import {
   inboundText,
   screenshotNotice,
 } from "../emote";
+import { longestNormalized } from "./longest-normalized";
 
 describe("emoteLine", () => {
   it("accepts the exact hug and slap templates from the sender", () => {
@@ -119,6 +120,20 @@ describe("emoteLine", () => {
     expect(emoteLine(`* 🫂 ${long} hugs you *`, long)).toBeNull();
     const fifty = "b".repeat(50);
     expect(emoteLine(`* 🫂 ${fifty} hugs you *`, fifty)).not.toBeNull();
+  });
+});
+
+// NFC reorders a run of combining marks in quadratic time; a public message
+// can hold 64 KiB of them.
+describe("a message too long to be an action line", () => {
+  const marked = `* 🫂 bob hugs a${"\u0316\u0301".repeat(16_000)} *`;
+
+  it("is a plain message, answered without normalizing it", () => {
+    const longest = longestNormalized(() => {
+      expect(emoteLine(marked, "bob")).toBeNull();
+      expect(inboundText(marked, "bob")).toEqual({ text: marked });
+    });
+    expect(longest).toBeLessThan(256);
   });
 });
 

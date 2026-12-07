@@ -70,9 +70,29 @@ function actorName(senderNickname: string): string {
   return senderNickname.replace(/#[0-9a-f]{4}$/, "").normalize("NFC");
 }
 
+// The longest text that can still be an action line: both names at their cap,
+// every code point at its widest canonical decomposition (4 code points of 2
+// UTF-16 units), and the longest template, with room to spare.
+const ACTION_MAX_UNITS = 1024;
+
+// The text NFC-normalized, or null when it cannot be an action line. NFC
+// reorders a run of combining marks in quadratic time and a public message can
+// carry 64 KiB of them, so the cheap checks come first. They answer as they
+// would on the normalized text: "*" and space never compose with a neighbor.
+function actionCandidate(text: string): string | null {
+  if (
+    text.length > ACTION_MAX_UNITS ||
+    !text.startsWith("* ") ||
+    !text.endsWith(" *")
+  ) {
+    return null;
+  }
+  return text.normalize("NFC");
+}
+
 export function emoteLine(text: string, senderNickname: string): string | null {
-  const normalized = text.normalize("NFC");
-  if (!normalized.startsWith("* ") || !normalized.endsWith(" *")) return null;
+  const normalized = actionCandidate(text);
+  if (normalized === null) return null;
   const inner = normalized.slice(2, -2);
   const actor = actorName(senderNickname);
   if (!isNameToken(actor, ACTOR_MAX_CHARS)) return null;
@@ -135,7 +155,7 @@ export function inboundText(
   const actor = actorName(senderNickname);
   if (
     !isNameToken(actor, ACTOR_MAX_CHARS) ||
-    text.normalize("NFC") !== screenshotNotice(actor)
+    actionCandidate(text) !== screenshotNotice(actor)
   ) {
     return { text };
   }
