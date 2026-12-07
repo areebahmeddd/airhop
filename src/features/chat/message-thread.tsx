@@ -222,6 +222,7 @@ import React, {
 } from "react";
 import {
   AppState,
+  BackHandler,
   FlatList,
   Image,
   Platform,
@@ -2723,6 +2724,17 @@ export default function MessageThread({
     [msgs, pickedIds],
   );
   const selecting = selectedIds.size > 0;
+  // Back ends a selection before it leaves the thread, as the header's arrow
+  // does. Added after the shell's handler, so it is asked first.
+  useEffect(() => {
+    if (!selecting) return;
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      setPickedIds(new Set());
+      setShowBulkForward(false);
+      return true;
+    });
+    return () => sub.remove();
+  }, [selecting]);
   // One attachment anywhere in the selection blocks every room that refuses
   // media. Blocking the whole target rather than dropping the odd message is
   // the point: a partial forward is worse than none, because the recipient gets

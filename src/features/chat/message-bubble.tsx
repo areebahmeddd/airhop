@@ -602,7 +602,8 @@ function MessageBubble({
                         : styles.messageCodeTheirs,
                     },
                     handleLongPress,
-                    openLink,
+                    // While selecting, a tap anywhere on the message picks it.
+                    selecting === true ? handleToggle : openLink,
                   )}
                 </Text>
               )}

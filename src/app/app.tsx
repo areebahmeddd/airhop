@@ -49,7 +49,7 @@ import {
   hasBlePermissions,
   type BlePermissionResult,
 } from "@platform/ble-permissions";
-import { succeeded } from "@platform/haptics";
+import { crossedThreshold, succeeded } from "@platform/haptics";
 import { showBlockedAlert } from "@platform/permissions";
 import {
   Feather,
@@ -215,6 +215,7 @@ import {
   usePanGesture,
   type PanGestureConfig,
 } from "react-native-gesture-handler";
+import { useSharedValue } from "react-native-reanimated";
 import {
   initialWindowMetrics,
   SafeAreaProvider,
@@ -1109,7 +1110,7 @@ function AppContent(): React.JSX.Element {
     if (!isInThread && !isSearching) return;
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
       if (isInThread) {
-        setChatView({ kind: "list" });
+        closeThreadRef.current();
       } else {
         cancelSearchRef.current();
       }
@@ -1553,6 +1554,11 @@ function AppContent(): React.JSX.Element {
   //
   // Memoized so the native handler is reconfigured only when these change. A
   // memoized config is not workletized automatically, hence the directive.
+  //
+  // Nothing on screen follows the finger, so a tick marks the point where
+  // letting go acts, as the sheet's does. Entering only, so a finger resting
+  // near the line does not chatter.
+  const swipePast = useSharedValue(false);
   const swipeConfig = useMemo<PanGestureConfig>(
     () => ({
       activeOffsetX: [-20, 20],
@@ -1562,6 +1568,26 @@ function AppContent(): React.JSX.Element {
           ? { right: 0, width: EDGE_BACK_ZONE }
           : { left: 0, width: EDGE_BACK_ZONE }
         : undefined,
+      onActivate: () => {
+        "worklet";
+        swipePast.value = false;
+      },
+      onUpdate: (event) => {
+        "worklet";
+        const forward = isRTLLayout
+          ? event.translationX > 0
+          : event.translationX < 0;
+        const index = TABS.findIndex((t) => t.id === tab);
+        const acts = canGoBackInTab
+          ? !forward
+          : forward
+            ? index < TABS.length - 1
+            : index > 0;
+        const past = acts && Math.abs(event.translationX) > 60;
+        if (past === swipePast.value) return;
+        swipePast.value = past;
+        if (past) scheduleOnRN(crossedThreshold);
+      },
       onDeactivate: (event) => {
         "worklet";
         const passedThreshold =
@@ -1582,7 +1608,7 @@ function AppContent(): React.JSX.Element {
         if (target) scheduleOnRN(navigateToTab, target.id, true);
       },
     }),
-    [tab, canGoBackInTab, goBackInTab, navigateToTab],
+    [tab, canGoBackInTab, goBackInTab, navigateToTab, swipePast],
   );
   const swipeGesture = usePanGesture(swipeConfig);
 
