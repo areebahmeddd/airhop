@@ -35,6 +35,18 @@ describe("show", () => {
     expect(state().queue).toEqual([]);
   });
 
+  // With no overlay mounted nothing dismisses a ring whose window ran out, so
+  // the next arrival has to retire it or never ring.
+  it("rings a new arrival past a ring whose window ran out", () => {
+    state().show(ring("alice", 100_000));
+    jest.setSystemTime(100_000 + RING_ALERT_DURATION_MS + 1);
+
+    state().show(ring("bob", 100_000 + RING_ALERT_DURATION_MS + 1));
+
+    expect(state().current?.peerID).toBe("bob");
+    expect(state().queue).toEqual([]);
+  });
+
   it("queues a second person behind the first", () => {
     state().show(ring("alice", 100_000));
     state().show(ring("bob", 101_000));
@@ -115,4 +127,15 @@ describe("clearAll", () => {
     expect(state().current).toBeNull();
     expect(state().queue).toEqual([]);
   });
+});
+
+test("counts overlays in and out, and a wipe keeps the count", () => {
+  const detach = useIncomingRingStore.getState().attachOverlay();
+  const second = useIncomingRingStore.getState().attachOverlay();
+  expect(useIncomingRingStore.getState().overlays).toBe(2);
+  useIncomingRingStore.getState().clearAll();
+  expect(useIncomingRingStore.getState().overlays).toBe(2);
+  second();
+  detach();
+  expect(useIncomingRingStore.getState().overlays).toBe(0);
 });

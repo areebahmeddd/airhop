@@ -16,13 +16,17 @@
 // without the native BLE module that mesh-service pulls in.
 
 import { ringPulse } from "@platform/haptics";
+import { startRingAlert } from "@platform/ring-alert";
 import { useActivityStore } from "@store/activity-store";
 import { selectLockOpen, useAppLockStore } from "@store/app-lock-store";
 import { subscribeInboundMessages, useChatStore } from "@store/chat-store";
 import type { QuickAction } from "@store/held-quick-actions";
 import { useIncomingRingStore } from "@store/incoming-ring-store";
 import { countReachablePeers, usePeerStore } from "@store/peer-store";
-import { subscribeInboundRings } from "@store/ring-store";
+import {
+  RING_ALERT_DURATION_MS,
+  subscribeInboundRings,
+} from "@store/ring-store";
 import { useSettingsStore } from "@store/settings-store";
 import { mentionsNickname } from "@utils/mentions";
 import { messagePreviewEntry } from "@utils/message-preview";
@@ -183,6 +187,14 @@ export function startNotificationPipeline(
     useIncomingRingStore.getState().show(ring);
     if (!isAppActive() || Platform.OS === "ios") {
       void raiseRingNotification(ring.peerID, ring.senderName);
+    }
+    // No overlay is mounted to ring it, so the loop starts here. Only for the
+    // ring now sounding: one behind another waits, as it would on screen.
+    const overlay = useIncomingRingStore.getState();
+    if (overlay.overlays === 0 && overlay.current?.ringID === ring.ringID) {
+      void startRingAlert(
+        ring.receivedAtMs + RING_ALERT_DURATION_MS - Date.now(),
+      );
     }
   });
 

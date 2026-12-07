@@ -47,12 +47,19 @@ jest.mock("@i18n", () => ({
   getLanguage: () => mockLanguage,
 }));
 jest.mock("@platform/haptics", () => ({ arrived: jest.fn() }));
+const mockStopRing = jest.fn(() => Promise.resolve());
+const mockRemoveFor = jest.fn();
+let mockOverlays = 1;
 jest.mock("@platform/ring-alert", () => ({
-  stopRingAlert: jest.fn(() => Promise.resolve()),
+  stopRingAlert: () => mockStopRing(),
 }));
 jest.mock("@store/incoming-ring-store", () => ({
   useIncomingRingStore: {
-    getState: () => ({ current: { peerID: "x" }, removeFor: jest.fn() }),
+    getState: () => ({
+      current: { peerID: "x" },
+      overlays: mockOverlays,
+      removeFor: mockRemoveFor,
+    }),
   },
 }));
 jest.mock("@store/ring-store", () => ({ RING_ALERT_DURATION_MS: 30_000 }));
@@ -76,6 +83,7 @@ import {
   dismissMessageNotifications,
   dismissPaymentNotifications,
   dismissPreviewNotifications,
+  endRingAlertFor,
   handleInboundMessage,
   notifyReply,
   setNotificationNavigator,
@@ -355,5 +363,34 @@ describe("a message card", () => {
     await dismissMessageNotifications();
 
     expect(mockDismiss.mock.calls.map((c) => c[0])).toEqual(["msg_dm_abc"]);
+  });
+});
+
+// With no overlay mounted (the app swiped from recents), the loop is the
+// pipeline's, and no overlay's teardown is left to stop it.
+describe("ending a ring", () => {
+  beforeEach(() => {
+    mockStopRing.mockClear();
+    mockRemoveFor.mockClear();
+  });
+
+  test("stops the loop of the ring sounding with no overlay mounted", async () => {
+    mockOverlays = 0;
+    await endRingAlertFor("dm:x");
+    expect(mockRemoveFor).toHaveBeenCalledWith("x");
+    expect(mockStopRing).toHaveBeenCalledTimes(1);
+  });
+
+  test("leaves somebody else's ring sounding", async () => {
+    mockOverlays = 0;
+    await endRingAlertFor("dm:y");
+    expect(mockStopRing).not.toHaveBeenCalled();
+  });
+
+  test("leaves the loop to a mounted overlay", async () => {
+    mockOverlays = 1;
+    await endRingAlertFor("dm:x");
+    expect(mockRemoveFor).toHaveBeenCalledWith("x");
+    expect(mockStopRing).not.toHaveBeenCalled();
   });
 });
