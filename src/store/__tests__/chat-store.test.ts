@@ -15,6 +15,7 @@ import {
   type ChatMessage,
   type DmChatTimer,
 } from "../chat-store";
+import { loadDraft, saveDraft } from "../composer-drafts";
 
 beforeEach(() => {
   useChatStore.getState().clearAll();
@@ -88,17 +89,25 @@ describe("addMessage ordering", () => {
   });
 });
 
-// A bridged row is keyed on the event's unsigned radio hint, so the signed
-// radio copy of the same message must win the row whichever arrives first.
+// A bridged row is keyed by its signed event and names its radio copy only
+// through the unsigned hint, so the signed radio copy wins, and a copied hint
+// takes nobody's row.
 describe("radio wins over a bridged row", () => {
   const T = 1_700_000_000_000;
   const bridged = makeMessage({
-    id: "mesh-abc",
+    id: "bridge-e1",
     senderID: "nostr_ffff",
     senderNickname: "alice#ffff",
     timestampMs: T,
     viaBridge: true,
+    radioRowID: "mesh-abc",
   });
+  const copied = {
+    ...bridged,
+    id: "bridge-e2",
+    senderID: "nostr_eeee",
+    senderNickname: "mallory#eeee",
+  };
   const radio = makeMessage({ id: "mesh-abc", timestampMs: T + 400 });
 
   // Stored with the time it reached this phone, which is not part of either
@@ -120,20 +129,25 @@ describe("radio wins over a bridged row", () => {
     state().addMessage(bridged);
     state().addMessage(radio);
     unsubscribe();
-    expect(seen).toEqual(["mesh-abc"]);
+    expect(seen).toEqual(["bridge-e1"]);
     expect(state().unreadCounts["#test"]).toBe(1);
   });
 
-  it("keeps the radio row when the bridged copy comes second", () => {
-    state().addMessage(radio);
+  it("does not let a copied hint take another signer's row", () => {
+    state().addMessage(copied);
     state().addMessage(bridged);
-    expect(state().messages["#test"]).toEqual([stored(radio)]);
+    expect(state().messages["#test"].map((m) => m.id)).toEqual([
+      "bridge-e2",
+      "bridge-e1",
+    ]);
   });
 
-  it("keeps the first of two bridged copies", () => {
+  it("replaces every bridged row that names the radio copy", () => {
     state().addMessage(bridged);
-    state().addMessage({ ...bridged, senderNickname: "mallory#eeee" });
-    expect(state().messages["#test"]).toEqual([stored(bridged)]);
+    state().addMessage(copied);
+    state().addMessage(radio);
+    expect(state().messages["#test"]).toEqual([stored(radio)]);
+    expect(state().unreadCounts["#test"]).toBe(1);
   });
 });
 
@@ -696,7 +710,6 @@ describe("mergeChannel and what points at the thread", () => {
   }
 
   beforeEach(() => {
-    useChatStore.getState().clearAll();
     useActivityStore.getState().clearAll();
   });
 
@@ -712,6 +725,17 @@ describe("mergeChannel and what points at the thread", () => {
     expect(st.activeChannel).toBe(MESH);
     expect(st.lastThread).toBe(MESH);
     expect(st.resolveChannel(NOSTR)).toBe(MESH);
+  });
+
+  // The open thread remounts under the new key, so the text must go with it.
+  it("keeps what was being typed in the open thread", () => {
+    const s = useChatStore.getState();
+    s.addChannel(NOSTR);
+    s.setActiveChannel(NOSTR);
+    saveDraft(NOSTR, "see you at");
+    s.mergeChannel(NOSTR, MESH);
+    expect(loadDraft(MESH)).toBe("see you at");
+    expect(loadDraft(NOSTR)).toBe("");
   });
 
   // The unread count must not climb in a conversation being read.
@@ -773,7 +797,6 @@ describe("mergeChannel and what points at the thread", () => {
 // carry two numbers that disagree.
 describe("markChannelRead", () => {
   beforeEach(() => {
-    useChatStore.getState().clearAll();
     useActivityStore.getState().clearAll();
   });
 

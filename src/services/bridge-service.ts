@@ -132,7 +132,9 @@ const ALL = "all";
 
 // A remote-island message to render into the local #bluetooth timeline.
 export interface BridgeInboundMessage {
-  id: string; // stable timeline id (collapses radio + bridge copies)
+  id: string; // timeline id, from the signed event
+  reactionID: string; // what bitchat-ios names the message by
+  radioRowID?: string; // the radio copy's timeline id, from the unsigned hint
   senderKey: string; // `nostr_<pubkey>` of the rendezvous author
   nickname: string;
   text: string;
@@ -227,6 +229,9 @@ export class BridgeService {
   private pendingDownlinks: PendingDownlink[] = [];
   private downlinkTimer: ReturnType<typeof setTimeout> | null = null;
   private queuedUplinks: QueuedUplink[] = [];
+  // Bumped each time the bag is dropped, so a deposit whose publish fails
+  // after the user withdrew it is not held again.
+  private uplinkConsent = 0;
 
   // "People across the bridge" accounting.
   private readonly participants = new Map<string, number>(); // pubkey -> lastSeenMs
@@ -259,7 +264,7 @@ export class BridgeService {
     // owed the island go with it, as does everyone counted across.
     this.closeNetwork();
     this.setActiveCell(null);
-    this.queuedUplinks = [];
+    this.dropQueuedUplinks();
     this.participants.clear();
     this.uplinkDeposits.reset();
     this.inboundTotal.reset();
@@ -320,7 +325,7 @@ export class BridgeService {
     this.closeNetwork();
     this.client = null;
     this.setActiveCell(null);
-    this.queuedUplinks = [];
+    this.dropQueuedUplinks();
     this.participants.clear();
     this.emitStatus();
   }
@@ -337,6 +342,7 @@ export class BridgeService {
   // them on the internet, and must not be published if it comes back later.
   dropQueuedUplinks(): void {
     this.queuedUplinks = [];
+    this.uplinkConsent++;
   }
 
   private networkAllowed(): boolean {
@@ -383,8 +389,16 @@ export class BridgeService {
     }
     // No location of our own: fall back to a cell a nearby bridge advertises,
     // so a mesh-only peer can still deposit into the right rendezvous.
+    return this.peerAdvertisedCell();
+  }
+
+  // A cell coarser than the rendezvous precision is no rendezvous anyone else
+  // meets in, so it is ignored rather than adopted.
+  private peerAdvertisedCell(): string | null {
     const advertised = this.hooks.advertisedBridgeCell();
-    return advertised !== undefined && isValidCarrierGeohash(advertised)
+    return advertised !== undefined &&
+      advertised.length >= CELL_PRECISION &&
+      isValidCarrierGeohash(advertised)
       ? advertised.slice(0, CELL_PRECISION)
       : null;
   }
@@ -466,7 +480,9 @@ export class BridgeService {
   ): Promise<boolean> | undefined {
     const client = this.client;
     if (!this.enabled || client === null || nearbyOnly) return undefined;
-    const cell = this.activeCell;
+    // A bridge met since the last refresh, which may be minutes away, still
+    // takes the message, as in bitchat-ios.
+    const cell = this.activeCell ?? this.peerAdvertisedCell();
     if (cell === null || content.length === 0) return undefined;
     const identity = this.identityFor(cell);
     const event = createBridgeMeshEvent({
@@ -641,7 +657,7 @@ export class BridgeService {
   handleMeshCarrier(
     carrier: NostrCarrierPacket,
     fromPeerID: string,
-    directedToUs: boolean,
+    directed: boolean,
   ): void {
     // Cheap structural gate first, on both directions, before the event JSON
     // is even parsed.
@@ -649,9 +665,9 @@ export class BridgeService {
     if (carrier.direction === CarrierDirection.TO_BRIDGE) {
       // A broadcast toBridge is malformed, and a deposit is a request to use
       // our connection, which needs the toggle and the internet.
-      if (!directedToUs || !this.networkAllowed()) return;
+      if (!directed || !this.networkAllowed()) return;
     } else if (carrier.direction === CarrierDirection.FROM_BRIDGE) {
-      if (directedToUs) return; // a directed fromBridge is malformed
+      if (directed) return; // a directed fromBridge is malformed
     } else {
       return;
     }
@@ -694,11 +710,15 @@ export class BridgeService {
     }
     if (!this.allowUplinkDeposit(depositor)) return;
     if (!this.verify(event)) return;
+    // Ours to carry, so its relay echo is never taken for a remote message,
+    // even after a failed publish forgets it was published.
+    this.receivedEventIDs.add(event.id);
+    const item = { depositor, cell: carrier.geohash, event };
     if (this.hooks.relaysConnected()) {
-      this.publish(event, carrier.geohash);
+      this.publishUplink(item);
     } else {
       // Directed at us, so nobody else holds a copy to carry.
-      this.enqueueUplink({ depositor, cell: carrier.geohash, event });
+      this.enqueueUplink(item);
     }
   }
 
@@ -713,8 +733,8 @@ export class BridgeService {
     this.queuedUplinks.push(item);
   }
 
-  // Publish everything held while no relay was live. Stale entries are
-  // dropped: every receiver would refuse them, and relays may too.
+  // Publish everything held while no relay was live or none took it. Stale
+  // entries are dropped: every receiver would refuse them, and relays may too.
   flushQueuedUplinks(): void {
     if (!this.networkAllowed() || !this.hooks.relaysConnected()) return;
     if (this.queuedUplinks.length === 0) return;
@@ -723,15 +743,24 @@ export class BridgeService {
     for (const item of queued) {
       if (this.publishedEventIDs.has(item.event.id)) continue;
       if (!this.isFresh(item.event)) continue;
-      this.publish(item.event, item.cell);
+      this.publishUplink(item);
     }
   }
 
-  private publish(event: NostrEvent, cell: string): void {
+  // A deposit no relay took goes back in the bag, as bitchat-ios's relay
+  // manager queues a send for a relay that is not connected, including across
+  // a relay-pool rebuild. Not once the bag was dropped since: that is the user
+  // withdrawing it.
+  private publishUplink(item: QueuedUplink): void {
     const client = this.client;
     if (client === null) return;
-    this.publishedEventIDs.add(event.id);
-    void client.publish(event, this.relaysForCell(cell)).catch(() => {});
+    const consent = this.uplinkConsent;
+    this.publishedEventIDs.add(item.event.id);
+    void client.publish(item.event, this.relaysForCell(item.cell)).catch(() => {
+      if (this.uplinkConsent !== consent) return;
+      this.publishedEventIDs.delete(item.event.id);
+      this.enqueueUplink(item);
+    });
   }
 
   // Receiver role: a bridge on this island carried a remote message onto the
@@ -828,13 +857,14 @@ export class BridgeService {
     if (parsed.content.length === 0) return;
     const parsedTs = Math.min(event.created_at, Math.floor(Date.now() / 1000));
     this.hooks.injectMessage({
-      // Key on the content-stable radio ID when present so a later radio copy
-      // (or a copy from another gateway) collapses onto the same row; else fall
-      // back to the event id.
-      id:
-        parsed.radioMessageIDHint !== undefined
-          ? `mesh-${parsed.radioMessageIDHint}`
-          : `bridge-${event.id}`,
+      // Keyed by the signed event, as in bitchat-ios: the radio hint is public
+      // and unsigned, so keying on it would let another signer copy it and take
+      // this row's place. The hint only names the radio copy, which wins.
+      id: `bridge-${event.id}`,
+      reactionID: event.id,
+      ...(parsed.radioMessageIDHint !== undefined && {
+        radioRowID: `mesh-${parsed.radioMessageIDHint}`,
+      }),
       senderKey: `nostr_${event.pubkey}`,
       nickname: geohashDisplayName(event.pubkey, parsed.nickname),
       text: parsed.content,

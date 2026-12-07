@@ -836,10 +836,11 @@ export class GeohashChannelService {
 
   // Publish a pre-signed Nostr event to a cell's relays. Used by an uplink
   // gateway to forward a mesh-only peer's toGateway carrier to the internet.
-  publishCarriedEvent(event: NostrEvent, geohash: string): void {
-    void this.client
-      .publish(event, this.relaysForGeohash(geohash))
-      .catch(() => {});
+  publishCarriedEvent(event: NostrEvent, geohash: string): Promise<boolean> {
+    return this.client.publish(event, this.relaysForGeohash(geohash)).then(
+      () => true,
+      () => false,
+    );
   }
 
   // A location note that arrived via a mesh gateway (fromGateway), kept as

@@ -636,6 +636,9 @@ const BRIDGE_DOWNLINK_KINDS: ReadonlySet<number> = new Set([
 const CARRIER_VERIFICATIONS_PER_MINUTE = 720;
 export const CARRIER_MAX_EVENT_AGE_SECONDS = 15 * 60;
 export const DOWNLINK_EVENTS_PER_MINUTE = 30;
+// Relay events held past the downlink budget, drop-oldest, as bitchat-ios holds
+// them, so a burst in a busy cell reaches mesh-only peers late, not never.
+export const MAX_PENDING_DOWNLINKS = 30;
 // Uplink deposits accepted per depositor per rolling minute, as bitchat-ios
 // takes them. Bounds how much a single mesh peer can make our gateway publish
 // to relays on its behalf.
@@ -772,6 +775,8 @@ export class MeshService {
     geohash: string;
     event: NostrEvent;
   }[] = [];
+  // Bumped each time the bag is dropped (dropQueuedUplinks).
+  private uplinkConsent = 0;
   // Our own room posts owed a relay copy. Here rather than in the room
   // services, which a pool rebuild (a network change, a Tor toggle) replaces.
   private heldRelayPosts: {
@@ -795,6 +800,8 @@ export class MeshService {
   private readonly rebroadcastEventIDs = new BoundedIdSet(GATEWAY_ID_SET_CAP);
   // Sliding 60s window of downlink-rebroadcast timestamps, bounding BLE airtime.
   private downlinkSendTimes: number[] = [];
+  private pendingDownlinks: { event: NostrEvent; geohash: string }[] = [];
+  private downlinkTimer: ReturnType<typeof setTimeout> | null = null;
   // Per-depositor sliding 60s windows of uplink deposits, so one mesh peer
   // cannot make our gateway spam relays.
   private readonly uplinkDeposits = new SlidingWindowLimiter(
@@ -1347,7 +1354,10 @@ export class MeshService {
       // the internet, and a queue that outlived the toggle would publish them
       // minutes after the user withdrew consent. flushQueuedUplinks re-checks
       // the toggle, but only its value at flush time.
-      if (!state.gatewayEnabled) this.queuedUplinks.length = 0;
+      if (!state.gatewayEnabled) {
+        this.dropQueuedUplinks();
+        this.dropPendingDownlinks();
+      }
       this.announceManager.announceNow();
     });
     this.bridgeUnsub?.();
@@ -1590,6 +1600,8 @@ export class MeshService {
       // has its cell again. These retry until their relay answers.
       this.sendUnroutedReadReceiptsOverNostr();
       this.flushHeldRelayPosts();
+      this.flushQueuedUplinks();
+      this.bridgeService.flushQueuedUplinks();
       this.retryBridgedDeletes();
       this.refreshCourierDropsIfDayChanged();
       // The only reaper that runs without a new handshake to store, which a
@@ -8802,10 +8814,12 @@ export class MeshService {
       return;
     }
     if (carrier.direction === CarrierDirection.FROM_BRIDGE) {
+      // Any directed one is refused, not only one addressed to us: one
+      // addressed elsewhere skipped the relay gate on its way here.
       this.bridgeService.handleMeshCarrier(
         carrier,
         bytesToHex(packet.senderID),
-        bytesToHex(packet.recipientID) === this.identity.peerID,
+        !isBroadcast(packet),
       );
       return;
     }
@@ -8813,6 +8827,14 @@ export class MeshService {
     if (
       carrier.direction !== CarrierDirection.TO_GATEWAY &&
       carrier.direction !== CarrierDirection.FROM_GATEWAY
+    ) {
+      return;
+    }
+    // A downlink rides a broadcast. A directed one skips the relay gate and
+    // its verification budget, and bitchat-ios never sends or handles one.
+    if (
+      carrier.direction === CarrierDirection.FROM_GATEWAY &&
+      !isBroadcast(packet)
     ) {
       return;
     }
@@ -8913,38 +8935,62 @@ export class MeshService {
       return;
     }
 
-    // Record it as ours before publishing: when our own relay subscription
-    // echoes it back, the downlink rebroadcaster must not push it onto the mesh
-    // again (the originating peer and its neighbors already hold the BLE copy).
-    this.publishedEventIDs.add(event.id);
-    this.geoChannels?.publishCarriedEvent(event, carrier.geohash);
+    this.publishDeposit(depositor, carrier.geohash, event);
   }
 
-  // Hold a deposit for a gateway whose relays are down, within both bounds.
-  // Drop-oldest rather than refuse-newest: the freshest message is the one most
-  // likely to still matter when the connection returns.
+  // Recorded as ours before publishing: when our own relay subscription echoes
+  // it back, the downlink rebroadcaster must not push it onto the mesh again
+  // (the originating peer and its neighbors already hold the BLE copy).
+  //
+  // A deposit no relay took goes back in the bag for the next flush, as
+  // bitchat-ios's relay manager queues a send for a relay that is not
+  // connected, including across a relay-pool rebuild. Not once the bag was
+  // dropped since: that is the user withdrawing it.
+  private publishDeposit(
+    depositor: string,
+    geohash: string,
+    event: NostrEvent,
+  ): void {
+    const channels = this.geoChannels;
+    if (channels === null) return;
+    const consent = this.uplinkConsent;
+    this.publishedEventIDs.add(event.id);
+    void channels.publishCarriedEvent(event, geohash).then((ok) => {
+      if (ok || this.uplinkConsent !== consent) return;
+      this.publishedEventIDs.delete(event.id);
+      this.enqueueUplink(depositor, geohash, event);
+    });
+  }
+
+  // The toggle, the internet switch or a stop withdrew the gateway: other
+  // people's messages, accepted on the promise of putting them on the
+  // internet, must not go out when it returns.
+  private dropQueuedUplinks(): void {
+    this.queuedUplinks.length = 0;
+    this.uplinkConsent++;
+  }
+
+  // Hold a deposit for a gateway whose relays are down, within both bounds,
+  // as bitchat-ios holds them: a depositor at its share is refused, and a full
+  // bag drops its oldest.
   private enqueueUplink(
     depositor: string,
     geohash: string,
     event: NostrEvent,
   ): void {
     const mine = this.queuedUplinks.filter((q) => q.depositor === depositor);
-    if (mine.length >= MAX_QUEUED_UPLINKS_PER_DEPOSITOR) {
-      const oldest = this.queuedUplinks.findIndex(
-        (q) => q.depositor === depositor,
-      );
-      if (oldest >= 0) this.queuedUplinks.splice(oldest, 1);
-    }
+    if (mine.length >= MAX_QUEUED_UPLINKS_PER_DEPOSITOR) return;
     if (this.queuedUplinks.length >= MAX_QUEUED_UPLINKS) {
       this.queuedUplinks.shift();
     }
     this.queuedUplinks.push({ depositor, geohash, event });
   }
 
-  // Publish everything held while the relays were unreachable. Called when the
-  // pool reports a connection, the trigger bitchat flushes on too. Events that
-  // went out by another route in the meantime are skipped rather than published
-  // twice.
+  // Publish everything held while the relays were unreachable or refused it.
+  // Called when the pool reports a connection, the trigger bitchat flushes on
+  // too, and on the outbox sweep for a deposit whose cell's relays failed while
+  // another stayed up. Events that went out by another route in the meantime
+  // are skipped rather than published twice.
   //
   // An entry that went stale in the bag is dropped, not published: receivers
   // refuse a carried event past the freshness window, so it would reach nobody.
@@ -8956,8 +9002,7 @@ export class MeshService {
     for (const item of queued) {
       if (this.publishedEventIDs.has(item.event.id)) continue;
       if (!this.isFreshCarrierEvent(item.event)) continue;
-      this.publishedEventIDs.add(item.event.id);
-      this.geoChannels?.publishCarriedEvent(item.event, item.geohash);
+      this.publishDeposit(item.depositor, item.geohash, item.event);
     }
   }
 
@@ -9048,13 +9093,8 @@ export class MeshService {
   // Downlink: every event our own geohash-channel relay subscription delivers
   // is offered here. When this device is a gateway we wrap fresh, genuinely
   // inbound relay events in a fromGateway broadcast carrier so mesh-only peers
-  // see the channel, under bitchat's loop rules. The per-minute airtime budget
-  // is a simple sliding window; on overflow the event is dropped, NOT queued
-  // (bitchat queues + drains on a timer). Because kind-20000 is ephemeral,
-  // relays generally do not redeliver, so an overflow drop is a genuine loss
-  // for mesh-only peers in that cell. This is an accepted trade-off: it only
-  // bites a single cell sustaining more than DOWNLINK_EVENTS_PER_MINUTE, and it
-  // keeps BLE airtime bounded without a queue.
+  // see the channel, under bitchat's loop rules, within a per-minute airtime
+  // budget.
   private rebroadcastRelayEvent(event: NostrEvent, geohash: string): void {
     if (!useSettingsStore.getState().gatewayEnabled) return;
     if (!GATEWAY_CARRIED_KINDS.has(event.kind)) return;
@@ -9072,35 +9112,75 @@ export class MeshService {
     if (
       this.seenCarrierEventIDs.has(event.id) ||
       this.publishedEventIDs.has(event.id) ||
-      this.rebroadcastEventIDs.has(event.id)
+      this.rebroadcastEventIDs.has(event.id) ||
+      this.pendingDownlinks.some((p) => p.event.id === event.id)
     ) {
       return;
     }
     if (!verifyEvent(event)) return;
 
-    // Airtime budget: at most DOWNLINK_EVENTS_PER_MINUTE ferries in any 60s.
+    this.pendingDownlinks.push({ event, geohash });
+    if (this.pendingDownlinks.length > MAX_PENDING_DOWNLINKS) {
+      this.pendingDownlinks.shift();
+    }
+    this.drainDownlinks();
+  }
+
+  // Ferry what the budget allows now, and wait for the window to free for the
+  // rest: a quiet cell brings no next event to drive it.
+  private drainDownlinks(): void {
+    if (!useSettingsStore.getState().gatewayEnabled) {
+      this.dropPendingDownlinks();
+      return;
+    }
     const now = Date.now();
     this.downlinkSendTimes = this.downlinkSendTimes.filter(
       (t) => now - t < 60_000,
     );
-    if (this.downlinkSendTimes.length >= DOWNLINK_EVENTS_PER_MINUTE) {
-      // Over budget: drop, leaving the event unmarked. It is not requeued, so on
-      // an ephemeral cell this is a loss (see the note above); leaving it unmarked
-      // only preserves the rare chance a relay redelivers it while budget is free.
+    while (
+      this.pendingDownlinks.length > 0 &&
+      this.downlinkSendTimes.length < DOWNLINK_EVENTS_PER_MINUTE
+    ) {
+      const item = this.pendingDownlinks.shift();
+      if (item === undefined) break;
+      const { event, geohash } = item;
+      // Rechecked at send time: another gateway may have put it on the radio
+      // while it waited, or it may have gone past what receivers take.
+      if (
+        !this.isFreshCarrierEvent(event) ||
+        this.seenCarrierEventIDs.has(event.id)
+      ) {
+        continue;
+      }
+      const payload = encodeNostrCarrier({
+        direction: CarrierDirection.FROM_GATEWAY,
+        geohash,
+        eventJSON: new TextEncoder().encode(JSON.stringify(event)),
+      });
+      if (payload === null) continue;
+      this.broadcastCarrier(payload);
+      // Marked after the send, so an event dropped from a full queue stays
+      // retryable on a relay redelivery.
+      this.rebroadcastEventIDs.add(event.id);
+      this.downlinkSendTimes.push(now);
+    }
+    if (this.pendingDownlinks.length === 0 || this.downlinkTimer !== null) {
       return;
     }
+    const oldest = Math.min(...this.downlinkSendTimes);
+    this.downlinkTimer = setTimeout(
+      () => {
+        this.downlinkTimer = null;
+        this.drainDownlinks();
+      },
+      Math.max(50, 60_000 - (now - oldest)),
+    );
+  }
 
-    const payload = encodeNostrCarrier({
-      direction: CarrierDirection.FROM_GATEWAY,
-      geohash,
-      eventJSON: new TextEncoder().encode(JSON.stringify(event)),
-    });
-    if (payload === null) return;
-    this.broadcastCarrier(payload);
-    // Mark only after an actual send, so an over-budget drop above is never
-    // recorded as rebroadcast.
-    this.rebroadcastEventIDs.add(event.id);
-    this.downlinkSendTimes.push(now);
+  private dropPendingDownlinks(): void {
+    if (this.downlinkTimer !== null) clearTimeout(this.downlinkTimer);
+    this.downlinkTimer = null;
+    this.pendingDownlinks = [];
   }
 
   private isFreshCarrierEvent(event: NostrEvent): boolean {
@@ -10438,6 +10518,14 @@ export class MeshService {
           return;
         }
         if (useBlockedStore.getState().isBlocked(msg.senderKey)) return;
+        // The radio copy is already here. The bridge's own record of it does
+        // not outlive a restart, and a relay backfill does.
+        if (
+          msg.radioRowID !== undefined &&
+          hasStoredMessage(BRIDGE_CHANNEL, msg.radioRowID)
+        ) {
+          return;
+        }
         const senderKey = msg.senderKey.replace(/^nostr_/, "nostr:");
         const judge = (): SpamVerdict =>
           this.spamFilter.check(senderKey, msg.id, msg.text, msg.timestampMs);
@@ -10463,6 +10551,8 @@ export class MeshService {
           timestampMs: msg.timestampMs,
           isMine: false,
           viaBridge: true,
+          reactionID: msg.reactionID,
+          radioRowID: msg.radioRowID,
         });
       },
       firstReachableBridge: () => this.registry.firstReachableBridge(),
@@ -10832,6 +10922,10 @@ export class MeshService {
     // applyInternetEnabled) will build the transport once the gates are open.
     if (!this.running) return;
     this.teardownNostr();
+    // The gateway capability needs a live relay, and a closed pool reports no
+    // falling edge, so neighbors would keep choosing this phone until the next
+    // periodic announce.
+    this.announceManager.announceNow();
     if (!this.internetTransportAllowed()) return;
     // Fresh pool + channel services on the current socket factory, then re-open
     // the DM inbox. The chat/contacts store subscriptions and the outbox sweep
@@ -10895,7 +10989,7 @@ export class MeshService {
       // Same reasoning as the gateway toggle: parked uplinks are other people's
       // messages held against an internet connection the user has just switched
       // off, and they must not be published when it comes back.
-      this.queuedUplinks.length = 0;
+      this.dropQueuedUplinks();
       this.bridgeService.dropQueuedUplinks();
     }
     // The gateway capability we advertise depends on internet being on, so push
@@ -11076,7 +11170,8 @@ export class MeshService {
     // lines below, and presence sets gatewayEnabled false AFTER calling stop(),
     // so nothing else would ever reach them and they would be published on the
     // next return to Online.
-    this.queuedUplinks.length = 0;
+    this.dropQueuedUplinks();
+    this.dropPendingDownlinks();
     // The relay pool is gone, so the internet bridge is down. Reset explicitly
     // rather than relying on close() to fire per-relay failure callbacks.
     useMeshStateStore.getState().setNostrConnected(false);

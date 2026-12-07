@@ -29,6 +29,21 @@ export function saveDraft(channel: string, text: string): void {
   }
 }
 
+// A conversation folded into another (chat-store mergeChannel) keeps what was
+// typed in it, since the open thread remounts under the new key. When both
+// hold a draft, the one on screen is the one being written.
+export function moveDraft(
+  from: string,
+  to: string,
+  fromOnScreen: boolean,
+): void {
+  const text = loadDraft(from);
+  saveDraft(from, "");
+  if (text.length > 0 && (fromOnScreen || loadDraft(to).length === 0)) {
+    saveDraft(to, text);
+  }
+}
+
 export function clearDrafts(): void {
   drafts.clear();
 }

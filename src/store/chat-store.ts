@@ -17,6 +17,7 @@ import {
 } from "zustand/middleware";
 import { useActivityStore } from "./activity-store";
 import { useChannelMembersStore } from "./channel-members-store";
+import { moveDraft } from "./composer-drafts";
 import {
   forgetExpiredMessages,
   rememberExpiredMessages,
@@ -160,6 +161,9 @@ export interface ChatMessage {
   // True when this public message arrived from another mesh island across the
   // mesh bridge (rendered with a network glyph), rather than over Bluetooth.
   viaBridge?: boolean;
+  // On a bridged row: the key its radio copy's row has, read from the event's
+  // unsigned hint. The signed radio copy replaces every row that names it.
+  radioRowID?: string;
   // Set on our own public message the user kept off the mesh bridge, so a
   // retry keeps it radio-only too.
   nearbyOnly?: true;
@@ -694,6 +698,12 @@ export const useChatStore = create<ChatState>()(
         // (mesh flooding delivers the same message by several paths).
         const priorMessages = get().messages[msg.channel] ?? [];
         const isDuplicate = priorMessages.some((m) => m.id === msg.id);
+        // Radio wins, as in bitchat-ios. Already counted and notified as the
+        // bridged row it replaces.
+        const replacing =
+          !isDuplicate &&
+          msg.viaBridge !== true &&
+          priorMessages.some((m) => m.radioRowID === msg.id);
         // Whether the message survives the trim. One older than everything the
         // thread keeps is gone on arrival, so nobody is notified about it.
         let stored = isDuplicate;
@@ -701,15 +711,12 @@ export const useChatStore = create<ChatState>()(
 
         set((state) => {
           const existing = state.messages[msg.channel] ?? [];
-          // Deduplicate by id, except that radio wins, as in bitchat-ios. A
-          // bridged row takes its id from the event's unsigned
-          // radio hint, so the signed radio copy replaces it rather than being
-          // dropped behind it. Already counted and notified as the bridged row.
-          const prior = existing.find((m) => m.id === msg.id);
-          const replacing = prior?.viaBridge === true && msg.viaBridge !== true;
-          if (prior !== undefined && !replacing) return state;
+          if (isDuplicate) return state;
+          const prior = replacing
+            ? existing.find((m) => m.radioRowID === msg.id)
+            : undefined;
           const base = replacing
-            ? existing.filter((m) => m !== prior)
+            ? existing.filter((m) => m.radioRowID !== msg.id)
             : existing;
           // The radio copy of a bridged row arrived when the row did.
           const arrived: ChatMessage = {
@@ -774,19 +781,33 @@ export const useChatStore = create<ChatState>()(
           // a trimmed message past that read prefix was still unread; counting
           // every trimmed one would pin the count at the cap's churn rate.
           const prevUnread = state.unreadCounts[msg.channel] ?? 0;
-          const othersBefore = existing.filter(countsAsUnread).length;
-          const readOthers = Math.max(0, othersBefore - prevUnread);
+          const othersBefore = existing.filter(countsAsUnread);
+          // The bridged rows the radio copy replaces leave the count, and the
+          // radio copy takes their place in it if any of them was unread.
+          const unreadBefore = new Set(
+            othersBefore.slice(Math.max(0, othersBefore.length - prevUnread)),
+          );
+          const replacedUnread = replacing
+            ? existing.filter(
+                (m) => m.radioRowID === msg.id && unreadBefore.has(m),
+              ).length
+            : 0;
+          const unreadLeft = prevUnread - replacedUnread;
+          const readOthers = Math.max(
+            0,
+            base.filter(countsAsUnread).length - unreadLeft,
+          );
           const droppedOthers = dropped.filter(
             (m) => m !== arrived && countsAsUnread(m),
           ).length;
           const droppedUnread = Math.max(0, droppedOthers - readOthers);
           const isUnread =
-            !replacing &&
+            (!replacing || replacedUnread > 0) &&
             keptNew &&
             countsAsUnread(msg) &&
             msg.channel !== state.activeChannel;
           const newUnread =
-            Math.max(0, prevUnread - droppedUnread) + (isUnread ? 1 : 0);
+            Math.max(0, unreadLeft - droppedUnread) + (isUnread ? 1 : 0);
           return {
             messages: { ...state.messages, [msg.channel]: kept },
             unreadCounts: { ...state.unreadCounts, [msg.channel]: newUnread },
@@ -800,7 +821,7 @@ export const useChatStore = create<ChatState>()(
         // its own path (ring-store.notifyInboundRing). Reaching these
         // listeners too would ring twice, and let mute suppress the one
         // thing Ring is meant to get past.
-        if (stored && !isDuplicate && !msg.isMine && !msg.ring) {
+        if (stored && !isDuplicate && !replacing && !msg.isMine && !msg.ring) {
           for (const fn of inboundListeners) fn(msg);
         }
         return stored;
@@ -1166,6 +1187,7 @@ export const useChatStore = create<ChatState>()(
         // folded in is unread. Same rule addMessage applies per message.
         const readingTarget =
           get().activeChannel === from || get().activeChannel === to;
+        moveDraft(from, to, get().activeChannel === from);
         // Chained merges collapse, so a thread merged twice resolves in one hop
         // rather than pointing at another alias.
         function redirectsAfterMerge(
