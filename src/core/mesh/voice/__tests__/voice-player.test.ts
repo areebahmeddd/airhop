@@ -128,15 +128,11 @@ describe("a talker who stops without saying so", () => {
 });
 
 describe("VoicePlayer", () => {
-  let playedFrames: Uint8Array[][];
   let backend: AudioPlaybackBackend;
 
   beforeEach(() => {
-    playedFrames = [];
     backend = {
-      playFrames: async (_burstIDHex, _codec, frames) => {
-        playedFrames.push(frames);
-      },
+      playFrames: () => Promise.resolve(),
       finishSession: () => undefined,
       stopSession: () => undefined,
     };

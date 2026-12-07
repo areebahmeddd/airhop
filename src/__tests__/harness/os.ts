@@ -115,7 +115,6 @@ export interface DeviceOptions {
   // Some chipsets have a working central role and no
   // peripheral one, so they scan and relay but can never be discovered.
   canAdvertise?: boolean;
-  hasWifiAware?: boolean;
   // Install-time permissions the manifest declares. Only the ones a
   // foreground service type's prerequisite reads are modeled; the default is
   // what android/app/src/main/AndroidManifest.xml declares of them.
@@ -142,7 +141,6 @@ export class DeviceOS {
   readonly apiLevel: number;
   readonly hasBluetooth: boolean;
   readonly canAdvertise: boolean;
-  readonly hasWifiAware: boolean;
   readonly permissionSettleMs: number;
   readonly manifestPermissions: readonly string[];
 
@@ -182,7 +180,6 @@ export class DeviceOS {
     }
     this.hasBluetooth = opts.hasBluetooth ?? true;
     this.canAdvertise = opts.canAdvertise ?? true;
-    this.hasWifiAware = opts.hasWifiAware ?? false;
     this.permissionSettleMs = opts.permissionSettleMs ?? 0;
     this.manifestPermissions =
       opts.manifestPermissions ?? AIRHOP_MANIFEST_PERMISSIONS;

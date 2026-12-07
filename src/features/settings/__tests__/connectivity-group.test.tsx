@@ -24,7 +24,6 @@ const mockRefreshGeoChannels = jest.fn();
 jest.mock("@services/mesh-service", () => ({
   getMeshService: () => ({
     refreshGeoChannels: () => mockRefreshGeoChannels(),
-    retryRadios: () => undefined,
   }),
 }));
 

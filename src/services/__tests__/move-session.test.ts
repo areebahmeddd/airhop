@@ -213,10 +213,6 @@ jest.mock("../notification-service", () => ({
 jest.mock("../notification-pipeline", () => ({
   stopNotificationPipeline: jest.fn(),
 }));
-jest.mock("@i18n", () => ({
-  ...jest.requireActual("@i18n"),
-  applyLayoutDirection: jest.fn(),
-}));
 jest.mock("@data/app-info", () => {
   const rigState = globalThis as unknown as {
     __moveSide: string;

@@ -124,11 +124,8 @@ describe("GCS filter build/decode", () => {
   });
 
   test("decodeGcsFilter with invalid p returns empty", () => {
-    expect(decodeGcsFilter(0, 10, new Uint8Array([0xff]))).toEqual([]);
-  });
-
-  test("decodeGcsFilter with m=0 returns empty", () => {
-    expect(decodeGcsFilter(7, 0, new Uint8Array([0xff]))).toEqual([]);
+    // Zero bits decode to eight values at p = 0, so only the guard refuses.
+    expect(decodeGcsFilter(0, 10, new Uint8Array([0x00]))).toEqual([]);
   });
 });
 

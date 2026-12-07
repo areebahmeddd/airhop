@@ -20,16 +20,6 @@ jest.mock("@bridge/NativeAirhopWiFi", () => {
   const shim = require("../../harness/bridge-shim");
   return { __esModule: true, default: shim.wifiBridge };
 });
-jest.mock("expo-file-system", () =>
-  require("../harness/media-fabric").createExpoFileSystemMock(),
-);
-jest.mock("@bridge/NativeAirhopVoice", () => {
-  const { createNativeVoiceMock } = require("../harness/media-fabric");
-  const built = createNativeVoiceMock();
-  const mod = built.module as Record<string, unknown>;
-  mod.__record = built.record;
-  return { __esModule: true, default: mod };
-});
 
 import { base64ToBytes, bytesToBase64 } from "@core/encoding/base64";
 import {

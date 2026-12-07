@@ -538,12 +538,4 @@ export class AndroidBleModule implements BleNativeModule {
     this.os.stopForegroundService();
     this.os.log("native", "FORCE_STOPPED_RADIOS", "no JS runtime to ask");
   }
-
-  staleLinkCount(): number {
-    let stale = 0;
-    for (const [, link] of this.centralLinks) {
-      if (link.generation !== this.os.gattGeneration) stale++;
-    }
-    return stale;
-  }
 }

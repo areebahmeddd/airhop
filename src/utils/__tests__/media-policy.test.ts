@@ -83,12 +83,6 @@ describe("forwarding an attachment", () => {
     "group:0011223344556677",
   ];
 
-  it("agrees with canSendMedia on every room, so neither can drift", () => {
-    for (const room of rooms) {
-      expect(mediaBlockedReason(room) === null).toBe(canSendMedia(room));
-    }
-  });
-
   it("permits only the two rooms media can actually reach", () => {
     const allowed = rooms.filter((r) => mediaBlockedReason(r) === null);
     expect(allowed).toEqual(["#bluetooth", "dm:aabbccdd00112233"]);

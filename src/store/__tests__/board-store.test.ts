@@ -241,8 +241,6 @@ describe("board store", () => {
   });
 });
 
-// The time rules ingest applies, without a store: what a relay consults before
-// forwarding a post, so it never carries one every board would refuse.
 describe("board store restore", () => {
   it("skips stored entries of the wrong shape instead of throwing", () => {
     const odd = JSON.stringify([null, 7, { w: 3 }, { w: "!!", r: "x" }]);
@@ -261,6 +259,8 @@ describe("board store restore", () => {
   });
 });
 
+// The time rules ingest applies, without a store: what a relay consults before
+// forwarding a post, so it never carries one every board would refuse.
 describe("isLivePost", () => {
   const now = NOW;
   const a = author();

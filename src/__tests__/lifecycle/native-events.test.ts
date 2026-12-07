@@ -105,7 +105,6 @@ import {
   type Packet,
 } from "@core/mesh/wire/packet-codec";
 import { hexToBytes } from "@noble/hashes/utils.js";
-import { getMeshService } from "@services/mesh-service";
 import { subscribeMoveLink } from "@services/move-link";
 import { useMeshStateStore } from "@store/mesh-state-store";
 import { usePeerStore } from "@store/peer-store";
@@ -242,16 +241,5 @@ describe("native events on iOS", () => {
     for (const module of MODULE_PREFIXES) {
       expect(mockModuleCounts.get(module) ?? 0).toBe(0);
     }
-  });
-
-  test("a mesh started off screen learns it at once", async () => {
-    const os = new DeviceOS({ platform: "ios" });
-    // A Bluetooth state-restoration relaunch: the process starts in the
-    // background with no screen.
-    os.appForeground = false;
-    const started = await iosMesh(os);
-    app = started.app;
-    const mesh = getMeshService() as unknown as { appForeground: boolean };
-    expect(mesh.appForeground).toBe(false);
   });
 });

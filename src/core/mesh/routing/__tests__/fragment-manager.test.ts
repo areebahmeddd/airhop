@@ -735,31 +735,35 @@ describe("a spoofed fragment cannot damage somebody else's transfer", () => {
     const senderID = frags[0].senderID;
     const stream = streamIDOf(frags[0].payload);
     const seen: number[] = [];
+    const completed: Packet[] = [];
 
     const deliver = (payload: Uint8Array): void => {
       manager.receive(
         senderID,
         payload,
-        () => undefined,
+        (p) => completed.push(p),
         (info) => seen.push(info.originalType),
       );
     };
 
     deliver(frags[0].payload);
+    // Long enough to pass the size floor, so only the type check can refuse it.
     deliver(
       spoofFragment(
         stream,
         1,
         frags.length,
         PacketType.VOICE_FRAME,
-        new Uint8Array(8),
+        new Uint8Array(FRAG_DATA_SIZE),
       ),
     );
-    deliver(frags[1].payload);
+    for (const frag of frags.slice(1)) deliver(frag.payload);
 
-    // The mismatched fragment was refused outright, so only the honest two
-    // reported progress, both under the pinned type.
-    expect(seen).toEqual([PacketType.CHANNEL_MSG, PacketType.CHANNEL_MSG]);
+    // The mismatched fragment was refused outright, so only the honest ones
+    // reported progress, all under the pinned type, and the message is whole.
+    expect(seen).toEqual(frags.map(() => PacketType.CHANNEL_MSG));
+    expect(completed).toHaveLength(1);
+    expect(completed[0].payload).toEqual(packet.payload);
   });
 
   test("completion names the one link a stream came over, and when it began", () => {

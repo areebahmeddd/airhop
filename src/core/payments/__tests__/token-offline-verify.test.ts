@@ -170,10 +170,14 @@ describe("when the check cannot reach a conclusion", () => {
 
   it("reports unchecked when the cached keys are unreadable", () => {
     // A corrupted or half-written cache must not be read as a forgery verdict.
-    const corrupt = { keysets: [], mintUrl: MINT } as unknown as KeyChainCache;
-    expect(verify([proof({ dleq: FORGED_DLEQ })], corrupt).status).toBe(
-      "unchecked",
-    );
+    const corrupt = {
+      keysets: null,
+      mintUrl: MINT,
+    } as unknown as KeyChainCache;
+    expect(verify([proof({ dleq: FORGED_DLEQ })], corrupt)).toEqual({
+      status: "unchecked",
+      code: "keys-missing",
+    });
   });
 
   it("skips a proof from a keyset the mint has since rotated away", () => {

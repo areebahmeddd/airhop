@@ -575,6 +575,7 @@ describe("an attachment that cannot be read", () => {
     await Promise.resolve();
 
     expect(useChatStore.getState().channels).not.toContain(DM);
+    expect(useChatStore.getState().messages[DM]).toBeUndefined();
   });
 
   it("posts one line for a burst, not one per packet", async () => {

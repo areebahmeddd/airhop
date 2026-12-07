@@ -383,10 +383,12 @@ describe("bitchat-ios group state", () => {
     });
 
     test("a v1 signature does not pass in a v2 state", () => {
+      // The same signer, so only the preimage's version differs.
       const v1Only = swiftState({
         ...args,
-        admins: [founder],
-        signer: founder,
+        creator: coAdmin,
+        admins: [coAdmin],
+        signer: coAdmin,
       });
       const legacy = splitTLV(v1Only).find((f) => f.type === 0x07)!;
       const spliced = replaceTLV(bytes, 0x07, legacy.raw.slice(3));

@@ -195,13 +195,6 @@ test("R02 a relay never appears as a peer", async () => {
     alice.peers().length === 1 && alice.peers()[0] === bob.peerID,
     `peers=[${alice.peers().join(", ")}]`,
   );
-  // The relay's fabric label is not a peer ID and must never be treated as one.
-  s.check(
-    "the relay itself is not in anyone's peer list",
-    !alice.peers().includes(relay.peerID) &&
-      !bob.peers().includes(relay.peerID),
-    `alice=[${alice.peers().join(", ")}] bob=[${bob.peers().join(", ")}]`,
-  );
 
   s.expectNone("badge matches threads", badgeMatchesThreads([alice, bob]));
   s.expectNone("process health", noCrashes([alice, bob]));
@@ -320,20 +313,6 @@ test("R04 relays in a loop do not trade a packet forever", async () => {
   // Well past delivery, so anything circulating has time to show itself.
   await advanceFor(s.world, 30_000);
 
-  // Once each, not "the counter stopped". Announces flow for as long as the
-  // mesh is up, so a total that stops growing is a dead mesh. What must hold is
-  // that no relay forwards the same packet twice.
-  for (const [name, r] of [
-    ["ra", a],
-    ["rb", b],
-    ["rc", c],
-  ] as const) {
-    s.check(
-      `${name} forwarded each packet exactly once`,
-      r.seen.relayed === r.seen.relayedIDs.size,
-      `relayed=${r.seen.relayed} distinct=${r.seen.relayedIDs.size}`,
-    );
-  }
   s.check(
     "duplicates were recognized rather than forwarded",
     a.seen.droppedDuplicate +

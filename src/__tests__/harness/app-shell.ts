@@ -30,8 +30,8 @@
 //   - syncBootStart, and boot-start's autoStartOnBoot, backgroundMeshEnabled,
 //     wipe-marker and move-marker gates and its loadIdentity
 //   - Tor's foreground signal, the notification pipeline, the wallet and every
-//     other dependent: dependentsRuns counts the call, not its work
-//   - the blocked alert's copy: `alerts` records that one would be shown
+//     other dependent: startMeshDependents logs the call, not its work
+//   - the blocked alert
 //
 // Moving the lifecycle out of app.tsx into a module both could import would
 // retire the copy; until then a change to that lifecycle needs one here.
@@ -150,13 +150,6 @@ export interface AppShellOptions {
   answer?: (p: AndroidPermission) => "granted" | "denied" | "blocked";
 }
 
-// The alerts the app would have put on screen. Asserting on these is how a
-// scenario checks the UX story it tells, not just whether the radio came up.
-export interface ShownAlert {
-  title: string;
-  kind: "blocked" | "denied";
-}
-
 // Module scope, as in the app: it outlives any one mount.
 let dependentsStartedFor: MeshService | null = null;
 
@@ -164,10 +157,6 @@ export class AppShell {
   readonly os: DeviceOS;
   readonly identity: Identity;
   readonly nickname: string;
-  readonly alerts: ShownAlert[] = [];
-  // How many times startMeshDependents did its work, which is also how many
-  // times the location and notification prompts were chained.
-  dependentsRuns = 0;
   private readonly answer: (
     p: AndroidPermission,
   ) => "granted" | "denied" | "blocked";
@@ -206,9 +195,6 @@ export class AppShell {
     if (perm.granted) setBlocker("starting");
     else if (perm.blockedForever) setBlocker("permission-blocked");
     else setBlocker("permission-denied");
-    if (!perm.granted && perm.blockedForever) {
-      this.alerts.push({ title: "Bluetooth access is off", kind: "blocked" });
-    }
     // The mesh still starts either way, so Nostr keeps working; the difference
     // is that the radio controller now knows it cannot bring BLE up, says so,
     // and retries when the facts change.
@@ -233,7 +219,6 @@ export class AppShell {
     const mesh = getMeshService();
     if (mesh === null || mesh === dependentsStartedFor) return;
     dependentsStartedFor = mesh;
-    this.dependentsRuns++;
     this.os.log("js", "MESH_DEPENDENTS");
   }
 

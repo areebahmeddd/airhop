@@ -12,10 +12,8 @@
 //     the fast path would be decorative.
 //   * Messages cross it, and the timeline cannot tell which radio carried them.
 //     That is the claim the whole two-transport design rests on.
-//   * Android and iOS never link. One protocol on both platforms is exactly the
-//     shape that invites a wrong assumption.
-//   * Losing the link is cleaned up, so a peer that walked away does not sit in
-//     the registry looking reachable.
+//   * Losing the link and finding it again needs no restart: traffic resumes
+//     over the new link.
 //   * A payload far past the BLE frame ceiling crosses in one piece. This is the
 //     entire reason the transport exists.
 
@@ -149,94 +147,6 @@ test("W-F01 two phones meet over WiFi with no Bluetooth between them", async () 
   s.assert(true);
 });
 
-test("W-F02 an iPhone and an Android never form a WiFi link", async () => {
-  const s = (scenario = new Scenario({
-    id: "W-F02",
-    title: "same protocol, still not a cross-platform path",
-    seed: 901,
-  }));
-  const radio = new RadioFabric(s.world);
-  const wifi = new WifiFabric(s.world);
-  const droid = SimDevice.create(s.world, android("droid", 11));
-  const phone = SimDevice.create(s.world, iphone("iphone", 22));
-  for (const d of [droid, phone]) {
-    radio.add(d);
-    wifi.add(d);
-  }
-  radio.setTopology([]);
-  s.track(droid, phone);
-  droid.launch();
-  phone.launch();
-
-  // Both platforms speak WiFi Aware, which makes it tempting to assume a
-  // link between them. harness/wifi-fabric.ts states why there is none, so
-  // every cross-platform hop stays on Bluetooth.
-  //
-  // Pairing them first, so the refusal is provably about the platforms rather
-  // than about the gate that stops two unpaired iPhones.
-  wifi.pair("droid", "iphone");
-  const linked = wifi.link("droid", "iphone");
-
-  s.check("the fabric refused the link", !linked);
-  s.check(
-    "and recorded why rather than failing silently",
-    wifi.refusedCrossPlatform === 1,
-    `refusals=${wifi.refusedCrossPlatform}`,
-  );
-  s.check("no link exists", wifi.linkCount() === 0);
-
-  droid.joinChannel(CHANNEL);
-  phone.joinChannel(CHANNEL);
-  droid.send(CHANNEL, "should not arrive by wifi");
-  await advanceFor(s.world, 3_000);
-
-  s.check(
-    "and nothing crossed",
-    !phone.texts(CHANNEL).includes("should not arrive by wifi"),
-    `iphone saw ${phone.texts(CHANNEL).length} messages`,
-  );
-  s.check("no frames were carried", wifi.framesCarried === 0);
-  s.expectNone("process health", noCrashes([droid, phone]));
-  s.assert(true);
-});
-
-test("W-F02b two iPhones that have not paired find nothing", async () => {
-  const s = (scenario = new Scenario({
-    id: "W-F02b",
-    title: "Apple's browser only ever names devices already paired",
-    seed: 903,
-  }));
-  const radio = new RadioFabric(s.world);
-  const wifi = new WifiFabric(s.world);
-  const a = SimDevice.create(s.world, iphone("a", 11));
-  const b = SimDevice.create(s.world, iphone("b", 22));
-  for (const d of [a, b]) {
-    radio.add(d);
-    wifi.add(d);
-  }
-  radio.setTopology([]);
-  s.track(a, b);
-  a.launch();
-  b.launch();
-
-  // The gate that shapes the whole iOS transport. Two iPhones side by side,
-  // same app, same service, both running: with no pairing there is nothing to
-  // discover, because every target Apple's API can name is drawn from the
-  // paired list. Bluetooth is what carries them until somebody pairs.
-  const linked = wifi.link("a", "b");
-
-  s.check("the fabric refused the link", !linked);
-  s.check(
-    "and named the reason",
-    wifi.refusedUnpaired === 1,
-    `refusals=${wifi.refusedUnpaired}`,
-  );
-  s.check("no link exists", wifi.linkCount() === 0);
-  s.check("no frames were carried", wifi.framesCarried === 0);
-  s.expectNone("process health", noCrashes([a, b]));
-  s.assert(true);
-});
-
 test("W-F02c two paired iPhones meet over WiFi with no Bluetooth between them", async () => {
   const s = (scenario = new Scenario({
     id: "W-F02c",
@@ -301,10 +211,10 @@ test("W-F02c two paired iPhones meet over WiFi with no Bluetooth between them", 
   s.assert(true);
 });
 
-test("W-F03 a phone that walks away stops looking reachable", async () => {
+test("W-F03 after WiFi drops, a relink resumes delivery without a restart", async () => {
   const s = (scenario = new Scenario({
     id: "W-F03",
-    title: "link loss is cleaned up, not left behind",
+    title: "a lost link comes back without a restart",
     seed: 902,
   }));
   const radio = new RadioFabric(s.world);

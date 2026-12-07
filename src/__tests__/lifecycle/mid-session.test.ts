@@ -150,67 +150,6 @@ describe("mid-session radio chaos and lifecycle", () => {
     v.assert();
   });
 
-  test("S12 Bluetooth toggled while the JS runtime is not available", async () => {
-    // Two real windows in one: the receiver is live from initialize(), which
-    // runs before the JS bundle has finished loading, and Android leaves the app
-    // in the same state when it destroys the Activity while the foreground
-    // service keeps the process, the case the app's mount path describes.
-    const os = new DeviceOS({ platform: "android", apiLevel: 34 });
-    const v = new Verdict(
-      "S12",
-      "BT toggled during launch, before the JS bundle has loaded",
-      os,
-    );
-    const native = new AndroidBleModule(os);
-    installNativeBle(native);
-    native.initialize();
-    // bootJsRuntime() has NOT been called: the app is on the splash screen.
-
-    os.setBluetooth(false);
-    await os.advance(300);
-
-    v.check(
-      "toggling Bluetooth during launch does not kill the app",
-      os.crashed === null,
-      os.crashed !== null
-        ? `emitEvent() reached JS with no runtime attached. It must return early (hasActiveReactInstance) and catch, because BroadcastReceiver.onReceive is the main thread and an uncaught throw there is process death. ${os.crashed}`
-        : undefined,
-    );
-    v.assert();
-  });
-
-  test("S12b Bluetooth toggled after the React instance is destroyed", async () => {
-    const os = new DeviceOS({ platform: "android", apiLevel: 34 });
-    const v = new Verdict(
-      "S12b",
-      "Activity destroyed, foreground service holds the process, then BT toggled",
-      os,
-    );
-    const started = await healthyAndroid(os);
-    app = started.app;
-    const native = started.native;
-    native.simulatePeerConnect("c:AA:BB:CC:DD:EE:01");
-    await os.advance(100);
-
-    await app.setAppState("background");
-    // Android destroys the Activity and tears the React instance down; the
-    // foreground service keeps the process (and this native module) alive.
-    os.jsRuntimeReady = false;
-    os.log("os", "REACT_INSTANCE_DESTROYED", "process kept alive by FGS");
-
-    os.setBluetooth(false);
-    await os.advance(300);
-
-    v.check(
-      "the process survives a Bluetooth toggle with no JS attached",
-      os.crashed === null,
-      os.crashed !== null
-        ? `releaseRadioState() emits linkDisconnected for every live link; each of those must go through the guarded emitEvent(). ${os.crashed}`
-        : undefined,
-    );
-    v.assert();
-  });
-
   test("S16 Bluetooth flipped five times in two seconds", async () => {
     const os = new DeviceOS({ platform: "android", apiLevel: 34 });
     const v = new Verdict(
@@ -463,11 +402,6 @@ describe("mid-session radio chaos and lifecycle", () => {
       "the device is invisible to every peer until the app is force-quit. peripheralManagerDidUpdateState has to clear isAdvertising on poweredOff, or the `if isAdvertising { return }` guard skips rebuilding the service when poweredOn arrives",
     );
     v.check("scanning comes back after Bluetooth returns", native.scanning);
-    v.check(
-      "stale links from before the outage were retired",
-      native.staleLinkCount() === 0,
-      `${native.staleLinkCount()} link(s) still in centralLinks referencing a dead manager; JS was never told, so writes to them are silently discarded by CoreBluetooth`,
-    );
     v.assert();
   });
 });

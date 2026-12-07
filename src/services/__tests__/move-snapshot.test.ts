@@ -28,11 +28,6 @@ jest.mock("../notification-service", () => ({
 jest.mock("../notification-pipeline", () => ({
   stopNotificationPipeline: jest.fn(),
 }));
-// Flips a native layout flag; what matters here is only that it is asked.
-jest.mock("@i18n", () => ({
-  ...jest.requireActual("@i18n"),
-  applyLayoutDirection: jest.fn(),
-}));
 
 // The same instance keychain.ts imports: the module mapper points both here.
 const secureStore = SecureStore as unknown as { __reset: () => void };

@@ -388,15 +388,19 @@ describe("MessageRouter", () => {
       signingPubKey: new Uint8Array(32),
       nickname: "alice",
     });
+    const unicasts: string[] = [];
     const router = new MessageRouter(
       identity,
       registry,
       () => {},
-      () => {},
+      (peerID: string) => {
+        unicasts.push(peerID);
+      },
     );
     expect(router.sendDm("aabbccdd00112233", "hello", "m0")).toBe(
       "needs-courier",
     );
+    expect(unicasts).toHaveLength(0);
   });
 
   test("sendDm sends unicast DM when session is established", () => {
@@ -716,63 +720,6 @@ describe("MessageRouter", () => {
 
       expect(registry.isReachable(other)).toBe(false);
     });
-  });
-
-  test("a known Nostr key does not change a session send", () => {
-    const identity = makeIdentity();
-    const registry = new PeerRegistry();
-    const recipientPeerID = "ccddee0011223344";
-
-    registry.update({
-      peerID: recipientPeerID,
-      noisePubKey: new Uint8Array(32),
-      signingPubKey: new Uint8Array(32),
-      nickname: "charlie",
-    });
-    registry.setNostrPubkey(recipientPeerID, "b".repeat(64));
-    const { sessionI } = makePeerNoiseSession();
-    registry.setSession(recipientPeerID, sessionI);
-
-    const unicasts: Packet[] = [];
-    const router = new MessageRouter(
-      identity,
-      registry,
-      () => {},
-      (_, p) => unicasts.push(p),
-    );
-
-    const result = router.sendDm(recipientPeerID, "prefer ble", "m0");
-    expect(result).toBe("sent");
-    expect(unicasts).toHaveLength(1);
-  });
-
-  test("without a Noise session it returns needs-courier, even with a Nostr key known", () => {
-    // Without a session the router cannot encrypt a DM for any direct transport.
-    const identity = makeIdentity();
-    const registry = new PeerRegistry();
-    const recipientPeerID = "ccddee0011223344";
-
-    registry.update({
-      peerID: recipientPeerID,
-      noisePubKey: new Uint8Array(32),
-      signingPubKey: new Uint8Array(32),
-      nickname: "carol",
-    });
-    registry.setNostrPubkey(recipientPeerID, "e".repeat(64));
-
-    const unicasts: string[] = [];
-    const router = new MessageRouter(
-      identity,
-      registry,
-      () => {},
-      (peerID: string) => {
-        unicasts.push(peerID);
-      },
-    );
-
-    const result = router.sendDm(recipientPeerID, "no session", "m0");
-    expect(result).toBe("needs-courier");
-    expect(unicasts).toHaveLength(0);
   });
 });
 

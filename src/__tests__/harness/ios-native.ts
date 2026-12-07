@@ -475,14 +475,6 @@ export class IosBleModule implements BleNativeModule {
       });
     });
   }
-
-  staleLinkCount(): number {
-    let stale = 0;
-    for (const [, link] of this.centralLinks) {
-      if (link.generation !== this.os.gattGeneration) stale++;
-    }
-    return stale;
-  }
 }
 
 export { EVT_ADAPTER_STATE, EVT_LINK_CONNECTED, EVT_LINK_DISCONNECTED };
