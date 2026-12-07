@@ -928,7 +928,9 @@ export default function WalletScreen({
 
     let recipientPubkey: string;
     try {
-      if (npubRaw.startsWith("npub")) {
+      // Bech32 is case-insensitive, and an npub copied from a QR code may be all
+      // caps.
+      if (/^npub1/i.test(npubRaw)) {
         const decoded = nip19.decode(npubRaw);
         if (decoded.type !== "npub") throw new Error(t("wallet.zap.not_npub"));
         recipientPubkey = decoded.data;
