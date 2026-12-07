@@ -11,6 +11,7 @@ import {
   Feather,
   type FeatherIconName,
 } from "@react-native-vector-icons/feather/static";
+import { useKeyboardInset } from "@ui/hooks/use-keyboard";
 import {
   BUTTON_HEIGHT,
   DISABLED_OPACITY,
@@ -35,6 +36,7 @@ import React, {
   useRef,
 } from "react";
 import {
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -45,7 +47,6 @@ import {
   type ScrollViewProps,
   type ViewInstance,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { SettingId } from "./settings-index";
 
 // The diameter of an option row's leading dot, named so its radius cannot drift
@@ -63,20 +64,7 @@ const ROW_LABEL_INSET = SETTING_ICON_WIDTH + Spacing.base + Spacing.sm;
 
 export function useSharedStyles() {
   const Colors = useThemeColors();
-  // RN's Modal renders outside the screen's own SafeAreaView, so the sheet's
-  // fixed padding alone leaves a tall sheet's actions under the gesture-nav
-  // bar. The real inset is baked into `sheet` so every bottom sheet clears it.
-  const insets = useSafeAreaInsets();
-  return useMemo(() => {
-    const base = createStyles(Colors);
-    return {
-      ...base,
-      sheet: {
-        ...base.sheet,
-        paddingBottom: base.sheet.paddingBottom + insets.bottom,
-      },
-    };
-  }, [Colors, insets.bottom]);
+  return useMemo(() => createStyles(Colors), [Colors]);
 }
 
 // ---- Search highlight ----
@@ -120,6 +108,11 @@ export function SettingsHighlightProvider({
 // The scroll body every settings screen puts under its header, and the only
 // thing that can scroll a highlighted row into view.
 //
+// A field in it stays above the keyboard. iOS insets the content and scrolls
+// the focused field into view itself. Android draws the keyboard over the
+// edge-to-edge window, so the scroll view is shortened by it instead, and an
+// Android ScrollView scrolls its focused child back on screen when it shrinks.
+//
 // `contentContainerStyle` is excluded: the content box is a real View inside,
 // so passing one would be silently ignored. Every other ScrollView prop
 // passes through, which is how the hub keeps its scroll-position bookkeeping.
@@ -136,6 +129,7 @@ export const SettingsScroll = React.forwardRef<
   const styles = useSharedStyles();
   const scrollRef = useRef<ScrollViewInstance>(null);
   const contentRef = useRef<ViewInstance>(null);
+  const keyboardInset = useKeyboardInset();
 
   const reveal = useCallback((node: ViewInstance) => {
     const content = contentRef.current;
@@ -165,8 +159,13 @@ export const SettingsScroll = React.forwardRef<
           else if (forwardedRef !== null) forwardedRef.current = node;
         }}
         showsVerticalScrollIndicator={false}
+        automaticallyAdjustKeyboardInsets
         contentContainerStyle={fill ? styles.fill : undefined}
         {...scrollProps}
+        style={[
+          scrollProps.style,
+          Platform.OS === "android" && { marginBottom: keyboardInset },
+        ]}
       >
         {/* The content padding rides on a real View rather than
             contentContainerStyle, so rows have an ancestor to measure against.

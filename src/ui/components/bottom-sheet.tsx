@@ -33,7 +33,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
-import { useKeyboardHeight } from "../hooks/use-keyboard";
+import { useKeyboardInset } from "../hooks/use-keyboard";
 import { Duration, Radius, Spacing, useThemeColors } from "../theme";
 import AppModal from "./app-modal";
 
@@ -112,9 +112,13 @@ export default function BottomSheet({
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
   const { height: screenHeight } = useWindowDimensions();
-  const keyboardHeight = useKeyboardHeight();
+  const keyboardInset = useKeyboardInset();
   // A Modal inherits none of the root SafeAreaProvider's padding.
   const insets = useSafeAreaInsets();
+  const bottomClearance = keyboardInset + insets.bottom;
+  // The underlap continues the sheet, so it takes a caller's own color.
+  const surfaceColor =
+    StyleSheet.flatten(sheetStyle)?.backgroundColor ?? Colors.surface;
 
   // Stays mounted through the slide-out after `visible` goes false.
   const [mounted, setMounted] = useState(visible);
@@ -188,7 +192,7 @@ export default function BottomSheet({
     slideOut(true);
   }
 
-  // Closes on a tap only. The scrim is a full-screen Pressable, which fires on
+  // Closes on a tap only. The scrim is a screen-wide Pressable, which fires on
   // release however far the finger slid, even onto the sheet. A press with no
   // coordinates (a screen reader) reads as NaN and closes.
   function handleScrimPress(x: number, y: number): void {
@@ -291,6 +295,22 @@ export default function BottomSheet({
         <View style={styles.handle} />
       )}
       {children}
+      {/* The surface runs on under the home indicator or navigation bar that
+          the root's padding keeps the content clear of, and past the screen's
+          edge so the opening spring's overshoot never shows the scrim. Placed
+          by a point inset: React Native's Yoga resolves a percentage inset on
+          an absolute child against the padded inner height. */}
+      <View
+        style={[
+          styles.underlap,
+          {
+            bottom: -screenHeight,
+            height: screenHeight,
+            backgroundColor: surfaceColor,
+          },
+        ]}
+        pointerEvents="none"
+      />
     </Animated.View>
   );
 
@@ -306,13 +326,11 @@ export default function BottomSheet({
           or Android never delivers it touches. */}
       <GestureHandlerRootView style={styles.flexFill}>
         {/* Padding by the keyboard keeps a text field in any sheet visible.
-            The larger of the two, not the sum: the keyboard covers the
-            navigation bar. */}
+            The Modal draws under the system bars on both platforms, so the
+            bottom inset is added back: useKeyboardInset has taken it out of
+            the iOS keyboard, and Android measures without it. */}
         <View
-          style={[
-            styles.root,
-            { paddingBottom: Math.max(keyboardHeight, insets.bottom) },
-          ]}
+          style={[styles.root, { paddingBottom: bottomClearance }]}
           pointerEvents={closing ? "none" : "auto"}
           // The scrim is no stop for a screen reader (below), so these are how
           // one closes the sheet without a Close button: VoiceOver's two-finger
@@ -329,8 +347,10 @@ export default function BottomSheet({
             ]}
             pointerEvents="none"
           />
+          {/* Stops at the sheet's bottom edge: below it the sheet's surface
+              shows, and a tap there is not a tap on the scrim. */}
           <Pressable
-            style={StyleSheet.absoluteFill}
+            style={[StyleSheet.absoluteFill, { bottom: bottomClearance }]}
             onPressIn={(e) => {
               scrimPressStart.current = {
                 x: e.nativeEvent.pageX,
@@ -340,7 +360,7 @@ export default function BottomSheet({
             onPress={(e) =>
               handleScrimPress(e.nativeEvent.pageX, e.nativeEvent.pageY)
             }
-            // Full screen and first in the tree, so as an element it is where
+            // Large and first in the tree, so as an element it is where
             // VoiceOver lands when the sheet opens, ahead of the sheet itself.
             // A touch target only.
             accessible={false}
@@ -375,6 +395,11 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       backgroundColor: Colors.surface,
       borderTopStartRadius: Radius["2xl"],
       borderTopEndRadius: Radius["2xl"],
+    },
+    underlap: {
+      position: "absolute",
+      start: 0,
+      end: 0,
     },
     handle: {
       width: 36,
