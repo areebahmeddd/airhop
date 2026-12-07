@@ -471,9 +471,10 @@ export class FileTransferService {
     }
 
     // One packet becomes many BLE fragments; a small file may fit in one frame.
+    const encoded = encodePacket(pkt);
     const items: Packet[] =
-      encodePacket(pkt).length > MAX_BLE_FRAME
-        ? fragmentPacket(pkt, this.identity)
+      encoded.length > MAX_BLE_FRAME
+        ? fragmentPacket(pkt, this.identity, encoded)
         : [pkt];
 
     // A counter, not just the clock: two attachments queued in the same

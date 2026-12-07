@@ -364,7 +364,9 @@ export class NostrClient {
           ? (): void => {
               endHeld = true;
               queueMicrotask(() => {
-                if (!endHeld) return;
+                // Closing the pool ends every subscription's backfill, for a
+                // listener that is already gone.
+                if (!endHeld || this.closed) return;
                 endHeld = false;
                 oneose();
               });

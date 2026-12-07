@@ -147,12 +147,14 @@ export interface FragmentIdentity {
 }
 
 // Split `packet` (must be too large to fit in one BLE frame) into fragment
-// packets ready to hand to the FloodRouter.
+// packets ready to hand to the FloodRouter. `data` is the packet's encoding,
+// passed by a caller that already has it so a large file is not compressed
+// twice.
 export function fragmentPacket(
   packet: Packet,
   identity: FragmentIdentity,
+  data: Uint8Array = encodePacket(packet),
 ): Packet[] {
-  const data = encodePacket(packet);
   if (data.length <= MAX_BLE_FRAME) {
     throw new Error("fragmentPacket called on packet that fits in one frame");
   }
@@ -165,7 +167,8 @@ export function fragmentPacket(
   const fragments: Packet[] = [];
 
   for (let i = 0; i < total; i++) {
-    const chunk = data.slice(i * FRAG_DATA_SIZE, (i + 1) * FRAG_DATA_SIZE);
+    // A view: buildFragmentPayload copies it.
+    const chunk = data.subarray(i * FRAG_DATA_SIZE, (i + 1) * FRAG_DATA_SIZE);
     const payload = buildFragmentPayload(
       streamID,
       i,

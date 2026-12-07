@@ -1172,7 +1172,7 @@ export class MeshService {
       const [wifi, lan, ble] = await Promise.all([
         this.links.broadcast(b64, { kind: "wifi" }),
         this.links.broadcast(b64, { kind: "lan" }),
-        this.writeFragments(packet),
+        this.writeFragments(packet, raw),
       ]);
       return wifi || lan || ble;
     };
@@ -1195,7 +1195,7 @@ export class MeshService {
         if (link.kind === "ble") this.floodRouter.originate(packet);
         const raw = encodePacket(packet);
         if (link.kind === "ble" && raw.length > MAX_BLE_FRAME) {
-          return this.writeFragments(packet, link.id);
+          return this.writeFragments(packet, raw, link.id);
         }
         return this.links
           .send(link.id, bytesToBase64(raw), writeTtlMs(packet.type))
@@ -2108,7 +2108,7 @@ export class MeshService {
     const b64 = bytesToBase64(raw);
     void this.links.broadcast(b64, { kind: "wifi", exclude: ingressLinkID });
     void this.links.broadcast(b64, { kind: "lan", exclude: ingressLinkID });
-    void this.writeFragments(relay, undefined, ingressLinkID);
+    void this.writeFragments(relay, raw, undefined, ingressLinkID);
   }
 
   // One packet down one link, cut into fragments when it would overflow a
@@ -2124,7 +2124,7 @@ export class MeshService {
       raw.length > MAX_BLE_FRAME &&
       packet.type !== PacketType.FRAGMENT
     ) {
-      return this.writeFragments(packet, linkID);
+      return this.writeFragments(packet, raw, linkID);
     }
     return this.links
       .send(linkID, bytesToBase64(raw), writeTtlMs(packet.type))
@@ -2173,6 +2173,7 @@ export class MeshService {
   // complete, so the rest would be airtime for nothing.
   private async writeFragments(
     packet: Packet,
+    raw: Uint8Array,
     linkID?: string,
     excludeLinkID?: string,
   ): Promise<boolean> {
@@ -2186,9 +2187,11 @@ export class MeshService {
       0;
     if (linkID === undefined && !anyBluetooth()) return false;
     let delivered = true;
-    const fragments = fragmentPacket(packet, {
-      peerID: bytesToHex(packet.senderID),
-    });
+    const fragments = fragmentPacket(
+      packet,
+      { peerID: bytesToHex(packet.senderID) },
+      raw,
+    );
     for (let i = 0; i < fragments.length; i++) {
       if (i > 0) {
         await new Promise((resolve) =>
