@@ -385,7 +385,7 @@ The `MessageRouter` selects transport in this order:
 
 ### 7.3 Group / Channel Chats
 
-bitchat-ios has one public mesh room (`#mesh`) plus the location channels, and IRC-style commands: `/m` (`/msg`), `/w` (`/who`), `/clear`, `/hug`, `/slap`, `/block`, `/unblock`, `/group`, `/ping`, `/trace`, `/pay`, `/drop` and `/help`. There are no named or password-protected channels. Private groups (`/group`) are sealed to their members and run over the mesh and Nostr. A founder can name co-admins, a roster holds up to 64 members, a member that sees a post from an epoch it holds no key for asks an admin for the current state (a `BCKS1` request inside Noise `0x07`), and photos ride as encrypted Blossom media.
+bitchat-ios has one public mesh room (`#mesh`) plus the location channels, and IRC-style commands: `/m` (`/msg`), `/w` (`/who`), `/clear`, `/hug`, `/slap`, `/block`, `/unblock`, `/group`, `/ping`, `/trace`, `/pay`, `/drop` and `/help`. There are no named or password-protected channels. Private groups (`/group`) are sealed to their members and run over the mesh and Nostr. A creator can name co-admins, a roster holds up to 64 members, a member that sees a post from an epoch it holds no key for asks an admin for the current state (a `BCKS1` request inside Noise `0x07`), and photos ride as encrypted Blossom media.
 
 bitchat-ios also has a bulletin board (packet type `0x23`): signed posts that persist until an author-chosen expiry (1 h, 6 h, 24 h, 7 days or permanent) and spread by gossip sync. An `urgent` tag on a received location note is ignored. It is not in the bitchat-android type registry.
 

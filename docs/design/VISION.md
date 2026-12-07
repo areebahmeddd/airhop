@@ -4,7 +4,7 @@
 
 ## What Is Airhop
 
-Airhop is an iOS and Android app for encrypted peer-to-peer messaging over a Bluetooth mesh, with Nostr for internet reach and Cashu for offline ecash payments.
+Airhop is an iOS and Android app for encrypted peer-to-peer messaging over a Bluetooth mesh, with Nostr for internet reach.
 
 It builds on [bitchat](https://github.com/permissionlesstech/bitchat) and shares its BLE wire protocol, service UUIDs, security model and Nostr transport, so the two apps join one mesh. Airhop adds:
 

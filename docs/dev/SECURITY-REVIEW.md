@@ -32,7 +32,7 @@
 
 **Statuses.** **Fixed**: the defect is closed. **Fixed in part**: the main defect is closed and the entry names what remains. **Accepted**: a deliberate trade-off (section 5). **Open**: unaddressed; the entry says what closes it. **Owner**: a setting or decision outside the repository.
 
-**Threat model.** Anyone in radio range can transmit anything: forge any plaintext header field, replay captured packets, mint unlimited identities, and drop or corrupt what passes through them. They cannot break Ed25519, Noise XX, or SHA-256 preimage resistance.
+**Threat model.** Anyone in radio range can transmit anything: forge any plaintext header field, replay captured packets, mint unlimited identities, and drop or alter what passes through them. They cannot break Ed25519, X25519, ChaCha20-Poly1305, or SHA-256 preimage resistance.
 
 **Ground rules for every fix.** bitchat-ios wire compatibility holds; Airhop-only payloads (the ratchet, the in-session Nostr key, geo contact cards, private channels, device transfer) may change. Existing helpers and installed libraries come first, and a defect upstream gets an upstream report rather than a local reinvention.
 
@@ -482,6 +482,7 @@ Standing decisions: the gitignored release keystore stays where it is; `package.
 | Direct dial on the local network                   | Both     | On a network that filters mDNS, two phones in a session link over Wi-Fi, with the iOS Local Network prompt first        |
 | Shared disappearing timer                          | Both     | A change between two Airhop phones, and with bitchat-ios, where it stays on this phone                                  |
 | Relay sign-in over Tor                             | Both     | Against a relay that requires it, over a real circuit: reads and posts go through, with at most a harmless duplicate    |
+| Live video after a LAN stall                       | Both     | A High stream whose LAN link stalls about 5 s then flushes: the receiver's 3 s burst allowance must not end it          |
 | Tor beside bitchat-ios on 127.0.0.1:39050          | iOS      | With Tor on in both apps, the Tor screen must name the busy port                                                        |
 | Radio events reach JavaScript (NAT-9)              | iOS      | No "Sending `AirhopBLE.linkConnected` with no listeners registered" in the Xcode console                                |
 | iOS video notes labeled `video/mp4` (MED-18)       | iOS      | Whether a QuickTime note that fits plays on bitchat-ios and bitchat-android, or needs a remux                           |
@@ -492,7 +493,6 @@ Standing decisions: the gitignored release keystore stays where it is; `package.
 | Live media after the phone sleeps                  | Android  | A stream that died with the screen off closes within 90 s of waking (the monotonic clock pauses in deep sleep)          |
 | Audio focus during a call                          | Android  | A call arriving while the push-to-talk mic is held                                                                      |
 | Card actions on the lock screen                    | Android  | With the app lock off and the lock screen showing all content: whether Reply and Mark as read run before unlocking      |
-| Live video after a LAN stall                       | Both     | A High stream whose LAN link stalls about 5 s then flushes: the receiver's 3 s burst allowance must not end it          |
 | WebTunnel on iPhone                                | iOS      | A WebTunnel line from bridges.torproject.org connects                                                                   |
 | Relays on iPhone with Tor off                      | iOS      | Nostr relays connect, deliver and reconnect through the native relay socket                                             |
 | A 1 MiB file in a crowd                            | Both     | Count FRAGMENT writes per phone: about 2,245 x (degree - 1) per relay, with no copy relayed twice once a queue backs up |

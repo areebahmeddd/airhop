@@ -536,7 +536,7 @@ A fixed set of people rather than a place. An admin signs a roster and delivers 
 
 - Messages are sealed with ChaCha20-Poly1305 under the current epoch key and broadcast as `0x25`, with group ID and epoch in the clear so relays can carry them. Members are reached over Bluetooth and, when the internet is on, over Nostr: a member with no link gets each message and state there instead, when a route to them is known. A state no relay accepted is kept on disk and published once one does, since an invite may have no other way to its member; a held post lives in memory
 - Rotating the key bumps the epoch; older epochs are refused, except that the previous key opens copies sealed before a rotation for 24 hours, from a sender still on the roster. A post under a newer epoch than the key held (a member back from away hears it through sync before the key update arrives) is held, up to 64 across groups with the one furthest ahead dropped first, and read once that update lands. The member also asks the admins for the current state (a `BCKS1` key-sync request), and an Airhop admin answers one
-- A group pins the founder it was created with, and a state naming a different founder is refused even at a higher epoch. A state is accepted only from its signer, and for a group already held only from an admin pinned for it. Being removed is recorded as leaving at the removal's epoch, so an older key update arriving late is not taken for an invite
+- A group pins its creator, and a state naming a different creator is refused even at a higher epoch. A state is accepted only from its signer, and for a group already held only from an admin pinned for it. Being removed is recorded as leaving at the removal's epoch, so an older key update arriving late is not taken for an invite
 - Live push-to-talk reaches the members in range, one sealed copy each
 
 ### Room messages
@@ -611,7 +611,7 @@ Online, a payment can address a Nostr identity instead of a conversation.
 3. Publish a `kind:9321` to **the recipient's** relays, where they subscribe
 4. The recipient subscribes with `#u` for its own mints, refuses a mint it does not hold and proofs not locked to its key before any request, redeems one event at a time, and never retries an event once refused. One from a blocked sender is redeemed without a notice, so a blocked person cannot make the phone announce them
 
-History stays local in `wallet-store`. Airhop publishes no NIP-60 events. Event fields are in [PROTOCOLS.md section 8](PROTOCOLS.md#8-identity--nostr-constants).
+History stays local in `wallet-store`. Airhop publishes no NIP-60 events, including the redemption record (kind 7376) NIP-61 suggests after a claim. Event fields are in [PROTOCOLS.md section 8](PROTOCOLS.md#8-identity--nostr-constants).
 
 ### Paying a person
 
@@ -970,7 +970,7 @@ Signing keys come in three tiers, strongest first, for every signature check but
 
 | Threat                             | Countermeasure                                                                                                                                                                                                                                                                      |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Traffic analysis (Nostr)           | NIP-17 gift-wrap hides sender, recipient and content from the relay; Tor hides the IP; geohash channels use per-cell keys, though posting links them ([Key pair](#key-pair))                                                                                                        |
+| Traffic analysis (Nostr)           | NIP-17 gift-wrap hides the sender and content from the relay, which sees only the recipient's key; Tor hides the IP; geohash channels use per-cell keys, though posting links them ([Key pair](#key-pair))                                                                          |
 | Relay censorship                   | Several relays are queried in parallel, so any single relay failure is transparent                                                                                                                                                                                                  |
 | Malicious relay injecting messages | A relay cannot produce the sender's signature, and forwarding is separate from delivery                                                                                                                                                                                             |
 | Gateway abuse                      | A gateway publishes only a fresh location-channel note tagged for the carrier's cell, from a depositor whose packet signature verifies, within a per-depositor rate. Every carried event is checked against its own signature, and a bridged row gives way to the signed radio copy |

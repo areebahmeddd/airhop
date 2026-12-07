@@ -50,26 +50,25 @@ What exists, grouped by the milestone that opened each area, is in [PROGRESS.md]
 | ------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | v0.5.0  | Foundation: a BLE mesh between two phones                     | Two phones discover each other and exchange signed announces                                                                                  |
 | v0.6.0  | Core messaging, bitchat wire-compatible                       | Full offline mesh chat, with Airhop to bitchat delivery verified                                                                              |
-| v0.7.0  | Internet bridge and live voice                                | DMs across a city over Nostr, through embedded Arti on both platforms; live push-to-talk over BLE, interoperating with bitchat                |
-| v0.8.0  | Identity and forward secrecy                                  | Double Ratchet passing its tests; courier mail survives the recipient's long-term key leaking; a scanned card is trusted, a linked one is not |
-| v0.9.0  | Two transports beside Bluetooth, one fast, one cross-platform | Attachments over same-platform Wi-Fi Aware; an iPhone and an Android carrying the mesh over shared Wi-Fi with Bluetooth idle                  |
+| v0.7.0  | Internet bridge and live voice                                | DMs across a city over Nostr, through embedded Arti on both platforms. Live push-to-talk over BLE, interoperating with bitchat                |
+| v0.8.0  | Identity and forward secrecy                                  | Double Ratchet passing its tests. Courier mail survives the recipient's long-term key leaking. A scanned card is trusted, a linked one is not |
+| v0.9.0  | Two transports beside Bluetooth, one fast, one cross-platform | Attachments over same-platform Wi-Fi Aware. An iPhone and an Android carrying the mesh over shared Wi-Fi with Bluetooth idle                  |
 | v0.9.5  | Localization, with the compiler enforcing completeness        | Every screen reads from the catalogs, and CI cannot regress it                                                                                |
 | v0.9.6  | A real wallet, not a token viewer                             | Ecash sent and received offline over BLE, topped up and cashed out over Lightning, and rebuilt on a new phone from twelve words               |
 | v1.0.0  | Production UI and public release                              | UI complete, accessibility audited, submitted to both stores                                                                                  |
 
 ### Planned
 
-| Version | Goal                                                         |
-| ------- | ------------------------------------------------------------ |
-| v1.1.0  | Smartwatch companions and relay hardware                     |
-| v1.2.0  | Terminal / CLI, and the toolchain: Expo SDK 59, Cashu TS v5  |
-| v1.3.0  | Web and desktop: a Nostr-only browser client, macOS, Windows |
-| v1.4.0  | Post-quantum DMs: a PQXDH-style handshake                    |
-| v1.5.0  | SDK: the protocol core as a package                          |
-| v1.6.0  | Security hardening: two independent audits                   |
-| v2.0.0  | Flagship interface: the redesign                             |
+| Version | Goal                                                                                           |
+| ------- | ---------------------------------------------------------------------------------------------- |
+| v1.1.0  | Smartwatch companions, relay hardware and a terminal / CLI node                                |
+| v1.2.0  | Upgrades, web and desktop: Expo SDK 59, Cashu TS v5, Airlink, a browser client, macOS, Windows |
+| v1.3.0  | Post-quantum DMs: a PQXDH-style handshake                                                      |
+| v1.4.0  | SDK: the protocol core as a package                                                            |
+| v1.5.0  | Security hardening: two independent audits                                                     |
+| v2.0.0  | Flagship interface: the redesign                                                               |
 
-#### v1.1.0: Smartwatch Companions and Relay Hardware
+#### v1.1.0: Smartwatch Companions, Relay Hardware and Terminal / CLI
 
 ##### Smartwatch Companions
 
@@ -95,8 +94,6 @@ Relay support is specified in [PROTOCOLS.md section 10](../spec/PROTOCOLS.md#10-
 
 **Milestone:** An Airlink node relays between an Airhop phone and a bitchat phone, and two nodes carry traffic over LoRa alone.
 
-#### v1.2.0: Terminal / CLI and Toolchain Upgrade
-
 ##### Terminal / CLI
 
 **Goal:** A headless Node.js node for Linux, Raspberry Pi, or any server.
@@ -111,18 +108,19 @@ A terminal node relays, carries courier mail and bridges to Nostr where phones a
 
 **Milestone:** A Raspberry Pi running Airhop CLI relays BLE packets between two mobile nodes.
 
-##### Toolchain Upgrade
+#### v1.2.0: Upgrades, Web and Desktop
 
-**Goal:** Move to Expo SDK 59 and Cashu TS v5.
+##### Upgrades
+
+**Goal:** Move to Expo SDK 59 and Cashu TS v5, and Airlink to the latest ESP-IDF on more boards.
 
 No protocol change. Cashu TS v5 removes what v4 deprecated, so the wallet moves to the replacements in the same step.
 
 - [ ] Expo SDK 59 and its compatible dependencies, as listed in [ARCHITECTURE.md](../spec/ARCHITECTURE.md#toolchain-versions)
 - [ ] Cashu TS v5, with every deprecated v4 call replaced
+- [ ] Airlink on the latest ESP-IDF, with support for more boards
 
-**Milestone:** The app ships on Expo SDK 59 and Cashu TS v5, and a wallet restored from twelve words still holds its balance.
-
-#### v1.3.0: Web and Desktop
+**Milestone:** The app ships on Expo SDK 59 and Cashu TS v5, a wallet restored from twelve words still holds its balance, and Airlink builds on the latest ESP-IDF.
 
 ##### Web
 
@@ -152,7 +150,7 @@ The iOS app already runs on Apple silicon Macs, as an iPad app or through Mac Ca
 
 **Milestone:** A Mac joins the BLE mesh alongside iOS and Android peers, and the Windows target is scoped.
 
-#### v1.4.0: Post-Quantum Key Agreement
+#### v1.3.0: Post-Quantum Key Agreement
 
 **Goal:** Keep recorded direct messages safe from a future quantum computer.
 
@@ -163,7 +161,7 @@ Every DM key comes from X25519, which a large enough quantum computer would brea
 
 Out of scope: signatures, since a forged Ed25519 signature needs a quantum computer at the moment of forging and recorded traffic gives it nothing, and Signal's Triple Ratchet ([SPQR](https://signal.org/blog/spqr/)), which keeps adding ML-KEM secrets as a conversation runs at a cost in bytes on every message.
 
-- [ ] ML-KEM-768 through [`@noble/post-quantum`](https://github.com/paulmillr/noble-post-quantum), added to the crypto allow-list in [AGENTS.md](../../AGENTS.md) and covered by the v1.6.0 audit
+- [ ] ML-KEM-768 through [`@noble/post-quantum`](https://github.com/paulmillr/noble-post-quantum), added to the crypto allow-list in [AGENTS.md](../../AGENTS.md) and covered by the v1.5.0 audit
 - [ ] Live DMs: the exchange inside the Noise session, gated on the new capability bit, its secret mixed into the ratchet seed
 - [ ] Mail: ML-KEM prekeys for internet DMs and courier envelopes, with the bundle and envelope sizes measured against Bluetooth and the LoRa trunk
 - [ ] FIPS 203 test vectors, and the exchange timed on the oldest supported phone
@@ -171,11 +169,11 @@ Out of scope: signatures, since a forged Ed25519 signature needs a quantum compu
 
 **Milestone:** Two Airhop phones finish a hybrid X25519 and ML-KEM-768 DM session over Bluetooth and exchange courier mail sealed under both, and a bitchat phone still talks to both.
 
-#### v1.5.0: SDK
+#### v1.4.0: SDK
 
 **Goal:** Publish the protocol core as a versioned package.
 
-Since v1.2.0 the engine lives in `src/core/`, so it can ship on its own, and shipping it before v1.6.0 puts its public API inside the audit. It lets developers build bitchat-compatible apps without reimplementing Noise XX, the GCS gossip filter, Double Ratchet, or the packet codec. Other languages implement the protocol natively against the spec and its vectors rather than wrapping this one, since TypeScript does not compile to WebAssembly.
+Since v1.1.0 the engine lives in `src/core/`, so it can ship on its own, and shipping it before v1.5.0 puts its public API inside the audit. It lets developers build bitchat-compatible apps without reimplementing Noise XX, the GCS gossip filter, Double Ratchet, or the packet codec. Other languages implement the protocol natively against the spec and its vectors rather than wrapping this one, since TypeScript does not compile to WebAssembly.
 
 ##### SDK Packages
 
@@ -195,11 +193,11 @@ Since v1.2.0 the engine lives in `src/core/`, so it can ship on its own, and shi
 
 **Milestone:** `@airhop/core` published on npm, and a third-party app built on it joins the mesh. Two reference custom builds ship.
 
-#### v1.6.0: Security Hardening
+#### v1.5.0: Security Hardening
 
 **Goal:** Independent verification of every security guarantee before the v2.0.0 flagship release.
 
-This phase exists because cryptographic correctness cannot be self-certified. The Noise XX state machine, the Double Ratchet's steps, key storage boundaries, and packet signing paths all require external eyes before Airhop can be recommended for high-risk use. The v1.5.0 SDK packages are included in the audit scope, because a public API that ships without independent review is a liability for every downstream developer building on it. [OTF's Security Lab](https://www.opentech.fund/labs/security-lab/) funds audits of internet freedom tools and publishes the reports.
+This phase exists because cryptographic correctness cannot be self-certified. The Noise XX state machine, the Double Ratchet's steps, key storage boundaries, and packet signing paths all require external eyes before Airhop can be recommended for high-risk use. The v1.4.0 SDK packages are included in the audit scope, because a public API that ships without independent review is a liability for every downstream developer building on it. [OTF's Security Lab](https://www.opentech.fund/labs/security-lab/) funds audits of internet freedom tools and publishes the reports.
 
 - [ ] Engage a third-party security firm (Cure53 or equivalent) for a full cryptographic audit covering `src/core/crypto/`, packet signing, key storage, the post-quantum exchange, the wallet, and the public API surface of `@airhop/core`
 - [ ] Engage a second independent auditor for the BLE mesh layer, Nostr bridge, device transfer, Tor integration, and `@airhop/ble`
@@ -262,7 +260,7 @@ Private communication should be understandable, not merely trusted. v2.0.0 redes
 
 - **Probability:** Low to medium. Noise, the Double Ratchet and packet signing pass their tests and a full internal security review, but nobody outside the project has audited them.
 - **Impact:** A subtle state-machine error could leak keys or break interop, and Airhop cannot yet be recommended for high-risk use.
-- **Mitigation:** Reference vectors where bitchat or the specs publish them, adversarial scenarios in the simulation ([SECURITY-REVIEW.md](../dev/SECURITY-REVIEW.md#2-executive-summary)), and two independent audits in [v1.6.0](#v160-security-hardening).
+- **Mitigation:** Reference vectors where bitchat or the specs publish them, adversarial scenarios in the simulation ([SECURITY-REVIEW.md](../dev/SECURITY-REVIEW.md#2-executive-summary)), and two independent audits in [v1.5.0](#v150-security-hardening).
 
 ## 4. Porting From bitchat
 
