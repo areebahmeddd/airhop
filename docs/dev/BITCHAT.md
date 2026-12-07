@@ -2,9 +2,9 @@
 
 How the bitchat apps work, for Airhop contributors who need to match or compare against them. Everything here describes bitchat, not Airhop: for Airhop's own design see [ARCHITECTURE.md](../spec/ARCHITECTURE.md), and for its wire constants [PROTOCOLS.md](../spec/PROTOCOLS.md). Where bitchat-ios and bitchat-android disagree on a wire detail, bitchat-ios is the source of truth.
 
-**Checked against:** bitchat-ios 2.1.3 and bitchat-android 2.2.0  
+**Checked against:** bitchat-ios 2.2.0 and bitchat-android 2.2.0  
 **Scope:** bitchat-ios, bitchat-android, and the georelays toolchain  
-**Whitepaper:** version 2.0 (July 6, 2026), `WHITEPAPER.md` in the bitchat-ios repository
+**Whitepaper:** version 2.2.0 (December 2026), `WHITEPAPER.md` in the bitchat-ios repository
 
 ## Table of Contents
 

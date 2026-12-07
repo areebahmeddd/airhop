@@ -65,7 +65,7 @@ Read the [Airhop whitepaper](https://areeb.dev/airhop-whitepaper.pdf) for the fu
 |                   | Public channels           | IRC-style group chat rooms anyone nearby can join                                                                                                       |
 |                   | Location channels         | Public rooms scoped to a geohash cell, from a block to a region, bridged over the internet. Jump to any cell to read a place you are not in             |
 |                   | Bulletin board            | Signed notices that outlive chat: pin a post to your mesh or location for 1 to 7 days, with urgent flags                                                |
-|                   | Ring                      | Ring a contact in range when a message may sit unseen: their phone rings for 45 seconds or until they look, and only contacts they allow can ring       |
+|                   | Ring                      | Ring a nearby contact's phone when a message can't wait                                                                                                 |
 | 📎 **Sharing**    | Photos & videos           | Send photos and videos over the mesh. Photos support PNG, JPEG, GIF and WebP up to 512 KiB; videos support MP4 and MOV up to 1 MiB                      |
 |                   | Voice notes               | Send a recorded voice note over the mesh in AAC, 16 kHz mono, up to 512 KiB                                                                             |
 |                   | Live voice                | Hold the mic to talk to people in range, walkie-talkie style; recordings land in chat as voice notes                                                    |
@@ -267,11 +267,11 @@ cd .. && npm run android
 
 Airhop would not exist without the work of the bitchat community. Thank you to everyone who built the foundation this project stands on. Their work is released into the public domain under the [Unlicense](https://github.com/permissionlesstech/bitchat/blob/main/LICENSE).
 
-| Person                                          | Contribution                                                        |
-| ----------------------------------------------- | ------------------------------------------------------------------- |
-| [jackjackbits](https://github.com/jackjackbits) | Created bitchat-ios, designed the BLE mesh protocol and wire format |
-| [callebtc](https://github.com/callebtc)         | Lead on bitchat-android, author of the Cashu ecash protocol         |
-| [Nadim Kobeissi](https://github.com/mimoo)      | Noise Protocol implementation in bitchat                            |
+| Person                                             | Contribution                                                        |
+| -------------------------------------------------- | ------------------------------------------------------------------- |
+| [Jack Dorsey](https://github.com/jackjackbits)     | Created bitchat-ios, designed the BLE mesh protocol and wire format |
+| [Calle](https://github.com/callebtc)               | Lead on bitchat-android, author of the Cashu ecash protocol         |
+| [Nadim Kobeissi](https://github.com/nadimkobeissi) | Noise Protocol implementation in bitchat                            |
 
 ## Support
 
