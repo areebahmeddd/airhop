@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "完了",
   "common.continue": "続ける",
   "common.try_again": "もう一度試す",
+  "common.camera_failed": "カメラを開けませんでした",
   "common.add": "追加",
   "common.remove": "取り除く",
   "common.delete": "削除",
@@ -821,7 +822,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "マイク",
   "chat.live_video.no_sound": "音声なし",
   "chat.live_video.flip": "カメラを切り替え",
-  "chat.live_video.camera_failed": "カメラを開けませんでした",
   "chat.live_video.camera_lost": "カメラが停止したため、配信を終了しました",
   "chat.live_video.failed": "ライブ配信を開始できませんでした",
   "chat.live_video.kept_here":

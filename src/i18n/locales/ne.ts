@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "भयो",
   "common.continue": "जारी राख्नुहोस्",
   "common.try_again": "फेरि प्रयास गर्नुहोस्",
+  "common.camera_failed": "क्यामेरा खोल्न सकिएन",
   "common.add": "थप्नुहोस्",
   "common.remove": "हटाउनुहोस्",
   "common.delete": "मेटाउनुहोस्",
@@ -794,7 +795,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "माइक्रोफोन",
   "chat.live_video.no_sound": "आवाज छैन",
   "chat.live_video.flip": "क्यामेरा बदल्नुहोस्",
-  "chat.live_video.camera_failed": "क्यामेरा खोल्न सकिएन",
   "chat.live_video.camera_lost": "क्यामेरा रोकियो, त्यसैले स्ट्रिम सकियो",
   "chat.live_video.failed": "लाइभ जान सकिएन",
   "chat.live_video.kept_here":

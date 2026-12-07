@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "تم",
   "common.continue": "متابعة",
   "common.try_again": "حاول مرة أخرى",
+  "common.camera_failed": "تعذّر فتح الكاميرا",
   "common.add": "إضافة",
   "common.remove": "إزالة",
   "common.delete": "حذف",
@@ -800,7 +801,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "الميكروفون",
   "chat.live_video.no_sound": "بلا صوت",
   "chat.live_video.flip": "تبديل الكاميرا",
-  "chat.live_video.camera_failed": "تعذّر فتح الكاميرا",
   "chat.live_video.camera_lost": "توقفت الكاميرا، فانتهى البث",
   "chat.live_video.failed": "تعذّر بدء البث المباشر",
   "chat.live_video.kept_here":

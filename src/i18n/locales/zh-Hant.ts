@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "完成",
   "common.continue": "繼續",
   "common.try_again": "再試一次",
+  "common.camera_failed": "無法開啟相機",
   "common.add": "新增",
   "common.remove": "移除",
   "common.delete": "刪除",
@@ -775,7 +776,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "麥克風",
   "chat.live_video.no_sound": "無聲",
   "chat.live_video.flip": "切換相機",
-  "chat.live_video.camera_failed": "無法開啟相機",
   "chat.live_video.camera_lost": "相機已停止，直播已結束",
   "chat.live_video.failed": "無法開始直播",
   "chat.live_video.kept_here":

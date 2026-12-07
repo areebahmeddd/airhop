@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "მზადაა",
   "common.continue": "გაგრძელება",
   "common.try_again": "ხელახლა ცდა",
+  "common.camera_failed": "კამერის გახსნა ვერ მოხერხდა",
   "common.add": "დამატება",
   "common.remove": "მოცილება",
   "common.delete": "წაშლა",
@@ -829,7 +830,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "მიკროფონი",
   "chat.live_video.no_sound": "ხმის გარეშე",
   "chat.live_video.flip": "კამერის შეცვლა",
-  "chat.live_video.camera_failed": "კამერის გახსნა ვერ მოხერხდა",
   "chat.live_video.camera_lost": "კამერა გაჩერდა, ამიტომ ეთერი დასრულდა",
   "chat.live_video.failed": "ეთერში გასვლა ვერ მოხერხდა",
   "chat.live_video.kept_here":

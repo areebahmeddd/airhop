@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "ተጠናቋል",
   "common.continue": "ቀጥል",
   "common.try_again": "እንደገና ሞክር",
+  "common.camera_failed": "ካሜራውን መክፈት አልተቻለም",
   "common.add": "ጨምር",
   "common.remove": "አስወግድ",
   "common.delete": "አጥፋ",
@@ -773,7 +774,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "ማይክሮፎን",
   "chat.live_video.no_sound": "ድምፅ የለም",
   "chat.live_video.flip": "ካሜራ ቀይር",
-  "chat.live_video.camera_failed": "ካሜራውን መክፈት አልተቻለም",
   "chat.live_video.camera_lost": "ካሜራው ቆሟል፣ ስለዚህ ስርጭቱ አብቅቷል",
   "chat.live_video.failed": "በቀጥታ መልቀቅ አልተቻለም",
   "chat.live_video.kept_here":

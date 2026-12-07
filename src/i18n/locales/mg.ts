@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Vita",
   "common.continue": "Tohizo",
   "common.try_again": "Andramo indray",
+  "common.camera_failed": "Tsy nety nisokatra ny fakantsary",
   "common.add": "Ampio",
   "common.remove": "Esory",
   "common.delete": "Fafao",
@@ -849,7 +850,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Mikrô",
   "chat.live_video.no_sound": "Tsy misy feo",
   "chat.live_video.flip": "Ovay ny fakantsary",
-  "chat.live_video.camera_failed": "Tsy nety nisokatra ny fakantsary",
   "chat.live_video.camera_lost":
     "Nijanona ny fakantsary, ka tapitra ny fandefasana",
   "chat.live_video.failed": "Tsy nety nandefa mivantana",

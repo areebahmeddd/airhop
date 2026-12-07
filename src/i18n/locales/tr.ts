@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Bitti",
   "common.continue": "Devam",
   "common.try_again": "Yeniden dene",
+  "common.camera_failed": "Kamera açılamadı",
   "common.add": "Ekle",
   "common.remove": "Kaldır",
   "common.delete": "Sil",
@@ -830,7 +831,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Mikrofon",
   "chat.live_video.no_sound": "Ses yok",
   "chat.live_video.flip": "Kamerayı değiştir",
-  "chat.live_video.camera_failed": "Kamera açılamadı",
   "chat.live_video.camera_lost": "Kamera durdu, bu yüzden yayın bitti",
   "chat.live_video.failed": "Canlı yayına geçilemedi",
   "chat.live_video.kept_here":

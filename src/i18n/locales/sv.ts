@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Klar",
   "common.continue": "Fortsätt",
   "common.try_again": "Försök igen",
+  "common.camera_failed": "Kunde inte öppna kameran",
   "common.add": "Lägg till",
   "common.remove": "Ta bort",
   "common.delete": "Radera",
@@ -826,7 +827,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Mikrofon",
   "chat.live_video.no_sound": "Inget ljud",
   "chat.live_video.flip": "Byt kamera",
-  "chat.live_video.camera_failed": "Kunde inte öppna kameran",
   "chat.live_video.camera_lost": "Kameran stannade, så sändningen avslutades",
   "chat.live_video.failed": "Kunde inte sända live",
   "chat.live_video.kept_here":

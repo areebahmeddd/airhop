@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "முடிந்தது",
   "common.continue": "தொடர்",
   "common.try_again": "மீண்டும் முயலுங்கள்",
+  "common.camera_failed": "கேமராவைத் திறக்க முடியவில்லை",
   "common.add": "சேர்",
   "common.remove": "அகற்று",
   "common.delete": "நீக்கு",
@@ -826,7 +827,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "மைக்ரோஃபோன்",
   "chat.live_video.no_sound": "ஒலி இல்லை",
   "chat.live_video.flip": "கேமராவை மாற்று",
-  "chat.live_video.camera_failed": "கேமராவைத் திறக்க முடியவில்லை",
   "chat.live_video.camera_lost": "கேமரா நின்றதால் நேரலை முடிந்தது",
   "chat.live_video.failed": "நேரலைக்குச் செல்ல முடியவில்லை",
   "chat.live_video.kept_here":

@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "انجام شد",
   "common.continue": "ادامه",
   "common.try_again": "دوباره تلاش کنید",
+  "common.camera_failed": "دوربین باز نشد",
   "common.add": "افزودن",
   "common.remove": "برداشتن",
   "common.delete": "حذف",
@@ -818,7 +819,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "میکروفون",
   "chat.live_video.no_sound": "بدون صدا",
   "chat.live_video.flip": "تعویض دوربین",
-  "chat.live_video.camera_failed": "دوربین باز نشد",
   "chat.live_video.camera_lost": "دوربین متوقف شد، پس پخش تمام شد",
   "chat.live_video.failed": "پخش زنده شروع نشد",
   "chat.live_video.kept_here":

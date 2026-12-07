@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Готово",
   "common.continue": "Продолжить",
   "common.try_again": "Попробовать снова",
+  "common.camera_failed": "Не удалось открыть камеру",
   "common.add": "Добавить",
   "common.remove": "Убрать",
   "common.delete": "Удалить",
@@ -830,7 +831,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Микрофон",
   "chat.live_video.no_sound": "Без звука",
   "chat.live_video.flip": "Сменить камеру",
-  "chat.live_video.camera_failed": "Не удалось открыть камеру",
   "chat.live_video.camera_lost": "Камера остановилась, поэтому эфир завершён",
   "chat.live_video.failed": "Не удалось начать эфир",
   "chat.live_video.kept_here":

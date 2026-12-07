@@ -103,6 +103,7 @@ export default function TransferOutFlow({
   const [modalOpen, setModalOpen] = useState(false);
   const [stage, setStage] = useState<Stage>({ kind: "scan" });
   const [wrongCode, setWrongCode] = useState(false);
+  const [cameraFailed, setCameraFailed] = useState(false);
   const [showPermissionHint, setShowPermissionHint] = useState(false);
   const scannedRef = useRef(false);
   const senderRef = useRef<MoveSender | null>(null);
@@ -176,6 +177,7 @@ export default function TransferOutFlow({
     senderRef.current = null;
     resolved.current = false;
     setWrongCode(false);
+    setCameraFailed(false);
     setStage({ kind: "scan" });
   }
 
@@ -315,7 +317,7 @@ export default function TransferOutFlow({
   const cameraGranted = permission?.granted === true;
   // Refused, not merely unanswered: "undetermined" is the prompt still showing.
   const cameraDenied = permission?.status === "denied";
-  const scanning = stage.kind === "scan" && cameraGranted;
+  const scanning = stage.kind === "scan" && cameraGranted && !cameraFailed;
 
   function renderSheet(): React.JSX.Element {
     return (
@@ -645,6 +647,21 @@ export default function TransferOutFlow({
         actions: <TextButton label={T("common.close")} onPress={closeModal} />,
       });
     }
+    if (cameraFailed) {
+      return renderPanel({
+        icon: "camera-off",
+        title: T("common.camera_failed"),
+        actions: (
+          <>
+            <PrimaryButton
+              label={T("common.try_again")}
+              onPress={() => setCameraFailed(false)}
+            />
+            <TextButton label={T("common.close")} onPress={closeModal} />
+          </>
+        ),
+      });
+    }
     // White on a dark scrim over the camera in either theme, like every scanner.
     return (
       <SafeAreaView style={styles.scanChrome}>
@@ -689,9 +706,11 @@ export default function TransferOutFlow({
           ? T("contacts.verify.camera_off")
           : !cameraGranted
             ? T("contacts.verify.waiting_camera")
-            : wrongCode
-              ? T("settings.transfer.wrong_code")
-              : null;
+            : cameraFailed
+              ? T("common.camera_failed")
+              : wrongCode
+                ? T("settings.transfer.wrong_code")
+                : null;
   // The sending percentage is one phase, announced once rather than per step.
   const sending = stage.kind === "run" && stage.state.phase === "sending";
   // Silent while the modal is shut, though its body still renders. The trigger
@@ -718,6 +737,7 @@ export default function TransferOutFlow({
               facing="back"
               barcodeScannerSettings={{ barcodeTypes: ["qr"] }}
               onBarcodeScanned={(r) => handleScanned(r.data)}
+              onMountError={() => setCameraFailed(true)}
             />
           ) : null}
           {renderModalBody()}

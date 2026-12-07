@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "완료",
   "common.continue": "계속",
   "common.try_again": "다시 시도",
+  "common.camera_failed": "카메라를 열 수 없습니다",
   "common.add": "추가",
   "common.remove": "제거",
   "common.delete": "삭제",
@@ -814,7 +815,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "마이크",
   "chat.live_video.no_sound": "소리 없음",
   "chat.live_video.flip": "카메라 전환",
-  "chat.live_video.camera_failed": "카메라를 열 수 없습니다",
   "chat.live_video.camera_lost": "카메라가 멈춰 스트리밍이 종료되었습니다",
   "chat.live_video.failed": "라이브를 시작할 수 없습니다",
   "chat.live_video.kept_here":

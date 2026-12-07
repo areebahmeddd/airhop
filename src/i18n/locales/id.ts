@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Selesai",
   "common.continue": "Lanjut",
   "common.try_again": "Coba lagi",
+  "common.camera_failed": "Tidak bisa membuka kamera",
   "common.add": "Tambah",
   "common.remove": "Singkirkan",
   "common.delete": "Hapus",
@@ -836,7 +837,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Mikrofon",
   "chat.live_video.no_sound": "Tanpa suara",
   "chat.live_video.flip": "Ganti kamera",
-  "chat.live_video.camera_failed": "Tidak bisa membuka kamera",
   "chat.live_video.camera_lost": "Kamera berhenti, jadi siaran berakhir",
   "chat.live_video.failed": "Tidak bisa siaran langsung",
   "chat.live_video.kept_here":

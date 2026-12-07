@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "ပြီးပါပြီ",
   "common.continue": "ဆက်လုပ်ပါ",
   "common.try_again": "ထပ်စမ်းကြည့်ပါ",
+  "common.camera_failed": "ကင်မရာကို ဖွင့်၍မရပါ",
   "common.add": "ထည့်ပါ",
   "common.remove": "ဖယ်ရှားပါ",
   "common.delete": "ဖျက်ပါ",
@@ -795,7 +796,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "မိုက်ခရိုဖုန်း",
   "chat.live_video.no_sound": "အသံမပါ",
   "chat.live_video.flip": "ကင်မရာပြောင်းရန်",
-  "chat.live_video.camera_failed": "ကင်မရာကို ဖွင့်၍မရပါ",
   "chat.live_video.camera_lost": "ကင်မရာ ရပ်သွားသဖြင့် ထုတ်လွှင့်မှု ပြီးဆုံးသွားသည်",
   "chat.live_video.failed": "တိုက်ရိုက်ထုတ်လွှင့်၍ မရပါ",
   "chat.live_video.kept_here":

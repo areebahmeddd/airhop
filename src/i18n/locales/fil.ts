@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Tapos na",
   "common.continue": "Magpatuloy",
   "common.try_again": "Subukan ulit",
+  "common.camera_failed": "Hindi mabuksan ang camera",
   "common.add": "Idagdag",
   "common.remove": "Alisin",
   "common.delete": "Burahin",
@@ -855,7 +856,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Mikropono",
   "chat.live_video.no_sound": "Walang tunog",
   "chat.live_video.flip": "Palitan ang camera",
-  "chat.live_video.camera_failed": "Hindi mabuksan ang camera",
   "chat.live_video.camera_lost": "Huminto ang camera, kaya natapos ang stream",
   "chat.live_video.failed": "Hindi makapag-live",
   "chat.live_video.kept_here":

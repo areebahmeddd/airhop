@@ -174,7 +174,7 @@ export default function LiveVideoStudio({
       })
       .catch(() => {
         if (canceled) return;
-        callbacks.current.onToast(t("chat.live_video.camera_failed"));
+        callbacks.current.onToast(t("common.camera_failed"));
         callbacks.current.onClose();
       });
     return () => {

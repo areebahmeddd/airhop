@@ -54,6 +54,7 @@ export const strings = {
   "common.done": "Done",
   "common.continue": "Continue",
   "common.try_again": "Try again",
+  "common.camera_failed": "Couldn’t open the camera",
   "common.add": "Add",
   "common.remove": "Remove",
   "common.delete": "Delete",
@@ -855,7 +856,6 @@ export const strings = {
   "chat.live_video.mic": "Microphone",
   "chat.live_video.no_sound": "No sound",
   "chat.live_video.flip": "Switch camera",
-  "chat.live_video.camera_failed": "Couldn’t open the camera",
   "chat.live_video.camera_lost": "The camera stopped, so the stream ended",
   "chat.live_video.failed": "Couldn’t go live",
   "chat.live_video.kept_here":

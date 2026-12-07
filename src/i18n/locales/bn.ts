@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "হয়ে গেছে",
   "common.continue": "চালিয়ে যান",
   "common.try_again": "আবার চেষ্টা করুন",
+  "common.camera_failed": "ক্যামেরা খোলা যায়নি",
   "common.add": "যোগ করুন",
   "common.remove": "সরান",
   "common.delete": "মুছুন",
@@ -808,7 +809,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "মাইক্রোফোন",
   "chat.live_video.no_sound": "শব্দ নেই",
   "chat.live_video.flip": "ক্যামেরা বদলান",
-  "chat.live_video.camera_failed": "ক্যামেরা খোলা যায়নি",
   "chat.live_video.camera_lost": "ক্যামেরা থেমে গেছে, তাই স্ট্রিম শেষ হয়েছে",
   "chat.live_video.failed": "লাইভে যাওয়া যায়নি",
   "chat.live_video.kept_here":

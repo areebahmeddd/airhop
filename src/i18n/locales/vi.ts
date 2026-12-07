@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Xong",
   "common.continue": "Tiếp tục",
   "common.try_again": "Thử lại",
+  "common.camera_failed": "Không mở được camera",
   "common.add": "Thêm",
   "common.remove": "Gỡ",
   "common.delete": "Xóa",
@@ -818,7 +819,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Micrô",
   "chat.live_video.no_sound": "Không có âm thanh",
   "chat.live_video.flip": "Đổi camera",
-  "chat.live_video.camera_failed": "Không mở được camera",
   "chat.live_video.camera_lost": "Camera đã dừng nên buổi phát đã kết thúc",
   "chat.live_video.failed": "Không thể phát trực tiếp",
   "chat.live_video.kept_here":
