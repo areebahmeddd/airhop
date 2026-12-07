@@ -1,28 +1,28 @@
 {
   "files": {
     "android/app/libs/IPtProxy.aar": "df66f1700a90693f37b4349ada0c4c35a921a6a2e1f451b0e453eaffb36dbcbc",
-    "android/app/src/main/jniLibs/arm64-v8a/libarti_airhop.so": "4bfac1d817c8c863b1efa9670ba7f69c97ac3a055c0d7fd41496698805de4133",
-    "android/app/src/main/jniLibs/armeabi-v7a/libarti_airhop.so": "a6bffe128a5f6290e4fa620910181d7f416510108de5f890ee6d29ba3454f3e0",
-    "android/app/src/main/jniLibs/x86_64/libarti_airhop.so": "32b309f984f6bc5179a3e77f9c06118a48d1e0e1ec59fb7dd7a3c1b8c3544e38",
+    "android/app/src/main/jniLibs/arm64-v8a/libarti_airhop.so": "5c9260d1f743fbf58ccc176186c2dcb13c48682b5b76c7e9507ad156ac40b4bc",
+    "android/app/src/main/jniLibs/armeabi-v7a/libarti_airhop.so": "b6ecec58aa10f6609fc6b12715a198b7f98b0c31d23f50cc7df1ec70fbc9523f",
+    "android/app/src/main/jniLibs/x86_64/libarti_airhop.so": "a0769073b29054fda508592a6ea3c1edbe53b7805172dbebdeda6f0106db892f",
     "ios/Frameworks/IPtProxy.xcframework/Info.plist": "1877f83f6109128173ad71aa232792b5b79fae059b5db0934b8609326647e35c",
     "ios/Frameworks/IPtProxy.xcframework/ios-arm64/IPtProxy.framework/Headers/IPtProxy.h": "c6a68ea0f813315dae83ba6db40d9c8ad586a9f1491cd7e323132855fcdf444c",
     "ios/Frameworks/IPtProxy.xcframework/ios-arm64/IPtProxy.framework/Headers/IPtProxy.objc.h": "25504bcee63a13362a12726cf01f625fdaff0858a4bcb6cc13f1297e1c35ed8e",
     "ios/Frameworks/IPtProxy.xcframework/ios-arm64/IPtProxy.framework/Headers/Universe.objc.h": "61b1a0cd75801d2d8d1d82ef2accda4477966c691795473d696e45de05fcbc7b",
     "ios/Frameworks/IPtProxy.xcframework/ios-arm64/IPtProxy.framework/Headers/ref.h": "d76b969941e61d61551ae1e6b7ddc674ac898d422f28cb5dbf8d640ba2ae8df6",
-    "ios/Frameworks/IPtProxy.xcframework/ios-arm64/IPtProxy.framework/IPtProxy": "a882d328f17832ae5afc9abf63dbefb80f8b9d376de172cb612dd7f0192f419d",
-    "ios/Frameworks/IPtProxy.xcframework/ios-arm64/IPtProxy.framework/Info.plist": "4ea1c5263bf124207ee35d22eb1000911384352e494418be7e9c6df62aa1c69a",
+    "ios/Frameworks/IPtProxy.xcframework/ios-arm64/IPtProxy.framework/IPtProxy": "442174cdc9425be2fb5fdd13b0a88cebf1c430d9df1d1b558e10e08825713c41",
+    "ios/Frameworks/IPtProxy.xcframework/ios-arm64/IPtProxy.framework/Info.plist": "d3598acc03e94f95e80599178e7e7f6923c20df8fdcb355d1f9580baf340dbcb",
     "ios/Frameworks/IPtProxy.xcframework/ios-arm64/IPtProxy.framework/Modules/module.modulemap": "c0c22353bf8b5c33a49d002c12ab0d39bd8daad8bc957c2a90435f9ebb630613",
     "ios/Frameworks/IPtProxy.xcframework/ios-arm64_x86_64-simulator/IPtProxy.framework/Headers/IPtProxy.h": "c6a68ea0f813315dae83ba6db40d9c8ad586a9f1491cd7e323132855fcdf444c",
     "ios/Frameworks/IPtProxy.xcframework/ios-arm64_x86_64-simulator/IPtProxy.framework/Headers/IPtProxy.objc.h": "25504bcee63a13362a12726cf01f625fdaff0858a4bcb6cc13f1297e1c35ed8e",
     "ios/Frameworks/IPtProxy.xcframework/ios-arm64_x86_64-simulator/IPtProxy.framework/Headers/Universe.objc.h": "61b1a0cd75801d2d8d1d82ef2accda4477966c691795473d696e45de05fcbc7b",
     "ios/Frameworks/IPtProxy.xcframework/ios-arm64_x86_64-simulator/IPtProxy.framework/Headers/ref.h": "d76b969941e61d61551ae1e6b7ddc674ac898d422f28cb5dbf8d640ba2ae8df6",
-    "ios/Frameworks/IPtProxy.xcframework/ios-arm64_x86_64-simulator/IPtProxy.framework/IPtProxy": "42182f8b8d91ba8a0610379dff33a8088cf92d18ac37782bf7160a2b71d02ce0",
-    "ios/Frameworks/IPtProxy.xcframework/ios-arm64_x86_64-simulator/IPtProxy.framework/Info.plist": "4ea1c5263bf124207ee35d22eb1000911384352e494418be7e9c6df62aa1c69a",
+    "ios/Frameworks/IPtProxy.xcframework/ios-arm64_x86_64-simulator/IPtProxy.framework/IPtProxy": "9bcb2a997917ec055d5e897e261b116c1534fbeabf892164717588424877a000",
+    "ios/Frameworks/IPtProxy.xcframework/ios-arm64_x86_64-simulator/IPtProxy.framework/Info.plist": "d3598acc03e94f95e80599178e7e7f6923c20df8fdcb355d1f9580baf340dbcb",
     "ios/Frameworks/IPtProxy.xcframework/ios-arm64_x86_64-simulator/IPtProxy.framework/Modules/module.modulemap": "c0c22353bf8b5c33a49d002c12ab0d39bd8daad8bc957c2a90435f9ebb630613",
-    "ios/Frameworks/arti.xcframework/Info.plist": "dffda6060c2558b678bc77956261f1c9b291ea3a7dcfcbab45db4c169c96d6b0",
+    "ios/Frameworks/arti.xcframework/Info.plist": "8e11d8ca155408ea9833fa8a306c236a45b68f9017abd0ed6651d0fd37d55fcf",
     "ios/Frameworks/arti.xcframework/ios-arm64/Headers/arti.h": "9ca34c83777973cd48725b7eb0d2e86e94397dfb8fcdbbdff823988e41374ff6",
-    "ios/Frameworks/arti.xcframework/ios-arm64/libarti_airhop.a": "5e10ffe2eec098b1b5b3d95a23be8032287088f3480db043067bbe1c70c3cd48",
+    "ios/Frameworks/arti.xcframework/ios-arm64/libarti_airhop.a": "9ad80e3f023f512f464ad8c5ea590f4201fd26378ccae2ee6e2ff60c5430a2de",
     "ios/Frameworks/arti.xcframework/ios-arm64_x86_64-simulator/Headers/arti.h": "9ca34c83777973cd48725b7eb0d2e86e94397dfb8fcdbbdff823988e41374ff6",
-    "ios/Frameworks/arti.xcframework/ios-arm64_x86_64-simulator/libarti_airhop.a": "dd93182c2b204dd4df4ef1e823c6ec25589fd9197135b260299f089c123d0bef"
+    "ios/Frameworks/arti.xcframework/ios-arm64_x86_64-simulator/libarti_airhop.a": "9339641be589afd25122db8b8dc475e2ce3e692b75c4b377b30c720328d6abf8"
   }
 }
