@@ -2,7 +2,13 @@
 // over facts the caller holds, so both lists filter the same way and the rule
 // is testable without a store.
 
-export const DM_FILTERS = ["all", "unread", "verified", "nearby"] as const;
+export const DM_FILTERS = [
+  "all",
+  "unread",
+  "groups",
+  "verified",
+  "nearby",
+] as const;
 export type DmFilter = (typeof DM_FILTERS)[number];
 
 export const CHANNEL_FILTERS = ["all", "unread", "private"] as const;
@@ -19,21 +25,26 @@ export interface ChannelFilterFacts {
   isPrivate: (channel: string) => boolean;
 }
 
+// The Direct list holds groups too. Verified and nearby are facts about one
+// person, so a group is never kept by them.
 export function dmMatches(
   channel: string,
   filter: DmFilter,
   facts: DmFilterFacts,
 ): boolean {
+  const isGroup = channel.startsWith("group:");
   const peerID = channel.slice("dm:".length);
   switch (filter) {
     case "all":
       return true;
     case "unread":
       return facts.unreadCount(channel) > 0;
+    case "groups":
+      return isGroup;
     case "verified":
-      return facts.isVerified(peerID);
+      return !isGroup && facts.isVerified(peerID);
     case "nearby":
-      return facts.isNearby(peerID);
+      return !isGroup && facts.isNearby(peerID);
   }
 }
 

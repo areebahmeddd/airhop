@@ -27,6 +27,7 @@ const ICON_SIZE = 18;
 const ICONS: Record<Filter, FeatherIconName> = {
   all: "list",
   unread: "inbox",
+  groups: "users",
   verified: "shield",
   nearby: "radio",
   private: "lock",

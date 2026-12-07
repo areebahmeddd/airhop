@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "ውይይቶችን አጣራ",
   "chat.filter.all": "ሁሉም",
   "chat.filter.unread": "ያልተነበበ",
+  "chat.filter.groups": "ቡድኖች",
   "chat.filter.verified": "የተረጋገጠ",
   "chat.filter.nearby": "በአቅራቢያ",
   "chat.filter.private": "የግል",
@@ -227,8 +228,10 @@ export const strings: Strings = {
   "chat.dm.none": "ቀጥተኛ መልእክቶች የሉም",
   "chat.dm.none_desc": "የተመሰጠረ ቀጥተኛ መልእክት ለመጀመር ወደ ሜሽ ትር ሂድና አንድ አቻ ንካ።",
   "chat.dm.contact_info": "የእውቂያ መረጃ",
+  "chat.group.info": "የቡድን መረጃ",
   "chat.dm.pin": "ውይይቱን ሰካ",
   "chat.dm.unpin": "የውይይቱን ሰካታ አንሳ",
+  "chat.pin_limit": "ቢበዛ {max} ውይይቶችን መሰካት ይቻላል",
   "chat.dm.mute": "ውይይቱን ድምፅ አጥፋ",
   "chat.dm.unmute": "የውይይቱን ድምፅ መልስ",
   "chat.dm.clear_body": "ከ{name} ጋር ያሉ ሁሉም መልእክቶች ይሰረዙ? ይህ ሊመለስ አይችልም።",
@@ -307,7 +310,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "ከ{name} ጋር ቀጥተኛ መልእክት።",
   "chat.join.joined_as": "እንደ {name} ተቀላቅለሃል",
   "chat.join.name_clash_body":
-    "አስቀድሞ በሌላ {name} ውስጥ ነህ። የሰርጥ ስሞች መለያዎች ብቻ ናቸው፤ ስለዚህ ይህ ግብዣ የራሱን ሰርጥ ከፍቷል፤ አንተ የነበርክበትም አልተነካም። ከየትኛውም የሰርጥ መረጃ ስሙን መቀየር ትችላለህ።",
+    "አስቀድሞ በሌላ {name} ውስጥ ነህ። የሰርጥ ስሞች መለያዎች ብቻ ናቸው፤ ስለዚህ ይህ ግብዣ የራሱን ሰርጥ ከፍቷል፤ አንተ የነበርክበትም አልተነካም።",
   "chat.join.paste_hint":
     "የAirhop አገናኝ በairhop:// ይጀምራል። አንዱን እዚህ ለጥፍ፣ ወይም የተነካ አገናኝ የሞላውን ፈትሽ።",
   "chat.join.key_note":
@@ -1080,13 +1083,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "ቀጥተኛ መልእክት ላክ",
   "mesh.peer.message": "መልእክት",
   "mesh.peer.send_sats": "ecash ላክ",
-  "mesh.peer.amount_placeholder": "መጠን በsats",
-  "mesh.peer.amount_first": "ecash ላክ፤ መጀመሪያ መጠን አስገባ",
-  "mesh.peer.cancel_send": "ecash መላክን ሰርዝ",
   "mesh.peer.view_peer_online": "አቻ {name} ን ተመልከት፣ ኦንላይን",
   "mesh.peer.view_relay_online": "አቻ {name} ን ተመልከት፣ ኦንላይን፣ የማስተላለፊያ ኖድ",
   "mesh.peer.last_seen_at": "ለመጨረሻ ጊዜ የታየው {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} ላክ",
   "mesh.peer.direct": "ቀጥተኛ ግንኙነት",
   "mesh.peer.check_distance": "ርቀት መርምር",
   "mesh.peer.checking": "እየተመረመረ",
@@ -1211,7 +1210,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "የCashu ቶከን ለጥፍ። በመስመር ላይ ስትሆን ወዲያውኑ በሚንቱ ይመነዘራል፤ ከመስመር ውጭ ሲሆን ደግሞ ተከማችቶ ወደ መስመር ስትመለስ ከሚንቱ ጋር በራሱ ይረጋገጣል።",
   "wallet.receive.scan": "የecash QR ኮድ ቃኝ",
-  "wallet.receive.scan_short": "QR ቃኝ",
   "wallet.receive.receiving": "እየተቀበለ…",
   "wallet.receive.paste": "ከቅንጥብ ሰሌዳ ለጥፍ",
   "wallet.receive.trust_mint_body":

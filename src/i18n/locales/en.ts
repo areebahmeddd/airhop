@@ -86,6 +86,7 @@ export const strings = {
   "chat.filter.a11y": "Filter chats",
   "chat.filter.all": "All",
   "chat.filter.unread": "Unread",
+  "chat.filter.groups": "Groups",
   "chat.filter.verified": "Verified",
   "chat.filter.nearby": "Nearby",
   "chat.filter.private": "Private",
@@ -274,8 +275,10 @@ export const strings = {
   "chat.dm.none_desc":
     "Go to the Mesh tab and tap a peer to start an encrypted DM.",
   "chat.dm.contact_info": "Contact info",
+  "chat.group.info": "Group info",
   "chat.dm.pin": "Pin chat",
   "chat.dm.unpin": "Unpin chat",
+  "chat.pin_limit": "You can pin up to {max} chats",
   "chat.dm.mute": "Mute chat",
   "chat.dm.unmute": "Unmute chat",
   "chat.dm.clear_body":
@@ -359,7 +362,7 @@ export const strings = {
   "chat.join.dm_with": "Direct message with {name}.",
   "chat.join.joined_as": "Joined as {name}",
   "chat.join.name_clash_body":
-    "You are already in a different {name}. Channel names are just labels, so this invite opened its own channel and the one you were in is untouched. Rename either from its channel info.",
+    "You are already in a different {name}. Channel names are just labels, so this invite opened its own channel and the one you were in is untouched.",
   "chat.join.paste_hint":
     "An Airhop link starts with airhop://. Paste one here, or check the one a tapped link filled in.",
   "chat.join.key_note":
@@ -1180,13 +1183,9 @@ export const strings = {
   "mesh.peer.send_dm": "Send a direct message",
   "mesh.peer.message": "Message",
   "mesh.peer.send_sats": "Send ecash",
-  "mesh.peer.amount_placeholder": "Amount in sats",
-  "mesh.peer.amount_first": "Send ecash, enter an amount first",
-  "mesh.peer.cancel_send": "Cancel send ecash",
   "mesh.peer.view_peer_online": "View peer {name}, online",
   "mesh.peer.view_relay_online": "View peer {name}, online, relay node",
   "mesh.peer.last_seen_at": "Last seen {ago}",
-  "mesh.peer.send_unit_amount": "Send {amount} {unit}",
   "mesh.peer.direct": "Direct connection",
   "mesh.peer.check_distance": "Check distance",
   "mesh.peer.checking": "Checking",
@@ -1314,7 +1313,6 @@ export const strings = {
   "wallet.receive.body":
     "Paste a Cashu token. Online it is redeemed at the mint straight away; offline it is stored and confirmed with the mint automatically once you are back online.",
   "wallet.receive.scan": "Scan an ecash QR code",
-  "wallet.receive.scan_short": "Scan QR",
   "wallet.receive.receiving": "Receiving…",
   "wallet.receive.paste": "Paste from clipboard",
   "wallet.receive.trust_mint_body":

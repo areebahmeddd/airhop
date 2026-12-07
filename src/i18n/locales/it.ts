@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Filtra le chat",
   "chat.filter.all": "Tutte",
   "chat.filter.unread": "Non lette",
+  "chat.filter.groups": "Gruppi",
   "chat.filter.verified": "Verificate",
   "chat.filter.nearby": "Vicinanze",
   "chat.filter.private": "Private",
@@ -243,8 +244,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Vai alla scheda Mesh e tocca un peer per avviare un messaggio diretto cifrato.",
   "chat.dm.contact_info": "Informazioni sul contatto",
+  "chat.group.info": "Informazioni sul gruppo",
   "chat.dm.pin": "Fissa la chat",
   "chat.dm.unpin": "Togli la chat dai fissati",
+  "chat.pin_limit": "Si possono fissare fino a {max} chat",
   "chat.dm.mute": "Silenzia la chat",
   "chat.dm.unmute": "Riattiva l’audio della chat",
   "chat.dm.clear_body":
@@ -330,7 +333,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Messaggio diretto con {name}.",
   "chat.join.joined_as": "Ti sei unito come {name}",
   "chat.join.name_clash_body":
-    "Sei già in un altro {name}. I nomi dei canali sono solo etichette, quindi questo invito ha aperto un canale a sé e quello in cui eri resta intatto. Puoi rinominarne uno qualsiasi dalle sue informazioni di canale.",
+    "Sei già in un altro {name}. I nomi dei canali sono solo etichette, quindi questo invito ha aperto un canale a sé e quello in cui eri resta intatto.",
   "chat.join.paste_hint":
     "Un link di Airhop inizia con airhop://. Incollane uno qui, oppure controlla quello inserito da un link che hai toccato.",
   "chat.join.key_note":
@@ -1184,13 +1187,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Invia un messaggio diretto",
   "mesh.peer.message": "Messaggio",
   "mesh.peer.send_sats": "Invia ecash",
-  "mesh.peer.amount_placeholder": "Importo in sats",
-  "mesh.peer.amount_first": "Invia ecash, inserisci prima un importo",
-  "mesh.peer.cancel_send": "Annulla l’invio di ecash",
   "mesh.peer.view_peer_online": "Vedi il peer {name}, online",
   "mesh.peer.view_relay_online": "Vedi il peer {name}, online, nodo relay",
   "mesh.peer.last_seen_at": "Visto l’ultima volta {ago}",
-  "mesh.peer.send_unit_amount": "Invia {amount} {unit}",
   "mesh.peer.direct": "Connessione diretta",
   "mesh.peer.check_distance": "Controlla la distanza",
   "mesh.peer.checking": "Controllo in corso",
@@ -1322,7 +1321,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Incolla un token Cashu. Online viene riscosso subito presso il mint; offline viene conservato e confermato automaticamente con il mint appena torni online.",
   "wallet.receive.scan": "Scansiona un codice QR ecash",
-  "wallet.receive.scan_short": "Scansiona QR",
   "wallet.receive.receiving": "Ricezione…",
   "wallet.receive.paste": "Incolla dagli appunti",
   "wallet.receive.trust_mint_body":

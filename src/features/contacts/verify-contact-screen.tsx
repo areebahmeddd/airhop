@@ -608,9 +608,9 @@ export default function VerifyContactScreen({
                 style={({ pressed }) => pressed && styles.pressed}
                 onPress={onClose}
                 accessibilityRole="button"
-                accessibilityLabel={T("common.cancel")}
+                accessibilityLabel={T("common.close")}
               >
-                <Text style={styles.secondaryText}>{T("common.cancel")}</Text>
+                <Text style={styles.secondaryText}>{T("common.close")}</Text>
               </Pressable>
             </View>
           )}
@@ -645,9 +645,9 @@ export default function VerifyContactScreen({
                 style={({ pressed }) => pressed && styles.pressed}
                 onPress={onClose}
                 accessibilityRole="button"
-                accessibilityLabel={T("common.cancel")}
+                accessibilityLabel={T("common.close")}
               >
-                <Text style={styles.secondaryText}>{T("common.cancel")}</Text>
+                <Text style={styles.secondaryText}>{T("common.close")}</Text>
               </Pressable>
             </View>
           )}

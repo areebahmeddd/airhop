@@ -1,7 +1,8 @@
 // Channel list screen, in two sections: Default channels (bitchat-compatible,
-// cannot be left) and Your channels (channels you created or joined, and
-// private groups). Tap a row to open its thread; swipe or long-press it for
-// More: info, mute and clear, plus pin and Leave for Your channels.
+// cannot be left) and Your channels (channels you created or joined). Private
+// groups are listed under Direct (utils/chat-list). Tap a row to open its
+// thread; swipe or long-press it for More: info, mute and clear, plus pin and
+// Leave for Your channels.
 //
 // Creating a channel lives in start-new-sheet, not here: the header "+" is on
 // both Chats sub-tabs, so app.tsx mounts the chooser alongside this list.
@@ -24,7 +25,6 @@ import { getMeshService } from "@services/mesh-service";
 import { showAlert } from "@store/alert-store";
 import { useChatStore } from "@store/chat-store";
 import { loadDraft } from "@store/composer-drafts";
-import { useGroupStore } from "@store/group-store";
 import { countReachablePeers, usePeerStore } from "@store/peer-store";
 import { placeNameKey, usePlaceNamesStore } from "@store/place-names-store";
 import { useSettingsStore } from "@store/settings-store";
@@ -46,8 +46,9 @@ import {
 } from "@ui/theme";
 import { isManualGeoChannel, manualGeohashOf } from "@utils/channel-key";
 import { channelMatches, type ChannelFilter } from "@utils/chat-filter";
+import { chatListOf, MAX_PINNED_PER_LIST } from "@utils/chat-list";
 import { sortConversationsByActivity } from "@utils/conversation-order";
-import { formatListTimestamp } from "@utils/format";
+import { formatListTimestamp, formatNumber } from "@utils/format";
 import {
   messageRetentionWindowMs,
   withoutExpiredInAll,
@@ -112,15 +113,9 @@ interface Props {
 
 // Human-readable label for a channel key, for dialogs and sheet headers that
 // would otherwise print the raw store key. Named channels (#city) already read
-// fine; groups and teleported cells are keyed group:<id> / geohash:<gh>, so
-// show the group's name or #<geohash> instead.
+// fine; a teleported cell is keyed geohash:<gh>, so show #<geohash> instead.
 function channelLabel(channel: string): string {
   if (isManualGeoChannel(channel)) return `#${manualGeohashOf(channel)}`;
-  if (channel.startsWith("group:")) {
-    return (
-      useGroupStore.getState().nameForChannel(channel) ?? t("chat.group_badge")
-    );
-  }
   return channel;
 }
 
@@ -262,32 +257,24 @@ export default function ChannelList({
 
   // ---- Derived channel lists ----
 
-  // A group is private by construction; a channel is private when it carries
-  // a key, which is what separates an invite-only room from a public one.
-  const kept = channels.filter((c) =>
-    channelMatches(c, filter, {
-      unreadCount: (channel) => unreadCounts[channel] ?? 0,
-      isPrivate: (channel) =>
-        channel.startsWith("group:") || channelKeys[channel] !== undefined,
-    }),
+  // A channel is private when it carries a key, which is what separates an
+  // invite-only room from a public one.
+  const roomChannels = channels.filter(
+    (c) =>
+      chatListOf(c) === "channels" &&
+      channelMatches(c, filter, {
+        unreadCount: (channel) => unreadCounts[channel] ?? 0,
+        isPrivate: (channel) => channelKeys[channel] !== undefined,
+      }),
   );
-  // Public channels only (exclude dm: and group: prefixed channels).
-  const publicChannels = kept.filter(
-    (c) => !c.startsWith("dm:") && !c.startsWith("group:"),
-  );
-  // Private groups the user belongs to, keyed as group:<id>.
-  const groupChannels = kept.filter((c) => c.startsWith("group:"));
-  const defaultChannels = publicChannels.filter((c) =>
+  const defaultChannels = roomChannels.filter((c) =>
     DEFAULT_CHANNEL_NAMES.has(c),
   );
-  // Your channels: user-created channels and private groups, pinned
-  // first, then most recent activity first. Default channels keep their curated
-  // protocol order (below) and are deliberately not reordered by activity.
+  // Your channels: created or joined, pinned first, then most recent activity
+  // first. Default channels keep their curated protocol order (below) and are
+  // deliberately not reordered by activity.
   const ownChannels = sortConversationsByActivity(
-    [
-      ...publicChannels.filter((c) => !DEFAULT_CHANNEL_NAMES.has(c)),
-      ...groupChannels,
-    ],
+    roomChannels.filter((c) => !DEFAULT_CHANNEL_NAMES.has(c)),
     shownMessages,
     pinnedChannels,
   );
@@ -421,13 +408,9 @@ export default function ChannelList({
     // active in its cell over Nostr. The BLE count on a geo channel would read
     // "0 nearby" while a city's worth of people are on it over the internet.
     const isGeo = isGeoChannel(item);
-    const isGroup = item.startsWith("group:");
-    const groupName = isGroup
-      ? useGroupStore.getState().nameForChannel(item)
-      : undefined;
     // Others only. "Nearby" and "active" say who else can hear you, as the
     // Mesh tab and bitchat count them; alone, the row says so rather than
-    // "1 nearby". Rosters (groups, a private channel's members) count you.
+    // "1 nearby".
     const presenceCount = isGeo ? (geoCounts[item] ?? 0) : peerCount;
     const presenceText =
       presenceCount === 0
@@ -446,9 +429,7 @@ export default function ChannelList({
     // so a screen reader hears the unread count, last speaker, muted state and
     // time too.
     const rowLabel = [
-      isGroup
-        ? t("chat.a11y.group", { name: groupName ?? t("chat.group_badge") })
-        : t("chat.a11y.channel", { name: channelLabel(item) }),
+      t("chat.a11y.channel", { name: channelLabel(item) }),
       unread > 0 ? tPlural("chat.a11y.unread", unread) : null,
       isMuted ? t("chat.a11y.muted") : null,
       isPinned ? t("chat.a11y.pinned") : null,
@@ -488,22 +469,13 @@ export default function ChannelList({
           {/* Head line: channel name + timestamp + pin indicator */}
           <View style={styles.channelRowHead}>
             <View style={styles.channelNameGroup}>
-              {isGroup && (
-                <Feather name="users" size={13} color={Colors.textMuted} />
-              )}
               {isManualGeo && (
                 <Feather name="map-pin" size={13} color={Colors.textMuted} />
               )}
-              {isGroup ? (
-                <Text style={styles.channelName} numberOfLines={1}>
-                  {groupName ?? t("chat.group_badge")}
-                </Text>
-              ) : (
-                <Text style={styles.channelName} numberOfLines={1}>
-                  <Text style={styles.channelHash}>#</Text>
-                  {isManualGeo ? manualGh : item.replace(/^#/, "")}
-                </Text>
-              )}
+              <Text style={styles.channelName} numberOfLines={1}>
+                <Text style={styles.channelHash}>#</Text>
+                {isManualGeo ? manualGh : item.replace(/^#/, "")}
+              </Text>
             </View>
             <View style={styles.channelRowMeta}>
               {last && <Text style={styles.channelTimestamp}>{timeLabel}</Text>}
@@ -761,8 +733,14 @@ export default function ChannelList({
                       pressed && styles.rowPressed,
                     ]}
                     onPress={() => {
-                      togglePinChannel(moreOptionsChannel);
                       setMoreOptionsChannel(null);
+                      if (!togglePinChannel(moreOptionsChannel)) {
+                        showAlert(
+                          t("chat.pin_limit", {
+                            max: formatNumber(MAX_PINNED_PER_LIST),
+                          }),
+                        );
+                      }
                     }}
                     accessibilityRole="button"
                   >

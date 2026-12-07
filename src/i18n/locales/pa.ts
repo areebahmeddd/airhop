@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "ਚੈਟਾਂ ਫਿਲਟਰ ਕਰੋ",
   "chat.filter.all": "ਸਾਰੀਆਂ",
   "chat.filter.unread": "ਅਣਪੜ੍ਹੀਆਂ",
+  "chat.filter.groups": "ਗਰੁੱਪ",
   "chat.filter.verified": "ਪੁਸ਼ਟੀਸ਼ੁਦਾ",
   "chat.filter.nearby": "ਨੇੜੇ",
   "chat.filter.private": "ਨਿੱਜੀ",
@@ -233,8 +234,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "ਇਨਕ੍ਰਿਪਟਡ DM ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਮੈਸ਼ ਟੈਬ ’ਤੇ ਜਾਓ ਅਤੇ ਕਿਸੇ ਪੀਅਰ ’ਤੇ ਦਬਾਓ।",
   "chat.dm.contact_info": "ਸੰਪਰਕ ਜਾਣਕਾਰੀ",
+  "chat.group.info": "ਗਰੁੱਪ ਜਾਣਕਾਰੀ",
   "chat.dm.pin": "ਗੱਲਬਾਤ ਪਿੰਨ ਕਰੋ",
   "chat.dm.unpin": "ਗੱਲਬਾਤ ਅਨਪਿੰਨ ਕਰੋ",
+  "chat.pin_limit": "ਵੱਧ ਤੋਂ ਵੱਧ {max} ਗੱਲਬਾਤਾਂ ਪਿੰਨ ਕੀਤੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ",
   "chat.dm.mute": "ਗੱਲਬਾਤ ਮਿਊਟ ਕਰੋ",
   "chat.dm.unmute": "ਗੱਲਬਾਤ ਅਨਮਿਊਟ ਕਰੋ",
   "chat.dm.clear_body":
@@ -316,7 +319,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "{name} ਨਾਲ ਸਿੱਧਾ ਸੁਨੇਹਾ।",
   "chat.join.joined_as": "{name} ਵਜੋਂ ਜੁੜੇ",
   "chat.join.name_clash_body":
-    "ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇੱਕ ਵੱਖਰੇ {name} ਵਿੱਚ ਹੋ। ਚੈਨਲ ਦੇ ਨਾਂ ਸਿਰਫ਼ ਲੇਬਲ ਹੁੰਦੇ ਹਨ, ਇਸ ਲਈ ਇਸ ਸੱਦੇ ਨੇ ਆਪਣਾ ਵੱਖਰਾ ਚੈਨਲ ਖੋਲ੍ਹਿਆ ਹੈ ਅਤੇ ਜਿਸ ਵਿੱਚ ਤੁਸੀਂ ਸੀ, ਉਹ ਉਵੇਂ ਹੀ ਹੈ। ਕਿਸੇ ਵੀ ਇੱਕ ਦਾ ਨਾਂ ਉਸ ਦੀ ਚੈਨਲ ਜਾਣਕਾਰੀ ਵਿੱਚੋਂ ਬਦਲੋ।",
+    "ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਇੱਕ ਵੱਖਰੇ {name} ਵਿੱਚ ਹੋ। ਚੈਨਲ ਦੇ ਨਾਂ ਸਿਰਫ਼ ਲੇਬਲ ਹੁੰਦੇ ਹਨ, ਇਸ ਲਈ ਇਸ ਸੱਦੇ ਨੇ ਆਪਣਾ ਵੱਖਰਾ ਚੈਨਲ ਖੋਲ੍ਹਿਆ ਹੈ ਅਤੇ ਜਿਸ ਵਿੱਚ ਤੁਸੀਂ ਸੀ, ਉਹ ਉਵੇਂ ਹੀ ਹੈ।",
   "chat.join.paste_hint":
     "Airhop ਲਿੰਕ airhop:// ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਇੱਥੇ ਕੋਈ ਚਿਪਕਾਓ, ਜਾਂ ਦਬਾਏ ਗਏ ਲਿੰਕ ਨੇ ਜੋ ਭਰਿਆ ਹੈ ਉਸ ਨੂੰ ਜਾਂਚੋ।",
   "chat.join.key_note":
@@ -1115,13 +1118,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "ਸਿੱਧਾ ਸੁਨੇਹਾ ਭੇਜੋ",
   "mesh.peer.message": "ਸੁਨੇਹਾ",
   "mesh.peer.send_sats": "ecash ਭੇਜੋ",
-  "mesh.peer.amount_placeholder": "sats ਵਿੱਚ ਰਕਮ",
-  "mesh.peer.amount_first": "ecash ਭੇਜੋ, ਪਹਿਲਾਂ ਰਕਮ ਭਰੋ",
-  "mesh.peer.cancel_send": "ecash ਭੇਜਣਾ ਰੱਦ ਕਰੋ",
   "mesh.peer.view_peer_online": "ਪੀਅਰ {name} ਦੇਖੋ, ਆਨਲਾਈਨ",
   "mesh.peer.view_relay_online": "ਪੀਅਰ {name} ਦੇਖੋ, ਆਨਲਾਈਨ, ਰਿਲੇ ਨੋਡ",
   "mesh.peer.last_seen_at": "ਆਖਰੀ ਵਾਰ ਦੇਖਿਆ {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} ਭੇਜੋ",
   "mesh.peer.direct": "ਸਿੱਧਾ ਕਨੈਕਸ਼ਨ",
   "mesh.peer.check_distance": "ਦੂਰੀ ਦੇਖੋ",
   "mesh.peer.checking": "ਦੇਖ ਰਹੇ ਹਾਂ",
@@ -1247,7 +1246,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Cashu ਟੋਕਨ ਚਿਪਕਾਓ। ਆਨਲਾਈਨ ਇਹ ਸਿੱਧਾ ਮਿੰਟ ’ਤੇ ਭੁਨਾ ਲਿਆ ਜਾਂਦਾ ਹੈ; ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਇਹ ਸੰਭਾਲ ਲਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਮੁੜ ਆਨਲਾਈਨ ਹੁੰਦਿਆਂ ਹੀ ਮਿੰਟ ਨਾਲ ਆਪਣੇ-ਆਪ ਪੁਸ਼ਟੀ ਹੋ ਜਾਂਦੀ ਹੈ।",
   "wallet.receive.scan": "ecash QR ਕੋਡ ਸਕੈਨ ਕਰੋ",
-  "wallet.receive.scan_short": "QR ਸਕੈਨ ਕਰੋ",
   "wallet.receive.receiving": "ਲੈ ਰਹੇ ਹਾਂ…",
   "wallet.receive.paste": "ਕਲਿੱਪਬੋਰਡ ਤੋਂ ਚਿਪਕਾਓ",
   "wallet.receive.trust_mint_body":

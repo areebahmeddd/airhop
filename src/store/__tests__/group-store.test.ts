@@ -37,7 +37,12 @@ function member(nick: string): { member: GroupMember; signPriv: Uint8Array } {
 
 describe("group store", () => {
   beforeEach(() => {
-    useGroupStore.setState({ groups: [], left: {}, invites: [] });
+    useGroupStore.setState({
+      groups: [],
+      left: {},
+      removedNames: {},
+      invites: [],
+    });
     createMMKV({ id: "group-store" }).clearAll();
   });
 
@@ -306,6 +311,26 @@ describe("group store", () => {
       // a re-add rotates the key, so it is newer.
       expect(useGroupStore.getState().leftAtOrAfter(id, 0)).toBe(true);
       expect(useGroupStore.getState().leftAtOrAfter(id, 1)).toBe(false);
+    });
+
+    it("keeps a removed group's name until its thread is left", () => {
+      const { state, id, creator } = invite();
+      const store = useGroupStore.getState();
+      store.addInvite(state, from(creator));
+      store.acceptInvite(id);
+      store.markRemoved(id, 1);
+      const removed = useGroupStore.getState();
+      expect(removed.get(id)).toBeUndefined();
+      expect(removed.leftAtOrAfter(id, 1)).toBe(true);
+      expect(removed.nameForChannel(groupChannel(id))).toBe("trip");
+      useGroupStore.getState().reload();
+      expect(useGroupStore.getState().nameForChannel(groupChannel(id))).toBe(
+        "trip",
+      );
+      useGroupStore.getState().leave(id);
+      expect(
+        useGroupStore.getState().nameForChannel(groupChannel(id)),
+      ).toBeUndefined();
     });
 
     it("pins an invite to its creator and takes only a newer epoch", () => {

@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Фільтр чатів",
   "chat.filter.all": "Усі",
   "chat.filter.unread": "Непрочитані",
+  "chat.filter.groups": "Групи",
   "chat.filter.verified": "Підтверджено",
   "chat.filter.nearby": "Поблизу",
   "chat.filter.private": "Приватні",
@@ -241,8 +242,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Перейдіть на вкладку Mesh і торкніться піра, щоб почати зашифроване пряме повідомлення.",
   "chat.dm.contact_info": "Відомості про контакт",
+  "chat.group.info": "Відомості про групу",
   "chat.dm.pin": "Закріпити чат",
   "chat.dm.unpin": "Відкріпити чат",
+  "chat.pin_limit": "Можна закріпити не більше {max} чатів",
   "chat.dm.mute": "Вимкнути звук чату",
   "chat.dm.unmute": "Увімкнути звук чату",
   "chat.dm.clear_body":
@@ -327,7 +330,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Пряме повідомлення з {name}.",
   "chat.join.joined_as": "Приєдналися як {name}",
   "chat.join.name_clash_body":
-    "Ви вже в іншому {name}. Назви каналів — це лише мітки, тож це запрошення відкрило власний канал, а той, у якому ви були, лишився недоторканим. Перейменувати будь-який можна з його відомостей.",
+    "Ви вже в іншому {name}. Назви каналів — це лише мітки, тож це запрошення відкрило власний канал, а той, у якому ви були, лишився недоторканим.",
   "chat.join.paste_hint":
     "Посилання Airhop починається з airhop://. Вставте його сюди або перевірте те, що підставилося після дотику до посилання.",
   "chat.join.key_note":
@@ -1165,13 +1168,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Надіслати пряме повідомлення",
   "mesh.peer.message": "Повідомлення",
   "mesh.peer.send_sats": "Надіслати ecash",
-  "mesh.peer.amount_placeholder": "Сума в сатах",
-  "mesh.peer.amount_first": "Надіслати ecash, спершу введіть суму",
-  "mesh.peer.cancel_send": "Скасувати надсилання ecash",
   "mesh.peer.view_peer_online": "Переглянути піра {name}, онлайн",
   "mesh.peer.view_relay_online": "Переглянути піра {name}, онлайн, вузол-релей",
   "mesh.peer.last_seen_at": "Востаннє бачили {ago}",
-  "mesh.peer.send_unit_amount": "Надіслати {amount} {unit}",
   "mesh.peer.direct": "Пряме з’єднання",
   "mesh.peer.check_distance": "Перевірити відстань",
   "mesh.peer.checking": "Перевіряємо",
@@ -1300,7 +1299,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Вставте токен Cashu. Онлайн його одразу викуповують у мінті; офлайн його зберігають і автоматично підтверджують у мінті, щойно ви знову будете онлайн.",
   "wallet.receive.scan": "Сканувати QR-код ecash",
-  "wallet.receive.scan_short": "Сканувати QR",
   "wallet.receive.receiving": "Отримуємо…",
   "wallet.receive.paste": "Вставити з буфера обміну",
   "wallet.receive.trust_mint_body":

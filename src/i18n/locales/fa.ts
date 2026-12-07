@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "فیلتر گفتگوها",
   "chat.filter.all": "همه",
   "chat.filter.unread": "خوانده‌نشده",
+  "chat.filter.groups": "گروه‌ها",
   "chat.filter.verified": "تأییدشده",
   "chat.filter.nearby": "نزدیک",
   "chat.filter.private": "خصوصی",
@@ -236,8 +237,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "به زبانهٔ مش بروید و روی یک همتا بزنید تا یک پیام مستقیم رمزگذاری‌شده آغاز شود.",
   "chat.dm.contact_info": "اطلاعات مخاطب",
+  "chat.group.info": "اطلاعات گروه",
   "chat.dm.pin": "سنجاق کردن گفتگو",
   "chat.dm.unpin": "برداشتن سنجاق گفتگو",
+  "chat.pin_limit": "حداکثر {max} گفتگو را می‌توان سنجاق کرد",
   "chat.dm.mute": "بی‌صدا کردن گفتگو",
   "chat.dm.unmute": "باصدا کردن گفتگو",
   "chat.dm.clear_body":
@@ -321,7 +324,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "پیام مستقیم با {name}.",
   "chat.join.joined_as": "با نام {name} پیوستید",
   "chat.join.name_clash_body":
-    "شما از پیش در یک {name} دیگر هستید. نام کانال‌ها فقط برچسب‌اند، پس این دعوت کانال خودش را باز کرد و آنکه در آن بودید دست‌نخورده ماند. هر کدام را از اطلاعات کانالش می‌توانید تغییر نام دهید.",
+    "شما از پیش در یک {name} دیگر هستید. نام کانال‌ها فقط برچسب‌اند، پس این دعوت کانال خودش را باز کرد و آنکه در آن بودید دست‌نخورده ماند.",
   "chat.join.paste_hint":
     "پیوند Airhop با airhop:// آغاز می‌شود. یکی را اینجا بچسبانید، یا آنچه را زدن روی یک پیوند اینجا پر کرده بررسی کنید.",
   "chat.join.key_note":
@@ -1148,13 +1151,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "فرستادن پیام مستقیم",
   "mesh.peer.message": "پیام",
   "mesh.peer.send_sats": "فرستادن ecash",
-  "mesh.peer.amount_placeholder": "مبلغ به sats",
-  "mesh.peer.amount_first": "فرستادن ecash، اول مبلغی وارد کنید",
-  "mesh.peer.cancel_send": "لغو فرستادن ecash",
   "mesh.peer.view_peer_online": "دیدن همتا {name}، برخط",
   "mesh.peer.view_relay_online": "دیدن همتا {name}، برخط، گرهٔ بازپخش",
   "mesh.peer.last_seen_at": "آخرین بازدید {ago}",
-  "mesh.peer.send_unit_amount": "فرستادن {amount} {unit}",
   "mesh.peer.direct": "اتصال مستقیم",
   "mesh.peer.check_distance": "بررسی فاصله",
   "mesh.peer.checking": "در حال بررسی",
@@ -1284,7 +1283,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "یک توکن Cashu بچسبانید. برخط که باشید بی‌درنگ در ضراب‌خانه بازخرید می‌شود؛ برون‌خط ذخیره می‌شود و همین که دوباره برخط شوید، خودکار با ضراب‌خانه تأیید می‌شود.",
   "wallet.receive.scan": "پویش یک کد QR مربوط به ecash",
-  "wallet.receive.scan_short": "پویش QR",
   "wallet.receive.receiving": "در حال دریافت…",
   "wallet.receive.paste": "چسباندن از بریده‌دان",
   "wallet.receive.trust_mint_body":

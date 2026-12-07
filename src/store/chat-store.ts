@@ -3,6 +3,7 @@
 
 import { parseReaction } from "@core/mesh/wire/message-interaction";
 import type { CatalogKey, TranslationVars } from "@i18n";
+import { hasPinRoom } from "@utils/chat-list";
 import { MAX_CHANNEL_NAME } from "@utils/deep-link";
 import {
   isMessageExpired,
@@ -318,7 +319,8 @@ interface ChatState {
     overNostr: boolean,
   ) => string;
   removeChannel: (channel: string) => void;
-  togglePinChannel: (channel: string) => void;
+  // False when pinning is refused: that list already holds its pins.
+  togglePinChannel: (channel: string) => boolean;
   // Muting a conversation stops it raising notifications and keeps its unread
   // out of the aggregate badges (tab, segments, sections). The per-row unread
   // count still shows, so a muted chat is quiet, not invisible.
@@ -1096,11 +1098,14 @@ export const useChatStore = create<ChatState>()(
       },
 
       togglePinChannel(channel: string) {
-        set((state) => ({
-          pinnedChannels: state.pinnedChannels.includes(channel)
-            ? state.pinnedChannels.filter((c) => c !== channel)
-            : [...state.pinnedChannels, channel],
-        }));
+        const { pinnedChannels } = get();
+        if (pinnedChannels.includes(channel)) {
+          set({ pinnedChannels: pinnedChannels.filter((c) => c !== channel) });
+          return true;
+        }
+        if (!hasPinRoom(channel, pinnedChannels)) return false;
+        set({ pinnedChannels: [...pinnedChannels, channel] });
+        return true;
       },
 
       toggleMuteChannel(channel: string) {

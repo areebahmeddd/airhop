@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "ჩატების გაფილტვრა",
   "chat.filter.all": "ყველა",
   "chat.filter.unread": "წაუკითხავი",
+  "chat.filter.groups": "ჯგუფები",
   "chat.filter.verified": "გადამოწმებულია",
   "chat.filter.nearby": "ახლოს",
   "chat.filter.private": "პირადი",
@@ -241,8 +242,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "გადადი მეშის ჩანართზე და შეეხე კვანძს, რომ დაიწყო დაშიფრული პირადი მიმოწერა.",
   "chat.dm.contact_info": "კონტაქტის ინფორმაცია",
+  "chat.group.info": "ჯგუფის ინფორმაცია",
   "chat.dm.pin": "მიმოწერის მიმაგრება",
   "chat.dm.unpin": "მიმოწერის მოხსნა",
+  "chat.pin_limit": "შესაძლებელია მაქსიმუმ {max} მიმოწერის მიმაგრება",
   "chat.dm.mute": "მიმოწერის დადუმება",
   "chat.dm.unmute": "მიმოწერის დადუმების მოხსნა",
   "chat.dm.clear_body":
@@ -327,7 +330,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "პირადი შეტყობინება {name}-თან.",
   "chat.join.joined_as": "შეხვედი როგორც {name}",
   "chat.join.name_clash_body":
-    "შენ უკვე სხვა {name}-ში ხარ. არხის სახელები მხოლოდ იარლიყებია, ამიტომ ამ მოწვევამ საკუთარი არხი გახსნა, ის კი, სადაც იყავი, ხელუხლებელი დარჩა. ორივეს სახელი არხის ინფორმაციიდან შეგიძლია შეცვალო.",
+    "შენ უკვე სხვა {name}-ში ხარ. არხის სახელები მხოლოდ იარლიყებია, ამიტომ ამ მოწვევამ საკუთარი არხი გახსნა, ის კი, სადაც იყავი, ხელუხლებელი დარჩა.",
   "chat.join.paste_hint":
     "Airhop-ის ბმული airhop://-ით იწყება. ჩასვი აქ, ან შეამოწმე ის, რაც ბმულზე შეხებისას ჩაიწერა.",
   "chat.join.key_note":
@@ -1163,13 +1166,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "პირადი შეტყობინების გაგზავნა",
   "mesh.peer.message": "შეტყობინება",
   "mesh.peer.send_sats": "ecash-ის გაგზავნა",
-  "mesh.peer.amount_placeholder": "თანხა sat-ებში",
-  "mesh.peer.amount_first": "ecash-ის გაგზავნა, ჯერ შეიყვანე თანხა",
-  "mesh.peer.cancel_send": "ecash-ის გაგზავნის გაუქმება",
   "mesh.peer.view_peer_online": "კვანძის {name} ნახვა, ონლაინ",
   "mesh.peer.view_relay_online": "კვანძის {name} ნახვა, ონლაინ, სარელეო კვანძი",
   "mesh.peer.last_seen_at": "ბოლოს ნანახი {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit}-ის გაგზავნა",
   "mesh.peer.direct": "პირდაპირი კავშირი",
   "mesh.peer.check_distance": "მანძილის შემოწმება",
   "mesh.peer.checking": "მოწმდება",
@@ -1300,7 +1299,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "ჩასვი Cashu ტოკენი. ონლაინ ის მაშინვე გამოისყიდება ზარაფხანაში; ოფლაინში ინახება და ზარაფხანასთან ავტომატურად დასტურდება, როგორც კი ისევ ონლაინ იქნები.",
   "wallet.receive.scan": "ecash QR კოდის სკანირება",
-  "wallet.receive.scan_short": "QR-ის სკანირება",
   "wallet.receive.receiving": "მიიღება…",
   "wallet.receive.paste": "ჩასმა ბუფერიდან",
   "wallet.receive.trust_mint_body":

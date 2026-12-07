@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Sohbetleri filtrele",
   "chat.filter.all": "Tümü",
   "chat.filter.unread": "Okunmamış",
+  "chat.filter.groups": "Gruplar",
   "chat.filter.verified": "Doğrulandı",
   "chat.filter.nearby": "Yakında",
   "chat.filter.private": "Özel",
@@ -244,8 +245,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Şifreli bir doğrudan mesaj başlatmak için Mesh sekmesine gidip bir eşe dokun.",
   "chat.dm.contact_info": "Kişi bilgisi",
+  "chat.group.info": "Grup bilgisi",
   "chat.dm.pin": "Sohbeti sabitle",
   "chat.dm.unpin": "Sohbet sabitlemesini kaldır",
+  "chat.pin_limit": "En fazla {max} sohbet sabitlenebilir",
   "chat.dm.mute": "Sohbeti sessize al",
   "chat.dm.unmute": "Sohbetin sesini aç",
   "chat.dm.clear_body":
@@ -329,7 +332,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "{name} ile doğrudan mesaj.",
   "chat.join.joined_as": "{name} olarak katıldın",
   "chat.join.name_clash_body":
-    "Zaten farklı bir {name} içindesin. Kanal adları yalnızca etikettir, bu yüzden bu davet kendi kanalını açtı ve içinde bulunduğun kanala dokunulmadı. İkisini de kanal bilgisinden yeniden adlandırabilirsin.",
+    "Zaten farklı bir {name} içindesin. Kanal adları yalnızca etikettir, bu yüzden bu davet kendi kanalını açtı ve içinde bulunduğun kanala dokunulmadı.",
   "chat.join.paste_hint":
     "Airhop bağlantıları airhop:// ile başlar. Buraya bir tane yapıştır ya da dokunduğun bağlantının doldurduğunu kontrol et.",
   "chat.join.key_note":
@@ -1163,14 +1166,10 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Doğrudan mesaj gönder",
   "mesh.peer.message": "Mesaj",
   "mesh.peer.send_sats": "Ecash gönder",
-  "mesh.peer.amount_placeholder": "Sat cinsinden tutar",
-  "mesh.peer.amount_first": "Ecash gönder, önce bir tutar gir",
-  "mesh.peer.cancel_send": "Ecash göndermeyi iptal et",
   "mesh.peer.view_peer_online": "{name} eşini görüntüle, çevrimiçi",
   "mesh.peer.view_relay_online":
     "{name} eşini görüntüle, çevrimiçi, aktarma düğümü",
   "mesh.peer.last_seen_at": "Son görülme {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} gönder",
   "mesh.peer.direct": "Doğrudan bağlantı",
   "mesh.peer.check_distance": "Uzaklığı ölç",
   "mesh.peer.checking": "Ölçülüyor",
@@ -1298,7 +1297,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Bir Cashu jetonu yapıştır. Çevrimiçiyken darphanede hemen bozdurulur; çevrimdışıyken kaydedilir ve yeniden çevrimiçi olduğunda darphaneyle otomatik olarak onaylanır.",
   "wallet.receive.scan": "Bir ecash QR kodu tara",
-  "wallet.receive.scan_short": "QR tara",
   "wallet.receive.receiving": "Alınıyor…",
   "wallet.receive.paste": "Panodan yapıştır",
   "wallet.receive.trust_mint_body":

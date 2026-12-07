@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Фильтр чатов",
   "chat.filter.all": "Все",
   "chat.filter.unread": "Непрочитанные",
+  "chat.filter.groups": "Группы",
   "chat.filter.verified": "Подтверждён",
   "chat.filter.nearby": "Поблизости",
   "chat.filter.private": "Приватные",
@@ -239,8 +240,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Перейдите на вкладку «Сеть» и коснитесь узла, чтобы начать зашифрованную переписку.",
   "chat.dm.contact_info": "О контакте",
+  "chat.group.info": "О группе",
   "chat.dm.pin": "Закрепить чат",
   "chat.dm.unpin": "Открепить чат",
+  "chat.pin_limit": "Можно закрепить не более {max} чатов",
   "chat.dm.mute": "Отключить уведомления чата",
   "chat.dm.unmute": "Включить уведомления",
   "chat.dm.clear_body": "Удалить все сообщения с {name}? Это нельзя отменить.",
@@ -327,7 +330,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Личная переписка с {name}.",
   "chat.join.joined_as": "Вы вошли как {name}",
   "chat.join.name_clash_body":
-    "Вы уже состоите в другом {name}. Названия каналов — просто ярлыки, поэтому это приглашение открыло собственный канал, а тот, в котором вы были, не затронут. Переименуйте любой из них в сведениях о канале.",
+    "Вы уже состоите в другом {name}. Названия каналов — просто ярлыки, поэтому это приглашение открыло собственный канал, а тот, в котором вы были, не затронут.",
   "chat.join.paste_hint":
     "Ссылка Airhop начинается с airhop://. Вставьте её сюда или проверьте ту, что подставилась после нажатия на ссылку.",
   "chat.join.key_note":
@@ -1164,14 +1167,10 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Отправить личное сообщение",
   "mesh.peer.message": "Сообщение",
   "mesh.peer.send_sats": "Отправить ecash",
-  "mesh.peer.amount_placeholder": "Сумма в сатоши",
-  "mesh.peer.amount_first": "Отправить ecash, сначала введите сумму",
-  "mesh.peer.cancel_send": "Отменить отправку ecash",
   "mesh.peer.view_peer_online": "Открыть узел {name}, в сети",
   "mesh.peer.view_relay_online":
     "Открыть узел {name}, в сети, узел-ретранслятор",
   "mesh.peer.last_seen_at": "Был в сети {ago}",
-  "mesh.peer.send_unit_amount": "Отправить {amount} {unit}",
   "mesh.peer.direct": "Прямое соединение",
   "mesh.peer.check_distance": "Измерить расстояние",
   "mesh.peer.checking": "Измеряем",
@@ -1302,7 +1301,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Вставьте токен Cashu. В сети он сразу гасится у монетного двора; офлайн сохраняется и автоматически подтверждается у монетного двора, как только вы снова выйдете в сеть.",
   "wallet.receive.scan": "Отсканировать QR-код ecash",
-  "wallet.receive.scan_short": "Сканировать QR",
   "wallet.receive.receiving": "Получаем…",
   "wallet.receive.paste": "Вставить из буфера обмена",
   "wallet.receive.trust_mint_body":

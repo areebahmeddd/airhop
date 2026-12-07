@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Chats filteren",
   "chat.filter.all": "Alle",
   "chat.filter.unread": "Ongelezen",
+  "chat.filter.groups": "Groepen",
   "chat.filter.verified": "Geverifieerd",
   "chat.filter.nearby": "In de buurt",
   "chat.filter.private": "Privé",
@@ -242,8 +243,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Ga naar het Mesh-tabblad en tik op een peer om een versleuteld direct bericht te beginnen.",
   "chat.dm.contact_info": "Contactinfo",
+  "chat.group.info": "Groepsinfo",
   "chat.dm.pin": "Chat vastzetten",
   "chat.dm.unpin": "Chat losmaken",
+  "chat.pin_limit": "Er kunnen maximaal {max} chats worden vastgezet",
   "chat.dm.mute": "Chat dempen",
   "chat.dm.unmute": "Chat weer aanzetten",
   "chat.dm.clear_body":
@@ -329,7 +332,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Direct bericht met {name}.",
   "chat.join.joined_as": "Deelgenomen als {name}",
   "chat.join.name_clash_body":
-    "Je zit al in een ander {name}. Kanaalnamen zijn maar labels, dus deze uitnodiging heeft een eigen kanaal geopend en het kanaal waar je in zat blijft ongemoeid. Je kunt beide hernoemen vanuit de kanaalinfo.",
+    "Je zit al in een ander {name}. Kanaalnamen zijn maar labels, dus deze uitnodiging heeft een eigen kanaal geopend en het kanaal waar je in zat blijft ongemoeid.",
   "chat.join.paste_hint":
     "Een Airhop-link begint met airhop://. Plak er hier een, of controleer wat een aangetikte link heeft ingevuld.",
   "chat.join.key_note":
@@ -1176,13 +1179,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Een direct bericht sturen",
   "mesh.peer.message": "Bericht",
   "mesh.peer.send_sats": "Ecash sturen",
-  "mesh.peer.amount_placeholder": "Bedrag in sats",
-  "mesh.peer.amount_first": "Ecash sturen, vul eerst een bedrag in",
-  "mesh.peer.cancel_send": "Ecash sturen annuleren",
   "mesh.peer.view_peer_online": "Peer {name} bekijken, online",
   "mesh.peer.view_relay_online": "Peer {name} bekijken, online, relayknooppunt",
   "mesh.peer.last_seen_at": "Laatst gezien {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} sturen",
   "mesh.peer.direct": "Directe verbinding",
   "mesh.peer.check_distance": "Afstand nagaan",
   "mesh.peer.checking": "Bezig met nagaan",
@@ -1313,7 +1312,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Plak een Cashu-token. Online wordt het meteen bij de mint ingewisseld; offline wordt het opgeslagen en automatisch bij de mint bevestigd zodra je weer online bent.",
   "wallet.receive.scan": "Een ecash-QR-code scannen",
-  "wallet.receive.scan_short": "QR scannen",
   "wallet.receive.receiving": "Bezig met ontvangen…",
   "wallet.receive.paste": "Plakken vanaf het klembord",
   "wallet.receive.trust_mint_body":

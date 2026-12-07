@@ -29,11 +29,11 @@ import {
 import Avatar from "@ui/components/avatar";
 import BottomSheet from "@ui/components/bottom-sheet";
 import CopyGlyph from "@ui/components/copy-glyph";
+import PrimaryButton from "@ui/components/primary-button";
 import RelayGlyph, { RELAY_ICON } from "@ui/components/relay-glyph";
 import UpperText from "@ui/components/upper-text";
 import { useCopy } from "@ui/hooks/use-copy";
 import {
-  BUTTON_HEIGHT,
   FontFamily,
   FontSize,
   FontWeight,
@@ -626,17 +626,11 @@ export default function ContactInfoSheet({
                   mesh or Nostr, near or far: the rail is chosen for you. It
                   sits below verification because trust comes before money. */}
               {canVerify && (
-                <Pressable
-                  style={styles.verifyBtn}
+                <PrimaryButton
+                  icon="shield"
+                  label={T("chat.contact.verify")}
                   onPress={() => setVerifying(true)}
-                  accessibilityRole="button"
-                  accessibilityLabel={T("chat.contact.verify")}
-                >
-                  <Feather name="shield" size={16} color={Colors.textInverse} />
-                  <Text style={styles.verifyText}>
-                    {T("chat.contact.verify")}
-                  </Text>
-                </Pressable>
+                />
               )}
               {/* The counterpart to Verify for someone met in a location
                   channel, where Verify cannot apply: there is no lasting
@@ -644,58 +638,39 @@ export default function ContactInfoSheet({
                   rather than hidden once tapped, so the screen confirms the send
                   instead of the button quietly vanishing. */}
               {canKeep && (
-                <Pressable
-                  style={[styles.verifyBtn, kept && styles.keepBtnDone]}
+                <PrimaryButton
+                  icon={kept ? "check" : "user-plus"}
+                  label={
+                    kept ? T("chat.geo.card_sent") : T("chat.geo.keep_person")
+                  }
                   onPress={handleKeepPerson}
                   disabled={kept}
-                  accessibilityRole="button"
-                  accessibilityState={{ disabled: kept }}
                   accessibilityLabel={T("chat.geo.keep_person")}
                   accessibilityHint={T("chat.geo.keep_person_desc")}
-                >
-                  <Feather
-                    name={kept ? "check" : "user-plus"}
-                    size={16}
-                    color={Colors.textInverse}
-                  />
-                  <Text style={styles.verifyText}>
-                    {kept ? T("chat.geo.card_sent") : T("chat.geo.keep_person")}
-                  </Text>
-                </Pressable>
+                />
               )}
               {!isRelay && (
-                <Pressable
-                  style={styles.payBtn}
+                <PrimaryButton
+                  variant="outline"
+                  icon="zap"
+                  label={T("wallet.pay.action")}
                   onPress={() => setPaying(true)}
-                  accessibilityRole="button"
-                  accessibilityLabel={T("wallet.pay.action")}
-                >
-                  <Feather name="zap" size={16} color={Colors.textPrimary} />
-                  <Text style={styles.payText}>{T("wallet.pay.action")}</Text>
-                </Pressable>
+                />
               )}
               {/* Same disabled-not-vanished treatment `kept` gets above. */}
               {canRing && (
-                <Pressable
-                  style={[
-                    styles.payBtn,
-                    (ringSending || ringCooldownMs > 0) && styles.keepBtnDone,
-                  ]}
+                <PrimaryButton
+                  variant="outline"
+                  icon="bell"
+                  label={
+                    ringSending
+                      ? T("chat.contact.ringing")
+                      : T("chat.contact.ring_action")
+                  }
                   onPress={handleRing}
                   disabled={ringSending || ringCooldownMs > 0}
-                  accessibilityRole="button"
-                  accessibilityState={{
-                    disabled: ringSending || ringCooldownMs > 0,
-                  }}
                   accessibilityLabel={T("chat.contact.ring_action")}
-                >
-                  <Feather name="bell" size={16} color={Colors.textPrimary} />
-                  <Text style={styles.payText}>
-                    {ringSending
-                      ? T("chat.contact.ringing")
-                      : T("chat.contact.ring_action")}
-                  </Text>
-                </Pressable>
+                />
               )}
               {ringHint !== null && (
                 <Text style={styles.ringHint}>{ringHint}</Text>
@@ -908,41 +883,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     },
     actions: {
       gap: Spacing.sm,
-    },
-    verifyBtn: {
-      minHeight: BUTTON_HEIGHT,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: Spacing.sm,
-      paddingVertical: Spacing.md,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-    },
-    keepBtnDone: {
-      opacity: 0.6,
-    },
-    verifyText: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-    },
-    payBtn: {
-      minHeight: BUTTON_HEIGHT,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: Spacing.sm,
-      paddingVertical: Spacing.md,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.surfaceRaised,
-      borderWidth: 1,
-      borderColor: Colors.border,
-    },
-    payText: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: Colors.textPrimary,
     },
     ringHint: {
       fontSize: FontSize.xs,

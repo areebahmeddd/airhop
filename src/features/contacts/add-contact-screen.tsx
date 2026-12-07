@@ -35,9 +35,8 @@ import { useContactsStore } from "@store/contacts-store";
 import AppModal from "@ui/components/app-modal";
 import Avatar from "@ui/components/avatar";
 import BottomSheet from "@ui/components/bottom-sheet";
+import PrimaryButton from "@ui/components/primary-button";
 import {
-  BUTTON_HEIGHT,
-  DISABLED_OPACITY,
   FontFamily,
   FontSize,
   FontWeight,
@@ -496,19 +495,11 @@ export default function AddContactScreen({
               {error ? <Text style={styles.errorText}>{error}</Text> : null}
             </View>
 
-            <Pressable
-              style={[
-                styles.primaryBtn,
-                !canContinueManual && styles.primaryBtnDisabled,
-              ]}
+            <PrimaryButton
+              label={T("common.continue")}
               onPress={handleManualContinue}
               disabled={!canContinueManual}
-              accessibilityRole="button"
-              accessibilityLabel={T("common.continue")}
-              accessibilityState={{ disabled: !canContinueManual }}
-            >
-              <Text style={styles.primaryBtnText}>{T("common.continue")}</Text>
-            </Pressable>
+            />
 
             <View style={styles.dividerRow}>
               <View style={styles.dividerLine} />
@@ -587,21 +578,17 @@ export default function AddContactScreen({
             </View>
 
             <View style={styles.confirmActions}>
-              <Pressable
-                style={styles.primaryBtn}
-                onPress={handleConfirmAdd}
-                accessibilityRole="button"
-                accessibilityLabel={confirmPrimaryLabel}
-              >
-                <Text style={styles.primaryBtnText}>{confirmPrimaryLabel}</Text>
-              </Pressable>
-              <Pressable
+              <PrimaryButton
+                variant="outline"
+                label={T("common.back")}
                 onPress={handleRescan}
-                accessibilityRole="button"
-                accessibilityLabel={T("common.back")}
-              >
-                <Text style={styles.rescanText}>{T("common.back")}</Text>
-              </Pressable>
+                style={styles.confirmAction}
+              />
+              <PrimaryButton
+                label={confirmPrimaryLabel}
+                onPress={handleConfirmAdd}
+                style={styles.confirmAction}
+              />
             </View>
           </>
         )}
@@ -780,23 +767,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.textMuted,
       lineHeight: LineHeight.xs,
     },
-    primaryBtn: {
-      width: "100%",
-      minHeight: BUTTON_HEIGHT,
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      paddingVertical: Spacing.md,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    primaryBtnDisabled: {
-      opacity: DISABLED_OPACITY,
-    },
-    primaryBtnText: {
-      fontSize: FontSize.base,
-      color: Colors.textInverse,
-      fontWeight: FontWeight.bold,
-    },
     confirmBody: {
       alignItems: "center",
       gap: Spacing.xs,
@@ -829,13 +799,9 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontWeight: FontWeight.semibold,
     },
     confirmActions: {
-      alignItems: "center",
-      gap: Spacing.base,
+      flexDirection: "row",
+      gap: Spacing.sm,
     },
-    rescanText: {
-      fontSize: FontSize.base,
-      color: Colors.textSecondary,
-      fontWeight: FontWeight.medium,
-    },
+    confirmAction: { flex: 1 },
   });
 }

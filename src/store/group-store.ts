@@ -65,6 +65,9 @@ interface GroupState {
   // group back as "you were added", and a copy of the same invite arriving by
   // its other route would ask again.
   left: Record<string, number>;
+  // The names of groups whose creator removed us, for the thread kept as a
+  // record: the group itself is gone with its key. Dropped with the thread.
+  removedNames: Record<string, string>;
   invites: StoredInvite[];
   upsertLocal: (group: BitchatGroup, key: Uint8Array) => void;
   upsertFromState: (payload: GroupStatePayload) => void;
@@ -95,6 +98,8 @@ interface GroupState {
   // `throughEpoch` covers a removal, whose state is newer than the group held:
   // anything up to it is a copy from before we were dropped.
   leave: (groupIDHex: string, throughEpoch?: number) => void;
+  // Left as `leave` leaves, keeping the name for the thread that stays.
+  markRemoved: (groupIDHex: string, throughEpoch: number) => void;
   hasLeft: (groupIDHex: string) => boolean;
   // Whether a state for a group we left is one we already turned down: no
   // newer than the epoch we left at. A re-add rotates the key, so it is newer.
@@ -107,6 +112,7 @@ interface GroupState {
 const STORAGE_ID = "group-store";
 const STORAGE_KEY = "groups";
 const LEFT_KEY = "left";
+const REMOVED_NAMES_KEY = "removed-names";
 const INVITES_KEY = "invites";
 // Newest kept. Anyone who completes a handshake can invite us, so the list is
 // bounded however many arrive, and one inviter holds only a few of its places:
@@ -176,6 +182,21 @@ function loadLeft(): Record<string, number> {
       typeof parsed === "object" &&
       !Array.isArray(parsed)
       ? (parsed as Record<string, number>)
+      : {};
+  } catch {
+    return {};
+  }
+}
+
+function loadRemovedNames(): Record<string, string> {
+  const raw = storage.getString(REMOVED_NAMES_KEY);
+  if (raw === undefined) return {};
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return parsed !== null &&
+      typeof parsed === "object" &&
+      !Array.isArray(parsed)
+      ? (parsed as Record<string, string>)
       : {};
   } catch {
     return {};
@@ -325,7 +346,23 @@ export const useGroupStore = create<GroupState>((set, get) => {
     set({ invites });
   }
 
+  function setRemovedNames(removedNames: Record<string, string>): void {
+    if (Object.keys(removedNames).length === 0) {
+      storage.remove(REMOVED_NAMES_KEY);
+    } else {
+      storage.set(REMOVED_NAMES_KEY, JSON.stringify(removedNames));
+    }
+    set({ removedNames });
+  }
+
+  function forgetRemovedName(groupIDHex: string): void {
+    if (get().removedNames[groupIDHex] === undefined) return;
+    const { [groupIDHex]: _forgotten, ...rest } = get().removedNames;
+    setRemovedNames(rest);
+  }
+
   function forgetLeft(groupIDHex: string): void {
+    forgetRemovedName(groupIDHex);
     if (!get().hasLeft(groupIDHex)) return;
     const { [groupIDHex]: _forgotten, ...left } = get().left;
     persistLeft(left);
@@ -335,6 +372,7 @@ export const useGroupStore = create<GroupState>((set, get) => {
   return {
     groups: load(),
     left: loadLeft(),
+    removedNames: loadRemovedNames(),
     invites: loadInvites(),
 
     upsertLocal(group, key) {
@@ -400,10 +438,12 @@ export const useGroupStore = create<GroupState>((set, get) => {
     acceptInvite(groupIDHex) {
       const invite = get().invites.find((i) => i.groupID === groupIDHex);
       if (invite === undefined) return false;
-      setInvites(get().invites.filter((i) => i.groupID !== groupIDHex));
-      forgetLeft(groupIDHex);
+      // Held before the invite goes, so no moment reads as neither: an open
+      // thread takes that for a removal.
       const { receivedAtMs: _received, invitedBy: _by, ...group } = invite;
       put(group);
+      forgetLeft(groupIDHex);
+      setInvites(get().invites.filter((i) => i.groupID !== groupIDHex));
       return true;
     },
 
@@ -448,7 +488,8 @@ export const useGroupStore = create<GroupState>((set, get) => {
       const id = channel.slice("group:".length);
       return (
         get().groups.find((g) => g.groupID === id)?.name ??
-        get().invites.find((i) => i.groupID === id)?.name
+        get().invites.find((i) => i.groupID === id)?.name ??
+        get().removedNames[id]
       );
     },
 
@@ -480,6 +521,15 @@ export const useGroupStore = create<GroupState>((set, get) => {
       };
       persistLeft(left);
       set({ left });
+      forgetRemovedName(groupIDHex);
+    },
+
+    markRemoved(groupIDHex, throughEpoch) {
+      const name = get().groups.find((g) => g.groupID === groupIDHex)?.name;
+      get().leave(groupIDHex, throughEpoch);
+      if (name !== undefined) {
+        setRemovedNames({ ...get().removedNames, [groupIDHex]: name });
+      }
     },
 
     hasLeft(groupIDHex) {
@@ -492,13 +542,19 @@ export const useGroupStore = create<GroupState>((set, get) => {
     },
 
     reload() {
-      set({ groups: load(), left: loadLeft(), invites: loadInvites() });
+      set({
+        groups: load(),
+        left: loadLeft(),
+        removedNames: loadRemovedNames(),
+        invites: loadInvites(),
+      });
     },
 
     clearAll() {
-      set({ groups: [], left: {}, invites: [] });
+      set({ groups: [], left: {}, removedNames: {}, invites: [] });
       storage.remove(STORAGE_KEY);
       storage.remove(LEFT_KEY);
+      storage.remove(REMOVED_NAMES_KEY);
       storage.remove(INVITES_KEY);
     },
   };

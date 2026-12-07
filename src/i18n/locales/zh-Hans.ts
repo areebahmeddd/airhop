@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "筛选聊天",
   "chat.filter.all": "全部",
   "chat.filter.unread": "未读",
+  "chat.filter.groups": "群组",
   "chat.filter.verified": "已验证",
   "chat.filter.nearby": "附近",
   "chat.filter.private": "私密",
@@ -228,8 +229,10 @@ export const strings: Strings = {
   "chat.dm.none": "没有私信",
   "chat.dm.none_desc": "前往网状网络标签页，点按一个节点即可开始加密私信。",
   "chat.dm.contact_info": "联系人信息",
+  "chat.group.info": "群组信息",
   "chat.dm.pin": "置顶聊天",
   "chat.dm.unpin": "取消置顶聊天",
+  "chat.pin_limit": "最多可置顶 {max} 个聊天",
   "chat.dm.mute": "静音聊天",
   "chat.dm.unmute": "取消静音聊天",
   "chat.dm.clear_body": "删除与 {name} 的所有消息？此操作无法撤销。",
@@ -310,7 +313,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "与 {name} 的私信。",
   "chat.join.joined_as": "已以 {name} 身份加入",
   "chat.join.name_clash_body":
-    "你已经在另一个 {name} 里了。频道名只是标签，所以这个邀请打开了它自己的频道，你原来那个不受影响。可以在各自的频道信息里重命名。",
+    "你已经在另一个 {name} 里了。频道名只是标签，所以这个邀请打开了它自己的频道，你原来那个不受影响。",
   "chat.join.paste_hint":
     "Airhop 链接以 airhop:// 开头。在这里粘贴一个，或检查点按链接后自动填入的内容。",
   "chat.join.key_note":
@@ -1082,13 +1085,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "发一条私信",
   "mesh.peer.message": "消息",
   "mesh.peer.send_sats": "发送 ecash",
-  "mesh.peer.amount_placeholder": "金额（sat）",
-  "mesh.peer.amount_first": "发送 ecash，请先输入金额",
-  "mesh.peer.cancel_send": "取消发送 ecash",
   "mesh.peer.view_peer_online": "查看节点 {name}，在线",
   "mesh.peer.view_relay_online": "查看节点 {name}，在线，中继节点",
   "mesh.peer.last_seen_at": "最后出现：{ago}",
-  "mesh.peer.send_unit_amount": "发送 {amount} {unit}",
   "mesh.peer.direct": "直接连接",
   "mesh.peer.check_distance": "测一下距离",
   "mesh.peer.checking": "测量中",
@@ -1211,7 +1210,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "粘贴一个 Cashu 代币。联网时它会立刻在铸币厂兑付；离线时它会被存下来，等你重新联网后自动与铸币厂确认。",
   "wallet.receive.scan": "扫描 ecash 二维码",
-  "wallet.receive.scan_short": "扫描二维码",
   "wallet.receive.receiving": "接收中…",
   "wallet.receive.paste": "从剪贴板粘贴",
   "wallet.receive.trust_mint_body":

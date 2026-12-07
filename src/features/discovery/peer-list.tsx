@@ -8,24 +8,21 @@
 // since a peer visible here is already reachable.
 
 import { t, useT, useTPlural } from "@i18n";
-import { arrowForward } from "@i18n/layout";
 import { Feather } from "@react-native-vector-icons/feather/static";
 import { keepAsContact } from "@services/keep-as-contact";
 import { getMeshService, type MeshPingResult } from "@services/mesh-service";
-import { describePayResult, payPerson } from "@services/payment-router";
-import { showAlert } from "@store/alert-store";
 import { useBlockedStore } from "@store/blocked-store";
 import { useChatStore } from "@store/chat-store";
 import { isPresent, type NearbyPeer, usePeerStore } from "@store/peer-store";
 import Avatar from "@ui/components/avatar";
-import BottomSheet from "@ui/components/bottom-sheet";
+import BottomSheet, { afterSheetsClose } from "@ui/components/bottom-sheet";
 import CopyGlyph from "@ui/components/copy-glyph";
 import EmptyState from "@ui/components/empty-state";
+import PrimaryButton from "@ui/components/primary-button";
 import RelayGlyph from "@ui/components/relay-glyph";
 import StatusDot from "@ui/components/status-dot";
 import { useCopy } from "@ui/hooks/use-copy";
 import {
-  DISABLED_OPACITY,
   FontFamily,
   FontSize,
   FontWeight,
@@ -36,12 +33,7 @@ import {
   TAB_BAR_CLEARANCE,
   useThemeColors,
 } from "@ui/theme";
-import {
-  amountParts,
-  formatAgo,
-  formatFirmwareVersion,
-  parseWholeNumber,
-} from "@utils/format";
+import { formatAgo, formatFirmwareVersion } from "@utils/format";
 import {
   resolveDisplayName,
   resolvePeerOwnName,
@@ -53,10 +45,10 @@ import {
   Pressable,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from "react-native";
 import AddContactScreen from "../contacts/add-contact-screen";
+import SendEcashSheet from "../wallet/send-ecash-sheet";
 import RadarView from "./radar-view";
 
 type ViewMode = "list" | "radar";
@@ -65,10 +57,6 @@ type ViewMode = "list" | "radar";
 // null on timeout, null already means "not asked", and collapsing the two would
 // render a silent peer as an untouched button after a ten-second wait.
 type ProbeState = MeshPingResult | "pending" | "no-reply" | null;
-
-// One height for every control in the send-sats row: the amount field and both
-// icon buttons. Referenced once each, so the row cannot drift out of alignment.
-const SEND_SATS_ROW_HEIGHT = 44;
 
 const AVATAR_SIZE = 46;
 
@@ -111,12 +99,11 @@ export default function PeerList({
   if (livePeer !== undefined && livePeer !== selectedPeer) {
     setSelectedPeer(livePeer);
   }
-  const [sendSatsAmount, setSendSatsAmount] = useState("");
-  const [showSendSats, setShowSendSats] = useState(false);
-  // Set while a send is in flight. Quoting involves an await, so without this a
-  // double tap starts two sends, and the second loses the reservation race and
-  // reports a confusing "those coins were just used" instead of doing nothing.
-  const [sendingSats, setSendingSats] = useState(false);
+  // Who Send ecash is paying, through the payment sheet the DM thread and the
+  // contact sheet open, so a payment reads the same wherever it starts. Kept
+  // after close, so the name does not blank out while the sheet slides away.
+  const [payee, setPayee] = useState<NearbyPeer | null>(null);
+  const [paying, setPaying] = useState(false);
   const { copied: copiedPeerID, copy } = useCopy();
 
   // Outcome of a mesh ping against the open peer.
@@ -179,8 +166,6 @@ export default function PeerList({
 
   function closeSheet(): void {
     setSelectedPeer(null);
-    setShowSendSats(false);
-    setSendSatsAmount("");
     setProbe(null);
   }
 
@@ -207,54 +192,6 @@ export default function PeerList({
       current?.peerID === peerID ? { peerID, result } : current,
     );
   }
-
-  // Ecash hand-off to a peer standing next to you. All of the proof handling
-  // (selection, fees, reserving so an undelivered token can be reclaimed) lives
-  // in the shared transfer service; this only supplies who and how much.
-  async function handleSendSats(peer: NearbyPeer): Promise<void> {
-    const amount = parsedSats;
-    if (amount === null || sendingSats) return;
-
-    setSendingSats(true);
-    let result;
-    try {
-      result = await payPerson({
-        peerID: peer.peerID,
-        amount,
-        recipientName: peer.nickname,
-      });
-    } finally {
-      setSendingSats(false);
-    }
-    if (!result) return;
-
-    setSendSatsAmount("");
-    setShowSendSats(false);
-    closeSheet();
-    onOpenDM?.(`dm:${peer.peerID}`);
-    // The thread just opened shows the bubble, so only speak up when the
-    // token did not go straight out. A peer standing next to you normally takes
-    // the radio rail, which needs no explanation.
-    if (result.rail !== "mesh") {
-      showAlert(
-        t("wallet.pay.sent_title", {
-          ...amountParts(result.amount, result.unit),
-          name: peer.nickname,
-        }),
-        describePayResult(result),
-      );
-    }
-  }
-
-  // The typed amount as a number, or null when it is not a spendable one.
-  //
-  // Parsed here rather than inside handleSendSats, so one source of validity
-  // drives both the button's disabled state and the send. Otherwise a "0", a
-  // stray "-" or a pasted "12.5" leaves an enabled arrow that does nothing,
-  // which the user cannot tell from a failed send.
-  const parsedSats = useMemo(() => {
-    return parseWholeNumber(sendSatsAmount);
-  }, [sendSatsAmount]);
 
   function handleQRScanned(peerID: string): void {
     const channel = `dm:${peerID}`;
@@ -450,112 +387,38 @@ export default function PeerList({
               // Message + Send sats: a tight pair of actions, not spread apart
               // by the sheet's larger identity/actions rhythm.
               <View style={styles.sheetActions}>
-                <Pressable
-                  style={styles.sheetMessageBtn}
+                <PrimaryButton
+                  icon="message-circle"
+                  label={T("mesh.peer.message")}
                   onPress={() => handleSendDM(shownPeer)}
-                  accessibilityRole="button"
                   accessibilityLabel={T("mesh.peer.send_dm")}
-                >
-                  <Feather
-                    name="message-circle"
-                    size={18}
-                    color={Colors.textInverse}
-                  />
-                  <Text style={styles.sheetMessageBtnText}>
-                    {T("mesh.peer.message")}
-                  </Text>
-                </Pressable>
-
-                {!showSendSats ? (
-                  <Pressable
-                    style={styles.sheetSatsBtn}
-                    onPress={() => setShowSendSats(true)}
-                    accessibilityRole="button"
-                    accessibilityLabel={T("mesh.peer.send_sats")}
-                  >
-                    <Feather
-                      name="zap"
-                      size={16}
-                      color={Colors.textSecondary}
-                    />
-                    <Text style={styles.sheetSatsBtnText}>
-                      {T("mesh.peer.send_sats")}
-                    </Text>
-                  </Pressable>
-                ) : (
-                  <View style={styles.sendSatsRow}>
-                    <TextInput
-                      style={styles.sendSatsInput}
-                      value={sendSatsAmount}
-                      onChangeText={setSendSatsAmount}
-                      placeholder={T("mesh.peer.amount_placeholder")}
-                      placeholderTextColor={Colors.textMuted}
-                      keyboardType="number-pad"
-                      returnKeyType="send"
-                      autoFocus
-                      selectionColor={Colors.selection}
-                      onSubmitEditing={() => void handleSendSats(shownPeer)}
-                    />
-                    <Pressable
-                      style={[
-                        styles.sendSatsConfirm,
-                        (parsedSats === null || sendingSats) &&
-                          styles.sendSatsConfirmDisabled,
-                      ]}
-                      onPress={() => void handleSendSats(shownPeer)}
-                      disabled={parsedSats === null || sendingSats}
-                      accessibilityRole="button"
-                      accessibilityLabel={
-                        parsedSats === null
-                          ? T("mesh.peer.amount_first")
-                          : t(
-                              "mesh.peer.send_unit_amount",
-                              amountParts(parsedSats, "sat"),
-                            )
-                      }
-                      accessibilityState={{
-                        disabled: parsedSats === null || sendingSats,
-                        busy: sendingSats,
-                      }}
-                    >
-                      {/* Quoting is a network round trip; a frozen arrow would
-                          invite the double tap `sendingSats` guards against. */}
-                      {sendingSats ? (
-                        <ActivityIndicator
-                          size="small"
-                          color={Colors.textInverse}
-                        />
-                      ) : (
-                        <Feather
-                          name={arrowForward}
-                          size={16}
-                          color={Colors.textInverse}
-                        />
-                      )}
-                    </Pressable>
-                    <Pressable
-                      style={styles.sendSatsCancel}
-                      onPress={() => {
-                        setShowSendSats(false);
-                        setSendSatsAmount("");
-                      }}
-                      disabled={sendingSats}
-                      accessibilityRole="button"
-                      accessibilityLabel={T("mesh.peer.cancel_send")}
-                    >
-                      <Feather
-                        name="x"
-                        size={16}
-                        color={Colors.textSecondary}
-                      />
-                    </Pressable>
-                  </View>
-                )}
+                />
+                <PrimaryButton
+                  variant="outline"
+                  icon="zap"
+                  label={T("mesh.peer.send_sats")}
+                  onPress={() => {
+                    // One sheet at a time: the peer sheet slides away first.
+                    const peer = shownPeer;
+                    closeSheet();
+                    afterSheetsClose(() => {
+                      setPayee(peer);
+                      setPaying(true);
+                    });
+                  }}
+                />
               </View>
             )}
           </>
         )}
       </BottomSheet>
+
+      <SendEcashSheet
+        visible={paying}
+        onClose={() => setPaying(false)}
+        peerID={payee?.peerID ?? ""}
+        displayName={payee?.nickname ?? ""}
+      />
 
       <AddContactScreen
         visible={showQRScan}
@@ -829,74 +692,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontSize: FontSize.xs,
       color: Colors.textMuted,
       lineHeight: LineHeight.xs,
-    },
-    sheetMessageBtn: {
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      paddingVertical: Spacing.md,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: Spacing.sm,
-    },
-    sheetMessageBtnText: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: Colors.textInverse,
-    },
-    sheetSatsBtn: {
-      borderRadius: Radius.full,
-      paddingVertical: Spacing.md,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: Spacing.sm,
-      backgroundColor: Colors.surfaceRaised,
-      borderWidth: 1,
-      borderColor: Colors.border,
-    },
-    sheetSatsBtnText: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: Colors.textSecondary,
-    },
-    sendSatsRow: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: Spacing.sm,
-    },
-    sendSatsInput: {
-      flex: 1,
-      height: SEND_SATS_ROW_HEIGHT,
-      backgroundColor: Colors.surfaceRaised,
-      borderRadius: Radius.full,
-      borderWidth: 1,
-      borderColor: Colors.border,
-      paddingHorizontal: Spacing.base,
-      paddingVertical: 0,
-      fontSize: FontSize.base,
-      color: Colors.textPrimary,
-    },
-    sendSatsConfirm: {
-      width: SEND_SATS_ROW_HEIGHT,
-      height: SEND_SATS_ROW_HEIGHT,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    sendSatsConfirmDisabled: {
-      opacity: DISABLED_OPACITY,
-    },
-    sendSatsCancel: {
-      width: SEND_SATS_ROW_HEIGHT,
-      height: SEND_SATS_ROW_HEIGHT,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.surfaceRaised,
-      borderWidth: 1,
-      borderColor: Colors.border,
-      alignItems: "center",
-      justifyContent: "center",
     },
   });
 }

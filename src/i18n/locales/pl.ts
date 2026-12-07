@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Filtruj czaty",
   "chat.filter.all": "Wszystkie",
   "chat.filter.unread": "Nieprzeczytane",
+  "chat.filter.groups": "Grupy",
   "chat.filter.verified": "Zweryfikowane",
   "chat.filter.nearby": "W pobliżu",
   "chat.filter.private": "Prywatne",
@@ -243,8 +244,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Przejdź do zakładki Mesh i naciśnij peera, żeby zacząć zaszyfrowaną rozmowę bezpośrednią.",
   "chat.dm.contact_info": "Informacje o kontakcie",
+  "chat.group.info": "Informacje o grupie",
   "chat.dm.pin": "Przypnij czat",
   "chat.dm.unpin": "Odepnij czat",
+  "chat.pin_limit": "Można przypiąć najwyżej {max} czaty",
   "chat.dm.mute": "Wycisz czat",
   "chat.dm.unmute": "Wyłącz wyciszenie czatu",
   "chat.dm.clear_body":
@@ -329,7 +332,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Rozmowa bezpośrednia z {name}.",
   "chat.join.joined_as": "Dołączono jako {name}",
   "chat.join.name_clash_body":
-    "Jesteś już w innym {name}. Nazwy kanałów to tylko etykiety, więc to zaproszenie otworzyło własny kanał, a ten, w którym byłeś, pozostaje nietknięty. Każdy z nich możesz przemianować w jego informacjach.",
+    "Jesteś już w innym {name}. Nazwy kanałów to tylko etykiety, więc to zaproszenie otworzyło własny kanał, a ten, w którym byłeś, pozostaje nietknięty.",
   "chat.join.paste_hint":
     "Link Airhop zaczyna się od airhop://. Wklej go tutaj albo sprawdź ten, który wpisał naciśnięty link.",
   "chat.join.key_note":
@@ -1176,14 +1179,10 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Wyślij wiadomość bezpośrednią",
   "mesh.peer.message": "Wiadomość",
   "mesh.peer.send_sats": "Wyślij ecash",
-  "mesh.peer.amount_placeholder": "Kwota w satach",
-  "mesh.peer.amount_first": "Wyślij ecash, najpierw podaj kwotę",
-  "mesh.peer.cancel_send": "Anuluj wysyłanie ecash",
   "mesh.peer.view_peer_online": "Pokaż peera {name}, dostępny",
   "mesh.peer.view_relay_online":
     "Pokaż peera {name}, dostępny, węzeł przekaźnikowy",
   "mesh.peer.last_seen_at": "Ostatnio widziany {ago}",
-  "mesh.peer.send_unit_amount": "Wyślij {amount} {unit}",
   "mesh.peer.direct": "Połączenie bezpośrednie",
   "mesh.peer.check_distance": "Sprawdź odległość",
   "mesh.peer.checking": "Sprawdzanie",
@@ -1313,7 +1312,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Wklej token Cashu. Przy internecie realizuje się w mennicy od razu; offline zostaje zapisany i automatycznie potwierdzony w mennicy, gdy znów będziesz online.",
   "wallet.receive.scan": "Zeskanuj kod QR z ecash",
-  "wallet.receive.scan_short": "Skanuj QR",
   "wallet.receive.receiving": "Odbieranie…",
   "wallet.receive.paste": "Wklej ze schowka",
   "wallet.receive.trust_mint_body":

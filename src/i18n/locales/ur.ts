@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "چیٹس فلٹر کریں",
   "chat.filter.all": "سب",
   "chat.filter.unread": "غیر پڑھی ہوئی",
+  "chat.filter.groups": "گروپ",
   "chat.filter.verified": "تصدیق شدہ",
   "chat.filter.nearby": "قریب",
   "chat.filter.private": "نجی",
@@ -239,8 +240,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "خفیہ براہ راست پیغام شروع کرنے کے لیے میش ٹیب پر جائیں اور کسی پیئر کو چھوئیں۔",
   "chat.dm.contact_info": "رابطے کی معلومات",
+  "chat.group.info": "گروپ کی معلومات",
   "chat.dm.pin": "چیٹ ٹانکیں",
   "chat.dm.unpin": "چیٹ کی ٹانک ہٹائیں",
+  "chat.pin_limit": "زیادہ سے زیادہ {max} چیٹس ٹانکی جا سکتی ہیں",
   "chat.dm.mute": "چیٹ خاموش کریں",
   "chat.dm.unmute": "چیٹ کی خاموشی ہٹائیں",
   "chat.dm.clear_body":
@@ -323,7 +326,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "{name} کے ساتھ براہ راست پیغام۔",
   "chat.join.joined_as": "{name} کے طور پر شامل ہوئے",
   "chat.join.name_clash_body":
-    "آپ پہلے ہی ایک اور {name} میں ہیں۔ چینل کے نام محض عنوان ہوتے ہیں، سو اس دعوت نے اپنا الگ چینل کھولا ہے اور جس میں آپ تھے وہ اچھوتا ہے۔ آپ دونوں میں سے کسی کا نام اس کی چینل معلومات سے بدل سکتے ہیں۔",
+    "آپ پہلے ہی ایک اور {name} میں ہیں۔ چینل کے نام محض عنوان ہوتے ہیں، سو اس دعوت نے اپنا الگ چینل کھولا ہے اور جس میں آپ تھے وہ اچھوتا ہے۔",
   "chat.join.paste_hint":
     "Airhop کا ربط airhop:// سے شروع ہوتا ہے۔ کوئی ربط یہاں چسپاں کریں، یا وہ ربط جانچ لیں جو کسی ربط کو چھونے سے یہاں بھر گیا۔",
   "chat.join.key_note":
@@ -1153,13 +1156,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "براہ راست پیغام بھیجیں",
   "mesh.peer.message": "پیغام",
   "mesh.peer.send_sats": "ecash بھیجیں",
-  "mesh.peer.amount_placeholder": "sat میں رقم",
-  "mesh.peer.amount_first": "ecash بھیجیں، پہلے رقم درج کریں",
-  "mesh.peer.cancel_send": "ecash بھیجنا منسوخ کریں",
   "mesh.peer.view_peer_online": "پیئر {name} دیکھیں، آن لائن",
   "mesh.peer.view_relay_online": "پیئر {name} دیکھیں، آن لائن، ریلے نوڈ",
   "mesh.peer.last_seen_at": "آخری بار دیکھا گیا {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} بھیجیں",
   "mesh.peer.direct": "براہ راست تعلق",
   "mesh.peer.check_distance": "فاصلہ جانچیں",
   "mesh.peer.checking": "جانچا جا رہا ہے",
@@ -1287,7 +1286,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Cashu ٹوکن چسپاں کریں۔ آن لائن ہو تو ٹکسال پر فوراً بھنا لیا جاتا ہے؛ آف لائن ہو تو محفوظ ہو جاتا ہے اور آپ کے دوبارہ آن لائن ہوتے ہی ٹکسال سے خودبخود تصدیق ہو جاتی ہے۔",
   "wallet.receive.scan": "ecash کا QR کوڈ اسکین کریں",
-  "wallet.receive.scan_short": "QR اسکین کریں",
   "wallet.receive.receiving": "وصول ہو رہا ہے…",
   "wallet.receive.paste": "کلپ بورڈ سے چسپاں کریں",
   "wallet.receive.trust_mint_body":

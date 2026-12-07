@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Tapis sembang",
   "chat.filter.all": "Semua",
   "chat.filter.unread": "Belum dibaca",
+  "chat.filter.groups": "Kumpulan",
   "chat.filter.verified": "Disahkan",
   "chat.filter.nearby": "Berdekatan",
   "chat.filter.private": "Peribadi",
@@ -239,8 +240,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Pergi ke tab Mesh dan ketik seorang rakan untuk memulakan mesej terus yang disulitkan.",
   "chat.dm.contact_info": "Maklumat kenalan",
+  "chat.group.info": "Maklumat kumpulan",
   "chat.dm.pin": "Sematkan sembang",
   "chat.dm.unpin": "Nyahsemat sembang",
+  "chat.pin_limit": "Maksimum {max} sembang boleh disematkan",
   "chat.dm.mute": "Bisukan sembang",
   "chat.dm.unmute": "Nyahbisukan sembang",
   "chat.dm.clear_body":
@@ -325,7 +328,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Mesej terus dengan {name}.",
   "chat.join.joined_as": "Menyertai sebagai {name}",
   "chat.join.name_clash_body":
-    "Anda sudah berada dalam {name} yang berbeza. Nama saluran hanyalah label, jadi jemputan ini membuka salurannya sendiri dan saluran yang anda sertai tidak disentuh. Anda boleh menamakan semula kedua-duanya daripada maklumat salurannya.",
+    "Anda sudah berada dalam {name} yang berbeza. Nama saluran hanyalah label, jadi jemputan ini membuka salurannya sendiri dan saluran yang anda sertai tidak disentuh.",
   "chat.join.paste_hint":
     "Pautan Airhop bermula dengan airhop://. Tampal di sini, atau semak pautan yang telah diisi apabila anda mengetik pautan.",
   "chat.join.key_note":
@@ -1179,14 +1182,10 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Hantar mesej terus",
   "mesh.peer.message": "Mesej",
   "mesh.peer.send_sats": "Hantar ecash",
-  "mesh.peer.amount_placeholder": "Jumlah dalam sat",
-  "mesh.peer.amount_first": "Hantar ecash, masukkan jumlah dahulu",
-  "mesh.peer.cancel_send": "Batalkan penghantaran ecash",
   "mesh.peer.view_peer_online": "Lihat rakan {name}, dalam talian",
   "mesh.peer.view_relay_online":
     "Lihat rakan {name}, dalam talian, nod geganti",
   "mesh.peer.last_seen_at": "Kali terakhir dilihat {ago}",
-  "mesh.peer.send_unit_amount": "Hantar {amount} {unit}",
   "mesh.peer.direct": "Sambungan terus",
   "mesh.peer.check_distance": "Periksa jarak",
   "mesh.peer.checking": "Memeriksa",
@@ -1317,7 +1316,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Tampal satu token Cashu. Dalam talian ia ditebus di mint serta-merta; luar talian ia disimpan dan disahkan dengan mint secara automatik sebaik anda kembali dalam talian.",
   "wallet.receive.scan": "Imbas kod QR ecash",
-  "wallet.receive.scan_short": "Imbas QR",
   "wallet.receive.receiving": "Menerima…",
   "wallet.receive.paste": "Tampal daripada papan keratan",
   "wallet.receive.trust_mint_body":

@@ -127,6 +127,7 @@ import Avatar from "@ui/components/avatar";
 import BottomSheet from "@ui/components/bottom-sheet";
 import CopyGlyph from "@ui/components/copy-glyph";
 import MeshStatusBar from "@ui/components/mesh-status-bar";
+import PrimaryButton from "@ui/components/primary-button";
 import RelayGlyph from "@ui/components/relay-glyph";
 import SelectCheck, { SELECT_CHECK_SIZE } from "@ui/components/select-check";
 import Toast from "@ui/components/toast";
@@ -137,7 +138,6 @@ import { useCopy } from "@ui/hooks/use-copy";
 import { useKeyboardInset } from "@ui/hooks/use-keyboard";
 import { useReducedMotion } from "@ui/hooks/use-reduced-motion";
 import {
-  BUTTON_HEIGHT,
   DISABLED_OPACITY,
   Duration,
   FontFamily,
@@ -276,7 +276,7 @@ import {
   PUBLIC_FORWARD_BURST,
 } from "./forward-rules";
 import ForwardSheet from "./forward-sheet";
-import GroupInviteBar from "./group-invite-bar";
+import GroupInviteBar, { GroupRemovedBar } from "./group-invite-bar";
 import {
   CANCEL_SLIDE_DISARM,
   CANCEL_SLIDE_DISTANCE,
@@ -1918,6 +1918,16 @@ export default function MessageThread({
     (s) =>
       isGroup && s.invites.some((i) => groupChannel(i.groupID) === channel),
   );
+  // Neither held nor offered: the creator removed us, and the thread stays as
+  // a record with nothing to send under.
+  const groupRemoved = useGroupStore(
+    (s) =>
+      isGroup &&
+      !invitePending &&
+      !s.groups.some((g) => groupChannel(g.groupID) === channel),
+  );
+  // Nothing can be typed into a group until it is joined, or after a removal.
+  const composerHidden = invitePending || groupRemoved;
   // The creator withdrew the invite while it was open: its chat is gone, so
   // there is nothing left here to show.
   const inviteWithdrawn = useChatStore(
@@ -7030,7 +7040,7 @@ export default function MessageThread({
       {/* The compose row and the recording bar under it, measured as one: a
           video note's camera stops above both. */}
       <View onLayout={(e) => setComposeAreaHeight(e.nativeEvent.layout.height)}>
-        {!selecting && !invitePending && replyTarget !== null && (
+        {!selecting && !composerHidden && replyTarget !== null && (
           <ReplyBanner
             name={replyTarget.senderNickname}
             snippet={quote?.snippet ?? ""}
@@ -7040,7 +7050,14 @@ export default function MessageThread({
         {!selecting && invitePending && (
           <GroupInviteBar channel={channel} onDeclined={onBack} />
         )}
-        {!selecting && !invitePending && (
+        {!selecting && groupRemoved && !inviteWithdrawn && (
+          <GroupRemovedBar
+            channel={channel}
+            name={displayName}
+            onLeft={onBack}
+          />
+        )}
+        {!selecting && !composerHidden && (
           <View
             style={[
               styles.composeBar,
@@ -7385,13 +7402,12 @@ export default function MessageThread({
             {T("chat.thread.attach_note")}
           </Text>
         </View>
-        <Pressable
-          style={styles.attachCancel}
+        <PrimaryButton
+          variant="outline"
+          label={T("common.cancel")}
           onPress={() => setShowAttachMenu(false)}
-          accessibilityRole="button"
-        >
-          <Text style={styles.attachCancelText}>{T("common.cancel")}</Text>
-        </Pressable>
+          style={styles.attachCancel}
+        />
       </BottomSheet>
 
       {/* One point, no live updates. Mesh DMs only, see ATTACH_OPTIONS. */}
@@ -7404,7 +7420,7 @@ export default function MessageThread({
         />
       )}
 
-      {/* Shared with the contact sheet, Mesh and Wallet, so the rail and its
+      {/* Shared with the contact sheet and Mesh, so the rail and its
           wording match wherever a payment starts. */}
       {isDM && dmPeerID !== null && (
         <SendEcashSheet
@@ -7575,23 +7591,14 @@ export default function MessageThread({
                 )}
               </View>
               <View style={styles.dmInfoActions}>
-                <Pressable
-                  style={styles.senderInfoMessageBtn}
+                <PrimaryButton
+                  icon="message-circle"
+                  label={T("chat.thread.message")}
                   onPress={handleMessageSender}
-                  accessibilityRole="button"
                   accessibilityLabel={t("chat.thread.message_peer", {
                     name: senderDisplayName,
                   })}
-                >
-                  <Feather
-                    name="message-circle"
-                    size={16}
-                    color={Colors.textInverse}
-                  />
-                  <Text style={styles.senderInfoMessageText}>
-                    {T("chat.thread.message")}
-                  </Text>
-                </Pressable>
+                />
               </View>
             </>
           )}
@@ -8133,20 +8140,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.textMuted,
     },
     attachCancel: {
-      minHeight: BUTTON_HEIGHT,
-      backgroundColor: Colors.surfaceRaised,
-      borderRadius: Radius.full,
-      paddingVertical: Spacing.md,
-      alignItems: "center",
-      justifyContent: "center",
       marginTop: Spacing.base,
-      borderWidth: 1,
-      borderColor: Colors.border,
-    },
-    attachCancelText: {
-      fontSize: FontSize.base,
-      color: Colors.textPrimary,
-      fontWeight: FontWeight.semibold,
     },
     recordingBar: {
       flexDirection: "row",
@@ -8533,21 +8527,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       paddingTop: Spacing.md,
       borderTopWidth: StyleSheet.hairlineWidth,
       borderTopColor: Colors.border,
-    },
-    senderInfoMessageBtn: {
-      width: "100%",
-      minHeight: BUTTON_HEIGHT,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: Spacing.sm,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-    },
-    senderInfoMessageText: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
     },
     paymentCard: {
       marginTop: Spacing.xs,

@@ -11,11 +11,10 @@ import { Feather } from "@react-native-vector-icons/feather/static";
 import { useChatStore } from "@store/chat-store";
 import BottomSheet from "@ui/components/bottom-sheet";
 import ChoiceList from "@ui/components/choice-list";
+import PrimaryButton from "@ui/components/primary-button";
 import UpperText from "@ui/components/upper-text";
 import { useAnnounce } from "@ui/hooks/use-announce";
 import {
-  BUTTON_HEIGHT,
-  DISABLED_OPACITY,
   FontSize,
   FontWeight,
   LineHeight,
@@ -114,19 +113,11 @@ export function StartNewSheet({
       >
         <Text style={styles.modalTitle}>{T("chat.new.title")}</Text>
 
+        {/* Narrowest reach first: people picked by name, then anyone with
+            the link, then anyone in an area. The two that land under Channels
+            sit together. */}
         <ChoiceList
           choices={[
-            {
-              key: "channel",
-              icon: "hash",
-              title: T("chat.new.channel_label"),
-              detail: T("chat.new.channel_desc"),
-              a11yLabel: T("chat.new.channel"),
-              onPress: () => {
-                setShowChooser(false);
-                setShowJoinModal(true);
-              },
-            },
             {
               key: "group",
               icon: "users",
@@ -136,6 +127,17 @@ export function StartNewSheet({
               onPress: () => {
                 setShowChooser(false);
                 setShowNewGroup(true);
+              },
+            },
+            {
+              key: "channel",
+              icon: "hash",
+              title: T("chat.new.channel_label"),
+              detail: T("chat.new.channel_desc"),
+              a11yLabel: T("chat.new.channel"),
+              onPress: () => {
+                setShowChooser(false);
+                setShowJoinModal(true);
               },
             },
             {
@@ -152,14 +154,11 @@ export function StartNewSheet({
           ]}
         />
 
-        <Pressable
-          style={styles.modalCancel}
+        <PrimaryButton
+          variant="outline"
+          label={T("common.cancel")}
           onPress={() => setShowChooser(false)}
-          accessibilityRole="button"
-          accessibilityLabel={T("common.cancel")}
-        >
-          <Text style={styles.modalCancelText}>{T("common.cancel")}</Text>
-        </Pressable>
+        />
       </BottomSheet>
 
       {/* Step 2a: the private channel form. */}
@@ -300,24 +299,18 @@ export function StartNewSheet({
         </Pressable>
 
         <View style={styles.modalActions}>
-          <Pressable
-            style={styles.modalCancel}
+          <PrimaryButton
+            variant="outline"
+            label={T("common.back")}
             onPress={() => resetJoinModal(true)}
-            accessibilityRole="button"
             accessibilityLabel={T("chat.new.back_to_chooser")}
-          >
-            <Text style={styles.modalCancelText}>{T("common.back")}</Text>
-          </Pressable>
-          <Pressable
-            style={[
-              styles.modalConfirm,
-              !canCreate && styles.modalConfirmDisabled,
-            ]}
+            style={styles.modalAction}
+          />
+          <PrimaryButton
+            label={T("chat.new.create")}
             onPress={handleAdd}
             disabled={!canCreate}
-            accessibilityRole="button"
             accessibilityLabel={T("chat.new.create_channel")}
-            accessibilityState={{ disabled: !canCreate }}
             accessibilityHint={
               nameTooShort
                 ? T("chat.new.name_required")
@@ -325,9 +318,8 @@ export function StartNewSheet({
                   ? T("chat.new.name_taken")
                   : undefined
             }
-          >
-            <Text style={styles.modalConfirmText}>{T("chat.new.create")}</Text>
-          </Pressable>
+            style={styles.modalAction}
+          />
         </View>
       </BottomSheet>
 
@@ -484,38 +476,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       gap: Spacing.sm,
       marginTop: Spacing.xs,
     },
-    modalCancel: {
-      flex: 1,
-      minHeight: BUTTON_HEIGHT,
-      backgroundColor: Colors.surfaceRaised,
-      borderWidth: 1,
-      borderColor: Colors.border,
-      borderRadius: Radius.full,
-      paddingVertical: Spacing.md,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    modalCancelText: {
-      fontSize: FontSize.base,
-      color: Colors.textPrimary,
-      fontWeight: FontWeight.semibold,
-    },
-    modalConfirm: {
-      flex: 1,
-      minHeight: BUTTON_HEIGHT,
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      paddingVertical: Spacing.md,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    modalConfirmDisabled: {
-      opacity: DISABLED_OPACITY,
-    },
-    modalConfirmText: {
-      fontSize: FontSize.base,
-      color: Colors.textInverse,
-      fontWeight: FontWeight.semibold,
-    },
+    modalAction: { flex: 1 },
   });
 }

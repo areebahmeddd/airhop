@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Filtrar conversas",
   "chat.filter.all": "Todas",
   "chat.filter.unread": "Não lidas",
+  "chat.filter.groups": "Grupos",
   "chat.filter.verified": "Verificado",
   "chat.filter.nearby": "Por perto",
   "chat.filter.private": "Privadas",
@@ -241,8 +242,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Vá até a aba Malha e toque num par para começar uma mensagem direta criptografada.",
   "chat.dm.contact_info": "Informações do contato",
+  "chat.group.info": "Informações do grupo",
   "chat.dm.pin": "Fixar a conversa",
   "chat.dm.unpin": "Desafixar a conversa",
+  "chat.pin_limit": "É possível fixar até {max} conversas",
   "chat.dm.mute": "Silenciar a conversa",
   "chat.dm.unmute": "Reativar o som da conversa",
   "chat.dm.clear_body":
@@ -330,7 +333,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Mensagem direta com {name}.",
   "chat.join.joined_as": "Você entrou como {name}",
   "chat.join.name_clash_body":
-    "Você já está em outro {name}. Nomes de canal são só rótulos, então este convite abriu o próprio canal e aquele em que você estava ficou intacto. Dá para renomear qualquer um deles nas informações do canal.",
+    "Você já está em outro {name}. Nomes de canal são só rótulos, então este convite abriu o próprio canal e aquele em que você estava ficou intacto.",
   "chat.join.paste_hint":
     "Um link do Airhop começa com airhop://. Cole um aqui ou confira o que um link tocado preencheu.",
   "chat.join.key_note":
@@ -1177,13 +1180,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Enviar uma mensagem direta",
   "mesh.peer.message": "Mensagem",
   "mesh.peer.send_sats": "Enviar ecash",
-  "mesh.peer.amount_placeholder": "Valor em sats",
-  "mesh.peer.amount_first": "Enviar ecash, informe um valor antes",
-  "mesh.peer.cancel_send": "Cancelar o envio de ecash",
   "mesh.peer.view_peer_online": "Ver o par {name}, online",
   "mesh.peer.view_relay_online": "Ver o par {name}, online, nó repetidor",
   "mesh.peer.last_seen_at": "Visto por último {ago}",
-  "mesh.peer.send_unit_amount": "Enviar {amount} {unit}",
   "mesh.peer.direct": "Conexão direta",
   "mesh.peer.check_distance": "Conferir a distância",
   "mesh.peer.checking": "Conferindo",
@@ -1316,7 +1315,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Cole um token Cashu. Online ele é resgatado na casa de emissão na hora; offline ele fica guardado e é confirmado com a casa de emissão automaticamente assim que você voltar a ficar online.",
   "wallet.receive.scan": "Escanear um código QR de ecash",
-  "wallet.receive.scan_short": "Escanear QR",
   "wallet.receive.receiving": "Recebendo…",
   "wallet.receive.paste": "Colar da área de transferência",
   "wallet.receive.trust_mint_body":

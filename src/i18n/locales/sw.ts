@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Chuja mazungumzo",
   "chat.filter.all": "Yote",
   "chat.filter.unread": "Hayajasomwa",
+  "chat.filter.groups": "Vikundi",
   "chat.filter.verified": "Amethibitishwa",
   "chat.filter.nearby": "Karibu",
   "chat.filter.private": "Faragha",
@@ -244,8 +245,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Nenda kwenye kichupo cha Mesh na uguse peer ili kuanzisha ujumbe wa moja kwa moja uliosimbwa.",
   "chat.dm.contact_info": "Taarifa za anwani",
+  "chat.group.info": "Taarifa za kikundi",
   "chat.dm.pin": "Bandika gumzo",
   "chat.dm.unpin": "Ondoa ubandikaji wa gumzo",
+  "chat.pin_limit": "Gumzo zisizozidi {max} zinaweza kubandikwa",
   "chat.dm.mute": "Nyamazisha gumzo",
   "chat.dm.unmute": "Ondoa unyamazishaji wa gumzo",
   "chat.dm.clear_body":
@@ -331,7 +334,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Ujumbe wa moja kwa moja na {name}.",
   "chat.join.joined_as": "Umejiunga kama {name}",
   "chat.join.name_clash_body":
-    "Tayari upo kwenye {name} tofauti. Majina ya vituo ni lebo tu, kwa hivyo mwaliko huu umefungua kituo chake mwenyewe na kile ulichokuwamo hakijaguswa. Unaweza kubadilisha jina la chochote kati yake kutoka taarifa za kituo chake.",
+    "Tayari upo kwenye {name} tofauti. Majina ya vituo ni lebo tu, kwa hivyo mwaliko huu umefungua kituo chake mwenyewe na kile ulichokuwamo hakijaguswa.",
   "chat.join.paste_hint":
     "Kiungo cha Airhop huanza na airhop://. Kibandike hapa, au kagua kile ambacho kiungo ulichogusa kimejaza.",
   "chat.join.key_note":
@@ -1173,14 +1176,10 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Tuma ujumbe wa moja kwa moja",
   "mesh.peer.message": "Ujumbe",
   "mesh.peer.send_sats": "Tuma ecash",
-  "mesh.peer.amount_placeholder": "Kiasi katika sat",
-  "mesh.peer.amount_first": "Tuma ecash, weka kiasi kwanza",
-  "mesh.peer.cancel_send": "Ghairi kutuma ecash",
   "mesh.peer.view_peer_online": "Tazama peer {name}, yuko mtandaoni",
   "mesh.peer.view_relay_online":
     "Tazama peer {name}, yuko mtandaoni, nodi ya relay",
   "mesh.peer.last_seen_at": "Alionekana mara ya mwisho {ago}",
-  "mesh.peer.send_unit_amount": "Tuma {amount} {unit}",
   "mesh.peer.direct": "Muunganisho wa moja kwa moja",
   "mesh.peer.check_distance": "Kagua umbali",
   "mesh.peer.checking": "Inakagua",
@@ -1310,7 +1309,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Bandika tokeni ya Cashu. Ukiwa mtandaoni hukombolewa kwenye mint papo hapo; nje ya mtandao huhifadhiwa na kuthibitishwa na mint kiotomatiki utakaporudi mtandaoni.",
   "wallet.receive.scan": "Changanua msimbo wa QR wa ecash",
-  "wallet.receive.scan_short": "Changanua QR",
   "wallet.receive.receiving": "Inapokea…",
   "wallet.receive.paste": "Bandika kutoka ubao wa kunakili",
   "wallet.receive.trust_mint_body":

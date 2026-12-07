@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Saring obrolan",
   "chat.filter.all": "Semua",
   "chat.filter.unread": "Belum dibaca",
+  "chat.filter.groups": "Grup",
   "chat.filter.verified": "Terverifikasi",
   "chat.filter.nearby": "Di dekat sini",
   "chat.filter.private": "Pribadi",
@@ -241,8 +242,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Buka tab Mesh lalu ketuk seorang rekan untuk memulai pesan langsung yang terenkripsi.",
   "chat.dm.contact_info": "Info kontak",
+  "chat.group.info": "Info grup",
   "chat.dm.pin": "Sematkan obrolan",
   "chat.dm.unpin": "Lepas sematan obrolan",
+  "chat.pin_limit": "Maksimal {max} obrolan dapat disematkan",
   "chat.dm.mute": "Bisukan obrolan",
   "chat.dm.unmute": "Bunyikan obrolan",
   "chat.dm.clear_body":
@@ -328,7 +331,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Pesan langsung dengan {name}.",
   "chat.join.joined_as": "Bergabung sebagai {name}",
   "chat.join.name_clash_body":
-    "Kamu sudah berada di {name} yang berbeda. Nama kanal hanyalah label, jadi undangan ini membuka kanalnya sendiri dan kanal yang kamu ikuti tidak tersentuh. Kamu bisa mengganti nama keduanya dari info kanalnya.",
+    "Kamu sudah berada di {name} yang berbeda. Nama kanal hanyalah label, jadi undangan ini membuka kanalnya sendiri dan kanal yang kamu ikuti tidak tersentuh.",
   "chat.join.paste_hint":
     "Tautan Airhop diawali airhop://. Tempel di sini, atau periksa isian dari tautan yang kamu ketuk.",
   "chat.join.key_note":
@@ -1176,13 +1179,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Kirim pesan langsung",
   "mesh.peer.message": "Pesan",
   "mesh.peer.send_sats": "Kirim ecash",
-  "mesh.peer.amount_placeholder": "Jumlah dalam sat",
-  "mesh.peer.amount_first": "Kirim ecash, isi jumlahnya dulu",
-  "mesh.peer.cancel_send": "Batalkan kirim ecash",
   "mesh.peer.view_peer_online": "Lihat rekan {name}, daring",
   "mesh.peer.view_relay_online": "Lihat rekan {name}, daring, simpul relai",
   "mesh.peer.last_seen_at": "Terakhir terlihat {ago}",
-  "mesh.peer.send_unit_amount": "Kirim {amount} {unit}",
   "mesh.peer.direct": "Sambungan langsung",
   "mesh.peer.check_distance": "Periksa jarak",
   "mesh.peer.checking": "Memeriksa",
@@ -1312,7 +1311,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Tempel sebuah token Cashu. Saat daring ia langsung ditukar di mint; saat luring ia disimpan dan dikonfirmasi ke mint secara otomatis begitu kamu kembali daring.",
   "wallet.receive.scan": "Pindai kode QR ecash",
-  "wallet.receive.scan_short": "Pindai QR",
   "wallet.receive.receiving": "Menerima…",
   "wallet.receive.paste": "Tempel dari papan klip",
   "wallet.receive.trust_mint_body":

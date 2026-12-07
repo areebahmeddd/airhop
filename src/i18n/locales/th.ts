@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "กรองแชท",
   "chat.filter.all": "ทั้งหมด",
   "chat.filter.unread": "ยังไม่ได้อ่าน",
+  "chat.filter.groups": "กลุ่ม",
   "chat.filter.verified": "ยืนยันแล้ว",
   "chat.filter.nearby": "ใกล้เคียง",
   "chat.filter.private": "ส่วนตัว",
@@ -230,8 +231,10 @@ export const strings: Strings = {
   "chat.dm.none": "ไม่มีข้อความโดยตรง",
   "chat.dm.none_desc": "ไปที่แท็บเมชแล้วแตะเพียร์เพื่อเริ่ม DM ที่เข้ารหัส",
   "chat.dm.contact_info": "ข้อมูลผู้ติดต่อ",
+  "chat.group.info": "ข้อมูลกลุ่ม",
   "chat.dm.pin": "ปักหมุดแชท",
   "chat.dm.unpin": "เลิกปักหมุดแชท",
+  "chat.pin_limit": "ปักหมุดแชทได้สูงสุด {max} รายการ",
   "chat.dm.mute": "ปิดเสียงแชท",
   "chat.dm.unmute": "เปิดเสียงแชท",
   "chat.dm.clear_body": "ลบข้อความทั้งหมดกับ {name} หรือไม่ การกระทำนี้ย้อนกลับไม่ได้",
@@ -311,7 +314,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "ข้อความโดยตรงกับ {name}",
   "chat.join.joined_as": "เข้าร่วมในชื่อ {name}",
   "chat.join.name_clash_body":
-    "คุณอยู่ใน {name} อีกช่องหนึ่งอยู่แล้ว ชื่อช่องเป็นเพียงป้ายกำกับ คำเชิญนี้จึงเปิดช่องของตัวเองขึ้นมา และช่องที่คุณอยู่ไม่ถูกแตะต้อง เปลี่ยนชื่อช่องใดก็ได้จากข้อมูลช่องของมัน",
+    "คุณอยู่ใน {name} อีกช่องหนึ่งอยู่แล้ว ชื่อช่องเป็นเพียงป้ายกำกับ คำเชิญนี้จึงเปิดช่องของตัวเองขึ้นมา และช่องที่คุณอยู่ไม่ถูกแตะต้อง",
   "chat.join.paste_hint":
     "ลิงก์ Airhop ขึ้นต้นด้วย airhop:// วางลิงก์ที่นี่ หรือตรวจสอบลิงก์ที่ถูกกรอกไว้ให้เมื่อคุณแตะลิงก์",
   "chat.join.key_note":
@@ -1084,13 +1087,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "ส่งข้อความโดยตรง",
   "mesh.peer.message": "ข้อความ",
   "mesh.peer.send_sats": "ส่ง ecash",
-  "mesh.peer.amount_placeholder": "จำนวนเป็น sats",
-  "mesh.peer.amount_first": "ส่ง ecash โปรดใส่จำนวนก่อน",
-  "mesh.peer.cancel_send": "ยกเลิกการส่ง ecash",
   "mesh.peer.view_peer_online": "ดูเพียร์ {name}, ออนไลน์",
   "mesh.peer.view_relay_online": "ดูเพียร์ {name}, ออนไลน์ โหนดรีเลย์",
   "mesh.peer.last_seen_at": "เห็นล่าสุด {ago}",
-  "mesh.peer.send_unit_amount": "ส่ง {amount} {unit}",
   "mesh.peer.direct": "การเชื่อมต่อโดยตรง",
   "mesh.peer.check_distance": "ตรวจระยะ",
   "mesh.peer.checking": "กำลังตรวจ",
@@ -1213,7 +1212,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "วางโทเคน Cashu เมื่อออนไลน์มันจะถูกแลกที่มินต์ทันที เมื่อออฟไลน์มันจะถูกเก็บไว้และยืนยันกับมินต์โดยอัตโนมัติเมื่อคุณกลับมาออนไลน์",
   "wallet.receive.scan": "สแกนคิวอาร์โค้ด ecash",
-  "wallet.receive.scan_short": "สแกน QR",
   "wallet.receive.receiving": "กำลังรับ…",
   "wallet.receive.paste": "วางจากคลิปบอร์ด",
   "wallet.receive.trust_mint_body":

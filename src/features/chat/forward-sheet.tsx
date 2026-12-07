@@ -87,11 +87,12 @@ function isSealed(channel: string): boolean {
   return useChatStore.getState().channelKeys[channel] !== undefined;
 }
 
-// Section order top-to-bottom. Only non-empty sections render.
+// Section order top-to-bottom, rooms then people, groups beside DMs as the
+// Chats lists keep them. Only non-empty sections render.
 const SECTION_ORDER: { kind: ForwardKind; titleKey: TranslationKey }[] = [
   { kind: "channel", titleKey: "chat.forward.channels" },
-  { kind: "group", titleKey: "chat.forward.groups" },
   { kind: "location", titleKey: "chat.forward.locations" },
+  { kind: "group", titleKey: "chat.forward.groups" },
   { kind: "dm", titleKey: "chat.forward.dms" },
 ];
 

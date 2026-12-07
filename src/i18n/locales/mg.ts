@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Sivana ny resaka",
   "chat.filter.all": "Rehetra",
   "chat.filter.unread": "Tsy mbola novakiana",
+  "chat.filter.groups": "Vondrona",
   "chat.filter.verified": "Voamarina",
   "chat.filter.nearby": "Akaiky",
   "chat.filter.private": "Manokana",
@@ -244,8 +245,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Mandehana any amin'ny takelaka Harato ary tsindrio teboka iray mba hanomboka hafatra mivantana voafono.",
   "chat.dm.contact_info": "Mombamomba ny fifandraisana",
+  "chat.group.info": "Mombamomba ny vondrona",
   "chat.dm.pin": "Apetaho ny resaka",
   "chat.dm.unpin": "Esory ny fametahana",
+  "chat.pin_limit": "Resaka {max} farafahabetsany no azo apetaka",
   "chat.dm.mute": "Ampanginy ny resaka",
   "chat.dm.unmute": "Avereno ny feon'ny resaka",
   "chat.dm.clear_body":
@@ -334,7 +337,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Hafatra mivantana amin'i {name}.",
   "chat.join.joined_as": "Niditra ho {name}",
   "chat.join.name_clash_body":
-    "Efa ao amin'ny {name} hafa ianao. Marika fotsiny ny anaran'ny fantsona, ka nanokatra ny fantsonany manokana ity fanasana ity, ary tsy voakasika ilay nisy anao. Azonao ovaina anarana izy roa avy amin'ny mombamomba ny fantsona.",
+    "Efa ao amin'ny {name} hafa ianao. Marika fotsiny ny anaran'ny fantsona, ka nanokatra ny fantsonany manokana ity fanasana ity, ary tsy voakasika ilay nisy anao.",
   "chat.join.paste_hint":
     "Manomboka amin'ny airhop:// ny rohy Airhop. Apetaho eto izany, na hamarino ilay nofenoin'ny rohy notsindrianao.",
   "chat.join.key_note":
@@ -1199,14 +1202,10 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Mandefa hafatra mivantana",
   "mesh.peer.message": "Hafatra",
   "mesh.peer.send_sats": "Mandefa ecash",
-  "mesh.peer.amount_placeholder": "Sanda amin'ny sat",
-  "mesh.peer.amount_first": "Mandefa ecash, soraty aloha ny sanda",
-  "mesh.peer.cancel_send": "Foano ny fandefasana ecash",
   "mesh.peer.view_peer_online": "Jereo ny teboka {name}, an-tserasera",
   "mesh.peer.view_relay_online":
     "Jereo ny teboka {name}, an-tserasera, teboka mpanelanelana",
   "mesh.peer.last_seen_at": "Hita farany {ago}",
-  "mesh.peer.send_unit_amount": "Alefaso {amount} {unit}",
   "mesh.peer.direct": "Fifandraisana mivantana",
   "mesh.peer.check_distance": "Jereo ny halavirana",
   "mesh.peer.checking": "Manamarina",
@@ -1342,7 +1341,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Apetaho ny tapakila Cashu. Rehefa an-tserasera dia vidina avy hatrany any amin'ny mpamoaka izy; raha tsy misy Internet dia tehirizina ary hamarinina ho azy amin'ny mpamoaka raha vao miverina an-tserasera ianao.",
   "wallet.receive.scan": "Alaivo sary ny kaody QR ecash",
-  "wallet.receive.scan_short": "Alaivo sary ny QR",
   "wallet.receive.receiving": "Raisina…",
   "wallet.receive.paste": "Apetaho avy amin'ny takelaka fitehirizana",
   "wallet.receive.trust_mint_body":

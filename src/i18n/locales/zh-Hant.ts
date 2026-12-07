@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "篩選聊天",
   "chat.filter.all": "全部",
   "chat.filter.unread": "未讀",
+  "chat.filter.groups": "群組",
   "chat.filter.verified": "已驗證",
   "chat.filter.nearby": "附近",
   "chat.filter.private": "私密",
@@ -228,8 +229,10 @@ export const strings: Strings = {
   "chat.dm.none": "沒有私訊",
   "chat.dm.none_desc": "前往網狀網路分頁，點一下某個節點即可開始加密私訊。",
   "chat.dm.contact_info": "聯絡人資訊",
+  "chat.group.info": "群組資訊",
   "chat.dm.pin": "置頂聊天",
   "chat.dm.unpin": "取消置頂聊天",
+  "chat.pin_limit": "最多可置頂 {max} 個聊天",
   "chat.dm.mute": "靜音聊天",
   "chat.dm.unmute": "取消靜音聊天",
   "chat.dm.clear_body": "刪除與 {name} 的所有訊息？此動作無法復原。",
@@ -310,7 +313,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "與 {name} 的私訊。",
   "chat.join.joined_as": "已用 {name} 的身分加入",
   "chat.join.name_clash_body":
-    "你已經在另一個 {name} 裡了。頻道名稱只是標籤，所以這個邀請開了它自己的頻道，你原本那個不受影響。可以在各自的頻道資訊裡重新命名。",
+    "你已經在另一個 {name} 裡了。頻道名稱只是標籤，所以這個邀請開了它自己的頻道，你原本那個不受影響。",
   "chat.join.paste_hint":
     "Airhop 連結以 airhop:// 開頭。在這裡貼上一個，或檢查點連結後自動填入的內容。",
   "chat.join.key_note":
@@ -1082,13 +1085,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "傳一則私訊",
   "mesh.peer.message": "訊息",
   "mesh.peer.send_sats": "傳送 ecash",
-  "mesh.peer.amount_placeholder": "金額（sat）",
-  "mesh.peer.amount_first": "傳送 ecash，請先輸入金額",
-  "mesh.peer.cancel_send": "取消傳送 ecash",
   "mesh.peer.view_peer_online": "查看節點 {name}，上線中",
   "mesh.peer.view_relay_online": "查看節點 {name}，上線中，中繼節點",
   "mesh.peer.last_seen_at": "最後出現：{ago}",
-  "mesh.peer.send_unit_amount": "傳送 {amount} {unit}",
   "mesh.peer.direct": "直接連線",
   "mesh.peer.check_distance": "量一下距離",
   "mesh.peer.checking": "量測中",
@@ -1212,7 +1211,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "貼上一個 Cashu 代幣。連上網路時它會立刻在鑄幣廠兌付；離線時它會被存起來，等你重新連上網路後自動向鑄幣廠確認。",
   "wallet.receive.scan": "掃描 ecash QR 碼",
-  "wallet.receive.scan_short": "掃描 QR 碼",
   "wallet.receive.receiving": "接收中…",
   "wallet.receive.paste": "從剪貼簿貼上",
   "wallet.receive.trust_mint_body":

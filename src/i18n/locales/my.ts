@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "စကားပြောများ စစ်ထုတ်ရန်",
   "chat.filter.all": "အားလုံး",
   "chat.filter.unread": "မဖတ်ရသေး",
+  "chat.filter.groups": "အဖွဲ့များ",
   "chat.filter.verified": "အတည်ပြုပြီး",
   "chat.filter.nearby": "အနီးအနား",
   "chat.filter.private": "သီးသန့်",
@@ -233,8 +234,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "စာဝှက်ထားသော တိုက်ရိုက်မက်ဆေ့ဂျ် စတင်ရန် မက်ရှ်တဘ်သို့သွား၍ လုပ်ဖော်ကိုင်ဖက်တစ်ဦးကို နှိပ်ပါ။",
   "chat.dm.contact_info": "အဆက်အသွယ် အချက်အလက်",
+  "chat.group.info": "အဖွဲ့ အချက်အလက်",
   "chat.dm.pin": "စကားပြော ပင်ထိုးပါ",
   "chat.dm.unpin": "စကားပြော ပင်ဖြုတ်ပါ",
+  "chat.pin_limit": "စကားပြော အများဆုံး {max} ခု ပင်ထိုးနိုင်သည်",
   "chat.dm.mute": "စကားပြော အသံပိတ်ပါ",
   "chat.dm.unmute": "စကားပြော အသံဖွင့်ပါ",
   "chat.dm.clear_body": "{name} နှင့် မက်ဆေ့ဂျ်အားလုံးကို ဖျက်မလား? ဤအရာကို ပြန်ပြင်၍ မရပါ။",
@@ -315,7 +318,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "{name} နှင့် တိုက်ရိုက်မက်ဆေ့ဂျ်။",
   "chat.join.joined_as": "{name} အဖြစ် ဝင်ပြီးပါပြီ",
   "chat.join.name_clash_body":
-    "သင်သည် အခြား {name} တစ်ခုတွင် ရှိနေပြီးဖြစ်သည်။ ချန်နယ်အမည်များသည် အညွှန်းသာဖြစ်၍ ဤဖိတ်ကြားချက်က ကိုယ်ပိုင်ချန်နယ်တစ်ခု ဖွင့်ခဲ့ပြီး သင်ရှိနေခဲ့သည်ကို မထိပါ။ မည်သည့်ချန်နယ်ကိုမဆို ၎င်း၏ချန်နယ်အချက်အလက်မှ အမည်ပြောင်းနိုင်သည်။",
+    "သင်သည် အခြား {name} တစ်ခုတွင် ရှိနေပြီးဖြစ်သည်။ ချန်နယ်အမည်များသည် အညွှန်းသာဖြစ်၍ ဤဖိတ်ကြားချက်က ကိုယ်ပိုင်ချန်နယ်တစ်ခု ဖွင့်ခဲ့ပြီး သင်ရှိနေခဲ့သည်ကို မထိပါ။",
   "chat.join.paste_hint":
     "Airhop လင့်ခ်သည် airhop:// ဖြင့် စတင်သည်။ ဤနေရာတွင် ကူးထည့်ပါ၊ သို့မဟုတ် နှိပ်လိုက်သောလင့်ခ်က ဖြည့်ပေးထားသည့်အရာကို စစ်ဆေးပါ။",
   "chat.join.key_note":
@@ -1115,13 +1118,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "တိုက်ရိုက်မက်ဆေ့ဂျ် ပို့ပါ",
   "mesh.peer.message": "မက်ဆေ့ဂျ်",
   "mesh.peer.send_sats": "ecash ပို့ပါ",
-  "mesh.peer.amount_placeholder": "ပမာဏ sats ဖြင့်",
-  "mesh.peer.amount_first": "ecash ပို့ပါ၊ ပမာဏကို အရင်ထည့်ပါ",
-  "mesh.peer.cancel_send": "ecash ပို့ခြင်းကို ပယ်ဖျက်ပါ",
   "mesh.peer.view_peer_online": "လုပ်ဖော်ကိုင်ဖက် {name} ကို ကြည့်ပါ၊ အွန်လိုင်း",
   "mesh.peer.view_relay_online": "လုပ်ဖော်ကိုင်ဖက် {name} ကို ကြည့်ပါ၊ အွန်လိုင်း၊ ထပ်ဆင့်လွှင့်ဆုံမှတ်",
   "mesh.peer.last_seen_at": "နောက်ဆုံး တွေ့ခဲ့ချိန် {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} ပို့ပါ",
   "mesh.peer.direct": "တိုက်ရိုက်ချိတ်ဆက်မှု",
   "mesh.peer.check_distance": "အကွာအဝေး စစ်ပါ",
   "mesh.peer.checking": "စစ်ဆေးနေသည်",
@@ -1247,7 +1246,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Cashu တိုကင်တစ်ခု ကူးထည့်ပါ။ အွန်လိုင်းဖြစ်လျှင် မင့်တွင် ချက်ချင်း ရွေးနုတ်ပါသည်။ အော့ဖ်လိုင်းဖြစ်လျှင် သိမ်းထားပြီး အွန်လိုင်းပြန်ရောက်သည်နှင့် မင့်နှင့် အလိုအလျောက် အတည်ပြုပါသည်။",
   "wallet.receive.scan": "ecash QR ကုဒ်တစ်ခု စကန်ဖတ်ပါ",
-  "wallet.receive.scan_short": "QR စကန်ဖတ်ပါ",
   "wallet.receive.receiving": "လက်ခံနေသည်…",
   "wallet.receive.paste": "ကလစ်ဘုတ်မှ ကူးထည့်ပါ",
   "wallet.receive.trust_mint_body":

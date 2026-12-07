@@ -369,6 +369,24 @@ describe("removeMessage", () => {
   });
 });
 
+describe("togglePinChannel", () => {
+  it("refuses a fourth pin in a list and keeps the other list's room", () => {
+    for (const c of ["dm:a", "group:b", "dm:c"]) {
+      expect(state().togglePinChannel(c)).toBe(true);
+    }
+    expect(state().togglePinChannel("dm:d")).toBe(false);
+    expect(state().pinnedChannels).not.toContain("dm:d");
+    expect(state().togglePinChannel("#hikers")).toBe(true);
+  });
+
+  it("always unpins, and the freed slot takes a new pin", () => {
+    for (const c of ["dm:a", "dm:b", "dm:c"]) state().togglePinChannel(c);
+    expect(state().togglePinChannel("dm:a")).toBe(true);
+    expect(state().togglePinChannel("dm:d")).toBe(true);
+    expect(state().pinnedChannels).toEqual(["dm:b", "dm:c", "dm:d"]);
+  });
+});
+
 describe("toggleMuteChannel", () => {
   it("mutes and unmutes a conversation", () => {
     state().toggleMuteChannel("dm:aaa");

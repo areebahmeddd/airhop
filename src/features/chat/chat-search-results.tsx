@@ -124,6 +124,11 @@ const MEDIA_FILTERS: {
 // Debounce so fast typing doesn't recompute the scan on every keystroke.
 const DEBOUNCE_MS = 150;
 
+// The glyph a group carries on the Direct list, and a room's hash otherwise.
+function roomIcon(channel: string): FeatherIconName {
+  return channel.startsWith("group:") ? "users" : "hash";
+}
+
 interface Props {
   query: string;
   onSelectChat: (channel: string) => void;
@@ -436,7 +441,11 @@ function ChatResultRow({
         />
       ) : (
         <View style={styles.channelIcon}>
-          <Feather name="hash" size={16} color={colors.textSecondary} />
+          <Feather
+            name={roomIcon(hit.channel)}
+            size={16}
+            color={colors.textSecondary}
+          />
         </View>
       )}
       <Text style={styles.chatName} numberOfLines={1}>
@@ -515,7 +524,7 @@ function MessageResultRow({
     >
       <View style={styles.channelIcon}>
         <Feather
-          name={hit.channel.startsWith("dm:") ? "user" : "hash"}
+          name={hit.channel.startsWith("dm:") ? "user" : roomIcon(hit.channel)}
           size={16}
           color={colors.textSecondary}
         />

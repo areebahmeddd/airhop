@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Lọc cuộc trò chuyện",
   "chat.filter.all": "Tất cả",
   "chat.filter.unread": "Chưa đọc",
+  "chat.filter.groups": "Nhóm",
   "chat.filter.verified": "Đã xác minh",
   "chat.filter.nearby": "Ở gần",
   "chat.filter.private": "Riêng tư",
@@ -239,8 +240,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Vào thẻ Mạng lưới và chạm một nút mạng để bắt đầu tin nhắn riêng được mã hóa.",
   "chat.dm.contact_info": "Thông tin liên hệ",
+  "chat.group.info": "Thông tin nhóm",
   "chat.dm.pin": "Ghim cuộc trò chuyện",
   "chat.dm.unpin": "Bỏ ghim cuộc trò chuyện",
+  "chat.pin_limit": "Chỉ có thể ghim tối đa {max} cuộc trò chuyện",
   "chat.dm.mute": "Tắt tiếng cuộc trò chuyện",
   "chat.dm.unmute": "Bật tiếng cuộc trò chuyện",
   "chat.dm.clear_body":
@@ -323,7 +326,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Tin nhắn riêng với {name}.",
   "chat.join.joined_as": "Đã tham gia với tên {name}",
   "chat.join.name_clash_body":
-    "Bạn đã ở trong một {name} khác rồi. Tên kênh chỉ là nhãn, nên lời mời này đã mở kênh riêng của nó, còn kênh bạn đang ở vẫn nguyên vẹn. Bạn có thể đổi tên cả hai từ phần thông tin kênh.",
+    "Bạn đã ở trong một {name} khác rồi. Tên kênh chỉ là nhãn, nên lời mời này đã mở kênh riêng của nó, còn kênh bạn đang ở vẫn nguyên vẹn.",
   "chat.join.paste_hint":
     "Liên kết Airhop bắt đầu bằng airhop://. Dán một liên kết vào đây, hoặc kiểm tra liên kết đã được điền sẵn khi bạn chạm vào.",
   "chat.join.key_note":
@@ -1156,14 +1159,10 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Gửi một tin nhắn riêng",
   "mesh.peer.message": "Tin nhắn",
   "mesh.peer.send_sats": "Gửi ecash",
-  "mesh.peer.amount_placeholder": "Số tiền tính bằng sat",
-  "mesh.peer.amount_first": "Gửi ecash, hãy nhập số tiền trước",
-  "mesh.peer.cancel_send": "Hủy gửi ecash",
   "mesh.peer.view_peer_online": "Xem nút mạng {name}, đang trực tuyến",
   "mesh.peer.view_relay_online":
     "Xem nút mạng {name}, đang trực tuyến, nút chuyển tiếp",
   "mesh.peer.last_seen_at": "Thấy lần cuối {ago}",
-  "mesh.peer.send_unit_amount": "Gửi {amount} {unit}",
   "mesh.peer.direct": "Kết nối trực tiếp",
   "mesh.peer.check_distance": "Đo khoảng cách",
   "mesh.peer.checking": "Đang đo",
@@ -1292,7 +1291,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Dán một token Cashu. Khi có mạng, nó được đổi ngay tại nhà đúc; khi ngoại tuyến, nó được lưu lại và tự động xác nhận với nhà đúc khi bạn có mạng trở lại.",
   "wallet.receive.scan": "Quét một mã QR ecash",
-  "wallet.receive.scan_short": "Quét QR",
   "wallet.receive.receiving": "Đang nhận…",
   "wallet.receive.paste": "Dán từ bảng nhớ tạm",
   "wallet.receive.trust_mint_body":

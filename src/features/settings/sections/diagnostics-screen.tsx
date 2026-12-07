@@ -21,7 +21,6 @@ import {
 } from "@core/mesh/links/link-registry";
 import { GCS_MAX_BYTES, GCS_TARGET_FPR } from "@core/mesh/sync/gossip-sync";
 import { t, useT, useTPlural } from "@i18n";
-import { Feather } from "@react-native-vector-icons/feather/static";
 import { MaterialDesignIcons } from "@react-native-vector-icons/material-design-icons/static";
 import {
   getDiagnosticsReport,
@@ -31,6 +30,7 @@ import { getMeshService } from "@services/mesh-service";
 import { useMeshStateStore } from "@store/mesh-state-store";
 import { isPresent, usePeerStore } from "@store/peer-store";
 import BottomSheet, { afterSheetsClose } from "@ui/components/bottom-sheet";
+import PrimaryButton from "@ui/components/primary-button";
 import { RELAY_ICON } from "@ui/components/relay-glyph";
 import Toast from "@ui/components/toast";
 import UpperText from "@ui/components/upper-text";
@@ -39,7 +39,7 @@ import { FontFamily, FontSize, Spacing, useThemeColors } from "@ui/theme";
 import { formatBytes, formatNumber, formatPercent } from "@utils/format";
 import { resolveDisplayName } from "@utils/peer-display-name";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import {
   GroupDivider,
   SettingLinkRow,
@@ -352,37 +352,17 @@ export default function DiagnosticsScreen({
           {T("settings.diag.share_desc")}
         </Text>
         <View style={[styles.sheetActions, local.sheetActions]}>
-          <Pressable
-            style={({ pressed }) => [
-              styles.sheetBtn,
-              local.sheetButton,
-              pressed && styles.sheetBtnPressed,
-            ]}
-            onPress={handleCopy}
-            accessibilityRole="button"
-            accessibilityLabel={T("common.copy")}
-          >
-            <View style={local.sheetButtonContent}>
-              <Feather name="copy" size={16} color={Colors.textPrimary} />
-              <Text style={styles.sheetBtnText}>{T("common.copy")}</Text>
-            </View>
-          </Pressable>
-          <Pressable
-            style={({ pressed }) => [
-              styles.sheetBtnPrimary,
-              pressed && styles.sheetBtnPrimaryPressed,
-            ]}
+          <PrimaryButton
+            icon="share"
+            label={T("common.share")}
             onPress={handleShare}
-            accessibilityRole="button"
-            accessibilityLabel={T("common.share")}
-          >
-            <View style={local.sheetButtonContent}>
-              <Feather name="share" size={16} color={Colors.textInverse} />
-              <Text style={styles.sheetBtnTextPrimary}>
-                {T("common.share")}
-              </Text>
-            </View>
-          </Pressable>
+          />
+          <PrimaryButton
+            variant="outline"
+            icon="copy"
+            label={T("common.copy")}
+            onPress={handleCopy}
+          />
         </View>
       </BottomSheet>
       <Toast message={toast} onHide={() => setToast(null)} />
@@ -418,14 +398,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.textMuted,
     },
     sheetActions: {
-      gap: Spacing.sm,
-    },
-    sheetButton: {
-      marginTop: 0,
-    },
-    sheetButtonContent: {
-      flexDirection: "row" as const,
-      alignItems: "center" as const,
       gap: Spacing.sm,
     },
     // Explains the Sync group above it, so it stays muted and centered.

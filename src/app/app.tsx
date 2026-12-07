@@ -182,6 +182,7 @@ import {
   type ChannelFilter,
   type DmFilter,
 } from "@utils/chat-filter";
+import { chatListOf, type ChatList } from "@utils/chat-list";
 import { isMeshLink } from "@utils/deep-link";
 import { amountParts } from "@utils/format";
 import { sumUnread } from "@utils/unread";
@@ -254,7 +255,6 @@ DeviceEventEmitter.addListener("AirhopBLE.meshStopRequested", () => {
   applyPresence("away", mesh === null ? "" : peerIDToUsername(mesh.peerID));
 });
 
-type ChatSubTab = "channels" | "dms";
 type ChatView =
   { kind: "list" } | { kind: "thread"; channel: string } | { kind: "search" };
 
@@ -836,7 +836,7 @@ function AppContent(): React.JSX.Element {
   // sends the user straight to the screen that resolves it.
   const [profileEntryView, setProfileEntryView] =
     useState<SettingsView>("root");
-  const [chatSubTab, setChatSubTab] = useState<ChatSubTab>("channels");
+  const [chatSubTab, setChatSubTab] = useState<ChatList>("channels");
   const [channelFilter, setChannelFilter] = useState<ChannelFilter>("all");
   const [dmFilter, setDmFilter] = useState<DmFilter>("all");
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
@@ -955,7 +955,7 @@ function AppContent(): React.JSX.Element {
           // channel name is persisted by setLastThread and cleared by closeThread.
           const { lastThread } = useChatStore.getState();
           if (lastThread) {
-            if (lastThread.startsWith("dm:")) setChatSubTab("dms");
+            setChatSubTab(chatListOf(lastThread));
             setChatView({ kind: "thread", channel: lastThread });
           }
         } else {
@@ -1057,16 +1057,18 @@ function AppContent(): React.JSX.Element {
 
   // Aggregate unread for the badges, muted conversations excluded (their
   // per-row count still shows; they just do not shout at the app level). Split
-  // by the "dm:" prefix (see chat-store) so the Channels/Direct segments show
-  // which side the activity is on, from one source of truth.
+  // by chatListOf so the Channels/Direct segments show which side the activity
+  // is on, from one source of truth.
   const chatsUnread = sumUnread(unreadCounts, mutedChannels);
   const channelsUnread = sumUnread(
     unreadCounts,
     mutedChannels,
-    (channel) => !channel.startsWith("dm:"),
+    (channel) => chatListOf(channel) === "channels",
   );
-  const dmsUnread = sumUnread(unreadCounts, mutedChannels, (channel) =>
-    channel.startsWith("dm:"),
+  const dmsUnread = sumUnread(
+    unreadCounts,
+    mutedChannels,
+    (channel) => chatListOf(channel) === "dms",
   );
 
   // Derived state computed before any early return so hook call order is stable.
@@ -1414,8 +1416,9 @@ function AppContent(): React.JSX.Element {
     setLastThread(channel);
     // So returning to list view lands on whichever sub-tab this channel
     // actually belongs to. That matters when opened from search, which spans
-    // both; a no-op when opened from the list itself (already the right tab).
-    setChatSubTab(channel.startsWith("dm:") ? "dms" : "channels");
+    // both, and for a group made from the + sheet on Channels, which lists it
+    // under Direct; a no-op when opened from the list itself.
+    setChatSubTab(chatListOf(channel));
     // The thread render is gated on `tab === "chats"`, so setting the view
     // without the tab would open nothing: a tapped notification, a deep link or
     // the restored last thread would land on whatever tab is showing.
@@ -1515,7 +1518,7 @@ function AppContent(): React.JSX.Element {
   // Jump to the conversation a transfer belongs to (from the global badge).
   function openTransferChannel(channel: string): void {
     setLastThread(channel);
-    setChatSubTab(channel.startsWith("dm:") ? "dms" : "channels");
+    setChatSubTab(chatListOf(channel));
     navigateToTab("chats", false);
     setChatView({ kind: "thread", channel });
   }
@@ -2238,7 +2241,7 @@ function AppContent(): React.JSX.Element {
                       // Scoped to this thread's list so the back button reflects what the user
                       // actually returns to, matching the Channels/Direct split.
                       backUnreadCount={
-                        openThread.startsWith("dm:")
+                        chatListOf(openThread) === "dms"
                           ? dmsUnread
                           : channelsUnread
                       }

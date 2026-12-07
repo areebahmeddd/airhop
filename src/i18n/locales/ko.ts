@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "채팅 필터",
   "chat.filter.all": "전체",
   "chat.filter.unread": "읽지 않음",
+  "chat.filter.groups": "그룹",
   "chat.filter.verified": "확인됨",
   "chat.filter.nearby": "근처",
   "chat.filter.private": "비공개",
@@ -235,8 +236,10 @@ export const strings: Strings = {
   "chat.dm.none": "다이렉트 메시지가 없습니다",
   "chat.dm.none_desc": "메시 탭에서 피어를 탭해 암호화된 DM을 시작하세요.",
   "chat.dm.contact_info": "연락처 정보",
+  "chat.group.info": "그룹 정보",
   "chat.dm.pin": "채팅 고정",
   "chat.dm.unpin": "채팅 고정 해제",
+  "chat.pin_limit": "채팅은 최대 {max}개까지 고정할 수 있습니다",
   "chat.dm.mute": "채팅 음소거",
   "chat.dm.unmute": "채팅 음소거 해제",
   "chat.dm.clear_body":
@@ -320,7 +323,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "{name}과(와)의 다이렉트 메시지.",
   "chat.join.joined_as": "{name}(으)로 참여했습니다",
   "chat.join.name_clash_body":
-    "이미 이름이 같은 다른 {name}에 참여해 있습니다. 채널 이름은 그저 이름표라서 이 초대는 별도의 채널을 열었고, 원래 있던 채널은 그대로입니다. 어느 쪽이든 채널 정보에서 이름을 바꿀 수 있습니다.",
+    "이미 이름이 같은 다른 {name}에 참여해 있습니다. 채널 이름은 그저 이름표라서 이 초대는 별도의 채널을 열었고, 원래 있던 채널은 그대로입니다.",
   "chat.join.paste_hint":
     "Airhop 링크는 airhop://로 시작합니다. 여기에 붙여넣거나, 탭한 링크로 채워진 내용을 확인하세요.",
   "chat.join.key_note":
@@ -1143,13 +1146,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "다이렉트 메시지 보내기",
   "mesh.peer.message": "메시지",
   "mesh.peer.send_sats": "ecash 보내기",
-  "mesh.peer.amount_placeholder": "sats 단위 금액",
-  "mesh.peer.amount_first": "ecash 보내기, 먼저 금액을 입력하세요",
-  "mesh.peer.cancel_send": "ecash 보내기 취소",
   "mesh.peer.view_peer_online": "피어 {name} 보기, 온라인",
   "mesh.peer.view_relay_online": "피어 {name} 보기, 온라인, 릴레이 노드",
   "mesh.peer.last_seen_at": "마지막 확인: {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} 보내기",
   "mesh.peer.direct": "직접 연결",
   "mesh.peer.check_distance": "거리 확인",
   "mesh.peer.checking": "확인하는 중",
@@ -1279,7 +1278,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Cashu 토큰을 붙여넣으세요. 온라인이면 민트에서 즉시 교환되고, 오프라인이면 저장해 두었다가 다시 온라인이 되면 민트에서 자동으로 확인합니다.",
   "wallet.receive.scan": "ecash QR 코드 스캔",
-  "wallet.receive.scan_short": "QR 스캔",
   "wallet.receive.receiving": "받는 중…",
   "wallet.receive.paste": "클립보드에서 붙여넣기",
   "wallet.receive.trust_mint_body":

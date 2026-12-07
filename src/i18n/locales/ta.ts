@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "அரட்டைகளை வடிகட்டு",
   "chat.filter.all": "அனைத்தும்",
   "chat.filter.unread": "படிக்காதவை",
+  "chat.filter.groups": "குழுக்கள்",
   "chat.filter.verified": "சரிபார்க்கப்பட்டது",
   "chat.filter.nearby": "அருகில்",
   "chat.filter.private": "தனிப்பட்டவை",
@@ -240,8 +241,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "குறியாக்கம் செய்யப்பட்ட நேரடிச் செய்தியைத் தொடங்க மெஷ் தாவலுக்குச் சென்று ஒரு பியரைத் தட்டுங்கள்.",
   "chat.dm.contact_info": "தொடர்புத் தகவல்",
+  "chat.group.info": "குழுத் தகவல்",
   "chat.dm.pin": "அரட்டையை முள்ளால் குத்து",
   "chat.dm.unpin": "அரட்டையின் முள்ளை அகற்று",
+  "chat.pin_limit": "அதிகபட்சம் {max} அரட்டைகளை முள்ளால் குத்தலாம்",
   "chat.dm.mute": "அரட்டையை ஒலியடக்கு",
   "chat.dm.unmute": "அரட்டையின் ஒலியடக்கத்தை நீக்கு",
   "chat.dm.clear_body":
@@ -326,7 +329,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "{name} உடன் நேரடிச் செய்தி.",
   "chat.join.joined_as": "{name} ஆகச் சேர்ந்தீர்கள்",
   "chat.join.name_clash_body":
-    "நீங்கள் ஏற்கெனவே வேறொரு {name} இல் இருக்கிறீர்கள். சேனல் பெயர்கள் வெறும் பெயர்ச்சீட்டுகளே, எனவே இந்த அழைப்பு தனக்கெனத் தனிச் சேனலைத் திறந்துள்ளது, நீங்கள் இருந்தது தொடப்படாமல் உள்ளது. இரண்டையும் அவற்றின் சேனல் தகவலிலிருந்து மறுபெயரிடலாம்.",
+    "நீங்கள் ஏற்கெனவே வேறொரு {name} இல் இருக்கிறீர்கள். சேனல் பெயர்கள் வெறும் பெயர்ச்சீட்டுகளே, எனவே இந்த அழைப்பு தனக்கெனத் தனிச் சேனலைத் திறந்துள்ளது, நீங்கள் இருந்தது தொடப்படாமல் உள்ளது.",
   "chat.join.paste_hint":
     "Airhop இணைப்பு airhop:// என்று தொடங்கும். ஒன்றை இங்கே ஒட்டுங்கள், அல்லது தட்டிய இணைப்பு நிரப்பியதைச் சரிபாருங்கள்.",
   "chat.join.key_note":
@@ -1159,13 +1162,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "நேரடிச் செய்தி அனுப்பு",
   "mesh.peer.message": "செய்தி",
   "mesh.peer.send_sats": "ecash அனுப்பு",
-  "mesh.peer.amount_placeholder": "sat இல் தொகை",
-  "mesh.peer.amount_first": "ecash அனுப்பு, முதலில் தொகையை உள்ளிடுங்கள்",
-  "mesh.peer.cancel_send": "ecash அனுப்புவதை ரத்துசெய்",
   "mesh.peer.view_peer_online": "பியர் {name} ஐப் பார், ஆன்லைன்",
   "mesh.peer.view_relay_online": "பியர் {name} ஐப் பார், ஆன்லைன், ரிலே முனை",
   "mesh.peer.last_seen_at": "கடைசியாகப் பார்த்தது {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} அனுப்பு",
   "mesh.peer.direct": "நேரடி இணைப்பு",
   "mesh.peer.check_distance": "தூரத்தைச் சரிபார்",
   "mesh.peer.checking": "சரிபார்க்கிறது",
@@ -1296,7 +1295,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "ஒரு Cashu டோக்கனை ஒட்டுங்கள். ஆன்லைனில் அது உடனே நாணயச்சாலையில் பணமாக்கப்படும்; ஆஃப்லைனில் சேமிக்கப்பட்டு, நீங்கள் மீண்டும் ஆன்லைனுக்கு வந்ததும் நாணயச்சாலையுடன் தானாக உறுதிசெய்யப்படும்.",
   "wallet.receive.scan": "ecash QR குறியீட்டை ஸ்கேன் செய்",
-  "wallet.receive.scan_short": "QR ஸ்கேன்",
   "wallet.receive.receiving": "பெறுகிறது…",
   "wallet.receive.paste": "ஒட்டுப்பலகையிலிருந்து ஒட்டு",
   "wallet.receive.trust_mint_body":

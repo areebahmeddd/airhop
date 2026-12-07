@@ -3,6 +3,10 @@
 // iMessage-style inversion used for outgoing message bubbles. The outline
 // variant is the bordered pill of a second action beside it, as in the sheets.
 
+import {
+  Feather,
+  type FeatherIconName,
+} from "@react-native-vector-icons/feather/static";
 import React, { useMemo } from "react";
 import {
   Pressable,
@@ -35,6 +39,9 @@ interface Props {
   // agreement checkbox must be ticked first).
   disabled?: boolean;
   variant?: "filled" | "outline";
+  // A glyph before the label, drawn in the label's color so it follows the
+  // variant and the disabled state.
+  icon?: FeatherIconName;
 }
 
 export default function PrimaryButton({
@@ -45,6 +52,7 @@ export default function PrimaryButton({
   style,
   disabled = false,
   variant = "filled",
+  icon,
 }: Props): React.JSX.Element {
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
@@ -69,6 +77,19 @@ export default function PrimaryButton({
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled }}
     >
+      {icon !== undefined && (
+        <Feather
+          name={icon}
+          size={16}
+          color={
+            disabled
+              ? Colors.textMuted
+              : variant === "outline"
+                ? Colors.textPrimary
+                : Colors.textInverse
+          }
+        />
+      )}
       <Text
         style={[
           styles.label,
@@ -96,8 +117,10 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       // corners of a two-line pill.
       paddingHorizontal: Spacing.lg,
       minHeight: BUTTON_HEIGHT,
+      flexDirection: "row",
       alignItems: "center",
       justifyContent: "center",
+      gap: Spacing.sm,
       // A transparent border when enabled, so disabling changes only its color,
       // never the button's geometry.
       borderWidth: 1,
@@ -126,6 +149,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.textInverse,
       letterSpacing: 0.1,
       textAlign: "center",
+      // Wraps inside the row beside an icon instead of pushing past the pill.
+      flexShrink: 1,
     },
     labelOutline: {
       color: Colors.textPrimary,

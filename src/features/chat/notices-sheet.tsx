@@ -32,10 +32,10 @@ import {
   type LocationNote,
 } from "@store/location-notes-store";
 import BottomSheet from "@ui/components/bottom-sheet";
+import PrimaryButton from "@ui/components/primary-button";
 import UpperText from "@ui/components/upper-text";
 import {
   CHIP_HIT_SLOP,
-  DISABLED_OPACITY,
   FontSize,
   FontWeight,
   hitSlopFor,
@@ -428,19 +428,13 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
             </Text>
           </View>
         )}
-        <Pressable
-          style={({ pressed }) => [
-            styles.postBtn,
-            !canPost && styles.postBtnDisabled,
-            pressed && styles.pressed,
-          ]}
+        <PrimaryButton
+          label={T("chat.notices.post_short")}
           onPress={handlePost}
           disabled={!canPost}
-          accessibilityRole="button"
           accessibilityLabel={T("chat.notices.post")}
-        >
-          <Text style={styles.postBtnText}>{T("chat.notices.post_short")}</Text>
-        </Pressable>
+          style={styles.postBtn}
+        />
       </View>
 
       {rows.length === 0 ? (
@@ -637,16 +631,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     },
     postBtn: {
       marginTop: Spacing.md,
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      paddingVertical: Spacing.md,
-      alignItems: "center",
-    },
-    postBtnDisabled: { opacity: DISABLED_OPACITY },
-    postBtnText: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: Colors.textInverse,
     },
     empty: {
       fontSize: FontSize.sm,

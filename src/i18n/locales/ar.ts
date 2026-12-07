@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "تصفية الدردشات",
   "chat.filter.all": "الكل",
   "chat.filter.unread": "غير المقروءة",
+  "chat.filter.groups": "المجموعات",
   "chat.filter.verified": "موثّق",
   "chat.filter.nearby": "بالجوار",
   "chat.filter.private": "خاصة",
@@ -234,8 +235,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "انتقل إلى تبويب الشبكة واضغط على نظير لبدء رسالة مباشرة مشفّرة.",
   "chat.dm.contact_info": "معلومات جهة الاتصال",
+  "chat.group.info": "معلومات المجموعة",
   "chat.dm.pin": "تثبيت المحادثة",
   "chat.dm.unpin": "إلغاء تثبيت المحادثة",
+  "chat.pin_limit": "يمكن تثبيت {max} محادثات كحد أقصى",
   "chat.dm.mute": "كتم المحادثة",
   "chat.dm.unmute": "إلغاء الكتم",
   "chat.dm.clear_body": "حذف كل الرسائل مع {name}؟ لا يمكن التراجع عن هذا.",
@@ -316,7 +319,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "رسالة مباشرة مع {name}.",
   "chat.join.joined_as": "انضممت باسم {name}",
   "chat.join.name_clash_body":
-    "أنت بالفعل في {name} مختلفة. أسماء القنوات مجرد تسميات، لذلك فتحت هذه الدعوة قناتها الخاصة وبقيت التي كنت فيها كما هي. أعد تسمية أي منهما من معلومات القناة.",
+    "أنت بالفعل في {name} مختلفة. أسماء القنوات مجرد تسميات، لذلك فتحت هذه الدعوة قناتها الخاصة وبقيت التي كنت فيها كما هي.",
   "chat.join.paste_hint":
     "يبدأ رابط Airhop بـ airhop://. الصق رابطًا هنا، أو راجع ما عبّأه هنا رابطٌ ضغطت عليه.",
   "chat.join.key_note":
@@ -1116,13 +1119,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "إرسال رسالة مباشرة",
   "mesh.peer.message": "رسالة",
   "mesh.peer.send_sats": "إرسال نقد إلكتروني",
-  "mesh.peer.amount_placeholder": "المبلغ بالساتس",
-  "mesh.peer.amount_first": "إرسال نقد إلكتروني، أدخل المبلغ أولًا",
-  "mesh.peer.cancel_send": "إلغاء إرسال النقد الإلكتروني",
   "mesh.peer.view_peer_online": "عرض النظير {name}، متصل",
   "mesh.peer.view_relay_online": "عرض النظير {name}، متصل، عقدة تمرير",
   "mesh.peer.last_seen_at": "آخر ظهور {ago}",
-  "mesh.peer.send_unit_amount": "إرسال {amount} {unit}",
   "mesh.peer.direct": "اتصال مباشر",
   "mesh.peer.check_distance": "قياس المسافة",
   "mesh.peer.checking": "جارٍ القياس",
@@ -1249,7 +1248,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "الصق توكن Cashu. مع الاتصال يُصرف عند دار السك فورًا؛ ودونه يُخزَّن ويُؤكَّد مع دار السك تلقائيًا عند عودتك إلى الاتصال.",
   "wallet.receive.scan": "مسح رمز استجابة سريعة لنقد إلكتروني",
-  "wallet.receive.scan_short": "مسح الرمز",
   "wallet.receive.receiving": "جارٍ الاستقبال…",
   "wallet.receive.paste": "لصق من الحافظة",
   "wallet.receive.trust_mint_body":

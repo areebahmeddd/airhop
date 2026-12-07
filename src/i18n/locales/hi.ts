@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "चैट फ़िल्टर करें",
   "chat.filter.all": "सभी",
   "chat.filter.unread": "अपठित",
+  "chat.filter.groups": "समूह",
   "chat.filter.verified": "सत्यापित",
   "chat.filter.nearby": "आस-पास",
   "chat.filter.private": "निजी",
@@ -233,8 +234,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "एन्क्रिप्टेड DM शुरू करने के लिए मेश टैब पर जाकर किसी पीअर को टैप करें।",
   "chat.dm.contact_info": "संपर्क जानकारी",
+  "chat.group.info": "समूह जानकारी",
   "chat.dm.pin": "चैट पिन करें",
   "chat.dm.unpin": "चैट अनपिन करें",
+  "chat.pin_limit": "अधिकतम {max} चैट पिन की जा सकती हैं",
   "chat.dm.mute": "चैट म्यूट करें",
   "chat.dm.unmute": "चैट अनम्यूट करें",
   "chat.dm.clear_body": "{name} के साथ सारे संदेश मिटाएँ? इसे वापस नहीं लिया जा सकता।",
@@ -315,7 +318,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "{name} के साथ सीधा संदेश।",
   "chat.join.joined_as": "{name} के रूप में जुड़े",
   "chat.join.name_clash_body":
-    "आप पहले से एक अलग {name} में हैं। चैनल के नाम बस लेबल हैं, इसलिए इस आमंत्रण ने अपना चैनल खोला और जिसमें आप थे वह अछूता है। दोनों में से किसी का नाम उसकी चैनल जानकारी से बदल सकते हैं।",
+    "आप पहले से एक अलग {name} में हैं। चैनल के नाम बस लेबल हैं, इसलिए इस आमंत्रण ने अपना चैनल खोला और जिसमें आप थे वह अछूता है।",
   "chat.join.paste_hint":
     "Airhop लिंक airhop:// से शुरू होता है। यहाँ कोई लिंक चिपकाएँ, या टैप किए गए लिंक ने जो भरा है उसे जाँच लें।",
   "chat.join.key_note":
@@ -1119,13 +1122,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "सीधा संदेश भेजें",
   "mesh.peer.message": "संदेश",
   "mesh.peer.send_sats": "ecash भेजें",
-  "mesh.peer.amount_placeholder": "sats में राशि",
-  "mesh.peer.amount_first": "ecash भेजें, पहले राशि डालें",
-  "mesh.peer.cancel_send": "ecash भेजना रद्द करें",
   "mesh.peer.view_peer_online": "पीअर {name} देखें, ऑनलाइन",
   "mesh.peer.view_relay_online": "पीअर {name} देखें, ऑनलाइन, रिले नोड",
   "mesh.peer.last_seen_at": "आख़िरी बार दिखे {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} भेजें",
   "mesh.peer.direct": "सीधा कनेक्शन",
   "mesh.peer.check_distance": "दूरी जाँचें",
   "mesh.peer.checking": "जाँचा जा रहा है",
@@ -1251,7 +1250,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "कोई Cashu टोकन चिपकाएँ। ऑनलाइन होने पर वह तुरंत मिंट पर भुना लिया जाता है; ऑफ़लाइन वह रख लिया जाता है और आपके दोबारा ऑनलाइन होते ही मिंट से अपने-आप पुष्ट हो जाता है।",
   "wallet.receive.scan": "कोई ecash QR कोड स्कैन करें",
-  "wallet.receive.scan_short": "QR स्कैन करें",
   "wallet.receive.receiving": "लिया जा रहा है…",
   "wallet.receive.paste": "क्लिपबोर्ड से चिपकाएँ",
   "wallet.receive.trust_mint_body":

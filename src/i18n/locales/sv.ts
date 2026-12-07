@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Filtrera chattar",
   "chat.filter.all": "Alla",
   "chat.filter.unread": "Olästa",
+  "chat.filter.groups": "Grupper",
   "chat.filter.verified": "Verifierade",
   "chat.filter.nearby": "I närheten",
   "chat.filter.private": "Privata",
@@ -237,8 +238,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Gå till Mesh-fliken och tryck på en peer för att starta ett krypterat direktmeddelande.",
   "chat.dm.contact_info": "Kontaktinfo",
+  "chat.group.info": "Gruppinfo",
   "chat.dm.pin": "Fäst chatten",
   "chat.dm.unpin": "Lossa chatten",
+  "chat.pin_limit": "Högst {max} chattar kan fästas",
   "chat.dm.mute": "Tysta chatten",
   "chat.dm.unmute": "Slå på ljudet för chatten",
   "chat.dm.clear_body":
@@ -323,7 +326,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Direktmeddelande med {name}.",
   "chat.join.joined_as": "Gick med som {name}",
   "chat.join.name_clash_body":
-    "Du är redan med i en annan kanal som heter {name}. Kanalnamn är bara etiketter, så inbjudan öppnade en egen kanal och den du var med i är orörd. Du kan byta namn på vilken som helst av dem från kanalinfon.",
+    "Du är redan med i en annan kanal som heter {name}. Kanalnamn är bara etiketter, så inbjudan öppnade en egen kanal och den du var med i är orörd.",
   "chat.join.paste_hint":
     "En Airhop-länk börjar med airhop://. Klistra in en här, eller kontrollera den som en länk du tryckte på fyllde i.",
   "chat.join.key_note":
@@ -1158,13 +1161,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Skicka ett direktmeddelande",
   "mesh.peer.message": "Meddelande",
   "mesh.peer.send_sats": "Skicka ecash",
-  "mesh.peer.amount_placeholder": "Belopp i sats",
-  "mesh.peer.amount_first": "Skicka ecash, ange ett belopp först",
-  "mesh.peer.cancel_send": "Avbryt att skicka ecash",
   "mesh.peer.view_peer_online": "Visa peern {name}, online",
   "mesh.peer.view_relay_online": "Visa peern {name}, online, relänod",
   "mesh.peer.last_seen_at": "Senast sedd {ago}",
-  "mesh.peer.send_unit_amount": "Skicka {amount} {unit}",
   "mesh.peer.direct": "Direktanslutning",
   "mesh.peer.check_distance": "Kontrollera avstånd",
   "mesh.peer.checking": "Kontrollerar",
@@ -1294,7 +1293,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Klistra in ett Cashu-token. Online löses det in hos minten direkt; offline sparas det och bekräftas automatiskt hos minten när du är online igen.",
   "wallet.receive.scan": "Skanna en ecash-QR-kod",
-  "wallet.receive.scan_short": "Skanna QR",
   "wallet.receive.receiving": "Tar emot…",
   "wallet.receive.paste": "Klistra in från urklipp",
   "wallet.receive.trust_mint_body":

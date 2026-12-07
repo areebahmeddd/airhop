@@ -1,5 +1,6 @@
-// What a group invite shows in place of the composer: Join or Decline. Nothing
-// is read or sent in a group until the user joins it.
+// What a group shows in place of the composer when there is nothing to send
+// under: an invite's Join or Decline, since nothing is read or sent in a group
+// until the user joins it, and Leave once its creator removed us.
 
 import { t, useT } from "@i18n";
 import { getMeshService } from "@services/mesh-service";
@@ -14,7 +15,10 @@ import { Spacing, useThemeColors } from "@ui/theme";
 import { systemRow } from "@utils/message-text";
 import React, { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
-import { leaveConversation } from "./leave-conversation";
+import {
+  confirmLeaveConversation,
+  leaveConversation,
+} from "./leave-conversation";
 
 export function joinGroupInvite(channel: string): void {
   const groupIDHex = channel.slice("group:".length);
@@ -110,6 +114,31 @@ export default function GroupInviteBar({
         label={T("chat.group.decline")}
         variant="outline"
         onPress={() => declineGroupInvite(channel, onDeclined)}
+      />
+    </View>
+  );
+}
+
+// Removed by the creator: the key is gone, so nothing typed could be sent. The
+// thread stays as a record, and leaving is what is left to do.
+export function GroupRemovedBar({
+  channel,
+  name,
+  onLeft,
+}: {
+  channel: string;
+  name: string;
+  onLeft: () => void;
+}): React.JSX.Element {
+  const T = useT();
+  const Colors = useThemeColors();
+  const styles = useMemo(() => createStyles(Colors), [Colors]);
+  return (
+    <View style={styles.bar}>
+      <PrimaryButton
+        label={T("chat.info.leave_group")}
+        variant="outline"
+        onPress={() => confirmLeaveConversation(channel, name, onLeft)}
       />
     </View>
   );

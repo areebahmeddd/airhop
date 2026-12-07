@@ -61,10 +61,6 @@ export const arrowBack: "arrow-left" | "arrow-right" = isRTLLayout
   ? "arrow-right"
   : "arrow-left";
 
-export const arrowForward: "arrow-left" | "arrow-right" = isRTLLayout
-  ? "arrow-left"
-  : "arrow-right";
-
 /**
  * @public Mirrors a horizontal offset, for a value that has to stay a number: a
  * translateX, where the sign is the direction and there is no `start`/`end`. No

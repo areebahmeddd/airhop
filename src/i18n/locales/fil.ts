@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "I-filter ang mga chat",
   "chat.filter.all": "Lahat",
   "chat.filter.unread": "Hindi pa nababasa",
+  "chat.filter.groups": "Mga Grupo",
   "chat.filter.verified": "Na-verify",
   "chat.filter.nearby": "Sa malapit",
   "chat.filter.private": "Pribado",
@@ -247,8 +248,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Pumunta sa tab na Mesh at i-tap ang isang peer para magsimula ng naka-encrypt na direktang mensahe.",
   "chat.dm.contact_info": "Impormasyon ng contact",
+  "chat.group.info": "Impormasyon ng grupo",
   "chat.dm.pin": "I-pin ang chat",
   "chat.dm.unpin": "I-unpin ang chat",
+  "chat.pin_limit": "Hanggang {max} chat lang ang puwedeng i-pin",
   "chat.dm.mute": "I-mute ang chat",
   "chat.dm.unmute": "I-unmute ang chat",
   "chat.dm.clear_body":
@@ -336,7 +339,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Direktang mensahe kay {name}.",
   "chat.join.joined_as": "Sumali bilang {name}",
   "chat.join.name_clash_body":
-    "Nasa ibang {name} ka na. Label lang ang mga pangalan ng channel, kaya nagbukas ang imbitasyong ito ng sarili nitong channel at hindi nagalaw ang sinalihan mo. Puwede mong palitan ang pangalan ng alinman mula sa impormasyon ng channel nito.",
+    "Nasa ibang {name} ka na. Label lang ang mga pangalan ng channel, kaya nagbukas ang imbitasyong ito ng sarili nitong channel at hindi nagalaw ang sinalihan mo.",
   "chat.join.paste_hint":
     "Nagsisimula sa airhop:// ang link ng Airhop. Idikit ito rito, o tingnan ang inilagay ng link na na-tap mo.",
   "chat.join.key_note":
@@ -1203,14 +1206,10 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Magpadala ng direktang mensahe",
   "mesh.peer.message": "Mensahe",
   "mesh.peer.send_sats": "Magpadala ng ecash",
-  "mesh.peer.amount_placeholder": "Halaga sa sat",
-  "mesh.peer.amount_first": "Magpadala ng ecash, maglagay muna ng halaga",
-  "mesh.peer.cancel_send": "Kanselahin ang pagpapadala ng ecash",
   "mesh.peer.view_peer_online": "Tingnan ang peer na {name}, online",
   "mesh.peer.view_relay_online":
     "Tingnan ang peer na {name}, online, relay node",
   "mesh.peer.last_seen_at": "Huling nakita {ago}",
-  "mesh.peer.send_unit_amount": "Magpadala ng {amount} {unit}",
   "mesh.peer.direct": "Direktang koneksyon",
   "mesh.peer.check_distance": "Suriin ang distansya",
   "mesh.peer.checking": "Sinusuri",
@@ -1342,7 +1341,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Idikit ang isang token ng Cashu. Kapag online, agad itong tinutubos sa mint; kapag offline, iniimbak ito at awtomatikong kinukumpirma sa mint pagbalik mo online.",
   "wallet.receive.scan": "Mag-scan ng QR code ng ecash",
-  "wallet.receive.scan_short": "Mag-scan ng QR",
   "wallet.receive.receiving": "Tumatanggap…",
   "wallet.receive.paste": "Idikit mula sa clipboard",
   "wallet.receive.trust_mint_body":

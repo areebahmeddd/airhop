@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "চ্যাট ফিল্টার করুন",
   "chat.filter.all": "সব",
   "chat.filter.unread": "অপঠিত",
+  "chat.filter.groups": "গ্রুপ",
   "chat.filter.verified": "যাচাই করা",
   "chat.filter.nearby": "কাছে",
   "chat.filter.private": "ব্যক্তিগত",
@@ -234,8 +235,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "এনক্রিপ্ট করা ব্যক্তিগত বার্তা শুরু করতে মেশ ট্যাবে গিয়ে একটি পিয়ারে ট্যাপ করুন।",
   "chat.dm.contact_info": "পরিচিতির তথ্য",
+  "chat.group.info": "গ্রুপের তথ্য",
   "chat.dm.pin": "চ্যাট পিন করুন",
   "chat.dm.unpin": "চ্যাটের পিন সরান",
+  "chat.pin_limit": "সর্বোচ্চ {max}টি চ্যাট পিন করা যায়",
   "chat.dm.mute": "চ্যাট নীরব করুন",
   "chat.dm.unmute": "চ্যাটের নীরবতা সরান",
   "chat.dm.clear_body":
@@ -318,7 +321,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "{name}-এর সঙ্গে ব্যক্তিগত বার্তা।",
   "chat.join.joined_as": "{name} হিসেবে যোগ দিয়েছেন",
   "chat.join.name_clash_body":
-    "আপনি ইতিমধ্যে অন্য একটি {name}-এ আছেন। চ্যানেলের নাম কেবল লেবেল, তাই এই আমন্ত্রণ নিজের আলাদা চ্যানেল খুলেছে, আর আপনি যেটিতে ছিলেন সেটি অক্ষত আছে। দুটিরই নাম চ্যানেলের তথ্য থেকে বদলানো যায়।",
+    "আপনি ইতিমধ্যে অন্য একটি {name}-এ আছেন। চ্যানেলের নাম কেবল লেবেল, তাই এই আমন্ত্রণ নিজের আলাদা চ্যানেল খুলেছে, আর আপনি যেটিতে ছিলেন সেটি অক্ষত আছে।",
   "chat.join.paste_hint":
     "Airhop লিঙ্ক airhop:// দিয়ে শুরু হয়। এখানে একটি পেস্ট করুন, অথবা ট্যাপ করা লিঙ্ক যেটি ভরে দিয়েছে সেটি দেখে নিন।",
   "chat.join.key_note":
@@ -1126,13 +1129,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "একটি ব্যক্তিগত বার্তা পাঠান",
   "mesh.peer.message": "বার্তা",
   "mesh.peer.send_sats": "ecash পাঠান",
-  "mesh.peer.amount_placeholder": "sat-এ পরিমাণ",
-  "mesh.peer.amount_first": "ecash পাঠান, আগে একটি পরিমাণ লিখুন",
-  "mesh.peer.cancel_send": "ecash পাঠানো বাতিল করুন",
   "mesh.peer.view_peer_online": "পিয়ার {name} দেখুন, অনলাইন",
   "mesh.peer.view_relay_online": "পিয়ার {name} দেখুন, অনলাইন, রিলে নোড",
   "mesh.peer.last_seen_at": "শেষ দেখা {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} পাঠান",
   "mesh.peer.direct": "সরাসরি সংযোগ",
   "mesh.peer.check_distance": "দূরত্ব দেখুন",
   "mesh.peer.checking": "দেখা হচ্ছে",
@@ -1261,7 +1260,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "একটি Cashu টোকেন পেস্ট করুন। অনলাইনে থাকলে এটি সঙ্গে সঙ্গে মিন্টে ভাঙানো হয়; অফলাইনে রাখা হয় আর আবার অনলাইনে এলে মিন্টের সঙ্গে আপনাআপনি নিশ্চিত হয়।",
   "wallet.receive.scan": "একটি ecash QR কোড স্ক্যান করুন",
-  "wallet.receive.scan_short": "QR স্ক্যান করুন",
   "wallet.receive.receiving": "নেওয়া হচ্ছে…",
   "wallet.receive.paste": "ক্লিপবোর্ড থেকে পেস্ট করুন",
   "wallet.receive.trust_mint_body":

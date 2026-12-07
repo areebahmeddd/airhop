@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "च्याटहरू फिल्टर गर्नुहोस्",
   "chat.filter.all": "सबै",
   "chat.filter.unread": "नपढिएका",
+  "chat.filter.groups": "समूह",
   "chat.filter.verified": "प्रमाणित",
   "chat.filter.nearby": "नजिकै",
   "chat.filter.private": "निजी",
@@ -231,8 +232,10 @@ export const strings: Strings = {
   "chat.dm.none": "कुनै सिधा सन्देश छैन",
   "chat.dm.none_desc": "गुप्तीकृत सिधा सन्देश सुरु गर्न मेश ट्याबमा गएर कुनै पियर थिच्नुहोस्।",
   "chat.dm.contact_info": "सम्पर्कको जानकारी",
+  "chat.group.info": "समूहको जानकारी",
   "chat.dm.pin": "च्याट टाँस्नुहोस्",
   "chat.dm.unpin": "च्याटको टाँस हटाउनुहोस्",
+  "chat.pin_limit": "बढीमा {max} वटा च्याट टाँस्न सकिन्छ",
   "chat.dm.mute": "च्याट मौन गर्नुहोस्",
   "chat.dm.unmute": "च्याटको मौनता हटाउनुहोस्",
   "chat.dm.clear_body": "{name} सँगका सबै सन्देश मेटाउने? यो फिर्ता गर्न सकिँदैन।",
@@ -313,7 +316,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "{name} सँग सिधा सन्देश।",
   "chat.join.joined_as": "{name} भएर सामेल हुनुभयो",
   "chat.join.name_clash_body":
-    "तपाईं पहिल्यै अर्कै {name} मा हुनुहुन्छ। च्यानलका नाम त लेबल मात्र हुन्, त्यसैले यो निमन्त्रणाले आफ्नै छुट्टै च्यानल खोल्यो र तपाईं भएको च्यानल नछोइकनै रह्यो। दुवैको नाम तिनकै च्यानल जानकारीबाट बदल्न सक्नुहुन्छ।",
+    "तपाईं पहिल्यै अर्कै {name} मा हुनुहुन्छ। च्यानलका नाम त लेबल मात्र हुन्, त्यसैले यो निमन्त्रणाले आफ्नै छुट्टै च्यानल खोल्यो र तपाईं भएको च्यानल नछोइकनै रह्यो।",
   "chat.join.paste_hint":
     "Airhop लिङ्क airhop:// बाट सुरु हुन्छ। यहाँ एउटा टाँस्नुहोस्, वा थिचिएको लिङ्कले भरेको कुरा जाँच्नुहोस्।",
   "chat.join.key_note":
@@ -1110,13 +1113,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "सिधा सन्देश पठाउनुहोस्",
   "mesh.peer.message": "सन्देश",
   "mesh.peer.send_sats": "ecash पठाउनुहोस्",
-  "mesh.peer.amount_placeholder": "sat मा रकम",
-  "mesh.peer.amount_first": "ecash पठाउनुहोस्, पहिले रकम हाल्नुहोस्",
-  "mesh.peer.cancel_send": "ecash पठाउने काम रद्द गर्नुहोस्",
   "mesh.peer.view_peer_online": "पियर {name} हेर्नुहोस्, अनलाइन",
   "mesh.peer.view_relay_online": "पियर {name} हेर्नुहोस्, अनलाइन, रिले नोड",
   "mesh.peer.last_seen_at": "अन्तिम पटक देखिएको {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} पठाउनुहोस्",
   "mesh.peer.direct": "सिधा जडान",
   "mesh.peer.check_distance": "दूरी जाँच्नुहोस्",
   "mesh.peer.checking": "जाँच्दै",
@@ -1243,7 +1242,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Cashu टोकन टाँस्नुहोस्। अनलाइन हुँदा यो तुरुन्तै टकसारमा साटिन्छ; अफलाइन हुँदा राखिन्छ र फेरि अनलाइन भएपछि टकसारसँग आफैं पुष्टि हुन्छ।",
   "wallet.receive.scan": "ecash को QR कोड स्क्यान गर्नुहोस्",
-  "wallet.receive.scan_short": "QR स्क्यान गर्नुहोस्",
   "wallet.receive.receiving": "लिँदै…",
   "wallet.receive.paste": "क्लिपबोर्डबाट टाँस्नुहोस्",
   "wallet.receive.trust_mint_body":

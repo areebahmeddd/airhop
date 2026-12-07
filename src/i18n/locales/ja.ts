@@ -47,6 +47,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "チャットを絞り込む",
   "chat.filter.all": "すべて",
   "chat.filter.unread": "未読",
+  "chat.filter.groups": "グループ",
   "chat.filter.verified": "検証済み",
   "chat.filter.nearby": "近く",
   "chat.filter.private": "プライベート",
@@ -238,8 +239,10 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "メッシュタブでピアをタップすると、暗号化されたDMを始められます。",
   "chat.dm.contact_info": "連絡先情報",
+  "chat.group.info": "グループ情報",
   "chat.dm.pin": "チャットをピン留め",
   "chat.dm.unpin": "ピン留めを解除",
+  "chat.pin_limit": "ピン留めできるチャットは最大{max}件です",
   "chat.dm.mute": "チャットをミュート",
   "chat.dm.unmute": "ミュートを解除",
   "chat.dm.clear_body":
@@ -326,7 +329,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "{name}とのダイレクトメッセージ。",
   "chat.join.joined_as": "{name}として参加しました",
   "chat.join.name_clash_body":
-    "すでに別の{name}に参加しています。チャンネル名はただのラベルなので、この招待は独自のチャンネルを開き、元のチャンネルはそのまま残っています。どちらもチャンネル情報から名前を変えられます。",
+    "すでに別の{name}に参加しています。チャンネル名はただのラベルなので、この招待は独自のチャンネルを開き、元のチャンネルはそのまま残っています。",
   "chat.join.paste_hint":
     "Airhopのリンクはairhop://で始まります。ここに貼り付けるか、タップしたリンクで入力された内容を確認してください。",
   "chat.join.key_note":
@@ -1159,13 +1162,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "ダイレクトメッセージを送る",
   "mesh.peer.message": "メッセージ",
   "mesh.peer.send_sats": "ecashを送る",
-  "mesh.peer.amount_placeholder": "金額（サトシ）",
-  "mesh.peer.amount_first": "ecashを送るには、先に金額を入力してください",
-  "mesh.peer.cancel_send": "ecashの送信をキャンセル",
   "mesh.peer.view_peer_online": "ピア{name}を表示、オンライン",
   "mesh.peer.view_relay_online": "ピア{name}を表示、オンライン、リレーノード",
   "mesh.peer.last_seen_at": "最終確認: {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit}を送る",
   "mesh.peer.direct": "直接接続",
   "mesh.peer.check_distance": "距離を測る",
   "mesh.peer.checking": "測定中",
@@ -1295,7 +1294,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Cashuのトークンを貼り付けてください。オンラインならその場でミントで引き換えられ、オフラインなら保存して、オンラインに戻ったときに自動的にミントで確認します。",
   "wallet.receive.scan": "ecashのQRコードを読み取る",
-  "wallet.receive.scan_short": "QRを読み取る",
   "wallet.receive.receiving": "受け取り中…",
   "wallet.receive.paste": "クリップボードから貼り付け",
   "wallet.receive.trust_mint_body":

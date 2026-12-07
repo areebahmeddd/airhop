@@ -30,12 +30,12 @@ import { useSettingsStore } from "@store/settings-store";
 import Avatar from "@ui/components/avatar";
 import BottomSheet from "@ui/components/bottom-sheet";
 import CopyGlyph from "@ui/components/copy-glyph";
+import PrimaryButton from "@ui/components/primary-button";
 import SelectCheck from "@ui/components/select-check";
 import UpperText from "@ui/components/upper-text";
 import { useCopy } from "@ui/hooks/use-copy";
 import {
   BUTTON_HEIGHT,
-  DISABLED_OPACITY,
   FontFamily,
   FontSize,
   FontWeight,
@@ -858,23 +858,16 @@ export default function ChannelInfoSheet({
               })}
             </ScrollView>
           )}
-          <Pressable
-            style={({ pressed }) => [
-              styles.addConfirm,
-              addSelected.size === 0 && styles.addConfirmDisabled,
-              pressed && styles.pressedDim,
-            ]}
+          <PrimaryButton
+            label={
+              addSelected.size > 0
+                ? TP("chat.info.add_count", addSelected.size)
+                : T("chat.info.add")
+            }
             onPress={handleAddMembers}
             disabled={addSelected.size === 0}
-            accessibilityRole="button"
             accessibilityLabel={T("chat.info.add_selected")}
-          >
-            <Text style={styles.addConfirmText}>
-              {addSelected.size > 0
-                ? TP("chat.info.add_count", addSelected.size)
-                : T("chat.info.add")}
-            </Text>
-          </Pressable>
+          />
         </BottomSheet>
       )}
     </BottomSheet>
@@ -1110,22 +1103,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       alignItems: "center",
       gap: Spacing.md,
       paddingVertical: Spacing.sm,
-    },
-    addConfirm: {
-      width: "100%",
-      minHeight: BUTTON_HEIGHT,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    addConfirmDisabled: {
-      opacity: DISABLED_OPACITY,
-    },
-    addConfirmText: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: Colors.textInverse,
     },
     actions: {
       width: "100%",

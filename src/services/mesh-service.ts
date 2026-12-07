@@ -8020,7 +8020,7 @@ export class MeshService {
   // An admin-signed group invite or key update arrived over Noise, or over
   // Nostr from a sender resolved to a member (groupStateSenderOverNostr).
   // Verify that the sender signed it and may (an admin we pin, or for a first
-  // contact the founder or an admin the state lists), then update the group,
+  // contact the creator or an admin the state lists), then update the group,
   // or hold a new one as an invite for the user to answer.
   private onGroupState(
     body: Uint8Array,
@@ -8152,7 +8152,7 @@ export class MeshService {
     if (action === "remove") {
       const name = held?.name ?? state.name;
       this.postsAheadOfEpoch.delete(groupIDHex);
-      useGroupStore.getState().leave(groupIDHex, state.epoch);
+      useGroupStore.getState().markRemoved(groupIDHex, state.epoch);
       const nowMs = Date.now();
       useChatStore.getState().addMessage({
         id: `sys-group-removed-${groupIDHex}-${state.epoch}`,
