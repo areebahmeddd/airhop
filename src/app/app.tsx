@@ -883,7 +883,9 @@ function AppContent(): React.JSX.Element {
   // Driven by the in-app theme, not the OS scheme, so forcing dark while the
   // phone is light still gets light buttons. Under edge-to-edge the bar is
   // transparent and the app's content draws behind it, so only the button
-  // contrast is left to set. No-op on iOS, which has no such bar.
+  // contrast is left to set. No-op on iOS, which has no such bar. Like the
+  // status bar's, the style names the button color: the library's type docs
+  // say it names the bar, but native maps "dark" to dark buttons.
   //
   // Set imperatively rather than through the declarative <NavigationBar>
   // component, and the difference is the whole point. That component keeps a
@@ -898,7 +900,7 @@ function AppContent(): React.JSX.Element {
   // nothing left to fire into a dead Activity.
   useEffect(() => {
     if (Platform.OS !== "android") return;
-    NavigationBar.setStyle(resolvedTheme === "dark" ? "dark" : "light");
+    NavigationBar.setStyle(resolvedTheme === "dark" ? "light" : "dark");
   }, [resolvedTheme]);
 
   // On mount: check for an existing persisted identity. If found, skip
