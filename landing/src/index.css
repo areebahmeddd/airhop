@@ -264,13 +264,25 @@ body {
 }
 
 .dither-wave-sea {
-  --wave-crest: color-mix(in srgb, var(--t-ink) 52%, var(--t-canvas));
-  --wave-body: color-mix(in srgb, var(--t-ink) 20%, var(--t-canvas));
+  --wave-crest: light-dark(
+    color-mix(in srgb, var(--t-ink) 65%, var(--t-canvas)),
+    color-mix(in srgb, var(--t-ink) 52%, var(--t-canvas))
+  );
+  --wave-body: light-dark(
+    color-mix(in srgb, var(--t-ink) 25%, var(--t-canvas)),
+    color-mix(in srgb, var(--t-ink) 20%, var(--t-canvas))
+  );
 }
 
 .dither-wave-foam {
-  --wave-crest: color-mix(in srgb, var(--t-ink) 26%, var(--t-canvas));
-  --wave-body: color-mix(in srgb, var(--t-ink) 10%, var(--t-canvas));
+  --wave-crest: light-dark(
+    color-mix(in srgb, var(--t-ink) 34%, var(--t-canvas)),
+    color-mix(in srgb, var(--t-ink) 26%, var(--t-canvas))
+  );
+  --wave-body: light-dark(
+    color-mix(in srgb, var(--t-ink) 11%, var(--t-canvas)),
+    color-mix(in srgb, var(--t-ink) 10%, var(--t-canvas))
+  );
 }
 
 .dither-wave-crest {
