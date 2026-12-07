@@ -250,6 +250,7 @@ export const strings: Strings = {
   "chat.dm.pin": "Chat anheften",
   "chat.dm.unpin": "Chat loslösen",
   "chat.pin_limit": "Höchstens {max} Chats lassen sich anheften",
+  "chat.pin_limit_body": "Löse einen davon, um Platz zu schaffen.",
   "chat.dm.mute": "Chat stummschalten",
   "chat.dm.unmute": "Stummschaltung aufheben",
   "chat.dm.clear_body":

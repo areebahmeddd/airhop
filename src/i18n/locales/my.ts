@@ -238,6 +238,7 @@ export const strings: Strings = {
   "chat.dm.pin": "စကားပြော ပင်ထိုးပါ",
   "chat.dm.unpin": "စကားပြော ပင်ဖြုတ်ပါ",
   "chat.pin_limit": "စကားပြော အများဆုံး {max} ခု ပင်ထိုးနိုင်သည်",
+  "chat.pin_limit_body": "နေရာရရန် တစ်ခုကို ပင်ဖြုတ်ပါ။",
   "chat.dm.mute": "စကားပြော အသံပိတ်ပါ",
   "chat.dm.unmute": "စကားပြော အသံဖွင့်ပါ",
   "chat.dm.clear_body": "{name} နှင့် မက်ဆေ့ဂျ်အားလုံးကို ဖျက်မလား? ဤအရာကို ပြန်ပြင်၍ မရပါ။",

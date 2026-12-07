@@ -239,6 +239,7 @@ export const strings: Strings = {
   "chat.dm.pin": "চ্যাট পিন করুন",
   "chat.dm.unpin": "চ্যাটের পিন সরান",
   "chat.pin_limit": "সর্বোচ্চ {max}টি চ্যাট পিন করা যায়",
+  "chat.pin_limit_body": "জায়গা করতে একটি আনপিন করুন।",
   "chat.dm.mute": "চ্যাট নীরব করুন",
   "chat.dm.unmute": "চ্যাটের নীরবতা সরান",
   "chat.dm.clear_body":

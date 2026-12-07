@@ -242,6 +242,7 @@ export const strings: Strings = {
   "chat.dm.pin": "Fäst chatten",
   "chat.dm.unpin": "Lossa chatten",
   "chat.pin_limit": "Högst {max} chattar kan fästas",
+  "chat.pin_limit_body": "Lossa en för att göra plats.",
   "chat.dm.mute": "Tysta chatten",
   "chat.dm.unmute": "Slå på ljudet för chatten",
   "chat.dm.clear_body":

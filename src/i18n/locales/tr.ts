@@ -249,6 +249,7 @@ export const strings: Strings = {
   "chat.dm.pin": "Sohbeti sabitle",
   "chat.dm.unpin": "Sohbet sabitlemesini kaldır",
   "chat.pin_limit": "En fazla {max} sohbet sabitlenebilir",
+  "chat.pin_limit_body": "Yer açmak için birinin sabitlemesini kaldır.",
   "chat.dm.mute": "Sohbeti sessize al",
   "chat.dm.unmute": "Sohbetin sesini aç",
   "chat.dm.clear_body":

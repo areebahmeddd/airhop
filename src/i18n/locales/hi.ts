@@ -238,6 +238,7 @@ export const strings: Strings = {
   "chat.dm.pin": "चैट पिन करें",
   "chat.dm.unpin": "चैट अनपिन करें",
   "chat.pin_limit": "अधिकतम {max} चैट पिन की जा सकती हैं",
+  "chat.pin_limit_body": "जगह बनाने के लिए एक को अनपिन करें।",
   "chat.dm.mute": "चैट म्यूट करें",
   "chat.dm.unmute": "चैट अनम्यूट करें",
   "chat.dm.clear_body": "{name} के साथ सारे संदेश मिटाएँ? इसे वापस नहीं लिया जा सकता।",

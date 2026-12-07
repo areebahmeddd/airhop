@@ -236,6 +236,7 @@ export const strings: Strings = {
   "chat.dm.pin": "च्याट टाँस्नुहोस्",
   "chat.dm.unpin": "च्याटको टाँस हटाउनुहोस्",
   "chat.pin_limit": "बढीमा {max} वटा च्याट टाँस्न सकिन्छ",
+  "chat.pin_limit_body": "ठाउँ बनाउन एउटा अनपिन गर्नुहोस्।",
   "chat.dm.mute": "च्याट मौन गर्नुहोस्",
   "chat.dm.unmute": "च्याटको मौनता हटाउनुहोस्",
   "chat.dm.clear_body": "{name} सँगका सबै सन्देश मेटाउने? यो फिर्ता गर्न सकिँदैन।",

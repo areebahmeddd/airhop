@@ -232,6 +232,7 @@ export const strings: Strings = {
   "chat.dm.pin": "ውይይቱን ሰካ",
   "chat.dm.unpin": "የውይይቱን ሰካታ አንሳ",
   "chat.pin_limit": "ቢበዛ {max} ውይይቶችን መሰካት ይቻላል",
+  "chat.pin_limit_body": "ቦታ ለማግኘት አንዱን ይንቀሉ።",
   "chat.dm.mute": "ውይይቱን ድምፅ አጥፋ",
   "chat.dm.unmute": "የውይይቱን ድምፅ መልስ",
   "chat.dm.clear_body": "ከ{name} ጋር ያሉ ሁሉም መልእክቶች ይሰረዙ? ይህ ሊመለስ አይችልም።",

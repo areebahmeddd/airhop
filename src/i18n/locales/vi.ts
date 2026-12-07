@@ -244,6 +244,7 @@ export const strings: Strings = {
   "chat.dm.pin": "Ghim cuộc trò chuyện",
   "chat.dm.unpin": "Bỏ ghim cuộc trò chuyện",
   "chat.pin_limit": "Chỉ có thể ghim tối đa {max} cuộc trò chuyện",
+  "chat.pin_limit_body": "Bỏ ghim một cuộc trò chuyện để có chỗ.",
   "chat.dm.mute": "Tắt tiếng cuộc trò chuyện",
   "chat.dm.unmute": "Bật tiếng cuộc trò chuyện",
   "chat.dm.clear_body":

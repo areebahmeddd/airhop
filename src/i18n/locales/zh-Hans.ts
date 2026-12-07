@@ -233,6 +233,7 @@ export const strings: Strings = {
   "chat.dm.pin": "置顶聊天",
   "chat.dm.unpin": "取消置顶聊天",
   "chat.pin_limit": "最多可置顶 {max} 个聊天",
+  "chat.pin_limit_body": "取消置顶一个即可腾出位置。",
   "chat.dm.mute": "静音聊天",
   "chat.dm.unmute": "取消静音聊天",
   "chat.dm.clear_body": "删除与 {name} 的所有消息？此操作无法撤销。",

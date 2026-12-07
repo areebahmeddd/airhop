@@ -249,6 +249,7 @@ export const strings: Strings = {
   "chat.dm.pin": "Épingler la discussion",
   "chat.dm.unpin": "Désépingler la discussion",
   "chat.pin_limit": "Au plus {max} discussions peuvent être épinglées",
+  "chat.pin_limit_body": "Désépingle-en une pour faire de la place.",
   "chat.dm.mute": "Couper la discussion",
   "chat.dm.unmute": "Réactiver la discussion",
   "chat.dm.clear_body":

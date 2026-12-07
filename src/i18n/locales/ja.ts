@@ -243,6 +243,7 @@ export const strings: Strings = {
   "chat.dm.pin": "チャットをピン留め",
   "chat.dm.unpin": "ピン留めを解除",
   "chat.pin_limit": "ピン留めできるチャットは最大{max}件です",
+  "chat.pin_limit_body": "どれかの固定を外してください。",
   "chat.dm.mute": "チャットをミュート",
   "chat.dm.unmute": "ミュートを解除",
   "chat.dm.clear_body":

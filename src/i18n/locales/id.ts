@@ -246,6 +246,7 @@ export const strings: Strings = {
   "chat.dm.pin": "Sematkan obrolan",
   "chat.dm.unpin": "Lepas sematan obrolan",
   "chat.pin_limit": "Maksimal {max} obrolan dapat disematkan",
+  "chat.pin_limit_body": "Lepas sematan salah satunya untuk memberi ruang.",
   "chat.dm.mute": "Bisukan obrolan",
   "chat.dm.unmute": "Bunyikan obrolan",
   "chat.dm.clear_body":

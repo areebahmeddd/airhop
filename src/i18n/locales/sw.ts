@@ -249,6 +249,7 @@ export const strings: Strings = {
   "chat.dm.pin": "Bandika gumzo",
   "chat.dm.unpin": "Ondoa ubandikaji wa gumzo",
   "chat.pin_limit": "Gumzo zisizozidi {max} zinaweza kubandikwa",
+  "chat.pin_limit_body": "Bandua moja ili kupata nafasi.",
   "chat.dm.mute": "Nyamazisha gumzo",
   "chat.dm.unmute": "Ondoa unyamazishaji wa gumzo",
   "chat.dm.clear_body":

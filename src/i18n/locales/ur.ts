@@ -244,6 +244,7 @@ export const strings: Strings = {
   "chat.dm.pin": "چیٹ ٹانکیں",
   "chat.dm.unpin": "چیٹ کی ٹانک ہٹائیں",
   "chat.pin_limit": "زیادہ سے زیادہ {max} چیٹس ٹانکی جا سکتی ہیں",
+  "chat.pin_limit_body": "جگہ بنانے کے لیے ایک کو ان پن کریں۔",
   "chat.dm.mute": "چیٹ خاموش کریں",
   "chat.dm.unmute": "چیٹ کی خاموشی ہٹائیں",
   "chat.dm.clear_body":

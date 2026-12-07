@@ -248,6 +248,7 @@ export const strings: Strings = {
   "chat.dm.pin": "Przypnij czat",
   "chat.dm.unpin": "Odepnij czat",
   "chat.pin_limit": "Można przypiąć najwyżej {max} czaty",
+  "chat.pin_limit_body": "Odepnij jeden, aby zrobić miejsce.",
   "chat.dm.mute": "Wycisz czat",
   "chat.dm.unmute": "Wyłącz wyciszenie czatu",
   "chat.dm.clear_body":

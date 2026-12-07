@@ -245,6 +245,7 @@ export const strings: Strings = {
   "chat.dm.pin": "அரட்டையை முள்ளால் குத்து",
   "chat.dm.unpin": "அரட்டையின் முள்ளை அகற்று",
   "chat.pin_limit": "அதிகபட்சம் {max} அரட்டைகளை முள்ளால் குத்தலாம்",
+  "chat.pin_limit_body": "இடம் பெற ஒன்றின் பின்னை நீக்குங்கள்.",
   "chat.dm.mute": "அரட்டையை ஒலியடக்கு",
   "chat.dm.unmute": "அரட்டையின் ஒலியடக்கத்தை நீக்கு",
   "chat.dm.clear_body":

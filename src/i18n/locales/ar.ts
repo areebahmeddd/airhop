@@ -239,6 +239,7 @@ export const strings: Strings = {
   "chat.dm.pin": "تثبيت المحادثة",
   "chat.dm.unpin": "إلغاء تثبيت المحادثة",
   "chat.pin_limit": "يمكن تثبيت {max} محادثات كحد أقصى",
+  "chat.pin_limit_body": "ألغِ تثبيت إحداها لإفساح المجال.",
   "chat.dm.mute": "كتم المحادثة",
   "chat.dm.unmute": "إلغاء الكتم",
   "chat.dm.clear_body": "حذف كل الرسائل مع {name}؟ لا يمكن التراجع عن هذا.",

@@ -279,6 +279,7 @@ export const strings = {
   "chat.dm.pin": "Pin chat",
   "chat.dm.unpin": "Unpin chat",
   "chat.pin_limit": "You can pin up to {max} chats",
+  "chat.pin_limit_body": "Unpin one to make room.",
   "chat.dm.mute": "Mute chat",
   "chat.dm.unmute": "Unmute chat",
   "chat.dm.clear_body":

@@ -235,6 +235,7 @@ export const strings: Strings = {
   "chat.dm.pin": "ปักหมุดแชท",
   "chat.dm.unpin": "เลิกปักหมุดแชท",
   "chat.pin_limit": "ปักหมุดแชทได้สูงสุด {max} รายการ",
+  "chat.pin_limit_body": "เลิกปักหมุดสักรายการเพื่อเพิ่มที่ว่าง",
   "chat.dm.mute": "ปิดเสียงแชท",
   "chat.dm.unmute": "เปิดเสียงแชท",
   "chat.dm.clear_body": "ลบข้อความทั้งหมดกับ {name} หรือไม่ การกระทำนี้ย้อนกลับไม่ได้",

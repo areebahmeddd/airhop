@@ -252,6 +252,7 @@ export const strings: Strings = {
   "chat.dm.pin": "I-pin ang chat",
   "chat.dm.unpin": "I-unpin ang chat",
   "chat.pin_limit": "Hanggang {max} chat lang ang puwedeng i-pin",
+  "chat.pin_limit_body": "Mag-unpin ng isa para magkaroon ng puwang.",
   "chat.dm.mute": "I-mute ang chat",
   "chat.dm.unmute": "I-unmute ang chat",
   "chat.dm.clear_body":

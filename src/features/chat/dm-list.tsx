@@ -266,6 +266,7 @@ export default function DmList({
     if (!togglePinChannel(channel)) {
       showAlert(
         t("chat.pin_limit", { max: formatNumber(MAX_PINNED_PER_LIST) }),
+        t("chat.pin_limit_body"),
       );
     }
   }

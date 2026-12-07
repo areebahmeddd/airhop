@@ -247,6 +247,7 @@ export const strings: Strings = {
   "chat.dm.pin": "Fijar el chat",
   "chat.dm.unpin": "Dejar de fijar el chat",
   "chat.pin_limit": "Se pueden fijar hasta {max} chats",
+  "chat.pin_limit_body": "Desfija uno para hacer sitio.",
   "chat.dm.mute": "Silenciar el chat",
   "chat.dm.unmute": "Dejar de silenciar el chat",
   "chat.dm.clear_body":

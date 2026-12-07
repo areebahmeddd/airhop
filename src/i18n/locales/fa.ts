@@ -241,6 +241,7 @@ export const strings: Strings = {
   "chat.dm.pin": "سنجاق کردن گفتگو",
   "chat.dm.unpin": "برداشتن سنجاق گفتگو",
   "chat.pin_limit": "حداکثر {max} گفتگو را می‌توان سنجاق کرد",
+  "chat.pin_limit_body": "برای باز شدن جا، یکی را از سنجاق بردارید.",
   "chat.dm.mute": "بی‌صدا کردن گفتگو",
   "chat.dm.unmute": "باصدا کردن گفتگو",
   "chat.dm.clear_body":

@@ -240,6 +240,7 @@ export const strings: Strings = {
   "chat.dm.pin": "채팅 고정",
   "chat.dm.unpin": "채팅 고정 해제",
   "chat.pin_limit": "채팅은 최대 {max}개까지 고정할 수 있습니다",
+  "chat.pin_limit_body": "하나를 고정 해제하면 새로 고정할 수 있습니다.",
   "chat.dm.mute": "채팅 음소거",
   "chat.dm.unmute": "채팅 음소거 해제",
   "chat.dm.clear_body":

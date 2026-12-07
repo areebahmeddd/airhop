@@ -246,6 +246,7 @@ export const strings: Strings = {
   "chat.dm.pin": "მიმოწერის მიმაგრება",
   "chat.dm.unpin": "მიმოწერის მოხსნა",
   "chat.pin_limit": "შესაძლებელია მაქსიმუმ {max} მიმოწერის მიმაგრება",
+  "chat.pin_limit_body": "ადგილის გასათავისუფლებლად ერთ-ერთი მოხსენით.",
   "chat.dm.mute": "მიმოწერის დადუმება",
   "chat.dm.unmute": "მიმოწერის დადუმების მოხსნა",
   "chat.dm.clear_body":

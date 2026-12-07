@@ -249,6 +249,7 @@ export const strings: Strings = {
   "chat.dm.pin": "Apetaho ny resaka",
   "chat.dm.unpin": "Esory ny fametahana",
   "chat.pin_limit": "Resaka {max} farafahabetsany no azo apetaka",
+  "chat.pin_limit_body": "Esory ny iray mba hisy toerana.",
   "chat.dm.mute": "Ampanginy ny resaka",
   "chat.dm.unmute": "Avereno ny feon'ny resaka",
   "chat.dm.clear_body":

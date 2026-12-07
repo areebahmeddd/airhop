@@ -238,6 +238,7 @@ export const strings: Strings = {
   "chat.dm.pin": "ਗੱਲਬਾਤ ਪਿੰਨ ਕਰੋ",
   "chat.dm.unpin": "ਗੱਲਬਾਤ ਅਨਪਿੰਨ ਕਰੋ",
   "chat.pin_limit": "ਵੱਧ ਤੋਂ ਵੱਧ {max} ਗੱਲਬਾਤਾਂ ਪਿੰਨ ਕੀਤੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ",
+  "chat.pin_limit_body": "ਥਾਂ ਬਣਾਉਣ ਲਈ ਇੱਕ ਨੂੰ ਅਨਪਿੰਨ ਕਰੋ।",
   "chat.dm.mute": "ਗੱਲਬਾਤ ਮਿਊਟ ਕਰੋ",
   "chat.dm.unmute": "ਗੱਲਬਾਤ ਅਨਮਿਊਟ ਕਰੋ",
   "chat.dm.clear_body":

@@ -247,6 +247,7 @@ export const strings: Strings = {
   "chat.dm.pin": "Chat vastzetten",
   "chat.dm.unpin": "Chat losmaken",
   "chat.pin_limit": "Er kunnen maximaal {max} chats worden vastgezet",
+  "chat.pin_limit_body": "Maak er een los om ruimte te maken.",
   "chat.dm.mute": "Chat dempen",
   "chat.dm.unmute": "Chat weer aanzetten",
   "chat.dm.clear_body":
