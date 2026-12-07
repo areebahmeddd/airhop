@@ -7,12 +7,12 @@
 //   member verifies the signer's Ed25519 signature (TLV 0x07) before trusting
 //   it. Which bytes it covers is decided by the state's own fields:
 //     v1 "bitchat-group-v1" | groupID | epoch | SHA256(key) | SHA256(roster) |
-//        SHA256(name), when the founder signs, is the only admin and Crew Mode
+//        SHA256(name), when the creator signs, is the only admin and Crew Mode
 //        is off;
 //     v2 "bitchat-group-v2" | the v1 fields | SHA256(sorted admins joined by
 //        ",") | SHA256(signer hex) | crew byte, otherwise, with TLVs 0x09 to
 //        0x0B carrying those fields.
-//   TLV 0x0C is a supplementary v3 signature that also binds the founder and
+//   TLV 0x0C is a supplementary v3 signature that also binds the creator and
 //   the member routing map (TLV 0x08). It is checked whenever present, and a
 //   state carrying 0x08 without it is refused.
 //
@@ -80,7 +80,7 @@ export interface BitchatGroup {
   epoch: number; // u32
   members: GroupMember[];
   creatorFingerprint: string;
-  // Fingerprints allowed to sign state. Absent means the founder alone, which
+  // Fingerprints allowed to sign state. Absent means the creator alone, which
   // is every group Airhop founds.
   adminFingerprints?: string[];
   crewModeEnabled?: boolean;
@@ -90,7 +90,7 @@ export interface GroupStatePayload extends BitchatGroup {
   key: Uint8Array; // 32-byte epoch key
   // 64-byte Ed25519 by the signer over the v1 or v2 content (TLV 0x07).
   signature: Uint8Array;
-  // Who signed. Absent means the founder.
+  // Who signed. Absent means the creator.
   signerFingerprint?: string;
   // TLV 0x0C, over the v3 content.
   signatureV3?: Uint8Array;
@@ -276,7 +276,7 @@ export function decodeRoster(data: Uint8Array): GroupMember[] | null {
 
 // ---- admins and member routing ----
 
-// The admin list a group signs with: the founder alone when unset or empty,
+// The admin list a group signs with: the creator alone when unset or empty,
 // duplicates dropped in order, as bitchat-ios normalizes a group.
 function normalizedAdmins(group: BitchatGroup): string[] {
   const admins =
@@ -293,7 +293,7 @@ export function groupAdmins(
   return group.adminFingerprints ?? [group.creatorFingerprint];
 }
 
-// The founder keeps admin authority whatever the list says.
+// The creator keeps admin authority whatever the list says.
 export function isGroupAdmin(
   group: Pick<BitchatGroup, "creatorFingerprint" | "adminFingerprints">,
   fingerprint: string,
@@ -310,7 +310,7 @@ export function groupStateSigner(
   return state.signerFingerprint ?? state.creatorFingerprint;
 }
 
-// The admin list is compared as an ordered list, not a set: [founder] alone
+// The admin list is compared as an ordered list, not a set: [creator] alone
 // keeps the v1 form, and any other list, even a reordered one, is v2.
 function usesV2Signing(state: GroupStatePayload): boolean {
   const admins = groupAdmins(state);
@@ -521,10 +521,10 @@ function v3SigningContent(
   );
 }
 
-// Sign a state as `signerFingerprint` (the founder by default). TLV 0x07 takes
+// Sign a state as `signerFingerprint` (the creator by default). TLV 0x07 takes
 // the v1 or v2 form exactly as bitchat-ios picks it. bitchat-ios also adds a
 // v3 signature (0x0C) to every state; Airhop adds one only when a member
-// carries a Nostr key, so 0x08 goes out with it, and a founder-only mesh group
+// carries a Nostr key, so 0x08 goes out with it, and a creator-only mesh group
 // keeps the v1 bytes every client has always verified.
 export function signGroupState(
   group: BitchatGroup,
@@ -556,7 +556,7 @@ export function signGroupState(
 }
 
 export interface GroupStateVerifyOptions {
-  // For a group already held: the admins it pins (founder included). The
+  // For a group already held: the admins it pins (creator included). The
   // signer must be one of them, whatever the incoming state lists.
   authorizedAdmins?: readonly string[];
   // For a group already held: the signer's signing key from the stored
@@ -621,12 +621,12 @@ export interface HeldGroupAuthority {
 // Whether the Noise-authenticated sender may hand us this state, then whether
 // its signature holds. The rules bitchat-ios applies on receipt:
 //   - the sender is the signer named in the state;
-//   - for a group we hold, the signer is an admin we already pin (founder
+//   - for a group we hold, the signer is an admin we already pin (creator
 //     included) and keeps the signing key our stored roster gives it, so a
 //     state cannot promote its own signer;
-//   - for a first contact, the signer is the founder or an admin the state
+//   - for a first contact, the signer is the creator or an admin the state
 //     itself lists.
-// The founder pin, the epoch and the removal branch follow in
+// The creator pin, the epoch and the removal branch follow in
 // groupStateAction, which must still run after this.
 export function verifyGroupStateFromSender(
   state: GroupStatePayload,
@@ -704,7 +704,7 @@ export function encodeGroupState(
 
 // Decodes every field bitchat-ios sends. A decoded state always carries
 // adminFingerprints, signerFingerprint and crewModeEnabled, defaulted to the
-// founder-only v1 values when the wire leaves them out.
+// creator-only v1 values when the wire leaves them out.
 export function decodeGroupState(data: Uint8Array): GroupStatePayload | null {
   const fields = parseGroupTLV(data);
   if (fields === null) return null;

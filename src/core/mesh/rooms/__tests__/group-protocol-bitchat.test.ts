@@ -228,13 +228,13 @@ const NAME = "trail crew";
 // ---- state ----
 
 describe("bitchat-ios group state", () => {
-  const founder = ident(0xc1);
+  const creator = ident(0xc1);
   const coAdmin = ident(0xb2);
   const airhop = ident(0xa3);
 
-  test("a 17-member roster from the founder decodes and verifies", () => {
+  test("a 17-member roster from the creator decodes and verifies", () => {
     const members = [
-      founder,
+      creator,
       airhop,
       ...Array.from({ length: 15 }, (_, i) => ident(i + 1)),
     ];
@@ -244,18 +244,18 @@ describe("bitchat-ios group state", () => {
       key: KEY,
       epoch: 3,
       members,
-      creator: founder,
+      creator,
     });
     const state = decodeGroupState(bytes)!;
     expect(state.members).toHaveLength(17);
-    expect(state.signerFingerprint).toBe(founder.fp);
-    expect(state.adminFingerprints).toEqual([founder.fp]);
+    expect(state.signerFingerprint).toBe(creator.fp);
+    expect(state.adminFingerprints).toEqual([creator.fp]);
     expect(state.crewModeEnabled).toBe(false);
     expect(state.signatureV3).toBeDefined();
     expect(verifyGroupState(state)).toBe(true);
-    expect(verifyGroupStateFromSender(state, founder.fp)).toBe(true);
+    expect(verifyGroupStateFromSender(state, creator.fp)).toBe(true);
 
-    // Airhop's founder signs the same v1 bytes, and leaves out only the v3
+    // Airhop's creator signs the same v1 bytes, and leaves out only the v3
     // signature a mesh-only group does not need.
     const ours = signGroupState(
       {
@@ -263,10 +263,10 @@ describe("bitchat-ios group state", () => {
         name: NAME,
         epoch: 3,
         members: members.map(asMember),
-        creatorFingerprint: founder.fp,
+        creatorFingerprint: creator.fp,
       },
       KEY,
-      founder.priv,
+      creator.priv,
     )!;
     expect(bytesToHex(encodeGroupState(ours)!)).toBe(
       bytesToHex(withoutTLV(bytes, 0x0c)),
@@ -291,21 +291,21 @@ describe("bitchat-ios group state", () => {
       name: NAME,
       key: KEY,
       epoch: 4,
-      members: [founder, coAdmin, airhop],
-      creator: founder,
-      admins: [founder, coAdmin],
+      members: [creator, coAdmin, airhop],
+      creator,
+      admins: [creator, coAdmin],
       signer: coAdmin,
     };
     const bytes = swiftState(args);
     const held = {
-      creatorFingerprint: founder.fp,
-      adminFingerprints: [founder.fp, coAdmin.fp],
-      members: [founder, coAdmin, airhop].map(asMember),
+      creatorFingerprint: creator.fp,
+      adminFingerprints: [creator.fp, coAdmin.fp],
+      members: [creator, coAdmin, airhop].map(asMember),
     };
 
     test("decodes the admin list and the signer", () => {
       const state = decodeGroupState(bytes)!;
-      expect(state.adminFingerprints).toEqual([founder.fp, coAdmin.fp]);
+      expect(state.adminFingerprints).toEqual([creator.fp, coAdmin.fp]);
       expect(groupStateSigner(state)).toBe(coAdmin.fp);
       expect(isGroupAdmin(state, coAdmin.fp)).toBe(true);
       expect(isGroupAdmin(state, airhop.fp)).toBe(false);
@@ -325,8 +325,8 @@ describe("bitchat-ios group state", () => {
           name: NAME,
           epoch: 4,
           members: args.members.map(asMember),
-          creatorFingerprint: founder.fp,
-          adminFingerprints: [founder.fp, coAdmin.fp],
+          creatorFingerprint: creator.fp,
+          adminFingerprints: [creator.fp, coAdmin.fp],
         },
         KEY,
         coAdmin.priv,
@@ -341,7 +341,7 @@ describe("bitchat-ios group state", () => {
       const state = decodeGroupState(bytes)!;
       expect(verifyGroupStateFromSender(state, coAdmin.fp)).toBe(true);
       expect(verifyGroupStateFromSender(state, coAdmin.fp, held)).toBe(true);
-      expect(verifyGroupStateFromSender(state, founder.fp)).toBe(false);
+      expect(verifyGroupStateFromSender(state, creator.fp)).toBe(false);
       expect(verifyGroupStateFromSender(state, airhop.fp, held)).toBe(false);
     });
 
@@ -350,7 +350,7 @@ describe("bitchat-ios group state", () => {
       expect(
         verifyGroupStateFromSender(state, coAdmin.fp, {
           ...held,
-          adminFingerprints: [founder.fp],
+          adminFingerprints: [creator.fp],
         }),
       ).toBe(false);
     });
@@ -372,7 +372,7 @@ describe("bitchat-ios group state", () => {
       // On first contact the state vouches for itself, as on bitchat-ios; a
       // held group refuses it.
       const forged = decodeGroupState(
-        swiftState({ ...args, admins: [founder, airhop], signer: airhop }),
+        swiftState({ ...args, admins: [creator, airhop], signer: airhop }),
       )!;
       expect(verifyGroupStateFromSender(forged, airhop.fp, held)).toBe(false);
     });
@@ -399,7 +399,7 @@ describe("bitchat-ios group state", () => {
       const state = decodeGroupState(swiftState({ ...args, signer: coAdmin }))!;
       const relabeled: GroupStatePayload = {
         ...state,
-        signerFingerprint: founder.fp,
+        signerFingerprint: creator.fp,
       };
       expect(verifyGroupState(relabeled)).toBe(false);
     });
@@ -420,7 +420,7 @@ describe("bitchat-ios group state", () => {
   });
 
   describe("with member routing (v3)", () => {
-    const nFounder = ident(0xc1, true);
+    const nCreator = ident(0xc1, true);
     const nAirhop = ident(0xa3, true);
     const meshOnly = ident(0x05);
     const args: SwiftStateArgs = {
@@ -428,15 +428,15 @@ describe("bitchat-ios group state", () => {
       name: NAME,
       key: KEY,
       epoch: 7,
-      members: [nFounder, meshOnly, nAirhop],
-      creator: nFounder,
+      members: [nCreator, meshOnly, nAirhop],
+      creator: nCreator,
     };
     const bytes = swiftState(args);
 
     test("decodes each member's Nostr key and verifies 0x0C", () => {
       const state = decodeGroupState(bytes)!;
       expect(state.members.map((m) => m.nostrPubkeyHex)).toEqual([
-        bytesToHex(nFounder.nostrPub!),
+        bytesToHex(nCreator.nostrPub!),
         undefined,
         bytesToHex(nAirhop.nostrPub!),
       ]);
@@ -450,10 +450,10 @@ describe("bitchat-ios group state", () => {
           name: NAME,
           epoch: 7,
           members: args.members.map(asMember),
-          creatorFingerprint: nFounder.fp,
+          creatorFingerprint: nCreator.fp,
         },
         KEY,
-        nFounder.priv,
+        nCreator.priv,
       )!;
       expect(bytesToHex(encodeGroupState(ours)!)).toBe(bytesToHex(bytes));
       expect(verifyGroupState(ours)).toBe(true);
@@ -476,8 +476,8 @@ describe("bitchat-ios group state", () => {
         new Uint8Array([2]),
         nAirhop.fpBytes,
         nAirhop.nostrPub!,
-        nFounder.fpBytes,
-        nFounder.nostrPub!,
+        nCreator.fpBytes,
+        nCreator.nostrPub!,
       );
       expect(decodeGroupState(replaceTLV(bytes, 0x08, reordered))).toBeNull();
     });
@@ -486,8 +486,8 @@ describe("bitchat-ios group state", () => {
       const stranger = ident(0x66, true);
       const map = concatBytes(
         new Uint8Array([3]),
-        nFounder.fpBytes,
-        nFounder.nostrPub!,
+        nCreator.fpBytes,
+        nCreator.nostrPub!,
         nAirhop.fpBytes,
         nAirhop.nostrPub!,
         stranger.fpBytes,
@@ -499,10 +499,10 @@ describe("bitchat-ios group state", () => {
     test("a swapped route fails the v3 signature", () => {
       const map = concatBytes(
         new Uint8Array([2]),
-        nFounder.fpBytes,
+        nCreator.fpBytes,
         nAirhop.nostrPub!,
         nAirhop.fpBytes,
-        nFounder.nostrPub!,
+        nCreator.nostrPub!,
       );
       const state = decodeGroupState(replaceTLV(bytes, 0x08, map))!;
       expect(verifyGroupState(state)).toBe(false);
@@ -522,8 +522,8 @@ describe("bitchat-ios group state", () => {
       name: NAME,
       key: KEY,
       epoch: 1,
-      members: [founder, airhop],
-      creator: founder,
+      members: [creator, airhop],
+      creator,
     });
     const bad = replaceTLV(bytes, 0x0c, new Uint8Array(64).fill(1));
     expect(verifyGroupState(decodeGroupState(bad)!)).toBe(false);
@@ -543,9 +543,9 @@ describe("bitchat-ios group state", () => {
     expect(decodeGroupState(encodeGroupKeySyncRequest(req)!)).toBeNull();
   });
 
-  test("defaults admins to the founder when the wire leaves them out", () => {
-    expect(groupAdmins({ creatorFingerprint: founder.fp })).toEqual([
-      founder.fp,
+  test("defaults admins to the creator when the wire leaves them out", () => {
+    expect(groupAdmins({ creatorFingerprint: creator.fp })).toEqual([
+      creator.fp,
     ]);
   });
 });
