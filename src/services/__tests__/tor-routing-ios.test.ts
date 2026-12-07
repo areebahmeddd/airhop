@@ -479,10 +479,6 @@ describe("bootstrap reporting on iOS", () => {
 // latched and both the status re-check and the restart path decline on the
 // strength of it. The two edges are what break that latch.
 describe("app lifecycle on iOS", () => {
-  beforeEach(() => {
-    mockSetAppForeground.mockResolvedValue(undefined);
-  });
-
   it("survives a native call that rejects", () => {
     mockSetAppForeground.mockRejectedValue(new Error("unrecognized selector"));
     expect(() => {

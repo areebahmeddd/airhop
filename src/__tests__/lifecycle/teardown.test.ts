@@ -176,8 +176,8 @@ describe("teardown, replacement and races", () => {
 
   test("S25 app remounted repeatedly (config changes) does not stack radios", async () => {
     // Rotation, theme change, font-scale change: Android recreates the Activity
-    // and React remounts. The mesh singleton survives, and remounting must not
-    // start a second one or churn the foreground service.
+    // and React remounts. The radios and the foreground service must ride
+    // through every remount.
     const os = new DeviceOS({ platform: "android", apiLevel: 34 });
     const v = new Verdict("S25", "five remounts over a live mesh", os);
     const native = androidDevice(os);
