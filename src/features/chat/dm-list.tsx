@@ -483,6 +483,7 @@ export default function DmList({
                   {(unreadCounts[item] ?? 0) > 0 && (
                     <UnreadBadge
                       count={unreadCounts[item] ?? 0}
+                      muted={isMuted}
                       style={styles.badge}
                     />
                   )}

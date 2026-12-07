@@ -534,7 +534,7 @@ export default function ChannelList({
                 {T("chat.no_messages")}
               </Text>
             )}
-            {unread > 0 && <UnreadBadge count={unread} />}
+            {unread > 0 && <UnreadBadge count={unread} muted={isMuted} />}
           </View>
         </View>
       </Pressable>

@@ -35,12 +35,16 @@ interface Props {
   // "ring" sits on top of an icon or a segment, cut out of it by a ring of the
   // page. A host on another surface sets borderColor to that surface.
   variant?: "row" | "compact" | "ring";
+  // A muted conversation's count stays readable but steps back to gray, as
+  // it already drops out of the app-level badges.
+  muted?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
 export default function UnreadBadge({
   count,
   variant = "row",
+  muted = false,
   style,
 }: Props): React.JSX.Element {
   const Colors = useThemeColors();
@@ -51,6 +55,7 @@ export default function UnreadBadge({
         styles.badge,
         variant === "row" ? styles.row : styles.compact,
         variant === "ring" && styles.ring,
+        muted && styles.muted,
         style,
       ]}
       importantForAccessibility="no-hide-descendants"
@@ -81,6 +86,10 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       minWidth: COMPACT_SIZE,
       height: COMPACT_SIZE,
       paddingHorizontal: Spacing.xs,
+    },
+    // textInverse on textMuted clears 4.5:1 in both themes.
+    muted: {
+      backgroundColor: Colors.textMuted,
     },
     // The ring eats into the circle, so the digits get less side padding.
     ring: {

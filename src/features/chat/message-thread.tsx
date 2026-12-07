@@ -854,6 +854,7 @@ const videoAttachmentStyles = StyleSheet.create({
   video: {
     width: MEDIA_BUBBLE_WIDTH,
     borderRadius: Radius.md,
+    marginBottom: Spacing.xs,
   },
   note: {
     width: VIDEO_NOTE_SIZE,
@@ -1839,6 +1840,8 @@ function canReactTo(row: ChatMessage): boolean {
     row.isSystem !== true &&
     row.systemKey === undefined &&
     row.liveVideo === undefined &&
+    // Peers never got it, so a reaction would point at nothing.
+    row.status !== "failed" &&
     !mayContainToken(row.text)
   );
 }
@@ -3580,6 +3583,9 @@ export default function MessageThread({
     // and the forward sheet grays the target, both with the reason; this is the
     // backstop that keeps any future caller from reopening the hole.
     if (!canSendMedia(targetChannel)) return;
+    // Media carries no quote, so a reply banner left up would attach itself to
+    // the next text instead.
+    if (options?.targetChannel === undefined) setReplyTo(null);
     const caption = options?.caption?.trim() ?? "";
     // A private photo or voice note is keyed by bitchat's stable ID, and a
     // video note or clip by Airhop's, which is what the receiver's DELIVERED
@@ -4058,6 +4064,9 @@ export default function MessageThread({
   // an undo window would hold a row nobody can see. Sending the same one again
   // is how it is taken back.
   function sendReaction(target: ChatMessage, emoji: string): void {
+    // Reacting to a message still in its undo window keeps it: the reaction
+    // must not reach peers ahead of the message it points at.
+    if (pendingSendRef.current?.msg.id === target.id) commitHeld();
     const msg: ChatMessage = {
       id: newMessageId(),
       channel: target.channel,
@@ -4630,9 +4639,12 @@ export default function MessageThread({
 
     const service = getMeshService();
     const canGoLive = service?.canSendLiveVoice(channel) === true;
-    // A group carries live voice only, never a note: nothing to fall back to.
+    // A group carries live voice only, never a note, so say why nothing went
+    // out. The mic is offered on a poll, and the last member in range can
+    // leave between two.
     if (!canGoLive && isGroup) {
       setIsPTTActive(false);
+      explainMicBlocked();
       return false;
     }
     if (!canGoLive) {
@@ -4745,6 +4757,7 @@ export default function MessageThread({
     if (isGroup) {
       await releaseAudioSession();
       setIsPTTActive(false);
+      if (holdSeqRef.current === hold) explainMicBlocked();
       return false;
     }
     const started = await startRecording(hold);
@@ -5056,7 +5069,9 @@ export default function MessageThread({
   // above; see video-note-recorder.tsx.
   const [composeAreaHeight, setComposeAreaHeight] = useState(0);
   const videoNote = useVideoNoteRecorder({
-    enabled: mediaAllowed && !isRecording && !isTalkingLive,
+    // isPTTActive covers the mic while it is still opening, before isRecording
+    // or isTalkingLive is set.
+    enabled: mediaAllowed && !isPTTActive && !isRecording && !isTalkingLive,
     // The keyboard pads the screen from below, which an absolute overlay does
     // not feel, so it is added in.
     bottomInset: composeAreaHeight + keyboardInset,
@@ -7645,7 +7660,11 @@ export default function MessageThread({
           if (target) setPickedIds(new Set([target.id]));
         }}
         onReply={
-          actionSheet !== null && actionSheet.isSystem !== true
+          // Not a live stream, which becomes a different message or none
+          // when it ends, leaving the quote pointing nowhere.
+          actionSheet !== null &&
+          actionSheet.isSystem !== true &&
+          actionSheet.liveVideo === undefined
             ? () => startReply(actionSheet)
             : undefined
         }
@@ -8242,6 +8261,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       backgroundColor: Colors.surface,
       minWidth: 200,
       maxWidth: 260,
+      marginBottom: Spacing.xs,
     },
     attachGoneBody: {
       flexShrink: 1,
