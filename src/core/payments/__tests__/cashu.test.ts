@@ -111,6 +111,22 @@ describe("findTokensInText", () => {
     expect(found).toHaveLength(2);
   });
 
+  // base64url ends about one token in 192 with "-", which no word boundary
+  // can follow, so the token is found whole and the full stop after it left.
+  it("finds a token ending in a dash whole, before a full stop", () => {
+    // The memo closes the encoding: one ending in "~" (0x7e, low six bits 62)
+    // and aligned to a whole base64 group ends the token in "-".
+    let token = "";
+    for (let pad = 0; pad < 3 && !token.endsWith("-"); pad++) {
+      token = realToken([2], `${"x".repeat(pad)}~`);
+    }
+    expect(token.endsWith("-")).toBe(true);
+
+    const found = findTokensInText(`here: ${token}. thanks`);
+    expect(found).toHaveLength(1);
+    expect(found[0].raw).toBe(token);
+  });
+
   it("drops token-shaped junk that does not decode", () => {
     expect(findTokensInText(`cashuA${"x".repeat(60)}`)).toHaveLength(0);
   });

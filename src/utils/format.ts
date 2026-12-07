@@ -224,6 +224,15 @@ function formatFixed(value: number, fractionDigits: number): string {
 // separators are rejected (grouping in one locale, a decimal point in the next,
 // and amounts are whole sats).
 export function parseWholeNumber(text: string): number | null {
+  const digits = asciiDigits(text);
+  if (digits === null || digits.length === 0) return null;
+  const value = Number.parseInt(digits, 10);
+  return Number.isSafeInteger(value) && value > 0 ? value : null;
+}
+
+// The digits of `text` in ASCII, or null on anything but digits and
+// whitespace.
+function asciiDigits(text: string): string | null {
   let digits = "";
   for (const ch of text) {
     if (/\p{Nd}/u.test(ch)) {
@@ -235,9 +244,7 @@ export function parseWholeNumber(text: string): number | null {
       return null;
     }
   }
-  if (digits.length === 0) return null;
-  const value = Number.parseInt(digits, 10);
-  return Number.isSafeInteger(value) && value > 0 ? value : null;
+  return digits;
 }
 
 // ---- Money ----
@@ -302,6 +309,35 @@ export function formatAmount(
 export function formatUnitAmount(amount: number, unit: string): string {
   const { value, label } = formatAmount(amount, unit, "sat");
   return `${value} ${label}`;
+}
+
+// Whether an amount in this unit is typed with decimals: a currency with
+// cents, typed as it is shown.
+export function takesDecimals(unit: string): boolean {
+  return (fiatMinorDigits(unit) ?? 0) > 0;
+}
+
+// What was typed, in the unit's smallest denomination. A currency is typed as
+// it is shown, in major units, so "1.50" USD is 150. A point, a comma or the
+// Arabic decimal separator marks the cents, since locales disagree, and more
+// decimals than the currency has are refused rather than rounded. Any other
+// unit is whole, as parseWholeNumber reads it.
+export function parseUnitAmount(text: string, unit: string): number | null {
+  const minor = fiatMinorDigits(unit) ?? 0;
+  if (minor === 0) return parseWholeNumber(text);
+  const parts = text.split(/[.,\u066B]/);
+  if (parts.length > 2) return null;
+  const whole = asciiDigits(parts[0] ?? "");
+  const fraction = asciiDigits(parts[1] ?? "");
+  if (whole === null || fraction === null || fraction.length > minor) {
+    return null;
+  }
+  if (whole.length + fraction.length === 0) return null;
+  const value = Number.parseInt(
+    (whole || "0") + fraction.padEnd(minor, "0"),
+    10,
+  );
+  return Number.isSafeInteger(value) && value > 0 ? value : null;
 }
 
 // A unit as printed beside an amount: "sat", or "USD" for a currency.

@@ -169,6 +169,25 @@ describe("preparing a send", () => {
     expect(prepared.spend).toBe(16);
   });
 
+  // The larger balance is not always the one that can pay: its input fees can
+  // leave it short where a smaller, fee-free one is not.
+  it("pays from another mint when input fees leave the larger one short", async () => {
+    const feeMint = "https://fees.example.com";
+    useWalletStore.getState().clearAll();
+    useWalletStore.getState().addMint(feeMint, {
+      units: [UNIT],
+      feePpkByKeysetId: { [KEYSET]: 1000 },
+    });
+    useWalletStore
+      .getState()
+      .addProofs(feeMint, UNIT, proofsOf([64, 32, 16, 8, 4, 2, 1, 1, 1]));
+    useWalletStore.getState().addMint(MINT, { units: [UNIT] });
+    useWalletStore.getState().addProofs(MINT, UNIT, proofsOf([128]));
+
+    const quote = await quoteSend({ amount: 127 });
+    expect(quote.mintUrl).toBe(MINT);
+  });
+
   it("refuses a send larger than the balance", async () => {
     await expect(prepareSend({ amount: 10_000 })).rejects.toBeInstanceOf(
       WalletError,

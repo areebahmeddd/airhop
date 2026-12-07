@@ -13,6 +13,8 @@
 // its CBOR reader, kept diffable against the Swift. A failure here means Airhop
 // and bitchat have diverged on payments, with no error on either side.
 
+import { PRIVATE_MESSAGE_MAX_CONTENT_BYTES } from "@core/mesh/wire/noise-payload";
+import { utf8ByteLength } from "@utils/utf8-budget";
 import { buildToken } from "../cashu";
 import type { StoredProof } from "../stored-proof";
 
@@ -278,5 +280,28 @@ describe("a token Airhop sends renders as money in bitchat", () => {
 
     const many = Array.from({ length: 24 }, (_, n) => proof(2, n));
     expect(decodeLikeBitchat(buildToken(MINT, many))?.amount).toBe(48);
+  });
+});
+
+// bitchat's private message frame is 255 bytes, which DLEQ proofs overrun
+// even for one coin. Without them the same coin fits, as bitchat-ios's own
+// tokens do, and still reads as the same money.
+describe("a token for a bitchat private message", () => {
+  const withDleq: StoredProof = {
+    ...proof(8, 1),
+    dleq: { e: "cc".repeat(32), s: "dd".repeat(32), r: "ee".repeat(32) },
+  };
+
+  it("fits one message without its DLEQ proofs, and not with them", () => {
+    const full = buildToken(MINT, [withDleq]);
+    const compact = buildToken(MINT, [withDleq], "sat", undefined, false);
+
+    expect(utf8ByteLength(full)).toBeGreaterThan(
+      PRIVATE_MESSAGE_MAX_CONTENT_BYTES,
+    );
+    expect(utf8ByteLength(compact)).toBeLessThanOrEqual(
+      PRIVATE_MESSAGE_MAX_CONTENT_BYTES,
+    );
+    expect(decodeLikeBitchat(compact)?.amount).toBe(8);
   });
 });

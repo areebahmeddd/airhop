@@ -47,8 +47,11 @@ const MAX_AMOUNT = 2_100_000_000_000_000;
 
 const TOKEN_HINTS = ["cashuA", "cashuB", "cashu:"];
 
-// Byte-for-byte bitchat's. URI forms match from the embedded `cashuA`/`cashuB`.
-const TOKEN_PATTERN = /\bcashu[AB][A-Za-z0-9._-]{40,}\b/g;
+// bitchat's, except at the end. URI forms match from the embedded
+// `cashuA`/`cashuB`. Its closing `\b` cannot follow a `-`, which ends about
+// one token in 192, and so cut that token short. Ending on a base64url
+// character instead still leaves a sentence's full stop out.
+const TOKEN_PATTERN = /\bcashu[AB][A-Za-z0-9._-]{39,}[A-Za-z0-9_-]/g;
 
 // ---- Types ----
 
@@ -604,16 +607,21 @@ export function toProofLike(proof: StoredProof): ProofLike {
 
 // A `cashuB` string. No state change: the caller MUST reserve or remove the
 // proofs before handing it out, or the value can be spent twice. DLEQ witnesses
-// carry through, so the recipient can verify offline.
+// carry through, so the recipient can verify offline, unless `withDleq` is
+// false: for a private message to a bitchat phone, whose 255-byte frame they
+// usually overrun.
 export function buildToken(
   mintUrl: string,
   proofs: StoredProof[],
   unit = "sat",
   memo?: string,
+  withDleq = true,
 ): string {
   const token = {
     mint: mintUrl,
-    proofs: proofs.map(toProofLike),
+    proofs: proofs.map((p) =>
+      toProofLike(withDleq ? p : { ...p, dleq: undefined }),
+    ),
     unit,
     ...(memo ? { memo } : {}),
   };

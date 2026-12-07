@@ -120,7 +120,9 @@ import {
   formatDuration,
   formatNumber,
   formatUnitAmount,
+  parseUnitAmount,
   parseWholeNumber,
+  takesDecimals,
   unitLabel,
 } from "@utils/format";
 import { txErrorText } from "@utils/message-text";
@@ -181,8 +183,16 @@ const SCANNER_EXIT_MS = 260;
 // How often to poll a pending Lightning deposit while its sheet is open.
 const DEPOSIT_POLL_MS = 3000;
 
+// A withdrawal quote this close to its expiry is priced again rather than
+// paid: the payment's swap and request must reach the mint while it holds.
+const MELT_QUOTE_MARGIN_MS = 30_000;
+
 // Three rows answer "did that go through"; the rest waits for a tap.
 const ACTIVITY_COLLAPSED_COUNT = 3;
+
+// Each "Show more" adds this many rows. The history keeps hundreds, every one
+// reachable, without drawing them all at once.
+const ACTIVITY_PAGE = 20;
 
 interface Props {
   action?: WalletAction | null;
@@ -390,6 +400,10 @@ export default function WalletScreen({
 
   const primary = unitTotals.find((u) => u.unit === "sat") ??
     unitTotals[0] ?? { unit: "sat", balance: 0, unverified: 0, reserved: 0 };
+  // A currency is typed as it is shown, with its cents.
+  const amountKeyboard = takesDecimals(primary.unit)
+    ? "decimal-pad"
+    : "number-pad";
 
   // Sends with a token still to hand over. A normal send is reserved and
   // reclaimable. A nutzap whose relay publish failed is locked to the
@@ -414,15 +428,21 @@ export default function WalletScreen({
     [history],
   );
 
-  const recent = useMemo(() => history.slice(0, 12), [history]);
   const activityHint = useRichText("wallet.activity.none_hint", {
     help: <Text style={styles.activityHintAccent}>?</Text>,
   });
 
-  const [showAllActivity, setShowAllActivity] = useState(false);
-  const visibleActivity = showAllActivity
-    ? recent
-    : recent.slice(0, ACTIVITY_COLLAPSED_COUNT);
+  const [activityLimit, setActivityLimit] = useState(ACTIVITY_COLLAPSED_COUNT);
+  const visibleActivity = useMemo(
+    () => history.slice(0, activityLimit),
+    [history, activityLimit],
+  );
+  const moreActivity = Math.min(ACTIVITY_PAGE, history.length - activityLimit);
+  // History can shrink under an open list (a restore, a wipe), so "Show less"
+  // needs rows past the collapsed three to hide, not just a raised limit.
+  const activityExpanded =
+    activityLimit > ACTIVITY_COLLAPSED_COUNT &&
+    history.length > ACTIVITY_COLLAPSED_COUNT;
 
   const mintList = useMemo(() => Object.values(mints), [mints]);
 
@@ -702,7 +722,7 @@ export default function WalletScreen({
   // ---- Send ----
 
   async function handleSend(): Promise<void> {
-    const amount = parseWholeNumber(sendAmount);
+    const amount = parseUnitAmount(sendAmount, primary.unit);
     if (amount === null) return;
     setBusy("send");
     try {
@@ -892,7 +912,7 @@ export default function WalletScreen({
 
   async function handleZap(): Promise<void> {
     const npubRaw = zapNpub.trim();
-    const amount = parseWholeNumber(zapAmount);
+    const amount = parseUnitAmount(zapAmount, primary.unit);
     if (!npubRaw || amount === null) return;
 
     let recipientPubkey: string;
@@ -1484,6 +1504,16 @@ export default function WalletScreen({
 
   async function handlePayWithdraw(): Promise<void> {
     if (!withdrawQuote) return;
+    // A confirm left open past the quote's expiry would only be refused. The
+    // tap prices it again instead, and the new figures are what the next tap
+    // pays, so nothing is paid at a price the user has not seen.
+    if (
+      withdrawQuote.expiresAtMs !== undefined &&
+      withdrawQuote.expiresAtMs - Date.now() < MELT_QUOTE_MARGIN_MS
+    ) {
+      await handleQuoteWithdraw();
+      return;
+    }
     const { unit } = withdrawQuote;
     setBusy("withdrawPay");
     try {
@@ -2014,7 +2044,7 @@ export default function WalletScreen({
             </View>
           );
         })}
-        {recent.length === 0 ? (
+        {history.length === 0 ? (
           <>
             <View style={styles.activityEmpty}>
               <Text style={styles.emptyTitle}>{T("wallet.activity.none")}</Text>
@@ -2079,11 +2109,7 @@ export default function WalletScreen({
                       styles.historyAmount,
                       isVoided(tx)
                         ? styles.historyVoid
-                        : isNeutral(tx)
-                          ? styles.historyNeutral
-                          : isCredit(tx)
-                            ? styles.historyCredit
-                            : styles.historyDebit,
+                        : isNeutral(tx) && styles.historyNeutral,
                     ]}
                   >
                     {isVoided(tx) || isNeutral(tx)
@@ -2096,7 +2122,7 @@ export default function WalletScreen({
                 </View>
               </View>
             ))}
-            {recent.length > ACTIVITY_COLLAPSED_COUNT && (
+            {moreActivity > 0 && (
               <>
                 <View style={styles.historyDivider} />
                 <Pressable
@@ -2104,28 +2130,44 @@ export default function WalletScreen({
                     styles.historyMoreRow,
                     pressed && styles.listRowPressed,
                   ]}
-                  onPress={() => setShowAllActivity((v) => !v)}
-                  accessibilityRole="button"
-                  accessibilityState={{ expanded: showAllActivity }}
-                  accessibilityLabel={
-                    showAllActivity
-                      ? T("wallet.activity.show_fewer")
-                      : TP(
-                          "wallet.activity.show_more_a11y",
-                          recent.length - ACTIVITY_COLLAPSED_COUNT,
-                        )
+                  onPress={() =>
+                    setActivityLimit((limit) => limit + ACTIVITY_PAGE)
                   }
+                  accessibilityRole="button"
+                  accessibilityLabel={TP(
+                    "wallet.activity.show_more_a11y",
+                    moreActivity,
+                  )}
                 >
                   <Text style={styles.historyMoreText}>
-                    {showAllActivity
-                      ? T("wallet.activity.show_less")
-                      : TP(
-                          "wallet.activity.show_more",
-                          recent.length - ACTIVITY_COLLAPSED_COUNT,
-                        )}
+                    {TP("wallet.activity.show_more", moreActivity)}
                   </Text>
                   <Feather
-                    name={showAllActivity ? "chevron-up" : "chevron-down"}
+                    name="chevron-down"
+                    size={14}
+                    color={Colors.textMuted}
+                  />
+                </Pressable>
+              </>
+            )}
+            {activityExpanded && (
+              <>
+                <View style={styles.historyDivider} />
+                <Pressable
+                  style={({ pressed }) => [
+                    styles.historyMoreRow,
+                    pressed && styles.listRowPressed,
+                  ]}
+                  onPress={() => setActivityLimit(ACTIVITY_COLLAPSED_COUNT)}
+                  accessibilityRole="button"
+                  accessibilityState={{ expanded: true }}
+                  accessibilityLabel={T("wallet.activity.show_fewer")}
+                >
+                  <Text style={styles.historyMoreText}>
+                    {T("wallet.activity.show_less")}
+                  </Text>
+                  <Feather
+                    name="chevron-up"
                     size={14}
                     color={Colors.textMuted}
                   />
@@ -2558,9 +2600,11 @@ export default function WalletScreen({
           style={styles.tokenInput}
           value={sendAmount}
           onChangeText={setSendAmount}
-          placeholder={T("wallet.send.amount_in", { unit: primary.unit })}
+          placeholder={T("wallet.send.amount_in", {
+            unit: unitLabel(primary.unit),
+          })}
           placeholderTextColor={Colors.textMuted}
-          keyboardType="number-pad"
+          keyboardType={amountKeyboard}
           returnKeyType="next"
           selectionColor={Colors.selection}
         />
@@ -2644,9 +2688,11 @@ export default function WalletScreen({
           style={[styles.tokenInput, styles.tokenInputCompact]}
           value={zapAmount}
           onChangeText={setZapAmount}
-          placeholder={T("wallet.send.amount_in", { unit: primary.unit })}
+          placeholder={T("wallet.send.amount_in", {
+            unit: unitLabel(primary.unit),
+          })}
           placeholderTextColor={Colors.textMuted}
-          keyboardType="number-pad"
+          keyboardType={amountKeyboard}
           selectionColor={Colors.selection}
         />
         <TextInput
@@ -4409,17 +4455,13 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.danger,
       marginTop: Spacing.xs,
     },
+    // The sign and the arrow say which way the money went. Green means end to
+    // end encrypted and red means destructive, so neither marks a direction.
     historyAmount: {
       fontSize: FontSize.sm,
-      color: Colors.textSecondary,
+      color: Colors.textPrimary,
       fontFamily: FontFamily.mono,
       fontWeight: FontWeight.semibold,
-    },
-    historyCredit: {
-      color: Colors.success,
-    },
-    historyDebit: {
-      color: Colors.danger,
     },
     historyVoid: {
       color: Colors.textMuted,

@@ -220,6 +220,25 @@ describe("a receipt worth no more than its fee", () => {
   });
 });
 
+describe("a claim at a mint that charges input fees", () => {
+  it("says what landed, and records the fee", async () => {
+    fabric.setConditions({ inputFeePpk: 1000 });
+    await addMint(fabric.url);
+    const token = await strangersToken(16);
+
+    const result = await receiveToken(token);
+
+    expect(result.outcome).toBe("swapped");
+    expect(result.amount).toBe(sum(held()));
+    expect(result.amount).toBeLessThan(16);
+    const claim = useWalletStore
+      .getState()
+      .history.find((t) => t.kind === "receive");
+    expect(claim?.amount).toBe(result.amount);
+    expect(claim?.fee).toBe(16 - result.amount);
+  });
+});
+
 describe("a receipt whose coins are paid on", () => {
   it("closes once they are delivered, with no swap left to confirm it", async () => {
     await receiveOffline(await strangersToken(8));
