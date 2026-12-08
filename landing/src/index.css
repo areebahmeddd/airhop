@@ -9,7 +9,7 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --ease-settle: cubic-bezier(0.3, 0.3, 0.5, 1);
   --ease-sweep: cubic-bezier(0.4, 0, 0.2, 1);
   --sweep-time: 0.7s;
@@ -40,10 +40,6 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
 }
 
 :root[data-theme-switching] *,
