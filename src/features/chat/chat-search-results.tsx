@@ -15,6 +15,7 @@ import {
 } from "@react-native-vector-icons/feather/static";
 
 import { getMeshService } from "@services/mesh-service";
+import { useBlockedStore } from "@store/blocked-store";
 import { useBoardStore } from "@store/board-store";
 import { useChatStore } from "@store/chat-store";
 import { useLocationNotesStore } from "@store/location-notes-store";
@@ -62,6 +63,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { isBlockedThread } from "./set-aside-blocked-thread";
 import { useAwaitingReceipt } from "./use-awaiting-receipt";
 
 // The filter chips shown above search, one per content kind Airhop supports.
@@ -153,7 +155,14 @@ export default function ChatSearchResults({
   const T = useT();
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
-  const channels = useChatStore((s) => s.channels);
+  // The store's state, not its isBlocked alone: that function never changes,
+  // so only a new state recomputes what a block hides.
+  const blocked = useBlockedStore();
+  const allChannels = useChatStore((s) => s.channels);
+  const channels = useMemo(
+    () => allChannels.filter((c) => !isBlockedThread(c, blocked.isBlocked)),
+    [allChannels, blocked],
+  );
   const storedMessages = useChatStore((s) => s.messages);
   const messageRetentionDays = useSettingsStore((s) => s.messageRetentionDays);
   const boardPosts = useBoardStore((s) => s.posts);
@@ -189,8 +198,16 @@ export default function ChatSearchResults({
     [debouncedQuery, channels],
   );
   const messageHits = useMemo(
-    () => searchMessages(debouncedQuery, messages),
-    [debouncedQuery, messages],
+    () =>
+      searchMessages(
+        debouncedQuery,
+        Object.fromEntries(
+          Object.entries(messages).filter(
+            ([c]) => !isBlockedThread(c, blocked.isBlocked),
+          ),
+        ),
+      ),
+    [debouncedQuery, messages, blocked],
   );
 
   // Board notices + Nostr location notes, normalized with their room resolved so

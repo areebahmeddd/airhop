@@ -76,6 +76,7 @@ import {
   type RestoreResult,
 } from "@services/wallet-service";
 import { showAlert, useAlertStore } from "@store/alert-store";
+import { useBlockedStore } from "@store/blocked-store";
 import { useContactsStore } from "@store/contacts-store";
 import { useMeshStateStore } from "@store/mesh-state-store";
 import { isPerson, isPresent, usePeerStore } from "@store/peer-store";
@@ -319,13 +320,20 @@ export default function WalletScreen({
   // Contacts from a QR card or a mesh session already carry a Nostr key, so
   // offer them rather than 63 typed characters.
   const contacts = useContactsStore((c) => c.contacts);
+  // A block from a room keeps the contact, but not as someone to pay.
+  const blocked = useBlockedStore();
   const zapContacts = useMemo(
     () =>
       Object.values(contacts)
-        .filter((c) => c.nostrPubkeyHex !== undefined)
+        .filter(
+          (c) =>
+            c.nostrPubkeyHex !== undefined &&
+            !blocked.isBlocked(c.peerID) &&
+            !blocked.isBlocked(`nostr_${c.nostrPubkeyHex}`),
+        )
         .sort((a, b) => a.nickname.localeCompare(b.nickname))
         .slice(0, 8),
-    [contacts],
+    [contacts, blocked],
   );
   const [zapAmount, setZapAmount] = useState("");
   const [zapNote, setZapNote] = useState("");

@@ -80,7 +80,6 @@ import type { FinishedLiveVideo } from "@services/live-video-sender";
 import { hasLocationPermission } from "@services/location-service";
 import { getMeshService } from "@services/mesh-service";
 import { transmitMessage } from "@services/message-send";
-import { dismissNotificationsFor } from "@services/notification-service";
 import {
   receiveTrustingMint,
   reportWalletError,
@@ -294,6 +293,7 @@ import ReactionChips from "./reaction-chips";
 import ReplyBanner from "./reply-banner";
 import { activateOnly } from "./screen-reader-actions";
 import SendLocationSheet from "./send-location-sheet";
+import { setAsideBlockedThread } from "./set-aside-blocked-thread";
 import { useAwaitingReceipt } from "./use-awaiting-receipt";
 import { useExclusivePlayback } from "./use-exclusive-playback";
 import { videoNoteIds, videoNotePlayback } from "./video-note-playback";
@@ -3226,8 +3226,7 @@ export default function MessageThread({
             if (!message.senderID.startsWith("nostr_")) {
               getMeshService()?.forgetPeer(message.senderID);
             }
-            // Their DM card would otherwise sit in the tray, offering Reply.
-            void dismissNotificationsFor(`dm:${message.senderID}`);
+            setAsideBlockedThread(`dm:${message.senderID}`);
           },
         },
       ],

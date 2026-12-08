@@ -4,7 +4,6 @@
 
 import { t, useT } from "@i18n";
 import { getMeshService } from "@services/mesh-service";
-import { dismissNotificationsFor } from "@services/notification-service";
 import { showAlert } from "@store/alert-store";
 import { useBlockedStore } from "@store/blocked-store";
 import { useChatStore } from "@store/chat-store";
@@ -19,6 +18,7 @@ import {
   confirmLeaveConversation,
   leaveConversation,
 } from "./leave-conversation";
+import { setAsideBlockedThread } from "./set-aside-blocked-thread";
 
 export function joinGroupInvite(channel: string): void {
   const groupIDHex = channel.slice("group:".length);
@@ -80,7 +80,7 @@ function declineGroupInvite(channel: string, onDeclined: () => void): void {
         onPress: () => {
           useBlockedStore.getState().blockPeer(inviterID);
           getMeshService()?.forgetPeer(inviterID);
-          void dismissNotificationsFor(`dm:${inviterID}`);
+          setAsideBlockedThread(`dm:${inviterID}`);
           for (const pending of useGroupStore.getState().invites) {
             if (pending.invitedBy === inviterID) {
               leaveConversation(groupChannel(pending.groupID));

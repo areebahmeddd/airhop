@@ -68,6 +68,7 @@ import {
   confirmLeaveConversation,
   leaveConversation,
 } from "./leave-conversation";
+import { isBlockedThread } from "./set-aside-blocked-thread";
 import { useAwaitingReceipt } from "./use-awaiting-receipt";
 
 const AVATAR_SIZE = 46;
@@ -108,7 +109,8 @@ export default function DmList({
     mutedChannels,
     toggleMuteChannel,
   } = useChatStore();
-  const blockPeer = useBlockedStore((s) => s.blockPeer);
+  // The whole store, so a block or an unblock re-renders the list.
+  const { blockPeer, isBlocked } = useBlockedStore();
   const removeContact = useContactsStore((s) => s.removeContact);
   const contacts = useContactsStore((s) => s.contacts);
   // Subscribed so a group's row follows its name, from an invite through a
@@ -282,6 +284,8 @@ export default function DmList({
     channels.filter(
       (c) =>
         chatListOf(c) === "dms" &&
+        // A block from a room keeps the thread for an unblock to bring back.
+        !isBlockedThread(c, isBlocked) &&
         dmMatches(c, filter, {
           unreadCount: (channel) => unreadCounts[channel] ?? 0,
           isVerified: (peerID) => isVerified(contacts[peerID]),
