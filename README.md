@@ -260,6 +260,7 @@ cd .. && npm run android
 | [SECURITY-REVIEW.md](docs/dev/SECURITY-REVIEW.md) | Threat model, attacks tested, findings, fixes and accepted risks |
 | [GLOSSARY.md](docs/dev/GLOSSARY.md)               | Definitions of technical terms used throughout the documentation |
 | [CONTRIBUTING.md](CONTRIBUTING.md)                | Development workflow and pull request guidelines                 |
+| [AGENTS.md](AGENTS.md)                            | The rules and conventions for changing the code                  |
 | [SECURITY.md](SECURITY.md)                        | Security policy and vulnerability reporting                      |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)          | Community standards and expectations                             |
 
