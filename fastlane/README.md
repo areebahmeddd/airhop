@@ -1,6 +1,6 @@
 # Store Metadata and Release
 
-Store listings for Google Play, the App Store and Zapstore, plus the fastlane lanes that ship the iOS build. Keeping the copy in the repository makes it reviewable and keeps the listings in sync.
+Store listings for Google Play, the App Store and Zapstore.
 
 ## Layout
 
@@ -13,7 +13,7 @@ fastlane/
     ├── android/en-US/       # Google Play, Zapstore
     │   ├── title.txt                    # 30 characters
     │   ├── short_description.txt        # 80 characters
-    │   ├── full_description.txt         # 4000 characters, markdown
+    │   ├── full_description.txt         # 4000 characters, plain text
     │   ├── images/                      # icon.png, phoneScreenshots/
     │   └── changelogs/<versionCode>.txt # 500 characters, one per release
     └── ios/
@@ -23,7 +23,7 @@ fastlane/
             ├── name.txt                 # 30 characters
             ├── subtitle.txt             # 30 characters
             ├── description.txt          # 4000 characters, plain text
-            ├── keywords.txt             # 100 characters, comma separated
+            ├── keywords.txt             # 100 characters, comma-separated
             ├── privacy_url.txt
             ├── support_url.txt
             └── marketing_url.txt
@@ -118,7 +118,7 @@ base64 -w0 airhop.mobileprovision
 base64 -w0 airhop-widget.mobileprovision
 ```
 
-All three expire; the portal shows the dates. Regenerate a profile whenever a capability is added to its App ID, since the profile pins the entitlement set. The group ID is also written in `ios/Airhop/Airhop.entitlements`, `ios/AirhopWidget/AirhopWidget.entitlements` and `MeshWidgetState.swift`; all four must agree, or the widget reads an empty store and shows "Open Airhop".
+All three expire; the portal shows the dates. Regenerate a profile whenever a capability is added to its App ID, since the profile pins the entitlement set. The group ID is also written in `ios/Airhop/Airhop.entitlements`, `ios/AirhopWidget/AirhopWidget.entitlements` and `MeshWidgetState.swift`; those three and the portal must agree, or the widget reads an empty store and shows "Open Airhop".
 
 ## Adding a Language
 
