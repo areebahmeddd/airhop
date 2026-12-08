@@ -15,7 +15,8 @@ import {
 } from "./dm-timer";
 
 // bitchat's Noise payload types. 0x04/0x05 are reserved;
-// Airhop has no verify (0x10/0x11) or vouch (0x12) payloads.
+// Airhop has no verify (0x10/0x11), vouch (0x12) or radio negotiation
+// (0x23 to 0x25: UWB, Wi-Fi bulk offer and accept) payloads.
 export const NoisePayloadType = {
   PRIVATE_MESSAGE: 0x01,
   READ_RECEIPT: 0x02,

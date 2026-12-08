@@ -532,6 +532,7 @@ bitchat/ios/bitchat/
 - **Share Extension** (`bitchatShareExtension`): share content into bitchat from other apps.
 - **Keychain** for key storage (iOS Keychain API).
 - **Background BLE** via CoreBluetooth state restoration.
+- **Tri-Band Radio**: UWB ranging for Crew Radar and in-person verification, peer-to-peer Wi-Fi for private media from 16 KiB to 16 MiB (on by default, iPhone to iPhone, Bonjour discovery), and a bridge to an external Meshtastic or RNode LoRa radio. UWB and LoRa are opt-in, and all three fall back to BLE. Airhop runs none of it; its payload types and capability bits are recorded in [PROTOCOLS.md](../spec/PROTOCOLS.md) so none is reused.
 
 ## 10. Android Codebase Walkthrough
 

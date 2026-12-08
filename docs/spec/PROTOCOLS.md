@@ -255,30 +255,33 @@ A video is shrunk before it is sent, to the size its recipient can take: 100 KiB
 
 ### 3.3 Noise inner payload types
 
-The plaintext inside a `NOISE_ENCRYPTED` packet is `[type: u8][body]`. Values match bitchat's `NoisePayloadType` up to `0x22`.
+The plaintext inside a `NOISE_ENCRYPTED` packet is `[type: u8][body]`. Values below `0x50` match bitchat's `NoisePayloadType`.
 
-| Type   | Name                     | Body                                                                                                                               |
-| ------ | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `0x01` | PRIVATE_MESSAGE          | `PrivateMessagePacket` TLV (messageID, content)                                                                                    |
-| `0x02` | READ_RECEIPT             | UTF-8 messageID                                                                                                                    |
-| `0x03` | DELIVERED                | UTF-8 messageID                                                                                                                    |
-| `0x06` | GROUP_INVITE             | Admin-signed group state ([private groups](#private-groups-0x06-0x07-0x25))                                                        |
-| `0x07` | GROUP_KEY_UPDATE         | Admin-signed group state (rotation or roster), or a `BCKS1` key-sync request told apart by its magic                               |
-| `0x08` | VOICE_FRAME              | `VoiceBurstPacket` ([section 3.1](#31-voice-burst-payload))                                                                        |
-| `0x09` | _(accepted, never sent)_ | Alias for `0x20` emitted by prerelease bitchat-ios builds                                                                          |
-| `0x0A` | VIDEO_FRAME              | `VideoBurstPacket` ([section 3.10](#310-live-video)), a live stream sent to one person                                             |
-| `0x20` | PRIVATE_FILE             | `BitchatFilePacket` TLV ([section 3.2](#32-file-packet-payload)), encrypted before fragmenting                                     |
-| `0x21` | AUTHENTICATED_PEER_STATE | `[version=0x01][TLV…]`: `0x01` capabilities, `0x02` Ed25519 key                                                                    |
-| `0x22` | NOSTR_ROUTE_EXCHANGE     | bitchat-ios's `nostrRouteExchange`: a signed Nostr key binding for a peer that is not Airhop ([below](#nostr-route-exchange-0x22)) |
-| `0x50` | LOCATION_PIN             | One place, sent once, to one person. 19-byte fixed layout ([section 3.8](#38-location-pin))                                        |
-| `0x51` | RING                     | `[sentAt: u64 BE ms]` then UTF-8 ringID, 1 to 64 bytes. A "check your messages" alert                                              |
-| `0x52` | RING_ACK                 | UTF-8 ringID, sent only when a person answers the ring                                                                             |
-| `0x53` | RING_REFUSED             | `[reason: u8]` then UTF-8 ringID. Sent when the receiver's phone chose to stay quiet                                               |
-| `0x54` | NOSTR_KEY                | The sender's Nostr public key, 32 bytes x-only secp256k1, nothing else                                                             |
-| `0x55` | RATCHET_MESSAGE          | One Double Ratchet message: 40-byte header, then ciphertext and tag. Airhop peers only                                             |
-| `0x56` | LAN_ENDPOINT             | `[port u16 BE, 1024 up][count u8][IPv4 x count]`, 1 to 4 private addresses. Airhop peers only                                      |
-| `0x57` | DM_PREKEYS               | A signed batch of internet DM prekeys for one contact ([section 7.2](#72-forward-secret-internet-dms-between-airhop-phones))       |
-| `0x58` | CONTACT_CARD             | Contact card binary, the QR card's body without its signature, then a 64-byte proof. Location-channel DMs only                     |
+| Type   | Name                        | Body                                                                                                                               |
+| ------ | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `0x01` | PRIVATE_MESSAGE             | `PrivateMessagePacket` TLV (messageID, content)                                                                                    |
+| `0x02` | READ_RECEIPT                | UTF-8 messageID                                                                                                                    |
+| `0x03` | DELIVERED                   | UTF-8 messageID                                                                                                                    |
+| `0x06` | GROUP_INVITE                | Admin-signed group state ([private groups](#private-groups-0x06-0x07-0x25))                                                        |
+| `0x07` | GROUP_KEY_UPDATE            | Admin-signed group state (rotation or roster), or a `BCKS1` key-sync request told apart by its magic                               |
+| `0x08` | VOICE_FRAME                 | `VoiceBurstPacket` ([section 3.1](#31-voice-burst-payload))                                                                        |
+| `0x09` | _(accepted, never sent)_    | Alias for `0x20` emitted by prerelease bitchat-ios builds                                                                          |
+| `0x0A` | VIDEO_FRAME                 | `VideoBurstPacket` ([section 3.10](#310-live-video)), a live stream sent to one person                                             |
+| `0x20` | PRIVATE_FILE                | `BitchatFilePacket` TLV ([section 3.2](#32-file-packet-payload)), encrypted before fragmenting                                     |
+| `0x21` | AUTHENTICATED_PEER_STATE    | `[version=0x01][TLV…]`: `0x01` capabilities, `0x02` Ed25519 key                                                                    |
+| `0x22` | NOSTR_ROUTE_EXCHANGE        | bitchat-ios's `nostrRouteExchange`: a signed Nostr key binding for a peer that is not Airhop ([below](#nostr-route-exchange-0x22)) |
+| `0x23` | _(bitchat-ios, never sent)_ | `uwbHandshake`: a UWB ranging token, sent to a peer advertising bit 11. Airhop runs no UWB and drops it                            |
+| `0x24` | _(bitchat-ios, never sent)_ | `wifiBulkOffer`: a peer-to-peer Wi-Fi offer for private media, sent to a peer advertising bit 1 ([below](#capability-bits))        |
+| `0x25` | _(bitchat-ios, never sent)_ | `wifiBulkAccept`: the answer to `0x24`                                                                                             |
+| `0x50` | LOCATION_PIN                | One place, sent once, to one person. 19-byte fixed layout ([section 3.8](#38-location-pin))                                        |
+| `0x51` | RING                        | `[sentAt: u64 BE ms]` then UTF-8 ringID, 1 to 64 bytes. A "check your messages" alert                                              |
+| `0x52` | RING_ACK                    | UTF-8 ringID, sent only when a person answers the ring                                                                             |
+| `0x53` | RING_REFUSED                | `[reason: u8]` then UTF-8 ringID. Sent when the receiver's phone chose to stay quiet                                               |
+| `0x54` | NOSTR_KEY                   | The sender's Nostr public key, 32 bytes x-only secp256k1, nothing else                                                             |
+| `0x55` | RATCHET_MESSAGE             | One Double Ratchet message: 40-byte header, then ciphertext and tag. Airhop peers only                                             |
+| `0x56` | LAN_ENDPOINT                | `[port u16 BE, 1024 up][count u8][IPv4 x count]`, 1 to 4 private addresses. Airhop peers only                                      |
+| `0x57` | DM_PREKEYS                  | A signed batch of internet DM prekeys for one contact ([section 7.2](#72-forward-secret-internet-dms-between-airhop-phones))       |
+| `0x58` | CONTACT_CARD                | Contact card binary, the QR card's body without its signature, then a 64-byte proof. Location-channel DMs only                     |
 
 **A private message's disappearing timer** travels between Airhop phones as two TLVs appended to its `PrivateMessagePacket` (`0x01` above, and so the Nostr and courier forms too) and, in a ratchet message (`0x55`), in a TLV block `[extLen u8][TLVs]` between the message ID and the text:
 
@@ -297,7 +300,7 @@ The plaintext inside a `NOISE_ENCRYPTED` packet is `[type: u8][body]`. Values ma
 - **Only a real change leaves a row.** A change leaves a row only when it changes how long messages last.
 - **An unknown duration rounds down.** Any other `0x50` value (a later version's choice) is read as the longest of the four not above it, and as a day when below one, so no message is refused for its timer and none disappears within the minute.
 
-**Airhop's own Noise payloads start at `0x50`.** bitchat holds `0x01` to `0x03`, `0x06` to `0x09`, `0x10` to `0x12` and `0x20` to `0x22`, plus `0x0A` for live video, and allocates forward, so the reasoning that puts Airhop's packet types at `0x50` applies here.
+**Airhop's own Noise payloads start at `0x50`.** bitchat holds `0x01` to `0x03`, `0x06` to `0x09`, `0x10` to `0x12` and `0x20` to `0x25`, plus `0x0A` for live video, and allocates forward, so the reasoning that puts Airhop's packet types at `0x50` applies here.
 
 Only `0x01`, `0x02`, `0x03`, `0x06`, `0x07`, `0x57` and `0x58` travel over Nostr, inside bitchat's `bitchat1:` envelope ([section 7.1](#71-the-nostr-dm-construction-is-not-the-published-nip-44)), and so does a sealed `GROUP_MESSAGE` (`0x25`) packet whole, unsigned, as bitchat-ios sends one to a group member out of range. The Nostr decoder refuses every other type: private media, session proofs, Nostr keys, pins and rings are mesh only.
 
@@ -417,9 +420,13 @@ Carried in ANNOUNCE TLV `0x05` and `0x21` TLV `0x01`, minimal little-endian.
 | 8   | privateMedia         | Reads Noise `0x20`. Only the **authenticated** bit counts                                                               |
 | 9   | privateMediaReceipts | bitchat-ios: durable dedup of stable media IDs. Airhop neither sets nor reads it                                        |
 | 10  | (bitchat, reserved)  | Never set or acted on; bitchat keeps it decodable so it is never reused                                                 |
+| 11  | uwbRanging           | bitchat-ios: answers a UWB ranging token (`0x23`). Airhop neither sets nor reads it                                     |
+| 12  | loraBridge           | bitchat-ios: an external LoRa radio is connected. Shown in its UI, never routed on. Airhop neither sets nor reads it    |
 | 24  | ring                 | Proven only, never announced. In a `0x21` to peer X: "I accept a Ring (`0x51`) from X". Re-proven whenever that changes |
 | 25  | locationPin          | Proven only, never announced (bitchat never sets it, so it would mark the phone). Reads a location pin (`0x50`)         |
 | 26  | doubleRatchet        | Proven only, never announced. Gates `0x54` to `0x57` and the timer TLVs; the mark of an Airhop peer                     |
+
+**Bit 1 (`wifiBulk`) stays clear.** bitchat-ios sets it by default and offers private media from 16 KiB to any peer advertising it (`0x24`), waiting up to 2.5 s for an accept before falling back to BLE. Airhop leaves it unset until it answers `0x24`, or every file a bitchat-ios phone sends it would wait out that timeout.
 
 bitchat allocates upward from bit 0, so Airhop-only bits start at 24, as Airhop's packet types start at `0x50`.
 
