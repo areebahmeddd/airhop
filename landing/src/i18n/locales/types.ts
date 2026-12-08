@@ -6,9 +6,9 @@ export type PluralKey = keyof typeof plurals;
 
 export type Strings = Record<TranslationKey, string>;
 
-export type PluralCategory = Intl.LDMLPluralRule;
+type PluralCategory = Intl.LDMLPluralRule;
 
-export type PluralForms = { other: string } & Partial<Record<PluralCategory, string>>;
+type PluralForms = { other: string } & Partial<Record<PluralCategory, string>>;
 
 export type Plurals = Record<PluralKey, PluralForms>;
 
