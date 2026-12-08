@@ -1,6 +1,6 @@
 // Decides whether an incoming public message is hidden. bitchat-android's
 // filter with the same limits, so both hide the same messages, apart from
-// replies.
+// replies and reactions.
 //
 // Each sender gets three token buckets (messages, characters, links) plus three
 // repetition checks: a message that repeats itself internally, a near-copy of
@@ -14,8 +14,13 @@
 // text spread around, and neither bitchat client tells them apart. The header
 // meets the same checks with a looser allowance, which still hides an advert
 // carried in it.
+//
+// A reaction meets only its sender's message rate, as an attachment does.
+// Several people sending the same one, or one person toggling it, is the
+// point, and judged as text it would read as one text spread around.
 
 import {
+  isBoundedReaction,
   MAX_REPLY_SNIPPET_LENGTH,
   parseReply,
 } from "../mesh/wire/message-interaction";
@@ -147,9 +152,10 @@ export class SpamFilter {
     state.lastActive = ++this.activity;
     state.rate.prune(oldestTrusted);
 
-    const verdict = isText
-      ? this.judgeText(senderKey, state, content, time)
-      : admitRate(state, [1, 0, 0], time);
+    const verdict =
+      isText && !isBoundedReaction(content)
+        ? this.judgeText(senderKey, state, content, time)
+        : admitRate(state, [1, 0, 0], time);
     this.senders.set(senderKey, state);
     this.evictSenders();
     this.verdicts.set(messageID, verdict);

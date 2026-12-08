@@ -3,7 +3,10 @@
 // refused sender spends no text bucket. Both tables are capped, since keys
 // come off the air.
 
-import { replyAwareContentKey } from "../mesh/wire/message-interaction";
+import {
+  isBoundedReaction,
+  replyAwareContentKey,
+} from "../mesh/wire/message-interaction";
 
 // How many public messages one sender may post in a row before the one-a-second
 // refill applies. The forward sheet caps a bulk public forward at it.
@@ -25,7 +28,9 @@ interface Bucket {
 // As bitchat-ios normalizes text, without the hash. A quoted reply is keyed
 // by its parts, so replies to one message do not share a bucket just because
 // a long quote header filled the prefix.
-export function publicContentKey(text: string): string {
+// None for a reaction, which only its sender's bucket limits.
+export function publicContentKey(text: string): string | null {
+  if (isBoundedReaction(text)) return null;
   return replyAwareContentKey(text, normalizeContent);
 }
 
@@ -42,11 +47,12 @@ export class PublicMessageLimiter {
   private readonly senders = new Map<string, Bucket>();
   private readonly contents = new Map<string, Bucket>();
 
-  allow(senderKey: string, contentKey: string, nowMs: number): boolean {
+  allow(senderKey: string, contentKey: string | null, nowMs: number): boolean {
     const sender = take(this.senders, senderKey, SENDER_CAPACITY, nowMs);
     if (!spend(sender, SENDER_REFILL_PER_SEC, SENDER_CAPACITY, nowMs)) {
       return false;
     }
+    if (contentKey === null) return true;
     const content = take(this.contents, contentKey, CONTENT_CAPACITY, nowMs);
     return spend(content, CONTENT_REFILL_PER_SEC, CONTENT_CAPACITY, nowMs);
   }

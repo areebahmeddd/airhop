@@ -31,6 +31,18 @@ describe("PublicMessageLimiter", () => {
     expect(limiter.allow("mesh:b", "hello", 0)).toBe(true);
   });
 
+  // Several people sending the same reaction is the point of one.
+  it("holds a reaction to its sender's bucket alone", () => {
+    const limiter = new PublicMessageLimiter();
+    const reaction = publicContentKey("[react:abcd1234:👍]");
+    const sent = ["a", "b", "c", "d", "e"].map((s) =>
+      limiter.allow(`mesh:${s}`, reaction, 0),
+    );
+    expect(sent).toEqual([true, true, true, true, true]);
+    for (let i = 0; i < 4; i++) limiter.allow("mesh:a", reaction, 0);
+    expect(limiter.allow("mesh:a", reaction, 0)).toBe(false);
+  });
+
   it("stays bounded under a flood of fresh keys", () => {
     const limiter = new PublicMessageLimiter();
     for (let i = 0; i < 5; i++) limiter.allow("nostr:victim", `m${i}`, 0);
@@ -48,6 +60,11 @@ describe("publicContentKey", () => {
     expect(publicContentKey("  Join  NOW\nhttps://x.io/a?ref=1#top ")).toBe(
       publicContentKey("join now https://x.io/a"),
     );
+  });
+
+  it("has none for a reaction, only for text that carries one", () => {
+    expect(publicContentKey("[react:abcd1234:👍]")).toBeNull();
+    expect(publicContentKey("[react:abcd1234:👍] buy now")).not.toBeNull();
   });
 
   it("keeps different words different", () => {

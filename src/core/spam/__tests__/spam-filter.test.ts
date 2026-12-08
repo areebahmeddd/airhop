@@ -347,6 +347,40 @@ describe("replies", () => {
   });
 });
 
+describe("reactions", () => {
+  const thumbsUp = "[react:abcd1234:👍]";
+
+  test("a room reacting alike is all shown", () => {
+    const h = harness();
+    for (let i = 0; i < 10; i++) {
+      expect(h.send(thumbsUp, { sender: `user${i}` })).toBe("allowed");
+    }
+  });
+
+  test("one person toggling a reaction stays visible", () => {
+    const h = harness();
+    for (let i = 0; i < 4; i++) {
+      expect(h.send(thumbsUp)).toBe("allowed");
+      h.advance(10);
+    }
+  });
+
+  test("a sender's reactions still spend their message rate", () => {
+    const h = harness();
+    for (let i = 0; i < 6; i++) expect(h.send(thumbsUp)).toBe("allowed");
+    expect(h.send(thumbsUp)).toBe("message-rate");
+  });
+
+  test("text riding on a reaction is judged as text", () => {
+    const h = harness();
+    const advert = `${thumbsUp} free sats at freesats dot example`;
+    const verdicts = [1, 2, 3, 4].map((i) =>
+      h.send(advert, { sender: `npub${i}` }),
+    );
+    expect(verdicts.at(-1)).toBe("repeated-across-users");
+  });
+});
+
 describe("senders, duplicates and time", () => {
   test("one message ID is judged and counted once", () => {
     const h = harness();

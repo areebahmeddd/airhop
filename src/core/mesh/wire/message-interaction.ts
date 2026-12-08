@@ -333,6 +333,19 @@ export function parseReaction(content: string): ParsedReaction | null {
   return { targetShortID, emoji };
 }
 
+// Ample for any real emoji, short of one padded with combining marks.
+const MAX_BOUNDED_REACTION_CODE_POINTS = 80;
+
+// A reaction the public flood checks hold to its sender's rate alone. Several
+// people sending the same one, or one person toggling it, is the point, not a
+// repeat. Anything longer is judged as the text it is.
+export function isBoundedReaction(content: string): boolean {
+  // Two UTF-16 units per code point at most, so a long text skips the count.
+  if (content.length > MAX_BOUNDED_REACTION_CODE_POINTS * 2) return false;
+  if (codePointCount(content) > MAX_BOUNDED_REACTION_CODE_POINTS) return false;
+  return parseReaction(content) !== null;
+}
+
 // ---- Public message IDs ----
 
 // bitchat-ios's ID for a public mesh message, which carries none on the wire:

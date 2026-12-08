@@ -825,7 +825,7 @@ DMs, location DMs and courier drops go only to the default DM relays, with no NI
 
 Relay sign-in (NIP-42, kind `22242`) happens only after a refusal starting `auth-required:`, with the key the operation belongs to: a cell's key for its own traffic, the main key for the DM inbox, a single-use key for a gift wrap or courier drop, and none for anything else. One key per relay connection; challenges over 4,096 characters are not signed. Client and relay only, so no peer sees it.
 
-Inbound public messages take bitchat-ios's flood limit: per sender 5 at once, then 1 a second; per normalized text 3 at once, then one every 2 s. A quoted reply is keyed by its parts (sender, snippet and body), so replies to one message do not share a text bucket. Sync replies and a channel's join replay are exempt.
+Inbound public messages take bitchat-ios's flood limit: per sender 5 at once, then 1 a second; per normalized text 3 at once, then one every 2 s. A quoted reply is keyed by its parts (sender, snippet and body), so replies to one message do not share a text bucket, and a bare reaction spends only its sender's. Sync replies and a channel's join replay are exempt.
 
 ## 9. bitchat Wire Compatibility Table
 

@@ -10,6 +10,7 @@ import {
   encodeReply,
   graphemes,
   hasRemoteMediaMarkerPrefix,
+  isBoundedReaction,
   isReactionToggleOff,
   makeReplySnippet,
   matchesQuotedSnippet,
@@ -133,6 +134,30 @@ describe("parseReaction", () => {
     expect(parseReaction("[react:]")).toBeNull();
     expect(parseReaction("")).toBeNull();
     expect(parseReaction("   ")).toBeNull();
+  });
+});
+
+describe("isBoundedReaction", () => {
+  it("takes a reaction as sent", () => {
+    expect(isBoundedReaction(encodeReaction("👍", "abcd1234-full-id"))).toBe(
+      true,
+    );
+    expect(
+      isBoundedReaction(
+        "[react:abcd1234:\u{1F468}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F466}]",
+      ),
+    ).toBe(true);
+  });
+
+  it("refuses anything more than a reaction", () => {
+    expect(isBoundedReaction("[react:abcd1234:👍] buy now")).toBe(false);
+    expect(isBoundedReaction("plain text")).toBe(false);
+  });
+
+  it("refuses an emoji padded with combining marks", () => {
+    const padded = `[react:abcd1234:e${"\u0301".repeat(80)}]`;
+    expect(parseReaction(padded)).not.toBeNull();
+    expect(isBoundedReaction(padded)).toBe(false);
   });
 });
 
