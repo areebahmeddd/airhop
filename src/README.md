@@ -136,9 +136,7 @@ The simulated environment models:
 - In-memory Nostr relays implementing NIP-01
 - A Cashu mint performing real BDHKE operations
 
-Above the transport boundary, production code is used throughout. The simulator runs the real flood router, Noise XX, Double Ratchet, `SimplePool`, proof selection, and protocol logic without stubbing.
-
-Rather than asserting a fixed transcript, scenarios verify invariants that must hold regardless of scheduling. For example:
+Above the transport boundary the simulator runs production code unstubbed: the real flood router, Noise XX, Double Ratchet, `SimplePool`, proof selection, and protocol logic. Invariants the scenarios check include:
 
 - every participant eventually converges
 - messages never render twice

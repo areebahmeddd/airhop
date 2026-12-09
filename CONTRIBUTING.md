@@ -55,7 +55,7 @@ Each native README also gives its formatter. CI checks Kotlin with ktfmt and Swi
 
 ## 5. Review Agents
 
-`AGENTS.md` lists three review agents in `.github/agents/` and when each one runs: Architect for `src/core/` and native changes, Security Review for crypto, key storage, packet signing and device transfer, and Upstream Sync for a new bitchat release. Run the ones your change calls for and address what they flag before asking for review.
+Run the review agents [`AGENTS.md`](AGENTS.md#specialized-agents) calls for, and address what they flag before asking for review.
 
 ## 6. Sign Off Your Commits (DCO)
 

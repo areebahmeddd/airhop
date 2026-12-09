@@ -90,7 +90,7 @@ Run the container build twice from clean and confirm `SHA256SUMS.android` does n
 
 **The listener binds before bootstrap.** `start` returns only once the port is accepting, so a caller that gets `AIRHOP_TOR_OK` may dial immediately. This is also why neither platform needs to probe the port to find out whether it is up.
 
-**Failing closed is structural, not timed.** `arti_client` has no clearnet path, so a request made before a circuit exists fails instead of falling back. There is no window in which traffic could take a direct route because the circuit was not ready.
+**Failing closed is structural, not timed.** `arti_client` has no clearnet path, so a request made before a circuit exists fails instead of falling back.
 
 ## References
 

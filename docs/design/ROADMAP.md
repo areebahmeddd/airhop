@@ -197,7 +197,7 @@ Since v1.1.0 the engine lives in `src/core/`, so it can ship on its own, and shi
 
 **Goal:** Independent verification of every security guarantee before the v2.0.0 flagship release.
 
-This phase exists because cryptographic correctness cannot be self-certified. The Noise XX state machine, the Double Ratchet's steps, key storage boundaries, and packet signing paths all require external eyes before Airhop can be recommended for high-risk use. The v1.4.0 SDK packages are included in the audit scope, because a public API that ships without independent review is a liability for every downstream developer building on it. [OTF's Security Lab](https://www.opentech.fund/labs/security-lab/) funds audits of internet freedom tools and publishes the reports.
+Cryptographic correctness cannot be self-certified. The Noise XX state machine, the Double Ratchet's steps, key storage boundaries, and packet signing paths all require external eyes before Airhop can be recommended for high-risk use. [OTF's Security Lab](https://www.opentech.fund/labs/security-lab/) funds audits of internet freedom tools and publishes the reports.
 
 - [ ] Engage a third-party security firm (Cure53 or equivalent) for a full cryptographic audit covering `src/core/crypto/`, packet signing, key storage, the post-quantum exchange, the wallet, and the public API surface of `@airhop/core`
 - [ ] Engage a second independent auditor for the BLE mesh layer, Nostr bridge, device transfer, Tor integration, and `@airhop/ble`
@@ -211,7 +211,7 @@ This phase exists because cryptographic correctness cannot be self-certified. Th
 
 **Goal:** A production-grade chat interface once the SDK and the audits are complete, plus a standing transparency commitment.
 
-Private communication should be understandable, not merely trusted. v2.0.0 redesigns the interface for both modern and constrained devices, and makes the documentation and audit trail a permanent obligation rather than a release artifact.
+v2.0.0 redesigns the interface for both modern and constrained devices, and keeps the documentation and audit reports public from then on.
 
 ##### Flagship Chat Interface
 

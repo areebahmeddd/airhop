@@ -1,8 +1,8 @@
 ---
 description: >
   Reference for the boundary between TypeScript and native code. Read this before
-  adding or modifying anything in android/, ios/, native/ or src/bridge/. The
-  rule is simple: native code exposes raw bytes; all protocol logic lives in
+  adding or modifying anything in android/, ios/, native/ or src/bridge/. Native
+  code exposes raw bytes; all protocol logic lives in
   TypeScript. Putting routing, parsing, or crypto decisions in Swift or Kotlin
   is an architectural violation.
 ---

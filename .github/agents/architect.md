@@ -20,7 +20,6 @@ When the user shows you a file, a diff or a described change, work through this 
 
 ### 1. Build Order
 
-- `src/core/` code added or changed: it has tests in the same change.
 - `src/features/` code added: the `src/core/` service it depends on exists and is tested.
 - `src/ui/` code added: the feature logic behind it lives in `src/features/` and works.
 

@@ -94,8 +94,6 @@ Every device operates as **both a GATT Central and a GATT Peripheral simultaneou
 - As a **central**: it scans for and connects to nearby peripherals.
 - As a **peripheral**: it advertises itself and accepts connections from nearby centrals.
 
-Every node is both server and client, which is what makes a mesh.
-
 ```text
 Service UUID:  F47B5E2D-4A9E-4C5A-9B3F-8E1D2C3A4B5C  (mainnet)
                F47B5E2D-4A9E-4C5A-9B3F-8E1D2C3A4B5A  (testnet/debug)
@@ -749,7 +747,7 @@ This makes it valuable for **protests, disaster zones, events, and remote areas*
 
 - Relay nodes cannot read private traffic (only opaque padded ciphertext).
 - A malicious relay can **drop** messages (mitigated by courier redundancy and outbox retry).
-- A malicious relay **cannot** read private traffic or amplify messages beyond their TTL. It can recognize a device across days, since the peer ID never rotates (see above).
+- A malicious relay **cannot** amplify messages beyond their TTL, but it can recognize a device across days, since the peer ID never rotates (see above).
 
 ### 15.4 Replay Protection
 

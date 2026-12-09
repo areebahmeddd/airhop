@@ -38,9 +38,9 @@
 
 <br />
 
-Airhop is an iOS + Android app (macOS and Windows coming soon) for encrypted peer-to-peer communication over [Bluetooth mesh](https://en.wikipedia.org/wiki/Mesh_networking) networks, with [Nostr](https://nostr.org) internet bridging. **Our mission is to make censorship-resistant communication available to anyone: during natural disasters, internet blackouts, mass protests, or any situation where networks are unavailable, surveilled, or shut down.**
+Airhop is an iOS + Android app (macOS and Windows coming soon) for encrypted peer-to-peer communication over [Bluetooth mesh](https://en.wikipedia.org/wiki/Mesh_networking) networks, with [Nostr](https://nostr.org) internet bridging. **Our mission is to keep people connected during natural disasters, internet blackouts, mass protests, or any situation where networks are unavailable, surveilled, or shut down.**
 
-I built this at a 24-hour hackathon (July 2026) during my final year of undergrad, on top of the foundation of [bitchat](https://bitchat.free). It uses the same [BLE wire protocol](docs/spec/PROTOCOLS.md) and [service UUIDs](docs/spec/PROTOCOLS.md#1-ble-identifiers), so phones running Airhop automatically discover and join the same mesh as nearby phones running bitchat, relay messages, and exchange DMs with zero setup. It also adds:
+I built this at a 24-hour hackathon (July 2026) during my final year of undergrad, on top of the foundation of [bitchat](https://bitchat.free). It uses the same [BLE wire protocol](docs/spec/PROTOCOLS.md) and [service UUIDs](docs/spec/PROTOCOLS.md#1-ble-identifiers), so phones running Airhop discover and join the same mesh as nearby phones running bitchat, relay messages, and exchange DMs with zero setup. It also adds:
 
 - [Wi-Fi Aware](https://wi-fi.org/discover-wi-fi/wi-fi-aware) and [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) LAN links beyond Bluetooth
 - [Double Ratchet](https://signal.org/docs/specifications/doubleratchet) forward secrecy for direct messages
@@ -136,8 +136,8 @@ Notes on the numbers:
 - A 1 MiB file (the per-file cap) takes about 56 seconds to one peer. bitchat rejects anything larger as it decodes the packet, so raising the cap would break compatibility.
 - LAN needs no such pacing, since the 25 ms delay is a Bluetooth requirement rather than a protocol one. The 467-byte fragment size stays regardless: the receiver reassembles by index and a peer may be relaying to Bluetooth next.
 - Wi-Fi Aware doesn't work across platforms. Apple requires pairing that Android can't complete, so connections are limited to Android-to-Android or iPhone-to-iPhone (iOS 26+, paired once).
-- Nostr relays carry small signed events, not file bytes. Files can be shared over Nostr only by uploading them to a separate HTTP host and posting a link ([Blossom](https://github.com/nostr-protocol/nips/blob/master/B7.md)). Airhop does not do this: that host is a central server that can log, throttle, or take down your files, which is exactly what this app avoids. Attachments therefore travel only over Bluetooth, LAN or Wi-Fi.
-- Courier is the fallback when no other transport can reach the recipient. The envelope is sealed to a one-time prekey before it leaves, so the carrier holding it cannot read it, and it is dropped after 24 hours if nobody meets the recipient. Text only: media is never couriered.
+- Nostr relays carry small signed events, not file bytes. Files can be shared over Nostr only by uploading them to a separate HTTP host and posting a link ([Blossom](https://github.com/nostr-protocol/nips/blob/master/B7.md)). Airhop does not do this: that host is a central server that can log, throttle, or take down your files, which Airhop avoids. Attachments therefore travel only over Bluetooth, LAN or Wi-Fi.
+- A courier envelope is sealed to a one-time prekey before it leaves, so the carrier holding it cannot read it, and it is dropped after 24 hours if nobody meets the recipient. Text only: media is never couriered.
 
 Timing intervals:
 
@@ -154,11 +154,11 @@ Timing intervals:
 
 Offline and private messengers generally fall into three categories:
 
-- Internet-only messaging apps that rely on online infrastructure and cannot communicate locally without internet access.
+- Internet messengers that stop working when the connection does.
 - Radio-based mesh networks that work offline but require dedicated hardware.
 - Phone-to-phone mesh apps that use Bluetooth and Wi-Fi on devices people already own.
 
-Airhop belongs to the third category and extends it with a Nostr-based internet layer for long-distance communication when connectivity is available. The table is grouped in that order, starting with the apps most people already measure private messaging against.
+Airhop belongs to the third category and extends it with a Nostr-based internet layer for long-distance communication when connectivity is available. The table follows that order.
 
 | Project                                | Transport                              | Encryption                | Works offline | Hardware-free | Open source | Platforms                       |
 | -------------------------------------- | -------------------------------------- | ------------------------- | ------------- | ------------- | ----------- | ------------------------------- |
@@ -176,7 +176,7 @@ Airhop belongs to the third category and extends it with a Nostr-based internet 
 
 ⚠️ Threema's client apps are open source, but its servers are not, and the app is a paid one-time purchase.
 
-Signal and Threema are here as the benchmark rather than as alternatives. Both are excellent at what they do, and neither is trying to work without a network: Signal ties an account to a phone number and Threema to a Threema ID, and both stop entirely when the network does. Airhop is aimed at the moment after that, when there is no network to be excellent on.
+Signal and Threema are here as the benchmark rather than as alternatives. Both are excellent, but Signal ties an account to a phone number and Threema to a Threema ID, and both stop when the network does. Airhop is for the time after that.
 
 ## Getting Started
 

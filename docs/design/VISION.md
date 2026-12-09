@@ -25,7 +25,7 @@ These do not change under schedule pressure or feature requests.
 
 2. **Offline first.** Every feature must work with zero internet connectivity. Internet bridges _enhance_ the experience; they never _enable_ it.
 
-3. **No accounts, ever.** Identity is a cryptographic key pair generated on-device and stored in the OS keychain. Nothing registers anywhere. There is no "create account" screen.
+3. **No accounts, ever.** Identity is a cryptographic key pair generated on-device and stored in the OS keychain. Nothing registers anywhere.
 
 4. **No central server.** No infrastructure to seize. No company to subpoena. No service to shut down.
 
@@ -60,7 +60,7 @@ What each feature is for, and when someone would reach for it.
 
 ### Identity
 
-- No account. Your identity is a key pair made on the phone. Nothing registers anywhere, so there is nothing to seize or subpoena.
+- No account, so a stranger can be messaging within a minute.
 - Human-readable names. Your key decides your name, so nobody chooses or registers one. A name is a label, not proof: scanning a contact's QR code is what binds it to a person.
 - QR contacts. A scanned card carries public keys, and the peer ID is checked against them before anything is trusted. A card arriving by `airhop://` link is recorded as unverified; only an in-person scan counts.
 - End-to-end encryption. Live sessions use Noise XX. Nobody in the middle, including relaying phones, can read a private message.
@@ -79,7 +79,7 @@ What each feature is for, and when someone would reach for it.
 
 ### Internet
 
-- Internet fallback. Picks up where Bluetooth range ends, without a server we own.
+- Nostr bridging. Picks up where Bluetooth range ends, without a server we own.
 - Geo-relay discovery. Location channels pick relays near that place, so people in one city converge on the same ones.
 - Mesh bridge. Joins your local `#bluetooth` room to another crowd too far away to reach by radio.
 - Internet gateway. Off by default. Turn it on and your phone carries public location traffic for nearby people who have no connection of their own.
@@ -96,10 +96,10 @@ What each feature is for, and when someone would reach for it.
 
 - **A video call app.** Bluetooth is far too slow at ~18 KiB/s, Wi-Fi Aware does not cross platforms, and LAN needs both people on one network with it switched on. Video is shared as files, or streamed one way.
 - **A server.** We operate no relays, mints, or infrastructure. Ever.
-- **A centralized social network.** No profiles hosted on our servers. No search index we control.
+- **A centralized social network.** No hosted profiles. No search index we control.
 - **A KYC product.** No phone number. No email. No government ID.
 - **A moderated platform.** Moderation is strictly client-side (mute/block lists). We cannot and will not moderate content at the protocol level.
-- **An analytics product.** No crash reporting to our servers. No usage analytics. No tracking.
+- **An analytics product.** No crash reporting. No usage analytics. No tracking.
 
 ## What Success Looks Like
 
