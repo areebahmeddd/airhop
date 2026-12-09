@@ -1,6 +1,6 @@
 # Airhop
 
-> Airhop is a free, open-source iOS and Android messenger for censorship-resistant communication. It works with zero internet connectivity: nearby phones form a Bluetooth Low Energy mesh and relay messages for each other, up to 7 hops, end-to-end encrypted. When the internet is available, Nostr relays serve as a bridge beyond radio range.
+> Airhop is a free, open-source iOS and Android app for encrypted peer-to-peer messaging. It works with zero internet connectivity: nearby phones form a Bluetooth Low Energy mesh and relay messages for each other, up to 7 hops. When the internet is available, Nostr relays serve as a bridge beyond radio range.
 
 Airhop is MIT-licensed and has no accounts, no ads, no telemetry, and no company or investors behind it. It is an independent side project built by Areeb Ahmed, built on the foundation of bitchat and wire-compatible with it. It is not affiliated with or endorsed by permissionlesstech or the bitchat project.
 

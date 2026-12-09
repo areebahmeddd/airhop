@@ -42,7 +42,7 @@ export const strings = {
   "home.hero.release": "Latest release",
   "home.hero.title": "Messaging that works without the internet.",
   "home.hero.body":
-    "Nearby phones form a Bluetooth mesh and relay your messages, end to end encrypted. {no_servers}, {no_accounts}, {no_tracking}.",
+    "Nearby phones form a Bluetooth mesh and relay your messages, end-to-end encrypted. {no_servers}, {no_accounts}, {no_tracking}.",
   "home.hero.body.no_servers": "No servers",
   "home.hero.body.no_accounts": "no accounts",
   "home.hero.body.no_tracking": "no tracking",
@@ -62,7 +62,7 @@ export const strings = {
   "home.about.link.mesh": "Bluetooth Low Energy mesh",
   "home.about.link.wire_protocol": "wire protocol",
   "home.about.body.built":
-    "Airhop is an open-source iOS and Android app for private, peer-to-peer messaging over {mesh}. It is built on the foundation of {bitchat}, reusing its {wire_protocol} and security model. It works with zero internet connectivity, and messages relay automatically across nearby devices (roughly 30 to 50 meters per hop indoors, further in the open), up to 7 hops.",
+    "Airhop is an open-source iOS and Android app for encrypted peer-to-peer messaging over {mesh}. It is built on the foundation of {bitchat}, reusing its {wire_protocol} and security model. It works with zero internet connectivity, and messages relay automatically across nearby devices (roughly 30 to 50 meters per hop indoors, farther in the open), up to 7 hops.",
   "home.about.body.identity":
     "Your identity is an {ed25519} key pair generated on your device and stored in {ios_keychain} or {android_keystore}. There are no accounts, no registrations, and nothing that touches any server, so deleting the app leaves nothing that links back to you.",
   "home.about.body.crypto":
@@ -132,10 +132,10 @@ export const strings = {
     "Phones running Airhop or bitchat find each other automatically over Bluetooth. No pairing, no setup.",
   "home.how.relay.title": "Relay",
   "home.how.relay.line":
-    "A message hops phone to phone, up to seven hops. The phones in between never see what they carry.",
-  "home.how.reach.title": "Reach further",
+    "A message hops phone to phone, up to 7 hops. The phones in between never see what they carry.",
+  "home.how.reach.title": "Reach farther",
   "home.how.reach.line":
-    "When there is internet, Nostr relays carry the same conversation further, optionally routed through Tor.",
+    "When there is internet, Nostr relays carry the same conversation farther, optionally routed through Tor.",
   "home.how.diagram": "BLE mesh · local peer-to-peer network",
   "home.how.legend.node": "BLE mesh node (offline)",
   "home.how.legend.relay": "Multi-hop relay (Noise XX encrypted)",
@@ -156,16 +156,16 @@ export const strings = {
   "home.features.messaging.summary":
     "Everything a messenger has, with zero infrastructure behind it.",
   "home.features.messaging.dms.name": "Private DMs",
-  "home.features.messaging.dms.line": "End to end encrypted, with delivery and read receipts.",
+  "home.features.messaging.dms.line": "End-to-end encrypted, with delivery and read receipts.",
   "home.features.messaging.location.name": "Location channels",
   "home.features.messaging.location.line": "Rooms tied to a place, from one block to a region.",
   "home.features.messaging.groups.name": "Private channels and groups",
   "home.features.messaging.groups.line": "Invite links for a room, or a signed list of up to 64.",
   "home.features.messaging.board.name": "Bulletin board",
-  "home.features.messaging.board.line": "Notices pinned to an area for up to seven days.",
+  "home.features.messaging.board.line": "Notices pinned to an area for up to 7 days.",
   "home.features.messaging.voice.name": "Live voice and video",
   "home.features.messaging.voice.line":
-    "Hold the mic to talk, or go live on camera, to anyone in range.",
+    "Hold the mic to talk, or stream live video, to anyone in range.",
   "home.features.messaging.ring.name": "Ring",
   "home.features.messaging.ring.line":
     "Make a nearby contact's phone ring so they check their messages.",
@@ -200,7 +200,7 @@ export const strings = {
   "home.features.networking.lan.name": "Local network",
   "home.features.networking.lan.line": "Shared Wi-Fi or a hotspot, iPhone and Android together.",
   "home.features.networking.hops.name": "Multi-hop relay",
-  "home.features.networking.hops.line": "Every phone passes messages on, up to seven hops.",
+  "home.features.networking.hops.line": "Every phone passes messages on, up to 7 hops.",
   "home.features.networking.bridge.name": "Mesh bridge",
   "home.features.networking.bridge.line":
     "Links your public chat with a crowd out of range, over the internet.",
@@ -232,7 +232,7 @@ export const strings = {
   "home.features.optional.nutzaps.line":
     "Pay a Nostr contact, locked to their key so only they can spend it.",
   "home.features.optional.recovery.name": "Wallet recovery",
-  "home.features.optional.recovery.line": "Twelve words rebuild your balance on a new phone.",
+  "home.features.optional.recovery.line": "12 words rebuild your balance on a new phone.",
 
   "home.compare.eyebrow": "How it compares",
   "home.compare.title": "Offline, hardware-free, and open.",

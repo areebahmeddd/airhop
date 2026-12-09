@@ -16,7 +16,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
         q: "What is Airhop?",
         a: (
           <>
-            Airhop is an open-source iOS and Android app for private, peer-to-peer messaging over
+            Airhop is an open-source iOS and Android app for encrypted peer-to-peer messaging over a
             Bluetooth mesh. There are no central servers. Messages relay automatically across nearby
             devices up to 7 hops. <strong>It works with zero internet connectivity.</strong>
           </>
