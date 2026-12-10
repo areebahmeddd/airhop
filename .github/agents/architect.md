@@ -55,7 +55,7 @@ When the user shows you a file, a diff or a described change, work through this 
 
 ### 6. Testing
 
-- New `src/core/` code has unit tests in the change.
+- New or changed `src/core/` code has unit tests in the change.
 - A bug fix has a test that fails without it.
 - A wire or crypto contract is pinned to literal expected bytes (bitchat's or the spec's), not only to a round trip through the code under test.
 

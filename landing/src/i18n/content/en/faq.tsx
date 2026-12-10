@@ -667,6 +667,77 @@ export const FAQ_SECTIONS: FaqSection[] = [
         ),
       },
       {
+        q: "How strong is Airhop's encryption, and what about quantum computers?",
+        a: (
+          <>
+            Airhop uses proven, standard cryptography rather than anything invented for it:
+            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
+              <li>
+                <strong>Handshake:</strong> the Noise XX protocol with X25519, also used by
+                WireGuard and WhatsApp.
+              </li>
+              <li>
+                <strong>Messages:</strong> ChaCha20-Poly1305, which encrypts and seals each message
+                so any change is caught.
+              </li>
+              <li>
+                <strong>Forward secrecy:</strong> the Double Ratchet, also used by Signal and
+                WhatsApp, so a key leaked later cannot open messages already sent.
+              </li>
+              <li>
+                <strong>Signatures:</strong> Ed25519, which proves who sent a message.
+              </li>
+            </ul>
+            None of these has a known practical attack. The open question for the whole industry is
+            a future quantum computer, which could break today's elliptic-curve keys, and the worry
+            is traffic recorded now and decrypted later. That is why Signal, Apple and Cloudflare
+            are adding post-quantum key exchange, and why Airhop plans to add the post-quantum{" "}
+            <TextLink href="https://csrc.nist.gov/pubs/fips/203/final">ML-KEM</TextLink> to its
+            direct messages, paired with X25519 the way{" "}
+            <TextLink href="https://signal.org/docs/specifications/pqxdh/">PQXDH</TextLink> does.
+          </>
+        ),
+      },
+      {
+        q: "Is anything stored unencrypted on my phone?",
+        a: (
+          <>
+            Your private keys never sit in ordinary app storage. They live in the{" "}
+            <TextLink href="https://developer.apple.com/documentation/security/storing-keys-in-the-keychain">
+              iOS Keychain
+            </TextLink>{" "}
+            or{" "}
+            <TextLink href="https://developer.android.com/privacy-and-security/keystore">
+              Android Keystore
+            </TextLink>
+            , hardware-backed on modern devices.
+            <br />
+            <br />
+            <strong>Message history is different.</strong> It sits in the app's own storage,
+            protected by the operating system sandbox and whole-device encryption rather than a
+            separate app-level cipher, so somebody holding your unlocked phone can read your chats
+            the way they could read any other app&apos;s. Lock Airhop in Settings, Privacy &amp;
+            security closes that gap by asking for your screen lock to open the app.
+            <br />
+            <br />
+            To clear history, delete a conversation at any time, empty everything with panic wipe,
+            or set Disappearing messages for a chat, or as the default for new chats, to clear
+            messages after 1, 7 or 30 days.
+            <br />
+            <br />
+            The wallet is stricter still, because coins are bearer instruments: its storage is a
+            separate partition locked with its own{" "}
+            <TextLink href="https://csrc.nist.gov/pubs/fips/197/final">AES-256</TextLink> key, and
+            that key is itself held in the Keychain or Keystore. If it cannot be read, the wallet
+            reports itself locked rather than falling back to writing coins in the clear.
+            <br />
+            <br />
+            None of it goes into an iCloud or Google backup, because Airhop excludes its data from
+            both, and panic wipe destroys the lot in seconds.
+          </>
+        ),
+      },
+      {
         q: "Why are public channels not encrypted?",
         a: (
           <>
@@ -735,75 +806,6 @@ export const FAQ_SECTIONS: FaqSection[] = [
             For contacts you want to fully trust, scan their QR code in person, or check safety
             codes over a phone call: each of you reads your own six words, and the other checks them
             against Their code. Either marks them verified on your own phone.
-          </>
-        ),
-      },
-      {
-        q: "How strong is Airhop's encryption, and what about quantum computers?",
-        a: (
-          <>
-            Airhop uses well-studied, standard cryptography rather than anything invented for it:
-            <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
-              <li>
-                <strong>Handshake:</strong> the Noise XX protocol with X25519, also used by
-                WireGuard and WhatsApp.
-              </li>
-              <li>
-                <strong>Messages:</strong> ChaCha20-Poly1305, which encrypts and seals each message
-                so any change is caught.
-              </li>
-              <li>
-                <strong>Forward secrecy:</strong> the Double Ratchet, also used by Signal and
-                WhatsApp, so a key leaked later cannot open messages already sent.
-              </li>
-              <li>
-                <strong>Signatures:</strong> Ed25519, which proves who sent a message.
-              </li>
-            </ul>
-            None of these has a known practical attack. The open question for the whole industry is
-            a future quantum computer, which could break today's elliptic-curve keys, and the worry
-            is traffic recorded now and decrypted later. That is why Signal, Apple and Cloudflare
-            are adding post-quantum key exchange, and why Airhop plans to add the post-quantum
-            ML-KEM to its direct messages, paired with X25519 the way{" "}
-            <TextLink href="https://signal.org/docs/specifications/pqxdh/">PQXDH</TextLink> does.
-          </>
-        ),
-      },
-      {
-        q: "Is anything stored unencrypted on my phone?",
-        a: (
-          <>
-            Your private keys never sit in ordinary app storage. They live in the{" "}
-            <TextLink href="https://developer.apple.com/documentation/security/storing-keys-in-the-keychain">
-              iOS Keychain
-            </TextLink>{" "}
-            or{" "}
-            <TextLink href="https://developer.android.com/privacy-and-security/keystore">
-              Android Keystore
-            </TextLink>
-            , hardware-backed on modern devices.
-            <br />
-            <br />
-            <strong>Message history is different.</strong> It sits in the app's own storage,
-            protected by the operating system sandbox and whole-device encryption rather than a
-            separate app-level cipher, so somebody holding your unlocked phone can read your chats
-            the way they could read any other app&apos;s. Lock Airhop in Settings, Privacy &amp;
-            security closes that gap by asking for your screen lock to open the app.
-            <br />
-            <br />
-            To clear history, delete a conversation at any time, empty everything with panic wipe,
-            or set Disappearing messages for a chat, or as the default for new chats, to clear
-            messages after 1, 7 or 30 days.
-            <br />
-            <br />
-            The wallet is stricter still, because coins are bearer instruments: its storage is a
-            separate partition locked with its own AES-256 key, and that key is itself held in the
-            Keychain or Keystore. If it cannot be read, the wallet reports itself locked rather than
-            falling back to writing coins in the clear.
-            <br />
-            <br />
-            None of it goes into an iCloud or Google backup, because Airhop excludes its data from
-            both, and panic wipe destroys the lot in seconds.
           </>
         ),
       },
