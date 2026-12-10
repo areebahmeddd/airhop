@@ -10,7 +10,7 @@ description: >
 
 # Nostr Gift Wrap and Courier Relay
 
-How a DM, a receipt or parked courier mail crosses the internet when no radio reaches the peer. Kinds and constants are in [PROTOCOLS.md section 8](../../docs/spec/PROTOCOLS.md#8-identity--nostr-constants); the cipher's divergence from NIP-44 is [section 7.1](../../docs/spec/PROTOCOLS.md#71-the-nostr-dm-construction-is-not-the-published-nip-44).
+How a DM, a receipt or parked courier mail crosses the internet when no radio reaches the peer. Kinds and constants are in [PROTOCOLS.md section 8](../../docs/spec/PROTOCOLS.md#8-identity-and-nostr-constants); the cipher's divergence from NIP-44 is [section 7.1](../../docs/spec/PROTOCOLS.md#71-the-nostr-dm-construction-is-not-the-published-nip-44).
 
 ## Key Files
 

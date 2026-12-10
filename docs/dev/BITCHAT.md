@@ -8,13 +8,13 @@ How the bitchat apps work, for Airhop contributors who need to match or compare 
 
 ## Table of Contents
 
-1. [Project Vision & Core Philosophy](#1-project-vision--core-philosophy)
+1. [Project Vision and Core Philosophy](#1-project-vision-and-core-philosophy)
 2. [High-Level Architecture](#2-high-level-architecture)
 3. [Transport Layer 1: Bluetooth LE Mesh](#3-transport-layer-1-bluetooth-le-mesh)
 4. [Transport Layer 2: Nostr (Internet)](#4-transport-layer-2-nostr-internet)
-5. [Identity & Cryptography](#5-identity--cryptography)
+5. [Identity and Cryptography](#5-identity-and-cryptography)
 6. [Store-and-Forward System](#6-store-and-forward-system)
-7. [Channel Types & Routing Logic](#7-channel-types--routing-logic)
+7. [Channel Types and Routing Logic](#7-channel-types-and-routing-logic)
 8. [Media Support: What Really Works](#8-media-support-what-really-works)
 9. [iOS Codebase Walkthrough](#9-ios-codebase-walkthrough)
 10. [Android Codebase Walkthrough](#10-android-codebase-walkthrough)
@@ -22,12 +22,12 @@ How the bitchat apps work, for Airhop contributors who need to match or compare 
 12. [Cross-Platform Protocol Compatibility](#12-cross-platform-protocol-compatibility)
 13. [Distance Limitations](#13-distance-limitations)
 14. [Is It Truly Offline?](#14-is-it-truly-offline)
-15. [Privacy & Security Model](#15-privacy--security-model)
-16. [Gaps & Known Limitations](#16-gaps--known-limitations)
-17. [Roadmap & Future Work](#17-roadmap--future-work)
+15. [Privacy and Security Model](#15-privacy-and-security-model)
+16. [Gaps and Known Limitations](#16-gaps-and-known-limitations)
+17. [Roadmap and Future Work](#17-roadmap-and-future-work)
 18. [Technology Stack Summary](#18-technology-stack-summary)
 
-## 1. Project Vision & Core Philosophy
+## 1. Project Vision and Core Philosophy
 
 bitchat is a **decentralized, peer-to-peer messaging application** designed for secure, private, censorship-resistant communication that works **with or without the internet**. Its closest cultural reference is IRC, but implemented entirely without servers, accounts, or phone numbers.
 
@@ -163,7 +163,7 @@ Packets exceeding the link MTU are split into **469-byte fragments**:
 
 Both platforms default to the same figure, sized so a fragment and its header fit a 512-byte write. bitchat-ios cuts to the link's own write limit less 43 bytes instead, so on a link that negotiated more than 512 its fragments are larger, and it never cuts a fragment into fragments again. A client that fragments differently breaks interop with no error on either side. Airhop derives its own figure from the frame budget instead; see [PROTOCOLS.md](../spec/PROTOCOLS.md#34-fragmentation-the-budget-is-the-frame).
 
-### 3.6 Presence & Discovery
+### 3.6 Presence and Discovery
 
 - **Signed announcements** propagate multi-hop.
 - Announcement cadence: every **4 s when isolated**, backing off to **15–30 s (jittered)** when connected.
@@ -251,7 +251,7 @@ Beyond these location-derived levels, a user can teleport to any cell by enterin
 
 Presence heartbeats (kind 20001) are broadcast only to **region, province, and city** precision levels; the app explicitly refuses to broadcast presence at neighborhood/block level for privacy reasons.
 
-## 5. Identity & Cryptography
+## 5. Identity and Cryptography
 
 ### 5.1 Key Pairs
 
@@ -285,7 +285,7 @@ For offline courier envelopes, the **Noise X** (one-way) pattern is used:
 - **No forward secrecy** on its own: compromise of the recipient's static key exposes undelivered sealed mail.
 - bitchat-ios closes that gap with one-time prekeys (section 5.5) whenever it holds the recipient's verified bundle, and falls back to this static seal otherwise.
 
-### 5.4 Peer Identity & Favorites
+### 5.4 Peer Identity and Favorites
 
 - On the mesh, peers appear under a **short 8-byte (16 hex char) peer ID**: the first 8 bytes of the SHA-256 fingerprint of the Noise static key. It is stable across sessions and reboots and changes only when a panic wipe replaces the identity.
 - **Saving a peer as a contact** (a favorite, in bitchat-android and in bitchat-ios's wire names) pins their full Noise public key (64-hex fingerprint), making identity survive across sessions.
@@ -361,7 +361,7 @@ When no transport can deliver:
 - On reconnect, clients **re-subscribe with a lookback** (48 hours 15 minutes on bitchat-ios, 48 hours on bitchat-android), covering the both-devices-offline case. bitchat-ios still holds a rumor to 24 hours (plus 15 minutes of skew) once it opens it.
 - This is the fallback for contacts whose Nostr key is known when the BLE mesh and courier system both fail.
 
-## 7. Channel Types & Routing Logic
+## 7. Channel Types and Routing Logic
 
 ### 7.1 Three Conversation Types in the App
 
@@ -728,7 +728,7 @@ Fully offline, bitchat keeps working with less:
 
 This makes it valuable for **protests, disaster zones, events, and remote areas**, but not as a full replacement for internet messaging when you need to reach people who are far away.
 
-## 15. Privacy & Security Model
+## 15. Privacy and Security Model
 
 ### 15.1 What Is Private
 
@@ -766,7 +766,7 @@ Triple-tap the app logo and confirm the dialog -> **erases**:
 - Gossip sync cache
 - Delivery metrics
 
-## 16. Gaps & Known Limitations
+## 16. Gaps and Known Limitations
 
 ### 16.1 Technical Gaps
 
@@ -799,7 +799,7 @@ Triple-tap the app logo and confirm the dialog -> **erases**:
 | **Public rooms are not encrypted** | `#mesh` and location channels are signed, not encrypted; only private groups are sealed |
 | **No key rotation**                | Long-lived static keys and a never-rotating peer ID                                     |
 
-## 17. Roadmap & Future Work
+## 17. Roadmap and Future Work
 
 The whitepaper's "Future Work" list (section 9):
 
