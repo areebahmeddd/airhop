@@ -15,7 +15,7 @@ export const APP_VERSION: string = appConfig.expo.version;
 
 // The last two digits of the build number (the Android versionCode and iOS
 // build number): N for release candidate rc.N, or 99 for a final.
-const BUILD_SUFFIX = appConfig.expo.android.versionCode % 100;
+const BUILD_SUFFIX = appConfig.expo.extra.versionCode % 100;
 
 export const APP_RELEASE_CANDIDATE: number | null =
   BUILD_SUFFIX === 99 ? null : BUILD_SUFFIX;

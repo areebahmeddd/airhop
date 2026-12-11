@@ -73,7 +73,7 @@ if [ -n "$RC" ] && [ -n "$LAST_RC" ] && [ "$RC" -le "$LAST_RC" ]; then
 fi
 
 # main holds the last final's build number; anything not above it is a typo.
-CURRENT_BUILD="$(node -p "require('./app.json').expo.android.versionCode")"
+CURRENT_BUILD="$(node -p "require('./app.json').expo.extra.versionCode")"
 if [ "$BUILD" -le "$CURRENT_BUILD" ]; then
   echo "${TAG} builds as ${BUILD}, not above the released ${CURRENT_BUILD}." >&2
   exit 1

@@ -4,15 +4,14 @@ apply plugin: "com.facebook.react"
 
 def projectRoot = rootDir.getAbsoluteFile().getParentFile().getAbsolutePath()
 
-// versionName and versionCode come from app.json, which scripts/release.sh
-// stamps in the commit it tags. The code is stored rather than derived from
-// the name, since a release candidate and its final share a name.
+// Stamped into app.json by scripts/release.sh. The code is stored, not derived
+// from the name, since a release candidate and its final share a name.
 def expoConfig = new groovy.json.JsonSlurper()
     .parseText(new File(projectRoot, "app.json").text).expo
 def expoVersion = expoConfig.version
-def expoVersionCode = expoConfig.android?.versionCode
+def expoVersionCode = expoConfig.extra?.versionCode
 if (!(expoVersionCode instanceof Integer) || expoVersionCode <= 0) {
-    throw new GradleException("app.json expo.android.versionCode must be a positive integer, got ${expoVersionCode}")
+    throw new GradleException("app.json expo.extra.versionCode must be a positive integer, got ${expoVersionCode}")
 }
 
 // The React Native Gradle plugin's configuration. Every path is resolved

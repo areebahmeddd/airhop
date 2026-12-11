@@ -3,10 +3,8 @@
     "name": "Airhop",
     "slug": "airhop",
     "version": "1.0.11",
-    "android": {
-      "versionCode": 1001199
-    },
     "extra": {
+      "versionCode": 1001199,
       "releaseDate": "2026-11-21"
     }
   }
