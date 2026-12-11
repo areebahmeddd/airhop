@@ -114,13 +114,11 @@ A terminal node relays, carries courier mail and bridges to Nostr where phones a
 
 **Goal:** Move to Expo SDK 60 and Cashu TS v5, and Airlink to the latest ESP-IDF on more boards.
 
-No protocol change. Cashu TS v5 removes what v4 deprecated, so the wallet moves to the replacements in the same step.
-
 - [ ] Expo SDK 60 and its compatible dependencies, as listed in [ARCHITECTURE.md](../spec/ARCHITECTURE.md#toolchain-versions)
 - [ ] Cashu TS v5, with every deprecated v4 call replaced
 - [ ] Airlink on the latest ESP-IDF, with support for more boards
 
-**Milestone:** The app ships on Expo SDK 60 and Cashu TS v5, a wallet restored from twelve words still holds its balance, and Airlink builds on the latest ESP-IDF.
+**Milestone:** The app ships on Expo SDK 60 and Cashu TS v5, and Airlink builds on the latest ESP-IDF.
 
 ##### Web
 
