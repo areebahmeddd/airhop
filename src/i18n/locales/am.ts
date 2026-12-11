@@ -301,10 +301,10 @@ export const strings: Strings = {
   "chat.join.not_airhop": "ያ የAirhop አገናኝ አይደለም።",
   "chat.join.reach_internet": "አባላትን በብሉቱዝና በኢንተርኔት ይደርሳል።",
   "chat.join.reach_mesh": "በብሉቱዝ ክልል ውስጥ ይቆያል።",
-  "chat.join.contact_card": "የእውቂያ ካርድ። ወደ እውቂያዎችህ ይጨምራቸዋል፤ ውይይቱንም ይከፍታል።",
+  "chat.join.contact_card": "የእውቂያ ኮድ። ወደ እውቂያዎችህ ይጨምራቸዋል፤ ውይይቱንም ይከፍታል።",
   "chat.join.unverified": "ያ አገናኝ ሊረጋገጥ አልቻለም",
   "chat.join.unverified_body":
-    "የእውቂያ ካርዱ ከራሱ ቁልፎች ጋር አይዛመድም፤ ስለዚህ አልተጨመረም። አዲስ እንዲልኩልህ ጠይቃቸው።",
+    "የእውቂያ ኮዱ ከራሱ ቁልፎች ጋር አይዛመድም፤ ስለዚህ አልተጨመረም። አዲስ እንዲልኩልህ ጠይቃቸው።",
   "chat.join.paste": "ከቅንጥብ ሰሌዳ ለጥፍ",
   "chat.join.join": "ተቀላቀል",
   "chat.join.public_channel": "ይፋዊ ሰርጥ {name}። በአቅራቢያ ያለ ማንኛውም ሰው ሊያነበው ይችላል።",

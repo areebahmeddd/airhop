@@ -327,10 +327,10 @@ export const strings: Strings = {
     "Mahatratra ny mpikambana amin'ny Bluetooth sy ny Internet.",
   "chat.join.reach_mesh": "Mijanona ao anatin'ny fetran'ny Bluetooth.",
   "chat.join.contact_card":
-    "Karatra fifandraisana. Manampy azy ao amin'ny fifandraisanao ary manokatra ny resaka.",
+    "Kaody fifandraisana. Manampy azy ao amin'ny fifandraisanao ary manokatra ny resaka.",
   "chat.join.unverified": "Tsy voamarina io rohy io",
   "chat.join.unverified_body":
-    "Tsy mifanaraka amin'ny lakilen'ny tenany ny karatra fifandraisana, ka tsy nampiana. Angataho izy handefa iray vaovao.",
+    "Tsy mifanaraka amin'ny lakilen'ny tenany ny kaody fifandraisana, ka tsy nampiana. Angataho izy handefa iray vaovao.",
   "chat.join.paste": "Apetaho avy amin'ny takelaka fitehirizana",
   "chat.join.join": "Midira",
   "chat.join.public_channel":

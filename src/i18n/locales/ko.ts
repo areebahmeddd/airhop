@@ -313,10 +313,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "블루투스와 인터넷 양쪽으로 멤버에게 닿습니다.",
   "chat.join.reach_mesh": "블루투스 범위 안에만 머무릅니다.",
   "chat.join.contact_card":
-    "연락처 카드입니다. 연락처에 추가하고 채팅을 엽니다.",
+    "연락처 코드입니다. 연락처에 추가하고 채팅을 엽니다.",
   "chat.join.unverified": "그 링크를 확인하지 못했습니다",
   "chat.join.unverified_body":
-    "연락처 카드가 자기 키와 일치하지 않아 추가하지 않았습니다. 상대에게 새로 보내달라고 하세요.",
+    "연락처 코드가 자기 키와 일치하지 않아 추가하지 않았습니다. 상대에게 새로 보내달라고 하세요.",
   "chat.join.paste": "클립보드에서 붙여넣기",
   "chat.join.join": "참여",
   "chat.join.public_channel":

@@ -321,10 +321,10 @@ export const strings: Strings = {
     "Menjangkau anggota lewat Bluetooth dan internet.",
   "chat.join.reach_mesh": "Bertahan dalam jangkauan Bluetooth.",
   "chat.join.contact_card":
-    "Sebuah kartu kontak. Menambahkan mereka ke kontakmu dan membuka obrolannya.",
+    "Sebuah kode kontak. Menambahkan mereka ke kontakmu dan membuka obrolannya.",
   "chat.join.unverified": "Tautan itu tidak bisa diverifikasi",
   "chat.join.unverified_body":
-    "Kartu kontaknya tidak cocok dengan kuncinya sendiri, jadi ia tidak ditambahkan. Minta mereka mengirim yang baru.",
+    "Kode kontaknya tidak cocok dengan kuncinya sendiri, jadi ia tidak ditambahkan. Minta mereka mengirim yang baru.",
   "chat.join.paste": "Tempel dari papan klip",
   "chat.join.join": "Bergabung",
   "chat.join.public_channel":

@@ -317,10 +317,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "Tới được thành viên qua Bluetooth và Internet.",
   "chat.join.reach_mesh": "Ở lại trong tầm Bluetooth.",
   "chat.join.contact_card":
-    "Một thẻ liên hệ. Thêm họ vào danh bạ của bạn và mở cuộc trò chuyện.",
+    "Một mã liên hệ. Thêm họ vào danh bạ của bạn và mở cuộc trò chuyện.",
   "chat.join.unverified": "Không xác minh được liên kết đó",
   "chat.join.unverified_body":
-    "Thẻ liên hệ không khớp với chính khóa của nó, nên nó không được thêm vào. Hãy nhờ họ gửi lại một thẻ mới.",
+    "Mã liên hệ không khớp với chính khóa của nó, nên nó không được thêm vào. Hãy nhờ họ gửi lại một mã mới.",
   "chat.join.paste": "Dán từ bảng nhớ tạm",
   "chat.join.join": "Tham gia",
   "chat.join.public_channel": "Kênh công khai {name}. Ai ở gần cũng đọc được.",

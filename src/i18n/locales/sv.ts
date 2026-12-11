@@ -316,10 +316,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "Når medlemmar över Bluetooth och internet.",
   "chat.join.reach_mesh": "Stannar inom Bluetooth-räckhåll.",
   "chat.join.contact_card":
-    "Ett kontaktkort. Lägger till personen bland dina kontakter och öppnar chatten.",
+    "En kontaktkod. Lägger till personen bland dina kontakter och öppnar chatten.",
   "chat.join.unverified": "Länken kunde inte verifieras",
   "chat.join.unverified_body":
-    "Kontaktkortet stämmer inte med sina egna nycklar, så det lades inte till. Be om ett nytt.",
+    "Kontaktkoden stämmer inte med sina egna nycklar, så den lades inte till. Be om en ny.",
   "chat.join.paste": "Klistra in från urklipp",
   "chat.join.join": "Gå med",
   "chat.join.public_channel":

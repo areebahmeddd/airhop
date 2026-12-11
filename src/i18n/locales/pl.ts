@@ -322,10 +322,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "Dociera do członków przez Bluetooth i internet.",
   "chat.join.reach_mesh": "Zostaje w zasięgu Bluetooth.",
   "chat.join.contact_card":
-    "Wizytówka kontaktu. Dodaje tę osobę do twoich kontaktów i otwiera czat.",
+    "Kod kontaktu. Dodaje tę osobę do twoich kontaktów i otwiera czat.",
   "chat.join.unverified": "Nie udało się zweryfikować tego linku",
   "chat.join.unverified_body":
-    "Wizytówka nie zgadza się z własnymi kluczami, więc nie została dodana. Poproś o świeżą.",
+    "Kod kontaktu nie zgadza się z własnymi kluczami, więc nie został dodany. Poproś o nowy.",
   "chat.join.paste": "Wklej ze schowka",
   "chat.join.join": "Dołącz",
   "chat.join.public_channel":

@@ -304,10 +304,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "透過藍牙和網路觸及成員。",
   "chat.join.reach_mesh": "只留在藍牙範圍內。",
   "chat.join.contact_card":
-    "一張聯絡人名片。會把對方加進你的聯絡人並開啟聊天。",
+    "一個聯絡人代碼。會把對方加進你的聯絡人並開啟聊天。",
   "chat.join.unverified": "無法驗證這個連結",
   "chat.join.unverified_body":
-    "這張聯絡人名片和它自己的金鑰對不上，因此沒有被加入。請對方重新傳一張。",
+    "這個聯絡人代碼和它自己的金鑰對不上，因此沒有被加入。請對方重新傳一個。",
   "chat.join.paste": "從剪貼簿貼上",
   "chat.join.join": "加入",
   "chat.join.public_channel": "公開頻道 {name}。附近的任何人都讀得到。",

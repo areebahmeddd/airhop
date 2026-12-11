@@ -322,10 +322,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "Bereikt leden via Bluetooth en via internet.",
   "chat.join.reach_mesh": "Blijft binnen Bluetooth-bereik.",
   "chat.join.contact_card":
-    "Een contactkaart. Voegt diegene toe aan je contacten en opent de chat.",
+    "Een contactcode. Voegt diegene toe aan je contacten en opent de chat.",
   "chat.join.unverified": "Die link kon niet worden geverifieerd",
   "chat.join.unverified_body":
-    "De contactkaart komt niet overeen met de eigen sleutels, dus hij is niet toegevoegd. Vraag om een nieuwe.",
+    "De contactcode komt niet overeen met de eigen sleutels, dus hij is niet toegevoegd. Vraag om een nieuwe.",
   "chat.join.paste": "Plakken vanaf het klembord",
   "chat.join.join": "Deelnemen",
   "chat.join.public_channel":

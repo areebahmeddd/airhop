@@ -352,10 +352,10 @@ export const strings = {
     "Reaches members over Bluetooth and the internet.",
   "chat.join.reach_mesh": "Stays in Bluetooth range.",
   "chat.join.contact_card":
-    "A contact card. Adds them to your contacts and opens the chat.",
+    "A contact code. Adds them to your contacts and opens the chat.",
   "chat.join.unverified": "That link could not be verified",
   "chat.join.unverified_body":
-    "The contact card does not match its own keys, so it was not added. Ask them to send a fresh one.",
+    "The contact code does not match its own keys, so it was not added. Ask them to send a fresh one.",
   "chat.join.paste": "Paste from clipboard",
   "chat.join.join": "Join",
   "chat.join.public_channel":

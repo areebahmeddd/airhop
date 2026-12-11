@@ -324,10 +324,10 @@ export const strings: Strings = {
     "Hufikia wanachama kupitia Bluetooth na intaneti.",
   "chat.join.reach_mesh": "Hubaki ndani ya masafa ya Bluetooth.",
   "chat.join.contact_card":
-    "Kadi ya anwani. Humwongeza kwenye anwani zako na kufungua gumzo.",
+    "Msimbo wa anwani. Humwongeza kwenye anwani zako na kufungua gumzo.",
   "chat.join.unverified": "Kiungo hicho hakikuweza kuthibitishwa",
   "chat.join.unverified_body":
-    "Kadi ya anwani hailingani na funguo zake mwenyewe, kwa hivyo haikuongezwa. Waombe watume mpya.",
+    "Msimbo wa anwani haulingani na funguo zake mwenyewe, kwa hivyo haukuongezwa. Waombe watume mpya.",
   "chat.join.paste": "Bandika kutoka ubao wa kunakili",
   "chat.join.join": "Jiunge",
   "chat.join.public_channel":

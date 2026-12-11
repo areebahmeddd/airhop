@@ -328,10 +328,10 @@ export const strings: Strings = {
     "Erreicht Mitglieder über Bluetooth und das Internet.",
   "chat.join.reach_mesh": "Bleibt in Bluetooth-Reichweite.",
   "chat.join.contact_card":
-    "Eine Kontaktkarte. Fügt die Person deinen Kontakten hinzu und öffnet den Chat.",
+    "Ein Kontaktcode. Fügt die Person deinen Kontakten hinzu und öffnet den Chat.",
   "chat.join.unverified": "Dieser Link konnte nicht überprüft werden",
   "chat.join.unverified_body":
-    "Die Kontaktkarte passt nicht zu ihren eigenen Schlüsseln und wurde deshalb nicht hinzugefügt. Bitte um eine neue.",
+    "Der Kontaktcode passt nicht zu seinen eigenen Schlüsseln und wurde deshalb nicht hinzugefügt. Bitte um einen neuen.",
   "chat.join.paste": "Aus Zwischenablage einfügen",
   "chat.join.join": "Beitreten",
   "chat.join.public_channel":

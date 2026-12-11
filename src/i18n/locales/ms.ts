@@ -318,10 +318,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "Mencapai ahli melalui Bluetooth dan internet.",
   "chat.join.reach_mesh": "Kekal dalam jangkauan Bluetooth.",
   "chat.join.contact_card":
-    "Sebuah kad kenalan. Ia menambah mereka ke dalam kenalan anda dan membuka sembangnya.",
+    "Sebuah kod kenalan. Ia menambah mereka ke dalam kenalan anda dan membuka sembangnya.",
   "chat.join.unverified": "Pautan itu tidak dapat disahkan",
   "chat.join.unverified_body":
-    "Kad kenalan itu tidak sepadan dengan kuncinya sendiri, jadi ia tidak ditambah. Minta mereka menghantar yang baharu.",
+    "Kod kenalan itu tidak sepadan dengan kuncinya sendiri, jadi ia tidak ditambah. Minta mereka menghantar yang baharu.",
   "chat.join.paste": "Tampal daripada papan keratan",
   "chat.join.join": "Sertai",
   "chat.join.public_channel":

@@ -319,10 +319,10 @@ export const strings: Strings = {
     "Bluetoothとインターネットの両方でメンバーに届きます。",
   "chat.join.reach_mesh": "Bluetooth圏内に留まります。",
   "chat.join.contact_card":
-    "連絡先カードです。連絡先に追加してチャットを開きます。",
+    "連絡先コードです。連絡先に追加してチャットを開きます。",
   "chat.join.unverified": "このリンクは検証できませんでした",
   "chat.join.unverified_body":
-    "連絡先カードが自身の鍵と一致しないため、追加しませんでした。新しいものを送ってもらってください。",
+    "連絡先コードが自身の鍵と一致しないため、追加しませんでした。新しいものを送ってもらってください。",
   "chat.join.paste": "クリップボードから貼り付け",
   "chat.join.join": "参加",
   "chat.join.public_channel":

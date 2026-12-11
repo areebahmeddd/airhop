@@ -322,10 +322,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "Üyelere Bluetooth ve internet üzerinden ulaşır.",
   "chat.join.reach_mesh": "Bluetooth menzilinde kalır.",
   "chat.join.contact_card":
-    "Bir kişi kartı. Onları kişilerine ekler ve sohbeti açar.",
+    "Bir kişi kodu. Onları kişilerine ekler ve sohbeti açar.",
   "chat.join.unverified": "O bağlantı doğrulanamadı",
   "chat.join.unverified_body":
-    "Kişi kartı kendi anahtarlarıyla uyuşmuyor, bu yüzden eklenmedi. Yenisini göndermelerini iste.",
+    "Kişi kodu kendi anahtarlarıyla uyuşmuyor, bu yüzden eklenmedi. Yenisini göndermelerini iste.",
   "chat.join.paste": "Panodan yapıştır",
   "chat.join.join": "Katıl",
   "chat.join.public_channel":

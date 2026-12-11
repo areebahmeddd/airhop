@@ -329,10 +329,10 @@ export const strings: Strings = {
     "Naaabot ang mga miyembro sa Bluetooth at sa internet.",
   "chat.join.reach_mesh": "Nananatili sa saklaw ng Bluetooth.",
   "chat.join.contact_card":
-    "Isang contact card. Idinaragdag sila sa mga contact mo at binubuksan ang chat.",
+    "Isang contact code. Idinaragdag sila sa mga contact mo at binubuksan ang chat.",
   "chat.join.unverified": "Hindi na-verify ang linkang iyon",
   "chat.join.unverified_body":
-    "Hindi tugma ang contact card sa sarili nitong mga susi, kaya hindi ito naidagdag. Hilingin sa kanilang magpadala ng bago.",
+    "Hindi tugma ang contact code sa sarili nitong mga susi, kaya hindi ito naidagdag. Hilingin sa kanilang magpadala ng bago.",
   "chat.join.paste": "Idikit mula sa clipboard",
   "chat.join.join": "Sumali",
   "chat.join.public_channel":
