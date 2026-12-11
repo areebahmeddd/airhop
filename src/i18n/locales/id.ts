@@ -510,7 +510,7 @@ export const strings: Strings = {
     "Bagikan kontakmu supaya kalian bisa terus mengobrol setelah salah satu dari kalian berpindah. Mereka akan mengetahui identitas tetapmu.",
   "chat.geo.card_sent": "Dibagikan · menunggu punya mereka",
   "chat.thread.left_cell":
-    "Kamu sudah meninggalkan wilayah ini, jadi mereka tidak bisa menjangkaumu di sini. Tukar kode supaya bisa terus mengobrol di mana saja.",
+    "Kamu sudah meninggalkan wilayah ini, jadi mereka tidak bisa menjangkaumu di sini. Tukar kontak supaya bisa terus mengobrol di mana saja.",
   "chat.thread.no_route":
     "Mereka tidak bisa dijangkau saat ini. Pesannya akan terkirim saat ada jalur yang tersedia.",
   "chat.thread.empty": "Belum ada pesan",
@@ -966,7 +966,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "ID rekan",
   "chat.contact.rename": "Ganti nama",
   "chat.contact.rename_needs_contact":
-    "Kamu bisa mengganti nama orang yang kuncinya kamu pegang. Tukar kartu kontak dulu, lalu ini menjadi nama yang hanya kamu yang melihatnya.",
+    "Kamu bisa mengganti nama orang yang kuncinya kamu pegang. Tukar kontak dulu, lalu ini menjadi nama yang hanya kamu yang melihatnya.",
   "chat.contact.rename_needs_keys":
     "Belum ada kunci untuk kontak ini. Kirimi mereka pesan, atau pindai kode mereka, lalu kamu bisa memberi mereka nama yang hanya kamu yang melihatnya.",
   "chat.contact.renamed_by_you": "Namamu untuk mereka",

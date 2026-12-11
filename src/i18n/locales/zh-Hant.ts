@@ -479,7 +479,7 @@ export const strings: Strings = {
     "分享你的聯絡方式，這樣你們其中一方換了地方也能繼續聊。對方會知道你的長期身分。",
   "chat.geo.card_sent": "已分享 · 等待對方的",
   "chat.thread.left_cell":
-    "你已經離開這片區域，對方在這裡聯絡不到你了。交換 QR 碼就能在任何地方繼續聊。",
+    "你已經離開這片區域，對方在這裡聯絡不到你了。交換聯絡方式就能在任何地方繼續聊。",
   "chat.thread.no_route": "現在聯絡不上對方。有路徑可走時訊息就會送出。",
   "chat.thread.empty": "還沒有訊息",
   "chat.thread.empty_desc": "開始一段加密對話。",
@@ -898,7 +898,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "節點 ID",
   "chat.contact.rename": "重新命名",
   "chat.contact.rename_needs_contact":
-    "你可以為手上握有金鑰的人重新命名。先交換聯絡人名片，之後這就成了只有你看得到的名字。",
+    "你可以為手上握有金鑰的人重新命名。先交換聯絡方式，之後這就成了只有你看得到的名字。",
   "chat.contact.rename_needs_keys":
     "這位聯絡人還沒有金鑰。傳則訊息給對方，或者掃描對方的 QR 碼，你就能給對方取一個只有你看得到的名字。",
   "chat.contact.renamed_by_you": "你為對方取的名字",

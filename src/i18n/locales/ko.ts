@@ -499,7 +499,7 @@ export const strings: Strings = {
     "서로 자리를 옮긴 뒤에도 대화를 이어가도록 연락처를 공유합니다. 상대가 내 영구 신원을 알게 됩니다.",
   "chat.geo.card_sent": "공유함 · 상대의 것을 기다리는 중",
   "chat.thread.left_cell":
-    "이 지역을 벗어나 상대가 여기서 나에게 닿을 수 없습니다. 어디서든 대화를 이어가려면 코드를 교환하세요.",
+    "이 지역을 벗어나 상대가 여기서 나에게 닿을 수 없습니다. 어디서든 대화를 이어가려면 연락처를 교환하세요.",
   "chat.thread.no_route":
     "지금은 상대에게 닿을 수 없습니다. 경로가 생기면 메시지가 전송됩니다.",
   "chat.thread.empty": "아직 메시지가 없습니다",
@@ -943,7 +943,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "피어 ID",
   "chat.contact.rename": "이름 바꾸기",
   "chat.contact.rename_needs_contact":
-    "키를 가지고 있는 상대에게만 이름을 붙일 수 있습니다. 먼저 연락처 카드를 교환하면, 나에게만 보이는 이름을 붙일 수 있습니다.",
+    "키를 가지고 있는 상대에게만 이름을 붙일 수 있습니다. 먼저 연락처를 교환하면, 나에게만 보이는 이름을 붙일 수 있습니다.",
   "chat.contact.rename_needs_keys":
     "이 연락처의 키가 아직 없습니다. 메시지를 보내거나 코드를 스캔하면 나에게만 보이는 이름을 붙일 수 있습니다.",
   "chat.contact.renamed_by_you": "내가 붙인 이름",

@@ -479,7 +479,7 @@ export const strings: Strings = {
     "分享你的联系方式，这样你们中任何一方换了地方也能继续聊。对方会知道你的长期身份。",
   "chat.geo.card_sent": "已分享 · 等待对方的",
   "chat.thread.left_cell":
-    "你已经离开这片区域，对方在这里联系不到你了。交换二维码就能在任何地方继续聊。",
+    "你已经离开这片区域，对方在这里联系不到你了。交换联系方式就能在任何地方继续聊。",
   "chat.thread.no_route": "现在联系不上对方。有可用路径时消息就会发出。",
   "chat.thread.empty": "还没有消息",
   "chat.thread.empty_desc": "开始一段加密对话。",
@@ -898,7 +898,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "节点 ID",
   "chat.contact.rename": "重命名",
   "chat.contact.rename_needs_contact":
-    "你可以重命名手里握有密钥的人。先交换联系人名片，之后这就成了只有你看得到的名字。",
+    "你可以重命名手里握有密钥的人。先交换联系方式，之后这就成了只有你看得到的名字。",
   "chat.contact.rename_needs_keys":
     "这位联系人还没有密钥。给对方发条消息，或者扫描对方的二维码，你就能给对方起一个只有你看得到的名字。",
   "chat.contact.renamed_by_you": "你给对方起的名字",

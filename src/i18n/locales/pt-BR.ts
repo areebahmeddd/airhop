@@ -516,7 +516,7 @@ export const strings: Strings = {
     "Compartilhe seu contato para continuarem conversando depois que um de vocês se mover. Ela vai conhecer sua identidade permanente.",
   "chat.geo.card_sent": "Compartilhado · aguardando o dela",
   "chat.thread.left_cell":
-    "Você saiu desta área, então a pessoa não consegue te alcançar aqui. Troquem códigos para continuarem conversando de qualquer lugar.",
+    "Você saiu desta área, então a pessoa não consegue te alcançar aqui. Troquem contatos para continuarem conversando de qualquer lugar.",
   "chat.thread.no_route":
     "Não dá para alcançar a pessoa agora. A mensagem sai quando houver uma rota disponível.",
   "chat.thread.empty": "Nenhuma mensagem ainda",
@@ -970,7 +970,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "ID de par",
   "chat.contact.rename": "Renomear",
   "chat.contact.rename_needs_contact":
-    "Você pode renomear pessoas de quem tem as chaves. Troquem cartões de contato primeiro, e aí isto vira um nome que só você vê.",
+    "Você pode renomear pessoas de quem tem as chaves. Troquem contatos primeiro, e aí isto vira um nome que só você vê.",
   "chat.contact.rename_needs_keys":
     "Ainda não há chaves deste contato. Escreva para a pessoa, ou escaneie o código dela, e você poderá dar um nome que só você vê.",
   "chat.contact.renamed_by_you": "O nome que você deu",

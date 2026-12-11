@@ -508,7 +508,7 @@ export const strings: Strings = {
     "Dela din kontakt så att ni kan fortsätta prata efter att någon av er flyttat på sig. Hen får då veta din permanenta identitet.",
   "chat.geo.card_sent": "Delad · väntar på deras",
   "chat.thread.left_cell":
-    "Du har lämnat det här området, så de kan inte nå dig här. Byt koder för att kunna fortsätta prata var som helst.",
+    "Du har lämnat det här området, så de kan inte nå dig här. Byt kontakter för att kunna fortsätta prata var som helst.",
   "chat.thread.no_route":
     "Går inte att nå dem just nu. Meddelandet skickas när det finns en väg fram.",
   "chat.thread.empty": "Inga meddelanden än",
@@ -959,7 +959,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "Peer-ID",
   "chat.contact.rename": "Byt namn",
   "chat.contact.rename_needs_contact":
-    "Du kan byta namn på folk vars nycklar du har. Byt kontaktkort först, sedan blir det ett namn bara du ser.",
+    "Du kan byta namn på folk vars nycklar du har. Byt kontakter först, sedan blir det ett namn bara du ser.",
   "chat.contact.rename_needs_keys":
     "Inga nycklar för den här kontakten än. Skriv till dem, eller skanna deras kod, så kan du ge dem ett namn bara du ser.",
   "chat.contact.renamed_by_you": "Ditt namn på hen",

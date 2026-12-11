@@ -540,7 +540,7 @@ export const strings = {
     "Share your contact so you can keep talking after either of you moves. They’ll learn your permanent identity.",
   "chat.geo.card_sent": "Shared · waiting for theirs",
   "chat.thread.left_cell":
-    "You’ve left this area, so they can’t reach you here. Swap codes to keep talking anywhere.",
+    "You’ve left this area, so they can’t reach you here. Exchange contacts to keep talking anywhere.",
   "chat.thread.no_route":
     "Can’t reach them right now. Message will send when a route is available.",
   "chat.thread.empty": "No messages yet",
@@ -978,12 +978,12 @@ export const strings = {
   "chat.contact.copy_nostr": "Copy Nostr public key",
   "chat.contact.nostr_key": "Nostr public key",
   "chat.contact.cell_key_note":
-    "This key belongs to the area you met in. It changes if either of you moves, and the conversation stops with it. Swap contacts to keep talking anywhere.",
+    "This key belongs to the area you met in. It changes if either of you moves, and the conversation stops with it. Exchange contacts to keep talking anywhere.",
   "chat.contact.peer_name": "Peer name",
   "chat.contact.peer_id": "Peer ID",
   "chat.contact.rename": "Rename",
   "chat.contact.rename_needs_contact":
-    "You can rename people whose keys you hold. Swap contact cards first, then this becomes a name only you see.",
+    "You can rename people whose keys you hold. Exchange contacts first, then this becomes a name only you see.",
   "chat.contact.rename_needs_keys":
     "No keys for this contact yet. Message them, or scan their code, and you can give them a name only you see.",
   "chat.contact.renamed_by_you": "Your name for them",

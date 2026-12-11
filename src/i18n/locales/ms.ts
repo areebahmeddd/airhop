@@ -513,7 +513,7 @@ export const strings: Strings = {
     "Kongsikan kenalan anda supaya boleh terus berbual selepas salah seorang daripada anda berpindah. Mereka akan mengetahui identiti kekal anda.",
   "chat.geo.card_sent": "Dikongsi · menunggu kenalan mereka",
   "chat.thread.left_cell":
-    "Anda sudah meninggalkan kawasan ini, jadi mereka tidak boleh mencapai anda di sini. Tukar kod supaya boleh terus berbual di mana-mana.",
+    "Anda sudah meninggalkan kawasan ini, jadi mereka tidak boleh mencapai anda di sini. Tukar kenalan supaya boleh terus berbual di mana-mana.",
   "chat.thread.no_route":
     "Tidak dapat mencapai mereka buat masa ini. Mesej akan dihantar apabila ada laluan yang tersedia.",
   "chat.thread.empty": "Belum ada mesej",
@@ -969,7 +969,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "ID rakan",
   "chat.contact.rename": "Namakan semula",
   "chat.contact.rename_needs_contact":
-    "Anda boleh menamakan semula orang yang kuncinya anda pegang. Tukar kad kenalan dahulu, kemudian ini menjadi nama yang hanya anda melihatnya.",
+    "Anda boleh menamakan semula orang yang kuncinya anda pegang. Tukar kenalan dahulu, kemudian ini menjadi nama yang hanya anda melihatnya.",
   "chat.contact.rename_needs_keys":
     "Belum ada kunci untuk kenalan ini. Hantar mesej kepada mereka, atau imbas kod mereka, kemudian anda boleh memberi mereka nama yang hanya anda melihatnya.",
   "chat.contact.renamed_by_you": "Nama anda untuk mereka",

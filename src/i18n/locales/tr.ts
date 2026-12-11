@@ -511,7 +511,7 @@ export const strings: Strings = {
     "Biriniz taşındıktan sonra da konuşabilmek için kişini paylaş. Kalıcı kimliğini öğrenecekler.",
   "chat.geo.card_sent": "Paylaşıldı · onlarınki bekleniyor",
   "chat.thread.left_cell":
-    "Bu alandan ayrıldın, bu yüzden sana burada ulaşamazlar. Her yerde konuşabilmek için kodları değiş tokuş edin.",
+    "Bu alandan ayrıldın, bu yüzden sana burada ulaşamazlar. Her yerde konuşabilmek için kişileri değiş tokuş edin.",
   "chat.thread.no_route":
     "Şu anda onlara ulaşılamıyor. Bir yol açıldığında mesaj gönderilecek.",
   "chat.thread.empty": "Henüz mesaj yok",
@@ -962,7 +962,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "Eş kimliği",
   "chat.contact.rename": "Yeniden adlandır",
   "chat.contact.rename_needs_contact":
-    "Anahtarlarını tuttuğun kişileri yeniden adlandırabilirsin. Önce kişi kartlarını değiş tokuş edin, sonra bu yalnızca senin gördüğün bir ad olur.",
+    "Anahtarlarını tuttuğun kişileri yeniden adlandırabilirsin. Önce kişileri değiş tokuş edin, sonra bu yalnızca senin gördüğün bir ad olur.",
   "chat.contact.rename_needs_keys":
     "Bu kişi için henüz anahtar yok. Onlara yaz ya da kodlarını tara, sonra onlara yalnızca senin gördüğün bir ad verebilirsin.",
   "chat.contact.renamed_by_you": "Onlar için verdiğin ad",

@@ -521,7 +521,7 @@ export const strings: Strings = {
     "Zarao ny fifandraisanao mba hahafahanareo miresaka rehefa mifindra ny iray aminareo. Ho fantany ny maha-ianao anao maharitra.",
   "chat.geo.card_sent": "Nozaraina · miandry ny azy",
   "chat.thread.left_cell":
-    "Efa niala tamin'ity faritra ity ianao, ka tsy tratrany eto. Mifanakalòzy kaody mba hahafahanareo miresaka na aiza na aiza.",
+    "Efa niala tamin'ity faritra ity ianao, ka tsy tratrany eto. Mifanakalòzy fifandraisana mba hahafahanareo miresaka na aiza na aiza.",
   "chat.thread.no_route":
     "Tsy tratra izy amin'izao fotoana izao. Halefa ny hafatra rehefa misy lalana.",
   "chat.thread.empty": "Mbola tsy misy hafatra",
@@ -982,7 +982,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "ID-n'ny teboka",
   "chat.contact.rename": "Ovay anarana",
   "chat.contact.rename_needs_contact":
-    "Azonao ovaina anarana ny olona anananao ny lakiley. Mifanakalòzy karatra fifandraisana aloha, avy eo dia lasa anarana hitanao irery ity.",
+    "Azonao ovaina anarana ny olona anananao ny lakiley. Mifanakalòzy fifandraisana aloha, avy eo dia lasa anarana hitanao irery ity.",
   "chat.contact.rename_needs_keys":
     "Mbola tsy misy lakile ho an'ity fifandraisana ity. Manorata aminy, na alaivo sary ny kaodiny, dia afaka manome azy anarana hitanao irery ianao.",
   "chat.contact.renamed_by_you": "Ny anarana nomenao azy",

@@ -525,7 +525,7 @@ export const strings: Strings = {
     "Ibahagi ang contact mo para makapag-usap pa rin kayo pagkatapos lumipat ng alinman sa inyo. Malalaman nila ang permanente mong pagkakakilanlan.",
   "chat.geo.card_sent": "Naibahagi · hinihintay ang sa kanila",
   "chat.thread.left_cell":
-    "Umalis ka na sa lugar na ito, kaya hindi ka nila maaabot dito. Magpalitan ng code para makapag-usap kahit saan.",
+    "Umalis ka na sa lugar na ito, kaya hindi ka nila maaabot dito. Magpalitan ng contact para makapag-usap kahit saan.",
   "chat.thread.no_route":
     "Hindi sila maabot ngayon. Ipapadala ang mensahe kapag may ruta nang magagamit.",
   "chat.thread.empty": "Wala pang mensahe",
@@ -988,7 +988,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "Peer ID",
   "chat.contact.rename": "Palitan ang pangalan",
   "chat.contact.rename_needs_contact":
-    "Puwede mong palitan ang pangalan ng mga taong hawak mo ang mga susi. Magpalitan muna ng contact card, tapos magiging pangalan ito na ikaw lang ang nakakakita.",
+    "Puwede mong palitan ang pangalan ng mga taong hawak mo ang mga susi. Magpalitan muna ng contact, tapos magiging pangalan ito na ikaw lang ang nakakakita.",
   "chat.contact.rename_needs_keys":
     "Wala pang susi para sa contact na ito. Mag-mensahe sa kanila, o i-scan ang code nila, at makakapagbigay ka ng pangalang ikaw lang ang nakakakita.",
   "chat.contact.renamed_by_you": "Pangalan mo para sa kanila",

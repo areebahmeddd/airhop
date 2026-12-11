@@ -506,7 +506,7 @@ export const strings: Strings = {
     "どちらかが移動しても話し続けられるよう、連絡先を共有します。相手にあなたの恒久的な識別情報が伝わります。",
   "chat.geo.card_sent": "共有済み · 相手の分を待っています",
   "chat.thread.left_cell":
-    "このエリアを離れたため、ここでは相手から届きません。どこでも話し続けるにはコードを交換してください。",
+    "このエリアを離れたため、ここでは相手から届きません。どこでも話し続けるには連絡先を交換してください。",
   "chat.thread.no_route":
     "今は届きません。経路ができ次第、メッセージを送ります。",
   "chat.thread.empty": "メッセージはまだありません",
@@ -949,7 +949,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "ピアID",
   "chat.contact.rename": "名前を変更",
   "chat.contact.rename_needs_contact":
-    "鍵を持っている相手なら名前を変えられます。先に連絡先カードを交換すると、あなたにだけ見える名前を付けられます。",
+    "鍵を持っている相手なら名前を変えられます。先に連絡先を交換すると、あなたにだけ見える名前を付けられます。",
   "chat.contact.rename_needs_keys":
     "この連絡先の鍵はまだありません。メッセージを送るかコードを読み取ると、あなたにだけ見える名前を付けられます。",
   "chat.contact.renamed_by_you": "あなたが付けた名前",

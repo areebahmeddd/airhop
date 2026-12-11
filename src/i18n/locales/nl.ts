@@ -513,7 +513,7 @@ export const strings: Strings = {
     "Deel je contact zodat jullie kunnen doorpraten nadat een van jullie verhuist. Diegene leert dan je vaste identiteit kennen.",
   "chat.geo.card_sent": "Gedeeld · wachten op dat van hen",
   "chat.thread.left_cell":
-    "Je bent uit dit gebied vertrokken, dus ze kunnen je hier niet bereiken. Wissel codes uit om overal te kunnen doorpraten.",
+    "Je bent uit dit gebied vertrokken, dus ze kunnen je hier niet bereiken. Wissel contacten uit om overal te kunnen doorpraten.",
   "chat.thread.no_route":
     "Ze zijn nu niet te bereiken. Het bericht gaat weg zodra er een route is.",
   "chat.thread.empty": "Nog geen berichten",
@@ -970,7 +970,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "Peer-ID",
   "chat.contact.rename": "Hernoemen",
   "chat.contact.rename_needs_contact":
-    "Je kunt mensen hernoemen van wie je de sleutels hebt. Wissel eerst contactkaarten uit, dan wordt dit een naam die alleen jij ziet.",
+    "Je kunt mensen hernoemen van wie je de sleutels hebt. Wissel eerst contacten uit, dan wordt dit een naam die alleen jij ziet.",
   "chat.contact.rename_needs_keys":
     "Nog geen sleutels voor dit contact. Schrijf ze, of scan hun code, en dan kun je een naam geven die alleen jij ziet.",
   "chat.contact.renamed_by_you": "Jouw naam voor diegene",

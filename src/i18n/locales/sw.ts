@@ -515,7 +515,7 @@ export const strings: Strings = {
     "Shiriki anwani yako ili muendelee kuzungumza baada ya mmoja wenu kuhama. Atajua utambulisho wako wa kudumu.",
   "chat.geo.card_sent": "Imeshirikiwa · inasubiri yake",
   "chat.thread.left_cell":
-    "Umeondoka eneo hili, kwa hivyo hawawezi kukufikia hapa. Badilishaneni misimbo ili muendelee kuzungumza popote.",
+    "Umeondoka eneo hili, kwa hivyo hawawezi kukufikia hapa. Badilishaneni anwani ili muendelee kuzungumza popote.",
   "chat.thread.no_route":
     "Haiwezi kuwafikia kwa sasa. Ujumbe utatumwa njia itakapopatikana.",
   "chat.thread.empty": "Bado hakuna jumbe",
@@ -969,7 +969,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "Kitambulisho cha peer",
   "chat.contact.rename": "Badilisha jina",
   "chat.contact.rename_needs_contact":
-    "Unaweza kubadilisha majina ya watu ambao una funguo zao. Badilishaneni kadi za anwani kwanza, kisha hili linakuwa jina unaloliona wewe pekee.",
+    "Unaweza kubadilisha majina ya watu ambao una funguo zao. Badilishaneni anwani kwanza, kisha hili linakuwa jina unaloliona wewe pekee.",
   "chat.contact.rename_needs_keys":
     "Bado hakuna funguo za anwani hii. Mtumie ujumbe, au changanua msimbo wake, kisha unaweza kumpa jina unaloliona wewe pekee.",
   "chat.contact.renamed_by_you": "Jina lako kwa ajili yake",

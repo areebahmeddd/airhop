@@ -511,7 +511,7 @@ export const strings: Strings = {
     "Udostępnij swój kontakt, żeby dało się rozmawiać dalej, gdy któreś z was się przeniesie. Ta osoba pozna twoją stałą tożsamość.",
   "chat.geo.card_sent": "Udostępniono · czekanie na kontakt tej osoby",
   "chat.thread.left_cell":
-    "Opuściłeś tę okolicę, więc nie dosięgną cię tutaj. Wymieńcie kody, żeby rozmawiać dalej gdziekolwiek.",
+    "Opuściłeś tę okolicę, więc nie dosięgną cię tutaj. Wymieńcie kontakty, żeby rozmawiać dalej gdziekolwiek.",
   "chat.thread.no_route":
     "W tej chwili nie da się do nich dotrzeć. Wiadomość wyjdzie, gdy pojawi się trasa.",
   "chat.thread.empty": "Jeszcze żadnych wiadomości",
@@ -972,7 +972,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "Identyfikator peera",
   "chat.contact.rename": "Zmień nazwę",
   "chat.contact.rename_needs_contact":
-    "Możesz zmieniać nazwy osobom, których klucze masz. Najpierw wymieńcie wizytówki, a wtedy stanie się to nazwą, którą widzisz tylko ty.",
+    "Możesz zmieniać nazwy osobom, których klucze masz. Najpierw wymieńcie kontakty, a wtedy stanie się to nazwą, którą widzisz tylko ty.",
   "chat.contact.rename_needs_keys":
     "Brak jeszcze kluczy do tego kontaktu. Napisz do nich albo zeskanuj ich kod, a wtedy nadasz im nazwę, którą widzisz tylko ty.",
   "chat.contact.renamed_by_you": "Twoja nazwa dla tej osoby",

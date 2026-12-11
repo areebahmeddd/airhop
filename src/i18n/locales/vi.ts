@@ -501,7 +501,7 @@ export const strings: Strings = {
     "Chia sẻ liên hệ của bạn để còn nói chuyện tiếp sau khi một trong hai đi nơi khác. Họ sẽ biết danh tính lâu dài của bạn.",
   "chat.geo.card_sent": "Đã chia sẻ · đang đợi của họ",
   "chat.thread.left_cell":
-    "Bạn đã rời khu vực này, nên họ không liên lạc được với bạn ở đây. Hãy trao đổi mã để nói chuyện tiếp ở bất cứ đâu.",
+    "Bạn đã rời khu vực này, nên họ không liên lạc được với bạn ở đây. Hãy trao đổi liên hệ để nói chuyện tiếp ở bất cứ đâu.",
   "chat.thread.no_route":
     "Hiện không liên lạc được với họ. Tin nhắn sẽ gửi khi có đường đi.",
   "chat.thread.empty": "Chưa có tin nhắn nào",
@@ -950,7 +950,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "ID nút mạng",
   "chat.contact.rename": "Đổi tên",
   "chat.contact.rename_needs_contact":
-    "Bạn đổi tên được cho những người mà bạn giữ khóa của họ. Hãy trao đổi thẻ liên hệ trước, rồi cái tên này chỉ mình bạn thấy.",
+    "Bạn đổi tên được cho những người mà bạn giữ khóa của họ. Hãy trao đổi liên hệ trước, rồi cái tên này chỉ mình bạn thấy.",
   "chat.contact.rename_needs_keys":
     "Chưa có khóa cho liên hệ này. Hãy nhắn tin cho họ, hoặc quét mã của họ, rồi bạn có thể đặt cho họ một cái tên chỉ mình bạn thấy.",
   "chat.contact.renamed_by_you": "Tên bạn đặt cho họ",
