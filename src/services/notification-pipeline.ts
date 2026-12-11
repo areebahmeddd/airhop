@@ -15,6 +15,7 @@
 // Kept free of mesh-service: panic-wipe imports this, and must stay loadable
 // without the native BLE module that mesh-service pulls in.
 
+import { parseReaction } from "@core/mesh/wire/message-interaction";
 import { ringPulse } from "@platform/haptics";
 import { startRingAlert } from "@platform/ring-alert";
 import { useActivityStore } from "@store/activity-store";
@@ -111,8 +112,11 @@ export function startNotificationPipeline(
     // Being @-mentioned overrides mute, the way every major chat app treats a
     // mention: even a muted channel pings and logs a bell entry when it is you
     // being addressed by name.
+    // Not by a reaction, whose fields anyone can fill with "@name" while the
+    // row itself stays hidden.
     const mentionsMe =
       !msg.isSystem &&
+      parseReaction(msg.text) === null &&
       mentionsNickname(msg.text, ownNickname(), ownMentionSuffix(msg.channel));
     // A muted conversation otherwise stays silent: no system notification, no
     // haptic, and no bell entry. Its unread still shows on its own row.

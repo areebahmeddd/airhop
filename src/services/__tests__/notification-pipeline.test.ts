@@ -258,6 +258,17 @@ describe("startNotificationPipeline", () => {
     expect(mockHandleInbound.mock.calls[0][0]).toMatchObject({ id: "r1" });
   });
 
+  // The row stays hidden, so its "@alice" would raise a banner for nothing
+  // anyone can see, past the mute.
+  test("does not take a reaction for a mention in a muted channel", () => {
+    mockChat.mutedChannels = ["#mesh"];
+    startNotificationPipeline(() => "alice");
+
+    arrive(message({ text: "[react: @alice:👍]" }));
+
+    expect(mockHandleInbound).not.toHaveBeenCalled();
+  });
+
   test("lets a muted channel's mention through only with our suffix", () => {
     mockChat.mutedChannels = ["#mesh"];
     startNotificationPipeline(
