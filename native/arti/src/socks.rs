@@ -24,6 +24,7 @@ use arti_client::{ErrorKind, HasKind, StreamPrefs, TorClient};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::oneshot;
+use tokio::task::JoinSet;
 use tor_rtcompat::PreferredRuntime;
 
 const VERSION_5: u8 = 0x05;
@@ -45,32 +46,47 @@ const REPLY_ATYP_UNSUPPORTED: u8 = 0x08;
 
 /// How long a client has to finish the handshake and send its request.
 ///
-/// Bounds the cost of a connection that opens and then says nothing. Generous,
-/// because the peer is always a local process on the same device and the only
-/// thing this protects against is a task leak, never a real client.
-const HANDSHAKE_TIMEOUT: Duration = Duration::from_secs(30);
+/// Bounds the cost of a connection that opens and then says nothing, which
+/// otherwise holds one of the `MAX_CONNECTIONS` slots. A local client finishes
+/// in milliseconds, so this is still generous.
+const HANDSHAKE_TIMEOUT: Duration = Duration::from_secs(10);
 
-/// Accept SOCKS connections until `shutdown` fires.
+/// Connections served at once. Any local process can reach the port (on
+/// Android, any app), so it is bounded; past it a connection waits in the
+/// listen backlog.
+const MAX_CONNECTIONS: usize = 128;
+
+/// The pause after a failed accept, so a descriptor limit cannot spin the loop.
+const ACCEPT_ERROR_BACKOFF: Duration = Duration::from_millis(50);
+
+/// Accept SOCKS connections until `shutdown` fires. Dropping the set on return
+/// aborts the connections still open.
 pub async fn serve(
     listener: TcpListener,
     client: Arc<TorClient<PreferredRuntime>>,
     mut shutdown: oneshot::Receiver<()>,
 ) {
+    let mut connections = JoinSet::new();
     loop {
         tokio::select! {
-            accepted = listener.accept() => {
+            accepted = listener.accept(), if connections.len() < MAX_CONNECTIONS => {
                 let Ok((stream, _peer)) = accepted else {
                     // A transient accept error (a descriptor limit, a connection
                     // reset between the SYN and the accept) must not end the
                     // listener. Only the shutdown signal does that, or the
                     // runtime going away underneath us.
+                    tokio::select! {
+                        _ = tokio::time::sleep(ACCEPT_ERROR_BACKOFF) => {}
+                        _ = &mut shutdown => return,
+                    }
                     continue;
                 };
                 let client = client.clone();
-                tokio::spawn(async move {
+                connections.spawn(async move {
                     let _ = handle(stream, client).await;
                 });
             }
+            Some(_) = connections.join_next(), if !connections.is_empty() => {}
             _ = &mut shutdown => return,
         }
     }
