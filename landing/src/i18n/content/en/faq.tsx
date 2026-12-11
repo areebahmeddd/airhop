@@ -676,16 +676,16 @@ export const FAQ_SECTIONS: FaqSection[] = [
             Airhop uses proven, standard cryptography rather than anything invented for it:
             <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
-                <strong>Handshake:</strong> the Noise XX protocol with X25519, also used by
-                WireGuard and WhatsApp.
+                <strong>Handshake:</strong> the Noise protocol (the XX handshake) with X25519, as
+                used by WhatsApp and WireGuard.
               </li>
               <li>
                 <strong>Messages:</strong> ChaCha20-Poly1305, which encrypts and seals each message
                 so any change is caught.
               </li>
               <li>
-                <strong>Forward secrecy:</strong> the Double Ratchet, also used by Signal and
-                WhatsApp, so a key leaked later cannot open messages already sent.
+                <strong>Forward secrecy:</strong> the Double Ratchet, also used by WhatsApp and
+                Facebook Messenger, so a key leaked later cannot open messages already sent.
               </li>
               <li>
                 <strong>Signatures:</strong> Ed25519, which proves who sent a message.

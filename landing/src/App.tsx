@@ -54,7 +54,7 @@ export default function App() {
   const T = useT();
 
   return (
-    <div className="bg-canvas text-ink selection:bg-line selection:text-ink flex min-h-screen flex-col font-sans">
+    <div className="bg-canvas text-ink selection:bg-ink/20 selection:text-ink flex min-h-screen flex-col font-sans">
       <ScrollManager />
       <a
         href="#main-content"
