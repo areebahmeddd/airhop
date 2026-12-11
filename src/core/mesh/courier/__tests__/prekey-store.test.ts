@@ -203,7 +203,9 @@ describe("LocalPrekeyStore", () => {
     }
   });
 
-  it("replaces keys stamped further ahead than the skew allowance", () => {
+  // Senders may already have sealed to the published keys, so a clock set
+  // back must not cost them, and their retention restarts from the step.
+  it("keeps its published keys when the clock is set back", () => {
     jest.useFakeTimers();
     try {
       const slot = memorySlot();
@@ -213,15 +215,27 @@ describe("LocalPrekeyStore", () => {
         noise.pub,
         signPriv,
       )!;
+      const ids = bundle.prekeys.map((p) => p.id);
       jest.setSystemTime(Date.now() - 60 * 60 * 1000);
+
       const reopened = new LocalPrekeyStore(slot);
-      for (const p of bundle.prekeys) {
-        expect(reopened.privForId(p.id)).toBeNull();
-      }
-      const next = reopened.buildBundle(noise.pub, signPriv)!;
-      expect(next.prekeys).toHaveLength(PREKEY_MAX_PREKEYS);
-      const old = new Set(bundle.prekeys.map((p) => p.id));
-      expect(next.prekeys.some((p) => old.has(p.id))).toBe(false);
+      for (const id of ids) expect(reopened.privForId(id)).not.toBeNull();
+      const same = reopened.buildBundle(noise.pub, signPriv)!;
+      expect(same.prekeys.map((p) => p.id)).toEqual(ids);
+      expect(same.generatedAt).toBe(bundle.generatedAt);
+      // The restamp persisted: a later reopen still lists them.
+      const again = new LocalPrekeyStore(slot).buildBundle(
+        noise.pub,
+        signPriv,
+      )!;
+      expect(again.prekeys.map((p) => p.id)).toEqual(ids);
+
+      jest.setSystemTime(Date.now() + 30 * 24 * 60 * 60 * 1000 + 1);
+      const later = new LocalPrekeyStore(slot).buildBundle(
+        noise.pub,
+        signPriv,
+      )!;
+      expect(later.prekeys.some((p) => ids.includes(p.id))).toBe(false);
     } finally {
       jest.useRealTimers();
     }

@@ -71,10 +71,10 @@ const RETIRED_GRACE_MS = MAX_BUNDLE_AGE_FOR_SEALING_MS + 25 * 60 * 60 * 1000;
 const HEADER_BYTES = 12;
 const RECORD_BYTES = 52;
 
-// Time since a stamp. One further ahead than the bundle skew allowance is no
-// live window but a clock stepped back, and counts as infinitely old so a spent
-// or listed key cannot outlive the step; a smaller gap counts as none, as on
-// bitchat-ios.
+// Time since a key was spent. One further ahead than the bundle skew allowance
+// is no live window but a clock stepped back, and counts as infinitely old so a
+// spent key cannot outlive the step; a smaller gap counts as none, as on
+// bitchat-ios. Unused keys are restamped instead (see prune).
 function elapsed(stamp: number, now: number): number {
   const delta = now - stamp;
   if (delta >= 0) return delta;
@@ -281,7 +281,7 @@ export class LocalPrekeyStore {
       state.prekeys.find((p) => p.id === id) ??
       state.retired.find((p) => p.id === id);
     if (unused !== undefined) {
-      return elapsed(unused.createdAt, now) > LISTED_MS + RETIRED_GRACE_MS
+      return now - unused.createdAt > LISTED_MS + RETIRED_GRACE_MS
         ? null
         : unused.priv;
     }
@@ -317,18 +317,35 @@ export class LocalPrekeyStore {
 
   // Retire published keys past LISTED_MS, drop retired and consumed keys past
   // their grace, and keep at most the newest batch of the consumed.
+  //
+  // An unused key stamped ahead of the clock predates a clock set back.
+  // Senders may have sealed to it, so its retention restarts from the step
+  // rather than the key being dropped.
   private prune(state: LocalState, now: number): boolean {
-    const listed = (p: LocalPrekey): boolean =>
-      elapsed(p.createdAt, now) < LISTED_MS;
+    let restamped = false;
+    for (const p of state.prekeys) {
+      if (p.createdAt > now) {
+        p.createdAt = now;
+        restamped = true;
+      }
+    }
+    for (const p of state.retired) {
+      if (p.createdAt > now - LISTED_MS) {
+        p.createdAt = now - LISTED_MS;
+        restamped = true;
+      }
+    }
+    const listed = (p: LocalPrekey): boolean => now - p.createdAt < LISTED_MS;
     const due = state.prekeys.filter((p) => !listed(p));
     state.prekeys = state.prekeys.filter(listed);
     const retired = [...state.retired, ...due].filter(
-      (p) => elapsed(p.createdAt, now) <= LISTED_MS + RETIRED_GRACE_MS,
+      (p) => now - p.createdAt <= LISTED_MS + RETIRED_GRACE_MS,
     );
     const consumed = state.consumed
       .filter((p) => elapsed(p.consumedAt, now) <= CONSUMED_GRACE_MS)
       .slice(-MAX_CONSUMED);
     const changed =
+      restamped ||
       due.length > 0 ||
       retired.length !== state.retired.length + due.length ||
       consumed.length !== state.consumed.length;
