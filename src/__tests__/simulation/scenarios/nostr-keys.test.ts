@@ -23,6 +23,8 @@
 //         Nostr seconds later, and shows once.
 //   NK08  A DM to a peer in range whose handshake never answers waits out
 //         the handshake, then goes over Nostr, and shows once.
+//   NK09  A bitchat favorite notice over Nostr is neither shown nor
+//         acknowledged, while a message beside it gets its receipt.
 
 jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
@@ -41,8 +43,11 @@ jest.mock("@bridge/NativeAirhopWiFi", () => {
 
 import { base64ToBytes } from "@core/encoding/base64";
 import { PacketType } from "@core/mesh/wire/packet-type";
-import { BITCHAT_ENVELOPE_PREFIX } from "@core/nostr/bitchat-envelope";
-import { unwrapDm } from "@core/nostr/gift-wrap";
+import {
+  BITCHAT_ENVELOPE_PREFIX,
+  encodeBitchatDmEnvelope,
+} from "@core/nostr/bitchat-envelope";
+import { unwrapDm, wrapDm } from "@core/nostr/gift-wrap";
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import * as nip17 from "nostr-tools/nip17";
 import { generateSecretKey, getPublicKey } from "nostr-tools/pure";
@@ -751,5 +756,55 @@ test("NK08 a DM whose handshake never answers goes over Nostr after it", async (
   );
 
   s.expectNone("process health", noCrashes([alice, bob]));
+  s.assert();
+});
+
+test("NK09 a favorite notice over Nostr is neither shown nor acknowledged", async () => {
+  const s = (scenario = new Scenario({
+    id: "NK09",
+    title: "favorite notices stay silent",
+    seed: 909,
+  }));
+  const relay = new RelayFabric(s.world);
+  const alice = SimDevice.create(s.world, online("alice", 11), relay);
+  s.track(alice);
+  alice.launch();
+  await relayUp(s, relay, alice);
+
+  const stranger = generateSecretKey();
+  const strangerPub = getPublicKey(stranger);
+  const thread = `dm:nostr_${strangerPub}`;
+  const wrapsToStranger = () =>
+    relay
+      .eventsOfKind(1059)
+      .filter((e) => e.tags.some((t) => t[0] === "p" && t[1] === strangerPub));
+  const send = (messageID: string, text: string) =>
+    relay.inject(
+      wrapDm(
+        encodeBitchatDmEnvelope(null, null, messageID, text)!,
+        stranger,
+        alice.nostrPubkey,
+      ).event as never,
+    );
+
+  send("fav-1", "[FAVORITED]");
+  await s.world.advance(10_000);
+  s.check(
+    "the notice draws no row and no receipt",
+    alice.texts(thread).length === 0 && wrapsToStranger().length === 0,
+    `rows=${String(alice.texts(thread).length)} wraps=${String(wrapsToStranger().length)}`,
+  );
+
+  send("msg-1", "hello");
+  s.check(
+    "a message beside it is shown and acknowledged",
+    (await waitFor(
+      s.world,
+      () => alice.texts(thread).includes("hello"),
+      60_000,
+    )) && (await waitFor(s.world, () => wrapsToStranger().length > 0, 60_000)),
+  );
+
+  s.expectNone("process health", noCrashes([alice]));
   s.assert();
 });

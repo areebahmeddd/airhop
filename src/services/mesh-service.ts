@@ -10791,15 +10791,10 @@ export class MeshService {
           }
           if (env.type !== NoisePayloadType.PRIVATE_MESSAGE) return;
 
-          // Control text, acknowledged and never shown: see the mesh path.
-          if (isFavoriteControl(env.content)) {
-            this.publishNostrAck(
-              dm.senderPubkey,
-              NoisePayloadType.DELIVERED,
-              env.messageID,
-            );
-            return;
-          }
+          // Control text, never shown and, unlike on the mesh, never
+          // acknowledged: bitchat sends it outside the outbox that waits on a
+          // receipt, and each gift wrap can wake the sender's phone.
+          if (isFavoriteControl(env.content)) return;
 
           const held =
             !this.receiveTimerChange(senderKey, env.timer) &&
