@@ -7,6 +7,8 @@
 // Nearest-relay selection uses the Haversine great-circle formula. The caller
 // provides GPS coordinates; this module returns the N nearest relay URLs.
 
+import { isPublicHostname } from "@utils/public-hostname";
+
 // Relays to publish to and subscribe on per geohash cell, both ways: the 5
 // nearest, which are the ones bitchat's clients use, plus the next 5 as warm
 // backups. The first 5 keep every bitchat client in reach. The backups carry
@@ -189,10 +191,8 @@ export function mergeGeoRelays(
 // Validate + normalize a user-entered relay to a `wss://host[:port]` URL, or
 // return null if it is not a well-formed public relay. A custom relay a user
 // pins is held to the same bar as bitchat's reviewed directory: ASCII only,
-// wss/https scheme, no credentials/query/fragment/path, a real DNS hostname (at
-// least two labels, each 1-63 chars of [a-z0-9-] with no leading/trailing dash),
-// not an IPv4 address, and not a loopback/private name. A non-standard port is
-// kept.
+// wss/https scheme, no credentials/query/fragment/path, and a public DNS
+// hostname (isPublicHostname). A non-standard port is kept.
 export function validateRelayUrl(raw: string): string | null {
   const value = raw.trim();
   // Printable ASCII only (no spaces, no control characters).
@@ -229,33 +229,7 @@ export function validateRelayUrl(raw: string): string | null {
   }
 
   host = host.toLowerCase();
-  if (
-    host.length === 0 ||
-    host.length > 253 ||
-    host.endsWith(".") ||
-    host === "localhost" ||
-    host.endsWith(".localhost") ||
-    host.endsWith(".local") ||
-    host.endsWith(".internal")
-  ) {
-    return null;
-  }
-
-  const labels = host.split(".");
-  // At least two labels, and not an IPv4 address in any spelling. A WHATWG URL
-  // parser reads a host whose last label "ends in a number" (decimal, 0x hex,
-  // or leading-zero octal) as IPv4, so 0x7f.1 is 127.0.0.1. bitchat-ios
-  // refuses only the all-decimal form; this is deliberately stricter, and no
-  // real TLD is numeric, so it refuses nothing legitimate.
-  const last = labels[labels.length - 1];
-  if (labels.length < 2 || /^(0x[0-9a-f]*|[0-9]+)$/.test(last)) return null;
-  const labelOk = (l: string): boolean =>
-    l.length >= 1 &&
-    l.length <= 63 &&
-    !l.startsWith("-") &&
-    !l.endsWith("-") &&
-    /^[a-z0-9-]+$/.test(l);
-  if (!labels.every(labelOk)) return null;
+  if (!isPublicHostname(host)) return null;
 
   const hostPort =
     port !== undefined && port !== 443 ? `${host}:${port}` : host;

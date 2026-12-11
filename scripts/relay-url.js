@@ -13,8 +13,9 @@
 // GeoRelayDirectory.validatedDirectoryAddress: ASCII only, wss/https scheme,
 // no credentials/query/fragment/path, a real DNS hostname (>= 2 labels, each
 // 1-63 chars of [a-z0-9-] with no leading/trailing dash), not an IPv4 address,
-// not a loopback or private name. An explicit :443 is dropped as the wss
-// default; any other port is kept, being a different endpoint.
+// not a special-use name (localhost, local, internal, home.arpa). An explicit
+// :443 is dropped as the wss default; any other port is kept, being a different
+// endpoint.
 function canonicalRelayUrl(raw) {
   const value = String(raw).trim();
   // Printable ASCII only (no spaces, no control characters).
@@ -58,7 +59,9 @@ function canonicalRelayUrl(raw) {
     host === "localhost" ||
     host.endsWith(".localhost") ||
     host.endsWith(".local") ||
-    host.endsWith(".internal")
+    host.endsWith(".internal") ||
+    host === "home.arpa" ||
+    host.endsWith(".home.arpa")
   ) {
     return null;
   }

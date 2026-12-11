@@ -35,6 +35,7 @@ const EDGE_CASES: string[] = [
   "foo.localhost",
   "foo.local",
   "foo.internal",
+  "router.home.arpa",
   "127.0.0.1",
   "192.168.1.1",
   "10.0.0.1:443",
