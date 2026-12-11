@@ -560,11 +560,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name}-ის მოხსენიება",
   "chat.thread.someone_talking": "{hold}. {name} საუბრობს.",
   "chat.thread.attach_note":
-    "ფაილები მხოლოდ ბლუთუზის რადიუსში იგზავნება. ტექსტი და გადახდები ინტერნეტის კონტაქტებსაც წვდება; დანართები არა.",
+    "ვიდეოები და ფაილები მხოლოდ Bluetooth-ის დიაპაზონში იგზავნება. ფოტოები და ხმოვანი ჩანაწერები, სანამ ონლაინ ხარ, ინტერნეტ კონტაქტებსაც აღწევს.",
   "chat.thread.media_securing":
     "ჯერ მასთან დაშიფრული კავშირი მზადდება. სცადე ცოტა ხანში.",
   "chat.thread.media_unsupported":
     "მისი აპლიკაცია ვერ იღებს დაშიფრულ ფოტოებსა და ხმოვან ჩანაწერებს, ამიტომ ეს არ გაიგზავნა.",
+  "chat.thread.media_tor":
+    "სანამ Tor ჩართულია, ფოტოები და ხმოვანი ჩანაწერები ინტერნეტით ვერ გაიგზავნება.",
   "chat.thread.message_peer": "მისწერე {name}-ს",
   "chat.thread.send": "შეტყობინების გაგზავნა",
   "chat.thread.group": "ჯგუფი",
@@ -630,6 +632,11 @@ export const strings: Strings = {
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body":
     "გაზიარებულია bitchat-იდან. Airhop ვერ გახსნის მას.",
+  "chat.remote_media.tap_load": "შეეხე ჩასატვირთად",
+  "chat.remote_media.loading": "იტვირთება…",
+  "chat.remote_media.failed": "ჩატვირთვა ვერ მოხერხდა. შეეხე ხელახლა საცდელად.",
+  "chat.remote_media.internet_off": "ინტერნეტი გამორთულია",
+  "chat.remote_media.tor_paused": "შეჩერებულია, სანამ Tor ჩართულია",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "კამერა",
@@ -743,6 +750,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 წამით წინ",
   "chat.media.image": "სურათი",
   "chat.media.tap_load_photo": "შეეხე ფოტოს ჩასატვირთად",
+  "chat.media.tap_load_voice": "შეეხე ხმოვანი ჩანაწერის ჩასატვირთად",
   "chat.media.open_document": "{name}-ის გახსნა",
   "chat.media.document": "დოკუმენტი",
   "chat.media.tap_load_video": "შეეხე ვიდეოს ჩასატვირთად",
@@ -766,7 +774,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "მაუწყებლობის დანართი ხელმოწერილია, მაგრამ არა დაშიფრული, ამიტომ პირად ჯგუფში მისი გაგზავნა მას ღიად დატოვებდა, მაშინ როცა აქაური ტექსტი დაშიფრული რჩება.",
   "media.blocked.group_voice":
-    "პირდაპირი ხმა აღწევს ჯგუფის წევრებს Bluetooth-ის დიაპაზონში. ახლა ამ ჯგუფიდან დიაპაზონში არავინაა.",
+    "პირდაპირი ხმა აღწევს ჯგუფის წევრებს Bluetooth-ის დიაპაზონში. ახლა ამ ჯგუფიდან დიაპაზონში არავინაა. ჯგუფისთვის ხმოვან ჩანაწერს ინტერნეტი სჭირდება.",
+  "media.blocked.group_voice_tor":
+    "პირდაპირი ხმა აღწევს ჯგუფის წევრებს Bluetooth-ის დიაპაზონში. ახლა ამ ჯგუფიდან დიაპაზონში არავინაა. სანამ Tor ჩართულია, ხმოვანი ჩანაწერი ინტერნეტით ვერ გაიგზავნება.",
   "media.blocked.group_voice_off":
     "ჯგუფში საუბარი პირდაპირ ხმას იყენებს, რომელიც გამორთულია. ჩართეთ ის პარამეტრებში, რომ Bluetooth-ის დიაპაზონში მყოფ წევრებს მიაღწიოთ.",
   "media.blocked.location_channel":

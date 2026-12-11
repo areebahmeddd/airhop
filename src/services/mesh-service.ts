@@ -348,6 +348,7 @@ import { Platform, type EventSubscription } from "react-native";
 import { setAudioForPlayback, setAudioForRecording } from "./audio-session";
 import { noteUrgentNotice, retractUrgentNotices } from "./board-alerts";
 import { BridgeService } from "./bridge-service";
+import { publishDmRelayListIfChanged } from "./dm-relay-list-publisher";
 import {
   FileTransferService,
   FRAGMENT_SPACING_MS,
@@ -5735,7 +5736,7 @@ export class MeshService {
   // as state of their own: an unread message from someone else is exactly a
   // read receipt not yet sent. Adding one already owed changes nothing.
   private oweReadReceiptsForUnread(): void {
-    const { messages, unreadCounts, geoDmCells } = useChatStore.getState();
+    const { messages, unreadCounts } = useChatStore.getState();
     const blocked = useBlockedStore.getState();
     for (const [channel, count] of Object.entries(unreadCounts)) {
       if (count <= 0 || !channel.startsWith("dm:")) continue;
@@ -5751,8 +5752,10 @@ export class MeshService {
           this.pendingReadAcks.add(key, m.id);
           continue;
         }
+        // The inbox it arrived on decides, not the thread: one sender may
+        // write to our main identity and a cell's in the same thread.
         const pubkey = key.slice("nostr_".length);
-        if (geoDmCells[pubkey] !== undefined) {
+        if (m.viaGeohash !== undefined) {
           this.geoChannels?.oweGeoReadReceipt(pubkey, m.id);
         } else {
           this.pendingNostrReadAcks.add(pubkey, m.id);
@@ -9588,7 +9591,7 @@ export class MeshService {
 
   // Publish a gift-wrapped DM to relays, wrapped in bitchat's `bitchat1:`
   // envelope so a bitchat client can parse it (and we can parse theirs). Returns
-  // false when no relay is live or the content is longer than one
+  // false when no relay is live or the content does not fit a
   // PrivateMessagePacket, so callers fall back to courier and the outbox. The
   // single place the service seals a DM for Nostr, so the nostr_ reply path and
   // trySendDm stay identical.
@@ -9744,6 +9747,29 @@ export class MeshService {
     }
     this.fileXfer.sendBytes(bytes, meta, channel, onOutcome);
     return true;
+  }
+
+  // Whether a photo or voice note for `channel` goes through a Blossom server
+  // (remote-media-send.ts) instead of sendAttachment, by bitchat-ios's rule: in
+  // a DM when no link reaches the peer and a relay route does, in a group for a
+  // voice note whenever relays are a route. Never in a location DM.
+  sendsMediaRemotely(channel: string, type: AttachmentMeta["type"]): boolean {
+    if (!this.internetTransportAllowed()) return false;
+    if (channel.startsWith("group:")) {
+      return (
+        type === "voice" &&
+        useGroupStore.getState().get(channel.slice("group:".length)) !==
+          undefined
+      );
+    }
+    if (!channel.startsWith("dm:") || channel.startsWith("dm:nostr_")) {
+      return false;
+    }
+    if (type !== "image" && type !== "voice") return false;
+    const peerID = channel.slice(3);
+    return (
+      !this.links.hasPeer(peerID) && this.nostrAddressFor(peerID) !== undefined
+    );
   }
 
   // ---- Payment helpers (used by wallet feature layer) ----
@@ -10032,10 +10058,11 @@ export class MeshService {
       // spam relays. The mesh tiers are not paced, so a recipient who walks
       // into range still gets it over the radio.
       const nostrDue = nostrResendDue(msg, now);
-      // Longer than any PrivateMessagePacket (a token with its proofs): it has
-      // no Noise, Nostr or courier form, and only the ratchet between two
-      // Airhop phones carries it. Failing to send it says nothing about the
-      // route, so the messages behind it still get theirs.
+      // Longer than a plain PrivateMessagePacket (a token with its proofs, or
+      // a media marker): it has no Noise or courier form, and only the ratchet
+      // between two Airhop phones carries it, or a relay for a marker. Failing
+      // to send it says nothing about the route, so the messages behind it
+      // still get theirs.
       const overPacket =
         utf8ByteLength(msg.text) > PRIVATE_MESSAGE_MAX_CONTENT_BYTES;
       if (peerID.startsWith("nostr_")) {
@@ -10316,6 +10343,7 @@ export class MeshService {
     const dropped = outbox.forPeer(peerID);
     for (const msg of dropped) outbox.resolve(msg.id);
     this.reportDroppedMail(dropped);
+    this.fileXfer.cancelTransfersTo(peerID);
     usePeerStore.getState().removePeer(peerID);
   }
 
@@ -10463,6 +10491,15 @@ export class MeshService {
         this.bridgeService.flushQueuedUplinks();
         void this.bridgeService.refresh();
         this.announceManager.announceNow();
+        const client = this.nostrClient;
+        if (client !== null) {
+          publishDmRelayListIfChanged(
+            client,
+            this.nostrPrivKey,
+            this.nostrPubKeyHex,
+            () => this.nostrClient === client,
+          );
+        }
       },
     });
 

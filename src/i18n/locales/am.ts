@@ -520,11 +520,12 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} ን ጥቀስ",
   "chat.thread.someone_talking": "{hold}። {name} እየተናገረ ነው።",
   "chat.thread.attach_note":
-    "ፋይሎች የሚላኩት በብሉቱዝ ክልል ውስጥ ብቻ ነው። ጽሑፍና ክፍያዎች የኢንተርኔት እውቂያዎችን ይደርሳሉ፤ አባሪዎች ግን አይደርሱም።",
+    "ቪዲዮዎችና ፋይሎች የሚላኩት በብሉቱዝ ክልል ውስጥ ብቻ ነው። ፎቶዎችና የድምፅ መልእክቶች መስመር ላይ ሲሆኑ የኢንተርኔት እውቂያዎችንም ይደርሳሉ።",
   "chat.thread.media_securing":
     "መጀመሪያ ከእነሱ ጋር ምስጠራ እየተዘጋጀ ነው። ከጥቂት ጊዜ በኋላ እንደገና ሞክር።",
   "chat.thread.media_unsupported":
     "መተግበሪያቸው የተመሰጠሩ ፎቶዎችን ወይም የድምፅ መልእክቶችን መቀበል አይችልም፤ ስለዚህ ይህ አልተላከም።",
+  "chat.thread.media_tor": "Tor ሲበራ ፎቶዎችና የድምፅ መልእክቶች በኢንተርኔት መሄድ አይችሉም።",
   "chat.thread.message_peer": "ለ{name} መልእክት ላክ",
   "chat.thread.send": "መልእክት ላክ",
   "chat.thread.group": "ቡድን",
@@ -585,6 +586,11 @@ export const strings: Strings = {
   "chat.preview.reaction": "በ{emoji} ምላሽ ሰጥቷል",
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body": "ከ bitchat የተጋራ። Airhop ሊከፍተው አይችልም።",
+  "chat.remote_media.tap_load": "ለመጫን ንካ",
+  "chat.remote_media.loading": "በመጫን ላይ…",
+  "chat.remote_media.failed": "መጫን አልተሳካም። እንደገና ለመሞከር ንካ።",
+  "chat.remote_media.internet_off": "ኢንተርኔት ጠፍቷል",
+  "chat.remote_media.tor_paused": "Tor ሲበራ ቆሟል",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "ካሜራ",
@@ -693,6 +699,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 ሰከንድ ወደ ፊት",
   "chat.media.image": "ምስል",
   "chat.media.tap_load_photo": "ፎቶውን ለመጫን ንካ",
+  "chat.media.tap_load_voice": "የድምፅ መልእክቱን ለመጫን ንካ",
   "chat.media.open_document": "{name} ን ክፈት",
   "chat.media.document": "ሰነድ",
   "chat.media.tap_load_video": "ቪዲዮውን ለመጫን ንካ",
@@ -714,7 +721,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "የስርጭት አባሪ ይፈረማል እንጂ አይመሰጠርም፤ ስለዚህ ወደ የግል ቡድን መላኩ ግልጽ ሆኖ ይተወዋል፤ እዚህ ያለው ጽሑፍ ግን የተመሰጠረ ሆኖ ይቀጥላል።",
   "media.blocked.group_voice":
-    "የቀጥታ ድምፅ በብሉቱዝ ክልል ውስጥ ያሉ የቡድን አባላትን ይደርሳል። አሁን ከዚህ ቡድን በክልል ውስጥ ማንም የለም።",
+    "የቀጥታ ድምፅ በብሉቱዝ ክልል ውስጥ ያሉ የቡድን አባላትን ይደርሳል። አሁን ከዚህ ቡድን በክልል ውስጥ ማንም የለም። ለቡድን የሚላክ የድምፅ መልእክት ኢንተርኔት ያስፈልገዋል።",
+  "media.blocked.group_voice_tor":
+    "የቀጥታ ድምፅ በብሉቱዝ ክልል ውስጥ ያሉ የቡድን አባላትን ይደርሳል። አሁን ከዚህ ቡድን በክልል ውስጥ ማንም የለም። Tor ሲበራ የድምፅ መልእክት በኢንተርኔት መሄድ አይችልም።",
   "media.blocked.group_voice_off":
     "በቡድን ውስጥ መናገር የቀጥታ ድምፅን ይጠቀማል፣ እሱም ጠፍቷል። በብሉቱዝ ክልል ውስጥ ያሉ አባላትን ለመድረስ በቅንብሮች ውስጥ ያብሩት።",
   "media.blocked.location_channel":

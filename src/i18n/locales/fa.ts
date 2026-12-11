@@ -552,11 +552,13 @@ export const strings: Strings = {
   "chat.thread.mention": "نام بردن از {name}",
   "chat.thread.someone_talking": "{hold}. {name} در حال صحبت است.",
   "chat.thread.attach_note":
-    "فایل‌ها تنها در محدودهٔ بلوتوث می‌روند. متن و پرداخت به مخاطبان اینترنتی می‌رسند؛ پیوست‌ها نه.",
+    "ویدیوها و فایل‌ها فقط در برد بلوتوث فرستاده می‌شوند. عکس‌ها و پیام‌های صوتی تا وقتی آنلاین هستید به مخاطبان اینترنتی هم می‌رسند.",
   "chat.thread.media_securing":
     "نخست باید رمزگذاری با این فرد برقرار شود. کمی بعد دوباره تلاش کنید.",
   "chat.thread.media_unsupported":
     "برنامه‌شان نمی‌تواند عکس یا پیام صوتی رمزگذاری‌شده دریافت کند، پس این فرستاده نشد.",
+  "chat.thread.media_tor":
+    "تا وقتی Tor روشن است، عکس‌ها و پیام‌های صوتی از راه اینترنت فرستاده نمی‌شوند.",
   "chat.thread.message_peer": "پیام به {name}",
   "chat.thread.send": "فرستادن پیام",
   "chat.thread.group": "گروه",
@@ -620,6 +622,11 @@ export const strings: Strings = {
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body":
     "از bitchat هم‌رسانی شده است. Airhop نمی‌تواند آن را باز کند.",
+  "chat.remote_media.tap_load": "برای بارگذاری بزنید",
+  "chat.remote_media.loading": "در حال بارگذاری…",
+  "chat.remote_media.failed": "بارگذاری ناموفق بود. برای تلاش دوباره بزنید.",
+  "chat.remote_media.internet_off": "اینترنت خاموش است",
+  "chat.remote_media.tor_paused": "تا وقتی Tor روشن است متوقف است",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "دوربین",
@@ -734,6 +741,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 ثانیه جلو",
   "chat.media.image": "تصویر",
   "chat.media.tap_load_photo": "برای بارگذاری عکس بزنید",
+  "chat.media.tap_load_voice": "برای بارگذاری پیام صوتی بزنید",
   "chat.media.open_document": "باز کردن {name}",
   "chat.media.document": "سند",
   "chat.media.tap_load_video": "برای بارگذاری ویدیو بزنید",
@@ -756,7 +764,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "پیوست همگانی امضا می‌شود اما رمزگذاری نمی‌شود، پس فرستادن آن به یک گروه خصوصی آن را آشکار می‌گذارد، در حالی که متن اینجا رمزگذاری‌شده می‌ماند.",
   "media.blocked.group_voice":
-    "صدای زنده به اعضای گروه در محدودهٔ بلوتوث می‌رسد. الان هیچ‌کس از این گروه در محدوده نیست.",
+    "صدای زنده به اعضای گروه در محدودهٔ بلوتوث می‌رسد. الان هیچ‌کس از این گروه در محدوده نیست. پیام صوتی به گروه به اینترنت نیاز دارد.",
+  "media.blocked.group_voice_tor":
+    "صدای زنده به اعضای گروه در محدودهٔ بلوتوث می‌رسد. الان هیچ‌کس از این گروه در محدوده نیست. تا وقتی Tor روشن است، پیام صوتی از راه اینترنت فرستاده نمی‌شود.",
   "media.blocked.group_voice_off":
     "صحبت در گروه از صدای زنده استفاده می‌کند که خاموش است. برای رسیدن به اعضای درون محدودهٔ بلوتوث، آن را در تنظیمات روشن کنید.",
   "media.blocked.location_channel":

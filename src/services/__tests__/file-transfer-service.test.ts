@@ -430,6 +430,22 @@ describe("radio backpressure", () => {
     expect(service.pendingCount).toBe(0);
     expect(outcome).toHaveBeenCalledWith(false);
   });
+
+  // Blocking someone stops a file to them mid-send, and only that file.
+  it("cancels the files still going to one peer, and nothing else", async () => {
+    const { service } = makeService(false);
+    const toPeer = jest.fn();
+    const toRoom = jest.fn();
+
+    service.sendBytes(FILE, META, "dm:1122334455667788", toPeer);
+    service.sendBytes(FILE, META, "#test", toRoom);
+    service.cancelTransfersTo("1122334455667788");
+    await tick(1, 60);
+
+    expect(toPeer).toHaveBeenCalledWith(false);
+    expect(toRoom).not.toHaveBeenCalled();
+    expect(service.pendingCount).toBeGreaterThan(0);
+  });
 });
 
 describe("wire format (BitchatFilePacket)", () => {

@@ -571,11 +571,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Tanisao i {name}",
   "chat.thread.someone_talking": "{hold}. Miteny i {name}.",
   "chat.thread.attach_note":
-    "Ao anatin'ny fetran'ny Bluetooth ihany no andefasana rakitra. Mahatratra ny fifandraisana amin'ny Internet ny lahatsoratra sy ny fandoavam-bola; tsy mahatratra kosa ny fanampiny.",
+    "Ao anatin'ny tanjaky ny Bluetooth ihany no mandeha ny horonantsary sy ny rakitra. Tonga any amin'ny mpifandray amin'ny aterineto koa ny sary sy ny naoty feo raha mbola an-tserasera ianao.",
   "chat.thread.media_securing":
     "Mbola omanina aloha ny fifandraisana voafono aminy. Andramo indray afaka kelikely.",
   "chat.thread.media_unsupported":
     "Tsy afaka mandray sary na naoty feo voafono ny rindranasany, ka tsy nalefa ity.",
+  "chat.thread.media_tor":
+    "Tsy afaka mandeha amin'ny aterineto ny sary sy ny naoty feo raha mandeha ny Tor.",
   "chat.thread.message_peer": "Manorata amin'i {name}",
   "chat.thread.send": "Alefaso ny hafatra",
   "chat.thread.group": "Vondrona",
@@ -642,6 +644,11 @@ export const strings: Strings = {
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body":
     "Nozaraina avy amin'ny bitchat. Tsy afaka manokatra azy ny Airhop.",
+  "chat.remote_media.tap_load": "Tsindrio hampiditra",
+  "chat.remote_media.loading": "Ampidirina…",
+  "chat.remote_media.failed": "Tsy nety niditra. Tsindrio hanandrana indray.",
+  "chat.remote_media.internet_off": "Maty ny aterineto",
+  "chat.remote_media.tor_paused": "Mijanona raha mandeha ny Tor",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Fakan-tsary",
@@ -759,6 +766,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Mandroso 5 segondra",
   "chat.media.image": "Sary",
   "chat.media.tap_load_photo": "Tsindrio hampiditra ny sary",
+  "chat.media.tap_load_voice": "Tsindrio hampiditra ny naoty feo",
   "chat.media.open_document": "Sokafy ny {name}",
   "chat.media.document": "antontan-taratasy",
   "chat.media.tap_load_video": "Tsindrio hampiditra ny horonan-tsary",
@@ -782,7 +790,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "Voasonia fa tsy voafono ny fanampiny ampielezana, ka ny fandefasana azy amin'ny vondrona manokana dia hamela azy hiharihary, nefa mijanona voafono ny lahatsoratra eto.",
   "media.blocked.group_voice":
-    "Tonga amin'ireo mpikambana ao amin'ny vondrona ao anatin'ny elanelana Bluetooth ny feo mivantana. Tsy misy olona avy amin'ity vondrona ity ao anatin'ny elanelana amin'izao fotoana izao.",
+    "Tonga amin'ireo mpikambana ao amin'ny vondrona ao anatin'ny elanelana Bluetooth ny feo mivantana. Tsy misy olona avy amin'ity vondrona ity ao anatin'ny elanelana amin'izao fotoana izao. Mila aterineto ny naoty feo ho an'ny vondrona.",
+  "media.blocked.group_voice_tor":
+    "Tonga amin'ireo mpikambana ao amin'ny vondrona ao anatin'ny elanelana Bluetooth ny feo mivantana. Tsy misy olona avy amin'ity vondrona ity ao anatin'ny elanelana amin'izao fotoana izao. Tsy afaka mandeha amin'ny aterineto ny naoty feo raha mandeha ny Tor.",
   "media.blocked.group_voice_off":
     "Mampiasa feo mivantana ny fitenenana ao anaty vondrona, ary maty izy io. Alefaso ao amin'ny Fandrindrana izy mba hahatongavana amin'ireo mpikambana ao anatin'ny elanelana Bluetooth.",
   "media.blocked.location_channel":

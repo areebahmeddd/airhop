@@ -589,11 +589,13 @@ export const strings = {
   "chat.thread.mention": "Mention {name}",
   "chat.thread.someone_talking": "{hold}. {name} is talking.",
   "chat.thread.attach_note":
-    "Files send over Bluetooth range only. Text and payments reach internet contacts; attachments do not.",
+    "Videos and files send over Bluetooth range only. Photos and voice notes also reach internet contacts while you’re online.",
   "chat.thread.media_securing":
     "Setting up encryption with them first. Try again in a moment.",
   "chat.thread.media_unsupported":
     "Their app cannot receive encrypted photos or voice notes, so this was not sent.",
+  "chat.thread.media_tor":
+    "Photos and voice notes can’t go over the internet while Tor is on.",
   "chat.thread.message_peer": "Message {name}",
   "chat.thread.send": "Send message",
   "chat.thread.group": "Group",
@@ -657,6 +659,11 @@ export const strings = {
   "chat.preview.reaction": "Reacted {emoji}",
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body": "Shared from bitchat. Airhop can’t open it.",
+  "chat.remote_media.tap_load": "Tap to load",
+  "chat.remote_media.loading": "Loading…",
+  "chat.remote_media.failed": "Couldn’t load. Tap to retry.",
+  "chat.remote_media.internet_off": "Internet is off",
+  "chat.remote_media.tor_paused": "Paused while Tor is on",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Camera",
@@ -773,6 +780,7 @@ export const strings = {
   "chat.media.voice_forward": "Forward 5 seconds",
   "chat.media.image": "Image",
   "chat.media.tap_load_photo": "Tap to load photo",
+  "chat.media.tap_load_voice": "Tap to load voice note",
   "chat.media.open_document": "Open {name}",
   "chat.media.document": "document",
   "chat.media.tap_load_video": "Tap to load video",
@@ -796,7 +804,9 @@ export const strings = {
   "media.blocked.private_group":
     "A broadcast attachment is signed but not encrypted, so sending one into a private group would put it in the clear while the text here stays encrypted.",
   "media.blocked.group_voice":
-    "Live voice reaches group members in Bluetooth range. Nobody from this group is in range right now.",
+    "Live voice reaches group members in Bluetooth range. Nobody from this group is in range right now. A voice note to a group needs the internet.",
+  "media.blocked.group_voice_tor":
+    "Live voice reaches group members in Bluetooth range. Nobody from this group is in range right now. A voice note can’t go over the internet while Tor is on.",
   "media.blocked.group_voice_off":
     "Talking in a group uses live voice, which is off. Turn it on in Settings to reach members in Bluetooth range.",
   "media.blocked.location_channel":

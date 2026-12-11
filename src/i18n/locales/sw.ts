@@ -565,11 +565,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Mtaje {name}",
   "chat.thread.someone_talking": "{hold}. {name} anazungumza.",
   "chat.thread.attach_note":
-    "Faili hutumwa ndani ya masafa ya Bluetooth pekee. Maandishi na malipo hufikia anwani kupitia intaneti; viambatisho havifiki.",
+    "Video na faili hutumwa ndani ya masafa ya Bluetooth pekee. Picha na noti za sauti pia huwafikia watu wa intaneti ukiwa mtandaoni.",
   "chat.thread.media_securing":
     "Kwanza muunganisho uliosimbwa nao unaandaliwa. Jaribu tena baada ya muda mfupi.",
   "chat.thread.media_unsupported":
     "Programu yao haiwezi kupokea picha wala noti za sauti zilizosimbwa, kwa hivyo hii haikutumwa.",
+  "chat.thread.media_tor":
+    "Picha na noti za sauti haziwezi kwenda kupitia intaneti wakati Tor imewashwa.",
   "chat.thread.message_peer": "Mtumie ujumbe {name}",
   "chat.thread.send": "Tuma ujumbe",
   "chat.thread.group": "Kikundi",
@@ -635,6 +637,11 @@ export const strings: Strings = {
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body":
     "Imeshirikiwa kutoka bitchat. Airhop haiwezi kuifungua.",
+  "chat.remote_media.tap_load": "Gusa ili kupakia",
+  "chat.remote_media.loading": "Inapakia…",
+  "chat.remote_media.failed": "Imeshindwa kupakia. Gusa ili kujaribu tena.",
+  "chat.remote_media.internet_off": "Intaneti imezimwa",
+  "chat.remote_media.tor_paused": "Imesitishwa wakati Tor imewashwa",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -750,6 +757,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Songa mbele sekunde 5",
   "chat.media.image": "Picha",
   "chat.media.tap_load_photo": "Gusa ili kupakia picha",
+  "chat.media.tap_load_voice": "Gusa ili kupakia noti ya sauti",
   "chat.media.open_document": "Fungua {name}",
   "chat.media.document": "hati",
   "chat.media.tap_load_video": "Gusa ili kupakia video",
@@ -773,7 +781,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "Kiambatisho cha matangazo hutiwa saini lakini hakisimbwi, kwa hivyo kukituma kwenye kikundi cha faragha kungekiweka wazi ilhali maandishi hapa yanabaki yakiwa yamesimbwa.",
   "media.blocked.group_voice":
-    "Sauti ya moja kwa moja huwafikia wanachama wa kikundi walio ndani ya masafa ya Bluetooth. Hakuna mtu wa kikundi hiki aliye ndani ya masafa sasa hivi.",
+    "Sauti ya moja kwa moja huwafikia wanachama wa kikundi walio ndani ya masafa ya Bluetooth. Hakuna mtu wa kikundi hiki aliye ndani ya masafa sasa hivi. Noti ya sauti kwa kikundi inahitaji intaneti.",
+  "media.blocked.group_voice_tor":
+    "Sauti ya moja kwa moja huwafikia wanachama wa kikundi walio ndani ya masafa ya Bluetooth. Hakuna mtu wa kikundi hiki aliye ndani ya masafa sasa hivi. Noti ya sauti haiwezi kwenda kupitia intaneti wakati Tor imewashwa.",
   "media.blocked.group_voice_off":
     "Kuzungumza kwenye kikundi hutumia sauti ya moja kwa moja, ambayo imezimwa. Iwashe kwenye Mipangilio ili kuwafikia wanachama walio ndani ya masafa ya Bluetooth.",
   "media.blocked.location_channel":

@@ -411,7 +411,7 @@ A "gateway" device can bridge the BLE mesh to the Nostr internet:
 - Sender authentication required: files from unverified/unknown peers are dropped.
 - **Gossip sync**: image transfer progress tracked and sync-able for 15 minutes.
 - **Couriers carry text only** (16 KiB courier envelope cap); images cannot be physically relayed.
-- Nostr path: bitchat-ios uploads the file, encrypted, to a Blossom media server and sends a `[bitchat-media:v1:...]` marker in its place. Groups carry it; a one-to-one DM over Nostr refuses it, since the marker runs past the 255-byte cap on DM content. bitchat-android sends no media over Nostr.
+- Nostr path: bitchat-ios uploads the file, encrypted, to a Blossom media server and sends a `[bitchat-media:v1:...]` marker in its place. Groups carry it, and a one-to-one DM over Nostr carries a marker past the 255-byte DM cap as extended content (`0x02`, PROTOCOLS section 6.2), which Airhop decodes and bitchat-android refuses. bitchat-android sends no media over Nostr. Airhop sends and opens photos and voice notes this way, under bitchat-ios's rules (ARCHITECTURE.md, "Attachments").
 
 ### 8.2 Audio / Voice Notes
 
@@ -774,7 +774,7 @@ Triple-tap the app logo and confirm the dialog -> **erases**:
 | -------------------------------------- | -------- | ----------------------------------------------------------------------- |
 | **No video calling**                   | High     | Architecturally infeasible over BLE; would require internet path        |
 | **Courier envelopes = text only**      | Medium   | 16 KiB cap; images cannot be physically relayed                         |
-| **No media in Nostr DMs**              | Medium   | Media rides Nostr only in bitchat-ios groups, as Blossom uploads        |
+| **No media over Nostr on Android**     | Medium   | bitchat-android sends no Blossom media; bitchat-ios and Airhop do       |
 | **Courier forward secrecy is partial** | Medium   | Prekey sealing on bitchat-ios only, static-key Noise X without a bundle |
 | **No offline geohash channels**        | Design   | Geohash = Nostr only; no BLE geohash broadcast                          |
 | **Wi-Fi Aware (Android)**              | Low      | Off unless enabled in debug settings; none on iOS                       |

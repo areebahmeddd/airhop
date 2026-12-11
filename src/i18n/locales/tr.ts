@@ -560,11 +560,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} kişisinden söz et",
   "chat.thread.someone_talking": "{hold}. {name} konuşuyor.",
   "chat.thread.attach_note":
-    "Dosyalar yalnızca Bluetooth menzilinde gider. Metin ve ödemeler internetteki kişilere ulaşır; ekler ulaşmaz.",
+    "Videolar ve dosyalar yalnızca Bluetooth menzilinde gider. Fotoğraflar ve sesli notlar, çevrimiçiyken internet kişilerine de ulaşır.",
   "chat.thread.media_securing":
     "Önce onlarla şifreleme kuruluyor. Birazdan yeniden dene.",
   "chat.thread.media_unsupported":
     "Uygulamaları şifreli fotoğraf veya sesli not alamıyor, bu yüzden bu gönderilmedi.",
+  "chat.thread.media_tor":
+    "Tor açıkken fotoğraflar ve sesli notlar internet üzerinden gidemez.",
   "chat.thread.message_peer": "{name} kişisine yaz",
   "chat.thread.send": "Mesaj gönder",
   "chat.thread.group": "Grup",
@@ -629,6 +631,11 @@ export const strings: Strings = {
   "chat.preview.reaction": "{emoji} ile tepki verdi",
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body": "bitchat üzerinden paylaşıldı. Airhop bunu açamaz.",
+  "chat.remote_media.tap_load": "Yüklemek için dokun",
+  "chat.remote_media.loading": "Yükleniyor…",
+  "chat.remote_media.failed": "Yüklenemedi. Yeniden denemek için dokun.",
+  "chat.remote_media.internet_off": "İnternet kapalı",
+  "chat.remote_media.tor_paused": "Tor açıkken duraklatıldı",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -743,6 +750,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 saniye ileri",
   "chat.media.image": "Görüntü",
   "chat.media.tap_load_photo": "Fotoğrafı yüklemek için dokun",
+  "chat.media.tap_load_voice": "Sesli notu yüklemek için dokun",
   "chat.media.open_document": "{name} dosyasını aç",
   "chat.media.document": "belge",
   "chat.media.tap_load_video": "Videoyu yüklemek için dokun",
@@ -766,7 +774,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "Yayınlanan bir ek imzalanır ama şifrelenmez, bu yüzden onu özel bir gruba göndermek açıkta bırakırdı; buradaki metin ise şifreli kalır.",
   "media.blocked.group_voice":
-    "Canlı ses, Bluetooth menzilindeki grup üyelerine ulaşır. Şu anda bu gruptan kimse menzilde değil.",
+    "Canlı ses, Bluetooth menzilindeki grup üyelerine ulaşır. Şu anda bu gruptan kimse menzilde değil. Bir gruba sesli not göndermek için internet gerekir.",
+  "media.blocked.group_voice_tor":
+    "Canlı ses, Bluetooth menzilindeki grup üyelerine ulaşır. Şu anda bu gruptan kimse menzilde değil. Tor açıkken sesli not internet üzerinden gidemez.",
   "media.blocked.group_voice_off":
     "Grupta konuşmak canlı sesi kullanır ve bu kapalı. Bluetooth menzilindeki üyelere ulaşmak için Ayarlar'dan aç.",
   "media.blocked.location_channel":

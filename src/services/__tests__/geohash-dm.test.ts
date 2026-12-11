@@ -6,12 +6,13 @@ import { decodePacket } from "@core/mesh/wire/packet-codec";
 import {
   decodeBitchatEnvelope,
   encodeBitchatAckEnvelope,
+  encodeBitchatDmEnvelope,
 } from "@core/nostr/bitchat-envelope";
 import {
   deriveGeohashIdentity,
   deriveGeohashSeed,
 } from "@core/nostr/geohash-identity";
-import { unwrapDm } from "@core/nostr/gift-wrap";
+import { unwrapDm, wrapDm } from "@core/nostr/gift-wrap";
 import type { NostrClient } from "@core/nostr/nostr-client";
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { useChatStore } from "@store/chat-store";
@@ -268,6 +269,59 @@ describe("geohash DM", () => {
 
     // One read receipt, for the message still on this phone.
     expect(bobPublished).toHaveLength(3);
+  });
+
+  // One key writing to two of Bob's cells lands in one thread. A receipt from
+  // the other cell would tell the sender both cells are Bob.
+  it("sends each read receipt from the cell its message was sent to", () => {
+    useChatStore.getState().clearAll();
+    const bobPublished: { content: string; pubkey: string }[] = [];
+    const bobSigning = ed25519.utils.randomSecretKey();
+    const bob = new GeohashChannelService(
+      mockClient(bobPublished),
+      bobSigning,
+      "bob",
+    );
+    const OTHER = "u4pruz";
+    const bobCellOf = (geohash: string) =>
+      deriveGeohashIdentity(deriveGeohashSeed(bobSigning), geohash);
+    const sender = deriveGeohashIdentity(
+      deriveGeohashSeed(ed25519.utils.randomSecretKey()),
+      GEOHASH,
+    );
+    const receive = (
+      bob as unknown as { handleGeoDm: (e: unknown, g: string) => void }
+    ).handleGeoDm.bind(bob);
+    for (const [id, geohash] of [
+      ["m-here", GEOHASH],
+      ["m-there", OTHER],
+    ]) {
+      const envelope = encodeBitchatDmEnvelope(null, null, id, "hi")!;
+      const { event } = wrapDm(
+        envelope,
+        sender.privKey,
+        bobCellOf(geohash).pubKeyHex,
+      );
+      receive(event, geohash);
+    }
+    bobPublished.length = 0;
+
+    bob.sendGeoReadReceipts(sender.pubKeyHex);
+
+    const signers = bobPublished.map((wrap) => {
+      const dm = unwrapDm(
+        wrap as never,
+        sender.privKey,
+        Number.POSITIVE_INFINITY,
+      );
+      const env = decodeBitchatEnvelope(dm.content)!;
+      expect(env.type).toBe(NoisePayloadType.READ_RECEIPT);
+      return [env.messageID, dm.senderPubkey];
+    });
+    expect(Object.fromEntries(signers)).toEqual({
+      "m-here": bobCellOf(GEOHASH).pubKeyHex,
+      "m-there": bobCellOf(OTHER).pubKeyHex,
+    });
   });
 });
 

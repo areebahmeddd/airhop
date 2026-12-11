@@ -795,12 +795,12 @@ export default function ArchitecturePage() {
               <p>
                 When there is internet, small signed events go through public relays, and Tor can
                 sit in front of them. Relays carry DMs, private rooms and location channel traffic,
-                but never files. The usual workaround is to upload the file to an HTTP host and post
-                a link, and that host is a central server that can log, throttle or remove your
-                files, which is what this project exists to avoid. So attachments travel over
-                Bluetooth, LAN or Wi-Fi Aware, or they do not travel. A file a bitchat phone shares
-                through such a host, over Blossom, shows as a card saying what arrived, and Airhop
-                never fetches, decrypts or uploads it.
+                but never files. A photo or voice note for someone out of range, or a voice note to
+                a group, goes as bitchat sends one, over{" "}
+                <TextLink href="https://github.com/hzrd149/blossom">Blossom</TextLink>: encrypted on
+                the phone under a key of its own, uploaded to a public media server, and pointed at
+                by a message that carries the key and the digests the recipient checks. Videos and
+                other files travel over Bluetooth, LAN or Wi-Fi Aware, or they do not travel.
               </p>
 
               <h3 className="text-ink pt-2 text-base font-bold">Courier</h3>

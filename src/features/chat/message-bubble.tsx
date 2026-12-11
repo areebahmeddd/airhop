@@ -8,7 +8,8 @@
 
 import { isVideoNoteName } from "@core/mesh/wire/file-packet";
 import {
-  parseRemoteMediaMarker,
+  hasRemoteMediaMarkerPrefix,
+  parseRemoteMediaDescriptor,
   parseReply,
   type AggregatedReaction,
 } from "@core/mesh/wire/message-interaction";
@@ -166,9 +167,12 @@ interface Props {
   onReact?: (item: ChatMessage, emoji: string) => void;
   // Goes to the message a reply quotes.
   onPressQuote?: (item: ChatMessage) => void;
-  // Whether a shared bitchat file draws as a card. Only where the thread is
-  // private: in a public room the marker stays the text it is.
-  showRemoteMedia?: boolean;
+  // Whether a remote media marker draws as a card, and whether it loads on
+  // sight or waits for a tap. Only where the thread is private: in a public
+  // room the marker stays the text it is.
+  remoteMediaLoad?: "auto" | "tap";
+  // A shared file loaded by a tap on its card.
+  onRemoteMediaLoaded?: (item: ChatMessage) => void;
 }
 
 function MessageBubble({
@@ -194,7 +198,8 @@ function MessageBubble({
   reactions,
   onReact,
   onPressQuote,
-  showRemoteMedia,
+  remoteMediaLoad,
+  onRemoteMediaLoaded,
 }: Props): React.JSX.Element {
   const T = useT();
   const Colors = useThemeColors();
@@ -227,9 +232,17 @@ function MessageBubble({
       : parseReply(item.text);
   const shownText = reply !== null ? reply.body : messageText(item);
   const remoteMedia =
-    showRemoteMedia === true && item.systemKey === undefined
-      ? parseRemoteMediaMarker(shownText)
+    remoteMediaLoad !== undefined && item.systemKey === undefined
+      ? parseRemoteMediaDescriptor(shownText)
       : null;
+  // A marker this side cannot read still carries a key, so it is never shown
+  // as text.
+  const bodyText =
+    remoteMediaLoad !== undefined &&
+    remoteMedia === null &&
+    hasRemoteMediaMarkerPrefix(shownText)
+      ? T("chat.remote_media.body")
+      : shownText;
   const quotePress =
     selecting === true
       ? handleToggle
@@ -280,7 +293,7 @@ function MessageBubble({
       !isPureToken &&
       pin === undefined &&
       remoteMedia === null
-        ? findMessageLinks(shownText, MAX_LINK_ACTIONS)
+        ? findMessageLinks(bodyText, MAX_LINK_ACTIONS)
         : [];
     const actions: ScreenReaderAction[] = [
       ...content,
@@ -328,7 +341,7 @@ function MessageBubble({
   // quote first.
   function spokenBody(): string {
     const body =
-      (remoteMedia === null ? shownText : "") ||
+      (remoteMedia === null ? bodyText : "") ||
       messagePreviewText(item) ||
       T("chat.bubble.attachment");
     return reply === null
@@ -570,8 +583,17 @@ function MessageBubble({
               />
             )}
 
-            {remoteMedia !== null && (
-              <RemoteMediaCard media={remoteMedia} isMine={item.isMine} />
+            {remoteMedia !== null && item.attachment === undefined && (
+              <RemoteMediaCard
+                media={remoteMedia}
+                channel={item.channel}
+                messageId={item.id}
+                isMine={item.isMine}
+                autoLoad={remoteMediaLoad === "auto"}
+                onLoadedByTap={() => onRemoteMediaLoaded?.(item)}
+                onLongPress={handleLongPress}
+                onSelect={selecting === true ? handleToggle : undefined}
+              />
             )}
 
             {item.text.length > 0 &&
@@ -584,11 +606,11 @@ function MessageBubble({
                     item.isMine
                       ? styles.messageTextMine
                       : styles.messageTextTheirs,
-                    { textAlign: contentTextAlign(shownText) },
+                    { textAlign: contentTextAlign(bodyText) },
                   ]}
                 >
                   {renderMessageText(
-                    shownText,
+                    bodyText,
                     item.isMine
                       ? styles.messageMentionMine
                       : styles.messageMentionTheirs,
@@ -1035,6 +1057,6 @@ export default React.memo(
     prev.onPressQuote === next.onPressQuote &&
     prev.selecting === next.selecting &&
     prev.selected === next.selected &&
-    prev.showRemoteMedia === next.showRemoteMedia &&
+    prev.remoteMediaLoad === next.remoteMediaLoad &&
     sameReactions(prev.reactions, next.reactions),
 );

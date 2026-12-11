@@ -576,11 +576,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} erwähnen",
   "chat.thread.someone_talking": "{hold}. {name} spricht gerade.",
   "chat.thread.attach_note":
-    "Dateien gehen nur in Bluetooth-Reichweite raus. Text und Zahlungen erreichen Internetkontakte, Anhänge nicht.",
+    "Videos und Dateien gehen nur in Bluetooth-Reichweite raus. Fotos und Sprachnachrichten erreichen Internetkontakte auch, solange du online bist.",
   "chat.thread.media_securing":
     "Die Verschlüsselung mit der Person wird noch eingerichtet. Versuche es gleich noch einmal.",
   "chat.thread.media_unsupported":
     "Die App der Person kann keine verschlüsselten Fotos oder Sprachnotizen empfangen, deshalb wurde das nicht gesendet.",
+  "chat.thread.media_tor":
+    "Fotos und Sprachnachrichten gehen nicht übers Internet, solange Tor an ist.",
   "chat.thread.message_peer": "{name} schreiben",
   "chat.thread.send": "Nachricht senden",
   "chat.thread.group": "Gruppe",
@@ -645,6 +647,11 @@ export const strings: Strings = {
   "chat.preview.reaction": "Hat mit {emoji} reagiert",
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body": "Aus bitchat geteilt. Airhop kann es nicht öffnen.",
+  "chat.remote_media.tap_load": "Tippen zum Laden",
+  "chat.remote_media.loading": "Wird geladen…",
+  "chat.remote_media.failed": "Laden fehlgeschlagen. Zum Wiederholen tippen.",
+  "chat.remote_media.internet_off": "Internet ist aus",
+  "chat.remote_media.tor_paused": "Pausiert, solange Tor an ist",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -763,6 +770,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 Sekunden vor",
   "chat.media.image": "Bild",
   "chat.media.tap_load_photo": "Tippen, um das Foto zu laden",
+  "chat.media.tap_load_voice": "Tippen, um die Sprachnotiz zu laden",
   "chat.media.open_document": "{name} öffnen",
   "chat.media.document": "Dokument",
   "chat.media.tap_load_video": "Tippen, um das Video zu laden",
@@ -786,7 +794,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "Ein gesendeter Anhang ist signiert, aber nicht verschlüsselt. In eine private Gruppe geschickt läge er also offen, während der Text hier verschlüsselt bleibt.",
   "media.blocked.group_voice":
-    "Live-Sprache erreicht Gruppenmitglieder in Bluetooth-Reichweite. Gerade ist niemand aus dieser Gruppe in Reichweite.",
+    "Live-Sprache erreicht Gruppenmitglieder in Bluetooth-Reichweite. Gerade ist niemand aus dieser Gruppe in Reichweite. Eine Sprachnachricht an eine Gruppe braucht das Internet.",
+  "media.blocked.group_voice_tor":
+    "Live-Sprache erreicht Gruppenmitglieder in Bluetooth-Reichweite. Gerade ist niemand aus dieser Gruppe in Reichweite. Eine Sprachnachricht geht nicht übers Internet, solange Tor an ist.",
   "media.blocked.group_voice_off":
     "Sprechen in einer Gruppe nutzt Live-Sprache, und die ist aus. Schalte sie in den Einstellungen ein, um Mitglieder in Bluetooth-Reichweite zu erreichen.",
   "media.blocked.location_channel":

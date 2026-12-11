@@ -565,11 +565,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Mencionar {name}",
   "chat.thread.someone_talking": "{hold}. {name} está falando.",
   "chat.thread.attach_note":
-    "Arquivos só saem dentro do alcance do Bluetooth. Texto e pagamentos alcançam contatos pela internet; anexos não.",
+    "Vídeos e arquivos só saem dentro do alcance do Bluetooth. Fotos e notas de voz também chegam a contatos pela internet enquanto você estiver online.",
   "chat.thread.media_securing":
     "Configurando a criptografia com a pessoa primeiro. Tente de novo daqui a pouco.",
   "chat.thread.media_unsupported":
     "O app da pessoa não recebe fotos nem notas de voz criptografadas, então isto não foi enviado.",
+  "chat.thread.media_tor":
+    "Fotos e notas de voz não podem ir pela internet enquanto o Tor está ligado.",
   "chat.thread.message_peer": "Escrever para {name}",
   "chat.thread.send": "Enviar a mensagem",
   "chat.thread.group": "Grupo",
@@ -636,6 +638,11 @@ export const strings: Strings = {
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body":
     "Compartilhado do bitchat. O Airhop não consegue abrir.",
+  "chat.remote_media.tap_load": "Toque para carregar",
+  "chat.remote_media.loading": "Carregando…",
+  "chat.remote_media.failed": "Falha ao carregar. Toque para tentar de novo.",
+  "chat.remote_media.internet_off": "Internet desligada",
+  "chat.remote_media.tor_paused": "Pausado enquanto o Tor está ligado",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Câmera",
@@ -752,6 +759,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Avançar 5 segundos",
   "chat.media.image": "Imagem",
   "chat.media.tap_load_photo": "Toque para carregar a foto",
+  "chat.media.tap_load_voice": "Toque para carregar a nota de voz",
   "chat.media.open_document": "Abrir {name}",
   "chat.media.document": "documento",
   "chat.media.tap_load_video": "Toque para carregar o vídeo",
@@ -775,7 +783,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "Um anexo de difusão é assinado mas não é criptografado, então mandá-lo para um grupo privado o deixaria aberto enquanto o texto daqui continua criptografado.",
   "media.blocked.group_voice":
-    "A voz ao vivo chega aos membros do grupo no alcance do Bluetooth. Ninguém deste grupo está no alcance agora.",
+    "A voz ao vivo chega aos membros do grupo no alcance do Bluetooth. Ninguém deste grupo está no alcance agora. Uma nota de voz para um grupo precisa de internet.",
+  "media.blocked.group_voice_tor":
+    "A voz ao vivo chega aos membros do grupo no alcance do Bluetooth. Ninguém deste grupo está no alcance agora. Uma nota de voz não pode ir pela internet enquanto o Tor está ligado.",
   "media.blocked.group_voice_off":
     "Falar em um grupo usa a voz ao vivo, que está desligada. Ative-a nas Configurações para alcançar os membros no alcance do Bluetooth.",
   "media.blocked.location_channel":

@@ -339,8 +339,10 @@ export default function GeneralScreen({ onBack }: Props): React.JSX.Element {
               onPress={() => setShowRetentionSheet(true)}
             />
             <GroupDivider />
-            {/* Not a download switch: media arrives as one packet and is on
-                disk already. This only decides whether it waits behind a tap. */}
+            {/* Media from the mesh is on disk already, so this decides only
+                whether it waits behind a tap. A file on a Blossom server is
+                fetched on sight only with this on, and only from a verified
+                contact or a group. */}
             <SettingRow
               id="show-media"
               icon="eye"

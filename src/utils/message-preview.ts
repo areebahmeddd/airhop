@@ -48,7 +48,8 @@ function attachmentPreviewKey(
   }
 }
 
-// A Blossom file bitchat shared reads as what it is. Nothing here opens one.
+// A file shared through a Blossom server reads as what it is. Nothing here
+// opens one.
 const REMOTE_MEDIA_PREVIEW: Record<RemoteMediaKind, TranslationKey> = {
   image: "transfer.kind.photo_preview",
   audio: "transfer.kind.voice_preview",

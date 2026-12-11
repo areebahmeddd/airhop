@@ -548,11 +548,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} 언급하기",
   "chat.thread.someone_talking": "{hold}. {name}이(가) 말하는 중입니다.",
   "chat.thread.attach_note":
-    "파일은 블루투스 범위 안에서만 전송됩니다. 텍스트와 결제는 인터넷 연락처에도 닿지만 첨부 파일은 닿지 않습니다.",
+    "동영상과 파일은 블루투스 범위 안에서만 전송됩니다. 사진과 음성 메모는 온라인일 때 인터넷 연락처에도 전달됩니다.",
   "chat.thread.media_securing":
     "먼저 상대와 암호화를 설정하고 있습니다. 잠시 후 다시 시도하세요.",
   "chat.thread.media_unsupported":
     "상대방 앱이 암호화된 사진이나 음성 메모를 받을 수 없어 보내지 않았습니다.",
+  "chat.thread.media_tor":
+    "Tor가 켜져 있는 동안에는 사진과 음성 메모를 인터넷으로 보낼 수 없습니다.",
   "chat.thread.message_peer": "{name}에게 메시지 보내기",
   "chat.thread.send": "메시지 보내기",
   "chat.thread.group": "그룹",
@@ -616,6 +618,11 @@ export const strings: Strings = {
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body":
     "bitchat에서 공유되었습니다. Airhop에서는 열 수 없습니다.",
+  "chat.remote_media.tap_load": "탭하여 불러오기",
+  "chat.remote_media.loading": "불러오는 중…",
+  "chat.remote_media.failed": "불러오지 못했습니다. 탭하여 다시 시도하세요.",
+  "chat.remote_media.internet_off": "인터넷이 꺼져 있습니다",
+  "chat.remote_media.tor_paused": "Tor가 켜져 있는 동안 일시 중지됨",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "카메라",
@@ -731,6 +738,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5초 앞으로",
   "chat.media.image": "이미지",
   "chat.media.tap_load_photo": "탭하여 사진 불러오기",
+  "chat.media.tap_load_voice": "탭하여 음성 메모 불러오기",
   "chat.media.open_document": "{name} 열기",
   "chat.media.document": "문서",
   "chat.media.tap_load_video": "탭하여 동영상 불러오기",
@@ -753,7 +761,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "브로드캐스트 첨부 파일은 서명은 되지만 암호화되지 않습니다. 비공개 그룹으로 보내면 여기 텍스트는 암호화된 채로 남는데 첨부 파일만 그대로 노출됩니다.",
   "media.blocked.group_voice":
-    "실시간 음성은 블루투스 범위 안에 있는 그룹 멤버에게 전달됩니다. 지금은 이 그룹의 누구도 범위 안에 없습니다.",
+    "실시간 음성은 블루투스 범위 안에 있는 그룹 멤버에게 전달됩니다. 지금은 이 그룹의 누구도 범위 안에 없습니다. 그룹에 음성 메모를 보내려면 인터넷이 필요합니다.",
+  "media.blocked.group_voice_tor":
+    "실시간 음성은 블루투스 범위 안에 있는 그룹 멤버에게 전달됩니다. 지금은 이 그룹의 누구도 범위 안에 없습니다. Tor가 켜져 있는 동안에는 음성 메모를 인터넷으로 보낼 수 없습니다.",
   "media.blocked.group_voice_off":
     "그룹에서 말하려면 실시간 음성이 필요한데, 지금 꺼져 있습니다. 블루투스 범위 안의 멤버에게 닿으려면 설정에서 켜세요.",
   "media.blocked.location_channel":

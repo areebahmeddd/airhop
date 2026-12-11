@@ -526,10 +526,11 @@ export const strings: Strings = {
   "chat.thread.mention": "กล่าวถึง {name}",
   "chat.thread.someone_talking": "{hold} {name} กำลังพูดอยู่",
   "chat.thread.attach_note":
-    "ไฟล์ส่งได้ในระยะบลูทูธเท่านั้น ข้อความตัวอักษรและการชำระเงินไปถึงผู้ติดต่อทางอินเทอร์เน็ตได้ แต่ไฟล์แนบไปไม่ถึง",
+    "วิดีโอและไฟล์ส่งได้เฉพาะในระยะบลูทูธ ส่วนรูปภาพและข้อความเสียงจะถึงผู้ติดต่อทางอินเทอร์เน็ตด้วยขณะที่คุณออนไลน์",
   "chat.thread.media_securing": "กำลังตั้งค่าการเข้ารหัสกับพวกเขาก่อน ลองอีกครั้งในอีกสักครู่",
   "chat.thread.media_unsupported":
     "แอปของพวกเขารับรูปภาพหรือข้อความเสียงที่เข้ารหัสไม่ได้ จึงไม่ได้ส่งรายการนี้",
+  "chat.thread.media_tor": "รูปภาพและข้อความเสียงส่งผ่านอินเทอร์เน็ตไม่ได้ขณะเปิด Tor",
   "chat.thread.message_peer": "ส่งข้อความถึง {name}",
   "chat.thread.send": "ส่งข้อความ",
   "chat.thread.group": "กลุ่ม",
@@ -590,6 +591,11 @@ export const strings: Strings = {
   "chat.preview.reaction": "แสดงความรู้สึก {emoji}",
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body": "แชร์มาจาก bitchat ซึ่ง Airhop เปิดไม่ได้",
+  "chat.remote_media.tap_load": "แตะเพื่อโหลด",
+  "chat.remote_media.loading": "กำลังโหลด…",
+  "chat.remote_media.failed": "โหลดไม่สำเร็จ แตะเพื่อลองใหม่",
+  "chat.remote_media.internet_off": "อินเทอร์เน็ตปิดอยู่",
+  "chat.remote_media.tor_paused": "หยุดไว้ขณะเปิด Tor",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "กล้อง",
@@ -699,6 +705,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "ข้ามไป 5 วินาที",
   "chat.media.image": "รูปภาพ",
   "chat.media.tap_load_photo": "แตะเพื่อโหลดรูปภาพ",
+  "chat.media.tap_load_voice": "แตะเพื่อโหลดข้อความเสียง",
   "chat.media.open_document": "เปิด {name}",
   "chat.media.document": "เอกสาร",
   "chat.media.tap_load_video": "แตะเพื่อโหลดวิดีโอ",
@@ -720,7 +727,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "ไฟล์แนบแบบบรอดแคสต์มีลายเซ็นแต่ไม่ได้เข้ารหัส การส่งเข้ากลุ่มส่วนตัวจึงทำให้ไฟล์นั้นเปิดเผย ในขณะที่ข้อความตัวอักษรที่นี่ยังคงเข้ารหัสอยู่",
   "media.blocked.group_voice":
-    "เสียงสดจะไปถึงสมาชิกกลุ่มที่อยู่ในระยะบลูทูธ ตอนนี้ไม่มีใครจากกลุ่มนี้อยู่ในระยะ",
+    "เสียงสดจะไปถึงสมาชิกกลุ่มที่อยู่ในระยะบลูทูธ ตอนนี้ไม่มีใครจากกลุ่มนี้อยู่ในระยะ ข้อความเสียงถึงกลุ่มต้องใช้อินเทอร์เน็ต",
+  "media.blocked.group_voice_tor":
+    "เสียงสดจะไปถึงสมาชิกกลุ่มที่อยู่ในระยะบลูทูธ ตอนนี้ไม่มีใครจากกลุ่มนี้อยู่ในระยะ ข้อความเสียงส่งผ่านอินเทอร์เน็ตไม่ได้ขณะเปิด Tor",
   "media.blocked.group_voice_off":
     "การพูดในกลุ่มใช้เสียงสด ซึ่งปิดอยู่ เปิดได้ในการตั้งค่าเพื่อให้ถึงสมาชิกที่อยู่ในระยะบลูทูธ",
   "media.blocked.location_channel":

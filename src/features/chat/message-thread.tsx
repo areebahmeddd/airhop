@@ -21,6 +21,7 @@ import {
 import {
   encodeReaction,
   encodeReply,
+  parseRemoteMediaDescriptor,
   parseReply,
 } from "@core/mesh/wire/message-interaction";
 import { PRIVATE_MESSAGE_MAX_CONTENT_BYTES } from "@core/mesh/wire/noise-payload";
@@ -68,6 +69,7 @@ import {
 import {
   AttachmentTooLargeError,
   sizeLabel,
+  type AttachmentMeta,
 } from "@services/file-transfer-service";
 import {
   isGeoChannel,
@@ -80,10 +82,16 @@ import type { FinishedLiveVideo } from "@services/live-video-sender";
 import { hasLocationPermission } from "@services/location-service";
 import { getMeshService } from "@services/mesh-service";
 import { transmitMessage } from "@services/message-send";
+import { remoteMediaNetworkBlock } from "@services/network-gate";
 import {
   receiveTrustingMint,
   reportWalletError,
 } from "@services/payment-router";
+import { loadRemoteMedia } from "@services/remote-media-fetch";
+import {
+  sendRemoteMedia,
+  sendsMediaRemotely,
+} from "@services/remote-media-send";
 import { turnOnLocation } from "@services/turn-on-location";
 import {
   cancelVideoPreparation,
@@ -108,7 +116,7 @@ import {
   type ChatMessage,
 } from "@store/chat-store";
 import { loadDraft, saveDraft } from "@store/composer-drafts";
-import { useContactsStore } from "@store/contacts-store";
+import { isVerified, useContactsStore } from "@store/contacts-store";
 import { groupChannel, useGroupStore } from "@store/group-store";
 import { locationOffBanner, useMeshStateStore } from "@store/mesh-state-store";
 import { isPerson, isPresent, usePeerStore } from "@store/peer-store";
@@ -1892,10 +1900,11 @@ export default function MessageThread({
   // permissions); here we just re-resolve the cell when the channel opens, in
   // case the user has moved. No-op without permission.
   const isGeo = isGeoChannel(channel);
-  // Media (photos, files, voice) rides BLE only, so it is offered only where it
-  // can actually deliver: the Bluetooth mesh channel and direct mesh DMs. Off in
-  // location/teleported cells (Nostr-scoped) and private channels/groups
-  // (encrypted text; media would broadcast in the clear). Matches bitchat.
+  // Media is offered only where it can deliver: the Bluetooth mesh channel and
+  // mesh DMs, where a photo or voice note for a peer out of range goes through
+  // a Blossom server. Off in location/teleported cells (Nostr-scoped) and
+  // private channels/groups, whose posts carry no file (a group's voice note
+  // is the mic's, below). Matches bitchat.
   // Never toward a relay node, which opens nothing it is sent: every
   // attachment (ecash, location and live video included) and voice go with it.
   const mediaAllowed = canSendMedia(channel) && !dmWithRelay;
@@ -2155,6 +2164,11 @@ export default function MessageThread({
   // it queues hopefully for a week and then fails. See the notice below.
   const dmContactNoise = useContactsStore((s) =>
     dmPeerID !== null ? s.contacts[dmPeerID]?.noisePubKeyHex : undefined,
+  );
+  // Whose remote media loads on sight, as bitchat-ios decides it: a verified
+  // contact's, and a group's.
+  const remoteMediaTrusted = useContactsStore(
+    (s) => isGroup || (dmPeerID !== null && isVerified(s.contacts[dmPeerID])),
   );
   // Heard their announce this session, so the registry holds their keys even if
   // no contact record does.
@@ -2554,6 +2568,7 @@ export default function MessageThread({
     | "media-far"
     | "media-securing"
     | "media-unsupported"
+    | "media-tor"
     | null
   >(null);
   // Brief confirmation pill. Separate from dmStatus: that strip explains why a
@@ -3141,7 +3156,8 @@ export default function MessageThread({
       | "group-queued"
       | "media-far"
       | "media-securing"
-      | "media-unsupported",
+      | "media-unsupported"
+      | "media-tor",
   ): void {
     if (dmStatusTimerRef.current) clearTimeout(dmStatusTimerRef.current);
     setDmStatus(kind);
@@ -3240,10 +3256,22 @@ export default function MessageThread({
 
   // An attachment refused before it started. A DM one needs a direct link and
   // a session to seal it under, which the refusal has just started to open, or
-  // a peer whose app reads sealed files at all.
-  function showMediaRefusedStatus(targetChannel: string): void {
+  // a peer whose app reads sealed files at all. A photo or voice note that
+  // would have gone through a Blossom server but for Tor says that instead.
+  function showMediaRefusedStatus(
+    targetChannel: string,
+    type?: AttachmentMeta["type"],
+  ): void {
     if (!targetChannel.startsWith("dm:")) {
       showNoReachStatus();
+      return;
+    }
+    if (
+      type !== undefined &&
+      remoteMediaNetworkBlock() === "tor" &&
+      getMeshService()?.sendsMediaRemotely(targetChannel, type) === true
+    ) {
+      showStatus("media-tor");
       return;
     }
     const reason =
@@ -3366,29 +3394,15 @@ export default function MessageThread({
       void (async () => {
         try {
           const bytes = await new FileSystem.File(att.uri).bytes();
-          const reached = service.sendAttachment(
-            item.channel,
-            bytes,
-            {
-              type: att.type,
-              name: att.name ?? "",
-              mimeType: att.mimeType ?? "",
-              durationMs: att.durationMs ?? 0,
-              // The caption lives on the message text. Without it a retried
-              // photo would arrive stripped of the words that went with it.
-              caption: item.text || undefined,
-            },
-            // Same rule as a first send: the outcome is known when the radio has
-            // taken every fragment, not when the transfer is queued.
-            (delivered) => {
-              setStatus(item.channel, item.id, delivered ? "sent" : "failed");
-              if (delivered) sendCaptionForBitchat(item.channel, item.text);
-            },
-          );
-          if (!reached) {
-            setStatus(item.channel, item.id, "failed");
-            showMediaRefusedStatus(item.channel);
-          }
+          await deliverAttachment(item.channel, item.id, bytes, {
+            type: att.type,
+            name: att.name ?? "",
+            mimeType: att.mimeType ?? "",
+            durationMs: att.durationMs ?? 0,
+            // The caption lives on the message text. Without it a retried
+            // photo would arrive stripped of the words that went with it.
+            caption: item.text || undefined,
+          });
         } catch {
           setStatus(item.channel, item.id, "failed");
         }
@@ -3572,6 +3586,8 @@ export default function MessageThread({
       forwarded?: boolean;
       sizeBytes?: number;
       caption?: string;
+      // A group burst's recording, already heard by the members in range.
+      heardLive?: boolean;
     },
   ): void {
     const targetChannel = options?.targetChannel ?? channel;
@@ -3581,7 +3597,12 @@ export default function MessageThread({
     // nobody, so refuse at the source. The composer disables its attach button
     // and the forward sheet grays the target, both with the reason; this is the
     // backstop that keeps any future caller from reopening the hole.
-    if (!canSendMedia(targetChannel)) return;
+    if (
+      !canSendMedia(targetChannel) &&
+      !sendsMediaRemotely(targetChannel, type)
+    ) {
+      return;
+    }
     // Media carries no quote, so a reply banner left up would attach itself to
     // the next text instead.
     if (options?.targetChannel === undefined) setReplyTo(null);
@@ -3674,8 +3695,9 @@ export default function MessageThread({
         } finally {
           releaseFile();
         }
-        const reached = service.sendAttachment(
+        await deliverAttachment(
           targetChannel,
+          msg.id,
           bytes,
           {
             type,
@@ -3684,33 +3706,8 @@ export default function MessageThread({
             durationMs: durationMs ?? 0,
             caption: caption || undefined,
           },
-          // Settled once every fragment has actually been taken by the radio,
-          // or once the transfer has given up or been canceled. The bubble
-          // stays on its clock face until then: a photo is thousands of paced
-          // writes, not one, and calling it sent the moment it is queued would
-          // let a transfer the radio never carried look delivered.
-          (delivered) => {
-            useChatStore
-              .getState()
-              .setMessageStatus(
-                targetChannel,
-                msg.id,
-                delivered ? "sent" : "failed",
-              );
-            // After the file, not before: the caption should land under the
-            // photo it belongs to, and a transfer that never left should not
-            // leave a stray line of commentary about a photo that never came.
-            if (delivered) sendCaptionForBitchat(targetChannel, caption);
-          },
+          options?.heardLive === true,
         );
-        // No route right now: mark it failed so the bubble shows the same red,
-        // tap-to-retry mark a text message would, rather than a confident card.
-        if (!reached) {
-          useChatStore
-            .getState()
-            .setMessageStatus(targetChannel, msg.id, "failed");
-          showMediaRefusedStatus(targetChannel);
-        }
       } catch (err) {
         // The bubble is already on screen, so mark it failed the way an
         // unreachable send is: the thread should not show a message as sent
@@ -3729,6 +3726,74 @@ export default function MessageThread({
         );
       }
     })();
+  }
+
+  // Send the file behind a row already on screen, and settle the row. A photo
+  // or voice note no radio can carry goes through a Blossom server; anything
+  // else rides the mesh.
+  async function deliverAttachment(
+    targetChannel: string,
+    id: string,
+    bytes: Uint8Array,
+    meta: AttachmentMeta,
+    heardLive = false,
+  ): Promise<void> {
+    const setStatus = useChatStore.getState().setMessageStatus;
+    const service = getMeshService();
+    if (!service) {
+      setStatus(targetChannel, id, "failed");
+      return;
+    }
+    const caption = meta.caption ?? "";
+    if (sendsMediaRemotely(targetChannel, meta.type)) {
+      const result = await sendRemoteMedia(
+        targetChannel,
+        id,
+        bytes,
+        meta,
+        caption,
+        showStatus,
+      );
+      if (result !== "failed") return;
+      // Nothing left. A DM peer who came into range meanwhile still gets it
+      // over the mesh, as on bitchat-ios. A burst the group heard live stays
+      // sent, as there; anything else waits for a retry.
+      if (
+        !targetChannel.startsWith("dm:") ||
+        !service.hasDirectLink(targetChannel.slice(3))
+      ) {
+        setStatus(targetChannel, id, heardLive ? "sent" : "failed");
+        return;
+      }
+    } else if (!canSendMedia(targetChannel)) {
+      // A group whose relays went away since the row was added: its posts
+      // carry no attachment, so the mesh is no fallback.
+      setStatus(targetChannel, id, "failed");
+      return;
+    }
+    const reached = service.sendAttachment(
+      targetChannel,
+      bytes,
+      meta,
+      // Settled once every fragment has actually been taken by the radio, or
+      // once the transfer has given up or been canceled. The bubble stays on
+      // its clock face until then: a photo is thousands of paced writes, not
+      // one, and calling it sent the moment it is queued would let a transfer
+      // the radio never carried look delivered.
+      (delivered) => {
+        setStatus(targetChannel, id, delivered ? "sent" : "failed");
+        // After the file, not before: the caption should land under the photo
+        // it belongs to, and a transfer that never left should not leave a
+        // stray line of commentary about a photo that never came.
+        if (delivered) sendCaptionForBitchat(targetChannel, caption);
+      },
+    );
+    // No route right now: mark it failed so the bubble shows the same red,
+    // tap-to-retry mark a text message would, rather than a confident card.
+    if (!reached) {
+      setStatus(targetChannel, id, "failed");
+      showMediaRefusedStatus(targetChannel, meta.type);
+    }
   }
 
   // A video goes out at the size its recipient can take: shrunk first where
@@ -4490,9 +4555,10 @@ export default function MessageThread({
     durationMs: number,
     burstIDHex: string,
   ): Promise<void> {
-    // A group burst is heard live by the members in range and kept nowhere: a
-    // group carries no attachments, which would go out signed but unsealed.
-    if (isGroup) return;
+    // A group post carries no attachment, so a group burst is kept only where
+    // its recording can go through a Blossom server for the members out of
+    // range, as bitchat-ios sends it; otherwise those in range heard it live.
+    if (isGroup && !sendsMediaRemotely(channel, "voice")) return;
     try {
       // Named after the burst it is a recording of, in bitchat's
       // `voice_<16 hex>` shape.
@@ -4501,13 +4567,14 @@ export default function MessageThread({
       // listener already has on screen. bitchat matches the two by burst ID and
       // swaps the finished audio into the existing row; a name it cannot parse
       // matches nothing, and the same few seconds of speech arrive twice: once
-      // as the burst they heard, once as a note repeating it. bitchat-ios and
-      // bitchat-android both take the 16 characters after `voice_` and require
-      // every one of them to be hex.
+      // as the burst they heard, once as a note repeating it. Both bitchat
+      // clients take the 16 characters after `voice_` and require every one of
+      // them to be hex.
       //
       // The extension stays `.aac`, because that is what the bytes are: a live
-      // burst finalizes as ADTS AAC, not an MP4 container. Only the stem is
-      // load-bearing here.
+      // burst finalizes as ADTS AAC, not an MP4 container. bitchat-android reads
+      // only the stem; bitchat-ios also wants `.m4a`, which this file cannot
+      // honestly claim, so there the note arrives beside the burst.
       const wireName = `voice_${burstIDHex}.aac`;
       // Written straight into the attachment cache, under the prefix a recorded
       // note is adopted into, so both are swept and cleared alike.
@@ -4523,6 +4590,7 @@ export default function MessageThread({
         wireName,
         "audio/aac",
         durationMs,
+        { heardLive: isGroup },
       );
     } catch {
       // Cache full or unwritable. Nothing to tell the user: they were heard.
@@ -4638,10 +4706,10 @@ export default function MessageThread({
 
     const service = getMeshService();
     const canGoLive = service?.canSendLiveVoice(channel) === true;
-    // A group carries live voice only, never a note, so say why nothing went
-    // out. The mic is offered on a poll, and the last member in range can
-    // leave between two.
-    if (!canGoLive && isGroup) {
+    // A group takes a note only through a Blossom server, so with no member in
+    // range and no relay route say why nothing went out. The mic is offered on
+    // a poll, and either can go between two.
+    if (!canGoLive && isGroup && !sendsMediaRemotely(channel, "voice")) {
       setIsPTTActive(false);
       explainMicBlocked();
       return false;
@@ -5261,26 +5329,33 @@ export default function MessageThread({
   // Re-checked as peers come and go: in a DM it depends on that peer having a
   // session and a link, in a room on anyone being in range at all.
   const [liveAvailable, setLiveAvailable] = useState(false);
+  const [groupNoteAvailable, setGroupNoteAvailable] = useState(false);
   useEffect(() => {
     function sample(): void {
       setLiveAvailable(getMeshService()?.canSendLiveVoice(channel) === true);
+      setGroupNoteAvailable(
+        channel.startsWith("group:") && sendsMediaRemotely(channel, "voice"),
+      );
     }
     sample();
     const timer = setInterval(sample, LIVE_AVAILABILITY_POLL_MS);
     return () => clearInterval(timer);
   }, [channel, liveVoiceEnabled]);
-  // The mic in a group is live voice alone, sealed to each member in range, so
-  // it is offered exactly while that can go out; media stays off there.
-  const micAllowed = mediaAllowed || (isGroup && liveAvailable);
+  // The mic in a group is live voice, sealed to each member in range, or a note
+  // through a Blossom server, so it is offered while either can go out; other
+  // media stays off there.
+  const micAllowed =
+    mediaAllowed || (isGroup && (liveAvailable || groupNoteAvailable));
   function explainMicBlocked(): void {
-    // A group carries no voice notes, so the mic there is live voice or nothing.
     if (isGroup) {
       showAlert(
         t("chat.thread.not_available"),
         t(
-          liveVoiceEnabled
-            ? "media.blocked.group_voice"
-            : "media.blocked.group_voice_off",
+          !liveVoiceEnabled
+            ? "media.blocked.group_voice_off"
+            : remoteMediaNetworkBlock() === "tor"
+              ? "media.blocked.group_voice_tor"
+              : "media.blocked.group_voice",
         ),
       );
       return;
@@ -5874,6 +5949,10 @@ export default function MessageThread({
     );
   }
 
+  function revealAttachment(item: ChatMessage): void {
+    setRevealedAttachments((prev) => new Set(prev).add(item.id));
+  }
+
   // The controls renderAttachmentBubble and renderTokenCard draw, as actions a
   // screen reader can reach on the bubble (see MessageBubble). Same handlers,
   // same labels, same conditions, so the two never offer different things.
@@ -5883,6 +5962,26 @@ export default function MessageThread({
   ): BubbleAction[] {
     const actions: BubbleAction[] = [];
     const attachment = item.attachment;
+    const remoteMedia =
+      attachment === undefined && (isDM || isGroup)
+        ? parseRemoteMediaDescriptor(parseReply(item.text)?.body ?? item.text)
+        : null;
+    if (remoteMedia !== null && remoteMedia.kind !== "file") {
+      actions.push({
+        name: "media",
+        label:
+          remoteMedia.kind === "image"
+            ? t("chat.media.tap_load_photo")
+            : t("chat.media.tap_load_voice"),
+        run: () =>
+          void loadRemoteMedia(item.channel, item.id, remoteMedia).then(
+            (result) => {
+              if (result === "loaded") revealAttachment(item);
+            },
+          ),
+        primary: true,
+      });
+    }
     if (attachment?.uri) {
       const id = item.id;
       const revealed =
@@ -6469,7 +6568,17 @@ export default function MessageThread({
                   onPressQuote={
                     quotedTargets.has(item.id) ? handlePressQuote : undefined
                   }
-                  showRemoteMedia={isDM || isGroup}
+                  remoteMediaLoad={
+                    isDM || isGroup
+                      ? item.isMine ||
+                        (autoDownloadMedia &&
+                          remoteMediaTrusted &&
+                          item.viaGeohash === undefined)
+                        ? "auto"
+                        : "tap"
+                      : undefined
+                  }
+                  onRemoteMediaLoaded={revealAttachment}
                 />
               </View>
             );
@@ -6695,6 +6804,12 @@ export default function MessageThread({
           <Text style={styles.dmStatusText}>
             {T("chat.thread.attach_note")}
           </Text>
+        </View>
+      )}
+      {isDM && dmStatus === "media-tor" && (
+        <View style={styles.dmStatusBar}>
+          <Feather name="shield" size={12} color={Colors.textMuted} />
+          <Text style={styles.dmStatusText}>{T("chat.thread.media_tor")}</Text>
         </View>
       )}
       {isDM && dmStatus === "media-securing" && (

@@ -1,7 +1,10 @@
 // Chat state: channels and messages.
 // MMKV-persisted so messages survive app restarts.
 
-import { parseReaction } from "@core/mesh/wire/message-interaction";
+import {
+  hasRemoteMediaMarkerPrefix,
+  parseReaction,
+} from "@core/mesh/wire/message-interaction";
 import type { CatalogKey, TranslationVars } from "@i18n";
 import { hasPinRoom } from "@utils/chat-list";
 import { MAX_CHANNEL_NAME } from "@utils/deep-link";
@@ -162,6 +165,10 @@ export interface ChatMessage {
   // True when this public message arrived from another mesh island across the
   // mesh bridge (rendered with a network glyph), rather than over Bluetooth.
   viaBridge?: boolean;
+  // On a received location DM: the cell whose identity it was sent to. Its
+  // read receipt comes from that cell, since one from another of our
+  // identities would link the two. Never sent.
+  viaGeohash?: string;
   // On a bridged row: the key its radio copy's row has, read from the event's
   // unsigned hint. The signed radio copy replaces every row that names it.
   radioRowID?: string;
@@ -381,6 +388,14 @@ interface ChatState {
     id: string,
     row: Pick<ChatMessage, "liveVideo" | "attachment">,
   ) => void;
+  // Give a remote media row the file its marker points at, once fetched and
+  // opened. Touches only a row that is still the marker with nothing attached,
+  // and says whether one was.
+  setRemoteMediaFile: (
+    channel: string,
+    id: string,
+    attachment: ChatAttachment,
+  ) => boolean;
   // Rewrite a row the app itself wrote once its outcome is known (a refused
   // ring reads "Rang, snoozed"). Only rows carrying a systemKey qualify: those
   // are the only words that belong to Airhop rather than to a person.
@@ -972,6 +987,28 @@ export const useChatStore = create<ChatState>()(
         );
         notifyRemoved(removed);
         return removed;
+      },
+
+      setRemoteMediaFile(channel, id, attachment) {
+        let stored = false;
+        set((state) => {
+          const existing = state.messages[channel];
+          if (existing === undefined) return state;
+          const next = existing.map((m) => {
+            if (
+              m.id !== id ||
+              m.attachment !== undefined ||
+              !hasRemoteMediaMarkerPrefix(m.text)
+            ) {
+              return m;
+            }
+            stored = true;
+            return { ...m, attachment };
+          });
+          if (!stored) return state;
+          return { messages: { ...state.messages, [channel]: next } };
+        });
+        return stored;
       },
 
       setLiveVideoRow(channel, id, row) {

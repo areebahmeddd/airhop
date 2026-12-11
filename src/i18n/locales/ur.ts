@@ -553,11 +553,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} کا ذکر کریں",
   "chat.thread.someone_talking": "{hold}۔ {name} بول رہے ہیں۔",
   "chat.thread.attach_note":
-    "فائلیں صرف بلوٹوتھ کی حدود میں جاتی ہیں۔ متن اور ادائیگیاں انٹرنیٹ کے رابطوں تک پہنچتی ہیں؛ منسلکات نہیں۔",
+    "ویڈیوز اور فائلیں صرف بلوٹوتھ کی حد میں جاتی ہیں۔ آپ آن لائن ہوں تو تصاویر اور صوتی نوٹ انٹرنیٹ رابطوں تک بھی پہنچتے ہیں۔",
   "chat.thread.media_securing":
     "پہلے ان کے ساتھ خفیہ کاری ترتیب دی جا رہی ہے۔ تھوڑی دیر میں دوبارہ کوشش کریں۔",
   "chat.thread.media_unsupported":
     "ان کی ایپ خفیہ کردہ تصاویر یا صوتی نوٹ وصول نہیں کر سکتی، اس لیے یہ نہیں بھیجا گیا۔",
+  "chat.thread.media_tor":
+    "Tor آن ہونے تک تصاویر اور صوتی نوٹ انٹرنیٹ سے نہیں جا سکتے۔",
   "chat.thread.message_peer": "{name} کو پیغام بھیجیں",
   "chat.thread.send": "پیغام بھیجیں",
   "chat.thread.group": "گروپ",
@@ -622,6 +624,11 @@ export const strings: Strings = {
   "chat.preview.ecash": "ecash",
   "chat.remote_media.body":
     "bitchat سے شیئر کیا گیا۔ Airhop اسے نہیں کھول سکتا۔",
+  "chat.remote_media.tap_load": "لادنے کے لیے چھوئیں",
+  "chat.remote_media.loading": "لادا جا رہا ہے…",
+  "chat.remote_media.failed": "لادا نہیں جا سکا۔ دوبارہ کوشش کے لیے چھوئیں۔",
+  "chat.remote_media.internet_off": "انٹرنیٹ بند ہے",
+  "chat.remote_media.tor_paused": "Tor آن ہونے تک رکا ہوا ہے",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "کیمرا",
@@ -735,6 +742,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 سیکنڈ آگے",
   "chat.media.image": "تصویر",
   "chat.media.tap_load_photo": "تصویر لادنے کے لیے چھوئیں",
+  "chat.media.tap_load_voice": "صوتی نوٹ لادنے کے لیے چھوئیں",
   "chat.media.open_document": "{name} کھولیں",
   "chat.media.document": "دستاویز",
   "chat.media.tap_load_video": "ویڈیو لادنے کے لیے چھوئیں",
@@ -758,7 +766,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "نشریاتی منسلکہ پر دستخط ہوتے ہیں مگر وہ خفیہ نہیں ہوتا، اس لیے اسے نجی گروپ میں بھیجنا اسے کھلا چھوڑ دیتا جبکہ یہاں کا متن خفیہ ہی رہتا ہے۔",
   "media.blocked.group_voice":
-    "براہ راست آواز بلوٹوتھ کی حد میں موجود گروپ ممبران تک پہنچتی ہے۔ ابھی اس گروپ کا کوئی بھی حد میں نہیں ہے۔",
+    "براہ راست آواز بلوٹوتھ کی حد میں موجود گروپ ممبران تک پہنچتی ہے۔ ابھی اس گروپ کا کوئی بھی حد میں نہیں ہے۔ گروپ کو صوتی نوٹ بھیجنے کے لیے انٹرنیٹ چاہیے۔",
+  "media.blocked.group_voice_tor":
+    "براہ راست آواز بلوٹوتھ کی حد میں موجود گروپ ممبران تک پہنچتی ہے۔ ابھی اس گروپ کا کوئی بھی حد میں نہیں ہے۔ Tor آن ہونے تک صوتی نوٹ انٹرنیٹ سے نہیں جا سکتا۔",
   "media.blocked.group_voice_off":
     "گروپ میں بات کرنے کے لیے براہ راست آواز درکار ہے، جو بند ہے۔ بلوٹوتھ کی حد میں موجود ممبران تک پہنچنے کے لیے اسے ترتیبات میں آن کریں۔",
   "media.blocked.location_channel":

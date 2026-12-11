@@ -546,11 +546,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name}-কে উল্লেখ করুন",
   "chat.thread.someone_talking": "{hold}। {name} কথা বলছেন।",
   "chat.thread.attach_note":
-    "ফাইল কেবল ব্লুটুথের নাগালেই যায়। লেখা ও পেমেন্ট ইন্টারনেটের পরিচিতিদের কাছে পৌঁছায়; সংযুক্তি নয়।",
+    "ভিডিও ও ফাইল শুধু ব্লুটুথের নাগালে যায়। আপনি অনলাইনে থাকলে ছবি ও ভয়েস নোট ইন্টারনেট পরিচিতিদের কাছেও পৌঁছায়।",
   "chat.thread.media_securing":
     "আগে তাদের সঙ্গে এনক্রিপশন চালু করা হচ্ছে। একটু পরে আবার চেষ্টা করুন।",
   "chat.thread.media_unsupported":
     "তাদের অ্যাপ এনক্রিপ্ট করা ছবি বা ভয়েস নোট গ্রহণ করতে পারে না, তাই এটি পাঠানো হয়নি।",
+  "chat.thread.media_tor":
+    "Tor চালু থাকলে ছবি ও ভয়েস নোট ইন্টারনেটে যেতে পারে না।",
   "chat.thread.message_peer": "{name}-কে বার্তা পাঠান",
   "chat.thread.send": "বার্তা পাঠান",
   "chat.thread.group": "গ্রুপ",
@@ -615,6 +617,11 @@ export const strings: Strings = {
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body":
     "bitchat থেকে শেয়ার করা হয়েছে। Airhop এটি খুলতে পারে না।",
+  "chat.remote_media.tap_load": "লোড করতে ট্যাপ করুন",
+  "chat.remote_media.loading": "লোড হচ্ছে…",
+  "chat.remote_media.failed": "লোড করা যায়নি। আবার চেষ্টা করতে ট্যাপ করুন।",
+  "chat.remote_media.internet_off": "ইন্টারনেট বন্ধ",
+  "chat.remote_media.tor_paused": "Tor চালু থাকলে বন্ধ",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "ক্যামেরা",
@@ -728,6 +735,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 সেকেন্ড সামনে",
   "chat.media.image": "ছবি",
   "chat.media.tap_load_photo": "ছবি লোড করতে ট্যাপ করুন",
+  "chat.media.tap_load_voice": "ভয়েস নোট লোড করতে ট্যাপ করুন",
   "chat.media.open_document": "{name} খুলুন",
   "chat.media.document": "নথি",
   "chat.media.tap_load_video": "ভিডিও লোড করতে ট্যাপ করুন",
@@ -749,7 +757,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "সম্প্রচার সংযুক্তি সই করা হয় কিন্তু এনক্রিপ্ট করা হয় না, তাই ব্যক্তিগত গ্রুপে পাঠালে সেটি খোলা অবস্থায় পড়ে থাকত, অথচ এখানকার লেখা এনক্রিপ্ট করাই থাকে।",
   "media.blocked.group_voice":
-    "সরাসরি কথা ব্লুটুথের সীমার মধ্যে থাকা গ্রুপের সদস্যদের কাছে পৌঁছায়। এই মুহূর্তে এই গ্রুপের কেউ সীমার মধ্যে নেই।",
+    "সরাসরি কথা ব্লুটুথের সীমার মধ্যে থাকা গ্রুপের সদস্যদের কাছে পৌঁছায়। এই মুহূর্তে এই গ্রুপের কেউ সীমার মধ্যে নেই। গ্রুপে ভয়েস নোট পাঠাতে ইন্টারনেট লাগে।",
+  "media.blocked.group_voice_tor":
+    "সরাসরি কথা ব্লুটুথের সীমার মধ্যে থাকা গ্রুপের সদস্যদের কাছে পৌঁছায়। এই মুহূর্তে এই গ্রুপের কেউ সীমার মধ্যে নেই। Tor চালু থাকলে ভয়েস নোট ইন্টারনেটে যেতে পারে না।",
   "media.blocked.group_voice_off":
     "গ্রুপে কথা বলতে সরাসরি কথা লাগে, যা বন্ধ আছে। ব্লুটুথের সীমার মধ্যে থাকা সদস্যদের কাছে পৌঁছাতে সেটিংসে এটি চালু করুন।",
   "media.blocked.location_channel":

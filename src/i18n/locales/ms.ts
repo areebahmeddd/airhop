@@ -563,11 +563,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Sebut {name}",
   "chat.thread.someone_talking": "{hold}. {name} sedang bercakap.",
   "chat.thread.attach_note":
-    "Fail dihantar dalam jangkauan Bluetooth sahaja. Teks dan bayaran mencapai kenalan melalui internet; lampiran tidak.",
+    "Video dan fail hanya dihantar dalam jarak Bluetooth. Foto dan nota suara turut sampai kepada kenalan internet selagi anda dalam talian.",
   "chat.thread.media_securing":
     "Sedang menyediakan penyulitan dengan mereka dahulu. Cuba lagi sebentar lagi.",
   "chat.thread.media_unsupported":
     "Aplikasi mereka tidak dapat menerima gambar atau nota suara yang disulitkan, jadi ini tidak dihantar.",
+  "chat.thread.media_tor":
+    "Foto dan nota suara tidak boleh dihantar melalui internet semasa Tor dihidupkan.",
   "chat.thread.message_peer": "Hantar mesej kepada {name}",
   "chat.thread.send": "Hantar mesej",
   "chat.thread.group": "Kumpulan",
@@ -634,6 +636,11 @@ export const strings: Strings = {
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body":
     "Dikongsi daripada bitchat. Airhop tidak dapat membukanya.",
+  "chat.remote_media.tap_load": "Ketik untuk memuatkan",
+  "chat.remote_media.loading": "Memuatkan…",
+  "chat.remote_media.failed": "Gagal dimuatkan. Ketik untuk mencuba lagi.",
+  "chat.remote_media.internet_off": "Internet dimatikan",
+  "chat.remote_media.tor_paused": "Dijeda semasa Tor dihidupkan",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -748,6 +755,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Maju 5 saat",
   "chat.media.image": "Imej",
   "chat.media.tap_load_photo": "Ketik untuk memuatkan gambar",
+  "chat.media.tap_load_voice": "Ketik untuk memuatkan nota suara",
   "chat.media.open_document": "Buka {name}",
   "chat.media.document": "dokumen",
   "chat.media.tap_load_video": "Ketik untuk memuatkan video",
@@ -771,7 +779,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "Lampiran siaran ditandatangani tetapi tidak disulitkan, jadi menghantarnya ke kumpulan peribadi akan mendedahkannya sedangkan teks di sini kekal disulitkan.",
   "media.blocked.group_voice":
-    "Suara langsung sampai kepada ahli kumpulan dalam julat Bluetooth. Tiada sesiapa daripada kumpulan ini dalam julat sekarang.",
+    "Suara langsung sampai kepada ahli kumpulan dalam julat Bluetooth. Tiada sesiapa daripada kumpulan ini dalam julat sekarang. Nota suara kepada kumpulan memerlukan internet.",
+  "media.blocked.group_voice_tor":
+    "Suara langsung sampai kepada ahli kumpulan dalam julat Bluetooth. Tiada sesiapa daripada kumpulan ini dalam julat sekarang. Nota suara tidak boleh dihantar melalui internet semasa Tor dihidupkan.",
   "media.blocked.group_voice_off":
     "Bercakap dalam kumpulan menggunakan suara langsung, yang dimatikan. Hidupkannya dalam Tetapan untuk sampai kepada ahli dalam julat Bluetooth.",
   "media.blocked.location_channel":

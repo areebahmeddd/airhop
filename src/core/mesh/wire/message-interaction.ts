@@ -13,8 +13,9 @@
 
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
+import { isPublicHostname } from "@utils/public-hostname";
 
-import { tryBase64UrlToBytes } from "../../encoding/base64";
+import { bytesToBase64Url, tryBase64UrlToBytes } from "../../encoding/base64";
 
 // ---- Constants ----
 
@@ -338,12 +339,19 @@ const MAX_BOUNDED_REACTION_CODE_POINTS = 80;
 
 // A reaction the public flood checks hold to its sender's rate alone. Several
 // people sending the same one, or one person toggling it, is the point, not a
-// repeat. Anything longer is judged as the text it is.
+// repeat. Anything longer is judged as the text it is, and so is one with "@"
+// or whitespace in a field, which only a disguised mention or action has (as
+// bitchat-ios judges it).
 export function isBoundedReaction(content: string): boolean {
   // Two UTF-16 units per code point at most, so a long text skips the count.
   if (content.length > MAX_BOUNDED_REACTION_CODE_POINTS * 2) return false;
   if (codePointCount(content) > MAX_BOUNDED_REACTION_CODE_POINTS) return false;
-  return parseReaction(content) !== null;
+  const reaction = parseReaction(content);
+  return (
+    reaction !== null &&
+    !/[@\p{White_Space}]/u.test(reaction.targetShortID) &&
+    !/[@\p{White_Space}]/u.test(reaction.emoji)
+  );
 }
 
 // ---- Public message IDs ----
@@ -622,7 +630,7 @@ export function previewOf(content: string): MessagePreview {
 export type RemoteMediaKind = "image" | "audio" | "file";
 
 // What a placeholder may show. The URL and key stay out of it: the marker is
-// a capability to the plaintext, and nothing here fetches.
+// a capability to the plaintext.
 export interface RemoteMediaInfo {
   kind: RemoteMediaKind;
   mimeType: string;
@@ -630,16 +638,21 @@ export interface RemoteMediaInfo {
   fileName: string;
 }
 
+// Everything the marker carries: where the ciphertext is, the key that opens
+// it, and the digests that prove both halves.
+export interface RemoteMediaDescriptor extends RemoteMediaInfo {
+  url: string;
+  key: Uint8Array;
+  cipherSha256: string;
+  plainSha256: string;
+}
+
 // A message that is only `[bitchat-media:v1:<base64url JSON>]`, validated as
-// bitchat-ios validates it before it renders one: version 1, an HTTPS URL, a
-// 32-byte key, two SHA-256 digests, and a size in (0, 2 MiB].
-//
-// The URL check covers scheme, credentials and an empty host but not
-// bitchat-ios's refusal of local and private hosts. That is a fetch rule, and
-// anything that fetches must add it.
-export function parseRemoteMediaMarker(
+// bitchat-ios validates it before it renders one: version 1, an HTTPS URL on a
+// public host, a 32-byte key, two SHA-256 digests, and a size in (0, 2 MiB].
+export function parseRemoteMediaDescriptor(
   content: string,
-): RemoteMediaInfo | null {
+): RemoteMediaDescriptor | null {
   const trimmed = trimWhitespaceAndNewlines(content);
   if (
     !hasCharacterPrefix(trimmed, MEDIA_MARKER_PREFIX) ||
@@ -668,7 +681,6 @@ export function parseRemoteMediaMarker(
   if (typeof k !== "string") return null;
   const key = decodeLenientBase64Url(k);
   if (key === null || key.length !== MEDIA_KEY_BYTES) return null;
-  key.fill(0);
   if (typeof h !== "string" || !SHA256_HEX.test(h)) return null;
   if (typeof p !== "string" || !SHA256_HEX.test(p)) return null;
   if (typeof m !== "string" || typeof n !== "string") return null;
@@ -681,7 +693,43 @@ export function parseRemoteMediaMarker(
     : mime.startsWith("audio/")
       ? "audio"
       : "file";
-  return { kind, mimeType: m, sizeBytes: s, fileName: n };
+  return {
+    kind,
+    mimeType: m,
+    sizeBytes: s,
+    fileName: n,
+    url: u,
+    key,
+    cipherSha256: h.toLowerCase(),
+    plainSha256: p.toLowerCase(),
+  };
+}
+
+// The marker for a file this node shared, keys sorted as bitchat-ios's encoder
+// sorts them. The caller has the descriptor from its own upload, so it is not
+// validated again here; the parser is what guards what arrives.
+export function encodeRemoteMediaMarker(media: RemoteMediaDescriptor): string {
+  const json = JSON.stringify({
+    h: media.cipherSha256,
+    k: bytesToBase64Url(media.key),
+    m: media.mimeType,
+    n: media.fileName,
+    p: media.plainSha256,
+    s: media.sizeBytes,
+    u: media.url,
+    v: MEDIA_DESCRIPTOR_VERSION,
+  });
+  return `${MEDIA_MARKER_PREFIX}${bytesToBase64Url(utf8.encode(json))}${MEDIA_MARKER_SUFFIX}`;
+}
+
+export function parseRemoteMediaMarker(
+  content: string,
+): RemoteMediaInfo | null {
+  const media = parseRemoteMediaDescriptor(content);
+  if (media === null) return null;
+  media.key.fill(0);
+  const { kind, mimeType, sizeBytes, fileName } = media;
+  return { kind, mimeType, sizeBytes, fileName };
 }
 
 // bitchat-ios never copies a message that even starts like a marker, valid or
@@ -703,8 +751,9 @@ function decodeLenientBase64Url(text: string): Uint8Array | null {
   return tryBase64UrlToBytes(unpadded);
 }
 
-// `URL(string:)` with an https scheme, no user or password, and a host.
-function isRemoteHttpsURL(raw: string): boolean {
+// `URL(string:)` with an https scheme, no user or password, and a public host.
+// Lowercased first, as bitchat-ios reads `url.host` before its host rule.
+export function isRemoteHttpsURL(raw: string): boolean {
   if (characterCount(raw) > MAX_MEDIA_URL_LENGTH) return false;
   // URL(string:) refuses spaces and controls outright.
   if (/[\s\p{Cc}]/u.test(raw)) return false;
@@ -712,10 +761,7 @@ function isRemoteHttpsURL(raw: string): boolean {
   if (match === null) return false;
   const authority = match[1];
   if (authority.includes("@")) return false;
-  const host = authority.startsWith("[")
-    ? authority.slice(0, authority.indexOf("]") + 1)
-    : authority.replace(/:\d*$/, "");
-  return host.length > 0 && host !== "[]";
+  return isPublicHostname(authority.replace(/:\d*$/, "").toLowerCase());
 }
 
 // ---- Reply-aware content keys ----

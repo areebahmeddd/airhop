@@ -157,6 +157,8 @@ const PARTITIONS: Record<StoreId, MovedPartition | null> = {
   "move-marker": null,
   // Sent by this phone's next mesh start, which a move ends.
   "held-quick-actions": null,
+  // The new phone publishes the list once more, which replaces the same one.
+  "dm-relay-list": null,
 };
 
 const SECRETS: Record<SecretName, "move" | "regenerate"> = {

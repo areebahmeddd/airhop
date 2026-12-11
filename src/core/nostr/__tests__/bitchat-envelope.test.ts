@@ -1,5 +1,6 @@
 // Round-trip tests for the "bitchat1:" Nostr DM envelope.
 import { generateSecretKey, getPublicKey } from "nostr-tools";
+import { encodeRemoteMediaMarker } from "../../mesh/wire/message-interaction";
 import { NoisePayloadType } from "../../mesh/wire/noise-payload";
 import {
   decodeBitchatEnvelope,
@@ -52,6 +53,22 @@ describe("bitchat-envelope", () => {
     expect(
       encodeBitchatDmEnvelope(SENDER, RECIP, "m", "x".repeat(256)),
     ).toBeNull();
+  });
+
+  it("carries a remote media marker past 255 bytes", () => {
+    const marker = encodeRemoteMediaMarker({
+      kind: "image",
+      mimeType: "image/jpeg",
+      sizeBytes: 1234,
+      fileName: "photo.jpg",
+      url: `https://blossom.example.com/${"ab".repeat(32)}`,
+      key: new Uint8Array(32).fill(7),
+      cipherSha256: "ab".repeat(32),
+      plainSha256: "cd".repeat(32),
+    });
+    expect(marker.length).toBeGreaterThan(255);
+    const env = encodeBitchatDmEnvelope(SENDER, RECIP, "m", marker)!;
+    expect(decodeBitchatEnvelope(env)?.content).toBe(marker);
   });
 
   it("carries a full group's state through a gift wrap", () => {

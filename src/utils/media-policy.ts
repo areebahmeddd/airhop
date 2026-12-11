@@ -1,8 +1,8 @@
-// Where media (photos, videos, files, voice notes) may be sent.
+// Where media (photos, videos, files, voice notes) may be sent over the mesh.
 //
-// Media rides the BLE file-transfer path only: it is flood-broadcast over
-// Bluetooth, never bridged to Nostr, and is signed but not encrypted. So it is
-// offered only where that is coherent:
+// The mesh file-transfer path is flood-broadcast over Bluetooth, never bridged
+// to Nostr, and signed but not encrypted outside a DM. So it is offered only
+// where that is coherent:
 //   - `#bluetooth`, the public Bluetooth-mesh channel (public anyway, and
 //     everyone there is reachable over BLE).
 //   - Direct mesh DMs (`dm:<peerID>`), which travel over BLE to that peer.
@@ -15,7 +15,9 @@
 //   - Geohash DMs (`dm:nostr_<pubkey>`) are Nostr-only pseudonym chats.
 //
 // bitchat draws the same line (media only in the mesh room and mesh peer DMs),
-// so the two apps agree on what a channel can carry.
+// so the two apps agree on what a channel can carry. A photo or voice note to
+// a DM peer out of range, and a voice note to a group, can go through a
+// Blossom server instead, sealed end to end; remote-media-send.ts decides that.
 
 import { MESH_PUBLIC_CHANNEL } from "@core/router/message-router";
 import { t } from "@i18n";

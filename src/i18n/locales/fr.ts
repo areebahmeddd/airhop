@@ -569,11 +569,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Mentionner {name}",
   "chat.thread.someone_talking": "{hold}. {name} est en train de parler.",
   "chat.thread.attach_note":
-    "Les fichiers ne partent qu’à portée du Bluetooth. Le texte et les paiements atteignent les contacts par internet ; les pièces jointes non.",
+    "Les vidéos et fichiers ne partent qu’à portée Bluetooth. Les photos et notes vocales atteignent aussi les contacts Internet tant que tu es en ligne.",
   "chat.thread.media_securing":
     "Le chiffrement avec cette personne est encore en cours de mise en place. Réessaie dans un instant.",
   "chat.thread.media_unsupported":
     "L’app de cette personne ne peut pas recevoir de photos ni de notes vocales chiffrées, ceci n’a donc pas été envoyé.",
+  "chat.thread.media_tor":
+    "Les photos et notes vocales ne peuvent pas passer par Internet tant que Tor est activé.",
   "chat.thread.message_peer": "Écrire à {name}",
   "chat.thread.send": "Envoyer le message",
   "chat.thread.group": "Groupe",
@@ -640,6 +642,11 @@ export const strings: Strings = {
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body":
     "Partagé depuis bitchat. Airhop ne peut pas l’ouvrir.",
+  "chat.remote_media.tap_load": "Touche pour charger",
+  "chat.remote_media.loading": "Chargement…",
+  "chat.remote_media.failed": "Échec du chargement. Touche pour réessayer.",
+  "chat.remote_media.internet_off": "Internet désactivé",
+  "chat.remote_media.tor_paused": "En pause tant que Tor est activé",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Caméra",
@@ -757,6 +764,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Avancer de 5 secondes",
   "chat.media.image": "Image",
   "chat.media.tap_load_photo": "Touche pour charger la photo",
+  "chat.media.tap_load_voice": "Touche pour charger la note vocale",
   "chat.media.open_document": "Ouvrir {name}",
   "chat.media.document": "document",
   "chat.media.tap_load_video": "Touche pour charger la vidéo",
@@ -780,7 +788,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "Une pièce jointe diffusée est signée mais pas chiffrée, donc l’envoyer dans un groupe privé la laisserait en clair alors que le texte ici reste chiffré.",
   "media.blocked.group_voice":
-    "La voix en direct atteint les membres du groupe à portée Bluetooth. Personne de ce groupe n’est à portée pour l’instant.",
+    "La voix en direct atteint les membres du groupe à portée Bluetooth. Personne de ce groupe n’est à portée pour l’instant. Une note vocale envoyée à un groupe a besoin d’Internet.",
+  "media.blocked.group_voice_tor":
+    "La voix en direct atteint les membres du groupe à portée Bluetooth. Personne de ce groupe n’est à portée pour l’instant. Une note vocale ne peut pas passer par Internet tant que Tor est activé.",
   "media.blocked.group_voice_off":
     "Parler dans un groupe passe par la voix en direct, qui est désactivée. Active-la dans les Réglages pour joindre les membres à portée Bluetooth.",
   "media.blocked.location_channel":

@@ -394,6 +394,18 @@ export class FileTransferService {
     useTransferStore.getState().cancel(transferId);
   }
 
+  // Cancel every file still going to a peer the user blocked or deleted: its
+  // fragments were sealed before and would otherwise keep arriving.
+  cancelTransfersTo(peerID: string): void {
+    const ids = new Set<string>();
+    for (const q of this.outQueue) {
+      if (q.recipientPeerID === peerID && q.transferId !== undefined) {
+        ids.add(q.transferId);
+      }
+    }
+    for (const id of ids) this.cancel(id);
+  }
+
   // Send a file as one BitchatFilePacket. DMs unicast to the peer (routed by
   // recipient ID, as bitchat does); channel attachments broadcast and carry the
   // channel in an Airhop TLV so they land in the right room.

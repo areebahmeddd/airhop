@@ -561,11 +561,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Wspomnij o {name}",
   "chat.thread.someone_talking": "{hold}. {name} mówi.",
   "chat.thread.attach_note":
-    "Pliki idą tylko w zasięgu Bluetooth. Tekst i płatności docierają do kontaktów przez internet; załączniki nie.",
+    "Filmy i pliki wychodzą tylko w zasięgu Bluetooth. Zdjęcia i notatki głosowe docierają też do kontaktów przez internet, gdy jesteś online.",
   "chat.thread.media_securing":
     "Najpierw trwa zestawianie szyfrowanego połączenia z tą osobą. Spróbuj za chwilę.",
   "chat.thread.media_unsupported":
     "Aplikacja tej osoby nie może odbierać szyfrowanych zdjęć ani notatek głosowych, więc tego nie wysłano.",
+  "chat.thread.media_tor":
+    "Zdjęcia i notatki głosowe nie mogą iść przez internet, gdy Tor jest włączony.",
   "chat.thread.message_peer": "Napisz do {name}",
   "chat.thread.send": "Wyślij wiadomość",
   "chat.thread.group": "Grupa",
@@ -633,6 +635,12 @@ export const strings: Strings = {
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body":
     "Udostępnione z bitchat. Airhop nie może tego otworzyć.",
+  "chat.remote_media.tap_load": "Naciśnij, żeby wczytać",
+  "chat.remote_media.loading": "Wczytywanie…",
+  "chat.remote_media.failed":
+    "Nie udało się wczytać. Naciśnij, żeby spróbować ponownie.",
+  "chat.remote_media.internet_off": "Internet wyłączony",
+  "chat.remote_media.tor_paused": "Wstrzymane, gdy Tor jest włączony",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Aparat",
@@ -749,6 +757,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 sekund do przodu",
   "chat.media.image": "Obraz",
   "chat.media.tap_load_photo": "Naciśnij, żeby wczytać zdjęcie",
+  "chat.media.tap_load_voice": "Naciśnij, żeby wczytać notatkę głosową",
   "chat.media.open_document": "Otwórz {name}",
   "chat.media.document": "dokument",
   "chat.media.tap_load_video": "Naciśnij, żeby wczytać film",
@@ -772,7 +781,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "Rozgłaszany załącznik jest podpisany, ale nieszyfrowany, więc wysłanie go do grupy prywatnej wystawiłoby go otwarcie, podczas gdy tekst tutaj pozostaje zaszyfrowany.",
   "media.blocked.group_voice":
-    "Głos na żywo dociera do członków grupy w zasięgu Bluetooth. Teraz nikt z tej grupy nie jest w zasięgu.",
+    "Głos na żywo dociera do członków grupy w zasięgu Bluetooth. Teraz nikt z tej grupy nie jest w zasięgu. Notatka głosowa do grupy wymaga internetu.",
+  "media.blocked.group_voice_tor":
+    "Głos na żywo dociera do członków grupy w zasięgu Bluetooth. Teraz nikt z tej grupy nie jest w zasięgu. Notatka głosowa nie może iść przez internet, gdy Tor jest włączony.",
   "media.blocked.group_voice_off":
     "Mówienie w grupie korzysta z głosu na żywo, który jest wyłączony. Włącz go w Ustawieniach, aby dotrzeć do członków w zasięgu Bluetooth.",
   "media.blocked.location_channel":

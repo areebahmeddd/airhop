@@ -536,11 +536,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} लाई उल्लेख गर्नुहोस्",
   "chat.thread.someone_talking": "{hold}। {name} बोल्दै हुनुहुन्छ।",
   "chat.thread.attach_note":
-    "फाइल ब्लुटुथ दायरामा मात्र जान्छन्। पाठ र भुक्तानी इन्टरनेटका सम्पर्कसम्म पुग्छन्; संलग्नक पुग्दैनन्।",
+    "भिडियो र फाइलहरू ब्लुटुथको दायराभित्र मात्र जान्छन्। तपाईं अनलाइन हुँदा फोटो र आवाज टिपोट इन्टरनेट सम्पर्कहरूसम्म पनि पुग्छन्।",
   "chat.thread.media_securing":
     "पहिले उनीहरूसँग गुप्तीकरण मिलाइँदै छ। केही बेरमा फेरि प्रयास गर्नुहोस्।",
   "chat.thread.media_unsupported":
     "उनीहरूको एपले गुप्तीकृत तस्बिर वा आवाज टिपोट प्राप्त गर्न सक्दैन, त्यसैले यो पठाइएन।",
+  "chat.thread.media_tor":
+    "Tor खुला रहुन्जेल फोटो र आवाज टिपोट इन्टरनेटबाट जान सक्दैनन्।",
   "chat.thread.message_peer": "{name} लाई सन्देश पठाउनुहोस्",
   "chat.thread.send": "सन्देश पठाउनुहोस्",
   "chat.thread.group": "समूह",
@@ -604,6 +606,11 @@ export const strings: Strings = {
   "chat.preview.ecash": "ecash",
   "chat.remote_media.body":
     "bitchat बाट साझा गरिएको। Airhop ले यसलाई खोल्न सक्दैन।",
+  "chat.remote_media.tap_load": "ल्याउन थिच्नुहोस्",
+  "chat.remote_media.loading": "ल्याउँदै…",
+  "chat.remote_media.failed": "ल्याउन सकिएन। फेरि प्रयास गर्न थिच्नुहोस्।",
+  "chat.remote_media.internet_off": "इन्टरनेट बन्द छ",
+  "chat.remote_media.tor_paused": "Tor खुला रहुन्जेल रोकिएको",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "क्यामेरा",
@@ -715,6 +722,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 सेकेन्ड अगाडि",
   "chat.media.image": "तस्बिर",
   "chat.media.tap_load_photo": "तस्बिर ल्याउन थिच्नुहोस्",
+  "chat.media.tap_load_voice": "आवाज टिपोट ल्याउन थिच्नुहोस्",
   "chat.media.open_document": "{name} खोल्नुहोस्",
   "chat.media.document": "कागजात",
   "chat.media.tap_load_video": "भिडियो ल्याउन थिच्नुहोस्",
@@ -736,7 +744,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "प्रसारित संलग्नकमा हस्ताक्षर हुन्छ तर गुप्तीकरण हुँदैन, त्यसैले त्यसलाई निजी समूहमा पठाउँदा त्यो खुलै रहन्थ्यो जबकि यहाँको पाठ गुप्तीकृत नै रहन्छ।",
   "media.blocked.group_voice":
-    "प्रत्यक्ष आवाज ब्लुटुथको दायराभित्र रहेका समूह सदस्यहरूसम्म पुग्छ। अहिले यस समूहका कोही पनि दायराभित्र छैनन्।",
+    "प्रत्यक्ष आवाज ब्लुटुथको दायराभित्र रहेका समूह सदस्यहरूसम्म पुग्छ। अहिले यस समूहका कोही पनि दायराभित्र छैनन्। समूहमा आवाज टिपोट पठाउन इन्टरनेट चाहिन्छ।",
+  "media.blocked.group_voice_tor":
+    "प्रत्यक्ष आवाज ब्लुटुथको दायराभित्र रहेका समूह सदस्यहरूसम्म पुग्छ। अहिले यस समूहका कोही पनि दायराभित्र छैनन्। Tor खुला रहुन्जेल आवाज टिपोट इन्टरनेटबाट जान सक्दैन।",
   "media.blocked.group_voice_off":
     "समूहमा बोल्न प्रत्यक्ष आवाज चाहिन्छ, जुन बन्द छ। ब्लुटुथको दायराभित्रका सदस्यहरूसम्म पुग्न यसलाई सेटिङमा खोल्नुहोस्।",
   "media.blocked.location_channel":

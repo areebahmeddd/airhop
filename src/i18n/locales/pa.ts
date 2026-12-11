@@ -540,11 +540,12 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} ਦਾ ਜ਼ਿਕਰ ਕਰੋ",
   "chat.thread.someone_talking": "{hold}। {name} ਬੋਲ ਰਹੇ ਹਨ।",
   "chat.thread.attach_note":
-    "ਫ਼ਾਈਲਾਂ ਸਿਰਫ਼ ਬਲੂਟੁੱਥ ਦੀ ਪਹੁੰਚ ਵਿੱਚ ਹੀ ਜਾਂਦੀਆਂ ਹਨ। ਲਿਖਤ ਅਤੇ ਭੁਗਤਾਨ ਇੰਟਰਨੈੱਟ ਸੰਪਰਕਾਂ ਤੱਕ ਪਹੁੰਚਦੇ ਹਨ; ਅਟੈਚਮੈਂਟ ਨਹੀਂ।",
+    "ਵੀਡੀਓ ਅਤੇ ਫ਼ਾਈਲਾਂ ਸਿਰਫ਼ ਬਲੂਟੁੱਥ ਦੀ ਪਹੁੰਚ ਵਿੱਚ ਜਾਂਦੀਆਂ ਹਨ। ਤੁਸੀਂ ਔਨਲਾਈਨ ਹੋਵੋ ਤਾਂ ਫ਼ੋਟੋਆਂ ਅਤੇ ਵੌਇਸ ਨੋਟ ਇੰਟਰਨੈੱਟ ਸੰਪਰਕਾਂ ਤੱਕ ਵੀ ਪਹੁੰਚਦੇ ਹਨ।",
   "chat.thread.media_securing":
     "ਪਹਿਲਾਂ ਉਹਨਾਂ ਨਾਲ ਇਨਕ੍ਰਿਪਸ਼ਨ ਸੈੱਟ ਹੋ ਰਹੀ ਹੈ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "chat.thread.media_unsupported":
     "ਉਹਨਾਂ ਦੀ ਐਪ ਇਨਕ੍ਰਿਪਟਡ ਫ਼ੋਟੋਆਂ ਜਾਂ ਵੌਇਸ ਨੋਟ ਪ੍ਰਾਪਤ ਨਹੀਂ ਕਰ ਸਕਦੀ, ਇਸ ਲਈ ਇਹ ਭੇਜਿਆ ਨਹੀਂ ਗਿਆ।",
+  "chat.thread.media_tor": "Tor ਚਾਲੂ ਹੋਣ ਤੱਕ ਫ਼ੋਟੋਆਂ ਅਤੇ ਵੌਇਸ ਨੋਟ ਇੰਟਰਨੈੱਟ ਰਾਹੀਂ ਨਹੀਂ ਜਾ ਸਕਦੇ।",
   "chat.thread.message_peer": "{name} ਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ",
   "chat.thread.send": "ਸੁਨੇਹਾ ਭੇਜੋ",
   "chat.thread.group": "ਗਰੁੱਪ",
@@ -606,6 +607,11 @@ export const strings: Strings = {
   "chat.preview.reaction": "{emoji} ਨਾਲ ਪ੍ਰਤੀਕਿਰਿਆ ਦਿੱਤੀ",
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body": "bitchat ਤੋਂ ਸਾਂਝਾ ਕੀਤਾ ਗਿਆ। Airhop ਇਸਨੂੰ ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਦਾ।",
+  "chat.remote_media.tap_load": "ਲੋਡ ਕਰਨ ਲਈ ਦਬਾਓ",
+  "chat.remote_media.loading": "ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…",
+  "chat.remote_media.failed": "ਲੋਡ ਨਹੀਂ ਹੋਇਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਲਈ ਦਬਾਓ।",
+  "chat.remote_media.internet_off": "ਇੰਟਰਨੈੱਟ ਬੰਦ ਹੈ",
+  "chat.remote_media.tor_paused": "Tor ਚਾਲੂ ਹੋਣ ਤੱਕ ਰੁਕਿਆ ਹੋਇਆ",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "ਕੈਮਰਾ",
@@ -717,6 +723,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 ਸਕਿੰਟ ਅੱਗੇ",
   "chat.media.image": "ਤਸਵੀਰ",
   "chat.media.tap_load_photo": "ਫ਼ੋਟੋ ਲੋਡ ਕਰਨ ਲਈ ਦਬਾਓ",
+  "chat.media.tap_load_voice": "ਵੌਇਸ ਨੋਟ ਲੋਡ ਕਰਨ ਲਈ ਦਬਾਓ",
   "chat.media.open_document": "{name} ਖੋਲ੍ਹੋ",
   "chat.media.document": "ਦਸਤਾਵੇਜ਼",
   "chat.media.tap_load_video": "ਵੀਡੀਓ ਲੋਡ ਕਰਨ ਲਈ ਦਬਾਓ",
@@ -740,7 +747,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "ਪ੍ਰਸਾਰਿਤ ਅਟੈਚਮੈਂਟ ਦਸਤਖ਼ਤੀ ਹੁੰਦੀ ਹੈ ਪਰ ਇਨਕ੍ਰਿਪਟਡ ਨਹੀਂ, ਇਸ ਲਈ ਇਸ ਨੂੰ ਕਿਸੇ ਨਿੱਜੀ ਗਰੁੱਪ ਵਿੱਚ ਭੇਜਣ ਨਾਲ ਉਹ ਖੁੱਲ੍ਹੀ ਪੈ ਜਾਵੇਗੀ ਜਦਕਿ ਇੱਥੋਂ ਦੀ ਲਿਖਤ ਇਨਕ੍ਰਿਪਟਡ ਰਹਿੰਦੀ ਹੈ।",
   "media.blocked.group_voice":
-    "ਸਿੱਧੀ ਆਵਾਜ਼ ਬਲੂਟੁੱਥ ਦੀ ਪਹੁੰਚ ਵਿੱਚ ਮੌਜੂਦ ਗਰੁੱਪ ਮੈਂਬਰਾਂ ਤੱਕ ਪਹੁੰਚਦੀ ਹੈ। ਇਸ ਵੇਲੇ ਇਸ ਗਰੁੱਪ ਦਾ ਕੋਈ ਵੀ ਪਹੁੰਚ ਵਿੱਚ ਨਹੀਂ ਹੈ।",
+    "ਸਿੱਧੀ ਆਵਾਜ਼ ਬਲੂਟੁੱਥ ਦੀ ਪਹੁੰਚ ਵਿੱਚ ਮੌਜੂਦ ਗਰੁੱਪ ਮੈਂਬਰਾਂ ਤੱਕ ਪਹੁੰਚਦੀ ਹੈ। ਇਸ ਵੇਲੇ ਇਸ ਗਰੁੱਪ ਦਾ ਕੋਈ ਵੀ ਪਹੁੰਚ ਵਿੱਚ ਨਹੀਂ ਹੈ। ਗਰੁੱਪ ਨੂੰ ਵੌਇਸ ਨੋਟ ਭੇਜਣ ਲਈ ਇੰਟਰਨੈੱਟ ਚਾਹੀਦਾ ਹੈ।",
+  "media.blocked.group_voice_tor":
+    "ਸਿੱਧੀ ਆਵਾਜ਼ ਬਲੂਟੁੱਥ ਦੀ ਪਹੁੰਚ ਵਿੱਚ ਮੌਜੂਦ ਗਰੁੱਪ ਮੈਂਬਰਾਂ ਤੱਕ ਪਹੁੰਚਦੀ ਹੈ। ਇਸ ਵੇਲੇ ਇਸ ਗਰੁੱਪ ਦਾ ਕੋਈ ਵੀ ਪਹੁੰਚ ਵਿੱਚ ਨਹੀਂ ਹੈ। Tor ਚਾਲੂ ਹੋਣ ਤੱਕ ਵੌਇਸ ਨੋਟ ਇੰਟਰਨੈੱਟ ਰਾਹੀਂ ਨਹੀਂ ਜਾ ਸਕਦਾ।",
   "media.blocked.group_voice_off":
     "ਗਰੁੱਪ ਵਿੱਚ ਬੋਲਣ ਲਈ ਸਿੱਧੀ ਆਵਾਜ਼ ਚਾਹੀਦੀ ਹੈ, ਜੋ ਬੰਦ ਹੈ। ਬਲੂਟੁੱਥ ਦੀ ਪਹੁੰਚ ਵਿੱਚ ਮੌਜੂਦ ਮੈਂਬਰਾਂ ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਚਾਲੂ ਕਰੋ।",
   "media.blocked.location_channel":

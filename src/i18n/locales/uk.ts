@@ -559,11 +559,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Згадати {name}",
   "chat.thread.someone_talking": "{hold}. {name} говорить.",
   "chat.thread.attach_note":
-    "Файли йдуть лише в радіусі Bluetooth. Текст і платежі дістають контактів через інтернет; вкладення — ні.",
+    "Відео й файли надсилаються лише в зоні Bluetooth. Фото й голосові нотатки доходять і до інтернет-контактів, поки ви в мережі.",
   "chat.thread.media_securing":
     "Спершу налаштовується шифрування з ними. Спробуйте за мить.",
   "chat.thread.media_unsupported":
     "Їхній застосунок не може отримувати зашифровані фото чи голосові нотатки, тож це не надіслано.",
+  "chat.thread.media_tor":
+    "Фото й голосові нотатки не йдуть через інтернет, поки Tor увімкнено.",
   "chat.thread.message_peer": "Написати {name}",
   "chat.thread.send": "Надіслати повідомлення",
   "chat.thread.group": "Група",
@@ -631,6 +633,12 @@ export const strings: Strings = {
   "chat.preview.reaction": "Додано реакцію {emoji}",
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body": "Надіслано з bitchat. Airhop не може це відкрити.",
+  "chat.remote_media.tap_load": "Торкніться, щоб завантажити",
+  "chat.remote_media.loading": "Завантаження…",
+  "chat.remote_media.failed":
+    "Не вдалося завантажити. Торкніться, щоб спробувати ще раз.",
+  "chat.remote_media.internet_off": "Інтернет вимкнено",
+  "chat.remote_media.tor_paused": "Призупинено, поки Tor увімкнено",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Камера",
@@ -746,6 +754,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Уперед на 5 секунд",
   "chat.media.image": "Зображення",
   "chat.media.tap_load_photo": "Торкніться, щоб завантажити фото",
+  "chat.media.tap_load_voice": "Торкніться, щоб завантажити голосову нотатку",
   "chat.media.open_document": "Відкрити {name}",
   "chat.media.document": "документ",
   "chat.media.tap_load_video": "Торкніться, щоб завантажити відео",
@@ -769,7 +778,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "Транслюване вкладення підписується, але не шифрується, тож надсилання його в приватну групу залишило б його відкритим, тоді як текст тут лишається зашифрованим.",
   "media.blocked.group_voice":
-    "Живий голос доходить до учасників групи в радіусі Bluetooth. Зараз нікого з цієї групи немає в радіусі.",
+    "Живий голос доходить до учасників групи в радіусі Bluetooth. Зараз нікого з цієї групи немає в радіусі. Для голосової нотатки в групу потрібен інтернет.",
+  "media.blocked.group_voice_tor":
+    "Живий голос доходить до учасників групи в радіусі Bluetooth. Зараз нікого з цієї групи немає в радіусі. Голосова нотатка не йде через інтернет, поки Tor увімкнено.",
   "media.blocked.group_voice_off":
     "Розмова в групі йде через живий голос, а він вимкнений. Увімкніть його в налаштуваннях, щоб дістатися учасників у радіусі Bluetooth.",
   "media.blocked.location_channel":

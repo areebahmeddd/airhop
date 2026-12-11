@@ -563,11 +563,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} noemen",
   "chat.thread.someone_talking": "{hold}. {name} is aan het woord.",
   "chat.thread.attach_note":
-    "Bestanden gaan alleen binnen Bluetooth-bereik. Tekst en betalingen bereiken contacten via internet; bijlagen niet.",
+    "Video’s en bestanden gaan alleen binnen Bluetooth-bereik. Foto’s en spraakberichten bereiken ook internetcontacten zolang je online bent.",
   "chat.thread.media_securing":
     "Eerst wordt een versleutelde verbinding met ze opgezet. Probeer het zo nog eens.",
   "chat.thread.media_unsupported":
     "Hun app kan geen versleutelde foto’s of spraakberichten ontvangen, dus dit is niet verstuurd.",
+  "chat.thread.media_tor":
+    "Foto’s en spraakberichten kunnen niet via internet zolang Tor aan staat.",
   "chat.thread.message_peer": "{name} schrijven",
   "chat.thread.send": "Bericht sturen",
   "chat.thread.group": "Groep",
@@ -634,6 +636,11 @@ export const strings: Strings = {
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body":
     "Gedeeld vanuit bitchat. Airhop kan het niet openen.",
+  "chat.remote_media.tap_load": "Tik om te laden",
+  "chat.remote_media.loading": "Laden…",
+  "chat.remote_media.failed": "Laden mislukt. Tik om het opnieuw te proberen.",
+  "chat.remote_media.internet_off": "Internet staat uit",
+  "chat.remote_media.tor_paused": "Gepauzeerd zolang Tor aan staat",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Camera",
@@ -750,6 +757,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 seconden vooruit",
   "chat.media.image": "Afbeelding",
   "chat.media.tap_load_photo": "Tik om de foto te laden",
+  "chat.media.tap_load_voice": "Tik om het spraakbericht te laden",
   "chat.media.open_document": "{name} openen",
   "chat.media.document": "document",
   "chat.media.tap_load_video": "Tik om de video te laden",
@@ -773,7 +781,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "Een uitzendbijlage wordt wel ondertekend maar niet versleuteld, dus hem naar een privégroep sturen zou hem onversleuteld verspreiden terwijl de tekst hier versleuteld blijft.",
   "media.blocked.group_voice":
-    "Live spraak bereikt groepsleden binnen Bluetooth-bereik. Er is nu niemand uit deze groep binnen bereik.",
+    "Live spraak bereikt groepsleden binnen Bluetooth-bereik. Er is nu niemand uit deze groep binnen bereik. Een spraakbericht aan een groep heeft internet nodig.",
+  "media.blocked.group_voice_tor":
+    "Live spraak bereikt groepsleden binnen Bluetooth-bereik. Er is nu niemand uit deze groep binnen bereik. Een spraakbericht kan niet via internet zolang Tor aan staat.",
   "media.blocked.group_voice_off":
     "Praten in een groep gebruikt live spraak, en die staat uit. Zet het aan in Instellingen om leden binnen Bluetooth-bereik te bereiken.",
   "media.blocked.location_channel":

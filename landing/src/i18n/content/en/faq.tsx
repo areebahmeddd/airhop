@@ -72,8 +72,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
                 hold the mic to talk like a walkie-talkie, or stream your camera to everyone nearby.
               </li>
               <li>
-                <strong>Only text crosses the internet.</strong> Photos, files, and voice notes ride
-                Bluetooth or Wi-Fi, so sending one needs the other person nearby.
+                <strong>Only text, photos and voice notes cross the internet.</strong> Videos and
+                other files ride Bluetooth or Wi-Fi, so sending one needs the other person nearby.
               </li>
               <li>
                 <strong>1 MiB per file.</strong> bitchat refuses anything larger the moment it
@@ -81,12 +81,12 @@ export const FAQ_SECTIONS: FaqSection[] = [
               </li>
               <li>
                 <strong>Attachments do not queue.</strong> A text message waits on your phone until
-                a route appears. A file has to leave while a link exists, so it fails and offers a
+                a route appears. A file has to leave while it has a route, so it fails and offers a
                 retry rather than sitting in a queue that may never drain.
               </li>
               <li>
-                <strong>No cloud backup.</strong> Nothing is stored off your phone, so losing the
-                phone loses the history. That is the trade for having nothing to seize or subpoena.
+                <strong>No cloud backup.</strong> Your history is kept only on your phone, so losing
+                the phone loses it. That is the trade for having nothing to seize or subpoena.
               </li>
             </ul>
             Desktop, browser, terminal, and watch clients are planned. The{" "}
@@ -166,9 +166,10 @@ export const FAQ_SECTIONS: FaqSection[] = [
         q: "What media can I send?",
         a: (
           <>
-            Images, voice notes, videos, and any other file format, over Bluetooth or Wi-Fi. Each
-            file is sent as one packet, split into fragments for the radio, paced so the radio is
-            not overrun, and reassembled on the other side. Each kind has its own budget:
+            Images, voice notes, videos, and any other file format, over Bluetooth or Wi-Fi, and
+            photos and voice notes over the internet too. On the mesh each file is sent as one
+            packet, split into fragments for the radio, paced so the radio is not overrun, and
+            reassembled on the other side. Each kind has its own budget:
             <ul className="marker:text-mute my-2 list-disc space-y-1 ps-5">
               <li>
                 <strong>Any file:</strong> up to 1 MiB. The ceiling is bitchat&apos;s, enforced the
@@ -415,30 +416,32 @@ export const FAQ_SECTIONS: FaqSection[] = [
         a: "No. The internet fallback is optional. If you prefer to stay purely on the BLE mesh, you can. The app works fully offline without any Nostr configuration.",
       },
       {
-        q: "Why can't I send a photo or file over the internet?",
+        q: "Can I send a photo or file over the internet?",
         a: (
           <>
-            Because the fallback carries text, not media. Attachments travel on the Bluetooth
-            file-transfer path and are never bridged to Nostr, so the attach button is offered only
-            where the file can arrive: the public Bluetooth channel, and direct messages with
-            someone you know over the mesh, where the file goes only while your phones are directly
-            linked. It is missing in location channels, in a cell you have teleported into, and in a
-            conversation with someone you only know through a relay, because everyone there is
-            reached over the internet and the file would go nowhere.
+            A photo or voice note, yes, the way bitchat sends one. When the person you are writing
+            to is out of Bluetooth range but reachable over the internet, Airhop encrypts the file
+            on your phone under a key of its own, uploads the ciphertext to a public media server,
+            and sends the link and the key inside the encrypted message. A voice note to a private
+            group goes the same way. The server holds a file it cannot open, though it sees your IP
+            address, and the recipient's when they fetch it.
             <br />
             <br />
-            It is missing in private channels and groups for a different reason. A direct attachment
-            can be sealed inside one person's session, but a broadcast one has no single session to
-            seal to, so it goes out signed and readable for bitchat compatibility. Putting that into
-            a room whose text is encrypted would quietly undo the privacy of that room. bitchat
-            draws the same line in the same places, which is part of how the two apps stay
-            predictable to each other.
+            Videos and other files travel only over Bluetooth, LAN or Wi-Fi, since bitchat renders
+            only photos and voice notes this way. Attachments are missing in location channels, in a
+            cell you have teleported into, and in a conversation with someone you only know through
+            a relay, where nobody is in range and a pseudonym should not be tied to a file.
             <br />
             <br />
-            In practice:{" "}
-            <strong>text reaches anyone, anywhere; media waits until you are near</strong>. And
-            unlike a text message, an attachment does not sit in a queue and send itself later. The
-            send fails while nobody is in range, and you retry it when somebody is.
+            They are missing in private channels, and photos in groups, for a different reason. A
+            direct attachment can be sealed inside one person's session, but a broadcast one has no
+            single session to seal to, so it goes out signed and readable for bitchat compatibility.
+            Putting that into a room whose text is encrypted would quietly undo the privacy of that
+            room.
+            <br />
+            <br />
+            And unlike a text message, an attachment does not sit in a queue and send itself later.
+            The send fails while it has no route, and you retry it when it does.
           </>
         ),
       },

@@ -7,6 +7,7 @@ import { bytesToBase64, bytesToBase64Url } from "@core/encoding/base64";
 import {
   aggregateReactions,
   encodeReaction,
+  encodeRemoteMediaMarker,
   encodeReply,
   graphemes,
   hasRemoteMediaMarkerPrefix,
@@ -17,6 +18,7 @@ import {
   meshMessageStableID,
   parseBoundedReply,
   parseReaction,
+  parseRemoteMediaDescriptor,
   parseRemoteMediaMarker,
   parseReply,
   previewOf,
@@ -152,6 +154,18 @@ describe("isBoundedReaction", () => {
   it("refuses anything more than a reaction", () => {
     expect(isBoundedReaction("[react:abcd1234:👍] buy now")).toBe(false);
     expect(isBoundedReaction("plain text")).toBe(false);
+  });
+
+  it("refuses a field holding @ or whitespace, as a dressed-up mention would", () => {
+    for (const forged of [
+      "[react:@alice:👍]",
+      "[react:abcd1234:@me]",
+      "[react:ab cd:👍]",
+      "[react:abcd1234:👍\u00A0x]",
+    ]) {
+      expect(parseReaction(forged)).not.toBeNull();
+      expect(isBoundedReaction(forged)).toBe(false);
+    }
   });
 
   it("refuses an emoji padded with combining marks", () => {
@@ -443,7 +457,14 @@ describe("parseRemoteMediaMarker", () => {
       { u: "http://blossom.primal.net/abc" },
       { u: "https://user@blossom.primal.net/abc" },
       { u: "https:///abc" },
-      { u: "https://host/a b" },
+      { u: "https://host.example/a b" },
+      { u: "https://localhost/abc" },
+      { u: "https://nas.local/abc" },
+      { u: "https://router.home.arpa/abc" },
+      { u: "https://intranet/abc" },
+      { u: "https://192.168.1.10/abc" },
+      { u: "https://0x7f.1/abc" },
+      { u: "https://[::1]/abc" },
       { k: bytesToBase64Url(new Uint8Array(31)) },
       { h: "zz".repeat(32) },
       { h: "ＡＢ".repeat(32) },
@@ -459,6 +480,30 @@ describe("parseRemoteMediaMarker", () => {
     expect(parseRemoteMediaMarker("[bitchat-media:v1:!!!]")).toBeNull();
     expect(parseRemoteMediaMarker(`x ${marker(descriptor())}`)).toBeNull();
     expect(parseRemoteMediaMarker(`${marker(descriptor())} x`)).toBeNull();
+  });
+
+  it("carries what a fetch needs in the full descriptor", () => {
+    const media = parseRemoteMediaDescriptor(
+      marker(
+        descriptor({
+          h: HEX64.toUpperCase(),
+          u: "https://Cdn.Example.com:8443/x",
+        }),
+      ),
+    );
+    expect(media).toMatchObject({
+      url: "https://Cdn.Example.com:8443/x",
+      cipherSha256: HEX64.toLowerCase(),
+      plainSha256: HEX64.toLowerCase(),
+    });
+    expect(media?.key).toEqual(new Uint8Array(32).fill(7));
+  });
+
+  it("encodes a descriptor with sorted keys and unpadded base64url", () => {
+    // bitchat-ios also escapes "/" in the URL as "\/"; both parse the same.
+    const sent = marker(descriptor());
+    const media = parseRemoteMediaDescriptor(sent)!;
+    expect(encodeRemoteMediaMarker(media)).toBe(sent);
   });
 
   it("decodes either base64 alphabet with optional padding, and no whitespace", () => {

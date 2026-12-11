@@ -558,11 +558,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Nämn {name}",
   "chat.thread.someone_talking": "{hold}. {name} talar.",
   "chat.thread.attach_note":
-    "Filer skickas bara inom Bluetooth-räckhåll. Text och betalningar når kontakter över internet; bilagor gör det inte.",
+    "Videor och filer skickas bara inom Bluetooth-räckvidd. Foton och röstmeddelanden når även internetkontakter medan du är online.",
   "chat.thread.media_securing":
     "Först sätts en krypterad anslutning upp med dem. Försök igen om en stund.",
   "chat.thread.media_unsupported":
     "Deras app kan inte ta emot krypterade foton eller röstmeddelanden, så det här skickades inte.",
+  "chat.thread.media_tor":
+    "Foton och röstmeddelanden kan inte gå via internet medan Tor är på.",
   "chat.thread.message_peer": "Skriv till {name}",
   "chat.thread.send": "Skicka meddelande",
   "chat.thread.group": "Grupp",
@@ -628,6 +630,12 @@ export const strings: Strings = {
   "chat.preview.reaction": "Reagerade med {emoji}",
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body": "Delat från bitchat. Airhop kan inte öppna det.",
+  "chat.remote_media.tap_load": "Tryck för att läsa in",
+  "chat.remote_media.loading": "Läser in…",
+  "chat.remote_media.failed":
+    "Det gick inte att läsa in. Tryck för att försöka igen.",
+  "chat.remote_media.internet_off": "Internet är avstängt",
+  "chat.remote_media.tor_paused": "Pausad medan Tor är på",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -741,6 +749,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 sekunder framåt",
   "chat.media.image": "Bild",
   "chat.media.tap_load_photo": "Tryck för att läsa in fotot",
+  "chat.media.tap_load_voice": "Tryck för att läsa in röstmeddelandet",
   "chat.media.open_document": "Öppna {name}",
   "chat.media.document": "dokument",
   "chat.media.tap_load_video": "Tryck för att läsa in videon",
@@ -764,7 +773,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "En utsänd bilaga signeras men krypteras inte, så att skicka en till en privat grupp skulle lägga den i klartext medan texten här förblir krypterad.",
   "media.blocked.group_voice":
-    "Direktröst når gruppmedlemmar inom Bluetooth-räckvidd. Ingen från den här gruppen är inom räckvidd just nu.",
+    "Direktröst når gruppmedlemmar inom Bluetooth-räckvidd. Ingen från den här gruppen är inom räckvidd just nu. Ett röstmeddelande till en grupp kräver internet.",
+  "media.blocked.group_voice_tor":
+    "Direktröst når gruppmedlemmar inom Bluetooth-räckvidd. Ingen från den här gruppen är inom räckvidd just nu. Ett röstmeddelande kan inte gå via internet medan Tor är på.",
   "media.blocked.group_voice_off":
     "Att prata i en grupp använder direktröst, som är avstängd. Slå på den i Inställningar för att nå medlemmar inom Bluetooth-räckvidd.",
   "media.blocked.location_channel":

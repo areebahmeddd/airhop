@@ -576,11 +576,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Banggitin si {name}",
   "chat.thread.someone_talking": "{hold}. Nagsasalita si {name}.",
   "chat.thread.attach_note":
-    "Sa saklaw lang ng Bluetooth naipapadala ang mga file. Umaabot sa mga contact sa internet ang teksto at bayad; ang mga attachment, hindi.",
+    "Sa loob lang ng abot ng Bluetooth naipapadala ang mga video at file. Umaabot din sa mga contact sa internet ang mga larawan at voice note habang online ka.",
   "chat.thread.media_securing":
     "Inihahanda pa ang encryption sa kanila. Subukan ulit maya-maya.",
   "chat.thread.media_unsupported":
     "Hindi makatanggap ang app nila ng naka-encrypt na larawan o voice note, kaya hindi ito naipadala.",
+  "chat.thread.media_tor":
+    "Hindi maipapadala sa internet ang mga larawan at voice note habang naka-on ang Tor.",
   "chat.thread.message_peer": "Mag-mensahe kay {name}",
   "chat.thread.send": "Magpadala ng mensahe",
   "chat.thread.group": "Grupo",
@@ -648,6 +650,11 @@ export const strings: Strings = {
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body":
     "Ibinahagi mula sa bitchat. Hindi ito mabubuksan ng Airhop.",
+  "chat.remote_media.tap_load": "I-tap para i-load",
+  "chat.remote_media.loading": "Nilo-load…",
+  "chat.remote_media.failed": "Hindi ma-load. I-tap para subukan ulit.",
+  "chat.remote_media.internet_off": "Naka-off ang internet",
+  "chat.remote_media.tor_paused": "Naka-pause habang naka-on ang Tor",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Camera",
@@ -765,6 +772,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Sumulong nang 5 segundo",
   "chat.media.image": "Imahe",
   "chat.media.tap_load_photo": "I-tap para i-load ang larawan",
+  "chat.media.tap_load_voice": "I-tap para i-load ang voice note",
   "chat.media.open_document": "Buksan ang {name}",
   "chat.media.document": "dokumento",
   "chat.media.tap_load_video": "I-tap para i-load ang video",
@@ -788,7 +796,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "Nilalagdaan pero hindi ini-encrypt ang isang broadcast na attachment, kaya kapag ipinadala ito sa pribadong grupo, mailalantad ito samantalang nananatiling naka-encrypt ang teksto rito.",
   "media.blocked.group_voice":
-    "Umaabot ang live na boses sa mga miyembro ng grupo na abot ng Bluetooth. Walang sinuman mula sa grupong ito ang nasa abot ngayon.",
+    "Umaabot ang live na boses sa mga miyembro ng grupo na abot ng Bluetooth. Walang sinuman mula sa grupong ito ang nasa abot ngayon. Kailangan ng internet ang voice note sa isang grupo.",
+  "media.blocked.group_voice_tor":
+    "Umaabot ang live na boses sa mga miyembro ng grupo na abot ng Bluetooth. Walang sinuman mula sa grupong ito ang nasa abot ngayon. Hindi maipapadala sa internet ang voice note habang naka-on ang Tor.",
   "media.blocked.group_voice_off":
     "Gumagamit ng live na boses ang pagsasalita sa grupo, at naka-off ito. I-on ito sa Mga Setting para maabot ang mga miyembrong abot ng Bluetooth.",
   "media.blocked.location_channel":

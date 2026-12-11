@@ -67,7 +67,7 @@ No recipient tag is checked on the rumor: the seal is encrypted to our key, so a
 
 bitchat never puts raw text in a Nostr DM. The rumor's content is `"bitchat1:" + base64url(packet)`, where the packet is an unsigned `NOISE_ENCRYPTED` frame (the mesh wire format) holding a Noise payload: `PRIVATE_MESSAGE`, `DELIVERED`, `READ_RECEIPT`, or Airhop's `CONTACT_CARD` and `DM_PREKEYS`. A bitchat client drops a DM without the prefix.
 
-- Content is capped at one `PrivateMessagePacket`, 255 UTF-8 bytes; `encodeBitchatDmEnvelope` returns null past it.
+- Content is capped at one `PrivateMessagePacket`, 255 UTF-8 bytes; `encodeBitchatDmEnvelope` returns null past it. Decoding also accepts bitchat-ios's extended content (`0x02`, up to 16,000 bytes), which it sends only for a media marker.
 - A pseudonymous (location-channel) DM puts random bytes in `senderID`, never our mesh ID, which would tie the cell identity to it.
 - **Receipts.** A message read after its sender left range has no mesh route for its receipt, so `sendReadReceipts` sends it over Nostr; a DM that arrived over Nostr is acknowledged over Nostr. Couriered mail is acknowledged over both routes.
 

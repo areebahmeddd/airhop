@@ -566,11 +566,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Menziona {name}",
   "chat.thread.someone_talking": "{hold}. {name} sta parlando.",
   "chat.thread.attach_note":
-    "I file partono solo nel raggio del Bluetooth. Testo e pagamenti raggiungono i contatti via internet; gli allegati no.",
+    "Video e file partono solo nel raggio del Bluetooth. Foto e note vocali raggiungono anche i contatti via Internet finché sei online.",
   "chat.thread.media_securing":
     "La cifratura con questa persona è ancora in preparazione. Riprova tra un momento.",
   "chat.thread.media_unsupported":
     "L’app di questa persona non può ricevere foto o note vocali cifrate, quindi non è stato inviato.",
+  "chat.thread.media_tor":
+    "Foto e note vocali non possono passare da Internet finché Tor è attivo.",
   "chat.thread.message_peer": "Scrivi a {name}",
   "chat.thread.send": "Invia il messaggio",
   "chat.thread.group": "Gruppo",
@@ -636,6 +638,11 @@ export const strings: Strings = {
   "chat.preview.reaction": "Ha reagito con {emoji}",
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body": "Condiviso da bitchat. Airhop non può aprirlo.",
+  "chat.remote_media.tap_load": "Tocca per caricare",
+  "chat.remote_media.loading": "Caricamento…",
+  "chat.remote_media.failed": "Caricamento non riuscito. Tocca per riprovare.",
+  "chat.remote_media.internet_off": "Internet disattivato",
+  "chat.remote_media.tor_paused": "In pausa finché Tor è attivo",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Fotocamera",
@@ -753,6 +760,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Avanti di 5 secondi",
   "chat.media.image": "Immagine",
   "chat.media.tap_load_photo": "Tocca per caricare la foto",
+  "chat.media.tap_load_voice": "Tocca per caricare la nota vocale",
   "chat.media.open_document": "Apri {name}",
   "chat.media.document": "documento",
   "chat.media.tap_load_video": "Tocca per caricare il video",
@@ -776,7 +784,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "Un allegato in broadcast è firmato ma non cifrato, quindi inviarlo in un gruppo privato lo lascerebbe in chiaro mentre il testo qui resta cifrato.",
   "media.blocked.group_voice":
-    "La voce in diretta raggiunge i membri del gruppo nel raggio Bluetooth. Al momento nessuno di questo gruppo è nel raggio.",
+    "La voce in diretta raggiunge i membri del gruppo nel raggio Bluetooth. Al momento nessuno di questo gruppo è nel raggio. Una nota vocale a un gruppo ha bisogno di Internet.",
+  "media.blocked.group_voice_tor":
+    "La voce in diretta raggiunge i membri del gruppo nel raggio Bluetooth. Al momento nessuno di questo gruppo è nel raggio. Una nota vocale non può passare da Internet finché Tor è attivo.",
   "media.blocked.group_voice_off":
     "Parlare in un gruppo usa la voce in diretta, che è disattivata. Attivala nelle Impostazioni per raggiungere i membri nel raggio Bluetooth.",
   "media.blocked.location_channel":

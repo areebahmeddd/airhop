@@ -552,11 +552,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Nhắc tới {name}",
   "chat.thread.someone_talking": "{hold}. {name} đang nói.",
   "chat.thread.attach_note":
-    "Tệp chỉ gửi được trong tầm Bluetooth. Văn bản và thanh toán tới được các liên hệ trên Internet; tệp đính kèm thì không.",
+    "Video và tệp chỉ gửi được trong phạm vi Bluetooth. Ảnh và tin nhắn thoại cũng đến được danh bạ qua internet khi bạn đang trực tuyến.",
   "chat.thread.media_securing":
     "Đang thiết lập mã hóa với họ trước. Hãy thử lại sau giây lát.",
   "chat.thread.media_unsupported":
     "Ứng dụng của họ không nhận được ảnh hay tin nhắn thoại đã mã hóa, nên nội dung này không được gửi.",
+  "chat.thread.media_tor":
+    "Ảnh và tin nhắn thoại không thể gửi qua internet khi Tor đang bật.",
   "chat.thread.message_peer": "Nhắn tin cho {name}",
   "chat.thread.send": "Gửi tin nhắn",
   "chat.thread.group": "Nhóm",
@@ -622,6 +624,11 @@ export const strings: Strings = {
   "chat.preview.reaction": "Đã bày tỏ cảm xúc {emoji}",
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body": "Được chia sẻ từ bitchat. Airhop không thể mở.",
+  "chat.remote_media.tap_load": "Chạm để tải",
+  "chat.remote_media.loading": "Đang tải…",
+  "chat.remote_media.failed": "Không tải được. Chạm để thử lại.",
+  "chat.remote_media.internet_off": "Internet đang tắt",
+  "chat.remote_media.tor_paused": "Tạm dừng khi Tor đang bật",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Máy ảnh",
@@ -735,6 +742,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Tới 5 giây",
   "chat.media.image": "Hình ảnh",
   "chat.media.tap_load_photo": "Chạm để tải ảnh",
+  "chat.media.tap_load_voice": "Chạm để tải tin nhắn thoại",
   "chat.media.open_document": "Mở {name}",
   "chat.media.document": "tài liệu",
   "chat.media.tap_load_video": "Chạm để tải video",
@@ -758,7 +766,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "Tệp đính kèm phát quảng bá thì được ký nhưng không được mã hóa, nên gửi một tệp như vậy vào nhóm riêng tư sẽ để nó phơi ra rõ ràng trong khi văn bản ở đây vẫn được mã hóa.",
   "media.blocked.group_voice":
-    "Thoại trực tiếp đến được các thành viên nhóm trong phạm vi Bluetooth. Hiện không có ai trong nhóm này ở trong phạm vi.",
+    "Thoại trực tiếp đến được các thành viên nhóm trong phạm vi Bluetooth. Hiện không có ai trong nhóm này ở trong phạm vi. Tin nhắn thoại gửi vào nhóm cần có internet.",
+  "media.blocked.group_voice_tor":
+    "Thoại trực tiếp đến được các thành viên nhóm trong phạm vi Bluetooth. Hiện không có ai trong nhóm này ở trong phạm vi. Tin nhắn thoại không thể gửi qua internet khi Tor đang bật.",
   "media.blocked.group_voice_off":
     "Nói trong nhóm dùng thoại trực tiếp, hiện đang tắt. Hãy bật trong Cài đặt để đến được các thành viên trong phạm vi Bluetooth.",
   "media.blocked.location_channel":

@@ -561,11 +561,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Sebut {name}",
   "chat.thread.someone_talking": "{hold}. {name} sedang bicara.",
   "chat.thread.attach_note":
-    "Berkas hanya terkirim dalam jangkauan Bluetooth. Teks dan pembayaran menjangkau kontak lewat internet; lampiran tidak.",
+    "Video dan file hanya terkirim dalam jangkauan Bluetooth. Foto dan catatan suara juga sampai ke kontak internet selama kamu online.",
   "chat.thread.media_securing":
     "Sedang menyiapkan enkripsi dengan mereka dulu. Coba lagi sebentar lagi.",
   "chat.thread.media_unsupported":
     "Aplikasi mereka tidak bisa menerima foto atau catatan suara terenkripsi, jadi ini tidak dikirim.",
+  "chat.thread.media_tor":
+    "Foto dan catatan suara tidak bisa dikirim lewat internet selama Tor aktif.",
   "chat.thread.message_peer": "Kirimi {name} pesan",
   "chat.thread.send": "Kirim pesan",
   "chat.thread.group": "Grup",
@@ -632,6 +634,11 @@ export const strings: Strings = {
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body":
     "Dibagikan dari bitchat. Airhop tidak dapat membukanya.",
+  "chat.remote_media.tap_load": "Ketuk untuk memuat",
+  "chat.remote_media.loading": "Memuat…",
+  "chat.remote_media.failed": "Gagal memuat. Ketuk untuk mencoba lagi.",
+  "chat.remote_media.internet_off": "Internet mati",
+  "chat.remote_media.tor_paused": "Dijeda selama Tor aktif",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -747,6 +754,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Maju 5 detik",
   "chat.media.image": "Gambar",
   "chat.media.tap_load_photo": "Ketuk untuk memuat foto",
+  "chat.media.tap_load_voice": "Ketuk untuk memuat catatan suara",
   "chat.media.open_document": "Buka {name}",
   "chat.media.document": "dokumen",
   "chat.media.tap_load_video": "Ketuk untuk memuat video",
@@ -770,7 +778,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "Lampiran siaran ditandatangani tetapi tidak dienkripsi, jadi mengirimnya ke grup pribadi akan membuatnya terbuka sementara teks di sini tetap terenkripsi.",
   "media.blocked.group_voice":
-    "Suara langsung menjangkau anggota grup dalam jangkauan Bluetooth. Saat ini tidak ada anggota grup ini dalam jangkauan.",
+    "Suara langsung menjangkau anggota grup dalam jangkauan Bluetooth. Saat ini tidak ada anggota grup ini dalam jangkauan. Catatan suara ke grup membutuhkan internet.",
+  "media.blocked.group_voice_tor":
+    "Suara langsung menjangkau anggota grup dalam jangkauan Bluetooth. Saat ini tidak ada anggota grup ini dalam jangkauan. Catatan suara tidak bisa dikirim lewat internet selama Tor aktif.",
   "media.blocked.group_voice_off":
     "Berbicara di grup memakai suara langsung, yang sedang nonaktif. Aktifkan di Pengaturan untuk menjangkau anggota dalam jangkauan Bluetooth.",
   "media.blocked.location_channel":

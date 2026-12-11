@@ -29,7 +29,7 @@ These do not change under schedule pressure or feature requests.
 
 4. **No central server.** No infrastructure to seize. No company to subpoena. No service to shut down.
 
-5. **Nothing to hand over.** Message content exists only on the devices in the conversation. No server copy, so no account to subpoena and no backup to compel. Keys live in the keychain, never beside the history. Panic wipe destroys every key, message and cached file in under one second.
+5. **Nothing to hand over.** Message content is readable only on the devices in the conversation. What a server holds (a relay's sealed DM, a media server's encrypted photo) is ciphertext it cannot open, tied to no account, so there is no account to subpoena and no backup to compel. Keys live in the keychain, never beside the history. Panic wipe destroys every key, message and cached file in under one second.
 
 6. **bitchat wire compatibility.** Airhop nodes must communicate with bitchat nodes. The BLE packet wire format, service UUIDs, and peer ID derivation algorithm are fixed. Breaking this requires a protocol version bump and explicit compatibility testing.
 
@@ -80,6 +80,7 @@ What each feature is for, and when someone would reach for it.
 ### Internet
 
 - Nostr bridging. Picks up where Bluetooth range ends, without a server we own.
+- Photos and voice notes over the internet. One for someone out of range, or a voice note to a group, is encrypted on the phone and left on a public media server, as bitchat sends it. Only the people in the conversation get the key.
 - Geo-relay discovery. Location channels pick relays near that place, so people in one city converge on the same ones.
 - Mesh bridge. Joins your local `#bluetooth` room to another crowd too far away to reach by radio.
 - Internet gateway. Off by default. Turn it on and your phone carries public location traffic for nearby people who have no connection of their own.

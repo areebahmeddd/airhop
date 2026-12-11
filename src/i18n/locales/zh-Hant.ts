@@ -523,10 +523,11 @@ export const strings: Strings = {
   "chat.thread.mention": "提及 {name}",
   "chat.thread.someone_talking": "{hold}。{name} 正在說話。",
   "chat.thread.attach_note":
-    "檔案只在藍牙範圍內傳送。文字和付款觸及得到網路上的聯絡人，附件則不行。",
+    "影片和檔案只能在藍牙範圍內傳送。你在線上時，照片和語音留言也能送達網路聯絡人。",
   "chat.thread.media_securing": "正在先與對方建立加密。請稍後再試。",
   "chat.thread.media_unsupported":
     "對方的 App 無法接收加密的照片或語音留言，因此未傳送。",
+  "chat.thread.media_tor": "Tor 開啟時，照片和語音留言無法透過網路傳送。",
   "chat.thread.message_peer": "傳訊息給 {name}",
   "chat.thread.send": "傳送訊息",
   "chat.thread.group": "群組",
@@ -586,6 +587,11 @@ export const strings: Strings = {
   "chat.preview.reaction": "回應了 {emoji}",
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body": "從 bitchat 分享。Airhop 無法開啟。",
+  "chat.remote_media.tap_load": "點一下載入",
+  "chat.remote_media.loading": "正在載入…",
+  "chat.remote_media.failed": "載入失敗。點一下重試。",
+  "chat.remote_media.internet_off": "網路已關閉",
+  "chat.remote_media.tor_paused": "Tor 開啟時暫停",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "相機",
@@ -696,6 +702,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "快轉 5 秒",
   "chat.media.image": "圖片",
   "chat.media.tap_load_photo": "點一下載入照片",
+  "chat.media.tap_load_voice": "點一下載入語音留言",
   "chat.media.open_document": "開啟 {name}",
   "chat.media.document": "文件",
   "chat.media.tap_load_video": "點一下載入影片",
@@ -717,7 +724,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "廣播附件只有簽章而沒有加密，所以把它送進私密群組會讓它以明文暴露，而這裡的文字仍然是加密的。",
   "media.blocked.group_voice":
-    "即時語音會傳到藍牙範圍內的群組成員。現在這個群組裡沒有人在範圍內。",
+    "即時語音會傳到藍牙範圍內的群組成員。現在這個群組裡沒有人在範圍內。向群組傳送語音留言需要連網。",
+  "media.blocked.group_voice_tor":
+    "即時語音會傳到藍牙範圍內的群組成員。現在這個群組裡沒有人在範圍內。Tor 開啟時，語音留言無法透過網路傳送。",
   "media.blocked.group_voice_off":
     "在群組裡說話需要即時語音，而它已關閉。在設定中開啟它，即可傳到藍牙範圍內的成員。",
   "media.blocked.location_channel":

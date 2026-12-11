@@ -104,6 +104,11 @@ export interface NoisePayload {
 // PrivateMessagePacket TLV type bytes.
 const TLV_MESSAGE_ID = 0x00;
 const TLV_CONTENT = 0x01;
+// Content with a two-byte big-endian length, for a remote media marker past
+// 255 bytes. Sent only over Nostr and only for a marker, as bitchat-ios sends
+// it, since older decoders reject the tag; decoded on every path.
+const TLV_EXTENDED_CONTENT = 0x02;
+const EXTENDED_CONTENT_MAX_BYTES = 16_000;
 
 // How much text one DM can carry, in BYTES of UTF-8 rather than characters.
 //
@@ -124,25 +129,38 @@ function utf8(s: string): Uint8Array {
 // Encode a PrivateMessagePacket: [0x00,len,messageID][0x01,len,content], then
 // an Airhop peer's disappearing timer (dm-timer.ts). Returns null when either
 // field exceeds its single-byte length; see PRIVATE_MESSAGE_MAX_CONTENT_BYTES.
+// `extended` lets content past that go as 0x02 instead, which only the Nostr
+// envelope asks for, and only for a remote media marker.
 export function encodePrivateMessagePacket(
   messageID: string,
   content: string,
   timer?: DmTimer,
+  extended = false,
 ): Uint8Array | null {
   const id = utf8(messageID);
   const c = utf8(content);
-  if (id.length > 255 || c.length > PRIVATE_MESSAGE_MAX_CONTENT_BYTES) {
-    return null;
-  }
+  const limit = extended
+    ? EXTENDED_CONTENT_MAX_BYTES
+    : PRIVATE_MESSAGE_MAX_CONTENT_BYTES;
+  if (id.length > 255 || c.length > limit) return null;
+  const long = c.length > PRIVATE_MESSAGE_MAX_CONTENT_BYTES;
   const extra = timer === undefined ? [] : encodeDmTimer(timer);
-  const out = new Uint8Array(2 + id.length + 2 + c.length + extra.length);
+  const out = new Uint8Array(
+    2 + id.length + (long ? 3 : 2) + c.length + extra.length,
+  );
   let o = 0;
   out[o++] = TLV_MESSAGE_ID;
   out[o++] = id.length;
   out.set(id, o);
   o += id.length;
-  out[o++] = TLV_CONTENT;
-  out[o++] = c.length;
+  if (long) {
+    out[o++] = TLV_EXTENDED_CONTENT;
+    out[o++] = c.length >> 8;
+    out[o++] = c.length & 0xff;
+  } else {
+    out[o++] = TLV_CONTENT;
+    out[o++] = c.length;
+  }
   out.set(c, o);
   out.set(extra, o + c.length);
   return out;
@@ -158,14 +176,28 @@ export function decodePrivateMessagePacket(
   const dec = new TextDecoder();
   while (off + 2 <= data.length) {
     const type = data[off];
-    const len = data[off + 1];
-    off += 2;
+    let len: number;
+    if (type === TLV_EXTENDED_CONTENT) {
+      if (off + 3 > data.length) return null;
+      len = (data[off + 1] << 8) | data[off + 2];
+      if (len > EXTENDED_CONTENT_MAX_BYTES) return null;
+      off += 3;
+    } else {
+      len = data[off + 1];
+      off += 2;
+    }
     if (off + len > data.length) return null;
     const value = data.slice(off, off + len);
     off += len;
-    if (type === TLV_MESSAGE_ID) messageID = dec.decode(value);
-    else if (type === TLV_CONTENT) content = dec.decode(value);
-    else if (!readDmTimerTlv(type, value, timer)) return null;
+    // A second ID or body is refused rather than letting the last one win, as
+    // bitchat-ios refuses it.
+    if (type === TLV_MESSAGE_ID) {
+      if (messageID !== null) return null;
+      messageID = dec.decode(value);
+    } else if (type === TLV_CONTENT || type === TLV_EXTENDED_CONTENT) {
+      if (content !== null) return null;
+      content = dec.decode(value);
+    } else if (!readDmTimerTlv(type, value, timer)) return null;
   }
   if (messageID === null || content === null) return null;
   const complete = completeDmTimer(timer);
@@ -193,8 +225,9 @@ export function encodeNoisePrivateMessage(
   messageID: string,
   content: string,
   timer?: DmTimer,
+  extended = false,
 ): Uint8Array | null {
-  const pmp = encodePrivateMessagePacket(messageID, content, timer);
+  const pmp = encodePrivateMessagePacket(messageID, content, timer, extended);
   if (pmp === null) return null;
   return typedPayload(NoisePayloadType.PRIVATE_MESSAGE, pmp);
 }

@@ -55,6 +55,7 @@ import {
   TAG_MESSAGE_ID,
 } from "@core/nostr/geohash-presence";
 import { giftWrapSince, unwrapDm, wrapDm } from "@core/nostr/gift-wrap";
+import { parseNip40ExpirationMs } from "@core/nostr/nip40-expiration";
 import type { NostrClient } from "@core/nostr/nostr-client";
 import { ProcessedEvents } from "@core/nostr/processed-events";
 import { sharedRowID } from "@core/nostr/shared-row-id";
@@ -1030,11 +1031,15 @@ export class GeohashChannelService {
     return this.identityFor(geohash).pubKeyHex;
   }
 
-  // Flush queued read receipts for a geo-DM conversation when its thread opens.
+  // Flush queued read receipts for a geo-DM conversation when its thread opens,
+  // each from the identity its message was sent to. A row gone since owes
+  // nothing, and no other cell may answer for it.
   sendGeoReadReceipts(pubkey: string): void {
-    const geohash = this.geohashForGeoDmPeer(pubkey);
-    if (geohash === undefined) return;
+    const chat = useChatStore.getState();
+    const rows = chat.messages[chat.resolveChannel(`dm:nostr_${pubkey}`)] ?? [];
     for (const messageID of this.pendingGeoDmReadAcks.take(pubkey)) {
+      const geohash = rows.find((m) => m.id === messageID)?.viaGeohash;
+      if (geohash === undefined) continue;
       this.publishGeoWrap(
         geohash,
         pubkey,
@@ -1196,6 +1201,7 @@ export class GeohashChannelService {
       ...inboundText(env.content, name ?? ""),
       timestampMs: Math.min(dm.timestamp, Math.floor(Date.now() / 1000)) * 1000,
       isMine: false,
+      viaGeohash: geohash,
     });
 
     // Acknowledge delivery now, even for a message the user's clear refused
@@ -1486,7 +1492,9 @@ export class GeohashChannelService {
     if (isPlaceFeedOnly(event)) return false;
     const expirationSec = event.tags.find(([t]) => t === TAG_EXPIRATION)?.[1];
     const expiresAtMs =
-      expirationSec !== undefined ? Number(expirationSec) * 1000 : undefined;
+      expirationSec !== undefined
+        ? parseNip40ExpirationMs(expirationSec)
+        : null;
     const nickname = event.tags.find(([t]) => t === TAG_NICKNAME)?.[1];
     // The board wire limit, which is also the composer's, so one note is one
     // size whichever way it arrived.
@@ -1505,10 +1513,7 @@ export class GeohashChannelService {
       isUrgent: false,
       geohash,
       createdAtMs,
-      expiresAtMs:
-        expiresAtMs !== undefined && Number.isFinite(expiresAtMs)
-          ? expiresAtMs
-          : undefined,
+      expiresAtMs: expiresAtMs ?? undefined,
     });
     // Log a live note on the bell + the room's board badge. Own notes are
     // already filtered above; the recency gate skips replayed history.

@@ -16,6 +16,7 @@
 
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import { base64UrlToBytes, bytesToBase64Url } from "../encoding/base64";
+import { parseRemoteMediaMarker } from "../mesh/wire/message-interaction";
 import {
   decodeNoisePayload,
   decodePrivateMessagePacket,
@@ -85,7 +86,8 @@ function wrap(
 }
 
 // Build the "bitchat1:" content for a private message. Null when the content is
-// longer than one PrivateMessagePacket (255 bytes), matching bitchat.
+// longer than one PrivateMessagePacket (255 bytes), matching bitchat, unless it
+// is a remote media marker, which bitchat-ios lets run longer here alone.
 export function encodeBitchatDmEnvelope(
   senderPeerID: string | null,
   recipientPeerID: string | null,
@@ -93,7 +95,12 @@ export function encodeBitchatDmEnvelope(
   content: string,
   timer?: DmTimer,
 ): string | null {
-  const np = encodeNoisePrivateMessage(messageID, content, timer);
+  const np = encodeNoisePrivateMessage(
+    messageID,
+    content,
+    timer,
+    parseRemoteMediaMarker(content) !== null,
+  );
   if (np === null) return null;
   return wrap(senderPeerID, recipientPeerID, np);
 }

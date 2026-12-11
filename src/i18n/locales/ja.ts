@@ -555,11 +555,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name}にメンション",
   "chat.thread.someone_talking": "{hold}。今は{name}が話しています。",
   "chat.thread.attach_note":
-    "ファイルはBluetooth圏内にのみ送られます。テキストと支払いはインターネット上の連絡先にも届きますが、添付は届きません。",
+    "動画とファイルはBluetooth圏内にのみ送られます。写真とボイスメモは、オンラインの間はインターネット上の連絡先にも届きます。",
   "chat.thread.media_securing":
     "先に相手との暗号化を準備しています。少ししてからもう一度お試しください。",
   "chat.thread.media_unsupported":
     "相手のアプリは暗号化された写真やボイスメモを受け取れないため、送信しませんでした。",
+  "chat.thread.media_tor":
+    "Torがオンの間、写真とボイスメモはインターネット経由で送れません。",
   "chat.thread.message_peer": "{name}にメッセージ",
   "chat.thread.send": "メッセージを送信",
   "chat.thread.group": "グループ",
@@ -624,6 +626,11 @@ export const strings: Strings = {
   "chat.preview.reaction": "{emoji}でリアクションしました",
   "chat.preview.ecash": "ecash",
   "chat.remote_media.body": "bitchatから共有されました。Airhopでは開けません。",
+  "chat.remote_media.tap_load": "タップして読み込む",
+  "chat.remote_media.loading": "読み込み中…",
+  "chat.remote_media.failed": "読み込めませんでした。タップで再試行。",
+  "chat.remote_media.internet_off": "インターネットがオフです",
+  "chat.remote_media.tor_paused": "Torがオンの間は停止中",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "カメラ",
@@ -739,6 +746,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5秒進む",
   "chat.media.image": "画像",
   "chat.media.tap_load_photo": "タップして写真を読み込む",
+  "chat.media.tap_load_voice": "タップしてボイスメモを読み込む",
   "chat.media.open_document": "{name}を開く",
   "chat.media.document": "書類",
   "chat.media.tap_load_video": "タップして動画を読み込む",
@@ -762,7 +770,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "ブロードキャストの添付は署名はされますが暗号化はされないため、プライベートグループに送ると、ここのテキストが暗号化されたままなのに添付だけ平文になってしまいます。",
   "media.blocked.group_voice":
-    "ライブ通話は Bluetooth の届く範囲にいるグループのメンバーに届きます。今、このグループのメンバーは範囲内にいません。",
+    "ライブ通話は Bluetooth の届く範囲にいるグループのメンバーに届きます。今、このグループのメンバーは範囲内にいません。グループへのボイスメモにはインターネットが必要です。",
+  "media.blocked.group_voice_tor":
+    "ライブ通話は Bluetooth の届く範囲にいるグループのメンバーに届きます。今、このグループのメンバーは範囲内にいません。Torがオンの間、ボイスメモはインターネット経由で送れません。",
   "media.blocked.group_voice_off":
     "グループでの会話にはライブ通話を使いますが、オフになっています。Bluetooth の届く範囲のメンバーに届けるには、設定でオンにしてください。",
   "media.blocked.location_channel":

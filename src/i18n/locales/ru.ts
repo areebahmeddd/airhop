@@ -558,11 +558,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Упомянуть {name}",
   "chat.thread.someone_talking": "{hold}. Сейчас говорит {name}.",
   "chat.thread.attach_note":
-    "Файлы уходят только в зоне действия Bluetooth. Текст и платежи доходят до интернет-контактов, вложения — нет.",
+    "Видео и файлы отправляются только в зоне Bluetooth. Фото и голосовые заметки доходят и до интернет-контактов, пока вы в сети.",
   "chat.thread.media_securing":
     "Сначала настраивается шифрование с этим человеком. Попробуйте через минуту.",
   "chat.thread.media_unsupported":
     "Приложение этого человека не принимает зашифрованные фото и голосовые заметки, поэтому отправка отменена.",
+  "chat.thread.media_tor":
+    "Фото и голосовые заметки не уходят через интернет, пока включён Tor.",
   "chat.thread.message_peer": "Написать {name}",
   "chat.thread.send": "Отправить сообщение",
   "chat.thread.group": "Группа",
@@ -629,6 +631,11 @@ export const strings: Strings = {
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body":
     "Отправлено из bitchat. Airhop не может это открыть.",
+  "chat.remote_media.tap_load": "Нажмите, чтобы загрузить",
+  "chat.remote_media.loading": "Загрузка…",
+  "chat.remote_media.failed": "Не загружено. Нажмите, чтобы повторить.",
+  "chat.remote_media.internet_off": "Интернет выключен",
+  "chat.remote_media.tor_paused": "Приостановлено, пока включён Tor",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Камера",
@@ -744,6 +751,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Вперёд на 5 секунд",
   "chat.media.image": "Изображение",
   "chat.media.tap_load_photo": "Нажмите, чтобы загрузить фото",
+  "chat.media.tap_load_voice": "Нажмите, чтобы загрузить голосовую заметку",
   "chat.media.open_document": "Открыть {name}",
   "chat.media.document": "документ",
   "chat.media.tap_load_video": "Нажмите, чтобы загрузить видео",
@@ -766,7 +774,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "Широковещательное вложение подписано, но не зашифровано, поэтому в приватной группе оно оказалось бы открытым, тогда как текст здесь остаётся зашифрованным.",
   "media.blocked.group_voice":
-    "Голосовая связь доходит до участников группы в радиусе Bluetooth. Сейчас никого из этой группы нет в радиусе.",
+    "Голосовая связь доходит до участников группы в радиусе Bluetooth. Сейчас никого из этой группы нет в радиусе. Для голосовой заметки в группу нужен интернет.",
+  "media.blocked.group_voice_tor":
+    "Голосовая связь доходит до участников группы в радиусе Bluetooth. Сейчас никого из этой группы нет в радиусе. Голосовая заметка не уходит через интернет, пока включён Tor.",
   "media.blocked.group_voice_off":
     "Разговор в группе идёт через голосовую связь, а она выключена. Включите её в настройках, чтобы вас слышали участники в радиусе Bluetooth.",
   "media.blocked.location_channel":

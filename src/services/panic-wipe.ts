@@ -60,6 +60,7 @@ import {
   clearBackgroundNotice,
   stopBackgroundNotice,
 } from "./background-notice";
+import { cancelBlossomUploads } from "./blossom-upload";
 import { resetBoardAlerts } from "./board-alerts";
 import { syncAutoStartOnBoot } from "./boot-sync";
 import { settleLiveVideoWork } from "./live-video-work";
@@ -67,6 +68,7 @@ import { clearLocationCache } from "./location-service";
 import { stopNotificationPipeline } from "./notification-pipeline";
 import { dismissAllNotifications } from "./notification-service";
 import { setNutzapRebinder, stopNutzapWatcher } from "./nutzap-watcher-handle";
+import { cancelRemoteMediaDownloads } from "./remote-media-fetch";
 import { cancelAllVideoPreparation } from "./video-prepare";
 import { resetWalletService } from "./wallet-service";
 import { bumpWipeGeneration } from "./wipe-generation";
@@ -153,6 +155,9 @@ export const MMKV_STORE_IDS = [
   // held-quick-actions holds replies typed into notifications and not sent
   // yet: message content, like the conversations above.
   "held-quick-actions",
+  // dm-relay-list holds a digest of the account's published relay list,
+  // which names the account.
+  "dm-relay-list",
 ] as const;
 
 // What the wipe managed to do. Only the one claim the caller must not make
@@ -359,9 +364,12 @@ export async function panicWipe(): Promise<PanicWipeResult> {
   //    Awaited: it yields between batches rather than holding the thread, and
   //    awaiting it is what keeps step 5 honest.
   //
-  //    Video work first: a recording the stopped mesh is still finishing, or
-  //    a video still being shrunk, would otherwise land in the cache just
-  //    after it was emptied.
+  //    Video work and downloads first: a recording the stopped mesh is still
+  //    finishing, a video still being shrunk, or a shared file still arriving
+  //    would otherwise land in the cache just after it was emptied.
+  cancelRemoteMediaDownloads();
+  // Writes nothing, but would still send a file the wipe has just erased.
+  cancelBlossomUploads();
   await settleOr(
     Promise.all([settleLiveVideoWork(), cancelAllVideoPreparation()]).then(
       () => undefined,

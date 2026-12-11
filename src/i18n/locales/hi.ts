@@ -540,11 +540,12 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} का ज़िक्र करें",
   "chat.thread.someone_talking": "{hold}। {name} बोल रहे हैं।",
   "chat.thread.attach_note":
-    "फ़ाइलें सिर्फ़ ब्लूटूथ की पहुँच में जाती हैं। टेक्स्ट और भुगतान इंटरनेट संपर्कों तक पहुँचते हैं; अटैचमेंट नहीं।",
+    "वीडियो और फ़ाइलें सिर्फ़ ब्लूटूथ की पहुँच में जाती हैं। आप ऑनलाइन हों तो फ़ोटो और वॉइस नोट इंटरनेट संपर्कों तक भी पहुँचते हैं।",
   "chat.thread.media_securing":
     "पहले उनके साथ एन्क्रिप्शन सेट हो रहा है। थोड़ी देर में फिर कोशिश करें।",
   "chat.thread.media_unsupported":
     "उनका ऐप एन्क्रिप्टेड फ़ोटो या वॉइस नोट प्राप्त नहीं कर सकता, इसलिए यह नहीं भेजा गया।",
+  "chat.thread.media_tor": "Tor चालू रहते फ़ोटो और वॉइस नोट इंटरनेट से नहीं जा सकते।",
   "chat.thread.message_peer": "{name} को संदेश भेजें",
   "chat.thread.send": "संदेश भेजें",
   "chat.thread.group": "समूह",
@@ -608,6 +609,11 @@ export const strings: Strings = {
   "chat.preview.reaction": "{emoji} से प्रतिक्रिया दी",
   "chat.preview.ecash": "Ecash",
   "chat.remote_media.body": "bitchat से साझा किया गया। Airhop इसे नहीं खोल सकता।",
+  "chat.remote_media.tap_load": "लाने के लिए टैप करें",
+  "chat.remote_media.loading": "लाया जा रहा है…",
+  "chat.remote_media.failed": "लाया नहीं जा सका। फिर कोशिश करने के लिए टैप करें।",
+  "chat.remote_media.internet_off": "इंटरनेट बंद है",
+  "chat.remote_media.tor_paused": "Tor चालू रहने तक रुका है",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "कैमरा",
@@ -720,6 +726,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 सेकंड आगे",
   "chat.media.image": "छवि",
   "chat.media.tap_load_photo": "फ़ोटो लाने के लिए टैप करें",
+  "chat.media.tap_load_voice": "वॉइस नोट लाने के लिए टैप करें",
   "chat.media.open_document": "{name} खोलें",
   "chat.media.document": "दस्तावेज़",
   "chat.media.tap_load_video": "वीडियो लाने के लिए टैप करें",
@@ -742,7 +749,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "ब्रॉडकास्ट अटैचमेंट हस्ताक्षरित होता है पर एन्क्रिप्टेड नहीं, इसलिए उसे निजी समूह में भेजने पर वह खुला रह जाता, जबकि यहाँ का टेक्स्ट एन्क्रिप्टेड रहता है।",
   "media.blocked.group_voice":
-    "लाइव वॉइस ब्लूटूथ की पहुँच में मौजूद समूह सदस्यों तक जाती है। अभी इस समूह का कोई भी पहुँच में नहीं है।",
+    "लाइव वॉइस ब्लूटूथ की पहुँच में मौजूद समूह सदस्यों तक जाती है। अभी इस समूह का कोई भी पहुँच में नहीं है। ग्रुप को वॉइस नोट भेजने के लिए इंटरनेट चाहिए।",
+  "media.blocked.group_voice_tor":
+    "लाइव वॉइस ब्लूटूथ की पहुँच में मौजूद समूह सदस्यों तक जाती है। अभी इस समूह का कोई भी पहुँच में नहीं है। Tor चालू रहते वॉइस नोट इंटरनेट से नहीं जा सकता।",
   "media.blocked.group_voice_off":
     "समूह में बोलने के लिए लाइव वॉइस चाहिए, जो बंद है। ब्लूटूथ की पहुँच में मौजूद सदस्यों तक पहुँचने के लिए इसे सेटिंग्स में चालू करें।",
   "media.blocked.location_channel":

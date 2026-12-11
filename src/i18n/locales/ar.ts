@@ -542,11 +542,13 @@ export const strings: Strings = {
   "chat.thread.mention": "الإشارة إلى {name}",
   "chat.thread.someone_talking": "{hold}. {name} يتحدث الآن.",
   "chat.thread.attach_note":
-    "تُرسل الملفات ضمن نطاق البلوتوث فقط. النصوص والمدفوعات تصل إلى جهات الاتصال عبر الإنترنت، أما المرفقات فلا.",
+    "لا تُرسل الفيديوهات والملفات إلا ضمن نطاق البلوتوث. أما الصور والرسائل الصوتية فتصل أيضًا إلى جهات الاتصال عبر الإنترنت ما دمت متصلًا.",
   "chat.thread.media_securing":
     "جارٍ إعداد التشفير مع هذا الشخص أولًا. حاول بعد قليل.",
   "chat.thread.media_unsupported":
     "لا يستطيع تطبيقهم استقبال الصور أو الملاحظات الصوتية المشفّرة، لذلك لم يُرسَل هذا.",
+  "chat.thread.media_tor":
+    "لا يمكن إرسال الصور والرسائل الصوتية عبر الإنترنت أثناء تشغيل Tor.",
   "chat.thread.message_peer": "مراسلة {name}",
   "chat.thread.send": "إرسال الرسالة",
   "chat.thread.group": "مجموعة",
@@ -608,6 +610,11 @@ export const strings: Strings = {
   "chat.preview.reaction": "تفاعل بـ {emoji}",
   "chat.preview.ecash": "النقد الإلكتروني",
   "chat.remote_media.body": "تمت مشاركته من bitchat. لا يستطيع Airhop فتحه.",
+  "chat.remote_media.tap_load": "اضغط للتحميل",
+  "chat.remote_media.loading": "جارٍ التحميل…",
+  "chat.remote_media.failed": "تعذّر التحميل. اضغط لإعادة المحاولة.",
+  "chat.remote_media.internet_off": "الإنترنت متوقف",
+  "chat.remote_media.tor_paused": "متوقف أثناء تشغيل Tor",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "الكاميرا",
@@ -719,6 +726,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "تقديم 5 ثوانٍ",
   "chat.media.image": "صورة",
   "chat.media.tap_load_photo": "اضغط لتحميل الصورة",
+  "chat.media.tap_load_voice": "اضغط لتحميل الملاحظة الصوتية",
   "chat.media.open_document": "فتح {name}",
   "chat.media.document": "مستند",
   "chat.media.tap_load_video": "اضغط لتحميل الفيديو",
@@ -740,7 +748,9 @@ export const strings: Strings = {
   "media.blocked.private_group":
     "المرفق المُذاع موقَّع لكنه غير مشفّر، لذا إرساله إلى مجموعة خاصة سيضعه في العلن بينما يبقى النص هنا مشفّرًا.",
   "media.blocked.group_voice":
-    "يصل الصوت المباشر إلى أعضاء المجموعة ضمن نطاق البلوتوث. لا أحد من هذه المجموعة ضمن النطاق الآن.",
+    "يصل الصوت المباشر إلى أعضاء المجموعة ضمن نطاق البلوتوث. لا أحد من هذه المجموعة ضمن النطاق الآن. الرسالة الصوتية إلى مجموعة تحتاج إلى الإنترنت.",
+  "media.blocked.group_voice_tor":
+    "يصل الصوت المباشر إلى أعضاء المجموعة ضمن نطاق البلوتوث. لا أحد من هذه المجموعة ضمن النطاق الآن. لا يمكن إرسال رسالة صوتية عبر الإنترنت أثناء تشغيل Tor.",
   "media.blocked.group_voice_off":
     "التحدث في مجموعة يستخدم الصوت المباشر، وهو متوقف. شغّله من الإعدادات للوصول إلى الأعضاء ضمن نطاق البلوتوث.",
   "media.blocked.location_channel":
