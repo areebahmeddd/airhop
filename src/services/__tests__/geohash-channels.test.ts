@@ -424,6 +424,25 @@ describe("location notes", () => {
     service.stop();
   });
 
+  it("keeps an expiry within ten years and treats a later one as none", async () => {
+    const subs: Subscription[] = [];
+    const service = newService(subs);
+    const { geohash, deliver } = await openCell(subs, service);
+    const nowS = Math.floor(Date.now() / 1000);
+    const inDays = (days: number) => String(nowS + days * 86_400);
+
+    deliver(note(geohash, "a day", [["expiration", inDays(1)]]));
+    deliver(note(geohash, "centuries", [["expiration", inDays(365 * 500)]]));
+    const expiries = Object.fromEntries(
+      useLocationNotesStore
+        .getState()
+        .notesByGeohash[geohash].map((n) => [n.content, n.expiresAtMs]),
+    );
+    expect(expiries["a day"]).toBe((nowS + 86_400) * 1000);
+    expect(expiries.centuries).toBeUndefined();
+    service.stop();
+  });
+
   it("hides Place Feed replies, photo notes and empty notes, and does not notify", async () => {
     const subs: Subscription[] = [];
     const service = newService(subs);

@@ -242,6 +242,9 @@ const KIND_TEXT_NOTE = 1;
 const KIND_DELETION = 5;
 const TAG_GEOHASH = "g";
 const TAG_EXPIRATION = "expiration"; // NIP-40
+// An expiry further off than this is kept as none: no note is meant to last a
+// decade, and one centuries away would only draw an absurd fade label.
+const MAX_NOTE_EXPIRY_MS = 10 * 365 * 86_400_000;
 // Written on an urgent note, as bitchat-ios writes it, and never read back:
 // any key can write it, so urgency is trusted only from a signed board post.
 const TAG_TOPIC = "t";
@@ -1513,7 +1516,10 @@ export class GeohashChannelService {
       isUrgent: false,
       geohash,
       createdAtMs,
-      expiresAtMs: expiresAtMs ?? undefined,
+      expiresAtMs:
+        expiresAtMs !== null && expiresAtMs - Date.now() <= MAX_NOTE_EXPIRY_MS
+          ? expiresAtMs
+          : undefined,
     });
     // Log a live note on the bell + the room's board badge. Own notes are
     // already filtered above; the recency gate skips replayed history.
