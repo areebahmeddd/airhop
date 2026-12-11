@@ -450,6 +450,21 @@ describe("senders, duplicates and time", () => {
     ).not.toHaveLength(0);
   });
 
+  test("backdated mesh history spends an arrival budget as well", () => {
+    let now = 1_000_000_000;
+    const h = harness();
+    const filter = new SpamFilter(() => now);
+    // A minute apart five hours back: each fits the message rate on its own.
+    const backdated = (i: number) =>
+      filter.check("mesh:alice", `m${i}`, h.prose(), now - (300 - i) * 60_000);
+    const first = Array.from({ length: 60 }, (_, i) => backdated(i));
+    expect(first.filter((v) => v === "allowed")).toHaveLength(30);
+    expect(first.at(-1)).toBe("message-rate");
+    now += 10 * 60_000;
+    const later = Array.from({ length: 40 }, (_, i) => backdated(100 + i));
+    expect(later.filter((v) => v === "allowed")).toHaveLength(30);
+  });
+
   test("backfill cannot be squeezed in before shown messages", () => {
     const h = harness();
     for (let i = 0; i < 6; i++) h.send(undefined, { at: h.ago(60) });

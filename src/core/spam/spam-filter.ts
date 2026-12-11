@@ -40,6 +40,8 @@ import {
   LINK_BUCKET,
   maxBackdateSecondsFor,
   MESSAGE_BUCKET,
+  SYNCED_HISTORY_AGE_SECONDS,
+  SYNCED_HISTORY_BUCKET,
 } from "./spam-filter-config";
 import { TokenBucketSchedule } from "./token-bucket-schedule";
 
@@ -63,6 +65,9 @@ interface SenderState {
   history: Fingerprint[];
   quotes: Fingerprint[];
   lastActive: number;
+  // SYNCED_HISTORY_BUCKET, on arrival time in seconds.
+  syncedTokens: number;
+  syncedRefilledAt: number;
 }
 
 interface SharedEntry {
@@ -147,6 +152,8 @@ export class SpamFilter {
       history: [],
       quotes: [],
       lastActive: 0,
+      syncedTokens: SYNCED_HISTORY_BUCKET.capacity,
+      syncedRefilledAt: now,
     };
     this.senders.delete(senderKey);
     state.lastActive = ++this.activity;
@@ -154,8 +161,8 @@ export class SpamFilter {
 
     const verdict =
       isText && !isBoundedReaction(content)
-        ? this.judgeText(senderKey, state, content, time)
-        : admitRate(state, [1, 0, 0], time);
+        ? this.judgeText(senderKey, state, content, time, now)
+        : admitRate(state, [1, 0, 0], time, now);
     this.senders.set(senderKey, state);
     this.evictSenders();
     this.verdicts.set(messageID, verdict);
@@ -182,6 +189,7 @@ export class SpamFilter {
     state: SenderState,
     content: string,
     time: number,
+    now: number,
   ): SpamVerdict {
     const reply = splitReply(content);
     const text = normalizeForComparison(
@@ -236,6 +244,7 @@ export class SpamFilter {
         state,
         [1, Array.from(content).length, countLinks(content)],
         time,
+        now,
       );
     }
 
@@ -415,9 +424,23 @@ function admitRate(
   state: SenderState,
   costs: readonly number[],
   time: number,
+  now: number,
 ): SpamVerdict {
+  const synced = now - time > SYNCED_HISTORY_AGE_SECONDS;
+  if (synced) {
+    const elapsed = now - state.syncedRefilledAt;
+    if (elapsed > 0) {
+      state.syncedTokens = Math.min(
+        SYNCED_HISTORY_BUCKET.capacity,
+        state.syncedTokens + elapsed * SYNCED_HISTORY_BUCKET.refillPerSecond,
+      );
+    }
+    state.syncedRefilledAt = now;
+    if (state.syncedTokens < 1) return "message-rate";
+  }
   switch (state.rate.tryAdmit(time, costs)) {
     case null:
+      if (synced) state.syncedTokens -= 1;
       return "allowed";
     case 0:
       return "message-rate";
