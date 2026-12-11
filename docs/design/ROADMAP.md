@@ -62,7 +62,7 @@ What exists, grouped by the milestone that opened each area, is in [PROGRESS.md]
 | Version | Goal                                                                                           |
 | ------- | ---------------------------------------------------------------------------------------------- |
 | v1.1.0  | Smartwatch companions, relay hardware and a terminal / CLI node                                |
-| v1.2.0  | Upgrades, web and desktop: Expo SDK 59, Cashu TS v5, Airlink, a browser client, macOS, Windows |
+| v1.2.0  | Upgrades, web and desktop: Expo SDK 60, Cashu TS v5, Airlink, a browser client, macOS, Windows |
 | v1.3.0  | Post-quantum DMs: a PQXDH-style handshake                                                      |
 | v1.4.0  | SDK: the protocol core as a package                                                            |
 | v1.5.0  | Security hardening: two independent audits                                                     |
@@ -112,15 +112,15 @@ A terminal node relays, carries courier mail and bridges to Nostr where phones a
 
 ##### Upgrades
 
-**Goal:** Move to Expo SDK 59 and Cashu TS v5, and Airlink to the latest ESP-IDF on more boards.
+**Goal:** Move to Expo SDK 60 and Cashu TS v5, and Airlink to the latest ESP-IDF on more boards.
 
 No protocol change. Cashu TS v5 removes what v4 deprecated, so the wallet moves to the replacements in the same step.
 
-- [ ] Expo SDK 59 and its compatible dependencies, as listed in [ARCHITECTURE.md](../spec/ARCHITECTURE.md#toolchain-versions)
+- [ ] Expo SDK 60 and its compatible dependencies, as listed in [ARCHITECTURE.md](../spec/ARCHITECTURE.md#toolchain-versions)
 - [ ] Cashu TS v5, with every deprecated v4 call replaced
 - [ ] Airlink on the latest ESP-IDF, with support for more boards
 
-**Milestone:** The app ships on Expo SDK 59 and Cashu TS v5, a wallet restored from twelve words still holds its balance, and Airlink builds on the latest ESP-IDF.
+**Milestone:** The app ships on Expo SDK 60 and Cashu TS v5, a wallet restored from twelve words still holds its balance, and Airlink builds on the latest ESP-IDF.
 
 ##### Web
 
