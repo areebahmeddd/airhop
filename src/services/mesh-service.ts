@@ -1299,109 +1299,13 @@ export class MeshService {
       // The rendezvous cell we serve (ANNOUNCE TLV 0x06), only while bridging.
       () => this.bridgeService.advertisedBridgeGeohash(),
     );
-    // Re-announce immediately whenever the gateway toggle flips, so nearby
-    // peers learn the capability change without waiting a full cycle.
-    this.gatewayUnsub?.();
-    this.gatewayUnsub = useSettingsStore.subscribe((state, prev) => {
-      if (state.gatewayEnabled === prev.gatewayEnabled) return;
-      // Turning the gateway off drops whatever is parked for it. These are
-      // other people's messages, accepted on the promise of putting them on
-      // the internet, and a queue that outlived the toggle would publish them
-      // minutes after the user withdrew consent. flushQueuedUplinks re-checks
-      // the toggle, but only its value at flush time.
-      if (!state.gatewayEnabled) {
-        this.gateway.dropQueuedUplinks();
-        this.gateway.dropPendingDownlinks();
-      }
-      this.announceManager.announceNow();
-    });
-    this.bridgeUnsub?.();
-    // The bridge re-announces itself whenever its cell comes or goes, which is
-    // what a toggle changes about the announce.
-    this.bridgeUnsub = useSettingsStore.subscribe((state, prev) => {
-      if (state.bridgeEnabled !== prev.bridgeEnabled) {
-        this.bridgeService.setEnabled(state.bridgeEnabled);
-      }
-    });
-    // The per-contact grant is watched in the contacts subscription below.
-    this.ringUnsub?.();
-    this.ringUnsub = useSettingsStore.subscribe((state, prev) => {
-      if (state.ringAlertsEnabled !== prev.ringAlertsEnabled) {
-        this.reproveRingGrants();
-        // Off means silent now, not after the ring already sounding runs out
-        // its window: the overlay and anything queued behind it go, and the
-        // native loop is stopped directly in case no overlay owns it.
-        if (!state.ringAlertsEnabled) {
-          useIncomingRingStore.getState().clearAll();
-          void stopRingAlert();
-        }
-      }
-    });
-
-    // The internet master switch, watched here rather than trusted to whoever
-    // writes it, as gatewayEnabled and bridgeEnabled are above. Every writer
-    // (the Network screen, the "reset settings" path, a panic wipe restoring
-    // defaults) must move the transport, or the app reports one state and
-    // behaves as the other. applyInternetEnabled is idempotent, so the Network
-    // screen's own call and this subscription both firing is a no-op the
-    // second time.
-    this.internetUnsub?.();
-    this.internetUnsub = useSettingsStore.subscribe((state, prev) => {
-      if (state.internetEnabled !== prev.internetEnabled) {
-        this.applyInternetEnabled(state.internetEnabled);
-      }
-    });
-
-    // The relay preferences. The publish path re-reads them per event, a
-    // subscription only as it opens, so without this the two drift: after adding
-    // a relay you publish to it and never hear it. customRelays compares by
-    // reference, which the store guarantees by never mutating it in place.
-    this.relayPrefsUnsub?.();
-    this.relayPrefsUnsub = useSettingsStore.subscribe((state, prev) => {
-      if (
-        state.customRelays === prev.customRelays &&
-        state.geoRelayDiscovery === prev.geoRelayDiscovery
-      ) {
-        return;
-      }
-      this.geoChannels?.applyRelayChange();
-      this.bridgeService.applyRelayChange();
-    });
-
-    // Turning live voice off has to take effect now, not at the end of whatever
-    // is currently being said. The per-burst checks elsewhere stop the NEXT
-    // burst in either direction; this stops the one in progress: the microphone
-    // closes with a proper END so the far side hears a finish rather than a
-    // timeout, and any incoming burst goes quiet immediately instead of
-    // draining the jitter buffer first.
-    //
-    // Only the off edge does anything. Turning it back on needs no work: the
-    // next hold opens a fresh burst and the next inbound START opens a fresh
-    // session, so flipping the switch repeatedly settles wherever it lands.
-    this.liveVoiceUnsub?.();
-    this.liveVoiceUnsub = useSettingsStore.subscribe((state, prev) => {
-      if (state.liveVoiceEnabled !== prev.liveVoiceEnabled) {
-        if (!state.liveVoiceEnabled) this.closeVoice();
-      }
-      if (state.liveVideoEnabled !== prev.liveVideoEnabled) {
-        if (!state.liveVideoEnabled) this.closeVideo();
-      }
-    });
+    this.watchSettings();
     this.openVideo();
 
     // A public attachment is one message on its sender's text budget.
     this.fileXfer.hidesAsSpam = (sender, id, timestampMs) =>
       this.spamFilter.check(`mesh:${sender}`, id, "", timestampMs, false) !==
       "allowed";
-
-    // Either way the switch flips, every sender starts from a full budget.
-    this.spamFilter.enabled = useSettingsStore.getState().spamFilterEnabled;
-    this.spamFilterUnsub?.();
-    this.spamFilterUnsub = useSettingsStore.subscribe((state, prev) => {
-      if (state.spamFilterEnabled === prev.spamFilterEnabled) return;
-      this.spamFilter.enabled = state.spamFilterEnabled;
-      this.spamFilter.reset();
-    });
 
     // Periodic gossip filter, so peers can tell us what they're missing.
     //
@@ -1587,9 +1491,157 @@ export class MeshService {
     // one silently stops redeeming incoming payments for the session.
     rebindNutzapWatcher();
 
-    // Native event listeners, each through the module that raises it, or iOS
-    // never sends them (see native-events.ts). Removed in stop(), which lets
-    // iOS stop sending too.
+    this.listenToNativeEvents();
+
+    // Start WiFi Aware (Android only) through its reconciler, for the same
+    // reasons the radios go through theirs: one attempt with its error
+    // discarded cannot survive WiFi being off at launch, a permission landing a
+    // moment late, or the adapter being toggled. See wifi-controller.ts.
+    //
+    // After the listeners, not before, so an availability report that lands
+    // while the attach is in flight is heard rather than dropped into a gap.
+    //
+    // Pairing starts before the transport: the controller will not attach
+    // until it has a paired count on a platform that gates on one, and this is
+    // what delivers the first.
+    this.wifiPairing.start();
+    this.applyLocalTransportPrefs();
+    this.wifi.start();
+    this.wifiPrefUnsub?.();
+    this.wifiPrefUnsub = useSettingsStore.subscribe((state, prev) => {
+      if (state.wifiAwareEnabled === prev.wifiAwareEnabled) return;
+      this.applyLocalTransportPrefs();
+    });
+
+    // The LAN transport runs only when the user has asked for it, so its
+    // switch is read here and watched below. Unlike the radios, a mesh that is
+    // running is not on its own a reason to publish anything.
+    this.lan.start();
+    this.lanPrefUnsub?.();
+    this.lanPrefUnsub = useSettingsStore.subscribe((state, prev) => {
+      if (state.lanTransportEnabled === prev.lanTransportEnabled) return;
+      this.applyLocalTransportPrefs();
+    });
+
+    // The radio controller reads the background preference during reconcile, so
+    // the switch has to ask for one. Without this the foreground service would
+    // keep running until something else happened to trigger a pass, which on a
+    // phone left alone can be a long time.
+    this.backgroundPrefUnsub?.();
+    this.backgroundPrefUnsub = useSettingsStore.subscribe((state, prev) => {
+      if (state.backgroundMeshEnabled === prev.backgroundMeshEnabled) return;
+      this.radio.refresh();
+      this.applyLocalTransportPrefs();
+    });
+  }
+
+  // The settings a running mesh follows, so a change from any screen moves it
+  // at once. The local transports' switches are watched beside each transport
+  // in start().
+  private watchSettings(): void {
+    // Re-announce immediately whenever the gateway toggle flips, so nearby
+    // peers learn the capability change without waiting a full cycle.
+    this.gatewayUnsub?.();
+    this.gatewayUnsub = useSettingsStore.subscribe((state, prev) => {
+      if (state.gatewayEnabled === prev.gatewayEnabled) return;
+      // Turning the gateway off drops whatever is parked for it. These are
+      // other people's messages, accepted on the promise of putting them on
+      // the internet, and a queue that outlived the toggle would publish them
+      // minutes after the user withdrew consent. flushQueuedUplinks re-checks
+      // the toggle, but only its value at flush time.
+      if (!state.gatewayEnabled) {
+        this.gateway.dropQueuedUplinks();
+        this.gateway.dropPendingDownlinks();
+      }
+      this.announceManager.announceNow();
+    });
+    this.bridgeUnsub?.();
+    // The bridge re-announces itself whenever its cell comes or goes, which is
+    // what a toggle changes about the announce.
+    this.bridgeUnsub = useSettingsStore.subscribe((state, prev) => {
+      if (state.bridgeEnabled !== prev.bridgeEnabled) {
+        this.bridgeService.setEnabled(state.bridgeEnabled);
+      }
+    });
+    // The per-contact grant is watched in the contacts subscription below.
+    this.ringUnsub?.();
+    this.ringUnsub = useSettingsStore.subscribe((state, prev) => {
+      if (state.ringAlertsEnabled !== prev.ringAlertsEnabled) {
+        this.reproveRingGrants();
+        // Off means silent now, not after the ring already sounding runs out
+        // its window: the overlay and anything queued behind it go, and the
+        // native loop is stopped directly in case no overlay owns it.
+        if (!state.ringAlertsEnabled) {
+          useIncomingRingStore.getState().clearAll();
+          void stopRingAlert();
+        }
+      }
+    });
+
+    // The internet master switch, watched here rather than trusted to whoever
+    // writes it, as gatewayEnabled and bridgeEnabled are above. Every writer
+    // (the Network screen, the "reset settings" path, a panic wipe restoring
+    // defaults) must move the transport, or the app reports one state and
+    // behaves as the other. applyInternetEnabled is idempotent, so the Network
+    // screen's own call and this subscription both firing is a no-op the
+    // second time.
+    this.internetUnsub?.();
+    this.internetUnsub = useSettingsStore.subscribe((state, prev) => {
+      if (state.internetEnabled !== prev.internetEnabled) {
+        this.applyInternetEnabled(state.internetEnabled);
+      }
+    });
+
+    // The relay preferences. The publish path re-reads them per event, a
+    // subscription only as it opens, so without this the two drift: after adding
+    // a relay you publish to it and never hear it. customRelays compares by
+    // reference, which the store guarantees by never mutating it in place.
+    this.relayPrefsUnsub?.();
+    this.relayPrefsUnsub = useSettingsStore.subscribe((state, prev) => {
+      if (
+        state.customRelays === prev.customRelays &&
+        state.geoRelayDiscovery === prev.geoRelayDiscovery
+      ) {
+        return;
+      }
+      this.geoChannels?.applyRelayChange();
+      this.bridgeService.applyRelayChange();
+    });
+
+    // Turning live voice off has to take effect now, not at the end of whatever
+    // is currently being said. The per-burst checks elsewhere stop the NEXT
+    // burst in either direction; this stops the one in progress: the microphone
+    // closes with a proper END so the far side hears a finish rather than a
+    // timeout, and any incoming burst goes quiet immediately instead of
+    // draining the jitter buffer first.
+    //
+    // Only the off edge does anything. Turning it back on needs no work: the
+    // next hold opens a fresh burst and the next inbound START opens a fresh
+    // session, so flipping the switch repeatedly settles wherever it lands.
+    this.liveVoiceUnsub?.();
+    this.liveVoiceUnsub = useSettingsStore.subscribe((state, prev) => {
+      if (state.liveVoiceEnabled !== prev.liveVoiceEnabled) {
+        if (!state.liveVoiceEnabled) this.closeVoice();
+      }
+      if (state.liveVideoEnabled !== prev.liveVideoEnabled) {
+        if (!state.liveVideoEnabled) this.closeVideo();
+      }
+    });
+
+    // Either way the switch flips, every sender starts from a full budget.
+    this.spamFilter.enabled = useSettingsStore.getState().spamFilterEnabled;
+    this.spamFilterUnsub?.();
+    this.spamFilterUnsub = useSettingsStore.subscribe((state, prev) => {
+      if (state.spamFilterEnabled === prev.spamFilterEnabled) return;
+      this.spamFilter.enabled = state.spamFilterEnabled;
+      this.spamFilter.reset();
+    });
+  }
+
+  // Native event listeners, each through the module that raises it, or iOS
+  // never sends them (see native-events.ts). Removed in stop(), which lets
+  // iOS stop sending too.
+  private listenToNativeEvents(): void {
     const bleEvents = nativeEvents(AirhopBLE);
     const wifiEvents = nativeEvents(NativeAirhopWiFi);
     const lanEvents = nativeEvents(NativeAirhopLAN);
@@ -1853,47 +1905,6 @@ export class MeshService {
         },
       ),
     );
-
-    // Start WiFi Aware (Android only) through its reconciler, for the same
-    // reasons the radios go through theirs: one attempt with its error
-    // discarded cannot survive WiFi being off at launch, a permission landing a
-    // moment late, or the adapter being toggled. See wifi-controller.ts.
-    //
-    // After the listeners, not before, so an availability report that lands
-    // while the attach is in flight is heard rather than dropped into a gap.
-    //
-    // Pairing starts before the transport: the controller will not attach
-    // until it has a paired count on a platform that gates on one, and this is
-    // what delivers the first.
-    this.wifiPairing.start();
-    this.applyLocalTransportPrefs();
-    this.wifi.start();
-    this.wifiPrefUnsub?.();
-    this.wifiPrefUnsub = useSettingsStore.subscribe((state, prev) => {
-      if (state.wifiAwareEnabled === prev.wifiAwareEnabled) return;
-      this.applyLocalTransportPrefs();
-    });
-
-    // The LAN transport runs only when the user has asked for it, so its
-    // switch is read here and watched below. Unlike the radios, a mesh that is
-    // running is not on its own a reason to publish anything.
-    this.lan.start();
-    this.lanPrefUnsub?.();
-    this.lanPrefUnsub = useSettingsStore.subscribe((state, prev) => {
-      if (state.lanTransportEnabled === prev.lanTransportEnabled) return;
-      this.applyLocalTransportPrefs();
-    });
-
-    // The radio controller reads the background preference during reconcile, so
-    // the switch has to ask for one. Without this the foreground service would
-    // keep running until something else happened to trigger a pass, which on a
-    // phone left alone can be a long time.
-    this.backgroundPrefUnsub?.();
-    this.backgroundPrefUnsub = useSettingsStore.subscribe((state, prev) => {
-      if (state.backgroundMeshEnabled === prev.backgroundMeshEnabled) return;
-      this.radio.refresh();
-      this.applyLocalTransportPrefs();
-    });
   }
 
   // Wi-Fi Aware and LAN follow their switches and, with background running off,
