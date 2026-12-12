@@ -17,7 +17,7 @@ export const MoveMessageType = {
 } as const;
 
 export const MoveAbortReason = {
-  CANCELLED: 0x01,
+  CANCELED: 0x01,
   // The sender runs a newer Airhop than the receiver.
   INCOMPATIBLE: 0x02,
   STORAGE: 0x03,

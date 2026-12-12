@@ -220,7 +220,7 @@ export class MoveSender {
       }
       // No END, so no commit: nothing moved.
       await settleOr(
-        this.send(encodeAbort(MoveAbortReason.CANCELLED)),
+        this.send(encodeAbort(MoveAbortReason.CANCELED)),
         ABORT_SEND_MS,
         undefined,
       );
@@ -244,7 +244,7 @@ export class MoveSender {
     // Settled first so the stream stops; torn down once the abort has left.
     this.settled = true;
     void settleOr(
-      this.send(encodeAbort(MoveAbortReason.CANCELLED)),
+      this.send(encodeAbort(MoveAbortReason.CANCELED)),
       ABORT_SEND_MS,
       undefined,
     ).then(() => {
@@ -387,7 +387,7 @@ export class MoveSender {
           ? "incompatible"
           : message.reason === MoveAbortReason.STORAGE
             ? "storage"
-            : message.reason === MoveAbortReason.CANCELLED
+            : message.reason === MoveAbortReason.CANCELED
               ? "canceled"
               : "interrupted",
       );

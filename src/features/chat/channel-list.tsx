@@ -49,6 +49,7 @@ import {
 } from "@utils/channel-key";
 import { channelMatches, type ChannelFilter } from "@utils/chat-filter";
 import { chatListOf, MAX_PINNED_PER_LIST } from "@utils/chat-list";
+import { channelLabel } from "@utils/conversation-display-name";
 import { sortConversationsByActivity } from "@utils/conversation-order";
 import { formatListTimestamp, formatNumber } from "@utils/format";
 import {
@@ -111,14 +112,6 @@ interface ChannelSection {
 interface Props {
   onSelectChannel: (channel: string) => void;
   filter: ChannelFilter;
-}
-
-// Human-readable label for a channel key, for dialogs and sheet headers that
-// would otherwise print the raw store key. Named channels (#city) already read
-// fine; a teleported cell is keyed geohash:<gh>, so show #<geohash> instead.
-function channelLabel(channel: string): string {
-  if (isManualGeoChannel(channel)) return `#${manualGeohashOf(channel)}`;
-  return channel;
 }
 
 // ---- Component ----

@@ -1958,10 +1958,21 @@ export default function MessageThread({
   // Raw string of the token currently being claimed, so its button can show
   // progress and a double tap cannot start two swaps for the same proofs.
   const [claimingToken, setClaimingToken] = useState<string | null>(null);
-  // Tokens already taken into the wallet, so their cards read "Claimed".
+  // Tokens already taken into the wallet, so their cards read "Claimed". Sets,
+  // because every token card in view asks on each render.
   const claimedTokens = useWalletStore((s) => s.claimedTokens);
+  const claimedSecrets = useMemo(() => new Set(claimedTokens), [claimedTokens]);
   // The sender's side of the same: a send the wallet has settled as redeemed.
   const walletHistory = useWalletStore((s) => s.history);
+  const paidSendIds = useMemo(
+    () =>
+      new Set(
+        walletHistory
+          .filter((tx) => tx.status === "completed")
+          .map((tx) => tx.id),
+      ),
+    [walletHistory],
+  );
   // A V4 token names its keyset by a short id, and the v2 form cannot be
   // decoded without the full id to map it back to. Memoized on `mints` because
   // the list is rebuilt each call and every message render reads it.
@@ -5359,16 +5370,14 @@ export default function MessageThread({
   function isTokenClaimed(token: ChatToken): boolean {
     if (!("info" in token)) return false;
     const first = token.info.token.proofs[0]?.secret;
-    return first !== undefined && claimedTokens.includes(first);
+    return first !== undefined && claimedSecrets.has(first);
   }
 
   // A token message you sent carries its send's transaction ID, and the wallet
   // completes that send once the mint reports the coins spent (or you confirm
   // it landed). A token pasted in by hand has no send, so it never reads paid.
   function isSendPaid(messageId: string): boolean {
-    return walletHistory.some(
-      (tx) => tx.id === messageId && tx.status === "completed",
-    );
+    return paidSendIds.has(messageId);
   }
 
   // Show a date separator when consecutive messages are from different days.
