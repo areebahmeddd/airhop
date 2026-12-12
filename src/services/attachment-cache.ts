@@ -31,7 +31,7 @@ export const INCOMING_FILE_PREFIX = `${CACHE_FILE_PREFIX}in_`;
 // age bound and this the size bound;
 // whichever is reached first wins. Without it anyone who announces once could
 // fill the phone's storage, a 1 MiB file at a time.
-export const INCOMING_QUOTA_BYTES = 100 * 1024 * 1024;
+const INCOMING_QUOTA_BYTES = 100 * 1024 * 1024;
 
 // Received in a DM. Kept apart so a busy public room cannot evict a contact's
 // photos and voice notes.

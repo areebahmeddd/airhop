@@ -72,14 +72,6 @@ import { useLocationNotesStore } from "@store/location-notes-store";
 import { useMeshStateStore } from "@store/mesh-state-store";
 import { useOutboxStore } from "@store/outbox-store";
 import { useSettingsStore } from "@store/settings-store";
-import { inboundText } from "@utils/emote";
-import { systemPreview } from "@utils/message-text";
-import { truncateToUtf8Bytes } from "@utils/utf8-budget";
-import { finalizeEvent, type Event as NostrEvent } from "nostr-tools";
-import { getCoarseLocation, type Coords } from "./location-service";
-import { ROOM_REPLAY_WINDOW_MS } from "./notification-policy";
-import { MAX_READ_ACKS_PER_CHAT, ReadAckQueue } from "./read-ack-queue";
-
 import {
   GEO_CHANNEL_PRECISION,
   geohashChannel,
@@ -88,6 +80,14 @@ import {
   isValidGeohash,
   manualGeohashOf,
 } from "@utils/channel-key";
+import { inboundText } from "@utils/emote";
+import { systemPreview } from "@utils/message-text";
+import { truncateToUtf8Bytes } from "@utils/utf8-budget";
+import { sleep } from "@utils/with-timeout";
+import { finalizeEvent, type Event as NostrEvent } from "nostr-tools";
+import { getCoarseLocation, type Coords } from "./location-service";
+import { ROOM_REPLAY_WINDOW_MS } from "./notification-policy";
+import { MAX_READ_ACKS_PER_CHAT, ReadAckQueue } from "./read-ack-queue";
 
 // Blocking, on the Nostr side. The mesh enforces it at one chokepoint in
 // `routePacket`, and this is the equivalent here, so a blocked person neither
@@ -625,12 +625,6 @@ export class GeohashChannelService {
     else this.stopPresenceHeartbeat();
   }
 
-  // Spacing inside a round. A plain promise timer rather than a scheduler,
-  // because the round is a sequence rather than a set of independent jobs.
-  private static wait(ms: number): Promise<void> {
-    return new Promise((resolve) => setTimeout(resolve, ms));
-  }
-
   private startPresenceHeartbeat(): void {
     if (this.heartbeatTimer !== null) return;
     const tick = (): void => {
@@ -669,7 +663,9 @@ export class GeohashChannelService {
   private async broadcastPresenceRound(): Promise<void> {
     const unique = this.broadcastableCells();
     for (let i = 0; i < unique.length; i++) {
-      if (i > 0) await GeohashChannelService.wait(decorrelationDelayMs());
+      // Spacing inside a round: a plain timer rather than a scheduler, because
+      // the round is a sequence rather than a set of independent jobs.
+      if (i > 0) await sleep(decorrelationDelayMs());
       // The timer may have been canceled while we were spacing the round out.
       if (this.heartbeatTimer === null) return;
       await this.presenceFor(unique[i])

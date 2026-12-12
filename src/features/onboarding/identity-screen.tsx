@@ -17,6 +17,7 @@ import {
   Spacing,
   useThemeColors,
 } from "@ui/theme";
+import { sleep } from "@utils/with-timeout";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Animated, Easing, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -47,10 +48,6 @@ const MIN_DISPLAY_MS = 5000;
 // screen is also what a panic wipe returns to.
 const STEP_FIRST_MS = 300;
 const STEP_STAGGER_MS = 1000;
-
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
 
 export default function IdentityScreen({
   onComplete,
@@ -119,12 +116,12 @@ export default function IdentityScreen({
     // The minimum applies to the failure too: an error screen in 80ms reads as
     // a validation error the user caused rather than as attempted work.
     let canceled = false;
-    Promise.all([writeNewIdentity(), delay(MIN_DISPLAY_MS)])
+    Promise.all([writeNewIdentity(), sleep(MIN_DISPLAY_MS)])
       .then(([peerID]) => {
         if (!canceled) onComplete(peerID);
       })
       .catch(async () => {
-        await delay(MIN_DISPLAY_MS);
+        await sleep(MIN_DISPLAY_MS);
         if (!canceled) setFailed(true);
       });
 

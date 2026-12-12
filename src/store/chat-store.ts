@@ -535,7 +535,7 @@ const DEFAULT_MUTED_CHANNELS = ["#city", "#province", "#region"];
 // The suffix is `-2`, `-3`, ... and never whitespace: this label is what an
 // onward invite link carries, and the link parser rejects names with spaces or
 // past MAX_CHANNEL_NAME. The base is trimmed so the suffixed name still fits.
-export function freeChannelLabel(
+function freeChannelLabel(
   channels: readonly string[],
   channelKeys: Record<string, string>,
   channel: string,

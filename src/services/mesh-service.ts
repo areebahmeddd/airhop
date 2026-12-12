@@ -4615,7 +4615,7 @@ export class MeshService {
 
   // Sent once the alert is dismissed or the thread opens, never
   // automatically. Most callers want acknowledgeRingsIn below.
-  acknowledgeRing(peerID: string, ringID: string): void {
+  private acknowledgeRing(peerID: string, ringID: string): void {
     this.router.sendNoisePayload(
       peerID,
       NoisePayloadType.RING_ACK,
@@ -9043,7 +9043,7 @@ export class MeshService {
   //
   // An entry that went stale in the bag is dropped, not published: receivers
   // refuse a carried event past the freshness window, so it would reach nobody.
-  flushQueuedUplinks(): void {
+  private flushQueuedUplinks(): void {
     if (!this.gatewayAcceptsDeposits()) return;
     if (!this.relaysConnected || this.queuedUplinks.length === 0) return;
     const queued = this.queuedUplinks;

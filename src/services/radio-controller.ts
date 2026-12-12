@@ -93,7 +93,7 @@ const ADVERTISE_RETRY_MAX_MS = 30_000;
 
 // Turn observed facts into the one thing standing in the way. Pure, so the
 // mapping is testable without a device and cannot drift from the banner copy.
-export function blockerFor(
+function blockerFor(
   facts: RadioFacts,
   // Whether a permission refusal is permanent. Neither platform reports this
   // through the radio: Android needs an Activity to ask

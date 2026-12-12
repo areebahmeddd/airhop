@@ -37,6 +37,7 @@ import {
 } from "@core/mesh/wire/file-packet";
 import { t } from "@i18n";
 import { bytesToHex, randomBytes } from "@noble/hashes/utils.js";
+import { sleep } from "@utils/with-timeout";
 import * as FileSystem from "expo-file-system";
 import { NativeEventEmitter, type EventSubscription } from "react-native";
 import { CACHE_FILE_PREFIX } from "./attachment-cache";
@@ -488,10 +489,6 @@ export class LiveVideoSendSession {
     }
     this.pacer.clear();
   }
-}
-
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 function discard(file: FileSystem.File): void {

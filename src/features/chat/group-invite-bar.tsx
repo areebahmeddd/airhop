@@ -22,7 +22,7 @@ import {
 } from "./leave-conversation";
 import { setAsideBlockedThread } from "./set-aside-blocked-thread";
 
-export function joinGroupInvite(channel: string): void {
+function joinGroupInvite(channel: string): void {
   const groupIDHex = channel.slice("group:".length);
   const groups = useGroupStore.getState();
   const invite = groups.invite(groupIDHex);

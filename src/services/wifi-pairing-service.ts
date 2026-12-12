@@ -26,7 +26,7 @@ export type PairingMode = "find" | "discoverable";
 
 // False on Android, where the Network screen hides the section rather than
 // offering a control that could do nothing.
-export function hasWiFiPairing(): boolean {
+function hasWiFiPairing(): boolean {
   return (
     NativeAirhopWiFiPairing !== null && NativeAirhopWiFiPairing !== undefined
   );
