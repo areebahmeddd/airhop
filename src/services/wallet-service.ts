@@ -66,6 +66,12 @@ import {
   type TokenRead,
 } from "@core/payments/cashu";
 import {
+  matchStored,
+  verifiedFirst,
+  verifiedFirstAsync,
+} from "@core/payments/coin-selection";
+import { KEYSET_TTL_MS } from "@core/payments/keyset-age";
+import {
   acceptsUnit,
   fetchNutzapInfo,
   publishNutzap,
@@ -74,8 +80,9 @@ import {
   type NutzapInfo,
   type ReceivedNutzap,
 } from "@core/payments/nutzap";
+import { groupByReceipt, oldestOf, receiptsOf } from "@core/payments/receipts";
 import { bareInvoice } from "@core/payments/scan";
-import type { StoredProof } from "@core/payments/stored-proof";
+import { sumProofs, type StoredProof } from "@core/payments/stored-proof";
 import {
   rebuildSwapPreview,
   storeSwapPreview,
@@ -514,10 +521,6 @@ function walletOptions(unit: string): {
     counterSource,
   };
 }
-
-// How long a cached keyset is trusted online. Mints rotate rarely; a day keeps
-// fees and keys current without a round trip per send.
-const KEYSET_TTL_MS = 24 * 60 * 60 * 1000;
 
 function storedMint(mintUrl: string): StoredMint | undefined {
   return useWalletStore.getState().mints[normalizeMintUrl(mintUrl)];
@@ -1197,7 +1200,7 @@ export function mintHoldings(mintUrl: string): {
   const add = (key: string, proofs: StoredProof[]): void => {
     const { mintUrl: owner, unit } = parseAccountKey(key);
     if (owner !== url) return;
-    const value = proofs.reduce((sum, p) => sum + p.amount, 0);
+    const value = sumProofs(proofs);
     byUnit.set(unit, (byUnit.get(unit) ?? 0) + value);
   };
   for (const [key, proofs] of Object.entries(state.proofs)) add(key, proofs);
@@ -1779,11 +1782,11 @@ function overOfflineCap(
 ): boolean {
   const cap = OFFLINE_UNVERIFIED_CAP[unit];
   if (cap === undefined) return false;
-  const held = (
-    useWalletStore.getState().proofs[accountKey(mintUrl, unit)] ?? []
-  )
-    .filter((p) => p.verified !== true)
-    .reduce((sum, p) => sum + p.amount, 0);
+  const held = sumProofs(
+    (useWalletStore.getState().proofs[accountKey(mintUrl, unit)] ?? []).filter(
+      (p) => p.verified !== true,
+    ),
+  );
   return held + amount > cap;
 }
 
@@ -1929,17 +1932,8 @@ export interface PreparedSend extends SendQuote {
   compactToken?: string;
 }
 
-// Whole days a send was priced from a fee schedule past `KEYSET_TTL_MS`, the
-// age at which it is no longer trusted online, or null while fresh. Every
-// screen that confirms a send says so: a mint that raised its input fee since
-// takes more than the quote said.
-export function staleFeeDays(
-  pricedFromCacheAgeMs: number | undefined,
-): number | null {
-  if (pricedFromCacheAgeMs === undefined) return null;
-  if (pricedFromCacheAgeMs < KEYSET_TTL_MS) return null;
-  return Math.floor(pricedFromCacheAgeMs / KEYSET_TTL_MS);
-}
+// Re-exported for the send confirmations that show it.
+export { staleFeeDays } from "@core/payments/keyset-age";
 
 // `keysetCacheAtMs` is stamped whenever keysets (and `input_fee_ppk`) refresh.
 function feeCacheAgeMs(mintUrl: string): number | undefined {
@@ -1981,7 +1975,7 @@ export async function quoteSend(params: {
       }).send;
     const chosen = verifiedFirst(account.proofs, send);
     const selected = matchStored(account.proofs, chosen);
-    const spend = selected.reduce((s, p) => s + p.amount, 0);
+    const spend = sumProofs(selected);
     // `matchStored` silently drops proofs it cannot map. Trusted blindly, that
     // quotes `exact: true` with a short or empty list and a negative fee, and
     // `prepareSend` reserves nothing, serializes a worthless token and reports
@@ -2220,7 +2214,7 @@ function pickAccount(
     .map(([key, proofs]) => ({
       mintUrl: key.slice(0, key.length - unit.length - 1),
       proofs,
-      balance: proofs.reduce((s, p) => s + p.amount, 0),
+      balance: sumProofs(proofs),
     }))
     .sort(
       (a, b) =>
@@ -2275,52 +2269,6 @@ function pickAccount(
       total: amountParts(total, unit).amount,
     },
   });
-}
-
-// A selection from the verified coins alone when they can make it, else from
-// all of them. `select` throws, or comes back short, when the pool cannot.
-function verifiedFirst(
-  proofs: StoredProof[],
-  select: (pool: StoredProof[]) => Proof[],
-): Proof[] {
-  const verified = proofs.filter((p) => p.verified === true);
-  if (verified.length > 0 && verified.length < proofs.length) {
-    try {
-      const chosen = select(verified);
-      if (chosen.length > 0) return chosen;
-    } catch {
-      // Not enough among the verified: every coin is a candidate.
-    }
-  }
-  return select(proofs);
-}
-
-// verifiedFirst for a selection that resolves later.
-async function verifiedFirstAsync<T>(
-  proofs: StoredProof[],
-  select: (pool: StoredProof[]) => Promise<T>,
-): Promise<T> {
-  const verified = proofs.filter((p) => p.verified === true);
-  if (verified.length > 0 && verified.length < proofs.length) {
-    try {
-      return await select(verified);
-    } catch {
-      // Not enough among the verified: every coin is a candidate.
-    }
-  }
-  return select(proofs);
-}
-
-// By secret, so a reservation removes exactly the rows cashu-ts chose. Drops
-// what it cannot find; callers check the count.
-function matchStored(stored: StoredProof[], chosen: Proof[]): StoredProof[] {
-  const bySecret = new Map(stored.map((p) => [p.secret, p]));
-  const out: StoredProof[] = [];
-  for (const proof of chosen) {
-    const hit = bySecret.get(proof.secret);
-    if (hit) out.push(hit);
-  }
-  return out;
 }
 
 // ---- Refresh / reconcile ----
@@ -2470,7 +2418,7 @@ async function refreshAccountOnce(
       recordTx({
         kind: "swap",
         status: "failed",
-        amount: lost.reduce((s, p) => s + p.amount, 0),
+        amount: sumProofs(lost),
         unit,
         mintUrl: url,
         spentRemoved: true,
@@ -2492,7 +2440,7 @@ async function refreshAccountOnce(
       const outcome = await swapIntoFreshProofs(wallet, url, unit, underived);
       if (outcome.status === "swapped") {
         result.swapped += outcome.received;
-        result.securedForBackup = underived.reduce((s, p) => s + p.amount, 0);
+        result.securedForBackup = sumProofs(underived);
       }
     }
   }
@@ -2507,7 +2455,7 @@ async function refreshAccountOnce(
   );
   let attempted = 0;
   for (const [receipt, coins] of groups) {
-    const face = coins.reduce((s, p) => s + p.amount, 0);
+    const face = sumProofs(coins);
     // A receipt worth no more than its own fee cannot be swapped alone. Not
     // merged into another receipt, which would tie their fates together.
     if (
@@ -2534,20 +2482,6 @@ async function refreshAccountOnce(
     0,
   );
   return result;
-}
-
-// Coins with no receipt form one group.
-function groupByReceipt(coins: StoredProof[]): Map<string, StoredProof[]> {
-  const groups = new Map<string, StoredProof[]>();
-  for (const coin of coins) {
-    const receipt = coin.receiptTxId ?? "";
-    groups.set(receipt, [...(groups.get(receipt) ?? []), coin]);
-  }
-  return groups;
-}
-
-function oldestOf(coins: StoredProof[]): number {
-  return Math.min(...coins.map((p) => p.receivedAtMs ?? 0));
 }
 
 // The mint's NUT-02 fee for spending `coins`, from the freshly loaded keysets.
@@ -2584,7 +2518,7 @@ async function swapIntoFreshProofs(
 ): Promise<SwapOutcome> {
   const store = useWalletStore.getState();
   const epoch = walletEpoch;
-  const face = inputs.reduce((s, p) => s + p.amount, 0);
+  const face = sumProofs(inputs);
   const txId = newTxId();
   let staged = false;
   // Before the keys a prepare may fetch, and again before the swap.
@@ -2682,7 +2616,7 @@ function refuseReceipt(
   store.removeProofs(url, unit, secrets);
   store.unmarkTokensClaimed(secrets);
   const token = buildToken(url, coins, unit);
-  const face = coins.reduce((s, p) => s + p.amount, 0);
+  const face = sumProofs(coins);
   const row = store.history.find((tx) => tx.id === receipt);
   if (row === undefined) {
     recordTx({
@@ -2701,12 +2635,6 @@ function refuseReceipt(
     ...(row.kind === "send" ? txFailure("wallet.svc.reclaim_refused") : reason),
     token,
   });
-}
-
-function receiptsOf(coins: StoredProof[]): Set<string> {
-  return new Set(
-    coins.flatMap((p) => (p.receiptTxId !== undefined ? [p.receiptTxId] : [])),
-  );
 }
 
 // Close offline receipts none of whose coins this wallet still holds: swapped
@@ -3225,8 +3153,7 @@ function accountsToRedeem(): string[] {
       proofs.filter((p) => p.verified !== true && !claimed.has(p.secret)),
     );
     const swappable = [...receipts.values()].filter(
-      (coins) =>
-        coins.reduce((s, p) => s + p.amount, 0) > feeForProofs(coins, fees),
+      (coins) => sumProofs(coins) > feeForProofs(coins, fees),
     );
     if (swappable.length === 0) continue;
     due.push({
@@ -3835,9 +3762,9 @@ export async function quoteLightningWithdrawal(params: {
   const feeReserve = quote.fee_reserve.toNumber();
   const total = amount + feeReserve;
 
-  const balance = (
-    useWalletStore.getState().proofs[accountKey(url, unit)] ?? []
-  ).reduce((s, p) => s + p.amount, 0);
+  const balance = sumProofs(
+    useWalletStore.getState().proofs[accountKey(url, unit)] ?? [],
+  );
   if (balance < total) {
     throw new WalletError("insufficient", {
       key: "wallet.svc.invoice_needs",
@@ -3889,7 +3816,7 @@ function selectForMelt(
     // `matchStored` drops unmapped proofs, which would under-fund the melt.
     if (
       selected.length !== chosen.length ||
-      selected.reduce((s, p) => s + p.amount, 0) < quote.total
+      sumProofs(selected) < quote.total
     ) {
       throw new Error("melt selection did not map back to stored proofs");
     }
@@ -3908,7 +3835,7 @@ function selectForMelt(
   }
   return {
     selected,
-    total: selected.reduce((sum, p) => sum + p.amount, 0),
+    total: sumProofs(selected),
   };
 }
 
@@ -3964,7 +3891,7 @@ async function swapDownForMelt(
       // Raced by another payment; nothing sent, the melt's reservation reports it.
       return selection;
     }
-    spending = inputs.reduce((sum, p) => sum + p.amount, 0);
+    spending = sumProofs(inputs);
     store.addTx({
       id: txId,
       kind: "swap",
@@ -4260,7 +4187,7 @@ export async function consolidateMints(params: {
 
   const store = useWalletStore.getState();
   const available = store.proofs[accountKey(from, unit)] ?? [];
-  const sourceBalance = available.reduce((s, p) => s + p.amount, 0);
+  const sourceBalance = sumProofs(available);
   if (sourceBalance <= 0) {
     throw new WalletError("insufficient", {
       key: "wallet.svc.nothing_to_move",
@@ -4777,10 +4704,10 @@ export async function findNutzapTarget(params: {
   const shared = info.mintUrls.find(
     (advertised) =>
       acceptsUnit(info, advertised, params.unit) &&
-      (
+      sumProofs(
         state.proofs[accountKey(normalizeMintUrl(advertised), params.unit)] ??
-        []
-      ).reduce((s, p) => s + p.amount, 0) >= params.amount,
+          [],
+      ) >= params.amount,
   );
   if (shared === undefined) {
     return { ok: false, reason: t("wallet.pay.why_no_shared_mint") };

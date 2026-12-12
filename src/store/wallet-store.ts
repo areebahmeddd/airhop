@@ -26,7 +26,7 @@
 import { KEYCHAIN_ITEMS, readSecret, writeSecret } from "@core/crypto/keychain";
 import { bytesToBase64 } from "@core/encoding/base64";
 import { NUTZAP_LOOKBACK_S } from "@core/payments/nutzap";
-import type { StoredProof } from "@core/payments/stored-proof";
+import { sumProofs, type StoredProof } from "@core/payments/stored-proof";
 import type { CatalogKey, TranslationVars } from "@i18n";
 import { createMMKV, deleteMMKV } from "react-native-mmkv";
 import { create } from "zustand";
@@ -579,10 +579,6 @@ export type WalletData = Pick<
   | "counters"
 >;
 
-function sum(proofs: StoredProof[]): number {
-  return proofs.reduce((total, p) => total + p.amount, 0);
-}
-
 // Coins derive from the phrase from first launch; `unbacked` is reported only
 // once `backupEnabled` says the user has seen the words.
 export function selectAccounts(
@@ -607,13 +603,13 @@ export function selectAccounts(
         key,
         mintUrl,
         unit,
-        balance: sum(proofs),
-        unverified: sum(proofs.filter((p) => p.verified !== true)),
+        balance: sumProofs(proofs),
+        unverified: sumProofs(proofs.filter((p) => p.verified !== true)),
         unbacked:
           state.backupEnabled === true
-            ? sum(proofs.filter((p) => p.derived !== true))
+            ? sumProofs(proofs.filter((p) => p.derived !== true))
             : 0,
-        reserved: sum(reserved),
+        reserved: sumProofs(reserved),
         proofCount: proofs.length,
       };
     })
@@ -816,7 +812,7 @@ export const useWalletStore = create<WalletState>()(
           });
           added = novel.length;
           duplicates = incoming.length - novel.length;
-          addedValue = sum(novel);
+          addedValue = sumProofs(novel);
           if (novel.length === 0) return state;
           return {
             proofs: { ...state.proofs, [key]: [...existing, ...novel] },
