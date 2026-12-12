@@ -59,34 +59,22 @@ What exists, grouped by the milestone that opened each area, is in [PROGRESS.md]
 
 ### Planned
 
-| Version | Goal                                                                                           |
-| ------- | ---------------------------------------------------------------------------------------------- |
-| v1.1.0  | Smartwatch companions, relay hardware and a terminal / CLI node                                |
-| v1.2.0  | Upgrades, web and desktop: Expo SDK 60, Cashu TS v5, Airlink, a browser client, macOS, Windows |
-| v1.3.0  | Post-quantum DMs: a PQXDH-style handshake                                                      |
-| v1.4.0  | SDK: the protocol core as a package                                                            |
-| v1.5.0  | Security hardening: two independent audits                                                     |
-| v2.0.0  | Flagship interface: the redesign                                                               |
+| Version | Goal                                                                    |
+| ------- | ----------------------------------------------------------------------- |
+| v1.1.0  | Relay hardware, a terminal / CLI node and smartwatch companions         |
+| v1.2.0  | Upgrades and desktop: Expo SDK 60, Cashu TS v5, Airlink, macOS, Windows |
+| v1.3.0  | Post-quantum DMs: a PQXDH-style handshake                               |
+| v1.4.0  | SDK: the protocol core as a package                                     |
+| v1.5.0  | Security hardening: two independent audits                              |
+| v2.0.0  | Flagship interface: the redesign                                        |
 
-#### v1.1.0: Smartwatch Companions, Relay Hardware and Terminal / CLI
-
-##### Smartwatch Companions
-
-**Goal:** Companion apps for Apple Watch and Wear OS.
-
-Neither watchOS nor Wear OS lets an app run the background Bluetooth a mesh node needs, so both are interfaces to the phone app rather than nodes. The watch holds no keys and no history: the phone pushes a little state to it and runs what it asks. Both watches already mirror the phone's notifications, rings included, so reading and replying start on the phone. What the watch shows follows the notification preview setting, and message text never sits on an always-on face. Each ships inside the phone app's store listing: embedded in the iPhone app, and as a Wear OS bundle in the same Play listing.
-
-- [ ] Apple Watch app over WatchConnectivity: panic trigger and an unread-count complication
-- [ ] Wear OS app over the Wearable Data Layer: panic trigger and an unread-count tile
-- [ ] Panic trigger guarded against accidental taps, acting only while the two are connected
-
-**Milestone:** A user replies to a message and triggers a panic wipe from their wrist on both Apple Watch and Wear OS.
+#### v1.1.0: Relay Hardware, Terminal / CLI and Smartwatch Companions
 
 ##### Relay Hardware
 
 **Goal:** Run the relay path against real nodes.
 
-Relay support is specified in [PROTOCOLS.md section 10](../spec/PROTOCOLS.md#10-relay-nodes) and runs on Airlink nodes. The firmware is Airlink (C, ESP-IDF, MIT), in its own repository, since it shares nothing with this one but the protocol. It stays bitchat-compatible. Its LoRa trunk carries text, not files or live voice, on a band set per region at provisioning, with no default.
+Airlink is the relay firmware (C, ESP-IDF, MIT), bitchat-compatible and running the relay support in [PROTOCOLS.md section 10](../spec/PROTOCOLS.md#10-relay-nodes). Its LoRa trunk carries text, not files or live voice, on a band set per region at provisioning, with no default.
 
 - [x] Airlink on the mesh: Noise XX, courier mailbox, gossip sync, and the `0xB1` relay flag read off a real announce
 - [x] The LoRa trunk carrying messages between two nodes with no phone bridging the gap
@@ -96,19 +84,30 @@ Relay support is specified in [PROTOCOLS.md section 10](../spec/PROTOCOLS.md#10-
 
 ##### Terminal / CLI
 
-**Goal:** A headless Node.js node for Linux, Raspberry Pi, or any server.
+**Goal:** A headless node for Linux and Raspberry Pi.
 
-A terminal node relays, carries courier mail and bridges to Nostr where phones are not always present. It is its own identity, never a copy of a phone's, and lives in this repository so the app and the CLI run one engine. The protocol pieces in `src/core/` are close to running in Node.js, but the mesh service that drives them is bound to the app's stores, so the engine moves into `src/core/` first. The web client and the SDK build on that move.
+A terminal node relays, carries courier mail and bridges to Nostr where phones are not always present. It is its own identity, never a copy of a phone's.
 
-- [ ] The mesh engine moved into `src/core/`, with storage and the keychain behind interfaces the app implements
-- [ ] Linux BLE through the maintained `noble` (central) and `bleno` (peripheral) forks, which need raw HCI access
-- [ ] CLI interface: join channel, send message, peer list, relay stats
-- [ ] Daemonize support for always-on relay nodes
-- [ ] Docker image, on host networking for Bluetooth
+- [x] Airhop's mesh running in Node.js
+- [x] A daemon, with a terminal chat screen and commands
+- [x] Public mesh, location channels, encrypted DMs, relaying and courier mail
+- [x] Installs from npm and as a single file
 
 **Milestone:** A Raspberry Pi running Airhop CLI relays BLE packets between two mobile nodes.
 
-#### v1.2.0: Upgrades, Web and Desktop
+##### Smartwatch Companions
+
+**Goal:** Companion apps for Apple Watch and Wear OS.
+
+Neither watchOS nor Wear OS lets an app run the background Bluetooth a mesh node needs, so both are interfaces to the phone app rather than nodes. The watch holds no keys and no history: the phone pushes a little state to it and runs what it asks. Both watches already mirror the phone's notifications, rings included, so reading and replying need nothing new. What the watch shows follows the notification preview setting, and message text never sits on an always-on face. Each ships inside the phone app's store listing: embedded in the iPhone app, and as a Wear OS bundle in the same Play listing.
+
+- [ ] Apple Watch app over WatchConnectivity: panic trigger and an unread-count complication
+- [ ] Wear OS app over the Wearable Data Layer: panic trigger and an unread-count tile
+- [ ] Panic trigger guarded against accidental taps, acting only while the two are connected
+
+**Milestone:** A user replies to a message and triggers a panic wipe from their wrist on both Apple Watch and Wear OS.
+
+#### v1.2.0: Upgrades and Desktop
 
 ##### Upgrades
 
@@ -120,33 +119,20 @@ A terminal node relays, carries courier mail and bridges to Nostr where phones a
 
 **Milestone:** The app ships on Expo SDK 60 and Cashu TS v5, and Airlink builds on the latest ESP-IDF.
 
-##### Web
-
-**Goal:** A Nostr-only web client that shares the TypeScript protocol core.
-
-A browser tab cannot advertise as a Bluetooth peripheral, so it cannot join the mesh and reaches people over Nostr only. It is its own identity rather than a mirror of a phone, since two devices answering for one identity break each other's sessions, and it holds no wallet. The browser weakens three guarantees, and the client says so: keys sit in browser storage rather than a keychain, relays see the IP because a page cannot embed Tor, and whoever serves the page serves the code.
-
-- [ ] `react-native-web` build target, with Bluetooth, Wi-Fi, LAN, Tor and voice gated behind platform checks
-- [ ] Nostr client, gift-wrap DMs and location channels working in the browser
-- [ ] A wipe that clears the keys and all history
-- [ ] Progressive Web App manifest for offline caching, served as a static bundle from a tagged release
-- [ ] The storage, Tor and serving differences stated before first use
-
-**Milestone:** A browser tab exchanges encrypted DMs with an Airhop mobile node over Nostr.
-
 ##### Desktop
 
-**Goal:** Airhop on the desktop, macOS first.
+**Goal:** Airhop on macOS and Windows.
 
-The iOS app already runs on Apple silicon Macs, as an iPad app or through Mac Catalyst, with CoreBluetooth unchanged, so the Mac starts from the same binary. `react-native-macos` trails React Native and Expo covers macOS only in part, so a native target waits until that path falls short. Wi-Fi Aware is iPhone and iPad only, so Bluetooth and LAN carry the Mac. A desktop is its own identity, as a browser is. Windows follows once the Mac is stable, since WinRT needs a BLE module of its own.
+The iOS app already runs on Apple silicon Macs, as an iPad app or through Mac Catalyst, with CoreBluetooth unchanged, so the Mac starts from the same binary. `react-native-macos` trails React Native and Expo covers macOS only in part, so a native target waits until that path falls short. Wi-Fi Aware is phones and tablets only, so Bluetooth and LAN carry both desktops. Windows has no such shortcut: `react-native-windows` needs a WinRT BLE module and a Windows Tor build of its own. A desktop is its own identity rather than a mirror of a phone, since two devices answering for one identity break each other's sessions.
 
 - [ ] The iOS app on Apple silicon Macs, as an iPad app or through Mac Catalyst
 - [ ] Bluetooth, LAN and Tor tested on the Mac, with the sandbox entitlements it needs
 - [ ] Mac App Store submission
-- [ ] `react-native-windows` target scoped, with a WinRT BLE module and a Windows Tor build
+- [ ] `react-native-windows` target, with a WinRT BLE module and a Windows Tor build
+- [ ] Bluetooth, LAN and Tor tested on Windows
 - [ ] Microsoft Store submission
 
-**Milestone:** A Mac joins the BLE mesh alongside iOS and Android peers, and the Windows target is scoped.
+**Milestone:** A Mac and a Windows PC join the BLE mesh alongside iOS and Android peers.
 
 #### v1.3.0: Post-Quantum Key Agreement
 
@@ -163,7 +149,6 @@ Out of scope: signatures, since a forged Ed25519 signature needs a quantum compu
 - [ ] Live DMs: the exchange inside the Noise session, gated on the new capability bit, its secret mixed into the ratchet seed
 - [ ] Mail: ML-KEM prekeys for internet DMs and courier envelopes, with the bundle and envelope sizes measured against Bluetooth and the LoRa trunk
 - [ ] FIPS 203 test vectors, and the exchange timed on the oldest supported phone
-- [ ] [PROTOCOLS.md](../spec/PROTOCOLS.md) and [SECURITY-REVIEW.md](../dev/SECURITY-REVIEW.md) updated
 
 **Milestone:** Two Airhop phones finish a hybrid X25519 and ML-KEM-768 DM session over Bluetooth and exchange courier mail sealed under both, and a bitchat phone still talks to both.
 
@@ -171,10 +156,11 @@ Out of scope: signatures, since a forged Ed25519 signature needs a quantum compu
 
 **Goal:** Publish the protocol core as a versioned package.
 
-Since v1.1.0 the engine lives in `src/core/`, so it can ship on its own, and shipping it before v1.5.0 puts its public API inside the audit. It lets developers build bitchat-compatible apps without reimplementing Noise XX, the GCS gossip filter, Double Ratchet, or the packet codec. Other languages implement the protocol natively against the spec and its vectors rather than wrapping this one, since TypeScript does not compile to WebAssembly.
+The protocol pieces in `src/core/` already run in Node.js, but the mesh service that drives them is bound to the app's stores, so the engine moves into `src/core/` first. Shipping it before v1.5.0 puts its public API inside the audit. It lets developers build bitchat-compatible apps without reimplementing Noise XX, the GCS gossip filter, Double Ratchet, or the packet codec. Other languages implement the protocol natively against the spec and its vectors rather than wrapping this one, since TypeScript does not compile to WebAssembly.
 
 ##### SDK Packages
 
+- [ ] The mesh engine moved into `src/core/`, with storage and the keychain behind interfaces the app implements
 - [ ] `@airhop/core` on npm with semantic versioning, running in Node.js, Deno, Bun and browsers
 - [ ] `AirhopBLEModule` as a distributable React Native library (`@airhop/ble`)
 - [ ] A conformance suite built from [PROTOCOLS.md](../spec/PROTOCOLS.md) and its vectors, runnable against any implementation
@@ -189,7 +175,7 @@ Since v1.1.0 the engine lives in `src/core/`, so it can ship on its own, and shi
 - [ ] Reference build: emergency communications, no payments
 - [ ] Reference build: high anonymity, internet off by default, Tor with bridges when it is on
 
-**Milestone:** `@airhop/core` published on npm, and a third-party app built on it joins the mesh. Two reference custom builds ship.
+**Milestone:** A third-party app built on `@airhop/core` joins the mesh.
 
 #### v1.5.0: Security Hardening
 
@@ -200,33 +186,29 @@ Cryptographic correctness cannot be self-certified. The Noise XX state machine, 
 - [ ] Engage a third-party security firm (Cure53 or equivalent) for a full cryptographic audit covering `src/core/crypto/`, packet signing, key storage, the post-quantum exchange, the wallet, and the public API surface of `@airhop/core`
 - [ ] Engage a second independent auditor for the BLE mesh layer, Nostr bridge, device transfer, Tor integration, and `@airhop/ble`
 - [ ] Verify that every packet type that requires a signature is silently dropped without a valid one, with no observable side effects
-- [ ] Remediate all findings from both audits
-- [ ] Publish both reports in full, unredacted
+- [ ] Every finding fixed, or accepted with the reason written down
+- [ ] Both reports published in full
 
-**Milestone:** Both audits complete with no open critical or high findings. All recommendations addressed or formally accepted with documented rationale.
+**Milestone:** Both audits complete with no open critical or high findings, and both reports public.
 
 #### v2.0.0: Flagship Interface
 
-**Goal:** A production-grade chat interface once the SDK and the audits are complete, plus a standing transparency commitment.
+**Goal:** Redesign the interface for both modern and constrained devices, once the SDK and the audits are complete, and keep how Airhop works public.
 
-v2.0.0 redesigns the interface for both modern and constrained devices, and keeps the documentation and audit reports public from then on.
-
-##### Flagship Chat Interface
+##### Flagship Interface
 
 - [ ] Full UI/UX audit against established messaging conventions (Signal, WhatsApp, Telegram interaction patterns)
 - [ ] Redesign on the existing design system: typography scale, spacing, color tokens, light and dark
-- [ ] Accessibility audit: WCAG 2.2 AA, screen reader support, dynamic text sizing
-- [ ] Performance profiling on the oldest supported hardware (2 GiB RAM Android, iPhone 8)
-- [ ] Animations that degrade gracefully on old hardware
+- [ ] Screen reader support and dynamic text sizing across every screen
+- [ ] Performance profiling on the oldest supported hardware (2 GiB RAM Android, iPhone 8), with animations that degrade gracefully
 
 ##### Transparency and Public Knowledge
 
-- [ ] Public API fully documented, with no silent changes between releases
-- [ ] CVEs and security findings disclosed as soon as a fix is available, with timeline and impact
-- [ ] Blog series on building private decentralized applications: Noise, offline-first architecture, BLE mesh design, Cashu, Nostr identity
-- [ ] YouTube deep dives: how the BLE mesh works, how Noise XX is implemented, how Double Ratchet gives forward secrecy, how Cashu tokens move offline
+- [ ] Public API changes listed in the changelog, never silent
+- [ ] Security findings disclosed once the fix ships, with timeline and impact
+- [ ] Write-ups and videos on how the mesh, Noise XX, the Double Ratchet and offline Cashu work
 
-**Milestone:** The redesigned UI ships across iOS, Android, macOS, and web, WCAG 2.2 AA verified, with audit reports and documentation public.
+**Milestone:** The redesigned UI ships on iOS, Android, macOS and Windows.
 
 ## 3. Risk Register
 
