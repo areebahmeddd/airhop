@@ -79,7 +79,7 @@ describe("mint network gate", () => {
     }
   });
 
-  // The gate keys off the Tor preference and circuit, never `nostrBlocked`, so
+  // The gate keys off the Tor preference and circuit, never `nostrBlockedByTor`, so
   // a stale flag cannot take the wallet offline with Tor switched off.
   it("stays open on iOS when Tor was never asked for", () => {
     setPlatform("ios");

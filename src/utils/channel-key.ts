@@ -19,8 +19,7 @@ export function isDmChannel(channel: string): boolean {
   return channel.startsWith(DM_PREFIX);
 }
 
-// The peer behind a DM key. The caller has already checked the prefix, so a
-// non-DM key comes back with its first three characters cut, as it always has.
+// The peer behind a DM key, for a caller that has already checked the prefix.
 export function peerIDOfDm(channel: string): string {
   return channel.slice(DM_PREFIX.length);
 }

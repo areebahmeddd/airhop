@@ -4471,7 +4471,7 @@ export class MeshService {
 
   // Ring: a contacts-only, opt-in "come check your messages" alert, over the
   // same Noise session every DM uses. Refusing an inbound one is
-  // onRing/shouldAllowRing's job, not this method's.
+  // onRing's job (ringVerdict in notification-policy), not this method's.
   //
   // Returns the ring id, or null when no session exists to carry it.
   sendRing(peerID: string): string | null {
@@ -4574,7 +4574,7 @@ export class MeshService {
 
   // Acknowledges every unread ring from this peer in this conversation.
   // Called wherever sendReadReceipts is, and from the Ring alert sheet's own
-  // buttons. shouldAllowRing's cooldown keeps this to one or two rows.
+  // buttons. ringVerdict's cooldown keeps this to one or two rows.
   acknowledgeRingsIn(channel: string, peerID: string): void {
     const messages = useChatStore.getState().messages[channel] ?? [];
     for (const m of messages) {
@@ -7979,7 +7979,7 @@ export class MeshService {
   }
 
   // An admin-signed group invite or key update arrived over Noise, or over
-  // Nostr from a sender resolved to a member (groupStateSenderOverNostr).
+  // Nostr from a sender resolved to a member (onGroupStateOverNostr).
   // Verify that the sender signed it and may (an admin we pin, or for a first
   // contact the creator or an admin the state lists), then update the group,
   // or hold a new one as an invite for the user to answer.

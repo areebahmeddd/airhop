@@ -25,12 +25,6 @@ import {
 } from "@utils/channel-key";
 import { messagePreviewText } from "@utils/message-preview";
 
-// A DM channel is keyed "dm:<peerID>" (see chat-store). Everything else is a
-// public channel like "#city".
-export function isDirectMessage(channel: string): boolean {
-  return isDmChannel(channel);
-}
-
 // One-line preview of an attachment, mirroring how WhatsApp/Signal summarize a
 // media message in the notification and chat list.
 export function attachmentSummary(attachment: ChatAttachment): string {
@@ -80,7 +74,7 @@ export function notificationContentFor(
   title: string;
   body: string;
 } {
-  if (isDirectMessage(msg.channel)) {
+  if (isDmChannel(msg.channel)) {
     if (hidePreviews) {
       return { title: t("notif.hidden.title"), body: t("notif.hidden.dm") };
     }

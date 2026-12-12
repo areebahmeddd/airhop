@@ -16,7 +16,6 @@ import type { ChatMessage } from "@store/chat-store";
 import { RING_COOLDOWN_MS, RING_STALENESS_MS } from "@store/ring-store";
 import {
   attachmentSummary,
-  isDirectMessage,
   isReplayedRoomMessage,
   NEARBY_COOLDOWN_MS,
   nearbyNotificationContent,
@@ -54,13 +53,6 @@ function msg(overrides: Partial<ChatMessage>): ChatMessage {
     ...overrides,
   };
 }
-
-describe("isDirectMessage", () => {
-  it("recognizes the dm: prefix", () => {
-    expect(isDirectMessage("dm:abc")).toBe(true);
-    expect(isDirectMessage("#city")).toBe(false);
-  });
-});
 
 describe("shouldSystemNotify", () => {
   it("notifies for an inbound message while backgrounded", () => {

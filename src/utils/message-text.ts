@@ -62,15 +62,13 @@ export function activityPreview(entry: ActivityEntry): string {
   return translateStored(entry.previewKey, entry.previewVars);
 }
 
-// ---- Writing one of these rows ----
-//
-// The three fields move together, so they are built together. Spread into the
-// row: `...systemRow("chat.geo.card_received", { name })`.
+// Writing one of these rows. The three fields move together, so they are
+// built together. Spread into the row:
+// `...systemRow("chat.geo.card_received", { name })`.
 //
 // The stored rendering is stripped of the directional isolates `t()` adds.
 // Those are display machinery, and `text` is the field the wire reads:
 // `forwardMessage` puts it on the air and the action sheet copies it.
-
 export function systemRow(
   key: CatalogKey,
   vars?: TranslationVars,
@@ -94,12 +92,9 @@ export function systemPreview(
   };
 }
 
-// ---- A wallet transaction's failure ----
-//
-// The same contract for the reason a wallet row gives. Written beside `error`
-// so a row always carries a plain fallback, and so writing one Airhop reason
-// over another, or over a mint's text, leaves no stale key behind.
-
+// A wallet transaction's failure, under the same contract. Written beside
+// `error` so a row always carries a plain fallback, and so writing one Airhop
+// reason over another, or over a mint's text, leaves no stale key behind.
 export type TxFailure = Pick<WalletTx, "error" | "errorKey" | "errorVars">;
 
 export function txFailure(key: CatalogKey, vars?: TranslationVars): TxFailure {

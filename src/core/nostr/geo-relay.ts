@@ -54,7 +54,6 @@ function toRad(deg: number): number {
 export function parseRelaysCsv(csv: string): RelayEntry[] {
   const entries: RelayEntry[] = [];
   const lines = csv.split(/\r?\n/);
-  // Skip header row
   for (let i = 1; i < lines.length; i++) {
     const line = lines[i].trim();
     if (!line) continue;

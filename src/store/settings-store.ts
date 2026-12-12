@@ -106,8 +106,9 @@ interface SettingsState {
   wifiAwareEnabled: boolean;
   // Master switch for Nostr and other internet-backed features.
   internetEnabled: boolean;
-  // Off requires a custom relay; otherwise relay discovery could silently fall
-  // back to the bundled directory. The store and merge hook enforce this too.
+  // RELAY_SOURCE_INVARIANT: off requires a custom relay; otherwise relay
+  // discovery could silently fall back to the bundled directory. The store and
+  // merge hook enforce this too.
   geoRelayDiscovery: boolean;
   // User-added relay URLs, also the sole source when discovery is off.
   customRelays: string[];

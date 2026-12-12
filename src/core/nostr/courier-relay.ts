@@ -12,7 +12,7 @@
 //            CourierEnvelope encodes it (tag, expiry, ciphertext, prekey ID)
 //
 // The "x" tag is a 16-byte HMAC-derived daily tag (see courier-store.ts
-// recipientTag()). Relays supporting NIP-40 will auto-expire the event at
+// computeRecipientTag()). Relays supporting NIP-40 will auto-expire the event at
 // the expiration timestamp.
 
 import { bytesToHex } from "@noble/hashes/utils.js";
