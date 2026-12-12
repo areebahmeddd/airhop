@@ -109,6 +109,16 @@ export function mediaUnsupported(channel: string): boolean {
   );
 }
 
+// A caption rides the file packet as an Airhop TLV (0x07) that bitchat skips
+// as an unknown tag, so a bitchat recipient gets the photo and none of the
+// words. Rather than warn about it, the caption follows the file as an
+// ordinary DM: bitchat renders that natively, so the intent survives even
+// though the representation cannot.
+//
+// No local echo. The caption is already on the attachment bubble, and a
+// second bubble would show the sender their own words twice for a difference
+// that is not theirs to care about.
+//
 // DMs only, and only to a peer we KNOW is bitchat. `peerRunsAirhop` returns
 // undefined for a peer we have not identified, and a channel has recipients
 // of both kinds: sending there would double the caption for every Airhop

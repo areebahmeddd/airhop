@@ -234,6 +234,13 @@ export default function WalletScreen({
   const history = useWalletStore((s) => s.history);
   const backupEnabled = useWalletStore((s) => s.backupEnabled);
   const backupVerified = useWalletStore((s) => s.backupVerified);
+  // The pending cards and activity rows say how long ago each entry was made,
+  // so an idle screen still has to age them.
+  const [nowMs, setNowMs] = useState(Date.now);
+  useEffect(() => {
+    const id = setInterval(() => setNowMs(Date.now()), 30_000);
+    return () => clearInterval(id);
+  }, []);
 
   const accounts = useMemo<AccountBalance[]>(
     () => selectAccounts({ proofs, mints, reserved, backupEnabled }),
@@ -1788,7 +1795,7 @@ export default function WalletScreen({
                   {formatUnitAmount(tx.amount, tx.unit)}
                 </Text>
                 <Text style={styles.pendingTime}>
-                  {formatAgo(tx.createdAtMs)}
+                  {formatAgo(tx.createdAtMs, nowMs)}
                 </Text>
               </View>
               <Text style={styles.pendingBody}>
@@ -1900,7 +1907,7 @@ export default function WalletScreen({
                   <View style={styles.historyText}>
                     <Text style={styles.historyTitle}>{txTitle(tx)}</Text>
                     <Text style={styles.historySub}>
-                      {formatAgo(tx.createdAtMs)}
+                      {formatAgo(tx.createdAtMs, nowMs)}
                       {" · "}
                       {hostOf(tx.mintUrl)}
                       {txStatusNote(tx) !== undefined
