@@ -2,7 +2,7 @@
 // differently from bitchat-ios shows there as raw text, and a stable ID off by
 // one byte never matches, so the bounds and vectors here are the contract.
 
-import { bytesToBase64, bytesToBase64Url } from "@core/encoding/base64";
+import { bytesToBase64, bytesToBase64Url } from "../../../encoding/base64";
 
 import {
   aggregateReactions,

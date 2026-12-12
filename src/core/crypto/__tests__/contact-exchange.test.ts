@@ -1,7 +1,7 @@
 // The binary contact card and the signed airhop:v1/ QR that carries it.
-import { base64UrlToBytes, bytesToBase64Url } from "@core/encoding/base64";
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { concatBytes } from "@noble/hashes/utils.js";
+import { base64UrlToBytes, bytesToBase64Url } from "../../encoding/base64";
 import {
   decodeContactCard,
   decodeQRContent,

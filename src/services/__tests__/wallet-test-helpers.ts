@@ -3,8 +3,8 @@
 
 import { getEncodedToken, Mint, Wallet, type Token } from "@cashu/cashu-ts";
 
-import { receiveToken } from "@services/wallet-service";
 import { useSettingsStore } from "@store/settings-store";
+import { receiveToken } from "../wallet-service";
 
 const UNIT = "sat";
 

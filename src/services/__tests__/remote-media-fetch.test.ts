@@ -3,6 +3,7 @@
 // in-memory directory.
 
 import { REMOTE_MEDIA_BLOB_OVERHEAD } from "@core/crypto/remote-media-blob";
+import { bytesToBase64Url } from "@core/encoding/base64";
 import {
   parseRemoteMediaDescriptor,
   type RemoteMediaDescriptor,
@@ -13,7 +14,6 @@ import { bytesToHex } from "@noble/hashes/utils.js";
 import { useChatStore } from "@store/chat-store";
 import { useSettingsStore } from "@store/settings-store";
 import { Platform } from "react-native";
-import { bytesToBase64Url } from "../../core/encoding/base64";
 import {
   cancelRemoteMediaDownloads,
   loadRemoteMedia,

@@ -13,8 +13,8 @@
 // its CBOR reader, kept diffable against the Swift. A failure here means Airhop
 // and bitchat have diverged on payments, with no error on either side.
 
-import { PRIVATE_MESSAGE_MAX_CONTENT_BYTES } from "@core/mesh/wire/noise-payload";
 import { utf8ByteLength } from "@utils/utf8-budget";
+import { PRIVATE_MESSAGE_MAX_CONTENT_BYTES } from "../../mesh/wire/noise-payload";
 import { buildToken } from "../cashu";
 import type { StoredProof } from "../stored-proof";
 

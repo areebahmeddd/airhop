@@ -8,13 +8,13 @@
 // protocol change and has to be deliberate: the same key must derive the same
 // peer ID on every app and every version, or identities move.
 
-import {
-  peerIDFromFingerprint,
-  peerIDFromNoiseKey,
-} from "@core/crypto/peer-id";
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
+import {
+  peerIDFromFingerprint,
+  peerIDFromNoiseKey,
+} from "../../../crypto/peer-id";
 import {
   AnnounceManager,
   decodeAnnouncePayload,

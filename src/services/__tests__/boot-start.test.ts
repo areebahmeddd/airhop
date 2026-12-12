@@ -40,7 +40,7 @@ jest.mock("@core/crypto/identity", () => ({
 jest.mock("@platform/ble-permissions", () => ({
   hasBlePermissions: () => mockHasBlePermissions(),
 }));
-jest.mock("@services/mesh-service", () => ({
+jest.mock("../mesh-service", () => ({
   getMeshService: () => mockMesh,
   initMeshService: (identity: { peerID: string }, nickname: string) => {
     mockInitMeshService(identity, nickname);
@@ -52,7 +52,7 @@ jest.mock("@services/mesh-service", () => ({
     return mockMesh;
   },
 }));
-jest.mock("@services/tor-routing", () => ({
+jest.mock("../tor-routing", () => ({
   primeTorRoutingOnStartup: () => mockPrimeTor(),
   notifyTorAppForeground: (foreground: boolean) =>
     mockNotifyTorForeground(foreground),

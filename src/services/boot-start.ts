@@ -10,16 +10,16 @@
 
 import { loadIdentity } from "@core/crypto/identity";
 import { hasBlePermissions } from "@platform/ble-permissions";
-import { getMeshService, initMeshService } from "@services/mesh-service";
-import {
-  notifyTorAppForeground,
-  primeTorRoutingOnStartup,
-} from "@services/tor-routing";
 import { settleStaleSendsOnce } from "@store/chat-store";
 import { useSettingsStore } from "@store/settings-store";
 import { peerIDToUsername } from "@utils/username";
 import { AppRegistry, Platform } from "react-native";
 import { startBackgroundNotice } from "./background-notice";
+import { getMeshService, initMeshService } from "./mesh-service";
+import {
+  notifyTorAppForeground,
+  primeTorRoutingOnStartup,
+} from "./tor-routing";
 
 import { startAttachmentCleanup } from "./attachment-cache";
 import { sweepMediaIfDue } from "./media-retention";
