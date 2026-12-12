@@ -1,7 +1,9 @@
 // The single filled CTA surface for a screen's primary action (onboarding,
 // confirmations). Near-black fill + inverse text, matching the same
 // iMessage-style inversion used for outgoing message bubbles. The outline
-// variant is the bordered pill of a second action beside it, as in the sheets.
+// variant is the bordered pill of a second action beside it, as in the sheets,
+// and the danger variant is that pill for a destructive one: the red is in the
+// label, so the action does not outweigh the safe choice next to it.
 
 import {
   Feather,
@@ -38,7 +40,7 @@ interface Props {
   // press feedback, and taps do nothing. Used for gated CTAs (e.g. an
   // agreement checkbox must be ticked first).
   disabled?: boolean;
-  variant?: "filled" | "outline";
+  variant?: "filled" | "outline" | "danger";
   // A glyph before the label, drawn in the label's color so it follows the
   // variant and the disabled state.
   icon?: FeatherIconName;
@@ -56,6 +58,7 @@ export default function PrimaryButton({
 }: Props): React.JSX.Element {
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
+  const outlined = variant !== "filled";
   return (
     <Pressable
       // Pressable's style callback, the one form every tappable surface here
@@ -63,12 +66,12 @@ export default function PrimaryButton({
       // row cannot afford.
       style={({ pressed }) => [
         styles.button,
-        variant === "outline" && styles.outline,
+        outlined && styles.outline,
         style,
         disabled && styles.disabled,
         !disabled &&
           pressed &&
-          (variant === "outline" ? styles.outlinePressed : styles.pressed),
+          (outlined ? styles.outlinePressed : styles.pressed),
       ]}
       onPress={onPress}
       disabled={disabled}
@@ -84,9 +87,11 @@ export default function PrimaryButton({
           color={
             disabled
               ? Colors.textMuted
-              : variant === "outline"
-                ? Colors.textPrimary
-                : Colors.textInverse
+              : variant === "danger"
+                ? Colors.danger
+                : variant === "outline"
+                  ? Colors.textPrimary
+                  : Colors.textInverse
           }
         />
       )}
@@ -94,6 +99,7 @@ export default function PrimaryButton({
         style={[
           styles.label,
           variant === "outline" && styles.labelOutline,
+          variant === "danger" && styles.labelDanger,
           disabled && styles.labelDisabled,
         ]}
         // Two lines, not one: at a large text size "Pay {amount} {unit}" or a
@@ -154,6 +160,9 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     },
     labelOutline: {
       color: Colors.textPrimary,
+    },
+    labelDanger: {
+      color: Colors.danger,
     },
     labelDisabled: {
       color: Colors.textMuted,

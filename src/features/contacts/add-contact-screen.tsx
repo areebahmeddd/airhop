@@ -36,11 +36,11 @@ import AppModal from "@ui/components/app-modal";
 import Avatar from "@ui/components/avatar";
 import BottomSheet from "@ui/components/bottom-sheet";
 import PrimaryButton from "@ui/components/primary-button";
+import { ScannerFrame, ScannerTopBar } from "@ui/components/scanner-chrome";
 import {
   FontFamily,
   FontSize,
   FontWeight,
-  HIT_SLOP,
   LineHeight,
   Radius,
   Spacing,
@@ -432,27 +432,13 @@ export default function AddContactScreen({
             onMountError={handleCameraMountError}
           />
           <SafeAreaView style={styles.scanChrome}>
-            <View style={styles.scanTopBar}>
-              <Pressable
-                onPress={() => setStage("entry")}
-                style={styles.scanIconBtn}
-                hitSlop={HIT_SLOP}
-                accessibilityRole="button"
-                accessibilityLabel={T("common.back")}
-              >
-                <Feather name={chevronBack} size={24} color="#FFFFFF" />
-              </Pressable>
-              <Text style={styles.scanTitle}>
-                {T("contacts.qr.scan_title")}
-              </Text>
-              <View style={styles.scanIconBtn} />
-            </View>
-
-            <View style={styles.scanFrameWrap} pointerEvents="none">
-              <View style={styles.scanFrame} />
-              <Text style={styles.scanHint}>{T("contacts.qr.aim")}</Text>
-            </View>
-
+            <ScannerTopBar
+              title={T("contacts.qr.scan_title")}
+              onClose={() => setStage("entry")}
+              closeLabel={T("common.back")}
+              closeIcon={chevronBack}
+            />
+            <ScannerFrame hint={T("contacts.qr.aim")} />
             <View style={styles.scanBottomBar} />
           </SafeAreaView>
         </View>
@@ -610,44 +596,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     scanChrome: {
       flex: 1,
       justifyContent: "space-between",
-    },
-    scanTopBar: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      paddingHorizontal: Spacing.base,
-      paddingTop: Spacing.sm,
-    },
-    scanIconBtn: {
-      width: 40,
-      height: 40,
-      borderRadius: Radius.full,
-      backgroundColor: "rgba(0,0,0,0.4)",
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    scanTitle: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: "#FFFFFF",
-    },
-    scanFrameWrap: {
-      flex: 1,
-      alignItems: "center",
-      justifyContent: "center",
-      gap: Spacing.lg,
-    },
-    scanFrame: {
-      width: 240,
-      height: 240,
-      borderRadius: Radius.xl,
-      borderWidth: 2,
-      borderColor: "#FFFFFF",
-    },
-    scanHint: {
-      fontSize: FontSize.sm,
-      color: "#FFFFFF",
-      textAlign: "center",
     },
     scanBottomBar: {
       alignItems: "center",

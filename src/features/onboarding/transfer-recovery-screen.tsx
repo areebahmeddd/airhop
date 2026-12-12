@@ -13,7 +13,6 @@ import Avatar from "@ui/components/avatar";
 import PrimaryButton from "@ui/components/primary-button";
 import TextButton from "@ui/components/text-button";
 import {
-  BUTTON_HEIGHT,
   FontSize,
   FontWeight,
   LineHeight,
@@ -23,7 +22,7 @@ import {
 } from "@ui/theme";
 import { peerIDToUsername } from "@utils/username";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const AVATAR_SIZE = 72;
@@ -104,18 +103,11 @@ export default function TransferRecoveryScreen(
       <View style={styles.actions}>
         {props.role === "sender" ? (
           <>
-            <Pressable
-              style={({ pressed }) => [
-                styles.dangerBtn,
-                pressed && styles.dangerPressed,
-              ]}
+            <PrimaryButton
+              variant="danger"
+              label={T("settings.transfer.erase_cta")}
               onPress={once(props.onErase)}
-              accessibilityRole="button"
-            >
-              <Text style={styles.dangerLabel}>
-                {T("settings.transfer.erase_cta")}
-              </Text>
-            </Pressable>
+            />
             <TextButton
               label={T("settings.transfer.keep_cta")}
               onPress={once(props.onKeep)}
@@ -182,24 +174,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       paddingHorizontal: Spacing.base,
       paddingBottom: Spacing.md,
       gap: Spacing.sm,
-    },
-    dangerBtn: {
-      minHeight: BUTTON_HEIGHT,
-      borderRadius: Radius.full,
-      // The outlined pill of a second action; destructive reads in the label.
-      backgroundColor: Colors.surfaceRaised,
-      borderWidth: 1,
-      borderColor: Colors.borderStrong,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    dangerPressed: {
-      backgroundColor: Colors.surfacePressed,
-    },
-    dangerLabel: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: Colors.danger,
     },
   });
 }

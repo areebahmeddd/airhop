@@ -409,6 +409,14 @@ export function hitSlopFor(visualSize: number): {
   return { top: pad, bottom: pad, left: pad, right: pad };
 }
 
+// Over a live camera image, whatever the theme, as the system scanners draw
+// it: white chrome on a translucent black disc, and a fixed square to aim at.
+export const CameraChrome = {
+  foreground: "#FFFFFF",
+  scrim: "rgba(0,0,0,0.4)",
+  frameSize: 240,
+} as const;
+
 // Elevation, as three steps rather than a hand-tuned shadow per component.
 //
 // Shadows are near-invisible on a dark canvas (black on #0B0B0B), so anything
