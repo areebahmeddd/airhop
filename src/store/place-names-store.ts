@@ -10,13 +10,11 @@
 // the UI simply omits it. A successful lookup is cached (a geohash cell maps to
 // the same place forever), so no cell is geocoded twice. Raw coordinates never
 // leave the device: only the cell's center is geocoded, and it is derived from
-// the geohash the app already knows. Even that is not asked for
-// while the internet is off or Tor is on (see resolve).
+// the geohash the app already knows. Even that is not asked for while the
+// internet is off or Tor is on. The lookup itself is resolvePlaceName in
+// location-service; this store holds the cache and the in-flight guard.
 
-import { decodeGeohash } from "@core/nostr/geohash-presence";
-import { internetOff, torClaimed } from "@services/network-gate";
 import { getLocales } from "expo-localization";
-import * as Location from "expo-location";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { zustandStorage } from "./mmkv";
@@ -36,8 +34,6 @@ export function placeNameKey(geohash: string): string {
 interface PlaceNamesState {
   // geohash -> resolved place name.
   names: Record<string, string>;
-  // Kick off a best-effort lookup for a cell if none is cached.
-  resolve: (geohash: string) => void;
   clearAll: () => void;
 }
 
@@ -50,60 +46,35 @@ const inFlight = new Set<string>();
 // its answer instead of writing a visited place back to disk.
 let generation = 0;
 
-// Pick the address component that matches the cell's coverage. A 2-char cell is
-// a whole region, a 5-char cell a city, a 7-char cell a block, so the useful
-// label differs by length. Mirrors bitchat's per-level naming.
-function pickName(
-  geohash: string,
-  a: Location.LocationGeocodedAddress,
-): string | null {
-  const n = geohash.length;
-  let name: string | null;
-  if (n <= 2) name = a.region ?? a.country;
-  else if (n <= 4) name = a.region ?? a.subregion ?? a.city;
-  else if (n === 5) name = a.city ?? a.subregion ?? a.region;
-  else if (n === 6) name = a.district ?? a.city ?? a.subregion;
-  else name = a.district ?? a.name ?? a.street ?? a.city;
-  const trimmed = name?.trim();
-  return trimmed && trimmed.length > 0 ? trimmed : null;
+// Claim a lookup for a cache key: null when the name is cached or already on
+// its way, otherwise the generation to hand back to settlePlaceLookup.
+export function claimPlaceLookup(key: string): number | null {
+  if (usePlaceNamesStore.getState().names[key] !== undefined) return null;
+  if (inFlight.has(key)) return null;
+  inFlight.add(key);
+  return generation;
+}
+
+// Release a claim, caching the name it found. A wipe since the claim drops
+// the answer and leaves the guard alone, since clearAll emptied it already.
+export function settlePlaceLookup(
+  key: string,
+  name: string | null,
+  claimed: number,
+): void {
+  if (claimed !== generation) return;
+  inFlight.delete(key);
+  if (name !== null) {
+    usePlaceNamesStore.setState((state) => ({
+      names: { ...state.names, [key]: name },
+    }));
+  }
 }
 
 export const usePlaceNamesStore = create<PlaceNamesState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       names: {},
-
-      resolve(geohash: string) {
-        if (geohash.length === 0) return;
-        const key = placeNameKey(geohash);
-        if (get().names[key] !== undefined || inFlight.has(key)) return;
-        // The geocoder is a system service (Play services, Apple's daemons), so
-        // neither the internet switch nor the Tor proxy reaches it: the cell's
-        // center would go out from this device's own address. Nothing is
-        // marked in flight, so a later call looks the cell up once allowed.
-        if (internetOff() || torClaimed()) return;
-        inFlight.add(key);
-        const started = generation;
-        void (async () => {
-          try {
-            const { lat, lng } = decodeGeohash(geohash);
-            const results = await Location.reverseGeocodeAsync({
-              latitude: lat,
-              longitude: lng,
-            });
-            const first = results[0];
-            const name = first ? pickName(geohash, first) : null;
-            if (name !== null && started === generation) {
-              set((state) => ({ names: { ...state.names, [key]: name } }));
-            }
-          } catch {
-            // Geocoder or network unavailable: leave it unresolved so a later
-            // session can try again. The UI just omits the name meanwhile.
-          } finally {
-            if (started === generation) inFlight.delete(key);
-          }
-        })();
-      },
 
       clearAll() {
         generation++;

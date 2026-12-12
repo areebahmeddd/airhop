@@ -13,6 +13,7 @@ import { hasBlePermissions } from "@platform/ble-permissions";
 import { settleStaleSendsOnce } from "@store/chat-store";
 import { useSettingsStore } from "@store/settings-store";
 import { peerIDToUsername } from "@utils/username";
+import { sleep } from "@utils/with-timeout";
 import { AppRegistry, Platform } from "react-native";
 import { startBackgroundNotice } from "./background-notice";
 import { getMeshService, initMeshService } from "./mesh-service";
@@ -89,7 +90,7 @@ async function bootStartMesh(): Promise<void> {
   startAttachmentCleanup();
   startMessageRetention((ids) => getMeshService()?.forgetReadAcks(ids));
 
-  await new Promise<void>((resolve) => setTimeout(resolve, MESH_SETTLE_MS));
+  await sleep(MESH_SETTLE_MS);
 }
 
 // Must match the taskKey AirhopBootService.getTaskConfig() passes natively.

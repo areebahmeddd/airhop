@@ -13,6 +13,7 @@ import { t, useT, type TranslationKey } from "@i18n";
 import { chevronForward } from "@i18n/layout";
 import { Feather } from "@react-native-vector-icons/feather/static";
 import { geohashLevelName } from "@services/geohash-channel-service";
+import { resolvePlaceName } from "@services/location-service";
 import { getMeshService } from "@services/mesh-service";
 import { useGeohashBookmarksStore } from "@store/geohash-bookmarks-store";
 import { placeNameKey, usePlaceNamesStore } from "@store/place-names-store";
@@ -127,7 +128,7 @@ export function GeohashJumpSheet({
   // rather than a bare geohash. Best-effort and cached in the store.
   useEffect(() => {
     if (!visible) return;
-    for (const gh of bookmarks) usePlaceNamesStore.getState().resolve(gh);
+    for (const gh of bookmarks) resolvePlaceName(gh);
   }, [visible, bookmarks]);
 
   // And for the cells around you, which is what makes Nearby readable: "N ·
@@ -135,7 +136,7 @@ export function GeohashJumpSheet({
   // once ever, since the store caches a cell's name forever.
   useEffect(() => {
     if (!visible) return;
-    for (const n of neighbors) usePlaceNamesStore.getState().resolve(n.geohash);
+    for (const n of neighbors) resolvePlaceName(n.geohash);
   }, [visible, neighbors]);
 
   // The typed cell, once it is long enough to mean somewhere. Debounced:
@@ -145,7 +146,7 @@ export function GeohashJumpSheet({
   useEffect(() => {
     if (!visible || !isValidGeohash(input)) return;
     const timer = setTimeout(() => {
-      usePlaceNamesStore.getState().resolve(input);
+      resolvePlaceName(input);
     }, NAME_LOOKUP_DEBOUNCE_MS);
     return () => clearTimeout(timer);
   }, [visible, input]);

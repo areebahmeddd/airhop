@@ -77,7 +77,10 @@ import { prepareImageForSend } from "@services/image-compression";
 import { keepAsContact } from "@services/keep-as-contact";
 import { LiveVideoReceiver } from "@services/live-video-receiver";
 import type { FinishedLiveVideo } from "@services/live-video-sender";
-import { hasLocationPermission } from "@services/location-service";
+import {
+  hasLocationPermission,
+  resolvePlaceName,
+} from "@services/location-service";
 import { getMeshService } from "@services/mesh-service";
 import { transmitMessage, type SendNotice } from "@services/message-send";
 import { remoteMediaNetworkBlock } from "@services/network-gate";
@@ -1522,7 +1525,7 @@ export default function MessageThread({
   const torActive = useMeshStateStore((s) => s.torActive);
   useEffect(() => {
     if (channelGeohash !== null) {
-      usePlaceNamesStore.getState().resolve(channelGeohash);
+      resolvePlaceName(channelGeohash);
     }
   }, [channelGeohash, geocodeAllowed, torActive]);
 

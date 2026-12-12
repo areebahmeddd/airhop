@@ -4,23 +4,24 @@
 // must leave the cell unnamed and silent, never throw, never block, and never
 // cache a wrong answer that would stick around after connectivity returns.
 
+import { useMeshStateStore } from "@store/mesh-state-store";
+import { placeNameKey, usePlaceNamesStore } from "@store/place-names-store";
+import { useSettingsStore } from "@store/settings-store";
 import * as Location from "expo-location";
-import { useMeshStateStore } from "../mesh-state-store";
-import { placeNameKey, usePlaceNamesStore } from "../place-names-store";
-import { useSettingsStore } from "../settings-store";
+import { resolvePlaceName } from "../location-service";
 
 jest.mock("expo-location", () => ({ reverseGeocodeAsync: jest.fn() }));
 
 const reverseGeocodeAsync = Location.reverseGeocodeAsync as jest.Mock;
 
 // Cache keys fold in the device language the name came back in (see
-// placeNameKey), so the tests read through the same helper the store and the UI
-// use rather than assuming a bare geohash key.
+// placeNameKey), so the tests read through the same helper the lookup and the
+// UI use rather than assuming a bare geohash key.
 function cached(geohash: string): string | undefined {
   return usePlaceNamesStore.getState().names[placeNameKey(geohash)];
 }
 
-// The store's lookup is fire-and-forget, so tests wait for its microtasks.
+// The lookup is fire-and-forget, so tests wait for its microtasks.
 async function settle(): Promise<void> {
   await Promise.resolve();
   await Promise.resolve();
@@ -51,7 +52,7 @@ describe("the clear-net gate", () => {
     reverseGeocodeAsync.mockResolvedValue([{ city: "Bengaluru" }]);
     close();
 
-    usePlaceNamesStore.getState().resolve("tdr1k");
+    resolvePlaceName("tdr1k");
     await settle();
 
     expect(reverseGeocodeAsync).not.toHaveBeenCalled();
@@ -61,11 +62,11 @@ describe("the clear-net gate", () => {
   it("looks the cell up once the gate opens", async () => {
     reverseGeocodeAsync.mockResolvedValue([{ city: "Bengaluru" }]);
     useSettingsStore.setState({ torEnabled: true });
-    usePlaceNamesStore.getState().resolve("tdr1k");
+    resolvePlaceName("tdr1k");
     await settle();
 
     useSettingsStore.setState({ torEnabled: false });
-    usePlaceNamesStore.getState().resolve("tdr1k");
+    resolvePlaceName("tdr1k");
     await settle();
 
     expect(reverseGeocodeAsync).toHaveBeenCalledTimes(1);
@@ -77,7 +78,7 @@ describe("offline and failure handling", () => {
   it("leaves the cell unnamed when the geocoder throws", async () => {
     reverseGeocodeAsync.mockRejectedValue(new Error("no network"));
 
-    expect(() => usePlaceNamesStore.getState().resolve("tdr1k")).not.toThrow();
+    expect(() => resolvePlaceName("tdr1k")).not.toThrow();
     await settle();
 
     expect(cached("tdr1k")).toBeUndefined();
@@ -86,7 +87,7 @@ describe("offline and failure handling", () => {
   it("leaves the cell unnamed when the geocoder knows nothing (open water)", async () => {
     reverseGeocodeAsync.mockResolvedValue([]);
 
-    usePlaceNamesStore.getState().resolve("td");
+    resolvePlaceName("td");
     await settle();
 
     expect(cached("td")).toBeUndefined();
@@ -94,11 +95,11 @@ describe("offline and failure handling", () => {
 
   it("retries on a later call, so coming back online resolves it", async () => {
     reverseGeocodeAsync.mockRejectedValueOnce(new Error("no network"));
-    usePlaceNamesStore.getState().resolve("tdr1k");
+    resolvePlaceName("tdr1k");
     await settle();
 
     reverseGeocodeAsync.mockResolvedValueOnce([{ city: "Bengaluru" }]);
-    usePlaceNamesStore.getState().resolve("tdr1k");
+    resolvePlaceName("tdr1k");
     await settle();
 
     expect(cached("tdr1k")).toBe("Bengaluru");
@@ -107,9 +108,9 @@ describe("offline and failure handling", () => {
   it("collapses concurrent lookups for the same cell into one round trip", async () => {
     reverseGeocodeAsync.mockResolvedValue([{ city: "Bengaluru" }]);
 
-    usePlaceNamesStore.getState().resolve("tdr1k");
-    usePlaceNamesStore.getState().resolve("tdr1k");
-    usePlaceNamesStore.getState().resolve("tdr1k");
+    resolvePlaceName("tdr1k");
+    resolvePlaceName("tdr1k");
+    resolvePlaceName("tdr1k");
     await settle();
 
     expect(reverseGeocodeAsync).toHaveBeenCalledTimes(1);
@@ -117,10 +118,10 @@ describe("offline and failure handling", () => {
 
   it("never asks twice for a cell it already knows", async () => {
     reverseGeocodeAsync.mockResolvedValue([{ city: "Bengaluru" }]);
-    usePlaceNamesStore.getState().resolve("tdr1k");
+    resolvePlaceName("tdr1k");
     await settle();
 
-    usePlaceNamesStore.getState().resolve("tdr1k");
+    resolvePlaceName("tdr1k");
     await settle();
 
     expect(reverseGeocodeAsync).toHaveBeenCalledTimes(1);
@@ -133,8 +134,8 @@ describe("offline and failure handling", () => {
       { region: "Karnataka", city: "Bengaluru", street: "MG Road" },
     ]);
 
-    usePlaceNamesStore.getState().resolve("td");
-    usePlaceNamesStore.getState().resolve("tdr1k");
+    resolvePlaceName("td");
+    resolvePlaceName("tdr1k");
     await settle();
 
     expect(cached("td")).toBe("Karnataka");
@@ -150,7 +151,7 @@ describe("offline and failure handling", () => {
         answer = resolve;
       }),
     );
-    usePlaceNamesStore.getState().resolve("tdr1k");
+    resolvePlaceName("tdr1k");
     usePlaceNamesStore.getState().clearAll();
 
     answer([{ city: "Bengaluru" }]);

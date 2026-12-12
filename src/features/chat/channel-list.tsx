@@ -18,6 +18,7 @@ import { held } from "@platform/haptics";
 import { Feather } from "@react-native-vector-icons/feather/static";
 import { MaterialDesignIcons } from "@react-native-vector-icons/material-design-icons/static";
 import { geohashLevelName } from "@services/geohash-channel-service";
+import { resolvePlaceName } from "@services/location-service";
 import { getMeshService } from "@services/mesh-service";
 import { showAlert } from "@store/alert-store";
 import { useChatStore } from "@store/chat-store";
@@ -203,7 +204,7 @@ export default function ChannelList({
         if (gh !== null) {
           hashes[ch] = gh;
           // Best-effort, cached and de-duped inside the store.
-          usePlaceNamesStore.getState().resolve(gh);
+          resolvePlaceName(gh);
         }
       }
       setGeoCounts((prev) => {

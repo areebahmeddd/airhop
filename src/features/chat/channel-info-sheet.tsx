@@ -17,6 +17,7 @@ import {
   geohashLevelName,
   type GeoParticipant,
 } from "@services/geohash-channel-service";
+import { resolvePlaceName } from "@services/location-service";
 import { getMeshService } from "@services/mesh-service";
 import { showAlert } from "@store/alert-store";
 import { useBlockedStore } from "@store/blocked-store";
@@ -169,7 +170,7 @@ export default function ChannelInfoSheet({
   );
   useEffect(() => {
     if (channelGeohash !== null) {
-      usePlaceNamesStore.getState().resolve(channelGeohash);
+      resolvePlaceName(channelGeohash);
     }
   }, [channelGeohash]);
 
