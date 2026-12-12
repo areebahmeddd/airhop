@@ -41,7 +41,12 @@ import {
   type SerializedOutputData,
   type SwapPreview,
 } from "@cashu/cashu-ts";
-import { KEYCHAIN_ITEMS, readSecret, writeSecret } from "@core/crypto/keychain";
+import {
+  deleteSecret,
+  KEYCHAIN_ITEMS,
+  readSecret,
+  writeSecret,
+} from "@core/crypto/keychain";
 import { PRIVATE_MESSAGE_MAX_CONTENT_BYTES } from "@core/mesh/wire/noise-payload";
 import type { NostrClient } from "@core/nostr/nostr-client";
 import {
@@ -113,6 +118,10 @@ import {
 } from "@utils/message-text";
 import { utf8ByteLength } from "@utils/utf8-budget";
 import { Platform } from "react-native";
+import {
+  currentWipeGeneration,
+  isCurrentWipeGeneration,
+} from "./wipe-generation";
 
 import { internetOff, torClaimed } from "./network-gate";
 
@@ -4404,10 +4413,18 @@ async function getNutzapPrivKeyHex(): Promise<string> {
   // Single-flight: two concurrent first reads would each mint a key, and the
   // loser's pubkey could be published while the keychain holds the other.
   nutzapPrivKey ??= (async () => {
+    const generation = currentWipeGeneration();
     const existing = asNutzapKey(await readSecret(P2PK_KEY_ITEM));
     if (existing !== null) return existing;
+    // A panic wipe that starts mid-read must not find a key minted after its
+    // keychain sweep: the next identity would publish it and link the two.
+    if (!isCurrentWipeGeneration(generation)) throw lockedError();
     const fresh = bytesToHex(secp256k1.utils.randomSecretKey());
     await writeSecret(P2PK_KEY_ITEM, fresh);
+    if (!isCurrentWipeGeneration(generation)) {
+      await deleteSecret(P2PK_KEY_ITEM);
+      throw lockedError();
+    }
     return fresh;
   })();
   try {
@@ -4415,8 +4432,9 @@ async function getNutzapPrivKeyHex(): Promise<string> {
     if (walletEpoch === epoch) nutzapKeySeen = key;
     return key;
   } catch (error) {
-    // Do not cache a locked keychain as the answer.
-    nutzapPrivKey = null;
+    // Do not cache a locked keychain as the answer, nor clear a newer
+    // epoch's read.
+    if (walletEpoch === epoch) nutzapPrivKey = null;
     throw error;
   }
 }

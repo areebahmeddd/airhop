@@ -202,6 +202,16 @@ interface Props {
   onActionHandled?: () => void;
 }
 
+function ownNpub(): string | null {
+  const hex = getMeshService()?.getNostrPubKeyHex();
+  if (hex === undefined || hex.length === 0) return null;
+  try {
+    return nip19.npubEncode(hex);
+  } catch {
+    return null;
+  }
+}
+
 export default function WalletScreen({
   action,
   onActionHandled,
@@ -302,15 +312,9 @@ export default function WalletScreen({
   const [zapNpub, setZapNpub] = useState("");
 
   // Shown in Receive, so the key a Zap needs is somewhere the user can find it.
-  const myNpub = useMemo(() => {
-    const hex = getMeshService()?.getNostrPubKeyHex();
-    if (hex === undefined || hex.length === 0) return null;
-    try {
-      return nip19.npubEncode(hex);
-    } catch {
-      return null;
-    }
-  }, []);
+  // Read on every render, not memoized: a tab opened from a link at launch can
+  // mount before the mesh service exists, and opening Receive renders again.
+  const myNpub = ownNpub();
 
   // Contacts from a QR card or a mesh session already carry a Nostr key, so
   // offer them rather than 63 typed characters.
