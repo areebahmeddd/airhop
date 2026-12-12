@@ -8887,7 +8887,16 @@ export class MeshService {
     } catch {
       return;
     }
-    if (typeof event.id !== "string") return;
+    // The tag gates below run before any signature check, so on whatever
+    // shape the JSON happens to have.
+    if (
+      typeof event !== "object" ||
+      event === null ||
+      typeof event.id !== "string" ||
+      !Array.isArray(event.tags)
+    ) {
+      return;
+    }
 
     // Loop / duplicate break: a carried event is only acted on once. Recorded
     // only once verified, below, so a forged copy cannot poison the set.
@@ -11136,8 +11145,10 @@ export class MeshService {
     // Every session dies with the mesh on both sides: the LEAVE above makes
     // each peer drop theirs, and one kept here would seal the next message
     // under keys nobody else holds. The echo budget and the ring proofs are
-    // per session and go with them.
+    // per session and go with them, and so does any handshake half done, which
+    // the peer dropped on the same LEAVE.
     this.registry.clearAllSessions();
+    this.pendingHandshakes.clear();
     for (const peerID of [...this.peerStateSends.keys()]) {
       this.forgetPeerStateSends(peerID);
     }
@@ -11296,7 +11307,11 @@ export class MeshService {
   // central link, but their disconnect events find no listener while we are
   // stopped, so a link kept here would be written to long after it is gone.
   private closeBluetoothLinks(): void {
+    const linkIDs = this.links.linkIDs("ble");
     this.links.closeAll("ble");
+    // A file still draining through a closed link's queue never left, so its
+    // bubble must not settle as sent.
+    for (const linkID of linkIDs) this.fileXfer.onLinkGone(linkID);
     // So a link whose connect event went unheard still reopens on its first
     // frame after a restart (the packet listener).
     this.bleClosedAt.clear();
