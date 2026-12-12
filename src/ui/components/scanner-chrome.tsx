@@ -42,7 +42,12 @@ export function ScannerTopBar({
         accessibilityRole="button"
         accessibilityLabel={closeLabel}
       >
-        <Feather name={closeIcon} size={22} color={CameraChrome.foreground} />
+        <Feather
+          name={closeIcon}
+          // A back chevron keeps the size every other back chevron has.
+          size={closeIcon === "x" ? 22 : 24}
+          color={CameraChrome.foreground}
+        />
       </Pressable>
       <Text style={styles.title} accessibilityRole="header">
         {title}
