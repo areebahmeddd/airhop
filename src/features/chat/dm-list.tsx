@@ -102,16 +102,14 @@ export default function DmList({
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
   const pullRefreshColors = usePullRefreshColors();
-  const {
-    channels,
-    messages,
-    unreadCounts,
-    clearChannelMessages,
-    pinnedChannels,
-    togglePinChannel,
-    mutedChannels,
-    toggleMuteChannel,
-  } = useChatStore();
+  const channels = useChatStore((s) => s.channels);
+  const messages = useChatStore((s) => s.messages);
+  const unreadCounts = useChatStore((s) => s.unreadCounts);
+  const clearChannelMessages = useChatStore((s) => s.clearChannelMessages);
+  const pinnedChannels = useChatStore((s) => s.pinnedChannels);
+  const togglePinChannel = useChatStore((s) => s.togglePinChannel);
+  const mutedChannels = useChatStore((s) => s.mutedChannels);
+  const toggleMuteChannel = useChatStore((s) => s.toggleMuteChannel);
   // The whole store, so a block or an unblock re-renders the list.
   const { blockPeer, isBlocked } = useBlockedStore();
   const removeContact = useContactsStore((s) => s.removeContact);

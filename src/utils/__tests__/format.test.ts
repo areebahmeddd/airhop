@@ -21,6 +21,7 @@ import {
   formatUnitAmount,
   parseUnitAmount,
   parseWholeNumber,
+  sameCalendarDay,
   takesDecimals,
   unitLabel,
 } from "../format";
@@ -142,6 +143,25 @@ describe("formatDateSeparator", () => {
     const lastNight = new Date(2026, 6, 29, 23, 59, 0).getTime();
     expect(formatDateSeparator(lastNight)).toBe("Yesterday");
     expect(formatListTimestamp(lastNight)).toBe("Yesterday");
+  });
+});
+
+describe("sameCalendarDay", () => {
+  it("splits at local midnight, not after 24 hours", () => {
+    const lateNight = new Date(2026, 6, 29, 23, 59, 0).getTime();
+    const justAfter = new Date(2026, 6, 30, 0, 1, 0).getTime();
+    const morning = new Date(2026, 6, 30, 8, 0, 0).getTime();
+    expect(sameCalendarDay(lateNight, justAfter)).toBe(false);
+    expect(sameCalendarDay(justAfter, morning)).toBe(true);
+  });
+
+  it("tells the same date a year apart", () => {
+    expect(
+      sameCalendarDay(
+        new Date(2025, 6, 30, 12).getTime(),
+        new Date(2026, 6, 30, 12).getTime(),
+      ),
+    ).toBe(false);
   });
 });
 

@@ -1,6 +1,7 @@
 // Reactions and quoted replies as a thread renders them. The wire forms are
 // message-interaction's; these are the thread's own rules on top: which rows
-// hide, which message a quote opens, and how a reply's header fits a DM.
+// hide, which take a reaction, which message a quote opens, and how a reply's
+// header fits a DM.
 
 import {
   encodeReaction,
@@ -9,9 +10,11 @@ import {
 } from "@core/mesh/wire/message-interaction";
 import type { ChatMessage } from "@store/chat-store";
 import {
+  canReactTo,
   findQuotedMessage,
   isRetractedReaction,
   previewRow,
+  quotePreviewText,
   replyQuote,
   sameReactions,
   threadReactions,
@@ -120,6 +123,29 @@ describe("isRetractedReaction and previewRow", () => {
   it("is not fooled by plain text or an empty thread", () => {
     expect(isRetractedReaction([row()], 0)).toBe(false);
     expect(previewRow([])).toBeUndefined();
+  });
+});
+
+describe("canReactTo", () => {
+  it("takes a reaction on somebody's words", () => {
+    expect(canReactTo(row())).toBe(true);
+  });
+
+  it("refuses rows a reaction would misread or point nowhere", () => {
+    expect(canReactTo(row({ isSystem: true }))).toBe(false);
+    expect(canReactTo(row({ systemKey: "chat.timer.you_set_1" }))).toBe(false);
+    expect(canReactTo(row({ status: "failed" }))).toBe(false);
+    expect(canReactTo(row({ text: "cashuBo2FteCJodHRwczovL21pbnQ" }))).toBe(
+      false,
+    );
+  });
+});
+
+describe("quotePreviewText", () => {
+  it("quotes the preview without directional isolates", () => {
+    expect(quotePreviewText(row({ text: "see you at noon" }))).toBe(
+      "see you at noon",
+    );
   });
 });
 

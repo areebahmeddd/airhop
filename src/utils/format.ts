@@ -82,6 +82,17 @@ function calendarDaysAgo(then: Date, now: Date): number {
   return Math.round((b.getTime() - a.getTime()) / DAY_MS);
 }
 
+// Whether two instants fall on the same local calendar day.
+export function sameCalendarDay(aMs: number, bMs: number): boolean {
+  const a = new Date(aMs);
+  const b = new Date(bMs);
+  return (
+    a.getDate() === b.getDate() &&
+    a.getMonth() === b.getMonth() &&
+    a.getFullYear() === b.getFullYear()
+  );
+}
+
 // A conversation row's timestamp, the mainstream messenger ladder that says
 // how stale a row is in the fewest glyphs: 14:32 today, Yesterday, Tue this
 // week, 4 Mar, and 4 Mar 2025 in another year (a bare "4 Mar" reads as this

@@ -166,6 +166,7 @@ import UnreadBadge from "@ui/components/unread-badge";
 import {
   FontSize,
   FontWeight,
+  HEADER_ICON_SIZE,
   hitSlopFor,
   LineHeight,
   MaxFontScale,
@@ -868,13 +869,11 @@ function AppContent(): React.JSX.Element {
   const activityUnseen = useActivityStore((s) =>
     s.entries.reduce((n, e) => (e.seen ? n : n + 1), 0),
   );
-  const {
-    setActiveChannel,
-    unreadCounts,
-    mutedChannels,
-    markChannelRead,
-    setLastThread,
-  } = useChatStore();
+  const setActiveChannel = useChatStore((s) => s.setActiveChannel);
+  const unreadCounts = useChatStore((s) => s.unreadCounts);
+  const mutedChannels = useChatStore((s) => s.mutedChannels);
+  const markChannelRead = useChatStore((s) => s.markChannelRead);
+  const setLastThread = useChatStore((s) => s.setLastThread);
   const meshBanners = useMeshBanners();
   const primerVisible = usePermissionPrimerStore((s) => s.visible);
 
@@ -2483,10 +2482,6 @@ const TABS: { id: MainTab; labelKey: TranslationKey; icon: string }[] = [
 // How near the leading edge a back-swipe has to start. Matches the width iOS
 // uses for its interactive pop.
 const EDGE_BACK_ZONE = 44;
-
-// The drawn size of a header icon button. Deliberately smaller than MIN_TOUCH so
-// the header stays light; hitSlopFor() makes up the difference for the thumb.
-const HEADER_ICON_SIZE = 32;
 
 // ---- Styles ----
 

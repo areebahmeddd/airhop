@@ -136,17 +136,15 @@ export default function ChannelList({
   const ownEmptyHint = useRichText("chat.channels.none_hint", {
     plus: <Text style={styles.ownEmptyAccent}>+</Text>,
   });
-  const {
-    channels,
-    channelKeys,
-    messages,
-    unreadCounts,
-    pinnedChannels,
-    togglePinChannel,
-    mutedChannels,
-    toggleMuteChannel,
-    clearChannelMessages,
-  } = useChatStore();
+  const channels = useChatStore((s) => s.channels);
+  const channelKeys = useChatStore((s) => s.channelKeys);
+  const messages = useChatStore((s) => s.messages);
+  const unreadCounts = useChatStore((s) => s.unreadCounts);
+  const pinnedChannels = useChatStore((s) => s.pinnedChannels);
+  const togglePinChannel = useChatStore((s) => s.togglePinChannel);
+  const mutedChannels = useChatStore((s) => s.mutedChannels);
+  const toggleMuteChannel = useChatStore((s) => s.toggleMuteChannel);
+  const clearChannelMessages = useChatStore((s) => s.clearChannelMessages);
   // Rows disappearing messages retired leave the preview and the order within
   // a tick of expiring, as they leave the thread, not at the next sweep. The
   // clock ticks only while the setting is on.

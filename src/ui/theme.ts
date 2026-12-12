@@ -375,6 +375,11 @@ export const MIN_TOUCH = 44;
 // destructive, so there is no adjacency to resolve and the height is free.
 export const BUTTON_HEIGHT = 50;
 
+// A circular icon button in a screen header: the app header's pills and the
+// thread header's actions, one size everywhere it appears in chrome. Under
+// MIN_TOUCH so the header stays slim; each carries hitSlopFor() to make it up.
+export const HEADER_ICON_SIZE = 32;
+
 // A pill that sits in a row of its own kind: a reaction chip, an expiry chip.
 // Drawn short so a row of them reads as tags, and grown to MIN_TOUCH in height
 // only (CHIP_HIT_SLOP): sideways slop would overlap the neighbor and let view

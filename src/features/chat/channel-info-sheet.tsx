@@ -92,8 +92,10 @@ export default function ChannelInfoSheet({
   const TP = useTPlural();
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
-  const { channelKeys, channelReach, addChannel } = useChatStore();
-  const { peers } = usePeerStore();
+  const channelKeys = useChatStore((s) => s.channelKeys);
+  const channelReach = useChatStore((s) => s.channelReach);
+  const addChannel = useChatStore((s) => s.addChannel);
+  const peers = usePeerStore((s) => s.peers);
   const isBlocked = useBlockedStore((s) => s.isBlocked);
   // People only, for the #bluetooth roster, its count and the group picker: a
   // relay node carries the room but is nobody to message or to hand a group key.

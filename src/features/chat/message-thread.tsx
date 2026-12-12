@@ -79,7 +79,7 @@ import { LiveVideoReceiver } from "@services/live-video-receiver";
 import type { FinishedLiveVideo } from "@services/live-video-sender";
 import { hasLocationPermission } from "@services/location-service";
 import { getMeshService } from "@services/mesh-service";
-import { transmitMessage } from "@services/message-send";
+import { transmitMessage, type SendNotice } from "@services/message-send";
 import { remoteMediaNetworkBlock } from "@services/network-gate";
 import {
   receiveTrustingMint,
@@ -92,7 +92,6 @@ import {
 } from "@services/remote-media-send";
 import { turnOnLocation } from "@services/turn-on-location";
 import {
-  cancelVideoPreparation,
   canTranscodeVideo,
   prepareVideoForSend,
   type VideoOrigin,
@@ -120,12 +119,6 @@ import { locationOffBanner, useMeshStateStore } from "@store/mesh-state-store";
 import { isPerson, isPresent, usePeerStore } from "@store/peer-store";
 import { placeNameKey, usePlaceNamesStore } from "@store/place-names-store";
 import { UPLOAD_QUALITY_VALUES, useSettingsStore } from "@store/settings-store";
-import {
-  transferEtaSec,
-  transferSpeedBps,
-  useTransferStore,
-} from "@store/transfer-store";
-import { useVideoPrepStore, type VideoPrep } from "@store/video-prep-store";
 import { keysetRefsOf, useWalletStore } from "@store/wallet-store";
 import AppModal from "@ui/components/app-modal";
 import Avatar from "@ui/components/avatar";
@@ -148,6 +141,7 @@ import {
   FontFamily,
   FontSize,
   FontWeight,
+  HEADER_ICON_SIZE,
   HIT_SLOP,
   hitSlopFor,
   LineHeight,
@@ -176,8 +170,8 @@ import {
   formatDateSeparator,
   formatDuration,
   formatLongDate,
-  formatPercent,
   formatUnitAmount,
+  sameCalendarDay,
 } from "@utils/format";
 import {
   BRIDGE_CHANNEL,
@@ -190,12 +184,13 @@ import {
   messageRetentionWindowMs,
   withoutExpired,
 } from "@utils/message-expiry";
-import { messagePreviewText } from "@utils/message-preview";
 import { reactionTargetID } from "@utils/message-reactions";
 import { messageBody, messageText, systemRow } from "@utils/message-text";
 import { quotedSenderName, resolveDisplayName } from "@utils/peer-display-name";
 import {
+  canReactTo,
   findQuotedMessage,
+  quotePreviewText,
   replyQuote,
   threadReactions,
 } from "@utils/thread-interactions";
@@ -247,9 +242,7 @@ import {
   type ListViewToken,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
-  type StyleProp,
   type TextInputInstance,
-  type ViewStyle,
 } from "react-native";
 import {
   GestureDetector,
@@ -257,12 +250,9 @@ import {
   type PanGestureConfig,
 } from "react-native-gesture-handler";
 import Animated, {
-  Easing,
-  ReduceMotion,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
-  type SharedValue,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
@@ -296,6 +286,11 @@ import LiveBadge from "./live-badge";
 import LiveVideoStudio from "./live-video-studio";
 import LiveVideoViewer from "./live-video-viewer";
 import type { LiveVideoViewerTarget } from "./live-video-viewer-state";
+import {
+  MEDIA_BUBBLE_WIDTH,
+  MEDIA_DEFAULT_ASPECT,
+  mediaHeightForAspect,
+} from "./media-bubble-size";
 import MessageActionSheet from "./message-action-sheet";
 import MessageBubble, { type BubbleAction } from "./message-bubble";
 import MessageInfoSheet from "./message-info-sheet";
@@ -305,6 +300,8 @@ import ReplyBanner from "./reply-banner";
 import { activateOnly } from "./screen-reader-actions";
 import SendLocationSheet from "./send-location-sheet";
 import { setAsideBlockedThread } from "./set-aside-blocked-thread";
+import TransferProgressList from "./transfer-progress-list";
+import UndoSendPill from "./undo-send-pill";
 import { useAwaitingReceipt } from "./use-awaiting-receipt";
 import { useExclusivePlayback } from "./use-exclusive-playback";
 import { videoNoteIds, videoNotePlayback } from "./video-note-playback";
@@ -314,6 +311,11 @@ import {
 } from "./video-note-recorder";
 import { initialTrim, MIN_TRIM_MS } from "./video-trim";
 import VideoTrimmer from "./video-trimmer";
+import VoiceWave, {
+  WAVE_BARS,
+  WAVE_INCOMING_MAX_HEIGHT,
+  WAVE_MAX_HEIGHT,
+} from "./voice-wave";
 
 type AttachAction =
   | "camera"
@@ -324,6 +326,15 @@ type AttachAction =
   | "live"
   | "location"
   | "ecash";
+
+// A hint above the compose bar on why a send has not arrived: the send path's
+// own notices, and why an attachment cannot go to this peer.
+type ComposerNotice =
+  | SendNotice
+  | "media-far"
+  | "media-securing"
+  | "media-unsupported"
+  | "media-tor";
 
 // A picked attachment staged for the caption composer before it is sent.
 interface PendingAttachment {
@@ -493,11 +504,6 @@ const VOICE_RECORDING = {
 // past what the eye resolves in a twelve-bar meter.
 const VOICE_METER_POLL_MS = 100;
 
-// Attachments leave one at a time on one paced queue, so at most this many
-// transfer cards can be telling the user anything; the rest are at 0% and get
-// counted on a single line instead.
-const TRANSFER_CARD_LIMIT = 2;
-
 // How long a video waits for a linked peer's proof before its budget is set.
 // A handshake and the proof behind it take a few hundred milliseconds over
 // Bluetooth; past this the peer is taken for bitchat, the safe direction.
@@ -519,29 +525,9 @@ function viewerReplayKey(rowID: string): string {
 // going out after the encoder has stopped feeding it.
 const BURST_MAX_SECS = Math.floor(MAX_BURST_MS / 1000);
 
-// Photo and video bubbles are all one width, so a run of them lines up down the
-// thread instead of each bubble taking the width of whatever caption happens to
-// sit under it. The height follows the photo's own shape, clamped: unclamped, a
-// phone screenshot (about 0.45 wide-to-tall) would be a column half the screen
-// high, and a panorama would be a letterbox slit. Beyond the clamp the photo is
-// center-cropped to fit, which is what every messenger does, and tapping still
-// opens the untouched original full screen.
-const MEDIA_BUBBLE_WIDTH = 220;
 const VIDEO_NOTE_SIZE = 200;
-const MEDIA_MIN_ASPECT = 0.75; // portrait floor: 220 x 293
-const MEDIA_MAX_ASPECT = 1.9; // landscape ceiling: 220 x 116
-// Until the real dimensions are read, 4:3 keeps the row from jumping far.
-const MEDIA_DEFAULT_ASPECT = 4 / 3;
 // Every live video quality is 3:4, so a stream's recording is too.
 const LIVE_VIDEO_ASPECT = 3 / 4;
-
-function mediaHeightForAspect(aspect: number | null): number {
-  const ratio = Math.min(
-    MEDIA_MAX_ASPECT,
-    Math.max(MEDIA_MIN_ASPECT, aspect ?? MEDIA_DEFAULT_ASPECT),
-  );
-  return Math.round(MEDIA_BUBBLE_WIDTH / ratio);
-}
 
 function systemRowIcon(
   key: string | undefined,
@@ -567,14 +553,9 @@ function systemRowIcon(
 const COMPOSE_ATTACH_SIZE = 36;
 const COMPOSE_BUTTON_SIZE = 40;
 const JUMP_BUTTON_SIZE = 36;
-// A transfer card's X glyph and a voice note's play circle, both kept small so
-// the card and the bubble stay compact. Their neighbors (the percentage, the
-// waveform) sit further away than the slop reaches.
-const TRANSFER_CLOSE_SIZE = 16;
+// A voice note's play circle, kept small so the bubble stays compact. The
+// waveform beside it sits further away than the slop reaches.
 const VOICE_PLAY_SIZE = 32;
-// Header action circles. Same 32pt as the app header's pills, so a circular
-// icon button is one size everywhere it appears in chrome.
-const HEADER_ICON_SIZE = 32;
 // A payment card's Claim pill, kept small inside the bubble; nothing else in
 // the card is tappable, so its slop overlaps nothing.
 const PAYMENT_CLAIM_HEIGHT = 28;
@@ -890,347 +871,6 @@ const videoAttachmentStyles = StyleSheet.create({
   },
 });
 
-// Undo Send pill: shown just above the compose bar while a message is held in
-// its brief send window. A thin line drains left-to-right over the window as a
-// countdown; tapping Undo pulls the message back into the input.
-function UndoSendPill({
-  onUndo,
-  Colors,
-  durationMs,
-}: {
-  onUndo: () => void;
-  Colors: ReturnType<typeof useThemeColors>;
-  durationMs: number;
-}): React.JSX.Element {
-  const T = useT();
-  const styles = useMemo(() => createUndoStyles(Colors), [Colors]);
-  const progress = useSharedValue(1);
-  useEffect(() => {
-    progress.value = 1;
-    progress.value = withTiming(0, {
-      duration: durationMs,
-      easing: Easing.linear,
-      // Progress, not decoration: under reduce motion the system default
-      // completes at once, which empties the only countdown for the whole hold.
-      reduceMotion: ReduceMotion.Never,
-    });
-  }, [progress, durationMs]);
-  const fillStyle = useAnimatedStyle(() => ({
-    width: `${progress.value * 100}%`,
-  }));
-
-  return (
-    <View style={styles.pill}>
-      <Feather name="clock" size={14} color={Colors.textSecondary} />
-      <Text style={styles.label}>{T("chat.status.sending")}</Text>
-      <Pressable
-        onPress={onUndo}
-        hitSlop={HIT_SLOP}
-        accessibilityRole="button"
-        accessibilityLabel={T("chat.status.undo_send")}
-      >
-        <Text style={styles.undo}>{T("chat.status.undo")}</Text>
-      </Pressable>
-      <View style={styles.track}>
-        <Animated.View style={[styles.fill, fillStyle]} />
-      </View>
-    </View>
-  );
-}
-
-function createUndoStyles(Colors: ReturnType<typeof useThemeColors>) {
-  return StyleSheet.create({
-    pill: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: Spacing.sm,
-      marginHorizontal: Spacing.base,
-      marginBottom: Spacing.sm,
-      paddingHorizontal: Spacing.md,
-      paddingVertical: Spacing.sm,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.surface,
-      overflow: "hidden",
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: Colors.border,
-    },
-    label: {
-      flex: 1,
-      fontSize: FontSize.sm,
-      color: Colors.textSecondary,
-    },
-    undo: {
-      fontSize: FontSize.sm,
-      fontWeight: FontWeight.semibold,
-      color: Colors.accent,
-    },
-    track: {
-      position: "absolute",
-      left: 0,
-      right: 0,
-      bottom: 0,
-      height: 2,
-    },
-    fill: {
-      height: 2,
-      backgroundColor: Colors.accent,
-    },
-  });
-}
-
-// One video being shrunk, pass by pass: one that comes out over budget is
-// followed by a second, labeled as such, whose bar starts again from 0% rather
-// than reading as the first one's bar falling back.
-function VideoPrepCard({
-  prep,
-  styles,
-}: {
-  prep: VideoPrep;
-  styles: ReturnType<typeof createTransferStyles>;
-}): React.JSX.Element {
-  const Colors = useThemeColors();
-  const T = useT();
-  const pct = Math.round(prep.fraction * 100);
-  return (
-    <View style={styles.card}>
-      <Feather name="film" size={18} color={Colors.textSecondary} />
-      <View style={styles.body}>
-        <View style={styles.topRow}>
-          <Text style={styles.name} numberOfLines={1}>
-            {prep.status !== "active"
-              ? T("chat.video_prep.waiting")
-              : prep.pass > 1
-                ? T("chat.video_prep.retrying")
-                : T("chat.video_prep.preparing")}
-          </Text>
-          <View style={styles.transferRight}>
-            {prep.status === "active" && (
-              <Text style={styles.pct}>{formatPercent(pct / 100)}</Text>
-            )}
-            <Pressable
-              onPress={() => cancelVideoPreparation(prep.id)}
-              style={({ pressed }) => pressed && styles.closePressed}
-              hitSlop={hitSlopFor(TRANSFER_CLOSE_SIZE)}
-              accessibilityRole="button"
-              accessibilityLabel={T("chat.video_prep.cancel")}
-            >
-              <Feather name="x" size={16} color={Colors.textMuted} />
-            </Pressable>
-          </View>
-        </View>
-        <View style={styles.track}>
-          <View
-            style={[
-              styles.fill,
-              { width: `${pct}%`, backgroundColor: Colors.accent },
-            ]}
-          />
-        </View>
-      </View>
-    </View>
-  );
-}
-
-// Progress cards for the attachments currently moving through this thread.
-// Files crawl over Bluetooth (~18 KiB/s), so one at the 1 MiB cap takes about a
-// minute; showing live percent, speed and ETA is the difference between
-// "working" and "frozen" from the user's side.
-//
-// A video still being shrunk shows here too, ahead of the transfers, since it
-// is the step before one: its bubble appears only once it is ready to send.
-function TransferProgressList({
-  channel,
-}: {
-  channel: string;
-}): React.JSX.Element | null {
-  const Colors = useThemeColors();
-  const T = useT();
-  const styles = useMemo(() => createTransferStyles(Colors), [Colors]);
-  // Subscribe to the whole map, then filter, so any advance() re-renders us.
-  const transfers = useTransferStore((s) => s.transfers);
-  const mine = Object.values(transfers)
-    .filter((t) => t.channel === channel)
-    .sort((a, b) => a.startedAtMs - b.startedAtMs);
-  const preps = useVideoPrepStore((s) => s.preps);
-  const preparing = Object.values(preps).filter((p) => p.channel === channel);
-
-  if (mine.length === 0 && preparing.length === 0) return null;
-
-  // Only the front of the queue gets a card. Attachments go out one at a time
-  // over one paced radio queue, so everything behind the first is sitting at 0%
-  // by definition: five voice notes fired off in a row produced five near
-  // identical cards, four of them reporting nothing, shoving the thread and the
-  // compose bar up the screen. One card for what is moving, one line for what
-  // is waiting.
-  const shown = mine.slice(0, TRANSFER_CARD_LIMIT);
-  const queued = mine.length - shown.length;
-
-  return (
-    <View style={styles.wrap}>
-      {preparing.map((p) => (
-        <VideoPrepCard key={p.id} prep={p} styles={styles} />
-      ))}
-      {shown.map((t) => {
-        const pct =
-          t.totalBytes > 0
-            ? Math.min(
-                100,
-                Math.round((t.transferredBytes / t.totalBytes) * 100),
-              )
-            : 0;
-        const speed = transferSpeedBps(t);
-        const eta = transferEtaSec(t);
-
-        // `t` here is the Transfer, which shadows the module translator, so
-        // this reads through the component's `T` instead.
-        const verb =
-          t.status === "done"
-            ? t.direction === "send"
-              ? T("chat.status.sent")
-              : T("chat.status.received")
-            : t.status === "failed"
-              ? T("chat.status.failed")
-              : t.status === "canceled"
-                ? T("chat.status.canceled")
-                : t.status === "stalled"
-                  ? T("chat.status.waiting")
-                  : t.direction === "send"
-                    ? T("chat.status.sending_short")
-                    : T("chat.status.receiving");
-
-        const detail =
-          t.status === "active"
-            ? [
-                T("chat.transfer.progress", {
-                  done: formatBytes(t.transferredBytes),
-                  total: formatBytes(t.totalBytes),
-                }),
-                speed > 0
-                  ? T("chat.transfer.speed", { size: formatBytes(speed) })
-                  : null,
-                eta !== null && eta > 0
-                  ? T("chat.transfer.left", { time: formatDuration(eta) })
-                  : null,
-              ]
-                .filter(Boolean)
-                .join(" · ")
-            : t.status === "stalled"
-              ? T("chat.thread.waiting_for", {
-                  name: t.peerLabel || T("chat.thread.peer"),
-                  percent: formatPercent(pct / 100),
-                })
-              : formatBytes(t.totalBytes);
-
-        // A receive has no name until the file is whole, so its title is the
-        // status and, in a DM, who it is from.
-        const title =
-          t.direction === "send"
-            ? t.peerLabel
-              ? T("chat.transfer.title_peer", {
-                  status: verb,
-                  name: t.name,
-                  peer: t.peerLabel,
-                })
-              : T("chat.transfer.title", { status: verb, name: t.name })
-            : t.peerLabel
-              ? T("chat.transfer.title_from", {
-                  status: verb,
-                  peer: t.peerLabel,
-                })
-              : verb;
-
-        return (
-          <View key={t.id} style={styles.card}>
-            <Feather
-              name={
-                t.status === "failed"
-                  ? "alert-circle"
-                  : t.status === "done"
-                    ? "check-circle"
-                    : t.status === "stalled"
-                      ? "clock"
-                      : t.direction === "send"
-                        ? "arrow-up-circle"
-                        : "arrow-down-circle"
-              }
-              size={18}
-              color={
-                t.status === "failed"
-                  ? Colors.danger
-                  : t.status === "stalled"
-                    ? Colors.syncing
-                    : Colors.textSecondary
-              }
-            />
-            <View style={styles.body}>
-              <View style={styles.topRow}>
-                <Text style={styles.name} numberOfLines={1}>
-                  {title}
-                </Text>
-                {t.status === "active" || t.status === "stalled" ? (
-                  <View style={styles.transferRight}>
-                    <Text style={styles.pct}>{formatPercent(pct / 100)}</Text>
-                    {/* A receive cannot be stopped (the sender keeps sending),
-                        so X only hides its card and the file still lands. Only
-                        a stream's first fragment opens a card, so it stays
-                        hidden. */}
-                    <Pressable
-                      onPress={() =>
-                        t.direction === "send"
-                          ? getMeshService()?.cancelTransfer(t.id)
-                          : useTransferStore.getState().dismiss(t.id)
-                      }
-                      style={({ pressed }) => pressed && styles.closePressed}
-                      hitSlop={hitSlopFor(TRANSFER_CLOSE_SIZE)}
-                      accessibilityRole="button"
-                      accessibilityLabel={
-                        t.direction === "send"
-                          ? T("chat.thread.cancel_transfer", { name: t.name })
-                          : T("chat.thread.hide_transfer")
-                      }
-                      accessibilityHint={
-                        t.direction === "send"
-                          ? undefined
-                          : T("chat.thread.hide_transfer_hint")
-                      }
-                    >
-                      <Feather name="x" size={16} color={Colors.textMuted} />
-                    </Pressable>
-                  </View>
-                ) : null}
-              </View>
-              <Text style={styles.detail} numberOfLines={1}>
-                {detail}
-              </Text>
-              <View style={styles.track}>
-                <View
-                  style={[
-                    styles.fill,
-                    {
-                      width: `${t.status === "active" || t.status === "stalled" ? pct : 100}%`,
-                      backgroundColor:
-                        t.status === "failed"
-                          ? Colors.danger
-                          : t.status === "stalled"
-                            ? Colors.syncing
-                            : Colors.accent,
-                    },
-                  ]}
-                />
-              </View>
-            </View>
-          </View>
-        );
-      })}
-      {queued > 0 && (
-        <Text style={styles.queued}>
-          {tPlural("chat.thread.queued_more", queued)}
-        </Text>
-      )}
-    </View>
-  );
-}
-
 // Document subtitle in the WhatsApp style, e.g. "PDF · 2.3 MiB". Returns null
 // when neither an extension nor a size is known.
 function docSubtitle(attachment: ChatAttachment): string | null {
@@ -1260,68 +900,6 @@ function fileExtension(name?: string, mimeType?: string): string | null {
     if (sub) return sub.toUpperCase().slice(0, 5);
   }
   return null;
-}
-
-function createTransferStyles(Colors: ReturnType<typeof useThemeColors>) {
-  return StyleSheet.create({
-    wrap: {
-      paddingHorizontal: Spacing.base,
-      paddingBottom: Spacing.xs,
-      gap: Spacing.xs,
-    },
-    card: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: Spacing.sm,
-      backgroundColor: Colors.surfaceRaised,
-      borderRadius: Radius.lg,
-      paddingHorizontal: Spacing.md,
-      paddingVertical: Spacing.sm,
-    },
-    queued: {
-      fontSize: FontSize.xs,
-      color: Colors.textMuted,
-      paddingHorizontal: Spacing.md,
-    },
-    body: { flex: 1, gap: 3 },
-    topRow: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      gap: Spacing.sm,
-    },
-    name: {
-      flex: 1,
-      fontSize: FontSize.sm,
-      fontWeight: FontWeight.medium,
-      color: Colors.textPrimary,
-    },
-    transferRight: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: Spacing.sm,
-    },
-    pct: {
-      fontSize: FontSize.sm,
-      fontWeight: FontWeight.semibold,
-      color: Colors.textSecondary,
-      fontVariant: ["tabular-nums"],
-    },
-    detail: {
-      fontSize: FontSize.xs,
-      color: Colors.textMuted,
-      fontVariant: ["tabular-nums"],
-    },
-    track: {
-      height: 3,
-      borderRadius: Radius.xs,
-      backgroundColor: Colors.border,
-      overflow: "hidden",
-      marginTop: Spacing["2xs"],
-    },
-    fill: { height: 3, borderRadius: Radius.xs },
-    closePressed: { opacity: PRESSED_OPACITY },
-  });
 }
 
 // Whether an attachment's bytes are still on this device.
@@ -1737,125 +1315,9 @@ function VoiceNoteBubble({
   );
 }
 
-// The live voice meter: the last WAVE_BARS loudness readings, oldest first, so
-// the newest sample enters at the end and the shape scrolls left as somebody
-// speaks.
-//
-// One reading arrives roughly fifteen times a second from whichever pipeline is
-// running, which is fast enough to read as speech and far too fast to put
-// through React. The whole history therefore lives in one shared value and the
-// bars animate on the UI thread, the same reason the slide-to-cancel travel
-// does: a thread of hundreds of bubbles must not re-render for a meter.
-const WAVE_BARS = 12;
-
-// The floor. A bar never disappears, so an idle meter reads as a quiet line
-// rather than a gap where a control should be.
-const WAVE_MIN_HEIGHT = 3;
-
-// The ceilings, one per row. The sending bar is its own strip and can afford
-// the taller meter the static bars use. The incoming banner is a single thin
-// line above the composer, so its meter is sized to sit inside that without
-// pushing the row taller when somebody shouts.
-const WAVE_MAX_HEIGHT = 16;
-const WAVE_INCOMING_MAX_HEIGHT = 11;
-
-// Speech RMS lands around 0.05 to 0.25 of full scale, so a bar drawn straight
-// from it would barely leave the floor. The square root opens up the quiet end
-// where speech actually lives, and the gain puts an ordinary talking voice near
-// the top of the track without pinning it there.
-const WAVE_GAIN = 1.8;
-
-// Long enough to smooth the step between samples, short enough that the meter
-// still lands on the syllable that caused it.
-const WAVE_SETTLE_MS = 90;
-
-function WaveBar({
-  levels,
-  index,
-  maxHeight,
-  color,
-}: {
-  levels: SharedValue<number[]>;
-  index: number;
-  maxHeight: number;
-  color: string;
-}): React.ReactElement {
-  const style = useAnimatedStyle(() => {
-    const raw = levels.value[index] ?? 0;
-    const shaped = Math.min(1, Math.sqrt(raw) * WAVE_GAIN);
-    return {
-      height: withTiming(
-        WAVE_MIN_HEIGHT + (maxHeight - WAVE_MIN_HEIGHT) * shaped,
-        { duration: WAVE_SETTLE_MS },
-      ),
-    };
-  });
-  return (
-    <Animated.View
-      style={[
-        { width: 3, borderRadius: Radius.xs, backgroundColor: color },
-        style,
-      ]}
-    />
-  );
-}
-
-// Carries no text, but every height is a measurement of the voice being sent
-// or heard. Hidden from screen readers, which are told who is talking in words
-// by the row this sits in.
-function VoiceWave({
-  levels,
-  maxHeight,
-  color,
-  style,
-}: {
-  levels: SharedValue<number[]>;
-  maxHeight: number;
-  color: string;
-  style: StyleProp<ViewStyle>;
-}): React.ReactElement {
-  return (
-    <View
-      style={style}
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-    >
-      {Array.from({ length: WAVE_BARS }, (_, i) => (
-        <WaveBar
-          key={i}
-          levels={levels}
-          index={i}
-          maxHeight={maxHeight}
-          color={color}
-        />
-      ))}
-    </View>
-  );
-}
-
 // A DM quote may spend at most half the message, so a reply always has room
 // to say something.
 const DM_QUOTE_MAX_BYTES = Math.floor(PRIVATE_MESSAGE_MAX_CONTENT_BYTES / 2);
-
-// What a quote of this row reads as: its one-line preview, a photo or a voice
-// note by its label. It crosses the wire, so it leaves without isolates.
-function quotePreviewText(row: ChatMessage): string {
-  return stripIsolates(messagePreviewText(row));
-}
-
-// Reactions go on somebody's words. Not on a row Airhop wrote, a live stream
-// still in progress, or a payment, where a stray tap would read as an answer
-// to money.
-function canReactTo(row: ChatMessage): boolean {
-  return (
-    row.isSystem !== true &&
-    row.systemKey === undefined &&
-    row.liveVideo === undefined &&
-    // Peers never got it, so a reaction would point at nothing.
-    row.status !== "failed" &&
-    !mayContainToken(row.text)
-  );
-}
 
 export default function MessageThread({
   channel,
@@ -1875,7 +1337,9 @@ export default function MessageThread({
   const insets = useSafeAreaInsets();
   // How far the compose bar has to lift to clear the on-screen keyboard.
   const keyboardInset = useKeyboardInset();
-  const { messages, addMessage, addChannel } = useChatStore();
+  const messages = useChatStore((s) => s.messages);
+  const addMessage = useChatStore((s) => s.addMessage);
+  const addChannel = useChatStore((s) => s.addChannel);
   // Subscribe to the stable peer map and derive the reachable list locally.
   const peers = usePeerStore((s) => s.peers);
   const [peerClock, setPeerClock] = useState(() => Date.now());
@@ -2561,20 +2025,11 @@ export default function MessageThread({
     (sheetAttachment.durationMs ?? 0) > MIN_TRIM_MS;
   const [captionDraft, setCaptionDraft] = useState("");
   // Brief hint above the compose bar on why a send has not arrived; see
-  // showStatus.
-  const [dmStatus, setDmStatus] = useState<
-    | "queued"
-    | "no-reach"
-    | "gateway"
-    | "no-group-key"
-    | "group-queued"
-    | "media-far"
-    | "media-securing"
-    | "media-unsupported"
-    | "media-tor"
-    | null
-  >(null);
-  // Brief confirmation pill. Separate from dmStatus: that strip explains why a
+  // showNotice.
+  const [composerNotice, setComposerNotice] = useState<ComposerNotice | null>(
+    null,
+  );
+  // Brief confirmation pill. Separate from composerNotice: that strip explains why a
   // message has not arrived and belongs above the compose bar; this confirms
   // something the user just did and has to show up wherever they did it,
   // including over the full-screen photo viewer.
@@ -2585,7 +2040,7 @@ export default function MessageThread({
     message: string;
     icon: FeatherIconName;
   } | null>(null);
-  const dmStatusTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const noticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const listRef = useRef<FlatList<ChatMessage>>(null);
   // Long-press action sheet target.
   const [actionSheet, setActionSheet] = useState<ChatMessage | null>(null);
@@ -2624,7 +2079,7 @@ export default function MessageThread({
   useEffect(() => {
     return () => {
       if (recordingTimerRef.current) clearInterval(recordingTimerRef.current);
-      if (dmStatusTimerRef.current) clearTimeout(dmStatusTimerRef.current);
+      if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
 
       void audioRecorder.stop().catch(() => {});
     };
@@ -2745,10 +2200,8 @@ export default function MessageThread({
     [isDM, threadMsgs, peerClock],
   );
 
-  // The live selection, narrowed to messages actually in this thread. Derived
-  // rather than reset on navigation: this component is reused across
-  // conversations, so picks from the previous chat would otherwise keep the
-  // selection bar up over messages that are no longer on screen. An empty set
+  // The live selection, narrowed to messages still in this thread, so a pick
+  // that expires or is deleted drops out of the selection bar. An empty set
   // means not selecting, so there is no separate flag to disagree with it.
   const selectedIds = useMemo(
     () => new Set(msgs.filter((m) => pickedIds.has(m.id)).map((m) => m.id)),
@@ -3151,22 +2604,11 @@ export default function MessageThread({
   }
 
   // Show a brief status hint, then auto-clear after 4 seconds.
-  function showStatus(
-    kind:
-      | "queued"
-      | "no-reach"
-      | "gateway"
-      | "no-group-key"
-      | "group-queued"
-      | "media-far"
-      | "media-securing"
-      | "media-unsupported"
-      | "media-tor",
-  ): void {
-    if (dmStatusTimerRef.current) clearTimeout(dmStatusTimerRef.current);
-    setDmStatus(kind);
-    dmStatusTimerRef.current = setTimeout(() => {
-      setDmStatus(null);
+  function showNotice(kind: ComposerNotice): void {
+    if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
+    setComposerNotice(kind);
+    noticeTimerRef.current = setTimeout(() => {
+      setComposerNotice(null);
     }, 4000);
   }
 
@@ -3255,7 +2697,7 @@ export default function MessageThread({
 
   // A channel broadcast that reached no transport at all.
   function showNoReachStatus(): void {
-    showStatus("no-reach");
+    showNotice("no-reach");
   }
 
   // An attachment refused before it started. A DM one needs a direct link and
@@ -3275,12 +2717,12 @@ export default function MessageThread({
       remoteMediaNetworkBlock() === "tor" &&
       getMeshService()?.sendsMediaRemotely(targetChannel, type) === true
     ) {
-      showStatus("media-tor");
+      showNotice("media-tor");
       return;
     }
     const reason =
       getMeshService()?.mediaRefusal(targetChannel.slice(3)) ?? "far";
-    showStatus(`media-${reason}`);
+    showNotice(`media-${reason}`);
   }
 
   // Screenshot detection. Who gets told, and why, lives in `media-policy` beside
@@ -3359,7 +2801,7 @@ export default function MessageThread({
   // The real transmission, run when the hold window elapses or is committed.
   // Safe from a stale closure (a fired timer, or the unmount flush).
   function transmit(msg: ChatMessage): void {
-    transmitMessage(msg, { notice: showStatus });
+    transmitMessage(msg, { notice: showNotice });
   }
 
   // Latest transmit, so the unmount flush uses current closures without
@@ -3537,7 +2979,7 @@ export default function MessageThread({
     };
   }, []);
 
-  function handleAttach(): void {
+  function openAttachMenu(): void {
     setShowAttachMenu(true);
   }
 
@@ -3756,7 +3198,7 @@ export default function MessageThread({
         bytes,
         meta,
         caption,
-        showStatus,
+        showNotice,
       );
       if (result !== "failed") return;
       // Nothing left. A DM peer who came into range meanwhile still gets it
@@ -6115,23 +5557,12 @@ export default function MessageThread({
 
   // Show a date separator when consecutive messages are from different days.
   function needsDateSeparator(idx: number): boolean {
-    if (idx === 0) return true;
-    const cur = new Date(msgs[idx].timestampMs);
-    const prev = new Date(msgs[idx - 1].timestampMs);
     return (
-      cur.getDate() !== prev.getDate() ||
-      cur.getMonth() !== prev.getMonth() ||
-      cur.getFullYear() !== prev.getFullYear()
+      idx === 0 ||
+      !sameCalendarDay(msgs[idx].timestampMs, msgs[idx - 1].timestampMs)
     );
   }
 
-  // Date separator label, following what every messenger settles on: the two
-  // days people think of by name, then the weekday while "last Tuesday" is
-  // still a useful handle, then a plain date.
-  //
-  // The date always carries the year. Without it a thread from last July and one
-  // from this July render identically, which is the one case a separator exists
-  // to prevent.
   const displayName = channel.startsWith("dm:")
     ? resolveDisplayName(channel.slice(3))
     : isGroup
@@ -6720,9 +6151,9 @@ export default function MessageThread({
       {/* Outranks the other composer notices: a stop about to be hit is more
           urgent than why the last message queued. */}
       {showDraftCounter && !selecting && (
-        <View style={styles.dmStatusBar}>
+        <View style={styles.noticeBar}>
           <Feather name="edit-3" size={12} color={Colors.textMuted} />
-          <Text style={styles.dmStatusText}>
+          <Text style={styles.noticeText}>
             {draftLeft! > 0
               ? TP("chat.thread.length_left", draftLeft!)
               : T("chat.thread.length_full")}
@@ -6735,18 +6166,18 @@ export default function MessageThread({
           it failed. Outranks every other DM notice: those explain a slow route,
           this one says there is none. */}
       {dmKeyless && !showDraftCounter && !selecting && (
-        <View style={styles.dmStatusBar}>
+        <View style={styles.noticeBar}>
           <Feather name="alert-circle" size={12} color={Colors.textMuted} />
-          <Text style={styles.dmStatusText}>{T("chat.thread.no_keys")}</Text>
+          <Text style={styles.noticeText}>{T("chat.thread.no_keys")}</Text>
         </View>
       )}
 
       {/* Sending still works and receiving does not, so the line is about them
           reaching us. Swapping codes replaces the pseudonym with durable keys. */}
       {leftGeoCell && !dmKeyless && !showDraftCounter && !selecting && (
-        <View style={styles.dmStatusBar}>
+        <View style={styles.noticeBar}>
           <Feather name="map-pin" size={12} color={Colors.textMuted} />
-          <Text style={styles.dmStatusText}>{T("chat.thread.left_cell")}</Text>
+          <Text style={styles.noticeText}>{T("chat.thread.left_cell")}</Text>
         </View>
       )}
 
@@ -6758,9 +6189,9 @@ export default function MessageThread({
         !needsInternet &&
         !showDraftCounter &&
         !selecting && (
-          <View style={styles.dmStatusBar}>
+          <View style={styles.noticeBar}>
             <Feather name="clock" size={12} color={Colors.textMuted} />
-            <Text style={styles.dmStatusText}>
+            <Text style={styles.noticeText}>
               {T("chat.thread.unconfirmed_since", {
                 date: formatLongDate(unconfirmedFrom),
               })}
@@ -6773,12 +6204,12 @@ export default function MessageThread({
       {!dmKeyless &&
         !leftGeoCell &&
         needsInternet &&
-        dmStatus === null &&
+        composerNotice === null &&
         !showDraftCounter &&
         !selecting && (
-          <View style={styles.dmStatusBar}>
+          <View style={styles.noticeBar}>
             <Feather name="wifi-off" size={12} color={Colors.textMuted} />
-            <Text style={styles.dmStatusText}>
+            <Text style={styles.noticeText}>
               {/* The DM needs its own line: the channel wording promises a
                   Bluetooth fallback a per-cell pseudonym does not have. */}
               {isDM
@@ -6794,75 +6225,67 @@ export default function MessageThread({
           nearby peer is taking a channel post to the internet for us.
           "no-reach": no peers, no live cell and no gateway, so it went
           nowhere. */}
-      {isDM && dmStatus === "queued" && (
-        <View style={styles.dmStatusBar}>
+      {isDM && composerNotice === "queued" && (
+        <View style={styles.noticeBar}>
           <Feather name="clock" size={12} color={Colors.textMuted} />
-          <Text style={styles.dmStatusText}>{T("chat.thread.no_route")}</Text>
+          <Text style={styles.noticeText}>{T("chat.thread.no_route")}</Text>
         </View>
       )}
       {/* Their texts go multi-hop or over the internet; a file only ever takes
           a direct link, so say so rather than leave a bare red bubble. */}
-      {isDM && dmStatus === "media-far" && (
-        <View style={styles.dmStatusBar}>
+      {isDM && composerNotice === "media-far" && (
+        <View style={styles.noticeBar}>
           <Feather name="bluetooth" size={12} color={Colors.textMuted} />
-          <Text style={styles.dmStatusText}>
-            {T("chat.thread.attach_note")}
-          </Text>
+          <Text style={styles.noticeText}>{T("chat.thread.attach_note")}</Text>
         </View>
       )}
-      {isDM && dmStatus === "media-tor" && (
-        <View style={styles.dmStatusBar}>
+      {isDM && composerNotice === "media-tor" && (
+        <View style={styles.noticeBar}>
           <Feather name="shield" size={12} color={Colors.textMuted} />
-          <Text style={styles.dmStatusText}>{T("chat.thread.media_tor")}</Text>
+          <Text style={styles.noticeText}>{T("chat.thread.media_tor")}</Text>
         </View>
       )}
-      {isDM && dmStatus === "media-securing" && (
-        <View style={styles.dmStatusBar}>
+      {isDM && composerNotice === "media-securing" && (
+        <View style={styles.noticeBar}>
           <Feather name="lock" size={12} color={Colors.textMuted} />
-          <Text style={styles.dmStatusText}>
+          <Text style={styles.noticeText}>
             {T("chat.thread.media_securing")}
           </Text>
         </View>
       )}
-      {isDM && dmStatus === "media-unsupported" && (
-        <View style={styles.dmStatusBar}>
+      {isDM && composerNotice === "media-unsupported" && (
+        <View style={styles.noticeBar}>
           <Feather name="lock" size={12} color={Colors.textMuted} />
-          <Text style={styles.dmStatusText}>
+          <Text style={styles.noticeText}>
             {T("chat.thread.media_unsupported")}
           </Text>
         </View>
       )}
-      {!isDM && dmStatus === "gateway" && (
-        <View style={styles.dmStatusBar}>
+      {!isDM && composerNotice === "gateway" && (
+        <View style={styles.noticeBar}>
           <Feather name="radio" size={12} color={Colors.textMuted} />
-          <Text style={styles.dmStatusText}>
-            {T("chat.thread.via_gateway")}
-          </Text>
+          <Text style={styles.noticeText}>{T("chat.thread.via_gateway")}</Text>
         </View>
       )}
-      {!isDM && dmStatus === "group-queued" && (
-        <View style={styles.dmStatusBar}>
+      {!isDM && composerNotice === "group-queued" && (
+        <View style={styles.noticeBar}>
           <Feather name="clock" size={12} color={Colors.textMuted} />
-          <Text style={styles.dmStatusText}>
-            {T("chat.thread.group_queued")}
-          </Text>
+          <Text style={styles.noticeText}>{T("chat.thread.group_queued")}</Text>
         </View>
       )}
 
       {/* We no longer hold this group's key, so nothing can be sent or read.
           Distinct from "nobody nearby": walking around will not fix it. */}
-      {!isDM && dmStatus === "no-group-key" && (
-        <View style={styles.dmStatusBar}>
+      {!isDM && composerNotice === "no-group-key" && (
+        <View style={styles.noticeBar}>
           <Feather name="lock" size={12} color={Colors.textMuted} />
-          <Text style={styles.dmStatusText}>
-            {T("chat.thread.no_group_key")}
-          </Text>
+          <Text style={styles.noticeText}>{T("chat.thread.no_group_key")}</Text>
         </View>
       )}
-      {!isDM && dmStatus === "no-reach" && (
-        <View style={styles.dmStatusBar}>
+      {!isDM && composerNotice === "no-reach" && (
+        <View style={styles.noticeBar}>
           <Feather name="alert-circle" size={12} color={Colors.textMuted} />
-          <Text style={styles.dmStatusText}>
+          <Text style={styles.noticeText}>
             {needsInternet
               ? T("chat.thread.no_reach_offline")
               : T("chat.thread.no_reach")}
@@ -7012,7 +6435,6 @@ export default function MessageThread({
         <UndoSendPill
           key={heldMessage.id}
           onUndo={undoSend}
-          Colors={Colors}
           durationMs={undoSendSeconds * 1000}
         />
       )}
@@ -7204,7 +6626,7 @@ export default function MessageThread({
                 styles.attachButton,
                 !mediaAllowed && styles.composeDisabled,
               ]}
-              onPress={mediaAllowed ? handleAttach : explainMediaBlocked}
+              onPress={mediaAllowed ? openAttachMenu : explainMediaBlocked}
               hitSlop={hitSlopFor(COMPOSE_ATTACH_SIZE)}
               accessibilityRole="button"
               accessibilityLabel={
@@ -8020,7 +7442,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.textMuted,
       flex: 1,
     },
-    dmStatusBar: {
+    noticeBar: {
       flexDirection: "row",
       alignItems: "center",
       gap: Spacing.xs,
@@ -8028,7 +7450,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       paddingVertical: Spacing.xs,
       backgroundColor: Colors.surfaceRaised,
     },
-    dmStatusText: {
+    noticeText: {
       fontSize: FontSize.xs,
       color: Colors.textMuted,
     },

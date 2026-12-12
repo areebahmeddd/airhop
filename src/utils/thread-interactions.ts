@@ -1,7 +1,8 @@
 // Reactions and quoted replies as a thread sees them: which rows are reactions
-// (never drawn as bubbles), the chips each message carries, the message a
-// quote points at, and the quote header a reply sends. Pure, so every rule is
-// testable without a screen; the wire forms live in message-interaction.
+// (never drawn as bubbles), the chips each message carries, which rows take a
+// reaction, the message a quote points at, and the quote header a reply sends.
+// Pure, so every rule is testable without a screen; the wire forms live in
+// message-interaction.
 
 import {
   aggregateReactions,
@@ -15,7 +16,10 @@ import {
   type ReactionSummary,
   type ReactionTimelineEntry,
 } from "@core/mesh/wire/message-interaction";
+import { mayContainToken } from "@core/payments/cashu";
+import { stripIsolates } from "@i18n";
 import type { ChatMessage } from "@store/chat-store";
+import { messagePreviewText } from "./message-preview";
 import { reactionTargetID } from "./message-reactions";
 import { truncateToUtf8Bytes, utf8ByteLength } from "./utf8-budget";
 
@@ -207,4 +211,24 @@ export function replyQuote(
   return utf8ByteLength(cutPrefix) <= maxBytes && cutPrefix !== ""
     ? { snippet: cut, prefix: cutPrefix }
     : { snippet: "", prefix: "" };
+}
+
+// What a quote of this row reads as: its one-line preview, a photo or a voice
+// note by its label. It crosses the wire, so it leaves without isolates.
+export function quotePreviewText(row: ChatMessage): string {
+  return stripIsolates(messagePreviewText(row));
+}
+
+// Reactions go on somebody's words. Not on a row Airhop wrote, a live stream
+// still in progress, or a payment, where a stray tap would read as an answer
+// to money.
+export function canReactTo(row: ChatMessage): boolean {
+  return (
+    row.isSystem !== true &&
+    row.systemKey === undefined &&
+    row.liveVideo === undefined &&
+    // Peers never got it, so a reaction would point at nothing.
+    row.status !== "failed" &&
+    !mayContainToken(row.text)
+  );
 }
