@@ -66,6 +66,13 @@ final class AirhopRelaySocket: RCTEventEmitter, URLSessionWebSocketDelegate {
     if let session = sessions[viaTor] { return session }
     let cfg = URLSessionConfiguration.ephemeral
     cfg.waitsForConnectivity = false
+    // CFNetwork would otherwise send the app build, the Darwin version and the
+    // device language with every handshake, which lets a relay tell phones
+    // apart across Tor circuits.
+    cfg.httpAdditionalHeaders = [
+      "User-Agent": "Airhop",
+      "Accept-Language": "en-US,en;q=0.9",
+    ]
     if viaTor {
       cfg.connectionProxyDictionary = [
         "SOCKSEnable": 1,

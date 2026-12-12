@@ -733,7 +733,7 @@ System services such as the geocoder run in another process and are outside any 
 
 iOS has no equivalent hook, so nostr-tools is handed a WebSocket that speaks SOCKS5 and everything else stays outside the tunnel. That is why a Cashu mint call, and a photo or voice note sent or fetched through Blossom, is refused on iOS while Tor is on, and needs no such refusal on Android ([Mint network gate](#mint-network-gate)).
 
-That socket carries every iOS relay connection, Tor or not, because it also bounds what a relay can send: a message past 1 MiB fails the socket before more is buffered, where React Native's own WebSocket buffers any length a relay declares. On Android, React Native's WebSocket is OkHttp's, which exposes no inbound limit, so a relay's message there has no size bound.
+That socket carries every iOS relay connection, Tor or not, because it also bounds what a relay can send: a message past 1 MiB fails the socket before more is buffered, where React Native's own WebSocket buffers any length a relay declares. It also sends a fixed User-Agent and language in place of the app build, Darwin version and device language CFNetwork would add. On Android, React Native's WebSocket is OkHttp's, which exposes no inbound limit, so a relay's message there has no size bound.
 
 Each destination (host and port) gets circuits of its own, so two relays, or a relay and a mint, are never tied together by a shared circuit. The listener accepts SOCKS credentials but ignores them: they authenticate nothing in Tor's model.
 
