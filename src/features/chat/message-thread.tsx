@@ -1826,7 +1826,9 @@ export default function MessageThread({
   // cleanup is created once, so it cannot read `isRecording` from a render.
   const recordingRef = useRef(false);
   const isRecording = recorderState.isRecording;
-  recordingRef.current = isRecording;
+  useEffect(() => {
+    recordingRef.current = isRecording;
+  });
   const [recordingSecs, setRecordingSecs] = useState(0);
   const recordingTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   // Seconds elapsed, counted beside the state rather than from it. The tick
@@ -1871,7 +1873,9 @@ export default function MessageThread({
   // Read from inside the level listener, which is subscribed once and would
   // otherwise keep driving the meter after the burst it belongs to has ended.
   const atLimitRef = useRef(false);
-  atLimitRef.current = atRecordingLimit;
+  useEffect(() => {
+    atLimitRef.current = atRecordingLimit;
+  });
   // Which voice note is playing, by message id. One at a time: starting a
   // second pauses the first, since two clips over one speaker is noise.
   const [playingMessageId, setPlayingMessageId] = useState<string | null>(null);
@@ -2237,9 +2241,11 @@ export default function MessageThread({
   );
   // Read by the listener below, which is subscribed once.
   const playingVideoRef = useRef(false);
-  playingVideoRef.current = msgs.some(
-    (m) => m.id === playingMessageId && m.attachment?.type === "video",
-  );
+  useEffect(() => {
+    playingVideoRef.current = msgs.some(
+      (m) => m.id === playingMessageId && m.attachment?.type === "video",
+    );
+  });
   useEffect(() => {
     const sub = AppState.addEventListener("change", (next) => {
       setAppActive(next === "active");
