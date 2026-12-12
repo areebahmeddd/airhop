@@ -43,6 +43,7 @@ import {
   decodeGossipFilterPayload,
   SYNC_ROUNDS,
 } from "@core/mesh/sync/gossip-sync";
+import { CARRIER_MAX_EVENT_AGE_SECONDS as GATEWAY_MAX_EVENT_AGE_SECONDS } from "@core/mesh/wire/carried-event";
 import {
   MAX_BITCHAT_TRANSFER_BYTES,
   MAX_FILE_BYTES,
@@ -71,14 +72,12 @@ import {
 import {
   DOWNLINK_EVENTS_PER_MINUTE as GATEWAY_DOWNLINK_PER_MINUTE,
   GATEWAY_ID_SET_CAP,
-  CARRIER_MAX_EVENT_AGE_SECONDS as GATEWAY_MAX_EVENT_AGE_SECONDS,
   MAX_PENDING_DOWNLINKS as GATEWAY_MAX_PENDING_DOWNLINKS,
   MAX_QUEUED_UPLINKS as GATEWAY_MAX_QUEUED,
   MAX_QUEUED_UPLINKS_PER_DEPOSITOR as GATEWAY_MAX_QUEUED_PER_DEPOSITOR,
   UPLINK_EVENTS_PER_MINUTE_PER_DEPOSITOR as GATEWAY_UPLINK_PER_DEPOSITOR,
-  MeshService,
-  PTT_FRAME_MAX_AGE_MS,
-} from "@services/mesh-service";
+} from "@services/gateway-carrier";
+import { MeshService, PTT_FRAME_MAX_AGE_MS } from "@services/mesh-service";
 import { BitchatActor } from "./harness/bitchat-actor";
 import { SimDevice } from "./harness/device";
 import { noCrashes } from "./harness/invariants";
