@@ -141,6 +141,7 @@ import {
   View,
 } from "react-native";
 import QRCode from "react-native-qrcode-svg";
+import { useShallow } from "zustand/react/shallow";
 import DepositSheet from "./deposit-sheet";
 import HelpSheet from "./help-sheet";
 import MintPicker from "./mint-picker";
@@ -311,7 +312,15 @@ export default function WalletScreen({
   // offer them rather than 63 typed characters.
   const contacts = useContactsStore((c) => c.contacts);
   // A block from a room keeps the contact, but not as someone to pay.
-  const blocked = useBlockedStore();
+  // `isBlocked` reads the store, so its lists are selected too: a block or an
+  // unblock still re-runs the filter.
+  const blocked = useBlockedStore(
+    useShallow((s) => ({
+      blockedPeerIDs: s.blockedPeerIDs,
+      blockedAliases: s.blockedAliases,
+      isBlocked: s.isBlocked,
+    })),
+  );
   const zapContacts = useMemo(
     () =>
       Object.values(contacts)
