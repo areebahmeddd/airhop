@@ -1409,9 +1409,13 @@ export const useChatStore = create<ChatState>()(
       // is dismissed at the same moment (dismissNotificationsFor).
       markChannelRead(channel: string) {
         useActivityStore.getState().markChannelSeen(channel);
-        set((state) => ({
-          unreadCounts: { ...state.unreadCounts, [channel]: 0 },
-        }));
+        // Opening a read thread, and every return to the foreground, lands
+        // here: unchanged state keeps every subscriber quiet.
+        set((state) =>
+          (state.unreadCounts[channel] ?? 0) === 0
+            ? state
+            : { unreadCounts: { ...state.unreadCounts, [channel]: 0 } },
+        );
       },
 
       setLastThread(channel: string) {

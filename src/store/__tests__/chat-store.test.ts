@@ -915,6 +915,13 @@ describe("markChannelRead", () => {
     expect(useActivityStore.getState().unseenCount()).toBe(0);
   });
 
+  it("leaves a read thread's state untouched", () => {
+    useChatStore.getState().addChannel("#quiet");
+    const before = useChatStore.getState();
+    useChatStore.getState().markChannelRead("#quiet");
+    expect(useChatStore.getState()).toBe(before);
+  });
+
   it("leaves another conversation's rows alone", () => {
     useActivityStore.getState().record({
       id: "m2",
