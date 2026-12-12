@@ -38,6 +38,7 @@ import {
   TAB_BAR_CLEARANCE,
   useThemeColors,
 } from "@ui/theme";
+import { isGroupChannel, peerIDOfDm } from "@utils/channel-key";
 import { dmMatches, type DmFilter } from "@utils/chat-filter";
 import { chatListOf, MAX_PINNED_PER_LIST } from "@utils/chat-list";
 import { sortConversationsByActivity } from "@utils/conversation-order";
@@ -81,12 +82,12 @@ const MORE_ICON_SIZE = 18;
 
 // What a row and its More sheet are titled by: a group's name, or the person.
 function conversationName(channel: string): string {
-  if (channel.startsWith("group:")) {
+  if (isGroupChannel(channel)) {
     return (
       useGroupStore.getState().nameForChannel(channel) ?? t("chat.group_badge")
     );
   }
-  return resolveDisplayName(channel.slice(3));
+  return resolveDisplayName(peerIDOfDm(channel));
 }
 
 interface Props {
@@ -163,7 +164,7 @@ export default function DmList({
 
   function handleShowInfo(channel: string): void {
     setMoreOptionsDM(null);
-    if (channel.startsWith("group:")) setGroupInfoChannel(channel);
+    if (isGroupChannel(channel)) setGroupInfoChannel(channel);
     else setInfoChannel(channel);
   }
 
@@ -177,7 +178,7 @@ export default function DmList({
     showAlert(
       t("chat.dm.clear"),
       t(
-        channel.startsWith("group:")
+        isGroupChannel(channel)
           ? "chat.channels.clear_body"
           : "chat.dm.clear_body",
         { name: conversationName(channel) },
@@ -202,7 +203,7 @@ export default function DmList({
   // should not quietly unsend it.
   function handleRemoveContactDM(channel: string): void {
     setMoreOptionsDM(null);
-    const peerID = channel.slice(3);
+    const peerID = peerIDOfDm(channel);
     showAlert(
       t("chat.dm.remove_contact"),
       t("chat.dm.remove_contact_body", { name: resolveDisplayName(peerID) }),
@@ -227,7 +228,7 @@ export default function DmList({
   // thread itself, so an unblock brings them back.
   function handleBlockDM(channel: string): void {
     setMoreOptionsDM(null);
-    const peerID = channel.slice(3);
+    const peerID = peerIDOfDm(channel);
     showAlert(
       t("chat.dm.block"),
       t("chat.dm.block_body", { name: resolveDisplayName(peerID) }),
@@ -300,11 +301,11 @@ export default function DmList({
   );
 
   // The More sheet's subject.
-  const moreIsGroup = moreOptionsDM?.startsWith("group:") === true;
+  const moreIsGroup = moreOptionsDM !== null && isGroupChannel(moreOptionsDM);
   const moreIsRelay =
     moreOptionsDM !== null &&
     !moreIsGroup &&
-    peerMap.get(moreOptionsDM.slice(3))?.isRelay === true;
+    peerMap.get(peerIDOfDm(moreOptionsDM))?.isRelay === true;
   const moreName =
     moreOptionsDM === null ? "" : conversationName(moreOptionsDM);
 
@@ -314,9 +315,9 @@ export default function DmList({
         data={dmChannels}
         keyExtractor={(item) => item}
         renderItem={({ item }) => {
-          const isGroup = item.startsWith("group:");
+          const isGroup = isGroupChannel(item);
           // Meaningless on a group row, which reads no peer by it.
-          const peerID = item.slice(3);
+          const peerID = peerIDOfDm(item);
           const username = conversationName(item);
           const msgs = shownMessages[item] ?? [];
           // A reaction taken back is not news, so the row skips it.
@@ -576,7 +577,7 @@ export default function DmList({
               ) : (
                 <Avatar
                   username={moreName}
-                  peerID={moreOptionsDM.slice(3)}
+                  peerID={peerIDOfDm(moreOptionsDM)}
                   size={32}
                 />
               )}

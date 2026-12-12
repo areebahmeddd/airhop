@@ -128,7 +128,7 @@ import {
   unitLabel,
 } from "@utils/format";
 import { txErrorText } from "@utils/message-text";
-import { nostrShortLabel, peerIDToUsername } from "@utils/username";
+import { nostrId, nostrShortLabel, peerIDToUsername } from "@utils/username";
 import * as Clipboard from "expo-clipboard";
 import { useNetworkState } from "expo-network";
 import { nip19 } from "nostr-tools";
@@ -328,7 +328,7 @@ export default function WalletScreen({
           (c) =>
             c.nostrPubkeyHex !== undefined &&
             !blocked.isBlocked(c.peerID) &&
-            !blocked.isBlocked(`nostr_${c.nostrPubkeyHex}`),
+            !blocked.isBlocked(nostrId(c.nostrPubkeyHex)),
         )
         .sort((a, b) => a.nickname.localeCompare(b.nickname))
         .slice(0, 8),

@@ -45,6 +45,7 @@ import {
   Spacing,
   useThemeColors,
 } from "@ui/theme";
+import { isDmChannel, peerIDOfDm } from "@utils/channel-key";
 import { formatDuration, formatLongDate } from "@utils/format";
 import {
   resolveDisplayName,
@@ -83,7 +84,7 @@ export default function ContactInfoSheet({
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
   const settingStyles = useSharedStyles();
-  const peerID = channel?.startsWith("dm:") ? channel.slice(3) : null;
+  const peerID = channel && isDmChannel(channel) ? peerIDOfDm(channel) : null;
 
   const messages = useChatStore((s) =>
     channel ? s.messages[channel] : undefined,
@@ -187,7 +188,7 @@ export default function ContactInfoSheet({
   // What the card hands over is the KEYS (see sendGeoDm for what the envelope
   // already carried), which is what makes them reachable anywhere.
   const geoDmPubkey = isAnonymous
-    ? (peerID?.slice("nostr_".length) ?? null)
+    ? (peerID?.slice(NOSTR_ID_PREFIX.length) ?? null)
     : null;
   const geoDmCell = useChatStore((s) =>
     geoDmPubkey !== null ? s.geoDmCells[geoDmPubkey] : undefined,

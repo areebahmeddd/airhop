@@ -33,6 +33,7 @@ import {
   TAB_BAR_CLEARANCE,
   useThemeColors,
 } from "@ui/theme";
+import { dmChannel } from "@utils/channel-key";
 import { formatAgo, formatFirmwareVersion } from "@utils/format";
 import {
   resolveDisplayName,
@@ -154,7 +155,7 @@ export default function PeerList({
   }
 
   function handleSendDM(peer: NearbyPeer): void {
-    const channel = `dm:${peer.peerID}`;
+    const channel = dmChannel(peer.peerID);
     // Messaging someone saves them as a contact (Signal-style: people you talk
     // to are kept), so the thread and their identity survive them going out of
     // range. Unverified until a QR card confirms the keys.
@@ -194,7 +195,7 @@ export default function PeerList({
   }
 
   function handleQRScanned(peerID: string): void {
-    const channel = `dm:${peerID}`;
+    const channel = dmChannel(peerID);
     addChannel(channel);
     setShowQRScan(false);
     setSelectedPeer(null);

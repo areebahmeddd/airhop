@@ -16,10 +16,11 @@ import { showAlert } from "@store/alert-store";
 import { useChatStore } from "@store/chat-store";
 import { saveDraft } from "@store/composer-drafts";
 import { useGroupStore } from "@store/group-store";
+import { groupIDOf, isGroupChannel } from "@utils/channel-key";
 
 export function leaveConversation(channel: string): void {
-  if (channel.startsWith("group:")) {
-    useGroupStore.getState().leave(channel.slice("group:".length));
+  if (isGroupChannel(channel)) {
+    useGroupStore.getState().leave(groupIDOf(channel));
   }
   useChatStore.getState().removeChannel(channel);
   saveDraft(channel, "");
@@ -34,9 +35,7 @@ export function confirmLeaveConversation(
   name: string,
   onLeft?: () => void,
 ): void {
-  const groupID = channel.startsWith("group:")
-    ? channel.slice("group:".length)
-    : null;
+  const groupID = isGroupChannel(channel) ? groupIDOf(channel) : null;
   const isCreator =
     groupID !== null && getMeshService()?.isGroupCreator(groupID) === true;
   const body = isCreator

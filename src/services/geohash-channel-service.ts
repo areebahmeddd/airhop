@@ -73,6 +73,7 @@ import { useMeshStateStore } from "@store/mesh-state-store";
 import { useOutboxStore } from "@store/outbox-store";
 import { useSettingsStore } from "@store/settings-store";
 import {
+  dmChannel,
   GEO_CHANNEL_PRECISION,
   geohashChannel,
   isGeoChannel,
@@ -82,6 +83,7 @@ import {
 } from "@utils/channel-key";
 import { inboundText } from "@utils/emote";
 import { systemPreview } from "@utils/message-text";
+import { nostrId } from "@utils/username";
 import { truncateToUtf8Bytes } from "@utils/utf8-budget";
 import { sleep } from "@utils/with-timeout";
 import { finalizeEvent, type Event as NostrEvent } from "nostr-tools";
@@ -106,7 +108,7 @@ import { MAX_READ_ACKS_PER_CHAT, ReadAckQueue } from "./read-ack-queue";
 // Not a shield either: cells key on a fresh identity, so someone determined
 // reappears under a new pubkey. This stops the ordinary case.
 function isBlockedPubkey(pubkey: string): boolean {
-  return useBlockedStore.getState().isBlocked(`nostr_${pubkey}`);
+  return useBlockedStore.getState().isBlocked(nostrId(pubkey));
 }
 
 // A bitchat-ios Place Feed note that Airhop has no view for, and so neither
@@ -861,7 +863,7 @@ export class GeohashChannelService {
     useChatStore.getState().addMessage({
       id,
       channel,
-      senderID: `nostr_${event.pubkey}`,
+      senderID: nostrId(event.pubkey),
       senderNickname: nickname,
       text: truncateToUtf8Bytes(event.content, MAX_INBOUND_MESSAGE_BYTES),
       timestampMs:
@@ -984,7 +986,8 @@ export class GeohashChannelService {
   // nothing, and no other cell may answer for it.
   sendGeoReadReceipts(pubkey: string): void {
     const chat = useChatStore.getState();
-    const rows = chat.messages[chat.resolveChannel(`dm:nostr_${pubkey}`)] ?? [];
+    const rows =
+      chat.messages[chat.resolveChannel(dmChannel(nostrId(pubkey)))] ?? [];
     for (const messageID of this.pendingGeoDmReadAcks.take(pubkey)) {
       const geohash = rows.find((m) => m.id === messageID)?.viaGeohash;
       if (geohash === undefined) continue;
@@ -1066,7 +1069,7 @@ export class GeohashChannelService {
     // is now an alias, and writing to it directly would file the message in a
     // thread the user can no longer open. resolveChannel is exactly the contract
     // for "anything still holding the old name".
-    const pseudonymous = `dm:nostr_${dm.senderPubkey}`;
+    const pseudonymous = dmChannel(nostrId(dm.senderPubkey));
     const channel = useChatStore.getState().resolveChannel(pseudonymous);
     // A geo DM carries no nickname. One recorded for the conversation is
     // current (trackParticipant); a first message takes the one their posts
@@ -1141,7 +1144,7 @@ export class GeohashChannelService {
     const held = useChatStore.getState().addMessage({
       id: env.messageID,
       channel,
-      senderID: `nostr_${dm.senderPubkey}`,
+      senderID: nostrId(dm.senderPubkey),
       senderNickname: name ?? geohashDisplayName(dm.senderPubkey),
       // The name they go by in the cell, which is what their screenshot notice
       // carries. Unknown until they have spoken in the channel, and until then
@@ -1247,7 +1250,7 @@ export class GeohashChannelService {
         useChatStore.getState().addMessage({
           id,
           channel,
-          senderID: `nostr_${event.pubkey}`,
+          senderID: nostrId(event.pubkey),
           senderNickname: nickname,
           text: truncateToUtf8Bytes(event.content, MAX_INBOUND_MESSAGE_BYTES),
           // Clamp to now, matching bitchat: a relay event may carry a

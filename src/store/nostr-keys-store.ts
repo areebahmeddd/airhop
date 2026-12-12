@@ -12,6 +12,8 @@
 // apart. Like the chat history it serves, a panic wipe clears it and a device
 // transfer moves it, and a `learned` entry goes when its thread is removed.
 
+import { dmChannel } from "@utils/channel-key";
+import { nostrId } from "@utils/username";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { zustandStorage } from "./mmkv";
@@ -105,10 +107,10 @@ export const useNostrKeysStore = create<NostrKeysState>()(
         const open = new Set(channels);
         const s = get();
         const claimedBy = filtered(s.claimedBy, (npub) =>
-          open.has(`dm:nostr_${npub}`),
+          open.has(dmChannel(nostrId(npub))),
         );
         const learned = filtered(s.learned, (peerID) =>
-          open.has(`dm:${peerID}`),
+          open.has(dmChannel(peerID)),
         );
         if (unchanged(s, claimedBy, learned)) return;
         set({ claimedBy, learned });

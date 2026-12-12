@@ -14,7 +14,12 @@ import { useChatStore, type ChatMessage } from "@store/chat-store";
 import { useGroupStore } from "@store/group-store";
 import type { QuickAction } from "@store/held-quick-actions";
 import { useSettingsStore } from "@store/settings-store";
-import { groupChannel } from "@utils/channel-key";
+import {
+  groupChannel,
+  isDmChannel,
+  isGroupChannel,
+  peerIDOfDm,
+} from "@utils/channel-key";
 import { expandEmote } from "@utils/emote";
 import { peerIDToUsername } from "@utils/username";
 import { truncateToUtf8Bytes, utf8ByteLength } from "@utils/utf8-budget";
@@ -53,7 +58,7 @@ function mayAnswer(channel: string): boolean {
     return false;
   }
   if (blockedDm(channel)) return false;
-  if (!channel.startsWith("group:")) return true;
+  if (!isGroupChannel(channel)) return true;
   return useGroupStore
     .getState()
     .groups.some((g) => groupChannel(g.groupID) === channel);
@@ -64,8 +69,8 @@ function mayAnswer(channel: string): boolean {
 // peer the block does not name.
 function blockedDm(channel: string): boolean {
   return (
-    channel.startsWith("dm:") &&
-    useBlockedStore.getState().isBlocked(channel.slice(3))
+    isDmChannel(channel) &&
+    useBlockedStore.getState().isBlocked(peerIDOfDm(channel))
   );
 }
 
@@ -76,7 +81,7 @@ function sendReply(channel: string, typed: string): void {
   const text = typed.trim();
   if (mesh === null || text.length === 0) return;
   const nickname = peerIDToUsername(mesh.peerID);
-  const isDM = channel.startsWith("dm:");
+  const isDM = isDmChannel(channel);
   const emote = expandEmote(text, nickname, isDM);
   // A channel emote with no @name goes as typed: the words are the user's, and
   // there is no composer to hand them back to. An emote is clamped as the
@@ -150,8 +155,8 @@ function rawCut(text: string): string {
 // What opening the thread does: receipts and rings go together, as everywhere.
 function markRead(channel: string): void {
   useChatStore.getState().markChannelRead(channel);
-  if (!channel.startsWith("dm:")) return;
-  const peerID = channel.slice(3);
+  if (!isDmChannel(channel)) return;
+  const peerID = peerIDOfDm(channel);
   getMeshService()?.sendReadReceipts(peerID);
   getMeshService()?.acknowledgeRingsIn(channel, peerID);
 }

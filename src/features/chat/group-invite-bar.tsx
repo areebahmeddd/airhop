@@ -12,7 +12,7 @@ import { useContactsStore } from "@store/contacts-store";
 import { useGroupStore } from "@store/group-store";
 import PrimaryButton from "@ui/components/primary-button";
 import { Spacing, useThemeColors } from "@ui/theme";
-import { groupChannel } from "@utils/channel-key";
+import { dmChannel, groupChannel, groupIDOf } from "@utils/channel-key";
 import { systemRow } from "@utils/message-text";
 import React, { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
@@ -23,7 +23,7 @@ import {
 import { setAsideBlockedThread } from "./set-aside-blocked-thread";
 
 function joinGroupInvite(channel: string): void {
-  const groupIDHex = channel.slice("group:".length);
+  const groupIDHex = groupIDOf(channel);
   const groups = useGroupStore.getState();
   const invite = groups.invite(groupIDHex);
   if (invite === undefined || !groups.acceptInvite(groupIDHex)) return;
@@ -46,7 +46,7 @@ function joinGroupInvite(channel: string): void {
 // "Them" is whoever sent the invite, which their session or Nostr route
 // proved, not the creator the roster names.
 function declineGroupInvite(channel: string, onDeclined: () => void): void {
-  const groupIDHex = channel.slice("group:".length);
+  const groupIDHex = groupIDOf(channel);
   const invite = useGroupStore
     .getState()
     .invites.find((i) => i.groupID === groupIDHex);
@@ -82,7 +82,7 @@ function declineGroupInvite(channel: string, onDeclined: () => void): void {
         onPress: () => {
           useBlockedStore.getState().blockPeer(inviterID);
           getMeshService()?.forgetPeer(inviterID);
-          setAsideBlockedThread(`dm:${inviterID}`);
+          setAsideBlockedThread(dmChannel(inviterID));
           for (const pending of useGroupStore.getState().invites) {
             if (pending.invitedBy === inviterID) {
               leaveConversation(groupChannel(pending.groupID));

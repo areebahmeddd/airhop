@@ -45,6 +45,7 @@ import {
   Spacing,
   useThemeColors,
 } from "@ui/theme";
+import { dmChannel } from "@utils/channel-key";
 import React, {
   useEffect,
   useMemo,
@@ -163,9 +164,9 @@ export default function RingAlertSheet(): React.JSX.Element {
   // endRingAlertFor takes this ring out of the store before its first await,
   // which moves the overlay on and stops the loop through the effect cleanup.
   function answer(current: IncomingRing): void {
-    void endRingAlertFor(`dm:${current.peerID}`);
+    void endRingAlertFor(dmChannel(current.peerID));
     getMeshService()?.acknowledgeRingsIn(
-      `dm:${current.peerID}`,
+      dmChannel(current.peerID),
       current.peerID,
     );
   }
@@ -174,7 +175,7 @@ export default function RingAlertSheet(): React.JSX.Element {
     const current = ringRef.current;
     if (current === null) return;
     answer(current);
-    openConversation(`dm:${current.peerID}`);
+    openConversation(dmChannel(current.peerID));
   }
 
   function handleSnooze(): void {
@@ -194,7 +195,7 @@ export default function RingAlertSheet(): React.JSX.Element {
       useIncomingRingStore.getState().dismiss();
       return;
     }
-    void endRingAlertFor(`dm:${current.peerID}`);
+    void endRingAlertFor(dmChannel(current.peerID));
   }
 
   return (

@@ -14,6 +14,7 @@ import {
 } from "@store/settings-store";
 import BottomSheet from "@ui/components/bottom-sheet";
 import { useThemeColors } from "@ui/theme";
+import { dmChannel } from "@utils/channel-key";
 import { timerDays } from "@utils/disappearing-timer";
 import { messageRetentionWindowMs } from "@utils/message-expiry";
 import { resolveDisplayName } from "@utils/peer-display-name";
@@ -49,7 +50,7 @@ export default function DisappearingTimerSheet({
   const TP = useTPlural();
   const Colors = useThemeColors();
   const styles = useSharedStyles();
-  const channel = peerID === null ? null : `dm:${peerID}`;
+  const channel = peerID === null ? null : dmChannel(peerID);
   const days = useDmTimerDays(channel);
   // Our change the other phone has not acknowledged yet.
   const pending = useChatStore((s) => {

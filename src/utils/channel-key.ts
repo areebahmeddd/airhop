@@ -6,8 +6,42 @@
 // here where every layer can import it. The keys are stored as they are, so
 // none of these strings may change.
 
+import { NOSTR_ID_PREFIX } from "./username";
+
+const DM_PREFIX = "dm:";
+const GROUP_PREFIX = "group:";
+
+export function dmChannel(peerID: string): string {
+  return `${DM_PREFIX}${peerID}`;
+}
+
+export function isDmChannel(channel: string): boolean {
+  return channel.startsWith(DM_PREFIX);
+}
+
+// The peer behind a DM key. The caller has already checked the prefix, so a
+// non-DM key comes back with its first three characters cut, as it always has.
+export function peerIDOfDm(channel: string): string {
+  return channel.slice(DM_PREFIX.length);
+}
+
+// A DM with a Nostr-only correspondent, keyed by their pubkey until a scan or
+// a card exchange ties it to a mesh peer.
+export function isNostrDmChannel(channel: string): boolean {
+  return channel.startsWith(`${DM_PREFIX}${NOSTR_ID_PREFIX}`);
+}
+
 export function groupChannel(groupIDHex: string): string {
-  return `group:${groupIDHex}`;
+  return `${GROUP_PREFIX}${groupIDHex}`;
+}
+
+export function isGroupChannel(channel: string): boolean {
+  return channel.startsWith(GROUP_PREFIX);
+}
+
+// The group behind a group key, under the same contract as peerIDOfDm.
+export function groupIDOf(channel: string): string {
+  return channel.slice(GROUP_PREFIX.length);
 }
 
 // Channel name -> geohash precision. Cell sizes are the standard geohash grid,

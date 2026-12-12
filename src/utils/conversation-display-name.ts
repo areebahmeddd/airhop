@@ -10,13 +10,19 @@
 
 import { t } from "@i18n";
 import { useGroupStore } from "@store/group-store";
-import { isManualGeoChannel, manualGeohashOf } from "./channel-key";
+import {
+  isDmChannel,
+  isGroupChannel,
+  isManualGeoChannel,
+  manualGeohashOf,
+  peerIDOfDm,
+} from "./channel-key";
 import { resolveDisplayName } from "./peer-display-name";
 
 export function conversationDisplayName(channel: string): string {
-  if (channel.startsWith("dm:")) return resolveDisplayName(channel.slice(3));
+  if (isDmChannel(channel)) return resolveDisplayName(peerIDOfDm(channel));
   if (isManualGeoChannel(channel)) return manualGeohashOf(channel) ?? channel;
-  if (channel.startsWith("group:")) {
+  if (isGroupChannel(channel)) {
     return (
       useGroupStore.getState().nameForChannel(channel) ?? t("chat.group_badge")
     );
@@ -31,7 +37,7 @@ export function conversationDisplayName(channel: string): string {
 // public channel keeps its own "#name". Not for DMs (those use the
 // sender/contact name).
 export function channelLabel(channel: string): string {
-  if (channel.startsWith("group:")) {
+  if (isGroupChannel(channel)) {
     return (
       useGroupStore.getState().nameForChannel(channel) ?? t("chat.group_badge")
     );

@@ -158,10 +158,16 @@ import {
   useThemeColors,
 } from "@ui/theme";
 import {
+  dmChannel,
   groupChannel,
+  groupIDOf,
+  isDmChannel,
   isGeoChannel,
+  isGroupChannel,
   isManualGeoChannel,
+  isNostrDmChannel,
   manualGeohashOf,
+  peerIDOfDm,
 } from "@utils/channel-key";
 import { channelInviteLink } from "@utils/deep-link";
 import { unconfirmedSince } from "@utils/delivery-silence";
@@ -1361,8 +1367,8 @@ export default function MessageThread({
   // anyway.
   const dmWithRelay = usePeerStore(
     (s) =>
-      channel.startsWith("dm:") &&
-      s.peers.get(channel.slice("dm:".length))?.isRelay === true,
+      isDmChannel(channel) &&
+      s.peers.get(peerIDOfDm(channel))?.isRelay === true,
   );
 
   // Geohash channels live over Nostr, keyed by the user's location cell. The
@@ -1394,7 +1400,7 @@ export default function MessageThread({
   const channelLabel = isManualGeo ? `#${manualGeohashOf(channel)}` : channel;
   // Private group channels (`group:<id>`): messages are ChaCha20-Poly1305
   // sealed under the group's epoch key and broadcast as 0x25, not plaintext.
-  const isGroup = channel.startsWith("group:");
+  const isGroup = isGroupChannel(channel);
   const groupName = useGroupStore((s) => s.nameForChannel(channel));
   const invitePending = useGroupStore(
     (s) =>
@@ -1417,8 +1423,7 @@ export default function MessageThread({
       isGroup &&
       !s.channels.includes(channel) &&
       !invitePending &&
-      useGroupStore.getState().get(channel.slice("group:".length)) ===
-        undefined,
+      useGroupStore.getState().get(groupIDOf(channel)) === undefined,
   );
   useEffect(() => {
     if (inviteWithdrawn) onBack();
@@ -1479,7 +1484,7 @@ export default function MessageThread({
   // as the info sheet shows them. "Nearby" and "active" are others only, the
   // same number the chat-list row shows, relay nodes left out of both.
   const memberCount = isGroup
-    ? (getMeshService()?.groupMemberCount(channel.slice("group:".length)) ?? 0)
+    ? (getMeshService()?.groupMemberCount(groupIDOf(channel)) ?? 0)
     : isGeo
       ? geoMembers.length
       : isPrivate
@@ -1541,8 +1546,7 @@ export default function MessageThread({
   // conversation has no Bluetooth half to fall back on (their per-cell key is
   // the only address we hold), so with no relay it reaches nobody while the
   // thread looks perfectly ordinary.
-  const needsInternet =
-    (isGeo || channel.startsWith("dm:nostr_")) && !nostrConnected;
+  const needsInternet = (isGeo || isNostrDmChannel(channel)) && !nostrConnected;
 
   // Without location a named location channel has no cell, so it runs over
   // Bluetooth only and reaches nobody beyond it. A teleported cell carries its
@@ -1605,7 +1609,7 @@ export default function MessageThread({
 
   const audioRecorder = useAudioRecorder(VOICE_RECORDING);
   const recorderState = useAudioRecorderState(audioRecorder);
-  const dmPeerID = channel.startsWith("dm:") ? channel.slice(3) : null;
+  const dmPeerID = isDmChannel(channel) ? peerIDOfDm(channel) : null;
   const isDMPeerOnline =
     dmPeerID !== null && onlinePeers.some((p) => p.peerID === dmPeerID);
   // Whether this DM can still be delivered when the peer is not nearby: either
@@ -1649,7 +1653,7 @@ export default function MessageThread({
   );
   const dmKeyless =
     dmPeerID !== null &&
-    !dmPeerID.startsWith("nostr_") &&
+    !isNostrId(dmPeerID) &&
     !dmPeerHasKeys &&
     (dmContactNoise ?? "").length === 0 &&
     (dmContactNostr ?? "").length === 0;
@@ -1672,8 +1676,8 @@ export default function MessageThread({
   // conversation has been left behind because a location fix has not landed
   // would be the same kind of lie as saying nothing at all.
   const geoDmPubkey =
-    dmPeerID !== null && dmPeerID.startsWith("nostr_")
-      ? dmPeerID.slice("nostr_".length)
+    dmPeerID !== null && isNostrId(dmPeerID)
+      ? dmPeerID.slice(NOSTR_ID_PREFIX.length)
       : null;
   const geoDmCell = useChatStore((s) =>
     geoDmPubkey !== null ? s.geoDmCells[geoDmPubkey] : undefined,
@@ -1707,11 +1711,10 @@ export default function MessageThread({
   // and participants already exclude blocked people; a roster does not. Relay
   // nodes are left out: nobody reads a mention of one.
   const mentionCandidates = useMemo<{ id: string; nickname: string }[]>(() => {
-    if (channel.startsWith("dm:")) return [];
-    if (channel.startsWith("group:")) {
+    if (isDmChannel(channel)) return [];
+    if (isGroupChannel(channel)) {
       const members =
-        useGroupStore.getState().get(channel.slice("group:".length))?.members ??
-        [];
+        useGroupStore.getState().get(groupIDOf(channel))?.members ?? [];
       const blocked = useBlockedStore.getState();
       return members
         .filter((m) => !blocked.isBlocked(peerIDFromFingerprint(m.fingerprint)))
@@ -2099,7 +2102,7 @@ export default function MessageThread({
   const messageRetentionDays = useSettingsStore((s) => s.messageRetentionDays);
   const retentionWindowMs = messageRetentionWindowMs(messageRetentionDays);
   const expiryClock =
-    retentionWindowMs > 0 || channel.startsWith("dm:") ? peerClock : 0;
+    retentionWindowMs > 0 || isDmChannel(channel) ? peerClock : 0;
   const awaitingReceipt = useAwaitingReceipt();
   // Every row the thread may show, reaction rows included.
   const threadMsgs = useMemo(() => {
@@ -2165,7 +2168,7 @@ export default function MessageThread({
       if (mayContainToken(m.text)) void fetchKeysetsForTokenText(m.text);
     }
   }, [msgs]);
-  const isDM = channel.startsWith("dm:");
+  const isDM = isDmChannel(channel);
   // A DM with a durable mesh identity rather than a per-cell geohash
   // pseudonym. Gates the attach options that need a Noise session to exist.
   const isMeshDM = isDM && dmPeerID !== null && !isNostrId(dmPeerID);
@@ -2285,7 +2288,7 @@ export default function MessageThread({
   const present = appActive && lockOpen;
   useEffect(() => {
     if (isDM && present) {
-      const peerID = channel.slice(3);
+      const peerID = peerIDOfDm(channel);
       getMeshService()?.sendReadReceipts(peerID);
       // Opening the thread also acknowledges any ring waiting in it.
       getMeshService()?.acknowledgeRingsIn(channel, peerID);
@@ -2688,10 +2691,10 @@ export default function MessageThread({
           style: "destructive",
           onPress: () => {
             useBlockedStore.getState().blockPeer(message.senderID);
-            if (!message.senderID.startsWith("nostr_")) {
+            if (!isNostrId(message.senderID)) {
               getMeshService()?.forgetPeer(message.senderID);
             }
-            setAsideBlockedThread(`dm:${message.senderID}`);
+            setAsideBlockedThread(dmChannel(message.senderID));
           },
         },
       ],
@@ -2711,7 +2714,7 @@ export default function MessageThread({
     targetChannel: string,
     type?: AttachmentMeta["type"],
   ): void {
-    if (!targetChannel.startsWith("dm:")) {
+    if (!isDmChannel(targetChannel)) {
       showNoReachStatus();
       return;
     }
@@ -2724,7 +2727,7 @@ export default function MessageThread({
       return;
     }
     const reason =
-      getMeshService()?.mediaRefusal(targetChannel.slice(3)) ?? "far";
+      getMeshService()?.mediaRefusal(peerIDOfDm(targetChannel)) ?? "far";
     showNotice(`media-${reason}`);
   }
 
@@ -2745,10 +2748,10 @@ export default function MessageThread({
       let told = tellsPeersOnScreenshot;
       if (service && tellsPeersOnScreenshot) {
         if (isDM) {
-          service.sendDm(channel.slice(3), text);
+          service.sendDm(peerIDOfDm(channel), text);
         } else if (isGroup) {
           told = service.sendGroupMessage(
-            channel.slice("group:".length),
+            groupIDOf(channel),
             text,
             newMessageId(),
           ).sealed;
@@ -2782,7 +2785,7 @@ export default function MessageThread({
       setToast({
         message: isDM
           ? t("chat.screenshot.notified_dm", {
-              name: resolveDisplayName(channel.slice(3)),
+              name: resolveDisplayName(peerIDOfDm(channel)),
             })
           : told
             ? t("chat.screenshot.notified")
@@ -3060,8 +3063,8 @@ export default function MessageThread({
     // video note or clip by Airhop's, which is what the receiver's DELIVERED
     // names. Forwarding one into a thread that already holds it would reuse
     // the ID, so the copy gets a fresh name of the same kind.
-    const dmPeer = targetChannel.startsWith("dm:")
-      ? targetChannel.slice(3)
+    const dmPeer = isDmChannel(targetChannel)
+      ? peerIDOfDm(targetChannel)
       : null;
     const stableIDFor = (fileName: string | undefined): string | null =>
       dmPeer === null
@@ -3208,8 +3211,8 @@ export default function MessageThread({
       // over the mesh, as on bitchat-ios. A burst the group heard live stays
       // sent, as there; anything else waits for a retry.
       if (
-        !targetChannel.startsWith("dm:") ||
-        !service.hasDirectLink(targetChannel.slice(3))
+        !isDmChannel(targetChannel) ||
+        !service.hasDirectLink(peerIDOfDm(targetChannel))
       ) {
         setStatus(targetChannel, id, heardLive ? "sent" : "failed");
         return;
@@ -3281,8 +3284,8 @@ export default function MessageThread({
     // without one an Airhop peer reads as bitchat and gets bitchat's shrink.
     // The handshake and the proof after it are round trips, so the budget waits
     // briefly for them; a peer that never proves anything costs that wait.
-    if (targetChannel.startsWith("dm:")) {
-      const peerID = targetChannel.slice(3);
+    if (isDmChannel(targetChannel)) {
+      const peerID = peerIDOfDm(targetChannel);
       const service = getMeshService();
       if (!isNostrId(peerID) && service !== null) {
         service.prepareDmSession(peerID);
@@ -3340,8 +3343,8 @@ export default function MessageThread({
   // Only a DM to a peer known to run Airhop. A room has listeners of both
   // kinds, and an unidentified peer may be on bitchat.
   function recipientRunsAirhop(targetChannel: string): boolean {
-    if (!targetChannel.startsWith("dm:")) return false;
-    return getMeshService()?.peerRunsAirhop(targetChannel.slice(3)) === true;
+    if (!isDmChannel(targetChannel)) return false;
+    return getMeshService()?.peerRunsAirhop(peerIDOfDm(targetChannel)) === true;
   }
 
   // Whether a DM peer we hold a link to runs an app that cannot take sealed
@@ -3349,10 +3352,10 @@ export default function MessageThread({
   // refused: prepareDmSession started it when the thread opened. A peer out of
   // range, and a room's reach, are left to the send.
   function mediaUnsupported(targetChannel: string): boolean {
-    if (!targetChannel.startsWith("dm:")) return false;
+    if (!isDmChannel(targetChannel)) return false;
     const service = getMeshService();
     if (service === null) return false;
-    const peerID = targetChannel.slice(3);
+    const peerID = peerIDOfDm(targetChannel);
     return (
       service.hasDirectLink(peerID) &&
       service.mediaRefusal(peerID) === "unsupported"
@@ -3500,7 +3503,7 @@ export default function MessageThread({
       showAlert(
         t("chat.forward.cant_send_here"),
         t(
-          targetChannel.startsWith("dm:")
+          isDmChannel(targetChannel)
             ? "chat.forward.too_long_for_dm"
             : "chat.forward.too_long_for_public",
         ),
@@ -3694,10 +3697,10 @@ export default function MessageThread({
     // Messaging someone from a channel saves them as a contact, the same as
     // messaging a peer from the Mesh tab. Unverified until a QR card confirms.
     keepAsContact(peerID, nickname);
-    const dmChannel = `dm:${peerID}`;
-    addChannel(dmChannel);
+    const thread = dmChannel(peerID);
+    addChannel(thread);
     setSenderInfoTarget(null);
-    onNavigateToChannel(dmChannel);
+    onNavigateToChannel(thread);
   }
 
   // Refuse an attachment the mesh cannot carry, at the moment it is picked.
@@ -3859,7 +3862,7 @@ export default function MessageThread({
     sizeBytes: number | undefined,
   ): { title: string; body: string } | null {
     if (!isDM) return null;
-    if (getMeshService()?.peerRunsAirhop(channel.slice(3)) !== false)
+    if (getMeshService()?.peerRunsAirhop(peerIDOfDm(channel)) !== false)
       return null;
     const shrunk = type === "video" && canTranscodeVideo();
     if (
@@ -3870,7 +3873,7 @@ export default function MessageThread({
       return {
         title: t("chat.attach.bitchat_too_big"),
         body: t("chat.attach.bitchat_too_big_body", {
-          name: resolveDisplayName(channel.slice(3)),
+          name: resolveDisplayName(peerIDOfDm(channel)),
         }),
       };
     }
@@ -3878,7 +3881,7 @@ export default function MessageThread({
       return {
         title: t("chat.attach.bitchat_unopenable"),
         body: t("chat.attach.bitchat_unopenable_body", {
-          name: resolveDisplayName(channel.slice(3)),
+          name: resolveDisplayName(peerIDOfDm(channel)),
         }),
       };
     }
@@ -3905,10 +3908,10 @@ export default function MessageThread({
   // and a DM over the budget would sit in the outbox until its retries ran out.
   function sendCaptionForBitchat(targetChannel: string, caption: string): void {
     if (caption.length === 0) return;
-    if (!targetChannel.startsWith("dm:")) return;
+    if (!isDmChannel(targetChannel)) return;
     if (utf8ByteLength(caption) > PRIVATE_MESSAGE_MAX_CONTENT_BYTES) return;
     const service = getMeshService();
-    const peerID = targetChannel.slice(3);
+    const peerID = peerIDOfDm(targetChannel);
     if (service?.peerRunsAirhop(peerID) !== false) return;
     service.sendDm(peerID, caption);
   }
@@ -4783,7 +4786,7 @@ export default function MessageThread({
     function sample(): void {
       setLiveAvailable(getMeshService()?.canSendLiveVoice(channel) === true);
       setGroupNoteAvailable(
-        channel.startsWith("group:") && sendsMediaRemotely(channel, "voice"),
+        isGroupChannel(channel) && sendsMediaRemotely(channel, "voice"),
       );
     }
     sample();
@@ -5566,8 +5569,8 @@ export default function MessageThread({
     );
   }
 
-  const displayName = channel.startsWith("dm:")
-    ? resolveDisplayName(channel.slice(3))
+  const displayName = isDmChannel(channel)
+    ? resolveDisplayName(peerIDOfDm(channel))
     : isGroup
       ? (groupName ?? T("chat.thread.group"))
       : channel;
@@ -5643,8 +5646,8 @@ export default function MessageThread({
                   />
                 ) : (
                   <Avatar
-                    username={resolveDisplayName(channel.slice(3))}
-                    peerID={channel.slice(3)}
+                    username={resolveDisplayName(peerIDOfDm(channel))}
+                    peerID={peerIDOfDm(channel)}
                     size={28}
                     presence={isDMPeerOnline ? "online" : "offline"}
                   />
@@ -7012,7 +7015,7 @@ export default function MessageThread({
       )}
       {isMeshDM && (
         <DisappearingTimerSheet
-          peerID={pickingTimer ? channel.slice(3) : null}
+          peerID={pickingTimer ? peerIDOfDm(channel) : null}
           onClose={() => setPickingTimer(false)}
         />
       )}

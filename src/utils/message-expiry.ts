@@ -25,6 +25,7 @@ import {
   type KeysetRef,
 } from "@core/payments/cashu";
 import type { ChatMessage } from "@store/chat-store";
+import { isDmChannel } from "./channel-key";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -70,7 +71,7 @@ function holdsUnclaimedToken(
   message: ExpiryFields,
   claims: WalletClaims | undefined,
 ): boolean {
-  if (message.isMine || !message.channel.startsWith("dm:")) return false;
+  if (message.isMine || !isDmChannel(message.channel)) return false;
   if (!mayContainToken(message.text)) return false;
   return findChatTokens(message.text, claims?.keysets).some((token) => {
     if (claims === undefined || !("info" in token)) return true;
@@ -93,7 +94,7 @@ function isInFlight(
   return (
     message.status === "sending" ||
     message.status === "queued" ||
-    (message.status === "carried" && message.channel.startsWith("dm:")) ||
+    (message.status === "carried" && isDmChannel(message.channel)) ||
     (message.isMine && awaitingReceipt?.has(message.id) === true)
   );
 }

@@ -48,6 +48,7 @@ import {
   useThemeColors,
 } from "@ui/theme";
 import { formatAgo } from "@utils/format";
+import { nostrId } from "@utils/username";
 import { useEffect, useMemo, useState } from "react";
 import {
   Pressable,
@@ -219,8 +220,8 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
     (n) =>
       (n.expiresAtMs === undefined || n.expiresAtMs > now) &&
       // A note that landed before its author was blocked goes quiet with them.
-      !blockedPeerIDs.includes(`nostr_${n.pubkey}`) &&
-      blockedAliases[`nostr_${n.pubkey}`] === undefined,
+      !blockedPeerIDs.includes(nostrId(n.pubkey)) &&
+      blockedAliases[nostrId(n.pubkey)] === undefined,
   );
   const rows = mergeNotices(livePosts, liveNotes);
 

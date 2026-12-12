@@ -14,6 +14,7 @@ import {
 } from "@core/mesh/wire/message-interaction";
 import { PRIVATE_MESSAGE_MAX_CONTENT_BYTES } from "@core/mesh/wire/noise-payload";
 import { useChatStore } from "@store/chat-store";
+import { isDmChannel, peerIDOfDm } from "@utils/channel-key";
 import { utf8ByteLength } from "@utils/utf8-budget";
 import { uploadBlossomBlob } from "./blossom-upload";
 import type { AttachmentMeta } from "./file-transfer-service";
@@ -83,10 +84,10 @@ export async function sendRemoteMedia(
   transmitMessage({ ...row, text: marker }, { notice });
   if (
     caption.length > 0 &&
-    channel.startsWith("dm:") &&
+    isDmChannel(channel) &&
     utf8ByteLength(caption) <= PRIVATE_MESSAGE_MAX_CONTENT_BYTES
   ) {
-    getMeshService()?.sendDm(channel.slice(3), caption);
+    getMeshService()?.sendDm(peerIDOfDm(channel), caption);
   }
   return "sent";
 }

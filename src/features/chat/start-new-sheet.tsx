@@ -22,6 +22,7 @@ import {
   Spacing,
   useThemeColors,
 } from "@ui/theme";
+import { isDmChannel, isGroupChannel } from "@utils/channel-key";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { GeohashJumpSheet } from "./geohash-jump-sheet";
@@ -71,8 +72,8 @@ export function StartNewSheet({
     normalizedInput.length > 1 &&
     channels.some(
       (c) =>
-        !c.startsWith("dm:") &&
-        !c.startsWith("group:") &&
+        !isDmChannel(c) &&
+        !isGroupChannel(c) &&
         c.toLowerCase() === normalizedInput,
     );
   // At least one character after the "#". Both unusable-name reasons disable

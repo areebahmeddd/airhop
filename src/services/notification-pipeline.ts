@@ -29,6 +29,7 @@ import {
   subscribeInboundRings,
 } from "@store/ring-store";
 import { useSettingsStore } from "@store/settings-store";
+import { dmChannel, isDmChannel } from "@utils/channel-key";
 import { mentionsNickname } from "@utils/mentions";
 import { messagePreviewEntry } from "@utils/message-preview";
 import { systemPreview } from "@utils/message-text";
@@ -140,7 +141,7 @@ export function startNotificationPipeline(
       useActivityStore.getState().record({
         id: msg.id,
         channel: msg.channel,
-        isDM: msg.channel.startsWith("dm:"),
+        isDM: isDmChannel(msg.channel),
         senderID: msg.senderID,
         senderNickname: msg.senderNickname,
         // Spread, so an attachment with no caption logs its key too and the
@@ -172,7 +173,7 @@ export function startNotificationPipeline(
   // seen, and always on iOS, where the tray's pulses are the only sound a ring
   // has.
   const stopRings = subscribeInboundRings((ring) => {
-    const channel = `dm:${ring.peerID}`;
+    const channel = dmChannel(ring.peerID);
     if (isReadingChannel(channel)) {
       ringPulse();
       return;

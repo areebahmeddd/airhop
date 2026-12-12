@@ -67,6 +67,7 @@ import type { NostrClient } from "@core/nostr/nostr-client";
 import { useSettingsStore } from "@store/settings-store";
 import { BoundedIdSet } from "@utils/bounded-id-set";
 import { geohashNeighbors } from "@utils/geohash-grid";
+import { nostrId } from "@utils/username";
 import { verifyEvent, type Event as NostrEvent } from "nostr-tools";
 import { getCoarseLocation } from "./location-service";
 
@@ -865,7 +866,7 @@ export class BridgeService {
       ...(parsed.radioMessageIDHint !== undefined && {
         radioRowID: `mesh-${parsed.radioMessageIDHint}`,
       }),
-      senderKey: `nostr_${event.pubkey}`,
+      senderKey: nostrId(event.pubkey),
       nickname: geohashDisplayName(event.pubkey, parsed.nickname),
       text: parsed.content,
       timestampMs: parsedTs * 1000,

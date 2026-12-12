@@ -17,6 +17,7 @@ import { bareToken } from "@core/payments/cashu";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { useChatStore } from "@store/chat-store";
 import { useContactsStore } from "@store/contacts-store";
+import { dmChannel } from "@utils/channel-key";
 import { parseAirhopLink, type DeepLink } from "@utils/deep-link";
 import { Linking, Share } from "react-native";
 import { getMeshService } from "./mesh-service";
@@ -106,7 +107,7 @@ export function applyAirhopLink(link: DeepLink): LinkOutcome {
   }
 
   if (link.kind === "peer") {
-    const channel = `dm:${link.peerID}`;
+    const channel = dmChannel(link.peerID);
     useChatStore.getState().addChannel(channel);
     return { channel };
   }
@@ -148,7 +149,7 @@ export function applyAirhopLink(link: DeepLink): LinkOutcome {
       ? { nostrPubkeyHex: bytesToHex(card.nostrPubKey) }
       : {}),
   });
-  const channel = `dm:${card.peerID}`;
+  const channel = dmChannel(card.peerID);
   useChatStore.getState().addChannel(channel);
   return { channel };
 }

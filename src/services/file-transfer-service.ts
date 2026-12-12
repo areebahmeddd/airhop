@@ -50,6 +50,7 @@ import {
   AttachmentFailureNotifier,
   type AttachmentFailure,
 } from "@utils/attachment-failure";
+import { dmChannel, isDmChannel, peerIDOfDm } from "@utils/channel-key";
 import { formatBytes } from "@utils/format";
 import { BRIDGE_CHANNEL, canSendMedia } from "@utils/media-policy";
 import { systemRow } from "@utils/message-text";
@@ -428,8 +429,8 @@ export class FileTransferService {
       );
     }
 
-    const isDM = channel.startsWith("dm:");
-    const recipientPeerID = isDM ? channel.slice(3) : "";
+    const isDM = isDmChannel(channel);
+    const recipientPeerID = isDM ? peerIDOfDm(channel) : "";
     // Type first, then name: both sides read the type off the extension once
     // the file is on disk, so the name follows the MIME. Never the picker's raw
     // value, since an empty or unrecognized type is dropped on arrival.
@@ -765,7 +766,7 @@ export class FileTransferService {
     reason: AttachmentFailure,
   ): void {
     if (!directedToMe) return;
-    const channel = `dm:${senderPeerID}`;
+    const channel = dmChannel(senderPeerID);
     const chat = useChatStore.getState();
     if (!chat.channels.includes(channel)) return;
     if (!this.failureNotifier.shouldNotify(senderPeerID, Date.now())) return;
@@ -838,7 +839,7 @@ export class FileTransferService {
     // The untagged fallbacks below come from the packet's own routing, not from
     // the sender's choice of string.
     if (fp.channel !== undefined) {
-      if (fp.channel.startsWith("dm:") || !canSendMedia(fp.channel)) return;
+      if (isDmChannel(fp.channel) || !canSendMedia(fp.channel)) return;
       if (!useChatStore.getState().channels.includes(fp.channel)) return;
     }
 
@@ -846,8 +847,8 @@ export class FileTransferService {
     // the public mesh room.
     const channel =
       fp.channel ??
-      (isBroadcast(packet) ? BRIDGE_CHANNEL : `dm:${senderPeerID}`);
-    const isDM = channel.startsWith("dm:");
+      (isBroadcast(packet) ? BRIDGE_CHANNEL : dmChannel(senderPeerID));
+    const isDM = isDmChannel(channel);
     // An untagged broadcast lands in the public room, and someone who left it
     // stays out: a stranger's photo must not put it back in their list.
     // Silent, as for text: it is not the sender's failure.

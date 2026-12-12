@@ -6,12 +6,12 @@
 // private group's fixed roster, as bitchat-ios keeps its groups in the inbox
 // beside DMs. Channels holds rooms joined by name, link or place.
 
+import { isDmChannel, isGroupChannel } from "./channel-key";
+
 export type ChatList = "channels" | "dms";
 
 export function chatListOf(channel: string): ChatList {
-  return channel.startsWith("dm:") || channel.startsWith("group:")
-    ? "dms"
-    : "channels";
+  return isDmChannel(channel) || isGroupChannel(channel) ? "dms" : "channels";
 }
 
 // Per list, since the two are never on screen together.

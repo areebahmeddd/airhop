@@ -4,13 +4,14 @@
 
 import { dismissNotificationsFor } from "@services/notification-service";
 import { useChatStore } from "@store/chat-store";
+import { isDmChannel, peerIDOfDm } from "@utils/channel-key";
 
 // Whether a thread is set aside: a DM with someone blocked.
 export function isBlockedThread(
   channel: string,
   isBlocked: (peerID: string) => boolean,
 ): boolean {
-  return channel.startsWith("dm:") && isBlocked(channel.slice("dm:".length));
+  return isDmChannel(channel) && isBlocked(peerIDOfDm(channel));
 }
 
 export function setAsideBlockedThread(channel: string): void {

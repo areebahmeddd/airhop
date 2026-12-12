@@ -335,10 +335,16 @@ import { notifyInboundRing, useRingStore } from "@store/ring-store";
 import { useSettingsStore } from "@store/settings-store";
 import { useTransferStore } from "@store/transfer-store";
 import {
+  dmChannel,
   geohashChannel,
   groupChannel,
+  groupIDOf,
+  isDmChannel,
   isGeoChannel,
+  isGroupChannel,
   isManualGeoChannel,
+  isNostrDmChannel,
+  peerIDOfDm,
 } from "@utils/channel-key";
 import { timerChangeKey } from "@utils/disappearing-timer";
 import { inboundText } from "@utils/emote";
@@ -349,7 +355,7 @@ import {
   resolveDisplayName,
   resolvePeerOwnName,
 } from "@utils/peer-display-name";
-import { isNostrId } from "@utils/username";
+import { isNostrId, NOSTR_ID_PREFIX, nostrId } from "@utils/username";
 import { utf8ByteLength } from "@utils/utf8-budget";
 import {
   getPublicKey,
@@ -2438,7 +2444,7 @@ export class MeshService {
   // it, which is how two phones that show different timers are brought back
   // together.
   setDisappearingTimer(peerID: string, ms: number): void {
-    const channel = `dm:${peerID}`;
+    const channel = dmChannel(peerID);
     if (!isTimerMs(ms) || !hasOwnTimer(channel)) return;
     const current = useChatStore.getState().dmTimers[channel];
     if (current !== undefined && current.setAtMs > 0 && current.ms === ms) {
@@ -2466,7 +2472,7 @@ export class MeshService {
     this.enqueueOutbox({
       id,
       recipientPeerID: peerID,
-      channel: `dm:${peerID}`,
+      channel: dmChannel(peerID),
       text: "",
       createdAtMs: Date.now(),
       timerMs: ms,
@@ -2481,7 +2487,7 @@ export class MeshService {
   // have not acknowledged goes now, unless it is already on its way. One they
   // already hold is acknowledged again and changes nothing there.
   private shareUnsharedTimer(peerID: string): void {
-    const timer = useChatStore.getState().dmTimers[`dm:${peerID}`];
+    const timer = useChatStore.getState().dmTimers[dmChannel(peerID)];
     if (
       timer?.unshared !== true ||
       timer.setBy !== this.identity.peerID ||
@@ -2540,7 +2546,7 @@ export class MeshService {
   // leaves a row in the thread; one that only makes the chat's timer a choice
   // (Off picked in a chat that never had one) does not.
   private applyTimerChange(peerID: string, change: DmChatTimer): void {
-    const channel = `dm:${peerID}`;
+    const channel = dmChannel(peerID);
     const chat = useChatStore.getState();
     const current = chat.dmTimers[channel];
     if (current !== undefined && !isLaterTimerChange(change, current)) return;
@@ -2957,8 +2963,8 @@ export class MeshService {
     if (this.liveVideoSend !== null) return false;
     if (!useSettingsStore.getState().liveVoiceEnabled) return false;
     // Sealed to each member, never broadcast, so a group's privacy holds.
-    if (channel.startsWith("group:")) {
-      return this.groupVoiceTargets(channel.slice("group:".length)).length > 0;
+    if (isGroupChannel(channel)) {
+      return this.groupVoiceTargets(groupIDOf(channel)).length > 0;
     }
     // Live voice is media, and it goes where media goes. In particular it must
     // never reach a private channel or group: a public burst is broadcast
@@ -2968,11 +2974,11 @@ export class MeshService {
     // true even if something else calls this.
     if (!canSendMedia(channel)) return false;
 
-    if (channel.startsWith("dm:")) {
+    if (isDmChannel(channel)) {
       // A DM burst needs an established session: live audio cannot queue
       // behind a handshake, because by the time the handshake finishes the
       // words are already stale. Same rule bitchat applies.
-      const peerID = channel.slice(3);
+      const peerID = peerIDOfDm(channel);
       return (
         this.registry.get(peerID)?.session !== undefined &&
         this.links.hasPeer(peerID)
@@ -3126,9 +3132,7 @@ export class MeshService {
     // handleTalkStart.
     if (this.pttCapture !== null) return true;
 
-    const groupIDHex = channel.startsWith("group:")
-      ? channel.slice("group:".length)
-      : null;
+    const groupIDHex = isGroupChannel(channel) ? groupIDOf(channel) : null;
     const group =
       groupIDHex === null
         ? undefined
@@ -3156,8 +3160,8 @@ export class MeshService {
         // each member in range, re-reckoned per packet so one who walks up
         // mid-burst hears the rest. Same burst bytes, so the scopes share
         // every line of the wire format above this.
-        onDmPayload: channel.startsWith("dm:")
-          ? (payload) => this.sendLiveVoiceFrame(channel.slice(3), payload)
+        onDmPayload: isDmChannel(channel)
+          ? (payload) => this.sendLiveVoiceFrame(peerIDOfDm(channel), payload)
           : groupIDHex !== null
             ? (payload) => {
                 for (const peer of this.groupVoiceTargets(groupIDHex)) {
@@ -3330,8 +3334,8 @@ export class MeshService {
     if (!useSettingsStore.getState().liveVideoEnabled) return false;
     if (!canSendMedia(channel)) return false;
     if (this.pttCapture !== null) return false;
-    if (channel.startsWith("dm:")) {
-      const peerID = channel.slice(3);
+    if (isDmChannel(channel)) {
+      const peerID = peerIDOfDm(channel);
       return (
         this.registry.get(peerID)?.session !== undefined &&
         this.links.hasPeer(peerID)
@@ -3351,7 +3355,7 @@ export class MeshService {
     if (this.liveVideoSend !== null || !this.canSendLiveVideo(channel)) {
       return null;
     }
-    const dmPeer = channel.startsWith("dm:") ? channel.slice(3) : null;
+    const dmPeer = isDmChannel(channel) ? peerIDOfDm(channel) : null;
     const ttl = originTtl(PacketType.VIDEO_FRAME, this.links.degree());
     // Decided at start. A neighbor arriving later on Bluetooth alone does not
     // slow a room stream: broadcastFastest passes its link by once its queue
@@ -3468,8 +3472,8 @@ export class MeshService {
   // by the time the camera is. A session or a handshake in flight makes it a
   // no-op, and the handshake limiter paces the rest.
   prepareLiveVideo(channel: string): void {
-    if (!channel.startsWith("dm:")) return;
-    this.prepareDmSession(channel.slice(3));
+    if (!isDmChannel(channel)) return;
+    this.prepareDmSession(peerIDOfDm(channel));
   }
 
   // Called as a mesh DM thread opens, and again before a video is prepared:
@@ -3507,8 +3511,8 @@ export class MeshService {
   // any neighbor has nothing faster. Only the first hop is known here. With
   // no channel, the room.
   liveVideoOverBluetooth(channel: string = BRIDGE_CHANNEL): boolean {
-    if (channel.startsWith("dm:")) {
-      return (this.links.linkFor(channel.slice(3))?.kind ?? "ble") === "ble";
+    if (isDmChannel(channel)) {
+      return (this.links.linkFor(peerIDOfDm(channel))?.kind ?? "ble") === "ble";
     }
     return this.links.fastestLinks().some((link) => link.kind === "ble");
   }
@@ -3518,8 +3522,8 @@ export class MeshService {
   // liveVideoOverBluetooth for a room, so one Bluetooth newcomer never slows
   // the stream for the viewers on Wi-Fi.
   private liveVideoOnlyBluetooth(channel: string): boolean {
-    if (channel.startsWith("dm:")) {
-      return this.links.linkFor(channel.slice(3))?.kind === "ble";
+    if (isDmChannel(channel)) {
+      return this.links.linkFor(peerIDOfDm(channel))?.kind === "ble";
     }
     const links = this.links.fastestLinks();
     return links.length > 0 && links.every((link) => link.kind === "ble");
@@ -4420,7 +4424,7 @@ export class MeshService {
     }
 
     const id = newMessageId();
-    const channel = `dm:${peerID}`;
+    const channel = dmChannel(peerID);
     useChatStore.getState().addChannel(channel);
     useChatStore.getState().addMessage({
       id,
@@ -4486,7 +4490,7 @@ export class MeshService {
     }
 
     useRingStore.getState().recordSent(peerID, Date.now());
-    const channel = `dm:${peerID}`;
+    const channel = dmChannel(peerID);
     useChatStore.getState().addChannel(channel);
     useChatStore.getState().addMessage({
       id: ringID,
@@ -4592,7 +4596,7 @@ export class MeshService {
     useRingStore.getState().recordAcked(senderID, nowMs);
     useChatStore
       .getState()
-      .setMessageStatus(`dm:${senderID}`, ringID, "read", nowMs);
+      .setMessageStatus(dmChannel(senderID), ringID, "read", nowMs);
   }
 
   // The other side refused a ring we sent, and said why. The row is marked
@@ -4602,7 +4606,7 @@ export class MeshService {
     const decoded = decodeRingRefused(body);
     if (decoded === null) return;
     const nowMs = Date.now();
-    const channel = `dm:${senderID}`;
+    const channel = dmChannel(senderID);
     useRingStore.getState().recordRefused(senderID, decoded.reason, nowMs);
     const chat = useChatStore.getState();
     chat.setMessageStatus(channel, decoded.ringID, "delivered", nowMs);
@@ -4626,7 +4630,7 @@ export class MeshService {
   // already is one (keys cost nothing to mint), and no chat is opened for it.
   // An unsettled key gets no notice: a session decides which is right.
   private warnOfRefusedSigningKey(peerID: string, refused: Uint8Array): void {
-    const channel = `dm:${peerID}`;
+    const channel = dmChannel(peerID);
     const chat = useChatStore.getState();
     const thread = chat.messages[channel];
     if (thread === undefined || thread.length === 0) return;
@@ -4996,7 +5000,7 @@ export class MeshService {
   // our Nostr key, and hold keys to seal to.
   private isCorrespondent(peerID: string): boolean {
     if (useContactsStore.getState().contacts[peerID] !== undefined) return true;
-    const rows = useChatStore.getState().messages[`dm:${peerID}`] ?? [];
+    const rows = useChatStore.getState().messages[dmChannel(peerID)] ?? [];
     return rows.some((m) => m.isSystem !== true);
   }
 
@@ -5005,7 +5009,7 @@ export class MeshService {
     if (useContactsStore.getState().contacts[peerID] !== undefined) return true;
     let sent = false;
     let received = false;
-    for (const m of useChatStore.getState().messages[`dm:${peerID}`] ?? []) {
+    for (const m of useChatStore.getState().messages[dmChannel(peerID)] ?? []) {
       if (m.isSystem === true) continue;
       if (m.isMine) sent = true;
       else received = true;
@@ -5178,7 +5182,7 @@ export class MeshService {
   private rememberNostrKey(peerID: string): void {
     const npub = this.npubNamedInSession.get(peerID);
     if (npub === undefined) return;
-    const rows = useChatStore.getState().messages[`dm:${peerID}`] ?? [];
+    const rows = useChatStore.getState().messages[dmChannel(peerID)] ?? [];
     if (!rows.some((m) => m.isSystem !== true)) return;
     useNostrKeysStore.getState().learn(peerID, npub);
   }
@@ -5215,12 +5219,11 @@ export class MeshService {
   // `dm:nostr_` thread folds into theirs, and mail queued for the npub goes to
   // the peer, over the mesh when it reaches them.
   private vouchNostrKey(npub: string, peerID: string): void {
-    const thread = `dm:nostr_${npub}`;
+    const thread = dmChannel(nostrId(npub));
     const chat = useChatStore.getState();
     const split =
       chat.messages[thread] !== undefined || chat.channels.includes(thread);
-    const queued =
-      useOutboxStore.getState().forPeer(`nostr_${npub}`).length > 0;
+    const queued = useOutboxStore.getState().forPeer(nostrId(npub)).length > 0;
     if (this.nostrPubkeyToPeerID.get(npub) === peerID && !split && !queued) {
       return;
     }
@@ -5259,7 +5262,7 @@ export class MeshService {
         payload.type !== NoisePayloadType.AUTHENTICATED_PEER_STATE,
       );
     }
-    const channel = `dm:${senderID}`;
+    const channel = dmChannel(senderID);
 
     // Identity proof. Handled before anything else in this method, because
     // every other branch below is content and this one decides who the content
@@ -5480,7 +5483,7 @@ export class MeshService {
       this.settleProofWaiters(senderID);
     }
 
-    const channel = `dm:${senderID}`;
+    const channel = dmChannel(senderID);
 
     // The decrypted payload is either a message or a receipt (see dm-payload).
     const payload = decodeDmPayload(plaintext);
@@ -5569,7 +5572,7 @@ export class MeshService {
   sendReadReceipts(peerID: string): void {
     // Read now, on screen or from a notification, so the messages' timers
     // start (utils/message-expiry).
-    useChatStore.getState().markSeen(`dm:${peerID}`, Date.now());
+    useChatStore.getState().markSeen(dmChannel(peerID), Date.now());
     const nostrPubkey = this.receiptNostrPubkey(peerID);
 
     // A message read after its sender left range has no mesh route for its
@@ -5626,19 +5629,19 @@ export class MeshService {
   // `nostr_` and their pubkey (see the gift-wrap inbox).
   private dropReadAcksOfClosedThreads(channels: readonly string[]): void {
     const open = new Set(channels);
-    this.pendingReadAcks.retain((peerID) => open.has(`dm:${peerID}`));
-    this.unroutedReadAcks.retain((peerID) => open.has(`dm:${peerID}`));
+    this.pendingReadAcks.retain((peerID) => open.has(dmChannel(peerID)));
+    this.unroutedReadAcks.retain((peerID) => open.has(dmChannel(peerID)));
     this.pendingNostrReadAcks.retain((pubkey) => {
       const peerID = this.nostrPubkeyToPeerID.get(pubkey);
       return (
-        open.has(`dm:nostr_${pubkey}`) ||
-        (peerID !== undefined && open.has(`dm:${peerID}`))
+        open.has(dmChannel(nostrId(pubkey))) ||
+        (peerID !== undefined && open.has(dmChannel(peerID)))
       );
     });
     // A geo DM may have been folded into its sender's durable thread.
     const chat = useChatStore.getState();
     this.geoChannels?.retainGeoReadReceipts((pubkey) =>
-      open.has(chat.resolveChannel(`dm:nostr_${pubkey}`)),
+      open.has(chat.resolveChannel(dmChannel(nostrId(pubkey)))),
     );
   }
 
@@ -5670,8 +5673,8 @@ export class MeshService {
   // either by the sender's Nostr pubkey (nostr_... thread) or by a real peerID
   // whose contact, or session, gave us an npub.
   private receiptNostrPubkey(peerID: string): string | undefined {
-    return peerID.startsWith("nostr_")
-      ? peerID.slice("nostr_".length)
+    return isNostrId(peerID)
+      ? peerID.slice(NOSTR_ID_PREFIX.length)
       : this.nostrAddressFor(peerID);
   }
 
@@ -5702,8 +5705,8 @@ export class MeshService {
     const { messages, unreadCounts } = useChatStore.getState();
     const blocked = useBlockedStore.getState();
     for (const [channel, count] of Object.entries(unreadCounts)) {
-      if (count <= 0 || !channel.startsWith("dm:")) continue;
-      const key = channel.slice("dm:".length);
+      if (count <= 0 || !isDmChannel(channel)) continue;
+      const key = peerIDOfDm(channel);
       if (blocked.isBlocked(key)) continue;
       // The count covers the newest rows not ours, system lines included.
       const unread = (messages[channel] ?? [])
@@ -5711,13 +5714,13 @@ export class MeshService {
         .slice(-count)
         .filter((m) => m.isSystem !== true && m.ring !== true);
       for (const m of unread) {
-        if (!key.startsWith("nostr_")) {
+        if (!isNostrId(key)) {
           this.pendingReadAcks.add(key, m.id);
           continue;
         }
         // The inbox it arrived on decides, not the thread: one sender may
         // write to our main identity and a cell's in the same thread.
-        const pubkey = key.slice("nostr_".length);
+        const pubkey = key.slice(NOSTR_ID_PREFIX.length);
         if (m.viaGeohash !== undefined) {
           this.geoChannels?.oweGeoReadReceipt(pubkey, m.id);
         } else {
@@ -6413,7 +6416,7 @@ export class MeshService {
       if (this.openedCourierIDs.has(pm.messageID)) return;
       this.openedCourierIDs.add(pm.messageID);
 
-      const channel = `dm:${fromPeerID}`;
+      const channel = dmChannel(fromPeerID);
       // Only a row the user can open may bring a deleted thread back.
       const held =
         !this.receiveTimerChange(fromPeerID, pm.timer) &&
@@ -6764,7 +6767,7 @@ export class MeshService {
     // Groups and DMs are joined rooms too, and never travel as plaintext
     // channel messages, so a public message naming one is a forgery aimed at a
     // thread the UI shows as encrypted. Dropped by name, whatever else holds.
-    if (channel.startsWith("group:") || channel.startsWith("dm:")) return;
+    if (isGroupChannel(channel) || isDmChannel(channel)) return;
     // A private channel only takes sealed messages. A plaintext one under its
     // name would show beneath the encryption lock, from anyone in range.
     if (useChatStore.getState().channelKeys[channel] !== undefined) return;
@@ -7143,11 +7146,11 @@ export class MeshService {
     const peerID = exchange?.theirPeerID;
     if (peerID === undefined || exchange?.sentMine !== true) return;
 
-    const to = `dm:${peerID}`;
+    const to = dmChannel(peerID);
     chat.addChannel(to);
     // Carries the history over rather than stranding it in a thread that has
     // stopped working.
-    chat.mergeChannel(`dm:nostr_${pubkey}`, to);
+    chat.mergeChannel(dmChannel(nostrId(pubkey)), to);
     // Not the thread their durable key may have opened: the card names that
     // key, it does not prove it. See bindNostrPubkey.
     chat.addMessage({
@@ -7248,8 +7251,8 @@ export class MeshService {
       id: `card-${senderPubkey}`,
       // Resolved for the same reason handleGeoDm resolves: this thread may
       // already have been folded away by an exchange that completed first.
-      channel: chat.resolveChannel(`dm:nostr_${senderPubkey}`),
-      senderID: `nostr_${senderPubkey}`,
+      channel: chat.resolveChannel(dmChannel(nostrId(senderPubkey))),
+      senderID: nostrId(senderPubkey),
       senderNickname: decoded.nickname,
       // Resolved once: the line records who sent the card at the time, so a
       // later nickname change must not rewrite history.
@@ -8720,9 +8723,7 @@ export class MeshService {
         id,
         direction: "receive",
         channel,
-        peerLabel: channel.startsWith("dm:")
-          ? resolveDisplayName(senderHex)
-          : "",
+        peerLabel: isDmChannel(channel) ? resolveDisplayName(senderHex) : "",
         // Real type/name are unknown until the file's TLV decodes on completion.
         type: "document",
         name: t("notif.incoming_file"),
@@ -8747,7 +8748,7 @@ export class MeshService {
     const toUs =
       !broadcast && isForMe(fragment, hexToBytes(this.identity.peerID));
     if (p.originalType === PacketType.FILE_TRANSFER) {
-      if (toUs) return `dm:${senderHex}`;
+      if (toUs) return dmChannel(senderHex);
       if (!broadcast) return null;
       const joined = useChatStore.getState().channels.includes(BRIDGE_CHANNEL);
       return joined ? BRIDGE_CHANNEL : null;
@@ -8759,7 +8760,7 @@ export class MeshService {
       p.total * FRAG_DATA_SIZE > SEALED_FILE_CARD_MIN_BYTES &&
       this.registry.sessionFor(senderHex) !== undefined
     ) {
-      return `dm:${senderHex}`;
+      return dmChannel(senderHex);
     }
     return null;
   }
@@ -8967,12 +8968,12 @@ export class MeshService {
     // send still naming it (one held for undo across a card exchange, say)
     // goes to them: the cell that let it leave pseudonymously is gone, and
     // our main identity must never write to a cell key.
-    if (recipientPeerID.startsWith("nostr_")) {
+    if (isNostrId(recipientPeerID)) {
       const folded = useChatStore
         .getState()
-        .resolveChannel(`dm:${recipientPeerID}`);
-      if (folded !== `dm:${recipientPeerID}`) {
-        return this.sendDm(folded.slice("dm:".length), text, msgID);
+        .resolveChannel(dmChannel(recipientPeerID));
+      if (folded !== dmChannel(recipientPeerID)) {
+        return this.sendDm(peerIDOfDm(folded), text, msgID);
       }
     }
 
@@ -8983,10 +8984,10 @@ export class MeshService {
     this.enqueueOutbox({
       id: msgID,
       recipientPeerID,
-      channel: `dm:${recipientPeerID}`,
+      channel: dmChannel(recipientPeerID),
       text,
       createdAtMs: Date.now(),
-      timerMs: this.rowTimerMs(`dm:${recipientPeerID}`, msgID),
+      timerMs: this.rowTimerMs(dmChannel(recipientPeerID), msgID),
     });
 
     // A Nostr-only correspondent (we've never heard their ANNOUNCE, so we have
@@ -8994,7 +8995,7 @@ export class MeshService {
     // same transport their message arrived on. With no relay live it waits in
     // the outbox; a Nostr-only peer has no mesh key, so nothing can courier
     // it: it is queued, not carried.
-    if (recipientPeerID.startsWith("nostr_")) {
+    if (isNostrId(recipientPeerID)) {
       return this.sendToNostrPeer(recipientPeerID, msgID, text)
         ? "sent-nostr"
         : "queued";
@@ -9029,7 +9030,7 @@ export class MeshService {
     msgID: string,
     text: string,
   ): boolean {
-    const pubkey = recipientPeerID.slice("nostr_".length);
+    const pubkey = recipientPeerID.slice(NOSTR_ID_PREFIX.length);
     const geohash = useChatStore.getState().geoDmCells[pubkey];
     if (geohash === undefined) return this.publishNostrDm(pubkey, msgID, text);
     const sent =
@@ -9390,8 +9391,8 @@ export class MeshService {
     meta: AttachmentMeta,
     onOutcome?: SendOutcome,
   ): boolean {
-    if (channel.startsWith("dm:")) {
-      const peerID = channel.slice(3);
+    if (isDmChannel(channel)) {
+      const peerID = peerIDOfDm(channel);
       if (!this.links.hasPeer(peerID)) return false;
       if (this.registry.get(peerID)?.session === undefined) {
         this.ensureNoiseSession(peerID);
@@ -9411,18 +9412,17 @@ export class MeshService {
   // voice note whenever relays are a route. Never in a location DM.
   sendsMediaRemotely(channel: string, type: AttachmentMeta["type"]): boolean {
     if (!this.internetTransportAllowed()) return false;
-    if (channel.startsWith("group:")) {
+    if (isGroupChannel(channel)) {
       return (
         type === "voice" &&
-        useGroupStore.getState().get(channel.slice("group:".length)) !==
-          undefined
+        useGroupStore.getState().get(groupIDOf(channel)) !== undefined
       );
     }
-    if (!channel.startsWith("dm:") || channel.startsWith("dm:nostr_")) {
+    if (!isDmChannel(channel) || isNostrDmChannel(channel)) {
       return false;
     }
     if (type !== "image" && type !== "voice") return false;
-    const peerID = channel.slice(3);
+    const peerID = peerIDOfDm(channel);
     return (
       !this.links.hasPeer(peerID) && this.nostrAddressFor(peerID) !== undefined
     );
@@ -9616,7 +9616,7 @@ export class MeshService {
     this.nostrPubkeyToPeerID.set(nostrPubkeyHex, peerID);
     useChatStore
       .getState()
-      .mergeChannel(`dm:nostr_${nostrPubkeyHex}`, `dm:${peerID}`);
+      .mergeChannel(dmChannel(nostrId(nostrPubkeyHex)), dmChannel(peerID));
     this.readdressQueuedMail(nostrPubkeyHex, peerID);
   }
 
@@ -9624,12 +9624,12 @@ export class MeshService {
   // in the thread it was folded into.
   private readdressQueuedMail(nostrPubkeyHex: string, peerID: string): void {
     const outbox = useOutboxStore.getState();
-    for (const msg of outbox.forPeer(`nostr_${nostrPubkeyHex}`)) {
+    for (const msg of outbox.forPeer(nostrId(nostrPubkeyHex))) {
       outbox.resolve(msg.id);
       this.enqueueOutbox({
         ...msg,
         recipientPeerID: peerID,
-        channel: `dm:${peerID}`,
+        channel: dmChannel(peerID),
       });
     }
   }
@@ -9690,7 +9690,7 @@ export class MeshService {
   private courierQueuedMail(): void {
     for (const msg of useOutboxStore.getState().pending) {
       const peerID = msg.recipientPeerID;
-      if (peerID.startsWith("nostr_") || this.registry.isReachable(peerID)) {
+      if (isNostrId(peerID) || this.registry.isReachable(peerID)) {
         continue;
       }
       this.sendViaCourier(peerID, msg.text, msg.id);
@@ -9730,7 +9730,7 @@ export class MeshService {
       // still get theirs.
       const overPacket =
         utf8ByteLength(msg.text) > PRIVATE_MESSAGE_MAX_CONTENT_BYTES;
-      if (peerID.startsWith("nostr_")) {
+      if (isNostrId(peerID)) {
         // Relays are the only route to a Nostr-only peer. Not an attempt
         // either way: a relay is not a route that acknowledges, and when none
         // is live the rest of the batch fares the same.
@@ -9868,10 +9868,7 @@ export class MeshService {
       const peerID = msg.recipientPeerID;
       if (due.has(peerID) || !nostrResendDue(msg, now)) continue;
       if (this.registry.isReachable(peerID)) continue;
-      if (
-        !peerID.startsWith("nostr_") &&
-        this.nostrAddressFor(peerID) === undefined
-      ) {
+      if (!isNostrId(peerID) && this.nostrAddressFor(peerID) === undefined) {
         continue;
       }
       due.add(peerID);
@@ -9971,12 +9968,12 @@ export class MeshService {
       for (const [from, to] of Object.entries(
         useChatStore.getState().channelRedirects,
       )) {
-        if (to === `dm:${peerID}` && from.startsWith("dm:nostr_")) {
-          nostrPubs.add(from.slice("dm:nostr_".length));
+        if (to === dmChannel(peerID) && isNostrDmChannel(from)) {
+          nostrPubs.add(peerIDOfDm(from).slice(NOSTR_ID_PREFIX.length));
         }
       }
       for (const nostrPub of nostrPubs) {
-        blocked.blockAlias(`nostr_${nostrPub}`, peerID);
+        blocked.blockAlias(nostrId(nostrPub), peerID);
       }
       this.gossip.forgetMessagesFrom(peerID);
       // The registry forgets a peer out of range, and a block is often made
@@ -10346,7 +10343,7 @@ export class MeshService {
           // a peerID, and sendDm could never resolve a route for it. `nostr_`
           // keeps it unambiguous and routable, and an in-person scan folds the
           // thread into theirs (bindNostrPubkey).
-          const nostrKey = `nostr_${dm.senderPubkey}`;
+          const nostrKey = nostrId(dm.senderPubkey);
           // Blocking has to be honored on the internet path too, otherwise a
           // blocked peer simply switches to Nostr and keeps reaching you (and
           // re-creates the conversation you deleted). Both forms, because the
@@ -10405,7 +10402,7 @@ export class MeshService {
           }
           peerID = this.nostrPubkeyToPeerID.get(dm.senderPubkey);
           const senderKey = peerID ?? nostrKey;
-          const channel = `dm:${senderKey}`;
+          const channel = dmChannel(senderKey);
 
           if (env.type === NoisePayloadType.DELIVERED) {
             useChatStore
@@ -10521,7 +10518,7 @@ export class MeshService {
     if (new TextEncoder().encode(dm.content).length > PLAIN_DM_MAX_BYTES) {
       return;
     }
-    const channel = `dm:${senderKey}`;
+    const channel = dmChannel(senderKey);
     const filed = useChatStore.getState().addMessage({
       id: dm.rumorId,
       channel,

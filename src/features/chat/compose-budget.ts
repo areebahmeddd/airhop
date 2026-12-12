@@ -8,6 +8,7 @@
 import { MAX_CAPTION_BYTES } from "@core/mesh/wire/file-packet";
 import { PRIVATE_MESSAGE_MAX_CONTENT_BYTES } from "@core/mesh/wire/noise-payload";
 import { CHARACTER_BUCKET } from "@core/spam/spam-filter-config";
+import { isDmChannel, isGroupChannel } from "@utils/channel-key";
 import { truncateToUtf8Bytes, utf8ByteLength } from "@utils/utf8-budget";
 
 // Applied on every keystroke, the way the DM composer clamps its draft. The
@@ -20,7 +21,7 @@ import { truncateToUtf8Bytes, utf8ByteLength } from "@utils/utf8-budget";
 export function clampCaption(text: string, channel: string): string {
   return truncateToUtf8Bytes(
     text,
-    channel.startsWith("dm:")
+    isDmChannel(channel)
       ? PRIVATE_MESSAGE_MAX_CONTENT_BYTES
       : MAX_CAPTION_BYTES,
   );
@@ -43,7 +44,7 @@ export function publicCharsLeft(text: string): number {
 // A group or a private channel is sealed to its members, so only a public room
 // is held to the spam filter's limit.
 export function isPublicRoom(channel: string, sealed: boolean): boolean {
-  return !sealed && !channel.startsWith("dm:") && !channel.startsWith("group:");
+  return !sealed && !isDmChannel(channel) && !isGroupChannel(channel);
 }
 
 // Whether a text message can be forwarded into `targetChannel` whole. A
@@ -54,7 +55,7 @@ export function forwardTextFits(
   text: string,
   sealed: boolean,
 ): boolean {
-  if (targetChannel.startsWith("dm:")) {
+  if (isDmChannel(targetChannel)) {
     return utf8ByteLength(text) <= PRIVATE_MESSAGE_MAX_CONTENT_BYTES;
   }
   return !isPublicRoom(targetChannel, sealed) || publicCharsLeft(text) >= 0;

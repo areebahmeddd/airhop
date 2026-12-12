@@ -49,12 +49,15 @@ import {
   useThemeColors,
 } from "@ui/theme";
 import {
+  dmChannel,
+  groupIDOf,
   isGeoChannel,
+  isGroupChannel,
   isManualGeoChannel,
   manualGeohashOf,
 } from "@utils/channel-key";
 import { channelSenderName } from "@utils/peer-display-name";
-import { peerIDToUsername } from "@utils/username";
+import { nostrId, peerIDToUsername } from "@utils/username";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Pressable,
@@ -138,7 +141,7 @@ export default function ChannelInfoSheet({
 
   // Private group (`group:<id>`): its name and roster come from group-store, not
   // the chat-store fields a public/custom channel uses.
-  const isGroup = (channel ?? "").startsWith("group:");
+  const isGroup = isGroupChannel(channel ?? "");
   const groupName = useGroupStore((s) =>
     channel !== null ? s.nameForChannel(channel) : undefined,
   );
@@ -146,8 +149,8 @@ export default function ChannelInfoSheet({
   // this sheet while it is open. A pending invite shows the roster it offers.
   const groupRaw = useGroupStore((s) => {
     const c = channel ?? "";
-    if (!c.startsWith("group:")) return undefined;
-    const gid = c.slice("group:".length);
+    if (!isGroupChannel(c)) return undefined;
+    const gid = groupIDOf(c);
     return (
       s.groups.find((g) => g.groupID === gid) ??
       s.invites.find((i) => i.groupID === gid)
@@ -234,7 +237,7 @@ export default function ChannelInfoSheet({
   // A private group is also end-to-end encrypted (a signed roster + epoch key),
   // just via group-store rather than a chat-store channel key.
   const encrypted = isPrivate || isGroup;
-  const groupIDHex = isGroup ? channel.slice("group:".length) : "";
+  const groupIDHex = isGroup ? groupIDOf(channel) : "";
   const groupMembers = groupRaw?.members ?? [];
   const groupCreatorFp = groupRaw?.creatorFingerprint;
   // Only the creator can add or remove members (matching bitchat).
@@ -394,8 +397,8 @@ export default function ChannelInfoSheet({
     onRemove?: () => void;
   };
   function openDmWith(peerID: string): void {
-    addChannel(`dm:${peerID}`);
-    onNavigateToChannel?.(`dm:${peerID}`);
+    addChannel(dmChannel(peerID));
+    onNavigateToChannel?.(dmChannel(peerID));
     onClose();
   }
   const members: MemberItem[] = isGroup
@@ -416,7 +419,7 @@ export default function ChannelInfoSheet({
           teleported: p.teleported,
           onChat: () => {
             getMeshService()?.openGeoDm(channel, p.pubkey, p.nickname);
-            onNavigateToChannel?.(`dm:nostr_${p.pubkey}`);
+            onNavigateToChannel?.(dmChannel(nostrId(p.pubkey)));
             onClose();
           },
         }))

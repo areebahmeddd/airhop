@@ -22,6 +22,7 @@ import { useChatStore, type ChatMessage } from "@store/chat-store";
 import { useContactsStore } from "@store/contacts-store";
 import { useOutboxStore } from "@store/outbox-store";
 import { normalizeMintUrl, useWalletStore } from "@store/wallet-store";
+import { dmChannel } from "@utils/channel-key";
 import { amountParts } from "@utils/format";
 import { systemRow, txFailure } from "@utils/message-text";
 import { resolveDisplayName } from "@utils/peer-display-name";
@@ -338,7 +339,7 @@ function noteNutzapInThread(
   unit: string,
 ): void {
   const chat = useChatStore.getState();
-  const channel = `dm:${peerID}`;
+  const channel = dmChannel(peerID);
   if (chat.messages[channel] === undefined) return;
   chat.addMessage({
     // Keyed by transaction: two in one millisecond would collide on the clock.
@@ -563,7 +564,7 @@ export function deliverTokenToPeer(params: {
   const service = getMeshService();
   if (!service) return "queued";
 
-  const channel = `dm:${params.peerID}`;
+  const channel = dmChannel(params.peerID);
   const chat = useChatStore.getState();
   chat.addChannel(channel);
   const token = tokenForPeer(params.peerID, params.prepared);
@@ -617,7 +618,9 @@ export function reclaimTokenSend(txId: string): boolean {
   if (!reclaimSend(txId)) return false;
   useOutboxStore.getState().resolve(txId);
   if (peerID !== undefined && peerID.length > 0) {
-    useChatStore.getState().setMessageStatus(`dm:${peerID}`, txId, "reclaimed");
+    useChatStore
+      .getState()
+      .setMessageStatus(dmChannel(peerID), txId, "reclaimed");
   }
   return true;
 }
@@ -643,7 +646,7 @@ export function startReclaimFollow(): void {
       if (!reclaimed.has(tx.id) || tx.status !== "completed") continue;
       const peerID = tx.counterparty;
       if (peerID !== undefined && peerID.length > 0) {
-        useChatStore.getState().markReclaimedPaid(`dm:${peerID}`, tx.id);
+        useChatStore.getState().markReclaimedPaid(dmChannel(peerID), tx.id);
       }
     }
   });

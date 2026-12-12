@@ -26,6 +26,7 @@ import {
 import { useIncomingRingStore } from "@store/incoming-ring-store";
 import { RING_ALERT_DURATION_MS } from "@store/ring-store";
 import { useSettingsStore } from "@store/settings-store";
+import { dmChannel, isDmChannel, peerIDOfDm } from "@utils/channel-key";
 import { channelLabel } from "@utils/conversation-display-name";
 import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
@@ -734,8 +735,8 @@ export async function endRingAlertFor(channel: string): Promise<void> {
   const overlay = useIncomingRingStore.getState();
   if (overlay.current === null) {
     await stopRingAlert();
-  } else if (channel.startsWith("dm:")) {
-    const peerID = channel.slice(3);
+  } else if (isDmChannel(channel)) {
+    const peerID = peerIDOfDm(channel);
     const unowned = overlay.overlays === 0 && overlay.current.peerID === peerID;
     overlay.removeFor(peerID);
     if (unowned) await stopRingAlert();
@@ -769,7 +770,7 @@ export async function raiseRingNotification(
   senderName: string,
   remainingMs = RING_ALERT_DURATION_MS,
 ): Promise<void> {
-  const channel = `dm:${peerID}`;
+  const channel = dmChannel(peerID);
   const { title, body } = ringNotificationContent(
     senderName,
     useSettingsStore.getState().hideNotificationPreviews,

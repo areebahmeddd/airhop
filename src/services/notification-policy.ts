@@ -18,13 +18,17 @@ import {
 import { t, tPlural } from "@i18n";
 import type { ChatAttachment, ChatMessage } from "@store/chat-store";
 import { RING_COOLDOWN_MS, RING_STALENESS_MS } from "@store/ring-store";
-import { isManualGeoChannel } from "@utils/channel-key";
+import {
+  isDmChannel,
+  isGroupChannel,
+  isManualGeoChannel,
+} from "@utils/channel-key";
 import { messagePreviewText } from "@utils/message-preview";
 
 // A DM channel is keyed "dm:<peerID>" (see chat-store). Everything else is a
 // public channel like "#city".
 export function isDirectMessage(channel: string): boolean {
-  return channel.startsWith("dm:");
+  return isDmChannel(channel);
 }
 
 // One-line preview of an attachment, mirroring how WhatsApp/Signal summarize a
@@ -142,11 +146,7 @@ export function offersQuickActions(p: {
   appLockEnabled: boolean;
 }): boolean {
   if (p.hidePreviews || p.appLockEnabled) return false;
-  return (
-    p.channel.startsWith("dm:") ||
-    p.channel.startsWith("group:") ||
-    p.hasChannelKey
-  );
+  return isDmChannel(p.channel) || isGroupChannel(p.channel) || p.hasChannelKey;
 }
 
 // Older public-room messages are replayed history (relay lookback, mesh sync),

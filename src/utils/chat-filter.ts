@@ -2,6 +2,8 @@
 // over facts the caller holds, so both lists filter the same way and the rule
 // is testable without a store.
 
+import { isGroupChannel, peerIDOfDm } from "./channel-key";
+
 export const DM_FILTERS = [
   "all",
   "unread",
@@ -32,8 +34,8 @@ export function dmMatches(
   filter: DmFilter,
   facts: DmFilterFacts,
 ): boolean {
-  const isGroup = channel.startsWith("group:");
-  const peerID = channel.slice("dm:".length);
+  const isGroup = isGroupChannel(channel);
+  const peerID = peerIDOfDm(channel);
   switch (filter) {
     case "all":
       return true;

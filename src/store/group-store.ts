@@ -16,6 +16,7 @@ import {
   type GroupStatePayload,
 } from "@core/mesh/rooms/group-protocol";
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
+import { groupIDOf, isGroupChannel } from "@utils/channel-key";
 import { create } from "zustand";
 import { getStorage } from "./mmkv";
 
@@ -484,8 +485,8 @@ export const useGroupStore = create<GroupState>((set, get) => {
     },
 
     nameForChannel(channel) {
-      if (!channel.startsWith("group:")) return undefined;
-      const id = channel.slice("group:".length);
+      if (!isGroupChannel(channel)) return undefined;
+      const id = groupIDOf(channel);
       return (
         get().groups.find((g) => g.groupID === id)?.name ??
         get().invites.find((i) => i.groupID === id)?.name ??

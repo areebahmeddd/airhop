@@ -5,7 +5,13 @@
 
 import { useChatStore, type ChatMessage } from "@store/chat-store";
 import { usePeerStore } from "@store/peer-store";
-import { isGeoChannel } from "@utils/channel-key";
+import {
+  groupIDOf,
+  isDmChannel,
+  isGeoChannel,
+  isGroupChannel,
+  peerIDOfDm,
+} from "@utils/channel-key";
 import { resolveDisplayName } from "@utils/peer-display-name";
 import { keepAsContact } from "./keep-as-contact";
 import { getMeshService } from "./mesh-service";
@@ -39,8 +45,8 @@ export function transmitMessage(
     fail();
     return;
   }
-  if (msgChannel.startsWith("dm:")) {
-    const dmPeerID = msgChannel.slice(3);
+  if (isDmChannel(msgChannel)) {
+    const dmPeerID = peerIDOfDm(msgChannel);
     // Sending to someone saves them as a contact too, so replying to a DM
     // that started inbound keeps them, not just DMs you initiated.
     keepAsContact(
@@ -62,7 +68,7 @@ export function transmitMessage(
           : "sent",
     );
     if (result === "needs-courier" || result === "queued") notice("queued");
-  } else if (msgChannel.startsWith("group:")) {
+  } else if (isGroupChannel(msgChannel)) {
     // Private group: seal under the epoch key, broadcast it (0x25), and
     // gift-wrap it to each member out of range with a Nostr route.
     //
@@ -71,7 +77,7 @@ export function transmitMessage(
     // delivery receipts on either client, so this tick is all the user gets
     // and it has to be true: a link, or a live relay taking a member's copy.
     const sent = service.sendGroupMessage(
-      msgChannel.slice("group:".length),
+      groupIDOf(msgChannel),
       msg.text,
       msg.id,
     );

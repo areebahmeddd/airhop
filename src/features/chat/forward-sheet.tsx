@@ -29,7 +29,13 @@ import {
   Spacing,
   useThemeColors,
 } from "@ui/theme";
-import { groupChannel, isGeoChannel } from "@utils/channel-key";
+import {
+  groupChannel,
+  isDmChannel,
+  isGeoChannel,
+  isGroupChannel,
+  peerIDOfDm,
+} from "@utils/channel-key";
 import { channelLabel } from "@utils/conversation-display-name";
 import { mediaBlockedReason } from "@utils/media-policy";
 import { resolveDisplayName } from "@utils/peer-display-name";
@@ -79,8 +85,8 @@ type ForwardKind = "channel" | "group" | "location" | "dm";
 // Location rooms by level (#block) and teleported cells alike are Locations:
 // both publish to the area's relays, which "Channels" would not suggest.
 function kindOf(channel: string): ForwardKind {
-  if (channel.startsWith("dm:")) return "dm";
-  if (channel.startsWith("group:")) return "group";
+  if (isDmChannel(channel)) return "dm";
+  if (isGroupChannel(channel)) return "group";
   if (isGeoChannel(channel)) return "location";
   return "channel";
 }
@@ -172,7 +178,7 @@ export default function ForwardSheet({
       return null;
     }
     return t(
-      channel.startsWith("dm:")
+      isDmChannel(channel)
         ? "chat.forward.too_long_for_dm"
         : "chat.forward.too_long_for_public",
     );
@@ -180,7 +186,7 @@ export default function ForwardSheet({
 
   function targetLabel(channel: string): string {
     return kindOf(channel) === "dm"
-      ? resolveDisplayName(channel.slice(3))
+      ? resolveDisplayName(peerIDOfDm(channel))
       : channelLabel(channel);
   }
 
@@ -278,7 +284,7 @@ export default function ForwardSheet({
                         {kind === "dm" ? (
                           <Avatar
                             username={label}
-                            peerID={item.slice(3)}
+                            peerID={peerIDOfDm(item)}
                             size={36}
                           />
                         ) : (

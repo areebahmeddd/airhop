@@ -116,6 +116,7 @@ import {
   txFailureVerbatim,
   type TxFailure,
 } from "@utils/message-text";
+import { nostrId } from "@utils/username";
 import { utf8ByteLength } from "@utils/utf8-budget";
 import { Platform } from "react-native";
 import {
@@ -4908,7 +4909,7 @@ export function startNutzapWatcher(params: {
         // phone announce them.
         const blocked = useBlockedStore
           .getState()
-          .isBlocked(`nostr_${zap.senderPubkey}`);
+          .isBlocked(nostrId(zap.senderPubkey));
         if (amount > 0 && !blocked) {
           params.onRedeemed?.(amount, zap.unit, zap.senderPubkey);
         }

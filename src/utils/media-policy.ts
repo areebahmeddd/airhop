@@ -21,7 +21,12 @@
 
 import { MESH_PUBLIC_CHANNEL } from "@core/router/message-router";
 import { t } from "@i18n";
-import { isGeoChannel } from "./channel-key";
+import {
+  isDmChannel,
+  isGeoChannel,
+  isGroupChannel,
+  isNostrDmChannel,
+} from "./channel-key";
 
 // The public BLE broadcast channel: bitchat's single mesh room, which its UI
 // labels "bluetooth" rather than naming as a channel.
@@ -39,7 +44,7 @@ import { isGeoChannel } from "./channel-key";
 export const BRIDGE_CHANNEL = MESH_PUBLIC_CHANNEL;
 
 export function canSendMedia(channel: string): boolean {
-  if (channel.startsWith("dm:")) return !channel.startsWith("dm:nostr_");
+  if (isDmChannel(channel)) return !isNostrDmChannel(channel);
   return channel === BRIDGE_CHANNEL;
 }
 
@@ -66,8 +71,8 @@ export function notifiesOnScreenshot(
   channel: string,
   hasChannelKey: boolean,
 ): boolean {
-  if (channel.startsWith("dm:")) return true;
-  if (channel.startsWith("group:")) return true;
+  if (isDmChannel(channel)) return true;
+  if (isGroupChannel(channel)) return true;
   return hasChannelKey;
 }
 
@@ -77,7 +82,7 @@ export function notifiesOnScreenshot(
 // null wherever media IS allowed, so a caller can key off this one call.
 export function mediaBlockedReason(channel: string): string | null {
   if (canSendMedia(channel)) return null;
-  if (channel.startsWith("dm:nostr_")) {
+  if (isNostrDmChannel(channel)) {
     return t("media.blocked.nostr_only");
   }
   if (isGeoChannel(channel)) {
@@ -85,7 +90,7 @@ export function mediaBlockedReason(channel: string): string | null {
   }
   // Everything left is private: a `#name` channel or a `group:<id>`.
   return t(
-    channel.startsWith("group:")
+    isGroupChannel(channel)
       ? "media.blocked.private_group"
       : "media.blocked.private_channel",
   );

@@ -6,6 +6,7 @@ import {
   parseReaction,
 } from "@core/mesh/wire/message-interaction";
 import type { CatalogKey, TranslationVars } from "@i18n";
+import { isDmChannel, isNostrDmChannel } from "@utils/channel-key";
 import { chatListOf, hasPinRoom } from "@utils/chat-list";
 import { MAX_CHANNEL_NAME } from "@utils/deep-link";
 import {
@@ -98,7 +99,7 @@ export interface DmChatTimer {
 // Whether a chat keeps a timer of its own: a mesh DM. A location or other
 // Nostr-only chat follows the default on this phone, like a room.
 export function hasOwnTimer(channel: string): boolean {
-  return channel.startsWith("dm:") && !channel.startsWith("dm:nostr_");
+  return isDmChannel(channel) && !isNostrDmChannel(channel);
 }
 
 // Whether `change` replaces `current`: the later one, ties to the higher
@@ -762,7 +763,7 @@ export const useChatStore = create<ChatState>()(
         }
         // The same for a DM the disappearing-messages setting already removed,
         // resent because its DELIVERED never reached the sender.
-        if (msg.channel.startsWith("dm:") && wasExpiredMessage(msg.id)) {
+        if (isDmChannel(msg.channel) && wasExpiredMessage(msg.id)) {
           return false;
         }
         // Decide this before the set() runs: was it already present? Observers
@@ -1039,7 +1040,7 @@ export const useChatStore = create<ChatState>()(
             : { messages, unreadCounts };
         });
         rememberExpiredMessages(
-          removed.filter((m) => m.channel.startsWith("dm:")).map((m) => m.id),
+          removed.filter((m) => isDmChannel(m.channel)).map((m) => m.id),
         );
         notifyRemoved(removed);
         return removed;
@@ -1106,7 +1107,7 @@ export const useChatStore = create<ChatState>()(
           let changed = false;
           for (const [channel, list] of Object.entries(state.messages)) {
             let touched = false;
-            const heldByGossip = !channel.startsWith("dm:");
+            const heldByGossip = !isDmChannel(channel);
             const next = list.map((m) => {
               const stranded =
                 m.status === "sending"

@@ -13,6 +13,7 @@ import {
   Feather,
   type FeatherIconName,
 } from "@react-native-vector-icons/feather/static";
+import { isDmChannel, isGroupChannel, peerIDOfDm } from "@utils/channel-key";
 
 import { getMeshService } from "@services/mesh-service";
 import { useBlockedStore } from "@store/blocked-store";
@@ -128,7 +129,7 @@ const DEBOUNCE_MS = 150;
 
 // The glyph a group carries on the Direct list, and a room's hash otherwise.
 function roomIcon(channel: string): FeatherIconName {
-  return channel.startsWith("group:") ? "users" : "hash";
+  return isGroupChannel(channel) ? "users" : "hash";
 }
 
 interface Props {
@@ -442,7 +443,7 @@ function ChatResultRow({
   colors: ReturnType<typeof useThemeColors>;
   onPress: (channel: string) => void;
 }): React.JSX.Element {
-  const isDM = hit.channel.startsWith("dm:");
+  const isDM = isDmChannel(hit.channel);
   return (
     <Pressable
       style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
@@ -453,7 +454,7 @@ function ChatResultRow({
       {isDM ? (
         <Avatar
           username={hit.displayName}
-          peerID={hit.channel.slice(3)}
+          peerID={peerIDOfDm(hit.channel)}
           size={36}
         />
       ) : (
@@ -541,7 +542,7 @@ function MessageResultRow({
     >
       <View style={styles.channelIcon}>
         <Feather
-          name={hit.channel.startsWith("dm:") ? "user" : roomIcon(hit.channel)}
+          name={isDmChannel(hit.channel) ? "user" : roomIcon(hit.channel)}
           size={16}
           color={colors.textSecondary}
         />

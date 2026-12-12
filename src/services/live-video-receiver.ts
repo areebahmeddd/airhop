@@ -40,6 +40,7 @@ import {
   type ChatMessage,
 } from "@store/chat-store";
 import { useSettingsStore } from "@store/settings-store";
+import { isDmChannel } from "@utils/channel-key";
 import * as FileSystem from "expo-file-system";
 import {
   CACHE_FILE_PREFIX,
@@ -436,7 +437,7 @@ export class LiveVideoReceiver {
     stream.config = config;
     const file = new FileSystem.File(
       FileSystem.Paths.cache,
-      `${stream.channel.startsWith("dm:") ? INCOMING_PRIVATE_FILE_PREFIX : INCOMING_FILE_PREFIX}${String(Date.now())}_${liveVideoFileName(stream.streamID)}`,
+      `${isDmChannel(stream.channel) ? INCOMING_PRIVATE_FILE_PREFIX : INCOMING_FILE_PREFIX}${String(Date.now())}_${liveVideoFileName(stream.streamID)}`,
     );
     stream.recordingPath = file.uri;
     void NativeAirhopVideo?.startRecording(
@@ -455,7 +456,7 @@ export class LiveVideoReceiver {
     if (config === null) return;
     stream.rowAdded = true;
     const chat = useChatStore.getState();
-    if (stream.channel.startsWith("dm:")) chat.addChannel(stream.channel);
+    if (isDmChannel(stream.channel)) chat.addChannel(stream.channel);
     chat.addMessage({
       id: stream.rowID,
       channel: stream.channel,
@@ -558,7 +559,7 @@ export class LiveVideoReceiver {
         // background never returns to the app, where the sweep otherwise runs.
         // Throttled to 12 h.
         sweepMediaIfDue();
-        enforceIncomingQuota(0, stream.channel.startsWith("dm:"));
+        enforceIncomingQuota(0, isDmChannel(stream.channel));
         attachment = {
           type: "video",
           uri: path,
