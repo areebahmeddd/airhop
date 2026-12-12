@@ -64,7 +64,7 @@ describe("chat persistence window", () => {
     });
   }
 
-  test("a burst of messages produces one write, not one per message", () => {
+  it("a burst of messages produces one write, not one per message", () => {
     for (let i = 0; i < 20; i++) say(`msg-${String(i)}`);
     // Nothing on disk yet: the window is still open.
     expect(readFile()).not.toContain("msg-19");
@@ -77,7 +77,7 @@ describe("chat persistence window", () => {
 
   // The encode is the expensive half, and zustand hands the store over on
   // every set(), so a throttle that only delays the disk write saves nothing.
-  test("a burst encodes the store once, when the window closes", () => {
+  it("a burst encodes the store once, when the window closes", () => {
     const encode = jest.spyOn(JSON, "stringify");
     const storeEncodes = (): number =>
       encode.mock.calls.filter(
@@ -94,7 +94,7 @@ describe("chat persistence window", () => {
     }
   });
 
-  test("flush forces the window shut, for backgrounding", () => {
+  it("flush forces the window shut, for backgrounding", () => {
     say("about to background");
     expect(readFile()).not.toContain("about to background");
     flushChatPersistence();
@@ -103,14 +103,14 @@ describe("chat persistence window", () => {
 
   // The panic-wipe primitive. Without it a wipe can complete while a write
   // holding the wiped plaintext is still armed.
-  test("drop throws the window away without writing it", () => {
+  it("drop throws the window away without writing it", () => {
     say("the meeting is at four");
     dropPendingChatPersistence();
     jest.advanceTimersByTime(5_000);
     expect(readFile()).not.toContain("the meeting is at four");
   });
 
-  test("dropping once does not stop later writes from persisting", () => {
+  it("dropping once does not stop later writes from persisting", () => {
     say("discarded");
     dropPendingChatPersistence();
     say("kept");
@@ -118,7 +118,7 @@ describe("chat persistence window", () => {
     expect(readFile()).toContain("kept");
   });
 
-  test("a message rewrites its own thread and leaves the others alone", () => {
+  it("a message rewrites its own thread and leaves the others alone", () => {
     say("first");
     useChatStore
       .getState()
@@ -137,13 +137,13 @@ describe("chat persistence window", () => {
     }
   });
 
-  test("the state blob carries no messages", () => {
+  it("the state blob carries no messages", () => {
     say("kept apart");
     jest.advanceTimersByTime(500);
     expect(file().getString("airhop-chat")).not.toContain("kept apart");
   });
 
-  test("clearing a thread removes its key", () => {
+  it("clearing a thread removes its key", () => {
     say("gone soon");
     jest.advanceTimersByTime(500);
     useChatStore.getState().removeChannel("#bluetooth");
@@ -151,7 +151,7 @@ describe("chat persistence window", () => {
     expect(file().getString("messages:#bluetooth")).toBeUndefined();
   });
 
-  test("threads come back on rehydrate", async () => {
+  it("threads come back on rehydrate", async () => {
     say("survives a relaunch");
     jest.advanceTimersByTime(500);
     useChatStore.setState({ messages: {} });
@@ -162,7 +162,7 @@ describe("chat persistence window", () => {
     );
   });
 
-  test("an unreadable thread costs only that thread", async () => {
+  it("an unreadable thread costs only that thread", async () => {
     say("intact");
     jest.advanceTimersByTime(500);
     file().set("messages:#broken", "{not json");
@@ -175,7 +175,7 @@ describe("chat persistence window", () => {
     expect(file().getString("messages:#object")).toBeUndefined();
   });
 
-  test("threads with no state beside them are discarded", async () => {
+  it("threads with no state beside them are discarded", async () => {
     say("orphaned");
     jest.advanceTimersByTime(500);
     file().remove("airhop-chat");

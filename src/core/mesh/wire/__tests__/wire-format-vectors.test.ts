@@ -325,7 +325,7 @@ describe("announcementPacket", () => {
 describe("authenticatedPeerStatePacket", () => {
   const v = vectors.authenticatedPeerStatePacket;
 
-  test("encodes", () => {
+  test("encodes to the vector bytes", () => {
     const ours = encodePeerStatePacket({
       capabilities: v.capabilitiesRawValue,
       signingPubKey: hexToBytes(v.signingPublicKey),
@@ -333,7 +333,7 @@ describe("authenticatedPeerStatePacket", () => {
     expect(hex(ours)).toBe(v.encodedHex);
   });
 
-  test("decodes", () => {
+  test("decodes the vector capabilities and signing key", () => {
     const d = decodePeerStatePacket(hexToBytes(v.encodedHex));
     expect(d?.capabilities).toBe(v.capabilitiesRawValue);
     expect(hex(d?.signingPubKey)).toBe(v.signingPublicKey);
@@ -343,7 +343,7 @@ describe("authenticatedPeerStatePacket", () => {
 describe("filePacket", () => {
   const v = vectors.filePacket;
 
-  test("encodes", () => {
+  test("encodes to the vector bytes", () => {
     const ours = encodeFilePacket({
       fileName: v.fileName,
       mimeType: v.mimeType,
@@ -352,7 +352,7 @@ describe("filePacket", () => {
     expect(hex(ours)).toBe(v.encodedHex);
   });
 
-  test("decodes", () => {
+  test("decodes the vector name, type and content", () => {
     const d = decodeFilePacket(hexToBytes(v.encodedHex));
     expect(d?.fileName).toBe(v.fileName);
     expect(d?.mimeType).toBe(v.mimeType);
@@ -404,13 +404,13 @@ describe("peerID", () => {
 describe("privateMessagePacket", () => {
   const v = vectors.privateMessagePacket;
 
-  test("encodes", () => {
+  test("encodes to the vector bytes", () => {
     expect(hex(encodePrivateMessagePacket(v.messageID, v.content))).toBe(
       v.encodedHex,
     );
   });
 
-  test("decodes", () => {
+  test("decodes the vector message ID and content", () => {
     expect(decodePrivateMessagePacket(hexToBytes(v.encodedHex))).toEqual({
       messageID: v.messageID,
       content: v.content,

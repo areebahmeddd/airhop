@@ -175,7 +175,7 @@ describe("noise-payload", () => {
 // round trip through our own encoder, because a round trip agrees with itself
 // whatever it produces.
 describe("the courier envelope plaintext", () => {
-  test("is a typed private message, byte for byte", () => {
+  it("is a typed private message, byte for byte", () => {
     const sealed = encodeNoisePrivateMessage("id1", "hi");
     expect(sealed).not.toBeNull();
 
@@ -189,7 +189,7 @@ describe("the courier envelope plaintext", () => {
     expect(hex(sealed as Uint8Array)).toBe("01" + "000369643101026869");
   });
 
-  test("refuses content no bitchat peer could encode either", () => {
+  it("refuses content no bitchat peer could encode either", () => {
     // Both sides cap a private message at 255 BYTES, not characters, and both
     // return nothing rather than truncating. sendViaCourier turns that into a
     // refusal, so the message stays queued instead of being sealed into
@@ -204,7 +204,7 @@ describe("the courier envelope plaintext", () => {
     ).not.toBeNull();
   });
 
-  test("rejects a truncated packet rather than half-reading it", () => {
+  it("rejects a truncated packet rather than half-reading it", () => {
     const sealed = encodeNoisePrivateMessage("id1", "hi") as Uint8Array;
     const typed = decodeNoisePayload(sealed.slice(0, sealed.length - 1));
     expect(

@@ -129,7 +129,7 @@ describe("clearAll", () => {
   });
 });
 
-test("counts overlays in and out, and a wipe keeps the count", () => {
+it("counts overlays in and out, and a wipe keeps the count", () => {
   const detach = useIncomingRingStore.getState().attachOverlay();
   const second = useIncomingRingStore.getState().attachOverlay();
   expect(useIncomingRingStore.getState().overlays).toBe(2);

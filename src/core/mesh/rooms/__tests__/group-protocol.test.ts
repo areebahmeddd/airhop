@@ -225,13 +225,13 @@ describe("groupStateAction", () => {
     epoch,
   });
 
-  test("a first-contact invite that includes us is applied", () => {
+  it("a first-contact invite that includes us is applied", () => {
     expect(
       groupStateAction(state(CREATOR, [CREATOR, ME]), { myFingerprint: ME }),
     ).toBe("apply");
   });
 
-  test("a new epoch from the same creator is applied", () => {
+  it("a new epoch from the same creator is applied", () => {
     expect(
       groupStateAction(state(CREATOR, [CREATOR, ME]), {
         heldCreatorFingerprint: CREATOR,
@@ -240,7 +240,7 @@ describe("groupStateAction", () => {
     ).toBe("apply");
   });
 
-  test("the real creator dropping us from the roster is a removal", () => {
+  it("the real creator dropping us from the roster is a removal", () => {
     expect(
       groupStateAction(state(CREATOR, [CREATOR]), {
         heldCreatorFingerprint: CREATOR,
@@ -249,7 +249,7 @@ describe("groupStateAction", () => {
     ).toBe("remove");
   });
 
-  test("an attacker naming themselves creator cannot replace the roster", () => {
+  it("an attacker naming themselves creator cannot replace the roster", () => {
     expect(
       groupStateAction(state(ATTACKER, [ATTACKER, ME]), {
         heldCreatorFingerprint: CREATOR,
@@ -261,7 +261,7 @@ describe("groupStateAction", () => {
   // A roster we were never in, for a group we do not hold, is somebody else's
   // group rather than an eviction. The removal branch stays reachable only with
   // a held group.
-  test("a roster for a group we do not hold is refused, not removed", () => {
+  it("a roster for a group we do not hold is refused, not removed", () => {
     expect(
       groupStateAction(state(CREATOR, [CREATOR]), { myFingerprint: ME }),
     ).toBe("reject");
@@ -269,7 +269,7 @@ describe("groupStateAction", () => {
 
   // Same fingerprint, different key: the fingerprint is a hash of the Noise
   // key, but the roster pairs it with a signing key the state itself supplies.
-  test("a state whose creator signs with another key is refused", () => {
+  it("a state whose creator signs with another key is refused", () => {
     expect(
       groupStateAction(state(CREATOR, [CREATOR, ME]), {
         heldCreatorFingerprint: CREATOR,
@@ -280,7 +280,7 @@ describe("groupStateAction", () => {
   });
 
   // An old state from the real creator, replayed, must not re-run a removal.
-  test("a stale epoch is refused before the removal branch", () => {
+  it("a stale epoch is refused before the removal branch", () => {
     expect(
       groupStateAction(state(CREATOR, [CREATOR], 1), {
         heldCreatorFingerprint: CREATOR,
@@ -290,7 +290,7 @@ describe("groupStateAction", () => {
     ).toBe("reject");
   });
 
-  test("the creator check runs before the roster check", () => {
+  it("the creator check runs before the roster check", () => {
     // Same input differing only in the held creator. If the roster check ran
     // first, both of these would come back "remove".
     const hostile = state(ATTACKER, [ATTACKER]);
@@ -324,19 +324,19 @@ describe("groupStateAction", () => {
       key,
     });
 
-    test("the smaller key replaces the held one", () => {
+    it("the smaller key replaces the held one", () => {
       expect(groupStateAction(at2(low), ctx(high))).toBe("apply");
     });
 
-    test("the larger key is refused", () => {
+    it("the larger key is refused", () => {
       expect(groupStateAction(at2(high), ctx(low))).toBe("reject");
     });
 
-    test("the same key is applied again", () => {
+    it("the same key is applied again", () => {
       expect(groupStateAction(at2(low), ctx(low))).toBe("apply");
     });
 
-    test("a newer epoch is applied whatever its key", () => {
+    it("a newer epoch is applied whatever its key", () => {
       expect(
         groupStateAction(
           { ...state(CREATOR, [CREATOR, ME], 3), key: high },

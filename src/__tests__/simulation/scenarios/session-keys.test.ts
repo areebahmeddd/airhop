@@ -1022,7 +1022,7 @@ test("SK10c a timer change that expired unsent goes again when the peer is back"
     await waitFor(s.world, () => chatTimer(bob, alice) === 7 * DAY_MS, 60_000),
   );
   s.check(
-    "and his acknowledgement settles it on alice's phone",
+    "and his acknowledgment settles it on alice's phone",
     await waitFor(s.world, () => !pendingTimer(), 30_000),
   );
   s.expectNone("process health", noCrashes([alice, bob]));

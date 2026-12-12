@@ -436,13 +436,13 @@ describe("relayDecision", () => {
 
   const DEGREES = [0, 2, 3, 5, 6, 10];
 
-  test.each(DEGREES)("announce and urgent board post at degree %i", (deg) => {
+  it.each(DEGREES)("announce and urgent board post at degree %i", (deg) => {
     const ttl = deg >= 6 ? 4 : 6;
     expectRelay(pkt(PacketType.ANNOUNCE), deg, ttl, jitterFor(deg));
     expectRelay(boardPost(true), deg, ttl, jitterFor(deg));
   });
 
-  test.each(DEGREES)(
+  it.each(DEGREES)(
     "public message and plain board post at degree %i",
     (deg) => {
       const ttl = deg >= 6 ? 4 : deg <= 2 ? 6 : 5;
@@ -459,30 +459,27 @@ describe("relayDecision", () => {
     },
   );
 
-  test.each(DEGREES)(
-    "directed types relay at full depth at degree %i",
-    (deg) => {
-      for (const type of [
-        PacketType.NOISE_ENCRYPTED,
-        PacketType.COURIER_ENV,
-        PacketType.PING,
-        PacketType.PONG,
-        PacketType.NOSTR_CARRIER,
-        PacketType.FRAGMENT,
-      ]) {
-        expectRelay(pkt(type, { to: OTHER }), deg, 6, DIRECTED);
-      }
-      expectRelay(
-        pkt(PacketType.NOISE_HANDSHAKE, { to: OTHER }),
-        deg,
-        6,
-        HANDSHAKE,
-      );
-      expectRelay(pkt(PacketType.NOISE_HANDSHAKE), deg, 6, HANDSHAKE);
-    },
-  );
+  it.each(DEGREES)("directed types relay at full depth at degree %i", (deg) => {
+    for (const type of [
+      PacketType.NOISE_ENCRYPTED,
+      PacketType.COURIER_ENV,
+      PacketType.PING,
+      PacketType.PONG,
+      PacketType.NOSTR_CARRIER,
+      PacketType.FRAGMENT,
+    ]) {
+      expectRelay(pkt(type, { to: OTHER }), deg, 6, DIRECTED);
+    }
+    expectRelay(
+      pkt(PacketType.NOISE_HANDSHAKE, { to: OTHER }),
+      deg,
+      6,
+      HANDSHAKE,
+    );
+    expectRelay(pkt(PacketType.NOISE_HANDSHAKE), deg, 6, HANDSHAKE);
+  });
 
-  test.each(DEGREES)(
+  it.each(DEGREES)(
     "broadcast fragments, voice and video at degree %i",
     (deg) => {
       const ttl = deg >= 6 ? 4 : 6;
@@ -494,7 +491,7 @@ describe("relayDecision", () => {
 
   // A recipient only makes these types directed; broadcast, they are clamped
   // like anything else, and a recipient on another type changes nothing.
-  test("direction is by type as well as recipient", () => {
+  it("direction is by type as well as recipient", () => {
     expectRelay(pkt(PacketType.NOISE_ENCRYPTED), 10, 4, JITTER.crowded);
     expectRelay(pkt(PacketType.NOSTR_CARRIER), 3, 5, JITTER.mid);
     expectRelay(
@@ -508,7 +505,7 @@ describe("relayDecision", () => {
     expectRelay(pkt(PacketType.FRAGMENT, { to: ff }), 10, 4, STREAM);
   });
 
-  test.each(DEGREES)("never relayed at degree %i", (deg) => {
+  it.each(DEGREES)("never relayed at degree %i", (deg) => {
     expectRelay(pkt(PacketType.REQUEST_SYNC), deg, null);
     expectRelay(pkt(PacketType.REQUEST_SYNC, { to: OTHER }), deg, null);
     // Ours, whoever sent it, and addressed to us.
@@ -530,7 +527,7 @@ describe("relayDecision", () => {
     );
   });
 
-  test("an inflated TTL is capped at 7, a low one is kept", () => {
+  it("an inflated TTL is capped at 7, a low one is kept", () => {
     expectRelay(pkt(PacketType.CHANNEL_MSG, { ttl: 255 }), 0, 6, JITTER.sparse);
     expectRelay(
       pkt(PacketType.NOISE_ENCRYPTED, { ttl: 255, to: OTHER }),
@@ -542,7 +539,7 @@ describe("relayDecision", () => {
     expectRelay(pkt(PacketType.CHANNEL_MSG, { ttl: 2 }), 4, 1, JITTER.mid);
   });
 
-  test("relayLimit is the ceiling the clamp applies", () => {
+  it("relayLimit is the ceiling the clamp applies", () => {
     expect(relayLimit(PacketType.CHANNEL_MSG, false, 0)).toBe(7);
     expect(relayLimit(PacketType.CHANNEL_MSG, false, 4)).toBe(6);
     expect(relayLimit(PacketType.BOARD_POST, true, 4)).toBe(7);
