@@ -89,8 +89,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
                 the phone loses it. That is the trade for having nothing to seize or subpoena.
               </li>
             </ul>
-            Desktop, browser, terminal, and watch clients are planned. The{" "}
-            <TextLink href={REPO_LINKS.roadmapDoc}>roadmap</TextLink> tracks what is next.
+            The <TextLink href={REPO_LINKS.roadmapDoc}>roadmap</TextLink> tracks what is next.
           </>
         ),
       },

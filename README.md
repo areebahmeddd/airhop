@@ -38,7 +38,7 @@
 
 <br />
 
-Airhop is an iOS + Android app (macOS and Windows coming soon) for encrypted peer-to-peer communication over [Bluetooth mesh](https://en.wikipedia.org/wiki/Mesh_networking) networks, with [Nostr](https://nostr.org) internet bridging. **Our mission is to keep people connected during natural disasters, internet blackouts, mass protests, or any situation where networks are unavailable, surveilled, or shut down.**
+Airhop is an iOS + Android app for encrypted peer-to-peer communication over [Bluetooth mesh](https://en.wikipedia.org/wiki/Mesh_networking) networks, with [Nostr](https://nostr.org) internet bridging. **Our mission is to keep people connected during natural disasters, internet blackouts, mass protests, or any situation where networks are unavailable, surveilled, or shut down.**
 
 I built this at a 24-hour hackathon (July 2026) during my final year of undergrad, on top of the foundation of [bitchat](https://bitchat.free). It uses the same [BLE wire protocol](docs/spec/PROTOCOLS.md) and [service UUIDs](docs/spec/PROTOCOLS.md#1-ble-identifiers), so phones running Airhop discover and join the same mesh as nearby phones running bitchat, relay messages, and exchange DMs with zero setup. It also adds:
 
@@ -154,19 +154,19 @@ Offline and private messengers generally fall into three categories:
 
 Airhop belongs to the third category and extends it with a Nostr-based internet layer for long-distance communication when connectivity is available. The table follows that order.
 
-| Project                                | Transport                              | Encryption                | Works offline | Hardware-free | Open source | Platforms                       |
-| -------------------------------------- | -------------------------------------- | ------------------------- | ------------- | ------------- | ----------- | ------------------------------- |
-| [Signal](https://signal.org)           | Centralized servers                    | Signal protocol           | ❌            | ✅            | ✅          | iOS, Android, Desktop           |
-| [Threema](https://threema.ch)          | Centralized servers                    | NaCl + Ibex               | ❌            | ✅            | ⚠️          | iOS, Android, Desktop           |
-| [Session](https://getsession.org)      | Onion routing (service nodes)          | Session protocol          | ❌            | ✅            | ✅          | iOS, Android, Desktop           |
-| [White Noise](https://whitenoise.chat) | Nostr relays                           | MLS (Marmot)              | ❌            | ✅            | ✅          | iOS, Android                    |
-| [Meshtastic](https://meshtastic.org)   | LoRa radio                             | AES-256 + Curve25519 PKI  | ✅            | ❌            | ✅          | iOS, Android, Web + hardware    |
-| [goTenna](https://gotenna.com)         | Proprietary sub-GHz radio              | AES-256 + ECC-384 PKI     | ✅            | ❌            | ❌          | iOS, Android + hardware         |
-| [Bridgefy](https://bridgefy.me)        | Bluetooth + Wi-Fi                      | Signal (libsignal)        | ✅            | ✅            | ❌          | iOS, Android                    |
-| [Berty](https://berty.tech)            | Bluetooth + mDNS                       | Scuttlebutt + Ratchet     | ✅            | ✅            | ✅          | iOS, Android                    |
-| [Briar](https://briarproject.org)      | Bluetooth + Wi-Fi + Tor                | Bramble                   | ✅            | ✅            | ✅          | Android, Desktop                |
-| [bitchat](https://bitchat.free)        | Bluetooth + Nostr + Tor                | Noise XX                  | ✅            | ✅            | ✅          | iOS, Android                    |
-| [Airhop](https://airhop.1mindlabs.org) | Bluetooth + Nostr + mDNS + Wi-Fi + Tor | Noise XX + Double Ratchet | ✅            | ✅            | ✅          | iOS, Android, Desktop, Web, CLI |
+| Project                                | Transport                              | Encryption                | Works offline | Hardware-free | Open source | Platforms                    |
+| -------------------------------------- | -------------------------------------- | ------------------------- | ------------- | ------------- | ----------- | ---------------------------- |
+| [Signal](https://signal.org)           | Centralized servers                    | Signal protocol           | ❌            | ✅            | ✅          | iOS, Android, Desktop        |
+| [Threema](https://threema.ch)          | Centralized servers                    | NaCl + Ibex               | ❌            | ✅            | ⚠️          | iOS, Android, Desktop        |
+| [Session](https://getsession.org)      | Onion routing (service nodes)          | Session protocol          | ❌            | ✅            | ✅          | iOS, Android, Desktop        |
+| [White Noise](https://whitenoise.chat) | Nostr relays                           | MLS (Marmot)              | ❌            | ✅            | ✅          | iOS, Android                 |
+| [Meshtastic](https://meshtastic.org)   | LoRa radio                             | AES-256 + Curve25519 PKI  | ✅            | ❌            | ✅          | iOS, Android, Web + hardware |
+| [goTenna](https://gotenna.com)         | Proprietary sub-GHz radio              | AES-256 + ECC-384 PKI     | ✅            | ❌            | ❌          | iOS, Android + hardware      |
+| [Bridgefy](https://bridgefy.me)        | Bluetooth + Wi-Fi                      | Signal (libsignal)        | ✅            | ✅            | ❌          | iOS, Android                 |
+| [Berty](https://berty.tech)            | Bluetooth + mDNS                       | Scuttlebutt + Ratchet     | ✅            | ✅            | ✅          | iOS, Android                 |
+| [Briar](https://briarproject.org)      | Bluetooth + Wi-Fi + Tor                | Bramble                   | ✅            | ✅            | ✅          | Android, Desktop             |
+| [bitchat](https://bitchat.free)        | Bluetooth + Nostr + Tor                | Noise XX                  | ✅            | ✅            | ✅          | iOS, Android                 |
+| [Airhop](https://airhop.1mindlabs.org) | Bluetooth + Nostr + mDNS + Wi-Fi + Tor | Noise XX + Double Ratchet | ✅            | ✅            | ✅          | iOS, Android, Desktop, CLI   |
 
 ⚠️ Threema's client apps are open source, but its servers are not, and the app is a paid one-time purchase.
 

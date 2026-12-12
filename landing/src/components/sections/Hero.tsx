@@ -7,12 +7,12 @@ import {
   ArrowRight,
   ChevronDown,
   Download,
-  Globe,
   Laptop,
   Monitor,
   Play,
   Smartphone,
   Terminal,
+  Watch,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -67,8 +67,8 @@ const DOWNLOAD_GROUPS: DownloadGroup[] = [
     options: [
       { label: "macOS", descriptionKey: "home.hero.option.soon", icon: Laptop },
       { label: "Windows", descriptionKey: "home.hero.option.soon", icon: Monitor },
-      { label: "Web", descriptionKey: "home.hero.option.soon", icon: Globe },
-      { label: "CLI", descriptionKey: "home.hero.option.soon", icon: Terminal },
+      { label: "Watch", description: "watchOS · Wear OS", icon: Watch },
+      { label: "CLI", description: "Linux · Raspberry Pi", icon: Terminal },
     ],
   },
 ];
