@@ -319,7 +319,7 @@ import {
   queueOwedGroupState,
   takeGroupRelayCopies,
   takeOwedGroupStates,
-} from "@store/group-invite-outbox-store";
+} from "@store/group-invite-outbox";
 import { useGroupStore } from "@store/group-store";
 import { useIncomingRingStore } from "@store/incoming-ring-store";
 import { useMeshStateStore } from "@store/mesh-state-store";

@@ -137,7 +137,7 @@ import UnreadBadge from "@ui/components/unread-badge";
 import UpperText from "@ui/components/upper-text";
 import { useAnnounce } from "@ui/hooks/use-announce";
 import { useCopy } from "@ui/hooks/use-copy";
-import { useKeyboardInset } from "@ui/hooks/use-keyboard";
+import { useKeyboardInset } from "@ui/hooks/use-keyboard-inset";
 import { useReducedMotion } from "@ui/hooks/use-reduced-motion";
 import {
   DISABLED_OPACITY,

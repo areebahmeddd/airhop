@@ -35,7 +35,7 @@ import { dropPendingChatPersistence, useChatStore } from "@store/chat-store";
 import { clearDrafts } from "@store/composer-drafts";
 import { useContactsStore } from "@store/contacts-store";
 import { useGeohashBookmarksStore } from "@store/geohash-bookmarks-store";
-import { clearOwedGroupStates } from "@store/group-invite-outbox-store";
+import { clearOwedGroupStates } from "@store/group-invite-outbox";
 import { useGroupStore } from "@store/group-store";
 import { useIncomingRingStore } from "@store/incoming-ring-store";
 import { useLocationNotesStore } from "@store/location-notes-store";

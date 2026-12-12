@@ -11,7 +11,7 @@ import {
   Feather,
   type FeatherIconName,
 } from "@react-native-vector-icons/feather/static";
-import { useKeyboardInset } from "@ui/hooks/use-keyboard";
+import { useKeyboardInset } from "@ui/hooks/use-keyboard-inset";
 import {
   BUTTON_HEIGHT,
   DISABLED_OPACITY,

@@ -33,7 +33,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
-import { useKeyboardInset } from "../hooks/use-keyboard";
+import { useKeyboardInset } from "../hooks/use-keyboard-inset";
 import { Duration, Radius, Spacing, useThemeColors } from "../theme";
 import AppModal from "./app-modal";
 

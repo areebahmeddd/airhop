@@ -12,7 +12,7 @@ import {
   queueOwedGroupState,
   takeGroupRelayCopies,
   takeOwedGroupStates,
-} from "../group-invite-outbox-store";
+} from "../group-invite-outbox";
 
 const KEY_UPDATE = NoisePayloadType.GROUP_KEY_UPDATE;
 
