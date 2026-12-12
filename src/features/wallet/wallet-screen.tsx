@@ -81,7 +81,10 @@ import { useSettingsStore } from "@store/settings-store";
 import {
   isWalletStorageReady,
   selectAccounts,
+  selectPendingSends,
+  unitTotalsOf,
   useWalletStore,
+  visibleAccountsOf,
   whenWalletHydrated,
   type AccountBalance,
   type WalletTx,
@@ -373,28 +376,7 @@ export default function WalletScreen({
 
   // ---- Derived balances ----
 
-  // Units are separate currencies, never summed. Sats lead: the only unit
-  // Airhop mints into.
-  const unitTotals = useMemo(() => {
-    const totals = new Map<
-      string,
-      { balance: number; unverified: number; reserved: number }
-    >();
-    for (const account of accounts) {
-      const current = totals.get(account.unit) ?? {
-        balance: 0,
-        unverified: 0,
-        reserved: 0,
-      };
-      current.balance += account.balance;
-      current.unverified += account.unverified;
-      current.reserved += account.reserved;
-      totals.set(account.unit, current);
-    }
-    return [...totals.entries()]
-      .map(([unit, v]) => ({ unit, ...v }))
-      .sort((a, b) => (a.unit === "sat" ? -1 : b.unit === "sat" ? 1 : 0));
-  }, [accounts]);
+  const unitTotals = useMemo(() => unitTotalsOf(accounts), [accounts]);
 
   const primary = unitTotals.find((u) => u.unit === "sat") ??
     unitTotals[0] ?? { unit: "sat", balance: 0, unverified: 0, reserved: 0 };
@@ -403,21 +385,8 @@ export default function WalletScreen({
     ? "decimal-pad"
     : "number-pad";
 
-  // Sends with a token still to hand over. A normal send is reserved and
-  // reclaimable. A nutzap whose relay publish failed is locked to the
-  // recipient, so has no reservation, but still needs delivering; leaving it
-  // out would strand the value.
   const pendingSends = useMemo(
-    () =>
-      history.filter(
-        (tx) =>
-          tx.status === "pending" &&
-          (tx.kind === "send" || tx.kind === "nutzap-out") &&
-          // A lock whose answer was lost: only its replay knows if the coins
-          // moved, so nothing here may act on them.
-          !(tx.kind === "nutzap-out" && tx.swapPreview !== undefined) &&
-          (reserved[tx.id] !== undefined || Boolean(tx.token)),
-      ),
+    () => selectPendingSends({ history, reserved }),
     [history, reserved],
   );
 
@@ -460,27 +429,10 @@ export default function WalletScreen({
     [accounts, mints],
   );
 
-  // For the Mints sheet. A multi-currency mint has one account per unit, so
-  // show funded accounts plus one row (sat preferred) per empty mint, not four
-  // empty rows that read as four mints.
-  const visibleAccounts = useMemo(() => {
-    const funded = accounts.filter(
-      (a) => a.balance > 0 || a.reserved > 0 || a.proofCount > 0,
-    );
-    const covered = new Set(funded.map((a) => a.mintUrl));
-    const placeholders = new Map<string, AccountBalance>();
-    for (const account of accounts) {
-      if (covered.has(account.mintUrl)) continue;
-      const current = placeholders.get(account.mintUrl);
-      if (
-        current === undefined ||
-        (current.unit !== "sat" && account.unit === "sat")
-      ) {
-        placeholders.set(account.mintUrl, account);
-      }
-    }
-    return [...funded, ...placeholders.values()];
-  }, [accounts]);
+  const visibleAccounts = useMemo(
+    () => visibleAccountsOf(accounts),
+    [accounts],
+  );
 
   // What the recovery phrase could NOT rebuild: received coins carry the
   // sender's secrets until a swap re-issues them under ours. The backup sheet

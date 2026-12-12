@@ -15,7 +15,10 @@ import {
   parseAccountKey,
   resetWalletStorage,
   selectAccounts,
+  selectPendingSends,
+  unitTotalsOf,
   useWalletStore,
+  visibleAccountsOf,
   walletStorageByteSize,
   type WalletTx,
 } from "../wallet-store";
@@ -483,6 +486,53 @@ describe("selectors", () => {
       unit: "sat",
       balance: 0,
     });
+  });
+
+  it("totals each unit across mints, sats first", () => {
+    state().addProofs(OTHER, "usd", [makeProof(7)]);
+    state().addProofs(MINT, "sat", [makeProof(100)]);
+    state().addProofs(OTHER, "sat", [makeProof(200)]);
+
+    expect(unitTotalsOf(selectAccounts(state()))).toEqual([
+      { unit: "sat", balance: 300, unverified: 300, reserved: 0 },
+      { unit: "usd", balance: 7, unverified: 7, reserved: 0 },
+    ]);
+  });
+
+  it("lists an empty multi-unit mint once, as its sat account", () => {
+    state().addMint(MINT, { units: ["usd", "sat", "eur"] });
+    state().addMint(OTHER, { units: ["sat", "usd"] });
+    state().addProofs(OTHER, "usd", [makeProof(7)]);
+
+    expect(
+      visibleAccountsOf(selectAccounts(state())).map((a) => a.key),
+    ).toEqual([accountKey(OTHER, "usd"), accountKey(MINT, "sat")]);
+  });
+
+  it("offers a send for delivery while its token is held or reserved", () => {
+    const history = [
+      tx({ id: "reserved" }),
+      tx({ id: "token", token: "cashuBabc" }),
+      tx({ id: "spent" }),
+      tx({ id: "done", status: "completed", token: "cashuBabc" }),
+      tx({ id: "zap", kind: "nutzap-out", token: "cashuBdef" }),
+      tx({
+        id: "zap-in-doubt",
+        kind: "nutzap-out",
+        token: "cashuBdef",
+        swapPreview: {},
+      }),
+      tx({ id: "melt", kind: "melt", token: "cashuBabc" }),
+    ];
+    const reserved = {
+      reserved: { account: accountKey(MINT, "sat"), proofs: [] },
+    };
+
+    expect(selectPendingSends({ history, reserved }).map((t) => t.id)).toEqual([
+      "reserved",
+      "token",
+      "zap",
+    ]);
   });
 });
 
