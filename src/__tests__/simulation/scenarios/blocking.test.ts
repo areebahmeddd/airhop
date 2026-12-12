@@ -76,8 +76,8 @@ function block(device: SimDevice, peerID: string): void {
   (device.mesh as unknown as { forgetPeer: (p: string) => void }).forgetPeer(
     peerID,
   );
-  call("contactsStore", "removeContact", peerID);
-  call("chatStore", "removeChannel", `dm:${peerID}`);
+  // The thread and contact stay, set aside for an unblock to bring back.
+  call("chatStore", "markChannelRead", `dm:${peerID}`);
 }
 
 function heardAnywhere(device: SimDevice, text: string): boolean {
@@ -458,9 +458,9 @@ test("BL05 blocking a contact also blocks the location pseudonym folded into the
     !heardAnywhere(alice, "it's me again"),
   );
   s.check(
-    "and no thread opens for them",
-    !alice.channels().includes(`dm:${bob.peerID}`),
-    `channels=${alice.channels().join(",")}`,
+    "and their set-aside thread gains nothing unread",
+    alice.unread(`dm:${bob.peerID}`) === 0,
+    `unread=${alice.unread(`dm:${bob.peerID}`)}`,
   );
 
   s.expectNone("process health", noCrashes(cast));

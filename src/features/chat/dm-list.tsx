@@ -68,7 +68,10 @@ import {
   confirmLeaveConversation,
   leaveConversation,
 } from "./leave-conversation";
-import { isBlockedThread } from "./set-aside-blocked-thread";
+import {
+  isBlockedThread,
+  setAsideBlockedThread,
+} from "./set-aside-blocked-thread";
 import { useAwaitingReceipt } from "./use-awaiting-receipt";
 
 const AVATAR_SIZE = 46;
@@ -220,9 +223,10 @@ export default function DmList({
     );
   }
 
-  // Block: forget them AND refuse to hear from them again. Enforced in
-  // mesh-service (announces and messages dropped before reaching any store),
-  // so a block survives them re-announcing.
+  // Block: refuse to hear from them again. Enforced in mesh-service
+  // (announces and messages dropped before reaching any store), so a block
+  // survives them re-announcing. The thread and contact are kept, as from the
+  // thread itself, so an unblock brings them back.
   function handleBlockDM(channel: string): void {
     setMoreOptionsDM(null);
     const peerID = channel.slice(3);
@@ -239,8 +243,7 @@ export default function DmList({
             // Tear down the live crypto session and link maps too, not just the
             // UI entry (forgetPeer also drops them from the peer store).
             getMeshService()?.forgetPeer(peerID);
-            removeContact(peerID);
-            leaveConversation(channel);
+            setAsideBlockedThread(channel);
           },
         },
       ],

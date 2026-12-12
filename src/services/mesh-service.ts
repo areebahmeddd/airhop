@@ -10336,12 +10336,11 @@ export class MeshService {
     // Nor is anything sealed to them under keys they handed over before.
     this.peerDmPrekeys.forget(peerID);
     // A block follows them onto Nostr. The inbox resolved their npub through
-    // the mapping just dropped, and through their contact, which the block
-    // removes too, so without this their gift wraps would open as a stranger's
-    // thread. Recorded as aliases of this peer under the `nostr_` key a
-    // Nostr-only thread is blocked under, which the inbox checks, so unblocking
-    // them lifts it too. Only the keys that already routed to them, so it blocks
-    // nobody the inbox did not already attribute to this peer.
+    // the mapping just dropped, so without this their gift wraps could open as
+    // a stranger's thread. Recorded as aliases of this peer under the `nostr_`
+    // key a Nostr-only thread is blocked under, which the inbox checks, so
+    // unblocking them lifts it too. Only the keys that already routed to them,
+    // so it blocks nobody the inbox did not already attribute to this peer.
     const blocked = useBlockedStore.getState();
     if (blocked.isBlocked(peerID)) {
       // So does the pseudonym a location DM knew them by, once a card exchange
