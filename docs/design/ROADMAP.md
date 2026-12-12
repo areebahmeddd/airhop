@@ -8,25 +8,25 @@ What Airhop adds to bitchat, what each version sets out to do, and the risks the
 
 **bitchat:** bitchat-ios and bitchat-android are separate native codebases that drift. A feature can ship on one platform and never reach the other, and a constant changed on one side alone breaks interop with no error on either.
 
-**Airhop:** One TypeScript protocol stack. A protocol bug surfaces on both platforms at once, and a fix lands on both at once.
+**Airhop:** One TypeScript protocol stack, so a bug and its fix land on both platforms at once.
 
 ### Gap 2: Transports Beyond Bluetooth
 
 **bitchat:** Bluetooth only in practice, around 18 KiB/s, with no way to use an ordinary Wi-Fi network.
 
-**Airhop:** Two transports beside Bluetooth, picked per link, with Bluetooth as the fallback that always works. Wi-Fi Aware ships enabled on both platforms as the fast path between two Androids or two iPhones; Apple requires a paired data path Android cannot complete, so it never crosses platforms. LAN closes that gap with mDNS discovery and plain TCP links, carrying the same packets the radio carries. It stays off until the user turns it on, since announcing yourself on a network is visible to everyone on it.
+**Airhop:** Two transports beside Bluetooth, picked per link, with Bluetooth as the fallback. Wi-Fi Aware is the fast path between two Androids or two iPhones; Apple requires a paired data path Android cannot complete, so it never crosses platforms. LAN closes that gap with mDNS discovery and TCP links. It is off by default, since announcing yourself on a network is visible to everyone on it.
 
 ### Gap 3: Per-Message Forward Secrecy
 
 **bitchat:** A live DM runs on one Noise XX session, so a leaked session key exposes the whole session. bitchat-ios seals courier mail to a one-time prekey when it holds one and to the recipient's long-term key otherwise, where a leak of that key exposes every piece of mail still waiting.
 
-**Airhop:** Signal's Double Ratchet inside the Noise session for Airhop-to-Airhop DMs, so every message has its own key. One-time prekeys for courier mail on both platforms, in bitchat-ios's format: bundles travel signed over the mesh and never touch Nostr, and an envelope seals to a one-time prekey, so waiting mail survives the long-term key leaking later. Internet DMs between Airhop phones seal to keys each phone hands the other privately.
+**Airhop:** Signal's Double Ratchet inside the Noise session for Airhop-to-Airhop DMs, so every message has its own key. Courier mail seals to a one-time prekey in bitchat-ios's format, with bundles signed and carried over the mesh only, so waiting mail survives the long-term key leaking later. Internet DMs between Airhop phones seal to keys each phone hands the other privately.
 
 ### Gap 4: Reaching the Network Where Tor Is Blocked
 
 **bitchat:** Routes internet traffic through Tor, with no bridges and no pluggable transports. The first hop is a publicly listed relay, so a network that blocks Tor blocks bitchat's internet half outright, and deep packet inspection sees Tor in use.
 
-**Airhop:** The same embedded Arti, plus obfs4, Snowflake and WebTunnel compiled into the app. A bridge is an unlisted entry point and the transport in front of it disguises the connection, so Tor keeps working where it is blocked and stops being visible where it is watched. Bridges are off by default, since they cost speed and only earn it on such a network. Built-in bridge lines are synced from the Tor Project rather than frozen at release.
+**Airhop:** The same embedded Arti, plus obfs4, Snowflake and WebTunnel compiled into the app. A bridge is an unlisted entry point and the transport in front of it disguises the connection, so Tor keeps working where it is blocked and stops being visible where it is watched. Bridges are off by default, since they cost speed. Built-in bridge lines sync from the Tor Project.
 
 ### Gap 5: Cashu Wallet
 
@@ -38,13 +38,13 @@ What Airhop adds to bitchat, what each version sets out to do, and the risks the
 
 **bitchat:** The protocol work is excellent. The app around it is hard to use.
 
-**Airhop:** This is priority one. It follows the conventions Apple's Human Interface Guidelines and Material Design agree on, so it behaves the way people expect a messaging app to, in their own language.
+**Airhop:** Priority one. It follows the conventions Apple's Human Interface Guidelines and Material Design share, in the user's own language.
 
 ## 2. Version Targets
 
 ### Shipped
 
-What exists, grouped by the milestone that opened each area, is in [PROGRESS.md](../dev/PROGRESS.md#what-exists).
+What each area holds is in [PROGRESS.md](../dev/PROGRESS.md#what-exists).
 
 | Version | Goal                                                          | Milestone                                                                                                                                     |
 | ------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -78,7 +78,7 @@ Airlink is the relay firmware (C, ESP-IDF, MIT), bitchat-compatible and running 
 
 - [x] Airlink on the mesh: Noise XX, courier mailbox, gossip sync, and the `0xB1` relay flag read off a real announce
 - [x] The LoRa trunk carrying messages between two nodes with no phone bridging the gap
-- [x] The same runs against bitchat, so one deployed node serves both clients
+- [x] The same against bitchat, so one node serves both clients
 
 **Milestone:** An Airlink node relays between an Airhop phone and a bitchat phone, and two nodes carry traffic over LoRa alone.
 
@@ -99,7 +99,7 @@ A terminal node relays, carries courier mail and bridges to Nostr where phones a
 
 **Goal:** Companion apps for Apple Watch and Wear OS.
 
-Neither watchOS nor Wear OS lets an app run the background Bluetooth a mesh node needs, so both are interfaces to the phone app rather than nodes. The watch holds no keys and no history: the phone pushes a little state to it and runs what it asks. Both watches already mirror the phone's notifications, rings included, so reading and replying need nothing new. What the watch shows follows the notification preview setting, and message text never sits on an always-on face. Each ships inside the phone app's store listing: embedded in the iPhone app, and as a Wear OS bundle in the same Play listing.
+Neither watchOS nor Wear OS lets an app run the background Bluetooth a mesh node needs, so both are interfaces to the phone app rather than nodes. The watch holds no keys and no history. Notifications, rings included, already reach it by mirroring, so reading and replying need nothing new. What it shows follows the notification preview setting, and message text never sits on an always-on face. Each ships inside the phone app's store listing.
 
 - [ ] Apple Watch app over WatchConnectivity: panic trigger and an unread-count complication
 - [ ] Wear OS app over the Wearable Data Layer: panic trigger and an unread-count tile
@@ -111,7 +111,7 @@ Neither watchOS nor Wear OS lets an app run the background Bluetooth a mesh node
 
 ##### Upgrades
 
-**Goal:** Move to Expo SDK 60 and Cashu TS v5, and Airlink to the latest ESP-IDF on more boards.
+**Goal:** Current toolchains for the app and Airlink.
 
 - [ ] Expo SDK 60 and its compatible dependencies, as listed in [ARCHITECTURE.md](../spec/ARCHITECTURE.md#toolchain-versions)
 - [ ] Cashu TS v5, with every deprecated v4 call replaced
@@ -123,7 +123,7 @@ Neither watchOS nor Wear OS lets an app run the background Bluetooth a mesh node
 
 **Goal:** Airhop on macOS and Windows.
 
-The iOS app already runs on Apple silicon Macs, as an iPad app or through Mac Catalyst, with CoreBluetooth unchanged, so the Mac starts from the same binary. `react-native-macos` trails React Native and Expo covers macOS only in part, so a native target waits until that path falls short. Wi-Fi Aware is phones and tablets only, so Bluetooth and LAN carry both desktops. Windows has no such shortcut: `react-native-windows` needs a WinRT BLE module and a Windows Tor build of its own. A desktop is its own identity rather than a mirror of a phone, since two devices answering for one identity break each other's sessions.
+The iOS app already runs on Apple silicon Macs with CoreBluetooth unchanged, so the Mac starts from the same binary. `react-native-macos` trails React Native, so a native target waits until that path falls short. Wi-Fi Aware is mobile only, so Bluetooth and LAN carry both desktops. A desktop is its own identity, since two devices answering for one identity break each other's sessions.
 
 - [ ] The iOS app on Apple silicon Macs, as an iPad app or through Mac Catalyst
 - [ ] Bluetooth, LAN and Tor tested on the Mac, with the sandbox entitlements it needs
@@ -145,9 +145,9 @@ Every DM key comes from X25519, which a large enough quantum computer would brea
 
 Out of scope: signatures, since a forged Ed25519 signature needs a quantum computer at the moment of forging and recorded traffic gives it nothing, and Signal's Triple Ratchet ([SPQR](https://signal.org/blog/spqr/)), which keeps adding ML-KEM secrets as a conversation runs at a cost in bytes on every message.
 
-- [ ] ML-KEM-768 through [`@noble/post-quantum`](https://github.com/paulmillr/noble-post-quantum), added to the crypto allow-list in [AGENTS.md](../../AGENTS.md) and covered by the v1.5.0 audit
-- [ ] Live DMs: the exchange inside the Noise session, gated on the new capability bit, its secret mixed into the ratchet seed
-- [ ] Mail: ML-KEM prekeys for internet DMs and courier envelopes, with the bundle and envelope sizes measured against Bluetooth and the LoRa trunk
+- [ ] ML-KEM-768 through [`@noble/post-quantum`](https://github.com/paulmillr/noble-post-quantum), added to the crypto allow-list in [AGENTS.md](../../AGENTS.md)
+- [ ] Live DMs, gated on the new capability bit
+- [ ] Mail, with the bundle and envelope sizes measured against Bluetooth and the LoRa trunk
 - [ ] FIPS 203 test vectors, and the exchange timed on the oldest supported phone
 
 **Milestone:** Two Airhop phones finish a hybrid X25519 and ML-KEM-768 DM session over Bluetooth and exchange courier mail sealed under both, and a bitchat phone still talks to both.
@@ -156,32 +156,23 @@ Out of scope: signatures, since a forged Ed25519 signature needs a quantum compu
 
 **Goal:** Publish the protocol core as a versioned package.
 
-The protocol pieces in `src/core/` already run in Node.js, but the mesh service that drives them is bound to the app's stores, so the engine moves into `src/core/` first. Shipping it before v1.5.0 puts its public API inside the audit. It lets developers build bitchat-compatible apps without reimplementing Noise XX, the GCS gossip filter, Double Ratchet, or the packet codec. Other languages implement the protocol natively against the spec and its vectors rather than wrapping this one, since TypeScript does not compile to WebAssembly.
-
-##### SDK Packages
+It lets developers build bitchat-compatible apps without reimplementing Noise XX, the GCS gossip filter, the Double Ratchet or the packet codec. Other languages implement the protocol against the spec and its vectors, since TypeScript does not compile to WebAssembly.
 
 - [ ] The mesh engine moved into `src/core/`, with storage and the keychain behind interfaces the app implements
 - [ ] `@airhop/core` on npm with semantic versioning, running in Node.js, Deno, Bun and browsers
 - [ ] `AirhopBLEModule` as a distributable React Native library (`@airhop/ble`)
 - [ ] A conformance suite built from [PROTOCOLS.md](../spec/PROTOCOLS.md) and its vectors, runnable against any implementation
-- [ ] Stabilize the public API surface; mark internal utilities as private
-- [ ] Developer documentation: API reference and integration guide
+- [ ] A stable public API, with internals marked private
+- [ ] API reference and integration guide
 - [ ] Example: a minimal bitchat-compatible node on `@airhop/core` in under 200 lines
-
-##### Custom Application Profiles
-
-- [ ] Build-time configuration for enabling and disabling feature modules (`payments`, `voice`, `video`, `nostr`)
-- [ ] Document the customization surface and the constraints that cannot change (crypto stack, packet signing, wire protocol)
-- [ ] Reference build: emergency communications, no payments
-- [ ] Reference build: high anonymity, internet off by default, Tor with bridges when it is on
 
 **Milestone:** A third-party app built on `@airhop/core` joins the mesh.
 
 #### v1.5.0: Security Hardening
 
-**Goal:** Independent verification of every security guarantee before the v2.0.0 flagship release.
+**Goal:** Independent verification of every security guarantee.
 
-Cryptographic correctness cannot be self-certified. The Noise XX state machine, the Double Ratchet's steps, key storage boundaries, and packet signing paths all require external eyes before Airhop can be recommended for high-risk use. [OTF's Security Lab](https://www.opentech.fund/labs/security-lab/) funds audits of internet freedom tools and publishes the reports.
+Airhop cannot be recommended for high-risk use until someone outside the project has checked its cryptography. [OTF's Security Lab](https://www.opentech.fund/labs/security-lab/) funds audits of internet freedom tools and publishes the reports.
 
 - [ ] Engage a third-party security firm (Cure53 or equivalent) for a full cryptographic audit covering `src/core/crypto/`, packet signing, key storage, the post-quantum exchange, the wallet, and the public API surface of `@airhop/core`
 - [ ] Engage a second independent auditor for the BLE mesh layer, Nostr bridge, device transfer, Tor integration, and `@airhop/ble`
@@ -193,9 +184,9 @@ Cryptographic correctness cannot be self-certified. The Noise XX state machine, 
 
 #### v2.0.0: Flagship Interface
 
-**Goal:** Redesign the interface for both modern and constrained devices, once the SDK and the audits are complete, and keep how Airhop works public.
+**Goal:** Redesign the interface for modern and constrained devices, and keep how Airhop works public.
 
-##### Flagship Interface
+##### Interface
 
 - [ ] Full UI/UX audit against established messaging conventions (Signal, WhatsApp, Telegram interaction patterns)
 - [ ] Redesign on the existing design system: typography scale, spacing, color tokens, light and dark
