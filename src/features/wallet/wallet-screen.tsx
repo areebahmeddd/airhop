@@ -147,8 +147,17 @@ import {
   View,
 } from "react-native";
 import QRCode from "react-native-qrcode-svg";
+import HelpSheet from "./help-sheet";
 import { confirmOwnerForPhrase } from "./phrase-access";
 import TokenScanSheet, { type ScanTarget } from "./token-scan-sheet";
+import {
+  isCredit,
+  isNeutral,
+  isVoided,
+  txIcon,
+  txStatusNote,
+  txTitle,
+} from "./tx-format";
 
 // Asked from outside: the app header's help button, or a `cashu:` link the OS
 // delivered, which only fills in Receive.
@@ -2410,65 +2419,7 @@ export default function WalletScreen({
         </ScrollView>
       </BottomSheet>
 
-      <BottomSheet
-        visible={showHelp}
-        onClose={() => setShowHelp(false)}
-        sheetStyle={[styles.modalSheet, styles.scrollSheet]}
-        scrollable
-      >
-        <ScrollView showsVerticalScrollIndicator={false}>
-          <View style={styles.infoPanel}>
-            {[
-              {
-                icon: "help-circle" as const,
-                title: T("wallet.explain.title"),
-                body: T("wallet.explain.intro"),
-              },
-              {
-                icon: "arrow-up" as const,
-                title: T("wallet.explain.send"),
-                body: T("wallet.explain.send_desc"),
-              },
-              {
-                icon: "arrow-down" as const,
-                title: T("wallet.explain.receive"),
-                body: T("wallet.explain.receive_desc"),
-              },
-              {
-                icon: "zap" as const,
-                title: T("wallet.explain.zap"),
-                body: T("wallet.explain.zap_desc"),
-              },
-              {
-                icon: "plus" as const,
-                title: T("wallet.mint.add_short"),
-                body: T("wallet.explain.add_mint_desc"),
-              },
-              {
-                icon: "shield" as const,
-                title: T("wallet.backup.phrase"),
-                body: T("wallet.explain.phrase_desc"),
-              },
-            ].map((row, index) => (
-              <View key={row.title}>
-                {index > 0 && <View style={styles.infoPanelDivider} />}
-                <View style={styles.infoPanelRow}>
-                  <Feather
-                    name={row.icon}
-                    size={16}
-                    color={Colors.textMuted}
-                    style={styles.infoPanelIcon}
-                  />
-                  <View style={styles.infoPanelText}>
-                    <Text style={styles.infoPanelTitle}>{row.title}</Text>
-                    <Text style={styles.infoPanelBody}>{row.body}</Text>
-                  </View>
-                </View>
-              </View>
-            ))}
-          </View>
-        </ScrollView>
-      </BottomSheet>
+      <HelpSheet visible={showHelp} onClose={() => setShowHelp(false)} />
 
       <BottomSheet
         visible={showReceive}
@@ -3804,98 +3755,6 @@ function openTokenInWallet(token: string): Promise<void> {
   return handOffToWallet(`cashu:${bareToken(token) ?? token}`);
 }
 
-// ---- Transaction formatting ----
-
-function isCredit(tx: WalletTx): boolean {
-  return tx.kind === "receive" || tx.kind === "mint" || tx.kind === "nutzap-in";
-}
-
-// No money moved: a reclaim, an expired mint quote, a failed send. `isCredit`
-// keys off `kind` alone, so these are checked first. A failed swap that
-// removed already-spent proofs is a real reduction.
-function isVoided(tx: WalletTx): boolean {
-  if (tx.status === "reclaimed" || tx.status === "expired") return true;
-  return tx.status === "failed" && tx.spentRemoved !== true;
-}
-
-// A swap trades coins at the same mint; signing it would read as a payment.
-function isNeutral(tx: WalletTx): boolean {
-  return tx.kind === "swap" && tx.status !== "failed";
-}
-
-function txIcon(tx: WalletTx): FeatherIconName {
-  switch (tx.kind) {
-    case "receive":
-      return "arrow-down-left";
-    case "send":
-      return "arrow-up-right";
-    case "mint":
-      return "download";
-    case "melt":
-      return "upload";
-    case "nutzap-in":
-    case "nutzap-out":
-      return "zap";
-    case "swap":
-      return "refresh-cw";
-  }
-}
-
-function txTitle(tx: WalletTx): string {
-  switch (tx.kind) {
-    case "receive":
-      // Nothing arrived, so the failure goes in the title, not a note.
-      if (tx.status === "failed") return t("wallet.activity.receive_failed");
-      return tx.status === "pending"
-        ? t("wallet.activity.received_unconfirmed")
-        : t("wallet.activity.received");
-    case "send":
-      if (tx.status === "reclaimed") return t("wallet.activity.reclaimed");
-      if (tx.status === "failed") return t("wallet.activity.send_failed");
-      return t("wallet.activity.sent");
-    case "mint":
-      return t("wallet.activity.ln_deposit");
-    case "melt":
-      return t("wallet.activity.ln_withdrawal");
-    case "nutzap-in":
-      // Written before the swap that pays it, so pending is not money yet.
-      return tx.status === "pending"
-        ? t("wallet.activity.nutzap_claiming")
-        : t("wallet.activity.nutzap_received");
-    case "nutzap-out":
-      return t("wallet.zap.sent");
-    case "swap":
-      if (tx.spentRemoved === true) return t("wallet.activity.spent_removed");
-      if (tx.status === "failed") return t("wallet.refresh.failed");
-      // Persisted before the request, so visible in flight; past tense would
-      // claim a reissue the mint has not confirmed.
-      return tx.status === "pending"
-        ? t("wallet.activity.refreshing")
-        : t("wallet.activity.refreshed");
-  }
-}
-
-// Undefined when the title already says it (no "Reclaimed · reclaimed").
-// Catalog keys, never the raw enum value.
-function txStatusNote(tx: WalletTx): string | undefined {
-  if (tx.status === "completed") return undefined;
-  if (
-    tx.kind === "send" &&
-    (tx.status === "reclaimed" || tx.status === "failed")
-  )
-    return undefined;
-  switch (tx.status) {
-    case "pending":
-      return t("wallet.activity.status_pending");
-    case "failed":
-      return t("wallet.activity.status_failed");
-    case "reclaimed":
-      return t("wallet.activity.status_reclaimed");
-    case "expired":
-      return t("wallet.activity.status_expired");
-  }
-}
-
 // m:ss, which needs no unit abbreviation in any language. Rounded up, so the
 // last second shows "0:01" rather than "0:00" while the invoice still pays;
 // `formatDuration` clamps a tick past the deadline at zero.
@@ -4460,42 +4319,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontSize: FontSize.sm,
       fontWeight: FontWeight.medium,
       color: Colors.textMuted,
-    },
-    infoPanel: {
-      backgroundColor: Colors.surface,
-      borderRadius: Radius.lg,
-      borderWidth: 1,
-      borderColor: Colors.border,
-      padding: Spacing.base,
-      gap: Spacing.md,
-    },
-    infoPanelRow: {
-      flexDirection: "row",
-      gap: Spacing.md,
-      alignItems: "flex-start",
-      paddingVertical: Spacing.xs,
-    },
-    infoPanelIcon: {
-      marginTop: Spacing["2xs"],
-      flexShrink: 0,
-    },
-    infoPanelText: {
-      flex: 1,
-      gap: 3,
-    },
-    infoPanelTitle: {
-      fontSize: FontSize.sm,
-      fontWeight: FontWeight.semibold,
-      color: Colors.textPrimary,
-    },
-    infoPanelBody: {
-      fontSize: FontSize.sm,
-      color: Colors.textMuted,
-      lineHeight: LineHeight.sm,
-    },
-    infoPanelDivider: {
-      height: StyleSheet.hairlineWidth,
-      backgroundColor: Colors.border,
     },
     modalSheet: {
       paddingHorizontal: Spacing.xl,
