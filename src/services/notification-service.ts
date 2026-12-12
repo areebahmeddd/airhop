@@ -233,10 +233,10 @@ function runQuickAction(
 
 // Ask for notification permission. Kept separate from configureNotifications so
 // the prompt can be sequenced with the Bluetooth and location prompts in one
-// place (startMeshDependents in app.tsx) rather than racing them, which on a
-// fresh install swallows this prompt and can crash. Denial degrades gracefully:
-// no system notifications, but in-app badges and the foreground haptic still
-// work.
+// place (startMeshDependents in mesh-launch) rather than racing them, which on
+// a fresh install swallows this prompt and can crash. Denial degrades
+// gracefully: no system notifications, but in-app badges and the foreground
+// haptic still work.
 // Never throws: a permission-layer failure must not take down mesh startup.
 export async function requestNotificationPermission(): Promise<void> {
   try {

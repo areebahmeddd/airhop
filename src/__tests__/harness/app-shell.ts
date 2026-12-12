@@ -1,15 +1,17 @@
-// A transcription of the parts of src/app/app.tsx (and the boot task in
-// src/services/boot-start.ts) that own the transport lifecycle, driving the
-// REAL mesh-service.
+// A transcription of the transport lifecycle in src/services/mesh-launch.ts,
+// the mount and AppState effects in src/app/app.tsx, and the boot task in
+// src/services/boot-start.ts, driving the REAL mesh-service.
 //
-// A copy, not the production functions: they live in a component module that
-// cannot load without React Native's UI. So it can drift, and anything not
-// listed as modeled may already differ. What it models:
+// A copy, not the production functions: importing mesh-launch loads the
+// modules its dependents start (notifications, the wallet) into every
+// simulated phone, which breaks the isolation the simulation keeps between
+// phones. So it can drift, and anything not listed as modeled may already
+// differ. What it models:
 //
 //   startMeshWithPermissions  ask, record the blocker, prime Tor, start, tell
 //                             the new mesh which side of the screen it is on,
-//                             then retryRadios and the dependents, in app.tsx's
-//                             order
+//                             then retryRadios and the dependents, in
+//                             mesh-launch's order
 //   mount                     the foreground effect's resume work on whatever
 //                             mesh exists, then the "boot" launch plan: reuse a
 //                             mesh for the same identity, still running its
@@ -33,8 +35,7 @@
 //     other dependent: startMeshDependents logs the call, not its work
 //   - the blocked alert
 //
-// Moving the lifecycle out of app.tsx into a module both could import would
-// retire the copy; until then a change to that lifecycle needs one here.
+// A change to that lifecycle needs one here.
 //
 // Alongside src/platform/ble-permissions.ts, whose fine-location requirement and
 // grant, deny and blocked handling are reproduced against the OS model.
@@ -201,7 +202,7 @@ export class AppShell {
     try {
       primeTorRoutingOnStartup();
     } catch {
-      // As in app.tsx: Tor is a preference, and must not stop the mesh.
+      // As in mesh-launch: Tor is a preference, and must not stop the mesh.
     }
     this.os.log("js", "initMeshService");
     initMeshService(this.identity, this.nickname);

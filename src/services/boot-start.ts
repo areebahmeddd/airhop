@@ -1,7 +1,7 @@
 // The JS side of AirhopBootReceiver/AirhopBootService: registers the
 // "Airhop.BootStartMesh" headless task Android runs with no Activity and no
 // UI. Every step below is a check, never a request: unlike
-// startMeshWithPermissions in app.tsx, nothing here can prompt.
+// startMeshWithPermissions in mesh-launch, nothing here can prompt.
 //
 // The boot-start sync lives in ./boot-sync instead: this file pulls in
 // mesh-service.ts, which loads the native BLE module at import, and callers

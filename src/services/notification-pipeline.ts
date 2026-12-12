@@ -4,8 +4,8 @@
 // Module level rather than in a component, because the mesh outlives the UI.
 // Swiping the app from recents on Android destroys the Activity and unmounts
 // React while the foreground service keeps the mesh running, and a boot start
-// never mounts it at all. Started with the mesh (app.tsx startMeshDependents and
-// boot-start), stopped by the panic wipe.
+// never mounts it at all. Started with the mesh (startMeshDependents in
+// mesh-launch, and boot-start), stopped by the panic wipe.
 //
 // Everything a handler consults is read when the event arrives, so a mute, a
 // setting or the open thread changed while it runs is honored. What needs
