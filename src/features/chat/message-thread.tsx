@@ -15,7 +15,6 @@ import {
   MAX_BITCHAT_TRANSFER_BYTES,
   MAX_VIDEO_SECONDS,
   maxBytesForType,
-  videoClipName,
   videoNoteName,
   wireMediaName,
 } from "@core/mesh/wire/file-packet";
@@ -26,8 +25,6 @@ import {
   parseReply,
 } from "@core/mesh/wire/message-interaction";
 import { PRIVATE_MESSAGE_MAX_CONTENT_BYTES } from "@core/mesh/wire/noise-payload";
-import { privateMediaStableID } from "@core/mesh/wire/private-media-id";
-import { privateVideoStableID } from "@core/mesh/wire/private-video-id";
 import {
   findChatTokens,
   mayContainToken,
@@ -64,13 +61,20 @@ import {
   holdAttachmentFile,
 } from "@services/attachment-cache";
 import {
+  attachmentIdentity,
+  deliverAttachment,
+  mediaRefusedNotice,
+  mediaUnsupported,
+  recipientRunsAirhop,
+  type AttachmentNotice,
+} from "@services/attachment-send";
+import {
   setAudioForPlayback,
   setAudioForRecording,
 } from "@services/audio-session";
 import {
   AttachmentTooLargeError,
   sizeLabel,
-  type AttachmentMeta,
 } from "@services/file-transfer-service";
 import { type GeoParticipant } from "@services/geohash-channel-service";
 import { prepareImageForSend } from "@services/image-compression";
@@ -82,17 +86,14 @@ import {
   resolvePlaceName,
 } from "@services/location-service";
 import { getMeshService } from "@services/mesh-service";
-import { transmitMessage, type SendNotice } from "@services/message-send";
+import { transmitMessage } from "@services/message-send";
 import { remoteMediaNetworkBlock } from "@services/network-gate";
 import {
   receiveTrustingMint,
   reportWalletError,
 } from "@services/payment-router";
 import { loadRemoteMedia } from "@services/remote-media-fetch";
-import {
-  sendRemoteMedia,
-  sendsMediaRemotely,
-} from "@services/remote-media-send";
+import { sendsMediaRemotely } from "@services/remote-media-send";
 import { turnOnLocation } from "@services/turn-on-location";
 import {
   canTranscodeVideo,
@@ -335,15 +336,6 @@ type AttachAction =
   | "live"
   | "location"
   | "ecash";
-
-// A hint above the compose bar on why a send has not arrived: the send path's
-// own notices, and why an attachment cannot go to this peer.
-type ComposerNotice =
-  | SendNotice
-  | "media-far"
-  | "media-securing"
-  | "media-unsupported"
-  | "media-tor";
 
 // A picked attachment staged for the caption composer before it is sent.
 interface PendingAttachment {
@@ -2032,9 +2024,8 @@ export default function MessageThread({
   const [captionDraft, setCaptionDraft] = useState("");
   // Brief hint above the compose bar on why a send has not arrived; see
   // showNotice.
-  const [composerNotice, setComposerNotice] = useState<ComposerNotice | null>(
-    null,
-  );
+  const [composerNotice, setAttachmentNotice] =
+    useState<AttachmentNotice | null>(null);
   // Brief confirmation pill. Separate from composerNotice: that strip explains why a
   // message has not arrived and belongs above the compose bar; this confirms
   // something the user just did and has to show up wherever they did it,
@@ -2610,11 +2601,11 @@ export default function MessageThread({
   }
 
   // Show a brief status hint, then auto-clear after 4 seconds.
-  function showNotice(kind: ComposerNotice): void {
+  function showNotice(kind: AttachmentNotice): void {
     if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
-    setComposerNotice(kind);
+    setAttachmentNotice(kind);
     noticeTimerRef.current = setTimeout(() => {
-      setComposerNotice(null);
+      setAttachmentNotice(null);
     }, 4000);
   }
 
@@ -2699,36 +2690,6 @@ export default function MessageThread({
         },
       ],
     );
-  }
-
-  // A channel broadcast that reached no transport at all.
-  function showNoReachStatus(): void {
-    showNotice("no-reach");
-  }
-
-  // An attachment refused before it started. A DM one needs a direct link and
-  // a session to seal it under, which the refusal has just started to open, or
-  // a peer whose app reads sealed files at all. A photo or voice note that
-  // would have gone through a Blossom server but for Tor says that instead.
-  function showMediaRefusedStatus(
-    targetChannel: string,
-    type?: AttachmentMeta["type"],
-  ): void {
-    if (!isDmChannel(targetChannel)) {
-      showNoReachStatus();
-      return;
-    }
-    if (
-      type !== undefined &&
-      remoteMediaNetworkBlock() === "tor" &&
-      getMeshService()?.sendsMediaRemotely(targetChannel, type) === true
-    ) {
-      showNotice("media-tor");
-      return;
-    }
-    const reason =
-      getMeshService()?.mediaRefusal(peerIDOfDm(targetChannel)) ?? "far";
-    showNotice(`media-${reason}`);
   }
 
   // Screenshot detection. Who gets told, and why, lives in `media-policy` beside
@@ -2846,15 +2807,21 @@ export default function MessageThread({
       void (async () => {
         try {
           const bytes = await new FileSystem.File(att.uri).bytes();
-          await deliverAttachment(item.channel, item.id, bytes, {
-            type: att.type,
-            name: att.name ?? "",
-            mimeType: att.mimeType ?? "",
-            durationMs: att.durationMs ?? 0,
-            // The caption lives on the message text. Without it a retried
-            // photo would arrive stripped of the words that went with it.
-            caption: item.text || undefined,
-          });
+          await deliverAttachment(
+            item.channel,
+            item.id,
+            bytes,
+            {
+              type: att.type,
+              name: att.name ?? "",
+              mimeType: att.mimeType ?? "",
+              durationMs: att.durationMs ?? 0,
+              // The caption lives on the message text. Without it a retried
+              // photo would arrive stripped of the words that went with it.
+              caption: item.text || undefined,
+            },
+            { notice: showNotice },
+          );
         } catch {
           setStatus(item.channel, item.id, "failed");
         }
@@ -3059,37 +3026,13 @@ export default function MessageThread({
     // the next text instead.
     if (options?.targetChannel === undefined) setReplyTo(null);
     const caption = options?.caption?.trim() ?? "";
-    // A private photo or voice note is keyed by bitchat's stable ID, and a
-    // video note or clip by Airhop's, which is what the receiver's DELIVERED
-    // names. Forwarding one into a thread that already holds it would reuse
-    // the ID, so the copy gets a fresh name of the same kind.
-    const dmPeer = isDmChannel(targetChannel)
-      ? peerIDOfDm(targetChannel)
-      : null;
-    const stableIDFor = (fileName: string | undefined): string | null =>
-      dmPeer === null
-        ? null
-        : (privateMediaStableID(localPeerID, dmPeer, fileName) ??
-          privateVideoStableID(localPeerID, dmPeer, fileName));
-    let wireName = name;
-    let stableID = stableIDFor(name);
-    if (
-      stableID !== null &&
-      (useChatStore.getState().messages[targetChannel] ?? []).some(
-        (m) => m.id === stableID,
-      )
-    ) {
-      wireName = name?.startsWith("voice_")
-        ? wireMediaName("voice", "m4a")
-        : name?.startsWith("note_")
-          ? videoNoteName()
-          : name?.startsWith("clip_")
-            ? videoClipName()
-            : wireMediaName("image", "jpg");
-      stableID = stableIDFor(wireName);
-    }
+    const { id, wireName } = attachmentIdentity(
+      localPeerID,
+      targetChannel,
+      name,
+    );
     const msg: ChatMessage = {
-      id: stableID ?? newMessageId(),
+      id,
       channel: targetChannel,
       senderID: localPeerID,
       senderNickname: localNickname,
@@ -3158,7 +3101,7 @@ export default function MessageThread({
             durationMs: durationMs ?? 0,
             caption: caption || undefined,
           },
-          options?.heardLive === true,
+          { heardLive: options?.heardLive === true, notice: showNotice },
         );
       } catch (err) {
         // The bubble is already on screen, so mark it failed the way an
@@ -3178,74 +3121,6 @@ export default function MessageThread({
         );
       }
     })();
-  }
-
-  // Send the file behind a row already on screen, and settle the row. A photo
-  // or voice note no radio can carry goes through a Blossom server; anything
-  // else rides the mesh.
-  async function deliverAttachment(
-    targetChannel: string,
-    id: string,
-    bytes: Uint8Array,
-    meta: AttachmentMeta,
-    heardLive = false,
-  ): Promise<void> {
-    const setStatus = useChatStore.getState().setMessageStatus;
-    const service = getMeshService();
-    if (!service) {
-      setStatus(targetChannel, id, "failed");
-      return;
-    }
-    const caption = meta.caption ?? "";
-    if (sendsMediaRemotely(targetChannel, meta.type)) {
-      const result = await sendRemoteMedia(
-        targetChannel,
-        id,
-        bytes,
-        meta,
-        caption,
-        showNotice,
-      );
-      if (result !== "failed") return;
-      // Nothing left. A DM peer who came into range meanwhile still gets it
-      // over the mesh, as on bitchat-ios. A burst the group heard live stays
-      // sent, as there; anything else waits for a retry.
-      if (
-        !isDmChannel(targetChannel) ||
-        !service.hasDirectLink(peerIDOfDm(targetChannel))
-      ) {
-        setStatus(targetChannel, id, heardLive ? "sent" : "failed");
-        return;
-      }
-    } else if (!canSendMedia(targetChannel)) {
-      // A group whose relays went away since the row was added: its posts
-      // carry no attachment, so the mesh is no fallback.
-      setStatus(targetChannel, id, "failed");
-      return;
-    }
-    const reached = service.sendAttachment(
-      targetChannel,
-      bytes,
-      meta,
-      // Settled once every fragment has actually been taken by the radio, or
-      // once the transfer has given up or been canceled. The bubble stays on
-      // its clock face until then: a photo is thousands of paced writes, not
-      // one, and calling it sent the moment it is queued would let a transfer
-      // the radio never carried look delivered.
-      (delivered) => {
-        setStatus(targetChannel, id, delivered ? "sent" : "failed");
-        // After the file, not before: the caption should land under the photo
-        // it belongs to, and a transfer that never left should not leave a
-        // stray line of commentary about a photo that never came.
-        if (delivered) sendCaptionForBitchat(targetChannel, caption);
-      },
-    );
-    // No route right now: mark it failed so the bubble shows the same red,
-    // tap-to-retry mark a text message would, rather than a confident card.
-    if (!reached) {
-      setStatus(targetChannel, id, "failed");
-      showMediaRefusedStatus(targetChannel, meta.type);
-    }
   }
 
   // A video goes out at the size its recipient can take: shrunk first where
@@ -3297,7 +3172,7 @@ export default function MessageThread({
     // the send still lands as a failed bubble to retry, as a voice note does.
     if (mediaUnsupported(targetChannel)) {
       dropSource();
-      showMediaRefusedStatus(targetChannel);
+      showNotice(mediaRefusedNotice(targetChannel));
       return;
     }
     // A forward's source is another row's file. Held until the new row
@@ -3338,28 +3213,6 @@ export default function MessageThread({
       releaseSource?.();
     }
     options.onSent?.();
-  }
-
-  // Only a DM to a peer known to run Airhop. A room has listeners of both
-  // kinds, and an unidentified peer may be on bitchat.
-  function recipientRunsAirhop(targetChannel: string): boolean {
-    if (!isDmChannel(targetChannel)) return false;
-    return getMeshService()?.peerRunsAirhop(peerIDOfDm(targetChannel)) === true;
-  }
-
-  // Whether a DM peer we hold a link to runs an app that cannot take sealed
-  // files, the one refusal no retry fixes. A session still opening is not
-  // refused: prepareDmSession started it when the thread opened. A peer out of
-  // range, and a room's reach, are left to the send.
-  function mediaUnsupported(targetChannel: string): boolean {
-    if (!isDmChannel(targetChannel)) return false;
-    const service = getMeshService();
-    if (service === null) return false;
-    const peerID = peerIDOfDm(targetChannel);
-    return (
-      service.hasDirectLink(peerID) &&
-      service.mediaRefusal(peerID) === "unsupported"
-    );
   }
 
   // Canceled from its card says nothing: the user is the one who stopped it.
@@ -3898,24 +3751,6 @@ export default function MessageThread({
   // second bubble would show the sender their own words twice for a difference
   // that is not theirs to care about.
   //
-  // DMs only, and only to a peer we KNOW is bitchat. `peerRunsAirhop` returns
-  // undefined for a peer we have not identified, and a channel has recipients
-  // of both kinds: sending there would double the caption for every Airhop
-  // reader to fix it for some bitchat ones.
-  //
-  // A caption the composer did not clamp (a forwarded one, written for a room)
-  // goes only if it fits a DM whole. It is someone's words, so it is not cut,
-  // and a DM over the budget would sit in the outbox until its retries ran out.
-  function sendCaptionForBitchat(targetChannel: string, caption: string): void {
-    if (caption.length === 0) return;
-    if (!isDmChannel(targetChannel)) return;
-    if (utf8ByteLength(caption) > PRIVATE_MESSAGE_MAX_CONTENT_BYTES) return;
-    const service = getMeshService();
-    const peerID = peerIDOfDm(targetChannel);
-    if (service?.peerRunsAirhop(peerID) !== false) return;
-    service.sendDm(peerID, caption);
-  }
-
   // Send the staged attachment with its optional caption, then clear the
   // composer.
   //
