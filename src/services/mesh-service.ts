@@ -8100,8 +8100,16 @@ export class MeshService {
       myFingerprint,
     });
     if (action === "reject") return;
-    // A new state answers any key-sync request we have out for this group.
-    this.forgetKeySync(groupIDHex);
+    // A state that changes our key answers any key-sync request out for this
+    // group. One that changes nothing, such as an admin's reply with the key we
+    // hold, keeps the cooldown, or each post we cannot open would ask again.
+    if (
+      held === undefined ||
+      state.epoch > held.epoch ||
+      !equalBytes(state.key, held.key)
+    ) {
+      this.forgetKeySync(groupIDHex);
+    }
 
     // Not a member yet: the state is an invite, and joins nothing until the
     // user does. A removal is the creator taking it back before we answered.
