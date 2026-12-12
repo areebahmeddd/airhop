@@ -4,7 +4,7 @@
 // only the first would pass the token checks, so the grammar check has to hold
 // for every entry before anything else is looked at.
 
-import { OBFS4_BRIDGE_LINES, SNOWFLAKE_BRIDGE_LINES } from "@data/bridges";
+import { OBFS4_BRIDGE_LINES, SNOWFLAKE_BRIDGE_LINES } from "../bridges";
 
 const { normalize, validate } = require("../../../scripts/sync-bridges.js") as {
   normalize: (lines: unknown[]) => unknown[];

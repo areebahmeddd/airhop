@@ -1149,7 +1149,7 @@ test("W13 Tor on iOS blocks mint traffic instead of leaking it", async () => {
   const radio = new RadioFabric(s.world);
   // iOS only: Arti wraps WebSockets, not fetch, so a mint request under Tor
   // would leave in the clear. `Platform.OS` is one global in the harness, so
-  // the Android side is covered in services/__tests__/mint-network-gate.test.ts.
+  // the Android side is covered in services/__tests__/wallet-mint-network-gate.test.ts.
   const iphone = SimDevice.create(s.world, {
     id: "iphone",
     platform: "ios",
