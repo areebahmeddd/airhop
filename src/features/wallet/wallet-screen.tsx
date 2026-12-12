@@ -16,7 +16,6 @@ import {
   findChatTokens,
   isLikelyTestMint,
   TOKEN_QR_ERROR_CORRECTION,
-  TOKEN_QR_MAX_CHARS,
   TOKEN_QR_SIZE,
   tokenQrPayload,
 } from "@core/payments/cashu";
@@ -50,10 +49,8 @@ import {
 } from "@services/payment-router";
 import {
   addMint as addMintService,
-  claimLightningDeposit,
   confirmSend,
   consolidateMints,
-  createLightningDeposit,
   enableWalletBackup,
   getRecoveryPhrase,
   hostOf,
@@ -80,7 +77,6 @@ import { confirmAlert, showAlert } from "@store/alert-store";
 import { useBlockedStore } from "@store/blocked-store";
 import { useContactsStore } from "@store/contacts-store";
 import { useMeshStateStore } from "@store/mesh-state-store";
-import { isPerson, isPresent, usePeerStore } from "@store/peer-store";
 import { useSettingsStore } from "@store/settings-store";
 import {
   isWalletStorageReady,
@@ -90,15 +86,12 @@ import {
   type AccountBalance,
   type WalletTx,
 } from "@store/wallet-store";
-import Avatar from "@ui/components/avatar";
 import BottomSheet, { afterSheetsClose } from "@ui/components/bottom-sheet";
 import ChoiceList from "@ui/components/choice-list";
-import CopyGlyph from "@ui/components/copy-glyph";
 import PixelBird, { BIRD_ROWS } from "@ui/components/pixel-bird";
 import PrimaryButton from "@ui/components/primary-button";
 import UpperText from "@ui/components/upper-text";
 import { useBirdFlap } from "@ui/hooks/use-bird-flap";
-import { useCopy } from "@ui/hooks/use-copy";
 import { usePullRefreshColors } from "@ui/hooks/use-pull-refresh";
 import {
   BUTTON_HEIGHT,
@@ -119,11 +112,9 @@ import {
   amountParts,
   formatAgo,
   formatAmount,
-  formatDuration,
   formatNumber,
   formatUnitAmount,
   parseUnitAmount,
-  parseWholeNumber,
   takesDecimals,
   unitLabel,
 } from "@utils/format";
@@ -147,8 +138,12 @@ import {
   View,
 } from "react-native";
 import QRCode from "react-native-qrcode-svg";
+import DepositSheet from "./deposit-sheet";
 import HelpSheet from "./help-sheet";
+import MintPicker from "./mint-picker";
+import PeerPickerSheet from "./peer-picker-sheet";
 import { confirmOwnerForPhrase } from "./phrase-access";
+import SheetActions from "./sheet-actions";
 import TokenScanSheet, { type ScanTarget } from "./token-scan-sheet";
 import {
   isCredit,
@@ -190,9 +185,6 @@ const ACTIVITY_ROW_HEIGHT = 64;
 // The scanner's slide-out. Its native Modal reports nothing once unmounted, so
 // the sheet it returns to waits this out rather than stacking on it.
 const SCANNER_EXIT_MS = 260;
-
-// How often to poll a pending Lightning deposit while its sheet is open.
-const DEPOSIT_POLL_MS = 3000;
 
 // A withdrawal quote this close to its expiry is priced again rather than
 // paid: the payment's swap and request must reach the mint while it holds.
@@ -257,19 +249,6 @@ export default function WalletScreen({
       canceled = true;
     };
   }, [locked]);
-
-  const peers = usePeerStore((s) => s.peers);
-  const [peerClock, setPeerClock] = useState(() => Date.now());
-  useEffect(() => {
-    const timer = setInterval(() => setPeerClock(Date.now()), 30_000);
-    return () => clearInterval(timer);
-  }, []);
-  // People only: a relay node has no wallet, and its sheet offers no payment.
-  const onlinePeers = useMemo(() => {
-    return [...peers.values()].filter(
-      (peer) => isPresent(peer, peerClock) && isPerson(peer),
-    );
-  }, [peerClock, peers]);
 
   // ---- Sheet state ----
   const [showReceive, setShowReceive] = useState(false);
@@ -346,7 +325,6 @@ export default function WalletScreen({
   const [zapAmount, setZapAmount] = useState("");
   const [zapNote, setZapNote] = useState("");
   const [mintUrlInput, setMintUrlInput] = useState("");
-  const [depositAmount, setDepositAmount] = useState("");
   // Lightning acts on one mint at a time: ecash cannot be pooled across mints.
   const [activeMint, setActiveMint] = useState<string | null>(null);
   const [withdrawInvoice, setWithdrawInvoice] = useState("");
@@ -355,14 +333,8 @@ export default function WalletScreen({
   // The latest send's token, still reserved and reclaimable.
   const [pending, setPending] = useState<PreparedSend | null>(null);
   const pendingStaleDays = staleFeeDays(pending?.pricedFromCacheAgeMs);
+  // The open top-up's invoice. Held here so opening Top up starts afresh.
   const [deposit, setDeposit] = useState<LightningDeposit | null>(null);
-  // Copy invoice is wide enough to confirm in words, not only a glyph swap.
-  const { copied: invoiceCopied, copy: copyInvoice } = useCopy();
-
-  const [depositClock, setDepositClock] = useState(0);
-  const depositExpiresAtMs = deposit?.expiresAtMs;
-  const depositExpired =
-    depositExpiresAtMs !== undefined && depositClock >= depositExpiresAtMs;
 
   // Per action, so the spinner sits on the button that caused it.
   const [busy, setBusy] = useState<string | null>(null);
@@ -1380,82 +1352,6 @@ export default function WalletScreen({
       setBusy(null);
     }
   }
-
-  // ---- Lightning deposit ----
-
-  // `again`: the amount of an expired invoice being replaced.
-  async function handleCreateDeposit(again?: number): Promise<void> {
-    const amount = again ?? parseWholeNumber(depositAmount);
-    const mintUrl = activeMint ?? mintList[0]?.url;
-    if (amount === null || !mintUrl) return;
-    setBusy("deposit");
-    try {
-      const created = await createLightningDeposit({
-        amount,
-        mintUrl,
-        unit: "sat",
-        description: t("wallet.ln.deposit_memo"),
-      });
-      setDeposit(created);
-      setDepositClock(Date.now());
-      setDepositAmount("");
-    } catch (err) {
-      reportWalletError(err, t("wallet.ln.invoice_failed"));
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  // A bolt11 invoice expires in minutes; without a clock the wait reads as a
-  // hang.
-  useEffect(() => {
-    if (!showDeposit || depositExpiresAtMs === undefined) return;
-    const timer = setInterval(() => setDepositClock(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, [showDeposit, depositExpiresAtMs]);
-
-  // Stops when the sheet closes or the invoice expires. Giving up loses
-  // nothing: `reconcile` claims a late payment on the next launch or pull.
-  useEffect(() => {
-    if (!deposit || !showDeposit || depositExpired) return;
-    let canceled = false;
-    // A round trip can outlast the interval; two claims on one quote make the
-    // loser report a spurious error.
-    let inFlight = false;
-    const timer = setInterval(() => {
-      if (inFlight) return;
-      inFlight = true;
-      void (async () => {
-        try {
-          const minted = await claimLightningDeposit(
-            deposit.mintUrl,
-            deposit.unit,
-            deposit.quoteId,
-          );
-          if (canceled || minted <= 0) return;
-          // Usually paid from another app, so the buzz says it landed.
-          succeeded();
-          setDeposit(null);
-          setShowDeposit(false);
-          showAlert(
-            `+${formatUnitAmount(minted, deposit.unit)}`,
-            t("wallet.ln.deposit_credited", {
-              ...amountParts(minted, deposit.unit),
-              mint: hostOf(deposit.mintUrl),
-            }),
-          );
-        } catch {
-          // Still unpaid, or the mint blinked. Keep polling.
-        } finally {
-          inFlight = false;
-        }
-      })();
-    }, DEPOSIT_POLL_MS);
-    return () => {
-      canceled = true;
-      clearInterval(timer);
-    };
-  }, [deposit, showDeposit, depositExpired]);
 
   // ---- Lightning withdrawal ----
 
@@ -2490,7 +2386,6 @@ export default function WalletScreen({
           </View>
         </View>
         <SheetActions
-          styles={styles}
           confirmLabel={
             busy === "receive"
               ? T("wallet.receive.receiving")
@@ -2531,7 +2426,6 @@ export default function WalletScreen({
           selectionColor={Colors.selection}
         />
         <SheetActions
-          styles={styles}
           confirmLabel={
             busy === "send" ? T("wallet.send.building") : T("wallet.send.build")
           }
@@ -2618,7 +2512,6 @@ export default function WalletScreen({
           selectionColor={Colors.selection}
         />
         <SheetActions
-          styles={styles}
           confirmLabel={
             busy === "zap" ? T("wallet.zap.sending") : T("wallet.explain.zap")
           }
@@ -2655,7 +2548,6 @@ export default function WalletScreen({
           selectionColor={Colors.selection}
         />
         <SheetActions
-          styles={styles}
           confirmLabel={
             busy === "addMint" ? T("wallet.mint.checking") : T("common.add")
           }
@@ -2838,198 +2730,18 @@ export default function WalletScreen({
         </View>
       </BottomSheet>
 
-      {/* Lightning deposit */}
-      <BottomSheet
+      <DepositSheet
         visible={showDeposit}
-        onClose={() => {
-          setShowDeposit(false);
-          setDeposit(null);
-        }}
-        sheetStyle={[styles.modalSheet, styles.scrollSheet]}
-        scrollable
-      >
-        <Text style={styles.modalTitle}>{T("wallet.ln.deposit_title")}</Text>
-        {deposit === null ? (
-          <>
-            <Text style={styles.modalSubtitle}>
-              {T("wallet.ln.deposit_body")}
-            </Text>
-            <TextInput
-              style={styles.tokenInput}
-              value={depositAmount}
-              onChangeText={setDepositAmount}
-              placeholder={T("wallet.ln.amount_placeholder")}
-              placeholderTextColor={Colors.textMuted}
-              keyboardType="number-pad"
-              selectionColor={Colors.selection}
-            />
-            <MintPicker
-              styles={styles}
-              Colors={Colors}
-              label={T("wallet.mint.issued_by")}
-              options={mintList.map((m) => ({
-                mintUrl: m.url,
-                sub: m.name ?? hostOf(m.url),
-              }))}
-              selected={activeMint}
-              onSelect={setActiveMint}
-            />
-            <SheetActions
-              styles={styles}
-              confirmLabel={
-                busy === "deposit"
-                  ? T("wallet.ln.requesting")
-                  : T("wallet.ln.get_invoice")
-              }
-              confirmDisabled={!depositAmount.trim() || busy !== null}
-              onConfirm={() => void handleCreateDeposit()}
-              onCancel={() => setShowDeposit(false)}
-            />
-          </>
-        ) : (
-          <>
-            <ScrollView
-              contentContainerStyle={styles.sheetBody}
-              showsVerticalScrollIndicator={false}
-            >
-              {/* An expired invoice cannot be paid, so none of it is offered:
-                  no QR to scan, no text to copy, only a new invoice. */}
-              {!depositExpired && (
-                <>
-                  <Text style={styles.modalSubtitle}>
-                    {T("wallet.ln.pay_invoice_for", {
-                      ...amountParts(deposit.amount, deposit.unit),
-                    })}
-                  </Text>
-                  {/* bech32 uppercases losslessly into QR alphanumeric mode, a
-                      denser code. Length checked so a long invoice falls back
-                      to text instead of throwing. */}
-                  {deposit.invoice.length <= TOKEN_QR_MAX_CHARS && (
-                    <View style={styles.qrFrame}>
-                      <QRCode
-                        value={deposit.invoice.toUpperCase()}
-                        size={qrSize}
-                        ecl={TOKEN_QR_ERROR_CORRECTION}
-                        backgroundColor="#FFFFFF"
-                        color="#000000"
-                      />
-                    </View>
-                  )}
-                  {/* Head first: the `lnbc` prefix and amount are all a person
-                      can check by eye. */}
-                  <View style={styles.readonlyValueBox}>
-                    <Text
-                      style={styles.readonlyValue}
-                      selectable
-                      numberOfLines={4}
-                      ellipsizeMode="tail"
-                    >
-                      {deposit.invoice}
-                    </Text>
-                  </View>
-                  {/* Weighted, not equal: Open finishes the job on this phone
-                      and leads, Copy serves other routes, Close walks away. */}
-                  <View style={styles.generatedActions}>
-                    <Pressable
-                      style={({ pressed }) => [
-                        styles.generatedPrimaryBtn,
-                        pressed && styles.accentPressed,
-                      ]}
-                      onPress={() => void openInvoiceInWallet(deposit.invoice)}
-                      accessibilityRole="button"
-                      accessibilityLabel={T("wallet.ln.open_wallet")}
-                    >
-                      <Feather
-                        name="external-link"
-                        size={18}
-                        color={Colors.textInverse}
-                      />
-                      <Text style={styles.generatedPrimaryText}>
-                        {T("wallet.ln.open_wallet_short")}
-                      </Text>
-                    </Pressable>
-                    <Pressable
-                      style={({ pressed }) => [
-                        styles.generatedActionBtn,
-                        pressed && styles.generatedActionBtnPressed,
-                      ]}
-                      onPress={() => copyInvoice(deposit.invoice)}
-                      accessibilityRole="button"
-                      accessibilityLabel={T("wallet.ln.copy_invoice")}
-                    >
-                      <CopyGlyph
-                        copied={invoiceCopied}
-                        size={18}
-                        color={Colors.accent}
-                      />
-                      <Text style={styles.generatedActionText}>
-                        {invoiceCopied
-                          ? T("common.copied")
-                          : T("wallet.ln.copy_invoice")}
-                      </Text>
-                    </Pressable>
-                  </View>
-                </>
-              )}
-              {depositExpired ? (
-                <View style={styles.waitingRow}>
-                  <Feather name="clock" size={16} color={Colors.textMuted} />
-                  <Text style={styles.waitingText}>
-                    {T("wallet.ln.expired_body")}
-                  </Text>
-                </View>
-              ) : (
-                <View style={styles.waitingRow}>
-                  <ActivityIndicator size="small" color={Colors.textMuted} />
-                  <Text style={styles.waitingText}>
-                    {depositExpiresAtMs === undefined
-                      ? T("wallet.ln.waiting")
-                      : T("wallet.ln.waiting_expires", {
-                          countdown: formatCountdown(
-                            depositExpiresAtMs - depositClock,
-                          ),
-                        })}
-                  </Text>
-                </View>
-              )}
-            </ScrollView>
-            <View style={styles.modalActions}>
-              {depositExpired && (
-                <Pressable
-                  style={({ pressed }) => [
-                    styles.modalConfirm,
-                    pressed && styles.accentPressed,
-                  ]}
-                  disabled={busy !== null}
-                  onPress={() => {
-                    const amount = deposit.amount;
-                    setDeposit(null);
-                    void handleCreateDeposit(amount);
-                  }}
-                  accessibilityRole="button"
-                  accessibilityLabel={T("wallet.ln.new_invoice")}
-                >
-                  <Text style={styles.modalConfirmText}>
-                    {T("wallet.ln.new_invoice_short")}
-                  </Text>
-                </Pressable>
-              )}
-              {/* Borderless, so it does not read as a peer of the actions above. */}
-              <Pressable
-                style={({ pressed }) => [
-                  styles.modalDismiss,
-                  pressed && styles.neutralPressed,
-                ]}
-                onPress={() => setShowDeposit(false)}
-                accessibilityRole="button"
-                accessibilityLabel={T("common.close")}
-              >
-                <Text style={styles.modalDismissText}>{T("common.close")}</Text>
-              </Pressable>
-            </View>
-          </>
-        )}
-      </BottomSheet>
+        onClose={() => setShowDeposit(false)}
+        deposit={deposit}
+        onDepositChange={setDeposit}
+        mints={mintList}
+        activeMint={activeMint}
+        onSelectMint={setActiveMint}
+        busy={busy}
+        onBusyChange={setBusy}
+        qrSize={qrSize}
+      />
 
       {/* Lightning withdrawal */}
       <BottomSheet
@@ -3077,8 +2789,6 @@ export default function WalletScreen({
           </View>
         </View>
         <MintPicker
-          styles={styles}
-          Colors={Colors}
           label={T("wallet.ln.paid_from")}
           options={splitAccounts.map((a) => ({
             mintUrl: a.mintUrl,
@@ -3117,7 +2827,6 @@ export default function WalletScreen({
           </View>
         )}
         <SheetActions
-          styles={styles}
           confirmLabel={
             withdrawQuote
               ? busy === "withdrawPay"
@@ -3168,7 +2877,6 @@ export default function WalletScreen({
               </View>
             ))}
             <SheetActions
-              styles={styles}
               confirmLabel={
                 busy === "backup"
                   ? T("wallet.backup.preparing")
@@ -3218,7 +2926,6 @@ export default function WalletScreen({
             </Pressable>
             {backupStep === "show" ? (
               <SheetActions
-                styles={styles}
                 confirmLabel={T("wallet.backup.written_down")}
                 confirmDisabled={false}
                 onConfirm={() => setBackupStep("verify")}
@@ -3338,7 +3045,6 @@ export default function WalletScreen({
               </View>
             )}
             <SheetActions
-              styles={styles}
               confirmLabel={
                 busy === "restore"
                   ? T("wallet.backup.scanning")
@@ -3469,7 +3175,6 @@ export default function WalletScreen({
           );
         })}
         <SheetActions
-          styles={styles}
           confirmLabel={
             busy === "consolidate"
               ? T("wallet.mint.moving")
@@ -3529,62 +3234,11 @@ export default function WalletScreen({
       </BottomSheet>
 
       {/* Peer picker for a mesh hand-off */}
-      <BottomSheet
+      <PeerPickerSheet
         visible={showPeerPicker}
         onClose={() => setShowPeerPicker(false)}
-        sheetStyle={styles.modalSheet}
-      >
-        <Text style={styles.modalTitle}>{T("wallet.send.to_peer_short")}</Text>
-        <Text style={styles.modalSubtitle}>{T("wallet.send.mesh_note")}</Text>
-        {onlinePeers.length === 0 ? (
-          <View style={styles.emptyCard}>
-            <Text style={styles.emptyTitle}>{T("wallet.send.no_peers")}</Text>
-            <Text style={styles.emptyBody}>
-              {T("wallet.send.no_peers_note")}
-            </Text>
-          </View>
-        ) : (
-          onlinePeers.map((peer) => {
-            const username = peerIDToUsername(peer.peerID);
-            return (
-              <Pressable
-                key={peer.peerID}
-                style={({ pressed }) => [
-                  styles.peerPickerRow,
-                  pressed && styles.listRowPressed,
-                ]}
-                onPress={() => handleSendTokenToPeer(peer.peerID)}
-                accessibilityRole="button"
-                accessibilityLabel={T("wallet.send.send_to", {
-                  name: username,
-                })}
-              >
-                <Avatar username={username} peerID={peer.peerID} size={40} />
-                <View style={styles.peerPickerInfo}>
-                  <Text style={styles.peerPickerName}>{username}</Text>
-                  <Text style={styles.peerPickerID}>
-                    {peer.peerID.slice(0, 8)}
-                  </Text>
-                </View>
-                <Feather name="send" size={16} color={Colors.textMuted} />
-              </Pressable>
-            );
-          })
-        )}
-        <View style={styles.modalActions}>
-          <Pressable
-            style={({ pressed }) => [
-              styles.modalCancel,
-              pressed && styles.neutralPressed,
-            ]}
-            onPress={() => setShowPeerPicker(false)}
-            accessibilityRole="button"
-            accessibilityLabel={T("common.cancel")}
-          >
-            <Text style={styles.modalCancelText}>{T("common.cancel")}</Text>
-          </Pressable>
-        </View>
-      </BottomSheet>
+        onPick={handleSendTokenToPeer}
+      />
     </ScrollView>
   );
 }
@@ -3636,95 +3290,6 @@ function ActionButton({
   );
 }
 
-// `cancelLabel` is overridable: mid-flow the secondary goes back, and "Cancel"
-// there reads as discarding the step.
-function SheetActions({
-  styles,
-  confirmLabel,
-  confirmDisabled,
-  onConfirm,
-  onCancel,
-}: {
-  styles: Styles;
-  confirmLabel: string;
-  confirmDisabled: boolean;
-  onConfirm: () => void;
-  onCancel: () => void;
-}): React.JSX.Element {
-  return (
-    <View style={styles.modalActions}>
-      <PrimaryButton
-        label={confirmLabel}
-        onPress={onConfirm}
-        disabled={confirmDisabled}
-      />
-      <PrimaryButton
-        label={t("common.cancel")}
-        onPress={onCancel}
-        variant="outline"
-      />
-    </View>
-  );
-}
-
-// A single option renders as a line of text, not a one-row picker.
-function MintPicker({
-  styles,
-  Colors,
-  label,
-  options,
-  selected,
-  onSelect,
-}: {
-  styles: Styles;
-  Colors: ReturnType<typeof useThemeColors>;
-  label: string;
-  options: { mintUrl: string; sub: string }[];
-  selected: string | null;
-  onSelect: (mintUrl: string) => void;
-}): React.JSX.Element | null {
-  if (options.length === 0) return null;
-  if (options.length === 1) {
-    return (
-      <Text style={styles.modalSubtitle}>
-        {label} {hostOf(options[0].mintUrl)}
-      </Text>
-    );
-  }
-  return (
-    <>
-      <Text style={styles.modalSubtitle}>{label}</Text>
-      {options.map((option) => {
-        const active = option.mintUrl === selected;
-        return (
-          <Pressable
-            key={option.mintUrl}
-            style={({ pressed }) => [
-              styles.pickRow,
-              active && styles.pickRowSelected,
-              pressed && styles.neutralPressed,
-            ]}
-            onPress={() => onSelect(option.mintUrl)}
-            accessibilityRole="radio"
-            accessibilityState={{ selected: active }}
-            accessibilityLabel={`${label} ${hostOf(option.mintUrl)}`}
-          >
-            <Feather
-              name={active ? "check-circle" : "circle"}
-              size={18}
-              color={active ? Colors.accent : Colors.textMuted}
-            />
-            <View style={styles.pickInfo}>
-              <Text style={styles.pickTitle}>{hostOf(option.mintUrl)}</Text>
-              <Text style={styles.pickSub}>{option.sub}</Text>
-            </View>
-          </Pressable>
-        );
-      })}
-    </>
-  );
-}
-
 function QuoteRow({
   styles,
   label,
@@ -3744,22 +3309,10 @@ function QuoteRow({
 
 // ---- Wallet handoff ----
 
-// For the Lightning wallet the user pays it FROM.
-function openInvoiceInWallet(invoice: string): Promise<void> {
-  return handOffToWallet(`lightning:${invoice}`);
-}
-
 // `cashu:` is NUT-00's scheme. The handoff and the QR wear it; Share passes the
 // bare token, which every wallet reads. `bareToken` prevents `cashu:cashu:`.
 function openTokenInWallet(token: string): Promise<void> {
   return handOffToWallet(`cashu:${bareToken(token) ?? token}`);
-}
-
-// m:ss, which needs no unit abbreviation in any language. Rounded up, so the
-// last second shows "0:01" rather than "0:00" while the invoice still pays;
-// `formatDuration` clamps a tick past the deadline at zero.
-function formatCountdown(remainingMs: number): string {
-  return formatDuration(Math.ceil(remainingMs / 1000));
 }
 
 function createStyles(Colors: ReturnType<typeof useThemeColors>) {
@@ -3958,25 +3511,10 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.danger,
       fontWeight: FontWeight.medium,
     },
-    emptyCard: {
-      backgroundColor: Colors.surface,
-      borderRadius: Radius.lg,
-      borderWidth: 1,
-      borderColor: Colors.border,
-      padding: Spacing.xl,
-      alignItems: "center",
-      gap: Spacing.sm,
-    },
     emptyTitle: {
       fontSize: FontSize.base,
       color: Colors.textSecondary,
       fontWeight: FontWeight.medium,
-    },
-    emptyBody: {
-      fontSize: FontSize.sm,
-      color: Colors.textMuted,
-      textAlign: "center",
-      lineHeight: LineHeight.sm,
     },
     npubRow: {
       flexDirection: "row",
@@ -4325,7 +3863,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       paddingBottom: Spacing.xl,
       gap: Spacing.md,
     },
-    // The Mints, backup, help, token and invoice sheets can outgrow the screen.
+    // The Mints, backup and token sheets can outgrow the screen.
     scrollSheet: {
       maxHeight: "80%",
     },
@@ -4523,20 +4061,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     accentPressed: {
       opacity: PRESSED_OPACITY,
     },
-    modalDismiss: {
-      width: "100%",
-      minHeight: BUTTON_HEIGHT,
-      paddingVertical: Spacing.md,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.surfaceRaised,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    modalDismissText: {
-      fontSize: FontSize.base,
-      color: Colors.textSecondary,
-      fontWeight: FontWeight.semibold,
-    },
     modalConfirm: {
       width: "100%",
       minHeight: BUTTON_HEIGHT,
@@ -4647,44 +4171,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontSize: FontSize.sm,
       fontWeight: FontWeight.semibold,
       color: Colors.accent,
-    },
-    generatedPrimaryBtn: {
-      width: "100%",
-      minHeight: BUTTON_HEIGHT,
-      paddingVertical: Spacing.md,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: Spacing.xs,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-    },
-    generatedPrimaryText: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-    },
-    peerPickerRow: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: Spacing.md,
-      paddingVertical: Spacing.md,
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: Colors.border,
-    },
-    peerPickerInfo: {
-      flex: 1,
-      gap: Spacing["2xs"],
-    },
-    peerPickerName: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: Colors.textPrimary,
-    },
-    peerPickerID: {
-      fontSize: FontSize.xs,
-      color: Colors.textMuted,
-      fontFamily: FontFamily.mono,
     },
   });
 }
