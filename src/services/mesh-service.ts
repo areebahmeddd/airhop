@@ -5337,20 +5337,14 @@ export class MeshService {
     if (payload.type === NoisePayloadType.DELIVERED) {
       const messageId = new TextDecoder().decode(payload.body);
       if (messageId) {
-        useChatStore
-          .getState()
-          .setMessageStatus(channel, messageId, "delivered", Date.now());
-        this.resolveAcknowledged(messageId);
+        this.fileReceipt(channel, messageId, "delivered");
       }
       return;
     }
     if (payload.type === NoisePayloadType.READ_RECEIPT) {
       const messageId = new TextDecoder().decode(payload.body);
       if (messageId) {
-        useChatStore
-          .getState()
-          .setMessageStatus(channel, messageId, "read", Date.now());
-        this.resolveAcknowledged(messageId);
+        this.fileReceipt(channel, messageId, "read");
       }
       return;
     }
@@ -5490,17 +5484,11 @@ export class MeshService {
     if (payload === null) return;
 
     if (payload.type === DmPayloadType.DELIVERED) {
-      useChatStore
-        .getState()
-        .setMessageStatus(channel, payload.messageId, "delivered", Date.now());
-      this.resolveAcknowledged(payload.messageId);
+      this.fileReceipt(channel, payload.messageId, "delivered");
       return;
     }
     if (payload.type === DmPayloadType.READ_RECEIPT) {
-      useChatStore
-        .getState()
-        .setMessageStatus(channel, payload.messageId, "read", Date.now());
-      this.resolveAcknowledged(payload.messageId);
+      this.fileReceipt(channel, payload.messageId, "read");
       return;
     }
 
@@ -9670,6 +9658,19 @@ export class MeshService {
     this.dropQueued(messageID);
   }
 
+  // A receipt from a DM peer, whichever transport carried it: the row takes
+  // the status, and the outbox entry it acknowledges is settled.
+  private fileReceipt(
+    channel: string,
+    messageID: string,
+    status: "delivered" | "read",
+  ): void {
+    useChatStore
+      .getState()
+      .setMessageStatus(channel, messageID, status, Date.now());
+    this.resolveAcknowledged(messageID);
+  }
+
   // Blocking someone must not leave messages that go out the moment they come
   // back. Shown as failed, so no bubble waits on a delivery this phone gave up.
   private dropQueuedFor(peerID: string): void {
@@ -10405,22 +10406,11 @@ export class MeshService {
           const channel = dmChannel(senderKey);
 
           if (env.type === NoisePayloadType.DELIVERED) {
-            useChatStore
-              .getState()
-              .setMessageStatus(
-                channel,
-                env.messageID,
-                "delivered",
-                Date.now(),
-              );
-            this.resolveAcknowledged(env.messageID);
+            this.fileReceipt(channel, env.messageID, "delivered");
             return;
           }
           if (env.type === NoisePayloadType.READ_RECEIPT) {
-            useChatStore
-              .getState()
-              .setMessageStatus(channel, env.messageID, "read", Date.now());
-            this.resolveAcknowledged(env.messageID);
+            this.fileReceipt(channel, env.messageID, "read");
             return;
           }
           if (env.type === NoisePayloadType.DM_PREKEYS) {
