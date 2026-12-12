@@ -26,7 +26,7 @@ When the user shows you a file, a diff or a described change, work through this 
 ### 2. Layer Boundaries
 
 - `src/core/` imports nothing from `src/services/`, `src/features/`, `src/ui/` or `src/bridge/`. It may use `@store/mmkv`, `@utils/` and `@data/`.
-- Native modules are reached through `src/bridge/` from `src/services/`, `src/platform/` or `src/app/` only. A screen or component calling one directly is a violation.
+- Native modules are reached through `src/bridge/` from `src/services/`, `src/platform/` or `src/app/` only. A screen or component calling one directly is a violation. Native views (`NativeAirhopVideoViews.ts`) are components, so a screen renders them directly; a type import from a spec is not a call either.
 - Native code in `android/` or `ios/` carries no routing logic, crypto decision or packet interpretation; it moves raw bytes. `native/arti/` and `native/iptproxy/` own a SOCKS5 listener and their lifecycle, and know nothing about mesh packets.
 - A new BLE module instead of an extension to `AirhopBLEModule` is a violation.
 - A new packet type's codec sits in its own module in `src/core/mesh/wire/`, with only the wiring in `src/services/mesh-service.ts`.

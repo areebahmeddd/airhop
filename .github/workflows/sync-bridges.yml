@@ -58,7 +58,7 @@ jobs:
         run: node scripts/sync-bridges.js --input "$RUNNER_TEMP/bridges-candidate.json"
 
       - name: Test the regenerated directory
-        run: npm test -- --ci src/services/__tests__/tor-routing.test.ts
+        run: npm test -- --ci src/services/__tests__/tor-routing.test.ts src/data/__tests__/sync-bridges.test.ts
 
       - name: Check for changes
         id: changes

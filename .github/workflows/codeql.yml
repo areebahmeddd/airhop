@@ -47,7 +47,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # The native modules are excluded: CodeQL can only analyse Kotlin and
+      # The native modules are excluded: CodeQL can only analyze Kotlin and
       # Swift by building them, which needs the whole Gradle/Xcode toolchain.
       - name: Initialize CodeQL
         uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5

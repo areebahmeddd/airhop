@@ -1847,7 +1847,7 @@ export default function ArchitecturePage() {
               id="modules"
               eyebrow="For developers · 17"
               title="Module map"
-              lede="Around 280 TypeScript files across core, services, store and features, arranged so that dependencies only ever point one direction."
+              lede="The TypeScript across core, services, store and features, arranged so that dependencies only ever point one direction."
             >
               <Figure caption="The layering rule. src/core is the whole protocol and imports nothing native, which is what makes it testable in CI without a phone.">
                 <ModuleMap />
@@ -1865,7 +1865,10 @@ export default function ArchitecturePage() {
                     "core/nostr/",
                     "nostr-client, gift-wrap, dm-prekeys, geo-relay, geohash-presence, courier-relay, geohash-identity",
                   ],
-                  ["core/payments/", "cashu, nutzap, wallet-seed"],
+                  [
+                    "core/payments/",
+                    "cashu, nutzap, wallet-seed, coin-selection, receipts, stored-proof",
+                  ],
                   ["core/router/", "message-router, the peer registry"],
                   ["core/move/", "the transfer code, handshake, safety words and bundle"],
                   [

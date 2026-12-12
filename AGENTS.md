@@ -56,7 +56,7 @@ Then read the [skill](#skills) for the subsystem you are about to touch.
 | Thin wrappers over OS APIs (permissions, haptics)                | `src/platform/`                                    |
 | State management (Zustand over MMKV)                             | `src/store/`                                       |
 | UI copy: the catalog, the runtime, right-to-left helpers         | `src/i18n/`                                        |
-| Stateless helpers                                                | `src/utils/`                                       |
+| Side-effect-free helpers (a few read stores, none write)         | `src/utils/`                                       |
 | Generated and static tables (relays, bridges, licenses)          | `src/data/`                                        |
 | Bundled relay list, refreshed by CI                              | `assets/data/nostr_relays.csv`                     |
 | Globe picker geometry (Natural Earth)                            | `assets/data/world/`, `src/data/world-geometry.ts` |
@@ -138,7 +138,7 @@ Two kinds of files are pinned and checked in CI. Both fail the build rather than
 
 - `tsc --strict` passes with zero errors.
 - No `any` in `src/core/` or `src/bridge/`.
-- Named exports only in `src/core/`. A `src/bridge/` spec default-exports its module, per React Native's spec convention, and names everything else. The exception is `NativeAirhopRelaySocket.ts`, a classic module that exports `AirhopRelaySocketNative` by name.
+- Named exports only in `src/core/`. A `src/bridge/` spec default-exports its module, per React Native's spec convention, and names everything else. The exceptions are `NativeAirhopRelaySocket.ts`, a classic module that exports `AirhopRelaySocketNative` by name, and `NativeAirhopVideoViews.ts`, which declares two native views rather than a module and names both.
 - File naming: `kebab-case.ts`. The one exception is `src/bridge/Native*.ts`, which keeps React Native's spec naming. A file's name and its primary export agree (`alert-modal.tsx` exports `AlertModal`).
 - Module specifiers: leaving your top-level `src/` layer means a path alias (`@core/mesh/wire/packet-codec`); staying inside the layer stays relative (`./message-bubble`, `../shared`). Aliases are declared in `tsconfig.json` and mirrored in `package.json` for Jest.
 - Write escape sequences, never the literal byte. A regex holding a raw backspace instead of `\b` matches nothing and makes git treat the file as binary, so it is unenforced and unreviewable at once. CI runs `npm run verify:invisibles` over control characters, bidirectional overrides and zero-width characters.

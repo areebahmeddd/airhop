@@ -1104,7 +1104,7 @@ Anything that compiles to JS lives in `src/`. Anything that touches hardware liv
 | `src/store/`       | Zustand state with MMKV persistence                                                          |
 | `src/ui/`          | Shared components, hooks, and theme tokens                                                   |
 | `src/platform/`    | Thin wrappers over OS APIs: permissions, haptics, battery settings                           |
-| `src/utils/`       | Stateless helpers, free of side effects                                                      |
+| `src/utils/`       | Side-effect-free helpers; a few read stores, none write                                      |
 | `src/i18n/`        | Translation runtime, plural rules and every bundled catalog                                  |
 | `src/data/`        | Generated and static tables: relays, Tor bridges, licenses, releases, globe geometry         |
 | `src/__tests__/`   | Whole-app suites: the device harness, lifecycle, and the simulator                           |
@@ -1115,7 +1115,7 @@ Anything that compiles to JS lives in `src/`. Anything that touches hardware liv
 `src/core/mesh/` is the one subsystem large enough to be grouped further, into `wire/`, `routing/`, `links/`, `sync/`, `discovery/`, `rooms/`, `courier/`, `voice/` and `video/`. Two of them carry rules worth stating here:
 
 - `wire/` is the byte layout [PROTOCOLS.md](PROTOCOLS.md) describes, so a diff that changes the wire format shows up under one directory.
-- `links/` is the one table of links the device holds, over every transport, and the only place bytes are written to one. It answers what is connected, writes down a named link, and decides one thing: which of a peer's links a broadcast or relay goes down, a link-table question. Every decision about what to send, and what a refused write means, stays in `src/services/mesh-service.ts`.
+- `links/` is the one table of links the device holds, over every transport, and the only place bytes are written to one. It answers what is connected, writes down a named link, and decides one thing: which of a peer's links a broadcast or relay goes down, a link-table question. Every decision about what to send, and what a refused write means, stays in `src/services/`.
 
 ### Module boundaries
 

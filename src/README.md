@@ -116,9 +116,12 @@ The test suite follows four principles:
 | `core/spam/`     | Rate buckets, near-copy and disguise detection, bitchat's test cases                                                          | None                        |
 | `i18n/`          | Catalog completeness, plural rules, right-to-left layout helpers                                                              | None                        |
 | `services/`      | Per-service behavior: payments, geohash channels, transfers, policy                                                           | Physical radios (simulated) |
+| `features/`      | Screen rules (compose budget, forwarding, message links, video trim), the settings index and screens, the wallet screen       | Native views                |
 | `store/`         | State transitions and persistence shape                                                                                       | MMKV persistence (mocked)   |
+| `ui/`            | Shared hooks such as screen-reader announcements                                                                              | None                        |
 | `platform/`      | OEM battery-settings URI resolution, device-owner authentication                                                              | OS dialogs                  |
-| `utils/`         | Stateless utilities                                                                                                           | None                        |
+| `utils/`         | Side-effect-free helpers                                                                                                      | None                        |
+| `data/`          | Tor bridge-line grammar and the globe geometry                                                                                | None                        |
 | `__tests__/`     | Whole-app lifecycle and multi-device simulation                                                                               | Physical radios (simulated) |
 
 Most of the application's behavioral coverage is in `src/__tests__/`.
