@@ -1255,6 +1255,7 @@ export default function ProfileScreen({
                         setShowThemeModal(false);
                       }}
                       accessibilityRole="button"
+                      accessibilityState={{ selected }}
                       accessibilityLabel={T("settings.theme.set_a11y", {
                         value: T(meta.labelKey),
                       })}
@@ -1307,6 +1308,7 @@ export default function ProfileScreen({
                         setShowThemeModal(false);
                       }}
                       accessibilityRole="button"
+                      accessibilityState={{ selected }}
                       accessibilityLabel={T("settings.font.set_a11y", {
                         value: T(meta.labelKey),
                       })}

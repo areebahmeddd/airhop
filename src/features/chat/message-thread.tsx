@@ -2776,11 +2776,12 @@ export default function MessageThread({
   );
   // Same rule for length: a DM target that cannot hold one of the picked
   // messages whole is grayed rather than taking a trimmed or partial forward.
+  // Measured without the quote header, which a forward leaves behind.
   const selectedTexts = useMemo(
     () =>
       msgs
         .filter((m) => selectedIds.has(m.id) && m.attachment === undefined)
-        .map((m) => m.text),
+        .map((m) => messageBody(m)),
     [msgs, selectedIds],
   );
   // And for ecash, captions included: one token anywhere refuses the forward.
@@ -7815,7 +7816,7 @@ export default function MessageThread({
         carriesMedia={forwardSource?.attachment !== undefined}
         texts={
           forwardSource && forwardSource.attachment === undefined
-            ? [forwardSource.text]
+            ? [messageBody(forwardSource)]
             : undefined
         }
         carriesEcash={
