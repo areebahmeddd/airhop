@@ -17,7 +17,6 @@
 //   * A payload far past the BLE frame ceiling crosses in one piece. This is the
 //     entire reason the transport exists.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }

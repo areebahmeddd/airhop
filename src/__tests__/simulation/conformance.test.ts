@@ -18,7 +18,6 @@
 //      Airhop's, so an upstream change shows up as a failing test rather than
 //      as a field report.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
   (

@@ -11,7 +11,6 @@
 // past that, the queues the crowded skip holds near 24 never read as behind
 // on Wi-Fi's marks.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }

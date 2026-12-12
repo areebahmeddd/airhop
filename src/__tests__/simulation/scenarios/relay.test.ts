@@ -7,7 +7,6 @@
 // R08 onward are the other side: what an Airhop phone, which does check a few
 // types before forwarding them as bitchat-ios does, refuses to carry.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }

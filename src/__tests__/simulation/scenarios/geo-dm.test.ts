@@ -5,7 +5,6 @@
 // person behind it. These pin that a retry holds to that as the first send
 // does.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }

@@ -9,7 +9,6 @@ import { t, tPlural } from "@i18n";
 import { useAlertStore } from "@store/alert-store";
 import { useSettingsStore } from "@store/settings-store";
 import { act, render, screen, userEvent } from "@testing-library/react-native";
-import type React from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import GeneralScreen from "../general-screen";
 
@@ -31,20 +30,7 @@ jest.mock("@services/message-retention", () => ({
 
 // Reanimated has no native half under jest, so the sheet is its contents while
 // open and nothing while closed, and nothing waits for one to slide out.
-jest.mock("@ui/components/bottom-sheet", () => ({
-  __esModule: true,
-  default: ({
-    visible,
-    children,
-  }: {
-    visible: boolean;
-    children: React.ReactNode;
-  }) => (visible ? children : null),
-  afterSheetsClose: (open: () => void) => {
-    open();
-    return () => {};
-  },
-}));
+jest.mock("@ui/components/bottom-sheet");
 
 const METRICS = {
   frame: { x: 0, y: 0, width: 390, height: 844 },

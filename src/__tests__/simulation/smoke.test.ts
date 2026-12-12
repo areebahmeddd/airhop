@@ -2,7 +2,6 @@
 // find each other on their own. Everything else in this directory depends on
 // this working, so it is kept small and read as the harness's own unit test.
 
-jest.mock("expo-location", () => ({}));
 // Every phone needs its own event emitter. See harness/event-router.ts.
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (

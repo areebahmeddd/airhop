@@ -14,12 +14,7 @@ import { KIND_NUTZAP } from "@core/payments/nutzap";
 import { secp256k1 } from "@noble/curves/secp256k1.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { useBlockedStore } from "@store/blocked-store";
-import {
-  accountKey,
-  bootstrapWalletStorage,
-  useWalletStore,
-  whenWalletHydrated,
-} from "@store/wallet-store";
+import { accountKey, useWalletStore } from "@store/wallet-store";
 import type { Event } from "nostr-tools";
 import { MintFabric } from "../../__tests__/simulation/harness/mint-fabric";
 import { World } from "../../__tests__/simulation/harness/world";
@@ -29,6 +24,7 @@ import {
   resetWalletService,
   startNutzapWatcher,
 } from "../wallet-service";
+import { openMintWorld } from "./wallet-test-helpers";
 
 jest.setTimeout(60_000);
 
@@ -158,11 +154,11 @@ async function drain(): Promise<void> {
 
 beforeAll(async () => {
   await writeSecret(KEYCHAIN_ITEMS.walletP2pkKey, OUR_KEY);
-  await bootstrapWalletStorage();
-  await whenWalletHydrated();
-  world = new World({ seed: 51, name: "wallet-nutzap-in" });
-  fabric = new MintFabric(world, "https://nutzap.test");
-  fabric.install();
+  ({ world, fabric } = await openMintWorld(
+    51,
+    "wallet-nutzap-in",
+    "https://nutzap.test",
+  ));
 });
 
 afterAll(() => {

@@ -12,7 +12,6 @@ import {
   screen,
   userEvent,
 } from "@testing-library/react-native";
-import type React from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import ConnectivityGroup from "../connectivity-group";
 
@@ -39,16 +38,7 @@ jest.mock("@platform/permissions", () => ({
   showBlockedAlert: () => mockShowBlockedAlert(),
 }));
 
-jest.mock("@ui/components/bottom-sheet", () => ({
-  __esModule: true,
-  default: ({
-    visible,
-    children,
-  }: {
-    visible: boolean;
-    children: React.ReactNode;
-  }) => (visible ? children : null),
-}));
+jest.mock("@ui/components/bottom-sheet");
 
 const METRICS = {
   frame: { x: 0, y: 0, width: 390, height: 844 },

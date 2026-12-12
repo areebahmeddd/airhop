@@ -6,7 +6,6 @@
 // Each case sends a control message first, so a pass cannot mean "nothing
 // arrives over Nostr at all".
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }

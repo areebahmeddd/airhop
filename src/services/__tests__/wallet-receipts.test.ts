@@ -19,13 +19,7 @@ import { t } from "@i18n";
 import { secp256k1 } from "@noble/curves/secp256k1.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { useSettingsStore } from "@store/settings-store";
-import {
-  accountKey,
-  bootstrapWalletStorage,
-  keysetRefsOf,
-  useWalletStore,
-  whenWalletHydrated,
-} from "@store/wallet-store";
+import { accountKey, keysetRefsOf, useWalletStore } from "@store/wallet-store";
 import { MintFabric } from "../../__tests__/simulation/harness/mint-fabric";
 import { World } from "../../__tests__/simulation/harness/world";
 import {
@@ -41,7 +35,11 @@ import {
   resetWalletService,
   settleReclaim,
 } from "../wallet-service";
-import { receiveOffline, strangersTokenAt } from "./wallet-test-helpers";
+import {
+  openMintWorld,
+  receiveOffline,
+  strangersTokenAt,
+} from "./wallet-test-helpers";
 
 jest.setTimeout(60_000);
 
@@ -90,11 +88,11 @@ async function refusedToken(sats: number): Promise<string> {
 }
 
 beforeAll(async () => {
-  await bootstrapWalletStorage();
-  await whenWalletHydrated();
-  world = new World({ seed: 41, name: "wallet-receipts" });
-  fabric = new MintFabric(world, "https://receipts.test");
-  fabric.install();
+  ({ world, fabric } = await openMintWorld(
+    41,
+    "wallet-receipts",
+    "https://receipts.test",
+  ));
 });
 
 afterAll(() => {

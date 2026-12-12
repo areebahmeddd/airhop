@@ -11,12 +11,7 @@ import { getEncodedToken, type Token } from "@cashu/cashu-ts";
 import { generateRecoveryPhrase } from "@core/payments/wallet-seed";
 import { secp256k1 } from "@noble/curves/secp256k1.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
-import {
-  accountKey,
-  bootstrapWalletStorage,
-  useWalletStore,
-  whenWalletHydrated,
-} from "@store/wallet-store";
+import { useWalletStore } from "@store/wallet-store";
 import { MintFabric } from "../../__tests__/simulation/harness/mint-fabric";
 import { World } from "../../__tests__/simulation/harness/world";
 import {
@@ -29,7 +24,11 @@ import {
   resetWalletService,
   restoreFromRecoveryPhrase,
 } from "../wallet-service";
-import { strangersTokenAt } from "./wallet-test-helpers";
+import {
+  openMintWorld,
+  spendable,
+  strangersTokenAt,
+} from "./wallet-test-helpers";
 
 jest.setTimeout(120_000);
 
@@ -37,12 +36,6 @@ const UNIT = "sat";
 
 let world: World;
 let fabric: MintFabric;
-
-function spendable(): number {
-  return (
-    useWalletStore.getState().proofs[accountKey(fabric.url, UNIT)] ?? []
-  ).reduce((sum, p) => sum + p.amount, 0);
-}
 
 function pendingPreviews(): number {
   return useWalletStore
@@ -101,11 +94,11 @@ async function freshPhoneSamePhrase(): Promise<void> {
 }
 
 beforeAll(async () => {
-  await bootstrapWalletStorage();
-  await whenWalletHydrated();
-  world = new World({ seed: 71, name: "wallet-counters" });
-  fabric = new MintFabric(world, "https://counters.test");
-  fabric.install();
+  ({ world, fabric } = await openMintWorld(
+    71,
+    "wallet-counters",
+    "https://counters.test",
+  ));
 });
 
 afterAll(() => {
@@ -155,7 +148,7 @@ describe("restoring on a new phone", () => {
     });
 
     expect(restored.recovered[UNIT]).toBe(16);
-    expect(spendable()).toBe(16);
+    expect(spendable(fabric.url)).toBe(16);
   });
 
   it("files what each mint gave back under that mint", async () => {
@@ -222,7 +215,7 @@ describe("restoring the phrase already in use", () => {
     expect(restored.recovered[UNIT] ?? 0).toBe(0);
     expect(restored.proofCount).toBe(0);
     expect(restored.alreadyHeld).toBeGreaterThan(0);
-    expect(spendable()).toBe(16);
+    expect(spendable(fabric.url)).toBe(16);
     // Only the deposit: no "Restored" credit for coins that were here.
     expect(
       useWalletStore.getState().history.filter((t) => t.kind === "receive"),
@@ -238,7 +231,7 @@ describe("a mint met after the phrase was used there elsewhere", () => {
     await addMint(fabric.url);
     await fund(8);
 
-    expect(spendable()).toBe(8);
+    expect(spendable(fabric.url)).toBe(8);
   });
 });
 
@@ -250,7 +243,7 @@ describe("a claim whose outputs reuse a counter the mint has signed", () => {
     const received = await receiveToken(await strangersToken(8));
 
     expect(received.outcome).toBe("swapped");
-    expect(spendable()).toBe(24);
+    expect(spendable(fabric.url)).toBe(24);
     expect(pendingPreviews()).toBe(0);
   });
 });
@@ -266,6 +259,6 @@ describe("a claim the mint refuses outright", () => {
       .getState()
       .history.find((t) => t.kind === "receive");
     expect(row?.status).toBe("failed");
-    expect(spendable()).toBe(0);
+    expect(spendable(fabric.url)).toBe(0);
   });
 });

@@ -10,7 +10,6 @@
 // exactly, on any machine, which is the only thing that makes a chaos suite
 // worth having.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
   (

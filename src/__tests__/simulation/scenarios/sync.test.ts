@@ -8,7 +8,6 @@
 // mesh, and a replayed packet looks like a message, so neither surfaces as an
 // error on any device. Watching the air is the only way to see them.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
   (

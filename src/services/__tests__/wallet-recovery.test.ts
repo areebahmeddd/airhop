@@ -9,12 +9,7 @@
 // Runs the real wallet service against the simulated mint.
 
 import { useSettingsStore } from "@store/settings-store";
-import {
-  accountKey,
-  bootstrapWalletStorage,
-  useWalletStore,
-  whenWalletHydrated,
-} from "@store/wallet-store";
+import { accountKey, useWalletStore } from "@store/wallet-store";
 import {
   MintFabric,
   simInvoice,
@@ -34,7 +29,11 @@ import {
   removeMint,
   resetWalletService,
 } from "../wallet-service";
-import { strangersTokenAt } from "./wallet-test-helpers";
+import {
+  openMintWorld,
+  spendable,
+  strangersTokenAt,
+} from "./wallet-test-helpers";
 
 // cashu-ts retries a 5xx on the NUT-19 endpoints with backoff, in real time.
 jest.setTimeout(180_000);
@@ -44,12 +43,6 @@ const FAILURES: HttpFailure[] = ["server-error", "rate-limited", "proxy-page"];
 
 let world: World;
 let fabric: MintFabric;
-
-function spendable(): number {
-  return (
-    useWalletStore.getState().proofs[accountKey(fabric.url, UNIT)] ?? []
-  ).reduce((sum, p) => sum + p.amount, 0);
-}
 
 function unverified(): number {
   return (useWalletStore.getState().proofs[accountKey(fabric.url, UNIT)] ?? [])
@@ -109,11 +102,11 @@ async function withoutResponseCache(): Promise<void> {
 }
 
 beforeAll(async () => {
-  await bootstrapWalletStorage();
-  await whenWalletHydrated();
-  world = new World({ seed: 61, name: "wallet-recovery" });
-  fabric = new MintFabric(world, "https://recovery.test");
-  fabric.install();
+  ({ world, fabric } = await openMintWorld(
+    61,
+    "wallet-recovery",
+    "https://recovery.test",
+  ));
 });
 
 afterAll(() => {
@@ -163,12 +156,12 @@ describe("a lost swap whose replay meets an HTTP failure", () => {
       // Nothing was decided: the claim still waits on the mint, and the coins
       // it took in are still counted.
       expect(pendingPreviews()).toBe(1);
-      expect(spendable()).toBe(8);
+      expect(spendable(fabric.url)).toBe(8);
 
       fabric.setConditions({ httpFailures: {} });
       await reconcile();
       expect(pendingPreviews()).toBe(0);
-      expect(spendable()).toBe(8);
+      expect(spendable(fabric.url)).toBe(8);
       expect(unverified()).toBe(0);
     },
   );
@@ -185,12 +178,12 @@ describe("a lost swap whose replay meets an HTTP failure", () => {
       });
       await reconcile();
       expect(pendingPreviews()).toBe(1);
-      expect(spendable()).toBe(8);
+      expect(spendable(fabric.url)).toBe(8);
 
       fabric.setConditions({ httpFailures: {} });
       await reconcile();
       expect(pendingPreviews()).toBe(0);
-      expect(spendable()).toBe(8);
+      expect(spendable(fabric.url)).toBe(8);
       expect(unverified()).toBe(0);
     },
   );
@@ -222,13 +215,13 @@ describe("a lost deposit answer whose recovery meets an HTTP failure", () => {
         },
       });
       await reconcile();
-      expect(spendable()).toBe(0);
+      expect(spendable(fabric.url)).toBe(0);
       expect(depositRow()?.status).toBe("pending");
       expect(depositRow()?.mintOutputs).toBeDefined();
 
       fabric.setConditions({ httpFailures: {} });
       await reconcile();
-      expect(spendable()).toBe(64);
+      expect(spendable(fabric.url)).toBe(64);
       expect(depositRow()?.status).toBe("completed");
     },
   );
@@ -249,7 +242,7 @@ describe("a lost deposit answer whose recovery meets an HTTP failure", () => {
 
       fabric.setConditions({ httpFailures: {} });
       await reconcile();
-      expect(spendable()).toBe(64);
+      expect(spendable(fabric.url)).toBe(64);
     },
   );
 });
@@ -273,7 +266,7 @@ describe("a melt answered by something other than the mint", () => {
     });
     // The mint burned these coins, so none of them is spendable, and the
     // blanks that carry the change are kept.
-    expect(spendable() + reservedTotal()).toBe(64);
+    expect(spendable(fabric.url) + reservedTotal()).toBe(64);
     expect(reservedTotal()).toBeGreaterThanOrEqual(36);
     expect(meltRow()?.status).toBe("pending");
     expect(meltRow()?.meltOutputs).toBeDefined();
@@ -283,7 +276,7 @@ describe("a melt answered by something other than the mint", () => {
     expect(meltRow()?.status).toBe("completed");
     expect(reservedTotal()).toBe(0);
     // 32 paid, 1 to the route; the unused reserve came back as change.
-    expect(spendable()).toBe(64 - 33);
+    expect(spendable(fabric.url)).toBe(64 - 33);
   });
 
   // An overage of 14 is under the swap-down floor, so the whole 1024 goes in
@@ -307,7 +300,7 @@ describe("a melt answered by something other than the mint", () => {
     fabric.setConditions({ httpFailures: {} });
     await reconcile();
     expect(meltRow()?.status).toBe("completed");
-    expect(spendable()).toBe(1024 - 1003);
+    expect(spendable(fabric.url)).toBe(1024 - 1003);
     expect(meltRow()?.fee).toBe(3);
   });
 
@@ -332,7 +325,7 @@ describe("a melt answered by something other than the mint", () => {
     await reconcile();
     expect(meltRow()?.status).toBe("failed");
     expect(reservedTotal()).toBe(0);
-    expect(spendable()).toBe(64);
+    expect(spendable(fabric.url)).toBe(64);
   });
 });
 
@@ -352,7 +345,7 @@ describe("a melt the mint is still paying", () => {
   }
 
   function expectHeldWithBlanks(): void {
-    expect(spendable() + reservedTotal()).toBe(64);
+    expect(spendable(fabric.url) + reservedTotal()).toBe(64);
     expect(reservedTotal()).toBeGreaterThanOrEqual(36);
     expect(meltRow()?.status).toBe("pending");
     expect(meltRow()?.meltOutputs).toBeDefined();
@@ -379,7 +372,7 @@ describe("a melt the mint is still paying", () => {
       await reconcile();
       expect(meltRow()?.status).toBe("completed");
       expect(reservedTotal()).toBe(0);
-      expect(spendable()).toBe(64 - 33);
+      expect(spendable(fabric.url)).toBe(64 - 33);
     },
   );
 
@@ -397,7 +390,7 @@ describe("a melt the mint is still paying", () => {
     expect(meltRow()?.status).toBe("completed");
     expect(reservedTotal()).toBe(0);
     // The change comes back from the blanks kept through the PENDING answer.
-    expect(spendable()).toBe(64 - 33);
+    expect(spendable(fabric.url)).toBe(64 - 33);
   });
 
   it("refuses to price the same invoice again until the mint settles it", async () => {
@@ -432,7 +425,7 @@ describe("a melt the mint is still paying", () => {
     await reconcile();
     expect(meltRow()?.status).toBe("failed");
     expect(reservedTotal()).toBe(0);
-    expect(spendable()).toBe(64);
+    expect(spendable(fabric.url)).toBe(64);
   });
 });
 
@@ -456,7 +449,7 @@ describe("a melt swap-down whose answer was lost", () => {
     // Every coin is the user's own and unlocked; none sits in a row as a
     // token "locked to their key".
     expect(pendingPreviews()).toBe(0);
-    expect(spendable()).toBe(64);
+    expect(spendable(fabric.url)).toBe(64);
     const swap = useWalletStore
       .getState()
       .history.find((t) => t.kind === "swap");

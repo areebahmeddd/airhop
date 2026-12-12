@@ -7,7 +7,6 @@
 //   GN02  A member out of range learns a key rotation over Nostr and reads
 //         the post sealed under the new key.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }

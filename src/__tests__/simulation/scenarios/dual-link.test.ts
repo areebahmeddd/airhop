@@ -6,7 +6,6 @@
 // deduplicator discards, and a relay down the second one hands the sender its
 // own packet back.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }

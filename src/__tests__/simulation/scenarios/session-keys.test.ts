@@ -12,7 +12,6 @@
 //              peer proves it runs Airhop, and sent again until acknowledged.
 //   SK11       A ratchet message held back and restamped is not shown as new.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }

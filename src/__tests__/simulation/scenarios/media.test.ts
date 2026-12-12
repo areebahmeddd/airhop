@@ -6,7 +6,6 @@
 // stream of small packets that must NOT enter the fragment scheduler. Both share
 // one radio. Every scenario here is about what happens when they share it badly.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
   (

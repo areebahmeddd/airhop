@@ -26,7 +26,6 @@
 //   NK09  A bitchat favorite notice over Nostr is neither shown nor
 //         acknowledged, while a message beside it gets its receipt.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }

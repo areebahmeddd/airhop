@@ -7,7 +7,6 @@
 // online. These relaunch a real phone against a real relay pool and count what
 // it sends.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }

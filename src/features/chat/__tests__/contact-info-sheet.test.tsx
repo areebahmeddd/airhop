@@ -8,7 +8,6 @@ import { useContactsStore } from "@store/contacts-store";
 import { usePeerStore } from "@store/peer-store";
 import { useSettingsStore } from "@store/settings-store";
 import { act, render, screen } from "@testing-library/react-native";
-import type React from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import ContactInfoSheet from "../contact-info-sheet";
 
@@ -19,16 +18,7 @@ jest.mock("@services/mesh-service", () => ({ getMeshService: () => null }));
 
 // Reanimated has no native half under jest, so the sheet is its contents while
 // open and nothing while closed.
-jest.mock("@ui/components/bottom-sheet", () => ({
-  __esModule: true,
-  default: ({
-    visible,
-    children,
-  }: {
-    visible: boolean;
-    children: React.ReactNode;
-  }) => (visible ? children : null),
-}));
+jest.mock("@ui/components/bottom-sheet");
 
 // Animated with Reanimated, which has no native half under jest either.
 jest.mock("@ui/components/copy-glyph", () => ({

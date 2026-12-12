@@ -133,6 +133,7 @@
       "^expo-audio$": "<rootDir>/src/__mocks__/expo-audio.js",
       "^expo-network$": "<rootDir>/src/__mocks__/expo-network.js",
       "^expo-localization$": "<rootDir>/src/__mocks__/expo-localization.js",
+      "^expo-location$": "<rootDir>/src/__mocks__/expo-location.js",
       "^@app/(.*)$": "<rootDir>/src/app/$1",
       "^@bridge/(.*)$": "<rootDir>/src/bridge/$1",
       "^@core/(.*)$": "<rootDir>/src/core/$1",

@@ -7,7 +7,6 @@
 // phone, and that it never rises for the echoes a phone hears of itself, which
 // every phone in a mesh hears constantly.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }

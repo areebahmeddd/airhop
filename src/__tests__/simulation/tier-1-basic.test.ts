@@ -5,7 +5,6 @@
 // something, get a reply. Tiers B and C exist to break these; if a Tier A
 // scenario fails, nothing below it is worth reading yet.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
   (

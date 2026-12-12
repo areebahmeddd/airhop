@@ -4,7 +4,6 @@
 // bigger than the radio, when somebody walks out mid-sentence, and when two
 // transports both have a claim on the same message.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
   (

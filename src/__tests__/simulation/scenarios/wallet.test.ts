@@ -6,7 +6,6 @@
 // real BDHKE on a real secp256k1 keyset, so a double-spend is refused by the
 // same arithmetic a real mint uses.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
   (

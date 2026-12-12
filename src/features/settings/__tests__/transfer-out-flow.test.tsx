@@ -5,7 +5,6 @@
 
 import { t } from "@i18n";
 import { act, render, screen, userEvent } from "@testing-library/react-native";
-import type React from "react";
 import { AppState, type AppStateStatus } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import TransferOutFlow from "../transfer-out-flow";
@@ -110,20 +109,7 @@ jest.mock("@services/move-marker", () => ({
 
 // Reanimated has no native half under jest, so the sheet is its contents while
 // open, and a handoff runs at once.
-jest.mock("@ui/components/bottom-sheet", () => ({
-  __esModule: true,
-  default: ({
-    visible,
-    children,
-  }: {
-    visible: boolean;
-    children: React.ReactNode;
-  }) => (visible ? children : null),
-  afterSheetsClose: (open: () => void) => {
-    open();
-    return () => {};
-  },
-}));
+jest.mock("@ui/components/bottom-sheet");
 
 const METRICS = {
   frame: { x: 0, y: 0, width: 390, height: 844 },

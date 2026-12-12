@@ -16,12 +16,7 @@ import { KEYCHAIN_ITEMS, writeSecret } from "@core/crypto/keychain";
 import { secp256k1 } from "@noble/curves/secp256k1.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { useSettingsStore } from "@store/settings-store";
-import {
-  accountKey,
-  bootstrapWalletStorage,
-  useWalletStore,
-  whenWalletHydrated,
-} from "@store/wallet-store";
+import { accountKey, useWalletStore } from "@store/wallet-store";
 import { Platform } from "react-native";
 import { MintFabric } from "../../__tests__/simulation/harness/mint-fabric";
 import { World } from "../../__tests__/simulation/harness/world";
@@ -32,6 +27,7 @@ import {
   reconcile,
   resetWalletService,
 } from "../wallet-service";
+import { openMintWorld } from "./wallet-test-helpers";
 
 jest.setTimeout(60_000);
 
@@ -92,11 +88,11 @@ async function lockedToken(sats: number, pubkey: string): Promise<string> {
 
 beforeAll(async () => {
   await writeSecret(KEYCHAIN_ITEMS.walletP2pkKey, OUR_KEY);
-  await bootstrapWalletStorage();
-  await whenWalletHydrated();
-  world = new World({ seed: 21, name: "wallet-receive-guards" });
-  fabric = new MintFabric(world, "https://guards.test");
-  fabric.install();
+  ({ world, fabric } = await openMintWorld(
+    21,
+    "wallet-receive-guards",
+    "https://guards.test",
+  ));
 });
 
 afterAll(() => {

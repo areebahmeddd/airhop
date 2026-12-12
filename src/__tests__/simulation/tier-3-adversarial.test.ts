@@ -4,7 +4,6 @@
 // "the app survives": it is "the app refuses, and tells the user nothing false
 // while refusing".
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
   (
