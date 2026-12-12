@@ -135,7 +135,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "Tudo já está neste celular. Antes de continuar, veja se o celular antigo diz que foi apagado, ou escolha Apagar este celular nele.",
   "onboarding.transfer.failed_title": "A transferência não terminou",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "A transferência foi cancelada no celular antigo. Nada foi salvo aqui.",
   "onboarding.transfer.failed_interrupted":
     "A conexão caiu. Nada foi salvo aqui.",
@@ -2522,7 +2522,7 @@ export const strings: Strings = {
     "O celular que respondeu não é o do código que você escaneou.",
   "settings.transfer.failed_incompatible":
     "O celular novo tem um Airhop mais antigo. Atualize o app nele e tente de novo.",
-  "settings.transfer.failed_cancelled":
+  "settings.transfer.failed_canceled":
     "A transferência foi cancelada no celular novo.",
   "settings.transfer.failed_storage":
     "O celular novo não conseguiu salvar tudo.",

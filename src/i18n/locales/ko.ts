@@ -132,7 +132,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "모든 것이 이 휴대폰으로 옮겨졌습니다. 계속하기 전에 이전 휴대폰에 삭제되었다고 표시되는지 확인하거나, 이전 휴대폰에서 “이 휴대폰 삭제”를 선택하세요.",
   "onboarding.transfer.failed_title": "옮기기를 완료하지 못했습니다",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "이전 휴대폰에서 옮기기가 취소되었습니다. 이 휴대폰에는 아무것도 저장되지 않았습니다.",
   "onboarding.transfer.failed_interrupted":
     "연결이 끊어졌습니다. 이 휴대폰에는 아무것도 저장되지 않았습니다.",
@@ -2437,8 +2437,7 @@ export const strings: Strings = {
     "응답한 휴대폰이 스캔한 코드의 휴대폰이 아닙니다.",
   "settings.transfer.failed_incompatible":
     "새 휴대폰의 Airhop이 이전 버전입니다. 업데이트한 뒤 다시 시도하세요.",
-  "settings.transfer.failed_cancelled":
-    "새 휴대폰에서 옮기기가 취소되었습니다.",
+  "settings.transfer.failed_canceled": "새 휴대폰에서 옮기기가 취소되었습니다.",
   "settings.transfer.failed_storage":
     "새 휴대폰에 모든 것을 저장하지 못했습니다.",
   "settings.transfer.failed_interrupted":

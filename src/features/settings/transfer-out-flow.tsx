@@ -69,7 +69,7 @@ const FAILURE_BODY: Record<SenderFailure, TranslationKey> = {
   permission: "settings.transfer.failed_permission",
   "wrong-phone": "settings.transfer.failed_wrong_phone",
   incompatible: "settings.transfer.failed_incompatible",
-  canceled: "settings.transfer.failed_cancelled",
+  canceled: "settings.transfer.failed_canceled",
   storage: "settings.transfer.failed_storage",
   interrupted: "settings.transfer.failed_interrupted",
 };

@@ -24,9 +24,6 @@ jest.mock("../mesh-service", () => ({
     sendsMediaRemotely: () => true,
   }),
 }));
-jest.mock("../geohash-channel-service", () => ({
-  isGeoChannel: () => false,
-}));
 
 import { openRemoteMediaBlob } from "@core/crypto/remote-media-blob";
 import { parseRemoteMediaDescriptor } from "@core/mesh/wire/message-interaction";

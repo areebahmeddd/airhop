@@ -8,7 +8,7 @@ import type { BitcoinUnit } from "@core/payments/cashu";
 import type { LanguageCode, LanguagePreference } from "@i18n";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { getStorage } from "./mmkv";
+import { zustandStorage } from "./mmkv";
 
 // "system" is the unset state, not a listed choice: until you pick a side the
 // app is whichever the phone is, and follows it when the phone changes. The
@@ -234,16 +234,6 @@ export const DEVICE_SETTINGS = [
   "backgroundLimitsAcknowledged",
 ] as const satisfies readonly (keyof SettingsState)[];
 
-const storage = getStorage("settings-store");
-
-const mmkvStorage = {
-  getItem: (name: string): string | null => storage.getString(name) ?? null,
-  setItem: (name: string, value: string): void => storage.set(name, value),
-  removeItem: (name: string): void => {
-    storage.remove(name);
-  },
-};
-
 export const useSettingsStore = create<SettingsState>()(
   persist(
     (set, get) => ({
@@ -394,7 +384,7 @@ export const useSettingsStore = create<SettingsState>()(
     }),
     {
       name: "settings-store",
-      storage: createJSONStorage(() => mmkvStorage),
+      storage: createJSONStorage(() => zustandStorage("settings-store")),
       version: 1,
       // Re-validate the custom relays coming off disk. MMKV is plain storage,
       // and unlike every other persisted field these are hostnames rehydration

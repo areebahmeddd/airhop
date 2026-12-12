@@ -134,7 +134,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "Mọi thứ đã có trên điện thoại này. Trước khi tiếp tục, hãy chắc chắn điện thoại cũ báo đã xóa, hoặc chọn “Xóa điện thoại này” trên máy đó.",
   "onboarding.transfer.failed_title": "Chưa chuyển xong",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "Việc chuyển đã bị hủy trên điện thoại cũ. Chưa có gì được lưu ở đây.",
   "onboarding.transfer.failed_interrupted":
     "Mất kết nối. Chưa có gì được lưu ở đây.",
@@ -2478,7 +2478,7 @@ export const strings: Strings = {
     "Điện thoại vừa phản hồi không phải là máy có mã bạn đã quét.",
   "settings.transfer.failed_incompatible":
     "Điện thoại mới đang chạy Airhop cũ hơn. Hãy cập nhật máy đó rồi thử lại.",
-  "settings.transfer.failed_cancelled":
+  "settings.transfer.failed_canceled":
     "Việc chuyển đã bị hủy trên điện thoại mới.",
   "settings.transfer.failed_storage": "Điện thoại mới không lưu được mọi thứ.",
   "settings.transfer.failed_interrupted":

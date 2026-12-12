@@ -559,8 +559,3 @@ export const useGroupStore = create<GroupState>((set, get) => {
     },
   };
 });
-
-// The virtual chat channel for a group.
-export function groupChannel(groupIDHex: string): string {
-  return `group:${groupIDHex}`;
-}

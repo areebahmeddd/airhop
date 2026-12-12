@@ -5,8 +5,8 @@
 
 import { useChatStore, type ChatMessage } from "@store/chat-store";
 import { usePeerStore } from "@store/peer-store";
+import { isGeoChannel } from "@utils/channel-key";
 import { resolveDisplayName } from "@utils/peer-display-name";
-import { isGeoChannel } from "./geohash-channel-service";
 import { keepAsContact } from "./keep-as-contact";
 import { getMeshService } from "./mesh-service";
 

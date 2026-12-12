@@ -46,6 +46,7 @@ import {
   payPerson,
   receiveTrustingMint,
   reclaimTokenSend,
+  reportWalletError,
 } from "@services/payment-router";
 import {
   addMint as addMintService,
@@ -75,7 +76,7 @@ import {
   type PreparedSend,
   type RestoreResult,
 } from "@services/wallet-service";
-import { showAlert, useAlertStore } from "@store/alert-store";
+import { confirmAlert, showAlert } from "@store/alert-store";
 import { useBlockedStore } from "@store/blocked-store";
 import { useContactsStore } from "@store/contacts-store";
 import { useMeshStateStore } from "@store/mesh-state-store";
@@ -131,13 +132,7 @@ import { nostrShortLabel, peerIDToUsername } from "@utils/username";
 import * as Clipboard from "expo-clipboard";
 import { useNetworkState } from "expo-network";
 import { nip19 } from "nostr-tools";
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Animated,
@@ -552,39 +547,6 @@ export default function WalletScreen({
     [accounts, primary.unit],
   );
 
-  // ---- Error surface ----
-
-  // The service carries the "why" in `detail`; this only picks the title.
-  const reportError = useCallback((err: unknown, fallbackTitle: string) => {
-    // A code's title ("Mint refused") would contradict "nobody knows yet".
-    if (err instanceof WalletError && err.inDoubt) {
-      showAlert(err.message, err.detail ?? "");
-      return;
-    }
-    if (err instanceof WalletError) {
-      const titles: Record<string, string> = {
-        locked: t("wallet.err.locked"),
-        offline: t("wallet.err.mint_unreachable"),
-        "tor-blocked": t("wallet.err.tor_blocked"),
-        insufficient: t("wallet.err.insufficient"),
-        inexact: t("wallet.err.exact_amount"),
-        "no-mint": t("wallet.err.no_mint"),
-        unsupported: t("wallet.err.mint_unsupported"),
-        "mint-error": t("wallet.err.mint_refused"),
-        "invalid-token": t("wallet.err.unreadable"),
-        "forged-token": t("wallet.err.rejected"),
-        "already-spent": t("wallet.err.already_spent"),
-        "change-pending": t("wallet.err.change_pending"),
-      };
-      showAlert(
-        titles[err.code] ?? fallbackTitle,
-        err.detail ? `${err.message}\n\n${err.detail}` : err.message,
-      );
-      return;
-    }
-    showAlert(fallbackTitle, String(err));
-  }, []);
-
   // ---- Receive ----
 
   async function handleReceive(): Promise<void> {
@@ -650,7 +612,7 @@ export default function WalletScreen({
         );
       }
     } catch (err) {
-      reportError(err, t("wallet.receive.failed"));
+      reportWalletError(err, t("wallet.receive.failed"));
     } finally {
       setBusy(null);
     }
@@ -768,7 +730,7 @@ export default function WalletScreen({
           // sliding out.
           afterSheetsClose(() => setPending(prepared));
         } catch (err) {
-          reportError(err, t("wallet.send.build_failed"));
+          reportWalletError(err, t("wallet.send.build_failed"));
         } finally {
           setBusy(null);
         }
@@ -797,7 +759,7 @@ export default function WalletScreen({
       }
       await commit(false);
     } catch (err) {
-      reportError(err, t("wallet.send.build_failed"));
+      reportWalletError(err, t("wallet.send.build_failed"));
     } finally {
       setBusy(null);
     }
@@ -1031,7 +993,7 @@ export default function WalletScreen({
         }),
       );
     } catch (err) {
-      reportError(err, t("wallet.mint.add_failed"));
+      reportWalletError(err, t("wallet.mint.add_failed"));
     } finally {
       setBusy(null);
     }
@@ -1060,7 +1022,7 @@ export default function WalletScreen({
       if (failed.length === 0) return;
       const hosts = [...new Set(failed.map((a) => hostOf(a.mintUrl)))];
       if (failed.length === funded.length) {
-        reportError(
+        reportWalletError(
           (results[0] as PromiseRejectedResult | undefined)?.reason,
           t("wallet.refresh.failed"),
         );
@@ -1123,7 +1085,7 @@ export default function WalletScreen({
           : t("wallet.refresh.all_confirmed"),
       );
     } catch (err) {
-      reportError(err, t("wallet.refresh.failed"));
+      reportWalletError(err, t("wallet.refresh.failed"));
     } finally {
       setRefreshingMint(null);
     }
@@ -1213,7 +1175,7 @@ export default function WalletScreen({
       setVerifyError(false);
       setBackupStep("show");
     } catch (err) {
-      reportError(err, t("wallet.backup.setup_failed"));
+      reportWalletError(err, t("wallet.backup.setup_failed"));
       setBackupStep(null);
     } finally {
       setBusy(null);
@@ -1254,40 +1216,10 @@ export default function WalletScreen({
         setBackupStep("show");
       }
     } catch (err) {
-      reportError(err, t("wallet.backup.no_phrase"));
+      reportWalletError(err, t("wallet.backup.no_phrase"));
     } finally {
       setBusy(null);
     }
-  }
-
-  // Watches the alert store's visibility: a backdrop dismissal fires no button
-  // and must count as cancel.
-  function confirmReplacePhrase(body: string): Promise<boolean> {
-    return new Promise((resolve) => {
-      let settled = false;
-      const finish = (value: boolean): void => {
-        if (settled) return;
-        settled = true;
-        unsubscribe();
-        resolve(value);
-      };
-      const unsubscribe = useAlertStore.subscribe((state) => {
-        if (state.visible) return;
-        setTimeout(() => finish(false), 0);
-      });
-      showAlert(t("wallet.backup.replace_title"), body, [
-        {
-          text: T("common.cancel"),
-          style: "cancel",
-          onPress: () => finish(false),
-        },
-        {
-          text: t("wallet.backup.replace"),
-          style: "destructive",
-          onPress: () => finish(true),
-        },
-      ]);
-    });
   }
 
   function closeBackupSheet(): void {
@@ -1333,7 +1265,14 @@ export default function WalletScreen({
       const body = backupEnabled
         ? t("wallet.backup.replace_body")
         : t("wallet.backup.replace_unseen_body");
-      if (!(await confirmReplacePhrase(body))) return;
+      if (
+        !(await confirmAlert(
+          t("wallet.backup.replace_title"),
+          body,
+          t("wallet.backup.replace"),
+        ))
+      )
+        return;
     }
 
     setBusy("restore");
@@ -1356,7 +1295,7 @@ export default function WalletScreen({
       setRestoreResult(result);
       setRestoreInput("");
     } catch (err) {
-      reportError(err, t("wallet.backup.restore_failed"));
+      reportWalletError(err, t("wallet.backup.restore_failed"));
     } finally {
       setBusy(null);
       setRestoreProgress(null);
@@ -1448,7 +1387,7 @@ export default function WalletScreen({
       setDepositClock(Date.now());
       setDepositAmount("");
     } catch (err) {
-      reportError(err, t("wallet.ln.invoice_failed"));
+      reportWalletError(err, t("wallet.ln.invoice_failed"));
     } finally {
       setBusy(null);
     }
@@ -1517,7 +1456,7 @@ export default function WalletScreen({
         await quoteLightningWithdrawal({ invoice, mintUrl, unit: "sat" }),
       );
     } catch (err) {
-      reportError(err, t("wallet.ln.price_failed"));
+      reportWalletError(err, t("wallet.ln.price_failed"));
     } finally {
       setBusy(null);
     }
@@ -1568,7 +1507,7 @@ export default function WalletScreen({
         setWithdrawQuote(null);
         setWithdrawInvoice("");
       }
-      reportError(err, t("wallet.ln.payment_failed"));
+      reportWalletError(err, t("wallet.ln.payment_failed"));
     } finally {
       setBusy(null);
     }

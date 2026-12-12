@@ -11,7 +11,7 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { getStorage } from "./mmkv";
+import { zustandStorage } from "./mmkv";
 
 export interface PendingMessage {
   // Mirrors the ChatMessage id so the UI can reconcile delivery state.
@@ -111,16 +111,6 @@ interface OutboxState {
   evictExpired: (nowMs?: number) => PendingMessage[];
   clearAll: () => void;
 }
-
-const storage = getStorage("outbox-store");
-
-const mmkvStorage = {
-  getItem: (name: string): string | null => storage.getString(name) ?? null,
-  setItem: (name: string, value: string): void => storage.set(name, value),
-  removeItem: (name: string): void => {
-    storage.remove(name);
-  },
-};
 
 export const useOutboxStore = create<OutboxState>()(
   persist(
@@ -224,7 +214,7 @@ export const useOutboxStore = create<OutboxState>()(
     }),
     {
       name: "outbox-store",
-      storage: createJSONStorage(() => mmkvStorage),
+      storage: createJSONStorage(() => zustandStorage("outbox-store")),
     },
   ),
 );

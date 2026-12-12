@@ -14,7 +14,7 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { getStorage } from "./mmkv";
+import { zustandStorage } from "./mmkv";
 
 // Each map is bounded: any npub can drop a DM in the inbox, and every one of
 // them would otherwise leave an entry on disk for good. Far above the threads
@@ -72,16 +72,6 @@ function unchanged(
   );
 }
 
-const storage = getStorage("nostr-keys-store");
-
-const mmkvStorage = {
-  getItem: (name: string): string | null => storage.getString(name) ?? null,
-  setItem: (name: string, value: string): void => storage.set(name, value),
-  removeItem: (name: string): void => {
-    storage.remove(name);
-  },
-};
-
 export const useNostrKeysStore = create<NostrKeysState>()(
   persist(
     (set, get) => ({
@@ -130,7 +120,7 @@ export const useNostrKeysStore = create<NostrKeysState>()(
     }),
     {
       name: "nostr-keys-store",
-      storage: createJSONStorage(() => mmkvStorage),
+      storage: createJSONStorage(() => zustandStorage("nostr-keys-store")),
       partialize: (s) => ({ claimedBy: s.claimedBy, learned: s.learned }),
     },
   ),

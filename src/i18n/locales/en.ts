@@ -170,7 +170,7 @@ export const strings = {
   "onboarding.transfer.check_body":
     "Everything is on this phone. Before you continue, make sure your old phone says it was erased, or choose Erase this phone on it.",
   "onboarding.transfer.failed_title": "Transfer didn’t finish",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "The transfer was canceled on your old phone. Nothing was saved here.",
   "onboarding.transfer.failed_interrupted":
     "The connection dropped. Nothing was saved here.",
@@ -2476,7 +2476,7 @@ export const strings = {
     "The phone that answered isn’t the one whose code you scanned.",
   "settings.transfer.failed_incompatible":
     "Your new phone runs an older Airhop. Update it, then try again.",
-  "settings.transfer.failed_cancelled":
+  "settings.transfer.failed_canceled":
     "The transfer was canceled on your new phone.",
   "settings.transfer.failed_storage":
     "Your new phone couldn’t save everything.",

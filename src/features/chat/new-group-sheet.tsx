@@ -13,7 +13,6 @@ import {
 import { t, useT } from "@i18n";
 import { Feather } from "@react-native-vector-icons/feather/static";
 import { getMeshService } from "@services/mesh-service";
-import { groupChannel } from "@store/group-store";
 import { isPerson, usePeerStore } from "@store/peer-store";
 import Avatar from "@ui/components/avatar";
 import BottomSheet from "@ui/components/bottom-sheet";
@@ -29,6 +28,7 @@ import {
   Spacing,
   useThemeColors,
 } from "@ui/theme";
+import { groupChannel } from "@utils/channel-key";
 import { useMemo, useState } from "react";
 import {
   Pressable,

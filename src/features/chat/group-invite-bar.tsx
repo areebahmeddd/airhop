@@ -2,15 +2,17 @@
 // under: an invite's Join or Decline, since nothing is read or sent in a group
 // until the user joins it, and Leave once its creator removed us.
 
+import { peerIDFromFingerprint } from "@core/crypto/peer-id";
 import { t, useT } from "@i18n";
 import { getMeshService } from "@services/mesh-service";
 import { showAlert } from "@store/alert-store";
 import { useBlockedStore } from "@store/blocked-store";
 import { useChatStore } from "@store/chat-store";
 import { useContactsStore } from "@store/contacts-store";
-import { groupChannel, useGroupStore } from "@store/group-store";
+import { useGroupStore } from "@store/group-store";
 import PrimaryButton from "@ui/components/primary-button";
 import { Spacing, useThemeColors } from "@ui/theme";
+import { groupChannel } from "@utils/channel-key";
 import { systemRow } from "@utils/message-text";
 import React, { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
@@ -50,7 +52,7 @@ function declineGroupInvite(channel: string, onDeclined: () => void): void {
     .invites.find((i) => i.groupID === groupIDHex);
   const inviterID = invite?.invitedBy;
   const inviter = invite?.members.find(
-    (m) => m.fingerprint.slice(0, 16) === inviterID,
+    (m) => peerIDFromFingerprint(m.fingerprint) === inviterID,
   );
   const decline = (): void => {
     leaveConversation(channel);

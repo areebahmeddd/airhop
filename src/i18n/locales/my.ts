@@ -130,7 +130,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "အားလုံး ဤဖုန်းပေါ်တွင် ရှိပါပြီ။ ဆက်မလုပ်မီ သင့်ဖုန်းအဟောင်းက ဖျက်ပြီးကြောင်း ပြနေသည်ကို သေချာပါစေ၊ သို့မဟုတ် ၎င်းပေါ်တွင် ဤဖုန်းကို ဖျက်ပါ ကို ရွေးပါ။",
   "onboarding.transfer.failed_title": "လွှဲပြောင်းမှု မပြီးဆုံးခဲ့ပါ",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "လွှဲပြောင်းမှုကို သင့်ဖုန်းအဟောင်းတွင် ပယ်ဖျက်ခဲ့သည်။ ဤနေရာတွင် ဘာမျှ မသိမ်းဆည်းခဲ့ပါ။",
   "onboarding.transfer.failed_interrupted":
     "ချိတ်ဆက်မှု ပြတ်သွားသည်။ ဤနေရာတွင် ဘာမျှ မသိမ်းဆည်းခဲ့ပါ။",
@@ -2387,7 +2387,7 @@ export const strings: Strings = {
     "ပြန်ဖြေသော ဖုန်းသည် သင်စကန်ဖတ်ခဲ့သော ကုဒ်၏ ဖုန်း မဟုတ်ပါ။",
   "settings.transfer.failed_incompatible":
     "သင့်ဖုန်းအသစ်တွင် ပိုဟောင်းသော Airhop ရှိနေသည်။ ၎င်းကို အပ်ဒိတ်လုပ်ပြီး ထပ်စမ်းကြည့်ပါ။",
-  "settings.transfer.failed_cancelled": "လွှဲပြောင်းမှုကို သင့်ဖုန်းအသစ်တွင် ပယ်ဖျက်ခဲ့သည်။",
+  "settings.transfer.failed_canceled": "လွှဲပြောင်းမှုကို သင့်ဖုန်းအသစ်တွင် ပယ်ဖျက်ခဲ့သည်။",
   "settings.transfer.failed_storage": "သင့်ဖုန်းအသစ်က အားလုံးကို မသိမ်းဆည်းနိုင်ခဲ့ပါ။",
   "settings.transfer.failed_interrupted": "အားလုံး မပို့ရသေးမီ ချိတ်ဆက်မှု ပြတ်သွားသည်။",
   "settings.transfer.unchanged": "ဘာမျှ မရွှေ့ခဲ့ပါ၊ ဤဖုန်းသည် ယခင်အတိုင်း အလုပ်လုပ်ပါသည်။",

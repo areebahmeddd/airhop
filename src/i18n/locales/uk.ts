@@ -134,7 +134,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "Усе вже на цьому телефоні. Перш ніж продовжити, переконайтеся, що старий телефон повідомив про стирання, або виберіть на ньому «Стерти цей телефон».",
   "onboarding.transfer.failed_title": "Перенесення не завершено",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "Перенесення скасовано на старому телефоні. Тут нічого не збережено.",
   "onboarding.transfer.failed_interrupted":
     "З’єднання обірвалося. Тут нічого не збережено.",
@@ -2495,7 +2495,7 @@ export const strings: Strings = {
     "Відповів не той телефон, чий код ви відсканували.",
   "settings.transfer.failed_incompatible":
     "На новому телефоні старіша версія Airhop. Оновіть її і спробуйте ще раз.",
-  "settings.transfer.failed_cancelled":
+  "settings.transfer.failed_canceled":
     "Перенесення скасовано на новому телефоні.",
   "settings.transfer.failed_storage": "Новий телефон не зміг зберегти все.",
   "settings.transfer.failed_interrupted":

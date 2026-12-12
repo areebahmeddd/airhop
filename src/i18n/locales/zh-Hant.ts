@@ -129,7 +129,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "所有內容都已在這支手機上。繼續之前，請確認舊手機顯示已抹除，或在舊手機上選擇「抹除這支手機」。",
   "onboarding.transfer.failed_title": "轉移未完成",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "舊手機上取消了轉移。這裡沒有儲存任何內容。",
   "onboarding.transfer.failed_interrupted":
     "連線中斷了。這裡沒有儲存任何內容。",
@@ -2320,7 +2320,7 @@ export const strings: Strings = {
     "回應的手機不是你掃描的那個碼所屬的手機。",
   "settings.transfer.failed_incompatible":
     "新手機上的 Airhop 版本較舊。請先更新，然後再試一次。",
-  "settings.transfer.failed_cancelled": "新手機上取消了轉移。",
+  "settings.transfer.failed_canceled": "新手機上取消了轉移。",
   "settings.transfer.failed_storage": "新手機無法儲存全部內容。",
   "settings.transfer.failed_interrupted": "全部傳送完之前，連線中斷了。",
   "settings.transfer.unchanged": "什麼都沒有轉移，這支手機照常可用。",

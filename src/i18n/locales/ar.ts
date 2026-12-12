@@ -131,7 +131,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "كل شيء صار على هذا الهاتف. قبل المتابعة، تأكّد أن هاتفك القديم يُظهر أنه مُسح، أو اختر «امسح هذا الهاتف» عليه.",
   "onboarding.transfer.failed_title": "لم يكتمل النقل",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "أُلغي النقل على هاتفك القديم. لم يُحفظ شيء هنا.",
   "onboarding.transfer.failed_interrupted": "انقطع الاتصال. لم يُحفظ شيء هنا.",
   "onboarding.transfer.failed_storage":
@@ -2393,7 +2393,7 @@ export const strings: Strings = {
     "الهاتف الذي ردّ ليس الهاتف الذي مسحت رمزه.",
   "settings.transfer.failed_incompatible":
     "يعمل هاتفك الجديد بإصدار أقدم من Airhop. حدّثه، ثم أعد المحاولة.",
-  "settings.transfer.failed_cancelled": "أُلغي النقل على هاتفك الجديد.",
+  "settings.transfer.failed_canceled": "أُلغي النقل على هاتفك الجديد.",
   "settings.transfer.failed_storage": "تعذّر على هاتفك الجديد حفظ كل شيء.",
   "settings.transfer.failed_interrupted": "انقطع الاتصال قبل إرسال كل شيء.",
   "settings.transfer.unchanged": "لم يُنقل شيء، ويعمل هذا الهاتف كما كان.",

@@ -2,6 +2,7 @@
 // the messages and owns the composer, the send path and everything a message
 // can carry: attachments, voice, live video and ecash.
 
+import { peerIDFromFingerprint } from "@core/crypto/peer-id";
 import { nicknameKey, normalizeNickname } from "@core/mesh/discovery/nickname";
 import type { TranscodeRange } from "@core/mesh/video/transcode-plan";
 import {
@@ -71,10 +72,7 @@ import {
   sizeLabel,
   type AttachmentMeta,
 } from "@services/file-transfer-service";
-import {
-  isGeoChannel,
-  type GeoParticipant,
-} from "@services/geohash-channel-service";
+import { type GeoParticipant } from "@services/geohash-channel-service";
 import { prepareImageForSend } from "@services/image-compression";
 import { keepAsContact } from "@services/keep-as-contact";
 import { LiveVideoReceiver } from "@services/live-video-receiver";
@@ -117,7 +115,7 @@ import {
 } from "@store/chat-store";
 import { loadDraft, saveDraft } from "@store/composer-drafts";
 import { isVerified, useContactsStore } from "@store/contacts-store";
-import { groupChannel, useGroupStore } from "@store/group-store";
+import { useGroupStore } from "@store/group-store";
 import { locationOffBanner, useMeshStateStore } from "@store/mesh-state-store";
 import { isPerson, isPresent, usePeerStore } from "@store/peer-store";
 import { placeNameKey, usePlaceNamesStore } from "@store/place-names-store";
@@ -162,7 +160,12 @@ import {
   Spacing,
   useThemeColors,
 } from "@ui/theme";
-import { isManualGeoChannel, manualGeohashOf } from "@utils/channel-key";
+import {
+  groupChannel,
+  isGeoChannel,
+  isManualGeoChannel,
+  manualGeohashOf,
+} from "@utils/channel-key";
 import { channelInviteLink } from "@utils/deep-link";
 import { unconfirmedSince } from "@utils/delivery-silence";
 import { emoteLine, expandEmote, screenshotNotice } from "@utils/emote";
@@ -2244,7 +2247,7 @@ export default function MessageThread({
         [];
       const blocked = useBlockedStore.getState();
       return members
-        .filter((m) => !blocked.isBlocked(m.fingerprint.slice(0, 16)))
+        .filter((m) => !blocked.isBlocked(peerIDFromFingerprint(m.fingerprint)))
         .map((m) => ({ id: m.fingerprint, nickname: m.nickname }));
     }
     if (isGeo) {

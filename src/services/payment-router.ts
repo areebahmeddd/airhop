@@ -17,7 +17,7 @@
 import { PRIVATE_MESSAGE_MAX_CONTENT_BYTES } from "@core/mesh/wire/noise-payload";
 import { tokenMintUrl } from "@core/payments/cashu";
 import { t, tPlural, type TranslationKey } from "@i18n";
-import { showAlert, useAlertStore } from "@store/alert-store";
+import { confirmAlert, showAlert } from "@store/alert-store";
 import { useChatStore, type ChatMessage } from "@store/chat-store";
 import { useContactsStore } from "@store/contacts-store";
 import { useOutboxStore } from "@store/outbox-store";
@@ -394,7 +394,7 @@ async function payAsToken(params: {
   }
   if (!quote.exact) {
     // Before reserving: an inexact send overpays irreversibly once redeemed.
-    const confirmed = await confirm(
+    const confirmed = await confirmAlert(
       t("wallet.err.exact_amount"),
       t("wallet.xfer.inexact_body", {
         ...amountParts(params.amount, params.unit),
@@ -649,7 +649,11 @@ export function startReclaimFollow(): void {
   });
 }
 
-export function reportWalletError(err: unknown): void {
+// The service carries the "why" in `detail`; this only picks the title.
+export function reportWalletError(
+  err: unknown,
+  fallbackTitle = t("wallet.xfer.could_not_send"),
+): void {
   // A code's title ("Mint refused") would contradict "nobody knows yet".
   if (err instanceof WalletError && err.inDoubt) {
     showAlert(err.message, err.detail ?? "");
@@ -671,12 +675,12 @@ export function reportWalletError(err: unknown): void {
       "change-pending": t("wallet.err.change_pending"),
     };
     showAlert(
-      titles[err.code] ?? t("wallet.xfer.could_not_send"),
+      titles[err.code] ?? fallbackTitle,
       err.detail ? `${err.message}\n\n${err.detail}` : err.message,
     );
     return;
   }
-  showAlert(t("wallet.xfer.could_not_send"), String(err));
+  showAlert(fallbackTitle, String(err));
 }
 
 // Receive a token, asking before adding a mint the wallet has never used: never
@@ -696,7 +700,7 @@ export async function receiveTrustingMint(
       mintUrl !== null &&
       useWalletStore.getState().mints[normalizeMintUrl(mintUrl)] === undefined;
     if (!unknownMint) throw err;
-    const trusted = await confirm(
+    const trusted = await confirmAlert(
       t("wallet.svc.unknown_mint"),
       t("wallet.receive.trust_mint_body", { mint: hostOf(mintUrl) }),
       t("wallet.mint.add_short"),
@@ -716,7 +720,7 @@ function confirmPayment(
   final: boolean,
   note = "",
 ): Promise<boolean> {
-  return confirm(
+  return confirmAlert(
     t("wallet.pay.confirm_title", {
       ...amountParts(amount, unit),
       name,
@@ -726,41 +730,4 @@ function confirmPayment(
       : t("wallet.pay.confirm_reclaimable")) + note,
     t("wallet.xfer.send_amount", { amount: amountParts(amount, unit).amount }),
   );
-}
-
-// Promise over the alert store. A backdrop tap fires no onPress, so a
-// button-only promise would never settle and the send would hang. Watching
-// `visible` resolves any dismissal that was not a confirm as false.
-function confirm(
-  title: string,
-  message: string,
-  confirmLabel: string,
-): Promise<boolean> {
-  return new Promise((resolve) => {
-    let settled = false;
-    const finish = (value: boolean): void => {
-      if (settled) return;
-      settled = true;
-      unsubscribe();
-      resolve(value);
-    };
-    // custom-alert hides before calling onPress, so this fires on a confirm
-    // too. Deferring a tick lets that onPress settle first.
-    const unsubscribe = useAlertStore.subscribe((state) => {
-      if (state.visible) return;
-      setTimeout(() => finish(false), 0);
-    });
-    showAlert(title, message, [
-      {
-        text: t("common.cancel"),
-        style: "cancel",
-        onPress: () => finish(false),
-      },
-      {
-        text: confirmLabel,
-        style: "destructive",
-        onPress: () => finish(true),
-      },
-    ]);
-  });
 }

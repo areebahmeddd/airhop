@@ -10,7 +10,7 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { getStorage } from "./mmkv";
+import { zustandStorage } from "./mmkv";
 
 interface GeohashBookmarksState {
   // Geohash cells, newest first.
@@ -19,16 +19,6 @@ interface GeohashBookmarksState {
   remove: (geohash: string) => void;
   clearAll: () => void;
 }
-
-const storage = getStorage("geohash-bookmarks-store");
-
-const mmkvStorage = {
-  getItem: (name: string): string | null => storage.getString(name) ?? null,
-  setItem: (name: string, value: string): void => storage.set(name, value),
-  removeItem: (name: string): void => {
-    storage.remove(name);
-  },
-};
 
 export const useGeohashBookmarksStore = create<GeohashBookmarksState>()(
   persist(
@@ -55,7 +45,9 @@ export const useGeohashBookmarksStore = create<GeohashBookmarksState>()(
     }),
     {
       name: "geohash-bookmarks-store",
-      storage: createJSONStorage(() => mmkvStorage),
+      storage: createJSONStorage(() =>
+        zustandStorage("geohash-bookmarks-store"),
+      ),
     },
   ),
 );

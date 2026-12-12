@@ -131,7 +131,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "ทุกอย่างอยู่บนโทรศัพท์เครื่องนี้แล้ว ก่อนดำเนินการต่อ ตรวจสอบให้แน่ใจว่าเครื่องเก่าแจ้งว่าล้างแล้ว หรือเลือก “ล้างโทรศัพท์เครื่องนี้” บนเครื่องเก่า",
   "onboarding.transfer.failed_title": "การย้ายไม่เสร็จสมบูรณ์",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "การย้ายถูกยกเลิกบนโทรศัพท์เครื่องเก่า ไม่มีสิ่งใดถูกบันทึกไว้ที่นี่",
   "onboarding.transfer.failed_interrupted": "การเชื่อมต่อขาดหาย ไม่มีสิ่งใดถูกบันทึกไว้ที่นี่",
   "onboarding.transfer.failed_storage":
@@ -2318,7 +2318,7 @@ export const strings: Strings = {
   "settings.transfer.failed_wrong_phone": "โทรศัพท์ที่ตอบกลับไม่ใช่เครื่องที่คุณสแกนโค้ด",
   "settings.transfer.failed_incompatible":
     "โทรศัพท์เครื่องใหม่ใช้ Airhop เวอร์ชันเก่ากว่า อัปเดตแล้วลองอีกครั้ง",
-  "settings.transfer.failed_cancelled": "การย้ายถูกยกเลิกบนโทรศัพท์เครื่องใหม่",
+  "settings.transfer.failed_canceled": "การย้ายถูกยกเลิกบนโทรศัพท์เครื่องใหม่",
   "settings.transfer.failed_storage": "โทรศัพท์เครื่องใหม่บันทึกทุกอย่างไม่ได้",
   "settings.transfer.failed_interrupted": "การเชื่อมต่อขาดหายก่อนส่งทุกอย่างเสร็จ",
   "settings.transfer.unchanged": "ไม่มีสิ่งใดถูกย้าย และโทรศัพท์เครื่องนี้ใช้งานได้เหมือนเดิม",

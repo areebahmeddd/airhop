@@ -17,14 +17,16 @@ import { useActivityStore } from "@store/activity-store";
 import { useChatStore } from "@store/chat-store";
 import { useLocationNotesStore } from "@store/location-notes-store";
 import { useSettingsStore } from "@store/settings-store";
-import type { Event } from "nostr-tools";
 import {
   GEO_CHANNEL_PRECISION,
-  GeohashChannelService,
-  geohashLevelName,
   isGeoChannel,
   isValidGeohash,
   normalizeGeohash,
+} from "@utils/channel-key";
+import type { Event } from "nostr-tools";
+import {
+  GeohashChannelService,
+  geohashLevelName,
 } from "../geohash-channel-service";
 
 // Fixed, so the heartbeat tests resolve #city to one known cell. The "mock"

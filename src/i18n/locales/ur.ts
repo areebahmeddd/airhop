@@ -135,7 +135,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "سب کچھ اس فون پر آ گیا ہے۔ آگے بڑھنے سے پہلے یقینی بنائیں کہ آپ کا پرانا فون بتا رہا ہے کہ وہ صاف ہو گیا، یا اس پر ”یہ فون صاف کریں“ منتخب کریں۔",
   "onboarding.transfer.failed_title": "منتقلی مکمل نہیں ہوئی",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "آپ کے پرانے فون پر منتقلی منسوخ کر دی گئی۔ یہاں کچھ محفوظ نہیں ہوا۔",
   "onboarding.transfer.failed_interrupted":
     "کنکشن ٹوٹ گیا۔ یہاں کچھ محفوظ نہیں ہوا۔",
@@ -2462,7 +2462,7 @@ export const strings: Strings = {
     "جس فون نے جواب دیا وہ وہ نہیں جس کا کوڈ آپ نے اسکین کیا تھا۔",
   "settings.transfer.failed_incompatible":
     "آپ کے نئے فون پر Airhop کا پرانا ورژن ہے۔ اسے اپ ڈیٹ کریں، پھر دوبارہ کوشش کریں۔",
-  "settings.transfer.failed_cancelled":
+  "settings.transfer.failed_canceled":
     "آپ کے نئے فون پر منتقلی منسوخ کر دی گئی۔",
   "settings.transfer.failed_storage": "آپ کا نیا فون سب کچھ محفوظ نہیں کر سکا۔",
   "settings.transfer.failed_interrupted":

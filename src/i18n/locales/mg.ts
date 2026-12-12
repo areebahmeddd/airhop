@@ -136,7 +136,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "Efa eto amin'ity findy ity ny zava-drehetra. Alohan'ny hanohizanao, ataovy azo antoka fa milaza ny findinao taloha fa voafafa izy, na safidio ao aminy ny Fafao ity findy ity.",
   "onboarding.transfer.failed_title": "Tsy vita ny famindrana",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "Nofoanana tamin'ny findinao taloha ny famindrana. Tsy nisy voatahiry teto.",
   "onboarding.transfer.failed_interrupted":
     "Tapaka ny fifandraisana. Tsy nisy voatahiry teto.",
@@ -2573,7 +2573,7 @@ export const strings: Strings = {
     "Tsy ilay findy nalainao sary ny kaodiny ilay findy namaly.",
   "settings.transfer.failed_incompatible":
     "Airhop taloha kokoa no mandeha amin'ny findinao vaovao. Havaozy izy, dia andramo indray.",
-  "settings.transfer.failed_cancelled":
+  "settings.transfer.failed_canceled":
     "Nofoanana tamin'ny findinao vaovao ny famindrana.",
   "settings.transfer.failed_storage":
     "Tsy nahatahiry ny zava-drehetra ny findinao vaovao.",

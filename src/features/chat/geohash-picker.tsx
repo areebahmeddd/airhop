@@ -13,14 +13,10 @@
 
 import { useT } from "@i18n";
 import { Feather } from "@react-native-vector-icons/feather/static";
-import {
-  geohashLevelName,
-  isValidGeohash,
-} from "@services/geohash-channel-service";
+import { geohashLevelName } from "@services/geohash-channel-service";
 import { getMeshService } from "@services/mesh-service";
 import AppModal from "@ui/components/app-modal";
 import PrimaryButton from "@ui/components/primary-button";
-import RingAlertSheet from "@ui/components/ring-alert-sheet";
 import { useReducedMotion } from "@ui/hooks/use-reduced-motion";
 import {
   BUTTON_HEIGHT,
@@ -36,6 +32,7 @@ import {
   Spacing,
   useThemeColors,
 } from "@ui/theme";
+import { isValidGeohash } from "@utils/channel-key";
 import { formatCellSize } from "@utils/format";
 import { startTarget } from "@utils/globe-camera";
 import { MAX_PRECISION, cellCoverageMeters } from "@utils/globe-math";
@@ -53,6 +50,7 @@ import { Skia } from "react-native-skia";
 import { scheduleOnRN, scheduleOnUI } from "react-native-worklets";
 import { makeEngine, setStill, stepPrecision, stop } from "./globe-engine";
 import { GlobeView } from "./globe-view";
+import RingAlertSheet from "./ring-alert-sheet";
 
 // Skia draws with Vulkan on Android and Metal on iOS. A phone with neither
 // still installs Airhop (the manifest drops Skia's Vulkan requirement) but

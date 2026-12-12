@@ -138,7 +138,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "Nasa teleponong ito na ang lahat. Bago magpatuloy, tiyaking sinasabi ng luma mong telepono na nalinis na ito, o piliin doon ang “Linisin ang teleponong ito”.",
   "onboarding.transfer.failed_title": "Hindi natapos ang paglipat",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "Kinansela ang paglipat sa luma mong telepono. Walang na-save dito.",
   "onboarding.transfer.failed_interrupted":
     "Naputol ang koneksyon. Walang na-save dito.",
@@ -2558,7 +2558,7 @@ export const strings: Strings = {
     "Hindi ang teleponong sumagot ang may-ari ng code na na-scan mo.",
   "settings.transfer.failed_incompatible":
     "Mas lumang Airhop ang nasa bagong telepono mo. I-update ito, tapos subukan ulit.",
-  "settings.transfer.failed_cancelled":
+  "settings.transfer.failed_canceled":
     "Kinansela ang paglipat sa bagong telepono mo.",
   "settings.transfer.failed_storage":
     "Hindi na-save ng bagong telepono mo ang lahat.",

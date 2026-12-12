@@ -24,9 +24,6 @@ jest.mock("../mesh-service", () => ({
         }
       : null,
 }));
-jest.mock("../geohash-channel-service", () => ({
-  isGeoChannel: (channel: string) => channel.startsWith("geohash:"),
-}));
 
 import { useChatStore, type ChatMessage } from "@store/chat-store";
 import { transmitMessage, type SendNotice } from "../message-send";

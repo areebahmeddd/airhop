@@ -14,11 +14,10 @@ import {
   Feather,
   type FeatherIconName,
 } from "@react-native-vector-icons/feather/static";
-import { isGeoChannel } from "@services/geohash-channel-service";
 import { showAlert } from "@store/alert-store";
 import { useBlockedStore } from "@store/blocked-store";
 import { useChatStore } from "@store/chat-store";
-import { groupChannel, useGroupStore } from "@store/group-store";
+import { useGroupStore } from "@store/group-store";
 import Avatar from "@ui/components/avatar";
 import BottomSheet from "@ui/components/bottom-sheet";
 import UpperText from "@ui/components/upper-text";
@@ -30,6 +29,7 @@ import {
   Spacing,
   useThemeColors,
 } from "@ui/theme";
+import { groupChannel, isGeoChannel } from "@utils/channel-key";
 import { channelLabel } from "@utils/conversation-display-name";
 import { mediaBlockedReason } from "@utils/media-policy";
 import { resolveDisplayName } from "@utils/peer-display-name";

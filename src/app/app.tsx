@@ -14,6 +14,7 @@ import DmList from "@features/chat/dm-list";
 import { JoinLinkSheet } from "@features/chat/join-link-sheet";
 import MessageThread from "@features/chat/message-thread";
 import NotificationCenter from "@features/chat/notification-center";
+import RingAlertSheet from "@features/chat/ring-alert-sheet";
 import { StartNewSheet } from "@features/chat/start-new-sheet";
 import PeerList from "@features/discovery/peer-list";
 import LockScreen from "@features/lock/lock-screen";
@@ -159,7 +160,6 @@ import {
   installGlobalErrorHandler,
 } from "@ui/components/error-boundary";
 import MeshStatusBar from "@ui/components/mesh-status-bar";
-import RingAlertSheet from "@ui/components/ring-alert-sheet";
 import SearchField from "@ui/components/search-field";
 import TransferBadge from "@ui/components/transfer-badge";
 import UnreadBadge from "@ui/components/unread-badge";

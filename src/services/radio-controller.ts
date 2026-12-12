@@ -38,6 +38,7 @@
 // every device and instant on most.
 
 import AirhopBLE from "@bridge/NativeAirhopBLE";
+import { BLE_SERVICE_UUID } from "@core/mesh/wire/ble-service-uuid";
 import { useMeshStateStore, type BleBlocker } from "@store/mesh-state-store";
 import { useSettingsStore } from "@store/settings-store";
 import { PowerPolicy } from "./power-policy";
@@ -89,8 +90,6 @@ const ADVERTISE_FAILED_FEATURE_UNSUPPORTED = 5;
 // slot another app holds would be asked for five times a second.
 const ADVERTISE_RETRY_STEP_MS = 3_000;
 const ADVERTISE_RETRY_MAX_MS = 30_000;
-
-export const BLE_SERVICE_UUID = "F47B5E2D-4A9E-4C5A-9B3F-8E1D2C3A4B5C";
 
 // Turn observed facts into the one thing standing in the way. Pure, so the
 // mapping is testable without a device and cannot drift from the banner copy.

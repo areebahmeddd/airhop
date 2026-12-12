@@ -130,7 +130,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "ਸਭ ਕੁਝ ਇਸ ਫ਼ੋਨ ’ਤੇ ਆ ਗਿਆ ਹੈ। ਅੱਗੇ ਵਧਣ ਤੋਂ ਪਹਿਲਾਂ ਪੱਕਾ ਕਰੋ ਕਿ ਤੁਹਾਡਾ ਪੁਰਾਣਾ ਫ਼ੋਨ ਦੱਸ ਰਿਹਾ ਹੈ ਕਿ ਉਹ ਸਾਫ਼ ਹੋ ਗਿਆ, ਜਾਂ ਉਸ ’ਤੇ “ਇਹ ਫ਼ੋਨ ਸਾਫ਼ ਕਰੋ” ਚੁਣੋ।",
   "onboarding.transfer.failed_title": "ਤਬਾਦਲਾ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "ਤੁਹਾਡੇ ਪੁਰਾਣੇ ਫ਼ੋਨ ’ਤੇ ਤਬਾਦਲਾ ਰੱਦ ਕਰ ਦਿੱਤਾ ਗਿਆ। ਇੱਥੇ ਕੁਝ ਵੀ ਨਹੀਂ ਸੰਭਾਲਿਆ ਗਿਆ।",
   "onboarding.transfer.failed_interrupted":
     "ਕਨੈਕਸ਼ਨ ਟੁੱਟ ਗਿਆ। ਇੱਥੇ ਕੁਝ ਵੀ ਨਹੀਂ ਸੰਭਾਲਿਆ ਗਿਆ।",
@@ -2384,7 +2384,7 @@ export const strings: Strings = {
     "ਜਿਸ ਫ਼ੋਨ ਨੇ ਜਵਾਬ ਦਿੱਤਾ, ਉਹ ਉਹ ਫ਼ੋਨ ਨਹੀਂ ਜਿਸ ਦਾ ਕੋਡ ਤੁਸੀਂ ਸਕੈਨ ਕੀਤਾ ਸੀ।",
   "settings.transfer.failed_incompatible":
     "ਤੁਹਾਡੇ ਨਵੇਂ ਫ਼ੋਨ ’ਤੇ Airhop ਦਾ ਪੁਰਾਣਾ ਸੰਸਕਰਣ ਹੈ। ਉਸ ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-  "settings.transfer.failed_cancelled": "ਤੁਹਾਡੇ ਨਵੇਂ ਫ਼ੋਨ ’ਤੇ ਤਬਾਦਲਾ ਰੱਦ ਕਰ ਦਿੱਤਾ ਗਿਆ।",
+  "settings.transfer.failed_canceled": "ਤੁਹਾਡੇ ਨਵੇਂ ਫ਼ੋਨ ’ਤੇ ਤਬਾਦਲਾ ਰੱਦ ਕਰ ਦਿੱਤਾ ਗਿਆ।",
   "settings.transfer.failed_storage": "ਤੁਹਾਡਾ ਨਵਾਂ ਫ਼ੋਨ ਸਭ ਕੁਝ ਸੰਭਾਲ ਨਹੀਂ ਸਕਿਆ।",
   "settings.transfer.failed_interrupted": "ਸਭ ਕੁਝ ਭੇਜੇ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਕਨੈਕਸ਼ਨ ਟੁੱਟ ਗਿਆ।",
   "settings.transfer.unchanged": "ਕੁਝ ਵੀ ਨਹੀਂ ਗਿਆ, ਅਤੇ ਇਹ ਫ਼ੋਨ ਪਹਿਲਾਂ ਵਾਂਗ ਚੱਲ ਰਿਹਾ ਹੈ।",

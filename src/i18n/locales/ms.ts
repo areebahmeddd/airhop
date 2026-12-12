@@ -134,7 +134,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "Semuanya sudah ada pada telefon ini. Sebelum meneruskan, pastikan telefon lama anda menyatakan ia telah dibersihkan, atau pilih Bersihkan telefon ini padanya.",
   "onboarding.transfer.failed_title": "Pemindahan tidak selesai",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "Pemindahan dibatalkan pada telefon lama anda. Tiada apa-apa disimpan di sini.",
   "onboarding.transfer.failed_interrupted":
     "Sambungan terputus. Tiada apa-apa disimpan di sini.",
@@ -2521,7 +2521,7 @@ export const strings: Strings = {
     "Telefon yang menjawab bukan telefon yang kodnya anda imbas.",
   "settings.transfer.failed_incompatible":
     "Telefon baharu anda menjalankan Airhop yang lebih lama. Kemas kininya, kemudian cuba lagi.",
-  "settings.transfer.failed_cancelled":
+  "settings.transfer.failed_canceled":
     "Pemindahan dibatalkan pada telefon baharu anda.",
   "settings.transfer.failed_storage":
     "Telefon baharu anda tidak dapat menyimpan semuanya.",

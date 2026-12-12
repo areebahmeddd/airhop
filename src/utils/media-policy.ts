@@ -21,6 +21,7 @@
 
 import { MESH_PUBLIC_CHANNEL } from "@core/router/message-router";
 import { t } from "@i18n";
+import { isGeoChannel } from "./channel-key";
 
 // The public BLE broadcast channel: bitchat's single mesh room, which its UI
 // labels "bluetooth" rather than naming as a channel.
@@ -40,22 +41,6 @@ export const BRIDGE_CHANNEL = MESH_PUBLIC_CHANNEL;
 export function canSendMedia(channel: string): boolean {
   if (channel.startsWith("dm:")) return !channel.startsWith("dm:nostr_");
   return channel === BRIDGE_CHANNEL;
-}
-
-// The location-scoped channels, listed here rather than imported so this stays
-// a pure util with no service dependencies. Source of truth for the named ones
-// is GEO_CHANNEL_PRECISION in services/geohash-channel-service; a teleported
-// cell is keyed `geohash:<gh>`. Pinned by this module's tests.
-const GEO_CHANNELS = new Set([
-  "#block",
-  "#neighborhood",
-  "#city",
-  "#province",
-  "#region",
-]);
-
-function isLocationChannel(channel: string): boolean {
-  return GEO_CHANNELS.has(channel) || channel.startsWith("geohash:");
 }
 
 // Whether a screenshot here should tell the other people in the conversation.
@@ -95,7 +80,7 @@ export function mediaBlockedReason(channel: string): string | null {
   if (channel.startsWith("dm:nostr_")) {
     return t("media.blocked.nostr_only");
   }
-  if (isLocationChannel(channel)) {
+  if (isGeoChannel(channel)) {
     return t("media.blocked.location_channel");
   }
   // Everything left is private: a `#name` channel or a `group:<id>`.

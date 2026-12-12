@@ -23,7 +23,10 @@ import {
 import type { Identity } from "@core/crypto/identity";
 import { noiseXOpen, noiseXSeal } from "@core/crypto/noise-x";
 import { NoiseHandshake, type NoiseSession } from "@core/crypto/noise-xx";
-import { peerIDFromNoiseKey } from "@core/crypto/peer-id";
+import {
+  peerIDFromFingerprint,
+  peerIDFromNoiseKey,
+} from "@core/crypto/peer-id";
 import {
   FIRST_PROOF_TIMEOUT_MS,
   HELD_SESSION_GRACE_MS,
@@ -311,7 +314,7 @@ import {
   takeGroupRelayCopies,
   takeOwedGroupStates,
 } from "@store/group-invite-outbox-store";
-import { groupChannel, useGroupStore } from "@store/group-store";
+import { useGroupStore } from "@store/group-store";
 import { useIncomingRingStore } from "@store/incoming-ring-store";
 import { useMeshStateStore } from "@store/mesh-state-store";
 import { useNostrKeysStore } from "@store/nostr-keys-store";
@@ -326,7 +329,12 @@ import { notifyInboundRing, useRingStore } from "@store/ring-store";
 import { useSettingsStore } from "@store/settings-store";
 import { useTransferStore } from "@store/transfer-store";
 import { BoundedIdSet } from "@utils/bounded-id-set";
-import { geohashChannel, isManualGeoChannel } from "@utils/channel-key";
+import {
+  geohashChannel,
+  groupChannel,
+  isGeoChannel,
+  isManualGeoChannel,
+} from "@utils/channel-key";
 import { timerChangeKey } from "@utils/disappearing-timer";
 import { inboundText } from "@utils/emote";
 import { BRIDGE_CHANNEL, canSendMedia } from "@utils/media-policy";
@@ -356,7 +364,6 @@ import {
 } from "./file-transfer-service";
 import {
   GeohashChannelService,
-  isGeoChannel,
   type GeoParticipant,
 } from "./geohash-channel-service";
 import { LANController, newInstanceName } from "./lan-controller";
@@ -3042,7 +3049,7 @@ export class MeshService {
     const targets: string[] = [];
     for (const m of group.members) {
       if (m.fingerprint === myFingerprint) continue;
-      const peerID = m.fingerprint.slice(0, 16);
+      const peerID = peerIDFromFingerprint(m.fingerprint);
       if (blocked.isBlocked(peerID) || !this.links.hasPeer(peerID)) continue;
       const session = this.registry.get(peerID)?.session;
       if (session === undefined) continue;
@@ -4120,10 +4127,12 @@ export class MeshService {
     for (const [groupIDHex, posts] of this.postsAheadOfEpoch) {
       const group = useGroupStore.getState().get(groupIDHex);
       if (group === undefined || posts.length === 0) continue;
-      const admin = groupAdmins(group).find((fp) => fp.slice(0, 16) === peerID);
+      const admin = groupAdmins(group).find(
+        (fp) => peerIDFromFingerprint(fp) === peerID,
+      );
       if (
         admin === undefined &&
-        group.creatorFingerprint.slice(0, 16) !== peerID
+        peerIDFromFingerprint(group.creatorFingerprint) !== peerID
       ) {
         continue;
       }
@@ -7862,8 +7871,9 @@ export class MeshService {
     ) {
       const state = decodeGroupState(stateBytes);
       const npub =
-        state?.members.find((m) => m.fingerprint.slice(0, 16) === peerID)
-          ?.nostrPubkeyHex ??
+        state?.members.find(
+          (m) => peerIDFromFingerprint(m.fingerprint) === peerID,
+        )?.nostrPubkeyHex ??
         npubHint ??
         this.nostrAddressFor(peerID);
       if (
@@ -7947,7 +7957,7 @@ export class MeshService {
     for (const m of members) {
       if (m.fingerprint === myFingerprint) continue;
       this.sendGroupStateQueued(
-        m.fingerprint.slice(0, 16),
+        peerIDFromFingerprint(m.fingerprint),
         added.has(m.fingerprint)
           ? NoisePayloadType.GROUP_INVITE
           : NoisePayloadType.GROUP_KEY_UPDATE,
@@ -7991,7 +8001,7 @@ export class MeshService {
     for (const m of remaining) {
       if (m.fingerprint === myFingerprint) continue;
       this.sendGroupStateQueued(
-        m.fingerprint.slice(0, 16),
+        peerIDFromFingerprint(m.fingerprint),
         NoisePayloadType.GROUP_KEY_UPDATE,
         stateBytes,
       );
@@ -8010,7 +8020,7 @@ export class MeshService {
       // The notice's roster no longer names them, so their route comes from
       // the roster they were on.
       this.sendGroupStateQueued(
-        fingerprint.slice(0, 16),
+        peerIDFromFingerprint(fingerprint),
         NoisePayloadType.GROUP_KEY_UPDATE,
         zeroBytes,
         true,
@@ -8044,7 +8054,7 @@ export class MeshService {
   ): void {
     const state = decodeGroupState(body);
     if (state === null) return;
-    const senderPeerID = senderFingerprint.slice(0, 16);
+    const senderPeerID = peerIDFromFingerprint(senderFingerprint);
     // The mesh drops a blocked peer's Noise traffic before this; a state that
     // came over Nostr is checked here.
     if (useBlockedStore.getState().isBlocked(senderPeerID)) return;
@@ -8191,7 +8201,7 @@ export class MeshService {
         id: `group-removed-${groupIDHex}`,
         channel,
         isDM: false,
-        senderID: state.creatorFingerprint.slice(0, 16),
+        senderID: peerIDFromFingerprint(state.creatorFingerprint),
         senderNickname: name,
         ...systemPreview("chat.group.removed_you", { name }),
         timestampMs: nowMs,
@@ -8269,7 +8279,7 @@ export class MeshService {
       const myFingerprint = groupFingerprint(this.identity.noiseStaticPubKey);
       for (const m of group.members) {
         if (m.fingerprint === myFingerprint) continue;
-        const peerID = m.fingerprint.slice(0, 16);
+        const peerID = peerIDFromFingerprint(m.fingerprint);
         if (this.links.hasPeer(peerID)) continue;
         if (useBlockedStore.getState().isBlocked(peerID)) continue;
         const npub = m.nostrPubkeyHex ?? this.nostrAddressFor(peerID);
@@ -8478,7 +8488,11 @@ export class MeshService {
     ) {
       return; // our own echo
     }
-    if (useBlockedStore.getState().isBlocked(member.fingerprint.slice(0, 16))) {
+    if (
+      useBlockedStore
+        .getState()
+        .isBlocked(peerIDFromFingerprint(member.fingerprint))
+    ) {
       return;
     }
 
@@ -8489,7 +8503,10 @@ export class MeshService {
       member.nostrPubkeyHex === undefined
     ) {
       const holder = this.nostrPubkeyToPeerID.get(plain.senderNostrPubkeyHex);
-      if (holder === undefined || holder === member.fingerprint.slice(0, 16)) {
+      if (
+        holder === undefined ||
+        holder === peerIDFromFingerprint(member.fingerprint)
+      ) {
         useGroupStore
           .getState()
           .setMemberNostrKey(
@@ -8510,7 +8527,7 @@ export class MeshService {
     useChatStore.getState().addMessage({
       id: plain.messageID,
       channel,
-      senderID: member.fingerprint.slice(0, 16),
+      senderID: peerIDFromFingerprint(member.fingerprint),
       senderNickname: nickname,
       ...inboundText(plain.content, nickname),
       timestampMs: Math.min(plain.timestampMs, Date.now()),
@@ -8528,7 +8545,7 @@ export class MeshService {
   ): void {
     const myFingerprint = groupFingerprint(this.identity.noiseStaticPubKey);
     if (adminFingerprint === myFingerprint) return;
-    const adminPeerID = adminFingerprint.slice(0, 16);
+    const adminPeerID = peerIDFromFingerprint(adminFingerprint);
     if (useBlockedStore.getState().isBlocked(adminPeerID)) return;
     const key = `${bytesToHex(group.groupID)}:${adminFingerprint}`;
     const now = Date.now();
@@ -8649,7 +8666,7 @@ export class MeshService {
       if (member === undefined) return;
       this.onGroupKeySyncRequest(
         body,
-        member.fingerprint.slice(0, 16),
+        peerIDFromFingerprint(member.fingerprint),
         member.fingerprint,
       );
       return;

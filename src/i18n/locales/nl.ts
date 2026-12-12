@@ -137,7 +137,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "Alles staat op deze telefoon. Controleer voordat je verdergaat of je oude telefoon meldt dat hij gewist is, of kies daar Deze telefoon wissen.",
   "onboarding.transfer.failed_title": "Overzetten niet voltooid",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "Het overzetten is geannuleerd op je oude telefoon. Hier is niets opgeslagen.",
   "onboarding.transfer.failed_interrupted":
     "De verbinding is weggevallen. Hier is niets opgeslagen.",
@@ -2517,7 +2517,7 @@ export const strings: Strings = {
     "De telefoon die antwoordde is niet de telefoon waarvan je de code hebt gescand.",
   "settings.transfer.failed_incompatible":
     "Op je nieuwe telefoon draait een oudere Airhop. Werk hem bij en probeer het opnieuw.",
-  "settings.transfer.failed_cancelled":
+  "settings.transfer.failed_canceled":
     "Het overzetten is geannuleerd op je nieuwe telefoon.",
   "settings.transfer.failed_storage":
     "Je nieuwe telefoon kon niet alles opslaan.",

@@ -131,7 +131,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "همه چیز روی این گوشی است. پیش از ادامه، مطمئن شوید گوشی قدیمی‌تان می‌گوید پاک شده است، یا روی آن «پاک کردن این گوشی» را بزنید.",
   "onboarding.transfer.failed_title": "انتقال کامل نشد",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "انتقال روی گوشی قدیمی‌تان لغو شد. چیزی اینجا ذخیره نشد.",
   "onboarding.transfer.failed_interrupted":
     "اتصال قطع شد. چیزی اینجا ذخیره نشد.",
@@ -2463,7 +2463,7 @@ export const strings: Strings = {
     "گوشی‌ای که پاسخ داد همان گوشی‌ای نیست که کدش را اسکن کردید.",
   "settings.transfer.failed_incompatible":
     "گوشی تازه‌تان نسخهٔ قدیمی‌تری از Airhop دارد. آن را به‌روز کنید و دوباره امتحان کنید.",
-  "settings.transfer.failed_cancelled": "انتقال روی گوشی تازه‌تان لغو شد.",
+  "settings.transfer.failed_canceled": "انتقال روی گوشی تازه‌تان لغو شد.",
   "settings.transfer.failed_storage":
     "گوشی تازه‌تان نتوانست همه چیز را ذخیره کند.",
   "settings.transfer.failed_interrupted": "اتصال پیش از ارسال همه چیز قطع شد.",

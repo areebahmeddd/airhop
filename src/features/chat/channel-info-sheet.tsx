@@ -4,6 +4,7 @@
 // Leave asks first. A default channel cannot be left, so it shows a protocol
 // lock notice instead.
 
+import { peerIDFromFingerprint } from "@core/crypto/peer-id";
 import { GROUP_MAX_MEMBERS } from "@core/mesh/rooms/group-protocol";
 import { relayDisplayHost } from "@core/nostr/geo-relay";
 import { t, useT, useTPlural } from "@i18n";
@@ -14,7 +15,6 @@ import {
 import { MaterialDesignIcons } from "@react-native-vector-icons/material-design-icons/static";
 import {
   geohashLevelName,
-  isGeoChannel,
   type GeoParticipant,
 } from "@services/geohash-channel-service";
 import { getMeshService } from "@services/mesh-service";
@@ -47,7 +47,11 @@ import {
   Spacing,
   useThemeColors,
 } from "@ui/theme";
-import { isManualGeoChannel, manualGeohashOf } from "@utils/channel-key";
+import {
+  isGeoChannel,
+  isManualGeoChannel,
+  manualGeohashOf,
+} from "@utils/channel-key";
 import { channelSenderName } from "@utils/peer-display-name";
 import { peerIDToUsername } from "@utils/username";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -447,7 +451,7 @@ export default function ChannelInfoSheet({
   // Peers the creator can add: reachable (announced Noise key) and not already
   // in the roster. The member cap is enforced in toggleAddMember.
   const groupMemberPeerIDs = new Set(
-    groupMembers.map((m) => m.fingerprint.slice(0, 16)),
+    groupMembers.map((m) => peerIDFromFingerprint(m.fingerprint)),
   );
   const addablePeers = isGroup
     ? peerList.filter(

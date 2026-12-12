@@ -137,7 +137,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "Tout est sur ce téléphone. Avant de continuer, vérifie que ton ancien téléphone indique qu’il a été effacé, ou choisis Effacer ce téléphone dessus.",
   "onboarding.transfer.failed_title": "Le transfert n’a pas abouti",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "Le transfert a été annulé sur ton ancien téléphone. Rien n’a été enregistré ici.",
   "onboarding.transfer.failed_interrupted":
     "La connexion a été coupée. Rien n’a été enregistré ici.",
@@ -2551,7 +2551,7 @@ export const strings: Strings = {
     "Le téléphone qui a répondu n’est pas celui dont tu as scanné le code.",
   "settings.transfer.failed_incompatible":
     "Ton nouveau téléphone utilise une version plus ancienne d’Airhop. Mets-le à jour, puis réessaie.",
-  "settings.transfer.failed_cancelled":
+  "settings.transfer.failed_canceled":
     "Le transfert a été annulé sur ton nouveau téléphone.",
   "settings.transfer.failed_storage":
     "Ton nouveau téléphone n’a pas pu tout enregistrer.",

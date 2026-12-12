@@ -130,7 +130,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "सब कुछ इस फ़ोन पर आ गया है। आगे बढ़ने से पहले पक्का करें कि आपका पुराना फ़ोन मिटा दिए जाने की बात दिखा रहा है, या उस पर “यह फ़ोन मिटाएँ” चुनें।",
   "onboarding.transfer.failed_title": "ट्रांसफ़र पूरा नहीं हुआ",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "आपके पुराने फ़ोन पर ट्रांसफ़र रद्द कर दिया गया। यहाँ कुछ नहीं सहेजा गया।",
   "onboarding.transfer.failed_interrupted":
     "कनेक्शन टूट गया। यहाँ कुछ नहीं सहेजा गया।",
@@ -2392,7 +2392,7 @@ export const strings: Strings = {
     "जिस फ़ोन ने जवाब दिया, वह वह फ़ोन नहीं है जिसका कोड आपने स्कैन किया था।",
   "settings.transfer.failed_incompatible":
     "आपके नए फ़ोन पर Airhop का पुराना वर्शन है। उसे अपडेट करें, फिर दोबारा कोशिश करें।",
-  "settings.transfer.failed_cancelled": "आपके नए फ़ोन पर ट्रांसफ़र रद्द कर दिया गया।",
+  "settings.transfer.failed_canceled": "आपके नए फ़ोन पर ट्रांसफ़र रद्द कर दिया गया।",
   "settings.transfer.failed_storage": "आपका नया फ़ोन सब कुछ सहेज नहीं सका।",
   "settings.transfer.failed_interrupted": "सब कुछ भेजे जाने से पहले कनेक्शन टूट गया।",
   "settings.transfer.unchanged": "कुछ नहीं गया, और यह फ़ोन पहले की तरह चल रहा है।",

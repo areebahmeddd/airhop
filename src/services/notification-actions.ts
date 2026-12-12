@@ -11,9 +11,10 @@ import { PRIVATE_MESSAGE_MAX_CONTENT_BYTES } from "@core/mesh/wire/noise-payload
 import { newMessageId } from "@core/router/message-router";
 import { useBlockedStore } from "@store/blocked-store";
 import { useChatStore, type ChatMessage } from "@store/chat-store";
-import { groupChannel, useGroupStore } from "@store/group-store";
+import { useGroupStore } from "@store/group-store";
 import type { QuickAction } from "@store/held-quick-actions";
 import { useSettingsStore } from "@store/settings-store";
+import { groupChannel } from "@utils/channel-key";
 import { expandEmote } from "@utils/emote";
 import { peerIDToUsername } from "@utils/username";
 import { truncateToUtf8Bytes, utf8ByteLength } from "@utils/utf8-budget";

@@ -8,5 +8,10 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 
 export function peerIDFromNoiseKey(noiseStaticPubKey: Uint8Array): string {
-  return bytesToHex(sha256(noiseStaticPubKey)).slice(0, 16);
+  return peerIDFromFingerprint(bytesToHex(sha256(noiseStaticPubKey)));
+}
+
+// The same ID from a fingerprint, which is the full SHA-256 as hex.
+export function peerIDFromFingerprint(fingerprintHex: string): string {
+  return fingerprintHex.slice(0, 16);
 }

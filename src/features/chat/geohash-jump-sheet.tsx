@@ -12,12 +12,7 @@
 import { t, useT, type TranslationKey } from "@i18n";
 import { chevronForward } from "@i18n/layout";
 import { Feather } from "@react-native-vector-icons/feather/static";
-import {
-  GEO_CHANNEL_PRECISION,
-  geohashLevelName,
-  isValidGeohash,
-  normalizeGeohash,
-} from "@services/geohash-channel-service";
+import { geohashLevelName } from "@services/geohash-channel-service";
 import { getMeshService } from "@services/mesh-service";
 import { useGeohashBookmarksStore } from "@store/geohash-bookmarks-store";
 import { placeNameKey, usePlaceNamesStore } from "@store/place-names-store";
@@ -36,6 +31,11 @@ import {
   Spacing,
   useThemeColors,
 } from "@ui/theme";
+import {
+  GEO_CHANNEL_PRECISION,
+  isValidGeohash,
+  normalizeGeohash,
+} from "@utils/channel-key";
 import { geohashNeighbors, type NeighborDirection } from "@utils/geohash-grid";
 import { useEffect, useMemo, useState } from "react";
 import {

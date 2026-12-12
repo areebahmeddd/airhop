@@ -15,7 +15,7 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { getStorage } from "./mmkv";
+import { zustandStorage } from "./mmkv";
 
 interface BlockedState {
   blockedPeerIDs: string[];
@@ -29,16 +29,6 @@ interface BlockedState {
   unblockPeer: (peerID: string) => void;
   isBlocked: (peerID: string) => boolean;
 }
-
-const storage = getStorage("blocked-store");
-
-const mmkvStorage = {
-  getItem: (name: string): string | null => storage.getString(name) ?? null,
-  setItem: (name: string, value: string): void => storage.set(name, value),
-  removeItem: (name: string): void => {
-    storage.remove(name);
-  },
-};
 
 export const useBlockedStore = create<BlockedState>()(
   persist(
@@ -83,7 +73,7 @@ export const useBlockedStore = create<BlockedState>()(
     }),
     {
       name: "blocked-store",
-      storage: createJSONStorage(() => mmkvStorage),
+      storage: createJSONStorage(() => zustandStorage("blocked-store")),
     },
   ),
 );

@@ -134,7 +134,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "Está tudo neste telemóvel. Antes de continuares, confirma que o telemóvel antigo diz que foi limpo, ou escolhe Limpar este telemóvel nele.",
   "onboarding.transfer.failed_title": "A transferência não terminou",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "A transferência foi cancelada no telemóvel antigo. Nada foi guardado aqui.",
   "onboarding.transfer.failed_interrupted":
     "A ligação caiu. Nada foi guardado aqui.",
@@ -2530,7 +2530,7 @@ export const strings: Strings = {
     "O telemóvel que respondeu não é aquele cujo código leste.",
   "settings.transfer.failed_incompatible":
     "O telemóvel novo tem um Airhop mais antigo. Atualiza-o e tenta de novo.",
-  "settings.transfer.failed_cancelled":
+  "settings.transfer.failed_canceled":
     "A transferência foi cancelada no telemóvel novo.",
   "settings.transfer.failed_storage":
     "O telemóvel novo não conseguiu guardar tudo.",

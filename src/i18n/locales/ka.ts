@@ -135,7 +135,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "ყველაფერი ამ ტელეფონზეა. სანამ გააგრძელებ, დარწმუნდი, რომ ძველ ტელეფონზე წერია, რომ წაიშალა, ან აირჩიე მასზე ამ ტელეფონის წაშლა.",
   "onboarding.transfer.failed_title": "გადატანა ვერ დასრულდა",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "გადატანა ძველ ტელეფონზე გაუქმდა. აქ არაფერი შენახულა.",
   "onboarding.transfer.failed_interrupted":
     "კავშირი გაწყდა. აქ არაფერი შენახულა.",
@@ -2493,7 +2493,7 @@ export const strings: Strings = {
     "ტელეფონი, რომელმაც უპასუხა, ის არ არის, რომლის კოდიც დაასკანერე.",
   "settings.transfer.failed_incompatible":
     "ახალ ტელეფონზე Airhop-ის უფრო ძველი ვერსიაა. განაახლე და ხელახლა სცადე.",
-  "settings.transfer.failed_cancelled": "გადატანა ახალ ტელეფონზე გაუქმდა.",
+  "settings.transfer.failed_canceled": "გადატანა ახალ ტელეფონზე გაუქმდა.",
   "settings.transfer.failed_storage":
     "ახალმა ტელეფონმა ყველაფრის შენახვა ვერ შეძლო.",
   "settings.transfer.failed_interrupted":

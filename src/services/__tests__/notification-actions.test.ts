@@ -34,9 +34,6 @@ jest.mock("../mesh-service", () => ({
       mockAckRings(channel, peer),
   }),
 }));
-jest.mock("../geohash-channel-service", () => ({
-  isGeoChannel: (channel: string) => channel.startsWith("geohash:"),
-}));
 jest.mock("../notification-service", () => ({
   notifyReply: (channel: string, outcome: string) =>
     mockReplyCard(channel, outcome),

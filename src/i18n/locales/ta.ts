@@ -136,7 +136,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "எல்லாமே இந்தத் தொலைபேசியில் உள்ளது. தொடரும் முன், உங்கள் பழைய தொலைபேசி அழிக்கப்பட்டதாகக் காட்டுகிறதா என உறுதிசெய்யுங்கள், அல்லது அதில் இந்தத் தொலைபேசியை அழி என்பதைத் தேர்ந்தெடுங்கள்.",
   "onboarding.transfer.failed_title": "மாற்றம் முடியவில்லை",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "உங்கள் பழைய தொலைபேசியில் மாற்றம் ரத்துசெய்யப்பட்டது. இங்கே எதுவும் சேமிக்கப்படவில்லை.",
   "onboarding.transfer.failed_interrupted":
     "இணைப்பு துண்டிக்கப்பட்டது. இங்கே எதுவும் சேமிக்கப்படவில்லை.",
@@ -2492,7 +2492,7 @@ export const strings: Strings = {
     "பதிலளித்த தொலைபேசி, நீங்கள் ஸ்கேன் செய்த குறியீட்டுக்கு உரியது அல்ல.",
   "settings.transfer.failed_incompatible":
     "உங்கள் புதிய தொலைபேசியில் பழைய Airhop இயங்குகிறது. அதைப் புதுப்பித்து, மீண்டும் முயலுங்கள்.",
-  "settings.transfer.failed_cancelled":
+  "settings.transfer.failed_canceled":
     "உங்கள் புதிய தொலைபேசியில் மாற்றம் ரத்துசெய்யப்பட்டது.",
   "settings.transfer.failed_storage":
     "உங்கள் புதிய தொலைபேசியால் எல்லாவற்றையும் சேமிக்க முடியவில்லை.",

@@ -138,7 +138,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "Her şey bu telefonda. Devam etmeden önce eski telefonunun temizlendiğini söylediğinden emin ol ya da orada “Bu telefonu temizle” seçeneğine dokun.",
   "onboarding.transfer.failed_title": "Taşıma tamamlanmadı",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "Taşıma eski telefonunda iptal edildi. Burada hiçbir şey kaydedilmedi.",
   "onboarding.transfer.failed_interrupted":
     "Bağlantı koptu. Burada hiçbir şey kaydedilmedi.",
@@ -2485,7 +2485,7 @@ export const strings: Strings = {
     "Yanıt veren telefon, kodunu taradığın telefon değil.",
   "settings.transfer.failed_incompatible":
     "Yeni telefonunda Airhop'un daha eski bir sürümü var. Onu güncelle ve yeniden dene.",
-  "settings.transfer.failed_cancelled": "Taşıma yeni telefonunda iptal edildi.",
+  "settings.transfer.failed_canceled": "Taşıma yeni telefonunda iptal edildi.",
   "settings.transfer.failed_storage": "Yeni telefonun her şeyi kaydedemedi.",
   "settings.transfer.failed_interrupted":
     "Her şey gönderilmeden bağlantı koptu.",

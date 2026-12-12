@@ -8,23 +8,20 @@
 // protocol change and has to be deliberate: the same key must derive the same
 // peer ID on every app and every version, or identities move.
 
-// radio-controller holds the Service UUID the radios actually use, and loading
-// it reaches for the native BLE module, which does not exist under Jest.
-jest.mock("@bridge/NativeAirhopBLE", () => ({
-  __esModule: true,
-  default: {},
-}));
-
-import { peerIDFromNoiseKey } from "@core/crypto/peer-id";
+import {
+  peerIDFromFingerprint,
+  peerIDFromNoiseKey,
+} from "@core/crypto/peer-id";
 import { ed25519 } from "@noble/curves/ed25519.js";
+import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
-import { BLE_SERVICE_UUID } from "@services/radio-controller";
 import {
   AnnounceManager,
   decodeAnnouncePayload,
   encodeAnnouncePayload,
 } from "../../discovery/announce-manager";
 import { FRAG_DATA_SIZE, MAX_BLE_FRAME } from "../../routing/fragment-manager";
+import { BLE_SERVICE_UUID } from "../ble-service-uuid";
 import {
   BROADCAST_ID,
   computePacketId,
@@ -56,6 +53,12 @@ describe("peer ID derivation", () => {
         /^[0-9a-f]{16}$/,
       );
     }
+  });
+
+  test("from a fingerprint matches the one from the key", () => {
+    const key = new Uint8Array(32).fill(7);
+    const fingerprint = bytesToHex(sha256(key));
+    expect(peerIDFromFingerprint(fingerprint)).toBe(peerIDFromNoiseKey(key));
   });
 });
 

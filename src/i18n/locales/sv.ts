@@ -133,7 +133,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "Allt finns på den här telefonen. Innan du fortsätter, se till att din gamla telefon säger att den har rensats, eller välj Rensa den här telefonen på den.",
   "onboarding.transfer.failed_title": "Flytten slutfördes inte",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "Flytten avbröts på din gamla telefon. Inget sparades här.",
   "onboarding.transfer.failed_interrupted":
     "Anslutningen bröts. Inget sparades här.",
@@ -2480,7 +2480,7 @@ export const strings: Strings = {
     "Telefonen som svarade är inte den vars kod du skannade.",
   "settings.transfer.failed_incompatible":
     "Din nya telefon kör en äldre Airhop. Uppdatera den och försök sedan igen.",
-  "settings.transfer.failed_cancelled": "Flytten avbröts på din nya telefon.",
+  "settings.transfer.failed_canceled": "Flytten avbröts på din nya telefon.",
   "settings.transfer.failed_storage": "Din nya telefon kunde inte spara allt.",
   "settings.transfer.failed_interrupted":
     "Anslutningen bröts innan allt hade skickats.",

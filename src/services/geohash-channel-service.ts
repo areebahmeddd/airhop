@@ -81,8 +81,11 @@ import { ROOM_REPLAY_WINDOW_MS } from "./notification-policy";
 import { MAX_READ_ACKS_PER_CHAT, ReadAckQueue } from "./read-ack-queue";
 
 import {
+  GEO_CHANNEL_PRECISION,
   geohashChannel,
+  isGeoChannel,
   isManualGeoChannel,
+  isValidGeohash,
   manualGeohashOf,
 } from "@utils/channel-key";
 
@@ -132,61 +135,6 @@ function isPlaceFeedOnly(event: NostrEvent): boolean {
       (tag[3] ?? "").trim().toLowerCase() !== "mention"
     );
   });
-}
-
-// Channel name -> geohash precision.
-//
-// Cell sizes are the standard geohash grid, chosen to match the coverage each
-// channel already advertises in the UI:
-//   7 -> ~153 m      (city block)
-//   6 -> ~1.2 km     (neighborhood)
-//   5 -> ~4.9 km     (city)
-//   4 -> ~39 km      (province / state)
-//   2 -> ~1250 km    (region)
-//
-// #bluetooth is deliberately absent: it is the BLE-only channel and must never
-// be bridged to the internet.
-export const GEO_CHANNEL_PRECISION: Readonly<Record<string, number>> = {
-  "#block": 7,
-  "#neighborhood": 6,
-  "#city": 5,
-  "#province": 4,
-  "#region": 2,
-};
-
-// A teleported cell is keyed `geohash:<gh>`, mirroring the app's `group:` and
-// `dm:` channel-key idiom. The named channels above resolve their geohash from
-// the device's own location; a teleported one carries a FIXED geohash the user
-// jumped to, so it works with no location permission and never moves. The `gh`
-// after the prefix is the bare lowercased geohash that rides the Nostr `g` tag,
-// so it interoperates with bitchat's location channels for the same cell.
-
-// The standard geohash base32 alphabet (no a/i/l/o).
-const GEOHASH_ALPHABET = "0123456789bcdefghjkmnpqrstuvwxyz";
-
-export function isGeoChannel(channel: string): boolean {
-  return channel in GEO_CHANNEL_PRECISION || isManualGeoChannel(channel);
-}
-
-// Canonicalize raw user input into a geohash: lowercase, drop a leading #,
-// discard anything outside the alphabet, cap at 12 chars. The same rule as
-// bitchat-ios, so both apps accept the same strings.
-export function normalizeGeohash(raw: string): string {
-  return [...raw.trim().toLowerCase().replace(/#/g, "")]
-    .filter((c) => GEOHASH_ALPHABET.includes(c))
-    .join("")
-    .slice(0, 12);
-}
-
-// A geohash the user may teleport to: 1 to 12 alphabet chars, as bitchat-ios
-// accepts. A 1-char cell is thousands of kilometers wide, but bitchat-ios users
-// post there and link to it, so refusing it would strand those links.
-export function isValidGeohash(gh: string): boolean {
-  return (
-    gh.length >= 1 &&
-    gh.length <= 12 &&
-    [...gh].every((c) => GEOHASH_ALPHABET.includes(c))
-  );
 }
 
 // The coverage level a geohash length maps to, as bitchat-ios labels it, where

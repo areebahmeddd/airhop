@@ -19,7 +19,7 @@ import { getLocales } from "expo-localization";
 import * as Location from "expo-location";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { getStorage } from "./mmkv";
+import { zustandStorage } from "./mmkv";
 
 // Cache keys fold in the language the name was resolved in, so changing the
 // phone's language re-resolves a cell and keeps both spellings.
@@ -68,16 +68,6 @@ function pickName(
   return trimmed && trimmed.length > 0 ? trimmed : null;
 }
 
-const storage = getStorage("place-names-store");
-
-const mmkvStorage = {
-  getItem: (name: string): string | null => storage.getString(name) ?? null,
-  setItem: (name: string, value: string): void => storage.set(name, value),
-  removeItem: (name: string): void => {
-    storage.remove(name);
-  },
-};
-
 export const usePlaceNamesStore = create<PlaceNamesState>()(
   persist(
     (set, get) => ({
@@ -123,7 +113,7 @@ export const usePlaceNamesStore = create<PlaceNamesState>()(
     }),
     {
       name: "place-names-store",
-      storage: createJSONStorage(() => mmkvStorage),
+      storage: createJSONStorage(() => zustandStorage("place-names-store")),
     },
   ),
 );

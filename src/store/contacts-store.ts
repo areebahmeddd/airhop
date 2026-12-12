@@ -17,7 +17,7 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { getStorage } from "./mmkv";
+import { zustandStorage } from "./mmkv";
 
 // Cap on a local nickname, matching the 32 bytes a contact card carries for the
 // peer's own name. A label the user types has no wire format of its own, but
@@ -280,16 +280,6 @@ function mergeContact(prior: Contact | undefined, next: Contact): Contact {
   };
 }
 
-const storage = getStorage("contacts-store");
-
-const mmkvStorage = {
-  getItem: (name: string): string | null => storage.getString(name) ?? null,
-  setItem: (name: string, value: string): void => storage.set(name, value),
-  removeItem: (name: string): void => {
-    storage.remove(name);
-  },
-};
-
 export const useContactsStore = create<ContactsState>()(
   persist(
     (set, get) => ({
@@ -501,7 +491,7 @@ export const useContactsStore = create<ContactsState>()(
     }),
     {
       name: "contacts-store",
-      storage: createJSONStorage(() => mmkvStorage),
+      storage: createJSONStorage(() => zustandStorage("contacts-store")),
     },
   ),
 );

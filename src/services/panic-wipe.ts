@@ -27,7 +27,6 @@
 import NativeAirhopTor from "@bridge/NativeAirhopTor";
 import { wipeAllSecrets } from "@core/crypto/keychain";
 import { dropPendingProcessedEvents } from "@core/nostr/processed-events";
-import { teardownTorState } from "@core/nostr/tor-teardown-handle";
 import { useActivityStore } from "@store/activity-store";
 import { useBlockedStore } from "@store/blocked-store";
 import { useBoardStore } from "@store/board-store";
@@ -69,6 +68,7 @@ import { stopNotificationPipeline } from "./notification-pipeline";
 import { dismissAllNotifications } from "./notification-service";
 import { setNutzapRebinder, stopNutzapWatcher } from "./nutzap-watcher-handle";
 import { cancelRemoteMediaDownloads } from "./remote-media-fetch";
+import { teardownTorState } from "./tor-teardown-handle";
 import { cancelAllVideoPreparation } from "./video-prepare";
 import { resetWalletService } from "./wallet-service";
 import { bumpWipeGeneration } from "./wipe-generation";

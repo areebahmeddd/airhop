@@ -130,7 +130,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "सबथोक यो फोनमा आइसक्यो। अगाडि बढ्नुअघि तपाईंको पुरानो फोनले मेटाइयो भनेर देखाएको छ कि छैन हेर्नुहोस्, वा त्यसमा “यो फोन मेटाउनुहोस्” रोज्नुहोस्।",
   "onboarding.transfer.failed_title": "सार्ने काम पूरा भएन",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "तपाईंको पुरानो फोनमा सार्ने काम रद्द गरियो। यहाँ केही पनि सुरक्षित भएन।",
   "onboarding.transfer.failed_interrupted":
     "जडान टुट्यो। यहाँ केही पनि सुरक्षित भएन।",
@@ -2383,7 +2383,7 @@ export const strings: Strings = {
     "जवाफ दिने फोन तपाईंले कोड स्क्यान गरेको फोन होइन।",
   "settings.transfer.failed_incompatible":
     "तपाईंको नयाँ फोनमा Airhop को पुरानो संस्करण छ। त्यसलाई अद्यावधिक गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।",
-  "settings.transfer.failed_cancelled": "तपाईंको नयाँ फोनमा सार्ने काम रद्द गरियो।",
+  "settings.transfer.failed_canceled": "तपाईंको नयाँ फोनमा सार्ने काम रद्द गरियो।",
   "settings.transfer.failed_storage": "तपाईंको नयाँ फोनले सबथोक सुरक्षित गर्न सकेन।",
   "settings.transfer.failed_interrupted": "सबथोक पठाउनुअघि नै जडान टुट्यो।",
   "settings.transfer.unchanged": "केही पनि सरेन, र यो फोन पहिलेजस्तै चल्छ।",

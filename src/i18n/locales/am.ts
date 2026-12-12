@@ -128,7 +128,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "ሁሉም ነገር በዚህ ስልክ ላይ ነው። ከመቀጠልህ በፊት አሮጌው ስልክህ መጽዳቱን እንደሚያሳይ አረጋግጥ፣ ወይም በእሱ ላይ ይህን ስልክ አጽዳ የሚለውን ምረጥ።",
   "onboarding.transfer.failed_title": "ማስተላለፉ አልተጠናቀቀም",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "ማስተላለፉ በአሮጌው ስልክህ ላይ ተሰርዟል። እዚህ ምንም አልተቀመጠም።",
   "onboarding.transfer.failed_interrupted": "ግንኙነቱ ተቋርጧል። እዚህ ምንም አልተቀመጠም።",
   "onboarding.transfer.failed_storage":
@@ -2319,7 +2319,7 @@ export const strings: Strings = {
   "settings.transfer.failed_wrong_phone": "የመለሰው ስልክ የቃኘኸው ኮድ ባለቤት አይደለም።",
   "settings.transfer.failed_incompatible":
     "አዲሱ ስልክህ የቆየ የAirhop ስሪት ይጠቀማል። አዘምነውና እንደገና ሞክር።",
-  "settings.transfer.failed_cancelled": "ማስተላለፉ በአዲሱ ስልክህ ላይ ተሰርዟል።",
+  "settings.transfer.failed_canceled": "ማስተላለፉ በአዲሱ ስልክህ ላይ ተሰርዟል።",
   "settings.transfer.failed_storage": "አዲሱ ስልክህ ሁሉንም ነገር ማስቀመጥ አልቻለም።",
   "settings.transfer.failed_interrupted": "ሁሉም ነገር ከመላኩ በፊት ግንኙነቱ ተቋርጧል።",
   "settings.transfer.unchanged": "ምንም አልተዛወረም፤ ይህ ስልክም እንደበፊቱ ይሠራል።",

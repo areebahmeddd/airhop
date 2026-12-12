@@ -35,6 +35,16 @@ import {
   RING_SNOOZE_1H_MS,
   useRingStore,
 } from "@store/ring-store";
+import BottomSheet from "@ui/components/bottom-sheet";
+import {
+  BUTTON_HEIGHT,
+  FontSize,
+  FontWeight,
+  PRESSED_OPACITY,
+  Radius,
+  Spacing,
+  useThemeColors,
+} from "@ui/theme";
 import React, {
   useEffect,
   useMemo,
@@ -50,16 +60,6 @@ import {
   Text,
   View,
 } from "react-native";
-import {
-  BUTTON_HEIGHT,
-  FontSize,
-  FontWeight,
-  PRESSED_OPACITY,
-  Radius,
-  Spacing,
-  useThemeColors,
-} from "../theme";
-import BottomSheet from "./bottom-sheet";
 
 const PULSE_INTERVAL_MS = 900;
 

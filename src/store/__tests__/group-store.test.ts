@@ -13,12 +13,9 @@ import {
 } from "@core/mesh/rooms/group-protocol";
 import { ed25519, x25519 } from "@noble/curves/ed25519.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
+import { groupChannel } from "@utils/channel-key";
 import { createMMKV } from "react-native-mmkv";
-import {
-  RETIRED_KEY_TTL_MS,
-  groupChannel,
-  useGroupStore,
-} from "../group-store";
+import { RETIRED_KEY_TTL_MS, useGroupStore } from "../group-store";
 
 function member(nick: string): { member: GroupMember; signPriv: Uint8Array } {
   const signPriv = ed25519.utils.randomSecretKey();

@@ -133,7 +133,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "すべてこの端末に移りました。続ける前に、古い端末に消去済みと表示されていることを確認するか、古い端末で「この端末を消去」を選んでください。",
   "onboarding.transfer.failed_title": "移行が完了しませんでした",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "古い端末で移行がキャンセルされました。この端末には何も保存されていません。",
   "onboarding.transfer.failed_interrupted":
     "接続が切れました。この端末には何も保存されていません。",
@@ -2475,7 +2475,7 @@ export const strings: Strings = {
     "応答した端末は、読み取ったコードの端末ではありません。",
   "settings.transfer.failed_incompatible":
     "新しい端末のAirhopが古いバージョンです。アップデートしてから、もう一度お試しください。",
-  "settings.transfer.failed_cancelled":
+  "settings.transfer.failed_canceled":
     "新しい端末で移行がキャンセルされました。",
   "settings.transfer.failed_storage":
     "新しい端末にすべてを保存できませんでした。",

@@ -135,7 +135,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "Wszystko jest już na tym telefonie. Zanim przejdziesz dalej, upewnij się, że stary telefon pokazuje, że został wyczyszczony, albo wybierz na nim Wyczyść ten telefon.",
   "onboarding.transfer.failed_title": "Przenoszenie nie zostało ukończone",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "Przenoszenie anulowano na starym telefonie. Nic tu nie zapisano.",
   "onboarding.transfer.failed_interrupted":
     "Połączenie zostało przerwane. Nic tu nie zapisano.",
@@ -2510,7 +2510,7 @@ export const strings: Strings = {
     "Odpowiedział inny telefon niż ten, którego kod zeskanowano.",
   "settings.transfer.failed_incompatible":
     "Na nowym telefonie działa starsza wersja Airhop. Zaktualizuj go i spróbuj ponownie.",
-  "settings.transfer.failed_cancelled":
+  "settings.transfer.failed_canceled":
     "Przenoszenie anulowano na nowym telefonie.",
   "settings.transfer.failed_storage":
     "Nowy telefon nie zdołał zapisać wszystkiego.",

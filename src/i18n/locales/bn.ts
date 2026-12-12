@@ -131,7 +131,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "সবকিছু এই ফোনে চলে এসেছে। এগোনোর আগে নিশ্চিত হন যে পুরোনো ফোনে দেখাচ্ছে সেটি মুছে ফেলা হয়েছে, অথবা সেখানে “এই ফোন মুছুন” বেছে নিন।",
   "onboarding.transfer.failed_title": "সরানো শেষ হয়নি",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "পুরোনো ফোনে সরানো বাতিল করা হয়েছে। এখানে কিছুই সংরক্ষিত হয়নি।",
   "onboarding.transfer.failed_interrupted":
     "সংযোগ বিচ্ছিন্ন হয়ে গেছে। এখানে কিছুই সংরক্ষিত হয়নি।",
@@ -2413,7 +2413,7 @@ export const strings: Strings = {
     "যে ফোনটি সাড়া দিয়েছে সেটি সেই ফোন নয়, যার কোড আপনি স্ক্যান করেছেন।",
   "settings.transfer.failed_incompatible":
     "নতুন ফোনে Airhop-এর পুরোনো সংস্করণ চলছে। সেটি আপডেট করে আবার চেষ্টা করুন।",
-  "settings.transfer.failed_cancelled": "নতুন ফোনে সরানো বাতিল করা হয়েছে।",
+  "settings.transfer.failed_canceled": "নতুন ফোনে সরানো বাতিল করা হয়েছে।",
   "settings.transfer.failed_storage": "নতুন ফোনটি সবকিছু সংরক্ষণ করতে পারেনি।",
   "settings.transfer.failed_interrupted":
     "সবকিছু পাঠানোর আগেই সংযোগ বিচ্ছিন্ন হয়ে গেছে।",

@@ -36,7 +36,6 @@ import {
 import { getMeshService, type MeshService } from "@services/mesh-service";
 import AppModal from "@ui/components/app-modal";
 import PrimaryButton from "@ui/components/primary-button";
-import RingAlertSheet from "@ui/components/ring-alert-sheet";
 import TextButton from "@ui/components/text-button";
 import Toast from "@ui/components/toast";
 import { useAnnounce } from "@ui/hooks/use-announce";
@@ -69,6 +68,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import LiveBadge from "./live-badge";
+import RingAlertSheet from "./ring-alert-sheet";
 
 type Phase = "preview" | "starting" | "live" | "ending";
 

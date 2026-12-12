@@ -138,7 +138,7 @@ export const strings: Strings = {
   "onboarding.transfer.check_body":
     "Kila kitu kiko kwenye simu hii. Kabla ya kuendelea, hakikisha simu yako ya zamani inaonyesha kwamba imefutwa, au uchague Futa simu hii kwenye simu hiyo.",
   "onboarding.transfer.failed_title": "Uhamisho haukukamilika",
-  "onboarding.transfer.failed_cancelled":
+  "onboarding.transfer.failed_canceled":
     "Uhamisho ulighairiwa kwenye simu yako ya zamani. Hakuna kilichohifadhiwa hapa.",
   "onboarding.transfer.failed_interrupted":
     "Muunganisho ulikatika. Hakuna kilichohifadhiwa hapa.",
@@ -2524,7 +2524,7 @@ export const strings: Strings = {
     "Simu iliyojibu si ile ambayo msimbo wake uliuchanganua.",
   "settings.transfer.failed_incompatible":
     "Simu yako mpya ina toleo la zamani la Airhop. Isasishe, kisha jaribu tena.",
-  "settings.transfer.failed_cancelled":
+  "settings.transfer.failed_canceled":
     "Uhamisho ulighairiwa kwenye simu yako mpya.",
   "settings.transfer.failed_storage":
     "Simu yako mpya haikuweza kuhifadhi kila kitu.",

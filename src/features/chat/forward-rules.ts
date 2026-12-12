@@ -3,7 +3,7 @@
 
 import { mayContainToken } from "@core/payments/cashu";
 import { SENDER_CAPACITY } from "@core/router/public-message-limiter";
-import { isGeoChannel } from "@services/geohash-channel-service";
+import { isGeoChannel } from "@utils/channel-key";
 import { isPublicRoom } from "./compose-budget";
 
 // Receivers let one sender post this many public messages in a row, then one a

@@ -17,10 +17,7 @@ import { fillRichText, useRichText } from "@i18n/rich-text";
 import { held } from "@platform/haptics";
 import { Feather } from "@react-native-vector-icons/feather/static";
 import { MaterialDesignIcons } from "@react-native-vector-icons/material-design-icons/static";
-import {
-  geohashLevelName,
-  isGeoChannel,
-} from "@services/geohash-channel-service";
+import { geohashLevelName } from "@services/geohash-channel-service";
 import { getMeshService } from "@services/mesh-service";
 import { showAlert } from "@store/alert-store";
 import { useChatStore } from "@store/chat-store";
@@ -44,7 +41,11 @@ import {
   TAB_BAR_CLEARANCE,
   useThemeColors,
 } from "@ui/theme";
-import { isManualGeoChannel, manualGeohashOf } from "@utils/channel-key";
+import {
+  isGeoChannel,
+  isManualGeoChannel,
+  manualGeohashOf,
+} from "@utils/channel-key";
 import { channelMatches, type ChannelFilter } from "@utils/chat-filter";
 import { chatListOf, MAX_PINNED_PER_LIST } from "@utils/chat-list";
 import { sortConversationsByActivity } from "@utils/conversation-order";

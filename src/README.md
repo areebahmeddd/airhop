@@ -23,7 +23,7 @@ This directory contains the application source code, organized by architectural 
 | `platform/`      | Thin wrappers over OS APIs: permissions, haptics, OEM battery settings         |
 | `data/`          | Static application data such as relay lists, licenses, and release notes       |
 | `i18n/`          | Translation catalog, locale loading, and right-to-left layout support          |
-| `utils/`         | Stateless, side-effect-free helpers such as formatting and username generation |
+| `utils/`         | Side-effect-free helpers such as formatting; a few read stores, none write     |
 
 ### `core/mesh/`
 
@@ -56,7 +56,7 @@ Aliases are declared in `tsconfig.json` and mirrored in `package.json` under `je
 
 ## Layer Boundaries
 
-`core/` contains the protocol implementation and is intentionally free of platform, native, and network dependencies. That keeps the protocol deterministic and fully testable in CI without requiring a React Native runtime.
+`core/` contains the protocol implementation and is free of React, radios and native modules. It persists only through `crypto/keychain.ts` and the MMKV handles in `store/mmkv.ts`, and its one network piece is the Nostr relay client. That keeps the protocol deterministic and fully testable in CI without requiring a React Native runtime.
 
 Code that communicates with the outside world, such as BLE, Nostr relays, or Cashu mints, lives in `services/`, which wires the pure protocol into the runtime.
 
