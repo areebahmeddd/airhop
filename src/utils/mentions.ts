@@ -1,5 +1,5 @@
 // @-mentions: detecting them in message text, and driving the composer's inline
-// suggestion picker.
+// suggestion pickers, the "@" one and the "/" one for slash commands.
 //
 // Mentions are by nickname (the display name), the only stable human-readable
 // identifier the mesh exposes. Matching is case-insensitive and token-bounded,
@@ -12,6 +12,7 @@
 // raw strings means a cross-platform mention silently never fires.
 
 import { normalizeNickname } from "@core/mesh/discovery/nickname";
+import type { TranslationKey } from "@i18n";
 
 function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -27,6 +28,32 @@ export function activeMentionQuery(
   if (continuesName(draft.slice(caret))) return null;
   const m = /(?:^|\s)@([^\s@]*)$/.exec(draft.slice(0, caret));
   return m ? m[1] : null;
+}
+
+// Slash commands offered by the "/" quick-picker. Only the ones the thread's
+// send actually acts on appear here, so the list never advertises a command that does
+// nothing. Both are IRC-style emotes: in a DM they target the peer, in a channel
+// they take a trailing @name.
+// Keys, not text: the component translates on render.
+//
+// `cmd` is NOT a key and is never translated: it is the token the parser
+// matches, and the text these emotes transmit is recognized as an English
+// substring by bitchat on receipt. Only the hint describing it is localized.
+export const SLASH_COMMANDS: {
+  cmd: string;
+  emoji: string;
+  hintKey: TranslationKey;
+}[] = [
+  { cmd: "hug", emoji: "🫂", hintKey: "chat.cmd.hug_hint" },
+  { cmd: "slap", emoji: "🐟", hintKey: "chat.cmd.slap_hint" },
+];
+
+// The partial command while typing "/..." at the very start of the draft, before
+// any space ("/hu" -> "hu", "/hug foo" -> null, "not /hug" -> null). Null when
+// the draft is not a command being composed. Mirrors activeMentionQuery for "@".
+export function activeSlashQuery(draft: string): string | null {
+  const m = /^\/(\w*)$/.exec(draft);
+  return m ? m[1]!.toLowerCase() : null;
 }
 
 // Replace the mention ending at the caret with "@<nickname>", keeping the text

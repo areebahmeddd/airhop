@@ -189,7 +189,12 @@ import {
   mediaBlockedReason,
   notifiesOnScreenshot,
 } from "@utils/media-policy";
-import { activeMentionQuery, applyMention } from "@utils/mentions";
+import {
+  activeMentionQuery,
+  activeSlashQuery,
+  applyMention,
+  SLASH_COMMANDS,
+} from "@utils/mentions";
 import {
   messageRetentionWindowMs,
   withoutExpired,
@@ -560,32 +565,6 @@ const VOICE_PLAY_SIZE = 32;
 // A payment card's Claim pill, kept small inside the bubble; nothing else in
 // the card is tappable, so its slop overlaps nothing.
 const PAYMENT_CLAIM_HEIGHT = 28;
-
-// Slash commands offered by the "/" quick-picker. Only the ones handleSend
-// actually acts on appear here, so the list never advertises a command that does
-// nothing. Both are IRC-style emotes: in a DM they target the peer, in a channel
-// they take a trailing @name.
-// Keys, not text: the component translates on render.
-//
-// `cmd` is NOT a key and is never translated: it is the token the parser
-// matches, and the text these emotes transmit is recognized as an English
-// substring by bitchat on receipt. Only the hint describing it is localized.
-const SLASH_COMMANDS: {
-  cmd: string;
-  emoji: string;
-  hintKey: TranslationKey;
-}[] = [
-  { cmd: "hug", emoji: "🫂", hintKey: "chat.cmd.hug_hint" },
-  { cmd: "slap", emoji: "🐟", hintKey: "chat.cmd.slap_hint" },
-];
-
-// The partial command while typing "/..." at the very start of the draft, before
-// any space ("/hu" -> "hu", "/hug foo" -> null, "not /hug" -> null). Null when
-// the draft is not a command being composed. Mirrors activeMentionQuery for "@".
-function activeSlashQuery(draft: string): string | null {
-  const m = /^\/(\w*)$/.exec(draft);
-  return m ? m[1]!.toLowerCase() : null;
-}
 
 // How far a screen reader's back and forward actions move through a voice
 // note. The copy says the number ("Back 5 seconds"), so change both together.

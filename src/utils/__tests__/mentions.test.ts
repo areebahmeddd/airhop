@@ -3,10 +3,24 @@
 
 import {
   activeMentionQuery,
+  activeSlashQuery,
   applyMention,
   mentionsNickname,
 } from "../mentions";
 import { longestNormalized } from "./longest-normalized";
+
+describe("activeSlashQuery", () => {
+  it("returns the partial command while it is typed at the start", () => {
+    expect(activeSlashQuery("/hu")).toBe("hu");
+    expect(activeSlashQuery("/HU")).toBe("hu");
+    expect(activeSlashQuery("/")).toBe("");
+  });
+
+  it("returns null once the command has an argument or is not first", () => {
+    expect(activeSlashQuery("/hug foo")).toBeNull();
+    expect(activeSlashQuery("not /hug")).toBeNull();
+  });
+});
 
 describe("activeMentionQuery", () => {
   it("returns the partial while typing a mention at the end", () => {
