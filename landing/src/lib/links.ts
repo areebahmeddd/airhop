@@ -6,6 +6,8 @@ export const REPO_URL = `https://github.com/${GITHUB_OWNER}/airhop`;
 
 export const FIRMWARE_URL = `https://github.com/${GITHUB_OWNER}/airlink`;
 
+export const CLI_URL = `https://github.com/${GITHUB_OWNER}/airhop-cli`;
+
 export const SPONSOR_URL = `https://github.com/sponsors/${GITHUB_OWNER}`;
 
 export const AUTHOR_NAME = "Areeb Ahmed";

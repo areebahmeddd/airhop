@@ -1,7 +1,7 @@
 import DitherWave from "@/components/ui/DitherWave";
 import { formatShortDate, useDirection, useLanguage, useT, type TranslationKey } from "@/i18n";
 import { useRichText } from "@/i18n/rich-text";
-import { REPO_LINKS, STORE_LINKS } from "@/lib/links";
+import { CLI_URL, REPO_LINKS, STORE_LINKS } from "@/lib/links";
 import {
   ArrowLeft,
   ArrowRight,
@@ -68,7 +68,7 @@ const DOWNLOAD_GROUPS: DownloadGroup[] = [
       { label: "macOS", descriptionKey: "home.hero.option.soon", icon: Laptop },
       { label: "Windows", descriptionKey: "home.hero.option.soon", icon: Monitor },
       { label: "Watch", description: "watchOS · Wear OS", icon: Watch },
-      { label: "CLI", description: "Linux · Raspberry Pi", icon: Terminal },
+      { label: "CLI", description: "Linux · Raspberry Pi", icon: Terminal, href: CLI_URL },
     ],
   },
 ];
@@ -165,7 +165,7 @@ function DownloadDropdown() {
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.15, ease: "easeOut" }}
-          className="border-line bg-card absolute top-full left-1/2 z-20 mt-2 grid max-h-[min(70vh,32rem)] w-[22rem] max-w-[calc(100vw-3rem)] -translate-x-1/2 grid-cols-[1.15fr_0.85fr] gap-2 overflow-y-auto overscroll-contain rounded-2xl border p-2 sm:w-[32rem] sm:gap-4 sm:p-3"
+          className="border-line bg-card absolute top-full left-1/2 z-20 mt-2 grid max-h-[min(70vh,32rem)] w-[22rem] max-w-[calc(100vw-3rem)] -translate-x-1/2 grid-cols-2 gap-2 overflow-y-auto overscroll-contain rounded-2xl border p-2 sm:w-[32rem] sm:gap-4 sm:p-3"
         >
           {DOWNLOAD_GROUPS.map((group, gi) => (
             <div
