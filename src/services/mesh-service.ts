@@ -1508,11 +1508,19 @@ export class MeshService {
     // being a saved contact is not evidence of being nearby.
     this.hydrateContactNostrKeys();
     this.oweReadReceiptsForUnread();
+    // A block from any screen drops their queued mail.
+    //
     // forgetPeer drops the npub mapping with the session, and a block from a
     // room keeps the contact. Lifting the block gives the contact's npub back,
     // or their internet DMs and receipts would land in a stranger's thread.
     this.blockedUnsub = useBlockedStore.subscribe((state, prev) => {
+      for (const alias of Object.keys(state.blockedAliases)) {
+        if (prev.blockedAliases[alias] === undefined) this.dropQueuedFor(alias);
+      }
       if (state.blockedPeerIDs === prev.blockedPeerIDs) return;
+      for (const peerID of state.blockedPeerIDs) {
+        if (!prev.blockedPeerIDs.includes(peerID)) this.dropQueuedFor(peerID);
+      }
       for (const peerID of prev.blockedPeerIDs) {
         if (state.blockedPeerIDs.includes(peerID)) continue;
         const npub = useContactsStore
@@ -10015,6 +10023,15 @@ export class MeshService {
     this.dropQueued(messageID);
   }
 
+  // Blocking someone must not leave messages that go out the moment they come
+  // back. Shown as failed, so no bubble waits on a delivery this phone gave up.
+  private dropQueuedFor(peerID: string): void {
+    const outbox = useOutboxStore.getState();
+    const dropped = outbox.forPeer(peerID);
+    for (const msg of dropped) outbox.resolve(msg.id);
+    this.reportDroppedMail(dropped);
+  }
+
   private dropQueued(messageID: string): void {
     useOutboxStore.getState().resolve(messageID);
     this.courieredTo.delete(messageID);
@@ -10337,13 +10354,6 @@ export class MeshService {
         useBoardStore.getState().forgetAuthor(signingKey);
       }
     }
-    // Drop anything still queued for them: blocking someone must not leave
-    // messages that get delivered the moment they come back into range. Shown
-    // as failed, so no bubble waits forever on a delivery this phone gave up.
-    const outbox = useOutboxStore.getState();
-    const dropped = outbox.forPeer(peerID);
-    for (const msg of dropped) outbox.resolve(msg.id);
-    this.reportDroppedMail(dropped);
     this.fileXfer.cancelTransfersTo(peerID);
     usePeerStore.getState().removePeer(peerID);
   }

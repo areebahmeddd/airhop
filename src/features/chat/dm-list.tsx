@@ -196,10 +196,9 @@ export default function DmList({
   // conversation. Not a block: if they are still nearby they reappear on the
   // Mesh tab and can be messaged again.
   //
-  // Deliberately not forgetPeer. That also drops their queued outbox, which is
-  // right for a block and wrong here: a message the user already pressed send
-  // on is sent as far as they know, and tidying a contact list should not
-  // quietly unsend it.
+  // Not a block, so their queued mail still goes: a message the user already
+  // pressed send on is sent as far as they know, and tidying a contact list
+  // should not quietly unsend it.
   function handleRemoveContactDM(channel: string): void {
     setMoreOptionsDM(null);
     const peerID = channel.slice(3);
