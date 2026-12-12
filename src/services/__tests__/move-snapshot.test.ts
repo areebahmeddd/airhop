@@ -66,11 +66,14 @@ async function oldPhone() {
     "airhop-chat",
     persisted({
       channels: ["dm:0011223344556677", "#treehouse"],
-      messages: { "dm:0011223344556677": [{ id: "m1" }] },
       unreadCounts: { "dm:0011223344556677": 1 },
       lastThread: "dm:0011223344556677",
       channelKeys: { "#treehouse": "a2V5" },
     }),
+  );
+  getStorage("chat-store").set(
+    "messages:dm:0011223344556677",
+    JSON.stringify([{ id: "m1" }]),
   );
   getStorage("outbox-store").set(
     "outbox-store",
@@ -127,9 +130,18 @@ describe("transfer snapshot", () => {
         state: Record<string, unknown>;
       }
     ).state;
-    expect(state.messages).toEqual({});
+    expect(Object.keys(chat)).toEqual(["airhop-chat"]);
     expect(state.unreadCounts).toEqual({});
+    expect(state.lastThread).toBe("");
     expect(state.channelKeys).toEqual({ "#treehouse": "a2V5" });
+  });
+
+  it("carries each thread as it is stored when history moves", async () => {
+    await oldPhone();
+    const chat = JSON.parse(
+      dec.decode(asMap(await snapshotForMove(true)).get("mmkv:chat-store")),
+    ) as Record<string, string>;
+    expect(chat["messages:dm:0011223344556677"]).toBe('[{"id":"m1"}]');
   });
 
   it("strips the settings that describe the old phone", async () => {

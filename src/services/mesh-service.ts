@@ -300,7 +300,6 @@ import {
   hasOwnTimer,
   hasStoredMessage,
   isLaterTimerChange,
-  MAX_PER_CHANNEL,
   useChatStore,
   type DmChatTimer,
 } from "@store/chat-store";
@@ -376,7 +375,7 @@ import { ringVerdict, ROOM_REPLAY_WINDOW_MS } from "./notification-policy";
 import { rebindNutzapWatcher } from "./nutzap-watcher-handle";
 import { PrivateChannelService } from "./private-channel-service";
 import { RadioController } from "./radio-controller";
-import { ReadAckQueue } from "./read-ack-queue";
+import { MAX_READ_ACKS_PER_CHAT, ReadAckQueue } from "./read-ack-queue";
 import {
   isLiveVoiceAvailable,
   NativeAudioCapture,
@@ -938,13 +937,15 @@ export class MeshService {
   // Wire message ids received from a peer over the mesh that still owe a read
   // receipt, sent when the user opens that conversation. In memory, and
   // rebuilt from the unread rows at launch (oweReadReceiptsForUnread).
-  private readonly pendingReadAcks = new ReadAckQueue(MAX_PER_CHANNEL);
+  private readonly pendingReadAcks = new ReadAckQueue(MAX_READ_ACKS_PER_CHAT);
   // Read receipts owed over Nostr, keyed by the sender's Nostr pubkey hex.
   // Flushed when the user opens that conversation.
-  private readonly pendingNostrReadAcks = new ReadAckQueue(MAX_PER_CHANNEL);
+  private readonly pendingNostrReadAcks = new ReadAckQueue(
+    MAX_READ_ACKS_PER_CHAT,
+  );
   // Receipts for messages already read that had no route to go by, keyed by
   // peer ID. See sendUnroutedReadReceipts.
-  private readonly unroutedReadAcks = new ReadAckQueue(MAX_PER_CHANNEL);
+  private readonly unroutedReadAcks = new ReadAckQueue(MAX_READ_ACKS_PER_CHAT);
 
   private readonly fragmentManager = new FragmentManager();
 

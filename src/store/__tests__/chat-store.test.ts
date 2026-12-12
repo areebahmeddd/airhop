@@ -8,7 +8,8 @@ import {
   dropPendingChatPersistence,
   flushChatPersistence,
   isLaterTimerChange,
-  MAX_PER_CHANNEL,
+  MAX_PRIVATE_THREAD_MESSAGES,
+  MAX_PUBLIC_THREAD_MESSAGES,
   subscribeInboundMessages,
   subscribeRemovedMessages,
   useChatStore,
@@ -538,14 +539,9 @@ describe("joinPrivateChannel key clashes", () => {
   });
 });
 
-// Persistence throttling.
-//
-// Writes are coalesced because zustand/persist hands over the WHOLE store on
-// every set(), so one arriving message would cost a full JSON encode of every
-// thread. The throttle makes that once per window instead of once per message.
-// What it introduces is a window in which a complete plaintext snapshot lives
-// in a module variable, armed to be written, so the two escape hatches below
-// are part of the feature, not extras.
+// Persistence: each thread under its own key, written once per window. The
+// window holds a plaintext snapshot armed to be written, so flush and drop are
+// part of the feature, not extras.
 describe("chat persistence window", () => {
   beforeEach(() => {
     jest.useFakeTimers();
@@ -563,13 +559,20 @@ describe("chat persistence window", () => {
     jest.useRealTimers();
   });
 
-  function readFile(): string {
+  function file() {
     const { createMMKV } = require("react-native-mmkv") as {
       createMMKV: (o: { id: string }) => {
+        getAllKeys(): string[];
         getString(k: string): string | undefined;
+        set(k: string, v: string): void;
+        remove(k: string): void;
       };
     };
-    return createMMKV({ id: "chat-store" }).getString("airhop-chat") ?? "";
+    return createMMKV({ id: "chat-store" });
+  }
+
+  function readFile(): string {
+    return file().getString("messages:#bluetooth") ?? "";
   }
 
   function say(text: string): void {
@@ -636,6 +639,72 @@ describe("chat persistence window", () => {
     say("kept");
     jest.advanceTimersByTime(500);
     expect(readFile()).toContain("kept");
+  });
+
+  test("a message rewrites its own thread and leaves the others alone", () => {
+    say("first");
+    useChatStore
+      .getState()
+      .addMessage(makeMessage({ id: "dm-1", channel: "dm:aabbccdd00112233" }));
+    jest.advanceTimersByTime(500);
+    const set = jest.spyOn(file(), "set");
+    try {
+      say("second");
+      jest.advanceTimersByTime(500);
+      expect(set.mock.calls.map(([key]) => key).sort()).toEqual([
+        "airhop-chat",
+        "messages:#bluetooth",
+      ]);
+    } finally {
+      set.mockRestore();
+    }
+  });
+
+  test("the state blob carries no messages", () => {
+    say("kept apart");
+    jest.advanceTimersByTime(500);
+    expect(file().getString("airhop-chat")).not.toContain("kept apart");
+  });
+
+  test("clearing a thread removes its key", () => {
+    say("gone soon");
+    jest.advanceTimersByTime(500);
+    useChatStore.getState().removeChannel("#bluetooth");
+    jest.advanceTimersByTime(500);
+    expect(file().getString("messages:#bluetooth")).toBeUndefined();
+  });
+
+  test("threads come back on rehydrate", async () => {
+    say("survives a relaunch");
+    jest.advanceTimersByTime(500);
+    useChatStore.setState({ messages: {} });
+    dropPendingChatPersistence();
+    await useChatStore.persist.rehydrate();
+    expect(state().messages["#bluetooth"]?.[0]?.text).toBe(
+      "survives a relaunch",
+    );
+  });
+
+  test("an unreadable thread costs only that thread", async () => {
+    say("intact");
+    jest.advanceTimersByTime(500);
+    file().set("messages:#broken", "{not json");
+    file().set("messages:#object", "{}");
+    dropPendingChatPersistence();
+    await useChatStore.persist.rehydrate();
+    expect(state().messages["#bluetooth"]?.[0]?.text).toBe("intact");
+    expect(state().messages["#broken"]).toBeUndefined();
+    expect(file().getString("messages:#broken")).toBeUndefined();
+    expect(file().getString("messages:#object")).toBeUndefined();
+  });
+
+  test("threads with no state beside them are discarded", async () => {
+    say("orphaned");
+    jest.advanceTimersByTime(500);
+    file().remove("airhop-chat");
+    dropPendingChatPersistence();
+    await useChatStore.persist.rehydrate();
+    expect(file().getAllKeys()).toEqual([]);
   });
 });
 
@@ -949,15 +1018,15 @@ describe("unread count at the per-thread cap", () => {
   }
 
   it("counts a new message in a full thread that was read", () => {
-    fill(MAX_PER_CHANNEL, 0);
+    fill(MAX_PUBLIC_THREAD_MESSAGES, 0);
     state().markChannelRead("#test");
     fill(3, 1000);
-    expect(state().messages["#test"]).toHaveLength(MAX_PER_CHANNEL);
+    expect(state().messages["#test"]).toHaveLength(MAX_PUBLIC_THREAD_MESSAGES);
     expect(state().unreadCounts["#test"]).toBe(3);
   });
 
   it("keeps climbing rather than plateauing", () => {
-    fill(MAX_PER_CHANNEL, 0);
+    fill(MAX_PUBLIC_THREAD_MESSAGES, 0);
     state().markChannelRead("#test");
     fill(5, 1000);
     fill(5, 2000);
@@ -965,14 +1034,60 @@ describe("unread count at the per-thread cap", () => {
   });
 
   it("stays at the cap when every message kept is unread", () => {
-    fill(MAX_PER_CHANNEL + 5, 0);
-    expect(state().unreadCounts["#test"]).toBe(MAX_PER_CHANNEL);
+    fill(MAX_PUBLIC_THREAD_MESSAGES + 5, 0);
+    expect(state().unreadCounts["#test"]).toBe(MAX_PUBLIC_THREAD_MESSAGES);
   });
 
   it("does not count trimmed messages of my own", () => {
-    fill(MAX_PER_CHANNEL, 0, true);
+    fill(MAX_PUBLIC_THREAD_MESSAGES, 0, true);
     fill(2, 1000);
     expect(state().unreadCounts["#test"]).toBe(2);
+  });
+});
+
+describe("per-thread cap by kind of chat", () => {
+  function fill(channel: string, count: number): void {
+    for (let i = 0; i < count; i++) {
+      state().addMessage(
+        makeMessage({ id: `${channel}-${String(i)}`, channel, timestampMs: i }),
+      );
+    }
+  }
+
+  it.each([
+    ["a public room", "#city", MAX_PUBLIC_THREAD_MESSAGES],
+    ["a DM", "dm:aabbccdd00112233", MAX_PRIVATE_THREAD_MESSAGES],
+    ["a group", "group:abc", MAX_PRIVATE_THREAD_MESSAGES],
+  ])("%s keeps its newest %i", (_label, channel, cap) => {
+    fill(channel, cap + 3);
+    const kept = state().messages[channel];
+    expect(kept).toHaveLength(cap);
+    expect(kept[0].id).toBe(`${channel}-3`);
+  });
+
+  it("a channel sealed with a key keeps a private chat's history", () => {
+    const room = state().joinPrivateChannel("#team", "a2V5", false);
+    fill(room, MAX_PUBLIC_THREAD_MESSAGES + 1);
+    expect(state().messages[room]).toHaveLength(MAX_PUBLIC_THREAD_MESSAGES + 1);
+  });
+
+  it("a merge trims the folded thread to the cap and says what left", () => {
+    const from = "dm:nostr_ab";
+    const to = "dm:aabbccdd00112233";
+    fill(from, MAX_PRIVATE_THREAD_MESSAGES);
+    fill(to, 2);
+    const removed: string[] = [];
+    const unsubscribe = subscribeRemovedMessages((rows) => {
+      removed.push(...rows.map((m) => m.id));
+    });
+    try {
+      state().mergeChannel(from, to);
+    } finally {
+      unsubscribe();
+    }
+    expect(state().messages[to]).toHaveLength(MAX_PRIVATE_THREAD_MESSAGES);
+    expect(removed).toHaveLength(2);
+    expect(state().unreadCounts[to]).toBe(MAX_PRIVATE_THREAD_MESSAGES);
   });
 });
 
@@ -1141,7 +1256,7 @@ describe("subscribeRemovedMessages", () => {
   );
 
   it("reports the oldest row a full thread trims", () => {
-    for (let i = 0; i <= MAX_PER_CHANNEL; i++) {
+    for (let i = 0; i <= MAX_PUBLIC_THREAD_MESSAGES; i++) {
       state().addMessage(makeMessage({ id: `m${String(i)}`, timestampMs: i }));
     }
     expect(removed.map((r) => r.map((m) => m.id))).toEqual([["m0"]]);

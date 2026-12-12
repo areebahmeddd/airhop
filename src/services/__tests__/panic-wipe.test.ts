@@ -99,6 +99,9 @@ jest.mock("react-native-mmkv", () => {
     remove(key: string): void {
       this._store.delete(key);
     }
+    getAllKeys(): string[] {
+      return [...this._store.keys()];
+    }
     // Nothing is encrypted in the mock.
     encrypt(): void {}
     clearAll(): void {
@@ -540,11 +543,14 @@ describe("panic wipe and the persistence throttle", () => {
 
     const { createMMKV } = require("react-native-mmkv") as {
       createMMKV: (o: { id: string }) => {
+        getAllKeys(): string[];
         getString(k: string): string | undefined;
       };
     };
-    const raw = createMMKV({ id: "chat-store" }).getString("airhop-chat") ?? "";
-    expect(raw).not.toContain("the meeting is at four");
+    const file = createMMKV({ id: "chat-store" });
+    for (const key of file.getAllKeys()) {
+      expect(file.getString(key)).not.toContain("the meeting is at four");
+    }
     expect(useChatStore.getState().messages).toEqual({});
   });
 });

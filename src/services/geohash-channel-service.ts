@@ -67,11 +67,7 @@ import { SpamFilter } from "@core/spam/spam-filter";
 import { t } from "@i18n";
 import { useActivityStore } from "@store/activity-store";
 import { useBlockedStore } from "@store/blocked-store";
-import {
-  hasStoredMessage,
-  MAX_PER_CHANNEL,
-  useChatStore,
-} from "@store/chat-store";
+import { hasStoredMessage, useChatStore } from "@store/chat-store";
 import { useLocationNotesStore } from "@store/location-notes-store";
 import { useMeshStateStore } from "@store/mesh-state-store";
 import { useOutboxStore } from "@store/outbox-store";
@@ -82,7 +78,7 @@ import { truncateToUtf8Bytes } from "@utils/utf8-budget";
 import { finalizeEvent, type Event as NostrEvent } from "nostr-tools";
 import { getCoarseLocation, type Coords } from "./location-service";
 import { ROOM_REPLAY_WINDOW_MS } from "./notification-policy";
-import { ReadAckQueue } from "./read-ack-queue";
+import { MAX_READ_ACKS_PER_CHAT, ReadAckQueue } from "./read-ack-queue";
 
 import {
   geohashChannel,
@@ -331,7 +327,9 @@ export class GeohashChannelService {
   // note on that field for what a reply does without it.
 
   // Read receipts owed over geo DM, keyed by the peer's Nostr pubkey.
-  private readonly pendingGeoDmReadAcks = new ReadAckQueue(MAX_PER_CHANNEL);
+  private readonly pendingGeoDmReadAcks = new ReadAckQueue(
+    MAX_READ_ACKS_PER_CHAT,
+  );
 
   // Last resolved position. Retained so refresh() can detect a cell change.
   private coords: Coords | null = null;

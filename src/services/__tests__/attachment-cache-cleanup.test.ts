@@ -42,7 +42,7 @@ jest.mock("expo-file-system", () => {
 });
 
 import {
-  MAX_PER_CHANNEL,
+  MAX_PUBLIC_THREAD_MESSAGES,
   useChatStore,
   type ChatAttachment,
   type ChatMessage,
@@ -122,13 +122,13 @@ describe("when a row leaves the chat store", () => {
 
   it("deletes the file of the row a full thread trims", () => {
     useChatStore.getState().addMessage(row("#room", PHOTO, 0));
-    for (let i = 1; i < MAX_PER_CHANNEL; i++) {
+    for (let i = 1; i < MAX_PUBLIC_THREAD_MESSAGES; i++) {
       useChatStore.getState().addMessage(row("#room", undefined, i));
     }
     expect(onDisk(PHOTO)).toBe(true);
     useChatStore
       .getState()
-      .addMessage(row("#room", undefined, MAX_PER_CHANNEL));
+      .addMessage(row("#room", undefined, MAX_PUBLIC_THREAD_MESSAGES));
     expect(onDisk(PHOTO)).toBe(false);
   });
 });

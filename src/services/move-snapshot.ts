@@ -33,6 +33,7 @@ import { useBlockedStore } from "@store/blocked-store";
 import {
   dropPendingChatPersistence,
   flushChatPersistence,
+  isThreadStorageKey,
   useChatStore,
 } from "@store/chat-store";
 import { useContactsStore } from "@store/contacts-store";
@@ -55,7 +56,8 @@ interface MovedPartition {
   // "history": only with the chats. An outbox without its threads would resend
   // messages that appear nowhere.
   carry: "always" | "history";
-  edit?: (value: string, history: boolean) => string;
+  // The value to send for `key`, or null to leave the key behind.
+  edit?: (key: string, value: string, history: boolean) => string | null;
   reload: () => void;
 }
 
@@ -81,14 +83,14 @@ const PARTITIONS: Record<StoreId, MovedPartition | null> = {
   // Rooms and their keys always move; without history their threads are empty.
   "chat-store": {
     carry: "always",
-    edit: (value, history) =>
-      history
-        ? value
-        : editPersisted(value, (state) => {
-            state.messages = {};
-            state.unreadCounts = {};
-            state.lastThread = "";
-          }),
+    edit: (key, value, history) => {
+      if (history) return value;
+      if (isThreadStorageKey(key)) return null;
+      return editPersisted(value, (state) => {
+        state.unreadCounts = {};
+        state.lastThread = "";
+      });
+    },
     reload: () => void useChatStore.persist.rehydrate(),
   },
   "blocked-store": {
@@ -108,7 +110,7 @@ const PARTITIONS: Record<StoreId, MovedPartition | null> = {
   "activity-store": null,
   "settings-store": {
     carry: "always",
-    edit: (value) =>
+    edit: (_key, value) =>
       editPersisted(value, (state) => {
         for (const key of DEVICE_SETTINGS) delete state[key];
       }),
@@ -231,7 +233,8 @@ export async function snapshotForMove(
     for (const key of storage.getAllKeys()) {
       const value = storage.getString(key);
       if (value === undefined) continue;
-      entries[key] = policy.edit ? policy.edit(value, history) : value;
+      const sent = policy.edit ? policy.edit(key, value, history) : value;
+      if (sent !== null) entries[key] = sent;
     }
     if (Object.keys(entries).length === 0) continue;
     sections.push({

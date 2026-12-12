@@ -6343,11 +6343,11 @@ export default function MessageThread({
           updateCellsBatchingPeriod={50}
           onViewableItemsChanged={onViewableItemsChanged}
           viewabilityConfig={viewabilityConfig}
-          // Hold the reader's place when rows are removed above them. A thread
-          // keeps 200 messages (chat-store MAX_PER_CHANNEL) and trims the
-          // oldest, so in a busy room someone reading back has the ground move
-          // under them every time a message arrives. Pinning the first visible
-          // row is React Native's own answer for chat lists.
+          // Hold the reader's place when rows are removed above them. A full
+          // thread trims its oldest message for each new one, so in a busy
+          // room someone reading back has the ground move under them every
+          // time a message arrives. Pinning the first visible row is React
+          // Native's own answer for chat lists.
           //
           // `autoscrollToTopThreshold` is deliberately unset: that is the part
           // that scrolls on its own, and where the view goes is decided by

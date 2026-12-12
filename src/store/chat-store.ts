@@ -6,7 +6,7 @@ import {
   parseReaction,
 } from "@core/mesh/wire/message-interaction";
 import type { CatalogKey, TranslationVars } from "@i18n";
-import { hasPinRoom } from "@utils/chat-list";
+import { chatListOf, hasPinRoom } from "@utils/chat-list";
 import { MAX_CHANNEL_NAME } from "@utils/deep-link";
 import {
   isMessageExpired,
@@ -473,8 +473,20 @@ function notifyRemoved(removed: readonly ChatMessage[]): void {
   for (const fn of removedListeners) fn(removed);
 }
 
-// Max messages kept in memory per channel. Oldest are trimmed.
-export const MAX_PER_CHANNEL = 200;
+// The newest messages a thread keeps. A private chat (a DM, a group, or a
+// channel sealed with a key) is history people scroll back through and quote;
+// a public room is mostly passing traffic.
+export const MAX_PUBLIC_THREAD_MESSAGES = 200;
+export const MAX_PRIVATE_THREAD_MESSAGES = 500;
+
+function maxThreadMessages(
+  channel: string,
+  channelKeys: Record<string, string>,
+): number {
+  return chatListOf(channel) === "dms" || channelKeys[channel] !== undefined
+    ? MAX_PRIVATE_THREAD_MESSAGES
+    : MAX_PUBLIC_THREAD_MESSAGES;
+}
 
 // A message stamped this far before a conversation was cleared is still let
 // through: the clock skew the mesh tolerates on a packet (PACKET_MAX_SKEW_MS),
@@ -553,39 +565,86 @@ const storage = getStorage("chat-store");
 // How long a burst of writes is allowed to collapse into one. See below.
 const PERSIST_THROTTLE_MS = 400;
 
-// Coalesce persistence: a write costs the size of the whole store, not the size
-// of what changed.
-//
-// zustand/persist hands over the entire persisted slice on every set(), which
-// here is every channel and thread, up to 200 messages each. One arriving
-// message would pay for a JSON encode of the room's entire history, on the JS
-// thread.
-//
-// Survivable at conversational speed, and not survivable in the case this app
-// exists for: a phone rejoining a busy mesh, or opening a busy location
-// channel, takes its missed history in a burst, and every message in that
-// burst would re-encode everything received so far.
-//
-// Trailing-edge throttle: at most one encode and one write per window, and the
-// last value in the window is what lands. The encode waits with the write, so
-// this storage takes the value itself rather than createJSONStorage's string.
-// Holding it is safe because the store replaces state rather than mutating it,
-// and dropping intermediate snapshots is safe because each is a complete
-// picture rather than a delta.
+// Each thread is persisted under a key of its own and everything else under the
+// store's name, so a write encodes the threads that changed, not all history.
+const THREAD_KEY_PREFIX = "messages:";
+
+export function isThreadStorageKey(key: string): boolean {
+  return key.startsWith(THREAD_KEY_PREFIX);
+}
+
+type Threads = Record<string, ChatMessage[]>;
+type PersistedChat = { messages?: Threads } & Record<string, unknown>;
+
+function parseThread(raw: string | undefined): ChatMessage[] | null {
+  if (raw === undefined) return null;
+  try {
+    const rows: unknown = JSON.parse(raw);
+    return Array.isArray(rows) ? (rows as ChatMessage[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+// At most one write per window, the last value winning: a phone catching up on
+// a busy mesh would otherwise re-encode a thread once per message in it. The
+// value is held unencoded, which is safe because the store replaces state
+// rather than mutating it, and each snapshot is complete rather than a delta.
 let writeTimer: ReturnType<typeof setTimeout> | null = null;
-let pendingWrite: { name: string; value: StorageValue<unknown> } | null = null;
+let pendingWrite: {
+  name: string;
+  value: StorageValue<PersistedChat>;
+} | null = null;
+// The thread arrays on disk, by reference: the store replaces a thread's array
+// whenever it changes, so an unchanged reference has nothing to write.
+let writtenThreads: Threads = {};
 
 function writePending(): void {
   const write = pendingWrite;
   pendingWrite = null;
-  if (write !== null) storage.set(write.name, JSON.stringify(write.value));
+  if (write === null) return;
+  const { messages: threads = {}, ...rest } = write.value.state;
+  // State first: threads found without it are discarded on load.
+  storage.set(write.name, JSON.stringify({ ...write.value, state: rest }));
+  for (const [channel, rows] of Object.entries(threads)) {
+    if (writtenThreads[channel] !== rows) {
+      storage.set(THREAD_KEY_PREFIX + channel, JSON.stringify(rows));
+    }
+  }
+  for (const channel of Object.keys(writtenThreads)) {
+    if (threads[channel] === undefined) {
+      storage.remove(THREAD_KEY_PREFIX + channel);
+    }
+  }
+  writtenThreads = threads;
 }
 
-function throttledChatStorage<S>(): PersistStorage<S> {
+function removeThreadKeys(): void {
+  for (const key of storage.getAllKeys()) {
+    if (isThreadStorageKey(key)) storage.remove(key);
+  }
+}
+
+function throttledChatStorage(): PersistStorage<PersistedChat> {
   return {
     getItem: (name) => {
       const raw = storage.getString(name);
-      return raw === undefined ? null : (JSON.parse(raw) as StorageValue<S>);
+      // Threads with no state beside them belong to nothing.
+      if (raw === undefined) {
+        removeThreadKeys();
+        return null;
+      }
+      const value = JSON.parse(raw) as StorageValue<PersistedChat>;
+      const threads: Threads = {};
+      for (const key of storage.getAllKeys()) {
+        if (!isThreadStorageKey(key)) continue;
+        const rows = parseThread(storage.getString(key));
+        // One unreadable thread costs that thread, not the whole store.
+        if (rows === null) storage.remove(key);
+        else threads[key.slice(THREAD_KEY_PREFIX.length)] = rows;
+      }
+      writtenThreads = threads;
+      return { ...value, state: { ...value.state, messages: threads } };
     },
     setItem: (name, value) => {
       pendingWrite = { name, value };
@@ -596,8 +655,9 @@ function throttledChatStorage<S>(): PersistStorage<S> {
       }, PERSIST_THROTTLE_MS);
     },
     removeItem: (name) => {
-      storage.remove(name);
       dropPendingChatPersistence();
+      storage.remove(name);
+      removeThreadKeys();
     },
   };
 }
@@ -614,22 +674,17 @@ export function flushChatPersistence(): void {
   writePending();
 }
 
-// Discard anything still in the window without writing it, and drop the
-// snapshot from memory.
-//
-// For the panic wipe. A throttled write holds a complete plaintext snapshot of
-// every thread in a module variable until its timer fires, so a wipe that
-// leaves it armed is a wipe with a queued write of the data it destroyed.
-//
-// The current call order happens to be safe, since clearing the store replaces
-// the snapshot before any timer can run. Canceling first makes it true by
-// construction instead of by accident.
+// Discard anything still in the window without writing it, and every reference
+// to history held here. For the panic wipe and a move, which clear the
+// partition themselves: an armed write would put the wiped plaintext back, and
+// the written-thread references would keep it in memory.
 export function dropPendingChatPersistence(): void {
   if (writeTimer !== null) {
     clearTimeout(writeTimer);
     writeTimer = null;
   }
   pendingWrite = null;
+  writtenThreads = {};
 }
 
 export const useChatStore = create<ChatState>()(
@@ -787,7 +842,8 @@ export const useChatStore = create<ChatState>()(
             ...base.slice(insertAt),
           ];
           // Trim to cap, then keep the unread count consistent with what is left.
-          const overflow = next.length - MAX_PER_CHANNEL;
+          const overflow =
+            next.length - maxThreadMessages(msg.channel, state.channelKeys);
           const dropped = overflow > 0 ? next.slice(0, overflow) : [];
           const kept = overflow > 0 ? next.slice(overflow) : next;
           const keptNew = !dropped.includes(arrived);
@@ -1252,6 +1308,7 @@ export const useChatStore = create<ChatState>()(
           const rest = list.filter((c) => c !== from);
           return rest.includes(to) ? rest : [...rest, to];
         }
+        let trimmed: ChatMessage[] = [];
         set((state) => {
           const clearedFrom = state.clearedAt[from];
           const clearedTo = state.clearedAt[to];
@@ -1297,14 +1354,22 @@ export const useChatStore = create<ChatState>()(
               .filter((m) => !seen.has(m.id))
               .map((m) => ({ ...m, channel: to })),
           ].sort((a, b) => a.timestampMs - b.timestampMs);
+          const overflow =
+            merged.length - maxThreadMessages(to, state.channelKeys);
+          trimmed = overflow > 0 ? merged.slice(0, overflow) : [];
+          const kept = overflow > 0 ? merged.slice(overflow) : merged;
 
-          const messages = { ...state.messages, [to]: merged };
+          const messages = { ...state.messages, [to]: kept };
           delete messages[from];
 
+          // A trim can leave fewer rows than the two counts add up to.
           const unreadCounts = { ...state.unreadCounts };
           unreadCounts[to] = readingTarget
             ? 0
-            : (unreadCounts[to] ?? 0) + (unreadCounts[from] ?? 0);
+            : Math.min(
+                (unreadCounts[to] ?? 0) + (unreadCounts[from] ?? 0),
+                kept.filter(countsAsUnread).length,
+              );
           delete unreadCounts[from];
 
           const channels = state.channels.filter((c) => c !== from);
@@ -1315,6 +1380,7 @@ export const useChatStore = create<ChatState>()(
             channels: channels.includes(to) ? channels : [...channels, to],
           };
         });
+        notifyRemoved(trimmed);
       },
 
       markSeen(channel: string, nowMs: number) {

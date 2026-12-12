@@ -725,7 +725,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             To clear history, delete a conversation at any time, empty everything with panic wipe,
             or set Disappearing messages for a chat, or as the default for new chats, to clear
-            messages after 1, 7 or 30 days.
+            messages after 1, 7 or 30 days. Each chat also keeps only its newest messages: 500 in a
+            private chat, 200 in a public room.
             <br />
             <br />
             The wallet is stricter still, because coins are bearer instruments: its storage is a
