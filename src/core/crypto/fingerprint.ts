@@ -24,7 +24,7 @@
 //     to how codes are drawn leaves every verified contact verified.
 
 import { sha256, sha512 } from "@noble/hashes/sha2.js";
-import { bytesToHex } from "@noble/hashes/utils.js";
+import { bytesToHex, concatBytes } from "@noble/hashes/utils.js";
 
 // Domain separators, so a fingerprint and a code can never stand in for one
 // another, nor for any other hash in the app.
@@ -32,17 +32,6 @@ const PEER_CONTEXT = "airhop-fingerprint-v1";
 const CODE_CONTEXT = "airhop-safety-code-v1";
 
 const encoder = new TextEncoder();
-
-function concat(...parts: Uint8Array[]): Uint8Array {
-  const total = parts.reduce((n, p) => n + p.length, 0);
-  const out = new Uint8Array(total);
-  let offset = 0;
-  for (const part of parts) {
-    out.set(part, offset);
-    offset += part.length;
-  }
-  return out;
-}
 
 // One identity's fingerprint: 32 bytes over both of its public keys. Never
 // shown on its own; it is the input to the code below.
@@ -54,7 +43,7 @@ export function peerFingerprint(
     throw new Error("fingerprint: both keys must be 32 bytes");
   }
   return sha256(
-    concat(encoder.encode(PEER_CONTEXT), noisePubKey, signingPubKey),
+    concatBytes(encoder.encode(PEER_CONTEXT), noisePubKey, signingPubKey),
   );
 }
 
@@ -103,7 +92,7 @@ export function safetyCode(fingerprint: Uint8Array): Uint8Array {
 }
 
 function stretch(fingerprint: Uint8Array): Uint8Array {
-  let digest = concat(encoder.encode(CODE_CONTEXT), fingerprint);
+  let digest = concatBytes(encoder.encode(CODE_CONTEXT), fingerprint);
   for (let i = 0; i < SAFETY_CODE_ITERATIONS; i++) {
     digest = sha512.create().update(digest).update(fingerprint).digest();
   }

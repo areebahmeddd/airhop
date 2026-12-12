@@ -18,6 +18,7 @@
 // in any case, and base64url that may carry padding or "+" and "/".
 
 import { schnorr } from "@noble/curves/secp256k1.js";
+import { equalBytes } from "@noble/curves/utils.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex, concatBytes, hexToBytes } from "@noble/hashes/utils.js";
 import { decode as decodeBech32, npubEncode } from "nostr-tools/nip19";
@@ -130,8 +131,8 @@ export function verifyNostrRouteExchange(
   sessionSigningPubKey: Uint8Array,
 ): boolean {
   if (
-    !sameBytes(exchange.noisePubKey, sessionNoisePubKey) ||
-    !sameBytes(exchange.signingPubKey, sessionSigningPubKey)
+    !equalBytes(exchange.noisePubKey, sessionNoisePubKey) ||
+    !equalBytes(exchange.signingPubKey, sessionSigningPubKey)
   ) {
     return false;
   }
@@ -169,10 +170,4 @@ function decodeNostrPubKey(raw: string): Uint8Array | null {
 function decodeBase64Url(field: string): Uint8Array | null {
   if (!BASE64_ANY.test(field)) return null;
   return tryBase64UrlToBytes(field.replace(/=+$/, ""));
-}
-
-function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
-  if (a.length !== b.length) return false;
-  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
-  return true;
 }

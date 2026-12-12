@@ -21,6 +21,7 @@
 //   0x04  copies          spray-and-wait budget, u8; omitted at 1 (carry-only)
 //   0x05  prekey ID       one-time prekey sealed to (v2); absent for a static seal
 
+import { equalBytes } from "@noble/curves/utils.js";
 import { hmac } from "@noble/hashes/hmac.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
@@ -133,14 +134,6 @@ const ENV_TLV_COPIES = 0x04;
 // opaquely.
 const ENV_TLV_PREKEY_ID = 0x05;
 const TAG_LENGTH = 16;
-
-// Not constant-time: every caller compares public routing material (recipient
-// tag, ciphertext, announced Noise public key), never a secret.
-function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
-  if (a.length !== b.length) return false;
-  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
-  return true;
-}
 
 function appendTlv(type: number, value: Uint8Array, into: number[]): void {
   into.push(type);
@@ -393,7 +386,7 @@ export class CourierStore {
     // depositor's packet must never replenish what was spent, or the scheme
     // never terminates.
     const dupe = this.envelopes.find((e) =>
-      sameBytes(e.ciphertext, env.ciphertext),
+      equalBytes(e.ciphertext, env.ciphertext),
     );
     if (dupe !== undefined) {
       if (dupe.sprayedTo.size === 0 && env.copies > dupe.copies) {
@@ -456,7 +449,7 @@ export class CourierStore {
     this.evictExpired();
     const offered: SealedEnvelope[] = [];
     for (const e of this.envelopes) {
-      if (!tags.some((t) => sameBytes(e.recipientTag, t))) continue;
+      if (!tags.some((t) => equalBytes(e.recipientTag, t))) continue;
       offered.push({
         recipientTag: e.recipientTag,
         expiryMs: e.expiryMs,
@@ -473,7 +466,7 @@ export class CourierStore {
   // no-op instead of removing the wrong one.
   commitHandover(ciphertext: Uint8Array): boolean {
     const idx = this.envelopes.findIndex((e) =>
-      sameBytes(e.ciphertext, ciphertext),
+      equalBytes(e.ciphertext, ciphertext),
     );
     if (idx < 0) return false;
     this.envelopes.splice(idx, 1);
@@ -493,7 +486,7 @@ export class CourierStore {
     this.evictExpired();
     const offered: SealedEnvelope[] = [];
     for (const e of this.envelopes) {
-      if (!tags.some((t) => sameBytes(e.recipientTag, t))) continue;
+      if (!tags.some((t) => equalBytes(e.recipientTag, t))) continue;
       // A clock moved back counts as cooled down, not as hours left to wait.
       if (
         e.lastRemoteHandoverAt !== undefined &&
@@ -546,8 +539,8 @@ export class CourierStore {
     for (const e of this.envelopes) {
       if (e.copies < 2) continue;
       if (e.sprayedTo.has(peerKey)) continue;
-      if (sameBytes(e.depositorNoisePub, peerNoisePub)) continue;
-      if (theirTags.some((t) => sameBytes(e.recipientTag, t))) continue;
+      if (equalBytes(e.depositorNoisePub, peerNoisePub)) continue;
+      if (theirTags.some((t) => equalBytes(e.recipientTag, t))) continue;
       toSpray.push({
         recipientTag: e.recipientTag,
         expiryMs: e.expiryMs,
@@ -570,7 +563,7 @@ export class CourierStore {
     given: number,
   ): boolean {
     const peerKey = bytesToHex(peerNoisePub);
-    const e = this.envelopes.find((x) => sameBytes(x.ciphertext, ciphertext));
+    const e = this.envelopes.find((x) => equalBytes(x.ciphertext, ciphertext));
     if (e === undefined) return false;
     if (e.sprayedTo.has(peerKey)) return false;
     if (given < 1 || e.copies <= given) return false;

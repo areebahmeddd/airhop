@@ -8,6 +8,8 @@
 // skips as unknown, so multi-channel routing, voice-note durations and captions
 // survive without breaking its parsing.
 
+import { bytesToHex } from "@noble/hashes/utils.js";
+
 // Limits. MAX_FILE_BYTES is bitchat's ceiling, which both
 // clients accept on receive for a file of any type. The per-type figures are
 // send-side budgets matching the ones bitchat-ios applies when it prepares
@@ -215,7 +217,7 @@ function uuidV4(): string {
   const b = crypto.getRandomValues(new Uint8Array(16));
   b[6] = (b[6] & 0x0f) | 0x40; // version 4
   b[8] = (b[8] & 0x3f) | 0x80; // RFC 4122 variant
-  const hex = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+  const hex = bytesToHex(b);
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 

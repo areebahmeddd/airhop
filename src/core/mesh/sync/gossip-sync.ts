@@ -31,7 +31,7 @@
 //   0x05  since   (uint64 BE) filter-coverage cursor, ms since epoch
 
 import { sha256 } from "@noble/hashes/sha2.js";
-import { concatBytes, hexToBytes } from "@noble/hashes/utils.js";
+import { bytesToHex, concatBytes, hexToBytes } from "@noble/hashes/utils.js";
 import { SlidingWindowLimiter } from "../routing/sliding-window-limiter";
 import {
   computePacketId,
@@ -927,9 +927,3 @@ interface DeclinedEntry extends FilterEntry {
 }
 
 // ---- Helpers ----
-
-function bytesToHex(bytes: Uint8Array): string {
-  let s = "";
-  for (const b of bytes) s += b.toString(16).padStart(2, "0");
-  return s;
-}

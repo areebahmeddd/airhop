@@ -14,13 +14,8 @@
 // So we emit no `0x04`, build no topology, and attach no routes; flooding is
 // the documented fallback either way.
 
+import { bytesToHex } from "@noble/hashes/utils.js";
 import { isBroadcast, SENDER_ID_SIZE, type Packet } from "../wire/packet-codec";
-
-function toHex(bytes: Uint8Array): string {
-  let s = "";
-  for (const b of bytes) s += b.toString(16).padStart(2, "0");
-  return s;
-}
 
 // The peer this packet should go to next, or null when it is not source-routed
 // through us and should be handled by the ordinary flood path.
@@ -42,7 +37,7 @@ export function nextHopFor(packet: Packet, myPeerIDHex: string): string | null {
   if ((packet.version ?? 2) < 2) return null;
 
   const me = myPeerIDHex.toLowerCase();
-  const hops = route.map((h) => toHex(h.slice(0, SENDER_ID_SIZE)));
+  const hops = route.map((h) => bytesToHex(h.slice(0, SENDER_ID_SIZE)));
 
   const index = hops.indexOf(me);
   if (index < 0) return null;
@@ -57,7 +52,7 @@ export function nextHopFor(packet: Packet, myPeerIDHex: string): string | null {
     // send. Testing the bytes here instead would miss the last one and unicast
     // to a peer ID that cannot exist.
     if (isBroadcast(packet)) return null;
-    return toHex(packet.recipientID.slice(0, SENDER_ID_SIZE));
+    return bytesToHex(packet.recipientID.slice(0, SENDER_ID_SIZE));
   }
 
   return hops[index + 1];

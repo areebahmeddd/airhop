@@ -28,6 +28,7 @@ import {
 } from "@core/crypto/keychain";
 import type { MoveSection } from "@core/move/move-bundle";
 import { x25519 } from "@noble/curves/ed25519.js";
+import { equalBytes } from "@noble/curves/utils.js";
 import { hexToBytes } from "@noble/hashes/utils.js";
 import { useBlockedStore } from "@store/blocked-store";
 import {
@@ -284,10 +285,6 @@ function identityNoiseKey(raw: string): Uint8Array | null {
   }
 }
 
-function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
-  return a.length === b.length && a.every((v, i) => v === b[i]);
-}
-
 function parseEntries(data: Uint8Array): Record<string, string> | null {
   try {
     const parsed: unknown = JSON.parse(fromUtf8.decode(data));
@@ -326,7 +323,7 @@ export async function applyMove(
   if (identityData === undefined) throw new MoveApplyError("invalid");
   const identityRaw = fromUtf8.decode(identityData);
   const noiseKey = identityNoiseKey(identityRaw);
-  if (noiseKey === null || !sameBytes(noiseKey, senderNoiseKey)) {
+  if (noiseKey === null || !equalBytes(noiseKey, senderNoiseKey)) {
     throw new MoveApplyError("invalid");
   }
   const partitions: [StoreId, Record<string, string>][] = [];
@@ -376,7 +373,7 @@ export async function applyMove(
   }
 
   const identity = await loadIdentity().catch(() => null);
-  if (identity === null || !sameBytes(identity.noiseStaticPubKey, noiseKey)) {
+  if (identity === null || !equalBytes(identity.noiseStaticPubKey, noiseKey)) {
     throw new MoveApplyError("storage");
   }
   // A condemned identity from an earlier refused wipe is overwritten now, and

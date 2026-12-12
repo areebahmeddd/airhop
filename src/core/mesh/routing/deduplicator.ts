@@ -6,17 +6,11 @@
 // Both limits are per PROTOCOLS.md section 4, and are the defaults: a set for
 // one class of traffic (live media) can be sized to that class. The ID is
 // packet-codec.computePacketId.
+
+import { bytesToHex } from "@noble/hashes/utils.js";
+
 const MAX_SIZE = 1000;
 const EXPIRY_MS = 5 * 60 * 1000;
-
-function packetIdKey(id: Uint8Array): string {
-  // Hex-encode 16 bytes (32 chars) as a Map key: fast and collision-free.
-  let s = "";
-  for (let i = 0; i < 16; i++) {
-    s += id[i].toString(16).padStart(2, "0");
-  }
-  return s;
-}
 
 export class Deduplicator {
   // Map preserves insertion order, which is what we rely on for LRU eviction.
@@ -29,7 +23,7 @@ export class Deduplicator {
 
   // Return true if the packetID has been seen within the expiry window.
   has(packetId: Uint8Array): boolean {
-    const key = packetIdKey(packetId);
+    const key = bytesToHex(packetId);
     const ts = this.seen.get(key);
     if (ts === undefined) return false;
     if (Date.now() - ts > this.expiryMs) {
@@ -41,7 +35,7 @@ export class Deduplicator {
 
   // Record a packetID as seen. Evicts the oldest entry if the cache is full.
   add(packetId: Uint8Array): void {
-    const key = packetIdKey(packetId);
+    const key = bytesToHex(packetId);
     if (this.seen.has(key)) {
       // Refresh timestamp by deleting and re-inserting (maintains LRU order).
       this.seen.delete(key);
@@ -56,7 +50,7 @@ export class Deduplicator {
 
   // Forget one ID, so the next copy of that packet is handled as new.
   delete(packetId: Uint8Array): void {
-    this.seen.delete(packetIdKey(packetId));
+    this.seen.delete(bytesToHex(packetId));
   }
 
   // Number of currently tracked entries (including potentially expired ones).

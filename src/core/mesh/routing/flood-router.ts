@@ -15,6 +15,7 @@
 // they are relayed are checked by the caller first (mesh-service mayRelay),
 // between a `seen` peek and the `receive` that records the ID.
 import { equalBytes } from "@noble/curves/utils.js";
+import { bytesToHex } from "@noble/hashes/utils.js";
 import { isLiveMedia } from "../links/write-deadline";
 import { boardUrgentFlag } from "../wire/board-packet";
 import {
@@ -285,9 +286,7 @@ export class FloodRouter {
     send: SendFn,
     delayMs: number,
   ): void {
-    const idKey = Array.from(pid)
-      .map((b) => b.toString(16).padStart(2, "0"))
-      .join("");
+    const idKey = bytesToHex(pid);
 
     const timer = setTimeout(() => {
       this.pending.delete(idKey);

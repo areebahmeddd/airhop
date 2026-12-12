@@ -7,7 +7,8 @@
 // Which link a direct packet takes is decided inside `unicast`, beside the link
 // maps, so there is no Wi-Fi tier here to consult the transport a second time.
 
-import { hexToBytes } from "@noble/hashes/utils.js";
+import { equalBytes } from "@noble/curves/utils.js";
+import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import { type NoiseSession } from "../crypto/noise-xx";
 import { ANNOUNCE_CONNECTED_MAX_MS } from "../mesh/discovery/announce-manager";
 import { originTtl } from "../mesh/routing/origin-ttl";
@@ -104,12 +105,6 @@ const CAPABILITY_BRIDGE = 1 << 7;
 // state the same way.
 const MAX_TRACKED_PEERS = 200;
 
-function sameKey(a: Uint8Array, b: Uint8Array): boolean {
-  if (a.length !== b.length) return false;
-  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
-  return true;
-}
-
 // Live map of recently seen peers (keyed by peerID hex string).
 export class PeerRegistry {
   private readonly peers = new Map<string, PeerEntry>();
@@ -151,8 +146,8 @@ export class PeerRegistry {
     //
     // bitchat refuses a conflicting announce the same way.
     if (existing !== undefined && entry.trusted !== true) {
-      if (!sameKey(existing.signingPubKey, entry.signingPubKey)) return;
-      if (!sameKey(existing.noisePubKey, entry.noisePubKey)) return;
+      if (!equalBytes(existing.signingPubKey, entry.signingPubKey)) return;
+      if (!equalBytes(existing.noisePubKey, entry.noisePubKey)) return;
     }
 
     // `trusted` is a caller-supplied hint about the source, not peer state, so
@@ -204,7 +199,7 @@ export class PeerRegistry {
     if (e === undefined) return true;
     if (
       e.signingKeyAuthenticated === true &&
-      !sameKey(e.signingPubKey, signingPubKey)
+      !equalBytes(e.signingPubKey, signingPubKey)
     ) {
       return false;
     }
@@ -556,10 +551,7 @@ export function decodeAirhopChannelPayload(
 // 16 hex chars from 8 random bytes: short enough to stay cheap on the wire,
 // wide enough that collisions are irrelevant at mesh scale.
 export function newMessageId(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(8));
-  let hex = "";
-  for (const b of bytes) hex += b.toString(16).padStart(2, "0");
-  return hex;
+  return bytesToHex(crypto.getRandomValues(new Uint8Array(8)));
 }
 
 // Encodes the DM payload for Noise-encrypted unicast, byte-compatible with

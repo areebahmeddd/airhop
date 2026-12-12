@@ -24,6 +24,7 @@
 // NOT the TLV, so field reordering or padding cannot change what was signed.
 
 import { ed25519 } from "@noble/curves/ed25519.js";
+import { concatBytes } from "@noble/hashes/utils.js";
 
 export const BoardWireConstants = {
   POST_ID_LENGTH: 16,
@@ -140,7 +141,7 @@ function postSigningBytes(p: Omit<BoardPost, "signature">): Uint8Array {
   parts.push(u64be(p.createdAt));
   parts.push(u64be(p.expiresAt));
   parts.push(new Uint8Array([p.flags & 0xff]));
-  return concat(parts);
+  return concatBytes(...parts);
 }
 
 function tombstoneSigningBytes(
@@ -151,7 +152,7 @@ function tombstoneSigningBytes(
   appendContext(parts, BoardWireConstants.TOMBSTONE_SIGNING_CONTEXT);
   parts.push(postID);
   parts.push(u64be(deletedAt));
-  return concat(parts);
+  return concatBytes(...parts);
 }
 
 function appendContext(parts: Uint8Array[], context: string): void {
@@ -166,17 +167,6 @@ function appendLengthPrefixed(parts: Uint8Array[], value: Uint8Array): void {
   new DataView(len.buffer).setUint16(0, clipped.length, false);
   parts.push(len);
   parts.push(clipped);
-}
-
-function concat(parts: Uint8Array[]): Uint8Array {
-  const total = parts.reduce((n, p) => n + p.length, 0);
-  const out = new Uint8Array(total);
-  let off = 0;
-  for (const p of parts) {
-    out.set(p, off);
-    off += p.length;
-  }
-  return out;
 }
 
 function tlv(parts: Uint8Array[], type: TLV, value: Uint8Array): void {
@@ -251,7 +241,7 @@ export function encodeBoardWire(wire: BoardWire): Uint8Array {
     tlv(parts, TLV.DELETED_AT, u64be(t.deletedAt));
     tlv(parts, TLV.SIGNATURE, t.signature);
   }
-  return concat(parts);
+  return concatBytes(...parts);
 }
 
 function isValidGeohashField(geohash: string): boolean {
