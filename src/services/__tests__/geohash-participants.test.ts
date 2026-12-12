@@ -69,3 +69,25 @@ it("forgets a cell's speakers once the cell is left", async () => {
   await service.refresh();
   expect(service.participantsFor(CHANNEL)).toEqual([]);
 });
+
+it("keeps a flooded cell to its cap, dropping whoever spoke longest ago", () => {
+  const service = new GeohashChannelService(
+    {} as NostrClient,
+    ed25519.utils.randomSecretKey(),
+    "me",
+  );
+  const track = (
+    service as unknown as {
+      trackParticipant(channel: string, pubkey: string, nickname: string): void;
+    }
+  ).trackParticipant.bind(service);
+
+  track(CHANNEL, "first", "a");
+  for (let i = 0; i < 1337; i++) track(CHANNEL, `key-${i}`, "b");
+  track(CHANNEL, "key-0", "c");
+
+  const keys = service.participantsFor(CHANNEL).map((p) => p.pubkey);
+  expect(keys).toHaveLength(1337);
+  expect(keys).not.toContain("first");
+  expect(keys).toContain("key-0");
+});

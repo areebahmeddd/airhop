@@ -160,6 +160,9 @@ const GEO_DM_LOOKBACK_SECONDS = 24 * 60 * 60;
 // core/nostr/geohash-presence.ts), so five minutes is about four missed rounds
 // of slack. Shortening one without the other makes the list flicker.
 const PARTICIPANT_TTL_MS = 5 * 60 * 1000;
+// bitchat-ios's cap per cell. A key costs nothing to mint, so the window alone
+// does not bound a flood of fresh ones.
+const MAX_PARTICIPANTS_PER_CHANNEL = 1337;
 
 // Largest inbound channel message that is kept.
 //
@@ -1569,13 +1572,20 @@ export class GeohashChannelService {
     for (const [key, p] of map) {
       if (p.lastSeenMs < cutoff) map.delete(key);
     }
+    const known = map.get(pubkey)?.nickname;
+    // Re-inserted so the map stays in order of last heard, and the cap drops
+    // whoever has been quiet longest.
+    map.delete(pubkey);
     map.set(pubkey, {
       pubkey,
-      nickname:
-        nickname ?? map.get(pubkey)?.nickname ?? geohashDisplayName(pubkey),
+      nickname: nickname ?? known ?? geohashDisplayName(pubkey),
       lastSeenMs: Date.now(),
       teleported,
     });
+    for (const key of map.keys()) {
+      if (map.size <= MAX_PARTICIPANTS_PER_CHANNEL) break;
+      map.delete(key);
+    }
     if (nickname === undefined) return;
     // Someone we have a conversation with renamed: the thread follows, as
     // bitchat-ios's does. Only while it is pseudonymous; a finished card
