@@ -1,16 +1,17 @@
-// The two facts every clear-net side channel is gated on, read from the stores.
+// The facts every clear-net side channel is gated on, read from the stores.
 //
-// Two predicates rather than one verdict, because the sites compose them
+// Predicates rather than one verdict, because the sites compose them
 // differently. The OS geocoder refuses a Tor claim on both platforms, since it
-// runs in a system process no app proxy reaches. The update check refuses it on
-// iOS only, where nothing but the Nostr socket is proxied; on Android the
-// download rides Tor. Both refuse with the internet off.
+// runs in a system process no app proxy reaches. The update check and a Blossom
+// request refuse it on iOS only, where nothing but the Nostr socket is proxied;
+// on Android the request rides Tor. All refuse with the internet off.
 //
 // Stores only, no native module, so the panic wipe and the stores that import
 // this stay loadable without a native host.
 
 import { useMeshStateStore } from "@store/mesh-state-store";
 import { useSettingsStore } from "@store/settings-store";
+import { Platform } from "react-native";
 
 // The user switched the internet half off ("Bluetooth only").
 export function internetOff(): boolean {
@@ -24,4 +25,13 @@ export function torClaimed(): boolean {
     useSettingsStore.getState().torEnabled ||
     useMeshStateStore.getState().torActive
   );
+}
+
+export type RemoteMediaBlock = "internet-off" | "tor";
+
+// Why a Blossom server may not be reached now, for an upload or a fetch.
+export function remoteMediaNetworkBlock(): RemoteMediaBlock | null {
+  if (internetOff()) return "internet-off";
+  if (Platform.OS === "ios" && torClaimed()) return "tor";
+  return null;
 }

@@ -1,7 +1,6 @@
 /* Keys mirror ios/Airhop/Info.plist, the English copy. Guarded by npm run i18n:native. */
 
 "NSBluetoothAlwaysUsageDescription" = "Airhop использует Bluetooth, чтобы связываться с ближайшими устройствами в сети.";
-"NSBluetoothPeripheralUsageDescription" = "Airhop использует Bluetooth, чтобы сообщать о вашем присутствии ближайшим узлам.";
 "NSLocalNetworkUsageDescription" = "Airhop использует локальную сеть, чтобы при больших передачах (видео, крупные файлы) подключаться к ближайшим устройствам напрямую.";
 "NSCameraUsageDescription" = "Airhop использует камеру, чтобы сканировать QR-код контакта и снимать фото и видео для отправки ближайшим узлам.";
 "NSMicrophoneUsageDescription" = "Airhop использует микрофон, чтобы записывать голосовые заметки и видеосообщения и передавать живой голос ближайшим узлам.";

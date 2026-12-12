@@ -4,17 +4,16 @@
 
 ## What Is Airhop
 
-Airhop is a **cross-platform (iOS + Android) React Native application** for private, offline-first, peer-to-peer communication over a Bluetooth mesh, with Nostr for internet bridging and Cashu for offline ecash payments.
+Airhop is an iOS and Android app for encrypted peer-to-peer messaging over a Bluetooth mesh, with Nostr for internet reach.
 
-It is a **spiritual fork of bitchat** ([permissionlesstech/bitchat](https://github.com/permissionlesstech/bitchat)). We share bitchat's BLE wire protocol, service UUIDs, security model, and Nostr transport. We are not competitors. We are builders on the same open foundation, extending it with:
+It builds on [bitchat](https://github.com/permissionlesstech/bitchat) and shares its BLE wire protocol, service UUIDs, security model and Nostr transport, so the two apps join one mesh. Airhop adds:
 
 - One TypeScript codebase in place of two native apps that drift apart and break cross-platform compatibility
 - Two Wi-Fi transports beside Bluetooth: Wi-Fi Aware as the same-platform fast path, and LAN over mDNS and TCP, which carries the mesh between an iPhone and an Android as no direct-Wi-Fi stack can
-- Bridges and pluggable transports on top of Tor, so the internet half still works where Tor itself is blocked; bitchat routes through Tor but has neither
+- Double Ratchet on live DMs, so every message has its own key, and one-time prekeys for mail left with a courier, so waiting mail survives a key leaking later
+- Bridges and pluggable transports on top of Tor, so the internet half still works where Tor itself is blocked
 - A full Cashu wallet, not a token decoder: balances, mints, Lightning in and out, and value moving device to device with no internet
-- Double Ratchet on live DMs, so every message has its own key, and one-time prekeys for mail left with a courier on both platforms, so waiting mail survives a key leaking later
-- Video that plays inline; bitchat carries it across the wire but opens it on neither platform
-- An interface built for people who are not us, in 50 languages, with QR contact exchange and names derived from keys
+- An interface built for people who are not us, in their own language, with QR contact exchange and names derived from keys
 
 The full comparison is in [`ROADMAP.md`](ROADMAP.md), section 1.
 
@@ -26,15 +25,15 @@ These do not change under schedule pressure or feature requests.
 
 2. **Offline first.** Every feature must work with zero internet connectivity. Internet bridges _enhance_ the experience; they never _enable_ it.
 
-3. **No accounts, ever.** Identity is a cryptographic key pair generated on-device and stored in the OS keychain. Nothing registers anywhere. There is no "create account" screen.
+3. **No accounts, ever.** Identity is a cryptographic key pair generated on-device and stored in the OS keychain. Nothing registers anywhere.
 
-4. **No central server.** No infrastructure to seize. No company to subpoena. No service to shut down. If Airhop's servers were seized tomorrow, the app would still work.
+4. **No central server.** No infrastructure to seize. No company to subpoena. No service to shut down.
 
-5. **Nothing to hand over.** Message content exists only on the devices in the conversation. No server copy, so no account to subpoena and no backup to compel. Keys live in the keychain, never beside the history. Panic wipe destroys every key, message and cached file in under one second.
+5. **Nothing to hand over.** Message content is readable only on the devices in the conversation. What a server holds (a relay's sealed DM, a media server's encrypted photo) is ciphertext it cannot open, tied to no account, so there is no account to subpoena and no backup to compel. Keys live in the keychain, never beside the history. Panic wipe destroys every key, message and cached file in under one second.
 
 6. **bitchat wire compatibility.** Airhop nodes must communicate with bitchat nodes. The BLE packet wire format, service UUIDs, and peer ID derivation algorithm are fixed. Breaking this requires a protocol version bump and explicit compatibility testing.
 
-7. **Protocol compliance over clever shortcuts.** When in doubt, do what bitchat does. The bitchat team are smart engineers who made deliberate choices.
+7. **Protocol compliance over clever shortcuts.** When in doubt, do what bitchat does: its choices are deliberate.
 
 ## Features in Practice
 
@@ -43,7 +42,7 @@ What each feature is for, and when someone would reach for it.
 ### Messaging
 
 - Private DMs. One to one, encrypted end to end, with delivery and read receipts. You message a friend across a festival ground with no signal and it hops through other people's phones to reach them.
-- Private groups. A fixed roster the creator signs, up to 16. There is no link to forward, so nobody joins by accident. Your four friends at that march, rather than the whole crowd.
+- Private groups. A fixed roster the creator signs. It reaches members over Bluetooth, and over Nostr when the internet is on. There is no link to forward, so nobody joins by accident. Your four friends at that march, rather than the whole crowd.
 - Private channels. An invite-only room where the key rides inside the invite link, so anyone you send it to can read. No member cap. Put a QR on a flyer and a few hundred people join through the day.
 - Public channels. Open rooms anyone nearby can join. `#bluetooth` stays inside Bluetooth range.
 - Location channels. Rooms scoped to a cell, from a block to a region, bridged over the internet, so `#city` works when you are the only person on your street with the app. Open any cell by its geohash to follow a place you are not in.
@@ -61,7 +60,7 @@ What each feature is for, and when someone would reach for it.
 
 ### Identity
 
-- No account. Your identity is a key pair made on the phone. Nothing registers anywhere, so there is nothing to seize or subpoena.
+- No account, so a stranger can be messaging within a minute.
 - Human-readable names. Your key decides your name, so nobody chooses or registers one. A name is a label, not proof: scanning a contact's QR code is what binds it to a person.
 - QR contacts. A scanned card carries public keys, and the peer ID is checked against them before anything is trusted. A card arriving by `airhop://` link is recorded as unverified; only an in-person scan counts.
 - End-to-end encryption. Live sessions use Noise XX. Nobody in the middle, including relaying phones, can read a private message.
@@ -73,14 +72,15 @@ What each feature is for, and when someone would reach for it.
 
 - Bluetooth mesh. The part that works when nothing else does. No towers, no router, no bill.
 - Multi-hop routing. Messages relay through up to seven phones, so two people who cannot see each other still connect through the strangers between them.
-- Wi-Fi fast path. Two Androids, or two iPhones, move large files over a direct Wi-Fi link, steadier than Bluetooth and leaving the radio free. It never crosses platforms.
+- Wi-Fi Aware. Two Androids, or two iPhones, move large files over a direct Wi-Fi link, steadier than Bluetooth and leaving the radio free. It never crosses platforms.
 - Local network. On one shared Wi-Fi, an iPhone and an Android carry the whole mesh straight to each other. Off until you turn it on, since joining announces you to everyone else on the network.
 - Relay nodes. Airlink, Airhop's relay firmware, turns an ESP32 board into a node that speaks the same protocol as a phone, so a fixed node can hold a mesh open where nobody is standing.
 - bitchat compatibility. An Airhop phone and a bitchat phone join the same mesh and talk with no setup. bitchat ignores Airhop's own additions instead of breaking on them.
 
 ### Internet
 
-- Nostr bridge. Picks up where Bluetooth range ends, without a server we own.
+- Nostr bridging. Picks up where Bluetooth range ends, without a server we own.
+- Photos and voice notes over the internet. One for someone out of range, or a voice note to a group, is encrypted on the phone and left on a public media server, as bitchat sends it. Only the people in the conversation get the key.
 - Geo-relay discovery. Location channels pick relays near that place, so people in one city converge on the same ones.
 - Mesh bridge. Joins your local `#bluetooth` room to another crowd too far away to reach by radio.
 - Internet gateway. Off by default. Turn it on and your phone carries public location traffic for nearby people who have no connection of their own.
@@ -92,17 +92,15 @@ What each feature is for, and when someone would reach for it.
 - Lightning. Top up and cash out through a mint you pick, whenever you have a connection.
 - Nutzaps. Pay a Nostr identity in ecash when you do have a connection, locked to their key so only they can spend it.
 - Wallet recovery. Off by default. Turn it on and twelve words rebuild your balance on a new phone.
-- Local assistant. On-device inference. Questions answered with nothing leaving the phone.
-- AT Protocol and ActivityPub. Opt-in bridges to Bluesky and Mastodon on the same Airhop identity.
 
 ## What We Are Not Building
 
 - **A video call app.** Bluetooth is far too slow at ~18 KiB/s, Wi-Fi Aware does not cross platforms, and LAN needs both people on one network with it switched on. Video is shared as files, or streamed one way.
 - **A server.** We operate no relays, mints, or infrastructure. Ever.
-- **A centralized social network.** No profiles hosted on our servers. No search index we control.
+- **A centralized social network.** No hosted profiles. No search index we control.
 - **A KYC product.** No phone number. No email. No government ID.
 - **A moderated platform.** Moderation is strictly client-side (mute/block lists). We cannot and will not moderate content at the protocol level.
-- **An analytics product.** No crash reporting to our servers. No usage analytics. No tracking.
+- **An analytics product.** No crash reporting. No usage analytics. No tracking.
 
 ## What Success Looks Like
 

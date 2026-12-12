@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Selesai",
   "common.continue": "Lanjut",
   "common.try_again": "Coba lagi",
+  "common.camera_failed": "Tidak bisa membuka kamera",
   "common.add": "Tambah",
   "common.remove": "Singkirkan",
   "common.delete": "Hapus",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Saring obrolan",
   "chat.filter.all": "Semua",
   "chat.filter.unread": "Belum dibaca",
+  "chat.filter.groups": "Grup",
   "chat.filter.verified": "Terverifikasi",
   "chat.filter.nearby": "Di dekat sini",
   "chat.filter.private": "Pribadi",
@@ -241,8 +243,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Buka tab Mesh lalu ketuk seorang rekan untuk memulai pesan langsung yang terenkripsi.",
   "chat.dm.contact_info": "Info kontak",
+  "chat.group.info": "Info grup",
   "chat.dm.pin": "Sematkan obrolan",
   "chat.dm.unpin": "Lepas sematan obrolan",
+  "chat.pin_limit": "Maksimal {max} obrolan dapat disematkan",
+  "chat.pin_limit_body": "Lepas sematan salah satunya untuk memberi ruang.",
   "chat.dm.mute": "Bisukan obrolan",
   "chat.dm.unmute": "Bunyikan obrolan",
   "chat.dm.clear_body":
@@ -282,7 +287,7 @@ export const strings: Strings = {
   "chat.new.group": "Buat grup pribadi",
   "chat.new.group_label": "Grup pribadi",
   "chat.new.group_desc":
-    "Pilih orang tertentu. Sampai 16. Bertahan di Bluetooth.",
+    "Pilih orang tertentu. Sampai 64. Lewat Bluetooth, dan internet saat aktif.",
   "chat.new.place": "Pergi ke suatu tempat lewat geohash",
   "chat.new.place_label": "Pergi ke suatu tempat",
   "chat.new.place_desc": "Buka kanal lokasi di mana pun lewat geohash-nya.",
@@ -316,10 +321,10 @@ export const strings: Strings = {
     "Menjangkau anggota lewat Bluetooth dan internet.",
   "chat.join.reach_mesh": "Bertahan dalam jangkauan Bluetooth.",
   "chat.join.contact_card":
-    "Sebuah kartu kontak. Menambahkan mereka ke kontakmu dan membuka obrolannya.",
+    "Sebuah kode kontak. Menambahkan mereka ke kontakmu dan membuka obrolannya.",
   "chat.join.unverified": "Tautan itu tidak bisa diverifikasi",
   "chat.join.unverified_body":
-    "Kartu kontaknya tidak cocok dengan kuncinya sendiri, jadi ia tidak ditambahkan. Minta mereka mengirim yang baru.",
+    "Kode kontaknya tidak cocok dengan kuncinya sendiri, jadi ia tidak ditambahkan. Minta mereka mengirim yang baru.",
   "chat.join.paste": "Tempel dari papan klip",
   "chat.join.join": "Bergabung",
   "chat.join.public_channel":
@@ -328,7 +333,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Pesan langsung dengan {name}.",
   "chat.join.joined_as": "Bergabung sebagai {name}",
   "chat.join.name_clash_body":
-    "Kamu sudah berada di {name} yang berbeda. Nama kanal hanyalah label, jadi undangan ini membuka kanalnya sendiri dan kanal yang kamu ikuti tidak tersentuh. Kamu bisa mengganti nama keduanya dari info kanalnya.",
+    "Kamu sudah berada di {name} yang berbeda. Nama kanal hanyalah label, jadi undangan ini membuka kanalnya sendiri dan kanal yang kamu ikuti tidak tersentuh.",
   "chat.join.paste_hint":
     "Tautan Airhop diawali airhop://. Tempel di sini, atau periksa isian dari tautan yang kamu ketuk.",
   "chat.join.key_note":
@@ -424,7 +429,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Mengeluarkanmu dari {name}",
   "chat.group.add_failed": "Mereka tidak bisa ditambahkan",
   "chat.group.add_failed_body":
-    "Tidak ada yang berubah. Entah mereka sedang tidak bisa dijangkau, grupnya sudah penuh di 16, atau kamu bukan pembuatnya.",
+    "Tidak ada yang berubah. Entah mereka sedang tidak bisa dijangkau, grupnya sudah penuh di 64, atau kamu bukan pembuatnya.",
   "chat.group.remove_failed": "Mereka tidak bisa dikeluarkan",
   "chat.group.remove_failed_body":
     "Tidak ada yang berubah. Hanya orang yang membuat grupnya yang bisa mengubah isinya.",
@@ -433,9 +438,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "Terenkripsi ujung ke ujung. Hanya anggota yang bisa membaca pesannya.",
   "chat.group.cap":
-    "Sampai 16 orang, kamu yang memilih. Tidak ada tautan undangan, jadi tidak ada yang masuk gara-gara diteruskan tautan.",
-  "chat.group.bluetooth":
-    "Hanya Bluetooth. Anggota di luar jangkauan menerima pesannya begitu mereka kembali.",
+    "Sampai 64 orang, kamu yang memilih. Tidak ada tautan undangan, jadi tidak ada yang masuk gara-gara diteruskan tautan.",
+  "chat.group.reach":
+    "Anggota dalam jangkauan Bluetooth menerima pesan secara langsung. Yang lain menerimanya lewat internet saat aktif, atau begitu mereka kembali ke jangkauan.",
   "chat.group.members_label": "Anggota",
   "chat.group.none_in_range":
     "Tidak ada siapa pun dalam jangkauan. Anggota harus ada di dekat sini saat kamu membuat grupnya.",
@@ -505,7 +510,7 @@ export const strings: Strings = {
     "Bagikan kontakmu supaya kalian bisa terus mengobrol setelah salah satu dari kalian berpindah. Mereka akan mengetahui identitas tetapmu.",
   "chat.geo.card_sent": "Dibagikan · menunggu punya mereka",
   "chat.thread.left_cell":
-    "Kamu sudah meninggalkan wilayah ini, jadi mereka tidak bisa menjangkaumu di sini. Tukar kode supaya bisa terus mengobrol di mana saja.",
+    "Kamu sudah meninggalkan wilayah ini, jadi mereka tidak bisa menjangkaumu di sini. Tukar kontak supaya bisa terus mengobrol di mana saja.",
   "chat.thread.no_route":
     "Mereka tidak bisa dijangkau saat ini. Pesannya akan terkirim saat ada jalur yang tersedia.",
   "chat.thread.empty": "Belum ada pesan",
@@ -556,11 +561,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Sebut {name}",
   "chat.thread.someone_talking": "{hold}. {name} sedang bicara.",
   "chat.thread.attach_note":
-    "Berkas hanya terkirim dalam jangkauan Bluetooth. Teks dan pembayaran menjangkau kontak lewat internet; lampiran tidak.",
+    "Video dan file hanya terkirim dalam jangkauan Bluetooth. Foto dan catatan suara juga sampai ke kontak internet selama kamu online.",
   "chat.thread.media_securing":
     "Sedang menyiapkan enkripsi dengan mereka dulu. Coba lagi sebentar lagi.",
   "chat.thread.media_unsupported":
     "Aplikasi mereka tidak bisa menerima foto atau catatan suara terenkripsi, jadi ini tidak dikirim.",
+  "chat.thread.media_tor":
+    "Foto dan catatan suara tidak bisa dikirim lewat internet selama Tor aktif.",
   "chat.thread.message_peer": "Kirimi {name} pesan",
   "chat.thread.send": "Kirim pesan",
   "chat.thread.group": "Grup",
@@ -589,6 +596,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Ketuk dua kali lalu tahan untuk pilihan lain",
   "chat.bubble.more_options": "Pilihan lain",
   "chat.bubble.open_link": "Buka {link}",
+  "chat.bubble.link_confirm_body":
+    "Terbuka di peramban, di luar Airhop. Situs itu bisa melihat alamat IP-mu.",
+  "chat.bubble.link_confirm_open": "Buka",
   "chat.bubble.status_delivered": "Tersampaikan",
   "chat.bubble.status_read": "Dibaca",
   "chat.bubble.failed_retry": "Gagal terkirim. Ketuk untuk mencoba lagi.",
@@ -613,6 +623,22 @@ export const strings: Strings = {
   "chat.action.forward": "Teruskan",
   "chat.action.select": "Pilih",
   "chat.select.cancel": "Batalkan pemilihan",
+  "chat.action.reply": "Balas",
+  "chat.action.react": "Beri reaksi {emoji}",
+  "chat.reply.replying_to": "Membalas {name}",
+  "chat.reply.cancel": "Batalkan balasan",
+  "chat.reply.a11y": "Membalas {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Tampilkan pesan yang dikutip",
+  "chat.reaction.chip": "Reaksi {emoji}",
+  "chat.preview.reaction": "Memberi reaksi {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body":
+    "Dibagikan dari bitchat. Airhop tidak dapat membukanya.",
+  "chat.remote_media.tap_load": "Ketuk untuk memuat",
+  "chat.remote_media.loading": "Memuat…",
+  "chat.remote_media.failed": "Gagal memuat. Ketuk untuk mencoba lagi.",
+  "chat.remote_media.internet_off": "Internet mati",
+  "chat.remote_media.tor_paused": "Dijeda selama Tor aktif",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -728,6 +754,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Maju 5 detik",
   "chat.media.image": "Gambar",
   "chat.media.tap_load_photo": "Ketuk untuk memuat foto",
+  "chat.media.tap_load_voice": "Ketuk untuk memuat catatan suara",
   "chat.media.open_document": "Buka {name}",
   "chat.media.document": "dokumen",
   "chat.media.tap_load_video": "Ketuk untuk memuat video",
@@ -750,6 +777,12 @@ export const strings: Strings = {
     "Lampiran siaran ditandatangani tetapi tidak dienkripsi, jadi mengirimnya ke kanal pribadi akan membuatnya terbuka sementara teks di sini tetap terenkripsi.",
   "media.blocked.private_group":
     "Lampiran siaran ditandatangani tetapi tidak dienkripsi, jadi mengirimnya ke grup pribadi akan membuatnya terbuka sementara teks di sini tetap terenkripsi.",
+  "media.blocked.group_voice":
+    "Suara langsung menjangkau anggota grup dalam jangkauan Bluetooth. Saat ini tidak ada anggota grup ini dalam jangkauan. Catatan suara ke grup membutuhkan internet.",
+  "media.blocked.group_voice_tor":
+    "Suara langsung menjangkau anggota grup dalam jangkauan Bluetooth. Saat ini tidak ada anggota grup ini dalam jangkauan. Catatan suara tidak bisa dikirim lewat internet selama Tor aktif.",
+  "media.blocked.group_voice_off":
+    "Berbicara di grup memakai suara langsung, yang sedang nonaktif. Aktifkan di Pengaturan untuk menjangkau anggota dalam jangkauan Bluetooth.",
   "media.blocked.location_channel":
     "Kanal lokasi menjangkau orang lewat internet, sedangkan foto, berkas, dan catatan suara berjalan lewat Bluetooth, jadi semuanya tidak akan pernah sampai.",
 
@@ -814,7 +847,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Mikrofon",
   "chat.live_video.no_sound": "Tanpa suara",
   "chat.live_video.flip": "Ganti kamera",
-  "chat.live_video.camera_failed": "Tidak bisa membuka kamera",
   "chat.live_video.camera_lost": "Kamera berhenti, jadi siaran berakhir",
   "chat.live_video.failed": "Tidak bisa siaran langsung",
   "chat.live_video.kept_here":
@@ -860,15 +892,13 @@ export const strings: Strings = {
     "Kamu menarik pembayaran ini kembali ke dompetmu, jadi ia tidak akan dikirimkan",
   "chat.info.about": "Tentang",
   "chat.info.group_desc":
-    "Sebuah grup pribadi. Hanya anggota yang ditambahkan pembuatnya yang bisa membacanya, dan ia bertahan di Bluetooth.",
+    "Sebuah grup pribadi. Hanya anggotanya yang bisa membacanya, lewat Bluetooth atau internet.",
   "chat.info.teleported_desc":
     "Kanal lokasi publik untuk sel geohash ini. Siapa pun di sel itu, di Airhop maupun bitchat, berbagi kanalnya lewat internet. Kamu berteleportasi, tidak berada di sini secara fisik.",
   "chat.info.custom_desc":
     "Kanal buatan sendiri. Siapa pun yang tahu namanya bisa bergabung dari perangkat Airhop atau bitchat mana pun.",
   "chat.info.private_e2ee": "Pribadi · terenkripsi ujung ke ujung",
   "chat.info.public_plain": "Publik · tanpa enkripsi",
-  "chat.info.group_privacy":
-    "Hanya anggota yang ditampilkan di bawah yang bisa membaca grup ini. Pesan bertahan di Bluetooth, jadi anggota di luar jangkauan menerimanya begitu mereka kembali.",
   "chat.info.teleport_privacy":
     "Tempat yang kamu tuju lewat teleportasi. Ia menjangkau semua orang di sel ini lewat internet, dan tidak seorang pun dalam jangkauan Bluetooth.",
   "chat.info.location_off_privacy":
@@ -936,7 +966,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "ID rekan",
   "chat.contact.rename": "Ganti nama",
   "chat.contact.rename_needs_contact":
-    "Kamu bisa mengganti nama orang yang kuncinya kamu pegang. Tukar kartu kontak dulu, lalu ini menjadi nama yang hanya kamu yang melihatnya.",
+    "Kamu bisa mengganti nama orang yang kuncinya kamu pegang. Tukar kontak dulu, lalu ini menjadi nama yang hanya kamu yang melihatnya.",
   "chat.contact.rename_needs_keys":
     "Belum ada kunci untuk kontak ini. Kirimi mereka pesan, atau pindai kode mereka, lalu kamu bisa memberi mereka nama yang hanya kamu yang melihatnya.",
   "chat.contact.renamed_by_you": "Namamu untuk mereka",
@@ -972,8 +1002,9 @@ export const strings: Strings = {
     "Semua yang memilikinya akan diminta menghapusnya. Tindakan ini tidak bisa dibatalkan.",
   "chat.notices.permanent": "Permanen",
   "chat.notices.fades_soon": "segera memudar",
-  "chat.notices.1_day": "1 hari",
-  "chat.notices.3_days": "3 hari",
+  "chat.notices.1_hour": "1 jam",
+  "chat.notices.6_hours": "6 jam",
+  "chat.notices.24_hours": "24 jam",
   "chat.notices.7_days": "7 hari",
   "chat.notices.fading": "memudar",
   "chat.notices.scope_geo": "Geo",
@@ -1070,11 +1101,8 @@ export const strings: Strings = {
     "Bluetooth mati · mesh berjalan lewat Wi-Fi",
   "mesh.banner.permission_needed": "Perlu izin Bluetooth",
   "mesh.banner.blocked": "Bluetooth diblokir · izinkan di Pengaturan",
-  "mesh.banner.location_permission": "Perlu lokasi untuk menemukan rekan",
   "mesh.banner.advertising_unsupported":
     "Ponsel ini bisa melihat yang lain tetapi tidak bisa ditemukan",
-  "mesh.banner.location_off_android":
-    "Lokasi mati · Android membutuhkannya untuk menemukan rekan",
   "mesh.banner.paused": "Mesh dijeda · kamu sedang tidak ada",
   "mesh.banner.location_off":
     "Lokasi mati · kanal lokasi hanya menjangkau yang di dekat sini",
@@ -1103,7 +1131,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Perbaiki",
   "mesh.banner.hint.resume": "Menyalakan mesh lagi",
   "mesh.banner.hint.enable_bluetooth": "Meminta Android menyalakan Bluetooth",
-  "mesh.banner.hint.location_settings": "Membuka pengaturan lokasi sistem",
   "mesh.banner.hint.app_settings": "Membuka izin Airhop di pengaturan sistem",
   "mesh.banner.hint.battery_settings":
     "Membuka pengaturan aktivitas latar belakang ponsel ini",
@@ -1121,8 +1148,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth mati · tidak memindai",
   "mesh.radar.permission_needed": "Perlu izin Bluetooth",
   "mesh.radar.blocked": "Bluetooth diblokir",
-  "mesh.radar.location_permission": "Perlu izin lokasi",
-  "mesh.radar.location_off": "Lokasi mati · tidak memindai",
   "mesh.radar.hint_rings":
     "Lingkaran menunjukkan kekuatan sinyal BLE, bukan jarak",
   "mesh.radar.hint_checking": "Memeriksa Bluetooth dan izin",
@@ -1131,10 +1156,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Izinkan Bluetooth untuk menemukan rekan",
   "mesh.radar.hint_allow_settings":
     "Izinkan Bluetooth di Pengaturan untuk menemukan rekan",
-  "mesh.radar.hint_location_permission":
-    "Android 11 ke bawah butuh lokasi untuk memindai lewat Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android butuh lokasi menyala agar mengembalikan hasil pemindaian Bluetooth",
   "mesh.radar.signal_strong": "Kuat",
   "mesh.radar.signal_medium": "Sedang",
   "mesh.radar.signal_weak": "Lemah",
@@ -1169,13 +1190,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Kirim pesan langsung",
   "mesh.peer.message": "Pesan",
   "mesh.peer.send_sats": "Kirim ecash",
-  "mesh.peer.amount_placeholder": "Jumlah dalam sat",
-  "mesh.peer.amount_first": "Kirim ecash, isi jumlahnya dulu",
-  "mesh.peer.cancel_send": "Batalkan kirim ecash",
   "mesh.peer.view_peer_online": "Lihat rekan {name}, daring",
   "mesh.peer.view_relay_online": "Lihat rekan {name}, daring, simpul relai",
   "mesh.peer.last_seen_at": "Terakhir terlihat {ago}",
-  "mesh.peer.send_unit_amount": "Kirim {amount} {unit}",
   "mesh.peer.direct": "Sambungan langsung",
   "mesh.peer.check_distance": "Periksa jarak",
   "mesh.peer.checking": "Memeriksa",
@@ -1305,7 +1322,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Tempel sebuah token Cashu. Saat daring ia langsung ditukar di mint; saat luring ia disimpan dan dikonfirmasi ke mint secara otomatis begitu kamu kembali daring.",
   "wallet.receive.scan": "Pindai kode QR ecash",
-  "wallet.receive.scan_short": "Pindai QR",
   "wallet.receive.receiving": "Menerima…",
   "wallet.receive.paste": "Tempel dari papan klip",
   "wallet.receive.trust_mint_body":
@@ -1322,7 +1338,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Masukkan npub1… atau kunci publik Nostr heksadesimal 64 karakter.",
   "wallet.zap.sent": "Nutzap terkirim",
-  "wallet.zap.failed": "Zap gagal",
   "wallet.zap.body":
     "Kalau mereka menerbitkan info nutzap NIP-61, ecash-nya dikunci ke kunci mereka sehingga tidak ada orang lain yang bisa membelanjakannya, dan tidak bisa ditarik kembali. Kalau tidak, ia dikirim sebagai token yang bisa ditarik kembali. Kamu akan diberi tahu mana yang terjadi.",
   "wallet.zap.contact": "Zap {name}",
@@ -1936,9 +1951,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Kembali",
-  "settings.coming_soon": "Segera hadir",
   "settings.opens_externally": "{label}, terbuka di luar aplikasi",
-  "settings.peer_id": "ID rekan",
   "settings.share_peer_id": "Bagikan ID rekanmu",
   "settings.share_id_short": "Bagikan ID",
   "settings.share_app": "Bagikan aplikasi Airhop",
@@ -1983,7 +1996,6 @@ export const strings: Strings = {
   "settings.group.internet": "Internet",
   "settings.group.nearby": "Di dekat sini",
   "settings.group.sync": "Sinkronisasi",
-  "settings.group.features": "Fitur",
   "settings.group.messages": "Pesan",
   "settings.group.local": "Lokal",
   "settings.group.media": "Media",
@@ -2050,8 +2062,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Batalkan kirim",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "Dompet",
   "settings.general.undo_a11y": "Batalkan kirim: {value}",
   "settings.general.quality_a11y": "Setel kualitas unggahan ke {value}",
   "settings.general.undo_desc":
@@ -2071,14 +2081,6 @@ export const strings: Strings = {
     "Seimbang antara detail dan kecepatan",
   "settings.general.quality_high": "Tinggi",
   "settings.general.quality_high_desc": "Menjaga detail paling banyak",
-  "settings.general.feature_wallet_desc":
-    "Kirim ecash Cashu antarrekan lewat mesh",
-  "settings.general.feature_wallet_a11y": "Dompet (selalu menyala)",
-  "settings.general.feature_ai_desc":
-    "Asisten pribadi di perangkat, tanpa panggilan jaringan",
-  "settings.general.feature_feeds": "Umpan",
-  "settings.general.feature_feeds_desc":
-    "Baca dan kirim kiriman ke umpan Bluesky dan Mastodon",
   "settings.general.show_media": "Tampilkan media otomatis",
   "settings.general.show_media_desc":
     "Foto dan video muncul di obrolan, atau menunggu di balik satu ketukan",

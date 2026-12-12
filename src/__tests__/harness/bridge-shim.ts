@@ -28,7 +28,6 @@ export const bleBridge: BleNativeModule = {
   setLiveMediaActive: (active) => req().setLiveMediaActive(active),
   getRadioState: () => req().getRadioState(),
   requestEnableBluetooth: () => req().requestEnableBluetooth(),
-  openLocationSettings: () => req().openLocationSettings(),
   setBackgroundServiceEnabled: (enabled) =>
     req().setBackgroundServiceEnabled(enabled),
   setPowerMode: (mode) => req().setPowerMode(mode),

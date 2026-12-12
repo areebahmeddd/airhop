@@ -38,78 +38,75 @@
 
 <br />
 
-Airhop is an iOS + Android app (macOS and Windows coming soon) for private, offline-first peer-to-peer communication over [Bluetooth mesh](https://en.wikipedia.org/wiki/Mesh_networking) networks, with [Nostr](https://nostr.org) internet bridging and [Cashu](https://cashu.space) [ecash](https://en.wikipedia.org/wiki/Ecash) payments. **Our mission is to make censorship-resistant communication available to anyone: during natural disasters, internet blackouts, mass protests, or any situation where networks are unavailable, surveilled, or shut down.**
+Airhop is an iOS + Android app (macOS and Windows coming soon) for encrypted peer-to-peer communication over [Bluetooth mesh](https://en.wikipedia.org/wiki/Mesh_networking) networks, with [Nostr](https://nostr.org) internet bridging. **Our mission is to keep people connected during natural disasters, internet blackouts, mass protests, or any situation where networks are unavailable, surveilled, or shut down.**
 
-I built this at a 24-hour hackathon (July 2026) during my final year of undergrad, on top of the foundation of [bitchat](https://bitchat.free). It uses the same [BLE wire protocol](docs/spec/PROTOCOLS.md) and [service UUIDs](docs/spec/PROTOCOLS.md#1-ble-identifiers), so phones running Airhop automatically discover and join the same mesh as nearby phones running bitchat, relay messages, and exchange DMs with zero setup. It also extends the protocol with [Double Ratchet](https://signal.org/docs/specifications/doubleratchet) forward secrecy, offline ecash payments, and offline AI (not present in bitchat _at the time_). [ [Project Trailer](https://youtube.com/watch?v=6gnkkEt1uqY) / [Project Demo](https://youtube.com/watch?v=78kaIALZhKM) ]
+I built this at a 24-hour hackathon (July 2026) during my final year of undergrad, on top of the foundation of [bitchat](https://bitchat.free). It uses the same [BLE wire protocol](docs/spec/PROTOCOLS.md) and [service UUIDs](docs/spec/PROTOCOLS.md#1-ble-identifiers), so phones running Airhop discover and join the same mesh as nearby phones running bitchat, relay messages, and exchange DMs with zero setup. It also adds:
 
-Read the [Airhop whitepaper](docs/paper/airhop/airhop-whitepaper.pdf) for the full design.
+- [Wi-Fi Aware](https://wi-fi.org/discover-wi-fi/wi-fi-aware) and [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) LAN links beyond Bluetooth
+- [Double Ratchet](https://signal.org/docs/specifications/doubleratchet) forward secrecy for direct messages
+- [Tor](https://www.torproject.org) built in, with obfs4, Snowflake and WebTunnel bridges
+- A dedicated [Cashu](https://cashu.space) wallet for offline [ecash](https://en.wikipedia.org/wiki/Ecash) payments
 
-> [!NOTE]
-> Airhop is an independent side project built and maintained by [Areeb Ahmed](https://github.com/areebahmeddd) in his free time. It is not backed by any company or organization, not affiliated with or endorsed by permissionlesstech or the bitchat project, and not an impersonation of any existing app or service.
-
-> [!WARNING]
-> Not externally security-reviewed. All code is personally reviewed and run through the [security review agent](.github/agents/security-review.md) before shipping, but this is not a substitute for a formal audit. Do not rely on its security for sensitive use cases. External audit planned for [v1.7.0](docs/design/ROADMAP.md#v170-security-hardening).
+Read the [Airhop whitepaper](https://areeb.dev/airhop-whitepaper.pdf) for the full design.
 
 ## Built-in Features
 
-| Category          | Feature                   | Description                                                                                                                                             |
-| ----------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 💬 **Messaging**  | Private DMs               | One-on-one end-to-end encrypted messaging                                                                                                               |
-|                   | Private groups            | Fixed-roster encrypted group chats. The creator signs the member list (up to 16) and shares the key over Noise; only listed members can read            |
-|                   | Private channels          | Invite-only encrypted rooms. A shared key travels in the invite link, so anyone with the link joins and reads; there is no member cap                   |
-|                   | Public channels           | IRC-style group chat rooms anyone nearby can join                                                                                                       |
-|                   | Location channels         | Public rooms scoped to a geohash cell, from a block to a region, bridged over the internet. Jump to any cell to read a place you are not in             |
-|                   | Bulletin board            | Signed notices that outlive chat: pin a post to your mesh or location for 1 to 7 days, with urgent flags                                                |
-| 📎 **Sharing**    | Photos & videos           | Send photos and videos over the mesh. Photos support PNG, JPEG, GIF and WebP up to 512 KiB; videos support MP4 and MOV up to 1 MiB                      |
-|                   | Voice notes               | Send a recorded voice note over the mesh in AAC, 16 kHz mono, up to 512 KiB                                                                             |
-|                   | Live voice                | Hold the mic to talk to people in range, walkie-talkie style; recordings land in chat as voice notes                                                    |
-|                   | Live video                | Go live from the camera to people in range or one contact                                                                                               |
-|                   | File transfer             | Send any file format over the mesh, including documents and archives, up to 1 MiB per file                                                              |
-|                   | Store-and-forward courier | Messages are delivered automatically when a route becomes available, sealed to a one-time prekey for forward secrecy                                    |
-| 🔒 **Identity**   | No-account identity       | Identity is an Ed25519 key pair stored only on your device                                                                                              |
-|                   | Human-readable names      | Deterministic usernames derived from your public key                                                                                                    |
-|                   | QR contacts               | Add a contact by scanning their QR code; carries their public keys, not just an ID                                                                      |
-|                   | End-to-end encryption     | Secure sessions using the Noise XX protocol                                                                                                             |
-|                   | Forward secrecy           | Double Ratchet protects past messages even if keys are later compromised                                                                                |
-|                   | Transfer to a new phone   | Scan a code on the new phone and your identity, chats and wallet move across the local network; the old phone erases itself                             |
-|                   | Panic wipe                | Triple-tap instantly erases keys and local messages (nuke your account)                                                                                 |
-| 🕸️ **Networking** | Bluetooth mesh            | Communicate with nearby devices without internet                                                                                                        |
-|                   | Mesh bridge               | Link this area's public #bluetooth chat with another out-of-range Bluetooth crowd over the internet                                                     |
-|                   | LAN mesh                  | Run the whole mesh over a shared Wi-Fi network or a phone hotspot, discovered by mDNS. Works iPhone to Android, unlike Wi-Fi Aware                      |
-|                   | Wi-Fi Aware               | Faster file transfers between two Android devices, or two iPhones. Not across platforms                                                                 |
-|                   | Multi-hop routing         | Messages automatically relay across nearby devices (up to 7 hops)                                                                                       |
-|                   | Relay nodes               | [Airlink](https://github.com/areebahmeddd/airlink) turns an ESP32 board into a relay that extends the mesh where nobody stands, with LoRa to link nodes |
-|                   | bitchat compatibility     | Airhop nodes communicate directly with bitchat on iOS and Android                                                                                       |
-| 🌐 **Internet**   | Internet fallback         | DMs and channels keep flowing over Nostr relays when a user moves out of Bluetooth range                                                                |
-|                   | Geo-relay discovery       | Discover location-based channels across 300+ distributed Nostr relays                                                                                   |
-|                   | Internet gateway          | Lend your connection to a nearby offline phone so it can still reach the location (geohash) channels                                                    |
-|                   | Tor integration           | Route Nostr traffic through Tor, with obfs4, Snowflake and WebTunnel bridges where Tor itself is blocked                                                |
+| Category          | Feature                   | Description                                                                                                                         |
+| ----------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| 💬 **Messaging**  | Private DMs               | One-on-one end-to-end encrypted messaging                                                                                           |
+|                   | Private groups            | Encrypted group chats for up to 64 people you choose                                                                                |
+|                   | Private channels          | Invite-only encrypted rooms, open to anyone with the link                                                                           |
+|                   | Public channels           | IRC-style group chat rooms anyone nearby can join                                                                                   |
+|                   | Location channels         | Public rooms for any place, from a block to a region, bridged over the internet                                                     |
+|                   | Bulletin board            | Pin notices to your mesh or location for 1 to 7 days, with urgent flags                                                             |
+|                   | Ring                      | Make a nearby contact's phone ring so they check their messages                                                                     |
+| 📎 **Sharing**    | Photos & videos           | Send photos (PNG, JPG, GIF, WebP, up to 512 KiB) and videos (MP4, MOV, up to 1 MiB)                                                 |
+|                   | Voice notes               | Send voice notes (AAC, up to 512 KiB) over the mesh                                                                                 |
+|                   | Live voice                | Hold the mic to talk to people in range, walkie-talkie style                                                                        |
+|                   | Live video                | Go live from the camera to people in range or one contact                                                                           |
+|                   | File transfer             | Send any file (documents, archives and more, up to 1 MiB) over the mesh                                                             |
+|                   | Store-and-forward courier | Messages are delivered automatically when a route becomes available                                                                 |
+| 🔒 **Identity**   | No-account identity       | Identity keys are created and stored only on your device                                                                            |
+|                   | Human-readable names      | Deterministic usernames derived from your public key                                                                                |
+|                   | QR contacts               | Add a contact by scanning their QR code                                                                                             |
+|                   | End-to-end encryption     | Secure sessions using the Noise XX protocol                                                                                         |
+|                   | Forward secrecy           | A key stolen later cannot unlock past messages                                                                                      |
+|                   | Transfer to a new phone   | Move your identity, chats and wallet to a new phone by scanning a code                                                              |
+|                   | Panic wipe                | Triple-tap instantly erases keys and local messages (nuke your account)                                                             |
+| 🕸️ **Networking** | Bluetooth mesh            | Communicate with nearby devices without internet                                                                                    |
+|                   | Multi-hop routing         | Messages automatically relay across nearby devices (up to 7 hops)                                                                   |
+|                   | Wi-Fi Aware               | Faster file transfers between two Android phones or two iPhones                                                                     |
+|                   | LAN mesh                  | Run the mesh over shared Wi-Fi or a phone hotspot, iPhone to Android                                                                |
+|                   | Relay nodes               | [Airlink](https://github.com/areebahmeddd/airlink) turns an ESP32 board into a relay that extends the mesh, with LoRa to link nodes |
+|                   | bitchat compatibility     | Airhop nodes communicate directly with bitchat on iOS and Android                                                                   |
+| 🌐 **Internet**   | Internet fallback         | DMs and channels keep flowing over Nostr relays when a user moves out of Bluetooth range                                            |
+|                   | Geo-relay discovery       | Discover location-based channels across hundreds of distributed Nostr relays                                                        |
+|                   | Mesh bridge               | Link this area's public #bluetooth chat with another out-of-range Bluetooth crowd over the internet                                 |
+|                   | Internet gateway          | Lend your connection to a nearby offline phone so it can still reach the location (geohash) channels                                |
+|                   | Tor integration           | Route Nostr traffic through Tor, with obfs4, Snowflake and WebTunnel bridges where Tor itself is blocked                            |
 
 ## Optional Features
 
-| Category        | Feature         | Description                                                                                                                                                                                                                                                                                                                                                |
-| --------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 💰 **Payments** | Cashu ecash     | Pay someone standing next to you over Bluetooth, with no internet on either phone. Coins are stored encrypted on your device, checked against the mint’s signature the moment they arrive (NUT-12), and a payment that never reaches anyone can be taken back. Internet is only needed to top up, cash out, or confirm a received coin is unspent (NUT-07) |
-|                 | Lightning       | Top up from any Lightning wallet, and cash out to any Lightning invoice, through the mint you choose (NUT-04 / NUT-05)                                                                                                                                                                                                                                     |
-|                 | Nutzaps         | Pay a Nostr identity over the internet, locked to their key so only they can spend it (NIP-61, NUT-11). Falls back to an encrypted message if they have not set it up                                                                                                                                                                                      |
-|                 | Wallet recovery | Optional 12-word recovery phrase, off by default. Turn it on and a new phone can rebuild your balance by asking your mints which coins they signed (NUT-13 / NUT-09)                                                                                                                                                                                       |
-| 🤖 **AI**       | Local assistant | On-device inference answers questions with zero network calls, data never leaves your device                                                                                                                                                                                                                                                               |
-| 🔗 **Social**   | AT Protocol     | Opt-in bridge to Bluesky, using your Airhop identity                                                                                                                                                                                                                                                                                                       |
-|                 | ActivityPub     | Opt-in bridge to Mastodon, using your Airhop identity                                                                                                                                                                                                                                                                                                      |
+| Category        | Feature         | Description                                                                                                  |
+| --------------- | --------------- | ------------------------------------------------------------------------------------------------------------ |
+| 💰 **Payments** | Cashu ecash     | Pay someone nearby over Bluetooth with no internet on either phone, and reclaim a payment that never arrived |
+|                 | Lightning       | Top up and cash out with any Lightning wallet, through a mint you choose                                     |
+|                 | Nutzaps         | Pay a Nostr identity over the internet, locked to their key so only they can spend it                        |
+|                 | Wallet recovery | Optional 12-word phrase (off by default) that restores your balance on a new phone                           |
 
 ## Stack
 
-| Layer                   | Technology                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Application Framework   | [React Native](https://reactnative.dev) 0.88, [Expo](https://expo.dev) SDK 58 (bare workflow)                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Network Transport       | [Bluetooth LE](https://en.wikipedia.org/wiki/Bluetooth_Low_Energy) mesh (all platforms), LAN over [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) + TCP, [Wi-Fi Aware](https://wi-fi.org/discover-wi-fi/wi-fi-aware) (Android and iPhone, same platform only), [Nostr](https://github.com/nostr-protocol/nostr) relay bridge, chosen per message                                                                                                                                                                                                                   |
-| Cryptographic Protocols | [Noise XX](https://noiseprotocol.org/noise.html) handshake, [Double Ratchet](https://signal.org/docs/specifications/doubleratchet) algorithm                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Cryptographic Library   | [`@noble/curves`](https://github.com/paulmillr/noble-curves), [`@noble/ciphers`](https://github.com/paulmillr/noble-ciphers), [`@noble/hashes`](https://github.com/paulmillr/noble-hashes) ([Cure53](https://cure53.de) audited)                                                                                                                                                                                                                                                                                                                                       |
-| Identity & Signatures   | [Ed25519](https://ed25519.cr.yp.to) scheme                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| Network Privacy         | [Arti](https://gitlab.torproject.org/tpo/core/arti) [Tor](https://www.torproject.org) client, bundled on iOS and Android, with [obfs4](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/obfs4), [Snowflake](https://snowflake.torproject.org) and [WebTunnel](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/webtunnel) bridges                                                                                                                                                                                          |
-| Payment System          | [Cashu](https://cashu.space) [ecash](https://en.wikipedia.org/wiki/Ecash) via [`@cashu/cashu-ts`](https://github.com/cashubtc/cashu-ts): offline transfer, [NUT-12](https://github.com/cashubtc/nuts/blob/main/12.md) DLEQ verification, [NUT-13](https://github.com/cashubtc/nuts/blob/main/13.md) recovery phrase, [NUT-04](https://github.com/cashubtc/nuts/blob/main/04.md) and [NUT-05](https://github.com/cashubtc/nuts/blob/main/05.md) [Lightning](https://lightning.network), plus [NIP-61](https://github.com/nostr-protocol/nips/blob/master/61.md) Nutzaps |
-| State Management        | [Zustand](https://github.com/pmndrs/zustand) store, [MMKV](https://github.com/mrousavy/react-native-mmkv) storage                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Key Storage             | [iOS Keychain](https://developer.apple.com/documentation/security/storing-keys-in-the-keychain), [Android Keystore](https://developer.android.com/privacy-and-security/keystore)                                                                                                                                                                                                                                                                                                                                                                                       |
+| Layer                   | Technology                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Application Framework   | [React Native](https://reactnative.dev) 0.88, [Expo](https://expo.dev) SDK 58 (bare workflow)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Network Transport       | [Bluetooth LE](https://en.wikipedia.org/wiki/Bluetooth_Low_Energy) mesh (all platforms), LAN over [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) + TCP, [Wi-Fi Aware](https://wi-fi.org/discover-wi-fi/wi-fi-aware) (Android and iPhone, same platform only), [Nostr](https://github.com/nostr-protocol/nostr) relay bridge, chosen per message                                                                                                                                                                                                                                               |
+| Cryptographic Protocols | [Noise XX](https://noiseprotocol.org/noise.html) handshake, [Double Ratchet](https://signal.org/docs/specifications/doubleratchet) algorithm                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Cryptographic Library   | [`@noble/curves`](https://github.com/paulmillr/noble-curves), [`@noble/ciphers`](https://github.com/paulmillr/noble-ciphers), [`@noble/hashes`](https://github.com/paulmillr/noble-hashes) ([Cure53](https://cure53.de) audited)                                                                                                                                                                                                                                                                                                                                                                   |
+| Identity & Signatures   | [Ed25519](https://ed25519.cr.yp.to) scheme                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Network Privacy         | [Arti](https://gitlab.torproject.org/tpo/core/arti) [Tor](https://www.torproject.org) client, bundled on iOS and Android, with [obfs4](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/obfs4), [Snowflake](https://snowflake.torproject.org) and [WebTunnel](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/webtunnel) bridges                                                                                                                                                                                                                      |
+| Payment System          | [Cashu](https://cashu.space) [ecash](https://en.wikipedia.org/wiki/Ecash) via [`@cashu/cashu-ts`](https://github.com/cashubtc/cashu-ts): offline transfer, [NUT-12](https://github.com/cashubtc/nuts/blob/main/legacy/12.md) DLEQ verification, [NUT-13](https://github.com/cashubtc/nuts/blob/main/legacy/13.md) recovery phrase, [NUT-04](https://github.com/cashubtc/nuts/blob/main/legacy/04.md) and [NUT-05](https://github.com/cashubtc/nuts/blob/main/legacy/05.md) [Lightning](https://lightning.network), plus [NIP-61](https://github.com/nostr-protocol/nips/blob/master/61.md) Nutzaps |
+| State Management        | [Zustand](https://github.com/pmndrs/zustand) store, [MMKV](https://github.com/mrousavy/react-native-mmkv) storage                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Key Storage             | [iOS Keychain](https://developer.apple.com/documentation/security/storing-keys-in-the-keychain), [Android Keystore](https://developer.android.com/privacy-and-security/keystore)                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 ## Transports
 
@@ -117,7 +114,7 @@ Airhop chooses a transport per message. Bluetooth is the only one that needs no 
 
 |                   | BLE mesh                                               | LAN (mDNS + TCP)                        | Wi-Fi Aware                                | Nostr relays                    | Courier                                  |
 | ----------------- | ------------------------------------------------------ | --------------------------------------- | ------------------------------------------ | ------------------------------- | ---------------------------------------- |
-| Carries           | Everything, including live voice and video             | Everything BLE carries                  | Everything BLE carries, same platform only | DMs and location channels       | Sealed text envelopes, up to 16 KiB each |
+| Carries           | Everything, including live voice and video             | Everything BLE carries                  | Everything BLE carries, same platform only | DMs, groups and channels        | Sealed text envelopes, up to 16 KiB each |
 | Needs internet    | No                                                     | No, but everyone must be on one network | No                                         | Yes                             | No                                       |
 | iPhone to Android | Yes                                                    | Yes                                     | No                                         | Yes                             | Yes                                      |
 | Range             | 30 to 50 m indoors, up to 100 m line of sight, per hop | Wherever the network reaches            | ~30 m                                      | Global                          | Wherever the carrier walks               |
@@ -130,11 +127,11 @@ Notes on the numbers:
 - Text messages (channel and DM) are tiny and effectively instant on any transport. Throughput only matters for files.
 - The ~18 KiB/s figure is 467 bytes per fragment sent one every 25 ms. The delay is required: without it the radio drops fragments and the transfer never completes.
 - A channel attachment paces at 30 ms instead (~15 KiB/s), since each broadcast fragment requires one radio write per connected peer, increasing airtime usage as the room grows.
-- A 1 MiB file (the per-file cap) takes about 56 seconds to one peer. bitchat rejects anything larger as it decodes the packet, so the cap is not ours to raise. An Airhop-only path for larger files stays possible, but it cannot be the default without losing bitchat compatibility.
+- A 1 MiB file (the per-file cap) takes about 56 seconds to one peer. bitchat rejects anything larger as it decodes the packet, so raising the cap would break compatibility.
 - LAN needs no such pacing, since the 25 ms delay is a Bluetooth requirement rather than a protocol one. The 467-byte fragment size stays regardless: the receiver reassembles by index and a peer may be relaying to Bluetooth next.
-- Wi-Fi Aware doesn’t work across platforms. Apple requires pairing that Android can’t complete, so connections are limited to Android-to-Android (Android 10+) or iPhone-to-iPhone (iOS 26+, paired once).
-- Nostr relays carry small signed events, not file bytes. Files can be shared over Nostr only by uploading them to a separate HTTP host and posting a link ([NIP-96](https://github.com/nostr-protocol/nips/blob/master/96.md)). Airhop does not do this: that host is a central server that can log, throttle, or take down your files, which is exactly what this app avoids. Attachments therefore travel only over Bluetooth, LAN or Wi-Fi.
-- Courier is the fallback when no other transport can reach the recipient. The envelope is sealed to a one-time prekey before it leaves, so the carrier holding it cannot read it, and it is dropped after 24 hours if nobody meets the recipient. Text only: media is never couriered.
+- Wi-Fi Aware doesn't work across platforms. Apple requires pairing that Android can't complete, so connections are limited to Android-to-Android or iPhone-to-iPhone (iOS 26+, paired once).
+- Nostr relays carry small signed events, not file bytes. A photo or voice note for someone out of radio range, or a voice note to a group, goes the way bitchat sends one ([Blossom](https://github.com/nostr-protocol/nips/blob/master/B7.md)): encrypted on the phone under a key of its own, uploaded to a public media server, and pointed at by a private message that carries the key. The server holds ciphertext it cannot open and sees the uploading and downloading IP addresses. Videos and other files travel only over Bluetooth, LAN or Wi-Fi, since bitchat renders only photos and voice notes this way.
+- A courier envelope is sealed to a one-time prekey before it leaves, so the carrier holding it cannot read it, and it is dropped after 24 hours if nobody meets the recipient. Text only: media is never couriered.
 
 Timing intervals:
 
@@ -151,11 +148,11 @@ Timing intervals:
 
 Offline and private messengers generally fall into three categories:
 
-- Internet-only messaging apps that rely on online infrastructure and cannot communicate locally without internet access.
+- Internet messengers that stop working when the connection does.
 - Radio-based mesh networks that work offline but require dedicated hardware.
 - Phone-to-phone mesh apps that use Bluetooth and Wi-Fi on devices people already own.
 
-Airhop belongs to the third category and extends it with a Nostr-based internet layer for long-distance communication when connectivity is available. The table is grouped in that order, starting with the apps most people already measure private messaging against.
+Airhop belongs to the third category and extends it with a Nostr-based internet layer for long-distance communication when connectivity is available. The table follows that order.
 
 | Project                                | Transport                              | Encryption                | Works offline | Hardware-free | Open source | Platforms                       |
 | -------------------------------------- | -------------------------------------- | ------------------------- | ------------- | ------------- | ----------- | ------------------------------- |
@@ -173,7 +170,7 @@ Airhop belongs to the third category and extends it with a Nostr-based internet 
 
 ⚠️ Threema's client apps are open source, but its servers are not, and the app is a paid one-time purchase.
 
-Signal and Threema are here as the benchmark rather than as alternatives. Both are excellent at what they do, and neither is trying to work without a network: Signal ties an account to a phone number and Threema to a Threema ID, and both stop entirely when the network does. Airhop is aimed at the moment after that, when there is no network to be excellent on.
+Signal and Threema are here as the benchmark rather than as alternatives. Both are excellent, but Signal ties an account to a phone number and Threema to a Threema ID, and both stop when the network does. Airhop is for the time after that.
 
 ## Getting Started
 
@@ -198,7 +195,7 @@ npm install
 
 > The first `npm run ios` builds the native app from scratch and can take several minutes. Later runs are much faster.
 
-> Requires a physical iPhone for BLE mesh testing (the iOS Simulator does not support Bluetooth) and supports iOS 16.0 or later.
+> Requires a physical iPhone for BLE mesh testing (the iOS Simulator does not support Bluetooth) and supports iOS 17.0 or later.
 
 > Changing a native dependency also changes `ios/Podfile.lock`, which pins exact pod versions. Regenerate it with `bundle exec pod install --project-directory=ios` in the same commit.
 
@@ -227,7 +224,7 @@ npm run ios
 
 > The first `npm run android` builds the native app from scratch and can take several minutes. Later runs are much faster.
 
-> Requires a physical Android device for BLE mesh testing (the Android Emulator does not support Bluetooth) and supports Android 10.0 (API 29) or later.
+> Requires a physical Android device for BLE mesh testing (the Android Emulator does not support Bluetooth) and supports Android 12.0 (API 31) or later.
 
 > Changing a native dependency also changes `android/app/gradle.lockfile`, which pins exact versions. Regenerate it in the same commit.
 
@@ -248,14 +245,16 @@ cd .. && npm run android
 | Document                                          | Description                                                      |
 | ------------------------------------------------- | ---------------------------------------------------------------- |
 | [VISION.md](docs/design/VISION.md)                | Why Airhop exists and what it will never compromise on           |
-| [ROADMAP.md](docs/design/ROADMAP.md)              | Version targets (v0.5.0 to v2.0.0) and gap analysis              |
+| [ROADMAP.md](docs/design/ROADMAP.md)              | Version targets and gap analysis                                 |
 | [ARCHITECTURE.md](docs/spec/ARCHITECTURE.md)      | System architecture, design decisions, and stack rationale       |
 | [PROTOCOLS.md](docs/spec/PROTOCOLS.md)            | Wire format, BLE UUIDs, and protocol specifications              |
 | [BITCHAT.md](docs/dev/BITCHAT.md)                 | bitchat codebase deep dive and implementation reference          |
-| [PROGRESS.md](docs/dev/PROGRESS.md)               | Current build and development milestones                         |
+| [PROGRESS.md](docs/dev/PROGRESS.md)               | What each milestone built                                        |
+| [CHANGELOG.md](docs/dev/CHANGELOG.md)             | What each release shipped                                        |
 | [SECURITY-REVIEW.md](docs/dev/SECURITY-REVIEW.md) | Threat model, attacks tested, findings, fixes and accepted risks |
 | [GLOSSARY.md](docs/dev/GLOSSARY.md)               | Definitions of technical terms used throughout the documentation |
 | [CONTRIBUTING.md](CONTRIBUTING.md)                | Development workflow and pull request guidelines                 |
+| [AGENTS.md](AGENTS.md)                            | The rules and conventions for changing the code                  |
 | [SECURITY.md](SECURITY.md)                        | Security policy and vulnerability reporting                      |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)          | Community standards and expectations                             |
 
@@ -263,12 +262,11 @@ cd .. && npm run android
 
 Airhop would not exist without the work of the bitchat community. Thank you to everyone who built the foundation this project stands on. Their work is released into the public domain under the [Unlicense](https://github.com/permissionlesstech/bitchat/blob/main/LICENSE).
 
-| Person                                          | Contribution                                                             |
-| ----------------------------------------------- | ------------------------------------------------------------------------ |
-| [jackjackbits](https://github.com/jackjackbits) | Created bitchat-ios, designed the BLE mesh protocol and wire format      |
-| [callebtc](https://github.com/callebtc)         | Lead on bitchat-android, author of the Cashu ecash protocol              |
-| [Nadim Kobeissi](https://github.com/mimoo)      | Noise Protocol implementation in bitchat                                 |
-| [a1denvalu3](https://github.com/a1denvalu3)     | Built the georelays toolkit that produces `assets/data/nostr_relays.csv` |
+| Person                                             | Contribution                                                        |
+| -------------------------------------------------- | ------------------------------------------------------------------- |
+| [Jack Dorsey](https://github.com/jackjackbits)     | Created bitchat-ios, designed the BLE mesh protocol and wire format |
+| [Calle](https://github.com/callebtc)               | Lead on bitchat-android, author of the Cashu ecash protocol         |
+| [Nadim Kobeissi](https://github.com/nadimkobeissi) | Noise Protocol implementation in bitchat                            |
 
 ## Support
 

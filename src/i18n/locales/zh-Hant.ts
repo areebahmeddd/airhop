@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "完成",
   "common.continue": "繼續",
   "common.try_again": "再試一次",
+  "common.camera_failed": "無法開啟相機",
   "common.add": "新增",
   "common.remove": "移除",
   "common.delete": "刪除",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "篩選聊天",
   "chat.filter.all": "全部",
   "chat.filter.unread": "未讀",
+  "chat.filter.groups": "群組",
   "chat.filter.verified": "已驗證",
   "chat.filter.nearby": "附近",
   "chat.filter.private": "私密",
@@ -228,8 +230,11 @@ export const strings: Strings = {
   "chat.dm.none": "沒有私訊",
   "chat.dm.none_desc": "前往網狀網路分頁，點一下某個節點即可開始加密私訊。",
   "chat.dm.contact_info": "聯絡人資訊",
+  "chat.group.info": "群組資訊",
   "chat.dm.pin": "置頂聊天",
   "chat.dm.unpin": "取消置頂聊天",
+  "chat.pin_limit": "最多可置頂 {max} 個聊天",
+  "chat.pin_limit_body": "取消置頂一個即可騰出位置。",
   "chat.dm.mute": "靜音聊天",
   "chat.dm.unmute": "取消靜音聊天",
   "chat.dm.clear_body": "刪除與 {name} 的所有訊息？此動作無法復原。",
@@ -267,7 +272,8 @@ export const strings: Strings = {
     "拿到連結的人都能加入的房間。可以建立一個，也可以用別人傳來的連結加入。",
   "chat.new.group": "建立私密群組",
   "chat.new.group_label": "私密群組",
-  "chat.new.group_desc": "挑選特定的人，最多 16 位。只走藍牙。",
+  "chat.new.group_desc":
+    "選擇特定的人。最多 64 人。走藍牙，開啟網際網路時也走網際網路。",
   "chat.new.place": "用 geohash 前往某個地方",
   "chat.new.place_label": "前往某個地方",
   "chat.new.place_desc": "用 geohash 開啟任何地方的位置頻道。",
@@ -298,10 +304,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "透過藍牙和網路觸及成員。",
   "chat.join.reach_mesh": "只留在藍牙範圍內。",
   "chat.join.contact_card":
-    "一張聯絡人名片。會把對方加進你的聯絡人並開啟聊天。",
+    "一個聯絡人代碼。會把對方加進你的聯絡人並開啟聊天。",
   "chat.join.unverified": "無法驗證這個連結",
   "chat.join.unverified_body":
-    "這張聯絡人名片和它自己的金鑰對不上，因此沒有被加入。請對方重新傳一張。",
+    "這個聯絡人代碼和它自己的金鑰對不上，因此沒有被加入。請對方重新傳一個。",
   "chat.join.paste": "從剪貼簿貼上",
   "chat.join.join": "加入",
   "chat.join.public_channel": "公開頻道 {name}。附近的任何人都讀得到。",
@@ -309,7 +315,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "與 {name} 的私訊。",
   "chat.join.joined_as": "已用 {name} 的身分加入",
   "chat.join.name_clash_body":
-    "你已經在另一個 {name} 裡了。頻道名稱只是標籤，所以這個邀請開了它自己的頻道，你原本那個不受影響。可以在各自的頻道資訊裡重新命名。",
+    "你已經在另一個 {name} 裡了。頻道名稱只是標籤，所以這個邀請開了它自己的頻道，你原本那個不受影響。",
   "chat.join.paste_hint":
     "Airhop 連結以 airhop:// 開頭。在這裡貼上一個，或檢查點連結後自動填入的內容。",
   "chat.join.key_note":
@@ -397,7 +403,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "把你移出了 {name}",
   "chat.group.add_failed": "無法加入對方",
   "chat.group.add_failed_body":
-    "什麼都沒變。可能是現在聯絡不上對方，或者群組已滿 16 人，又或者你不是它的建立者。",
+    "什麼都沒變。可能是現在聯絡不上對方，或者群組已滿 64 人，又或者你不是它的建立者。",
   "chat.group.remove_failed": "無法移除對方",
   "chat.group.remove_failed_body":
     "什麼都沒變。只有建立群組的人才能更動群組成員。",
@@ -405,8 +411,9 @@ export const strings: Strings = {
     "離開 {name}？這個群組是你建立的，只有建立者才能加入或移除成員，所以你離開後就沒有人能這麼做了。它的歷史紀錄會從這台裝置上移除。",
   "chat.group.e2ee": "端對端加密。只有成員讀得到訊息。",
   "chat.group.cap":
-    "由你挑選，最多 16 人。沒有邀請連結，所以不會有人靠轉來的連結進來。",
-  "chat.group.bluetooth": "僅藍牙。超出範圍的成員回來後就會收到訊息。",
+    "由你挑選，最多 64 人。沒有邀請連結，所以不會有人靠轉來的連結進來。",
+  "chat.group.reach":
+    "在藍牙範圍內的成員直接收到訊息。其他成員在網際網路開啟時透過網際網路收到，或回到範圍內後收到。",
   "chat.group.members_label": "成員",
   "chat.group.none_in_range": "範圍內沒有人。建立群組時成員必須在附近。",
   "chat.group.create_title": "建立群組",
@@ -472,7 +479,7 @@ export const strings: Strings = {
     "分享你的聯絡方式，這樣你們其中一方換了地方也能繼續聊。對方會知道你的長期身分。",
   "chat.geo.card_sent": "已分享 · 等待對方的",
   "chat.thread.left_cell":
-    "你已經離開這片區域，對方在這裡聯絡不到你了。交換 QR 碼就能在任何地方繼續聊。",
+    "你已經離開這片區域，對方在這裡聯絡不到你了。交換聯絡方式就能在任何地方繼續聊。",
   "chat.thread.no_route": "現在聯絡不上對方。有路徑可走時訊息就會送出。",
   "chat.thread.empty": "還沒有訊息",
   "chat.thread.empty_desc": "開始一段加密對話。",
@@ -516,10 +523,11 @@ export const strings: Strings = {
   "chat.thread.mention": "提及 {name}",
   "chat.thread.someone_talking": "{hold}。{name} 正在說話。",
   "chat.thread.attach_note":
-    "檔案只在藍牙範圍內傳送。文字和付款觸及得到網路上的聯絡人，附件則不行。",
+    "影片和檔案只能在藍牙範圍內傳送。你在線上時，照片和語音留言也能送達網路聯絡人。",
   "chat.thread.media_securing": "正在先與對方建立加密。請稍後再試。",
   "chat.thread.media_unsupported":
     "對方的 App 無法接收加密的照片或語音留言，因此未傳送。",
+  "chat.thread.media_tor": "Tor 開啟時，照片和語音留言無法透過網路傳送。",
   "chat.thread.message_peer": "傳訊息給 {name}",
   "chat.thread.send": "傳送訊息",
   "chat.thread.group": "群組",
@@ -543,6 +551,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "點兩下並按住可查看更多選項",
   "chat.bubble.more_options": "更多選項",
   "chat.bubble.open_link": "開啟 {link}",
+  "chat.bubble.link_confirm_body":
+    "將在瀏覽器中開啟，離開 Airhop。該網站能看到你的 IP 位址。",
+  "chat.bubble.link_confirm_open": "開啟",
   "chat.bubble.status_delivered": "已送達",
   "chat.bubble.status_read": "已讀",
   "chat.bubble.failed_retry": "傳送失敗。點一下重試。",
@@ -566,6 +577,21 @@ export const strings: Strings = {
   "chat.action.forward": "轉傳",
   "chat.action.select": "選取",
   "chat.select.cancel": "取消選取",
+  "chat.action.reply": "回覆",
+  "chat.action.react": "以 {emoji} 回應",
+  "chat.reply.replying_to": "回覆 {name}",
+  "chat.reply.cancel": "取消回覆",
+  "chat.reply.a11y": "回覆 {name}（{snippet}）：{body}",
+  "chat.reply.show_quoted": "顯示被引用的訊息",
+  "chat.reaction.chip": "{emoji} 回應",
+  "chat.preview.reaction": "回應了 {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "從 bitchat 分享。Airhop 無法開啟。",
+  "chat.remote_media.tap_load": "點一下載入",
+  "chat.remote_media.loading": "正在載入…",
+  "chat.remote_media.failed": "載入失敗。點一下重試。",
+  "chat.remote_media.internet_off": "網路已關閉",
+  "chat.remote_media.tor_paused": "Tor 開啟時暫停",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "相機",
@@ -676,6 +702,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "快轉 5 秒",
   "chat.media.image": "圖片",
   "chat.media.tap_load_photo": "點一下載入照片",
+  "chat.media.tap_load_voice": "點一下載入語音留言",
   "chat.media.open_document": "開啟 {name}",
   "chat.media.document": "文件",
   "chat.media.tap_load_video": "點一下載入影片",
@@ -696,6 +723,12 @@ export const strings: Strings = {
     "廣播附件只有簽章而沒有加密，所以把它送進私密頻道會讓它以明文暴露，而這裡的文字仍然是加密的。",
   "media.blocked.private_group":
     "廣播附件只有簽章而沒有加密，所以把它送進私密群組會讓它以明文暴露，而這裡的文字仍然是加密的。",
+  "media.blocked.group_voice":
+    "即時語音會傳到藍牙範圍內的群組成員。現在這個群組裡沒有人在範圍內。向群組傳送語音留言需要連網。",
+  "media.blocked.group_voice_tor":
+    "即時語音會傳到藍牙範圍內的群組成員。現在這個群組裡沒有人在範圍內。Tor 開啟時，語音留言無法透過網路傳送。",
+  "media.blocked.group_voice_off":
+    "在群組裡說話需要即時語音，而它已關閉。在設定中開啟它，即可傳到藍牙範圍內的成員。",
   "media.blocked.location_channel":
     "位置頻道透過網路觸及別人，而照片、檔案和語音留言走的是藍牙，所以它們永遠送不到。",
 
@@ -752,7 +785,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "麥克風",
   "chat.live_video.no_sound": "無聲",
   "chat.live_video.flip": "切換相機",
-  "chat.live_video.camera_failed": "無法開啟相機",
   "chat.live_video.camera_lost": "相機已停止，直播已結束",
   "chat.live_video.failed": "無法開始直播",
   "chat.live_video.kept_here":
@@ -796,15 +828,13 @@ export const strings: Strings = {
   "chat.info.reclaimed_desc": "你已經把這筆付款收回自己的錢包，所以它不會送達",
   "chat.info.about": "關於",
   "chat.info.group_desc":
-    "一個私密群組。只有建立者加入的成員讀得到，而且它只走藍牙。",
+    "一個私密群組。只有成員讀得到，無論經由藍牙還是網際網路。",
   "chat.info.teleported_desc":
     "這個 geohash 網格的公開位置頻道。網格內的任何人，不管是用 Airhop 還是 bitchat，都透過網路共用它。你是遠端接入的，人並不在這裡。",
   "chat.info.custom_desc":
     "一個自訂頻道。知道名稱的人都能從任何 Airhop 或 bitchat 裝置加入。",
   "chat.info.private_e2ee": "私密 · 端對端加密",
   "chat.info.public_plain": "公開 · 未加密",
-  "chat.info.group_privacy":
-    "只有下面列出的成員讀得到這個群組。訊息只走藍牙，所以超出範圍的成員回來後就會收到。",
   "chat.info.teleport_privacy":
     "你遠端接入的一個地方。它透過網路觸及這個網格裡的每個人，而不會觸及藍牙範圍內的任何人。",
   "chat.info.location_off_privacy":
@@ -868,7 +898,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "節點 ID",
   "chat.contact.rename": "重新命名",
   "chat.contact.rename_needs_contact":
-    "你可以為手上握有金鑰的人重新命名。先交換聯絡人名片，之後這就成了只有你看得到的名字。",
+    "你可以為手上握有金鑰的人重新命名。先交換聯絡方式，之後這就成了只有你看得到的名字。",
   "chat.contact.rename_needs_keys":
     "這位聯絡人還沒有金鑰。傳則訊息給對方，或者掃描對方的 QR 碼，你就能給對方取一個只有你看得到的名字。",
   "chat.contact.renamed_by_you": "你為對方取的名字",
@@ -902,8 +932,9 @@ export const strings: Strings = {
     "所有收到它的人都會被要求刪除它。這個動作無法復原。",
   "chat.notices.permanent": "永久",
   "chat.notices.fades_soon": "即將淡去",
-  "chat.notices.1_day": "1 天",
-  "chat.notices.3_days": "3 天",
+  "chat.notices.1_hour": "1 小時",
+  "chat.notices.6_hours": "6 小時",
+  "chat.notices.24_hours": "24 小時",
   "chat.notices.7_days": "7 天",
   "chat.notices.fading": "淡去中",
   "chat.notices.scope_geo": "地理",
@@ -989,9 +1020,7 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "藍牙已關 · 網狀網路透過 Wi-Fi 運作",
   "mesh.banner.permission_needed": "需要藍牙權限",
   "mesh.banner.blocked": "藍牙被擋下 · 請在設定中允許",
-  "mesh.banner.location_permission": "需要定位才找得到節點",
   "mesh.banner.advertising_unsupported": "這支手機看得到別人，但自己不會被發現",
-  "mesh.banner.location_off_android": "定位已關 · Android 需要它才找得到節點",
   "mesh.banner.paused": "網狀網路已暫停 · 你處於離開狀態",
   "mesh.banner.location_off": "定位已關 · 位置頻道僅觸及附近",
   "mesh.banner.battery_saver": "省電模式 · 掃描次數減少",
@@ -1015,7 +1044,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "修正",
   "mesh.banner.hint.resume": "重新啟動網狀網路",
   "mesh.banner.hint.enable_bluetooth": "請 Android 打開藍牙",
-  "mesh.banner.hint.location_settings": "開啟系統定位設定",
   "mesh.banner.hint.app_settings": "在系統設定中開啟 Airhop 的權限",
   "mesh.banner.hint.battery_settings": "開啟這支手機的背景活動設定",
   "mesh.banner.hint.tor_settings": "開啟 Airhop 的 Tor 設定",
@@ -1031,18 +1059,12 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "藍牙已關 · 未在掃描",
   "mesh.radar.permission_needed": "需要藍牙權限",
   "mesh.radar.blocked": "藍牙被擋下",
-  "mesh.radar.location_permission": "需要定位權限",
-  "mesh.radar.location_off": "定位已關 · 未在掃描",
   "mesh.radar.hint_rings": "圓環表示 BLE 訊號強度，不是距離",
   "mesh.radar.hint_checking": "正在檢查藍牙和權限",
   "mesh.radar.hint_internet": "訊息仍然能透過網路傳遞",
   "mesh.radar.hint_turn_on": "打開藍牙就能找到節點",
   "mesh.radar.hint_allow": "允許藍牙就能找到節點",
   "mesh.radar.hint_allow_settings": "在設定中允許藍牙就能找到節點",
-  "mesh.radar.hint_location_permission":
-    "Android 11 和更舊的版本需要定位才能用藍牙掃描",
-  "mesh.radar.hint_android_location":
-    "Android 需要開著定位才會回傳藍牙掃描結果",
   "mesh.radar.signal_strong": "強",
   "mesh.radar.signal_medium": "中",
   "mesh.radar.signal_weak": "弱",
@@ -1073,13 +1095,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "傳一則私訊",
   "mesh.peer.message": "訊息",
   "mesh.peer.send_sats": "傳送 ecash",
-  "mesh.peer.amount_placeholder": "金額（sat）",
-  "mesh.peer.amount_first": "傳送 ecash，請先輸入金額",
-  "mesh.peer.cancel_send": "取消傳送 ecash",
   "mesh.peer.view_peer_online": "查看節點 {name}，上線中",
   "mesh.peer.view_relay_online": "查看節點 {name}，上線中，中繼節點",
   "mesh.peer.last_seen_at": "最後出現：{ago}",
-  "mesh.peer.send_unit_amount": "傳送 {amount} {unit}",
   "mesh.peer.direct": "直接連線",
   "mesh.peer.check_distance": "量一下距離",
   "mesh.peer.checking": "量測中",
@@ -1203,7 +1221,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "貼上一個 Cashu 代幣。連上網路時它會立刻在鑄幣廠兌付；離線時它會被存起來，等你重新連上網路後自動向鑄幣廠確認。",
   "wallet.receive.scan": "掃描 ecash QR 碼",
-  "wallet.receive.scan_short": "掃描 QR 碼",
   "wallet.receive.receiving": "接收中…",
   "wallet.receive.paste": "從剪貼簿貼上",
   "wallet.receive.trust_mint_body":
@@ -1220,7 +1237,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "請輸入 npub1… 開頭的公鑰，或者 64 位十六進位的 Nostr 公鑰。",
   "wallet.zap.sent": "Nutzap 已送出",
-  "wallet.zap.failed": "打閃失敗",
   "wallet.zap.body":
     "如果對方公布了 NIP-61 nutzap 資訊，這筆 ecash 會鎖到對方的金鑰上，別人花不了，也收不回來。如果沒有，它會改以可收回的代幣送出。系統會告訴你實際走了哪一種。",
   "wallet.zap.contact": "打閃給 {name}",
@@ -1792,9 +1808,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "返回",
-  "settings.coming_soon": "即將推出",
   "settings.opens_externally": "{label}，會在 App 外開啟",
-  "settings.peer_id": "節點 ID",
   "settings.share_peer_id": "分享你的節點 ID",
   "settings.share_id_short": "分享 ID",
   "settings.share_app": "分享 Airhop App",
@@ -1833,7 +1847,6 @@ export const strings: Strings = {
   "settings.group.internet": "網際網路",
   "settings.group.nearby": "附近",
   "settings.group.sync": "同步",
-  "settings.group.features": "功能",
   "settings.group.messages": "訊息",
   "settings.group.local": "本機",
   "settings.group.media": "媒體",
@@ -1893,8 +1906,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "收回傳送",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "錢包",
   "settings.general.undo_a11y": "收回傳送：{value}",
   "settings.general.quality_a11y": "把上傳品質設為 {value}",
   "settings.general.undo_desc":
@@ -1913,12 +1924,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "細節與速度兼顧",
   "settings.general.quality_high": "高",
   "settings.general.quality_high_desc": "保留最多細節",
-  "settings.general.feature_wallet_desc": "透過網狀網路點對點傳送 Cashu ecash",
-  "settings.general.feature_wallet_a11y": "錢包（永遠開啟）",
-  "settings.general.feature_ai_desc": "私密的裝置端助理，不發出任何網路請求",
-  "settings.general.feature_feeds": "動態消息",
-  "settings.general.feature_feeds_desc":
-    "閱讀 Bluesky 和 Mastodon 的動態消息並發文",
   "settings.general.show_media": "自動顯示媒體",
   "settings.general.show_media_desc":
     "照片和影片直接出現在聊天裡，或者點一下才顯示",

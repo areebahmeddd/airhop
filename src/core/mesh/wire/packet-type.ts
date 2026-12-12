@@ -1,11 +1,9 @@
 // The packet type byte, per PROTOCOLS.md section 3. Its own module so the
 // payload limits can key on it without importing the codec that imports them.
 //
-// Everything below 0x50 matches bitchat's MessageType enum (public domain;
-// `MessageType.swift` on iOS, `BinaryProtocol.kt` on Android). bitchat
-// allocates forward and has reached 0x2D, so the values just past it are
-// theirs to take, not ours. Airhop's own types live at 0x50 and up; see the
-// note there before adding one.
+// Everything below 0x50 matches bitchat's message types. bitchat allocates
+// forward, so the values just past its newest are theirs to take, not ours.
+// Airhop's own types live at 0x50 and up; see the note there before adding one.
 export const enum PacketType {
   ANNOUNCE = 0x01, // "I'm here" with nickname
   CHANNEL_MSG = 0x02, // Public channel message
@@ -23,14 +21,15 @@ export const enum PacketType {
   PONG = 0x27, // Directed mesh echo reply (echoed nonce + origin TTL)
   NOSTR_CARRIER = 0x28, // Gateway-ferried signed Nostr event
   VOICE_FRAME = 0x29, // PTT audio burst
-  VIDEO_FRAME = 0x2d, // Live video packet
+  VIDEO_FRAME = 0x2d, // Live video packet (LIVE_VIDEO_V1)
 
   // Airhop extensions, allocated at 0x50 to stay clear of bitchat's frontier.
-  // bitchat assigns forward and has reached 0x2D, so anything just past their
-  // last shipped value is contested ground: one byte with two meanings makes
-  // each side's parser depend on the other's validation to not misfire. 0x50
-  // leaves them 34 values of room, and conformance.test.ts fails if they come
-  // within 16, so a future collision surfaces in CI rather than in the field.
+  // bitchat assigns forward, up to 0x2D (live video), so anything just past
+  // their last allocated value is contested ground: one byte with two meanings
+  // makes each side's parser depend on the other's validation to not misfire.
+  // 0x50 leaves them 34 values of room, and conformance.test.ts fails if they
+  // come within 16, so a future collision surfaces in CI rather than in the
+  // field. bitchat relays these types unread.
   CHANNEL_ENC = 0x50, // Airhop private channel: XChaCha20-Poly1305 sealed msg
   // Not 0x02: bitchat's BLE mesh has one public room, so a location cell sent as
   // 0x02 would render there, addressed to an audience its author never chose, on

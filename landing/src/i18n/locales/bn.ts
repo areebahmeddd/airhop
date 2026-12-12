@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "হোমে ফিরুন",
   "common.last_updated": "সর্বশেষ হালনাগাদ: {date}",
+  "common.swipe": "দেখতে সোয়াইপ করুন",
 
   "nav.aria": "প্রধান",
   "nav.home": "Airhop হোম",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "আর্কিটেকচার",
-  "footer.link.blogs": "ব্লগ",
+  "footer.link.brand": "ব্র্যান্ড কিট",
   "footer.link.faq": "সাধারণ প্রশ্ন",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -63,22 +64,18 @@ const strings: Strings = {
   "home.about.link.mesh": "ব্লুটুথ লো এনার্জি মেশ",
   "home.about.link.wire_protocol": "ওয়্যার প্রোটোকল",
   "home.about.body.built":
-    "Airhop হলো iOS ও Android-এর জন্য একটি ওপেন সোর্স অ্যাপ, যা {mesh}-এ ব্যক্তিগত পিয়ার-টু-পিয়ার বার্তার জন্য তৈরি। এটি {bitchat}-এর ভিত্তির উপর গড়া, তার {wire_protocol} ও নিরাপত্তা মডেল পুনর্ব্যবহার করে, আর তার উপর অফলাইন {ecash} পেমেন্ট এবং অফলাইন AI যোগ করে। শূন্য ইন্টারনেট সংযোগেও এটি চলে, আর বার্তা কাছের ডিভাইসগুলোর মধ্য দিয়ে নিজে থেকেই এগিয়ে যায় (ঘরের ভিতরে প্রতি হপে মোটামুটি 30 থেকে 50 মিটার, খোলা জায়গায় আরও বেশি), সর্বোচ্চ 7 হপ পর্যন্ত।",
+    "Airhop হলো iOS ও Android-এর জন্য একটি ওপেন সোর্স অ্যাপ, যা {mesh}-এ ব্যক্তিগত পিয়ার-টু-পিয়ার বার্তার জন্য তৈরি। এটি {bitchat}-এর ভিত্তির উপর গড়া, তার {wire_protocol} ও নিরাপত্তা মডেল পুনর্ব্যবহার করে। শূন্য ইন্টারনেট সংযোগেও এটি চলে, আর বার্তা কাছের ডিভাইসগুলোর মধ্য দিয়ে নিজে থেকেই এগিয়ে যায় (ঘরের ভিতরে প্রতি হপে মোটামুটি 30 থেকে 50 মিটার, খোলা জায়গায় আরও বেশি), সর্বোচ্চ 7 হপ পর্যন্ত।",
   "home.about.body.identity":
-    "আপনার পরিচয় হলো একটি {ed25519} কী জোড়া, যা আপনার ডিভাইসেই তৈরি হয় এবং {ios_keychain} বা {android_keystore}-এ রাখা থাকে। কোনো অ্যাকাউন্ট নেই, কোনো নিবন্ধন নেই, আর কোনো সার্ভারে কিছু পৌঁছায় না, তাই এটি এমন একটি বার্নার অ্যাপ হিসেবে ব্যবহার করা যায় যা মুছে ফেললে আপনার সাথে যুক্ত কিছুই রেখে যায় না।",
+    "আপনার পরিচয় হলো একটি {ed25519} কী জোড়া, যা আপনার ডিভাইসেই তৈরি হয় এবং {ios_keychain} বা {android_keystore}-এ রাখা থাকে। কোনো অ্যাকাউন্ট নেই, কোনো নিবন্ধন নেই, আর কোনো সার্ভারে কিছু পৌঁছায় না, তাই অ্যাপ মুছে ফেললে আপনার সাথে যুক্ত কিছুই থাকে না।",
   "home.about.body.crypto":
-    "প্রতিটি সেশন প্রমাণীকৃত হ্যান্ডশেকের জন্য {noise} প্রোটোকল ব্যবহার করে। Airhop ফোনগুলোর মধ্যে লাইভ সরাসরি বার্তা {ratchet} অ্যালগরিদম ব্যবহার করে, তাই পরে কোনো কী ফাঁস হলেও আগে পাঠানো বার্তা খোলা যায় না। প্যানিক ওয়াইপ কয়েক সেকেন্ডেই সব কী আর বার্তা ধ্বংস করে দেয়।",
+    "প্রতিটি সেশন প্রমাণীকৃত হ্যান্ডশেকের জন্য {noise} প্রোটোকল ব্যবহার করে। লাইভ সরাসরি বার্তা {ratchet} অ্যালগরিদম ব্যবহার করে, তাই পরে কোনো কী ফাঁস হলেও আগে পাঠানো বার্তা খোলা যায় না। প্যানিক ওয়াইপ কয়েক সেকেন্ডেই সব কী আর বার্তা ধ্বংস করে দেয়।",
   "home.about.body.internet":
     "আপনি আর কোনো পরিচিতি ব্লুটুথের নাগালের বাইরে থাকলে {nostr} রিলে ইন্টারনেট সেতুর কাজ করে, {nip17} ধাঁচের মোড়ানো সরাসরি বার্তা দিয়ে, ফলে আপনারা দুজন অনলাইনে থাকলেই মেশ বিশ্বজুড়ে ছড়িয়ে যায়। iOS আর Android দুটিতেই {arti} দিয়ে {tor} সমর্থন আছে, আর Tor আটকে দেয় এমন নেটওয়ার্কের জন্য {obfs4}, {snowflake} ও {webtunnel} ব্রিজ আছে।",
   "home.about.optional.title": "Airhop-এ কিছু ঐচ্ছিক সুবিধা আছে, যা আপনি চালু করতে পারেন:",
   "home.about.optional.payments.label": "অফলাইন পেমেন্ট:",
-  "home.about.optional.payments.body":
-    "{cashu} প্রোটোকল দিয়ে মেশের উপর পেমেন্ট পাঠান ও নিন (শুধু Bitcoin)।",
-  "home.about.optional.ai.label": "অফলাইন AI:",
-  "home.about.optional.ai.body":
-    "ডিভাইসেই চলা একটি ছোট AI সহকারী, যা জরুরি প্রশ্নের উত্তর দিতে পারে। সব প্রক্রিয়া আর ডেটা আপনার ডিভাইসেই থাকে।",
+  "home.about.optional.payments.body": "{cashu} {ecash} প্রোটোকল দিয়ে মেশের উপর পেমেন্ট পাঠান ও নিন।",
   "home.about.body.compatible":
-    "Airhop প্রোটোকল স্তরে bitchat-এর সাথে সঙ্গতিপূর্ণ। একই মেশে থাকা একটি Airhop ডিভাইস আর একটি bitchat ডিভাইস নিজে থেকেই একে অপরকে খুঁজে নেয় এবং কোনো সেটআপ ছাড়াই বার্তা ও সরাসরি বার্তা বিনিময় করতে পারে।",
+    "Airhop প্রোটোকল স্তরে bitchat-এর সাথে সঙ্গতিপূর্ণ। একই মেশে থাকা একটি Airhop ডিভাইস আর একটি bitchat ডিভাইস নিজে থেকেই একে অপরকে খুঁজে নেয় এবং কোনো সেটআপ ছাড়াই বার্তা বিনিময় করতে পারে।",
 
   "home.situations.eyebrow": "যখন দরকার পড়ে",
   "home.situations.title": "নেটওয়ার্ক যেদিন বসে যায়, সেদিনের জন্য।",
@@ -93,8 +90,7 @@ const strings: Strings = {
   "home.situations.protest.line":
     "লিফলেটে থাকা একটি QR কোড মিছিলের জন্য একটি এনক্রিপ্ট করা চ্যানেল খুলে দেয়।",
   "home.situations.festival.label": "উৎসব",
-  "home.situations.festival.line":
-    "মাঠে কোনো সিগন্যাল নেই। বার্তা অচেনা মানুষের ফোন ঘুরে এগিয়ে যায়।",
+  "home.situations.festival.line": "মাঠে কোনো সিগন্যাল নেই। বার্তা অচেনা মানুষের ফোন ঘুরে এগিয়ে যায়।",
 
   "home.showcase.eyebrow": "অ্যাপটি দেখুন",
   "home.showcase.title": "সাধারণ একটি মেসেঞ্জার, অফলাইনে।",
@@ -141,7 +137,6 @@ const strings: Strings = {
   "home.how.reach.title": "আরও দূরে পৌঁছানো",
   "home.how.reach.line":
     "ইন্টারনেট থাকলে Nostr রিলে একই কথাবার্তা আরও দূরে নিয়ে যায়, চাইলে Tor-এর মধ্য দিয়ে।",
-  "home.how.swipe": "দেখতে সোয়াইপ করুন",
   "home.how.diagram": "BLE মেশ · স্থানীয় পিয়ার-টু-পিয়ার নেটওয়ার্ক",
   "home.how.legend.node": "BLE মেশ নোড (অফলাইন)",
   "home.how.legend.relay": "বহু-হপ রিলে (Noise XX দিয়ে এনক্রিপ্ট করা)",
@@ -161,19 +156,18 @@ const strings: Strings = {
   "home.features.messaging.title": "বার্তা",
   "home.features.messaging.summary": "একটি মেসেঞ্জারে যা যা থাকে, পিছনে শূন্য পরিকাঠামো নিয়ে।",
   "home.features.messaging.dms.name": "ব্যক্তিগত সরাসরি বার্তা",
-  "home.features.messaging.dms.line":
-    "প্রান্ত থেকে প্রান্তে এনক্রিপ্ট করা, ডেলিভারি ও পঠিত রসিদসহ।",
+  "home.features.messaging.dms.line": "প্রান্ত থেকে প্রান্তে এনক্রিপ্ট করা, ডেলিভারি ও পঠিত রসিদসহ।",
   "home.features.messaging.location.name": "অবস্থান চ্যানেল",
-  "home.features.messaging.location.line":
-    "জায়গার সাথে বাঁধা ঘর, এক ব্লক থেকে একটি অঞ্চল পর্যন্ত।",
+  "home.features.messaging.location.line": "জায়গার সাথে বাঁধা ঘর, এক ব্লক থেকে একটি অঞ্চল পর্যন্ত।",
   "home.features.messaging.groups.name": "ব্যক্তিগত চ্যানেল ও গ্রুপ",
-  "home.features.messaging.groups.line":
-    "ঘরের জন্য আমন্ত্রণ লিঙ্ক, নয়তো 16 জন পর্যন্ত স্বাক্ষরিত তালিকা।",
+  "home.features.messaging.groups.line": "ঘরের জন্য আমন্ত্রণ লিঙ্ক, নয়তো 64 জন পর্যন্ত স্বাক্ষরিত তালিকা।",
   "home.features.messaging.board.name": "নোটিশ বোর্ড",
   "home.features.messaging.board.line": "একটি এলাকায় সাত দিন পর্যন্ত আটকে থাকা নোটিশ।",
   "home.features.messaging.voice.name": "সরাসরি কণ্ঠ ও ভিডিও",
   "home.features.messaging.voice.line":
     "মাইক চেপে ধরে কথা বলুন, বা ক্যামেরায় সরাসরি দেখান, নাগালের যে কাউকে।",
+  "home.features.messaging.ring.name": "রিং করুন",
+  "home.features.messaging.ring.line": "কাছের কোনো পরিচিতের ফোন বাজান, যাতে তিনি বার্তা দেখেন।",
   "home.features.messaging.notes.name": "ভয়েস নোট",
   "home.features.messaging.notes.line": "রেকর্ড করা অডিও, পথের নির্দেশ টাইপ করার চেয়ে দ্রুত।",
   "home.features.messaging.files.name": "ছবি, ভিডিও ও ফাইল",
@@ -193,8 +187,7 @@ const strings: Strings = {
   "home.features.identity.forward.name": "ফরওয়ার্ড সিক্রেসি",
   "home.features.identity.forward.line": "ফাঁস হওয়া কী দিয়ে পুরোনো বার্তা খোলা যায় না।",
   "home.features.identity.move.name": "নতুন ফোনে স্থানান্তর",
-  "home.features.identity.move.line":
-    "চ্যাট আর ওয়ালেট সরে যায়, তারপর পুরোনো ফোন নিজেকে মুছে ফেলে।",
+  "home.features.identity.move.line": "চ্যাট আর ওয়ালেট সরে যায়, তারপর পুরোনো ফোন নিজেকে মুছে ফেলে।",
   "home.features.identity.panic.name": "প্যানিক ওয়াইপ",
   "home.features.identity.panic.line": "সব কী আর বার্তা কয়েক সেকেন্ডেই ধ্বংস।",
 
@@ -208,7 +201,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "প্রতিটি ফোন বার্তা এগিয়ে দেয়, সাত হপ পর্যন্ত।",
   "home.features.networking.bridge.name": "মেশ সেতু",
   "home.features.networking.bridge.line":
-    "আপনার প্রকাশ্য আড্ডাকে নাগালের বাইরে থাকা কাছের একটি দলের সাথে জোড়ে।",
+    "আপনার প্রকাশ্য আড্ডাকে ইন্টারনেটের মাধ্যমে নাগালের বাইরে থাকা একটি দলের সাথে জোড়ে।",
   "home.features.networking.wifi.name": "Wi-Fi দ্রুত পথ",
   "home.features.networking.wifi.line": "দুটি Android বা দুটি iPhone-এর মধ্যে দ্রুততর স্থানান্তর।",
   "home.features.networking.bitchat.name": "bitchat সঙ্গতিপূর্ণ",
@@ -233,10 +226,11 @@ const strings: Strings = {
   "home.features.optional.cashu.line": "পাশের মানুষটিকে টাকা দিন, কোনো ফোন অনলাইনে না থেকেও।",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "Lightning নেটওয়ার্কে bitcoin ভরুন বা তুলে নিন।",
-  "home.features.optional.ai.name": "স্থানীয় AI",
-  "home.features.optional.ai.line": "ডিভাইসেই উত্তর, ফোন থেকে কিছুই বেরোয় না।",
-  "home.features.optional.social.name": "সোশ্যাল সেতু",
-  "home.features.optional.social.line": "একই পরিচয়ে Bluesky আর Mastodon।",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Nostr পরিচিতকে টাকা দিন, তাঁর কী-তে লক করা, যাতে কেবল তিনিই খরচ করতে পারেন।",
+  "home.features.optional.recovery.name": "ওয়ালেট পুনরুদ্ধার",
+  "home.features.optional.recovery.line": "বারোটি শব্দে নতুন ফোনে আপনার ব্যালান্স আবার গড়ে ওঠে।",
 
   "home.compare.eyebrow": "তুলনায় কেমন",
   "home.compare.title": "অফলাইন, বাড়তি যন্ত্র ছাড়া, আর খোলা।",
@@ -268,11 +262,9 @@ const strings: Strings = {
     "{headline} সব কোড নিজে হাতে পর্যালোচনা করা হয় আর প্রকাশের আগে একটি {review}-এর মধ্য দিয়ে যায়, আর এটি যে ক্রিপ্টোগ্রাফিক লাইব্রেরি ব্যবহার করে তা Cure53 নিরীক্ষিত, কিন্তু তা অ্যাপটির নিজের আনুষ্ঠানিক নিরীক্ষার বিকল্প নয়। {version}-এর জন্য একটি নিরীক্ষা পরিকল্পনা করা আছে। তার আগ পর্যন্ত সংবেদনশীল কাজে এর উপর ভরসা করবেন না।",
   "home.explore.audit.link.review": "নিরাপত্তা পর্যালোচনা এজেন্ট",
   "home.explore.source.title": "সোর্স কোড",
-  "home.explore.source.desc":
-    "সবকিছু GitHub-এ MIT লাইসেন্সে। ইস্যু, পুল রিকোয়েস্ট আর আলোচনা সবই খোলা।",
+  "home.explore.source.desc": "সবকিছু GitHub-এ MIT লাইসেন্সে। ইস্যু, পুল রিকোয়েস্ট আর আলোচনা সবই খোলা।",
   "home.explore.protocol.title": "প্রোটোকল স্পেসিফিকেশন",
-  "home.explore.protocol.desc":
-    "হুবহু ওয়্যার ফরম্যাট, BLE UUID আর ধ্রুবক, bitchat-এর সাথে ভাগ করা।",
+  "home.explore.protocol.desc": "হুবহু ওয়্যার ফরম্যাট, BLE UUID আর ধ্রুবক, bitchat-এর সাথে ভাগ করা।",
   "home.explore.architecture.title": "আর্কিটেকচার",
   "home.explore.architecture.desc": "পুরো কারিগরি বিশ্লেষণ, পাঠাও চাপা থেকে রেডিওর বাইট পর্যন্ত।",
   "home.explore.roadmap.title": "রোডম্যাপ",
@@ -306,10 +298,6 @@ const strings: Strings = {
   "page.faq.contact":
     "এখানে উত্তর নেই এমন প্রশ্ন {email}-এ পাঠানো যায়, কিংবা {github}-এ আলোচনা খুলে তোলা যায়।",
 
-  "page.blogs.eyebrow": "ব্লগ",
-  "page.blogs.title": "শীঘ্রই আসছে",
-  "page.blogs.body": "মেশ নেটওয়ার্কিং, গোপনীয়তা আর অফলাইন-প্রথম সফটওয়্যার নিয়ে লেখা।",
-
   "page.brand.eyebrow": "ব্র্যান্ড",
   "page.brand.title": "ব্র্যান্ড কিট",
   "page.brand.meta":
@@ -332,20 +320,16 @@ const strings: Strings = {
 
   "seo.architecture.title": "আর্কিটেকচার — Airhop",
   "seo.architecture.description":
-    "Airhop কীভাবে কাজ করে, উপর থেকে নিচ পর্যন্ত: পরিচয়, পরিবহন বাছাই, ব্লুটুথ মেশ, এনক্রিপশন, ইন্টারনেট স্তর, Tor, অফলাইন ecash, ডিভাইসের AI, আর bitchat-সঙ্গতিপূর্ণ ওয়্যার ফরম্যাট।",
+    "Airhop কীভাবে কাজ করে, উপর থেকে নিচ পর্যন্ত: পরিচয়, পরিবহন বাছাই, ব্লুটুথ মেশ, এনক্রিপশন, ইন্টারনেট স্তর, Tor, অফলাইন ecash, আর bitchat-সঙ্গতিপূর্ণ ওয়্যার ফরম্যাট।",
   "seo.architecture.breadcrumb": "আর্কিটেকচার",
   "seo.architecture.headline": "Airhop আর্কিটেকচার",
   "seo.architecture.summary":
-    "Airhop-এর পুরো কারিগরি বিশ্লেষণ: পরিচয়, পরিবহন, ব্লুটুথ মেশ, এনক্রিপশন, Nostr ইন্টারনেট স্তর, Tor, Cashu ওয়ালেট, ডিভাইসের AI সহকারী, আর ওয়্যার ফরম্যাট।",
+    "Airhop-এর পুরো কারিগরি বিশ্লেষণ: পরিচয়, পরিবহন, ব্লুটুথ মেশ, এনক্রিপশন, Nostr ইন্টারনেট স্তর, Tor, Cashu ওয়ালেট, আর ওয়্যার ফরম্যাট।",
 
   "seo.faq.title": "প্রায়ই জিজ্ঞাসা করা প্রশ্ন — Airhop",
   "seo.faq.description":
     "Airhop-এর ব্লুটুথ মেশ বার্তা, এনক্রিপশন, অফলাইন পেমেন্ট, Nostr ইন্টারনেট স্তর আর bitchat সঙ্গতি নিয়ে উত্তর।",
   "seo.faq.breadcrumb": "সাধারণ প্রশ্ন",
-
-  "seo.blogs.title": "ব্লগ — Airhop",
-  "seo.blogs.description": "মেশ নেটওয়ার্কিং, গোপনীয়তা আর অফলাইন-প্রথম সফটওয়্যার নিয়ে লেখা।",
-  "seo.blogs.breadcrumb": "ব্লগ",
 
   "seo.brand.title": "ব্র্যান্ড কিট — Airhop",
   "seo.brand.description":

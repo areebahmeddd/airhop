@@ -63,8 +63,6 @@ const TOC = [
     act: "Optional features",
     items: [
       { id: "wallet", label: "The wallet" },
-      { id: "ai", label: "The AI assistant" },
-      { id: "social", label: "Social bridges" },
       { id: "defaults", label: "Off until you turn it on" },
     ],
   },
@@ -109,7 +107,9 @@ function C({ children }: { children: React.ReactNode }) {
 }
 
 function NUT({ n }: { n: string }) {
-  return <TextLink href={`https://github.com/cashubtc/nuts/blob/main/${n}.md`}>NUT-{n}</TextLink>;
+  return (
+    <TextLink href={`https://github.com/cashubtc/nuts/blob/main/legacy/${n}.md`}>NUT-{n}</TextLink>
+  );
 }
 
 function NIP({ n }: { n: string }) {
@@ -132,10 +132,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section
-      id={id}
-      className="border-line scroll-mt-24 border-t pt-12 first:border-t-0 first:pt-0"
-    >
+    <section id={id} className="border-line border-t pt-12 first:border-t-0 first:pt-0">
       <div className="text-mute font-mono text-[10px] font-semibold tracking-[0.25em] uppercase">
         {eyebrow}
       </div>
@@ -260,7 +257,7 @@ export default function ArchitecturePage() {
         <EnglishContent className="mt-14 lg:grid lg:grid-cols-[176px_1fr] lg:gap-14">
           <nav aria-label={T("page.architecture.toc")} className="mb-12 lg:mb-0">
             <div className="no-scrollbar -mx-1 px-1 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
-              <div className="text-mute font-mono text-[10px] font-semibold tracking-[0.18em] uppercase">
+              <div className="label text-mute text-[10px] font-semibold tracking-[0.18em]">
                 {T("page.architecture.toc")}
               </div>
               <ul className="mt-2.5 space-y-3">
@@ -298,7 +295,7 @@ export default function ArchitecturePage() {
           <div className="min-w-0 space-y-14">
             <Section
               id="overview"
-              eyebrow="Orientation · 01"
+              eyebrow="Orientation · 1"
               title="The whole thing on one canvas"
               lede="Airhop is a protocol written almost entirely in TypeScript, wrapped in the smallest native shell the operating systems will accept. Everything below is a zoom into one region of this picture."
             >
@@ -351,7 +348,7 @@ export default function ArchitecturePage() {
 
             <Section
               id="message"
-              eyebrow="Orientation · 02"
+              eyebrow="Orientation · 2"
               title="Follow one message"
               lede="You type something in a direct message and press send. From there one function picks a tier, and it is the only part of the system that gets to make that choice."
             >
@@ -363,8 +360,10 @@ export default function ArchitecturePage() {
                       mesh-service.ts
                     </TextLink>{" "}
                     walks for every direct message. Each tier is tried in order and the first one
-                    that can carry the message wins. Whichever tier carries it, every direct message
-                    also waits in the outbox for up to a week, until a delivery receipt clears it.
+                    that can carry the message wins. A mesh send with no delivery receipt after 4
+                    seconds also goes over Nostr, and so does one whose handshake has not answered
+                    within 34 seconds. Whichever tier carries it, every direct message also waits in
+                    the outbox for up to a week, until a delivery receipt clears it.
                   </>
                 }
               >
@@ -420,7 +419,7 @@ export default function ArchitecturePage() {
 
             <Section
               id="concepts"
-              eyebrow="Orientation · 03"
+              eyebrow="Orientation · 3"
               title="Concepts"
               lede="This page draws on Bluetooth LE, the Noise protocol family, Nostr and Cashu. Most readers know one or two of them, so every term below comes with what it means and what it does here."
             >
@@ -582,7 +581,7 @@ export default function ArchitecturePage() {
                   [
                     "bolt11",
                     "The Lightning invoice format",
-                    "How value moves in and out, the only part that needs the internet",
+                    "How value moves in and out through a mint, over the internet",
                   ],
                   [
                     "BIP-39",
@@ -595,7 +594,7 @@ export default function ArchitecturePage() {
 
             <Section
               id="identity"
-              eyebrow="The system · 04"
+              eyebrow="The system · 4"
               title="Identity"
               lede="There is no account, no server that knows you exist, and nothing to sign up for. Your identity is two key pairs generated on your phone the first time you open the app."
             >
@@ -616,8 +615,8 @@ export default function ArchitecturePage() {
               <p>
                 Location channels go one step further and derive a fresh secp256k1 identity per
                 geohash cell. Reading one cell therefore cannot be correlated with reading another.
-                Posting can: a post carries your mesh name, and one sent where you stand also goes
-                over Bluetooth under your mesh key.
+                Posting can: a post carries your display name, and one sent where you stand also
+                goes over Bluetooth under your mesh key.
               </p>
 
               <Table
@@ -648,7 +647,7 @@ export default function ArchitecturePage() {
 
               <p>
                 Display names are not chosen and cannot be registered. The peer ID is{" "}
-                <C>hex(SHA-256(noiseStaticPub)).slice(0, 16)</C>, and the readable name is a
+                <C>hex(SHA-256(noiseStaticPub)).slice(0, 16)</C>, and the display name is a
                 deterministic function of its first two bytes, so <C>swift-falcon-6925</C> is a
                 label for a key, not proof of one. There are only 65,536 such names, and anyone can
                 generate keys until one matches. To bind a name to a person you actually know, scan
@@ -656,8 +655,8 @@ export default function ArchitecturePage() {
                 against the Noise key it claims to derive from.
               </p>
               <p>
-                Your generated nickname is fixed after setup, so it stays stable. Once either person
-                holds the other's keys, they may assign the other a local nickname for their
+                Your generated display name is fixed after setup, so it stays stable. Once either
+                person holds the other's keys, they may assign the other a local nickname for their
                 conversations. It changes only the local display label, never the cryptographic
                 identity.
               </p>
@@ -681,7 +680,7 @@ export default function ArchitecturePage() {
 
             <Section
               id="transports"
-              eyebrow="The system · 05"
+              eyebrow="The system · 5"
               title="Transports"
               lede="Five ways a message can move. Bluetooth is the default because it needs nothing: no internet, no router, no setup. The others each cover a case Bluetooth cannot."
             >
@@ -700,7 +699,7 @@ export default function ArchitecturePage() {
                     "Everything, including live voice and video",
                     "Everything BLE carries",
                     "Everything BLE carries, same platform only",
-                    "DMs and location channels",
+                    "DMs, private groups and channels, location channels",
                     "Sealed text envelopes, up to 16 KiB each",
                   ],
                   [
@@ -767,12 +766,15 @@ export default function ArchitecturePage() {
                 talk over ordinary TCP, carrying the same packet frames Bluetooth carries. A socket
                 has its own flow control, so nothing is paced. Being plain IP, it does not care
                 which phone you own: this is the path that joins an iPhone to an Android without the
-                internet. It shines where Bluetooth struggles but a network already exists, like a
-                ship with steel between decks, a hotel, a conference floor. Venue Wi-Fi is its weak
-                spot. Where a network hides phones from discovery but lets them connect, two that
-                have already talked hand each other their address inside their session and connect
-                directly; where it blocks phones from reaching each other at all, which nothing
-                announces in advance, the mesh stays on Bluetooth.
+                internet.
+              </p>
+              <p>
+                It shines where Bluetooth struggles but a network already exists, like a ship with
+                steel between decks, or a home or office network. Venue Wi-Fi, such as a hotel or
+                conference network, is its weak spot. Where a network hides phones from discovery
+                but lets them connect, two that have already talked hand each other their address
+                inside their session and connect directly; where it blocks phones from reaching each
+                other at all, which nothing announces in advance, the mesh stays on Bluetooth.
               </p>
 
               <h3 className="text-ink pt-2 text-base font-bold">Wi-Fi Aware</h3>
@@ -783,20 +785,22 @@ export default function ArchitecturePage() {
                 <strong className="text-ink">
                   Apple requires a paired data path that Android cannot complete,
                 </strong>{" "}
-                so it links Android to Android (Android 10.0 and up) or iPhone to iPhone (iOS 26.0
-                and up), never across. The two Wi-Fi paths do not overlap: Aware works with no
-                network at all, which LAN cannot do, and LAN reaches every phone on a network across
-                both platforms, which Aware cannot do.
+                so it links Android to Android or iPhone to iPhone (iOS 26.0 and up), never across.
+                The two Wi-Fi paths do not overlap: Aware works with no network at all, which LAN
+                cannot do, and LAN reaches every phone on a network across both platforms, which
+                Aware cannot do.
               </p>
 
               <h3 className="text-ink pt-2 text-base font-bold">Nostr relays</h3>
               <p>
                 When there is internet, small signed events go through public relays, and Tor can
-                sit in front of them. Relays carry DMs and location channel traffic, but never
-                files. The usual workaround is to upload the file to an HTTP host and post a link,
-                and that host is a central server that can log, throttle or remove your files, which
-                is what this project exists to avoid. So attachments travel over Bluetooth, LAN or
-                Wi-Fi Aware, or they do not travel.
+                sit in front of them. Relays carry DMs, private rooms and location channel traffic,
+                but never files. A photo or voice note for someone out of range, or a voice note to
+                a group, goes as bitchat sends one, over{" "}
+                <TextLink href="https://github.com/hzrd149/blossom">Blossom</TextLink>: encrypted on
+                the phone under a key of its own, uploaded to a public media server, and pointed at
+                by a message that carries the key and the digests the recipient checks. Videos and
+                other files travel over Bluetooth, LAN or Wi-Fi Aware, or they do not travel.
               </p>
 
               <h3 className="text-ink pt-2 text-base font-bold">Courier</h3>
@@ -817,7 +821,7 @@ export default function ArchitecturePage() {
 
             <Section
               id="mesh"
-              eyebrow="The system · 06"
+              eyebrow="The system · 6"
               title="The mesh"
               lede="Every phone is a scanner and an advertiser at the same time. There is no coordinator and no phone that matters more than another."
             >
@@ -899,7 +903,7 @@ export default function ArchitecturePage() {
                 rows={[
                   [
                     "Sync interval",
-                    "1 s after a new link, then every 15 s, board posts every 60",
+                    "1 s after a new link, then every 15 s, board posts every 60 s",
                     "Sent to direct neighbors only, one request per kind",
                   ],
                   ["Message window", "6 hours", "How far back a returning peer catches up"],
@@ -1006,7 +1010,7 @@ export default function ArchitecturePage() {
 
             <Section
               id="lifecycle"
-              eyebrow="The system · 07"
+              eyebrow="The system · 7"
               title="Status and lifecycle"
               lede="A mesh only exists while the radios are on, and phones are built to switch radios off. This section covers how a phone stays on the mesh, how it leaves, and how everything on it can be destroyed."
             >
@@ -1064,7 +1068,7 @@ export default function ArchitecturePage() {
 
             <Section
               id="encryption"
-              eyebrow="The system · 08"
+              eyebrow="The system · 8"
               title="Encryption"
               lede="Different things get different protection. Every no in the grid below is a trade-off made on purpose."
             >
@@ -1140,7 +1144,7 @@ export default function ArchitecturePage() {
 
             <Section
               id="rooms"
-              eyebrow="The system · 09"
+              eyebrow="The system · 9"
               title="Rooms"
               lede="Four kinds of room, and what separates them is entirely a question of who holds the key."
             >
@@ -1157,11 +1161,13 @@ export default function ArchitecturePage() {
               </p>
               <p>
                 <strong className="text-ink">Private groups</strong> are the opposite trade. The
-                creator signs a roster of up to 16 and hands the key to each member individually
+                creator signs a roster of up to 64 and hands the key to each member individually
                 inside their Noise session, so no link exists and nobody can forward their way in.
                 Messages go out as <C>0x25</C> with the group ID and key epoch in the clear, so
                 relays can carry them without being members, and rotating the key bumps the epoch so
-                an old key cannot be replayed.
+                an old key cannot be replayed. With the internet on, a member out of radio range
+                gets each message and roster change over Nostr instead, gift-wrapped to them alone,
+                and a roster change no relay has accepted yet waits on disk until one does.
               </p>
 
               <Note label="Why not relay-hosted groups">
@@ -1324,8 +1330,8 @@ export default function ArchitecturePage() {
               <p>
                 The same hold on the same button streams live where the mesh can carry it and
                 records a voice note where it cannot, and the button says which one you are about to
-                get. One setting turns the whole thing off, in both directions at once, and holding
-                the mic then always records a voice note.
+                get. Live voice is off until you turn it on in settings. That one setting covers
+                sending and receiving, and with it off, holding the mic always records a voice note.
               </p>
               <p>
                 One voice plays at a time, as in bitchat. A speaker who goes quiet or walks away
@@ -1334,11 +1340,12 @@ export default function ArchitecturePage() {
                 when someone starts talking.
               </p>
               <p>
-                Live voice is offered only in the public mesh room and in direct messages. A private
-                channel or group would have its audio broadcast in the clear, which would quietly
-                undo the thing that makes it private, so holding the mic there records a voice note
-                instead. Location channels are excluded too, since that would put your voice on
-                public relays.
+                Live voice is offered in the public mesh room, in direct messages and in private
+                groups. In a group each burst is sealed to every member in range inside their own
+                session, with no voice note after it, so a member out of range misses it. A private
+                channel would have its audio broadcast in the clear, which would quietly undo the
+                thing that makes it private, so it has no mic at all. Location channels are excluded
+                too, since that would put your voice on public relays.
               </p>
             </Section>
 
@@ -1425,10 +1432,10 @@ export default function ArchitecturePage() {
                 Watching costs only what you look at. A stream is decoded only while its chat is
                 open, it starts silent until you tap it, and only one stream is heard at a time.
                 Live voice keeps the floor: someone talking takes the speaker, and the stream's
-                sound comes back when they stop. Live video is offered in the same two places as
-                live voice, for the same reasons, and a phone follows at most four streams at once,
-                one per sender. Each holds at most 2 MiB of frames still being assembled, and a
-                frame still unfinished after about 2.7 seconds is let go.
+                sound comes back when they stop. Live video is offered only in the public mesh room
+                and in direct messages, and a phone follows at most four streams at once, one per
+                sender. Each holds at most 2 MiB of frames still being assembled, and a frame still
+                unfinished after about 2.7 seconds is let go.
               </p>
             </Section>
 
@@ -1561,11 +1568,15 @@ export default function ArchitecturePage() {
                 never mixes with the location channels. A bridging phone listens to that cell and
                 the 8 around it, so a crowd astride a cell edge still meets, and every phone in
                 range of it sees the other crowd's messages, marked with a network glyph, even with
-                its own bridge switch off. No phone becomes a server: every bridging device signs
-                with an unlinkable per-cell key, duplicates collapse on a content-derived ID whether
-                they arrive by radio or relay, and a per-message <C>nearby only</C> switch keeps any
-                single message off the internet. Publishing pauses while your internet switch is
-                off. Off by default, public channel only, never DMs.
+                its own bridge switch off.
+              </p>
+              <p>
+                No phone becomes a server: every bridging device signs with a per-cell key rather
+                than its mesh key, though each copy still carries its author&apos;s display name and
+                peer ID. Duplicates collapse on a content-derived ID whether they arrive by radio or
+                relay, and a per-message <C>nearby only</C> switch keeps any single message off the
+                internet. Publishing pauses while your internet switch is off. Off by default,
+                public channel only, never DMs.
               </p>
             </Section>
 
@@ -1786,72 +1797,8 @@ export default function ArchitecturePage() {
             </Section>
 
             <Section
-              id="ai"
-              eyebrow="Optional features · 16"
-              title="The AI assistant"
-              lede="A small language model running on the phone itself, for when there is no signal and nobody nearby to ask."
-            >
-              <p>
-                Airhop ships no model of its own. The app lists a few small open-weight models,
-                roughly 1 to 3 billion parameters in GGUF format, with the memory and storage each
-                one needs, and downloads the one you pick from{" "}
-                <TextLink href="https://huggingface.co">Hugging Face</TextLink>.{" "}
-                <strong className="text-ink">
-                  That download is the only moment the assistant touches a network.
-                </strong>{" "}
-                Everything after it runs locally.
-              </p>
-              <p>
-                There is no API key and no server, so nothing sees the question or the answer.
-                Conversation history stays in the same encrypted local store as your messages, and
-                the app refuses a download outright if the device cannot hold that model in memory.
-              </p>
-            </Section>
-
-            <Section
-              id="social"
-              eyebrow="Optional features · 17"
-              title="Social bridges"
-              lede="An Ed25519 key pair is already enough to be a Bluesky account or a Fediverse actor. Airhop can lend yours to either, without registering anywhere and without touching the mesh."
-            >
-              <p>
-                Both networks build identity out of keys, not usernames. The{" "}
-                <TextLink href="https://atproto.com">AT Protocol</TextLink>, which Bluesky runs on,
-                derives a <C>did:key</C> from your signing key.{" "}
-                <TextLink href="https://w3.org/TR/activitypub/">ActivityPub</TextLink>, the W3C
-                standard behind <TextLink href="https://joinmastodon.org">Mastodon</TextLink>,
-                Pixelfed and PeerTube, builds an Actor from the same key. Neither asks you to create
-                an account, because you already hold the only thing either of them needs.
-              </p>
-
-              <Table
-                head={["Network", "Protocol", "What the bridge does"]}
-                rows={[
-                  [
-                    "Bluesky",
-                    "AT Protocol",
-                    "Reads your home and discovery feeds into a tab, cross-posts channel messages as feed records, and cross-references DIDs to show which of your Bluesky contacts are also on Airhop. Point it at your own PDS if you would rather host the data yourself.",
-                  ],
-                  [
-                    "Mastodon and the wider Fediverse",
-                    "ActivityPub",
-                    "Receives mentions and DMs from any compliant server, publishes public channel messages as Notes, and answers WebFinger lookups so someone can find you by handle.",
-                  ],
-                ]}
-              />
-
-              <Note label="What it will never do">
-                <strong className="text-ink">It shares only your own message or board post,</strong>{" "}
-                with a preview and a confirmation each time. Never other people's messages, never
-                media, and no contact matching between Airhop and either network. Nothing changes
-                for anyone who never connects an account, and the wire format, the mesh and the
-                encryption stay as described above.
-              </Note>
-            </Section>
-
-            <Section
               id="defaults"
-              eyebrow="Optional features · 18"
+              eyebrow="Optional features · 16"
               title="Off until you turn it on"
               lede="What each optional feature does on a fresh install."
             >
@@ -1871,6 +1818,11 @@ export default function ArchitecturePage() {
                     "Local network",
                     "Off. Announcing a phone on a network is visible to everyone on it and to whoever runs it",
                   ],
+                  ["Live voice", "Off. Holding the mic records a voice note until you turn it on"],
+                  [
+                    "Live video",
+                    "Off. Your phone neither shows nor sends streams until you turn it on",
+                  ],
                   [
                     "The wallet",
                     "Always present, but no mint is ever contacted until you add one yourself",
@@ -1879,8 +1831,6 @@ export default function ArchitecturePage() {
                     "Recovery phrase",
                     "The phrase exists from the wallet's first start, so coins are recoverable from day one. Backup counts as on once you have viewed the words, and stays on: deleting a phrase that coins derive from is deleting the coins",
                   ],
-                  ["AI assistant", "Off. Nothing downloads until you pick a model"],
-                  ["Social bridges", "Off. Individually, per plugin"],
                   [
                     "Disappearing messages",
                     "Off for new chats. Set per chat. In a direct message between Airhop phones the timer is shared: each text leaves the sender's phone 1, 7 or 30 days after it was sent, and the recipient's that long after it was first read. Everywhere else, and for media, it applies to this phone only",
@@ -1895,9 +1845,9 @@ export default function ArchitecturePage() {
 
             <Section
               id="modules"
-              eyebrow="For developers · 19"
+              eyebrow="For developers · 17"
               title="Module map"
-              lede="Around 250 TypeScript files across core, services, store and features, arranged so that dependencies only ever point one direction."
+              lede="Around 280 TypeScript files across core, services, store and features, arranged so that dependencies only ever point one direction."
             >
               <Figure caption="The layering rule. src/core is the whole protocol and imports nothing native, which is what makes it testable in CI without a phone.">
                 <ModuleMap />
@@ -1930,17 +1880,17 @@ export default function ArchitecturePage() {
                 <strong className="text-ink">The bridge is kept tiny</strong>, because anything
                 richer would put protocol knowledge on the native side. TypeScript calls down to
                 start and stop advertising, start and stop scanning, open a network listener, and
-                write bytes to a link. Native calls back up with eight events: a packet arrived, a
+                write bytes to a link. Native calls back up with nine events: a packet arrived, a
                 link connected, a link disconnected, a signal reading changed, Bluetooth turned on
-                or off, the battery or charging state changed, a scan failed, and the mesh was
-                stopped from the notification. Bytes cross base64-encoded, because that is the only
-                representation both runtimes agree on safely.
+                or off, the battery or charging state changed, a scan failed, advertising failed,
+                and the mesh was stopped from the notification. Bytes cross base64-encoded, because
+                that is the only representation both runtimes agree on safely.
               </p>
             </Section>
 
             <Section
               id="wire"
-              eyebrow="For developers · 20"
+              eyebrow="For developers · 18"
               title="Wire format"
               lede="Byte-for-byte identical to bitchat v2. This is what makes an Airhop phone and a bitchat phone join the same mesh with no translation layer and no configuration."
             >
@@ -1994,7 +1944,7 @@ export default function ArchitecturePage() {
                   ["FRAGMENT", "0x20", "One piece of a larger message, 467 bytes of data"],
                   ["REQUEST_SYNC", "0x21", "GCS gossip filter, never relayed"],
                   ["FILE_TRANSFER", "0x22", "File, image, voice note, 1 MiB cap"],
-                  ["BOARD_POST", "0x23", "Signed bulletin post, 1 to 7 day expiry"],
+                  ["BOARD_POST", "0x23", "Signed bulletin post, 1 hour to 7 day expiry"],
                   ["PREKEY_BUNDLE", "0x24", "One-time prekeys that courier mail is sealed to"],
                   ["GROUP_MESSAGE", "0x25", "Private group message under an epoch key"],
                   ["PING / PONG", "0x26 / 0x27", "Directed mesh echo, measures hop distance"],
@@ -2023,7 +1973,7 @@ export default function ArchitecturePage() {
 
             <Section
               id="threat"
-              eyebrow="For developers · 21"
+              eyebrow="For developers · 19"
               title="Threat model"
               lede="What the design defends against, and the seven things it does not."
             >
@@ -2052,6 +2002,10 @@ export default function ArchitecturePage() {
                   ],
                   ["Man in the middle", "Noise XX mutual authentication on every session"],
                   [
+                    "Forcing media into the clear",
+                    "An attachment is sealed only to a peer that proved inside its session it can open one, and is never sent unsealed, so announcing a capability away changes nothing",
+                  ],
+                  [
                     "Relay tampering",
                     "The signature covers the route field, so any edit invalidates it",
                   ],
@@ -2064,8 +2018,12 @@ export default function ArchitecturePage() {
                     "Inbound handshakes capped at 10 a minute per claimed peer and 30 a minute in total, and a forged reply cannot end a genuine exchange",
                   ],
                   [
-                    "Forcing media into the clear",
-                    "An attachment is sealed only to a peer that proved inside its session it can open one, and is never sent unsealed, so announcing a capability away changes nothing",
+                    "Sybil flooding",
+                    "TTL bounds propagation, and peer tables are capped with eviction that never drops a real BLE neighbor",
+                  ],
+                  [
+                    "Misbehaving BLE devices",
+                    "Connection slots reclaimed from peers that never announce",
                   ],
                   [
                     "Storage exhaustion",
@@ -2082,14 +2040,6 @@ export default function ArchitecturePage() {
                   [
                     "Relay censorship",
                     "Several relays queried in parallel, any one failing is invisible",
-                  ],
-                  [
-                    "Sybil flooding",
-                    "TTL bounds propagation, and peer tables are capped with eviction that never drops a real BLE neighbor",
-                  ],
-                  [
-                    "Misbehaving BLE devices",
-                    "Connection slots reclaimed from peers that never announce",
                   ],
                   ["Device seizure", "Panic wipe, keys in hardware-backed storage"],
                   [
@@ -2118,13 +2068,6 @@ export default function ArchitecturePage() {
                 are throwaway, and only until you post in that area.
                 <br />
                 <br />
-                <strong className="text-ink">Attachments in a public room.</strong> A photo, file or
-                voice note posted to the public Bluetooth room is signed but not encrypted, exactly
-                like the text beside it, so every device relaying it can open it. A direct one is
-                sealed to its recipient instead. Media stays on the mesh either way, and is never
-                sent over the internet.
-                <br />
-                <br />
                 <strong className="text-ink">Timing correlation.</strong> An observer watching
                 several radios at once can infer patterns from when packets move, even without
                 reading them.
@@ -2138,12 +2081,19 @@ export default function ArchitecturePage() {
                 attributable to the radio that sent them.
                 <br />
                 <br />
-                <strong className="text-ink">A compromised operating system.</strong> If the OS is
-                owned, every guarantee above is void.
+                <strong className="text-ink">Attachments in a public room.</strong> A photo, file or
+                voice note posted to the public Bluetooth room is signed but not encrypted, exactly
+                like the text beside it, so every device relaying it can open it. A direct one is
+                sealed to its recipient instead. Media stays on the mesh either way, and is never
+                sent over the internet.
                 <br />
                 <br />
                 <strong className="text-ink">Mint trust.</strong> Ecash requires trusting a mint to
                 hold the bitcoin and keep an honest list of what has been spent.
+                <br />
+                <br />
+                <strong className="text-ink">A compromised operating system.</strong> If the OS is
+                owned, every guarantee above is void.
               </Note>
             </Section>
 

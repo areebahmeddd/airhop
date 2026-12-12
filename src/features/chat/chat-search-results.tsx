@@ -15,6 +15,7 @@ import {
 } from "@react-native-vector-icons/feather/static";
 
 import { getMeshService } from "@services/mesh-service";
+import { useBlockedStore } from "@store/blocked-store";
 import { useBoardStore } from "@store/board-store";
 import { useChatStore } from "@store/chat-store";
 import { useLocationNotesStore } from "@store/location-notes-store";
@@ -27,6 +28,7 @@ import {
   FontWeight,
   LineHeight,
   MIN_TOUCH,
+  PRESSED_OPACITY,
   Radius,
   Spacing,
   useThemeColors,
@@ -61,6 +63,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { isBlockedThread } from "./set-aside-blocked-thread";
 import { useAwaitingReceipt } from "./use-awaiting-receipt";
 
 // The filter chips shown above search, one per content kind Airhop supports.
@@ -123,6 +126,11 @@ const MEDIA_FILTERS: {
 // Debounce so fast typing doesn't recompute the scan on every keystroke.
 const DEBOUNCE_MS = 150;
 
+// The glyph a group carries on the Direct list, and a room's hash otherwise.
+function roomIcon(channel: string): FeatherIconName {
+  return channel.startsWith("group:") ? "users" : "hash";
+}
+
 interface Props {
   query: string;
   onSelectChat: (channel: string) => void;
@@ -147,7 +155,14 @@ export default function ChatSearchResults({
   const T = useT();
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
-  const channels = useChatStore((s) => s.channels);
+  // The store's state, not its isBlocked alone: that function never changes,
+  // so only a new state recomputes what a block hides.
+  const blocked = useBlockedStore();
+  const allChannels = useChatStore((s) => s.channels);
+  const channels = useMemo(
+    () => allChannels.filter((c) => !isBlockedThread(c, blocked.isBlocked)),
+    [allChannels, blocked],
+  );
   const storedMessages = useChatStore((s) => s.messages);
   const messageRetentionDays = useSettingsStore((s) => s.messageRetentionDays);
   const boardPosts = useBoardStore((s) => s.posts);
@@ -183,8 +198,16 @@ export default function ChatSearchResults({
     [debouncedQuery, channels],
   );
   const messageHits = useMemo(
-    () => searchMessages(debouncedQuery, messages),
-    [debouncedQuery, messages],
+    () =>
+      searchMessages(
+        debouncedQuery,
+        Object.fromEntries(
+          Object.entries(messages).filter(
+            ([c]) => !isBlockedThread(c, blocked.isBlocked),
+          ),
+        ),
+      ),
+    [debouncedQuery, messages, blocked],
   );
 
   // Board notices + Nostr location notes, normalized with their room resolved so
@@ -208,6 +231,7 @@ export default function ChatSearchResults({
         author: p.authorNickname || "anon",
         timestampMs: p.createdAt,
         isUrgent: isUrgent(p),
+        expiresAtMs: p.expiresAt,
       });
     }
     for (const [gh, notes] of Object.entries(notesByGeohash)) {
@@ -220,6 +244,7 @@ export default function ChatSearchResults({
           author: n.nickname || "anon",
           timestampMs: n.createdAtMs,
           isUrgent: n.isUrgent,
+          expiresAtMs: n.expiresAtMs,
         });
       }
     }
@@ -227,8 +252,8 @@ export default function ChatSearchResults({
   }, [boardPosts, notesByGeohash]);
 
   const noticeHits = useMemo(
-    () => searchNotices(debouncedQuery, searchableNotices),
-    [debouncedQuery, searchableNotices],
+    () => searchNotices(debouncedQuery, searchableNotices, askedAt),
+    [debouncedQuery, searchableNotices, askedAt],
   );
 
   // Active media filter (Photos / Links / ...), or null for plain text search.
@@ -293,7 +318,12 @@ export default function ChatSearchResults({
           return (
             <Pressable
               key={f.key}
-              style={[styles.chip, selected && styles.chipSelected]}
+              style={({ pressed }) => [
+                styles.chip,
+                selected && styles.chipSelected,
+                pressed &&
+                  (selected ? styles.chipSelectedPressed : styles.chipPressed),
+              ]}
               onPress={() => setFilter(selected ? null : f.key)}
               accessibilityRole="tab"
               accessibilityState={{ selected }}
@@ -415,7 +445,7 @@ function ChatResultRow({
   const isDM = hit.channel.startsWith("dm:");
   return (
     <Pressable
-      style={styles.row}
+      style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
       onPress={() => onPress(hit.channel)}
       accessibilityRole="button"
       accessibilityLabel={t("chat.search.open_chat", { name: hit.displayName })}
@@ -428,7 +458,11 @@ function ChatResultRow({
         />
       ) : (
         <View style={styles.channelIcon}>
-          <Feather name="hash" size={16} color={colors.textSecondary} />
+          <Feather
+            name={roomIcon(hit.channel)}
+            size={16}
+            color={colors.textSecondary}
+          />
         </View>
       )}
       <Text style={styles.chatName} numberOfLines={1}>
@@ -489,7 +523,7 @@ function MessageResultRow({
   const T = useT();
   return (
     <Pressable
-      style={styles.row}
+      style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
       onPress={() => onPress(hit.channel, hit.messageId)}
       accessibilityRole="button"
       accessibilityLabel={
@@ -507,7 +541,7 @@ function MessageResultRow({
     >
       <View style={styles.channelIcon}>
         <Feather
-          name={hit.channel.startsWith("dm:") ? "user" : "hash"}
+          name={hit.channel.startsWith("dm:") ? "user" : roomIcon(hit.channel)}
           size={16}
           color={colors.textSecondary}
         />
@@ -547,7 +581,7 @@ function NoticeResultRow({
   const T = useT();
   return (
     <Pressable
-      style={styles.row}
+      style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
       onPress={() => onPress(hit.channel)}
       accessibilityRole="button"
       accessibilityLabel={t("chat.search.notice_a11y", {
@@ -605,7 +639,7 @@ function MediaResultRow({
   const showThumbnail = hit.isMine || autoDownloadMedia;
   return (
     <Pressable
-      style={styles.row}
+      style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
       onPress={() => onPress(hit.channel, hit.messageId)}
       accessibilityRole="button"
       accessibilityLabel={
@@ -686,6 +720,9 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       backgroundColor: Colors.accent,
       borderColor: Colors.accent,
     },
+    chipPressed: { backgroundColor: Colors.surfacePressed },
+    // The accent fill cannot darken, so a selected chip dims.
+    chipSelectedPressed: { opacity: PRESSED_OPACITY },
     chipText: {
       fontSize: FontSize.sm,
       fontWeight: FontWeight.medium,
@@ -727,6 +764,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       backgroundColor: Colors.surfaceRaised,
       marginBottom: Spacing.xs,
     },
+    rowPressed: { backgroundColor: Colors.surfacePressed },
     channelIcon: {
       width: 36,
       height: 36,

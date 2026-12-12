@@ -49,8 +49,7 @@ export type TorBootstrapPhase = "idle" | "starting" | "blocked";
 //
 //   unknown      not asked yet, or a failure we cannot name. Says nothing,
 //                which is the only honest thing to render for "no reading".
-//   unsupported  no Aware hardware, or an OS below the floor (API 29 on
-//                Android, iOS 26 here).
+//   unsupported  no Aware hardware, or iOS below 26.
 //   active       attached, publishing and subscribing.
 //   unavailable  the device has it, but not right now: WiFi switched off,
 //                tethering, battery saver. Android only, since iOS exposes no
@@ -98,9 +97,9 @@ export type LanState =
 
 // The single reason the BLE mesh cannot run right now, or "none".
 //
-// One value rather than three independent booleans (adapterEnabled,
-// permissionGranted, locationServices). Three booleans describe eight states,
-// five of which are impossible, and nothing stops them contradicting each other,
+// One value rather than independent booleans (adapterEnabled,
+// permissionGranted and the like). Booleans describe states that cannot
+// occur, and nothing stops them contradicting each other,
 // which is how "permission granted, Bluetooth on, radios dead" becomes a state
 // the UI has no vocabulary for. One value, set from one place, cannot disagree
 // with itself.
@@ -109,37 +108,26 @@ export type LanState =
 //   unsupported            no BLE hardware. Nothing will ever fix this.
 //   permission-blocked     denied for good; only the Settings app can undo it.
 //   permission-denied      denied, but the OS will still ask again.
-//   location-permission    Android 11 and below: the permission waited on is
-//                          LOCATION, since BLUETOOTH_SCAN does not exist there.
-//                          Distinct from the two above because those versions
-//                          list no Bluetooth entry in app settings at all.
 //   adapter-off            the radio is switched off.
-//   location-services-off  Android 11 and below: the OS location toggle is off,
-//                          so the scanner returns nothing however healthy it
-//                          looks. Cannot occur from API 31, where the manifest
-//                          asserts neverForLocation on BLUETOOTH_SCAN.
 //   starting               permissions just landed and the stack has not
 //                          honored them yet. Transient by definition.
 //   none                   nothing is in the way.
 //
-// No member for Android 12+'s "Approximate" location: the mesh does not ask for
-// location on API 31+, so it cannot block anything.
+// No member for location: BLUETOOTH_SCAN asserts neverForLocation, so neither
+// the location permission nor the OS toggle can stop the mesh.
 export type BleBlocker =
   | "none"
   | "starting"
   | "unsupported"
   | "permission-denied"
   | "permission-blocked"
-  | "location-permission"
-  | "adapter-off"
-  | "location-services-off";
+  | "adapter-off";
 
 // What a banner's button does. The banner layer names the intent; app.tsx owns
 // the implementation, so the store stays free of navigation and native calls.
 export type BannerAction =
   | "resume"
   | "enable-bluetooth"
-  | "open-location-settings"
   | "open-app-settings"
   // Open the OEM's own background/autostart screen. Android only, and only on
   // the brands that actually need it; see platform/battery-optimization.ts.
@@ -197,8 +185,6 @@ interface MeshStateStore {
   powerSaving: boolean;
   // Foreground location permission. Powers the geohash public channels; the BLE
   // mesh works without it, so its banner is informational, not a hard blocker.
-  // Distinct from the location-services-off blocker above, which is the OS-wide
-  // toggle and does stop BLE scanning on Android.
   locationGranted: boolean;
   // A panic wipe left secrets on the device. Set when a wipe reports that the
   // keychain refused something, and when a launch with no identity to own them
@@ -510,31 +496,6 @@ function bleBlockerBanner(
         tone: "danger",
         action: { label: t("common.settings"), kind: "open-app-settings" },
       };
-
-    // Android 11 and below. Same action as the two above, since Settings is the
-    // only route either way; only the noun changes.
-    case "location-permission":
-      return {
-        key: "ble-location-permission",
-        label: t("mesh.banner.location_permission"),
-        tone: "danger",
-        action: { label: t("common.settings"), kind: "open-app-settings" },
-      };
-
-    // Android 11 and below. The permission is granted and the radio is on; the
-    // OS-wide location toggle is off, and Android withholds scan results
-    // without it. Nothing about the app looks wrong, which is why this has to
-    // be said out loud.
-    case "location-services-off":
-      return {
-        key: "ble-location-services",
-        label: t("mesh.banner.location_off_android"),
-        tone: "danger",
-        action: {
-          label: t("mesh.banner.action.turn_on"),
-          kind: "open-location-settings",
-        },
-      };
   }
 }
 
@@ -612,7 +573,7 @@ export function computeMeshBanners(inputs: MeshBannerInputs): MeshBanner[] {
   }
 
   // A permanent property of the hardware, not a fault and not actionable: some
-  // chipsets at the API 26 floor ship no BLE peripheral role, so the phone can
+  // chipsets ship no BLE peripheral role, so the phone can
   // see everyone and nobody can see it. Said once, then dismissible, because it
   // will be true for as long as the user owns the phone and there is no button
   // that changes it. Ranked below the hard blockers: the mesh IS working.

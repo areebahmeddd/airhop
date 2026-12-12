@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The widget picker's preview below API 31, which takes an image rather than
+<!-- The widget picker's preview for a launcher that takes an image rather than
      a layout: the empty card and the mark, with no made-up count on it. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
   <item

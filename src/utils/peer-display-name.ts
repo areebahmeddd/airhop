@@ -21,7 +21,7 @@
 // so it gets a short npub-style label instead of a nonsense generated name.
 
 import { geohashDisplayName } from "@core/nostr/geohash-identity";
-import { useChatStore } from "@store/chat-store";
+import { type ChatMessage, useChatStore } from "@store/chat-store";
 import { useContactsStore } from "@store/contacts-store";
 import { usePeerStore } from "@store/peer-store";
 import {
@@ -40,7 +40,7 @@ function nostrPseudonym(peerID: string): string {
   const pubkey = peerID.slice(NOSTR_ID_PREFIX.length);
   // Their geohash nickname rides the `n` tag on channel messages and nothing
   // else (a geo DM carries none), so the pubkey alone can only ever produce
-  // "anon#last4". Recorded when the conversation opened; see geoDmNames.
+  // "anon#last4". Recorded for the conversation; see geoDmNames.
   const known = useChatStore.getState().geoDmNames[pubkey];
   if (known !== undefined && known.length > 0) return known;
   return geohashDisplayName(pubkey);
@@ -120,4 +120,21 @@ export function resolvePeerOwnName(peerID: string): string {
   if (announced !== undefined && announced.length > 0) return announced;
 
   return peerIDToUsername(peerID);
+}
+
+// The name a reply quotes the author of `row` under. A local label never
+// leaves the phone, so a message shown under one is quoted under the name its
+// author goes by, keeping any "#abcd" tail the row carries. The author's own
+// copy carries that name, so the quote taps through on their side too.
+export function quotedSenderName(
+  row: Pick<ChatMessage, "senderID" | "senderNickname" | "isMine">,
+): string {
+  if (row.isMine) return row.senderNickname;
+  const contacts = useContactsStore.getState();
+  const local = contacts.getContact(row.senderID)?.localNickname;
+  if (local === undefined || local.length === 0) return row.senderNickname;
+  const tail = /#[0-9a-f]{4}$/i.exec(row.senderNickname)?.[0] ?? "";
+  const own =
+    contacts.ownNicknameFor(row.senderID) ?? resolvePeerOwnName(row.senderID);
+  return own + tail;
 }

@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "ተጠናቋል",
   "common.continue": "ቀጥል",
   "common.try_again": "እንደገና ሞክር",
+  "common.camera_failed": "ካሜራውን መክፈት አልተቻለም",
   "common.add": "ጨምር",
   "common.remove": "አስወግድ",
   "common.delete": "አጥፋ",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "ውይይቶችን አጣራ",
   "chat.filter.all": "ሁሉም",
   "chat.filter.unread": "ያልተነበበ",
+  "chat.filter.groups": "ቡድኖች",
   "chat.filter.verified": "የተረጋገጠ",
   "chat.filter.nearby": "በአቅራቢያ",
   "chat.filter.private": "የግል",
@@ -227,8 +229,11 @@ export const strings: Strings = {
   "chat.dm.none": "ቀጥተኛ መልእክቶች የሉም",
   "chat.dm.none_desc": "የተመሰጠረ ቀጥተኛ መልእክት ለመጀመር ወደ ሜሽ ትር ሂድና አንድ አቻ ንካ።",
   "chat.dm.contact_info": "የእውቂያ መረጃ",
+  "chat.group.info": "የቡድን መረጃ",
   "chat.dm.pin": "ውይይቱን ሰካ",
   "chat.dm.unpin": "የውይይቱን ሰካታ አንሳ",
+  "chat.pin_limit": "ቢበዛ {max} ውይይቶችን መሰካት ይቻላል",
+  "chat.pin_limit_body": "ቦታ ለማግኘት አንዱን ይንቀሉ።",
   "chat.dm.mute": "ውይይቱን ድምፅ አጥፋ",
   "chat.dm.unmute": "የውይይቱን ድምፅ መልስ",
   "chat.dm.clear_body": "ከ{name} ጋር ያሉ ሁሉም መልእክቶች ይሰረዙ? ይህ ሊመለስ አይችልም።",
@@ -266,7 +271,7 @@ export const strings: Strings = {
     "አገናኙ ያለው ማንኛውም ሰው ሊቀላቀለው የሚችል ክፍል። አንድ ፍጠር፣ ወይም በተላከልህ አገናኝ ተቀላቀል።",
   "chat.new.group": "የግል ቡድን ፍጠር",
   "chat.new.group_label": "የግል ቡድን",
-  "chat.new.group_desc": "የተወሰኑ ሰዎችን ምረጥ። እስከ 16። በብሉቱዝ ላይ ይቆያል።",
+  "chat.new.group_desc": "የተወሰኑ ሰዎችን ይምረጡ። እስከ 64። በብሉቱዝ፣ ኢንተርኔት ሲበራም በእሱ።",
   "chat.new.place": "በጂኦሃሽ ወደ አንድ ቦታ ሂድ",
   "chat.new.place_label": "ወደ አንድ ቦታ ሂድ",
   "chat.new.place_desc": "የየትኛውንም ቦታ የአካባቢ ሰርጥ በጂኦሃሹ ክፈት።",
@@ -296,10 +301,10 @@ export const strings: Strings = {
   "chat.join.not_airhop": "ያ የAirhop አገናኝ አይደለም።",
   "chat.join.reach_internet": "አባላትን በብሉቱዝና በኢንተርኔት ይደርሳል።",
   "chat.join.reach_mesh": "በብሉቱዝ ክልል ውስጥ ይቆያል።",
-  "chat.join.contact_card": "የእውቂያ ካርድ። ወደ እውቂያዎችህ ይጨምራቸዋል፤ ውይይቱንም ይከፍታል።",
+  "chat.join.contact_card": "የእውቂያ ኮድ። ወደ እውቂያዎችህ ይጨምራቸዋል፤ ውይይቱንም ይከፍታል።",
   "chat.join.unverified": "ያ አገናኝ ሊረጋገጥ አልቻለም",
   "chat.join.unverified_body":
-    "የእውቂያ ካርዱ ከራሱ ቁልፎች ጋር አይዛመድም፤ ስለዚህ አልተጨመረም። አዲስ እንዲልኩልህ ጠይቃቸው።",
+    "የእውቂያ ኮዱ ከራሱ ቁልፎች ጋር አይዛመድም፤ ስለዚህ አልተጨመረም። አዲስ እንዲልኩልህ ጠይቃቸው።",
   "chat.join.paste": "ከቅንጥብ ሰሌዳ ለጥፍ",
   "chat.join.join": "ተቀላቀል",
   "chat.join.public_channel": "ይፋዊ ሰርጥ {name}። በአቅራቢያ ያለ ማንኛውም ሰው ሊያነበው ይችላል።",
@@ -307,7 +312,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "ከ{name} ጋር ቀጥተኛ መልእክት።",
   "chat.join.joined_as": "እንደ {name} ተቀላቅለሃል",
   "chat.join.name_clash_body":
-    "አስቀድሞ በሌላ {name} ውስጥ ነህ። የሰርጥ ስሞች መለያዎች ብቻ ናቸው፤ ስለዚህ ይህ ግብዣ የራሱን ሰርጥ ከፍቷል፤ አንተ የነበርክበትም አልተነካም። ከየትኛውም የሰርጥ መረጃ ስሙን መቀየር ትችላለህ።",
+    "አስቀድሞ በሌላ {name} ውስጥ ነህ። የሰርጥ ስሞች መለያዎች ብቻ ናቸው፤ ስለዚህ ይህ ግብዣ የራሱን ሰርጥ ከፍቷል፤ አንተ የነበርክበትም አልተነካም።",
   "chat.join.paste_hint":
     "የAirhop አገናኝ በairhop:// ይጀምራል። አንዱን እዚህ ለጥፍ፣ ወይም የተነካ አገናኝ የሞላውን ፈትሽ።",
   "chat.join.key_note":
@@ -392,7 +397,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "ከ{name} አስወግዶሃል",
   "chat.group.add_failed": "እነሱን መጨመር አልተቻለም",
   "chat.group.add_failed_body":
-    "ምንም አልተቀየረም። ወይ አሁን ሊደረስባቸው አልተቻለም፣ ወይ ቡድኑ በ16 ሞልቷል፣ ወይም አንተ ፈጣሪው አይደለህም።",
+    "ምንም አልተቀየረም። ወይ አሁን ሊደረስባቸው አልተቻለም፣ ወይ ቡድኑ በ64 ሞልቷል፣ ወይም አንተ ፈጣሪው አይደለህም።",
   "chat.group.remove_failed": "እነሱን ማስወገድ አልተቻለም",
   "chat.group.remove_failed_body":
     "ምንም አልተቀየረም። በቡድኑ ውስጥ ማን እንዳለ መቀየር የሚችለው ቡድኑን የፈጠረው ሰው ብቻ ነው።",
@@ -400,8 +405,9 @@ export const strings: Strings = {
     "{name} ን ትለቃለህ? ይህን ቡድን የፈጠርከው አንተ ነህ፤ አባላትን መጨመርም ሆነ ማስወገድ የሚችለው ፈጣሪው ብቻ ስለሆነ ከለቀቅህ በኋላ ማንም ሊያደርገው አይችልም። ታሪኩም ከዚህ መሣሪያ ይወገዳል።",
   "chat.group.e2ee": "ከጫፍ እስከ ጫፍ የተመሰጠረ። መልእክቶቹን ማንበብ የሚችሉት አባላት ብቻ ናቸው።",
   "chat.group.cap":
-    "እስከ 16 ሰዎች፣ በአንተ የተመረጡ። የግብዣ አገናኝ የለም፤ ስለዚህ አገናኝ ተላልፎለት የሚቀላቀል የለም።",
-  "chat.group.bluetooth": "ብሉቱዝ ብቻ። ከክልል ውጭ ያሉ አባላት ሲመለሱ መልእክቶቹን ይቀበላሉ።",
+    "እስከ 64 ሰዎች፣ በአንተ የተመረጡ። የግብዣ አገናኝ የለም፤ ስለዚህ አገናኝ ተላልፎለት የሚቀላቀል የለም።",
+  "chat.group.reach":
+    "በብሉቱዝ ክልል ውስጥ ያሉ አባላት መልእክቶቹን በቀጥታ ይቀበላሉ። ሌሎቹ ኢንተርኔት ሲበራ በእሱ፣ አለበለዚያ ወደ ክልል ሲመለሱ ይቀበላሉ።",
   "chat.group.members_label": "አባላት",
   "chat.group.none_in_range":
     "በክልል ውስጥ ማንም የለም። ቡድኑን ስትፈጥር አባላት በአቅራቢያ መሆን አለባቸው።",
@@ -468,7 +474,7 @@ export const strings: Strings = {
     "አንዳችሁ ከተንቀሳቀሳችሁ በኋላም ማውራት እንድትቀጥሉ እውቂያህን አጋራ። ቋሚ ማንነትህን ያውቃሉ።",
   "chat.geo.card_sent": "ተጋርቷል · የእነሱን በመጠባበቅ ላይ",
   "chat.thread.left_cell":
-    "ይህን አካባቢ ለቀሃል፤ ስለዚህ እዚህ ሊደርሱህ አይችሉም። ከየትም ሆናችሁ ማውራት እንድትቀጥሉ ኮዶችን ተለዋወጡ።",
+    "ይህን አካባቢ ለቀሃል፤ ስለዚህ እዚህ ሊደርሱህ አይችሉም። ከየትም ሆናችሁ ማውራት ለመቀጠል እውቂያዎችን ተለዋወጡ።",
   "chat.thread.no_route": "አሁን ሊደረስባቸው አልተቻለም። መንገድ ሲገኝ መልእክቱ ይላካል።",
   "chat.thread.empty": "ገና መልእክቶች የሉም",
   "chat.thread.empty_desc": "የተመሰጠረ ውይይት ጀምር።",
@@ -514,11 +520,12 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} ን ጥቀስ",
   "chat.thread.someone_talking": "{hold}። {name} እየተናገረ ነው።",
   "chat.thread.attach_note":
-    "ፋይሎች የሚላኩት በብሉቱዝ ክልል ውስጥ ብቻ ነው። ጽሑፍና ክፍያዎች የኢንተርኔት እውቂያዎችን ይደርሳሉ፤ አባሪዎች ግን አይደርሱም።",
+    "ቪዲዮዎችና ፋይሎች የሚላኩት በብሉቱዝ ክልል ውስጥ ብቻ ነው። ፎቶዎችና የድምፅ መልእክቶች መስመር ላይ ሲሆኑ የኢንተርኔት እውቂያዎችንም ይደርሳሉ።",
   "chat.thread.media_securing":
     "መጀመሪያ ከእነሱ ጋር ምስጠራ እየተዘጋጀ ነው። ከጥቂት ጊዜ በኋላ እንደገና ሞክር።",
   "chat.thread.media_unsupported":
     "መተግበሪያቸው የተመሰጠሩ ፎቶዎችን ወይም የድምፅ መልእክቶችን መቀበል አይችልም፤ ስለዚህ ይህ አልተላከም።",
+  "chat.thread.media_tor": "Tor ሲበራ ፎቶዎችና የድምፅ መልእክቶች በኢንተርኔት መሄድ አይችሉም።",
   "chat.thread.message_peer": "ለ{name} መልእክት ላክ",
   "chat.thread.send": "መልእክት ላክ",
   "chat.thread.group": "ቡድን",
@@ -543,6 +550,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "ለተጨማሪ አማራጮች ሁለቴ ንካና ያዝ",
   "chat.bubble.more_options": "ተጨማሪ አማራጮች",
   "chat.bubble.open_link": "{link} ክፈት",
+  "chat.bubble.link_confirm_body":
+    "በአሳሽህ ውስጥ ይከፈታል፣ ከAirhop ውጭ። ጣቢያው የIP አድራሻህን ማየት ይችላል።",
+  "chat.bubble.link_confirm_open": "ክፈት",
   "chat.bubble.status_delivered": "ደርሷል",
   "chat.bubble.status_read": "ተነቧል",
   "chat.bubble.failed_retry": "መላክ አልተሳካም። እንደገና ለመሞከር ንካ።",
@@ -566,6 +576,21 @@ export const strings: Strings = {
   "chat.action.forward": "አስተላልፍ",
   "chat.action.select": "ምረጥ",
   "chat.select.cancel": "ምርጫን ሰርዝ",
+  "chat.action.reply": "መልስ",
+  "chat.action.react": "በ{emoji} ምላሽ ስጥ",
+  "chat.reply.replying_to": "ለ{name} መልስ እየሰጡ ነው",
+  "chat.reply.cancel": "መልሱን ሰርዝ",
+  "chat.reply.a11y": "ለ{name} የተሰጠ መልስ ({snippet})፦ {body}",
+  "chat.reply.show_quoted": "የተጠቀሰውን መልእክት አሳይ",
+  "chat.reaction.chip": "{emoji} ምላሽ",
+  "chat.preview.reaction": "በ{emoji} ምላሽ ሰጥቷል",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "ከ bitchat የተጋራ። Airhop ሊከፍተው አይችልም።",
+  "chat.remote_media.tap_load": "ለመጫን ንካ",
+  "chat.remote_media.loading": "በመጫን ላይ…",
+  "chat.remote_media.failed": "መጫን አልተሳካም። እንደገና ለመሞከር ንካ።",
+  "chat.remote_media.internet_off": "ኢንተርኔት ጠፍቷል",
+  "chat.remote_media.tor_paused": "Tor ሲበራ ቆሟል",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "ካሜራ",
@@ -674,6 +699,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 ሰከንድ ወደ ፊት",
   "chat.media.image": "ምስል",
   "chat.media.tap_load_photo": "ፎቶውን ለመጫን ንካ",
+  "chat.media.tap_load_voice": "የድምፅ መልእክቱን ለመጫን ንካ",
   "chat.media.open_document": "{name} ን ክፈት",
   "chat.media.document": "ሰነድ",
   "chat.media.tap_load_video": "ቪዲዮውን ለመጫን ንካ",
@@ -694,6 +720,12 @@ export const strings: Strings = {
     "የስርጭት አባሪ ይፈረማል እንጂ አይመሰጠርም፤ ስለዚህ ወደ የግል ሰርጥ መላኩ ግልጽ ሆኖ ይተወዋል፤ እዚህ ያለው ጽሑፍ ግን የተመሰጠረ ሆኖ ይቀጥላል።",
   "media.blocked.private_group":
     "የስርጭት አባሪ ይፈረማል እንጂ አይመሰጠርም፤ ስለዚህ ወደ የግል ቡድን መላኩ ግልጽ ሆኖ ይተወዋል፤ እዚህ ያለው ጽሑፍ ግን የተመሰጠረ ሆኖ ይቀጥላል።",
+  "media.blocked.group_voice":
+    "የቀጥታ ድምፅ በብሉቱዝ ክልል ውስጥ ያሉ የቡድን አባላትን ይደርሳል። አሁን ከዚህ ቡድን በክልል ውስጥ ማንም የለም። ለቡድን የሚላክ የድምፅ መልእክት ኢንተርኔት ያስፈልገዋል።",
+  "media.blocked.group_voice_tor":
+    "የቀጥታ ድምፅ በብሉቱዝ ክልል ውስጥ ያሉ የቡድን አባላትን ይደርሳል። አሁን ከዚህ ቡድን በክልል ውስጥ ማንም የለም። Tor ሲበራ የድምፅ መልእክት በኢንተርኔት መሄድ አይችልም።",
+  "media.blocked.group_voice_off":
+    "በቡድን ውስጥ መናገር የቀጥታ ድምፅን ይጠቀማል፣ እሱም ጠፍቷል። በብሉቱዝ ክልል ውስጥ ያሉ አባላትን ለመድረስ በቅንብሮች ውስጥ ያብሩት።",
   "media.blocked.location_channel":
     "የአካባቢ ሰርጥ ሰዎችን የሚደርሰው በኢንተርኔት ነው፤ ፎቶዎች፣ ፋይሎችና የድምፅ መልእክቶች ደግሞ በብሉቱዝ ይጓዛሉ፤ ስለዚህ ፈጽሞ አይደርሱም።",
 
@@ -751,7 +783,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "ማይክሮፎን",
   "chat.live_video.no_sound": "ድምፅ የለም",
   "chat.live_video.flip": "ካሜራ ቀይር",
-  "chat.live_video.camera_failed": "ካሜራውን መክፈት አልተቻለም",
   "chat.live_video.camera_lost": "ካሜራው ቆሟል፣ ስለዚህ ስርጭቱ አብቅቷል",
   "chat.live_video.failed": "በቀጥታ መልቀቅ አልተቻለም",
   "chat.live_video.kept_here":
@@ -794,16 +825,13 @@ export const strings: Strings = {
   "chat.info.reclaimed": "መልሶ ተገኝቷል",
   "chat.info.reclaimed_desc": "ይህን ክፍያ ወደ ቦርሳህ መልሰኸዋል፤ ስለዚህ አይደርስም",
   "chat.info.about": "ስለ",
-  "chat.info.group_desc":
-    "የግል ቡድን። ማንበብ የሚችሉት ፈጣሪው የጨመራቸው አባላት ብቻ ናቸው፤ በብሉቱዝ ላይም ይቆያል።",
+  "chat.info.group_desc": "የግል ቡድን። ማንበብ የሚችሉት አባላቱ ብቻ ናቸው፤ በብሉቱዝም ሆነ በኢንተርኔት።",
   "chat.info.teleported_desc":
     "ለዚህ የጂኦሃሽ ሕዋስ የተዘጋጀ ይፋዊ የአካባቢ ሰርጥ። በሕዋሱ ውስጥ ያለ ማንኛውም ሰው፣ በAirhop ይሁን በbitchat፣ በኢንተርኔት ይጋራዋል። አንተ በአካል እዚህ አይደለህም፤ ከርቀት ነህ።",
   "chat.info.custom_desc":
     "ብጁ ሰርጥ። ስሙን የሚያውቅ ማንኛውም ሰው ከማንኛውም የAirhop ወይም የbitchat መሣሪያ ሊቀላቀል ይችላል።",
   "chat.info.private_e2ee": "የግል · ከጫፍ እስከ ጫፍ የተመሰጠረ",
   "chat.info.public_plain": "ይፋዊ · ያልተመሰጠረ",
-  "chat.info.group_privacy":
-    "ይህን ቡድን ማንበብ የሚችሉት ከታች የሚታዩት አባላት ብቻ ናቸው። መልእክቶች በብሉቱዝ ላይ ይቆያሉ፤ ስለዚህ ከክልል ውጭ ያሉ አባላት ሲመለሱ ይቀበሏቸዋል።",
   "chat.info.teleport_privacy":
     "ከርቀት የሄድክበት ቦታ። በዚህ ሕዋስ ውስጥ ያሉትን ሁሉ በኢንተርኔት ይደርሳል፤ በብሉቱዝ ክልል ውስጥ ያለን ማንንም ግን አይደርስም።",
   "chat.info.location_off_privacy":
@@ -866,7 +894,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "የአቻ መለያ",
   "chat.contact.rename": "ስም ቀይር",
   "chat.contact.rename_needs_contact":
-    "ስም መቀየር የምትችለው ቁልፎቻቸውን ለያዝካቸው ሰዎች ነው። መጀመሪያ የእውቂያ ካርዶችን ተለዋወጡ፤ ከዚያ ይህ አንተ ብቻ የምታየው ስም ይሆናል።",
+    "ስም መቀየር የምትችለው ቁልፎቻቸውን ለያዝካቸው ሰዎች ነው። መጀመሪያ እውቂያዎችን ተለዋወጡ፤ ከዚያ ይህ አንተ ብቻ የምታየው ስም ይሆናል።",
   "chat.contact.rename_needs_keys":
     "ለዚህ እውቂያ ገና ቁልፎች የሉም። መልእክት ላክላቸው ወይም ኮዳቸውን ቃኝ፤ ከዚያ አንተ ብቻ የምታየው ስም ልትሰጣቸው ትችላለህ።",
   "chat.contact.renamed_by_you": "አንተ የሰጠሃቸው ስም",
@@ -900,8 +928,9 @@ export const strings: Strings = {
     "ማስታወቂያው ያለው ሁሉ እንዲያስወግደው ይጠየቃል። ይህን መቀልበስ አትችልም።",
   "chat.notices.permanent": "ቋሚ",
   "chat.notices.fades_soon": "በቅርቡ ይጠፋል",
-  "chat.notices.1_day": "1 ቀን",
-  "chat.notices.3_days": "3 ቀናት",
+  "chat.notices.1_hour": "1 ሰዓት",
+  "chat.notices.6_hours": "6 ሰዓታት",
+  "chat.notices.24_hours": "24 ሰዓታት",
   "chat.notices.7_days": "7 ቀናት",
   "chat.notices.fading": "እየጠፋ",
   "chat.notices.scope_geo": "ጂኦ",
@@ -989,9 +1018,7 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "ብሉቱዝ ጠፍቷል · ሜሽ በWi-Fi ላይ ይሠራል",
   "mesh.banner.permission_needed": "የብሉቱዝ ፈቃድ ያስፈልጋል",
   "mesh.banner.blocked": "ብሉቱዝ ታግዷል · በቅንብሮች ውስጥ ፍቀድለት",
-  "mesh.banner.location_permission": "አቻዎችን ለማግኘት አካባቢ ያስፈልጋል",
   "mesh.banner.advertising_unsupported": "ይህ ስልክ ሌሎችን ማየት ይችላል ግን ራሱ አይታይም",
-  "mesh.banner.location_off_android": "አካባቢ ጠፍቷል · Android አቻዎችን ለማግኘት ይፈልገዋል",
   "mesh.banner.paused": "ሜሽ ቆሟል · አንተ ራቅ ብለሃል",
   "mesh.banner.location_off": "አካባቢ ጠፍቷል · የአካባቢ ሰርጦች በአቅራቢያ ብቻ ይደርሳሉ",
   "mesh.banner.battery_saver": "የባትሪ ቆጣቢ · ማሰሱ ቀንሷል",
@@ -1014,7 +1041,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "አስተካክል",
   "mesh.banner.hint.resume": "ሜሹን እንደገና ያስጀምራል",
   "mesh.banner.hint.enable_bluetooth": "Android ብሉቱዝን እንዲያበራ ይጠይቃል",
-  "mesh.banner.hint.location_settings": "የስርዓቱን የአካባቢ ቅንብሮች ይከፍታል",
   "mesh.banner.hint.app_settings": "የAirhop ፈቃዶችን በስርዓት ቅንብሮች ውስጥ ይከፍታል",
   "mesh.banner.hint.battery_settings": "የዚህን ስልክ የጀርባ እንቅስቃሴ ቅንብሮች ይከፍታል",
   "mesh.banner.hint.tor_settings": "የAirhopን የTor ቅንብሮች ይከፍታል",
@@ -1031,18 +1057,12 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "ብሉቱዝ ጠፍቷል · አይታሰስም",
   "mesh.radar.permission_needed": "የብሉቱዝ ፈቃድ ያስፈልጋል",
   "mesh.radar.blocked": "ብሉቱዝ ታግዷል",
-  "mesh.radar.location_permission": "የአካባቢ ፈቃድ ያስፈልጋል",
-  "mesh.radar.location_off": "አካባቢ ጠፍቷል · አይታሰስም",
   "mesh.radar.hint_rings": "ክቦቹ የBLE ምልክት ጥንካሬን ያሳያሉ እንጂ ርቀትን አይደለም",
   "mesh.radar.hint_checking": "ብሉቱዝና ፈቃዶች እየተመረመሩ ነው",
   "mesh.radar.hint_internet": "መልእክቶች አሁንም በኢንተርኔት ይተላለፋሉ",
   "mesh.radar.hint_turn_on": "አቻዎችን ለማግኘት ብሉቱዝን አብራ",
   "mesh.radar.hint_allow": "አቻዎችን ለማግኘት ብሉቱዝን ፍቀድ",
   "mesh.radar.hint_allow_settings": "አቻዎችን ለማግኘት በቅንብሮች ውስጥ ብሉቱዝን ፍቀድ",
-  "mesh.radar.hint_location_permission":
-    "Android 11 እና ከዚያ በታች በብሉቱዝ ለማሰስ አካባቢ ይፈልጋሉ",
-  "mesh.radar.hint_android_location":
-    "Android የብሉቱዝ ማሰሻ ውጤቶችን ለመመለስ አካባቢ በርቶ ይፈልጋል",
   "mesh.radar.signal_strong": "ጠንካራ",
   "mesh.radar.signal_medium": "መካከለኛ",
   "mesh.radar.signal_weak": "ደካማ",
@@ -1073,13 +1093,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "ቀጥተኛ መልእክት ላክ",
   "mesh.peer.message": "መልእክት",
   "mesh.peer.send_sats": "ecash ላክ",
-  "mesh.peer.amount_placeholder": "መጠን በsats",
-  "mesh.peer.amount_first": "ecash ላክ፤ መጀመሪያ መጠን አስገባ",
-  "mesh.peer.cancel_send": "ecash መላክን ሰርዝ",
   "mesh.peer.view_peer_online": "አቻ {name} ን ተመልከት፣ ኦንላይን",
   "mesh.peer.view_relay_online": "አቻ {name} ን ተመልከት፣ ኦንላይን፣ የማስተላለፊያ ኖድ",
   "mesh.peer.last_seen_at": "ለመጨረሻ ጊዜ የታየው {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} ላክ",
   "mesh.peer.direct": "ቀጥተኛ ግንኙነት",
   "mesh.peer.check_distance": "ርቀት መርምር",
   "mesh.peer.checking": "እየተመረመረ",
@@ -1204,7 +1220,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "የCashu ቶከን ለጥፍ። በመስመር ላይ ስትሆን ወዲያውኑ በሚንቱ ይመነዘራል፤ ከመስመር ውጭ ሲሆን ደግሞ ተከማችቶ ወደ መስመር ስትመለስ ከሚንቱ ጋር በራሱ ይረጋገጣል።",
   "wallet.receive.scan": "የecash QR ኮድ ቃኝ",
-  "wallet.receive.scan_short": "QR ቃኝ",
   "wallet.receive.receiving": "እየተቀበለ…",
   "wallet.receive.paste": "ከቅንጥብ ሰሌዳ ለጥፍ",
   "wallet.receive.trust_mint_body":
@@ -1220,7 +1235,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "npub1… ወይም የ64 ቁምፊ ሄክስ የNostr pubkey አስገባ።",
   "wallet.zap.sent": "Nutzap ተልኳል",
-  "wallet.zap.failed": "Zap አልተሳካም",
   "wallet.zap.body":
     "የNIP-61 nutzap መረጃ አሳትመው ከሆነ ecash ሌላ ሰው እንዳያወጣው በቁልፋቸው ይቆለፋል፤ መልሶም አይገኝም። ካላሳተሙ ደግሞ በምትኩ መልሶ ሊገኝ በሚችል ቶከን ይሄዳል። የትኛው እንደሆነ ይነገርሃል።",
   "wallet.zap.contact": "ለ{name} zap ላክ",
@@ -1792,9 +1806,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "ተመለስ",
-  "settings.coming_soon": "በቅርቡ ይመጣል",
   "settings.opens_externally": "{label}፣ ከመተግበሪያው ውጭ ይከፈታል",
-  "settings.peer_id": "የአቻ መለያ",
   "settings.share_peer_id": "የአቻ መለያህን አጋራ",
   "settings.share_id_short": "መለያ አጋራ",
   "settings.share_app": "የAirhop መተግበሪያውን አጋራ",
@@ -1834,7 +1846,6 @@ export const strings: Strings = {
   "settings.group.internet": "ኢንተርኔት",
   "settings.group.nearby": "በአቅራቢያ",
   "settings.group.sync": "ማመሳሰል",
-  "settings.group.features": "ባህሪያት",
   "settings.group.messages": "መልእክቶች",
   "settings.group.local": "አካባቢያዊ",
   "settings.group.media": "ሚዲያ",
@@ -1894,8 +1905,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "መላክን መመለስ",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "ቦርሳ",
   "settings.general.undo_a11y": "መላክን መመለስ፦ {value}",
   "settings.general.quality_a11y": "የመጫኛ ጥራትን ወደ {value} አዘጋጅ",
   "settings.general.undo_desc":
@@ -1914,13 +1923,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "በዝርዝርና በፍጥነት መካከል ሚዛን",
   "settings.general.quality_high": "ከፍተኛ",
   "settings.general.quality_high_desc": "በጣም ብዙ ዝርዝር ይይዛል",
-  "settings.general.feature_wallet_desc": "በሜሽ ላይ ከአቻ ወደ አቻ Cashu ecash ላክ",
-  "settings.general.feature_wallet_a11y": "ቦርሳ (ሁልጊዜ በርቷል)",
-  "settings.general.feature_ai_desc":
-    "በመሣሪያው ላይ የሚሠራ የግል ረዳት፤ ምንም የአውታረ መረብ ጥሪ የለም",
-  "settings.general.feature_feeds": "ምግቦች",
-  "settings.general.feature_feeds_desc":
-    "የBluesky እና የMastodon ምግቦችን አንብብና ለጥፍ",
   "settings.general.show_media": "ሚዲያን በራስ-ሰር አሳይ",
   "settings.general.show_media_desc":
     "ፎቶዎችና ቪዲዮዎች በውይይቱ ውስጥ ይታያሉ፣ ወይም ከአንድ ንክኪ በኋላ ይቀራሉ",

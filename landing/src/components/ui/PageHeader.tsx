@@ -27,8 +27,10 @@ export default function PageHeader({
         {T("common.back_to_home")}
       </Link>
 
-      <p className="label text-mute mt-6 text-[11px] font-semibold tracking-[0.2em]">{eyebrow}</p>
-      <h1 className="text-ink mt-3 text-3xl font-semibold tracking-tight">{title}</h1>
+      <p className="label text-secondary mt-6 text-[11px] font-semibold tracking-[0.2em]">
+        {eyebrow}
+      </p>
+      <h1 className="text-ink mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
       {meta ? <p className="text-secondary mt-2 text-sm">{meta}</p> : null}
     </header>
   );

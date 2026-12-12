@@ -2,8 +2,8 @@
 // frame, signing, packet IDs, the announce TLVs, and the fragment and UUID
 // constants.
 //
-// All of it is a wire contract shared with bitchat's BinaryProtocol.swift and
-// BinaryProtocol.kt, so it is pinned to the literal bytes PROTOCOLS.md gives
+// All of it is a wire contract shared with bitchat-ios and bitchat-android, so
+// it is pinned to the literal bytes PROTOCOLS.md gives
 // rather than to whatever the current code produces. A change here is a
 // protocol change and has to be deliberate: the same key must derive the same
 // peer ID on every app and every version, or identities move.
@@ -60,7 +60,7 @@ describe("peer ID derivation", () => {
 });
 
 // ---- Packet Header Byte Layout ----
-// PROTOCOLS.md section 2 / BinaryProtocol.swift:
+// PROTOCOLS.md section 2:
 //
 //   Fixed header (v2, 16 bytes):
 //   [0]      version = 2
@@ -134,7 +134,7 @@ describe("packet header byte layout (v2)", () => {
     expect(buf.slice(35, 99).every((b) => b === 0x5a)).toBe(true));
   // Core is 16 header + 8 senderID + 8 recipientID + 3 payload + 64 sig = 99,
   // and an ANNOUNCE goes out at exactly that: bitchat pads only Noise frames on
-  // the wire (BLEOutboundPacketPolicy.padsBLEFrame), because an announce's
+  // the wire, because an announce's
   // length reveals nothing its cleartext TLVs do not already publish. The
   // signing preimage is padded for every type, which is a separate thing and is
   // covered in packet-codec.test.ts.
@@ -158,7 +158,7 @@ describe("packet header byte layout (v2)", () => {
 });
 
 // ---- Flag Bit Values ----
-// Must match bitchat BinaryProtocol.Flags exactly.
+// Must match bitchat's exactly.
 
 describe("flag bit values", () => {
   test("HAS_RECIPIENT = 0x01", () => expect(Flags.HAS_RECIPIENT).toBe(0x01));
@@ -254,7 +254,7 @@ describe("signature coverage (relay TTL compat)", () => {
 });
 
 // ---- PacketID Derivation ----
-// Matches bitchat PacketIdUtil.swift / PacketIdUtil.kt:
+// Matches bitchat-ios and bitchat-android:
 //   SHA-256(type[1] | senderID[8] | timestamp_u64_BE[8] | payload)[0:16]
 
 describe("packet ID derivation (dedup and gossip sync key)", () => {
@@ -295,7 +295,8 @@ describe("packet ID derivation (dedup and gossip sync key)", () => {
 });
 
 // ---- ANNOUNCE TLV Format ----
-// ANNOUNCE payload uses 1-byte type + 1-byte length TLVs (Packets.swift format).
+// ANNOUNCE payload uses 1-byte type + 1-byte length TLVs, as bitchat writes
+// them.
 //   0x01 nickname, 0x02 noisePub (32 bytes), 0x03 signingPub (32 bytes)
 
 // Walk TLV payload and return map of type -> value bytes.

@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Fertig",
   "common.continue": "Weiter",
   "common.try_again": "Erneut versuchen",
+  "common.camera_failed": "Kamera konnte nicht geöffnet werden",
   "common.add": "Hinzufügen",
   "common.remove": "Entfernen",
   "common.delete": "Löschen",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Chats filtern",
   "chat.filter.all": "Alle",
   "chat.filter.unread": "Ungelesen",
+  "chat.filter.groups": "Gruppen",
   "chat.filter.verified": "Verifiziert",
   "chat.filter.nearby": "In der Nähe",
   "chat.filter.private": "Privat",
@@ -245,8 +247,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Gehe zum Mesh-Tab und tippe auf einen Peer, um eine verschlüsselte DM zu starten.",
   "chat.dm.contact_info": "Kontaktinfo",
+  "chat.group.info": "Gruppeninfo",
   "chat.dm.pin": "Chat anheften",
   "chat.dm.unpin": "Chat loslösen",
+  "chat.pin_limit": "Höchstens {max} Chats lassen sich anheften",
+  "chat.pin_limit_body": "Löse einen davon, um Platz zu schaffen.",
   "chat.dm.mute": "Chat stummschalten",
   "chat.dm.unmute": "Stummschaltung aufheben",
   "chat.dm.clear_body":
@@ -286,7 +291,7 @@ export const strings: Strings = {
   "chat.new.group": "Private Gruppe erstellen",
   "chat.new.group_label": "Private Gruppe",
   "chat.new.group_desc":
-    "Wähle bestimmte Personen. Bis zu 16. Bleibt auf Bluetooth.",
+    "Wähle bestimmte Personen. Bis zu 64. Über Bluetooth und, wenn es an ist, über das Internet.",
   "chat.new.place": "Zu einem Ort per Geohash",
   "chat.new.place_label": "Zu einem Ort",
   "chat.new.place_desc":
@@ -323,10 +328,10 @@ export const strings: Strings = {
     "Erreicht Mitglieder über Bluetooth und das Internet.",
   "chat.join.reach_mesh": "Bleibt in Bluetooth-Reichweite.",
   "chat.join.contact_card":
-    "Eine Kontaktkarte. Fügt die Person deinen Kontakten hinzu und öffnet den Chat.",
+    "Ein Kontaktcode. Fügt die Person deinen Kontakten hinzu und öffnet den Chat.",
   "chat.join.unverified": "Dieser Link konnte nicht überprüft werden",
   "chat.join.unverified_body":
-    "Die Kontaktkarte passt nicht zu ihren eigenen Schlüsseln und wurde deshalb nicht hinzugefügt. Bitte um eine neue.",
+    "Der Kontaktcode passt nicht zu seinen eigenen Schlüsseln und wurde deshalb nicht hinzugefügt. Bitte um einen neuen.",
   "chat.join.paste": "Aus Zwischenablage einfügen",
   "chat.join.join": "Beitreten",
   "chat.join.public_channel":
@@ -335,7 +340,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Direktnachricht mit {name}.",
   "chat.join.joined_as": "Beigetreten als {name}",
   "chat.join.name_clash_body":
-    "Du bist bereits in einem anderen {name}. Kanalnamen sind nur Bezeichnungen, deshalb hat diese Einladung ihren eigenen Kanal geöffnet, und der, in dem du warst, bleibt unberührt. Benenne einen von beiden in seiner Kanalinfo um.",
+    "Du bist bereits in einem anderen {name}. Kanalnamen sind nur Bezeichnungen, deshalb hat diese Einladung ihren eigenen Kanal geöffnet, und der, in dem du warst, bleibt unberührt.",
   "chat.join.paste_hint":
     "Ein Airhop-Link beginnt mit airhop://. Füge hier einen ein oder prüfe den, den ein angetippter Link eingetragen hat.",
   "chat.join.key_note":
@@ -440,7 +445,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Hat dich aus {name} entfernt",
   "chat.group.add_failed": "Hinzufügen nicht möglich",
   "chat.group.add_failed_body":
-    "Nichts hat sich geändert. Entweder ist die Person gerade nicht erreichbar, die Gruppe ist mit 16 voll, oder du bist nicht ihr Ersteller.",
+    "Nichts hat sich geändert. Entweder ist die Person gerade nicht erreichbar, die Gruppe ist mit 64 voll, oder du bist nicht ihr Ersteller.",
   "chat.group.remove_failed": "Entfernen nicht möglich",
   "chat.group.remove_failed_body":
     "Nichts hat sich geändert. Nur wer die Gruppe erstellt hat, kann ändern, wer darin ist.",
@@ -449,9 +454,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "Ende-zu-Ende-verschlüsselt. Nur Mitglieder können die Nachrichten lesen.",
   "chat.group.cap":
-    "Bis zu 16 Personen, von dir ausgewählt. Es gibt keinen Einladungslink, also tritt niemand bei, weil ihm einer weitergeleitet wurde.",
-  "chat.group.bluetooth":
-    "Nur Bluetooth. Mitglieder außer Reichweite erhalten Nachrichten, sobald sie zurück sind.",
+    "Bis zu 64 Personen, von dir ausgewählt. Es gibt keinen Einladungslink, also tritt niemand bei, weil ihm einer weitergeleitet wurde.",
+  "chat.group.reach":
+    "Mitglieder in Bluetooth-Reichweite erhalten Nachrichten direkt. Die anderen erhalten sie über das Internet, wenn es an ist, oder sobald sie wieder in Reichweite sind.",
   "chat.group.members_label": "Mitglieder",
   "chat.group.none_in_range":
     "Niemand ist in Reichweite. Mitglieder müssen in der Nähe sein, wenn du die Gruppe erstellst.",
@@ -521,7 +526,7 @@ export const strings: Strings = {
     "Teile deinen Kontakt, um in Kontakt zu bleiben, wenn eine oder einer von euch weiterzieht. Die Person erfährt dadurch deine dauerhafte Identität.",
   "chat.geo.card_sent": "Geteilt · warte auf ihren",
   "chat.thread.left_cell":
-    "Du hast dieses Gebiet verlassen, deshalb ist die Person hier nicht mehr erreichbar. Tauscht Codes, um überall weiterzuschreiben.",
+    "Du hast dieses Gebiet verlassen, deshalb ist die Person hier nicht mehr erreichbar. Tauscht Kontakte, um überall weiterzuschreiben.",
   "chat.thread.no_route":
     "Gerade nicht erreichbar. Die Nachricht geht raus, sobald eine Route verfügbar ist.",
   "chat.thread.empty": "Noch keine Nachrichten",
@@ -571,11 +576,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} erwähnen",
   "chat.thread.someone_talking": "{hold}. {name} spricht gerade.",
   "chat.thread.attach_note":
-    "Dateien gehen nur in Bluetooth-Reichweite raus. Text und Zahlungen erreichen Internetkontakte, Anhänge nicht.",
+    "Videos und Dateien gehen nur in Bluetooth-Reichweite raus. Fotos und Sprachnachrichten erreichen Internetkontakte auch, solange du online bist.",
   "chat.thread.media_securing":
     "Die Verschlüsselung mit der Person wird noch eingerichtet. Versuche es gleich noch einmal.",
   "chat.thread.media_unsupported":
     "Die App der Person kann keine verschlüsselten Fotos oder Sprachnotizen empfangen, deshalb wurde das nicht gesendet.",
+  "chat.thread.media_tor":
+    "Fotos und Sprachnachrichten gehen nicht übers Internet, solange Tor an ist.",
   "chat.thread.message_peer": "{name} schreiben",
   "chat.thread.send": "Nachricht senden",
   "chat.thread.group": "Gruppe",
@@ -604,6 +611,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Doppelt tippen und halten für weitere Optionen",
   "chat.bubble.more_options": "Weitere Optionen",
   "chat.bubble.open_link": "{link} öffnen",
+  "chat.bubble.link_confirm_body":
+    "Öffnet sich in deinem Browser, außerhalb von Airhop. Die Website kann deine IP-Adresse sehen.",
+  "chat.bubble.link_confirm_open": "Öffnen",
   "chat.bubble.status_delivered": "Zugestellt",
   "chat.bubble.status_read": "Gelesen",
   "chat.bubble.failed_retry": "Senden fehlgeschlagen. Zum Wiederholen tippen.",
@@ -627,6 +637,21 @@ export const strings: Strings = {
   "chat.action.forward": "Weiterleiten",
   "chat.action.select": "Auswählen",
   "chat.select.cancel": "Auswahl aufheben",
+  "chat.action.reply": "Antworten",
+  "chat.action.react": "Mit {emoji} reagieren",
+  "chat.reply.replying_to": "Antwort an {name}",
+  "chat.reply.cancel": "Antwort verwerfen",
+  "chat.reply.a11y": "Antwort an {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Zitierte Nachricht anzeigen",
+  "chat.reaction.chip": "Reaktion {emoji}",
+  "chat.preview.reaction": "Hat mit {emoji} reagiert",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "Aus bitchat geteilt. Airhop kann es nicht öffnen.",
+  "chat.remote_media.tap_load": "Tippen zum Laden",
+  "chat.remote_media.loading": "Wird geladen…",
+  "chat.remote_media.failed": "Laden fehlgeschlagen. Zum Wiederholen tippen.",
+  "chat.remote_media.internet_off": "Internet ist aus",
+  "chat.remote_media.tor_paused": "Pausiert, solange Tor an ist",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -745,6 +770,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 Sekunden vor",
   "chat.media.image": "Bild",
   "chat.media.tap_load_photo": "Tippen, um das Foto zu laden",
+  "chat.media.tap_load_voice": "Tippen, um die Sprachnotiz zu laden",
   "chat.media.open_document": "{name} öffnen",
   "chat.media.document": "Dokument",
   "chat.media.tap_load_video": "Tippen, um das Video zu laden",
@@ -767,6 +793,12 @@ export const strings: Strings = {
     "Ein gesendeter Anhang ist signiert, aber nicht verschlüsselt. In einen privaten Kanal geschickt läge er also offen, während der Text hier verschlüsselt bleibt.",
   "media.blocked.private_group":
     "Ein gesendeter Anhang ist signiert, aber nicht verschlüsselt. In eine private Gruppe geschickt läge er also offen, während der Text hier verschlüsselt bleibt.",
+  "media.blocked.group_voice":
+    "Live-Sprache erreicht Gruppenmitglieder in Bluetooth-Reichweite. Gerade ist niemand aus dieser Gruppe in Reichweite. Eine Sprachnachricht an eine Gruppe braucht das Internet.",
+  "media.blocked.group_voice_tor":
+    "Live-Sprache erreicht Gruppenmitglieder in Bluetooth-Reichweite. Gerade ist niemand aus dieser Gruppe in Reichweite. Eine Sprachnachricht geht nicht übers Internet, solange Tor an ist.",
+  "media.blocked.group_voice_off":
+    "Sprechen in einer Gruppe nutzt Live-Sprache, und die ist aus. Schalte sie in den Einstellungen ein, um Mitglieder in Bluetooth-Reichweite zu erreichen.",
   "media.blocked.location_channel":
     "Ein Standortkanal erreicht Menschen über das Internet, und Fotos, Dateien und Sprachnotizen laufen über Bluetooth, würden also nie ankommen.",
 
@@ -829,7 +861,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Mikrofon",
   "chat.live_video.no_sound": "Kein Ton",
   "chat.live_video.flip": "Kamera wechseln",
-  "chat.live_video.camera_failed": "Kamera konnte nicht geöffnet werden",
   "chat.live_video.camera_lost":
     "Die Kamera wurde beendet, daher ist der Stream vorbei",
   "chat.live_video.failed": "Live gehen fehlgeschlagen",
@@ -878,15 +909,13 @@ export const strings: Strings = {
     "Du hast diese Zahlung in deine Wallet zurückgeholt, sie wird also nicht zugestellt",
   "chat.info.about": "Info",
   "chat.info.group_desc":
-    "Eine private Gruppe. Nur die Mitglieder, die der Ersteller hinzugefügt hat, können mitlesen, und sie bleibt auf Bluetooth.",
+    "Eine private Gruppe. Nur ihre Mitglieder können mitlesen, über Bluetooth oder das Internet.",
   "chat.info.teleported_desc":
     "Ein öffentlicher Standortkanal für diese Geohash-Zelle. Alle in der Zelle, ob auf Airhop oder bitchat, teilen ihn über das Internet. Du bist teleportiert, nicht wirklich hier.",
   "chat.info.custom_desc":
     "Ein eigener Kanal. Alle, die den Namen kennen, können von jedem Airhop- oder bitchat-Gerät beitreten.",
   "chat.info.private_e2ee": "Privat · Ende-zu-Ende-verschlüsselt",
   "chat.info.public_plain": "Öffentlich · unverschlüsselt",
-  "chat.info.group_privacy":
-    "Nur die unten gezeigten Mitglieder können diese Gruppe lesen. Nachrichten bleiben auf Bluetooth, deshalb erhalten Mitglieder außer Reichweite sie, sobald sie zurück sind.",
   "chat.info.teleport_privacy":
     "Ein Ort, zu dem du teleportiert bist. Er erreicht alle in dieser Zelle über das Internet und niemanden in Bluetooth-Reichweite.",
   "chat.info.location_off_privacy":
@@ -955,7 +984,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "Peer-ID",
   "chat.contact.rename": "Umbenennen",
   "chat.contact.rename_needs_contact":
-    "Du kannst Personen umbenennen, deren Schlüssel du hast. Tauscht zuerst Kontaktkarten, dann wird daraus ein Name, den nur du siehst.",
+    "Du kannst Personen umbenennen, deren Schlüssel du hast. Tauscht zuerst Kontakte, dann wird daraus ein Name, den nur du siehst.",
   "chat.contact.rename_needs_keys":
     "Für diesen Kontakt gibt es noch keine Schlüssel. Schreibe der Person oder scanne ihren Code, dann kannst du ihr einen Namen geben, den nur du siehst.",
   "chat.contact.renamed_by_you": "Dein Name für sie",
@@ -993,8 +1022,9 @@ export const strings: Strings = {
     "Alle, die ihn haben, werden gebeten, ihn zu entfernen. Das lässt sich nicht rückgängig machen.",
   "chat.notices.permanent": "Dauerhaft",
   "chat.notices.fades_soon": "verblasst bald",
-  "chat.notices.1_day": "1 Tag",
-  "chat.notices.3_days": "3 Tage",
+  "chat.notices.1_hour": "1 Stunde",
+  "chat.notices.6_hours": "6 Stunden",
+  "chat.notices.24_hours": "24 Stunden",
   "chat.notices.7_days": "7 Tage",
   "chat.notices.fading": "verblasst",
   "chat.notices.scope_geo": "Geo",
@@ -1084,11 +1114,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "Bluetooth aus · Mesh läuft über WLAN",
   "mesh.banner.permission_needed": "Bluetooth-Berechtigung nötig",
   "mesh.banner.blocked": "Bluetooth blockiert · in den Einstellungen erlauben",
-  "mesh.banner.location_permission": "Standort nötig, um Peers zu finden",
   "mesh.banner.advertising_unsupported":
     "Dieses Telefon sieht andere, kann aber nicht gefunden werden",
-  "mesh.banner.location_off_android":
-    "Standort aus · Android braucht ihn, um Peers zu finden",
   "mesh.banner.paused": "Mesh pausiert · du bist abwesend",
   "mesh.banner.location_off": "Standort aus · Standortkanäle nur in der Nähe",
   "mesh.banner.battery_saver": "Energiesparmodus · seltenere Suche",
@@ -1117,8 +1144,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "Startet das Mesh wieder",
   "mesh.banner.hint.enable_bluetooth":
     "Bittet Android, Bluetooth einzuschalten",
-  "mesh.banner.hint.location_settings":
-    "Öffnet die Standorteinstellungen des Systems",
   "mesh.banner.hint.app_settings":
     "Öffnet die Berechtigungen von Airhop in den Systemeinstellungen",
   "mesh.banner.hint.battery_settings":
@@ -1137,8 +1162,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth aus · keine Suche",
   "mesh.radar.permission_needed": "Bluetooth-Berechtigung nötig",
   "mesh.radar.blocked": "Bluetooth blockiert",
-  "mesh.radar.location_permission": "Standortberechtigung nötig",
-  "mesh.radar.location_off": "Standort aus · keine Suche",
   "mesh.radar.hint_rings":
     "Die Ringe zeigen die BLE-Signalstärke, nicht die Entfernung",
   "mesh.radar.hint_checking": "Bluetooth und Berechtigungen werden geprüft",
@@ -1147,10 +1170,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Erlaube Bluetooth, um Peers zu finden",
   "mesh.radar.hint_allow_settings":
     "Erlaube Bluetooth in den Einstellungen, um Peers zu finden",
-  "mesh.radar.hint_location_permission":
-    "Android 11 und älter brauchen den Standort, um über Bluetooth zu suchen",
-  "mesh.radar.hint_android_location":
-    "Android braucht den Standort eingeschaltet, um Bluetooth-Suchergebnisse zu liefern",
   "mesh.radar.signal_strong": "Stark",
   "mesh.radar.signal_medium": "Mittel",
   "mesh.radar.signal_weak": "Schwach",
@@ -1185,13 +1204,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Eine Direktnachricht senden",
   "mesh.peer.message": "Nachricht",
   "mesh.peer.send_sats": "Ecash senden",
-  "mesh.peer.amount_placeholder": "Betrag in Sats",
-  "mesh.peer.amount_first": "Ecash senden, gib zuerst einen Betrag ein",
-  "mesh.peer.cancel_send": "Ecash-Senden abbrechen",
   "mesh.peer.view_peer_online": "Peer {name} ansehen, online",
   "mesh.peer.view_relay_online": "Peer {name} ansehen, online, Relay-Knoten",
   "mesh.peer.last_seen_at": "Zuletzt gesehen {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} senden",
   "mesh.peer.direct": "Direktverbindung",
   "mesh.peer.check_distance": "Entfernung prüfen",
   "mesh.peer.checking": "Wird geprüft",
@@ -1323,7 +1338,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Füge einen Cashu-Token ein. Online wird er sofort beim Mint eingelöst; offline wird er gespeichert und automatisch mit dem Mint bestätigt, sobald du wieder online bist.",
   "wallet.receive.scan": "Einen Ecash-QR-Code scannen",
-  "wallet.receive.scan_short": "QR scannen",
   "wallet.receive.receiving": "Wird empfangen…",
   "wallet.receive.paste": "Aus Zwischenablage einfügen",
   "wallet.receive.trust_mint_body":
@@ -1340,7 +1354,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Gib einen npub1… oder einen 64-stelligen Nostr-Pubkey in Hex ein.",
   "wallet.zap.sent": "Nutzap gesendet",
-  "wallet.zap.failed": "Zap fehlgeschlagen",
   "wallet.zap.body":
     "Wenn die Person NIP-61-Nutzap-Infos veröffentlicht, wird das Ecash an ihren Schlüssel gebunden, sodass es niemand sonst ausgeben kann und es sich nicht zurückholen lässt. Andernfalls geht es als zurückholbarer Token raus. Du erfährst, was davon passiert ist.",
   "wallet.zap.contact": "{name} zappen",
@@ -1977,9 +1990,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Zurück",
-  "settings.coming_soon": "Bald verfügbar",
   "settings.opens_externally": "{label}, öffnet außerhalb der App",
-  "settings.peer_id": "Peer-ID",
   "settings.share_peer_id": "Deine Peer-ID teilen",
   "settings.share_id_short": "ID teilen",
   "settings.share_app": "Die Airhop-App teilen",
@@ -2023,7 +2034,6 @@ export const strings: Strings = {
   "settings.group.internet": "Internet",
   "settings.group.nearby": "In der Nähe",
   "settings.group.sync": "Sync",
-  "settings.group.features": "Funktionen",
   "settings.group.messages": "Nachrichten",
   "settings.group.local": "Lokal",
   "settings.group.media": "Medien",
@@ -2090,8 +2100,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Senden rückgängig",
-  "settings.general.feature_ai": "KI",
-  "settings.general.feature_wallet": "Wallet",
   "settings.general.undo_a11y": "Senden rückgängig: {value}",
   "settings.general.quality_a11y": "Upload-Qualität auf {value} setzen",
   "settings.general.undo_desc":
@@ -2111,14 +2119,6 @@ export const strings: Strings = {
     "Ausgewogen zwischen Detail und Tempo",
   "settings.general.quality_high": "Hoch",
   "settings.general.quality_high_desc": "Behält die meisten Details",
-  "settings.general.feature_wallet_desc":
-    "Cashu-Ecash direkt zwischen Geräten über das Mesh senden",
-  "settings.general.feature_wallet_a11y": "Wallet (immer an)",
-  "settings.general.feature_ai_desc":
-    "Privater Assistent auf dem Gerät, ohne Netzwerkaufrufe",
-  "settings.general.feature_feeds": "Feeds",
-  "settings.general.feature_feeds_desc":
-    "Bluesky- und Mastodon-Feeds lesen und darin posten",
   "settings.general.show_media": "Medien automatisch anzeigen",
   "settings.general.show_media_desc":
     "Fotos und Videos erscheinen im Chat, oder bleiben hinter einem Tippen",

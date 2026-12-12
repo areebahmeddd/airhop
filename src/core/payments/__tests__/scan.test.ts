@@ -75,6 +75,17 @@ describe("readScan for an invoice", () => {
     expect(bareInvoice("lntbs500n1pjqxyz")).toBe("lntbs500n1pjqxyz");
   });
 
+  it("reads the invoice out of a unified QR", () => {
+    const address = "bitcoin:BC1QXYZ?amount=0.00001";
+    expect(bareInvoice(`${address}&lightning=LNBC500N1PJQXYZ`)).toBe(
+      "lnbc500n1pjqxyz",
+    );
+    expect(readScan(`${address}&LIGHTNING=LNBC500N1PJQXYZ`, "any")).toBe(
+      "lnbc500n1pjqxyz",
+    );
+    expect(bareInvoice(`${address}&label=shop`)).toBeNull();
+  });
+
   it("refuses a token when it was asked for an invoice", () => {
     const token = buildToken(MINT, [proof(4, 1)]);
     expect(readScan(token, "invoice")).toBeNull();

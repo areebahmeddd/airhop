@@ -1,7 +1,8 @@
 // Channel list screen, in two sections: Default channels (bitchat-compatible,
-// cannot be left) and Your channels (channels you created or joined, and
-// private groups). Tap a row to open its thread; swipe or long-press it for
-// More: info, mute and clear, plus pin and Leave for Your channels.
+// cannot be left) and Your channels (channels you created or joined). Private
+// groups are listed under Direct (utils/chat-list). Tap a row to open its
+// thread; swipe or long-press it for More: info, mute and clear, plus pin and
+// Leave for Your channels.
 //
 // Creating a channel lives in start-new-sheet, not here: the header "+" is on
 // both Chats sub-tabs, so app.tsx mounts the chooser alongside this list.
@@ -24,12 +25,12 @@ import { getMeshService } from "@services/mesh-service";
 import { showAlert } from "@store/alert-store";
 import { useChatStore } from "@store/chat-store";
 import { loadDraft } from "@store/composer-drafts";
-import { useGroupStore } from "@store/group-store";
-import { isPerson, usePeerStore } from "@store/peer-store";
+import { countReachablePeers, usePeerStore } from "@store/peer-store";
 import { placeNameKey, usePlaceNamesStore } from "@store/place-names-store";
 import { useSettingsStore } from "@store/settings-store";
 import BottomSheet from "@ui/components/bottom-sheet";
 import EmptyState from "@ui/components/empty-state";
+import UnreadBadge from "@ui/components/unread-badge";
 import UpperText from "@ui/components/upper-text";
 import { usePullRefreshColors } from "@ui/hooks/use-pull-refresh";
 import {
@@ -37,7 +38,6 @@ import {
   FontSize,
   FontWeight,
   LONG_PRESS_MS,
-  MaxFontScale,
   MIN_TOUCH,
   Radius,
   Spacing,
@@ -46,13 +46,15 @@ import {
 } from "@ui/theme";
 import { isManualGeoChannel, manualGeohashOf } from "@utils/channel-key";
 import { channelMatches, type ChannelFilter } from "@utils/chat-filter";
+import { chatListOf, MAX_PINNED_PER_LIST } from "@utils/chat-list";
 import { sortConversationsByActivity } from "@utils/conversation-order";
-import { formatListTimestamp } from "@utils/format";
+import { formatListTimestamp, formatNumber } from "@utils/format";
 import {
   messageRetentionWindowMs,
   withoutExpiredInAll,
 } from "@utils/message-expiry";
 import { messagePreviewText } from "@utils/message-preview";
+import { previewRow } from "@utils/thread-interactions";
 import { sumUnread } from "@utils/unread";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -92,6 +94,9 @@ let persistedCollapsedSections = new Set<string>();
 // text ("DEFAULT CHANNELS", "#bluetooth") lines up and cannot drift apart.
 const ROW_INSET = Spacing.base;
 
+// The leading glyph of a row in the More sheet.
+const MORE_ICON_SIZE = 18;
+
 // ---- Types ----
 
 interface ChannelSection {
@@ -108,15 +113,9 @@ interface Props {
 
 // Human-readable label for a channel key, for dialogs and sheet headers that
 // would otherwise print the raw store key. Named channels (#city) already read
-// fine; groups and teleported cells are keyed group:<id> / geohash:<gh>, so
-// show the group's name or #<geohash> instead.
+// fine; a teleported cell is keyed geohash:<gh>, so show #<geohash> instead.
 function channelLabel(channel: string): string {
   if (isManualGeoChannel(channel)) return `#${manualGeohashOf(channel)}`;
-  if (channel.startsWith("group:")) {
-    return (
-      useGroupStore.getState().nameForChannel(channel) ?? t("chat.group_badge")
-    );
-  }
   return channel;
 }
 
@@ -168,12 +167,19 @@ export default function ChannelList({
   );
   // Live BLE peer count. This is the right number ONLY for #bluetooth, the
   // local-mesh channel; the geohash channels are populated over Nostr, not BLE.
-  // People in the room: a relay node carries it but posts nothing.
-  const peerCount = usePeerStore((s) => {
-    let people = 0;
-    for (const peer of s.peers.values()) if (isPerson(peer)) people++;
-    return people;
-  });
+  // People still reachable, as the thread header counts them: a peer who
+  // walked off without a LEAVE stays in the store until something evicts it.
+  // Ticked like the header, since presence lapses without a store change.
+  const peers = usePeerStore((s) => s.peers);
+  const [presenceClock, setPresenceClock] = useState(Date.now);
+  useEffect(() => {
+    const id = setInterval(() => setPresenceClock(Date.now()), 30_000);
+    return () => clearInterval(id);
+  }, []);
+  const peerCount = useMemo(
+    () => countReachablePeers(peers, presenceClock),
+    [peers, presenceClock],
+  );
   // Live participant count per geohash channel, from Nostr presence + recent
   // posts in the cell (kind 20000/20001), polled since it updates off a network
   // subscription rather than a store. #bluetooth is absent here: it is BLE-only
@@ -251,32 +257,24 @@ export default function ChannelList({
 
   // ---- Derived channel lists ----
 
-  // A group is private by construction; a channel is private when it carries
-  // a key, which is what separates an invite-only room from a public one.
-  const kept = channels.filter((c) =>
-    channelMatches(c, filter, {
-      unreadCount: (channel) => unreadCounts[channel] ?? 0,
-      isPrivate: (channel) =>
-        channel.startsWith("group:") || channelKeys[channel] !== undefined,
-    }),
+  // A channel is private when it carries a key, which is what separates an
+  // invite-only room from a public one.
+  const roomChannels = channels.filter(
+    (c) =>
+      chatListOf(c) === "channels" &&
+      channelMatches(c, filter, {
+        unreadCount: (channel) => unreadCounts[channel] ?? 0,
+        isPrivate: (channel) => channelKeys[channel] !== undefined,
+      }),
   );
-  // Public channels only (exclude dm: and group: prefixed channels).
-  const publicChannels = kept.filter(
-    (c) => !c.startsWith("dm:") && !c.startsWith("group:"),
-  );
-  // Private groups the user belongs to, keyed as group:<id>.
-  const groupChannels = kept.filter((c) => c.startsWith("group:"));
-  const defaultChannels = publicChannels.filter((c) =>
+  const defaultChannels = roomChannels.filter((c) =>
     DEFAULT_CHANNEL_NAMES.has(c),
   );
-  // Your channels: user-created channels and private groups, pinned
-  // first, then most recent activity first. Default channels keep their curated
-  // protocol order (below) and are deliberately not reordered by activity.
+  // Your channels: created or joined, pinned first, then most recent activity
+  // first. Default channels keep their curated protocol order (below) and are
+  // deliberately not reordered by activity.
   const ownChannels = sortConversationsByActivity(
-    [
-      ...publicChannels.filter((c) => !DEFAULT_CHANNEL_NAMES.has(c)),
-      ...groupChannels,
-    ],
+    roomChannels.filter((c) => !DEFAULT_CHANNEL_NAMES.has(c)),
     shownMessages,
     pinnedChannels,
   );
@@ -376,7 +374,8 @@ export default function ChannelList({
     isYourChannel: boolean,
   ): React.JSX.Element {
     const msgs = shownMessages[item] ?? [];
-    const last = msgs[msgs.length - 1];
+    // A reaction taken back is not news, so the row reads what came before it.
+    const last = previewRow(msgs);
     // One line, as a preview is: newlines and runs of spaces collapse.
     const draft = loadDraft(item).replace(/\s+/g, " ").trim();
     const unread = unreadCounts[item] ?? 0;
@@ -409,13 +408,9 @@ export default function ChannelList({
     // active in its cell over Nostr. The BLE count on a geo channel would read
     // "0 nearby" while a city's worth of people are on it over the internet.
     const isGeo = isGeoChannel(item);
-    const isGroup = item.startsWith("group:");
-    const groupName = isGroup
-      ? useGroupStore.getState().nameForChannel(item)
-      : undefined;
     // Others only. "Nearby" and "active" say who else can hear you, as the
     // Mesh tab and bitchat count them; alone, the row says so rather than
-    // "1 nearby". Rosters (groups, a private channel's members) count you.
+    // "1 nearby".
     const presenceCount = isGeo ? (geoCounts[item] ?? 0) : peerCount;
     const presenceText =
       presenceCount === 0
@@ -434,9 +429,7 @@ export default function ChannelList({
     // so a screen reader hears the unread count, last speaker, muted state and
     // time too.
     const rowLabel = [
-      isGroup
-        ? t("chat.a11y.group", { name: groupName ?? t("chat.group_badge") })
-        : t("chat.a11y.channel", { name: channelLabel(item) }),
+      t("chat.a11y.channel", { name: channelLabel(item) }),
       unread > 0 ? tPlural("chat.a11y.unread", unread) : null,
       isMuted ? t("chat.a11y.muted") : null,
       isPinned ? t("chat.a11y.pinned") : null,
@@ -476,22 +469,13 @@ export default function ChannelList({
           {/* Head line: channel name + timestamp + pin indicator */}
           <View style={styles.channelRowHead}>
             <View style={styles.channelNameGroup}>
-              {isGroup && (
-                <Feather name="users" size={13} color={Colors.textMuted} />
-              )}
               {isManualGeo && (
                 <Feather name="map-pin" size={13} color={Colors.textMuted} />
               )}
-              {isGroup ? (
-                <Text style={styles.channelName} numberOfLines={1}>
-                  {groupName ?? t("chat.group_badge")}
-                </Text>
-              ) : (
-                <Text style={styles.channelName} numberOfLines={1}>
-                  <Text style={styles.channelHash}>#</Text>
-                  {isManualGeo ? manualGh : item.replace(/^#/, "")}
-                </Text>
-              )}
+              <Text style={styles.channelName} numberOfLines={1}>
+                <Text style={styles.channelHash}>#</Text>
+                {isManualGeo ? manualGh : item.replace(/^#/, "")}
+              </Text>
             </View>
             <View style={styles.channelRowMeta}>
               {last && <Text style={styles.channelTimestamp}>{timeLabel}</Text>}
@@ -550,13 +534,7 @@ export default function ChannelList({
                 {T("chat.no_messages")}
               </Text>
             )}
-            {unread > 0 && (
-              <View style={styles.channelUnreadBadge}>
-                <Text style={styles.channelUnreadBadgeText}>
-                  {unread > 99 ? "99+" : unread}
-                </Text>
-              </View>
-            )}
+            {unread > 0 && <UnreadBadge count={unread} muted={isMuted} />}
           </View>
         </View>
       </Pressable>
@@ -635,18 +613,11 @@ export default function ChannelList({
             >
               <UpperText style={styles.sectionTitle}>{section.title}</UpperText>
               {section.unread > 0 && (
-                <View
+                <UnreadBadge
+                  count={section.unread}
+                  variant="compact"
                   style={styles.sectionBadge}
-                  importantForAccessibility="no-hide-descendants"
-                  accessibilityElementsHidden
-                >
-                  <Text
-                    style={styles.sectionBadgeText}
-                    maxFontSizeMultiplier={MaxFontScale.badge}
-                  >
-                    {section.unread > 99 ? "99+" : section.unread}
-                  </Text>
-                </View>
+                />
               )}
               <View style={styles.sectionHeaderSpacer} />
               <View style={styles.trailingIconBtn}>
@@ -743,7 +714,11 @@ export default function ChannelList({
                 }}
                 accessibilityRole="button"
               >
-                <Feather name="info" size={18} color={Colors.textSecondary} />
+                <Feather
+                  name="info"
+                  size={MORE_ICON_SIZE}
+                  color={Colors.textSecondary}
+                />
                 <Text style={styles.moreRowText}>
                   {T("chat.channels.info")}
                 </Text>
@@ -758,8 +733,15 @@ export default function ChannelList({
                       pressed && styles.rowPressed,
                     ]}
                     onPress={() => {
-                      togglePinChannel(moreOptionsChannel);
                       setMoreOptionsChannel(null);
+                      if (!togglePinChannel(moreOptionsChannel)) {
+                        showAlert(
+                          t("chat.pin_limit", {
+                            max: formatNumber(MAX_PINNED_PER_LIST),
+                          }),
+                          t("chat.pin_limit_body"),
+                        );
+                      }
                     }}
                     accessibilityRole="button"
                   >
@@ -769,7 +751,7 @@ export default function ChannelList({
                           ? "pin-off"
                           : "pin"
                       }
-                      size={18}
+                      size={MORE_ICON_SIZE}
                       color={Colors.textSecondary}
                     />
                     <Text style={styles.moreRowText}>
@@ -796,7 +778,7 @@ export default function ChannelList({
                       ? "bell"
                       : "bell-off"
                   }
-                  size={18}
+                  size={MORE_ICON_SIZE}
                   color={Colors.textSecondary}
                 />
                 <Text style={styles.moreRowText}>
@@ -817,7 +799,7 @@ export default function ChannelList({
               >
                 <Feather
                   name="x-circle"
-                  size={18}
+                  size={MORE_ICON_SIZE}
                   color={Colors.textSecondary}
                 />
                 <Text style={styles.moreRowText}>
@@ -838,7 +820,11 @@ export default function ChannelList({
                   onPress={() => handleLeaveChannel(moreOptionsChannel)}
                   accessibilityRole="button"
                 >
-                  <Feather name="log-out" size={18} color={Colors.danger} />
+                  <Feather
+                    name="log-out"
+                    size={MORE_ICON_SIZE}
+                    color={Colors.danger}
+                  />
                   <Text style={[styles.moreRowText, styles.moreRowTextDanger]}>
                     {T("chat.channels.leave")}
                   </Text>
@@ -889,20 +875,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       flex: 1,
     },
     sectionBadge: {
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      minWidth: 16,
-      height: 16,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: Spacing.xs,
       marginStart: Spacing.xs,
-    },
-    sectionBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-      fontVariant: ["tabular-nums"],
     },
     trailingIconBtn: {
       width: 20,
@@ -988,24 +961,11 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.textMuted,
       fontStyle: "italic",
     },
-    channelUnreadBadge: {
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      minWidth: 18,
-      height: 18,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: 5,
-    },
-    channelUnreadBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-      fontVariant: ["tabular-nums"],
-    },
+    // A channel row has no leading glyph, so its text starts at the padding.
     separator: {
       height: StyleSheet.hairlineWidth,
       backgroundColor: Colors.border,
+      marginStart: ROW_INSET,
     },
     swipeActions: {
       flexDirection: "row",
@@ -1043,7 +1003,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     moreDivider: {
       height: StyleSheet.hairlineWidth,
       backgroundColor: Colors.border,
-      marginStart: Spacing.base,
+      // Where the label starts: the row's padding, icon and gap.
+      marginStart: Spacing.base + MORE_ICON_SIZE + Spacing.md,
     },
     moreRowText: {
       fontSize: FontSize.base,

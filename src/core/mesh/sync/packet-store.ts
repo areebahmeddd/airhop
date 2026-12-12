@@ -35,6 +35,22 @@ export class PacketStore {
     }
   }
 
+  // The same packet again under its ID, perhaps in another wire form. It
+  // keeps its place in the age order, and the smaller form, so a re-wrapped
+  // copy can neither grow what it costs nor renew it as the newest.
+  insertOnce(key: string, packet: Packet): void {
+    const held = this.packets.get(key);
+    if (held === undefined) {
+      this.insert(key, packet);
+      return;
+    }
+    const cost = retainedBytes(packet);
+    const heldCost = retainedBytes(held);
+    if (cost >= heldCost) return;
+    this.packets.set(key, packet);
+    this.bytes -= heldCost - cost;
+  }
+
   get(key: string): Packet | undefined {
     return this.packets.get(key);
   }

@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "返回首頁",
   "common.last_updated": "最後更新：{date}",
+  "common.swipe": "滑動查看",
 
   "nav.aria": "主導覽",
   "nav.home": "Airhop 首頁",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "架構",
-  "footer.link.blogs": "部落格",
+  "footer.link.brand": "品牌資源",
   "footer.link.faq": "常見問題",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -63,21 +64,18 @@ const strings: Strings = {
   "home.about.link.mesh": "Bluetooth Low Energy 網狀網路",
   "home.about.link.wire_protocol": "傳輸協定",
   "home.about.body.built":
-    "Airhop 是一款給 iOS 與 Android 的開源應用程式，透過 {mesh} 提供私密的點對點通訊。它建立在 {bitchat} 的基礎之上，沿用其 {wire_protocol} 與安全模型，並在此之上加入離線 {ecash} 支付與離線 AI。它在完全沒有網路的情況下也能運作，訊息會在附近的裝置之間自動轉送（室內每跳約 30 到 50 公尺，空曠處更遠），最多 7 跳。",
+    "Airhop 是一款給 iOS 與 Android 的開源應用程式，透過 {mesh} 提供私密的點對點通訊。它建立在 {bitchat} 的基礎之上，沿用其 {wire_protocol} 與安全模型。它在完全沒有網路的情況下也能運作，訊息會在附近的裝置之間自動轉送（室內每跳約 30 到 50 公尺，空曠處更遠），最多 7 跳。",
   "home.about.body.identity":
-    "你的身分是一組在本機產生的 {ed25519} 金鑰，保存在 {ios_keychain} 或 {android_keystore} 之中。沒有帳號，沒有註冊，也沒有任何東西會接觸伺服器，也就是說它可以當作一次性應用程式使用，刪除後不會留下任何指向你的線索。",
+    "你的身分是一組在本機產生的 {ed25519} 金鑰，保存在 {ios_keychain} 或 {android_keystore} 之中。沒有帳號，沒有註冊，也沒有任何東西會接觸伺服器，也就是說刪除應用程式後，不會留下任何指向你的線索。",
   "home.about.body.crypto":
-    "每個工作階段都使用 {noise} 協定完成經過驗證的交握。Airhop 手機之間的即時私訊使用 {ratchet} 演算法，也就是說即使金鑰日後外洩，也無法開啟已傳送的訊息。緊急抹除會在數秒內銷毀所有金鑰與訊息。",
+    "每個工作階段都使用 {noise} 協定完成經過驗證的交握。即時私訊使用 {ratchet} 演算法，也就是說即使金鑰日後外洩，也無法開啟已傳送的訊息。緊急抹除會在數秒內銷毀所有金鑰與訊息。",
   "home.about.body.internet":
     "當你和聯絡人都超出 Bluetooth 範圍時，{nostr} 中繼會作為透過網際網路的橋樑，使用 {nip17} 形式包裝的私訊，因此只要你們雙方都在線上，網狀網路就能延伸到全世界。{tor} 支援在 iOS 與 Android 上皆可使用，透過 {arti} 實作，並為封鎖 Tor 的網路提供 {obfs4}、{snowflake} 與 {webtunnel} 橋接。",
   "home.about.optional.title": "Airhop 提供了一些可以自行開啟的功能：",
   "home.about.optional.payments.label": "離線支付：",
-  "home.about.optional.payments.body": "使用 {cashu} 協定在網狀網路上收付款項（僅限 Bitcoin）。",
-  "home.about.optional.ai.label": "離線 AI：",
-  "home.about.optional.ai.body":
-    "一個在本機運作的小型 AI 助理，可以回答重要問題。所有處理與資料都留在你的裝置上。",
+  "home.about.optional.payments.body": "使用 {cashu} {ecash} 協定在網狀網路上收付款項。",
   "home.about.body.compatible":
-    "Airhop 在協定層與 bitchat 相容。同一網狀網路中的 Airhop 裝置與 bitchat 裝置會自動互相發現，無需任何設定即可交換訊息與私訊。",
+    "Airhop 在協定層與 bitchat 相容。同一網狀網路中的 Airhop 裝置與 bitchat 裝置會自動互相發現，無需任何設定即可交換訊息。",
 
   "home.situations.eyebrow": "什麼時候用得上",
   "home.situations.title": "為網路中斷的那一天準備。",
@@ -127,7 +125,6 @@ const strings: Strings = {
   "home.how.relay.line": "訊息在手機之間跳躍，最多七跳。中間的手機永遠看不到自己轉送的內容。",
   "home.how.reach.title": "傳得更遠",
   "home.how.reach.line": "有網路時，Nostr 中繼會把同一場對話帶得更遠，也可以選擇經由 Tor 轉送。",
-  "home.how.swipe": "滑動查看",
   "home.how.diagram": "BLE 網狀網路 · 本地點對點網路",
   "home.how.legend.node": "BLE 網狀網路節點（離線）",
   "home.how.legend.relay": "多跳轉送（Noise XX 加密）",
@@ -151,11 +148,13 @@ const strings: Strings = {
   "home.features.messaging.location.name": "位置頻道",
   "home.features.messaging.location.line": "與地點綁定的房間，從一個街區到一整個區域。",
   "home.features.messaging.groups.name": "私密頻道與群組",
-  "home.features.messaging.groups.line": "房間邀請連結，或最多 16 人的簽署名單。",
+  "home.features.messaging.groups.line": "房間邀請連結，或最多 64 人的簽署名單。",
   "home.features.messaging.board.name": "公佈欄",
   "home.features.messaging.board.line": "釘在某個區域最多七天的通知。",
   "home.features.messaging.voice.name": "即時語音和影像",
   "home.features.messaging.voice.line": "按住麥克風講話，或用相機直播，範圍內的人都能收到。",
+  "home.features.messaging.ring.name": "響鈴",
+  "home.features.messaging.ring.line": "讓附近聯絡人的手機響鈴，提醒對方查看訊息。",
   "home.features.messaging.notes.name": "語音留言",
   "home.features.messaging.notes.line": "錄好的音訊，比打字說明路線更快。",
   "home.features.messaging.files.name": "照片、影片與檔案",
@@ -187,7 +186,7 @@ const strings: Strings = {
   "home.features.networking.hops.name": "多跳中繼",
   "home.features.networking.hops.line": "每支手機都會轉送訊息，最多七跳。",
   "home.features.networking.bridge.name": "網狀橋接",
-  "home.features.networking.bridge.line": "把你的公開聊天和範圍外的鄰近人群連起來。",
+  "home.features.networking.bridge.line": "透過網際網路，把你的公開聊天和範圍外的人群連起來。",
   "home.features.networking.wifi.name": "Wi-Fi 快速通道",
   "home.features.networking.wifi.line": "兩台 Android 或兩台 iPhone 之間傳輸更快。",
   "home.features.networking.bitchat.name": "相容 bitchat",
@@ -210,10 +209,10 @@ const strings: Strings = {
   "home.features.optional.cashu.line": "雙方手機都沒連網，也能付錢給身邊的人。",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "透過 Lightning 網路用 bitcoin 儲值或提領。",
-  "home.features.optional.ai.name": "本機 AI",
-  "home.features.optional.ai.line": "在裝置上作答，沒有任何內容離開手機。",
-  "home.features.optional.social.name": "社群橋接",
-  "home.features.optional.social.line": "用同一個身分連接 Bluesky 與 Mastodon。",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line": "付款給 Nostr 聯絡人，鎖定在對方的金鑰上，只有對方能花。",
+  "home.features.optional.recovery.name": "錢包復原",
+  "home.features.optional.recovery.line": "十二個單字即可在新手機上復原你的餘額。",
 
   "home.compare.eyebrow": "橫向比較",
   "home.compare.title": "離線可用、無需額外硬體、完全開放。",
@@ -278,10 +277,6 @@ const strings: Strings = {
   "page.faq.meta": "關於 Airhop 的常見疑問。",
   "page.faq.contact": "這裡沒有解答的問題，可以寄到 {email}，或在 {github} 上發起討論。",
 
-  "page.blogs.eyebrow": "部落格",
-  "page.blogs.title": "即將推出",
-  "page.blogs.body": "關於網狀網路、隱私與離線優先軟體的文章。",
-
   "page.brand.eyebrow": "品牌",
   "page.brand.title": "品牌資源",
   "page.brand.meta":
@@ -304,20 +299,16 @@ const strings: Strings = {
 
   "seo.architecture.title": "架構 — Airhop",
   "seo.architecture.description":
-    "Airhop 由上而下的運作方式：身分、傳輸方式選擇、Bluetooth 網狀網路、加密、網際網路層、Tor、離線 ecash、裝置端 AI，以及相容 bitchat 的傳輸格式。",
+    "Airhop 由上而下的運作方式：身分、傳輸方式選擇、Bluetooth 網狀網路、加密、網際網路層、Tor、離線 ecash，以及相容 bitchat 的傳輸格式。",
   "seo.architecture.breadcrumb": "架構",
   "seo.architecture.headline": "Airhop 架構",
   "seo.architecture.summary":
-    "Airhop 的完整技術拆解：身分、傳輸方式、Bluetooth 網狀網路、加密、Nostr 網際網路層、Tor、Cashu 錢包、裝置端 AI 助理，以及傳輸格式。",
+    "Airhop 的完整技術拆解：身分、傳輸方式、Bluetooth 網狀網路、加密、Nostr 網際網路層、Tor、Cashu 錢包，以及傳輸格式。",
 
   "seo.faq.title": "常見問題 — Airhop",
   "seo.faq.description":
     "關於 Airhop 的 Bluetooth 網狀通訊、加密、離線支付、Nostr 網際網路層以及 bitchat 相容性的解答。",
   "seo.faq.breadcrumb": "常見問題",
-
-  "seo.blogs.title": "部落格 — Airhop",
-  "seo.blogs.description": "關於網狀網路、隱私與離線優先軟體的文章。",
-  "seo.blogs.breadcrumb": "部落格",
 
   "seo.brand.title": "品牌資源 — Airhop",
   "seo.brand.description":

@@ -3,10 +3,10 @@
 // wallet-service. Formats (NUT-00): cashuA (V3 JSON), cashuB (V4 CBOR, what we
 // emit), and the `cashu:` / `cashu://` URI forms.
 //
-// Detection matches bitchat's `MessageFormattingEngine.Patterns.cashu` exactly,
-// down to the character class and the 40-character minimum body, so a string is
-// a payment chip on both apps or on neither. Being more permissive would show a
-// card where bitchat shows raw text.
+// Detection matches bitchat's pattern exactly, down to the character class and
+// the 40-character minimum body, so a string is a payment chip on both apps or
+// on neither. Being more permissive would show a card where bitchat shows raw
+// text.
 //
 // Offline DLEQ (NUT-12) proves the mint signed a proof, so it catches forged and
 // tampered tokens, never that it is unspent: only the mint knows that. Offline
@@ -47,8 +47,11 @@ const MAX_AMOUNT = 2_100_000_000_000_000;
 
 const TOKEN_HINTS = ["cashuA", "cashuB", "cashu:"];
 
-// Byte-for-byte bitchat's. URI forms match from the embedded `cashuA`/`cashuB`.
-const TOKEN_PATTERN = /\bcashu[AB][A-Za-z0-9._-]{40,}\b/g;
+// bitchat's, except at the end. URI forms match from the embedded
+// `cashuA`/`cashuB`. Its closing `\b` cannot follow a `-`, which ends about
+// one token in 192, and so cut that token short. Ending on a base64url
+// character instead still leaves a sentence's full stop out.
+const TOKEN_PATTERN = /\bcashu[AB][A-Za-z0-9._-]{39,}[A-Za-z0-9_-]/g;
 
 // ---- Types ----
 
@@ -183,17 +186,26 @@ function isUsableMintUrl(mintUrl: unknown): mintUrl is string {
   );
 }
 
-// Amount and unit from metadata, bounded like a decoded token's.
+// Amount and unit from metadata, bounded like a decoded token's and refused on
+// the same per-proof grounds, so no part of a malformed token is priced.
 function metadataOf(raw: string): { amount: number; unit: string } | null {
   const tokenStr = bareToken(raw);
   if (tokenStr === null) return null;
   try {
     const meta = getTokenMetadata(tokenStr);
+    const unit = parseUnit(meta.unit);
+    if (unit === null) return null;
+    const proofs = meta.incompleteProofs;
+    if (proofs.length === 0) return null;
+    if (new Set(proofs.map((p) => p.secret)).size !== proofs.length) {
+      return null;
+    }
+    if (proofs.some((p) => p.amount.toBigInt() <= 0n)) return null;
     const amount = meta.amount.toNumber();
     if (!Number.isFinite(amount) || amount <= 0 || amount > MAX_AMOUNT) {
       return null;
     }
-    return { amount, unit: sanitizeUnit(meta.unit) };
+    return { amount, unit };
   } catch {
     return null;
   }
@@ -339,11 +351,13 @@ export function readToken(
     // unresolved short id stopped the decode.
     try {
       const meta = getTokenMetadata(tokenStr);
+      const label = parseUnit(meta.unit);
+      if (label === null) return MALFORMED;
       return {
         ok: false,
         reason: "unresolved",
         mintUrl: meta.mint,
-        label: sanitizeUnit(meta.unit),
+        label,
       };
     } catch {
       return MALFORMED;
@@ -374,7 +388,8 @@ export function readToken(
   // Every proof whose keyset is known, so mixed units are caught too. An
   // unknown keyset (a v1 id from a rotation not fetched) leaves the label
   // standing: the mint refuses a wrong one at swap time.
-  const label = sanitizeUnit(token.unit);
+  const label = parseUnit(token.unit);
+  if (label === null) return MALFORMED;
   const unitOf = new Map(keysets.map((k) => [k.id, k.unit.toLowerCase()]));
   for (const proof of token.proofs) {
     const actual = unitOf.get(proof.id);
@@ -409,12 +424,20 @@ function mintHostOf(mintUrl: string): string {
   }
 }
 
-// Alphanumeric codes only, never attacker-chosen text next to an amount.
-function sanitizeUnit(unit: string | undefined): string {
-  if (typeof unit !== "string") return "sat";
-  if (unit.length === 0 || unit.length > 12) return "sat";
-  if (!/^[a-zA-Z0-9]+$/.test(unit)) return "sat";
-  return unit.toLowerCase();
+// The unit a token is priced in, or null when it declares one that is no
+// alphanumeric code of at most 12 characters. Omitted, or blank once trimmed,
+// is NUT-00's sat; cashu-ts already folds an absent or empty one into "sat". An
+// invalid one makes the token malformed rather than sats, since the amount
+// would otherwise read in a currency the sender never named. bitchat-ios hides
+// the amount on the same rule; ASCII only here, so no lookalike letter sits
+// beside an amount.
+function parseUnit(unit: string | undefined): string | null {
+  if (unit === undefined) return "sat";
+  if (typeof unit !== "string") return null;
+  const trimmed = unit.trim();
+  if (trimmed.length === 0) return "sat";
+  if (trimmed.length > 12 || !/^[a-zA-Z0-9]+$/.test(trimmed)) return null;
+  return trimmed.toLowerCase();
 }
 
 // Shown verbatim in the card, so strip what changes how text reads unseen (a
@@ -584,16 +607,21 @@ export function toProofLike(proof: StoredProof): ProofLike {
 
 // A `cashuB` string. No state change: the caller MUST reserve or remove the
 // proofs before handing it out, or the value can be spent twice. DLEQ witnesses
-// carry through, so the recipient can verify offline.
+// carry through, so the recipient can verify offline, unless `withDleq` is
+// false: for a private message to a bitchat phone, whose 255-byte frame they
+// usually overrun.
 export function buildToken(
   mintUrl: string,
   proofs: StoredProof[],
   unit = "sat",
   memo?: string,
+  withDleq = true,
 ): string {
   const token = {
     mint: mintUrl,
-    proofs: proofs.map(toProofLike),
+    proofs: proofs.map((p) =>
+      toProofLike(withDleq ? p : { ...p, dleq: undefined }),
+    ),
     unit,
     ...(memo ? { memo } : {}),
   };

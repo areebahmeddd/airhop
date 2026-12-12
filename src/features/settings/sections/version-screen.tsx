@@ -12,8 +12,10 @@
 // APK and hands it to the system installer, iOS hands off to the App Store.
 
 import {
+  APP_RELEASE_CANDIDATE,
   APP_STORE_URL,
   APP_VERSION,
+  APP_VERSION_LABEL,
   AUTHOR_NAME,
   AUTHOR_URL,
   LATEST_RELEASE_API,
@@ -192,14 +194,13 @@ export default function VersionScreen({ onBack }: Props): React.JSX.Element {
 
   // Open the system installer on a downloaded APK.
   //
-  // ACTION_VIEW with the archive type, not ACTION_INSTALL_PACKAGE: that one is
-  // deprecated from API 29, and this pair resolves to the package installer on
-  // every version from the minimum of 26 up.
+  // ACTION_VIEW with the archive type, not ACTION_INSTALL_PACKAGE, which is
+  // deprecated; this pair resolves to the package installer on every version.
   //
-  // A content:// URI carrying the read grant, since a file:// one handed to
-  // another process is refused from Android 7. Everything past that point
-  // belongs to the OS: its own confirm dialog, and on 8+ a detour through
-  // "Install unknown apps" when that is not yet allowed for Airhop.
+  // A content:// URI carrying the read grant, since Android refuses a file://
+  // one handed to another process. Everything past that point belongs to the
+  // OS: its own confirm dialog, and a detour through "Install unknown apps"
+  // when that is not yet allowed for Airhop.
   //
   // Returns whether the installer opened, so a device that cannot show one says
   // so rather than leaving a tap with nothing behind it. A canceled install
@@ -282,7 +283,9 @@ export default function VersionScreen({ onBack }: Props): React.JSX.Element {
         setCheck({ status: "error" });
         return;
       }
-      if (compareVersions(latest, APP_VERSION) > 0) {
+      // A candidate's final shares its version and is still the update.
+      const order = compareVersions(latest, APP_VERSION);
+      if (order > 0 || (order === 0 && APP_RELEASE_CANDIDATE !== null)) {
         const apk =
           Platform.OS === "android"
             ? (data.assets ?? []).find((a) => a.name === APK_ASSET_NAME)
@@ -328,7 +331,7 @@ export default function VersionScreen({ onBack }: Props): React.JSX.Element {
           <Text style={styles.wordmark}>airhop</Text>
           <View style={styles.versionBlock}>
             <Text style={styles.version}>
-              {T("settings.version.number", { version: APP_VERSION })}
+              {T("settings.version.number", { version: APP_VERSION_LABEL })}
             </Text>
             {bird ? (
               <View style={styles.codenameRow}>

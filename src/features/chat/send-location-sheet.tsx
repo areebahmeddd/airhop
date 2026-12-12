@@ -16,8 +16,8 @@ import {
 } from "@services/location-service";
 import { getMeshService } from "@services/mesh-service";
 import BottomSheet from "@ui/components/bottom-sheet";
+import PrimaryButton from "@ui/components/primary-button";
 import {
-  BUTTON_HEIGHT,
   FontSize,
   FontWeight,
   LineHeight,
@@ -29,7 +29,6 @@ import React, { useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Linking,
-  Pressable,
   StyleSheet,
   Text,
   View,
@@ -130,26 +129,20 @@ export default function SendLocationSheet({
               {T("chat.location.no_location_body")}
             </Text>
             {blocked ? (
-              <Pressable
-                style={styles.primary}
+              <PrimaryButton
+                label={T("permission.open_settings")}
                 onPress={() => {
                   close();
                   void Linking.openSettings().catch(() => undefined);
                 }}
-                accessibilityRole="button"
-              >
-                <Text style={styles.primaryText}>
-                  {T("permission.open_settings")}
-                </Text>
-              </Pressable>
+                style={styles.action}
+              />
             ) : (
-              <Pressable
-                style={styles.primary}
+              <PrimaryButton
+                label={T("common.ok")}
                 onPress={() => setPhase("confirm")}
-                accessibilityRole="button"
-              >
-                <Text style={styles.primaryText}>{T("common.ok")}</Text>
-              </Pressable>
+                style={styles.action}
+              />
             )}
           </>
         ) : phase === "failed-send" ? (
@@ -158,13 +151,11 @@ export default function SendLocationSheet({
             <Text style={styles.sub}>
               {T("chat.location.not_delivered_body", { name: displayName })}
             </Text>
-            <Pressable
-              style={styles.primary}
+            <PrimaryButton
+              label={T("common.ok")}
               onPress={close}
-              accessibilityRole="button"
-            >
-              <Text style={styles.primaryText}>{T("common.ok")}</Text>
-            </Pressable>
+              style={styles.action}
+            />
           </>
         ) : (
           <>
@@ -173,21 +164,17 @@ export default function SendLocationSheet({
             <Text style={styles.sub}>
               {T("chat.location.send_body", { name: displayName })}
             </Text>
-            <Pressable
-              style={styles.primary}
-              onPress={() => void handleSend()}
-              accessibilityRole="button"
-              accessibilityLabel={T("chat.location.send")}
-            >
-              <Text style={styles.primaryText}>{T("chat.location.send")}</Text>
-            </Pressable>
-            <Pressable
-              onPress={close}
-              accessibilityRole="button"
-              accessibilityLabel={T("common.cancel")}
-            >
-              <Text style={styles.secondary}>{T("common.cancel")}</Text>
-            </Pressable>
+            <View style={styles.actions}>
+              <PrimaryButton
+                label={T("chat.location.send")}
+                onPress={() => void handleSend()}
+              />
+              <PrimaryButton
+                variant="outline"
+                label={T("common.cancel")}
+                onPress={close}
+              />
+            </View>
           </>
         )}
       </View>
@@ -223,25 +210,14 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       textAlign: "center",
       lineHeight: LineHeight.sm,
     },
-    primary: {
+    action: {
       alignSelf: "stretch",
-      minHeight: BUTTON_HEIGHT,
       marginTop: Spacing.xs,
-      paddingHorizontal: Spacing.xl,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-      alignItems: "center",
-      justifyContent: "center",
     },
-    primaryText: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: Colors.textInverse,
-    },
-    secondary: {
-      fontSize: FontSize.base,
-      color: Colors.textMuted,
-      paddingVertical: Spacing.sm,
+    actions: {
+      alignSelf: "stretch",
+      marginTop: Spacing.xs,
+      gap: Spacing.sm,
     },
   });
 }

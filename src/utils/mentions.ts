@@ -66,12 +66,23 @@ export function mentionsNickname(
   ownSuffix: string | null = null,
 ): boolean {
   const target = normalizeNickname(nickname);
-  if (target.length === 0) return false;
+  if (target.length === 0 || !text.includes("@")) return false;
   const re = new RegExp(
-    `(?:^|\\s)@${escapeRegExp(target)}(?:#([0-9a-f]{4}))?(?=$|[^\\p{L}\\p{N}_])`,
-    "giu",
+    `^@${escapeRegExp(target)}(?:#([0-9a-f]{4}))?(?=$|[^\\p{L}\\p{N}_])`,
+    "iu",
   );
-  for (const match of text.normalize("NFC").matchAll(re)) {
+  // NFC reorders a run of combining marks in quadratic time, and a public
+  // message can carry 64 KiB of them, so only the head of each @token is
+  // normalized. A code point decomposes to at most 4 of 2 UTF-16 units each,
+  // so this head normalizes to more than "@name#abcd" plus the character after
+  // it. Only a run of marks long enough to cross the cut could read otherwise.
+  // Splitting at whitespace changes nothing: no whitespace character composes
+  // with a neighbor.
+  const head = 8 * (target.length + 8);
+  for (const token of text.split(/\s/u)) {
+    if (!token.startsWith("@")) continue;
+    const match = re.exec(token.slice(0, head).normalize("NFC"));
+    if (match === null) continue;
     const suffix = match[1]?.toLowerCase();
     if (suffix === undefined || ownSuffix === null) return true;
     if (suffix === ownSuffix.toLowerCase()) return true;

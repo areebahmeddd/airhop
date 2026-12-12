@@ -1,7 +1,7 @@
 // The sender's pacing queue: a byte and a packet token bucket in front of the
 // radio, so the queue a stream builds is one the sender can see and steer by
 // (live-video-congestion.ts) rather than a buffer deep in the Bluetooth stack.
-// bitchat's LiveVideoSendSession pacing, constant for constant.
+// bitchat's pacing, constant for constant.
 //
 // A packet that has waited past the deadline is dropped instead of sent: it
 // would reach viewers after the moment it shows. Pure: the caller supplies
@@ -29,8 +29,8 @@ export class LiveVideoPacer {
   private readonly byteBurst = BURST_PACKETS * MAX_VIDEO_PACKET_BYTES;
 
   constructor(
-    private readonly bytesPerSecond: number,
-    private readonly packetsPerSecond: number,
+    private bytesPerSecond: number,
+    private packetsPerSecond: number,
   ) {
     this.byteTokens = this.byteBurst;
   }
@@ -40,15 +40,15 @@ export class LiveVideoPacer {
     quality: LiveVideoQuality,
     packetBudget: number,
   ): LiveVideoPacer {
-    const budget = Math.max(MIN_PACKET_BUDGET, packetBudget);
-    const presetBytes =
-      ((quality.videoBitrate + quality.audioBitrate) / 8) *
-      (1 + quality.fec.parityRatio) *
-      PACING_HEADROOM;
-    return new LiveVideoPacer(
-      Math.min(presetBytes, budget * MAX_VIDEO_PACKET_BYTES),
-      budget,
-    );
+    const pace = paceFor(quality, packetBudget);
+    return new LiveVideoPacer(pace.bytesPerSecond, pace.packetsPerSecond);
+  }
+
+  // The route narrowed mid-stream: what is queued now leaves at its pace.
+  repace(quality: LiveVideoQuality, packetBudget: number): void {
+    const pace = paceFor(quality, packetBudget);
+    this.bytesPerSecond = pace.bytesPerSecond;
+    this.packetsPerSecond = pace.packetsPerSecond;
   }
 
   get backlog(): number {
@@ -120,4 +120,19 @@ export class LiveVideoPacer {
     this.queue = this.queue.slice(this.head);
     this.head = 0;
   }
+}
+
+function paceFor(
+  quality: LiveVideoQuality,
+  packetBudget: number,
+): { bytesPerSecond: number; packetsPerSecond: number } {
+  const budget = Math.max(MIN_PACKET_BUDGET, packetBudget);
+  const presetBytes =
+    ((quality.videoBitrate + quality.audioBitrate) / 8) *
+    (1 + quality.fec.parityRatio) *
+    PACING_HEADROOM;
+  return {
+    bytesPerSecond: Math.min(presetBytes, budget * MAX_VIDEO_PACKET_BYTES),
+    packetsPerSecond: budget,
+  };
 }

@@ -27,6 +27,7 @@ import {
   CACHE_FILE_PREFIX,
   enforceIncomingQuota,
   INCOMING_FILE_PREFIX,
+  INCOMING_PRIVATE_FILE_PREFIX,
 } from "../attachment-cache";
 import { FileTransferService } from "../file-transfer-service";
 import { sweepMediaIfDue } from "../media-retention";
@@ -429,6 +430,22 @@ describe("radio backpressure", () => {
     expect(service.pendingCount).toBe(0);
     expect(outcome).toHaveBeenCalledWith(false);
   });
+
+  // Blocking someone stops a file to them mid-send, and only that file.
+  it("cancels the files still going to one peer, and nothing else", async () => {
+    const { service } = makeService(false);
+    const toPeer = jest.fn();
+    const toRoom = jest.fn();
+
+    service.sendBytes(FILE, META, "dm:1122334455667788", toPeer);
+    service.sendBytes(FILE, META, "#test", toRoom);
+    service.cancelTransfersTo("1122334455667788");
+    await tick(1, 60);
+
+    expect(toPeer).toHaveBeenCalledWith(false);
+    expect(toRoom).not.toHaveBeenCalled();
+    expect(service.pendingCount).toBeGreaterThan(0);
+  });
 });
 
 describe("wire format (BitchatFilePacket)", () => {
@@ -574,6 +591,7 @@ describe("an attachment that cannot be read", () => {
     await Promise.resolve();
 
     expect(useChatStore.getState().channels).not.toContain(DM);
+    expect(useChatStore.getState().messages[DM]).toBeUndefined();
   });
 
   it("posts one line for a burst, not one per packet", async () => {
@@ -669,6 +687,7 @@ describe("a file still in a Bluetooth queue", () => {
 
   function makeQueuedService(
     queues: () => { linkID: string; depth: number }[],
+    hasFanoutLink?: () => boolean,
   ) {
     const unicast = jest.fn().mockResolvedValue(true);
     const service = new FileTransferService(
@@ -682,6 +701,7 @@ describe("a file still in a Bluetooth queue", () => {
       undefined,
       undefined,
       queues,
+      hasFanoutLink,
     );
     return { service, unicast };
   }
@@ -775,11 +795,14 @@ describe("a file still in a Bluetooth queue", () => {
 
   // A room file reaches every neighbor: one walking away mid-send costs only
   // their copy, and the file fails only once no link is left carrying it.
-  it("fails a room file only when its last Bluetooth link drops", async () => {
-    const { service } = makeQueuedService(() => [
-      { linkID: "c:A", depth: DEPTH },
-      { linkID: "c:B", depth: DEPTH },
-    ]);
+  it("fails a room file only when its last link drops", async () => {
+    const { service } = makeQueuedService(
+      () => [
+        { linkID: "c:A", depth: DEPTH },
+        { linkID: "c:B", depth: DEPTH },
+      ],
+      () => false,
+    );
     const outcome = jest.fn();
     service.sendBytes(FILE, META, "#bluetooth", outcome);
     await tick(service.pendingCount);
@@ -788,6 +811,37 @@ describe("a file still in a Bluetooth queue", () => {
     expect(outcome).not.toHaveBeenCalled();
     service.onLinkGone("c:B");
     expect(outcome).toHaveBeenCalledWith(false);
+  });
+
+  // The LAN neighbor's copy needs no Bluetooth queue, and failing the file
+  // would drop the fragments still owed to it.
+  it("keeps a room file going for a LAN neighbor once the last Bluetooth one leaves", async () => {
+    const broadcast = jest.fn().mockResolvedValue(true);
+    let queues = [{ linkID: "c:A", depth: 3 }];
+    const service = new FileTransferService(
+      IDENTITY,
+      broadcast,
+      jest.fn().mockResolvedValue(true),
+      (peerID) => peerID,
+      SEAL,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      () => queues,
+      () => true,
+    );
+    const outcome = jest.fn();
+    service.sendBytes(FILE, META, "#bluetooth", outcome);
+    await tick(2);
+
+    service.onLinkGone("c:A");
+    queues = [];
+    expect(outcome).not.toHaveBeenCalled();
+    expect(service.pendingCount).toBeGreaterThan(0);
+    await tick(service.pendingCount);
+    expect(service.pendingCount).toBe(0);
+    expect(outcome).toHaveBeenCalledWith(true);
   });
 
   // Wi-Fi Aware and LAN write to a socket with no queue to lose, so the
@@ -870,7 +924,16 @@ describe("receiving a file", () => {
     const names = [...globalThis.__cache.keys()];
     expect(names).toHaveLength(1);
     expect(names[0].startsWith(INCOMING_FILE_PREFIX)).toBe(true);
+    expect(names[0].startsWith(INCOMING_PRIVATE_FILE_PREFIX)).toBe(false);
     expect(useChatStore.getState().messages["#bluetooth"]).toHaveLength(1);
+  });
+
+  it("stores a file sealed to us under the private prefix", async () => {
+    makeService().service.onSealedFile("1122334455667788", photo());
+    await settle();
+    const names = [...globalThis.__cache.keys()];
+    expect(names).toHaveLength(1);
+    expect(names[0].startsWith(INCOMING_PRIVATE_FILE_PREFIX)).toBe(true);
   });
 
   // A phone receiving in the background for weeks never returns to the app,
@@ -1115,7 +1178,7 @@ describe("receiving a file", () => {
       put(`${INCOMING_FILE_PREFIX}1_old.jpg`, 40 * MiB, 1_000);
       put(`${INCOMING_FILE_PREFIX}2_mid.jpg`, 40 * MiB, 2_000);
       put(`${INCOMING_FILE_PREFIX}3_new.jpg`, 19 * MiB, 3_000);
-      enforceIncomingQuota(2 * MiB);
+      enforceIncomingQuota(2 * MiB, false);
       const left = [...globalThis.__cache.keys()];
       expect(left).not.toContain(`${INCOMING_FILE_PREFIX}1_old.jpg`);
       expect(left).toContain(`${INCOMING_FILE_PREFIX}2_mid.jpg`);
@@ -1125,7 +1188,7 @@ describe("receiving a file", () => {
     it("never touches a file this phone sent, however large", () => {
       put(`${CACHE_FILE_PREFIX}sent.mp4`, 200 * MiB, 1);
       put(`${INCOMING_FILE_PREFIX}1_in.jpg`, 1 * MiB, 5);
-      enforceIncomingQuota(1 * MiB);
+      enforceIncomingQuota(1 * MiB, false);
       expect(globalThis.__cache.has(`${CACHE_FILE_PREFIX}sent.mp4`)).toBe(true);
       expect(globalThis.__cache.has(`${INCOMING_FILE_PREFIX}1_in.jpg`)).toBe(
         true,
@@ -1135,13 +1198,52 @@ describe("receiving a file", () => {
     it("counts a file with no readable age as the oldest", () => {
       put(`${INCOMING_FILE_PREFIX}1_dated.jpg`, 60 * MiB, 1_000);
       put(`${INCOMING_FILE_PREFIX}2_undated.jpg`, 40 * MiB, null);
-      enforceIncomingQuota(1 * MiB);
+      enforceIncomingQuota(1 * MiB, false);
       expect(
         globalThis.__cache.has(`${INCOMING_FILE_PREFIX}2_undated.jpg`),
       ).toBe(false);
       expect(globalThis.__cache.has(`${INCOMING_FILE_PREFIX}1_dated.jpg`)).toBe(
         true,
       );
+    });
+
+    it("makes room for a public file from public files alone", () => {
+      put(`${INCOMING_PRIVATE_FILE_PREFIX}1_dm.jpg`, 40 * MiB, 1_000);
+      put(`${INCOMING_FILE_PREFIX}2_room.jpg`, 40 * MiB, 2_000);
+      put(`${INCOMING_FILE_PREFIX}3_room.jpg`, 19 * MiB, 3_000);
+      enforceIncomingQuota(2 * MiB, false);
+      const left = [...globalThis.__cache.keys()];
+      expect(left).toContain(`${INCOMING_PRIVATE_FILE_PREFIX}1_dm.jpg`);
+      expect(left).not.toContain(`${INCOMING_FILE_PREFIX}2_room.jpg`);
+      expect(left).toContain(`${INCOMING_FILE_PREFIX}3_room.jpg`);
+    });
+
+    // The next public arrival evicts it, so the overrun is one file.
+    it("evicts no private file for a public one, even when only they are left", () => {
+      put(`${INCOMING_PRIVATE_FILE_PREFIX}1_dm.jpg`, 60 * MiB, 1_000);
+      put(`${INCOMING_PRIVATE_FILE_PREFIX}2_dm.jpg`, 40 * MiB, 2_000);
+      enforceIncomingQuota(1 * MiB, false);
+      expect(globalThis.__cache.size).toBe(2);
+    });
+
+    it("makes room for a private file from public files first, however new", () => {
+      put(`${INCOMING_PRIVATE_FILE_PREFIX}1_dm.jpg`, 40 * MiB, 1_000);
+      put(`${INCOMING_PRIVATE_FILE_PREFIX}2_dm.jpg`, 40 * MiB, 2_000);
+      put(`${INCOMING_FILE_PREFIX}3_room.jpg`, 19 * MiB, 3_000);
+      enforceIncomingQuota(2 * MiB, true);
+      const left = [...globalThis.__cache.keys()];
+      expect(left).not.toContain(`${INCOMING_FILE_PREFIX}3_room.jpg`);
+      expect(left).toContain(`${INCOMING_PRIVATE_FILE_PREFIX}1_dm.jpg`);
+      expect(left).toContain(`${INCOMING_PRIVATE_FILE_PREFIX}2_dm.jpg`);
+    });
+
+    it("then the oldest private file, when the public ones are not enough", () => {
+      put(`${INCOMING_PRIVATE_FILE_PREFIX}1_dm.jpg`, 40 * MiB, 1_000);
+      put(`${INCOMING_PRIVATE_FILE_PREFIX}2_dm.jpg`, 40 * MiB, 2_000);
+      put(`${INCOMING_FILE_PREFIX}3_room.jpg`, 1 * MiB, 3_000);
+      enforceIncomingQuota(30 * MiB, true);
+      const left = [...globalThis.__cache.keys()];
+      expect(left).toEqual([`${INCOMING_PRIVATE_FILE_PREFIX}2_dm.jpg`]);
     });
   });
 });

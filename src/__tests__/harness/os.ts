@@ -12,9 +12,8 @@
 //   - A runtime permission is granted to the APP before it is enforced by the
 //     Bluetooth STACK. PermissionsAndroid resolves on the first; BLE calls are
 //     checked against the second. bitchat-android papers over the window with
-//     `delay(1000)` and the comment "This solves the issue where app needs
-//     restart to work on first install" (MainActivity.kt). Modeled as
-//     `permissionSettleMs`.
+//     a flat one-second delay, without which it needs a restart to work on
+//     first install. Modeled as `permissionSettleMs`.
 //   - Turning the adapter off invalidates every GATT handle the app holds. The
 //     handles stay non-null and look alive; every call through them fails.
 //   - An uncaught exception on any Android thread kills the process. There is no
@@ -100,21 +99,22 @@ const AIRHOP_MANIFEST_PERMISSIONS: readonly string[] = [
 
 export interface DeviceOptions {
   platform: Platform;
-  // Android API level. 31+ gates the BLUETOOTH_* runtime permissions; 33+ adds
-  // NEARBY_WIFI_DEVICES and POST_NOTIFICATIONS.
+  // Android API level, 31 (minSdk) or above. 33+ adds NEARBY_WIFI_DEVICES and
+  // POST_NOTIFICATIONS.
   apiLevel?: number;
   adapter?: AdapterState;
+  // The OS location toggle. Nothing in the mesh may read it, since
+  // BLUETOOTH_SCAN asserts neverForLocation; a scenario turns it off to prove so.
   locationServicesEnabled?: boolean;
   // How long after the user taps "Allow" the Bluetooth stack actually honors
   // the grant. Zero models an ideal device; real hardware is not ideal, and
-  // this is the window bitchat's delay(1000) exists to clear.
+  // this is the window bitchat-android's one-second delay exists to clear.
   permissionSettleMs?: number;
   // Whether the device has a Bluetooth adapter at all.
   hasBluetooth?: boolean;
-  // Some chipsets at the API 26 floor have a working central role and no
+  // Some chipsets have a working central role and no
   // peripheral one, so they scan and relay but can never be discovered.
   canAdvertise?: boolean;
-  hasWifiAware?: boolean;
   // Install-time permissions the manifest declares. Only the ones a
   // foreground service type's prerequisite reads are modeled; the default is
   // what android/app/src/main/AndroidManifest.xml declares of them.
@@ -141,7 +141,6 @@ export class DeviceOS {
   readonly apiLevel: number;
   readonly hasBluetooth: boolean;
   readonly canAdvertise: boolean;
-  readonly hasWifiAware: boolean;
   readonly permissionSettleMs: number;
   readonly manifestPermissions: readonly string[];
 
@@ -176,9 +175,11 @@ export class DeviceOS {
   constructor(opts: DeviceOptions) {
     this.platform = opts.platform;
     this.apiLevel = opts.apiLevel ?? 34;
+    if (this.platform === "android" && this.apiLevel < 31) {
+      throw new Error(`API ${this.apiLevel} is below minSdk 31`);
+    }
     this.hasBluetooth = opts.hasBluetooth ?? true;
     this.canAdvertise = opts.canAdvertise ?? true;
-    this.hasWifiAware = opts.hasWifiAware ?? false;
     this.permissionSettleMs = opts.permissionSettleMs ?? 0;
     this.manifestPermissions =
       opts.manifestPermissions ?? AIRHOP_MANIFEST_PERMISSIONS;
@@ -293,9 +294,6 @@ export class DeviceOS {
   // reports .unauthorized through the manager state instead of throwing.
   requirePermission(p: AndroidPermission): void {
     if (this.platform !== "android") return;
-    if (this.apiLevel < 31 && p.startsWith("android.permission.BLUETOOTH_")) {
-      return;
-    }
     if (!this.enforced.has(p)) throw new SecurityException(p);
   }
 
@@ -347,7 +345,7 @@ export class DeviceOS {
 
   startForegroundService(): void {
     if (this.platform !== "android") return;
-    if (this.apiLevel >= 31 && !this.appForeground) {
+    if (!this.appForeground) {
       throw new ForegroundServiceStartNotAllowedException();
     }
     // Android 14 checks the connectedDevice type's runtime prerequisite when

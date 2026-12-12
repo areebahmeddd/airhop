@@ -1,6 +1,6 @@
-// Limb splitting, horizon closure and clipping, ported from bitchat-ios's
-// GlobePickerTests, plus its two regressions against the real coastline: an
-// ocean read as land, and a land fill painted over visible ocean.
+// Limb splitting, horizon closure and clipping, against bitchat-ios's own
+// cases, plus two regressions against the real coastline: an ocean read as
+// land, and a land fill painted over visible ocean.
 
 import {
   clipPolygon,

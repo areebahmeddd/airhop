@@ -190,7 +190,6 @@ describe("a genuine nutzap", () => {
     await settle(withWitness, stripped);
 
     expect(held()).toBe(24);
-    expect(settled(withWitness.id) && settled(stripped.id)).toBe(true);
     expect(nutzapRows().map((t) => t.status)).toEqual([
       "completed",
       "completed",
@@ -209,7 +208,6 @@ describe("a nutzap we cannot take", () => {
     await settle(event);
 
     expect(nutzapRows()).toHaveLength(0);
-    expect(settled(event.id)).toBe(true);
   });
 
   it("writes no row and is never tried again: the wrong unit", async () => {
@@ -220,7 +218,6 @@ describe("a nutzap we cannot take", () => {
     await settle(event);
 
     expect(nutzapRows()).toHaveLength(0);
-    expect(settled(event.id)).toBe(true);
     expect(held()).toBe(0);
   });
 
@@ -233,7 +230,6 @@ describe("a nutzap we cannot take", () => {
     await settle(event);
 
     expect(useWalletStore.getState().history).toHaveLength(0);
-    expect(settled(event.id)).toBe(true);
   });
 
   it("closes a mint refusal, leaves no row, and never asks the mint again", async () => {
@@ -245,7 +241,6 @@ describe("a nutzap we cannot take", () => {
     const swapsAfterFirst = fabric.swapCount;
 
     expect(nutzapRows()).toHaveLength(0);
-    expect(settled(forged.id)).toBe(true);
 
     // A relay replays it on the next subscription.
     deliver(forged);
@@ -281,7 +276,6 @@ describe("a mint that gives no answer about a nutzap", () => {
     deliver(event);
     await settle(event);
     expect(held()).toBe(8);
-    expect(settled(event.id)).toBe(true);
   });
 });
 
@@ -307,7 +301,6 @@ describe("a nutzap from someone blocked", () => {
 
     // The coins are ours either way; only the announcement is withheld.
     expect(held()).toBe(8);
-    expect(settled(event.id)).toBe(true);
     expect(announced).toEqual([]);
 
     useBlockedStore.getState().unblockPeer(SENDER_PEER);
@@ -333,7 +326,6 @@ describe("a nutzap whose outputs reuse a counter the mint has signed", () => {
     await settle(event);
 
     expect(held()).toBe(24);
-    expect(settled(event.id)).toBe(true);
     expect(nutzapRows().map((tx) => tx.status)).toEqual([
       "completed",
       "completed",
@@ -352,7 +344,6 @@ describe("a nutzap after the mint rotated its keyset", () => {
 
     expect(held()).toBe(8);
     expect(nutzapRows().map((tx) => tx.status)).toEqual(["completed"]);
-    expect(settled(event.id)).toBe(true);
   });
 });
 

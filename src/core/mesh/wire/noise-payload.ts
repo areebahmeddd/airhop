@@ -1,10 +1,10 @@
-// Inner payload of a NOISE_ENCRYPTED direct message, byte-identical to bitchat
-// (NoisePayload.swift, BLENoisePayloadFactory.swift, Packets.swift).
+// Inner payload of a NOISE_ENCRYPTED direct message, byte-identical to
+// bitchat's.
 //
 // Once the Noise session decrypts the packet, the plaintext is a NoisePayload: a
 // single type byte followed by a body. That byte is what distinguishes a private
 // message from a receipt on the same encrypted channel. It is not optional:
-// bitchat's NoisePayload.decode rejects an unknown first byte, so raw text here
+// bitchat rejects an unknown first byte, so raw text here
 // is dropped outright.
 
 import {
@@ -14,8 +14,9 @@ import {
   type DmTimer,
 } from "./dm-timer";
 
-// bitchat NoisePayloadType (BitchatProtocol.swift). 0x04/0x05 are reserved;
-// Airhop has no verify (0x10/0x11) or vouch (0x12) payloads.
+// bitchat's Noise payload types. 0x04/0x05 are reserved;
+// Airhop has no verify (0x10/0x11), vouch (0x12) or radio negotiation
+// (0x23 to 0x25: UWB, Wi-Fi bulk offer and accept) payloads.
 export const NoisePayloadType = {
   PRIVATE_MESSAGE: 0x01,
   READ_RECEIPT: 0x02,
@@ -42,23 +43,18 @@ export const NoisePayloadType = {
   PRIVATE_FILE_LEGACY_ALIAS: 0x09,
   // Capabilities and signing key, proven inside the session instead of
   // asserted in an announce. See peer-state-packet.ts for why that difference
-  // is the whole point. Permanently assigned; not part of the media migration.
+  // is the whole point.
   AUTHENTICATED_PEER_STATE: 0x21,
-  // A contact card handed over inside an existing conversation, so two people
-  // who met under location-channel pseudonyms can choose to become durable
-  // contacts. Body is the same binary a QR encodes (core/crypto/contact-exchange),
-  // so one format serves the camera and the wire.
-  //
-  // Airhop-only, and safe to be: bitchat drops a NoisePayload whose type it does
-  // not know, which is exactly the right outcome for a client that has no
-  // concept of keeping someone from a geohash.
-  CONTACT_CARD: 0x22,
+  // bitchat-ios's nostrRouteExchange: its Nostr key, signed by that key over
+  // its Noise and signing keys, so a contact stays reachable over the internet
+  // once out of range. Body in nostr-route-exchange.ts. bitchat's value, so
+  // wire-identical; bitchat-android drops it as an unknown type.
+  NOSTR_ROUTE_EXCHANGE: 0x22,
   // A place, sent once, to one person. Body is a LocationPin (location-pin.ts).
   //
   // 0x50, and the gap below it is deliberate: PROTOCOLS.md section 3 starts
   // Airhop's packet types at 0x50 so bitchat keeps room to allocate forward, and
-  // the same applies here. CONTACT_CARD stays at 0x22 below that line, since
-  // moving it would break shipped builds.
+  // the same applies here. Every Airhop-only payload type sits at 0x50 or above.
   LOCATION_PIN: 0x50,
   // A "come check your messages" alert, its acknowledgment, and its refusal.
   // Bodies in ring-payload.ts. Airhop-only: bitchat drops an unknown
@@ -89,6 +85,13 @@ export const NoisePayloadType = {
   // internet DMs (core/nostr/dm-prekeys.ts), inside a session or a gift wrap.
   // Sent only to a peer proven to run Airhop, and never broadcast.
   DM_PREKEYS: 0x57,
+  // A contact card handed over inside a location-channel DM, so two people who
+  // met under pseudonyms can choose to become durable contacts. Body is the
+  // binary a QR encodes (core/crypto/contact-exchange) plus a proof
+  // (core/nostr/geo-card-proof.ts), so one format serves the camera and the
+  // wire. Travels only inside a gift wrap; bitchat drops the unknown type,
+  // which is the right outcome for a client with no such contacts.
+  CONTACT_CARD: 0x58,
 } as const;
 export type NoisePayloadTypeValue =
   (typeof NoisePayloadType)[keyof typeof NoisePayloadType];
@@ -98,14 +101,19 @@ export interface NoisePayload {
   body: Uint8Array;
 }
 
-// PrivateMessagePacket TLV type bytes (Packets.swift).
+// PrivateMessagePacket TLV type bytes.
 const TLV_MESSAGE_ID = 0x00;
 const TLV_CONTENT = 0x01;
+// Content with a two-byte big-endian length, for a remote media marker past
+// 255 bytes. Sent only over Nostr and only for a marker, as bitchat-ios sends
+// it, since older decoders reject the tag; decoded on every path.
+const TLV_EXTENDED_CONTENT = 0x02;
+const EXTENDED_CONTENT_MAX_BYTES = 16_000;
 
 // How much text one DM can carry, in BYTES of UTF-8 rather than characters.
 //
-// bitchat's number, not a product decision: `PrivateMessagePacket` in
-// Packets.swift writes one byte of length per field, and both clients refuse
+// bitchat's number, not a product decision: its private message packet writes
+// one byte of length per field, and both clients refuse
 // anything longer. Raising it needs a versioned or negotiated format agreed
 // across bitchat-ios and bitchat-android; reinterpreting the existing length
 // byte in place corrupts a legitimate 255-byte DM from every deployed client.
@@ -121,25 +129,38 @@ function utf8(s: string): Uint8Array {
 // Encode a PrivateMessagePacket: [0x00,len,messageID][0x01,len,content], then
 // an Airhop peer's disappearing timer (dm-timer.ts). Returns null when either
 // field exceeds its single-byte length; see PRIVATE_MESSAGE_MAX_CONTENT_BYTES.
+// `extended` lets content past that go as 0x02 instead, which only the Nostr
+// envelope asks for, and only for a remote media marker.
 export function encodePrivateMessagePacket(
   messageID: string,
   content: string,
   timer?: DmTimer,
+  extended = false,
 ): Uint8Array | null {
   const id = utf8(messageID);
   const c = utf8(content);
-  if (id.length > 255 || c.length > PRIVATE_MESSAGE_MAX_CONTENT_BYTES) {
-    return null;
-  }
+  const limit = extended
+    ? EXTENDED_CONTENT_MAX_BYTES
+    : PRIVATE_MESSAGE_MAX_CONTENT_BYTES;
+  if (id.length > 255 || c.length > limit) return null;
+  const long = c.length > PRIVATE_MESSAGE_MAX_CONTENT_BYTES;
   const extra = timer === undefined ? [] : encodeDmTimer(timer);
-  const out = new Uint8Array(2 + id.length + 2 + c.length + extra.length);
+  const out = new Uint8Array(
+    2 + id.length + (long ? 3 : 2) + c.length + extra.length,
+  );
   let o = 0;
   out[o++] = TLV_MESSAGE_ID;
   out[o++] = id.length;
   out.set(id, o);
   o += id.length;
-  out[o++] = TLV_CONTENT;
-  out[o++] = c.length;
+  if (long) {
+    out[o++] = TLV_EXTENDED_CONTENT;
+    out[o++] = c.length >> 8;
+    out[o++] = c.length & 0xff;
+  } else {
+    out[o++] = TLV_CONTENT;
+    out[o++] = c.length;
+  }
   out.set(c, o);
   out.set(extra, o + c.length);
   return out;
@@ -155,14 +176,28 @@ export function decodePrivateMessagePacket(
   const dec = new TextDecoder();
   while (off + 2 <= data.length) {
     const type = data[off];
-    const len = data[off + 1];
-    off += 2;
+    let len: number;
+    if (type === TLV_EXTENDED_CONTENT) {
+      if (off + 3 > data.length) return null;
+      len = (data[off + 1] << 8) | data[off + 2];
+      if (len > EXTENDED_CONTENT_MAX_BYTES) return null;
+      off += 3;
+    } else {
+      len = data[off + 1];
+      off += 2;
+    }
     if (off + len > data.length) return null;
     const value = data.slice(off, off + len);
     off += len;
-    if (type === TLV_MESSAGE_ID) messageID = dec.decode(value);
-    else if (type === TLV_CONTENT) content = dec.decode(value);
-    else if (!readDmTimerTlv(type, value, timer)) return null;
+    // A second ID or body is refused rather than letting the last one win, as
+    // bitchat-ios refuses it.
+    if (type === TLV_MESSAGE_ID) {
+      if (messageID !== null) return null;
+      messageID = dec.decode(value);
+    } else if (type === TLV_CONTENT || type === TLV_EXTENDED_CONTENT) {
+      if (content !== null) return null;
+      content = dec.decode(value);
+    } else if (!readDmTimerTlv(type, value, timer)) return null;
   }
   if (messageID === null || content === null) return null;
   const complete = completeDmTimer(timer);
@@ -190,8 +225,9 @@ export function encodeNoisePrivateMessage(
   messageID: string,
   content: string,
   timer?: DmTimer,
+  extended = false,
 ): Uint8Array | null {
-  const pmp = encodePrivateMessagePacket(messageID, content, timer);
+  const pmp = encodePrivateMessagePacket(messageID, content, timer, extended);
   if (pmp === null) return null;
   return typedPayload(NoisePayloadType.PRIVATE_MESSAGE, pmp);
 }

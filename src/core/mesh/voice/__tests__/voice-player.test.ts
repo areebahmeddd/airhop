@@ -128,15 +128,11 @@ describe("a talker who stops without saying so", () => {
 });
 
 describe("VoicePlayer", () => {
-  let playedFrames: Uint8Array[][];
   let backend: AudioPlaybackBackend;
 
   beforeEach(() => {
-    playedFrames = [];
     backend = {
-      playFrames: async (_burstIDHex, _codec, frames) => {
-        playedFrames.push(frames);
-      },
+      playFrames: () => Promise.resolve(),
       finishSession: () => undefined,
       stopSession: () => undefined,
     };
@@ -238,8 +234,8 @@ describe("VoicePlayer resource caps", () => {
   });
 });
 
-// The inbound ceilings that stop one talker holding the floor indefinitely.
-// Matches bitchat's pttMaxBurstBytes and pttInboundMaxBytesPerSecond.
+// The inbound ceilings that stop one talker holding the floor indefinitely,
+// bitchat's limits.
 describe("VoicePlayer inbound burst caps", () => {
   function makeBackend(): AudioPlaybackBackend {
     return {
@@ -619,5 +615,37 @@ describe("packets after a burst is closed", () => {
     jest.advanceTimersByTime(400);
     expect(log).toEqual([]);
     expect(player.activeSessions).toHaveLength(0);
+  });
+});
+
+// A group burst rides a member's Noise session, never a public VOICE_FRAME.
+// bitchat-ios drops one that arrives broadcast, and so does the player.
+describe("group-scoped bursts", () => {
+  const groupID = new Uint8Array(16).fill(0x5a);
+  const backend: AudioPlaybackBackend = {
+    playFrames: () => Promise.resolve(),
+    finishSession: () => undefined,
+    stopSession: () => undefined,
+  };
+
+  it("are refused on the public path", () => {
+    const player = track(new VoicePlayer(backend));
+    const packet = makeStartPacket(1);
+    packet.payload = encodeBurstStart(
+      burstID(1),
+      VoiceCodec.AAC_LC_16KHZ_MONO,
+      groupID,
+    );
+    player.handlePacket(packet, "peer1");
+    expect(player.activeSessions).toHaveLength(0);
+  });
+
+  it("open a session when handed over sealed", () => {
+    const player = track(new VoicePlayer(backend));
+    player.handleBurstPayload(
+      encodeBurstStart(burstID(1), VoiceCodec.AAC_LC_16KHZ_MONO, groupID),
+      "peer1",
+    );
+    expect(player.activeSessions).toHaveLength(1);
   });
 });

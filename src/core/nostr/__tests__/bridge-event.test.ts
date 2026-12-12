@@ -1,6 +1,6 @@
 // Mesh-bridge rendezvous event wire format. Must stay byte-compatible with
-// bitchat NostrProtocol.createBridgeMeshEvent / createBridgePresenceEvent and
-// MeshMessageIdentity.stableID so the two apps' bridges interoperate.
+// bitchat's bridge events and public message IDs so the two apps' bridges
+// interoperate.
 import { verifyEvent } from "nostr-tools";
 import {
   bridgeStableID,

@@ -1,6 +1,6 @@
-// How the picker's view moves and what it selects, ported from bitchat-ios's
-// GlobeStateTests and GeohashPickerTargetTests. The selection must be the cell
-// under the screen center, so these pin encodes against fixed views.
+// How the picker's view moves and what it selects, against bitchat-ios's own
+// cases. The selection must be the cell under the screen center, so these pin
+// encodes against fixed views.
 
 import { encodeGeohash, geohashCenter } from "../geohash-grid";
 import {

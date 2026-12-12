@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "완료",
   "common.continue": "계속",
   "common.try_again": "다시 시도",
+  "common.camera_failed": "카메라를 열 수 없습니다",
   "common.add": "추가",
   "common.remove": "제거",
   "common.delete": "삭제",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "채팅 필터",
   "chat.filter.all": "전체",
   "chat.filter.unread": "읽지 않음",
+  "chat.filter.groups": "그룹",
   "chat.filter.verified": "확인됨",
   "chat.filter.nearby": "근처",
   "chat.filter.private": "비공개",
@@ -235,8 +237,11 @@ export const strings: Strings = {
   "chat.dm.none": "다이렉트 메시지가 없습니다",
   "chat.dm.none_desc": "메시 탭에서 피어를 탭해 암호화된 DM을 시작하세요.",
   "chat.dm.contact_info": "연락처 정보",
+  "chat.group.info": "그룹 정보",
   "chat.dm.pin": "채팅 고정",
   "chat.dm.unpin": "채팅 고정 해제",
+  "chat.pin_limit": "채팅은 최대 {max}개까지 고정할 수 있습니다",
+  "chat.pin_limit_body": "하나를 고정 해제하면 새로 고정할 수 있습니다.",
   "chat.dm.mute": "채팅 음소거",
   "chat.dm.unmute": "채팅 음소거 해제",
   "chat.dm.clear_body":
@@ -276,7 +281,7 @@ export const strings: Strings = {
   "chat.new.group": "비공개 그룹 만들기",
   "chat.new.group_label": "비공개 그룹",
   "chat.new.group_desc":
-    "원하는 사람을 직접 고릅니다. 최대 16명. 블루투스에만 머무릅니다.",
+    "원하는 사람을 직접 고릅니다. 최대 64명. 블루투스로, 인터넷이 켜져 있으면 인터넷으로도 전달됩니다.",
   "chat.new.place": "지오해시로 장소 이동",
   "chat.new.place_label": "장소로 이동",
   "chat.new.place_desc": "지오해시로 어디든 위치 채널을 엽니다.",
@@ -308,10 +313,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "블루투스와 인터넷 양쪽으로 멤버에게 닿습니다.",
   "chat.join.reach_mesh": "블루투스 범위 안에만 머무릅니다.",
   "chat.join.contact_card":
-    "연락처 카드입니다. 연락처에 추가하고 채팅을 엽니다.",
+    "연락처 코드입니다. 연락처에 추가하고 채팅을 엽니다.",
   "chat.join.unverified": "그 링크를 확인하지 못했습니다",
   "chat.join.unverified_body":
-    "연락처 카드가 자기 키와 일치하지 않아 추가하지 않았습니다. 상대에게 새로 보내달라고 하세요.",
+    "연락처 코드가 자기 키와 일치하지 않아 추가하지 않았습니다. 상대에게 새로 보내달라고 하세요.",
   "chat.join.paste": "클립보드에서 붙여넣기",
   "chat.join.join": "참여",
   "chat.join.public_channel":
@@ -320,7 +325,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "{name}과(와)의 다이렉트 메시지.",
   "chat.join.joined_as": "{name}(으)로 참여했습니다",
   "chat.join.name_clash_body":
-    "이미 이름이 같은 다른 {name}에 참여해 있습니다. 채널 이름은 그저 이름표라서 이 초대는 별도의 채널을 열었고, 원래 있던 채널은 그대로입니다. 어느 쪽이든 채널 정보에서 이름을 바꿀 수 있습니다.",
+    "이미 이름이 같은 다른 {name}에 참여해 있습니다. 채널 이름은 그저 이름표라서 이 초대는 별도의 채널을 열었고, 원래 있던 채널은 그대로입니다.",
   "chat.join.paste_hint":
     "Airhop 링크는 airhop://로 시작합니다. 여기에 붙여넣거나, 탭한 링크로 채워진 내용을 확인하세요.",
   "chat.join.key_note":
@@ -415,7 +420,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "{name}에서 나를 제외했습니다",
   "chat.group.add_failed": "추가하지 못했습니다",
   "chat.group.add_failed_body":
-    "바뀐 것은 없습니다. 지금 연결할 수 없거나, 그룹이 16명으로 가득 찼거나, 내가 만든 그룹이 아닐 수 있습니다.",
+    "바뀐 것은 없습니다. 지금 연결할 수 없거나, 그룹이 64명으로 가득 찼거나, 내가 만든 그룹이 아닐 수 있습니다.",
   "chat.group.remove_failed": "제외하지 못했습니다",
   "chat.group.remove_failed_body":
     "바뀐 것은 없습니다. 그룹 구성원을 바꿀 수 있는 사람은 그룹을 만든 사람뿐입니다.",
@@ -423,9 +428,9 @@ export const strings: Strings = {
     "{name}에서 나갈까요? 이 그룹은 내가 만들었으며, 멤버를 추가하거나 제외할 수 있는 사람은 만든 사람뿐이므로 나간 후에는 아무도 할 수 없습니다. 기록은 이 기기에서 제거됩니다.",
   "chat.group.e2ee": "종단 간 암호화. 멤버만 메시지를 읽을 수 있습니다.",
   "chat.group.cap":
-    "내가 고른 최대 16명. 초대 링크가 없으므로 링크를 전달받아 들어오는 사람은 없습니다.",
-  "chat.group.bluetooth":
-    "블루투스 전용. 범위 밖의 멤버는 돌아오면 메시지를 받습니다.",
+    "내가 고른 최대 64명. 초대 링크가 없으므로 링크를 전달받아 들어오는 사람은 없습니다.",
+  "chat.group.reach":
+    "블루투스 범위 안의 멤버는 메시지를 바로 받습니다. 나머지는 인터넷이 켜져 있으면 인터넷으로, 아니면 범위로 돌아왔을 때 받습니다.",
   "chat.group.members_label": "멤버",
   "chat.group.none_in_range":
     "범위 안에 아무도 없습니다. 그룹을 만들 때 멤버가 근처에 있어야 합니다.",
@@ -494,7 +499,7 @@ export const strings: Strings = {
     "서로 자리를 옮긴 뒤에도 대화를 이어가도록 연락처를 공유합니다. 상대가 내 영구 신원을 알게 됩니다.",
   "chat.geo.card_sent": "공유함 · 상대의 것을 기다리는 중",
   "chat.thread.left_cell":
-    "이 지역을 벗어나 상대가 여기서 나에게 닿을 수 없습니다. 어디서든 대화를 이어가려면 코드를 교환하세요.",
+    "이 지역을 벗어나 상대가 여기서 나에게 닿을 수 없습니다. 어디서든 대화를 이어가려면 연락처를 교환하세요.",
   "chat.thread.no_route":
     "지금은 상대에게 닿을 수 없습니다. 경로가 생기면 메시지가 전송됩니다.",
   "chat.thread.empty": "아직 메시지가 없습니다",
@@ -543,11 +548,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} 언급하기",
   "chat.thread.someone_talking": "{hold}. {name}이(가) 말하는 중입니다.",
   "chat.thread.attach_note":
-    "파일은 블루투스 범위 안에서만 전송됩니다. 텍스트와 결제는 인터넷 연락처에도 닿지만 첨부 파일은 닿지 않습니다.",
+    "동영상과 파일은 블루투스 범위 안에서만 전송됩니다. 사진과 음성 메모는 온라인일 때 인터넷 연락처에도 전달됩니다.",
   "chat.thread.media_securing":
     "먼저 상대와 암호화를 설정하고 있습니다. 잠시 후 다시 시도하세요.",
   "chat.thread.media_unsupported":
     "상대방 앱이 암호화된 사진이나 음성 메모를 받을 수 없어 보내지 않았습니다.",
+  "chat.thread.media_tor":
+    "Tor가 켜져 있는 동안에는 사진과 음성 메모를 인터넷으로 보낼 수 없습니다.",
   "chat.thread.message_peer": "{name}에게 메시지 보내기",
   "chat.thread.send": "메시지 보내기",
   "chat.thread.group": "그룹",
@@ -573,6 +580,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "두 번 탭한 뒤 길게 눌러 추가 옵션 보기",
   "chat.bubble.more_options": "추가 옵션",
   "chat.bubble.open_link": "{link} 열기",
+  "chat.bubble.link_confirm_body":
+    "Airhop 밖, 브라우저에서 열립니다. 사이트에서 내 IP 주소를 볼 수 있습니다.",
+  "chat.bubble.link_confirm_open": "열기",
   "chat.bubble.status_delivered": "전달됨",
   "chat.bubble.status_read": "읽음",
   "chat.bubble.failed_retry": "보내지 못했습니다. 탭하여 다시 시도하세요.",
@@ -597,6 +607,22 @@ export const strings: Strings = {
   "chat.action.forward": "전달",
   "chat.action.select": "선택",
   "chat.select.cancel": "선택 취소",
+  "chat.action.reply": "답장",
+  "chat.action.react": "{emoji}(으)로 반응",
+  "chat.reply.replying_to": "{name}에게 답장",
+  "chat.reply.cancel": "답장 취소",
+  "chat.reply.a11y": "{name}에게 보낸 답장({snippet}): {body}",
+  "chat.reply.show_quoted": "인용된 메시지 보기",
+  "chat.reaction.chip": "{emoji} 반응",
+  "chat.preview.reaction": "{emoji}(으)로 반응함",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body":
+    "bitchat에서 공유되었습니다. Airhop에서는 열 수 없습니다.",
+  "chat.remote_media.tap_load": "탭하여 불러오기",
+  "chat.remote_media.loading": "불러오는 중…",
+  "chat.remote_media.failed": "불러오지 못했습니다. 탭하여 다시 시도하세요.",
+  "chat.remote_media.internet_off": "인터넷이 꺼져 있습니다",
+  "chat.remote_media.tor_paused": "Tor가 켜져 있는 동안 일시 중지됨",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "카메라",
@@ -712,6 +738,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5초 앞으로",
   "chat.media.image": "이미지",
   "chat.media.tap_load_photo": "탭하여 사진 불러오기",
+  "chat.media.tap_load_voice": "탭하여 음성 메모 불러오기",
   "chat.media.open_document": "{name} 열기",
   "chat.media.document": "문서",
   "chat.media.tap_load_video": "탭하여 동영상 불러오기",
@@ -733,6 +760,12 @@ export const strings: Strings = {
     "브로드캐스트 첨부 파일은 서명은 되지만 암호화되지 않습니다. 비공개 채널로 보내면 여기 텍스트는 암호화된 채로 남는데 첨부 파일만 그대로 노출됩니다.",
   "media.blocked.private_group":
     "브로드캐스트 첨부 파일은 서명은 되지만 암호화되지 않습니다. 비공개 그룹으로 보내면 여기 텍스트는 암호화된 채로 남는데 첨부 파일만 그대로 노출됩니다.",
+  "media.blocked.group_voice":
+    "실시간 음성은 블루투스 범위 안에 있는 그룹 멤버에게 전달됩니다. 지금은 이 그룹의 누구도 범위 안에 없습니다. 그룹에 음성 메모를 보내려면 인터넷이 필요합니다.",
+  "media.blocked.group_voice_tor":
+    "실시간 음성은 블루투스 범위 안에 있는 그룹 멤버에게 전달됩니다. 지금은 이 그룹의 누구도 범위 안에 없습니다. Tor가 켜져 있는 동안에는 음성 메모를 인터넷으로 보낼 수 없습니다.",
+  "media.blocked.group_voice_off":
+    "그룹에서 말하려면 실시간 음성이 필요한데, 지금 꺼져 있습니다. 블루투스 범위 안의 멤버에게 닿으려면 설정에서 켜세요.",
   "media.blocked.location_channel":
     "위치 채널은 인터넷으로 사람들에게 도달하고, 사진과 파일과 음성 메모는 블루투스로 오갑니다. 그래서 결코 도착하지 못합니다.",
 
@@ -792,7 +825,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "마이크",
   "chat.live_video.no_sound": "소리 없음",
   "chat.live_video.flip": "카메라 전환",
-  "chat.live_video.camera_failed": "카메라를 열 수 없습니다",
   "chat.live_video.camera_lost": "카메라가 멈춰 스트리밍이 종료되었습니다",
   "chat.live_video.failed": "라이브를 시작할 수 없습니다",
   "chat.live_video.kept_here":
@@ -838,15 +870,13 @@ export const strings: Strings = {
     "이 결제를 지갑으로 되돌렸으므로 전달되지 않습니다",
   "chat.info.about": "정보",
   "chat.info.group_desc":
-    "비공개 그룹입니다. 만든 사람이 추가한 멤버만 읽을 수 있고 블루투스에 머무릅니다.",
+    "비공개 그룹입니다. 멤버만 읽을 수 있으며, 블루투스로든 인터넷으로든 마찬가지입니다.",
   "chat.info.teleported_desc":
     "이 지오해시 셀의 공개 위치 채널입니다. Airhop이든 bitchat이든 이 셀에 있는 누구나 인터넷으로 함께 씁니다. 나는 실제로 여기 있는 것이 아니라 텔레포트한 상태입니다.",
   "chat.info.custom_desc":
     "사용자 지정 채널입니다. 이름을 아는 사람은 어떤 Airhop 또는 bitchat 기기에서든 참여할 수 있습니다.",
   "chat.info.private_e2ee": "비공개 · 종단 간 암호화",
   "chat.info.public_plain": "공개 · 암호화되지 않음",
-  "chat.info.group_privacy":
-    "아래 표시된 멤버만 이 그룹을 읽을 수 있습니다. 메시지는 블루투스에 머무르므로 범위 밖의 멤버는 돌아왔을 때 받습니다.",
   "chat.info.teleport_privacy":
     "텔레포트해서 온 장소입니다. 인터넷으로 이 셀의 모두에게 닿으며, 블루투스 범위 안의 누구에게도 닿지 않습니다.",
   "chat.info.location_off_privacy":
@@ -913,7 +943,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "피어 ID",
   "chat.contact.rename": "이름 바꾸기",
   "chat.contact.rename_needs_contact":
-    "키를 가지고 있는 상대에게만 이름을 붙일 수 있습니다. 먼저 연락처 카드를 교환하면, 나에게만 보이는 이름을 붙일 수 있습니다.",
+    "키를 가지고 있는 상대에게만 이름을 붙일 수 있습니다. 먼저 연락처를 교환하면, 나에게만 보이는 이름을 붙일 수 있습니다.",
   "chat.contact.rename_needs_keys":
     "이 연락처의 키가 아직 없습니다. 메시지를 보내거나 코드를 스캔하면 나에게만 보이는 이름을 붙일 수 있습니다.",
   "chat.contact.renamed_by_you": "내가 붙인 이름",
@@ -950,8 +980,9 @@ export const strings: Strings = {
     "공지를 가진 모든 사람에게 삭제를 요청합니다. 되돌릴 수 없습니다.",
   "chat.notices.permanent": "영구",
   "chat.notices.fades_soon": "곧 사라짐",
-  "chat.notices.1_day": "1일",
-  "chat.notices.3_days": "3일",
+  "chat.notices.1_hour": "1시간",
+  "chat.notices.6_hours": "6시간",
+  "chat.notices.24_hours": "24시간",
   "chat.notices.7_days": "7일",
   "chat.notices.fading": "사라지는 중",
   "chat.notices.scope_geo": "지오",
@@ -1040,11 +1071,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "블루투스 꺼짐 · 메시는 Wi-Fi로 동작 중",
   "mesh.banner.permission_needed": "블루투스 권한이 필요합니다",
   "mesh.banner.blocked": "블루투스 차단됨 · 설정에서 허용하세요",
-  "mesh.banner.location_permission": "피어를 찾으려면 위치가 필요합니다",
   "mesh.banner.advertising_unsupported":
     "이 휴대폰은 다른 기기를 볼 수는 있지만 발견되지는 않습니다",
-  "mesh.banner.location_off_android":
-    "위치 꺼짐 · Android는 피어를 찾는 데 위치가 필요합니다",
   "mesh.banner.paused": "메시 일시 중지 · 자리 비움 상태",
   "mesh.banner.location_off": "위치 꺼짐 · 위치 채널은 근처에만 닿음",
   "mesh.banner.battery_saver": "배터리 절약 모드 · 스캔 빈도 감소",
@@ -1072,7 +1100,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "메시를 다시 시작합니다",
   "mesh.banner.hint.enable_bluetooth":
     "Android에 블루투스를 켜달라고 요청합니다",
-  "mesh.banner.hint.location_settings": "시스템 위치 설정을 엽니다",
   "mesh.banner.hint.app_settings": "시스템 설정에서 Airhop의 권한을 엽니다",
   "mesh.banner.hint.battery_settings":
     "이 휴대폰의 백그라운드 활동 설정을 엽니다",
@@ -1090,8 +1117,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "블루투스 꺼짐 · 스캔하지 않음",
   "mesh.radar.permission_needed": "블루투스 권한이 필요합니다",
   "mesh.radar.blocked": "블루투스 차단됨",
-  "mesh.radar.location_permission": "위치 권한이 필요합니다",
-  "mesh.radar.location_off": "위치 꺼짐 · 스캔하지 않음",
   "mesh.radar.hint_rings": "원은 거리가 아니라 BLE 신호 세기를 나타냅니다",
   "mesh.radar.hint_checking": "블루투스와 권한을 확인하는 중",
   "mesh.radar.hint_internet": "메시지는 여전히 인터넷을 통해 오갑니다",
@@ -1099,10 +1124,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "피어를 찾으려면 블루투스를 허용하세요",
   "mesh.radar.hint_allow_settings":
     "피어를 찾으려면 설정에서 블루투스를 허용하세요",
-  "mesh.radar.hint_location_permission":
-    "Android 11 이하는 블루투스로 스캔하려면 위치가 필요합니다",
-  "mesh.radar.hint_android_location":
-    "Android는 블루투스 스캔 결과를 돌려주려면 위치가 켜져 있어야 합니다",
   "mesh.radar.signal_strong": "강함",
   "mesh.radar.signal_medium": "보통",
   "mesh.radar.signal_weak": "약함",
@@ -1136,13 +1157,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "다이렉트 메시지 보내기",
   "mesh.peer.message": "메시지",
   "mesh.peer.send_sats": "ecash 보내기",
-  "mesh.peer.amount_placeholder": "sats 단위 금액",
-  "mesh.peer.amount_first": "ecash 보내기, 먼저 금액을 입력하세요",
-  "mesh.peer.cancel_send": "ecash 보내기 취소",
   "mesh.peer.view_peer_online": "피어 {name} 보기, 온라인",
   "mesh.peer.view_relay_online": "피어 {name} 보기, 온라인, 릴레이 노드",
   "mesh.peer.last_seen_at": "마지막 확인: {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} 보내기",
   "mesh.peer.direct": "직접 연결",
   "mesh.peer.check_distance": "거리 확인",
   "mesh.peer.checking": "확인하는 중",
@@ -1272,7 +1289,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Cashu 토큰을 붙여넣으세요. 온라인이면 민트에서 즉시 교환되고, 오프라인이면 저장해 두었다가 다시 온라인이 되면 민트에서 자동으로 확인합니다.",
   "wallet.receive.scan": "ecash QR 코드 스캔",
-  "wallet.receive.scan_short": "QR 스캔",
   "wallet.receive.receiving": "받는 중…",
   "wallet.receive.paste": "클립보드에서 붙여넣기",
   "wallet.receive.trust_mint_body":
@@ -1289,7 +1305,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "npub1… 또는 64자 16진수 Nostr pubkey를 입력하세요.",
   "wallet.zap.sent": "Nutzap을 보냈습니다",
-  "wallet.zap.failed": "Zap 실패",
   "wallet.zap.body":
     "상대가 NIP-61 nutzap 정보를 게시했다면 ecash가 상대의 키에 잠겨 다른 사람은 쓸 수 없게 되고, 되돌릴 수도 없습니다. 게시하지 않았다면 회수 가능한 토큰으로 전달됩니다. 어느 쪽인지 알려드립니다.",
   "wallet.zap.contact": "{name}에게 zap 보내기",
@@ -1893,9 +1908,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "뒤로 가기",
-  "settings.coming_soon": "곧 제공",
   "settings.opens_externally": "{label}, 앱 외부에서 열림",
-  "settings.peer_id": "피어 ID",
   "settings.share_peer_id": "내 피어 ID 공유",
   "settings.share_id_short": "ID 공유",
   "settings.share_app": "Airhop 앱 공유",
@@ -1935,7 +1948,6 @@ export const strings: Strings = {
   "settings.group.internet": "인터넷",
   "settings.group.nearby": "근처",
   "settings.group.sync": "동기화",
-  "settings.group.features": "기능",
   "settings.group.messages": "메시지",
   "settings.group.local": "로컬",
   "settings.group.media": "미디어",
@@ -1996,8 +2008,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "보내기 취소",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "지갑",
   "settings.general.undo_a11y": "보내기 취소: {value}",
   "settings.general.quality_a11y": "업로드 품질을 {value}(으)로 설정",
   "settings.general.undo_desc":
@@ -2016,14 +2026,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "세부 묘사와 속도의 균형",
   "settings.general.quality_high": "높음",
   "settings.general.quality_high_desc": "세부 묘사를 가장 많이 유지",
-  "settings.general.feature_wallet_desc":
-    "메시를 통해 개인 간에 Cashu ecash 보내기",
-  "settings.general.feature_wallet_a11y": "지갑 (항상 켜짐)",
-  "settings.general.feature_ai_desc":
-    "기기 안에서 동작하는 비공개 어시스턴트, 네트워크 호출 없음",
-  "settings.general.feature_feeds": "피드",
-  "settings.general.feature_feeds_desc":
-    "Bluesky와 Mastodon 피드를 읽고 게시하기",
   "settings.general.show_media": "미디어 자동 표시",
   "settings.general.show_media_desc":
     "사진과 동영상을 채팅에 바로 표시하거나, 탭해야 보이게 둡니다",

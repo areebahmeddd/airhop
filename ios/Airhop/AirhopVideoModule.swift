@@ -224,11 +224,7 @@ final class AirhopVideoCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDel
   /// mirrored: viewers see the scene as it is.
   private func orientConnection() {
     guard let connection = output.connection(with: .video) else { return }
-    if #available(iOS 17.0, *) {
-      if connection.isVideoRotationAngleSupported(90) { connection.videoRotationAngle = 90 }
-    } else if connection.isVideoOrientationSupported {
-      connection.videoOrientation = .portrait
-    }
+    if connection.isVideoRotationAngleSupported(90) { connection.videoRotationAngle = 90 }
     if connection.isVideoMirroringSupported {
       connection.automaticallyAdjustsVideoMirroring = false
       connection.isVideoMirrored = false

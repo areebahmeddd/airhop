@@ -4,7 +4,7 @@
 // calls `show` for every ring not arriving in the thread already on
 // screen, whether or not the app is in front; out of the foreground the
 // system tray is told as well (raiseRingNotification). ring-alert-sheet.tsx
-// renders it and owns the ringing.
+// renders it and, while mounted, owns the ringing.
 //
 // One ring sounds at a time and the rest wait, the way a second call waits
 // behind the first. Each keeps the window it arrived with: a ring that waited
@@ -24,6 +24,12 @@ export interface IncomingRing {
 interface IncomingRingState {
   current: IncomingRing | null;
   queue: IncomingRing[];
+  // Overlays mounted. None while the mesh outlives the screen (the app swiped
+  // from recents on Android, or a boot start): notification-pipeline then
+  // starts the loop, and endRingAlertFor stops it.
+  overlays: number;
+  // Counts an overlay in; the returned function counts it out.
+  attachOverlay: () => () => void;
   show: (ring: IncomingRing) => void;
   // The current ring is over: ring the next one still inside its window, or
   // fall silent.
@@ -50,9 +56,21 @@ function advance(
 export const useIncomingRingStore = create<IncomingRingState>((set) => ({
   current: null,
   queue: [],
+  overlays: 0,
+  attachOverlay() {
+    set((s) => ({ overlays: s.overlays + 1 }));
+    return () => set((s) => ({ overlays: s.overlays - 1 }));
+  },
   show(ring) {
     set((s) => {
-      if (s.current === null) return { current: ring, queue: [] };
+      // A ring past its window is over. With no overlay mounted nothing else
+      // retires it, and left in place it would hold every later ring back.
+      if (s.current === null || !stillRinging(s.current, Date.now())) {
+        return advance([
+          ...s.queue.filter((r) => r.peerID !== ring.peerID),
+          ring,
+        ]);
+      }
       // One ring per person: the receiver's cooldown makes a second inside
       // one window near impossible, and if one arrives it stands in for the
       // earlier one rather than ringing twice.

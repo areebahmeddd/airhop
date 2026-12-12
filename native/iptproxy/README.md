@@ -75,7 +75,7 @@ The `git add` is not optional on a first build. `verify-vendored.js` hashes trac
    GOOS=ios GOARCH=arm64 CGO_ENABLED=0 ../../go-tools/govulncheck ./...
    ```
 
-   A reachable finding goes upstream as an issue, and the update waits for a tag that carries the fix.
+   A reachable finding goes upstream as an issue, and the update waits for a tag that carries the fix. Known and accepted: GO-2026-6278 (`gorilla/websocket` draws WebSocket mask keys from `math/rand`). Since Go 1.24 that global source is the runtime's ChaCha8 generator and `rand.Seed` is a no-op, and the only real path to it is Snowflake's proxy mode, which Airhop never starts.
 
 Run the container build twice from clean and confirm `SHA256SUMS.android` does not move. If it does, something unpinned leaked into the build.
 

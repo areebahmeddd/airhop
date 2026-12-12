@@ -1,20 +1,43 @@
-// PKCS#7-style privacy padding, byte-identical to bitchat's MessagePadding.
+// PKCS#7-style privacy padding, byte-identical to bitchat-ios's MessagePadding.
 //
-// Frames are padded up to one of a few fixed block sizes, every pad byte equal to
-// the pad length, and the Ed25519 signature covers the padded unsigned encoding.
-// A single byte of difference means no bitchat node can verify an Airhop packet,
-// or the reverse.
+// Every pad byte equals the pad length, so the length lives in the last byte
+// and every decoder strips it the same way whichever block rule the sender
+// used. Two block rules coexist and must not be swapped:
+//
+//   - optimalBlockSize, the wire rule, as bitchat-ios pads: the frame grows to
+//     the next multiple of 256 up to 2048, so every frame up to 2048 bytes
+//     needs 0 to 255 pad bytes and none goes out at its true length.
+//   - signingBlockSize, the signing rule both bitchat clients sign under:
+//     256, 512, 1024 or 2048 with 16 bytes of headroom. The Ed25519 signature
+//     covers the unsigned encoding padded this way, so a single byte of
+//     difference means no bitchat node verifies an Airhop packet, or the
+//     reverse.
 
-// bitchat MessagePadding.blockSizes.
-const BLOCK_SIZES = [256, 512, 1024, 2048];
+// Every multiple of 256 up to 2048: the gap between two blocks never exceeds
+// the 255 bytes a single-byte pad length can express.
+const WIRE_BLOCK_SIZES = [256, 512, 768, 1024, 1280, 1536, 1792, 2048];
 
-// Smallest block a payload of `dataSize` fits into, accounting for the ~16-byte
-// AEAD tag overhead bitchat budgets for. Returns `dataSize` unchanged when the
-// data is larger than the biggest block (it will be fragmented anyway), which
-// makes pad() a no-op.
+const SIGNING_BLOCK_SIZES = [256, 512, 1024, 2048];
+
+// The AEAD tag headroom the signing rule budgets for.
+const SIGNING_HEADROOM = 16;
+
+// Smallest wire block a frame of `dataSize` fits into. Returns `dataSize`
+// unchanged past the biggest block (it will be fragmented anyway), which makes
+// pad() a no-op.
 export function optimalBlockSize(dataSize: number): number {
-  const totalSize = dataSize + 16;
-  for (const block of BLOCK_SIZES) {
+  for (const block of WIRE_BLOCK_SIZES) {
+    if (dataSize <= block) return block;
+  }
+  return dataSize;
+}
+
+// Block size for the signing preimage. Where the jump to the next block is
+// over 255 bytes (unsigned encodings of 241 to 256, 497 to 768 and 1009 to
+// 1792 bytes) pad() refuses, and the preimage is the bare encoding.
+export function signingBlockSize(dataSize: number): number {
+  const totalSize = dataSize + SIGNING_HEADROOM;
+  for (const block of SIGNING_BLOCK_SIZES) {
     if (totalSize <= block) return block;
   }
   return dataSize;

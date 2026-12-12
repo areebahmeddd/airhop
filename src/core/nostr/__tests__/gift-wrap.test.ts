@@ -7,10 +7,14 @@ import type { Event } from "nostr-tools";
 import {
   finalizeEvent,
   generateSecretKey,
+  getEventHash,
   getPublicKey,
   verifyEvent,
 } from "nostr-tools";
-import { bitchatNip44Encrypt } from "../bitchat-nip44";
+import * as nip17 from "nostr-tools/nip17";
+import * as nip44 from "nostr-tools/nip44";
+import * as nip59 from "nostr-tools/nip59";
+import { bitchatNip44Decrypt, bitchatNip44Encrypt } from "../bitchat-nip44";
 import {
   deriveNostrPrivKey,
   giftWrapSince,
@@ -312,6 +316,318 @@ describe("rumor shape", () => {
 
   it("rejects a rumor of any kind but 14", () => {
     expect(() => unwrapRumor({ kind: 1 })).toThrow();
+  });
+});
+
+// bitchat-ios speaks two ciphers and learns each npub's from what that
+// npub sends. Airhop opens both and answers in one.
+describe("standard NIP-44 v2 gift wraps", () => {
+  type Pair = { priv: Uint8Array; pub: string };
+
+  // A layer in the published NIP-44 v2, as a standard client writes it.
+  function nip44Encrypt(data: unknown, priv: Uint8Array, pub: string): string {
+    return nip44.encrypt(
+      JSON.stringify(data),
+      nip44.getConversationKey(priv, pub),
+    );
+  }
+
+  // Seals and wraps `rumor` with NIP-44 v2, each layer open to tampering.
+  function wrapNip44(
+    rumor: Record<string, unknown>,
+    sender: Pair,
+    recipientPub: string,
+    opts: {
+      wrapTags?: string[][];
+      sealTags?: string[][];
+      sealContent?: string;
+    } = {},
+  ): Event {
+    const now = Math.floor(Date.now() / 1000);
+    const seal = finalizeEvent(
+      {
+        kind: 13,
+        created_at: now,
+        tags: opts.sealTags ?? [],
+        content:
+          opts.sealContent ?? nip44Encrypt(rumor, sender.priv, recipientPub),
+      },
+      sender.priv,
+    );
+    const ephemeral = generateSecretKey();
+    return finalizeEvent(
+      {
+        kind: 1059,
+        created_at: now,
+        tags: opts.wrapTags ?? [["p", recipientPub]],
+        content: nip44Encrypt(seal, ephemeral, recipientPub),
+      },
+      ephemeral,
+    );
+  }
+
+  function rumorFrom(
+    sender: Pair,
+    recipientPub: string,
+    content: string,
+  ): Record<string, unknown> {
+    return nip59.createRumor(
+      { kind: 14, content, tags: [["p", recipientPub]] },
+      sender.priv,
+    );
+  }
+
+  it("opens a DM from a standard client, plain text and all", () => {
+    const sender = makePair();
+    const recipient = makePair();
+    const wrap = nip17.wrapEvent(
+      sender.priv,
+      { publicKey: recipient.pub },
+      "hello from amethyst",
+    );
+    const dm = unwrapDm(wrap, recipient.priv, Number.POSITIVE_INFINITY);
+    expect(dm.content).toBe("hello from amethyst");
+    expect(dm.senderPubkey).toBe(sender.pub);
+    expect(dm.format).toBe("nip44");
+  });
+
+  it("reports the rumor's own id", () => {
+    const sender = makePair();
+    const recipient = makePair();
+    const rumor = rumorFrom(sender, recipient.pub, "hi");
+    const dm = unwrapDm(
+      wrapNip44(rumor, sender, recipient.pub),
+      recipient.priv,
+      3600,
+    );
+    expect(dm.rumorId).toBe(rumor.id);
+  });
+
+  // bitchat-ios's NIP-44 mode carries the same bitchat1: envelope inside.
+  it("opens a bitchat1: envelope sent in NIP-44 mode", () => {
+    const sender = makePair();
+    const recipient = makePair();
+    const rumor = rumorFrom(sender, recipient.pub, "bitchat1:AQID");
+    const dm = unwrapDm(
+      wrapNip44(rumor, sender, recipient.pub),
+      recipient.priv,
+      3600,
+    );
+    expect(dm.content).toBe("bitchat1:AQID");
+    expect(dm.format).toBe("nip44");
+  });
+
+  it("accepts a rumor with no tags and no id", () => {
+    const sender = makePair();
+    const recipient = makePair();
+    const rumor = {
+      kind: 14,
+      pubkey: sender.pub,
+      created_at: Math.floor(Date.now() / 1000),
+      tags: [],
+      content: "hi",
+    };
+    const dm = unwrapDm(
+      wrapNip44(rumor, sender, recipient.pub),
+      recipient.priv,
+      3600,
+    );
+    expect(dm.rumorId).toBe(getEventHash(rumor));
+  });
+
+  it("accepts an outer p tag with a relay hint", () => {
+    const sender = makePair();
+    const recipient = makePair();
+    const wrap = wrapNip44(
+      rumorFrom(sender, recipient.pub, "hi"),
+      sender,
+      recipient.pub,
+      { wrapTags: [["p", recipient.pub, "wss://relay.example"]] },
+    );
+    expect(unwrapDm(wrap, recipient.priv, 3600).content).toBe("hi");
+  });
+
+  describe("refuses", () => {
+    const sender = makePair();
+    const recipient = makePair();
+    const other = makePair();
+
+    function attempt(
+      rumor: Record<string, unknown>,
+      opts?: Parameters<typeof wrapNip44>[3],
+    ): () => void {
+      const wrap = wrapNip44(rumor, sender, recipient.pub, opts);
+      return () => unwrapDm(wrap, recipient.priv, 3600);
+    }
+
+    it("a wrap whose p tags also name someone else", () => {
+      expect(
+        attempt(rumorFrom(sender, recipient.pub, "hi"), {
+          wrapTags: [
+            ["p", recipient.pub],
+            ["p", other.pub],
+          ],
+        }),
+      ).toThrow("addressed to us alone");
+    });
+
+    it("a wrap with no p tag", () => {
+      expect(
+        attempt(rumorFrom(sender, recipient.pub, "hi"), { wrapTags: [] }),
+      ).toThrow("addressed to us alone");
+    });
+
+    it("a seal carrying tags", () => {
+      expect(
+        attempt(rumorFrom(sender, recipient.pub, "hi"), {
+          sealTags: [["p", recipient.pub]],
+        }),
+      ).toThrow("Seal carries tags");
+    });
+
+    // Each layer's cipher is read from its own content, so a mixed envelope
+    // could otherwise pick the laxer checks for one layer.
+    it("a legacy seal inside a NIP-44 wrap", () => {
+      const rumor = rumorFrom(sender, recipient.pub, "hi");
+      expect(
+        attempt(rumor, {
+          sealContent: bitchatNip44Encrypt(
+            JSON.stringify(rumor),
+            hexToBytes(recipient.pub),
+            sender.priv,
+          ),
+        }),
+      ).toThrow("Seal cipher differs");
+    });
+
+    it("a NIP-44 seal inside a legacy wrap", () => {
+      const now = Math.floor(Date.now() / 1000);
+      const seal = finalizeEvent(
+        {
+          kind: 13,
+          created_at: now,
+          tags: [],
+          content: nip44Encrypt(
+            rumorFrom(sender, recipient.pub, "hi"),
+            sender.priv,
+            recipient.pub,
+          ),
+        },
+        sender.priv,
+      );
+      const ephemeral = generateSecretKey();
+      const wrap = finalizeEvent(
+        {
+          kind: 1059,
+          created_at: now,
+          tags: [["p", recipient.pub]],
+          content: bitchatNip44Encrypt(
+            JSON.stringify(seal),
+            hexToBytes(recipient.pub),
+            ephemeral,
+          ),
+        },
+        ephemeral,
+      );
+      expect(() => unwrapDm(wrap, recipient.priv, 3600)).toThrow(
+        "Seal cipher differs",
+      );
+    });
+
+    it("a rumor whose id is not its own", () => {
+      const rumor = { ...rumorFrom(sender, recipient.pub, "hi") };
+      rumor.id = "0".repeat(64);
+      expect(attempt(rumor)).toThrow("NIP-17 DM");
+    });
+
+    it("a signed rumor", () => {
+      const rumor = { ...rumorFrom(sender, recipient.pub, "hi") };
+      rumor.sig = "0".repeat(128);
+      expect(attempt(rumor)).toThrow("NIP-17 DM");
+    });
+
+    it("a rumor addressed to someone else", () => {
+      expect(attempt(rumorFrom(sender, other.pub, "hi"))).toThrow("NIP-17 DM");
+    });
+
+    it("a rumor with tags but no p tag", () => {
+      const rumor = nip59.createRumor(
+        { kind: 14, content: "hi", tags: [["subject", "x"]] },
+        sender.priv,
+      );
+      expect(attempt(rumor)).toThrow("NIP-17 DM");
+    });
+
+    it("a rumor of any kind but 14", () => {
+      const rumor = nip59.createRumor(
+        { kind: 15, content: "hi", tags: [["p", recipient.pub]] },
+        sender.priv,
+      );
+      expect(attempt(rumor)).toThrow("well-formed DM");
+    });
+
+    // NIP-44 v2's ceiling is 65,535 bytes of plaintext. nostr-tools decodes
+    // its extended padding past that; bitchat-ios does not.
+    it("a payload past NIP-44 v2's ceiling", () => {
+      const rumor = rumorFrom(sender, recipient.pub, "x".repeat(70_000));
+      expect(attempt(rumor)).toThrow("decrypt failed");
+    });
+
+    it("a NIP-44 wrap opened with the wrong key", () => {
+      const wrap = wrapNip44(
+        rumorFrom(sender, recipient.pub, "hi"),
+        sender,
+        recipient.pub,
+      );
+      expect(() => unwrapDm(wrap, other.priv, 3600)).toThrow();
+    });
+  });
+});
+
+// The risk: bitchat-ios records the mode of whatever an npub
+// sends it, and answers a NIP-44 sender in NIP-44, which would split the
+// conversation from every legacy-only client. So whatever the content, and
+// whatever a peer sent us, every layer wrapDm writes is the legacy cipher.
+describe("wrapDm sends only bitchat's legacy envelope", () => {
+  it.each([
+    ["a bitchat1: envelope", "bitchat1:AQID"],
+    ["an airhop1: envelope", "airhop1:AQID"],
+    ["plain text", "hello"],
+    ["an empty message", ""],
+  ])("for %s", (_label, content) => {
+    const sender = makePair();
+    const recipient = makePair();
+    const { event } = wrapDm(content, sender.priv, recipient.pub);
+
+    expect(event.content.startsWith("v2:")).toBe(true);
+    expect(event.tags).toEqual([["p", recipient.pub]]);
+    const sealJson = bitchatNip44Decrypt(
+      event.content,
+      hexToBytes(event.pubkey),
+      recipient.priv,
+    );
+    if (sealJson === null) throw new Error("legacy wrap must open");
+    const seal = JSON.parse(sealJson) as Event;
+    expect(seal.content.startsWith("v2:")).toBe(true);
+    expect(seal.tags).toEqual([]);
+    const rumorJson = bitchatNip44Decrypt(
+      seal.content,
+      hexToBytes(seal.pubkey),
+      recipient.priv,
+    );
+    if (rumorJson === null) throw new Error("legacy seal must open");
+    const rumor = JSON.parse(rumorJson) as Record<string, unknown>;
+    expect(rumor.tags).toEqual([]);
+    expect(rumor.id).toBeUndefined();
+    expect(rumor.sig).toBeUndefined();
+
+    const dm = unwrapDm(event, recipient.priv, 3600);
+    expect(dm.format).toBe("legacy");
+    expect(dm.content).toBe(content);
+  });
+
+  it("takes no cipher choice from its caller", () => {
+    expect(wrapDm.length).toBe(3);
   });
 });
 

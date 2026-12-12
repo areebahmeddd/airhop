@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "ወደ መነሻ ተመለስ",
   "common.last_updated": "መጨረሻ የተዘመነው: {date}",
+  "common.swipe": "ለማየት ያንሸራትቱ",
 
   "nav.aria": "ዋና አሰሳ",
   "nav.home": "የ Airhop መነሻ ገጽ",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "አወቃቀር",
-  "footer.link.blogs": "ብሎግ",
+  "footer.link.brand": "የምልክት ስብስብ",
   "footer.link.faq": "ተደጋጋሚ ጥያቄዎች",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -63,22 +64,18 @@ const strings: Strings = {
   "home.about.link.mesh": "የ Bluetooth Low Energy መረብ",
   "home.about.link.wire_protocol": "የማስተላለፊያ ፕሮቶኮል",
   "home.about.body.built":
-    "Airhop ለ iOS እና Android የተዘጋጀ ክፍት ምንጭ መተግበሪያ ሲሆን በ {mesh} ላይ በመሣሪያዎች መካከል በቀጥታ የግል መልእክት ለመላላክ ያገለግላል። በ {bitchat} መሠረት ላይ የተገነባ ሲሆን የእሱን {wire_protocol} እና የደህንነት አሠራር እንደገና ይጠቀማል፤ ከዚያም ከመስመር ውጭ በሆነ የ {ecash} ክፍያ እና ከመስመር ውጭ በሆነ AI ያሰፋቸዋል። ምንም የኢንተርኔት ግንኙነት ሳይኖር ይሠራል፤ መልእክቶችም በአቅራቢያ ባሉ መሣሪያዎች በኩል በራስ ሰር ይተላለፋሉ (በህንፃ ውስጥ በአንድ ዝላይ በግምት ከ 30 እስከ 50 ሜትር፣ በክፍት ቦታ ደግሞ የበለጠ)፣ እስከ 7 ዝላይ ድረስ።",
+    "Airhop ለ iOS እና Android የተዘጋጀ ክፍት ምንጭ መተግበሪያ ሲሆን በ {mesh} ላይ በመሣሪያዎች መካከል በቀጥታ የግል መልእክት ለመላላክ ያገልግላል። በ {bitchat} መሠረት ላይ የተገነባ ሲሆን የእሱን {wire_protocol} እና የደህንነት አሠራር እንደገና ይጠቀማል። ምንም የኢንተርኔት ግንኙነት ሳይኖር ይሠራል፤ መልእክቶችም በአቅራቢያ ባሉ መሣሪያዎች በኩል በራስ ሰር ይተላለፋሉ (በህንፃ ውስጥ በአንድ ዝላይ በግምት ከ 30 እስከ 50 ሜትር፣ በክፍት ቦታ ደግሞ የበለጠ)፣ እስከ 7 ዝላይ ድረስ።",
   "home.about.body.identity":
-    "ማንነትዎ በመሣሪያዎ ላይ የተፈጠረና በ {ios_keychain} ወይም በ {android_keystore} ውስጥ የተቀመጠ የ {ed25519} ቁልፍ ጥንድ ነው። መለያ የለም፣ ምዝገባ የለም፣ አገልጋይን የሚነካ ነገርም የለም። ማለትም ከተሰረዘ በኋላ ወደ እርስዎ የሚመራ ምንም ሳይተው እንደ ጊዜያዊ መተግበሪያ ሊያገለግል ይችላል።",
+    "ማንነትዎ በመሣሪያዎ ላይ የተፈጠረና በ {ios_keychain} ወይም በ {android_keystore} ውስጥ የተቀመጠ የ {ed25519} ቁልፍ ጥንድ ነው። መለያ የለም፣ ምዝገባ የለም፣ አገልጋይን የሚነካ ነገርም የለም። መተግበሪያውን ሲሰርዙት ወደ እርስዎ የሚመራ ምንም አይቀርም።",
   "home.about.body.crypto":
-    "እያንዳንዱ ክፍለ ጊዜ ለተረጋገጠ የመጀመሪያ ልውውጥ የ {noise} ፕሮቶኮልን ይጠቀማል። በAirhop ስልኮች መካከል ያሉ ቀጥታ የግል መልእክቶች የ {ratchet} ስልተ ቀመርን ይጠቀማሉ፤ ማለትም ቁልፍ ወደፊት ቢወጣም እንኳ አስቀድመው የተላኩ መልእክቶችን መክፈት አይችልም። የአስቸኳይ ጊዜ ማጥፋት ሁሉንም ቁልፎችና መልእክቶች በሰከንዶች ውስጥ ያጠፋል።",
+    "እያንዳንዱ ክፍለ ጊዜ ለተረጋገጠ የመጀመሪያ ልውውጥ የ {noise} ፕሮቶኮልን ይጠቀማል። ቀጥታ የግል መልእክቶች የ {ratchet} ስልተ ቀመርን ይጠቀማሉ፤ ማለትም ቁልፍ ወደፊት ቢወጣም እንኳ አስቀድመው የተላኩ መልእክቶችን መክፈት አይችልም። የአስቸኳይ ጊዜ ማጥፋት ሁሉንም ቁልፎችና መልእክቶች በሰከንዶች ውስጥ ያጠፋል።",
   "home.about.body.internet":
     "እርስዎና ሰዎችዎ ከ Bluetooth ክልል ውጭ ሲሆኑ የ {nostr} ማስተላለፊያዎች በኢንተርኔት በኩል እንደ ድልድይ ያገለግላሉ፤ በ {nip17} ቅርጽ የተጠቀለሉ ቀጥታ መልእክቶችን ይጠቀማሉ። ስለዚህ ሁለታችሁም በመስመር ላይ ስትሆኑ መረቡ ወደ መላው ዓለም ይዘረጋል። የ {tor} ድጋፍ በ iOS እና በ Android ላይ በ {arti} በኩል ይገኛል፤ Tor ለሚያግዱ አውታረ መረቦችም የ {obfs4}፣ የ {snowflake} እና የ {webtunnel} ድልድዮች አሉ።",
   "home.about.optional.title": "Airhop እርስዎ ማብራት የሚችሏቸው አማራጭ ባህሪዎች አሉት:",
   "home.about.optional.payments.label": "ከመስመር ውጭ ክፍያ:",
-  "home.about.optional.payments.body":
-    "የ {cashu} ፕሮቶኮልን በመጠቀም በመረቡ ላይ ክፍያ ይላኩ እና ይቀበሉ (Bitcoin ብቻ)።",
-  "home.about.optional.ai.label": "ከመስመር ውጭ AI:",
-  "home.about.optional.ai.body":
-    "አስፈላጊ ጥያቄዎችን መመለስ የሚችል በመሣሪያው ላይ የሚሠራ ትንሽ የ AI ረዳት። ሁሉም ሂደትና መረጃ በመሣሪያዎ ላይ ይቆያል።",
+  "home.about.optional.payments.body": "የ {cashu} {ecash} ፕሮቶኮልን በመጠቀም በመረቡ ላይ ክፍያ ይላኩ እና ይቀበሉ።",
   "home.about.body.compatible":
-    "Airhop በፕሮቶኮል ደረጃ ከ bitchat ጋር ይጣጣማል። በአንድ መረብ ላይ ያሉ የ Airhop መሣሪያና የ bitchat መሣሪያ እርስ በርስ በራስ ሰር ይገኛኛሉ፤ ያለ ምንም ማዋቀር መልእክቶችንና ቀጥታ መልእክቶችን መለዋወጥ ይችላሉ።",
+    "Airhop በፕሮቶኮል ደረጃ ከ bitchat ጋር ይጣጣማል። በአንድ መረብ ላይ ያሉ የ Airhop መሣሪያና የ bitchat መሣሪያ እርስ በርስ በራስ ሰር ይገኛኛሉ፤ ያለ ምንም ማዋቀር መልእክቶችን መለዋወጥ ይችላሉ።",
 
   "home.situations.eyebrow": "መቼ እንደሚያስፈልግ",
   "home.situations.title": "መረቡ ለሚቋረጥበት ቀን።",
@@ -129,7 +126,6 @@ const strings: Strings = {
   "home.how.relay.line": "መልእክት ከስልክ ወደ ስልክ እስከ ሰባት ዝላይ ድረስ ይዘላል። በመሃል ያሉ ስልኮች የሚሸከሙትን ፈጽሞ አያዩም።",
   "home.how.reach.title": "የበለጠ ርቀት",
   "home.how.reach.line": "ኢንተርኔት ሲኖር የ Nostr ማስተላለፊያዎች ያንኑ ውይይት የበለጠ ያርቁታል፤ ከተፈለገም በ Tor በኩል።",
-  "home.how.swipe": "ለማየት ያንሸራትቱ",
   "home.how.diagram": "የ BLE መረብ · በመሣሪያዎች መካከል ያለ አካባቢያዊ መረብ",
   "home.how.legend.node": "የ BLE መረብ መስቀለኛ (ከመስመር ውጭ)",
   "home.how.legend.relay": "የበርካታ ዝላይ ማስተላለፍ (በ Noise XX የተመሰጠረ)",
@@ -152,12 +148,14 @@ const strings: Strings = {
   "home.features.messaging.location.name": "የቦታ ሰርጦች",
   "home.features.messaging.location.line": "ከአንድ ቦታ ጋር የተሳሰሩ ክፍሎች፣ ከአንድ ሰፈር እስከ አንድ ክልል።",
   "home.features.messaging.groups.name": "የግል ሰርጦችና ቡድኖች",
-  "home.features.messaging.groups.line": "ለክፍል የግብዣ አገናኞች፣ ወይም እስከ 16 ሰዎች የተፈረመ ዝርዝር።",
+  "home.features.messaging.groups.line": "ለክፍል የግብዣ አገናኞች፣ ወይም እስከ 64 ሰዎች የተፈረመ ዝርዝር።",
   "home.features.messaging.board.name": "የማስታወቂያ ሰሌዳ",
   "home.features.messaging.board.line": "እስከ ሰባት ቀናት ድረስ በአንድ አካባቢ ተለጥፈው የሚቆዩ ማስታወቂያዎች።",
   "home.features.messaging.voice.name": "ቀጥታ ድምጽ እና ቪዲዮ",
   "home.features.messaging.voice.line":
     "ማይክሮፎኑን ተጭነው ይነጋገሩ፣ ወይም በካሜራ ቀጥታ ያስተላልፉ፣ በክልሉ ውስጥ ላለ ማንኛውም ሰው።",
+  "home.features.messaging.ring.name": "ደውል",
+  "home.features.messaging.ring.line": "መልእክቶቻቸውን እንዲያዩ በአቅራቢያ ያለ እውቂያ ስልክ እንዲጮህ ያድርጉ።",
   "home.features.messaging.notes.name": "የድምጽ መልእክቶች",
   "home.features.messaging.notes.line": "የተቀዳ ድምጽ፣ አቅጣጫ ከመተየብ ይፈጥናል።",
   "home.features.messaging.files.name": "ፎቶዎች፣ ቪዲዮና ፋይሎች",
@@ -189,7 +187,7 @@ const strings: Strings = {
   "home.features.networking.hops.name": "ባለብዙ ዝላይ ቅብብል",
   "home.features.networking.hops.line": "እያንዳንዱ ስልክ መልእክቶችን ያስተላልፋል፣ እስከ ሰባት ዝላይ።",
   "home.features.networking.bridge.name": "የመረብ ድልድይ",
-  "home.features.networking.bridge.line": "የሕዝብ ውይይትዎን ከክልል ውጭ ካለ በአቅራቢያው ካለ ስብስብ ጋር ያገናኛል።",
+  "home.features.networking.bridge.line": "የሕዝብ ውይይትዎን ከክልል ውጭ ካለ ስብስብ ጋር በኢንተርኔት ያገናኛል።",
   "home.features.networking.wifi.name": "የ Wi-Fi ፈጣን መንገድ",
   "home.features.networking.wifi.line": "በሁለት Android ወይም በሁለት iPhone መካከል ፈጣን ዝውውር።",
   "home.features.networking.bitchat.name": "ከ bitchat ጋር ይጣጣማል",
@@ -212,10 +210,10 @@ const strings: Strings = {
   "home.features.optional.cashu.line": "ማንኛውም ስልክ በመስመር ላይ ሳይሆን አጠገብዎ ላለው ሰው ይክፈሉ።",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "በ Lightning መረብ በኩል በ bitcoin ይሙሉ ወይም ያውጡ።",
-  "home.features.optional.ai.name": "አካባቢያዊ AI",
-  "home.features.optional.ai.line": "በመሣሪያው ላይ መልስ፣ ከስልኩ ምንም አይወጣም።",
-  "home.features.optional.social.name": "የማህበራዊ ድልድዮች",
-  "home.features.optional.social.line": "በዚያው ማንነት Bluesky እና Mastodon።",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line": "ለ Nostr እውቂያ ይክፈሉ፤ እነሱ ብቻ እንዲያወጡት በቁልፋቸው ተቆልፎ።",
+  "home.features.optional.recovery.name": "የቦርሳ መልሶ ማግኛ",
+  "home.features.optional.recovery.line": "አሥራ ሁለት ቃላት ቀሪ ሂሳብዎን በአዲስ ስልክ ላይ መልሰው ይገነባሉ።",
 
   "home.compare.eyebrow": "በንጽጽር",
   "home.compare.title": "ከመስመር ውጭ፣ ያለ ተጨማሪ መሣሪያ፣ እና ክፍት።",
@@ -281,10 +279,6 @@ const strings: Strings = {
   "page.faq.meta": "ስለ Airhop የተለመዱ ጥያቄዎች።",
   "page.faq.contact": "እዚህ መልስ ያላገኙ ጥያቄዎችን ወደ {email} መላክ ወይም በ {github} ላይ ውይይት በመክፈት ማንሳት ይችላሉ።",
 
-  "page.blogs.eyebrow": "ብሎግ",
-  "page.blogs.title": "በቅርቡ ይመጣል",
-  "page.blogs.body": "ስለ መረብ ግንኙነት፣ ግላዊነትና ከመስመር ውጭ ቅድሚያ ስለሚሰጥ ሶፍትዌር የተጻፉ ጽሑፎች።",
-
   "page.brand.eyebrow": "ምልክት",
   "page.brand.title": "የምልክት ስብስብ",
   "page.brand.meta":
@@ -307,20 +301,16 @@ const strings: Strings = {
 
   "seo.architecture.title": "አወቃቀር — Airhop",
   "seo.architecture.description":
-    "Airhop ከላይ እስከ ታች እንዴት እንደሚሠራ: ማንነት፣ የማስተላለፊያ ምርጫ፣ የ Bluetooth መረብ፣ ምስጠራ፣ የኢንተርኔት ንብርብር፣ Tor፣ ከመስመር ውጭ ecash፣ በመሣሪያው ላይ AI እና ከ bitchat ጋር የሚጣጣም የማስተላለፊያ ቅርጸት።",
+    "Airhop ከላይ እስከ ታች እንዴት እንደሚሠራ: ማንነት፣ የማስተላለፊያ ምርጫ፣ የ Bluetooth መረብ፣ ምስጠራ፣ የኢንተርኔት ንብርብር፣ Tor፣ ከመስመር ውጭ ecash እና ከ bitchat ጋር የሚጣጣም የማስተላለፊያ ቅርጸት።",
   "seo.architecture.breadcrumb": "አወቃቀር",
   "seo.architecture.headline": "የ Airhop አወቃቀር",
   "seo.architecture.summary":
-    "የ Airhop ሙሉ ቴክኒካዊ ትንተና: ማንነት፣ ማስተላለፊያዎች፣ የ Bluetooth መረብ፣ ምስጠራ፣ የ Nostr ኢንተርኔት ንብርብር፣ Tor፣ የ Cashu ቦርሳ፣ በመሣሪያው ላይ ያለ የ AI ረዳት እና የማስተላለፊያ ቅርጸት።",
+    "የ Airhop ሙሉ ቴክኒካዊ ትንተና: ማንነት፣ ማስተላለፊያዎች፣ የ Bluetooth መረብ፣ ምስጠራ፣ የ Nostr ኢንተርኔት ንብርብር፣ Tor፣ የ Cashu ቦርሳ እና የማስተላለፊያ ቅርጸት።",
 
   "seo.faq.title": "በተደጋጋሚ የሚጠየቁ ጥያቄዎች — Airhop",
   "seo.faq.description":
     "ስለ Airhop የ Bluetooth መረብ መልእክት፣ ምስጠራ፣ ከመስመር ውጭ ክፍያ፣ የ Nostr ኢንተርኔት ንብርብርና ከ bitchat ጋር ስላለው መጣጣም መልሶች።",
   "seo.faq.breadcrumb": "ተደጋጋሚ ጥያቄዎች",
-
-  "seo.blogs.title": "ብሎግ — Airhop",
-  "seo.blogs.description": "ስለ መረብ ግንኙነት፣ ግላዊነትና ከመስመር ውጭ ቅድሚያ ስለሚሰጥ ሶፍትዌር የተጻፉ ጽሑፎች።",
-  "seo.blogs.breadcrumb": "ብሎግ",
 
   "seo.brand.title": "የምልክት ስብስብ — Airhop",
   "seo.brand.description":

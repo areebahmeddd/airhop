@@ -42,6 +42,7 @@ import {
   type SwapPreview,
 } from "@cashu/cashu-ts";
 import { KEYCHAIN_ITEMS, readSecret, writeSecret } from "@core/crypto/keychain";
+import { PRIVATE_MESSAGE_MAX_CONTENT_BYTES } from "@core/mesh/wire/noise-payload";
 import type { NostrClient } from "@core/nostr/nostr-client";
 import {
   bareToken,
@@ -68,6 +69,7 @@ import {
   type NutzapInfo,
   type ReceivedNutzap,
 } from "@core/payments/nutzap";
+import { bareInvoice } from "@core/payments/scan";
 import type { StoredProof } from "@core/payments/stored-proof";
 import {
   rebuildSwapPreview,
@@ -102,13 +104,14 @@ import {
   type StoredMint,
   type WalletTx,
 } from "@store/wallet-store";
-import { formatUnitAmount } from "@utils/format";
+import { amountParts, formatUnitAmount, unitLabel } from "@utils/format";
 import {
   translateStored,
   txFailure,
   txFailureVerbatim,
   type TxFailure,
 } from "@utils/message-text";
+import { utf8ByteLength } from "@utils/utf8-budget";
 import { Platform } from "react-native";
 
 import { internetOff, torClaimed } from "./network-gate";
@@ -1667,9 +1670,17 @@ async function receiveTokenOnce(
     assertSameWallet(epoch);
     creditProofs(url, info.unit, result.keep, { verified: true });
     markClaimed(info);
-    store.updateTx(txId, { status: "completed", swapPreview: undefined });
+    // What landed, net of the mint's input fees, which is what the row and the
+    // "+amount" both say.
+    const received = result.keep.reduce((s, p) => s + p.amount.toNumber(), 0);
+    store.updateTx(txId, {
+      status: "completed",
+      amount: received,
+      fee: Math.max(0, info.amount - received),
+      swapPreview: undefined,
+    });
     return {
-      amount: info.amount,
+      amount: received,
       unit: info.unit,
       mintUrl: url,
       memo: info.memo,
@@ -1903,6 +1914,9 @@ export interface SendQuote {
 export interface PreparedSend extends SendQuote {
   txId: string;
   token: string;
+  // The same coins without their DLEQ proofs, when those carry the token past
+  // one private message: what a bitchat phone can be sent.
+  compactToken?: string;
 }
 
 // Whole days a send was priced from a fee schedule past `KEYSET_TTL_MS`, the
@@ -2030,7 +2044,10 @@ export async function prepareSend(params: {
       "inexact",
       {
         key: "wallet.svc.spend_changed",
-        vars: { spend: quote.spend, unit: quote.unit },
+        vars: {
+          spend: amountParts(quote.spend, quote.unit).amount,
+          unit: unitLabel(quote.unit),
+        },
       },
       t("wallet.svc.spend_changed_body"),
     );
@@ -2040,15 +2057,12 @@ export async function prepareSend(params: {
       "inexact",
       {
         key: "wallet.svc.inexact_title",
-        vars: {
-          amount: params.amount,
-          unit: quote.unit,
-        },
+        vars: amountParts(params.amount, quote.unit),
       },
       t("wallet.svc.inexact_detail", {
-        spend: quote.spend,
-        unit: quote.unit,
-        extra: quote.spend - quote.amount,
+        spend: amountParts(quote.spend, quote.unit).amount,
+        unit: unitLabel(quote.unit),
+        extra: amountParts(quote.spend - quote.amount, quote.unit).amount,
       }),
     );
   }
@@ -2086,7 +2100,16 @@ export async function prepareSend(params: {
     token,
   });
 
-  return { ...quote, txId, token };
+  const compactToken =
+    utf8ByteLength(token) > PRIVATE_MESSAGE_MAX_CONTENT_BYTES
+      ? buildToken(quote.mintUrl, quote.proofs, quote.unit, params.memo, false)
+      : undefined;
+  return {
+    ...quote,
+    txId,
+    token,
+    ...(compactToken !== undefined && { compactToken }),
+  };
 }
 
 export function confirmSend(txId: string): void {
@@ -2173,7 +2196,9 @@ export function failSend(txId: string, reason: TxFailure): void {
 }
 
 // The named mint, or one covering the amount alone: a token cannot combine
-// proofs from two mints.
+// proofs from two mints. Of those, the largest balance that still covers it
+// after the mint's cached input fees (unknown fees count as none), as
+// bitchat-ios picks, so one mint's fees never fail a send another could pay.
 function pickAccount(
   amount: number,
   unit: string,
@@ -2187,7 +2212,11 @@ function pickAccount(
       proofs,
       balance: proofs.reduce((s, p) => s + p.amount, 0),
     }))
-    .sort((a, b) => b.balance - a.balance);
+    .sort(
+      (a, b) =>
+        b.balance - a.balance ||
+        (a.mintUrl < b.mintUrl ? -1 : a.mintUrl > b.mintUrl ? 1 : 0),
+    );
 
   if (candidates.length === 0) {
     throw new WalletError(
@@ -2209,20 +2238,32 @@ function pickAccount(
     return hit;
   }
 
-  const covering = candidates.find((c) => c.balance >= amount);
-  if (covering) return covering;
+  const covering = candidates.filter((c) => c.balance >= amount);
+  const afterFees = covering.find(
+    (c) =>
+      selectProofsForAmount(
+        c.proofs,
+        amount,
+        storedMint(c.mintUrl)?.feePpkByKeysetId,
+      ) !== null,
+  );
+  const picked = afterFees ?? covering.at(0);
+  if (picked) return picked;
 
   const total = candidates.reduce((s, c) => s + c.balance, 0);
   if (total >= amount) {
     throw new WalletError(
       "insufficient",
       { key: "wallet.svc.split_across_mints" },
-      t("wallet.svc.no_single_mint", { amount, unit }),
+      t("wallet.svc.no_single_mint", amountParts(amount, unit)),
     );
   }
   throw new WalletError("insufficient", {
     key: "wallet.svc.have_tried_send",
-    vars: { total, unit, amount },
+    vars: {
+      ...amountParts(amount, unit),
+      total: amountParts(total, unit).amount,
+    },
   });
 }
 
@@ -3743,12 +3784,30 @@ export async function quoteLightningWithdrawal(params: {
   assertMintNetworkAllowed();
   const unit = params.unit ?? "sat";
   const url = normalizeMintUrl(params.mintUrl);
-  const invoice = params.invoice.trim().replace(/^lightning:/i, "");
-  if (!/^ln(bc|tb|bcrt)[0-9a-z]+$/i.test(invoice)) {
+  const invoice = bareInvoice(params.invoice);
+  if (invoice === null) {
     throw new WalletError(
       "invalid-invoice",
       { key: "wallet.svc.not_an_invoice" },
       t("wallet.svc.not_an_invoice_body"),
+    );
+  }
+  // An earlier payment of it may still go through, and the user was told not
+  // to pay it again until the mint says.
+  const inDoubt = useWalletStore
+    .getState()
+    .history.some(
+      (tx) =>
+        tx.kind === "melt" &&
+        tx.status === "pending" &&
+        tx.invoice?.toLowerCase() === invoice,
+    );
+  if (inDoubt) {
+    throw new WalletError(
+      "mint-error",
+      { key: "wallet.svc.lock_in_doubt" },
+      t("wallet.svc.payment_in_doubt_body"),
+      { inDoubt: true },
     );
   }
 
@@ -3772,7 +3831,11 @@ export async function quoteLightningWithdrawal(params: {
   if (balance < total) {
     throw new WalletError("insufficient", {
       key: "wallet.svc.invoice_needs",
-      vars: { total, unit, balance },
+      vars: {
+        total: amountParts(total, unit).amount,
+        unit: unitLabel(unit),
+        balance: amountParts(balance, unit).amount,
+      },
     });
   }
 
@@ -4191,7 +4254,7 @@ export async function consolidateMints(params: {
   if (sourceBalance <= 0) {
     throw new WalletError("insufficient", {
       key: "wallet.svc.nothing_to_move",
-      vars: { mint: hostOf(from), unit },
+      vars: { mint: hostOf(from), unit: unitLabel(unit) },
     });
   }
 

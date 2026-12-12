@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "完了",
   "common.continue": "続ける",
   "common.try_again": "もう一度試す",
+  "common.camera_failed": "カメラを開けませんでした",
   "common.add": "追加",
   "common.remove": "取り除く",
   "common.delete": "削除",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "チャットを絞り込む",
   "chat.filter.all": "すべて",
   "chat.filter.unread": "未読",
+  "chat.filter.groups": "グループ",
   "chat.filter.verified": "検証済み",
   "chat.filter.nearby": "近く",
   "chat.filter.private": "プライベート",
@@ -238,8 +240,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "メッシュタブでピアをタップすると、暗号化されたDMを始められます。",
   "chat.dm.contact_info": "連絡先情報",
+  "chat.group.info": "グループ情報",
   "chat.dm.pin": "チャットをピン留め",
   "chat.dm.unpin": "ピン留めを解除",
+  "chat.pin_limit": "ピン留めできるチャットは最大{max}件です",
+  "chat.pin_limit_body": "どれかの固定を外してください。",
   "chat.dm.mute": "チャットをミュート",
   "chat.dm.unmute": "ミュートを解除",
   "chat.dm.clear_body":
@@ -279,7 +284,7 @@ export const strings: Strings = {
   "chat.new.group": "プライベートグループを作成",
   "chat.new.group_label": "プライベートグループ",
   "chat.new.group_desc":
-    "特定の人を選びます。最大16人。Bluetoothの中だけで動きます。",
+    "特定の人を選びます。最大64人。Bluetooth で、インターネットがオンならそちらでも届きます。",
   "chat.new.place": "ジオハッシュで場所へ移動",
   "chat.new.place_label": "場所へ移動",
   "chat.new.place_desc":
@@ -314,10 +319,10 @@ export const strings: Strings = {
     "Bluetoothとインターネットの両方でメンバーに届きます。",
   "chat.join.reach_mesh": "Bluetooth圏内に留まります。",
   "chat.join.contact_card":
-    "連絡先カードです。連絡先に追加してチャットを開きます。",
+    "連絡先コードです。連絡先に追加してチャットを開きます。",
   "chat.join.unverified": "このリンクは検証できませんでした",
   "chat.join.unverified_body":
-    "連絡先カードが自身の鍵と一致しないため、追加しませんでした。新しいものを送ってもらってください。",
+    "連絡先コードが自身の鍵と一致しないため、追加しませんでした。新しいものを送ってもらってください。",
   "chat.join.paste": "クリップボードから貼り付け",
   "chat.join.join": "参加",
   "chat.join.public_channel":
@@ -326,7 +331,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "{name}とのダイレクトメッセージ。",
   "chat.join.joined_as": "{name}として参加しました",
   "chat.join.name_clash_body":
-    "すでに別の{name}に参加しています。チャンネル名はただのラベルなので、この招待は独自のチャンネルを開き、元のチャンネルはそのまま残っています。どちらもチャンネル情報から名前を変えられます。",
+    "すでに別の{name}に参加しています。チャンネル名はただのラベルなので、この招待は独自のチャンネルを開き、元のチャンネルはそのまま残っています。",
   "chat.join.paste_hint":
     "Airhopのリンクはairhop://で始まります。ここに貼り付けるか、タップしたリンクで入力された内容を確認してください。",
   "chat.join.key_note":
@@ -420,7 +425,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "{name}からあなたを削除しました",
   "chat.group.add_failed": "追加できませんでした",
   "chat.group.add_failed_body":
-    "何も変わっていません。相手が今つながらないか、グループが16人でいっぱいか、あなたが作成者ではないかのいずれかです。",
+    "何も変わっていません。相手が今つながらないか、グループが64人でいっぱいか、あなたが作成者ではないかのいずれかです。",
   "chat.group.remove_failed": "削除できませんでした",
   "chat.group.remove_failed_body":
     "何も変わっていません。メンバーを変更できるのはグループを作った人だけです。",
@@ -429,9 +434,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "エンドツーエンド暗号化。メッセージを読めるのはメンバーだけです。",
   "chat.group.cap":
-    "あなたが選んだ最大16人です。招待リンクはないので、転送されて誰かが入ってくることはありません。",
-  "chat.group.bluetooth":
-    "Bluetoothのみ。圏外のメンバーには、戻ってきた時点でメッセージが届きます。",
+    "あなたが選んだ最大64人です。招待リンクはないので、転送されて誰かが入ってくることはありません。",
+  "chat.group.reach":
+    "Bluetooth の届く範囲のメンバーには直接届きます。それ以外のメンバーには、インターネットがオンならそちらで、または範囲に戻った時点で届きます。",
   "chat.group.members_label": "メンバー",
   "chat.group.none_in_range":
     "圏内に誰もいません。グループを作るときはメンバーが近くにいる必要があります。",
@@ -501,7 +506,7 @@ export const strings: Strings = {
     "どちらかが移動しても話し続けられるよう、連絡先を共有します。相手にあなたの恒久的な識別情報が伝わります。",
   "chat.geo.card_sent": "共有済み · 相手の分を待っています",
   "chat.thread.left_cell":
-    "このエリアを離れたため、ここでは相手から届きません。どこでも話し続けるにはコードを交換してください。",
+    "このエリアを離れたため、ここでは相手から届きません。どこでも話し続けるには連絡先を交換してください。",
   "chat.thread.no_route":
     "今は届きません。経路ができ次第、メッセージを送ります。",
   "chat.thread.empty": "メッセージはまだありません",
@@ -550,11 +555,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name}にメンション",
   "chat.thread.someone_talking": "{hold}。今は{name}が話しています。",
   "chat.thread.attach_note":
-    "ファイルはBluetooth圏内にのみ送られます。テキストと支払いはインターネット上の連絡先にも届きますが、添付は届きません。",
+    "動画とファイルはBluetooth圏内にのみ送られます。写真とボイスメモは、オンラインの間はインターネット上の連絡先にも届きます。",
   "chat.thread.media_securing":
     "先に相手との暗号化を準備しています。少ししてからもう一度お試しください。",
   "chat.thread.media_unsupported":
     "相手のアプリは暗号化された写真やボイスメモを受け取れないため、送信しませんでした。",
+  "chat.thread.media_tor":
+    "Torがオンの間、写真とボイスメモはインターネット経由で送れません。",
   "chat.thread.message_peer": "{name}にメッセージ",
   "chat.thread.send": "メッセージを送信",
   "chat.thread.group": "グループ",
@@ -582,6 +589,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "ダブルタップして長押しでその他の操作",
   "chat.bubble.more_options": "その他の操作",
   "chat.bubble.open_link": "{link}を開く",
+  "chat.bubble.link_confirm_body":
+    "Airhopの外、ブラウザで開きます。サイトからあなたのIPアドレスが見えます。",
+  "chat.bubble.link_confirm_open": "開く",
   "chat.bubble.status_delivered": "配信済み",
   "chat.bubble.status_read": "既読",
   "chat.bubble.failed_retry": "送信できませんでした。タップで再試行。",
@@ -606,6 +616,21 @@ export const strings: Strings = {
   "chat.action.forward": "転送",
   "chat.action.select": "選択",
   "chat.select.cancel": "選択を解除",
+  "chat.action.reply": "返信",
+  "chat.action.react": "{emoji}でリアクション",
+  "chat.reply.replying_to": "{name}に返信",
+  "chat.reply.cancel": "返信をキャンセル",
+  "chat.reply.a11y": "{name}への返信（{snippet}）：{body}",
+  "chat.reply.show_quoted": "引用元のメッセージを表示",
+  "chat.reaction.chip": "{emoji}のリアクション",
+  "chat.preview.reaction": "{emoji}でリアクションしました",
+  "chat.preview.ecash": "ecash",
+  "chat.remote_media.body": "bitchatから共有されました。Airhopでは開けません。",
+  "chat.remote_media.tap_load": "タップして読み込む",
+  "chat.remote_media.loading": "読み込み中…",
+  "chat.remote_media.failed": "読み込めませんでした。タップで再試行。",
+  "chat.remote_media.internet_off": "インターネットがオフです",
+  "chat.remote_media.tor_paused": "Torがオンの間は停止中",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "カメラ",
@@ -721,6 +746,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5秒進む",
   "chat.media.image": "画像",
   "chat.media.tap_load_photo": "タップして写真を読み込む",
+  "chat.media.tap_load_voice": "タップしてボイスメモを読み込む",
   "chat.media.open_document": "{name}を開く",
   "chat.media.document": "書類",
   "chat.media.tap_load_video": "タップして動画を読み込む",
@@ -743,6 +769,12 @@ export const strings: Strings = {
     "ブロードキャストの添付は署名はされますが暗号化はされないため、プライベートチャンネルに送ると、ここのテキストが暗号化されたままなのに添付だけ平文になってしまいます。",
   "media.blocked.private_group":
     "ブロードキャストの添付は署名はされますが暗号化はされないため、プライベートグループに送ると、ここのテキストが暗号化されたままなのに添付だけ平文になってしまいます。",
+  "media.blocked.group_voice":
+    "ライブ通話は Bluetooth の届く範囲にいるグループのメンバーに届きます。今、このグループのメンバーは範囲内にいません。グループへのボイスメモにはインターネットが必要です。",
+  "media.blocked.group_voice_tor":
+    "ライブ通話は Bluetooth の届く範囲にいるグループのメンバーに届きます。今、このグループのメンバーは範囲内にいません。Torがオンの間、ボイスメモはインターネット経由で送れません。",
+  "media.blocked.group_voice_off":
+    "グループでの会話にはライブ通話を使いますが、オフになっています。Bluetooth の届く範囲のメンバーに届けるには、設定でオンにしてください。",
   "media.blocked.location_channel":
     "位置チャンネルはインターネット経由で人に届き、写真、ファイル、ボイスメモはBluetoothを通るため、決して届きません。",
 
@@ -800,7 +832,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "マイク",
   "chat.live_video.no_sound": "音声なし",
   "chat.live_video.flip": "カメラを切り替え",
-  "chat.live_video.camera_failed": "カメラを開けませんでした",
   "chat.live_video.camera_lost": "カメラが停止したため、配信を終了しました",
   "chat.live_video.failed": "ライブ配信を開始できませんでした",
   "chat.live_video.kept_here":
@@ -846,15 +877,13 @@ export const strings: Strings = {
     "この支払いをウォレットに戻したため、配信されません",
   "chat.info.about": "概要",
   "chat.info.group_desc":
-    "プライベートグループです。作成者が追加したメンバーだけが読め、Bluetoothの中に留まります。",
+    "プライベートグループです。メンバーだけが読めます。Bluetooth でもインターネットでも同じです。",
   "chat.info.teleported_desc":
     "このジオハッシュセルの公開位置チャンネルです。Airhopでもbitchatでも、このセルにいる人全員がインターネット経由で共有します。あなたはテレポート中で、実際にここにいるわけではありません。",
   "chat.info.custom_desc":
     "カスタムチャンネルです。名前を知っていれば、どのAirhopまたはbitchatの端末からでも参加できます。",
   "chat.info.private_e2ee": "プライベート · エンドツーエンド暗号化",
   "chat.info.public_plain": "公開 · 暗号化なし",
-  "chat.info.group_privacy":
-    "このグループを読めるのは下に表示されているメンバーだけです。メッセージはBluetoothに留まるため、圏外のメンバーには戻ってきた時点で届きます。",
   "chat.info.teleport_privacy":
     "テレポートしてきた場所です。インターネット経由でこのセルの全員に届き、Bluetooth圏内の誰にも届きません。",
   "chat.info.location_off_privacy":
@@ -920,7 +949,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "ピアID",
   "chat.contact.rename": "名前を変更",
   "chat.contact.rename_needs_contact":
-    "鍵を持っている相手なら名前を変えられます。先に連絡先カードを交換すると、あなたにだけ見える名前を付けられます。",
+    "鍵を持っている相手なら名前を変えられます。先に連絡先を交換すると、あなたにだけ見える名前を付けられます。",
   "chat.contact.rename_needs_keys":
     "この連絡先の鍵はまだありません。メッセージを送るかコードを読み取ると、あなたにだけ見える名前を付けられます。",
   "chat.contact.renamed_by_you": "あなたが付けた名前",
@@ -956,8 +985,9 @@ export const strings: Strings = {
     "受け取った全員に削除を依頼します。この操作は取り消せません。",
   "chat.notices.permanent": "無期限",
   "chat.notices.fades_soon": "まもなく消えます",
-  "chat.notices.1_day": "1日",
-  "chat.notices.3_days": "3日",
+  "chat.notices.1_hour": "1時間",
+  "chat.notices.6_hours": "6時間",
+  "chat.notices.24_hours": "24時間",
   "chat.notices.7_days": "7日",
   "chat.notices.fading": "消えかけ",
   "chat.notices.scope_geo": "ジオ",
@@ -1050,11 +1080,8 @@ export const strings: Strings = {
   "mesh.banner.permission_needed": "Bluetoothの権限が必要です",
   "mesh.banner.blocked":
     "Bluetoothがブロックされています · 設定で許可してください",
-  "mesh.banner.location_permission": "ピアを見つけるには位置情報が必要です",
   "mesh.banner.advertising_unsupported":
     "この端末は他の端末を見つけられますが、自分は見つけてもらえません",
-  "mesh.banner.location_off_android":
-    "位置情報がオフです · Androidはピアを見つけるためにこれを必要とします",
   "mesh.banner.paused": "メッシュを一時停止中 · 離席中です",
   "mesh.banner.location_off":
     "位置情報がオフです · 位置チャンネルは近くにのみ届きます",
@@ -1088,7 +1115,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "メッシュを再開します",
   "mesh.banner.hint.enable_bluetooth":
     "AndroidにBluetoothをオンにするよう求めます",
-  "mesh.banner.hint.location_settings": "システムの位置情報設定を開きます",
   "mesh.banner.hint.app_settings": "システム設定でAirhopの権限を開きます",
   "mesh.banner.hint.battery_settings":
     "この端末のバックグラウンド動作の設定を開きます",
@@ -1106,8 +1132,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetoothがオフです · スキャンしていません",
   "mesh.radar.permission_needed": "Bluetoothの権限が必要です",
   "mesh.radar.blocked": "Bluetoothがブロックされています",
-  "mesh.radar.location_permission": "位置情報の権限が必要です",
-  "mesh.radar.location_off": "位置情報がオフです · スキャンしていません",
   "mesh.radar.hint_rings": "リングは距離ではなくBLEの電波強度を表します",
   "mesh.radar.hint_checking": "Bluetoothと権限を確認しています",
   "mesh.radar.hint_internet":
@@ -1116,10 +1140,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "ピアを見つけるにはBluetoothを許可してください",
   "mesh.radar.hint_allow_settings":
     "ピアを見つけるには設定でBluetoothを許可してください",
-  "mesh.radar.hint_location_permission":
-    "Android 11以前はBluetoothでスキャンするのに位置情報が必要です",
-  "mesh.radar.hint_android_location":
-    "AndroidはBluetoothのスキャン結果を返すのに位置情報のオンを必要とします",
   "mesh.radar.signal_strong": "強い",
   "mesh.radar.signal_medium": "普通",
   "mesh.radar.signal_weak": "弱い",
@@ -1153,13 +1173,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "ダイレクトメッセージを送る",
   "mesh.peer.message": "メッセージ",
   "mesh.peer.send_sats": "ecashを送る",
-  "mesh.peer.amount_placeholder": "金額（サトシ）",
-  "mesh.peer.amount_first": "ecashを送るには、先に金額を入力してください",
-  "mesh.peer.cancel_send": "ecashの送信をキャンセル",
   "mesh.peer.view_peer_online": "ピア{name}を表示、オンライン",
   "mesh.peer.view_relay_online": "ピア{name}を表示、オンライン、リレーノード",
   "mesh.peer.last_seen_at": "最終確認: {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit}を送る",
   "mesh.peer.direct": "直接接続",
   "mesh.peer.check_distance": "距離を測る",
   "mesh.peer.checking": "測定中",
@@ -1289,7 +1305,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Cashuのトークンを貼り付けてください。オンラインならその場でミントで引き換えられ、オフラインなら保存して、オンラインに戻ったときに自動的にミントで確認します。",
   "wallet.receive.scan": "ecashのQRコードを読み取る",
-  "wallet.receive.scan_short": "QRを読み取る",
   "wallet.receive.receiving": "受け取り中…",
   "wallet.receive.paste": "クリップボードから貼り付け",
   "wallet.receive.trust_mint_body":
@@ -1306,7 +1321,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "npub1…または64文字の16進数のNostr公開鍵を入力してください。",
   "wallet.zap.sent": "nutzapを送信しました",
-  "wallet.zap.failed": "zapに失敗しました",
   "wallet.zap.body":
     "相手がNIP-61のnutzap情報を公開していれば、ecashはその鍵に結び付けられ、他の誰にも使えず、取り消すこともできません。公開していなければ、回収できるトークンとして送られます。どちらになったかはお知らせします。",
   "wallet.zap.contact": "{name}にzapを送る",
@@ -1918,9 +1932,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "戻る",
-  "settings.coming_soon": "近日対応",
   "settings.opens_externally": "{label}、アプリの外で開きます",
-  "settings.peer_id": "ピアID",
   "settings.share_peer_id": "自分のピアIDを共有",
   "settings.share_id_short": "IDを共有",
   "settings.share_app": "Airhopアプリを共有",
@@ -1962,7 +1974,6 @@ export const strings: Strings = {
   "settings.group.internet": "インターネット",
   "settings.group.nearby": "近く",
   "settings.group.sync": "同期",
-  "settings.group.features": "機能",
   "settings.group.messages": "メッセージ",
   "settings.group.local": "ローカル",
   "settings.group.media": "メディア",
@@ -2024,8 +2035,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "送信の取り消し",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "ウォレット",
   "settings.general.undo_a11y": "送信の取り消し: {value}",
   "settings.general.quality_a11y": "アップロード品質を{value}に設定",
   "settings.general.undo_desc":
@@ -2044,14 +2053,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "画質と速度のバランス",
   "settings.general.quality_high": "高",
   "settings.general.quality_high_desc": "最も多くのディテールを保ちます",
-  "settings.general.feature_wallet_desc":
-    "メッシュ経由で端末間に直接Cashuのecashを送ります",
-  "settings.general.feature_wallet_a11y": "ウォレット（常時オン）",
-  "settings.general.feature_ai_desc":
-    "端末内で完結するプライベートなアシスタントで、ネットワーク通信はありません",
-  "settings.general.feature_feeds": "フィード",
-  "settings.general.feature_feeds_desc":
-    "BlueskyとMastodonのフィードを読み、投稿します",
   "settings.general.show_media": "メディアを自動表示",
   "settings.general.show_media_desc":
     "写真と動画をチャットに表示するか、タップするまで隠しておきます",

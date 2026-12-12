@@ -1,7 +1,12 @@
 // Chat state: channels and messages.
 // MMKV-persisted so messages survive app restarts.
 
+import {
+  hasRemoteMediaMarkerPrefix,
+  parseReaction,
+} from "@core/mesh/wire/message-interaction";
 import type { CatalogKey, TranslationVars } from "@i18n";
+import { chatListOf, hasPinRoom } from "@utils/chat-list";
 import { MAX_CHANNEL_NAME } from "@utils/deep-link";
 import {
   isMessageExpired,
@@ -9,9 +14,14 @@ import {
   type WalletClaims,
 } from "@utils/message-expiry";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import {
+  persist,
+  type PersistStorage,
+  type StorageValue,
+} from "zustand/middleware";
 import { useActivityStore } from "./activity-store";
 import { useChannelMembersStore } from "./channel-members-store";
+import { moveDraft } from "./composer-drafts";
 import {
   forgetExpiredMessages,
   rememberExpiredMessages,
@@ -155,9 +165,21 @@ export interface ChatMessage {
   // True when this public message arrived from another mesh island across the
   // mesh bridge (rendered with a network glyph), rather than over Bluetooth.
   viaBridge?: boolean;
+  // On a received location DM: the cell whose identity it was sent to. Its
+  // read receipt comes from that cell, since one from another of our
+  // identities would link the two. Never sent.
+  viaGeohash?: string;
+  // On a bridged row: the key its radio copy's row has, read from the event's
+  // unsigned hint. The signed radio copy replaces every row that names it.
+  radioRowID?: string;
   // Set on our own public message the user kept off the mesh bridge, so a
   // retry keeps it radio-only too.
   nearbyOnly?: true;
+  // The ID bitchat-ios knows this message by, which reactions name it by,
+  // when the row is keyed by something else: a location message's Nostr event
+  // ID, or the content-stable ID of our own mesh-room message. Read it
+  // through reactionTargetID in utils/message-reactions.
+  reactionID?: string;
   // A place somebody sent, rendered as a card instead of a bubble.
   //
   // On the message rather than in a store of its own because a pin is a
@@ -259,9 +281,9 @@ interface ChatState {
   // the thread header, the contact sheet), because those all resolve from the
   // pubkey alone and the pubkey does not know it.
   //
-  // Recorded when a conversation with them opens, which is both the moment the
-  // name is in hand and the only reason to keep it. Bounded by conversations
-  // rather than by everyone ever seen in a cell.
+  // Recorded when a conversation with them opens either way, and kept current
+  // as they post in the cell: the conversation is the only reason to keep it.
+  // Bounded by conversations rather than by everyone ever seen in a cell.
   geoDmNames: Record<string, string>;
   // How far a contact-card exchange has got in a location DM, keyed by their
   // per-cell pubkey.
@@ -304,7 +326,8 @@ interface ChatState {
     overNostr: boolean,
   ) => string;
   removeChannel: (channel: string) => void;
-  togglePinChannel: (channel: string) => void;
+  // False when pinning is refused: that list already holds its pins.
+  togglePinChannel: (channel: string) => boolean;
   // Muting a conversation stops it raising notifications and keeps its unread
   // out of the aggregate badges (tab, segments, sections). The per-row unread
   // count still shows, so a muted chat is quiet, not invisible.
@@ -344,6 +367,7 @@ interface ChatState {
   // The one way out of "reclaimed": the mint says the recipient redeemed the
   // token before the sender took it back, so the payment did arrive.
   markReclaimedPaid: (channel: string, id: string) => void;
+  setReactionID: (channel: string, id: string, reactionID: string) => void;
   // Remove a single message. Used by Undo Send to pull an outgoing message back
   // during its brief hold window, before it is ever transmitted.
   removeMessage: (channel: string, id: string) => void;
@@ -364,6 +388,14 @@ interface ChatState {
     id: string,
     row: Pick<ChatMessage, "liveVideo" | "attachment">,
   ) => void;
+  // Give a remote media row the file its marker points at, once fetched and
+  // opened. Touches only a row that is still the marker with nothing attached,
+  // and says whether one was.
+  setRemoteMediaFile: (
+    channel: string,
+    id: string,
+    attachment: ChatAttachment,
+  ) => boolean;
   // Rewrite a row the app itself wrote once its outcome is known (a refused
   // ring reads "Rang, snoozed"). Only rows carrying a systemKey qualify: those
   // are the only words that belong to Airhop rather than to a person.
@@ -405,6 +437,12 @@ interface ChatState {
 type InboundListener = (msg: ChatMessage) => void;
 const inboundListeners = new Set<InboundListener>();
 
+// What an unread count counts: someone else's message, but not a reaction,
+// which shows as a chip on the message it names rather than as news of its own.
+function countsAsUnread(m: ChatMessage): boolean {
+  return !m.isMine && parseReaction(m.text) === null;
+}
+
 export function subscribeInboundMessages(fn: InboundListener): () => void {
   inboundListeners.add(fn);
   return () => {
@@ -435,8 +473,20 @@ function notifyRemoved(removed: readonly ChatMessage[]): void {
   for (const fn of removedListeners) fn(removed);
 }
 
-// Max messages kept in memory per channel. Oldest are trimmed.
-export const MAX_PER_CHANNEL = 200;
+// The newest messages a thread keeps. A private chat (a DM, a group, or a
+// channel sealed with a key) is history people scroll back through and quote;
+// a public room is mostly passing traffic.
+export const MAX_PUBLIC_THREAD_MESSAGES = 200;
+export const MAX_PRIVATE_THREAD_MESSAGES = 500;
+
+function maxThreadMessages(
+  channel: string,
+  channelKeys: Record<string, string>,
+): number {
+  return chatListOf(channel) === "dms" || channelKeys[channel] !== undefined
+    ? MAX_PRIVATE_THREAD_MESSAGES
+    : MAX_PUBLIC_THREAD_MESSAGES;
+}
 
 // A message stamped this far before a conversation was cleared is still let
 // through: the clock skew the mesh tolerates on a packet (PACKET_MAX_SKEW_MS),
@@ -515,52 +565,102 @@ const storage = getStorage("chat-store");
 // How long a burst of writes is allowed to collapse into one. See below.
 const PERSIST_THROTTLE_MS = 400;
 
-const mmkvStorage = {
-  getItem: (name: string): string | null => storage.getString(name) ?? null,
-  setItem: (name: string, value: string): void => storage.set(name, value),
-  removeItem: (name: string): void => {
-    storage.remove(name);
-    pendingWrite = null;
-    if (writeTimer !== null) {
-      clearTimeout(writeTimer);
-      writeTimer = null;
-    }
-  },
-};
+// Each thread is persisted under a key of its own and everything else under the
+// store's name, so a write encodes the threads that changed, not all history.
+const THREAD_KEY_PREFIX = "messages:";
 
-// Coalesce persistence: a write costs the size of the whole store, not the size
-// of what changed.
-//
-// zustand/persist serializes the entire persisted slice on every set(), which
-// here is every channel and thread, up to 200 messages each, JSON-stringified
-// and handed to MMKV synchronously on the JS thread. One arriving message pays
-// for the room's entire history.
-//
-// Survivable at conversational speed, and not survivable in the case this app
-// exists for: a phone rejoining a busy mesh takes its missed history in a
-// burst, and every packet in that burst re-serializes everything received so
-// far. The same quadratic append bitchat's conversation store avoids.
-//
-// Trailing-edge throttle: at most one write per window, and the last value in
-// the window is what lands. Dropping intermediate snapshots is safe because
-// each is a complete picture rather than a delta.
+export function isThreadStorageKey(key: string): boolean {
+  return key.startsWith(THREAD_KEY_PREFIX);
+}
+
+type Threads = Record<string, ChatMessage[]>;
+type PersistedChat = { messages?: Threads } & Record<string, unknown>;
+
+function parseThread(raw: string | undefined): ChatMessage[] | null {
+  if (raw === undefined) return null;
+  try {
+    const rows: unknown = JSON.parse(raw);
+    return Array.isArray(rows) ? (rows as ChatMessage[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+// At most one write per window, the last value winning: a phone catching up on
+// a busy mesh would otherwise re-encode a thread once per message in it. The
+// value is held unencoded, which is safe because the store replaces state
+// rather than mutating it, and each snapshot is complete rather than a delta.
 let writeTimer: ReturnType<typeof setTimeout> | null = null;
-let pendingWrite: { name: string; value: string } | null = null;
+let pendingWrite: {
+  name: string;
+  value: StorageValue<PersistedChat>;
+} | null = null;
+// The thread arrays on disk, by reference: the store replaces a thread's array
+// whenever it changes, so an unchanged reference has nothing to write.
+let writtenThreads: Threads = {};
 
-const throttledMmkvStorage = {
-  getItem: mmkvStorage.getItem,
-  removeItem: mmkvStorage.removeItem,
-  setItem: (name: string, value: string): void => {
-    pendingWrite = { name, value };
-    if (writeTimer !== null) return;
-    writeTimer = setTimeout(() => {
-      writeTimer = null;
-      const write = pendingWrite;
-      pendingWrite = null;
-      if (write !== null) storage.set(write.name, write.value);
-    }, PERSIST_THROTTLE_MS);
-  },
-};
+function writePending(): void {
+  const write = pendingWrite;
+  pendingWrite = null;
+  if (write === null) return;
+  const { messages: threads = {}, ...rest } = write.value.state;
+  // State first: threads found without it are discarded on load.
+  storage.set(write.name, JSON.stringify({ ...write.value, state: rest }));
+  for (const [channel, rows] of Object.entries(threads)) {
+    if (writtenThreads[channel] !== rows) {
+      storage.set(THREAD_KEY_PREFIX + channel, JSON.stringify(rows));
+    }
+  }
+  for (const channel of Object.keys(writtenThreads)) {
+    if (threads[channel] === undefined) {
+      storage.remove(THREAD_KEY_PREFIX + channel);
+    }
+  }
+  writtenThreads = threads;
+}
+
+function removeThreadKeys(): void {
+  for (const key of storage.getAllKeys()) {
+    if (isThreadStorageKey(key)) storage.remove(key);
+  }
+}
+
+function throttledChatStorage(): PersistStorage<PersistedChat> {
+  return {
+    getItem: (name) => {
+      const raw = storage.getString(name);
+      // Threads with no state beside them belong to nothing.
+      if (raw === undefined) {
+        removeThreadKeys();
+        return null;
+      }
+      const value = JSON.parse(raw) as StorageValue<PersistedChat>;
+      const threads: Threads = {};
+      for (const key of storage.getAllKeys()) {
+        if (!isThreadStorageKey(key)) continue;
+        const rows = parseThread(storage.getString(key));
+        // One unreadable thread costs that thread, not the whole store.
+        if (rows === null) storage.remove(key);
+        else threads[key.slice(THREAD_KEY_PREFIX.length)] = rows;
+      }
+      writtenThreads = threads;
+      return { ...value, state: { ...value.state, messages: threads } };
+    },
+    setItem: (name, value) => {
+      pendingWrite = { name, value };
+      if (writeTimer !== null) return;
+      writeTimer = setTimeout(() => {
+        writeTimer = null;
+        writePending();
+      }, PERSIST_THROTTLE_MS);
+    },
+    removeItem: (name) => {
+      dropPendingChatPersistence();
+      storage.remove(name);
+      removeThreadKeys();
+    },
+  };
+}
 
 // Force anything still in the window to disk. Called when the app is about to
 // stop being able to write (backgrounding, or a deliberate shutdown), because
@@ -571,27 +671,20 @@ export function flushChatPersistence(): void {
     clearTimeout(writeTimer);
     writeTimer = null;
   }
-  const write = pendingWrite;
-  pendingWrite = null;
-  if (write !== null) storage.set(write.name, write.value);
+  writePending();
 }
 
-// Discard anything still in the window without writing it, and drop the
-// snapshot from memory.
-//
-// For the panic wipe. A throttled write holds a complete plaintext snapshot of
-// every thread in a module variable until its timer fires, so a wipe that
-// leaves it armed is a wipe with a queued write of the data it destroyed.
-//
-// The current call order happens to be safe, since clearing the store replaces
-// the snapshot before any timer can run. Canceling first makes it true by
-// construction instead of by accident.
+// Discard anything still in the window without writing it, and every reference
+// to history held here. For the panic wipe and a move, which clear the
+// partition themselves: an armed write would put the wiped plaintext back, and
+// the written-thread references would keep it in memory.
 export function dropPendingChatPersistence(): void {
   if (writeTimer !== null) {
     clearTimeout(writeTimer);
     writeTimer = null;
   }
   pendingWrite = null;
+  writtenThreads = {};
 }
 
 export const useChatStore = create<ChatState>()(
@@ -677,6 +770,12 @@ export const useChatStore = create<ChatState>()(
         // (mesh flooding delivers the same message by several paths).
         const priorMessages = get().messages[msg.channel] ?? [];
         const isDuplicate = priorMessages.some((m) => m.id === msg.id);
+        // Radio wins, as in bitchat-ios. Already counted and notified as the
+        // bridged row it replaces.
+        const replacing =
+          !isDuplicate &&
+          msg.viaBridge !== true &&
+          priorMessages.some((m) => m.radioRowID === msg.id);
         // Whether the message survives the trim. One older than everything the
         // thread keeps is gone on arrival, so nobody is notified about it.
         let stored = isDuplicate;
@@ -684,15 +783,12 @@ export const useChatStore = create<ChatState>()(
 
         set((state) => {
           const existing = state.messages[msg.channel] ?? [];
-          // Deduplicate by id, except that radio wins, as in bitchat-ios
-          // BridgeService. A bridged row takes its id from the event's unsigned
-          // radio hint, so the signed radio copy replaces it rather than being
-          // dropped behind it. Already counted and notified as the bridged row.
-          const prior = existing.find((m) => m.id === msg.id);
-          const replacing = prior?.viaBridge === true && msg.viaBridge !== true;
-          if (prior !== undefined && !replacing) return state;
+          if (isDuplicate) return state;
+          const prior = replacing
+            ? existing.find((m) => m.radioRowID === msg.id)
+            : undefined;
           const base = replacing
-            ? existing.filter((m) => m !== prior)
+            ? existing.filter((m) => m.radioRowID !== msg.id)
             : existing;
           // The radio copy of a bridged row arrived when the row did.
           const arrived: ChatMessage = {
@@ -746,7 +842,8 @@ export const useChatStore = create<ChatState>()(
             ...base.slice(insertAt),
           ];
           // Trim to cap, then keep the unread count consistent with what is left.
-          const overflow = next.length - MAX_PER_CHANNEL;
+          const overflow =
+            next.length - maxThreadMessages(msg.channel, state.channelKeys);
           const dropped = overflow > 0 ? next.slice(0, overflow) : [];
           const kept = overflow > 0 ? next.slice(overflow) : next;
           const keptNew = !dropped.includes(arrived);
@@ -757,19 +854,33 @@ export const useChatStore = create<ChatState>()(
           // a trimmed message past that read prefix was still unread; counting
           // every trimmed one would pin the count at the cap's churn rate.
           const prevUnread = state.unreadCounts[msg.channel] ?? 0;
-          const othersBefore = existing.filter((m) => !m.isMine).length;
-          const readOthers = Math.max(0, othersBefore - prevUnread);
+          const othersBefore = existing.filter(countsAsUnread);
+          // The bridged rows the radio copy replaces leave the count, and the
+          // radio copy takes their place in it if any of them was unread.
+          const unreadBefore = new Set(
+            othersBefore.slice(Math.max(0, othersBefore.length - prevUnread)),
+          );
+          const replacedUnread = replacing
+            ? existing.filter(
+                (m) => m.radioRowID === msg.id && unreadBefore.has(m),
+              ).length
+            : 0;
+          const unreadLeft = prevUnread - replacedUnread;
+          const readOthers = Math.max(
+            0,
+            base.filter(countsAsUnread).length - unreadLeft,
+          );
           const droppedOthers = dropped.filter(
-            (m) => m !== arrived && !m.isMine,
+            (m) => m !== arrived && countsAsUnread(m),
           ).length;
           const droppedUnread = Math.max(0, droppedOthers - readOthers);
           const isUnread =
-            !replacing &&
+            (!replacing || replacedUnread > 0) &&
             keptNew &&
-            !msg.isMine &&
+            countsAsUnread(msg) &&
             msg.channel !== state.activeChannel;
           const newUnread =
-            Math.max(0, prevUnread - droppedUnread) + (isUnread ? 1 : 0);
+            Math.max(0, unreadLeft - droppedUnread) + (isUnread ? 1 : 0);
           return {
             messages: { ...state.messages, [msg.channel]: kept },
             unreadCounts: { ...state.unreadCounts, [msg.channel]: newUnread },
@@ -783,7 +894,7 @@ export const useChatStore = create<ChatState>()(
         // its own path (ring-store.notifyInboundRing). Reaching these
         // listeners too would ring twice, and let mute suppress the one
         // thing Ring is meant to get past.
-        if (stored && !isDuplicate && !msg.isMine && !msg.ring) {
+        if (stored && !isDuplicate && !replacing && !msg.isMine && !msg.ring) {
           for (const fn of inboundListeners) fn(msg);
         }
         return stored;
@@ -837,6 +948,21 @@ export const useChatStore = create<ChatState>()(
                 ? { readAtMs: atMs }
                 : {}),
             };
+          });
+          if (!changed) return state;
+          return { messages: { ...state.messages, [channel]: next } };
+        });
+      },
+
+      setReactionID(channel, id, reactionID) {
+        set((state) => {
+          const existing = state.messages[channel];
+          if (existing === undefined) return state;
+          let changed = false;
+          const next = existing.map((m) => {
+            if (m.id !== id || m.reactionID === reactionID) return m;
+            changed = true;
+            return { ...m, reactionID };
           });
           if (!changed) return state;
           return { messages: { ...state.messages, [channel]: next } };
@@ -897,7 +1023,7 @@ export const useChatStore = create<ChatState>()(
               let left = 0;
               let seen = 0;
               for (let i = list.length - 1; i >= 0 && seen < unread; i--) {
-                if (list[i].isMine) continue;
+                if (!countsAsUnread(list[i])) continue;
                 seen++;
                 if (stays.has(list[i])) left++;
               }
@@ -917,6 +1043,28 @@ export const useChatStore = create<ChatState>()(
         );
         notifyRemoved(removed);
         return removed;
+      },
+
+      setRemoteMediaFile(channel, id, attachment) {
+        let stored = false;
+        set((state) => {
+          const existing = state.messages[channel];
+          if (existing === undefined) return state;
+          const next = existing.map((m) => {
+            if (
+              m.id !== id ||
+              m.attachment !== undefined ||
+              !hasRemoteMediaMarkerPrefix(m.text)
+            ) {
+              return m;
+            }
+            stored = true;
+            return { ...m, attachment };
+          });
+          if (!stored) return state;
+          return { messages: { ...state.messages, [channel]: next } };
+        });
+        return stored;
       },
 
       setLiveVideoRow(channel, id, row) {
@@ -1043,11 +1191,14 @@ export const useChatStore = create<ChatState>()(
       },
 
       togglePinChannel(channel: string) {
-        set((state) => ({
-          pinnedChannels: state.pinnedChannels.includes(channel)
-            ? state.pinnedChannels.filter((c) => c !== channel)
-            : [...state.pinnedChannels, channel],
-        }));
+        const { pinnedChannels } = get();
+        if (pinnedChannels.includes(channel)) {
+          set({ pinnedChannels: pinnedChannels.filter((c) => c !== channel) });
+          return true;
+        }
+        if (!hasPinRoom(channel, pinnedChannels)) return false;
+        set({ pinnedChannels: [...pinnedChannels, channel] });
+        return true;
       },
 
       toggleMuteChannel(channel: string) {
@@ -1134,6 +1285,7 @@ export const useChatStore = create<ChatState>()(
         // folded in is unread. Same rule addMessage applies per message.
         const readingTarget =
           get().activeChannel === from || get().activeChannel === to;
+        moveDraft(from, to, get().activeChannel === from);
         // Chained merges collapse, so a thread merged twice resolves in one hop
         // rather than pointing at another alias.
         function redirectsAfterMerge(
@@ -1156,6 +1308,7 @@ export const useChatStore = create<ChatState>()(
           const rest = list.filter((c) => c !== from);
           return rest.includes(to) ? rest : [...rest, to];
         }
+        let trimmed: ChatMessage[] = [];
         set((state) => {
           const clearedFrom = state.clearedAt[from];
           const clearedTo = state.clearedAt[to];
@@ -1201,14 +1354,22 @@ export const useChatStore = create<ChatState>()(
               .filter((m) => !seen.has(m.id))
               .map((m) => ({ ...m, channel: to })),
           ].sort((a, b) => a.timestampMs - b.timestampMs);
+          const overflow =
+            merged.length - maxThreadMessages(to, state.channelKeys);
+          trimmed = overflow > 0 ? merged.slice(0, overflow) : [];
+          const kept = overflow > 0 ? merged.slice(overflow) : merged;
 
-          const messages = { ...state.messages, [to]: merged };
+          const messages = { ...state.messages, [to]: kept };
           delete messages[from];
 
+          // A trim can leave fewer rows than the two counts add up to.
           const unreadCounts = { ...state.unreadCounts };
           unreadCounts[to] = readingTarget
             ? 0
-            : (unreadCounts[to] ?? 0) + (unreadCounts[from] ?? 0);
+            : Math.min(
+                (unreadCounts[to] ?? 0) + (unreadCounts[from] ?? 0),
+                kept.filter(countsAsUnread).length,
+              );
           delete unreadCounts[from];
 
           const channels = state.channels.filter((c) => c !== from);
@@ -1219,6 +1380,7 @@ export const useChatStore = create<ChatState>()(
             channels: channels.includes(to) ? channels : [...channels, to],
           };
         });
+        notifyRemoved(trimmed);
       },
 
       markSeen(channel: string, nowMs: number) {
@@ -1279,7 +1441,7 @@ export const useChatStore = create<ChatState>()(
     }),
     {
       name: "airhop-chat",
-      storage: createJSONStorage(() => throttledMmkvStorage),
+      storage: throttledChatStorage(),
       // Only what is worth surviving a restart. `activeChannel` is deliberately
       // excluded: it is where the user is looking right now, not history, and
       // persisting it means every thread switch rewrites the entire store.

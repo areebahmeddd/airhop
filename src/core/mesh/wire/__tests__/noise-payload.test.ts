@@ -1,5 +1,4 @@
-// The NOISE_ENCRYPTED inner payload, matching bitchat's NoisePayload,
-// PrivateMessagePacket and BLENoisePayloadFactory.
+// The NOISE_ENCRYPTED inner payload, matching bitchat's byte for byte.
 import {
   decodeNoisePayload,
   decodePrivateMessagePacket,
@@ -20,6 +19,26 @@ describe("noise-payload", () => {
       expect(NoisePayloadType.PRIVATE_MESSAGE).toBe(0x01);
       expect(NoisePayloadType.READ_RECEIPT).toBe(0x02);
       expect(NoisePayloadType.DELIVERED).toBe(0x03);
+      expect(NoisePayloadType.AUTHENTICATED_PEER_STATE).toBe(0x21);
+      expect(NoisePayloadType.NOSTR_ROUTE_EXCHANGE).toBe(0x22);
+    });
+
+    // bitchat allocates forward from below 0x50, so an Airhop-only type
+    // below that line is one bitchat may later give another meaning.
+    it("keeps every Airhop-only type at 0x50 or above", () => {
+      const airhopOnly = [
+        NoisePayloadType.LOCATION_PIN,
+        NoisePayloadType.RING,
+        NoisePayloadType.RING_ACK,
+        NoisePayloadType.RING_REFUSED,
+        NoisePayloadType.NOSTR_KEY,
+        NoisePayloadType.RATCHET_MESSAGE,
+        NoisePayloadType.LAN_ENDPOINT,
+        NoisePayloadType.DM_PREKEYS,
+        NoisePayloadType.CONTACT_CARD,
+      ];
+      for (const type of airhopOnly) expect(type).toBeGreaterThanOrEqual(0x50);
+      expect(NoisePayloadType.CONTACT_CARD).toBe(0x58);
     });
   });
 
@@ -41,6 +60,77 @@ describe("noise-payload", () => {
     it("returns null for a malformed TLV buffer", () => {
       expect(
         decodePrivateMessagePacket(new Uint8Array([0x00, 5, 1, 2])),
+      ).toBeNull();
+    });
+
+    // bitchat-ios's extended content: [0x02, len_hi, len_lo, content].
+    const extended = (id: string, body: Uint8Array): Uint8Array => {
+      const idBytes = new TextEncoder().encode(id);
+      return new Uint8Array([
+        0x00,
+        idBytes.length,
+        ...idBytes,
+        0x02,
+        body.length >> 8,
+        body.length & 0xff,
+        ...body,
+      ]);
+    };
+
+    it("decodes extended content past 255 bytes", () => {
+      const marker = `[bitchat-media:v1:${"a".repeat(300)}]`;
+      const dec = decodePrivateMessagePacket(
+        extended("m1", new TextEncoder().encode(marker)),
+      )!;
+      expect(dec.messageID).toBe("m1");
+      expect(dec.content).toBe(marker);
+    });
+
+    it("decodes extended content at exactly 16000 bytes and refuses 16001", () => {
+      expect(
+        decodePrivateMessagePacket(
+          extended("m", new Uint8Array(16_000).fill(0x61)),
+        )?.content.length,
+      ).toBe(16_000);
+      expect(
+        decodePrivateMessagePacket(
+          extended("m", new Uint8Array(16_001).fill(0x61)),
+        ),
+      ).toBeNull();
+    });
+
+    it("encodes extended content only when asked, and only past 255 bytes", () => {
+      const long = "a".repeat(300);
+      expect(encodePrivateMessagePacket("m", long)).toBeNull();
+      const body = new TextEncoder().encode(long);
+      expect(encodePrivateMessagePacket("m", long, undefined, true)).toEqual(
+        extended("m", body),
+      );
+      // Short content keeps the one-byte form every decoder reads.
+      expect(encodePrivateMessagePacket("m", "hi", undefined, true)).toEqual(
+        encodePrivateMessagePacket("m", "hi"),
+      );
+      expect(
+        encodePrivateMessagePacket("m", "a".repeat(16_001), undefined, true),
+      ).toBeNull();
+    });
+
+    it("refuses a truncated extended content header", () => {
+      expect(
+        decodePrivateMessagePacket(new Uint8Array([0x00, 1, 0x6d, 0x02, 0x00])),
+      ).toBeNull();
+    });
+
+    it("refuses a second content or message ID field", () => {
+      expect(
+        decodePrivateMessagePacket(
+          new Uint8Array([0x00, 1, 0x6d, 0x01, 1, 0x61, 0x02, 0, 1, 0x62]),
+        ),
+      ).toBeNull();
+      expect(
+        decodePrivateMessagePacket(
+          new Uint8Array([0x00, 1, 0x6d, 0x00, 1, 0x6e, 0x01, 1, 0x61]),
+        ),
       ).toBeNull();
     });
   });
@@ -80,8 +170,8 @@ describe("noise-payload", () => {
 // envelope sealed as raw UTF-8 is dropped by every bitchat recipient, and one
 // read as raw UTF-8 renders a binary structure as message text.
 //
-// These are the bytes bitchat's `BLENoisePayloadFactory.privateMessage` writes
-// and its `openCourierEnvelope` reads. Pinned as literal hex rather than a
+// These are the bytes bitchat writes for a private message and reads out of a
+// courier envelope. Pinned as literal hex rather than a
 // round trip through our own encoder, because a round trip agrees with itself
 // whatever it produces.
 describe("the courier envelope plaintext", () => {

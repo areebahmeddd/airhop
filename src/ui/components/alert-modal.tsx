@@ -17,7 +17,6 @@
 import { type AlertButtonConfig, useAlertStore } from "@store/alert-store";
 import React, { useMemo } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   BUTTON_HEIGHT,
   FontSize,
@@ -33,7 +32,6 @@ import BottomSheet from "./bottom-sheet";
 export default function AlertModal(): React.JSX.Element {
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
-  const insets = useSafeAreaInsets();
   const { visible, title, message, buttons, hide } = useAlertStore();
 
   const cancelButton = buttons.find((b) => b.style === "cancel");
@@ -46,14 +44,7 @@ export default function AlertModal(): React.JSX.Element {
   }
 
   return (
-    <BottomSheet
-      visible={visible}
-      onClose={hide}
-      // Clear the device's gesture-nav inset so the bottom-most button never
-      // sits under the system bar (the sheet renders in its own Modal, outside
-      // the screen's SafeAreaView, so it has to bake the inset in itself).
-      sheetStyle={[styles.sheet, { paddingBottom: Spacing.xl + insets.bottom }]}
-    >
+    <BottomSheet visible={visible} onClose={hide} sheetStyle={styles.sheet}>
       {/* A header, so a screen reader opening the alert says what it is
           about before reading the buttons. */}
       <Text style={styles.title} accessibilityRole="header">
@@ -99,6 +90,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
   return StyleSheet.create({
     sheet: {
       paddingHorizontal: Spacing.xl,
+      paddingBottom: Spacing.xl,
       gap: Spacing.sm,
     },
     title: {

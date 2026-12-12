@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "მზადაა",
   "common.continue": "გაგრძელება",
   "common.try_again": "ხელახლა ცდა",
+  "common.camera_failed": "კამერის გახსნა ვერ მოხერხდა",
   "common.add": "დამატება",
   "common.remove": "მოცილება",
   "common.delete": "წაშლა",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "ჩატების გაფილტვრა",
   "chat.filter.all": "ყველა",
   "chat.filter.unread": "წაუკითხავი",
+  "chat.filter.groups": "ჯგუფები",
   "chat.filter.verified": "გადამოწმებულია",
   "chat.filter.nearby": "ახლოს",
   "chat.filter.private": "პირადი",
@@ -241,8 +243,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "გადადი მეშის ჩანართზე და შეეხე კვანძს, რომ დაიწყო დაშიფრული პირადი მიმოწერა.",
   "chat.dm.contact_info": "კონტაქტის ინფორმაცია",
+  "chat.group.info": "ჯგუფის ინფორმაცია",
   "chat.dm.pin": "მიმოწერის მიმაგრება",
   "chat.dm.unpin": "მიმოწერის მოხსნა",
+  "chat.pin_limit": "შესაძლებელია მაქსიმუმ {max} მიმოწერის მიმაგრება",
+  "chat.pin_limit_body": "ადგილის გასათავისუფლებლად ერთ-ერთი მოხსენით.",
   "chat.dm.mute": "მიმოწერის დადუმება",
   "chat.dm.unmute": "მიმოწერის დადუმების მოხსნა",
   "chat.dm.clear_body":
@@ -282,7 +287,7 @@ export const strings: Strings = {
   "chat.new.group": "პირადი ჯგუფის შექმნა",
   "chat.new.group_label": "პირადი ჯგუფი",
   "chat.new.group_desc":
-    "აირჩიე კონკრეტული ადამიანები. მაქსიმუმ 16. რჩება ბლუთუზზე.",
+    "აირჩიე კონკრეტული ადამიანები. მაქსიმუმ 64. ბლუთუზით და, როცა ჩართულია, ინტერნეტით.",
   "chat.new.place": "გადადი ადგილას geohash-ით",
   "chat.new.place_label": "გადადი ადგილას",
   "chat.new.place_desc":
@@ -315,10 +320,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "წევრებს წვდება ბლუთუზითა და ინტერნეტით.",
   "chat.join.reach_mesh": "რჩება ბლუთუზის რადიუსში.",
   "chat.join.contact_card":
-    "საკონტაქტო ბარათი. ამატებს ადამიანს შენს კონტაქტებში და ხსნის მიმოწერას.",
+    "საკონტაქტო კოდი. ამატებს ადამიანს შენს კონტაქტებში და ხსნის მიმოწერას.",
   "chat.join.unverified": "ამ ბმულის გადამოწმება ვერ მოხერხდა",
   "chat.join.unverified_body":
-    "საკონტაქტო ბარათი საკუთარ გასაღებებს არ ემთხვევა, ამიტომ არ დამატებულა. სთხოვე, ახალი გამოგზავნოს.",
+    "საკონტაქტო კოდი საკუთარ გასაღებებს არ ემთხვევა, ამიტომ არ დამატებულა. სთხოვე, ახალი გამოგზავნოს.",
   "chat.join.paste": "ჩასმა ბუფერიდან",
   "chat.join.join": "შესვლა",
   "chat.join.public_channel":
@@ -327,7 +332,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "პირადი შეტყობინება {name}-თან.",
   "chat.join.joined_as": "შეხვედი როგორც {name}",
   "chat.join.name_clash_body":
-    "შენ უკვე სხვა {name}-ში ხარ. არხის სახელები მხოლოდ იარლიყებია, ამიტომ ამ მოწვევამ საკუთარი არხი გახსნა, ის კი, სადაც იყავი, ხელუხლებელი დარჩა. ორივეს სახელი არხის ინფორმაციიდან შეგიძლია შეცვალო.",
+    "შენ უკვე სხვა {name}-ში ხარ. არხის სახელები მხოლოდ იარლიყებია, ამიტომ ამ მოწვევამ საკუთარი არხი გახსნა, ის კი, სადაც იყავი, ხელუხლებელი დარჩა.",
   "chat.join.paste_hint":
     "Airhop-ის ბმული airhop://-ით იწყება. ჩასვი აქ, ან შეამოწმე ის, რაც ბმულზე შეხებისას ჩაიწერა.",
   "chat.join.key_note":
@@ -424,7 +429,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "წაგშალა {name}-იდან",
   "chat.group.add_failed": "მისი დამატება ვერ მოხერხდა",
   "chat.group.add_failed_body":
-    "არაფერი შეცვლილა. ან ახლა მიუწვდომელია, ან ჯგუფი 16-ზეა შევსებული, ან შენ არ ხარ მისი შემქმნელი.",
+    "არაფერი შეცვლილა. ან ახლა მიუწვდომელია, ან ჯგუფი 64-ზეა შევსებული, ან შენ არ ხარ მისი შემქმნელი.",
   "chat.group.remove_failed": "მისი წაშლა ვერ მოხერხდა",
   "chat.group.remove_failed_body":
     "არაფერი შეცვლილა. ვინ არის ჯგუფში, მხოლოდ მის შემქმნელს შეუძლია შეცვალოს.",
@@ -433,9 +438,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "ბოლომდე დაშიფრული. შეტყობინებების წაკითხვა მხოლოდ წევრებს შეუძლიათ.",
   "chat.group.cap":
-    "მაქსიმუმ 16 ადამიანი, შენ მიერ არჩეული. მოსაწვევი ბმული არ არსებობს, ამიტომ გადაგზავნილი ბმულით ვერავინ შემოვა.",
-  "chat.group.bluetooth":
-    "მხოლოდ ბლუთუზი. რადიუსს გარეთ მყოფი წევრები შეტყობინებებს დაბრუნებისთანავე მიიღებენ.",
+    "მაქსიმუმ 64 ადამიანი, შენ მიერ არჩეული. მოსაწვევი ბმული არ არსებობს, ამიტომ გადაგზავნილი ბმულით ვერავინ შემოვა.",
+  "chat.group.reach":
+    "ბლუთუზის დიაპაზონში მყოფი წევრები შეტყობინებებს პირდაპირ იღებენ. დანარჩენები მათ ინტერნეტით იღებენ, როცა ის ჩართულია, ან დიაპაზონში დაბრუნებისთანავე.",
   "chat.group.members_label": "წევრები",
   "chat.group.none_in_range":
     "მიღწევადობის ზონაში არავინაა. ჯგუფის შექმნისას წევრები ახლოს უნდა იყვნენ.",
@@ -506,7 +511,7 @@ export const strings: Strings = {
     "გაუზიარე შენი კონტაქტი, რომ საუბარი გააგრძელოთ მას შემდეგაც, რაც ერთ-ერთი ადგილს შეიცვლის. ის შენს მუდმივ ვინაობას გაიგებს.",
   "chat.geo.card_sent": "გაზიარებულია · ელოდება მისას",
   "chat.thread.left_cell":
-    "შენ ეს ზონა დატოვე, ამიტომ აქ ვერ მოგწვდება. გაცვალეთ კოდები, რომ საუბარი ნებისმიერ ადგილას გააგრძელოთ.",
+    "შენ ეს ზონა დატოვე, ამიტომ აქ ვერ მოგწვდება. გაცვალეთ კონტაქტები, რომ საუბარი ნებისმიერ ადგილას გააგრძელოთ.",
   "chat.thread.no_route":
     "ახლა ვერ მივწვდებით. შეტყობინება გაიგზავნება, როგორც კი გზა გაჩნდება.",
   "chat.thread.empty": "ჯერ შეტყობინებები არ არის",
@@ -555,11 +560,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name}-ის მოხსენიება",
   "chat.thread.someone_talking": "{hold}. {name} საუბრობს.",
   "chat.thread.attach_note":
-    "ფაილები მხოლოდ ბლუთუზის რადიუსში იგზავნება. ტექსტი და გადახდები ინტერნეტის კონტაქტებსაც წვდება; დანართები არა.",
+    "ვიდეოები და ფაილები მხოლოდ Bluetooth-ის დიაპაზონში იგზავნება. ფოტოები და ხმოვანი ჩანაწერები, სანამ ონლაინ ხარ, ინტერნეტ კონტაქტებსაც აღწევს.",
   "chat.thread.media_securing":
     "ჯერ მასთან დაშიფრული კავშირი მზადდება. სცადე ცოტა ხანში.",
   "chat.thread.media_unsupported":
     "მისი აპლიკაცია ვერ იღებს დაშიფრულ ფოტოებსა და ხმოვან ჩანაწერებს, ამიტომ ეს არ გაიგზავნა.",
+  "chat.thread.media_tor":
+    "სანამ Tor ჩართულია, ფოტოები და ხმოვანი ჩანაწერები ინტერნეტით ვერ გაიგზავნება.",
   "chat.thread.message_peer": "მისწერე {name}-ს",
   "chat.thread.send": "შეტყობინების გაგზავნა",
   "chat.thread.group": "ჯგუფი",
@@ -588,6 +595,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "შეეხე ორჯერ და დააკავე დამატებითი პარამეტრებისთვის",
   "chat.bubble.more_options": "დამატებითი პარამეტრები",
   "chat.bubble.open_link": "ბმულის გახსნა: {link}",
+  "chat.bubble.link_confirm_body":
+    "გაიხსნება შენს ბრაუზერში, Airhop-ის გარეთ. საიტი შენს IP მისამართს დაინახავს.",
+  "chat.bubble.link_confirm_open": "გახსნა",
   "chat.bubble.status_delivered": "მიწოდებულია",
   "chat.bubble.status_read": "წაკითხულია",
   "chat.bubble.failed_retry": "გაგზავნა ვერ მოხერხდა. შეეხე ხელახლა საცდელად.",
@@ -611,6 +621,22 @@ export const strings: Strings = {
   "chat.action.forward": "გადაგზავნა",
   "chat.action.select": "არჩევა",
   "chat.select.cancel": "არჩევის გაუქმება",
+  "chat.action.reply": "პასუხი",
+  "chat.action.react": "რეაქცია {emoji}-ით",
+  "chat.reply.replying_to": "პასუხი {name}-ს",
+  "chat.reply.cancel": "პასუხის გაუქმება",
+  "chat.reply.a11y": "პასუხი {name}-ს ({snippet}): {body}",
+  "chat.reply.show_quoted": "ციტირებული შეტყობინების ჩვენება",
+  "chat.reaction.chip": "რეაქცია {emoji}",
+  "chat.preview.reaction": "რეაგირა {emoji}-ით",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body":
+    "გაზიარებულია bitchat-იდან. Airhop ვერ გახსნის მას.",
+  "chat.remote_media.tap_load": "შეეხე ჩასატვირთად",
+  "chat.remote_media.loading": "იტვირთება…",
+  "chat.remote_media.failed": "ჩატვირთვა ვერ მოხერხდა. შეეხე ხელახლა საცდელად.",
+  "chat.remote_media.internet_off": "ინტერნეტი გამორთულია",
+  "chat.remote_media.tor_paused": "შეჩერებულია, სანამ Tor ჩართულია",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "კამერა",
@@ -724,6 +750,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 წამით წინ",
   "chat.media.image": "სურათი",
   "chat.media.tap_load_photo": "შეეხე ფოტოს ჩასატვირთად",
+  "chat.media.tap_load_voice": "შეეხე ხმოვანი ჩანაწერის ჩასატვირთად",
   "chat.media.open_document": "{name}-ის გახსნა",
   "chat.media.document": "დოკუმენტი",
   "chat.media.tap_load_video": "შეეხე ვიდეოს ჩასატვირთად",
@@ -746,6 +773,12 @@ export const strings: Strings = {
     "მაუწყებლობის დანართი ხელმოწერილია, მაგრამ არა დაშიფრული, ამიტომ პირად არხში მისი გაგზავნა მას ღიად დატოვებდა, მაშინ როცა აქაური ტექსტი დაშიფრული რჩება.",
   "media.blocked.private_group":
     "მაუწყებლობის დანართი ხელმოწერილია, მაგრამ არა დაშიფრული, ამიტომ პირად ჯგუფში მისი გაგზავნა მას ღიად დატოვებდა, მაშინ როცა აქაური ტექსტი დაშიფრული რჩება.",
+  "media.blocked.group_voice":
+    "პირდაპირი ხმა აღწევს ჯგუფის წევრებს Bluetooth-ის დიაპაზონში. ახლა ამ ჯგუფიდან დიაპაზონში არავინაა. ჯგუფისთვის ხმოვან ჩანაწერს ინტერნეტი სჭირდება.",
+  "media.blocked.group_voice_tor":
+    "პირდაპირი ხმა აღწევს ჯგუფის წევრებს Bluetooth-ის დიაპაზონში. ახლა ამ ჯგუფიდან დიაპაზონში არავინაა. სანამ Tor ჩართულია, ხმოვანი ჩანაწერი ინტერნეტით ვერ გაიგზავნება.",
+  "media.blocked.group_voice_off":
+    "ჯგუფში საუბარი პირდაპირ ხმას იყენებს, რომელიც გამორთულია. ჩართეთ ის პარამეტრებში, რომ Bluetooth-ის დიაპაზონში მყოფ წევრებს მიაღწიოთ.",
   "media.blocked.location_channel":
     "მდებარეობის არხი ადამიანებს ინტერნეტით წვდება, ფოტოები, ფაილები და ხმოვანი ჩანაწერები კი ბლუთუზით მოძრაობს, ამიტომ ისინი ვერასოდეს მიაღწევდნენ.",
 
@@ -807,7 +840,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "მიკროფონი",
   "chat.live_video.no_sound": "ხმის გარეშე",
   "chat.live_video.flip": "კამერის შეცვლა",
-  "chat.live_video.camera_failed": "კამერის გახსნა ვერ მოხერხდა",
   "chat.live_video.camera_lost": "კამერა გაჩერდა, ამიტომ ეთერი დასრულდა",
   "chat.live_video.failed": "ეთერში გასვლა ვერ მოხერხდა",
   "chat.live_video.kept_here":
@@ -853,15 +885,13 @@ export const strings: Strings = {
     "ეს გადახდა შენს საფულეში დაიბრუნე, ამიტომ ის არ მიიტანება",
   "chat.info.about": "შესახებ",
   "chat.info.group_desc":
-    "პირადი ჯგუფი. მისი წაკითხვა მხოლოდ იმ წევრებს შეუძლიათ, რომლებიც შემქმნელმა დაამატა, და ის ბლუთუზზე რჩება.",
+    "პირადი ჯგუფი. მისი წაკითხვა მხოლოდ მის წევრებს შეუძლიათ, ბლუთუზით თუ ინტერნეტით.",
   "chat.info.teleported_desc":
     "ამ geohash უჯრის საჯარო მდებარეობის არხი. უჯრაში მყოფი ნებისმიერი, Airhop-ზე თუ bitchat-ზე, მას ინტერნეტით იზიარებს. შენ შორიდან ხარ მოსული, ფიზიკურად აქ არ ხარ.",
   "chat.info.custom_desc":
     "მორგებული არხი. ნებისმიერს, ვინც სახელს იცის, შეუძლია შემოვიდეს ნებისმიერი Airhop-ის ან bitchat-ის მოწყობილობიდან.",
   "chat.info.private_e2ee": "პირადი · ბოლომდე დაშიფრული",
   "chat.info.public_plain": "საჯარო · დაუშიფრავი",
-  "chat.info.group_privacy":
-    "ამ ჯგუფის წაკითხვა მხოლოდ ქვემოთ ნაჩვენებ წევრებს შეუძლიათ. შეტყობინებები ბლუთუზზე რჩება, ამიტომ რადიუსს გარეთ მყოფი წევრები დაბრუნებისთანავე მიიღებენ.",
   "chat.info.teleport_privacy":
     "ადგილი, სადაც შორიდან გადახვედი. ის ამ უჯრაში ყველას წვდება ინტერნეტით, და ბლუთუზის რადიუსში არავის.",
   "chat.info.location_off_privacy":
@@ -929,7 +959,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "კვანძის ID",
   "chat.contact.rename": "სახელის შეცვლა",
   "chat.contact.rename_needs_contact":
-    "სახელი იმათ შეგიძლია შეუცვალო, ვისი გასაღებებიც გაქვს. ჯერ გაცვალეთ საკონტაქტო ბარათები, შემდეგ კი ეს მხოლოდ შენთვის ხილული სახელი გახდება.",
+    "სახელი იმათ შეგიძლია შეუცვალო, ვისი გასაღებებიც გაქვს. ჯერ გაცვალეთ კონტაქტები, შემდეგ კი ეს მხოლოდ შენთვის ხილული სახელი გახდება.",
   "chat.contact.rename_needs_keys":
     "ამ კონტაქტის გასაღებები ჯერ არ არის. მისწერე, ან დაასკანერე მისი კოდი, და შემდეგ მხოლოდ შენთვის ხილულ სახელს დაარქმევ.",
   "chat.contact.renamed_by_you": "სახელი, რომელიც შენ დაარქვი",
@@ -964,8 +994,9 @@ export const strings: Strings = {
     "ყველას, ვისაც ის აქვს, მისი წაშლა ეთხოვება. ამის გაუქმება შეუძლებელია.",
   "chat.notices.permanent": "მუდმივი",
   "chat.notices.fades_soon": "მალე ქრება",
-  "chat.notices.1_day": "1 დღე",
-  "chat.notices.3_days": "3 დღე",
+  "chat.notices.1_hour": "1 საათი",
+  "chat.notices.6_hours": "6 საათი",
+  "chat.notices.24_hours": "24 საათი",
   "chat.notices.7_days": "7 დღე",
   "chat.notices.fading": "ქრება",
   "chat.notices.scope_geo": "გეო",
@@ -1058,11 +1089,8 @@ export const strings: Strings = {
     "ბლუთუზი გამორთულია · მეში მუშაობს Wi-Fi-ით",
   "mesh.banner.permission_needed": "საჭიროა ბლუთუზის ნებართვა",
   "mesh.banner.blocked": "ბლუთუზი დაბლოკილია · დაუშვი პარამეტრებში",
-  "mesh.banner.location_permission": "კვანძების საპოვნელად საჭიროა მდებარეობა",
   "mesh.banner.advertising_unsupported":
     "ეს ტელეფონი სხვებს ხედავს, მაგრამ თვითონ ვერ აღმოაჩენენ",
-  "mesh.banner.location_off_android":
-    "მდებარეობა გამორთულია · Android-ს ის კვანძების საპოვნელად სჭირდება",
   "mesh.banner.paused": "მეში შეჩერებულია · შენ არ ხარ",
   "mesh.banner.location_off":
     "მდებარეობა გამორთულია · მდებარეობის არხები მხოლოდ ახლომდებარეებს წვდება",
@@ -1090,8 +1118,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "გასწორება",
   "mesh.banner.hint.resume": "მეშს ხელახლა რთავს",
   "mesh.banner.hint.enable_bluetooth": "სთხოვს Android-ს ბლუთუზის ჩართვას",
-  "mesh.banner.hint.location_settings":
-    "ხსნის სისტემის მდებარეობის პარამეტრებს",
   "mesh.banner.hint.app_settings":
     "ხსნის Airhop-ის ნებართვებს სისტემის პარამეტრებში",
   "mesh.banner.hint.battery_settings":
@@ -1110,9 +1136,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "ბლუთუზი გამორთულია · სკანირება არ მიმდინარეობს",
   "mesh.radar.permission_needed": "საჭიროა ბლუთუზის ნებართვა",
   "mesh.radar.blocked": "ბლუთუზი დაბლოკილია",
-  "mesh.radar.location_permission": "საჭიროა მდებარეობის ნებართვა",
-  "mesh.radar.location_off":
-    "მდებარეობა გამორთულია · სკანირება არ მიმდინარეობს",
   "mesh.radar.hint_rings":
     "რგოლები BLE სიგნალის სიძლიერეს აჩვენებს, და არა მანძილს",
   "mesh.radar.hint_checking": "მოწმდება ბლუთუზი და ნებართვები",
@@ -1121,10 +1144,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "დაუშვი ბლუთუზი კვანძების აღმოსაჩენად",
   "mesh.radar.hint_allow_settings":
     "დაუშვი ბლუთუზი პარამეტრებში კვანძების აღმოსაჩენად",
-  "mesh.radar.hint_location_permission":
-    "Android 11-სა და უფრო ძველებს ბლუთუზით სკანირებისთვის მდებარეობა სჭირდებათ",
-  "mesh.radar.hint_android_location":
-    "Android-ს ბლუთუზ-სკანირების შედეგების დასაბრუნებლად მდებარეობა ჩართული სჭირდება",
   "mesh.radar.signal_strong": "ძლიერი",
   "mesh.radar.signal_medium": "საშუალო",
   "mesh.radar.signal_weak": "სუსტი",
@@ -1158,13 +1177,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "პირადი შეტყობინების გაგზავნა",
   "mesh.peer.message": "შეტყობინება",
   "mesh.peer.send_sats": "ecash-ის გაგზავნა",
-  "mesh.peer.amount_placeholder": "თანხა sat-ებში",
-  "mesh.peer.amount_first": "ecash-ის გაგზავნა, ჯერ შეიყვანე თანხა",
-  "mesh.peer.cancel_send": "ecash-ის გაგზავნის გაუქმება",
   "mesh.peer.view_peer_online": "კვანძის {name} ნახვა, ონლაინ",
   "mesh.peer.view_relay_online": "კვანძის {name} ნახვა, ონლაინ, სარელეო კვანძი",
   "mesh.peer.last_seen_at": "ბოლოს ნანახი {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit}-ის გაგზავნა",
   "mesh.peer.direct": "პირდაპირი კავშირი",
   "mesh.peer.check_distance": "მანძილის შემოწმება",
   "mesh.peer.checking": "მოწმდება",
@@ -1295,7 +1310,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "ჩასვი Cashu ტოკენი. ონლაინ ის მაშინვე გამოისყიდება ზარაფხანაში; ოფლაინში ინახება და ზარაფხანასთან ავტომატურად დასტურდება, როგორც კი ისევ ონლაინ იქნები.",
   "wallet.receive.scan": "ecash QR კოდის სკანირება",
-  "wallet.receive.scan_short": "QR-ის სკანირება",
   "wallet.receive.receiving": "მიიღება…",
   "wallet.receive.paste": "ჩასმა ბუფერიდან",
   "wallet.receive.trust_mint_body":
@@ -1312,7 +1326,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "შეიყვანე npub1… ან 64-სიმბოლოიანი თექვსმეტობითი Nostr-ის საჯარო გასაღები.",
   "wallet.zap.sent": "Nutzap გაიგზავნა",
-  "wallet.zap.failed": "Zap ვერ მოხერხდა",
   "wallet.zap.body":
     "თუ ის NIP-61 nutzap-ის ინფორმაციას აქვეყნებს, ecash მის გასაღებზე იკეტება, ამიტომ სხვას ვერ დახარჯავს და უკან წაღებაც შეუძლებელია. თუ არა, ის დაბრუნებადი ტოკენის სახით მიდის. შეგატყობინებთ, რომელი მოხდა.",
   "wallet.zap.contact": "{name}-ისთვის zap-ის გაგზავნა",
@@ -1928,9 +1941,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "უკან",
-  "settings.coming_soon": "მალე",
   "settings.opens_externally": "{label}, იხსნება აპლიკაციის გარეთ",
-  "settings.peer_id": "კვანძის ID",
   "settings.share_peer_id": "შენი კვანძის ID-ის გაზიარება",
   "settings.share_id_short": "ID-ის გაზიარება",
   "settings.share_app": "Airhop-ის აპლიკაციის გაზიარება",
@@ -1974,7 +1985,6 @@ export const strings: Strings = {
   "settings.group.internet": "ინტერნეტი",
   "settings.group.nearby": "ახლოს",
   "settings.group.sync": "სინქრონიზაცია",
-  "settings.group.features": "ფუნქციები",
   "settings.group.messages": "შეტყობინებები",
   "settings.group.local": "ლოკალური",
   "settings.group.media": "მედია",
@@ -2041,8 +2051,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "გაგზავნის გაუქმება",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "საფულე",
   "settings.general.undo_a11y": "გაგზავნის გაუქმება: {value}",
   "settings.general.quality_a11y": "ატვირთვის ხარისხის დაყენება {value}-ზე",
   "settings.general.undo_desc":
@@ -2062,14 +2070,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "დეტალისა და სიჩქარის ბალანსი",
   "settings.general.quality_high": "მაღალი",
   "settings.general.quality_high_desc": "ინარჩუნებს ყველაზე მეტ დეტალს",
-  "settings.general.feature_wallet_desc":
-    "გააგზავნე Cashu ecash კვანძიდან კვანძამდე მეშით",
-  "settings.general.feature_wallet_a11y": "საფულე (ყოველთვის ჩართული)",
-  "settings.general.feature_ai_desc":
-    "პირადი ასისტენტი თავად მოწყობილობაზე, ქსელური მიმართვების გარეშე",
-  "settings.general.feature_feeds": "ნაკადები",
-  "settings.general.feature_feeds_desc":
-    "წაიკითხე და დაწერე Bluesky-სა და Mastodon-ის ნაკადებში",
   "settings.general.show_media": "მედიის ავტომატური ჩვენება",
   "settings.general.show_media_desc":
     "ფოტოები და ვიდეოები ჩნდება მიმოწერაში, ან შეხებამდე დამალული რჩება",

@@ -21,7 +21,7 @@ export default function TermsPage() {
           meta={T("common.last_updated", { date: formatDate(language, LAST_UPDATED) })}
         />
 
-        <EnglishContent className="text-secondary mt-14">
+        <EnglishContent className="text-secondary mt-14 space-y-12">
           <section className="border-line space-y-4 border-t pt-12 first:border-t-0 first:pt-0">
             <h2 className="text-ink text-base font-semibold">About Airhop</h2>
             <p className="text-[15px] leading-[1.75]">
@@ -121,8 +121,7 @@ export default function TermsPage() {
               about reliability, availability, or fitness for a particular purpose.
             </p>
             <p className="text-[15px] leading-[1.75]">
-              The app has not been formally security-audited by an external firm. An audit is
-              planned but has not been completed.{" "}
+              The app has not been formally security-audited by an external firm.{" "}
               <strong>
                 Do not rely on Airhop as your only means of communication in life-safety situations.
               </strong>

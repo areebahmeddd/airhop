@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "เสร็จสิ้น",
   "common.continue": "ดำเนินการต่อ",
   "common.try_again": "ลองอีกครั้ง",
+  "common.camera_failed": "เปิดกล้องไม่ได้",
   "common.add": "เพิ่ม",
   "common.remove": "นำออก",
   "common.delete": "ลบ",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "กรองแชท",
   "chat.filter.all": "ทั้งหมด",
   "chat.filter.unread": "ยังไม่ได้อ่าน",
+  "chat.filter.groups": "กลุ่ม",
   "chat.filter.verified": "ยืนยันแล้ว",
   "chat.filter.nearby": "ใกล้เคียง",
   "chat.filter.private": "ส่วนตัว",
@@ -131,8 +133,7 @@ export const strings: Strings = {
   "onboarding.transfer.failed_title": "การย้ายไม่เสร็จสมบูรณ์",
   "onboarding.transfer.failed_cancelled":
     "การย้ายถูกยกเลิกบนโทรศัพท์เครื่องเก่า ไม่มีสิ่งใดถูกบันทึกไว้ที่นี่",
-  "onboarding.transfer.failed_interrupted":
-    "การเชื่อมต่อขาดหาย ไม่มีสิ่งใดถูกบันทึกไว้ที่นี่",
+  "onboarding.transfer.failed_interrupted": "การเชื่อมต่อขาดหาย ไม่มีสิ่งใดถูกบันทึกไว้ที่นี่",
   "onboarding.transfer.failed_storage":
     "โทรศัพท์เครื่องนี้บันทึกสิ่งที่ได้รับไม่ได้ จึงไม่ได้เก็บสิ่งใดไว้",
   "onboarding.transfer.failed_incompatible":
@@ -177,8 +178,7 @@ export const strings: Strings = {
 
   // ---- The screen after an unhandled error ----
   "error.boundary.title": "มีบางอย่างผิดพลาด",
-  "error.boundary.body":
-    "Airhop พบปัญหาที่ไม่คาดคิดและต้องหยุดสิ่งที่กำลังแสดงอยู่",
+  "error.boundary.body": "Airhop พบปัญหาที่ไม่คาดคิดและต้องหยุดสิ่งที่กำลังแสดงอยู่",
 
   // ---- Launch: the keychain did not answer ----
   "launch.keys_unreadable_title": "เปิดกุญแจของคุณไม่ได้",
@@ -200,8 +200,7 @@ export const strings: Strings = {
   "chat.channels.yours": "ช่องของคุณ",
   "chat.channels.none": "ยังไม่มีช่อง",
   "chat.channels.none_hint": "แตะ {plus} ด้านบนเพื่อเข้าร่วมหรือสร้างช่อง",
-  "chat.channels.none_desc":
-    "ยังไม่มีช่อง ใช้ปุ่มเพิ่มในส่วนหัวเพื่อเข้าร่วมหรือสร้างช่อง",
+  "chat.channels.none_desc": "ยังไม่มีช่อง ใช้ปุ่มเพิ่มในส่วนหัวเพื่อเข้าร่วมหรือสร้างช่อง",
   "chat.channels.show_fewer": "แสดงช่องเริ่มต้นน้อยลง",
   "chat.channels.show_less": "แสดงน้อยลง",
   "chat.channels.info": "ข้อมูลช่อง",
@@ -233,12 +232,14 @@ export const strings: Strings = {
   "chat.dm.none": "ไม่มีข้อความโดยตรง",
   "chat.dm.none_desc": "ไปที่แท็บเมชแล้วแตะเพียร์เพื่อเริ่ม DM ที่เข้ารหัส",
   "chat.dm.contact_info": "ข้อมูลผู้ติดต่อ",
+  "chat.group.info": "ข้อมูลกลุ่ม",
   "chat.dm.pin": "ปักหมุดแชท",
   "chat.dm.unpin": "เลิกปักหมุดแชท",
+  "chat.pin_limit": "ปักหมุดแชทได้สูงสุด {max} รายการ",
+  "chat.pin_limit_body": "เลิกปักหมุดสักรายการเพื่อเพิ่มที่ว่าง",
   "chat.dm.mute": "ปิดเสียงแชท",
   "chat.dm.unmute": "เปิดเสียงแชท",
-  "chat.dm.clear_body":
-    "ลบข้อความทั้งหมดกับ {name} หรือไม่ การกระทำนี้ย้อนกลับไม่ได้",
+  "chat.dm.clear_body": "ลบข้อความทั้งหมดกับ {name} หรือไม่ การกระทำนี้ย้อนกลับไม่ได้",
   "chat.dm.remove_contact_body":
     "นำ {name} ออกหรือไม่ การกระทำนี้จะลบบทสนทนาและลืมผู้ติดต่อรายนี้ พวกเขายังติดต่อคุณได้หากส่งข้อความมาอีก",
   "chat.dm.block_body":
@@ -273,7 +274,8 @@ export const strings: Strings = {
     "ห้องที่ใครก็ตามที่มีลิงก์เข้าร่วมได้ สร้างขึ้นเอง หรือเข้าร่วมด้วยลิงก์ที่มีคนส่งมาให้",
   "chat.new.group": "สร้างกลุ่มส่วนตัว",
   "chat.new.group_label": "กลุ่มส่วนตัว",
-  "chat.new.group_desc": "เลือกคนที่ต้องการ ได้ถึง 16 คน อยู่บนบลูทูธเท่านั้น",
+  "chat.new.group_desc":
+    "เลือกคนที่ต้องการ สูงสุด 64 คน ผ่านบลูทูธ และผ่านอินเทอร์เน็ตเมื่อเปิดอยู่",
   "chat.new.place": "ไปยังสถานที่ด้วยจีโอแฮช",
   "chat.new.place_label": "ไปยังสถานที่",
   "chat.new.place_desc": "เปิดช่องตำแหน่งที่ใดก็ได้ด้วยจีโอแฮชของมัน",
@@ -290,8 +292,7 @@ export const strings: Strings = {
   "chat.new.name_required": "ใส่ชื่อช่องก่อน",
   "chat.new.name_taken": "ชื่อนั้นถูกใช้ไปแล้ว",
   "chat.new.create": "สร้าง",
-  "chat.new.e2ee":
-    "เข้ารหัสจากต้นทางถึงปลายทาง มีเพียงสมาชิกเท่านั้นที่อ่านข้อความได้",
+  "chat.new.e2ee": "เข้ารหัสจากต้นทางถึงปลายทาง มีเพียงสมาชิกเท่านั้นที่อ่านข้อความได้",
   "chat.new.invite_only":
     "เข้าร่วมด้วยคำเชิญเท่านั้น ใครก็ตามที่คุณแชร์ลิงก์ให้จะเข้าร่วมได้ ช่องนี้ยังซ่อนจากคนอื่นทั้งหมด แม้แต่เพียร์ที่อยู่ใกล้",
   "chat.new.name_exists": "มีช่องชื่อนี้อยู่แล้ว",
@@ -304,11 +305,10 @@ export const strings: Strings = {
   "chat.join.not_airhop": "นั่นไม่ใช่ลิงก์ของ Airhop",
   "chat.join.reach_internet": "เข้าถึงสมาชิกผ่านทั้งบลูทูธและอินเทอร์เน็ต",
   "chat.join.reach_mesh": "อยู่ในระยะบลูทูธเท่านั้น",
-  "chat.join.contact_card":
-    "การ์ดผู้ติดต่อ เพิ่มพวกเขาเข้าผู้ติดต่อของคุณและเปิดแชท",
+  "chat.join.contact_card": "รหัสผู้ติดต่อ เพิ่มพวกเขาเข้าผู้ติดต่อของคุณและเปิดแชท",
   "chat.join.unverified": "ยืนยันลิงก์นั้นไม่ได้",
   "chat.join.unverified_body":
-    "การ์ดผู้ติดต่อไม่ตรงกับกุญแจของตัวเอง จึงไม่ถูกเพิ่ม ขอให้พวกเขาส่งอันใหม่มา",
+    "รหัสผู้ติดต่อไม่ตรงกับกุญแจของตัวเอง จึงไม่ถูกเพิ่ม ขอให้พวกเขาส่งอันใหม่มา",
   "chat.join.paste": "วางจากคลิปบอร์ด",
   "chat.join.join": "เข้าร่วม",
   "chat.join.public_channel": "ช่องสาธารณะ {name} ใครก็ตามที่อยู่ใกล้อ่านได้",
@@ -316,7 +316,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "ข้อความโดยตรงกับ {name}",
   "chat.join.joined_as": "เข้าร่วมในชื่อ {name}",
   "chat.join.name_clash_body":
-    "คุณอยู่ใน {name} อีกช่องหนึ่งอยู่แล้ว ชื่อช่องเป็นเพียงป้ายกำกับ คำเชิญนี้จึงเปิดช่องของตัวเองขึ้นมา และช่องที่คุณอยู่ไม่ถูกแตะต้อง เปลี่ยนชื่อช่องใดก็ได้จากข้อมูลช่องของมัน",
+    "คุณอยู่ใน {name} อีกช่องหนึ่งอยู่แล้ว ชื่อช่องเป็นเพียงป้ายกำกับ คำเชิญนี้จึงเปิดช่องของตัวเองขึ้นมา และช่องที่คุณอยู่ไม่ถูกแตะต้อง",
   "chat.join.paste_hint":
     "ลิงก์ Airhop ขึ้นต้นด้วย airhop:// วางลิงก์ที่นี่ หรือตรวจสอบลิงก์ที่ถูกกรอกไว้ให้เมื่อคุณแตะลิงก์",
   "chat.join.key_note":
@@ -331,15 +331,12 @@ export const strings: Strings = {
   "chat.jump.globe_note": "หมุนไปที่ใดก็ได้ ใช้งานได้แบบออฟไลน์",
   "chat.jump.saved": "สถานที่ที่บันทึกไว้",
   "chat.jump.nearby": "ใกล้เคียง",
-  "chat.jump.anywhere":
-    "เปิดช่องตำแหน่งสาธารณะที่ใดก็ได้ แม้แต่ที่ที่คุณไม่ได้อยู่",
-  "chat.jump.geohash_note":
-    "ใส่จีโอแฮชของมัน ทุกคนที่ตำแหน่งอยู่ในเซลล์นั้นจะใช้ช่องนี้ร่วมกัน",
+  "chat.jump.anywhere": "เปิดช่องตำแหน่งสาธารณะที่ใดก็ได้ แม้แต่ที่ที่คุณไม่ได้อยู่",
+  "chat.jump.geohash_note": "ใส่จีโอแฮชของมัน ทุกคนที่ตำแหน่งอยู่ในเซลล์นั้นจะใช้ช่องนี้ร่วมกัน",
   "chat.jump.teleport_note":
     "คุณจะปรากฏว่าเทเลพอร์ตมา ไม่ใช่อยู่ใกล้ ๆ มันเข้าถึงได้ผ่านอินเทอร์เน็ตเท่านั้น",
   "chat.jump.level_cell": "เซลล์ระดับ{level}",
-  "chat.jump.already_here":
-    "คุณอยู่ที่นี่อยู่แล้ว ปุ่มไปจะเปิดช่อง {name} ของคุณ",
+  "chat.jump.already_here": "คุณอยู่ที่นี่อยู่แล้ว ปุ่มไปจะเปิดช่อง {name} ของคุณ",
   "chat.jump.dir.n": "N",
   "chat.jump.dir.ne": "NE",
   "chat.jump.dir.e": "E",
@@ -359,8 +356,7 @@ export const strings: Strings = {
   "chat.jump.open_place": "เปิด {name}",
   "chat.jump.remove_place": "นำ {name} ออกจากสถานที่ที่บันทึกไว้",
   "chat.jump.go": "ไป",
-  "chat.jump.how":
-    "วิธีหาจีโอแฮช: เปิดช่องตำแหน่ง > แตะชื่อของมัน > คัดลอกจากตรงนั้น",
+  "chat.jump.how": "วิธีหาจีโอแฮช: เปิดช่องตำแหน่ง > แตะชื่อของมัน > คัดลอกจากตรงนั้น",
 
   // ---- Chats: globe picker ----
   "chat.globe.hint": "ลากเพื่อหมุน · บีบเพื่อซูม · แตะเพื่อจัดกึ่งกลาง",
@@ -373,19 +369,15 @@ export const strings: Strings = {
   "chat.globe.adjust": "ปัดขึ้นหรือลงเพื่อเปลี่ยนขนาดเซลล์",
 
   // ---- Chats: private groups ----
-  "chat.group.unreachable":
-    "ติดต่อสมาชิกไม่ครบทุกคน ลองอีกครั้งขณะที่พวกเขาอยู่ใกล้",
+  "chat.group.unreachable": "ติดต่อสมาชิกไม่ครบทุกคน ลองอีกครั้งขณะที่พวกเขาอยู่ใกล้",
   "chat.group.you_were_added": "คุณถูกเพิ่มเข้า {name}",
   "chat.timer.you_set_1": "คุณตั้งข้อความที่หายไปเป็น 1 วัน",
   "chat.timer.you_set_7": "คุณตั้งข้อความที่หายไปเป็น 7 วัน",
   "chat.timer.you_set_30": "คุณตั้งข้อความที่หายไปเป็น 30 วัน",
   "chat.timer.you_off": "คุณปิดข้อความที่หายไป",
-  "chat.timer.you_set_local_1":
-    "คุณตั้งข้อความที่หายไปเป็น 1 วันบนโทรศัพท์เครื่องนี้",
-  "chat.timer.you_set_local_7":
-    "คุณตั้งข้อความที่หายไปเป็น 7 วันบนโทรศัพท์เครื่องนี้",
-  "chat.timer.you_set_local_30":
-    "คุณตั้งข้อความที่หายไปเป็น 30 วันบนโทรศัพท์เครื่องนี้",
+  "chat.timer.you_set_local_1": "คุณตั้งข้อความที่หายไปเป็น 1 วันบนโทรศัพท์เครื่องนี้",
+  "chat.timer.you_set_local_7": "คุณตั้งข้อความที่หายไปเป็น 7 วันบนโทรศัพท์เครื่องนี้",
+  "chat.timer.you_set_local_30": "คุณตั้งข้อความที่หายไปเป็น 30 วันบนโทรศัพท์เครื่องนี้",
   "chat.timer.you_off_local": "คุณปิดข้อความที่หายไปบนโทรศัพท์เครื่องนี้",
   "chat.timer.peer_set_1": "{name} ตั้งข้อความที่หายไปเป็น 1 วัน",
   "chat.timer.peer_set_7": "{name} ตั้งข้อความที่หายไปเป็น 7 วัน",
@@ -411,21 +403,19 @@ export const strings: Strings = {
   "chat.group.removed_you": "นำคุณออกจาก {name}",
   "chat.group.add_failed": "เพิ่มพวกเขาไม่สำเร็จ",
   "chat.group.add_failed_body":
-    "ไม่มีอะไรเปลี่ยนแปลง อาจเป็นเพราะติดต่อพวกเขาไม่ได้ในตอนนี้ กลุ่มเต็มที่ 16 คน หรือคุณไม่ใช่ผู้สร้างกลุ่ม",
+    "ไม่มีอะไรเปลี่ยนแปลง อาจเป็นเพราะติดต่อพวกเขาไม่ได้ในตอนนี้ กลุ่มเต็มที่ 64 คน หรือคุณไม่ใช่ผู้สร้างกลุ่ม",
   "chat.group.remove_failed": "นำพวกเขาออกไม่สำเร็จ",
   "chat.group.remove_failed_body":
     "ไม่มีอะไรเปลี่ยนแปลง มีเพียงผู้สร้างกลุ่มเท่านั้นที่เปลี่ยนสมาชิกในกลุ่มได้",
   "chat.group.leave_creator_body":
     "ออกจาก {name} หรือไม่ คุณเป็นผู้สร้างกลุ่มนี้ และมีเพียงผู้สร้างเท่านั้นที่เพิ่มหรือนำสมาชิกออกได้ ดังนั้นหลังจากคุณออกไปแล้วจะไม่มีใครทำได้อีก ประวัติของกลุ่มจะถูกลบออกจากเครื่องนี้",
-  "chat.group.e2ee":
-    "เข้ารหัสจากต้นทางถึงปลายทาง มีเพียงสมาชิกเท่านั้นที่อ่านข้อความได้",
+  "chat.group.e2ee": "เข้ารหัสจากต้นทางถึงปลายทาง มีเพียงสมาชิกเท่านั้นที่อ่านข้อความได้",
   "chat.group.cap":
-    "ได้ถึง 16 คน โดยคุณเป็นผู้เลือก ไม่มีลิงก์เชิญ จึงไม่มีใครเข้าร่วมได้จากการที่มีคนส่งต่อลิงก์ให้",
-  "chat.group.bluetooth":
-    "บลูทูธเท่านั้น สมาชิกที่อยู่นอกระยะจะได้รับข้อความเมื่อกลับเข้ามา",
+    "ได้ถึง 64 คน โดยคุณเป็นผู้เลือก ไม่มีลิงก์เชิญ จึงไม่มีใครเข้าร่วมได้จากการที่มีคนส่งต่อลิงก์ให้",
+  "chat.group.reach":
+    "สมาชิกที่อยู่ในระยะบลูทูธจะได้รับข้อความโดยตรง ส่วนคนอื่นจะได้รับผ่านอินเทอร์เน็ตเมื่อเปิดอยู่ หรือเมื่อกลับเข้ามาในระยะ",
   "chat.group.members_label": "สมาชิก",
-  "chat.group.none_in_range":
-    "ไม่มีใครอยู่ในระยะ สมาชิกต้องอยู่ใกล้ตอนที่คุณสร้างกลุ่ม",
+  "chat.group.none_in_range": "ไม่มีใครอยู่ในระยะ สมาชิกต้องอยู่ใกล้ตอนที่คุณสร้างกลุ่ม",
   "chat.group.create_title": "สร้างกลุ่ม",
   "chat.group.name_placeholder": "ชื่อกลุ่ม",
   "chat.group.create": "สร้าง",
@@ -478,22 +468,19 @@ export const strings: Strings = {
   "chat.thread.invite": "เชิญใครสักคนเข้าช่องนี้",
   "chat.thread.location_off": "ตำแหน่งปิดอยู่ · ส่งถึงเฉพาะคนใกล้เคียง",
   "chat.thread.not_in_range": "ไม่ได้อยู่ใกล้ กำลังส่งผ่านอินเทอร์เน็ต",
-  "chat.thread.not_nearby":
-    "ไม่ได้อยู่ใกล้ เราจะส่งให้เมื่อพวกเขากลับเข้าระยะหรือออนไลน์",
+  "chat.thread.not_nearby": "ไม่ได้อยู่ใกล้ เราจะส่งให้เมื่อพวกเขากลับเข้าระยะหรือออนไลน์",
   "chat.thread.no_keys":
     "คุณต้องอยู่ในระยะบลูทูธ หรือสแกนรหัสของพวกเขา จึงจะส่งข้อความถึงพวกเขาได้",
   "chat.geo.card_received":
     "{name} แชร์ผู้ติดต่อของพวกเขา แชร์ของคุณกลับไปเพื่อคุยกันต่อได้หลังจากที่ฝ่ายใดฝ่ายหนึ่งย้ายที่",
-  "chat.geo.exchange_complete":
-    "แลกเปลี่ยนผู้ติดต่อแล้ว ตอนนี้คุณติดต่อกันได้จากทุกที่",
+  "chat.geo.exchange_complete": "แลกเปลี่ยนผู้ติดต่อแล้ว ตอนนี้คุณติดต่อกันได้จากทุกที่",
   "chat.geo.keep_person": "เก็บคนนี้ไว้",
   "chat.geo.keep_person_desc":
     "แชร์ผู้ติดต่อของคุณเพื่อให้คุยกันต่อได้หลังจากที่ฝ่ายใดฝ่ายหนึ่งย้ายที่ พวกเขาจะได้รู้จักตัวตนถาวรของคุณ",
   "chat.geo.card_sent": "แชร์แล้ว · กำลังรอของพวกเขา",
   "chat.thread.left_cell":
-    "คุณออกจากพื้นที่นี้แล้ว พวกเขาจึงติดต่อคุณที่นี่ไม่ได้ แลกรหัสกันเพื่อคุยกันต่อได้จากทุกที่",
-  "chat.thread.no_route":
-    "ติดต่อพวกเขาไม่ได้ในตอนนี้ ข้อความจะถูกส่งเมื่อมีเส้นทางว่าง",
+    "คุณออกจากพื้นที่นี้แล้ว พวกเขาจึงติดต่อคุณที่นี่ไม่ได้ แลกผู้ติดต่อกันเพื่อคุยกันต่อได้จากทุกที่",
+  "chat.thread.no_route": "ติดต่อพวกเขาไม่ได้ในตอนนี้ ข้อความจะถูกส่งเมื่อมีเส้นทางว่าง",
   "chat.thread.empty": "ยังไม่มีข้อความ",
   "chat.thread.empty_desc": "เริ่มบทสนทนาที่เข้ารหัส",
   "chat.thread.jump_latest": "ข้ามไปยังข้อความล่าสุด",
@@ -533,31 +520,28 @@ export const strings: Strings = {
     "อินเทอร์เน็ตปิดอยู่ · อุปกรณ์ใกล้เคียงกำลังขนข้อมูลนี้ขึ้นออนไลน์ให้คุณ",
   "chat.thread.group_queued":
     "ยังไม่มีใครจากกลุ่มนี้อยู่ใกล้ ข้อความจะไปถึงพวกเขาเมื่อพวกเขาอยู่ใกล้",
-  "chat.thread.no_group_key":
-    "คุณไม่ได้อยู่ในกลุ่มนี้แล้ว จึงส่งข้อความนี้ไม่ได้",
+  "chat.thread.no_group_key": "คุณไม่ได้อยู่ในกลุ่มนี้แล้ว จึงส่งข้อความนี้ไม่ได้",
   "chat.thread.no_reach_offline":
     "อินเทอร์เน็ตปิดอยู่และไม่มีเพียร์อยู่ใกล้ · ยังไม่มีใครได้รับข้อความนี้",
   "chat.thread.mention": "กล่าวถึง {name}",
   "chat.thread.someone_talking": "{hold} {name} กำลังพูดอยู่",
   "chat.thread.attach_note":
-    "ไฟล์ส่งได้ในระยะบลูทูธเท่านั้น ข้อความตัวอักษรและการชำระเงินไปถึงผู้ติดต่อทางอินเทอร์เน็ตได้ แต่ไฟล์แนบไปไม่ถึง",
-  "chat.thread.media_securing":
-    "กำลังตั้งค่าการเข้ารหัสกับพวกเขาก่อน ลองอีกครั้งในอีกสักครู่",
+    "วิดีโอและไฟล์ส่งได้เฉพาะในระยะบลูทูธ ส่วนรูปภาพและข้อความเสียงจะถึงผู้ติดต่อทางอินเทอร์เน็ตด้วยขณะที่คุณออนไลน์",
+  "chat.thread.media_securing": "กำลังตั้งค่าการเข้ารหัสกับพวกเขาก่อน ลองอีกครั้งในอีกสักครู่",
   "chat.thread.media_unsupported":
     "แอปของพวกเขารับรูปภาพหรือข้อความเสียงที่เข้ารหัสไม่ได้ จึงไม่ได้ส่งรายการนี้",
+  "chat.thread.media_tor": "รูปภาพและข้อความเสียงส่งผ่านอินเทอร์เน็ตไม่ได้ขณะเปิด Tor",
   "chat.thread.message_peer": "ส่งข้อความถึง {name}",
   "chat.thread.send": "ส่งข้อความ",
   "chat.thread.group": "กลุ่ม",
-  "chat.bridge.nearby_only":
-    "เฉพาะบริเวณใกล้เคียง: ไม่ให้ข้อความนี้ผ่านบริดจ์เมช",
+  "chat.bridge.nearby_only": "เฉพาะบริเวณใกล้เคียง: ไม่ให้ข้อความนี้ผ่านบริดจ์เมช",
   "chat.bridge.nearby_label": "เฉพาะบริเวณใกล้เคียง · อยู่บนบลูทูธ",
   "chat.bridge.bridging_label":
     "กำลังเชื่อมไปยังพื้นที่ใกล้เคียง · แตะเพื่อจำกัดเฉพาะบริเวณใกล้เคียง",
   "chat.screenshot.you_took": "คุณถ่ายภาพหน้าจอ",
   "chat.screenshot.you_took_private": "คุณถ่ายภาพหน้าจอ · ไม่มีใครถูกแจ้ง",
   "chat.screenshot.peer_took": "{name} ถ่ายภาพหน้าจอ",
-  "chat.screenshot.notified_dm":
-    "{name} ได้รับแจ้งแล้วว่าคุณถ่ายภาพหน้าจอบทสนทนานี้",
+  "chat.screenshot.notified_dm": "{name} ได้รับแจ้งแล้วว่าคุณถ่ายภาพหน้าจอบทสนทนานี้",
   "chat.screenshot.notified": "ทุกคนในช่องนี้ได้รับแจ้งแล้วว่าคุณถ่ายภาพหน้าจอ",
   "chat.screenshot.not_notified":
     "ไม่มีใครถูกแจ้ง ช่องนี้เป็นสาธารณะ การประกาศว่ามีการถ่ายภาพหน้าจอจึงจะเป็นการบันทึกว่าคุณเคยอยู่ที่นี่",
@@ -571,6 +555,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "แตะสองครั้งค้างไว้เพื่อดูตัวเลือกเพิ่มเติม",
   "chat.bubble.more_options": "ตัวเลือกเพิ่มเติม",
   "chat.bubble.open_link": "เปิด {link}",
+  "chat.bubble.link_confirm_body":
+    "เปิดในเบราว์เซอร์ของคุณ นอก Airhop เว็บไซต์จะเห็นที่อยู่ IP ของคุณ",
+  "chat.bubble.link_confirm_open": "เปิด",
   "chat.bubble.status_delivered": "ส่งถึงแล้ว",
   "chat.bubble.status_read": "อ่านแล้ว",
   "chat.bubble.failed_retry": "ส่งไม่สำเร็จ แตะเพื่อลองใหม่",
@@ -594,6 +581,21 @@ export const strings: Strings = {
   "chat.action.forward": "ส่งต่อ",
   "chat.action.select": "เลือก",
   "chat.select.cancel": "ยกเลิกการเลือก",
+  "chat.action.reply": "ตอบกลับ",
+  "chat.action.react": "แสดงความรู้สึกด้วย {emoji}",
+  "chat.reply.replying_to": "กำลังตอบกลับ {name}",
+  "chat.reply.cancel": "ยกเลิกการตอบกลับ",
+  "chat.reply.a11y": "ตอบกลับ {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "แสดงข้อความที่อ้างถึง",
+  "chat.reaction.chip": "ความรู้สึก {emoji}",
+  "chat.preview.reaction": "แสดงความรู้สึก {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "แชร์มาจาก bitchat ซึ่ง Airhop เปิดไม่ได้",
+  "chat.remote_media.tap_load": "แตะเพื่อโหลด",
+  "chat.remote_media.loading": "กำลังโหลด…",
+  "chat.remote_media.failed": "โหลดไม่สำเร็จ แตะเพื่อลองใหม่",
+  "chat.remote_media.internet_off": "อินเทอร์เน็ตปิดอยู่",
+  "chat.remote_media.tor_paused": "หยุดไว้ขณะเปิด Tor",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "กล้อง",
@@ -678,8 +680,7 @@ export const strings: Strings = {
   "chat.video_prep.too_large": "ไม่สามารถทำให้วิดีโอนี้เล็กพอที่จะส่งได้",
   "chat.video_prep.unreadable": "เปิดวิดีโอนี้ไม่ได้ ลองวิดีโออื่น",
   "chat.video_prep.failed": "เกิดข้อผิดพลาดขณะเตรียมวิดีโอนั้น ลองอีกครั้ง",
-  "chat.video_prep.interrupted":
-    "คุณออกจาก Airhop ก่อนที่วิดีโอจะพร้อม ลองส่งอีกครั้ง",
+  "chat.video_prep.interrupted": "คุณออกจาก Airhop ก่อนที่วิดีโอจะพร้อม ลองส่งอีกครั้ง",
   "chat.trim.play": "เล่นตัวอย่าง",
   "chat.trim.pause": "หยุดตัวอย่างชั่วคราว",
   "chat.trim.start": "จุดเริ่มต้นของคลิป",
@@ -689,8 +690,7 @@ export const strings: Strings = {
   "chat.media.gone_video": "วิดีโอไม่ได้อยู่บนเครื่องนี้",
   "chat.media.gone_voice": "ข้อความเสียงไม่ได้อยู่บนเครื่องนี้",
   "chat.media.gone_file": "ไฟล์ไม่ได้อยู่บนเครื่องนี้",
-  "chat.media.gone_note":
-    "ถูกล้างออกจากโทรศัพท์เครื่องนี้ หรือไม่ได้ย้ายมาจากเครื่องเก่า",
+  "chat.media.gone_note": "ถูกล้างออกจากโทรศัพท์เครื่องนี้ หรือไม่ได้ย้ายมาจากเครื่องเก่า",
   "chat.media.ask_resend": "ขออีกครั้ง",
   "chat.media.resend_draft": "ช่วยส่ง{kind}นั้นมาอีกครั้งได้ไหม",
   "chat.media.kind_photo": "รูปภาพ",
@@ -705,6 +705,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "ข้ามไป 5 วินาที",
   "chat.media.image": "รูปภาพ",
   "chat.media.tap_load_photo": "แตะเพื่อโหลดรูปภาพ",
+  "chat.media.tap_load_voice": "แตะเพื่อโหลดข้อความเสียง",
   "chat.media.open_document": "เปิด {name}",
   "chat.media.document": "เอกสาร",
   "chat.media.tap_load_video": "แตะเพื่อโหลดวิดีโอ",
@@ -725,6 +726,12 @@ export const strings: Strings = {
     "ไฟล์แนบแบบบรอดแคสต์มีลายเซ็นแต่ไม่ได้เข้ารหัส การส่งเข้าช่องส่วนตัวจึงทำให้ไฟล์นั้นเปิดเผย ในขณะที่ข้อความตัวอักษรที่นี่ยังคงเข้ารหัสอยู่",
   "media.blocked.private_group":
     "ไฟล์แนบแบบบรอดแคสต์มีลายเซ็นแต่ไม่ได้เข้ารหัส การส่งเข้ากลุ่มส่วนตัวจึงทำให้ไฟล์นั้นเปิดเผย ในขณะที่ข้อความตัวอักษรที่นี่ยังคงเข้ารหัสอยู่",
+  "media.blocked.group_voice":
+    "เสียงสดจะไปถึงสมาชิกกลุ่มที่อยู่ในระยะบลูทูธ ตอนนี้ไม่มีใครจากกลุ่มนี้อยู่ในระยะ ข้อความเสียงถึงกลุ่มต้องใช้อินเทอร์เน็ต",
+  "media.blocked.group_voice_tor":
+    "เสียงสดจะไปถึงสมาชิกกลุ่มที่อยู่ในระยะบลูทูธ ตอนนี้ไม่มีใครจากกลุ่มนี้อยู่ในระยะ ข้อความเสียงส่งผ่านอินเทอร์เน็ตไม่ได้ขณะเปิด Tor",
+  "media.blocked.group_voice_off":
+    "การพูดในกลุ่มใช้เสียงสด ซึ่งปิดอยู่ เปิดได้ในการตั้งค่าเพื่อให้ถึงสมาชิกที่อยู่ในระยะบลูทูธ",
   "media.blocked.location_channel":
     "ช่องตำแหน่งเข้าถึงผู้คนผ่านอินเทอร์เน็ต ส่วนรูปภาพ ไฟล์ และข้อความเสียงเดินทางผ่านบลูทูธ จึงไม่มีทางไปถึงได้เลย",
 
@@ -768,8 +775,7 @@ export const strings: Strings = {
   "chat.live_video.quality_low": "ต่ำ",
   "chat.live_video.quality_medium": "กลาง",
   "chat.live_video.quality_high": "สูง",
-  "chat.live_video.quality_low_hint":
-    "ไปถึงคนที่อยู่ห่างออกไปหลายฮอปผ่านบลูทูธ",
+  "chat.live_video.quality_low_hint": "ไปถึงคนที่อยู่ห่างออกไปหลายฮอปผ่านบลูทูธ",
   "chat.live_video.quality_medium_hint":
     "คมชัดขึ้น สำหรับผู้ชมที่ใช้ Wi-Fi Aware หรือ Wi-Fi เดียวกัน",
   "chat.live_video.quality_high_hint":
@@ -782,11 +788,9 @@ export const strings: Strings = {
   "chat.live_video.mic": "ไมโครโฟน",
   "chat.live_video.no_sound": "ไม่มีเสียง",
   "chat.live_video.flip": "สลับกล้อง",
-  "chat.live_video.camera_failed": "เปิดกล้องไม่ได้",
   "chat.live_video.camera_lost": "กล้องหยุดทำงาน ไลฟ์จึงจบลง",
   "chat.live_video.failed": "เริ่มไลฟ์ไม่ได้",
-  "chat.live_video.kept_here":
-    "ยาวเกินกว่าจะส่งเป็นไฟล์ ทุกคนที่ดูจะเก็บสำเนาของตัวเองไว้",
+  "chat.live_video.kept_here": "ยาวเกินกว่าจะส่งเป็นไฟล์ ทุกคนที่ดูจะเก็บสำเนาของตัวเองไว้",
   "chat.voice.lift_lock": "เลื่อนขึ้นเพื่อบันทึกแบบไม่ต้องกดค้าง",
   "chat.voice.live_speaking": "{name} กำลังพูด",
   "chat.voice.live_ended": "จบแล้ว",
@@ -821,22 +825,19 @@ export const strings: Strings = {
 
   // ---- Chats: channel info ----
   "chat.info.courier_desc": "ส่งมอบให้เมชเพื่อพยายามนำส่งอย่างดีที่สุด",
-  "chat.info.queued_desc":
-    "เก็บไว้บนโทรศัพท์เครื่องนี้จนกว่าจะมีเส้นทางไปถึงพวกเขา",
+  "chat.info.queued_desc": "เก็บไว้บนโทรศัพท์เครื่องนี้จนกว่าจะมีเส้นทางไปถึงพวกเขา",
   "chat.info.reclaimed": "เรียกคืนแล้ว",
   "chat.info.reclaimed_desc":
     "คุณนำการชำระเงินนี้กลับเข้ากระเป๋าเงินของคุณแล้ว มันจึงจะไม่ถูกส่งไป",
   "chat.info.about": "เกี่ยวกับ",
   "chat.info.group_desc":
-    "กลุ่มส่วนตัว มีเพียงสมาชิกที่ผู้สร้างเพิ่มไว้เท่านั้นที่อ่านได้ และมันอยู่บนบลูทูธ",
+    "กลุ่มส่วนตัว มีเพียงสมาชิกเท่านั้นที่อ่านได้ ทั้งผ่านบลูทูธและอินเทอร์เน็ต",
   "chat.info.teleported_desc":
     "ช่องตำแหน่งสาธารณะสำหรับเซลล์จีโอแฮชนี้ ใครก็ตามที่อยู่ในเซลล์ ไม่ว่าจะใช้ Airhop หรือ bitchat ใช้ช่องนี้ร่วมกันผ่านอินเทอร์เน็ต คุณเทเลพอร์ตมา ไม่ได้อยู่ที่นี่จริง",
   "chat.info.custom_desc":
     "ช่องที่ตั้งเอง ใครก็ตามที่รู้ชื่อเข้าร่วมได้จากอุปกรณ์ Airhop หรือ bitchat เครื่องใดก็ได้",
   "chat.info.private_e2ee": "ส่วนตัว · เข้ารหัสจากต้นทางถึงปลายทาง",
   "chat.info.public_plain": "สาธารณะ · ไม่ได้เข้ารหัส",
-  "chat.info.group_privacy":
-    "มีเพียงสมาชิกที่แสดงด้านล่างเท่านั้นที่อ่านกลุ่มนี้ได้ ข้อความอยู่บนบลูทูธ สมาชิกที่อยู่นอกระยะจึงได้รับเมื่อกลับเข้ามา",
   "chat.info.teleport_privacy":
     "สถานที่ที่คุณเทเลพอร์ตไป มันเข้าถึงทุกคนในเซลล์นี้ผ่านอินเทอร์เน็ต และไม่ถึงใครในระยะบลูทูธเลย",
   "chat.info.location_off_privacy":
@@ -891,8 +892,7 @@ export const strings: Strings = {
     "สแกนรหัสของพวกเขา หรือเทียบรหัสกันระหว่างโทรคุย เพื่อยืนยันว่านี่คือพวกเขาจริง",
   "chat.contact.e2ee": "เข้ารหัสจากต้นทางถึงปลายทาง",
   "chat.contact.e2ee_nostr": "ห่อของขวัญตาม NIP-17 รีเลย์จึงอ่านไม่ได้",
-  "chat.contact.e2ee_mesh":
-    "Noise XX พร้อม Double Ratchet ระหว่างอุปกรณ์ Airhop",
+  "chat.contact.e2ee_mesh": "Noise XX พร้อม Double Ratchet ระหว่างอุปกรณ์ Airhop",
   "chat.contact.copy_nostr": "คัดลอกกุญแจสาธารณะ Nostr",
   "chat.contact.nostr_key": "กุญแจสาธารณะ Nostr",
   "chat.contact.cell_key_note":
@@ -901,7 +901,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "ID ของเพียร์",
   "chat.contact.rename": "เปลี่ยนชื่อ",
   "chat.contact.rename_needs_contact":
-    "คุณเปลี่ยนชื่อได้เฉพาะคนที่คุณถือกุญแจของเขาอยู่ แลกการ์ดผู้ติดต่อกันก่อน แล้วสิ่งนี้จะกลายเป็นชื่อที่คุณเห็นคนเดียว",
+    "คุณเปลี่ยนชื่อได้เฉพาะคนที่คุณถือกุญแจของเขาอยู่ แลกผู้ติดต่อกันก่อน แล้วสิ่งนี้จะกลายเป็นชื่อที่คุณเห็นคนเดียว",
   "chat.contact.rename_needs_keys":
     "ยังไม่มีกุญแจของผู้ติดต่อรายนี้ ส่งข้อความถึงพวกเขา หรือสแกนรหัสของพวกเขา แล้วคุณจะตั้งชื่อที่คุณเห็นคนเดียวให้พวกเขาได้",
   "chat.contact.renamed_by_you": "ชื่อที่คุณตั้งให้พวกเขา",
@@ -916,8 +916,7 @@ export const strings: Strings = {
     "จะไม่มีใครทำให้โทรศัพท์ของคุณส่งเสียงเรียกได้ จนกว่าคุณจะเปิด {setting} ในการตั้งค่า",
   "chat.contact.ring_action": "โทรเรียก",
   "chat.contact.ringing": "กำลังโทรเรียก…",
-  "chat.contact.ring_hint_nearby":
-    "การโทรเรียกใช้ได้เฉพาะเมื่อพวกเขาอยู่ใกล้ ๆ",
+  "chat.contact.ring_hint_nearby": "การโทรเรียกใช้ได้เฉพาะเมื่อพวกเขาอยู่ใกล้ ๆ",
   "chat.contact.ring_hint_not_allowed": "พวกเขายังไม่อนุญาตให้คุณโทรเรียก",
   "chat.contact.ring_hint_snoozed": "พวกเขาเลื่อนการโทรเรียกไว้ชั่วคราว",
   "chat.contact.ring_hint_too_soon": "เพิ่งโทรเรียกพวกเขาไปเมื่อสักครู่",
@@ -932,12 +931,12 @@ export const strings: Strings = {
   "chat.notices.post_short": "โพสต์",
   "chat.notices.delete": "ลบประกาศ",
   "chat.notices.delete_title": "ลบประกาศนี้หรือไม่",
-  "chat.notices.delete_body":
-    "ทุกคนที่มีประกาศนี้จะได้รับคำขอให้ลบออก การลบนี้ย้อนกลับไม่ได้",
+  "chat.notices.delete_body": "ทุกคนที่มีประกาศนี้จะได้รับคำขอให้ลบออก การลบนี้ย้อนกลับไม่ได้",
   "chat.notices.permanent": "ถาวร",
   "chat.notices.fades_soon": "จะจางหายเร็ว ๆ นี้",
-  "chat.notices.1_day": "1 วัน",
-  "chat.notices.3_days": "3 วัน",
+  "chat.notices.1_hour": "1 ชั่วโมง",
+  "chat.notices.6_hours": "6 ชั่วโมง",
+  "chat.notices.24_hours": "24 ชั่วโมง",
   "chat.notices.7_days": "7 วัน",
   "chat.notices.fading": "กำลังจางหาย",
   "chat.notices.scope_geo": "จีโอ",
@@ -945,8 +944,7 @@ export const strings: Strings = {
   "chat.notices.urgent_short": "ด่วน",
   "chat.notices.permanent_warning":
     "ไม่จางหายเลย เป็นสาธารณะและผูกกับพื้นที่นี้ และคุณเรียกคืนไม่ได้",
-  "chat.notices.none":
-    "ยังไม่มีประกาศ โพสต์สักอันเพื่อให้มันอยู่ที่นี่สำหรับคนอื่น",
+  "chat.notices.none": "ยังไม่มีประกาศ โพสต์สักอันเพื่อให้มันอยู่ที่นี่สำหรับคนอื่น",
 
   // ---- Chats: search results ----
   "chat.search.photos": "รูปภาพ",
@@ -1009,13 +1007,10 @@ export const strings: Strings = {
   "chat.forward.dms": "ข้อความโดยตรง",
   "chat.forward.none": "ยังไม่มีแชทอื่น",
   "chat.forward.app_row": "ไม่ได้ส่งต่อ",
-  "chat.forward.app_row_body":
-    "บรรทัดนี้มาจาก Airhop ไม่ใช่จากคน จึงไม่มีอะไรให้ส่งต่อ",
-  "chat.forward.has_ecash":
-    "ข้อความนี้มี ecash อยู่ และใครเคลมก่อนจะได้เงินไป จึงไม่ส่งต่อ",
+  "chat.forward.app_row_body": "บรรทัดนี้มาจาก Airhop ไม่ใช่จากคน จึงไม่มีอะไรให้ส่งต่อ",
+  "chat.forward.has_ecash": "ข้อความนี้มี ecash อยู่ และใครเคลมก่อนจะได้เงินไป จึงไม่ส่งต่อ",
   "chat.forward.public_title": "ส่งต่อไปยัง {name} หรือไม่",
-  "chat.forward.public_mesh_body":
-    "ทุกคนที่อยู่ใกล้เคียงอ่านได้ที่นั่น และเรียกคืนไม่ได้",
+  "chat.forward.public_mesh_body": "ทุกคนที่อยู่ใกล้เคียงอ่านได้ที่นั่น และเรียกคืนไม่ได้",
   "chat.forward.public_geo_body":
     "ทุกคนในพื้นที่นี้อ่านได้ที่นั่น รวมถึงบนรีเลย์อินเทอร์เน็ตสาธารณะ และเรียกคืนไม่ได้",
 
@@ -1026,11 +1021,7 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "บลูทูธปิดอยู่ · เมชทำงานผ่าน Wi-Fi",
   "mesh.banner.permission_needed": "ต้องได้รับอนุญาตให้ใช้บลูทูธ",
   "mesh.banner.blocked": "บลูทูธถูกบล็อก · อนุญาตในการตั้งค่า",
-  "mesh.banner.location_permission": "ต้องใช้ตำแหน่งเพื่อค้นหาเพียร์",
-  "mesh.banner.advertising_unsupported":
-    "โทรศัพท์นี้เห็นเครื่องอื่นได้แต่ไม่ถูกค้นพบ",
-  "mesh.banner.location_off_android":
-    "ตำแหน่งปิดอยู่ · Android ต้องใช้เพื่อค้นหาเพียร์",
+  "mesh.banner.advertising_unsupported": "โทรศัพท์นี้เห็นเครื่องอื่นได้แต่ไม่ถูกค้นพบ",
   "mesh.banner.paused": "เมชหยุดชั่วคราว · คุณไม่อยู่",
   "mesh.banner.location_off": "ตำแหน่งปิดอยู่ · ช่องตำแหน่งถึงเฉพาะคนใกล้เคียง",
   "mesh.banner.battery_saver": "โหมดประหยัดแบตเตอรี่ · สแกนถี่น้อยลง",
@@ -1039,29 +1030,23 @@ export const strings: Strings = {
   "mesh.banner.identity_elsewhere":
     "ตัวตนของคุณอยู่บนโทรศัพท์อีกเครื่องด้วย · ล้างเครื่องที่คุณไม่ได้ใช้",
   "mesh.banner.wifi_off": "Wi-Fi ปิดอยู่ · ไฟล์ขนาดใหญ่จะส่งช้าลง",
-  "mesh.banner.clock_skew":
-    "นาฬิกาของโทรศัพท์เครื่องนี้ผิด · ตั้งวันที่และเวลาเป็นอัตโนมัติ",
+  "mesh.banner.clock_skew": "นาฬิกาของโทรศัพท์เครื่องนี้ผิด · ตั้งวันที่และเวลาเป็นอัตโนมัติ",
   "mesh.banner.internet_off": "อินเทอร์เน็ตปิดอยู่ · บลูทูธเท่านั้น",
   "mesh.banner.relaying": "ไม่มีเพียร์ในพื้นที่ · กำลังส่งต่อผ่าน Nostr",
-  "mesh.banner.tor":
-    "Tor เปิดอยู่ · การรับส่งข้อมูลอินเทอร์เน็ตถูกกำหนดเส้นทางแล้ว",
+  "mesh.banner.tor": "Tor เปิดอยู่ · การรับส่งข้อมูลอินเทอร์เน็ตถูกกำหนดเส้นทางแล้ว",
   "mesh.banner.tor_starting": "กำลังเริ่ม Tor · กำลังเชื่อมต่อ",
   "mesh.banner.tor_blocked": "Tor เชื่อมต่อไม่ได้ · เมชยังทำงานอยู่",
-  "mesh.banner.gateway":
-    "เกตเวย์อินเทอร์เน็ตเปิดอยู่ · กำลังส่งต่อให้เพียร์ใกล้เคียง",
+  "mesh.banner.gateway": "เกตเวย์อินเทอร์เน็ตเปิดอยู่ · กำลังส่งต่อให้เพียร์ใกล้เคียง",
   "mesh.banner.bridge": "บริดจ์เมชเปิดอยู่ · เชื่อมแชทสาธารณะแล้ว",
-  "mesh.banner.background_limits":
-    "{brand} อาจหยุดเมชชั่วคราวเมื่ออยู่เบื้องหลัง",
+  "mesh.banner.background_limits": "{brand} อาจหยุดเมชชั่วคราวเมื่ออยู่เบื้องหลัง",
   "mesh.banner.action.turn_on": "เปิด",
   "mesh.banner.action.allow": "อนุญาต",
   "mesh.banner.action.resume": "ทำต่อ",
   "mesh.banner.action.fix": "แก้ไข",
   "mesh.banner.hint.resume": "เริ่มเมชอีกครั้ง",
   "mesh.banner.hint.enable_bluetooth": "ขอให้ Android เปิดบลูทูธ",
-  "mesh.banner.hint.location_settings": "เปิดการตั้งค่าตำแหน่งของระบบ",
   "mesh.banner.hint.app_settings": "เปิดสิทธิ์ของ Airhop ในการตั้งค่าระบบ",
-  "mesh.banner.hint.battery_settings":
-    "เปิดการตั้งค่ากิจกรรมเบื้องหลังของโทรศัพท์เครื่องนี้",
+  "mesh.banner.hint.battery_settings": "เปิดการตั้งค่ากิจกรรมเบื้องหลังของโทรศัพท์เครื่องนี้",
   "mesh.banner.hint.tor_settings": "เปิดการตั้งค่า Tor ของ Airhop",
   "mesh.banner.hint.enable_location":
     "ขอสิทธิ์เข้าถึงตำแหน่ง หรืออธิบายวิธีอนุญาตในการตั้งค่า",
@@ -1076,18 +1061,12 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "บลูทูธปิดอยู่ · ไม่ได้สแกน",
   "mesh.radar.permission_needed": "ต้องได้รับอนุญาตให้ใช้บลูทูธ",
   "mesh.radar.blocked": "บลูทูธถูกบล็อก",
-  "mesh.radar.location_permission": "ต้องได้รับอนุญาตให้ใช้ตำแหน่ง",
-  "mesh.radar.location_off": "ตำแหน่งปิดอยู่ · ไม่ได้สแกน",
   "mesh.radar.hint_rings": "วงแหวนแสดงความแรงสัญญาณ BLE ไม่ใช่ระยะทาง",
   "mesh.radar.hint_checking": "กำลังตรวจสอบบลูทูธและสิทธิ์",
   "mesh.radar.hint_internet": "ข้อความยังคงเดินทางผ่านอินเทอร์เน็ต",
   "mesh.radar.hint_turn_on": "เปิดบลูทูธเพื่อค้นหาเพียร์",
   "mesh.radar.hint_allow": "อนุญาตบลูทูธเพื่อค้นหาเพียร์",
   "mesh.radar.hint_allow_settings": "อนุญาตบลูทูธในการตั้งค่าเพื่อค้นหาเพียร์",
-  "mesh.radar.hint_location_permission":
-    "Android 11 และเก่ากว่าต้องใช้ตำแหน่งเพื่อสแกนผ่านบลูทูธ",
-  "mesh.radar.hint_android_location":
-    "Android ต้องเปิดตำแหน่งจึงจะคืนผลการสแกนบลูทูธ",
   "mesh.radar.signal_strong": "แรง",
   "mesh.radar.signal_medium": "ปานกลาง",
   "mesh.radar.signal_weak": "อ่อน",
@@ -1095,8 +1074,7 @@ export const strings: Strings = {
   "mesh.radar.sonar_hint": "เล่นเสียงกวาดโซนาร์ การสแกนทำงานต่อเนื่องอยู่แล้ว",
   "mesh.radar.paused": "เมชหยุดชั่วคราว · คุณไม่อยู่",
   "mesh.radar.ring_hint": "ตำแหน่งของวงแหวนสะท้อนความแรงสัญญาณ ไม่ใช่ระยะทาง",
-  "mesh.radar.set_online":
-    "ตั้งสถานะของคุณเป็นออนไลน์ในโปรไฟล์เพื่อค้นหาเพียร์",
+  "mesh.radar.set_online": "ตั้งสถานะของคุณเป็นออนไลน์ในโปรไฟล์เพื่อค้นหาเพียร์",
   "mesh.radar.peer_in_range": "{name} อยู่ในระยะ",
   "mesh.radar.peer_recent": "{name} เพิ่งเห็นล่าสุด",
   "mesh.radar.relay_in_range": "{name} โหนดรีเลย์ อยู่ในระยะ",
@@ -1119,19 +1097,14 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "ส่งข้อความโดยตรง",
   "mesh.peer.message": "ข้อความ",
   "mesh.peer.send_sats": "ส่ง ecash",
-  "mesh.peer.amount_placeholder": "จำนวนเป็น sats",
-  "mesh.peer.amount_first": "ส่ง ecash โปรดใส่จำนวนก่อน",
-  "mesh.peer.cancel_send": "ยกเลิกการส่ง ecash",
   "mesh.peer.view_peer_online": "ดูเพียร์ {name}, ออนไลน์",
   "mesh.peer.view_relay_online": "ดูเพียร์ {name}, ออนไลน์ โหนดรีเลย์",
   "mesh.peer.last_seen_at": "เห็นล่าสุด {ago}",
-  "mesh.peer.send_unit_amount": "ส่ง {amount} {unit}",
   "mesh.peer.direct": "การเชื่อมต่อโดยตรง",
   "mesh.peer.check_distance": "ตรวจระยะ",
   "mesh.peer.checking": "กำลังตรวจ",
   "mesh.peer.no_reply": "ไม่มีการตอบกลับ",
-  "mesh.peer.no_reply_hint":
-    "พวกเขาอาจย้ายไปแล้ว หรือแอปของพวกเขาอาจไม่ตอบกลับ",
+  "mesh.peer.no_reply_hint": "พวกเขาอาจย้ายไปแล้ว หรือแอปของพวกเขาอาจไม่ตอบกลับ",
   "mesh.peer.rtt": "{ms} ms",
 
   // ---- Mesh: coverage level names ----
@@ -1154,14 +1127,12 @@ export const strings: Strings = {
   "wallet.balance.internet_off":
     "อินเทอร์เน็ตปิดอยู่ กระเป๋าจึงใช้ได้เฉพาะกับคนใกล้ ๆ เปิด {setting} ในการตั้งค่าเพื่อติดต่อมินต์",
   "wallet.balance.unconfirmed_note": "{amount} ยังไม่ได้ยืนยันกับมินต์",
-  "wallet.balance.reserved_note":
-    "{amount} ถูกกันไว้สำหรับการส่งที่กำลังดำเนินอยู่",
+  "wallet.balance.reserved_note": "{amount} ถูกกันไว้สำหรับการส่งที่กำลังดำเนินอยู่",
   "wallet.balance.other_mint_note": "{amount} อยู่ในบัญชีมินต์อีกแห่ง",
   "wallet.balance.test_mint_note":
     "รวมเงินทดลองจากมินต์สำหรับทดสอบ ไม่ใช่บิตคอยน์และถอนออกไม่ได้",
   "wallet.token": "โทเคน",
-  "wallet.action.send_disabled":
-    "ส่งโทเคน ecash ใช้ไม่ได้เมื่อยอดคงเหลือเป็นศูนย์",
+  "wallet.action.send_disabled": "ส่งโทเคน ecash ใช้ไม่ได้เมื่อยอดคงเหลือเป็นศูนย์",
   "wallet.action.scan": "สแกน",
   "wallet.action.scan_a11y": "สแกนโทเคน ใบแจ้งหนี้ หรือ npub",
   "wallet.choose.paste": "วางโทเคน",
@@ -1183,8 +1154,7 @@ export const strings: Strings = {
 
   // ---- Wallet: send ----
   "wallet.send.build_failed": "สร้างโทเคนไม่สำเร็จ",
-  "wallet.send.unverified_note":
-    "บางส่วนของการชำระเงินนี้เป็น ecash ที่มินต์ยังไม่ได้ยืนยัน",
+  "wallet.send.unverified_note": "บางส่วนของการชำระเงินนี้เป็น ecash ที่มินต์ยังไม่ได้ยืนยัน",
   "wallet.send.title": "ส่ง ecash",
   "wallet.send.amount_in": "จำนวนเป็น {unit}",
   "wallet.send.body":
@@ -1199,8 +1169,7 @@ export const strings: Strings = {
     "โทเคนนี้ถูกแบ่งเป็นเหรียญมากเกินกว่าจะใส่ในคิวอาร์โค้ดได้ ใช้การแชร์หรือคัดลอกแทน",
   "wallet.send.scan_note":
     "ให้พวกเขาสแกนสิ่งนี้จากกระเป๋าเงินของตัวเอง ยังเรียกคืนได้จนกว่าคุณจะทำเครื่องหมายว่าได้รับแล้ว",
-  "wallet.send.mesh_note":
-    "โทเคนจะออกไปเป็น DM ที่เข้ารหัสผ่านเมช ไม่ต้องใช้อินเทอร์เน็ต",
+  "wallet.send.mesh_note": "โทเคนจะออกไปเป็น DM ที่เข้ารหัสผ่านเมช ไม่ต้องใช้อินเทอร์เน็ต",
   "wallet.send.no_peers_note":
     "เปิดแท็บเมชเพื่อค้นหาอุปกรณ์ใกล้เคียง หรือแชร์โทเคนด้วยวิธีอื่น",
   "wallet.send.send_to": "ส่งถึง {name}",
@@ -1253,7 +1222,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "วางโทเคน Cashu เมื่อออนไลน์มันจะถูกแลกที่มินต์ทันที เมื่อออฟไลน์มันจะถูกเก็บไว้และยืนยันกับมินต์โดยอัตโนมัติเมื่อคุณกลับมาออนไลน์",
   "wallet.receive.scan": "สแกนคิวอาร์โค้ด ecash",
-  "wallet.receive.scan_short": "สแกน QR",
   "wallet.receive.receiving": "กำลังรับ…",
   "wallet.receive.paste": "วางจากคลิปบอร์ด",
   "wallet.receive.trust_mint_body":
@@ -1270,7 +1238,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "ใส่ npub1… หรือ pubkey ของ Nostr แบบเลขฐานสิบหก 64 อักขระ",
   "wallet.zap.sent": "ส่ง Nutzap แล้ว",
-  "wallet.zap.failed": "Zap ไม่สำเร็จ",
   "wallet.zap.body":
     "หากพวกเขาเผยแพร่ข้อมูล nutzap ตาม NIP-61 ecash จะถูกล็อกไว้กับกุญแจของพวกเขาเพื่อไม่ให้ใครอื่นใช้ได้ และเรียกคืนไม่ได้ หากไม่ได้เผยแพร่ มันจะไปเป็นโทเคนที่เรียกคืนได้แทน ระบบจะแจ้งให้คุณทราบว่าเกิดกรณีใด",
   "wallet.zap.contact": "Zap {name}",
@@ -1383,8 +1350,7 @@ export const strings: Strings = {
   "wallet.backup.invalid_phrase": "วลีนั้นไม่ถูกต้อง",
   "wallet.backup.invalid_phrase_body":
     "วลีมีค่าตรวจสอบในตัวและวลีนี้ไม่ผ่าน ลองตรวจหาคำที่พิมพ์ผิด ตกหล่น หรือสลับที่กัน",
-  "wallet.backup.not_bip39":
-    "เหล่านี้ไม่ใช่คำตาม BIP-39: {words} ตรวจสอบการสะกด",
+  "wallet.backup.not_bip39": "เหล่านี้ไม่ใช่คำตาม BIP-39: {words} ตรวจสอบการสะกด",
   "wallet.backup.add_mint_first": "เพิ่มมินต์ก่อน",
   "wallet.backup.add_mint_first_body":
     "การกู้คืนทำงานด้วยการถามมินต์ว่าลงลายเซ็นเหรียญใดให้คุณบ้าง จึงต้องรู้ว่าจะถามมินต์ไหน เพิ่มมินต์ที่คุณเคยใช้ แล้วจึงกู้คืน",
@@ -1474,12 +1440,9 @@ export const strings: Strings = {
   "wallet.refresh.failed": "รีเฟรชไม่สำเร็จ",
   "wallet.refresh.partly": "รีเฟรชได้บางส่วน",
   "wallet.refresh.done": "รีเฟรชแล้ว",
-  "wallet.refresh.unreachable":
-    "ติดต่อ {mints} ไม่ได้ ส่วนที่เหลือทั้งหมดเป็นข้อมูลล่าสุดแล้ว",
-  "wallet.refresh.swapped":
-    "ยืนยัน {amount} {unit} และสับเปลี่ยนเป็น ecash ใหม่แล้ว",
-  "wallet.refresh.secured":
-    "ตอนนี้ {amount} {unit} อยู่ภายใต้วลีกู้คืนของคุณแล้ว",
+  "wallet.refresh.unreachable": "ติดต่อ {mints} ไม่ได้ ส่วนที่เหลือทั้งหมดเป็นข้อมูลล่าสุดแล้ว",
+  "wallet.refresh.swapped": "ยืนยัน {amount} {unit} และสับเปลี่ยนเป็น ecash ใหม่แล้ว",
+  "wallet.refresh.secured": "ตอนนี้ {amount} {unit} อยู่ภายใต้วลีกู้คืนของคุณแล้ว",
   "wallet.refresh.refused":
     "{amount} {unit} ถูกมินต์ปฏิเสธและถูกนำออกจากยอดเงินของคุณแล้ว โทเคนยังเก็บไว้ในกิจกรรม",
   "wallet.refresh.still_unconfirmed":
@@ -1525,12 +1488,10 @@ export const strings: Strings = {
   "wallet.mesh_offline_body":
     "บริการเมชไม่ได้ทำงานอยู่ จึงไม่มีที่ให้ส่งมอบโทเคน มันจะยังถูกกันไว้ในหัวข้อกิจกรรม",
   "wallet.xfer.route_mesh": "ส่งมอบตรงถึงเครื่องของพวกเขาผ่านเมชแล้ว",
-  "wallet.xfer.route_nostr":
-    "พวกเขาอยู่นอกระยะบลูทูธ มันจึงไปทางอินเทอร์เน็ตแทน",
+  "wallet.xfer.route_nostr": "พวกเขาอยู่นอกระยะบลูทูธ มันจึงไปทางอินเทอร์เน็ตแทน",
   "wallet.xfer.route_courier":
     "ตอนนี้ยังไม่มีเส้นทางไปถึงพวกเขา อุปกรณ์อื่นจะช่วยขนไปและส่งให้เมื่อมีเครื่องใดไปถึงพวกเขา",
-  "wallet.xfer.route_queued":
-    "ยังติดต่อพวกเขาไม่ได้ มันอยู่ในคิวและจะถูกส่งทันทีที่ติดต่อได้",
+  "wallet.xfer.route_queued": "ยังติดต่อพวกเขาไม่ได้ มันอยู่ในคิวและจะถูกส่งทันทีที่ติดต่อได้",
   "wallet.xfer.route_too_large_airhop":
     "ใหญ่เกินกว่าจะส่งทางอินเทอร์เน็ตหรือให้อุปกรณ์อื่นช่วยขนไป จะส่งทางบลูทูธเมื่อพวกเขากลับเข้าระยะ หรือแชร์โทเคนจากกิจกรรมเพื่อจ่ายให้พวกเขาตอนนี้",
   "wallet.xfer.route_too_large":
@@ -1555,15 +1516,13 @@ export const strings: Strings = {
   "wallet.pay.reclaimable":
     "มันยังเรียกคืนได้จากรายการกิจกรรมจนกว่าคุณจะยืนยันว่ามันไปถึงแล้ว",
   "wallet.pay.why_no_relay": "ส่งด้วยวิธีนี้เพราะไม่มีการเชื่อมต่อรีเลย์",
-  "wallet.pay.why_no_shared_mint":
-    "ส่งด้วยวิธีนี้เพราะคุณมียอดไม่พอในมินต์ใด ๆ ที่ผู้รับยอมรับ",
+  "wallet.pay.why_no_shared_mint": "ส่งด้วยวิธีนี้เพราะคุณมียอดไม่พอในมินต์ใด ๆ ที่ผู้รับยอมรับ",
   "wallet.pay.why_no_nutzap_info":
     "ส่งด้วยวิธีนี้เพราะผู้รับยังไม่ได้เผยแพร่ข้อมูล nutzap (NIP-61 kind 10019)",
   "wallet.pay.result": "{rail} {finality}",
   "wallet.pay.result_why": "{rail} {reason} {finality}",
   "wallet.pay.sent_title": "{amount} {unit} ถึง {name}",
-  "wallet.pay.thread_receipt":
-    "คุณส่ง {amount} {unit} ล็อกไว้กับกุญแจของพวกเขา",
+  "wallet.pay.thread_receipt": "คุณส่ง {amount} {unit} ล็อกไว้กับกุญแจของพวกเขา",
   "wallet.pay.title": "ส่ง ecash",
   "wallet.pay.to": "ถึง {name}",
   "wallet.pay.amount": "จำนวนเป็น sats",
@@ -1572,10 +1531,8 @@ export const strings: Strings = {
   "wallet.pay.sending": "กำลังส่ง…",
   "wallet.pay.action": "ส่ง ecash",
   "wallet.pay.confirm_title": "ส่ง {amount} {unit} ให้ {name} ไหม",
-  "wallet.pay.confirm_final":
-    "จะถูกล็อกไว้กับกุญแจของผู้รับ เมื่อส่งแล้วจะเรียกคืนไม่ได้",
-  "wallet.pay.confirm_reclaimable":
-    "คุณเรียกคืนได้จากรายการกิจกรรมจนกว่าผู้รับจะรับไป",
+  "wallet.pay.confirm_final": "จะถูกล็อกไว้กับกุญแจของผู้รับ เมื่อส่งแล้วจะเรียกคืนไม่ได้",
+  "wallet.pay.confirm_reclaimable": "คุณเรียกคืนได้จากรายการกิจกรรมจนกว่าผู้รับจะรับไป",
 
   // ---- Wallet: QR scanner ----
   "wallet.scan.camera_label": "การเข้าถึงกล้อง",
@@ -1585,8 +1542,7 @@ export const strings: Strings = {
   "wallet.scan.no_token": "ไม่พบโทเคน ecash ในรูปนั้น",
   "wallet.scan.no_invoice": "ไม่พบใบแจ้งหนี้ Lightning ในรูปนั้น",
   "wallet.scan.unreadable": "อ่านรูปนั้นไม่ได้",
-  "wallet.scan.camera_failed":
-    "เริ่มกล้องไม่สำเร็จ ปิดแอปกล้องอื่นแล้วลองอีกครั้ง",
+  "wallet.scan.camera_failed": "เริ่มกล้องไม่สำเร็จ ปิดแอปกล้องอื่นแล้วลองอีกครั้ง",
   "wallet.scan.close": "ปิดเครื่องสแกน",
   "wallet.scan.on_device": "มันถูกอ่านบนเครื่องนี้ ไม่มีสิ่งใดถูกส่งออกไปที่ใด",
   "wallet.scan.aim_token": "หันไปที่คิวอาร์โค้ด ecash",
@@ -1644,13 +1600,11 @@ export const strings: Strings = {
   "wallet.svc.internet_off_body":
     "เปิด {setting} ในการตั้งค่า การส่งและรับ ecash กับคนใกล้ ๆ ยังใช้ได้",
   "wallet.svc.keys_uncached": "กุญแจของมินต์นี้ไม่ได้แคชไว้บนเครื่องนี้",
-  "wallet.svc.keys_uncached_body":
-    "เปิดกระเป๋าเงินสักครั้งขณะออนไลน์เพื่อดึงกุญแจมา",
+  "wallet.svc.keys_uncached_body": "เปิดกระเป๋าเงินสักครั้งขณะออนไลน์เพื่อดึงกุญแจมา",
   "wallet.svc.phrase_invalid": "วลีกู้คืนนั้นไม่ถูกต้อง",
   "wallet.svc.phrase_invalid_body":
     "ตรวจหาคำที่พิมพ์ผิดหรือตกหล่น วลีมีค่าตรวจสอบในตัว คำผิดเพียงคำเดียวก็ทำให้ทั้งวลีใช้ไม่ได้",
-  "wallet.svc.phrase_unreadable":
-    "อ่านวลีกู้คืนของคุณบนโทรศัพท์เครื่องนี้ไม่ได้",
+  "wallet.svc.phrase_unreadable": "อ่านวลีกู้คืนของคุณบนโทรศัพท์เครื่องนี้ไม่ได้",
   "wallet.svc.phrase_unreadable_body":
     "ไม่มีอะไรถูกเปลี่ยนแปลงและไม่ได้สร้างวลีใหม่ ลองอีกครั้งเมื่อปลดล็อกโทรศัพท์แล้ว ระหว่างนี้ ecash ของคุณยังใช้ได้ตามปกติ",
   "wallet.svc.need_mint": "เพิ่มมินต์อย่างน้อยหนึ่งแห่งก่อน",
@@ -1678,8 +1632,7 @@ export const strings: Strings = {
   "wallet.svc.wrong_mint": "โทเคนนี้ไม่ได้ลงลายเซ็นโดยมินต์ที่มันระบุชื่อไว้",
   "wallet.svc.wrong_mint_body":
     "ลายเซ็นของเหรียญอย่างน้อยหนึ่งเหรียญไม่ตรงกับกุญแจของมินต์ ไม่มีอะไรถูกเพิ่ม",
-  "wallet.svc.unit_mismatch":
-    "เหรียญในโทเคนนี้ไม่ได้เป็นสกุลเงินที่โทเคนระบุไว้",
+  "wallet.svc.unit_mismatch": "เหรียญในโทเคนนี้ไม่ได้เป็นสกุลเงินที่โทเคนระบุไว้",
   "wallet.svc.unit_mismatch_body":
     "โทเคนนี้ระบุว่าเป็น {label} แต่เหรียญบางส่วนออกเป็น {actual} ขอโทเคนใหม่จากผู้ส่ง ไม่มีอะไรถูกเพิ่ม",
   "wallet.svc.locked_other": "เหรียญเหล่านี้ถูกล็อกไว้กับกระเป๋าเงินของคนอื่น",
@@ -1691,15 +1644,13 @@ export const strings: Strings = {
     "เหรียญเหล่านี้แลกที่มินต์นี้ไม่ได้ จึงไม่นับรวมอีกต่อไป โทเคนยังเก็บไว้ที่นี่หากคุณต้องการส่งคืน",
   "wallet.svc.reclaim_refused":
     "มินต์ไม่ยอมรับเหรียญจากการส่งครั้งนี้คืน จึงไม่นับรวมอีกต่อไป โทเคนยังเก็บไว้ที่นี่ให้คุณคัดลอกได้",
-  "wallet.svc.locked_ours_offline":
-    "การชำระเงินนี้ถูกล็อกไว้กับกระเป๋าเงินของคุณ",
+  "wallet.svc.locked_ours_offline": "การชำระเงินนี้ถูกล็อกไว้กับกระเป๋าเงินของคุณ",
   "wallet.svc.locked_ours_offline_body":
     "เคลมได้เมื่อคุณออนไลน์ ระหว่างนี้ไม่มีใครเอาไปได้",
   "wallet.svc.offline_cap":
     "ขณะออฟไลน์ ecash ที่ยังไม่ได้ยืนยันรับได้ไม่เกิน {limit} ต่อมินต์",
   "wallet.svc.offline_unchecked": "ตรวจสอบ ecash นี้แบบออฟไลน์ไม่ได้",
-  "wallet.svc.claim_online_body":
-    "เคลมรายการนี้เมื่อคุณออนไลน์และมินต์ยืนยันได้",
+  "wallet.svc.claim_online_body": "เคลมรายการนี้เมื่อคุณออนไลน์และมินต์ยืนยันได้",
   "wallet.svc.already_spent": "ecash นี้ถูกใช้ไปแล้ว",
   "wallet.svc.already_spent_body":
     "ผู้ที่ส่งโทเคนนี้แลกมันไปก่อน หรือส่งโทเคนใบเดียวกันให้คนอื่นด้วย",
@@ -1731,8 +1682,7 @@ export const strings: Strings = {
   "wallet.svc.coins_raced_invoice_body":
     "ไม่มีการหักยอดและใบแจ้งหนี้ไม่ได้ถูกชำระ ลองอีกครั้ง",
   "wallet.svc.same_mint": "เลือกมินต์ปลายทางอื่น",
-  "wallet.svc.same_mint_body":
-    "ต้นทางและปลายทางเป็นมินต์เดียวกัน จึงไม่มีอะไรให้ย้าย",
+  "wallet.svc.same_mint_body": "ต้นทางและปลายทางเป็นมินต์เดียวกัน จึงไม่มีอะไรให้ย้าย",
   "wallet.svc.quote_failed_retried": "ขอใบเสนอราคาไม่สำเร็จ ลองรวมยอดใหม่แล้ว",
   "wallet.svc.amount_unfit_retried": "จำนวนไม่ลงตัว ลองรวมยอดใหม่แล้ว",
   "wallet.svc.cannot_size": "กำหนดขนาดการโอนนี้ไม่ได้",
@@ -1741,8 +1691,7 @@ export const strings: Strings = {
     "เหรียญของคุณสร้างยอด {amount} {unit} แบบพอดีเป๊ะขณะออฟไลน์ไม่ได้",
   "wallet.svc.inexact_detail":
     "โทเคนที่เล็กที่สุดที่คุณส่งได้คือ {spend} {unit} เมื่อออฟไลน์จะไม่มีเงินทอน ส่วนเกิน {extra} {unit} จึงตกเป็นของผู้รับ",
-  "wallet.svc.spend_changed":
-    "ตอนนี้การส่งนี้จะใช้ {spend} {unit} มากกว่าที่คุณตกลงไว้",
+  "wallet.svc.spend_changed": "ตอนนี้การส่งนี้จะใช้ {spend} {unit} มากกว่าที่คุณตกลงไว้",
   "wallet.svc.spend_changed_body":
     "เหรียญของคุณเปลี่ยนไประหว่างที่คุณกำลังตัดสินใจ ไม่มีอะไรถูกส่งออกไป ลองอีกครั้งเพื่อดูยอดใหม่",
   "wallet.svc.no_single_mint":
@@ -1761,12 +1710,10 @@ export const strings: Strings = {
     "หากคุณไว้ใจ ให้เพิ่มมินต์นั้นด้วยตัวเองก่อน ไม่มีการแลกใด ๆ จากมินต์ที่คุณไม่ได้เลือก",
   "wallet.svc.locked_undelivered":
     "ล็อกไว้กับกุญแจของพวกเขาแล้วแต่ยังไม่ได้ส่งถึง แชร์โทเคนจากธุรกรรมนี้เพื่อทำให้เสร็จ",
-  "wallet.svc.swap_lost":
-    "มินต์ไม่เคยทำการสับเปลี่ยนนี้จนเสร็จ จึงไม่มีอะไรถูกออกให้",
+  "wallet.svc.swap_lost": "มินต์ไม่เคยทำการสับเปลี่ยนนี้จนเสร็จ จึงไม่มีอะไรถูกออกให้",
   "wallet.svc.mint_lost":
     "มินต์ออกรายการเติมเงินนี้แล้ว แต่สร้างเหรียญขึ้นใหม่ไม่ได้ การกู้คืนจากวลีกู้คืนของคุณจะนำเหรียญกลับมา",
-  "wallet.svc.swap_unreadable":
-    "การสับเปลี่ยนนี้ถูกบันทึกไว้ในรูปแบบที่เวอร์ชันนี้เล่นซ้ำไม่ได้",
+  "wallet.svc.swap_unreadable": "การสับเปลี่ยนนี้ถูกบันทึกไว้ในรูปแบบที่เวอร์ชันนี้เล่นซ้ำไม่ได้",
   "wallet.svc.lock_in_doubt": "ไม่แน่ชัดว่าการชำระเงินนี้สำเร็จหรือไม่",
   "wallet.svc.lock_in_doubt_body":
     "ไม่มีการส่งอย่างอื่นเพิ่ม เหรียญถูกกันไว้จนกว่ามินต์จะยืนยันผลลัพธ์ หากสำเร็จ โทเคนที่ล็อกไว้จะแสดงในรายการกิจกรรมเพื่อให้คุณส่งต่อ หากไม่สำเร็จ เหรียญจะกลับมา",
@@ -1774,8 +1721,7 @@ export const strings: Strings = {
     "เหรียญเหล่านี้ถูกแลกกลับเข้ากระเป๋าเงินของคุณก่อนที่จะมีการรับโทเคนนี้ จึงรับโทเคนนี้ไม่ได้อีกแล้ว มูลค่าอยู่ในยอดคงเหลือของคุณ",
   "wallet.svc.payment_in_doubt_body":
     "เหรียญถูกกันไว้จนกว่ามินต์จะยืนยันผลลัพธ์ ซึ่งจะตรวจสอบอีกครั้งเมื่อรีเฟรชครั้งถัดไป อย่าชำระใบแจ้งหนี้นี้ซ้ำจนกว่าจะถึงตอนนั้น",
-  "wallet.svc.mint_removed":
-    "คุณนำมินต์นี้ออกแล้ว รายการนี้จึงไม่ถูกติดตามอีกต่อไป",
+  "wallet.svc.mint_removed": "คุณนำมินต์นี้ออกแล้ว รายการนี้จึงไม่ถูกติดตามอีกต่อไป",
 
   // ---- Contacts: add and share ----
   "contacts.qr.verified": "ยืนยันผ่าน QR แล้ว",
@@ -1786,8 +1732,7 @@ export const strings: Strings = {
   "contacts.qr.scan_title": "สแกนคิวอาร์โค้ด",
   "contacts.qr.aim": "หันกล้องไปที่คิวอาร์โค้ดของพวกเขา",
   "contacts.qr.add_desc": "ติดต่อคนที่ไม่ได้อยู่ใกล้บนเมช",
-  "contacts.qr.peer_id_hint":
-    "ID ของเพียร์มี 16 อักขระ ส่วนรหัสผู้ติดต่อขึ้นต้นด้วย airhop:",
+  "contacts.qr.peer_id_hint": "ID ของเพียร์มี 16 อักขระ ส่วนรหัสผู้ติดต่อขึ้นต้นด้วย airhop:",
   "contacts.qr.or_scan": "หรือสแกน QR ของพวกเขา",
   "contacts.qr.trust_note":
     "มีเพียง QR ที่คุณสแกนด้วยกล้องเท่านั้นที่ยืนยันกุญแจของพวกเขาได้ รหัสที่วางมาจะพากุญแจของพวกเขามาด้วย แต่ไม่ได้พิสูจน์ว่ามาจากพวกเขาจริง",
@@ -1807,8 +1752,7 @@ export const strings: Strings = {
   "contacts.scan.camera_purpose": "สแกนคิวอาร์โค้ดของผู้ติดต่อ",
   "contacts.scan.camera_needed":
     "ต้องเข้าถึงกล้องจึงจะสแกนได้ คุณยังเพิ่มด้วย ID ของเพียร์ได้",
-  "contacts.scan.camera_failed":
-    "เริ่มกล้องไม่สำเร็จ ปิดแอปกล้องอื่นแล้วลองอีกครั้ง",
+  "contacts.scan.camera_failed": "เริ่มกล้องไม่สำเร็จ ปิดแอปกล้องอื่นแล้วลองอีกครั้ง",
   "contacts.scan.photo_label": "การเข้าถึงรูปภาพ",
   "contacts.scan.photo_purpose": "สแกนคิวอาร์โค้ดที่คุณบันทึกไว้",
   "contacts.scan.photo_needed":
@@ -1817,8 +1761,7 @@ export const strings: Strings = {
   "contacts.scan.unreadable": "อ่านคิวอาร์โค้ดจากรูปนั้นไม่ได้",
   "contacts.scan.bitchat_expired":
     "รหัส bitchat นั้นหมดอายุแล้ว ขอให้พวกเขาเปิด QR ขึ้นมาใหม่",
-  "contacts.scan.tampered":
-    "คิวอาร์โค้ดนี้ใช้ไม่ได้ กุญแจของมันตรวจสอบไม่ผ่าน อาจถูกดัดแปลง",
+  "contacts.scan.tampered": "คิวอาร์โค้ดนี้ใช้ไม่ได้ กุญแจของมันตรวจสอบไม่ผ่าน อาจถูกดัดแปลง",
   "contacts.scan.key_conflict":
     "คุณมีกุญแจอีกอันของพวกเขาอยู่แล้ว จึงไม่มีอะไรเปลี่ยนแปลง หากต้องการแทนที่ ให้สแกนรหัสของพวกเขาเมื่อเจอกันต่อหน้า",
   "contacts.scan.already_added": "อยู่ในผู้ติดต่อของคุณแล้ว",
@@ -1834,14 +1777,11 @@ export const strings: Strings = {
   "contacts.verify.done": "เสร็จสิ้น",
   "contacts.verify.title": "ยืนยัน {name}",
   "contacts.verify.aim": "หันกล้องไปที่คิวอาร์โค้ดของพวกเขา",
-  "contacts.verify.camera_off_body":
-    "เปิดการเข้าถึงกล้องในการตั้งค่าเพื่อยืนยันด้วย QR",
-  "contacts.verify.match_body":
-    "กุญแจของ {name} ตรงกัน คุณเชื่อถือผู้ติดต่อรายนี้ได้",
+  "contacts.verify.camera_off_body": "เปิดการเข้าถึงกล้องในการตั้งค่าเพื่อยืนยันด้วย QR",
+  "contacts.verify.match_body": "กุญแจของ {name} ตรงกัน คุณเชื่อถือผู้ติดต่อรายนี้ได้",
   "contacts.verify.different_body":
     "QR นี้เป็นของคนอื่น ขอให้ {name} แสดงรหัสของตัวเอง",
-  "contacts.verify.tampered_body":
-    "QR นี้ดูเหมือนถูกดัดแปลง กุญแจของมันตรวจสอบไม่ผ่าน",
+  "contacts.verify.tampered_body": "QR นี้ดูเหมือนถูกดัดแปลง กุญแจของมันตรวจสอบไม่ผ่าน",
   "contacts.verify.choose_title": "คุณอยากตรวจสอบด้วยวิธีใด",
   "contacts.verify.choose_body":
     "ทั้งสองวิธียืนยันว่ากุญแจบนโทรศัพท์เครื่องนี้เป็นของ {name} จริง",
@@ -1865,9 +1805,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "กลับ",
-  "settings.coming_soon": "เร็ว ๆ นี้",
   "settings.opens_externally": "{label}, เปิดนอกแอป",
-  "settings.peer_id": "ID ของเพียร์",
   "settings.share_peer_id": "แชร์ ID ของเพียร์ของคุณ",
   "settings.share_id_short": "แชร์ ID",
   "settings.share_app": "แชร์แอป Airhop",
@@ -1898,8 +1836,7 @@ export const strings: Strings = {
   "settings.section.network_desc":
     "การใช้อินเทอร์เน็ตสำรอง รีเลย์ Nostr ความเข้ากันได้กับ bitchat",
   "settings.section.permissions": "สิทธิ์",
-  "settings.section.permissions_desc":
-    "บลูทูธ ตำแหน่ง การแจ้งเตือน กล้อง ไมโครโฟน",
+  "settings.section.permissions_desc": "บลูทูธ ตำแหน่ง การแจ้งเตือน กล้อง ไมโครโฟน",
   "settings.section.storage": "ที่จัดเก็บและข้อมูล",
   "settings.section.diagnostics": "การวินิจฉัย",
 
@@ -1908,7 +1845,6 @@ export const strings: Strings = {
   "settings.group.internet": "อินเทอร์เน็ต",
   "settings.group.nearby": "ใกล้เคียง",
   "settings.group.sync": "ซิงค์",
-  "settings.group.features": "ฟีเจอร์",
   "settings.group.messages": "ข้อความ",
   "settings.group.local": "ภายใน",
   "settings.group.media": "สื่อ",
@@ -1924,8 +1860,7 @@ export const strings: Strings = {
 
   // ---- Settings: diagnostics ----
   "settings.diag.ble_links": "ลิงก์บลูทูธ",
-  "settings.diag.ble_links_desc":
-    "อุปกรณ์ที่โทรศัพท์เครื่องนี้เชื่อมต่ออยู่โดยตรง",
+  "settings.diag.ble_links_desc": "อุปกรณ์ที่โทรศัพท์เครื่องนี้เชื่อมต่ออยู่โดยตรง",
   "settings.diag.lan": "เครือข่ายท้องถิ่น",
   "settings.diag.lan_desc": "โทรศัพท์บนเครือข่าย Wi-Fi เดียวกัน",
   "settings.diag.wifi": "Wi-Fi Aware",
@@ -1937,8 +1872,7 @@ export const strings: Strings = {
   "settings.diag.wifi_unpaired": "ยังไม่ได้จับคู่",
   "settings.diag.wifi_unknown": "กำลังรอวิทยุ",
   "settings.diag.relays": "รีเลย์ Nostr",
-  "settings.diag.relays_desc":
-    "ใช้สำหรับช่องตำแหน่งและการเข้าถึงผ่านอินเทอร์เน็ต",
+  "settings.diag.relays_desc": "ใช้สำหรับช่องตำแหน่งและการเข้าถึงผ่านอินเทอร์เน็ต",
   "settings.diag.connected": "เชื่อมต่อแล้ว",
   "settings.diag.disconnected": "ไม่ได้เชื่อมต่อ",
   "settings.diag.peer_direct": "ลิงก์โดยตรง",
@@ -1962,8 +1896,7 @@ export const strings: Strings = {
   "settings.section.appearance": "รูปลักษณ์",
   "settings.section.appearance_desc": "ธีม แบบอักษร และภาษา",
   "settings.section.help": "ความช่วยเหลือและข้อเสนอแนะ",
-  "settings.section.help_desc":
-    "ติดต่อเรา รายงานข้อบกพร่อง หรืออ่านคำถามที่พบบ่อย",
+  "settings.section.help_desc": "ติดต่อเรา รายงานข้อบกพร่อง หรืออ่านคำถามที่พบบ่อย",
   "settings.section.support": "สนับสนุน",
   "settings.section.support_desc": "ช่วยให้การพัฒนาดำเนินต่อไป",
   "settings.section.about": "เกี่ยวกับ",
@@ -1971,8 +1904,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "เลิกทำการส่ง",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "กระเป๋าเงิน",
   "settings.general.undo_a11y": "เลิกทำการส่ง: {value}",
   "settings.general.quality_a11y": "ตั้งคุณภาพการอัปโหลดเป็น {value}",
   "settings.general.undo_desc":
@@ -1991,14 +1922,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "สมดุลระหว่างรายละเอียดกับความเร็ว",
   "settings.general.quality_high": "สูง",
   "settings.general.quality_high_desc": "เก็บรายละเอียดไว้มากที่สุด",
-  "settings.general.feature_wallet_desc":
-    "ส่ง Cashu ecash จากเครื่องถึงเครื่องผ่านเมช",
-  "settings.general.feature_wallet_a11y": "กระเป๋าเงิน (เปิดอยู่เสมอ)",
-  "settings.general.feature_ai_desc":
-    "ผู้ช่วยส่วนตัวที่ทำงานในเครื่อง ไม่มีการเรียกผ่านเครือข่าย",
-  "settings.general.feature_feeds": "ฟีด",
-  "settings.general.feature_feeds_desc":
-    "อ่านและโพสต์ไปยังฟีด Bluesky และ Mastodon",
   "settings.general.show_media": "แสดงสื่อโดยอัตโนมัติ",
   "settings.general.show_media_desc":
     "รูปภาพและวิดีโอปรากฏในแชท หรือซ่อนไว้หลังการแตะ",
@@ -2018,8 +1941,7 @@ export const strings: Strings = {
   "settings.general.retention_30_desc":
     "ทำให้อ่านบทสนทนาย้อนหลังได้นานที่สุด และกินพื้นที่มากที่สุด",
   "settings.general.message_retention": "ข้อความที่หายไป",
-  "settings.general.message_retention_default":
-    "ตัวจับเวลาเริ่มต้นสำหรับแชทใหม่",
+  "settings.general.message_retention_default": "ตัวจับเวลาเริ่มต้นสำหรับแชทใหม่",
   "settings.general.message_retention_default_desc":
     "สำหรับข้อความโดยตรงใหม่ และห้อง ช่อง และกลุ่มบนโทรศัพท์เครื่องนี้",
   "settings.general.message_retention_default_sheet":
@@ -2085,8 +2007,7 @@ export const strings: Strings = {
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "อินเทอร์เน็ตสำรอง",
-  "settings.network.internet_desc":
-    "ใช้รีเลย์ Nostr ต่อไปเมื่อเพียร์บนเมชอยู่นอกระยะ",
+  "settings.network.internet_desc": "ใช้รีเลย์ Nostr ต่อไปเมื่อเพียร์บนเมชอยู่นอกระยะ",
   "settings.network.internet_off_title": "ปิดอินเทอร์เน็ตหรือไม่",
   "settings.network.internet_off_body":
     "Airhop จะทำงานผ่านบลูทูธเท่านั้น มันจะหยุดติดต่อรีเลย์ Nostr ทั้งหมด และ Tor เกตเวย์อินเทอร์เน็ต กับบริดจ์เมชจะหยุดชั่วคราวจนกว่าอินเทอร์เน็ตจะกลับมา แชทบลูทูธในบริเวณใกล้เคียงยังทำงานอยู่",
@@ -2101,8 +2022,7 @@ export const strings: Strings = {
   "settings.network.custom_only_body":
     "ช่องตำแหน่งและบริดจ์เมชจะหยุดเลือกรีเลย์ที่ใกล้ที่สุดโดยอัตโนมัติ และใช้เฉพาะรีเลย์ที่คุณเพิ่มไว้ สิ่งนี้อาจลดการเข้าถึง และคุณอาจไม่ได้เจอผู้ใช้ bitchat ซึ่งมารวมกันอยู่ที่รีเลย์ที่ใกล้ที่สุด",
   "settings.network.custom": "รีเลย์ของคุณเอง",
-  "settings.network.custom_desc":
-    "เพิ่มรีเลย์ของคุณเองสำหรับช่องตำแหน่งและบริดจ์เมช",
+  "settings.network.custom_desc": "เพิ่มรีเลย์ของคุณเองสำหรับช่องตำแหน่งและบริดจ์เมช",
   "settings.network.dm_relays": "รีเลย์ข้อความ",
   "settings.network.dm_relays_desc":
     "ข้อความโดยตรงและช่องส่วนตัวใช้รีเลย์เหล่านี้เสมอ รีเลย์ของคุณเองไม่เปลี่ยนแปลงสิ่งนี้",
@@ -2121,11 +2041,9 @@ export const strings: Strings = {
   "settings.network.lan_searching": "ไม่มีอุปกรณ์ Airhop บนเครือข่ายนี้",
   "settings.network.lan_active": "เชื่อมต่อบนเครือข่ายนี้",
   "settings.network.lan_unavailable": "ไม่ได้อยู่บนเครือข่าย Wi-Fi",
-  "settings.network.lan_permission":
-    "การเข้าถึงเครือข่ายภายในถูกปิดสำหรับ Airhop",
+  "settings.network.lan_permission": "การเข้าถึงเครือข่ายภายในถูกปิดสำหรับ Airhop",
   "settings.network.lan_unsupported": "ใช้ไม่ได้บนอุปกรณ์นี้",
-  "settings.network.lan_foreground":
-    "หยุดเมื่อ Airhop อยู่เบื้องหลัง บลูทูธยังทำงานต่อ",
+  "settings.network.lan_foreground": "หยุดเมื่อ Airhop อยู่เบื้องหลัง บลูทูธยังทำงานต่อ",
   "settings.network.wifi_aware": "Wi-Fi Aware",
   "settings.network.wifi_aware_desc":
     "โอนรูปภาพและไฟล์ได้เร็วขึ้นระหว่างโทรศัพท์สองเครื่องบนแพลตฟอร์มเดียวกัน บลูทูธยังคงส่งทุกอย่างได้อยู่ดี",
@@ -2141,8 +2059,7 @@ export const strings: Strings = {
     "ให้ iPhone ที่อยู่ใกล้เคียงค้นหาเครื่องนี้ คนหนึ่งค้นหา อีกคนแสดงตัว ในเวลาเดียวกัน",
   "settings.network.wifi_pair_find_action": "เลือก iPhone ที่อยู่ใกล้เคียง",
   "settings.network.wifi_pair_show_action": "ทำให้ iPhone เครื่องนี้ค้นพบได้",
-  "settings.network.wifi_pair_unavailable":
-    "Wi-Fi Aware ไม่พร้อมใช้งานในขณะนี้",
+  "settings.network.wifi_pair_unavailable": "Wi-Fi Aware ไม่พร้อมใช้งานในขณะนี้",
   "settings.network.wifi_pair_forget": "ลบการจับคู่ในแอปการตั้งค่า",
   "settings.network.bitchat": "ความเข้ากันได้กับ bitchat",
   "settings.network.bitchat_desc":
@@ -2174,8 +2091,7 @@ export const strings: Strings = {
   "settings.conn.live_voice_off_body":
     "การกดไมค์ค้างไว้จะบันทึกเป็นข้อความเสียงแทน มันจะถูกส่งเมื่อคุณปล่อย และไม่มีใครได้ยินจนกว่าจะกดเล่น",
   "settings.conn.live_video": "วิดีโอสด",
-  "settings.conn.live_video_desc":
-    "ถ่ายทอดกล้องของคุณให้คนใกล้ ๆ และดูของพวกเขา",
+  "settings.conn.live_video_desc": "ถ่ายทอดกล้องของคุณให้คนใกล้ ๆ และดูของพวกเขา",
   "settings.conn.live_video_on_title": "เปิดวิดีโอสดหรือไม่",
   "settings.conn.live_video_on_body":
     "คุณจะไลฟ์จากกล้องให้คนในระยะบลูทูธดูได้ และไลฟ์ของพวกเขาจะแสดงในแชตของคุณและถูกบันทึกไว้ในโทรศัพท์เครื่องนี้",
@@ -2184,16 +2100,14 @@ export const strings: Strings = {
     "คุณจะไลฟ์ไม่ได้อีก และไลฟ์ของคนอื่นจะไม่แสดงหรือถูกบันทึก ไลฟ์สั้นๆ ยังคงมาถึงเป็นวิดีโอธรรมดา",
   "settings.conn.tor_short": "Tor",
   "settings.conn.tor": "การกำหนดเส้นทางผ่าน Tor",
-  "settings.conn.tor_desc":
-    "ส่งการรับส่งข้อมูล Nostr ผ่าน Tor เพื่อความเป็นส่วนตัวเพิ่มเติม",
+  "settings.conn.tor_desc": "ส่งการรับส่งข้อมูล Nostr ผ่าน Tor เพื่อความเป็นส่วนตัวเพิ่มเติม",
   "settings.conn.tor_on_title": "ส่งการรับส่งข้อมูล Nostr ผ่าน Tor หรือไม่",
   "settings.conn.tor_on_body":
     "รีเลย์จะไม่เห็นที่อยู่ IP ของคุณอีกต่อไป การเชื่อมต่อจะใช้เวลานานขึ้นและข้อความจะมาถึงช้าลง บลูทูธไม่ได้รับผลกระทบ",
   "settings.conn.tor_off_title": "ปิดการกำหนดเส้นทางผ่าน Tor หรือไม่",
   "settings.conn.tor_off_body":
     "การรับส่งข้อมูล Nostr จะกลับไปใช้การเชื่อมต่อปกติของคุณ รีเลย์จึงเห็นที่อยู่ IP ของคุณอีกครั้ง ไม่ว่าทางใดบลูทูธก็ไม่ได้รับผลกระทบ",
-  "settings.conn.tor_unavailable":
-    "การกำหนดเส้นทางผ่าน Tor ใช้ไม่ได้ในบิลด์นี้",
+  "settings.conn.tor_unavailable": "การกำหนดเส้นทางผ่าน Tor ใช้ไม่ได้ในบิลด์นี้",
   "settings.conn.tor_timeout":
     "Tor ยังไม่ได้เชื่อมต่อ มันยังเปิดอยู่และพยายามต่อไป แท็บเมชจะบอกเมื่อมันกำหนดเส้นทางได้แล้ว หรือเมื่อเครือข่ายนี้กำลังบล็อกมันอยู่",
   "settings.conn.tor_failed": "เริ่ม Tor ไม่สำเร็จ ลองอีกครั้งในอีกสักครู่",
@@ -2221,8 +2135,7 @@ export const strings: Strings = {
   "settings.tor.recovered":
     "ครั้งก่อน Tor เริ่มทำงานไม่สำเร็จ การรับส่งข้อมูลอินเทอร์เน็ตจึงหยุดไว้ ลองอีกครั้ง หรือปิด Tor เพื่อออนไลน์โดยไม่ใช้ Tor",
   "settings.tor.retry": "ลองอีกครั้ง",
-  "settings.conn.mint_clearnet":
-    "อนุญาตการรับส่งข้อมูลกับมินต์ผ่านเครือข่ายเปิด",
+  "settings.conn.mint_clearnet": "อนุญาตการรับส่งข้อมูลกับมินต์ผ่านเครือข่ายเปิด",
   "settings.conn.mint_clearnet_desc":
     "Tor บน iOS ครอบคลุมเฉพาะ Nostr ปล่อยไว้ปิดเพื่อบล็อกคำขอไปยังมินต์ ไม่ว่าทางใด ecash ผ่านเมชก็ยังทำงานอยู่",
   "settings.conn.gateway": "เกตเวย์อินเทอร์เน็ต",
@@ -2274,8 +2187,7 @@ export const strings: Strings = {
   "settings.permissions.microphone_desc":
     "บันทึกและส่งข้อความเสียงหรือใช้เสียงสด หากไม่มีสิ่งนี้ ข้อความเสียงและเสียงสดจะใช้ไม่ได้",
   "settings.permissions.allow": "อนุญาตสิทธิ์นี้",
-  "settings.permissions.open_settings":
-    "เปิดการตั้งค่าระบบเพื่อเปลี่ยนสิทธิ์นี้",
+  "settings.permissions.open_settings": "เปิดการตั้งค่าระบบเพื่อเปลี่ยนสิทธิ์นี้",
   "settings.permissions.system": "ระบบ",
 
   // ---- Settings: storage and data ----
@@ -2340,8 +2252,7 @@ export const strings: Strings = {
   "settings.language.soon_a11y": "{value}, เร็ว ๆ นี้",
   "settings.language.set_a11y": "ตั้งภาษาเป็น {value}",
   "settings.language.pending": "เมื่อเปิดครั้งถัดไป",
-  "settings.language.pending_a11y":
-    "{value}, จะมีผลเมื่อคุณเปิด Airhop ครั้งถัดไป",
+  "settings.language.pending_a11y": "{value}, จะมีผลเมื่อคุณเปิด Airhop ครั้งถัดไป",
   "settings.language.phone": "ภาษาของโทรศัพท์",
   "settings.language.name_endonym_a11y": "{name} ({endonym})",
   "settings.language.rtl_restart": "เปิดใหม่ตอนนี้",
@@ -2366,8 +2277,7 @@ export const strings: Strings = {
   "settings.status.edit": "แก้ไขสถานะ",
   "settings.status.desc": "เลือกว่าคุณจะปรากฏบนเมชมากน้อยเพียงใด",
   "settings.transfer.identity": "ตัวตนและกุญแจ",
-  "settings.transfer.identity_desc":
-    "ID ของเพียร์ ชื่อผู้ใช้ และผู้ติดต่อของคุณ",
+  "settings.transfer.identity_desc": "ID ของเพียร์ ชื่อผู้ใช้ และผู้ติดต่อของคุณ",
   "settings.transfer.chats": "แชทและประวัติ",
   "settings.transfer.chats_desc": "บทสนทนา กลุ่ม และช่องที่คุณเข้าร่วม",
   "settings.transfer.chats_without": "ช่องและกลุ่มของคุณ โดยไม่มีข้อความ",
@@ -2382,8 +2292,7 @@ export const strings: Strings = {
   "settings.transfer.auth_prompt": "ยืนยันว่าเป็นคุณเพื่อย้ายตัวตนของคุณ",
   "settings.transfer.scan_title": "สแกนโค้ดบนโทรศัพท์เครื่องใหม่",
   "settings.transfer.aim": "หันกล้องไปที่โค้ดบนโทรศัพท์เครื่องใหม่",
-  "settings.transfer.wrong_code":
-    "นี่คือโค้ดของผู้ติดต่อ สแกนโค้ดบนโทรศัพท์เครื่องใหม่แทน",
+  "settings.transfer.wrong_code": "นี่คือโค้ดของผู้ติดต่อ สแกนโค้ดบนโทรศัพท์เครื่องใหม่แทน",
   "settings.transfer.camera_off_body":
     "อนุญาตการเข้าถึงกล้องในการตั้งค่าเพื่อสแกนโค้ดบนโทรศัพท์เครื่องใหม่",
   "settings.transfer.confirm_title": "ย้ายไปยังโทรศัพท์เครื่องนี้ไหม",
@@ -2406,16 +2315,13 @@ export const strings: Strings = {
     "ติดต่อโทรศัพท์เครื่องใหม่ไม่ได้ ให้โทรศัพท์ทั้งสองเครื่องใช้ Wi-Fi เดียวกัน หรือเปิดฮอตสปอตบนเครื่องหนึ่งแล้วเชื่อมต่อจากอีกเครื่อง",
   "settings.transfer.failed_permission":
     "Airhop ต้องเข้าถึงเครือข่ายภายในเพื่อติดต่อโทรศัพท์เครื่องใหม่ อนุญาตในการตั้งค่าแล้วลองอีกครั้ง",
-  "settings.transfer.failed_wrong_phone":
-    "โทรศัพท์ที่ตอบกลับไม่ใช่เครื่องที่คุณสแกนโค้ด",
+  "settings.transfer.failed_wrong_phone": "โทรศัพท์ที่ตอบกลับไม่ใช่เครื่องที่คุณสแกนโค้ด",
   "settings.transfer.failed_incompatible":
     "โทรศัพท์เครื่องใหม่ใช้ Airhop เวอร์ชันเก่ากว่า อัปเดตแล้วลองอีกครั้ง",
   "settings.transfer.failed_cancelled": "การย้ายถูกยกเลิกบนโทรศัพท์เครื่องใหม่",
   "settings.transfer.failed_storage": "โทรศัพท์เครื่องใหม่บันทึกทุกอย่างไม่ได้",
-  "settings.transfer.failed_interrupted":
-    "การเชื่อมต่อขาดหายก่อนส่งทุกอย่างเสร็จ",
-  "settings.transfer.unchanged":
-    "ไม่มีสิ่งใดถูกย้าย และโทรศัพท์เครื่องนี้ใช้งานได้เหมือนเดิม",
+  "settings.transfer.failed_interrupted": "การเชื่อมต่อขาดหายก่อนส่งทุกอย่างเสร็จ",
+  "settings.transfer.unchanged": "ไม่มีสิ่งใดถูกย้าย และโทรศัพท์เครื่องนี้ใช้งานได้เหมือนเดิม",
   "settings.transfer.unconfirmed_title": "ย้ายเสร็จแล้วหรือยัง",
   "settings.transfer.unconfirmed_body":
     "เครื่องนี้ขาดการติดต่อกับเครื่องใหม่ก่อนที่เครื่องใหม่จะยืนยัน หากเครื่องใหม่แสดงชื่อของคุณ ให้ล้างโทรศัพท์เครื่องนี้ หากไม่ ให้ใช้เครื่องนี้ต่อแล้วลองอีกครั้ง",
@@ -2472,11 +2378,9 @@ export const strings: Strings = {
   // ---- Settings: support ----
   "settings.support.card": "บัตรหรือ UPI",
   "settings.support.card_desc": "เน็ตแบงกิงและกระเป๋าเงินดิจิทัล ทั่วโลก",
-  "settings.support.card_a11y":
-    "สนับสนุนด้วยบัตร UPI เน็ตแบงกิง หรือกระเป๋าเงินดิจิทัล",
+  "settings.support.card_a11y": "สนับสนุนด้วยบัตร UPI เน็ตแบงกิง หรือกระเป๋าเงินดิจิทัล",
   "settings.support.sponsors": "GitHub Sponsors",
-  "settings.support.sponsors_desc":
-    "รายเดือนหรือครั้งเดียว ไม่มีค่าธรรมเนียมแพลตฟอร์ม",
+  "settings.support.sponsors_desc": "รายเดือนหรือครั้งเดียว ไม่มีค่าธรรมเนียมแพลตฟอร์ม",
   "settings.support.sponsors_a11y": "สนับสนุนผ่าน GitHub Sponsors",
   "settings.support.note":
     "ผมสร้าง Airhop ในเวลาว่าง ไม่มีนักลงทุนและไม่มีโฆษณา หากมันมีประโยชน์กับคุณ การสนับสนุนจะช่วยให้การพัฒนาดำเนินต่อไปได้อีกยาว ไม่ว่าทางใดทุกฟีเจอร์ก็ยังคงใช้ฟรี",
@@ -2523,10 +2427,8 @@ export const strings: Strings = {
   "transfer.failed.malformed":
     "ไฟล์แนบมาถึงในสภาพเสียหายและเปิดไม่ได้ ขอให้พวกเขาส่งมาใหม่",
   "transfer.failed.unsupported_type": "ไฟล์แนบมาถึงในรูปแบบที่แอปนี้เปิดไม่ได้",
-  "transfer.failed.type_mismatch":
-    "ไฟล์แนบถูกปฏิเสธ เนื้อหาไม่ตรงกับชนิดไฟล์ที่อ้างไว้",
-  "transfer.failed.storage":
-    "ไฟล์แนบมาถึงแต่บันทึกไม่ได้ ตรวจสอบพื้นที่ว่างของคุณ",
+  "transfer.failed.type_mismatch": "ไฟล์แนบถูกปฏิเสธ เนื้อหาไม่ตรงกับชนิดไฟล์ที่อ้างไว้",
+  "transfer.failed.storage": "ไฟล์แนบมาถึงแต่บันทึกไม่ได้ ตรวจสอบพื้นที่ว่างของคุณ",
   "transfer.badge.waiting": "กำลังรอ · {name}",
   "transfer.badge.sending": "กำลังส่ง {name}",
   "transfer.badge.receiving": "กำลังรับ {name}",
@@ -2546,11 +2448,9 @@ export const strings: Strings = {
   // ---- System notifications ----
   "notif.channel.messages": "ข้อความ",
   "notif.channel.nearby": "เพียร์ใกล้เคียง",
-  "notif.channel.nearby_desc":
-    "การแจ้งเตือนเป็นครั้งคราวเมื่อเมชพบผู้คนอยู่ในระยะบลูทูธ",
+  "notif.channel.nearby_desc": "การแจ้งเตือนเป็นครั้งคราวเมื่อเมชพบผู้คนอยู่ในระยะบลูทูธ",
   "notif.channel.ring": "เสียงเรียก",
-  "notif.channel.ring_desc":
-    "การแจ้งเตือนจากผู้ติดต่อที่คุณอนุญาตให้โทรเรียกคุณ",
+  "notif.channel.ring_desc": "การแจ้งเตือนจากผู้ติดต่อที่คุณอนุญาตให้โทรเรียกคุณ",
   "notif.nearby.body": "อยู่ในระยะบลูทูธแล้ว แตะเพื่อเปิดเมช",
   "notif.channel_message": "{sender}: {preview}",
   "notif.someone": "บางคน",
@@ -2575,8 +2475,7 @@ export const strings: Strings = {
   "notif.action.send": "ส่ง",
   "notif.action.mark_read": "ทำเครื่องหมายว่าอ่านแล้ว",
   "notif.reply.failed_title": "ส่งไม่สำเร็จ",
-  "notif.reply.failed_body":
-    "ส่งคำตอบถึง {chat} ไม่สำเร็จ เปิดแชทเพื่อลองอีกครั้ง",
+  "notif.reply.failed_body": "ส่งคำตอบถึง {chat} ไม่สำเร็จ เปิดแชทเพื่อลองอีกครั้ง",
   "notif.reply.held_title": "รอส่ง",
   "notif.reply.held_body": "คำตอบถึง {chat} จะถูกส่งเมื่อ Airhop ทำงาน",
   "notif.reply.cut_title": "ส่งไปบางส่วน",

@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "تم",
   "common.continue": "متابعة",
   "common.try_again": "حاول مرة أخرى",
+  "common.camera_failed": "تعذّر فتح الكاميرا",
   "common.add": "إضافة",
   "common.remove": "إزالة",
   "common.delete": "حذف",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "تصفية الدردشات",
   "chat.filter.all": "الكل",
   "chat.filter.unread": "غير المقروءة",
+  "chat.filter.groups": "المجموعات",
   "chat.filter.verified": "موثّق",
   "chat.filter.nearby": "بالجوار",
   "chat.filter.private": "خاصة",
@@ -234,8 +236,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "انتقل إلى تبويب الشبكة واضغط على نظير لبدء رسالة مباشرة مشفّرة.",
   "chat.dm.contact_info": "معلومات جهة الاتصال",
+  "chat.group.info": "معلومات المجموعة",
   "chat.dm.pin": "تثبيت المحادثة",
   "chat.dm.unpin": "إلغاء تثبيت المحادثة",
+  "chat.pin_limit": "يمكن تثبيت {max} محادثات كحد أقصى",
+  "chat.pin_limit_body": "ألغِ تثبيت إحداها لإفساح المجال.",
   "chat.dm.mute": "كتم المحادثة",
   "chat.dm.unmute": "إلغاء الكتم",
   "chat.dm.clear_body": "حذف كل الرسائل مع {name}؟ لا يمكن التراجع عن هذا.",
@@ -273,7 +278,8 @@ export const strings: Strings = {
     "غرفة يمكن لأي شخص لديه الرابط الانضمام إليها. أنشئ واحدة، أو انضم برابط وصلك.",
   "chat.new.group": "إنشاء مجموعة خاصة",
   "chat.new.group_label": "مجموعة خاصة",
-  "chat.new.group_desc": "اختر أشخاصًا بعينهم. حتى 16. تبقى على البلوتوث.",
+  "chat.new.group_desc":
+    "اختر أشخاصًا بعينهم. حتى 64. عبر البلوتوث، وعبر الإنترنت حين يكون مفعّلًا.",
   "chat.new.place": "اذهب إلى مكان عبر الجيوهاش",
   "chat.new.place_label": "اذهب إلى مكان",
   "chat.new.place_desc": "افتح قناة موقع في أي مكان عبر الجيوهاش الخاص بها.",
@@ -304,10 +310,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "يصل إلى الأعضاء عبر البلوتوث والإنترنت.",
   "chat.join.reach_mesh": "يبقى ضمن نطاق البلوتوث.",
   "chat.join.contact_card":
-    "بطاقة جهة اتصال. تضيفها إلى جهات اتصالك وتفتح المحادثة.",
+    "رمز جهة اتصال. يضيفهم إلى جهات اتصالك ويفتح المحادثة.",
   "chat.join.unverified": "تعذّر التحقق من هذا الرابط",
   "chat.join.unverified_body":
-    "بطاقة جهة الاتصال لا تطابق مفاتيحها، لذلك لم تُضَف. اطلب منهم إرسال واحدة جديدة.",
+    "رمز جهة الاتصال لا يطابق مفاتيحه، لذلك لم يُضَف. اطلب منهم إرسال رمز جديد.",
   "chat.join.paste": "لصق من الحافظة",
   "chat.join.join": "انضمام",
   "chat.join.public_channel": "قناة عامة {name}. يمكن لأي شخص بالجوار قراءتها.",
@@ -315,7 +321,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "رسالة مباشرة مع {name}.",
   "chat.join.joined_as": "انضممت باسم {name}",
   "chat.join.name_clash_body":
-    "أنت بالفعل في {name} مختلفة. أسماء القنوات مجرد تسميات، لذلك فتحت هذه الدعوة قناتها الخاصة وبقيت التي كنت فيها كما هي. أعد تسمية أي منهما من معلومات القناة.",
+    "أنت بالفعل في {name} مختلفة. أسماء القنوات مجرد تسميات، لذلك فتحت هذه الدعوة قناتها الخاصة وبقيت التي كنت فيها كما هي.",
   "chat.join.paste_hint":
     "يبدأ رابط Airhop بـ airhop://. الصق رابطًا هنا، أو راجع ما عبّأه هنا رابطٌ ضغطت عليه.",
   "chat.join.key_note":
@@ -408,7 +414,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "أزالك من {name}",
   "chat.group.add_failed": "تعذّرت إضافتهم",
   "chat.group.add_failed_body":
-    "لم يتغير شيء. إما أنهم غير متاحين الآن، أو أن المجموعة مكتملة عند 16، أو أنك لست منشئها.",
+    "لم يتغير شيء. إما أنهم غير متاحين الآن، أو أن المجموعة مكتملة عند 64، أو أنك لست منشئها.",
   "chat.group.remove_failed": "تعذّرت إزالتهم",
   "chat.group.remove_failed_body":
     "لم يتغير شيء. من أنشأ المجموعة وحده يمكنه تغيير من فيها.",
@@ -417,9 +423,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "مشفّرة من طرف إلى طرف. الأعضاء وحدهم يمكنهم قراءة الرسائل.",
   "chat.group.cap":
-    "حتى 16 شخصًا تختارهم بنفسك. لا يوجد رابط دعوة، فلا ينضم أحد لأن أحدهم أعاد توجيه رابط إليه.",
-  "chat.group.bluetooth":
-    "البلوتوث فقط. الأعضاء خارج النطاق يستلمون الرسائل بمجرد عودتهم.",
+    "حتى 64 شخصًا تختارهم بنفسك. لا يوجد رابط دعوة، فلا ينضم أحد لأن أحدهم أعاد توجيه رابط إليه.",
+  "chat.group.reach":
+    "الأعضاء ضمن نطاق البلوتوث يستلمون الرسائل مباشرة. والبقية يستلمونها عبر الإنترنت حين يكون مفعّلًا، أو بمجرد عودتهم إلى النطاق.",
   "chat.group.members_label": "الأعضاء",
   "chat.group.none_in_range":
     "لا أحد ضمن النطاق. يجب أن يكون الأعضاء بالجوار عند إنشائك المجموعة.",
@@ -488,7 +494,7 @@ export const strings: Strings = {
     "شارك جهة اتصالك لتبقيا على تواصل بعد أن يتحرك أي منكما. سيعرف هويتك الدائمة.",
   "chat.geo.card_sent": "تمت المشاركة · بانتظار جهته",
   "chat.thread.left_cell":
-    "لقد غادرت هذه المنطقة، فلم يعد بإمكانهم الوصول إليك هنا. تبادلا الرموز لتبقيا على تواصل من أي مكان.",
+    "لقد غادرت هذه المنطقة، فلم يعد بإمكانهم الوصول إليك هنا. تبادلا جهات الاتصال لتبقيا على تواصل من أي مكان.",
   "chat.thread.no_route":
     "تعذّر الوصول إليهم الآن. ستُرسل الرسالة عند توفر مسار.",
   "chat.thread.empty": "لا توجد رسائل بعد",
@@ -536,11 +542,13 @@ export const strings: Strings = {
   "chat.thread.mention": "الإشارة إلى {name}",
   "chat.thread.someone_talking": "{hold}. {name} يتحدث الآن.",
   "chat.thread.attach_note":
-    "تُرسل الملفات ضمن نطاق البلوتوث فقط. النصوص والمدفوعات تصل إلى جهات الاتصال عبر الإنترنت، أما المرفقات فلا.",
+    "لا تُرسل الفيديوهات والملفات إلا ضمن نطاق البلوتوث. أما الصور والرسائل الصوتية فتصل أيضًا إلى جهات الاتصال عبر الإنترنت ما دمت متصلًا.",
   "chat.thread.media_securing":
     "جارٍ إعداد التشفير مع هذا الشخص أولًا. حاول بعد قليل.",
   "chat.thread.media_unsupported":
     "لا يستطيع تطبيقهم استقبال الصور أو الملاحظات الصوتية المشفّرة، لذلك لم يُرسَل هذا.",
+  "chat.thread.media_tor":
+    "لا يمكن إرسال الصور والرسائل الصوتية عبر الإنترنت أثناء تشغيل Tor.",
   "chat.thread.message_peer": "مراسلة {name}",
   "chat.thread.send": "إرسال الرسالة",
   "chat.thread.group": "مجموعة",
@@ -553,8 +561,7 @@ export const strings: Strings = {
   "chat.screenshot.peer_took": "التقط {name} لقطة شاشة",
   "chat.screenshot.notified_dm":
     "أُبلغ {name} بأنك التقطت لقطة شاشة لهذه المحادثة.",
-  "chat.screenshot.notified":
-    "أُبلغ كل من في هذه القناة بأنك التقطت لقطة شاشة.",
+  "chat.screenshot.notified": "أُبلغ كل من في هذه القناة بأنك التقطت لقطة شاشة.",
   "chat.screenshot.not_notified":
     "لم يُبلَّغ أحد. هذه القناة عامة، والإعلان عن لقطة شاشة سيسجّل أنك كنت هنا.",
   "chat.thread.error": "خطأ",
@@ -567,6 +574,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "اضغط مرتين مع الاستمرار لمزيد من الخيارات",
   "chat.bubble.more_options": "مزيد من الخيارات",
   "chat.bubble.open_link": "فتح {link}",
+  "chat.bubble.link_confirm_body":
+    "يُفتح في متصفحك، خارج Airhop. يمكن للموقع رؤية عنوان IP الخاص بك.",
+  "chat.bubble.link_confirm_open": "فتح",
   "chat.bubble.status_delivered": "سُلّمت",
   "chat.bubble.status_read": "قُرئت",
   "chat.bubble.failed_retry": "فشل الإرسال. اضغط لإعادة المحاولة.",
@@ -590,6 +600,21 @@ export const strings: Strings = {
   "chat.action.forward": "إعادة توجيه",
   "chat.action.select": "تحديد",
   "chat.select.cancel": "إلغاء التحديد",
+  "chat.action.reply": "رد",
+  "chat.action.react": "التفاعل بـ {emoji}",
+  "chat.reply.replying_to": "الرد على {name}",
+  "chat.reply.cancel": "إلغاء الرد",
+  "chat.reply.a11y": "ردًا على {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "عرض الرسالة المقتبسة",
+  "chat.reaction.chip": "تفاعل {emoji}",
+  "chat.preview.reaction": "تفاعل بـ {emoji}",
+  "chat.preview.ecash": "النقد الإلكتروني",
+  "chat.remote_media.body": "تمت مشاركته من bitchat. لا يستطيع Airhop فتحه.",
+  "chat.remote_media.tap_load": "اضغط للتحميل",
+  "chat.remote_media.loading": "جارٍ التحميل…",
+  "chat.remote_media.failed": "تعذّر التحميل. اضغط لإعادة المحاولة.",
+  "chat.remote_media.internet_off": "الإنترنت متوقف",
+  "chat.remote_media.tor_paused": "متوقف أثناء تشغيل Tor",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "الكاميرا",
@@ -663,8 +688,7 @@ export const strings: Strings = {
   "chat.attach.unavailable": "المرفقات غير متاحة هنا",
   "chat.attach.not_sent": "لم يُرسل المرفق",
   "chat.attach.empty_file": "هذا الملف فارغ، فلا يوجد ما يُرسل.",
-  "chat.attach.read_failed":
-    "حدث خطأ ما أثناء قراءة ذلك الملف. جرّب ملفًا آخر.",
+  "chat.attach.read_failed": "حدث خطأ ما أثناء قراءة ذلك الملف. جرّب ملفًا آخر.",
   "chat.attach.caption": "أضف تعليقًا…",
   "chat.attach.send": "إرسال المرفق",
   "chat.attach.generic": "مرفق",
@@ -702,6 +726,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "تقديم 5 ثوانٍ",
   "chat.media.image": "صورة",
   "chat.media.tap_load_photo": "اضغط لتحميل الصورة",
+  "chat.media.tap_load_voice": "اضغط لتحميل الملاحظة الصوتية",
   "chat.media.open_document": "فتح {name}",
   "chat.media.document": "مستند",
   "chat.media.tap_load_video": "اضغط لتحميل الفيديو",
@@ -715,14 +740,19 @@ export const strings: Strings = {
   "chat.media.not_saved": "لم يُحفظ",
   "chat.media.cant_open": "تعذّر فتح الملف",
   "chat.media.no_app": "لا يوجد على هذا الجهاز تطبيق يفتح هذا الملف أو يشاركه.",
-  "chat.media.open_failed":
-    "تعذّر فتح الملف. ربما مُسح من ذاكرة التخزين المؤقت.",
+  "chat.media.open_failed": "تعذّر فتح الملف. ربما مُسح من ذاكرة التخزين المؤقت.",
   "media.blocked.nostr_only":
     "أنت تعرف هذا الشخص عبر مُرحِّل فقط. النص وحده متاح. الصور والملفات والملاحظات الصوتية تتطلب بلوتوث.",
   "media.blocked.private_channel":
     "المرفق المُذاع موقَّع لكنه غير مشفّر، لذا إرساله إلى قناة خاصة سيضعه في العلن بينما يبقى النص هنا مشفّرًا.",
   "media.blocked.private_group":
     "المرفق المُذاع موقَّع لكنه غير مشفّر، لذا إرساله إلى مجموعة خاصة سيضعه في العلن بينما يبقى النص هنا مشفّرًا.",
+  "media.blocked.group_voice":
+    "يصل الصوت المباشر إلى أعضاء المجموعة ضمن نطاق البلوتوث. لا أحد من هذه المجموعة ضمن النطاق الآن. الرسالة الصوتية إلى مجموعة تحتاج إلى الإنترنت.",
+  "media.blocked.group_voice_tor":
+    "يصل الصوت المباشر إلى أعضاء المجموعة ضمن نطاق البلوتوث. لا أحد من هذه المجموعة ضمن النطاق الآن. لا يمكن إرسال رسالة صوتية عبر الإنترنت أثناء تشغيل Tor.",
+  "media.blocked.group_voice_off":
+    "التحدث في مجموعة يستخدم الصوت المباشر، وهو متوقف. شغّله من الإعدادات للوصول إلى الأعضاء ضمن نطاق البلوتوث.",
   "media.blocked.location_channel":
     "قناة الموقع تصل إلى الناس عبر الإنترنت، والصور والملفات والملاحظات الصوتية تنتقل عبر البلوتوث، فلن تصل أبدًا.",
 
@@ -781,7 +811,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "الميكروفون",
   "chat.live_video.no_sound": "بلا صوت",
   "chat.live_video.flip": "تبديل الكاميرا",
-  "chat.live_video.camera_failed": "تعذّر فتح الكاميرا",
   "chat.live_video.camera_lost": "توقفت الكاميرا، فانتهى البث",
   "chat.live_video.failed": "تعذّر بدء البث المباشر",
   "chat.live_video.kept_here":
@@ -825,15 +854,13 @@ export const strings: Strings = {
   "chat.info.reclaimed_desc": "استرجعت هذه الدفعة إلى محفظتك، لذلك لن تُسلَّم",
   "chat.info.about": "حول",
   "chat.info.group_desc":
-    "مجموعة خاصة. الأعضاء الذين أضافهم المنشئ وحدهم يمكنهم قراءتها، وتبقى على البلوتوث.",
+    "مجموعة خاصة. لا يقرؤها إلا أعضاؤها، عبر البلوتوث أو الإنترنت.",
   "chat.info.teleported_desc":
     "قناة موقع عامة لخلية الجيوهاش هذه. كل من في الخلية، على Airhop أو bitchat، يشاركها عبر الإنترنت. أنت منتقل عن بُعد، لست هنا فعليًا.",
   "chat.info.custom_desc":
     "قناة مخصصة. أي شخص يعرف الاسم يمكنه الانضمام من أي جهاز Airhop أو bitchat.",
   "chat.info.private_e2ee": "خاصة · مشفّرة من طرف إلى طرف",
   "chat.info.public_plain": "عامة · غير مشفّرة",
-  "chat.info.group_privacy":
-    "الأعضاء الظاهرون أدناه وحدهم يمكنهم قراءة هذه المجموعة. تبقى الرسائل على البلوتوث، لذا يستلمها الأعضاء خارج النطاق بمجرد عودتهم.",
   "chat.info.teleport_privacy":
     "مكان انتقلت إليه عن بُعد. يصل إلى كل من في هذه الخلية عبر الإنترنت، ولا يصل إلى أحد ضمن نطاق البلوتوث.",
   "chat.info.location_off_privacy":
@@ -899,7 +926,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "معرّف النظير",
   "chat.contact.rename": "إعادة تسمية",
   "chat.contact.rename_needs_contact":
-    "يمكنك إعادة تسمية من تملك مفاتيحهم. تبادلا بطاقتي الاتصال أولًا، عندها يصبح هذا اسمًا تراه أنت وحدك.",
+    "يمكنك إعادة تسمية من تملك مفاتيحهم. تبادلا جهات الاتصال أولًا، عندها يصبح هذا اسمًا تراه أنت وحدك.",
   "chat.contact.rename_needs_keys":
     "لا مفاتيح لجهة الاتصال هذه بعد. راسلهم، أو امسح رمزهم، عندها يمكنك منحهم اسمًا تراه أنت وحدك.",
   "chat.contact.renamed_by_you": "اسمك له",
@@ -933,8 +960,9 @@ export const strings: Strings = {
     "سيُطلب من كل من لديه إزالته. لا يمكنك التراجع عن ذلك.",
   "chat.notices.permanent": "دائم",
   "chat.notices.fades_soon": "يختفي قريبًا",
-  "chat.notices.1_day": "يوم واحد",
-  "chat.notices.3_days": "3 أيام",
+  "chat.notices.1_hour": "ساعة واحدة",
+  "chat.notices.6_hours": "6 ساعات",
+  "chat.notices.24_hours": "24 ساعة",
   "chat.notices.7_days": "7 أيام",
   "chat.notices.fading": "يختفي",
   "chat.notices.scope_geo": "جغرافي",
@@ -1022,14 +1050,10 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "البلوتوث معطّل · الشبكة تعمل عبر Wi-Fi",
   "mesh.banner.permission_needed": "إذن البلوتوث مطلوب",
   "mesh.banner.blocked": "البلوتوث محظور · اسمح به من الإعدادات",
-  "mesh.banner.location_permission": "الموقع مطلوب للعثور على النظراء",
   "mesh.banner.advertising_unsupported":
     "هذا الهاتف يرى الآخرين لكن لا يمكن العثور عليه",
-  "mesh.banner.location_off_android":
-    "الموقع معطّل · يحتاجه Android للعثور على النظراء",
   "mesh.banner.paused": "الشبكة متوقفة · أنت غائب",
-  "mesh.banner.location_off":
-    "الموقع معطّل · قنوات الموقع تصل إلى القريبين فقط",
+  "mesh.banner.location_off": "الموقع معطّل · قنوات الموقع تصل إلى القريبين فقط",
   "mesh.banner.battery_saver": "موفّر الطاقة · بحث أقل تكرارًا",
   "mesh.banner.wipe_incomplete":
     "المسح غير مكتمل · قد تبقى بعض البيانات، وتُعاد المحاولة عند إعادة الفتح",
@@ -1052,7 +1076,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "إصلاح",
   "mesh.banner.hint.resume": "يعيد تشغيل الشبكة",
   "mesh.banner.hint.enable_bluetooth": "يطلب من Android تشغيل البلوتوث",
-  "mesh.banner.hint.location_settings": "يفتح إعدادات الموقع في النظام",
   "mesh.banner.hint.app_settings": "يفتح أذونات Airhop في إعدادات النظام",
   "mesh.banner.hint.battery_settings": "يفتح إعدادات نشاط الخلفية لهذا الهاتف",
   "mesh.banner.hint.tor_settings": "يفتح إعدادات Tor في Airhop",
@@ -1069,8 +1092,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "البلوتوث معطّل · لا بحث",
   "mesh.radar.permission_needed": "إذن البلوتوث مطلوب",
   "mesh.radar.blocked": "البلوتوث محظور",
-  "mesh.radar.location_permission": "إذن الموقع مطلوب",
-  "mesh.radar.location_off": "الموقع معطّل · لا بحث",
   "mesh.radar.hint_rings": "الحلقات تعرض قوة إشارة BLE، لا المسافة",
   "mesh.radar.hint_checking": "جارٍ فحص البلوتوث والأذونات",
   "mesh.radar.hint_internet": "ما زالت الرسائل تنتقل عبر الإنترنت",
@@ -1078,10 +1099,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "اسمح بالبلوتوث لاكتشاف النظراء",
   "mesh.radar.hint_allow_settings":
     "اسمح بالبلوتوث من الإعدادات لاكتشاف النظراء",
-  "mesh.radar.hint_location_permission":
-    "يحتاج Android 11 وما قبله إلى الموقع للبحث عبر البلوتوث",
-  "mesh.radar.hint_android_location":
-    "يحتاج Android إلى تفعيل الموقع لإرجاع نتائج بحث البلوتوث",
   "mesh.radar.signal_strong": "قوية",
   "mesh.radar.signal_medium": "متوسطة",
   "mesh.radar.signal_weak": "ضعيفة",
@@ -1113,13 +1130,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "إرسال رسالة مباشرة",
   "mesh.peer.message": "رسالة",
   "mesh.peer.send_sats": "إرسال نقد إلكتروني",
-  "mesh.peer.amount_placeholder": "المبلغ بالساتس",
-  "mesh.peer.amount_first": "إرسال نقد إلكتروني، أدخل المبلغ أولًا",
-  "mesh.peer.cancel_send": "إلغاء إرسال النقد الإلكتروني",
   "mesh.peer.view_peer_online": "عرض النظير {name}، متصل",
   "mesh.peer.view_relay_online": "عرض النظير {name}، متصل، عقدة تمرير",
   "mesh.peer.last_seen_at": "آخر ظهور {ago}",
-  "mesh.peer.send_unit_amount": "إرسال {amount} {unit}",
   "mesh.peer.direct": "اتصال مباشر",
   "mesh.peer.check_distance": "قياس المسافة",
   "mesh.peer.checking": "جارٍ القياس",
@@ -1246,7 +1259,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "الصق توكن Cashu. مع الاتصال يُصرف عند دار السك فورًا؛ ودونه يُخزَّن ويُؤكَّد مع دار السك تلقائيًا عند عودتك إلى الاتصال.",
   "wallet.receive.scan": "مسح رمز استجابة سريعة لنقد إلكتروني",
-  "wallet.receive.scan_short": "مسح الرمز",
   "wallet.receive.receiving": "جارٍ الاستقبال…",
   "wallet.receive.paste": "لصق من الحافظة",
   "wallet.receive.trust_mint_body":
@@ -1262,7 +1274,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "أدخل npub1… أو مفتاح Nostr عامًا من 64 خانة ست عشرية.",
   "wallet.zap.sent": "أُرسل النَتزاب",
-  "wallet.zap.failed": "فشل الزاب",
   "wallet.zap.body":
     "إن نشروا معلومات نَتزاب وفق NIP-61، يُقفل النقد الإلكتروني على مفتاحهم فلا يستطيع أحد غيرهم إنفاقه، ولا يمكن استرجاعه. وإن لم يفعلوا، يذهب كتوكن قابل للاسترجاع بدلًا من ذلك. وسنخبرك بأيهما حدث.",
   "wallet.zap.contact": "إرسال زاب إلى {name}",
@@ -1638,8 +1649,7 @@ export const strings: Strings = {
   "wallet.svc.phrase_invalid": "عبارة الاستعادة هذه غير صالحة.",
   "wallet.svc.phrase_invalid_body":
     "تحقق من كلمة مكتوبة خطأ أو ناقصة. للعبارة مجموع تحقق مدمج، فكلمة خاطئة واحدة تبطل العبارة كلها.",
-  "wallet.svc.phrase_unreadable":
-    "تعذّرت قراءة عبارة الاستعادة على هذا الهاتف.",
+  "wallet.svc.phrase_unreadable": "تعذّرت قراءة عبارة الاستعادة على هذا الهاتف.",
   "wallet.svc.phrase_unreadable_body":
     "لم يتغيّر شيء ولم تُنشأ عبارة جديدة. حاول مرة أخرى بعد فتح قفل الهاتف. نقدك الإلكتروني ما زال يعمل في الأثناء.",
   "wallet.svc.need_mint": "أضف دار سك واحدة على الأقل أولًا.",
@@ -1855,9 +1865,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "رجوع",
-  "settings.coming_soon": "قريبًا",
   "settings.opens_externally": "{label}، يفتح خارج التطبيق",
-  "settings.peer_id": "معرّف النظير",
   "settings.share_peer_id": "مشاركة معرّف النظير الخاص بك",
   "settings.share_id_short": "مشاركة المعرّف",
   "settings.share_app": "مشاركة تطبيق Airhop",
@@ -1899,7 +1907,6 @@ export const strings: Strings = {
   "settings.group.internet": "الإنترنت",
   "settings.group.nearby": "بالجوار",
   "settings.group.sync": "المزامنة",
-  "settings.group.features": "الميزات",
   "settings.group.messages": "الرسائل",
   "settings.group.local": "محلي",
   "settings.group.media": "الوسائط",
@@ -1946,8 +1953,7 @@ export const strings: Strings = {
   "settings.diag.share": "مشاركة بيانات التشخيص",
   "settings.diag.share_desc":
     "حالة النقل والإعدادات لتقرير خلل. لا رسائل ولا أسماء ولا مفاتيح أبداً.",
-  "settings.diag.share_fallback":
-    "تعذّر فتح المشاركة. نُسخ التقرير بدلاً من ذلك.",
+  "settings.diag.share_fallback": "تعذّر فتح المشاركة. نُسخ التقرير بدلاً من ذلك.",
   "settings.section.storage_desc": "الاستخدام والتخزين المؤقت",
   "settings.section.appearance": "المظهر",
   "settings.section.appearance_desc": "المظهر والخط واللغة",
@@ -1961,8 +1967,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "التراجع عن الإرسال",
-  "settings.general.feature_ai": "الذكاء الاصطناعي",
-  "settings.general.feature_wallet": "المحفظة",
   "settings.general.undo_a11y": "التراجع عن الإرسال: {value}",
   "settings.general.quality_a11y": "ضبط جودة الرفع على {value}",
   "settings.general.undo_desc":
@@ -1981,14 +1985,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "توازن بين التفاصيل والسرعة",
   "settings.general.quality_high": "عالية",
   "settings.general.quality_high_desc": "تحتفظ بأكبر قدر من التفاصيل",
-  "settings.general.feature_wallet_desc":
-    "أرسل نقد Cashu الإلكتروني من نظير إلى نظير عبر الشبكة",
-  "settings.general.feature_wallet_a11y": "المحفظة (مفعّلة دائمًا)",
-  "settings.general.feature_ai_desc":
-    "مساعد خاص على الجهاز، دون أي اتصال بالشبكة",
-  "settings.general.feature_feeds": "الخلاصات",
-  "settings.general.feature_feeds_desc":
-    "اقرأ وانشر في خلاصات Bluesky وMastodon",
   "settings.general.show_media": "عرض الوسائط تلقائيًا",
   "settings.general.show_media_desc":
     "تظهر الصور ومقاطع الفيديو في المحادثة، أو تبقى خلف ضغطة",
@@ -2457,8 +2453,7 @@ export const strings: Strings = {
 
   // ---- Settings: support ----
   "settings.support.card": "بطاقة أو UPI",
-  "settings.support.card_desc":
-    "الخدمات المصرفية الإلكترونية والمحافظ، عالميًا",
+  "settings.support.card_desc": "الخدمات المصرفية الإلكترونية والمحافظ، عالميًا",
   "settings.support.card_a11y":
     "الدعم ببطاقة أو UPI أو خدمة مصرفية إلكترونية أو محفظة",
   "settings.support.sponsors": "GitHub Sponsors",

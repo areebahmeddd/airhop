@@ -49,7 +49,7 @@ import {
   hasBlePermissions,
   type BlePermissionResult,
 } from "@platform/ble-permissions";
-import { succeeded } from "@platform/haptics";
+import { crossedThreshold, succeeded } from "@platform/haptics";
 import { showBlockedAlert } from "@platform/permissions";
 import {
   Feather,
@@ -162,6 +162,7 @@ import MeshStatusBar from "@ui/components/mesh-status-bar";
 import RingAlertSheet from "@ui/components/ring-alert-sheet";
 import SearchField from "@ui/components/search-field";
 import TransferBadge from "@ui/components/transfer-badge";
+import UnreadBadge from "@ui/components/unread-badge";
 import {
   FontSize,
   FontWeight,
@@ -181,6 +182,7 @@ import {
   type ChannelFilter,
   type DmFilter,
 } from "@utils/chat-filter";
+import { chatListOf, type ChatList } from "@utils/chat-list";
 import { isMeshLink } from "@utils/deep-link";
 import { amountParts } from "@utils/format";
 import { sumUnread } from "@utils/unread";
@@ -214,6 +216,7 @@ import {
   usePanGesture,
   type PanGestureConfig,
 } from "react-native-gesture-handler";
+import { useSharedValue } from "react-native-reanimated";
 import {
   initialWindowMetrics,
   SafeAreaProvider,
@@ -252,7 +255,6 @@ DeviceEventEmitter.addListener("AirhopBLE.meshStopRequested", () => {
   applyPresence("away", mesh === null ? "" : peerIDToUsername(mesh.peerID));
 });
 
-type ChatSubTab = "channels" | "dms";
 type ChatView =
   { kind: "list" } | { kind: "thread"; channel: string } | { kind: "search" };
 
@@ -311,9 +313,9 @@ async function startMeshWithPermissions(
   //
   // Android-only in practice, and correctly so: hasBlePermissions() resolves
   // true on iOS, where CoreBluetooth prompts on first use and carries Airhop's
-  // NSBluetoothAlwaysUsageDescription string. That prompt IS the primer there,
-  // and iOS has no location coupling to explain away. The sheet still renders
-  // correctly on iOS if it is ever shown; it simply is not needed.
+  // NSBluetoothAlwaysUsageDescription string. That prompt IS the primer there.
+  // The sheet still renders correctly on iOS if it is ever shown; it simply is
+  // not needed.
   //
   // Both awaits below are time-boxed, and the deadline is the point of them
   // rather than a nicety. Everything from here to initMeshService() is a
@@ -406,12 +408,6 @@ function applyBlePermissionResult(perm: BlePermissionResult): void {
   useMeshStateStore.getState().setBlePermissionBlocked(perm.blockedForever);
   if (perm.granted) {
     blocker("starting");
-  } else if (perm.locationRequired) {
-    // Android 11 and below, where what the user was just shown was a location
-    // dialog. Checked before the blocked/denied split because both of those
-    // resolve to the same action, so naming the right permission matters more
-    // than distinguishing them. See BleBlocker in the mesh state store.
-    blocker("location-permission");
   } else if (perm.blockedForever) {
     blocker("permission-blocked");
   } else {
@@ -576,8 +572,8 @@ function startMeshDependents(): void {
   // mesh has started so BLE is never held up waiting on any of them.
   //   1. Location powers the geohash public channels (#block...#region): without a
   //      position the app cannot resolve its cell, so they stay BLE-only and
-  //      never show internet participants or bitchat traffic. On Android the BLE
-  //      grant above already covers it; on iOS this is the only place it is asked.
+  //      never show internet participants or bitchat traffic. Asked here on
+  //      both platforms, since the Bluetooth grant above carries no location.
   //   2. Notifications, last, so it lands cleanly after the others.
   void (async () => {
     const granted =
@@ -621,12 +617,6 @@ async function handleBannerAction(
         () => false,
       );
       if (!enabled) await Linking.openSettings().catch(() => undefined);
-      break;
-    }
-
-    case "open-location-settings": {
-      const opened = await AirhopBLE.openLocationSettings().catch(() => false);
-      if (!opened) await Linking.openSettings().catch(() => undefined);
       break;
     }
 
@@ -846,7 +836,7 @@ function AppContent(): React.JSX.Element {
   // sends the user straight to the screen that resolves it.
   const [profileEntryView, setProfileEntryView] =
     useState<SettingsView>("root");
-  const [chatSubTab, setChatSubTab] = useState<ChatSubTab>("channels");
+  const [chatSubTab, setChatSubTab] = useState<ChatList>("channels");
   const [channelFilter, setChannelFilter] = useState<ChannelFilter>("all");
   const [dmFilter, setDmFilter] = useState<DmFilter>("all");
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
@@ -893,7 +883,9 @@ function AppContent(): React.JSX.Element {
   // Driven by the in-app theme, not the OS scheme, so forcing dark while the
   // phone is light still gets light buttons. Under edge-to-edge the bar is
   // transparent and the app's content draws behind it, so only the button
-  // contrast is left to set. No-op on iOS, which has no such bar.
+  // contrast is left to set. No-op on iOS, which has no such bar. Like the
+  // status bar's, the style names the button color: the library's type docs
+  // say it names the bar, but native maps "dark" to dark buttons.
   //
   // Set imperatively rather than through the declarative <NavigationBar>
   // component, and the difference is the whole point. That component keeps a
@@ -908,7 +900,7 @@ function AppContent(): React.JSX.Element {
   // nothing left to fire into a dead Activity.
   useEffect(() => {
     if (Platform.OS !== "android") return;
-    NavigationBar.setStyle(resolvedTheme === "dark" ? "dark" : "light");
+    NavigationBar.setStyle(resolvedTheme === "dark" ? "light" : "dark");
   }, [resolvedTheme]);
 
   // On mount: check for an existing persisted identity. If found, skip
@@ -965,7 +957,7 @@ function AppContent(): React.JSX.Element {
           // channel name is persisted by setLastThread and cleared by closeThread.
           const { lastThread } = useChatStore.getState();
           if (lastThread) {
-            if (lastThread.startsWith("dm:")) setChatSubTab("dms");
+            setChatSubTab(chatListOf(lastThread));
             setChatView({ kind: "thread", channel: lastThread });
           }
         } else {
@@ -1067,16 +1059,18 @@ function AppContent(): React.JSX.Element {
 
   // Aggregate unread for the badges, muted conversations excluded (their
   // per-row count still shows; they just do not shout at the app level). Split
-  // by the "dm:" prefix (see chat-store) so the Channels/Direct segments show
-  // which side the activity is on, from one source of truth.
+  // by chatListOf so the Channels/Direct segments show which side the activity
+  // is on, from one source of truth.
   const chatsUnread = sumUnread(unreadCounts, mutedChannels);
   const channelsUnread = sumUnread(
     unreadCounts,
     mutedChannels,
-    (channel) => !channel.startsWith("dm:"),
+    (channel) => chatListOf(channel) === "channels",
   );
-  const dmsUnread = sumUnread(unreadCounts, mutedChannels, (channel) =>
-    channel.startsWith("dm:"),
+  const dmsUnread = sumUnread(
+    unreadCounts,
+    mutedChannels,
+    (channel) => chatListOf(channel) === "dms",
   );
 
   // Derived state computed before any early return so hook call order is stable.
@@ -1120,7 +1114,7 @@ function AppContent(): React.JSX.Element {
     if (!isInThread && !isSearching) return;
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
       if (isInThread) {
-        setChatView({ kind: "list" });
+        closeThreadRef.current();
       } else {
         cancelSearchRef.current();
       }
@@ -1240,9 +1234,8 @@ function AppContent(): React.JSX.Element {
       //
       // Never compare the BLE permission against the last known value and act
       // only on a change. Every blocker that is not a permission (Bluetooth
-      // switched off, location services switched off, a grant that has not yet
-      // reached the Bluetooth stack) would then come back to a mesh that decided
-      // nothing needed doing. The controller is a reconciler: it reads the
+      // switched off, a grant that has not yet reached the Bluetooth stack)
+      // would then come back to a mesh that decided nothing needed doing. The controller is a reconciler: it reads the
       // device itself and issues only the calls that change something, so calling
       // it on every resume is both correct and free.
       getMeshService()?.retryRadios();
@@ -1425,8 +1418,9 @@ function AppContent(): React.JSX.Element {
     setLastThread(channel);
     // So returning to list view lands on whichever sub-tab this channel
     // actually belongs to. That matters when opened from search, which spans
-    // both; a no-op when opened from the list itself (already the right tab).
-    setChatSubTab(channel.startsWith("dm:") ? "dms" : "channels");
+    // both, and for a group made from the + sheet on Channels, which lists it
+    // under Direct; a no-op when opened from the list itself.
+    setChatSubTab(chatListOf(channel));
     // The thread render is gated on `tab === "chats"`, so setting the view
     // without the tab would open nothing: a tapped notification, a deep link or
     // the restored last thread would land on whatever tab is showing.
@@ -1526,7 +1520,7 @@ function AppContent(): React.JSX.Element {
   // Jump to the conversation a transfer belongs to (from the global badge).
   function openTransferChannel(channel: string): void {
     setLastThread(channel);
-    setChatSubTab(channel.startsWith("dm:") ? "dms" : "channels");
+    setChatSubTab(chatListOf(channel));
     navigateToTab("chats", false);
     setChatView({ kind: "thread", channel });
   }
@@ -1565,6 +1559,11 @@ function AppContent(): React.JSX.Element {
   //
   // Memoized so the native handler is reconfigured only when these change. A
   // memoized config is not workletized automatically, hence the directive.
+  //
+  // Nothing on screen follows the finger, so a tick marks the point where
+  // letting go acts, as the sheet's does. Entering only, so a finger resting
+  // near the line does not chatter.
+  const swipePast = useSharedValue(false);
   const swipeConfig = useMemo<PanGestureConfig>(
     () => ({
       activeOffsetX: [-20, 20],
@@ -1574,6 +1573,26 @@ function AppContent(): React.JSX.Element {
           ? { right: 0, width: EDGE_BACK_ZONE }
           : { left: 0, width: EDGE_BACK_ZONE }
         : undefined,
+      onActivate: () => {
+        "worklet";
+        swipePast.value = false;
+      },
+      onUpdate: (event) => {
+        "worklet";
+        const forward = isRTLLayout
+          ? event.translationX > 0
+          : event.translationX < 0;
+        const index = TABS.findIndex((t) => t.id === tab);
+        const acts = canGoBackInTab
+          ? !forward
+          : forward
+            ? index < TABS.length - 1
+            : index > 0;
+        const past = acts && Math.abs(event.translationX) > 60;
+        if (past === swipePast.value) return;
+        swipePast.value = past;
+        if (past) scheduleOnRN(crossedThreshold);
+      },
       onDeactivate: (event) => {
         "worklet";
         const passedThreshold =
@@ -1594,7 +1613,7 @@ function AppContent(): React.JSX.Element {
         if (target) scheduleOnRN(navigateToTab, target.id, true);
       },
     }),
-    [tab, canGoBackInTab, goBackInTab, navigateToTab],
+    [tab, canGoBackInTab, goBackInTab, navigateToTab, swipePast],
   );
   const swipeGesture = usePanGesture(swipeConfig);
 
@@ -1846,20 +1865,11 @@ function AppContent(): React.JSX.Element {
                               {T("chat.subtab.channels")}
                             </Text>
                             {channelsUnread > 0 && (
-                              <View
+                              <UnreadBadge
+                                count={channelsUnread}
+                                variant="ring"
                                 style={styles.segBadge}
-                                // Already spoken by the label above; left
-                                // visible it would be read a second time.
-                                importantForAccessibility="no-hide-descendants"
-                                accessibilityElementsHidden
-                              >
-                                <Text
-                                  style={styles.segBadgeText}
-                                  maxFontSizeMultiplier={MaxFontScale.badge}
-                                >
-                                  {channelsUnread > 99 ? "99+" : channelsUnread}
-                                </Text>
-                              </View>
+                              />
                             )}
                           </Pressable>
                           <Pressable
@@ -1902,18 +1912,11 @@ function AppContent(): React.JSX.Element {
                               {T("chat.subtab.direct")}
                             </Text>
                             {dmsUnread > 0 && (
-                              <View
+                              <UnreadBadge
+                                count={dmsUnread}
+                                variant="ring"
                                 style={styles.segBadge}
-                                importantForAccessibility="no-hide-descendants"
-                                accessibilityElementsHidden
-                              >
-                                <Text
-                                  style={styles.segBadgeText}
-                                  maxFontSizeMultiplier={MaxFontScale.badge}
-                                >
-                                  {dmsUnread > 99 ? "99+" : dmsUnread}
-                                </Text>
-                              </View>
+                              />
                             )}
                           </Pressable>
                         </View>
@@ -1939,18 +1942,11 @@ function AppContent(): React.JSX.Element {
                             color={Colors.textSecondary}
                           />
                           {activityUnseen > 0 && (
-                            <View
+                            <UnreadBadge
+                              count={activityUnseen}
+                              variant="ring"
                               style={styles.bellBadge}
-                              importantForAccessibility="no-hide-descendants"
-                              accessibilityElementsHidden
-                            >
-                              <Text
-                                style={styles.bellBadgeText}
-                                maxFontSizeMultiplier={MaxFontScale.badge}
-                              >
-                                {activityUnseen > 99 ? "99+" : activityUnseen}
-                              </Text>
-                            </View>
+                            />
                           )}
                         </Pressable>
                         {/* On both sub-tabs, so the header keeps its shape
@@ -2247,7 +2243,7 @@ function AppContent(): React.JSX.Element {
                       // Scoped to this thread's list so the back button reflects what the user
                       // actually returns to, matching the Channels/Direct split.
                       backUnreadCount={
-                        openThread.startsWith("dm:")
+                        chatListOf(openThread) === "dms"
                           ? dmsUnread
                           : channelsUnread
                       }
@@ -2352,17 +2348,19 @@ function AppContent(): React.JSX.Element {
 
               {/* box-none so taps in the gaps reach the content beneath.
 
-                  A SafeAreaView for its bottom edge: an absolutely positioned
-                  child is laid out against its parent's PADDING box, so
-                  `bottom: 0` sits within the outer inset rather than above
-                  it, and under three-button navigation (about 48pt) the
-                  system buttons would draw over the tab bar.
+                  A SafeAreaView for its bottom and side edges: an absolutely
+                  positioned child is laid out against its parent's PADDING
+                  box, so `bottom: 0` sits within the outer inset rather than
+                  above it, and under three-button navigation (about 48pt) the
+                  system buttons would draw over the tab bar. The sides matter
+                  in landscape, which Android 16 allows on a large screen
+                  despite the portrait lock, where a cutout can sit beside it.
 
                   Not `useSafeAreaInsets`: the provider renders inside this
                   component, so the hook would sit above it and throw. */}
               {!isInThread && (
                 <SafeAreaView
-                  edges={["bottom"]}
+                  edges={["bottom", "left", "right"]}
                   style={styles.floatingBottom}
                   pointerEvents="box-none"
                 >
@@ -2427,18 +2425,11 @@ function AppContent(): React.JSX.Element {
                                 />
                               )}
                               {unread > 0 && (
-                                <View
+                                <UnreadBadge
+                                  count={unread}
+                                  variant="ring"
                                   style={styles.tabBadge}
-                                  importantForAccessibility="no-hide-descendants"
-                                  accessibilityElementsHidden
-                                >
-                                  <Text
-                                    style={styles.tabBadgeText}
-                                    maxFontSizeMultiplier={MaxFontScale.badge}
-                                  >
-                                    {unread > 99 ? "99+" : String(unread)}
-                                  </Text>
-                                </View>
+                                />
                               )}
                             </View>
                             <Text
@@ -2496,17 +2487,6 @@ const EDGE_BACK_ZONE = 44;
 // The drawn size of a header icon button. Deliberately smaller than MIN_TOUCH so
 // the header stays light; hitSlopFor() makes up the difference for the thumb.
 const HEADER_ICON_SIZE = 32;
-
-// Shared by the three count badges (tab, bell, segment), which are the same
-// 16pt circle holding the same 10pt digit and must center it identically.
-//
-// includeFontPadding is Android-only and on by default: the box reserves
-// ascender and descender room a digit never uses, so a numeral that centers on
-// iOS sits low on Android.
-const BADGE_DIGIT = {
-  includeFontPadding: false,
-  lineHeight: LineHeight["2xsTight"],
-} as const;
 
 // ---- Styles ----
 
@@ -2656,24 +2636,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       position: "absolute",
       top: -4,
       end: -4,
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      minWidth: 16,
-      height: 16,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: Spacing.xs,
-      borderWidth: 1.5,
-      borderColor: Colors.bg,
-    },
-    bellBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-      // Fixed-width digits so a count ticking 9 -> 10 -> 11 does not make the
-      // badge breathe. Same on all three badge styles below.
-      fontVariant: ["tabular-nums"],
-      ...BADGE_DIGIT,
     },
     content: {
       flex: 1,
@@ -2739,49 +2701,19 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       borderWidth: 1.5,
       borderColor: Colors.surface,
     },
+    // The ring is cut from the surface each badge sits on: the tab bar here,
+    // the segmented track below.
     tabBadge: {
       position: "absolute",
       top: -4,
       end: -8,
-      minWidth: 16,
-      height: 16,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: 3,
-      borderWidth: 1.5,
       borderColor: Colors.surface,
     },
-    tabBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-      fontVariant: ["tabular-nums"],
-      ...BADGE_DIGIT,
-    },
-    // The unread badge on the Channels/Direct control: 16pt, like the tab and
-    // bell badges, since all three sit on chrome.
     segBadge: {
       position: "absolute",
       top: -5,
       end: -6,
-      minWidth: 16,
-      height: 16,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: 3,
-      borderWidth: 1.5,
       borderColor: Colors.surfaceRaised,
-    },
-    segBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-      fontVariant: ["tabular-nums"],
-      ...BADGE_DIGIT,
     },
     tabLabel: {
       fontSize: FontSize["2xs"],

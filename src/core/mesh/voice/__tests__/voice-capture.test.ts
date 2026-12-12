@@ -1,5 +1,5 @@
 // The push-to-talk capture side: the VOICE_FRAME burst codec, which matches
-// bitchat-ios's VoiceBurstPacket, and the session that turns a held button into
+// bitchat-ios's bytes, and the session that turns a held button into
 // START, DATA, END or CANCELED. The byte-for-byte vectors for each burst kind
 // are in packet-payload-vectors.test.ts.
 
@@ -14,6 +14,7 @@ import {
   encodeBurstEnd,
   encodeBurstStart,
   framesToAdtsFile,
+  MAX_FRAME_BYTES,
   MIN_BURST_KEEP_MS,
   VoiceCaptureSession,
   VoiceCodec,
@@ -215,8 +216,8 @@ describe("packetizer budget", () => {
   // frame: 16 header + 8 senderID + payload + 64 signature. Padding that
   // ~309-byte frame rounds it up to the next block, which costs airtime on
   // every packet of a call and, once a burst batches more frames, pushes it
-  // into the fragment scheduler. bitchat leaves voiceFrame unpadded for the
-  // same reason (BLEOutboundPacketPolicy).
+  // into the fragment scheduler. bitchat leaves voice frames unpadded for the
+  // same reason.
   //
   // The padding check compares against the frame's own unpadded encoding rather
   // than against a size limit. A limit is a moving target: a padded voice frame
@@ -538,7 +539,7 @@ describe("CANCELED is repeated", () => {
   // The corollary: audio is never sent ahead of the burst it belongs to. A DATA
   // packet arriving first is recoverable on both clients, but only by guessing
   // the codec, and the guess is only right because 0x01 is the only value the
-  // format defines today.
+  // format defines.
   it("announces the burst before any audio in it", async () => {
     const { packets, session, feed } = makeSession();
     await session.startPtt();
@@ -640,5 +641,222 @@ describe("burst duration ceiling", () => {
     } finally {
       now.mockRestore();
     }
+  });
+});
+
+// Group push-to-talk: bitchat-ios sets 0x80 on the flags byte and writes the
+// 16-byte group ID between the flags and the payload. These bytes are built by
+// hand from that layout rather than by the encoder under test.
+describe("group-scoped bursts (flag 0x80)", () => {
+  const burstID = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]);
+  const groupID = Uint8Array.from({ length: 16 }, (_, i) => 0xa0 + i);
+  const groupHex = "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf";
+  const fromHex = (h: string) =>
+    Uint8Array.from(h.match(/../g) ?? [], (b) => parseInt(b, 16));
+
+  const startHex = "0102030405060708" + "0000" + "81" + groupHex + "01";
+  const dataHex =
+    "0102030405060708" + "0001" + "80" + groupHex + "0002" + "aabb";
+  const endHex =
+    "0102030405060708" + "0009" + "82" + groupHex + "0003" + "000005dc";
+  const canceledHex = "0102030405060708" + "0004" + "84" + groupHex;
+
+  it("encodes byte-identical to bitchat-ios", () => {
+    expect(
+      bytesToHex(
+        encodeBurstStart(burstID, VoiceCodec.AAC_LC_16KHZ_MONO, groupID),
+      ),
+    ).toBe(startHex);
+    expect(
+      bytesToHex(
+        encodeBurstData(burstID, 1, [new Uint8Array([0xaa, 0xbb])], groupID),
+      ),
+    ).toBe(dataHex);
+    expect(bytesToHex(encodeBurstEnd(burstID, 9, 3, 1500, groupID))).toBe(
+      endHex,
+    );
+    expect(bytesToHex(encodeBurstCanceled(burstID, 4, groupID))).toBe(
+      canceledHex,
+    );
+  });
+
+  it("decodes a bitchat-ios group START", () => {
+    const b = decodeBurstPacket(fromHex(startHex));
+    expect(b?.kind).toBe("start");
+    if (b?.kind !== "start") return;
+    expect(b.codec).toBe(VoiceCodec.AAC_LC_16KHZ_MONO);
+    expect(b.seq).toBe(0);
+    expect(bytesToHex(b.burstID)).toBe("0102030405060708");
+    expect(bytesToHex(b.groupID!)).toBe(groupHex);
+  });
+
+  it("decodes a bitchat-ios group audio packet", () => {
+    const b = decodeBurstPacket(fromHex(dataHex));
+    expect(b?.kind).toBe("data");
+    if (b?.kind !== "data") return;
+    expect(b.seq).toBe(1);
+    expect(b.frames.map((f) => bytesToHex(f))).toEqual(["aabb"]);
+    expect(bytesToHex(b.groupID!)).toBe(groupHex);
+  });
+
+  it("decodes a bitchat-ios group END and CANCELED", () => {
+    const end = decodeBurstPacket(fromHex(endHex));
+    expect(end?.kind).toBe("end");
+    if (end?.kind !== "end") return;
+    expect(end.totalDataPackets).toBe(3);
+    expect(end.durationMs).toBe(1500);
+    expect(bytesToHex(end.groupID!)).toBe(groupHex);
+
+    const canceled = decodeBurstPacket(fromHex(canceledHex));
+    expect(canceled?.kind).toBe("canceled");
+    expect(bytesToHex(canceled!.groupID!)).toBe(groupHex);
+  });
+
+  it("leaves the one-to-one and public form unchanged, with no group ID", () => {
+    const start = encodeBurstStart(burstID, VoiceCodec.AAC_LC_16KHZ_MONO);
+    expect(bytesToHex(start)).toBe("0102030405060708" + "0000" + "01" + "01");
+    const decoded = decodeBurstPacket(start);
+    expect(decoded?.kind).toBe("start");
+    expect(decoded?.groupID).toBeUndefined();
+    expect(
+      decodeBurstPacket(encodeBurstData(burstID, 1, [new Uint8Array([1])]))
+        ?.groupID,
+    ).toBeUndefined();
+  });
+
+  it("refuses a group flag whose group ID is cut short", () => {
+    expect(decodeBurstPacket(fromHex(canceledHex).slice(0, 26))).toBeNull();
+    // The header alone, flag set and nothing after it.
+    expect(
+      decodeBurstPacket(fromHex("0102030405060708" + "0004" + "84")),
+    ).toBeNull();
+  });
+
+  it("refuses an unknown kind under the group flag", () => {
+    for (const flags of ["83", "88", "c0"]) {
+      expect(
+        decodeBurstPacket(
+          fromHex("0102030405060708" + "0004" + flags + groupHex),
+        ),
+      ).toBeNull();
+    }
+  });
+
+  it("refuses a group ID that is not 16 bytes on encode", () => {
+    expect(() => encodeBurstCanceled(burstID, 0, new Uint8Array(15))).toThrow(
+      RangeError,
+    );
+  });
+});
+
+// bitchat-ios holds the control packets exact: one byte for START, six for END,
+// none for CANCELED. A byte short or a byte over is refused, in both scopes.
+describe("exact control packet lengths", () => {
+  const burstID = makeBurstID(0x10);
+  const groupID = new Uint8Array(16).fill(0xa0);
+  const plusOne = (b: Uint8Array) => {
+    const out = new Uint8Array(b.length + 1);
+    out.set(b);
+    return out;
+  };
+
+  for (const scope of [undefined, groupID]) {
+    const label = scope === undefined ? "one-to-one" : "group";
+
+    it(`START takes exactly one codec byte (${label})`, () => {
+      const start = encodeBurstStart(
+        burstID,
+        VoiceCodec.AAC_LC_16KHZ_MONO,
+        scope,
+      );
+      expect(decodeBurstPacket(start)?.kind).toBe("start");
+      expect(decodeBurstPacket(start.slice(0, -1))).toBeNull();
+      expect(decodeBurstPacket(plusOne(start))).toBeNull();
+    });
+
+    it(`END takes exactly six bytes (${label})`, () => {
+      const end = encodeBurstEnd(burstID, 9, 8, 512, scope);
+      expect(decodeBurstPacket(end)?.kind).toBe("end");
+      expect(decodeBurstPacket(end.slice(0, -1))).toBeNull();
+      expect(decodeBurstPacket(plusOne(end))).toBeNull();
+    });
+
+    it(`CANCELED takes nothing (${label})`, () => {
+      const canceled = encodeBurstCanceled(burstID, 4, scope);
+      expect(decodeBurstPacket(canceled)?.kind).toBe("canceled");
+      expect(decodeBurstPacket(plusOne(canceled))).toBeNull();
+    });
+
+    it(`a frame may be 8,184 bytes and no more (${label})`, () => {
+      expect(MAX_FRAME_BYTES).toBe(8184);
+      const max = encodeBurstData(
+        burstID,
+        1,
+        [new Uint8Array(MAX_FRAME_BYTES).fill(0x44)],
+        scope,
+      );
+      const decoded = decodeBurstPacket(max);
+      expect(decoded?.kind).toBe("data");
+      if (decoded?.kind === "data") {
+        expect(decoded.frames[0].length).toBe(MAX_FRAME_BYTES);
+      }
+      const over = encodeBurstData(
+        burstID,
+        1,
+        [new Uint8Array(MAX_FRAME_BYTES + 1).fill(0x44)],
+        scope,
+      );
+      expect(decodeBurstPacket(over)).toBeNull();
+    });
+  }
+});
+
+describe("group burst session", () => {
+  const groupID = Uint8Array.from({ length: 16 }, (_, i) => i + 1);
+
+  it("scopes every packet to the group and never broadcasts", async () => {
+    const sealed: Uint8Array[] = [];
+    const { packets, session, feed } = makeSession({
+      groupID,
+      onDmPayload: (p) => sealed.push(p),
+    });
+    await session.startPtt();
+    hold(feed);
+    await session.stopPtt();
+
+    expect(packets).toHaveLength(0);
+    const decoded = sealed.map((p) => decodeBurstPacket(p));
+    expect(decoded[0]?.kind).toBe("start");
+    expect(decoded.at(-1)?.kind).toBe("end");
+    for (const [i, b] of decoded.entries()) {
+      expect(sealed[i][10] & 0x80).toBe(0x80);
+      expect(bytesToHex(b!.groupID!)).toBe(bytesToHex(groupID));
+    }
+    // The 16 extra header bytes still fit the 210-byte budget.
+    for (const p of sealed) expect(p.length).toBeLessThanOrEqual(210);
+  });
+
+  it("retracts a short hold with group-scoped CANCELED packets", async () => {
+    const sealed: Uint8Array[] = [];
+    const { session, feed } = makeSession({
+      groupID,
+      onDmPayload: (p) => sealed.push(p),
+    });
+    await session.startPtt();
+    hold(feed, 1);
+    await session.stopPtt();
+    const last = decodeBurstPacket(sealed.at(-1)!);
+    expect(last?.kind).toBe("canceled");
+    expect(bytesToHex(last!.groupID!)).toBe(bytesToHex(groupID));
+  });
+
+  it("refuses a group burst with nowhere sealed to send it", () => {
+    expect(() => makeSession({ groupID })).toThrow();
+  });
+
+  it("refuses a group ID that is not 16 bytes", () => {
+    expect(() =>
+      makeSession({ groupID: new Uint8Array(8), onDmPayload: () => undefined }),
+    ).toThrow(RangeError);
   });
 });

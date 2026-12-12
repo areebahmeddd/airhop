@@ -1,11 +1,39 @@
 // A small GIF or PNG goes out untouched, and only when its bytes are what its
-// declared type says: the receiver checks the magic bytes and drops a
-// mismatch. Every JPEG and WebP is re-encoded, which is what strips EXIF.
+// declared type says and its header is within bitchat-ios's image bounds: the
+// receiver checks both and drops a file that fails. Every JPEG and WebP is
+// re-encoded, which is what strips EXIF.
 
 import { prepareImageForSend } from "../image-compression";
 
-const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0]);
-const GIF = new TextEncoder().encode("GIF89a\u0000\u0000");
+// A PNG's signature and IHDR, `width` by 64 px. Where the header is read is
+// image-limits.test.ts.
+function png(width: number): Uint8Array {
+  const ihdr = new Uint8Array(25);
+  const view = new DataView(ihdr.buffer);
+  view.setUint32(0, 13);
+  ihdr.set(new TextEncoder().encode("IHDR"), 4);
+  view.setUint32(8, width);
+  view.setUint32(12, 64);
+  return Uint8Array.from([
+    0x89,
+    0x50,
+    0x4e,
+    0x47,
+    0x0d,
+    0x0a,
+    0x1a,
+    0x0a,
+    ...ihdr,
+  ]);
+}
+const PNG = png(64);
+// A 1 x 1 GIF of one frame.
+const GIF = Uint8Array.from([
+  ...new TextEncoder().encode("GIF89a"),
+  ...[1, 0, 1, 0, 0, 0, 0],
+  ...[0x2c, 0, 0, 0, 0, 1, 0, 1, 0, 0],
+  ...[0x02, 0x02, 0x44, 0x01, 0x00, 0x3b],
+]);
 const WEBP = new TextEncoder().encode("RIFF\u0000\u0000\u0000\u0000WEBPVP8 ");
 const mockJpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0]);
 
@@ -150,6 +178,20 @@ describe("prepareImageForSend", () => {
     );
     expect(ready?.uri).toBe("file:///b.png");
     expect(ready?.mimeType).toBe("image/png");
+  });
+
+  // bitchat-ios refuses an image past 4096 px on an edge, however few bytes
+  // it is.
+  it("re-encodes a PNG wider than 4096 px, though it fits the budget", async () => {
+    mockDisk.set("file:///wide.png", png(4097));
+    const ready = await prepareImageForSend(
+      "file:///wide.png",
+      "wide.png",
+      "image/png",
+    );
+    expect(ready?.uri).toBe("file:///rung0.jpg");
+    expect(ready?.mimeType).toBe("image/jpeg");
+    expect(ready?.name).toBe("wide.jpg");
   });
 
   // The encode is what strips the camera's GPS, so a file it cannot open is

@@ -303,6 +303,15 @@ test("BL04 couriered mail from a blocked peer still spends its one-time key", as
   );
   // Long enough for every announce and prekey bundle to land.
   await s.world.advance(10_000);
+  // A bundle is sealed to only once its owner has proven their key in a
+  // session, as it is for anyone alice has talked to.
+  alice.sendDm(bob.peerID, "before the block");
+  const talked = await waitForCoarse(
+    s.world,
+    () => bob.texts(`dm:${alice.peerID}`).includes("before the block"),
+    30_000,
+  );
+  s.check("alice and bob have talked", talked, "precondition");
 
   block(bob, alice.peerID);
   radio.setTopology([["alice", "carrier"]]);
@@ -596,5 +605,62 @@ test("BL07 unblocking a contact blocked from a room hears them on Nostr in their
   );
 
   s.expectNone("process health", noCrashes(cast));
+  s.assert(true);
+});
+
+// The thread menu blocks a Nostr-only sender without forgetPeer, which is a
+// mesh teardown. What is queued for them must not go out anyway.
+test("BL08 blocking a Nostr-only sender drops the mail queued for them", async () => {
+  const s = (scenario = new Scenario({
+    id: "BL08",
+    title: "a block from the thread drops queued mail",
+    seed: 818,
+  }));
+  const relay = new RelayFabric(s.world);
+  const alice = SimDevice.create(s.world, online("alice", 11), relay);
+  s.track(alice);
+  alice.launch();
+  await waitForCoarse(
+    s.world,
+    () => relay.connectionCount("alice") > 0,
+    30_000,
+  );
+
+  const blocked = ed25519.utils.randomSecretKey();
+  const kept = ed25519.utils.randomSecretKey();
+  const blockedHex = deriveGeohashIdentity(
+    deriveGeohashSeed(blocked),
+    CELL,
+  ).pubKeyHex;
+  const keptHex = deriveGeohashIdentity(
+    deriveGeohashSeed(kept),
+    CELL,
+  ).pubKeyHex;
+  const outbox = () =>
+    alice.store("outboxStore").getState() as unknown as {
+      enqueue: (msg: Record<string, unknown>) => unknown;
+      pending: { id: string }[];
+    };
+  for (const [id, hex] of [
+    ["bl08-blocked", blockedHex],
+    ["bl08-kept", keptHex],
+  ]) {
+    outbox().enqueue({
+      id,
+      recipientPeerID: `nostr_${hex}`,
+      channel: `dm:nostr_${hex}`,
+      text: "queued",
+      createdAtMs: Date.now(),
+    });
+  }
+  (alice.store("blockedStore").getState().blockPeer as (id: string) => void)(
+    `nostr_${blockedHex}`,
+  );
+
+  const ids = outbox().pending.map((m) => m.id);
+  s.check("the blocked sender's mail is gone", !ids.includes("bl08-blocked"));
+  s.check("anyone else's is still queued", ids.includes("bl08-kept"));
+
+  s.expectNone("process health", noCrashes([alice]));
   s.assert(true);
 });

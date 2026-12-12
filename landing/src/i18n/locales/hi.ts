@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "होम पर वापस",
   "common.last_updated": "अंतिम अपडेट: {date}",
+  "common.swipe": "देखने के लिए स्वाइप करें",
 
   "nav.aria": "मुख्य",
   "nav.home": "Airhop होम",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "आर्किटेक्चर",
-  "footer.link.blogs": "ब्लॉग",
+  "footer.link.brand": "ब्रांड किट",
   "footer.link.faq": "सामान्य प्रश्न",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -63,22 +64,19 @@ const strings: Strings = {
   "home.about.link.mesh": "Bluetooth Low Energy मेश",
   "home.about.link.wire_protocol": "वायर प्रोटोकॉल",
   "home.about.body.built":
-    "Airhop iOS और Android के लिए एक ओपन-सोर्स ऐप है, जो {mesh} पर निजी पीयर-टू-पीयर मैसेजिंग देता है। यह {bitchat} की नींव पर बना है, उसके {wire_protocol} और सुरक्षा मॉडल का पुनः उपयोग करता है, और फिर उसे ऑफ़लाइन {ecash} भुगतान और ऑफ़लाइन AI के साथ आगे बढ़ाता है। यह बिना किसी इंटरनेट कनेक्टिविटी के काम करता है, और संदेश आसपास के डिवाइसों के बीच अपने आप आगे बढ़ते हैं (घर के भीतर लगभग 30 से 50 मीटर प्रति हॉप, खुले में उससे ज़्यादा), 7 हॉप तक।",
+    "Airhop iOS और Android के लिए एक ओपन-सोर्स ऐप है, जो {mesh} पर निजी पीयर-टू-पीयर मैसेजिंग देता है। यह {bitchat} की नींव पर बना है, उसके {wire_protocol} और सुरक्षा मॉडल का पुनः उपयोग करता है। यह बिना किसी इंटरनेट कनेक्टिविटी के काम करता है, और संदेश आसपास के डिवाइसों के बीच अपने आप आगे बढ़ते हैं (घर के भीतर लगभग 30 से 50 मीटर प्रति हॉप, खुले में उससे ज़्यादा), 7 हॉप तक।",
   "home.about.body.identity":
-    "आपकी पहचान एक {ed25519} की-पेयर है, जो आपके डिवाइस पर बनती है और {ios_keychain} या {android_keystore} में रखी जाती है। कोई खाता नहीं, कोई रजिस्ट्रेशन नहीं, और ऐसा कुछ भी नहीं जो किसी सर्वर को छुए, यानी इसे एक बर्नर ऐप की तरह इस्तेमाल किया जा सकता है, जो हटाने के बाद आपसे जुड़ा कुछ भी पीछे नहीं छोड़ता।",
+    "आपकी पहचान एक {ed25519} की-पेयर है, जो आपके डिवाइस पर बनती है और {ios_keychain} या {android_keystore} में रखी जाती है। कोई खाता नहीं, कोई रजिस्ट्रेशन नहीं, और ऐसा कुछ भी नहीं जो किसी सर्वर को छुए, यानी ऐप हटाने के बाद आपसे जुड़ा कुछ भी पीछे नहीं रहता।",
   "home.about.body.crypto":
-    "हर सत्र प्रमाणित हैंडशेक के लिए {noise} प्रोटोकॉल का उपयोग करता है। Airhop फ़ोनों के बीच लाइव सीधे संदेश {ratchet} एल्गोरिद्म का उपयोग करते हैं, यानी अगर बाद में कोई कुंजी लीक हो भी जाए, तो पहले भेजे गए संदेश नहीं खोले जा सकते। पैनिक वाइप कुछ ही सेकंड में सभी कुंजियाँ और संदेश नष्ट कर देता है।",
+    "हर सत्र प्रमाणित हैंडशेक के लिए {noise} प्रोटोकॉल का उपयोग करता है। लाइव सीधे संदेश {ratchet} एल्गोरिद्म का उपयोग करते हैं, यानी अगर बाद में कोई कुंजी लीक हो भी जाए, तो पहले भेजे गए संदेश नहीं खोले जा सकते। पैनिक वाइप कुछ ही सेकंड में सभी कुंजियाँ और संदेश नष्ट कर देता है।",
   "home.about.body.internet":
     "जब आप और आपका संपर्क Bluetooth की सीमा से बाहर हों, तो {nostr} रिले इंटरनेट पुल का काम करते हैं, और {nip17} शैली के गिफ़्ट-रैप्ड डायरेक्ट मैसेज इस्तेमाल होते हैं, जिससे जब भी आप दोनों ऑनलाइन हों, मेश दुनिया भर तक फैल जाता है। {tor} समर्थन iOS और Android दोनों पर {arti} के ज़रिये उपलब्ध है, और Tor को रोकने वाले नेटवर्कों के लिए {obfs4}, {snowflake} और {webtunnel} ब्रिज भी हैं।",
   "home.about.optional.title": "Airhop में कुछ वैकल्पिक सुविधाएँ हैं जिन्हें आप चालू कर सकते हैं:",
   "home.about.optional.payments.label": "ऑफ़लाइन भुगतान:",
   "home.about.optional.payments.body":
-    "{cashu} प्रोटोकॉल का उपयोग करके मेश पर भुगतान भेजें और प्राप्त करें (केवल Bitcoin)।",
-  "home.about.optional.ai.label": "ऑफ़लाइन AI:",
-  "home.about.optional.ai.body":
-    "डिवाइस पर चलने वाला एक छोटा AI सहायक, जो ज़रूरी सवालों के जवाब दे सकता है। सारी प्रोसेसिंग और डेटा आपके डिवाइस पर ही रहते हैं।",
+    "{cashu} {ecash} प्रोटोकॉल का उपयोग करके मेश पर भुगतान भेजें और प्राप्त करें।",
   "home.about.body.compatible":
-    "Airhop प्रोटोकॉल स्तर पर bitchat के साथ संगत है। एक ही मेश पर मौजूद Airhop डिवाइस और bitchat डिवाइस एक-दूसरे को अपने आप खोज लेते हैं और बिना किसी कॉन्फ़िगरेशन के संदेश और डायरेक्ट मैसेज साझा कर सकते हैं।",
+    "Airhop प्रोटोकॉल स्तर पर bitchat के साथ संगत है। एक ही मेश पर मौजूद Airhop डिवाइस और bitchat डिवाइस एक-दूसरे को अपने आप खोज लेते हैं और बिना किसी कॉन्फ़िगरेशन के संदेश साझा कर सकते हैं।",
 
   "home.situations.eyebrow": "कब ज़रूरत पड़ती है",
   "home.situations.title": "उस दिन के लिए जब नेटवर्क बैठ जाए।",
@@ -90,11 +88,9 @@ const strings: Strings = {
   "home.situations.offgrid.label": "नेटवर्क से बाहर",
   "home.situations.offgrid.line": "पगडंडी पर दूसरा दिन। सिग्नल की आख़िरी लकीर कल ही गायब हो गई।",
   "home.situations.protest.label": "प्रदर्शन",
-  "home.situations.protest.line":
-    "पर्चे पर छपा एक QR कोड मार्च के लिए एन्क्रिप्टेड चैनल खोल देता है।",
+  "home.situations.protest.line": "पर्चे पर छपा एक QR कोड मार्च के लिए एन्क्रिप्टेड चैनल खोल देता है।",
   "home.situations.festival.label": "उत्सव",
-  "home.situations.festival.line":
-    "मैदान में सिग्नल नहीं है। संदेश अजनबियों के फ़ोन से होकर आगे बढ़ते हैं।",
+  "home.situations.festival.line": "मैदान में सिग्नल नहीं है। संदेश अजनबियों के फ़ोन से होकर आगे बढ़ते हैं।",
 
   "home.showcase.eyebrow": "ऐप देखें",
   "home.showcase.title": "एक आम मैसेंजर, बिना नेटवर्क के।",
@@ -106,8 +102,7 @@ const strings: Strings = {
   "home.showcase.mesh.alt":
     "Airhop ऐप की मेश स्क्रीन, जिसमें आसपास के चार पीयर सिग्नल की ताक़त के अनुसार रडार पर दिखाए गए हैं।",
   "home.showcase.chats.title": "चैट",
-  "home.showcase.chats.caption":
-    "आम बातचीत। जो फ़ोन हर संदेश को आगे बढ़ाते हैं, वे उसे खोल नहीं सकते।",
+  "home.showcase.chats.caption": "आम बातचीत। जो फ़ोन हर संदेश को आगे बढ़ाते हैं, वे उसे खोल नहीं सकते।",
   "home.showcase.chats.alt":
     "बिजली कटौती के दौरान Airhop में एक डायरेक्ट मैसेज बातचीत, जो तीन फ़ोन के ज़रिये आगे बढ़ी।",
   "home.showcase.channels.title": "चैनल",
@@ -141,7 +136,6 @@ const strings: Strings = {
   "home.how.reach.title": "और दूर तक",
   "home.how.reach.line":
     "जब इंटरनेट हो, Nostr रिले उसी बातचीत को और दूर तक ले जाते हैं, चाहें तो Tor के ज़रिये।",
-  "home.how.swipe": "देखने के लिए स्वाइप करें",
   "home.how.diagram": "BLE मेश · स्थानीय पीयर-टू-पीयर नेटवर्क",
   "home.how.legend.node": "BLE मेश नोड (ऑफ़लाइन)",
   "home.how.legend.relay": "मल्टी-हॉप रिले (Noise XX एन्क्रिप्टेड)",
@@ -159,20 +153,20 @@ const strings: Strings = {
     "चैट, पहचान, नेटवर्किंग और पैसा। सब कुछ इस तरह बना है कि बिना सिग्नल, बिना खाते और बीच में कुछ भी हुए बिना चले।",
 
   "home.features.messaging.title": "मैसेजिंग",
-  "home.features.messaging.summary":
-    "वह सब कुछ जो एक मैसेंजर में होता है, पीछे शून्य ढाँचे के साथ।",
+  "home.features.messaging.summary": "वह सब कुछ जो एक मैसेंजर में होता है, पीछे शून्य ढाँचे के साथ।",
   "home.features.messaging.dms.name": "निजी डायरेक्ट मैसेज",
   "home.features.messaging.dms.line": "एंड-टू-एंड एन्क्रिप्टेड, डिलीवरी और रीड रसीद के साथ।",
   "home.features.messaging.location.name": "स्थान आधारित चैनल",
-  "home.features.messaging.location.line":
-    "किसी जगह से जुड़े कमरे, एक ब्लॉक से लेकर पूरे क्षेत्र तक।",
+  "home.features.messaging.location.line": "किसी जगह से जुड़े कमरे, एक ब्लॉक से लेकर पूरे क्षेत्र तक।",
   "home.features.messaging.groups.name": "निजी चैनल और समूह",
-  "home.features.messaging.groups.line": "कमरे के लिए आमंत्रण लिंक, या 16 तक की हस्ताक्षरित सूची।",
+  "home.features.messaging.groups.line": "कमरे के लिए आमंत्रण लिंक, या 64 तक की हस्ताक्षरित सूची।",
   "home.features.messaging.board.name": "सूचना पट्ट",
   "home.features.messaging.board.line": "किसी इलाक़े पर सात दिन तक टँगी रहने वाली सूचनाएँ।",
   "home.features.messaging.voice.name": "लाइव आवाज़ और वीडियो",
   "home.features.messaging.voice.line":
     "माइक दबाकर बात करें, या कैमरे से लाइव जाएँ, सीमा के भीतर किसी के भी लिए।",
+  "home.features.messaging.ring.name": "घंटी बजाएँ",
+  "home.features.messaging.ring.line": "पास के किसी संपर्क का फ़ोन बजाएँ, ताकि वे अपने संदेश देखें।",
   "home.features.messaging.notes.name": "वॉइस नोट",
   "home.features.messaging.notes.line": "रिकॉर्ड किया गया ऑडियो, रास्ता टाइप करने से तेज़।",
   "home.features.messaging.files.name": "फ़ोटो, वीडियो और फ़ाइलें",
@@ -192,56 +186,49 @@ const strings: Strings = {
   "home.features.identity.forward.name": "फ़ॉरवर्ड सीक्रेसी",
   "home.features.identity.forward.line": "लीक हुई कुंजी पुराने संदेश नहीं खोल सकती।",
   "home.features.identity.move.name": "नए फ़ोन पर ले जाएँ",
-  "home.features.identity.move.line":
-    "चैट और वॉलेट साथ जाते हैं, फिर पुराना फ़ोन ख़ुद को मिटा देता है।",
+  "home.features.identity.move.line": "चैट और वॉलेट साथ जाते हैं, फिर पुराना फ़ोन ख़ुद को मिटा देता है।",
   "home.features.identity.panic.name": "पैनिक वाइप",
   "home.features.identity.panic.line": "हर कुंजी और संदेश कुछ ही सेकंड में नष्ट।",
 
   "home.features.networking.title": "नेटवर्किंग",
   "home.features.networking.summary": "फ़ोन ही नेटवर्क हैं।",
   "home.features.networking.mesh.name": "Bluetooth मेश",
-  "home.features.networking.mesh.line":
-    "न इंटरनेट, न राउटर, उन्हीं फ़ोनों पर जो लोगों के पास पहले से हैं।",
+  "home.features.networking.mesh.line": "न इंटरनेट, न राउटर, उन्हीं फ़ोनों पर जो लोगों के पास पहले से हैं।",
   "home.features.networking.lan.name": "लोकल नेटवर्क",
   "home.features.networking.lan.line": "साझा Wi-Fi या हॉटस्पॉट, iPhone और Android साथ-साथ।",
   "home.features.networking.hops.name": "मल्टी-हॉप रिले",
   "home.features.networking.hops.line": "हर फ़ोन संदेश आगे बढ़ाता है, सात हॉप तक।",
   "home.features.networking.bridge.name": "मेश पुल",
   "home.features.networking.bridge.line":
-    "आपकी सार्वजनिक चैट को सीमा से बाहर मौजूद पास की भीड़ से जोड़ता है।",
+    "आपकी सार्वजनिक चैट को इंटरनेट के ज़रिए सीमा से बाहर की भीड़ से जोड़ता है।",
   "home.features.networking.wifi.name": "Wi-Fi फ़ास्ट पाथ",
   "home.features.networking.wifi.line": "दो Android या दो iPhone के बीच तेज़ ट्रांसफ़र।",
   "home.features.networking.bitchat.name": "bitchat के साथ संगत",
-  "home.features.networking.bitchat.line":
-    "दोनों ऐप बिना किसी सेटअप के एक ही मेश से जुड़ जाते हैं।",
+  "home.features.networking.bitchat.line": "दोनों ऐप बिना किसी सेटअप के एक ही मेश से जुड़ जाते हैं।",
 
   "home.features.internet.title": "इंटरनेट",
   "home.features.internet.summary": "एक विस्तार, कभी शर्त नहीं।",
   "home.features.internet.nostr.name": "Nostr फ़ॉलबैक",
-  "home.features.internet.nostr.line":
-    "डायरेक्ट मैसेज और स्थान चैनल रेडियो सीमा से आगे भी चलते रहते हैं।",
+  "home.features.internet.nostr.line": "डायरेक्ट मैसेज और स्थान चैनल रेडियो सीमा से आगे भी चलते रहते हैं।",
   "home.features.internet.relays.name": "जियो-रिले खोज",
-  "home.features.internet.relays.line":
-    "300 से ज़्यादा स्वतंत्र सार्वजनिक रिले, उनमें से कोई हमारा नहीं।",
+  "home.features.internet.relays.line": "300 से ज़्यादा स्वतंत्र सार्वजनिक रिले, उनमें से कोई हमारा नहीं।",
   "home.features.internet.gateway.name": "इंटरनेट गेटवे",
   "home.features.internet.gateway.line":
     "अपना कनेक्शन उधार दें ताकि पास का ऑफ़लाइन फ़ोन स्थान चैनलों तक पहुँच सके।",
   "home.features.internet.tor.name": "Tor एकीकरण",
-  "home.features.internet.tor.line":
-    "दोनों प्लेटफ़ॉर्म पर रूट किया गया, ताकि रिले आपका IP कभी न देखें।",
+  "home.features.internet.tor.line": "दोनों प्लेटफ़ॉर्म पर रूट किया गया, ताकि रिले आपका IP कभी न देखें।",
 
   "home.features.optional.title": "वैकल्पिक",
   "home.features.optional.summary": "डिफ़ॉल्ट रूप से बंद। जब चाहें, चालू।",
   "home.features.optional.cashu.name": "Cashu ecash",
-  "home.features.optional.cashu.line":
-    "अपने बगल वाले व्यक्ति को भुगतान करें, जबकि कोई फ़ोन ऑनलाइन न हो।",
+  "home.features.optional.cashu.line": "अपने बगल वाले व्यक्ति को भुगतान करें, जबकि कोई फ़ोन ऑनलाइन न हो।",
   "home.features.optional.lightning.name": "Lightning",
-  "home.features.optional.lightning.line":
-    "Lightning नेटवर्क पर bitcoin में टॉप अप या कैश आउट करें।",
-  "home.features.optional.ai.name": "लोकल AI",
-  "home.features.optional.ai.line": "डिवाइस पर ही जवाब, फ़ोन से कुछ बाहर नहीं जाता।",
-  "home.features.optional.social.name": "सोशल पुल",
-  "home.features.optional.social.line": "उसी पहचान से Bluesky और Mastodon।",
+  "home.features.optional.lightning.line": "Lightning नेटवर्क पर bitcoin में टॉप अप या कैश आउट करें।",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "किसी Nostr संपर्क को भुगतान करें, उनकी कुंजी से लॉक करके ताकि केवल वही खर्च कर सकें।",
+  "home.features.optional.recovery.name": "वॉलेट रिकवरी",
+  "home.features.optional.recovery.line": "बारह शब्द नए फ़ोन पर आपका बैलेंस फिर से बना देते हैं।",
 
   "home.compare.eyebrow": "तुलना में कहाँ",
   "home.compare.title": "ऑफ़लाइन, बिना अतिरिक्त हार्डवेयर के, और खुला।",
@@ -273,20 +260,17 @@ const strings: Strings = {
     "{headline} सारा कोड व्यक्तिगत रूप से देखा जाता है और रिलीज़ से पहले एक {review} से गुज़रता है, और जो क्रिप्टोग्राफ़िक लाइब्रेरी यह इस्तेमाल करता है उसका Cure53 ऑडिट हो चुका है, पर यह ऐप के औपचारिक ऑडिट की जगह नहीं ले सकता। एक ऑडिट {version} के लिए तय है। तब तक संवेदनशील कामों के लिए इस पर निर्भर न रहें।",
   "home.explore.audit.link.review": "सुरक्षा समीक्षा एजेंट",
   "home.explore.source.title": "सोर्स कोड",
-  "home.explore.source.desc":
-    "सब कुछ GitHub पर MIT के तहत। इशू, पुल रिक्वेस्ट और चर्चाएँ खुली हैं।",
+  "home.explore.source.desc": "सब कुछ GitHub पर MIT के तहत। इशू, पुल रिक्वेस्ट और चर्चाएँ खुली हैं।",
   "home.explore.protocol.title": "प्रोटोकॉल स्पेसिफ़िकेशन",
   "home.explore.protocol.desc": "सटीक वायर फ़ॉर्मैट, BLE UUID और स्थिरांक, bitchat के साथ साझा।",
   "home.explore.architecture.title": "आर्किटेक्चर",
-  "home.explore.architecture.desc":
-    "पूरा तकनीकी विवरण, भेजें दबाने से लेकर रेडियो पर जाते बाइट तक।",
+  "home.explore.architecture.desc": "पूरा तकनीकी विवरण, भेजें दबाने से लेकर रेडियो पर जाते बाइट तक।",
   "home.explore.roadmap.title": "रोडमैप",
   "home.explore.roadmap.desc": "v0.5.0 से v2.0.0 तक के संस्करण लक्ष्य, प्रस्तावित ऑडिट सहित।",
   "home.explore.vision.title": "दृष्टि",
   "home.explore.vision.desc": "Airhop क्यों है, और वे सिद्धांत जो दबाव में भी नहीं बदलते।",
   "home.explore.brand.title": "ब्रांड किट",
-  "home.explore.brand.desc":
-    "पिक्सेल पक्षी, रंग और टाइपोग्राफ़ी टोकन, प्रेस सामग्री और तैयार टेक्स्ट।",
+  "home.explore.brand.desc": "पिक्सेल पक्षी, रंग और टाइपोग्राफ़ी टोकन, प्रेस सामग्री और तैयार टेक्स्ट।",
 
   "home.contribute.eyebrow": "इस प्रोजेक्ट का साथ दें",
   "home.contribute.title": "स्वतंत्र, और सबके सामने।",
@@ -312,10 +296,6 @@ const strings: Strings = {
   "page.faq.contact":
     "जिन सवालों के जवाब यहाँ नहीं हैं, उन्हें {email} पर भेजा जा सकता है या {github} पर चर्चा खोलकर उठाया जा सकता है।",
 
-  "page.blogs.eyebrow": "ब्लॉग",
-  "page.blogs.title": "जल्द आ रहा है",
-  "page.blogs.body": "मेश नेटवर्किंग, गोपनीयता और ऑफ़लाइन-फ़र्स्ट सॉफ़्टवेयर पर लेख।",
-
   "page.brand.eyebrow": "ब्रांड",
   "page.brand.title": "ब्रांड किट",
   "page.brand.meta":
@@ -338,20 +318,16 @@ const strings: Strings = {
 
   "seo.architecture.title": "आर्किटेक्चर — Airhop",
   "seo.architecture.description":
-    "Airhop ऊपर से नीचे तक कैसे काम करता है: पहचान, ट्रांसपोर्ट चयन, Bluetooth मेश, एन्क्रिप्शन, इंटरनेट परत, Tor, ऑफ़लाइन ecash, डिवाइस पर AI, और bitchat के साथ संगत वायर फ़ॉर्मैट।",
+    "Airhop ऊपर से नीचे तक कैसे काम करता है: पहचान, ट्रांसपोर्ट चयन, Bluetooth मेश, एन्क्रिप्शन, इंटरनेट परत, Tor, ऑफ़लाइन ecash, और bitchat के साथ संगत वायर फ़ॉर्मैट।",
   "seo.architecture.breadcrumb": "आर्किटेक्चर",
   "seo.architecture.headline": "Airhop आर्किटेक्चर",
   "seo.architecture.summary":
-    "Airhop का पूरा तकनीकी विवरण: पहचान, ट्रांसपोर्ट, Bluetooth मेश, एन्क्रिप्शन, Nostr इंटरनेट परत, Tor, Cashu वॉलेट, डिवाइस पर AI सहायक, और वायर फ़ॉर्मैट।",
+    "Airhop का पूरा तकनीकी विवरण: पहचान, ट्रांसपोर्ट, Bluetooth मेश, एन्क्रिप्शन, Nostr इंटरनेट परत, Tor, Cashu वॉलेट, और वायर फ़ॉर्मैट।",
 
   "seo.faq.title": "अक्सर पूछे जाने वाले प्रश्न — Airhop",
   "seo.faq.description":
     "Airhop की Bluetooth मेश मैसेजिंग, एन्क्रिप्शन, ऑफ़लाइन भुगतान, Nostr इंटरनेट परत और bitchat संगतता के बारे में जवाब।",
   "seo.faq.breadcrumb": "सामान्य प्रश्न",
-
-  "seo.blogs.title": "ब्लॉग — Airhop",
-  "seo.blogs.description": "मेश नेटवर्किंग, गोपनीयता और ऑफ़लाइन-फ़र्स्ट सॉफ़्टवेयर पर लेख।",
-  "seo.blogs.breadcrumb": "ब्लॉग",
 
   "seo.brand.title": "ब्रांड किट — Airhop",
   "seo.brand.description":

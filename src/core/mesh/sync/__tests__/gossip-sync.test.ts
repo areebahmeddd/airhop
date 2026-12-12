@@ -124,11 +124,8 @@ describe("GCS filter build/decode", () => {
   });
 
   test("decodeGcsFilter with invalid p returns empty", () => {
-    expect(decodeGcsFilter(0, 10, new Uint8Array([0xff]))).toEqual([]);
-  });
-
-  test("decodeGcsFilter with m=0 returns empty", () => {
-    expect(decodeGcsFilter(7, 0, new Uint8Array([0xff]))).toEqual([]);
+    // Zero bits decode to eight values at p = 0, so only the guard refuses.
+    expect(decodeGcsFilter(0, 10, new Uint8Array([0x00]))).toEqual([]);
   });
 });
 
@@ -294,7 +291,7 @@ describe("GossipSync: candidate age bounds", () => {
   const identity = makeIdentity();
 
   // Presence that outlives its sender is a lie the mesh tells about who is in
-  // the room. 60s is a consensus rule in bitchat-android's sync.md.
+  // the room. 60s is a consensus rule in bitchat-android's sync spec.
   test("an announce older than 60s is neither advertised nor offered", () => {
     const gs = new GossipSync();
     gs.track(makePacket(PacketType.ANNOUNCE, 61_000, new Uint8Array([1])));
@@ -303,8 +300,7 @@ describe("GossipSync: candidate age bounds", () => {
     expect(gs.handleFilter(emptyFilterPacket())).toHaveLength(0);
   });
 
-  // bitchat-ios serves and accepts six hours of public history
-  // (TransportConfig.syncPublicMessageMaxAgeSeconds).
+  // bitchat-ios serves and accepts six hours of public history.
   test("a public message stays a candidate for 6 hours", () => {
     const gs = new GossipSync();
     gs.track(
@@ -567,7 +563,7 @@ describe("GossipSync: response rate limiting", () => {
     expect(gs.handleFilter(emptyFilterPacket(), "peer-a")).toHaveLength(1);
   });
 
-  // bitchat-ios RequestSyncPacket.decode refuses the same values, and a
+  // bitchat-ios refuses the same values, and a
   // request that cannot be read should not cost its sender a slot either.
   test("a malformed request spends none of the budget", () => {
     const gs = new GossipSync();

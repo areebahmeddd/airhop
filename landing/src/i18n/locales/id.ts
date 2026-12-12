@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Kembali ke beranda",
   "common.last_updated": "Terakhir diperbarui: {date}",
+  "common.swipe": "geser untuk menjelajah",
 
   "nav.aria": "Utama",
   "nav.home": "Beranda Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Arsitektur",
-  "footer.link.blogs": "Blog",
+  "footer.link.brand": "Kit Merek",
   "footer.link.faq": "Tanya jawab",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -63,22 +64,19 @@ const strings: Strings = {
   "home.about.link.mesh": "mesh Bluetooth Low Energy",
   "home.about.link.wire_protocol": "protokol transmisi",
   "home.about.body.built":
-    "Airhop adalah aplikasi sumber terbuka untuk iOS dan Android untuk perpesanan privat antarperangkat lewat {mesh}. Aplikasi ini dibangun di atas fondasi {bitchat}, memakai ulang {wire_protocol} dan model keamanannya, lalu memperluasnya dengan pembayaran {ecash} luring dan AI luring. Aplikasi ini bekerja tanpa koneksi internet sama sekali, dan pesan diteruskan otomatis melalui perangkat di sekitar (sekitar 30 sampai 50 meter per lompatan di dalam ruangan, lebih jauh di ruang terbuka), hingga 7 lompatan.",
+    "Airhop adalah aplikasi sumber terbuka untuk iOS dan Android untuk perpesanan privat antarperangkat lewat {mesh}. Aplikasi ini dibangun di atas fondasi {bitchat}, memakai ulang {wire_protocol} dan model keamanannya. Aplikasi ini bekerja tanpa koneksi internet sama sekali, dan pesan diteruskan otomatis melalui perangkat di sekitar (sekitar 30 sampai 50 meter per lompatan di dalam ruangan, lebih jauh di ruang terbuka), hingga 7 lompatan.",
   "home.about.body.identity":
-    "Identitas Anda adalah pasangan kunci {ed25519} yang dibuat di perangkat Anda dan disimpan di {ios_keychain} atau {android_keystore}. Tidak ada akun, tidak ada pendaftaran, dan tidak ada yang menyentuh server mana pun, artinya aplikasi ini bisa dipakai sebagai aplikasi sekali pakai yang tidak meninggalkan apa pun yang mengarah kembali ke Anda setelah dihapus.",
+    "Identitas Anda adalah pasangan kunci {ed25519} yang dibuat di perangkat Anda dan disimpan di {ios_keychain} atau {android_keystore}. Tidak ada akun, tidak ada pendaftaran, dan tidak ada yang menyentuh server mana pun, artinya setelah aplikasi dihapus, tidak ada yang tersisa yang mengarah kembali ke Anda.",
   "home.about.body.crypto":
-    "Setiap sesi memakai protokol {noise} untuk handshake terautentikasi. Pesan langsung live antar ponsel Airhop memakai algoritme {ratchet}, artinya kunci yang bocor di kemudian hari tidak bisa membuka pesan yang sudah terkirim. Hapus darurat memusnahkan semua kunci dan pesan dalam hitungan detik.",
+    "Setiap sesi memakai protokol {noise} untuk handshake terautentikasi. Pesan langsung live memakai algoritme {ratchet}, artinya kunci yang bocor di kemudian hari tidak bisa membuka pesan yang sudah terkirim. Hapus darurat memusnahkan semua kunci dan pesan dalam hitungan detik.",
   "home.about.body.internet":
     "Ketika Anda dan kontak berada di luar jangkauan Bluetooth, relai {nostr} berfungsi sebagai jembatan lewat internet, memakai pesan langsung terbungkus berformat {nip17}, sehingga mesh meluas ke seluruh dunia selama kalian berdua daring. Dukungan {tor} tersedia di iOS dan Android, lewat {arti}, dengan bridge {obfs4}, {snowflake}, dan {webtunnel} untuk jaringan yang memblokir Tor.",
   "home.about.optional.title": "Airhop punya fitur opsional yang bisa Anda aktifkan:",
   "home.about.optional.payments.label": "Pembayaran luring:",
   "home.about.optional.payments.body":
-    "Kirim dan terima pembayaran lewat mesh memakai protokol {cashu} (hanya Bitcoin).",
-  "home.about.optional.ai.label": "AI luring:",
-  "home.about.optional.ai.body":
-    "Asisten AI kecil di perangkat yang bisa menjawab pertanyaan penting. Seluruh pemrosesan dan datanya tetap di perangkat Anda.",
+    "Kirim dan terima pembayaran lewat mesh memakai protokol {cashu} {ecash}.",
   "home.about.body.compatible":
-    "Airhop kompatibel di tingkat protokol dengan bitchat. Perangkat Airhop dan perangkat bitchat pada mesh yang sama saling menemukan secara otomatis dan bisa bertukar pesan serta pesan langsung tanpa konfigurasi apa pun.",
+    "Airhop kompatibel di tingkat protokol dengan bitchat. Perangkat Airhop dan perangkat bitchat pada mesh yang sama saling menemukan secara otomatis dan bisa bertukar pesan tanpa konfigurasi apa pun.",
 
   "home.situations.eyebrow": "Kapan Anda membutuhkannya",
   "home.situations.title": "Untuk hari ketika jaringan tumbang.",
@@ -140,7 +138,6 @@ const strings: Strings = {
   "home.how.reach.title": "Menjangkau lebih jauh",
   "home.how.reach.line":
     "Ketika ada internet, relai Nostr membawa percakapan yang sama lebih jauh, opsional lewat Tor.",
-  "home.how.swipe": "geser untuk menjelajah",
   "home.how.diagram": "Mesh BLE · jaringan lokal antarperangkat",
   "home.how.legend.node": "Simpul mesh BLE (luring)",
   "home.how.legend.relay": "Penerusan banyak lompatan (terenkripsi Noise XX)",
@@ -168,13 +165,16 @@ const strings: Strings = {
     "Ruang yang terikat pada satu tempat, dari satu blok sampai satu wilayah.",
   "home.features.messaging.groups.name": "Kanal dan grup privat",
   "home.features.messaging.groups.line":
-    "Tautan undangan untuk sebuah ruang, atau daftar bertanda tangan hingga 16 orang.",
+    "Tautan undangan untuk sebuah ruang, atau daftar bertanda tangan hingga 64 orang.",
   "home.features.messaging.board.name": "Papan pengumuman",
   "home.features.messaging.board.line":
     "Pengumuman yang tersemat pada suatu area hingga tujuh hari.",
   "home.features.messaging.voice.name": "Suara dan video langsung",
   "home.features.messaging.voice.line":
     "Tahan mikrofon untuk bicara, atau siaran langsung dari kamera, ke siapa pun dalam jangkauan.",
+  "home.features.messaging.ring.name": "Bunyikan bel",
+  "home.features.messaging.ring.line":
+    "Bunyikan ponsel kontak di dekat Anda agar dia memeriksa pesannya.",
   "home.features.messaging.notes.name": "Pesan suara",
   "home.features.messaging.notes.line":
     "Audio terekam, lebih cepat daripada mengetik petunjuk arah.",
@@ -212,7 +212,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "Setiap ponsel meneruskan pesan, hingga tujuh hop.",
   "home.features.networking.bridge.name": "Jembatan mesh",
   "home.features.networking.bridge.line":
-    "Menghubungkan obrolan publik Anda dengan kerumunan di dekatnya yang di luar jangkauan.",
+    "Menghubungkan obrolan publik Anda dengan kerumunan di luar jangkauan lewat internet.",
   "home.features.networking.wifi.name": "Jalur cepat Wi-Fi",
   "home.features.networking.wifi.line": "Transfer lebih cepat antara dua Android atau dua iPhone.",
   "home.features.networking.bitchat.name": "Kompatibel dengan bitchat",
@@ -241,10 +241,11 @@ const strings: Strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
     "Isi ulang atau cairkan dalam bitcoin lewat jaringan Lightning.",
-  "home.features.optional.ai.name": "AI lokal",
-  "home.features.optional.ai.line": "Jawaban di perangkat, tidak ada yang keluar dari ponsel.",
-  "home.features.optional.social.name": "Jembatan sosial",
-  "home.features.optional.social.line": "Bluesky dan Mastodon dengan identitas yang sama.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Bayar kontak Nostr, terkunci ke kuncinya sehingga hanya dia yang bisa membelanjakannya.",
+  "home.features.optional.recovery.name": "Pemulihan dompet",
+  "home.features.optional.recovery.line": "Dua belas kata memulihkan saldo Anda di ponsel baru.",
 
   "home.compare.eyebrow": "Perbandingannya",
   "home.compare.title": "Luring, tanpa perangkat keras tambahan, dan terbuka.",
@@ -317,10 +318,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Pertanyaan yang belum terjawab di sini bisa dikirim ke {email} atau diajukan dengan membuka diskusi di {github}.",
 
-  "page.blogs.eyebrow": "Blog",
-  "page.blogs.title": "Segera hadir",
-  "page.blogs.body": "Tulisan tentang jaringan mesh, privasi, dan perangkat lunak offline-first.",
-
   "page.brand.eyebrow": "Merek",
   "page.brand.title": "Kit Merek",
   "page.brand.meta":
@@ -343,21 +340,16 @@ const strings: Strings = {
 
   "seo.architecture.title": "Arsitektur — Airhop",
   "seo.architecture.description":
-    "Cara kerja Airhop dari atas ke bawah: identitas, pemilihan transport, mesh Bluetooth, enkripsi, lapisan internet, Tor, ecash luring, AI di perangkat, dan format transmisi yang kompatibel dengan bitchat.",
+    "Cara kerja Airhop dari atas ke bawah: identitas, pemilihan transport, mesh Bluetooth, enkripsi, lapisan internet, Tor, ecash luring, dan format transmisi yang kompatibel dengan bitchat.",
   "seo.architecture.breadcrumb": "Arsitektur",
   "seo.architecture.headline": "Arsitektur Airhop",
   "seo.architecture.summary":
-    "Uraian teknis lengkap Airhop: identitas, transport, mesh Bluetooth, enkripsi, lapisan internet Nostr, Tor, dompet Cashu, asisten AI di perangkat, dan format transmisi.",
+    "Uraian teknis lengkap Airhop: identitas, transport, mesh Bluetooth, enkripsi, lapisan internet Nostr, Tor, dompet Cashu, dan format transmisi.",
 
   "seo.faq.title": "Pertanyaan yang Sering Diajukan — Airhop",
   "seo.faq.description":
     "Jawaban seputar perpesanan mesh Bluetooth Airhop, enkripsi, pembayaran luring, lapisan internet Nostr, dan kompatibilitas dengan bitchat.",
   "seo.faq.breadcrumb": "Tanya jawab",
-
-  "seo.blogs.title": "Blog — Airhop",
-  "seo.blogs.description":
-    "Tulisan tentang jaringan mesh, privasi, dan perangkat lunak offline-first.",
-  "seo.blogs.breadcrumb": "Blog",
 
   "seo.brand.title": "Kit Merek — Airhop",
   "seo.brand.description":

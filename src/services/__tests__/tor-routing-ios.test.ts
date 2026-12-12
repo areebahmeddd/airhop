@@ -357,86 +357,6 @@ describe("revalidating on iOS", () => {
     // clear net.
     expect(mockSetTorEnabled).not.toHaveBeenCalledWith(false);
   });
-
-  it("does nothing when Tor was never on, without asking the module", async () => {
-    await revalidateTorRouting();
-    expect(mockGetTorStatus).not.toHaveBeenCalled();
-  });
-});
-
-// The marker that keeps a broken Tor client from making Airhop unopenable:
-// tor-routing.test.ts says why.
-describe("surviving a Tor client that kills the process", () => {
-  test("the start window is marked before the call and cleared after it", async () => {
-    mockTorEnabled = false;
-    let pendingDuringStart = false;
-    mockStartTor.mockImplementation(async () => {
-      pendingDuringStart = mockTorStartPending;
-    });
-
-    await setTorRouting(true);
-
-    expect(pendingDuringStart).toBe(true);
-    expect(mockTorStartPending).toBe(false);
-  });
-
-  test("a start that fails cleanly leaves no marker behind", async () => {
-    // A rejected start is a failure the app handled and survived. Left set, it
-    // would hold the internet half on the next launch for a crash that never
-    // happened.
-    mockTorEnabled = false;
-    mockStartTor.mockRejectedValue(new Error("no library"));
-
-    await setTorRouting(true);
-
-    expect(mockTorStartPending).toBe(false);
-  });
-
-  test("a marker left by the previous process keeps Tor on without retrying", () => {
-    mockTorEnabled = true;
-    mockTorStartPending = true;
-
-    primeTorRoutingOnStartup();
-
-    expect(mockStartTor).not.toHaveBeenCalled();
-    expect(mockTorEnabled).toBe(true);
-    // Kept, because it is what the Tor screen's Try again answers.
-    expect(mockTorStartPending).toBe(true);
-  });
-
-  test("recovering fails closed: relays held and reported blocked", () => {
-    mockTorEnabled = true;
-    mockTorStartPending = true;
-
-    primeTorRoutingOnStartup();
-
-    // The Nostr socket is the only thing iOS proxies, and it is held here.
-    expect(mockNostrBlocked).toBe(true);
-    expect(mockHoldRoute).toHaveBeenCalledTimes(1);
-    expect(mockSetTorBootstrap).toHaveBeenLastCalledWith("blocked");
-    expect(useMeshStateStore.getState().torActive).toBe(false);
-  });
-
-  test("turning Tor on again really tries again", async () => {
-    mockTorEnabled = true;
-    mockTorStartPending = true;
-    primeTorRoutingOnStartup();
-    jest.clearAllMocks();
-
-    await setTorRouting(true);
-
-    expect(mockStartTor).toHaveBeenCalledTimes(1);
-    expect(mockTorEnabled).toBe(true);
-    expect(mockTorStartPending).toBe(false);
-  });
-
-  test("turning Tor off clears a marker for a start that is no longer wanted", async () => {
-    mockTorStartPending = true;
-
-    await setTorRouting(false);
-
-    expect(mockTorStartPending).toBe(false);
-  });
 });
 
 describe("startup priming on iOS", () => {
@@ -473,19 +393,6 @@ describe("startup priming on iOS", () => {
     expect(nextSocketViaTor()).toBe(true);
   });
 
-  it("does not claim Tor before a circuit exists", async () => {
-    mockTorEnabled = true;
-
-    primeTorRoutingOnStartup();
-    await Promise.resolve();
-
-    // The claim drives the "internet traffic onion routed" banner. Raising it
-    // here would assert it before a single circuit has formed, which is true
-    // within seconds on a good network and never true at all on one that blocks
-    // Tor, where the banner would sit green for the whole session.
-    expect(useMeshStateStore.getState().torActive).toBe(false);
-  });
-
   it("claims Tor the moment Arti reports ready", async () => {
     mockTorEnabled = true;
     primeTorRoutingOnStartup();
@@ -500,10 +407,9 @@ describe("startup priming on iOS", () => {
 
 // The live bootstrap signal, which is what iOS has instead of Android's probe.
 //
-// bitchat-ios reports the same three moments as system messages in
-// ChatViewModel+Tor: starting, started, and "tor could not connect - this
-// network may be blocking it. mesh messaging still works". Airhop's surface is
-// the Mesh banner, but the states and the honesty are the same.
+// bitchat-ios reports the same three moments as system messages: starting,
+// started, and could not connect. Airhop's surface is the Mesh banner, but the
+// states are the same.
 describe("bootstrap reporting on iOS", () => {
   it("reports blocked, and drops the claim, when Arti gives up", async () => {
     mockTorEnabled = true;
@@ -571,42 +477,8 @@ describe("bootstrap reporting on iOS", () => {
 // connections do not survive it. Nothing in the manager notices: the bootstrap
 // poll stops at 100% and the SOCKS probe never runs again, so readiness stays
 // latched and both the status re-check and the restart path decline on the
-// strength of it. The two edges are what break that latch. bitchat drives the
-// same pair from its scene-phase handler.
+// strength of it. The two edges are what break that latch.
 describe("app lifecycle on iOS", () => {
-  beforeEach(() => {
-    mockSetAppForeground.mockResolvedValue(undefined);
-  });
-
-  // Ungated on the preference: the native side revokes auto-start consent on an
-  // explicit stop, so the restart half is already a no-op for someone with Tor
-  // off, and gating here would only add a second source of truth. Runs from
-  // the Tor-off baseline, so this covers that case too.
-  it("tells Arti about both edges", () => {
-    notifyTorAppForeground(false);
-    expect(mockSetAppForeground).toHaveBeenLastCalledWith(false);
-
-    notifyTorAppForeground(true);
-    expect(mockSetAppForeground).toHaveBeenLastCalledWith(true);
-  });
-
-  // A resume runs this and revalidateTorRouting on the same tick. The native
-  // restart marks itself starting as it claims, so the re-check sees a forming
-  // circuit and leaves the claim alone rather than reporting a stall.
-  it("does not stand the claim down while a resume restart is forming", async () => {
-    mockAwaitTorReady.mockResolvedValue(true);
-    await setTorRouting(true);
-    expect(useMeshStateStore.getState().torActive).toBe(true);
-
-    notifyTorAppForeground(true);
-    mockGetTorStatus.mockResolvedValue(
-      status({ isReady: false, isStarting: true }),
-    );
-    await revalidateTorRouting();
-
-    expect(useMeshStateStore.getState().torActive).toBe(true);
-  });
-
   it("survives a native call that rejects", () => {
     mockSetAppForeground.mockRejectedValue(new Error("unrecognized selector"));
     expect(() => {

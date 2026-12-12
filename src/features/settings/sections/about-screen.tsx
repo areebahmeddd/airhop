@@ -6,11 +6,14 @@
 // GitHub release. Release notes open GitHub's /releases/latest, which always
 // redirects to the newest published release, so no fetch happens here.
 //
-// No Build Number row: Expo exposes no real build number outside an EAS build,
-// and this app does not build on EAS, so a made-up number would break the rule
-// that every row is real.
+// No Build Number row: all it tells a user is whether this is a release
+// candidate, and the version already says so (1.1.0-rc.2).
 
-import { APP_VERSION, GITHUB_URL, LATEST_RELEASE_PAGE } from "@data/app-info";
+import {
+  APP_VERSION_LABEL,
+  GITHUB_URL,
+  LATEST_RELEASE_PAGE,
+} from "@data/app-info";
 import { useT } from "@i18n";
 import React from "react";
 import { Linking, Text, View } from "react-native";
@@ -47,12 +50,12 @@ export default function AboutScreen({
               description={T("settings.about.version_desc")}
               control={
                 <Text style={[styles.settingValue, styles.settingValueMono]}>
-                  {APP_VERSION}
+                  {APP_VERSION_LABEL}
                 </Text>
               }
               onPress={onOpenVersion}
               accessibilityLabel={T("settings.about.version_a11y")}
-              accessibilityValue={APP_VERSION}
+              accessibilityValue={APP_VERSION_LABEL}
             />
             <GroupDivider />
             <SettingLinkRow

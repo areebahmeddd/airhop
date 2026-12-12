@@ -53,6 +53,9 @@ export interface RelayConditions {
   // Accept the EVENT but never send OK. A publisher awaiting an ack must time
   // out rather than wedge.
   withholdOk: boolean;
+  // Answer every EVENT with OK false and store nothing, as a relay that is
+  // rate limiting or rejecting writes does.
+  refusePublish: boolean;
 }
 
 const DEFAULT_CONDITIONS: RelayConditions = {
@@ -62,6 +65,7 @@ const DEFAULT_CONDITIONS: RelayConditions = {
   duplicate: 0,
   withholdEose: false,
   withholdOk: false,
+  refusePublish: false,
 };
 
 interface Subscription {
@@ -169,6 +173,13 @@ class VirtualSocket {
     if (relay === null) return;
     const swallowed = this.fabric.roll(relay.conditions.swallowPublish);
     this.fabric.publishCount++;
+
+    if (relay.conditions.refusePublish) {
+      this.fabric.later(relay.conditions.latencyMs, () => {
+        this.deliver(JSON.stringify(["OK", event.id, false, "blocked"]));
+      });
+      return;
+    }
 
     if (!relay.conditions.withholdOk) {
       this.fabric.later(relay.conditions.latencyMs, () => {

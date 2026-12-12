@@ -113,6 +113,7 @@ export default function VerifyContactScreen({
   const [stage, setStage] = useState<Stage>("choose");
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [compared, setCompared] = useState(false);
+  const [cameraFailed, setCameraFailed] = useState(false);
   // Only the first read per scan session counts, so a code lingering in frame
   // can't fire the handler repeatedly.
   const scannedRef = useRef(false);
@@ -173,6 +174,7 @@ export default function VerifyContactScreen({
     scannedRef.current = false;
     setOutcome(null);
     setCompared(false);
+    setCameraFailed(false);
     setStage("choose");
   }
 
@@ -259,6 +261,7 @@ export default function VerifyContactScreen({
   const granted = permission?.granted === true;
   const denied = permission != null && !permission.granted;
   const awaitingAnswer = !granted && !denied;
+  const viewfinder = stage === "camera" && outcome === null && granted;
 
   return (
     <AppModal
@@ -269,12 +272,13 @@ export default function VerifyContactScreen({
       onRequestClose={onClose}
     >
       <View style={styles.root}>
-        {stage === "camera" && outcome === null && granted && (
+        {viewfinder && !cameraFailed && (
           <CameraView
             style={StyleSheet.absoluteFill}
             facing="back"
             barcodeScannerSettings={{ barcodeTypes: ["qr"] }}
             onBarcodeScanned={(r) => handleScanned(r.data)}
+            onMountError={() => setCameraFailed(true)}
           />
         )}
 
@@ -498,7 +502,7 @@ export default function VerifyContactScreen({
             </View>
           )}
 
-          {stage === "camera" && outcome === null && granted && (
+          {viewfinder && !cameraFailed && (
             <>
               <View style={styles.frameWrap} pointerEvents="none">
                 <View style={styles.frame} />
@@ -515,6 +519,40 @@ export default function VerifyContactScreen({
               <Text style={styles.resultBody}>
                 {T("contacts.verify.waiting_camera")}
               </Text>
+            </View>
+          )}
+
+          {/* Granted, but the camera would not start: the same card as a
+              denial, with a retry where Settings would be. */}
+          {viewfinder && cameraFailed && (
+            <View style={styles.resultCard}>
+              <View style={[styles.resultIcon, styles.iconNeutral]}>
+                <Feather name="camera-off" size={26} color="#FFFFFF" />
+              </View>
+              <Text style={styles.resultTitle}>
+                {T("common.camera_failed")}
+              </Text>
+              <Pressable
+                style={({ pressed }) => [
+                  styles.primaryBtn,
+                  pressed && styles.pressed,
+                ]}
+                onPress={() => setCameraFailed(false)}
+                accessibilityRole="button"
+                accessibilityLabel={T("common.try_again")}
+              >
+                <Text style={styles.primaryBtnText}>
+                  {T("common.try_again")}
+                </Text>
+              </Pressable>
+              <Pressable
+                style={({ pressed }) => pressed && styles.pressed}
+                onPress={onClose}
+                accessibilityRole="button"
+                accessibilityLabel={T("common.close")}
+              >
+                <Text style={styles.secondaryText}>{T("common.close")}</Text>
+              </Pressable>
             </View>
           )}
 
@@ -608,9 +646,9 @@ export default function VerifyContactScreen({
                 style={({ pressed }) => pressed && styles.pressed}
                 onPress={onClose}
                 accessibilityRole="button"
-                accessibilityLabel={T("common.cancel")}
+                accessibilityLabel={T("common.close")}
               >
-                <Text style={styles.secondaryText}>{T("common.cancel")}</Text>
+                <Text style={styles.secondaryText}>{T("common.close")}</Text>
               </Pressable>
             </View>
           )}
@@ -645,9 +683,9 @@ export default function VerifyContactScreen({
                 style={({ pressed }) => pressed && styles.pressed}
                 onPress={onClose}
                 accessibilityRole="button"
-                accessibilityLabel={T("common.cancel")}
+                accessibilityLabel={T("common.close")}
               >
-                <Text style={styles.secondaryText}>{T("common.cancel")}</Text>
+                <Text style={styles.secondaryText}>{T("common.close")}</Text>
               </Pressable>
             </View>
           )}

@@ -400,6 +400,27 @@ describe("a melt the mint is still paying", () => {
     expect(spendable()).toBe(64 - 33);
   });
 
+  it("refuses to price the same invoice again until the mint settles it", async () => {
+    const quote = await quoteWhileRouting("answered");
+    await expect(payLightningInvoice(quote)).rejects.toMatchObject({
+      inDoubt: true,
+    });
+
+    await expect(
+      quoteLightningWithdrawal({
+        invoice: quote.invoice.toUpperCase(),
+        mintUrl: fabric.url,
+      }),
+    ).rejects.toMatchObject({ inDoubt: true });
+
+    fabric.setConditions({ meltRoutesSlowly: null });
+    fabric.settlePendingMelts("failed");
+    await reconcile();
+    await expect(
+      quoteLightningWithdrawal({ invoice: quote.invoice, mintUrl: fabric.url }),
+    ).resolves.toMatchObject({ invoice: quote.invoice });
+  });
+
   it("is released once a payment the mint answered PENDING fails", async () => {
     const quote = await quoteWhileRouting("answered");
     await expect(payLightningInvoice(quote)).rejects.toMatchObject({

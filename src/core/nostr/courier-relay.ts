@@ -2,8 +2,8 @@
 //
 // When BLE mesh delivery is not possible, sealed courier envelopes can be
 // parked on Nostr relays under a rotating daily recipient tag. The recipient
-// subscribes to matching events when they come online. This mirrors
-// bitchat-ios NostrProtocol.EventKind.courierDrop.
+// subscribes to matching events when they come online. bitchat-ios uses the
+// same event.
 //
 // Event format (kind 1401):
 //   kind:    1401
@@ -23,9 +23,10 @@ import {
   encodeEnvelopePayload,
   type SealedEnvelope,
 } from "../mesh/courier/courier-store";
+import { parseNip40ExpirationMs } from "./nip40-expiration";
 import type { NostrClient } from "./nostr-client";
 
-// Event kind per PROTOCOLS.md section 8 / bitchat NostrProtocol.swift.
+// Event kind per PROTOCOLS.md section 8.
 const KIND_COURIER_DROP = 1401;
 
 // Ceiling on the backfill a relay may replay when the subscription opens,
@@ -111,10 +112,10 @@ function parseCourierDropEvent(event: Event): SealedEnvelope | null {
 
   const expiryTag = event.tags.find(([t]) => t === "expiration");
   const expiryMs = expiryTag
-    ? parseInt(expiryTag[1], 10) * 1000
+    ? parseNip40ExpirationMs(expiryTag[1])
     : Date.now() + 86400_000;
 
-  if (isNaN(expiryMs) || expiryMs < Date.now()) return null; // already expired
+  if (expiryMs === null || expiryMs < Date.now()) return null;
 
   let envelope: SealedEnvelope | null;
   try {

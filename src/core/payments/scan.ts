@@ -52,9 +52,35 @@ function bareNpub(raw: string): string | null {
 // Only the network prefix is checked (`lnbc` mainnet, `lntb`/`lntbs` testnet,
 // `lnbcrt` regtest), all four accepted: the mint validates the invoice properly,
 // and a stricter local check would only reject invoices that are fine.
+//
+// A unified QR (a BIP21 `bitcoin:` URI with a `lightning` parameter, which
+// most wallets and payment processors print) carries an invoice beside an
+// on-chain address. The wallet can pay only the invoice, so that is what it
+// reads.
 export function bareInvoice(raw: string): string | null {
-  const trimmed = raw.trim().replace(/^lightning:/i, "");
-  return /^ln(bc|tb|bcrt|tbs)[0-9]/i.test(trimmed)
-    ? trimmed.toLowerCase()
+  const trimmed = raw.trim();
+  const invoice = (unifiedInvoice(trimmed) ?? trimmed).replace(
+    /^lightning:/i,
+    "",
+  );
+  return /^ln(bc|tb|bcrt|tbs)[0-9]/i.test(invoice)
+    ? invoice.toLowerCase()
     : null;
+}
+
+// By hand rather than URLSearchParams, whose keys are case-sensitive: BIP21's
+// are not, and an uppercase QR spells them so.
+function unifiedInvoice(uri: string): string | null {
+  const query = uri.indexOf("?");
+  if (!/^bitcoin:/i.test(uri) || query < 0) return null;
+  for (const pair of uri.slice(query + 1).split("&")) {
+    const eq = pair.indexOf("=");
+    if (eq < 0 || pair.slice(0, eq).toLowerCase() !== "lightning") continue;
+    try {
+      return decodeURIComponent(pair.slice(eq + 1));
+    } catch {
+      return null;
+    }
+  }
+  return null;
 }

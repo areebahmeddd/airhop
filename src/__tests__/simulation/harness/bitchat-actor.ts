@@ -7,12 +7,12 @@
 //
 //   * It interprets only the packet types bitchat defines. Airhop's own
 //     extensions (CHANNEL_ENC 0x50, CHANNEL_MSG_AIRHOP 0x51) reach no
-//     handler, while still being RELAYED like any other packet (BLEService's
-//     type switch logs `case .none` and falls through to
-//     scheduleRelayIfNeeded). Both halves matter: Airhop's extras must cost
-//     bitchat nothing AND must still cross a mesh made of bitchat phones.
+//     handler, while still being RELAYED like any other packet, as bitchat
+//     relays a type it does not know.
+//     Both halves matter: Airhop's extras must cost bitchat nothing AND must
+//     still cross a mesh made of phones that relay them.
 //   * It refuses a courier envelope whose expiry is beyond 24h + 1h slack,
-//     as bitchat's CourierStore does, so an Airhop envelope past that ceiling
+//     as bitchat's courier store does, so an Airhop envelope past that ceiling
 //     is lost on every bitchat phone.
 //   * It verifies signatures before displaying or relaying, and relays with the
 //     TTL decrement and dedup any bitchat node performs.
@@ -61,8 +61,8 @@ import type { Platform } from "../../harness/os";
 import type { RadioNode } from "./radio-fabric";
 import type { World } from "./world";
 
-// MessageType in both bitchat clients. Anything outside this set reaches no
-// handler on a real bitchat build.
+// The packet types both bitchat clients define. Anything outside this set
+// reaches no handler on a real bitchat build.
 //
 // 0x2A to 0x2C are listed as raw numbers because Airhop has no constant for
 // them: 0x2A and 0x2B are reserved upstream for courier spray-ack, and 0x2C is
@@ -92,28 +92,28 @@ const BITCHAT_KNOWN_TYPES = new Set<number>([
   PacketType.VOICE_FRAME,
 ]);
 
-// BLEFragmentAssemblyBuffer.swift. The header is 8 + 2 + 2 + 1; a total above
+// bitchat's fragment assembler. The header is 8 + 2 + 2 + 1; a total above
 // 10,000 or an index past it is refused; 128 streams may be open at once.
 const FRAG_HEADER_LEN = 13;
 const FRAG_MAX_TOTAL = 10_000;
 const FRAG_MAX_CONCURRENT = 128;
 
-// bleFragmentLifetimeSeconds. Counted from the FIRST fragment of a stream, not
-// the last, because `timestamp` is stamped once in startAssemblyIfNeeded and
-// never refreshed. Airhop's own reassembler times out on idle instead, which is
-// the better policy and precisely why this has to be modeled here: Airhop's
-// behavior cannot stand in for bitchat's.
+// Counted from the FIRST fragment of a stream, not the last, because bitchat
+// stamps a stream's start once and never refreshes it. Airhop's own
+// reassembler times out on idle instead, which is the better policy and
+// precisely why this has to be modeled here: Airhop's behavior cannot stand in
+// for bitchat's.
 const FRAG_LIFETIME_MS = 30_000;
 
-// CourierStore.swift: maxLifetimeSeconds plus one hour of clock-skew slack.
+// bitchat's courier lifetime plus one hour of clock-skew slack.
 const COURIER_MAX_LIFETIME_MS = 24 * 60 * 60 * 1000;
 const COURIER_EXPIRY_SLACK_MS = 60 * 60 * 1000;
 
 const DEDUP_LIMIT = 1000;
 
-// Gossip sync. RequestSyncManager.responseWindow; the SyncTypeFlags bits for
-// public messages and board posts; TransportConfig.bleDefaultFragmentSize,
-// which bitchat cuts non-routed packets into as version 1 fragments.
+// Gossip sync: bitchat's response window, its sync-type bits for public
+// messages and board posts, and the fragment size it cuts non-routed packets
+// into as version 1 fragments.
 const SYNC_RESPONSE_WINDOW_MS = 30_000;
 const SYNC_BIT_MESSAGE = 1;
 const SYNC_BIT_BOARD = 8;
@@ -189,7 +189,7 @@ export interface BitchatObservations {
   expiredAssemblies: number;
   relayed: number;
   // Gateway downlinks it accepted: a `fromGateway` carrier broadcast by an
-  // Airhop gateway, decoded and verified the way bitchat's GatewayService does
+  // Airhop gateway, decoded and verified the way bitchat's gateway does
   // before handing the event to its geohash timeline.
   gatewayDownlinks: { geohash: string; eventID: string }[];
   // IS_RSR packets it took as answers to its own sync requests, and ones it
@@ -245,11 +245,11 @@ export class BitchatActor implements RadioNode {
   // binds a peerID to an identity.
   private readonly peerKeys = new Map<string, Uint8Array>();
   // In-progress fragment reassembly, keyed by sender and stream. Modeled on
-  // BLEFragmentAssemblyBuffer.swift, including the detail that matters most:
-  // `startedAtMs` is stamped once and never refreshed, so the window is measured
-  // from the first fragment rather than the last. That is bitchat's real
-  // behavior, and the reason a large Airhop transfer can be dropped on arrival
-  // however well the radio is doing.
+  // bitchat's assembler, including the detail that matters most:
+  // `startedAtMs` is stamped once and never refreshed, so the window is
+  // measured from the first fragment rather than the last. That is bitchat's
+  // real behavior, and the reason a large Airhop transfer can be dropped on
+  // arrival however well the radio is doing.
   private readonly assemblies = new Map<
     string,
     {
@@ -466,8 +466,8 @@ export class BitchatActor implements RadioNode {
     );
   }
 
-  // BLEService.handleRequestSync: ttl 0, the bound peer's own request, and a
-  // signature against its announced key. Replies are ttl 0 and IS_RSR.
+  // bitchat answers a sync request only at ttl 0, from the link's bound peer,
+  // signed by its announced key. Replies are ttl 0 and IS_RSR.
   private onRequestSync(
     packet: Packet,
     senderID: string,
@@ -541,13 +541,10 @@ export class BitchatActor implements RadioNode {
   //
   // Derived from bitchat's own source, never from Airhop's encoder: an actor
   // that encodes with the code under test agrees with it by construction.
-  //
-  //   BLEService.sendMessage        payload: Data(content.utf8)
-  //   BLEPublicMessageHandler       String(data: packet.payload, encoding: .utf8)
-  //
-  // The text and nothing else. `channel` is taken so call sites read like
-  // Airhop's, but it never reaches the wire, and any other channel is something
-  // this actor cannot send.
+  // bitchat sends the text's UTF-8 bytes as the payload and decodes the
+  // payload as UTF-8 on arrival: the text and nothing else. `channel` is taken
+  // so call sites read like Airhop's, but it never reaches the wire, and any
+  // other channel is something this actor cannot send.
   sendPublicMessage(channel: string, text: string): void {
     if (channel !== BITCHAT_MESH_ROOM) {
       throw new Error(
@@ -628,11 +625,10 @@ export class BitchatActor implements RadioNode {
     // The property under test: a type bitchat does not define is never
     // interpreted, and not interpreting it costs nothing.
     //
-    // It is not dropped from the mesh. BLEService.handleReceivedPacket runs its
-    // type switch, whose `case .none` only logs, then falls through to
-    // scheduleRelayIfNeeded like every other packet; RelayController.decide
-    // receives the type as booleans that are all false for an unknown one, so
-    // it takes the ordinary broadcast relay path. Forwarding bytes a node
+    // It is not dropped from the mesh. bitchat's type switch only logs an
+    // unknown type, then schedules a relay like every other packet, and its
+    // relay decision sees nothing special in one, so it takes the ordinary
+    // broadcast relay path. Forwarding bytes a node
     // cannot read is what lets a mesh carry types not every node implements.
     const unknownType = !BITCHAT_KNOWN_TYPES.has(packet.type);
     if (unknownType) {
@@ -732,7 +728,7 @@ export class BitchatActor implements RadioNode {
     );
   }
 
-  // A carrier arrived. bitchat's GatewayService switches on direction and
+  // A carrier arrived. bitchat's gateway switches on direction and
   // requires the packet shape to match: `toGateway` must be directed, and
   // `fromGateway` must be a broadcast. A mismatch is malformed and dropped.
   private onNostrCarrier(packet: Packet): void {
@@ -797,7 +793,7 @@ export class BitchatActor implements RadioNode {
     this.peerKeys.set(senderID, signingKey);
     this.seen.knownPeers.add(senderID);
     // First-hand (undecremented TTL) binds the link, and the first binding
-    // schedules the initial sync a second later, as BLEService does.
+    // schedules the initial sync a second later, as bitchat does.
     if (packet.ttl === 7 && !this.linkPeers.has(linkID)) {
       this.linkPeers.set(linkID, senderID);
       setTimeout(() => this.requestSync(linkID, senderID), 1_000);
@@ -806,7 +802,7 @@ export class BitchatActor implements RadioNode {
 
   private onChannelMsg(packet: Packet, senderID: string): void {
     const key = this.peerKeys.get(senderID);
-    // BLEPublicMessageHandler.swift: an absent key is a FAILED check.
+    // As in bitchat, an absent key is a FAILED check.
     if (
       key === undefined ||
       (packet.flags & Flags.SIGNED) === 0 ||
@@ -833,7 +829,7 @@ export class BitchatActor implements RadioNode {
 
   // Reassembly, to bitchat's rules rather than Airhop's.
   //
-  // BLEFragmentAssemblyBuffer.swift:
+  // The fragment header:
   //   [0..8)   stream ID
   //   [8..10)  index, u16 big-endian
   //   [10..12) total, u16 big-endian
@@ -926,7 +922,7 @@ export class BitchatActor implements RadioNode {
   }
 
   private onCourierEnvelope(packet: Packet): void {
-    // CourierStore.swift refuses anything stamped beyond its own ceiling rather
+    // bitchat refuses anything stamped beyond its own ceiling rather
     // than clamping it: a sender that asks for longer carriage gets none. The
     // expiry rides in the envelope TLV; a scenario that wants to exercise this
     // stamps it, and what matters here is the ceiling, not the parse.

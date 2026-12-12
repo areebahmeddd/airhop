@@ -3,9 +3,8 @@
 //
 // The rules (what a drag does, how far a fling goes, which cell is selected)
 // live in src/utils/globe-camera.ts and are tested there; this module only
-// sequences them, the way bitchat-ios's GlobeState and GlobeTouchSurface do.
-// It all runs in worklets so a busy JS thread (Noise handshakes, a relay
-// backlog) cannot stutter the globe under a finger.
+// sequences them. It all runs in worklets so a busy JS thread (Noise
+// handshakes, a relay backlog) cannot stutter the globe under a finger.
 //
 // The clock is the UI runtime's requestAnimationFrame, run only while
 // something moves, and a frame republishes the camera only when a flight or

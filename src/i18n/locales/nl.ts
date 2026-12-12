@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Klaar",
   "common.continue": "Doorgaan",
   "common.try_again": "Opnieuw proberen",
+  "common.camera_failed": "Kan de camera niet openen",
   "common.add": "Toevoegen",
   "common.remove": "Weghalen",
   "common.delete": "Verwijderen",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Chats filteren",
   "chat.filter.all": "Alle",
   "chat.filter.unread": "Ongelezen",
+  "chat.filter.groups": "Groepen",
   "chat.filter.verified": "Geverifieerd",
   "chat.filter.nearby": "In de buurt",
   "chat.filter.private": "Privé",
@@ -242,8 +244,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Ga naar het Mesh-tabblad en tik op een peer om een versleuteld direct bericht te beginnen.",
   "chat.dm.contact_info": "Contactinfo",
+  "chat.group.info": "Groepsinfo",
   "chat.dm.pin": "Chat vastzetten",
   "chat.dm.unpin": "Chat losmaken",
+  "chat.pin_limit": "Er kunnen maximaal {max} chats worden vastgezet",
+  "chat.pin_limit_body": "Maak er een los om ruimte te maken.",
   "chat.dm.mute": "Chat dempen",
   "chat.dm.unmute": "Chat weer aanzetten",
   "chat.dm.clear_body":
@@ -282,7 +287,8 @@ export const strings: Strings = {
     "Een ruimte waar iedereen met de link aan kan deelnemen. Maak er een, of neem deel met een link die je hebt gekregen.",
   "chat.new.group": "Een privégroep maken",
   "chat.new.group_label": "Privégroep",
-  "chat.new.group_desc": "Kies specifieke mensen. Tot 16. Blijft op Bluetooth.",
+  "chat.new.group_desc":
+    "Kies bepaalde mensen. Tot 64. Via Bluetooth, en via internet als dat aan staat.",
   "chat.new.place": "Naar een plek via geohash",
   "chat.new.place_label": "Naar een plek",
   "chat.new.place_desc":
@@ -316,10 +322,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "Bereikt leden via Bluetooth en via internet.",
   "chat.join.reach_mesh": "Blijft binnen Bluetooth-bereik.",
   "chat.join.contact_card":
-    "Een contactkaart. Voegt diegene toe aan je contacten en opent de chat.",
+    "Een contactcode. Voegt diegene toe aan je contacten en opent de chat.",
   "chat.join.unverified": "Die link kon niet worden geverifieerd",
   "chat.join.unverified_body":
-    "De contactkaart komt niet overeen met de eigen sleutels, dus hij is niet toegevoegd. Vraag om een nieuwe.",
+    "De contactcode komt niet overeen met de eigen sleutels, dus hij is niet toegevoegd. Vraag om een nieuwe.",
   "chat.join.paste": "Plakken vanaf het klembord",
   "chat.join.join": "Deelnemen",
   "chat.join.public_channel":
@@ -328,7 +334,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Direct bericht met {name}.",
   "chat.join.joined_as": "Deelgenomen als {name}",
   "chat.join.name_clash_body":
-    "Je zit al in een ander {name}. Kanaalnamen zijn maar labels, dus deze uitnodiging heeft een eigen kanaal geopend en het kanaal waar je in zat blijft ongemoeid. Je kunt beide hernoemen vanuit de kanaalinfo.",
+    "Je zit al in een ander {name}. Kanaalnamen zijn maar labels, dus deze uitnodiging heeft een eigen kanaal geopend en het kanaal waar je in zat blijft ongemoeid.",
   "chat.join.paste_hint":
     "Een Airhop-link begint met airhop://. Plak er hier een, of controleer wat een aangetikte link heeft ingevuld.",
   "chat.join.key_note":
@@ -427,7 +433,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Heeft je weggehaald uit {name}",
   "chat.group.add_failed": "Toevoegen lukte niet",
   "chat.group.add_failed_body":
-    "Er is niets veranderd. Of ze zijn nu niet bereikbaar, of de groep zit vol met 16, of je bent niet de maker.",
+    "Er is niets veranderd. Of ze zijn nu niet bereikbaar, of de groep zit vol met 64, of je bent niet de maker.",
   "chat.group.remove_failed": "Weghalen lukte niet",
   "chat.group.remove_failed_body":
     "Er is niets veranderd. Alleen wie de groep heeft gemaakt kan bepalen wie erin zit.",
@@ -436,9 +442,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "End-to-end versleuteld. Alleen leden kunnen de berichten lezen.",
   "chat.group.cap":
-    "Tot 16 mensen, door jou gekozen. Er is geen uitnodigingslink, dus niemand komt binnen doordat iemand hem doorstuurt.",
-  "chat.group.bluetooth":
-    "Alleen Bluetooth. Leden buiten bereik krijgen de berichten zodra ze terug zijn.",
+    "Tot 64 mensen, door jou gekozen. Er is geen uitnodigingslink, dus niemand komt binnen doordat iemand hem doorstuurt.",
+  "chat.group.reach":
+    "Leden binnen Bluetooth-bereik krijgen berichten rechtstreeks. De rest krijgt ze via internet als dat aan staat, of zodra ze weer binnen bereik zijn.",
   "chat.group.members_label": "Leden",
   "chat.group.none_in_range":
     "Er is niemand binnen bereik. Leden moeten in de buurt zijn als je de groep maakt.",
@@ -507,7 +513,7 @@ export const strings: Strings = {
     "Deel je contact zodat jullie kunnen doorpraten nadat een van jullie verhuist. Diegene leert dan je vaste identiteit kennen.",
   "chat.geo.card_sent": "Gedeeld · wachten op dat van hen",
   "chat.thread.left_cell":
-    "Je bent uit dit gebied vertrokken, dus ze kunnen je hier niet bereiken. Wissel codes uit om overal te kunnen doorpraten.",
+    "Je bent uit dit gebied vertrokken, dus ze kunnen je hier niet bereiken. Wissel contacten uit om overal te kunnen doorpraten.",
   "chat.thread.no_route":
     "Ze zijn nu niet te bereiken. Het bericht gaat weg zodra er een route is.",
   "chat.thread.empty": "Nog geen berichten",
@@ -557,11 +563,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} noemen",
   "chat.thread.someone_talking": "{hold}. {name} is aan het woord.",
   "chat.thread.attach_note":
-    "Bestanden gaan alleen binnen Bluetooth-bereik. Tekst en betalingen bereiken contacten via internet; bijlagen niet.",
+    "Video’s en bestanden gaan alleen binnen Bluetooth-bereik. Foto’s en spraakberichten bereiken ook internetcontacten zolang je online bent.",
   "chat.thread.media_securing":
     "Eerst wordt een versleutelde verbinding met ze opgezet. Probeer het zo nog eens.",
   "chat.thread.media_unsupported":
     "Hun app kan geen versleutelde foto’s of spraakberichten ontvangen, dus dit is niet verstuurd.",
+  "chat.thread.media_tor":
+    "Foto’s en spraakberichten kunnen niet via internet zolang Tor aan staat.",
   "chat.thread.message_peer": "{name} schrijven",
   "chat.thread.send": "Bericht sturen",
   "chat.thread.group": "Groep",
@@ -590,6 +598,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Tik twee keer en houd vast voor meer opties",
   "chat.bubble.more_options": "Meer opties",
   "chat.bubble.open_link": "{link} openen",
+  "chat.bubble.link_confirm_body":
+    "Opent in je browser, buiten Airhop. De site kan je IP-adres zien.",
+  "chat.bubble.link_confirm_open": "Openen",
   "chat.bubble.status_delivered": "Bezorgd",
   "chat.bubble.status_read": "Gelezen",
   "chat.bubble.failed_retry":
@@ -614,6 +625,22 @@ export const strings: Strings = {
   "chat.action.forward": "Doorsturen",
   "chat.action.select": "Selecteren",
   "chat.select.cancel": "Selectie annuleren",
+  "chat.action.reply": "Beantwoorden",
+  "chat.action.react": "Reageren met {emoji}",
+  "chat.reply.replying_to": "Antwoord aan {name}",
+  "chat.reply.cancel": "Antwoord annuleren",
+  "chat.reply.a11y": "Antwoord aan {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Geciteerd bericht tonen",
+  "chat.reaction.chip": "Reactie {emoji}",
+  "chat.preview.reaction": "Reageerde met {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body":
+    "Gedeeld vanuit bitchat. Airhop kan het niet openen.",
+  "chat.remote_media.tap_load": "Tik om te laden",
+  "chat.remote_media.loading": "Laden…",
+  "chat.remote_media.failed": "Laden mislukt. Tik om het opnieuw te proberen.",
+  "chat.remote_media.internet_off": "Internet staat uit",
+  "chat.remote_media.tor_paused": "Gepauzeerd zolang Tor aan staat",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Camera",
@@ -730,6 +757,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 seconden vooruit",
   "chat.media.image": "Afbeelding",
   "chat.media.tap_load_photo": "Tik om de foto te laden",
+  "chat.media.tap_load_voice": "Tik om het spraakbericht te laden",
   "chat.media.open_document": "{name} openen",
   "chat.media.document": "document",
   "chat.media.tap_load_video": "Tik om de video te laden",
@@ -752,6 +780,12 @@ export const strings: Strings = {
     "Een uitzendbijlage wordt wel ondertekend maar niet versleuteld, dus hem naar een privékanaal sturen zou hem onversleuteld verspreiden terwijl de tekst hier versleuteld blijft.",
   "media.blocked.private_group":
     "Een uitzendbijlage wordt wel ondertekend maar niet versleuteld, dus hem naar een privégroep sturen zou hem onversleuteld verspreiden terwijl de tekst hier versleuteld blijft.",
+  "media.blocked.group_voice":
+    "Live spraak bereikt groepsleden binnen Bluetooth-bereik. Er is nu niemand uit deze groep binnen bereik. Een spraakbericht aan een groep heeft internet nodig.",
+  "media.blocked.group_voice_tor":
+    "Live spraak bereikt groepsleden binnen Bluetooth-bereik. Er is nu niemand uit deze groep binnen bereik. Een spraakbericht kan niet via internet zolang Tor aan staat.",
+  "media.blocked.group_voice_off":
+    "Praten in een groep gebruikt live spraak, en die staat uit. Zet het aan in Instellingen om leden binnen Bluetooth-bereik te bereiken.",
   "media.blocked.location_channel":
     "Een locatiekanaal bereikt mensen via internet, en foto’s, bestanden en spraakberichten gaan via Bluetooth, dus die zouden nooit aankomen.",
 
@@ -815,7 +849,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Microfoon",
   "chat.live_video.no_sound": "Geen geluid",
   "chat.live_video.flip": "Camera wisselen",
-  "chat.live_video.camera_failed": "Kan de camera niet openen",
   "chat.live_video.camera_lost": "De camera stopte, dus de stream is afgelopen",
   "chat.live_video.failed": "Kan niet live gaan",
   "chat.live_video.kept_here":
@@ -863,15 +896,13 @@ export const strings: Strings = {
     "Je hebt deze betaling teruggenomen in je portemonnee, dus hij wordt niet bezorgd",
   "chat.info.about": "Over",
   "chat.info.group_desc":
-    "Een privégroep. Alleen de leden die de maker heeft toegevoegd kunnen hem lezen, en hij blijft op Bluetooth.",
+    "Een privégroep. Alleen de leden kunnen hem lezen, via Bluetooth of internet.",
   "chat.info.teleported_desc":
     "Een openbaar locatiekanaal voor deze geohashcel. Iedereen in de cel, op Airhop of op bitchat, deelt het via internet. Je bent geteleporteerd, niet fysiek hier.",
   "chat.info.custom_desc":
     "Een eigen kanaal. Iedereen die de naam kent kan meedoen vanaf elk toestel met Airhop of bitchat.",
   "chat.info.private_e2ee": "Privé · end-to-end versleuteld",
   "chat.info.public_plain": "Openbaar · niet versleuteld",
-  "chat.info.group_privacy":
-    "Alleen de leden hieronder kunnen deze groep lezen. Berichten blijven op Bluetooth, dus leden buiten bereik krijgen ze zodra ze terug zijn.",
   "chat.info.teleport_privacy":
     "Een plek waar je naartoe bent geteleporteerd. Het bereikt iedereen in deze cel via internet, en niemand binnen Bluetooth-bereik.",
   "chat.info.location_off_privacy":
@@ -939,7 +970,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "Peer-ID",
   "chat.contact.rename": "Hernoemen",
   "chat.contact.rename_needs_contact":
-    "Je kunt mensen hernoemen van wie je de sleutels hebt. Wissel eerst contactkaarten uit, dan wordt dit een naam die alleen jij ziet.",
+    "Je kunt mensen hernoemen van wie je de sleutels hebt. Wissel eerst contacten uit, dan wordt dit een naam die alleen jij ziet.",
   "chat.contact.rename_needs_keys":
     "Nog geen sleutels voor dit contact. Schrijf ze, of scan hun code, en dan kun je een naam geven die alleen jij ziet.",
   "chat.contact.renamed_by_you": "Jouw naam voor diegene",
@@ -975,8 +1006,9 @@ export const strings: Strings = {
     "Iedereen die de mededeling heeft, wordt gevraagd die te verwijderen. Je kunt dit niet ongedaan maken.",
   "chat.notices.permanent": "Permanent",
   "chat.notices.fades_soon": "vervaagt binnenkort",
-  "chat.notices.1_day": "1 dag",
-  "chat.notices.3_days": "3 dagen",
+  "chat.notices.1_hour": "1 uur",
+  "chat.notices.6_hours": "6 uur",
+  "chat.notices.24_hours": "24 uur",
   "chat.notices.7_days": "7 dagen",
   "chat.notices.fading": "aan het vervagen",
   "chat.notices.scope_geo": "Geo",
@@ -1068,11 +1100,8 @@ export const strings: Strings = {
   "mesh.banner.permission_needed": "Bluetooth-toestemming nodig",
   "mesh.banner.blocked":
     "Bluetooth geblokkeerd · sta het toe in de instellingen",
-  "mesh.banner.location_permission": "Locatie nodig om peers te vinden",
   "mesh.banner.advertising_unsupported":
     "Deze telefoon ziet anderen wel, maar kan zelf niet gevonden worden",
-  "mesh.banner.location_off_android":
-    "Locatie uit · Android heeft het nodig om peers te vinden",
   "mesh.banner.paused": "Mesh gepauzeerd · je bent weg",
   "mesh.banner.location_off": "Locatie uit · locatiekanalen alleen in de buurt",
   "mesh.banner.battery_saver": "Batterijbesparing · minder vaak scannen",
@@ -1101,8 +1130,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "Start de mesh opnieuw",
   "mesh.banner.hint.enable_bluetooth":
     "Vraagt Android om Bluetooth aan te zetten",
-  "mesh.banner.hint.location_settings":
-    "Opent de locatie-instellingen van het systeem",
   "mesh.banner.hint.app_settings":
     "Opent de rechten van Airhop in de systeeminstellingen",
   "mesh.banner.hint.battery_settings":
@@ -1121,8 +1148,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth uit · niet aan het scannen",
   "mesh.radar.permission_needed": "Bluetooth-toestemming nodig",
   "mesh.radar.blocked": "Bluetooth geblokkeerd",
-  "mesh.radar.location_permission": "Locatietoestemming nodig",
-  "mesh.radar.location_off": "Locatie uit · niet aan het scannen",
   "mesh.radar.hint_rings":
     "De ringen tonen de sterkte van het BLE-signaal, niet de afstand",
   "mesh.radar.hint_checking": "Bluetooth en rechten worden gecontroleerd",
@@ -1131,10 +1156,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Sta Bluetooth toe om peers te vinden",
   "mesh.radar.hint_allow_settings":
     "Sta Bluetooth toe in de instellingen om peers te vinden",
-  "mesh.radar.hint_location_permission":
-    "Android 11 en ouder hebben locatie nodig om via Bluetooth te scannen",
-  "mesh.radar.hint_android_location":
-    "Android heeft locatie aan nodig om Bluetooth-scanresultaten terug te geven",
   "mesh.radar.signal_strong": "Sterk",
   "mesh.radar.signal_medium": "Gemiddeld",
   "mesh.radar.signal_weak": "Zwak",
@@ -1169,13 +1190,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Een direct bericht sturen",
   "mesh.peer.message": "Bericht",
   "mesh.peer.send_sats": "Ecash sturen",
-  "mesh.peer.amount_placeholder": "Bedrag in sats",
-  "mesh.peer.amount_first": "Ecash sturen, vul eerst een bedrag in",
-  "mesh.peer.cancel_send": "Ecash sturen annuleren",
   "mesh.peer.view_peer_online": "Peer {name} bekijken, online",
   "mesh.peer.view_relay_online": "Peer {name} bekijken, online, relayknooppunt",
   "mesh.peer.last_seen_at": "Laatst gezien {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} sturen",
   "mesh.peer.direct": "Directe verbinding",
   "mesh.peer.check_distance": "Afstand nagaan",
   "mesh.peer.checking": "Bezig met nagaan",
@@ -1306,7 +1323,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Plak een Cashu-token. Online wordt het meteen bij de mint ingewisseld; offline wordt het opgeslagen en automatisch bij de mint bevestigd zodra je weer online bent.",
   "wallet.receive.scan": "Een ecash-QR-code scannen",
-  "wallet.receive.scan_short": "QR scannen",
   "wallet.receive.receiving": "Bezig met ontvangen…",
   "wallet.receive.paste": "Plakken vanaf het klembord",
   "wallet.receive.trust_mint_body":
@@ -1323,7 +1339,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Vul een npub1… of een publieke Nostr-sleutel van 64 hex-tekens in.",
   "wallet.zap.sent": "Nutzap verstuurd",
-  "wallet.zap.failed": "Zappen mislukt",
   "wallet.zap.body":
     "Als ze NIP-61-nutzapgegevens publiceren, wordt de ecash aan hun sleutel vastgezet zodat niemand anders hem kan uitgeven, en kun je hem niet meer terugnemen. Zo niet, dan gaat hij als een token dat je wel kunt terugnemen. Je hoort welke van de twee het werd.",
   "wallet.zap.contact": "{name} zappen",
@@ -1947,9 +1962,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Terug",
-  "settings.coming_soon": "Binnenkort",
   "settings.opens_externally": "{label}, opent buiten de app",
-  "settings.peer_id": "Peer-ID",
   "settings.share_peer_id": "Deel je peer-ID",
   "settings.share_id_short": "ID delen",
   "settings.share_app": "Deel de Airhop-app",
@@ -1992,7 +2005,6 @@ export const strings: Strings = {
   "settings.group.internet": "Internet",
   "settings.group.nearby": "In de buurt",
   "settings.group.sync": "Synchronisatie",
-  "settings.group.features": "Functies",
   "settings.group.messages": "Berichten",
   "settings.group.local": "Lokaal",
   "settings.group.media": "Media",
@@ -2060,8 +2072,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Verzenden ongedaan maken",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "Portemonnee",
   "settings.general.undo_a11y": "Verzenden ongedaan maken: {value}",
   "settings.general.quality_a11y": "Uploadkwaliteit op {value} zetten",
   "settings.general.undo_desc":
@@ -2080,14 +2090,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "Evenwicht tussen detail en snelheid",
   "settings.general.quality_high": "Hoog",
   "settings.general.quality_high_desc": "Behoudt de meeste details",
-  "settings.general.feature_wallet_desc":
-    "Stuur Cashu-ecash van peer naar peer over de mesh",
-  "settings.general.feature_wallet_a11y": "Portemonnee (altijd aan)",
-  "settings.general.feature_ai_desc":
-    "Privéassistent op het toestel zelf, zonder netwerkoproepen",
-  "settings.general.feature_feeds": "Feeds",
-  "settings.general.feature_feeds_desc":
-    "Lees en plaats berichten op Bluesky- en Mastodon-feeds",
   "settings.general.show_media": "Media automatisch tonen",
   "settings.general.show_media_desc":
     "Foto’s en video’s verschijnen in de chat, of blijven achter een tik",

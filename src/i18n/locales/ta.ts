@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "முடிந்தது",
   "common.continue": "தொடர்",
   "common.try_again": "மீண்டும் முயலுங்கள்",
+  "common.camera_failed": "கேமராவைத் திறக்க முடியவில்லை",
   "common.add": "சேர்",
   "common.remove": "அகற்று",
   "common.delete": "நீக்கு",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "அரட்டைகளை வடிகட்டு",
   "chat.filter.all": "அனைத்தும்",
   "chat.filter.unread": "படிக்காதவை",
+  "chat.filter.groups": "குழுக்கள்",
   "chat.filter.verified": "சரிபார்க்கப்பட்டது",
   "chat.filter.nearby": "அருகில்",
   "chat.filter.private": "தனிப்பட்டவை",
@@ -82,8 +84,7 @@ export const strings: Strings = {
     "அவற்றைப் பாதுகாப்பாக வைத்திருக்க இந்தச் சாதனம் Airhop ஐ அனுமதிக்கவில்லை. மீண்டும் முயலுங்கள், அல்லது தொலைபேசியை மறுதொடக்கம் செய்து Airhop ஐ மீண்டும் திறங்கள்.",
   "onboarding.identity.steps_list_a11y":
     "படிகள்: {first}. {second}. {third}. {fourth}.",
-  "onboarding.identity.step.x25519":
-    "நிலையான X25519 சாவி இணை உருவாக்கப்படுகிறது",
+  "onboarding.identity.step.x25519": "நிலையான X25519 சாவி இணை உருவாக்கப்படுகிறது",
   "onboarding.identity.step.ed25519":
     "Ed25519 கையொப்பச் சாவி இணை உருவாக்கப்படுகிறது",
   "onboarding.identity.step.keychain":
@@ -109,10 +110,8 @@ export const strings: Strings = {
   "onboarding.transfer.preparing": "தயாராகிறது",
   "onboarding.transfer.scan_heading":
     "உங்கள் பழைய தொலைபேசியால் இந்தக் குறியீட்டை ஸ்கேன் செய்யுங்கள்",
-  "onboarding.transfer.step_open":
-    "உங்கள் பழைய தொலைபேசியில் Airhop ஐத் திறங்கள்",
-  "onboarding.transfer.step_go":
-    "{tab} க்குச் சென்று, பின் {row} ஐத் தேர்ந்தெடுங்கள்",
+  "onboarding.transfer.step_open": "உங்கள் பழைய தொலைபேசியில் Airhop ஐத் திறங்கள்",
+  "onboarding.transfer.step_go": "{tab} க்குச் சென்று, பின் {row} ஐத் தேர்ந்தெடுங்கள்",
   "onboarding.transfer.step_scan": "அதை இந்தக் குறியீட்டை நோக்கிக் காட்டுங்கள்",
   "onboarding.transfer.network_note":
     "இரு தொலைபேசிகளும் ஒரே Wi-Fi இல் அல்லது ஹாட்ஸ்பாட்டில் இருக்க வேண்டும். எதுவும் இணையம் வழியாகச் செல்வதில்லை.",
@@ -159,8 +158,7 @@ export const strings: Strings = {
 
   // ---- Onboarding: permission primer ----
   "onboarding.primer.title": "உங்கள் தொலைபேசி கேட்பதற்கு முன்",
-  "onboarding.primer.lede":
-    "ஒவ்வொன்றும் என்ன செய்கிறது, என்ன செய்யவில்லை என்பது இதோ.",
+  "onboarding.primer.lede": "ஒவ்வொன்றும் என்ன செய்கிறது, என்ன செய்யவில்லை என்பது இதோ.",
   "onboarding.primer.bluetooth.title": "புளூடூத்",
   "onboarding.primer.bluetooth.body":
     "அருகிலுள்ள சாதனங்களைக் கண்டறிந்து அவற்றுக்கு இடையே செய்திகளைக் கடத்துகிறது. மெஷ் இப்படித்தான் உருவாகிறது, இணையம் இல்லாமலும் இது இயங்கும்.",
@@ -202,8 +200,7 @@ export const strings: Strings = {
   "lock.title": "Airhop பூட்டப்பட்டுள்ளது",
   "lock.body": "உங்கள் ஃபோனின் திரைப் பூட்டால் இதைத் திறங்கள்.",
   "lock.unlock": "திற",
-  "lock.auth_prompt":
-    "Airhop ஐத் திறக்க இது நீங்கள்தான் என உறுதிப்படுத்துங்கள்",
+  "lock.auth_prompt": "Airhop ஐத் திறக்க இது நீங்கள்தான் என உறுதிப்படுத்துங்கள்",
 
   // ---- Chats: channel list ----
   "chat.channels.default": "இயல்பு சேனல்கள்",
@@ -239,15 +236,17 @@ export const strings: Strings = {
     "இது உரையாடலை உங்கள் பட்டியலிலிருந்து அகற்றி அதன் செய்திகளை நீக்குகிறது. தொடர்பு அப்படியே இருக்கும், அவர்களிடமிருந்து வரும் புதிய செய்தி புதிய அரட்டையைத் தொடங்கும்.",
   "chat.dm.in_range": "வரம்பில்",
   "chat.dm.row_hint": "மேலும் தேர்வுகளுக்கு இருமுறை தட்டிப் பிடித்திருங்கள்",
-  "chat.channels.row_hint":
-    "மேலும் தேர்வுகளுக்கு இருமுறை தட்டிப் பிடித்திருங்கள்",
+  "chat.channels.row_hint": "மேலும் தேர்வுகளுக்கு இருமுறை தட்டிப் பிடித்திருங்கள்",
   "chat.draft_preview": "வரைவு: {draft}",
   "chat.dm.none": "நேரடிச் செய்திகள் இல்லை",
   "chat.dm.none_desc":
     "குறியாக்கம் செய்யப்பட்ட நேரடிச் செய்தியைத் தொடங்க மெஷ் தாவலுக்குச் சென்று ஒரு பியரைத் தட்டுங்கள்.",
   "chat.dm.contact_info": "தொடர்புத் தகவல்",
+  "chat.group.info": "குழுத் தகவல்",
   "chat.dm.pin": "அரட்டையை முள்ளால் குத்து",
   "chat.dm.unpin": "அரட்டையின் முள்ளை அகற்று",
+  "chat.pin_limit": "அதிகபட்சம் {max} அரட்டைகளை முள்ளால் குத்தலாம்",
+  "chat.pin_limit_body": "இடம் பெற ஒன்றின் பின்னை நீக்குங்கள்.",
   "chat.dm.mute": "அரட்டையை ஒலியடக்கு",
   "chat.dm.unmute": "அரட்டையின் ஒலியடக்கத்தை நீக்கு",
   "chat.dm.clear_body":
@@ -287,11 +286,10 @@ export const strings: Strings = {
   "chat.new.group": "தனிப்பட்ட குழுவை உருவாக்கு",
   "chat.new.group_label": "தனிப்பட்ட குழு",
   "chat.new.group_desc":
-    "குறிப்பிட்ட நபர்களைத் தேர்ந்தெடுங்கள். 16 வரை. புளூடூத்திலேயே இருக்கும்.",
+    "குறிப்பிட்ட நபர்களைத் தேர்ந்தெடுங்கள். 64 வரை. புளூடூத் வழியாகவும், இணையம் இயக்கத்தில் இருந்தால் அதன் வழியாகவும்.",
   "chat.new.place": "geohash மூலம் ஓர் இடத்துக்குச் செல்",
   "chat.new.place_label": "ஓர் இடத்துக்குச் செல்",
-  "chat.new.place_desc":
-    "எந்த இடத்தின் இடச் சேனலையும் அதன் geohash மூலம் திறங்கள்.",
+  "chat.new.place_desc": "எந்த இடத்தின் இடச் சேனலையும் அதன் geohash மூலம் திறங்கள்.",
   "chat.new.reach": "எட்டும் தூரம்",
   "chat.new.reach_internet":
     "உறுப்பினர்களைப் புளூடூத் வழியாகவும் இணையம் வழியாகவும் அடைகிறது.",
@@ -322,19 +320,18 @@ export const strings: Strings = {
     "உறுப்பினர்களைப் புளூடூத் வழியாகவும் இணையம் வழியாகவும் அடைகிறது.",
   "chat.join.reach_mesh": "புளூடூத் வரம்பிலேயே இருக்கும்.",
   "chat.join.contact_card":
-    "ஒரு தொடர்பு அட்டை. அவர்களை உங்கள் தொடர்புகளில் சேர்த்து அரட்டையைத் திறக்கிறது.",
+    "ஒரு தொடர்புக் குறியீடு. அவர்களை உங்கள் தொடர்புகளில் சேர்த்து அரட்டையைத் திறக்கிறது.",
   "chat.join.unverified": "அந்த இணைப்பைச் சரிபார்க்க முடியவில்லை",
   "chat.join.unverified_body":
-    "தொடர்பு அட்டை அதன் சொந்தச் சாவிகளுடன் பொருந்தவில்லை, எனவே சேர்க்கப்படவில்லை. புதியது ஒன்றை அனுப்பச் சொல்லுங்கள்.",
+    "தொடர்புக் குறியீடு அதன் சொந்தச் சாவிகளுடன் பொருந்தவில்லை, எனவே சேர்க்கப்படவில்லை. புதியது ஒன்றை அனுப்பச் சொல்லுங்கள்.",
   "chat.join.paste": "ஒட்டுப்பலகையிலிருந்து ஒட்டு",
   "chat.join.join": "சேரு",
-  "chat.join.public_channel":
-    "பொது சேனல் {name}. அருகில் உள்ள யாரும் படிக்கலாம்.",
+  "chat.join.public_channel": "பொது சேனல் {name}. அருகில் உள்ள யாரும் படிக்கலாம்.",
   "chat.join.private_channel": "தனிப்பட்ட சேனல் {name}. {reach}",
   "chat.join.dm_with": "{name} உடன் நேரடிச் செய்தி.",
   "chat.join.joined_as": "{name} ஆகச் சேர்ந்தீர்கள்",
   "chat.join.name_clash_body":
-    "நீங்கள் ஏற்கெனவே வேறொரு {name} இல் இருக்கிறீர்கள். சேனல் பெயர்கள் வெறும் பெயர்ச்சீட்டுகளே, எனவே இந்த அழைப்பு தனக்கெனத் தனிச் சேனலைத் திறந்துள்ளது, நீங்கள் இருந்தது தொடப்படாமல் உள்ளது. இரண்டையும் அவற்றின் சேனல் தகவலிலிருந்து மறுபெயரிடலாம்.",
+    "நீங்கள் ஏற்கெனவே வேறொரு {name} இல் இருக்கிறீர்கள். சேனல் பெயர்கள் வெறும் பெயர்ச்சீட்டுகளே, எனவே இந்த அழைப்பு தனக்கெனத் தனிச் சேனலைத் திறந்துள்ளது, நீங்கள் இருந்தது தொடப்படாமல் உள்ளது.",
   "chat.join.paste_hint":
     "Airhop இணைப்பு airhop:// என்று தொடங்கும். ஒன்றை இங்கே ஒட்டுங்கள், அல்லது தட்டிய இணைப்பு நிரப்பியதைச் சரிபாருங்கள்.",
   "chat.join.key_note":
@@ -347,8 +344,7 @@ export const strings: Strings = {
     "அந்தக் கட்டத்தைத் திறக்க முடியவில்லை. சற்று நேரத்தில் மீண்டும் முயலுங்கள்.",
   "chat.jump.title": "ஓர் இடத்துக்குச் செல்",
   "chat.jump.globe": "உலக உருண்டையில் தேர்ந்தெடு",
-  "chat.jump.globe_note":
-    "எந்த இடத்துக்கும் சுழற்று. இணையம் இல்லாமலும் இயங்கும்.",
+  "chat.jump.globe_note": "எந்த இடத்துக்கும் சுழற்று. இணையம் இல்லாமலும் இயங்கும்.",
   "chat.jump.saved": "சேமித்த இடங்கள்",
   "chat.jump.nearby": "அருகில்",
   "chat.jump.anywhere":
@@ -400,10 +396,8 @@ export const strings: Strings = {
   "chat.timer.you_set_7": "மறையும் செய்திகளை 7 நாள்களாக அமைத்தீர்கள்",
   "chat.timer.you_set_30": "மறையும் செய்திகளை 30 நாள்களாக அமைத்தீர்கள்",
   "chat.timer.you_off": "மறையும் செய்திகளை முடக்கினீர்கள்",
-  "chat.timer.you_set_local_1":
-    "இந்த ஃபோனில் மறையும் செய்திகளை 1 நாளாக அமைத்தீர்கள்",
-  "chat.timer.you_set_local_7":
-    "இந்த ஃபோனில் மறையும் செய்திகளை 7 நாள்களாக அமைத்தீர்கள்",
+  "chat.timer.you_set_local_1": "இந்த ஃபோனில் மறையும் செய்திகளை 1 நாளாக அமைத்தீர்கள்",
+  "chat.timer.you_set_local_7": "இந்த ஃபோனில் மறையும் செய்திகளை 7 நாள்களாக அமைத்தீர்கள்",
   "chat.timer.you_set_local_30":
     "இந்த ஃபோனில் மறையும் செய்திகளை 30 நாள்களாக அமைத்தீர்கள்",
   "chat.timer.you_off_local": "இந்த ஃபோனில் மறையும் செய்திகளை முடக்கினீர்கள்",
@@ -431,7 +425,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "உங்களை {name} இலிருந்து நீக்கினார்",
   "chat.group.add_failed": "அவர்களைச் சேர்க்க முடியவில்லை",
   "chat.group.add_failed_body":
-    "எதுவும் மாறவில்லை. இப்போது அவர்களை அடைய முடியவில்லை, அல்லது குழு 16 இல் நிரம்பியுள்ளது, அல்லது நீங்கள் அதை உருவாக்கியவர் அல்ல.",
+    "எதுவும் மாறவில்லை. இப்போது அவர்களை அடைய முடியவில்லை, அல்லது குழு 64 இல் நிரம்பியுள்ளது, அல்லது நீங்கள் அதை உருவாக்கியவர் அல்ல.",
   "chat.group.remove_failed": "அவர்களை நீக்க முடியவில்லை",
   "chat.group.remove_failed_body":
     "எதுவும் மாறவில்லை. குழுவில் யார் இருப்பது என்பதைக் குழுவை உருவாக்கியவர் மட்டுமே மாற்ற முடியும்.",
@@ -440,9 +434,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "முனை முதல் முனை வரை குறியாக்கம். செய்திகளை உறுப்பினர்கள் மட்டுமே படிக்க முடியும்.",
   "chat.group.cap":
-    "நீங்கள் தேர்ந்தெடுக்கும் 16 பேர் வரை. அழைப்பு இணைப்பு இல்லை, எனவே யாரோ ஒருவர் இணைப்பை அனுப்பியதால் யாரும் உள்ளே வர முடியாது.",
-  "chat.group.bluetooth":
-    "புளூடூத் மட்டும். வரம்புக்கு வெளியே உள்ள உறுப்பினர்கள் திரும்பியதும் செய்திகளைப் பெறுவார்கள்.",
+    "நீங்கள் தேர்ந்தெடுக்கும் 64 பேர் வரை. அழைப்பு இணைப்பு இல்லை, எனவே யாரோ ஒருவர் இணைப்பை அனுப்பியதால் யாரும் உள்ளே வர முடியாது.",
+  "chat.group.reach":
+    "புளூடூத் வரம்பில் உள்ள உறுப்பினர்கள் செய்திகளை நேரடியாகப் பெறுவார்கள். மற்றவர்கள் இணையம் இயக்கத்தில் இருந்தால் அதன் வழியாக, அல்லது வரம்புக்குத் திரும்பியதும் பெறுவார்கள்.",
   "chat.group.members_label": "உறுப்பினர்கள்",
   "chat.group.none_in_range":
     "வரம்பில் யாரும் இல்லை. குழுவை உருவாக்கும்போது உறுப்பினர்கள் அருகில் இருக்க வேண்டும்.",
@@ -497,10 +491,8 @@ export const strings: Strings = {
   "chat.thread.public_channel": "பொது சேனல்",
   "chat.thread.notices": "இந்தச் சேனலின் பலகைப் பதிவுகள்",
   "chat.thread.invite": "இந்தச் சேனலுக்கு ஒருவரை அழை",
-  "chat.thread.location_off":
-    "இடம் முடக்கம் · அருகிலுள்ளவர்களை மட்டுமே அடைகிறது",
-  "chat.thread.not_in_range":
-    "அருகில் இல்லை. இணையம் வழியாகச் சேர்ப்பிக்கப்படுகிறது.",
+  "chat.thread.location_off": "இடம் முடக்கம் · அருகிலுள்ளவர்களை மட்டுமே அடைகிறது",
+  "chat.thread.not_in_range": "அருகில் இல்லை. இணையம் வழியாகச் சேர்ப்பிக்கப்படுகிறது.",
   "chat.thread.not_nearby":
     "அருகில் இல்லை. அவர்கள் வரம்புக்குத் திரும்பியதும் அல்லது ஆன்லைனுக்கு வந்ததும் சேர்ப்பிப்போம்.",
   "chat.thread.no_keys":
@@ -514,7 +506,7 @@ export const strings: Strings = {
     "உங்களில் ஒருவர் இடம் மாறிய பிறகும் பேச்சு தொடர உங்கள் தொடர்பைப் பகிருங்கள். உங்கள் நிரந்தர அடையாளம் அவர்களுக்குத் தெரியவரும்.",
   "chat.geo.card_sent": "பகிரப்பட்டது · அவர்களுடையதற்குக் காத்திருக்கிறது",
   "chat.thread.left_cell":
-    "நீங்கள் இந்தப் பகுதியை விட்டு வந்துவிட்டீர்கள், எனவே அவர்களால் இங்கே உங்களை அடைய முடியாது. எங்கும் பேச்சைத் தொடரக் குறியீடுகளைப் பரிமாறிக்கொள்ளுங்கள்.",
+    "நீங்கள் இந்தப் பகுதியை விட்டு வந்துவிட்டீர்கள், எனவே அவர்களால் இங்கே உங்களை அடைய முடியாது. எங்கும் பேச்சைத் தொடரத் தொடர்புகளைப் பரிமாறிக்கொள்ளுங்கள்.",
   "chat.thread.no_route":
     "இப்போது அவர்களை அடைய முடியவில்லை. வழி கிடைத்ததும் செய்தி அனுப்பப்படும்.",
   "chat.thread.empty": "இன்னும் செய்திகள் இல்லை",
@@ -526,8 +518,7 @@ export const strings: Strings = {
   "chat.thread.message": "செய்தி",
   "chat.thread.message_placeholder": "செய்தி…",
   "chat.thread.length_full": "செய்தி நிரம்பிவிட்டது",
-  "chat.thread.waiting_for":
-    "{name} திரும்புவதற்குக் காத்திருக்கிறது · {percent}",
+  "chat.thread.waiting_for": "{name} திரும்புவதற்குக் காத்திருக்கிறது · {percent}",
   "chat.transfer.progress": "{total} இல் {done}",
   "chat.transfer.speed": "{size}/வி",
   "chat.transfer.left": "{time} மீதம்",
@@ -542,12 +533,10 @@ export const strings: Strings = {
   "chat.thread.invite_body":
     "Airhop இல் {channel} இல் என்னுடன் சேருங்கள் — தனிப்பட்ட மெஷ் செய்தியனுப்பல், முதலில் ஆஃப்லைன்.",
   "chat.thread.view_info": "{name} இன் தகவலைப் பார்",
-  "chat.board.urgent_one":
-    "{author} இடமிருந்து அவசரப் பலகைப் பதிவு · {content}",
+  "chat.board.urgent_one": "{author} இடமிருந்து அவசரப் பலகைப் பதிவு · {content}",
   "chat.board.urgent_one_anon": "அவசரப் பலகைப் பதிவு · {content}",
   "chat.thread.say_something": "{channel} இல் ஏதேனும் சொல்லுங்கள்.",
-  "chat.thread.unconfirmed_since":
-    "{date} முதல் சென்றடைந்ததாக உறுதிசெய்யப்படவில்லை",
+  "chat.thread.unconfirmed_since": "{date} முதல் சென்றடைந்ததாக உறுதிசெய்யப்படவில்லை",
   "chat.thread.no_reach": "அருகில் பியர் இல்லை · இதை இன்னும் யாரும் பெறவில்லை",
   "chat.thread.channel_needs_internet":
     "இணையம் முடக்கம் · இந்தச் சேனல் புளூடூத் வரம்பில் உள்ளவர்களை மட்டுமே அடையும்",
@@ -566,11 +555,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} ஐக் குறிப்பிடு",
   "chat.thread.someone_talking": "{hold}. {name} பேசிக்கொண்டிருக்கிறார்.",
   "chat.thread.attach_note":
-    "கோப்புகள் புளூடூத் வரம்பில் மட்டுமே செல்லும். உரையும் பணப்பரிமாற்றமும் இணையத் தொடர்புகளை அடையும்; இணைப்புக் கோப்புகள் அடையாது.",
+    "வீடியோக்களும் கோப்புகளும் புளூடூத் வரம்பிற்குள் மட்டுமே செல்லும். நீங்கள் ஆன்லைனில் இருக்கும்போது புகைப்படங்களும் குரல் குறிப்புகளும் இணையத் தொடர்புகளையும் சென்றடையும்.",
   "chat.thread.media_securing":
     "முதலில் அவர்களுடன் குறியாக்கம் அமைக்கப்படுகிறது. சற்று நேரத்தில் மீண்டும் முயலுங்கள்.",
   "chat.thread.media_unsupported":
     "அவர்களின் செயலியால் குறியாக்கம் செய்யப்பட்ட புகைப்படங்களையோ குரல் குறிப்புகளையோ பெற முடியாது, எனவே இது அனுப்பப்படவில்லை.",
+  "chat.thread.media_tor":
+    "Tor இயங்கும்போது புகைப்படங்களும் குரல் குறிப்புகளும் இணையம் வழியாகச் செல்ல முடியாது.",
   "chat.thread.message_peer": "{name} க்குச் செய்தி அனுப்பு",
   "chat.thread.send": "செய்தி அனுப்பு",
   "chat.thread.group": "குழு",
@@ -596,10 +587,12 @@ export const strings: Strings = {
   "chat.bubble.forwarded": "முன்னனுப்பப்பட்டது",
   "chat.bubble.attachment": "இணைப்பு",
   "chat.bubble.a11y": "{sender}: {body}",
-  "chat.bubble.a11y_hint":
-    "மேலும் தேர்வுகளுக்கு இருமுறை தட்டிப் பிடித்திருங்கள்",
+  "chat.bubble.a11y_hint": "மேலும் தேர்வுகளுக்கு இருமுறை தட்டிப் பிடித்திருங்கள்",
   "chat.bubble.more_options": "மேலும் தேர்வுகள்",
   "chat.bubble.open_link": "{link} ஐத் திற",
+  "chat.bubble.link_confirm_body":
+    "உங்கள் உலாவியில், Airhop-க்கு வெளியே திறக்கும். தளம் உங்கள் IP முகவரியைப் பார்க்க முடியும்.",
+  "chat.bubble.link_confirm_open": "திற",
   "chat.bubble.status_delivered": "சேர்ப்பிக்கப்பட்டது",
   "chat.bubble.status_read": "படிக்கப்பட்டது",
   "chat.bubble.failed_retry": "அனுப்ப முடியவில்லை. மீண்டும் முயலத் தட்டுங்கள்.",
@@ -608,8 +601,7 @@ export const strings: Strings = {
   "chat.info.title": "செய்தித் தகவல்",
   "chat.info.delivered_to": "{name} க்குச் சேர்ப்பிக்கப்பட்டது",
   "chat.info.read_by": "{name} படித்தார்",
-  "chat.info.group_reach_desc":
-    "இப்போது அடையக்கூடியவர், சேர்ப்பிக்கப்பட்ட உறுதி அல்ல",
+  "chat.info.group_reach_desc": "இப்போது அடையக்கூடியவர், சேர்ப்பிக்கப்பட்ட உறுதி அல்ல",
   "chat.info.group_alone": "வேறு உறுப்பினர்கள் இல்லை",
   "chat.info.today_at": "இன்று {time}",
   "chat.info.sending": "அனுப்புகிறது…",
@@ -624,6 +616,22 @@ export const strings: Strings = {
   "chat.action.forward": "முன்னனுப்பு",
   "chat.action.select": "தேர்ந்தெடு",
   "chat.select.cancel": "தேர்வை ரத்துசெய்",
+  "chat.action.reply": "பதில்",
+  "chat.action.react": "{emoji} மூலம் எதிர்வினையாற்று",
+  "chat.reply.replying_to": "{name} க்குப் பதிலளிக்கிறீர்கள்",
+  "chat.reply.cancel": "பதிலை ரத்துசெய்",
+  "chat.reply.a11y": "{name} க்கான பதில் ({snippet}): {body}",
+  "chat.reply.show_quoted": "மேற்கோள் காட்டிய செய்தியைக் காட்டு",
+  "chat.reaction.chip": "{emoji} எதிர்வினை",
+  "chat.preview.reaction": "{emoji} மூலம் எதிர்வினையாற்றினார்",
+  "chat.preview.ecash": "ecash",
+  "chat.remote_media.body":
+    "bitchat இலிருந்து பகிரப்பட்டது. Airhop ஆல் இதைத் திறக்க முடியாது.",
+  "chat.remote_media.tap_load": "ஏற்றத் தட்டுங்கள்",
+  "chat.remote_media.loading": "ஏற்றுகிறது…",
+  "chat.remote_media.failed": "ஏற்ற முடியவில்லை. மீண்டும் முயலத் தட்டுங்கள்.",
+  "chat.remote_media.internet_off": "இணையம் அணைக்கப்பட்டுள்ளது",
+  "chat.remote_media.tor_paused": "Tor இயங்கும் வரை நிறுத்தப்பட்டுள்ளது",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "கேமரா",
@@ -640,11 +648,9 @@ export const strings: Strings = {
   "chat.attach.ecash": "ecash அனுப்பு",
   "chat.attach.ecash_desc": "உங்கள் பணப்பையிலிருந்து Cashu sat அனுப்புங்கள்",
   "chat.attach.location": "இடம்",
-  "chat.attach.location_desc":
-    "நீங்கள் இப்போது எங்கே இருக்கிறீர்கள் என்பதை அனுப்புங்கள்",
+  "chat.attach.location_desc": "நீங்கள் இப்போது எங்கே இருக்கிறீர்கள் என்பதை அனுப்புங்கள்",
   "chat.attach.live": "நேரலைக்குச் செல்",
-  "chat.attach.live_desc":
-    "அருகிலுள்ளவர்களுக்கு உங்கள் கேமராவை நேரலையாக்குங்கள்",
+  "chat.attach.live_desc": "அருகிலுள்ளவர்களுக்கு உங்கள் கேமராவை நேரலையாக்குங்கள்",
   "chat.attach.title": "இணை",
 
   // ---- Chat: location pin ----
@@ -743,6 +749,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 வினாடிகள் முன்னால்",
   "chat.media.image": "படம்",
   "chat.media.tap_load_photo": "புகைப்படத்தை ஏற்றத் தட்டுங்கள்",
+  "chat.media.tap_load_voice": "குரல் குறிப்பை ஏற்றத் தட்டுங்கள்",
   "chat.media.open_document": "{name} ஐத் திற",
   "chat.media.document": "ஆவணம்",
   "chat.media.tap_load_video": "வீடியோவை ஏற்றத் தட்டுங்கள்",
@@ -765,6 +772,12 @@ export const strings: Strings = {
     "ஒளிபரப்பு இணைப்புக் கோப்பு கையொப்பமிடப்படுகிறது ஆனால் குறியாக்கம் செய்யப்படுவதில்லை, எனவே அதைத் தனிப்பட்ட சேனலுக்கு அனுப்பினால் அது வெளிப்படையாகிவிடும், இங்குள்ள உரை குறியாக்கமாகவே இருக்கும்.",
   "media.blocked.private_group":
     "ஒளிபரப்பு இணைப்புக் கோப்பு கையொப்பமிடப்படுகிறது ஆனால் குறியாக்கம் செய்யப்படுவதில்லை, எனவே அதைத் தனிப்பட்ட குழுவுக்கு அனுப்பினால் அது வெளிப்படையாகிவிடும், இங்குள்ள உரை குறியாக்கமாகவே இருக்கும்.",
+  "media.blocked.group_voice":
+    "நேரடிக் குரல் புளூடூத் வரம்பில் உள்ள குழு உறுப்பினர்களைச் சென்றடையும். இப்போது இந்தக் குழுவிலிருந்து யாரும் வரம்பில் இல்லை. குழுவுக்குக் குரல் குறிப்பு அனுப்ப இணையம் தேவை.",
+  "media.blocked.group_voice_tor":
+    "நேரடிக் குரல் புளூடூத் வரம்பில் உள்ள குழு உறுப்பினர்களைச் சென்றடையும். இப்போது இந்தக் குழுவிலிருந்து யாரும் வரம்பில் இல்லை. Tor இயங்கும்போது குரல் குறிப்பு இணையம் வழியாகச் செல்ல முடியாது.",
+  "media.blocked.group_voice_off":
+    "குழுவில் பேசுவதற்கு நேரடிக் குரல் தேவை, அது அணைக்கப்பட்டுள்ளது. புளூடூத் வரம்பில் உள்ள உறுப்பினர்களைச் சென்றடைய அமைப்புகளில் அதை இயக்கவும்.",
   "media.blocked.location_channel":
     "இடச் சேனல் இணையம் வழியாக மக்களை அடைகிறது, புகைப்படங்கள், கோப்புகள், குரல் குறிப்புகள் புளூடூத் வழியாகப் பயணிக்கின்றன, எனவே அவை ஒருபோதும் சென்றடையாது.",
 
@@ -776,25 +789,20 @@ export const strings: Strings = {
   "chat.voice.slide_cancel": "ரத்துசெய்ய நகர்த்துங்கள்",
   "chat.voice.release_cancel": "ரத்துசெய்ய விடுங்கள்",
   "chat.voice.a11y_toggle": "பேசத் தொடங்கவோ நிறுத்தவோ இருமுறை தட்டுங்கள்.",
-  "chat.voice.limit_reached":
-    "இரண்டு நிமிட வரம்பு எட்டப்பட்டது, அனுப்ப விடுங்கள்",
-  "chat.voice.limit_sent":
-    "இரண்டு நிமிட வரம்பு எட்டப்பட்டது, குறிப்பு அனுப்பப்பட்டது",
+  "chat.voice.limit_reached": "இரண்டு நிமிட வரம்பு எட்டப்பட்டது, அனுப்ப விடுங்கள்",
+  "chat.voice.limit_sent": "இரண்டு நிமிட வரம்பு எட்டப்பட்டது, குறிப்பு அனுப்பப்பட்டது",
   "chat.voice.stop_send": "பதிவை நிறுத்தி அனுப்பு",
   "chat.video_note.hold": "வீடியோ குறிப்பைப் பதிவுசெய்ய அழுத்திப் பிடிக்கவும்",
-  "chat.video_note.a11y_toggle":
-    "பதிவைத் தொடங்க அல்லது நிறுத்த இருமுறை தட்டவும்.",
+  "chat.video_note.a11y_toggle": "பதிவைத் தொடங்க அல்லது நிறுத்த இருமுறை தட்டவும்.",
   "chat.video_note.not_recorded": "வீடியோ குறிப்பு பதிவாகவில்லை",
-  "chat.video_note.limit_sent":
-    "நேரம் முடிந்தது, வீடியோ குறிப்பு அனுப்பப்பட்டது",
+  "chat.video_note.limit_sent": "நேரம் முடிந்தது, வீடியோ குறிப்பு அனுப்பப்பட்டது",
   "chat.video_note.a11y": "வீடியோ குறிப்பு, ஒலிக்கு இருமுறை தட்டவும்",
   "chat.video_note.sound_on": "ஒலியை இயக்கு",
   "chat.video_note.sound_off": "ஒலியை முடக்கு",
   "chat.live_video.preview": "நேரலை வீடியோ",
   "chat.live_video.badge": "நேரலை",
   "chat.live_video.reconnecting": "மீண்டும் இணைக்கிறது…",
-  "chat.live_video.a11y":
-    "{name} நேரலையில் உள்ளார். பார்க்க இருமுறை தட்டுங்கள்.",
+  "chat.live_video.a11y": "{name} நேரலையில் உள்ளார். பார்க்க இருமுறை தட்டுங்கள்.",
   "chat.live_video.live_from": "{name} நேரலையில் உள்ளார்",
   "chat.live_video.sound": "ஒலி",
   "chat.live_video.ended": "நேரலை முடிந்தது",
@@ -807,8 +815,7 @@ export const strings: Strings = {
     "முடித்தால் பதிவு இந்த உரையாடலிலேயே இருக்கும். நிராகரித்தால் பார்க்கும் அனைவரிடமும் அதை அழிக்கச் சொல்லப்படும்.",
   "chat.live_video.discard": "நிராகரி",
   "chat.live_video.keep": "நேரலையைத் தொடர்",
-  "chat.live_video.audience_room":
-    "புளூடூத் வரம்பில் உள்ள அனைவரும் பார்க்கலாம்.",
+  "chat.live_video.audience_room": "புளூடூத் வரம்பில் உள்ள அனைவரும் பார்க்கலாம்.",
   "chat.live_video.audience_dm": "{name} மட்டுமே பார்க்க முடியும்.",
   "chat.live_video.nobody": "இப்போது பார்க்க வரம்பில் யாரும் இல்லை.",
   "chat.live_video.quality_low": "குறைவு",
@@ -830,7 +837,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "மைக்ரோஃபோன்",
   "chat.live_video.no_sound": "ஒலி இல்லை",
   "chat.live_video.flip": "கேமராவை மாற்று",
-  "chat.live_video.camera_failed": "கேமராவைத் திறக்க முடியவில்லை",
   "chat.live_video.camera_lost": "கேமரா நின்றதால் நேரலை முடிந்தது",
   "chat.live_video.failed": "நேரலைக்குச் செல்ல முடியவில்லை",
   "chat.live_video.kept_here":
@@ -877,15 +883,13 @@ export const strings: Strings = {
     "இந்தப் பணப்பரிமாற்றத்தை உங்கள் பணப்பைக்கே திரும்ப எடுத்துக்கொண்டீர்கள், எனவே இது சேர்ப்பிக்கப்படாது",
   "chat.info.about": "பற்றி",
   "chat.info.group_desc":
-    "ஒரு தனிப்பட்ட குழு. உருவாக்கியவர் சேர்த்த உறுப்பினர்கள் மட்டுமே படிக்க முடியும், இது புளூடூத்திலேயே இருக்கும்.",
+    "ஒரு தனிப்பட்ட குழு. அதன் உறுப்பினர்கள் மட்டுமே படிக்க முடியும், புளூடூத் அல்லது இணையம் வழியாக.",
   "chat.info.teleported_desc":
     "இந்த geohash கட்டத்துக்கான பொது இடச் சேனல். அந்தக் கட்டத்தில் உள்ள யாரும், Airhop இலோ bitchat இலோ, இதை இணையம் வழியாகப் பகிர்கிறார்கள். நீங்கள் தொலைவிலிருந்து வந்திருக்கிறீர்கள், உடலால் இங்கு இல்லை.",
   "chat.info.custom_desc":
     "தனிப்பயன் சேனல். பெயர் தெரிந்த யாரும் எந்த Airhop அல்லது bitchat சாதனத்திலிருந்தும் சேரலாம்.",
   "chat.info.private_e2ee": "தனிப்பட்டது · முனை முதல் முனை வரை குறியாக்கம்",
   "chat.info.public_plain": "பொது · குறியாக்கம் இல்லை",
-  "chat.info.group_privacy":
-    "கீழே காட்டப்பட்டுள்ள உறுப்பினர்கள் மட்டுமே இந்தக் குழுவைப் படிக்க முடியும். செய்திகள் புளூடூத்திலேயே இருக்கும், எனவே வரம்புக்கு வெளியே உள்ள உறுப்பினர்கள் திரும்பியதும் அவற்றைப் பெறுவார்கள்.",
   "chat.info.teleport_privacy":
     "நீங்கள் தொலைவிலிருந்து வந்த இடம். இது இந்தக் கட்டத்தில் உள்ள அனைவரையும் இணையம் வழியாக அடையும், புளூடூத் வரம்பில் யாரையும் அடையாது.",
   "chat.info.location_off_privacy":
@@ -914,8 +918,7 @@ export const strings: Strings = {
   "chat.info.relays": "ரிலேக்கள்",
   "chat.info.show_relays": "இந்தச் சேனலைச் சுமக்கும் ரிலேக்களைக் காட்டு",
   "chat.info.relay_custom": "தனிப்பயன்",
-  "chat.info.relays_none":
-    "எதுவும் இல்லை. இந்தக் கட்டம் இப்போது புளூடூத் மட்டுமே.",
+  "chat.info.relays_none": "எதுவும் இல்லை. இந்தக் கட்டம் இப்போது புளூடூத் மட்டுமே.",
   "chat.info.search_members": "உறுப்பினர்களைத் தேடு",
   "chat.info.search_members_placeholder": "உறுப்பினர்களைத் தேடு…",
   "chat.info.teleported": "தொலைவிலிருந்து",
@@ -937,8 +940,7 @@ export const strings: Strings = {
     "சரிபார்க்க நிலையான அடையாளம் இல்லாத geohash புனைபெயர்",
   "chat.contact.verified": "சரிபார்க்கப்பட்டது",
   "chat.contact.verified_desc": "அவர்களின் QR குறியீட்டை ஸ்கேன் செய்தீர்கள்",
-  "chat.contact.verified_desc_compared":
-    "அவர்களுடன் குறியீடுகளை ஒப்பிட்டீர்கள்",
+  "chat.contact.verified_desc_compared": "அவர்களுடன் குறியீடுகளை ஒப்பிட்டீர்கள்",
   "chat.contact.not_verified": "சரிபார்க்கப்படவில்லை",
   "chat.contact.not_verified_desc":
     "இது உண்மையிலேயே அவர்கள்தானா என உறுதிசெய்ய அவர்களின் குறியீட்டை ஸ்கேன் செய்யுங்கள், அல்லது அழைப்பில் ஒன்றை ஒப்பிடுங்கள்",
@@ -955,7 +957,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "பியர் அடையாளம்",
   "chat.contact.rename": "மறுபெயரிடு",
   "chat.contact.rename_needs_contact":
-    "சாவிகள் உங்களிடம் உள்ளவர்களை மறுபெயரிடலாம். முதலில் தொடர்பு அட்டைகளைப் பரிமாறிக்கொள்ளுங்கள், பிறகு இது நீங்கள் மட்டும் பார்க்கும் பெயராகும்.",
+    "சாவிகள் உங்களிடம் உள்ளவர்களை மறுபெயரிடலாம். முதலில் தொடர்புகளைப் பரிமாறிக்கொள்ளுங்கள், பிறகு இது நீங்கள் மட்டும் பார்க்கும் பெயராகும்.",
   "chat.contact.rename_needs_keys":
     "இந்தத் தொடர்புக்கு இன்னும் சாவிகள் இல்லை. அவர்களுக்குச் செய்தி அனுப்புங்கள், அல்லது அவர்களின் குறியீட்டை ஸ்கேன் செய்யுங்கள், பிறகு நீங்கள் மட்டும் பார்க்கும் பெயரைக் கொடுக்கலாம்.",
   "chat.contact.renamed_by_you": "அவர்களுக்கு நீங்கள் வைத்த பெயர்",
@@ -974,8 +976,7 @@ export const strings: Strings = {
     "அவர்கள் அருகில் இருக்கும்போது மட்டுமே அழைப்பு செயல்படும்",
   "chat.contact.ring_hint_not_allowed":
     "அவர்களை அழைக்க உங்களுக்கு அனுமதி வழங்கவில்லை",
-  "chat.contact.ring_hint_snoozed":
-    "அவர்கள் இப்போதைக்கு அழைப்புகளை ஒத்திவைத்துள்ளனர்",
+  "chat.contact.ring_hint_snoozed": "அவர்கள் இப்போதைக்கு அழைப்புகளை ஒத்திவைத்துள்ளனர்",
   "chat.contact.ring_hint_too_soon": "அவர்கள் சற்று முன்புதான் அழைக்கப்பட்டனர்",
   "chat.contact.ring_hint_again_in": "{time} கழித்து மீண்டும் அழைக்கவும்",
 
@@ -992,8 +993,9 @@ export const strings: Strings = {
     "இதை வைத்திருக்கும் அனைவரும் இதை அகற்றுமாறு கேட்கப்படுவார்கள். இதைச் செயல்தவிர்க்க முடியாது.",
   "chat.notices.permanent": "நிரந்தரம்",
   "chat.notices.fades_soon": "விரைவில் மறையும்",
-  "chat.notices.1_day": "1 நாள்",
-  "chat.notices.3_days": "3 நாட்கள்",
+  "chat.notices.1_hour": "1 மணிநேரம்",
+  "chat.notices.6_hours": "6 மணிநேரம்",
+  "chat.notices.24_hours": "24 மணிநேரம்",
   "chat.notices.7_days": "7 நாட்கள்",
   "chat.notices.fading": "மறைகிறது",
   "chat.notices.scope_geo": "புவி",
@@ -1018,14 +1020,10 @@ export const strings: Strings = {
   "chat.search.no_documents": "இன்னும் ஆவணங்கள் இல்லை",
   "chat.search.no_links": "இன்னும் இணைப்புகள் இல்லை",
   "chat.search.no_ecash": "இன்னும் ecash இல்லை",
-  "chat.search.no_photos_matching":
-    "“{query}” உடன் பொருந்தும் புகைப்படங்கள் இல்லை",
-  "chat.search.no_videos_matching":
-    "“{query}” உடன் பொருந்தும் வீடியோக்கள் இல்லை",
-  "chat.search.no_audio_matching":
-    "“{query}” உடன் பொருந்தும் ஒலி எதுவும் இல்லை",
-  "chat.search.no_documents_matching":
-    "“{query}” உடன் பொருந்தும் ஆவணங்கள் இல்லை",
+  "chat.search.no_photos_matching": "“{query}” உடன் பொருந்தும் புகைப்படங்கள் இல்லை",
+  "chat.search.no_videos_matching": "“{query}” உடன் பொருந்தும் வீடியோக்கள் இல்லை",
+  "chat.search.no_audio_matching": "“{query}” உடன் பொருந்தும் ஒலி எதுவும் இல்லை",
+  "chat.search.no_documents_matching": "“{query}” உடன் பொருந்தும் ஆவணங்கள் இல்லை",
   "chat.search.no_links_matching": "“{query}” உடன் பொருந்தும் இணைப்புகள் இல்லை",
   "chat.search.no_ecash_matching": "“{query}” உடன் பொருந்தும் ecash இல்லை",
   "chat.search.result_a11y": "{chat}, {sender} இடமிருந்து {kind}",
@@ -1082,22 +1080,16 @@ export const strings: Strings = {
 
   // ---- Mesh: status banner ----
   "mesh.banner.starting": "மெஷ் தொடங்குகிறது…",
-  "mesh.banner.no_bluetooth":
-    "இந்தச் சாதனத்தில் புளூடூத் இல்லை · இணையம் மட்டும்",
+  "mesh.banner.no_bluetooth": "இந்தச் சாதனத்தில் புளூடூத் இல்லை · இணையம் மட்டும்",
   "mesh.banner.bluetooth_off": "புளூடூத் முடக்கம் · மெஷ் கிடைக்கவில்லை",
   "mesh.banner.bluetooth_off_wifi":
     "புளூடூத் முடக்கம் · மெஷ் Wi-Fi வழியாக இயங்குகிறது",
   "mesh.banner.permission_needed": "புளூடூத் அனுமதி தேவை",
-  "mesh.banner.blocked":
-    "புளூடூத் தடுக்கப்பட்டுள்ளது · அமைப்புகளில் அனுமதியுங்கள்",
-  "mesh.banner.location_permission": "பியர்களைக் கண்டறிய இடம் தேவை",
+  "mesh.banner.blocked": "புளூடூத் தடுக்கப்பட்டுள்ளது · அமைப்புகளில் அனுமதியுங்கள்",
   "mesh.banner.advertising_unsupported":
     "இந்தத் தொலைபேசி மற்றவர்களைப் பார்க்க முடியும், ஆனால் இதைக் கண்டறிய முடியாது",
-  "mesh.banner.location_off_android":
-    "இடம் முடக்கம் · பியர்களைக் கண்டறிய Android க்கு இது தேவை",
   "mesh.banner.paused": "மெஷ் இடைநிறுத்தம் · நீங்கள் வெளியே இருக்கிறீர்கள்",
-  "mesh.banner.location_off":
-    "இடம் முடக்கம் · இடச் சேனல்கள் அருகில் மட்டுமே சென்றடையும்",
+  "mesh.banner.location_off": "இடம் முடக்கம் · இடச் சேனல்கள் அருகில் மட்டுமே சென்றடையும்",
   "mesh.banner.battery_saver": "மின்கல சேமிப்பு · குறைவாகத் தேடுகிறது",
   "mesh.banner.wipe_incomplete":
     "அழிப்பு முழுமையடையவில்லை · சில தரவு மிஞ்சியிருக்கலாம், மீண்டும் திறக்கும்போது முயலப்படும்",
@@ -1107,13 +1099,10 @@ export const strings: Strings = {
   "mesh.banner.clock_skew":
     "இந்தத் தொலைபேசியின் கடிகாரம் தவறாக உள்ளது · தேதியையும் நேரத்தையும் தானியங்கியாக அமையுங்கள்",
   "mesh.banner.internet_off": "இணையம் முடக்கம் · புளூடூத் மட்டும்",
-  "mesh.banner.relaying":
-    "அருகில் பியர் இல்லை · Nostr வழியாகக் கடத்தப்படுகிறது",
-  "mesh.banner.tor":
-    "Tor இயக்கத்தில் · இணையப் போக்குவரத்து திசைதிருப்பப்படுகிறது",
+  "mesh.banner.relaying": "அருகில் பியர் இல்லை · Nostr வழியாகக் கடத்தப்படுகிறது",
+  "mesh.banner.tor": "Tor இயக்கத்தில் · இணையப் போக்குவரத்து திசைதிருப்பப்படுகிறது",
   "mesh.banner.tor_starting": "Tor தொடங்குகிறது · இணைக்கிறது",
-  "mesh.banner.tor_blocked":
-    "Tor இணைக்க முடியவில்லை · மெஷ் இன்னும் இயங்குகிறது",
+  "mesh.banner.tor_blocked": "Tor இணைக்க முடியவில்லை · மெஷ் இன்னும் இயங்குகிறது",
   "mesh.banner.gateway":
     "இணைய நுழைவாயில் இயக்கத்தில் · அருகிலுள்ள பியர்களுக்குக் கடத்துகிறது",
   "mesh.banner.bridge": "மெஷ் பாலம் இயக்கத்தில் · பொது அரட்டை இணைக்கப்பட்டது",
@@ -1125,7 +1114,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "மெஷை மீண்டும் தொடங்குகிறது",
   "mesh.banner.hint.enable_bluetooth":
     "புளூடூத்தை இயக்கும்படி Android ஐக் கேட்கிறது",
-  "mesh.banner.hint.location_settings": "அமைப்பின் இட அமைப்புகளைத் திறக்கிறது",
   "mesh.banner.hint.app_settings":
     "அமைப்பு அமைவுகளில் Airhop இன் அனுமதிகளைத் திறக்கிறது",
   "mesh.banner.hint.battery_settings":
@@ -1144,20 +1132,13 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "புளூடூத் முடக்கம் · தேடவில்லை",
   "mesh.radar.permission_needed": "புளூடூத் அனுமதி தேவை",
   "mesh.radar.blocked": "புளூடூத் தடுக்கப்பட்டுள்ளது",
-  "mesh.radar.location_permission": "இட அனுமதி தேவை",
-  "mesh.radar.location_off": "இடம் முடக்கம் · தேடவில்லை",
-  "mesh.radar.hint_rings":
-    "வளையங்கள் BLE சமிக்ஞை வலிமையைக் காட்டுகின்றன, தூரத்தை அல்ல",
+  "mesh.radar.hint_rings": "வளையங்கள் BLE சமிக்ஞை வலிமையைக் காட்டுகின்றன, தூரத்தை அல்ல",
   "mesh.radar.hint_checking": "புளூடூத்தும் அனுமதிகளும் சரிபார்க்கப்படுகின்றன",
   "mesh.radar.hint_internet": "செய்திகள் இணையம் வழியாகப் பயணிப்பது தொடரும்",
   "mesh.radar.hint_turn_on": "பியர்களைக் கண்டறியப் புளூடூத்தை இயக்குங்கள்",
   "mesh.radar.hint_allow": "பியர்களைக் கண்டறியப் புளூடூத்தை அனுமதியுங்கள்",
   "mesh.radar.hint_allow_settings":
     "பியர்களைக் கண்டறிய அமைப்புகளில் புளூடூத்தை அனுமதியுங்கள்",
-  "mesh.radar.hint_location_permission":
-    "Android 11 மற்றும் அதற்கு முந்தையவற்றுக்குப் புளூடூத் வழியாகத் தேட இடம் தேவை",
-  "mesh.radar.hint_android_location":
-    "புளூடூத் தேடல் முடிவுகளைத் தர Android க்கு இடம் இயக்கத்தில் இருக்க வேண்டும்",
   "mesh.radar.signal_strong": "வலிமையானது",
   "mesh.radar.signal_medium": "நடுத்தரம்",
   "mesh.radar.signal_weak": "பலவீனம்",
@@ -1192,13 +1173,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "நேரடிச் செய்தி அனுப்பு",
   "mesh.peer.message": "செய்தி",
   "mesh.peer.send_sats": "ecash அனுப்பு",
-  "mesh.peer.amount_placeholder": "sat இல் தொகை",
-  "mesh.peer.amount_first": "ecash அனுப்பு, முதலில் தொகையை உள்ளிடுங்கள்",
-  "mesh.peer.cancel_send": "ecash அனுப்புவதை ரத்துசெய்",
   "mesh.peer.view_peer_online": "பியர் {name} ஐப் பார், ஆன்லைன்",
   "mesh.peer.view_relay_online": "பியர் {name} ஐப் பார், ஆன்லைன், ரிலே முனை",
   "mesh.peer.last_seen_at": "கடைசியாகப் பார்த்தது {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} அனுப்பு",
   "mesh.peer.direct": "நேரடி இணைப்பு",
   "mesh.peer.check_distance": "தூரத்தைச் சரிபார்",
   "mesh.peer.checking": "சரிபார்க்கிறது",
@@ -1244,11 +1221,9 @@ export const strings: Strings = {
   "wallet.choose.scan": "QR குறியீட்டை ஸ்கேன் செய்",
   "wallet.choose.scan_desc": "எந்தப் பணப்பையிலிருந்தும் Cashu டோக்கன்",
   "wallet.choose.topup": "Lightning மூலம் நிரப்பு",
-  "wallet.choose.topup_desc":
-    "எந்த Lightning பணப்பையிலிருந்தும் பட்டியலைச் செலுத்து",
+  "wallet.choose.topup_desc": "எந்த Lightning பணப்பையிலிருந்தும் பட்டியலைச் செலுத்து",
   "wallet.choose.token": "டோக்கனை உருவாக்கு",
-  "wallet.choose.token_desc":
-    "பகிர் அல்லது QR குறியீட்டைக் காட்டு, இணைப்பில்லாமலும்",
+  "wallet.choose.token_desc": "பகிர் அல்லது QR குறியீட்டைக் காட்டு, இணைப்பில்லாமலும்",
   "wallet.choose.zap": "ஒரு Nostr தொடர்புக்கு zap அனுப்பு",
   "wallet.choose.zap_desc": "அவர்களின் npub-க்கு, இணையம் வழியாக",
   "wallet.choose.invoice": "Lightning பட்டியலைச் செலுத்து",
@@ -1331,7 +1306,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "ஒரு Cashu டோக்கனை ஒட்டுங்கள். ஆன்லைனில் அது உடனே நாணயச்சாலையில் பணமாக்கப்படும்; ஆஃப்லைனில் சேமிக்கப்பட்டு, நீங்கள் மீண்டும் ஆன்லைனுக்கு வந்ததும் நாணயச்சாலையுடன் தானாக உறுதிசெய்யப்படும்.",
   "wallet.receive.scan": "ecash QR குறியீட்டை ஸ்கேன் செய்",
-  "wallet.receive.scan_short": "QR ஸ்கேன்",
   "wallet.receive.receiving": "பெறுகிறது…",
   "wallet.receive.paste": "ஒட்டுப்பலகையிலிருந்து ஒட்டு",
   "wallet.receive.trust_mint_body":
@@ -1348,7 +1322,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "npub1… அல்லது 64 எழுத்து பதினாறடிமான Nostr பொதுச் சாவியை உள்ளிடுங்கள்.",
   "wallet.zap.sent": "nutzap அனுப்பப்பட்டது",
-  "wallet.zap.failed": "zap தோல்வி",
   "wallet.zap.body":
     "அவர்கள் NIP-61 nutzap தகவலை வெளியிட்டால், ecash அவர்களின் சாவியுடன் பூட்டப்படும், எனவே வேறு யாரும் அதைச் செலவழிக்க முடியாது, திரும்பப்பெறவும் முடியாது. இல்லையெனில் இது திரும்பப் பெறக்கூடிய டோக்கனாகச் செல்லும். எது நடந்தது என்பது உங்களுக்குச் சொல்லப்படும்.",
   "wallet.zap.contact": "{name} க்கு zap அனுப்பு",
@@ -1521,13 +1494,11 @@ export const strings: Strings = {
   "wallet.backup.check_copy": "உங்கள் நகலைச் சரிபாருங்கள்",
   "wallet.backup.confirm": "உறுதிசெய்",
   "wallet.backup.restore_title": "ஒரு சொற்றொடரிலிருந்து மீட்பு",
-  "wallet.backup.phrase_placeholder":
-    "பன்னிரண்டு சொற்கள், இடைவெளியால் பிரிக்கப்பட்டவை",
+  "wallet.backup.phrase_placeholder": "பன்னிரண்டு சொற்கள், இடைவெளியால் பிரிக்கப்பட்டவை",
   "wallet.backup.no_mints_yet":
     "இன்னும் நாணயச்சாலை எதுவும் சேர்க்கப்படவில்லை. மீட்பு ஒரு குறிப்பிட்ட நாணயச்சாலையிடம் கேட்க வேண்டும், எனவே முதலில் நீங்கள் பயன்படுத்தியவற்றைச் சேருங்கள்.",
   "wallet.backup.scanning": "தேடுகிறது…",
-  "wallet.backup.restore_progress":
-    "{mint} · {total} இல் சாவித் தொகுப்பு {step}",
+  "wallet.backup.restore_progress": "{mint} · {total} இல் சாவித் தொகுப்பு {step}",
   "wallet.backup.will_scan":
     "தேடப்படும்: {mints}. நீங்கள் சேர்க்காத நாணயச்சாலையிடம் ஒருபோதும் கேட்கப்படுவதில்லை, எனவே அதன் இருப்பு கண்ணுக்குத் தெரியாமலேயே இருக்கும்.",
   "wallet.backup.word_n": "சொல் {position}",
@@ -1582,8 +1553,7 @@ export const strings: Strings = {
   "wallet.pending.share_again": "டோக்கனை மீண்டும் பகிர்",
   "wallet.pending.mark_delivered": "பெறப்பட்டது எனக் குறி",
   "wallet.pending.delivered": "பெறப்பட்டது",
-  "wallet.pending.reclaim_into":
-    "இந்த டோக்கனை உங்கள் இருப்புக்குத் திரும்பப் பெறு",
+  "wallet.pending.reclaim_into": "இந்த டோக்கனை உங்கள் இருப்புக்குத் திரும்பப் பெறு",
   "wallet.activity.title": "செயல்பாடு",
   "wallet.activity.none": "இன்னும் எதுவும் இல்லை",
   "wallet.activity.none_hint":
@@ -1644,8 +1614,7 @@ export const strings: Strings = {
     "பூட்டப்பட்ட பணப்பரிமாற்றங்களைத் திரும்பப் பெற முடியாது: இப்போது இந்த நாணயங்களை அவர்களின் சாவியால் மட்டுமே செலவழிக்க முடியும்.",
   "wallet.pay.reclaimable":
     "இது சென்றடைந்ததாக நீங்கள் உறுதிசெய்யும் வரை செயல்பாடு பகுதியிலிருந்து திரும்பப் பெறக்கூடியதாக இருக்கும்.",
-  "wallet.pay.why_no_relay":
-    "ரிலே இணைப்பு இல்லாததால் இந்த வழியில் அனுப்பப்பட்டது.",
+  "wallet.pay.why_no_relay": "ரிலே இணைப்பு இல்லாததால் இந்த வழியில் அனுப்பப்பட்டது.",
   "wallet.pay.why_no_shared_mint":
     "அவர்கள் ஏற்கும் எந்த நாணயச்சாலையிலும் உங்களிடம் போதுமான இருப்பு இல்லாததால் இந்த வழியில் அனுப்பப்பட்டது.",
   "wallet.pay.why_no_nutzap_info":
@@ -1673,10 +1642,8 @@ export const strings: Strings = {
   "wallet.scan.camera_purpose": "ecash QR குறியீட்டை ஸ்கேன் செய்ய",
   "wallet.scan.photo_label": "புகைப்பட அணுகல்",
   "wallet.scan.photo_purpose": "ஒரு படத்திலிருந்து ecash QR ஐப் படிக்க",
-  "wallet.scan.no_token":
-    "அந்தப் படத்தில் ecash டோக்கன் எதுவும் கிடைக்கவில்லை.",
-  "wallet.scan.no_invoice":
-    "அந்தப் படத்தில் Lightning பட்டியல் எதுவும் கிடைக்கவில்லை.",
+  "wallet.scan.no_token": "அந்தப் படத்தில் ecash டோக்கன் எதுவும் கிடைக்கவில்லை.",
+  "wallet.scan.no_invoice": "அந்தப் படத்தில் Lightning பட்டியல் எதுவும் கிடைக்கவில்லை.",
   "wallet.scan.unreadable": "அந்தப் படத்தைப் படிக்க முடியவில்லை.",
   "wallet.scan.camera_failed":
     "கேமராவைத் தொடங்க முடியவில்லை. மற்ற கேமரா செயலிகளை மூடிவிட்டு மீண்டும் முயலுங்கள்.",
@@ -1684,17 +1651,14 @@ export const strings: Strings = {
   "wallet.scan.on_device":
     "இது இந்தச் சாதனத்திலேயே படிக்கப்படுகிறது; எதுவும் எங்கும் அனுப்பப்படுவதில்லை.",
   "wallet.scan.aim_token": "ஒரு ecash QR குறியீட்டில் காட்டுங்கள்.",
-  "wallet.scan.aim_invoice":
-    "ஒரு Lightning பட்டியலின் QR குறியீட்டில் காட்டுங்கள்.",
+  "wallet.scan.aim_invoice": "ஒரு Lightning பட்டியலின் QR குறியீட்டில் காட்டுங்கள்.",
   "wallet.scan.title_token": "ecash ஸ்கேன்",
   "wallet.scan.title_invoice": "பட்டியல் ஸ்கேன்",
   "wallet.scan.title_any": "QR குறியீட்டை ஸ்கேன் செய்",
-  "wallet.scan.aim_any":
-    "டோக்கன், பட்டியல் அல்லது npub QR குறியீட்டில் காட்டுங்கள்.",
+  "wallet.scan.aim_any": "டோக்கன், பட்டியல் அல்லது npub QR குறியீட்டில் காட்டுங்கள்.",
   "wallet.scan.no_any":
     "அந்தப் படத்தில் டோக்கன், பட்டியல் அல்லது npub எதுவும் கிடைக்கவில்லை.",
-  "wallet.scan.not_usable":
-    "இந்த QR குறியீட்டை Airhop இங்கே பயன்படுத்த முடியாது.",
+  "wallet.scan.not_usable": "இந்த QR குறியீட்டை Airhop இங்கே பயன்படுத்த முடியாது.",
   "wallet.scan.use_camera_a11y": "கேமராவால் ஸ்கேன் செய்",
   "wallet.scan.use_camera": "கேமராவைப் பயன்படுத்து",
   "wallet.scan.pick_image_a11y": "சேமித்த படத்திலிருந்து QR குறியீட்டைப் படி",
@@ -1736,8 +1700,7 @@ export const strings: Strings = {
   "wallet.svc.mint_unreachable": "நாணயச்சாலையை அடைய முடியவில்லை.",
   "wallet.svc.mint_http_error":
     "நாணயச்சாலை ஒரு பிழையுடன் பதிலளித்தது (HTTP {status}).",
-  "wallet.svc.tor_ios":
-    "iOS இல் நாணயச்சாலைக் கோரிக்கைகள் Tor வழியாகச் செல்வதில்லை.",
+  "wallet.svc.tor_ios": "iOS இல் நாணயச்சாலைக் கோரிக்கைகள் Tor வழியாகச் செல்வதில்லை.",
   "wallet.svc.tor_ios_body":
     "iOS இல் Nostr மட்டுமே Tor வழியாகச் செல்கிறது, எனவே இந்தக் கோரிக்கை திறந்த வலை வழியாக நாணயச்சாலையை அடைந்து உங்கள் IP ஐ இந்த ecash உடன் இணைக்கும். அமைப்புகளில் {setting} ஐ இயக்குங்கள், அல்லது முதலில் Tor ஐ முடக்குங்கள். மெஷ் வழியாக ecash அனுப்புவதும் பெறுவதும் தொடர்ந்து இயங்கும்.",
   "wallet.svc.internet_off":
@@ -1763,8 +1726,7 @@ export const strings: Strings = {
   "wallet.svc.storage_locked_body":
     "Airhop, உங்கள் ecash ஐ ஒரு குறியாக்கக் கோப்பில் வைக்கிறது, அதன் சாவி சாதனத்தின் சாவிக்கொத்தில் இருக்கிறது. சாதனத்தைத் திறந்து செயலியை மீண்டும் திறங்கள்.",
   "wallet.svc.bad_url": "அது செல்லுபடியாகும் URL அல்ல.",
-  "wallet.svc.needs_https":
-    "நாணயச்சாலையின் URL https:// என்று தொடங்க வேண்டும்.",
+  "wallet.svc.needs_https": "நாணயச்சாலையின் URL https:// என்று தொடங்க வேண்டும்.",
   "wallet.svc.refuse_http":
     "சாதாரண http வழியாக நாணயச்சாலையைப் பயன்படுத்த மறுக்கிறோம்.",
   "wallet.svc.refuse_http_body":
@@ -1777,8 +1739,7 @@ export const strings: Strings = {
     "இந்த டோக்கன் அதன் நாணயச்சாலையின் புதிய சாவிகளைப் பயன்படுத்துகிறது.",
   "wallet.svc.keyset_unknown_body":
     "அவற்றைப் பெற இப்போது நாணயச்சாலையை அணுக முடியவில்லை. எதுவும் இழக்கப்படவில்லை: இணையத்தில் இருக்கும்போது மீண்டும் பெறுங்கள்.",
-  "wallet.svc.keyset_rotated":
-    "நாணயச்சாலை இப்போதுதான் தனது சாவிகளை மாற்றியுள்ளது.",
+  "wallet.svc.keyset_rotated": "நாணயச்சாலை இப்போதுதான் தனது சாவிகளை மாற்றியுள்ளது.",
   "wallet.svc.keyset_rotated_body":
     "எதுவும் நகர்வதற்கு முன்பே அது கோரிக்கையை நிராகரித்தது, எனவே உங்கள் இருப்பு மாறவில்லை. ஒரு நிமிடத்தில் மீண்டும் முயற்சிக்கவும்.",
   "wallet.svc.wrong_mint":
@@ -1789,8 +1750,7 @@ export const strings: Strings = {
     "இந்த டோக்கனின் நாணயங்கள் அது குறிப்பிடும் நாணயவகையில் இல்லை.",
   "wallet.svc.unit_mismatch_body":
     "இது {label} எனக் குறிக்கப்பட்டுள்ளது, ஆனால் இதன் சில நாணயங்கள் {actual} இல் வெளியிடப்பட்டவை. அனுப்பியவரிடம் புதிய டோக்கனைக் கேளுங்கள். எதுவும் சேர்க்கப்படவில்லை.",
-  "wallet.svc.locked_other":
-    "இந்த நாணயங்கள் வேறொருவரின் பணப்பைக்குப் பூட்டப்பட்டுள்ளன.",
+  "wallet.svc.locked_other": "இந்த நாணயங்கள் வேறொருவரின் பணப்பைக்குப் பூட்டப்பட்டுள்ளன.",
   "wallet.svc.locked_other_body":
     "அவை யாருக்குப் பூட்டப்பட்டனவோ அவர் மட்டுமே அவற்றைப் பெற முடியும். எதுவும் சேர்க்கப்படவில்லை.",
   "wallet.svc.coins_refused":
@@ -1805,8 +1765,7 @@ export const strings: Strings = {
     "ஆன்லைனுக்கு வந்ததும் இதைப் பெறுங்கள். அதுவரை வேறு யாரும் இதை எடுக்க முடியாது.",
   "wallet.svc.offline_cap":
     "ஆஃப்லைனில், ஒவ்வொரு நாணயச்சாலைக்கும் உறுதிசெய்யப்படாத ecash வரம்பு {limit}.",
-  "wallet.svc.offline_unchecked":
-    "இந்த ecash-ஐ ஆஃப்லைனில் சரிபார்க்க முடியாது.",
+  "wallet.svc.offline_unchecked": "இந்த ecash-ஐ ஆஃப்லைனில் சரிபார்க்க முடியாது.",
   "wallet.svc.claim_online_body":
     "ஆன்லைனுக்கு வந்து, நாணயச்சாலை இதை உறுதிசெய்ய முடியும்போது இதைப் பெறுங்கள்.",
   "wallet.svc.already_spent": "இந்த ecash ஏற்கெனவே செலவழிக்கப்பட்டுவிட்டது.",
@@ -1820,8 +1779,7 @@ export const strings: Strings = {
   "wallet.svc.no_ecash": "இன்னும் ecash இல்லை.",
   "wallet.svc.no_ecash_body":
     "ஒரு நாணயச்சாலையைச் சேர்த்து Lightning மூலம் நிரப்புங்கள், அல்லது ஒருவரிடமிருந்து டோக்கனைப் பெறுங்கள்.",
-  "wallet.svc.split_across_mints":
-    "உங்கள் இருப்பு பல நாணயச்சாலைகளில் பிரிந்துள்ளது.",
+  "wallet.svc.split_across_mints": "உங்கள் இருப்பு பல நாணயச்சாலைகளில் பிரிந்துள்ளது.",
   "wallet.svc.mint_says_spent":
     "இந்த ecash ஏற்கெனவே செலவழிக்கப்பட்டதாக நாணயச்சாலை தெரிவித்தது.",
   "wallet.svc.issue_against_invoice":
@@ -1840,10 +1798,8 @@ export const strings: Strings = {
   "wallet.svc.mint_did_not_pay":
     "நாணயச்சாலை இந்தப் பட்டியலைச் செலுத்தவில்லை. உங்கள் இருப்பு மாறவில்லை.",
   "wallet.svc.not_an_invoice": "அது Lightning பட்டியல் அல்ல.",
-  "wallet.svc.not_an_invoice_body":
-    "lnbc என்று தொடங்கும் bolt11 பட்டியலை ஒட்டுங்கள்.",
-  "wallet.svc.insufficient_for_invoice":
-    "இந்தப் பட்டியலுக்கு இருப்பு போதவில்லை.",
+  "wallet.svc.not_an_invoice_body": "lnbc என்று தொடங்கும் bolt11 பட்டியலை ஒட்டுங்கள்.",
+  "wallet.svc.insufficient_for_invoice": "இந்தப் பட்டியலுக்கு இருப்பு போதவில்லை.",
   "wallet.svc.coins_raced_invoice_body":
     "எதுவும் கழிக்கப்படவில்லை, பட்டியலும் செலுத்தப்படவில்லை. மீண்டும் முயலுங்கள்.",
   "wallet.svc.same_mint": "வேறு சேருமிட நாணயச்சாலையைத் தேர்ந்தெடுங்கள்.",
@@ -1934,8 +1890,7 @@ export const strings: Strings = {
   "contacts.scan.photo_purpose": "நீங்கள் சேமித்த QR குறியீட்டை ஸ்கேன் செய்ய",
   "contacts.scan.photo_needed":
     "படத்தைத் தேர்ந்தெடுக்கப் புகைப்பட அணுகல் தேவை. பியர் அடையாளம் வழியாக இன்னும் சேர்க்கலாம்.",
-  "contacts.scan.no_qr":
-    "அந்தப் படத்தில் Airhop இன் QR குறியீடு எதுவும் கிடைக்கவில்லை.",
+  "contacts.scan.no_qr": "அந்தப் படத்தில் Airhop இன் QR குறியீடு எதுவும் கிடைக்கவில்லை.",
   "contacts.scan.unreadable":
     "அந்தப் படத்திலிருந்து QR குறியீட்டைப் படிக்க முடியவில்லை.",
   "contacts.scan.bitchat_expired":
@@ -1975,8 +1930,7 @@ export const strings: Strings = {
     "அழைப்பில் ஒருவருக்கொருவர் படித்துக் காட்டுங்கள்",
   "contacts.verify.no_keys":
     "இந்தத் தொடர்புக்கு இன்னும் சாவிகள் இல்லை. அவர்களுக்குச் செய்தி அனுப்புங்கள், அல்லது சந்திக்கும்போது அவர்களின் குறியீட்டை ஸ்கேன் செய்யுங்கள்.",
-  "contacts.verify.compare_title":
-    "இவற்றை ஒருவருக்கொருவர் படித்துக் காட்டுங்கள்",
+  "contacts.verify.compare_title": "இவற்றை ஒருவருக்கொருவர் படித்துக் காட்டுங்கள்",
   "contacts.verify.compare_body":
     "உங்கள் குறியீட்டை {name} க்குப் படித்துக் காட்டுங்கள், அவர்கள் தங்கள் தொலைபேசியில் சரிபார்ப்பார்கள். பிறகு அவர்கள் படிக்கும் குறியீட்டை இங்குள்ள அவர்களின் குறியீட்டுடன் ஒப்பிடுங்கள். நீங்கள் ஒவ்வொருவரும் மற்றவரை உங்கள் சொந்தத் தொலைபேசியில் சரிபார்க்கப்பட்டவராகக் குறிக்கிறீர்கள். bitchat இத்தகைய சொற்களைக் காட்டாது, எனவே அதற்குப் பதிலாக அவர்களின் குறியீட்டை ஸ்கேன் செய்யுங்கள்.",
   "contacts.verify.your_code": "உங்கள் குறியீடு",
@@ -1990,9 +1944,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "பின் செல்",
-  "settings.coming_soon": "விரைவில் வருகிறது",
   "settings.opens_externally": "{label}, செயலிக்கு வெளியே திறக்கிறது",
-  "settings.peer_id": "பியர் அடையாளம்",
   "settings.share_peer_id": "உங்கள் பியர் அடையாளத்தைப் பகிர்",
   "settings.share_id_short": "அடையாளத்தைப் பகிர்",
   "settings.share_app": "Airhop செயலியைப் பகிர்",
@@ -2011,8 +1963,7 @@ export const strings: Strings = {
   "settings.search.a11y": "அமைப்புகளில் தேடு",
   "settings.search.close": "தேடலை மூடு",
   "settings.search.clear": "தேடலை அழி",
-  "settings.search.hint":
-    "எந்த அமைப்பையும் அதன் பெயரால் தேடுங்கள், அது எங்கிருந்தாலும்.",
+  "settings.search.hint": "எந்த அமைப்பையும் அதன் பெயரால் தேடுங்கள், அது எங்கிருந்தாலும்.",
   "settings.search.no_results": "“{query}” க்கு பொருந்தும் அமைப்பு இல்லை",
 
   // ---- Settings: hub rows ----
@@ -2020,8 +1971,7 @@ export const strings: Strings = {
   "settings.section.general_desc":
     "விருப்பத் தேர்வு அம்சங்கள், அனுப்பியதைத் திரும்பப்பெறல், ஊடகம், மீட்டமைப்பு",
   "settings.section.privacy": "தனியுரிமையும் பாதுகாப்பும்",
-  "settings.section.privacy_desc":
-    "Airhop பூட்டு, அறிவிப்புகள், தடுக்கப்பட்ட பியர்கள்",
+  "settings.section.privacy_desc": "Airhop பூட்டு, அறிவிப்புகள், தடுக்கப்பட்ட பியர்கள்",
   "settings.section.network": "வலையமைப்பும் ரிலேக்களும்",
   "settings.section.network_desc":
     "இணைய மாற்று, Nostr ரிலேக்கள், bitchat உடன் இயைபு",
@@ -2036,7 +1986,6 @@ export const strings: Strings = {
   "settings.group.internet": "இணையம்",
   "settings.group.nearby": "அருகில்",
   "settings.group.sync": "ஒத்திசைவு",
-  "settings.group.features": "அம்சங்கள்",
   "settings.group.messages": "செய்திகள்",
   "settings.group.local": "உள்ளூர்",
   "settings.group.media": "ஊடகம்",
@@ -2048,13 +1997,11 @@ export const strings: Strings = {
   "settings.group.theme": "தீம்",
   "settings.group.font": "எழுத்துரு",
   "settings.group.language": "மொழி",
-  "settings.section.diagnostics_desc":
-    "இணைப்பு நிலையும் அருகிலுள்ள சாதனங்களும்",
+  "settings.section.diagnostics_desc": "இணைப்பு நிலையும் அருகிலுள்ள சாதனங்களும்",
 
   // ---- Settings: diagnostics ----
   "settings.diag.ble_links": "புளூடூத் இணைப்புகள்",
-  "settings.diag.ble_links_desc":
-    "இந்தத் தொலைபேசி நேரடியாக இணைந்திருக்கும் சாதனங்கள்",
+  "settings.diag.ble_links_desc": "இந்தத் தொலைபேசி நேரடியாக இணைந்திருக்கும் சாதனங்கள்",
   "settings.diag.lan": "உள்ளக நெட்வொர்க்",
   "settings.diag.lan_desc": "ஒரே Wi-Fi நெட்வொர்க்கில் உள்ள தொலைபேசிகள்",
   "settings.diag.wifi": "Wi-Fi Aware",
@@ -2066,8 +2013,7 @@ export const strings: Strings = {
   "settings.diag.wifi_unpaired": "எதுவும் இணைக்கப்படவில்லை",
   "settings.diag.wifi_unknown": "வானொலிக்குக் காத்திருக்கிறது",
   "settings.diag.relays": "Nostr ரிலேக்கள்",
-  "settings.diag.relays_desc":
-    "இடச் சேனல்களுக்கும் இணைய அணுகலுக்கும் பயன்படுகின்றன",
+  "settings.diag.relays_desc": "இடச் சேனல்களுக்கும் இணைய அணுகலுக்கும் பயன்படுகின்றன",
   "settings.diag.connected": "இணைக்கப்பட்டது",
   "settings.diag.disconnected": "இணைக்கப்படவில்லை",
   "settings.diag.peer_direct": "நேரடி இணைப்பு",
@@ -2079,8 +2025,7 @@ export const strings: Strings = {
   "settings.diag.no_rssi": "சமிக்ஞை அளவீடு இல்லை",
   "settings.diag.no_peers": "வரம்பில் யாரும் இல்லை",
   "settings.diag.gcs_size": "வடிகட்டி அளவு",
-  "settings.diag.gcs_size_desc":
-    "காற்றில் அனுப்பப்பட்ட மிகப்பெரிய ஒத்திசைவு வடிகட்டி",
+  "settings.diag.gcs_size_desc": "காற்றில் அனுப்பப்பட்ட மிகப்பெரிய ஒத்திசைவு வடிகட்டி",
   "settings.diag.fpr": "தவறான நேர்மறை விகிதம்",
   "settings.diag.fpr_desc":
     "நம்மிடம் இல்லாத பொட்டலம் இருப்பதாக வடிகட்டி எத்தனை முறை கூறுகிறது",
@@ -2104,8 +2049,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "அனுப்பியதைத் திரும்பப்பெறல்",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "பணப்பை",
   "settings.general.undo_a11y": "அனுப்பியதைத் திரும்பப்பெறல்: {value}",
   "settings.general.quality_a11y": "பதிவேற்றத் தரத்தை {value} ஆக அமை",
   "settings.general.undo_desc":
@@ -2125,14 +2068,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "விவரமும் வேகமும் சமநிலையில்",
   "settings.general.quality_high": "அதிகம்",
   "settings.general.quality_high_desc": "மிக அதிக விவரத்தைத் தக்கவைக்கிறது",
-  "settings.general.feature_wallet_desc":
-    "மெஷ் வழியாகப் பியரிடமிருந்து பியருக்கு Cashu ecash அனுப்புங்கள்",
-  "settings.general.feature_wallet_a11y": "பணப்பை (எப்போதும் இயக்கத்தில்)",
-  "settings.general.feature_ai_desc":
-    "சாதனத்திலேயே இயங்கும் தனிப்பட்ட உதவியாளர், வலையமைப்பு அழைப்புகள் இல்லை",
-  "settings.general.feature_feeds": "ஊட்டங்கள்",
-  "settings.general.feature_feeds_desc":
-    "Bluesky, Mastodon ஊட்டங்களைப் படித்து அவற்றில் இடுங்கள்",
   "settings.general.show_media": "ஊடகத்தைத் தானாகக் காட்டு",
   "settings.general.show_media_desc":
     "புகைப்படங்களும் வீடியோக்களும் அரட்டையிலேயே தோன்றும், அல்லது ஒரு தட்டலுக்குப் பின் இருக்கும்",
@@ -2147,8 +2082,7 @@ export const strings: Strings = {
     "ஊடகம் இந்தச் சாதனத்தில் எத்தனை நாள் இருக்க வேண்டும் என்பதைத் தேர்ந்தெடுங்கள். நீக்கப்பட்ட ஊடகத்தை மீட்க முடியாது.",
   "settings.general.retention_7_desc":
     "மிகக் குறைவான தடம் மிஞ்சும். தொலைபேசியே ஆபத்து எனில் சிறந்தது.",
-  "settings.general.retention_14_desc":
-    "சமிக்ஞை இல்லாத ஓரிரு வாரங்களுக்கு நடுவழி.",
+  "settings.general.retention_14_desc": "சமிக்ஞை இல்லாத ஓரிரு வாரங்களுக்கு நடுவழி.",
   "settings.general.retention_30_desc":
     "உரையாடல்களை மிக நீண்ட நாள் படிக்கக்கூடியதாக வைக்கும், வட்டில் மிக அதிக இடத்தையும் எடுக்கும்.",
   "settings.general.message_retention": "மறையும் செய்திகள்",
@@ -2216,8 +2150,7 @@ export const strings: Strings = {
   "settings.security.lock_after_1m": "1 நிமிடத்திற்குப் பிறகு",
   "settings.security.lock_after_5m": "5 நிமிடங்களுக்குப் பிறகு",
   "settings.security.lock_after_30m": "30 நிமிடங்களுக்குப் பிறகு",
-  "settings.security.app_lock_no_screen_lock":
-    "முதலில் திரைப் பூட்டை அமையுங்கள்",
+  "settings.security.app_lock_no_screen_lock": "முதலில் திரைப் பூட்டை அமையுங்கள்",
   "settings.security.app_lock_no_screen_lock_body":
     "ஆப் பூட்டு உங்கள் ஃபோனின் சொந்தத் திரைப் பூட்டால் Airhop ஐத் திறக்கிறது, இந்த ஃபோனில் அது இல்லை. ஃபோனின் அமைப்புகளில் கடவுக்குறியீடு, PIN அல்லது பேட்டர்னைச் சேர்த்து, பிறகு இதை இயக்குங்கள்.",
 
@@ -2232,12 +2165,10 @@ export const strings: Strings = {
   "settings.network.discovery": "புவி ரிலே கண்டறிதல்",
   "settings.network.discovery_desc":
     "300 க்கும் மேற்பட்ட பரவலான ரிலேக்களில் இருந்து ஓர் இடக் கட்டத்துக்கு மிக அருகிலுள்ளவற்றைத் தானாகத் தேர்ந்தெடு",
-  "settings.network.discovery_needs_relay":
-    "முதலில் உங்கள் சொந்த ரிலேயைச் சேருங்கள்",
+  "settings.network.discovery_needs_relay": "முதலில் உங்கள் சொந்த ரிலேயைச் சேருங்கள்",
   "settings.network.discovery_needs_relay_body":
     "Airhop ஐ மிக அருகிலுள்ள ரிலேக்களை நோக்கித் திருப்புவது இந்தத் தானியங்கிக் கண்டறிதலே. கீழே உங்கள் சொந்த ரிலேக்களைப் பொருத்திய பிறகே இதை முடக்குவதில் பொருள் உண்டு, எனவே முதலில் குறைந்தது ஒன்றைச் சேருங்கள்.",
-  "settings.network.custom_only_title":
-    "உங்கள் சொந்த ரிலேக்களை மட்டும் பயன்படுத்தவா?",
+  "settings.network.custom_only_title": "உங்கள் சொந்த ரிலேக்களை மட்டும் பயன்படுத்தவா?",
   "settings.network.custom_only_body":
     "இடச் சேனல்களும் மெஷ் பாலமும் மிக அருகிலுள்ள ரிலேக்களைத் தானாகத் தேர்ந்தெடுப்பதை நிறுத்தி, நீங்கள் சேர்த்தவற்றை மட்டும் பயன்படுத்தும். இது எட்டும் தூரத்தைக் குறைக்கலாம், மிக அருகிலுள்ள ரிலேக்களில் கூடும் bitchat பயனர்களைச் சந்திப்பதும் நின்றுபோகலாம்.",
   "settings.network.custom": "சொந்த ரிலேக்கள்",
@@ -2246,22 +2177,19 @@ export const strings: Strings = {
   "settings.network.dm_relays": "செய்தி ரிலேக்கள்",
   "settings.network.dm_relays_desc":
     "நேரடிச் செய்திகளும் தனிப்பட்ட சேனல்களும் எப்போதும் இவற்றையே பயன்படுத்தும். உங்கள் சொந்த ரிலேக்கள் இவற்றை மாற்றாது.",
-  "settings.network.discovery_back_on":
-    "புவி ரிலே கண்டறிதல் மீண்டும் இயக்கத்தில்",
+  "settings.network.discovery_back_on": "புவி ரிலே கண்டறிதல் மீண்டும் இயக்கத்தில்",
   "settings.network.discovery_back_on_body":
     "அதுவே உங்கள் கடைசிச் சொந்த ரிலே. இடச் சேனல்களுக்கு வெளியிட ஓர் இடம் தேவை, எனவே Airhop மீண்டும் மிக அருகிலுள்ள ரிலேக்களைத் தானாகத் தேர்ந்தெடுக்கிறது.",
   "settings.network.add_relay": "ரிலே சேர்",
   "settings.network.remove_relay": "{url} ஐ அகற்று",
   "settings.network.add_short": "சேர்",
-  "settings.network.relay_duplicate":
-    "அந்த ரிலே ஏற்கெனவே உங்கள் பட்டியலில் உள்ளது.",
+  "settings.network.relay_duplicate": "அந்த ரிலே ஏற்கெனவே உங்கள் பட்டியலில் உள்ளது.",
   "settings.network.relay_invalid":
     "சரியான ரிலே புரவலனை உள்ளிடுங்கள், எடுத்துக்காட்டாக relay.example.com. ரிலே இயல்பு துறையைப் பயன்படுத்தாதபோது மட்டுமே துறை தேவை. IP முகவரிகளும் உள்ளூர்ப் பெயர்களும் அனுமதிக்கப்படவில்லை.",
   "settings.network.lan": "உள்ளூர் நெட்வொர்க்",
   "settings.network.lan_desc":
     "அதே Wi-Fi-ல் உள்ளவர்களை அடையுங்கள், iPhone மற்றும் Android இடையேயும். நெட்வொர்க்கில் உள்ள மற்ற சாதனங்கள் நீங்கள் Airhop பயன்படுத்துவதைக் காண முடியும்.",
-  "settings.network.lan_searching":
-    "இந்த நெட்வொர்க்கில் Airhop சாதனங்கள் இல்லை",
+  "settings.network.lan_searching": "இந்த நெட்வொர்க்கில் Airhop சாதனங்கள் இல்லை",
   "settings.network.lan_active": "இந்த நெட்வொர்க்கில் இணைக்கப்பட்டுள்ளது",
   "settings.network.lan_unavailable": "எந்த Wi-Fi நெட்வொர்க்கிலும் இல்லை",
   "settings.network.lan_permission":
@@ -2287,16 +2215,14 @@ export const strings: Strings = {
   "settings.network.wifi_pair_show_action":
     "இந்த iPhone-ஐக் கண்டறியக்கூடியதாக்குங்கள்",
   "settings.network.wifi_pair_unavailable": "Wi-Fi Aware இப்போது கிடைக்கவில்லை",
-  "settings.network.wifi_pair_forget":
-    "அமைப்புகள் செயலியில் ஓர் இணைப்பை நீக்குங்கள்",
+  "settings.network.wifi_pair_forget": "அமைப்புகள் செயலியில் ஓர் இணைப்பை நீக்குங்கள்",
   "settings.network.bitchat": "bitchat உடன் இயைபு",
   "settings.network.bitchat_desc":
     "bitchat இன் அதே BLE மெஷ், முழுமையாக ஒன்றுடன் ஒன்று இயங்கக்கூடியது. இது எப்போதும் இயக்கத்தில் இருக்கும், முடக்க முடியாது.",
 
   // ---- Settings: connectivity toggles ----
   "settings.conn.background": "பின்னணியில் இயக்கு",
-  "settings.conn.background_desc":
-    "Airhop மூடியிருக்கும்போதும் மெஷ் இயங்கட்டும்",
+  "settings.conn.background_desc": "Airhop மூடியிருக்கும்போதும் மெஷ் இயங்கட்டும்",
   "settings.conn.background_on_title": "மெஷ் இயங்கிக்கொண்டே இருக்கட்டுமா?",
   "settings.conn.background_on_body":
     "Airhop மூடியிருக்கும்போதும் கடத்துவதையும் பெறுவதையும் தொடர்கிறது, எனவே நீங்கள் இல்லாதபோதும் செய்திகள் வந்துசேரும். அப்போது Android ஒரு தொடர் அறிவிப்பைக் காட்டும்.",
@@ -2306,8 +2232,7 @@ export const strings: Strings = {
   "settings.conn.autostart": "தானாக தொடங்கு",
   "settings.conn.autostart_desc":
     "உங்கள் தொலைபேசி மறுதொடக்கம் செய்த பிறகு மெஷை மீண்டும் தொடங்குகிறது",
-  "settings.conn.autostart_on_title":
-    "மறுதொடக்கத்திற்குப் பிறகு Airhop-ஐ தொடங்கவா?",
+  "settings.conn.autostart_on_title": "மறுதொடக்கத்திற்குப் பிறகு Airhop-ஐ தொடங்கவா?",
   "settings.conn.autostart_on_body":
     "உங்கள் தொலைபேசி அடுத்த முறை மறுதொடக்கம் செய்யும்போது Airhop தானாகத் தொடங்கி மெஷுடன் மீண்டும் இணையும், அது நடக்கும் வரை எந்த அறிவிப்பும் இருக்காது. சில தொலைபேசி உற்பத்தியாளர்கள் தங்கள் சொந்த பேட்டரி அமைப்புகளில் நீங்கள் அனுமதிக்கவில்லை என்றால் இதைத் தடுக்கின்றனர்.",
   "settings.conn.autostart_off_title":
@@ -2315,8 +2240,7 @@ export const strings: Strings = {
   "settings.conn.autostart_off_body":
     "நீங்களே திறக்கும் வரை உங்கள் தொலைபேசி மறுதொடக்கம் செய்த பிறகும் Airhop மூடியே இருக்கும்.",
   "settings.conn.live_voice": "நேரடிக் குரல்",
-  "settings.conn.live_voice_desc":
-    "அருகிலுள்ளவர்களுடன் வாக்கிடாக்கி போலப் பேசுங்கள்",
+  "settings.conn.live_voice_desc": "அருகிலுள்ளவர்களுடன் வாக்கிடாக்கி போலப் பேசுங்கள்",
   "settings.conn.live_voice_on_title": "நேரடிக் குரலை இயக்கவா?",
   "settings.conn.live_voice_on_body":
     "ஒலிவாங்கியை அழுத்திப் பிடித்தால் நீங்கள் பேசும்போதே உங்கள் குரல் புளூடூத் வரம்பில் உள்ள அனைவருக்கும் செல்லும், அவர்களின் குரல் உங்கள் தொலைபேசியில் ஒலிக்கும். விட்டவுடன், அதே ஒலி குரல் குறிப்பாகவும் அனுப்பப்படும்.",
@@ -2342,8 +2266,7 @@ export const strings: Strings = {
   "settings.conn.tor_off_title": "Tor திசைவழியை முடக்கவா?",
   "settings.conn.tor_off_body":
     "Nostr போக்குவரத்து உங்கள் வழக்கமான இணைப்புக்குத் திரும்பும், எனவே ரிலேக்கள் உங்கள் IP முகவரியை மீண்டும் பார்க்கும். எப்படியிருந்தாலும் புளூடூத் பாதிக்கப்படாது.",
-  "settings.conn.tor_unavailable":
-    "இந்தக் கட்டமைப்பில் Tor திசைவழி கிடைக்கவில்லை.",
+  "settings.conn.tor_unavailable": "இந்தக் கட்டமைப்பில் Tor திசைவழி கிடைக்கவில்லை.",
   "settings.conn.tor_timeout":
     "Tor இன்னும் இணைக்கப்படவில்லை. அது இயக்கத்திலேயே இருந்து முயன்றுகொண்டிருக்கும்; எப்போது திசைவழி தொடங்குகிறது, அல்லது இந்த வலையமைப்பு அதைத் தடுக்கிறதா என்பதை மெஷ் தாவல் சொல்லும்.",
   "settings.conn.tor_failed":
@@ -2368,13 +2291,11 @@ export const strings: Strings = {
     "bridges.torproject.org இலிருந்து பெற்ற obfs4 அல்லது WebTunnel பிரிட்ஜ் வரிகளைப் பயன்படுத்தவும். மற்றவை தோல்வியடையும்போது இதை முயற்சிக்கவும்.",
   "settings.tor.custom_placeholder": "ஒரு வரிக்கு ஒரு பாலம் வரியை ஒட்டவும்",
   "settings.tor.custom_apply_hint": "இணைக்க பெட்டிக்கு வெளியே தட்டவும்.",
-  "settings.tor.custom_empty":
-    "முதலில் குறைந்தது ஒரு பாலம் வரியைச் சேர்க்கவும்.",
+  "settings.tor.custom_empty": "முதலில் குறைந்தது ஒரு பாலம் வரியைச் சேர்க்கவும்.",
   "settings.tor.recovered":
     "Tor கடந்த முறை தொடங்குவதை முடிக்கவில்லை, எனவே இணையப் போக்குவரத்து இடைநிறுத்தப்பட்டுள்ளது. மீண்டும் முயலுங்கள், அல்லது Tor இல்லாமல் ஆன்லைனுக்குச் செல்ல Tor ஐ அணையுங்கள்.",
   "settings.tor.retry": "மீண்டும் முயலுங்கள்",
-  "settings.conn.mint_clearnet":
-    "நாணயச்சாலைப் போக்குவரத்தைத் திறந்த வலையில் அனுமதி",
+  "settings.conn.mint_clearnet": "நாணயச்சாலைப் போக்குவரத்தைத் திறந்த வலையில் அனுமதி",
   "settings.conn.mint_clearnet_desc":
     "iOS இல் Tor, Nostr ஐ மட்டுமே மூடுகிறது. நாணயச்சாலைக் கோரிக்கைகளைத் தடுக்க முடக்கியே விடுங்கள்; மெஷ் வழி ecash எப்படியிருந்தாலும் இயங்கும்.",
   "settings.conn.gateway": "இணைய நுழைவாயில்",
@@ -2441,8 +2362,7 @@ export const strings: Strings = {
   "settings.storage.cache_desc": "{size} இணைப்புகள்",
   "settings.storage.clear_cache": "இணைப்புகளின் தற்காலிகச் சேமிப்பை அழி",
   "settings.storage.clear": "அழி",
-  "settings.storage.clear_title":
-    "தற்காலிகச் சேமிப்பில் உள்ள ஊடகத்தை அழிக்கவா?",
+  "settings.storage.clear_title": "தற்காலிகச் சேமிப்பில் உள்ள ஊடகத்தை அழிக்கவா?",
   "settings.storage.clear_body":
     "புகைப்படங்கள், வீடியோக்கள், குரல் குறிப்புகள், கோப்புகள் இந்தச் சாதனத்திலிருந்து அகற்றப்படும், அனுப்பியவையும் பெற்றவையும் சேர்த்து. அவற்றை மீண்டும் பதிவிறக்க முடியாது: அவற்றின் குமிழிகள் அதைச் சொல்லும், அனுப்பியவரிடம் மீண்டும் அனுப்பச் சொல்லலாம். செய்திகளும் பணப்பையும் தொடப்படாமல் இருக்கும்.",
   "settings.storage.cleared": "தற்காலிகச் சேமிப்பு அழிக்கப்பட்டது",
@@ -2521,14 +2441,11 @@ export const strings: Strings = {
   "settings.status.title": "நிலை",
   "settings.status.set_a11y": "நிலையை {value} ஆக அமை",
   "settings.status.edit": "நிலையை மாற்று",
-  "settings.status.desc":
-    "மெஷில் நீங்கள் எவ்வளவு தெரிய வேண்டும் என்பதைத் தேர்ந்தெடுங்கள்.",
+  "settings.status.desc": "மெஷில் நீங்கள் எவ்வளவு தெரிய வேண்டும் என்பதைத் தேர்ந்தெடுங்கள்.",
   "settings.transfer.identity": "அடையாளமும் சாவிகளும்",
-  "settings.transfer.identity_desc":
-    "உங்கள் பியர் அடையாளம், பயனர் பெயர், தொடர்புகள்",
+  "settings.transfer.identity_desc": "உங்கள் பியர் அடையாளம், பயனர் பெயர், தொடர்புகள்",
   "settings.transfer.chats": "அரட்டைகளும் வரலாறும்",
-  "settings.transfer.chats_desc":
-    "உரையாடல்கள், குழுக்கள், நீங்கள் சேர்ந்த சேனல்கள்",
+  "settings.transfer.chats_desc": "உரையாடல்கள், குழுக்கள், நீங்கள் சேர்ந்த சேனல்கள்",
   "settings.transfer.chats_without":
     "உங்கள் சேனல்களும் குழுக்களும், அவற்றின் செய்திகள் இல்லாமல்",
   "settings.transfer.wallet": "பணப்பை இருப்பு",
@@ -2554,8 +2471,7 @@ export const strings: Strings = {
   "settings.transfer.verify_body":
     "உங்கள் புதிய தொலைபேசியிலும் இதே சொற்கள் காட்டப்பட வேண்டும். இங்குள்ள எல்லாமே அதற்குச் செல்லும், பிறகு இந்தத் தொலைபேசி அழிக்கப்படும்.",
   "settings.transfer.confirm_cta": "மாற்று",
-  "settings.transfer.waiting_confirm":
-    "உங்கள் புதிய தொலைபேசியில் உறுதிசெய்யுங்கள்",
+  "settings.transfer.waiting_confirm": "உங்கள் புதிய தொலைபேசியில் உறுதிசெய்யுங்கள்",
   "settings.transfer.connecting": "உங்கள் புதிய தொலைபேசியுடன் இணைக்கிறது",
   "settings.transfer.connecting_hint":
     "உள்ளக நெட்வொர்க்கில் சாதனங்களைக் கண்டறிய இந்தத் தொலைபேசி அனுமதி கேட்டால், அனுமதியுங்கள்.",
@@ -2592,8 +2508,7 @@ export const strings: Strings = {
   "settings.qr.permission_label": "புகைப்பட அணுகல்",
   "settings.qr.permission_purpose": "உங்கள் QR குறியீட்டைச் சேமிக்க",
   "settings.qr.saved": "சேமிக்கப்பட்டது",
-  "settings.qr.saved_body":
-    "QR குறியீடு உங்கள் புகைப்படத் தொகுப்பில் சேமிக்கப்பட்டது.",
+  "settings.qr.saved_body": "QR குறியீடு உங்கள் புகைப்படத் தொகுப்பில் சேமிக்கப்பட்டது.",
   "settings.qr.save_failed": "சேமிக்க முடியவில்லை",
   "settings.qr.save_failed_body":
     "QR குறியீட்டைச் சேமிக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
@@ -2612,8 +2527,7 @@ export const strings: Strings = {
   "settings.qr.download_short": "QR பதிவிறக்கு",
   "settings.qr.show": "QR குறியீட்டைக் காட்டு",
   "settings.wipe.trigger": "அவசர அழிப்பைத் தொடங்கு",
-  "settings.wipe.trigger_desc":
-    "உறுதிசெய்யாமல் உடனே அழிக்க மூன்று முறை தட்டுங்கள்",
+  "settings.wipe.trigger_desc": "உறுதிசெய்யாமல் உடனே அழிக்க மூன்று முறை தட்டுங்கள்",
   "settings.wipe.title": "அவசர அழிப்பு",
   "settings.wipe.now": "இப்போதே அழி",
   "settings.wipe.desc":
@@ -2647,8 +2561,7 @@ export const strings: Strings = {
   "settings.support.card_a11y":
     "அட்டை, UPI, இணைய வங்கி அல்லது பணப்பை மூலம் ஆதரியுங்கள்",
   "settings.support.sponsors": "GitHub Sponsors",
-  "settings.support.sponsors_desc":
-    "மாதந்தோறும் அல்லது ஒருமுறை, தளக் கட்டணம் இல்லை",
+  "settings.support.sponsors_desc": "மாதந்தோறும் அல்லது ஒருமுறை, தளக் கட்டணம் இல்லை",
   "settings.support.sponsors_a11y": "GitHub Sponsors வழியாக ஆதரியுங்கள்",
   "settings.support.note":
     "Airhop ஐ நான் ஓய்வு நேரத்தில் உருவாக்குகிறேன். முதலீட்டாளர்களும் இல்லை, விளம்பரங்களும் இல்லை. இது உங்களுக்குப் பயன்பட்டால், ஒரு பங்களிப்பு வளர்ச்சி தொடர மிகவும் உதவும். எப்படியிருந்தாலும் ஒவ்வொரு அம்சமும் இலவசமாகவே இருக்கும்.",
@@ -2656,8 +2569,7 @@ export const strings: Strings = {
   // ---- Settings: about and version ----
   "settings.about.version": "பதிப்பு",
   "settings.about.version_desc": "தற்போதைய வெளியீடு",
-  "settings.about.version_a11y":
-    "பதிப்பைப் பார்த்துப் புதுப்பிப்புகளைச் சரிபார்",
+  "settings.about.version_a11y": "பதிப்பைப் பார்த்துப் புதுப்பிப்புகளைச் சரிபார்",
   "settings.about.release_notes": "வெளியீட்டுக் குறிப்புகள்",
   "settings.about.release_notes_desc": "சமீபத்திய வெளியீட்டில் புதியது என்ன",
   "settings.about.release_notes_a11y":
@@ -2754,8 +2666,7 @@ export const strings: Strings = {
   "notif.reply.failed_body":
     "{chat}: உங்கள் பதில் அனுப்பப்படவில்லை. மீண்டும் முயல அரட்டையைத் திறக்கவும்.",
   "notif.reply.held_title": "அனுப்பக் காத்திருக்கிறது",
-  "notif.reply.held_body":
-    "{chat}: Airhop இயங்கும்போது உங்கள் பதில் அனுப்பப்படும்.",
+  "notif.reply.held_body": "{chat}: Airhop இயங்கும்போது உங்கள் பதில் அனுப்பப்படும்.",
   "notif.reply.cut_title": "பகுதியாக அனுப்பப்பட்டது",
   "notif.reply.cut_body":
     "{chat}: உங்கள் பதில் மிக நீளமாக இருந்ததால், அதன் இறுதிப் பகுதி அனுப்பப்படவில்லை.",
@@ -2856,8 +2767,7 @@ export const plurals: Plurals = {
   },
   "chat.board.urgent_many": {
     one: "{count} புதிய அவசரப் பலகைப் பதிவு · பலகைப் பதிவுகளைத் திறக்கவும்",
-    other:
-      "{count} புதிய அவசரப் பலகைப் பதிவுகள் · பலகைப் பதிவுகளைத் திறக்கவும்",
+    other: "{count} புதிய அவசரப் பலகைப் பதிவுகள் · பலகைப் பதிவுகளைத் திறக்கவும்",
   },
   "chat.info.add_count": {
     one: "{count} ஐச் சேர்",
@@ -2914,8 +2824,7 @@ export const plurals: Plurals = {
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     one: "இருப்பு {count} நாணயச்சாலையில் பிரிந்துள்ளது. அதை ஒன்றுக்கு நகர்த்துங்கள்.",
-    other:
-      "இருப்பு {count} நாணயச்சாலைகளில் பிரிந்துள்ளது. அதை ஒன்றுக்கு நகர்த்துங்கள்.",
+    other: "இருப்பு {count} நாணயச்சாலைகளில் பிரிந்துள்ளது. அதை ஒன்றுக்கு நகர்த்துங்கள்.",
   },
   "wallet.mint.remove_pending": {
     one: "{mint} இல் {count} பணம் செலுத்துதல் இன்னும் நிறைவடையவில்லை. நாணயச்சாலையை அகற்றினால் அது கைவிடப்படும், அது இன்னும் திருப்பித் தரக்கூடிய எதனுடனும் சேர்த்து.",
@@ -2966,8 +2875,7 @@ export const plurals: Plurals = {
   },
   "wallet.spent_removed_detail": {
     one: "{count} நாணயம் ஏற்கெனவே செலவழிக்கப்பட்டிருந்தது, அது அகற்றப்பட்டுவிட்டது.",
-    other:
-      "{count} நாணயங்கள் ஏற்கெனவே செலவழிக்கப்பட்டிருந்தன, அவை அகற்றப்பட்டுவிட்டன.",
+    other: "{count} நாணயங்கள் ஏற்கெனவே செலவழிக்கப்பட்டிருந்தன, அவை அகற்றப்பட்டுவிட்டன.",
   },
 
   // ---- Settings ----
@@ -2985,8 +2893,7 @@ export const plurals: Plurals = {
   },
   "settings.network.relay_limit": {
     one: "{count} ரிலேயைச் சேர்க்கலாம். இன்னொன்றைச் சேர்க்க அதை அகற்றுங்கள்.",
-    other:
-      "{count} ரிலேக்களைச் சேர்க்கலாம். இன்னொன்றைச் சேர்க்க ஒன்றை அகற்றுங்கள்.",
+    other: "{count} ரிலேக்களைச் சேர்க்கலாம். இன்னொன்றைச் சேர்க்க ஒன்றை அகற்றுங்கள்.",
   },
 
   // ---- Transfers ----

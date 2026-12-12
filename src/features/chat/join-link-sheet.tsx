@@ -16,8 +16,8 @@ import { Feather } from "@react-native-vector-icons/feather/static";
 import { applyAirhopLink } from "@services/link-router";
 import { showAlert } from "@store/alert-store";
 import BottomSheet from "@ui/components/bottom-sheet";
+import PrimaryButton from "@ui/components/primary-button";
 import {
-  BUTTON_HEIGHT,
   FontFamily,
   FontSize,
   FontWeight,
@@ -244,28 +244,18 @@ export function JoinLinkSheet({
       )}
 
       <View style={styles.actions}>
-        <Pressable
-          style={styles.cancel}
+        <PrimaryButton
+          variant="outline"
+          label={T(onBack ? "common.back" : "common.cancel")}
           onPress={handleBack}
-          accessibilityRole="button"
-          accessibilityLabel={T(onBack ? "common.back" : "common.cancel")}
-        >
-          <Text style={styles.cancelText}>
-            {T(onBack ? "common.back" : "common.cancel")}
-          </Text>
-        </Pressable>
-        <Pressable
-          style={[styles.confirm, link === null && styles.confirmDisabled]}
+          style={styles.action}
+        />
+        <PrimaryButton
+          label={T("chat.join.join")}
           onPress={handleJoin}
           disabled={link === null}
-          accessibilityRole="button"
-          accessibilityLabel={T("chat.join.join")}
-          // Without this a screen reader user taps into what sounds like
-          // plain text.
-          accessibilityState={{ disabled: link === null }}
-        >
-          <Text style={styles.confirmText}>{T("chat.join.join")}</Text>
-        </Pressable>
+          style={styles.action}
+        />
       </View>
     </BottomSheet>
   );
@@ -337,32 +327,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       gap: Spacing.sm,
       marginTop: Spacing.xs,
     },
-    cancel: {
-      flex: 1,
-      minHeight: BUTTON_HEIGHT,
-      backgroundColor: Colors.surfaceRaised,
-      borderRadius: Radius.full,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    cancelText: {
-      fontSize: FontSize.base,
-      color: Colors.textPrimary,
-      fontWeight: FontWeight.semibold,
-    },
-    confirm: {
-      flex: 1,
-      minHeight: BUTTON_HEIGHT,
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    confirmDisabled: { opacity: 0.4 },
-    confirmText: {
-      fontSize: FontSize.base,
-      color: Colors.textInverse,
-      fontWeight: FontWeight.semibold,
-    },
+    action: { flex: 1 },
   });
 }

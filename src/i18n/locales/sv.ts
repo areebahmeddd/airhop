@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Klar",
   "common.continue": "Fortsätt",
   "common.try_again": "Försök igen",
+  "common.camera_failed": "Kunde inte öppna kameran",
   "common.add": "Lägg till",
   "common.remove": "Ta bort",
   "common.delete": "Radera",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Filtrera chattar",
   "chat.filter.all": "Alla",
   "chat.filter.unread": "Olästa",
+  "chat.filter.groups": "Grupper",
   "chat.filter.verified": "Verifierade",
   "chat.filter.nearby": "I närheten",
   "chat.filter.private": "Privata",
@@ -237,8 +239,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Gå till Mesh-fliken och tryck på en peer för att starta ett krypterat direktmeddelande.",
   "chat.dm.contact_info": "Kontaktinfo",
+  "chat.group.info": "Gruppinfo",
   "chat.dm.pin": "Fäst chatten",
   "chat.dm.unpin": "Lossa chatten",
+  "chat.pin_limit": "Högst {max} chattar kan fästas",
+  "chat.pin_limit_body": "Lossa en för att göra plats.",
   "chat.dm.mute": "Tysta chatten",
   "chat.dm.unmute": "Slå på ljudet för chatten",
   "chat.dm.clear_body":
@@ -278,7 +283,7 @@ export const strings: Strings = {
   "chat.new.group": "Skapa en privat grupp",
   "chat.new.group_label": "Privat grupp",
   "chat.new.group_desc":
-    "Välj bestämda personer. Upp till 16. Stannar på Bluetooth.",
+    "Välj bestämda personer. Upp till 64. Via Bluetooth, och via internet när det är på.",
   "chat.new.place": "Gå till en plats via geohash",
   "chat.new.place_label": "Gå till en plats",
   "chat.new.place_desc": "Öppna en platskanal var som helst via dess geohash.",
@@ -311,10 +316,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "Når medlemmar över Bluetooth och internet.",
   "chat.join.reach_mesh": "Stannar inom Bluetooth-räckhåll.",
   "chat.join.contact_card":
-    "Ett kontaktkort. Lägger till personen bland dina kontakter och öppnar chatten.",
+    "En kontaktkod. Lägger till personen bland dina kontakter och öppnar chatten.",
   "chat.join.unverified": "Länken kunde inte verifieras",
   "chat.join.unverified_body":
-    "Kontaktkortet stämmer inte med sina egna nycklar, så det lades inte till. Be om ett nytt.",
+    "Kontaktkoden stämmer inte med sina egna nycklar, så den lades inte till. Be om en ny.",
   "chat.join.paste": "Klistra in från urklipp",
   "chat.join.join": "Gå med",
   "chat.join.public_channel":
@@ -323,7 +328,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Direktmeddelande med {name}.",
   "chat.join.joined_as": "Gick med som {name}",
   "chat.join.name_clash_body":
-    "Du är redan med i en annan kanal som heter {name}. Kanalnamn är bara etiketter, så inbjudan öppnade en egen kanal och den du var med i är orörd. Du kan byta namn på vilken som helst av dem från kanalinfon.",
+    "Du är redan med i en annan kanal som heter {name}. Kanalnamn är bara etiketter, så inbjudan öppnade en egen kanal och den du var med i är orörd.",
   "chat.join.paste_hint":
     "En Airhop-länk börjar med airhop://. Klistra in en här, eller kontrollera den som en länk du tryckte på fyllde i.",
   "chat.join.key_note":
@@ -423,7 +428,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Tog bort dig från {name}",
   "chat.group.add_failed": "Kunde inte lägga till dem",
   "chat.group.add_failed_body":
-    "Inget ändrades. Antingen går de inte att nå just nu, eller så är gruppen full vid 16, eller så är det inte du som skapade den.",
+    "Inget ändrades. Antingen går de inte att nå just nu, eller så är gruppen full vid 64, eller så är det inte du som skapade den.",
   "chat.group.remove_failed": "Kunde inte ta bort dem",
   "chat.group.remove_failed_body":
     "Inget ändrades. Bara den som skapade gruppen kan ändra vilka som är med.",
@@ -432,9 +437,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "Krypterad hela vägen. Bara medlemmar kan läsa meddelandena.",
   "chat.group.cap":
-    "Upp till 16 personer, valda av dig. Det finns ingen inbjudningslänk, så ingen kommer in genom att få en vidarebefordrad.",
-  "chat.group.bluetooth":
-    "Endast Bluetooth. Medlemmar utom räckhåll får meddelandena när de är tillbaka.",
+    "Upp till 64 personer, valda av dig. Det finns ingen inbjudningslänk, så ingen kommer in genom att få en vidarebefordrad.",
+  "chat.group.reach":
+    "Medlemmar inom Bluetooth-räckhåll får meddelandena direkt. Övriga får dem via internet när det är på, eller när de är tillbaka inom räckhåll.",
   "chat.group.members_label": "Medlemmar",
   "chat.group.none_in_range":
     "Ingen är inom räckhåll. Medlemmar måste vara i närheten när du skapar gruppen.",
@@ -503,7 +508,7 @@ export const strings: Strings = {
     "Dela din kontakt så att ni kan fortsätta prata efter att någon av er flyttat på sig. Hen får då veta din permanenta identitet.",
   "chat.geo.card_sent": "Delad · väntar på deras",
   "chat.thread.left_cell":
-    "Du har lämnat det här området, så de kan inte nå dig här. Byt koder för att kunna fortsätta prata var som helst.",
+    "Du har lämnat det här området, så de kan inte nå dig här. Byt kontakter för att kunna fortsätta prata var som helst.",
   "chat.thread.no_route":
     "Går inte att nå dem just nu. Meddelandet skickas när det finns en väg fram.",
   "chat.thread.empty": "Inga meddelanden än",
@@ -553,11 +558,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Nämn {name}",
   "chat.thread.someone_talking": "{hold}. {name} talar.",
   "chat.thread.attach_note":
-    "Filer skickas bara inom Bluetooth-räckhåll. Text och betalningar når kontakter över internet; bilagor gör det inte.",
+    "Videor och filer skickas bara inom Bluetooth-räckvidd. Foton och röstmeddelanden når även internetkontakter medan du är online.",
   "chat.thread.media_securing":
     "Först sätts en krypterad anslutning upp med dem. Försök igen om en stund.",
   "chat.thread.media_unsupported":
     "Deras app kan inte ta emot krypterade foton eller röstmeddelanden, så det här skickades inte.",
+  "chat.thread.media_tor":
+    "Foton och röstmeddelanden kan inte gå via internet medan Tor är på.",
   "chat.thread.message_peer": "Skriv till {name}",
   "chat.thread.send": "Skicka meddelande",
   "chat.thread.group": "Grupp",
@@ -586,6 +593,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Tryck två gånger och håll kvar för fler val",
   "chat.bubble.more_options": "Fler val",
   "chat.bubble.open_link": "Öppna {link}",
+  "chat.bubble.link_confirm_body":
+    "Öppnas i din webbläsare, utanför Airhop. Webbplatsen kan se din IP-adress.",
+  "chat.bubble.link_confirm_open": "Öppna",
   "chat.bubble.status_delivered": "Levererat",
   "chat.bubble.status_read": "Läst",
   "chat.bubble.failed_retry":
@@ -610,6 +620,22 @@ export const strings: Strings = {
   "chat.action.forward": "Vidarebefordra",
   "chat.action.select": "Välj",
   "chat.select.cancel": "Avbryt markeringen",
+  "chat.action.reply": "Svara",
+  "chat.action.react": "Reagera med {emoji}",
+  "chat.reply.replying_to": "Svarar {name}",
+  "chat.reply.cancel": "Avbryt svaret",
+  "chat.reply.a11y": "Svar till {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Visa det citerade meddelandet",
+  "chat.reaction.chip": "Reaktion {emoji}",
+  "chat.preview.reaction": "Reagerade med {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "Delat från bitchat. Airhop kan inte öppna det.",
+  "chat.remote_media.tap_load": "Tryck för att läsa in",
+  "chat.remote_media.loading": "Läser in…",
+  "chat.remote_media.failed":
+    "Det gick inte att läsa in. Tryck för att försöka igen.",
+  "chat.remote_media.internet_off": "Internet är avstängt",
+  "chat.remote_media.tor_paused": "Pausad medan Tor är på",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -723,6 +749,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 sekunder framåt",
   "chat.media.image": "Bild",
   "chat.media.tap_load_photo": "Tryck för att läsa in fotot",
+  "chat.media.tap_load_voice": "Tryck för att läsa in röstmeddelandet",
   "chat.media.open_document": "Öppna {name}",
   "chat.media.document": "dokument",
   "chat.media.tap_load_video": "Tryck för att läsa in videon",
@@ -745,6 +772,12 @@ export const strings: Strings = {
     "En utsänd bilaga signeras men krypteras inte, så att skicka en till en privat kanal skulle lägga den i klartext medan texten här förblir krypterad.",
   "media.blocked.private_group":
     "En utsänd bilaga signeras men krypteras inte, så att skicka en till en privat grupp skulle lägga den i klartext medan texten här förblir krypterad.",
+  "media.blocked.group_voice":
+    "Direktröst når gruppmedlemmar inom Bluetooth-räckvidd. Ingen från den här gruppen är inom räckvidd just nu. Ett röstmeddelande till en grupp kräver internet.",
+  "media.blocked.group_voice_tor":
+    "Direktröst når gruppmedlemmar inom Bluetooth-räckvidd. Ingen från den här gruppen är inom räckvidd just nu. Ett röstmeddelande kan inte gå via internet medan Tor är på.",
+  "media.blocked.group_voice_off":
+    "Att prata i en grupp använder direktröst, som är avstängd. Slå på den i Inställningar för att nå medlemmar inom Bluetooth-räckvidd.",
   "media.blocked.location_channel":
     "En platskanal når fram över internet, och foton, filer och röstmeddelanden går över Bluetooth, så de skulle aldrig komma fram.",
 
@@ -805,7 +838,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Mikrofon",
   "chat.live_video.no_sound": "Inget ljud",
   "chat.live_video.flip": "Byt kamera",
-  "chat.live_video.camera_failed": "Kunde inte öppna kameran",
   "chat.live_video.camera_lost": "Kameran stannade, så sändningen avslutades",
   "chat.live_video.failed": "Kunde inte sända live",
   "chat.live_video.kept_here":
@@ -853,15 +885,13 @@ export const strings: Strings = {
     "Du tog tillbaka betalningen till din plånbok, så den levereras inte",
   "chat.info.about": "Om",
   "chat.info.group_desc":
-    "En privat grupp. Bara medlemmarna som skaparen lade till kan läsa den, och den stannar på Bluetooth.",
+    "En privat grupp. Bara medlemmarna kan läsa den, via Bluetooth eller internet.",
   "chat.info.teleported_desc":
     "En öppen platskanal för den här geohash-cellen. Alla i cellen, på Airhop eller bitchat, delar den över internet. Du är teleporterad, inte fysiskt här.",
   "chat.info.custom_desc":
     "En egen kanal. Alla som känner till namnet kan gå med från vilken Airhop- eller bitchat-enhet som helst.",
   "chat.info.private_e2ee": "Privat · krypterad hela vägen",
   "chat.info.public_plain": "Öppen · okrypterad",
-  "chat.info.group_privacy":
-    "Bara medlemmarna nedan kan läsa den här gruppen. Meddelanden stannar på Bluetooth, så medlemmar utom räckhåll får dem när de är tillbaka.",
   "chat.info.teleport_privacy":
     "En plats du teleporterat till. Den når alla i den här cellen över internet, och ingen inom Bluetooth-räckhåll.",
   "chat.info.location_off_privacy":
@@ -929,7 +959,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "Peer-ID",
   "chat.contact.rename": "Byt namn",
   "chat.contact.rename_needs_contact":
-    "Du kan byta namn på folk vars nycklar du har. Byt kontaktkort först, sedan blir det ett namn bara du ser.",
+    "Du kan byta namn på folk vars nycklar du har. Byt kontakter först, sedan blir det ett namn bara du ser.",
   "chat.contact.rename_needs_keys":
     "Inga nycklar för den här kontakten än. Skriv till dem, eller skanna deras kod, så kan du ge dem ett namn bara du ser.",
   "chat.contact.renamed_by_you": "Ditt namn på hen",
@@ -966,8 +996,9 @@ export const strings: Strings = {
     "Alla som har det ombeds ta bort det. Det går inte att ångra.",
   "chat.notices.permanent": "Permanent",
   "chat.notices.fades_soon": "bleknar snart",
-  "chat.notices.1_day": "1 dag",
-  "chat.notices.3_days": "3 dagar",
+  "chat.notices.1_hour": "1 timme",
+  "chat.notices.6_hours": "6 timmar",
+  "chat.notices.24_hours": "24 timmar",
   "chat.notices.7_days": "7 dagar",
   "chat.notices.fading": "bleknar",
   "chat.notices.scope_geo": "Geo",
@@ -1057,11 +1088,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "Bluetooth av · meshen körs över Wi-Fi",
   "mesh.banner.permission_needed": "Bluetooth-behörighet krävs",
   "mesh.banner.blocked": "Bluetooth blockerat · tillåt det i Inställningar",
-  "mesh.banner.location_permission": "Plats krävs för att hitta peers",
   "mesh.banner.advertising_unsupported":
     "Telefonen kan se andra men kan inte upptäckas",
-  "mesh.banner.location_off_android":
-    "Plats av · Android behöver den för att hitta peers",
   "mesh.banner.paused": "Meshen pausad · du är borta",
   "mesh.banner.location_off": "Plats av · platskanaler når bara närheten",
   "mesh.banner.battery_saver": "Batterisparläge · skannar mer sällan",
@@ -1087,7 +1115,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Åtgärda",
   "mesh.banner.hint.resume": "Startar meshen igen",
   "mesh.banner.hint.enable_bluetooth": "Ber Android slå på Bluetooth",
-  "mesh.banner.hint.location_settings": "Öppnar systemets platsinställningar",
   "mesh.banner.hint.app_settings":
     "Öppnar behörigheterna för Airhop i systeminställningarna",
   "mesh.banner.hint.battery_settings":
@@ -1106,8 +1133,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth av · skannar inte",
   "mesh.radar.permission_needed": "Bluetooth-behörighet krävs",
   "mesh.radar.blocked": "Bluetooth blockerat",
-  "mesh.radar.location_permission": "Platsbehörighet krävs",
-  "mesh.radar.location_off": "Plats av · skannar inte",
   "mesh.radar.hint_rings": "Ringarna visar BLE-signalstyrka, inte avstånd",
   "mesh.radar.hint_checking": "Kontrollerar Bluetooth och behörigheter",
   "mesh.radar.hint_internet": "Meddelanden går fortfarande över internet",
@@ -1115,10 +1140,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Tillåt Bluetooth för att hitta peers",
   "mesh.radar.hint_allow_settings":
     "Tillåt Bluetooth i Inställningar för att hitta peers",
-  "mesh.radar.hint_location_permission":
-    "Android 11 och äldre behöver plats för att skanna över Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android behöver plats påslagen för att lämna ut Bluetooth-träffar",
   "mesh.radar.signal_strong": "Stark",
   "mesh.radar.signal_medium": "Medel",
   "mesh.radar.signal_weak": "Svag",
@@ -1152,13 +1173,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Skicka ett direktmeddelande",
   "mesh.peer.message": "Meddelande",
   "mesh.peer.send_sats": "Skicka ecash",
-  "mesh.peer.amount_placeholder": "Belopp i sats",
-  "mesh.peer.amount_first": "Skicka ecash, ange ett belopp först",
-  "mesh.peer.cancel_send": "Avbryt att skicka ecash",
   "mesh.peer.view_peer_online": "Visa peern {name}, online",
   "mesh.peer.view_relay_online": "Visa peern {name}, online, relänod",
   "mesh.peer.last_seen_at": "Senast sedd {ago}",
-  "mesh.peer.send_unit_amount": "Skicka {amount} {unit}",
   "mesh.peer.direct": "Direktanslutning",
   "mesh.peer.check_distance": "Kontrollera avstånd",
   "mesh.peer.checking": "Kontrollerar",
@@ -1288,7 +1305,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Klistra in ett Cashu-token. Online löses det in hos minten direkt; offline sparas det och bekräftas automatiskt hos minten när du är online igen.",
   "wallet.receive.scan": "Skanna en ecash-QR-kod",
-  "wallet.receive.scan_short": "Skanna QR",
   "wallet.receive.receiving": "Tar emot…",
   "wallet.receive.paste": "Klistra in från urklipp",
   "wallet.receive.trust_mint_body":
@@ -1305,7 +1321,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Ange en npub1… eller en publik Nostr-nyckel på 64 hex-tecken.",
   "wallet.zap.sent": "Nutzap skickad",
-  "wallet.zap.failed": "Zappen misslyckades",
   "wallet.zap.body":
     "Om de publicerar NIP-61-nutzapuppgifter låses ecashen till deras nyckel så att ingen annan kan göra av med den, och då går den inte att ta tillbaka. Om inte går den i stället som ett token du kan ta tillbaka. Du får veta vilket det blev.",
   "wallet.zap.contact": "Zappa {name}",
@@ -1917,9 +1932,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Tillbaka",
-  "settings.coming_soon": "Kommer snart",
   "settings.opens_externally": "{label}, öppnas utanför appen",
-  "settings.peer_id": "Peer-ID",
   "settings.share_peer_id": "Dela ditt peer-ID",
   "settings.share_id_short": "Dela ID",
   "settings.share_app": "Dela Airhop-appen",
@@ -1962,7 +1975,6 @@ export const strings: Strings = {
   "settings.group.internet": "Internet",
   "settings.group.nearby": "I närheten",
   "settings.group.sync": "Synk",
-  "settings.group.features": "Funktioner",
   "settings.group.messages": "Meddelanden",
   "settings.group.local": "Lokalt",
   "settings.group.media": "Media",
@@ -2028,8 +2040,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Ångra sändning",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "Plånbok",
   "settings.general.undo_a11y": "Ångra sändning: {value}",
   "settings.general.quality_a11y": "Ställ in uppladdningskvalitet på {value}",
   "settings.general.undo_desc":
@@ -2048,14 +2058,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "Balans mellan detaljer och snabbhet",
   "settings.general.quality_high": "Hög",
   "settings.general.quality_high_desc": "Behåller mest detaljer",
-  "settings.general.feature_wallet_desc":
-    "Skicka Cashu-ecash direkt mellan enheter över meshen",
-  "settings.general.feature_wallet_a11y": "Plånbok (alltid på)",
-  "settings.general.feature_ai_desc":
-    "Privat assistent på enheten, inga nätverksanrop",
-  "settings.general.feature_feeds": "Flöden",
-  "settings.general.feature_feeds_desc":
-    "Läs och posta i flöden på Bluesky och Mastodon",
   "settings.general.show_media": "Visa media automatiskt",
   "settings.general.show_media_desc":
     "Foton och videor visas i chatten, eller ligger kvar bakom en tryckning",

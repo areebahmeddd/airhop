@@ -75,8 +75,6 @@
 	</dict>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Airhop uses Bluetooth to communicate with nearby devices on the mesh.</string>
-	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>Airhop uses Bluetooth to advertise your presence to nearby peers.</string>
 	<!-- The LAN transport: mDNS discovery and TCP links over the network the
 	     phone is on. Without this key iOS shows its own generic wording. -->
 	<key>NSLocalNetworkUsageDescription</key>

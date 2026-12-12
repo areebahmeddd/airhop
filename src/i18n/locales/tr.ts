@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Bitti",
   "common.continue": "Devam",
   "common.try_again": "Yeniden dene",
+  "common.camera_failed": "Kamera açılamadı",
   "common.add": "Ekle",
   "common.remove": "Kaldır",
   "common.delete": "Sil",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Sohbetleri filtrele",
   "chat.filter.all": "Tümü",
   "chat.filter.unread": "Okunmamış",
+  "chat.filter.groups": "Gruplar",
   "chat.filter.verified": "Doğrulandı",
   "chat.filter.nearby": "Yakında",
   "chat.filter.private": "Özel",
@@ -244,8 +246,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Şifreli bir doğrudan mesaj başlatmak için Mesh sekmesine gidip bir eşe dokun.",
   "chat.dm.contact_info": "Kişi bilgisi",
+  "chat.group.info": "Grup bilgisi",
   "chat.dm.pin": "Sohbeti sabitle",
   "chat.dm.unpin": "Sohbet sabitlemesini kaldır",
+  "chat.pin_limit": "En fazla {max} sohbet sabitlenebilir",
+  "chat.pin_limit_body": "Yer açmak için birinin sabitlemesini kaldır.",
   "chat.dm.mute": "Sohbeti sessize al",
   "chat.dm.unmute": "Sohbetin sesini aç",
   "chat.dm.clear_body":
@@ -285,7 +290,7 @@ export const strings: Strings = {
   "chat.new.group": "Özel bir grup oluştur",
   "chat.new.group_label": "Özel grup",
   "chat.new.group_desc":
-    "Belirli kişileri seç. En fazla 16. Bluetooth üzerinde kalır.",
+    "Belirli kişileri seç. En fazla 64. Bluetooth üzerinden ve açıkken internet üzerinden.",
   "chat.new.place": "Geohash ile bir yere git",
   "chat.new.place_label": "Bir yere git",
   "chat.new.place_desc": "Geohash'iyle herhangi bir yerdeki konum kanalını aç.",
@@ -317,10 +322,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "Üyelere Bluetooth ve internet üzerinden ulaşır.",
   "chat.join.reach_mesh": "Bluetooth menzilinde kalır.",
   "chat.join.contact_card":
-    "Bir kişi kartı. Onları kişilerine ekler ve sohbeti açar.",
+    "Bir kişi kodu. Onları kişilerine ekler ve sohbeti açar.",
   "chat.join.unverified": "O bağlantı doğrulanamadı",
   "chat.join.unverified_body":
-    "Kişi kartı kendi anahtarlarıyla uyuşmuyor, bu yüzden eklenmedi. Yenisini göndermelerini iste.",
+    "Kişi kodu kendi anahtarlarıyla uyuşmuyor, bu yüzden eklenmedi. Yenisini göndermelerini iste.",
   "chat.join.paste": "Panodan yapıştır",
   "chat.join.join": "Katıl",
   "chat.join.public_channel":
@@ -329,7 +334,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "{name} ile doğrudan mesaj.",
   "chat.join.joined_as": "{name} olarak katıldın",
   "chat.join.name_clash_body":
-    "Zaten farklı bir {name} içindesin. Kanal adları yalnızca etikettir, bu yüzden bu davet kendi kanalını açtı ve içinde bulunduğun kanala dokunulmadı. İkisini de kanal bilgisinden yeniden adlandırabilirsin.",
+    "Zaten farklı bir {name} içindesin. Kanal adları yalnızca etikettir, bu yüzden bu davet kendi kanalını açtı ve içinde bulunduğun kanala dokunulmadı.",
   "chat.join.paste_hint":
     "Airhop bağlantıları airhop:// ile başlar. Buraya bir tane yapıştır ya da dokunduğun bağlantının doldurduğunu kontrol et.",
   "chat.join.key_note":
@@ -424,7 +429,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Seni {name} grubundan çıkardı",
   "chat.group.add_failed": "Eklenemediler",
   "chat.group.add_failed_body":
-    "Hiçbir şey değişmedi. Ya şu anda ulaşılabilir değiller, ya grup 16 ile dolu, ya da grubu sen oluşturmadın.",
+    "Hiçbir şey değişmedi. Ya şu anda ulaşılabilir değiller, ya grup 64 ile dolu, ya da grubu sen oluşturmadın.",
   "chat.group.remove_failed": "Çıkarılamadılar",
   "chat.group.remove_failed_body":
     "Hiçbir şey değişmedi. Grubun kimlerden oluştuğunu yalnızca onu oluşturan kişi değiştirebilir.",
@@ -432,9 +437,9 @@ export const strings: Strings = {
     "{name} grubundan ayrılınsın mı? Bu grubu sen oluşturdun ve yalnızca onu oluşturan kişi üye ekleyip çıkarabilir, bu yüzden sen ayrıldıktan sonra kimse bunu yapamayacak. Geçmişi bu cihazdan kaldırılacak.",
   "chat.group.e2ee": "Uçtan uca şifreli. Mesajları yalnızca üyeler okuyabilir.",
   "chat.group.cap":
-    "Senin seçtiğin en fazla 16 kişi. Davet bağlantısı yoktur, bu yüzden kimse iletilen bir bağlantıyla katılamaz.",
-  "chat.group.bluetooth":
-    "Yalnızca Bluetooth. Menzil dışındaki üyeler geri döndüklerinde mesajları alır.",
+    "Senin seçtiğin en fazla 64 kişi. Davet bağlantısı yoktur, bu yüzden kimse iletilen bir bağlantıyla katılamaz.",
+  "chat.group.reach":
+    "Bluetooth menzilindeki üyeler mesajları doğrudan alır. Diğerleri onları açıkken internet üzerinden ya da menzile döndüklerinde alır.",
   "chat.group.members_label": "Üyeler",
   "chat.group.none_in_range":
     "Menzilde kimse yok. Grubu oluştururken üyelerin yakında olması gerekir.",
@@ -506,7 +511,7 @@ export const strings: Strings = {
     "Biriniz taşındıktan sonra da konuşabilmek için kişini paylaş. Kalıcı kimliğini öğrenecekler.",
   "chat.geo.card_sent": "Paylaşıldı · onlarınki bekleniyor",
   "chat.thread.left_cell":
-    "Bu alandan ayrıldın, bu yüzden sana burada ulaşamazlar. Her yerde konuşabilmek için kodları değiş tokuş edin.",
+    "Bu alandan ayrıldın, bu yüzden sana burada ulaşamazlar. Her yerde konuşabilmek için kişileri değiş tokuş edin.",
   "chat.thread.no_route":
     "Şu anda onlara ulaşılamıyor. Bir yol açıldığında mesaj gönderilecek.",
   "chat.thread.empty": "Henüz mesaj yok",
@@ -555,11 +560,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} kişisinden söz et",
   "chat.thread.someone_talking": "{hold}. {name} konuşuyor.",
   "chat.thread.attach_note":
-    "Dosyalar yalnızca Bluetooth menzilinde gider. Metin ve ödemeler internetteki kişilere ulaşır; ekler ulaşmaz.",
+    "Videolar ve dosyalar yalnızca Bluetooth menzilinde gider. Fotoğraflar ve sesli notlar, çevrimiçiyken internet kişilerine de ulaşır.",
   "chat.thread.media_securing":
     "Önce onlarla şifreleme kuruluyor. Birazdan yeniden dene.",
   "chat.thread.media_unsupported":
     "Uygulamaları şifreli fotoğraf veya sesli not alamıyor, bu yüzden bu gönderilmedi.",
+  "chat.thread.media_tor":
+    "Tor açıkken fotoğraflar ve sesli notlar internet üzerinden gidemez.",
   "chat.thread.message_peer": "{name} kişisine yaz",
   "chat.thread.send": "Mesaj gönder",
   "chat.thread.group": "Grup",
@@ -588,6 +595,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Diğer seçenekler için iki kez dokunup basılı tut",
   "chat.bubble.more_options": "Diğer seçenekler",
   "chat.bubble.open_link": "{link} bağlantısını aç",
+  "chat.bubble.link_confirm_body":
+    "Tarayıcında, Airhop dışında açılır. Site IP adresini görebilir.",
+  "chat.bubble.link_confirm_open": "Aç",
   "chat.bubble.status_delivered": "Teslim edildi",
   "chat.bubble.status_read": "Okundu",
   "chat.bubble.failed_retry": "Gönderilemedi. Yeniden denemek için dokun.",
@@ -611,6 +621,21 @@ export const strings: Strings = {
   "chat.action.forward": "İlet",
   "chat.action.select": "Seç",
   "chat.select.cancel": "Seçimi iptal et",
+  "chat.action.reply": "Yanıtla",
+  "chat.action.react": "{emoji} ile tepki ver",
+  "chat.reply.replying_to": "{name} kişisine yanıt veriliyor",
+  "chat.reply.cancel": "Yanıtı iptal et",
+  "chat.reply.a11y": "{name} kişisine yanıt ({snippet}): {body}",
+  "chat.reply.show_quoted": "Alıntılanan mesajı göster",
+  "chat.reaction.chip": "{emoji} tepkisi",
+  "chat.preview.reaction": "{emoji} ile tepki verdi",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "bitchat üzerinden paylaşıldı. Airhop bunu açamaz.",
+  "chat.remote_media.tap_load": "Yüklemek için dokun",
+  "chat.remote_media.loading": "Yükleniyor…",
+  "chat.remote_media.failed": "Yüklenemedi. Yeniden denemek için dokun.",
+  "chat.remote_media.internet_off": "İnternet kapalı",
+  "chat.remote_media.tor_paused": "Tor açıkken duraklatıldı",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -725,6 +750,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 saniye ileri",
   "chat.media.image": "Görüntü",
   "chat.media.tap_load_photo": "Fotoğrafı yüklemek için dokun",
+  "chat.media.tap_load_voice": "Sesli notu yüklemek için dokun",
   "chat.media.open_document": "{name} dosyasını aç",
   "chat.media.document": "belge",
   "chat.media.tap_load_video": "Videoyu yüklemek için dokun",
@@ -747,6 +773,12 @@ export const strings: Strings = {
     "Yayınlanan bir ek imzalanır ama şifrelenmez, bu yüzden onu özel bir kanala göndermek açıkta bırakırdı; buradaki metin ise şifreli kalır.",
   "media.blocked.private_group":
     "Yayınlanan bir ek imzalanır ama şifrelenmez, bu yüzden onu özel bir gruba göndermek açıkta bırakırdı; buradaki metin ise şifreli kalır.",
+  "media.blocked.group_voice":
+    "Canlı ses, Bluetooth menzilindeki grup üyelerine ulaşır. Şu anda bu gruptan kimse menzilde değil. Bir gruba sesli not göndermek için internet gerekir.",
+  "media.blocked.group_voice_tor":
+    "Canlı ses, Bluetooth menzilindeki grup üyelerine ulaşır. Şu anda bu gruptan kimse menzilde değil. Tor açıkken sesli not internet üzerinden gidemez.",
+  "media.blocked.group_voice_off":
+    "Grupta konuşmak canlı sesi kullanır ve bu kapalı. Bluetooth menzilindeki üyelere ulaşmak için Ayarlar'dan aç.",
   "media.blocked.location_channel":
     "Bir konum kanalı insanlara internet üzerinden ulaşır, fotoğraflar, dosyalar ve sesli notlar ise Bluetooth üzerinden gider, dolayısıyla hiçbir zaman varmazlardı.",
 
@@ -809,7 +841,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Mikrofon",
   "chat.live_video.no_sound": "Ses yok",
   "chat.live_video.flip": "Kamerayı değiştir",
-  "chat.live_video.camera_failed": "Kamera açılamadı",
   "chat.live_video.camera_lost": "Kamera durdu, bu yüzden yayın bitti",
   "chat.live_video.failed": "Canlı yayına geçilemedi",
   "chat.live_video.kept_here":
@@ -857,15 +888,13 @@ export const strings: Strings = {
     "Bu ödemeyi cüzdanına geri aldın, bu yüzden teslim edilmeyecek",
   "chat.info.about": "Hakkında",
   "chat.info.group_desc":
-    "Özel bir grup. Yalnızca oluşturanın eklediği üyeler okuyabilir ve grup Bluetooth üzerinde kalır.",
+    "Özel bir grup. Yalnızca üyeleri okuyabilir, Bluetooth ya da internet üzerinden.",
   "chat.info.teleported_desc":
     "Bu geohash hücresi için herkese açık bir konum kanalı. Hücredeki herkes, Airhop ya da bitchat üzerinde, kanalı internet üzerinden paylaşır. Sen ışınlandın, fiziksel olarak burada değilsin.",
   "chat.info.custom_desc":
     "Özel bir kanal. Adı bilen herkes herhangi bir Airhop ya da bitchat cihazından katılabilir.",
   "chat.info.private_e2ee": "Özel · uçtan uca şifreli",
   "chat.info.public_plain": "Herkese açık · şifresiz",
-  "chat.info.group_privacy":
-    "Bu grubu yalnızca aşağıda gösterilen üyeler okuyabilir. Mesajlar Bluetooth üzerinde kalır, bu yüzden menzil dışındaki üyeler geri döndüklerinde alır.",
   "chat.info.teleport_privacy":
     "Işınlandığın bir yer. Bu hücredeki herkese internet üzerinden ulaşır, Bluetooth menzilindeki hiç kimseye ulaşmaz.",
   "chat.info.location_off_privacy":
@@ -933,7 +962,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "Eş kimliği",
   "chat.contact.rename": "Yeniden adlandır",
   "chat.contact.rename_needs_contact":
-    "Anahtarlarını tuttuğun kişileri yeniden adlandırabilirsin. Önce kişi kartlarını değiş tokuş edin, sonra bu yalnızca senin gördüğün bir ad olur.",
+    "Anahtarlarını tuttuğun kişileri yeniden adlandırabilirsin. Önce kişileri değiş tokuş edin, sonra bu yalnızca senin gördüğün bir ad olur.",
   "chat.contact.rename_needs_keys":
     "Bu kişi için henüz anahtar yok. Onlara yaz ya da kodlarını tara, sonra onlara yalnızca senin gördüğün bir ad verebilirsin.",
   "chat.contact.renamed_by_you": "Onlar için verdiğin ad",
@@ -967,8 +996,9 @@ export const strings: Strings = {
     "Duyuru kimde varsa ondan kaldırması istenir. Bu geri alınamaz.",
   "chat.notices.permanent": "Kalıcı",
   "chat.notices.fades_soon": "yakında solar",
-  "chat.notices.1_day": "1 gün",
-  "chat.notices.3_days": "3 gün",
+  "chat.notices.1_hour": "1 saat",
+  "chat.notices.6_hours": "6 saat",
+  "chat.notices.24_hours": "24 saat",
   "chat.notices.7_days": "7 gün",
   "chat.notices.fading": "soluyor",
   "chat.notices.scope_geo": "Coğrafi",
@@ -1060,11 +1090,8 @@ export const strings: Strings = {
     "Bluetooth kapalı · mesh Wi-Fi üzerinden çalışıyor",
   "mesh.banner.permission_needed": "Bluetooth izni gerekiyor",
   "mesh.banner.blocked": "Bluetooth engellendi · Ayarlar'dan izin ver",
-  "mesh.banner.location_permission": "Eşleri bulmak için konum gerekiyor",
   "mesh.banner.advertising_unsupported":
     "Bu telefon başkalarını görebiliyor ama keşfedilemiyor",
-  "mesh.banner.location_off_android":
-    "Konum kapalı · Android eşleri bulmak için buna ihtiyaç duyuyor",
   "mesh.banner.paused": "Mesh duraklatıldı · uzaktasın",
   "mesh.banner.location_off":
     "Konum kapalı · konum kanalları yalnızca yakına ulaşıyor",
@@ -1091,7 +1118,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Düzelt",
   "mesh.banner.hint.resume": "Mesh'i yeniden başlatır",
   "mesh.banner.hint.enable_bluetooth": "Android'den Bluetooth'u açmasını ister",
-  "mesh.banner.hint.location_settings": "Sistemin konum ayarlarını açar",
   "mesh.banner.hint.app_settings": "Airhop izinlerini sistem ayarlarında açar",
   "mesh.banner.hint.battery_settings":
     "Bu telefonun arka plan etkinliği ayarlarını açar",
@@ -1109,8 +1135,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth kapalı · taranmıyor",
   "mesh.radar.permission_needed": "Bluetooth izni gerekiyor",
   "mesh.radar.blocked": "Bluetooth engellendi",
-  "mesh.radar.location_permission": "Konum izni gerekiyor",
-  "mesh.radar.location_off": "Konum kapalı · taranmıyor",
   "mesh.radar.hint_rings":
     "Halkalar uzaklığı değil, BLE sinyal gücünü gösterir",
   "mesh.radar.hint_checking": "Bluetooth ve izinler denetleniyor",
@@ -1119,10 +1143,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Eşleri keşfetmek için Bluetooth'a izin ver",
   "mesh.radar.hint_allow_settings":
     "Eşleri keşfetmek için Ayarlar'dan Bluetooth'a izin ver",
-  "mesh.radar.hint_location_permission":
-    "Android 11 ve öncesi, Bluetooth üzerinden tarama için konuma ihtiyaç duyar",
-  "mesh.radar.hint_android_location":
-    "Android, Bluetooth tarama sonuçlarını döndürmek için konumun açık olmasını ister",
   "mesh.radar.signal_strong": "Güçlü",
   "mesh.radar.signal_medium": "Orta",
   "mesh.radar.signal_weak": "Zayıf",
@@ -1157,14 +1177,10 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Doğrudan mesaj gönder",
   "mesh.peer.message": "Mesaj",
   "mesh.peer.send_sats": "Ecash gönder",
-  "mesh.peer.amount_placeholder": "Sat cinsinden tutar",
-  "mesh.peer.amount_first": "Ecash gönder, önce bir tutar gir",
-  "mesh.peer.cancel_send": "Ecash göndermeyi iptal et",
   "mesh.peer.view_peer_online": "{name} eşini görüntüle, çevrimiçi",
   "mesh.peer.view_relay_online":
     "{name} eşini görüntüle, çevrimiçi, aktarma düğümü",
   "mesh.peer.last_seen_at": "Son görülme {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} gönder",
   "mesh.peer.direct": "Doğrudan bağlantı",
   "mesh.peer.check_distance": "Uzaklığı ölç",
   "mesh.peer.checking": "Ölçülüyor",
@@ -1292,7 +1308,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Bir Cashu jetonu yapıştır. Çevrimiçiyken darphanede hemen bozdurulur; çevrimdışıyken kaydedilir ve yeniden çevrimiçi olduğunda darphaneyle otomatik olarak onaylanır.",
   "wallet.receive.scan": "Bir ecash QR kodu tara",
-  "wallet.receive.scan_short": "QR tara",
   "wallet.receive.receiving": "Alınıyor…",
   "wallet.receive.paste": "Panodan yapıştır",
   "wallet.receive.trust_mint_body":
@@ -1309,7 +1324,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Bir npub1… ya da 64 karakterlik onaltılık Nostr açık anahtarı gir.",
   "wallet.zap.sent": "Nutzap gönderildi",
-  "wallet.zap.failed": "Zap başarısız",
   "wallet.zap.body":
     "NIP-61 nutzap bilgisi yayımlıyorlarsa ecash onların anahtarına kilitlenir, böylece başka kimse harcayamaz ve geri alınamaz. Yayımlamıyorlarsa bunun yerine geri alınabilir bir jeton olarak gider. Hangisi olduğu sana söylenir.",
   "wallet.zap.contact": "{name} kişisine zap gönder",
@@ -1924,9 +1938,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Geri dön",
-  "settings.coming_soon": "Yakında",
   "settings.opens_externally": "{label}, uygulamanın dışında açılır",
-  "settings.peer_id": "Eş kimliği",
   "settings.share_peer_id": "Eş kimliğini paylaş",
   "settings.share_id_short": "Kimliği paylaş",
   "settings.share_app": "Airhop uygulamasını paylaş",
@@ -1969,7 +1981,6 @@ export const strings: Strings = {
   "settings.group.internet": "İnternet",
   "settings.group.nearby": "Yakında",
   "settings.group.sync": "Eşitleme",
-  "settings.group.features": "Özellikler",
   "settings.group.messages": "Mesajlar",
   "settings.group.local": "Yerel",
   "settings.group.media": "Medya",
@@ -2033,8 +2044,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Göndermeyi geri alma",
-  "settings.general.feature_ai": "Yapay zekâ",
-  "settings.general.feature_wallet": "Cüzdan",
   "settings.general.undo_a11y": "Göndermeyi geri alma: {value}",
   "settings.general.quality_a11y": "Yükleme kalitesini {value} yap",
   "settings.general.undo_desc":
@@ -2054,14 +2063,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "Ayrıntı ve hız dengesi",
   "settings.general.quality_high": "Yüksek",
   "settings.general.quality_high_desc": "En çok ayrıntıyı korur",
-  "settings.general.feature_wallet_desc":
-    "Mesh üzerinden eşten eşe Cashu ecash gönder",
-  "settings.general.feature_wallet_a11y": "Cüzdan (her zaman açık)",
-  "settings.general.feature_ai_desc":
-    "Cihaz üzerinde çalışan özel yardımcı, ağ çağrısı yok",
-  "settings.general.feature_feeds": "Akışlar",
-  "settings.general.feature_feeds_desc":
-    "Bluesky ve Mastodon akışlarını oku ve buralara gönderi paylaş",
   "settings.general.show_media": "Medyayı otomatik göster",
   "settings.general.show_media_desc":
     "Fotoğraflar ve videolar sohbette görünür ya da bir dokunuşun ardında bekler",

@@ -1,5 +1,5 @@
 // Tracks outgoing sync requests, so a solicited response can be told apart from
-// an unsolicited one. Matches bitchat's RequestSyncManager.swift.
+// an unsolicited one, as bitchat does.
 //
 // Gossip sync replays old packets by design: a peer returning from a partition
 // asks for what it missed, and the answer is stale by definition. A blanket

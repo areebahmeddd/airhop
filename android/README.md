@@ -1,10 +1,8 @@
 # Android
 
-The Kotlin half of the native boundary. Every module here is a thin I/O
-driver that hands raw bytes to TypeScript and takes raw bytes back; protocol
-logic, routing and crypto live in `src/core/`.
+The Kotlin half of the native boundary. Every module here is a thin I/O driver that hands raw bytes to TypeScript and takes raw bytes back; protocol logic, routing and crypto live in `src/core/`.
 
-## Directory layout
+## Directory Layout
 
 Sources are under `app/src/main/java/org/onemindlabs/airhop/`.
 
@@ -21,8 +19,7 @@ Sources are under `app/src/main/java/org/onemindlabs/airhop/`.
 | `service/`   | The foreground service that keeps the mesh alive, and the boot path   |
 | `widget/`    | `AirhopMeshWidget`: the home screen widget and the state it draws     |
 
-Each module has a `*Package.kt` beside it that registers it with the bridge.
-The TypeScript side of every contract is in `src/bridge/`.
+Each module has a `*Package.kt` beside it that registers it with the bridge. The TypeScript side of every contract is in `src/bridge/`.
 
 Elsewhere under `app/`:
 
@@ -41,8 +38,7 @@ npm run android                    # debug build onto a device or emulator
 cd android && ./gradlew assembleRelease
 ```
 
-Adding or bumping a dependency changes what Gradle resolves. Regenerate the
-lock in the same commit:
+Adding or bumping a dependency changes what Gradle resolves. Regenerate the lock in the same commit:
 
 ```sh
 ./gradlew dependencies --write-locks
@@ -51,19 +47,13 @@ lock in the same commit:
 
 ## Tests
 
-JVM tests, no device, under `app/src/test/`. They cover the pure pieces:
-`Framing` and `FrameReader`, `AwareDial` (the Aware follow-up messages, hello
-frame, tiebreak and backoff), the LAN interface filter, the Tor proxy selector,
-the Tor status word, the transports a bridge list names, the voice playback
-bursts, the video surface registry, and the widget's state. Anything that touches
-a radio is covered by the simulator under `src/__tests__/` and by devices.
+JVM tests, no device, under `app/src/test/`. They cover the pure pieces: `Framing` and `FrameReader`, `AwareDial` (the Aware follow-up messages, hello frame, tiebreak and backoff), the LAN interface filter, the Tor proxy selector, the Tor status word, the transports a bridge list names, the voice playback bursts, the video surface registry, and the widget's state. Anything that touches a radio is covered by the simulator under `src/__tests__/` and by devices.
 
 ```sh
 cd android && ./gradlew :app:testDebugUnitTest
 ```
 
-Keep new logic of that kind in a pure object beside its module, so it can be
-tested the same way.
+Keep new logic of that kind in a pure object beside its module, so it can be tested the same way.
 
 ## Formatting
 
@@ -77,7 +67,4 @@ java -jar /tmp/ktfmt.jar --kotlinlang-style --dry-run app/src  # what CI checks
 
 ## Logging
 
-Samsung retail builds drop every informational logcat line. The Wi-Fi Aware
-module keeps its own ring buffer and peer table for that reason, read back by
-`dumpState()` into the diagnostics export. Use `AirhopAppModule`'s tag
-allowlist for anything that should reach the export.
+Samsung retail builds drop every informational logcat line. The Wi-Fi Aware module keeps its own ring buffer and peer table for that reason, read back by `dumpState()` into the diagnostics export. Use `AirhopAppModule`'s tag allowlist for anything that should reach the export.

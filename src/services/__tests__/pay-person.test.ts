@@ -601,6 +601,52 @@ describe("a token too large for the queue", () => {
     });
   });
 
+  // bitchat-ios sends its own tokens this way, and could not take ours whole.
+  it("sends a bitchat peer the coins without their DLEQ proofs", async () => {
+    const compact = "cashuBcompact";
+    mockedPrepare.mockResolvedValue({
+      mintUrl: MINT,
+      unit: "sat",
+      amount: 500,
+      spend: 500,
+      fee: 0,
+      exact: true,
+      proofs: [],
+      unverified: false,
+      txId: "tx-token-1",
+      token: LARGE,
+      compactToken: compact,
+    });
+    const mesh = useMesh({ directLink: false, route: "sent" });
+
+    await payPerson({ peerID: PEER, amount: 500 });
+
+    expect(mesh.sendDm).toHaveBeenCalledWith(PEER, compact, "tx-token-1");
+    const row = useChatStore.getState().messages[`dm:${PEER}`]?.[0];
+    expect(row?.text).toBe(compact);
+  });
+
+  it("keeps the DLEQ proofs for an Airhop peer", async () => {
+    mockedPrepare.mockResolvedValue({
+      mintUrl: MINT,
+      unit: "sat",
+      amount: 500,
+      spend: 500,
+      fee: 0,
+      exact: true,
+      proofs: [],
+      unverified: false,
+      txId: "tx-token-1",
+      token: LARGE,
+      compactToken: "cashuBcompact",
+    });
+    const mesh = useMesh({ directLink: false, route: "sent", airhop: true });
+
+    await payPerson({ peerID: PEER, amount: 500 });
+
+    expect(mesh.sendDm).toHaveBeenCalledWith(PEER, LARGE, "tx-token-1");
+  });
+
   it("keeps the ordinary queued sentence for a token that fits", async () => {
     mockedPrepare.mockResolvedValue({
       mintUrl: MINT,

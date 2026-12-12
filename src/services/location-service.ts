@@ -87,6 +87,13 @@ export async function locationPermissionState(): Promise<{
 // revoked would keep the location channels and the bridge on that cell for up
 // to REFRESH_MS. iOS keeps the process alive across a revoke, so this is
 // reachable there.
+//
+// Short of that, a failed fix serves the last one, as bitchat-ios keeps its
+// cell until access is revoked. Android gives a backgrounded app without
+// background location no fix at all, so otherwise a bridge or gateway with
+// the screen off would drop its cell within REFRESH_MS. Location switched off
+// for the whole phone is a revocation in all but name (iOS reports it as one),
+// so it drops the fix too.
 export async function getCoarseLocation(
   forceRefresh = false,
 ): Promise<Coords | null> {
@@ -116,18 +123,21 @@ export async function getCoarseLocation(
         COARSE_FIX_TIMEOUT_MS,
         null,
       ));
-    if (!resolved) return null;
-
-    const coords: Coords = {
-      lat: resolved.coords.latitude,
-      lng: resolved.coords.longitude,
-    };
-    cached = { coords, atMs: Date.now() };
-    return coords;
+    if (resolved) {
+      const coords: Coords = {
+        lat: resolved.coords.latitude,
+        lng: resolved.coords.longitude,
+      };
+      cached = { coords, atMs: Date.now() };
+      return coords;
+    }
   } catch {
-    // Location services off at the OS level, or no fix available.
-    return null;
+    // No fix available, or location off for the whole phone.
   }
+  if (cached === null) return null;
+  const enabled = await Location.hasServicesEnabledAsync().catch(() => false);
+  if (!enabled) cached = null;
+  return cached?.coords ?? null;
 }
 
 // A pin says where someone is now, so an old fix is not good enough.

@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Tapos na",
   "common.continue": "Magpatuloy",
   "common.try_again": "Subukan ulit",
+  "common.camera_failed": "Hindi mabuksan ang camera",
   "common.add": "Idagdag",
   "common.remove": "Alisin",
   "common.delete": "Burahin",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "I-filter ang mga chat",
   "chat.filter.all": "Lahat",
   "chat.filter.unread": "Hindi pa nababasa",
+  "chat.filter.groups": "Mga Grupo",
   "chat.filter.verified": "Na-verify",
   "chat.filter.nearby": "Sa malapit",
   "chat.filter.private": "Pribado",
@@ -247,8 +249,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Pumunta sa tab na Mesh at i-tap ang isang peer para magsimula ng naka-encrypt na direktang mensahe.",
   "chat.dm.contact_info": "Impormasyon ng contact",
+  "chat.group.info": "Impormasyon ng grupo",
   "chat.dm.pin": "I-pin ang chat",
   "chat.dm.unpin": "I-unpin ang chat",
+  "chat.pin_limit": "Hanggang {max} chat lang ang puwedeng i-pin",
+  "chat.pin_limit_body": "Mag-unpin ng isa para magkaroon ng puwang.",
   "chat.dm.mute": "I-mute ang chat",
   "chat.dm.unmute": "I-unmute ang chat",
   "chat.dm.clear_body":
@@ -288,7 +293,7 @@ export const strings: Strings = {
   "chat.new.group": "Gumawa ng pribadong grupo",
   "chat.new.group_label": "Pribadong grupo",
   "chat.new.group_desc":
-    "Pumili ng partikular na mga tao. Hanggang 16. Nananatili sa Bluetooth.",
+    "Pumili ng partikular na mga tao. Hanggang 64. Sa Bluetooth, at sa internet kapag naka-on ito.",
   "chat.new.place": "Pumunta sa isang lugar sa pamamagitan ng geohash",
   "chat.new.place_label": "Pumunta sa isang lugar",
   "chat.new.place_desc":
@@ -324,10 +329,10 @@ export const strings: Strings = {
     "Naaabot ang mga miyembro sa Bluetooth at sa internet.",
   "chat.join.reach_mesh": "Nananatili sa saklaw ng Bluetooth.",
   "chat.join.contact_card":
-    "Isang contact card. Idinaragdag sila sa mga contact mo at binubuksan ang chat.",
+    "Isang contact code. Idinaragdag sila sa mga contact mo at binubuksan ang chat.",
   "chat.join.unverified": "Hindi na-verify ang linkang iyon",
   "chat.join.unverified_body":
-    "Hindi tugma ang contact card sa sarili nitong mga susi, kaya hindi ito naidagdag. Hilingin sa kanilang magpadala ng bago.",
+    "Hindi tugma ang contact code sa sarili nitong mga susi, kaya hindi ito naidagdag. Hilingin sa kanilang magpadala ng bago.",
   "chat.join.paste": "Idikit mula sa clipboard",
   "chat.join.join": "Sumali",
   "chat.join.public_channel":
@@ -336,7 +341,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Direktang mensahe kay {name}.",
   "chat.join.joined_as": "Sumali bilang {name}",
   "chat.join.name_clash_body":
-    "Nasa ibang {name} ka na. Label lang ang mga pangalan ng channel, kaya nagbukas ang imbitasyong ito ng sarili nitong channel at hindi nagalaw ang sinalihan mo. Puwede mong palitan ang pangalan ng alinman mula sa impormasyon ng channel nito.",
+    "Nasa ibang {name} ka na. Label lang ang mga pangalan ng channel, kaya nagbukas ang imbitasyong ito ng sarili nitong channel at hindi nagalaw ang sinalihan mo.",
   "chat.join.paste_hint":
     "Nagsisimula sa airhop:// ang link ng Airhop. Idikit ito rito, o tingnan ang inilagay ng link na na-tap mo.",
   "chat.join.key_note":
@@ -438,7 +443,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Inalis ka sa {name}",
   "chat.group.add_failed": "Hindi sila naidagdag",
   "chat.group.add_failed_body":
-    "Walang nagbago. Alinman sa hindi sila maabot ngayon, puno na ang grupo sa 16, o hindi ikaw ang gumawa nito.",
+    "Walang nagbago. Alinman sa hindi sila maabot ngayon, puno na ang grupo sa 64, o hindi ikaw ang gumawa nito.",
   "chat.group.remove_failed": "Hindi sila naalis",
   "chat.group.remove_failed_body":
     "Walang nagbago. Ang gumawa lang ng grupo ang makakapagpalit kung sino ang nandoon.",
@@ -447,9 +452,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "Naka-encrypt nang dulo-sa-dulo. Mga miyembro lang ang makakabasa ng mga mensahe.",
   "chat.group.cap":
-    "Hanggang 16 na tao, ikaw ang pipili. Walang link ng imbitasyon, kaya walang nakakasali dahil lang may nagpasa nito sa kanila.",
-  "chat.group.bluetooth":
-    "Bluetooth lang. Natatanggap ng mga miyembrong wala sa saklaw ang mga mensahe kapag nakabalik na sila.",
+    "Hanggang 64 na tao, ikaw ang pipili. Walang link ng imbitasyon, kaya walang nakakasali dahil lang may nagpasa nito sa kanila.",
+  "chat.group.reach":
+    "Direktang natatanggap ng mga miyembrong abot ng Bluetooth ang mga mensahe. Natatanggap ng iba ang mga ito sa internet kapag naka-on ito, o kapag nakabalik na sila sa saklaw.",
   "chat.group.members_label": "Mga miyembro",
   "chat.group.none_in_range":
     "Walang taong nasa saklaw. Dapat nasa malapit ang mga miyembro kapag gumawa ka ng grupo.",
@@ -520,7 +525,7 @@ export const strings: Strings = {
     "Ibahagi ang contact mo para makapag-usap pa rin kayo pagkatapos lumipat ng alinman sa inyo. Malalaman nila ang permanente mong pagkakakilanlan.",
   "chat.geo.card_sent": "Naibahagi · hinihintay ang sa kanila",
   "chat.thread.left_cell":
-    "Umalis ka na sa lugar na ito, kaya hindi ka nila maaabot dito. Magpalitan ng code para makapag-usap kahit saan.",
+    "Umalis ka na sa lugar na ito, kaya hindi ka nila maaabot dito. Magpalitan ng contact para makapag-usap kahit saan.",
   "chat.thread.no_route":
     "Hindi sila maabot ngayon. Ipapadala ang mensahe kapag may ruta nang magagamit.",
   "chat.thread.empty": "Wala pang mensahe",
@@ -571,11 +576,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Banggitin si {name}",
   "chat.thread.someone_talking": "{hold}. Nagsasalita si {name}.",
   "chat.thread.attach_note":
-    "Sa saklaw lang ng Bluetooth naipapadala ang mga file. Umaabot sa mga contact sa internet ang teksto at bayad; ang mga attachment, hindi.",
+    "Sa loob lang ng abot ng Bluetooth naipapadala ang mga video at file. Umaabot din sa mga contact sa internet ang mga larawan at voice note habang online ka.",
   "chat.thread.media_securing":
     "Inihahanda pa ang encryption sa kanila. Subukan ulit maya-maya.",
   "chat.thread.media_unsupported":
     "Hindi makatanggap ang app nila ng naka-encrypt na larawan o voice note, kaya hindi ito naipadala.",
+  "chat.thread.media_tor":
+    "Hindi maipapadala sa internet ang mga larawan at voice note habang naka-on ang Tor.",
   "chat.thread.message_peer": "Mag-mensahe kay {name}",
   "chat.thread.send": "Magpadala ng mensahe",
   "chat.thread.group": "Grupo",
@@ -605,6 +612,9 @@ export const strings: Strings = {
     "I-tap nang dalawang beses at pindutin nang matagal para sa iba pang opsyon",
   "chat.bubble.more_options": "Iba pang opsyon",
   "chat.bubble.open_link": "Buksan ang {link}",
+  "chat.bubble.link_confirm_body":
+    "Bubuksan ito sa browser mo, labas sa Airhop. Makikita ng site ang IP address mo.",
+  "chat.bubble.link_confirm_open": "Buksan",
   "chat.bubble.status_delivered": "Naihatid",
   "chat.bubble.status_read": "Nabasa na",
   "chat.bubble.failed_retry": "Nabigong maipadala. I-tap para subukan ulit.",
@@ -629,6 +639,22 @@ export const strings: Strings = {
   "chat.action.forward": "Ipasa",
   "chat.action.select": "Piliin",
   "chat.select.cancel": "Kanselahin ang pagpili",
+  "chat.action.reply": "Sumagot",
+  "chat.action.react": "Mag-react ng {emoji}",
+  "chat.reply.replying_to": "Sumasagot kay {name}",
+  "chat.reply.cancel": "Kanselahin ang sagot",
+  "chat.reply.a11y": "Bilang sagot kay {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Ipakita ang sinipi na mensahe",
+  "chat.reaction.chip": "Reaksyong {emoji}",
+  "chat.preview.reaction": "Nag-react ng {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body":
+    "Ibinahagi mula sa bitchat. Hindi ito mabubuksan ng Airhop.",
+  "chat.remote_media.tap_load": "I-tap para i-load",
+  "chat.remote_media.loading": "Nilo-load…",
+  "chat.remote_media.failed": "Hindi ma-load. I-tap para subukan ulit.",
+  "chat.remote_media.internet_off": "Naka-off ang internet",
+  "chat.remote_media.tor_paused": "Naka-pause habang naka-on ang Tor",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Camera",
@@ -746,6 +772,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Sumulong nang 5 segundo",
   "chat.media.image": "Imahe",
   "chat.media.tap_load_photo": "I-tap para i-load ang larawan",
+  "chat.media.tap_load_voice": "I-tap para i-load ang voice note",
   "chat.media.open_document": "Buksan ang {name}",
   "chat.media.document": "dokumento",
   "chat.media.tap_load_video": "I-tap para i-load ang video",
@@ -768,6 +795,12 @@ export const strings: Strings = {
     "Nilalagdaan pero hindi ini-encrypt ang isang broadcast na attachment, kaya kapag ipinadala ito sa pribadong channel, mailalantad ito samantalang nananatiling naka-encrypt ang teksto rito.",
   "media.blocked.private_group":
     "Nilalagdaan pero hindi ini-encrypt ang isang broadcast na attachment, kaya kapag ipinadala ito sa pribadong grupo, mailalantad ito samantalang nananatiling naka-encrypt ang teksto rito.",
+  "media.blocked.group_voice":
+    "Umaabot ang live na boses sa mga miyembro ng grupo na abot ng Bluetooth. Walang sinuman mula sa grupong ito ang nasa abot ngayon. Kailangan ng internet ang voice note sa isang grupo.",
+  "media.blocked.group_voice_tor":
+    "Umaabot ang live na boses sa mga miyembro ng grupo na abot ng Bluetooth. Walang sinuman mula sa grupong ito ang nasa abot ngayon. Hindi maipapadala sa internet ang voice note habang naka-on ang Tor.",
+  "media.blocked.group_voice_off":
+    "Gumagamit ng live na boses ang pagsasalita sa grupo, at naka-off ito. I-on ito sa Mga Setting para maabot ang mga miyembrong abot ng Bluetooth.",
   "media.blocked.location_channel":
     "Umaabot ang channel ng lokasyon sa mga tao sa pamamagitan ng internet, at dumadaan sa Bluetooth ang larawan, file at voice note, kaya hindi talaga ito makakarating.",
 
@@ -833,7 +866,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Mikropono",
   "chat.live_video.no_sound": "Walang tunog",
   "chat.live_video.flip": "Palitan ang camera",
-  "chat.live_video.camera_failed": "Hindi mabuksan ang camera",
   "chat.live_video.camera_lost": "Huminto ang camera, kaya natapos ang stream",
   "chat.live_video.failed": "Hindi makapag-live",
   "chat.live_video.kept_here":
@@ -881,15 +913,13 @@ export const strings: Strings = {
     "Ibinalik mo ang bayad na ito sa wallet mo, kaya hindi ito maihahatid",
   "chat.info.about": "Tungkol dito",
   "chat.info.group_desc":
-    "Isang pribadong grupo. Ang mga miyembrong idinagdag ng gumawa lang ang makakabasa nito, at nananatili ito sa Bluetooth.",
+    "Isang pribadong grupo. Ang mga miyembro lang nito ang makakabasa nito, sa Bluetooth man o sa internet.",
   "chat.info.teleported_desc":
     "Isang pampublikong channel ng lokasyon para sa cell na geohash na ito. Ibinabahagi ito sa internet ng sinumang nasa cell, nasa Airhop man o bitchat. Nagteleport ka, hindi ka pisikal na nandito.",
   "chat.info.custom_desc":
     "Isang custom na channel. Makakasali ang sinumang nakakaalam ng pangalan mula sa kahit anong device na may Airhop o bitchat.",
   "chat.info.private_e2ee": "Pribado · naka-encrypt nang dulo-sa-dulo",
   "chat.info.public_plain": "Pampubliko · hindi naka-encrypt",
-  "chat.info.group_privacy":
-    "Ang mga miyembrong nakalista sa ibaba lang ang makakabasa ng grupong ito. Nananatili sa Bluetooth ang mga mensahe, kaya natatanggap ng mga miyembrong wala sa saklaw ang mga ito kapag nakabalik na sila.",
   "chat.info.teleport_privacy":
     "Isang lugar na tinelepotran mo. Umaabot ito sa lahat ng nasa cell na ito sa internet, at wala kahit isa sa saklaw ng Bluetooth.",
   "chat.info.location_off_privacy":
@@ -958,7 +988,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "Peer ID",
   "chat.contact.rename": "Palitan ang pangalan",
   "chat.contact.rename_needs_contact":
-    "Puwede mong palitan ang pangalan ng mga taong hawak mo ang mga susi. Magpalitan muna ng contact card, tapos magiging pangalan ito na ikaw lang ang nakakakita.",
+    "Puwede mong palitan ang pangalan ng mga taong hawak mo ang mga susi. Magpalitan muna ng contact, tapos magiging pangalan ito na ikaw lang ang nakakakita.",
   "chat.contact.rename_needs_keys":
     "Wala pang susi para sa contact na ito. Mag-mensahe sa kanila, o i-scan ang code nila, at makakapagbigay ka ng pangalang ikaw lang ang nakakakita.",
   "chat.contact.renamed_by_you": "Pangalan mo para sa kanila",
@@ -995,8 +1025,9 @@ export const strings: Strings = {
     "Hihilingin sa lahat ng may hawak nito na alisin ito. Hindi mo na ito maa-undo.",
   "chat.notices.permanent": "Permanente",
   "chat.notices.fades_soon": "malapit nang kumupas",
-  "chat.notices.1_day": "1 araw",
-  "chat.notices.3_days": "3 araw",
+  "chat.notices.1_hour": "1 oras",
+  "chat.notices.6_hours": "6 oras",
+  "chat.notices.24_hours": "24 oras",
   "chat.notices.7_days": "7 araw",
   "chat.notices.fading": "kumukupas",
   "chat.notices.scope_geo": "Geo",
@@ -1091,12 +1122,8 @@ export const strings: Strings = {
   "mesh.banner.permission_needed": "Kailangan ng pahintulot sa Bluetooth",
   "mesh.banner.blocked":
     "Naka-block ang Bluetooth · payagan ito sa Mga Setting",
-  "mesh.banner.location_permission":
-    "Kailangan ng lokasyon para makahanap ng peer",
   "mesh.banner.advertising_unsupported":
     "Nakikita ng teleponong ito ang iba pero hindi ito matutuklasan",
-  "mesh.banner.location_off_android":
-    "Naka-off ang lokasyon · kailangan ito ng Android para makahanap ng peer",
   "mesh.banner.paused": "Naka-pause ang mesh · wala ka rito",
   "mesh.banner.location_off":
     "Naka-off ang lokasyon · sa malapit lang umaabot ang mga channel ng lokasyon",
@@ -1129,8 +1156,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "Muling sinisimulan ang mesh",
   "mesh.banner.hint.enable_bluetooth":
     "Hinihiling sa Android na i-on ang Bluetooth",
-  "mesh.banner.hint.location_settings":
-    "Binubuksan ang mga setting ng lokasyon ng sistema",
   "mesh.banner.hint.app_settings":
     "Binubuksan ang mga pahintulot ng Airhop sa mga setting ng sistema",
   "mesh.banner.hint.battery_settings":
@@ -1150,8 +1175,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Naka-off ang Bluetooth · hindi nag-i-scan",
   "mesh.radar.permission_needed": "Kailangan ng pahintulot sa Bluetooth",
   "mesh.radar.blocked": "Naka-block ang Bluetooth",
-  "mesh.radar.location_permission": "Kailangan ng pahintulot sa lokasyon",
-  "mesh.radar.location_off": "Naka-off ang lokasyon · hindi nag-i-scan",
   "mesh.radar.hint_rings":
     "Lakas ng signal ng BLE ang ipinapakita ng mga singsing, hindi distansya",
   "mesh.radar.hint_checking": "Sinusuri ang Bluetooth at mga pahintulot",
@@ -1160,10 +1183,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Payagan ang Bluetooth para makatuklas ng peer",
   "mesh.radar.hint_allow_settings":
     "Payagan ang Bluetooth sa Mga Setting para makatuklas ng peer",
-  "mesh.radar.hint_location_permission":
-    "Kailangan ng lokasyon ng Android 11 pababa para mag-scan sa Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Kailangan ng Android na naka-on ang lokasyon para maibalik ang resulta ng pag-scan sa Bluetooth",
   "mesh.radar.signal_strong": "Malakas",
   "mesh.radar.signal_medium": "Katamtaman",
   "mesh.radar.signal_weak": "Mahina",
@@ -1198,14 +1217,10 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Magpadala ng direktang mensahe",
   "mesh.peer.message": "Mensahe",
   "mesh.peer.send_sats": "Magpadala ng ecash",
-  "mesh.peer.amount_placeholder": "Halaga sa sat",
-  "mesh.peer.amount_first": "Magpadala ng ecash, maglagay muna ng halaga",
-  "mesh.peer.cancel_send": "Kanselahin ang pagpapadala ng ecash",
   "mesh.peer.view_peer_online": "Tingnan ang peer na {name}, online",
   "mesh.peer.view_relay_online":
     "Tingnan ang peer na {name}, online, relay node",
   "mesh.peer.last_seen_at": "Huling nakita {ago}",
-  "mesh.peer.send_unit_amount": "Magpadala ng {amount} {unit}",
   "mesh.peer.direct": "Direktang koneksyon",
   "mesh.peer.check_distance": "Suriin ang distansya",
   "mesh.peer.checking": "Sinusuri",
@@ -1337,7 +1352,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Idikit ang isang token ng Cashu. Kapag online, agad itong tinutubos sa mint; kapag offline, iniimbak ito at awtomatikong kinukumpirma sa mint pagbalik mo online.",
   "wallet.receive.scan": "Mag-scan ng QR code ng ecash",
-  "wallet.receive.scan_short": "Mag-scan ng QR",
   "wallet.receive.receiving": "Tumatanggap…",
   "wallet.receive.paste": "Idikit mula sa clipboard",
   "wallet.receive.trust_mint_body":
@@ -1354,7 +1368,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Maglagay ng npub1… o 64-karakter na hex na pampublikong susi ng Nostr.",
   "wallet.zap.sent": "Naipadala ang nutzap",
-  "wallet.zap.failed": "Nabigo ang zap",
   "wallet.zap.body":
     "Kung naglalathala sila ng impormasyong nutzap ng NIP-61, nakakandado ang ecash sa susi nila kaya walang ibang makakagastos nito, at hindi na ito mababawi. Kung hindi, ipinapadala ito bilang tokeng puwedeng bawiin. Sasabihin sa iyo kung alin ang nangyari.",
   "wallet.zap.contact": "I-zap si {name}",
@@ -1984,9 +1997,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Bumalik",
-  "settings.coming_soon": "Malapit nang dumating",
   "settings.opens_externally": "{label}, bumubukas sa labas ng app",
-  "settings.peer_id": "Peer ID",
   "settings.share_peer_id": "Ibahagi ang iyong peer ID",
   "settings.share_id_short": "Ibahagi ang ID",
   "settings.share_app": "Ibahagi ang app ng Airhop",
@@ -2030,7 +2041,6 @@ export const strings: Strings = {
   "settings.group.internet": "Internet",
   "settings.group.nearby": "Sa malapit",
   "settings.group.sync": "Sync",
-  "settings.group.features": "Mga Feature",
   "settings.group.messages": "Mga Mensahe",
   "settings.group.local": "Lokal",
   "settings.group.media": "Media",
@@ -2098,8 +2108,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "I-undo ang pagpapadala",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "Wallet",
   "settings.general.undo_a11y": "I-undo ang pagpapadala: {value}",
   "settings.general.quality_a11y": "Itakda ang kalidad ng upload sa {value}",
   "settings.general.undo_desc":
@@ -2120,14 +2128,6 @@ export const strings: Strings = {
   "settings.general.quality_high": "Mataas",
   "settings.general.quality_high_desc":
     "Pinapanatili ang pinakamaraming detalye",
-  "settings.general.feature_wallet_desc":
-    "Magpadala ng Cashu ecash nang peer to peer sa mesh",
-  "settings.general.feature_wallet_a11y": "Wallet (laging naka-on)",
-  "settings.general.feature_ai_desc":
-    "Pribadong katulong sa device, walang tawag sa network",
-  "settings.general.feature_feeds": "Mga Feed",
-  "settings.general.feature_feeds_desc":
-    "Magbasa at mag-post sa mga feed ng Bluesky at Mastodon",
   "settings.general.show_media": "Awtomatikong ipakita ang media",
   "settings.general.show_media_desc":
     "Lumilitaw sa chat ang mga larawan at video, o naghihintay sa likod ng isang tap",

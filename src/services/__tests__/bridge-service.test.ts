@@ -38,6 +38,8 @@ import {
 const MOCK_COORDS = { lat: 12.9716, lng: 77.5946 };
 // Null while a test has location revoked.
 let mockCoords: typeof MOCK_COORDS | null = MOCK_COORDS;
+// The cell a nearby bridge advertises in its announce, if any.
+let advertisedCell: string | undefined;
 jest.mock("../location-service", () => ({
   getCoarseLocation: () => Promise.resolve(mockCoords),
 }));
@@ -67,6 +69,8 @@ interface FakeSub {
 class FakeClient {
   readonly subs: FakeSub[] = [];
   readonly published: NostrEvent[] = [];
+  // Every relay refuses or times out, as when the cell's relays are down.
+  refusing = false;
 
   subscribe(
     filters: FakeSub["filters"],
@@ -82,6 +86,7 @@ class FakeClient {
   }
 
   publish(event: NostrEvent): Promise<void> {
+    if (this.refusing) return Promise.reject(new Error("no relay ACK"));
     this.published.push(event);
     return Promise.resolve();
   }
@@ -111,7 +116,6 @@ interface Rig {
   client: FakeClient;
   injected: BridgeInboundMessage[];
   downlinks: Uint8Array[];
-  deposits: { payload: Uint8Array; peerID: string }[];
   status: BridgeStatus[];
   cellChanges: { value: number };
   online: { value: boolean };
@@ -123,7 +127,6 @@ function rig(signingKey = new Uint8Array(32).fill(7)): Rig {
     client: new FakeClient(),
     injected: [] as BridgeInboundMessage[],
     downlinks: [] as Uint8Array[],
-    deposits: [] as { payload: Uint8Array; peerID: string }[],
     status: [] as BridgeStatus[],
     cellChanges: { value: 0 },
     online: { value: true },
@@ -132,9 +135,8 @@ function rig(signingKey = new Uint8Array(32).fill(7)): Rig {
   const hooks: BridgeHooks = {
     injectMessage: (m) => r.injected.push(m),
     firstReachableBridge: () => ({ peerID: "aa".repeat(8) }),
-    advertisedBridgeCell: () => undefined,
-    sendCarrierToBridge: (payload, peerID) =>
-      r.deposits.push({ payload, peerID }),
+    advertisedBridgeCell: () => advertisedCell,
+    sendCarrierToBridge: () => undefined,
     broadcastCarrierFromBridge: (payload) => r.downlinks.push(payload),
     relaysConnected: () => r.online.value,
     nickname: () => "me",
@@ -389,6 +391,44 @@ describe("a deposit while the relays are down", () => {
     expect(r.client.published.some((e) => e.id === held.id)).toBe(true);
   });
 
+  it("goes back in the bag when no relay takes it", async () => {
+    const r = rig();
+    await online(r);
+    r.client.refusing = true;
+    const held = deposit(r, "every relay said no");
+    await jest.advanceTimersByTimeAsync(0);
+    r.client.refusing = false;
+    r.bridge.flushQueuedUplinks();
+    expect(r.client.published.filter((e) => e.id === held.id)).toHaveLength(1);
+  });
+
+  it("is held across a relay-pool rebuild", async () => {
+    const r = rig();
+    await online(r);
+    r.client.refusing = true;
+    const held = deposit(r, "refused as the network changed");
+    r.bridge.attachClient(null);
+    await jest.advanceTimersByTimeAsync(0);
+    r.client.refusing = false;
+    r.bridge.attachClient(asClient(r.client));
+    r.bridge.flushQueuedUplinks();
+    expect(r.client.published.some((e) => e.id === held.id)).toBe(true);
+  });
+
+  it("is not held again once the internet is off", async () => {
+    const r = rig();
+    await online(r);
+    r.client.refusing = true;
+    const held = deposit(r, "refused, then the internet went off");
+    r.bridge.attachClient(null);
+    r.bridge.dropQueuedUplinks();
+    await jest.advanceTimersByTimeAsync(0);
+    r.client.refusing = false;
+    r.bridge.attachClient(asClient(r.client));
+    r.bridge.flushQueuedUplinks();
+    expect(r.client.published.some((e) => e.id === held.id)).toBe(false);
+  });
+
   it("is dropped at flush once it is stale", async () => {
     const r = rig();
     await online(r);
@@ -538,6 +578,33 @@ describe("the advertised cell", () => {
     r.bridge.setEnabled(false);
     expect(r.cellChanges.value).toBe(2);
     expect(r.bridge.advertisedBridgeGeohash()).toBeUndefined();
+  });
+});
+
+// With no location of its own, a phone meets where a nearby bridge does.
+describe("a cell a nearby bridge advertises", () => {
+  afterEach(() => {
+    mockCoords = MOCK_COORDS;
+    advertisedCell = undefined;
+  });
+
+  it("is the rendezvous when this phone has no location", async () => {
+    mockCoords = null;
+    advertisedCell = CELL;
+    const r = rig();
+    await online(r);
+    expect(r.client.live?.filters[0]["#r"]).toContain(CELL);
+  });
+
+  it("is ignored when coarser than a rendezvous cell", async () => {
+    mockCoords = null;
+    advertisedCell = CELL.slice(0, 2);
+    const r = rig();
+    await online(r);
+    expect(r.client.live).toBeUndefined();
+    expect(r.bridge.bridgeOutgoing("hi", "ab".repeat(8), 1, false)).toBe(
+      undefined,
+    );
   });
 });
 

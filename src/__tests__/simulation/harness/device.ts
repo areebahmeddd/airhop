@@ -98,7 +98,7 @@ export interface DeviceSpec {
   locationServicesEnabled?: boolean;
   permissionSettleMs?: number;
   hasBluetooth?: boolean;
-  // Some Android chipsets at the API 26 floor have no BLE peripheral role at
+  // Some Android chipsets have no BLE peripheral role at
   // all: they scan and receive but can never be discovered.
   canAdvertise?: boolean;
   grantPermissions?: boolean;
@@ -318,7 +318,7 @@ interface MeshLike {
     content: string,
     geohash: string,
     urgent: boolean,
-    expiryDays: number,
+    lifetimeMs: number,
   ) => boolean;
   sendMeshPing: (peerID: string) => Promise<unknown>;
   getNostrPubKeyHex: () => string;
@@ -811,7 +811,8 @@ export class SimDevice {
     };
   }
 
-  // Peers heard from inside REACHABLE_TTL_MS, which is what the radar draws.
+  // Peers on a held link or heard from inside REACHABLE_TTL_MS, which is what
+  // the radar draws.
   // The map outlives reachability, so `peers` is the wider set.
   reachablePeers(): string[] {
     const state = this.inner.stores.peerStore.getState() as {
@@ -1013,11 +1014,11 @@ export class SimDevice {
     content: string,
     geohash = "",
     urgent = false,
-    expiryDays = 1,
+    lifetimeMs = 24 * 60 * 60 * 1000,
   ): boolean {
     this.log("POST_NOTICE", content);
     return (
-      this.mesh?.createBoardPost(content, geohash, urgent, expiryDays) === true
+      this.mesh?.createBoardPost(content, geohash, urgent, lifetimeMs) === true
     );
   }
 

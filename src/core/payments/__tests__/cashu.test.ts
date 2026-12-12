@@ -111,6 +111,22 @@ describe("findTokensInText", () => {
     expect(found).toHaveLength(2);
   });
 
+  // base64url ends about one token in 192 with "-", which no word boundary
+  // can follow, so the token is found whole and the full stop after it left.
+  it("finds a token ending in a dash whole, before a full stop", () => {
+    // The memo closes the encoding: one ending in "~" (0x7e, low six bits 62)
+    // and aligned to a whole base64 group ends the token in "-".
+    let token = "";
+    for (let pad = 0; pad < 3 && !token.endsWith("-"); pad++) {
+      token = realToken([2], `${"x".repeat(pad)}~`);
+    }
+    expect(token.endsWith("-")).toBe(true);
+
+    const found = findTokensInText(`here: ${token}. thanks`);
+    expect(found).toHaveLength(1);
+    expect(found[0].raw).toBe(token);
+  });
+
   it("drops token-shaped junk that does not decode", () => {
     expect(findTokensInText(`cashuA${"x".repeat(60)}`)).toHaveLength(0);
   });
@@ -224,6 +240,80 @@ describe("a token's unit against its keysets", () => {
       mintUrl: MINT,
     });
     expect(readToken("hello")).toEqual({ ok: false, reason: "malformed" });
+  });
+});
+
+// NUT-00 makes an omitted unit sat. One a sender did write but that is no unit
+// code is malformed, never sats: bitchat-ios hides the amount the same way.
+describe("an invalid unit", () => {
+  const V2_KEYSET = "01" + "ab".repeat(32);
+  function v2Token(unit: string, amounts = [4]): string {
+    return getEncodedToken({
+      mint: MINT,
+      unit,
+      proofs: proofSet(amounts).map((p) =>
+        toProofLike({ ...p, id: V2_KEYSET }),
+      ),
+    } as unknown as Token);
+  }
+
+  it("reads an omitted, empty or blank unit as sat", () => {
+    expect(decodeToken(realToken([3], undefined, ""))?.unit).toBe("sat");
+    expect(decodeToken(realToken([3], undefined, "   "))?.unit).toBe("sat");
+    expect(decodeToken(realToken([3], undefined, " usd "))?.unit).toBe("usd");
+  });
+
+  it("refuses a token whose unit is not an alphanumeric code", () => {
+    for (const unit of ["usd!", "us d", "abcdefghijklm", "\u202Eusd"]) {
+      const token = realToken([3], undefined, unit);
+      expect(readToken(token)).toEqual({ ok: false, reason: "malformed" });
+      expect(findChatTokens(token)).toEqual([]);
+      expect(pureTokenAmount(token)).toBeNull();
+    }
+    expect(decodeToken(realToken([3], undefined, "abcdefghijkl"))?.unit).toBe(
+      "abcdefghijkl",
+    );
+  });
+
+  it("refuses one whose keyset is unresolved, rather than pricing it in sats", () => {
+    const token = v2Token("usd!");
+    expect(readToken(token)).toEqual({ ok: false, reason: "malformed" });
+    expect(findChatTokens(`paid ${token}`)).toEqual([]);
+    expect(mintsOfUnresolvedTokens(token)).toEqual([]);
+    expect(pureTokenAmount(token)).toBeNull();
+  });
+});
+
+// A token read only from metadata is refused on the same per-proof grounds as
+// one decoded in full, so no part of a malformed token is priced.
+describe("an unresolved token with one bad proof", () => {
+  const V2_KEYSET = "01" + "ab".repeat(32);
+  function v2Token(proofs: StoredProof[]): string {
+    return getEncodedToken({
+      mint: MINT,
+      unit: "sat",
+      proofs: proofs.map((p) => toProofLike({ ...p, id: V2_KEYSET })),
+    } as unknown as Token);
+  }
+
+  it("does not price a coin listed twice", () => {
+    const [a, b] = proofSet([8, 2]);
+    const token = v2Token([a!, b!, a!]);
+    expect(findChatTokens(token)).toEqual([]);
+    expect(pureTokenAmount(token)).toBeNull();
+  });
+
+  it("does not price a token with a zero-amount coin", () => {
+    const token = v2Token(proofSet([8, 0]));
+    expect(findChatTokens(token)).toEqual([]);
+    expect(pureTokenAmount(token)).toBeNull();
+  });
+
+  it("prices one whose coins are all sound", () => {
+    expect(pureTokenAmount(v2Token(proofSet([8, 2])))).toEqual({
+      amount: 10,
+      unit: "sat",
+    });
   });
 });
 

@@ -1,6 +1,6 @@
-// Decides whether an incoming public message is hidden. Ported from
-// bitchat-android's SpamFilter with the same limits, so both hide the same
-// messages.
+// Decides whether an incoming public message is hidden. bitchat-android's
+// filter with the same limits, so both hide the same messages, apart from
+// replies and reactions.
 //
 // Each sender gets three token buckets (messages, characters, links) plus three
 // repetition checks: a message that repeats itself internally, a near-copy of
@@ -8,7 +8,22 @@
 // posted recently, which catches one text spread over many identities. Hidden
 // messages spend no tokens but do enter the repetition history, so a spammer
 // cannot cycle one text. Purely local: the message is still relayed.
+//
+// A reply's quote header is judged apart from its body. Replies to one message
+// share a header, so judged whole, a room answering one question reads as one
+// text spread around, and neither bitchat client tells them apart. The header
+// meets the same checks with a looser allowance, which still hides an advert
+// carried in it.
+//
+// A reaction meets only its sender's message rate, as an attachment does.
+// Several people sending the same one, or one person toggling it, is the
+// point, and judged as text it would read as one text spread around.
 
+import {
+  isBoundedReaction,
+  MAX_REPLY_SNIPPET_LENGTH,
+  parseReply,
+} from "../mesh/wire/message-interaction";
 import { countLinks } from "./link-counter";
 import {
   alignmentUpperBound,
@@ -23,7 +38,10 @@ import {
   SPAM_FILTER_CONFIG as C,
   CHARACTER_BUCKET,
   LINK_BUCKET,
+  maxBackdateSecondsFor,
   MESSAGE_BUCKET,
+  SYNCED_HISTORY_AGE_SECONDS,
+  SYNCED_HISTORY_BUCKET,
 } from "./spam-filter-config";
 import { TokenBucketSchedule } from "./token-bucket-schedule";
 
@@ -45,7 +63,11 @@ interface Fingerprint {
 interface SenderState {
   rate: TokenBucketSchedule;
   history: Fingerprint[];
+  quotes: Fingerprint[];
   lastActive: number;
+  // SYNCED_HISTORY_BUCKET, on arrival time in seconds.
+  syncedTokens: number;
+  syncedRefilledAt: number;
 }
 
 interface SharedEntry {
@@ -62,16 +84,35 @@ interface ComparisonBudget {
   positions: Map<number, number[]> | null;
 }
 
+// The header a reply quotes, apart from what it says, when the header is one
+// a client could have written: a nickname (bitchat-ios allows 255 bytes, plus
+// a "#abcd" suffix) and an 80-character snippet. Eight code points a character
+// covers a family emoji. Anything longer is judged whole.
+const MAX_QUOTED_SENDER_BYTES = 255 + 5;
+const MAX_QUOTED_SNIPPET_CODE_POINTS = MAX_REPLY_SNIPPET_LENGTH * 8;
+const utf8 = new TextEncoder();
+
+function splitReply(content: string): { header: string; body: string } | null {
+  const reply = parseReply(content);
+  if (reply === null) return null;
+  if (utf8.encode(reply.quotedSender).length > MAX_QUOTED_SENDER_BYTES) {
+    return null;
+  }
+  if (Array.from(reply.quotedSnippet).length > MAX_QUOTED_SNIPPET_CODE_POINTS) {
+    return null;
+  }
+  return {
+    header: `${reply.quotedSender}: ${reply.quotedSnippet}`,
+    body: reply.body,
+  };
+}
+
 export class SpamFilter {
   enabled = true;
   private readonly senders = new Map<string, SenderState>();
   private activity = 0;
-  // Recent texts from every sender, numbered in arrival order from
-  // `recentStart`, with an index from trigram to the texts holding it, so a
-  // message only meets the texts it shares trigrams with.
-  private recentTexts: SharedEntry[] = [];
-  private recentStart = 0;
-  private readonly recentTrigrams = new Map<number, number[]>();
+  private readonly texts = new SharedTexts();
+  private readonly quotes = new SharedTexts();
   // Insertion-ordered, so the first key is the oldest verdict.
   private readonly verdicts = new Map<string, SpamVerdict>();
 
@@ -100,7 +141,7 @@ export class SpamFilter {
     if (known !== undefined) return known;
 
     const now = this.nowMs() / 1000;
-    const oldestTrusted = now - C.maxBackdateSeconds;
+    const oldestTrusted = now - maxBackdateSecondsFor(senderKey);
     const time = Math.min(Math.max(timestampMs / 1000, oldestTrusted), now);
     const state = this.senders.get(senderKey) ?? {
       rate: new TokenBucketSchedule([
@@ -109,15 +150,19 @@ export class SpamFilter {
         LINK_BUCKET,
       ]),
       history: [],
+      quotes: [],
       lastActive: 0,
+      syncedTokens: SYNCED_HISTORY_BUCKET.capacity,
+      syncedRefilledAt: now,
     };
     this.senders.delete(senderKey);
     state.lastActive = ++this.activity;
     state.rate.prune(oldestTrusted);
 
-    const verdict = isText
-      ? this.judgeText(senderKey, state, content, time)
-      : admitRate(state, [1, 0, 0], time);
+    const verdict =
+      isText && !isBoundedReaction(content)
+        ? this.judgeText(senderKey, state, content, time, now)
+        : admitRate(state, [1, 0, 0], time, now);
     this.senders.set(senderKey, state);
     this.evictSenders();
     this.verdicts.set(messageID, verdict);
@@ -132,27 +177,31 @@ export class SpamFilter {
   reset(): void {
     this.senders.clear();
     this.activity = 0;
-    this.recentTexts = [];
-    this.recentStart = 0;
-    this.recentTrigrams.clear();
+    this.texts.clear();
+    this.quotes.clear();
     this.verdicts.clear();
   }
 
   // The repetition checks, then the rate, and the text joins the histories
-  // either way.
+  // either way. The rate counts the whole message, header included.
   private judgeText(
     senderKey: string,
     state: SenderState,
     content: string,
     time: number,
+    now: number,
   ): SpamVerdict {
-    const text = normalizeForComparison(content, C.maxAnalyzedLength);
-    const compared = text.slice(0, C.maxComparedLength);
-    const fingerprint: Fingerprint = {
-      time,
-      text: compared,
-      trigrams: trigramsOf(compared),
-    };
+    const reply = splitReply(content);
+    const text = normalizeForComparison(
+      reply?.body ?? content,
+      C.maxAnalyzedLength,
+    );
+    const fingerprint = fingerprintOf(text, time);
+    const header =
+      reply === null
+        ? null
+        : normalizeForComparison(reply.header, C.maxAnalyzedLength);
+    const quote = header === null ? null : fingerprintOf(header, time);
 
     let verdict: SpamVerdict;
     if (
@@ -160,81 +209,56 @@ export class SpamFilter {
       selfSimilarityReaches(text, C.repeatedCharactersThreshold)
     ) {
       verdict = "repeated-characters";
-    } else if (repeatsHistory(state, text.length, fingerprint)) {
+    } else if (
+      repeatsHistory(state.history, text.length, fingerprint, C.allowedRepeats)
+    ) {
       verdict = "repeated-message";
-    } else if (this.repeatsOthers(senderKey, text.length, fingerprint)) {
+    } else if (
+      this.texts.repeats(
+        senderKey,
+        text.length,
+        fingerprint,
+        C.crossUserAllowedRepeats,
+      )
+    ) {
+      verdict = "repeated-across-users";
+    } else if (
+      header !== null &&
+      quote !== null &&
+      repeatsHistory(state.quotes, header.length, quote, C.allowedQuoteRepeats)
+    ) {
+      verdict = "repeated-message";
+    } else if (
+      header !== null &&
+      quote !== null &&
+      this.quotes.repeats(
+        senderKey,
+        header.length,
+        quote,
+        C.crossUserAllowedQuoteRepeats,
+      )
+    ) {
       verdict = "repeated-across-users";
     } else {
       verdict = admitRate(
         state,
         [1, Array.from(content).length, countLinks(content)],
         time,
+        now,
       );
     }
 
-    state.history.push(fingerprint);
-    if (state.history.length > C.historySize) state.history.shift();
+    remember(state.history, fingerprint);
     if (text.length >= C.crossUserMinLength) {
-      this.rememberRecent({ senderKey, fingerprint });
+      this.texts.remember({ senderKey, fingerprint });
+    }
+    if (header !== null && quote !== null) {
+      remember(state.quotes, quote);
+      if (header.length >= C.crossUserMinLength) {
+        this.quotes.remember({ senderKey, fingerprint: quote });
+      }
     }
     return verdict;
-  }
-
-  // Newest first: copies come in bursts, so the budget goes where they are, and
-  // running out leaves only the oldest texts unchecked.
-  private repeatsOthers(
-    senderKey: string,
-    length: number,
-    message: Fingerprint,
-  ): boolean {
-    if (length < C.crossUserMinLength) return false;
-    const shared = new Array<number>(this.recentTexts.length).fill(0);
-    for (const trigram of message.trigrams) {
-      for (const sequence of this.recentTrigrams.get(trigram) ?? []) {
-        shared[sequence - this.recentStart]++;
-      }
-    }
-    const budget: ComparisonBudget = {
-      comparisons: C.crossUserMaxComparisons,
-      alignments: C.crossUserMaxAlignments,
-      positions: null,
-    };
-    let copies = 0;
-    for (let i = shared.length - 1; i >= 0; i--) {
-      if (shared[i] === 0 && C.minSharedTrigrams > 0) continue;
-      const entry = this.recentTexts[i];
-      if (entry.senderKey === senderKey) continue;
-      if (budget.comparisons <= 0 || budget.alignments <= 0) break;
-      const larger = Math.max(
-        entry.fingerprint.trigrams.length,
-        message.trigrams.length,
-      );
-      const overlap = larger === 0 ? 1 : shared[i] / larger;
-      if (!isNearCopy(entry.fingerprint, message, overlap, budget)) continue;
-      if (++copies > C.crossUserAllowedRepeats) return true;
-    }
-    return false;
-  }
-
-  private rememberRecent(entry: SharedEntry): void {
-    const sequence = this.recentStart + this.recentTexts.length;
-    this.recentTexts.push(entry);
-    for (const trigram of entry.fingerprint.trigrams) {
-      const list = this.recentTrigrams.get(trigram);
-      if (list === undefined) this.recentTrigrams.set(trigram, [sequence]);
-      else list.push(sequence);
-    }
-    while (this.recentTexts.length > C.crossUserHistorySize) {
-      const oldest = this.recentTexts.shift() as SharedEntry;
-      // The oldest text holds the smallest sequence in each of its lists.
-      for (const trigram of oldest.fingerprint.trigrams) {
-        const list = this.recentTrigrams.get(trigram);
-        if (list === undefined) continue;
-        list.shift();
-        if (list.length === 0) this.recentTrigrams.delete(trigram);
-      }
-      this.recentStart++;
-    }
   }
 
   // Drops the least recently active senders once over the limit, in one pass
@@ -251,10 +275,94 @@ export class SpamFilter {
   }
 }
 
+// Recent texts from every sender, numbered in arrival order from `start`,
+// with an index from trigram to the texts holding it, so a message only meets
+// the texts it shares trigrams with.
+class SharedTexts {
+  private entries: SharedEntry[] = [];
+  private start = 0;
+  private readonly byTrigram = new Map<number, number[]>();
+
+  // Newest first: copies come in bursts, so the budget goes where they are,
+  // and running out leaves only the oldest texts unchecked.
+  repeats(
+    senderKey: string,
+    length: number,
+    message: Fingerprint,
+    allowed: number,
+  ): boolean {
+    if (length < C.crossUserMinLength) return false;
+    const shared = new Array<number>(this.entries.length).fill(0);
+    for (const trigram of message.trigrams) {
+      for (const sequence of this.byTrigram.get(trigram) ?? []) {
+        shared[sequence - this.start]++;
+      }
+    }
+    const budget: ComparisonBudget = {
+      comparisons: C.crossUserMaxComparisons,
+      alignments: C.crossUserMaxAlignments,
+      positions: null,
+    };
+    let copies = 0;
+    for (let i = shared.length - 1; i >= 0; i--) {
+      if (shared[i] === 0 && C.minSharedTrigrams > 0) continue;
+      const entry = this.entries[i];
+      if (entry.senderKey === senderKey) continue;
+      if (budget.comparisons <= 0 || budget.alignments <= 0) break;
+      const larger = Math.max(
+        entry.fingerprint.trigrams.length,
+        message.trigrams.length,
+      );
+      const overlap = larger === 0 ? 1 : shared[i] / larger;
+      if (!isNearCopy(entry.fingerprint, message, overlap, budget)) continue;
+      if (++copies > allowed) return true;
+    }
+    return false;
+  }
+
+  remember(entry: SharedEntry): void {
+    const sequence = this.start + this.entries.length;
+    this.entries.push(entry);
+    for (const trigram of entry.fingerprint.trigrams) {
+      const list = this.byTrigram.get(trigram);
+      if (list === undefined) this.byTrigram.set(trigram, [sequence]);
+      else list.push(sequence);
+    }
+    while (this.entries.length > C.crossUserHistorySize) {
+      const oldest = this.entries.shift() as SharedEntry;
+      // The oldest text holds the smallest sequence in each of its lists.
+      for (const trigram of oldest.fingerprint.trigrams) {
+        const list = this.byTrigram.get(trigram);
+        if (list === undefined) continue;
+        list.shift();
+        if (list.length === 0) this.byTrigram.delete(trigram);
+      }
+      this.start++;
+    }
+  }
+
+  clear(): void {
+    this.entries = [];
+    this.start = 0;
+    this.byTrigram.clear();
+  }
+}
+
+function fingerprintOf(text: number[], time: number): Fingerprint {
+  const compared = text.slice(0, C.maxComparedLength);
+  return { time, text: compared, trigrams: trigramsOf(compared) };
+}
+
+function remember(history: Fingerprint[], fingerprint: Fingerprint): void {
+  history.push(fingerprint);
+  if (history.length > C.historySize) history.shift();
+}
+
 function repeatsHistory(
-  state: SenderState,
+  history: readonly Fingerprint[],
   length: number,
   message: Fingerprint,
+  allowed: number,
 ): boolean {
   if (length < C.minRepeatedMessageLength) return false;
   const budget: ComparisonBudget = {
@@ -262,7 +370,7 @@ function repeatsHistory(
     alignments: Number.POSITIVE_INFINITY,
     positions: null,
   };
-  const copies = state.history.filter((earlier) =>
+  const copies = history.filter((earlier) =>
     isNearCopy(
       earlier,
       message,
@@ -270,7 +378,7 @@ function repeatsHistory(
       budget,
     ),
   ).length;
-  return copies > C.allowedRepeats;
+  return copies > allowed;
 }
 
 function isNearCopy(
@@ -316,9 +424,23 @@ function admitRate(
   state: SenderState,
   costs: readonly number[],
   time: number,
+  now: number,
 ): SpamVerdict {
+  const synced = now - time > SYNCED_HISTORY_AGE_SECONDS;
+  if (synced) {
+    const elapsed = now - state.syncedRefilledAt;
+    if (elapsed > 0) {
+      state.syncedTokens = Math.min(
+        SYNCED_HISTORY_BUCKET.capacity,
+        state.syncedTokens + elapsed * SYNCED_HISTORY_BUCKET.refillPerSecond,
+      );
+    }
+    state.syncedRefilledAt = now;
+    if (state.syncedTokens < 1) return "message-rate";
+  }
   switch (state.rate.tryAdmit(time, costs)) {
     case null:
+      if (synced) state.syncedTokens -= 1;
       return "allowed";
     case 0:
       return "message-rate";

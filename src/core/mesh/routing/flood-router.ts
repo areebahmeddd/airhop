@@ -27,11 +27,10 @@ import {
 import { isRelayFirmwareType } from "../wire/packet-type";
 import { Deduplicator } from "./deduplicator";
 
-// bitchat-ios TransportConfig.messageTTLDefault. Anything higher is clamped.
+// bitchat-ios's default TTL. Anything higher is clamped.
 const DEFAULT_TTL = 7;
 
-// Neighbor count at which the mesh counts as dense, bitchat-ios
-// TransportConfig.bleHighDegreeThreshold.
+// Neighbor count at which the mesh counts as dense, bitchat-ios's threshold.
 const HIGH_DEGREE_THRESHOLD = 6;
 
 // Media fragments and live voice and video: bleFragmentRelayTtlCap and
@@ -99,8 +98,8 @@ export function relayLimit(
     : BROADCAST_TTL_CAP_MID;
 }
 
-// Types that travel to one peer, given a recipient: bitchat-ios
-// BLEReceivePipeline's isDirectedEncrypted set. A directed packet is relayed at
+// Types that travel to one peer, given a recipient: bitchat-ios's directed
+// set. A directed packet is relayed at
 // full depth with no clamp, since fewer hops means fewer deliveries.
 function isDirectedType(type: PacketType): boolean {
   switch (type) {
@@ -129,9 +128,8 @@ function broadcastDelayMs(degree: number): number {
   return randomInt(100, 220);
 }
 
-// Whether to relay `packet`, and how, or null for no relay. Mirrors bitchat-ios
-// RelayController.decide over the inputs BLEReceivePipeline.relayDecision
-// derives from the packet.
+// Whether to relay `packet`, and how, or null for no relay. The same decision
+// bitchat-ios makes from the same inputs.
 //
 // A recipient means the packet is not a broadcast. An all-0xFF recipient,
 // which bitchat-android writes on its broadcasts, counts as none here, so

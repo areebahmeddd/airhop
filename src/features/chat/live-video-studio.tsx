@@ -47,6 +47,7 @@ import {
   MIN_TOUCH,
   PRESSED_OPACITY,
   Radius,
+  Shadow,
   Spacing,
   useThemeColors,
 } from "@ui/theme";
@@ -173,7 +174,7 @@ export default function LiveVideoStudio({
       })
       .catch(() => {
         if (canceled) return;
-        callbacks.current.onToast(t("chat.live_video.camera_failed"));
+        callbacks.current.onToast(t("common.camera_failed"));
         callbacks.current.onClose();
       });
     return () => {
@@ -372,7 +373,7 @@ export default function LiveVideoStudio({
       presentationStyle="fullScreen"
       onRequestClose={requestClose}
     >
-      <SafeAreaView style={styles.root} edges={["top", "bottom"]}>
+      <SafeAreaView style={styles.root}>
         <View style={styles.topBar}>
           <Pressable
             onPress={requestClose}
@@ -687,8 +688,18 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       alignItems: "center",
       justifyContent: "center",
       borderRadius: Radius.full,
+      // Transparent when inactive, so selecting changes the border's color
+      // and never the control's geometry.
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: "transparent",
     },
-    tabActive: { backgroundColor: Colors.surface },
+    // In dark `surface` sits darker than the track and the shadow vanishes,
+    // so the hairline carries the thumb, as in the app's other segments.
+    tabActive: {
+      backgroundColor: Colors.surface,
+      borderColor: Colors.border,
+      ...Shadow.low,
+    },
     tabText: {
       fontSize: FontSize.sm,
       fontWeight: FontWeight.medium,

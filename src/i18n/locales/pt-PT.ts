@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Pronto",
   "common.continue": "Continuar",
   "common.try_again": "Tentar de novo",
+  "common.camera_failed": "Não foi possível abrir a câmara",
   "common.add": "Adicionar",
   "common.remove": "Remover",
   "common.delete": "Eliminar",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Filtrar conversas",
   "chat.filter.all": "Todas",
   "chat.filter.unread": "Não lidas",
+  "chat.filter.groups": "Grupos",
   "chat.filter.verified": "Verificado",
   "chat.filter.nearby": "Por perto",
   "chat.filter.private": "Privadas",
@@ -239,8 +241,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Vai ao separador Malha e toca num par para começares uma mensagem direta encriptada.",
   "chat.dm.contact_info": "Informações do contacto",
+  "chat.group.info": "Informações do grupo",
   "chat.dm.pin": "Fixar a conversa",
   "chat.dm.unpin": "Desafixar a conversa",
+  "chat.pin_limit": "É possível fixar até {max} conversas",
+  "chat.pin_limit_body": "Desafixa uma para libertar espaço.",
   "chat.dm.mute": "Silenciar a conversa",
   "chat.dm.unmute": "Reativar o som da conversa",
   "chat.dm.clear_body":
@@ -280,7 +285,7 @@ export const strings: Strings = {
   "chat.new.group": "Criar um grupo privado",
   "chat.new.group_label": "Grupo privado",
   "chat.new.group_desc":
-    "Escolhe pessoas específicas. Até 16. Fica no Bluetooth.",
+    "Escolhe pessoas específicas. Até 64. Por Bluetooth, e pela internet quando está ligada.",
   "chat.new.place": "Ir a um lugar por geohash",
   "chat.new.place_label": "Ir a um lugar",
   "chat.new.place_desc":
@@ -316,10 +321,10 @@ export const strings: Strings = {
     "Alcança os membros por Bluetooth e pela Internet.",
   "chat.join.reach_mesh": "Fica dentro do alcance do Bluetooth.",
   "chat.join.contact_card":
-    "Um cartão de contacto. Adiciona a pessoa aos teus contactos e abre a conversa.",
+    "Um código de contacto. Adiciona a pessoa aos teus contactos e abre a conversa.",
   "chat.join.unverified": "Não foi possível verificar essa ligação",
   "chat.join.unverified_body":
-    "O cartão de contacto não corresponde às próprias chaves, por isso não foi adicionado. Pede que te mandem um novo.",
+    "O código de contacto não corresponde às próprias chaves, por isso não foi adicionado. Pede que te mandem um novo.",
   "chat.join.paste": "Colar da área de transferência",
   "chat.join.join": "Entrar",
   "chat.join.public_channel":
@@ -328,7 +333,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Mensagem direta com {name}.",
   "chat.join.joined_as": "Entraste como {name}",
   "chat.join.name_clash_body":
-    "Já estás noutro {name}. Os nomes de canal são só rótulos, por isso este convite abriu o seu próprio canal e aquele em que estavas ficou intacto. Podes mudar o nome de qualquer um deles nas informações do canal.",
+    "Já estás noutro {name}. Os nomes de canal são só rótulos, por isso este convite abriu o seu próprio canal e aquele em que estavas ficou intacto.",
   "chat.join.paste_hint":
     "Uma ligação do Airhop começa por airhop://. Cola uma aqui, ou confirma a que uma ligação tocada preencheu.",
   "chat.join.key_note":
@@ -428,7 +433,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Removeu-te de {name}",
   "chat.group.add_failed": "Não foi possível adicionar",
   "chat.group.add_failed_body":
-    "Nada mudou. Ou a pessoa não está acessível agora, ou o grupo está cheio com 16, ou não és tu quem o criou.",
+    "Nada mudou. Ou a pessoa não está acessível agora, ou o grupo está cheio com 64, ou não és tu quem o criou.",
   "chat.group.remove_failed": "Não foi possível remover",
   "chat.group.remove_failed_body":
     "Nada mudou. Só quem criou o grupo pode mudar quem está nele.",
@@ -437,9 +442,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "Encriptado ponta a ponta. Só os membros conseguem ler as mensagens.",
   "chat.group.cap":
-    "Até 16 pessoas, escolhidas por ti. Não existe ligação de convite, por isso ninguém entra por ter recebido uma reencaminhada.",
-  "chat.group.bluetooth":
-    "Só Bluetooth. Os membros fora de alcance recebem as mensagens quando voltarem.",
+    "Até 64 pessoas, escolhidas por ti. Não existe ligação de convite, por isso ninguém entra por ter recebido uma reencaminhada.",
+  "chat.group.reach":
+    "Os membros ao alcance do Bluetooth recebem as mensagens diretamente. Os restantes recebem-nas pela internet quando está ligada, ou quando voltarem ao alcance.",
   "chat.group.members_label": "Membros",
   "chat.group.none_in_range":
     "Não há ninguém ao alcance. Os membros têm de estar por perto quando crias o grupo.",
@@ -509,7 +514,7 @@ export const strings: Strings = {
     "Partilha o teu contacto para continuarem a conversar depois de um de vocês mudar de sítio. A pessoa vai ficar a conhecer a tua identidade permanente.",
   "chat.geo.card_sent": "Partilhado · a aguardar o dela",
   "chat.thread.left_cell":
-    "Saíste desta área, por isso a pessoa não te consegue alcançar aqui. Troquem códigos para continuarem a conversar de qualquer lugar.",
+    "Saíste desta área, por isso a pessoa não te consegue alcançar aqui. Troquem contactos para continuarem a conversar de qualquer lugar.",
   "chat.thread.no_route":
     "Não é possível alcançar a pessoa agora. A mensagem sai quando houver uma rota disponível.",
   "chat.thread.empty": "Ainda não há mensagens",
@@ -558,11 +563,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Mencionar {name}",
   "chat.thread.someone_talking": "{hold}. {name} está a falar.",
   "chat.thread.attach_note":
-    "Os ficheiros só saem dentro do alcance do Bluetooth. Texto e pagamentos alcançam contactos pela Internet; anexos não.",
+    "Vídeos e ficheiros só saem dentro do alcance do Bluetooth. Fotos e notas de voz também chegam a contactos pela Internet enquanto estiveres online.",
   "chat.thread.media_securing":
     "A configurar primeiro a encriptação com a pessoa. Tenta de novo daqui a pouco.",
   "chat.thread.media_unsupported":
     "A aplicação da pessoa não recebe fotografias nem notas de voz encriptadas, por isso isto não foi enviado.",
+  "chat.thread.media_tor":
+    "Fotos e notas de voz não podem ir pela Internet enquanto o Tor está ligado.",
   "chat.thread.message_peer": "Escrever a {name}",
   "chat.thread.send": "Enviar a mensagem",
   "chat.thread.group": "Grupo",
@@ -591,6 +598,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Toca duas vezes e mantém para mais opções",
   "chat.bubble.more_options": "Mais opções",
   "chat.bubble.open_link": "Abrir {link}",
+  "chat.bubble.link_confirm_body":
+    "Abre no teu navegador, fora do Airhop. O site pode ver o teu endereço IP.",
+  "chat.bubble.link_confirm_open": "Abrir",
   "chat.bubble.status_delivered": "Entregue",
   "chat.bubble.status_read": "Lida",
   "chat.bubble.failed_retry": "Falha ao enviar. Toca para tentar de novo.",
@@ -615,6 +625,22 @@ export const strings: Strings = {
   "chat.action.forward": "Reencaminhar",
   "chat.action.select": "Selecionar",
   "chat.select.cancel": "Cancelar a seleção",
+  "chat.action.reply": "Responder",
+  "chat.action.react": "Reagir com {emoji}",
+  "chat.reply.replying_to": "A responder a {name}",
+  "chat.reply.cancel": "Cancelar a resposta",
+  "chat.reply.a11y": "Em resposta a {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Mostrar a mensagem citada",
+  "chat.reaction.chip": "Reação {emoji}",
+  "chat.preview.reaction": "Reagiu com {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body":
+    "Partilhado a partir do bitchat. O Airhop não consegue abrir.",
+  "chat.remote_media.tap_load": "Toca para carregar",
+  "chat.remote_media.loading": "A carregar…",
+  "chat.remote_media.failed": "Falha ao carregar. Toca para tentar de novo.",
+  "chat.remote_media.internet_off": "Internet desligada",
+  "chat.remote_media.tor_paused": "Em pausa enquanto o Tor está ligado",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Câmara",
@@ -732,6 +758,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Avançar 5 segundos",
   "chat.media.image": "Imagem",
   "chat.media.tap_load_photo": "Toca para carregar a fotografia",
+  "chat.media.tap_load_voice": "Toca para carregar a nota de voz",
   "chat.media.open_document": "Abrir {name}",
   "chat.media.document": "documento",
   "chat.media.tap_load_video": "Toca para carregar o vídeo",
@@ -754,6 +781,12 @@ export const strings: Strings = {
     "Um anexo de difusão é assinado mas não é encriptado, por isso enviá-lo para um canal privado deixá-lo-ia aberto enquanto o texto daqui continua encriptado.",
   "media.blocked.private_group":
     "Um anexo de difusão é assinado mas não é encriptado, por isso enviá-lo para um grupo privado deixá-lo-ia aberto enquanto o texto daqui continua encriptado.",
+  "media.blocked.group_voice":
+    "A voz em direto chega aos membros do grupo ao alcance do Bluetooth. Ninguém deste grupo está ao alcance neste momento. Uma nota de voz para um grupo precisa de Internet.",
+  "media.blocked.group_voice_tor":
+    "A voz em direto chega aos membros do grupo ao alcance do Bluetooth. Ninguém deste grupo está ao alcance neste momento. Uma nota de voz não pode ir pela Internet enquanto o Tor está ligado.",
+  "media.blocked.group_voice_off":
+    "Falar num grupo usa a voz em direto, que está desligada. Ativa-a nas Definições para chegares aos membros ao alcance do Bluetooth.",
   "media.blocked.location_channel":
     "Um canal de localização alcança as pessoas pela Internet, e fotografias, ficheiros e notas de voz viajam por Bluetooth, por isso nunca chegariam.",
 
@@ -816,7 +849,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Microfone",
   "chat.live_video.no_sound": "Sem som",
   "chat.live_video.flip": "Mudar de câmara",
-  "chat.live_video.camera_failed": "Não foi possível abrir a câmara",
   "chat.live_video.camera_lost": "A câmara parou, por isso a emissão terminou",
   "chat.live_video.failed": "Não foi possível emitir em direto",
   "chat.live_video.kept_here":
@@ -863,15 +895,13 @@ export const strings: Strings = {
     "Trouxeste este pagamento de volta para a tua carteira, por isso não será entregue",
   "chat.info.about": "Sobre",
   "chat.info.group_desc":
-    "Um grupo privado. Só os membros que quem o criou adicionou conseguem ler, e fica no Bluetooth.",
+    "Um grupo privado. Só os membros conseguem ler, por Bluetooth ou pela internet.",
   "chat.info.teleported_desc":
     "Um canal de localização público para esta célula de geohash. Qualquer pessoa na célula, no Airhop ou no bitchat, partilha-o pela Internet. Estás teletransportado, não fisicamente aqui.",
   "chat.info.custom_desc":
     "Um canal personalizado. Qualquer pessoa que saiba o nome pode entrar de qualquer dispositivo com Airhop ou bitchat.",
   "chat.info.private_e2ee": "Privado · encriptado ponta a ponta",
   "chat.info.public_plain": "Público · sem encriptação",
-  "chat.info.group_privacy":
-    "Só os membros mostrados abaixo conseguem ler este grupo. As mensagens ficam no Bluetooth, por isso membros fora de alcance recebem-nas quando voltarem.",
   "chat.info.teleport_privacy":
     "Um lugar para onde te teletransportaste. Alcança toda a gente nesta célula pela Internet, e ninguém dentro do alcance do Bluetooth.",
   "chat.info.location_off_privacy":
@@ -939,7 +969,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "ID de par",
   "chat.contact.rename": "Mudar o nome",
   "chat.contact.rename_needs_contact":
-    "Podes mudar o nome a pessoas de quem tens as chaves. Troquem cartões de contacto primeiro, e depois isto passa a ser um nome que só tu vês.",
+    "Podes mudar o nome a pessoas de quem tens as chaves. Troquem contactos primeiro, e depois isto passa a ser um nome que só tu vês.",
   "chat.contact.rename_needs_keys":
     "Ainda não há chaves deste contacto. Escreve à pessoa, ou lê o código dela, e poderás dar-lhe um nome que só tu vês.",
   "chat.contact.renamed_by_you": "O nome que lhe deste",
@@ -976,8 +1006,9 @@ export const strings: Strings = {
     "Todos os que o têm recebem um pedido para o remover. Não é possível anular.",
   "chat.notices.permanent": "Permanente",
   "chat.notices.fades_soon": "desaparece em breve",
-  "chat.notices.1_day": "1 dia",
-  "chat.notices.3_days": "3 dias",
+  "chat.notices.1_hour": "1 hora",
+  "chat.notices.6_hours": "6 horas",
+  "chat.notices.24_hours": "24 horas",
   "chat.notices.7_days": "7 dias",
   "chat.notices.fading": "a desaparecer",
   "chat.notices.scope_geo": "Geo",
@@ -1070,12 +1101,8 @@ export const strings: Strings = {
     "Bluetooth desligado · malha a funcionar por Wi-Fi",
   "mesh.banner.permission_needed": "É precisa a permissão de Bluetooth",
   "mesh.banner.blocked": "Bluetooth bloqueado · permite nas definições",
-  "mesh.banner.location_permission":
-    "É precisa a localização para encontrar pares",
   "mesh.banner.advertising_unsupported":
     "Este telemóvel vê os outros, mas não pode ser descoberto",
-  "mesh.banner.location_off_android":
-    "Localização desligada · o Android precisa dela para encontrar pares",
   "mesh.banner.paused": "Malha em pausa · estás ausente",
   "mesh.banner.location_off":
     "Localização desligada · canais de localização só chegam a quem está perto",
@@ -1105,8 +1132,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Resolver",
   "mesh.banner.hint.resume": "Inicia a malha de novo",
   "mesh.banner.hint.enable_bluetooth": "Pede ao Android para ligar o Bluetooth",
-  "mesh.banner.hint.location_settings":
-    "Abre as definições de localização do sistema",
   "mesh.banner.hint.app_settings":
     "Abre as permissões do Airhop nas definições do sistema",
   "mesh.banner.hint.battery_settings":
@@ -1125,8 +1150,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth desligado · sem procura",
   "mesh.radar.permission_needed": "É precisa a permissão de Bluetooth",
   "mesh.radar.blocked": "Bluetooth bloqueado",
-  "mesh.radar.location_permission": "É precisa a permissão de localização",
-  "mesh.radar.location_off": "Localização desligada · sem procura",
   "mesh.radar.hint_rings":
     "Os anéis mostram a força do sinal BLE, não a distância",
   "mesh.radar.hint_checking": "A verificar o Bluetooth e as permissões",
@@ -1135,10 +1158,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Permite o Bluetooth para descobrires pares",
   "mesh.radar.hint_allow_settings":
     "Permite o Bluetooth nas definições para descobrires pares",
-  "mesh.radar.hint_location_permission":
-    "O Android 11 e anteriores precisam da localização para procurar por Bluetooth",
-  "mesh.radar.hint_android_location":
-    "O Android precisa da localização ligada para devolver resultados da procura Bluetooth",
   "mesh.radar.signal_strong": "Forte",
   "mesh.radar.signal_medium": "Médio",
   "mesh.radar.signal_weak": "Fraco",
@@ -1173,13 +1192,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Enviar uma mensagem direta",
   "mesh.peer.message": "Mensagem",
   "mesh.peer.send_sats": "Enviar ecash",
-  "mesh.peer.amount_placeholder": "Valor em sats",
-  "mesh.peer.amount_first": "Enviar ecash, indica antes um valor",
-  "mesh.peer.cancel_send": "Cancelar o envio de ecash",
   "mesh.peer.view_peer_online": "Ver o par {name}, online",
   "mesh.peer.view_relay_online": "Ver o par {name}, online, nó repetidor",
   "mesh.peer.last_seen_at": "Visto pela última vez {ago}",
-  "mesh.peer.send_unit_amount": "Enviar {amount} {unit}",
   "mesh.peer.direct": "Ligação direta",
   "mesh.peer.check_distance": "Verificar a distância",
   "mesh.peer.checking": "A verificar",
@@ -1312,7 +1327,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Cola um token Cashu. Online é resgatado na casa de emissão de imediato; offline fica guardado e é confirmado automaticamente com a casa de emissão assim que voltares a estar online.",
   "wallet.receive.scan": "Ler um código QR de ecash",
-  "wallet.receive.scan_short": "Ler QR",
   "wallet.receive.receiving": "A receber…",
   "wallet.receive.paste": "Colar da área de transferência",
   "wallet.receive.trust_mint_body":
@@ -1329,7 +1343,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Escreve um npub1… ou uma chave pública do Nostr em hexadecimal de 64 caracteres.",
   "wallet.zap.sent": "Nutzap enviado",
-  "wallet.zap.failed": "O zap falhou",
   "wallet.zap.body":
     "Se a pessoa publicar informações de nutzap do NIP-61, o ecash fica trancado na chave dela para que mais ninguém o possa gastar, e não é possível retomar. Se não, vai como um token retomável. Serás avisado do que aconteceu.",
   "wallet.zap.contact": "Mandar um zap a {name}",
@@ -1955,9 +1968,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Voltar",
-  "settings.coming_soon": "Em breve",
   "settings.opens_externally": "{label}, abre fora da aplicação",
-  "settings.peer_id": "ID de par",
   "settings.share_peer_id": "Partilhar o teu ID de par",
   "settings.share_id_short": "Partilhar o ID",
   "settings.share_app": "Partilhar a aplicação Airhop",
@@ -2001,7 +2012,6 @@ export const strings: Strings = {
   "settings.group.internet": "Internet",
   "settings.group.nearby": "Por perto",
   "settings.group.sync": "Sincronização",
-  "settings.group.features": "Funcionalidades",
   "settings.group.messages": "Mensagens",
   "settings.group.local": "Local",
   "settings.group.media": "Multimédia",
@@ -2068,8 +2078,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Anular o envio",
-  "settings.general.feature_ai": "IA",
-  "settings.general.feature_wallet": "Carteira",
   "settings.general.undo_a11y": "Anular o envio: {value}",
   "settings.general.quality_a11y": "Definir a qualidade de envio para {value}",
   "settings.general.undo_desc":
@@ -2090,14 +2098,6 @@ export const strings: Strings = {
     "Equilíbrio entre detalhe e velocidade",
   "settings.general.quality_high": "Alta",
   "settings.general.quality_high_desc": "Guarda o máximo de detalhe",
-  "settings.general.feature_wallet_desc":
-    "Envia ecash Cashu de par para par pela malha",
-  "settings.general.feature_wallet_a11y": "Carteira (sempre ligada)",
-  "settings.general.feature_ai_desc":
-    "Assistente privado no próprio dispositivo, sem chamadas de rede",
-  "settings.general.feature_feeds": "Feeds",
-  "settings.general.feature_feeds_desc":
-    "Lê e publica nos feeds do Bluesky e do Mastodon",
   "settings.general.show_media": "Mostrar multimédia automaticamente",
   "settings.general.show_media_desc":
     "As fotografias e os vídeos aparecem na conversa, ou ficam atrás de um toque",

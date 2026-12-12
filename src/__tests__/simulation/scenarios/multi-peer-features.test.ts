@@ -674,6 +674,78 @@ test("F07b a member back after a rotation reads what was posted under the new ke
   s.assert(true);
 });
 
+test("F07d an admin's unchanged answer keeps the key-sync cooldown", async () => {
+  // Bob keeps seeing posts under an epoch he has no key for. Alice answers his
+  // first request with the key he already holds, which must not let the next
+  // post ask again inside the cooldown.
+  const s = (scenario = new Scenario({
+    id: "F07d",
+    title: "an unchanged answer keeps the key-sync cooldown",
+    seed: 637,
+  }));
+  const radio = new RadioFabric(s.world);
+  const alice = SimDevice.create(s.world, android("alice", 11));
+  const bob = SimDevice.create(s.world, android("bob", 22));
+  const cast = [alice, bob];
+  for (const d of cast) radio.add(d);
+  s.track(...cast);
+  for (const d of cast) d.launch();
+  await waitForCoarse(
+    s.world,
+    () => cast.every((d) => d.peerCount() === 1),
+    60_000,
+  );
+  const groupID = alice.createGroup("crew", [bob.peerID]);
+  if (groupID === null) {
+    s.check("the group was created", false);
+    s.assert();
+    return;
+  }
+  await waitForCoarse(s.world, () => bob.isInvitedTo(groupID), 45_000);
+  s.check("bob joined", bob.acceptGroupInvite(groupID));
+
+  type Held = {
+    groupID: Uint8Array;
+    epoch: number;
+    members: { fingerprint: string }[];
+  };
+  const held = (
+    bob.store("groupStore").getState().get as (id: string) => Held | undefined
+  )(groupID)!;
+  const aliceFingerprint = held.members.find((m) =>
+    m.fingerprint.startsWith(alice.peerID),
+  )!.fingerprint;
+  const mesh = bob.mesh as unknown as {
+    router: {
+      sendNoisePayload: (
+        peerID: string,
+        type: number,
+        b: Uint8Array,
+      ) => boolean;
+    };
+    askForGroupKey: (g: Held, observedEpoch: number, admin: string) => void;
+  };
+  const sends = jest.spyOn(mesh.router, "sendNoisePayload");
+  const asks = (): number =>
+    sends.mock.calls.filter(
+      ([peer, type]) =>
+        peer === alice.peerID && type === NoisePayloadType.GROUP_KEY_UPDATE,
+    ).length;
+
+  for (let i = 0; i < 3; i++) {
+    mesh.askForGroupKey(held, held.epoch + 1, aliceFingerprint);
+    await s.world.advance(3_000);
+  }
+  s.check("one request inside the cooldown", asks() === 1, `asks=${asks()}`);
+  await s.world.advance(10_000);
+  mesh.askForGroupKey(held, held.epoch + 1, aliceFingerprint);
+  s.check("another once it has passed", asks() === 2, `asks=${asks()}`);
+  sends.mockRestore();
+
+  s.expectNone("process health", noCrashes(cast));
+  s.assert(true);
+});
+
 test("F07c an invite declined over a hop stays declined", async () => {
   // Dave hears alice only through bob, so the invite reaches him by flood.
   // Nothing may send it again after he declines.

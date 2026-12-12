@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Vita",
   "common.continue": "Tohizo",
   "common.try_again": "Andramo indray",
+  "common.camera_failed": "Tsy nety nisokatra ny fakantsary",
   "common.add": "Ampio",
   "common.remove": "Esory",
   "common.delete": "Fafao",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Sivana ny resaka",
   "chat.filter.all": "Rehetra",
   "chat.filter.unread": "Tsy mbola novakiana",
+  "chat.filter.groups": "Vondrona",
   "chat.filter.verified": "Voamarina",
   "chat.filter.nearby": "Akaiky",
   "chat.filter.private": "Manokana",
@@ -244,8 +246,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Mandehana any amin'ny takelaka Harato ary tsindrio teboka iray mba hanomboka hafatra mivantana voafono.",
   "chat.dm.contact_info": "Mombamomba ny fifandraisana",
+  "chat.group.info": "Mombamomba ny vondrona",
   "chat.dm.pin": "Apetaho ny resaka",
   "chat.dm.unpin": "Esory ny fametahana",
+  "chat.pin_limit": "Resaka {max} farafahabetsany no azo apetaka",
+  "chat.pin_limit_body": "Esory ny iray mba hisy toerana.",
   "chat.dm.mute": "Ampanginy ny resaka",
   "chat.dm.unmute": "Avereno ny feon'ny resaka",
   "chat.dm.clear_body":
@@ -285,7 +290,7 @@ export const strings: Strings = {
   "chat.new.group": "Mamorona vondrona manokana",
   "chat.new.group_label": "Vondrona manokana",
   "chat.new.group_desc":
-    "Fidio ny olona tianao. Hatramin'ny 16. Mijanona amin'ny Bluetooth.",
+    "Fidio ny olona tianao. Hatramin'ny 64. Amin'ny Bluetooth, ary amin'ny aterineto rehefa velona izy.",
   "chat.new.place": "Mandehana any amin'ny toerana iray amin'ny geohash",
   "chat.new.place_label": "Mandehana any amin'ny toerana iray",
   "chat.new.place_desc":
@@ -322,10 +327,10 @@ export const strings: Strings = {
     "Mahatratra ny mpikambana amin'ny Bluetooth sy ny Internet.",
   "chat.join.reach_mesh": "Mijanona ao anatin'ny fetran'ny Bluetooth.",
   "chat.join.contact_card":
-    "Karatra fifandraisana. Manampy azy ao amin'ny fifandraisanao ary manokatra ny resaka.",
+    "Kaody fifandraisana. Manampy azy ao amin'ny fifandraisanao ary manokatra ny resaka.",
   "chat.join.unverified": "Tsy voamarina io rohy io",
   "chat.join.unverified_body":
-    "Tsy mifanaraka amin'ny lakilen'ny tenany ny karatra fifandraisana, ka tsy nampiana. Angataho izy handefa iray vaovao.",
+    "Tsy mifanaraka amin'ny lakilen'ny tenany ny kaody fifandraisana, ka tsy nampiana. Angataho izy handefa iray vaovao.",
   "chat.join.paste": "Apetaho avy amin'ny takelaka fitehirizana",
   "chat.join.join": "Midira",
   "chat.join.public_channel":
@@ -334,7 +339,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Hafatra mivantana amin'i {name}.",
   "chat.join.joined_as": "Niditra ho {name}",
   "chat.join.name_clash_body":
-    "Efa ao amin'ny {name} hafa ianao. Marika fotsiny ny anaran'ny fantsona, ka nanokatra ny fantsonany manokana ity fanasana ity, ary tsy voakasika ilay nisy anao. Azonao ovaina anarana izy roa avy amin'ny mombamomba ny fantsona.",
+    "Efa ao amin'ny {name} hafa ianao. Marika fotsiny ny anaran'ny fantsona, ka nanokatra ny fantsonany manokana ity fanasana ity, ary tsy voakasika ilay nisy anao.",
   "chat.join.paste_hint":
     "Manomboka amin'ny airhop:// ny rohy Airhop. Apetaho eto izany, na hamarino ilay nofenoin'ny rohy notsindrianao.",
   "chat.join.key_note":
@@ -435,7 +440,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Nanaisotra anao tao amin'ny {name}",
   "chat.group.add_failed": "Tsy voampiditra izy",
   "chat.group.add_failed_body":
-    "Tsy nisy niova. Na tsy tratra izy amin'izao fotoana izao, na feno 16 ny vondrona, na tsy ianao no namorona azy.",
+    "Tsy nisy niova. Na tsy tratra izy amin'izao fotoana izao, na feno 64 ny vondrona, na tsy ianao no namorona azy.",
   "chat.group.remove_failed": "Tsy voaesotra izy",
   "chat.group.remove_failed_body":
     "Tsy nisy niova. Ny olona namorona ny vondrona ihany no afaka manova hoe iza no ao anatiny.",
@@ -444,9 +449,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "Voafono tanteraka. Ny mpikambana ihany no mahavaky ny hafatra.",
   "chat.group.cap":
-    "Hatramin'ny olona 16, ianao no mifidy. Tsy misy rohy fanasana, ka tsy misy miditra noho ny rohy nalefan'olona taminy.",
-  "chat.group.bluetooth":
-    "Bluetooth ihany. Handray ny hafatra ny mpikambana any ivelan'ny fetra rehefa tafaverina izy.",
+    "Hatramin'ny olona 64, ianao no mifidy. Tsy misy rohy fanasana, ka tsy misy miditra noho ny rohy nalefan'olona taminy.",
+  "chat.group.reach":
+    "Mandray mivantana ny hafatra ny mpikambana ao anatin'ny elanelana Bluetooth. Ny hafa kosa mandray azy amin'ny aterineto rehefa velona izy, na rehefa tafaverina ao anatin'ny elanelana.",
   "chat.group.members_label": "Mpikambana",
   "chat.group.none_in_range":
     "Tsy misy olona ao anatin'ny fetra. Tsy maintsy akaiky ny mpikambana rehefa mamorona ny vondrona ianao.",
@@ -516,7 +521,7 @@ export const strings: Strings = {
     "Zarao ny fifandraisanao mba hahafahanareo miresaka rehefa mifindra ny iray aminareo. Ho fantany ny maha-ianao anao maharitra.",
   "chat.geo.card_sent": "Nozaraina · miandry ny azy",
   "chat.thread.left_cell":
-    "Efa niala tamin'ity faritra ity ianao, ka tsy tratrany eto. Mifanakalòzy kaody mba hahafahanareo miresaka na aiza na aiza.",
+    "Efa niala tamin'ity faritra ity ianao, ka tsy tratrany eto. Mifanakalòzy fifandraisana mba hahafahanareo miresaka na aiza na aiza.",
   "chat.thread.no_route":
     "Tsy tratra izy amin'izao fotoana izao. Halefa ny hafatra rehefa misy lalana.",
   "chat.thread.empty": "Mbola tsy misy hafatra",
@@ -566,11 +571,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Tanisao i {name}",
   "chat.thread.someone_talking": "{hold}. Miteny i {name}.",
   "chat.thread.attach_note":
-    "Ao anatin'ny fetran'ny Bluetooth ihany no andefasana rakitra. Mahatratra ny fifandraisana amin'ny Internet ny lahatsoratra sy ny fandoavam-bola; tsy mahatratra kosa ny fanampiny.",
+    "Ao anatin'ny tanjaky ny Bluetooth ihany no mandeha ny horonantsary sy ny rakitra. Tonga any amin'ny mpifandray amin'ny aterineto koa ny sary sy ny naoty feo raha mbola an-tserasera ianao.",
   "chat.thread.media_securing":
     "Mbola omanina aloha ny fifandraisana voafono aminy. Andramo indray afaka kelikely.",
   "chat.thread.media_unsupported":
     "Tsy afaka mandray sary na naoty feo voafono ny rindranasany, ka tsy nalefa ity.",
+  "chat.thread.media_tor":
+    "Tsy afaka mandeha amin'ny aterineto ny sary sy ny naoty feo raha mandeha ny Tor.",
   "chat.thread.message_peer": "Manorata amin'i {name}",
   "chat.thread.send": "Alefaso ny hafatra",
   "chat.thread.group": "Vondrona",
@@ -600,6 +607,9 @@ export const strings: Strings = {
     "Tsindrio indroa ary hazony raha te hahita safidy fanampiny",
   "chat.bubble.more_options": "Safidy fanampiny",
   "chat.bubble.open_link": "Sokafy ny {link}",
+  "chat.bubble.link_confirm_body":
+    "Hisokatra ao amin'ny mpitety tranonkala anao, ivelan'ny Airhop. Hitan'ilay tranonkala ny adiresy IP-nao.",
+  "chat.bubble.link_confirm_open": "Sokafy",
   "chat.bubble.status_delivered": "Tonga",
   "chat.bubble.status_read": "Voavaky",
   "chat.bubble.failed_retry": "Tsy voalefa. Tsindrio hanandrana indray.",
@@ -623,6 +633,22 @@ export const strings: Strings = {
   "chat.action.forward": "Ampitao",
   "chat.action.select": "Fidio",
   "chat.select.cancel": "Foano ny fifantenana",
+  "chat.action.reply": "Valio",
+  "chat.action.react": "Hanome fihetsika {emoji}",
+  "chat.reply.replying_to": "Mamaly an'i {name}",
+  "chat.reply.cancel": "Foano ny valiny",
+  "chat.reply.a11y": "Valin'ny hafatr'i {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Asehoy ny hafatra notsongaina",
+  "chat.reaction.chip": "Fihetsika {emoji}",
+  "chat.preview.reaction": "Nanome fihetsika {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body":
+    "Nozaraina avy amin'ny bitchat. Tsy afaka manokatra azy ny Airhop.",
+  "chat.remote_media.tap_load": "Tsindrio hampiditra",
+  "chat.remote_media.loading": "Ampidirina…",
+  "chat.remote_media.failed": "Tsy nety niditra. Tsindrio hanandrana indray.",
+  "chat.remote_media.internet_off": "Maty ny aterineto",
+  "chat.remote_media.tor_paused": "Mijanona raha mandeha ny Tor",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Fakan-tsary",
@@ -740,6 +766,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Mandroso 5 segondra",
   "chat.media.image": "Sary",
   "chat.media.tap_load_photo": "Tsindrio hampiditra ny sary",
+  "chat.media.tap_load_voice": "Tsindrio hampiditra ny naoty feo",
   "chat.media.open_document": "Sokafy ny {name}",
   "chat.media.document": "antontan-taratasy",
   "chat.media.tap_load_video": "Tsindrio hampiditra ny horonan-tsary",
@@ -762,6 +789,12 @@ export const strings: Strings = {
     "Voasonia fa tsy voafono ny fanampiny ampielezana, ka ny fandefasana azy amin'ny fantsona manokana dia hamela azy hiharihary, nefa mijanona voafono ny lahatsoratra eto.",
   "media.blocked.private_group":
     "Voasonia fa tsy voafono ny fanampiny ampielezana, ka ny fandefasana azy amin'ny vondrona manokana dia hamela azy hiharihary, nefa mijanona voafono ny lahatsoratra eto.",
+  "media.blocked.group_voice":
+    "Tonga amin'ireo mpikambana ao amin'ny vondrona ao anatin'ny elanelana Bluetooth ny feo mivantana. Tsy misy olona avy amin'ity vondrona ity ao anatin'ny elanelana amin'izao fotoana izao. Mila aterineto ny naoty feo ho an'ny vondrona.",
+  "media.blocked.group_voice_tor":
+    "Tonga amin'ireo mpikambana ao amin'ny vondrona ao anatin'ny elanelana Bluetooth ny feo mivantana. Tsy misy olona avy amin'ity vondrona ity ao anatin'ny elanelana amin'izao fotoana izao. Tsy afaka mandeha amin'ny aterineto ny naoty feo raha mandeha ny Tor.",
+  "media.blocked.group_voice_off":
+    "Mampiasa feo mivantana ny fitenenana ao anaty vondrona, ary maty izy io. Alefaso ao amin'ny Fandrindrana izy mba hahatongavana amin'ireo mpikambana ao anatin'ny elanelana Bluetooth.",
   "media.blocked.location_channel":
     "Mahatratra ny olona amin'ny Internet ny fantsonan-toerana, ary amin'ny Bluetooth no andehanan'ny sary, ny rakitra ary ny naoty feo, ka tsy ho tonga mihitsy izy ireo.",
 
@@ -827,7 +860,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Mikrô",
   "chat.live_video.no_sound": "Tsy misy feo",
   "chat.live_video.flip": "Ovay ny fakantsary",
-  "chat.live_video.camera_failed": "Tsy nety nisokatra ny fakantsary",
   "chat.live_video.camera_lost":
     "Nijanona ny fakantsary, ka tapitra ny fandefasana",
   "chat.live_video.failed": "Tsy nety nandefa mivantana",
@@ -876,15 +908,13 @@ export const strings: Strings = {
     "Naverinao tao amin'ny kitapom-bolanao ity fandoavam-bola ity, ka tsy ho tonga izy",
   "chat.info.about": "Mombamomba",
   "chat.info.group_desc":
-    "Vondrona manokana. Ny mpikambana nampidirin'ny mpamorona ihany no mahavaky azy, ary mijanona amin'ny Bluetooth izy.",
+    "Vondrona manokana. Ny mpikambana ao aminy ihany no mahavaky azy, na amin'ny Bluetooth na amin'ny aterineto.",
   "chat.info.teleported_desc":
     "Fantsonan-toerana ho an'ny daholobe amin'ity efitra geohash ity. Izay rehetra ao amin'ny efitra, na amin'ny Airhop na amin'ny bitchat, dia mizara azy amin'ny Internet. Avy lavitra ianao, tsy eto ara-batana.",
   "chat.info.custom_desc":
     "Fantsona manokana. Izay mahafantatra ny anarany dia afaka miditra avy amin'ny fitaovana Airhop na bitchat rehetra.",
   "chat.info.private_e2ee": "Manokana · voafono tanteraka",
   "chat.info.public_plain": "Ho an'ny daholobe · tsy voafono",
-  "chat.info.group_privacy":
-    "Ny mpikambana aseho etsy ambany ihany no mahavaky ity vondrona ity. Mijanona amin'ny Bluetooth ny hafatra, ka handray azy ireo ny mpikambana any ivelan'ny fetra rehefa tafaverina.",
   "chat.info.teleport_privacy":
     "Toerana nalehanao avy lavitra. Mahatratra ny olona rehetra ao amin'ity efitra ity amin'ny Internet izy, fa tsy mahatratra na iza na iza ao anatin'ny fetran'ny Bluetooth.",
   "chat.info.location_off_privacy":
@@ -952,7 +982,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "ID-n'ny teboka",
   "chat.contact.rename": "Ovay anarana",
   "chat.contact.rename_needs_contact":
-    "Azonao ovaina anarana ny olona anananao ny lakiley. Mifanakalòzy karatra fifandraisana aloha, avy eo dia lasa anarana hitanao irery ity.",
+    "Azonao ovaina anarana ny olona anananao ny lakiley. Mifanakalòzy fifandraisana aloha, avy eo dia lasa anarana hitanao irery ity.",
   "chat.contact.rename_needs_keys":
     "Mbola tsy misy lakile ho an'ity fifandraisana ity. Manorata aminy, na alaivo sary ny kaodiny, dia afaka manome azy anarana hitanao irery ianao.",
   "chat.contact.renamed_by_you": "Ny anarana nomenao azy",
@@ -987,8 +1017,9 @@ export const strings: Strings = {
     "Hangatahina hanala azy izay rehetra manana azy. Tsy azonao foanana izany.",
   "chat.notices.permanent": "Maharitra",
   "chat.notices.fades_soon": "ho levona tsy ho ela",
-  "chat.notices.1_day": "1 andro",
-  "chat.notices.3_days": "3 andro",
+  "chat.notices.1_hour": "1 ora",
+  "chat.notices.6_hours": "6 ora",
+  "chat.notices.24_hours": "24 ora",
   "chat.notices.7_days": "7 andro",
   "chat.notices.fading": "milevona",
   "chat.notices.scope_geo": "Jeô",
@@ -1086,11 +1117,8 @@ export const strings: Strings = {
   "mesh.banner.permission_needed": "Mila alalana Bluetooth",
   "mesh.banner.blocked":
     "Voasakana ny Bluetooth · avelao ao amin'ny Fandrindrana",
-  "mesh.banner.location_permission": "Mila toerana mba hahitana teboka",
   "mesh.banner.advertising_unsupported":
     "Mahita ny hafa ity findy ity, fa tsy hita",
-  "mesh.banner.location_off_android":
-    "Vonoina ny toerana · mila azy ny Android mba hahitana teboka",
   "mesh.banner.paused": "Miato ny harato · lasa ianao",
   "mesh.banner.location_off":
     "Vonoina ny toerana · ny akaiky ihany no tratran'ny fantsonan-toerana",
@@ -1123,8 +1151,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "Manomboka indray ny harato",
   "mesh.banner.hint.enable_bluetooth":
     "Mangataka amin'ny Android handefa ny Bluetooth",
-  "mesh.banner.hint.location_settings":
-    "Manokatra ny fandrindrana toeran'ny rafitra",
   "mesh.banner.hint.app_settings":
     "Manokatra ny alalan'ny Airhop ao amin'ny fandrindran'ny rafitra",
   "mesh.banner.hint.battery_settings":
@@ -1144,8 +1170,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Vonoina ny Bluetooth · tsy mikaroka",
   "mesh.radar.permission_needed": "Mila alalana Bluetooth",
   "mesh.radar.blocked": "Voasakana ny Bluetooth",
-  "mesh.radar.location_permission": "Mila alalana toerana",
-  "mesh.radar.location_off": "Vonoina ny toerana · tsy mikaroka",
   "mesh.radar.hint_rings":
     "Ny faribolana dia mampiseho ny herin'ny famantarana BLE, fa tsy ny halavirana",
   "mesh.radar.hint_checking": "Manamarina ny Bluetooth sy ny alalana",
@@ -1154,10 +1178,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Avelao ny Bluetooth mba hahitana teboka",
   "mesh.radar.hint_allow_settings":
     "Avelao ny Bluetooth ao amin'ny Fandrindrana mba hahitana teboka",
-  "mesh.radar.hint_location_permission":
-    "Ny Android 11 sy ny taloha kokoa dia mila toerana mba hikaroka amin'ny Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Mila toerana mandeha ny Android mba hamerina ny valin'ny fikarohana Bluetooth",
   "mesh.radar.signal_strong": "Matanjaka",
   "mesh.radar.signal_medium": "Antonony",
   "mesh.radar.signal_weak": "Malemy",
@@ -1193,14 +1213,10 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Mandefa hafatra mivantana",
   "mesh.peer.message": "Hafatra",
   "mesh.peer.send_sats": "Mandefa ecash",
-  "mesh.peer.amount_placeholder": "Sanda amin'ny sat",
-  "mesh.peer.amount_first": "Mandefa ecash, soraty aloha ny sanda",
-  "mesh.peer.cancel_send": "Foano ny fandefasana ecash",
   "mesh.peer.view_peer_online": "Jereo ny teboka {name}, an-tserasera",
   "mesh.peer.view_relay_online":
     "Jereo ny teboka {name}, an-tserasera, teboka mpanelanelana",
   "mesh.peer.last_seen_at": "Hita farany {ago}",
-  "mesh.peer.send_unit_amount": "Alefaso {amount} {unit}",
   "mesh.peer.direct": "Fifandraisana mivantana",
   "mesh.peer.check_distance": "Jereo ny halavirana",
   "mesh.peer.checking": "Manamarina",
@@ -1336,7 +1352,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Apetaho ny tapakila Cashu. Rehefa an-tserasera dia vidina avy hatrany any amin'ny mpamoaka izy; raha tsy misy Internet dia tehirizina ary hamarinina ho azy amin'ny mpamoaka raha vao miverina an-tserasera ianao.",
   "wallet.receive.scan": "Alaivo sary ny kaody QR ecash",
-  "wallet.receive.scan_short": "Alaivo sary ny QR",
   "wallet.receive.receiving": "Raisina…",
   "wallet.receive.paste": "Apetaho avy amin'ny takelaka fitehirizana",
   "wallet.receive.trust_mint_body":
@@ -1353,7 +1368,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Soraty npub1… na lakile ho an'ny daholobe Nostr hexa misy litera 64.",
   "wallet.zap.sent": "Nalefa ny Nutzap",
-  "wallet.zap.failed": "Tsy nahomby ny zap",
   "wallet.zap.body":
     "Raha mamoaka ny mombamomba ny nutzap NIP-61 izy, dia mihidy amin'ny lakiley ny ecash ka tsy misy afaka mandany azy, ary tsy azo averina. Raha tsia, dia mandeha ho tapakila azo averina izy. Holazaina anao izay nitranga.",
   "wallet.zap.contact": "Mandefa zap amin'i {name}",
@@ -1985,9 +1999,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Miverina",
-  "settings.coming_soon": "Ho avy tsy ho ela",
   "settings.opens_externally": "{label}, misokatra ivelan'ny rindranasa",
-  "settings.peer_id": "ID-n'ny teboka",
   "settings.share_peer_id": "Zarao ny ID-n'ny tebokanao",
   "settings.share_id_short": "Zarao ny ID",
   "settings.share_app": "Zarao ny rindranasa Airhop",
@@ -2032,7 +2044,6 @@ export const strings: Strings = {
   "settings.group.internet": "Aterineto",
   "settings.group.nearby": "Akaiky",
   "settings.group.sync": "Fampifanarahana",
-  "settings.group.features": "Fiasa",
   "settings.group.messages": "Hafatra",
   "settings.group.local": "Eo an-toerana",
   "settings.group.media": "Media",
@@ -2100,8 +2111,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Foano ny fandefasana",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "Kitapom-bola",
   "settings.general.undo_a11y": "Foano ny fandefasana: {value}",
   "settings.general.quality_a11y": "Ataovy {value} ny kalitaon'ny fandefasana",
   "settings.general.undo_desc":
@@ -2123,14 +2132,6 @@ export const strings: Strings = {
   "settings.general.quality_high": "Avo",
   "settings.general.quality_high_desc":
     "Mitazona antsipiriany betsaka indrindra",
-  "settings.general.feature_wallet_desc":
-    "Mandefa ecash Cashu teboka mankamin'ny teboka amin'ny harato",
-  "settings.general.feature_wallet_a11y": "Kitapom-bola (mandeha foana)",
-  "settings.general.feature_ai_desc":
-    "Mpanampy manokana eo amin'ny fitaovana, tsy miantso tambajotra",
-  "settings.general.feature_feeds": "Fandaharana",
-  "settings.general.feature_feeds_desc":
-    "Vakio sy soraty ao amin'ny fandaharan'ny Bluesky sy ny Mastodon",
   "settings.general.show_media": "Asehoy ho azy ny media",
   "settings.general.show_media_desc":
     "Miseho ao amin'ny resaka ny sary sy ny horonan-tsary, na mijanona ao ambadiky ny fitsindriana",

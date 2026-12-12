@@ -33,18 +33,4 @@ class MainActivity : ReactActivity() {
             this,
             object : DefaultReactActivityDelegate(this, mainComponentName) {},
         )
-
-    // Below Android S, back on a root activity would finish it. Match S and later,
-    // which move it to the background, and whose default does more than
-    // moveTaskToBack, so it is left to run there.
-    override fun invokeDefaultOnBackPressed() {
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.R) {
-            if (!moveTaskToBack(false)) {
-                super.invokeDefaultOnBackPressed()
-            }
-            return
-        }
-
-        super.invokeDefaultOnBackPressed()
-    }
 }

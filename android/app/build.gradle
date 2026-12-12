@@ -4,13 +4,15 @@ apply plugin: "com.facebook.react"
 
 def projectRoot = rootDir.getAbsoluteFile().getParentFile().getAbsolutePath()
 
-// The version comes from app.json's expo.version, which the release workflow
-// stamps from the git tag, so versionName and versionCode cannot drift from
-// it. versionCode is major*10000 + minor*100 + patch, so 1.0.4 -> 10004.
-def expoVersion = new groovy.json.JsonSlurper()
-    .parseText(new File(projectRoot, "app.json").text).expo.version
-def (verMajor, verMinor, verPatch) = expoVersion.tokenize('.').collect { it.toInteger() }
-def computedVersionCode = verMajor * 10000 + verMinor * 100 + verPatch
+// Stamped into app.json by scripts/release.sh. The code is stored, not derived
+// from the name, since a release candidate and its final share a name.
+def expoConfig = new groovy.json.JsonSlurper()
+    .parseText(new File(projectRoot, "app.json").text).expo
+def expoVersion = expoConfig.version
+def expoVersionCode = expoConfig.extra?.versionCode
+if (!(expoVersionCode instanceof Integer) || expoVersionCode <= 0) {
+    throw new GradleException("app.json expo.extra.versionCode must be a positive integer, got ${expoVersionCode}")
+}
 
 // The React Native Gradle plugin's configuration. Every path is resolved
 // through node so the build follows whatever `npm install` put in
@@ -46,7 +48,7 @@ android {
         applicationId = 'org.onemindlabs.airhop'
         minSdk = rootProject.ext.minSdkVersion
         targetSdk = rootProject.ext.targetSdkVersion
-        versionCode = computedVersionCode
+        versionCode = expoVersionCode
         versionName = expoVersion
 
         buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL", "\"${findProperty('reactNativeReleaseLevel') ?: 'stable'}\""
@@ -150,10 +152,10 @@ dependencies {
 
     // Live video's camera (AirhopVideoModule). expo-camera uses CameraX too, and
     // its artifacts align on one version, so this also sets the QR scanner's.
-    implementation("androidx.camera:camera-core:1.6.2")
-    implementation("androidx.camera:camera-camera2:1.6.2")
-    implementation("androidx.camera:camera-lifecycle:1.6.2")
-    implementation("androidx.camera:camera-view:1.6.2")
+    implementation("androidx.camera:camera-core:1.7.0")
+    implementation("androidx.camera:camera-camera2:1.7.0")
+    implementation("androidx.camera:camera-lifecycle:1.7.0")
+    implementation("androidx.camera:camera-view:1.7.0")
 
     // Shrinking a video before it is sent (VideoTranscoder). Media3's modules
     // must share one version, so these follow the one expo-video pins.

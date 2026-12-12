@@ -196,11 +196,10 @@ interface ContactsState {
   // Give a contact a name only you see. An empty string clears it and hands the
   // peer their own name back.
   //
-  // Gated on holding their keys, not on verification, matching bitchat's
-  // `canEditLocalAlias`. The label is typed against one specific peer ID and
-  // never leaves the device, so no attacker can cause one, and the sheet keeps
-  // `ownNicknameFor` beside it so the claimed identity stays checkable after a
-  // rename. A label on an identity the app cannot address is a label on
+  // Gated on holding their keys, not on verification, as in bitchat. The label
+  // is typed against one specific peer ID and never leaves the device, so no
+  // attacker can cause one, and the sheet keeps `ownNicknameFor` beside it so
+  // the claimed identity stays checkable after a rename. A label on an identity the app cannot address is a label on
   // nothing, which is the case the gate still refuses.
   setLocalNickname: (peerID: string, nickname: string) => void;
   // Grant or revoke Ring for one contact. Same key gate as setLocalNickname.

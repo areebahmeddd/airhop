@@ -30,7 +30,7 @@ Which packets a node passes on, how far and how soon, how large packets are cut 
 
 1. **Freshness.** A packet more than 2 minutes from our clock (`PACKET_MAX_SKEW_MS`) is dropped before relay or handling. A packet tagged `IS_RSR` is judged on the sync rules instead (below). A late fragment of a stream already under way passes, so a slow transfer is not cut off.
 2. **Peek** (`FloodRouter.seen`, after the fragment branch): an ID already recorded is a duplicate, dropped before any signature check, since with several relaying neighbors every packet arrives once from each. It looks the ID up without recording it. A duplicate direct announce may still bind an unbound second link (`bindSecondLink`, which verifies on its own).
-3. **Pre-relay checks** (`mayRelay`), run before a relay is scheduled: a `LEAVE` or `FILE_TRANSFER` must verify against the key held for its sender; a `VOICE_FRAME` or `VIDEO_FRAME` must verify, be a broadcast, not be ours and be under 30 s old (only the past is bounded, as bitchat-ios; a frame dated ahead is left to the 2 minute skew); a `BOARD_POST` must decode, carry a valid author signature and, as a post, still be live. A failure is dropped **before its ID is recorded**, so a forged copy cannot take the genuine packet's ID. Every other type is relayed unchecked, since a relay carries traffic for peers whose keys it has never seen.
+3. **Pre-relay checks** (`mayRelay`), run before a relay is scheduled: an `ANNOUNCE` must decode, be fresh, name the peer its Noise key derives to and verify against the key it carries, never against one pinned before it; a `CHANNEL_MSG`, `CHANNEL_MSG_AIRHOP`, `LEAVE` or `FILE_TRANSFER` must verify against the key held for its sender (a sync reply is exempt from the first two, since it is never relayed and must reach `noteReply`); a `VOICE_FRAME` or `VIDEO_FRAME` must verify, be a broadcast, not be ours and be under 30 s old (only the past is bounded, as bitchat-ios; a frame dated ahead is left to the 2 minute skew); a `BOARD_POST` must decode, carry a valid author signature and, as a post, still be live; a broadcast `NOSTR_CARRIER` must pass bitchat-ios's carrier relay gate (`carrierMayRelay`: a kind its direction carries, fresh within 15 minutes, a valid Schnorr signature, at most 720 checks a minute). A failure is dropped **before its ID is recorded**, so a forged copy cannot take the genuine packet's ID. Every other type is relayed unchecked, since a relay carries traffic for peers whose keys it has never seen.
 4. **Record and relay** (`FloodRouter.receive`): records the ID, returns `true` for the caller to handle, and schedules a relay when `relayDecision` allows. So ingress is **peek, check, then record**. Fragments skip the peek and the checks and go straight here: a duplicate fragment (our own echoed back, or a late copy) returns `false` and is never fed to reassembly.
 
 A packet rebuilt from fragments goes through `admit`, not `receive`: it is deduplicated and held to the same checks, but not relayed again, since its fragments already were.
@@ -88,7 +88,10 @@ Oldest evicted on overflow. Fragments go in a second set of the same size and ex
 [up to 467 bytes: data]
 ```
 
-512 = 16 v2 header + 8 senderID + 8 recipientID + 13 fragment header + 467 data. Fragments are unsigned; authenticity belongs to the inner packet, verified after reassembly. A fragment copies only `ttl` and `recipientID` from the packet it carries.
+512 = 16 v2 header + 8 senderID + 8 recipientID + 13 fragment header + 467 data. Fragments are unsigned; authenticity belongs to the inner packet, verified after reassembly. A fragment copies only `ttl`, `recipientID` and `IS_RSR` from the packet it carries. The flag is there because bitchat-ios accepts a reassembled sync reply only when every fragment carried it, and Airhop holds a reassembled `IS_RSR` packet to the same rule (`AssemblyInfo.allRSR`).
+
+- **No nesting.** A fragment whose inner type is `FRAGMENT` is refused at decode, as bitchat-ios refuses it.
+- **Never cut a fragment again.** A relayed `FRAGMENT` goes whole down every link whatever its size (`relayPacket`), as bitchat-ios sends it. bitchat-ios cuts to a link's own limit less 43 bytes, so its fragments can exceed 512, and a fragment wrapped in fragments is dropped there.
 
 | Parameter                 | Value                                                                                   |
 | ------------------------- | --------------------------------------------------------------------------------------- |
@@ -96,18 +99,18 @@ Oldest evicted on overflow. Fragments go in a second set of the same size and ex
 | Data per fragment         | 467 bytes                                                                               |
 | Max concurrent assemblies | 128; a full table evicts the assembly idle longest                                      |
 | Overall reassembly budget | 8 MiB across all assemblies; past it new fragment bytes are refused, nothing is evicted |
-| Reassembly timeout        | 30 s since the **last** fragment                                                        |
+| Reassembly timeout        | 30 s since the **last** fragment, and 5 min for the whole stream                        |
 | Min non-final fragment    | 64 bytes; empty ones refused                                                            |
 | Max fragments per stream  | 10,000                                                                                  |
 | Max reassembled size      | The inner type's ceiling in `payload-limits.ts`, plus frame overhead                    |
 
-Three deliberate differences from bitchat-ios: its chunk is 469 bytes from a smaller header count (a sender-side choice the receiver never has to agree with); its 30 s timeout runs from the first fragment, which cannot complete a 1 MiB file at its own pacing; and it evicts the oldest-started assembly, so a burst of forged one-fragment streams cancels every transfer in flight.
+Three deliberate differences from bitchat-ios: its chunk is 469 bytes from a smaller header count, or the link's limit less 43 on a larger link (a sender-side choice the receiver never has to agree with); it evicts the oldest-started assembly, so a burst of forged one-fragment streams cancels every transfer in flight; and it bounds only idle time, so a sender trickling one fragment every half-minute holds a slot for good. The 5 min cap sits far past the slowest real transfer, a 1 MiB file's minute.
 
 ## Gossip Sync
 
 `REQUEST_SYNC` is link-local: sent at TTL 0 to one link peer, never relayed whatever TTL it arrives with. So are relay firmware's `0xA0` to `0xA3`, which a node sends at TTL 0 to the node beside it.
 
-- **Answering.** Only a request that is plainly the link peer's own, as bitchat-ios answers (`BLEService.handleRequestSync`): TTL 0, `senderID` equal to the peer bound to the link it arrived on, a signature verifying against the key held for that peer, and a recipient that is this node or no one. A request for another phone is dropped before the duplicate filter, since one sender's requests share a packet ID. The budget is 8 responses per 30 s per peer, and replies go back down that link only, at TTL 0 with `IS_RSR` set.
+- **Answering.** Only a request that is plainly the link peer's own, as bitchat-ios answers (`BLEService.handleRequestSync`): TTL 0, `senderID` equal to the peer bound to the link it arrived on, a signature verifying against the key held for that peer, and a recipient that is this node or no one. A request for another phone is dropped before the duplicate filter, since one sender's requests share a packet ID. The budget is 8 responses per 30 s per peer, and replies go back down that link only, at TTL 0 with `IS_RSR` set, on every fragment too when a reply needs more than one frame.
 - **Accepting a reply.** An `IS_RSR` packet is judged on the sync rules alone, fresh or not (bitchat-ios `BLEIngressPacketGuard`): TTL 0, arriving on the link bound to a peer we asked in the last 30 s, never dated past the 2 minute skew, and a type we sync within the age we serve it for (`isSyncReplyInWindow`).
 
 | Type                                                 | Served and accepted for                                    |
@@ -117,7 +120,7 @@ Three deliberate differences from bitchat-ios: its chunk is 469 bytes from a sma
 | `BOARD_POST`                                         | 7 days                                                     |
 | `FRAGMENT` (reply fragments)                         | 7 days; the reassembled packet meets its own type's window |
 
-The 6 h window is bitchat-ios's `syncPublicMessageMaxAgeSeconds`, which `BLEService` passes over `GossipSyncManager`'s 900 s default. Copy constants from where they are applied, not from a config default.
+The 6 h window is bitchat-ios's `syncPublicMessageMaxAgeSeconds`, the default of `GossipSyncManager.Config.publicMessageMaxAgeSeconds`; its 900 s `maxMessageAgeSeconds` applies to the other types. Copy constants from where they are applied, not from the first config default that looks right.
 
 - **Rounds** (`SYNC_ROUNDS`): announces, public, named-channel and group messages every 15 s; board posts alone every 60 s. Each round has its own 400-byte filter and since-cursor. A peer's first direct link also gets every round 1 s after it binds (`requestNow`, as bitchat-ios `scheduleInitialSyncToPeer`), since the tick restarts with each launch and a phone that keeps relaunching would otherwise never catch up.
 - **Stores.** Only accepted packets are stored, one store per kind (public messages 1000 and 8 MiB, group messages 200 and 4 MiB, board posts 200, the latest announce per peer), so one kind cannot evict another and a forgery is never served. A sync reply this node refused is advertised in its filters, so peers stop offering it, but never served, until its author's signing key is first pinned: then it is dropped (`forgetDeclinedFrom`), and its IDs leave the flood router's dedup set (`FloodRouter.forget`), so the next round offers that history again and it is taken. A signed sync reply carrying our own packet is tracked again, so an author that relaunched can serve it, and is never shown as a second row.
@@ -135,6 +138,6 @@ With no link nothing is sent, and the timer looks again every 4 s; with any link
 - Cancel a pending relay on a duplicate (see No duplicate cancel above).
 - Relay `REQUEST_SYNC`, or answer one that did not come from the link's bound peer.
 - Size a fragment by payload rather than by the encoded frame.
-- Change the fragment budget, reassembly timeout or the packet and fragment dedup expiry without matching bitchat. The live media set (150 s) is Airhop's own, tied to the live freshness bound and the clock skew.
+- Change the fragment budget, the 30 s reassembly timeout or the packet and fragment dedup expiry without matching bitchat. The 5 min stream cap and the live media set (150 s) are Airhop's own, the second tied to the live freshness bound and the clock skew.
 - Track a packet for gossip before it is accepted.
 - Use a bloom filter for gossip.

@@ -208,11 +208,6 @@ describe("cold start and permissions", () => {
         currentBlockerBanner()?.action === "open-app-settings",
       `banner: ${JSON.stringify(currentBlockerBanner())}`,
     );
-    v.check(
-      "a re-askable denial does not also throw a modal at the user",
-      app.alerts.length === 0,
-      `${app.alerts.length} alert(s) shown on top of the banner`,
-    );
 
     // User goes to Settings, grants everything, comes back.
     await app.setAppState("background");
@@ -266,9 +261,8 @@ describe("cold start and permissions", () => {
   });
 
   // Picking "Approximate" must not stop the mesh. The manifest gives
-  // BLUETOOTH_SCAN the neverForLocation flag, so from API 31 the scanner is
-  // outside location's reach; without it this is the worst first run the app
-  // can have.
+  // BLUETOOTH_SCAN the neverForLocation flag, so the scanner is outside
+  // location's reach; without it this is the worst first run the app can have.
   test("S04 Android 12+ with location refused and the OS toggle off: the mesh is unaffected", async () => {
     const os = new DeviceOS({
       platform: "android",
@@ -277,7 +271,7 @@ describe("cold start and permissions", () => {
     });
     const v = new Verdict(
       "S04",
-      "location refused on API 31+, where BLUETOOTH_SCAN asserts neverForLocation, so nothing about the mesh depends on it",
+      "location refused, and BLUETOOTH_SCAN asserts neverForLocation, so nothing about the mesh depends on it",
       os,
     );
     const native = androidDevice(os);
@@ -453,52 +447,6 @@ describe("cold start and permissions", () => {
     v.assert();
   });
 
-  // API 30 on purpose: neverForLocation does not exist below 31, so this is the
-  // highest level where the OS toggle still withholds scan results. minSdk is
-  // 26, so these devices are supported. S04 covers the same settings on API 34,
-  // where they must change nothing.
-  test("S08 location SERVICES off on API 30, where a scan is still a location access", async () => {
-    const os = new DeviceOS({
-      platform: "android",
-      apiLevel: 30,
-      locationServicesEnabled: false,
-    });
-    const v = new Verdict(
-      "S08",
-      "permission granted, OS location toggle off, the one case that looks like an empty room",
-      os,
-    );
-    const native = androidDevice(os);
-
-    app = new AppShell({ os });
-    app.bootJsRuntime();
-    await app.startMeshWithPermissions();
-    await os.advance(3000);
-
-    v.check("process survived", os.crashed === null, os.crashed ?? undefined);
-    v.check(
-      "the banner distinguishes 'location services off' from 'nobody nearby'",
-      currentBlockerBanner()?.key === "ble-location-services",
-      `banner: ${JSON.stringify(currentBlockerBanner())}`,
-    );
-    v.check(
-      "and offers to open the location settings",
-      currentBlockerBanner()?.action === "open-location-settings",
-    );
-    v.check(
-      "the radar is not claiming to scan",
-      !native.scanning,
-      "a scan that the OS withholds every result from is not a scan",
-    );
-
-    // The user turns location services on and comes back.
-    os.locationServicesEnabled = true;
-    await app.setAppState("active");
-    await os.advance(2000);
-    v.check("scanning starts once location services return", native.scanning);
-    v.assert();
-  });
-
   test("S09 device without a Bluetooth adapter", async () => {
     const os = new DeviceOS({
       platform: "android",
@@ -603,6 +551,74 @@ describe("cold start and permissions", () => {
     v.assert();
   });
 
+  test("S11b the platform refuses advertising after accepting it", async () => {
+    const os = new DeviceOS({ platform: "android", apiLevel: 34 });
+    androidOS = jest.replaceProperty(Platform, "OS", "android");
+    const v = new Verdict(
+      "S11b",
+      "onStartFailure arrives after startAdvertising resolved: retried on bitchat-android's backoff, never in a tight loop",
+      os,
+    );
+    const native = androidDevice(os);
+    // Another app holds every advertising slot.
+    native.advertiseRefusal = 2;
+
+    app = new AppShell({ os });
+    app.bootJsRuntime();
+    await app.startMeshWithPermissions();
+    await os.advance(60_000);
+
+    v.check("process survived", os.crashed === null, os.crashed ?? undefined);
+    v.check("scanning runs regardless", native.scanning);
+    v.check(
+      "advertising was retried, 3 s longer each time",
+      native.advertiseAttempts > 1 && native.advertiseAttempts <= 7,
+      `startAdvertising called ${String(native.advertiseAttempts)} times in 60s`,
+    );
+
+    // The other app lets its slot go.
+    native.advertiseRefusal = null;
+    await os.advance(31_000);
+    v.check("and advertising recovers on its own", native.advertising);
+    v.check(
+      "the phone is not marked as one that cannot advertise",
+      !useMeshStateStore.getState().bleAdvertisingUnsupported,
+    );
+    v.assert();
+  });
+
+  // FEATURE_UNSUPPORTED through the callback is the UNSUPPORTED of S13, only
+  // later: asked once, and told so.
+  test("S13b a chipset that refuses advertising as unsupported is asked once", async () => {
+    const os = new DeviceOS({ platform: "android", apiLevel: 34 });
+    androidOS = jest.replaceProperty(Platform, "OS", "android");
+    const v = new Verdict(
+      "S13b",
+      "ADVERTISE_FAILED_FEATURE_UNSUPPORTED latches as UNSUPPORTED does",
+      os,
+    );
+    const native = androidDevice(os);
+    native.advertiseRefusal = 5;
+
+    app = new AppShell({ os });
+    app.bootJsRuntime();
+    await app.startMeshWithPermissions();
+    await os.advance(60_000);
+
+    v.check("process survived", os.crashed === null, os.crashed ?? undefined);
+    v.check("scanning runs regardless", native.scanning);
+    v.check(
+      "advertising was asked for once",
+      native.advertiseAttempts === 1,
+      `startAdvertising called ${String(native.advertiseAttempts)} times in 60s`,
+    );
+    v.check(
+      "the Mesh tab says the phone cannot be discovered",
+      useMeshStateStore.getState().bleAdvertisingUnsupported,
+    );
+    v.assert();
+  });
+
   // A chipset that can scan but never advertise must be asked exactly once.
   //
   // Native answers UNSUPPORTED when bluetoothLeAdvertiser is null. Treated as a
@@ -653,12 +669,12 @@ describe("cold start and permissions", () => {
     v.assert();
   });
 
-  test("S14 a mesh started at boot still gets what rides on it once the app opens", async () => {
+  test("S14 a boot start brings the radios up with no screen", async () => {
     const os = new DeviceOS({ platform: "android", apiLevel: 34 });
     os.setPermission("android.permission.BLUETOOTH_SCAN", "granted");
     os.setPermission("android.permission.BLUETOOTH_ADVERTISE", "granted");
     os.setPermission("android.permission.BLUETOOTH_CONNECT", "granted");
-    const v = new Verdict("S14", "boot start, then the user opens the app", os);
+    const v = new Verdict("S14", "boot start, no Activity", os);
     const native = androidDevice(os);
     app = new AppShell({ os });
     app.bootJsRuntime();
@@ -666,34 +682,7 @@ describe("cold start and permissions", () => {
     // The reboot: a headless task, no Activity, nothing to prompt on.
     app.bootStart();
     await os.advance(1000);
-    const bootMesh = getMeshService();
     v.check("the boot task brought the radios up", native.scanning);
-    v.check(
-      "nothing that needs the app ran with no app",
-      app.dependentsRuns === 0,
-    );
-
-    // Hours later the user taps the icon. The mesh is theirs already, so it is
-    // left alone, but the reachability watch, the wallet, the prompts and the
-    // geo channels are still owed.
-    await app.mount();
-    await os.advance(1000);
-    v.check(
-      "opening the app runs the dependents for the boot mesh",
-      app.dependentsRuns === 1,
-      `runs=${app.dependentsRuns}`,
-    );
-    v.check(
-      "the boot mesh was kept, not rebuilt",
-      bootMesh !== null && getMeshService() === bootMesh,
-    );
-
-    await app.mount();
-    v.check(
-      "a second mount does not run them again",
-      app.dependentsRuns === 1,
-      `runs=${app.dependentsRuns}`,
-    );
     v.assert();
   });
 

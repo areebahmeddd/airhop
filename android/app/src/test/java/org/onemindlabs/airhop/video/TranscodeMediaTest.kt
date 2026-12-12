@@ -23,7 +23,6 @@ class TranscodeMediaTest {
 
     @Test
     fun aSourceThePhoneCannotDecodeIsUnreadable() {
-        // HDR below API 29 is refused this way.
         assertEquals(
             TranscodeMedia.CODE_UNREADABLE,
             TranscodeMedia.failureCode(ExportException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED),

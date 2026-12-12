@@ -1,14 +1,7 @@
-# iOS release lanes, run by the ios-release job in release.yml.
-#
-# beta      sign, archive, upload to TestFlight
-# metadata  create the App Store version for this tag, push listing and screenshots
-#
-# Signing files are decoded from workflow secrets on the runner. The
-# distribution certificate and the two App Store profiles, one for the app and
-# one for the AirhopWidget extension it embeds, are managed in Apple Developer
-# and refreshed when entitlements change. Both App IDs carry the App Group the
-# widget reads the mesh snapshot from. TestFlight uploads are automated;
-# submitting a build for App Store review remains manual.
+# iOS release lanes, run by the ios-release job in release.yml. Signing files
+# are decoded from workflow secrets on the runner: the distribution certificate
+# and two App Store profiles, one for the app and one for the AirhopWidget
+# extension it embeds.
 
 skip_docs
 
@@ -94,9 +87,8 @@ platform :ios do
     version = get_version_number(xcodeproj: PROJECT, target: SCHEME)
     build = get_build_number(xcodeproj: PROJECT)
 
-    # The build number equals the Android versionCode, so the Play changelog
-    # file doubles as What's New. Missing file: the version is still created,
-    # the field is left blank.
+    # The build number is the Android versionCode, so the Play changelog doubles
+    # as What's New. Without one the version is still created, the field blank.
     notes_path = File.expand_path("metadata/android/en-US/changelogs/#{build}.txt", __dir__)
     release_notes = File.exist?(notes_path) ? { "en-US" => File.read(notes_path) } : nil
     UI.important("No release notes at #{notes_path}") if release_notes.nil?

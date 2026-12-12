@@ -6,7 +6,11 @@ const PEER = "0123456789abcdef";
 const SELF = "fedcba9876543210";
 
 const mockSendDm = jest.fn<string, [string, string, string]>(() => "sent");
-const mockSendGroup = jest.fn(() => ({ sealed: true, meshLinks: 1 }));
+const mockSendGroup = jest.fn(() => ({
+  sealed: true,
+  meshLinks: 1,
+  relayMembers: 0,
+}));
 const mockSendChannel = jest.fn(() => ({
   meshLinks: 0,
   nostr: false,

@@ -1,11 +1,15 @@
 // Round-trip tests for the "bitchat1:" Nostr DM envelope.
+import { generateSecretKey, getPublicKey } from "nostr-tools";
+import { encodeRemoteMediaMarker } from "../../mesh/wire/message-interaction";
 import { NoisePayloadType } from "../../mesh/wire/noise-payload";
 import {
   decodeBitchatEnvelope,
   encodeBitchatAckEnvelope,
   encodeBitchatCardEnvelope,
   encodeBitchatDmEnvelope,
+  encodeBitchatGroupStateEnvelope,
 } from "../bitchat-envelope";
+import { unwrapDm, wrapDm } from "../gift-wrap";
 
 const SENDER = "aabbccdd00112233";
 const RECIP = "1122334455667788";
@@ -49,6 +53,41 @@ describe("bitchat-envelope", () => {
     expect(
       encodeBitchatDmEnvelope(SENDER, RECIP, "m", "x".repeat(256)),
     ).toBeNull();
+  });
+
+  it("carries a remote media marker past 255 bytes", () => {
+    const marker = encodeRemoteMediaMarker({
+      kind: "image",
+      mimeType: "image/jpeg",
+      sizeBytes: 1234,
+      fileName: "photo.jpg",
+      url: `https://blossom.example.com/${"ab".repeat(32)}`,
+      key: new Uint8Array(32).fill(7),
+      cipherSha256: "ab".repeat(32),
+      plainSha256: "cd".repeat(32),
+    });
+    expect(marker.length).toBeGreaterThan(255);
+    const env = encodeBitchatDmEnvelope(SENDER, RECIP, "m", marker)!;
+    expect(decodeBitchatEnvelope(env)?.content).toBe(marker);
+  });
+
+  it("carries a full group's state through a gift wrap", () => {
+    // More than the largest state the 64-member cap allows (group-protocol's
+    // full group test holds it under this).
+    const state = crypto.getRandomValues(new Uint8Array(16 * 1024));
+    const env = encodeBitchatGroupStateEnvelope(
+      SENDER,
+      RECIP,
+      NoisePayloadType.GROUP_KEY_UPDATE,
+      state,
+    );
+    const sender = generateSecretKey();
+    const recipient = generateSecretKey();
+    const { event } = wrapDm(env, sender, getPublicKey(recipient));
+    const dm = unwrapDm(event, recipient, Number.POSITIVE_INFINITY);
+    const dec = decodeBitchatEnvelope(dm.content)!;
+    expect(dec.type).toBe(NoisePayloadType.GROUP_KEY_UPDATE);
+    expect([...dec.body!]).toEqual([...state]);
   });
 
   it("returns null for a non-envelope string", () => {

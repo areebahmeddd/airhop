@@ -237,11 +237,6 @@ export function createNativeVoiceMock(): {
     ): void {
       emit = fn;
     },
-    // Capture dying on its own: a call took the mic. The burst must be closed
-    // with an END rather than left hanging.
-    __failCapture(message = "Recording stopped"): void {
-      emit("AirhopVoice.captureError", { message });
-    },
   };
 
   return { module, record };

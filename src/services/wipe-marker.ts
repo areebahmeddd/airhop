@@ -7,7 +7,7 @@
 // cleared after the last, and any launch that finds it set replays the wipe.
 // Every step is a delete or a clear, so a replay is idempotent.
 //
-// One marker, where bitchat-ios keeps two (PanicRecoveryOperations): its second
+// One marker, where bitchat-ios keeps two: its second
 // covers UserDefaults.synchronize() reporting a write that never landed. MMKV
 // writes reach a kernel-owned mmap that a force-stop cannot lose.
 //
@@ -29,7 +29,7 @@ const CONDEMNED_KEY = "identityCondemned";
 //
 // A failure costs the ability to RESUME the wipe, not the wipe itself, so it is
 // swallowed rather than thrown. Refusing to destroy anything because the
-// bookkeeping failed is the wrong trade under duress; bitchat agrees.
+// bookkeeping failed is the wrong trade under duress.
 export function beginPanicWipe(): void {
   try {
     getStorage(STORAGE_ID).set(PENDING_KEY, true);

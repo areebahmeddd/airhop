@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Rudi mwanzo",
   "common.last_updated": "Sasisho la mwisho: {date}",
+  "common.swipe": "telezesha ili kuchunguza",
 
   "nav.aria": "Urambazaji mkuu",
   "nav.home": "Ukurasa wa mwanzo wa Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Muundo",
-  "footer.link.blogs": "Blogu",
+  "footer.link.brand": "Kifurushi cha Chapa",
   "footer.link.faq": "Maswali ya kawaida",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -63,22 +64,19 @@ const strings: Strings = {
   "home.about.link.mesh": "mesh ya Bluetooth Low Energy",
   "home.about.link.wire_protocol": "itifaki ya upitishaji",
   "home.about.body.built":
-    "Airhop ni programu ya chanzo huria kwa iOS na Android kwa ujumbe wa faragha kati ya vifaa moja kwa moja kupitia {mesh}. Imejengwa juu ya msingi wa {bitchat}, ikitumia tena {wire_protocol} na muundo wake wa usalama, kisha ikiviongeza kwa malipo ya {ecash} nje ya mtandao na AI nje ya mtandao. Inafanya kazi bila muunganisho wowote wa intaneti, na ujumbe hupitishwa kiotomatiki kati ya vifaa vilivyo karibu (takriban mita 30 hadi 50 kwa kila hatua ndani ya jengo, zaidi nje), hadi hatua 7.",
+    "Airhop ni programu ya chanzo huria kwa iOS na Android kwa ujumbe wa faragha kati ya vifaa moja kwa moja kupitia {mesh}. Imejengwa juu ya msingi wa {bitchat}, ikitumia tena {wire_protocol} na muundo wake wa usalama. Inafanya kazi bila muunganisho wowote wa intaneti, na ujumbe hupitishwa kiotomatiki kati ya vifaa vilivyo karibu (takriban mita 30 hadi 50 kwa kila hatua ndani ya jengo, zaidi nje), hadi hatua 7.",
   "home.about.body.identity":
-    "Utambulisho wako ni jozi ya funguo za {ed25519} inayotengenezwa kwenye kifaa chako na kuhifadhiwa katika {ios_keychain} au {android_keystore}. Hakuna akaunti, hakuna usajili, wala kitu chochote kinachogusa seva, yaani inaweza kutumika kama programu ya matumizi ya mara moja isiyoacha chochote kinachokuelekea baada ya kufutwa.",
+    "Utambulisho wako ni jozi ya funguo za {ed25519} inayotengenezwa kwenye kifaa chako na kuhifadhiwa katika {ios_keychain} au {android_keystore}. Hakuna akaunti, hakuna usajili, wala kitu chochote kinachogusa seva, yaani programu ikifutwa haibaki chochote kinachokuelekea.",
   "home.about.body.crypto":
-    "Kila kipindi hutumia itifaki ya {noise} kwa uthibitishaji wa awali. Ujumbe wa moja kwa moja kati ya simu za Airhop hutumia algoriti ya {ratchet}, yaani hata ufunguo ukivuja baadaye, hauwezi kufungua ujumbe uliokwisha tumwa. Ufutaji wa dharura huharibu funguo na ujumbe wote ndani ya sekunde chache.",
+    "Kila kipindi hutumia itifaki ya {noise} kwa uthibitishaji wa awali. Ujumbe wa moja kwa moja hutumia algoriti ya {ratchet}, yaani hata ufunguo ukivuja baadaye, hauwezi kufungua ujumbe uliokwisha tumwa. Ufutaji wa dharura huharibu funguo na ujumbe wote ndani ya sekunde chache.",
   "home.about.body.internet":
     "Wewe na mwenzako mkiwa nje ya masafa ya Bluetooth, vipeperushi vya {nostr} hufanya kazi kama daraja kupitia intaneti, vikitumia ujumbe wa moja kwa moja uliofungashwa kwa muundo wa {nip17}, hivyo mesh hufika dunia nzima kila mnapokuwa mtandaoni nyote wawili. Msaada wa {tor} upo kwenye iOS na Android, kupitia {arti}, na madaraja ya {obfs4}, {snowflake} na {webtunnel} kwa mitandao inayozuia Tor.",
   "home.about.optional.title": "Airhop ina vipengele vya hiari unavyoweza kuwasha:",
   "home.about.optional.payments.label": "Malipo nje ya mtandao:",
   "home.about.optional.payments.body":
-    "Tuma na pokea malipo kupitia mesh ukitumia itifaki ya {cashu} (Bitcoin pekee).",
-  "home.about.optional.ai.label": "AI nje ya mtandao:",
-  "home.about.optional.ai.body":
-    "Msaidizi mdogo wa AI kwenye kifaa anayeweza kujibu maswali muhimu. Uchakataji wote na data hubaki kwenye kifaa chako.",
+    "Tuma na pokea malipo kupitia mesh ukitumia itifaki ya {cashu} {ecash}.",
   "home.about.body.compatible":
-    "Airhop inaendana na bitchat katika kiwango cha itifaki. Kifaa cha Airhop na kifaa cha bitchat kwenye mesh moja hugunduana kiotomatiki na vinaweza kubadilishana ujumbe na ujumbe wa moja kwa moja bila usanidi wowote.",
+    "Airhop inaendana na bitchat katika kiwango cha itifaki. Kifaa cha Airhop na kifaa cha bitchat kwenye mesh moja hugunduana kiotomatiki na vinaweza kubadilishana ujumbe bila usanidi wowote.",
 
   "home.situations.eyebrow": "Wakati unapoihitaji",
   "home.situations.title": "Kwa siku mtandao unapoanguka.",
@@ -141,7 +139,6 @@ const strings: Strings = {
   "home.how.reach.title": "Kufika mbali zaidi",
   "home.how.reach.line":
     "Intaneti ikiwepo, vipeperushi vya Nostr hupeleka mazungumzo yale yale mbali zaidi, kwa hiari kupitia Tor.",
-  "home.how.swipe": "telezesha ili kuchunguza",
   "home.how.diagram": "Mesh ya BLE · mtandao wa hapa kati ya vifaa",
   "home.how.legend.node": "Kituo cha mesh ya BLE (nje ya mtandao)",
   "home.how.legend.relay": "Upitishaji wa hatua nyingi (umefichwa kwa Noise XX)",
@@ -169,12 +166,15 @@ const strings: Strings = {
     "Vyumba vilivyofungamana na mahali, kutoka mtaa mmoja hadi mkoa.",
   "home.features.messaging.groups.name": "Njia na vikundi vya faragha",
   "home.features.messaging.groups.line":
-    "Viungo vya mwaliko kwa chumba, au orodha iliyotiwa saini ya hadi watu 16.",
+    "Viungo vya mwaliko kwa chumba, au orodha iliyotiwa saini ya hadi watu 64.",
   "home.features.messaging.board.name": "Ubao wa matangazo",
   "home.features.messaging.board.line": "Matangazo yaliyobandikwa eneo fulani hadi siku saba.",
   "home.features.messaging.voice.name": "Sauti na video ya moja kwa moja",
   "home.features.messaging.voice.line":
     "Shikilia kipaza sauti uzungumze, au tangaza moja kwa moja kwa kamera, kwa yeyote aliye ndani ya masafa.",
+  "home.features.messaging.ring.name": "Piga kengele",
+  "home.features.messaging.ring.line":
+    "Piga kengele kwenye simu ya mwasiliani aliye karibu ili aangalie ujumbe wake.",
   "home.features.messaging.notes.name": "Ujumbe wa sauti",
   "home.features.messaging.notes.line": "Sauti iliyorekodiwa, haraka kuliko kuandika maelekezo.",
   "home.features.messaging.files.name": "Picha, video na faili",
@@ -212,7 +212,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "Kila simu hupitisha jumbe, hadi hatua saba.",
   "home.features.networking.bridge.name": "Daraja la mesh",
   "home.features.networking.bridge.line":
-    "Huunganisha mazungumzo yako ya wazi na kundi lililo karibu nje ya masafa.",
+    "Huunganisha mazungumzo yako ya wazi na kundi lililo nje ya masafa kupitia intaneti.",
   "home.features.networking.wifi.name": "Njia ya haraka ya Wi-Fi",
   "home.features.networking.wifi.line":
     "Uhamishaji wa haraka zaidi kati ya Android mbili au iPhone mbili.",
@@ -243,10 +243,12 @@ const strings: Strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
     "Ongeza au toa kwa bitcoin kupitia mtandao wa Lightning.",
-  "home.features.optional.ai.name": "AI ya ndani",
-  "home.features.optional.ai.line": "Majibu kwenye kifaa, hakuna kinachotoka kwenye simu.",
-  "home.features.optional.social.name": "Madaraja ya mitandao",
-  "home.features.optional.social.line": "Bluesky na Mastodon kwa utambulisho ule ule.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Mlipe mwasiliani wa Nostr, imefungwa kwa ufunguo wake ili yeye tu aweze kuitumia.",
+  "home.features.optional.recovery.name": "Urejeshaji wa pochi",
+  "home.features.optional.recovery.line":
+    "Maneno kumi na mawili hurejesha salio lako kwenye simu mpya.",
 
   "home.compare.eyebrow": "Ulinganisho",
   "home.compare.title": "Nje ya mtandao, bila vifaa vya ziada, na wazi.",
@@ -319,11 +321,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Maswali yasiyojibiwa hapa yanaweza kutumwa kwa {email} au kuulizwa kwa kufungua majadiliano kwenye {github}.",
 
-  "page.blogs.eyebrow": "Blogu",
-  "page.blogs.title": "Inakuja hivi karibuni",
-  "page.blogs.body":
-    "Maandishi kuhusu mitandao ya mesh, faragha, na programu zinazotanguliza matumizi nje ya mtandao.",
-
   "page.brand.eyebrow": "Chapa",
   "page.brand.title": "Kifurushi cha Chapa",
   "page.brand.meta":
@@ -346,21 +343,16 @@ const strings: Strings = {
 
   "seo.architecture.title": "Muundo — Airhop",
   "seo.architecture.description":
-    "Jinsi Airhop inavyofanya kazi kutoka juu hadi chini: utambulisho, uchaguzi wa usafirishaji, mesh ya Bluetooth, ufichaji, tabaka la intaneti, Tor, ecash nje ya mtandao, AI kwenye kifaa, na muundo wa upitishaji unaoendana na bitchat.",
+    "Jinsi Airhop inavyofanya kazi kutoka juu hadi chini: utambulisho, uchaguzi wa usafirishaji, mesh ya Bluetooth, ufichaji, tabaka la intaneti, Tor, ecash nje ya mtandao, na muundo wa upitishaji unaoendana na bitchat.",
   "seo.architecture.breadcrumb": "Muundo",
   "seo.architecture.headline": "Muundo wa Airhop",
   "seo.architecture.summary":
-    "Uchambuzi kamili wa kiufundi wa Airhop: utambulisho, njia za usafirishaji, mesh ya Bluetooth, ufichaji, tabaka la intaneti la Nostr, Tor, pochi ya Cashu, msaidizi wa AI kwenye kifaa, na muundo wa upitishaji.",
+    "Uchambuzi kamili wa kiufundi wa Airhop: utambulisho, njia za usafirishaji, mesh ya Bluetooth, ufichaji, tabaka la intaneti la Nostr, Tor, pochi ya Cashu, na muundo wa upitishaji.",
 
   "seo.faq.title": "Maswali Yanayoulizwa Mara kwa Mara — Airhop",
   "seo.faq.description":
     "Majibu kuhusu ujumbe wa mesh ya Bluetooth wa Airhop, ufichaji, malipo nje ya mtandao, tabaka la intaneti la Nostr, na uendanaji na bitchat.",
   "seo.faq.breadcrumb": "Maswali ya kawaida",
-
-  "seo.blogs.title": "Blogu — Airhop",
-  "seo.blogs.description":
-    "Maandishi kuhusu mitandao ya mesh, faragha, na programu zinazotanguliza matumizi nje ya mtandao.",
-  "seo.blogs.breadcrumb": "Blogu",
 
   "seo.brand.title": "Kifurushi cha Chapa — Airhop",
   "seo.brand.description":

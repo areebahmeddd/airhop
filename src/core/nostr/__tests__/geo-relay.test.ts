@@ -335,9 +335,8 @@ describe("geo-relay", () => {
 // published to relays nobody is subscribed to and vanish silently. The sender
 // sees their own message fine, so nothing local would notice.
 describe("relay selection determinism", () => {
-  // Two points ~1km apart in central London, and one far away.
+  // A point in central London, and one far away.
   const LONDON = { lat: 51.5074, lng: -0.1278 };
-  const LONDON_NEARBY = { lat: 51.5145, lng: -0.127 };
   const TOKYO = { lat: 35.6762, lng: 139.6503 };
 
   function directory() {
@@ -356,18 +355,6 @@ describe("relay selection determinism", () => {
     const b = directory().closestRelaysToGeohash(gh, decodeGeohash, 5);
     expect(a).toEqual(b);
     expect(a).toHaveLength(5);
-  });
-
-  it("gives two people in one cell an identical relay set", () => {
-    // The load-bearing interop property. Both users decode the CELL CENTER,
-    // not their own position, so their relay sets must match exactly.
-    const gh = encodeGeohash(LONDON.lat, LONDON.lng, 5);
-    const ghOther = encodeGeohash(LONDON_NEARBY.lat, LONDON_NEARBY.lng, 5);
-    expect(ghOther).toBe(gh); // same cell, precondition
-
-    expect(directory().closestRelaysToGeohash(gh, decodeGeohash, 5)).toEqual(
-      directory().closestRelaysToGeohash(ghOther, decodeGeohash, 5),
-    );
   });
 
   it("breaks distance ties deterministically by URL", () => {

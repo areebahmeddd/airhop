@@ -67,9 +67,8 @@ Neither script trusts its toolchain:
 4. Read the upstream changelog for API and cargo-feature breaks. Both happen, and a dropped feature fails at resolve time with a list of what is available, which is the easy case; an API change fails at compile time in `lib.rs`.
 5. Run `cargo audit` in this directory, by hand rather than in CI, as with govulncheck for the transports. These findings are known and accepted:
    - RUSTSEC-2023-0071 (`rsa`): a timing attack on decryption, while Arti only verifies RSA signatures.
-   - RUSTSEC-2024-0436 (`paste`) and RUSTSEC-2025-0141 (`bincode`): unmaintained.
-   - RUSTSEC-2026-0387 (`crypto-bigint` 0.5): listed in `Cargo.lock` but compiled into nothing.
-   - RUSTSEC-2026-0459 (bundled SQLite): needs crafted files in Arti's private state directory. Fixed once `tor-dirmgr` takes `rusqlite` 0.41.
+   - RUSTSEC-2024-0436 (`paste`), RUSTSEC-2025-0141 (`bincode`) and RUSTSEC-2026-0542 (`humantime`): unmaintained.
+   - RUSTSEC-2026-0387 (`crypto-bigint` 0.5) and RUSTSEC-2026-0543 (`chrono`): listed in `Cargo.lock` but compiled into nothing.
 
    Anything else goes upstream, and the update waits for a release that carries the fix.
 
@@ -85,13 +84,13 @@ Run the container build twice from clean and confirm `SHA256SUMS.android` does n
 
 **A cryptographic provider is chosen here.** rustls needs one and arti does not pick: `tor-rtcompat` takes rustls with no provider feature and requires the application to install one, or rustls panics inside `TorClient::builder`. `ring` rather than the `aws-lc-rs` upstream prefers, because aws-lc-rs needs cmake and libclang inside the container for three Android ABIs and two Apple slices, while ring builds with the NDK clang and is already in the graph under `rustls-webpki`. The hybrid post-quantum handshake aws-lc-rs would add is tracked separately. Both the cargo feature and an explicit `install_default` are set, because feature unification is something a later dependency change can undo silently.
 
-**`libc` is held at 0.2.189 in `Cargo.lock`.** `tor-memquota` needs `sysinfo` 0.38, whose Apple process code calls `proc_pidinfo`, which `libc` 0.2.191 declares for macOS only, so the iOS slices fail to compile. A `cargo update` that raises `libc` has to wait for a `sysinfo` that builds for iOS against it.
+**`libc` is held at 0.2.189 in `Cargo.lock`, and `mio` at 1.2.4, the last release that accepts it.** `tor-memquota` needs `sysinfo` 0.38, whose Apple process code calls `proc_pidinfo`, which `libc` 0.2.190 and later declare for macOS only, so the iOS slices fail to compile. A `cargo update` that raises either has to wait for a `sysinfo` that builds for iOS against the newer `libc`.
 
 **Panics are caught, not aborted.** Unwinding across an FFI boundary is undefined behavior, so every entry point runs inside `catch_panic`, which returns `AIRHOP_TOR_ERR_PANIC` and puts the message in the status summary. Aborting is the simpler way to be sound and the wrong trade: it takes the Bluetooth mesh, the wallet and the courier store with it, none of which depend on Tor.
 
 **The listener binds before bootstrap.** `start` returns only once the port is accepting, so a caller that gets `AIRHOP_TOR_OK` may dial immediately. This is also why neither platform needs to probe the port to find out whether it is up.
 
-**Failing closed is structural, not timed.** `arti_client` has no clearnet path, so a request made before a circuit exists fails instead of falling back. There is no window in which traffic could take a direct route because the circuit was not ready.
+**Failing closed is structural, not timed.** `arti_client` has no clearnet path, so a request made before a circuit exists fails instead of falling back.
 
 ## References
 

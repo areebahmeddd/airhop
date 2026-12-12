@@ -11,10 +11,10 @@ Read these before writing code:
 1. [`docs/design/VISION.md`](docs/design/VISION.md): what Airhop is and what it will never compromise on
 2. [`docs/spec/ARCHITECTURE.md`](docs/spec/ARCHITECTURE.md): the architecture decisions and why they were made
 3. [`docs/spec/PROTOCOLS.md`](docs/spec/PROTOCOLS.md): the wire format and the constants you must not break
-4. [`docs/dev/PROGRESS.md`](docs/dev/PROGRESS.md): what is done and what is next
+4. [`docs/dev/PROGRESS.md`](docs/dev/PROGRESS.md): what exists, how it is verified, and the accepted gaps
 5. [`AGENTS.md`](AGENTS.md): the rules, and where each part of the code lives
 
-If your change touches one subsystem, also read its skill in [`.github/skills/`](.github/skills/); `AGENTS.md` lists which covers what. Skipping this step causes rework.
+If your change touches one subsystem, also read its skill in [`.github/skills/`](.github/skills/); `AGENTS.md` lists which covers what.
 
 ## 2. Set Up
 
@@ -55,7 +55,7 @@ Each native README also gives its formatter. CI checks Kotlin with ktfmt and Swi
 
 ## 5. Review Agents
 
-`AGENTS.md` lists three review agents in `.github/agents/` and when each one runs: Architect for `src/core/` and native changes, Security Review for crypto, key storage, packet signing and device transfer, and Upstream Sync for a new bitchat release. Run the ones your change calls for and address what they flag before asking for review.
+Run the review agents [`AGENTS.md`](AGENTS.md#specialized-agents) calls for, and address what they flag before asking for review.
 
 ## 6. Sign Off Your Commits (DCO)
 

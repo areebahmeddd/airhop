@@ -16,6 +16,7 @@ import type { Packet } from "../wire/packet-codec";
 import {
   decodeBurstPacket,
   VoiceCodec,
+  type BurstPacket,
   type VoiceCodecId,
 } from "./voice-capture";
 
@@ -25,8 +26,8 @@ const JITTER_BUFFER_MS = 350;
 // A session is dropped if no new frame arrives within this window.
 //
 // This is the safety net under every burst that never says goodbye: a talker
-// who walks out of range, or whose END was lost on the way. Matches bitchat's
-// IDLE_TIMEOUT_MS / pttBurstEndTimeoutSeconds, both 3 s, so the same silence
+// who walks out of range, or whose END was lost on the way. bitchat's timeout
+// is 3 s on both clients too, so the same silence
 // resolves at the same moment on either client rather than leaving one of them
 // showing a talker the other has already given up on. Comfortably clear of the
 // 350 ms jitter buffer, so ordinary gaps never trip it.
@@ -36,12 +37,11 @@ const SESSION_TIMEOUT_MS = 3_000;
 // if packets arrive much faster than they are played back).
 const MAX_BUFFERED_FRAMES = 64;
 
-// Concurrent inbound bursts. Matches bitchat's pttMaxConcurrentAssemblies.
+// Concurrent inbound bursts, bitchat's limit.
 const MAX_CONCURRENT_SESSIONS = 8;
 
 // Total audio bytes one burst may deliver before it is cut off, and the rate it
-// may deliver them at. Matches bitchat's pttMaxBurstBytes and
-// pttInboundMaxBytesPerSecond.
+// may deliver them at, both bitchat's.
 //
 // The buffer cap above bounds MEMORY; these bound TIME. Without them a peer in
 // range can hold the floor indefinitely, streaming into whichever room the
@@ -52,8 +52,8 @@ const MAX_CONCURRENT_SESSIONS = 8;
 const MAX_BURST_BYTES = 384 * 1024;
 const MAX_BYTES_PER_SECOND = 6_000;
 
-// How long an END waits for DATA it counts but this side has not heard,
-// bitchat-ios's gapSkipSeconds. Each relay hop jitters every packet on its own,
+// How long an END waits for DATA it counts but this side has not heard, as
+// long as bitchat-ios waits. Each relay hop jitters every packet on its own,
 // so the last DATA and the END, sent in one tick, can swap places on a relayed
 // path; the straggler is tens of milliseconds behind, and one lost for good
 // costs only this wait.
@@ -90,10 +90,9 @@ export interface AudioPlaybackBackend {
   ): Promise<void>;
   // The burst finished on its own (END, the idle timeout, or a cap cutting it
   // off) and its last batch has been handed over: play out what is queued,
-  // then release the speaker. Matches bitchat's PTTBurstPlayer.finishAfterDrain.
+  // then release the speaker.
   finishSession(burstIDHex: string): void;
   // The burst was retracted: silence it at once, queued audio included.
-  // Matches bitchat's PTTBurstPlayer.stop.
   stopSession(burstIDHex: string): void;
 }
 
@@ -393,7 +392,7 @@ export class VoicePlayer {
   // So the first burst to produce audio keeps the speaker until it ends. The
   // others are still counted as talkers (the banner says how many), and their
   // voice notes still arrive afterwards, so nothing is lost; it is only not
-  // heard live. Matches bitchat's rule in PUSH-TO-TALK-DESIGN.md section 6.
+  // heard live. bitchat follows the same rule.
   private floorKey: string | null = null;
   // Bursts closed by END, CANCELED or a cap, oldest first (MAX_CLOSED_MEMORY).
   // A packet for one of these opens nothing. One for a burst whose END is still
@@ -409,17 +408,30 @@ export class VoicePlayer {
   }
 
   // Feed a raw VOICE_FRAME packet into the player.
+  //
+  // A group-scoped burst is refused here: it only ever travels sealed inside a
+  // member's Noise session, so one broadcast in the clear is either misbuilt or
+  // someone injecting audio into a group they cannot reach. bitchat-ios drops
+  // it on the public path too.
   handlePacket(packet: Packet, senderPeerID: string): void {
-    this.handleBurstPayload(packet.payload, senderPeerID);
+    const burst = decodeBurstPacket(packet.payload);
+    if (burst === null || burst.groupID !== undefined) return;
+    this.handleBurst(burst, senderPeerID);
   }
 
   // The same burst bytes, however they arrived: broadcast in a VOICE_FRAME
   // packet, or sealed inside a peer's Noise session as a DM. Everything from
   // here down is scope-agnostic, which is the point of the shared format.
+  //
+  // A group burst (`groupID` set) is accepted here as it is, so the caller has
+  // to have checked the roster and the thread first; see decodeBurstPacket.
   handleBurstPayload(payload: Uint8Array, senderPeerID: string): void {
     const burst = decodeBurstPacket(payload);
     if (!burst) return;
+    this.handleBurst(burst, senderPeerID);
+  }
 
+  private handleBurst(burst: BurstPacket, senderPeerID: string): void {
     const burstIDHex = bytesToHex(burst.burstID);
     const key = `${senderPeerID}:${burstIDHex}`;
     // Already closed: every remaining packet of this burst is dead to us,
@@ -480,8 +492,8 @@ export class VoicePlayer {
         // The one case that silences the speaker rather than letting it finish.
         // A retraction means the talker wants what they said thrown away, and
         // up to two seconds of it can still be queued in the audio pipeline;
-        // stopping the session there is what stops it being played. Matches
-        // bitchat's cancelAssembly, which calls stop() on the burst's player.
+        // stopping the session there is what stops it being played, as in
+        // bitchat.
         this.stopFloor(key, burstIDHex);
         break;
       }
@@ -497,10 +509,9 @@ export class VoicePlayer {
   ): VoiceSession {
     // Only so many bursts can be in flight at once. Every one holds a jitter
     // buffer, and only one of them can be making sound, so past this point a
-    // new burst buys nothing at the cost of memory. Matches bitchat's
-    // pttMaxConcurrentAssemblies. The oldest goes rather than refusing the new
-    // one: a talker who just started is likelier to be the one being listened
-    // to than one whose buffer has gone stale.
+    // new burst buys nothing at the cost of memory. The oldest goes rather than
+    // refusing the new one: a talker who just started is likelier to be the one
+    // being listened to than one whose buffer has gone stale.
     if (this.sessions.size >= MAX_CONCURRENT_SESSIONS) {
       const oldest = this.sessions.keys().next().value;
       if (oldest !== undefined) {

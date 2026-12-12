@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Xong",
   "common.continue": "Tiếp tục",
   "common.try_again": "Thử lại",
+  "common.camera_failed": "Không mở được camera",
   "common.add": "Thêm",
   "common.remove": "Gỡ",
   "common.delete": "Xóa",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Lọc cuộc trò chuyện",
   "chat.filter.all": "Tất cả",
   "chat.filter.unread": "Chưa đọc",
+  "chat.filter.groups": "Nhóm",
   "chat.filter.verified": "Đã xác minh",
   "chat.filter.nearby": "Ở gần",
   "chat.filter.private": "Riêng tư",
@@ -239,8 +241,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Vào thẻ Mạng lưới và chạm một nút mạng để bắt đầu tin nhắn riêng được mã hóa.",
   "chat.dm.contact_info": "Thông tin liên hệ",
+  "chat.group.info": "Thông tin nhóm",
   "chat.dm.pin": "Ghim cuộc trò chuyện",
   "chat.dm.unpin": "Bỏ ghim cuộc trò chuyện",
+  "chat.pin_limit": "Chỉ có thể ghim tối đa {max} cuộc trò chuyện",
+  "chat.pin_limit_body": "Bỏ ghim một cuộc trò chuyện để có chỗ.",
   "chat.dm.mute": "Tắt tiếng cuộc trò chuyện",
   "chat.dm.unmute": "Bật tiếng cuộc trò chuyện",
   "chat.dm.clear_body":
@@ -280,7 +285,7 @@ export const strings: Strings = {
   "chat.new.group": "Tạo một nhóm riêng tư",
   "chat.new.group_label": "Nhóm riêng tư",
   "chat.new.group_desc":
-    "Chọn từng người cụ thể. Tối đa 16. Chỉ chạy trên Bluetooth.",
+    "Chọn từng người cụ thể. Tối đa 64. Qua Bluetooth, và qua internet khi bật.",
   "chat.new.place": "Đến một nơi bằng geohash",
   "chat.new.place_label": "Đến một nơi",
   "chat.new.place_desc":
@@ -312,10 +317,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "Tới được thành viên qua Bluetooth và Internet.",
   "chat.join.reach_mesh": "Ở lại trong tầm Bluetooth.",
   "chat.join.contact_card":
-    "Một thẻ liên hệ. Thêm họ vào danh bạ của bạn và mở cuộc trò chuyện.",
+    "Một mã liên hệ. Thêm họ vào danh bạ của bạn và mở cuộc trò chuyện.",
   "chat.join.unverified": "Không xác minh được liên kết đó",
   "chat.join.unverified_body":
-    "Thẻ liên hệ không khớp với chính khóa của nó, nên nó không được thêm vào. Hãy nhờ họ gửi lại một thẻ mới.",
+    "Mã liên hệ không khớp với chính khóa của nó, nên nó không được thêm vào. Hãy nhờ họ gửi lại một mã mới.",
   "chat.join.paste": "Dán từ bảng nhớ tạm",
   "chat.join.join": "Tham gia",
   "chat.join.public_channel": "Kênh công khai {name}. Ai ở gần cũng đọc được.",
@@ -323,7 +328,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Tin nhắn riêng với {name}.",
   "chat.join.joined_as": "Đã tham gia với tên {name}",
   "chat.join.name_clash_body":
-    "Bạn đã ở trong một {name} khác rồi. Tên kênh chỉ là nhãn, nên lời mời này đã mở kênh riêng của nó, còn kênh bạn đang ở vẫn nguyên vẹn. Bạn có thể đổi tên cả hai từ phần thông tin kênh.",
+    "Bạn đã ở trong một {name} khác rồi. Tên kênh chỉ là nhãn, nên lời mời này đã mở kênh riêng của nó, còn kênh bạn đang ở vẫn nguyên vẹn.",
   "chat.join.paste_hint":
     "Liên kết Airhop bắt đầu bằng airhop://. Dán một liên kết vào đây, hoặc kiểm tra liên kết đã được điền sẵn khi bạn chạm vào.",
   "chat.join.key_note":
@@ -417,7 +422,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Đã gỡ bạn khỏi {name}",
   "chat.group.add_failed": "Không thêm được họ",
   "chat.group.add_failed_body":
-    "Không có gì thay đổi. Có thể hiện không liên lạc được với họ, hoặc nhóm đã đủ 16 người, hoặc bạn không phải người tạo nhóm.",
+    "Không có gì thay đổi. Có thể hiện không liên lạc được với họ, hoặc nhóm đã đủ 64 người, hoặc bạn không phải người tạo nhóm.",
   "chat.group.remove_failed": "Không gỡ được họ",
   "chat.group.remove_failed_body":
     "Không có gì thay đổi. Chỉ người tạo nhóm mới đổi được thành phần nhóm.",
@@ -425,9 +430,9 @@ export const strings: Strings = {
     "Rời {name}? Bạn đã tạo nhóm này, và chỉ người tạo mới thêm hoặc gỡ được thành viên, nên sau khi bạn rời sẽ không ai làm được việc đó nữa. Lịch sử của nhóm bị gỡ khỏi thiết bị này.",
   "chat.group.e2ee": "Mã hóa đầu cuối. Chỉ thành viên đọc được tin nhắn.",
   "chat.group.cap":
-    "Tối đa 16 người, do bạn chọn. Không có liên kết mời, nên không ai vào được nhờ được chuyển tiếp một liên kết.",
-  "chat.group.bluetooth":
-    "Chỉ Bluetooth. Thành viên ngoài tầm sẽ nhận tin nhắn khi họ quay lại.",
+    "Tối đa 64 người, do bạn chọn. Không có liên kết mời, nên không ai vào được nhờ được chuyển tiếp một liên kết.",
+  "chat.group.reach":
+    "Thành viên trong tầm Bluetooth nhận tin nhắn trực tiếp. Những người khác nhận qua internet khi bật, hoặc khi họ quay lại trong tầm.",
   "chat.group.members_label": "Thành viên",
   "chat.group.none_in_range":
     "Không có ai trong tầm. Thành viên phải ở gần khi bạn tạo nhóm.",
@@ -496,7 +501,7 @@ export const strings: Strings = {
     "Chia sẻ liên hệ của bạn để còn nói chuyện tiếp sau khi một trong hai đi nơi khác. Họ sẽ biết danh tính lâu dài của bạn.",
   "chat.geo.card_sent": "Đã chia sẻ · đang đợi của họ",
   "chat.thread.left_cell":
-    "Bạn đã rời khu vực này, nên họ không liên lạc được với bạn ở đây. Hãy trao đổi mã để nói chuyện tiếp ở bất cứ đâu.",
+    "Bạn đã rời khu vực này, nên họ không liên lạc được với bạn ở đây. Hãy trao đổi liên hệ để nói chuyện tiếp ở bất cứ đâu.",
   "chat.thread.no_route":
     "Hiện không liên lạc được với họ. Tin nhắn sẽ gửi khi có đường đi.",
   "chat.thread.empty": "Chưa có tin nhắn nào",
@@ -547,11 +552,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Nhắc tới {name}",
   "chat.thread.someone_talking": "{hold}. {name} đang nói.",
   "chat.thread.attach_note":
-    "Tệp chỉ gửi được trong tầm Bluetooth. Văn bản và thanh toán tới được các liên hệ trên Internet; tệp đính kèm thì không.",
+    "Video và tệp chỉ gửi được trong phạm vi Bluetooth. Ảnh và tin nhắn thoại cũng đến được danh bạ qua internet khi bạn đang trực tuyến.",
   "chat.thread.media_securing":
     "Đang thiết lập mã hóa với họ trước. Hãy thử lại sau giây lát.",
   "chat.thread.media_unsupported":
     "Ứng dụng của họ không nhận được ảnh hay tin nhắn thoại đã mã hóa, nên nội dung này không được gửi.",
+  "chat.thread.media_tor":
+    "Ảnh và tin nhắn thoại không thể gửi qua internet khi Tor đang bật.",
   "chat.thread.message_peer": "Nhắn tin cho {name}",
   "chat.thread.send": "Gửi tin nhắn",
   "chat.thread.group": "Nhóm",
@@ -580,6 +587,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Chạm hai lần rồi giữ để xem thêm tùy chọn",
   "chat.bubble.more_options": "Thêm tùy chọn",
   "chat.bubble.open_link": "Mở {link}",
+  "chat.bubble.link_confirm_body":
+    "Mở trong trình duyệt của bạn, bên ngoài Airhop. Trang web có thể thấy địa chỉ IP của bạn.",
+  "chat.bubble.link_confirm_open": "Mở",
   "chat.bubble.status_delivered": "Đã chuyển",
   "chat.bubble.status_read": "Đã đọc",
   "chat.bubble.failed_retry": "Gửi thất bại. Chạm để thử lại.",
@@ -604,6 +614,21 @@ export const strings: Strings = {
   "chat.action.forward": "Chuyển tiếp",
   "chat.action.select": "Chọn",
   "chat.select.cancel": "Hủy chọn",
+  "chat.action.reply": "Trả lời",
+  "chat.action.react": "Bày tỏ cảm xúc {emoji}",
+  "chat.reply.replying_to": "Đang trả lời {name}",
+  "chat.reply.cancel": "Hủy trả lời",
+  "chat.reply.a11y": "Trả lời {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Hiện tin nhắn được trích dẫn",
+  "chat.reaction.chip": "Cảm xúc {emoji}",
+  "chat.preview.reaction": "Đã bày tỏ cảm xúc {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "Được chia sẻ từ bitchat. Airhop không thể mở.",
+  "chat.remote_media.tap_load": "Chạm để tải",
+  "chat.remote_media.loading": "Đang tải…",
+  "chat.remote_media.failed": "Không tải được. Chạm để thử lại.",
+  "chat.remote_media.internet_off": "Internet đang tắt",
+  "chat.remote_media.tor_paused": "Tạm dừng khi Tor đang bật",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Máy ảnh",
@@ -717,6 +742,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Tới 5 giây",
   "chat.media.image": "Hình ảnh",
   "chat.media.tap_load_photo": "Chạm để tải ảnh",
+  "chat.media.tap_load_voice": "Chạm để tải tin nhắn thoại",
   "chat.media.open_document": "Mở {name}",
   "chat.media.document": "tài liệu",
   "chat.media.tap_load_video": "Chạm để tải video",
@@ -739,6 +765,12 @@ export const strings: Strings = {
     "Tệp đính kèm phát quảng bá thì được ký nhưng không được mã hóa, nên gửi một tệp như vậy vào kênh riêng tư sẽ để nó phơi ra rõ ràng trong khi văn bản ở đây vẫn được mã hóa.",
   "media.blocked.private_group":
     "Tệp đính kèm phát quảng bá thì được ký nhưng không được mã hóa, nên gửi một tệp như vậy vào nhóm riêng tư sẽ để nó phơi ra rõ ràng trong khi văn bản ở đây vẫn được mã hóa.",
+  "media.blocked.group_voice":
+    "Thoại trực tiếp đến được các thành viên nhóm trong phạm vi Bluetooth. Hiện không có ai trong nhóm này ở trong phạm vi. Tin nhắn thoại gửi vào nhóm cần có internet.",
+  "media.blocked.group_voice_tor":
+    "Thoại trực tiếp đến được các thành viên nhóm trong phạm vi Bluetooth. Hiện không có ai trong nhóm này ở trong phạm vi. Tin nhắn thoại không thể gửi qua internet khi Tor đang bật.",
+  "media.blocked.group_voice_off":
+    "Nói trong nhóm dùng thoại trực tiếp, hiện đang tắt. Hãy bật trong Cài đặt để đến được các thành viên trong phạm vi Bluetooth.",
   "media.blocked.location_channel":
     "Kênh vị trí tới được mọi người qua Internet, còn ảnh, tệp và tin nhắn thoại thì đi bằng Bluetooth, nên chúng sẽ chẳng bao giờ tới nơi.",
 
@@ -797,7 +829,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Micrô",
   "chat.live_video.no_sound": "Không có âm thanh",
   "chat.live_video.flip": "Đổi camera",
-  "chat.live_video.camera_failed": "Không mở được camera",
   "chat.live_video.camera_lost": "Camera đã dừng nên buổi phát đã kết thúc",
   "chat.live_video.failed": "Không thể phát trực tiếp",
   "chat.live_video.kept_here":
@@ -845,15 +876,13 @@ export const strings: Strings = {
     "Bạn đã lấy khoản thanh toán này về ví của mình, nên nó sẽ không được chuyển đi",
   "chat.info.about": "Giới thiệu",
   "chat.info.group_desc":
-    "Một nhóm riêng tư. Chỉ những thành viên do người tạo thêm vào mới đọc được, và nó chỉ chạy trên Bluetooth.",
+    "Một nhóm riêng tư. Chỉ thành viên mới đọc được, qua Bluetooth hay internet.",
   "chat.info.teleported_desc":
     "Một kênh vị trí công khai cho ô geohash này. Bất kỳ ai trong ô, dù dùng Airhop hay bitchat, đều dùng chung nó qua Internet. Bạn đến từ xa, không có mặt trực tiếp ở đây.",
   "chat.info.custom_desc":
     "Một kênh tùy chỉnh. Ai biết tên đều có thể tham gia từ bất kỳ thiết bị Airhop hay bitchat nào.",
   "chat.info.private_e2ee": "Riêng tư · mã hóa đầu cuối",
   "chat.info.public_plain": "Công khai · không mã hóa",
-  "chat.info.group_privacy":
-    "Chỉ những thành viên hiện bên dưới mới đọc được nhóm này. Tin nhắn ở lại trên Bluetooth, nên thành viên ngoài tầm sẽ nhận được khi họ quay lại.",
   "chat.info.teleport_privacy":
     "Một nơi bạn đến từ xa. Nó tới được mọi người trong ô này qua Internet, và không tới được ai trong tầm Bluetooth.",
   "chat.info.location_off_privacy":
@@ -921,7 +950,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "ID nút mạng",
   "chat.contact.rename": "Đổi tên",
   "chat.contact.rename_needs_contact":
-    "Bạn đổi tên được cho những người mà bạn giữ khóa của họ. Hãy trao đổi thẻ liên hệ trước, rồi cái tên này chỉ mình bạn thấy.",
+    "Bạn đổi tên được cho những người mà bạn giữ khóa của họ. Hãy trao đổi liên hệ trước, rồi cái tên này chỉ mình bạn thấy.",
   "chat.contact.rename_needs_keys":
     "Chưa có khóa cho liên hệ này. Hãy nhắn tin cho họ, hoặc quét mã của họ, rồi bạn có thể đặt cho họ một cái tên chỉ mình bạn thấy.",
   "chat.contact.renamed_by_you": "Tên bạn đặt cho họ",
@@ -956,8 +985,9 @@ export const strings: Strings = {
     "Mọi người đang có bản tin này sẽ được yêu cầu gỡ nó. Bạn không thể hoàn tác việc này.",
   "chat.notices.permanent": "Vĩnh viễn",
   "chat.notices.fades_soon": "sắp mờ đi",
-  "chat.notices.1_day": "1 ngày",
-  "chat.notices.3_days": "3 ngày",
+  "chat.notices.1_hour": "1 giờ",
+  "chat.notices.6_hours": "6 giờ",
+  "chat.notices.24_hours": "24 giờ",
   "chat.notices.7_days": "7 ngày",
   "chat.notices.fading": "đang mờ đi",
   "chat.notices.scope_geo": "Địa lý",
@@ -1049,11 +1079,8 @@ export const strings: Strings = {
     "Bluetooth đã tắt · mạng lưới chạy qua Wi-Fi",
   "mesh.banner.permission_needed": "Cần quyền Bluetooth",
   "mesh.banner.blocked": "Bluetooth bị chặn · hãy cho phép trong Cài đặt",
-  "mesh.banner.location_permission": "Cần vị trí để tìm nút mạng",
   "mesh.banner.advertising_unsupported":
     "Điện thoại này thấy được người khác nhưng không để bị tìm thấy",
-  "mesh.banner.location_off_android":
-    "Vị trí đã tắt · Android cần nó để tìm nút mạng",
   "mesh.banner.paused": "Mạng lưới tạm dừng · bạn đang vắng mặt",
   "mesh.banner.location_off":
     "Vị trí đã tắt · kênh vị trí chỉ tới được người ở gần",
@@ -1083,7 +1110,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Sửa",
   "mesh.banner.hint.resume": "Khởi động lại mạng lưới",
   "mesh.banner.hint.enable_bluetooth": "Yêu cầu Android bật Bluetooth",
-  "mesh.banner.hint.location_settings": "Mở phần cài đặt vị trí của hệ thống",
   "mesh.banner.hint.app_settings":
     "Mở phần quyền của Airhop trong cài đặt hệ thống",
   "mesh.banner.hint.battery_settings":
@@ -1102,8 +1128,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth đã tắt · không quét",
   "mesh.radar.permission_needed": "Cần quyền Bluetooth",
   "mesh.radar.blocked": "Bluetooth bị chặn",
-  "mesh.radar.location_permission": "Cần quyền vị trí",
-  "mesh.radar.location_off": "Vị trí đã tắt · không quét",
   "mesh.radar.hint_rings":
     "Các vòng thể hiện cường độ tín hiệu BLE, không phải khoảng cách",
   "mesh.radar.hint_checking": "Đang kiểm tra Bluetooth và các quyền",
@@ -1112,10 +1136,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Hãy cho phép Bluetooth để tìm ra nút mạng",
   "mesh.radar.hint_allow_settings":
     "Hãy cho phép Bluetooth trong Cài đặt để tìm ra nút mạng",
-  "mesh.radar.hint_location_permission":
-    "Android 11 trở về trước cần vị trí mới quét được qua Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android cần bật vị trí mới trả về kết quả quét Bluetooth",
   "mesh.radar.signal_strong": "Mạnh",
   "mesh.radar.signal_medium": "Vừa",
   "mesh.radar.signal_weak": "Yếu",
@@ -1150,14 +1170,10 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Gửi một tin nhắn riêng",
   "mesh.peer.message": "Tin nhắn",
   "mesh.peer.send_sats": "Gửi ecash",
-  "mesh.peer.amount_placeholder": "Số tiền tính bằng sat",
-  "mesh.peer.amount_first": "Gửi ecash, hãy nhập số tiền trước",
-  "mesh.peer.cancel_send": "Hủy gửi ecash",
   "mesh.peer.view_peer_online": "Xem nút mạng {name}, đang trực tuyến",
   "mesh.peer.view_relay_online":
     "Xem nút mạng {name}, đang trực tuyến, nút chuyển tiếp",
   "mesh.peer.last_seen_at": "Thấy lần cuối {ago}",
-  "mesh.peer.send_unit_amount": "Gửi {amount} {unit}",
   "mesh.peer.direct": "Kết nối trực tiếp",
   "mesh.peer.check_distance": "Đo khoảng cách",
   "mesh.peer.checking": "Đang đo",
@@ -1286,7 +1302,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Dán một token Cashu. Khi có mạng, nó được đổi ngay tại nhà đúc; khi ngoại tuyến, nó được lưu lại và tự động xác nhận với nhà đúc khi bạn có mạng trở lại.",
   "wallet.receive.scan": "Quét một mã QR ecash",
-  "wallet.receive.scan_short": "Quét QR",
   "wallet.receive.receiving": "Đang nhận…",
   "wallet.receive.paste": "Dán từ bảng nhớ tạm",
   "wallet.receive.trust_mint_body":
@@ -1303,7 +1318,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Hãy nhập một npub1… hoặc một khóa công khai Nostr dạng hex 64 ký tự.",
   "wallet.zap.sent": "Đã gửi Nutzap",
-  "wallet.zap.failed": "Zap thất bại",
   "wallet.zap.body":
     "Nếu họ công bố thông tin nutzap NIP-61, khoản ecash sẽ bị khóa vào khóa của họ nên không ai khác tiêu được, và cũng không lấy lại được. Nếu không, nó đi dưới dạng một token có thể thu hồi. Bạn sẽ được báo là trường hợp nào đã xảy ra.",
   "wallet.zap.contact": "Zap {name}",
@@ -1915,9 +1929,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Quay lại",
-  "settings.coming_soon": "Sắp có",
   "settings.opens_externally": "{label}, mở bên ngoài ứng dụng",
-  "settings.peer_id": "ID nút mạng",
   "settings.share_peer_id": "Chia sẻ ID nút mạng của bạn",
   "settings.share_id_short": "Chia sẻ ID",
   "settings.share_app": "Chia sẻ ứng dụng Airhop",
@@ -1959,7 +1971,6 @@ export const strings: Strings = {
   "settings.group.internet": "Internet",
   "settings.group.nearby": "Ở gần",
   "settings.group.sync": "Đồng bộ",
-  "settings.group.features": "Tính năng",
   "settings.group.messages": "Tin nhắn",
   "settings.group.local": "Nội bộ",
   "settings.group.media": "Phương tiện",
@@ -2025,8 +2036,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Hoàn tác gửi",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "Ví",
   "settings.general.undo_a11y": "Hoàn tác gửi: {value}",
   "settings.general.quality_a11y": "Đặt chất lượng tải lên thành {value}",
   "settings.general.undo_desc":
@@ -2045,14 +2054,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "Cân bằng giữa chi tiết và tốc độ",
   "settings.general.quality_high": "Cao",
   "settings.general.quality_high_desc": "Giữ được nhiều chi tiết nhất",
-  "settings.general.feature_wallet_desc":
-    "Gửi ecash Cashu ngang hàng qua mạng lưới",
-  "settings.general.feature_wallet_a11y": "Ví (luôn bật)",
-  "settings.general.feature_ai_desc":
-    "Trợ lý riêng tư chạy ngay trên máy, không gọi mạng",
-  "settings.general.feature_feeds": "Bảng tin",
-  "settings.general.feature_feeds_desc":
-    "Đọc và đăng lên bảng tin Bluesky và Mastodon",
   "settings.general.show_media": "Tự động hiện phương tiện",
   "settings.general.show_media_desc":
     "Ảnh và video hiện ngay trong cuộc trò chuyện, hoặc phải chạm mới hiện",

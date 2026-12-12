@@ -40,7 +40,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock, RwLock};
 
 use arti_client::config::TorClientConfigBuilder;
-use arti_client::{DormantMode, IsolationToken, TorClient};
+use arti_client::{DormantMode, ErrorKind, HasKind, IsolationToken, TorClient};
 use futures::StreamExt;
 use tokio::net::TcpListener;
 use tokio::runtime::Runtime;
@@ -239,6 +239,9 @@ fn state() -> &'static Mutex<Option<Running>> {
 fn install_crypto_provider() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
+        // Deprecated upstream for lacking a post-quantum key exchange, a
+        // trade Cargo.toml makes knowingly when it picks ring.
+        #[allow(deprecated)]
         let _already_installed = rustls::crypto::ring::default_provider().install_default();
     });
 }
@@ -320,7 +323,7 @@ pub fn start(
         Err(_) => return AIRHOP_TOR_ERR_RUNTIME,
     };
 
-    let mut config_builder = TorClientConfigBuilder::from_directories(state_dir, cache_dir);
+    let mut config_builder = TorClientConfigBuilder::from_directories(&state_dir, cache_dir);
     // Before the runtime is spent on anything: a bad line is the caller's to fix
     // and there is nothing to tear down yet.
     let bridged = match bridges::apply(&mut config_builder, bridge_lines, transport_ports) {
@@ -383,6 +386,13 @@ pub fn start(
     let bootstrapping = client.clone();
     runtime.spawn(async move {
         if let Err(e) = bootstrapping.bootstrap().await {
+            // A state file that does not parse (an interrupted write can leave
+            // it empty) fails this client and every later one, until a panic
+            // wipe. Clearing it costs the chosen guards: this client stays
+            // failed, but the next start, from a toggle or a relaunch, is clean.
+            if e.kind() == ErrorKind::PersistentStateCorrupted {
+                let _ = std::fs::remove_dir_all(&state_dir);
+            }
             update_status(|s| {
                 if !s.running {
                     return;
@@ -591,6 +601,37 @@ mod test {
         assert_eq!(stop(), AIRHOP_TOR_OK);
         assert!(!status().running);
         assert_eq!(set_dormant(false), AIRHOP_TOR_ERR_NOT_RUNNING);
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// An empty guards file, as an interrupted write leaves it. Arti reads
+    /// state at the first bootstrap, before any network, so this runs offline.
+    #[test]
+    fn a_corrupt_state_file_is_cleared_for_the_next_start() {
+        let _serial = test_lock();
+        let dir = std::env::temp_dir().join(format!(
+            "airhop-tor-test-{}-{:?}",
+            std::process::id(),
+            std::thread::current().id()
+        ));
+        let _ = std::fs::remove_dir_all(&dir);
+        let path = dir.to_str().expect("temp dir is not UTF-8");
+
+        // Arti's own layout: FsStateMgr keeps its files in `state/` under the
+        // configured state directory.
+        let files = dir.join("state").join("state");
+        create_private_dir(&files).expect("state dir");
+        let guards = files.join("guards.json");
+        std::fs::write(&guards, "").expect("guards file");
+
+        assert_eq!(start(path, 0, "", TransportPorts::default()), AIRHOP_TOR_OK);
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
+        while guards.exists() && std::time::Instant::now() < deadline {
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+        assert!(!guards.exists(), "the corrupt file must not survive");
+        assert_eq!(stop(), AIRHOP_TOR_OK);
 
         let _ = std::fs::remove_dir_all(&dir);
     }

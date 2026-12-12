@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "홈으로 돌아가기",
   "common.last_updated": "마지막 업데이트: {date}",
+  "common.swipe": "밀어서 살펴보기",
 
   "nav.aria": "주요 탐색",
   "nav.home": "Airhop 홈",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "아키텍처",
-  "footer.link.blogs": "블로그",
+  "footer.link.brand": "브랜드 키트",
   "footer.link.faq": "자주 묻는 질문",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -63,22 +64,19 @@ const strings: Strings = {
   "home.about.link.mesh": "Bluetooth Low Energy 메시",
   "home.about.link.wire_protocol": "전송 프로토콜",
   "home.about.body.built":
-    "Airhop은 {mesh}를 통해 기기 간에 사적으로 메시지를 주고받기 위한 iOS·Android용 오픈소스 앱입니다. {bitchat}의 기반 위에 세워졌고, 그 {wire_protocol}과 보안 모델을 다시 사용한 뒤 오프라인 {ecash} 결제와 오프라인 AI로 확장했습니다. 인터넷 연결이 전혀 없어도 작동하며, 메시지는 주변 기기를 거쳐 자동으로 전달됩니다 (실내에서는 홉당 대략 30~50미터, 야외에서는 더 멀리). 최대 7홉입니다.",
+    "Airhop은 {mesh}를 통해 기기 간에 사적으로 메시지를 주고받기 위한 iOS·Android용 오픈소스 앱입니다. {bitchat}의 기반 위에 세워졌고, 그 {wire_protocol}과 보안 모델을 다시 사용합니다. 인터넷 연결이 전혀 없어도 작동하며, 메시지는 주변 기기를 거쳐 자동으로 전달됩니다 (실내에서는 홉당 대략 30~50미터, 야외에서는 더 멀리). 최대 7홉입니다.",
   "home.about.body.identity":
-    "당신의 신원은 기기에서 생성되어 {ios_keychain} 또는 {android_keystore}에 저장되는 {ed25519} 키 쌍입니다. 계정도 가입도 없고 서버에 닿는 것도 없습니다. 즉 삭제하면 당신으로 이어지는 흔적이 남지 않는 일회용 앱처럼 쓸 수 있습니다.",
+    "당신의 신원은 기기에서 생성되어 {ios_keychain} 또는 {android_keystore}에 저장되는 {ed25519} 키 쌍입니다. 계정도 가입도 없고 서버에 닿는 것도 없습니다. 즉 앱을 삭제하면 당신으로 이어지는 흔적이 남지 않습니다.",
   "home.about.body.crypto":
-    "모든 세션은 인증된 핸드셰이크에 {noise} 프로토콜을 사용합니다. Airhop 휴대폰 간의 실시간 다이렉트 메시지는 {ratchet} 알고리즘을 사용하므로, 나중에 키가 유출되더라도 이미 보낸 메시지는 열 수 없습니다. 긴급 삭제는 모든 키와 메시지를 몇 초 만에 파기합니다.",
+    "모든 세션은 인증된 핸드셰이크에 {noise} 프로토콜을 사용합니다. 실시간 다이렉트 메시지는 {ratchet} 알고리즘을 사용하므로, 나중에 키가 유출되더라도 이미 보낸 메시지는 열 수 없습니다. 긴급 삭제는 모든 키와 메시지를 몇 초 만에 파기합니다.",
   "home.about.body.internet":
     "당신과 상대가 Bluetooth 범위를 벗어나면 {nostr} 릴레이가 인터넷을 통한 다리 역할을 하며, {nip17} 형식으로 감싼 다이렉트 메시지를 사용합니다. 그래서 둘 다 온라인이면 메시는 전 세계로 넓어집니다. {tor} 지원은 iOS와 Android 모두에서 {arti}로 제공되며, Tor를 차단하는 네트워크를 위한 {obfs4}, {snowflake}와 {webtunnel} 브리지도 있습니다.",
   "home.about.optional.title": "Airhop에는 직접 켤 수 있는 선택 기능이 있습니다:",
   "home.about.optional.payments.label": "오프라인 결제:",
   "home.about.optional.payments.body":
-    "{cashu} 프로토콜을 사용해 메시 위에서 결제를 주고받습니다 (Bitcoin만 지원).",
-  "home.about.optional.ai.label": "오프라인 AI:",
-  "home.about.optional.ai.body":
-    "중요한 질문에 답할 수 있는, 기기에서 도는 작은 AI 도우미. 모든 처리와 데이터가 기기 안에 머뭅니다.",
+    "{cashu} {ecash} 프로토콜을 사용해 메시 위에서 결제를 주고받습니다.",
   "home.about.body.compatible":
-    "Airhop은 프로토콜 수준에서 bitchat과 호환됩니다. 같은 메시에 있는 Airhop 기기와 bitchat 기기는 자동으로 서로를 찾고, 아무 설정 없이 메시지와 다이렉트 메시지를 주고받을 수 있습니다.",
+    "Airhop은 프로토콜 수준에서 bitchat과 호환됩니다. 같은 메시에 있는 Airhop 기기와 bitchat 기기는 자동으로 서로를 찾고, 아무 설정 없이 메시지를 주고받을 수 있습니다.",
 
   "home.situations.eyebrow": "필요해지는 순간",
   "home.situations.title": "네트워크가 멈추는 날을 위해.",
@@ -138,7 +136,6 @@ const strings: Strings = {
   "home.how.reach.title": "더 멀리",
   "home.how.reach.line":
     "인터넷이 있으면 Nostr 릴레이가 같은 대화를 더 멀리 나릅니다. 원한다면 Tor를 거쳐서.",
-  "home.how.swipe": "밀어서 살펴보기",
   "home.how.diagram": "BLE 메시 · 로컬 기기 간 네트워크",
   "home.how.legend.node": "BLE 메시 노드 (오프라인)",
   "home.how.legend.relay": "다중 홉 전달 (Noise XX 암호화)",
@@ -162,12 +159,14 @@ const strings: Strings = {
   "home.features.messaging.location.name": "위치 채널",
   "home.features.messaging.location.line": "장소에 묶인 방. 한 블록에서 한 지역까지.",
   "home.features.messaging.groups.name": "비공개 채널과 그룹",
-  "home.features.messaging.groups.line": "방 초대 링크, 또는 최대 16명의 서명된 명단.",
+  "home.features.messaging.groups.line": "방 초대 링크, 또는 최대 64명의 서명된 명단.",
   "home.features.messaging.board.name": "게시판",
   "home.features.messaging.board.line": "한 지역에 최대 7일 동안 붙어 있는 공지.",
   "home.features.messaging.voice.name": "실시간 음성과 영상",
   "home.features.messaging.voice.line":
     "마이크를 눌러 말하거나 카메라로 라이브를 켜세요. 범위 안의 누구에게나 닿습니다.",
+  "home.features.messaging.ring.name": "벨 울리기",
+  "home.features.messaging.ring.line": "가까운 연락처의 휴대폰 벨을 울려 메시지를 확인하게 합니다.",
   "home.features.messaging.notes.name": "음성 메모",
   "home.features.messaging.notes.line": "녹음된 음성. 길 안내를 입력하는 것보다 빠릅니다.",
   "home.features.messaging.files.name": "사진, 영상, 파일",
@@ -200,7 +199,7 @@ const strings: Strings = {
   "home.features.networking.hops.name": "멀티홉 중계",
   "home.features.networking.hops.line": "휴대폰마다 메시지를 넘겨 최대 7홉까지.",
   "home.features.networking.bridge.name": "메시 브리지",
-  "home.features.networking.bridge.line": "공개 대화를 범위 밖에 있는 가까운 무리와 잇습니다.",
+  "home.features.networking.bridge.line": "공개 대화를 인터넷을 통해 범위 밖의 무리와 잇습니다.",
   "home.features.networking.wifi.name": "Wi-Fi 고속 경로",
   "home.features.networking.wifi.line": "Android끼리 또는 iPhone끼리는 더 빠르게 주고받습니다.",
   "home.features.networking.bitchat.name": "bitchat 호환",
@@ -227,10 +226,11 @@ const strings: Strings = {
   "home.features.optional.cashu.line": "어느 휴대폰도 온라인이 아닌 채로 옆 사람에게 지불합니다.",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "Lightning 네트워크로 bitcoin을 충전하거나 인출합니다.",
-  "home.features.optional.ai.name": "로컬 AI",
-  "home.features.optional.ai.line": "기기에서 답합니다. 휴대폰을 벗어나는 것은 없습니다.",
-  "home.features.optional.social.name": "소셜 브리지",
-  "home.features.optional.social.line": "같은 신원으로 Bluesky와 Mastodon에.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Nostr 연락처에게 지불하며, 그 사람의 키로 잠가 그 사람만 쓸 수 있게 합니다.",
+  "home.features.optional.recovery.name": "지갑 복구",
+  "home.features.optional.recovery.line": "단어 열두 개로 새 휴대폰에서 잔액을 다시 만듭니다.",
 
   "home.compare.eyebrow": "비교하면",
   "home.compare.title": "오프라인에서, 추가 장비 없이, 열린 채로.",
@@ -300,10 +300,6 @@ const strings: Strings = {
   "page.faq.contact":
     "여기서 답을 찾지 못한 질문은 {email}로 보내거나 {github}에서 토론을 열어 물어보세요.",
 
-  "page.blogs.eyebrow": "블로그",
-  "page.blogs.title": "곧 제공",
-  "page.blogs.body": "메시 네트워크, 프라이버시, 오프라인 우선 소프트웨어에 대한 글.",
-
   "page.brand.eyebrow": "브랜드",
   "page.brand.title": "브랜드 키트",
   "page.brand.meta":
@@ -326,20 +322,16 @@ const strings: Strings = {
 
   "seo.architecture.title": "아키텍처 — Airhop",
   "seo.architecture.description":
-    "Airhop의 작동 방식을 위에서 아래까지: 신원, 전송 방식 선택, Bluetooth 메시, 암호화, 인터넷 계층, Tor, 오프라인 ecash, 기기 내 AI, 그리고 bitchat 호환 전송 형식.",
+    "Airhop의 작동 방식을 위에서 아래까지: 신원, 전송 방식 선택, Bluetooth 메시, 암호화, 인터넷 계층, Tor, 오프라인 ecash, 그리고 bitchat 호환 전송 형식.",
   "seo.architecture.breadcrumb": "아키텍처",
   "seo.architecture.headline": "Airhop 아키텍처",
   "seo.architecture.summary":
-    "Airhop의 완전한 기술 해설: 신원, 전송 방식, Bluetooth 메시, 암호화, Nostr 인터넷 계층, Tor, Cashu 지갑, 기기 내 AI 도우미, 전송 형식.",
+    "Airhop의 완전한 기술 해설: 신원, 전송 방식, Bluetooth 메시, 암호화, Nostr 인터넷 계층, Tor, Cashu 지갑, 전송 형식.",
 
   "seo.faq.title": "자주 묻는 질문 — Airhop",
   "seo.faq.description":
     "Airhop의 Bluetooth 메시 메시징, 암호화, 오프라인 결제, Nostr 인터넷 계층, bitchat 호환성에 대한 답변.",
   "seo.faq.breadcrumb": "자주 묻는 질문",
-
-  "seo.blogs.title": "블로그 — Airhop",
-  "seo.blogs.description": "메시 네트워크, 프라이버시, 오프라인 우선 소프트웨어에 대한 글.",
-  "seo.blogs.breadcrumb": "블로그",
 
   "seo.brand.title": "브랜드 키트 — Airhop",
   "seo.brand.description":

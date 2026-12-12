@@ -19,7 +19,9 @@ import {
   formatPercent,
   formatTokenSummary,
   formatUnitAmount,
+  parseUnitAmount,
   parseWholeNumber,
+  takesDecimals,
   unitLabel,
 } from "../format";
 
@@ -330,6 +332,34 @@ describe("formatUnitAmount and amountParts", () => {
   it("labels a unit shown apart from its amount the same way", () => {
     expect(unitLabel("sat")).toBe("sat");
     expect(unitLabel("usd")).toBe("USD");
+  });
+});
+
+// A currency is typed as it is shown, so 5 in a USD wallet is five dollars,
+// never five cents.
+describe("parseUnitAmount", () => {
+  it("reads a currency in major units", () => {
+    expect(parseUnitAmount("5", "usd")).toBe(500);
+    expect(parseUnitAmount("1.50", "usd")).toBe(150);
+    expect(parseUnitAmount("1,5", "eur")).toBe(150);
+    expect(parseUnitAmount(".25", "usd")).toBe(25);
+    expect(parseUnitAmount("\u0661\u066B\u0665", "usd")).toBe(150);
+  });
+
+  it("refuses what it would have to round or guess", () => {
+    expect(parseUnitAmount("1.505", "usd")).toBeNull();
+    expect(parseUnitAmount("1,000.00", "usd")).toBeNull();
+    expect(parseUnitAmount("0.00", "usd")).toBeNull();
+    expect(parseUnitAmount(".", "usd")).toBeNull();
+  });
+
+  it("keeps sats, and a currency without cents, whole", () => {
+    expect(parseUnitAmount("21", "sat")).toBe(21);
+    expect(parseUnitAmount("1.5", "sat")).toBeNull();
+    expect(parseUnitAmount("500", "jpy")).toBe(500);
+    expect(takesDecimals("usd")).toBe(true);
+    expect(takesDecimals("jpy")).toBe(false);
+    expect(takesDecimals("sat")).toBe(false);
   });
 });
 

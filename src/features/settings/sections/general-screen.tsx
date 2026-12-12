@@ -1,8 +1,7 @@
 // General sub-screen: the preferences that answer to taste rather than to a
 // domain. Every other section owns a subject (privacy, network, storage, help)
 // and its rows are about that subject; these are about how you like the app to
-// behave. Features first, then messages, then media, with reset kept apart at
-// the bottom.
+// behave. Messages first, then media, with reset kept apart at the bottom.
 //
 // The media rows are here rather than under Storage & Data, where WhatsApp and
 // Signal keep theirs: theirs gate downloads and bandwidth, and these save no
@@ -15,11 +14,7 @@ import {
   type TranslationKey,
   type Translator,
 } from "@i18n";
-import {
-  Feather,
-  type FeatherIconName,
-} from "@react-native-vector-icons/feather/static";
-import { MaterialDesignIcons } from "@react-native-vector-icons/material-design-icons/static";
+import { Feather } from "@react-native-vector-icons/feather/static";
 import { syncAutoStartOnBoot } from "@services/boot-sync";
 import { sweepMediaNow } from "@services/media-retention";
 import { sweepMessagesNow } from "@services/message-retention";
@@ -173,35 +168,6 @@ const KEPT_BY_RESET = [
   "backgroundLimitsAcknowledged",
 ] as const;
 
-// The unshipped features. Each row states what it will do rather than linking
-// out or staying silent about it, so the answer to "can Airhop do X" is on a
-// screen instead of only in a changelog.
-type FeatureKey = "ai" | "feeds";
-
-const FEATURES: {
-  key: FeatureKey;
-  // A key even for a product name: several languages will want to translate
-  // "Feeds", and none should be forced to.
-  labelKey: TranslationKey;
-  // Unused for "ai": that row renders a robot glyph from
-  // MaterialDesignIcons instead, which Feather has no equivalent for.
-  icon: FeatherIconName;
-  descriptionKey: TranslationKey;
-}[] = [
-  {
-    key: "ai",
-    labelKey: "settings.general.feature_ai",
-    icon: "cpu",
-    descriptionKey: "settings.general.feature_ai_desc",
-  },
-  {
-    key: "feeds",
-    labelKey: "settings.general.feature_feeds",
-    icon: "rss",
-    descriptionKey: "settings.general.feature_feeds_desc",
-  },
-];
-
 export default function GeneralScreen({ onBack }: Props): React.JSX.Element {
   const Colors = useThemeColors();
   const T = useT();
@@ -283,52 +249,6 @@ export default function GeneralScreen({ onBack }: Props): React.JSX.Element {
     <View style={styles.container}>
       <SubHeader title={T("settings.section.general")} onBack={onBack} />
       <SettingsScroll>
-        {/* Wallet's switch is locked on: the tab is part of what Airhop is,
-            not something to switch off. */}
-        <View style={styles.section}>
-          <UpperText style={styles.sectionTitle}>
-            {T("settings.group.features")}
-          </UpperText>
-          <View style={styles.settingsGroup}>
-            <SettingRow
-              icon="credit-card"
-              label={T("settings.general.feature_wallet")}
-              description={T("settings.general.feature_wallet_desc")}
-              control={
-                <SettingSwitch
-                  value
-                  disabled
-                  accessibilityLabel={T("settings.general.feature_wallet_a11y")}
-                />
-              }
-            />
-            {FEATURES.map((feature) => (
-              <React.Fragment key={feature.key}>
-                <GroupDivider />
-                <SettingRow
-                  icon={feature.key === "ai" ? undefined : feature.icon}
-                  iconOverride={
-                    feature.key === "ai" ? (
-                      <MaterialDesignIcons
-                        name="robot-outline"
-                        size={18}
-                        color={Colors.textSecondary}
-                      />
-                    ) : undefined
-                  }
-                  label={T(feature.labelKey)}
-                  description={T(feature.descriptionKey)}
-                  control={
-                    <Text style={styles.comingSoon}>
-                      {T("settings.coming_soon")}
-                    </Text>
-                  }
-                />
-              </React.Fragment>
-            ))}
-          </View>
-        </View>
-
         <View style={styles.section}>
           <UpperText style={styles.sectionTitle}>
             {T("settings.group.messages")}
@@ -419,8 +339,10 @@ export default function GeneralScreen({ onBack }: Props): React.JSX.Element {
               onPress={() => setShowRetentionSheet(true)}
             />
             <GroupDivider />
-            {/* Not a download switch: media arrives as one packet and is on
-                disk already. This only decides whether it waits behind a tap. */}
+            {/* Media from the mesh is on disk already, so this decides only
+                whether it waits behind a tap. A file on a Blossom server is
+                fetched on sight only with this on, and only from a verified
+                contact or a group. */}
             <SettingRow
               id="show-media"
               icon="eye"

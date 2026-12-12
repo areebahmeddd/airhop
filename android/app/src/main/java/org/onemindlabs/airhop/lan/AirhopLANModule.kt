@@ -523,8 +523,8 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
                     override fun onReceive(context: Context?, intent: Intent?) =
                         reportAvailability()
                 }
-            // Named rather than referenced: the constant is on TetheringManager
-            // (API 30) and ConnectivityManager's copy is hidden.
+            // Named rather than referenced: TetheringManager, which holds the
+            // constant, is a system API, and ConnectivityManager's copy is hidden.
             val filter = IntentFilter("android.net.conn.TETHER_STATE_CHANGED")
             try {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

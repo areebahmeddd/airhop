@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Hiverina any an-tokonana",
   "common.last_updated": "Nohavaozina farany: {date}",
+  "common.swipe": "sivano mba hijery",
 
   "nav.aria": "Fototra",
   "nav.home": "Tokonan'ny Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Rafitra",
-  "footer.link.blogs": "Bilaogy",
+  "footer.link.brand": "Fitaovan'ny marika",
   "footer.link.faq": "Fanontaniana matetika",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -64,22 +65,19 @@ const strings: Strings = {
   "home.about.link.mesh": "harato Bluetooth Low Energy",
   "home.about.link.wire_protocol": "fitsipiky ny fampitana",
   "home.about.body.built":
-    "Rindranasa misokatra ho an'ny iOS sy Android ny Airhop, natao ho an'ny hafatra manokana teboka mankamin'ny teboka amin'ny {mesh}. Naorina ambonin'ny fototry ny {bitchat} izy, mampiasa indray ny {wire_protocol} sy ny lamina fiarovany, avy eo manitatra izany amin'ny fandoavam-bola {ecash} tsy misy Internet sy ny AI tsy misy Internet. Mandeha tsy misy Internet mihitsy izy, ary mifampita ho azy amin'ny fitaovana akaiky ny hafatra (30 ka hatramin'ny 50 metatra eo ho eo isaky ny dingana ao anaty trano, lavitra kokoa any ivelany), hatramin'ny dingana 7.",
+    "Rindranasa misokatra ho an'ny iOS sy Android ny Airhop, natao ho an'ny hafatra manokana teboka mankamin'ny teboka amin'ny {mesh}. Naorina ambonin'ny fototry ny {bitchat} izy, mampiasa indray ny {wire_protocol} sy ny lamina fiarovany. Mandeha tsy misy Internet mihitsy izy, ary mifampita ho azy amin'ny fitaovana akaiky ny hafatra (30 ka hatramin'ny 50 metatra eo ho eo isaky ny dingana ao anaty trano, lavitra kokoa any ivelany), hatramin'ny dingana 7.",
   "home.about.body.identity":
-    "Mpiara-dakile {ed25519} noforonina teo amin'ny fitaovanao ary tehirizina ao amin'ny {ios_keychain} na {android_keystore} no maha-ianao anao. Tsy misy kaonty, tsy misy fisoratana anarana, ary tsy misy mikasika mpizara na dia iray aza, ka azo ampiasaina ho rindranasa vonjimaika tsy mamela na inona na inona mitondra any aminao rehefa voafafa.",
+    "Mpiara-dakile {ed25519} noforonina teo amin'ny fitaovanao ary tehirizina ao amin'ny {ios_keychain} na {android_keystore} no maha-ianao anao. Tsy misy kaonty, tsy misy fisoratana anarana, ary tsy misy mikasika mpizara na dia iray aza, ka rehefa voafafa ny rindranasa dia tsy misy na inona na inona mitondra any aminao.",
   "home.about.body.crypto":
-    "Mampiasa ny fitsipika {noise} ho an'ny fifampifankahafantarana voamarina ny fivoriana tsirairay. Ny hafatra manokana an-tsehatra eo amin'ny finday Airhop dia mampiasa ny algoritma {ratchet}, ka na dia mivoaka aza ny lakile iray any aoriana, dia tsy afaka manokatra ny hafatra efa nalefa izany. Mandrava ny lakile sy ny hafatra rehetra ao anatin'ny segondra vitsy ny famafana maika.",
+    "Mampiasa ny fitsipika {noise} ho an'ny fifampifankahafantarana voamarina ny fivoriana tsirairay. Ny hafatra manokana an-tsehatra dia mampiasa ny algoritma {ratchet}, ka na dia mivoaka aza ny lakile iray any aoriana, dia tsy afaka manokatra ny hafatra efa nalefa izany. Mandrava ny lakile sy ny hafatra rehetra ao anatin'ny segondra vitsy ny famafana maika.",
   "home.about.body.internet":
     "Rehefa lavitra ny fetran'ny Bluetooth ianao sy ny fifandraisanao, dia manjary tetezana amin'ny Internet ny mpanelanelana {nostr}, mampiasa hafatra mivantana voafono araka ny endrika {nip17}, ka miitatra manerantany ny harato rehefa samy an-tserasera ianareo. Misy ny fanohanana ny {tor} amin'ny iOS sy Android, amin'ny {arti}, misy tetezana {obfs4}, {snowflake} sy {webtunnel} ho an’ny tambajotra manakana ny Tor.",
   "home.about.optional.title": "Manana fiasa safidy azonao alefa ny Airhop:",
   "home.about.optional.payments.label": "Fandoavam-bola tsy misy Internet:",
   "home.about.optional.payments.body":
-    "Mandefa sy mandray fandoavam-bola amin'ny harato amin'ny fitsipika {cashu} (Bitcoin ihany).",
-  "home.about.optional.ai.label": "AI tsy misy Internet:",
-  "home.about.optional.ai.body":
-    "Mpanampy AI kely eo amin'ny fitaovana afaka mamaly fanontaniana manan-danja. Mijanona eo amin'ny fitaovanao ny fikarakarana sy ny angona rehetra.",
+    "Mandefa sy mandray fandoavam-bola amin'ny harato amin'ny fitsipika {cashu} {ecash}.",
   "home.about.body.compatible":
-    "Mifanaraka amin'ny bitchat eo amin'ny fampitana ny Airhop. Ny fitaovana misy Airhop sy ny misy bitchat eo amin'ny harato iray dia mifankahita ho azy ary afaka mifanakalo hafatra sy hafatra mivantana tsy mila fandrindrana.",
+    "Mifanaraka amin'ny bitchat eo amin'ny fampitana ny Airhop. Ny fitaovana misy Airhop sy ny misy bitchat eo amin'ny harato iray dia mifankahita ho azy ary afaka mifanakalo hafatra tsy mila fandrindrana.",
 
   "home.situations.eyebrow": "Rehefa ilainao",
   "home.situations.title": "Ho an'ny andro hidonan'ny tambajotra.",
@@ -143,7 +141,6 @@ const strings: Strings = {
   "home.how.reach.title": "Mahatratra lavitra kokoa",
   "home.how.reach.line":
     "Rehefa misy Internet, dia entin'ny mpanelanelana Nostr lavitra kokoa io resaka io, azo alefa amin'ny Tor raha tiana.",
-  "home.how.swipe": "sivano mba hijery",
   "home.how.diagram": "Harato BLE · tambajotra teboka mankamin'ny teboka eo an-toerana",
   "home.how.legend.node": "Teboka harato BLE (tsy misy Internet)",
   "home.how.legend.relay": "Fampitana dingana maro (voafono amin'ny Noise XX)",
@@ -171,12 +168,15 @@ const strings: Strings = {
     "Efi-trano mifamatotra amin'ny toerana, hatramin'ny bloka ka hatramin'ny faritra.",
   "home.features.messaging.groups.name": "Fantsona sy vondrona manokana",
   "home.features.messaging.groups.line":
-    "Rohy fanasana ho an'ny efitrano, na lisitra voasonia hatramin'ny 16.",
+    "Rohy fanasana ho an'ny efitrano, na lisitra voasonia hatramin'ny 64.",
   "home.features.messaging.board.name": "Takelaka filazana",
   "home.features.messaging.board.line": "Filazana mipetaka amin'ny faritra hatramin'ny fito andro.",
   "home.features.messaging.voice.name": "Feo sy horonan-tsary mivantana",
   "home.features.messaging.voice.line":
     "Tazony ny mikrô hiresahana, na mandefasa mivantana amin'ny fakantsary, ho an'izay ao anatin'ny fetra.",
+  "home.features.messaging.ring.name": "Antsoy",
+  "home.features.messaging.ring.line":
+    "Ampanenoy ny findain'ny fifandraisana akaiky mba hijereny ny hafany.",
   "home.features.messaging.notes.name": "Naoty feo",
   "home.features.messaging.notes.line":
     "Feo voarakitra, haingana kokoa noho ny manoratra toromarika.",
@@ -217,7 +217,7 @@ const strings: Strings = {
     "Mampita ny hafatra ny findy tsirairay, hatramin'ny dingana fito.",
   "home.features.networking.bridge.name": "Tetezan'ny harato",
   "home.features.networking.bridge.line":
-    "Mampifandray ny resakao ho an'ny daholobe amin'ny vondrona akaiky lavitra ny fetra.",
+    "Mampifandray ny resakao ho an'ny daholobe amin'ny vondrona lavitra ny fetra, amin'ny alalan'ny aterineto.",
   "home.features.networking.wifi.name": "Lalana haingana Wi-Fi",
   "home.features.networking.wifi.line":
     "Famindrana haingana kokoa eo amin'ny Android roa na iPhone roa.",
@@ -248,10 +248,12 @@ const strings: Strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
     "Mametraha na manaisora bitcoin amin'ny tambajotra Lightning.",
-  "home.features.optional.ai.name": "AI eo an-toerana",
-  "home.features.optional.ai.line": "Valiny eo amin'ny fitaovana, tsy misy mivoaka ny findy.",
-  "home.features.optional.social.name": "Tetezana sosialy",
-  "home.features.optional.social.line": "Bluesky sy Mastodon amin'ny maha-izy azy iray ihany.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Aloavy ny fifandraisana Nostr, voahidy amin'ny lakileny ka izy ihany no afaka mandany azy.",
+  "home.features.optional.recovery.name": "Famerenana ny kitapom-bola",
+  "home.features.optional.recovery.line":
+    "Teny roa ambin'ny folo no mamerina ny volanao amin'ny finday vaovao.",
 
   "home.compare.eyebrow": "Fampitahana",
   "home.compare.title": "Tsy mila Internet, tsy mila fitaovana, ary misokatra.",
@@ -326,11 +328,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Ny fanontaniana tsy voavaly eto dia azo alefa any amin'ny {email} na apetraka amin'ny fanokafana resaka ao amin'ny {github}.",
 
-  "page.blogs.eyebrow": "Bilaogy",
-  "page.blogs.title": "Ho avy tsy ho ela",
-  "page.blogs.body":
-    "Lahatsoratra momba ny tambajotra harato, ny fiainana manokana, ary ny rindrambaiko tsy mila Internet.",
-
   "page.brand.eyebrow": "Marika",
   "page.brand.title": "Fitaovan'ny marika",
   "page.brand.meta":
@@ -353,21 +350,16 @@ const strings: Strings = {
 
   "seo.architecture.title": "Rafitra — Airhop",
   "seo.architecture.description":
-    "Ny fomba fiasan'ny Airhop, hatrany ambony ka hatrany ambany: maha-izy azy, safidin'ny fitaterana, ny harato Bluetooth, ny fonosana, ny sosona Internet, ny Tor, ny ecash tsy mila Internet, ny AI eo amin'ny fitaovana, ary ny endrika fampitana mifanaraka amin'ny bitchat.",
+    "Ny fomba fiasan'ny Airhop, hatrany ambony ka hatrany ambany: maha-izy azy, safidin'ny fitaterana, ny harato Bluetooth, ny fonosana, ny sosona Internet, ny Tor, ny ecash tsy mila Internet, ary ny endrika fampitana mifanaraka amin'ny bitchat.",
   "seo.architecture.breadcrumb": "Rafitra",
   "seo.architecture.headline": "Rafitry ny Airhop",
   "seo.architecture.summary":
-    "Fanazavana ara-teknika feno momba ny Airhop: maha-izy azy, fitaterana, ny harato Bluetooth, ny fonosana, ny sosona Internet Nostr, ny Tor, ny kitapom-bola Cashu, ny mpanampy AI eo amin'ny fitaovana, ary ny endrika fampitana.",
+    "Fanazavana ara-teknika feno momba ny Airhop: maha-izy azy, fitaterana, ny harato Bluetooth, ny fonosana, ny sosona Internet Nostr, ny Tor, ny kitapom-bola Cashu, ary ny endrika fampitana.",
 
   "seo.faq.title": "Fanontaniana apetraka matetika — Airhop",
   "seo.faq.description":
     "Valiny momba ny hafatra amin'ny harato Bluetooth-n'ny Airhop, ny fonosana, ny fandoavam-bola tsy mila Internet, ny sosona Internet Nostr, ary ny fifanarahana amin'ny bitchat.",
   "seo.faq.breadcrumb": "Fanontaniana matetika",
-
-  "seo.blogs.title": "Bilaogy — Airhop",
-  "seo.blogs.description":
-    "Lahatsoratra momba ny tambajotra harato, ny fiainana manokana, ary ny rindrambaiko tsy mila Internet.",
-  "seo.blogs.breadcrumb": "Bilaogy",
 
   "seo.brand.title": "Fitaovan'ny marika — Airhop",
   "seo.brand.description":

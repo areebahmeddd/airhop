@@ -6,7 +6,7 @@
     "role": "owner",
     "name": "Areeb Ahmed",
     "email": "hi@areeb.dev",
-    "description": "Independent developer and final-year computer science student in India. I build and maintain Airhop on my own, in the open, under the MIT license.",
+    "description": "Independent developer. I build and maintain Airhop on my own, in my free time, under the MIT license.",
     "webpageUrl": {
       "url": "https://airhop.1mindlabs.org"
     }
@@ -15,7 +15,7 @@
     {
       "guid": "airhop",
       "name": "Airhop",
-      "description": "Airhop is a private messaging app for Android, iOS, desktop, smartwatches and CLI that works with no internet, no accounts and no central servers. Messages relay directly between devices over a Bluetooth Low Energy mesh, so people stay in contact when the network is unavailable, saturated, surveilled or shut down. It is wire-compatible with bitchat, so devices running either app join the same mesh with zero setup. Identity is an Ed25519 key pair held only on the device, live sessions use the Noise XX handshake with Double Ratchet forward secrecy, and Nostr relays, optionally over Tor, carry traffic when a connection is available. It also carries offline Cashu ecash payments that settle between two devices with no internet on either side.",
+      "description": "Airhop is an encrypted messaging app for Android, iOS, desktop, smartwatches and CLI that works with no internet, no accounts and no central servers. Messages relay directly between devices over a Bluetooth Low Energy mesh, so people stay in contact when the network is unavailable, saturated, surveilled or shut down. It is wire-compatible with bitchat, so devices running either app join the same mesh with zero setup. Identity is an Ed25519 key pair held only on the device, live sessions use the Noise XX handshake with Double Ratchet forward secrecy, and Nostr relays, optionally over Tor, carry traffic when a connection is available. It also carries offline Cashu ecash payments that settle between two devices with no internet on either side.",
       "webpageUrl": {
         "url": "https://airhop.1mindlabs.org"
       },
@@ -25,16 +25,14 @@
       },
       "licenses": ["spdx:MIT"],
       "tags": [
-        "messaging",
-        "privacy",
-        "encryption",
-        "bluetooth-mesh",
-        "offline-first",
-        "peer-to-peer",
-        "censorship-resistance",
+        "messenger",
+        "bluetooth",
+        "p2p",
+        "mesh-network",
+        "offline-communication",
+        "encrypted",
         "nostr",
-        "cashu",
-        "mobile"
+        "cashu"
       ]
     }
   ],
@@ -52,7 +50,7 @@
         "guid": "supporter",
         "status": "active",
         "name": "Supporter",
-        "description": "Any amount, one time or recurring. Covers releases, bug fixes and keeping up with bitchat as it changes.",
+        "description": "Any amount, one time or recurring. Covers releases and bug fixes.",
         "amount": 0,
         "currency": "USD",
         "frequency": "monthly",
@@ -62,7 +60,7 @@
         "guid": "device-lab",
         "status": "active",
         "name": "Device lab",
-        "description": "A few used low-end Android handsets and a pair of ESP32 boards with 915 MHz LoRa radios, since Bluetooth discovery, background execution and OEM battery managers can only be tested on real hardware.",
+        "description": "A few used low-end Android phones and a pair of ESP32 LoRa boards, to test Bluetooth discovery, background limits, OEM battery managers and the LoRa link on real hardware.",
         "amount": 500,
         "currency": "USD",
         "frequency": "one-time",
@@ -72,7 +70,7 @@
         "guid": "security-audit",
         "status": "active",
         "name": "External review of the cryptography",
-        "description": "An independent review of the Noise XX handshake and Double Ratchet implementation, with the findings published. A first step toward the full audit, which costs far more.",
+        "description": "An independent review of the Noise XX handshake and Double Ratchet implementation, with the findings published.",
         "amount": 2000,
         "currency": "USD",
         "frequency": "one-time",

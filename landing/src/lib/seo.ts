@@ -8,7 +8,7 @@ import {
 import type { TranslationKey } from "../i18n/locales/types.ts";
 import { SITE_URL } from "./links.ts";
 
-export const LAST_UPDATED = "2026-11-01";
+export const LAST_UPDATED = "2026-12-01";
 
 export interface PageSeo {
   path: string;
@@ -41,14 +41,6 @@ export const SEO: Record<string, PageSeo> = {
     descriptionKey: "seo.faq.description",
     type: "website",
     breadcrumbKey: "seo.faq.breadcrumb",
-  },
-  "/blogs": {
-    path: "/blogs",
-    titleKey: "seo.blogs.title",
-    descriptionKey: "seo.blogs.description",
-    type: "website",
-    breadcrumbKey: "seo.blogs.breadcrumb",
-    translated: true,
   },
   "/brand": {
     path: "/brand",

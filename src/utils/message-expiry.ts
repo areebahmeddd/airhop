@@ -83,6 +83,9 @@ function holdsUnclaimedToken(
 // (outbox-store's awaitingReceiptIds). Such a row reads "sent" once it leaves
 // the phone, yet the outbox retry is still its only way to arrive, and it ends
 // as "delivered" or "failed" within the outbox's week.
+//
+// "carried" is in flight only in a DM, where a receipt ends it. A room post a
+// gateway took has gone as far as it will, and nothing ever moves it on.
 function isInFlight(
   message: ExpiryFields,
   awaitingReceipt: ReadonlySet<string> | undefined,
@@ -90,7 +93,7 @@ function isInFlight(
   return (
     message.status === "sending" ||
     message.status === "queued" ||
-    message.status === "carried" ||
+    (message.status === "carried" && message.channel.startsWith("dm:")) ||
     (message.isMine && awaitingReceipt?.has(message.id) === true)
   );
 }

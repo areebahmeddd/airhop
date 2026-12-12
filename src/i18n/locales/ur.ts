@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "ہو گیا",
   "common.continue": "جاری رکھیں",
   "common.try_again": "دوبارہ کوشش کریں",
+  "common.camera_failed": "کیمرہ نہیں کھل سکا",
   "common.add": "شامل کریں",
   "common.remove": "ہٹائیں",
   "common.delete": "حذف کریں",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "چیٹس فلٹر کریں",
   "chat.filter.all": "سب",
   "chat.filter.unread": "غیر پڑھی ہوئی",
+  "chat.filter.groups": "گروپ",
   "chat.filter.verified": "تصدیق شدہ",
   "chat.filter.nearby": "قریب",
   "chat.filter.private": "نجی",
@@ -239,8 +241,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "خفیہ براہ راست پیغام شروع کرنے کے لیے میش ٹیب پر جائیں اور کسی پیئر کو چھوئیں۔",
   "chat.dm.contact_info": "رابطے کی معلومات",
+  "chat.group.info": "گروپ کی معلومات",
   "chat.dm.pin": "چیٹ ٹانکیں",
   "chat.dm.unpin": "چیٹ کی ٹانک ہٹائیں",
+  "chat.pin_limit": "زیادہ سے زیادہ {max} چیٹس ٹانکی جا سکتی ہیں",
+  "chat.pin_limit_body": "جگہ بنانے کے لیے ایک کو ان پن کریں۔",
   "chat.dm.mute": "چیٹ خاموش کریں",
   "chat.dm.unmute": "چیٹ کی خاموشی ہٹائیں",
   "chat.dm.clear_body":
@@ -279,7 +284,8 @@ export const strings: Strings = {
     "ایک کمرہ جس میں ربط رکھنے والا کوئی بھی شامل ہو سکتا ہے۔ ایک بنائیں، یا جو ربط آپ کو بھیجا گیا اس سے شامل ہوں۔",
   "chat.new.group": "نجی گروپ بنائیں",
   "chat.new.group_label": "نجی گروپ",
-  "chat.new.group_desc": "مخصوص لوگ چنیں۔ 16 تک۔ بلوٹوتھ پر ہی رہتا ہے۔",
+  "chat.new.group_desc":
+    "مخصوص لوگ چنیں۔ 64 تک۔ بلوٹوتھ کے ذریعے، اور انٹرنیٹ آن ہو تو اس کے ذریعے بھی۔",
   "chat.new.place": "geohash سے کسی جگہ جائیں",
   "chat.new.place_label": "کسی جگہ جائیں",
   "chat.new.place_desc": "کسی بھی جگہ کا مقامی چینل اس کے geohash سے کھولیں۔",
@@ -310,10 +316,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "ارکان تک بلوٹوتھ اور انٹرنیٹ سے پہنچتا ہے۔",
   "chat.join.reach_mesh": "بلوٹوتھ کی حدود میں رہتا ہے۔",
   "chat.join.contact_card":
-    "ایک رابطہ کارڈ۔ انہیں آپ کے رابطوں میں شامل کر کے چیٹ کھول دیتا ہے۔",
+    "ایک رابطہ کوڈ۔ انہیں آپ کے رابطوں میں شامل کر کے چیٹ کھول دیتا ہے۔",
   "chat.join.unverified": "اس ربط کی تصدیق نہ ہو سکی",
   "chat.join.unverified_body":
-    "رابطہ کارڈ اپنی ہی کلیدوں سے میل نہیں کھاتا، اس لیے وہ شامل نہیں ہوا۔ ان سے نیا بھیجنے کو کہیں۔",
+    "رابطہ کوڈ اپنی ہی کلیدوں سے میل نہیں کھاتا، اس لیے وہ شامل نہیں ہوا۔ ان سے نیا بھیجنے کو کہیں۔",
   "chat.join.paste": "کلپ بورڈ سے چسپاں کریں",
   "chat.join.join": "شامل ہوں",
   "chat.join.public_channel":
@@ -322,7 +328,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "{name} کے ساتھ براہ راست پیغام۔",
   "chat.join.joined_as": "{name} کے طور پر شامل ہوئے",
   "chat.join.name_clash_body":
-    "آپ پہلے ہی ایک اور {name} میں ہیں۔ چینل کے نام محض عنوان ہوتے ہیں، سو اس دعوت نے اپنا الگ چینل کھولا ہے اور جس میں آپ تھے وہ اچھوتا ہے۔ آپ دونوں میں سے کسی کا نام اس کی چینل معلومات سے بدل سکتے ہیں۔",
+    "آپ پہلے ہی ایک اور {name} میں ہیں۔ چینل کے نام محض عنوان ہوتے ہیں، سو اس دعوت نے اپنا الگ چینل کھولا ہے اور جس میں آپ تھے وہ اچھوتا ہے۔",
   "chat.join.paste_hint":
     "Airhop کا ربط airhop:// سے شروع ہوتا ہے۔ کوئی ربط یہاں چسپاں کریں، یا وہ ربط جانچ لیں جو کسی ربط کو چھونے سے یہاں بھر گیا۔",
   "chat.join.key_note":
@@ -419,7 +425,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "آپ کو {name} سے نکال دیا",
   "chat.group.add_failed": "انہیں شامل نہ کیا جا سکا",
   "chat.group.add_failed_body":
-    "کچھ نہیں بدلا۔ یا تو ابھی ان تک رسائی نہیں، یا گروپ 16 پر بھر چکا ہے، یا آپ اس کے بنانے والے نہیں۔",
+    "کچھ نہیں بدلا۔ یا تو ابھی ان تک رسائی نہیں، یا گروپ 64 پر بھر چکا ہے، یا آپ اس کے بنانے والے نہیں۔",
   "chat.group.remove_failed": "انہیں نکالا نہ جا سکا",
   "chat.group.remove_failed_body":
     "کچھ نہیں بدلا۔ گروپ میں کون ہو گا یہ صرف اس کا بنانے والا بدل سکتا ہے۔",
@@ -427,9 +433,9 @@ export const strings: Strings = {
     "{name} چھوڑیں؟ یہ گروپ آپ نے بنایا ہے، اور صرف بنانے والا ہی ارکان شامل کر سکتا ہے یا نکال سکتا ہے، اس لیے آپ کے چھوڑنے کے بعد کوئی ایسا نہیں کر سکے گا۔ اس کی تاریخ اس آلے سے ہٹا دی جائے گی۔",
   "chat.group.e2ee": "سرے سے سرے تک خفیہ۔ پیغام صرف ارکان پڑھ سکتے ہیں۔",
   "chat.group.cap":
-    "16 تک لوگ، آپ کے چنے ہوئے۔ کوئی دعوتی ربط نہیں، سو کوئی ربط آگے بھیجے جانے سے شامل نہیں ہوتا۔",
-  "chat.group.bluetooth":
-    "صرف بلوٹوتھ۔ حدود سے باہر موجود ارکان کو پیغام تب ملتے ہیں جب وہ لوٹ آئیں۔",
+    "64 تک لوگ، آپ کے چنے ہوئے۔ کوئی دعوتی ربط نہیں، سو کوئی ربط آگے بھیجے جانے سے شامل نہیں ہوتا۔",
+  "chat.group.reach":
+    "بلوٹوتھ کی حد میں موجود ارکان کو پیغام براہ راست ملتے ہیں۔ باقیوں کو انٹرنیٹ آن ہو تو اس کے ذریعے، یا حد میں لوٹنے پر ملتے ہیں۔",
   "chat.group.members_label": "ارکان",
   "chat.group.none_in_range":
     "حدود میں کوئی نہیں۔ گروپ بناتے وقت ارکان کا قریب ہونا ضروری ہے۔",
@@ -498,7 +504,7 @@ export const strings: Strings = {
     "اپنا رابطہ شیئر کریں تاکہ آپ میں سے کسی کے جگہ بدلنے کے بعد بھی بات جاری رہے۔ انہیں آپ کی مستقل شناخت معلوم ہو جائے گی۔",
   "chat.geo.card_sent": "شیئر ہو گیا · ان کے جواب کا انتظار",
   "chat.thread.left_cell":
-    "آپ اس علاقے سے نکل آئے ہیں، سو وہ یہاں آپ تک نہیں پہنچ سکتے۔ کہیں بھی بات جاری رکھنے کے لیے کوڈ بدلیں۔",
+    "آپ اس علاقے سے نکل آئے ہیں، سو وہ یہاں آپ تک نہیں پہنچ سکتے۔ کہیں بھی بات جاری رکھنے کے لیے رابطوں کا تبادلہ کریں۔",
   "chat.thread.no_route":
     "ابھی ان تک نہیں پہنچا جا سکتا۔ راستہ دستیاب ہوتے ہی پیغام چلا جائے گا۔",
   "chat.thread.empty": "ابھی کوئی پیغام نہیں",
@@ -547,11 +553,13 @@ export const strings: Strings = {
   "chat.thread.mention": "{name} کا ذکر کریں",
   "chat.thread.someone_talking": "{hold}۔ {name} بول رہے ہیں۔",
   "chat.thread.attach_note":
-    "فائلیں صرف بلوٹوتھ کی حدود میں جاتی ہیں۔ متن اور ادائیگیاں انٹرنیٹ کے رابطوں تک پہنچتی ہیں؛ منسلکات نہیں۔",
+    "ویڈیوز اور فائلیں صرف بلوٹوتھ کی حد میں جاتی ہیں۔ آپ آن لائن ہوں تو تصاویر اور صوتی نوٹ انٹرنیٹ رابطوں تک بھی پہنچتے ہیں۔",
   "chat.thread.media_securing":
     "پہلے ان کے ساتھ خفیہ کاری ترتیب دی جا رہی ہے۔ تھوڑی دیر میں دوبارہ کوشش کریں۔",
   "chat.thread.media_unsupported":
     "ان کی ایپ خفیہ کردہ تصاویر یا صوتی نوٹ وصول نہیں کر سکتی، اس لیے یہ نہیں بھیجا گیا۔",
+  "chat.thread.media_tor":
+    "Tor آن ہونے تک تصاویر اور صوتی نوٹ انٹرنیٹ سے نہیں جا سکتے۔",
   "chat.thread.message_peer": "{name} کو پیغام بھیجیں",
   "chat.thread.send": "پیغام بھیجیں",
   "chat.thread.group": "گروپ",
@@ -579,6 +587,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "مزید اختیارات کے لیے دو بار چھو کر دبائے رکھیں",
   "chat.bubble.more_options": "مزید اختیارات",
   "chat.bubble.open_link": "{link} کھولیں",
+  "chat.bubble.link_confirm_body":
+    "آپ کے براؤزر میں، Airhop سے باہر کھلے گا۔ سائٹ آپ کا IP پتہ دیکھ سکتی ہے۔",
+  "chat.bubble.link_confirm_open": "کھولیں",
   "chat.bubble.status_delivered": "پہنچ گیا",
   "chat.bubble.status_read": "پڑھ لیا گیا",
   "chat.bubble.failed_retry": "بھیجنے میں ناکام۔ دوبارہ کوشش کے لیے چھوئیں۔",
@@ -602,6 +613,22 @@ export const strings: Strings = {
   "chat.action.forward": "آگے بھیجیں",
   "chat.action.select": "منتخب کریں",
   "chat.select.cancel": "انتخاب منسوخ کریں",
+  "chat.action.reply": "جواب دیں",
+  "chat.action.react": "{emoji} سے ردعمل دیں",
+  "chat.reply.replying_to": "{name} کو جواب دے رہے ہیں",
+  "chat.reply.cancel": "جواب منسوخ کریں",
+  "chat.reply.a11y": "{name} کے جواب میں ({snippet}): {body}",
+  "chat.reply.show_quoted": "اقتباس شدہ پیغام دکھائیں",
+  "chat.reaction.chip": "{emoji} ردعمل",
+  "chat.preview.reaction": "{emoji} سے ردعمل دیا",
+  "chat.preview.ecash": "ecash",
+  "chat.remote_media.body":
+    "bitchat سے شیئر کیا گیا۔ Airhop اسے نہیں کھول سکتا۔",
+  "chat.remote_media.tap_load": "لادنے کے لیے چھوئیں",
+  "chat.remote_media.loading": "لادا جا رہا ہے…",
+  "chat.remote_media.failed": "لادا نہیں جا سکا۔ دوبارہ کوشش کے لیے چھوئیں۔",
+  "chat.remote_media.internet_off": "انٹرنیٹ بند ہے",
+  "chat.remote_media.tor_paused": "Tor آن ہونے تک رکا ہوا ہے",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "کیمرا",
@@ -715,6 +742,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 سیکنڈ آگے",
   "chat.media.image": "تصویر",
   "chat.media.tap_load_photo": "تصویر لادنے کے لیے چھوئیں",
+  "chat.media.tap_load_voice": "صوتی نوٹ لادنے کے لیے چھوئیں",
   "chat.media.open_document": "{name} کھولیں",
   "chat.media.document": "دستاویز",
   "chat.media.tap_load_video": "ویڈیو لادنے کے لیے چھوئیں",
@@ -737,6 +765,12 @@ export const strings: Strings = {
     "نشریاتی منسلکہ پر دستخط ہوتے ہیں مگر وہ خفیہ نہیں ہوتا، اس لیے اسے نجی چینل میں بھیجنا اسے کھلا چھوڑ دیتا جبکہ یہاں کا متن خفیہ ہی رہتا ہے۔",
   "media.blocked.private_group":
     "نشریاتی منسلکہ پر دستخط ہوتے ہیں مگر وہ خفیہ نہیں ہوتا، اس لیے اسے نجی گروپ میں بھیجنا اسے کھلا چھوڑ دیتا جبکہ یہاں کا متن خفیہ ہی رہتا ہے۔",
+  "media.blocked.group_voice":
+    "براہ راست آواز بلوٹوتھ کی حد میں موجود گروپ ممبران تک پہنچتی ہے۔ ابھی اس گروپ کا کوئی بھی حد میں نہیں ہے۔ گروپ کو صوتی نوٹ بھیجنے کے لیے انٹرنیٹ چاہیے۔",
+  "media.blocked.group_voice_tor":
+    "براہ راست آواز بلوٹوتھ کی حد میں موجود گروپ ممبران تک پہنچتی ہے۔ ابھی اس گروپ کا کوئی بھی حد میں نہیں ہے۔ Tor آن ہونے تک صوتی نوٹ انٹرنیٹ سے نہیں جا سکتا۔",
+  "media.blocked.group_voice_off":
+    "گروپ میں بات کرنے کے لیے براہ راست آواز درکار ہے، جو بند ہے۔ بلوٹوتھ کی حد میں موجود ممبران تک پہنچنے کے لیے اسے ترتیبات میں آن کریں۔",
   "media.blocked.location_channel":
     "مقامی چینل لوگوں تک انٹرنیٹ سے پہنچتا ہے، اور تصاویر، فائلیں اور صوتی نوٹ بلوٹوتھ سے سفر کرتے ہیں، اس لیے وہ کبھی نہ پہنچتے۔",
 
@@ -797,7 +831,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "مائیکروفون",
   "chat.live_video.no_sound": "آواز نہیں",
   "chat.live_video.flip": "کیمرہ بدلیں",
-  "chat.live_video.camera_failed": "کیمرہ نہیں کھل سکا",
   "chat.live_video.camera_lost": "کیمرہ رک گیا، اس لیے اسٹریم ختم ہو گئی",
   "chat.live_video.failed": "لائیو نہیں جا سکے",
   "chat.live_video.kept_here":
@@ -843,15 +876,13 @@ export const strings: Strings = {
     "آپ نے یہ ادائیگی اپنے بٹوے میں واپس لے لی، سو یہ نہیں پہنچائی جائے گی",
   "chat.info.about": "تعارف",
   "chat.info.group_desc":
-    "ایک نجی گروپ۔ اسے صرف وہی ارکان پڑھ سکتے ہیں جو بنانے والے نے شامل کیے، اور یہ بلوٹوتھ پر ہی رہتا ہے۔",
+    "ایک نجی گروپ۔ اسے صرف اس کے ارکان پڑھ سکتے ہیں، بلوٹوتھ یا انٹرنیٹ کے ذریعے۔",
   "chat.info.teleported_desc":
     "اس geohash خانے کا عوامی مقامی چینل۔ اس خانے میں موجود ہر شخص، چاہے Airhop پر ہو یا bitchat پر، اسے انٹرنیٹ سے بانٹتا ہے۔ آپ منتقل شدہ ہیں، جسمانی طور پر یہاں نہیں۔",
   "chat.info.custom_desc":
     "اپنا بنایا ہوا چینل۔ نام جاننے والا کوئی بھی Airhop یا bitchat والے کسی بھی آلے سے شامل ہو سکتا ہے۔",
   "chat.info.private_e2ee": "نجی · سرے سے سرے تک خفیہ",
   "chat.info.public_plain": "عوامی · غیر خفیہ",
-  "chat.info.group_privacy":
-    "اس گروپ کو صرف نیچے دکھائے گئے ارکان پڑھ سکتے ہیں۔ پیغام بلوٹوتھ پر ہی رہتے ہیں، سو حدود سے باہر موجود ارکان کو وہ لوٹنے پر ملتے ہیں۔",
   "chat.info.teleport_privacy":
     "ایک جگہ جہاں آپ منتقل ہوئے۔ یہ اس خانے کے سب لوگوں تک انٹرنیٹ سے پہنچتا ہے، اور بلوٹوتھ کی حدود میں کسی تک نہیں۔",
   "chat.info.location_off_privacy":
@@ -919,7 +950,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "پیئر شناخت",
   "chat.contact.rename": "نام بدلیں",
   "chat.contact.rename_needs_contact":
-    "آپ ان لوگوں کا نام بدل سکتے ہیں جن کی کلیدیں آپ کے پاس ہوں۔ پہلے رابطہ کارڈ کا تبادلہ کریں، پھر یہ ایسا نام بن جاتا ہے جو صرف آپ دیکھتے ہیں۔",
+    "آپ ان لوگوں کا نام بدل سکتے ہیں جن کی کلیدیں آپ کے پاس ہوں۔ پہلے رابطوں کا تبادلہ کریں، پھر یہ ایسا نام بن جاتا ہے جو صرف آپ دیکھتے ہیں۔",
   "chat.contact.rename_needs_keys":
     "اس رابطے کی ابھی کوئی کلید نہیں۔ انہیں پیغام بھیجیں، یا ان کا کوڈ اسکین کریں، پھر آپ انہیں ایسا نام دے سکیں گے جو صرف آپ دیکھیں۔",
   "chat.contact.renamed_by_you": "ان کے لیے آپ کا رکھا نام",
@@ -955,8 +986,9 @@ export const strings: Strings = {
     "جس کے پاس بھی یہ ہے اس سے اسے ہٹانے کو کہا جائے گا۔ یہ عمل واپس نہیں ہو سکتا۔",
   "chat.notices.permanent": "مستقل",
   "chat.notices.fades_soon": "جلد مٹ جائے گا",
-  "chat.notices.1_day": "1 دن",
-  "chat.notices.3_days": "3 دن",
+  "chat.notices.1_hour": "1 گھنٹہ",
+  "chat.notices.6_hours": "6 گھنٹے",
+  "chat.notices.24_hours": "24 گھنٹے",
   "chat.notices.7_days": "7 دن",
   "chat.notices.fading": "مٹ رہا ہے",
   "chat.notices.scope_geo": "جیو",
@@ -1047,11 +1079,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "بلوٹوتھ بند · میش Wi-Fi پر چل رہا ہے",
   "mesh.banner.permission_needed": "بلوٹوتھ کی اجازت درکار ہے",
   "mesh.banner.blocked": "بلوٹوتھ مسدود · ترتیبات میں اس کی اجازت دیں",
-  "mesh.banner.location_permission": "پیئرز ڈھونڈنے کے لیے مقام درکار ہے",
   "mesh.banner.advertising_unsupported":
     "یہ فون دوسروں کو دیکھ سکتا ہے مگر خود دریافت نہیں ہو سکتا",
-  "mesh.banner.location_off_android":
-    "مقام بند · Android کو پیئرز ڈھونڈنے کے لیے یہ درکار ہے",
   "mesh.banner.paused": "میش موقوف · آپ موجود نہیں",
   "mesh.banner.location_off": "مقام بند · مقامی چینل صرف قریب تک پہنچتے ہیں",
   "mesh.banner.battery_saver": "بیٹری بچت · کم بار تلاش کر رہا ہے",
@@ -1080,7 +1109,6 @@ export const strings: Strings = {
   "mesh.banner.hint.resume": "میش دوبارہ شروع کرتا ہے",
   "mesh.banner.hint.enable_bluetooth":
     "Android سے بلوٹوتھ چالو کرنے کو کہتا ہے",
-  "mesh.banner.hint.location_settings": "نظام کی مقام ترتیبات کھولتا ہے",
   "mesh.banner.hint.app_settings":
     "نظام کی ترتیبات میں Airhop کی اجازتیں کھولتا ہے",
   "mesh.banner.hint.battery_settings":
@@ -1099,8 +1127,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "بلوٹوتھ بند · تلاش نہیں کر رہا",
   "mesh.radar.permission_needed": "بلوٹوتھ کی اجازت درکار ہے",
   "mesh.radar.blocked": "بلوٹوتھ مسدود",
-  "mesh.radar.location_permission": "مقام کی اجازت درکار ہے",
-  "mesh.radar.location_off": "مقام بند · تلاش نہیں کر رہا",
   "mesh.radar.hint_rings": "حلقے BLE سگنل کی قوت دکھاتے ہیں، فاصلہ نہیں",
   "mesh.radar.hint_checking": "بلوٹوتھ اور اجازتیں جانچی جا رہی ہیں",
   "mesh.radar.hint_internet": "پیغامات پھر بھی انٹرنیٹ سے سفر کرتے ہیں",
@@ -1108,10 +1134,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "پیئرز دریافت کرنے کے لیے بلوٹوتھ کی اجازت دیں",
   "mesh.radar.hint_allow_settings":
     "پیئرز دریافت کرنے کے لیے ترتیبات میں بلوٹوتھ کی اجازت دیں",
-  "mesh.radar.hint_location_permission":
-    "Android 11 اور اس سے پرانے کو بلوٹوتھ سے تلاش کے لیے مقام درکار ہوتا ہے",
-  "mesh.radar.hint_android_location":
-    "بلوٹوتھ تلاش کے نتائج دینے کے لیے Android کو مقام چالو چاہیے",
   "mesh.radar.signal_strong": "مضبوط",
   "mesh.radar.signal_medium": "درمیانہ",
   "mesh.radar.signal_weak": "کمزور",
@@ -1145,13 +1167,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "براہ راست پیغام بھیجیں",
   "mesh.peer.message": "پیغام",
   "mesh.peer.send_sats": "ecash بھیجیں",
-  "mesh.peer.amount_placeholder": "sat میں رقم",
-  "mesh.peer.amount_first": "ecash بھیجیں، پہلے رقم درج کریں",
-  "mesh.peer.cancel_send": "ecash بھیجنا منسوخ کریں",
   "mesh.peer.view_peer_online": "پیئر {name} دیکھیں، آن لائن",
   "mesh.peer.view_relay_online": "پیئر {name} دیکھیں، آن لائن، ریلے نوڈ",
   "mesh.peer.last_seen_at": "آخری بار دیکھا گیا {ago}",
-  "mesh.peer.send_unit_amount": "{amount} {unit} بھیجیں",
   "mesh.peer.direct": "براہ راست تعلق",
   "mesh.peer.check_distance": "فاصلہ جانچیں",
   "mesh.peer.checking": "جانچا جا رہا ہے",
@@ -1279,7 +1297,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Cashu ٹوکن چسپاں کریں۔ آن لائن ہو تو ٹکسال پر فوراً بھنا لیا جاتا ہے؛ آف لائن ہو تو محفوظ ہو جاتا ہے اور آپ کے دوبارہ آن لائن ہوتے ہی ٹکسال سے خودبخود تصدیق ہو جاتی ہے۔",
   "wallet.receive.scan": "ecash کا QR کوڈ اسکین کریں",
-  "wallet.receive.scan_short": "QR اسکین کریں",
   "wallet.receive.receiving": "وصول ہو رہا ہے…",
   "wallet.receive.paste": "کلپ بورڈ سے چسپاں کریں",
   "wallet.receive.trust_mint_body":
@@ -1296,7 +1313,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "npub1… یا 64 حروف کی سولہ عددی Nostr عوامی کلید درج کریں۔",
   "wallet.zap.sent": "nutzap بھیج دیا گیا",
-  "wallet.zap.failed": "zap ناکام",
   "wallet.zap.body":
     "اگر وہ NIP-61 کی nutzap معلومات شائع کرتے ہیں تو ecash ان کی کلید سے بندھ جاتا ہے، سو کوئی اور اسے خرچ نہیں کر سکتا اور اسے واپس بھی نہیں لیا جا سکتا۔ اگر نہیں، تو یہ ایسے ٹوکن کے طور پر جاتا ہے جو واپس لیا جا سکے۔ آپ کو بتا دیا جائے گا کہ کیا ہوا۔",
   "wallet.zap.contact": "{name} کو zap بھیجیں",
@@ -1903,9 +1919,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "واپس جائیں",
-  "settings.coming_soon": "جلد آ رہا ہے",
   "settings.opens_externally": "{label}، ایپ سے باہر کھلتا ہے",
-  "settings.peer_id": "پیئر شناخت",
   "settings.share_peer_id": "اپنی پیئر شناخت شیئر کریں",
   "settings.share_id_short": "شناخت شیئر کریں",
   "settings.share_app": "Airhop ایپ شیئر کریں",
@@ -1947,7 +1961,6 @@ export const strings: Strings = {
   "settings.group.internet": "انٹرنیٹ",
   "settings.group.nearby": "قریب",
   "settings.group.sync": "ہم وقت سازی",
-  "settings.group.features": "خصوصیات",
   "settings.group.messages": "پیغامات",
   "settings.group.local": "مقامی",
   "settings.group.media": "میڈیا",
@@ -2012,8 +2025,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "بھیجنا واپس لینا",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "بٹوہ",
   "settings.general.undo_a11y": "بھیجنا واپس لینا: {value}",
   "settings.general.quality_a11y": "اپ لوڈ کا معیار {value} کریں",
   "settings.general.undo_desc":
@@ -2033,14 +2044,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "تفصیل اور رفتار کا توازن",
   "settings.general.quality_high": "زیادہ",
   "settings.general.quality_high_desc": "سب سے زیادہ تفصیل رکھتا ہے",
-  "settings.general.feature_wallet_desc":
-    "میش کے ذریعے پیئر سے پیئر Cashu ecash بھیجیں",
-  "settings.general.feature_wallet_a11y": "بٹوہ (ہمیشہ چالو)",
-  "settings.general.feature_ai_desc":
-    "آلے پر نجی معاون، کوئی نیٹ ورک رابطہ نہیں",
-  "settings.general.feature_feeds": "فیڈز",
-  "settings.general.feature_feeds_desc":
-    "Bluesky اور Mastodon کی فیڈز پڑھیں اور ان پر لکھیں",
   "settings.general.show_media": "میڈیا خودکار طور پر دکھائیں",
   "settings.general.show_media_desc":
     "تصاویر اور ویڈیوز چیٹ میں نظر آتی ہیں، یا ایک ٹچ کے پیچھے رہتی ہیں",

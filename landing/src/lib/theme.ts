@@ -8,7 +8,6 @@ const THEME_COLOR: Record<Theme, string> = {
 };
 
 const listeners = new Set<() => void>();
-const query = window.matchMedia("(prefers-color-scheme: dark)");
 
 function readStored(): Theme | null {
   try {
@@ -27,17 +26,10 @@ function writeStored(theme: Theme) {
   }
 }
 
-let pinned = readStored();
-let current: Theme = pinned ?? (query.matches ? "dark" : "light");
+let current: Theme = readStored() ?? "dark";
 
 function paint(theme: Theme) {
-  const root = document.documentElement;
-
-  if (pinned) {
-    root.dataset.theme = theme;
-  } else {
-    delete root.dataset.theme;
-  }
+  document.documentElement.dataset.theme = theme;
 
   document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((tag) => {
     tag.content = THEME_COLOR[theme];
@@ -49,10 +41,6 @@ function publish(theme: Theme) {
   paint(theme);
   listeners.forEach((notify) => notify());
 }
-
-query.addEventListener("change", (event) => {
-  if (!pinned) publish(event.matches ? "dark" : "light");
-});
 
 paint(current);
 
@@ -68,9 +56,8 @@ export function subscribe(notify: () => void) {
 }
 
 export function setTheme(theme: Theme) {
-  if (pinned === theme) return;
+  if (current === theme) return;
 
-  pinned = theme;
   writeStored(theme);
 
   const root = document.documentElement;

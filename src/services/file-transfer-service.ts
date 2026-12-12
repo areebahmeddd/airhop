@@ -61,6 +61,7 @@ import {
   enforceIncomingQuota,
   holdAttachmentFile,
   INCOMING_FILE_PREFIX,
+  INCOMING_PRIVATE_FILE_PREFIX,
 } from "./attachment-cache";
 import { sweepMediaIfDue } from "./media-retention";
 
@@ -71,15 +72,10 @@ import { sweepMediaIfDue } from "./media-retention";
 //
 // Two values, because the cost of a fragment is not the same on both paths: a
 // directed one is a single write, a broadcast one is a write per connected link,
-// so the same timer costs N times the airtime in a room of N peers. Matches
-// bitchat's bleFragmentSpacingDirectedMs / bleFragmentSpacingMs
-// (TransportConfig.swift), chosen the same way it chooses them in
-// BLEOutboundFragmentPlanner.spacingMs: addressed packets get the shorter one.
-//
-// Not bitchat's 20ms bleExpectedWritePerFragmentMs, which is not a spacing at
-// all: it estimates how long a write takes, and sizes a timeout. bitchat's own
-// note on the real constants: "Aggressive pacing causes packet loss; needs
-// 25-30ms between fragments for reliable delivery."
+// so the same timer costs N times the airtime in a room of N peers. Both are
+// bitchat-ios's fragment spacings, and as there, addressed packets get the
+// shorter one. Its 20 ms per-fragment figure is a write-time estimate that
+// sizes a timeout, not a spacing; anything under 25 ms loses packets.
 const FRAGMENT_SPACING_DIRECTED_MS = 25;
 export const FRAGMENT_SPACING_MS = 30;
 
@@ -296,6 +292,7 @@ export class FileTransferService {
   private readonly getDegree: () => number;
   private readonly ackPrivateFile?: AckPrivateFileFn;
   private readonly bleQueuesFor?: BleQueuesFn;
+  private readonly hasFanoutLink?: () => boolean;
   // Hands a finished live stream's file to the row the stream left; true when
   // it took the row. Set by mesh-service once live video is running.
   absorbLiveVideo?: (
@@ -328,6 +325,9 @@ export class FileTransferService {
     getDegree: () => number = () => 0,
     ackPrivateFile?: AckPrivateFileFn,
     bleQueuesFor?: BleQueuesFn,
+    // Whether any link a room file goes down is still open, on any transport,
+    // asked once a closed link is gone from it. Absent, none is.
+    hasFanoutLink?: () => boolean,
   ) {
     this.identity = identity;
     this.broadcast = broadcast;
@@ -339,6 +339,7 @@ export class FileTransferService {
     this.getDegree = getDegree;
     this.ackPrivateFile = ackPrivateFile;
     this.bleQueuesFor = bleQueuesFor;
+    this.hasFanoutLink = hasFanoutLink;
   }
 
   // Receive a fully reassembled FILE_TRANSFER packet from the fragment layer.
@@ -391,6 +392,18 @@ export class FileTransferService {
       tx?.onOutcome?.(false);
     }
     useTransferStore.getState().cancel(transferId);
+  }
+
+  // Cancel every file still going to a peer the user blocked or deleted: its
+  // fragments were sealed before and would otherwise keep arriving.
+  cancelTransfersTo(peerID: string): void {
+    const ids = new Set<string>();
+    for (const q of this.outQueue) {
+      if (q.recipientPeerID === peerID && q.transferId !== undefined) {
+        ids.add(q.transferId);
+      }
+    }
+    for (const id of ids) this.cancel(id);
   }
 
   // Send a file as one BitchatFilePacket. DMs unicast to the peer (routed by
@@ -470,9 +483,10 @@ export class FileTransferService {
     }
 
     // One packet becomes many BLE fragments; a small file may fit in one frame.
+    const encoded = encodePacket(pkt);
     const items: Packet[] =
-      encodePacket(pkt).length > MAX_BLE_FRAME
-        ? fragmentPacket(pkt, this.identity)
+      encoded.length > MAX_BLE_FRAME
+        ? fragmentPacket(pkt, this.identity, encoded)
         : [pkt];
 
     // A counter, not just the clock: two attachments queued in the same
@@ -712,16 +726,21 @@ export class FileTransferService {
   // A link closed. Its native queue went with it, so a DM that still had
   // fragments waiting in it fails, and the bubble offers Retry rather than
   // claiming a file the far side never finished. A room file fails only when
-  // no Bluetooth link is left carrying it: one neighbor walking away mid-send
-  // must not cost everyone else theirs. A link whose share has drained took
-  // everything it was given.
+  // no link of any kind is left carrying it: one neighbor walking away
+  // mid-send must not cost everyone else theirs, and a Wi-Fi Aware or LAN
+  // neighbor still takes the rest once the last Bluetooth one has gone. A link
+  // whose share has drained took everything it was given.
   onLinkGone(linkID: string): void {
     const now = Date.now();
     for (const [transferId, tx] of [...this.outbound]) {
       const drainsBy = tx.drainsBy.get(linkID);
       if (drainsBy === undefined || now >= drainsBy) continue;
       tx.drainsBy.delete(linkID);
-      if (tx.isDM || tx.drainsBy.size === 0) this.failTransfer(transferId);
+      if (tx.isDM) {
+        this.failTransfer(transferId);
+      } else if (tx.drainsBy.size === 0 && this.hasFanoutLink?.() !== true) {
+        this.failTransfer(transferId);
+      }
     }
   }
 
@@ -798,8 +817,7 @@ export class FileTransferService {
     // A directed attachment is for its addressee alone. A relay forwards it
     // (handleRaw already has) but must not deliver it: otherwise every node on
     // the path writes a private file to its own cache and renders it in its own
-    // thread with the sender. bitchat scopes it the same way in
-    // BLEFileTransferPolicy.deliveryPlan ("relay only, do not deliver").
+    // thread with the sender. bitchat-ios scopes it the same way.
     if (!sealed && !isBroadcast(packet) && !directedToMe) {
       return;
     }
@@ -883,14 +901,14 @@ export class FileTransferService {
     );
     const file = new FileSystem.File(
       FileSystem.Paths.cache,
-      `${INCOMING_FILE_PREFIX}${String(Date.now())}_${safeName}`,
+      `${isDM ? INCOMING_PRIVATE_FILE_PREFIX : INCOMING_FILE_PREFIX}${String(Date.now())}_${safeName}`,
     );
     try {
       // The age bound beside the size bound. A phone left receiving in the
       // background for weeks never comes back to the app, where the sweep
       // otherwise runs; throttled, so nearly every arrival skips it.
       sweepMediaIfDue();
-      enforceIncomingQuota(fp.content.length);
+      enforceIncomingQuota(fp.content.length, isDM);
       file.create({ overwrite: true, intermediates: true });
       // Sync on purpose: from the duplicate and joined-room checks above to
       // the store below must not yield, or a retry arriving meanwhile is

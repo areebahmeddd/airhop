@@ -60,10 +60,17 @@ describe("noteUrgentNotice", () => {
     noteUrgentNotice(notice("p1"));
     noteUrgentNotice(notice("p1"));
     jest.runAllTimers();
-    noteUrgentNotice(notice("p1"));
-    jest.runAllTimers();
     expect(lines("#bluetooth")).toHaveLength(1);
     expect(lines("#bluetooth")[0].systemKey).toBe("chat.board.urgent_one");
+
+    // Beside a new post, so a replay that got through would make it two.
+    noteUrgentNotice(notice("p1"));
+    noteUrgentNotice(notice("p2"));
+    jest.runAllTimers();
+    expect(lines("#bluetooth").map((l) => l.systemKey)).toEqual([
+      "chat.board.urgent_one",
+      "chat.board.urgent_one",
+    ]);
   });
 
   // The seen set holds relay and mesh data, so it is bounded rather than

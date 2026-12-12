@@ -26,4 +26,5 @@ src/data/relays.ts
 
 # Vendored byte-for-byte from bitchat; never reformatted
 src/core/mesh/wire/__tests__/fixtures/bitchat-ios.json
+src/core/mesh/wire/__tests__/fixtures/wire-format-test-vectors.json
 src/core/nostr/__tests__/fixtures/geo-relay-routing-vectors.json

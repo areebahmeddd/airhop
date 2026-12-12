@@ -1,9 +1,12 @@
-// Flood limit on inbound public messages, as bitchat-ios MessageRateLimiter:
-// a token bucket per sender and one per normalized text across senders. NIP-13
-// work skips the sender bucket only, and a refused sender spends no text
-// bucket. Both tables are capped, since keys come off the air.
+// Flood limit on inbound public messages, as bitchat-ios limits them:
+// a token bucket per sender and one per normalized text across senders. A
+// refused sender spends no text bucket. Both tables are capped, since keys
+// come off the air.
 
-import { POW_BYPASS_BITS } from "@core/nostr/nostr-pow";
+import {
+  isBoundedReaction,
+  replyAwareContentKey,
+} from "../mesh/wire/message-interaction";
 
 // How many public messages one sender may post in a row before the one-a-second
 // refill applies. The forward sheet caps a bulk public forward at it.
@@ -14,7 +17,7 @@ const CONTENT_REFILL_PER_SEC = 0.5;
 const MAX_BUCKETS = 2000;
 const BUCKET_IDLE_MS = 10 * 60 * 1000;
 
-// bitchat-ios contentKeyPrefixLength.
+// bitchat-ios's content key prefix.
 const CONTENT_KEY_CHARS = 256;
 
 interface Bucket {
@@ -22,8 +25,16 @@ interface Bucket {
   lastRefillMs: number;
 }
 
-// As bitchat-ios ContentNormalizer, without the hash.
-export function publicContentKey(text: string): string {
+// As bitchat-ios normalizes text, without the hash. A quoted reply is keyed
+// by its parts, so replies to one message do not share a bucket just because
+// a long quote header filled the prefix.
+// None for a reaction, which only its sender's bucket limits.
+export function publicContentKey(text: string): string | null {
+  if (isBoundedReaction(text)) return null;
+  return replyAwareContentKey(text, normalizeContent);
+}
+
+function normalizeContent(text: string): string {
   const collapsed = text
     .toLowerCase()
     .replace(/(https?:\/\/[^\s?#]+)[?#]\S*/g, "$1")
@@ -36,18 +47,12 @@ export class PublicMessageLimiter {
   private readonly senders = new Map<string, Bucket>();
   private readonly contents = new Map<string, Bucket>();
 
-  allow(
-    senderKey: string,
-    contentKey: string,
-    powBits: number,
-    nowMs: number,
-  ): boolean {
-    if (powBits < POW_BYPASS_BITS) {
-      const sender = take(this.senders, senderKey, SENDER_CAPACITY, nowMs);
-      if (!spend(sender, SENDER_REFILL_PER_SEC, SENDER_CAPACITY, nowMs)) {
-        return false;
-      }
+  allow(senderKey: string, contentKey: string | null, nowMs: number): boolean {
+    const sender = take(this.senders, senderKey, SENDER_CAPACITY, nowMs);
+    if (!spend(sender, SENDER_REFILL_PER_SEC, SENDER_CAPACITY, nowMs)) {
+      return false;
     }
+    if (contentKey === null) return true;
     const content = take(this.contents, contentKey, CONTENT_CAPACITY, nowMs);
     return spend(content, CONTENT_REFILL_PER_SEC, CONTENT_CAPACITY, nowMs);
   }

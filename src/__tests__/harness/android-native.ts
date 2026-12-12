@@ -17,11 +17,10 @@
 //   emitAdapterState             change-only
 //   getRadioState
 //   requestEnableBluetooth
-//   openLocationSettings
 //   setBackgroundServiceEnabled
 //   startAdvertising             precondition rejections
 //   stopAdvertising              does NOT touch the foreground service
-//   startScanning                precondition rejections incl. location services
+//   startScanning                precondition rejections
 
 import { DeviceEventEmitter } from "react-native";
 import { DeviceOS } from "./os";
@@ -33,6 +32,7 @@ const EVT_MESH_STOP_REQUESTED = "AirhopBLE.meshStopRequested";
 const EVT_PACKET_RECEIVED = "AirhopBLE.packetReceived";
 const EVT_RSSI_UPDATED = "AirhopBLE.rssiUpdated";
 const EVT_SCAN_FAILED = "AirhopBLE.scanFailed";
+const EVT_ADVERTISE_FAILED = "AirhopBLE.advertiseFailed";
 
 // How a device is wired into a shared radio medium (see
 // simulation/harness/radio-fabric.ts). Without one installed, writes resolve
@@ -49,9 +49,6 @@ export interface RadioStateReport {
   supported: boolean;
   poweredOn: boolean;
   authorization: "granted" | "denied" | "blocked" | "unknown";
-  // Whether a scan on this device counts as a location access. API <=30 only.
-  locationRequiredForScan: boolean;
-  locationServicesEnabled: boolean;
   // -1 when the platform has nothing to say. Drives the power policy.
   batteryPercent: number;
   charging: boolean;
@@ -71,7 +68,6 @@ export interface BleNativeModule {
   setLiveMediaActive(active: boolean): Promise<void>;
   getRadioState(): Promise<RadioStateReport>;
   requestEnableBluetooth(): Promise<boolean>;
-  openLocationSettings(): Promise<boolean>;
   setBackgroundServiceEnabled(enabled: boolean): Promise<void>;
   setPowerMode(mode: string): Promise<void>;
   addListener(eventName: string): void;
@@ -195,8 +191,6 @@ export class AndroidBleModule implements BleNativeModule {
       supported,
       poweredOn: supported && this.os.adapter === "on",
       authorization: this.currentAuthorization(),
-      locationRequiredForScan: this.os.apiLevel < 31,
-      locationServicesEnabled: this.os.locationServicesEnabled,
       batteryPercent: this.batteryPercent,
       charging: this.charging,
       powerSaveMode: this.powerSaveMode,
@@ -234,15 +228,7 @@ export class AndroidBleModule implements BleNativeModule {
   }
 
   private currentAuthorization(): "granted" | "denied" {
-    // Answers for whatever the mesh needs at this API level, matching
-    // requiredBlePermissions() on both sides of the boundary.
-    if (this.os.apiLevel < 31) {
-      return this.os.checkPermission(
-        "android.permission.ACCESS_FINE_LOCATION",
-      ) === "granted"
-        ? "granted"
-        : "denied";
-    }
+    // The three permissions the mesh needs, matching ble-permissions.ts.
     const needed = [
       "android.permission.BLUETOOTH_SCAN",
       "android.permission.BLUETOOTH_ADVERTISE",
@@ -257,9 +243,8 @@ export class AndroidBleModule implements BleNativeModule {
     if (!this.os.hasBluetooth) return false;
     if (this.os.adapter === "on") return true;
     if (
-      this.os.apiLevel >= 31 &&
       this.os.checkPermission("android.permission.BLUETOOTH_CONNECT") !==
-        "granted"
+      "granted"
     ) {
       return false;
     }
@@ -275,11 +260,6 @@ export class AndroidBleModule implements BleNativeModule {
 
   // Scenario knob: how the user answers the system enable dialog.
   userWillEnableBluetooth = true;
-
-  async openLocationSettings(): Promise<boolean> {
-    this.os.log("native", "LOCATION_SETTINGS_OPENED");
-    return true;
-  }
 
   // The background service, deliberately not tied to advertising.
   async setBackgroundServiceEnabled(enabled: boolean): Promise<void> {
@@ -298,6 +278,10 @@ export class AndroidBleModule implements BleNativeModule {
   // How many times JS has asked. A device that can never advertise must be
   // asked once, not on a five-second loop for the life of the process.
   advertiseAttempts = 0;
+  // While set, the stack takes startAdvertising and then refuses it through
+  // AdvertiseCallback.onStartFailure with this code: 2 while another app holds
+  // every advertising slot, 5 on a chipset with no peripheral role.
+  advertiseRefusal: number | null = null;
 
   // Every precondition the platform will not report.
   async startAdvertising(
@@ -318,9 +302,8 @@ export class AndroidBleModule implements BleNativeModule {
       return rejectWith("UNSUPPORTED", "This device cannot advertise over BLE");
     }
     if (
-      this.os.apiLevel >= 31 &&
       this.os.checkPermission("android.permission.BLUETOOTH_ADVERTISE") !==
-        "granted"
+      "granted"
     ) {
       return rejectWith(
         "PERMISSION_DENIED",
@@ -341,6 +324,14 @@ export class AndroidBleModule implements BleNativeModule {
     this.advertising = true;
     this.os.log("native", "ADVERTISING_STARTED");
     this.radioPort?.radiosChanged();
+    const refusal = this.advertiseRefusal;
+    if (refusal === null) return;
+    // The stack answers after startAdvertising() has returned and resolved.
+    this.os.schedule(10, () => {
+      this.advertising = false;
+      this.os.log("native", "ADVERTISE_FAILED", String(refusal));
+      this.emitEvent(EVT_ADVERTISE_FAILED, { errorCode: refusal });
+    });
   }
 
   // Leaves the foreground service alone.
@@ -359,34 +350,10 @@ export class AndroidBleModule implements BleNativeModule {
     if (this.os.adapter !== "on") {
       return rejectWith("RADIO_OFF", "Bluetooth is switched off");
     }
-    if (this.os.apiLevel >= 31) {
-      if (
-        this.os.checkPermission("android.permission.BLUETOOTH_SCAN") !==
-        "granted"
-      ) {
-        return rejectWith(
-          "PERMISSION_DENIED",
-          "BLUETOOTH_SCAN not granted yet",
-        );
-      }
-    } else {
-      // Only below API 31. From there neverForLocation on BLUETOOTH_SCAN takes
-      // the scanner out of location's reach entirely.
-      if (
-        this.os.checkPermission("android.permission.ACCESS_FINE_LOCATION") !==
-        "granted"
-      ) {
-        return rejectWith(
-          "PERMISSION_DENIED",
-          "Location permission is required for BLE scan results below API 31",
-        );
-      }
-      if (!this.os.locationServicesEnabled) {
-        return rejectWith(
-          "LOCATION_SERVICES_OFF",
-          "Android withholds BLE scan results while location services are off",
-        );
-      }
+    if (
+      this.os.checkPermission("android.permission.BLUETOOTH_SCAN") !== "granted"
+    ) {
+      return rejectWith("PERMISSION_DENIED", "BLUETOOTH_SCAN not granted yet");
     }
     try {
       this.os.requirePermission("android.permission.BLUETOOTH_SCAN");
@@ -539,9 +506,6 @@ export class AndroidBleModule implements BleNativeModule {
 
   simulatePeerConnect(linkID: string): void {
     if (!this.scanning || this.os.adapter !== "on") return;
-    // The OS withholds scan results with location off, but only while a scan
-    // still counts as a location access, which is API <=30.
-    if (this.os.apiLevel < 31 && !this.os.locationServicesEnabled) return;
     this.centralLinks.set(linkID, { generation: this.os.gattGeneration });
     this.os.runOnThread("binder", () => {
       this.emitEvent(EVT_LINK_CONNECTED, {
@@ -573,13 +537,5 @@ export class AndroidBleModule implements BleNativeModule {
     this.characteristic = null;
     this.os.stopForegroundService();
     this.os.log("native", "FORCE_STOPPED_RADIOS", "no JS runtime to ask");
-  }
-
-  staleLinkCount(): number {
-    let stale = 0;
-    for (const [, link] of this.centralLinks) {
-      if (link.generation !== this.os.gattGeneration) stale++;
-    }
-    return stale;
   }
 }

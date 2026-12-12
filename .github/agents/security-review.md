@@ -61,7 +61,7 @@ Check for:
 - A send path that puts a packet of a signed type on the air without `signPacket`, or signs a `NOISE_ENCRYPTED` packet: **FAIL**
 - A receive path that acts on a signed type without `verifyPacket` against the sender's resolved key: **FAIL**
 - An unsigned kind trusted on its outer sender ID: **FAIL**
-- A `LEAVE`, `FILE_TRANSFER`, `VOICE_FRAME`, `VIDEO_FRAME` or `BOARD_POST` relayed, or its ID recorded, before `mayRelay` passes it: **FAIL**. Ingress may peek at the duplicate set first (`FloodRouter.seen`, which records nothing), so a copy of an ID already accepted skips the check
+- An `ANNOUNCE`, `CHANNEL_MSG`, `CHANNEL_MSG_AIRHOP`, `LEAVE`, `FILE_TRANSFER`, `VOICE_FRAME`, `VIDEO_FRAME`, `BOARD_POST` or broadcast `NOSTR_CARRIER` relayed, or its ID recorded, before `mayRelay` passes it: **FAIL**. An announce gated on a key pinned before it, rather than on what it proves itself: **FAIL**. Ingress may peek at the duplicate set first (`FloodRouter.seen`, which records nothing), so a copy of an ID already accepted skips the check
 - Anything tracked in `gossip-sync.ts` for serving before its handler accepted it, or served from a store another kind can evict: **FAIL**
 - A relay of a packet addressed to this node or sent under its own ID, or a relay TTL above what `relayDecision` allows: **FAIL**
 - Any UI render path (`src/features/`) that displays a message before signature verification: **FAIL**
@@ -129,7 +129,7 @@ Check for:
 - A token's declared unit trusted without checking it against its keysets, or coins locked to another key stored as balance: **FAIL**
 - A coin marked verified by anything but a swap the mint signed: **FAIL**
 - The recovery phrase shown or read for display before `confirmDeviceOwner` passes (unless the OS reports no lock at all): **FAIL**
-- NIP-60 wallet state not encrypted before Nostr publication: **FAIL**
+- Wallet state or proofs published to Nostr unencrypted: **FAIL**
 
 ### 9. Device Transfer (`src/core/move/`, `src/services/move-*.ts`)
 

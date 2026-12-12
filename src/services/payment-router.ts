@@ -426,7 +426,9 @@ async function payAsToken(params: {
     senderNickname: params.senderNickname,
   });
   const note =
-    route === "queued" ? tooLargeNoteKey(params.peerID, prepared.token) : null;
+    route === "queued"
+      ? tooLargeNoteKey(params.peerID, tokenForPeer(params.peerID, prepared))
+      : null;
 
   return {
     rail: railForRoute(route),
@@ -535,6 +537,18 @@ export function describePayResult(result: PayResult): string {
 export interface DeliverableToken {
   txId: string;
   token: string;
+  compactToken?: string;
+}
+
+// The token as this peer is sent it. A bitchat phone takes one only inside a
+// single private message, which DLEQ proofs usually overrun, so it gets the
+// coins without them, as bitchat-ios sends its own. An Airhop phone keeps
+// them, to check the token offline, and the ratchet carries the length.
+function tokenForPeer(peerID: string, prepared: DeliverableToken): string {
+  if (prepared.compactToken === undefined) return prepared.token;
+  const airhop =
+    !isNostrId(peerID) && getMeshService()?.peerRunsAirhop(peerID) === true;
+  return airhop ? prepared.token : prepared.compactToken;
 }
 
 // Exported for the Wallet tab's peer picker, which delivers a token built
@@ -552,6 +566,7 @@ export function deliverTokenToPeer(params: {
   const channel = `dm:${params.peerID}`;
   const chat = useChatStore.getState();
   chat.addChannel(channel);
+  const token = tokenForPeer(params.peerID, params.prepared);
 
   // The txId is the message id, so a delivery receipt settles the transaction.
   const message: ChatMessage = {
@@ -559,17 +574,13 @@ export function deliverTokenToPeer(params: {
     channel,
     senderID: service.getPeerID(),
     senderNickname: params.senderNickname ?? t("chat.you"),
-    text: params.prepared.token,
+    text: token,
     timestampMs: Date.now(),
     isMine: true,
     status: "sending",
   };
   chat.addMessage(message);
-  const route = service.sendDm(
-    params.peerID,
-    params.prepared.token,
-    params.prepared.txId,
-  );
+  const route = service.sendDm(params.peerID, token, params.prepared.txId);
 
   // A routeless send gets no receipt, so set the status from the route now.
   chat.setMessageStatus(
@@ -587,7 +598,7 @@ export function deliverTokenToPeer(params: {
   if ((route === "queued" || route === "needs-courier") && !params.final) {
     failSend(
       params.prepared.txId,
-      txFailure(routeKey(route, params.peerID, params.prepared.token)),
+      txFailure(routeKey(route, params.peerID, token)),
     );
   }
   return route;

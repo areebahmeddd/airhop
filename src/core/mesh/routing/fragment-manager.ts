@@ -1,7 +1,7 @@
 // Fragment manager: split a packet too large for one BLE frame into frames that
 // fit, and reassemble them on the far side.
 //
-// Wire-compatible with bitchat-ios BLEFragmentHandler / BLEFragmentAssemblyBuffer.
+// Wire-compatible with bitchat-ios fragmentation.
 //
 // Fragment payload layout (inside a FRAGMENT / 0x20 packet):
 //   [8 bytes: fragment stream ID (u64 BE, random per original packet)]
@@ -47,15 +47,15 @@ const FRAG_HEADER_LEN = 13; // 8 + 2 + 2 + 1
 //   13  the fragment header above
 // Fragments are deliberately unsigned, so no 64-byte signature: authenticity is
 // carried by the inner packet, checked after reassembly (verified when signed,
-// authenticated by its Noise session when a DM). bitchat does the same
-// (BLEOutboundFragmentPlanner sends `signature: nil`), and neither side's
-// fragment path inspects one.
+// authenticated by its Noise session when a DM). bitchat does the same, and
+// neither side's fragment path inspects one.
 const FRAME_OVERHEAD = 16 + 8 + 8 + FRAG_HEADER_LEN; // 45
 
 // Maximum data bytes per fragment, derived so the encoded frame lands exactly on
-// the budget. bitchat computes 469 from the same budget with a smaller header;
-// being a couple of bytes under it costs nothing, because the chunk size is a
-// sender-side choice that the receiver never has to agree with.
+// the budget. bitchat computes 469 from the same budget with a smaller header
+// (bitchat-ios cuts a larger link's limit less 43 instead); being a couple of
+// bytes under it costs nothing, because the chunk size is a sender-side choice
+// that the receiver never has to agree with.
 export const FRAG_DATA_SIZE = MAX_BLE_FRAME - FRAME_OVERHEAD; // 467 bytes
 
 // Max simultaneous reassembly slots. Matches bitchat.
@@ -71,8 +71,8 @@ const MAX_CONCURRENT = 128;
 const MAX_TOTAL_BYTES = 8 * 1024 * 1024;
 
 // The least data a fragment other than the last may carry. No sender cuts one
-// smaller: bitchat-ios never goes under its BLEOutboundFragmentPlanner
-// minimumChunkSize, 64, and Airhop's are FRAG_DATA_SIZE. Refusing smaller
+// smaller: bitchat-ios never goes under 64 bytes, and Airhop's are
+// FRAG_DATA_SIZE. Refusing smaller
 // bounds a slot's entries by its byte budget over 64, where empty or tiny
 // fragments would pack up to 10,000 map entries into almost no bytes, across
 // every slot.
@@ -90,6 +90,10 @@ const MIN_NONFINAL_FRAGMENT_BYTES = 64;
 // file silently. Idle time is the thing that actually means the sender is
 // gone.
 const TIMEOUT_MS = 30_000;
+// And a cap on the whole, far past the slowest real transfer (the 1 MiB file's
+// minute), so a sender trickling one fragment every half-minute cannot hold a
+// slot and its bytes for good.
+const MAX_LIFETIME_MS = 5 * 60_000;
 
 // Everything a frame carries besides its payload: the v2 header, sender and
 // recipient, the widest route (255 hops), the compressed-size field, the
@@ -99,7 +103,7 @@ const MAX_FRAME_OVERHEAD_BYTES =
 
 // An assembly holds no more than the frame its claimed type could decode to,
 // so a stream labeled as a public message cannot buffer a file's worth of
-// memory. Mirrors bitchat-ios PacketPayloadLimits.maxFrameBytes.
+// memory. bitchat-ios caps an assembly the same way.
 function maxAssemblyBytes(originalType: number): number {
   return maxPayloadBytes(originalType as PacketType) + MAX_FRAME_OVERHEAD_BYTES;
 }
@@ -118,6 +122,10 @@ export interface AssemblyInfo {
   // more than one (or the caller named none). Only a stream carried by a
   // single link can be attributed to the peer on that link.
   origin: string | null;
+  // Whether every fragment carried IS_RSR. A reassembled sync reply passes
+  // only when this holds, as bitchat-ios requires, so a fresh stream of
+  // unflagged fragments cannot smuggle an old packet in as a solicited reply.
+  allRSR: boolean;
 }
 
 export type FragmentCallback = (packet: Packet, info: AssemblyInfo) => void;
@@ -139,12 +147,14 @@ export interface FragmentIdentity {
 }
 
 // Split `packet` (must be too large to fit in one BLE frame) into fragment
-// packets ready to hand to the FloodRouter.
+// packets ready to hand to the FloodRouter. `data` is the packet's encoding,
+// passed by a caller that already has it so a large file is not compressed
+// twice.
 export function fragmentPacket(
   packet: Packet,
   identity: FragmentIdentity,
+  data: Uint8Array = encodePacket(packet),
 ): Packet[] {
-  const data = encodePacket(packet);
   if (data.length <= MAX_BLE_FRAME) {
     throw new Error("fragmentPacket called on packet that fits in one frame");
   }
@@ -157,7 +167,8 @@ export function fragmentPacket(
   const fragments: Packet[] = [];
 
   for (let i = 0; i < total; i++) {
-    const chunk = data.slice(i * FRAG_DATA_SIZE, (i + 1) * FRAG_DATA_SIZE);
+    // A view: buildFragmentPayload copies it.
+    const chunk = data.subarray(i * FRAG_DATA_SIZE, (i + 1) * FRAG_DATA_SIZE);
     const payload = buildFragmentPayload(
       streamID,
       i,
@@ -172,6 +183,9 @@ export function fragmentPacket(
       // its packet hides.
       ttl: packet.ttl,
       flags: 0,
+      // bitchat-ios drops a reassembled sync reply unless every fragment
+      // carried the flag too. Replies are TTL 0, so it cannot spread.
+      isRSR: packet.isRSR,
       senderID: senderIDBytes,
       // Carry the parent's recipient. A DM's fragments addressed to nobody are
       // classified by bitchat as public: it archives sealed private media in its
@@ -232,6 +246,10 @@ export function decodeFragmentPayload(
   const total = view.getUint16(10, false);
 
   if (total === 0 || total > 10_000 || index >= total) return null;
+  // A fragment of a fragment is refused, as bitchat-ios refuses it: no
+  // conformant sender cuts one again, and nesting is how a stream would hide
+  // its real type from the per-type checks above it.
+  if (payload[12] === PacketType.FRAGMENT) return null;
   const dataLength = payload.length - FRAG_HEADER_LEN;
   if (dataLength === 0) return null;
   if (index < total - 1 && dataLength < MIN_NONFINAL_FRAGMENT_BYTES) {
@@ -266,6 +284,7 @@ interface Assembly {
   updatedAt: number;
   startedAt: number;
   origin: string | null;
+  allRSR: boolean;
   byteCount: number;
 }
 
@@ -286,6 +305,7 @@ export class FragmentManager {
     onComplete: FragmentCallback,
     onProgress?: FragmentProgressCallback,
     origin?: string,
+    isRSR = false,
   ): void {
     const header = decodeFragmentPayload(payload);
     if (header === null) return;
@@ -321,6 +341,7 @@ export class FragmentManager {
         updatedAt: now,
         startedAt: now,
         origin: origin ?? null,
+        allRSR: true,
         byteCount: 0,
       };
       this.assemblies.set(key, asm);
@@ -354,6 +375,7 @@ export class FragmentManager {
     asm.byteCount += header.data.length;
     this.totalBytes += header.data.length;
     if (asm.origin !== origin) asm.origin = null;
+    if (!isRSR) asm.allRSR = false;
     // Progress keeps the assembly alive: a transfer that is still arriving is
     // not a stale one, however long it has been running.
     asm.updatedAt = Date.now();
@@ -383,7 +405,11 @@ export class FragmentManager {
       // The type every fragment claimed is what sized the assembly, so a packet
       // that turns out to be something else is refused.
       if (packet !== null && packet.type === asm.originalType) {
-        onComplete(packet, { startedAt: asm.startedAt, origin: asm.origin });
+        onComplete(packet, {
+          startedAt: asm.startedAt,
+          origin: asm.origin,
+          allRSR: asm.allRSR,
+        });
       }
     }
   }
@@ -413,9 +439,14 @@ export class FragmentManager {
 
   // Purge assemblies that have received nothing for TIMEOUT_MS.
   evictExpired(): void {
-    const cutoff = Date.now() - TIMEOUT_MS;
+    const now = Date.now();
     for (const [key, asm] of this.assemblies) {
-      if (asm.updatedAt < cutoff) this.drop(key);
+      if (
+        asm.updatedAt < now - TIMEOUT_MS ||
+        asm.startedAt < now - MAX_LIFETIME_MS
+      ) {
+        this.drop(key);
+      }
     }
   }
 

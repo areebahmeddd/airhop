@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "ホームに戻る",
   "common.last_updated": "最終更新: {date}",
+  "common.swipe": "スワイプして見る",
 
   "nav.aria": "メインナビゲーション",
   "nav.home": "Airhop ホーム",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "アーキテクチャ",
-  "footer.link.blogs": "ブログ",
+  "footer.link.brand": "ブランドキット",
   "footer.link.faq": "よくある質問",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -63,22 +64,19 @@ const strings: Strings = {
   "home.about.link.mesh": "Bluetooth Low Energy メッシュ",
   "home.about.link.wire_protocol": "ワイヤプロトコル",
   "home.about.body.built":
-    "Airhop は、{mesh} 上でのプライベートなピアツーピア通信のための iOS・Android 向けオープンソースアプリです。{bitchat} を土台とし、その {wire_protocol} とセキュリティモデルを再利用したうえで、オフラインの {ecash} 決済とオフライン AI を加えています。インターネット接続がまったくなくても動作し、メッセージは近くの端末を経由して自動的に中継されます (屋内では 1 ホップあたりおよそ 30〜50 メートル、屋外ではさらに遠く)。最大 7 ホップです。",
+    "Airhop は、{mesh} 上でのプライベートなピアツーピア通信のための iOS・Android 向けオープンソースアプリです。{bitchat} を土台とし、その {wire_protocol} とセキュリティモデルを再利用しています。インターネット接続がまったくなくても動作し、メッセージは近くの端末を経由して自動的に中継されます (屋内では 1 ホップあたりおよそ 30〜50 メートル、屋外ではさらに遠く)。最大 7 ホップです。",
   "home.about.body.identity":
-    "あなたの識別情報は端末上で生成される {ed25519} の鍵ペアで、{ios_keychain} または {android_keystore} に保存されます。アカウントも登録もなく、サーバーに触れるものは何もありません。つまり、削除すればあなたにつながる痕跡が何も残らない使い捨てアプリとしても使えます。",
+    "あなたの識別情報は端末上で生成される {ed25519} の鍵ペアで、{ios_keychain} または {android_keystore} に保存されます。アカウントも登録もなく、サーバーに触れるものは何もありません。つまり、アプリを削除すれば、あなたにつながる痕跡は何も残りません。",
   "home.about.body.crypto":
-    "各セッションは認証付きハンドシェイクに {noise} プロトコルを使います。Airhop 端末どうしのライブのダイレクトメッセージは {ratchet} アルゴリズムを使うため、後から鍵が漏えいしても送信済みのメッセージは開けません。緊急消去はすべての鍵とメッセージを数秒で破棄します。",
+    "各セッションは認証付きハンドシェイクに {noise} プロトコルを使います。ライブのダイレクトメッセージは {ratchet} アルゴリズムを使うため、後から鍵が漏えいしても送信済みのメッセージは開けません。緊急消去はすべての鍵とメッセージを数秒で破棄します。",
   "home.about.body.internet":
     "あなたと相手が Bluetooth の圏外にいるときは、{nostr} リレーがインターネット経由の橋渡しとなり、{nip17} 形式でギフトラップしたダイレクトメッセージを使います。そのため二人ともオンラインであれば、メッシュは世界規模に広がります。{tor} は iOS でも Android でも {arti} 経由で利用でき、Tor をブロックするネットワーク向けに{obfs4}、{snowflake}、{webtunnel} のブリッジもあります。",
   "home.about.optional.title": "Airhop には、自分で有効にできる任意の機能があります:",
   "home.about.optional.payments.label": "オフライン決済:",
   "home.about.optional.payments.body":
-    "{cashu} プロトコルを使い、メッシュ上で送金と受け取りができます (Bitcoin のみ)。",
-  "home.about.optional.ai.label": "オフライン AI:",
-  "home.about.optional.ai.body":
-    "重要な質問に答えられる、端末上で動く小さな AI アシスタント。処理もデータもすべて端末内にとどまります。",
+    "{cashu} {ecash} プロトコルを使い、メッシュ上で送金と受け取りができます。",
   "home.about.body.compatible":
-    "Airhop はプロトコルの層で bitchat と互換です。同じメッシュ上の Airhop 端末と bitchat 端末は自動的に互いを検出し、設定なしでメッセージとダイレクトメッセージをやり取りできます。",
+    "Airhop はプロトコルの層で bitchat と互換です。同じメッシュ上の Airhop 端末と bitchat 端末は自動的に互いを検出し、設定なしでメッセージをやり取りできます。",
 
   "home.situations.eyebrow": "必要になるとき",
   "home.situations.title": "ネットワークが落ちた日のために。",
@@ -141,7 +139,6 @@ const strings: Strings = {
   "home.how.reach.title": "さらに遠くへ",
   "home.how.reach.line":
     "インターネットがあれば、Nostr リレーが同じ会話をさらに遠くまで運びます。必要なら Tor 経由で。",
-  "home.how.swipe": "スワイプして見る",
   "home.how.diagram": "BLE メッシュ · ローカルのピアツーピアネットワーク",
   "home.how.legend.node": "BLE メッシュのノード (オフライン)",
   "home.how.legend.relay": "マルチホップ中継 (Noise XX で暗号化)",
@@ -165,12 +162,15 @@ const strings: Strings = {
   "home.features.messaging.location.name": "位置チャンネル",
   "home.features.messaging.location.line": "場所に結びついたルーム。ひと区画から地域まで。",
   "home.features.messaging.groups.name": "プライベートなチャンネルとグループ",
-  "home.features.messaging.groups.line": "ルームへの招待リンク、または最大 16 人の署名済みリスト。",
+  "home.features.messaging.groups.line": "ルームへの招待リンク、または最大 64 人の署名済みリスト。",
   "home.features.messaging.board.name": "掲示板",
   "home.features.messaging.board.line": "最大 7 日間、その地域に貼り出される告知。",
   "home.features.messaging.voice.name": "ライブ音声と映像",
   "home.features.messaging.voice.line":
     "マイクを押して話すか、カメラでライブ配信。圏内の相手に届きます。",
+  "home.features.messaging.ring.name": "呼び出す",
+  "home.features.messaging.ring.line":
+    "近くの連絡先の電話を鳴らして、メッセージを確認してもらいます。",
   "home.features.messaging.notes.name": "ボイスメモ",
   "home.features.messaging.notes.line": "録音した音声。道順を打ち込むより速い。",
   "home.features.messaging.files.name": "写真・動画・ファイル",
@@ -205,7 +205,8 @@ const strings: Strings = {
   "home.features.networking.hops.name": "マルチホップ中継",
   "home.features.networking.hops.line": "各端末がメッセージを受け渡し、最大 7 ホップ。",
   "home.features.networking.bridge.name": "メッシュブリッジ",
-  "home.features.networking.bridge.line": "公開チャットを、圏外にいる近くの集団とつなぎます。",
+  "home.features.networking.bridge.line":
+    "公開チャットを、インターネット経由で圏外の集団とつなぎます。",
   "home.features.networking.wifi.name": "Wi-Fi の高速経路",
   "home.features.networking.wifi.line": "Android どうし、iPhone どうしなら転送がより速く。",
   "home.features.networking.bitchat.name": "bitchat と互換",
@@ -233,10 +234,11 @@ const strings: Strings = {
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
     "Lightning ネットワーク経由で bitcoin をチャージ、または引き出し。",
-  "home.features.optional.ai.name": "ローカル AI",
-  "home.features.optional.ai.line": "端末上で回答。端末から出ていくものはありません。",
-  "home.features.optional.social.name": "ソーシャル連携",
-  "home.features.optional.social.line": "同じ識別情報で Bluesky と Mastodon へ。",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Nostr の連絡先に支払い、相手の鍵でロックして本人しか使えないようにします。",
+  "home.features.optional.recovery.name": "ウォレットの復元",
+  "home.features.optional.recovery.line": "12 個の単語で、新しい端末に残高を復元できます。",
 
   "home.compare.eyebrow": "他との比較",
   "home.compare.title": "オフラインで、追加機材なしで、オープン。",
@@ -307,11 +309,6 @@ const strings: Strings = {
   "page.faq.contact":
     "ここで答えが見つからない質問は {email} に送るか、{github} でディスカッションを開いてお尋ねください。",
 
-  "page.blogs.eyebrow": "ブログ",
-  "page.blogs.title": "近日公開",
-  "page.blogs.body":
-    "メッシュネットワーク、プライバシー、オフラインファーストのソフトウェアについての記事。",
-
   "page.brand.eyebrow": "ブランド",
   "page.brand.title": "ブランドキット",
   "page.brand.meta":
@@ -334,21 +331,16 @@ const strings: Strings = {
 
   "seo.architecture.title": "アーキテクチャ — Airhop",
   "seo.architecture.description":
-    "Airhop の仕組みを上から下まで: 識別情報、通信手段の選択、Bluetooth メッシュ、暗号化、インターネット層、Tor、オフライン ecash、端末内 AI、そして bitchat 互換のワイヤ形式。",
+    "Airhop の仕組みを上から下まで: 識別情報、通信手段の選択、Bluetooth メッシュ、暗号化、インターネット層、Tor、オフライン ecash、そして bitchat 互換のワイヤ形式。",
   "seo.architecture.breadcrumb": "アーキテクチャ",
   "seo.architecture.headline": "Airhop のアーキテクチャ",
   "seo.architecture.summary":
-    "Airhop の完全な技術解説: 識別情報、通信手段、Bluetooth メッシュ、暗号化、Nostr のインターネット層、Tor、Cashu ウォレット、端末内 AI アシスタント、ワイヤ形式。",
+    "Airhop の完全な技術解説: 識別情報、通信手段、Bluetooth メッシュ、暗号化、Nostr のインターネット層、Tor、Cashu ウォレット、ワイヤ形式。",
 
   "seo.faq.title": "よくある質問 — Airhop",
   "seo.faq.description":
     "Airhop の Bluetooth メッシュ通信、暗号化、オフライン決済、Nostr のインターネット層、bitchat との互換性についての回答。",
   "seo.faq.breadcrumb": "よくある質問",
-
-  "seo.blogs.title": "ブログ — Airhop",
-  "seo.blogs.description":
-    "メッシュネットワーク、プライバシー、オフラインファーストのソフトウェアについての記事。",
-  "seo.blogs.breadcrumb": "ブログ",
 
   "seo.brand.title": "ブランドキット — Airhop",
   "seo.brand.description":

@@ -1,11 +1,14 @@
 // Private group wire + crypto (0x25 messages, creator-signed state over Noise).
 import { ed25519, x25519 } from "@noble/curves/ed25519.js";
+import { bytesToHex } from "@noble/hashes/utils.js";
 import {
   decodeGroupEnvelope,
   decodeGroupState,
   decodeRoster,
   encodeGroupState,
   encodeRoster,
+  GROUP_MAX_MEMBERS,
+  GROUP_NAME_MAX_BYTES,
   groupFingerprint,
   groupStateAction,
   newGroupID,
@@ -74,6 +77,47 @@ describe("group state (invite/key update)", () => {
     expect(decoded.members).toHaveLength(2);
     expect([...decoded.key]).toEqual([...key]);
     expect(verifyGroupState(decoded)).toBe(true);
+  });
+
+  it("carries a full group at its largest, and refuses one member more", () => {
+    // 64-byte names, a Nostr route each and every member an admin: the
+    // biggest state the cap allows.
+    const people = Array.from({ length: GROUP_MAX_MEMBERS }, (_, i) =>
+      member(`${i}`.padEnd(64, "x")),
+    );
+    for (const p of people) {
+      p.member.nostrPubkeyHex = bytesToHex(
+        crypto.getRandomValues(new Uint8Array(32)),
+      );
+    }
+    const creator = people[0];
+    const group: BitchatGroup = {
+      groupID: newGroupID(),
+      name: "n".repeat(GROUP_NAME_MAX_BYTES),
+      epoch: 3,
+      members: people.map((p) => p.member),
+      creatorFingerprint: creator.member.fingerprint,
+      adminFingerprints: people.map((p) => p.member.fingerprint),
+    };
+    const state = signGroupState(group, newGroupKey(), creator.signPriv)!;
+    const bytes = encodeGroupState(state)!;
+    // The gift wrap test in bitchat-envelope sends 16 KiB.
+    expect(bytes.length).toBeLessThan(16 * 1024);
+    const decoded = decodeGroupState(bytes)!;
+    expect(decoded.members).toHaveLength(GROUP_MAX_MEMBERS);
+    expect(decoded.members[63].nostrPubkeyHex).toBe(
+      people[63].member.nostrPubkeyHex,
+    );
+    expect(verifyGroupState(decoded)).toBe(true);
+
+    const extra = member("one too many").member;
+    expect(
+      signGroupState(
+        { ...group, members: [...group.members, extra] },
+        newGroupKey(),
+        creator.signPriv,
+      ),
+    ).toBeNull();
   });
 
   it("fails verification if the roster is tampered", () => {
@@ -262,5 +306,43 @@ describe("groupStateAction", () => {
         myFingerprint: ME,
       }),
     ).toBe("remove");
+  });
+
+  // Two co-admins rotating at once both reach the same epoch with different
+  // keys. Every member keeps the smaller key, so they converge.
+  describe("two rotations to the same epoch", () => {
+    const low = new Uint8Array(32).fill(1);
+    const high = new Uint8Array(32).fill(2);
+    const ctx = (heldKey: Uint8Array) => ({
+      heldCreatorFingerprint: CREATOR,
+      heldEpoch: 2,
+      heldKey,
+      myFingerprint: ME,
+    });
+    const at2 = (key: Uint8Array) => ({
+      ...state(CREATOR, [CREATOR, ME], 2),
+      key,
+    });
+
+    test("the smaller key replaces the held one", () => {
+      expect(groupStateAction(at2(low), ctx(high))).toBe("apply");
+    });
+
+    test("the larger key is refused", () => {
+      expect(groupStateAction(at2(high), ctx(low))).toBe("reject");
+    });
+
+    test("the same key is applied again", () => {
+      expect(groupStateAction(at2(low), ctx(low))).toBe("apply");
+    });
+
+    test("a newer epoch is applied whatever its key", () => {
+      expect(
+        groupStateAction(
+          { ...state(CREATOR, [CREATOR, ME], 3), key: high },
+          ctx(low),
+        ),
+      ).toBe("apply");
+    });
   });
 });

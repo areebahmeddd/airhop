@@ -8,7 +8,8 @@
 //
 // Rings for RING_ALERT_DURATION_MS from arrival: Android's ringtone loop, or
 // a haptic pulse where the loop cannot start (iOS, silent mode, Do Not
-// Disturb). Only Open and Snooze answer the sender. Closing the sheet
+// Disturb). With no overlay mounted, notification-pipeline starts the loop
+// instead. Only Open and Snooze answer the sender. Closing the sheet
 // silences it and sends nothing, as swiping a call banner away does; the
 // bell row and tray card stay as the record.
 //
@@ -18,6 +19,7 @@
 import { useT } from "@i18n";
 import { ringPulse } from "@platform/haptics";
 import { startRingAlert, stopRingAlert } from "@platform/ring-alert";
+import { Feather } from "@react-native-vector-icons/feather/static";
 import { getMeshService } from "@services/mesh-service";
 import {
   endRingAlertFor,
@@ -48,7 +50,6 @@ import {
   Text,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   BUTTON_HEIGHT,
   FontSize,
@@ -82,9 +83,11 @@ function useIsTopHost(): boolean {
   useEffect(() => {
     hosts.push(id);
     notifyHosts();
+    const detach = useIncomingRingStore.getState().attachOverlay();
     return () => {
       hosts.splice(hosts.indexOf(id), 1);
       notifyHosts();
+      detach();
     };
   }, [id]);
   return useSyncExternalStore(
@@ -97,7 +100,6 @@ export default function RingAlertSheet(): React.JSX.Element {
   const T = useT();
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
-  const insets = useSafeAreaInsets();
   const isTop = useIsTopHost();
   const current = useIncomingRingStore((s) => s.current);
   const ring = isTop ? current : null;
@@ -199,11 +201,16 @@ export default function RingAlertSheet(): React.JSX.Element {
     <BottomSheet
       visible={visible}
       onClose={handleDismiss}
-      sheetStyle={[styles.sheet, { paddingBottom: Spacing.xl + insets.bottom }]}
+      sheetStyle={styles.sheet}
     >
-      <View style={styles.bellRow}>
-        <Text style={styles.bell}>🔔</Text>
-      </View>
+      <Feather
+        name="bell"
+        size={36}
+        color={Colors.textPrimary}
+        style={styles.bell}
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+      />
       <Text style={styles.title}>
         {ring ? T("chat.ring.alert.title", { sender: ring.senderName }) : ""}
       </Text>
@@ -242,14 +249,12 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
   return StyleSheet.create({
     sheet: {
       paddingHorizontal: Spacing.xl,
+      paddingBottom: Spacing.xl,
       gap: Spacing.sm,
       alignItems: "center",
     },
-    bellRow: {
-      marginBottom: Spacing.xs,
-    },
     bell: {
-      fontSize: 40,
+      marginBottom: Spacing.xs,
     },
     title: {
       fontSize: FontSize.lg,

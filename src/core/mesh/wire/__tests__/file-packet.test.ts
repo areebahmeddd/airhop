@@ -1,4 +1,4 @@
-// The file-transfer TLV (bitchat's BitchatFilePacket): round trips, the MIME
+// The file-transfer TLV (bitchat's file packet): round trips, the MIME
 // allow-list, the size caps and the file names put on the wire. That the bytes
 // decode in both bitchat clients is pinned in file-packet-bitchat-compat.test.ts.
 import {

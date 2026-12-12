@@ -119,12 +119,14 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-// Feeds `seconds` of 8 fps video with a keyframe every 2 s, plus audio.
+// Feeds `seconds` of 8 fps video with a keyframe every 2 s, plus audio, into
+// `channel`.
 function feed(
   receiver: LiveVideoReceiver,
   packetizer: VideoStreamPacketizer,
   seconds: number,
   startMs = 0,
+  channel = ROOM,
 ): void {
   for (let t = startMs; t < startMs + seconds * 1000; t += 125) {
     const keyframe = t % 2000 === 0;
@@ -149,7 +151,7 @@ function feed(
       ),
       ...packetizer.tick(t),
     ];
-    for (const p of packets) receiver.onPacket(SENDER, ROOM, p);
+    for (const p of packets) receiver.onPacket(SENDER, channel, p);
     now += 125;
     jest.advanceTimersByTime(125);
   }
@@ -186,6 +188,21 @@ describe("LiveVideoReceiver", () => {
       name: `video_${streamID}.mp4`,
       durationMs: 3_000,
     });
+  });
+
+  // So the quota on received media never evicts it for a public file.
+  test("a stream sealed to us records under the private prefix", () => {
+    const { receiver } = setup();
+    const { packetizer } = stream();
+    const dm = `dm:${SENDER}`;
+    for (const p of packetizer.start()) receiver.onPacket(SENDER, dm, p);
+    feed(receiver, packetizer, 0.5, 0, dm);
+    expect(native.startRecording).toHaveBeenCalledTimes(1);
+    expect(
+      String(native.startRecording.mock.calls[0][1]).startsWith(
+        "file:///cache/airhop_in_dm_",
+      ),
+    ).toBe(true);
   });
 
   test("nothing is decoded or heard unless the room is open and unmuted", () => {
@@ -520,6 +537,76 @@ describe("LiveVideoReceiver", () => {
     expect(native.releaseDecoder).toHaveBeenCalledWith(`${SENDER}:${streamID}`);
   });
 
+  test("a stream past its byte rate stays ended", () => {
+    const { receiver } = setup();
+    const { packetizer } = stream();
+    for (const p of packetizer.start()) receiver.onPacket(SENDER, ROOM, p);
+    for (let i = 0; i < 1_200; i++) {
+      for (const p of packetizer.add(
+        {
+          track: "video",
+          ptsMs: i,
+          keyframe: false,
+          data: new Uint8Array(300).fill(1),
+        },
+        0,
+      )) {
+        receiver.onPacket(SENDER, ROOM, p);
+      }
+    }
+    expect(receiver.streamCount).toBe(0);
+    feed(receiver, packetizer, 2, 2_000);
+    expect(receiver.streamCount).toBe(0);
+  });
+
+  // High over Wi-Fi Aware or LAN is about 60 kB/s, inside the rate, and passes
+  // a segment's 24 MiB in about seven minutes while the sender is still live.
+  test("a stream past one segment's total goes on in the next", async () => {
+    const { receiver } = setup();
+    const { packetizer, streamID } = stream();
+    for (const p of packetizer.start()) receiver.onPacket(SENDER, ROOM, p);
+    // About 80 kB/s, under the rate, so only the total can close it. A copy
+    // of a packet counts against the budget as the first did, which spares
+    // encoding 24 MiB of parity here.
+    const UNIT_MS = 100;
+    let t = 0;
+    const segmentRows = () =>
+      (useChatStore.getState().messages[ROOM] ?? []).filter((m) =>
+        m.id.startsWith(liveVideoRowID(SENDER, streamID)),
+      );
+    while (segmentRows().length < 2 && t < 600_000) {
+      const packets = [
+        ...packetizer.add(
+          {
+            track: "video",
+            ptsMs: t,
+            keyframe: t % 2_000 === 0,
+            data: new Uint8Array(600).fill(5),
+          },
+          t,
+        ),
+        ...packetizer.tick(t),
+      ];
+      let bytes = 0;
+      for (const p of packets) {
+        receiver.onPacket(SENDER, ROOM, p);
+        bytes += p.length;
+      }
+      const last = packets.at(-1);
+      while (last !== undefined && bytes < 8_000) {
+        receiver.onPacket(SENDER, ROOM, last);
+        bytes += last.length;
+      }
+      now += UNIT_MS;
+      t += UNIT_MS;
+      jest.advanceTimersByTime(UNIT_MS);
+      await Promise.resolve();
+    }
+    expect(t).toBeGreaterThan(250_000);
+    expect(segmentRows()).toHaveLength(2);
+    expect(receiver.streamCount).toBe(1);
+  });
+
   test("live video switched off shows nothing", () => {
     useSettingsStore.setState({ liveVideoEnabled: false });
     const { receiver } = setup();
@@ -570,15 +657,16 @@ describe("LiveVideoReceiver", () => {
       },
     });
     const received = `airhop_in_${earlier}_video_1112131415161718.mp4`;
+    const fromDm = `airhop_in_dm_${earlier}_video_4142434445464748.mp4`;
     const sent = `airhop_${earlier}_video_2122232425262728.mp4`;
     const thisProcess = `airhop_in_${later}_video_3132333435363738.mp4`;
     const photo = `airhop_in_${earlier}_photo.jpg`;
-    for (const name of [kept, received, sent, thisProcess, photo]) {
+    for (const name of [kept, received, fromDm, sent, thisProcess, photo]) {
       mockCache.add(name);
     }
     try {
       setup().receiver.dropStaleRows();
-      expect(mockDeleted.sort()).toEqual([received, sent].sort());
+      expect(mockDeleted.sort()).toEqual([received, fromDm, sent].sort());
     } finally {
       mockCache.clear();
       mockDeleted.length = 0;

@@ -153,12 +153,6 @@ describe("computeMeshBanners", () => {
       ["adapter-off", "ble-adapter-off", "enable-bluetooth"],
       ["permission-denied", "ble-permission", "open-app-settings"],
       ["permission-blocked", "ble-permission-blocked", "open-app-settings"],
-      ["location-permission", "ble-location-permission", "open-app-settings"],
-      [
-        "location-services-off",
-        "ble-location-services",
-        "open-location-settings",
-      ],
       ["unsupported", "ble-unsupported", undefined],
       ["starting", "ble-starting", undefined],
     ];
@@ -358,8 +352,6 @@ describe("computeMeshBanners", () => {
       "adapter-off",
       "permission-denied",
       "permission-blocked",
-      "location-permission",
-      "location-services-off",
       "unsupported",
     ] as const) {
       const banner = computeMeshBanners({ ...HEALTHY, bleBlocker: blocker })[0];

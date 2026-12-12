@@ -24,8 +24,8 @@ export class LiveVideoCongestionController {
   skipEpisodes = 0;
 
   private readonly minBitrate: number;
-  private readonly highWater: number;
-  private readonly skipWater: number;
+  private highWater: number;
+  private skipWater: number;
   private readonly lowWater: number;
   private lastDecreaseMs = -Infinity;
   private lastIncreaseMs = -Infinity;
@@ -46,6 +46,12 @@ export class LiveVideoCongestionController {
     this.skipWater = options.skipWater ?? 48;
     this.lowWater = options.lowWater ?? 4;
     this.bitrate = maxBitrate;
+  }
+
+  // The route narrowed mid-stream; the bitrate carries on from where it is.
+  setMarks(highWater: number, skipWater: number): void {
+    this.highWater = highWater;
+    this.skipWater = skipWater;
   }
 
   onBacklog(backlog: number, nowMs: number): CongestionDecision {

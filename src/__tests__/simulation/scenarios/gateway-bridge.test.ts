@@ -552,6 +552,61 @@ test("N12 a deposit that lands just after the carrier drops is held, then publis
   s.assert(true);
 });
 
+test("N28 a deposit every relay refused goes out once one takes it", async () => {
+  const s = (scenario = new Scenario({
+    id: "N28",
+    title: "the relays say no, then yes",
+    seed: 728,
+  }));
+  const radio = new RadioFabric(s.world);
+  const relay = new RelayFabric(s.world);
+
+  const gateway = SimDevice.create(
+    s.world,
+    { ...android("gateway", 11), gatewayEnabled: true },
+    relay,
+  );
+  const stranded = SimDevice.create(s.world, android("stranded", 22), relay);
+  const cast = [gateway, stranded];
+  for (const d of cast) {
+    radio.add(d);
+    locations().place(d.id, PLACES.bengaluru);
+  }
+  s.track(...cast);
+  relay.setOffline("stranded", true);
+  for (const d of cast) d.launch();
+
+  await waitForCoarse(s.world, () => stranded.peerCount() === 1, 40_000);
+  for (const d of cast) d.joinChannel(CELL_CHANNEL);
+  await cellsResolved(s, cast, CELL_CHANNEL);
+  await waitForCoarse(s.world, () => stranded.seesGateway(), 60_000);
+
+  // Connected the whole time, so no connect edge comes to flush it.
+  relay.setAllRelayConditions({ refusePublish: true });
+  stranded.send(CELL_CHANNEL, "said no at first");
+  await settleIn(s, 15_000);
+  const published = (): boolean =>
+    relay
+      .eventsOfKind(KIND_GEOHASH_MESSAGE)
+      .some((e) => e.content.includes("said no at first"));
+  s.check(
+    "nothing was stored while every relay refused it",
+    !published(),
+    "a refusing relay stored it",
+  );
+
+  relay.setAllRelayConditions({ refusePublish: false });
+  const out = await waitForCoarse(s.world, published, 120_000);
+  s.check(
+    "the refused deposit went out once a relay took it",
+    out,
+    "it was dropped after the first refusal",
+  );
+
+  s.expectNone("process health", noCrashes(cast));
+  s.assert(true);
+});
+
 // ---- Mesh bridge ----
 
 // Two groups of people in one place who cannot hear each other over Bluetooth:

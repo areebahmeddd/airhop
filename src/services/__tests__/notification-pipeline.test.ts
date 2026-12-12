@@ -29,9 +29,16 @@ let mockChat = {
   unreadCounts: {} as Record<string, number>,
   activeChannel: "",
   channelKeys: {} as Record<string, string>,
+  messages: {} as Record<string, ChatMessage[]>,
 };
 const mockRecord = jest.fn();
 const mockShowRing = jest.fn();
+const mockStartRing = jest.fn();
+// What the overlay store holds once `show` has run.
+let mockOverlay: { overlays: number; current: { ringID: string } | null } = {
+  overlays: 1,
+  current: null,
+};
 
 jest.mock("react-native", () => ({
   Platform: { OS: "android" },
@@ -61,7 +68,12 @@ jest.mock("@store/chat-store", () => ({
   },
 }));
 jest.mock("@store/incoming-ring-store", () => ({
-  useIncomingRingStore: { getState: () => ({ show: mockShowRing }) },
+  useIncomingRingStore: {
+    getState: () => ({ show: mockShowRing, ...mockOverlay }),
+  },
+}));
+jest.mock("@platform/ring-alert", () => ({
+  startRingAlert: (ms: number) => mockStartRing(ms),
 }));
 jest.mock("@store/peer-store", () => ({
   countReachablePeers: (peers: Record<string, unknown>) =>
@@ -74,6 +86,7 @@ jest.mock("@store/peer-store", () => ({
   },
 }));
 jest.mock("@store/ring-store", () => ({
+  RING_ALERT_DURATION_MS: 45_000,
   subscribeInboundRings: (fn: Listener<unknown>) => {
     mockRingListeners.add(fn);
     return () => mockRingListeners.delete(fn);
@@ -133,9 +146,11 @@ beforeEach(() => {
     unreadCounts: {},
     activeChannel: "",
     channelKeys: {},
+    messages: {},
   };
   mockReading = false;
   mockAppActive = false;
+  mockOverlay = { overlays: 1, current: null };
   useSettingsStore.setState({
     ringAlertsEnabled: true,
     hideNotificationPreviews: false,
@@ -227,6 +242,33 @@ describe("startNotificationPipeline", () => {
     expect(mockHandleInbound).toHaveBeenCalledTimes(1);
   });
 
+  // The store holds the reaction before listeners hear of it, so the pipeline
+  // reads the sender's history from there.
+  test("stays quiet for a reaction taken back, not for one added", () => {
+    startNotificationPipeline(() => "alice");
+    const on = message({ id: "r1", text: "[react:m0:👍]" });
+    const off = message({ id: "r2", text: "[react:m0:👍]" });
+
+    mockChat.messages = { "#mesh": [on] };
+    arrive(on);
+    mockChat.messages = { "#mesh": [on, off] };
+    arrive(off);
+
+    expect(mockHandleInbound).toHaveBeenCalledTimes(1);
+    expect(mockHandleInbound.mock.calls[0][0]).toMatchObject({ id: "r1" });
+  });
+
+  // The row stays hidden, so its "@alice" would raise a banner for nothing
+  // anyone can see, past the mute.
+  test("does not take a reaction for a mention in a muted channel", () => {
+    mockChat.mutedChannels = ["#mesh"];
+    startNotificationPipeline(() => "alice");
+
+    arrive(message({ text: "[react: @alice:👍]" }));
+
+    expect(mockHandleInbound).not.toHaveBeenCalled();
+  });
+
   test("lets a muted channel's mention through only with our suffix", () => {
     mockChat.mutedChannels = ["#mesh"];
     startNotificationPipeline(
@@ -278,6 +320,43 @@ describe("startNotificationPipeline", () => {
 
     expect(mockShowRing).toHaveBeenCalledWith(ring);
     expect(mockRaiseRing).toHaveBeenCalledWith(ring.peerID, "bob");
+  });
+
+  // The app swiped from recents leaves the mesh running with no overlay, and
+  // the ring must still ring rather than post one card.
+  test("a ring with no overlay mounted starts the loop for its window", () => {
+    startNotificationPipeline(() => "alice");
+    const ring = {
+      peerID: "b0b0b0b0b0b0b0b0",
+      senderName: "bob",
+      ringID: "r1",
+      receivedAtMs: Date.now(),
+    };
+    mockOverlay = { overlays: 0, current: { ringID: "r1" } };
+
+    for (const fn of mockRingListeners) fn(ring);
+
+    expect(mockStartRing).toHaveBeenCalledTimes(1);
+    const ms = mockStartRing.mock.calls[0][0] as number;
+    expect(ms).toBeGreaterThan(44_000);
+    expect(ms).toBeLessThanOrEqual(45_000);
+  });
+
+  test("the overlay rings when it is mounted, and a queued ring waits", () => {
+    startNotificationPipeline(() => "alice");
+    const ring = {
+      peerID: "b0b0b0b0b0b0b0b0",
+      senderName: "bob",
+      ringID: "r2",
+      receivedAtMs: Date.now(),
+    };
+
+    mockOverlay = { overlays: 1, current: { ringID: "r2" } };
+    for (const fn of mockRingListeners) fn(ring);
+    mockOverlay = { overlays: 0, current: { ringID: "r1" } };
+    for (const fn of mockRingListeners) fn(ring);
+
+    expect(mockStartRing).not.toHaveBeenCalled();
   });
 
   // On iOS a ring is pulses already handed to the OS, which the mesh's own

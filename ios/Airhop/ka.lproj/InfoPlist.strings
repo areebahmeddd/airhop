@@ -1,7 +1,6 @@
 /* Keys mirror ios/Airhop/Info.plist, the English copy. Guarded by npm run i18n:native. */
 
 "NSBluetoothAlwaysUsageDescription" = "Airhop ბლუთუზს იყენებს მეშში ახლომდებარე მოწყობილობებთან კავშირისთვის.";
-"NSBluetoothPeripheralUsageDescription" = "Airhop ბლუთუზს იყენებს, რომ ახლომდებარე კვანძებს შენი აქ ყოფნა აცნობოს.";
 "NSLocalNetworkUsageDescription" = "Airhop ლოკალურ ქსელს იყენებს, რომ დიდი მოცულობის გადაცემისას (ვიდეო, დიდი ფაილები) ახლომდებარე მოწყობილობებს პირდაპირ დაუკავშირდეს.";
 "NSCameraUsageDescription" = "Airhop კამერას იყენებს კონტაქტის QR კოდის სკანირებისთვის და ახლომდებარე კვანძებთან გასაზიარებელი ფოტოებისა და ვიდეოების გადასაღებად.";
 "NSMicrophoneUsageDescription" = "Airhop მიკროფონს იყენებს ხმოვანი და ვიდეოჩანაწერების ჩასაწერად და ცოცხალი ხმის ახლომდებარე კვანძებამდე მისატანად.";

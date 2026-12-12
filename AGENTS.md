@@ -4,7 +4,7 @@
 
 ## What You're Working In
 
-**Airhop** is a React Native app (Expo bare workflow, New Architecture) for iOS and Android: offline-first, end-to-end encrypted messaging over a Bluetooth mesh, with Wi-Fi Aware and LAN links, Nostr for internet reach, embedded Tor, and a Cashu wallet. It is wire-compatible with bitchat, so Airhop and bitchat phones talk to each other over BLE with no configuration.
+**Airhop** is a React Native app (Expo bare workflow, New Architecture) for iOS and Android: encrypted peer-to-peer messaging over a Bluetooth mesh, with Wi-Fi Aware and LAN links, Nostr for internet reach, embedded Tor, and a Cashu wallet. It is wire-compatible with bitchat, so Airhop and bitchat phones talk to each other over BLE with no configuration.
 
 The bitchat reference implementations are **not part of this repository**. Clone them into `bitchat/` yourself, which is where every path in this guide, `.github/agents/` and `.github/skills/` expects them:
 
@@ -95,7 +95,7 @@ Then read the [skill](#skills) for the subsystem you are about to touch.
 - Never change the `packet-codec.ts` byte layout without bumping the protocol version and keeping a decode path for the old one.
 - Never change the BLE Service UUID (`F47B5E2D...`) or Characteristic UUID (`A1B2C3D4...`). A change partitions the network.
 - Never change peer ID derivation (`hex(SHA-256(noiseStaticPubKey)).slice(0, 16)`, defined once in `src/core/crypto/peer-id.ts`). Gossip sync and DM addressing depend on it.
-- Airhop-only packet types start at `0x50`. bitchat allocates forward from below and has reached `0x2D` (live video), with `0x2A` and `0x2B` reserved upstream. `0x29` (push-to-talk) and `0x2D` are bitchat's too and stay wire-identical; `0x2D` is sent and played exactly as bitchat does (LIVE_VIDEO_V1). `0xA0` to `0xA3` are Airlink's link-local update types and never allocated here. [PROTOCOLS.md](docs/spec/PROTOCOLS.md) section 3 is the registry.
+- Airhop-only packet types start at `0x50`. bitchat allocates forward from below, with `0x2A` and `0x2B` reserved upstream. `0x29` (push-to-talk) and `0x2D` (live video, bitchat's LIVE_VIDEO_V1 spec) are bitchat's too and stay wire-identical. `0xA0` to `0xA3` are Airlink's link-local update types and never allocated here. [PROTOCOLS.md](docs/spec/PROTOCOLS.md) section 3 is the registry.
 - A protocol change ships only after a message exchange across Airhop, bitchat-ios and bitchat-android.
 
 ### Native Code

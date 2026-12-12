@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "انجام شد",
   "common.continue": "ادامه",
   "common.try_again": "دوباره تلاش کنید",
+  "common.camera_failed": "دوربین باز نشد",
   "common.add": "افزودن",
   "common.remove": "برداشتن",
   "common.delete": "حذف",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "فیلتر گفتگوها",
   "chat.filter.all": "همه",
   "chat.filter.unread": "خوانده‌نشده",
+  "chat.filter.groups": "گروه‌ها",
   "chat.filter.verified": "تأییدشده",
   "chat.filter.nearby": "نزدیک",
   "chat.filter.private": "خصوصی",
@@ -236,8 +238,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "به زبانهٔ مش بروید و روی یک همتا بزنید تا یک پیام مستقیم رمزگذاری‌شده آغاز شود.",
   "chat.dm.contact_info": "اطلاعات مخاطب",
+  "chat.group.info": "اطلاعات گروه",
   "chat.dm.pin": "سنجاق کردن گفتگو",
   "chat.dm.unpin": "برداشتن سنجاق گفتگو",
+  "chat.pin_limit": "حداکثر {max} گفتگو را می‌توان سنجاق کرد",
+  "chat.pin_limit_body": "برای باز شدن جا، یکی را از سنجاق بردارید.",
   "chat.dm.mute": "بی‌صدا کردن گفتگو",
   "chat.dm.unmute": "باصدا کردن گفتگو",
   "chat.dm.clear_body":
@@ -277,7 +282,7 @@ export const strings: Strings = {
   "chat.new.group": "ساخت یک گروه خصوصی",
   "chat.new.group_label": "گروه خصوصی",
   "chat.new.group_desc":
-    "افراد مشخصی را برگزینید. تا 16 نفر. روی بلوتوث می‌ماند.",
+    "افراد مشخصی را برگزینید. تا 64 نفر. از راه بلوتوث، و وقتی اینترنت روشن است از راه آن.",
   "chat.new.place": "رفتن به جایی با ژئوهش",
   "chat.new.place_label": "رفتن به یک جا",
   "chat.new.place_desc": "کانال موقعیت هر جایی را با ژئوهش آن باز کنید.",
@@ -309,10 +314,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "از راه بلوتوث و اینترنت به اعضا می‌رسد.",
   "chat.join.reach_mesh": "در محدودهٔ بلوتوث می‌ماند.",
   "chat.join.contact_card":
-    "یک کارت مخاطب. او را به مخاطبان شما می‌افزاید و گفتگو را باز می‌کند.",
+    "یک کد مخاطب. او را به مخاطبان شما می‌افزاید و گفتگو را باز می‌کند.",
   "chat.join.unverified": "آن پیوند تأیید نشد",
   "chat.join.unverified_body":
-    "کارت مخاطب با کلیدهای خودش نمی‌خواند، پس افزوده نشد. از آن‌ها بخواهید تازه‌اش را بفرستند.",
+    "کد مخاطب با کلیدهای خودش نمی‌خواند، پس افزوده نشد. از آن‌ها بخواهید کد تازه‌ای بفرستند.",
   "chat.join.paste": "چسباندن از بریده‌دان",
   "chat.join.join": "بپیوند",
   "chat.join.public_channel":
@@ -321,7 +326,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "پیام مستقیم با {name}.",
   "chat.join.joined_as": "با نام {name} پیوستید",
   "chat.join.name_clash_body":
-    "شما از پیش در یک {name} دیگر هستید. نام کانال‌ها فقط برچسب‌اند، پس این دعوت کانال خودش را باز کرد و آنکه در آن بودید دست‌نخورده ماند. هر کدام را از اطلاعات کانالش می‌توانید تغییر نام دهید.",
+    "شما از پیش در یک {name} دیگر هستید. نام کانال‌ها فقط برچسب‌اند، پس این دعوت کانال خودش را باز کرد و آنکه در آن بودید دست‌نخورده ماند.",
   "chat.join.paste_hint":
     "پیوند Airhop با airhop:// آغاز می‌شود. یکی را اینجا بچسبانید، یا آنچه را زدن روی یک پیوند اینجا پر کرده بررسی کنید.",
   "chat.join.key_note":
@@ -418,7 +423,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "شما را از {name} برداشت",
   "chat.group.add_failed": "افزودنشان ممکن نشد",
   "chat.group.add_failed_body":
-    "چیزی تغییر نکرد. یا همین حالا در دسترس نیستند، یا گروه با 16 نفر پر است، یا شما سازنده‌اش نیستید.",
+    "چیزی تغییر نکرد. یا همین حالا در دسترس نیستند، یا گروه با 64 نفر پر است، یا شما سازنده‌اش نیستید.",
   "chat.group.remove_failed": "برداشتنشان ممکن نشد",
   "chat.group.remove_failed_body":
     "چیزی تغییر نکرد. تنها کسی که گروه را ساخته می‌تواند اعضایش را عوض کند.",
@@ -427,9 +432,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "سرتاسر رمزگذاری‌شده. تنها اعضا می‌توانند پیام‌ها را بخوانند.",
   "chat.group.cap":
-    "تا 16 نفر، به انتخاب شما. پیوند دعوتی در کار نیست، پس کسی با هدایت پیوند وارد نمی‌شود.",
-  "chat.group.bluetooth":
-    "فقط بلوتوث. اعضایی که بیرون از محدوده‌اند همین که بازگردند پیام‌ها را می‌گیرند.",
+    "تا 64 نفر، به انتخاب شما. پیوند دعوتی در کار نیست، پس کسی با هدایت پیوند وارد نمی‌شود.",
+  "chat.group.reach":
+    "اعضای درون محدودهٔ بلوتوث پیام‌ها را مستقیم می‌گیرند. بقیه وقتی اینترنت روشن است از راه آن، یا همین که به محدوده برگردند، می‌گیرندشان.",
   "chat.group.members_label": "اعضا",
   "chat.group.none_in_range":
     "کسی در محدوده نیست. هنگام ساخت گروه، اعضا باید نزدیک باشند.",
@@ -498,7 +503,7 @@ export const strings: Strings = {
     "مخاطب خود را هم‌رسانی کنید تا پس از جابه‌جا شدن هر کدامتان بتوانید حرف زدن را ادامه دهید. آن‌ها هویت همیشگی شما را خواهند دانست.",
   "chat.geo.card_sent": "هم‌رسانی شد · در انتظار مال آن‌ها",
   "chat.thread.left_cell":
-    "شما این منطقه را ترک کرده‌اید، پس آن‌ها اینجا به شما نمی‌رسند. برای ادامهٔ گفتگو از هر جایی، کدها را رد و بدل کنید.",
+    "شما این منطقه را ترک کرده‌اید، پس آن‌ها اینجا به شما نمی‌رسند. برای ادامهٔ گفتگو از هر جایی، مخاطبان را رد و بدل کنید.",
   "chat.thread.no_route":
     "همین حالا نمی‌شود به آن‌ها رسید. پیام هر وقت راهی پیدا شود فرستاده می‌شود.",
   "chat.thread.empty": "هنوز پیامی نیست",
@@ -547,11 +552,13 @@ export const strings: Strings = {
   "chat.thread.mention": "نام بردن از {name}",
   "chat.thread.someone_talking": "{hold}. {name} در حال صحبت است.",
   "chat.thread.attach_note":
-    "فایل‌ها تنها در محدودهٔ بلوتوث می‌روند. متن و پرداخت به مخاطبان اینترنتی می‌رسند؛ پیوست‌ها نه.",
+    "ویدیوها و فایل‌ها فقط در برد بلوتوث فرستاده می‌شوند. عکس‌ها و پیام‌های صوتی تا وقتی آنلاین هستید به مخاطبان اینترنتی هم می‌رسند.",
   "chat.thread.media_securing":
     "نخست باید رمزگذاری با این فرد برقرار شود. کمی بعد دوباره تلاش کنید.",
   "chat.thread.media_unsupported":
     "برنامه‌شان نمی‌تواند عکس یا پیام صوتی رمزگذاری‌شده دریافت کند، پس این فرستاده نشد.",
+  "chat.thread.media_tor":
+    "تا وقتی Tor روشن است، عکس‌ها و پیام‌های صوتی از راه اینترنت فرستاده نمی‌شوند.",
   "chat.thread.message_peer": "پیام به {name}",
   "chat.thread.send": "فرستادن پیام",
   "chat.thread.group": "گروه",
@@ -578,6 +585,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "برای گزینه‌های بیشتر دو بار بزنید و نگه دارید",
   "chat.bubble.more_options": "گزینه‌های بیشتر",
   "chat.bubble.open_link": "باز کردن {link}",
+  "chat.bubble.link_confirm_body":
+    "در مرورگر شما باز می‌شود، بیرون از Airhop. سایت می‌تواند نشانی IP شما را ببیند.",
+  "chat.bubble.link_confirm_open": "باز کردن",
   "chat.bubble.status_delivered": "رسیده",
   "chat.bubble.status_read": "خوانده‌شده",
   "chat.bubble.failed_retry": "فرستادن ناموفق بود. برای تلاش دوباره بزنید.",
@@ -601,6 +611,22 @@ export const strings: Strings = {
   "chat.action.forward": "هدایت",
   "chat.action.select": "انتخاب",
   "chat.select.cancel": "لغو انتخاب",
+  "chat.action.reply": "پاسخ",
+  "chat.action.react": "واکنش با {emoji}",
+  "chat.reply.replying_to": "در پاسخ به {name}",
+  "chat.reply.cancel": "لغو پاسخ",
+  "chat.reply.a11y": "در پاسخ به {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "نمایش پیام نقل‌شده",
+  "chat.reaction.chip": "واکنش {emoji}",
+  "chat.preview.reaction": "با {emoji} واکنش نشان داد",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body":
+    "از bitchat هم‌رسانی شده است. Airhop نمی‌تواند آن را باز کند.",
+  "chat.remote_media.tap_load": "برای بارگذاری بزنید",
+  "chat.remote_media.loading": "در حال بارگذاری…",
+  "chat.remote_media.failed": "بارگذاری ناموفق بود. برای تلاش دوباره بزنید.",
+  "chat.remote_media.internet_off": "اینترنت خاموش است",
+  "chat.remote_media.tor_paused": "تا وقتی Tor روشن است متوقف است",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "دوربین",
@@ -715,6 +741,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "5 ثانیه جلو",
   "chat.media.image": "تصویر",
   "chat.media.tap_load_photo": "برای بارگذاری عکس بزنید",
+  "chat.media.tap_load_voice": "برای بارگذاری پیام صوتی بزنید",
   "chat.media.open_document": "باز کردن {name}",
   "chat.media.document": "سند",
   "chat.media.tap_load_video": "برای بارگذاری ویدیو بزنید",
@@ -736,6 +763,12 @@ export const strings: Strings = {
     "پیوست همگانی امضا می‌شود اما رمزگذاری نمی‌شود، پس فرستادن آن به یک کانال خصوصی آن را آشکار می‌گذارد، در حالی که متن اینجا رمزگذاری‌شده می‌ماند.",
   "media.blocked.private_group":
     "پیوست همگانی امضا می‌شود اما رمزگذاری نمی‌شود، پس فرستادن آن به یک گروه خصوصی آن را آشکار می‌گذارد، در حالی که متن اینجا رمزگذاری‌شده می‌ماند.",
+  "media.blocked.group_voice":
+    "صدای زنده به اعضای گروه در محدودهٔ بلوتوث می‌رسد. الان هیچ‌کس از این گروه در محدوده نیست. پیام صوتی به گروه به اینترنت نیاز دارد.",
+  "media.blocked.group_voice_tor":
+    "صدای زنده به اعضای گروه در محدودهٔ بلوتوث می‌رسد. الان هیچ‌کس از این گروه در محدوده نیست. تا وقتی Tor روشن است، پیام صوتی از راه اینترنت فرستاده نمی‌شود.",
+  "media.blocked.group_voice_off":
+    "صحبت در گروه از صدای زنده استفاده می‌کند که خاموش است. برای رسیدن به اعضای درون محدودهٔ بلوتوث، آن را در تنظیمات روشن کنید.",
   "media.blocked.location_channel":
     "کانال موقعیت از راه اینترنت به مردم می‌رسد، و عکس و فایل و پیام صوتی از راه بلوتوث می‌روند، پس هرگز نمی‌رسند.",
 
@@ -774,8 +807,7 @@ export const strings: Strings = {
     "با پایان دادن، ضبط در همین گفتگو می‌ماند. با دور انداختن، از همه بینندگان خواسته می‌شود آن را پاک کنند.",
   "chat.live_video.discard": "دور انداختن",
   "chat.live_video.keep": "ادامهٔ پخش",
-  "chat.live_video.audience_room":
-    "همه در محدودهٔ بلوتوث می‌توانند تماشا کنند.",
+  "chat.live_video.audience_room": "همه در محدودهٔ بلوتوث می‌توانند تماشا کنند.",
   "chat.live_video.audience_dm": "فقط {name} می‌تواند تماشا کند.",
   "chat.live_video.nobody": "الان کسی در محدوده نیست که تماشا کند.",
   "chat.live_video.quality_low": "کم",
@@ -797,7 +829,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "میکروفون",
   "chat.live_video.no_sound": "بدون صدا",
   "chat.live_video.flip": "تعویض دوربین",
-  "chat.live_video.camera_failed": "دوربین باز نشد",
   "chat.live_video.camera_lost": "دوربین متوقف شد، پس پخش تمام شد",
   "chat.live_video.failed": "پخش زنده شروع نشد",
   "chat.live_video.kept_here":
@@ -843,15 +874,13 @@ export const strings: Strings = {
     "شما این پرداخت را به کیف پول خود بازگرداندید، پس تحویل نخواهد شد",
   "chat.info.about": "درباره",
   "chat.info.group_desc":
-    "یک گروه خصوصی. تنها اعضایی که سازنده افزوده می‌توانند بخوانندش، و روی بلوتوث می‌ماند.",
+    "یک گروه خصوصی. تنها اعضایش می‌توانند بخوانندش، از راه بلوتوث یا اینترنت.",
   "chat.info.teleported_desc":
     "یک کانال موقعیت عمومی برای این سلول ژئوهش. هر کس در این سلول باشد، چه روی Airhop چه bitchat، از راه اینترنت در آن شریک است. شما از راه دور آمده‌اید، نه اینکه واقعاً اینجا باشید.",
   "chat.info.custom_desc":
     "یک کانال دلخواه. هر کس نامش را بداند می‌تواند از هر دستگاه Airhop یا bitchat بپیوندد.",
   "chat.info.private_e2ee": "خصوصی · سرتاسر رمزگذاری‌شده",
   "chat.info.public_plain": "عمومی · رمزگذاری‌نشده",
-  "chat.info.group_privacy":
-    "تنها اعضایی که پایین نشان داده شده‌اند می‌توانند این گروه را بخوانند. پیام‌ها روی بلوتوث می‌مانند، پس اعضای بیرون از محدوده همین که بازگردند آن‌ها را می‌گیرند.",
   "chat.info.teleport_privacy":
     "جایی که از راه دور به آن رفته‌اید. از راه اینترنت به همهٔ کسانی که در این سلول‌اند می‌رسد، و به هیچ‌کس در محدودهٔ بلوتوث.",
   "chat.info.location_off_privacy":
@@ -919,7 +948,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "شناسهٔ همتا",
   "chat.contact.rename": "تغییر نام",
   "chat.contact.rename_needs_contact":
-    "می‌توانید نام کسانی را عوض کنید که کلیدهایشان را دارید. اول کارت‌های مخاطب را رد و بدل کنید، آن‌گاه این نامی می‌شود که تنها خودتان می‌بینید.",
+    "می‌توانید نام کسانی را عوض کنید که کلیدهایشان را دارید. اول مخاطبان را رد و بدل کنید، آن‌گاه این نامی می‌شود که تنها خودتان می‌بینید.",
   "chat.contact.rename_needs_keys":
     "هنوز کلیدی برای این مخاطب نیست. به آن‌ها پیام بدهید، یا کدشان را بپویید، تا بتوانید نامی به آن‌ها بدهید که تنها خودتان می‌بینید.",
   "chat.contact.renamed_by_you": "نامی که شما گذاشته‌اید",
@@ -954,8 +983,9 @@ export const strings: Strings = {
     "از همهٔ کسانی که آن را دارند خواسته می‌شود پاکش کنند. این کار برگشت‌پذیر نیست.",
   "chat.notices.permanent": "دائمی",
   "chat.notices.fades_soon": "به‌زودی محو می‌شود",
-  "chat.notices.1_day": "1 روز",
-  "chat.notices.3_days": "3 روز",
+  "chat.notices.1_hour": "1 ساعت",
+  "chat.notices.6_hours": "6 ساعت",
+  "chat.notices.24_hours": "24 ساعت",
   "chat.notices.7_days": "7 روز",
   "chat.notices.fading": "در حال محو شدن",
   "chat.notices.scope_geo": "جغرافیایی",
@@ -1045,12 +1075,8 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off_wifi": "بلوتوث خاموش · مش روی Wi-Fi کار می‌کند",
   "mesh.banner.permission_needed": "به اجازهٔ بلوتوث نیاز است",
   "mesh.banner.blocked": "بلوتوث مسدود است · در تنظیمات اجازه دهید",
-  "mesh.banner.location_permission":
-    "برای یافتن همتاها به موقعیت مکانی نیاز است",
   "mesh.banner.advertising_unsupported":
     "این گوشی دیگران را می‌بیند اما خودش دیده نمی‌شود",
-  "mesh.banner.location_off_android":
-    "موقعیت مکانی خاموش · Android برای یافتن همتاها به آن نیاز دارد",
   "mesh.banner.paused": "مش متوقف است · شما دور هستید",
   "mesh.banner.location_off":
     "موقعیت مکانی خاموش · کانال‌های موقعیت فقط به نزدیکان می‌رسند",
@@ -1077,8 +1103,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "درست کن",
   "mesh.banner.hint.resume": "مش را دوباره راه‌اندازی می‌کند",
   "mesh.banner.hint.enable_bluetooth": "از Android می‌خواهد بلوتوث را روشن کند",
-  "mesh.banner.hint.location_settings":
-    "تنظیمات موقعیت مکانی سیستم را باز می‌کند",
   "mesh.banner.hint.app_settings":
     "دسترسی‌های Airhop را در تنظیمات سیستم باز می‌کند",
   "mesh.banner.hint.battery_settings":
@@ -1097,8 +1121,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "بلوتوث خاموش · پویشی انجام نمی‌شود",
   "mesh.radar.permission_needed": "به اجازهٔ بلوتوث نیاز است",
   "mesh.radar.blocked": "بلوتوث مسدود است",
-  "mesh.radar.location_permission": "به اجازهٔ موقعیت مکانی نیاز است",
-  "mesh.radar.location_off": "موقعیت مکانی خاموش · پویشی انجام نمی‌شود",
   "mesh.radar.hint_rings":
     "حلقه‌ها قدرت سیگنال BLE را نشان می‌دهند، نه فاصله را",
   "mesh.radar.hint_checking": "در حال بررسی بلوتوث و دسترسی‌ها",
@@ -1107,10 +1129,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "برای یافتن همتاها به بلوتوث اجازه دهید",
   "mesh.radar.hint_allow_settings":
     "برای یافتن همتاها در تنظیمات به بلوتوث اجازه دهید",
-  "mesh.radar.hint_location_permission":
-    "Android 11 و پایین‌تر برای پویش با بلوتوث به موقعیت مکانی نیاز دارند",
-  "mesh.radar.hint_android_location":
-    "Android برای برگرداندن نتایج پویش بلوتوث به موقعیت مکانی روشن نیاز دارد",
   "mesh.radar.signal_strong": "قوی",
   "mesh.radar.signal_medium": "متوسط",
   "mesh.radar.signal_weak": "ضعیف",
@@ -1144,13 +1162,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "فرستادن پیام مستقیم",
   "mesh.peer.message": "پیام",
   "mesh.peer.send_sats": "فرستادن ecash",
-  "mesh.peer.amount_placeholder": "مبلغ به sats",
-  "mesh.peer.amount_first": "فرستادن ecash، اول مبلغی وارد کنید",
-  "mesh.peer.cancel_send": "لغو فرستادن ecash",
   "mesh.peer.view_peer_online": "دیدن همتا {name}، برخط",
   "mesh.peer.view_relay_online": "دیدن همتا {name}، برخط، گرهٔ بازپخش",
   "mesh.peer.last_seen_at": "آخرین بازدید {ago}",
-  "mesh.peer.send_unit_amount": "فرستادن {amount} {unit}",
   "mesh.peer.direct": "اتصال مستقیم",
   "mesh.peer.check_distance": "بررسی فاصله",
   "mesh.peer.checking": "در حال بررسی",
@@ -1280,7 +1294,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "یک توکن Cashu بچسبانید. برخط که باشید بی‌درنگ در ضراب‌خانه بازخرید می‌شود؛ برون‌خط ذخیره می‌شود و همین که دوباره برخط شوید، خودکار با ضراب‌خانه تأیید می‌شود.",
   "wallet.receive.scan": "پویش یک کد QR مربوط به ecash",
-  "wallet.receive.scan_short": "پویش QR",
   "wallet.receive.receiving": "در حال دریافت…",
   "wallet.receive.paste": "چسباندن از بریده‌دان",
   "wallet.receive.trust_mint_body":
@@ -1297,7 +1310,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "یک npub1… یا یک کلید عمومی Nostr شانزده‌شانزدهی 64 نویسه‌ای وارد کنید.",
   "wallet.zap.sent": "Nutzap فرستاده شد",
-  "wallet.zap.failed": "زپ ناموفق بود",
   "wallet.zap.body":
     "اگر آن‌ها اطلاعات nutzap مطابق NIP-61 منتشر کرده باشند، ecash به کلیدشان قفل می‌شود تا کس دیگری نتواند خرجش کند، و دیگر پس گرفته نمی‌شود. اگر نه، به جایش به شکل توکنی پس‌گرفتنی می‌رود. به شما گفته می‌شود کدام یک رخ داده است.",
   "wallet.zap.contact": "زپ به {name}",
@@ -1907,9 +1919,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "بازگشت",
-  "settings.coming_soon": "به‌زودی",
   "settings.opens_externally": "{label}، بیرون از برنامه باز می‌شود",
-  "settings.peer_id": "شناسهٔ همتا",
   "settings.share_peer_id": "هم‌رسانی شناسهٔ همتای شما",
   "settings.share_id_short": "هم‌رسانی شناسه",
   "settings.share_app": "هم‌رسانی برنامهٔ Airhop",
@@ -1951,7 +1961,6 @@ export const strings: Strings = {
   "settings.group.internet": "اینترنت",
   "settings.group.nearby": "نزدیک",
   "settings.group.sync": "همگام‌سازی",
-  "settings.group.features": "قابلیت‌ها",
   "settings.group.messages": "پیام‌ها",
   "settings.group.local": "محلی",
   "settings.group.media": "رسانه",
@@ -2018,8 +2027,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "لغو ارسال",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "کیف پول",
   "settings.general.undo_a11y": "لغو ارسال: {value}",
   "settings.general.quality_a11y": "کیفیت بارگذاری روی {value} تنظیم شود",
   "settings.general.undo_desc":
@@ -2038,14 +2045,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "توازن میان جزئیات و سرعت",
   "settings.general.quality_high": "بالا",
   "settings.general.quality_high_desc": "بیشترین جزئیات را نگه می‌دارد",
-  "settings.general.feature_wallet_desc":
-    "فرستادن Cashu ecash از همتا به همتا روی مش",
-  "settings.general.feature_wallet_a11y": "کیف پول (همیشه روشن)",
-  "settings.general.feature_ai_desc":
-    "دستیار خصوصی روی خود دستگاه، بدون هیچ تماس شبکه‌ای",
-  "settings.general.feature_feeds": "خوراک‌ها",
-  "settings.general.feature_feeds_desc":
-    "خواندن و نوشتن در خوراک‌های Bluesky و Mastodon",
   "settings.general.show_media": "نمایش خودکار رسانه",
   "settings.general.show_media_desc":
     "عکس‌ها و ویدیوها در گفتگو نمایان شوند، یا پشت یک ضربه بمانند",

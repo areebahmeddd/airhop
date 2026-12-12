@@ -35,7 +35,7 @@ export type LanguageCode =
   | "ur"
   | "vi";
 
-export type ScriptClass =
+type ScriptClass =
   | "latin"
   | "cyrillic"
   | "arabic"

@@ -20,7 +20,6 @@ When the user shows you a file, a diff or a described change, work through this 
 
 ### 1. Build Order
 
-- `src/core/` code added or changed: it has tests in the same change.
 - `src/features/` code added: the `src/core/` service it depends on exists and is tested.
 - `src/ui/` code added: the feature logic behind it lives in `src/features/` and works.
 
@@ -56,7 +55,7 @@ When the user shows you a file, a diff or a described change, work through this 
 
 ### 6. Testing
 
-- New `src/core/` code has unit tests in the change.
+- New or changed `src/core/` code has unit tests in the change.
 - A bug fix has a test that fails without it.
 - A wire or crypto contract is pinned to literal expected bytes (bitchat's or the spec's), not only to a round trip through the code under test.
 

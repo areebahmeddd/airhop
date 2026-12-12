@@ -1,9 +1,10 @@
 // Binary encode/decode for the bitchat wire format.
 //
-// Byte-identical to bitchat BinaryProtocol.swift / BinaryProtocol.kt so an
-// Airhop packet is decodable by bitchat-ios and bitchat-android nodes, and vice
-// versa, and its signature verifies there, apart from the compressed case in
-// PROTOCOLS.md section 2.2. Two header versions coexist:
+// Byte-identical to bitchat's binary protocol, so an Airhop packet is decodable
+// by bitchat-ios and bitchat-android nodes, and vice versa, and its signature
+// verifies there (older bitchat-ios releases aside, for the compressed case in
+// PROTOCOLS.md section 2.2). Two header versions
+// coexist:
 //
 //   v1 header (14 bytes):  version type ttl timestamp(8) flags payloadLen(u16)
 //   v2 header (16 bytes):  version type ttl timestamp(8) flags payloadLen(u32)
@@ -20,29 +21,35 @@
 //   originalSize (lengthField bytes, only when isCompressed = 1)
 //   payload      (compressed bytes when isCompressed, else raw)
 //   signature    (64 bytes, only when hasSignature = 1)
-// The whole frame is then PKCS#7-padded to a fixed block size (MessagePadding).
+// A frame of a padded type is then PKCS#7-padded to the next wire block
+// (message-padding.ts).
 //
 //   timestamp is MILLISECONDS since the Unix epoch (bitchat unit).
 //   payloadLength = payload bytes + (isCompressed ? originalSize field : 0);
 //                   it does NOT include the route block.
 //
-// Signing (matches bitchat toBinaryDataForSigning()): encode the packet with
-// ttl=0, isRSR cleared, and no signature, PADDED, then Ed25519-sign. Receivers
-// re-encode identically to verify. Clearing TTL lets relays decrement it, and
-// clearing isRSR lets a packet be re-tagged as a solicited sync response,
-// without invalidating the signature.
+// Signing, as bitchat signs: encode the packet with
+// ttl=0, isRSR cleared, and no signature, pad it by the SIGNING block rule,
+// then Ed25519-sign. Receivers re-encode identically to verify. Clearing TTL
+// lets relays decrement it, and clearing isRSR lets a packet be re-tagged as a
+// solicited sync response, without invalidating the signature.
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { concatBytes } from "@noble/hashes/utils.js";
-import { optimalBlockSize, pad, unpad } from "./message-padding";
+import {
+  optimalBlockSize,
+  pad,
+  signingBlockSize,
+  unpad,
+} from "./message-padding";
 import { compress, decompress, shouldCompress } from "./packet-compression";
 import { PacketType } from "./packet-type";
-import { MAX_DEFLATE_RATIO, maxPayloadBytes } from "./payload-limits";
+import { maxDeflateRatio, maxPayloadBytes } from "./payload-limits";
 
 // Re-exported so the codec stays the one import for everything about a frame.
 export { PacketType };
 
-// Flag bit values: must match bitchat BinaryProtocol.Flags exactly.
+// Flag bit values: must match bitchat's exactly.
 export const Flags = {
   HAS_RECIPIENT: 0x01, // bit 0: recipientID field is present (unicast)
   SIGNED: 0x02, // bit 1: 64-byte Ed25519 signature is appended
@@ -73,14 +80,14 @@ const FLAGS_OFFSET = 11; // u8
 // The payload exactly as it arrived, recorded by decodePacket.
 //
 // DEFLATE output is not canonical. bitchat-ios compresses with Apple's
-// compression_encode_buffer, Android with java.util.zip.Deflater, and Airhop
-// with pako; all three inflate each other's streams, but none reproduces another's
-// bytes, and the size check in compress() can even make them disagree on whether
-// to compress at all. Since signatures cover the re-encoded packet, a re-encode
-// must reproduce the originator's exact bytes. Keeping the wire form does that
-// without recompressing, which is what makes both foreign-packet verification and
-// relaying work: a relay re-encodes, and recompressing would substitute its own
-// bytes and break verification for every node downstream.
+// compression_encode_buffer, bitchat-android with java.util.zip.Deflater, and
+// Airhop with pako; all three inflate each other's streams, but none reproduces
+// another's bytes, and the size check in compress() can even make them disagree
+// on whether to compress at all. Since signatures cover the re-encoded packet,
+// a re-encode must reproduce the originator's exact bytes. Keeping the wire
+// form does that without recompressing, which is what makes both foreign-packet
+// verification and relaying work: a relay re-encodes, and recompressing would
+// substitute its own bytes and break verification for every node downstream.
 export interface WirePayload {
   bytes: Uint8Array; // as transmitted (compressed iff `compressed`)
   compressed: boolean; // whether the originator compressed it
@@ -147,11 +154,11 @@ function headerSizeFor(version: number): number | null {
 // Whether a packet of this type is padded to a fixed block on the wire.
 //
 // Two different things are called padding here, and conflating them breaks the
-// protocol in opposite directions. The signing preimage is padded for every type
-// always, so pad bytes sit inside the signed material of every signed packet;
-// signingBytes() forces that and this function has no part in it. The outbound
-// frame is padded only where its length would leak something, which is what this
-// decides, mirroring bitchat's BLEOutboundPacketPolicy.padsBLEFrame.
+// protocol in opposite directions. The signing preimage is padded for every
+// type always, by its own block rule, so pad bytes sit inside the signed
+// material of every signed packet; signingBytes() does that and this function
+// has no part in it. The outbound frame is padded only where its length would
+// leak something, which is what this decides.
 //
 // Padding hides plaintext length behind ciphertext length. On a type whose size
 // is already public it buys nothing and costs airtime on a ~18 KiB/s radio: a
@@ -177,8 +184,9 @@ export function padsBLEFrame(type: PacketType): boolean {
 
 // Encode a packet to bitchat's binary wire format.
 //
-// `padding` defaults to the per-type wire policy above. Only signingBytes()
-// needs the padded form regardless, and passes true explicitly.
+// `padding` defaults to the per-type wire policy above and, when on, pads to
+// the wire block. signingBytes() encodes unpadded and applies the signing block
+// itself.
 export function encodePacket(
   p: Packet,
   padding = padsBLEFrame(p.type),
@@ -200,7 +208,7 @@ export function encodePacket(
   const wire = p.wirePayload;
   // The originalSize field is version-sized, so refuse a wire form whose size
   // this version cannot express rather than truncating it. Only reachable if a
-  // caller re-encodes a v2 frame as v1, which nothing does today.
+  // caller re-encodes a v2 frame as v1, which nothing does.
   const canReuseWire =
     wire !== undefined &&
     wire.forPayload === p.payload &&
@@ -217,7 +225,7 @@ export function encodePacket(
   } else if (shouldCompress(payload)) {
     if (payload.length <= maxRepresentable) {
       const c = compress(payload);
-      if (c !== null) {
+      if (c !== null && payload.length <= c.length * maxDeflateRatio(p.type)) {
         originalSize = payload.length;
         payload = c;
         isCompressed = true;
@@ -304,8 +312,8 @@ export function encodePacket(
 }
 
 export function decodePacket(raw: Uint8Array): Packet | null {
-  // Decode as-is first (robust when padding was not applied), then retry after
-  // stripping PKCS#7 padding, exactly bitchat's BinaryProtocol.decode.
+  // Decode as-is first, for an unpadded frame, then retry after stripping
+  // PKCS#7 padding, as bitchat decodes.
   const direct = decodeCore(raw);
   if (direct !== null) return direct;
   const unpadded = unpad(raw);
@@ -381,7 +389,7 @@ function decodeCore(raw: Uint8Array): Packet | null {
     if (origSize > maxPayload) return null;
     const compressedSize = payloadLen - lengthFieldBytes;
     if (compressedSize <= 0 || off + compressedSize > raw.length) return null;
-    if (origSize > compressedSize * MAX_DEFLATE_RATIO) return null;
+    if (origSize > compressedSize * maxDeflateRatio(type)) return null;
     const compressed = raw.slice(off, off + compressedSize);
     off += compressedSize;
     const decompressed = decompress(compressed, origSize);
@@ -417,10 +425,10 @@ function decodeCore(raw: Uint8Array): Packet | null {
   };
 }
 
-// The byte string Ed25519 signs and verifies, as bitchat
-// toBinaryDataForSigning(). See the signing note at the top of this file.
+// The byte string Ed25519 signs and verifies. See the signing note at the top
+// of this file.
 function signingBytes(p: Packet): Uint8Array {
-  return encodePacket(
+  const unsigned = encodePacket(
     {
       ...p,
       ttl: 0,
@@ -429,13 +437,15 @@ function signingBytes(p: Packet): Uint8Array {
       flags: p.flags & ~Flags.SIGNED,
       signature: new Uint8Array(SIGNATURE_SIZE),
     },
-    // Always padded, for every type, regardless of the wire policy. bitchat's
-    // toBinaryDataForSigning() encodes with padding on, so pad bytes are part
-    // of the signed material for every signed packet. Using the per-type
-    // default here would re-sign announces, messages, board posts and files
-    // over a different preimage, and no bitchat node would verify them.
-    true,
+    false,
   );
+  // Padded for every type, whatever the wire policy, and by the signing rule
+  // rather than the wire one, which is what bitchat-ios and bitchat-android
+  // sign over. Where the two rules part (unsigned encodings of 241 to 255, 497
+  // to 511, 513 to 767, 1009 to 1023, 1025 to 1791 off the 256 grid, and 2033
+  // to 2047 bytes), the wire rule would sign a preimage bitchat-android
+  // refuses.
+  return pad(unsigned, signingBlockSize(unsigned.length));
 }
 
 // Sign a packet. flags must include Flags.SIGNED before calling.
@@ -456,7 +466,7 @@ export function verifyPacket(p: Packet, signingPubKey: Uint8Array): boolean {
 }
 
 // Compute the 16-byte packet ID used for GCS gossip-sync and deduplication.
-// Matches bitchat PacketIdUtil.swift / PacketIdUtil.kt:
+// The same ID bitchat computes, since gossip sync exchanges it:
 //   SHA-256(type[1] | senderID[8] | timestamp_u64_BE[8] | payload)[0:16]
 export function computePacketId(p: Packet): Uint8Array {
   const tsBuf = new Uint8Array(8);

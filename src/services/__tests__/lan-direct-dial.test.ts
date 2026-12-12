@@ -275,14 +275,14 @@ describe("who dials", () => {
 
 describe("which address", () => {
   test("a public, off-subnet or own address is never dialed", async () => {
-    const h = harness();
-    h.dial.setListening(true);
     for (const host of ["8.8.8.8", "10.0.0.5", "192.168.2.9", "192.168.1.10"]) {
+      const h = harness();
+      h.dial.setListening(true);
       h.dial.offer(PEER, { port: 1, hosts: [host] });
       await settle();
+      expect(h.connects).toEqual([]);
+      h.dial.dispose();
     }
-    expect(h.connects).toEqual([]);
-    h.dial.dispose();
   });
 
   test("a peer's own endpoint is never taken for another's", async () => {

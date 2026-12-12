@@ -36,8 +36,8 @@ import { peerIDFromNoiseKey } from "./peer-id";
 // it would let a signature made for one purpose be replayed as another.
 const CONTEXT = "bitchat-verify-v1";
 
-// How far the QR's timestamp may sit from ours, in either direction. Matches
-// TransportConfig.verificationQRMaxAgeSeconds.
+// How far the QR's timestamp may sit from ours, in either direction, bitchat's
+// limit.
 //
 // Both directions on purpose, as bitchat does: a future-dated stamp must not buy
 // a QR a longer life than a fresh one gets. This is what stops a screenshot from

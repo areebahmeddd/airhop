@@ -3,6 +3,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 const strings: Strings = {
   "common.back_to_home": "Voltar ao início",
   "common.last_updated": "Última atualização: {date}",
+  "common.swipe": "deslize para explorar",
 
   "nav.aria": "Principal",
   "nav.home": "Início do Airhop",
@@ -24,7 +25,7 @@ const strings: Strings = {
   "footer.link.play_store": "Google Play",
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Arquitetura",
-  "footer.link.blogs": "Blog",
+  "footer.link.brand": "Kit de marca",
   "footer.link.faq": "Perguntas frequentes",
   "footer.link.x": "X",
   "footer.link.instagram": "Instagram",
@@ -63,22 +64,19 @@ const strings: Strings = {
   "home.about.link.mesh": "rede mesh Bluetooth Low Energy",
   "home.about.link.wire_protocol": "protocolo de transmissão",
   "home.about.body.built":
-    "O Airhop é um app de código aberto para iOS e Android de mensagens privadas ponto a ponto sobre {mesh}. Ele é construído sobre a base do {bitchat}, reaproveitando seu {wire_protocol} e seu modelo de segurança, e estendendo tudo com pagamentos {ecash} offline e IA offline. Funciona com zero conectividade de internet, e as mensagens são retransmitidas automaticamente entre dispositivos próximos (cerca de 30 a 50 metros por salto em ambientes fechados, mais em campo aberto), por até 7 saltos.",
+    "O Airhop é um app de código aberto para iOS e Android de mensagens privadas ponto a ponto sobre {mesh}. Ele é construído sobre a base do {bitchat}, reaproveitando seu {wire_protocol} e seu modelo de segurança. Funciona com zero conectividade de internet, e as mensagens são retransmitidas automaticamente entre dispositivos próximos (cerca de 30 a 50 metros por salto em ambientes fechados, mais em campo aberto), por até 7 saltos.",
   "home.about.body.identity":
-    "Sua identidade é um par de chaves {ed25519} gerado no seu dispositivo e guardado no {ios_keychain} ou no {android_keystore}. Não há contas, nem cadastros, nem nada que toque um servidor, ou seja, dá para usar como app descartável que não deixa nada ligando de volta a você depois de excluído.",
+    "Sua identidade é um par de chaves {ed25519} gerado no seu dispositivo e guardado no {ios_keychain} ou no {android_keystore}. Não há contas, nem cadastros, nem nada que toque um servidor, ou seja, ao excluir o app não sobra nada que ligue de volta a você.",
   "home.about.body.crypto":
-    "Cada sessão usa o protocolo {noise} para um handshake autenticado. As mensagens diretas ao vivo entre celulares com Airhop usam o algoritmo {ratchet}, ou seja, uma chave vazada depois não abre as mensagens já enviadas. A limpeza de pânico destrói todas as chaves e mensagens em segundos.",
+    "Cada sessão usa o protocolo {noise} para um handshake autenticado. As mensagens diretas ao vivo usam o algoritmo {ratchet}, ou seja, uma chave vazada depois não abre as mensagens já enviadas. A limpeza de pânico destrói todas as chaves e mensagens em segundos.",
   "home.about.body.internet":
     "Quando você e um contato estão fora do alcance do Bluetooth, os relays do {nostr} servem de ponte pela internet, usando mensagens diretas embrulhadas no formato {nip17}, então a rede mesh se estende globalmente sempre que vocês dois estiverem on-line. O suporte a {tor} está disponível no iOS e no Android, via {arti}, com bridges {obfs4}, {snowflake} e {webtunnel} para redes que bloqueiam o Tor.",
   "home.about.optional.title": "O Airhop tem recursos opcionais que você pode ativar:",
   "home.about.optional.payments.label": "Pagamentos offline:",
   "home.about.optional.payments.body":
-    "Envie e receba pagamentos pela rede mesh usando o protocolo {cashu} (somente Bitcoin).",
-  "home.about.optional.ai.label": "IA offline:",
-  "home.about.optional.ai.body":
-    "Um pequeno assistente de IA no dispositivo que responde perguntas importantes. Todo o processamento e os dados ficam no seu dispositivo.",
+    "Envie e receba pagamentos pela rede mesh usando o protocolo {cashu} {ecash}.",
   "home.about.body.compatible":
-    "O Airhop é compatível com o bitchat no nível do protocolo. Um dispositivo com Airhop e um com bitchat na mesma rede mesh se descobrem automaticamente e podem trocar mensagens e mensagens diretas sem nenhuma configuração.",
+    "O Airhop é compatível com o bitchat no nível do protocolo. Um dispositivo com Airhop e um com bitchat na mesma rede mesh se descobrem automaticamente e podem trocar mensagens sem nenhuma configuração.",
 
   "home.situations.eyebrow": "Quando você precisa",
   "home.situations.title": "Para o dia em que a rede cai.",
@@ -141,7 +139,6 @@ const strings: Strings = {
   "home.how.reach.title": "Ir mais longe",
   "home.how.reach.line":
     "Quando há internet, os relays do Nostr levam a mesma conversa mais longe, opcionalmente pelo Tor.",
-  "home.how.swipe": "deslize para explorar",
   "home.how.diagram": "Rede mesh BLE · rede local ponto a ponto",
   "home.how.legend.node": "Nó da rede mesh BLE (offline)",
   "home.how.legend.relay": "Retransmissão multissalto (criptografada com Noise XX)",
@@ -169,12 +166,15 @@ const strings: Strings = {
     "Salas ligadas a um lugar, de um quarteirão a uma região.",
   "home.features.messaging.groups.name": "Canais e grupos privados",
   "home.features.messaging.groups.line":
-    "Links de convite para uma sala, ou uma lista assinada de até 16.",
+    "Links de convite para uma sala, ou uma lista assinada de até 64.",
   "home.features.messaging.board.name": "Mural de avisos",
   "home.features.messaging.board.line": "Avisos fixados numa área por até sete dias.",
   "home.features.messaging.voice.name": "Voz e vídeo ao vivo",
   "home.features.messaging.voice.line":
     "Segure o microfone para falar, ou entre ao vivo pela câmera, para quem estiver ao alcance.",
+  "home.features.messaging.ring.name": "Chamar",
+  "home.features.messaging.ring.line":
+    "Faça tocar o celular de um contato próximo para ele conferir as mensagens.",
   "home.features.messaging.notes.name": "Notas de voz",
   "home.features.messaging.notes.line": "Áudio gravado, mais rápido do que digitar instruções.",
   "home.features.messaging.files.name": "Fotos, vídeo e arquivos",
@@ -211,7 +211,7 @@ const strings: Strings = {
   "home.features.networking.hops.line": "Cada celular repassa as mensagens, até sete saltos.",
   "home.features.networking.bridge.name": "Ponte mesh",
   "home.features.networking.bridge.line":
-    "Liga sua conversa pública a um grupo próximo fora de alcance.",
+    "Liga sua conversa pública a um grupo fora de alcance pela internet.",
   "home.features.networking.wifi.name": "Atalho por Wi-Fi",
   "home.features.networking.wifi.line":
     "Transferências mais rápidas entre dois Androids ou dois iPhones.",
@@ -240,10 +240,11 @@ const strings: Strings = {
   "home.features.optional.cashu.line": "Pague quem está ao seu lado sem nenhum celular on-line.",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line": "Recarregue ou saque em bitcoin pela rede Lightning.",
-  "home.features.optional.ai.name": "IA local",
-  "home.features.optional.ai.line": "Respostas no dispositivo, nada sai do celular.",
-  "home.features.optional.social.name": "Pontes sociais",
-  "home.features.optional.social.line": "Bluesky e Mastodon com a mesma identidade.",
+  "home.features.optional.nutzaps.name": "Nutzaps",
+  "home.features.optional.nutzaps.line":
+    "Pague um contato do Nostr, bloqueado na chave dele para que só ele possa gastar.",
+  "home.features.optional.recovery.name": "Recuperação da carteira",
+  "home.features.optional.recovery.line": "Doze palavras reconstroem seu saldo em um celular novo.",
 
   "home.compare.eyebrow": "Como se compara",
   "home.compare.title": "Offline, sem hardware extra e aberto.",
@@ -317,10 +318,6 @@ const strings: Strings = {
   "page.faq.contact":
     "Perguntas não respondidas aqui podem ser enviadas para {email} ou levantadas abrindo uma discussão no {github}.",
 
-  "page.blogs.eyebrow": "Blog",
-  "page.blogs.title": "Em breve",
-  "page.blogs.body": "Textos sobre redes mesh, privacidade e software offline-first.",
-
   "page.brand.eyebrow": "Marca",
   "page.brand.title": "Kit de marca",
   "page.brand.meta":
@@ -343,20 +340,16 @@ const strings: Strings = {
 
   "seo.architecture.title": "Arquitetura — Airhop",
   "seo.architecture.description":
-    "Como o Airhop funciona, de cima a baixo: identidade, escolha de transporte, a rede mesh Bluetooth, criptografia, a camada de internet, Tor, ecash offline, IA no dispositivo e o formato de transmissão compatível com o bitchat.",
+    "Como o Airhop funciona, de cima a baixo: identidade, escolha de transporte, a rede mesh Bluetooth, criptografia, a camada de internet, Tor, ecash offline e o formato de transmissão compatível com o bitchat.",
   "seo.architecture.breadcrumb": "Arquitetura",
   "seo.architecture.headline": "Arquitetura do Airhop",
   "seo.architecture.summary":
-    "Um detalhamento técnico completo do Airhop: identidade, transportes, a rede mesh Bluetooth, criptografia, a camada de internet Nostr, Tor, a carteira Cashu, o assistente de IA no dispositivo e o formato de transmissão.",
+    "Um detalhamento técnico completo do Airhop: identidade, transportes, a rede mesh Bluetooth, criptografia, a camada de internet Nostr, Tor, a carteira Cashu e o formato de transmissão.",
 
   "seo.faq.title": "Perguntas frequentes — Airhop",
   "seo.faq.description":
     "Respostas sobre as mensagens por rede mesh Bluetooth do Airhop, criptografia, pagamentos offline, a camada de internet Nostr e a compatibilidade com o bitchat.",
   "seo.faq.breadcrumb": "Perguntas frequentes",
-
-  "seo.blogs.title": "Blog — Airhop",
-  "seo.blogs.description": "Textos sobre redes mesh, privacidade e software offline-first.",
-  "seo.blogs.breadcrumb": "Blog",
 
   "seo.brand.title": "Kit de marca — Airhop",
   "seo.brand.description":

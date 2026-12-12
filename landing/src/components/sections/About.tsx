@@ -103,7 +103,10 @@ function Internet() {
 
 function Payments() {
   const nodes = useMemo(
-    () => ({ cashu: <TextLink href="https://cashu.space">Cashu</TextLink> }),
+    () => ({
+      cashu: <TextLink href="https://cashu.space">Cashu</TextLink>,
+      ecash: <TextLink href="https://en.wikipedia.org/wiki/Ecash">ecash</TextLink>,
+    }),
     [],
   );
 
@@ -160,12 +163,6 @@ export default function About() {
                       {T("home.about.optional.payments.label")}
                     </span>{" "}
                     <Payments />
-                  </li>
-                  <li>
-                    <span className="text-ink font-semibold">
-                      {T("home.about.optional.ai.label")}
-                    </span>{" "}
-                    {T("home.about.optional.ai.body")}
                   </li>
                 </ol>
               </div>

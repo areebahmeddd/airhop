@@ -8,13 +8,15 @@ import {
   dropPendingChatPersistence,
   flushChatPersistence,
   isLaterTimerChange,
-  MAX_PER_CHANNEL,
+  MAX_PRIVATE_THREAD_MESSAGES,
+  MAX_PUBLIC_THREAD_MESSAGES,
   subscribeInboundMessages,
   subscribeRemovedMessages,
   useChatStore,
   type ChatMessage,
   type DmChatTimer,
 } from "../chat-store";
+import { loadDraft, saveDraft } from "../composer-drafts";
 
 beforeEach(() => {
   useChatStore.getState().clearAll();
@@ -88,17 +90,25 @@ describe("addMessage ordering", () => {
   });
 });
 
-// A bridged row is keyed on the event's unsigned radio hint, so the signed
-// radio copy of the same message must win the row whichever arrives first.
+// A bridged row is keyed by its signed event and names its radio copy only
+// through the unsigned hint, so the signed radio copy wins, and a copied hint
+// takes nobody's row.
 describe("radio wins over a bridged row", () => {
   const T = 1_700_000_000_000;
   const bridged = makeMessage({
-    id: "mesh-abc",
+    id: "bridge-e1",
     senderID: "nostr_ffff",
     senderNickname: "alice#ffff",
     timestampMs: T,
     viaBridge: true,
+    radioRowID: "mesh-abc",
   });
+  const copied = {
+    ...bridged,
+    id: "bridge-e2",
+    senderID: "nostr_eeee",
+    senderNickname: "mallory#eeee",
+  };
   const radio = makeMessage({ id: "mesh-abc", timestampMs: T + 400 });
 
   // Stored with the time it reached this phone, which is not part of either
@@ -120,20 +130,25 @@ describe("radio wins over a bridged row", () => {
     state().addMessage(bridged);
     state().addMessage(radio);
     unsubscribe();
-    expect(seen).toEqual(["mesh-abc"]);
+    expect(seen).toEqual(["bridge-e1"]);
     expect(state().unreadCounts["#test"]).toBe(1);
   });
 
-  it("keeps the radio row when the bridged copy comes second", () => {
-    state().addMessage(radio);
+  it("does not let a copied hint take another signer's row", () => {
+    state().addMessage(copied);
     state().addMessage(bridged);
-    expect(state().messages["#test"]).toEqual([stored(radio)]);
+    expect(state().messages["#test"].map((m) => m.id)).toEqual([
+      "bridge-e2",
+      "bridge-e1",
+    ]);
   });
 
-  it("keeps the first of two bridged copies", () => {
+  it("replaces every bridged row that names the radio copy", () => {
     state().addMessage(bridged);
-    state().addMessage({ ...bridged, senderNickname: "mallory#eeee" });
-    expect(state().messages["#test"]).toEqual([stored(bridged)]);
+    state().addMessage(copied);
+    state().addMessage(radio);
+    expect(state().messages["#test"]).toEqual([stored(radio)]);
+    expect(state().unreadCounts["#test"]).toBe(1);
   });
 });
 
@@ -355,6 +370,24 @@ describe("removeMessage", () => {
   });
 });
 
+describe("togglePinChannel", () => {
+  it("refuses a fourth pin in a list and keeps the other list's room", () => {
+    for (const c of ["dm:a", "group:b", "dm:c"]) {
+      expect(state().togglePinChannel(c)).toBe(true);
+    }
+    expect(state().togglePinChannel("dm:d")).toBe(false);
+    expect(state().pinnedChannels).not.toContain("dm:d");
+    expect(state().togglePinChannel("#hikers")).toBe(true);
+  });
+
+  it("always unpins, and the freed slot takes a new pin", () => {
+    for (const c of ["dm:a", "dm:b", "dm:c"]) state().togglePinChannel(c);
+    expect(state().togglePinChannel("dm:a")).toBe(true);
+    expect(state().togglePinChannel("dm:d")).toBe(true);
+    expect(state().pinnedChannels).toEqual(["dm:b", "dm:c", "dm:d"]);
+  });
+});
+
 describe("toggleMuteChannel", () => {
   it("mutes and unmutes a conversation", () => {
     state().toggleMuteChannel("dm:aaa");
@@ -506,14 +539,9 @@ describe("joinPrivateChannel key clashes", () => {
   });
 });
 
-// Persistence throttling.
-//
-// Writes are coalesced because zustand/persist serializes the WHOLE store on
-// every set(), so one arriving message costs a full JSON encode of every
-// thread. The throttle makes that once per window instead of once per message.
-// What it introduces is a window in which a complete plaintext snapshot lives
-// in a module variable, armed to be written, so the two escape hatches below
-// are part of the feature, not extras.
+// Persistence: each thread under its own key, written once per window. The
+// window holds a plaintext snapshot armed to be written, so flush and drop are
+// part of the feature, not extras.
 describe("chat persistence window", () => {
   beforeEach(() => {
     jest.useFakeTimers();
@@ -531,13 +559,20 @@ describe("chat persistence window", () => {
     jest.useRealTimers();
   });
 
-  function readFile(): string {
+  function file() {
     const { createMMKV } = require("react-native-mmkv") as {
       createMMKV: (o: { id: string }) => {
+        getAllKeys(): string[];
         getString(k: string): string | undefined;
+        set(k: string, v: string): void;
+        remove(k: string): void;
       };
     };
-    return createMMKV({ id: "chat-store" }).getString("airhop-chat") ?? "";
+    return createMMKV({ id: "chat-store" });
+  }
+
+  function readFile(): string {
+    return file().getString("messages:#bluetooth") ?? "";
   }
 
   function say(text: string): void {
@@ -563,6 +598,25 @@ describe("chat persistence window", () => {
     expect(readFile()).toContain("msg-0");
   });
 
+  // The encode is the expensive half, and zustand hands the store over on
+  // every set(), so a throttle that only delays the disk write saves nothing.
+  test("a burst encodes the store once, when the window closes", () => {
+    const encode = jest.spyOn(JSON, "stringify");
+    const storeEncodes = (): number =>
+      encode.mock.calls.filter(
+        ([value]) =>
+          typeof value === "object" && value !== null && "state" in value,
+      ).length;
+    try {
+      for (let i = 0; i < 20; i++) say(`msg-${String(i)}`);
+      expect(storeEncodes()).toBe(0);
+      jest.advanceTimersByTime(500);
+      expect(storeEncodes()).toBe(1);
+    } finally {
+      encode.mockRestore();
+    }
+  });
+
   test("flush forces the window shut, for backgrounding", () => {
     say("about to background");
     expect(readFile()).not.toContain("about to background");
@@ -585,6 +639,72 @@ describe("chat persistence window", () => {
     say("kept");
     jest.advanceTimersByTime(500);
     expect(readFile()).toContain("kept");
+  });
+
+  test("a message rewrites its own thread and leaves the others alone", () => {
+    say("first");
+    useChatStore
+      .getState()
+      .addMessage(makeMessage({ id: "dm-1", channel: "dm:aabbccdd00112233" }));
+    jest.advanceTimersByTime(500);
+    const set = jest.spyOn(file(), "set");
+    try {
+      say("second");
+      jest.advanceTimersByTime(500);
+      expect(set.mock.calls.map(([key]) => key).sort()).toEqual([
+        "airhop-chat",
+        "messages:#bluetooth",
+      ]);
+    } finally {
+      set.mockRestore();
+    }
+  });
+
+  test("the state blob carries no messages", () => {
+    say("kept apart");
+    jest.advanceTimersByTime(500);
+    expect(file().getString("airhop-chat")).not.toContain("kept apart");
+  });
+
+  test("clearing a thread removes its key", () => {
+    say("gone soon");
+    jest.advanceTimersByTime(500);
+    useChatStore.getState().removeChannel("#bluetooth");
+    jest.advanceTimersByTime(500);
+    expect(file().getString("messages:#bluetooth")).toBeUndefined();
+  });
+
+  test("threads come back on rehydrate", async () => {
+    say("survives a relaunch");
+    jest.advanceTimersByTime(500);
+    useChatStore.setState({ messages: {} });
+    dropPendingChatPersistence();
+    await useChatStore.persist.rehydrate();
+    expect(state().messages["#bluetooth"]?.[0]?.text).toBe(
+      "survives a relaunch",
+    );
+  });
+
+  test("an unreadable thread costs only that thread", async () => {
+    say("intact");
+    jest.advanceTimersByTime(500);
+    file().set("messages:#broken", "{not json");
+    file().set("messages:#object", "{}");
+    dropPendingChatPersistence();
+    await useChatStore.persist.rehydrate();
+    expect(state().messages["#bluetooth"]?.[0]?.text).toBe("intact");
+    expect(state().messages["#broken"]).toBeUndefined();
+    expect(file().getString("messages:#broken")).toBeUndefined();
+    expect(file().getString("messages:#object")).toBeUndefined();
+  });
+
+  test("threads with no state beside them are discarded", async () => {
+    say("orphaned");
+    jest.advanceTimersByTime(500);
+    file().remove("airhop-chat");
+    dropPendingChatPersistence();
+    await useChatStore.persist.rehydrate();
+    expect(file().getAllKeys()).toEqual([]);
   });
 });
 
@@ -623,6 +743,18 @@ describe("unread while the app is away", () => {
     s.setActiveChannel("");
     s.addMessage(makeMessage({ channel: "#a", isMine: true, id: "m-mine" }));
     expect(useChatStore.getState().unreadCounts["#a"] ?? 0).toBe(0);
+  });
+
+  // A reaction draws as a chip on the message it names, never as a row.
+  it("never counts a reaction", () => {
+    const s = useChatStore.getState();
+    s.addChannel("#a");
+    s.setActiveChannel("");
+    s.addMessage(makeMessage({ channel: "#a", id: "m-text" }));
+    s.addMessage(
+      makeMessage({ channel: "#a", id: "m-react", text: "[react:m-text:👍]" }),
+    );
+    expect(useChatStore.getState().unreadCounts["#a"]).toBe(1);
   });
 
   it("clears the backlog when the conversation is opened again", () => {
@@ -665,7 +797,6 @@ describe("mergeChannel and what points at the thread", () => {
   }
 
   beforeEach(() => {
-    useChatStore.getState().clearAll();
     useActivityStore.getState().clearAll();
   });
 
@@ -681,6 +812,17 @@ describe("mergeChannel and what points at the thread", () => {
     expect(st.activeChannel).toBe(MESH);
     expect(st.lastThread).toBe(MESH);
     expect(st.resolveChannel(NOSTR)).toBe(MESH);
+  });
+
+  // The open thread remounts under the new key, so the text must go with it.
+  it("keeps what was being typed in the open thread", () => {
+    const s = useChatStore.getState();
+    s.addChannel(NOSTR);
+    s.setActiveChannel(NOSTR);
+    saveDraft(NOSTR, "see you at");
+    s.mergeChannel(NOSTR, MESH);
+    expect(loadDraft(MESH)).toBe("see you at");
+    expect(loadDraft(NOSTR)).toBe("");
   });
 
   // The unread count must not climb in a conversation being read.
@@ -742,7 +884,6 @@ describe("mergeChannel and what points at the thread", () => {
 // carry two numbers that disagree.
 describe("markChannelRead", () => {
   beforeEach(() => {
-    useChatStore.getState().clearAll();
     useActivityStore.getState().clearAll();
   });
 
@@ -877,15 +1018,15 @@ describe("unread count at the per-thread cap", () => {
   }
 
   it("counts a new message in a full thread that was read", () => {
-    fill(MAX_PER_CHANNEL, 0);
+    fill(MAX_PUBLIC_THREAD_MESSAGES, 0);
     state().markChannelRead("#test");
     fill(3, 1000);
-    expect(state().messages["#test"]).toHaveLength(MAX_PER_CHANNEL);
+    expect(state().messages["#test"]).toHaveLength(MAX_PUBLIC_THREAD_MESSAGES);
     expect(state().unreadCounts["#test"]).toBe(3);
   });
 
   it("keeps climbing rather than plateauing", () => {
-    fill(MAX_PER_CHANNEL, 0);
+    fill(MAX_PUBLIC_THREAD_MESSAGES, 0);
     state().markChannelRead("#test");
     fill(5, 1000);
     fill(5, 2000);
@@ -893,14 +1034,60 @@ describe("unread count at the per-thread cap", () => {
   });
 
   it("stays at the cap when every message kept is unread", () => {
-    fill(MAX_PER_CHANNEL + 5, 0);
-    expect(state().unreadCounts["#test"]).toBe(MAX_PER_CHANNEL);
+    fill(MAX_PUBLIC_THREAD_MESSAGES + 5, 0);
+    expect(state().unreadCounts["#test"]).toBe(MAX_PUBLIC_THREAD_MESSAGES);
   });
 
   it("does not count trimmed messages of my own", () => {
-    fill(MAX_PER_CHANNEL, 0, true);
+    fill(MAX_PUBLIC_THREAD_MESSAGES, 0, true);
     fill(2, 1000);
     expect(state().unreadCounts["#test"]).toBe(2);
+  });
+});
+
+describe("per-thread cap by kind of chat", () => {
+  function fill(channel: string, count: number): void {
+    for (let i = 0; i < count; i++) {
+      state().addMessage(
+        makeMessage({ id: `${channel}-${String(i)}`, channel, timestampMs: i }),
+      );
+    }
+  }
+
+  it.each([
+    ["a public room", "#city", MAX_PUBLIC_THREAD_MESSAGES],
+    ["a DM", "dm:aabbccdd00112233", MAX_PRIVATE_THREAD_MESSAGES],
+    ["a group", "group:abc", MAX_PRIVATE_THREAD_MESSAGES],
+  ])("%s keeps its newest %i", (_label, channel, cap) => {
+    fill(channel, cap + 3);
+    const kept = state().messages[channel];
+    expect(kept).toHaveLength(cap);
+    expect(kept[0].id).toBe(`${channel}-3`);
+  });
+
+  it("a channel sealed with a key keeps a private chat's history", () => {
+    const room = state().joinPrivateChannel("#team", "a2V5", false);
+    fill(room, MAX_PUBLIC_THREAD_MESSAGES + 1);
+    expect(state().messages[room]).toHaveLength(MAX_PUBLIC_THREAD_MESSAGES + 1);
+  });
+
+  it("a merge trims the folded thread to the cap and says what left", () => {
+    const from = "dm:nostr_ab";
+    const to = "dm:aabbccdd00112233";
+    fill(from, MAX_PRIVATE_THREAD_MESSAGES);
+    fill(to, 2);
+    const removed: string[] = [];
+    const unsubscribe = subscribeRemovedMessages((rows) => {
+      removed.push(...rows.map((m) => m.id));
+    });
+    try {
+      state().mergeChannel(from, to);
+    } finally {
+      unsubscribe();
+    }
+    expect(state().messages[to]).toHaveLength(MAX_PRIVATE_THREAD_MESSAGES);
+    expect(removed).toHaveLength(2);
+    expect(state().unreadCounts[to]).toBe(MAX_PRIVATE_THREAD_MESSAGES);
   });
 });
 
@@ -1069,7 +1256,7 @@ describe("subscribeRemovedMessages", () => {
   );
 
   it("reports the oldest row a full thread trims", () => {
-    for (let i = 0; i <= MAX_PER_CHANNEL; i++) {
+    for (let i = 0; i <= MAX_PUBLIC_THREAD_MESSAGES; i++) {
       state().addMessage(makeMessage({ id: `m${String(i)}`, timestampMs: i }));
     }
     expect(removed.map((r) => r.map((m) => m.id))).toEqual([["m0"]]);

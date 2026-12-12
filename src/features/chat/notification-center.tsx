@@ -91,7 +91,7 @@ export default function NotificationCenter({
       onRequestClose={onClose}
       presentationStyle="fullScreen"
     >
-      <SafeAreaView style={styles.container} edges={["top", "bottom"]}>
+      <SafeAreaView style={styles.container}>
         <View style={styles.header}>
           <Pressable
             style={styles.headerBtn}

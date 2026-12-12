@@ -175,7 +175,6 @@ export default function LiveVideoViewer({
           <Animated.View style={[styles.fill, dragStyle]}>
             <SafeAreaView
               style={styles.root}
-              edges={["top", "bottom"]}
               // VoiceOver's escape gesture, a two-finger scrub.
               onAccessibilityEscape={onClose}
             >

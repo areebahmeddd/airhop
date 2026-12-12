@@ -133,6 +133,8 @@ Durations come from `Duration`, so a list reorder, a sheet dismissal and a toast
 
 Haptics come from `@platform/haptics` by name, never `expo-haptics` directly. This is lint-enforced. A gesture threshold that changes the outcome earns a tick, because a threshold is otherwise invisible: the scrim fades continuously and says nothing about where the line is.
 
+On Android, a verb that answers a touch plays a system haptic constant, which honors the touch feedback switch. A verb that answers an event (a payment settling, a message arriving, a ring) stays a vibration, so that switch never mutes news. A new verb picks its side by the same test.
+
 ## Where to Read More
 
 - [Laws of UX](https://lawsofux.com/) for the named laws: Fitts, Hick, Jakob, Doherty, Prägnanz, Common Region, Similarity

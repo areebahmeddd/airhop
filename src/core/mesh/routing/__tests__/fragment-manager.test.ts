@@ -9,6 +9,7 @@ import { MAX_FRAMED_FILE_BYTES } from "../../wire/file-packet";
 import {
   Flags,
   PacketType,
+  decodePacket,
   encodePacket,
   signPacket,
   type Packet,
@@ -19,6 +20,7 @@ import {
   MAX_BLE_FRAME,
   decodeFragmentPayload,
   fragmentPacket,
+  type AssemblyInfo,
 } from "../fragment-manager";
 
 function makeIdentity() {
@@ -107,12 +109,28 @@ describe("fragmentPacket", () => {
     }
   });
 
-  // bitchat sends `signature: nil` on fragments and neither side's fragment path
+  // bitchat leaves fragments unsigned and neither side's fragment path
   // inspects one; the inner packet is signed and re-verified after reassembly.
   test("fragments are unsigned", () => {
     const packet = makeLargePacket(FRAG_DATA_SIZE * 2, identity);
     const frags = fragmentPacket(packet, identity);
     for (const f of frags) expect(f.flags & Flags.SIGNED).toBe(0);
+  });
+
+  // bitchat-ios drops a reassembled sync reply unless every fragment
+  // carried the flag, so it is copied from the parent and never invented.
+  test("fragments carry the parent's sync-reply flag on the wire", () => {
+    const reply = makeLargePacket(FRAG_DATA_SIZE * 2, identity);
+    reply.ttl = 0;
+    reply.isRSR = true;
+    for (const f of fragmentPacket(reply, identity)) {
+      expect(f.isRSR).toBe(true);
+      expect(decodePacket(encodePacket(f))!.isRSR).toBe(true);
+    }
+    const plain = makeLargePacket(FRAG_DATA_SIZE * 2, identity);
+    for (const f of fragmentPacket(plain, identity)) {
+      expect(decodePacket(encodePacket(f))!.isRSR).toBeUndefined();
+    }
   });
 
   test("all fragments are FRAGMENT packets sharing one stream ID", () => {
@@ -162,8 +180,8 @@ describe("decodeFragmentPayload", () => {
     expect(decodeFragmentPayload(buf)).toBeNull();
   });
 
-  // No sender cuts a non-final fragment under 64 bytes (bitchat-ios
-  // minimumChunkSize), so tiny ones only pad out a slot's entry count.
+  // No sender cuts a non-final fragment under 64 bytes (bitchat-ios's
+  // minimum), so tiny ones only pad out a slot's entry count.
   function header(index: number, total: number, dataBytes: number) {
     const buf = new Uint8Array(13 + dataBytes);
     const view = new DataView(buf.buffer);
@@ -349,6 +367,27 @@ describe("FragmentManager reassembly timeout", () => {
     }
 
     expect(reassembled).not.toBeNull();
+  });
+
+  test("drops a stream trickled out past five minutes", () => {
+    // Never silent for 30 s, so only the cap on the whole ends it.
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date("2026-01-01T00:00:00Z"));
+
+    const packet = makeLargePacket(FRAG_DATA_SIZE * 20, identity);
+    const frags = fragmentPacket(packet, identity);
+    const manager = new FragmentManager();
+    const senderID = frags[0].senderID;
+    let reassembled: Packet | null = null;
+
+    for (const f of frags) {
+      jest.advanceTimersByTime(20_000);
+      manager.receive(senderID, f.payload, (p) => {
+        reassembled = p;
+      });
+    }
+
+    expect(reassembled).toBeNull();
   });
 
   test("drops an assembly that goes silent", () => {
@@ -696,31 +735,35 @@ describe("a spoofed fragment cannot damage somebody else's transfer", () => {
     const senderID = frags[0].senderID;
     const stream = streamIDOf(frags[0].payload);
     const seen: number[] = [];
+    const completed: Packet[] = [];
 
     const deliver = (payload: Uint8Array): void => {
       manager.receive(
         senderID,
         payload,
-        () => undefined,
+        (p) => completed.push(p),
         (info) => seen.push(info.originalType),
       );
     };
 
     deliver(frags[0].payload);
+    // Long enough to pass the size floor, so only the type check can refuse it.
     deliver(
       spoofFragment(
         stream,
         1,
         frags.length,
         PacketType.VOICE_FRAME,
-        new Uint8Array(8),
+        new Uint8Array(FRAG_DATA_SIZE),
       ),
     );
-    deliver(frags[1].payload);
+    for (const frag of frags.slice(1)) deliver(frag.payload);
 
-    // The mismatched fragment was refused outright, so only the honest two
-    // reported progress, both under the pinned type.
-    expect(seen).toEqual([PacketType.CHANNEL_MSG, PacketType.CHANNEL_MSG]);
+    // The mismatched fragment was refused outright, so only the honest ones
+    // reported progress, all under the pinned type, and the message is whole.
+    expect(seen).toEqual(frags.map(() => PacketType.CHANNEL_MSG));
+    expect(completed).toHaveLength(1);
+    expect(completed[0].payload).toEqual(packet.payload);
   });
 
   test("completion names the one link a stream came over, and when it began", () => {
@@ -734,7 +777,7 @@ describe("a spoofed fragment cannot damage somebody else's transfer", () => {
       const packet = makeLargePacket(FRAG_DATA_SIZE * 2, identity);
 
       const single = new FragmentManager();
-      const infos: { startedAt: number; origin: string | null }[] = [];
+      const infos: AssemblyInfo[] = [];
       fragmentPacket(packet, identity).forEach((f, i) => {
         jest.setSystemTime(50_000 + i * 1_000);
         single.receive(
@@ -745,7 +788,9 @@ describe("a spoofed fragment cannot damage somebody else's transfer", () => {
           "link:a",
         );
       });
-      expect(infos).toEqual([{ startedAt: 50_000, origin: "link:a" }]);
+      expect(infos).toEqual([
+        { startedAt: 50_000, origin: "link:a", allRSR: false },
+      ]);
 
       const mixed = new FragmentManager();
       const mixedInfos: { origin: string | null }[] = [];
@@ -763,5 +808,54 @@ describe("a spoofed fragment cannot damage somebody else's transfer", () => {
     } finally {
       jest.useRealTimers();
     }
+  });
+
+  // bitchat-ios holds a reassembled sync reply to IS_RSR on every
+  // fragment, so one unflagged fragment is enough to say no.
+  test("completion reports whether every fragment carried IS_RSR", () => {
+    const identity = makeIdentity();
+    const reply = makeLargePacket(FRAG_DATA_SIZE * 2, identity);
+    reply.ttl = 0;
+    reply.isRSR = true;
+    const frags = fragmentPacket(reply, identity);
+
+    const flagged: AssemblyInfo[] = [];
+    const all = new FragmentManager();
+    for (const f of frags) {
+      all.receive(
+        f.senderID,
+        f.payload,
+        (_p, i) => flagged.push(i),
+        undefined,
+        "l",
+        true,
+      );
+    }
+    expect(flagged.map((i) => i.allRSR)).toEqual([true]);
+
+    const mixed: AssemblyInfo[] = [];
+    const one = new FragmentManager();
+    frags.forEach((f, i) => {
+      one.receive(
+        f.senderID,
+        f.payload,
+        (_p, info) => mixed.push(info),
+        undefined,
+        "l",
+        i !== 1,
+      );
+    });
+    expect(mixed.map((i) => i.allRSR)).toEqual([false]);
+  });
+
+  test("a fragment whose original type is FRAGMENT is refused", () => {
+    const identity = makeIdentity();
+    const [first] = fragmentPacket(
+      makeLargePacket(FRAG_DATA_SIZE * 2, identity),
+      identity,
+    );
+    const nested = first.payload.slice();
+    nested[12] = PacketType.FRAGMENT;
+    expect(decodeFragmentPayload(nested)).toBeNull();
   });
 });

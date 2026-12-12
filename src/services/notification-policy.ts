@@ -86,7 +86,7 @@ export function notificationContentFor(
   // it is already the only thing allowed past a mute. Reading identically to
   // every other line would make the notification the user most needs to pick
   // out the hardest to find. Names the sender rather than the room, since who
-  // is asking is the useful half. Matches bitchat's sendMentionNotification.
+  // is asking is the useful half.
   if (mentionsMe) {
     if (hidePreviews) {
       return {

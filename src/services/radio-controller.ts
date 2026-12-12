@@ -21,7 +21,7 @@
 // The shape that prevents all three is a reconciler, not a set of commands:
 //
 //   - There is a DESIRED state (running? discoverable?) and a set of DEVICE
-//     FACTS (radio on? permission held? location services on?).
+//     FACTS (radio on? permission held?).
 //   - reconcile() computes the single reason we cannot run, publishes it, and
 //     issues only the native calls needed to close the gap.
 //   - It is idempotent. Calling it when nothing has changed does nothing, which
@@ -32,11 +32,10 @@
 //     instead of being discarded.
 //
 // The backoff is deliberately not a fixed sleep. bitchat-android waits a flat
-// second after granting permissions ("This solves the issue where app needs
-// restart to work on first install", MainActivity.kt). A flat wait is both
-// too long on a fast device and too short on a slow one; retrying until the
-// stack actually accepts the call is correct on every device and instant on
-// most.
+// second after permissions are granted, so a first install works without a
+// restart. A flat wait is both too long on a fast device and too short on a
+// slow one; retrying until the stack actually accepts the call is correct on
+// every device and instant on most.
 
 import AirhopBLE from "@bridge/NativeAirhopBLE";
 import { useMeshStateStore, type BleBlocker } from "@store/mesh-state-store";
@@ -53,14 +52,6 @@ export interface RadioFacts {
   // Whether the app may use Bluetooth. "unknown" is the honest answer before
   // the platform has told us, and is treated as "keep trying", not as denial.
   authorization: "granted" | "denied" | "blocked" | "unknown";
-  // Android: whether a BLE scan on this device counts as a location access.
-  // True only below API 31, where usesPermissionFlags="neverForLocation" does
-  // not exist on BLUETOOTH_SCAN. Always false on iOS.
-  locationRequiredForScan: boolean;
-  // Android: the OS-wide location toggle, as the device reports it. Scan
-  // results are withheld without it however healthy everything else looks,
-  // but only while locationRequiredForScan is true. Always true on iOS.
-  locationServicesEnabled: boolean;
   // 0-100, or null when unknown (iOS always, Android before the first battery
   // broadcast). Drives how hard the radios run: see power-policy.ts.
   batteryPercent: number | null;
@@ -88,6 +79,17 @@ const SCAN_FAILED_SCANNING_TOO_FREQUENTLY = 6;
 // costs another start against the next window's budget.
 const SCAN_THROTTLE_BACKOFF_MS = 30_000;
 
+// AdvertiseCallback.ADVERTISE_FAILED_FEATURE_UNSUPPORTED: no peripheral role,
+// the same answer as native's UNSUPPORTED (see applyRadios).
+const ADVERTISE_FAILED_FEATURE_UNSUPPORTED = 5;
+
+// bitchat-android's advertising retry: 3 s more for each refusal in a row, to
+// 30 s. Not the ladder above, which a refusal never climbs: startAdvertising
+// resolves before the stack answers, so each pass reads as a success, and a
+// slot another app holds would be asked for five times a second.
+const ADVERTISE_RETRY_STEP_MS = 3_000;
+const ADVERTISE_RETRY_MAX_MS = 30_000;
+
 export const BLE_SERVICE_UUID = "F47B5E2D-4A9E-4C5A-9B3F-8E1D2C3A4B5C";
 
 // Turn observed facts into the one thing standing in the way. Pure, so the
@@ -104,11 +106,6 @@ export function blockerFor(
   if (!facts.supported) return "unsupported";
   if (facts.authorization === "blocked") return "permission-blocked";
   if (facts.authorization === "denied") {
-    // Below API 31 the permission the mesh waits on is location, and the app
-    // settings page has no Bluetooth row to point at. Checked before the
-    // denied/blocked split because both resolve to the same action, so only a
-    // label nuance is lost and the label is what this case exists to correct.
-    if (facts.locationRequiredForScan) return "location-permission";
     return permissionBlocked ? "permission-blocked" : "permission-denied";
   }
   // "unknown" means the platform has not reported yet, which means it has not
@@ -117,16 +114,7 @@ export function blockerFor(
   // open every iOS cold launch with "Bluetooth off · mesh unavailable" on a
   // perfectly healthy phone.
   if (facts.authorization === "unknown") return "starting";
-  // Order matters below: a radio that is off is the more actionable complaint,
-  // and telling someone their location settings are wrong while Bluetooth is
-  // off sends them to fix the wrong thing.
   if (!facts.poweredOn) return "adapter-off";
-  // Android 11 and below only: from API 31 neverForLocation stops the toggle
-  // gating the scanner. Read as a fact rather than a Platform.Version test so
-  // the decision stays in this one pure function.
-  if (facts.locationRequiredForScan && !facts.locationServicesEnabled) {
-    return "location-services-off";
-  }
   return "none";
 }
 
@@ -153,6 +141,10 @@ export class RadioController {
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
   private settleTimer: ReturnType<typeof setTimeout> | null = null;
   private attempt = 0;
+  // Advertising refusals since the facts last moved (start, refresh, the
+  // adapter), which is when attempt starts over too. No event says a retry
+  // worked, so a refusal after a success still waits a step longer.
+  private advertiseRefusals = 0;
   // Guards against two reconciles overlapping. Native calls are async, and a
   // resume landing mid-reconcile would otherwise issue a duplicate startScan.
   private reconciling = false;
@@ -176,6 +168,7 @@ export class RadioController {
   start(): void {
     this.desired.running = true;
     this.attempt = 0;
+    this.advertiseRefusals = 0;
     this.transportSub ??= useMeshStateStore.subscribe((state, prev) => {
       if (
         state.wifiFastPath !== prev.wifiFastPath ||
@@ -227,6 +220,7 @@ export class RadioController {
   // know what the others are doing.
   refresh(): void {
     this.attempt = 0;
+    this.advertiseRefusals = 0;
     // Forget what we believe about the background service.
     //
     // An aggressive OEM battery manager can reap a foreground service without
@@ -252,12 +246,14 @@ export class RadioController {
       // rather than discovering it one failed write at a time.
       this.actual = { scanning: false, advertising: false };
       this.attempt = 0;
+      this.advertiseRefusals = 0;
       void this.reconcile();
       return;
     }
     this.settleTimer = setTimeout(() => {
       this.settleTimer = null;
       this.attempt = 0;
+      this.advertiseRefusals = 0;
       void this.reconcile();
     }, ADAPTER_SETTLE_MS);
   }
@@ -508,6 +504,24 @@ export class RadioController {
     );
   }
 
+  // The same for advertising: another app holding every slot, or the stack
+  // failing just after a Bluetooth toggle. The phone still dials out, but
+  // nobody can dial it. Android only.
+  onAdvertiseFailed(errorCode: number): void {
+    this.actual.advertising = false;
+    if (errorCode === ADVERTISE_FAILED_FEATURE_UNSUPPORTED) {
+      this.latchAdvertisingUnsupported();
+      return;
+    }
+    this.advertiseRefusals++;
+    this.scheduleRetry(
+      Math.min(
+        ADVERTISE_RETRY_STEP_MS * this.advertiseRefusals,
+        ADVERTISE_RETRY_MAX_MS,
+      ),
+    );
+  }
+
   // Read what the device says about itself.
   private async readFacts(): Promise<RadioFacts> {
     try {
@@ -516,8 +530,6 @@ export class RadioController {
         supported: state.supported,
         poweredOn: state.poweredOn,
         authorization: state.authorization,
-        locationRequiredForScan: state.locationRequiredForScan,
-        locationServicesEnabled: state.locationServicesEnabled,
         // Native reports -1 when it has nothing to say (iOS, or Android before
         // the first battery broadcast). Normalized to null here so the policy
         // has one "unknown" to reason about instead of a magic number.
@@ -532,8 +544,6 @@ export class RadioController {
         supported: true,
         poweredOn: false,
         authorization: "unknown",
-        locationRequiredForScan: false,
-        locationServicesEnabled: true,
         batteryPercent: null,
         charging: false,
         powerSaveMode: false,
@@ -569,7 +579,7 @@ export class RadioController {
 
     // A device with no BLE peripheral role never gets asked again.
     //
-    // Some chipsets at the API 26 floor report a null bluetoothLeAdvertiser, and
+    // Some chipsets report a null bluetoothLeAdvertiser, and
     // native answers UNSUPPORTED. That is not a transient refusal. Treated as
     // one, applyRadios would return false, reconcileOnce would schedule a retry,
     // and with the backoff capped at five seconds startAdvertising would go out
@@ -591,9 +601,7 @@ export class RadioController {
         this.actual.advertising = wantAdvertise;
       } catch (e) {
         if ((e as { code?: string } | undefined)?.code === "UNSUPPORTED") {
-          this.advertisingUnsupported = true;
-          this.actual.advertising = false;
-          useMeshStateStore.getState().setBleAdvertisingUnsupported(true);
+          this.latchAdvertisingUnsupported();
           // Deliberately NOT a failure. Returning false here would schedule the
           // retry this whole branch exists to stop.
         } else {
@@ -610,18 +618,22 @@ export class RadioController {
   // a device changes that. See applyRadios.
   private advertisingUnsupported = false;
 
+  private latchAdvertisingUnsupported(): void {
+    this.advertisingUnsupported = true;
+    this.actual.advertising = false;
+    useMeshStateStore.getState().setBleAdvertisingUnsupported(true);
+  }
+
   // Whether the process must outlive the screen. It belongs to the mesh, not to
   // Bluetooth: Wi-Fi Aware and LAN die with a frozen process too. Kept through
-  // what the OS hands back unprompted (Bluetooth or location toggled off,
-  // airplane mode, Aware withdrawn by doze or battery saver), since only a
+  // what the OS hands back unprompted (Bluetooth toggled off, airplane mode,
+  // Aware withdrawn by doze or battery saver), since only a
   // living process can resume when it does. A refused permission or missing
   // hardware waits on the user, so nothing engaged means no notification.
   private backgroundWanted(blocker: BleBlocker): boolean {
     if (!useSettingsStore.getState().backgroundMeshEnabled) return false;
     if (this.actual.scanning) return true;
-    if (blocker === "adapter-off" || blocker === "location-services-off") {
-      return true;
-    }
+    if (blocker === "adapter-off") return true;
     const { wifiFastPath, lanState } = useMeshStateStore.getState();
     return (
       wifiFastPath === "active" ||
@@ -644,19 +656,5 @@ export class RadioController {
       // The mesh runs fine in the foreground either way, and the next
       // reconcile, which a resume always triggers, will try again.
     }
-  }
-
-  // ---- introspection, for tests and diagnostics ----
-
-  get currentBlocker(): BleBlocker | null {
-    return this.lastBlocker;
-  }
-
-  get isScanning(): boolean {
-    return this.actual.scanning;
-  }
-
-  get isAdvertising(): boolean {
-    return this.actual.advertising;
   }
 }

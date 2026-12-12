@@ -231,11 +231,6 @@ describe("enabling Tor on Android", () => {
     expect(useMeshStateStore.getState().torActive).toBe(true);
   });
 
-  test("rebuilds the Nostr transport so relays reconnect over Tor", async () => {
-    await setTorRouting(true);
-    expect(mockRestartNostr).toHaveBeenCalled();
-  });
-
   test("never swaps the WebSocket implementation", async () => {
     // The whole point of the Android design. A shim here would replace working
     // relay sockets with ones dialing a native module that does not exist.

@@ -48,7 +48,8 @@ export const Colors = {
   // legible on a light canvas and unambiguous.
   accent: "#111111",
   accentGhost: "rgba(17,17,17,0.05)", // subtle pressed/hover bg
-  // A control on an accent fill (the balance card): inverse ink at low alpha.
+  // A control on an accent fill (the balance card, a quote on your own
+  // bubble): inverse ink at low alpha.
   onAccentFill: "rgba(255,255,255,0.14)",
   onAccentPressed: "rgba(255,255,255,0.26)",
 
@@ -67,7 +68,11 @@ export const Colors = {
 
   // ---- Semantic ----
   // Only where meaning is conveyed, never for decoration.
-  online: "#16A34A", // peer is reachable
+  //
+  // The greens are also text ("Online", "Claimed", "end-to-end encrypted"),
+  // so they owe the grays' 4.5:1 on all four surfaces: 4.8:1 against
+  // theirBubble, the worst of them.
+  online: "#147638", // peer is reachable
   // A status dot is a meaningful UI indicator, so it owes 3:1 against its own
   // background (WCAG 1.4.11). A pale #CCCCCC measures 1.6:1 on a white row and
   // cannot be seen, which makes "this peer has gone quiet" unreadable at exactly
@@ -80,13 +85,13 @@ export const Colors = {
   // A red fill carrying white text (onStatus), such as the LIVE pill: 4.8:1.
   // Its own token because `danger` is tuned as ink, see the dark palette.
   dangerFill: "#DC2626",
-  success: "#16A34A",
+  success: "#147638",
 
   // ---- Trust indicators ----
   // The only two colors security UI may use. Green means end-to-end encrypted
   // and blue means a verified contact, never anything else, so a green padlock
   // always reads as "encrypted" and a blue shield as "verified".
-  e2ee: "#16A34A", // padlock + "end-to-end encrypted" text
+  e2ee: "#147638", // padlock + "end-to-end encrypted" text
   verified: "#2563EB", // verified-contact shield/badge
 
   // ---- Mesh-status banner accents ----
@@ -344,6 +349,16 @@ export const DISABLED_OPACITY = 0.4;
 // style callback.
 export const PRESSED_OPACITY = 0.85;
 
+// The wash under a reaction that is already yours, on a message's chips and in
+// its menu alike. The accent edge it backs carries the signal; this alone is
+// too faint to read on either theme.
+export const OWN_REACTION_WASH_ALPHA = 0.12;
+
+// Secondary text on the inverse (own-message) bubble: 0.75 of textInverse
+// measures 8:1 on the dark theme's light bubble and 10:1 on the light theme's
+// dark one.
+export const INVERSE_SECONDARY_OPACITY = 0.75;
+
 // Under RN's 500ms default, which is tuned for a rare secondary menu rather
 // than the message actions this opens. Callers pair it with haptics.held(): a
 // hold is the only gesture with no visible progress.
@@ -359,6 +374,19 @@ export const MIN_TOUCH = 44;
 // CTA. Past MIN_TOUCH because these are stacked commitments, several of them
 // destructive, so there is no adjacency to resolve and the height is free.
 export const BUTTON_HEIGHT = 50;
+
+// A pill that sits in a row of its own kind: a reaction chip, an expiry chip.
+// Drawn short so a row of them reads as tags, and grown to MIN_TOUCH in height
+// only (CHIP_HIT_SLOP): sideways slop would overlap the neighbor and let view
+// order, not the finger, pick the target. Its width is held to MIN_TOUCH
+// instead.
+export const CHIP_HEIGHT = 26;
+export const CHIP_HIT_SLOP = {
+  top: (MIN_TOUCH - CHIP_HEIGHT) / 2,
+  bottom: (MIN_TOUCH - CHIP_HEIGHT) / 2,
+  left: 0,
+  right: 0,
+} as const;
 
 // The default padding around a control that is already comfortably sized and
 // only wants a little forgiveness (a row's trailing glyph, an inline link).

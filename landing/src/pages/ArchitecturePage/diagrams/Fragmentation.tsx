@@ -30,7 +30,7 @@ export function Fragmentation() {
       </text>
       <line x1={362} y1={128} x2={388} y2={128} stroke={LINE} markerEnd="url(#fr-arrow)" />
       <line x1={596} y1={128} x2={640} y2={128} stroke={LINE} markerEnd="url(#fr-arrow)" />
-      <Box x={644} y={96} w={140} h={64} label="reassemble" sub="128 slots, 30 s timeout" />
+      <Box x={644} y={96} w={140} h={64} label="reassemble" sub="30 s idle, 5 min total" />
       <line x1={788} y1={128} x2={824} y2={128} stroke={LINE} markerEnd="url(#fr-arrow)" />
       <Box x={828} y={96} w={78} h={64} label="file" strong />
       <Caption x={392} y={94}>

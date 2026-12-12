@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Готово",
   "common.continue": "Далі",
   "common.try_again": "Спробувати ще раз",
+  "common.camera_failed": "Не вдалося відкрити камеру",
   "common.add": "Додати",
   "common.remove": "Вилучити",
   "common.delete": "Видалити",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Фільтр чатів",
   "chat.filter.all": "Усі",
   "chat.filter.unread": "Непрочитані",
+  "chat.filter.groups": "Групи",
   "chat.filter.verified": "Підтверджено",
   "chat.filter.nearby": "Поблизу",
   "chat.filter.private": "Приватні",
@@ -241,8 +243,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Перейдіть на вкладку Mesh і торкніться піра, щоб почати зашифроване пряме повідомлення.",
   "chat.dm.contact_info": "Відомості про контакт",
+  "chat.group.info": "Відомості про групу",
   "chat.dm.pin": "Закріпити чат",
   "chat.dm.unpin": "Відкріпити чат",
+  "chat.pin_limit": "Можна закріпити не більше {max} чатів",
+  "chat.pin_limit_body": "Відкріпіть один, щоб звільнити місце.",
   "chat.dm.mute": "Вимкнути звук чату",
   "chat.dm.unmute": "Увімкнути звук чату",
   "chat.dm.clear_body":
@@ -282,7 +287,7 @@ export const strings: Strings = {
   "chat.new.group": "Створити приватну групу",
   "chat.new.group_label": "Приватна група",
   "chat.new.group_desc":
-    "Виберіть конкретних людей. До 16. Лишається на Bluetooth.",
+    "Виберіть конкретних людей. До 64. Через Bluetooth, а коли інтернет увімкнено, то й через нього.",
   "chat.new.place": "Перейти до місця за geohash",
   "chat.new.place_label": "Перейти до місця",
   "chat.new.place_desc": "Відкрийте канал місцевості будь-де за його geohash.",
@@ -315,10 +320,10 @@ export const strings: Strings = {
   "chat.join.reach_internet": "Дістає учасників через Bluetooth та інтернет.",
   "chat.join.reach_mesh": "Лишається в радіусі Bluetooth.",
   "chat.join.contact_card":
-    "Картка контакту. Додає людину до ваших контактів і відкриває чат.",
+    "Код контакту. Додає людину до ваших контактів і відкриває чат.",
   "chat.join.unverified": "Не вдалося перевірити те посилання",
   "chat.join.unverified_body":
-    "Картка контакту не збігається з власними ключами, тож її не додано. Попросіть надіслати свіжу.",
+    "Код контакту не збігається з власними ключами, тож його не додано. Попросіть надіслати новий.",
   "chat.join.paste": "Вставити з буфера обміну",
   "chat.join.join": "Приєднатися",
   "chat.join.public_channel":
@@ -327,7 +332,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Пряме повідомлення з {name}.",
   "chat.join.joined_as": "Приєдналися як {name}",
   "chat.join.name_clash_body":
-    "Ви вже в іншому {name}. Назви каналів — це лише мітки, тож це запрошення відкрило власний канал, а той, у якому ви були, лишився недоторканим. Перейменувати будь-який можна з його відомостей.",
+    "Ви вже в іншому {name}. Назви каналів лише мітки, тож це запрошення відкрило власний канал, а той, у якому ви були, лишився недоторканим.",
   "chat.join.paste_hint":
     "Посилання Airhop починається з airhop://. Вставте його сюди або перевірте те, що підставилося після дотику до посилання.",
   "chat.join.key_note":
@@ -423,7 +428,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Вилучає вас із {name}",
   "chat.group.add_failed": "Не вдалося їх додати",
   "chat.group.add_failed_body":
-    "Нічого не змінилося. Або зараз до них не дістатися, або група заповнена на 16, або творець не ви.",
+    "Нічого не змінилося. Або зараз до них не дістатися, або група заповнена на 64, або творець не ви.",
   "chat.group.remove_failed": "Не вдалося їх вилучити",
   "chat.group.remove_failed_body":
     "Нічого не змінилося. Змінювати склад групи може лише той, хто її створив.",
@@ -432,9 +437,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "Наскрізне шифрування. Читати повідомлення можуть лише учасники.",
   "chat.group.cap":
-    "До 16 людей, вибраних вами. Посилання-запрошення немає, тож ніхто не потрапляє сюди через переслане посилання.",
-  "chat.group.bluetooth":
-    "Лише Bluetooth. Учасники поза радіусом отримають повідомлення, щойно повернуться.",
+    "До 64 людей, вибраних вами. Посилання-запрошення немає, тож ніхто не потрапляє сюди через переслане посилання.",
+  "chat.group.reach":
+    "Учасники в радіусі Bluetooth отримують повідомлення напряму. Решта отримує їх через інтернет, коли його увімкнено, або щойно повернуться в радіус.",
   "chat.group.members_label": "Учасники",
   "chat.group.none_in_range":
     "У радіусі нікого немає. Учасники мають бути поблизу, коли ви створюєте групу.",
@@ -504,7 +509,7 @@ export const strings: Strings = {
     "Поділіться своїм контактом, щоб продовжити розмову після того, як хтось із вас переїде. Вони дізнаються вашу постійну особистість.",
   "chat.geo.card_sent": "Поділилися · чекаємо на їхній",
   "chat.thread.left_cell":
-    "Ви покинули цю місцевість, тож вони не дістануться вас тут. Обміняйтеся кодами, щоб продовжувати розмову будь-де.",
+    "Ви покинули цю місцевість, тож вони не дістануться вас тут. Обміняйтеся контактами, щоб говорити будь-де.",
   "chat.thread.no_route":
     "Зараз до них не дістатися. Повідомлення піде, коли з’явиться шлях.",
   "chat.thread.empty": "Повідомлень поки немає",
@@ -554,11 +559,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Згадати {name}",
   "chat.thread.someone_talking": "{hold}. {name} говорить.",
   "chat.thread.attach_note":
-    "Файли йдуть лише в радіусі Bluetooth. Текст і платежі дістають контактів через інтернет; вкладення — ні.",
+    "Відео й файли надсилаються лише в зоні Bluetooth. Фото й голосові нотатки доходять і до інтернет-контактів, поки ви в мережі.",
   "chat.thread.media_securing":
     "Спершу налаштовується шифрування з ними. Спробуйте за мить.",
   "chat.thread.media_unsupported":
     "Їхній застосунок не може отримувати зашифровані фото чи голосові нотатки, тож це не надіслано.",
+  "chat.thread.media_tor":
+    "Фото й голосові нотатки не йдуть через інтернет, поки Tor увімкнено.",
   "chat.thread.message_peer": "Написати {name}",
   "chat.thread.send": "Надіслати повідомлення",
   "chat.thread.group": "Група",
@@ -588,6 +595,9 @@ export const strings: Strings = {
     "Торкніться двічі й утримуйте, щоб побачити більше варіантів",
   "chat.bubble.more_options": "Більше варіантів",
   "chat.bubble.open_link": "Відкрити {link}",
+  "chat.bubble.link_confirm_body":
+    "Відкриється в браузері, поза Airhop. Сайт зможе побачити вашу IP-адресу.",
+  "chat.bubble.link_confirm_open": "Відкрити",
   "chat.bubble.status_delivered": "Доставлено",
   "chat.bubble.status_read": "Прочитано",
   "chat.bubble.failed_retry":
@@ -613,6 +623,22 @@ export const strings: Strings = {
   "chat.action.forward": "Переслати",
   "chat.action.select": "Вибрати",
   "chat.select.cancel": "Скасувати вибір",
+  "chat.action.reply": "Відповісти",
+  "chat.action.react": "Відреагувати {emoji}",
+  "chat.reply.replying_to": "Відповідь для {name}",
+  "chat.reply.cancel": "Скасувати відповідь",
+  "chat.reply.a11y": "У відповідь {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Показати цитоване повідомлення",
+  "chat.reaction.chip": "Реакція {emoji}",
+  "chat.preview.reaction": "Додано реакцію {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body": "Надіслано з bitchat. Airhop не може це відкрити.",
+  "chat.remote_media.tap_load": "Торкніться, щоб завантажити",
+  "chat.remote_media.loading": "Завантаження…",
+  "chat.remote_media.failed":
+    "Не вдалося завантажити. Торкніться, щоб спробувати ще раз.",
+  "chat.remote_media.internet_off": "Інтернет вимкнено",
+  "chat.remote_media.tor_paused": "Призупинено, поки Tor увімкнено",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Камера",
@@ -728,6 +754,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Уперед на 5 секунд",
   "chat.media.image": "Зображення",
   "chat.media.tap_load_photo": "Торкніться, щоб завантажити фото",
+  "chat.media.tap_load_voice": "Торкніться, щоб завантажити голосову нотатку",
   "chat.media.open_document": "Відкрити {name}",
   "chat.media.document": "документ",
   "chat.media.tap_load_video": "Торкніться, щоб завантажити відео",
@@ -750,6 +777,12 @@ export const strings: Strings = {
     "Транслюване вкладення підписується, але не шифрується, тож надсилання його в приватний канал залишило б його відкритим, тоді як текст тут лишається зашифрованим.",
   "media.blocked.private_group":
     "Транслюване вкладення підписується, але не шифрується, тож надсилання його в приватну групу залишило б його відкритим, тоді як текст тут лишається зашифрованим.",
+  "media.blocked.group_voice":
+    "Живий голос доходить до учасників групи в радіусі Bluetooth. Зараз нікого з цієї групи немає в радіусі. Для голосової нотатки в групу потрібен інтернет.",
+  "media.blocked.group_voice_tor":
+    "Живий голос доходить до учасників групи в радіусі Bluetooth. Зараз нікого з цієї групи немає в радіусі. Голосова нотатка не йде через інтернет, поки Tor увімкнено.",
+  "media.blocked.group_voice_off":
+    "Розмова в групі йде через живий голос, а він вимкнений. Увімкніть його в налаштуваннях, щоб дістатися учасників у радіусі Bluetooth.",
   "media.blocked.location_channel":
     "Канал місцевості дістає людей через інтернет, а фото, файли та голосові нотатки йдуть через Bluetooth, тож вони ніколи б не дійшли.",
 
@@ -812,7 +845,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Мікрофон",
   "chat.live_video.no_sound": "Без звуку",
   "chat.live_video.flip": "Змінити камеру",
-  "chat.live_video.camera_failed": "Не вдалося відкрити камеру",
   "chat.live_video.camera_lost": "Камера зупинилася, тому ефір завершено",
   "chat.live_video.failed": "Не вдалося почати ефір",
   "chat.live_video.kept_here":
@@ -859,15 +891,13 @@ export const strings: Strings = {
     "Ви забрали цей платіж назад у гаманець, тож доставлено його не буде",
   "chat.info.about": "Про це",
   "chat.info.group_desc":
-    "Приватна група. Читати її можуть лише учасники, яких додав творець, і вона лишається на Bluetooth.",
+    "Приватна група. Читати її можуть лише учасники, через Bluetooth або інтернет.",
   "chat.info.teleported_desc":
     "Публічний канал місцевості для цієї комірки geohash. Ним діляться через інтернет усі в комірці, і на Airhop, і на bitchat. Ви телепортовані, а не тут фізично.",
   "chat.info.custom_desc":
     "Власний канал. Приєднатися може будь-хто, хто знає назву, з будь-якого пристрою з Airhop чи bitchat.",
   "chat.info.private_e2ee": "Приватний · наскрізне шифрування",
   "chat.info.public_plain": "Публічний · без шифрування",
-  "chat.info.group_privacy":
-    "Читати цю групу можуть лише учасники, показані нижче. Повідомлення лишаються на Bluetooth, тож учасники поза радіусом отримають їх, щойно повернуться.",
   "chat.info.teleport_privacy":
     "Місце, куди ви телепортувалися. Воно дістає всіх у цій комірці через інтернет і нікого в радіусі Bluetooth.",
   "chat.info.location_off_privacy":
@@ -935,7 +965,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "Ідентифікатор піра",
   "chat.contact.rename": "Перейменувати",
   "chat.contact.rename_needs_contact":
-    "Ви можете перейменовувати людей, чиї ключі маєте. Спершу обміняйтеся картками контактів, і тоді це стане ім’ям, яке бачите лише ви.",
+    "Ви можете перейменовувати людей, чиї ключі маєте. Спершу обміняйтеся контактами, і тоді це стане ім’ям, яке бачите лише ви.",
   "chat.contact.rename_needs_keys":
     "Ключів для цього контакту ще немає. Напишіть їм або відскануйте їхній код, і тоді зможете дати ім’я, яке бачите лише ви.",
   "chat.contact.renamed_by_you": "Ваше ім’я для них",
@@ -969,8 +999,9 @@ export const strings: Strings = {
     "Усіх, у кого воно є, попросять його видалити. Цю дію не можна скасувати.",
   "chat.notices.permanent": "Безстроково",
   "chat.notices.fades_soon": "скоро зникне",
-  "chat.notices.1_day": "1 день",
-  "chat.notices.3_days": "3 дні",
+  "chat.notices.1_hour": "1 година",
+  "chat.notices.6_hours": "6 годин",
+  "chat.notices.24_hours": "24 години",
   "chat.notices.7_days": "7 днів",
   "chat.notices.fading": "зникає",
   "chat.notices.scope_geo": "Гео",
@@ -1063,12 +1094,8 @@ export const strings: Strings = {
   "mesh.banner.permission_needed": "Потрібен дозвіл на Bluetooth",
   "mesh.banner.blocked":
     "Bluetooth заблоковано · дозвольте його в Налаштуваннях",
-  "mesh.banner.location_permission":
-    "Щоб знаходити пірів, потрібне місцезнаходження",
   "mesh.banner.advertising_unsupported":
     "Цей телефон бачить інших, але сам не може бути виявлений",
-  "mesh.banner.location_off_android":
-    "Місцезнаходження вимкнено · Android потребує його, щоб знаходити пірів",
   "mesh.banner.paused": "Mesh призупинено · вас немає",
   "mesh.banner.location_off":
     "Місцезнаходження вимкнено · канали місцевості лише поблизу",
@@ -1095,8 +1122,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Виправити",
   "mesh.banner.hint.resume": "Знову запускає mesh",
   "mesh.banner.hint.enable_bluetooth": "Просить Android увімкнути Bluetooth",
-  "mesh.banner.hint.location_settings":
-    "Відкриває системні налаштування місцезнаходження",
   "mesh.banner.hint.app_settings":
     "Відкриває дозволи Airhop у системних налаштуваннях",
   "mesh.banner.hint.battery_settings":
@@ -1115,8 +1140,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth вимкнено · не скануємо",
   "mesh.radar.permission_needed": "Потрібен дозвіл на Bluetooth",
   "mesh.radar.blocked": "Bluetooth заблоковано",
-  "mesh.radar.location_permission": "Потрібен дозвіл на місцезнаходження",
-  "mesh.radar.location_off": "Місцезнаходження вимкнено · не скануємо",
   "mesh.radar.hint_rings": "Кільця показують силу сигналу BLE, а не відстань",
   "mesh.radar.hint_checking": "Перевіряємо Bluetooth і дозволи",
   "mesh.radar.hint_internet": "Повідомлення все одно ходять через інтернет",
@@ -1124,10 +1147,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Дозвольте Bluetooth, щоб знаходити пірів",
   "mesh.radar.hint_allow_settings":
     "Дозвольте Bluetooth у Налаштуваннях, щоб знаходити пірів",
-  "mesh.radar.hint_location_permission":
-    "Android 11 і старіші потребують місцезнаходження, щоб сканувати через Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android потребує увімкненого місцезнаходження, щоб повертати результати сканування Bluetooth",
   "mesh.radar.signal_strong": "Сильний",
   "mesh.radar.signal_medium": "Середній",
   "mesh.radar.signal_weak": "Слабкий",
@@ -1161,13 +1180,9 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Надіслати пряме повідомлення",
   "mesh.peer.message": "Повідомлення",
   "mesh.peer.send_sats": "Надіслати ecash",
-  "mesh.peer.amount_placeholder": "Сума в сатах",
-  "mesh.peer.amount_first": "Надіслати ecash, спершу введіть суму",
-  "mesh.peer.cancel_send": "Скасувати надсилання ecash",
   "mesh.peer.view_peer_online": "Переглянути піра {name}, онлайн",
   "mesh.peer.view_relay_online": "Переглянути піра {name}, онлайн, вузол-релей",
   "mesh.peer.last_seen_at": "Востаннє бачили {ago}",
-  "mesh.peer.send_unit_amount": "Надіслати {amount} {unit}",
   "mesh.peer.direct": "Пряме з’єднання",
   "mesh.peer.check_distance": "Перевірити відстань",
   "mesh.peer.checking": "Перевіряємо",
@@ -1296,7 +1311,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Вставте токен Cashu. Онлайн його одразу викуповують у мінті; офлайн його зберігають і автоматично підтверджують у мінті, щойно ви знову будете онлайн.",
   "wallet.receive.scan": "Сканувати QR-код ecash",
-  "wallet.receive.scan_short": "Сканувати QR",
   "wallet.receive.receiving": "Отримуємо…",
   "wallet.receive.paste": "Вставити з буфера обміну",
   "wallet.receive.trust_mint_body":
@@ -1313,7 +1327,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Введіть npub1… або 64-символьний шістнадцятковий відкритий ключ Nostr.",
   "wallet.zap.sent": "Nutzap надіслано",
-  "wallet.zap.failed": "Zap не вдався",
   "wallet.zap.body":
     "Якщо вони публікують дані nutzap за NIP-61, ecash прив’язується до їхнього ключа, тож ніхто інший його не витратить, і забрати його назад не вийде. Якщо ні, він піде як токен, який можна забрати. Вам скажуть, що саме сталося.",
   "wallet.zap.contact": "Надіслати zap: {name}",
@@ -1925,9 +1938,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Повернутися",
-  "settings.coming_soon": "Незабаром",
   "settings.opens_externally": "{label}, відкривається поза застосунком",
-  "settings.peer_id": "Ідентифікатор піра",
   "settings.share_peer_id": "Поділитися своїм ідентифікатором піра",
   "settings.share_id_short": "Поділитися ID",
   "settings.share_app": "Поділитися застосунком Airhop",
@@ -1971,7 +1982,6 @@ export const strings: Strings = {
   "settings.group.internet": "Інтернет",
   "settings.group.nearby": "Поблизу",
   "settings.group.sync": "Синхронізація",
-  "settings.group.features": "Функції",
   "settings.group.messages": "Повідомлення",
   "settings.group.local": "Локально",
   "settings.group.media": "Медіа",
@@ -2038,8 +2048,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Скасування надсилання",
-  "settings.general.feature_ai": "ШІ",
-  "settings.general.feature_wallet": "Гаманець",
   "settings.general.undo_a11y": "Скасування надсилання: {value}",
   "settings.general.quality_a11y": "Установити якість вивантаження на {value}",
   "settings.general.undo_desc":
@@ -2058,14 +2066,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "Рівновага деталей і швидкості",
   "settings.general.quality_high": "Висока",
   "settings.general.quality_high_desc": "Зберігає найбільше деталей",
-  "settings.general.feature_wallet_desc":
-    "Надсилайте Cashu ecash від піра до піра через mesh",
-  "settings.general.feature_wallet_a11y": "Гаманець (завжди увімкнено)",
-  "settings.general.feature_ai_desc":
-    "Приватний помічник на пристрої, без звернень до мережі",
-  "settings.general.feature_feeds": "Стрічки",
-  "settings.general.feature_feeds_desc":
-    "Читайте стрічки Bluesky і Mastodon та дописуйте в них",
   "settings.general.show_media": "Показувати медіа автоматично",
   "settings.general.show_media_desc":
     "Фото й відео з’являються в чаті або лишаються за одним дотиком",

@@ -1,7 +1,6 @@
 // Watching live video: every stream in range becomes a row in its chat, shows
-// a live picture while that chat is open, and ends as a recording. bitchat's
-// ChatLiveVideoCoordinator in Airhop's terms; LIVE_VIDEO_V1 "Receiver
-// behavior" is the contract.
+// a live picture while that chat is open, and ends as a recording.
+// LIVE_VIDEO_V1 "Receiver behavior" is the contract.
 //
 // A stream is received whether or not anyone is watching: assembling and
 // recording are cheap, and a stream only whoever had the right chat open could
@@ -47,6 +46,7 @@ import {
   deleteUnreferencedAttachments,
   enforceIncomingQuota,
   INCOMING_FILE_PREFIX,
+  INCOMING_PRIVATE_FILE_PREFIX,
 } from "./attachment-cache";
 import { trackLiveVideoWork } from "./live-video-work";
 import { sweepMediaIfDue } from "./media-retention";
@@ -73,10 +73,10 @@ const TICK_MS = 40;
 const FINISHED_MEMORY = 64;
 
 // A live recording as this receiver and the sender name theirs:
-// airhop_in_<ms>_video_<id>.mp4 and airhop_<ms>_video_<id>.mp4, stamped when
-// the stream opened.
+// airhop_in_<ms>_video_<id>.mp4 (airhop_in_dm_ from a DM) and
+// airhop_<ms>_video_<id>.mp4, stamped when the stream opened.
 const LIVE_CAPTURE_NAME = new RegExp(
-  `^${CACHE_FILE_PREFIX}(?:in_)?([0-9]+)_video_[0-9a-f]{${String(STREAM_ID_BYTES * 2)}}[.]mp4$`,
+  `^${CACHE_FILE_PREFIX}(?:in_(?:dm_)?)?([0-9]+)_video_[0-9a-f]{${String(STREAM_ID_BYTES * 2)}}[.]mp4$`,
 );
 // Anything stamped before this was opened by an earlier process, so nothing
 // in this one is still writing it.
@@ -200,8 +200,13 @@ export class LiveVideoReceiver {
       this.finished.delete(key);
     }
 
-    if (!this.admit(stream, payload.length, now)) {
-      this.close(stream, "ended");
+    const admitted = this.admit(stream, payload.length, now);
+    if (admitted !== "ok") {
+      // Over the rate is a sender past the format's bound, ended for good. The
+      // total only bounds one recording: a stream over Wi-Fi Aware or LAN
+      // reaches it in minutes, so its next packet opens the next segment, as
+      // one resumed after a silence does.
+      this.close(stream, admitted === "total" ? "reopenable" : "ended");
       return;
     }
     stream.lastPacketMs = now;
@@ -364,8 +369,12 @@ export class LiveVideoReceiver {
   }
 
   // The per-stream byte budget: a sustained rate with a few seconds of burst,
-  // and a total.
-  private admit(stream: Stream, bytes: number, now: number): boolean {
+  // and a total per segment.
+  private admit(
+    stream: Stream,
+    bytes: number,
+    now: number,
+  ): "ok" | "rate" | "total" {
     const elapsed = Math.max(0, now - stream.lastRefillMs) / 1000;
     stream.lastRefillMs = now;
     stream.byteTokens = Math.min(
@@ -374,7 +383,8 @@ export class LiveVideoReceiver {
     );
     stream.byteTokens -= bytes;
     stream.totalBytes += bytes;
-    return stream.byteTokens >= 0 && stream.totalBytes <= MAX_STREAM_BYTES;
+    if (stream.byteTokens < 0) return "rate";
+    return stream.totalBytes <= MAX_STREAM_BYTES ? "ok" : "total";
   }
 
   private apply(stream: Stream, outputs: LiveVideoOutput[], now: number): void {
@@ -426,7 +436,7 @@ export class LiveVideoReceiver {
     stream.config = config;
     const file = new FileSystem.File(
       FileSystem.Paths.cache,
-      `${INCOMING_FILE_PREFIX}${String(Date.now())}_${liveVideoFileName(stream.streamID)}`,
+      `${stream.channel.startsWith("dm:") ? INCOMING_PRIVATE_FILE_PREFIX : INCOMING_FILE_PREFIX}${String(Date.now())}_${liveVideoFileName(stream.streamID)}`,
     );
     stream.recordingPath = file.uri;
     void NativeAirhopVideo?.startRecording(
@@ -548,7 +558,7 @@ export class LiveVideoReceiver {
         // background never returns to the app, where the sweep otherwise runs.
         // Throttled to 12 h.
         sweepMediaIfDue();
-        enforceIncomingQuota(0);
+        enforceIncomingQuota(0, stream.channel.startsWith("dm:"));
         attachment = {
           type: "video",
           uri: path,

@@ -9,10 +9,11 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --ease-settle: cubic-bezier(0.3, 0.3, 0.5, 1);
   --ease-sweep: cubic-bezier(0.4, 0, 0.2, 1);
   --sweep-time: 0.7s;
+  --nav-h: 4.625rem;
   --t-canvas: light-dark(#ffffff, #0c0d0e);
   --t-card: light-dark(#fcfcfd, #17181a);
   --t-card-subtle: light-dark(#f9f9fb, #1e2022);
@@ -39,10 +40,6 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
 }
 
 :root[data-theme-switching] *,
@@ -174,6 +171,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  scroll-padding-bottom: var(--nav-h);
 }
 
 body {
@@ -234,6 +232,144 @@ body {
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
   animation: heroUnderline 0.45s ease-out forwards;
+}
+
+@keyframes waveRise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+.dither-wave {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: -1;
+  height: max(20rem, 16.667vw);
+  overflow: hidden;
+  pointer-events: none;
+  animation: waveRise 1.2s ease-out 0.2s both;
+}
+
+.dither-wave-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dither-wave-sea {
+  --wave-crest: light-dark(
+    color-mix(in srgb, var(--t-ink) 65%, var(--t-canvas)),
+    color-mix(in srgb, var(--t-ink) 52%, var(--t-canvas))
+  );
+  --wave-body: light-dark(
+    color-mix(in srgb, var(--t-ink) 25%, var(--t-canvas)),
+    color-mix(in srgb, var(--t-ink) 20%, var(--t-canvas))
+  );
+}
+
+.dither-wave-foam {
+  --wave-crest: light-dark(
+    color-mix(in srgb, var(--t-ink) 34%, var(--t-canvas)),
+    color-mix(in srgb, var(--t-ink) 26%, var(--t-canvas))
+  );
+  --wave-body: light-dark(
+    color-mix(in srgb, var(--t-ink) 11%, var(--t-canvas)),
+    color-mix(in srgb, var(--t-ink) 10%, var(--t-canvas))
+  );
+}
+
+.dither-wave-crest {
+  stop-color: var(--wave-crest);
+}
+
+.dither-wave-body {
+  stop-color: var(--wave-body);
+}
+
+.dither-wave-fade {
+  stop-color: var(--t-canvas);
+  stop-opacity: 0;
+}
+
+@keyframes edgeBlurIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes edgeBlurOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.edge-blur {
+  display: none;
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 30;
+  height: var(--nav-h);
+  pointer-events: none;
+}
+
+.edge-blur > span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation:
+    edgeBlurIn linear both,
+    edgeBlurOut linear forwards;
+  animation-timeline: scroll(root), scroll(root);
+  animation-range:
+    0 var(--nav-h),
+    calc(100% - var(--nav-h)) 100%;
+}
+
+.edge-blur > :nth-child(1) {
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--t-canvas) 60%, transparent)
+  );
+  backdrop-filter: blur(1.5px);
+  mask-image: linear-gradient(to bottom, transparent, black 25%);
+}
+
+.edge-blur > :nth-child(2) {
+  backdrop-filter: blur(3px);
+  mask-image: linear-gradient(to bottom, transparent 25%, black 50%);
+}
+
+.edge-blur > :nth-child(3) {
+  backdrop-filter: blur(6px);
+  mask-image: linear-gradient(to bottom, transparent 50%, black 75%);
+}
+
+.edge-blur > :nth-child(4) {
+  backdrop-filter: blur(12px);
+  mask-image: linear-gradient(to bottom, transparent 75%, black);
+}
+
+@supports (animation-timeline: scroll()) {
+  .edge-blur {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), print {
+  .edge-blur {
+    display: none;
+  }
 }
 
 @layer utilities {

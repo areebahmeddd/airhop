@@ -1,6 +1,6 @@
 // Noise_XX_25519_ChaChaPoly_SHA256 handshake and transport session.
 //
-// Wire-compatible with bitchat-ios NoiseProtocol.swift.
+// Wire-compatible with bitchat-ios's Noise sessions.
 //
 // Three-message handshake pattern:
 //   msg1: initiator -> responder  (-> e)              32 bytes
@@ -9,8 +9,7 @@
 //
 // Transport messages: [4-byte BE nonce prefix][ciphertext+16-byte Poly1305 tag]
 // The nonce is prepended so the receiver can decrypt out-of-order messages
-// using the sliding-window replay guard. This matches bitchat's
-// `useExtractedNonce: true` transport cipher mode.
+// using the sliding-window replay guard, as bitchat's transport cipher does.
 
 import { chacha20poly1305 } from "@noble/ciphers/chacha.js";
 import { x25519 } from "@noble/curves/ed25519.js";
@@ -115,8 +114,8 @@ function chachaDecrypt(
 
 // Bit `o` records nonce `highest - o`, stored LSB-first: byte `o >> 3`, mask
 // `1 << (o & 7)`. A new highest nonce ages every recorded offset by `shift`,
-// which on this layout is a left shift carrying from the byte below. bitchat
-// shifts right instead, which forgets recent nonces and lets them replay.
+// which on this layout is a left shift carrying from the byte below, as
+// bitchat-ios does.
 class ReplayWindow {
   private highest = 0;
   private readonly bits = new Uint8Array(REPLAY_BYTES);

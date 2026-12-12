@@ -1,8 +1,9 @@
-// DM (direct message) list screen.
-// Shows one-on-one encrypted conversations, identified by channels prefixed
-// with "dm:<peerID>". These use Noise XX + Double Ratchet for E2E encryption.
-// Swipe left on a row for More (clear / delete), the same gesture as the
-// Channels list, so both chat surfaces manage conversations consistently.
+// Direct list screen: one-on-one conversations ("dm:<peerID>") and the private
+// groups ("group:<id>") beside them, ordered together, as utils/chat-list
+// assigns them. Swipe or long-press a row for More, the same gesture as the
+// Channels list, so both chat surfaces manage conversations consistently. A
+// group's More offers what a person's does except the person: its info, and
+// Leave in place of remove, block and delete.
 
 import { t, tPlural, useT } from "@i18n";
 import { directionMark, trailingSwipeActions } from "@i18n/layout";
@@ -16,19 +17,21 @@ import { useBlockedStore } from "@store/blocked-store";
 import { useChatStore } from "@store/chat-store";
 import { loadDraft } from "@store/composer-drafts";
 import { isVerified, useContactsStore } from "@store/contacts-store";
-import { REACHABLE_TTL_MS, usePeerStore } from "@store/peer-store";
+import { useGroupStore } from "@store/group-store";
+import { isPresent, usePeerStore } from "@store/peer-store";
 import { useSettingsStore } from "@store/settings-store";
 import Avatar from "@ui/components/avatar";
 import BottomSheet from "@ui/components/bottom-sheet";
 import EmptyState from "@ui/components/empty-state";
+import GroupGlyph from "@ui/components/group-glyph";
 import RelayGlyph from "@ui/components/relay-glyph";
+import UnreadBadge from "@ui/components/unread-badge";
 import { usePullRefreshColors } from "@ui/hooks/use-pull-refresh";
 import {
   Duration,
   FontSize,
   FontWeight,
   LONG_PRESS_MS,
-  MaxFontScale,
   MIN_TOUCH,
   Radius,
   Spacing,
@@ -36,14 +39,16 @@ import {
   useThemeColors,
 } from "@ui/theme";
 import { dmMatches, type DmFilter } from "@utils/chat-filter";
+import { chatListOf, MAX_PINNED_PER_LIST } from "@utils/chat-list";
 import { sortConversationsByActivity } from "@utils/conversation-order";
-import { formatListTimestamp } from "@utils/format";
+import { formatListTimestamp, formatNumber } from "@utils/format";
 import {
   messageRetentionWindowMs,
   withoutExpiredInAll,
 } from "@utils/message-expiry";
 import { messagePreviewText } from "@utils/message-preview";
 import { resolveDisplayName } from "@utils/peer-display-name";
+import { previewRow } from "@utils/thread-interactions";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   FlatList,
@@ -57,9 +62,29 @@ import ReanimatedSwipeable, {
   type SwipeableMethods,
 } from "react-native-gesture-handler/ReanimatedSwipeable";
 import Animated, { FadeIn, LinearTransition } from "react-native-reanimated";
+import ChannelInfoSheet from "./channel-info-sheet";
 import ContactInfoSheet from "./contact-info-sheet";
-import { leaveConversation } from "./leave-conversation";
+import {
+  confirmLeaveConversation,
+  leaveConversation,
+} from "./leave-conversation";
+import { isBlockedThread } from "./set-aside-blocked-thread";
 import { useAwaitingReceipt } from "./use-awaiting-receipt";
+
+const AVATAR_SIZE = 46;
+
+// The leading glyph of a row in the More sheet.
+const MORE_ICON_SIZE = 18;
+
+// What a row and its More sheet are titled by: a group's name, or the person.
+function conversationName(channel: string): string {
+  if (channel.startsWith("group:")) {
+    return (
+      useGroupStore.getState().nameForChannel(channel) ?? t("chat.group_badge")
+    );
+  }
+  return resolveDisplayName(channel.slice(3));
+}
 
 interface Props {
   onSelectDM: (channel: string) => void;
@@ -84,9 +109,14 @@ export default function DmList({
     mutedChannels,
     toggleMuteChannel,
   } = useChatStore();
-  const blockPeer = useBlockedStore((s) => s.blockPeer);
+  // The whole store, so a block or an unblock re-renders the list.
+  const { blockPeer, isBlocked } = useBlockedStore();
   const removeContact = useContactsStore((s) => s.removeContact);
   const contacts = useContactsStore((s) => s.contacts);
+  // Subscribed so a group's row follows its name, from an invite through a
+  // rename; read by conversationName.
+  useGroupStore((s) => s.groups);
+  useGroupStore((s) => s.invites);
   // Subscribe to the peers Map so the list re-renders when any peer
   // comes online or goes offline (Map reference changes on every upsert).
   const peerMap = usePeerStore((s) => s.peers);
@@ -115,6 +145,8 @@ export default function DmList({
   const [moreOptionsDM, setMoreOptionsDM] = useState<string | null>(null);
   // Which DM's contact-info sheet is open (null when closed).
   const [infoChannel, setInfoChannel] = useState<string | null>(null);
+  // Which group's info sheet is open (null when closed).
+  const [groupInfoChannel, setGroupInfoChannel] = useState<string | null>(null);
   const swipeableRefs = useRef(new Map<string, SwipeableMethods>()).current;
 
   function handleRefresh(): void {
@@ -128,9 +160,10 @@ export default function DmList({
     setMoreOptionsDM(channel);
   }
 
-  function handleContactInfo(channel: string): void {
+  function handleShowInfo(channel: string): void {
     setMoreOptionsDM(null);
-    setInfoChannel(channel);
+    if (channel.startsWith("group:")) setGroupInfoChannel(channel);
+    else setInfoChannel(channel);
   }
 
   function handleMuteDM(channel: string): void {
@@ -142,9 +175,12 @@ export default function DmList({
     setMoreOptionsDM(null);
     showAlert(
       t("chat.dm.clear"),
-      t("chat.dm.clear_body", {
-        name: resolveDisplayName(channel.slice(3)),
-      }),
+      t(
+        channel.startsWith("group:")
+          ? "chat.channels.clear_body"
+          : "chat.dm.clear_body",
+        { name: conversationName(channel) },
+      ),
       [
         { text: T("common.cancel"), style: "cancel" },
         {
@@ -160,10 +196,9 @@ export default function DmList({
   // conversation. Not a block: if they are still nearby they reappear on the
   // Mesh tab and can be messaged again.
   //
-  // Deliberately not forgetPeer. That also drops their queued outbox, which is
-  // right for a block and wrong here: a message the user already pressed send
-  // on is sent as far as they know, and tidying a contact list should not
-  // quietly unsend it.
+  // Not a block, so their queued mail still goes: a message the user already
+  // pressed send on is sent as far as they know, and tidying a contact list
+  // should not quietly unsend it.
   function handleRemoveContactDM(channel: string): void {
     setMoreOptionsDM(null);
     const peerID = channel.slice(3);
@@ -229,23 +264,33 @@ export default function DmList({
 
   function handlePinDM(channel: string): void {
     setMoreOptionsDM(null);
-    togglePinChannel(channel);
+    if (!togglePinChannel(channel)) {
+      showAlert(
+        t("chat.pin_limit", { max: formatNumber(MAX_PINNED_PER_LIST) }),
+        t("chat.pin_limit_body"),
+      );
+    }
   }
 
-  // DM channels are prefixed "dm:<16-hex peerID>", ordered pinned-first then by
-  // most recent activity, the same rule the channel list uses.
+  function handleLeaveGroup(channel: string): void {
+    setMoreOptionsDM(null);
+    confirmLeaveConversation(channel, conversationName(channel));
+  }
+
+  // People and groups in one order: pinned first, then most recent activity,
+  // the same rule the channel list uses.
   const dmChannels = sortConversationsByActivity(
     channels.filter(
       (c) =>
-        c.startsWith("dm:") &&
+        chatListOf(c) === "dms" &&
+        // A block from a room keeps the thread for an unblock to bring back.
+        !isBlockedThread(c, isBlocked) &&
         dmMatches(c, filter, {
           unreadCount: (channel) => unreadCounts[channel] ?? 0,
           isVerified: (peerID) => isVerified(contacts[peerID]),
           isNearby: (peerID) => {
             const entry = peerMap.get(peerID);
-            return (
-              entry !== undefined && nowMs - entry.lastSeenMs < REACHABLE_TTL_MS
-            );
+            return entry !== undefined && isPresent(entry, nowMs);
           },
         }),
     ),
@@ -253,28 +298,49 @@ export default function DmList({
     pinnedChannels,
   );
 
+  // The More sheet's subject.
+  const moreIsGroup = moreOptionsDM?.startsWith("group:") === true;
+  const moreIsRelay =
+    moreOptionsDM !== null &&
+    !moreIsGroup &&
+    peerMap.get(moreOptionsDM.slice(3))?.isRelay === true;
+  const moreName =
+    moreOptionsDM === null ? "" : conversationName(moreOptionsDM);
+
   return (
     <View style={styles.container}>
       <FlatList
         data={dmChannels}
         keyExtractor={(item) => item}
         renderItem={({ item }) => {
+          const isGroup = item.startsWith("group:");
+          // Meaningless on a group row, which reads no peer by it.
           const peerID = item.slice(3);
-          const username = resolveDisplayName(peerID);
+          const username = conversationName(item);
           const msgs = shownMessages[item] ?? [];
-          const last = msgs[msgs.length - 1];
+          // A reaction taken back is not news, so the row skips it.
+          const last = previewRow(msgs);
           // One line, as a preview is: newlines and runs of spaces collapse.
           const draft = loadDraft(item).replace(/\s+/g, " ").trim();
-          const peerEntry = peerMap.get(peerID);
+          const peerEntry = isGroup ? undefined : peerMap.get(peerID);
           const isOnline =
-            peerEntry !== undefined &&
-            nowMs - peerEntry.lastSeenMs < REACHABLE_TTL_MS;
+            peerEntry !== undefined && isPresent(peerEntry, nowMs);
           // Only while its announces arrive: nothing is kept on the contact,
           // so an old thread with a node out of range reads like any other.
           const isRelay = peerEntry?.isRelay === true;
           const isPinned = pinnedChannels.includes(item);
           const isMuted = mutedChannels.includes(item);
-          const verified = isVerified(contacts[peerID]);
+          const verified = !isGroup && isVerified(contacts[peerID]);
+          // A group's preview names who spoke, as a room's does; a person's
+          // only says when it was you.
+          const sender =
+            last === undefined
+              ? null
+              : last.isMine
+                ? T("chat.you")
+                : isGroup
+                  ? last.senderNickname
+                  : null;
 
           // Formatted once for both the visible timestamp and the label below.
           const timeLabel =
@@ -282,7 +348,7 @@ export default function DmList({
 
           // The whole row as one sentence, matching the channel list.
           const rowLabel = [
-            username,
+            isGroup ? t("chat.a11y.group", { name: username }) : username,
             // Said, since the glyph that shows it is silent.
             isRelay ? t("mesh.peer.relay") : null,
             verified ? t("chat.contact.verified") : null,
@@ -295,9 +361,9 @@ export default function DmList({
             draft.length > 0
               ? T("chat.draft_preview", { draft })
               : last
-                ? last.isMine
+                ? sender !== null
                   ? T("chat.sender_preview", {
-                      sender: T("chat.you"),
+                      sender,
                       preview: messagePreviewText(last),
                     })
                   : messagePreviewText(last)
@@ -326,16 +392,18 @@ export default function DmList({
               accessibilityHint={t("chat.dm.row_hint")}
             >
               {/* Avatar with presence dot (green in range, gray otherwise) */}
-              {isRelay ? (
+              {isGroup ? (
+                <GroupGlyph size={AVATAR_SIZE} />
+              ) : isRelay ? (
                 <RelayGlyph
-                  size={46}
+                  size={AVATAR_SIZE}
                   presence={isOnline ? "online" : "offline"}
                 />
               ) : (
                 <Avatar
                   username={username}
                   peerID={peerID}
-                  size={46}
+                  size={AVATAR_SIZE}
                   presence={isOnline ? "online" : "offline"}
                 />
               )}
@@ -393,7 +461,7 @@ export default function DmList({
                     </Text>
                   ) : last ? (
                     <Text style={styles.preview} numberOfLines={1}>
-                      {last.isMine ? (
+                      {sender !== null ? (
                         <>
                           {/* Built only from values, so the line takes its
                               direction from this mark rather than the first
@@ -401,9 +469,7 @@ export default function DmList({
                           {directionMark}
                           {fillRichText(T("chat.sender_preview"), {
                             sender: (
-                              <Text style={styles.previewSender}>
-                                {T("chat.you")}
-                              </Text>
+                              <Text style={styles.previewSender}>{sender}</Text>
                             ),
                             preview: messagePreviewText(last),
                           })}
@@ -418,20 +484,11 @@ export default function DmList({
                     </Text>
                   )}
                   {(unreadCounts[item] ?? 0) > 0 && (
-                    <View
+                    <UnreadBadge
+                      count={unreadCounts[item] ?? 0}
+                      muted={isMuted}
                       style={styles.badge}
-                      importantForAccessibility="no-hide-descendants"
-                      accessibilityElementsHidden
-                    >
-                      <Text
-                        style={styles.badgeText}
-                        maxFontSizeMultiplier={MaxFontScale.badge}
-                      >
-                        {(unreadCounts[item] ?? 0) > 99
-                          ? "99+"
-                          : String(unreadCounts[item] ?? 0)}
-                      </Text>
-                    </View>
+                    />
                   )}
                 </View>
               </View>
@@ -511,11 +568,13 @@ export default function DmList({
         {moreOptionsDM && (
           <>
             <View style={styles.modalTitleRow}>
-              {peerMap.get(moreOptionsDM.slice(3))?.isRelay === true ? (
+              {moreIsGroup ? (
+                <GroupGlyph size={32} />
+              ) : moreIsRelay ? (
                 <RelayGlyph size={32} />
               ) : (
                 <Avatar
-                  username={resolveDisplayName(moreOptionsDM.slice(3))}
+                  username={moreName}
                   peerID={moreOptionsDM.slice(3)}
                   size={32}
                 />
@@ -525,14 +584,14 @@ export default function DmList({
                 style={styles.modalTitle}
                 numberOfLines={1}
                 accessibilityLabel={
-                  peerMap.get(moreOptionsDM.slice(3))?.isRelay === true
-                    ? t("mesh.peer.relay_named", {
-                        name: resolveDisplayName(moreOptionsDM.slice(3)),
-                      })
-                    : undefined
+                  moreIsGroup
+                    ? t("chat.a11y.group", { name: moreName })
+                    : moreIsRelay
+                      ? t("mesh.peer.relay_named", { name: moreName })
+                      : undefined
                 }
               >
-                {resolveDisplayName(moreOptionsDM.slice(3))}
+                {moreName}
               </Text>
             </View>
 
@@ -543,12 +602,18 @@ export default function DmList({
                   styles.moreRow,
                   pressed && styles.rowPressed,
                 ]}
-                onPress={() => handleContactInfo(moreOptionsDM)}
+                onPress={() => handleShowInfo(moreOptionsDM)}
                 accessibilityRole="button"
               >
-                <Feather name="info" size={18} color={Colors.textSecondary} />
+                <Feather
+                  name="info"
+                  size={MORE_ICON_SIZE}
+                  color={Colors.textSecondary}
+                />
                 <Text style={styles.moreRowText}>
-                  {T("chat.dm.contact_info")}
+                  {moreIsGroup
+                    ? T("chat.group.info")
+                    : T("chat.dm.contact_info")}
                 </Text>
               </Pressable>
 
@@ -565,7 +630,7 @@ export default function DmList({
                   name={
                     pinnedChannels.includes(moreOptionsDM) ? "pin-off" : "pin"
                   }
-                  size={18}
+                  size={MORE_ICON_SIZE}
                   color={Colors.textSecondary}
                 />
                 <Text style={styles.moreRowText}>
@@ -588,7 +653,7 @@ export default function DmList({
                   name={
                     mutedChannels.includes(moreOptionsDM) ? "bell" : "bell-off"
                   }
-                  size={18}
+                  size={MORE_ICON_SIZE}
                   color={Colors.textSecondary}
                 />
                 <Text style={styles.moreRowText}>
@@ -609,59 +674,94 @@ export default function DmList({
               >
                 <Feather
                   name="x-circle"
-                  size={18}
+                  size={MORE_ICON_SIZE}
                   color={Colors.textSecondary}
                 />
                 <Text style={styles.moreRowText}>{T("chat.dm.clear")}</Text>
               </Pressable>
             </View>
 
-            {/* Destructive actions in their own red box. */}
-            <View style={styles.moreRowsGroup}>
-              <Pressable
-                style={({ pressed }) => [
-                  styles.moreRow,
-                  pressed && styles.rowPressed,
-                ]}
-                onPress={() => handleRemoveContactDM(moreOptionsDM)}
-                accessibilityRole="button"
-              >
-                <Feather name="user-x" size={18} color={Colors.danger} />
-                <Text style={[styles.moreRowText, styles.moreRowTextDanger]}>
-                  {T("chat.dm.remove_contact_short")}
-                </Text>
-              </Pressable>
+            {/* Destructive actions in their own red box. A group has no
+                person to remove or block, and leaving is how it goes. */}
+            {moreIsGroup ? (
+              <View style={styles.moreRowsGroup}>
+                <Pressable
+                  style={({ pressed }) => [
+                    styles.moreRow,
+                    pressed && styles.rowPressed,
+                  ]}
+                  onPress={() => handleLeaveGroup(moreOptionsDM)}
+                  accessibilityRole="button"
+                >
+                  <Feather
+                    name="log-out"
+                    size={MORE_ICON_SIZE}
+                    color={Colors.danger}
+                  />
+                  <Text style={[styles.moreRowText, styles.moreRowTextDanger]}>
+                    {T("chat.info.leave_group")}
+                  </Text>
+                </Pressable>
+              </View>
+            ) : (
+              <View style={styles.moreRowsGroup}>
+                <Pressable
+                  style={({ pressed }) => [
+                    styles.moreRow,
+                    pressed && styles.rowPressed,
+                  ]}
+                  onPress={() => handleRemoveContactDM(moreOptionsDM)}
+                  accessibilityRole="button"
+                >
+                  <Feather
+                    name="user-x"
+                    size={MORE_ICON_SIZE}
+                    color={Colors.danger}
+                  />
+                  <Text style={[styles.moreRowText, styles.moreRowTextDanger]}>
+                    {T("chat.dm.remove_contact_short")}
+                  </Text>
+                </Pressable>
 
-              <View style={styles.moreDivider} />
-              <Pressable
-                style={({ pressed }) => [
-                  styles.moreRow,
-                  pressed && styles.rowPressed,
-                ]}
-                onPress={() => handleBlockDM(moreOptionsDM)}
-                accessibilityRole="button"
-              >
-                <Feather name="slash" size={18} color={Colors.danger} />
-                <Text style={[styles.moreRowText, styles.moreRowTextDanger]}>
-                  {T("chat.dm.block_short")}
-                </Text>
-              </Pressable>
+                <View style={styles.moreDivider} />
+                <Pressable
+                  style={({ pressed }) => [
+                    styles.moreRow,
+                    pressed && styles.rowPressed,
+                  ]}
+                  onPress={() => handleBlockDM(moreOptionsDM)}
+                  accessibilityRole="button"
+                >
+                  <Feather
+                    name="slash"
+                    size={MORE_ICON_SIZE}
+                    color={Colors.danger}
+                  />
+                  <Text style={[styles.moreRowText, styles.moreRowTextDanger]}>
+                    {T("chat.dm.block_short")}
+                  </Text>
+                </Pressable>
 
-              <View style={styles.moreDivider} />
-              <Pressable
-                style={({ pressed }) => [
-                  styles.moreRow,
-                  pressed && styles.rowPressed,
-                ]}
-                onPress={() => handleDeleteDM(moreOptionsDM)}
-                accessibilityRole="button"
-              >
-                <Feather name="trash-2" size={18} color={Colors.danger} />
-                <Text style={[styles.moreRowText, styles.moreRowTextDanger]}>
-                  {T("chat.dm.delete_short")}
-                </Text>
-              </Pressable>
-            </View>
+                <View style={styles.moreDivider} />
+                <Pressable
+                  style={({ pressed }) => [
+                    styles.moreRow,
+                    pressed && styles.rowPressed,
+                  ]}
+                  onPress={() => handleDeleteDM(moreOptionsDM)}
+                  accessibilityRole="button"
+                >
+                  <Feather
+                    name="trash-2"
+                    size={MORE_ICON_SIZE}
+                    color={Colors.danger}
+                  />
+                  <Text style={[styles.moreRowText, styles.moreRowTextDanger]}>
+                    {T("chat.dm.delete_short")}
+                  </Text>
+                </Pressable>
+              </View>
+            )}
           </>
         )}
       </BottomSheet>
@@ -669,6 +769,10 @@ export default function DmList({
       <ContactInfoSheet
         channel={infoChannel}
         onClose={() => setInfoChannel(null)}
+      />
+      <ChannelInfoSheet
+        channel={groupInfoChannel}
+        onClose={() => setGroupInfoChannel(null)}
       />
     </View>
   );
@@ -757,24 +861,11 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     separator: {
       height: StyleSheet.hairlineWidth,
       backgroundColor: Colors.border,
-      marginStart: 62, // avatar (46) + gap (16)
+      // Where the name starts: the row's padding, avatar and gap.
+      marginStart: Spacing.base + AVATAR_SIZE + Spacing.md,
     },
     badge: {
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      minWidth: 18,
-      height: 18,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: 5,
       marginStart: Spacing.sm,
-      flexShrink: 0,
-    },
-    badgeText: {
-      fontSize: FontSize["2xs"],
-      fontVariant: ["tabular-nums"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
     },
     swipeActions: {
       flexDirection: "row",
@@ -829,7 +920,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     moreDivider: {
       height: StyleSheet.hairlineWidth,
       backgroundColor: Colors.border,
-      marginStart: Spacing.base,
+      // Where the label starts: the row's padding, icon and gap.
+      marginStart: Spacing.base + MORE_ICON_SIZE + Spacing.md,
     },
     moreRowText: {
       fontSize: FontSize.base,

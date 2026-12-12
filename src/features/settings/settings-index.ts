@@ -6,7 +6,7 @@
 // Indexed: every row the shared row primitives render unconditionally, and
 // the Tor screen's connection modes, which open their screen since a raw
 // Pressable cannot carry a highlight. Not indexed: state-dependent rows, live
-// diagnostics readouts, "Coming soon" rows, and the relay lists.
+// diagnostics readouts and the relay lists.
 
 import { getLanguage, type TranslationKey, type Translator } from "@i18n";
 import type { FeatherIconName } from "@react-native-vector-icons/feather/static";

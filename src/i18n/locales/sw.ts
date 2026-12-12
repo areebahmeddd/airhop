@@ -15,6 +15,7 @@ export const strings: Strings = {
   "common.done": "Imekamilika",
   "common.continue": "Endelea",
   "common.try_again": "Jaribu tena",
+  "common.camera_failed": "Imeshindwa kufungua kamera",
   "common.add": "Ongeza",
   "common.remove": "Ondoa",
   "common.delete": "Futa",
@@ -47,6 +48,7 @@ export const strings: Strings = {
   "chat.filter.a11y": "Chuja mazungumzo",
   "chat.filter.all": "Yote",
   "chat.filter.unread": "Hayajasomwa",
+  "chat.filter.groups": "Vikundi",
   "chat.filter.verified": "Amethibitishwa",
   "chat.filter.nearby": "Karibu",
   "chat.filter.private": "Faragha",
@@ -244,8 +246,11 @@ export const strings: Strings = {
   "chat.dm.none_desc":
     "Nenda kwenye kichupo cha Mesh na uguse peer ili kuanzisha ujumbe wa moja kwa moja uliosimbwa.",
   "chat.dm.contact_info": "Taarifa za anwani",
+  "chat.group.info": "Taarifa za kikundi",
   "chat.dm.pin": "Bandika gumzo",
   "chat.dm.unpin": "Ondoa ubandikaji wa gumzo",
+  "chat.pin_limit": "Gumzo zisizozidi {max} zinaweza kubandikwa",
+  "chat.pin_limit_body": "Bandua moja ili kupata nafasi.",
   "chat.dm.mute": "Nyamazisha gumzo",
   "chat.dm.unmute": "Ondoa unyamazishaji wa gumzo",
   "chat.dm.clear_body":
@@ -285,7 +290,7 @@ export const strings: Strings = {
   "chat.new.group": "Tengeneza kikundi cha faragha",
   "chat.new.group_label": "Kikundi cha faragha",
   "chat.new.group_desc":
-    "Chagua watu mahususi. Hadi 16. Hubaki kwenye Bluetooth.",
+    "Chagua watu mahususi. Hadi 64. Kupitia Bluetooth, na intaneti ikiwa imewashwa.",
   "chat.new.place": "Nenda mahali kwa geohash",
   "chat.new.place_label": "Nenda mahali",
   "chat.new.place_desc": "Fungua kituo cha mahali popote kwa geohash yake.",
@@ -319,10 +324,10 @@ export const strings: Strings = {
     "Hufikia wanachama kupitia Bluetooth na intaneti.",
   "chat.join.reach_mesh": "Hubaki ndani ya masafa ya Bluetooth.",
   "chat.join.contact_card":
-    "Kadi ya anwani. Humwongeza kwenye anwani zako na kufungua gumzo.",
+    "Msimbo wa anwani. Humwongeza kwenye anwani zako na kufungua gumzo.",
   "chat.join.unverified": "Kiungo hicho hakikuweza kuthibitishwa",
   "chat.join.unverified_body":
-    "Kadi ya anwani hailingani na funguo zake mwenyewe, kwa hivyo haikuongezwa. Waombe watume mpya.",
+    "Msimbo wa anwani haulingani na funguo zake mwenyewe, kwa hivyo haukuongezwa. Waombe watume mpya.",
   "chat.join.paste": "Bandika kutoka ubao wa kunakili",
   "chat.join.join": "Jiunge",
   "chat.join.public_channel":
@@ -331,7 +336,7 @@ export const strings: Strings = {
   "chat.join.dm_with": "Ujumbe wa moja kwa moja na {name}.",
   "chat.join.joined_as": "Umejiunga kama {name}",
   "chat.join.name_clash_body":
-    "Tayari upo kwenye {name} tofauti. Majina ya vituo ni lebo tu, kwa hivyo mwaliko huu umefungua kituo chake mwenyewe na kile ulichokuwamo hakijaguswa. Unaweza kubadilisha jina la chochote kati yake kutoka taarifa za kituo chake.",
+    "Tayari upo kwenye {name} tofauti. Majina ya vituo ni lebo tu, kwa hivyo mwaliko huu umefungua kituo chake mwenyewe na kile ulichokuwamo hakijaguswa.",
   "chat.join.paste_hint":
     "Kiungo cha Airhop huanza na airhop://. Kibandike hapa, au kagua kile ambacho kiungo ulichogusa kimejaza.",
   "chat.join.key_note":
@@ -429,7 +434,7 @@ export const strings: Strings = {
   "chat.group.removed_you": "Amekuondoa kwenye {name}",
   "chat.group.add_failed": "Hawakuweza kuongezwa",
   "chat.group.add_failed_body":
-    "Hakuna kilichobadilika. Ama hawafikiki kwa sasa, au kikundi kimejaa kwa 16, au si wewe uliyekitengeneza.",
+    "Hakuna kilichobadilika. Ama hawafikiki kwa sasa, au kikundi kimejaa kwa 64, au si wewe uliyekitengeneza.",
   "chat.group.remove_failed": "Hawakuweza kuondolewa",
   "chat.group.remove_failed_body":
     "Hakuna kilichobadilika. Ni mtu aliyetengeneza kikundi pekee anayeweza kubadilisha nani yumo ndani yake.",
@@ -438,9 +443,9 @@ export const strings: Strings = {
   "chat.group.e2ee":
     "Imesimbwa mwanzo hadi mwisho. Wanachama pekee ndio wanaoweza kusoma jumbe.",
   "chat.group.cap":
-    "Hadi watu 16, uliowachagua wewe. Hakuna kiungo cha mwaliko, kwa hivyo hakuna anayejiunga kwa kutumiwa kiungo na mtu.",
-  "chat.group.bluetooth":
-    "Bluetooth pekee. Wanachama walio nje ya masafa hupokea jumbe watakaporudi.",
+    "Hadi watu 64, uliowachagua wewe. Hakuna kiungo cha mwaliko, kwa hivyo hakuna anayejiunga kwa kutumiwa kiungo na mtu.",
+  "chat.group.reach":
+    "Wanachama walio ndani ya masafa ya Bluetooth hupokea jumbe moja kwa moja. Wengine huzipokea kupitia intaneti ikiwa imewashwa, au watakaporudi ndani ya masafa.",
   "chat.group.members_label": "Wanachama",
   "chat.group.none_in_range":
     "Hakuna aliye ndani ya masafa. Wanachama lazima wawe karibu unapotengeneza kikundi.",
@@ -510,7 +515,7 @@ export const strings: Strings = {
     "Shiriki anwani yako ili muendelee kuzungumza baada ya mmoja wenu kuhama. Atajua utambulisho wako wa kudumu.",
   "chat.geo.card_sent": "Imeshirikiwa · inasubiri yake",
   "chat.thread.left_cell":
-    "Umeondoka eneo hili, kwa hivyo hawawezi kukufikia hapa. Badilishaneni misimbo ili muendelee kuzungumza popote.",
+    "Umeondoka eneo hili, kwa hivyo hawawezi kukufikia hapa. Badilishaneni anwani ili muendelee kuzungumza popote.",
   "chat.thread.no_route":
     "Haiwezi kuwafikia kwa sasa. Ujumbe utatumwa njia itakapopatikana.",
   "chat.thread.empty": "Bado hakuna jumbe",
@@ -560,11 +565,13 @@ export const strings: Strings = {
   "chat.thread.mention": "Mtaje {name}",
   "chat.thread.someone_talking": "{hold}. {name} anazungumza.",
   "chat.thread.attach_note":
-    "Faili hutumwa ndani ya masafa ya Bluetooth pekee. Maandishi na malipo hufikia anwani kupitia intaneti; viambatisho havifiki.",
+    "Video na faili hutumwa ndani ya masafa ya Bluetooth pekee. Picha na noti za sauti pia huwafikia watu wa intaneti ukiwa mtandaoni.",
   "chat.thread.media_securing":
     "Kwanza muunganisho uliosimbwa nao unaandaliwa. Jaribu tena baada ya muda mfupi.",
   "chat.thread.media_unsupported":
     "Programu yao haiwezi kupokea picha wala noti za sauti zilizosimbwa, kwa hivyo hii haikutumwa.",
+  "chat.thread.media_tor":
+    "Picha na noti za sauti haziwezi kwenda kupitia intaneti wakati Tor imewashwa.",
   "chat.thread.message_peer": "Mtumie ujumbe {name}",
   "chat.thread.send": "Tuma ujumbe",
   "chat.thread.group": "Kikundi",
@@ -593,6 +600,9 @@ export const strings: Strings = {
   "chat.bubble.a11y_hint": "Gusa mara mbili na ushikilie kwa chaguo zaidi",
   "chat.bubble.more_options": "Chaguo zaidi",
   "chat.bubble.open_link": "Fungua {link}",
+  "chat.bubble.link_confirm_body":
+    "Itafunguka kwenye kivinjari chako, nje ya Airhop. Tovuti inaweza kuona anwani yako ya IP.",
+  "chat.bubble.link_confirm_open": "Fungua",
   "chat.bubble.status_delivered": "Umefikishwa",
   "chat.bubble.status_read": "Umesomwa",
   "chat.bubble.failed_retry": "Imeshindwa kutuma. Gusa ili kujaribu tena.",
@@ -616,6 +626,22 @@ export const strings: Strings = {
   "chat.action.forward": "Sambaza",
   "chat.action.select": "Chagua",
   "chat.select.cancel": "Ghairi uteuzi",
+  "chat.action.reply": "Jibu",
+  "chat.action.react": "Toa hisia {emoji}",
+  "chat.reply.replying_to": "Unamjibu {name}",
+  "chat.reply.cancel": "Ghairi jibu",
+  "chat.reply.a11y": "Kujibu {name} ({snippet}): {body}",
+  "chat.reply.show_quoted": "Onyesha ujumbe uliodondolewa",
+  "chat.reaction.chip": "Hisia {emoji}",
+  "chat.preview.reaction": "Ametoa hisia {emoji}",
+  "chat.preview.ecash": "Ecash",
+  "chat.remote_media.body":
+    "Imeshirikiwa kutoka bitchat. Airhop haiwezi kuifungua.",
+  "chat.remote_media.tap_load": "Gusa ili kupakia",
+  "chat.remote_media.loading": "Inapakia…",
+  "chat.remote_media.failed": "Imeshindwa kupakia. Gusa ili kujaribu tena.",
+  "chat.remote_media.internet_off": "Intaneti imezimwa",
+  "chat.remote_media.tor_paused": "Imesitishwa wakati Tor imewashwa",
 
   // ---- Chats: attachments and media ----
   "chat.attach.camera": "Kamera",
@@ -731,6 +757,7 @@ export const strings: Strings = {
   "chat.media.voice_forward": "Songa mbele sekunde 5",
   "chat.media.image": "Picha",
   "chat.media.tap_load_photo": "Gusa ili kupakia picha",
+  "chat.media.tap_load_voice": "Gusa ili kupakia noti ya sauti",
   "chat.media.open_document": "Fungua {name}",
   "chat.media.document": "hati",
   "chat.media.tap_load_video": "Gusa ili kupakia video",
@@ -753,6 +780,12 @@ export const strings: Strings = {
     "Kiambatisho cha matangazo hutiwa saini lakini hakisimbwi, kwa hivyo kukituma kwenye kituo cha faragha kungekiweka wazi ilhali maandishi hapa yanabaki yakiwa yamesimbwa.",
   "media.blocked.private_group":
     "Kiambatisho cha matangazo hutiwa saini lakini hakisimbwi, kwa hivyo kukituma kwenye kikundi cha faragha kungekiweka wazi ilhali maandishi hapa yanabaki yakiwa yamesimbwa.",
+  "media.blocked.group_voice":
+    "Sauti ya moja kwa moja huwafikia wanachama wa kikundi walio ndani ya masafa ya Bluetooth. Hakuna mtu wa kikundi hiki aliye ndani ya masafa sasa hivi. Noti ya sauti kwa kikundi inahitaji intaneti.",
+  "media.blocked.group_voice_tor":
+    "Sauti ya moja kwa moja huwafikia wanachama wa kikundi walio ndani ya masafa ya Bluetooth. Hakuna mtu wa kikundi hiki aliye ndani ya masafa sasa hivi. Noti ya sauti haiwezi kwenda kupitia intaneti wakati Tor imewashwa.",
+  "media.blocked.group_voice_off":
+    "Kuzungumza kwenye kikundi hutumia sauti ya moja kwa moja, ambayo imezimwa. Iwashe kwenye Mipangilio ili kuwafikia wanachama walio ndani ya masafa ya Bluetooth.",
   "media.blocked.location_channel":
     "Kituo cha mahali hufika kwa watu kupitia intaneti, na picha, faili na noti za sauti husafiri kupitia Bluetooth, kwa hivyo hazingefika kamwe.",
 
@@ -814,7 +847,6 @@ export const strings: Strings = {
   "chat.live_video.mic": "Maikrofoni",
   "chat.live_video.no_sound": "Hakuna sauti",
   "chat.live_video.flip": "Badilisha kamera",
-  "chat.live_video.camera_failed": "Imeshindwa kufungua kamera",
   "chat.live_video.camera_lost":
     "Kamera ilisimama, kwa hivyo matangazo yameisha",
   "chat.live_video.failed": "Imeshindwa kurusha moja kwa moja",
@@ -863,15 +895,13 @@ export const strings: Strings = {
     "Umerudisha malipo haya kwenye pochi yako, kwa hivyo hayatafikishwa",
   "chat.info.about": "Kuhusu",
   "chat.info.group_desc":
-    "Kikundi cha faragha. Ni wanachama aliowaongeza mtengenezaji pekee wanaoweza kukisoma, na hubaki kwenye Bluetooth.",
+    "Kikundi cha faragha. Ni wanachama wake pekee wanaoweza kukisoma, kupitia Bluetooth au intaneti.",
   "chat.info.teleported_desc":
     "Kituo cha umma cha mahali kwa seli hii ya geohash. Yeyote aliye kwenye seli, kwenye Airhop au bitchat, hukishiriki kupitia intaneti. Umehamishwa, hupo hapa kimwili.",
   "chat.info.custom_desc":
     "Kituo cha kujitengenezea. Yeyote anayejua jina anaweza kujiunga kutoka kifaa chochote chenye Airhop au bitchat.",
   "chat.info.private_e2ee": "Cha faragha · kimesimbwa mwanzo hadi mwisho",
   "chat.info.public_plain": "Cha umma · hakijasimbwa",
-  "chat.info.group_privacy":
-    "Ni wanachama walioonyeshwa hapa chini pekee wanaoweza kusoma kikundi hiki. Jumbe hubaki kwenye Bluetooth, kwa hivyo wanachama walio nje ya masafa huzipokea watakaporudi.",
   "chat.info.teleport_privacy":
     "Mahali ulipohamia. Hufikia kila mtu aliye kwenye seli hii kupitia intaneti, na hakuna aliye ndani ya masafa ya Bluetooth.",
   "chat.info.location_off_privacy":
@@ -939,7 +969,7 @@ export const strings: Strings = {
   "chat.contact.peer_id": "Kitambulisho cha peer",
   "chat.contact.rename": "Badilisha jina",
   "chat.contact.rename_needs_contact":
-    "Unaweza kubadilisha majina ya watu ambao una funguo zao. Badilishaneni kadi za anwani kwanza, kisha hili linakuwa jina unaloliona wewe pekee.",
+    "Unaweza kubadilisha majina ya watu ambao una funguo zao. Badilishaneni anwani kwanza, kisha hili linakuwa jina unaloliona wewe pekee.",
   "chat.contact.rename_needs_keys":
     "Bado hakuna funguo za anwani hii. Mtumie ujumbe, au changanua msimbo wake, kisha unaweza kumpa jina unaloliona wewe pekee.",
   "chat.contact.renamed_by_you": "Jina lako kwa ajili yake",
@@ -973,8 +1003,9 @@ export const strings: Strings = {
     "Kila aliye nalo ataombwa aliondoe. Huwezi kutendua hatua hii.",
   "chat.notices.permanent": "La kudumu",
   "chat.notices.fades_soon": "litafifia hivi karibuni",
-  "chat.notices.1_day": "Siku 1",
-  "chat.notices.3_days": "Siku 3",
+  "chat.notices.1_hour": "Saa 1",
+  "chat.notices.6_hours": "Saa 6",
+  "chat.notices.24_hours": "Saa 24",
   "chat.notices.7_days": "Siku 7",
   "chat.notices.fading": "linafifia",
   "chat.notices.scope_geo": "Geo",
@@ -1066,11 +1097,8 @@ export const strings: Strings = {
     "Bluetooth imezimwa · mesh inaendelea kwa Wi-Fi",
   "mesh.banner.permission_needed": "Ruhusa ya Bluetooth inahitajika",
   "mesh.banner.blocked": "Bluetooth imezuiwa · iruhusu kwenye Mipangilio",
-  "mesh.banner.location_permission": "Mahali panahitajika ili kupata peer",
   "mesh.banner.advertising_unsupported":
     "Simu hii inaweza kuwaona wengine lakini haiwezi kugunduliwa",
-  "mesh.banner.location_off_android":
-    "Mahali pamezimwa · Android inapahitaji ili kupata peer",
   "mesh.banner.paused": "Mesh imesitishwa · hupo",
   "mesh.banner.location_off":
     "Mahali pamezimwa · vituo vya mahali vinafikia walio karibu pekee",
@@ -1099,8 +1127,6 @@ export const strings: Strings = {
   "mesh.banner.action.fix": "Rekebisha",
   "mesh.banner.hint.resume": "Huanzisha mesh tena",
   "mesh.banner.hint.enable_bluetooth": "Huiomba Android iwashe Bluetooth",
-  "mesh.banner.hint.location_settings":
-    "Hufungua mipangilio ya mahali ya mfumo",
   "mesh.banner.hint.app_settings":
     "Hufungua ruhusa za Airhop kwenye mipangilio ya mfumo",
   "mesh.banner.hint.battery_settings":
@@ -1119,8 +1145,6 @@ export const strings: Strings = {
   "mesh.radar.bluetooth_off": "Bluetooth imezimwa · haichanganui",
   "mesh.radar.permission_needed": "Ruhusa ya Bluetooth inahitajika",
   "mesh.radar.blocked": "Bluetooth imezuiwa",
-  "mesh.radar.location_permission": "Ruhusa ya mahali inahitajika",
-  "mesh.radar.location_off": "Mahali pamezimwa · haichanganui",
   "mesh.radar.hint_rings": "Pete zinaonyesha nguvu ya ishara ya BLE, si umbali",
   "mesh.radar.hint_checking": "Inakagua Bluetooth na ruhusa",
   "mesh.radar.hint_internet": "Jumbe bado husafiri kupitia intaneti",
@@ -1128,10 +1152,6 @@ export const strings: Strings = {
   "mesh.radar.hint_allow": "Ruhusu Bluetooth ili kugundua peer",
   "mesh.radar.hint_allow_settings":
     "Ruhusu Bluetooth kwenye Mipangilio ili kugundua peer",
-  "mesh.radar.hint_location_permission":
-    "Android 11 na za zamani zaidi zinahitaji mahali ili kuchanganua kupitia Bluetooth",
-  "mesh.radar.hint_android_location":
-    "Android inahitaji mahali pawe pamewashwa ili kurudisha matokeo ya uchanganuzi wa Bluetooth",
   "mesh.radar.signal_strong": "Kali",
   "mesh.radar.signal_medium": "Wastani",
   "mesh.radar.signal_weak": "Dhaifu",
@@ -1167,14 +1187,10 @@ export const strings: Strings = {
   "mesh.peer.send_dm": "Tuma ujumbe wa moja kwa moja",
   "mesh.peer.message": "Ujumbe",
   "mesh.peer.send_sats": "Tuma ecash",
-  "mesh.peer.amount_placeholder": "Kiasi katika sat",
-  "mesh.peer.amount_first": "Tuma ecash, weka kiasi kwanza",
-  "mesh.peer.cancel_send": "Ghairi kutuma ecash",
   "mesh.peer.view_peer_online": "Tazama peer {name}, yuko mtandaoni",
   "mesh.peer.view_relay_online":
     "Tazama peer {name}, yuko mtandaoni, nodi ya relay",
   "mesh.peer.last_seen_at": "Alionekana mara ya mwisho {ago}",
-  "mesh.peer.send_unit_amount": "Tuma {amount} {unit}",
   "mesh.peer.direct": "Muunganisho wa moja kwa moja",
   "mesh.peer.check_distance": "Kagua umbali",
   "mesh.peer.checking": "Inakagua",
@@ -1304,7 +1320,6 @@ export const strings: Strings = {
   "wallet.receive.body":
     "Bandika tokeni ya Cashu. Ukiwa mtandaoni hukombolewa kwenye mint papo hapo; nje ya mtandao huhifadhiwa na kuthibitishwa na mint kiotomatiki utakaporudi mtandaoni.",
   "wallet.receive.scan": "Changanua msimbo wa QR wa ecash",
-  "wallet.receive.scan_short": "Changanua QR",
   "wallet.receive.receiving": "Inapokea…",
   "wallet.receive.paste": "Bandika kutoka ubao wa kunakili",
   "wallet.receive.trust_mint_body":
@@ -1321,7 +1336,6 @@ export const strings: Strings = {
   "wallet.zap.invalid_pubkey_body":
     "Weka npub1… au ufunguo wa umma wa Nostr wa herufi 64 za hex.",
   "wallet.zap.sent": "Nutzap imetumwa",
-  "wallet.zap.failed": "Zap imeshindwa",
   "wallet.zap.body":
     "Kama wanachapisha taarifa za nutzap za NIP-61, ecash hufungwa kwenye ufunguo wao ili mtu mwingine asiweze kuitumia, na haiwezi kurudishwa. Kama hawachapishi, hutumwa kama tokeni inayoweza kurudishwa. Utaambiwa lipi lililotokea.",
   "wallet.zap.contact": "Mtumie zap {name}",
@@ -1950,9 +1964,7 @@ export const strings: Strings = {
 
   // ---- Settings: shared chrome ----
   "settings.back": "Rudi nyuma",
-  "settings.coming_soon": "Inakuja hivi karibuni",
   "settings.opens_externally": "{label}, hufunguka nje ya programu",
-  "settings.peer_id": "Kitambulisho cha peer",
   "settings.share_peer_id": "Shiriki kitambulisho chako cha peer",
   "settings.share_id_short": "Shiriki kitambulisho",
   "settings.share_app": "Shiriki programu ya Airhop",
@@ -1995,7 +2007,6 @@ export const strings: Strings = {
   "settings.group.internet": "Intaneti",
   "settings.group.nearby": "Karibu",
   "settings.group.sync": "Usawazishaji",
-  "settings.group.features": "Vipengele",
   "settings.group.messages": "Jumbe",
   "settings.group.local": "Ndani",
   "settings.group.media": "Midia",
@@ -2064,8 +2075,6 @@ export const strings: Strings = {
 
   // ---- Settings: general ----
   "settings.general.undo": "Tendua kutuma",
-  "settings.general.feature_ai": "AI",
-  "settings.general.feature_wallet": "Pochi",
   "settings.general.undo_a11y": "Tendua kutuma: {value}",
   "settings.general.quality_a11y": "Weka ubora wa upakiaji kuwa {value}",
   "settings.general.undo_desc":
@@ -2085,14 +2094,6 @@ export const strings: Strings = {
   "settings.general.quality_medium_desc": "Uwiano wa undani na kasi",
   "settings.general.quality_high": "Juu",
   "settings.general.quality_high_desc": "Huhifadhi undani mwingi zaidi",
-  "settings.general.feature_wallet_desc":
-    "Tuma ecash ya Cashu kutoka peer hadi peer kupitia mesh",
-  "settings.general.feature_wallet_a11y": "Pochi (daima imewashwa)",
-  "settings.general.feature_ai_desc":
-    "Msaidizi wa faragha kwenye kifaa, bila miito ya mtandao",
-  "settings.general.feature_feeds": "Milisho",
-  "settings.general.feature_feeds_desc":
-    "Soma na uchapishe kwenye milisho ya Bluesky na Mastodon",
   "settings.general.show_media": "Onyesha midia kiotomatiki",
   "settings.general.show_media_desc":
     "Picha na video huonekana kwenye gumzo, au hubaki nyuma ya mguso mmoja",

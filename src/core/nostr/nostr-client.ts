@@ -24,7 +24,13 @@
 
 import { BoundedIdSet } from "@utils/bounded-id-set";
 import type { Event, EventTemplate, VerifiedEvent } from "nostr-tools";
-import { finalizeEvent, generateSecretKey, getPublicKey } from "nostr-tools";
+import {
+  finalizeEvent,
+  generateSecretKey,
+  getEventHash,
+  getPublicKey,
+  verifyEvent,
+} from "nostr-tools";
 import type { AbstractRelay, Subscription } from "nostr-tools/abstract-relay";
 import type { Filter } from "nostr-tools/filter";
 import type { SubCloser } from "nostr-tools/pool";
@@ -177,8 +183,11 @@ export class NostrClient {
     this.pool = new SimplePool({ enableReconnect: true, enablePing: true });
     this.pool.maxWaitForConnection = CONNECT_TIMEOUT_MS;
     // Set as properties: the SimplePool constructor does not accept these in its
-    // options. They report only a connect the pool was asked for; the poll below
-    // catches a live socket dropping (see CONNECTION_POLL_MS).
+    // options. The connection hooks report only a connect the pool was asked
+    // for; the poll below catches a live socket dropping (see
+    // CONNECTION_POLL_MS). The verifier is read as each relay is opened, so it
+    // is set before any.
+    this.pool.verifyEvent = idMatchesBody;
     this.pool.onRelayConnectionSuccess = () => this.reconcileConnected();
     this.pool.onRelayConnectionFailure = () => this.reconcileConnected();
     this.connectionPoll = setInterval(
@@ -200,8 +209,7 @@ export class NostrClient {
 
   // Whether any relay in the pool is currently live. Lets callers skip a doomed
   // publish (which would otherwise block a full PUBLISH_TIMEOUT_MS before
-  // rejecting) and route straight to a mesh gateway uplink. Mirrors bitchat's
-  // synchronous relaysConnected() check.
+  // rejecting) and route straight to a mesh gateway uplink, as bitchat does.
   //
   // Read from the sockets on every call rather than from `connected`, which
   // trails them by up to CONNECTION_POLL_MS: a gateway deciding whether to
@@ -264,11 +272,14 @@ export class NostrClient {
   // pool reports a close only once every relay in a call has closed, and each
   // relay's subscription must be reopened on its own (see `open`). Dedup across
   // relays is ours instead, in bitchat-ios's order: look up, verify, then
-  // record. An ID is recorded only once nostr-tools has verified the event and
-  // the pump has taken it.
+  // record. An ID is recorded only once the pump has verified its event, so a
+  // forged copy from one relay never hides the genuine one from another. (The
+  // pool's own dedup within one relay records an ID before that, which only
+  // lets a relay hide events from itself, as withholding them would.)
   //
-  // Where a reconnect resumes is set here, as each event lands, through
-  // nostr-tools' `lastEmitted` (see resumeCursor); dedup absorbs the replay.
+  // Where a reconnect resumes is set here, as each verified event lands,
+  // through nostr-tools' `lastEmitted` (see resumeCursor); dedup absorbs the
+  // replay.
   subscribe(
     filters: Filter[],
     onEvent: EventHandler,
@@ -278,13 +289,29 @@ export class NostrClient {
   ): SubCloser {
     const targets = this.resolveRelays(relays);
     const delivered = new BoundedIdSet(MAX_DELIVERED_IDS);
-    // Every handler goes through the pump, so no subscription can hold the JS
-    // thread for longer than one time slice however much a relay sends. The
-    // `has` check repeats the lookup below because nostr-tools skips that
-    // lookup for a frame whose prefix it cannot read.
-    const deliver = (event: Event): void => {
+    // Copies waiting in the pump, by ID and signature. The relay has checked
+    // each ID against its body (idMatchesBody), so copies alike in both are the
+    // same bytes and share one Schnorr check, while a copy under another
+    // signature waits its own turn rather than hiding behind one that may be
+    // forged. Emptied as the pump takes them.
+    const waiting = new Set<string>();
+    // Every handler goes through the pump, signature check included, so no
+    // subscription can hold the JS thread for longer than one time slice
+    // however much a relay sends. The `has` check repeats the lookup below
+    // because nostr-tools skips that lookup for a frame whose prefix it cannot
+    // read. `accept` runs once the event has verified.
+    const deliver = (event: Event, accept: () => void): void => {
       if (delivered.has(event.id)) return;
-      if (this.enqueue(onEvent, event)) delivered.add(event.id);
+      const copy = `${event.id}:${event.sig}`;
+      if (waiting.has(copy)) return;
+      const take = (): void => {
+        waiting.delete(copy);
+        if (delivered.has(event.id) || !verifyEvent(event)) return;
+        delivered.add(event.id);
+        accept();
+        onEvent(event);
+      };
+      if (this.enqueue(take, event)) waiting.add(copy);
     };
     // Lookup only. nostr-tools runs it on the raw frame before parsing, so a
     // copy another relay already delivered costs neither JSON.parse nor Schnorr.
@@ -337,7 +364,9 @@ export class NostrClient {
           ? (): void => {
               endHeld = true;
               queueMicrotask(() => {
-                if (!endHeld) return;
+                // Closing the pool ends every subscription's backfill, for a
+                // listener that is already gone.
+                if (!endHeld || this.closed) return;
                 endHeld = false;
                 oneose();
               });
@@ -355,14 +384,20 @@ export class NostrClient {
         this.resubscribeTimers.add(timer);
       };
       let newest: number | undefined;
+      const cursor = (): number | undefined =>
+        newest === undefined ? undefined : resumeCursor(filter, newest);
       closers.set(
         key,
         this.pool.subscribeMany([url], filter, {
-          // The pool calls this on the relay's subscription.
+          // The pool calls this on the relay's subscription, which nostr-tools
+          // has already moved to this event's `created_at`. Put back until the
+          // signature verifies, so a forged event never sets the resume point.
           onevent: function (this: Subscription, event: Event): void {
-            newest = Math.max(newest ?? event.created_at, event.created_at);
-            this.lastEmitted = resumeCursor(filter, newest);
-            deliver(event);
+            this.lastEmitted = cursor();
+            deliver(event, () => {
+              newest = Math.max(newest ?? event.created_at, event.created_at);
+              this.lastEmitted = cursor();
+            });
           },
           oneose: endBackfill,
           alreadyHaveEvent,
@@ -418,10 +453,10 @@ export class NostrClient {
   // nothing is dispatched from inside the socket callback, and the thread gets a
   // turn between slices, so the UI stays live under any inbound rate.
   //
-  // What this does NOT cover, deliberately: nostr-tools verifies each event's
-  // signature inside its own socket handler, before ours is reached. That cost
-  // is bounded by asking for less (see the filters in geohash-channel-service),
-  // not from here.
+  // The Schnorr check is queued with its handler (see subscribe), since it is
+  // the costliest step of all: on the socket callback, a busy location
+  // channel's backfill would hold every tap until the last event was checked.
+  // The socket callback keeps only the hash check (idMatchesBody).
   //
   // Returns whether the event was queued, so a subscription treats as delivered
   // only what its handler will actually see.
@@ -633,9 +668,28 @@ export class NostrClient {
 
   // Query relays and collect all matching events up to EOSE: each verified,
   // each ID once, and a forged copy from one relay never hiding another's.
+  //
+  // One pool read per relay, as in subscribe: across relays the pool records
+  // an ID before the signature is checked. Verified on the socket callback,
+  // since a lookup returns a handful of events.
   queryEvents(filter: Filter): Promise<Event[]> {
-    return this.pool.querySync(this.relays, filter, {
-      maxWait: QUERY_MAX_WAIT_MS,
+    const found = new Map<string, Event>();
+    return new Promise((resolve) => {
+      let open = this.relays.length;
+      for (const url of this.relays) {
+        this.pool.subscribeEose([url], filter, {
+          maxWait: QUERY_MAX_WAIT_MS,
+          onevent: (event) => {
+            if (!found.has(event.id) && verifyEvent(event)) {
+              found.set(event.id, event);
+            }
+          },
+          onclose: () => {
+            open -= 1;
+            if (open === 0) resolve([...found.values()]);
+          },
+        });
+      }
     });
   }
 
@@ -691,6 +745,19 @@ function resumeCursor(filter: Filter, newest: number): number | undefined {
   const nowSeconds = Math.floor(Date.now() / 1000);
   const cursor = Math.min(newest, nowSeconds) - RECONNECT_SKEW_SECONDS;
   return filter.since === undefined ? cursor : Math.max(filter.since, cursor);
+}
+
+// The cheap half of verifyEvent, run by each relay on its socket callback. An
+// event's ID is the hash of everything else in it, so a copy under a known ID
+// can differ from the genuine event only in its signature. The Schnorr half
+// runs in the pump (subscribe) or the query (queryEvents).
+function idMatchesBody(event: Event): boolean {
+  try {
+    return getEventHash(event) === event.id;
+  } catch {
+    // A malformed event cannot be serialized to hash.
+    return false;
+  }
 }
 
 function isAuthRequired(reason: unknown): boolean {

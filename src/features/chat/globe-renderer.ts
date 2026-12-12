@@ -1,6 +1,6 @@
 // Draws one frame of the globe picker into a Skia picture, on the UI thread.
 //
-// A port of bitchat-ios's GlobeRenderer, in its order: water, graticule, land
+// Layers go in bitchat-ios's order: water, graticule, land
 // fills, coastlines, borders, the limb, city dots and names, the selected cell
 // and its eight neighbors with their labels, then the crosshair. It leaves out
 // bitchat's decoration (a starfield, an atmosphere glow, gradient shading),

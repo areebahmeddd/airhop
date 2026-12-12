@@ -30,8 +30,8 @@
 //   - syncBootStart, and boot-start's autoStartOnBoot, backgroundMeshEnabled,
 //     wipe-marker and move-marker gates and its loadIdentity
 //   - Tor's foreground signal, the notification pipeline, the wallet and every
-//     other dependent: dependentsRuns counts the call, not its work
-//   - the blocked alert's copy: `alerts` records that one would be shown
+//     other dependent: startMeshDependents logs the call, not its work
+//   - the blocked alert
 //
 // Moving the lifecycle out of app.tsx into a module both could import would
 // retire the copy; until then a change to that lifecycle needs one here.
@@ -77,24 +77,18 @@ export function makeIdentity(seedByte = 7): Identity {
   };
 }
 
-function requiredBlePermissions(os: DeviceOS): AndroidPermission[] {
-  // API 31+ asks for Bluetooth and nothing else: the manifest asserts
-  // neverForLocation on BLUETOOTH_SCAN. Below that the flag does not exist and
-  // a scan really is a location access.
-  if (os.apiLevel >= 31) {
-    return [
-      "android.permission.BLUETOOTH_SCAN",
-      "android.permission.BLUETOOTH_ADVERTISE",
-      "android.permission.BLUETOOTH_CONNECT",
-    ];
-  }
-  return ["android.permission.ACCESS_FINE_LOCATION"];
-}
+// Bluetooth and nothing else: the manifest asserts neverForLocation on
+// BLUETOOTH_SCAN.
+const REQUIRED_BLE_PERMISSIONS: readonly AndroidPermission[] = [
+  "android.permission.BLUETOOTH_SCAN",
+  "android.permission.BLUETOOTH_ADVERTISE",
+  "android.permission.BLUETOOTH_CONNECT",
+];
 
 // A check, never a prompt.
 export function hasBlePermissions(os: DeviceOS): boolean {
   if (os.platform !== "android") return true;
-  return requiredBlePermissions(os).every(
+  return REQUIRED_BLE_PERMISSIONS.every(
     (p) => os.checkPermission(p) === "granted",
   );
 }
@@ -109,15 +103,13 @@ export async function ensureBlePermissions(
   // Annotated, because an unannotated literal gets no excess-property check: a
   // field that stops existing on the real type is a compile error here rather
   // than a stale property nothing reads.
-  const locationRequired = os.platform === "android" && os.apiLevel < 31;
   const clean: BlePermissionResult = {
     granted: true,
     denied: [],
     blockedForever: false,
-    locationRequired,
   };
   if (os.platform !== "android") return clean;
-  const required = requiredBlePermissions(os);
+  const required = REQUIRED_BLE_PERMISSIONS;
 
   // Fast path: already granted, no prompt.
   if (required.every((p) => os.checkPermission(p) === "granted")) return clean;
@@ -147,7 +139,6 @@ export async function ensureBlePermissions(
     granted: denied.length === 0,
     denied,
     blockedForever,
-    locationRequired,
   };
 }
 
@@ -159,13 +150,6 @@ export interface AppShellOptions {
   answer?: (p: AndroidPermission) => "granted" | "denied" | "blocked";
 }
 
-// The alerts the app would have put on screen. Asserting on these is how a
-// scenario checks the UX story it tells, not just whether the radio came up.
-export interface ShownAlert {
-  title: string;
-  kind: "blocked" | "denied";
-}
-
 // Module scope, as in the app: it outlives any one mount.
 let dependentsStartedFor: MeshService | null = null;
 
@@ -173,10 +157,6 @@ export class AppShell {
   readonly os: DeviceOS;
   readonly identity: Identity;
   readonly nickname: string;
-  readonly alerts: ShownAlert[] = [];
-  // How many times startMeshDependents did its work, which is also how many
-  // times the location and notification prompts were chained.
-  dependentsRuns = 0;
   private readonly answer: (
     p: AndroidPermission,
   ) => "granted" | "denied" | "blocked";
@@ -213,12 +193,8 @@ export class AppShell {
     const setBlocker = useMeshStateStore.getState().setBleBlocker;
     useMeshStateStore.getState().setBlePermissionBlocked(perm.blockedForever);
     if (perm.granted) setBlocker("starting");
-    else if (perm.locationRequired) setBlocker("location-permission");
     else if (perm.blockedForever) setBlocker("permission-blocked");
     else setBlocker("permission-denied");
-    if (!perm.granted && perm.blockedForever) {
-      this.alerts.push({ title: "Bluetooth access is off", kind: "blocked" });
-    }
     // The mesh still starts either way, so Nostr keeps working; the difference
     // is that the radio controller now knows it cannot bring BLE up, says so,
     // and retries when the facts change.
@@ -243,7 +219,6 @@ export class AppShell {
     const mesh = getMeshService();
     if (mesh === null || mesh === dependentsStartedFor) return;
     dependentsStartedFor = mesh;
-    this.dependentsRuns++;
     this.os.log("js", "MESH_DEPENDENTS");
   }
 

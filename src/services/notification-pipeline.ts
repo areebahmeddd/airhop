@@ -15,18 +15,24 @@
 // Kept free of mesh-service: panic-wipe imports this, and must stay loadable
 // without the native BLE module that mesh-service pulls in.
 
+import { parseReaction } from "@core/mesh/wire/message-interaction";
 import { ringPulse } from "@platform/haptics";
+import { startRingAlert } from "@platform/ring-alert";
 import { useActivityStore } from "@store/activity-store";
 import { selectLockOpen, useAppLockStore } from "@store/app-lock-store";
 import { subscribeInboundMessages, useChatStore } from "@store/chat-store";
 import type { QuickAction } from "@store/held-quick-actions";
 import { useIncomingRingStore } from "@store/incoming-ring-store";
 import { countReachablePeers, usePeerStore } from "@store/peer-store";
-import { subscribeInboundRings } from "@store/ring-store";
+import {
+  RING_ALERT_DURATION_MS,
+  subscribeInboundRings,
+} from "@store/ring-store";
 import { useSettingsStore } from "@store/settings-store";
 import { mentionsNickname } from "@utils/mentions";
 import { messagePreviewEntry } from "@utils/message-preview";
 import { systemPreview } from "@utils/message-text";
+import { isRetractedReaction } from "@utils/thread-interactions";
 import { sumUnread } from "@utils/unread";
 import { AppState, Platform } from "react-native";
 import {
@@ -98,12 +104,19 @@ export function startNotificationPipeline(
     ) {
       return;
     }
+    // Taking a reaction back tells nobody anything: no banner, no bell entry.
+    const thread = chat.messages[msg.channel] ?? [];
+    const at = thread.findIndex((m) => m.id === msg.id);
+    if (at !== -1 && isRetractedReaction(thread, at)) return;
     const isMuted = chat.mutedChannels.includes(msg.channel);
     // Being @-mentioned overrides mute, the way every major chat app treats a
     // mention: even a muted channel pings and logs a bell entry when it is you
     // being addressed by name.
+    // Not by a reaction, whose fields anyone can fill with "@name" while the
+    // row itself stays hidden.
     const mentionsMe =
       !msg.isSystem &&
+      parseReaction(msg.text) === null &&
       mentionsNickname(msg.text, ownNickname(), ownMentionSuffix(msg.channel));
     // A muted conversation otherwise stays silent: no system notification, no
     // haptic, and no bell entry. Its unread still shows on its own row.
@@ -178,6 +191,14 @@ export function startNotificationPipeline(
     useIncomingRingStore.getState().show(ring);
     if (!isAppActive() || Platform.OS === "ios") {
       void raiseRingNotification(ring.peerID, ring.senderName);
+    }
+    // No overlay is mounted to ring it, so the loop starts here. Only for the
+    // ring now sounding: one behind another waits, as it would on screen.
+    const overlay = useIncomingRingStore.getState();
+    if (overlay.overlays === 0 && overlay.current?.ringID === ring.ringID) {
+      void startRingAlert(
+        ring.receivedAtMs + RING_ALERT_DURATION_MS - Date.now(),
+      );
     }
   });
 

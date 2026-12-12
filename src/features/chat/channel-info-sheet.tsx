@@ -19,21 +19,23 @@ import {
 } from "@services/geohash-channel-service";
 import { getMeshService } from "@services/mesh-service";
 import { showAlert } from "@store/alert-store";
+import { useBlockedStore } from "@store/blocked-store";
 import { useChannelMembersStore } from "@store/channel-members-store";
 import { useChatStore } from "@store/chat-store";
 import { useGeohashBookmarksStore } from "@store/geohash-bookmarks-store";
 import { useGroupStore } from "@store/group-store";
-import { isPerson, usePeerStore } from "@store/peer-store";
+import { isPerson, isPresent, usePeerStore } from "@store/peer-store";
 import { placeNameKey, usePlaceNamesStore } from "@store/place-names-store";
 import { useSettingsStore } from "@store/settings-store";
 import Avatar from "@ui/components/avatar";
 import BottomSheet from "@ui/components/bottom-sheet";
 import CopyGlyph from "@ui/components/copy-glyph";
+import PrimaryButton from "@ui/components/primary-button";
+import SelectCheck from "@ui/components/select-check";
 import UpperText from "@ui/components/upper-text";
 import { useCopy } from "@ui/hooks/use-copy";
 import {
   BUTTON_HEIGHT,
-  DISABLED_OPACITY,
   FontFamily,
   FontSize,
   FontWeight,
@@ -46,6 +48,7 @@ import {
   useThemeColors,
 } from "@ui/theme";
 import { isManualGeoChannel, manualGeohashOf } from "@utils/channel-key";
+import { channelSenderName } from "@utils/peer-display-name";
 import { peerIDToUsername } from "@utils/username";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -87,9 +90,15 @@ export default function ChannelInfoSheet({
   const styles = useMemo(() => createStyles(Colors), [Colors]);
   const { channelKeys, channelReach, addChannel } = useChatStore();
   const { peers } = usePeerStore();
+  const isBlocked = useBlockedStore((s) => s.isBlocked);
   // People only, for the #bluetooth roster, its count and the group picker: a
   // relay node carries the room but is nobody to message or to hand a group key.
-  const peerList = [...peers.values()].filter(isPerson);
+  // Only those still reachable and not blocked, as the thread header and the
+  // Mesh tab count them.
+  const [openedAtMs] = useState(Date.now);
+  const peerList = [...peers.values()].filter(
+    (p) => isPerson(p) && isPresent(p, openedAtMs) && !isBlocked(p.peerID),
+  );
   // Proven key-holders, for a private channel's roster. A store rather than a
   // polled subscription, so it updates the moment a member's message decrypts.
   const privateMembersByChannel = useChannelMembersStore((s) => s.byChannel);
@@ -170,6 +179,7 @@ export default function ChannelInfoSheet({
   const [relaysExpanded, setRelaysExpanded] = useState(false);
   const customRelays = useSettingsStore((s) => s.customRelays);
   const geoRelayDiscovery = useSettingsStore((s) => s.geoRelayDiscovery);
+  const internetEnabled = useSettingsStore((s) => s.internetEnabled);
   const cellRelays = useMemo(
     () =>
       channelGeohash === null
@@ -258,8 +268,12 @@ export default function ChannelInfoSheet({
   let reachIcon: FeatherIconName = "bluetooth";
   let reachLabel = T("chat.transport.bluetooth");
   if (isGroup) {
-    reachIcon = "bluetooth";
-    reachLabel = T("chat.transport.bluetooth");
+    // A member out of range gets a sealed copy over Nostr while the internet
+    // is on.
+    reachIcon = internetEnabled ? "globe" : "bluetooth";
+    reachLabel = internetEnabled
+      ? T("chat.transport.both")
+      : T("chat.transport.bluetooth");
   } else if (isManualGeo) {
     reachIcon = "globe";
     reachLabel = T("chat.transport.internet");
@@ -276,7 +290,7 @@ export default function ChannelInfoSheet({
   // One adaptive caveat under the card: whichever nuance actually matters for
   // this channel, rather than three stacked explanations.
   const detailHint = isGroup
-    ? T("chat.info.group_privacy")
+    ? T("chat.group.reach")
     : isManualGeo
       ? T("chat.info.teleport_privacy")
       : isGeo && geohash === null
@@ -342,9 +356,9 @@ export default function ChannelInfoSheet({
 
   function handleAddMembers(): void {
     if (addSelected.size === 0) return;
-    // Same as remove: this returns false when we are not the creator, when none
-    // of the picked peers has usable keys, or when the roster would pass 16, and
-    // unreported all three look identical to success. Success needs nothing said:
+    // Same as remove: this returns false when we are not the creator, when
+    // none of the picked peers has usable keys, or when the roster would pass
+    // the cap, and unreported all three look identical to success. Success needs nothing said:
     // the roster below is a live subscription, so the new members appear in it.
     const ok =
       getMeshService()?.addGroupMembers(groupIDHex, [...addSelected]) === true;
@@ -408,7 +422,7 @@ export default function ChannelInfoSheet({
           }))
         : peerList.map((peer) => ({
             id: peer.peerID,
-            name: peer.nickname || peerIDToUsername(peer.peerID),
+            name: channelSenderName(peer.peerID, peer.nickname),
             teleported: false,
             onChat: () => openDmWith(peer.peerID),
           }));
@@ -431,7 +445,7 @@ export default function ChannelInfoSheet({
     filteredMembers.length + (showYouRow && youMatches ? 1 : 0);
 
   // Peers the creator can add: reachable (announced Noise key) and not already
-  // in the roster. The 16 cap is enforced in toggleAddMember.
+  // in the roster. The member cap is enforced in toggleAddMember.
   const groupMemberPeerIDs = new Set(
     groupMembers.map((m) => m.fingerprint.slice(0, 16)),
   );
@@ -838,37 +852,22 @@ export default function ChannelInfoSheet({
                     <Text style={styles.memberName} numberOfLines={1}>
                       {peer.nickname}
                     </Text>
-                    <View style={[styles.addCheck, sel && styles.addCheckOn]}>
-                      {sel && (
-                        <Feather
-                          name="check"
-                          size={14}
-                          color={Colors.textInverse}
-                        />
-                      )}
-                    </View>
+                    <SelectCheck selected={sel} />
                   </Pressable>
                 );
               })}
             </ScrollView>
           )}
-          <Pressable
-            style={({ pressed }) => [
-              styles.addConfirm,
-              addSelected.size === 0 && styles.addConfirmDisabled,
-              pressed && styles.pressedDim,
-            ]}
+          <PrimaryButton
+            label={
+              addSelected.size > 0
+                ? TP("chat.info.add_count", addSelected.size)
+                : T("chat.info.add")
+            }
             onPress={handleAddMembers}
             disabled={addSelected.size === 0}
-            accessibilityRole="button"
             accessibilityLabel={T("chat.info.add_selected")}
-          >
-            <Text style={styles.addConfirmText}>
-              {addSelected.size > 0
-                ? TP("chat.info.add_count", addSelected.size)
-                : T("chat.info.add")}
-            </Text>
-          </Pressable>
+          />
         </BottomSheet>
       )}
     </BottomSheet>
@@ -1104,35 +1103,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       alignItems: "center",
       gap: Spacing.md,
       paddingVertical: Spacing.sm,
-    },
-    addCheck: {
-      width: 24,
-      height: 24,
-      borderRadius: Radius.full,
-      borderWidth: 1.5,
-      borderColor: Colors.borderStrong,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    addCheckOn: {
-      backgroundColor: Colors.accent,
-      borderColor: Colors.accent,
-    },
-    addConfirm: {
-      width: "100%",
-      minHeight: BUTTON_HEIGHT,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    addConfirmDisabled: {
-      opacity: DISABLED_OPACITY,
-    },
-    addConfirmText: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: Colors.textInverse,
     },
     actions: {
       width: "100%",
