@@ -69,8 +69,7 @@ android/captures/
 *.jks
 
 # Project-specific Artifacts
-landing/node_modules/
-landing/dist/
+bitchat/
 cli/
 firmware/
 

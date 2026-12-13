@@ -1,11 +1,4 @@
 {
-  "semi": true,
-  "singleQuote": false,
-  "trailingComma": "all",
   "printWidth": 100,
-  "tabWidth": 2,
-  "plugins": [
-    "prettier-plugin-organize-imports",
-    "prettier-plugin-tailwindcss"
-  ]
+  "plugins": ["prettier-plugin-organize-imports", "prettier-plugin-tailwindcss"]
 }
