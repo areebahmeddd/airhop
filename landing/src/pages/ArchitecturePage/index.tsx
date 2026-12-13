@@ -3,7 +3,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import TextLink from "@/components/ui/TextLink";
 import { useSEO } from "@/hooks/useSEO";
 import { formatDate, useLanguage, useT, type LanguageCode, type Translator } from "@/i18n";
-import { AUTHOR_NAME, FIRMWARE_URL, REPO_LINKS, REPO_URL } from "@/lib/links";
+import { AUTHOR_NAME, CLI_URL, FIRMWARE_URL, REPO_LINKS, REPO_URL } from "@/lib/links";
 import { canonicalUrl, LAST_UPDATED, SEO } from "@/lib/seo";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -1005,6 +1005,15 @@ export default function ArchitecturePage() {
                 offer nothing to message or pay, and never count it as a person. The mark is
                 self-signed, so it changes only how the node is shown, never what it is trusted
                 with.
+              </p>
+
+              <h3 className="text-ink pt-2 text-base font-bold">Linux nodes</h3>
+              <p>
+                <TextLink href={CLI_URL}>airhop-cli</TextLink> runs Airhop's own protocol code on
+                Linux and Raspberry Pi, so a board on a shelf joins the mesh as a full node. It
+                relays and carries courier mail like an Airlink node, and unlike one it reaches the
+                internet over Nostr, so it can serve as the gateway or the bridge for the phones
+                around it. It has its own identity, a terminal chat screen and scriptable commands.
               </p>
             </Section>
 

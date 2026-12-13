@@ -1,5 +1,5 @@
 import TextLink from "@/components/ui/TextLink";
-import { BITCHAT_URL, REPO_LINKS, REPO_URL } from "@/lib/links";
+import { BITCHAT_URL, CLI_URL, REPO_LINKS, REPO_URL } from "@/lib/links";
 
 const CODE = "bg-inner text-ink rounded-[6px] px-1 py-0.5 text-[0.85em]";
 
@@ -39,6 +39,17 @@ export const FAQ_SECTIONS: FaqSection[] = [
       {
         q: "Which phones does it work on?",
         a: "Android 12.0 or later, and iPhones on iOS 17.0 or later. A handful of older Android models ship Bluetooth chips that can receive but never advertise; those phones can still join a mesh and read everything, they just will not show up in anyone else's peer list. Everything else works the same on both platforms, because the protocol itself is shared code.",
+      },
+      {
+        q: "Can I run it on a computer?",
+        a: (
+          <>
+            On Linux and Raspberry Pi, with <TextLink href={CLI_URL}>airhop-cli</TextLink>: a mesh
+            node with a terminal chat screen and scriptable commands. It joins the same mesh as the
+            phones nearby, relays and carries offline mail for them, and reaches people off the mesh
+            over Nostr. It is a node with its own identity, not a copy of your phone.
+          </>
+        ),
       },
       {
         q: "How is it different from bitchat and other apps?",

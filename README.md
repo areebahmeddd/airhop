@@ -77,6 +77,7 @@ Read the [Airhop whitepaper](https://areeb.dev/airhop-whitepaper.pdf) for the fu
 |                   | Multi-hop routing         | Messages automatically relay across nearby devices (up to 7 hops)                                                                   |
 |                   | Wi-Fi Aware               | Faster file transfers between two Android phones or two iPhones                                                                     |
 |                   | LAN mesh                  | Run the mesh over shared Wi-Fi or a phone hotspot, iPhone to Android                                                                |
+|                   | Linux nodes               | [airhop-cli](https://github.com/areebahmeddd/airhop-cli) runs the mesh on Linux and Raspberry Pi, with a terminal chat screen       |
 |                   | Relay nodes               | [Airlink](https://github.com/areebahmeddd/airlink) turns an ESP32 board into a relay that extends the mesh, with LoRa to link nodes |
 |                   | bitchat compatibility     | Airhop nodes communicate directly with bitchat on iOS and Android                                                                   |
 | 🌐 **Internet**   | Internet fallback         | DMs and channels keep flowing over Nostr relays when a user moves out of Bluetooth range                                            |

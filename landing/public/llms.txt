@@ -59,4 +59,6 @@ The site chrome and the home page are available in thirty-five languages, addres
 - [App Store](https://apps.apple.com/app/airhop/id000000000): iOS download
 - [Google Play](https://play.google.com/store/apps/details?id=org.onemindlabs.airhop): Android download
 - [Zapstore](https://zapstore.dev/apps/org.onemindlabs.airhop): Android download from the Zapstore catalog
+- [airhop-cli](https://github.com/areebahmeddd/airhop-cli): Mesh node and terminal chat client for Linux and Raspberry Pi
+- [Airlink](https://github.com/areebahmeddd/airlink): Relay firmware for ESP32 boards that extends the mesh and links nodes over LoRa
 - [bitchat](https://bitchat.free): The project Airhop is built on and stays wire-compatible with
