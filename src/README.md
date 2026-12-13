@@ -4,26 +4,26 @@ This directory contains the application source code, organized by architectural 
 
 ## Directory Layout
 
-| Directory        | Responsibility                                                                 |
-| ---------------- | ------------------------------------------------------------------------------ |
-| `app/`           | The root component and the tab state machine                                   |
-| `bridge/`        | Hand-maintained TurboModule specs, resolved through the interop layer          |
-| `core/crypto/`   | Identity, Noise XX/X, Double Ratchet, and contact exchange                     |
-| `core/encoding/` | Binary and base64 encoding helpers shared across the protocol                  |
-| `core/mesh/`     | The mesh protocol, split by concern (see below)                                |
-| `core/move/`     | Device transfer: the code, handshake and bundle, pure                          |
-| `core/nostr/`    | Nostr client, NIP-59 gift-wrap, geohash relay discovery, and presence          |
-| `core/payments/` | Cashu tokens, DLEQ, proof selection, NIP-61 events, and BIP-39 seed handling   |
-| `core/router/`   | Transport selection through `PeerRegistry` and `MessageRouter`                 |
-| `core/spam/`     | The public spam filter bitchat shares: rate buckets and repetition checks      |
-| `services/`      | Runtime services including mesh, wallet, and transfer orchestration            |
-| `features/`      | Screen-level logic that connects services to the UI                            |
-| `store/`         | Zustand state slices with MMKV persistence                                     |
-| `ui/`            | Shared components, hooks, and theme tokens                                     |
-| `platform/`      | Thin wrappers over OS APIs: permissions, haptics, OEM battery settings         |
-| `data/`          | Static application data such as relay lists, licenses, and release notes       |
-| `i18n/`          | Translation catalog, locale loading, and right-to-left layout support          |
-| `utils/`         | Side-effect-free helpers such as formatting; a few read stores, none write     |
+| Directory        | Responsibility                                                               |
+| ---------------- | ---------------------------------------------------------------------------- |
+| `app/`           | The root component and the tab state machine                                 |
+| `bridge/`        | Hand-maintained TurboModule specs, resolved through the interop layer        |
+| `core/crypto/`   | Identity, Noise XX/X, Double Ratchet, and contact exchange                   |
+| `core/encoding/` | Binary and base64 encoding helpers shared across the protocol                |
+| `core/mesh/`     | The mesh protocol, split by concern (see below)                              |
+| `core/move/`     | Device transfer: the code, handshake and bundle, pure                        |
+| `core/nostr/`    | Nostr client, NIP-59 gift-wrap, geohash relay discovery, and presence        |
+| `core/payments/` | Cashu tokens, DLEQ, proof selection, NIP-61 events, and BIP-39 seed handling |
+| `core/router/`   | Transport selection through `PeerRegistry` and `MessageRouter`               |
+| `core/spam/`     | The public spam filter bitchat shares: rate buckets and repetition checks    |
+| `services/`      | Runtime services including mesh, wallet, and transfer orchestration          |
+| `features/`      | Screen-level logic that connects services to the UI                          |
+| `store/`         | Zustand state slices with MMKV persistence                                   |
+| `ui/`            | Shared components, hooks, and theme tokens                                   |
+| `platform/`      | Thin wrappers over OS APIs: permissions, haptics, OEM battery settings       |
+| `data/`          | Static application data such as relay lists, licenses, and release notes     |
+| `i18n/`          | Translation catalog, locale loading, and right-to-left layout support        |
+| `utils/`         | Side-effect-free helpers such as formatting; a few read stores, none write   |
 
 ### `core/mesh/`
 

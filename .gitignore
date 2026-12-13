@@ -71,8 +71,8 @@ android/captures/
 # Project-specific Artifacts
 landing/node_modules/
 landing/dist/
-firmware/
 cli/
+firmware/
 
 # macOS
 .DS_Store
