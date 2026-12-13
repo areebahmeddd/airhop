@@ -120,6 +120,7 @@
     "modulePathIgnorePatterns": [
       "<rootDir>/native/arti/target/",
       "<rootDir>/.native-build/",
+      "<rootDir>/cli/",
       "<rootDir>/firmware/"
     ],
     "transformIgnorePatterns": [

@@ -161,6 +161,7 @@ module.exports = defineConfig([
       "dist/",
       "build/",
       "bitchat/",
+      "cli/",
       "firmware/",
       "landing/",
       "coverage/",
