@@ -33,7 +33,7 @@ fastlane/
 
 - **Google Play** reads nothing from the repository. Copy `android/en-US` into the Play Console by hand.
 - **Zapstore** reads `android/en-US` from GitHub on every publish.
-- **App Store** is pushed by `fastlane ios metadata` after a final release's TestFlight upload: `metadata/ios` plus `screenshots/`. What's New comes from `android/en-US/changelogs/<versionCode>.txt`, so one changelog file serves both stores.
+- **App Store** gets `metadata/ios` and `screenshots/`, pushed by `fastlane ios metadata` after a final release's TestFlight upload. What's New comes from `android/en-US/changelogs/<versionCode>.txt`, so one changelog file serves both stores.
 
 Screenshots and the Android images are rendered by `press/` on the `maintainer/press-kit` branch, not captured. After changing a panel there, run `node press/build.mjs --fastlane=./fastlane` on that branch to refresh both sets.
 
@@ -53,7 +53,7 @@ The last two digits are 99 for a final release and N for its release candidate `
 | `v1.2.3` | `1020399.txt` |
 | `v2.5.1` | `2050199.txt` |
 
-Add the file before tagging a final release. Without it the release still builds and the App Store version is still created; What's New is left blank. A release candidate needs none. `10000.txt` is v1.0.0's, numbered by an earlier scheme.
+Add the file before tagging a final release. Without it, the release still builds and the App Store version is still created, but What's New is left blank. A release candidate needs none. `10000.txt` is v1.0.0's, numbered by an earlier scheme.
 
 ## iOS Release
 
@@ -69,9 +69,12 @@ Submitting for review is done by hand in App Store Connect.
 
 ### Release Candidates
 
-`scripts/release.sh X.Y.Z-rc.N` stamps version `X.Y.Z`, with a build number ending in `N`, on a commit off main and tags it `vX.Y.Z-rc.N`; only the tag is pushed. The workflow publishes a GitHub pre-release with the signed APK, uploads the build to TestFlight and keeps the AAB as an artifact for the Play Console's closed testing track. The landing page, the in-app update check and the App Store listing stay on the last final release, and Zapstore is not published for a candidate. A fix found in testing lands on main and goes out as `rc.N+1`; the final `vX.Y.Z` is tagged from main, and installs over every candidate.
+`scripts/release.sh X.Y.Z-rc.N` stamps version `X.Y.Z`, with a build number ending in `N`, on a commit off main and tags it `vX.Y.Z-rc.N`. Only the tag is pushed. The workflow publishes a GitHub pre-release with the signed APK, uploads the build to TestFlight and keeps the AAB as an artifact for the Play Console's closed testing track. The landing page, the in-app update check and the App Store listing stay on the last final release, and Zapstore is not published for a candidate. A fix found in testing lands on main and goes out as `rc.N+1`. The final `vX.Y.Z` is tagged from main and installs over every candidate.
 
-Pre-releases stay until deleted by hand. Delete the release and keep its tag: `scripts/release.sh` numbers the next candidate from the tags, and the stores refuse a build number they have seen. A TestFlight build expires on its own after 90 days.
+Pre-releases stay until deleted by hand. A TestFlight build expires on its own after 90 days.
+
+> [!WARNING]
+> Delete a pre-release but keep its tag. `scripts/release.sh` numbers the next candidate from the tags, and the stores refuse a build number they have seen.
 
 ### Secrets
 
@@ -118,10 +121,10 @@ base64 -w0 airhop.mobileprovision
 base64 -w0 airhop-widget.mobileprovision
 ```
 
-All three expire; the portal shows the dates. Regenerate a profile whenever a capability is added to its App ID, since the profile pins the entitlement set. The group ID is also written in `ios/Airhop/Airhop.entitlements`, `ios/AirhopWidget/AirhopWidget.entitlements` and `MeshWidgetState.swift`; those three and the portal must agree, or the widget reads an empty store and shows "Open Airhop".
+All three expire, and the portal shows the dates. Regenerate a profile whenever a capability is added to its App ID, since the profile pins the entitlement set. The group ID is also written in `ios/Airhop/Airhop.entitlements`, `ios/AirhopWidget/AirhopWidget.entitlements` and `MeshWidgetState.swift`. Those three and the portal must agree, or the widget reads an empty store and shows "Open Airhop".
 
 ## Adding a Language
 
-Copy `en-US` under `android/` or `ios/` to the new locale and translate each file. Play and App Store locale codes differ; check each console.
+Copy `en-US` under `android/` or `ios/` to the new locale and translate each file. Play and App Store locale codes differ, so check each console.
 
 These files are store copy only. In-app strings live under `src/i18n/`.

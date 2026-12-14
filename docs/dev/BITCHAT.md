@@ -1,6 +1,6 @@
 # bitchat Reference
 
-How the bitchat apps work, for Airhop contributors who need to match or compare against them. Everything here describes bitchat, not Airhop: for Airhop's own design see [ARCHITECTURE.md](../spec/ARCHITECTURE.md), and for its wire constants [PROTOCOLS.md](../spec/PROTOCOLS.md). Where bitchat-ios and bitchat-android disagree on a wire detail, bitchat-ios is the source of truth.
+How the bitchat apps work, for Airhop contributors who need to match or compare against them. Everything here describes bitchat, not Airhop. For Airhop's own design see [ARCHITECTURE.md](../spec/ARCHITECTURE.md), and for its wire constants [PROTOCOLS.md](../spec/PROTOCOLS.md). Where bitchat-ios and bitchat-android disagree on a wire detail, bitchat-ios is the source of truth.
 
 **Checked against:** bitchat-ios 2.2.0 and bitchat-android 2.2.0  
 **Scope:** bitchat-ios, bitchat-android, and the georelays toolchain  
@@ -36,7 +36,7 @@ bitchat is a **decentralized, peer-to-peer messaging application** designed for 
 - **No accounts.** Identity is a cryptographic key pair stored in the device Keychain; nothing registers anywhere.
 - **No central server.** There is no bitchat server. Messages travel device-to-device.
 - **Stable, not anonymous, peer IDs.** A peer's 8-byte ID is derived from its Noise static key, so it stays the same until a panic wipe replaces the identity. The whitepaper lists a rotating on-air identity as future work.
-- **Erasable by design.** bitchat-ios keeps conversation history on disk, encrypted, and can be set to keep it in memory only; bitchat-android keeps conversation timelines in memory. Everything the store-and-forward stack persists is sealed ciphertext or already-public broadcast traffic, and all of it is erased by the panic wipe (triple-tap the logo). Accepted images and voice notes are the exception: they are written to disk unsealed, under the platform's data protection and a storage quota.
+- **Erasable by design.** bitchat-ios keeps conversation history on disk, encrypted, and can be set to keep it in memory only. bitchat-android keeps conversation timelines in memory. Everything the store-and-forward stack persists is sealed ciphertext or already-public broadcast traffic, and all of it is erased by the panic wipe (triple-tap the logo). Accepted images and voice notes are the exception: they are written to disk unsealed, under the platform's data protection and a storage quota.
 - **Censorship resistance.** Because there is no infrastructure to take down, the network cannot be "turned off."
 - **Emergency use.** Works in protests, natural disasters, remote areas: any situation where internet infrastructure has failed.
 
@@ -115,10 +115,10 @@ Every BLE packet is a compact binary structure:
 
 - **Version 2** packets may carry an explicit **source route** (array of peer ID hops).
 - **Signatures** (Ed25519) exclude the TTL byte so relays can decrement it without invalidating them.
-- Only Noise packets (`noiseHandshake`, `noiseEncrypted`) are **padded** on the air, so a ciphertext's length does not reveal its plaintext's. bitchat-ios pads them with PKCS#7 to the smallest multiple of 256 bytes up to 2,048, with no headroom; bitchat-android pads to 256, 512, 1,024 or 2,048 bytes with 16 bytes of headroom. Every other type goes out at its natural size.
+- Only Noise packets (`noiseHandshake`, `noiseEncrypted`) are **padded** on the air, so a ciphertext's length does not reveal its plaintext's. bitchat-ios pads them with PKCS#7 to the smallest multiple of 256 bytes up to 2,048, with no headroom. bitchat-android pads to 256, 512, 1,024 or 2,048 bytes with 16 bytes of headroom. Every other type goes out at its natural size.
 - The **signing preimage** is padded on both platforms by the second rule (256, 512, 1,024 or 2,048 with 16 bytes of headroom), whatever the wire rule. bitchat-ios also accepts a signature over the 256-byte stride, which two of its own earlier releases signed.
 - **Raw [DEFLATE](https://datatracker.ietf.org/doc/html/rfc1951) compression** is applied to message payloads before they are sent (`COMPRESSION_ZLIB` on bitchat-ios, `Deflater` in raw, headerless mode on bitchat-android).
-- **Receivers cap each packet's decoded payload by type**, compressed or not: about 1.13 MiB for `fileTransfer` and `noiseEncrypted` (10 MiB on bitchat-android), 128 KiB for messages and groups, 64 KiB for courier and carrier envelopes, 8 KiB for `requestSync`, 1,280 bytes for a fragment and 4 KiB for other control types. A declared expansion above 1032:1 is rejected, and on bitchat-ios one above 32:1 for `fileTransfer` and `noiseEncrypted`, whose encoder leaves those uncompressed rather than exceed it. bitchat-android caps every type at 1032:1 and compresses a file past 32:1.
+- **Receivers cap each packet's decoded payload by type**, compressed or not: about 1.13 MiB for `fileTransfer` and `noiseEncrypted` (10 MiB on bitchat-android), 128 KiB for messages and groups, 64 KiB for courier and carrier envelopes, 8 KiB for `requestSync`, 1,280 bytes for a fragment and 4 KiB for other control types. A declared expansion above 1032:1 is rejected. bitchat-ios also rejects one above 32:1 for `fileTransfer` and `noiseEncrypted`, and its encoder leaves those types uncompressed rather than exceed it. bitchat-android caps every type at 1032:1 and compresses a file past 32:1.
 
 ### 3.3 Controlled Flood Routing
 
@@ -294,7 +294,7 @@ For offline courier envelopes, the **Noise X** (one-way) pattern is used:
 
 ### 5.5 One-Time Prekeys (bitchat-ios)
 
-bitchat-ios gossips signed one-time prekey bundles in their own sync round, and seals courier mail to an assigned prekey when it holds the recipient's verified bundle, falling back to the static key otherwise. It trusts a bundle only under a signing key its owner proved inside a Noise session (`0x21`), never an announce's: until then the bundle is held, and neither stored nor relayed. It refuses one dated more than 5 min ahead or older than 7 days, and keys each stored bundle to the signing key that verified it. bitchat-android has no prekey packet type.
+bitchat-ios gossips signed one-time prekey bundles in their own sync round, and seals courier mail to an assigned prekey when it holds the recipient's verified bundle, falling back to the static key otherwise. It trusts a bundle only under a signing key its owner proved inside a Noise session (`0x21`), never an announce's. Until then the bundle is held, neither stored nor relayed. It refuses one dated more than 5 min ahead or older than 7 days, and keys each stored bundle to the signing key that verified it. bitchat-android has no prekey packet type.
 
 ### 5.6 Android Crypto
 
@@ -377,13 +377,13 @@ The `MessageRouter` selects transport in this order:
 
 1. **BLE first**: if peer is reachable and a Noise session can deliver promptly.
 2. **Nostr fallback**: if the peer has a Nostr route, learned from the favorite notice, Noise `0x22` or a group's member map. On bitchat-ios a DM that went over the mesh also goes over Nostr when no `DELIVERED` arrives within 4 s.
-3. **Courier + Bridge**: if neither can deliver: seal into courier envelope for physical carry **and** deposit on Nostr relay.
+3. **Courier + Bridge**: if neither can deliver, seal into a courier envelope for physical carry **and** deposit on a Nostr relay.
 
 `canDeliverPromptly()` on a transport checks active connection state plus Noise session establishment, not just BLE reachability.
 
 ### 7.3 Group / Channel Chats
 
-bitchat-ios has one public mesh room (`#mesh`) plus the location channels, and IRC-style commands: `/m` (`/msg`), `/w` (`/who`), `/clear`, `/hug`, `/slap`, `/block`, `/unblock`, `/group`, `/ping`, `/trace`, `/pay`, `/drop` and `/help`. There are no named or password-protected channels. Private groups (`/group`) are sealed to their members and run over the mesh and Nostr. A creator can name co-admins, a roster holds up to 64 members, a member that sees a post from an epoch it holds no key for asks an admin for the current state (a `BCKS1` request inside Noise `0x07`), and photos ride as encrypted Blossom media.
+bitchat-ios has one public mesh room (`#mesh`) plus the location channels, and IRC-style commands: `/m` (`/msg`), `/w` (`/who`), `/clear`, `/hug`, `/slap`, `/block`, `/unblock`, `/group`, `/ping`, `/trace`, `/pay`, `/drop` and `/help`. There are no named or password-protected channels. Private groups (`/group`) are sealed to their members and run over the mesh and Nostr. A creator can name co-admins, and a roster holds up to 64 members. A member that sees a post from an epoch it holds no key for asks an admin for the current state (a `BCKS1` request inside Noise `0x07`). Photos ride as encrypted Blossom media.
 
 bitchat-ios also has a bulletin board (packet type `0x23`): signed posts that persist until an author-chosen expiry (1 h, 6 h, 24 h, 7 days or permanent) and spread by gossip sync. An `urgent` tag on a received location note is ignored. It is not in the bitchat-android type registry.
 
@@ -600,7 +600,7 @@ A separate `wear/` module holds the Wear OS companion.
 
 ### 11.1 What It Is
 
-The `georelays` repository is a **standalone toolchain** for discovering, filtering, and geolocating Nostr relays. It is not part of the app; it is infrastructure that produces the `nostr_relays.csv` dataset that the apps consume.
+The `georelays` repository is a **standalone toolchain** for discovering, filtering, and geolocating Nostr relays. It is not part of the app but infrastructure that produces the `nostr_relays.csv` dataset that the apps consume.
 
 ### 11.2 Pipeline
 
@@ -647,7 +647,7 @@ The iOS `GeoRelayDirectory` class:
 
 ## 12. Cross-Platform Protocol Compatibility
 
-bitchat-android shares bitchat-ios's header layout, framing and core packet types, and implements a subset of the types: its `MessageType` enum carries `0x01` to `0x03`, `0x10`, `0x11`, `0x20` to `0x22` and `0x29`. Everything else is bitchat-ios only: `0x04` courier envelope, `0x23` board post, `0x24` prekey bundle, `0x25` group message, `0x26`/`0x27` ping and pong, `0x28` gateway carrier, and the allocated `0x2C` (`announceV2`). bitchat-android ignores those as unknown types. Key shared elements:
+bitchat-android shares bitchat-ios's header layout, framing and core packet types, but implements only a subset of the types. Its `MessageType` enum carries `0x01` to `0x03`, `0x10`, `0x11`, `0x20` to `0x22` and `0x29`. Everything else is bitchat-ios only: `0x04` courier envelope, `0x23` board post, `0x24` prekey bundle, `0x25` group message, `0x26`/`0x27` ping and pong, `0x28` gateway carrier, and the allocated `0x2C` (`announceV2`). bitchat-android ignores those as unknown types. Key shared elements:
 
 | Element                    | Value                                                                                                |
 | -------------------------- | ---------------------------------------------------------------------------------------------------- |

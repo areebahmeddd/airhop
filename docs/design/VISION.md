@@ -1,5 +1,6 @@
 # Airhop: Vision & Principles
 
+> [!IMPORTANT]
 > Read this first. Everything else in `docs/` follows from it.
 
 ## What Is Airhop
@@ -66,7 +67,7 @@ What each feature is for, and when someone would reach for it.
 - End-to-end encryption. Live sessions use Noise XX. Nobody in the middle, including relaying phones, can read a private message.
 - Forward secrecy. Double Ratchet for live chats, and single-use prekeys for mail left with a courier and for messages over the internet between Airhop phones, so an old message stays protected even if a key leaks later.
 - Transfer to a new phone. The new phone shows a code, the old one scans it, and your name, contacts, chats and wallet move across over Wi-Fi or a hotspot. Contacts notice nothing, and the old phone erases itself, so the identity is moved, never copied.
-- Panic wipe. The panic button on the You tab, triple-tapped to skip the confirmation, and every key, message, group, notice and prekey is gone in under a second.
+- Panic wipe. Press the panic button on the You tab (triple-tap it to skip the confirmation) and every key, message, group, notice and prekey is gone in under a second.
 
 ### Networking
 

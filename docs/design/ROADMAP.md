@@ -14,7 +14,7 @@ What Airhop adds to bitchat, what each version sets out to do, and the risks the
 
 **bitchat:** Bluetooth only in practice, around 18 KiB/s, with no way to use an ordinary Wi-Fi network.
 
-**Airhop:** Two transports beside Bluetooth, picked per link, with Bluetooth as the fallback. Wi-Fi Aware is the fast path between two Androids or two iPhones; Apple requires a paired data path Android cannot complete, so it never crosses platforms. LAN closes that gap with mDNS discovery and TCP links. It is off by default, since announcing yourself on a network is visible to everyone on it.
+**Airhop:** Two transports beside Bluetooth, picked per link, with Bluetooth as the fallback. Wi-Fi Aware is the fast path between two Androids or two iPhones. Apple requires a paired data path Android cannot complete, so it never crosses platforms. LAN closes that gap with mDNS discovery and TCP links. It is off by default, since announcing yourself on a network is visible to everyone on it.
 
 ### Gap 3: Per-Message Forward Secrecy
 
@@ -141,9 +141,9 @@ The iOS app already runs on Apple silicon Macs with CoreBluetooth unchanged, so 
 Every DM key comes from X25519, which a large enough quantum computer would break. The exposure is traffic recorded now and opened later: a live DM sniffed over Bluetooth, and, kept far longer, a courier drop or an internet DM sitting on a relay. Signal answered this with [PQXDH](https://signal.org/docs/specifications/pqxdh/), which pairs X25519 with the post-quantum [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), so an attacker has to break both. Airhop follows it between Airhop phones, announced by a capability bit in the authenticated peer state, so a session with a bitchat phone is unchanged:
 
 - **Live DMs.** An ML-KEM-768 exchange inside the established Noise session, its secret mixed into the Double Ratchet seed. Running it after the handshake rather than in it keeps the Noise XX bytes bitchat speaks exactly as they are. It costs about 2.2 KiB, five BLE fragments, once per session.
-- **Mail.** An ML-KEM prekey beside each X25519 one, as PQXDH does, so a courier envelope or an internet DM sealed to it holds too. Internet DM prekeys already travel inside the Noise session; courier bundles are bitchat-ios's format and flood in the clear, so they need an Airhop-only form. Each ML-KEM key is 1,184 bytes, and each envelope grows by 1,088.
+- **Mail.** An ML-KEM prekey beside each X25519 one, as PQXDH does, so a courier envelope or an internet DM sealed to it holds too. Internet DM prekeys already travel inside the Noise session. Courier bundles are bitchat-ios's format and flood in the clear, so they need an Airhop-only form. Each ML-KEM key is 1,184 bytes, and each envelope grows by 1,088.
 
-Out of scope: signatures, since a forged Ed25519 signature needs a quantum computer at the moment of forging and recorded traffic gives it nothing, and Signal's Triple Ratchet ([SPQR](https://signal.org/blog/spqr/)), which keeps adding ML-KEM secrets as a conversation runs at a cost in bytes on every message.
+**Out of scope:** signatures and Signal's Triple Ratchet. Signatures stay as they are, since a forged Ed25519 signature needs a quantum computer at the moment of forging, and recorded traffic gives it nothing. The Triple Ratchet ([SPQR](https://signal.org/blog/spqr/)) keeps adding ML-KEM secrets as a conversation runs, at a cost in bytes on every message.
 
 - [ ] ML-KEM-768 through [`@noble/post-quantum`](https://github.com/paulmillr/noble-post-quantum), added to the crypto allow-list in [AGENTS.md](../../AGENTS.md)
 - [ ] Live DMs, gated on the new capability bit
@@ -213,13 +213,13 @@ Airhop cannot be recommended for high-risk use until someone outside the project
 
 - **Probability:** Medium. OEM BLE stacks differ, and many OEM battery managers kill background apps.
 - **Impact:** Dual-role GATT or the background mesh fails on some devices.
-- **Mitigation:** The foreground service holds the process; the battery optimization flow flags the OEM skins known to kill background apps and deep-links to the right setting where one exists. Field reports from the Samsung testers drive the Wi-Fi Aware and BLE quirk handling. Device checks stay manual, since the simulation models the OS contract rather than the silicon.
+- **Mitigation:** The foreground service holds the process. The battery optimization flow flags the OEM skins known to kill background apps and deep-links to the right setting where one exists. Field reports from the Samsung testers drive the Wi-Fi Aware and BLE quirk handling. Device checks stay manual, since the simulation models the OS contract rather than the silicon.
 
 ### Risk 3: Crypto Cost on Old Phones
 
 - **Probability:** Medium. X25519 is well under a millisecond on a current phone and can be ten times slower on a budget one from 2019.
 - **Impact:** A burst of handshakes blocks the JS thread, which also runs the UI.
-- **Mitigation:** Sessions are cached, so the X25519 cost is paid per handshake rather than per message, and inbound handshakes are rate limited (10 a minute per claimed peer, 30 first messages a minute in total). Crypto still runs on the JS thread; moving it off is open, and is measured in the v2.0.0 low-end profiling.
+- **Mitigation:** Sessions are cached, so the X25519 cost is paid per handshake rather than per message, and inbound handshakes are rate limited (10 a minute per claimed peer, 30 first messages a minute in total). Crypto still runs on the JS thread. Moving it off is open, and is measured in the v2.0.0 low-end profiling.
 
 ### Risk 4: Drift From bitchat
 

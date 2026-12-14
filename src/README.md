@@ -45,7 +45,7 @@ The mesh protocol is the largest subsystem, so it is grouped by concern rather t
 
 ### Module Specifiers
 
-One rule: a specifier that leaves its top-level layer is written as a path alias; a specifier that stays inside the layer stays relative.
+A specifier that leaves its top-level layer is written as a path alias. A specifier that stays inside the layer stays relative.
 
 ```ts
 import { encodePacket } from "@core/mesh/wire/packet-codec"; // crossing layers
@@ -97,8 +97,8 @@ Every suite runs in the Node environment the jest config names (`__tests__/harne
 
 The test suite follows four principles:
 
-- **Never depend on the system clock.** A suite opts in to fake timers, and pins the clock with `setSystemTime`, wherever time matters, and anything requiring a timestamp receives it from the harness. This avoids failures that only appear on slower CI machines.
-- **Always seed randomness.** Every simulation scenario takes a seed that fixes its schedule: the radio's faults and timings, the app's own jitter and the wall clock, so a failure re-runs on the same interleaving. Keys, nonces and handshake ephemerals stay truly random, so the ciphertext differs between runs.
+- **Never depend on the system clock.** Wherever time matters, a suite opts in to fake timers and pins the clock with `setSystemTime`. Anything requiring a timestamp receives it from the harness. This avoids failures that only appear on slower CI machines.
+- **Always seed randomness.** Every simulation scenario takes a seed that fixes its schedule (the radio's faults and timings, the app's own jitter and the wall clock), so a failure re-runs on the same interleaving. Keys, nonces and handshake ephemerals stay truly random, so the ciphertext differs between runs.
 - **Assert invariants instead of execution order.** Distributed systems rarely have a single valid message sequence. Tests verify properties that must always hold regardless of scheduling.
 - **Every bug fix gets a negative control.** Before trusting a new test, revert the fix and confirm the test fails. A test that passes with and without the change provides no confidence.
 

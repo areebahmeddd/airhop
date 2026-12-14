@@ -2,14 +2,14 @@
 
 <!-- What changed and why. Link the issue it closes: Fixes #123 -->
 
-## Type of change
+## Type of Change
 
 - [ ] Bug fix
 - [ ] New feature
 - [ ] Breaking change (wire protocol or stored data)
 - [ ] Documentation
 
-## Tested on
+## Tested On
 
 <!-- BLE mesh does not run in a simulator. Say what you tested this on. -->
 

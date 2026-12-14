@@ -194,11 +194,12 @@ npm install
 5. Run `bundle install` from the project root to get the CocoaPods version `Gemfile.lock` pins, then `bundle exec pod install --project-directory=ios`
 6. Launch an **iPhone 16 Pro** simulator from the device dropdown, then run `npm run ios`
 
-> The first `npm run ios` builds the native app from scratch and can take several minutes. Later runs are much faster.
+The first `npm run ios` builds the native app from scratch and can take several minutes. Later runs are much faster.
 
+> [!IMPORTANT]
 > Requires a physical iPhone for BLE mesh testing (the iOS Simulator does not support Bluetooth) and supports iOS 17.0 or later.
 
-> Changing a native dependency also changes `ios/Podfile.lock`, which pins exact pod versions. Regenerate it with `bundle exec pod install --project-directory=ios` in the same commit.
+Changing a native dependency also changes `ios/Podfile.lock`, which pins exact pod versions. Regenerate it with `bundle exec pod install --project-directory=ios` in the same commit.
 
 If a build fails after changing dependencies, clear the Xcode and CocoaPods caches before trying again:
 
@@ -223,11 +224,12 @@ npm run ios
 8. Click **Create Device**, choose a **Pixel 9 Pro** profile, select one of the API levels just installed, then click **Finish**
 9. Launch the emulator from the device list, then run `npm run android`
 
-> The first `npm run android` builds the native app from scratch and can take several minutes. Later runs are much faster.
+The first `npm run android` builds the native app from scratch and can take several minutes. Later runs are much faster.
 
+> [!IMPORTANT]
 > Requires a physical Android device for BLE mesh testing (the Android Emulator does not support Bluetooth) and supports Android 12.0 (API 31) or later.
 
-> Changing a native dependency also changes `android/app/gradle.lockfile`, which pins exact versions. Regenerate it in the same commit.
+Changing a native dependency also changes `android/app/gradle.lockfile`, which pins exact versions. Regenerate it in the same commit.
 
 If a build fails after changing dependencies, clear the Gradle caches before trying again:
 

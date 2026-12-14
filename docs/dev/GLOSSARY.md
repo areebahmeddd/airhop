@@ -1,6 +1,6 @@
 # Airhop: Glossary
 
-Short definitions of the terms used across the docs and the code, for anyone reading them for the first time. Each entry says what the term means and where Airhop uses it; the behavior itself is specified in [ARCHITECTURE.md](../spec/ARCHITECTURE.md) and the constants in [PROTOCOLS.md](../spec/PROTOCOLS.md). For how bitchat does the same things, see [BITCHAT.md](BITCHAT.md).
+Short definitions of the terms used across the docs and the code, for anyone reading them for the first time. Each entry says what the term means and where Airhop uses it. The behavior itself is specified in [ARCHITECTURE.md](../spec/ARCHITECTURE.md) and the constants in [PROTOCOLS.md](../spec/PROTOCOLS.md). For how bitchat does the same things, see [BITCHAT.md](BITCHAT.md).
 
 ## Airhop and bitchat Terms
 
@@ -16,7 +16,7 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 **Location channel**: A public room scoped to a geohash cell and carried over Nostr, from `#region` down to `#block`.
 
-**One-time prekey**: A single-use X25519 key a phone hands out in advance, signed. Courier prekeys go in a bundle (packet type `0x24`) flooded over the mesh, and a courier envelope is sealed to one; internet DM prekeys go privately to one contact, with a weekly last-resort key beside them, and a DM over Nostr between Airhop phones is sealed to one. Either way a message stays safe if the recipient's long-term key leaks later.
+**One-time prekey**: A single-use X25519 key a phone hands out in advance, signed. Courier prekeys go in a bundle (packet type `0x24`) flooded over the mesh, and a courier envelope is sealed to one. Internet DM prekeys go privately to one contact, with a weekly last-resort key beside them, and a DM over Nostr between Airhop phones is sealed to one. Either way a message stays safe if the recipient's long-term key leaks later.
 
 **Peer ID**: A phone's 8-byte mesh address, `hex(SHA-256(noiseStaticPubKey)).slice(0, 16)`. It stays the same until a panic wipe replaces the identity.
 
@@ -28,7 +28,7 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 **[Double Ratchet](https://signal.org/docs/specifications/doubleratchet/)**: Signal's per-message key agreement, which gives each message its own key so one leaked key exposes no other message. Airhop runs it on live DMs between two Airhop phones, seeded from and bound to their Noise session. Courier mail and internet DMs get their forward secrecy from one-time prekeys instead.
 
-**[Ed25519](https://ed25519.cr.yp.to/)**: An elliptic curve signature scheme. Packets are signed with the sender's Ed25519 key, apart from Noise traffic, fragments, ping and pong, and carriers, and a signature is verified before a packet is displayed or acted on; announces, public messages, `LEAVE`, files, board posts, and voice and video frames are also verified before they are relayed.
+**[Ed25519](https://ed25519.cr.yp.to/)**: An elliptic curve signature scheme. Packets are signed with the sender's Ed25519 key, apart from Noise traffic, fragments, ping and pong, and carriers. A signature is verified before a packet is displayed or acted on. Announces, public messages, `LEAVE`, files, board posts, and voice and video frames are also verified before they are relayed.
 
 **[HKDF](https://datatracker.ietf.org/doc/html/rfc5869)**: HMAC-based Key Derivation Function. Derives keys from Diffie-Hellman outputs inside Noise, the Double Ratchet and the Nostr DM construction.
 
@@ -52,7 +52,7 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 **GCS (Golomb-Coded Set)**: A compact probabilistic set of hashes, smaller than a Bloom filter. Gossip sync uses one so two peers can see which packets each holds and exchange only what is missing. See [Golomb coding](https://en.wikipedia.org/wiki/Golomb_coding).
 
-**LAN transport**: Airhop's mesh over a shared Wi-Fi network or hotspot, found by mDNS, or by a direct dial between phones already in a session where mDNS is filtered, and carried over TCP. It carries the same packets as Bluetooth and works between an iPhone and an Android. Off by default.
+**LAN transport**: Airhop's mesh over a shared Wi-Fi network or hotspot, carried over TCP. Phones find each other by mDNS or, where mDNS is filtered, by a direct dial between phones already in a session. It carries the same packets as Bluetooth and works between an iPhone and an Android. Off by default.
 
 **[LRU (Least Recently Used)](https://en.wikipedia.org/wiki/Cache_replacement_policies#LRU)**: An eviction policy that drops the least recently used entry when a cache is full. The packet deduplication seen-set uses it (1,000 entries, 5 minutes).
 
@@ -100,7 +100,7 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 ## Tools and Libraries
 
-**[AAC (Advanced Audio Coding)](https://en.wikipedia.org/wiki/Advanced_Audio_Coding)**: Lossy audio compression. Push-to-talk and voice notes are both AAC-LC at 16 kHz mono and 16 kbps: push-to-talk is sent live as `VOICE_FRAME` (`0x29`) bursts, a voice note as a file once recorded.
+**[AAC (Advanced Audio Coding)](https://en.wikipedia.org/wiki/Advanced_Audio_Coding)**: Lossy audio compression. Push-to-talk and voice notes are both AAC-LC at 16 kHz mono and 16 kbps. Push-to-talk is sent live as `VOICE_FRAME` (`0x29`) bursts, and a voice note as a file once recorded.
 
 **[Arti](https://gitlab.torproject.org/tpo/core/arti)**: The Tor Project's Rust Tor client. Airhop embeds it on both platforms, as an xcframework on iOS and a JNI library on Android. Off by default; when on, it runs a SOCKS5 listener on loopback that every relay connection is dialed through.
 
@@ -118,6 +118,6 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 **Locale**: A language plus its formatting conventions. In Airhop a locale is a TypeScript module compiled into the bundle rather than fetched.
 
-**LTR / RTL**: Left-to-right and right-to-left layout. `I18nManager` sets the direction once per process, so switching between them applies on the next launch; layout uses logical properties (start and end) rather than left and right.
+**LTR / RTL**: Left-to-right and right-to-left layout. `I18nManager` sets the direction once per process, so switching between them applies on the next launch. Layout uses logical properties (start and end) rather than left and right.
 
 **Translation key**: The identifier a string is looked up by (`chat.dm.clear`). Code holds keys, never sentences; `TranslationKey` is derived from the English catalog, so an unknown key is a compile error.

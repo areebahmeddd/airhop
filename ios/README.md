@@ -1,6 +1,6 @@
 # iOS
 
-The Swift half of the native boundary. Every module here is a thin I/O driver that hands raw bytes to TypeScript and takes raw bytes back; protocol logic, routing and crypto live in `src/core/`.
+The Swift half of the native boundary. Every module here is a thin I/O driver that hands raw bytes to TypeScript and takes raw bytes back. Protocol logic, routing and crypto live in `src/core/`.
 
 ## Directory Layout
 
@@ -36,7 +36,7 @@ Elsewhere:
 | `Podfile`, `Podfile.lock` | React Native and Expo pods; the lock is checked in CI    |
 | `Package.swift`, `Tests/` | The Swift test harness, see below                        |
 
-Both frameworks are pinned by hash; see `native/README.md` for rebuilding them.
+Both frameworks are pinned by hash. `native/README.md` covers rebuilding them.
 
 ## Building
 
@@ -48,7 +48,7 @@ bundle exec pod install --project-directory=ios
 npm run ios                                     # debug build onto a device or simulator
 ```
 
-Run these from the project root. Pod versions come from `node_modules`, so a dependency change regenerates `Podfile.lock`; CI fails on a stale one, and on one written by any CocoaPods other than the pinned version.
+Run these from the project root. Pod versions come from `node_modules`, so a dependency change regenerates `Podfile.lock`. CI fails on a stale lock, and on one written by any CocoaPods other than the pinned version.
 
 ## Tests
 
@@ -71,4 +71,4 @@ git diff --exit-code -- .    # what CI checks: the formatter changed nothing
 
 ## Logging
 
-The unified log redacts interpolated values in a release build. Mark `privacy: .public` only what cannot identify a peer, device or key; the categories in `AirhopLog` are what `AirhopAppModule` reads back for the diagnostics export.
+The unified log redacts interpolated values in a release build. Mark `privacy: .public` only what cannot identify a peer, device or key. The categories in `AirhopLog` are what `AirhopAppModule` reads back for the diagnostics export.

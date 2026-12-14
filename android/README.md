@@ -1,6 +1,6 @@
 # Android
 
-The Kotlin half of the native boundary. Every module here is a thin I/O driver that hands raw bytes to TypeScript and takes raw bytes back; protocol logic, routing and crypto live in `src/core/`.
+The Kotlin half of the native boundary. Every module here is a thin I/O driver that hands raw bytes to TypeScript and takes raw bytes back. Protocol logic, routing and crypto live in `src/core/`.
 
 ## Directory Layout
 
@@ -29,7 +29,7 @@ Elsewhere under `app/`:
 | `src/main/jniLibs/` | The embedded Tor client, built by `native/arti/`      |
 | `gradle.lockfile`   | Every resolved dependency, checked in CI              |
 
-Both binaries are pinned by hash; see `native/README.md` for rebuilding them.
+Both binaries are pinned by hash. `native/README.md` covers rebuilding them.
 
 ## Building
 
@@ -41,6 +41,7 @@ cd android && ./gradlew assembleRelease
 Adding or bumping a dependency changes what Gradle resolves. Regenerate the lock in the same commit:
 
 ```sh
+# from android/
 ./gradlew dependencies --write-locks
 ./gradlew :app:dependencies --write-locks
 ```

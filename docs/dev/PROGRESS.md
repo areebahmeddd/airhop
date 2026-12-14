@@ -1,6 +1,6 @@
 # Airhop: Build Progress
 
-Where the build stands: what exists, how it is verified, and which gaps are accepted. Read it before starting work. It is updated when a milestone completes, a blocker appears or a decision is made. What comes next, and when, is in [ROADMAP.md](../design/ROADMAP.md); what each release contained is in [CHANGELOG.md](CHANGELOG.md).
+Where the build stands: what exists, how it is verified, and which gaps are accepted. Read it before starting work. It is updated when a milestone completes, a blocker appears or a decision is made. What comes next, and when, is in [ROADMAP.md](../design/ROADMAP.md), and what each release contained is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Current Version: v1.0.0
 
@@ -52,7 +52,7 @@ Each simulated phone is a fully isolated copy of the app driven through a modele
 
 **Known gaps, accepted:**
 
-- More than 1,000 lost Double Ratchet messages in one chain (`MAX_SKIP`) leave a pair out of step until a restart, a `LEAVE` or the daily rekey, which seeds a fresh ratchet. A ratchet message arrives inside its authenticated session, so healing on the error at once would be safe; it is left to the rekey, since that many losses in a row is rare.
+- More than 1,000 lost Double Ratchet messages in one chain (`MAX_SKIP`) leave a pair out of step until a restart, a `LEAVE` or the daily rekey, which seeds a fresh ratchet. A ratchet message arrives inside its authenticated session, so healing on the error at once would be safe. It is left to the rekey, since that many losses in a row is rare.
 - The app-switcher snapshot cover needs Android API 33, leaving API 31 and 32 exposed ([ARCHITECTURE.md](../spec/ARCHITECTURE.md#countermeasures)).
 - A screenshot in a private chat is not announced on Android 13 alone, where detecting one needs a media read permission Airhop does not hold ([ARCHITECTURE.md](../spec/ARCHITECTURE.md#countermeasures)).
 - Posting in a location channel links the cell to this identity: a post carries the display name, and an in-place post also goes over Bluetooth under the mesh key ([ARCHITECTURE.md](../spec/ARCHITECTURE.md#key-pair)).
@@ -95,7 +95,7 @@ What exists, grouped by the milestone that opened each area; later work in an ar
 - [x] Geo-relays: Haversine nearest relays from the bundled CSV; the channel info sheet lists the relays carrying a cell and marks the ones the user added
 - [x] Geohash presence: kind 20001 heartbeats every 40 to 80 s, never finer than precision 5
 - [x] Nostr courier drops (kind 1401, NIP-40 expiry)
-- [x] Arti embedded on both platforms from one Rust crate behind `AirhopTorModule`: lifecycle, real bootstrap progress, dormancy, per-destination circuit isolation, and a SOCKS5 listener on 39050. Android installs the proxy into React Native's OkHttp client so `fetch` is covered too; iOS routes only WebSockets through Arti, so with Tor on it refuses the update check, and mint calls unless the clear-net setting allows them, rather than send them in the clear
+- [x] Arti embedded on both platforms from one Rust crate behind `AirhopTorModule`: lifecycle, real bootstrap progress, dormancy, per-destination circuit isolation, and a SOCKS5 listener on 39050. Android installs the proxy into React Native's OkHttp client so `fetch` is covered too. iOS routes only WebSockets through Arti, so with Tor on it refuses the update check, and mint calls unless the clear-net setting allows them, rather than send them in the clear
 - [x] Bridges and pluggable transports: obfs4, Snowflake and WebTunnel compiled in, reached over loopback because iOS forbids the child processes Arti would otherwise manage. Built-in bridge lines are synced from the Tor Project; off by default
 - [x] Reproducible native builds: the Android container build pins Rust, the NDK and a Debian snapshot, and the Apple build produces the xcframework; both verify exported symbols, and Android also verifies 16 KiB page alignment and that no build-machine path survived ([native/README.md](../../native/README.md))
 - [x] Tor routing: the single toggle and startup choke point. Every relay connection is dialed through the proxy, so Tor fails closed
@@ -115,7 +115,7 @@ What exists, grouped by the milestone that opened each area; later work in an ar
 
 - [x] Wi-Fi Aware on both platforms: Apple's `WiFiAware` framework on iOS, `WifiAwareManager` on Android, on by default
 - [x] `AirhopLANModule`: mDNS discovery plus TCP links (`NWListener` / `NWBrowser`, `NsdManager`), carrying the same packets the radio carries, and a direct dial at the address a session peer hands over (`0x56`) where the network filters mDNS
-- [x] Disappearing messages per mesh chat, shared between Airhop phones: each message keeps the timer it was sent with, counted from sending or from first being read, changed by either side with a row in both threads when the duration changes; local with bitchat peers, and rooms and location chats follow the default on this phone
+- [x] Disappearing messages per mesh chat, shared between Airhop phones. Each message keeps the timer it was sent with, counted from sending or from first being read. Either side can change the duration, which adds a row to both threads. The timer stays local with bitchat peers, and rooms and location chats follow the default on this phone
 - [x] LAN link lifecycle, registered beside BLE and Wi-Fi Aware, off by default
 - [x] LAN dial ring capping each phone at 8 links
 - [x] Video and any other allowed file type shared as attachments, played inline. A video is trimmed to the part chosen on the caption sheet, at most a minute, and shrunk first in one native pass, to bitchat's 100 KiB clip budget wherever a bitchat phone may receive it and to the 1 MiB ceiling for another Airhop phone

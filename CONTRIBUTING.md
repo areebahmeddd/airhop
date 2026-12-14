@@ -14,7 +14,7 @@ Read these before writing code:
 4. [`docs/dev/PROGRESS.md`](docs/dev/PROGRESS.md): what exists, how it is verified, and the accepted gaps
 5. [`AGENTS.md`](AGENTS.md): the rules, and where each part of the code lives
 
-If your change touches one subsystem, also read its skill in [`.github/skills/`](.github/skills/); `AGENTS.md` lists which covers what.
+If your change touches one subsystem, also read its skill in [`.github/skills/`](.github/skills/). `AGENTS.md` lists which skill covers what.
 
 ## 2. Set Up
 
@@ -51,7 +51,7 @@ Where the tests live and how to run them:
 | iOS (Swift)                | [`ios/README.md`](ios/README.md), "Tests"         |
 | Tor client (Rust)          | [`native/README.md`](native/README.md), "Tests"   |
 
-Each native README also gives its formatter. CI checks Kotlin with ktfmt and Swift with swift-format; Rust is formatted and linted with `cargo fmt` and `cargo clippy` on a host toolchain before you commit.
+Each native README also gives its formatter. CI checks Kotlin with ktfmt and Swift with swift-format. Rust is formatted and linted with `cargo fmt` and `cargo clippy` on a host toolchain before you commit.
 
 ## 5. Review Agents
 
@@ -67,7 +67,7 @@ Signed-off-by: Your Name <your@email.com>
 
 It certifies that you agree to the [Developer Certificate of Origin](https://developercertificate.org): that you wrote the contribution or have the right to submit it under this project's license.
 
-## 7. PR Checklist
+## 7. Pull Request Checklist
 
 Before opening any pull request:
 

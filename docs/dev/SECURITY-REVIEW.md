@@ -34,7 +34,7 @@
 
 **Threat model.** Anyone in radio range can transmit anything: forge any plaintext header field, replay captured packets, mint unlimited identities, and drop or alter what passes through them. They cannot break Ed25519, X25519, ChaCha20-Poly1305, or SHA-256 preimage resistance.
 
-**Ground rules for every fix.** bitchat-ios wire compatibility holds; Airhop-only payloads (the ratchet, the in-session Nostr key, geo contact cards, private channels, device transfer) may change. Existing helpers and installed libraries come first, and a defect upstream gets an upstream report rather than a local reinvention.
+**Ground rules for every fix.** bitchat-ios wire compatibility holds. Airhop-only payloads (the ratchet, the in-session Nostr key, geo contact cards, private channels, device transfer) may change. Existing helpers and installed libraries come first, and a defect upstream gets an upstream report rather than a local reinvention.
 
 ## 2. Executive Summary
 
@@ -54,7 +54,7 @@ The serious defects sat in the state and wiring around them:
 
 Each is fixed and pinned by a test.
 
-**Verdict.** Every Critical and High finding is fixed. Every Medium finding is fixed apart from three: SUP-5, a repository setting the owner holds, and two fixed in part. A relayed fragment refused by a full queue is still dropped (MED-17), and whether bitchat plays an iOS video note labeled `video/mp4` waits on a device check (MED-18).
+**Verdict.** Every Critical and High finding is fixed. Every Medium finding is fixed apart from three. SUP-5 is a repository setting the owner holds. Two are fixed in part: a relayed fragment refused by a full queue is still dropped (MED-17), and whether bitchat plays an iOS video note labeled `video/mp4` waits on a device check (MED-18).
 
 **Attacks run against a live mesh.** Each row is an executable scenario in `src/__tests__/simulation/` (I04 in `src/services/__tests__/move-session.test.ts`), run against isolated copies of the app over a modeled radio. "Refused" means the app rejected it without telling the user anything false. Across every scenario the harness also asserts that nothing forged renders, nothing renders twice, delivery state never runs backwards and no sat is created or destroyed.
 
@@ -428,7 +428,12 @@ The findings sat in the radio layer underneath, which has to serialize, prioriti
 | D20 | APP-40       | No broad media permission; Android 13 goes without the screenshot notice                                                                     |
 | D21 | APP-44       | Reset settings keeps Tor, its bridges and the internet switch                                                                                |
 
-Standing decisions: the gitignored release keystore stays where it is; `package.json` gets no `"private": true`; bridge-list freshness is the owner's; dependencies are upgraded by hand, not by Dependabot.
+Standing decisions:
+
+- The gitignored release keystore stays where it is.
+- `package.json` gets no `"private": true`.
+- Bridge-list freshness is the owner's.
+- Dependencies are upgraded by hand, not by Dependabot.
 
 ## 5. Limitations and Accepted Risks
 
@@ -500,7 +505,10 @@ Standing decisions: the gitignored release keystore stays where it is; `package.
 
 ## 7. Future Work
 
-Work deliberately left unbuilt: outside verification first, then cryptography, protection for people at risk, reliability, and last what needs bitchat to move too. **Breaking** says who has to change: no one; Airhop only (new behavior between Airhop phones, gated on capability bit 26, bitchat unaffected); or bitchat-wide (works only if bitchat moves too, since going alone would split the network). **Size** is S for days, M for one to three weeks, L for one to three months, XL when bitchat has to move, and External when it takes money and an outside team.
+Work deliberately left unbuilt: outside verification first, then cryptography, protection for people at risk, reliability, and last what needs bitchat to move too.
+
+- **Breaking** says who has to change. None means no one. Airhop only means new behavior between Airhop phones, gated on capability bit 26, with bitchat unaffected. bitchat-wide means it works only if bitchat moves too, since going alone would split the network.
+- **Size** is S for days, M for one to three weeks, L for one to three months, XL when bitchat has to move, and External when it takes money and an outside team.
 
 | Item                                            | What it buys                                                                              | Breaking     | Size     |
 | ----------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------ | -------- |
@@ -517,7 +525,7 @@ Work deliberately left unbuilt: outside verification first, then cryptography, p
 
 - **Independent audits.** Cryptographic correctness can't be self-certified, so Airhop shouldn't be recommended for high-risk use until someone outside has checked it, as Signal, [Threema](https://threema.com/en/blog/ibex), Briar, SimpleX and Session have been. Two audits: the cryptography (Noise XX, the Double Ratchet, courier seals, prekeys and sealed internet DMs, packet signing, the keychain, the panic wipe, device transfer, the wallet), and the mesh with the Nostr bridge and Tor. Apply to the [OTF Security Lab](https://www.opentech.fund/labs/security-lab/) or hire a firm, and publish the reports in full.
 - **Reproducible Android builds.** The Tor client and pluggable transports are reproducible and hash-pinned and the APK has signed provenance, but the APK itself can't be rebuilt byte for byte, as [Signal's and Briar's can](https://reproducible-builds.org/). Pin the whole toolchain in a container, strip timestamps and machine paths from the JS bundle and native libraries, check two clean builds match, then publish through [F-Droid](https://f-droid.org/docs/Reproducible_Builds/), which also reaches people without the Play Store. No one can reproduce iOS builds.
-- **Post-quantum key agreement.** DM ciphertext can be recorded now and broken later, a live DM over Bluetooth and, kept far longer, a courier drop or internet DM on a relay; Signal added [PQXDH](https://signal.org/docs/specifications/pqxdh/) and [SPQR](https://signal.org/blog/spqr/) for this. Between Airhop phones, run an [ML-KEM-768](https://csrc.nist.gov/pubs/fips/203/final) exchange inside the Noise session and mix its secret into the ratchet seed, about 2.2 KiB once per session, and give each one-time prekey an ML-KEM partner so mail sealed to it holds too.
+- **Post-quantum key agreement.** DM ciphertext can be recorded now and broken later: a live DM over Bluetooth and, kept far longer, a courier drop or internet DM on a relay. Signal added [PQXDH](https://signal.org/docs/specifications/pqxdh/) and [SPQR](https://signal.org/blog/spqr/) for this. Between Airhop phones, run an [ML-KEM-768](https://csrc.nist.gov/pubs/fips/203/final) exchange inside the Noise session and mix its secret into the ratchet seed, about 2.2 KiB once per session, and give each one-time prekey an ML-KEM partner so mail sealed to it holds too.
 - **Forward secrecy for groups and private channels.** Anyone who later gets a group's epoch key reads every message recorded under it, and a private channel's key rides in its invite link and never changes. For groups whose members all run Airhop, give each member a sender-key chain that ratchets per message and restarts each epoch, delivered over Noise as epoch keys are. Let a channel's creator rotate its key and hand out a fresh link.
 - **High-risk preset.** The defaults favor reach, so someone at a protest or a border has to find each switch alone. One switch, at onboarding and in Settings: Tor on (or the internet off), Wi-Fi Aware and the local network off, the app lock on with no delay, and 1-day disappearing messages for new chats. Show what it changed and leave each setting adjustable.
 - **Passphrase mode for data at rest.** Keys are readable after the first unlock since boot ([data protection classes](https://support.apple.com/guide/security/data-protection-classes-secb010e978a/web)), which iOS needs to relaunch Airhop for a Bluetooth event, so a phone seized while on is at its weakest. An optional mode would encrypt history under a memory-hard key from a passphrase and keep keychain items readable only while unlocked. The cost: the mesh stops receiving and relaying while the phone is locked, and every store opens asynchronously.

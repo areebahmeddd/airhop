@@ -1,4 +1,4 @@
-# Airhop's embedded Tor client
+# Airhop's Embedded Tor Client
 
 One Rust crate, compiled twice: a static library linked into the iOS app and a shared object loaded by the Android app. Both expose the same operations, so "Tor is on" means the same thing on either phone and there is one implementation to fix when it does not.
 
@@ -46,11 +46,12 @@ node scripts/verify-vendored.js --write
 npm run verify:vendored
 ```
 
-The `git add` is not optional on a first build. `verify-vendored.js` hashes tracked files, so a binary that has never been added is invisible to it and `--write` would record a manifest that silently omits it.
+> [!IMPORTANT]
+> The `git add` is not optional on a first build. `verify-vendored.js` hashes tracked files, so a binary that has never been added is invisible to it and `--write` would record a manifest that silently omits it.
 
 A local Android build without Docker works for development, but `build-android.sh` refuses unless your Rust, cargo-ndk and NDK match `TOOLCHAIN.env` exactly, because a library built with a different compiler is not the artifact CI will check.
 
-## What the build verifies
+## What the Build Verifies
 
 Neither script trusts its toolchain:
 
@@ -62,9 +63,9 @@ Neither script trusts its toolchain:
 ## Updating Arti
 
 1. Bump `arti-client` and `tor-rtcompat` in `Cargo.toml` and `ARTI_CLIENT_VERSION` in `TOOLCHAIN.env`.
-2. Regenerate `Cargo.lock` and **review every dependency change**. This is a Tor client; the dependency graph is part of the security review.
+2. Regenerate `Cargo.lock` and **review every dependency change**. This is a Tor client, so the dependency graph is part of the security review.
 3. Rebuild both platforms, re-record the hashes, and update the `arti` entry in `src/data/licenses.ts`.
-4. Read the upstream changelog for API and cargo-feature breaks. Both happen, and a dropped feature fails at resolve time with a list of what is available, which is the easy case; an API change fails at compile time in `lib.rs`.
+4. Read the upstream changelog for API and cargo-feature breaks. Both happen. A dropped feature is the easy case, since it fails at resolve time with a list of what is available. An API change fails at compile time in `lib.rs`.
 5. Run `cargo audit` in this directory, by hand rather than in CI, as with govulncheck for the transports. These findings are known and accepted:
    - RUSTSEC-2023-0071 (`rsa`): a timing attack on decryption, while Arti only verifies RSA signatures.
    - RUSTSEC-2024-0436 (`paste`), RUSTSEC-2025-0141 (`bincode`) and RUSTSEC-2026-0542 (`humantime`): unmaintained.
@@ -76,13 +77,13 @@ A compiler bump moves `RUST_VERSION` in `TOOLCHAIN.env` and the channel in `rust
 
 Run the container build twice from clean and confirm `SHA256SUMS.android` does not move. If it does, something unpinned leaked into the build.
 
-## Deliberate choices
+## Deliberate Choices
 
 **Features.** `rustls`, not `native-tls`, so there is no OpenSSL and no dependence on the platform trust store beneath the circuit. `compression` is an upstream default that `default-features = false` would otherwise drop, and it matters on mobile: uncompressed directory downloads cost bandwidth.
 
-**Bridges are an argument to `start`, not a setter beside it.** They are fixed when the client is constructed, so a setter could be called afterwards and silently do nothing, and anything that cleared it would let a later start take a direct route for a user who asked not to have one. The transports themselves live in [`native/iptproxy`](../iptproxy); this crate only receives the loopback ports they landed on.
+**Bridges are an argument to `start`, not a setter beside it.** They are fixed when the client is constructed, so a setter called afterwards would silently do nothing. Anything that cleared it would let a later start take a direct route for a user who asked not to have one. The transports themselves live in [`native/iptproxy`](../iptproxy); this crate only receives the loopback ports they landed on.
 
-**A cryptographic provider is chosen here.** rustls needs one and arti does not pick: `tor-rtcompat` takes rustls with no provider feature and requires the application to install one, or rustls panics inside `TorClient::builder`. `ring` rather than the `aws-lc-rs` upstream prefers, because aws-lc-rs needs cmake and libclang inside the container for three Android ABIs and two Apple slices, while ring builds with the NDK clang and is already in the graph under `rustls-webpki`. The hybrid post-quantum handshake aws-lc-rs would add is tracked separately. Both the cargo feature and an explicit `install_default` are set, because feature unification is something a later dependency change can undo silently.
+**A cryptographic provider is chosen here.** rustls needs one and arti does not pick. `tor-rtcompat` takes rustls with no provider feature and requires the application to install one. Without it, rustls panics inside `TorClient::builder`. `ring` rather than the `aws-lc-rs` upstream prefers, because aws-lc-rs needs cmake and libclang inside the container for three Android ABIs and two Apple slices, while ring builds with the NDK clang and is already in the graph under `rustls-webpki`. The hybrid post-quantum handshake aws-lc-rs would add is tracked separately. Both the cargo feature and an explicit `install_default` are set, because feature unification is something a later dependency change can undo silently.
 
 **`libc` is held at 0.2.189 in `Cargo.lock`, and `mio` at 1.2.4, the last release that accepts it.** `tor-memquota` needs `sysinfo` 0.38, whose Apple process code calls `proc_pidinfo`, which `libc` 0.2.190 and later declare for macOS only, so the iOS slices fail to compile. A `cargo update` that raises either has to wait for a `sysinfo` that builds for iOS against the newer `libc`.
 
