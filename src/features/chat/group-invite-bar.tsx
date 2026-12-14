@@ -7,38 +7,19 @@ import { t, useT } from "@i18n";
 import { getMeshService } from "@services/mesh-service";
 import { showAlert } from "@store/alert-store";
 import { useBlockedStore } from "@store/blocked-store";
-import { useChatStore } from "@store/chat-store";
 import { useContactsStore } from "@store/contacts-store";
 import { useGroupStore } from "@store/group-store";
 import PrimaryButton from "@ui/components/primary-button";
 import { Spacing, useThemeColors } from "@ui/theme";
 import { dmChannel, groupChannel, groupIDOf } from "@utils/channel-key";
-import { systemRow } from "@utils/message-text";
 import React, { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
+import { joinGroupInvite } from "./join-group-invite";
 import {
   confirmLeaveConversation,
   leaveConversation,
 } from "./leave-conversation";
 import { setAsideBlockedThread } from "./set-aside-blocked-thread";
-
-function joinGroupInvite(channel: string): void {
-  const groupIDHex = groupIDOf(channel);
-  const groups = useGroupStore.getState();
-  const invite = groups.invite(groupIDHex);
-  if (invite === undefined || !groups.acceptInvite(groupIDHex)) return;
-  const { name, epoch } = invite;
-  useChatStore.getState().addMessage({
-    id: `sys-group-join-${groupIDHex}-${epoch}`,
-    channel,
-    senderID: "",
-    senderNickname: "",
-    ...systemRow("chat.group.you_were_added", { name }),
-    timestampMs: Date.now(),
-    isMine: false,
-    isSystem: true,
-  });
-}
 
 // Declining is leaving, so the creator's next rotation does not ask again. An
 // invite from someone who is not a contact also offers to block them, which is
