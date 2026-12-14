@@ -1,6 +1,7 @@
 {
   "name": "airhop-landing",
   "version": "1.0.0",
+  "private": true,
   "description": "Landing page for Airhop, an encrypted peer-to-peer messaging app over Bluetooth mesh.",
   "keywords": [
     "airhop",
@@ -10,13 +11,13 @@
     "privacy",
     "offline"
   ],
-  "author": "Areeb Ahmed <hi@areeb.dev>",
-  "license": "MIT",
   "homepage": "https://airhop.1mindlabs.org",
   "repository": {
     "type": "git",
     "url": "https://github.com/areebahmeddd/airhop"
   },
+  "license": "MIT",
+  "author": "Areeb Ahmed <hi@areeb.dev>",
   "type": "module",
   "scripts": {
     "dev": "vite",
