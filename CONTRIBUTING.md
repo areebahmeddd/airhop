@@ -65,7 +65,7 @@ Every commit carries a `Signed-off-by` trailer. `git commit -s` adds it:
 Signed-off-by: Your Name <your@email.com>
 ```
 
-It certifies that you agree to the [Developer Certificate of Origin](https://developercertificate.org/): that you wrote the contribution or have the right to submit it under this project's license.
+It certifies that you agree to the [Developer Certificate of Origin](https://developercertificate.org): that you wrote the contribution or have the right to submit it under this project's license.
 
 ## 7. PR Checklist
 
