@@ -284,9 +284,10 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // A connection slot (see MAX_CENTRAL_LINKS) held by something that will not
     // talk is a neighbor we cannot reach.
     //
-    // Three failure modes, each of which looks healthy to the adapter: a device that connects and never speaks,
-    // one that goes silent mid-session (BLE supervision timeouts are long), and
-    // one that disconnects with an error repeatedly.
+    // Three failure modes, each of which looks healthy to the adapter: a device
+    // that connects and never speaks, one that goes silent mid-session (BLE
+    // supervision timeouts are long), and one that disconnects with an error
+    // repeatedly.
     //
     // Lives in native rather than TypeScript because it is about connection
     // lifetime and needs no knowledge of packets. "Did any byte arrive" is
