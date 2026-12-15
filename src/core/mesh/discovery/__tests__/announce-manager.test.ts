@@ -86,7 +86,7 @@ describe("isAnnounceFresh", () => {
   });
 
   it("refuses a far-future timestamp", () => {
-    // The forward half, which iOS does not check. Parking a timestamp in the
+    // The forward half, which bitchat does not check. Parking a timestamp in the
     // future is how you build a packet that never becomes stale.
     expect(isAnnounceFresh(NOW + ANNOUNCE_MAX_SKEW_MS + 1, NOW)).toBe(false);
   });
@@ -98,13 +98,10 @@ describe("isAnnounceFresh", () => {
     expect(isAnnounceFresh(ANNOUNCE_MAX_SKEW_MS * 5, 1000)).toBe(true);
   });
 
-  it("is never tighter than either upstream in the direction it checks", () => {
-    // bitchat-ios: 900s, backwards only.
-    // bitchat-android: 600s, symmetric.
-    // Anything either upstream accepts, we must accept, or we drop legitimate
-    // bitchat traffic.
+  it("is never tighter than bitchat in the direction it checks", () => {
+    // bitchat: 900s, backwards only. Anything it accepts, we must accept, or
+    // we drop legitimate traffic.
     expect(ANNOUNCE_MAX_SKEW_MS).toBeGreaterThanOrEqual(900 * 1000);
-    expect(ANNOUNCE_MAX_SKEW_MS).toBeGreaterThanOrEqual(600 * 1000);
   });
 });
 

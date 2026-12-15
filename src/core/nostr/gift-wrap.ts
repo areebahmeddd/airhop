@@ -16,14 +16,14 @@
 //   4. Check the rumor is a well-formed kind 14 whose claimed sender is the
 //      seal's signer.
 //
-// Two ciphers open, one is sent. bitchat-ios learns each npub's mode from
-// what that npub sends it: bitchat's legacy "v2:" cipher (bitchat-nip44.ts),
+// Two ciphers open, one is sent. bitchat learns each npub's mode from what
+// that npub sends it: its legacy "v2:" cipher (bitchat-nip44.ts),
 // or the published NIP-44 v2 a standard Nostr client uses. Every layer whose
 // content starts "v2:" is legacy and anything else is NIP-44, and the seal
 // must use the gift wrap's. Airhop opens both, so a peer whose mode flips, or
 // a standard client, still reaches it, but only ever sends legacy: answering
-// in NIP-44 would make bitchat-ios record the mode and stop speaking legacy to
-// us. The NIP-44 path takes bitchat-ios's checks for that mode: every outer
+// in NIP-44 would make bitchat record the mode and stop speaking legacy to
+// us. The NIP-44 path takes bitchat's checks for that mode: every outer
 // `p` tag names us, the seal has no tags, and the rumor is unsigned, any `id`
 // it carries is its real one, and its `p` tags, if any, name us.
 //
@@ -79,7 +79,7 @@ export interface DecryptedDm {
   format: GiftWrapFormat;
   // The rumor's NIP-01 id, computed here whether or not it carried one. A
   // stable message ID for content with no envelope of its own (a plain NIP-17
-  // DM), the same one bitchat-ios files it under.
+  // DM), the same one bitchat files it under.
   rumorId: string;
 }
 
@@ -157,7 +157,7 @@ function randomizedTimestamp(): number {
 // it. Matches the skew bitchat tolerates on the same field.
 const RUMOR_CLOCK_SKEW_SECONDS = 15 * 60;
 
-// NIP-17 lets a sender backdate the wrap two days; bitchat-android uses 22 h.
+// NIP-17 lets a sender backdate the wrap two days.
 const WRAP_BACKDATE_SECONDS = 2 * 24 * 60 * 60;
 
 const WRAP_FUTURE_SECONDS = TIMESTAMP_JITTER_SECONDS + RUMOR_CLOCK_SKEW_SECONDS;
@@ -231,7 +231,7 @@ export function unwrapDm(
   if (format === "nip44" && seal.tags.length !== 0) {
     throw new Error("Seal carries tags");
   }
-  // A seal in the other cipher is refused, as bitchat-ios does, so neither
+  // A seal in the other cipher is refused, as bitchat does, so neither
   // layer can be swapped to steer the other's checks.
   if (layerFormat(seal.content) !== format) {
     throw new Error("Seal cipher differs from the gift wrap's");
@@ -295,7 +295,7 @@ export function unwrapDm(
 
 // The largest NIP-44 v2 payload, in base64 characters: 65,535 bytes of
 // plaintext. nostr-tools also decodes its extended padding past that, which
-// bitchat-ios refuses, so the cap is checked here before any ECDH.
+// bitchat refuses, so the cap is checked here before any ECDH.
 const NIP44_MAX_PAYLOAD_CHARS = 87_472;
 
 function layerFormat(content: string): GiftWrapFormat {
@@ -336,7 +336,7 @@ function outerTagsAddressOnly(tags: string[][], me: string): boolean {
   );
 }
 
-// bitchat-ios's NIP-17 rumor rules. No signature, since a signed rumor is
+// bitchat's NIP-17 rumor rules. No signature, since a signed rumor is
 // evidence the sender could not deny. A claimed `id` must be the real one,
 // or two copies of one message would file twice. Tags may be empty; if not,
 // a `p` tag names us, or names anyone on a copy the sender addressed to

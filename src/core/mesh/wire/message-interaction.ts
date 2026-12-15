@@ -1,10 +1,10 @@
-// bitchat-ios's in-text conventions for reactions, quoted replies, public
+// bitchat's in-text conventions for reactions, quoted replies, public
 // message IDs and Blossom media markers.
 //
 // None of these is a packet type. Each is ordinary message text that
-// bitchat-ios gives meaning to, sent wherever a text message goes: mesh
+// bitchat gives meaning to, sent wherever a text message goes: mesh
 // broadcast, location channel, DM and group. So the bounds below are the
-// receiver's, byte for byte: a reaction this side accepts and bitchat-ios
+// receiver's, byte for byte: a reaction this side accepts and bitchat
 // refuses shows there as raw text.
 //
 // Swift counts in grapheme clusters (`String.count`) and trims with Foundation
@@ -19,7 +19,7 @@ import { bytesToBase64Url, tryBase64UrlToBytes } from "../../encoding/base64";
 
 // ---- Constants ----
 
-// The context menu's reaction choices, in bitchat-ios's order.
+// The context menu's reaction choices, in bitchat's order.
 export const QUICK_REACTION_PALETTE: readonly string[] = [
   "👍",
   "❤️",
@@ -36,7 +36,7 @@ export const MAX_REPLY_SNIPPET_LENGTH = 80;
 export const REACTION_TARGET_PREFIX_LENGTH = 8;
 
 const REACT_PREFIX = "[react:";
-// bitchat-ios accepts a target of up to 16 characters and an emoji of up to 4,
+// bitchat accepts a target of up to 16 characters and an emoji of up to 4,
 // so any 16-hex peer-ID-length key or a ZWJ family emoji fits.
 const MAX_REACTION_TARGET_LENGTH = 16;
 const MAX_REACTION_EMOJI_LENGTH = 4;
@@ -46,14 +46,14 @@ const ELLIPSIS = "…";
 
 const MEDIA_MARKER_PREFIX = "[bitchat-media:v1:";
 const MEDIA_MARKER_SUFFIX = "]";
-// bitchat-ios refuses to seal or open anything larger.
+// bitchat refuses to seal or open anything larger.
 export const REMOTE_MEDIA_MAX_BYTES = 2 * 1024 * 1024;
 const MEDIA_DESCRIPTOR_VERSION = 1;
 const MAX_MEDIA_URL_LENGTH = 1024;
 const MEDIA_KEY_BYTES = 32;
 const SHA256_HEX = /^[0-9a-fA-F]{64}$/;
 
-// bitchat-ios's text media lines, written by its BLE file receiver.
+// bitchat's text media lines, written by its BLE file receiver.
 const VOICE_PREFIX = "[voice] ";
 const IMAGE_PREFIX = "[image] ";
 const FILE_PREFIX = "[file] ";
@@ -284,7 +284,7 @@ const strictUtf8 = new TextDecoder("utf-8", { fatal: true });
 // ---- Reactions ----
 
 export interface ParsedReaction {
-  // As sent: neither case-folded nor checked for hex, since bitchat-ios
+  // As sent: neither case-folded nor checked for hex, since bitchat
   // matches it case-insensitively and accepts any characters but a colon.
   targetShortID: string;
   emoji: string;
@@ -304,7 +304,7 @@ export function encodeReaction(emoji: string, targetMessageID: string): string {
 
 // A message that is a reaction and nothing else, surrounding whitespace aside.
 export function parseReaction(content: string): ParsedReaction | null {
-  // bitchat-ios's fast path skips only ASCII space, tab, LF and CR before
+  // bitchat's fast path skips only ASCII space, tab, LF and CR before
   // deciding, so a leading vertical tab or form feed rejects the message even
   // though the trim below would remove it. Non-ASCII whitespace falls through
   // to the trim.
@@ -341,7 +341,7 @@ const MAX_BOUNDED_REACTION_CODE_POINTS = 80;
 // people sending the same one, or one person toggling it, is the point, not a
 // repeat. Anything longer is judged as the text it is, and so is one with "@"
 // or whitespace in a field, which only a disguised mention or action has (as
-// bitchat-ios judges it).
+// bitchat judges it).
 export function isBoundedReaction(content: string): boolean {
   // Two UTF-16 units per code point at most, so a long text skips the count.
   if (content.length > MAX_BOUNDED_REACTION_CODE_POINTS * 2) return false;
@@ -356,7 +356,7 @@ export function isBoundedReaction(content: string): boolean {
 
 // ---- Public message IDs ----
 
-// bitchat-ios's ID for a public mesh message, which carries none on the wire:
+// bitchat's ID for a public mesh message, which carries none on the wire:
 // every phone derives it from the signed fields. The sender's 16-hex peer ID,
 // the packet timestamp in milliseconds, and the text with surrounding
 // whitespace trimmed (the radio copy is untrimmed, the bridged copy trimmed).
@@ -412,7 +412,7 @@ export interface ReactionSummary {
   hiddenMessageIDs: Set<string>;
 }
 
-// All of this user's identities count as one reactor, as in bitchat-ios.
+// All of this user's identities count as one reactor, as in bitchat.
 const ME = "me";
 
 function actorOf(entry: ReactionTimelineEntry): string {
@@ -535,7 +535,7 @@ export function parseReply(content: string): ParsedReply | null {
   if (colon === -1) return null;
   const quotedSender = trimWhitespace(header.slice(0, colon));
   // Trimmed of spaces only, so a CR before a CR LF stays in the snippet,
-  // exactly as bitchat-ios leaves it.
+  // exactly as bitchat leaves it.
   const quotedSnippet = trimWhitespace(header.slice(colon + 2));
   const body = trimWhitespaceAndNewlines(content.slice(newline + 1));
   if (quotedSender.length === 0 || quotedSnippet.length === 0) return null;
@@ -600,7 +600,7 @@ function collapseLineBreaks(text: string): string {
 // ---- Previews ----
 
 // What a message reads as in a preview or a quote. The caller turns the
-// non-text kinds into localized labels; bitchat-ios sends its labels in the
+// non-text kinds into localized labels; bitchat sends its labels in the
 // user's language, except "Cashu ecash", which it never translates.
 export type MessagePreview =
   | { kind: "reaction"; emoji: string }
@@ -648,7 +648,7 @@ export interface RemoteMediaDescriptor extends RemoteMediaInfo {
 }
 
 // A message that is only `[bitchat-media:v1:<base64url JSON>]`, validated as
-// bitchat-ios validates it before it renders one: version 1, an HTTPS URL on a
+// bitchat validates it before it renders one: version 1, an HTTPS URL on a
 // public host, a 32-byte key, two SHA-256 digests, and a size in (0, 2 MiB].
 export function parseRemoteMediaDescriptor(
   content: string,
@@ -705,7 +705,7 @@ export function parseRemoteMediaDescriptor(
   };
 }
 
-// The marker for a file this node shared, keys sorted as bitchat-ios's encoder
+// The marker for a file this node shared, keys sorted as bitchat's encoder
 // sorts them. The caller has the descriptor from its own upload, so it is not
 // validated again here; the parser is what guards what arrives.
 export function encodeRemoteMediaMarker(media: RemoteMediaDescriptor): string {
@@ -732,7 +732,7 @@ export function parseRemoteMediaMarker(
   return { kind, mimeType, sizeBytes, fileName };
 }
 
-// bitchat-ios never copies a message that even starts like a marker, valid or
+// bitchat never copies a message that even starts like a marker, valid or
 // not, so the key cannot reach the clipboard. The same test suits Airhop's
 // copy and share actions.
 export function hasRemoteMediaMarkerPrefix(content: string): boolean {
@@ -740,7 +740,7 @@ export function hasRemoteMediaMarkerPrefix(content: string): boolean {
   return trimWhitespaceAndNewlines(body).startsWith(MEDIA_MARKER_PREFIX);
 }
 
-// bitchat-ios's base64url decoder: either alphabet, trailing padding optional,
+// bitchat's base64url decoder: either alphabet, trailing padding optional,
 // nothing else. atob alone would also skip whitespace.
 const BASE64_ANY = /^[A-Za-z0-9+/\-_]*=*$/;
 
@@ -752,7 +752,7 @@ function decodeLenientBase64Url(text: string): Uint8Array | null {
 }
 
 // `URL(string:)` with an https scheme, no user or password, and a public host.
-// Lowercased first, as bitchat-ios reads `url.host` before its host rule.
+// Lowercased first, as bitchat reads `url.host` before its host rule.
 export function isRemoteHttpsURL(raw: string): boolean {
   if (characterCount(raw) > MAX_MEDIA_URL_LENGTH) return false;
   // URL(string:) refuses spaces and controls outright.
@@ -766,7 +766,7 @@ export function isRemoteHttpsURL(raw: string): boolean {
 
 // ---- Reply-aware content keys ----
 
-// bitchat-ios's nickname cap plus a "#abcd" suffix, the longest name a quote
+// bitchat's nickname cap plus a "#abcd" suffix, the longest name a quote
 // header honestly carries.
 const MAX_QUOTED_SENDER_UTF8_BYTES = 255 + 5;
 // Eight code points per snippet character leaves room for any real emoji.

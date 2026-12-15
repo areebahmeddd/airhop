@@ -2,13 +2,13 @@
 //
 // When BLE mesh delivery is not possible, sealed courier envelopes can be
 // parked on Nostr relays under a rotating daily recipient tag. The recipient
-// subscribes to matching events when they come online. bitchat-ios uses the
+// subscribes to matching events when they come online. bitchat uses the
 // same event.
 //
 // Event format (kind 1401):
 //   kind:    1401
 //   tags:    [["x", recipientTagHex], ["expiration", unixSecString]]
-//   content: base64(envelope TLV), the whole envelope as bitchat-ios's
+//   content: base64(envelope TLV), the whole envelope as bitchat's
 //            CourierEnvelope encodes it (tag, expiry, ciphertext, prekey ID)
 //
 // The "x" tag is a 16-byte HMAC-derived daily tag (see courier-store.ts
@@ -30,11 +30,11 @@ import type { NostrClient } from "./nostr-client";
 const KIND_COURIER_DROP = 1401;
 
 // Ceiling on the backfill a relay may replay when the subscription opens,
-// bitchat-ios's courierDrops limit. It bounds a flood, not honest volume: the
+// bitchat's courierDrops limit. It bounds a flood, not honest volume: the
 // daily tag is computable by anyone who heard our announce, and a relay returns
 // the newest drops first, so junk parked after real mail pushes it out of the
 // window. 100 raises that cost. There is deliberately no paging with `until`,
-// as in bitchat-ios: a flood can outrun any page budget, every junk page costs
+// as in bitchat: a flood can outrun any page budget, every junk page costs
 // Schnorr checks, and this path is only a fallback to the mesh and the outbox.
 const MAX_BACKFILL_DROPS = 100;
 

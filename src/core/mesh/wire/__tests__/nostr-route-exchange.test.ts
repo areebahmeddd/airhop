@@ -1,4 +1,4 @@
-// Noise payload 0x22, bitchat-ios's nostrRouteExchange: the string, its
+// Noise payload 0x22, bitchat's nostrRouteExchange: the string, its
 // binding signature, and the checks a receiver makes before trusting it.
 
 import { schnorr } from "@noble/curves/secp256k1.js";
@@ -61,7 +61,7 @@ describe("nostrRouteBindingDigest", () => {
 });
 
 describe("buildNostrRouteExchange", () => {
-  it("writes bitchat-ios's [FAVORITED] string with unpadded base64url", () => {
+  it("writes bitchat's [FAVORITED] string with unpadded base64url", () => {
     const sender = makeSender();
     sender.noise.fill(0xfb);
     const text = dec.decode(
@@ -114,9 +114,9 @@ describe("parseNostrRouteExchange", () => {
     expect(route.signature).toHaveLength(64);
   });
 
-  // bitchat-ios's normalizer and base64url decoder, which accept more than
+  // bitchat's normalizer and base64url decoder, which accept more than
   // this node writes.
-  describe("accepts what bitchat-ios accepts", () => {
+  describe("accepts what bitchat accepts", () => {
     function rebuild(
       edit: (parts: string[]) => string[],
     ): NostrRouteExchange | null {

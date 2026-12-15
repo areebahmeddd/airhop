@@ -95,7 +95,7 @@ export async function locationPermissionState(): Promise<{
 // to REFRESH_MS. iOS keeps the process alive across a revoke, so this is
 // reachable there.
 //
-// Short of that, a failed fix serves the last one, as bitchat-ios keeps its
+// Short of that, a failed fix serves the last one, as bitchat keeps its
 // cell until access is revoked. Android gives a backgrounded app without
 // background location no fix at all, so otherwise a bridge or gateway with
 // the screen off would drop its cell within REFRESH_MS. Location switched off

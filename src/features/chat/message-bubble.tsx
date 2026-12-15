@@ -769,7 +769,7 @@ function renderInlineTokens(
   onPressLink: (link: string) => void,
 ): React.ReactNode {
   // Every @name that notifies is highlighted, in any script. A location
-  // channel's "#abcd" belongs to the mention, drawn lighter as in bitchat.
+  // channel's "#abcd" belongs to the mention, drawn lighter.
   // Shared with findMessageLinks, so a screen reader is offered these links.
   const re = inlineTokenPattern();
   const out: React.ReactNode[] = [];

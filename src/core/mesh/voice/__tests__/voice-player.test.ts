@@ -619,7 +619,7 @@ describe("packets after a burst is closed", () => {
 });
 
 // A group burst rides a member's Noise session, never a public VOICE_FRAME.
-// bitchat-ios drops one that arrives broadcast, and so does the player.
+// bitchat drops one that arrives broadcast, and so does the player.
 describe("group-scoped bursts", () => {
   const groupID = new Uint8Array(16).fill(0x5a);
   const backend: AudioPlaybackBackend = {

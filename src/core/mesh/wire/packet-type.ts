@@ -24,8 +24,8 @@ export const enum PacketType {
   VIDEO_FRAME = 0x2d, // Live video packet (LIVE_VIDEO_V1)
 
   // Airhop extensions, allocated at 0x50 to stay clear of bitchat's frontier.
-  // bitchat assigns forward, up to 0x2D (live video), so anything just past
-  // their last allocated value is contested ground: one byte with two meanings
+  // It assigns forward, up to 0x2D (live video), so anything just past its
+  // last allocated value is contested ground: one byte with two meanings
   // makes each side's parser depend on the other's validation to not misfire.
   // 0x50 leaves them 34 values of room, and conformance.test.ts fails if they
   // come within 16, so a future collision surfaces in CI rather than in the

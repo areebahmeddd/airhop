@@ -257,7 +257,7 @@ describe("gift wrap timestamp window", () => {
     expect(giftWrapSince(DAY)).toBeLessThanOrEqual(now - 3 * DAY);
   });
 
-  it("accepts a fresh message in a wrap backdated by bitchat-android", () => {
+  it("accepts a fresh message in a wrap backdated 22 hours", () => {
     expect(unwrapAt(22 * HOUR)).toBe("hi");
   });
 
@@ -319,7 +319,7 @@ describe("rumor shape", () => {
   });
 });
 
-// bitchat-ios speaks two ciphers and learns each npub's from what that
+// bitchat speaks two ciphers and learns each npub's from what that
 // npub sends. Airhop opens both and answers in one.
 describe("standard NIP-44 v2 gift wraps", () => {
   type Pair = { priv: Uint8Array; pub: string };
@@ -403,7 +403,7 @@ describe("standard NIP-44 v2 gift wraps", () => {
     expect(dm.rumorId).toBe(rumor.id);
   });
 
-  // bitchat-ios's NIP-44 mode carries the same bitchat1: envelope inside.
+  // bitchat's NIP-44 mode carries the same bitchat1: envelope inside.
   it("opens a bitchat1: envelope sent in NIP-44 mode", () => {
     const sender = makePair();
     const recipient = makePair();
@@ -567,7 +567,7 @@ describe("standard NIP-44 v2 gift wraps", () => {
     });
 
     // NIP-44 v2's ceiling is 65,535 bytes of plaintext. nostr-tools decodes
-    // its extended padding past that; bitchat-ios does not.
+    // its extended padding past that; bitchat does not.
     it("a payload past NIP-44 v2's ceiling", () => {
       const rumor = rumorFrom(sender, recipient.pub, "x".repeat(70_000));
       expect(attempt(rumor)).toThrow("decrypt failed");
@@ -584,7 +584,7 @@ describe("standard NIP-44 v2 gift wraps", () => {
   });
 });
 
-// The risk: bitchat-ios records the mode of whatever an npub
+// The risk: bitchat records the mode of whatever an npub
 // sends it, and answers a NIP-44 sender in NIP-44, which would split the
 // conversation from every legacy-only client. So whatever the content, and
 // whatever a peer sent us, every layer wrapDm writes is the legacy cipher.

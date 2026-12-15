@@ -13,7 +13,7 @@ It builds on [bitchat](https://github.com/permissionlesstech/bitchat) and shares
 - Two Wi-Fi transports beside Bluetooth: Wi-Fi Aware as the same-platform fast path, and LAN over mDNS and TCP, which carries the mesh between an iPhone and an Android as no direct-Wi-Fi stack can
 - Double Ratchet on live DMs, so every message has its own key, and one-time prekeys for mail left with a courier, so waiting mail survives a key leaking later
 - Bridges and pluggable transports on top of Tor, so the internet half still works where Tor itself is blocked
-- A full Cashu wallet, not a token decoder: balances, mints, Lightning in and out, and value moving device to device with no internet
+- A full Cashu wallet: balances per mint, Lightning in and out, Nutzaps and a recovery phrase, with value moving device to device and no internet
 - An interface built for people who are not us, in their own language, with QR contact exchange and names derived from keys
 
 The full comparison is in [`ROADMAP.md`](ROADMAP.md), section 1.

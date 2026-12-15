@@ -4,7 +4,7 @@
 // over encoded AAC frames, and this module handles PTT session state, frame
 // sequencing and packet construction.
 //
-// VOICE_FRAME payload format (matches bitchat-ios):
+// VOICE_FRAME payload format (matches bitchat):
 //   [burstID: 8 bytes][seq: u16 BE][flags: u8][groupID?: 16][type-specific payload]
 //
 //   flags 0x01 (START):    payload = [codec: u8], exactly
@@ -63,7 +63,7 @@ const BURST_KIND_MASK = 0x7f;
 
 // Largest AAC frame one DATA entry may carry: the 13-bit ADTS frame length
 // (8,191) minus its 7-byte header, so every accepted frame can be written into
-// the finalized voice note without the length field wrapping. bitchat-ios
+// the finalized voice note without the length field wrapping. bitchat
 // refuses a longer frame on decode, and so does this side.
 export const MAX_FRAME_BYTES = 0x1fff - 7;
 
@@ -212,7 +212,7 @@ export class VoiceCaptureSession {
   private readonly senderIDBytes: Uint8Array;
   private readonly groupID: Uint8Array | undefined;
   // Bytes in front of the frames in every DATA packet, which the 210-byte
-  // budget has to cover: 27 for a group burst, as bitchat-ios's packetizer
+  // budget has to cover: 27 for a group burst, as bitchat's packetizer
   // counts.
   private readonly headerSize: number;
 
@@ -485,9 +485,9 @@ export class VoiceCaptureSession {
 }
 
 // ---- VoiceBurstPacket encode/decode ----
-// Matches bitchat-ios's encoding exactly. Each
-// encoder takes an optional 16-byte group ID; without one the bytes are the
-// one-to-one and public form, unchanged.
+// Matches bitchat's encoding exactly. Each encoder takes an optional 16-byte
+// group ID; without one the bytes are the one-to-one and public form,
+// unchanged.
 
 function assertGroupID(groupID: Uint8Array): void {
   if (groupID.length !== GROUP_ID_LENGTH) {
@@ -653,9 +653,9 @@ export type BurstPacket =
     })
   | (BurstHeader & { kind: "canceled" });
 
-// Strict, as bitchat-ios is: every control packet has an exact
-// length, a trailing or missing byte refuses the packet, and so does any kind
-// bit outside the four the format defines.
+// Strict, as bitchat is: every control packet has an exact length, a trailing
+// or missing byte refuses the packet, and so does any kind bit outside the four
+// the format defines.
 export function decodeBurstPacket(payload: Uint8Array): BurstPacket | null {
   if (payload.length < BURST_HEADER_SIZE) return null;
   const burstID = payload.slice(0, BURST_ID_SIZE);
@@ -683,7 +683,7 @@ export function decodeBurstPacket(payload: Uint8Array): BurstPacket | null {
       return { ...header, kind: "start", codec };
     }
     case BurstFlags.DATA: {
-      // Strict, as both bitchat decoders are: an empty or oversized frame, a
+      // Strict, as bitchat's decoder is: an empty or oversized frame, a
       // byte left over that cannot hold a length, or a frame past the
       // per-packet cap refuses the whole packet rather than playing whatever
       // parsed.

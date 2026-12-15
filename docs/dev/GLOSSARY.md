@@ -6,7 +6,7 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 **Announce**: A signed `ANNOUNCE` packet a phone broadcasts to say it is present, carrying its nickname, Noise static key and Ed25519 signing key. Peers learn who is nearby, and which key to verify each sender against, from announces.
 
-**bitchat-ios / bitchat-android**: The two bitchat apps ([permissionlesstech/bitchat](https://github.com/permissionlesstech/bitchat)). Airhop is wire-compatible with both, and treats bitchat-ios as the source of truth where they differ.
+**bitchat**: The Bluetooth mesh messaging app ([permissionlesstech/bitchat](https://github.com/permissionlesstech/bitchat)) Airhop is wire-compatible with, and the source of truth for every protocol behavior.
 
 **Bridge (mesh bridge)**: An opt-in setting, off by default, that joins the local `#bluetooth` room to another crowd too far away for radio by republishing it through a Nostr rendezvous cell. Not to be confused with a **Tor bridge**, an unlisted Tor entry point.
 

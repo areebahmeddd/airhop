@@ -1,5 +1,5 @@
 // The timed rekey schedule. Pinned because both Airhop phones in a session
-// must agree on it without talking, and bitchat-ios keeps the same clock.
+// must agree on it without talking, and bitchat keeps the same clock.
 
 import {
   REKEY_AT_MS,
@@ -13,7 +13,7 @@ const LOW = "0011223344556677";
 const HIGH = "8899aabbccddeeff";
 
 describe("session rekey schedule", () => {
-  it("matches bitchat-ios: 24 h sessions, renewed at 90%, polled each minute", () => {
+  it("matches bitchat: 24 h sessions, renewed at 90%, polled each minute", () => {
     expect(SESSION_LIFETIME_MS).toBe(24 * HOUR);
     expect(REKEY_AT_MS).toBe(21.6 * HOUR);
     expect(REKEY_CHECK_INTERVAL_MS).toBe(60_000);

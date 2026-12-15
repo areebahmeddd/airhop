@@ -1,16 +1,16 @@
 // The numbers for one transcode pass: which part of the source to keep,
 // whether it keeps its sound, and the size, frame rate and bitrate of the
-// picture. bitchat-ios's VideoTranscoder.plan, so a clip shrunk here for a
-// bitchat phone is the clip bitchat itself would have made.
+// picture. bitchat's VideoTranscoder.plan, so a clip shrunk here for a
+// bitchat phone is the clip it would have made itself.
 //
 // The bitrate comes from the budget spread over the kept length; resolution
 // and frame rate follow the bitrate, and the upright shape is kept in 16-pixel
 // blocks. Native code runs a pass to these numbers and decides nothing.
 //
 // Two Airhop extensions, both for a budget above bitchat's (a DM to another
-// Airhop phone): the picture may use bitchat-android's 480-pixel step, and it
-// tops out at 350 kbps rather than 600. At bitchat's own budget the plan is
-// exactly bitchat-ios's, whose ladder stops at 320.
+// Airhop phone): the picture may use a 480-pixel step, and it tops out at
+// 350 kbps rather than 600. At bitchat's own budget the plan is exactly its
+// own, whose ladder stops at 320.
 
 import { MAX_BITCHAT_VIDEO_BYTES } from "../wire/file-packet";
 

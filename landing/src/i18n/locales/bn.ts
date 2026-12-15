@@ -51,7 +51,7 @@ const strings: Strings = {
   "home.hero.download": "অ্যাপটি ডাউনলোড করুন",
   "home.hero.badges": "MIT লাইসেন্স · বিনামূল্যে ও ওপেন সোর্স · bitchat-এর সাথে চলে",
   "home.hero.group.mobile": "মোবাইল",
-  "home.hero.group.desktop": "ডেস্কটপ",
+  "home.hero.group.other": "অন্যান্য",
   "home.hero.option.zapstore": "Nostr-এ স্বাক্ষরিত",
   "home.hero.option.apk": "সরাসরি ডাউনলোড",
   "home.hero.option.soon": "শীঘ্রই আসছে",

@@ -829,7 +829,7 @@ export default function ArchitecturePage() {
                 A message is broadcast, and every phone that hears it re-broadcasts it with one hop
                 spent. <strong className="text-ink">That is the entire routing algorithm.</strong> A
                 cleverer one would need state that a mesh of strangers cannot agree on. Four
-                mechanisms stop the obvious failure modes, and the relay rules are bitchat-ios's
+                mechanisms stop the obvious failure modes, and the relay rules are bitchat's
                 own, so both apps spread a message the same distance.
               </p>
 

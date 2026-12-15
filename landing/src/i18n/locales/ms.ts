@@ -51,7 +51,7 @@ const strings: Strings = {
   "home.hero.download": "Muat turun aplikasi",
   "home.hero.badges": "Berlesen MIT · Percuma dan sumber terbuka · Serasi dengan bitchat",
   "home.hero.group.mobile": "Mudah alih",
-  "home.hero.group.desktop": "Desktop",
+  "home.hero.group.other": "Lain-lain",
   "home.hero.option.zapstore": "Ditandatangani di Nostr",
   "home.hero.option.apk": "Muat turun terus",
   "home.hero.option.soon": "Akan datang",

@@ -111,7 +111,7 @@ function isBlockedPubkey(pubkey: string): boolean {
   return useBlockedStore.getState().isBlocked(nostrId(pubkey));
 }
 
-// A bitchat-ios Place Feed note that Airhop has no view for, and so neither
+// A bitchat Place Feed note that Airhop has no view for, and so neither
 // shows nor notifies:
 //   - a reply, which belongs under its thread and reads as a stray note alone;
 //   - a photo note, whose caption leans on a picture Airhop never fetches;
@@ -119,7 +119,7 @@ function isBlockedPubkey(pubkey: string): boolean {
 // A `["t","teleport"]` tag is no reason: a teleported note is still a note.
 // Airhop's own notes carry no `e` or `imeta` tag, so they always pass.
 //
-// A reply is read as bitchat-ios reads a NIP-10 thread reference: any `e` tag
+// A reply is read as bitchat reads a NIP-10 thread reference: any `e` tag
 // holding an event ID, unless marked as a mere mention. A photo carries a
 // NIP-92 `imeta` tag.
 const TAG_EVENT = "e";
@@ -139,7 +139,7 @@ function isPlaceFeedOnly(event: NostrEvent): boolean {
   });
 }
 
-// The coverage level a geohash length maps to, as bitchat-ios labels it, where
+// The coverage level a geohash length maps to, as bitchat labels it, where
 // a 1-char cell is a region too. Display only.
 export function geohashLevelName(gh: string): string {
   const n = gh.length;
@@ -151,18 +151,18 @@ export function geohashLevelName(gh: string): string {
   return t("mesh.level.building");
 }
 
-// Max age of a per-cell DM, bitchat-ios's DM lookback.
+// Max age of a per-cell DM, bitchat's DM lookback.
 const GEO_DM_LOOKBACK_SECONDS = 24 * 60 * 60;
 
 // How long a sender stays listed as present in a channel after their last post.
-// Matches bitchat-ios's activity cutoff so both apps show the same "who is here
+// Matches bitchat's activity cutoff so both apps show the same "who is here
 // now" count.
 //
 // Paired with the 40-80s presence heartbeat (nextHeartbeatDelayMs in
 // core/nostr/geohash-presence.ts), so five minutes is about four missed rounds
 // of slack. Shortening one without the other makes the list flicker.
 const PARTICIPANT_TTL_MS = 5 * 60 * 1000;
-// bitchat-ios's cap per cell. A key costs nothing to mint, so the window alone
+// bitchat's cap per cell. A key costs nothing to mint, so the window alone
 // does not bound a flood of fresh ones.
 const MAX_PARTICIPANTS_PER_CHANNEL = 1337;
 
@@ -186,7 +186,7 @@ const TAG_NICKNAME = "n";
 
 // Nostr event kinds for the board's Nostr bridge: a geohash board post is
 // mirrored as a kind-1 location note so online users see it, and retracted with
-// a kind-5 deletion, the kinds bitchat-ios uses for both.
+// a kind-5 deletion, the kinds bitchat uses for both.
 const KIND_TEXT_NOTE = 1;
 const KIND_DELETION = 5;
 const TAG_GEOHASH = "g";
@@ -194,7 +194,7 @@ const TAG_EXPIRATION = "expiration"; // NIP-40
 // An expiry further off than this is kept as none: no note is meant to last a
 // decade, and one centuries away would only draw an absurd fade label.
 const MAX_NOTE_EXPIRY_MS = 10 * 365 * 86_400_000;
-// Written on an urgent note, as bitchat-ios writes it, and never read back:
+// Written on an urgent note, as bitchat writes it, and never read back:
 // any key can write it, so urgency is trusted only from a signed board post.
 const TAG_TOPIC = "t";
 
@@ -446,10 +446,9 @@ export class GeohashChannelService {
   }
 
   // The relays carrying a given geohash cell, chosen from the cell's CENTER so
-  // every participant (Airhop or bitchat) converges on the same set. bitchat
-  // selects relays exactly this way, so routing geohash traffic through these
-  // rather than the default DM pool is what makes location channels
-  // interoperate.
+  // every participant converges on the same set. bitchat selects relays
+  // exactly this way, so routing geohash traffic through these rather than the
+  // default DM pool is what makes location channels interoperate.
   //
   // Public for the channel info sheet, which lists the cell's relays. Keyed on
   // the geohash, not the channel, because the sheet reads a teleported cell off
@@ -545,13 +544,13 @@ export class GeohashChannelService {
       msgId,
       this.relaysForGeohash(geohash),
       // A teleported cell is one we are not standing in, so mark our posts
-      // teleported for bitchat's participant list, matching its own clients.
+      // teleported, as bitchat's participant list reads them.
       isManualGeoChannel(channel),
       // Skip the publish attempt (and its timeout) when no relay is live, so an
       // offline send ferries to a gateway immediately instead of after ~8s.
       this.client.isConnected,
     );
-    // bitchat-ios names a location message by its event ID, reactions too.
+    // bitchat names a location message by its event ID, reactions too.
     useChatStore.getState().setReactionID(channel, msgId, event.id);
     if (!delivered) {
       // No relay reachable directly. If a nearby peer bridges to the internet,
@@ -754,7 +753,7 @@ export class GeohashChannelService {
   // by the same per-cell key that published it. Resolves whether a relay
   // accepted it, so a caller can try again rather than lose the retraction.
   //
-  // The `g` tag is how bitchat-ios finds it: it asks for deletions by cell
+  // The `g` tag is how bitchat finds it: it asks for deletions by cell
   // (`#g`), not by author, so one without the tag never reaches it.
   async deleteBoardNote(geohash: string, eventID: string): Promise<boolean> {
     const relays = this.relaysForGeohash(geohash);
@@ -844,9 +843,8 @@ export class GeohashChannelService {
       sharedId !== undefined && sharedId.length > 0
         ? sharedRowID(sharedId, event.content)
         : `geo-${event.id}`;
-    // Flood-limited like the relay path, as in bitchat-ios: the carrier is
-    // unsigned, so anyone in radio range can ferry fresh self-signed events at
-    // any rate.
+    // Flood-limited like the relay path: the carrier is unsigned, so anyone in
+    // radio range can ferry fresh self-signed events at any rate.
     if (hasStoredMessage(channel, id)) {
       // Never hidden, but still judged; see SpamFilter.check.
       this.isSpam(event, id);
@@ -1125,8 +1123,7 @@ export class GeohashChannelService {
     }
     if (env.type !== NoisePayloadType.PRIVATE_MESSAGE) return;
 
-    // bitchat's favorite notice is control text: acknowledged, as bitchat
-    // acknowledges it, and never shown.
+    // bitchat's favorite notice is control text: acknowledged, never shown.
     if (isFavoriteControl(env.content)) {
       this.publishGeoWrap(
         geohash,
@@ -1253,9 +1250,9 @@ export class GeohashChannelService {
           senderID: nostrId(event.pubkey),
           senderNickname: nickname,
           text: truncateToUtf8Bytes(event.content, MAX_INBOUND_MESSAGE_BYTES),
-          // Clamp to now, matching bitchat: a relay event may carry a
-          // future-dated created_at, and without this it would sort ahead of
-          // real messages and stick to the bottom of the thread.
+          // Clamp to now: a relay event may carry a future-dated created_at,
+          // and without this it would sort ahead of real messages and stick to
+          // the bottom of the thread.
           timestampMs:
             Math.min(event.created_at, Math.floor(Date.now() / 1000)) * 1000,
           isMine: false,
@@ -1301,7 +1298,7 @@ export class GeohashChannelService {
         },
       ],
       (event) => {
-        // A gateway carries fresh notes onto the mesh for offline bitchat-ios
+        // A gateway carries fresh notes onto the mesh for offline bitchat
         // phones, as their gateways do; never our own, which the mesh already
         // has as a board post.
         if (event.pubkey !== identity.pubKeyHex) {
@@ -1586,9 +1583,9 @@ export class GeohashChannelService {
       map.delete(key);
     }
     if (nickname === undefined) return;
-    // Someone we have a conversation with renamed: the thread follows, as
-    // bitchat-ios's does. Only while it is pseudonymous; a finished card
-    // exchange clears the cell, and with it this.
+    // Someone we have a conversation with renamed: the thread follows. Only
+    // while it is pseudonymous; a finished card exchange clears the cell, and
+    // with it this.
     const cell = useChatStore.getState().geoDmCells[pubkey];
     if (cell !== undefined) {
       useChatStore.getState().setGeoDmCell(pubkey, cell, nickname);

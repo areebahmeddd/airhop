@@ -1,10 +1,9 @@
-// Whether a GIF or PNG is within the bounds bitchat-ios holds a received
-// image to, judged from its header without decoding
-// a pixel. It refuses one past them, so a file that would be is re-encoded
-// before it is sent. Only these two formats are checked: they are the ones
+// Whether a GIF or PNG is within the bounds bitchat holds a received image to,
+// judged from its header without decoding a pixel. It refuses one past them,
+// so a file that would be is re-encoded before it is sent. Only these two formats are checked: they are the ones
 // sent as they are, and a re-encoded JPEG is never past them.
 
-// Both edges at most 4096 px, which also keeps the total within bitchat-ios's
+// Both edges at most 4096 px, which also keeps the total within bitchat's
 // 16,777,216 px (4096 x 4096).
 const MAX_EDGE_PX = 4096;
 const MAX_FRAMES = 120;
@@ -16,7 +15,7 @@ interface ImageShape {
 }
 
 // A malformed or truncated header answers no, so the file is re-encoded rather
-// than sent for a bitchat-ios receiver to refuse.
+// than sent for a bitchat receiver to refuse.
 export function withinImageLimits(mime: string, bytes: Uint8Array): boolean {
   const shape =
     mime === "image/png"

@@ -1,6 +1,6 @@
 // End-to-end round-trip for a Nostr DM the way the app sends it: a bitchat1
 // envelope, gift-wrapped with bitchat's nip44-v2 crypto, unwrapped and decoded
-// on the other side. Plus one gift wrap bitchat-ios itself produced.
+// on the other side. Plus one gift wrap bitchat itself produced.
 import { schnorr, secp256k1 } from "@noble/curves/secp256k1.js";
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import { finalizeEvent, type Event } from "nostr-tools";
@@ -59,8 +59,8 @@ describe("Nostr DM interop round-trip", () => {
     expect(decoded.messageID).toBe("msg-42");
   });
 
-  it("accepts a rumor exactly as bitchat-ios builds it", () => {
-    // bitchat-ios encodes its NostrEvent struct with JSONEncoder: an empty
+  it("accepts a rumor exactly as bitchat builds it", () => {
+    // bitchat encodes its NostrEvent struct with JSONEncoder: an empty
     // `id` (set only on signing), no `sig` (nil is omitted), empty tags, and
     // fields in declaration order.
     const senderPriv = secp256k1.utils.randomSecretKey();
@@ -99,20 +99,20 @@ describe("Nostr DM interop round-trip", () => {
   });
 });
 
-// A gift wrap made by bitchat-ios release 733098bb and frozen with its recipient
-// key, copied from bitchat-ios's test fixtures
+// A gift wrap made by bitchat release 733098bb and frozen with its recipient
+// key, copied from bitchat's test fixtures
 // (bitchatTests/Nostr/Fixtures/LegacyPrivateEnvelope733098bb.json and its
-// RecipientKey file) into docs/spec/nostr-dm-vectors-bitchat.json. bitchat-ios
+// RecipientKey file) into docs/spec/nostr-dm-vectors-bitchat.json. bitchat
 // still decrypts it, so Airhop must too. Its rumor is plain text, not a
 // bitchat1 envelope, so there is no envelope to decode here.
-describe("a gift wrap bitchat-ios produced", () => {
+describe("a gift wrap bitchat produced", () => {
   const { event, recipientPrivateKey } = vectors.legacyPrivateEnvelope733098bb;
 
   afterEach(() => {
     jest.useRealTimers();
   });
 
-  it("opens to the message and sender bitchat-ios asserts", () => {
+  it("opens to the message and sender bitchat asserts", () => {
     // The rumor's own send time, so both timestamp windows hold as they did
     // when it was received.
     jest.useFakeTimers();

@@ -1,5 +1,5 @@
 // A private group that reaches its members over Nostr as well as the mesh, as
-// bitchat-ios groups do.
+// bitchat groups do.
 //
 //   GN01  Two members who met once over Bluetooth stay in the group apart: a
 //         post goes to the one out of range as a gift-wrapped envelope, the

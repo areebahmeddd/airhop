@@ -20,14 +20,14 @@ const TEMPLATES = [
   { emoji: "🫂", verb: "hugs", suffix: "" },
   { emoji: "🐟", verb: "slaps", suffix: " around a bit with a large trout" },
 ] as const;
-// Counted in code points where bitchat-ios counts graphemes (Hermes has no
+// Counted in code points where bitchat counts graphemes (Hermes has no
 // `Intl.Segmenter`), so a name heavy in combining marks or emoji sequences
 // can fail here and pass there, never the reverse.
 const NAME_MAX_CHARS = 32;
 const ACTOR_MAX_CHARS = 50;
 
 // A name must show every character it holds, so a target cannot hide words,
-// reverse them or pass as blank. The rule is bitchat-ios's: no separator,
+// reverse them or pass as blank. The rule is bitchat's: no separator,
 // control, format, private-use, unassigned or default-ignorable code point,
 // nor one of the few that draw as nothing (braille blank, the object and
 // replacement characters, a null notehead). That rules out the joiners and
@@ -134,7 +134,7 @@ export function expandEmote(
 }
 
 // What this node sends when its user takes a screenshot, byte for byte what
-// bitchat-ios sends. The local row saying so is keyed separately.
+// bitchat sends. The local row saying so is keyed separately.
 export function screenshotNotice(nickname: string): string {
   return `* ${nickname} took a screenshot *`;
 }

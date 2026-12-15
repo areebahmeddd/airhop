@@ -428,7 +428,7 @@ function mintHostOf(mintUrl: string): string {
 // alphanumeric code of at most 12 characters. Omitted, or blank once trimmed,
 // is NUT-00's sat; cashu-ts already folds an absent or empty one into "sat". An
 // invalid one makes the token malformed rather than sats, since the amount
-// would otherwise read in a currency the sender never named. bitchat-ios hides
+// would otherwise read in a currency the sender never named. bitchat hides
 // the amount on the same rule; ASCII only here, so no lookalike letter sits
 // beside an amount.
 function parseUnit(unit: string | undefined): string | null {

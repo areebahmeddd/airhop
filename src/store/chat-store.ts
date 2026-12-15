@@ -176,7 +176,7 @@ export interface ChatMessage {
   // Set on our own public message the user kept off the mesh bridge, so a
   // retry keeps it radio-only too.
   nearbyOnly?: true;
-  // The ID bitchat-ios knows this message by, which reactions name it by,
+  // The ID bitchat knows this message by, which reactions name it by,
   // when the row is keyed by something else: a location message's Nostr event
   // ID, or the content-stable ID of our own mesh-room message. Read it
   // through reactionTargetID in utils/message-reactions.
@@ -771,8 +771,8 @@ export const useChatStore = create<ChatState>()(
         // (mesh flooding delivers the same message by several paths).
         const priorMessages = get().messages[msg.channel] ?? [];
         const isDuplicate = priorMessages.some((m) => m.id === msg.id);
-        // Radio wins, as in bitchat-ios. Already counted and notified as the
-        // bridged row it replaces.
+        // Radio wins. Already counted and notified as the bridged row it
+        // replaces.
         const replacing =
           !isDuplicate &&
           msg.viaBridge !== true &&

@@ -59,8 +59,8 @@
 
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<!-- The App Store category, matching bitchat's. Set here as well as in App
-	     Store Connect so the two cannot disagree. No LSMinimumSystemVersion: it
+	<!-- The App Store category. Set here as well as in App Store Connect
+	     so the two cannot disagree. No LSMinimumSystemVersion: it
 	     is a macOS key; the iOS floor is IPHONEOS_DEPLOYMENT_TARGET. -->
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.social-networking</string>

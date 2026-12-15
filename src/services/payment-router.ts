@@ -543,7 +543,7 @@ export interface DeliverableToken {
 
 // The token as this peer is sent it. A bitchat phone takes one only inside a
 // single private message, which DLEQ proofs usually overrun, so it gets the
-// coins without them, as bitchat-ios sends its own. An Airhop phone keeps
+// coins without them, as bitchat sends its own. An Airhop phone keeps
 // them, to check the token offline, and the ratchet carries the length.
 function tokenForPeer(peerID: string, prepared: DeliverableToken): string {
   if (prepared.compactToken === undefined) return prepared.token;

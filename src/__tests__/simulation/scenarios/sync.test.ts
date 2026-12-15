@@ -751,10 +751,10 @@ test("SY07 a fragmented sync reply is let in only when it was asked for", async 
 });
 
 test("SY09 a bitchat transfer that outlasts the window still completes", async () => {
-  // bitchat-ios and bitchat-android stamp every fragment with the time of the
-  // packet inside, so a slow transfer's later fragments look minutes old. One
-  // that continues a stream already under way is live traffic; a stream that
-  // opens with old fragments is a replay, and must be neither kept nor relayed.
+  // bitchat stamps every fragment with the time of the packet inside, so a
+  // slow transfer's later fragments look minutes old. One that continues a
+  // stream already under way is live traffic; a stream that opens with old
+  // fragments is a replay, and must be neither kept nor relayed.
   const s = (scenario = new Scenario({
     id: "SY09",
     title: "a long bitchat transfer against the freshness window",
@@ -952,7 +952,7 @@ function silenceSync(device: SimDevice): void {
 
 test("SY11 a sync request is answered only when it is the link peer's own", async () => {
   // One request can draw a node's whole store down a link, so it is answered
-  // only when it is what bitchat-ios would answer: link-local, from the peer
+  // only when it is what bitchat would answer: link-local, from the peer
   // bound to the link it came in on, and signed by that peer. A relayed one
   // asks every node it reaches.
   const s = (scenario = new Scenario({
@@ -1034,7 +1034,7 @@ test("SY11 a sync request is answered only when it is the link peer's own", asyn
     misattributed === 0,
   );
 
-  // bitchat-ios sends a request down every link when it holds none to its
+  // bitchat sends a request down every link when it holds none to its
   // addressee. The copy meant for us shares the stray's packet ID, so it must
   // still be answered when the stray came first.
   const at = s.world.wallClock();
@@ -1097,7 +1097,7 @@ async function askedNeighbor(s: Scenario): Promise<{
 }
 
 test("SY12 a sync reply is taken only inside the window it would be served for", async () => {
-  // bitchat-ios serves six hours of public history, so a reply that old is
+  // bitchat serves six hours of public history, so a reply that old is
   // backfill. One from just past it is a recording wearing the flag, and the
   // pair either side of the line is what pins where the line is.
   const s = (scenario = new Scenario({
@@ -1128,7 +1128,7 @@ test("SY12 a sync reply is taken only inside the window it would be served for",
     carol.texts(channel).includes("from ten minutes ago"),
   );
   s.check(
-    "and one from five hours ago, inside bitchat-ios's six",
+    "and one from five hours ago, inside bitchat's six",
     carol.texts(channel).includes("from five hours ago"),
     `carol thread = [${carol.texts(channel).join(" | ")}]`,
   );
@@ -1169,8 +1169,8 @@ test("SY13 a sync reply carrying TTL is refused", async () => {
 });
 
 test("SY14 a stale packet at TTL 0 without IS_RSR is refused", async () => {
-  // bitchat-android answers a sync with TTL 0 and no flag. bitchat-ios refuses
-  // those once they are stale, and so does Airhop: TTL 0 alone claims nothing.
+  // bitchat refuses a packet at TTL 0 with no flag once it is stale, and so
+  // does Airhop: TTL 0 alone claims nothing.
   const s = (scenario = new Scenario({
     id: "SY14",
     title: "TTL 0 is not a sync reply",
@@ -1405,7 +1405,7 @@ test("SY16 history a newcomer cannot verify is offered once, not every round", a
 
 test("SY17 a phone meeting a holder gets the history within seconds, not on the next tick", async () => {
   // A request goes a second after a neighbor's first link binds, as on
-  // bitchat-ios. Left to the 15 s tick, which restarts with every launch, a
+  // bitchat. Left to the 15 s tick, which restarts with every launch, a
   // phone that keeps relaunching would never catch up.
   const s = (scenario = new Scenario({
     id: "SY17",
@@ -1465,7 +1465,7 @@ test("SY17 a phone meeting a holder gets the history within seconds, not on the 
 
 test("SY18 an author that relaunched can serve its own message again", async () => {
   // The sync store lives in memory, so a relaunch empties it. A sync reply
-  // carrying the author's own message is carried again, as on bitchat-ios,
+  // carrying the author's own message is carried again, as on bitchat,
   // or the author's filter would claim it while it could never serve it.
   const s = (scenario = new Scenario({
     id: "SY18",

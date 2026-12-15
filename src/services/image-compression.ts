@@ -85,7 +85,7 @@ function fileSize(uri: string): number {
 }
 
 // Whether the file's own bytes agree with the type about to be declared for
-// it, and its header with what a bitchat-ios receiver accepts. An unreadable
+// it, and its header with what a bitchat receiver accepts. An unreadable
 // file answers no, which only costs a re-encode attempt.
 async function sendableAsIs(uri: string, mimeType: string): Promise<boolean> {
   try {
@@ -156,7 +156,7 @@ async function fitToBudget(
   // drops a mismatch, so a mislabeled file is re-encoded into a JPEG that is
   // what it says.
   //
-  // So is the header, since bitchat-ios refuses an image with an edge past
+  // So is the header, since bitchat refuses an image with an edge past
   // 4096 px or more than 120 frames. One past either is re-encoded like a
   // photo: a long screenshot then comes out at 1600 px on its long edge, and
   // an animation as its first frame.

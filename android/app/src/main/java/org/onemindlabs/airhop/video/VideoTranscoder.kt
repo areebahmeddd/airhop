@@ -7,7 +7,7 @@
 // can (HEVC and 10-bit included), applies the track's rotation, tone maps HDR
 // to SDR, drops frames to the target rate and scales with a center crop. A
 // portrait picture is encoded portrait, so its pixels are upright with no
-// rotation flag, as bitchat-ios writes it. Source metadata is stripped at the
+// rotation flag, as bitchat writes it. Source metadata is stripped at the
 // muxer, since Transformer otherwise copies the source's location into the
 // output.
 //

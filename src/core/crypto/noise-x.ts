@@ -13,7 +13,7 @@
 //
 // The prologue is mixed into the transcript before the recipient's static key,
 // as Noise always does, and must match on both sides or nothing opens. It is
-// required rather than defaulting to empty because bitchat-ios always seals
+// required rather than defaulting to empty because bitchat always seals
 // with one, and an empty prologue fails silently: callers pass the courier
 // layer's wire constants (COURIER_PROLOGUE, prekeyPrologue).
 

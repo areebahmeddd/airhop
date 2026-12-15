@@ -1,4 +1,4 @@
-// Our NIP-17 kind 10050, held to the shape bitchat-ios publishes.
+// Our NIP-17 kind 10050, held to the shape bitchat publishes.
 
 import { generateSecretKey, getPublicKey, verifyEvent } from "nostr-tools";
 import { buildDmRelayList, dmRelayListDigest } from "../dm-relay-list";

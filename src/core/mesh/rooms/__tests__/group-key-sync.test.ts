@@ -1,4 +1,4 @@
-// BCKS1 key-sync requests, against bytes built as bitchat-ios builds them.
+// BCKS1 key-sync requests, against bytes built as bitchat builds them.
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { bytesToHex, concatBytes } from "@noble/hashes/utils.js";
 import {
@@ -76,14 +76,14 @@ describe("group key-sync request (BCKS1)", () => {
     ]);
   });
 
-  test("Airhop encodes the bytes bitchat-ios sends", () => {
+  test("Airhop encodes the bytes bitchat sends", () => {
     const req = signGroupKeySyncRequest(fields, PRIV)!;
     expect(bytesToHex(encodeGroupKeySyncRequest(req)!)).toBe(
       bytesToHex(swiftRequest()),
     );
   });
 
-  test("a bitchat-ios request decodes and verifies", () => {
+  test("a bitchat request decodes and verifies", () => {
     const bytes = swiftRequest();
     expect(isGroupKeySyncRequest(bytes)).toBe(true);
     const req = decodeGroupKeySyncRequest(bytes)!;

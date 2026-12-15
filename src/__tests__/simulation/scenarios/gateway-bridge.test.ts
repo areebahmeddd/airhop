@@ -1171,7 +1171,8 @@ test("N10 a bitchat phone relays gateway traffic it is not part of", async () =>
   // it is not something Airhop can verify against itself: `0x28` is a type
   // bitchat DEFINES but does not have to act on, so the question is whether it
   // relays the packet or drops it. A drop here would strand every mesh-only
-  // phone whose nearest gateway happens to be two hops away past an iPhone.
+  // phone whose nearest gateway happens to be two hops away past a bitchat
+  // phone.
   const gateway = SimDevice.create(
     s.world,
     { ...android("gateway", 11), gatewayEnabled: true },
@@ -1180,7 +1181,6 @@ test("N10 a bitchat phone relays gateway traffic it is not part of", async () =>
   const stranded = SimDevice.create(s.world, android("stranded", 22), relay);
   const middle = new BitchatActor(s.world, {
     id: "middle",
-    platform: "ios",
     seedByte: 211,
   });
   const airhops = [gateway, stranded];
@@ -1287,7 +1287,6 @@ test("N11 a bitchat phone in a bridged room neither breaks nor is broken by it",
   const local = SimDevice.create(s.world, android("local", 22), relay);
   const guest = new BitchatActor(s.world, {
     id: "guest",
-    platform: "ios",
     seedByte: 212,
   });
   const airhops = [bridge, local];
@@ -1376,7 +1375,6 @@ test("N13 an Airhop gateway carries a bitchat phone's message to the internet", 
   locations().place(gateway.id, PLACES.bengaluru);
   const phone = new BitchatActor(s.world, {
     id: "phone",
-    platform: "ios",
     seedByte: 213,
   });
   radio.add(phone);
@@ -1444,7 +1442,6 @@ test("N14 an Airhop gateway will not publish a deposit aimed at another cell", a
   locations().place(gateway.id, PLACES.bengaluru);
   const phone = new BitchatActor(s.world, {
     id: "phone",
-    platform: "ios",
     seedByte: 214,
   });
   radio.add(phone);
@@ -1495,7 +1492,7 @@ test("N14 an Airhop gateway will not publish a deposit aimed at another cell", a
 
 test("N16 a phone with the gateway off spends no signature check on a deposit", async () => {
   // The Schnorr check is the expensive gate, so anyone in range could make a
-  // phone run it at will if it came first. bitchat-ios runs it last.
+  // phone run it at will if it came first. bitchat runs it last.
   const s = (scenario = new Scenario({
     id: "N16",
     title: "the cheap gateway gates run before the signature check",
@@ -1513,7 +1510,6 @@ test("N16 a phone with the gateway off spends no signature check on a deposit", 
   locations().place(neighbor.id, PLACES.bengaluru);
   const phone = new BitchatActor(s.world, {
     id: "phone",
-    platform: "ios",
     seedByte: 216,
   });
   radio.add(phone);
@@ -1952,7 +1948,7 @@ test("N20 two bridges on one island carry a remote message onto the radio once",
 test("N21 a phone with the bridge off still sees what a bridge carries to it", async () => {
   // Hearing a carrier is passive and tells nobody anything, so it does not
   // wait on a switch: two phones side by side should not disagree about what
-  // the room said (bitchat-ios behaves the same way).
+  // the room said.
   const s = (scenario = new Scenario({
     id: "N21",
     title: "radio reception of bridged messages is not gated on the toggles",
@@ -2103,7 +2099,6 @@ test("N23 a gateway with the internet switched off refuses deposits", async () =
   locations().place(gateway.id, PLACES.bengaluru);
   const phone = new BitchatActor(s.world, {
     id: "phone",
-    platform: "ios",
     seedByte: 223,
   });
   radio.add(phone);

@@ -1,4 +1,4 @@
-// Receive-side ceilings on a packet's decoded payload, per type, as bitchat-ios
+// Receive-side ceilings on a packet's decoded payload, per type, as bitchat
 // bounds them.
 //
 // DEFLATE lets ~1 KB on air declare ~1 MB decoded, which dedup and gossip then
@@ -12,7 +12,7 @@ import { PacketType } from "./packet-type";
 // DEFLATE's hard expansion bound: a 258-byte match costs at least two bits.
 // A declared size past this multiple of the compressed bytes cannot be real.
 const MAX_DEFLATE_RATIO = 1032;
-// What bitchat-ios lets a file or Noise frame expand, refusing one past it. A
+// What bitchat lets a file or Noise frame expand, refusing one past it. A
 // plain-text file, a log or a CSV can genuinely compress further, so its
 // encoder, like this one, leaves those uncompressed.
 const MAX_MEDIA_DEFLATE_RATIO = 32;
@@ -63,7 +63,7 @@ export function maxPayloadBytes(type: PacketType): number {
 
 // The most a compressed payload of this type may expand, encoding or decoding.
 // The encoder leaves a payload uncompressed rather than exceed it, so a
-// bitchat-ios receiver, which refuses past it, still takes the file.
+// bitchat receiver, which refuses past it, still takes the file.
 export function maxDeflateRatio(type: PacketType): number {
   return type === PacketType.FILE_TRANSFER ||
     type === PacketType.NOISE_ENCRYPTED

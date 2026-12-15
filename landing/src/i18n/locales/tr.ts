@@ -51,7 +51,7 @@ const strings: Strings = {
   "home.hero.download": "Uygulamayı indir",
   "home.hero.badges": "MIT lisanslı · Ücretsiz ve açık kaynak · bitchat ile uyumlu",
   "home.hero.group.mobile": "Mobil",
-  "home.hero.group.desktop": "Masaüstü",
+  "home.hero.group.other": "Diğer",
   "home.hero.option.zapstore": "Nostr üzerinde imzalı",
   "home.hero.option.apk": "Doğrudan indirme",
   "home.hero.option.soon": "Yakında",

@@ -10,7 +10,7 @@
 import { isPublicHostname } from "@utils/public-hostname";
 
 // Relays to publish to and subscribe on per geohash cell, both ways: the 5
-// nearest, which are the ones bitchat's clients use, plus the next 5 as warm
+// nearest, which are the ones bitchat uses, plus the next 5 as warm
 // backups. The first 5 keep every bitchat client in reach. The backups carry
 // traffic even while the primaries work, so two people on opposite sides of a
 // partial outage still share a relay. NostrClient sizes its per-call ceiling

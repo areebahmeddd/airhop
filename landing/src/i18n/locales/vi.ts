@@ -51,7 +51,7 @@ const strings: Strings = {
   "home.hero.download": "Tải ứng dụng",
   "home.hero.badges": "Giấy phép MIT · Miễn phí và mã nguồn mở · Tương thích bitchat",
   "home.hero.group.mobile": "Di động",
-  "home.hero.group.desktop": "Máy tính",
+  "home.hero.group.other": "Khác",
   "home.hero.option.zapstore": "Được ký trên Nostr",
   "home.hero.option.apk": "Tải trực tiếp",
   "home.hero.option.soon": "Sắp có",

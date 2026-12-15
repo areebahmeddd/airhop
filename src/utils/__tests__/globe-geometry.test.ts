@@ -1,4 +1,4 @@
-// Limb splitting, horizon closure and clipping, against bitchat-ios's own
+// Limb splitting, horizon closure and clipping, against bitchat's own
 // cases, plus two regressions against the real coastline: an ocean read as
 // land, and a land fill painted over visible ocean.
 

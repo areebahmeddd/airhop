@@ -1,8 +1,8 @@
-// Replays bitchat-ios's shared wire vectors (fixtures/bitchat-ios.json) against
+// Replays bitchat's shared wire vectors (fixtures/bitchat.json) against
 // Airhop's own codecs.
 //
-// The file is bitchat-ios's, copied byte for byte from its test target, which
-// replays the same cases against the iOS codecs. Never edit or regenerate it
+// The file is bitchat's, copied byte for byte from its test target, which
+// replays the same cases against its own codecs. Never edit or regenerate it
 // here: refresh it from upstream, then fix whatever stops passing.
 //
 // It predates the conformance fixture that wire-format-vectors.test.ts replays,
@@ -11,7 +11,7 @@
 // rule, which now serves only the signing preimage, so its block sizes and
 // padded encodings are not replayed, and its padded frames are only decoded.
 //
-// Three outcomes per case. A plain test asserts bitchat-ios's expected value,
+// Three outcomes per case. A plain test asserts bitchat's expected value,
 // adapted in place where a comment says why (DEFLATE streams, noise payload
 // dispatch). A case in SKIPPED pins an input Airhop's API cannot express by
 // design. A case in DIVERGES still asserts bitchat's value and is marked
@@ -53,7 +53,7 @@ import {
   decodePeerStatePacket,
   encodePeerStatePacket,
 } from "../peer-state-packet";
-import fixture from "./fixtures/bitchat-ios.json";
+import fixture from "./fixtures/bitchat.json";
 
 interface VectorCase<I, E> {
   kind: string;
@@ -86,14 +86,14 @@ const SKIPPED = new Set([
   // expressible.
   "file_packet_tlv/file_packet_4_big.bin",
   "file_packet_tlv/file_packet_5_mismatch.bin",
-  // Airhop refuses to encode empty content, which bitchat-ios refuses to decode.
+  // Airhop refuses to encode empty content, which bitchat refuses to decode.
   "file_packet_tlv/file_packet_3_empty.bin",
   // A Noise key under 32 bytes is refused: a peer ID is the hash of a 32-byte
   // Curve25519 key, so a shorter one can name nobody.
   "announce_decode/announce_noise_key_16_bytes_accepted",
 ]);
 
-// Where Airhop's output differs from bitchat-ios's, keyed `kind/name`. Both
+// Where Airhop's output differs from bitchat's, keyed `kind/name`. Both
 // are inputs Airhop never builds: it sends v2 frames and its own 32-byte key.
 const DIVERGES = new Set([
   // A v1 payload past 0xffff wraps the u16 length instead of refusing to encode.
@@ -198,7 +198,7 @@ describe("should_compress", () => {
 describe("compress", () => {
   // DEFLATE output is not canonical, so what this pins is that each side inflates
   // the other's stream and agrees on whether to compress at all. Airhop's relay
-  // path never recompresses (WirePayload); bitchat-ios's does (PROTOCOLS.md
+  // path never recompresses (WirePayload); bitchat's does (PROTOCOLS.md
   // section 2.2).
   replay<{ payload: Hex }, { compressed: Hex | null }>(
     "compress",
@@ -273,8 +273,8 @@ describe("packet_encode", () => {
     decoded_route?: Hex[] | null;
   }
 
-  // bitchat-ios's DEFLATE matches zlib level 5 here and pako runs level 6, as
-  // bitchat-android does, so a fresh encode carries a different stream.
+  // bitchat's DEFLATE matches zlib level 5 here and pako runs level 6, so a
+  // fresh encode carries a different stream.
   const deflateDiffers = new Set(["v1_a_b33_300_signed"]);
 
   replay<PacketInput, Expected>("packet_encode", (input, e, name) => {
@@ -413,9 +413,9 @@ describe("announce_tlv", () => {
     });
   });
 
-  // Airhop reading bitchat-ios's encoding, which holds even where Airhop
+  // Airhop reading bitchat's encoding, which holds even where Airhop
   // cannot produce the same bytes itself.
-  describe("decodes bitchat-ios's encoding", () => {
+  describe("decodes bitchat's encoding", () => {
     test.each(cases.filter((c) => c.expected.roundtrip !== undefined))(
       "$name",
       ({ expected }) => {
@@ -575,7 +575,7 @@ describe("file_packet_tlv", () => {
     );
   });
 
-  describe("decodes bitchat-ios's encoding", () => {
+  describe("decodes bitchat's encoding", () => {
     test.each(cases.filter((c) => c.expected.roundtrip !== undefined))(
       "$name",
       ({ expected }) => {

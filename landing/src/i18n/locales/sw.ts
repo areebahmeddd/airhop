@@ -51,7 +51,7 @@ const strings: Strings = {
   "home.hero.download": "Pakua programu",
   "home.hero.badges": "Leseni ya MIT · Bure na chanzo huria · Inafanya kazi na bitchat",
   "home.hero.group.mobile": "Simu",
-  "home.hero.group.desktop": "Kompyuta",
+  "home.hero.group.other": "Nyingine",
   "home.hero.option.zapstore": "Imetiwa saini kwenye Nostr",
   "home.hero.option.apk": "Upakuaji wa moja kwa moja",
   "home.hero.option.soon": "Inakuja hivi karibuni",

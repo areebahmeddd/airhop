@@ -355,7 +355,7 @@ describe("FloodRouter time-critical relay policy", () => {
   });
 });
 
-// A transcription of bitchat-ios's relay decision, fed the inputs it derives
+// A transcription of bitchat's relay decision, fed the inputs it derives
 // from the packet. Each row: the packet, the degree,
 // the TTL the relayed copy carries (null for no relay) and the delay window.
 describe("relayDecision", () => {
@@ -500,7 +500,7 @@ describe("relayDecision", () => {
       4,
       JITTER.crowded,
     );
-    // bitchat-android's all-0xFF recipient is a broadcast.
+    // An all-0xFF recipient is a broadcast.
     const ff = new Uint8Array(8).fill(0xff);
     expectRelay(pkt(PacketType.FRAGMENT, { to: ff }), 10, 4, STREAM);
   });

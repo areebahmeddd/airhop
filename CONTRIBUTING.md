@@ -26,13 +26,13 @@ Before you change anything, confirm the tree is green:
 npm run typecheck && npm run lint && npm test
 ```
 
-For protocol work, clone the bitchat reference implementations into `bitchat/` as [`AGENTS.md`](AGENTS.md) describes. They are not part of this repository.
+For protocol work, clone bitchat into `bitchat/` as [`AGENTS.md`](AGENTS.md) describes. It is not part of this repository.
 
 ## 3. Make the Change
 
 Work in the build order `AGENTS.md` sets: `src/core/` first, with tests, then native modules, then `src/features/`, then `src/ui/`. Keep the change to one concern, and follow the file's existing conventions before introducing your own.
 
-A protocol change (packet layout, a new packet type, anything bitchat reads) needs a message exchange across an Airhop phone, a bitchat-ios phone and a bitchat-android phone before it ships. Say in the pull request what you tested.
+A protocol change (packet layout, a new packet type, anything bitchat reads) needs a message exchange across an Airhop phone and a bitchat phone before it ships. Say in the pull request what you tested.
 
 ## 4. Test
 

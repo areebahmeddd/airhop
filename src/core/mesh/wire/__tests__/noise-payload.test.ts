@@ -63,7 +63,7 @@ describe("noise-payload", () => {
       ).toBeNull();
     });
 
-    // bitchat-ios's extended content: [0x02, len_hi, len_lo, content].
+    // bitchat's extended content: [0x02, len_hi, len_lo, content].
     const extended = (id: string, body: Uint8Array): Uint8Array => {
       const idBytes = new TextEncoder().encode(id);
       return new Uint8Array([
@@ -179,7 +179,7 @@ describe("the courier envelope plaintext", () => {
     const sealed = encodeNoisePrivateMessage("id1", "hi");
     expect(sealed).not.toBeNull();
 
-    // The iOS factory takes (content:messageID:) but writes the ID first, and
+    // bitchat's factory takes (content:messageID:) but writes the ID first, and
     // getting that backwards would still round-trip through our own decoder.
     //  01        NoisePayloadType.privateMessage
     //  00 03     TLV messageID, length 3

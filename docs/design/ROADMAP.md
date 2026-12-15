@@ -6,21 +6,21 @@ What Airhop adds to bitchat, what each version sets out to do, and the risks the
 
 ### Gap 1: Unified Codebase
 
-**bitchat:** bitchat-ios and bitchat-android are separate native codebases that drift. A feature can ship on one platform and never reach the other, and a constant changed on one side alone breaks interop with no error on either.
+**bitchat:** Each platform is a separate native codebase, and they drift. A feature can ship on one platform and never reach the other, and a constant changed on one side alone breaks interop with no error on either.
 
 **Airhop:** One TypeScript protocol stack, so a bug and its fix land on both platforms at once.
 
 ### Gap 2: Transports Beyond Bluetooth
 
-**bitchat:** Bluetooth only in practice, around 18 KiB/s, with no way to use an ordinary Wi-Fi network.
+**bitchat:** Bluetooth carries the mesh, at around 18 KiB/s. The one Wi-Fi path is a burst for private media of 16 KiB or more to another Apple device that offers it, falling back to Bluetooth.
 
 **Airhop:** Two transports beside Bluetooth, picked per link, with Bluetooth as the fallback. Wi-Fi Aware is the fast path between two Androids or two iPhones. Apple requires a paired data path Android cannot complete, so it never crosses platforms. LAN closes that gap with mDNS discovery and TCP links. It is off by default, since announcing yourself on a network is visible to everyone on it.
 
 ### Gap 3: Per-Message Forward Secrecy
 
-**bitchat:** A live DM runs on one Noise XX session, so a leaked session key exposes the whole session. bitchat-ios seals courier mail to a one-time prekey when it holds one and to the recipient's long-term key otherwise, where a leak of that key exposes every piece of mail still waiting.
+**bitchat:** A live DM runs on one Noise XX session, so a leaked session key exposes the whole session. bitchat seals courier mail to a one-time prekey when it holds one and to the recipient's long-term key otherwise, where a leak of that key exposes every piece of mail still waiting.
 
-**Airhop:** Signal's Double Ratchet inside the Noise session for Airhop-to-Airhop DMs, so every message has its own key. Courier mail seals to a one-time prekey in bitchat-ios's format, with bundles signed and carried over the mesh only, so waiting mail survives the long-term key leaking later. Internet DMs between Airhop phones seal to keys each phone hands the other privately.
+**Airhop:** Signal's Double Ratchet inside the Noise session for Airhop-to-Airhop DMs, so every message has its own key. Courier mail seals to a one-time prekey in bitchat's format, with bundles signed and carried over the mesh only, so waiting mail survives the long-term key leaking later. Internet DMs between Airhop phones seal to keys each phone hands the other privately.
 
 ### Gap 4: Reaching the Network Where Tor Is Blocked
 
@@ -30,9 +30,9 @@ What Airhop adds to bitchat, what each version sets out to do, and the risks the
 
 ### Gap 5: Cashu Wallet
 
-**bitchat:** A Cashu token decoder. It recognizes a token in a message and shows what it is worth. There is no balance, no mint, no way to spend it.
+**bitchat:** A pocket wallet for ecash. It claims a token received over Bluetooth, sends exact proofs with no mint involved, and swaps them at the mint over Tor once online. There is no Lightning in or out, no Nutzaps and no recovery phrase.
 
-**Airhop:** A full wallet in its own tab: encrypted proof storage, per-mint accounts, Lightning in and out, Nutzaps, and a BIP-39 recovery phrase. Tokens are plain strings, so value moves device to device over Bluetooth with no server in the middle, and a bitchat peer still sees an ordinary token.
+**Airhop:** A full wallet in its own tab: encrypted proof storage and per-mint accounts, plus Lightning in and out, Nutzaps and a BIP-39 recovery phrase. Tokens are plain strings, so value moves device to device over Bluetooth with no server in the middle, and a bitchat peer still sees an ordinary token.
 
 ### Gap 6: Non-Technical UX
 
@@ -78,7 +78,7 @@ Airlink is the relay firmware (C, ESP-IDF, MIT), bitchat-compatible and running 
 
 - [x] Airlink on the mesh: Noise XX, courier mailbox, gossip sync, and the `0xB1` relay flag read off a real announce
 - [x] The LoRa trunk carrying messages between two nodes with no phone bridging the gap
-- [x] The same against bitchat, so one node serves both clients
+- [x] The same against bitchat, so one node serves Airhop and bitchat phones alike
 
 **Milestone:** An Airlink node relays between an Airhop phone and a bitchat phone, and two nodes carry traffic over LoRa alone.
 
@@ -141,7 +141,7 @@ The iOS app already runs on Apple silicon Macs with CoreBluetooth unchanged, so 
 Every DM key comes from X25519, which a large enough quantum computer would break. The exposure is traffic recorded now and opened later: a live DM sniffed over Bluetooth, and, kept far longer, a courier drop or an internet DM sitting on a relay. Signal answered this with [PQXDH](https://signal.org/docs/specifications/pqxdh/), which pairs X25519 with the post-quantum [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), so an attacker has to break both. Airhop follows it between Airhop phones, announced by a capability bit in the authenticated peer state, so a session with a bitchat phone is unchanged:
 
 - **Live DMs.** An ML-KEM-768 exchange inside the established Noise session, its secret mixed into the Double Ratchet seed. Running it after the handshake rather than in it keeps the Noise XX bytes bitchat speaks exactly as they are. It costs about 2.2 KiB, five BLE fragments, once per session.
-- **Mail.** An ML-KEM prekey beside each X25519 one, as PQXDH does, so a courier envelope or an internet DM sealed to it holds too. Internet DM prekeys already travel inside the Noise session. Courier bundles are bitchat-ios's format and flood in the clear, so they need an Airhop-only form. Each ML-KEM key is 1,184 bytes, and each envelope grows by 1,088.
+- **Mail.** An ML-KEM prekey beside each X25519 one, as PQXDH does, so a courier envelope or an internet DM sealed to it holds too. Internet DM prekeys already travel inside the Noise session. Courier bundles are bitchat's format and flood in the clear, so they need an Airhop-only form. Each ML-KEM key is 1,184 bytes, and each envelope grows by 1,088.
 
 **Out of scope:** signatures and Signal's Triple Ratchet. Signatures stay as they are, since a forged Ed25519 signature needs a quantum computer at the moment of forging, and recorded traffic gives it nothing. The Triple Ratchet ([SPQR](https://signal.org/blog/spqr/)) keeps adding ML-KEM secrets as a conversation runs, at a cost in bytes on every message.
 
@@ -223,9 +223,9 @@ Airhop cannot be recommended for high-risk use until someone outside the project
 
 ### Risk 4: Drift From bitchat
 
-- **Probability:** Medium. bitchat ships often, and bitchat-ios and bitchat-android disagree with each other.
+- **Probability:** Medium. bitchat ships often.
 - **Impact:** A changed constant or a new packet type breaks interop silently.
-- **Mitigation:** bitchat-ios is the reference. Vector tests pin every byte layout bitchat defines, a conformance test checks constants against a local bitchat checkout, and the multi-device simulation runs a bitchat actor in both directions. The `@upstream-sync` agent turns each bitchat release into an integration checklist.
+- **Mitigation:** bitchat is the reference. Vector tests pin every byte layout bitchat defines, a conformance test checks constants against a local bitchat checkout, and the multi-device simulation runs a bitchat actor in both directions. The `@upstream-sync` agent turns each bitchat release into an integration checklist.
 
 ### Risk 5: Self-Certified Cryptography
 
@@ -235,4 +235,4 @@ Airhop cannot be recommended for high-risk use until someone outside the project
 
 ## 4. Porting From bitchat
 
-bitchat is public domain, so Airhop ports its logic freely. Which bitchat-ios and bitchat-android file each Airhop module follows is kept with the `@upstream-sync` agent, which uses that map to check each bitchat release. Everything bitchat has no equivalent for, from dual-role GATT in React Native to Noise XX and the GCS filter in TypeScript, was written for Airhop.
+bitchat is public domain, so Airhop ports its logic freely. Which bitchat file each Airhop module follows is kept with the `@upstream-sync` agent, which uses that map to check each bitchat release. Everything bitchat has no equivalent for, from dual-role GATT in React Native to Noise XX and the GCS filter in TypeScript, was written for Airhop.

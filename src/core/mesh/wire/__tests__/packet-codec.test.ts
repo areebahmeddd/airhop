@@ -1,5 +1,5 @@
 // Wire-format tests for the bitchat-compatible binary codec. These lock in
-// byte-level behavior that must match bitchat-ios and bitchat-android: v1 + v2
+// byte-level behavior that must match bitchat: v1 + v2
 // headers, PKCS#7 padding, raw-DEFLATE compression, and signing over the padded
 // encoding.
 import { ed25519 } from "@noble/curves/ed25519.js";
@@ -153,7 +153,7 @@ describe("packet-codec", () => {
       expect((encoded[11] & Flags.COMPRESSED) !== 0).toBe(false);
     });
 
-    // bitchat-ios refuses a file or Noise frame expanding past 32:1, so a
+    // bitchat refuses a file or Noise frame expanding past 32:1, so a
     // repetitive file compressed further would never arrive there.
     it("leaves a file uncompressed past 32:1, and compresses it below", () => {
       const flat = new Uint8Array(8 * 1024);
@@ -252,7 +252,7 @@ describe("packet-codec", () => {
     });
   });
 
-  // The wire pads to the next multiple of 256, as bitchat-ios does; the signing
+  // The wire pads to the next multiple of 256, as bitchat does; the signing
   // preimage keeps the power-of-two blocks with 16 bytes of headroom. The two
   // disagree at exactly the sizes below, which is where swapping them would
   // show.
@@ -336,7 +336,7 @@ describe("packet-codec", () => {
         expect(ed25519.verify(p.signature, preimage, pub)).toBe(true);
         expect(verifyPacket(p, pub)).toBe(true);
 
-        // Two bitchat-ios releases signed the wire-padded encoding instead,
+        // Two bitchat releases signed the wire-padded encoding instead,
         // which Airhop does not accept (no workaround for that upstream bug).
         const wirePadded = pad(unsigned, optimalBlockSize(size));
         if (wirePadded.length !== preimage.length) {
@@ -363,9 +363,9 @@ describe("packet-codec", () => {
 
   // bitchat signs and verifies over the RE-ENCODED packet, so a re-encode has
   // to reproduce the originator's exact bytes. DEFLATE output is not canonical
-  // and the three implementations use three different encoders (Apple's
-  // compression_encode_buffer on iOS, zlib on Android, pako here), so a
-  // re-encode must reuse the payload as received rather than compressing again.
+  // and the two implementations use different encoders (Apple's
+  // compression_encode_buffer in bitchat, pako here), so a re-encode must reuse
+  // the payload as received rather than compressing again.
   //
   // These tests stand in for a foreign encoder using pako's pre-2.2 hash: it
   // emits a VALID but different DEFLATE stream for the same input, which is
@@ -566,9 +566,9 @@ describe("packet-codec", () => {
       expect(isBroadcast(makePacket())).toBe(true);
     });
 
-    // The two broadcast sentinels in use on the wire. bitchat-ios omits the
-    // recipient field; bitchat-android writes eight 0xFF bytes with
-    // HAS_RECIPIENT set. Both mean "everyone", and both must survive a decode.
+    // The two broadcast sentinels in use on the wire: an omitted recipient
+    // field, and eight 0xFF bytes with HAS_RECIPIENT set. Both mean "everyone",
+    // and both must survive a decode.
     it("isBroadcast accepts a decoded packet with the field omitted", () => {
       const decoded = decodePacket(encodePacket(makePacket()));
       expect(decoded).not.toBeNull();

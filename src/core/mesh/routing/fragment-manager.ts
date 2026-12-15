@@ -1,7 +1,7 @@
 // Fragment manager: split a packet too large for one BLE frame into frames that
 // fit, and reassemble them on the far side.
 //
-// Wire-compatible with bitchat-ios fragmentation.
+// Wire-compatible with bitchat's fragmentation.
 //
 // Fragment payload layout (inside a FRAGMENT / 0x20 packet):
 //   [8 bytes: fragment stream ID (u64 BE, random per original packet)]
@@ -53,12 +53,12 @@ const FRAME_OVERHEAD = 16 + 8 + 8 + FRAG_HEADER_LEN; // 45
 
 // Maximum data bytes per fragment, derived so the encoded frame lands exactly on
 // the budget. bitchat computes 469 from the same budget with a smaller header
-// (bitchat-ios cuts a larger link's limit less 43 instead); being a couple of
-// bytes under it costs nothing, because the chunk size is a sender-side choice
-// that the receiver never has to agree with.
+// (and cuts a larger link's limit less 43 instead); being a couple of bytes
+// under it costs nothing, because the chunk size is a sender-side choice that
+// the receiver never has to agree with.
 export const FRAG_DATA_SIZE = MAX_BLE_FRAME - FRAME_OVERHEAD; // 467 bytes
 
-// Max simultaneous reassembly slots. Matches bitchat.
+// Max simultaneous reassembly slots, bitchat's.
 const MAX_CONCURRENT = 128;
 
 // Bytes every assembly together may hold. Each slot is capped by its type's
@@ -71,11 +71,10 @@ const MAX_CONCURRENT = 128;
 const MAX_TOTAL_BYTES = 8 * 1024 * 1024;
 
 // The least data a fragment other than the last may carry. No sender cuts one
-// smaller: bitchat-ios never goes under 64 bytes, and Airhop's are
-// FRAG_DATA_SIZE. Refusing smaller
-// bounds a slot's entries by its byte budget over 64, where empty or tiny
-// fragments would pack up to 10,000 map entries into almost no bytes, across
-// every slot.
+// smaller: bitchat never goes under 64 bytes, and Airhop's are
+// FRAG_DATA_SIZE. Refusing smaller bounds a slot's entries by its byte budget
+// over 64, where empty or tiny fragments would pack up to 10,000 map entries
+// into almost no bytes, across every slot.
 const MIN_NONFINAL_FRAGMENT_BYTES = 64;
 
 // How long a partial assembly may sit SILENT before it is dropped. Measured
@@ -103,7 +102,7 @@ const MAX_FRAME_OVERHEAD_BYTES =
 
 // An assembly holds no more than the frame its claimed type could decode to,
 // so a stream labeled as a public message cannot buffer a file's worth of
-// memory. bitchat-ios caps an assembly the same way.
+// memory. bitchat caps an assembly the same way.
 function maxAssemblyBytes(originalType: number): number {
   return maxPayloadBytes(originalType as PacketType) + MAX_FRAME_OVERHEAD_BYTES;
 }
@@ -123,7 +122,7 @@ export interface AssemblyInfo {
   // single link can be attributed to the peer on that link.
   origin: string | null;
   // Whether every fragment carried IS_RSR. A reassembled sync reply passes
-  // only when this holds, as bitchat-ios requires, so a fresh stream of
+  // only when this holds, as bitchat requires, so a fresh stream of
   // unflagged fragments cannot smuggle an old packet in as a solicited reply.
   allRSR: boolean;
 }
@@ -183,7 +182,7 @@ export function fragmentPacket(
       // its packet hides.
       ttl: packet.ttl,
       flags: 0,
-      // bitchat-ios drops a reassembled sync reply unless every fragment
+      // bitchat drops a reassembled sync reply unless every fragment
       // carried the flag too. Replies are TTL 0, so it cannot spread.
       isRSR: packet.isRSR,
       senderID: senderIDBytes,
@@ -246,7 +245,7 @@ export function decodeFragmentPayload(
   const total = view.getUint16(10, false);
 
   if (total === 0 || total > 10_000 || index >= total) return null;
-  // A fragment of a fragment is refused, as bitchat-ios refuses it: no
+  // A fragment of a fragment is refused, as bitchat refuses it: no
   // conformant sender cuts one again, and nesting is how a stream would hide
   // its real type from the per-type checks above it.
   if (payload[12] === PacketType.FRAGMENT) return null;

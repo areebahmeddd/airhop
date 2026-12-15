@@ -1,4 +1,4 @@
-// The detail levels and the governor that picks between them, at bitchat-ios's
+// The detail levels and the governor that picks between them, at bitchat's
 // thresholds.
 
 import {

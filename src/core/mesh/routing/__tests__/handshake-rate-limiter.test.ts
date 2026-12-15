@@ -1,9 +1,9 @@
-// The Noise handshake throttle: bitchat-ios's per-peer and global budgets, and
+// The Noise handshake throttle: bitchat's per-peer and global budgets, and
 // which messages the global one counts.
 import { HandshakeRateLimiter } from "../handshake-rate-limiter";
 
 describe("HandshakeRateLimiter", () => {
-  test("10 per peer per minute, bitchat-ios's number", () => {
+  test("10 per peer per minute, bitchat's number", () => {
     const l = new HandshakeRateLimiter();
     for (let i = 0; i < 10; i++) expect(l.allow("p", i)).toBe(true);
     expect(l.allow("p", 11)).toBe(false);

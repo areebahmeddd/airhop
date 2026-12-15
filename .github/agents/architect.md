@@ -39,7 +39,7 @@ When the user shows you a file, a diff or a described change, work through this 
 - A new packet type sits at `0x50` or above (PROTOCOLS.md section 3); anything in bitchat's range is a hard rejection.
 - BLE Service UUID or Characteristic UUID changed: hard rejection.
 - Peer ID derivation changed: hard rejection.
-- A change bitchat reads: has it been exchanged with bitchat-ios and bitchat-android?
+- A change bitchat reads: has it been exchanged with bitchat?
 
 ### 4. Crypto Compliance
 

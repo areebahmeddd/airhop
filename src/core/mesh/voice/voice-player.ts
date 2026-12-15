@@ -27,10 +27,10 @@ const JITTER_BUFFER_MS = 350;
 //
 // This is the safety net under every burst that never says goodbye: a talker
 // who walks out of range, or whose END was lost on the way. bitchat's timeout
-// is 3 s on both clients too, so the same silence
-// resolves at the same moment on either client rather than leaving one of them
-// showing a talker the other has already given up on. Comfortably clear of the
-// 350 ms jitter buffer, so ordinary gaps never trip it.
+// is 3 s too, so the same silence resolves at the same moment on either side
+// rather than leaving one of them showing a talker the other has already given
+// up on. Comfortably clear of the 350 ms jitter buffer, so ordinary gaps never
+// trip it.
 const SESSION_TIMEOUT_MS = 3_000;
 
 // Maximum frames held in the jitter buffer per session (prevents memory abuse
@@ -41,7 +41,7 @@ const MAX_BUFFERED_FRAMES = 64;
 const MAX_CONCURRENT_SESSIONS = 8;
 
 // Total audio bytes one burst may deliver before it is cut off, and the rate it
-// may deliver them at, both bitchat's.
+// may deliver them at, as bitchat sets them.
 //
 // The buffer cap above bounds MEMORY; these bound TIME. Without them a peer in
 // range can hold the floor indefinitely, streaming into whichever room the
@@ -53,7 +53,7 @@ const MAX_BURST_BYTES = 384 * 1024;
 const MAX_BYTES_PER_SECOND = 6_000;
 
 // How long an END waits for DATA it counts but this side has not heard, as
-// long as bitchat-ios waits. Each relay hop jitters every packet on its own,
+// long as bitchat waits. Each relay hop jitters every packet on its own,
 // so the last DATA and the END, sent in one tick, can swap places on a relayed
 // path; the straggler is tens of milliseconds behind, and one lost for good
 // costs only this wait.
@@ -63,7 +63,7 @@ const END_GRACE_MS = 500;
 // breaking a cap. A straggler after END would otherwise open a fresh session
 // that clips the real tail and holds the floor for the idle timeout; one after
 // CANCELED would play the words the talker took back; and a cut-off burst's
-// next packet would hand a flooding peer a fresh budget. bitchat-ios caps its
+// next packet would hand a flooding peer a fresh budget. bitchat caps its
 // finished-burst registry at 32 too. Bounded by count alone: an entry only has
 // to outlive the stragglers and floods of its own burst, and a burst is
 // identified by 8 random bytes, so a talker starting a genuinely new one is
@@ -411,7 +411,7 @@ export class VoicePlayer {
   //
   // A group-scoped burst is refused here: it only ever travels sealed inside a
   // member's Noise session, so one broadcast in the clear is either misbuilt or
-  // someone injecting audio into a group they cannot reach. bitchat-ios drops
+  // someone injecting audio into a group they cannot reach. bitchat drops
   // it on the public path too.
   handlePacket(packet: Packet, senderPeerID: string): void {
     const burst = decodeBurstPacket(packet.payload);
@@ -454,8 +454,7 @@ export class VoicePlayer {
         // Starting from a DATA packet is safe because the codec is not really
         // in question: 0x01 is the only value the format defines, and a burst
         // in any other codec would have been refused at the START anyway. This
-        // is a receive-side recovery, so nothing on the wire changes and a
-        // bitchat sender needs to do nothing differently.
+        // is a receive-side recovery, so nothing on the wire changes.
         const session =
           this.sessions.get(key) ??
           this.openSession(

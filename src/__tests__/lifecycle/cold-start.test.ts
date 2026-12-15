@@ -80,9 +80,9 @@ import { Verdict } from "../harness/verdict";
 installOfflineWebSocket();
 
 // How long a fresh grant takes to become effective in the Bluetooth stack (see
-// permissionSettleMs in os.ts). bitchat-android waits a flat 1000ms for it;
-// Airhop retries until the stack accepts instead, which is correct on a slow
-// device and instant on a fast one.
+// permissionSettleMs in os.ts). Airhop retries until the stack accepts rather
+// than waiting a flat delay, which is correct on a slow device and instant on a
+// fast one.
 const REAL_GRANT_SETTLE_MS = 600;
 
 // A phone with working Wi-Fi Aware. Without one the shim answers as a phone
@@ -556,7 +556,7 @@ describe("cold start and permissions", () => {
     androidOS = jest.replaceProperty(Platform, "OS", "android");
     const v = new Verdict(
       "S11b",
-      "onStartFailure arrives after startAdvertising resolved: retried on bitchat-android's backoff, never in a tight loop",
+      "onStartFailure arrives after startAdvertising resolved: retried on a backoff, never in a tight loop",
       os,
     );
     const native = androidDevice(os);

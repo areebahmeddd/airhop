@@ -51,7 +51,7 @@ const strings: Strings = {
   "home.hero.download": "دانلود اپلیکیشن",
   "home.hero.badges": "پروانهٔ MIT · رایگان و متن‌باز · سازگار با bitchat",
   "home.hero.group.mobile": "موبایل",
-  "home.hero.group.desktop": "دسکتاپ",
+  "home.hero.group.other": "سایر",
   "home.hero.option.zapstore": "امضاشده در Nostr",
   "home.hero.option.apk": "دانلود مستقیم",
   "home.hero.option.soon": "به‌زودی",

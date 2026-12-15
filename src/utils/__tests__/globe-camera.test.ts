@@ -1,4 +1,4 @@
-// How the picker's view moves and what it selects, against bitchat-ios's own
+// How the picker's view moves and what it selects, against bitchat's own
 // cases. The selection must be the cell under the screen center, so these pin
 // encodes against fixed views.
 

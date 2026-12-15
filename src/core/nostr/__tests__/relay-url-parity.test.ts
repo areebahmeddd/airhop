@@ -40,7 +40,7 @@ const EDGE_CASES: string[] = [
   "192.168.1.1",
   "10.0.0.1:443",
   // IPv4 in the spellings a WHATWG parser also accepts. Both copies refuse
-  // these, deliberately stricter than bitchat-ios, whose rule catches only the
+  // these, deliberately stricter than bitchat, whose rule catches only the
   // all-decimal form. No real TLD is numeric, so the directory is unaffected.
   "0x7f.1",
   "0x7f.0.0.1",

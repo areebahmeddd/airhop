@@ -2,7 +2,7 @@
 // frame, signing, packet IDs, the announce TLVs, and the fragment and UUID
 // constants.
 //
-// All of it is a wire contract shared with bitchat-ios and bitchat-android, so
+// All of it is a wire contract shared with bitchat, so
 // it is pinned to the literal bytes PROTOCOLS.md gives
 // rather than to whatever the current code produces. A change here is a
 // protocol change and has to be deliberate: the same key must derive the same
@@ -257,7 +257,7 @@ describe("signature coverage (relay TTL compat)", () => {
 });
 
 // ---- PacketID Derivation ----
-// Matches bitchat-ios and bitchat-android:
+// Matches bitchat:
 //   SHA-256(type[1] | senderID[8] | timestamp_u64_BE[8] | payload)[0:16]
 
 describe("packet ID derivation (dedup and gossip sync key)", () => {

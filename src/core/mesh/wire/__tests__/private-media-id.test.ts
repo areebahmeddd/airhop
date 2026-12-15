@@ -9,7 +9,7 @@ const BOB = "8899aabbccddeeff";
 const IOS_NAME = "img_20260725_105708_1CC2760D-76AA-40C3-8013-C7FAA6C2EF99.jpg";
 
 describe("privateMediaStableID", () => {
-  it("matches bitchat-ios's version-one golden vector", () => {
+  it("matches bitchat's version-one golden vector", () => {
     expect(privateMediaStableID(ALICE, BOB, IOS_NAME)).toBe(
       "media-910bd42c65060ab76bb6406f220c4516",
     );

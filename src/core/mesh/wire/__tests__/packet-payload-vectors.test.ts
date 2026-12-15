@@ -9,7 +9,7 @@
 // A test that encodes and decodes with Airhop's own codec proves only that we
 // agree with ourselves.
 //
-// The expected bytes below were written by reading bitchat-ios's OWN encoders,
+// The expected bytes below were written by reading bitchat's OWN encoders,
 // not by running ours and recording the output. Each block states the rule it
 // encodes. If either implementation drifts, these fail; if they are regenerated
 // from our own output they stop being worth anything, so don't.
@@ -267,7 +267,7 @@ describe("bitchat vector: public channel message payload", () => {
     }
   });
 
-  // bitchat-ios drops a payload it cannot read as UTF-8 rather than showing
+  // bitchat drops a payload it cannot read as UTF-8 rather than showing
   // replacement characters. So does Airhop, on the type they share.
   test("undecodable bytes are dropped, not rendered", () => {
     // 0xC3 opens a two-byte sequence that never arrives.

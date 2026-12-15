@@ -109,8 +109,7 @@ describe("presence", () => {
 //
 // Presence is the one thing in this app that publishes location on purpose, so
 // what it refuses to publish is as much the feature as what it publishes. Each
-// rule below comes from the cross-platform GeohashPresenceSpec, which both
-// bitchat clients implement identically.
+// rule below comes from bitchat's GeohashPresenceSpec.
 describe("presence broadcast policy", () => {
   it("coarse cells may broadcast: region, province, city", () => {
     expect(mayBroadcastPresence(2)).toBe(true); // region

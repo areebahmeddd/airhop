@@ -8,7 +8,7 @@ import {
   sealRemoteMediaBlob,
 } from "../remote-media-blob";
 
-// The layout bitchat-ios stores (CryptoKit's `SealedBox.combined`):
+// The layout bitchat stores (CryptoKit's `SealedBox.combined`):
 // nonce || ciphertext || tag.
 function seal(key: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array) {
   const blob = new Uint8Array([

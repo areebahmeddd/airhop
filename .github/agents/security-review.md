@@ -54,7 +54,7 @@ Check for:
 
 ### 3. Packet Signing & Verification
 
-**Rule:** Every outgoing packet is signed, except the types bitchat leaves unsigned (Noise handshakes, Noise transport, fragments, ping, pong and carrier broadcasts). Noise transport (`NOISE_ENCRYPTED`) carries every DM, receipt and Double Ratchet message (Noise payload `0x55`) unsigned, as bitchat-ios sends it: the session's AEAD authenticates it to the recipient alone, so a DM over the mesh is deniable (courier mail and internet DMs are not: a courier deposit and a gift wrap's seal are signed; the `0x57` DM prekey batch inside is signed and names its recipient, so it shows two phones exchanged keys, never what they said). A signature arriving on one (bitchat-ios signs a DM it source-routes, bitchat-android signs every one) is ignored. A group message from bitchat arrives unsigned and authenticates inside its ciphertext, so its handler keys on the inner signing key, never the outer sender ID. Every signed incoming packet is verified before display or action, and one that fails is dropped silently. The codec only encodes and decodes: `signPacket` and `verifyPacket` are called by `mesh-service.ts`. Relaying is separate: a relay forwards bytes it may not be able to check, except `LEAVE`, `FILE_TRANSFER`, `VOICE_FRAME`, `VIDEO_FRAME` and `BOARD_POST`, which are verified before the relay decision (`mayRelay`).
+**Rule:** Every outgoing packet is signed, except the types bitchat leaves unsigned (Noise handshakes, Noise transport, fragments, ping, pong and carrier broadcasts). Noise transport (`NOISE_ENCRYPTED`) carries every DM, receipt and Double Ratchet message (Noise payload `0x55`) unsigned, as bitchat sends it: the session's AEAD authenticates it to the recipient alone, so a DM over the mesh is deniable (courier mail and internet DMs are not: a courier deposit and a gift wrap's seal are signed; the `0x57` DM prekey batch inside is signed and names its recipient, so it shows two phones exchanged keys, never what they said). A signature arriving on one (bitchat signs a DM it source-routes) is ignored. A group message from bitchat arrives unsigned and authenticates inside its ciphertext, so its handler keys on the inner signing key, never the outer sender ID. Every signed incoming packet is verified before display or action, and one that fails is dropped silently. The codec only encodes and decodes: `signPacket` and `verifyPacket` are called by `mesh-service.ts`. Relaying is separate: a relay forwards bytes it may not be able to check, except the types `mayRelay` verifies before the relay decision (listed below).
 
 Check for:
 
@@ -89,7 +89,7 @@ Check for:
 - Static key reuse across sessions (static keys are long-term; ephemeral keys are per-handshake): **FAIL** if ephemeral keys are cached
 - MixHash/MixKey called out of order versus the Noise XX pattern: **FAIL**
 - Prologue data not included in hash if used: **FAIL**
-- A courier seal or open without bitchat-ios's prologue for its version (`sealPrologue`): **FAIL**
+- A courier seal or open without bitchat's prologue for its version (`sealPrologue`): **FAIL**
 - Replay window aging recorded nonces the wrong way (a new highest nonce must shift the LSB-first bitmap left; see `noise-sessions.md`): **FAIL**
 - Inbound handshakes not rate-limited, or a failed msg2/msg3 discarding the pending handshake instead of being read on a clone: **FAIL**
 - Session keys not cleared from memory after session end: **WARN**

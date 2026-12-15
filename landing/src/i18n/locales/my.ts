@@ -51,7 +51,7 @@ const strings: Strings = {
   "home.hero.download": "အက်ပ်ဒေါင်းလုဒ်လုပ်ရန်",
   "home.hero.badges": "MIT လိုင်စင် · အခမဲ့နှင့် ပွင့်လင်းအရင်းအမြစ် · bitchat နှင့် တွဲသုံးနိုင်",
   "home.hero.group.mobile": "မိုဘိုင်း",
-  "home.hero.group.desktop": "ကွန်ပျူတာ",
+  "home.hero.group.other": "အခြား",
   "home.hero.option.zapstore": "Nostr တွင် လက်မှတ်ထိုးထားသည်",
   "home.hero.option.apk": "တိုက်ရိုက်ဒေါင်းလုဒ်",
   "home.hero.option.soon": "မကြာမီလာမည်",

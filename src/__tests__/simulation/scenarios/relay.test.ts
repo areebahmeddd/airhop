@@ -5,7 +5,7 @@
 // PROTOCOLS.md section 10.
 //
 // R08 onward are the other side: what an Airhop phone, which does check a few
-// types before forwarding them as bitchat-ios does, refuses to carry.
+// types before forwarding them as bitchat does, refuses to carry.
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
@@ -440,7 +440,7 @@ const sentBy = (p: Packet, d: SimDevice): boolean =>
   bytesToHex(p.senderID) === d.peerID;
 
 test("R08 a forged board post, file, voice or video frame is relayed by no one", async () => {
-  // bitchat-ios checks these before it relays them, and relays only what its
+  // bitchat checks these before it relays them, and relays only what its
   // handler accepted. Carried unchecked, each costs its forger nothing and
   // every relay the airtime; a file arriving whole is cut into hundreds of
   // Bluetooth fragments per neighbor.
@@ -717,7 +717,7 @@ test("R10 a packet under a phone's own ID is not relayed by it, and still warns 
 });
 
 test("R11 a forged announce or public message is relayed by no one", async () => {
-  // bitchat-ios relays these only once its handler accepted them. A forged
+  // bitchat relays these only once its handler accepted them. A forged
   // one costs nothing to make, and a copy reaching a phone first would take
   // the packet ID, which leaves the signature out, from the genuine one.
   const s = (scenario = new Scenario({

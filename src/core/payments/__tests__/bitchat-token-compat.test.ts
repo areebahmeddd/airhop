@@ -9,7 +9,7 @@
 // needs a positive amount) must be able to walk whatever cashu-ts emits, or
 // payments become silent blobs there.
 //
-// `decodeLikeBitchat` is a literal port of bitchat-ios's V4 token decoder and
+// `decodeLikeBitchat` is a literal port of bitchat's V4 token decoder and
 // its CBOR reader, kept diffable against the Swift. A failure here means Airhop
 // and bitchat have diverged on payments, with no error on either side.
 
@@ -39,7 +39,7 @@ type CBOR =
 const MAX_DEPTH = 16;
 const MAX_CONTAINER = 10_000;
 
-// Faithful to bitchat-ios's CBOR reader, including its refusal of
+// Faithful to bitchat's CBOR reader, including its refusal of
 // indefinite-length items (info 31) and reserved heads (28-30).
 class Reader {
   private i = 0;
@@ -179,7 +179,7 @@ interface Chip {
   memo: string | null;
 }
 
-// bitchat-ios's token decoder on the V4 path, non-strict (a chat chip).
+// bitchat's token decoder on the V4 path, non-strict (a chat chip).
 function decodeLikeBitchat(raw: string): Chip | null {
   const token = raw.trim();
   if (token.length < 12 || token.length > 60_000) return null;
@@ -284,7 +284,7 @@ describe("a token Airhop sends renders as money in bitchat", () => {
 });
 
 // bitchat's private message frame is 255 bytes, which DLEQ proofs overrun
-// even for one coin. Without them the same coin fits, as bitchat-ios's own
+// even for one coin. Without them the same coin fits, as bitchat's own
 // tokens do, and still reads as the same money.
 describe("a token for a bitchat private message", () => {
   const withDleq: StoredProof = {

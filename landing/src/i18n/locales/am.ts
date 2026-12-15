@@ -51,7 +51,7 @@ const strings: Strings = {
   "home.hero.download": "መተግበሪያውን ያውርዱ",
   "home.hero.badges": "የ MIT ፈቃድ · ነጻና ክፍት ምንጭ · ከ bitchat ጋር ይሠራል",
   "home.hero.group.mobile": "ተንቀሳቃሽ",
-  "home.hero.group.desktop": "ኮምፒውተር",
+  "home.hero.group.other": "ሌሎች",
   "home.hero.option.zapstore": "በ Nostr የተፈረመ",
   "home.hero.option.apk": "ቀጥታ ማውረድ",
   "home.hero.option.soon": "በቅርቡ ይመጣል",

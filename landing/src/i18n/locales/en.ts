@@ -49,7 +49,7 @@ export const strings = {
   "home.hero.download": "Download the app",
   "home.hero.badges": "MIT licensed · Free and open source · Works with bitchat",
   "home.hero.group.mobile": "Mobile",
-  "home.hero.group.desktop": "Desktop",
+  "home.hero.group.other": "Other",
   "home.hero.option.zapstore": "Signed on Nostr",
   "home.hero.option.apk": "Direct download",
   "home.hero.option.soon": "Coming soon",

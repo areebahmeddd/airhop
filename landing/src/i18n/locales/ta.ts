@@ -51,7 +51,7 @@ const strings: Strings = {
   "home.hero.download": "செயலியைப் பதிவிறக்கு",
   "home.hero.badges": "MIT உரிமம் · இலவசம், திறந்த மூலம் · bitchat உடன் இணக்கம்",
   "home.hero.group.mobile": "கைபேசி",
-  "home.hero.group.desktop": "கணினி",
+  "home.hero.group.other": "பிற",
   "home.hero.option.zapstore": "Nostr இல் கையொப்பமிடப்பட்டது",
   "home.hero.option.apk": "நேரடிப் பதிவிறக்கம்",
   "home.hero.option.soon": "விரைவில்",

@@ -1,9 +1,9 @@
 // How much of the globe a moving frame draws, chosen from measured frame time.
 //
-// bitchat-ios's thresholds. Detail drops while the globe moves on a slow
-// phone and comes back once it rests. The selected cell, its neighbors and the
-// city dots are never shed: they are cheap next to the land, and making them
-// vanish under a finger reads as a rendering bug.
+// bitchat's thresholds. Detail drops while the globe moves on a slow phone and
+// comes back once it rests. The selected cell, its neighbors and the city dots
+// are never shed: they are cheap next to the land, and making them vanish
+// under a finger reads as a rendering bug.
 //
 // The governor is plain data mutated by worklets, so it can live in a shared
 // value on the UI thread.

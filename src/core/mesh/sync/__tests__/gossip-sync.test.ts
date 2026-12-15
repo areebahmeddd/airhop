@@ -168,7 +168,7 @@ describe("GossipSync class", () => {
   });
 
   // The empty filter reads "I hold nothing", so the answer is everything: how
-  // a newcomer collects what it missed, as bitchat-ios asks too.
+  // a newcomer collects what it missed, as bitchat asks too.
   test("an empty store still asks, with the empty filter", () => {
     const gs = new GossipSync();
     const decoded = decodeGossipFilterPayload(request(gs, identity).payload)!;
@@ -291,7 +291,7 @@ describe("GossipSync: candidate age bounds", () => {
   const identity = makeIdentity();
 
   // Presence that outlives its sender is a lie the mesh tells about who is in
-  // the room. 60s is a consensus rule in bitchat-android's sync spec.
+  // the room.
   test("an announce older than 60s is neither advertised nor offered", () => {
     const gs = new GossipSync();
     gs.track(makePacket(PacketType.ANNOUNCE, 61_000, new Uint8Array([1])));
@@ -300,7 +300,7 @@ describe("GossipSync: candidate age bounds", () => {
     expect(gs.handleFilter(emptyFilterPacket())).toHaveLength(0);
   });
 
-  // bitchat-ios serves and accepts six hours of public history.
+  // bitchat serves and accepts six hours of public history.
   test("a public message stays a candidate for 6 hours", () => {
     const gs = new GossipSync();
     gs.track(
@@ -563,7 +563,7 @@ describe("GossipSync: response rate limiting", () => {
     expect(gs.handleFilter(emptyFilterPacket(), "peer-a")).toHaveLength(1);
   });
 
-  // bitchat-ios refuses the same values, and a
+  // bitchat refuses the same values, and a
   // request that cannot be read should not cost its sender a slot either.
   test("a malformed request spends none of the budget", () => {
     const gs = new GossipSync();
@@ -615,7 +615,7 @@ describe("GossipSync: request decode bounds", () => {
   });
 });
 
-// One store per kind, sized as bitchat-ios sizes its own, so one kind cannot
+// One store per kind, sized as bitchat sizes its own, so one kind cannot
 // evict another's history, and only what was accepted is kept.
 describe("GossipSync: stores", () => {
   const offered = (gs: GossipSync, type: PacketType): number =>
@@ -636,7 +636,7 @@ describe("GossipSync: stores", () => {
       );
     }
     expect(offered(gs, PacketType.CHANNEL_MSG)).toBe(5);
-    // Group messages keep bitchat-ios's 200, newest first out of the door.
+    // Group messages keep bitchat's 200, newest first out of the door.
     expect(offered(gs, PacketType.GROUP_MESSAGE)).toBe(200);
   });
 
@@ -769,7 +769,7 @@ describe("GossipSync: replies not kept", () => {
   });
 });
 
-// The encoder stores a bucket of 0 as 1, as bitchat-ios does, so the lookup
+// The encoder stores a bucket of 0 as 1, as bitchat does, so the lookup
 // has to map it the same way or a held packet reads as missing.
 describe("GossipSync: a packet in bucket 0", () => {
   const identity = makeIdentity();
@@ -797,7 +797,7 @@ describe("GossipSync: a packet in bucket 0", () => {
   });
 });
 
-// bitchat-ios sends one request per due schedule. In one union filter a busy
+// bitchat sends one request per due schedule. In one union filter a busy
 // room's messages push an older board post behind the since-cursor, and it is
 // never offered again.
 describe("GossipSync: one request per round", () => {

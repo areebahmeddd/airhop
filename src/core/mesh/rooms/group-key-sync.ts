@@ -1,10 +1,10 @@
 // Group key-sync request: a member that sees a post from an epoch it holds no
 // key for asks an admin to resend the current group state.
 //
-// Byte-compatible with bitchat-ios's request. It rides the same Noise
-// payload as a key update (groupKeyUpdate, 0x07), told apart by its magic
-// prefix, which no state can start with: read as a state TLV it is type 0x42
-// with a length of 0x434B, longer than any request.
+// Byte-compatible with bitchat's request. It rides the same Noise payload as a
+// key update (groupKeyUpdate, 0x07), told apart by its magic prefix, which no
+// state can start with: read as a state TLV it is type 0x42 with a length of
+// 0x434B, longer than any request.
 //
 //   "BCKS1\0" | 0x01 groupID(16) | 0x02 currentEpoch(u32) | 0x03 observedEpoch(u32)
 //             | 0x04 requester fingerprint(32) | 0x05 timestampMs(u64)
@@ -35,7 +35,7 @@ import {
 export const GROUP_KEY_SYNC_MAGIC = new TextEncoder().encode("BCKS1\0");
 const SIGNING_DOMAIN = new TextEncoder().encode("bitchat-group-keysync-v1");
 
-// bitchat-ios sends at most one request per group and admin in this window.
+// bitchat sends at most one request per group and admin in this window.
 export const GROUP_KEY_SYNC_COOLDOWN_MS = 10_000;
 
 export interface GroupKeySyncRequest {

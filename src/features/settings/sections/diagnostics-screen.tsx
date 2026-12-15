@@ -3,7 +3,7 @@
 // Read-only, deliberately and completely. bitchat's equivalent lets you change
 // protocol parameters (GCS filter size, GATT link caps, relay on/off), and that
 // is the wrong shape here: the constants match bitchat byte-for-byte, so a
-// slider that changes one stops this node interoperating with bitchat. The link
+// slider that changes one stops this node interoperating. The link
 // cap is a safety limit (Android refuses past about 7 GATT clients), and turning
 // relay off makes a node a freeloader on everyone else's mesh.
 //

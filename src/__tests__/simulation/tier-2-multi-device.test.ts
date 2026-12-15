@@ -124,9 +124,9 @@ test("B01 a message crosses a chain of phones that cannot hear each other", asyn
   // relayed hop by hop down the line. Speaking the instant the LINKS are up
   // races that: the far nodes relay the message correctly but cannot yet
   // authenticate it, so they forward without displaying, and nothing re-sends
-  // it. That is the signature rule working as designed (bitchat behaves the
-  // same way), but it makes "did it arrive" a question about announce timing
-  // rather than about routing, which is what this scenario is for.
+  // it. That is the signature rule working as designed, but it makes "did it
+  // arrive" a question about announce timing rather than about routing, which
+  // is what this scenario is for.
   const chainKnowsSender = await waitForCoarse(
     s.world,
     () => devices.slice(1).every((d) => d.peers().includes(devices[0].peerID)),

@@ -51,7 +51,7 @@ const strings: Strings = {
   "home.hero.download": "I-download ang app",
   "home.hero.badges": "Lisensyadong MIT · Libre at open source · Gumagana sa bitchat",
   "home.hero.group.mobile": "Mobile",
-  "home.hero.group.desktop": "Desktop",
+  "home.hero.group.other": "Iba pa",
   "home.hero.option.zapstore": "Nilagdaan sa Nostr",
   "home.hero.option.apk": "Direktang download",
   "home.hero.option.soon": "Malapit na",

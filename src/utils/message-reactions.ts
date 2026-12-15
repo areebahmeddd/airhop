@@ -1,4 +1,4 @@
-// Which ID a reaction names a row by: the one bitchat-ios knows the message
+// Which ID a reaction names a row by: the one bitchat knows the message
 // by, which is not always the row's own key.
 
 import type { ChatMessage } from "@store/chat-store";

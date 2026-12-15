@@ -117,7 +117,7 @@ describe("fragmentPacket", () => {
     for (const f of frags) expect(f.flags & Flags.SIGNED).toBe(0);
   });
 
-  // bitchat-ios drops a reassembled sync reply unless every fragment
+  // bitchat drops a reassembled sync reply unless every fragment
   // carried the flag, so it is copied from the parent and never invented.
   test("fragments carry the parent's sync-reply flag on the wire", () => {
     const reply = makeLargePacket(FRAG_DATA_SIZE * 2, identity);
@@ -180,7 +180,7 @@ describe("decodeFragmentPayload", () => {
     expect(decodeFragmentPayload(buf)).toBeNull();
   });
 
-  // No sender cuts a non-final fragment under 64 bytes (bitchat-ios's
+  // No sender cuts a non-final fragment under 64 bytes (bitchat's
   // minimum), so tiny ones only pad out a slot's entry count.
   function header(index: number, total: number, dataBytes: number) {
     const buf = new Uint8Array(13 + dataBytes);
@@ -810,7 +810,7 @@ describe("a spoofed fragment cannot damage somebody else's transfer", () => {
     }
   });
 
-  // bitchat-ios holds a reassembled sync reply to IS_RSR on every
+  // bitchat holds a reassembled sync reply to IS_RSR on every
   // fragment, so one unflagged fragment is enough to say no.
   test("completion reports whether every fragment carried IS_RSR", () => {
     const identity = makeIdentity();

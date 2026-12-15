@@ -3,8 +3,8 @@
 // to, the segment badges and the store's pin rule all read one answer.
 //
 // Direct holds conversations with people picked by name: one to one, or a
-// private group's fixed roster, as bitchat-ios keeps its groups in the inbox
-// beside DMs. Channels holds rooms joined by name, link or place.
+// private group's fixed roster. Channels holds rooms joined by name, link or
+// place.
 
 import { isDmChannel, isGroupChannel } from "./channel-key";
 

@@ -8,8 +8,7 @@
 // Persisted, for the same reason the DM outbox is: "they will get this when they
 // are next in range" has to survive an app restart to mean anything. In memory
 // only, closing the app would lose every owed invite and rotation, leaving the
-// creator a working group the member never learns exists. bitchat-ios keeps
-// its owed invites and key updates across a restart too.
+// creator a working group the member never learns exists.
 //
 // The stored payload is a group state, which carries the epoch key. That is the
 // same key group-store already holds for the same group on the same device, so

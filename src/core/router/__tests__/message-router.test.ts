@@ -645,9 +645,9 @@ describe("MessageRouter", () => {
   });
 
   // A phone in the background announces far less often than any registry
-  // window (bitchat-android every 60 s to 5 min), yet the link to it is up. As
-  // in bitchat-ios, a connected peer is reachable, so a DM to it still takes
-  // the radio rather than Nostr or the outbox.
+  // window, yet the link to it is up. As in bitchat, a connected peer is
+  // reachable, so a DM to it still takes the radio rather than Nostr or the
+  // outbox.
   describe("a peer on a link we hold", () => {
     const peerID = "aabbccdd00112233";
     const LONG_SILENCE_MS = 5 * 60_000;

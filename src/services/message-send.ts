@@ -74,7 +74,7 @@ export function transmitMessage(
     //
     // Reporting "sent" whenever the packet is merely sealed gives a message to
     // a group nobody is in range of a tick it has not earned. Groups have no
-    // delivery receipts on either client, so this tick is all the user gets
+    // delivery receipts on Airhop or bitchat, so this tick is all the user gets
     // and it has to be true: a link, or a live relay taking a member's copy.
     const sent = service.sendGroupMessage(
       groupIDOf(msgChannel),

@@ -1,9 +1,9 @@
 // Bulletin-board wire format (MessageType.boardPost = 0x23 payloads).
 //
 // Byte-identical to bitchat's board packets, so a signed Airhop board post or
-// tombstone verifies on bitchat-ios and bitchat-android and vice versa. A board
-// post is a signed, persistent notice designed to outlive chat: it lives until
-// its author-chosen expiry (max 7 days). A tombstone is a signed deletion marker
+// tombstone verifies on bitchat and vice versa. A board post is a signed,
+// persistent notice designed to outlive chat: it lives until its author-chosen
+// expiry (max 7 days). A tombstone is a signed deletion marker
 // only the author's key can produce.
 //
 // TLV layout (type u8, length u16 big-endian, value):
@@ -96,7 +96,7 @@ export const URGENT: number = URGENT_FLAG;
 // Whether a board payload is an urgent post, from its flags TLV alone. The
 // relay decision asks it of every board packet it forwards, before (or
 // without) a full decode, so it reads no further than that one field, as
-// bitchat-ios does.
+// bitchat does.
 export function boardUrgentFlag(payload: Uint8Array): boolean {
   let off = 0;
   while (off + 3 <= payload.length) {

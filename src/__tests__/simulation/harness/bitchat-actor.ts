@@ -27,12 +27,6 @@ import {
   encodeGossipFilterPayload,
 } from "@core/mesh/sync/gossip-sync";
 import {
-  encodeBurstData,
-  encodeBurstEnd,
-  encodeBurstStart,
-  VoiceCodec,
-} from "@core/mesh/voice/voice-capture";
-import {
   encodeBoardWire,
   newPostID,
   signBoardPost,
@@ -61,8 +55,8 @@ import type { Platform } from "../../harness/os";
 import type { RadioNode } from "./radio-fabric";
 import type { World } from "./world";
 
-// The packet types both bitchat clients define. Anything outside this set
-// reaches no handler on a real bitchat build.
+// The packet types bitchat defines. Anything outside this set reaches no
+// handler on a real bitchat build.
 //
 // 0x2A to 0x2C are listed as raw numbers because Airhop has no constant for
 // them: 0x2A and 0x2B are reserved upstream for courier spray-ack, and 0x2C is
@@ -173,7 +167,7 @@ export interface BitchatObservations {
   refusedCourierEnvelopes: number;
   // Packets whose signature did not verify against the claimed sender.
   rejectedSignatures: number;
-  // Public messages whose payload was not valid UTF-8, which bitchat-ios drops.
+  // Public messages whose payload was not valid UTF-8, which bitchat drops.
   rejectedPayloads: number;
   // Files it reassembled and decoded successfully, with the bytes that actually
   // arrived so a scenario can compare them against what was sent.
@@ -202,7 +196,6 @@ export interface BitchatObservations {
 
 export interface BitchatActorOptions {
   id: string;
-  platform?: Platform;
   seedByte?: number;
   nickname?: string;
   // Channels this node has joined. bitchat, like Airhop, only shows messages
@@ -212,7 +205,7 @@ export interface BitchatActorOptions {
 
 export class BitchatActor implements RadioNode {
   readonly id: string;
-  readonly platform: Platform;
+  readonly platform: Platform = "ios";
   readonly peerID: string;
   readonly spec: { canAdvertise?: boolean } = {};
   readonly os = { appForeground: true };
@@ -273,7 +266,6 @@ export class BitchatActor implements RadioNode {
     opts: BitchatActorOptions,
   ) {
     this.id = opts.id;
-    this.platform = opts.platform ?? "ios";
     this.nickname = opts.nickname ?? opts.id;
     this.channels = new Set(opts.channels ?? ["#bluetooth"]);
 
@@ -567,42 +559,6 @@ export class BitchatActor implements RadioNode {
     );
   }
 
-  // Hold the push-to-talk button, the way a bitchat user does: START, a run of
-  // DATA packets, then END. Sent as one burst rather than paced over real time,
-  // because what this exercises is acceptance, not the jitter buffer.
-  //
-  // Every frame goes out with the all-0xFF recipient sentinel that
-  // bitchat-android writes with HAS_RECIPIENT set, which is the encoding a
-  // receiver has to recognize as broadcast on top of the omitted-field form
-  // that bitchat-ios and Airhop emit.
-  sendVoiceBurst(dataPackets = 3): void {
-    const burstID = new Uint8Array(8).fill(0xa0 + (dataPackets & 0x0f));
-    const frame = new Uint8Array(60).fill(0x5a);
-    const payloads = [encodeBurstStart(burstID, VoiceCodec.AAC_LC_16KHZ_MONO)];
-    for (let seq = 1; seq <= dataPackets; seq++) {
-      payloads.push(encodeBurstData(burstID, seq, [frame]));
-    }
-    payloads.push(
-      encodeBurstEnd(burstID, dataPackets + 1, dataPackets, dataPackets * 100),
-    );
-
-    this.world.say("BITCHAT_SEND", `${this.id}: voice burst`);
-    for (const payload of payloads) {
-      this.broadcast(
-        this.sign({
-          type: PacketType.VOICE_FRAME,
-          ttl: 3,
-          flags: Flags.SIGNED,
-          senderID: this.peerIDBytes(),
-          recipientID: new Uint8Array(8).fill(0xff),
-          timestamp: Date.now(),
-          signature: new Uint8Array(64),
-          payload,
-        }),
-      );
-    }
-  }
-
   // ---- receiving ----
 
   private onPacket(linkID: string, dataBase64: string): void {
@@ -812,7 +768,7 @@ export class BitchatActor implements RadioNode {
       return;
     }
     // The whole payload is the message, and it belongs to the one public room.
-    // Decoded the way bitchat-ios decodes it: a payload that is not valid UTF-8
+    // Decoded the way bitchat decodes it: a payload that is not valid UTF-8
     // is dropped rather than shown ("Failed to decode message payload as UTF-8").
     let text: string;
     try {

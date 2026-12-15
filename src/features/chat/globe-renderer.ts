@@ -1,8 +1,8 @@
 // Draws one frame of the globe picker into a Skia picture, on the UI thread.
 //
-// Layers go in bitchat-ios's order: water, graticule, land
-// fills, coastlines, borders, the limb, city dots and names, the selected cell
-// and its eight neighbors with their labels, then the crosshair. It leaves out
+// Layers go in bitchat's order: water, graticule, land fills, coastlines,
+// borders, the limb, city dots and names, the selected cell and its eight
+// neighbors with their labels, then the crosshair. It leaves out
 // bitchat's decoration (a starfield, an atmosphere glow, gradient shading),
 // which Airhop's flat monochrome has no place for; the limb is a hairline
 // instead. Lakes are filled as water, where bitchat paints the Caspian as land.

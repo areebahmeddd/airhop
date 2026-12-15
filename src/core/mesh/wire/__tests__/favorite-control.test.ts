@@ -13,7 +13,7 @@ describe("isFavoriteControl", () => {
     expect(isFavoriteControl("[UNFAVORITED]:")).toBe(true);
   });
 
-  // bitchat-ios sends the signed binding as DM text too.
+  // bitchat sends the signed binding as DM text too.
   it("matches the signed binding Noise payload 0x22 also carries", () => {
     const sender = generateSecretKey();
     const text = new TextDecoder().decode(
@@ -22,7 +22,7 @@ describe("isFavoriteControl", () => {
     expect(isFavoriteControl(text)).toBe(true);
   });
 
-  it("matches after surrounding whitespace, as bitchat-android does", () => {
+  it("matches after surrounding whitespace", () => {
     expect(isFavoriteControl("  [FAVORITED]:npub1qqqqqqqq\n")).toBe(true);
   });
 

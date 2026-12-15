@@ -221,7 +221,7 @@ export class NostrClient {
   // Whether one of the default DM relays is live: the only relays a DM, a
   // location DM or a courier drop is published to. A location or custom relay
   // alone keeps isConnected true while every such publish has nowhere to go,
-  // so those sends must ask this instead (bitchat-ios isDMRelayConnected).
+  // so those sends must ask this instead (bitchat isDMRelayConnected).
   get isDMConnected(): boolean {
     for (const [url, live] of this.pool.listConnectionStatus()) {
       // nostr-tools keys the pool by its own normal form, with a trailing
@@ -271,7 +271,7 @@ export class NostrClient {
   // One pool subscription per relay and filter, never one across relays: the
   // pool reports a close only once every relay in a call has closed, and each
   // relay's subscription must be reopened on its own (see `open`). Dedup across
-  // relays is ours instead, in bitchat-ios's order: look up, verify, then
+  // relays is ours instead, in bitchat's order: look up, verify, then
   // record. An ID is recorded only once the pump has verified its event, so a
   // forged copy from one relay never hides the genuine one from another. (The
   // pool's own dedup within one relay records an ID before that, which only

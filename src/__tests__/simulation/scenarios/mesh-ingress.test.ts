@@ -269,9 +269,9 @@ test("MI02 a prekey bundle is kept only once its owner proves their key", async 
 });
 
 test("MI03 live voice from a clock running ahead is heard; too far ahead or too old is not", async () => {
-  // bitchat-ios bounds only the past for live frames (30 s) and leaves the
+  // bitchat bounds only the past for live frames (30 s) and leaves the
   // future to its two-minute ingress guard. Bounding the future at 30 s here
-  // would cut a fast-clocked talker off at every Airhop hop while bitchat-ios
+  // would cut a fast-clocked talker off at every Airhop hop while bitchat
   // phones hear and relay them.
   const s = (scenario = new Scenario({
     id: "MI03",
@@ -318,7 +318,7 @@ test("MI03 live voice from a clock running ahead is heard; too far ahead or too 
 });
 
 test("MI04 a burst silenced for a note stays quiet to its end, and the next one plays", async () => {
-  // bitchat-ios stops a burst when a note starts: one sound at a time, and the
+  // bitchat stops a burst when a note starts: one sound at a time, and the
   // listener chose the note.
   const s = (scenario = new Scenario({
     id: "MI04",
@@ -364,7 +364,7 @@ test("MI04 a burst silenced for a note stays quiet to its end, and the next one 
 test("MI05 a DM waiting on a handshake is not spent like a failed send", async () => {
   // Under a handshake nothing carrying the words has left the phone. Charged as
   // an attempt, a peer in range whose handshake never answers would see the
-  // message fail within minutes; bitchat-ios keeps it, bounded by the outbox's
+  // message fail within minutes; bitchat keeps it, bounded by the outbox's
   // week.
   const s = (scenario = new Scenario({
     id: "MI05",
@@ -459,10 +459,10 @@ test("MI06 a relay node's announce marks it as equipment until one without the m
 });
 
 test("MI07 a neighbor that goes quiet on a held link is still reached over the radio", async () => {
-  // A phone in the background announces once a minute or less (bitchat-android
-  // every 60 s to 5 min), far past any announce window. Its link is up, so as
-  // in bitchat-ios it is reachable: still on the radar, and a DM to it still
-  // takes the session rather than waiting for its next announce.
+  // A phone in the background announces once a minute or less, far past any
+  // announce window. Its link is up, so as in bitchat it is reachable: still on
+  // the radar, and a DM to it still takes the session rather than waiting for
+  // its next announce.
   const s = (scenario = new Scenario({
     id: "MI07",
     title: "quiet neighbor on a held link",

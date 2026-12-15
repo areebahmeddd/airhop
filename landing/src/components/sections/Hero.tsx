@@ -1,7 +1,7 @@
 import DitherWave from "@/components/ui/DitherWave";
 import { formatShortDate, useDirection, useLanguage, useT, type TranslationKey } from "@/i18n";
 import { useRichText } from "@/i18n/rich-text";
-import { CLI_URL, REPO_LINKS, STORE_LINKS } from "@/lib/links";
+import { REPO_LINKS, STORE_LINKS } from "@/lib/links";
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,9 +10,9 @@ import {
   Laptop,
   Monitor,
   Play,
+  RadioTower,
   Smartphone,
   Terminal,
-  Watch,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -63,12 +63,17 @@ const DOWNLOAD_GROUPS: DownloadGroup[] = [
     ],
   },
   {
-    headingKey: "home.hero.group.desktop",
+    headingKey: "home.hero.group.other",
     options: [
       { label: "macOS", descriptionKey: "home.hero.option.soon", icon: Laptop },
       { label: "Windows", descriptionKey: "home.hero.option.soon", icon: Monitor },
-      { label: "Watch", description: "watchOS · Wear OS", icon: Watch },
-      { label: "CLI", description: "Linux · Raspberry Pi", icon: Terminal, href: CLI_URL },
+      {
+        label: "Relay node",
+        description: "ESP32 · LoRa",
+        icon: RadioTower,
+        href: REPO_LINKS.firmwareReleases,
+      },
+      { label: "CLI", description: "Linux · Raspberry Pi", icon: Terminal, href: STORE_LINKS.npm },
     ],
   },
 ];

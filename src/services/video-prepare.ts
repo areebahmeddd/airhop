@@ -1,10 +1,10 @@
 // Shrink a video before it is sent, to the budget of whoever receives it.
 //
 // bitchat's clips are fitted to 100 KiB (MAX_BITCHAT_VIDEO_BYTES), so anything
-// a bitchat phone may receive is too: the Bluetooth room, where some listener
-// may run bitchat, and a DM to anyone not known to run Airhop. Another Airhop
-// phone takes the whole 1 MiB file ceiling, so a video between two Airhop
-// phones keeps as much quality as the mesh can carry.
+// a bitchat phone may receive is too: the Bluetooth room, where any listener
+// may be one, and a DM to anyone not known to run Airhop. Another Airhop phone
+// takes the whole 1 MiB file ceiling, so a video between two Airhop phones
+// keeps as much quality as the mesh can carry.
 //
 // A picked or recorded video is always re-encoded, however small. That is what
 // strips its metadata, the location a phone camera writes above all, just as

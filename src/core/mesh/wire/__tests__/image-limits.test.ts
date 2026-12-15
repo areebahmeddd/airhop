@@ -1,4 +1,4 @@
-// The header bounds bitchat-ios holds a received GIF or PNG to: 4096 px on an
+// The header bounds bitchat holds a received GIF or PNG to: 4096 px on an
 // edge and 120 frames. Anything malformed answers no.
 
 import { withinImageLimits } from "../image-limits";

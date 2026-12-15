@@ -7,19 +7,18 @@
 // share one public chat. Mesh-only peers (no internet) reach the rendezvous
 // through a nearby bridge peer via toBridge/fromBridge carriers.
 //
-// The design is bitchat-ios's (rendezvous events, the loop caches, per-role
-// rate limits, a jittered downlink) but keeps the dedup
-// simple: both the radio copy and the bridged copy key the timeline row on the
-// same content-derived stable ID, so duplicates collapse in either arrival
-// order without bitchat's alias-removal bookkeeping. The radio copy still wins
-// the row, as in bitchat: the chat store replaces a bridged row when the signed
-// radio copy arrives, since the hint the bridged row is keyed on is unsigned.
+// The design is bitchat's (rendezvous events, the loop caches, per-role rate
+// limits, a jittered downlink) but keeps the dedup simple: both the radio copy
+// and the bridged copy key the timeline row on the same content-derived stable
+// ID, so duplicates collapse in either arrival order without alias-removal
+// bookkeeping. The radio copy still wins the row: the chat store replaces a
+// bridged row when the signed radio copy arrives, since the hint the bridged
+// row is keyed on is unsigned.
 //
 // Two halves, with different consent:
 //   - Receiving fromBridge carriers over the radio is passive and leaks
-//     nothing, so it runs whatever the toggle and the internet switch say, as
-//     in bitchat-ios: two phones side by side should not disagree about what
-//     the room said.
+//     nothing, so it runs whatever the toggle and the internet switch say:
+//     two phones side by side should not disagree about what the room said.
 //   - Everything that touches the network (subscribing, which tells relays the
 //     cell; publishing; accepting deposits; carrying remote messages onto the
 //     radio) needs the toggle AND a Nostr client, which exists only while the
@@ -72,7 +71,7 @@ import { verifyEvent, type Event as NostrEvent } from "nostr-tools";
 import { getCoarseLocation } from "./location-service";
 
 // Geohash precision of the rendezvous cell (~1.2 km neighborhood), matching
-// bitchat-ios so both meet in the same cell.
+// bitchat so both meet in the same cell.
 export const CELL_PRECISION = 6;
 // Relays to publish/subscribe per cell. Shared with the geohash channels so
 // both converge on the same rendezvous set.
@@ -94,13 +93,13 @@ export const MAX_PENDING_DOWNLINKS = 30;
 // Holdoff before a downlink goes out. Every online bridger on an island hears
 // the same relay event at about the same moment, so sending at once means each
 // of them puts it on the radio. The spread lets the first carrier's broadcast
-// reach the others, which then stand down (bitchat-ios uses 0.2 to 1.5 s).
+// reach the others, which then stand down (bitchat uses 0.2 to 1.5 s).
 export const DOWNLINK_HOLDOFF_MIN_MS = 200;
 export const DOWNLINK_HOLDOFF_MAX_MS = 1_500;
 // Uplink deposits accepted per depositor per rolling minute.
 export const UPLINK_EVENTS_PER_MINUTE_PER_DEPOSITOR = 10;
 // Deposits held while no relay is live, bounded in total and per depositor so
-// one peer cannot fill the bag. bitchat-ios's limits.
+// one peer cannot fill the bag. bitchat's limits.
 export const MAX_QUEUED_UPLINKS = 20;
 export const MAX_QUEUED_UPLINKS_PER_DEPOSITOR = 5;
 // Accepted rendezvous events per rolling minute, in total and per signer.
@@ -118,13 +117,13 @@ const PRESENCE_MIN_INTERVAL_MS = 30_000;
 // re-resolve that recovers a launch which raced the location permission.
 const PRESENCE_INTERVAL_MS = 4 * 60 * 1000;
 // Event and radio-copy IDs each loop-prevention set remembers, as in
-// bitchat-ios.
+// bitchat.
 export const ID_SET_CAP = 512;
 // Prefix that separates the rendezvous identity from the location-channel
 // identity for the same cell. Without it the bridge would sign with the user's
 // #neighborhood key, and its events, which carry the durable mesh peer ID in
 // the `m` tag, would tie that pseudonym to the peer ID. Same label as
-// bitchat-ios, so both derive the same rendezvous key.
+// bitchat, so both derive the same rendezvous key.
 const RENDEZVOUS_IDENTITY_PREFIX = "bridge|";
 
 // The key every accepted-event count is held under. One limiter instance is the
@@ -134,7 +133,7 @@ const ALL = "all";
 // A remote-island message to render into the local #bluetooth timeline.
 export interface BridgeInboundMessage {
   id: string; // timeline id, from the signed event
-  reactionID: string; // what bitchat-ios names the message by
+  reactionID: string; // what bitchat names the message by
   radioRowID?: string; // the radio copy's timeline id, from the unsigned hint
   senderKey: string; // `nostr_<pubkey>` of the rendezvous author
   nickname: string;
@@ -240,7 +239,7 @@ export class BridgeService {
   private lastPresenceAtMs = 0;
   // The heartbeat names a precision-6 cell, finer than location presence ever
   // goes, so it is sent only while on screen, as geohash presence is and as
-  // bitchat-ios is by being suspended. Carrying deposits and downlinks needs
+  // bitchat is by being suspended. Carrying deposits and downlinks needs
   // no heartbeat and goes on in the background.
   private foreground = true;
 
@@ -482,7 +481,7 @@ export class BridgeService {
     const client = this.client;
     if (!this.enabled || client === null || nearbyOnly) return undefined;
     // A bridge met since the last refresh, which may be minutes away, still
-    // takes the message, as in bitchat-ios.
+    // takes the message.
     const cell = this.activeCell ?? this.peerAdvertisedCell();
     if (cell === null || content.length === 0) return undefined;
     const identity = this.identityFor(cell);
@@ -683,7 +682,7 @@ export class BridgeService {
     if (typeof event.id !== "string") return;
 
     // The Schnorr check is the expensive part, so each direction runs its
-    // cheap gates first, in bitchat-ios's order.
+    // cheap gates first, in bitchat's order.
     if (carrier.direction === CarrierDirection.TO_BRIDGE) {
       this.handleUplinkDeposit(carrier, event, fromPeerID);
     } else {
@@ -748,7 +747,7 @@ export class BridgeService {
     }
   }
 
-  // A deposit no relay took goes back in the bag, as bitchat-ios's relay
+  // A deposit no relay took goes back in the bag, as bitchat's relay
   // manager queues a send for a relay that is not connected, including across
   // a relay-pool rebuild. Not once the bag was dropped since: that is the user
   // withdrawing it.
@@ -858,9 +857,9 @@ export class BridgeService {
     if (parsed.content.length === 0) return;
     const parsedTs = Math.min(event.created_at, Math.floor(Date.now() / 1000));
     this.hooks.injectMessage({
-      // Keyed by the signed event, as in bitchat-ios: the radio hint is public
-      // and unsigned, so keying on it would let another signer copy it and take
-      // this row's place. The hint only names the radio copy, which wins.
+      // Keyed by the signed event: the radio hint is public and unsigned, so
+      // keying on it would let another signer copy it and take this row's
+      // place. The hint only names the radio copy, which wins.
       id: `bridge-${event.id}`,
       reactionID: event.id,
       ...(parsed.radioMessageIDHint !== undefined && {

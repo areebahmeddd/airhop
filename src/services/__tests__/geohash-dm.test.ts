@@ -784,7 +784,7 @@ describe("a receipt for a geo DM", () => {
 
 // Someone who has posted in the cell and then writes to us: the conversation
 // carries the name their posts carried, and follows it when they rename, as
-// bitchat-ios does. A presence heartbeat carries no name and changes nothing.
+// bitchat does. A presence heartbeat carries no name and changes nothing.
 describe("the name of a location peer who writes first", () => {
   const GEOHASH = "u4pruy";
   // Teleported, so it subscribes with a fixed geohash and no location fix.

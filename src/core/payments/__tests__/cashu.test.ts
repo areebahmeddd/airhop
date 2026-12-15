@@ -244,7 +244,7 @@ describe("a token's unit against its keysets", () => {
 });
 
 // NUT-00 makes an omitted unit sat. One a sender did write but that is no unit
-// code is malformed, never sats: bitchat-ios hides the amount the same way.
+// code is malformed, never sats: bitchat hides the amount the same way.
 describe("an invalid unit", () => {
   const V2_KEYSET = "01" + "ab".repeat(32);
   function v2Token(unit: string, amounts = [4]): string {

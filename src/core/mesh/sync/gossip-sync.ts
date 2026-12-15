@@ -1,6 +1,6 @@
 // Gossip sync using Golomb-Coded Set (GCS) filters.
 //
-// Wire-compatible with bitchat-ios's gossip sync.
+// Wire-compatible with bitchat's gossip sync.
 //
 // Protocol flow:
 //   1. Every 15 seconds, send each connected peer one REQUEST_SYNC per round
@@ -9,7 +9,7 @@
 //   2. On receiving a REQUEST_SYNC from a peer, decode the filter and send
 //      back any packets we have that the peer appears to be missing.
 //
-// Three rules the other implementations enforce too:
+// Three rules bitchat enforces too:
 //
 //   * REQUEST_SYNC is link-local (ttl 0). It asks what the peer on the far end
 //     of this link is missing; relaying it asks the wrong node.
@@ -47,11 +47,11 @@ import { PacketStore } from "./packet-store";
 const SYNC_INTERVAL_MS = 15_000;
 export const GCS_MAX_BYTES = 400;
 export const GCS_TARGET_FPR = 0.01; // 1%
-// The largest Golomb-Rice parameter a request may carry. bitchat-ios refuses
+// The largest Golomb-Rice parameter a request may carry. bitchat refuses
 // anything outside 1..32.
 const GCS_MAX_P = 32;
 
-// One store per kind of packet, sized as bitchat-ios sizes its own, so one
+// One store per kind of packet, sized as bitchat sizes its own, so one
 // kind flooding cannot evict another's history. Group messages are opaque to
 // anyone outside the group and so carried unverified. Board posts take the
 // board store's own cap; a post is a control frame, so 200 need no byte
@@ -61,29 +61,28 @@ const MESSAGE_BUDGET_BYTES = 8 * 1024 * 1024;
 const GROUP_CAPACITY = 200;
 const GROUP_BUDGET_BYTES = 4 * 1024 * 1024;
 const BOARD_CAPACITY = 200;
-// Announces are kept one per peer, the latest, as bitchat-ios keeps them. It
-// sets no count; this one is Airhop's, since a
-// verified announce costs nothing more than a freshly minted identity.
+// Announces are kept one per peer, the latest, as bitchat keeps them. It sets
+// no count; this one is Airhop's, since a verified announce costs nothing more
+// than a freshly minted identity.
 const ANNOUNCE_CAPACITY = 1000;
 // Sync replies remembered without being kept (see GossipSync.noteReply), as
 // many as the message store holds.
 const DECLINED_CAPACITY = MESSAGE_CAPACITY;
 
 // REQUEST_SYNC and every packet sent in answer to one travel exactly one hop.
-// bitchat sets ttl 0 in both directions and its sync spec states it as a
-// MUST. See the header note for what goes wrong without it.
+// bitchat sets ttl 0 in both directions. See the header note for what goes
+// wrong without it.
 const SYNC_TTL = 0;
 
 // How long a packet stays worth offering, per type. One blanket window would be
 // wrong in both directions: it would keep presence alive after its sender left,
 // and expire board posts meant to outlive everyone carrying them.
 
-// Presence that outlives its sender misreports who is in the room. 60s is a
-// consensus rule in bitchat-android's sync spec and matches bitchat-ios's
-// stale-peer timeout.
+// Presence that outlives its sender misreports who is in the room. 60s matches
+// bitchat's stale-peer timeout.
 const MAX_AGE_ANNOUNCE_MS = 60_000;
 // Carrying the room's recent history across a partition is the point of gossip.
-// bitchat-ios serves and accepts six hours of it. A shorter window here would
+// bitchat serves and accepts six hours of it. A shorter window here would
 // refuse the backfill it sends.
 export const MAX_AGE_MESSAGE_MS = 6 * 60 * 60 * 1000;
 // Board posts carry their own author-chosen expiry (max 7 days, PROTOCOLS.md
@@ -91,7 +90,7 @@ export const MAX_AGE_MESSAGE_MS = 6 * 60 * 60 * 1000;
 // backstop against an entry sitting in the sync store forever.
 const MAX_AGE_BOARD_MS = 7 * 24 * 60 * 60 * 1000;
 
-// Group messages, same window public messages get, as in bitchat-ios. A group
+// Group messages, same window public messages get, as in bitchat. A group
 // is a conversation, and a member who was away for a while is the case backfill
 // exists for. A roster change rotates the epoch key, so a message sealed under
 // the old one stops being readable whatever its age.
@@ -99,7 +98,7 @@ const MAX_AGE_GROUP_MS = MAX_AGE_MESSAGE_MS;
 
 // One REQUEST_SYNC can replay the whole store, so a peer asking in a tight loop
 // is an amplifier pointed at us and at the shared radio. Bounds how often one
-// peer can make us run a diff pass. bitchat-ios's limit.
+// peer can make us run a diff pass. bitchat's limit.
 const RESPONSE_LIMIT_MAX = 8;
 const RESPONSE_LIMIT_WINDOW_MS = 30_000;
 
@@ -119,7 +118,7 @@ const TYPE_BIT_GROUP = 10;
 //
 // Airhop-only, and safe in both directions: bitchat's SyncTypeFlags masks off
 // bits that map to no known type, so a request carrying this one is answered
-// with the types bitchat does know, and bitchat never sets it.
+// with the types it does know, and it never sets this one.
 //
 // Bit 24, not 11. bitchat's table ends at 10 and it allocates forward, so 11 is
 // the next value it would reach for. 24 leaves it thirteen and stays under 31,
@@ -171,14 +170,13 @@ export interface SyncRound {
   everyTicks: number; // of the 15 s sync tick
 }
 
-// One request per round rather than one filter over everything, as bitchat-ios
-// sends one per due schedule.
-// Each round gets the whole 400-byte filter and its own since-cursor. In one
-// filter a busy room's messages push board posts behind the cursor, where
-// nobody offers them again, and with six hours of messages held that takes
-// minutes rather than days.
+// One request per round rather than one filter over everything, as bitchat
+// sends one per due schedule. Each round gets the whole 400-byte filter and its
+// own since-cursor. In one filter a busy room's messages push board posts
+// behind the cursor, where nobody offers them again, and with six hours of
+// messages held that takes minutes rather than days.
 //
-// The rounds are bitchat-ios's: announces, public and group messages together
+// The rounds are bitchat's: announces, public and group messages together
 // (its message schedule, 15 s), and board posts alone every 60 s. Airhop's
 // named channels ride the message round. That is at most three requests per
 // peer in any 30 s, well inside the eight a responder answers.
@@ -266,7 +264,7 @@ function decodeTypeFlags(bytes: Uint8Array): number {
 
 // 8-byte value for GCS membership check:
 // h64 = first 8 bytes of SHA-256(packetID) as big-endian u64, sign bit cleared.
-// The sign-bit mask matches bitchat-ios.
+// The sign-bit mask matches bitchat.
 function packetIdToH64(packetId: Uint8Array): bigint {
   const hash = sha256(packetId);
   const view = new DataView(hash.buffer);
@@ -298,7 +296,7 @@ function estimateMaxElements(sizeBytes: number, p: number): number {
 // timestamp. Trimming in hash order would leave an arbitrary subset that no
 // timestamp describes.
 //
-// M formula: M = count * 2^P, matching bitchat-ios.
+// M formula: M = count * 2^P, matching bitchat.
 // This gives FPR ~= 1/2^P per element regardless of the set size.
 export function buildGcsFilter(
   h64s: bigint[],
@@ -447,7 +445,7 @@ export function decodeGcsFilter(
   return values;
 }
 
-// An h64 into [1, M), as bitchat-ios maps it. The encoder and the
+// An h64 into [1, M), as bitchat maps it. The encoder and the
 // lookup must agree: a bucket of 0 is stored as 1.
 function mapToRange(h64: bigint, modulo: bigint): bigint {
   const x = h64 % modulo;
@@ -569,7 +567,7 @@ export function decodeGossipFilterPayload(
   }
 
   if (p === undefined || m === undefined || data === undefined) return null;
-  // As bitchat-ios decodes it: m 0 would make every membership
+  // As bitchat decodes it: m 0 would make every membership
   // test a division by zero, and a p outside 1..32 is no filter anyone built.
   // m 1 stays valid; it is the empty filter meaning "I hold nothing".
   if (p < 1 || p > GCS_MAX_P || m === 0) return null;
@@ -856,7 +854,7 @@ export class GossipSync {
     // Decoded first, which costs a few TLVs, so a malformed request spends
     // none of its peer's budget. The limit then comes before the diff pass,
     // the expensive part, which a peer asking in a loop must not make us pay
-    // for. bitchat-ios limits first; either order answers it the same.
+    // for. bitchat limits first; either order answers it the same.
     const params = decodeGossipFilterPayload(filterPacket.payload);
     if (params === null) return [];
     if (

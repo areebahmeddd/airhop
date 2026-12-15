@@ -1,5 +1,5 @@
 // What a Nostr carrier (0x28) may hold: which event kinds cross in each
-// direction, how old an event may be, and which cell it must name. bitchat-ios
+// direction, how old an event may be, and which cell it must name. bitchat
 // applies the same rules, so a carried event one app takes the other takes too.
 //
 // Structural only. These run before the Schnorr check and never replace it: a
@@ -13,9 +13,9 @@ const GEOHASH_PRESENCE_KIND = 20001;
 export const LOCATION_NOTE_KIND = 1;
 const REACTION_KIND = 7;
 
-// What a gateway carries either way, as bitchat-ios does: geohash chat,
-// and the kind 1 notes and kind 7 reactions an offline bitchat-ios phone
-// posts to a place. Nothing else (DMs, profiles, courier drops) crosses.
+// What a gateway carries either way, as bitchat does: geohash chat, and the
+// kind 1 notes and kind 7 reactions an offline bitchat phone posts to a place.
+// Nothing else (DMs, profiles, courier drops) crosses.
 export const GATEWAY_CARRIED_KINDS: ReadonlySet<number> = new Set([
   GEOHASH_CHANNEL_KIND,
   LOCATION_NOTE_KIND,

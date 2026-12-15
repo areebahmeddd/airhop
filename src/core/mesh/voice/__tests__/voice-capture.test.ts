@@ -1,5 +1,5 @@
 // The push-to-talk capture side: the VOICE_FRAME burst codec, which matches
-// bitchat-ios's bytes, and the session that turns a held button into
+// bitchat's bytes, and the session that turns a held button into
 // START, DATA, END or CANCELED. The byte-for-byte vectors for each burst kind
 // are in packet-payload-vectors.test.ts.
 
@@ -166,8 +166,8 @@ describe("decodeBurstPacket error handling", () => {
   });
 });
 
-// bitchat-ios and bitchat-android refuse each of these whole, so a packet
-// either client would drop must not play here.
+// bitchat refuses each of these whole, so a packet it would drop must not
+// play here.
 describe("decodeBurstPacket strict DATA", () => {
   const id = makeBurstID(0xee);
   const frame1 = new Uint8Array([0x11, 0x22, 0x33]);
@@ -537,7 +537,7 @@ describe("CANCELED is repeated", () => {
   });
 
   // The corollary: audio is never sent ahead of the burst it belongs to. A DATA
-  // packet arriving first is recoverable on both clients, but only by guessing
+  // packet arriving first is recoverable in bitchat, but only by guessing
   // the codec, and the guess is only right because 0x01 is the only value the
   // format defines.
   it("announces the burst before any audio in it", async () => {
@@ -558,7 +558,7 @@ describe("burstIDHex", () => {
     const { session } = makeSession();
     await session.startPtt();
     // `voice_<burstIDHex>.aac` is the name the finalized note travels under, and
-    // both bitchat clients take the 16 characters after `voice_` and require
+    // bitchat takes the 16 characters after `voice_` and requires
     // every one of them to be a hex digit.
     expect(session.burstIDHex).toMatch(/^[0-9a-f]{16}$/);
   });
@@ -644,7 +644,7 @@ describe("burst duration ceiling", () => {
   });
 });
 
-// Group push-to-talk: bitchat-ios sets 0x80 on the flags byte and writes the
+// Group push-to-talk: bitchat sets 0x80 on the flags byte and writes the
 // 16-byte group ID between the flags and the payload. These bytes are built by
 // hand from that layout rather than by the encoder under test.
 describe("group-scoped bursts (flag 0x80)", () => {
@@ -661,7 +661,7 @@ describe("group-scoped bursts (flag 0x80)", () => {
     "0102030405060708" + "0009" + "82" + groupHex + "0003" + "000005dc";
   const canceledHex = "0102030405060708" + "0004" + "84" + groupHex;
 
-  it("encodes byte-identical to bitchat-ios", () => {
+  it("encodes byte-identical to bitchat", () => {
     expect(
       bytesToHex(
         encodeBurstStart(burstID, VoiceCodec.AAC_LC_16KHZ_MONO, groupID),
@@ -680,7 +680,7 @@ describe("group-scoped bursts (flag 0x80)", () => {
     );
   });
 
-  it("decodes a bitchat-ios group START", () => {
+  it("decodes a bitchat group START", () => {
     const b = decodeBurstPacket(fromHex(startHex));
     expect(b?.kind).toBe("start");
     if (b?.kind !== "start") return;
@@ -690,7 +690,7 @@ describe("group-scoped bursts (flag 0x80)", () => {
     expect(bytesToHex(b.groupID!)).toBe(groupHex);
   });
 
-  it("decodes a bitchat-ios group audio packet", () => {
+  it("decodes a bitchat group audio packet", () => {
     const b = decodeBurstPacket(fromHex(dataHex));
     expect(b?.kind).toBe("data");
     if (b?.kind !== "data") return;
@@ -699,7 +699,7 @@ describe("group-scoped bursts (flag 0x80)", () => {
     expect(bytesToHex(b.groupID!)).toBe(groupHex);
   });
 
-  it("decodes a bitchat-ios group END and CANCELED", () => {
+  it("decodes a bitchat group END and CANCELED", () => {
     const end = decodeBurstPacket(fromHex(endHex));
     expect(end?.kind).toBe("end");
     if (end?.kind !== "end") return;
@@ -749,7 +749,7 @@ describe("group-scoped bursts (flag 0x80)", () => {
   });
 });
 
-// bitchat-ios holds the control packets exact: one byte for START, six for END,
+// bitchat holds the control packets exact: one byte for START, six for END,
 // none for CANCELED. A byte short or a byte over is refused, in both scopes.
 describe("exact control packet lengths", () => {
   const burstID = makeBurstID(0x10);

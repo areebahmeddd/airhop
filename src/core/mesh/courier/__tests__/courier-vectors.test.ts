@@ -215,9 +215,9 @@ describe("bitchat's published vectors", () => {
   });
 });
 
-// Seals made by an independent Noise implementation with bitchat-ios's
+// Seals made by an independent Noise implementation with bitchat's
 // prologues. Opening them is what shows our transcript, prologue included,
-// is the one the spec and bitchat-ios run; the vectors carry no ciphertext of
+// is the one the spec and bitchat run; the vectors carry no ciphertext of
 // ours, so they cannot agree with us by construction.
 describe("courier seals from a reference Noise implementation", () => {
   const recipientPriv = hexToBytes(seals.recipientStaticPriv);

@@ -31,11 +31,10 @@
 //     resolving into the void, and a rejection schedules a retry with backoff
 //     instead of being discarded.
 //
-// The backoff is deliberately not a fixed sleep. bitchat-android waits a flat
-// second after permissions are granted, so a first install works without a
-// restart. A flat wait is both too long on a fast device and too short on a
-// slow one; retrying until the stack actually accepts the call is correct on
-// every device and instant on most.
+// The backoff is deliberately not a fixed sleep after permissions are granted.
+// A flat wait is both too long on a fast device and too short on a slow one;
+// retrying until the stack actually accepts the call is correct on every
+// device and instant on most.
 
 import AirhopBLE from "@bridge/NativeAirhopBLE";
 import { BLE_SERVICE_UUID } from "@core/mesh/wire/ble-service-uuid";
@@ -84,9 +83,9 @@ const SCAN_THROTTLE_BACKOFF_MS = 30_000;
 // the same answer as native's UNSUPPORTED (see applyRadios).
 const ADVERTISE_FAILED_FEATURE_UNSUPPORTED = 5;
 
-// bitchat-android's advertising retry: 3 s more for each refusal in a row, to
-// 30 s. Not the ladder above, which a refusal never climbs: startAdvertising
-// resolves before the stack answers, so each pass reads as a success, and a
+// The advertising retry: 3 s more for each refusal in a row, to 30 s. Not the
+// ladder above, which a refusal never climbs: startAdvertising resolves before
+// the stack answers, so each pass reads as a success, and a
 // slot another app holds would be asked for five times a second.
 const ADVERTISE_RETRY_STEP_MS = 3_000;
 const ADVERTISE_RETRY_MAX_MS = 30_000;

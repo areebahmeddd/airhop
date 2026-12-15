@@ -6,15 +6,9 @@
 
 **Airhop** is a React Native app (Expo bare workflow, New Architecture) for iOS and Android: encrypted peer-to-peer messaging over a Bluetooth mesh, with Wi-Fi Aware and LAN links, Nostr for internet reach, embedded Tor, and a Cashu wallet. It is wire-compatible with bitchat, so Airhop and bitchat phones talk to each other over BLE with no configuration.
 
-The bitchat reference implementations are **not part of this repository**. Clone them into `bitchat/` yourself, which is where every path in this guide, `.github/agents/` and `.github/skills/` expects them:
+bitchat's source is **not part of this repository**. Clone [`permissionlesstech/bitchat`](https://github.com/permissionlesstech/bitchat) into `bitchat/` yourself, which is where every path in this guide, `.github/agents/` and `.github/skills/` expects it.
 
-| Local path           | Repository                           | What it is                                              |
-| -------------------- | ------------------------------------ | ------------------------------------------------------- |
-| `bitchat/ios/`       | `permissionlesstech/bitchat`         | bitchat-ios, in Swift. The canonical spec               |
-| `bitchat/android/`   | `permissionlesstech/bitchat-android` | bitchat-android, in Kotlin                              |
-| `bitchat/georelays/` | `permissionlesstech/georelays`       | The relay discovery toolchain behind `nostr_relays.csv` |
-
-Both bitchat apps are public domain (the Unlicense), so copy from them freely. Nothing under `bitchat/` is committed, so a `bitchat/...` path is a dangling reference for anyone without the checkout. Never cite one from **shipping source** (`src/`, `scripts/`, `android/`, `ios/`, `native/`): read it, then write the conclusion rather than the citation. This guide, `.github/agents/` and `.github/skills/` are the exception, since telling an agent where to look is their job.
+bitchat is public domain (the Unlicense), so copy from it freely. Nothing under `bitchat/` is committed, so a `bitchat/...` path is a dangling reference for anyone without the checkout. Never cite one from **shipping source** (`src/`, `scripts/`, `android/`, `ios/`, `native/`): read it, then write the conclusion rather than the citation. This guide, `.github/agents/` and `.github/skills/` are the exception, since telling an agent where to look is their job.
 
 ## Read Before You Write Code
 
@@ -96,7 +90,7 @@ Then read the [skill](#skills) for the subsystem you are about to touch.
 - Never change the BLE Service UUID (`F47B5E2D...`) or Characteristic UUID (`A1B2C3D4...`). A change partitions the network.
 - Never change peer ID derivation (`hex(SHA-256(noiseStaticPubKey)).slice(0, 16)`, defined once in `src/core/crypto/peer-id.ts`). Gossip sync and DM addressing depend on it.
 - Airhop-only packet types start at `0x50`. bitchat allocates forward from below, with `0x2A` and `0x2B` reserved upstream. `0x29` (push-to-talk) and `0x2D` (live video, bitchat's LIVE_VIDEO_V1 spec) are bitchat's too and stay wire-identical. `0xA0` to `0xA3` are Airlink's link-local update types and never allocated here. [PROTOCOLS.md](docs/spec/PROTOCOLS.md) section 3 is the registry.
-- A protocol change ships only after a message exchange across Airhop, bitchat-ios and bitchat-android.
+- A protocol change ships only after a message exchange across Airhop and bitchat.
 
 ### Native Code
 
@@ -190,11 +184,11 @@ Three review agents live in `.github/agents/`. In VS Code, pick one from the age
 | ---------------------------------------------------- | ---------------------------------------------------------------------- |
 | [Architect](.github/agents/architect.md)             | Before merging any `src/core/`, `android/`, `ios/` or `native/` change |
 | [Security Review](.github/agents/security-review.md) | Before any change to crypto, key storage, packet signing or transfer   |
-| [Upstream Sync](.github/agents/upstream-sync.md)     | When bitchat-ios or bitchat-android ships a release                    |
+| [Upstream Sync](.github/agents/upstream-sync.md)     | When bitchat ships a release                                           |
 
 ## Skills
 
-Skills are reference files in `.github/skills/`. Read the relevant one before working on a subsystem. They hold dense reference material cross-checked against the source and the bitchat implementations.
+Skills are reference files in `.github/skills/`. Read the relevant one before working on a subsystem. They hold dense reference material cross-checked against the source and bitchat's.
 
 | Skill                                                             | Read before working on                                                        |
 | ----------------------------------------------------------------- | ----------------------------------------------------------------------------- |

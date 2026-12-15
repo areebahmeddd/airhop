@@ -118,12 +118,12 @@ const path = require("path") as NodePath;
 
 const REPO_ROOT = path.join(__dirname, "..", "..", "..");
 
-// The local checkout lives at <repo>/bitchat/ios. Point this anywhere else and
+// The local checkout lives at <repo>/bitchat. Point this anywhere else and
 // `bitchatAvailable()` is always false.
-const BITCHAT_IOS = path.join(REPO_ROOT, "bitchat", "ios");
+const BITCHAT = path.join(REPO_ROOT, "bitchat");
 
 function bitchatSource(relative: string): string {
-  return fs.readFileSync(path.join(BITCHAT_IOS, relative), "utf8");
+  return fs.readFileSync(path.join(BITCHAT, relative), "utf8");
 }
 
 // The bitchat checkout is a developer convenience, not a build dependency, and
@@ -131,7 +131,7 @@ function bitchatSource(relative: string): string {
 // rather than failing, or passing with nothing compared.
 function bitchatAvailable(): boolean {
   return fs.existsSync(
-    path.join(BITCHAT_IOS, "bitchat", "Services", "TransportConfig.swift"),
+    path.join(BITCHAT, "bitchat", "Services", "TransportConfig.swift"),
   );
 }
 
@@ -187,7 +187,6 @@ test("X01 an Airhop phone and a bitchat phone talk to each other", async () => {
   });
   const bitchat = new BitchatActor(s.world, {
     id: "bitchat",
-    platform: "ios",
     seedByte: 210,
   });
   radio.add(airhop);
@@ -276,7 +275,6 @@ test("X02 Airhop's private extensions cost a bitchat node nothing", async () => 
   });
   const bitchat = new BitchatActor(s.world, {
     id: "bitchat",
-    platform: "ios",
     seedByte: 220,
   });
   // A line, so every Airhop-to-Airhop packet has to pass THROUGH the bitchat
@@ -369,14 +367,6 @@ test("X02 Airhop's private extensions cost a bitchat node nothing", async () => 
     ),
     `bitchat heard [${bitchat.seen.publicMessages.map((m) => m.text).join(" | ")}]`,
   );
-  // Nor as mojibake: bitchat-android decodes public payloads leniently and
-  // substitutes U+FFFD, so a framed payload under 0x02 would show as a junk
-  // line. Under its own type there is nothing to decode.
-  s.check(
-    "and did not render it as replacement characters either",
-    !bitchat.seen.publicMessages.some((m) => m.text.includes("�")),
-    `bitchat heard [${bitchat.seen.publicMessages.map((m) => m.text).join(" | ")}]`,
-  );
   const droppedTypes = [...bitchat.seen.droppedUnknownTypes.keys()];
   s.check(
     "it dropped every Airhop-only type as unknown rather than mishandling it",
@@ -422,7 +412,6 @@ test("X04 gossip sync crosses both ways with bitchat right after first contact",
   });
   const bitchat = new BitchatActor(s.world, {
     id: "bitchat",
-    platform: "ios",
     seedByte: 230,
   });
   radio.add(airhop);
@@ -508,10 +497,10 @@ test("X04 gossip sync crosses both ways with bitchat right after first contact",
     replyFragments > 1 && posts.some((p) => p.content === notice),
     `fragments=${String(replyFragments)} posts=${String(posts.length)}`,
   );
-  // One request per round, as bitchat-ios sends one per schedule: board
+  // One request per round, as bitchat sends one per schedule: board
   // posts alone, and everything else together.
   s.check(
-    "Airhop asked in bitchat-ios's rounds",
+    "Airhop asked in bitchat's rounds",
     SYNC_ROUNDS.every((round) => requestedTypes.has(round.types)) &&
       requestedTypes.size === SYNC_ROUNDS.length,
     `types asked = [${[...requestedTypes].join(", ")}]`,
@@ -520,17 +509,17 @@ test("X04 gossip sync crosses both ways with bitchat right after first contact",
   s.assert(true);
 });
 
-testWithBitchat("X03 Airhop's constants match the bitchat-ios sources", () => {
+testWithBitchat("X03 Airhop's constants match the bitchat sources", () => {
   const s = (scenario = new Scenario({
     id: "X03",
-    title: "differential read of bitchat-ios, not of our own header file",
+    title: "differential read of bitchat, not of our own header file",
     seed: 402,
   }));
 
   const transport = bitchatSource("bitchat/Services/TransportConfig.swift");
 
   // Each of these is a number Airhop hard-codes somewhere. Reading it out of
-  // the bitchat-ios Swift means an upstream change surfaces here instead of in a
+  // the bitchat Swift means an upstream change surfaces here instead of in a
   // field report about messages not arriving.
   const cases: {
     name: string;
@@ -572,7 +561,7 @@ testWithBitchat("X03 Airhop's constants match the bitchat-ios sources", () => {
   for (const c of cases) {
     const upstream = swiftConstant(transport, c.swift);
     s.check(
-      `${c.name} matches bitchat-ios`,
+      `${c.name} matches bitchat`,
       upstream !== null && upstream === c.ours,
       upstream === null
         ? `TransportConfig.${c.swift} not found upstream (renamed or removed)`
@@ -599,7 +588,7 @@ testWithBitchat("X03 Airhop's constants match the bitchat-ios sources", () => {
   for (const c of limitCases) {
     const upstream = swiftConstantExpr(limits, c.swift);
     s.check(
-      `${c.name} matches bitchat-ios`,
+      `${c.name} matches bitchat`,
       upstream !== null && upstream === c.ours,
       upstream === null
         ? `FileTransferLimits.${c.swift} not found upstream`
@@ -626,7 +615,7 @@ testWithBitchat("X03 Airhop's constants match the bitchat-ios sources", () => {
   // other considers stale.
   const pttMaxAge = swiftConstant(transport, "pttPublicFrameMaxAgeSeconds");
   s.check(
-    "live voice freshness window matches bitchat-ios",
+    "live voice freshness window matches bitchat",
     pttMaxAge !== null && pttMaxAge * 1000 === PTT_FRAME_MAX_AGE_MS,
     `bitchat=${String(pttMaxAge)}s airhop=${String(PTT_FRAME_MAX_AGE_MS / 1000)}s`,
   );
@@ -763,7 +752,7 @@ testWithBitchat("X03 Airhop's constants match the bitchat-ios sources", () => {
   for (const c of quotaCases) {
     const upstream = swiftConstantExpr(c.source, c.swift);
     s.check(
-      `${c.name} matches bitchat-ios`,
+      `${c.name} matches bitchat`,
       upstream !== null && upstream === c.ours,
       upstream === null
         ? `Limits.${c.swift} not found upstream`
@@ -778,7 +767,7 @@ testWithBitchat("X03 Airhop's constants match the bitchat-ios sources", () => {
   ] as const) {
     const upstream = swiftConstantExpr(source, "maxEventAgeSeconds");
     s.check(
-      `${name} accepted clock skew matches bitchat-ios`,
+      `${name} accepted clock skew matches bitchat`,
       upstream !== null && upstream === ours,
       `bitchat=${String(upstream)}s airhop=${String(ours)}s`,
     );
@@ -791,7 +780,7 @@ testWithBitchat("X03 Airhop's constants match the bitchat-ios sources", () => {
     "participantFreshnessSeconds",
   );
   s.check(
-    "bridge participant freshness matches bitchat-ios",
+    "bridge participant freshness matches bitchat",
     freshness !== null && freshness * 1000 === BRIDGE_PARTICIPANT_TTL_MS,
     `bitchat=${String(freshness)}s airhop=${String(BRIDGE_PARTICIPANT_TTL_MS / 1000)}s`,
   );
@@ -805,45 +794,48 @@ testWithBitchat("X03 Airhop's constants match the bitchat-ios sources", () => {
     `MAX_BLE_FRAME=${MAX_BLE_FRAME}`,
   );
 
-  // The file ceiling, read from bitchat-ios rather than copied.
+  // The file ceiling, read from bitchat rather than copied.
   //
-  // bitchat-ios refuses a media packet whose declared expanded size passes
+  // bitchat refuses a media packet whose declared expanded size passes
   // `maxFramedFileBytes` (~1.13 MiB), and every other type far sooner. Airhop
   // mirrors that per type (payload-limits.ts), with `MAX_FRAMED_FILE_BYTES`
-  // taken from the iOS formula verbatim because a file is the only payload
+  // taken from bitchat's formula verbatim because a file is the only payload
   // that approaches it.
   //
   // This guards the day someone raises `MAX_FILE_BYTES`. Nothing in the app
-  // would complain: sending works, Android receives, and every attachment to an
-  // iPhone silently stops arriving. Failing the build while both numbers live in
-  // one repository is the cheap defense.
-  const iosMaxPayload = swiftConstantExpr(limits, "maxPayloadBytes");
+  // would complain: sending works, Airhop receives, and every attachment to a
+  // bitchat phone silently stops arriving. Failing the build while both numbers
+  // live in one repository is the cheap defense.
+  const bitchatMaxPayload = swiftConstantExpr(limits, "maxPayloadBytes");
   // Their `maxFramedFileBytes` is a computed closure rather than a literal, so
   // it is rebuilt here from the same terms: payload + TLV envelope + binary
   // envelope. Reading `maxPayloadBytes` from source is what keeps it honest; the
   // overheads are fixed by the wire format and cannot drift without the frame
   // layout itself changing, which the checks above already cover.
-  const iosFramedCeiling =
-    iosMaxPayload === null ? null : iosMaxPayload + 0xffff * 2 + 18 + 96;
+  const bitchatFramedCeiling =
+    bitchatMaxPayload === null
+      ? null
+      : bitchatMaxPayload + 0xffff * 2 + 18 + 96;
   s.check(
-    "bitchat-ios file limits were read, not assumed",
-    iosMaxPayload !== null,
-    `maxPayloadBytes=${String(iosMaxPayload)}`,
+    "bitchat file limits were read, not assumed",
+    bitchatMaxPayload !== null,
+    `maxPayloadBytes=${String(bitchatMaxPayload)}`,
   );
   s.check(
-    "our framed file ceiling matches the one bitchat-ios enforces",
-    iosFramedCeiling === null || MAX_FRAMED_FILE_BYTES === iosFramedCeiling,
-    `bitchat=${String(iosFramedCeiling)} airhop=${MAX_FRAMED_FILE_BYTES}`,
+    "our framed file ceiling matches the one bitchat enforces",
+    bitchatFramedCeiling === null ||
+      MAX_FRAMED_FILE_BYTES === bitchatFramedCeiling,
+    `bitchat=${String(bitchatFramedCeiling)} airhop=${MAX_FRAMED_FILE_BYTES}`,
   );
   // The per-type caps are what a person actually runs into, and each has to
   // leave room for the envelope underneath it.
   s.check(
     "every per-type cap still fits inside that ceiling",
-    iosFramedCeiling === null ||
+    bitchatFramedCeiling === null ||
       [MAX_FILE_BYTES, MAX_IMAGE_BYTES, MAX_VOICE_BYTES].every(
-        (cap) => cap + 0xffff * 2 + 18 + 96 <= iosFramedCeiling,
+        (cap) => cap + 0xffff * 2 + 18 + 96 <= bitchatFramedCeiling,
       ),
-    `file=${MAX_FILE_BYTES} image=${MAX_IMAGE_BYTES} voice=${MAX_VOICE_BYTES} ceiling=${String(iosFramedCeiling)}`,
+    `file=${MAX_FILE_BYTES} image=${MAX_IMAGE_BYTES} voice=${MAX_VOICE_BYTES} ceiling=${String(bitchatFramedCeiling)}`,
   );
 
   // Packet type registry, read from bitchat's own enum rather than from a

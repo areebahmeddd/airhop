@@ -67,7 +67,7 @@ const HOUR_MS = 60 * 60 * 1000;
 // for a week.
 const DEFAULT_LIFETIME_MS = 24 * HOUR_MS;
 
-// bitchat-ios's lifetimes, so both apps offer one vocabulary. A null lifetime
+// bitchat's lifetimes, so both apps offer one vocabulary. A null lifetime
 // is the permanent (∞) option, offered only in a location cell: it is a
 // standalone Nostr note with no expiry, while a board post lives at most the
 // wire's 7 days.
@@ -243,8 +243,8 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
       });
       return;
     }
-    // Urgency belongs to the mesh board, as in bitchat: a location cell can be
-    // huge, and an urgent geohash notice would let anyone shout across a city.
+    // Urgency belongs to the mesh board: a location cell can be huge, and an
+    // urgent geohash notice would let anyone shout across a city.
     // The flag is dropped off-mesh even if it was set before a scope switch.
     const ok = mesh?.createBoardPost(
       draft,

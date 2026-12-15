@@ -52,7 +52,7 @@ const strings: Strings = {
   "home.hero.badges":
     "Fahazoan-dalana MIT · Maimaim-poana sy misokatra · Mifanaraka amin'ny bitchat",
   "home.hero.group.mobile": "Finday",
-  "home.hero.group.desktop": "Solosaina",
+  "home.hero.group.other": "Hafa",
   "home.hero.option.zapstore": "Voasonia amin'ny Nostr",
   "home.hero.option.apk": "Fakana mivantana",
   "home.hero.option.soon": "Ho avy tsy ho ela",

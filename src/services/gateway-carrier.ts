@@ -8,7 +8,7 @@
 //
 // Either way the event is verified against its own Schnorr signature before
 // it is acted on, so a relay or gateway cannot forge or alter it. The limits
-// are bitchat-ios's: events past the freshness window are dropped (receivers
+// are bitchat's: events past the freshness window are dropped (receivers
 // drop them too), and no more than a set number of ferries ride the mesh in
 // any rolling minute, since BLE airtime is scarce.
 //
@@ -37,24 +37,21 @@ import { verifyEvent, type Event as NostrEvent } from "nostr-tools";
 import type { GeohashChannelService } from "./geohash-channel-service";
 
 export const DOWNLINK_EVENTS_PER_MINUTE = 30;
-// Relay events held past the downlink budget, drop-oldest, as bitchat-ios holds
-// them, so a burst in a busy cell reaches mesh-only peers late, not never.
+// Relay events held past the downlink budget, drop-oldest, so a burst in a
+// busy cell reaches mesh-only peers late, not never.
 export const MAX_PENDING_DOWNLINKS = 30;
-// Uplink deposits accepted per depositor per rolling minute, as bitchat-ios
-// takes them. Bounds how much a single mesh peer can make our gateway publish
-// to relays on its behalf.
+// Uplink deposits accepted per depositor per rolling minute. Bounds how much a
+// single mesh peer can make our gateway publish to relays on its behalf.
 export const UPLINK_EVENTS_PER_MINUTE_PER_DEPOSITOR = 10;
-// Deposits held while relays are unreachable, on bitchat-ios's bounds.
-// Bounded twice: in total, so a busy island cannot make
-// the gateway hold unbounded memory, and per depositor, so one peer cannot fill
-// the bag and crowd everyone else out.
+// Deposits held while relays are unreachable. Bounded twice: in total, so a
+// busy island cannot make the gateway hold unbounded memory, and per depositor,
+// so one peer cannot fill the bag and crowd everyone else out.
 export const MAX_QUEUED_UPLINKS = 20;
 export const MAX_QUEUED_UPLINKS_PER_DEPOSITOR = 5;
-// Event IDs each gateway loop-prevention set remembers, bitchat-ios's cap.
-// The sets only have to outlast the
-// 15-minute freshness window at the downlink budget (450 events), and relay
-// and radio ingress both fill them, so unbounded they are memory anyone can
-// spend.
+// Event IDs each gateway loop-prevention set remembers. The sets only have to
+// outlast the 15-minute freshness window at the downlink budget (450 events),
+// and relay and radio ingress both fill them, so unbounded they are memory
+// anyone can spend.
 export const GATEWAY_ID_SET_CAP = 512;
 
 export interface GatewayCarrierHooks {
@@ -119,7 +116,7 @@ export class GatewayCarrier {
       return;
     }
     // A downlink rides a broadcast. A directed one skips the relay gate and
-    // its verification budget, and bitchat-ios never sends or handles one.
+    // its verification budget, and bitchat never sends or handles one.
     if (
       carrier.direction === CarrierDirection.FROM_GATEWAY &&
       !isBroadcast(packet)
@@ -143,8 +140,7 @@ export class GatewayCarrier {
     // only once verified, below, so a forged copy cannot poison the set.
     //
     // The Schnorr check is the expensive part, so each direction runs its cheap
-    // gates first, in bitchat-ios's order, as BridgeService does for its
-    // carriers.
+    // gates first, as BridgeService does for its carriers.
     if (this.seenCarrierEventIDs.has(event.id)) return;
 
     if (carrier.direction === CarrierDirection.FROM_GATEWAY) {
@@ -162,7 +158,7 @@ export class GatewayCarrier {
       if (!this.fitsCell(event, carrier.geohash)) return;
       if (!verifyEvent(event)) return;
       this.seenCarrierEventIDs.add(event.id);
-      // A reaction is carried for the bitchat-ios phones behind us; Airhop
+      // A reaction is carried for the bitchat phones behind us; Airhop
       // shows none on a note, so it stops here.
       if (event.kind === GEOHASH_CHANNEL_KIND) {
         this.hooks.geoChannels()?.ingestCarriedEvent(event);
@@ -179,7 +175,7 @@ export class GatewayCarrier {
     if (bytesToHex(packet.recipientID) !== this.hooks.selfPeerID()) return;
     if (!acceptsDeposits()) return;
 
-    // Structural gate, as in bitchat: only ever publish a fresh event of a
+    // Structural gate: only ever publish a fresh event of a
     // carried kind whose own #g tag matches the carrier's cell. Without this
     // the gateway is an open proxy that would relay any kind, any content, to
     // any cell on a mesh peer's say-so.
@@ -187,14 +183,14 @@ export class GatewayCarrier {
     if (!this.fitsCell(event, carrier.geohash)) return;
 
     // Authenticate the depositor: the carrier packet is signed by the mesh peer
-    // that deposited it (bitchat requires this too), so the rate limit below
-    // keys to a real identity rather than a spoofable ID. Drop if we cannot
-    // verify (no signing key held for them, or bad signature).
+    // that deposited it, so the rate limit below keys to a real identity rather
+    // than a spoofable ID. Drop if we cannot verify (no signing key held for
+    // them, or bad signature).
     if (!this.hooks.senderIsAuthentic(packet, depositor)) return;
 
     // Absorb a repeat of something already handled, before the rate limit
-    // spends a token on it. bitchat guards the same cases: already published by
-    // us, or already waiting in the bag.
+    // spends a token on it: already published by us, or already waiting in the
+    // bag.
     if (
       this.publishedEventIDs.has(event.id) ||
       this.queuedUplinks.some((q) => q.event.id === event.id)
@@ -229,10 +225,10 @@ export class GatewayCarrier {
   }
 
   // Publish everything held while the relays were unreachable or refused it.
-  // Called when the pool reports a connection, the trigger bitchat flushes on
-  // too, and on the outbox sweep for a deposit whose cell's relays failed while
-  // another stayed up. Events that went out by another route in the meantime
-  // are skipped rather than published twice.
+  // Called when the pool reports a connection, and on the outbox sweep for a
+  // deposit whose cell's relays failed while another stayed up. Events that
+  // went out by another route in the meantime are skipped rather than published
+  // twice.
   //
   // An entry that went stale in the bag is dropped, not published: receivers
   // refuse a carried event past the freshness window, so it would reach nobody.
@@ -255,7 +251,7 @@ export class GatewayCarrier {
   // (the originating peer and its neighbors already hold the BLE copy).
   //
   // A deposit no relay took goes back in the bag for the next flush, as
-  // bitchat-ios's relay manager queues a send for a relay that is not
+  // bitchat's relay manager queues a send for a relay that is not
   // connected, including across a relay-pool rebuild. Not once the bag was
   // dropped since: that is the user withdrawing it.
   private publishDeposit(
@@ -274,9 +270,8 @@ export class GatewayCarrier {
     });
   }
 
-  // Hold a deposit for a gateway whose relays are down, within both bounds,
-  // as bitchat-ios holds them: a depositor at its share is refused, and a full
-  // bag drops its oldest.
+  // Hold a deposit for a gateway whose relays are down, within both bounds: a
+  // depositor at its share is refused, and a full bag drops its oldest.
   private enqueueUplink(
     depositor: string,
     geohash: string,
@@ -295,8 +290,7 @@ export class GatewayCarrier {
   // Uplink: relays were unreachable for one of our own geohash posts. If a
   // nearby peer advertises the gateway capability, ferry the signed event to it
   // in a directed, signed toGateway carrier so it can publish on our behalf. The
-  // carrier floods toward the gateway (it may be several hops away), as
-  // bitchat's does.
+  // carrier floods toward the gateway, which may be several hops away.
   uplink(event: NostrEvent, geohash: string): void {
     const gateway = this.hooks.firstReachableGateway();
     if (gateway === undefined) return;
@@ -318,8 +312,7 @@ export class GatewayCarrier {
   // Downlink: every event our own geohash-channel relay subscription delivers
   // is offered here. When this device is a gateway we wrap fresh, genuinely
   // inbound relay events in a fromGateway broadcast carrier so mesh-only peers
-  // see the channel, under bitchat's loop rules, within a per-minute airtime
-  // budget.
+  // see the channel, under the loop rules, within a per-minute airtime budget.
   offerRelayEvent(event: NostrEvent, geohash: string): void {
     if (!useSettingsStore.getState().gatewayEnabled) return;
     // Freshness + geohash gate before spending any budget: a (re)subscribe

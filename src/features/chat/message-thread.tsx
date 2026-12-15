@@ -486,13 +486,13 @@ const SHEET_HANDOFF_MS = 250;
 const COMPOSER_SCRIM = "rgba(0,0,0,0.85)";
 
 // A voice note is speech on a ~18 KiB/s radio, so it is recorded as speech:
-// mono, 16 kHz (the band a voice actually occupies), 16 kbps, as bitchat-ios
-// records it. A two-minute note is then about 235 KiB, some 15 s of airtime in
-// a room, inside bitchat-ios's 30 s reassembly window. The stock HIGH_QUALITY
-// preset is 44.1 kHz stereo at 128 kbps, eight times the bytes for nothing
-// anyone can hear on a phone speaker, which would put a one-minute note over
-// the 512 KiB wire cap and spend a minute of Bluetooth getting there. Still AAC
-// in an .m4a container, so bitchat and any ordinary player read it unchanged.
+// mono, 16 kHz (the band a voice actually occupies), 16 kbps. A two-minute note
+// is then about 235 KiB, some 15 s of airtime in a room, inside bitchat's 30 s
+// reassembly window. The stock HIGH_QUALITY preset is 44.1 kHz stereo at 128
+// kbps, eight times the bytes for nothing anyone can hear on a phone speaker,
+// which would put a one-minute note over the 512 KiB wire cap and spend a
+// minute of Bluetooth getting there. Still AAC in an .m4a container, so bitchat
+// and any ordinary player read it unchanged.
 const VOICE_RECORDING = {
   ...RecordingPresets.HIGH_QUALITY,
   sampleRate: 16000,
@@ -1610,7 +1610,7 @@ export default function MessageThread({
   const dmContactNoise = useContactsStore((s) =>
     dmPeerID !== null ? s.contacts[dmPeerID]?.noisePubKeyHex : undefined,
   );
-  // Whose remote media loads on sight, as bitchat-ios decides it: a verified
+  // Whose remote media loads on sight, as bitchat decides it: a verified
   // contact's, and a group's.
   const remoteMediaTrusted = useContactsStore(
     (s) => isGroup || (dmPeerID !== null && isVerified(s.contacts[dmPeerID])),
@@ -3830,7 +3830,7 @@ export default function MessageThread({
   ): Promise<void> {
     // A group post carries no attachment, so a group burst is kept only where
     // its recording can go through a Blossom server for the members out of
-    // range, as bitchat-ios sends it; otherwise those in range heard it live.
+    // range, as bitchat sends it; otherwise those in range heard it live.
     if (isGroup && !sendsMediaRemotely(channel, "voice")) return;
     try {
       // Named after the burst it is a recording of, in bitchat's
@@ -3840,14 +3840,13 @@ export default function MessageThread({
       // listener already has on screen. bitchat matches the two by burst ID and
       // swaps the finished audio into the existing row; a name it cannot parse
       // matches nothing, and the same few seconds of speech arrive twice: once
-      // as the burst they heard, once as a note repeating it. Both bitchat
-      // clients take the 16 characters after `voice_` and require every one of
-      // them to be hex.
+      // as the burst they heard, once as a note repeating it. bitchat takes the
+      // 16 characters after `voice_` and requires every one of them to be hex.
       //
       // The extension stays `.aac`, because that is what the bytes are: a live
-      // burst finalizes as ADTS AAC, not an MP4 container. bitchat-android reads
-      // only the stem; bitchat-ios also wants `.m4a`, which this file cannot
-      // honestly claim, so there the note arrives beside the burst.
+      // burst finalizes as ADTS AAC, not an MP4 container. bitchat also wants
+      // `.m4a`, which this file cannot honestly claim, so there the note
+      // arrives beside the burst.
       const wireName = `voice_${burstIDHex}.aac`;
       // Written straight into the attachment cache, under the prefix a recorded
       // note is adopted into, so both are swept and cleared alike.
@@ -4815,8 +4814,9 @@ export default function MessageThread({
         wireMediaName("voice", "m4a"),
       );
       // audio/mp4 is bitchat's name for AAC-in-MP4, which is what the recorder
-      // produces. "audio/x-m4a" is not on either client's allow-list, so a
-      // note labeled that way is refused on arrival while looking sent here.
+      // produces. "audio/x-m4a" is on neither Airhop's nor bitchat's
+      // allow-list, so a note labeled that way is refused on arrival while
+      // looking sent here.
       const file = new FileSystem.File(uri);
       const sizeBytes = file.exists ? file.size : undefined;
       const send = (): void =>

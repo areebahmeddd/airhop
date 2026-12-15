@@ -53,7 +53,7 @@ describe("which channels are geo channels", () => {
     expect(isGeoChannel("geohash:tdr1k")).toBe(true);
   });
 
-  // Character counts read off a real bitchat-ios handset's five channels. A
+  // Character counts read off a real bitchat handset's five channels. A
   // mismatch puts the two apps in different cells and they silently never meet.
   it("maps each channel to the precision bitchat uses", () => {
     expect(GEO_CHANNEL_PRECISION["#block"]).toBe(7);
@@ -74,7 +74,7 @@ describe("teleport: typed geohashes", () => {
     expect(normalizeGeohash("bcdefghjkmnpqrstuvwxyz")).toHaveLength(12);
   });
 
-  it("accepts geohashes of 1 to 12 valid chars, as bitchat-ios does", () => {
+  it("accepts geohashes of 1 to 12 valid chars, as bitchat does", () => {
     expect(isValidGeohash("u")).toBe(true);
     expect(isValidGeohash("td")).toBe(true);
     expect(isValidGeohash("tdr1k")).toBe(true);
@@ -89,7 +89,7 @@ describe("teleport: typed geohashes", () => {
   });
 
   it("maps geohash length to the same coverage level as bitchat", () => {
-    // bitchat-ios's buckets: 0-2 region, 3-4 province, 5 city, 6
+    // bitchat's buckets: 0-2 region, 3-4 province, 5 city, 6
     // neighborhood, 7 block, 8+ building. The length-7 label reads "City
     // block" to match the #block default channel's wording.
     expect(geohashLevelName("t")).toBe("Region");
@@ -103,7 +103,7 @@ describe("teleport: typed geohashes", () => {
   });
 });
 
-// Presence is read from the cell's relays by everyone in the cell, bitchat-ios
+// Presence is read from the cell's relays by everyone in the cell, bitchat
 // included. A heartbeat on the default DM relays is never counted, and tells
 // those relays which cell this cell's key is in.
 describe("presence heartbeat relays", () => {
@@ -268,7 +268,7 @@ describe("location channel flood limit", () => {
 
     room!.onEose?.();
     for (let i = 20; i < 40; i++) room!.onEvent(chat(i));
-    // bitchat-ios's burst of five.
+    // bitchat's burst of five.
     expect(useChatStore.getState().messages["#city"]).toHaveLength(25);
     service.stop();
   });
@@ -326,7 +326,7 @@ describe("location channel flood limit", () => {
     service.stop();
   });
 
-  // NIP-13 work buys a flooder nothing, as in bitchat-ios. The IDs below lead
+  // NIP-13 work buys a flooder nothing, as in bitchat. The IDs below lead
   // with far more than 8 zero bits.
   it("limits a sender whatever proof of work it carries", async () => {
     const subs: Subscription[] = [];
@@ -480,7 +480,7 @@ describe("location notes", () => {
     service.stop();
   });
 
-  // bitchat-ios asks for deletions by cell, so one without `g` never reaches
+  // bitchat asks for deletions by cell, so one without `g` never reaches
   // it.
   it("tags a deletion with the note's cell", async () => {
     const subs: Subscription[] = [];
@@ -499,7 +499,7 @@ describe("location notes", () => {
   });
 
   // Hidden notes key on an `e` tag, so Airhop's own must never carry one.
-  it("writes a note bitchat-ios reads as a top-level post", async () => {
+  it("writes a note bitchat reads as a top-level post", async () => {
     const subs: Subscription[] = [];
     const published: Event[] = [];
     const service = newService(subs, published);

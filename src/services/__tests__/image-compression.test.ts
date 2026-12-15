@@ -1,5 +1,5 @@
 // A small GIF or PNG goes out untouched, and only when its bytes are what its
-// declared type says and its header is within bitchat-ios's image bounds: the
+// declared type says and its header is within bitchat's image bounds: the
 // receiver checks both and drops a file that fails. Every JPEG and WebP is
 // re-encoded, which is what strips EXIF.
 
@@ -180,7 +180,7 @@ describe("prepareImageForSend", () => {
     expect(ready?.mimeType).toBe("image/png");
   });
 
-  // bitchat-ios refuses an image past 4096 px on an edge, however few bytes
+  // bitchat refuses an image past 4096 px on an edge, however few bytes
   // it is.
   it("re-encodes a PNG wider than 4096 px, though it fits the budget", async () => {
     mockDisk.set("file:///wide.png", png(4097));

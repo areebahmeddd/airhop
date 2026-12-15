@@ -106,7 +106,7 @@ private const val REQUEST_ENABLE_BT = 0xB1E
 
 // Ceiling on simultaneous central-role (GATT client) links.
 //
-// Matches bitchat-ios TransportConfig.bleMaxCentralLinks = 6. An Android
+// Matches bitchat TransportConfig.bleMaxCentralLinks = 6. An Android
 // controller typically supports around seven concurrent GATT client
 // connections, and connectGatt past that fails with status 133. Uncapped, a
 // phone in a crowded room dials every advertiser it sees, fails most of them and
@@ -121,8 +121,7 @@ private const val MAX_CENTRAL_LINKS = 6
 //
 // Mechanism only. The decision lives in TypeScript (services/power-policy.ts),
 // beside "whether to run the radios at all", where it can be unit tested. This
-// enum is the vocabulary the two sides share, and the numbers are the ones
-// bitchat-android's PowerProfileResolver arrived at.
+// enum is the vocabulary the two sides share.
 //
 // The five knobs move together on purpose. A duty-cycled LOW_POWER scan next to
 // a LOW_LATENCY advertise at full TX power saves almost nothing: the advertiser
@@ -254,8 +253,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
 
     // Advertised peerIDs (hex) we already have (or are opening) a central link
     // to, so a repeated scan callback, or the same peer under a rotated MAC,
-    // never opens a duplicate link. Mirrors bitchat's peerID-in-scan-response
-    // dedup (BluetoothGattClientManager.handleScanResult).
+    // never opens a duplicate link.
     private val centralPeerIDs = ConcurrentHashMap.newKeySet<String>()
     private val linkToAdvertisedPeerID = ConcurrentHashMap<String, String>()
 
@@ -286,8 +284,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // A connection slot (see MAX_CENTRAL_LINKS) held by something that will not
     // talk is a neighbor we cannot reach.
     //
-    // Three failure modes from bitchat-android's DeviceMonitoringManager, each of
-    // which looks healthy to the adapter: a device that connects and never speaks,
+    // Three failure modes, each of which looks healthy to the adapter: a device that connects and never speaks,
     // one that goes silent mid-session (BLE supervision timeouts are long), and
     // one that disconnects with an error repeatedly.
     //
@@ -1053,8 +1050,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
 
     // `localName` carries our 16-hex-char peerID (Airhop passes identity.peerID).
     // We advertise its first 8 bytes as scan-response service data rather than
-    // mutating the global Bluetooth adapter name, which matches bitchat-android and
-    // lets scanners identify/de-dup us before connecting.
+    // mutating the global Bluetooth adapter name, which lets scanners
+    // identify/de-dup us before connecting.
     @ReactMethod
     fun startAdvertising(serviceUUID: String, localName: String, promise: Promise) {
         // Refuse loudly when we cannot actually advertise. The platform advertiser
@@ -1403,8 +1400,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             Log.e(TAG, "BLUETOOTH_CONNECT permission missing", e)
             HandOff.DENIED
         } catch (e: Exception) {
-            // bitchat-android treats a throw from the stack as a refusal: the
-            // retry bound and a disconnect end it if the link is really dead.
+            // A throw from the stack counts as a refusal: the retry bound and a
+            // disconnect end it if the link is really dead.
             Log.w(TAG, "BLE hand-off failed: ${e.message}")
             HandOff.REFUSED
         }
@@ -1483,8 +1480,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // ---- Live media ----
 
     // Whether a live stream is being sent or watched, so central links ask for
-    // the short connection interval it needs. bitchat raises connection priority
-    // for the same window.
+    // the short connection interval it needs.
     @Volatile private var liveMediaActive = false
 
     @ReactMethod
@@ -2019,8 +2015,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                     // Negotiate a larger MTU before service discovery or any I/O.
                     // At the default 23-byte MTU, ANNOUNCE/handshake writes silently
                     // truncate and nothing works. Service discovery is deferred to
-                    // onMtuChanged. The 200 ms settle matches bitchat and improves
-                    // MTU-request reliability across controllers.
+                    // onMtuChanged. The 200 ms settle improves MTU-request
+                    // reliability across controllers.
                     mainHandler.postDelayed(
                         {
                             try {

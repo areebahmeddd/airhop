@@ -1,7 +1,7 @@
 // One-time prekey bundles (MessageType 0x24).
 //
-// Byte-identical to bitchat's. A bundle publishes a batch of
-// one-time Curve25519 public prekeys bound to the owner's Noise static key by an
+// Byte-identical to bitchat's. A bundle publishes a batch of one-time
+// Curve25519 public prekeys bound to the owner's Noise static key by an
 // Ed25519 signature over domain-prefixed canonical bytes. Anyone holding the
 // owner's announce-verified signing key can verify a bundle offline, which is
 // what lets a bundle travel while its owner is away; Airhop floods its own to

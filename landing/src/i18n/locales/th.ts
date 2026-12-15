@@ -51,7 +51,7 @@ const strings: Strings = {
   "home.hero.download": "ดาวน์โหลดแอป",
   "home.hero.badges": "สัญญาอนุญาต MIT · ฟรีและโอเพนซอร์ส · ใช้ร่วมกับ bitchat ได้",
   "home.hero.group.mobile": "มือถือ",
-  "home.hero.group.desktop": "เดสก์ท็อป",
+  "home.hero.group.other": "อื่นๆ",
   "home.hero.option.zapstore": "ลงนามบน Nostr",
   "home.hero.option.apk": "ดาวน์โหลดโดยตรง",
   "home.hero.option.soon": "เร็ว ๆ นี้",

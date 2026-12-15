@@ -523,7 +523,7 @@ describe("CourierStore duplicate envelopes", () => {
 
   test("never replenishes a budget once the branch has sprayed", () => {
     // Otherwise replaying the depositor's packet resets the budget and
-    // spray-and-wait never terminates. bitchat guards the same case.
+    // spray-and-wait never terminates.
     const store = freshStore();
     const a = makeNoiseKeypair();
     const tag = new Uint8Array(16).fill(0x32);

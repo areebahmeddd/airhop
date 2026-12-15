@@ -12,7 +12,7 @@
 // comes or goes (AirhopTorProxy), where expo's downloader keeps a pool of its
 // own. It holds at most 2 MiB, so memory is no reason to stream to disk.
 //
-// bitchat-ios refuses redirects; the platform client follows them. A redirect
+// bitchat refuses redirects; the platform client follows them. A redirect
 // cannot change what renders (both digests are checked), but it can point the
 // GET somewhere the marker's host rule would refuse.
 
@@ -44,7 +44,7 @@ import {
   isCurrentWipeGeneration,
 } from "./wipe-generation";
 
-// bitchat-ios's request timeout.
+// bitchat's request timeout.
 const DOWNLOAD_TIMEOUT_MS = 45_000;
 
 export type RemoteMediaResult = "loaded" | "failed" | RemoteMediaBlock;
@@ -129,7 +129,7 @@ async function fetchIntoRow(
 ): Promise<RemoteMediaResult> {
   const mimeType = media.mimeType.trim().toLowerCase();
   const type = typeFromMime(mimeType);
-  // What bitchat-ios renders; anything else stays a card.
+  // What bitchat renders; anything else stays a card.
   if ((type !== "image" && type !== "voice") || !isAllowedMime(mimeType)) {
     return "failed";
   }

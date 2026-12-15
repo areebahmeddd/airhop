@@ -407,9 +407,8 @@ describe("startup priming on iOS", () => {
 
 // The live bootstrap signal, which is what iOS has instead of Android's probe.
 //
-// bitchat-ios reports the same three moments as system messages: starting,
-// started, and could not connect. Airhop's surface is the Mesh banner, but the
-// states are the same.
+// Three moments are reported: starting, started, and could not connect. The
+// Mesh banner is where they surface.
 describe("bootstrap reporting on iOS", () => {
   it("reports blocked, and drops the claim, when Arti gives up", async () => {
     mockTorEnabled = true;
@@ -451,8 +450,7 @@ describe("bootstrap reporting on iOS", () => {
     jest.clearAllMocks();
 
     // Tor switched off mid-bootstrap. A "blocked" banner here would be alarming
-    // about something the user just chose. bitchat guards the same case with
-    // its persisted-preference check before announcing.
+    // about something the user just chose.
     mockTorEnabled = false;
     emitStatus({ isReady: false, isStarting: false });
 

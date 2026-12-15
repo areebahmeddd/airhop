@@ -1,5 +1,5 @@
 // The projection and zoom rules the globe picker shares with bitchat, against
-// bitchat-ios's own cases where one exists. The pinned numbers below are
+// bitchat's own cases where one exists. The pinned numbers below are
 // bitchat's, so a drift from them breaks parity.
 
 import { encodeGeohash, geohashBounds } from "../geohash-grid";

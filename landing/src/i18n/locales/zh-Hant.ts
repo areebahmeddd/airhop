@@ -51,7 +51,7 @@ const strings: Strings = {
   "home.hero.download": "下載應用程式",
   "home.hero.badges": "MIT 授權 · 免費開源 · 相容 bitchat",
   "home.hero.group.mobile": "行動裝置",
-  "home.hero.group.desktop": "桌面",
+  "home.hero.group.other": "其他",
   "home.hero.option.zapstore": "在 Nostr 上簽署",
   "home.hero.option.apk": "直接下載",
   "home.hero.option.soon": "即將推出",

@@ -136,8 +136,7 @@ final class AirhopVoiceModule: RCTEventEmitter {
   // the session back to playback-only between every burst (the mic button's
   // release path calls setAudioForPlayback). So the second hold and every one
   // after it would capture nothing while reporting success: the burst goes
-  // live on the far side and no audio ever follows. bitchat-ios recreates
-  // its capture engine for the same reason.
+  // live on the far side and no audio ever follows.
   private var captureEngine = AVAudioEngine()
   // Whether `captureEngine`'s input unit has been instantiated by us. Reading
   // `inputNode` on an engine that was never armed instantiates it against
@@ -334,8 +333,7 @@ final class AirhopVoiceModule: RCTEventEmitter {
   /// HFP is the only Bluetooth profile that carries a microphone, and the
   /// Simulator does not offer it: asking for it there fails the whole
   /// setCategory call, so live voice would be dead on every simulator run
-  /// rather than merely routing to the Mac's own mic. bitchat guards the same
-  /// way.
+  /// rather than merely routing to the Mac's own mic.
   private static let captureSession: SessionConfig = {
     #if targetEnvironment(simulator)
       let options: AVAudioSession.CategoryOptions = [.duckOthers, .defaultToSpeaker]
@@ -357,10 +355,9 @@ final class AirhopVoiceModule: RCTEventEmitter {
     defer { sessionLock.unlock() }
     if forCapture { captureHoldsSession = true }
     let session = AVAudioSession.sharedInstance()
-    // Playback never demotes a session already in play-and-record, as
-    // bitchat's coordinator rule has it: that is a recording in progress
-    // (a voice note through expo-audio, which this module cannot see), and
-    // playback-only has no input. Whoever recorded hands the category back
+    // Playback never demotes a session already in play-and-record: that is a
+    // recording in progress (a voice note through expo-audio, which this
+    // module cannot see), and playback-only has no input. Whoever recorded hands the category back
     // to playback when it finishes, so the next burst plays playback-only.
     if !captureHoldsSession && session.category == .playAndRecord {
       try session.setActive(true, options: [])
@@ -476,8 +473,7 @@ final class AirhopVoiceModule: RCTEventEmitter {
   ///
   /// Each observer is scoped to this engine and this session rather than to
   /// every notification of its kind, and carries the generation of the
-  /// capture that registered it. bitchat observes the same two in
-  /// PTTCaptureEngine.swift and AudioSessionCoordinator.swift.
+  /// capture that registered it.
   private func observeCaptureFailures(generation: UInt64) {
     let center = NotificationCenter.default
     let session = AVAudioSession.sharedInstance()
@@ -829,8 +825,7 @@ final class AirhopVoiceModule: RCTEventEmitter {
   /// failure the capture side already recreates to avoid.
   ///
   /// Both replaced together, so a node is never left attached to an engine
-  /// that has been let go. bitchat pairs its playback engine and node the same
-  /// way; see SystemPTTPlaybackEngine in PTTBurstPlayer.swift.
+  /// that has been let go.
   private func startPlaybackEngine(format: AVAudioFormat) throws {
     // Read first, so a category change that lands while this engine is being
     // built counts as newer than it and rebuilds it.

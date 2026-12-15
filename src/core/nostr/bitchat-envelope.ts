@@ -3,11 +3,10 @@
 // bitchat never puts raw text in a Nostr DM. It wraps the message in a binary
 // BitchatPacket (type NOISE_ENCRYPTED, unsigned) whose payload is a NoisePayload
 // (private message or receipt), base64url-encoded behind a "bitchat1:" prefix.
-// bitchat-android drops any DM without this prefix, and bitchat-ios shows one
-// as a plain NIP-17 message and from then on answers that npub in the
-// published NIP-44, so we must produce and parse it to interoperate. The
-// packet is exactly our BLE wire format, so this reuses packet-codec +
-// noise-payload.
+// bitchat shows a DM without this prefix as a plain NIP-17 message and from
+// then on answers that npub in the published NIP-44, so we must produce and
+// parse it to interoperate. The packet is exactly our BLE wire format, so this
+// reuses packet-codec + noise-payload.
 //
 // A private group rides the same envelope two ways: a signed state as a Noise
 // payload (GROUP_INVITE or GROUP_KEY_UPDATE, a key-sync request included), and
@@ -87,7 +86,7 @@ function wrap(
 
 // Build the "bitchat1:" content for a private message. Null when the content is
 // longer than one PrivateMessagePacket (255 bytes), matching bitchat, unless it
-// is a remote media marker, which bitchat-ios lets run longer here alone.
+// is a remote media marker, which bitchat lets run longer here alone.
 export function encodeBitchatDmEnvelope(
   senderPeerID: string | null,
   recipientPeerID: string | null,
@@ -150,7 +149,7 @@ export function encodeBitchatCardEnvelope(
   return wrap(senderPeerID, recipientPeerID, payload);
 }
 
-// A signed group state for one member, as bitchat-ios sends it over Nostr.
+// A signed group state for one member, as bitchat sends it over Nostr.
 export function encodeBitchatGroupStateEnvelope(
   senderPeerID: string,
   recipientPeerID: string,

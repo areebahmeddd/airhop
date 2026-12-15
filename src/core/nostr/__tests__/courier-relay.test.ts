@@ -94,7 +94,7 @@ describe("subscribeCourierDrops", () => {
     expect(filter.kinds).toContain(1401);
   });
 
-  // bitchat-ios's courierDrops limit. At 20, anyone who can compute the daily
+  // bitchat's courierDrops limit. At 20, anyone who can compute the daily
   // tag could park 20 junk drops and push real offline mail out of backfill.
   it("asks each relay for up to 100 parked drops", () => {
     const client = makeClient();
@@ -115,7 +115,7 @@ describe("subscribeCourierDrops", () => {
   });
 });
 
-// The content is the whole envelope TLV, as bitchat-ios writes and reads it
+// The content is the whole envelope TLV, as bitchat writes and reads it
 // (CourierEnvelope), so what one side publishes the other opens intact,
 // prekey ID included. The one field the receive path overrides is copies: a
 // drop pulled from a relay is never sprayed on.

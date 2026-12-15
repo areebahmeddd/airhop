@@ -170,8 +170,8 @@ export async function deliverAttachment(
     );
     if (result !== "failed") return;
     // Nothing left. A DM peer who came into range meanwhile still gets it
-    // over the mesh, as on bitchat-ios. A burst the group heard live stays
-    // sent, as there; anything else waits for a retry.
+    // over the mesh. A burst the group heard live stays sent; anything else
+    // waits for a retry.
     if (!isDmChannel(channel) || !service.hasDirectLink(peerIDOfDm(channel))) {
       setStatus(channel, id, heardLive ? "sent" : "failed");
       return;

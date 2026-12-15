@@ -120,7 +120,7 @@ const INVITES_KEY = "invites";
 // pushing out someone else's invite then takes seven identities, not one.
 const MAX_INVITES = 20;
 const MAX_INVITES_PER_INVITER = 3;
-// How long a replaced epoch key still opens messages: the 24 h bitchat-ios
+// How long a replaced epoch key still opens messages: the 24 h bitchat
 // keeps a group post in its outbox, the longest a copy sealed before the
 // change can still arrive (relay, offline queue, a member who missed the
 // update). The sender must be on the current roster all the same.
@@ -386,7 +386,7 @@ export const useGroupStore = create<GroupState>((set, get) => {
       const groupIDHex = bytesToHex(payload.groupID);
       forgetLeft(groupIDHex);
       // A route learned from a member's own post outlives a state that
-      // carries none for them, as bitchat-ios keeps it.
+      // carries none for them.
       const known = new Map(
         (get().groups.find((g) => g.groupID === groupIDHex)?.members ?? [])
           .filter((m) => m.nostrPubkey !== undefined)

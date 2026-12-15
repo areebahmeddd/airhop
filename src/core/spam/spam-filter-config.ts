@@ -1,6 +1,6 @@
-// Limits for the public spam filter. Identical to the limits both bitchat
-// clients ship, apart from the comparison caps, the mesh backdate and its
-// history budget below, so a message they hide is hidden here too.
+// Limits for the public spam filter. Identical to the limits bitchat ships,
+// apart from the mesh backdate and its history budget below, so a message it
+// hides is hidden here too.
 
 import { MAX_AGE_MESSAGE_MS } from "../mesh/sync/gossip-sync";
 
@@ -26,7 +26,7 @@ export const LINK_BUCKET: TokenBucketConfig = {
 };
 
 // Gossip sync serves public mesh messages as old as its window, so a mesh
-// sender's timestamps are trusted that far back. Both bitchat clients clamp to
+// sender's timestamps are trusted that far back. bitchat clamps to
 // an hour, where a sync of the afternoon's history reads as one sender's
 // burst. A relay sender keeps the hour: its `created_at` is its own to pick,
 // and every hour trusted is another hour of refill it can spread a flood over.
@@ -77,8 +77,7 @@ export const SPAM_FILTER_CONFIG = {
   crossUserMinLength: 16,
   crossUserHistorySize: 200,
   // Caps on the work one message can cause against other senders' texts; a
-  // flood built from a tiny alphabet passes the cheap checks. Airhop's own:
-  // bitchat-android has no such cap.
+  // flood built from a tiny alphabet passes the cheap checks.
   crossUserMaxComparisons: 64,
   crossUserMaxAlignments: 8,
   historySize: 10,

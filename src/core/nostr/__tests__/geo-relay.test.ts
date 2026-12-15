@@ -389,9 +389,8 @@ describe("relay selection determinism", () => {
   });
 });
 
-// bitchat's shared fixture, byte-identical in both its clients. A cell routes
-// to twice its primary count, so these pin the order, the URL tie-break and
-// the small-directory edges every client has to agree on.
+// A cell routes to twice its primary count, so these pin the order, the URL
+// tie-break and the small-directory edges every client has to agree on.
 describe("geo relay routing vectors", () => {
   it.each(routingVectors.cases.map((c, i) => [i, c] as const))(
     "case %i routes like bitchat",

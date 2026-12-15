@@ -51,7 +51,7 @@ const strings: Strings = {
   "home.hero.download": "აპლიკაციის ჩამოტვირთვა",
   "home.hero.badges": "MIT ლიცენზია · უფასო და ღია კოდით · მუშაობს bitchat-თან",
   "home.hero.group.mobile": "მობილური",
-  "home.hero.group.desktop": "დესკტოპი",
+  "home.hero.group.other": "სხვა",
   "home.hero.option.zapstore": "ხელმოწერილია Nostr-ზე",
   "home.hero.option.apk": "პირდაპირი ჩამოტვირთვა",
   "home.hero.option.soon": "მალე",

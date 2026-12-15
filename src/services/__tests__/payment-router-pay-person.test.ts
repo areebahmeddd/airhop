@@ -601,7 +601,7 @@ describe("a token too large for the queue", () => {
     });
   });
 
-  // bitchat-ios sends its own tokens this way, and could not take ours whole.
+  // bitchat sends its own tokens this way, and could not take ours whole.
   it("sends a bitchat peer the coins without their DLEQ proofs", async () => {
     const compact = "cashuBcompact";
     mockedPrepare.mockResolvedValue({

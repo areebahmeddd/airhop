@@ -1,9 +1,9 @@
-// Noise payload 0x22, bitchat-ios's nostrRouteExchange: a peer's Nostr key,
+// Noise payload 0x22, bitchat's nostrRouteExchange: a peer's Nostr key,
 // bound to its mesh keys by a signature from that Nostr key.
 //
 //   "[FAVORITED]:" npub ":" b64url(noiseKey) ":" b64url(signingKey) ":" b64url(sig)
 //
-// UTF-8 text with no length prefix, the same string bitchat-ios appends to a
+// UTF-8 text with no length prefix, the same string bitchat appends to a
 // [FAVORITED] notice and puts in an invite acceptance. base64url is unpadded.
 // `sig` is BIP-340 by the npub over
 //
@@ -13,7 +13,7 @@
 // proves the sender holds the Noise key. Together they prove one person holds
 // both, which no third party can forge, unlike a 0x54 that names any key.
 //
-// Parsing follows bitchat-ios: an exact "[FAVORITED]:" prefix, at least five
+// Parsing follows bitchat: an exact "[FAVORITED]:" prefix, at least five
 // colon-separated fields (more are ignored), an npub in bech32 or 64-char hex
 // in any case, and base64url that may carry padding or "+" and "/".
 
@@ -33,7 +33,7 @@ const HEX_32 = /^[0-9a-f]{64}$/;
 const BASE64_ANY = /^[A-Za-z0-9\-_+/]*=*$/;
 
 export interface NostrRouteExchange {
-  // Canonical lowercase bech32, as bitchat-ios stores it.
+  // Canonical lowercase bech32, as bitchat stores it.
   npub: string;
   // The same key, 32 bytes x-only: what NOSTR_KEY (0x54) carries.
   nostrPubKey: Uint8Array;
@@ -60,7 +60,7 @@ export function buildNostrRouteExchange(
   if (noisePubKey.length !== KEY_SIZE || signingPubKey.length !== KEY_SIZE) {
     throw new Error("nostr-route-exchange: mesh keys are 32 bytes");
   }
-  // BIP-340 with fresh auxiliary randomness, as bitchat-ios signs.
+  // BIP-340 with fresh auxiliary randomness, as bitchat signs.
   const signature = schnorr.sign(
     nostrRouteBindingDigest(noisePubKey, signingPubKey),
     nostrPrivKey,
@@ -122,8 +122,8 @@ export function parseNostrRouteExchangeText(
 }
 
 // True when the npub signed this binding and both mesh keys are the session
-// peer's. Stricter than bitchat-ios, which compares the Noise key alone: a
-// genuine bitchat-ios peer binds the signing key it proves in its 0x21, so
+// peer's. Stricter than bitchat, which compares the Noise key alone: a
+// genuine bitchat peer binds the signing key it proves in its 0x21, so
 // requiring it costs nothing and refuses a binding for a key it never proved.
 export function verifyNostrRouteExchange(
   exchange: NostrRouteExchange,
@@ -147,9 +147,9 @@ export function verifyNostrRouteExchange(
   }
 }
 
-// bitchat-ios's npub normalizer: trimmed and lowercased, then bech32 with the
+// bitchat's npub normalizer: trimmed and lowercased, then bech32 with the
 // "npub" prefix or 64 hex characters, always 32 bytes. A key off the curve
-// passes here and fails verify, as on bitchat-ios.
+// passes here and fails verify, as on bitchat.
 function decodeNostrPubKey(raw: string): Uint8Array | null {
   const lower = raw.trim().toLowerCase();
   let hex: string;

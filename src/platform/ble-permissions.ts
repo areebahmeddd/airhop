@@ -9,10 +9,10 @@
 // for service UUID, peer ID and RSSI, none of them a position) and releases
 // scanning from the location permission and the OS toggle both.
 //
-// Deliberately unlike bitchat-android, which requires location at every level
-// and so also needs ACCESS_BACKGROUND_LOCATION and a `location` service type:
-// that coupling costs a backgrounded phone every scan result, and anyone on
-// "Approximate" a mesh that finds nobody. The advertisement and the wire
+// Location is deliberately not required at every level, which would also need
+// ACCESS_BACKGROUND_LOCATION and a `location` service type: that coupling
+// costs a backgrounded phone every scan result, and anyone on "Approximate" a
+// mesh that finds nobody. The advertisement and the wire
 // protocol are untouched, so interop is unaffected.
 //
 // location-service.ts still requests location when a geohash channel opens.

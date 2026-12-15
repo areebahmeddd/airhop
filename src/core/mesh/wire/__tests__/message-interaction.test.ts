@@ -1,5 +1,5 @@
-// bitchat-ios's text conventions. A reaction or reply this side reads
-// differently from bitchat-ios shows there as raw text, and a stable ID off by
+// bitchat's text conventions. A reaction or reply this side reads
+// differently from bitchat shows there as raw text, and a stable ID off by
 // one byte never matches, so the bounds and vectors here are the contract.
 
 import { bytesToBase64, bytesToBase64Url } from "../../../encoding/base64";
@@ -79,7 +79,7 @@ describe("graphemes", () => {
 });
 
 describe("parseReaction", () => {
-  it("reads bitchat-ios's own examples", () => {
+  it("reads bitchat's own examples", () => {
     expect(parseReaction("[react:7831339C:❤️]")).toEqual({
       targetShortID: "7831339C",
       emoji: "❤️",
@@ -102,7 +102,7 @@ describe("parseReaction", () => {
     expect(parseReaction("[REACT:abcd1234:👍]")).toBeNull();
   });
 
-  it("refuses a leading vertical tab or form feed, as bitchat-ios's fast path does", () => {
+  it("refuses a leading vertical tab or form feed, as bitchat's fast path does", () => {
     expect(parseReaction("\u000B[react:abcd1234:👍]")).toBeNull();
     expect(parseReaction("\u000C[react:abcd1234:👍]")).toBeNull();
   });
@@ -190,7 +190,7 @@ describe("encodeReaction", () => {
 });
 
 describe("meshMessageStableID", () => {
-  it("matches bitchat-ios's pinned vector", () => {
+  it("matches bitchat's pinned vector", () => {
     expect(
       meshMessageStableID("0011223344556677", 1_750_000_000_123, "hello mesh"),
     ).toBe("b83f94d81dcdd1b0c0048f6645995dd4");
@@ -223,7 +223,7 @@ describe("reactionTargetKeys", () => {
 });
 
 describe("aggregateReactions", () => {
-  it("toggles per sender and emoji and hides orphans (bitchat-ios's example)", () => {
+  it("toggles per sender and emoji and hides orphans (bitchat's example)", () => {
     const summary = aggregateReactions([
       entry("abcd1234-full-id", "Dinner at 7?", "1111111111111111"),
       entry("r1", encodeReaction("👍", "abcd1234-full-id"), "2222222222222222"),
@@ -323,7 +323,7 @@ describe("isReactionToggleOff", () => {
 });
 
 describe("replies", () => {
-  it("round-trips bitchat-ios's example and quotes a reply by its body", () => {
+  it("round-trips bitchat's example and quotes a reply by its body", () => {
     const original = "Meet at the north gate at 5pm\nBring jackets";
     const encoded = encodeReply(
       "alice",
@@ -403,7 +403,7 @@ describe("replies", () => {
 });
 
 describe("previewOf", () => {
-  it("classifies as bitchat-ios's formattedPreview does", () => {
+  it("classifies as bitchat's formattedPreview does", () => {
     expect(previewOf("[react:7831339C:❤️]")).toEqual({
       kind: "reaction",
       emoji: "❤️",
@@ -451,7 +451,7 @@ describe("parseRemoteMediaMarker", () => {
     expect(parseRemoteMediaMarker(marker(descriptor({ s: 1.5 })))).toBeNull();
   });
 
-  it("refuses what bitchat-ios refuses", () => {
+  it("refuses what bitchat refuses", () => {
     const bad = [
       { v: 2 },
       { u: "http://blossom.primal.net/abc" },
@@ -500,7 +500,7 @@ describe("parseRemoteMediaMarker", () => {
   });
 
   it("encodes a descriptor with sorted keys and unpadded base64url", () => {
-    // bitchat-ios also escapes "/" in the URL as "\/"; both parse the same.
+    // bitchat also escapes "/" in the URL as "\/"; both parse the same.
     const sent = marker(descriptor());
     const media = parseRemoteMediaDescriptor(sent)!;
     expect(encodeRemoteMediaMarker(media)).toBe(sent);

@@ -51,7 +51,7 @@ const strings: Strings = {
   "home.hero.download": "App herunterladen",
   "home.hero.badges": "MIT-Lizenz · Frei und quelloffen · Funktioniert mit bitchat",
   "home.hero.group.mobile": "Mobil",
-  "home.hero.group.desktop": "Desktop",
+  "home.hero.group.other": "Weitere",
   "home.hero.option.zapstore": "Auf Nostr signiert",
   "home.hero.option.apk": "Direkter Download",
   "home.hero.option.soon": "Demnächst",

@@ -1,5 +1,5 @@
-// The public spam filter, case for case against bitchat-android's own spam
-// filter tests, so Airhop hides exactly what it hides.
+// The public spam filter, case for case, so Airhop hides exactly what bitchat
+// hides.
 
 import { countLinks } from "../link-counter";
 import { normalizeForComparison } from "../repetition-detector";

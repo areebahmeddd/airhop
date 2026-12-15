@@ -132,7 +132,7 @@ describe("geoRelayDiscovery", () => {
 });
 
 // MMKV is plain storage, and this is the one persisted setting that reaches a
-// socket. bitchat re-normalizes its stored relays on read for the same reason.
+// socket.
 describe("customRelays rehydration", () => {
   function rehydrateState(persisted: object) {
     const merge = useSettingsStore.persist.getOptions().merge;

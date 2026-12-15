@@ -3,7 +3,7 @@
 // TypeScript planned (core/mesh/video/transcode-plan.ts). No decisions here:
 // whether to shrink, to what budget, and whether to retry are all TypeScript's.
 //
-// bitchat-ios's VideoTranscoder pass, with three additions. The video
+// bitchat's VideoTranscoder pass, with three additions. The video
 // composition and the writer both carry BT.709, which is what makes
 // AVFoundation tone map an HDR (HLG, Dolby Vision) source to SDR rather than
 // pass HDR values through as if they were SDR; the order matters, since a
@@ -85,7 +85,7 @@ enum VideoTranscodeProbing {
 }
 
 final class VideoTranscodePass {
-  // The AAC encoder's floor at 16 kHz mono varies by OS; bitchat-ios falls
+  // The AAC encoder's floor at 16 kHz mono varies by OS; bitchat falls
   // back to its push-to-talk bitrate when the planned one is refused.
   private static let fallbackAudioBitrate = 16_000
   private static let audioSampleRate = 16_000.0

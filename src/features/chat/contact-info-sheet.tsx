@@ -152,8 +152,8 @@ export default function ContactInfoSheet({
   // to "can I call them something else", and the answer is a real path rather
   // than a no: swap cards, then rename. The note below names the step.
   const canRename = peerID !== null;
-  // Renaming needs their keys, not their verification, as in bitchat. See
-  // setLocalNickname for why that is the whole gate.
+  // Renaming needs their keys, not their verification. See setLocalNickname
+  // for why that is the whole gate.
   const renameable = hasKeys(contact);
   // The ring grant needs the same keys, and a person to grant it to.
   const ringGrantable = renameable && !isRelay;

@@ -27,10 +27,10 @@ export const CACHE_FILE_PREFIX = "airhop_";
 // Clear treat them like any other attachment.
 export const INCOMING_FILE_PREFIX = `${CACHE_FILE_PREFIX}in_`;
 
-// The most received media kept on disk, bitchat-ios's quota. Retention is the
-// age bound and this the size bound;
-// whichever is reached first wins. Without it anyone who announces once could
-// fill the phone's storage, a 1 MiB file at a time.
+// The most received media kept on disk, bitchat's quota. Retention is the age
+// bound and this the size bound; whichever is reached first wins. Without it
+// anyone who announces once could fill the phone's storage, a 1 MiB file at a
+// time.
 const INCOMING_QUOTA_BYTES = 100 * 1024 * 1024;
 
 // Received in a DM. Kept apart so a busy public room cannot evict a contact's
@@ -41,10 +41,9 @@ export const INCOMING_PRIVATE_FILE_PREFIX = `${INCOMING_FILE_PREFIX}dm_`;
 // arrival evicts only public files, oldest first; a private one evicts public
 // files first, then the oldest private ones. Sent files are never touched: the
 // person chose to keep those. When only private files are left, a public file
-// is written anyway, as bitchat-ios does: the next public arrival evicts it, so
-// the overrun is one file, and refusing it would read as the sender's fault. A
-// file that is evicted shows as no longer on this device, the same as one
-// retention removed.
+// is written anyway: the next public arrival evicts it, so the overrun is one
+// file, and refusing it would read as the sender's fault. A file that is
+// evicted shows as no longer on this device, the same as one retention removed.
 export function enforceIncomingQuota(
   reservingBytes: number,
   isPrivate: boolean,

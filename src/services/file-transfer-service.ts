@@ -74,7 +74,7 @@ import { sweepMediaIfDue } from "./media-retention";
 // Two values, because the cost of a fragment is not the same on both paths: a
 // directed one is a single write, a broadcast one is a write per connected link,
 // so the same timer costs N times the airtime in a room of N peers. Both are
-// bitchat-ios's fragment spacings, and as there, addressed packets get the
+// bitchat's fragment spacings, and as there, addressed packets get the
 // shorter one. Its 20 ms per-fragment figure is a write-time estimate that
 // sizes a timeout, not a spacing; anything under 25 ms loses packets.
 const FRAGMENT_SPACING_DIRECTED_MS = 25;
@@ -441,8 +441,8 @@ export class FileTransferService {
       fileName,
       mimeType,
       content: fileBytes,
-      // A DM is routed by the packet's recipient ID (bitchat-compatible), so we
-      // omit the channel tag; a channel attachment carries it for Airhop routing.
+      // A DM is routed by the packet's recipient ID, so it omits the channel
+      // tag; a channel attachment carries it for Airhop routing.
       channel: isDM ? undefined : channel,
       durationMs: meta.durationMs > 0 ? meta.durationMs : undefined,
       caption:
@@ -818,7 +818,7 @@ export class FileTransferService {
     // A directed attachment is for its addressee alone. A relay forwards it
     // (handleRaw already has) but must not deliver it: otherwise every node on
     // the path writes a private file to its own cache and renders it in its own
-    // thread with the sender. bitchat-ios scopes it the same way.
+    // thread with the sender.
     if (!sealed && !isBroadcast(packet) && !directedToMe) {
       return;
     }
@@ -830,9 +830,9 @@ export class FileTransferService {
     //     not encrypted, so one landing in a private #channel or a group breaks
     //     the promise that room makes.
     //   - It may never name a DM. A DM is addressed by recipient ID and never
-    //     tagged (bitchat routes DM attachments the same way), so a tag naming
-    //     one is a forgery that would put the file in that contact's thread,
-    //     which shows no sender. acceptPublicMessage refuses the same for text.
+    //     tagged, so a tag naming one is a forgery that would put the file in
+    //     that contact's thread, which shows no sender. acceptPublicMessage
+    //     refuses the same for text.
     //   - It must name a room the user joined, as onChannelMsg requires, or any
     //     peer in range could add rooms to someone's list.
     //

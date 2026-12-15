@@ -1965,8 +1965,8 @@ export function failSend(txId: string, reason: TxFailure): void {
 
 // The named mint, or one covering the amount alone: a token cannot combine
 // proofs from two mints. Of those, the largest balance that still covers it
-// after the mint's cached input fees (unknown fees count as none), as
-// bitchat-ios picks, so one mint's fees never fail a send another could pay.
+// after the mint's cached input fees (unknown fees count as none), so one
+// mint's fees never fail a send another could pay.
 function pickAccount(
   amount: number,
   unit: string,

@@ -1,4 +1,4 @@
-// Group state and message bytes as bitchat-ios builds them. The helpers
+// Group state and message bytes as bitchat builds them. The helpers
 // below are written from the Swift encoders and signers, independently of
 // group-protocol, so a layout or preimage drift on either side shows here.
 import { chacha20poly1305 } from "@noble/ciphers/chacha.js";
@@ -52,7 +52,7 @@ function u64(n: number): Uint8Array {
   return out;
 }
 
-// As bitchat-ios's own test fixture: the fingerprint is the seed byte
+// As bitchat's own test fixture: the fingerprint is the seed byte
 // repeated, the signing key is derived from the seed.
 interface Ident {
   priv: Uint8Array;
@@ -117,7 +117,7 @@ interface SwiftStateArgs {
   admins?: Ident[];
   signer?: Ident;
   crew?: boolean;
-  // Extra TLVs appended at the end, as a later bitchat-ios might add.
+  // Extra TLVs appended at the end, as a later bitchat might add.
   trailing?: Uint8Array[];
 }
 
@@ -227,7 +227,7 @@ const NAME = "trail crew";
 
 // ---- state ----
 
-describe("bitchat-ios group state", () => {
+describe("bitchat group state", () => {
   const creator = ident(0xc1);
   const coAdmin = ident(0xb2);
   const airhop = ident(0xa3);
@@ -318,7 +318,7 @@ describe("bitchat-ios group state", () => {
       );
     });
 
-    test("Airhop signing as the co-admin matches bitchat-ios", () => {
+    test("Airhop signing as the co-admin matches bitchat", () => {
       const ours = signGroupState(
         {
           groupID: GROUP_ID,
@@ -369,7 +369,7 @@ describe("bitchat-ios group state", () => {
 
     test("a member who names itself signer and admin is refused", () => {
       // Self-promotion: Airhop's member signs a state listing itself as admin.
-      // On first contact the state vouches for itself, as on bitchat-ios; a
+      // On first contact the state vouches for itself, as on bitchat; a
       // held group refuses it.
       const forged = decodeGroupState(
         swiftState({ ...args, admins: [creator, airhop], signer: airhop }),
@@ -638,7 +638,7 @@ function swiftBinding(member: Ident, nostr: Ident): Uint8Array[] {
   ];
 }
 
-describe("bitchat-ios group message", () => {
+describe("bitchat group message", () => {
   const alice = ident(0xc1, true);
   const eve = ident(0xe3, true);
   const base: SwiftMessageArgs = {

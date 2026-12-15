@@ -1,6 +1,6 @@
 // The file-transfer TLV (bitchat's file packet): round trips, the MIME
 // allow-list, the size caps and the file names put on the wire. That the bytes
-// decode in both bitchat clients is pinned in file-packet-bitchat-compat.test.ts.
+// decode in bitchat is pinned in file-packet-bitchat-compat.test.ts.
 import {
   decodeFilePacket,
   encodeFilePacket,
@@ -77,12 +77,12 @@ describe("file-packet", () => {
         content: new Uint8Array(16).fill(1),
       })!;
       // 0x07 is the caption tag; it must not appear when unused, so a plain
-      // bitchat file frame stays byte-for-byte what bitchat would produce.
+      // file frame stays byte-for-byte what bitchat would produce.
       expect([...enc]).not.toContain(0x07);
       expect(decodeFilePacket(enc)!.caption).toBeUndefined();
     });
 
-    // Both bitchat clients reject an empty file and enforce the same 1 MiB
+    // bitchat rejects an empty file and enforces the same 1 MiB
     // ceiling, so Airhop refuses to encode either rather than send a frame that
     // decodes nowhere.
     it("rejects empty content", () => {

@@ -1,6 +1,6 @@
-// Decides whether an incoming public message is hidden. bitchat-android's
-// filter with the same limits, so both hide the same messages, apart from
-// replies and reactions.
+// Decides whether an incoming public message is hidden. bitchat's filter with
+// the same limits, so both hide the same messages, apart from replies and
+// reactions.
 //
 // Each sender gets three token buckets (messages, characters, links) plus three
 // repetition checks: a message that repeats itself internally, a near-copy of
@@ -11,7 +11,7 @@
 //
 // A reply's quote header is judged apart from its body. Replies to one message
 // share a header, so judged whole, a room answering one question reads as one
-// text spread around, and neither bitchat client tells them apart. The header
+// text spread around, and bitchat does not tell them apart. The header
 // meets the same checks with a looser allowance, which still hides an advert
 // carried in it.
 //
@@ -85,7 +85,7 @@ interface ComparisonBudget {
 }
 
 // The header a reply quotes, apart from what it says, when the header is one
-// a client could have written: a nickname (bitchat-ios allows 255 bytes, plus
+// a client could have written: a nickname (bitchat allows 255 bytes, plus
 // a "#abcd" suffix) and an 80-character snippet. Eight code points a character
 // covers a family emoji. Anything longer is judged whole.
 const MAX_QUOTED_SENDER_BYTES = 255 + 5;
@@ -126,9 +126,9 @@ export class SpamFilter {
   // admitted would judge the copies it hid against nothing, and show them.
   // Later copies cost nothing, since the first verdict is remembered.
   //
-  // An attachment passes `isText` false, as bitchat-android judges media: one
-  // message against the sender's rate, shared with their text, and nothing
-  // else, so a flood of photos is hidden where both bitchats hide it.
+  // An attachment passes `isText` false, as bitchat judges media: one message
+  // against the sender's rate, shared with their text, and nothing else, so a
+  // flood of photos is hidden where bitchat hides it.
   check(
     senderKey: string,
     messageID: string,

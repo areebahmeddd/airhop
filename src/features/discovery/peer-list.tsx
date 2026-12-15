@@ -472,8 +472,7 @@ function DistanceRow({
     );
   }
 
-  // Asked, heard nothing. bitchat-android answers no ping at all, so silence is
-  // as likely to be which app they run as how far away they are. Tapping
+  // Asked, heard nothing: they moved, or their app answers no ping. Tapping
   // retries.
   if (probe === "no-reply") {
     return (

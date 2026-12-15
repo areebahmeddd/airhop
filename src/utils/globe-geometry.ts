@@ -1,7 +1,7 @@
 // Turning projected rings into drawable screen geometry: splitting them at the
 // limb, closing a fill along the horizon, and clipping to the viewport.
 //
-// Kept step for step with bitchat-ios, so the two globes fill the same shapes.
+// Kept step for step with bitchat, so the two globes fill the same shapes.
 // Worklets, for the renderer on the UI thread.
 //
 // Points travel as flat arrays rather than point objects: a frame walks some

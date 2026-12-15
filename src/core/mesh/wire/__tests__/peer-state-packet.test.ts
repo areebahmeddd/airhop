@@ -14,7 +14,7 @@ const KEY = ed25519.getPublicKey(new Uint8Array(32).fill(7));
 describe("wire values", () => {
   // These are fixed by bitchat. Changing one silently makes every private
   // transfer with a bitchat peer take the unencrypted fallback path instead.
-  test("privateFile is 0x20, with 0x09 accepted from prerelease bitchat-ios", () => {
+  test("privateFile is 0x20, with 0x09 accepted from prerelease bitchat", () => {
     expect(NoisePayloadType.PRIVATE_FILE).toBe(0x20);
     expect(NoisePayloadType.PRIVATE_FILE_LEGACY_ALIAS).toBe(0x09);
   });

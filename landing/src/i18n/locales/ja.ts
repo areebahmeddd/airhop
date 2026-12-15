@@ -51,7 +51,7 @@ const strings: Strings = {
   "home.hero.download": "アプリをダウンロード",
   "home.hero.badges": "MIT ライセンス · 無料・オープンソース · bitchat と相互運用",
   "home.hero.group.mobile": "モバイル",
-  "home.hero.group.desktop": "デスクトップ",
+  "home.hero.group.other": "その他",
   "home.hero.option.zapstore": "Nostr で署名済み",
   "home.hero.option.apk": "直接ダウンロード",
   "home.hero.option.soon": "近日公開",

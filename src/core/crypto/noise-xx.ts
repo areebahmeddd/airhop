@@ -1,6 +1,6 @@
 // Noise_XX_25519_ChaChaPoly_SHA256 handshake and transport session.
 //
-// Wire-compatible with bitchat-ios's Noise sessions.
+// Wire-compatible with bitchat's Noise sessions.
 //
 // Three-message handshake pattern:
 //   msg1: initiator -> responder  (-> e)              32 bytes
@@ -84,7 +84,7 @@ function chachaDecrypt(
 // Bit `o` records nonce `highest - o`, stored LSB-first: byte `o >> 3`, mask
 // `1 << (o & 7)`. A new highest nonce ages every recorded offset by `shift`,
 // which on this layout is a left shift carrying from the byte below, as
-// bitchat-ios does.
+// bitchat does.
 class ReplayWindow {
   private highest = 0;
   private readonly bits = new Uint8Array(REPLAY_BYTES);
@@ -222,9 +222,9 @@ export class NoiseHandshake {
     // MixHash(prologue). Standard Noise ALWAYS runs this after InitializeSymmetric
     // even when the prologue is empty, and bitchat does too, so h becomes
     // SHA-256(protocol_name). Skipping it leaves our handshake hash one hash
-    // behind bitchat's, and that hash is the AEAD associated data when the static
-    // key is sealed in message 2: same key, different AAD, so the tag mismatches
-    // and no handshake with bitchat completes.
+    // behind, and that hash is the AEAD associated data when the static key is
+    // sealed in message 2: same key, different AAD, so the tag mismatches and no
+    // handshake with bitchat completes.
     //
     // Empty on every mesh session, as bitchat sends it. Only a transfer binds
     // one, to the scanned code.

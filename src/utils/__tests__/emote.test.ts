@@ -59,7 +59,7 @@ describe("emoteLine", () => {
     expect(emoteLine("* 🐟 bob slaps you *", "bob")).toBeNull();
   });
 
-  // bitchat-ios's rule: a name shows every character it holds.
+  // bitchat's rule: a name shows every character it holds.
   it("rejects a target holding an invisible, bidi or format character", () => {
     for (const target of [
       "ali\u200Bce", // zero-width space
@@ -138,7 +138,7 @@ describe("a message too long to be an action line", () => {
 });
 
 describe("screenshotNotice", () => {
-  it("is bitchat-ios's fixed English, with nothing added", () => {
+  it("is bitchat's fixed English, with nothing added", () => {
     expect(screenshotNotice("bob")).toBe("* bob took a screenshot *");
     expect(screenshotNotice("bob")).toBe(
       stripIsolates(screenshotNotice("bob")),

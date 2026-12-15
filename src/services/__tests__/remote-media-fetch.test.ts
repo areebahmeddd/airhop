@@ -249,7 +249,7 @@ describe("loadRemoteMedia", () => {
     expect(cachedNames()).toEqual([]);
   });
 
-  it("never fetches a kind bitchat-ios does not render", async () => {
+  it("never fetches a kind bitchat does not render", async () => {
     const { marker, media } = share(PHOTO, { m: "application/pdf" });
     addRow("m1", marker);
 

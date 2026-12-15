@@ -1,6 +1,6 @@
 // Store-and-forward courier system.
 //
-// Compatible with bitchat-ios's courier.
+// Compatible with bitchat's courier.
 //
 // When no transport can reach a recipient, a message is sealed (Noise X) into
 // a courier envelope and handed to connected peers who may physically encounter
@@ -29,41 +29,39 @@ import { getStorage } from "@store/mmkv";
 import { base64ToBytes, bytesToBase64 } from "../../encoding/base64";
 
 // Constants per PROTOCOLS.md section 6. Every value here matches bitchat's,
-// because a carrier applies its own
-// limits to envelopes it did not write: anything we exceed is simply dropped by
-// the other side, and anything we fail to enforce is a slot someone else can
-// take from us.
+// because a carrier applies its own limits to envelopes it did not write:
+// anything we exceed is simply dropped by the other side, and anything we fail
+// to enforce is a slot someone else can take from us.
 const POOL_SIZE = 40;
 // Verified-tier mail can never crowd out favorites' share of the pool.
 const VERIFIED_POOL_SIZE = 20;
-// How long an envelope is worth carrying, matching bitchat. Exported because
-// mesh-service stamps the envelopes it originates and the two must not drift.
+// How long an envelope is worth carrying. Exported because mesh-service stamps
+// the envelopes it originates and the two must not drift.
 export const ENVELOPE_TTL_MS = 24 * 60 * 60 * 1000;
-// Tolerance on a depositor's expiry, matching bitchat. Absorbs
-// clock skew between two phones without letting anyone park mail indefinitely.
+// Tolerance on a depositor's expiry. Absorbs clock skew between two phones
+// without letting anyone park mail indefinitely.
 const EXPIRY_SLACK_MS = 60 * 60 * 1000;
 const MAX_ENVELOPE_BYTES = 16 * 1024; // 16 KiB plaintext cap
 const FAVORITE_QUOTA = 5;
 const VERIFIED_QUOTA = 2;
 
-// Spray-and-wait: initial copy budget per envelope, matching bitchat's.
-// Exported so the sender stamps the same
-// number every carrier clamps against.
+// Spray-and-wait: initial copy budget per envelope. Exported so the sender
+// stamps the same number every carrier clamps against.
 export const COURIER_INITIAL_COPIES = 4;
 
-// Hard ceiling on a decoded spray budget, matching bitchat's. `copies` is
-// unauthenticated input deciding how often a carrier re-emits, so an unclamped
-// byte makes every carrier an amplifier for whoever claims 255.
+// Hard ceiling on a decoded spray budget. `copies` is unauthenticated input
+// deciding how often a carrier re-emits, so an unclamped byte makes every
+// carrier an amplifier for whoever claims 255.
 const MAX_COPIES = 8;
 
 // How long an envelope waits before it is flooded toward its recipient again
-// after one of their relayed announces, matching bitchat's. They announce every
-// 15 to 30 s, and each flood crosses the whole mesh.
+// after one of their relayed announces. They announce every 15 to 30 s, and
+// each flood crosses the whole mesh.
 const REMOTE_HANDOVER_COOLDOWN_MS = 10 * 60 * 1000;
 
 // ---- Seal prologues ----
 
-// The Noise X prologue bitchat-ios seals with (NoiseEncryptionService
+// The Noise X prologue bitchat seals with (NoiseEncryptionService
 // courierPrologue and prekeyPrologue). A static seal (v1) and a one-time-prekey
 // seal (v2) differ, and the v2 one binds the prekey ID, so a ciphertext cannot
 // be opened against another prekey.
@@ -163,7 +161,7 @@ export function encodeEnvelopePayload(env: SealedEnvelope): Uint8Array {
 
   appendTlv(ENV_TLV_CIPHERTEXT, env.ciphertext, bytes);
 
-  // Omit copies TLV when == 1 (carry-only); matches bitchat-ios wire format
+  // Omit copies TLV when == 1 (carry-only); matches bitchat's wire format
   if (env.copies > 1) {
     appendTlv(ENV_TLV_COPIES, new Uint8Array([env.copies & 0xff]), bytes);
   }
@@ -513,20 +511,19 @@ export class CourierStore {
   // once the write is accepted, so a refused one leaves this peer eligible to be
   // sprayed again on the next encounter.
   //
-  // Four exclusions, and each is load-bearing:
+  // Four exclusions, each load-bearing, and bitchat applies all four:
   //
   //   copies < 2   nothing to halve; a carry-only copy is the end of its branch
   //   sprayedTo    once per peer, not once per announce. Announces arrive
   //                continuously, so without it a budget decays 4 -> 2 -> 1
   //                against one neighbor without ever reaching a new carrier.
-  //                bitchat tracks the same set
   //   depositor    they handed us this envelope, so they demonstrably hold it.
   //                Spraying it back spends half a budget on a hop that delivers
   //                nothing, and leaves a SENDER carrying their own outgoing mail
-  //                as third-party mail. bitchat excludes depositorNoiseKey too
+  //                as third-party mail.
   //   their mail   addressed TO this peer, which offerHandover delivers. Both
   //                commit only once the write lands, so running handover first
-  //                does not take it out of this pass. bitchat excludes it too
+  //                does not take it out of this pass.
   offerSpray(
     peerNoisePub: Uint8Array,
     now: number = Date.now(),

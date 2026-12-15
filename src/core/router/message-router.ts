@@ -84,8 +84,8 @@ export interface PeerEntry {
   session?: NoiseSession;
 }
 
-// Capability bits, bitchat's. Kept here so registry queries need
-// not import announce-manager.
+// Capability bits, bitchat's. Kept here so registry queries need not import
+// announce-manager.
 const CAPABILITY_GATEWAY = 1 << 2;
 const CAPABILITY_BRIDGE = 1 << 7;
 
@@ -111,7 +111,7 @@ export class PeerRegistry {
 
   // `holdsLink` answers whether a link bound to this peer is open now, on any
   // transport. A peer on one is reachable however long ago it announced, as a
-  // connected peer is in bitchat-ios: a phone in the background announces far
+  // connected peer is in bitchat: a phone in the background announces far
   // less often than any window here.
   constructor(
     private readonly holdsLink: (peerID: string) => boolean = () => false,
@@ -443,8 +443,8 @@ export const MESH_PUBLIC_CHANNEL = "#bluetooth";
 // payload. No marker byte, no heuristic: 0x02 is bare text, 0x51 is framed.
 //
 //   0x02  the mesh room. Payload is the message text as UTF-8 and nothing
-//         else, matching bitchat. bitchat renders the whole payload, so
-//         anything wrapped around the text is displayed as part of it.
+//         else: bitchat renders the whole payload, so anything wrapped around
+//         the text is displayed as part of it.
 //   0x51  a named Airhop channel, i.e. a location cell. bitchat has the same
 //         location channels but publishes them to Nostr, never over Bluetooth,
 //         so its BLE mesh has one public room and a peer already receives the
@@ -453,11 +453,11 @@ export const MESH_PUBLIC_CHANNEL = "#bluetooth";
 //         bitchat relays it unread.
 //
 // The mesh room carries no message ID because both implementations derive the
-// same content-stable one from sender, timestamp and content
-// (`bridgeStableID`). Named channels carry one for two
-// reasons: a location cell goes out over BLE and Nostr signed by different
-// keys, so a shared ID is what collapses the copies; and packet dedup hashes
-// the payload, so an ID is what distinguishes "ok" sent twice in one second.
+// same content-stable one from sender, timestamp and content (`bridgeStableID`).
+// Named channels carry one for two reasons: a location cell goes out over BLE
+// and Nostr signed by different keys, so a shared ID is what collapses the
+// copies; and packet dedup hashes the payload, so an ID is what distinguishes
+// "ok" sent twice in one second.
 
 // Which packet type carries a message to this channel.
 export function channelPacketType(channel: string): PacketType {
@@ -470,7 +470,7 @@ export function encodeMeshPublicPayload(text: string): Uint8Array {
   return new TextEncoder().encode(text);
 }
 
-// Decoded strictly, the way bitchat-ios decodes it, so a malformed or non-text
+// Decoded strictly, the way bitchat decodes it, so a malformed or non-text
 // payload is dropped rather than rendered as a row of replacement characters.
 export function decodeMeshPublicPayload(payload: Uint8Array): string | null {
   if (payload.length < 1) return null;
@@ -647,7 +647,7 @@ export class MessageRouter {
     const peer = this.registry.get(recipientPeerID);
 
     // This is the path a bitchat peer's DM travels: NOISE_ENCRYPTED carrying a
-    // bitchat NoisePayload private message.
+    // NoisePayload private message.
     if (peer?.session !== undefined) {
       const payload = encodeDmPayload(messageID, text, peer.session, timer);
       // Content longer than one PrivateMessagePacket (255 bytes) falls through

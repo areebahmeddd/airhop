@@ -2,7 +2,7 @@
 // that points at it until it is fetched. A photo or voice note loads on a tap,
 // or on sight when the thread trusts the sender; once it lands the row holds it
 // as a received file and the bubble draws that instead. Any other kind is never
-// fetched, as bitchat-ios renders only those two.
+// fetched, as bitchat renders only those two.
 
 import type {
   RemoteMediaDescriptor,

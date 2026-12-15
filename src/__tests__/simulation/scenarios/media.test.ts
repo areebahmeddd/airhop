@@ -1173,17 +1173,16 @@ test("M12 a photo Airhop sends is reassembled by a bitchat phone", async () => {
   }));
   const radio = new RadioFabric(s.world);
   const alice = SimDevice.create(s.world, android("alice", 11));
-  const droid = new BitchatActor(s.world, {
-    id: "droid",
-    platform: "android",
+  const bitchat = new BitchatActor(s.world, {
+    id: "bitchat",
     seedByte: 231,
     channels: ["#bluetooth"],
   });
   radio.add(alice);
-  radio.add(droid);
+  radio.add(bitchat);
   s.track(alice);
   alice.launch();
-  droid.launch();
+  bitchat.launch();
 
   const channel = "#bluetooth";
   alice.joinChannel(channel);
@@ -1192,7 +1191,7 @@ test("M12 a photo Airhop sends is reassembled by a bitchat phone", async () => {
   // ANNOUNCE, so there is nothing to test until the two have met.
   const met = await waitFor(
     s.world,
-    () => droid.seen.knownPeers.has(alice.peerID),
+    () => bitchat.seen.knownPeers.has(alice.peerID),
     30_000,
   );
   s.check("the bitchat phone learned alice and her signing key", met);
@@ -1207,16 +1206,16 @@ test("M12 a photo Airhop sends is reassembled by a bitchat phone", async () => {
 
   const arrived = await waitFor(
     s.world,
-    () => droid.seen.filesReceived.length > 0,
+    () => bitchat.seen.filesReceived.length > 0,
     120_000,
   );
   s.check(
     "bitchat reassembled the fragments into a file",
     arrived,
-    `filesReceived=${droid.seen.filesReceived.length} expired=${droid.seen.expiredAssemblies}`,
+    `filesReceived=${bitchat.seen.filesReceived.length} expired=${bitchat.seen.expiredAssemblies}`,
   );
 
-  const file = droid.seen.filesReceived[0];
+  const file = bitchat.seen.filesReceived[0];
   s.check(
     "the photo is byte-identical to what alice sent",
     file !== undefined && sameBytes(file.content, photo),
@@ -1233,8 +1232,8 @@ test("M12 a photo Airhop sends is reassembled by a bitchat phone", async () => {
   // large or paced too slowly shows up here rather than as a missing photo.
   s.check(
     "no stream was abandoned inside bitchat's assembly window",
-    droid.seen.expiredAssemblies === 0,
-    `${droid.seen.expiredAssemblies} expired`,
+    bitchat.seen.expiredAssemblies === 0,
+    `${bitchat.seen.expiredAssemblies} expired`,
   );
   s.check(
     "it went as fragmented FILE_TRANSFER, the path bitchat understands",
@@ -1247,74 +1246,8 @@ test("M12 a photo Airhop sends is reassembled by a bitchat phone", async () => {
   s.assert(true);
 });
 
-test("M11 a bitchat-android voice burst reaches an Airhop speaker", async () => {
-  // Broadcast has two encodings on the wire and both mean the same thing.
-  // bitchat-ios and Airhop leave the recipient field out; bitchat-android
-  // writes eight 0xFF bytes with HAS_RECIPIENT set. Live voice is refused
-  // unless the packet is addressed to everyone, so a receiver that knows only
-  // the first encoding drops every Android burst, silently and completely: no
-  // error, no bubble, just a person talking and nobody hearing it.
-  const s = (scenario = new Scenario({
-    id: "M11",
-    title: "the all-0xFF broadcast sentinel is accepted",
-    seed: 37,
-  }));
-  const radio = new RadioFabric(s.world);
-  const bob = SimDevice.create(s.world, android("bob", 22));
-  const droid = new BitchatActor(s.world, {
-    id: "droid",
-    platform: "android",
-    seedByte: 230,
-  });
-  radio.add(bob);
-  radio.add(droid);
-  s.track(bob);
-  bob.launch();
-  droid.launch();
-
-  const channel = "#bluetooth";
-  bob.joinChannel(channel);
-  bob.listenTo(channel);
-
-  // The signing key travels in the ANNOUNCE, and an unverifiable voice frame is
-  // dropped, so there is nothing to test until bob has one.
-  const met = await waitFor(
-    s.world,
-    () => bob.peers().includes(droid.peerID),
-    30_000,
-  );
-  s.check("bob learned the bitchat peer and its signing key", met);
-
-  droid.sendVoiceBurst();
-  // Past the 350ms jitter buffer, so the player has released what it holds.
-  await s.world.advance(2_000);
-
-  s.check(
-    "bob's speaker played the burst",
-    (bob.voice?.framesPlayed.length ?? 0) > 0,
-    `${String(bob.voice?.framesPlayed.length ?? 0)} frames played`,
-  );
-  // The frames that came out of the speaker are the ones the bitchat node put
-  // in, not something the player synthesized to cover a gap.
-  s.check(
-    "the audio is what was spoken, byte for byte",
-    (bob.voice?.framesPlayed ?? []).some(
-      (f) => f.length === 60 && f.every((b) => b === 0x5a),
-    ),
-    `frame sizes: [${(bob.voice?.framesPlayed ?? []).map((f) => f.length).join(",")}]`,
-  );
-  s.check(
-    "it arrived as VOICE_FRAME (0x29), not through the fragment scheduler",
-    radio.countOfType(0x29) > 0 && radio.countOfType(0x20) === 0,
-    `airtime: ${radio.airtimeReport()}`,
-  );
-  s.expectNone("every frame fits a BLE write", noOversizedFrames(radio));
-  s.expectNone("process health", noCrashes([bob]));
-  s.assert(true);
-});
-
 test("M13 past 100 MiB of received media, the oldest file goes and the newest plays", async () => {
-  // bitchat-ios keeps received media under a 100 MiB quota, oldest first. The
+  // bitchat keeps received media under a 100 MiB quota, oldest first. The
   // disk is filled directly rather than over a radio: it is the eviction that
   // is under test, not 100 MiB of Bluetooth.
   const s = (scenario = new Scenario({

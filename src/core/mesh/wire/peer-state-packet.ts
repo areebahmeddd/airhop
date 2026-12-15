@@ -14,7 +14,7 @@
 // Noise private key, so a signing key learned this way may correct a TOFU pin.
 // The reverse never applies: no announce overwrites authenticated state.
 //
-// Wire format, fixed by bitchat (PRIVATE-MEDIA-MIGRATION.md):
+// Wire format, fixed by bitchat:
 //
 //   [version: u8 = 0x01][TLV...]
 //   TLV = [type: u8][length: u8][value]

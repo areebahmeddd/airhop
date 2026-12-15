@@ -1,9 +1,8 @@
 // Binary encode/decode for the bitchat wire format.
 //
-// Byte-identical to bitchat's binary protocol, so an Airhop packet is decodable
-// by bitchat-ios and bitchat-android nodes, and vice versa, and its signature
-// verifies there (older bitchat-ios releases aside, for the compressed case in
-// PROTOCOLS.md section 2.2). Two header versions
+// Byte-identical to bitchat's binary protocol, so each side decodes the
+// other's packets and verifies their signatures (older bitchat releases aside,
+// for the compressed case in PROTOCOLS.md section 2.2). Two header versions
 // coexist:
 //
 //   v1 header (14 bytes):  version type ttl timestamp(8) flags payloadLen(u16)
@@ -28,9 +27,8 @@
 //   payloadLength = payload bytes + (isCompressed ? originalSize field : 0);
 //                   it does NOT include the route block.
 //
-// Signing, as bitchat signs: encode the packet with
-// ttl=0, isRSR cleared, and no signature, pad it by the SIGNING block rule,
-// then Ed25519-sign. Receivers re-encode identically to verify. Clearing TTL
+// Signing, as bitchat signs: encode the packet with ttl=0, isRSR cleared, and
+// no signature, pad it by the SIGNING block rule, then Ed25519-sign. Receivers re-encode identically to verify. Clearing TTL
 // lets relays decrement it, and clearing isRSR lets a packet be re-tagged as a
 // solicited sync response, without invalidating the signature.
 import { ed25519 } from "@noble/curves/ed25519.js";
@@ -79,11 +77,10 @@ const FLAGS_OFFSET = 11; // u8
 
 // The payload exactly as it arrived, recorded by decodePacket.
 //
-// DEFLATE output is not canonical. bitchat-ios compresses with Apple's
-// compression_encode_buffer, bitchat-android with java.util.zip.Deflater, and
-// Airhop with pako; all three inflate each other's streams, but none reproduces
-// another's bytes, and the size check in compress() can even make them disagree
-// on whether to compress at all. Since signatures cover the re-encoded packet,
+// DEFLATE output is not canonical. bitchat compresses with Apple's
+// compression_encode_buffer and Airhop with pako; each inflates the other's
+// streams, but neither reproduces the other's bytes, and the size check in
+// compress() can even make them disagree on whether to compress at all. Since signatures cover the re-encoded packet,
 // a re-encode must reproduce the originator's exact bytes. Keeping the wire
 // form does that without recompressing, which is what makes both foreign-packet
 // verification and relaying work: a relay re-encodes, and recompressing would
@@ -440,11 +437,10 @@ function signingBytes(p: Packet): Uint8Array {
     false,
   );
   // Padded for every type, whatever the wire policy, and by the signing rule
-  // rather than the wire one, which is what bitchat-ios and bitchat-android
-  // sign over. Where the two rules part (unsigned encodings of 241 to 255, 497
-  // to 511, 513 to 767, 1009 to 1023, 1025 to 1791 off the 256 grid, and 2033
-  // to 2047 bytes), the wire rule would sign a preimage bitchat-android
-  // refuses.
+  // rather than the wire one, which is what bitchat signs over. Where the two
+  // rules part (unsigned encodings of 241 to 255, 497 to 511, 513 to 767, 1009
+  // to 1023, 1025 to 1791 off the 256 grid, and 2033 to 2047 bytes), the wire
+  // rule would sign a preimage a verifier refuses.
   return pad(unsigned, signingBlockSize(unsigned.length));
 }
 
@@ -491,12 +487,12 @@ export function isForMe(p: Packet, myPeerIDBytes: Uint8Array): boolean {
 // Check whether the packet is addressed to everyone rather than to one peer.
 //
 // Three encodings mean the same thing on the wire, and all three are accepted:
-//   - HAS_RECIPIENT clear, recipientID field absent. What we and bitchat-ios
+//   - HAS_RECIPIENT clear, recipientID field absent. What we and bitchat
 //     emit, and what BROADCAST_ID stands in for after decoding.
 //   - recipientID all-zeros, the decoded form of the case above.
-//   - recipientID all-0xFF, the broadcast sentinel bitchat-android writes with
-//     HAS_RECIPIENT set. Dropping these would silently lose its live voice and
-//     public file transfers.
+//   - recipientID all-0xFF with HAS_RECIPIENT set, the broadcast sentinel.
+//     Dropping these would silently lose a sender's live voice and public file
+//     transfers.
 export function isBroadcast(p: Packet): boolean {
   if (!(p.flags & Flags.HAS_RECIPIENT)) return true;
   return (

@@ -4,8 +4,7 @@
 // Once the Noise session decrypts the packet, the plaintext is a NoisePayload: a
 // single type byte followed by a body. That byte is what distinguishes a private
 // message from a receipt on the same encrypted channel. It is not optional:
-// bitchat rejects an unknown first byte, so raw text here
-// is dropped outright.
+// bitchat rejects an unknown first byte, so raw text here is dropped outright.
 
 import {
   completeDmTimer,
@@ -14,9 +13,9 @@ import {
   type DmTimer,
 } from "./dm-timer";
 
-// bitchat's Noise payload types. 0x04/0x05 are reserved;
-// Airhop has no verify (0x10/0x11), vouch (0x12) or radio negotiation
-// (0x23 to 0x25: UWB, Wi-Fi bulk offer and accept) payloads.
+// bitchat's Noise payload types. 0x04/0x05 are reserved; Airhop has no verify
+// (0x10/0x11), vouch (0x12) or radio negotiation (0x23 to 0x25: UWB, Wi-Fi
+// bulk offer and accept) payloads.
 export const NoisePayloadType = {
   PRIVATE_MESSAGE: 0x01,
   READ_RECEIPT: 0x02,
@@ -35,20 +34,19 @@ export const NoisePayloadType = {
   // Body is a BitchatFilePacket TLV, the same bytes a public FILE_TRANSFER
   // carries, so one encoder serves both and only the envelope differs.
   //
-  // 0x20 is the value already deployed by bitchat-android and required of new
-  // senders. bitchat-ios also accepts 0x09 from its own prerelease builds and
-  // canonicalizes it on receive; it never emits it, and neither do we. We
-  // accept it for the same reason it does: those builds exist in the wild.
+  // 0x20 is the deployed value and required of new senders. bitchat also
+  // accepts 0x09 from its own prerelease builds and canonicalizes it on
+  // receive; it never emits it, and neither do we. We accept it for the same
+  // reason it does: those builds exist in the wild.
   PRIVATE_FILE: 0x20,
   PRIVATE_FILE_LEGACY_ALIAS: 0x09,
   // Capabilities and signing key, proven inside the session instead of
   // asserted in an announce. See peer-state-packet.ts for why that difference
   // is the whole point.
   AUTHENTICATED_PEER_STATE: 0x21,
-  // bitchat-ios's nostrRouteExchange: its Nostr key, signed by that key over
+  // bitchat's nostrRouteExchange: its Nostr key, signed by that key over
   // its Noise and signing keys, so a contact stays reachable over the internet
-  // once out of range. Body in nostr-route-exchange.ts. bitchat's value, so
-  // wire-identical; bitchat-android drops it as an unknown type.
+  // once out of range. Body in nostr-route-exchange.ts.
   NOSTR_ROUTE_EXCHANGE: 0x22,
   // A place, sent once, to one person. Body is a LocationPin (location-pin.ts).
   //
@@ -105,7 +103,7 @@ export interface NoisePayload {
 const TLV_MESSAGE_ID = 0x00;
 const TLV_CONTENT = 0x01;
 // Content with a two-byte big-endian length, for a remote media marker past
-// 255 bytes. Sent only over Nostr and only for a marker, as bitchat-ios sends
+// 255 bytes. Sent only over Nostr and only for a marker, as bitchat sends
 // it, since older decoders reject the tag; decoded on every path.
 const TLV_EXTENDED_CONTENT = 0x02;
 const EXTENDED_CONTENT_MAX_BYTES = 16_000;
@@ -113,10 +111,10 @@ const EXTENDED_CONTENT_MAX_BYTES = 16_000;
 // How much text one DM can carry, in BYTES of UTF-8 rather than characters.
 //
 // bitchat's number, not a product decision: its private message packet writes
-// one byte of length per field, and both clients refuse
-// anything longer. Raising it needs a versioned or negotiated format agreed
-// across bitchat-ios and bitchat-android; reinterpreting the existing length
-// byte in place corrupts a legitimate 255-byte DM from every deployed client.
+// one byte of length per field, and it refuses anything longer. Raising it
+// needs a versioned or negotiated format agreed with bitchat; reinterpreting
+// the existing length byte in place corrupts a legitimate 255-byte DM from
+// every deployed client.
 //
 // Exported so the composer enforces the same budget the wire does: a longer DM
 // encodes to null and goes nowhere on any transport.
@@ -190,7 +188,7 @@ export function decodePrivateMessagePacket(
     const value = data.slice(off, off + len);
     off += len;
     // A second ID or body is refused rather than letting the last one win, as
-    // bitchat-ios refuses it.
+    // bitchat refuses it.
     if (type === TLV_MESSAGE_ID) {
       if (messageID !== null) return null;
       messageID = dec.decode(value);

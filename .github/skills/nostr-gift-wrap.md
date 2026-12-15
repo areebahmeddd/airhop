@@ -25,7 +25,7 @@ How a DM, a receipt or parked courier mail crosses the internet when no radio re
 | `src/core/nostr/geohash-identity.ts` | Per-cell identity for location channels and their DMs                                            |
 | `src/services/mesh-service.ts`       | Inbox subscription, `publishNostrAck`, `sendReadReceipts`                                        |
 | `src/services/tor-routing.ts`        | Whether relay sockets may open at all                                                            |
-| `bitchat/ios/bitchat/Nostr/`         | Reference: `NostrProtocol.swift`, `NostrEmbeddedBitChat.swift`                                   |
+| `bitchat/bitchat/Nostr/`             | Reference: `NostrProtocol.swift`, `NostrEmbeddedBitChat.swift`                                   |
 
 ## Keys
 
@@ -46,8 +46,8 @@ content (a bitchat1: envelope)
   -> Gift wrap kind 1059, signed by a fresh throwaway key, tags [["p", recipient]]
 ```
 
-- **Cipher.** Both layers use `bitchatNip44Encrypt`: XChaCha20-Poly1305, key `HKDF(compressed ECDH point, salt empty, info "nip44-v2")`, no padding, framed `"v2:" + base64url(nonce24 || ciphertext || tag)`. It is not NIP-44 and must stay byte-identical to bitchat's, since the event signature covers the ciphertext. Reaching for `nip44` in nostr-tools to send produces DMs bitchat-android cannot open, and moves a bitchat-ios peer onto NIP-44 for every later reply, silently at both ends.
-- **Receiving the published NIP-44 v2.** bitchat-ios also speaks it, to standard Nostr clients, and learns each npub's mode from what it receives, so Airhop opens it (nostr-tools) but never sends it. Every layer whose content starts `"v2:"` is legacy and anything else is NIP-44, and the seal must match its gift wrap. The NIP-44 path takes bitchat-ios's checks for that mode: every outer `p` tag names us, the seal has no tags, and the rumor is unsigned, its `id` is its real one, and its `p` tags, if any, name us.
+- **Cipher.** Both layers use `bitchatNip44Encrypt`: XChaCha20-Poly1305, key `HKDF(compressed ECDH point, salt empty, info "nip44-v2")`, no padding, framed `"v2:" + base64url(nonce24 || ciphertext || tag)`. It is not NIP-44 and must stay byte-identical to bitchat's, since the event signature covers the ciphertext. Reaching for `nip44` in nostr-tools to send moves a bitchat peer onto NIP-44 for every later reply, silently at both ends.
+- **Receiving the published NIP-44 v2.** bitchat also speaks it, to standard Nostr clients, and learns each npub's mode from what it receives, so Airhop opens it (nostr-tools) but never sends it. Every layer whose content starts `"v2:"` is legacy and anything else is NIP-44, and the seal must match its gift wrap. The NIP-44 path takes bitchat's checks for that mode: every outer `p` tag names us, the seal has no tags, and the rumor is unsigned, its `id` is its real one, and its `p` tags, if any, name us.
 - **Plain NIP-17.** A rumor without the `bitchat1:` envelope, from another Nostr app, shows as text under the sender's npub, keyed by the rumor ID, with no receipts. It is dropped when empty, over 16 KiB, prefixed `verify:`, or our own self-copy.
 - **Keys.** Private keys are normalized to even Y before ECDH, and decrypt tries both parities of the sender's x-only key, as bitchat does.
 - **Timestamps.** Seal and wrap `created_at` are randomized ±15 minutes (bitchat's window, not NIP-59's two days). The rumor keeps the real send time.
@@ -67,7 +67,7 @@ No recipient tag is checked on the rumor: the seal is encrypted to our key, so a
 
 bitchat never puts raw text in a Nostr DM. The rumor's content is `"bitchat1:" + base64url(packet)`, where the packet is an unsigned `NOISE_ENCRYPTED` frame (the mesh wire format) holding a Noise payload: `PRIVATE_MESSAGE`, `DELIVERED`, `READ_RECEIPT`, or Airhop's `CONTACT_CARD` and `DM_PREKEYS`. A bitchat client drops a DM without the prefix.
 
-- Content is capped at one `PrivateMessagePacket`, 255 UTF-8 bytes; `encodeBitchatDmEnvelope` returns null past it. Decoding also accepts bitchat-ios's extended content (`0x02`, up to 16,000 bytes), which it sends only for a media marker.
+- Content is capped at one `PrivateMessagePacket`, 255 UTF-8 bytes; `encodeBitchatDmEnvelope` returns null past it. Decoding also accepts bitchat's extended content (`0x02`, up to 16,000 bytes), which it sends only for a media marker.
 - A pseudonymous (location-channel) DM puts random bytes in `senderID`, never our mesh ID, which would tie the cell identity to it.
 - **Receipts.** A message read after its sender left range has no mesh route for its receipt, so `sendReadReceipts` sends it over Nostr; a DM that arrived over Nostr is acknowledged over Nostr. Couriered mail is acknowledged over both routes.
 
@@ -77,25 +77,25 @@ bitchat never puts raw text in a Nostr DM. The rumor's content is `"bitchat1:" +
 
 ## Courier Drop (Kind 1401)
 
-Sealed courier envelopes parked on relays, so delivery does not need a carrier to meet the recipient (bitchat-ios `BridgeCourierService`).
+Sealed courier envelopes parked on relays, so delivery does not need a carrier to meet the recipient (bitchat's `BridgeCourierService`).
 
 ```text
 kind:    1401
 tags:    [["x", recipientTagHex], ["expiration", unixSeconds]]
-content: base64(CourierEnvelope TLV), as bitchat-ios createCourierDropEvent
+content: base64(CourierEnvelope TLV), as bitchat's createCourierDropEvent
 ```
 
 - Signed by a throwaway key minted per publish, never the device identity: the envelope authenticates its sender inside the Noise X seal, and a stable publisher key would make every drop attributable to one npub. The key is not a parameter, so no caller can pass the identity.
 - One live drop per message, renewed once it lapses, with `copies` 1, since a relay copy goes to the recipient, never to another carrier.
 - The `x` tag is the envelope's daily recipient tag (see [`courier-envelopes.md`](courier-envelopes.md)). It is not unlinkable: anyone holding the peer's static key computes it for any day.
-- **Subscription:** `{ kinds: [1401], "#x": candidateTags (yesterday, today, tomorrow), since: now - 24 h, limit: 100 }`, renewed when the UTC day rolls over. The limit is bitchat-ios's `courierDrops`; there is no paging with `until`, since a flood can outrun any page budget and every junk page costs Schnorr checks.
+- **Subscription:** `{ kinds: [1401], "#x": candidateTags (yesterday, today, tomorrow), since: now - 24 h, limit: 100 }`, renewed when the UTC day rolls over. The limit is bitchat's `courierDrops`; there is no paging with `until`, since a flood can outrun any page budget and every junk page costs Schnorr checks.
 - NIP-40 relays expire the event; a drop whose expiry has passed is ignored.
 
 ## Relays and Subscriptions
 
 - **One subscription per relay and filter.** The pool reports a close only once every relay in a call has closed, so each relay's subscription is its own and is reopened on its own after a backoff. `NostrClient.subscribe` keeps one delivered-ID set across them, recorded only after verification, and hands nostr-tools a lookup-only `alreadyHaveEvent`.
 - **A reconnect resumes 15 minutes behind, except for gift wraps (`resumeCursor`).** nostr-tools resumes a reconnected subscription from `lastEmitted`, capped at now. `NostrClient` sets it as each verified event lands: 15 minutes behind the newest `created_at` that relay sent, never before the requested `since`, so neither a sender with a slow clock nor one validly signed event from a fast clock makes a reconnect skip what was sent meanwhile. A wrap's `created_at` is blurred (15 minutes either side here, up to two days back under NIP-59), so a gift-wrap subscription gets no cursor and a reconnect repeats the `since` it opened with. Dedup absorbs the replay.
-- **`isConnected` reads the sockets on every call**, so a gateway that just lost signal stops advertising and publishing into a dead pool. `isDMConnected` is true only for a live default DM relay: DM, geo-DM and courier-drop publishes gate on it (bitchat-ios `isDMRelayConnected`), while the gateway capability, the banner and the bridge gate on `isConnected`.
+- **`isConnected` reads the sockets on every call**, so a gateway that just lost signal stops advertising and publishing into a dead pool. `isDMConnected` is true only for a live default DM relay: DM, geo-DM and courier-drop publishes gate on it (bitchat's `isDMRelayConnected`), while the gateway capability, the banner and the bridge gate on `isConnected`.
 - **Sign-in (NIP-42).** `subscribe` and `publish` take a `RelayAuth`: the secret of the key the operation belongs to, or `"throwaway"`. The inbox passes the main key, a location cell's feed, notes, deletions, DM inbox and posts pass the cell's key, and gift wraps and courier drops pass `"throwaway"`; anything else passes none and never signs in. Sign-in happens only after a refusal starting `auth-required:`. A read reopens once in `NostrClient`'s own reopen path, never through nostr-tools' `onauth` (its reopened subscription is not handed back to the closer); a post is resent once, the same event to the same relay. One key per connection: the first proof, accepted or refused, owns it until the relay is seen down, and a refused proof is not resent. A throwaway post goes out on a connection already signed in as anyone, since it proves no one. Challenges over 4,096 characters and anything after `close()` are never signed.
 - **Tor.** Relay sockets open only when `tor-routing.ts` allows. While Tor is wanted and not yet carrying, or held after a failed start, `nostrBlockedByTor` holds the pool: nothing falls back to the clear net.
 

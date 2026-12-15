@@ -1,6 +1,6 @@
 // Private groups: wire formats and crypto.
 //
-// Byte-compatible with bitchat-ios's group protocol. Two wire forms:
+// Byte-compatible with bitchat's group protocol. Two wire forms:
 //
 //   Group state (admin-signed roster + epoch key) travels over Noise as a
 //   NoisePayload of type groupInvite (0x06) or groupKeyUpdate (0x07). Every
@@ -23,7 +23,7 @@
 //   signature (0x06) is mandatory; the v2 one (0x0D) also covers the nickname.
 //
 // All TLVs use a 2-byte big-endian length and unknown types are skipped, so a
-// field bitchat-ios adds later never breaks a signature here. ChaCha20-Poly1305
+// field bitchat adds later never breaks a signature here. ChaCha20-Poly1305
 // is RFC 8439 (12-byte nonce, 16-byte tag) with AAD = groupID || epoch(4B BE),
 // matching CryptoKit's ChaChaPoly so the two clients interoperate.
 
@@ -36,10 +36,10 @@ import { bytesToHex, concatBytes, hexToBytes } from "@noble/hashes/utils.js";
 
 export const GROUP_ID_LENGTH = 16;
 export const GROUP_KEY_LENGTH = 32;
-// bitchat-ios's cap. It bounds the roster, the admin list and the routing map
+// bitchat's cap. It bounds the roster, the admin list and the routing map
 // alike.
 export const GROUP_MAX_MEMBERS = 64;
-// bitchat-ios bounds a group's name to 40 characters and 160 UTF-8 bytes. The
+// bitchat bounds a group's name to 40 characters and 160 UTF-8 bytes. The
 // characters are grapheme clusters, which Hermes cannot count, so a received
 // name is held to the bytes and the name field to 40 UTF-16 units, which is
 // never more lenient.
@@ -54,7 +54,7 @@ const NONCE_LENGTH = 12;
 const TAG_LENGTH = 16;
 
 const enc = new TextEncoder();
-// Strict, as bitchat-ios decodes every group string: a field that is not valid
+// Strict, as bitchat decodes every group string: a field that is not valid
 // UTF-8 is absent rather than repaired.
 const strictDec = new TextDecoder("utf-8", { fatal: true });
 
@@ -277,7 +277,7 @@ export function decodeRoster(data: Uint8Array): GroupMember[] | null {
 // ---- admins and member routing ----
 
 // The admin list a group signs with: the creator alone when unset or empty,
-// duplicates dropped in order, as bitchat-ios normalizes a group.
+// duplicates dropped in order, as bitchat normalizes a group.
 function normalizedAdmins(group: BitchatGroup): string[] {
   const admins =
     group.adminFingerprints === undefined ||
@@ -522,7 +522,7 @@ function v3SigningContent(
 }
 
 // Sign a state as `signerFingerprint` (the creator by default). TLV 0x07 takes
-// the v1 or v2 form exactly as bitchat-ios picks it. bitchat-ios also adds a
+// the v1 or v2 form exactly as bitchat picks it. bitchat also adds a
 // v3 signature (0x0C) to every state; Airhop adds one only when a member
 // carries a Nostr key, so 0x08 goes out with it, and a creator-only mesh group
 // keeps the v1 bytes every client has always verified.
@@ -619,7 +619,7 @@ export interface HeldGroupAuthority {
 }
 
 // Whether the Noise-authenticated sender may hand us this state, then whether
-// its signature holds. The rules bitchat-ios applies on receipt:
+// its signature holds. The rules bitchat applies on receipt:
 //   - the sender is the signer named in the state;
 //   - for a group we hold, the signer is an admin we already pin (creator
 //     included) and keeps the signing key our stored roster gives it, so a
@@ -655,7 +655,7 @@ export function verifyGroupStateFromSender(
   });
 }
 
-// TLVs in bitchat-ios order: the v1 fields and 0x07, then 0x08 when a member
+// TLVs in bitchat's order: the v1 fields and 0x07, then 0x08 when a member
 // has a Nostr key, then 0x09 to 0x0B for a v2 state, then 0x0C.
 export function encodeGroupState(
   payload: GroupStatePayload,
@@ -702,7 +702,7 @@ export function encodeGroupState(
   }
 }
 
-// Decodes every field bitchat-ios sends. A decoded state always carries
+// Decodes every field bitchat sends. A decoded state always carries
 // adminFingerprints, signerFingerprint and crewModeEnabled, defaulted to the
 // creator-only v1 values when the wire leaves them out.
 export function decodeGroupState(data: Uint8Array): GroupStatePayload | null {
@@ -946,7 +946,7 @@ export function verifySignedNostrBinding(
 
 // ---- message crypto ----
 
-// 0x0A to 0x0C are bitchat-ios Crew Radar telemetry, which Airhop skips.
+// 0x0A to 0x0C are bitchat's Crew Radar telemetry, which Airhop skips.
 enum InnerField {
   MESSAGE_ID = 0x01,
   SENDER_SIGNING_KEY = 0x02,
@@ -1003,7 +1003,7 @@ function groupMessageSigningContentV2(
 }
 
 // Seal a group message into a 0x25 payload, signed v1 (0x06) and v2 (0x0D) as
-// bitchat-ios always does, with the Nostr binding when one is given.
+// bitchat always does, with the Nostr binding when one is given.
 // Returns null on encode failure.
 export function sealGroupMessage(args: {
   content: string;
@@ -1267,7 +1267,7 @@ function precedes(a: Uint8Array, b: Uint8Array): boolean {
 // clear on every group message so relays can carry group traffic, so anyone who
 // has seen one could craft a state naming themselves creator with a roster that
 // omits the victim, and the victim's client would destroy its own key and drop
-// the room. bitchat-ios checks in the same order.
+// the room. bitchat checks in the same order.
 export function groupStateAction(
   state: Pick<GroupStatePayload, "creatorFingerprint" | "members" | "epoch"> &
     Partial<Pick<GroupStatePayload, "key">>,

@@ -56,7 +56,7 @@ export const MAX_SEND_ATTEMPTS = 8;
 export const ATTEMPT_MIN_INTERVAL_MS = 2 * 60 * 1000;
 
 // An accepted relay copy is republished daily, as cover for a relay that
-// prunes it, the day a courier drop and bitchat-ios's outbox both last. One no
+// prunes it, the day a courier drop and bitchat's outbox both last. One no
 // relay accepted waits only the attempt spacing.
 export const NOSTR_REPUBLISH_INTERVAL_MS = 24 * 60 * 60 * 1000;
 

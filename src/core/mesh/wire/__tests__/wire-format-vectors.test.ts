@@ -1,18 +1,18 @@
-// Replays bitchat-ios's golden wire vectors
+// Replays bitchat's golden wire vectors
 // (fixtures/wire-format-test-vectors.json) against Airhop's own codecs. This is
 // the conformance fixture.
 //
-// The file is bitchat-ios's published wire vectors, copied byte for byte, which
-// bitchat-ios replays against its own codecs. Never edit or regenerate it here:
+// The file is bitchat's published wire vectors, copied byte for byte, which
+// bitchat replays against its own codecs. Never edit or regenerate it here:
 // refresh it from upstream, then fix whatever stops passing.
 //
-// Every vector Airhop's API can express is asserted as bitchat-ios wrote it.
+// Every vector Airhop's API can express is asserted as bitchat wrote it.
 // Two are narrower by design: fragmentation is checked from the receiving side,
 // since chunk size and fragment ID are a sender's choice Airhop's planner makes
 // for itself, and the announce carrying direct neighbors (TLV 0x04) is
 // decode-only, since Airhop never sends the list.
 //
-// bitchat-wire-vectors.test.ts replays an older bitchat-ios dump for the edge
+// bitchat-wire-vectors.test.ts replays an older bitchat dump for the edge
 // cases this file does not hold (decoder rejects, TLV corner cases,
 // compression).
 
@@ -157,7 +157,7 @@ describe("binaryProtocol", () => {
     const p = packetOf(f, hexToBytes(f.payloadHex));
     expect(hex(encodePacket(p, false))).toBe(f.unpaddedHex);
     expect(hex(encodePacket(p, true))).toBe(f.paddedHex);
-    // bitchat-ios pads only Noise frames on the air, and so does Airhop's
+    // bitchat pads only Noise frames on the air, and so does Airhop's
     // default; the vectors pad every frame to pin the codec alone.
     const noise = f.type === 0x11;
     expect(hex(encodePacket(p))).toBe(noise ? f.paddedHex : f.unpaddedHex);
@@ -196,7 +196,7 @@ describe("wirePayloadInterop", () => {
     expect(d.wirePayload!.compressed).toBe(c.isCompressedOnWire);
     expect(hex(d.signature)).toBe(c.signatureHex);
 
-    // The preimage is private to the codec, and bitchat-ios signs with
+    // The preimage is private to the codec, and bitchat signs with
     // randomized Ed25519, so its signature cannot be reproduced. Instead a
     // signature over Airhop's rebuilt preimage must verify over bitchat's,
     // which holds only if the two are the same bytes, signing-rule padding
@@ -222,7 +222,7 @@ describe("wirePayloadInterop", () => {
 describe("fragmentation", () => {
   const f = vectors.fragmentation;
 
-  test("the inner frame encodes as bitchat-ios's", () => {
+  test("the inner frame encodes as bitchat's", () => {
     const inner = packetOf(
       {
         version: 1,
@@ -264,7 +264,7 @@ describe("fragmentation", () => {
   });
 });
 
-// The neighbors TLV (0x04) is the one part of a bitchat-ios announce Airhop
+// The neighbors TLV (0x04) is the one part of a bitchat announce Airhop
 // never writes: the list hands any listener the adjacency graph.
 const TLV_NEIGHBORS = 0x04;
 
@@ -370,7 +370,7 @@ describe("noisePayload", () => {
     expect(hex(d?.body)).toBe(c.bodyHex);
   });
 
-  // bitchat-ios accepts 0x09 from its own prerelease builds and folds it into
+  // bitchat accepts 0x09 from its own prerelease builds and folds it into
   // the private file; Airhop recognizes it at dispatch the same way.
   test("the legacy private-file alias decodes", () => {
     const d = decodeNoisePayload(
