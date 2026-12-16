@@ -50,8 +50,6 @@ jobs:
             echo "::error::Run this on a tag (Use workflow from: v1.2.3)."
             exit 1
           fi
-          # Must match scripts/release.sh, which stamped this version and build
-          # number into the tagged commit.
           if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]?)\.(0|[1-9][0-9]?)(-rc\.([1-9][0-9]?))?$ ]] || [ "${BASH_REMATCH[5]:-0}" -gt 98 ]; then
             echo "::error::Tag '$TAG' must look like v1.2.3 or v1.2.3-rc.1."
             exit 1
@@ -191,8 +189,6 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          # abiFilters merge across build types, so the ARM-only set is passed
-          # here; gradle.properties keeps x86_64 for emulators.
           ./gradlew assembleRelease bundleRelease --no-daemon \
             -PreactNativeArchitectures=arm64-v8a,armeabi-v7a \
             -Pairhop.unsignedRelease=true
@@ -273,13 +269,8 @@ jobs:
           KEYSTORE="${RUNNER_TEMP}/airhop-release.keystore"
           mkdir -p dist
 
-          # apksigner keeps the alignment it is given, and AGP aligns an
-          # unsigned build already, 16 KiB pages for native libraries included.
-          # This asserts it rather than realigning.
           "${BUILD_TOOLS}/zipalign" -c -P 16 4 unsigned/airhop.apk
 
-          # APK Signature Scheme v2 only: minSdk 31 needs no v1, and v3
-          # matters only for rotating the key.
           "${BUILD_TOOLS}/apksigner" sign \
             --ks "$KEYSTORE" \
             --ks-key-alias "$ANDROID_KEY_ALIAS" \
@@ -292,7 +283,6 @@ jobs:
             --out dist/airhop.apk \
             unsigned/airhop.apk
 
-          # An app bundle takes a JAR signature, which is what AGP applies too.
           "${JAVA_HOME}/bin/jarsigner" \
             -keystore "$KEYSTORE" \
             -storepass:env ANDROID_KEYSTORE_PASSWORD \
@@ -308,8 +298,6 @@ jobs:
           set -euo pipefail
           BUILD_TOOLS="$(ls -d "${ANDROID_HOME}"/build-tools/* | sort -V | tail -1)"
 
-          # Matched on the digest alone, since build-tools 37 renamed the "Signer #1"
-          # prefix. Distinct digests, so a second signer fails the comparison.
           apk="$("${BUILD_TOOLS}/apksigner" verify --print-certs dist/airhop.apk)"
           digests="$(sed -n 's/.*certificate SHA-256 digest: //p' <<<"$apk" | sort -u)"
           if [ "$digests" != "$ANDROID_SIGNING_CERT_SHA256" ]; then
@@ -318,7 +306,6 @@ jobs:
             exit 1
           fi
 
-          # Not silenced: jarsigner reports a failure on stdout.
           "${JAVA_HOME}/bin/jarsigner" -verify dist/airhop.aab
           aab="$("${JAVA_HOME}/bin/keytool" -printcert -jarfile dist/airhop.aab)"
           digests="$(sed -n 's/^[[:space:]]*SHA256: //p' <<<"$aab" | tr -d ':' | tr 'A-F' 'a-f')"

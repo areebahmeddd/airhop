@@ -135,8 +135,16 @@ jobs:
       - name: Build release APK and AAB
         working-directory: android
         run: |
+          set -euo pipefail
           chmod +x gradlew
-          ./gradlew assembleRelease bundleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+          if ! ./gradlew assembleRelease bundleRelease --no-daemon \
+            -PreactNativeArchitectures=arm64-v8a,armeabi-v7a \
+            2>&1 | tee "$RUNNER_TEMP/gradle-build.log"; then
+            if grep -q "part of the dependency lock state" "$RUNNER_TEMP/gradle-build.log"; then
+              echo "::error::android/app/gradle.lockfile is stale. Sync Native Lockfiles regenerates it on its own after a dependency change, or by hand on this branch."
+            fi
+            exit 1
+          fi
 
       - name: Run Android unit tests
         working-directory: android
@@ -153,14 +161,12 @@ jobs:
 
           "${BUILD_TOOLS}/zipalign" -c -P 16 -v 4 "${APK}" > /dev/null
 
-          # Verify both ZIP and ELF alignment; either can fail independently.
           READELF="$(ls "${ANDROID_HOME}"/ndk/*/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf | head -1)"
           WORK="$(mktemp -d)"
           unzip -q -o "${APK}" 'lib/*' -d "${WORK}"
           FAILED=0
           CHECKED=0
 
-          # Only 64-bit ABIs require 16 KiB page alignment.
           for ABI in arm64-v8a x86_64; do
             [ -d "${WORK}/lib/${ABI}" ] || continue
             for SO in "${WORK}/lib/${ABI}"/*.so; do
@@ -168,7 +174,6 @@ jobs:
               CHECKED=$((CHECKED + 1))
               BAD=0
               while read -r ALIGN; do
-                # Bash arithmetic avoids awk-specific extensions.
                 [ "$((ALIGN))" -lt 16384 ] && BAD=1
               done < <("${READELF}" -l -W "${SO}" | awk '$1 == "LOAD" { print $NF }')
 
@@ -232,19 +237,28 @@ jobs:
           ruby-version: "3.4"
           bundler-cache: true
 
+      # A local podspec whose version no longer matches the lock, as after an
+      # Expo bump, fails pod install outright, so the check below never runs.
       - name: Install CocoaPods dependencies
         working-directory: ios
-        run: bundle exec pod install
+        run: |
+          set -euo pipefail
+          if ! bundle exec pod install 2>&1 | tee "$RUNNER_TEMP/pod-install.log"; then
+            if grep -q "In snapshot (Podfile.lock)" "$RUNNER_TEMP/pod-install.log"; then
+              echo "::error::ios/Podfile.lock is stale. Sync Native Lockfiles regenerates it on its own after a dependency change, or by hand on this branch."
+            fi
+            exit 1
+          fi
 
-      # Pod versions come from node_modules, and pod install rewrites the lock
-      # in place, so a stale lock never fails a build on its own. That includes
-      # its COCOAPODS line, so this also fails when Gemfile.lock pins another
-      # CocoaPods than the one that wrote Podfile.lock.
+      # For any other drift, pod install rewrites the lock in place and this
+      # step catches the diff. That includes the COCOAPODS line, so it also
+      # fails when Gemfile.lock pins a different CocoaPods from the one that
+      # wrote Podfile.lock.
       - name: Verify Podfile.lock is in sync
         run: |
           set -euo pipefail
           if ! git diff --exit-code --stat ios/Podfile.lock; then
-            echo "::error::ios/Podfile.lock is stale. Run the 'Sync Native Lockfiles' workflow on this branch to regenerate it."
+            echo "::error::ios/Podfile.lock is stale. Sync Native Lockfiles regenerates it on its own after a dependency change, or by hand on this branch."
             exit 1
           fi
 

@@ -152,7 +152,6 @@ jobs:
             -m "Regenerated from node_modules: Gradle on ubuntu, CocoaPods on macOS."
           git push origin "HEAD:$TARGET_REF"
 
-          # A token push starts no CI; a dispatch is exempt.
           gh workflow run ci.yml --ref "$TARGET_REF"
 
           echo "Synced native lockfiles on \`$TARGET_REF\` and dispatched CI." >> "$GITHUB_STEP_SUMMARY"
