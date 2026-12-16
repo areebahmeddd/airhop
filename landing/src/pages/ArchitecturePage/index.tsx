@@ -829,8 +829,8 @@ export default function ArchitecturePage() {
                 A message is broadcast, and every phone that hears it re-broadcasts it with one hop
                 spent. <strong className="text-ink">That is the entire routing algorithm.</strong> A
                 cleverer one would need state that a mesh of strangers cannot agree on. Four
-                mechanisms stop the obvious failure modes, and the relay rules are bitchat's
-                own, so both apps spread a message the same distance.
+                mechanisms stop the obvious failure modes, and the relay rules are bitchat's own, so
+                both apps spread a message the same distance.
               </p>
 
               <Figure caption="A message crossing four hops of the seven it is allowed. Both arms of each loop deliver a copy, but a phone forwards only the first one it sees.">
@@ -1343,10 +1343,10 @@ export default function ArchitecturePage() {
                 sending and receiving, and with it off, holding the mic always records a voice note.
               </p>
               <p>
-                One voice plays at a time, as in bitchat. A speaker who goes quiet or walks away
-                ends after 3 seconds of silence, the last few hundred milliseconds of a burst play
-                out before the next speaker starts, and a voice note you are listening to pauses
-                when someone starts talking.
+                One voice plays at a time. A speaker who goes quiet or walks away ends after 3
+                seconds of silence, the last few hundred milliseconds of a burst play out before the
+                next speaker starts, and a voice note you are listening to pauses when someone
+                starts talking.
               </p>
               <p>
                 Live voice is offered in the public mesh room, in direct messages and in private

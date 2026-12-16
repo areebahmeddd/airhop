@@ -263,8 +263,8 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Your message relays.</strong> So others know where to reach you, Airhop
-                publishes the relays it reads private messages on, signed with your Nostr key, as
-                bitchat does. It names relays only, never who you talk to.
+                publishes the relays it reads private messages on, signed with your Nostr key. It
+                names relays only, never who you talk to.
               </li>
               <li>
                 <strong>Photos and voice notes over the internet.</strong> A photo or voice note for
