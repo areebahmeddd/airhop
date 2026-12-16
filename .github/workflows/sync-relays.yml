@@ -14,7 +14,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Upstream relay directory and sync settings.
   SOURCE_REPOSITORY: https://github.com/permissionlesstech/georelays.git
   SOURCE_OWNER_REPO: permissionlesstech/georelays
   SOURCE_PATH: nostr_relays.csv
@@ -176,7 +175,7 @@ jobs:
               --head "$UPDATE_BRANCH" --title "$PR_TITLE" --body-file "$body_file")
           fi
 
-          echo "$UNIQUE_RELAYS relays (+$ADDED / -$REMOVED) proposed in $pr_url" >> "$GITHUB_STEP_SUMMARY"
+          echo "Proposed $UNIQUE_RELAYS relays (+$ADDED / -$REMOVED) in $pr_url." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Retire an obsolete proposal
         if: steps.changes.outputs.changed == 'false'
