@@ -6,7 +6,7 @@ PODS:
     - ReactNativeDependencies
   - EXConstants (58.0.16):
     - ExpoModulesCore
-  - Expo (58.1.2):
+  - Expo (58.1.3):
     - ExpoModulesCore
     - ExpoModulesJSI
     - hermes-engine
@@ -39,9 +39,9 @@ PODS:
     - ExpoModulesCore
   - ExpoAudio (58.0.12):
     - ExpoModulesCore
-  - ExpoCamera (58.0.14):
+  - ExpoCamera (58.0.15):
     - ExpoModulesCore
-  - ExpoCameraBarcodeScanning (58.0.14):
+  - ExpoCameraBarcodeScanning (58.0.15):
     - ExpoCamera
   - ExpoClipboard (58.0.4):
     - ExpoModulesCore
@@ -49,7 +49,7 @@ PODS:
     - ExpoModulesCore
   - ExpoDomWebView (58.0.2):
     - ExpoModulesCore
-  - ExpoFileSystem (58.0.17):
+  - ExpoFileSystem (58.0.18):
     - ExpoModulesCore
   - ExpoFont (58.0.12):
     - ExpoModulesCore
@@ -75,7 +75,7 @@ PODS:
   - ExpoMediaLibraryImageLoader (58.0.15):
     - React-Core
     - React-RCTImage
-  - ExpoModulesCore (58.2.1):
+  - ExpoModulesCore (58.2.2):
     - ExpoModulesJSI
     - hermes-engine
     - RCTRequired
@@ -103,10 +103,10 @@ PODS:
   - ExpoModulesJSI (58.0.24):
     - React-Core
     - ReactCommon
-  - ExpoModulesWorklets (58.2.1):
+  - ExpoModulesWorklets (58.2.2):
     - ExpoModulesCore
     - ExpoModulesJSI
-  - ExpoModulesWorkletsAdapter (58.2.1):
+  - ExpoModulesWorkletsAdapter (58.2.2):
     - ExpoModulesCore
     - ExpoModulesJSI
     - ExpoModulesWorklets
@@ -2707,16 +2707,16 @@ SPEC CHECKSUMS:
   boost: 8502bfdc46e2804408af2e163049ece181009af4
   DoubleConversion: 501a575c40c0b50c89685762dd3e415e6bb26fb0
   EXConstants: aeda76f4be923fc719522ae162dd0b8c6483f9cc
-  Expo: 759b57f6f33b94a12851a1c9bbe1e0c388b2a1f6
+  Expo: e8018f9287363f17901581878285341a7adbe616
   ExpoApplication: c83355b2f69f996b5d26b64fef39228e7f1e1208
   ExpoAsset: eda9e4844b55b78d4e71a0e2de767a038f3a0806
   ExpoAudio: 04b22b00783fe443c15121138f827b808fdf8c71
-  ExpoCamera: 5d9ae8e9c52e102d9a21b2a903478dcd79ce3ddc
-  ExpoCameraBarcodeScanning: 31cb394606255ac478b9c33929e6b0a8f6c0925d
+  ExpoCamera: 7e1a28fce5683d91e87f5f7f65d63ebafeb04d2f
+  ExpoCameraBarcodeScanning: 02ae55c3038f0f9a4918a5b260cfa33fb2ab3ce5
   ExpoClipboard: 244adf0a38b60ec7105e217042dd266a722f5a5e
   ExpoDocumentPicker: 3e8fdb323db3ad2f7c8bbd21fdad3b982f1cf178
   ExpoDomWebView: b2a6d681b9d34c23b1f584321386ca8da1d36afb
-  ExpoFileSystem: cf2795dc64022f42baa95ba5b71eabe8835e94e6
+  ExpoFileSystem: feac76dac29caf748a085e5a2c2e461ceb9a5daa
   ExpoFont: daea737a2e3742f9a946f2884518e70dd37011f3
   ExpoHaptics: d3a61f836a88c0061644473761a6ca499a14b19a
   ExpoImageManipulator: a480e23723df0ed8d2d67b1251eb3a0afe26a42e
@@ -2728,10 +2728,10 @@ SPEC CHECKSUMS:
   ExpoLogBox: c7e2e4bca00b75284c188d39c6c3b951ea3430c0
   ExpoMediaLibrary: 7ca4fc8a95641e10f2716ad8684f8286aa1f2ced
   ExpoMediaLibraryImageLoader: 2fcfd9e78482b7c2ad789a177c2e68c5edb99af5
-  ExpoModulesCore: 7be96bfedf3a017fb4f05a2a5d0a16c82ff487d2
+  ExpoModulesCore: 5a02d96baab35eddfa0c78abba9372d54bfab10a
   ExpoModulesJSI: e773ce22fa7cc9fb677dc70a6d31833e8c7f11c6
-  ExpoModulesWorklets: 7dd0ec40ea4a63a77666827d91c360413892574d
-  ExpoModulesWorkletsAdapter: f79f8f7ce07fe279663d4889f3d8ca35c476224d
+  ExpoModulesWorklets: 60922f2434d2ea6364895d6e2a5952450e936bb1
+  ExpoModulesWorkletsAdapter: d1c9f184121681fa44ed365d6220b8c7f8419673
   ExpoNetwork: cfb7231304e44a4962719a17cc1fbc1f6bf31b56
   ExpoNotifications: e39fb39b0680894f604f03e485f42d16813be20d
   ExpoScreenCapture: 9d9d0f0ea42a137396791b9a91d5c5ff3bb3b7eb
