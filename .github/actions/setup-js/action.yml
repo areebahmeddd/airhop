@@ -5,7 +5,7 @@ inputs:
   node-version:
     description: Node.js version to install.
     required: false
-    default: "22"
+    default: "24"
   cache:
     description: >-
       Package manager whose cache setup-node restores and saves. Empty turns

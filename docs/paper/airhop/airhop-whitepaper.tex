@@ -661,7 +661,7 @@ Table~\ref{tab:threats} walks the adversaries of Section~\ref{sec:threat}: each 
 
 Everything in this section ran on a host, not a phone.
 
-\textbf{Platform.} A laptop with an Intel Core i5-11320H and 16~GiB of RAM, running Windows~11, ran the TypeScript suites under Node.js 24.22 with Jest 30.5 and TypeScript 6.0, against React Native 0.88 on Expo SDK~58. Continuous integration runs the same suites on Ubuntu 24.04 with Node.js 22, type-checks and lints the app, verifies the hash of every committed native binary, produces Android and iOS release builds, and runs the native unit tests on both platforms.
+\textbf{Platform.} A laptop with an Intel Core i5-11320H and 16~GiB of RAM, running Windows~11, ran the TypeScript suites under Node.js 24.22 with Jest 30.5 and TypeScript 6.0, against React Native 0.88 on Expo SDK~58. Continuous integration runs the same suites on Ubuntu 24.04 with Node.js 24, type-checks and lints the app, verifies the hash of every committed native binary, produces Android and iOS release builds, and runs the native unit tests on both platforms.
 
 \textbf{Tests.} The suite has more than 300 test files and 5,000 tests, 12 of them vector cases skipped by design. They cover the codecs, cryptography, routing, sync, couriers, Nostr, payments, the services that wire them together, the stores and the screens' logic. Life-cycle suites drive the real mesh service against a model of each operating system's contract: permissions granted, refused and revoked, Bluetooth toggled mid-message, the foreground service killed by a battery manager, and the keychain unreadable at launch. Their native layer is a transcription of the Kotlin and Swift modules, kept in step with them by hand, not the compiled modules. About 190 native unit tests, in JUnit and XCTest, cover the pure parts of the native code, such as write queues, framing, Wi-Fi Aware dial tie-breaks and Tor status codes.
 
@@ -775,7 +775,7 @@ The first step is the field evaluation of Table~\ref{tab:field}, then a comparis
 \section{Conclusion}
 \label{sec:conclusion}
 
-When the network is gone, the people who need to talk are often near each other. Airhop lets their phones carry each other's messages over Bluetooth and Wi-Fi, with no accounts or servers, and uses fixed Airlink nodes and the internet to reach further when they exist. Between Airhop phones, a direct message keeps forward secrecy on every path while the sender holds a fresh key. The whole protocol is one core for both platforms that stays compatible with the mesh it joins, and ecash moves offline within stated bounds. Airhop is open source under the MIT license at \url{https://github.com/areebahmeddd/airhop}.
+When the network is gone, the people who need to talk are often near each other. Airhop lets their phones carry each other's messages over Bluetooth and Wi-Fi, with no accounts or servers, and uses fixed Airlink nodes and the internet to reach further when they exist. Between Airhop phones, a direct message keeps forward secrecy on every path while the sender holds a fresh key. Ecash moves offline within stated bounds. Airhop is open source under the MIT license at \url{https://github.com/areebahmeddd/airhop}.
 
 \section*{Acknowledgment}
 Airhop builds on the bitchat protocol by permissionlesstech, released into the public domain.

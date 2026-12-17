@@ -65,7 +65,7 @@ platform :ios do
       workspace: WORKSPACE,
       scheme: SCHEME,
       configuration: "Release",
-      export_method: "app-store",
+      export_method: "app-store-connect",
       output_directory: "ios/build",
       output_name: "Airhop.ipa",
       export_options: {
