@@ -6,7 +6,7 @@ PODS:
     - ReactNativeDependencies
   - EXConstants (58.0.16):
     - ExpoModulesCore
-  - Expo (58.1.3):
+  - Expo (58.1.4):
     - ExpoModulesCore
     - ExpoModulesJSI
     - hermes-engine
@@ -75,7 +75,7 @@ PODS:
   - ExpoMediaLibraryImageLoader (58.0.15):
     - React-Core
     - React-RCTImage
-  - ExpoModulesCore (58.2.2):
+  - ExpoModulesCore (58.2.3):
     - ExpoModulesJSI
     - hermes-engine
     - RCTRequired
@@ -103,17 +103,17 @@ PODS:
   - ExpoModulesJSI (58.0.24):
     - React-Core
     - ReactCommon
-  - ExpoModulesWorklets (58.2.2):
+  - ExpoModulesWorklets (58.2.3):
     - ExpoModulesCore
     - ExpoModulesJSI
-  - ExpoModulesWorkletsAdapter (58.2.2):
+  - ExpoModulesWorkletsAdapter (58.2.3):
     - ExpoModulesCore
     - ExpoModulesJSI
     - ExpoModulesWorklets
     - RNWorklets
   - ExpoNetwork (58.0.6):
     - ExpoModulesCore
-  - ExpoNotifications (58.1.11):
+  - ExpoNotifications (58.1.12):
     - ExpoModulesCore
   - ExpoScreenCapture (58.0.6):
     - ExpoModulesCore
@@ -2214,7 +2214,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - RNWorklets (0.13.0):
+  - RNWorklets (0.13.3):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2237,10 +2237,10 @@ PODS:
     - ReactCodegen
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
-    - RNWorklets/apple (= 0.13.0)
-    - RNWorklets/common (= 0.13.0)
+    - RNWorklets/apple (= 0.13.3)
+    - RNWorklets/common (= 0.13.3)
     - Yoga
-  - RNWorklets/apple (0.13.0):
+  - RNWorklets/apple (0.13.3):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2264,7 +2264,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - RNWorklets/common (0.13.0):
+  - RNWorklets/common (0.13.3):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2707,7 +2707,7 @@ SPEC CHECKSUMS:
   boost: 8502bfdc46e2804408af2e163049ece181009af4
   DoubleConversion: 501a575c40c0b50c89685762dd3e415e6bb26fb0
   EXConstants: aeda76f4be923fc719522ae162dd0b8c6483f9cc
-  Expo: e8018f9287363f17901581878285341a7adbe616
+  Expo: 54c4c24f61d55890a2d309c0e613ce807608673e
   ExpoApplication: c83355b2f69f996b5d26b64fef39228e7f1e1208
   ExpoAsset: eda9e4844b55b78d4e71a0e2de767a038f3a0806
   ExpoAudio: 04b22b00783fe443c15121138f827b808fdf8c71
@@ -2728,12 +2728,12 @@ SPEC CHECKSUMS:
   ExpoLogBox: c7e2e4bca00b75284c188d39c6c3b951ea3430c0
   ExpoMediaLibrary: 7ca4fc8a95641e10f2716ad8684f8286aa1f2ced
   ExpoMediaLibraryImageLoader: 2fcfd9e78482b7c2ad789a177c2e68c5edb99af5
-  ExpoModulesCore: 5a02d96baab35eddfa0c78abba9372d54bfab10a
+  ExpoModulesCore: 46390068c51512a7491d3b73005fde136129c885
   ExpoModulesJSI: e773ce22fa7cc9fb677dc70a6d31833e8c7f11c6
-  ExpoModulesWorklets: 60922f2434d2ea6364895d6e2a5952450e936bb1
-  ExpoModulesWorkletsAdapter: d1c9f184121681fa44ed365d6220b8c7f8419673
+  ExpoModulesWorklets: cbf1f681d196eeda8b23f1f3285645433cebfb2f
+  ExpoModulesWorkletsAdapter: c360d4e5d20d1b611b1da241d84d5d827db4627c
   ExpoNetwork: cfb7231304e44a4962719a17cc1fbc1f6bf31b56
-  ExpoNotifications: e39fb39b0680894f604f03e485f42d16813be20d
+  ExpoNotifications: 893ced405549d508c8682ce6175c5d9eaee18e66
   ExpoScreenCapture: 9d9d0f0ea42a137396791b9a91d5c5ff3bb3b7eb
   ExpoSecureStore: d2b79661c39643665b44a2fb1369031badb9fccd
   ExpoSharing: 6a075312411fc3beaeb9a829b29f2656fd764411
@@ -2834,7 +2834,7 @@ SPEC CHECKSUMS:
   RNGestureHandler: e19fcf39b0212e0eb8bc7ca1e645500eb492f6be
   RNReanimated: 3018727dbf272754d0f31ef73f619e49ade7baf0
   RNSVG: c35beed3dcf6fd14b50ca1fc0d4214a17ec5334d
-  RNWorklets: 488806637a21eb17812a48dadca7cb8c698c8cfd
+  RNWorklets: 49ffbd4d04897b57c8464545392c0f65a212b8c8
   SocketRocket: 37aec555668fb852ec12e3c0de59a86ca58f0871
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e
 
