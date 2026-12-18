@@ -209,7 +209,7 @@ export class NostrClient {
 
   // Whether any relay in the pool is currently live. Lets callers skip a doomed
   // publish (which would otherwise block a full PUBLISH_TIMEOUT_MS before
-  // rejecting) and route straight to a mesh gateway uplink, as bitchat does.
+  // rejecting) and route straight to a mesh gateway uplink.
   //
   // Read from the sockets on every call rather than from `connected`, which
   // trails them by up to CONNECTION_POLL_MS: a gateway deciding whether to
@@ -572,7 +572,14 @@ export class NostrClient {
   ): Promise<string> {
     if (auth === undefined) return answer;
     return answer.catch(async (err: unknown) => {
-      if (!isAuthRequired(err) || !(await this.signIn(url, auth))) throw err;
+      // Closed meanwhile (a wipe, a stop), a publish would reopen a socket.
+      if (
+        !isAuthRequired(err) ||
+        !(await this.signIn(url, auth)) ||
+        this.closed
+      ) {
+        throw err;
+      }
       return this.pool.publish([url], event)[0];
     });
   }
