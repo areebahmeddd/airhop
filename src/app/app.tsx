@@ -344,6 +344,9 @@ function AppContent(): React.JSX.Element {
   const [startNewTrigger, setStartNewTrigger] = useState(0);
   // A link the OS handed over, shown in the Join sheet until joined or closed.
   const [pendingJoinLink, setPendingJoinLink] = useState<string | null>(null);
+  // The OS returns the launch link for the life of the process, so it is read
+  // once, or onboarding after a wipe would reopen it.
+  const initialURLRead = useRef(false);
   const [meshViewMode, setMeshViewMode] = useState<"list" | "radar">("radar");
   // Counter-based trigger: incrementing tells PeerList to open the add-contact scanner.
   const [meshAddCounter, setMeshAddCounter] = useState(0);
@@ -897,7 +900,10 @@ function AppContent(): React.JSX.Element {
       const prefill = joinSheetPrefill(url);
       if (prefill !== null) setPendingJoinLink(prefill);
     };
-    void Linking.getInitialURL().then((url) => handle(url ?? null));
+    if (!initialURLRead.current) {
+      initialURLRead.current = true;
+      void Linking.getInitialURL().then((url) => handle(url ?? null));
+    }
     const sub = Linking.addEventListener("url", ({ url }) => handle(url));
     return () => sub.remove();
   }, [appReady, onboardingStep]);
@@ -1804,6 +1810,10 @@ function AppContent(): React.JSX.Element {
                         setLocalPeerID(FALLBACK_PEER_ID);
                         setWelcomeAgreed(false);
                         setWelcomeGreeted(false);
+                        // A link or token from before the wipe belongs to
+                        // the identity just destroyed.
+                        setPendingJoinLink(null);
+                        setWalletAction(null);
                         // Reset navigation to the fresh-start landing tab.
                         // Panic wipe is triggered from Profile, so without this
                         // the re-onboarded app reopens on the Profile screen
