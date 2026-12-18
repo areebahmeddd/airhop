@@ -356,9 +356,10 @@ final class AirhopVoiceModule: RCTEventEmitter {
     if forCapture { captureHoldsSession = true }
     let session = AVAudioSession.sharedInstance()
     // Playback never demotes a session already in play-and-record: that is a
-    // recording in progress (a voice note through expo-audio, which this
-    // module cannot see), and playback-only has no input. Whoever recorded hands the category back
-    // to playback when it finishes, so the next burst plays playback-only.
+    // recording in progress (a voice note through expo-audio, which this module
+    // cannot see), and playback-only has no input. Whoever recorded hands the
+    // category back to playback when it finishes, so the next burst plays
+    // playback-only.
     if !captureHoldsSession && session.category == .playAndRecord {
       try session.setActive(true, options: [])
       return nil

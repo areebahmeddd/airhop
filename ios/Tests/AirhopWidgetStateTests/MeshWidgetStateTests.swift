@@ -3,7 +3,8 @@ import XCTest
 @testable import AirhopWidgetState
 
 // The same cases as MeshWidgetStateTest.kt, so the two widgets are held to one
-// reading of a snapshot.
+// reading of a snapshot. Its locale case has no twin: the process locale cannot
+// be set here, and `String(count)` never reads it.
 final class MeshWidgetStateTests: XCTestCase {
   private let now: Int64 = 1_800_000_000_000
   // Well before the hour-long cutoff, so the age tests test age, not boot.

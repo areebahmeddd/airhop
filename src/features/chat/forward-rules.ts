@@ -7,8 +7,8 @@ import { isGeoChannel } from "@utils/channel-key";
 import { isPublicRoom } from "./compose-budget";
 
 // Receivers let one sender post this many public messages in a row, then one a
-// second (as bitchat). A bulk forward goes out in one burst, so anything
-// past this is dropped at every phone and still settles "sent" here.
+// second. A bulk forward goes out in one burst, so anything past this is
+// dropped at every phone and still settles "sent" here.
 export const PUBLIC_FORWARD_BURST = SENDER_CAPACITY;
 
 type ForwardRefusal = "ecash" | "burst";

@@ -41,7 +41,7 @@ export const ENVELOPE_TTL_MS = 24 * 60 * 60 * 1000;
 // Tolerance on a depositor's expiry. Absorbs clock skew between two phones
 // without letting anyone park mail indefinitely.
 const EXPIRY_SLACK_MS = 60 * 60 * 1000;
-const MAX_ENVELOPE_BYTES = 16 * 1024; // 16 KiB plaintext cap
+const MAX_ENVELOPE_BYTES = 16 * 1024; // 16 KiB ciphertext cap
 const FAVORITE_QUOTA = 5;
 const VERIFIED_QUOTA = 2;
 

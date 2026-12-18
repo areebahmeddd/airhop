@@ -28,9 +28,10 @@
 //                   it does NOT include the route block.
 //
 // Signing, as bitchat signs: encode the packet with ttl=0, isRSR cleared, and
-// no signature, pad it by the SIGNING block rule, then Ed25519-sign. Receivers re-encode identically to verify. Clearing TTL
-// lets relays decrement it, and clearing isRSR lets a packet be re-tagged as a
-// solicited sync response, without invalidating the signature.
+// no signature, pad it by the SIGNING block rule, then Ed25519-sign. Receivers
+// re-encode identically to verify. Clearing TTL lets relays decrement it, and
+// clearing isRSR lets a packet be re-tagged as a solicited sync response,
+// without invalidating the signature.
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { concatBytes } from "@noble/hashes/utils.js";
@@ -80,11 +81,12 @@ const FLAGS_OFFSET = 11; // u8
 // DEFLATE output is not canonical. bitchat compresses with Apple's
 // compression_encode_buffer and Airhop with pako; each inflates the other's
 // streams, but neither reproduces the other's bytes, and the size check in
-// compress() can even make them disagree on whether to compress at all. Since signatures cover the re-encoded packet,
-// a re-encode must reproduce the originator's exact bytes. Keeping the wire
-// form does that without recompressing, which is what makes both foreign-packet
-// verification and relaying work: a relay re-encodes, and recompressing would
-// substitute its own bytes and break verification for every node downstream.
+// compress() can even make them disagree on whether to compress at all. Since
+// signatures cover the re-encoded packet, a re-encode must reproduce the
+// originator's exact bytes. Keeping the wire form does that without
+// recompressing, which is what makes both foreign-packet verification and
+// relaying work: a relay re-encodes, and recompressing would substitute its own
+// bytes and break verification for every node downstream.
 export interface WirePayload {
   bytes: Uint8Array; // as transmitted (compressed iff `compressed`)
   compressed: boolean; // whether the originator compressed it

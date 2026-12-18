@@ -35,8 +35,8 @@ const GEOHASH_CHARS = /^[0-9b-hjkmnp-z]+$/;
 
 // Whether a carrier's cell is a real geohash: 1 to 12 base32 characters, as
 // bitchat requires. The codec only bounds the byte length, so a receiver
-// applies this before parsing the event, let alone checking its signature. Not enforced in decode, which stays as permissive as
-// the wire format.
+// applies this before parsing the event, let alone checking its signature. Not
+// enforced in decode, which stays as permissive as the wire format.
 export function isValidCarrierGeohash(geohash: string): boolean {
   return (
     geohash.length >= 1 &&

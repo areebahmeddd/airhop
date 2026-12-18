@@ -847,8 +847,8 @@ extension AirhopBLEModule: CBCentralManagerDelegate {
     let linkID = centralLinkID(for: peripheral)
     guard centralLinks[linkID] == nil else { return }
     // Ceiling on simultaneous central-role links. A phone in a crowded room
-    // that dials every advertiser it sees exhausts the controller and
-    // thrashes; flood routing reaches the rest of the room through the links it has.
+    // that dials every advertiser it sees exhausts the controller and thrashes;
+    // flood routing reaches the rest of the room through the links it has.
     guard centralLinks.count < Self.maxCentralLinks else { return }
     // Retain before connecting. CoreBluetooth does not hold a strong
     // reference during the attempt, so a peripheral that is only referenced

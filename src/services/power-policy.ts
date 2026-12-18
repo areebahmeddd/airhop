@@ -9,8 +9,8 @@
 //
 //   * Hysteresis. ACTION_BATTERY_CHANGED fires on every 1% step. Without it, a
 //     phone sitting at 20% while discharging, or wobbling either side of it
-//     while charging, would flip modes repeatedly,
-//     and every flip restarts the scanner, which costs more than it saves.
+//     while charging, would flip modes repeatedly, and every flip restarts the
+//     scanner, which costs more than it saves.
 //   * The policy lives in TypeScript rather than in the native module, because
 //     the radios are already owned by one reconciler (radio-controller.ts) and
 //     "how hard" belongs next to "whether at all". It also makes the decision a

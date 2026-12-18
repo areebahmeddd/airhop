@@ -2018,8 +2018,9 @@ export default function MessageThread({
   const [captionDraft, setCaptionDraft] = useState("");
   // Brief hint above the compose bar on why a send has not arrived; see
   // showNotice.
-  const [composerNotice, setAttachmentNotice] =
-    useState<AttachmentNotice | null>(null);
+  const [composerNotice, setComposerNotice] = useState<AttachmentNotice | null>(
+    null,
+  );
   // Brief confirmation pill. Separate from composerNotice: that strip explains why a
   // message has not arrived and belongs above the compose bar; this confirms
   // something the user just did and has to show up wherever they did it,
@@ -2599,9 +2600,9 @@ export default function MessageThread({
   // Show a brief status hint, then auto-clear after 4 seconds.
   function showNotice(kind: AttachmentNotice): void {
     if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
-    setAttachmentNotice(kind);
+    setComposerNotice(kind);
     noticeTimerRef.current = setTimeout(() => {
-      setAttachmentNotice(null);
+      setComposerNotice(null);
     }, 4000);
   }
 

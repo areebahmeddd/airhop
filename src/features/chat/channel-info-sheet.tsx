@@ -240,7 +240,7 @@ export default function ChannelInfoSheet({
   const groupIDHex = isGroup ? groupIDOf(channel) : "";
   const groupMembers = groupRaw?.members ?? [];
   const groupCreatorFp = groupRaw?.creatorFingerprint;
-  // Only the creator can add or remove members (matching bitchat).
+  // Only the creator signs the roster, so only they add or remove members.
   const isGroupCreator =
     isGroup && getMeshService()?.isGroupCreator(groupIDHex) === true;
   const canAddMembers =

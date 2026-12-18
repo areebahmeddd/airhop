@@ -472,7 +472,7 @@ export class PeerPrekeyStore {
   }
 
   // Drop what we hold for one peer unless it verified under `signingKey`, the
-  // key they just proved inside a session, as bitchat does.
+  // key they just proved inside a session.
   forgetUnlessSignedBy(
     noiseStaticPubKey: Uint8Array,
     signingKey: Uint8Array,
