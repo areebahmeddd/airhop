@@ -10,8 +10,8 @@
 //   3. Resets in-memory state.
 //   4. Empties the cache directory (photos, videos, voice notes), which is not
 //      in MMKV and would otherwise survive.
-//   Then the slow native steps (the notification tray, the widget, Tor's
-//   state), and 5. clears the intent.
+//   Then the slow native steps (the notification tray, the widget, the
+//   clipboard, Tor's state), and 5. clears the intent.
 //
 // The data goes before anything slow: a keychain or native call that stalls
 // must not hold messages on disk for its deadline, in a gesture whose threat
@@ -27,6 +27,7 @@
 import NativeAirhopTor from "@bridge/NativeAirhopTor";
 import { wipeAllSecrets } from "@core/crypto/keychain";
 import { dropPendingProcessedEvents } from "@core/nostr/processed-events";
+import { clearClipboard } from "@platform/clipboard";
 import { useActivityStore } from "@store/activity-store";
 import { useBlockedStore } from "@store/blocked-store";
 import { useBoardStore } from "@store/board-store";
@@ -404,6 +405,8 @@ export async function panicWipe(): Promise<PanicWipeResult> {
   // The home screen widget is the same kind of surface: back to "Open Airhop",
   // with the count and its time gone, and the notice's count back to zero.
   await settleOr(clearBackgroundNotice(), BEST_EFFORT_TIMEOUT_MS, undefined);
+  // The clipboard may still hold a copied token, recovery phrase or message.
+  await settleOr(clearClipboard(), BEST_EFFORT_TIMEOUT_MS, false);
 
   // Stop Arti and destroy its data directory, on both platforms.
   //

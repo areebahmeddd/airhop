@@ -1,6 +1,7 @@
 // The panic wipe: what it destroys, in what order, and how it behaves when a
 // step fails or the process dies partway.
 import { wipeAllSecrets } from "@core/crypto/keychain";
+import { clearClipboard } from "@platform/clipboard";
 import { useChatStore } from "@store/chat-store";
 import { useMeshStateStore } from "@store/mesh-state-store";
 import {
@@ -67,6 +68,10 @@ jest.mock("../notification-pipeline", () => ({
 jest.mock("../background-notice", () => ({
   stopBackgroundNotice: jest.fn(),
   clearBackgroundNotice: jest.fn().mockResolvedValue(undefined),
+}));
+
+jest.mock("@platform/clipboard", () => ({
+  clearClipboard: jest.fn().mockResolvedValue(true),
 }));
 
 // Provide a full in-memory MMKV implementation so Zustand's persist middleware
@@ -202,7 +207,7 @@ describe("panicWipe", () => {
     expect(reopened).toEqual([]);
   });
 
-  test("clears keys before MMKV (order: secure first)", async () => {
+  test("starts the key wipe before clearing MMKV", async () => {
     const callOrder: string[] = [];
     mockClearKeys.mockImplementation(() => {
       callOrder.push("keys");
@@ -385,6 +390,11 @@ describe("panicWipe", () => {
     // rather than in any store, and survive the process.
     await panicWipe();
     expect(dismissAllNotifications).toHaveBeenCalled();
+  });
+
+  test("empties the clipboard", async () => {
+    await panicWipe();
+    expect(clearClipboard).toHaveBeenCalled();
   });
 
   test("stops turning arrivals into notifications before clearing anything", async () => {
