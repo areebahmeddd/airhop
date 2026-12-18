@@ -18,9 +18,6 @@ jest.mock("@bridge/NativeAirhopWiFi", () => ({
   default: {
     startWiFi: () => mockStartWiFi(),
     stopWiFi: () => mockStopWiFi(),
-    writeToWiFiLink: () => Promise.resolve(),
-    addListener: () => undefined,
-    removeListeners: () => undefined,
   },
 }));
 

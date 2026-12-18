@@ -33,9 +33,8 @@ const NUT00_ZERO = [
   "024cce997d3b518f739663b757deaec95bcd9473c30a14ac2fd04023a739d1a725",
 ] as const;
 
-// Spread of shapes a real secret takes: the spec vectors, a UTF-8 secret string
-// as a wallet actually produces, and something long enough to need a few
-// counter increments before it lands on the curve.
+// Spread of input shapes: the spec vector, its neighbors and short hex. A UTF-8
+// secret as a wallet produces has its own test below.
 const INPUTS = [
   NUT00_ZERO[0],
   "0000000000000000000000000000000000000000000000000000000000000001",
@@ -78,8 +77,8 @@ describe("mint fabric hash_to_curve", () => {
 // what a real mint would do, and it is what makes a fee bug in the wallet
 // visible.
 //
-// Both tests set the fee AFTER the wallet has cached the keyset, which is not a
-// trick to get a failure: it is exactly the situation an offline-first wallet
+// The two refusals set the fee AFTER the wallet has cached the keyset, which is
+// not a trick to get a failure: it is exactly the situation an offline-first wallet
 // lives in. Fees are cached for a day so a send can be priced with no signal,
 // and a mint that raised its rate since then takes more than the quote said.
 describe("NUT-02 input fees", () => {

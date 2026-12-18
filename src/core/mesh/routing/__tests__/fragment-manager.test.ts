@@ -247,20 +247,17 @@ describe("FragmentManager", () => {
     const frags = fragmentPacket(packet, identity);
     const manager = new FragmentManager();
     const senderID = frags[0].senderID;
-    let callCount = 0;
+    const completed: Packet[] = [];
+    const collect = (p: Packet): void => {
+      completed.push(p);
+    };
 
-    manager.receive(senderID, frags[0].payload, () => {
-      callCount++;
-    });
-    manager.receive(senderID, frags[0].payload, () => {
-      callCount++;
-    });
-    manager.receive(senderID, frags[1].payload, (p) => {
-      callCount++;
-      expect(p).not.toBeNull();
-    });
+    manager.receive(senderID, frags[0].payload, collect);
+    manager.receive(senderID, frags[0].payload, collect);
+    manager.receive(senderID, frags[1].payload, collect);
 
-    expect(callCount).toBe(1); // only the final completion fires
+    expect(completed).toHaveLength(1);
+    expect(completed[0].payload).toEqual(packet.payload);
   });
 
   test("evictExpired removes stale assemblies", () => {

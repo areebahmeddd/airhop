@@ -64,7 +64,7 @@ describe("chat persistence window", () => {
     });
   }
 
-  it("a burst of messages produces one write, not one per message", () => {
+  it("a burst lands on disk as its last state when the window closes", () => {
     for (let i = 0; i < 20; i++) say(`msg-${String(i)}`);
     // Nothing on disk yet: the window is still open.
     expect(readFile()).not.toContain("msg-19");

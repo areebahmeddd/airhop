@@ -22,12 +22,7 @@ class MMKVInstance {
     this._store.set(key, value);
   }
 
-  // Alias for delete, which the chat-store and wallet-store adapters call.
   remove(key) {
-    this._store.delete(key);
-  }
-
-  delete(key) {
     this._store.delete(key);
   }
 

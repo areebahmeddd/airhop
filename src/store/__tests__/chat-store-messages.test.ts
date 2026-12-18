@@ -133,7 +133,11 @@ describe("radio wins over a bridged row", () => {
 // Relays and sync replay history on every reconnect. What the user cleared or
 // deleted must stay gone, without dropping a peer whose clock runs behind.
 describe("a cleared conversation", () => {
-  const now = Date.now();
+  const now = 1_800_000_000_000;
+  beforeEach(() => {
+    jest.useFakeTimers({ now });
+  });
+  afterEach(() => jest.useRealTimers());
 
   it.each(["removeChannel", "clearChannelMessages"] as const)(
     "does not refill from a replay after %s",
@@ -151,9 +155,9 @@ describe("a cleared conversation", () => {
   // A marker ahead of the clock is what a clock set back after a clear leaves.
   it("keeps working after the clock is set back", () => {
     useChatStore.setState({
-      clearedAt: { "#test": Date.now() + 24 * 60 * 60_000 },
+      clearedAt: { "#test": now + 24 * 60 * 60_000 },
     });
-    state().addMessage(makeMessage({ id: "new", timestampMs: Date.now() }));
+    state().addMessage(makeMessage({ id: "new", timestampMs: now }));
     expect(state().messages["#test"].map((m) => m.id)).toEqual(["new"]);
   });
 

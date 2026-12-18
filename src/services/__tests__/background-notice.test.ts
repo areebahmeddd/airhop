@@ -68,7 +68,6 @@ beforeAll(() => {
       return { remove: removeAppState };
     });
   jest.useFakeTimers({ now: 1_800_000_000_000 });
-  jest.replaceProperty(Platform, "OS", "android");
 });
 
 beforeEach(() => {

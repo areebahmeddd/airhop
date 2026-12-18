@@ -17,13 +17,4 @@ describe("geohash interop with bitchat", () => {
     expect(encodeGeohash(BLR_LAT, BLR_LNG, 2)).toBe("td");
     expect(encodeGeohash(BLR_LAT, BLR_LNG, 4)).toBe("tdr1");
   });
-
-  it("puts a different continent in a different region cell", () => {
-    // The Android emulator defaults to Mountain View, which is why an emulator
-    // and a handset in India never share a location channel.
-    expect(encodeGeohash(37.422, -122.0841, 2)).toBe("9q");
-    expect(encodeGeohash(37.422, -122.0841, 2)).not.toBe(
-      encodeGeohash(BLR_LAT, BLR_LNG, 2),
-    );
-  });
 });

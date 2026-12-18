@@ -54,8 +54,8 @@ function mockClient(opened: OpenedSubscription[]): NostrClient {
 }
 
 // Opening a cell also opens the per-cell DM inbox, which passes no relay
-// override because it rides the default pool, as bitchat's does. It is not
-// scoped to the cell's relays, so it is filtered out rather than asserted over.
+// override because it rides the default pool. It is not scoped to the cell's
+// relays, so it is filtered out rather than asserted over.
 function cellScoped(subs: OpenedSubscription[]): OpenedSubscription[] {
   return subs.filter((s) => s.relays.length > 0);
 }

@@ -31,8 +31,6 @@ describe("NOSTR_KEY payload", () => {
     expect(() => encodeNostrKey(new Uint8Array(0))).toThrow();
   });
 
-  // A longer body is not a key with trailing data: half-reading a future
-  // layout is how two versions come to disagree about a peer's inbox.
   it("refuses a key that is no point on the curve", () => {
     // x = 5 has no y on secp256k1.
     const offCurve = new Uint8Array(32);
@@ -40,6 +38,8 @@ describe("NOSTR_KEY payload", () => {
     expect(decodeNostrKey(offCurve)).toBeNull();
   });
 
+  // A longer body is not a key with trailing data: half-reading a future
+  // layout is how two versions come to disagree about a peer's inbox.
   it("refuses any other length on decode", () => {
     expect(decodeNostrKey(new Uint8Array(31))).toBeNull();
     expect(decodeNostrKey(new Uint8Array(33))).toBeNull();

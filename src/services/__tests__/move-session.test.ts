@@ -448,6 +448,7 @@ describe("device transfer, end to end", () => {
     expect(r.oldPhone.marker.readMoveMarker()).toBeNull();
     expect(await identityOf(r.oldPhone)).toBe(r.peerID);
     expect(await identityOf(r.newPhone)).toBeNull();
+    expect(r.oldPhone.mesh.destroyMeshService).not.toHaveBeenCalled();
     r.receiver.dispose();
   });
 
@@ -799,7 +800,7 @@ describe("device transfer, the words both phones show", () => {
     r.receiver.dispose();
   });
 
-  it("I04 someone who read the code races the real old phone: the new phone installs nothing unless its person confirms", async () => {
+  it("someone who read the code races the real old phone: the new phone installs nothing unless its person confirms", async () => {
     const r = await rig(undefined, false);
     const evilStates: SenderModule.SenderState[] = [];
     r.send({ from: "evil", states: evilStates });

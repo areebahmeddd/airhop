@@ -3,7 +3,6 @@
 // either about to stop existing (a wipe) or has to survive (a conversation, a
 // queued message).
 
-jest.mock("expo-location", () => ({}));
 jest.mock("@bridge/NativeAirhopBLE", () => ({
   __esModule: true,
   get default() {

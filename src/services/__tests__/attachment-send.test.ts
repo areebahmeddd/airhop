@@ -119,9 +119,10 @@ describe("the row's identity", () => {
 
   it("gives a room photo a fresh ID", () => {
     const name = wireMediaName("image", "jpg");
-    const { id, wireName } = attachmentIdentity(SELF, BRIDGE_CHANNEL, name);
-    expect(id).not.toBe(privateMediaStableID(SELF, PEER, name));
-    expect(wireName).toBe(name);
+    const first = attachmentIdentity(SELF, BRIDGE_CHANNEL, name);
+    const second = attachmentIdentity(SELF, BRIDGE_CHANNEL, name);
+    expect(first.id).not.toBe(second.id);
+    expect(first.wireName).toBe(name);
   });
 
   it("renames a forward into a thread that already holds its ID", () => {

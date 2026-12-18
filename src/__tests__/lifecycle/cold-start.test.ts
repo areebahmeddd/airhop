@@ -5,7 +5,6 @@
 // Every check asserts what a CORRECT app does. The traces printed on failure
 // say why, and are worth reading when one goes red.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("@bridge/NativeAirhopBLE", () => ({
   __esModule: true,
   get default() {

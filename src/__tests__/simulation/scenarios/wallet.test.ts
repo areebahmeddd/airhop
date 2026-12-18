@@ -36,7 +36,7 @@ import { noCrashes } from "../harness/invariants";
 import { MintFabric, simInvoice } from "../harness/mint-fabric";
 import { RadioFabric } from "../harness/radio-fabric";
 import { RelayFabric } from "../harness/relay-fabric";
-import { Scenario, waitFor } from "../harness/scenario";
+import { advanceFor, Scenario, waitFor } from "../harness/scenario";
 
 // Driving a fake clock while awaiting real app promises costs real seconds.
 jest.setTimeout(120_000);
@@ -741,7 +741,7 @@ test("W27 nutzap spam leaves no trace", async () => {
   // A transport rebuild resubscribes, and the relay replays all fifty.
   const afterSpam = mint.swapCount;
   await bob.startNutzapReceiving();
-  await waitFor(s.world, () => false, 5_000);
+  await advanceFor(s.world, 5_000);
   s.check(
     "a replay of the spam asks the mint nothing",
     mint.swapCount === afterSpam,

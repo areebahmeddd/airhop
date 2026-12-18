@@ -1,11 +1,6 @@
 // The message router and its peer registry: which packet type and payload a
 // message goes out as, which transport carries a DM, and how far the registry
 // trusts what it knows about a peer.
-//
-// The mesh room travels under bitchat's own type so both apps read one another
-// on the same channel, while everything else uses Airhop's. Getting this wrong
-// does not error: the message goes out where the other app cannot see it, or
-// arrives shaped so it renders as noise.
 import { ed25519, x25519 } from "@noble/curves/ed25519.js";
 import { NoiseHandshake } from "../../crypto/noise-xx";
 import { peerIDFromNoiseKey } from "../../crypto/peer-id";
@@ -645,9 +640,8 @@ describe("MessageRouter", () => {
   });
 
   // A phone in the background announces far less often than any registry
-  // window, yet the link to it is up. As in bitchat, a connected peer is
-  // reachable, so a DM to it still takes the radio rather than Nostr or the
-  // outbox.
+  // window, yet the link to it is up. A connected peer is reachable, so a DM to
+  // it still takes the radio rather than Nostr or the outbox.
   describe("a peer on a link we hold", () => {
     const peerID = "aabbccdd00112233";
     const LONG_SILENCE_MS = 5 * 60_000;

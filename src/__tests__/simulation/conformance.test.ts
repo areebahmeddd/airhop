@@ -99,10 +99,9 @@ afterAll(() => {
   jest.useRealTimers();
 });
 
-// Node's fs/path, declared rather than pulled in via @types/node. This is the
-// only test that reads the repository from disk, and the app itself ships with
-// no Node type dependency; adding one for a single readFileSync would widen the
-// dependency surface of a shipping product to serve a test.
+// Node's fs/path, declared rather than pulled in via @types/node. The app ships
+// with no Node type dependency, and adding one for a test's readFileSync would
+// widen the dependency surface of a shipping product.
 declare const __dirname: string;
 declare function require(id: string): unknown;
 

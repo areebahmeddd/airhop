@@ -16,8 +16,6 @@ const mockEndAllRings = jest.fn();
 const mockDismissPreviews = jest.fn();
 const mockDismissMessages = jest.fn();
 const mockSetQuickAction = jest.fn();
-let mockReading = false;
-let mockAppActive = false;
 
 const mockMessageListeners = new Set<Listener<ChatMessage>>();
 const mockRingListeners = new Set<Listener<unknown>>();
@@ -105,8 +103,8 @@ jest.mock("../notification-service", () => ({
   endAllRingAlerts: () => mockEndAllRings(),
   handleInboundMessage: (...args: unknown[]) => mockHandleInbound(...args),
   handleNearbyPeers: (...args: unknown[]) => mockHandleNearby(...args),
-  isAppActive: () => mockAppActive,
-  isReadingChannel: () => mockReading,
+  isAppActive: () => false,
+  isReadingChannel: () => false,
   raiseRingNotification: (...args: unknown[]) => mockRaiseRing(...args),
   setAppBadgeCount: (n: number) => mockSetBadge(n),
   setNotificationsAppActive: (a: boolean) => mockSetAppActive(a),
@@ -148,8 +146,6 @@ beforeEach(() => {
     channelKeys: {},
     messages: {},
   };
-  mockReading = false;
-  mockAppActive = false;
   mockOverlay = { overlays: 1, current: null };
   useSettingsStore.setState({
     ringAlertsEnabled: true,
@@ -219,7 +215,7 @@ describe("startNotificationPipeline", () => {
     expect(mockHandleInbound).toHaveBeenCalledTimes(1);
   });
 
-  test("reads the mute list and the open thread when a message arrives", () => {
+  test("reads the open thread when a message arrives", () => {
     startNotificationPipeline(() => "alice");
     mockChat = { ...mockChat, activeChannel: "#mesh" };
 

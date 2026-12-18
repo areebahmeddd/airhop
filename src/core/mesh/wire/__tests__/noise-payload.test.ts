@@ -154,6 +154,8 @@ describe("noise-payload", () => {
     it("a read receipt is [0x02] + utf8(messageID)", () => {
       const r = encodeNoiseReceipt(NoisePayloadType.READ_RECEIPT, "msg-9");
       expect(r[0]).toBe(NoisePayloadType.READ_RECEIPT);
+      const decoded = decodeNoisePayload(r)!;
+      expect(new TextDecoder().decode(decoded.body)).toBe("msg-9");
     });
 
     it("decodeNoisePayload returns null for empty input", () => {

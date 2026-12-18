@@ -326,7 +326,6 @@ describe("ANNOUNCE TLV encoding", () => {
     noiseStaticPubKey: noisePub,
     signingPrivKey: new Uint8Array(32),
     signingPubKey: signingPub,
-    nostrPubKey: "aa".repeat(32),
   };
 
   test("payload contains 0x01 TLV for nickname", () => {

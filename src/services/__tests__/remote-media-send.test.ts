@@ -21,7 +21,6 @@ jest.mock("../mesh-service", () => ({
   getMeshService: () => ({
     sendDm: mockSendDm,
     sendGroupMessage: mockSendGroup,
-    sendsMediaRemotely: () => true,
   }),
 }));
 

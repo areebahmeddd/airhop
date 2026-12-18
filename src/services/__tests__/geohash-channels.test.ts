@@ -326,7 +326,7 @@ describe("location channel flood limit", () => {
     service.stop();
   });
 
-  // NIP-13 work buys a flooder nothing, as in bitchat. The IDs below lead
+  // NIP-13 work buys a flooder nothing. The IDs below lead
   // with far more than 8 zero bits.
   it("limits a sender whatever proof of work it carries", async () => {
     const subs: Subscription[] = [];

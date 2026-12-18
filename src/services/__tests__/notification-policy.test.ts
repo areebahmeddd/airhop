@@ -229,7 +229,7 @@ describe("attachment previews", () => {
   it("isolates a document's filename", () => {
     expect(
       attachmentSummary({ type: "document", uri: "x", name: "تقرير.pdf" }),
-    ).toContain("\u2068تقرير.pdf\u2069");
+    ).toContain(isolated("تقرير.pdf"));
   });
 
   // A lock screen is readable by anyone holding the phone, and a token is money

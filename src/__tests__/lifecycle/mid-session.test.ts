@@ -2,7 +2,6 @@
 // toggled, conversations in flight, the app put away and reopened, and a link
 // handed over by another app.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("@bridge/NativeAirhopBLE", () => ({
   __esModule: true,
   get default() {

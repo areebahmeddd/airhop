@@ -91,7 +91,7 @@ export class Prng {
     return new Prng((this.seed ^ h) >>> 0);
   }
 
-  // Bytes, for packet corruption.
+  // Random bytes, for synthetic payloads.
   bytes(n: number): Uint8Array {
     const out = new Uint8Array(n);
     for (let i = 0; i < n; i++) out[i] = this.int(0, 255);

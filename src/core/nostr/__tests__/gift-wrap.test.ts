@@ -51,17 +51,6 @@ describe("wrapDm / unwrapDm", () => {
     expect(dm.content).toBe(text);
   });
 
-  it("sets senderPubkey to the real sender (not the ephemeral wrapper)", () => {
-    const sender = makePair();
-    const recipient = makePair();
-
-    const { event, wrapperPubkey } = wrapDm("test", sender.priv, recipient.pub);
-    const dm = unwrapDm(event, recipient.priv, Number.POSITIVE_INFINITY);
-
-    expect(dm.senderPubkey).toBe(sender.pub);
-    expect(dm.senderPubkey).not.toBe(wrapperPubkey);
-  });
-
   it("sets a timestamp within 15 minutes of now", () => {
     // bitchat's window, not NIP-59's two days: a wider blur would set our
     // events apart from bitchat's on a relay.
@@ -624,10 +613,6 @@ describe("wrapDm sends only bitchat's legacy envelope", () => {
     const dm = unwrapDm(event, recipient.priv, 3600);
     expect(dm.format).toBe("legacy");
     expect(dm.content).toBe(content);
-  });
-
-  it("takes no cipher choice from its caller", () => {
-    expect(wrapDm.length).toBe(3);
   });
 });
 

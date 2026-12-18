@@ -4,8 +4,8 @@
 // platform in the react-native mock, and the native modules differ with it
 // (no RelaySocket here). `Platform.OS` is read per call, so nothing else forces
 // the split. The model under test is the same on both: start the embedded
-// client, point the app's sockets at it, report honestly, fail closed. What
-// this file exists to pin down is the one place they still differ.
+// client, point the app's sockets at it, report honestly, fail closed. This
+// file also pins the one place they still differ.
 //
 // Android installs no WebSocket shim. iOS gives nostr-tools RelayWebSocket,
 // because React Native's own cannot speak SOCKS5 there. Android needs no such

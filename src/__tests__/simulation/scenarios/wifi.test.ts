@@ -146,9 +146,9 @@ test("W-F01 two phones meet over WiFi with no Bluetooth between them", async () 
   s.assert(true);
 });
 
-test("W-F02c two paired iPhones meet over WiFi with no Bluetooth between them", async () => {
+test("W-F02 two paired iPhones meet over WiFi with no Bluetooth between them", async () => {
   const s = (scenario = new Scenario({
-    id: "W-F02c",
+    id: "W-F02",
     title: "the iOS fast path, end to end",
     seed: 904,
   }));

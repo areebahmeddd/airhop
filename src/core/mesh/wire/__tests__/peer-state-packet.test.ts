@@ -55,10 +55,12 @@ describe("encode / decode", () => {
 
   test("a high bit widens the field and survives the round trip", () => {
     const bits = Capability.privateMedia | Capability.privateMediaReceipts;
-    const decoded = decodePeerStatePacket(
-      encodePeerStatePacket({ capabilities: bits, signingPubKey: KEY }),
-    )!;
-    expect(decoded.capabilities).toBe(bits);
+    const encoded = encodePeerStatePacket({
+      capabilities: bits,
+      signingPubKey: KEY,
+    });
+    expect(encoded[2]).toBe(2);
+    expect(decodePeerStatePacket(encoded)!.capabilities).toBe(bits);
   });
 });
 

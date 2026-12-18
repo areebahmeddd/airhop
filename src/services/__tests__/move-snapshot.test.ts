@@ -58,6 +58,7 @@ async function oldPhone() {
   await writeSecret(KEYCHAIN_ITEMS.walletRecoveryPhrase, "twelve words here");
   await writeSecret(KEYCHAIN_ITEMS.walletP2pkKey, "ab".repeat(32));
   await writeSecret(KEYCHAIN_ITEMS.localPrekeys, "b25lLXRpbWUga2V5cw==");
+  await writeSecret(KEYCHAIN_ITEMS.walletEncryptionKey, "cd".repeat(32));
   getStorage("contacts-store").set(
     "contacts-store",
     persisted({ contacts: { "0011223344556677": { nickname: "sam" } } }),

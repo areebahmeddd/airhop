@@ -267,7 +267,6 @@ export class RelayFabric {
   private disposed = false;
 
   publishCount = 0;
-  deliveryCount = 0;
 
   constructor(private readonly world: World) {
     this.rng = world.rng.fork("relay");
@@ -317,7 +316,6 @@ export class RelayFabric {
   fanout(relay: Relay, event: NostrEventLike): void {
     for (const sub of [...relay.subs]) {
       if (!sub.filters.some((f) => matches(f, event))) continue;
-      this.deliveryCount++;
       sub.socket.deliver(JSON.stringify(["EVENT", sub.id, event]));
       if (this.rng.chance(relay.conditions.duplicate)) {
         this.note("RELAY_DUPLICATED", `${relay.url} ${event.id.slice(0, 8)}`);

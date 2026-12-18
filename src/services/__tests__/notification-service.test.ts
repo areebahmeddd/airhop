@@ -125,6 +125,7 @@ beforeAll(async () => {
 
 beforeEach(() => {
   mockDismiss.mockClear();
+  mockClearLast.mockClear();
   mockSchedule.mockClear();
   mockLanguage = "en";
   setNotificationNavigator(null);

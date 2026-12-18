@@ -284,12 +284,20 @@ test("B03 corrupted packets are rejected and nothing crashes", async () => {
   const legitimate = new Set<string>();
   for (let i = 0; i < 12; i++) legitimate.add(`message ${i}`);
   const bogus: string[] = [];
+  let delivered = 0;
   for (const d of devices) {
     for (const m of d.messages(channel)) {
       if (m.isSystem === true) continue;
+      if (!m.isMine) delivered++;
       if (!legitimate.has(m.text)) bogus.push(`${d.id}: "${m.text}"`);
     }
   }
+  // Otherwise a decoder refusing everything would pass the check below.
+  s.check(
+    "messages still got through",
+    delivered > 0,
+    `delivered=${String(delivered)}`,
+  );
   s.check(
     "no corrupted payload was ever rendered as a message",
     bogus.length === 0,

@@ -136,7 +136,7 @@ function replay<I, E>(
 
 describe("the vector file", () => {
   // A kind this suite does not know would otherwise pass by running nothing.
-  test("every kind it holds is replayed below", () => {
+  test("every kind it holds is known here", () => {
     expect(ALL).toHaveLength(181);
     expect([...new Set(ALL.map((c) => c.kind))].sort()).toEqual(
       [
