@@ -11,12 +11,14 @@
 // out of a thread and a notification. A 0x22 never reaches this check: it is
 // its own payload type, never private-message text.
 //
-// Matched after trimming, so a notice with surrounding whitespace is still
-// caught. bitchat matches the raw prefix, which this accepts too.
+// Trimmed, then only the bare marker or the marker and a colon counts, the
+// only forms bitchat sends. A person's own "[FAVORITED] nice" is a message.
 
 const PREFIXES = ["[FAVORITED]", "[UNFAVORITED]"] as const;
 
 export function isFavoriteControl(content: string): boolean {
   const trimmed = content.trim();
-  return PREFIXES.some((prefix) => trimmed.startsWith(prefix));
+  return PREFIXES.some(
+    (prefix) => trimmed === prefix || trimmed.startsWith(`${prefix}:`),
+  );
 }

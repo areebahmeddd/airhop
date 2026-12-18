@@ -32,4 +32,10 @@ describe("isFavoriteControl", () => {
     expect(isFavoriteControl("see [FAVORITED] below")).toBe(false);
     expect(isFavoriteControl("")).toBe(false);
   });
+
+  it("keeps a message that merely starts with a marker", () => {
+    expect(isFavoriteControl("[FAVORITED] looks awesome")).toBe(false);
+    expect(isFavoriteControl("[UNFAVORITED] is a label")).toBe(false);
+    expect(isFavoriteControl("  [FAVORITED]ish\n")).toBe(false);
+  });
 });
