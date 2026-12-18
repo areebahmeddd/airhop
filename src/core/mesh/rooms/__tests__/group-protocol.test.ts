@@ -7,6 +7,8 @@ import {
   decodeRoster,
   encodeGroupState,
   encodeRoster,
+  GROUP_MAX_EPOCH,
+  GROUP_MAX_EPOCH_STEP,
   GROUP_MAX_MEMBERS,
   GROUP_NAME_MAX_BYTES,
   groupFingerprint,
@@ -64,7 +66,7 @@ describe("group state (invite/key update)", () => {
     const group: BitchatGroup = {
       groupID: newGroupID(),
       name: "trip planning",
-      epoch: 0,
+      epoch: 1,
       members: [creator.member, other.member],
       creatorFingerprint: creator.member.fingerprint,
     };
@@ -120,6 +122,29 @@ describe("group state (invite/key update)", () => {
     ).toBeNull();
   });
 
+  // Outside bitchat's range, a state it refuses would split the roster, and
+  // the ceiling's next rotation would wrap to 0.
+  it.each([0, GROUP_MAX_EPOCH + 1])("refuses a state at epoch %d", (epoch) => {
+    const creator = member("creator");
+    const group: BitchatGroup = {
+      groupID: newGroupID(),
+      name: "g",
+      epoch,
+      members: [creator.member],
+      creatorFingerprint: creator.member.fingerprint,
+    };
+    const state = signGroupState(group, newGroupKey(), creator.signPriv)!;
+    expect(decodeGroupState(encodeGroupState(state)!)).toBeNull();
+    const top = signGroupState(
+      { ...group, epoch: GROUP_MAX_EPOCH },
+      newGroupKey(),
+      creator.signPriv,
+    )!;
+    expect(decodeGroupState(encodeGroupState(top)!)?.epoch).toBe(
+      GROUP_MAX_EPOCH,
+    );
+  });
+
   it("fails verification if the roster is tampered", () => {
     const creator = member("creator");
     const group: BitchatGroup = {
@@ -172,7 +197,7 @@ describe("group message (0x25)", () => {
       senderSigningPrivKey: sender.signPriv,
       timestampMs: 1,
       groupID,
-      epoch: 0,
+      epoch: 1,
       key: newGroupKey(),
     })!;
     const env = decodeGroupEnvelope(payload)!;
@@ -211,7 +236,6 @@ describe("groupStateAction", () => {
   const member = (fingerprint: string) => ({
     fingerprint,
     nickname: "x",
-    noiseKey: new Uint8Array(32),
     signingKey: new Uint8Array(32),
   });
 
@@ -288,6 +312,17 @@ describe("groupStateAction", () => {
         myFingerprint: ME,
       }),
     ).toBe("reject");
+  });
+
+  it("a jump past the epoch step is refused, one at it applied", () => {
+    const ctx = {
+      heldCreatorFingerprint: CREATOR,
+      heldEpoch: 2,
+      myFingerprint: ME,
+    };
+    const at = (epoch: number) => state(CREATOR, [CREATOR, ME], epoch);
+    expect(groupStateAction(at(2 + GROUP_MAX_EPOCH_STEP), ctx)).toBe("apply");
+    expect(groupStateAction(at(3 + GROUP_MAX_EPOCH_STEP), ctx)).toBe("reject");
   });
 
   it("the creator check runs before the roster check", () => {

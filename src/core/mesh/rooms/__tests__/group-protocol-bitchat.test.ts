@@ -255,8 +255,7 @@ describe("bitchat group state", () => {
     expect(verifyGroupState(state)).toBe(true);
     expect(verifyGroupStateFromSender(state, creator.fp)).toBe(true);
 
-    // Airhop's creator signs the same v1 bytes, and leaves out only the v3
-    // signature a mesh-only group does not need.
+    // Airhop's creator signs the same bytes.
     const ours = signGroupState(
       {
         groupID: GROUP_ID,
@@ -268,9 +267,7 @@ describe("bitchat group state", () => {
       KEY,
       creator.priv,
     )!;
-    expect(bytesToHex(encodeGroupState(ours)!)).toBe(
-      bytesToHex(withoutTLV(bytes, 0x0c)),
-    );
+    expect(bytesToHex(encodeGroupState(ours)!)).toBe(bytesToHex(bytes));
   });
 
   test("the roster cap is 64", () => {
@@ -332,9 +329,7 @@ describe("bitchat group state", () => {
         coAdmin.priv,
         coAdmin.fp,
       )!;
-      expect(bytesToHex(encodeGroupState(ours)!)).toBe(
-        bytesToHex(withoutTLV(bytes, 0x0c)),
-      );
+      expect(bytesToHex(encodeGroupState(ours)!)).toBe(bytesToHex(bytes));
     });
 
     test("the Noise sender must be the signer", () => {
@@ -650,20 +645,29 @@ describe("bitchat group message", () => {
     epoch: 2,
   };
 
-  test("a message with 0x0D opens with its nickname verified", () => {
+  test("a message with 0x0D opens with its nickname", () => {
     const opened = open(swiftEnvelope(swiftInner(base), 2))!;
     expect(opened.content).toBe("meet at the ridge");
     expect(opened.senderNickname).toBe("alice");
-    expect(opened.nicknameVerified).toBe(true);
     expect(opened.senderNostrPubkeyHex).toBeUndefined();
   });
 
-  test("a message without 0x0D opens, its nickname unverified", () => {
-    const opened = open(
-      swiftEnvelope(swiftInner({ ...base, withV2: false }), 2),
-    )!;
-    expect(opened.nicknameVerified).toBe(false);
+  // Without it the name is unsigned, so any member could re-seal a post under
+  // another.
+  test("a message without 0x0D is refused", () => {
+    expect(
+      open(swiftEnvelope(swiftInner({ ...base, withV2: false }), 2)),
+    ).toBeNull();
   });
+
+  test.each(["msg\n1", "msg\u00001", "msg\u007f"])(
+    "a message ID with a control character is refused (%j)",
+    (messageID) => {
+      expect(
+        open(swiftEnvelope(swiftInner({ ...base, messageID }), 2)),
+      ).toBeNull();
+    },
+  );
 
   test("a renamed copy re-sealed by another member is refused", () => {
     // The v1 signature does not cover the name, so it still verifies; the v2
@@ -705,7 +709,7 @@ describe("bitchat group message", () => {
       concatBytes(GROUP_ID, u32(2)),
     ).decrypt(env.ciphertext);
     expect(bytesToHex(inner)).toBe(bytesToHex(swiftInner(base)));
-    expect(openGroupMessage(env, KEY)!.nicknameVerified).toBe(true);
+    expect(openGroupMessage(env, KEY)!.senderNickname).toBe("alice");
   });
 
   test("Crew Radar fields and unknown TLVs are skipped", () => {
@@ -717,7 +721,6 @@ describe("bitchat group message", () => {
     ];
     const opened = open(swiftEnvelope(swiftInner({ ...base, trailing }), 2))!;
     expect(opened.content).toBe("meet at the ridge");
-    expect(opened.nicknameVerified).toBe(true);
   });
 
   describe("member Nostr binding (inner 0x07 to 0x09)", () => {

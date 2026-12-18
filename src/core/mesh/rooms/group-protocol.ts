@@ -19,8 +19,9 @@
 //   Group messages broadcast as MessageType.groupMessage (0x25): a cleartext
 //   groupID + epoch + nonce framing a ChaCha20-Poly1305 body. Only members
 //   holding the epoch key can open it; the inner content is Ed25519-signed by
-//   the author so a member cannot forge another member's messages. The v1
-//   signature (0x06) is mandatory; the v2 one (0x0D) also covers the nickname.
+//   the author so a member cannot forge another member's messages. Both the v1
+//   signature (0x06) and the v2 one (0x0D), which also covers the nickname,
+//   are required.
 //
 // All TLVs use a 2-byte big-endian length and unknown types are skipped, so a
 // field bitchat adds later never breaks a signature here. ChaCha20-Poly1305
@@ -39,6 +40,10 @@ export const GROUP_KEY_LENGTH = 32;
 // bitchat's cap. It bounds the roster, the admin list and the routing map
 // alike.
 export const GROUP_MAX_MEMBERS = 64;
+// bitchat's epoch bounds. The epoch is a u32 on the wire, so a rotation past
+// the ceiling would wrap to 0, which every member drops as stale.
+export const GROUP_MAX_EPOCH = 0xfffffffe;
+export const GROUP_MAX_EPOCH_STEP = 1024;
 // bitchat bounds a group's name to 40 characters and 160 UTF-8 bytes. The
 // characters are grapheme clusters, which Hermes cannot count, so a received
 // name is held to the bytes and the name field to 40 UTF-16 units, which is
@@ -109,10 +114,6 @@ export interface GroupMessagePlaintext {
   senderNickname: string;
   timestampMs: number;
   content: string;
-  // True only when the v2 signature (0x0D) covered senderNickname. Without it
-  // any member holding the epoch key could have re-sealed the message under
-  // another name, so show the roster nickname instead.
-  nicknameVerified: boolean;
   // The author's x-only Nostr key, present only when both directions of the
   // binding proof (inner TLVs 0x07 to 0x09) verified.
   senderNostrPubkeyHex?: string;
@@ -522,10 +523,8 @@ function v3SigningContent(
 }
 
 // Sign a state as `signerFingerprint` (the creator by default). TLV 0x07 takes
-// the v1 or v2 form exactly as bitchat picks it. bitchat also adds a
-// v3 signature (0x0C) to every state; Airhop adds one only when a member
-// carries a Nostr key, so 0x08 goes out with it, and a creator-only mesh group
-// keeps the v1 bytes every client has always verified.
+// the v1 or v2 form exactly as bitchat picks it. The v3 signature (0x0C) goes
+// on every state, over an empty routing map when no member has a Nostr key.
 export function signGroupState(
   group: BitchatGroup,
   key: Uint8Array,
@@ -547,7 +546,6 @@ export function signGroupState(
     signingPrivKey,
   );
   const routingBlob = encodeMemberRouting(group.members);
-  if (routingBlob === null) return { ...draft, signature };
   const signatureV3 = ed25519.sign(
     v3SigningContent(draft, rosterBlob, routingBlob),
     signingPrivKey,
@@ -785,6 +783,8 @@ export function decodeGroupState(data: Uint8Array): GroupStatePayload | null {
     key === undefined ||
     epoch === undefined ||
     epoch === null ||
+    epoch < 1 ||
+    epoch > GROUP_MAX_EPOCH ||
     members === undefined ||
     members === null ||
     members.length === 0 ||
@@ -1147,15 +1147,18 @@ export function openGroupMessage(
         break;
     }
   }
+  // bitchat refuses an ID with a control character.
   if (
     messageID === undefined ||
     messageID.length === 0 ||
+    /[\u0000-\u001f\u007f]/u.test(messageID) ||
     senderSigningKey === undefined ||
     senderNickname === undefined ||
     timestampMs === undefined ||
     timestampMs === null ||
     content === undefined ||
-    signature === undefined
+    signature === undefined ||
+    signatureV2 === undefined
   ) {
     return null;
   }
@@ -1167,18 +1170,16 @@ export function openGroupMessage(
     content,
   );
   if (!verifyEd25519(signature, signingContent, senderSigningKey)) return null;
-  if (signatureV2 !== undefined) {
-    const signingContentV2 = groupMessageSigningContentV2(
-      env.groupID,
-      env.epoch,
-      messageID,
-      senderNickname,
-      timestampMs,
-      content,
-    );
-    if (!verifyEd25519(signatureV2, signingContentV2, senderSigningKey)) {
-      return null;
-    }
+  const signingContentV2 = groupMessageSigningContentV2(
+    env.groupID,
+    env.epoch,
+    messageID,
+    senderNickname,
+    timestampMs,
+    content,
+  );
+  if (!verifyEd25519(signatureV2, signingContentV2, senderSigningKey)) {
+    return null;
   }
   // A binding that fails either half is dropped, not the message: the route
   // is simply not learned.
@@ -1204,7 +1205,6 @@ export function openGroupMessage(
     senderNickname,
     timestampMs,
     content,
-    nicknameVerified: signatureV2 !== undefined,
     ...(senderNostrPubkeyHex === undefined ? {} : { senderNostrPubkeyHex }),
   };
 }
@@ -1290,7 +1290,11 @@ export function groupStateAction(
       return "reject";
     }
   }
-  if (ctx.heldEpoch !== undefined && state.epoch < ctx.heldEpoch) {
+  if (
+    ctx.heldEpoch !== undefined &&
+    (state.epoch < ctx.heldEpoch ||
+      state.epoch - ctx.heldEpoch > GROUP_MAX_EPOCH_STEP)
+  ) {
     return "reject";
   }
   if (

@@ -8434,12 +8434,9 @@ export class MeshService {
           );
       }
     }
-    // A nickname the v2 signature did not cover could be any member's
-    // re-seal under another name, so the roster's name stands in.
+    // The v2 signature covers the nickname.
     const nickname =
-      plain.nicknameVerified && plain.senderNickname.length > 0
-        ? plain.senderNickname
-        : member.nickname;
+      plain.senderNickname.length > 0 ? plain.senderNickname : member.nickname;
     const channel = groupChannel(bytesToHex(env.groupID));
     useChatStore.getState().addChannel(channel);
     useChatStore.getState().addMessage({
