@@ -21,7 +21,7 @@ Sources are under `Airhop/`, one Swift file per module with an `.mm` beside it t
 | `AirhopIPtProxy.swift`    | The pluggable transports Arti dials to reach a bridge                   |
 | `AirhopLog.swift`         | One `os_log` category per module, read back into the export             |
 | `*.lproj/`                | Permission and service strings, checked against `src/i18n/` in CI       |
-| `Transport/`              | `Framing`, `AwareDial` and `LongWrite`, pure and under test (see Tests) |
+| `Transport/`              | `Framing`, `AwareDial`, `LongWrite`, `LinkWriteQueue`, pure, under test |
 | `VideoSurfaces/`          | Which surfaces a live stream draws on, pure and under test              |
 | `VideoTranscode/`         | The pass that shrinks a video, and filmstrip stills, under test         |
 

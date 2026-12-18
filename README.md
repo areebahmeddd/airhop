@@ -196,8 +196,7 @@ npm install
 
 The first `npm run ios` builds the native app from scratch and can take several minutes. Later runs are much faster.
 
-> [!IMPORTANT]
-> Requires a physical iPhone for BLE mesh testing (the iOS Simulator does not support Bluetooth) and supports iOS 17.0 or later.
+> **Important:** testing the BLE mesh needs a physical iPhone running iOS 17.0 or later, since the iOS Simulator has no Bluetooth.
 
 Changing a native dependency also changes `ios/Podfile.lock`, which pins exact pod versions. Regenerate it with `bundle exec pod install --project-directory=ios` in the same commit.
 
@@ -226,8 +225,7 @@ npm run ios
 
 The first `npm run android` builds the native app from scratch and can take several minutes. Later runs are much faster.
 
-> [!IMPORTANT]
-> Requires a physical Android device for BLE mesh testing (the Android Emulator does not support Bluetooth) and supports Android 12.0 (API 31) or later.
+> **Important:** testing the BLE mesh needs a physical Android device running Android 12.0 (API 31) or later, since the Android Emulator has no Bluetooth.
 
 Changing a native dependency also changes `android/app/gradle.lockfile`, which pins exact versions. Regenerate it in the same commit.
 

@@ -1345,8 +1345,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
             traffic is covered along with everything else.
             <br />
             <br />
-            On iPhone, not yet. Tor there only wraps the Nostr connection, so a mint request would
-            reveal your IP address alongside your coins. Rather than leak that quietly,{" "}
+            On iPhone, no. Tor there only wraps the Nostr connection, so a mint request would reveal
+            your IP address alongside your coins. Rather than leak that quietly,{" "}
             <strong>Airhop blocks mint requests while Tor is on</strong> and explains why. If you
             decide you do not mind, turn on Allow mint traffic over clear net in Settings.
             <br />

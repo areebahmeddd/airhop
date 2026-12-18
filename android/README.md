@@ -48,7 +48,7 @@ Adding or bumping a dependency changes what Gradle resolves. Regenerate the lock
 
 ## Tests
 
-JVM tests, no device, under `app/src/test/`. They cover the pure pieces: `Framing` and `FrameReader`, `AwareDial` (the Aware follow-up messages, hello frame, tiebreak and backoff), the LAN interface filter, the Tor proxy selector, the Tor status word, the transports a bridge list names, the voice playback bursts, the video surface registry, and the widget's state. Anything that touches a radio is covered by the simulator under `src/__tests__/` and by devices.
+JVM tests, no device, under `app/src/test/`. They cover the pure pieces: `Framing` and `FrameReader`, `AwareDial` (the Aware follow-up messages, hello frame, tiebreak and backoff), the BLE link write queue, the LAN interface filter and IPv4 literals, the Tor proxy selector, status word and start failures, the transports a bridge list names, the voice playback bursts, the video surface registry and transcode media, and the widget's state. Anything that touches a radio is covered by the simulator under `src/__tests__/` and by devices.
 
 ```sh
 cd android && ./gradlew :app:testDebugUnitTest

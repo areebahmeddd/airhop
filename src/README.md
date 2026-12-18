@@ -15,7 +15,7 @@ This directory contains the application source code, organized by architectural 
 | `core/nostr/`    | Nostr client, NIP-59 gift-wrap, geohash relay discovery, and presence        |
 | `core/payments/` | Cashu tokens, DLEQ, proof selection, NIP-61 events, and BIP-39 seed handling |
 | `core/router/`   | Transport selection through `PeerRegistry` and `MessageRouter`               |
-| `core/spam/`     | Public spam filter, bitchat's limits: rate buckets and repetition checks    |
+| `core/spam/`     | Public spam filter, bitchat's limits: rate buckets and repetition checks     |
 | `services/`      | Runtime services including mesh, wallet, and transfer orchestration          |
 | `features/`      | Screen-level logic that connects services to the UI                          |
 | `store/`         | Zustand state slices with MMKV persistence                                   |

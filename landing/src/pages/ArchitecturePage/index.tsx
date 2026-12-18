@@ -1529,6 +1529,12 @@ export default function ArchitecturePage() {
                   ],
                   ["10019", "Wallet info, where to send nutzaps"],
                   [
+                    "10050",
+                    <>
+                      Your DM relay list, the relays your inbox reads (<NIP n="17" />)
+                    </>,
+                  ],
+                  [
                     "22242",
                     <>
                       Relay sign-in (<NIP n="42" />
@@ -1616,6 +1622,7 @@ export default function ArchitecturePage() {
                     "Blocked while Tor is on, unless you allow mint traffic over clear net",
                     "Covered",
                   ],
+                  ["Blossom media, update check", "Refused while Tor is on", "Covered"],
                   ["Place names", "Not looked up while Tor is on", "Not looked up while Tor is on"],
                 ]}
               />

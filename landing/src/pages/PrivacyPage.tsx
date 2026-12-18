@@ -278,6 +278,12 @@ export default function PrivacyPage() {
                 on; on Android, Tor covers both.
               </li>
               <li>
+                <strong>Update check.</strong> Check for updates asks GitHub for the latest release,
+                and on Android an update you install downloads from there too, so GitHub sees your
+                IP address. Nothing goes out with the internet switch off, or on iOS while Tor is
+                on.
+              </li>
+              <li>
                 <strong>Third-party relays.</strong> Nostr relays are operated by third parties
                 whose retention and privacy practices are outside this project's control. A relay
                 may refuse a request until the app signs in. Airhop signs in only when refused, with
@@ -311,8 +317,8 @@ export default function PrivacyPage() {
                 over Bluetooth under your main identity, so posting links that cell to you.
               </li>
               <li>
-                Revoking location permission stops the app resolving your cell. Location channels
-                then fall back to Bluetooth range only.
+                Revoking location permission stops the app resolving your cell. A location channel
+                then opens only for a place you pick by hand, marked as teleported.
               </li>
             </ul>
           </section>
