@@ -751,17 +751,23 @@ function decodeLenientBase64Url(text: string): Uint8Array | null {
   return tryBase64UrlToBytes(unpadded);
 }
 
-// `URL(string:)` with an https scheme, no user or password, and a public host.
-// Lowercased first, as bitchat reads `url.host` before its host rule.
-export function isRemoteHttpsURL(raw: string): boolean {
-  if (characterCount(raw) > MAX_MEDIA_URL_LENGTH) return false;
+// The host of a `URL(string:)` with an https scheme, no user or password, and
+// a public host, or null. Lowercased first, as bitchat reads `url.host` before
+// its host rule.
+export function remoteHttpsHost(raw: string): string | null {
+  if (characterCount(raw) > MAX_MEDIA_URL_LENGTH) return null;
   // URL(string:) refuses spaces and controls outright.
-  if (/[\s\p{Cc}]/u.test(raw)) return false;
+  if (/[\s\p{Cc}]/u.test(raw)) return null;
   const match = /^https:\/\/([^/?#]*)/i.exec(raw);
-  if (match === null) return false;
+  if (match === null) return null;
   const authority = match[1];
-  if (authority.includes("@")) return false;
-  return isPublicHostname(authority.replace(/:\d*$/, "").toLowerCase());
+  if (authority.includes("@")) return null;
+  const host = authority.replace(/:\d*$/, "").toLowerCase();
+  return isPublicHostname(host) ? host : null;
+}
+
+export function isRemoteHttpsURL(raw: string): boolean {
+  return remoteHttpsHost(raw) !== null;
 }
 
 // ---- Reply-aware content keys ----

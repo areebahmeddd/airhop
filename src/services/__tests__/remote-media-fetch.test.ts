@@ -282,6 +282,20 @@ describe("loadRemoteMedia", () => {
     await expect(loadRemoteMedia(CHANNEL, "m1", media)).resolves.toBe("loaded");
   });
 
+  // Asked for outside Tor, its name would go to the system resolver.
+  it("reaches an onion server only through Tor on Android", async () => {
+    const ONION = "https://blossomexampleonionaddress.onion/blob";
+    const { marker, media, blob } = share(PHOTO, { u: ONION });
+    served.set(ONION, { bytes: blob });
+    addRow("m1", marker);
+
+    await expect(loadRemoteMedia(CHANNEL, "m1", media)).resolves.toBe("failed");
+    expect(requests).toEqual([]);
+
+    useSettingsStore.setState({ torEnabled: true });
+    await expect(loadRemoteMedia(CHANNEL, "m1", media)).resolves.toBe("loaded");
+  });
+
   it("joins a load already running for the row", async () => {
     const { marker, media, blob } = share(PHOTO);
     served.set(URL, { bytes: blob });

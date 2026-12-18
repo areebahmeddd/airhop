@@ -27,6 +27,13 @@ export function torClaimed(): boolean {
   );
 }
 
+// An onion name resolves only inside Tor (RFC 7686); anywhere else it would
+// reach the system resolver. Android requests ride Tor once it is claimed, and
+// on iOS only the Nostr socket does.
+export function onionReachable(): boolean {
+  return Platform.OS === "android" && torClaimed() && !internetOff();
+}
+
 export type RemoteMediaBlock = "internet-off" | "tor";
 
 // Why a Blossom server may not be reached now, for an upload or a fetch.

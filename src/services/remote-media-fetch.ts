@@ -26,7 +26,10 @@ import {
   receivedFileName,
   typeFromMime,
 } from "@core/mesh/wire/file-packet";
-import type { RemoteMediaDescriptor } from "@core/mesh/wire/message-interaction";
+import {
+  remoteHttpsHost,
+  type RemoteMediaDescriptor,
+} from "@core/mesh/wire/message-interaction";
 import { useChatStore } from "@store/chat-store";
 import { safeFileName } from "@utils/safe-file-name";
 import { stripInvisibles } from "@utils/strip-invisibles";
@@ -38,7 +41,11 @@ import {
   INCOMING_PRIVATE_FILE_PREFIX,
 } from "./attachment-cache";
 import { sweepMediaIfDue } from "./media-retention";
-import { remoteMediaNetworkBlock, type RemoteMediaBlock } from "./network-gate";
+import {
+  onionReachable,
+  remoteMediaNetworkBlock,
+  type RemoteMediaBlock,
+} from "./network-gate";
 import {
   currentWipeGeneration,
   isCurrentWipeGeneration,
@@ -131,6 +138,9 @@ async function fetchIntoRow(
   const type = typeFromMime(mimeType);
   // What bitchat renders; anything else stays a card.
   if ((type !== "image" && type !== "voice") || !isAllowedMime(mimeType)) {
+    return "failed";
+  }
+  if (remoteHttpsHost(media.url)?.endsWith(".onion") && !onionReachable()) {
     return "failed";
   }
   const blob = await download(media);
