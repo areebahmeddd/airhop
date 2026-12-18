@@ -271,6 +271,28 @@ describe("geohash DM", () => {
     expect(bobPublished).toHaveLength(3);
   });
 
+  // Read while the DM relays are down: the receipt waits for them rather than
+  // going into a pool that drops it.
+  it("keeps a read receipt owed until a DM relay is live", () => {
+    const { alice, aliceCell, bobCell, sent, bobPublished, newBob, receive } =
+      geoDmPair();
+    alice.sendGeoDm(GEOHASH, bobCell, "m-offline", "hi");
+    const bob = newBob();
+    receive(bob, sent[0]);
+    expect(bobPublished).toHaveLength(1);
+    const client = (bob as unknown as { client: { isDMConnected: boolean } })
+      .client;
+
+    client.isDMConnected = false;
+    bob.sendGeoReadReceipts(aliceCell);
+    expect(bobPublished).toHaveLength(1);
+
+    client.isDMConnected = true;
+    bob.sendGeoReadReceipts(aliceCell);
+    bob.sendGeoReadReceipts(aliceCell);
+    expect(bobPublished).toHaveLength(2);
+  });
+
   // One key writing to two of Bob's cells lands in one thread. A receipt from
   // the other cell would tell the sender both cells are Bob.
   it("sends each read receipt from the cell its message was sent to", () => {
@@ -673,26 +695,9 @@ describe("a geo DM the relays cannot take", () => {
     ).pubKeyHex;
 
   // As the main identity's DM path refuses: the caller keeps it queued rather
-  // than ticking a message that is still on this phone.
-  it("is refused while no relay is live", () => {
-    const published: { content: string; pubkey: string }[] = [];
-    const client = {
-      ...mockClient(published),
-      isConnected: false,
-      isDMConnected: false,
-    } as unknown as NostrClient;
-    const service = new GeohashChannelService(
-      client,
-      ed25519.utils.randomSecretKey(),
-      "alice",
-    );
-    expect(service.sendGeoDm(GEOHASH, pubkey(), "gm-8", "hello")).toBe(false);
-    expect(published).toHaveLength(0);
-  });
-
-  // A geo DM goes to the DM relays alone, so a live location or custom relay
-  // is no route for it.
-  it("is refused while only relays it does not use are live", () => {
+  // than ticking a message that is still on this phone. A geo DM goes to the DM
+  // relays alone, so a live location or custom relay is no route for it.
+  it("is refused while no DM relay is live", () => {
     const published: { content: string; pubkey: string }[] = [];
     const client = {
       ...mockClient(published),
@@ -783,8 +788,8 @@ describe("a receipt for a geo DM", () => {
 });
 
 // Someone who has posted in the cell and then writes to us: the conversation
-// carries the name their posts carried, and follows it when they rename, as
-// bitchat does. A presence heartbeat carries no name and changes nothing.
+// carries the name their posts carried, and follows it when they rename. A
+// presence heartbeat carries no name and changes nothing.
 describe("the name of a location peer who writes first", () => {
   const GEOHASH = "u4pruy";
   // Teleported, so it subscribes with a fixed geohash and no location fix.

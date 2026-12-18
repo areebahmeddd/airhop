@@ -290,10 +290,10 @@ export class GeohashChannelService {
   private readonly channelGeohash = new Map<string, string>();
   // channel -> unsubscribe function.
   private readonly subscriptions = new Map<string, () => void>();
-  // channel -> pubkey -> participant.
+  // channel -> pubkey -> participant, and when this phone last heard of them.
   private readonly participants = new Map<
     string,
-    Map<string, GeoParticipant>
+    Map<string, GeoParticipant & { heardAtMs: number }>
   >();
   // geohash -> the identity we post under there. Cached so a user keeps a
   // stable pseudonym within a channel for the session.
@@ -922,8 +922,8 @@ export class GeohashChannelService {
   // `onRelayAnswer` hears whether one accepted it.
   //
   // The envelope carries a random sender ID and no recipient, never our mesh
-  // peer ID, matching bitchat. That ID does not rotate per cell, so it would let
-  // a correspondent who meets us in two neighborhoods link the two.
+  // peer ID: that ID does not rotate per cell, so it would let a correspondent
+  // who meets us in two neighborhoods link the two.
   sendGeoDm(
     geohash: string,
     recipientPubkey: string,
@@ -981,8 +981,10 @@ export class GeohashChannelService {
 
   // Flush queued read receipts for a geo-DM conversation when its thread opens,
   // each from the identity its message was sent to. A row gone since owes
-  // nothing, and no other cell may answer for it.
+  // nothing, and no other cell may answer for it. With no DM relay live they
+  // stay queued, since a publish into a dead pool is lost.
   sendGeoReadReceipts(pubkey: string): void {
+    if (!this.client.isDMConnected) return;
     const chat = useChatStore.getState();
     const rows =
       chat.messages[chat.resolveChannel(dmChannel(nostrId(pubkey)))] ?? [];
@@ -1203,12 +1205,17 @@ export class GeohashChannelService {
 
         // Both chat (20000) and presence (20001) prove someone is in the cell.
         // Only a chat event can carry the teleport marker; presence never does,
-        // nor a name, so it says nothing about theirs.
+        // nor a name, so it says nothing about theirs. Until the stored history
+        // ends, an event counts from when it was posted: a post from 50
+        // minutes ago is no sign they are here now.
         this.trackParticipant(
           channel,
           event.pubkey,
           event.kind === KIND_PRESENCE ? undefined : nickname,
           this.isTeleportEvent(event),
+          backfillUntilMs === 0
+            ? undefined
+            : Math.min(event.created_at * 1000, Date.now()),
         );
 
         // Presence heartbeats carry no content: they update the participant
@@ -1550,12 +1557,14 @@ export class GeohashChannelService {
   }
 
   // `nickname` is the name a chat event carried, undefined for presence,
-  // which keeps the last one.
+  // which keeps the last one. `seenAtMs` is when they were there: the post's
+  // own time for replayed history.
   private trackParticipant(
     channel: string,
     pubkey: string,
     nickname: string | undefined,
     teleported = false,
+    seenAtMs = Date.now(),
   ): void {
     let map = this.participants.get(channel);
     if (map === undefined) {
@@ -1564,25 +1573,33 @@ export class GeohashChannelService {
     }
     // Pruned as it grows rather than only filtered on read, so a busy cell
     // holds its last few minutes of speakers, not everyone it ever heard.
-    const cutoff = Date.now() - PARTICIPANT_TTL_MS;
+    // Pruned by arrival, so a name heard in the replay still names a DM.
+    const nowMs = Date.now();
+    const cutoff = nowMs - PARTICIPANT_TTL_MS;
     for (const [key, p] of map) {
-      if (p.lastSeenMs < cutoff) map.delete(key);
+      if (p.heardAtMs < cutoff) map.delete(key);
     }
-    const known = map.get(pubkey)?.nickname;
+    const prev = map.get(pubkey);
+    // History replays in no set order, so an older post changes nothing.
+    const newer = prev === undefined || seenAtMs >= prev.lastSeenMs;
     // Re-inserted so the map stays in order of last heard, and the cap drops
     // whoever has been quiet longest.
     map.delete(pubkey);
     map.set(pubkey, {
       pubkey,
-      nickname: nickname ?? known ?? geohashDisplayName(pubkey),
-      lastSeenMs: Date.now(),
-      teleported,
+      nickname:
+        (newer ? nickname : undefined) ??
+        prev?.nickname ??
+        geohashDisplayName(pubkey),
+      lastSeenMs: newer ? seenAtMs : prev.lastSeenMs,
+      teleported: newer ? teleported : prev.teleported,
+      heardAtMs: nowMs,
     });
     for (const key of map.keys()) {
       if (map.size <= MAX_PARTICIPANTS_PER_CHANNEL) break;
       map.delete(key);
     }
-    if (nickname === undefined) return;
+    if (nickname === undefined || !newer) return;
     // Someone we have a conversation with renamed: the thread follows. Only
     // while it is pseudonymous; a finished card exchange clears the cell, and
     // with it this.
