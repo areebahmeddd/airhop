@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreDependencies": ["expo-updates", "expo-system-ui"],
+  "ignoreDependencies": ["expo-system-ui"],
   "ignoreExportsUsedInFile": true,
   "workspaces": {
     ".": {
