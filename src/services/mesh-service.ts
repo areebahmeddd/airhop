@@ -9934,8 +9934,8 @@ export class MeshService {
     // the mapping just dropped, so without this their gift wraps could open as
     // a stranger's thread. Recorded as aliases of this peer under the `nostr_`
     // key a Nostr-only thread is blocked under, which the inbox checks, so
-    // unblocking them lifts it too. Only the keys that already routed to them,
-    // so it blocks nobody the inbox did not already attribute to this peer.
+    // unblocking them lifts it too. Only keys tied to this peer: routed to it,
+    // folded into its thread, or named for it by a signed group roster.
     const blocked = useBlockedStore.getState();
     if (blocked.isBlocked(peerID)) {
       // So does the pseudonym a location DM knew them by, once a card exchange
@@ -9946,6 +9946,17 @@ export class MeshService {
       )) {
         if (to === dmChannel(peerID) && isNostrDmChannel(from)) {
           nostrPubs.add(peerIDOfDm(from).slice(NOSTR_ID_PREFIX.length));
+        }
+      }
+      for (const group of useGroupStore.getState().groups) {
+        for (const m of group.members) {
+          if (
+            m.nostrPubkey !== undefined &&
+            m.nostrPubkey.length > 0 &&
+            peerIDFromFingerprint(m.fingerprint) === peerID
+          ) {
+            nostrPubs.add(m.nostrPubkey.toLowerCase());
+          }
         }
       }
       for (const nostrPub of nostrPubs) {

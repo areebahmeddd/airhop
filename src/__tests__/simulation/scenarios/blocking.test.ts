@@ -663,3 +663,82 @@ test("BL08 blocking a Nostr-only sender drops the mail queued for them", async (
   s.expectNone("process health", noCrashes([alice]));
   s.assert(true);
 });
+
+test("BL09 blocking a peer also blocks the Nostr key a shared group's roster carries for them", async () => {
+  const s = (scenario = new Scenario({
+    id: "BL09",
+    title: "a block covers the roster key that routes to no mapping",
+    seed: 819,
+  }));
+  const relay = new RelayFabric(s.world);
+  const alice = SimDevice.create(s.world, online("alice", 11), relay);
+  const bob = SimDevice.create(s.world, online("bob", 22), relay);
+  s.track(alice, bob);
+  alice.launch();
+  await waitForCoarse(
+    s.world,
+    () => relay.connectionCount("alice") > 0,
+    30_000,
+  );
+
+  // A group both are in, whose roster names a key for bob that alice has
+  // never seen route to him. A peer ID is the fingerprint's first 16 hex.
+  const roster = deriveGeohashIdentity(
+    deriveGeohashSeed(ed25519.utils.randomSecretKey()),
+    CELL,
+  );
+  alice.store("groupStore").setState({
+    groups: [
+      {
+        groupID: "ab".repeat(16),
+        name: "crew",
+        epoch: 1,
+        members: [
+          {
+            fingerprint: bob.peerID.padEnd(64, "0"),
+            signingKey: "00".repeat(32),
+            nickname: "bob",
+            nostrPubkey: roster.pubKeyHex,
+          },
+        ],
+        creatorFingerprint: bob.peerID.padEnd(64, "0"),
+        key: "00".repeat(32),
+      },
+    ],
+  });
+  const write = (id: string, text: string): void => {
+    const envelope = encodeBitchatDmEnvelope(null, null, id, text);
+    relay.inject(
+      wrapDm(envelope ?? "", roster.privKey, alice.nostrPubkey).event,
+    );
+  };
+
+  write("bl09-control", "from the roster key");
+  s.check(
+    "the control message from that key opens a thread",
+    await waitForCoarse(
+      s.world,
+      () => heardAnywhere(alice, "from the roster key"),
+      30_000,
+    ),
+  );
+
+  block(alice, bob.peerID);
+  s.check(
+    "the roster key is blocked with them",
+    (
+      alice.store("blockedStore").getState() as unknown as {
+        isBlocked: (key: string) => boolean;
+      }
+    ).isBlocked(`nostr_${roster.pubKeyHex}`),
+  );
+  write("bl09-blocked", "still me");
+  await s.world.advance(20_000);
+  s.check(
+    "nothing from the roster key lands anywhere",
+    !heardAnywhere(alice, "still me"),
+  );
+
+  s.expectNone("process health", noCrashes([alice, bob]));
+  s.assert(true);
+});
