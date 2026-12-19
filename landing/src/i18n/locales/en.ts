@@ -53,6 +53,7 @@ export const strings = {
   "home.hero.option.zapstore": "Signed on Nostr",
   "home.hero.option.apk": "Direct download",
   "home.hero.option.soon": "Coming soon",
+  "home.hero.option.relay": "Relay node",
 
   "home.about.eyebrow": "What is Airhop",
   "home.about.title": "Most apps depend on a central server.",
@@ -66,7 +67,7 @@ export const strings = {
   "home.about.body.identity":
     "Your identity is an {ed25519} key pair generated on your device and stored in {ios_keychain} or {android_keystore}. There are no accounts, no registrations, and nothing that touches any server, so deleting the app leaves nothing that links back to you.",
   "home.about.body.crypto":
-    "Every session uses the {noise} protocol for an authenticated handshake. Live direct messages use the {ratchet} algorithm, so a key leaked later cannot open messages already sent. Panic wipe destroys all keys and messages in seconds.",
+    "Every session uses the {noise} protocol for an authenticated handshake. Live direct messages use the {ratchet} algorithm, so a key leaked later cannot open messages already sent. Panic wipe destroys all keys and messages in under a second.",
   "home.about.body.internet":
     "When you and a contact are out of Bluetooth range, {nostr} relays serve as an internet bridge, using {nip17}-shaped gift-wrapped direct messages, so the mesh extends globally whenever both of you are online. {tor} support is available on both iOS and Android, using {arti}, with {obfs4}, {snowflake} and {webtunnel} bridges for networks that block Tor.",
   "home.about.optional.title": "Airhop has optional features you can enable:",
@@ -117,7 +118,7 @@ export const strings = {
     "The wallet screen of the Airhop app, showing an ecash balance that can be sent over Bluetooth.",
   "home.showcase.identity.title": "Identity",
   "home.showcase.identity.caption":
-    "No sign up, no phone number, no email. Just a key that never leaves this phone.",
+    "No sign up, no phone number, no email. Just a key that lives only on your phone.",
   "home.showcase.identity.alt":
     "The profile screen of the Airhop app, showing an identity generated on the device with no account.",
 
@@ -191,7 +192,7 @@ export const strings = {
   "home.features.identity.move.line":
     "Chats and wallet move over, then the old phone erases itself.",
   "home.features.identity.panic.name": "Panic wipe",
-  "home.features.identity.panic.line": "Every key and message destroyed in seconds.",
+  "home.features.identity.panic.line": "Every key and message destroyed in under a second.",
 
   "home.features.networking.title": "Networking",
   "home.features.networking.summary": "The phones are the network.",

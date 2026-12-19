@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "Nostr üzerinde imzalı",
   "home.hero.option.apk": "Doğrudan indirme",
   "home.hero.option.soon": "Yakında",
+  "home.hero.option.relay": "Aktarma düğümü",
 
   "home.about.eyebrow": "Airhop nedir",
   "home.about.title": "Çoğu uygulama merkezi bir sunucuya bağımlıdır.",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "Kimliğiniz, cihazınızda üretilen ve {ios_keychain} ya da {android_keystore} içinde saklanan bir {ed25519} anahtar çiftidir. Hesap yok, kayıt yok ve herhangi bir sunucuya dokunan hiçbir şey yok; yani uygulama silindikten sonra size geri götürecek hiçbir iz kalmaz.",
   "home.about.body.crypto":
-    "Her oturum, kimliği doğrulanmış bir el sıkışma için {noise} protokolünü kullanır. Canlı doğrudan mesajlar {ratchet} algoritmasını kullanır; yani daha sonra sızan bir anahtar, önceden gönderilmiş mesajları açamaz. Acil silme, tüm anahtarları ve mesajları saniyeler içinde yok eder.",
+    "Her oturum, kimliği doğrulanmış bir el sıkışma için {noise} protokolünü kullanır. Canlı doğrudan mesajlar {ratchet} algoritmasını kullanır; yani daha sonra sızan bir anahtar, önceden gönderilmiş mesajları açamaz. Acil silme, tüm anahtarları ve mesajları bir saniyeden kısa sürede yok eder.",
   "home.about.body.internet":
     "Siz ve bir kişiniz Bluetooth menzilinin dışındayken {nostr} röleleri internet üzerinden köprü görevi görür; {nip17} biçiminde paketlenmiş doğrudan mesajlar kullanılır, böylece ikiniz de çevrimiçi olduğunuzda mesh ağı dünya geneline uzanır. {tor} desteği hem iOS'ta hem de Android'de {arti} ile mevcuttur; Tor’u engelleyen ağlar için {obfs4}, {snowflake} ve {webtunnel} köprüleri de var.",
   "home.about.optional.title": "Airhop'ta açabileceğiniz isteğe bağlı özellikler var:",
@@ -118,7 +119,7 @@ const strings: Strings = {
     "Airhop uygulamasının cüzdan ekranı; Bluetooth ile gönderilebilen bir ecash bakiyesi gösteriliyor.",
   "home.showcase.identity.title": "Kimlik",
   "home.showcase.identity.caption":
-    "Kayıt yok, telefon numarası yok, e-posta yok. Yalnızca bu telefondan hiç çıkmayan bir anahtar.",
+    "Kayıt yok, telefon numarası yok, e-posta yok. Yalnızca telefonunuzda duran bir anahtar.",
   "home.showcase.identity.alt":
     "Airhop uygulamasının profil ekranı; cihazda üretilmiş, hesapsız bir kimlik gösteriliyor.",
 
@@ -195,7 +196,8 @@ const strings: Strings = {
   "home.features.identity.move.line":
     "Sohbetler ve cüzdan taşınır, ardından eski telefon kendini siler.",
   "home.features.identity.panic.name": "Acil silme",
-  "home.features.identity.panic.line": "Her anahtar ve her mesaj saniyeler içinde yok edilir.",
+  "home.features.identity.panic.line":
+    "Her anahtar ve her mesaj bir saniyeden kısa sürede yok edilir.",
 
   "home.features.networking.title": "Ağ",
   "home.features.networking.summary": "Telefonların kendisi ağdır.",

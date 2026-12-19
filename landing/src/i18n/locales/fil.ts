@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "Nilagdaan sa Nostr",
   "home.hero.option.apk": "Direktang download",
   "home.hero.option.soon": "Malapit na",
+  "home.hero.option.relay": "Relay node",
 
   "home.about.eyebrow": "Ano ang Airhop",
   "home.about.title": "Karamihan sa mga app ay umaasa sa isang sentral na server.",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "Ang iyong pagkakakilanlan ay isang pares ng susing {ed25519} na nilikha sa iyong device at nakaimbak sa {ios_keychain} o {android_keystore}. Walang account, walang pagpaparehistro, at walang anumang dumadaan sa server, kaya kapag binura mo ang app, walang naiiwang anumang makakaugnay sa iyo.",
   "home.about.body.crypto":
-    "Bawat sesyon ay gumagamit ng protokol na {noise} para sa napatunayang handshake. Ang mga live na direktang mensahe ay gumagamit ng algoritmong {ratchet}, ibig sabihin kahit tumagas ang isang susi sa hinaharap, hindi nito mabubuksan ang mga mensaheng naipadala na. Ang panic wipe ay sumisira sa lahat ng susi at mensahe sa loob ng ilang segundo.",
+    "Bawat sesyon ay gumagamit ng protokol na {noise} para sa napatunayang handshake. Ang mga live na direktang mensahe ay gumagamit ng algoritmong {ratchet}, ibig sabihin kahit tumagas ang isang susi sa hinaharap, hindi nito mabubuksan ang mga mensaheng naipadala na. Ang panic wipe ay sumisira sa lahat ng susi at mensahe sa loob ng wala pang isang segundo.",
   "home.about.body.internet":
     "Kapag ikaw at ang iyong kontak ay wala na sa saklaw ng Bluetooth, ang mga relay ng {nostr} ang nagsisilbing tulay sa internet, gamit ang mga direktang mensaheng nakabalot sa anyong {nip17}, kaya umaabot sa buong mundo ang mesh tuwing pareho kayong online. Available ang suporta sa {tor} sa iOS at Android, sa pamamagitan ng {arti}, may mga bridge na {obfs4}, {snowflake} at {webtunnel} para sa mga network na humaharang sa Tor.",
   "home.about.optional.title": "May mga opsyonal na tampok ang Airhop na puwede mong buksan:",
@@ -121,7 +122,7 @@ const strings: Strings = {
     "Ang wallet screen ng Airhop app, nagpapakita ng balanseng ecash na puwedeng ipadala sa Bluetooth.",
   "home.showcase.identity.title": "Pagkakakilanlan",
   "home.showcase.identity.caption":
-    "Walang sign up, walang numero ng telepono, walang email. Isang susi lamang na hindi umaalis sa teleponong ito.",
+    "Walang sign up, walang numero ng telepono, walang email. Isang susi lamang na nasa telepono mo lang.",
   "home.showcase.identity.alt":
     "Ang profile screen ng Airhop app, nagpapakita ng pagkakakilanlang nilikha sa device nang walang account.",
 
@@ -203,7 +204,7 @@ const strings: Strings = {
     "Lilipat ang mga chat at wallet, saka mabubura ang lumang telepono.",
   "home.features.identity.panic.name": "Panic wipe",
   "home.features.identity.panic.line":
-    "Bawat susi at bawat mensahe ay nasisira sa loob ng ilang segundo.",
+    "Bawat susi at bawat mensahe ay nasisira sa loob ng wala pang isang segundo.",
 
   "home.features.networking.title": "Networking",
   "home.features.networking.summary": "Ang mga telepono mismo ang network.",

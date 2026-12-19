@@ -360,9 +360,9 @@ export const FAQ_SECTIONS: FaqSection[] = [
         q: "How far can messages travel?",
         a: (
           <>
-            Each hop covers roughly 30 to 50 meters indoors and further in the open, and a message
+            Each hop covers roughly 30 to 50 meters indoors and farther in the open, and a message
             is allowed 7 of them, so it can cross about 350 meters before it stops. The more people
-            around you have Airhop, the further it reaches, because every one of their phones is
+            around you have Airhop, the farther it reaches, because every one of their phones is
             another relay.
             <br />
             <br />
@@ -745,7 +745,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             <br />
             None of it goes into an iCloud or Google backup, because Airhop excludes its data from
-            both, and panic wipe destroys the lot in seconds.
+            both, and panic wipe destroys the lot in under a second.
           </>
         ),
       },

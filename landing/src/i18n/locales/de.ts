@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "Auf Nostr signiert",
   "home.hero.option.apk": "Direkter Download",
   "home.hero.option.soon": "Demnächst",
+  "home.hero.option.relay": "Relay-Knoten",
 
   "home.about.eyebrow": "Was ist Airhop",
   "home.about.title": "Die meisten Apps hängen an einem zentralen Server.",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "Deine Identität ist ein {ed25519}-Schlüsselpaar, das auf deinem Gerät erzeugt und in {ios_keychain} oder {android_keystore} gespeichert wird. Es gibt keine Konten, keine Registrierung und nichts, was einen Server berührt, das heißt, nach dem Löschen der App bleibt nichts, was auf dich zurückführt.",
   "home.about.body.crypto":
-    "Jede Sitzung nutzt das {noise}-Protokoll für einen authentifizierten Handshake. Live-Direktnachrichten nutzen den {ratchet}-Algorithmus, das heißt, selbst ein später bekannt gewordener Schlüssel öffnet bereits gesendete Nachrichten nicht. Die Notlöschung vernichtet alle Schlüssel und Nachrichten in Sekunden.",
+    "Jede Sitzung nutzt das {noise}-Protokoll für einen authentifizierten Handshake. Live-Direktnachrichten nutzen den {ratchet}-Algorithmus, das heißt, selbst ein später bekannt gewordener Schlüssel öffnet bereits gesendete Nachrichten nicht. Die Notlöschung vernichtet alle Schlüssel und Nachrichten in weniger als einer Sekunde.",
   "home.about.body.internet":
     "Wenn du und ein Kontakt außerhalb der Bluetooth-Reichweite seid, dienen {nostr}-Relays als Brücke über das Internet, mit gift-wrapped Direktnachrichten im {nip17}-Format. So reicht das Mesh weltweit, sobald ihr beide online seid. {tor} wird auf iOS und Android unterstützt, über {arti}, mit {obfs4}-, {snowflake}- und {webtunnel}-Bridges für Netze, die Tor blockieren.",
   "home.about.optional.title": "Airhop hat optionale Funktionen, die du aktivieren kannst:",
@@ -121,7 +122,7 @@ const strings: Strings = {
     "Der Wallet-Bildschirm der Airhop-App mit einem Ecash-Guthaben, das sich über Bluetooth senden lässt.",
   "home.showcase.identity.title": "Identität",
   "home.showcase.identity.caption":
-    "Keine Anmeldung, keine Telefonnummer, keine E-Mail. Nur ein Schlüssel, der dieses Handy nie verlässt.",
+    "Keine Anmeldung, keine Telefonnummer, keine E-Mail. Nur ein Schlüssel, der allein auf deinem Handy liegt.",
   "home.showcase.identity.alt":
     "Der Profilbildschirm der Airhop-App mit einer auf dem Gerät erzeugten Identität ohne Konto.",
 
@@ -202,7 +203,8 @@ const strings: Strings = {
   "home.features.identity.move.line":
     "Chats und Wallet ziehen mit, dann löscht sich das alte Handy.",
   "home.features.identity.panic.name": "Notlöschung",
-  "home.features.identity.panic.line": "Alle Schlüssel und Nachrichten in Sekunden vernichtet.",
+  "home.features.identity.panic.line":
+    "Alle Schlüssel und Nachrichten in weniger als einer Sekunde vernichtet.",
 
   "home.features.networking.title": "Netzwerk",
   "home.features.networking.summary": "Die Handys sind das Netz.",

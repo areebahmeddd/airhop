@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "Ondertekend op Nostr",
   "home.hero.option.apk": "Directe download",
   "home.hero.option.soon": "Binnenkort",
+  "home.hero.option.relay": "Relaisnode",
 
   "home.about.eyebrow": "Wat is Airhop",
   "home.about.title": "De meeste apps hangen af van een centrale server.",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "Je identiteit is een {ed25519}-sleutelpaar dat op je apparaat wordt aangemaakt en bewaard in {ios_keychain} of {android_keystore}. Er zijn geen accounts, geen registraties en niets dat een server raakt, oftewel na het verwijderen van de app blijft er niets achter dat naar jou leidt.",
   "home.about.body.crypto":
-    "Elke sessie gebruikt het {noise}-protocol voor een geauthenticeerde handshake. Live directe berichten gebruiken het {ratchet}-algoritme, oftewel een sleutel die later uitlekt, kan al verzonden berichten niet openen. Noodwissen vernietigt alle sleutels en berichten in enkele seconden.",
+    "Elke sessie gebruikt het {noise}-protocol voor een geauthenticeerde handshake. Live directe berichten gebruiken het {ratchet}-algoritme, oftewel een sleutel die later uitlekt, kan al verzonden berichten niet openen. Noodwissen vernietigt alle sleutels en berichten in minder dan een seconde.",
   "home.about.body.internet":
     "Als jij en een contact buiten Bluetooth-bereik zijn, dienen {nostr}-relays als brug via internet, met directe berichten ingepakt volgens {nip17}, zodat de mesh wereldwijd reikt zodra jullie allebei online zijn. Ondersteuning voor {tor} is er op iOS en Android, via {arti}, met {obfs4}-, {snowflake}- en {webtunnel}-bridges voor netwerken die Tor blokkeren.",
   "home.about.optional.title": "Airhop heeft optionele functies die je kunt inschakelen:",
@@ -121,7 +122,7 @@ const strings: Strings = {
     "Het wallet-scherm van de Airhop-app, met een ecash-saldo dat via Bluetooth verstuurd kan worden.",
   "home.showcase.identity.title": "Identiteit",
   "home.showcase.identity.caption":
-    "Geen aanmelding, geen telefoonnummer, geen e-mail. Alleen een sleutel die deze telefoon nooit verlaat.",
+    "Geen aanmelding, geen telefoonnummer, geen e-mail. Alleen een sleutel die alleen op je telefoon staat.",
   "home.showcase.identity.alt":
     "Het profielscherm van de Airhop-app, met een identiteit die op het apparaat is aangemaakt, zonder account.",
 
@@ -198,7 +199,8 @@ const strings: Strings = {
   "home.features.identity.move.line":
     "Chats en wallet verhuizen mee, dan wist de oude telefoon zichzelf.",
   "home.features.identity.panic.name": "Noodwissen",
-  "home.features.identity.panic.line": "Elke sleutel en elk bericht vernietigd in enkele seconden.",
+  "home.features.identity.panic.line":
+    "Elke sleutel en elk bericht vernietigd in minder dan een seconde.",
 
   "home.features.networking.title": "Netwerk",
   "home.features.networking.summary": "De telefoons zijn het netwerk.",

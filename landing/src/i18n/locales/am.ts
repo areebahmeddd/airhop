@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "በ Nostr የተፈረመ",
   "home.hero.option.apk": "ቀጥታ ማውረድ",
   "home.hero.option.soon": "በቅርቡ ይመጣል",
+  "home.hero.option.relay": "የማስተላለፊያ መሣሪያ",
 
   "home.about.eyebrow": "Airhop ምንድን ነው",
   "home.about.title": "አብዛኞቹ መተግበሪያዎች በአንድ ማዕከላዊ አገልጋይ ላይ ይመሠረታሉ።",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "ማንነትዎ በመሣሪያዎ ላይ የተፈጠረና በ {ios_keychain} ወይም በ {android_keystore} ውስጥ የተቀመጠ የ {ed25519} ቁልፍ ጥንድ ነው። መለያ የለም፣ ምዝገባ የለም፣ አገልጋይን የሚነካ ነገርም የለም። መተግበሪያውን ሲሰርዙት ወደ እርስዎ የሚመራ ምንም አይቀርም።",
   "home.about.body.crypto":
-    "እያንዳንዱ ክፍለ ጊዜ ለተረጋገጠ የመጀመሪያ ልውውጥ የ {noise} ፕሮቶኮልን ይጠቀማል። ቀጥታ የግል መልእክቶች የ {ratchet} ስልተ ቀመርን ይጠቀማሉ፤ ማለትም ቁልፍ ወደፊት ቢወጣም እንኳ አስቀድመው የተላኩ መልእክቶችን መክፈት አይችልም። የአስቸኳይ ጊዜ ማጥፋት ሁሉንም ቁልፎችና መልእክቶች በሰከንዶች ውስጥ ያጠፋል።",
+    "እያንዳንዱ ክፍለ ጊዜ ለተረጋገጠ የመጀመሪያ ልውውጥ የ {noise} ፕሮቶኮልን ይጠቀማል። ቀጥታ የግል መልእክቶች የ {ratchet} ስልተ ቀመርን ይጠቀማሉ፤ ማለትም ቁልፍ ወደፊት ቢወጣም እንኳ አስቀድመው የተላኩ መልእክቶችን መክፈት አይችልም። የአስቸኳይ ጊዜ ማጥፋት ሁሉንም ቁልፎችና መልእክቶች ከአንድ ሰከንድ ባነሰ ጊዜ ውስጥ ያጠፋል።",
   "home.about.body.internet":
     "እርስዎና ሰዎችዎ ከ Bluetooth ክልል ውጭ ሲሆኑ የ {nostr} ማስተላለፊያዎች በኢንተርኔት በኩል እንደ ድልድይ ያገለግላሉ፤ በ {nip17} ቅርጽ የተጠቀለሉ ቀጥታ መልእክቶችን ይጠቀማሉ። ስለዚህ ሁለታችሁም በመስመር ላይ ስትሆኑ መረቡ ወደ መላው ዓለም ይዘረጋል። የ {tor} ድጋፍ በ iOS እና በ Android ላይ በ {arti} በኩል ይገኛል፤ Tor ለሚያግዱ አውታረ መረቦችም የ {obfs4}፣ የ {snowflake} እና የ {webtunnel} ድልድዮች አሉ።",
   "home.about.optional.title": "Airhop እርስዎ ማብራት የሚችሏቸው አማራጭ ባህሪዎች አሉት:",
@@ -110,7 +111,7 @@ const strings: Strings = {
     "የ Airhop መተግበሪያ የቦርሳ ማያ ገጽ፣ በ Bluetooth ሊላክ የሚችል የ ecash ቀሪ ሂሳብ ያሳያል።",
   "home.showcase.identity.title": "ማንነት",
   "home.showcase.identity.caption":
-    "ምዝገባ የለም፣ የስልክ ቁጥር የለም፣ ኢሜይል የለም። ከዚህ ስልክ ፈጽሞ የማይወጣ አንድ ቁልፍ ብቻ።",
+    "ምዝገባ የለም፣ የስልክ ቁጥር የለም፣ ኢሜይል የለም። በስልክዎ ላይ ብቻ የሚኖር አንድ ቁልፍ ብቻ።",
   "home.showcase.identity.alt": "የ Airhop መተግበሪያ የመገለጫ ማያ ገጽ፣ ያለ መለያ በመሣሪያው ላይ የተፈጠረ ማንነት ያሳያል።",
 
   "home.how.eyebrow": "እንዴት እንደሚሠራ",
@@ -176,7 +177,7 @@ const strings: Strings = {
   "home.features.identity.move.name": "ወደ አዲስ ስልክ ማስተላለፍ",
   "home.features.identity.move.line": "ውይይቶችና ቦርሳው ይዛወራሉ፣ ከዚያ አሮጌው ስልክ ራሱን ያጠፋል።",
   "home.features.identity.panic.name": "የአስቸኳይ ጊዜ ማጥፋት",
-  "home.features.identity.panic.line": "እያንዳንዱ ቁልፍና እያንዳንዱ መልእክት በሰከንዶች ውስጥ ይጠፋል።",
+  "home.features.identity.panic.line": "እያንዳንዱ ቁልፍና እያንዳንዱ መልእክት ከአንድ ሰከንድ ባነሰ ጊዜ ውስጥ ይጠፋል።",
 
   "home.features.networking.title": "መረብ",
   "home.features.networking.summary": "ስልኮቹ ራሳቸው መረቡ ናቸው።",

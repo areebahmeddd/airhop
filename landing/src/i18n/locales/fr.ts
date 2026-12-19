@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "Signé sur Nostr",
   "home.hero.option.apk": "Téléchargement direct",
   "home.hero.option.soon": "Bientôt disponible",
+  "home.hero.option.relay": "Nœud relais",
 
   "home.about.eyebrow": "Qu'est-ce qu'Airhop",
   "home.about.title": "La plupart des applications dépendent d'un serveur central.",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "Votre identité est une paire de clés {ed25519} générée sur votre appareil et conservée dans {ios_keychain} ou {android_keystore}. Il n'y a ni compte, ni inscription, ni rien qui touche un serveur, autrement dit, une fois l'application supprimée, aucune trace ne remonte jusqu'à vous.",
   "home.about.body.crypto":
-    "Chaque session utilise le protocole {noise} pour une poignée de main authentifiée. Les messages directs en direct utilisent l'algorithme {ratchet}, autrement dit une clé divulguée plus tard ne permet pas d'ouvrir les messages déjà envoyés. L'effacement d'urgence détruit toutes les clés et tous les messages en quelques secondes.",
+    "Chaque session utilise le protocole {noise} pour une poignée de main authentifiée. Les messages directs en direct utilisent l'algorithme {ratchet}, autrement dit une clé divulguée plus tard ne permet pas d'ouvrir les messages déjà envoyés. L'effacement d'urgence détruit toutes les clés et tous les messages en moins d'une seconde.",
   "home.about.body.internet":
     "Quand vous et votre contact êtes hors de portée du Bluetooth, les relais {nostr} servent de pont par internet, avec des messages privés emballés au format {nip17}, de sorte que le mesh s'étend au monde entier dès que vous êtes tous les deux en ligne. La prise en charge de {tor} est disponible sur iOS et Android, via {arti}, avec des bridges {obfs4}, {snowflake} et {webtunnel} pour les réseaux qui bloquent Tor.",
   "home.about.optional.title":
@@ -121,7 +122,7 @@ const strings: Strings = {
     "L'écran du portefeuille de l'application Airhop, montrant un solde en ecash qui peut être envoyé par Bluetooth.",
   "home.showcase.identity.title": "Identité",
   "home.showcase.identity.caption":
-    "Pas d'inscription, pas de numéro de téléphone, pas d'e-mail. Juste une clé qui ne quitte jamais ce téléphone.",
+    "Pas d'inscription, pas de numéro de téléphone, pas d'e-mail. Juste une clé qui n'existe que sur votre téléphone.",
   "home.showcase.identity.alt":
     "L'écran de profil de l'application Airhop, montrant une identité générée sur l'appareil, sans compte.",
 
@@ -202,7 +203,7 @@ const strings: Strings = {
     "Discussions et portefeuille suivent, puis l'ancien téléphone s'efface.",
   "home.features.identity.panic.name": "Effacement d'urgence",
   "home.features.identity.panic.line":
-    "Chaque clé et chaque message détruits en quelques secondes.",
+    "Chaque clé et chaque message détruits en moins d'une seconde.",
 
   "home.features.networking.title": "Réseau",
   "home.features.networking.summary": "Les téléphones sont le réseau.",

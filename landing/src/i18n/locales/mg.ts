@@ -56,6 +56,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "Voasonia amin'ny Nostr",
   "home.hero.option.apk": "Fakana mivantana",
   "home.hero.option.soon": "Ho avy tsy ho ela",
+  "home.hero.option.relay": "Fitaovana mpampita",
 
   "home.about.eyebrow": "Inona ny Airhop",
   "home.about.title": "Ny ankamaroan'ny rindranasa dia miankina amin'ny mpizara afovoany.",
@@ -69,7 +70,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "Mpiara-dakile {ed25519} noforonina teo amin'ny fitaovanao ary tehirizina ao amin'ny {ios_keychain} na {android_keystore} no maha-ianao anao. Tsy misy kaonty, tsy misy fisoratana anarana, ary tsy misy mikasika mpizara na dia iray aza, ka rehefa voafafa ny rindranasa dia tsy misy na inona na inona mitondra any aminao.",
   "home.about.body.crypto":
-    "Mampiasa ny fitsipika {noise} ho an'ny fifampifankahafantarana voamarina ny fivoriana tsirairay. Ny hafatra manokana an-tsehatra dia mampiasa ny algoritma {ratchet}, ka na dia mivoaka aza ny lakile iray any aoriana, dia tsy afaka manokatra ny hafatra efa nalefa izany. Mandrava ny lakile sy ny hafatra rehetra ao anatin'ny segondra vitsy ny famafana maika.",
+    "Mampiasa ny fitsipika {noise} ho an'ny fifampifankahafantarana voamarina ny fivoriana tsirairay. Ny hafatra manokana an-tsehatra dia mampiasa ny algoritma {ratchet}, ka na dia mivoaka aza ny lakile iray any aoriana, dia tsy afaka manokatra ny hafatra efa nalefa izany. Mandrava ny lakile sy ny hafatra rehetra ao anatin'ny latsaky ny segondra iray ny famafana maika.",
   "home.about.body.internet":
     "Rehefa lavitra ny fetran'ny Bluetooth ianao sy ny fifandraisanao, dia manjary tetezana amin'ny Internet ny mpanelanelana {nostr}, mampiasa hafatra mivantana voafono araka ny endrika {nip17}, ka miitatra manerantany ny harato rehefa samy an-tserasera ianareo. Misy ny fanohanana ny {tor} amin'ny iOS sy Android, amin'ny {arti}, misy tetezana {obfs4}, {snowflake} sy {webtunnel} ho an’ny tambajotra manakana ny Tor.",
   "home.about.optional.title": "Manana fiasa safidy azonao alefa ny Airhop:",
@@ -122,7 +123,7 @@ const strings: Strings = {
     "Ny efijery kitapom-bola amin'ny rindranasa Airhop, mampiseho vola ecash azo alefa amin'ny Bluetooth.",
   "home.showcase.identity.title": "Maha-izy azy",
   "home.showcase.identity.caption":
-    "Tsy misy fisoratana anarana, tsy misy laharana finday, tsy misy mailaka. Lakile tsy mivoaka ity findy ity ihany.",
+    "Tsy misy fisoratana anarana, tsy misy laharana finday, tsy misy mailaka. Lakile ao amin'ny findinao ihany.",
   "home.showcase.identity.alt":
     "Ny efijery mombamomba amin'ny rindranasa Airhop, mampiseho maha-izy azy noforonina teo amin'ny fitaovana tsy misy kaonty.",
 
@@ -203,7 +204,7 @@ const strings: Strings = {
     "Mifindra ny resaka sy ny kitapom-bola, avy eo mamafa ny tenany ny findy taloha.",
   "home.features.identity.panic.name": "Famafana maika",
   "home.features.identity.panic.line":
-    "Ravana ao anatin'ny segondra vitsy ny lakile sy ny hafatra rehetra.",
+    "Ravana ao anatin'ny latsaky ny segondra iray ny lakile sy ny hafatra rehetra.",
 
   "home.features.networking.title": "Tambajotra",
   "home.features.networking.summary": "Ny findy no tambajotra.",

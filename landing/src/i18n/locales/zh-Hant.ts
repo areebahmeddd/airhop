@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "在 Nostr 上簽署",
   "home.hero.option.apk": "直接下載",
   "home.hero.option.soon": "即將推出",
+  "home.hero.option.relay": "中繼節點",
 
   "home.about.eyebrow": "什麼是 Airhop",
   "home.about.title": "大多數應用程式都依賴一台中央伺服器。",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "你的身分是一組在本機產生的 {ed25519} 金鑰，保存在 {ios_keychain} 或 {android_keystore} 之中。沒有帳號，沒有註冊，也沒有任何東西會接觸伺服器，也就是說刪除應用程式後，不會留下任何指向你的線索。",
   "home.about.body.crypto":
-    "每個工作階段都使用 {noise} 協定完成經過驗證的交握。即時私訊使用 {ratchet} 演算法，也就是說即使金鑰日後外洩，也無法開啟已傳送的訊息。緊急抹除會在數秒內銷毀所有金鑰與訊息。",
+    "每個工作階段都使用 {noise} 協定完成經過驗證的交握。即時私訊使用 {ratchet} 演算法，也就是說即使金鑰日後外洩，也無法開啟已傳送的訊息。緊急抹除會在一秒內銷毀所有金鑰與訊息。",
   "home.about.body.internet":
     "當你和聯絡人都超出 Bluetooth 範圍時，{nostr} 中繼會作為透過網際網路的橋樑，使用 {nip17} 形式包裝的私訊，因此只要你們雙方都在線上，網狀網路就能延伸到全世界。{tor} 支援在 iOS 與 Android 上皆可使用，透過 {arti} 實作，並為封鎖 Tor 的網路提供 {obfs4}、{snowflake} 與 {webtunnel} 橋接。",
   "home.about.optional.title": "Airhop 提供了一些可以自行開啟的功能：",
@@ -109,7 +110,7 @@ const strings: Strings = {
   "home.showcase.wallet.alt": "Airhop 應用程式的錢包畫面，顯示可透過 Bluetooth 傳送的 ecash 餘額。",
   "home.showcase.identity.title": "身分",
   "home.showcase.identity.caption":
-    "無需註冊，無需手機號碼，無需電子郵件。只有一把永遠不離開這支手機的金鑰。",
+    "無需註冊，無需手機號碼，無需電子郵件。只有一把僅存於你手機上的金鑰。",
   "home.showcase.identity.alt": "Airhop 應用程式的個人資料畫面，顯示在裝置上產生、無需帳號的身分。",
 
   "home.how.eyebrow": "運作方式",
@@ -175,7 +176,7 @@ const strings: Strings = {
   "home.features.identity.move.name": "移轉到新手機",
   "home.features.identity.move.line": "聊天與錢包隨之移轉，舊手機隨後自行抹除。",
   "home.features.identity.panic.name": "緊急抹除",
-  "home.features.identity.panic.line": "所有金鑰與訊息在數秒內銷毀。",
+  "home.features.identity.panic.line": "所有金鑰與訊息在一秒內銷毀。",
 
   "home.features.networking.title": "組網",
   "home.features.networking.summary": "手機本身就是網路。",

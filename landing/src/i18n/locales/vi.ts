@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "Được ký trên Nostr",
   "home.hero.option.apk": "Tải trực tiếp",
   "home.hero.option.soon": "Sắp có",
+  "home.hero.option.relay": "Nút chuyển tiếp",
 
   "home.about.eyebrow": "Airhop là gì",
   "home.about.title": "Hầu hết ứng dụng đều phụ thuộc vào một máy chủ trung tâm.",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "Danh tính của bạn là một cặp khóa {ed25519} được tạo trên thiết bị của bạn và lưu trong {ios_keychain} hoặc {android_keystore}. Không có tài khoản, không đăng ký, và không có gì chạm tới máy chủ nào, tức là sau khi xóa ứng dụng, không còn gì dẫn ngược về bạn.",
   "home.about.body.crypto":
-    "Mỗi phiên dùng giao thức {noise} cho bước bắt tay có xác thực. Tin nhắn trực tiếp theo thời gian thực dùng thuật toán {ratchet}, tức là khóa bị lộ về sau cũng không mở được những tin nhắn đã gửi. Xóa khẩn cấp hủy mọi khóa và tin nhắn trong vài giây.",
+    "Mỗi phiên dùng giao thức {noise} cho bước bắt tay có xác thực. Tin nhắn trực tiếp theo thời gian thực dùng thuật toán {ratchet}, tức là khóa bị lộ về sau cũng không mở được những tin nhắn đã gửi. Xóa khẩn cấp hủy mọi khóa và tin nhắn trong chưa đầy một giây.",
   "home.about.body.internet":
     "Khi bạn và người liên hệ ở ngoài tầm Bluetooth, các relay {nostr} đóng vai trò cầu nối qua internet, dùng tin nhắn trực tiếp được bọc theo định dạng {nip17}, nhờ vậy mạng mesh vươn ra toàn cầu mỗi khi cả hai đều trực tuyến. Hỗ trợ {tor} có trên cả iOS và Android, qua {arti}, kèm bridge {obfs4}, {snowflake} và {webtunnel} cho những mạng chặn Tor.",
   "home.about.optional.title": "Airhop có những tính năng tùy chọn mà bạn có thể bật:",
@@ -120,7 +121,7 @@ const strings: Strings = {
     "Màn hình ví của ứng dụng Airhop, hiển thị số dư ecash có thể gửi qua Bluetooth.",
   "home.showcase.identity.title": "Danh tính",
   "home.showcase.identity.caption":
-    "Không đăng ký, không số điện thoại, không email. Chỉ một khóa không bao giờ rời khỏi máy này.",
+    "Không đăng ký, không số điện thoại, không email. Chỉ một khóa chỉ nằm trên máy của bạn.",
   "home.showcase.identity.alt":
     "Màn hình hồ sơ của ứng dụng Airhop, hiển thị danh tính được tạo trên thiết bị mà không có tài khoản.",
 
@@ -196,7 +197,7 @@ const strings: Strings = {
   "home.features.identity.move.name": "Chuyển sang điện thoại mới",
   "home.features.identity.move.line": "Trò chuyện và ví được chuyển đi, rồi máy cũ tự xóa.",
   "home.features.identity.panic.name": "Xóa khẩn cấp",
-  "home.features.identity.panic.line": "Mọi khóa và mọi tin nhắn bị hủy trong vài giây.",
+  "home.features.identity.panic.line": "Mọi khóa và mọi tin nhắn bị hủy trong chưa đầy một giây.",
 
   "home.features.networking.title": "Mạng",
   "home.features.networking.summary": "Chính các điện thoại là mạng.",

@@ -20,7 +20,8 @@ import { motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 interface DownloadOption {
-  label: string;
+  label?: string;
+  labelKey?: TranslationKey;
   description?: string;
   descriptionKey?: TranslationKey;
   icon: LucideIcon;
@@ -68,7 +69,7 @@ const DOWNLOAD_GROUPS: DownloadGroup[] = [
       { label: "macOS", descriptionKey: "home.hero.option.soon", icon: Laptop },
       { label: "Windows", descriptionKey: "home.hero.option.soon", icon: Monitor },
       {
-        label: "Relay node",
+        labelKey: "home.hero.option.relay",
         description: "ESP32 · LoRa",
         icon: RadioTower,
         href: REPO_LINKS.firmwareReleases,
@@ -182,6 +183,7 @@ function DownloadDropdown() {
               </p>
               {group.options.map((option) => {
                 const Icon = option.icon;
+                const label = option.labelKey ? T(option.labelKey) : (option.label ?? "");
                 const description = option.descriptionKey
                   ? T(option.descriptionKey)
                   : (option.description ?? "");
@@ -197,7 +199,7 @@ function DownloadDropdown() {
                       <span
                         className={`block truncate text-sm leading-5 font-medium ${option.href ? "text-ink" : "text-secondary"}`}
                       >
-                        {option.label}
+                        {label}
                       </span>
                       <span
                         className={`mono block truncate text-[11px] leading-4 ${option.href ? "text-secondary" : "text-mute"}`}
@@ -210,7 +212,7 @@ function DownloadDropdown() {
 
                 return option.href ? (
                   <a
-                    key={option.label}
+                    key={label}
                     href={option.href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -220,7 +222,7 @@ function DownloadDropdown() {
                     {body}
                   </a>
                 ) : (
-                  <div key={option.label} className={`${DOWNLOAD_ROW} select-none`}>
+                  <div key={label} className={`${DOWNLOAD_ROW} select-none`}>
                     {body}
                   </div>
                 );

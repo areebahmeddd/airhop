@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "Nostr で署名済み",
   "home.hero.option.apk": "直接ダウンロード",
   "home.hero.option.soon": "近日公開",
+  "home.hero.option.relay": "中継ノード",
 
   "home.about.eyebrow": "Airhop とは",
   "home.about.title": "ほとんどのアプリは中央サーバーに依存しています。",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "あなたの識別情報は端末上で生成される {ed25519} の鍵ペアで、{ios_keychain} または {android_keystore} に保存されます。アカウントも登録もなく、サーバーに触れるものは何もありません。つまり、アプリを削除すれば、あなたにつながる痕跡は何も残りません。",
   "home.about.body.crypto":
-    "各セッションは認証付きハンドシェイクに {noise} プロトコルを使います。ライブのダイレクトメッセージは {ratchet} アルゴリズムを使うため、後から鍵が漏えいしても送信済みのメッセージは開けません。緊急消去はすべての鍵とメッセージを数秒で破棄します。",
+    "各セッションは認証付きハンドシェイクに {noise} プロトコルを使います。ライブのダイレクトメッセージは {ratchet} アルゴリズムを使うため、後から鍵が漏えいしても送信済みのメッセージは開けません。緊急消去はすべての鍵とメッセージを1秒未満で破棄します。",
   "home.about.body.internet":
     "あなたと相手が Bluetooth の圏外にいるときは、{nostr} リレーがインターネット経由の橋渡しとなり、{nip17} 形式でギフトラップしたダイレクトメッセージを使います。そのため二人ともオンラインであれば、メッシュは世界規模に広がります。{tor} は iOS でも Android でも {arti} 経由で利用でき、Tor をブロックするネットワーク向けに{obfs4}、{snowflake}、{webtunnel} のブリッジもあります。",
   "home.about.optional.title": "Airhop には、自分で有効にできる任意の機能があります:",
@@ -120,7 +121,7 @@ const strings: Strings = {
     "Airhop アプリのウォレット画面。Bluetooth で送れる ecash の残高が表示されています。",
   "home.showcase.identity.title": "識別情報",
   "home.showcase.identity.caption":
-    "登録なし、電話番号なし、メールなし。この端末から決して出ていかない鍵だけ。",
+    "登録なし、電話番号なし、メールなし。あなたの端末にだけある鍵だけ。",
   "home.showcase.identity.alt":
     "Airhop アプリのプロフィール画面。アカウントなしで端末上に生成された識別情報が表示されています。",
 
@@ -192,7 +193,7 @@ const strings: Strings = {
   "home.features.identity.move.name": "新しい端末へ移行",
   "home.features.identity.move.line": "チャットとウォレットが移り、古い端末は自らを消去します。",
   "home.features.identity.panic.name": "緊急消去",
-  "home.features.identity.panic.line": "すべての鍵とメッセージを数秒で破棄。",
+  "home.features.identity.panic.line": "すべての鍵とメッセージを1秒未満で破棄。",
 
   "home.features.networking.title": "ネットワーク",
   "home.features.networking.summary": "端末そのものがネットワークです。",

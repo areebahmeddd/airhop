@@ -296,15 +296,17 @@ export default function PrivacyPage() {
           <section className="border-line space-y-4 border-t pt-12 first:border-t-0 first:pt-0">
             <h2 className="text-ink text-base font-semibold">Location channels (optional)</h2>
             <p className="text-[15px] leading-[1.75]">
-              Location channels let you talk to people in the same area. Location permission is
-              optional and only requested when you use them.
+              Location channels let you talk to people in the same area, and a fresh install joins
+              them. Location permission is optional: Airhop asks for it after setup, and without it
+              these channels reach only people nearby over Bluetooth.
             </p>
             <ul className="marker:text-mute list-disc space-y-2 ps-5 text-[15px] leading-[1.75]">
               <li>
                 <strong>Exact coordinates never leave your device</strong> and are never stored.
-                Your position is truncated to a grid cell, and the smallest cell we ever publish is
-                roughly 150 meters across. The one exception is a location pin you choose to send in
-                a direct message, which carries your real coordinates, encrypted to that person.
+                Your position is truncated to a grid cell: the smallest the app picks for you is
+                roughly 150 meters across, and anything finer is a cell you choose yourself. The one
+                exception is a location pin you choose to send in a direct message, which carries
+                your real coordinates, encrypted to that person.
               </li>
               <li>
                 A cell still reveals an approximate area to peers and relays. A finer cell reveals a

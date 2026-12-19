@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "Ditandatangani di Nostr",
   "home.hero.option.apk": "Muat turun terus",
   "home.hero.option.soon": "Akan datang",
+  "home.hero.option.relay": "Nod geganti",
 
   "home.about.eyebrow": "Apakah Airhop",
   "home.about.title": "Kebanyakan aplikasi bergantung pada pelayan pusat.",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "Identiti anda ialah pasangan kunci {ed25519} yang dijana pada peranti anda dan disimpan dalam {ios_keychain} atau {android_keystore}. Tiada akaun, tiada pendaftaran, dan tiada apa-apa yang menyentuh mana-mana pelayan, iaitu selepas aplikasi dipadamkan, tiada apa-apa yang menjejaki anda.",
   "home.about.body.crypto":
-    "Setiap sesi menggunakan protokol {noise} untuk jabat tangan yang disahkan. Mesej terus langsung menggunakan algoritma {ratchet}, iaitu kunci yang bocor kemudian tidak dapat membuka mesej yang telah dihantar. Pemadaman kecemasan memusnahkan semua kunci dan mesej dalam beberapa saat.",
+    "Setiap sesi menggunakan protokol {noise} untuk jabat tangan yang disahkan. Mesej terus langsung menggunakan algoritma {ratchet}, iaitu kunci yang bocor kemudian tidak dapat membuka mesej yang telah dihantar. Pemadaman kecemasan memusnahkan semua kunci dan mesej dalam masa kurang daripada sesaat.",
   "home.about.body.internet":
     "Apabila anda dan kenalan anda berada di luar jangkauan Bluetooth, geganti {nostr} bertindak sebagai jambatan melalui internet, menggunakan mesej terus yang dibalut mengikut format {nip17}, jadi rangkaian mesh meluas ke seluruh dunia setiap kali anda berdua dalam talian. Sokongan {tor} tersedia pada iOS dan Android, melalui {arti}, dengan jambatan {obfs4}, {snowflake} dan {webtunnel} untuk rangkaian yang menyekat Tor.",
   "home.about.optional.title": "Airhop mempunyai ciri pilihan yang boleh anda hidupkan:",
@@ -119,7 +120,7 @@ const strings: Strings = {
     "Skrin dompet aplikasi Airhop, memaparkan baki ecash yang boleh dihantar melalui Bluetooth.",
   "home.showcase.identity.title": "Identiti",
   "home.showcase.identity.caption":
-    "Tiada pendaftaran, tiada nombor telefon, tiada e-mel. Hanya satu kunci yang tidak pernah meninggalkan telefon ini.",
+    "Tiada pendaftaran, tiada nombor telefon, tiada e-mel. Hanya satu kunci yang wujud pada telefon anda sahaja.",
   "home.showcase.identity.alt":
     "Skrin profil aplikasi Airhop, memaparkan identiti yang dijana pada peranti tanpa akaun.",
 
@@ -201,7 +202,7 @@ const strings: Strings = {
     "Sembang dan dompet ikut berpindah, kemudian telefon lama memadam dirinya.",
   "home.features.identity.panic.name": "Pemadaman kecemasan",
   "home.features.identity.panic.line":
-    "Setiap kunci dan setiap mesej dimusnahkan dalam beberapa saat.",
+    "Setiap kunci dan setiap mesej dimusnahkan dalam masa kurang daripada sesaat.",
 
   "home.features.networking.title": "Rangkaian",
   "home.features.networking.summary": "Telefon itulah rangkaiannya.",

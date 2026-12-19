@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "Signerad på Nostr",
   "home.hero.option.apk": "Direkt nedladdning",
   "home.hero.option.soon": "Kommer snart",
+  "home.hero.option.relay": "Relänod",
 
   "home.about.eyebrow": "Vad är Airhop",
   "home.about.title": "De flesta appar är beroende av en central server.",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "Din identitet är ett {ed25519}-nyckelpar som skapas på din enhet och sparas i {ios_keychain} eller {android_keystore}. Det finns inga konton, ingen registrering och inget som rör en server, det vill säga när appen raderas finns inget kvar som leder tillbaka till dig.",
   "home.about.body.crypto":
-    "Varje session använder {noise}-protokollet för en autentiserad handskakning. Direktmeddelanden i realtid använder {ratchet}-algoritmen, det vill säga en nyckel som läcker senare kan inte öppna redan skickade meddelanden. Nödradering förstör alla nycklar och meddelanden på några sekunder.",
+    "Varje session använder {noise}-protokollet för en autentiserad handskakning. Direktmeddelanden i realtid använder {ratchet}-algoritmen, det vill säga en nyckel som läcker senare kan inte öppna redan skickade meddelanden. Nödradering förstör alla nycklar och meddelanden på under en sekund.",
   "home.about.body.internet":
     "När du och en kontakt är utanför Bluetooth-räckvidd fungerar {nostr}-reläer som en brygga över internet, med direktmeddelanden inslagna enligt {nip17}, så att meshet når hela världen så länge ni båda är uppkopplade. Stöd för {tor} finns på både iOS och Android, via {arti}, med {obfs4}-, {snowflake}- och {webtunnel}-bryggor för nät som blockerar Tor.",
   "home.about.optional.title": "Airhop har valfria funktioner som du kan slå på:",
@@ -119,7 +120,7 @@ const strings: Strings = {
     "Plånboksskärmen i Airhop-appen, med ett ecash-saldo som kan skickas via Bluetooth.",
   "home.showcase.identity.title": "Identitet",
   "home.showcase.identity.caption":
-    "Ingen registrering, inget telefonnummer, ingen e-post. Bara en nyckel som aldrig lämnar den här telefonen.",
+    "Ingen registrering, inget telefonnummer, ingen e-post. Bara en nyckel som bara finns på din telefon.",
   "home.showcase.identity.alt":
     "Profilskärmen i Airhop-appen, med en identitet som skapats på enheten utan konto.",
 
@@ -195,7 +196,7 @@ const strings: Strings = {
     "Chattar och plånbok följer med, sedan raderar den gamla telefonen sig själv.",
   "home.features.identity.panic.name": "Nödradering",
   "home.features.identity.panic.line":
-    "Varje nyckel och varje meddelande förstörda på några sekunder.",
+    "Varje nyckel och varje meddelande förstörda på under en sekund.",
 
   "home.features.networking.title": "Nätverk",
   "home.features.networking.summary": "Telefonerna är nätverket.",

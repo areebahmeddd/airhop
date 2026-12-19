@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "Imetiwa saini kwenye Nostr",
   "home.hero.option.apk": "Upakuaji wa moja kwa moja",
   "home.hero.option.soon": "Inakuja hivi karibuni",
+  "home.hero.option.relay": "Kituo cha kupitisha",
 
   "home.about.eyebrow": "Airhop ni nini",
   "home.about.title": "Programu nyingi hutegemea seva kuu.",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "Utambulisho wako ni jozi ya funguo za {ed25519} inayotengenezwa kwenye kifaa chako na kuhifadhiwa katika {ios_keychain} au {android_keystore}. Hakuna akaunti, hakuna usajili, wala kitu chochote kinachogusa seva, yaani programu ikifutwa haibaki chochote kinachokuelekea.",
   "home.about.body.crypto":
-    "Kila kipindi hutumia itifaki ya {noise} kwa uthibitishaji wa awali. Ujumbe wa moja kwa moja hutumia algoriti ya {ratchet}, yaani hata ufunguo ukivuja baadaye, hauwezi kufungua ujumbe uliokwisha tumwa. Ufutaji wa dharura huharibu funguo na ujumbe wote ndani ya sekunde chache.",
+    "Kila kipindi hutumia itifaki ya {noise} kwa uthibitishaji wa awali. Ujumbe wa moja kwa moja hutumia algoriti ya {ratchet}, yaani hata ufunguo ukivuja baadaye, hauwezi kufungua ujumbe uliokwisha tumwa. Ufutaji wa dharura huharibu funguo na ujumbe wote ndani ya chini ya sekunde moja.",
   "home.about.body.internet":
     "Wewe na mwenzako mkiwa nje ya masafa ya Bluetooth, vipeperushi vya {nostr} hufanya kazi kama daraja kupitia intaneti, vikitumia ujumbe wa moja kwa moja uliofungashwa kwa muundo wa {nip17}, hivyo mesh hufika dunia nzima kila mnapokuwa mtandaoni nyote wawili. Msaada wa {tor} upo kwenye iOS na Android, kupitia {arti}, na madaraja ya {obfs4}, {snowflake} na {webtunnel} kwa mitandao inayozuia Tor.",
   "home.about.optional.title": "Airhop ina vipengele vya hiari unavyoweza kuwasha:",
@@ -120,7 +121,7 @@ const strings: Strings = {
     "Skrini ya pochi ya programu ya Airhop, ikionyesha salio la ecash linaloweza kutumwa kupitia Bluetooth.",
   "home.showcase.identity.title": "Utambulisho",
   "home.showcase.identity.caption":
-    "Hakuna kujisajili, hakuna namba ya simu, hakuna barua pepe. Ni ufunguo tu usiotoka kamwe kwenye simu hii.",
+    "Hakuna kujisajili, hakuna namba ya simu, hakuna barua pepe. Ni ufunguo tu unaokaa kwenye simu yako pekee.",
   "home.showcase.identity.alt":
     "Skrini ya wasifu ya programu ya Airhop, ikionyesha utambulisho uliotengenezwa kwenye kifaa bila akaunti.",
 
@@ -199,7 +200,7 @@ const strings: Strings = {
   "home.features.identity.move.line": "Mazungumzo na pochi huhamia, kisha simu ya zamani hujifuta.",
   "home.features.identity.panic.name": "Ufutaji wa dharura",
   "home.features.identity.panic.line":
-    "Kila ufunguo na kila ujumbe huharibiwa ndani ya sekunde chache.",
+    "Kila ufunguo na kila ujumbe huharibiwa ndani ya chini ya sekunde moja.",
 
   "home.features.networking.title": "Mtandao",
   "home.features.networking.summary": "Simu ndizo mtandao.",

@@ -27,7 +27,7 @@ export const STORE_LINKS = {
   testFlight: "https://testflight.apple.com/join/airhop",
   playStore: "https://play.google.com/store/apps/details?id=org.onemindlabs.airhop",
   zapstore: "https://zapstore.dev/apps/org.onemindlabs.airhop",
-  npm: "https://npmjs.com/package/@areebahmeddd/airhop-cli",
+  npm: "https://npmjs.com/package/airhop-cli",
 } as const;
 
 export const REPO_LINKS = {

@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "在 Nostr 上签名",
   "home.hero.option.apk": "直接下载",
   "home.hero.option.soon": "即将推出",
+  "home.hero.option.relay": "中继节点",
 
   "home.about.eyebrow": "什么是 Airhop",
   "home.about.title": "大多数应用都依赖一台中心服务器。",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "你的身份是一对在本机生成的 {ed25519} 密钥，保存在 {ios_keychain} 或 {android_keystore} 中。没有账号，没有注册，也没有任何东西会接触服务器，也就是说删除应用后，不会留下任何指向你的线索。",
   "home.about.body.crypto":
-    "每个会话都使用 {noise} 协议完成经过认证的握手。实时私信使用 {ratchet} 算法，也就是说即使密钥日后泄露，也无法打开已发送的消息。紧急擦除会在数秒内销毁所有密钥和消息。",
+    "每个会话都使用 {noise} 协议完成经过认证的握手。实时私信使用 {ratchet} 算法，也就是说即使密钥日后泄露，也无法打开已发送的消息。紧急擦除会在一秒内销毁所有密钥和消息。",
   "home.about.body.internet":
     "当你和联系人都超出 Bluetooth 范围时，{nostr} 中继会充当互联网桥梁，使用 {nip17} 形式的礼物包装私信，因此只要你们双方都在线，网状网络就能延伸到全球。{tor} 支持在 iOS 和 Android 上均可用，通过 {arti} 实现，并为封锁 Tor 的网络提供 {obfs4}、{snowflake} 与 {webtunnel} 网桥。",
   "home.about.optional.title": "Airhop 提供了一些可以自行开启的功能：",
@@ -108,7 +109,7 @@ const strings: Strings = {
   "home.showcase.wallet.alt": "Airhop 应用的钱包界面，显示可通过 Bluetooth 发送的 ecash 余额。",
   "home.showcase.identity.title": "身份",
   "home.showcase.identity.caption":
-    "无需注册，无需手机号，无需邮箱。只有一把永远不离开这部手机的密钥。",
+    "无需注册，无需手机号，无需邮箱。只有一把仅存于你手机上的密钥。",
   "home.showcase.identity.alt": "Airhop 应用的个人资料界面，显示在设备上生成、无需账号的身份。",
 
   "home.how.eyebrow": "工作原理",
@@ -174,7 +175,7 @@ const strings: Strings = {
   "home.features.identity.move.name": "迁移到新手机",
   "home.features.identity.move.line": "聊天和钱包随之迁移，旧手机随后自行擦除。",
   "home.features.identity.panic.name": "紧急擦除",
-  "home.features.identity.panic.line": "所有密钥和消息在数秒内销毁。",
+  "home.features.identity.panic.line": "所有密钥和消息在一秒内销毁。",
 
   "home.features.networking.title": "组网",
   "home.features.networking.summary": "手机本身就是网络。",

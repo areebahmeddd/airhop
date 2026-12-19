@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "Firmado en Nostr",
   "home.hero.option.apk": "Descarga directa",
   "home.hero.option.soon": "Próximamente",
+  "home.hero.option.relay": "Nodo repetidor",
 
   "home.about.eyebrow": "Qué es Airhop",
   "home.about.title": "Casi todas las apps dependen de un servidor central.",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "Tu identidad es un par de claves {ed25519} generado en tu dispositivo y guardado en {ios_keychain} o {android_keystore}. No hay cuentas ni registros, y nada que toque ningún servidor, es decir, al eliminar la app no queda nada que apunte a ti.",
   "home.about.body.crypto":
-    "Cada sesión usa el protocolo {noise} para un handshake autenticado. Los mensajes directos en vivo usan el algoritmo {ratchet}, es decir, una clave filtrada más adelante no permite abrir los mensajes ya enviados. El borrado de pánico destruye todas las claves y mensajes en segundos.",
+    "Cada sesión usa el protocolo {noise} para un handshake autenticado. Los mensajes directos en vivo usan el algoritmo {ratchet}, es decir, una clave filtrada más adelante no permite abrir los mensajes ya enviados. El borrado de pánico destruye todas las claves y mensajes en menos de un segundo.",
   "home.about.body.internet":
     "Cuando tú y un contacto estáis fuera del alcance de Bluetooth, los relés de {nostr} sirven de puente por internet, usando mensajes directos envueltos con el formato {nip17}, así que la red mesh se extiende globalmente siempre que ambos estéis en línea. También hay soporte de {tor} en iOS y Android, mediante {arti}, con puentes {obfs4}, {snowflake} y {webtunnel} para las redes que bloquean Tor.",
   "home.about.optional.title": "Airhop tiene funciones opcionales que puedes activar:",
@@ -120,7 +121,7 @@ const strings: Strings = {
     "La pantalla de cartera de la app Airhop, con un saldo de ecash que se puede enviar por Bluetooth.",
   "home.showcase.identity.title": "Identidad",
   "home.showcase.identity.caption":
-    "Sin registro, sin número de teléfono, sin correo. Solo una clave que nunca sale de este teléfono.",
+    "Sin registro, sin número de teléfono, sin correo. Solo una clave que vive únicamente en tu teléfono.",
   "home.showcase.identity.alt":
     "La pantalla de perfil de la app Airhop, con una identidad generada en el dispositivo y sin cuenta.",
 
@@ -199,7 +200,8 @@ const strings: Strings = {
   "home.features.identity.move.line":
     "Chats y monedero se mudan, y el teléfono viejo se borra solo.",
   "home.features.identity.panic.name": "Borrado de pánico",
-  "home.features.identity.panic.line": "Todas las claves y mensajes destruidos en segundos.",
+  "home.features.identity.panic.line":
+    "Todas las claves y mensajes destruidos en menos de un segundo.",
 
   "home.features.networking.title": "Red",
   "home.features.networking.summary": "Los teléfonos son la red.",

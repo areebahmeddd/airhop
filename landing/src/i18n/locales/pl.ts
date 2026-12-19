@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "Podpisane w Nostr",
   "home.hero.option.apk": "Pobieranie bezpośrednie",
   "home.hero.option.soon": "Wkrótce",
+  "home.hero.option.relay": "Węzeł przekaźnikowy",
 
   "home.about.eyebrow": "Czym jest Airhop",
   "home.about.title": "Większość aplikacji zależy od centralnego serwera.",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "Twoja tożsamość to para kluczy {ed25519} generowana na twoim urządzeniu i przechowywana w {ios_keychain} albo {android_keystore}. Nie ma kont, rejestracji ani niczego, co dotyka serwera, czyli po usunięciu aplikacji nie zostaje nic, co prowadziłoby do ciebie.",
   "home.about.body.crypto":
-    "Każda sesja korzysta z protokołu {noise} do uwierzytelnionego uzgadniania. Wiadomości bezpośrednie na żywo korzystają z algorytmu {ratchet}, czyli klucz ujawniony później nie otworzy już wysłanych wiadomości. Awaryjne czyszczenie niszczy wszystkie klucze i wiadomości w kilka sekund.",
+    "Każda sesja korzysta z protokołu {noise} do uwierzytelnionego uzgadniania. Wiadomości bezpośrednie na żywo korzystają z algorytmu {ratchet}, czyli klucz ujawniony później nie otworzy już wysłanych wiadomości. Awaryjne czyszczenie niszczy wszystkie klucze i wiadomości w niecałą sekundę.",
   "home.about.body.internet":
     "Kiedy ty i twój kontakt jesteście poza zasięgiem Bluetootha, przekaźniki {nostr} służą jako most przez internet, z wiadomościami bezpośrednimi zapakowanymi w formacie {nip17}, więc sieć mesh sięga całego świata, kiedy oboje jesteście online. Obsługa {tor} jest dostępna na iOS i Androidzie, przez {arti}, z mostkami {obfs4}, {snowflake} i {webtunnel} dla sieci blokujących Tora.",
   "home.about.optional.title": "Airhop ma opcjonalne funkcje, które możesz włączyć:",
@@ -120,7 +121,7 @@ const strings: Strings = {
     "Ekran portfela aplikacji Airhop, pokazujący saldo ecash, które można wysłać przez Bluetooth.",
   "home.showcase.identity.title": "Tożsamość",
   "home.showcase.identity.caption":
-    "Bez rejestracji, bez numeru telefonu, bez e-maila. Tylko klucz, który nigdy nie opuszcza tego telefonu.",
+    "Bez rejestracji, bez numeru telefonu, bez e-maila. Tylko klucz, który istnieje wyłącznie na twoim telefonie.",
   "home.showcase.identity.alt":
     "Ekran profilu aplikacji Airhop, pokazujący tożsamość wygenerowaną na urządzeniu, bez konta.",
 
@@ -197,7 +198,8 @@ const strings: Strings = {
   "home.features.identity.move.name": "Przeniesienie na nowy telefon",
   "home.features.identity.move.line": "Czaty i portfel przechodzą, a stary telefon sam się czyści.",
   "home.features.identity.panic.name": "Awaryjne czyszczenie",
-  "home.features.identity.panic.line": "Każdy klucz i każda wiadomość zniszczone w kilka sekund.",
+  "home.features.identity.panic.line":
+    "Każdy klucz i każda wiadomość zniszczone w niecałą sekundę.",
 
   "home.features.networking.title": "Sieć",
   "home.features.networking.summary": "To telefony są siecią.",

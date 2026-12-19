@@ -55,6 +55,7 @@ const strings: Strings = {
   "home.hero.option.zapstore": "موقّع عبر Nostr",
   "home.hero.option.apk": "تنزيل مباشر",
   "home.hero.option.soon": "قريبًا",
+  "home.hero.option.relay": "عقدة ترحيل",
 
   "home.about.eyebrow": "ما هو Airhop",
   "home.about.title": "معظم التطبيقات تعتمد على خادم مركزي.",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "هويتك زوج مفاتيح {ed25519} يُنشأ على جهازك ويُحفظ في {ios_keychain} أو {android_keystore}. لا حسابات ولا تسجيل ولا شيء يمر بأي خادم، فحذف التطبيق لا يترك ما يدل عليك.",
   "home.about.body.crypto":
-    "كل جلسة تستخدم بروتوكول {noise} لمصافحة موثّقة. والرسائل المباشرة الحية تستخدم خوارزمية {ratchet}، أي أن تسرّب مفتاح لاحقًا لا يكفي لفتح الرسائل المرسلة سابقًا. والمسح الطارئ يتلف كل المفاتيح والرسائل في ثوانٍ.",
+    "كل جلسة تستخدم بروتوكول {noise} لمصافحة موثّقة. والرسائل المباشرة الحية تستخدم خوارزمية {ratchet}، أي أن تسرّب مفتاح لاحقًا لا يكفي لفتح الرسائل المرسلة سابقًا. والمسح الطارئ يتلف كل المفاتيح والرسائل في أقل من ثانية.",
   "home.about.body.internet":
     "حين تكون أنت وجهة اتصالك خارج نطاق Bluetooth، تعمل مُرحّلات {nostr} كجسر عبر الإنترنت، مستخدمةً رسائل مباشرة مغلّفة بصيغة {nip17}، فتمتد الشبكة المتشابكة عالميًا طالما كنتما متصلين. ودعم {tor} متاح على iOS و Android عبر {arti}، مع جسور {obfs4}، {snowflake} و {webtunnel} للشبكات التي تحجب Tor.",
   "home.about.optional.title": "في Airhop مزايا اختيارية يمكنك تفعيلها:",
@@ -115,7 +116,7 @@ const strings: Strings = {
     "شاشة المحفظة في تطبيق Airhop، وتعرض رصيد ecash يمكن إرساله عبر Bluetooth.",
   "home.showcase.identity.title": "الهوية",
   "home.showcase.identity.caption":
-    "بلا تسجيل ولا رقم هاتف ولا بريد. مجرد مفتاح لا يغادر هذا الهاتف أبدًا.",
+    "بلا تسجيل ولا رقم هاتف ولا بريد. مجرد مفتاح لا يوجد إلا على هاتفك.",
   "home.showcase.identity.alt":
     "شاشة الملف الشخصي في تطبيق Airhop، وتعرض هوية أُنشئت على الجهاز بلا حساب.",
 
@@ -184,7 +185,7 @@ const strings: Strings = {
   "home.features.identity.move.name": "النقل إلى هاتف جديد",
   "home.features.identity.move.line": "تنتقل المحادثات والمحفظة، ثم يمحو الهاتف القديم نفسه.",
   "home.features.identity.panic.name": "مسح طارئ",
-  "home.features.identity.panic.line": "كل مفتاح وكل رسالة يُتلفان في ثوانٍ.",
+  "home.features.identity.panic.line": "كل مفتاح وكل رسالة يُتلفان في أقل من ثانية.",
 
   "home.features.networking.title": "الشبكة",
   "home.features.networking.summary": "الهواتف نفسها هي الشبكة.",
