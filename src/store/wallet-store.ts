@@ -118,6 +118,8 @@ export interface StoredMint {
   addedAtMs: number;
   name?: string;
   description?: string;
+  // NUT-06: the mint says its ecash is not backed by real funds.
+  demo?: boolean;
   units?: string[];
   supportedNuts?: number[];
   // cashu-ts `keyChain.cache`, verbatim. Public keys only, so not secret, but

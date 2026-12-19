@@ -425,6 +425,7 @@ function persistMintSnapshot(
   let info: GetInfoResponse | undefined;
   let name: string | undefined;
   let description: string | undefined;
+  let demo: boolean | undefined;
   let supportedNuts: number[] | undefined;
   try {
     // The raw /v1/info response, which `loadMintFromCache` wants back.
@@ -434,6 +435,7 @@ function persistMintSnapshot(
       typeof info.description === "string"
         ? info.description.slice(0, 200)
         : undefined;
+    demo = info.demo === true;
     supportedNuts = Object.keys(info.nuts ?? {})
       .map((n) => Number.parseInt(n, 10))
       .filter((n) => Number.isFinite(n));
@@ -444,6 +446,7 @@ function persistMintSnapshot(
   store.addMint(mintUrl, {
     ...(name !== undefined ? { name } : {}),
     ...(description !== undefined ? { description } : {}),
+    ...(demo !== undefined ? { demo } : {}),
     ...(units !== undefined && units.length > 0
       ? { units }
       : { units: [unit] }),
@@ -743,8 +746,6 @@ export async function restoreFromRecoveryPhrase(params: {
             total: keysets.length,
           });
 
-          // Not `withKeyset`: it builds a wallet defaulting to sat, which cannot
-          // bind a keyset in another unit.
           const { proofs, lastCounterWithSignature } =
             await wallet.batchRestore(
               RESTORE_GAP_LIMIT,

@@ -443,6 +443,7 @@ export default function WalletScreen({
             url: a.mintUrl,
             name: mints[a.mintUrl]?.name,
             description: mints[a.mintUrl]?.description,
+            demo: mints[a.mintUrl]?.demo,
           }),
       ),
     [accounts, mints],
@@ -2200,6 +2201,7 @@ export default function WalletScreen({
                             url: account.mintUrl,
                             name: record?.name,
                             description: record?.description,
+                            demo: record?.demo,
                           }) && (
                             <View style={styles.testBadge}>
                               <UpperText style={styles.testBadgeText}>

@@ -736,9 +736,11 @@ export function selectProofsForAmount(
   return describe(covering);
 }
 
-// Test mints describe themselves as such, so no list to maintain; the hostname
-// is a backstop. Only adds a warning label, so deliberately permissive: a false
-// positive costs a badge, a false negative passes fake sats as real.
+// A mint that sets the NUT-06 `demo` flag is a test mint. The flag is optional
+// and many test mints never send it, so the words a test mint describes itself
+// with still count, and the hostname is a backstop. Only adds a warning label,
+// so deliberately permissive: a false positive costs a badge, a false negative
+// passes fake sats as real.
 const TEST_MINT_WORDS =
   /\b(testnut|fakes?wallet|tests?mint|testing|testnet|regtest|signet)\b/i;
 
@@ -746,7 +748,9 @@ export function isLikelyTestMint(mint: {
   url: string;
   name?: string;
   description?: string;
+  demo?: boolean;
 }): boolean {
+  if (mint.demo === true) return true;
   if (TEST_MINT_WORDS.test(`${mint.name ?? ""} ${mint.description ?? ""}`)) {
     return true;
   }

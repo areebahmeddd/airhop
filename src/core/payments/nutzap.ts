@@ -22,6 +22,7 @@
 
 import type { Proof, ProofLike } from "@cashu/cashu-ts";
 import { finalizeEvent, type Event } from "nostr-tools";
+import { validateRelayUrl } from "../nostr/geo-relay";
 import type { NostrClient } from "../nostr/nostr-client";
 
 export const KIND_NUTZAP = 9321;
@@ -163,7 +164,10 @@ export function parseNutzapInfo(event: Event): NutzapInfo | null {
         .map((unit) => unit.toLowerCase());
       if (units.length > 0) mintUnits[value] = units;
     } else if (name === "relay" && relays.length < MAX_RELAYS) {
-      if (/^wss?:\/\//i.test(value)) relays.push(value);
+      // Held to the bar any relay a peer names is: wss to a public host. A
+      // payee's list cannot point this phone at its own network.
+      const relay = validateRelayUrl(value);
+      if (relay !== null && !relays.includes(relay)) relays.push(relay);
     } else if (name === "pubkey" && p2pkPubkey === undefined) {
       p2pkPubkey = compressedLockKey(value);
     }

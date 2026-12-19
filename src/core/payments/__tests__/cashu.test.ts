@@ -685,6 +685,19 @@ describe("buildToken", () => {
 });
 
 describe("isLikelyTestMint", () => {
+  it("flags a mint that sets the NUT-06 demo flag, whatever its name", () => {
+    expect(
+      isLikelyTestMint({
+        url: "https://mint.example.com",
+        name: "Everyday Mint",
+        demo: true,
+      }),
+    ).toBe(true);
+    expect(
+      isLikelyTestMint({ url: "https://mint.example.com", demo: false }),
+    ).toBe(false);
+  });
+
   it("flags a mint that describes itself as one", () => {
     expect(
       isLikelyTestMint({
