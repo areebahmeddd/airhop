@@ -64,7 +64,7 @@ signature     64 bytes   only with SIGNED (Ed25519)
 **Padding** means two different things ([PROTOCOLS section 2.1](../../docs/spec/PROTOCOLS.md#21-padding-two-different-rules)):
 
 - The **signing preimage** is padded for every type, always, by the signing rule (`signingBlockSize`: 256, 512, 1024 or 2048 with 16 bytes of headroom), which bitchat signs over.
-- The **outbound frame** is PKCS#7-padded only where ciphertext length leaks plaintext length: `NOISE_ENCRYPTED`, `NOISE_HANDSHAKE` and `CHANNEL_ENC` (`padsBLEFrame`), by the wire rule (`optimalBlockSize`: the next multiple of 256 up to 2048), as bitchat pads. Decoders accept either form. Never swap the two rules.
+- The **outbound frame** is PKCS#7-padded only where ciphertext length leaks plaintext length: `NOISE_ENCRYPTED`, `NOISE_HANDSHAKE` and `CHANNEL_ENC` (`padsBLEFrame`), by the wire rule (`optimalBlockSize`: the next multiple of 256 up to 2048). Decoders accept either form. Never swap the two rules.
 
 ## Signing and Packet ID
 
@@ -158,7 +158,7 @@ The plaintext of `NOISE_ENCRYPTED` is `[type u8][body]` (`NoisePayloadType`). bi
 
 - A `NOISE_ENCRYPTED` packet is unsigned, so a DM over the mesh is deniable (courier mail and internet DMs are not: a courier deposit and a gift wrap's seal are signed; the `0x57` prekey batch inside is signed and names its recipient, so it shows two phones exchanged keys, never what they said); a signature arriving on one (bitchat signs a DM it source-routes) is ignored.
 - `GROUP_KEY_UPDATE` (`0x07`) also carries a group key-sync request, told apart from a state by its `"BCKS1\0"` magic (`group-key-sync.ts`).
-- `PRIVATE_MESSAGE` fields have one-byte lengths, so message ID and content are each capped at 255 UTF-8 bytes, as in bitchat. The one exception is a remote media marker over Nostr, which goes as extended content (`0x02`, a two-byte length), as bitchat sends it. To a peer proven by bit 26, the disappearing timer TLVs `0x50`/`0x51` follow the content.
+- `PRIVATE_MESSAGE` fields have one-byte lengths, so message ID and content are each capped at 255 UTF-8 bytes. The one exception is a remote media marker over Nostr, which goes as extended content (`0x02`, a two-byte length), as bitchat sends it. To a peer proven by bit 26, the disappearing timer TLVs `0x50`/`0x51` follow the content.
 - A DM attachment goes only sealed as `0x20`, and only to a peer that proved capability bit 8 inside its `0x21`. The cleartext directed `FILE_TRANSFER` is still received, never sent.
 - A sealed photo or voice note is keyed by `privateMediaStableID` (`media-<32 hex>`, from sender, recipient and an `img_<UUID>.jpg` or `voice_<UUID>.m4a` name), and the receiver answers with a `DELIVERED` naming it.
 - A sealed Airhop video note or clip (`note_<UUID>.mp4`, `clip_<UUID>.mp4`) is keyed by `privateVideoStableID` instead: the same shape under Airhop's own domain, `airhop-private-video-message-v1`. bitchat has no video ID and ignores the `DELIVERED`. Never widen it to bitchat's `clip_<8 hex>` names.

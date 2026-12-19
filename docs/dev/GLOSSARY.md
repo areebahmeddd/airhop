@@ -46,7 +46,7 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 **[BLE (Bluetooth Low Energy)](https://en.wikipedia.org/wiki/Bluetooth_Low_Energy)**: Low-power, short-range Bluetooth, and Airhop's primary offline transport. Every phone is a GATT Central and a GATT Peripheral at once.
 
-**[DEFLATE (raw)](https://datatracker.ietf.org/doc/html/rfc1951)**: Lossless compression applied to packet payloads so more fits in a BLE write. Airhop uses pako's `deflateRaw` and a raw `Inflate` stream, matching bitchat's headerless zlib stream.
+**[DEFLATE (raw)](https://datatracker.ietf.org/doc/html/rfc1951)**: Lossless compression applied to packet payloads so more fits in a BLE write. Airhop uses pako's `deflateRaw` and a raw `Inflate` stream, with no zlib header.
 
 **[GATT (Generic Attribute Profile)](https://www.bluetooth.com/specifications/specs/)**: The client-server protocol on top of BLE. A Central scans and connects; a Peripheral advertises and accepts connections. Running both roles on one phone is what makes a mesh.
 
@@ -78,7 +78,7 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 **[NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md)**: Relay-managed groups. Not used, because it puts membership enforcement on a relay ([ARCHITECTURE.md section 7](../spec/ARCHITECTURE.md#nip-29-was-not-used)).
 
-**[NIP-44](https://github.com/nostr-protocol/nips/blob/master/44.md)**: Nostr's versioned encryption standard: ChaCha20 with an HMAC-SHA256 tag. Airhop answers standard Nostr apps in it, and bitchat peers in bitchat's legacy variant, byte for byte, which uses XChaCha20-Poly1305 instead.
+**[NIP-44](https://github.com/nostr-protocol/nips/blob/master/44.md)**: Nostr's versioned encryption standard: ChaCha20 with an HMAC-SHA256 tag. Airhop answers standard Nostr apps in it, and bitchat peers in bitchat's own variant, byte for byte, which uses XChaCha20-Poly1305 instead.
 
 **[NIP-61](https://github.com/nostr-protocol/nips/blob/master/61.md)**: Nutzaps: Cashu ecash sent in a Nostr event, locked to the recipient's key.
 

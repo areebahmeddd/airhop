@@ -113,7 +113,7 @@ Every BLE packet is a compact big-endian binary structure:
 - **Version 2** packets may carry an explicit **source route**: a hop count and that many 8-byte peer IDs.
 - **Signatures** (Ed25519) cover the packet re-encoded with TTL 0 and `IS_RSR` clear, so relays can change both without invalidating them.
 - Only Noise packets (`noiseHandshake`, `noiseEncrypted`) are **padded** on the air, so a ciphertext's length does not reveal its plaintext's. They are padded with PKCS#7 to the smallest multiple of 256 bytes up to 2,048, with no headroom. Every other type goes out at its natural size.
-- The **signing preimage** is padded by a different rule from the wire: to 256, 512, 1,024 or 2,048 bytes with 16 bytes of headroom. bitchat also accepts a signature over the 256-byte stride, which two of its own earlier releases signed.
+- The **signing preimage** is padded by a different rule from the wire: to 256, 512, 1,024 or 2,048 bytes with 16 bytes of headroom. bitchat also accepts a signature over the 256-byte stride.
 - **Raw [DEFLATE](https://datatracker.ietf.org/doc/html/rfc1951) compression** (`COMPRESSION_ZLIB`) is applied to a payload of 100 bytes or more unless it looks already compressed or encrypted. A compressed payload is preceded by its original size.
 - **Receivers cap each packet's decoded payload by type**, compressed or not: about 1.13 MiB for `fileTransfer` and `noiseEncrypted`, 128 KiB for messages and groups, 64 KiB for courier and carrier envelopes, 8 KiB for `requestSync`, 1,280 bytes for a fragment and 4 KiB for other control types. A declared expansion above 1032:1 is rejected, or above 32:1 for `fileTransfer` and `noiseEncrypted`, and the encoder leaves those types uncompressed rather than exceed it.
 

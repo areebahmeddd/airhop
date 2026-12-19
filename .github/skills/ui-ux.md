@@ -129,7 +129,7 @@ An alert demands a tap for news nobody needs to acknowledge. Use `Toast` or an i
 
 ## Motion and Haptics
 
-Durations come from `Duration`, so a list reorder, a sheet dismissal and a toast fade read as one app moving. Reanimated defaults to `ReduceMotion.System` and needs no second gate; anything on `Animated` does, via `useReducedMotion()` from `src/ui/hooks/use-reduced-motion.ts`.
+Durations come from `Duration`, so a list reorder, a sheet dismissal and a toast fade read as one app moving. Reanimated defaults to `ReduceMotion.System` and needs no second gate; anything on `Animated` does, via `useReducedMotion()` from `src/ui/hooks/use-reduced-motion.ts`. `AppModal` already turns a sliding Modal into a fade.
 
 Haptics come from `@platform/haptics` by name, never `expo-haptics` directly. This is lint-enforced. A gesture threshold that changes the outcome earns a tick, because a threshold is otherwise invisible: the scrim fades continuously and says nothing about where the line is.
 

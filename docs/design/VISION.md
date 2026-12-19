@@ -81,7 +81,7 @@ What each feature is for, and when someone would reach for it.
 ### Internet
 
 - Nostr bridging. Picks up where Bluetooth range ends, without a server we own.
-- Photos and voice notes over the internet. One for someone out of range, or a voice note to a group, is encrypted on the phone and left on a public media server, as bitchat sends it. Only the people in the conversation get the key.
+- Photos and voice notes over the internet. One for someone out of range, or a voice note to a group, is encrypted on the phone and left on a public media server. Only the people in the conversation get the key.
 - Geo-relay discovery. Location channels pick relays near that place, so people in one city converge on the same ones.
 - Mesh bridge. Joins your local `#bluetooth` room to another crowd too far away to reach by radio.
 - Internet gateway. Off by default. Turn it on and your phone carries public location traffic for nearby people who have no connection of their own.

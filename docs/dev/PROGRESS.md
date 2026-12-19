@@ -142,7 +142,7 @@ What exists, grouped by the milestone that opened each area; later work in an ar
 
 ### v0.9.6: Cashu Wallet
 
-- [x] Cashu tokens: detection (identical to bitchat's), decoding, NUT-12 DLEQ verification against cached keysets, fee-aware proof selection
+- [x] Cashu tokens: detection, decoding, NUT-12 DLEQ verification against cached keysets, fee-aware proof selection
 - [x] NIP-61 kind 9321 / 10019 construction and parsing
 - [x] BIP-39 recovery phrase, kept in the keychain
 - [x] Wallet store: AES-256 encrypted proofs, per (mint, unit) accounts, reserved bucket, history, NUT-13 counters
