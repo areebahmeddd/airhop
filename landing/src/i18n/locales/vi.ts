@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Chân trang",
   "footer.tagline": "Liên lạc mesh riêng tư",
-  "footer.credit": "© Được làm với {heart} bởi {author}",
   "footer.group.download": "Tải về",
   "footer.group.resources": "Tài nguyên",
   "footer.group.social": "Mạng xã hội",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Điều khoản dịch vụ",
   "footer.link.privacy": "Chính sách quyền riêng tư",
   "footer.link.license": "Giấy phép dự án",
+  "footer.credit": "© Được làm với {heart} bởi {author}",
 
-  "settings.theme.group": "Bảng màu",
-  "settings.theme.light": "Giao diện sáng",
-  "settings.theme.dark": "Giao diện tối",
   "settings.language.label": "Ngôn ngữ",
   "settings.language.suggestion": "Xem trang này bằng tiếng Việt",
   "settings.language.dismiss": "Đóng",
+  "settings.theme.group": "Bảng màu",
+  "settings.theme.light": "Giao diện sáng",
+  "settings.theme.dark": "Giao diện tối",
 
   "home.hero.release": "Bản phát hành mới nhất",
   "home.hero.title": "Nhắn tin hoạt động không cần internet.",
@@ -49,13 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "không tài khoản",
   "home.hero.body.no_tracking": "không theo dõi",
   "home.hero.download": "Tải ứng dụng",
-  "home.hero.badges": "Giấy phép MIT · Miễn phí và mã nguồn mở · Tương thích bitchat",
   "home.hero.group.mobile": "Di động",
   "home.hero.group.other": "Khác",
   "home.hero.option.zapstore": "Được ký trên Nostr",
   "home.hero.option.apk": "Tải trực tiếp",
   "home.hero.option.soon": "Sắp có",
   "home.hero.option.relay": "Nút chuyển tiếp",
+  "home.hero.badges": "Giấy phép MIT · Miễn phí và mã nguồn mở · Tương thích bitchat",
 
   "home.about.eyebrow": "Airhop là gì",
   "home.about.title": "Hầu hết ứng dụng đều phụ thuộc vào một máy chủ trung tâm.",
@@ -161,24 +161,24 @@ const strings: Strings = {
     "Mọi thứ một ứng dụng nhắn tin có, với hạ tầng phía sau bằng không.",
   "home.features.messaging.dms.name": "Tin nhắn riêng",
   "home.features.messaging.dms.line": "Mã hóa đầu cuối, có báo đã gửi và đã đọc.",
-  "home.features.messaging.location.name": "Kênh theo vị trí",
-  "home.features.messaging.location.line":
-    "Các phòng gắn với một nơi, từ một dãy phố tới cả một vùng.",
   "home.features.messaging.groups.name": "Kênh và nhóm riêng",
   "home.features.messaging.groups.line":
     "Liên kết mời vào phòng, hoặc một danh sách có chữ ký tối đa 64 người.",
+  "home.features.messaging.location.name": "Kênh theo vị trí",
+  "home.features.messaging.location.line":
+    "Các phòng gắn với một nơi, từ một dãy phố tới cả một vùng.",
   "home.features.messaging.board.name": "Bảng tin",
   "home.features.messaging.board.line": "Thông báo ghim vào một khu vực tối đa bảy ngày.",
+  "home.features.messaging.files.name": "Ảnh, video và tệp",
+  "home.features.messaging.files.line": "Mọi định dạng, tối đa 1 MiB, không cần sóng.",
+  "home.features.messaging.notes.name": "Tin nhắn thoại",
+  "home.features.messaging.notes.line": "Âm thanh đã ghi, nhanh hơn gõ chỉ đường.",
   "home.features.messaging.voice.name": "Thoại và video trực tiếp",
   "home.features.messaging.voice.line":
     "Giữ micro để nói, hoặc phát trực tiếp bằng camera, tới bất kỳ ai trong tầm.",
   "home.features.messaging.ring.name": "Gọi chuông",
   "home.features.messaging.ring.line":
     "Làm điện thoại của một liên hệ ở gần đổ chuông để họ xem tin nhắn.",
-  "home.features.messaging.notes.name": "Tin nhắn thoại",
-  "home.features.messaging.notes.line": "Âm thanh đã ghi, nhanh hơn gõ chỉ đường.",
-  "home.features.messaging.files.name": "Ảnh, video và tệp",
-  "home.features.messaging.files.line": "Mọi định dạng, tối đa 1 MiB, không cần sóng.",
   "home.features.messaging.forward.name": "Lưu và chuyển tiếp",
   "home.features.messaging.forward.line":
     "Được niêm phong và mang theo bởi một điện thoại ở gần cho tới khi đến nơi.",
@@ -204,16 +204,16 @@ const strings: Strings = {
   "home.features.networking.mesh.name": "Mạng mesh Bluetooth",
   "home.features.networking.mesh.line":
     "Không internet, không router, trên những điện thoại mọi người đã có.",
+  "home.features.networking.hops.name": "Chuyển tiếp nhiều chặng",
+  "home.features.networking.hops.line": "Mỗi điện thoại chuyển tin đi tiếp, tối đa bảy chặng.",
+  "home.features.networking.wifi.name": "Đường nhanh Wi-Fi",
+  "home.features.networking.wifi.line": "Truyền nhanh hơn giữa hai máy Android hoặc hai iPhone.",
   "home.features.networking.lan.name": "Mạng cục bộ",
   "home.features.networking.lan.line":
     "Wi-Fi chung hoặc điểm phát sóng, iPhone và Android cùng nhau.",
-  "home.features.networking.hops.name": "Chuyển tiếp nhiều chặng",
-  "home.features.networking.hops.line": "Mỗi điện thoại chuyển tin đi tiếp, tối đa bảy chặng.",
   "home.features.networking.bridge.name": "Cầu mesh",
   "home.features.networking.bridge.line":
     "Nối cuộc trò chuyện công khai của bạn với một nhóm ngoài tầm qua internet.",
-  "home.features.networking.wifi.name": "Đường nhanh Wi-Fi",
-  "home.features.networking.wifi.line": "Truyền nhanh hơn giữa hai máy Android hoặc hai iPhone.",
   "home.features.networking.bitchat.name": "Tương thích bitchat",
   "home.features.networking.bitchat.line":
     "Cả hai ứng dụng vào cùng một mạng mesh mà không cần thiết lập.",

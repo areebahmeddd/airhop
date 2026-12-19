@@ -215,6 +215,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "ออกจาก {name} หรือไม่ คุณจะหยุดรับข้อความของช่องนี้ และประวัติของมันจะถูกลบออกจากเครื่องนี้",
   "chat.channels.more_options": "ตัวเลือกเพิ่มเติมสำหรับ {name}",
+  "chat.channels.row_hint": "แตะสองครั้งค้างไว้เพื่อดูตัวเลือกเพิ่มเติม",
   "chat.channels.teleported_tag": "{level}  ·  เทเลพอร์ต",
 
   // ---- Chats: direct message list ----
@@ -227,16 +228,12 @@ export const strings: Strings = {
     "การกระทำนี้จะนำบทสนทนาออกจากรายการของคุณและลบข้อความของมัน ผู้ติดต่อจะยังอยู่ และข้อความใหม่จากพวกเขาจะเริ่มแชทใหม่",
   "chat.dm.in_range": "อยู่ในระยะ",
   "chat.dm.row_hint": "แตะสองครั้งค้างไว้เพื่อดูตัวเลือกเพิ่มเติม",
-  "chat.channels.row_hint": "แตะสองครั้งค้างไว้เพื่อดูตัวเลือกเพิ่มเติม",
-  "chat.draft_preview": "ฉบับร่าง: {draft}",
   "chat.dm.none": "ไม่มีข้อความโดยตรง",
   "chat.dm.none_desc": "ไปที่แท็บเมชแล้วแตะเพียร์เพื่อเริ่ม DM ที่เข้ารหัส",
   "chat.dm.contact_info": "ข้อมูลผู้ติดต่อ",
   "chat.group.info": "ข้อมูลกลุ่ม",
   "chat.dm.pin": "ปักหมุดแชท",
   "chat.dm.unpin": "เลิกปักหมุดแชท",
-  "chat.pin_limit": "ปักหมุดแชทได้สูงสุด {max} รายการ",
-  "chat.pin_limit_body": "เลิกปักหมุดสักรายการเพื่อเพิ่มที่ว่าง",
   "chat.dm.mute": "ปิดเสียงแชท",
   "chat.dm.unmute": "เปิดเสียงแชท",
   "chat.dm.clear_body": "ลบข้อความทั้งหมดกับ {name} หรือไม่ การกระทำนี้ย้อนกลับไม่ได้",
@@ -258,6 +255,7 @@ export const strings: Strings = {
   "chat.more": "เพิ่มเติม",
   "chat.no_messages": "ยังไม่มีข้อความ",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "ฉบับร่าง: {draft}",
   "chat.presence.nearby_none": "ไม่มีใครอยู่ใกล้",
   "chat.presence.active_none": "ไม่มีใครใช้งานอยู่",
   "chat.you": "คุณ",
@@ -265,6 +263,8 @@ export const strings: Strings = {
   "chat.a11y.group": "กลุ่ม {name}",
   "chat.a11y.muted": "ปิดเสียงอยู่",
   "chat.a11y.pinned": "ปักหมุดอยู่",
+  "chat.pin_limit": "ปักหมุดแชทได้สูงสุด {max} รายการ",
+  "chat.pin_limit_body": "เลิกปักหมุดสักรายการเพื่อเพิ่มที่ว่าง",
 
   // ---- Chats: start something new ----
   "chat.new.title": "เริ่มสิ่งใหม่",
@@ -486,7 +486,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "ข้ามไปยังข้อความล่าสุด",
   "chat.thread.nostr_key": "กุญแจสาธารณะ Nostr",
   "chat.thread.in_range": "อยู่ในระยะ",
-  "chat.voice.not_recorded": "ข้อความเสียงไม่ได้ถูกบันทึก",
   "chat.thread.message": "ข้อความ",
   "chat.thread.message_placeholder": "ข้อความ…",
   "chat.thread.length_full": "ข้อความเต็มแล้ว",
@@ -572,9 +571,14 @@ export const strings: Strings = {
   "chat.info.sending": "กำลังส่ง…",
   "chat.info.failed": "ส่งไม่สำเร็จ",
   "chat.info.courier": "มีเพื่อนช่วยขนไป",
+  "chat.info.courier_desc": "ส่งมอบให้เมชเพื่อพยายามนำส่งอย่างดีที่สุด",
   "chat.info.sent": "ส่งแล้ว",
   "chat.info.queued": "รอส่ง",
+  "chat.info.queued_desc": "เก็บไว้บนโทรศัพท์เครื่องนี้จนกว่าจะมีเส้นทางไปถึงพวกเขา",
   "chat.info.waiting": "กำลังรอ…",
+  "chat.info.reclaimed": "เรียกคืนแล้ว",
+  "chat.info.reclaimed_desc":
+    "คุณนำการชำระเงินนี้กลับเข้ากระเป๋าเงินของคุณแล้ว มันจึงจะไม่ถูกส่งไป",
   "chat.action.info": "ข้อมูลข้อความ",
   "chat.action.save_photos": "บันทึกลงรูปภาพ",
   "chat.action.save_copy": "บันทึกสำเนา",
@@ -616,48 +620,6 @@ export const strings: Strings = {
   "chat.attach.live": "ไลฟ์สด",
   "chat.attach.live_desc": "ถ่ายทอดกล้องของคุณให้คนใกล้ ๆ",
   "chat.attach.title": "แนบ",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "แชร์ตำแหน่งแล้ว",
-  "chat.location.received_summary": "แชร์ตำแหน่งของพวกเขา",
-  "chat.location.title": "ตำแหน่ง",
-  "chat.location.away": "{distance} {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "เปิดในแอปแผนที่",
-  "chat.location.no_forward": "ตำแหน่งไม่ถูกส่งต่อ",
-  "chat.location.no_forward_body":
-    "ตำแหน่งถูกส่งให้คนเดียว หากคุณอยากให้คนอื่นมีตำแหน่งด้วย ให้แชร์ตำแหน่งของคุณเองแทน",
-  "chat.location.no_fix": "อนุญาตตำแหน่งเพื่อดูว่าจุดนี้อยู่ห่างแค่ไหน",
-  "chat.location.send_title": "ส่งตำแหน่งของคุณ",
-  "chat.location.send_body":
-    "{name} จะเห็นจุดเดียว คือที่ที่คุณอยู่ตอนนี้ มันไม่ได้อัปเดตต่อเนื่อง",
-  "chat.location.send": "ส่งตำแหน่ง",
-  "chat.location.finding": "กำลังค้นหาตำแหน่งของคุณ…",
-  "chat.location.no_location": "ไม่ได้รับตำแหน่งของคุณ",
-  "chat.location.no_location_body":
-    "อนุญาตการเข้าถึงตำแหน่งและตรวจสอบว่าเปิดบริการตำแหน่งอยู่ แล้วลองอีกครั้ง",
-  "chat.location.not_delivered": "ส่งตำแหน่งของคุณไม่สำเร็จ",
-  "chat.location.not_delivered_body":
-    "ตำแหน่งมีค่าควรส่งก็ต่อเมื่อยังเป็นปัจจุบัน จึงไม่ถูกเก็บเข้าคิวไว้ส่งภายหลัง ลองอีกครั้งเมื่อติดต่อ {name} ได้",
-  "chat.location.direction.n": "ทิศเหนือ",
-  "chat.location.direction.ne": "ทิศตะวันออกเฉียงเหนือ",
-  "chat.location.direction.e": "ทิศตะวันออก",
-  "chat.location.direction.se": "ทิศตะวันออกเฉียงใต้",
-  "chat.location.direction.s": "ทิศใต้",
-  "chat.location.direction.sw": "ทิศตะวันตกเฉียงใต้",
-  "chat.location.direction.w": "ทิศตะวันตก",
-  "chat.location.direction.nw": "ทิศตะวันตกเฉียงเหนือ",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "โทรเรียกแล้ว",
-  "chat.ring.received_summary": "โทรเรียกคุณ",
-  "chat.ring.alert.title": "{sender} กำลังโทรเรียกคุณ",
-  "chat.ring.alert.body": "ตรวจสอบข้อความของคุณ",
-  "chat.ring.alert.open": "เปิด",
-  "chat.ring.alert.snooze": "เลื่อนออกไป 1 ชั่วโมง",
-  "chat.ring.sent_snoozed": "โทรเรียกแล้ว · เลื่อนไว้",
-  "chat.ring.sent_too_soon": "โทรเรียกแล้ว · เร็วเกินไป",
-  "chat.ring.sent_not_allowed": "โทรเรียกแล้ว · ไม่ได้รับอนุญาต",
   "chat.attach.send_anyway": "ส่งเลย",
   "chat.attach.bitchat_unopenable": "พวกเขาอาจเปิดสิ่งนี้ไม่ได้",
   "chat.attach.bitchat_unopenable_body":
@@ -732,6 +694,48 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "ช่องตำแหน่งเข้าถึงผู้คนผ่านอินเทอร์เน็ต ส่วนรูปภาพ ไฟล์ และข้อความเสียงเดินทางผ่านบลูทูธ จึงไม่มีทางไปถึงได้เลย",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "แชร์ตำแหน่งแล้ว",
+  "chat.location.received_summary": "แชร์ตำแหน่งของพวกเขา",
+  "chat.location.title": "ตำแหน่ง",
+  "chat.location.away": "{distance} {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "เปิดในแอปแผนที่",
+  "chat.location.no_forward": "ตำแหน่งไม่ถูกส่งต่อ",
+  "chat.location.no_forward_body":
+    "ตำแหน่งถูกส่งให้คนเดียว หากคุณอยากให้คนอื่นมีตำแหน่งด้วย ให้แชร์ตำแหน่งของคุณเองแทน",
+  "chat.location.no_fix": "อนุญาตตำแหน่งเพื่อดูว่าจุดนี้อยู่ห่างแค่ไหน",
+  "chat.location.send_title": "ส่งตำแหน่งของคุณ",
+  "chat.location.send_body":
+    "{name} จะเห็นจุดเดียว คือที่ที่คุณอยู่ตอนนี้ มันไม่ได้อัปเดตต่อเนื่อง",
+  "chat.location.send": "ส่งตำแหน่ง",
+  "chat.location.finding": "กำลังค้นหาตำแหน่งของคุณ…",
+  "chat.location.no_location": "ไม่ได้รับตำแหน่งของคุณ",
+  "chat.location.no_location_body":
+    "อนุญาตการเข้าถึงตำแหน่งและตรวจสอบว่าเปิดบริการตำแหน่งอยู่ แล้วลองอีกครั้ง",
+  "chat.location.not_delivered": "ส่งตำแหน่งของคุณไม่สำเร็จ",
+  "chat.location.not_delivered_body":
+    "ตำแหน่งมีค่าควรส่งก็ต่อเมื่อยังเป็นปัจจุบัน จึงไม่ถูกเก็บเข้าคิวไว้ส่งภายหลัง ลองอีกครั้งเมื่อติดต่อ {name} ได้",
+  "chat.location.direction.n": "ทิศเหนือ",
+  "chat.location.direction.ne": "ทิศตะวันออกเฉียงเหนือ",
+  "chat.location.direction.e": "ทิศตะวันออก",
+  "chat.location.direction.se": "ทิศตะวันออกเฉียงใต้",
+  "chat.location.direction.s": "ทิศใต้",
+  "chat.location.direction.sw": "ทิศตะวันตกเฉียงใต้",
+  "chat.location.direction.w": "ทิศตะวันตก",
+  "chat.location.direction.nw": "ทิศตะวันตกเฉียงเหนือ",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "โทรเรียกแล้ว",
+  "chat.ring.received_summary": "โทรเรียกคุณ",
+  "chat.ring.alert.title": "{sender} กำลังโทรเรียกคุณ",
+  "chat.ring.alert.body": "ตรวจสอบข้อความของคุณ",
+  "chat.ring.alert.open": "เปิด",
+  "chat.ring.alert.snooze": "เลื่อนออกไป 1 ชั่วโมง",
+  "chat.ring.sent_snoozed": "โทรเรียกแล้ว · เลื่อนไว้",
+  "chat.ring.sent_too_soon": "โทรเรียกแล้ว · เร็วเกินไป",
+  "chat.ring.sent_not_allowed": "โทรเรียกแล้ว · ไม่ได้รับอนุญาต",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "ใช้ข้อความเสียงไม่ได้ที่นี่",
   "chat.voice.hold_live": "กดค้างเพื่อพูดสด",
@@ -743,6 +747,7 @@ export const strings: Strings = {
   "chat.voice.limit_reached": "ถึงขีดจำกัดสองนาทีแล้ว ปล่อยเพื่อส่ง",
   "chat.voice.limit_sent": "ถึงขีดจำกัดสองนาทีแล้ว ส่งข้อความเสียงไปแล้ว",
   "chat.voice.stop_send": "หยุดบันทึกแล้วส่ง",
+  "chat.voice.not_recorded": "ข้อความเสียงไม่ได้ถูกบันทึก",
   "chat.video_note.hold": "กดค้างเพื่ออัดโน้ตวิดีโอ",
   "chat.video_note.a11y_toggle": "แตะสองครั้งเพื่อเริ่มหรือหยุดการอัด",
   "chat.video_note.not_recorded": "อัดโน้ตวิดีโอไม่สำเร็จ",
@@ -821,11 +826,6 @@ export const strings: Strings = {
     "ทุกอย่างในโทเคนนี้อยู่ในกระเป๋าเงินของคุณแล้ว จึงไม่มีอะไรถูกเพิ่ม",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc": "ส่งมอบให้เมชเพื่อพยายามนำส่งอย่างดีที่สุด",
-  "chat.info.queued_desc": "เก็บไว้บนโทรศัพท์เครื่องนี้จนกว่าจะมีเส้นทางไปถึงพวกเขา",
-  "chat.info.reclaimed": "เรียกคืนแล้ว",
-  "chat.info.reclaimed_desc":
-    "คุณนำการชำระเงินนี้กลับเข้ากระเป๋าเงินของคุณแล้ว มันจึงจะไม่ถูกส่งไป",
   "chat.info.about": "เกี่ยวกับ",
   "chat.info.group_desc":
     "กลุ่มส่วนตัว มีเพียงสมาชิกเท่านั้นที่อ่านได้ ทั้งผ่านบลูทูธและอินเทอร์เน็ต",
@@ -1832,64 +1832,12 @@ export const strings: Strings = {
   "settings.section.network": "เครือข่ายและรีเลย์",
   "settings.section.network_desc":
     "การใช้อินเทอร์เน็ตสำรอง รีเลย์ Nostr ความเข้ากันได้กับ bitchat",
+  "settings.section.storage": "ที่จัดเก็บและข้อมูล",
+  "settings.section.storage_desc": "การใช้งานและแคช",
   "settings.section.permissions": "สิทธิ์",
   "settings.section.permissions_desc": "บลูทูธ ตำแหน่ง การแจ้งเตือน กล้อง ไมโครโฟน",
-  "settings.section.storage": "ที่จัดเก็บและข้อมูล",
   "settings.section.diagnostics": "การวินิจฉัย",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "ช่องทางรับส่ง",
-  "settings.group.internet": "อินเทอร์เน็ต",
-  "settings.group.nearby": "ใกล้เคียง",
-  "settings.group.sync": "ซิงค์",
-  "settings.group.messages": "ข้อความ",
-  "settings.group.local": "ภายใน",
-  "settings.group.media": "สื่อ",
-  "settings.group.reset": "รีเซ็ต",
-  "settings.group.always_on": "เปิดอยู่เสมอ",
-  "settings.group.notifications": "การแจ้งเตือน",
-  "settings.group.lock": "ล็อกแอป",
-  "settings.group.blocked": "ถูกบล็อก",
-  "settings.group.theme": "ธีม",
-  "settings.group.font": "แบบอักษร",
-  "settings.group.language": "ภาษา",
   "settings.section.diagnostics_desc": "สถานะการเชื่อมต่อและอุปกรณ์ใกล้เคียง",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "ลิงก์บลูทูธ",
-  "settings.diag.ble_links_desc": "อุปกรณ์ที่โทรศัพท์เครื่องนี้เชื่อมต่ออยู่โดยตรง",
-  "settings.diag.lan": "เครือข่ายท้องถิ่น",
-  "settings.diag.lan_desc": "โทรศัพท์บนเครือข่าย Wi-Fi เดียวกัน",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "จากโทรศัพท์ถึงโทรศัพท์ โดยไม่ต้องใช้เราเตอร์",
-  "settings.diag.wifi_active": "กำลังทำงาน",
-  "settings.diag.wifi_unsupported": "ไม่รองรับบนเครื่องนี้",
-  "settings.diag.wifi_permission": "ถูกบล็อกด้วยสิทธิ์",
-  "settings.diag.wifi_unavailable": "ใช้ไม่ได้ในขณะนี้",
-  "settings.diag.wifi_unpaired": "ยังไม่ได้จับคู่",
-  "settings.diag.wifi_unknown": "กำลังรอวิทยุ",
-  "settings.diag.relays": "รีเลย์ Nostr",
-  "settings.diag.relays_desc": "ใช้สำหรับช่องตำแหน่งและการเข้าถึงผ่านอินเทอร์เน็ต",
-  "settings.diag.connected": "เชื่อมต่อแล้ว",
-  "settings.diag.disconnected": "ไม่ได้เชื่อมต่อ",
-  "settings.diag.peer_direct": "ลิงก์โดยตรง",
-  "settings.diag.peer_relayed": "ได้ยินผ่านอุปกรณ์อื่น",
-  "settings.diag.peer_relay_direct": "โหนดรีเลย์ · ลิงก์โดยตรง",
-  "settings.diag.peer_relay_relayed": "โหนดรีเลย์ · ได้ยินผ่านอุปกรณ์อื่น",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "ไม่มีค่าอ่านสัญญาณ",
-  "settings.diag.no_peers": "ไม่มีใครอยู่ในระยะ",
-  "settings.diag.gcs_size": "ขนาดตัวกรอง",
-  "settings.diag.gcs_size_desc": "ตัวกรองซิงค์ที่ใหญ่ที่สุดที่ส่งออกอากาศ",
-  "settings.diag.fpr": "อัตราผลบวกลวง",
-  "settings.diag.fpr_desc": "ความถี่ที่ตัวกรองอ้างว่ามีแพ็กเก็ตที่เราไม่มี",
-  "settings.diag.footnote":
-    "ที่นี่เปลี่ยนอะไรไม่ได้ ค่าเหล่านี้ถูกกำหนดตายตัวเพื่อให้ Airhop ยังเข้ากันได้กับ bitchat",
-  "settings.diag.share": "แชร์ข้อมูลวินิจฉัย",
-  "settings.diag.share_desc":
-    "รายละเอียดการเชื่อมต่อและการตั้งค่าสำหรับรายงานข้อบกพร่อง ไม่รวมข้อความ ชื่อ หรือกุญแจ",
-  "settings.diag.share_fallback": "เปิดการแชร์ไม่ได้ จึงคัดลอกรายงานแทน",
-  "settings.section.storage_desc": "การใช้งานและแคช",
   "settings.section.appearance": "รูปลักษณ์",
   "settings.section.appearance_desc": "ธีม แบบอักษร และภาษา",
   "settings.section.help": "ความช่วยเหลือและข้อเสนอแนะ",
@@ -1898,6 +1846,23 @@ export const strings: Strings = {
   "settings.section.support_desc": "ช่วยให้การพัฒนาดำเนินต่อไป",
   "settings.section.about": "เกี่ยวกับ",
   "settings.section.about_desc": "เวอร์ชัน บันทึกการเปลี่ยนแปลง และซอร์ส",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "ข้อความ",
+  "settings.group.media": "สื่อ",
+  "settings.group.reset": "รีเซ็ต",
+  "settings.group.always_on": "เปิดอยู่เสมอ",
+  "settings.group.lock": "ล็อกแอป",
+  "settings.group.notifications": "การแจ้งเตือน",
+  "settings.group.blocked": "ถูกบล็อก",
+  "settings.group.internet": "อินเทอร์เน็ต",
+  "settings.group.local": "ภายใน",
+  "settings.group.transports": "ช่องทางรับส่ง",
+  "settings.group.nearby": "ใกล้เคียง",
+  "settings.group.sync": "ซิงค์",
+  "settings.group.theme": "ธีม",
+  "settings.group.font": "แบบอักษร",
+  "settings.group.language": "ภาษา",
 
   // ---- Settings: general ----
   "settings.general.undo": "เลิกทำการส่ง",
@@ -2164,6 +2129,21 @@ export const strings: Strings = {
   "settings.conn.turn_on": "เปิด",
   "settings.conn.turn_off": "ปิด",
 
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "ปริมาณข้อมูลเมช",
+  "settings.storage.storage_usage": "การใช้ที่จัดเก็บ",
+  "settings.storage.storage_usage_desc": "ข้อความ ecash และไฟล์แนบที่แคชไว้",
+  "settings.storage.session_usage": "เซสชันนี้ · ส่ง {sent} รับ {received}",
+  "settings.storage.cache": "แคช",
+  "settings.storage.cache_desc": "ไฟล์แนบ {size}",
+  "settings.storage.clear_cache": "ล้างแคชไฟล์แนบ",
+  "settings.storage.clear": "ล้าง",
+  "settings.storage.clear_title": "ล้างสื่อที่แคชไว้หรือไม่",
+  "settings.storage.clear_body":
+    "รูปภาพ วิดีโอ ข้อความเสียง และไฟล์จะถูกนำออกจากเครื่องนี้ ทั้งที่ส่งและที่ได้รับ ไฟล์เหล่านั้นดาวน์โหลดใหม่ไม่ได้ กล่องข้อความของมันจะบอกไว้ และคุณขอให้ผู้ส่งส่งมาใหม่ได้ ข้อความและกระเป๋าเงินจะไม่ถูกแตะต้อง",
+  "settings.storage.cleared": "ล้างแคชแล้ว",
+  "settings.storage.freed": "คืนพื้นที่ได้ {size}",
+
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "บลูทูธ",
   "settings.permissions.bluetooth_desc":
@@ -2187,23 +2167,47 @@ export const strings: Strings = {
   "settings.permissions.open_settings": "เปิดการตั้งค่าระบบเพื่อเปลี่ยนสิทธิ์นี้",
   "settings.permissions.system": "ระบบ",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "ปริมาณข้อมูลเมช",
-  "settings.storage.storage_usage": "การใช้ที่จัดเก็บ",
-  "settings.storage.storage_usage_desc": "ข้อความ ecash และไฟล์แนบที่แคชไว้",
-  "settings.storage.session_usage": "เซสชันนี้ · ส่ง {sent} รับ {received}",
-  "settings.storage.cache": "แคช",
-  "settings.storage.cache_desc": "ไฟล์แนบ {size}",
-  "settings.storage.clear_cache": "ล้างแคชไฟล์แนบ",
-  "settings.storage.clear": "ล้าง",
-  "settings.storage.clear_title": "ล้างสื่อที่แคชไว้หรือไม่",
-  "settings.storage.clear_body":
-    "รูปภาพ วิดีโอ ข้อความเสียง และไฟล์จะถูกนำออกจากเครื่องนี้ ทั้งที่ส่งและที่ได้รับ ไฟล์เหล่านั้นดาวน์โหลดใหม่ไม่ได้ กล่องข้อความของมันจะบอกไว้ และคุณขอให้ผู้ส่งส่งมาใหม่ได้ ข้อความและกระเป๋าเงินจะไม่ถูกแตะต้อง",
-  "settings.storage.cleared": "ล้างแคชแล้ว",
-  "settings.storage.freed": "คืนพื้นที่ได้ {size}",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "ลิงก์บลูทูธ",
+  "settings.diag.ble_links_desc": "อุปกรณ์ที่โทรศัพท์เครื่องนี้เชื่อมต่ออยู่โดยตรง",
+  "settings.diag.lan": "เครือข่ายท้องถิ่น",
+  "settings.diag.lan_desc": "โทรศัพท์บนเครือข่าย Wi-Fi เดียวกัน",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "จากโทรศัพท์ถึงโทรศัพท์ โดยไม่ต้องใช้เราเตอร์",
+  "settings.diag.wifi_active": "กำลังทำงาน",
+  "settings.diag.wifi_unsupported": "ไม่รองรับบนเครื่องนี้",
+  "settings.diag.wifi_permission": "ถูกบล็อกด้วยสิทธิ์",
+  "settings.diag.wifi_unavailable": "ใช้ไม่ได้ในขณะนี้",
+  "settings.diag.wifi_unpaired": "ยังไม่ได้จับคู่",
+  "settings.diag.wifi_unknown": "กำลังรอวิทยุ",
+  "settings.diag.relays": "รีเลย์ Nostr",
+  "settings.diag.relays_desc": "ใช้สำหรับช่องตำแหน่งและการเข้าถึงผ่านอินเทอร์เน็ต",
+  "settings.diag.connected": "เชื่อมต่อแล้ว",
+  "settings.diag.disconnected": "ไม่ได้เชื่อมต่อ",
+  "settings.diag.peer_direct": "ลิงก์โดยตรง",
+  "settings.diag.peer_relayed": "ได้ยินผ่านอุปกรณ์อื่น",
+  "settings.diag.peer_relay_direct": "โหนดรีเลย์ · ลิงก์โดยตรง",
+  "settings.diag.peer_relay_relayed": "โหนดรีเลย์ · ได้ยินผ่านอุปกรณ์อื่น",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "ไม่มีค่าอ่านสัญญาณ",
+  "settings.diag.no_peers": "ไม่มีใครอยู่ในระยะ",
+  "settings.diag.gcs_size": "ขนาดตัวกรอง",
+  "settings.diag.gcs_size_desc": "ตัวกรองซิงค์ที่ใหญ่ที่สุดที่ส่งออกอากาศ",
+  "settings.diag.fpr": "อัตราผลบวกลวง",
+  "settings.diag.fpr_desc": "ความถี่ที่ตัวกรองอ้างว่ามีแพ็กเก็ตที่เราไม่มี",
+  "settings.diag.footnote":
+    "ที่นี่เปลี่ยนอะไรไม่ได้ ค่าเหล่านี้ถูกกำหนดตายตัวเพื่อให้ Airhop ยังเข้ากันได้กับ bitchat",
+  "settings.diag.share": "แชร์ข้อมูลวินิจฉัย",
+  "settings.diag.share_desc":
+    "รายละเอียดการเชื่อมต่อและการตั้งค่าสำหรับรายงานข้อบกพร่อง ไม่รวมข้อความ ชื่อ หรือกุญแจ",
+  "settings.diag.share_fallback": "เปิดการแชร์ไม่ได้ จึงคัดลอกรายงานแทน",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "ตั้งรูปลักษณ์เป็น {value}",
+  "settings.theme.light": "สว่าง",
+  "settings.theme.light_desc": "ใช้ชุดสีสว่างเสมอ",
+  "settings.theme.dark": "มืด",
+  "settings.theme.dark_desc": "ใช้ชุดสีมืดเสมอ",
   "settings.font.set_a11y": "ตั้งแบบอักษรความกว้างคงที่เป็น {value}",
   "settings.font.system": "ระบบ",
   "settings.font.system_desc": "ใช้แบบอักษรความกว้างคงที่เริ่มต้นของเครื่องคุณ",
@@ -2256,10 +2260,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "เปิด Airhop ใหม่เพื่อให้เสร็จสมบูรณ์",
   "settings.language.rtl_body":
     "การสลับเป็น {value} จะเปลี่ยนทิศทางการอ่าน และ Airhop เปลี่ยนทิศทางได้เฉพาะตอนเริ่มทำงานเท่านั้น ปิดแล้วเปิดใหม่เพื่อสลับให้เสร็จ ไม่มีอะไรสูญหาย และเมชของคุณยังเชื่อมต่ออยู่จนกว่าคุณจะทำ",
-  "settings.theme.light": "สว่าง",
-  "settings.theme.light_desc": "ใช้ชุดสีสว่างเสมอ",
-  "settings.theme.dark": "มืด",
-  "settings.theme.dark_desc": "ใช้ชุดสีมืดเสมอ",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "ออนไลน์",
@@ -2491,6 +2491,14 @@ export const plurals: Plurals = {
     other: "{count} วันที่แล้ว",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    other: "{label}, ยังไม่อ่าน {count}",
+  },
+  "a11y.new_count": {
+    other: "{label}, ใหม่ {count}",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     other: "แสดงอีก {count} รายการ",
@@ -2500,42 +2508,28 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    other: "{label}, ยังไม่อ่าน {count}",
-  },
-  "a11y.new_count": {
-    other: "{label}, ใหม่ {count}",
-  },
   "chat.a11y.unread": {
     other: "ยังไม่อ่าน {count}",
   },
-  "chat.thread.length_left": {
-    other: "เหลือ {count}",
+  "chat.presence.active": {
+    other: "ใช้งานอยู่ {count}",
   },
-  "settings.general.retention_days": {
-    other: "{count} วัน",
+  "chat.presence.nearby": {
+    other: "อยู่ใกล้ {count}",
   },
-  "chat.info.group_reach": {
-    other: "ติดต่อได้ {reachable} จากสมาชิก {count} คน",
+  "chat.presence.members": {
+    other: "สมาชิก {count} คน",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     other: "กลุ่มส่วนตัว  ·  สมาชิก {count} คน",
   },
-  "chat.select.count": {
-    other: "เลือกแล้ว {count}",
-  },
-  "chat.select.forward": {
-    other: "ส่งต่อ {count} ข้อความ",
-  },
-  "chat.forward.too_many_public": {
-    other:
-      "ห้องสาธารณะแสดงข้อความติดต่อกันจากคนเดียวได้เพียง {count} ข้อความ ส่วนที่เหลือจะหายไป ส่งต่อทีละน้อยลง",
-  },
-  "chat.voice.live_speaking_count": {
-    other: "{count} คนกำลังพูด",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    other: "เหลือ {count}",
+  },
   "chat.thread.queued_more": {
     other: "อีก {count} รายการรอส่ง",
   },
@@ -2554,9 +2548,29 @@ export const plurals: Plurals = {
   "chat.board.urgent_many": {
     other: "ประกาศด่วนใหม่ {count} รายการ · เปิดประกาศ",
   },
+  "chat.select.count": {
+    other: "เลือกแล้ว {count}",
+  },
+  "chat.select.forward": {
+    other: "ส่งต่อ {count} ข้อความ",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    other: "ติดต่อได้ {reachable} จากสมาชิก {count} คน",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    other: "{count} คนกำลังพูด",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     other: "เพิ่ม {count} คน",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     other: "จางหายในอีก {count} ชั่วโมง",
   },
@@ -2573,31 +2587,39 @@ export const plurals: Plurals = {
     other: "ล้างการแจ้งเตือนทั้งหมด {count} รายการ",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    other:
+      "ห้องสาธารณะแสดงข้อความติดต่อกันจากคนเดียวได้เพียง {count} ข้อความ ส่วนที่เหลือจะหายไป ส่งต่อทีละน้อยลง",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    other: "บริดจ์เมชเปิดอยู่ · อีกฝั่งของบริดจ์ {count} คน",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     other: "อยู่ในระยะ {count} เครื่อง",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     other: "ห่าง {count} ฮอป",
   },
-  "chat.presence.active": {
-    other: "ใช้งานอยู่ {count}",
-  },
-  "chat.presence.nearby": {
-    other: "อยู่ใกล้ {count}",
-  },
-  "chat.presence.members": {
-    other: "สมาชิก {count} คน",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    other: "บริดจ์เมชเปิดอยู่ · อีกฝั่งของบริดจ์ {count} คน",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    other:
+      "ตรวจสอบค่าธรรมเนียมครั้งล่าสุดเมื่อ {count} วันที่แล้ว หากมินต์นี้ขึ้นค่าธรรมเนียมหลังจากนั้น การส่งอาจมีค่าใช้จ่ายสูงขึ้นเล็กน้อย",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     other: "ยอดคงเหลือกระจายอยู่ในมินต์ {count} แห่ง ย้ายไปรวมที่เดียว",
+  },
+  "wallet.mint.unconfirmed_count": {
+    other: "ยังไม่ยืนยัน {count}",
   },
   "wallet.mint.remove_pending": {
     other:
@@ -2623,30 +2645,25 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    other: "เหรียญ {count} เหรียญถูกใช้ไปแล้วและถูกลบออก",
+  },
   "wallet.activity.show_more": {
     other: "แสดงอีก {count} รายการ",
   },
   "wallet.activity.show_more_a11y": {
     other: "แสดงการชำระเงินอีก {count} รายการ",
   },
-  "wallet.mint.unconfirmed_count": {
-    other: "ยังไม่ยืนยัน {count}",
-  },
-  "wallet.send.stale_fee_note": {
-    other:
-      "ตรวจสอบค่าธรรมเนียมครั้งล่าสุดเมื่อ {count} วันที่แล้ว หากมินต์นี้ขึ้นค่าธรรมเนียมหลังจากนั้น การส่งอาจมีค่าใช้จ่ายสูงขึ้นเล็กน้อย",
-  },
-  "wallet.spent_removed_detail": {
-    other: "เหรียญ {count} เหรียญถูกใช้ไปแล้วและถูกลบออก",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    other: "เปิดลิงก์วิทยุอยู่ {count} ลิงก์",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     other: "{count} วินาที",
   },
+  "settings.general.retention_days": {
+    other: "{count} วัน",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     other: "เพิ่มแล้ว {count} จาก {max}",
   },
@@ -2654,7 +2671,12 @@ export const plurals: Plurals = {
     other: "คุณเพิ่มรีเลย์ได้ {count} แห่ง นำออกหนึ่งแห่งเพื่อเพิ่มอีกแห่ง",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    other: "เปิดลิงก์วิทยุอยู่ {count} ลิงก์",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     other: "การถ่ายโอน {count} รายการ",
   },

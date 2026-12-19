@@ -228,6 +228,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "Uondoke kwenye {name}? Utaacha kupokea jumbe zake, na historia yake itaondolewa kwenye kifaa hiki.",
   "chat.channels.more_options": "Chaguo zaidi za {name}",
+  "chat.channels.row_hint": "Gusa mara mbili na ushikilie kwa chaguo zaidi",
   "chat.channels.teleported_tag": "{level}  ·  amehamishwa",
 
   // ---- Chats: direct message list ----
@@ -240,8 +241,6 @@ export const strings: Strings = {
     "Hii huondoa mazungumzo kwenye orodha yako na kufuta jumbe zake. Anwani hubaki, na ujumbe mpya kutoka kwake huanzisha gumzo jipya.",
   "chat.dm.in_range": "ndani ya masafa",
   "chat.dm.row_hint": "Gusa mara mbili na ushikilie kwa chaguo zaidi",
-  "chat.channels.row_hint": "Gusa mara mbili na ushikilie kwa chaguo zaidi",
-  "chat.draft_preview": "Rasimu: {draft}",
   "chat.dm.none": "Hakuna jumbe za moja kwa moja",
   "chat.dm.none_desc":
     "Nenda kwenye kichupo cha Mesh na uguse peer ili kuanzisha ujumbe wa moja kwa moja uliosimbwa.",
@@ -249,8 +248,6 @@ export const strings: Strings = {
   "chat.group.info": "Taarifa za kikundi",
   "chat.dm.pin": "Bandika gumzo",
   "chat.dm.unpin": "Ondoa ubandikaji wa gumzo",
-  "chat.pin_limit": "Gumzo zisizozidi {max} zinaweza kubandikwa",
-  "chat.pin_limit_body": "Bandua moja ili kupata nafasi.",
   "chat.dm.mute": "Nyamazisha gumzo",
   "chat.dm.unmute": "Ondoa unyamazishaji wa gumzo",
   "chat.dm.clear_body":
@@ -273,6 +270,7 @@ export const strings: Strings = {
   "chat.more": "Zaidi",
   "chat.no_messages": "Bado hakuna jumbe",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "Rasimu: {draft}",
   "chat.presence.nearby_none": "Hakuna aliye karibu",
   "chat.presence.active_none": "Hakuna aliye hai",
   "chat.you": "Wewe",
@@ -280,6 +278,8 @@ export const strings: Strings = {
   "chat.a11y.group": "Kikundi {name}",
   "chat.a11y.muted": "kimenyamazishwa",
   "chat.a11y.pinned": "kimebandikwa",
+  "chat.pin_limit": "Gumzo zisizozidi {max} zinaweza kubandikwa",
+  "chat.pin_limit_body": "Bandua moja ili kupata nafasi.",
 
   // ---- Chats: start something new ----
   "chat.new.title": "Anzisha kitu kipya",
@@ -523,7 +523,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "Rukia ujumbe wa hivi punde",
   "chat.thread.nostr_key": "Ufunguo wa umma wa Nostr",
   "chat.thread.in_range": "Ndani ya masafa",
-  "chat.voice.not_recorded": "Noti ya sauti haikurekodiwa",
   "chat.thread.message": "Ujumbe",
   "chat.thread.message_placeholder": "Ujumbe…",
   "chat.thread.length_full": "Ujumbe umejaa",
@@ -617,9 +616,16 @@ export const strings: Strings = {
   "chat.info.sending": "Inatuma…",
   "chat.info.failed": "Imeshindwa kutuma",
   "chat.info.courier": "Umebebwa na rafiki",
+  "chat.info.courier_desc":
+    "Umekabidhiwa kwa mesh kwa ufikishaji wa kadiri iwezekanavyo",
   "chat.info.sent": "Umetumwa",
   "chat.info.queued": "Unasubiri kutumwa",
+  "chat.info.queued_desc":
+    "Unashikiliwa kwenye simu hii hadi kuwe na njia ya kuwafikia",
   "chat.info.waiting": "Inasubiri…",
+  "chat.info.reclaimed": "Yamerudishwa",
+  "chat.info.reclaimed_desc":
+    "Umerudisha malipo haya kwenye pochi yako, kwa hivyo hayatafikishwa",
   "chat.action.info": "Taarifa za ujumbe",
   "chat.action.save_photos": "Hifadhi kwenye picha",
   "chat.action.save_copy": "Hifadhi nakala",
@@ -662,48 +668,6 @@ export const strings: Strings = {
   "chat.attach.live": "Rusha moja kwa moja",
   "chat.attach.live_desc": "Tiririsha kamera yako kwa watu walio karibu",
   "chat.attach.title": "Ambatisha",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "Mahali pameshirikiwa",
-  "chat.location.received_summary": "Ameshiriki mahali alipo",
-  "chat.location.title": "Mahali",
-  "chat.location.away": "{distance} kuelekea {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "Fungua kwenye Maps",
-  "chat.location.no_forward": "Mahali hapasambazwi",
-  "chat.location.no_forward_body":
-    "Mahali hutumwa kwa mtu mmoja. Shiriki pako mwenyewe badala yake kama unataka mtu mwingine awe napo.",
-  "chat.location.no_fix": "Ruhusu mahali ili kuona umbali wake",
-  "chat.location.send_title": "Tuma mahali ulipo",
-  "chat.location.send_body":
-    "{name} ataona nukta moja: ulipo sasa. Haiendelei kusasishwa.",
-  "chat.location.send": "Tuma mahali",
-  "chat.location.finding": "Inatafuta ulipo…",
-  "chat.location.no_location": "Haikuweza kupata ulipo",
-  "chat.location.no_location_body":
-    "Ruhusu ufikiaji wa mahali na uhakikishe huduma za mahali zimewashwa, kisha ujaribu tena.",
-  "chat.location.not_delivered": "Mahali ulipo hapakuweza kutumwa",
-  "chat.location.not_delivered_body":
-    "Mahali huwa na maana kutumwa tu pakiwa pa sasa, kwa hivyo hapaingii kwenye foleni ya baadaye. Jaribu tena {name} atakapofikika.",
-  "chat.location.direction.n": "kaskazini",
-  "chat.location.direction.ne": "kaskazini-mashariki",
-  "chat.location.direction.e": "mashariki",
-  "chat.location.direction.se": "kusini-mashariki",
-  "chat.location.direction.s": "kusini",
-  "chat.location.direction.sw": "kusini-magharibi",
-  "chat.location.direction.w": "magharibi",
-  "chat.location.direction.nw": "kaskazini-magharibi",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "Kengele imepigwa",
-  "chat.ring.received_summary": "Alikupigia kengele",
-  "chat.ring.alert.title": "{sender} anakupigia kengele",
-  "chat.ring.alert.body": "Angalia ujumbe wako",
-  "chat.ring.alert.open": "Fungua",
-  "chat.ring.alert.snooze": "Ahirisha kwa saa 1",
-  "chat.ring.sent_snoozed": "Kengele imepigwa · imeahirishwa",
-  "chat.ring.sent_too_soon": "Kengele imepigwa · mapema mno",
-  "chat.ring.sent_not_allowed": "Kengele imepigwa · hairuhusiwi",
   "chat.attach.send_anyway": "Tuma hata hivyo",
   "chat.attach.bitchat_unopenable": "Huenda wasiweze kuifungua hii",
   "chat.attach.bitchat_unopenable_body":
@@ -786,6 +750,48 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "Kituo cha mahali hufika kwa watu kupitia intaneti, na picha, faili na noti za sauti husafiri kupitia Bluetooth, kwa hivyo hazingefika kamwe.",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "Mahali pameshirikiwa",
+  "chat.location.received_summary": "Ameshiriki mahali alipo",
+  "chat.location.title": "Mahali",
+  "chat.location.away": "{distance} kuelekea {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "Fungua kwenye Maps",
+  "chat.location.no_forward": "Mahali hapasambazwi",
+  "chat.location.no_forward_body":
+    "Mahali hutumwa kwa mtu mmoja. Shiriki pako mwenyewe badala yake kama unataka mtu mwingine awe napo.",
+  "chat.location.no_fix": "Ruhusu mahali ili kuona umbali wake",
+  "chat.location.send_title": "Tuma mahali ulipo",
+  "chat.location.send_body":
+    "{name} ataona nukta moja: ulipo sasa. Haiendelei kusasishwa.",
+  "chat.location.send": "Tuma mahali",
+  "chat.location.finding": "Inatafuta ulipo…",
+  "chat.location.no_location": "Haikuweza kupata ulipo",
+  "chat.location.no_location_body":
+    "Ruhusu ufikiaji wa mahali na uhakikishe huduma za mahali zimewashwa, kisha ujaribu tena.",
+  "chat.location.not_delivered": "Mahali ulipo hapakuweza kutumwa",
+  "chat.location.not_delivered_body":
+    "Mahali huwa na maana kutumwa tu pakiwa pa sasa, kwa hivyo hapaingii kwenye foleni ya baadaye. Jaribu tena {name} atakapofikika.",
+  "chat.location.direction.n": "kaskazini",
+  "chat.location.direction.ne": "kaskazini-mashariki",
+  "chat.location.direction.e": "mashariki",
+  "chat.location.direction.se": "kusini-mashariki",
+  "chat.location.direction.s": "kusini",
+  "chat.location.direction.sw": "kusini-magharibi",
+  "chat.location.direction.w": "magharibi",
+  "chat.location.direction.nw": "kaskazini-magharibi",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "Kengele imepigwa",
+  "chat.ring.received_summary": "Alikupigia kengele",
+  "chat.ring.alert.title": "{sender} anakupigia kengele",
+  "chat.ring.alert.body": "Angalia ujumbe wako",
+  "chat.ring.alert.open": "Fungua",
+  "chat.ring.alert.snooze": "Ahirisha kwa saa 1",
+  "chat.ring.sent_snoozed": "Kengele imepigwa · imeahirishwa",
+  "chat.ring.sent_too_soon": "Kengele imepigwa · mapema mno",
+  "chat.ring.sent_not_allowed": "Kengele imepigwa · hairuhusiwi",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "Noti za sauti hazipatikani hapa",
   "chat.voice.hold_live": "Shikilia ili kuzungumza moja kwa moja",
@@ -798,6 +804,7 @@ export const strings: Strings = {
     "Kikomo cha dakika mbili kimefikiwa, achia ili kutuma",
   "chat.voice.limit_sent": "Kikomo cha dakika mbili kimefikiwa, noti imetumwa",
   "chat.voice.stop_send": "Simamisha kurekodi na utume",
+  "chat.voice.not_recorded": "Noti ya sauti haikurekodiwa",
   "chat.video_note.hold": "Shikilia ili kurekodi ujumbe wa video",
   "chat.video_note.a11y_toggle":
     "Gusa mara mbili kuanza au kusimamisha kurekodi.",
@@ -883,13 +890,6 @@ export const strings: Strings = {
     "Kila kitu kwenye tokeni hii tayari kipo kwenye pochi yako, kwa hivyo hakuna kilichoongezwa.",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc":
-    "Umekabidhiwa kwa mesh kwa ufikishaji wa kadiri iwezekanavyo",
-  "chat.info.queued_desc":
-    "Unashikiliwa kwenye simu hii hadi kuwe na njia ya kuwafikia",
-  "chat.info.reclaimed": "Yamerudishwa",
-  "chat.info.reclaimed_desc":
-    "Umerudisha malipo haya kwenye pochi yako, kwa hivyo hayatafikishwa",
   "chat.info.about": "Kuhusu",
   "chat.info.group_desc":
     "Kikundi cha faragha. Ni wanachama wake pekee wanaoweza kukisoma, kupitia Bluetooth au intaneti.",
@@ -1993,72 +1993,14 @@ export const strings: Strings = {
   "settings.section.network": "Mtandao na relay",
   "settings.section.network_desc":
     "Akiba ya intaneti, relay za Nostr, uoanifu na bitchat",
+  "settings.section.storage": "Hifadhi na data",
+  "settings.section.storage_desc": "Matumizi na akiba",
   "settings.section.permissions": "Ruhusa",
   "settings.section.permissions_desc":
     "Bluetooth, mahali, arifa, kamera, maikrofoni",
-  "settings.section.storage": "Hifadhi na data",
   "settings.section.diagnostics": "Uchunguzi",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "Wasafirishaji",
-  "settings.group.internet": "Intaneti",
-  "settings.group.nearby": "Karibu",
-  "settings.group.sync": "Usawazishaji",
-  "settings.group.messages": "Jumbe",
-  "settings.group.local": "Ndani",
-  "settings.group.media": "Midia",
-  "settings.group.reset": "Weka upya",
-  "settings.group.always_on": "Daima imewashwa",
-  "settings.group.notifications": "Arifa",
-  "settings.group.lock": "Kufuli ya programu",
-  "settings.group.blocked": "Waliozuiwa",
-  "settings.group.theme": "Mandhari",
-  "settings.group.font": "Fonti",
-  "settings.group.language": "Lugha",
   "settings.section.diagnostics_desc":
     "Hali ya muunganisho na vifaa vilivyo karibu",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "Viungo vya Bluetooth",
-  "settings.diag.ble_links_desc":
-    "Vifaa ambavyo simu hii imeunganishwa navyo moja kwa moja",
-  "settings.diag.lan": "Mtandao wa ndani",
-  "settings.diag.lan_desc": "Simu kwenye mtandao mmoja wa Wi-Fi",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "Simu kwa simu bila rauta",
-  "settings.diag.wifi_active": "Inaendelea",
-  "settings.diag.wifi_unsupported": "Haitumiki kwenye kifaa hiki",
-  "settings.diag.wifi_permission": "Imezuiwa na ruhusa fulani",
-  "settings.diag.wifi_unavailable": "Haipatikani kwa sasa",
-  "settings.diag.wifi_unpaired": "Hakuna kilichooanishwa",
-  "settings.diag.wifi_unknown": "Inasubiri redio",
-  "settings.diag.relays": "Relay za Nostr",
-  "settings.diag.relays_desc":
-    "Hutumika kwa vituo vya mahali na ufikiaji wa intaneti",
-  "settings.diag.connected": "Imeunganishwa",
-  "settings.diag.disconnected": "Haijaunganishwa",
-  "settings.diag.peer_direct": "Kiungo cha moja kwa moja",
-  "settings.diag.peer_relayed": "Amesikika kupitia kifaa kingine",
-  "settings.diag.peer_relay_direct": "Nodi ya relay · Kiungo cha moja kwa moja",
-  "settings.diag.peer_relay_relayed":
-    "Nodi ya relay · Amesikika kupitia kifaa kingine",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "Hakuna usomaji wa ishara",
-  "settings.diag.no_peers": "Hakuna mtu ndani ya masafa",
-  "settings.diag.gcs_size": "Ukubwa wa kichujio",
-  "settings.diag.gcs_size_desc":
-    "Kichujio kikubwa zaidi cha usawazishaji kilichotolewa hewani",
-  "settings.diag.fpr": "Kiwango cha ishara za uwongo",
-  "settings.diag.fpr_desc":
-    "Ni mara ngapi kichujio hudai kuwa na pakiti ambayo hatuna",
-  "settings.diag.footnote":
-    "Hakuna kinachoweza kubadilishwa hapa. Thamani hizi zimewekwa ili Airhop iendelee kuoana na bitchat.",
-  "settings.diag.share": "Shiriki uchunguzi",
-  "settings.diag.share_desc":
-    "Maelezo ya muunganisho na mipangilio kwa ripoti ya hitilafu. Ujumbe, majina na funguo hazijumuishwi.",
-  "settings.diag.share_fallback":
-    "Imeshindwa kufungua kushiriki. Ripoti imenakiliwa badala yake.",
-  "settings.section.storage_desc": "Matumizi na akiba",
   "settings.section.appearance": "Muonekano",
   "settings.section.appearance_desc": "Mandhari, fonti na lugha",
   "settings.section.help": "Usaidizi na maoni",
@@ -2069,6 +2011,23 @@ export const strings: Strings = {
   "settings.section.about": "Kuhusu",
   "settings.section.about_desc":
     "Toleo, orodha ya mabadiliko, na msimbo wa chanzo",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "Jumbe",
+  "settings.group.media": "Midia",
+  "settings.group.reset": "Weka upya",
+  "settings.group.always_on": "Daima imewashwa",
+  "settings.group.lock": "Kufuli ya programu",
+  "settings.group.notifications": "Arifa",
+  "settings.group.blocked": "Waliozuiwa",
+  "settings.group.internet": "Intaneti",
+  "settings.group.local": "Ndani",
+  "settings.group.transports": "Wasafirishaji",
+  "settings.group.nearby": "Karibu",
+  "settings.group.sync": "Usawazishaji",
+  "settings.group.theme": "Mandhari",
+  "settings.group.font": "Fonti",
+  "settings.group.language": "Lugha",
 
   // ---- Settings: general ----
   "settings.general.undo": "Tendua kutuma",
@@ -2356,6 +2315,23 @@ export const strings: Strings = {
   "settings.conn.turn_on": "Washa",
   "settings.conn.turn_off": "Zima",
 
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "Trafiki ya mesh",
+  "settings.storage.storage_usage": "Matumizi ya hifadhi",
+  "settings.storage.storage_usage_desc":
+    "Jumbe, ecash, na viambatisho vilivyoko kwenye akiba",
+  "settings.storage.session_usage":
+    "Kipindi hiki · {sent} zimetumwa, {received} zimepokelewa",
+  "settings.storage.cache": "Akiba",
+  "settings.storage.cache_desc": "{size} za viambatisho",
+  "settings.storage.clear_cache": "Futa akiba ya viambatisho",
+  "settings.storage.clear": "Futa",
+  "settings.storage.clear_title": "Ufute midia iliyoko kwenye akiba?",
+  "settings.storage.clear_body":
+    "Picha, video, noti za sauti na faili huondolewa kwenye kifaa hiki, zilizotumwa na zilizopokelewa sawasawa. Haziwezi kupakuliwa tena: viputo vyake vitasema hivyo, na unaweza kumwomba mtumaji atume tena. Jumbe na pochi hazitaguswa.",
+  "settings.storage.cleared": "Akiba imefutwa",
+  "settings.storage.freed": "Imeachia {size}.",
+
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "Bluetooth",
   "settings.permissions.bluetooth_desc":
@@ -2380,25 +2356,53 @@ export const strings: Strings = {
     "Fungua mipangilio ya mfumo ili kubadilisha ruhusa hii",
   "settings.permissions.system": "Mfumo",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "Trafiki ya mesh",
-  "settings.storage.storage_usage": "Matumizi ya hifadhi",
-  "settings.storage.storage_usage_desc":
-    "Jumbe, ecash, na viambatisho vilivyoko kwenye akiba",
-  "settings.storage.session_usage":
-    "Kipindi hiki · {sent} zimetumwa, {received} zimepokelewa",
-  "settings.storage.cache": "Akiba",
-  "settings.storage.cache_desc": "{size} za viambatisho",
-  "settings.storage.clear_cache": "Futa akiba ya viambatisho",
-  "settings.storage.clear": "Futa",
-  "settings.storage.clear_title": "Ufute midia iliyoko kwenye akiba?",
-  "settings.storage.clear_body":
-    "Picha, video, noti za sauti na faili huondolewa kwenye kifaa hiki, zilizotumwa na zilizopokelewa sawasawa. Haziwezi kupakuliwa tena: viputo vyake vitasema hivyo, na unaweza kumwomba mtumaji atume tena. Jumbe na pochi hazitaguswa.",
-  "settings.storage.cleared": "Akiba imefutwa",
-  "settings.storage.freed": "Imeachia {size}.",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "Viungo vya Bluetooth",
+  "settings.diag.ble_links_desc":
+    "Vifaa ambavyo simu hii imeunganishwa navyo moja kwa moja",
+  "settings.diag.lan": "Mtandao wa ndani",
+  "settings.diag.lan_desc": "Simu kwenye mtandao mmoja wa Wi-Fi",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "Simu kwa simu bila rauta",
+  "settings.diag.wifi_active": "Inaendelea",
+  "settings.diag.wifi_unsupported": "Haitumiki kwenye kifaa hiki",
+  "settings.diag.wifi_permission": "Imezuiwa na ruhusa fulani",
+  "settings.diag.wifi_unavailable": "Haipatikani kwa sasa",
+  "settings.diag.wifi_unpaired": "Hakuna kilichooanishwa",
+  "settings.diag.wifi_unknown": "Inasubiri redio",
+  "settings.diag.relays": "Relay za Nostr",
+  "settings.diag.relays_desc":
+    "Hutumika kwa vituo vya mahali na ufikiaji wa intaneti",
+  "settings.diag.connected": "Imeunganishwa",
+  "settings.diag.disconnected": "Haijaunganishwa",
+  "settings.diag.peer_direct": "Kiungo cha moja kwa moja",
+  "settings.diag.peer_relayed": "Amesikika kupitia kifaa kingine",
+  "settings.diag.peer_relay_direct": "Nodi ya relay · Kiungo cha moja kwa moja",
+  "settings.diag.peer_relay_relayed":
+    "Nodi ya relay · Amesikika kupitia kifaa kingine",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "Hakuna usomaji wa ishara",
+  "settings.diag.no_peers": "Hakuna mtu ndani ya masafa",
+  "settings.diag.gcs_size": "Ukubwa wa kichujio",
+  "settings.diag.gcs_size_desc":
+    "Kichujio kikubwa zaidi cha usawazishaji kilichotolewa hewani",
+  "settings.diag.fpr": "Kiwango cha ishara za uwongo",
+  "settings.diag.fpr_desc":
+    "Ni mara ngapi kichujio hudai kuwa na pakiti ambayo hatuna",
+  "settings.diag.footnote":
+    "Hakuna kinachoweza kubadilishwa hapa. Thamani hizi zimewekwa ili Airhop iendelee kuoana na bitchat.",
+  "settings.diag.share": "Shiriki uchunguzi",
+  "settings.diag.share_desc":
+    "Maelezo ya muunganisho na mipangilio kwa ripoti ya hitilafu. Ujumbe, majina na funguo hazijumuishwi.",
+  "settings.diag.share_fallback":
+    "Imeshindwa kufungua kushiriki. Ripoti imenakiliwa badala yake.",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "Weka muonekano kuwa {value}",
+  "settings.theme.light": "Nuru",
+  "settings.theme.light_desc": "Daima tumia rangi za nuru",
+  "settings.theme.dark": "Giza",
+  "settings.theme.dark_desc": "Daima tumia rangi za giza",
   "settings.font.set_a11y": "Weka fonti ya nafasi sawa kuwa {value}",
   "settings.font.system": "Mfumo",
   "settings.font.system_desc":
@@ -2453,10 +2457,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "Fungua Airhop tena ili kumaliza",
   "settings.language.rtl_body":
     "Kubadili kwenda {value} hubadilisha mwelekeo wa kusoma, na Airhop inaweza kubadilisha mwelekeo tu inapoanza. Ifunge na uifungue tena ili kumaliza kubadili. Hakuna kinachopotea, na mesh yako inabaki imeunganishwa hadi ufanye hivyo.",
-  "settings.theme.light": "Nuru",
-  "settings.theme.light_desc": "Daima tumia rangi za nuru",
-  "settings.theme.dark": "Giza",
-  "settings.theme.dark_desc": "Daima tumia rangi za giza",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "Mtandaoni",
@@ -2721,6 +2721,16 @@ export const plurals: Plurals = {
     other: "siku {count} zilizopita",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    one: "{label}, {count} haijasomwa",
+    other: "{label}, {count} hazijasomwa",
+  },
+  "a11y.new_count": {
+    one: "{label}, {count} mpya",
+    other: "{label}, {count} mpya",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     one: "Onyesha {count} zaidi",
@@ -2732,53 +2742,34 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    one: "{label}, {count} haijasomwa",
-    other: "{label}, {count} hazijasomwa",
-  },
-  "a11y.new_count": {
-    one: "{label}, {count} mpya",
-    other: "{label}, {count} mpya",
-  },
   "chat.a11y.unread": {
     one: "{count} haijasomwa",
     other: "{count} hazijasomwa",
   },
-  "chat.thread.length_left": {
-    one: "{count} imesalia",
-    other: "{count} zimesalia",
+  "chat.presence.active": {
+    one: "{count} yuko hai",
+    other: "{count} wako hai",
   },
-  "settings.general.retention_days": {
-    one: "siku {count}",
-    other: "siku {count}",
+  "chat.presence.nearby": {
+    one: "{count} yuko karibu",
+    other: "{count} wako karibu",
   },
-  "chat.info.group_reach": {
-    one: "{reachable} kati ya mwanachama {count} anapatikana",
-    other: "{reachable} kati ya wanachama {count} wanapatikana",
+  "chat.presence.members": {
+    one: "mwanachama {count}",
+    other: "wanachama {count}",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     one: "Kikundi cha faragha  ·  mwanachama {count}",
     other: "Kikundi cha faragha  ·  wanachama {count}",
   },
-  "chat.select.count": {
-    one: "{count} imechaguliwa",
-    other: "{count} zimechaguliwa",
-  },
-  "chat.select.forward": {
-    one: "Sambaza ujumbe {count}",
-    other: "Sambaza jumbe {count}",
-  },
-  "chat.forward.too_many_public": {
-    one: "Chumba cha umma huonyesha ujumbe {count} tu mfululizo kutoka kwa mtu mmoja, kwa hivyo vilivyobaki vingepotea. Sambaza vichache kwa wakati mmoja.",
-    other:
-      "Chumba cha umma huonyesha jumbe {count} tu mfululizo kutoka kwa mtu mmoja, kwa hivyo zilizobaki zingepotea. Sambaza chache kwa wakati mmoja.",
-  },
-  "chat.voice.live_speaking_count": {
-    one: "{count} anazungumza",
-    other: "{count} wanazungumza",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    one: "{count} imesalia",
+    other: "{count} zimesalia",
+  },
   "chat.thread.queued_more": {
     one: "ujumbe {count} zaidi unasubiri kutumwa",
     other: "jumbe {count} zaidi zinasubiri kutumwa",
@@ -2803,10 +2794,34 @@ export const plurals: Plurals = {
     one: "Tangazo {count} jipya la dharura · fungua Matangazo",
     other: "Matangazo {count} mapya ya dharura · fungua Matangazo",
   },
+  "chat.select.count": {
+    one: "{count} imechaguliwa",
+    other: "{count} zimechaguliwa",
+  },
+  "chat.select.forward": {
+    one: "Sambaza ujumbe {count}",
+    other: "Sambaza jumbe {count}",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    one: "{reachable} kati ya mwanachama {count} anapatikana",
+    other: "{reachable} kati ya wanachama {count} wanapatikana",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    one: "{count} anazungumza",
+    other: "{count} wanazungumza",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     one: "Ongeza {count}",
     other: "Ongeza {count}",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     one: "litafifia baada ya saa {count}",
     other: "litafifia baada ya saa {count}",
@@ -2827,38 +2842,46 @@ export const plurals: Plurals = {
     other: "Futa arifa zote {count}",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    one: "Chumba cha umma huonyesha ujumbe {count} tu mfululizo kutoka kwa mtu mmoja, kwa hivyo vilivyobaki vingepotea. Sambaza vichache kwa wakati mmoja.",
+    other:
+      "Chumba cha umma huonyesha jumbe {count} tu mfululizo kutoka kwa mtu mmoja, kwa hivyo zilizobaki zingepotea. Sambaza chache kwa wakati mmoja.",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    one: "Daraja la mesh limewashwa · mtu {count} ng'ambo ya daraja",
+    other: "Daraja la mesh limewashwa · watu {count} ng'ambo ya daraja",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     one: "peer {count} yuko ndani ya masafa",
     other: "peer {count} wako ndani ya masafa",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     one: "hatua {count} kutoka hapa",
     other: "hatua {count} kutoka hapa",
   },
-  "chat.presence.active": {
-    one: "{count} yuko hai",
-    other: "{count} wako hai",
-  },
-  "chat.presence.nearby": {
-    one: "{count} yuko karibu",
-    other: "{count} wako karibu",
-  },
-  "chat.presence.members": {
-    one: "mwanachama {count}",
-    other: "wanachama {count}",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    one: "Daraja la mesh limewashwa · mtu {count} ng'ambo ya daraja",
-    other: "Daraja la mesh limewashwa · watu {count} ng'ambo ya daraja",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    one: "Ada zilikaguliwa mwisho siku {count} iliyopita. Kama mint hii imeziongeza tangu wakati huo, utumaji unaweza kugharimu kidogo zaidi.",
+    other:
+      "Ada zilikaguliwa mwisho siku {count} zilizopita. Kama mint hii imeziongeza tangu wakati huo, utumaji unaweza kugharimu kidogo zaidi.",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     one: "Salio limegawanywa kwenye mint {count}. Lihamishie kwenye moja.",
     other: "Salio limegawanywa kwenye mint {count}. Lihamishie kwenye moja.",
+  },
+  "wallet.mint.unconfirmed_count": {
+    one: "{count} haijathibitishwa",
+    other: "{count} hazijathibitishwa",
   },
   "wallet.mint.remove_pending": {
     one: "Malipo {count} kwenye {mint} bado hayajakamilika. Kuiondoa mint kunayaacha, pamoja na chochote ambacho bado yangerudisha.",
@@ -2890,6 +2913,10 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    one: "Sarafu {count} ilikuwa imeshatumika na imeondolewa.",
+    other: "Sarafu {count} zilikuwa zimeshatumika na zimeondolewa.",
+  },
   "wallet.activity.show_more": {
     one: "Onyesha {count} zaidi",
     other: "Onyesha {count} zaidi",
@@ -2898,29 +2925,18 @@ export const plurals: Plurals = {
     one: "Onyesha malipo {count} zaidi",
     other: "Onyesha malipo {count} zaidi",
   },
-  "wallet.mint.unconfirmed_count": {
-    one: "{count} haijathibitishwa",
-    other: "{count} hazijathibitishwa",
-  },
-  "wallet.send.stale_fee_note": {
-    one: "Ada zilikaguliwa mwisho siku {count} iliyopita. Kama mint hii imeziongeza tangu wakati huo, utumaji unaweza kugharimu kidogo zaidi.",
-    other:
-      "Ada zilikaguliwa mwisho siku {count} zilizopita. Kama mint hii imeziongeza tangu wakati huo, utumaji unaweza kugharimu kidogo zaidi.",
-  },
-  "wallet.spent_removed_detail": {
-    one: "Sarafu {count} ilikuwa imeshatumika na imeondolewa.",
-    other: "Sarafu {count} zilikuwa zimeshatumika na zimeondolewa.",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    one: "Kiungo {count} cha redio kiko wazi",
-    other: "Viungo {count} vya redio viko wazi",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     one: "Sekunde {count}",
     other: "Sekunde {count}",
   },
+  "settings.general.retention_days": {
+    one: "siku {count}",
+    other: "siku {count}",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     one: "{count} kati ya {max} imeongezwa",
     other: "{count} kati ya {max} zimeongezwa",
@@ -2930,7 +2946,13 @@ export const plurals: Plurals = {
     other: "Unaweza kuongeza relay {count}. Ondoa moja ili kuongeza nyingine.",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    one: "Kiungo {count} cha redio kiko wazi",
+    other: "Viungo {count} vya redio viko wazi",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     one: "Uhamishaji {count}",
     other: "Uhamishaji {count}",

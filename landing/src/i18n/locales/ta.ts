@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "அடிக்குறிப்பு",
   "footer.tagline": "தனிப்பட்ட மெஷ் தொடர்பு",
-  "footer.credit": "© {author} {heart} உடன் உருவாக்கியது",
   "footer.group.download": "பதிவிறக்கம்",
   "footer.group.resources": "வளங்கள்",
   "footer.group.social": "சமூகம்",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "சேவை விதிமுறைகள்",
   "footer.link.privacy": "தனியுரிமைக் கொள்கை",
   "footer.link.license": "திட்ட உரிமம்",
+  "footer.credit": "© {author} {heart} உடன் உருவாக்கியது",
 
-  "settings.theme.group": "நிற வடிவமைப்பு",
-  "settings.theme.light": "வெளிர் வடிவமைப்பு",
-  "settings.theme.dark": "இருண்ட வடிவமைப்பு",
   "settings.language.label": "மொழி",
   "settings.language.suggestion": "இந்தப் பக்கத்தைத் தமிழில் பார்க்க",
   "settings.language.dismiss": "மூடு",
+  "settings.theme.group": "நிற வடிவமைப்பு",
+  "settings.theme.light": "வெளிர் வடிவமைப்பு",
+  "settings.theme.dark": "இருண்ட வடிவமைப்பு",
 
   "home.hero.release": "சமீபத்திய வெளியீடு",
   "home.hero.title": "இணையம் இல்லாமலும் இயங்கும் செய்தி பரிமாற்றம்.",
@@ -49,13 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "கணக்குகள் இல்லை",
   "home.hero.body.no_tracking": "கண்காணிப்பு இல்லை",
   "home.hero.download": "செயலியைப் பதிவிறக்கு",
-  "home.hero.badges": "MIT உரிமம் · இலவசம், திறந்த மூலம் · bitchat உடன் இணக்கம்",
   "home.hero.group.mobile": "கைபேசி",
   "home.hero.group.other": "பிற",
   "home.hero.option.zapstore": "Nostr இல் கையொப்பமிடப்பட்டது",
   "home.hero.option.apk": "நேரடிப் பதிவிறக்கம்",
   "home.hero.option.soon": "விரைவில்",
   "home.hero.option.relay": "ரிலே முனை",
+  "home.hero.badges": "MIT உரிமம் · இலவசம், திறந்த மூலம் · bitchat உடன் இணக்கம்",
 
   "home.about.eyebrow": "Airhop என்றால் என்ன",
   "home.about.title": "பெரும்பாலான செயலிகள் ஒரு மைய சேவையகத்தை நம்பியுள்ளன.",
@@ -161,24 +161,24 @@ const strings: Strings = {
   "home.features.messaging.dms.name": "தனிப்பட்ட நேரடிச் செய்திகள்",
   "home.features.messaging.dms.line":
     "முனை முதல் முனை வரை மறையாக்கம், சேர்ந்தது மற்றும் படித்தது என்ற அறிவிப்புகளுடன்.",
-  "home.features.messaging.location.name": "இட அடிப்படையிலான தடங்கள்",
-  "home.features.messaging.location.line":
-    "ஓர் இடத்துடன் பிணைந்த அறைகள், ஒரு தெருவிலிருந்து ஒரு பகுதி வரை.",
   "home.features.messaging.groups.name": "தனிப்பட்ட தடங்களும் குழுக்களும்",
   "home.features.messaging.groups.line":
     "ஓர் அறைக்கான அழைப்பு இணைப்புகள், அல்லது 64 பேர் வரையிலான கையொப்பமிட்ட பட்டியல்.",
+  "home.features.messaging.location.name": "இட அடிப்படையிலான தடங்கள்",
+  "home.features.messaging.location.line":
+    "ஓர் இடத்துடன் பிணைந்த அறைகள், ஒரு தெருவிலிருந்து ஒரு பகுதி வரை.",
   "home.features.messaging.board.name": "அறிவிப்புப் பலகை",
   "home.features.messaging.board.line": "ஒரு பகுதியில் ஏழு நாட்கள் வரை ஒட்டப்பட்டிருக்கும் அறிவிப்புகள்.",
+  "home.features.messaging.files.name": "படங்கள், காணொலி, கோப்புகள்",
+  "home.features.messaging.files.line": "எந்த வடிவமும், 1 MiB வரை, சமிக்ஞை தேவையில்லை.",
+  "home.features.messaging.notes.name": "குரல் குறிப்புகள்",
+  "home.features.messaging.notes.line": "பதிவு செய்யப்பட்ட ஒலி, வழியைத் தட்டச்சு செய்வதைவிட வேகமானது.",
   "home.features.messaging.voice.name": "நேரடிக் குரல் மற்றும் காணொளி",
   "home.features.messaging.voice.line":
     "ஒலிவாங்கியை அழுத்திப் பேசுங்கள், அல்லது கேமராவில் நேரலை செய்யுங்கள், எல்லைக்குள் உள்ள எவருக்கும்.",
   "home.features.messaging.ring.name": "அழை",
   "home.features.messaging.ring.line":
     "அருகிலுள்ள தொடர்பின் தொலைபேசியை ஒலிக்கச் செய்து, அவர் செய்திகளைப் பார்க்கச் செய்யுங்கள்.",
-  "home.features.messaging.notes.name": "குரல் குறிப்புகள்",
-  "home.features.messaging.notes.line": "பதிவு செய்யப்பட்ட ஒலி, வழியைத் தட்டச்சு செய்வதைவிட வேகமானது.",
-  "home.features.messaging.files.name": "படங்கள், காணொலி, கோப்புகள்",
-  "home.features.messaging.files.line": "எந்த வடிவமும், 1 MiB வரை, சமிக்ஞை தேவையில்லை.",
   "home.features.messaging.forward.name": "சேமித்துக் கடத்துதல்",
   "home.features.messaging.forward.line":
     "முத்திரையிடப்பட்டு, சேர வேண்டியவரிடம் சேரும் வரை அருகிலுள்ள தொலைபேசி சுமந்து செல்கிறது.",
@@ -207,15 +207,15 @@ const strings: Strings = {
   "home.features.networking.mesh.name": "Bluetooth மெஷ்",
   "home.features.networking.mesh.line":
     "இணையம் இல்லை, திசைவி இல்லை, மக்களிடம் ஏற்கெனவே உள்ள தொலைபேசிகளில்.",
-  "home.features.networking.lan.name": "உள்ளூர் வலையமைப்பு",
-  "home.features.networking.lan.line": "பகிர்ந்த Wi-Fi அல்லது ஹாட்ஸ்பாட், iPhone-உம் Android-உம் ஒன்றாக.",
   "home.features.networking.hops.name": "பல-தாவல் அஞ்சல்",
   "home.features.networking.hops.line": "ஒவ்வொரு தொலைபேசியும் செய்திகளை அனுப்புகிறது, ஏழு தாவல்கள் வரை.",
+  "home.features.networking.wifi.name": "Wi-Fi விரைவுப் பாதை",
+  "home.features.networking.wifi.line": "இரண்டு Android அல்லது இரண்டு iPhone இடையே வேகமான பரிமாற்றம்.",
+  "home.features.networking.lan.name": "உள்ளூர் வலையமைப்பு",
+  "home.features.networking.lan.line": "பகிர்ந்த Wi-Fi அல்லது ஹாட்ஸ்பாட், iPhone-உம் Android-உம் ஒன்றாக.",
   "home.features.networking.bridge.name": "மெஷ் பாலம்",
   "home.features.networking.bridge.line":
     "உங்கள் பொது உரையாடலை இணையம் வழியாக எல்லைக்கு வெளியே உள்ள கூட்டத்துடன் இணைக்கிறது.",
-  "home.features.networking.wifi.name": "Wi-Fi விரைவுப் பாதை",
-  "home.features.networking.wifi.line": "இரண்டு Android அல்லது இரண்டு iPhone இடையே வேகமான பரிமாற்றம்.",
   "home.features.networking.bitchat.name": "bitchat உடன் இணக்கம்",
   "home.features.networking.bitchat.line": "இரு செயலிகளும் அமைவு இல்லாமல் ஒரே மெஷில் இணைகின்றன.",
 

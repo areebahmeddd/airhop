@@ -224,6 +224,8 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "დავტოვოთ {name}? მისი შეტყობინებების მიღებას შეწყვეტ, ისტორია კი ამ მოწყობილობიდან წაიშლება.",
   "chat.channels.more_options": "{name}-ის დამატებითი პარამეტრები",
+  "chat.channels.row_hint":
+    "შეეხე ორჯერ და დააკავე დამატებითი პარამეტრებისთვის",
   "chat.channels.teleported_tag": "{level}  ·  შორიდან",
 
   // ---- Chats: direct message list ----
@@ -236,9 +238,6 @@ export const strings: Strings = {
     "ეს შლის საუბარს შენი სიიდან და შლის მის შეტყობინებებს. კონტაქტი რჩება, და მისი ახალი შეტყობინება ახალ მიმოწერას იწყებს.",
   "chat.dm.in_range": "მიღწევადია",
   "chat.dm.row_hint": "შეეხე ორჯერ და დააკავე დამატებითი პარამეტრებისთვის",
-  "chat.channels.row_hint":
-    "შეეხე ორჯერ და დააკავე დამატებითი პარამეტრებისთვის",
-  "chat.draft_preview": "მონახაზი: {draft}",
   "chat.dm.none": "პირადი შეტყობინებები არ არის",
   "chat.dm.none_desc":
     "გადადი მეშის ჩანართზე და შეეხე კვანძს, რომ დაიწყო დაშიფრული პირადი მიმოწერა.",
@@ -246,8 +245,6 @@ export const strings: Strings = {
   "chat.group.info": "ჯგუფის ინფორმაცია",
   "chat.dm.pin": "მიმოწერის მიმაგრება",
   "chat.dm.unpin": "მიმოწერის მოხსნა",
-  "chat.pin_limit": "შესაძლებელია მაქსიმუმ {max} მიმოწერის მიმაგრება",
-  "chat.pin_limit_body": "ადგილის გასათავისუფლებლად ერთ-ერთი მოხსენით.",
   "chat.dm.mute": "მიმოწერის დადუმება",
   "chat.dm.unmute": "მიმოწერის დადუმების მოხსნა",
   "chat.dm.clear_body":
@@ -270,6 +267,7 @@ export const strings: Strings = {
   "chat.more": "მეტი",
   "chat.no_messages": "ჯერ შეტყობინებები არ არის",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "მონახაზი: {draft}",
   "chat.presence.nearby_none": "ახლოს არავინაა",
   "chat.presence.active_none": "აქტიური არავინაა",
   "chat.you": "შენ",
@@ -277,6 +275,8 @@ export const strings: Strings = {
   "chat.a11y.group": "ჯგუფი {name}",
   "chat.a11y.muted": "დადუმებული",
   "chat.a11y.pinned": "მიმაგრებული",
+  "chat.pin_limit": "შესაძლებელია მაქსიმუმ {max} მიმოწერის მიმაგრება",
+  "chat.pin_limit_body": "ადგილის გასათავისუფლებლად ერთ-ერთი მოხსენით.",
 
   // ---- Chats: start something new ----
   "chat.new.title": "დაიწყე რაღაც ახალი",
@@ -519,7 +519,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "უახლეს შეტყობინებაზე გადასვლა",
   "chat.thread.nostr_key": "Nostr-ის საჯარო გასაღები",
   "chat.thread.in_range": "მიღწევადია",
-  "chat.voice.not_recorded": "ხმოვანი ჩანაწერი არ ჩაიწერა",
   "chat.thread.message": "შეტყობინება",
   "chat.thread.message_placeholder": "შეტყობინება…",
   "chat.thread.length_full": "შეტყობინება სავსეა",
@@ -612,9 +611,14 @@ export const strings: Strings = {
   "chat.info.sending": "იგზავნება…",
   "chat.info.failed": "გაგზავნა ვერ მოხერხდა",
   "chat.info.courier": "მეგობარმა წაიღო",
+  "chat.info.courier_desc": "გადაეცა მეშს, რომ შეძლებისდაგვარად მიიტანოს",
   "chat.info.sent": "გაგზავნილია",
   "chat.info.queued": "ელოდება გაგზავნას",
+  "chat.info.queued_desc": "ინახება ამ ტელეფონზე, სანამ მისკენ გზა გაჩნდება",
   "chat.info.waiting": "ელოდება…",
+  "chat.info.reclaimed": "დაბრუნებულია",
+  "chat.info.reclaimed_desc":
+    "ეს გადახდა შენს საფულეში დაიბრუნე, ამიტომ ის არ მიიტანება",
   "chat.action.info": "შეტყობინების ინფორმაცია",
   "chat.action.save_photos": "ფოტოებში შენახვა",
   "chat.action.save_copy": "ასლის შენახვა",
@@ -657,48 +661,6 @@ export const strings: Strings = {
   "chat.attach.live": "პირდაპირ ეთერში გასვლა",
   "chat.attach.live_desc": "გაუზიარე კამერა ახლომყოფებს",
   "chat.attach.title": "მიმაგრება",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "მდებარეობა გაზიარებულია",
-  "chat.location.received_summary": "გააზიარა თავისი მდებარეობა",
-  "chat.location.title": "მდებარეობა",
-  "chat.location.away": "{distance} {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "რუკებში გახსნა",
-  "chat.location.no_forward": "მდებარეობები არ გადაიგზავნება",
-  "chat.location.no_forward_body":
-    "მდებარეობა ერთ ადამიანს ეგზავნება. თუ გინდა, სხვასაც ჰქონდეს, გააზიარე შენი.",
-  "chat.location.no_fix": "დაუშვი მდებარეობა, რომ ნახო, რამდენად შორსაა ეს",
-  "chat.location.send_title": "შენი მდებარეობის გაგზავნა",
-  "chat.location.send_body":
-    "{name} ერთ წერტილს დაინახავს: სად ხარ ახლა. ის განუწყვეტლივ არ განახლდება.",
-  "chat.location.send": "მდებარეობის გაგზავნა",
-  "chat.location.finding": "შენი მდებარეობის ძებნა…",
-  "chat.location.no_location": "შენი მდებარეობის მიღება ვერ მოხერხდა",
-  "chat.location.no_location_body":
-    "დაუშვი მდებარეობასთან წვდომა და დარწმუნდი, რომ მდებარეობის სერვისები ჩართულია, შემდეგ კი სცადე ხელახლა.",
-  "chat.location.not_delivered": "შენი მდებარეობის გაგზავნა ვერ მოხერხდა",
-  "chat.location.not_delivered_body":
-    "მდებარეობა მხოლოდ მაშინ ღირს გასაგზავნად, სანამ მიმდინარეა, ამიტომ რიგში არ ჩერდება. სცადე, როცა {name} მიღწევადი იქნება.",
-  "chat.location.direction.n": "ჩრდილოეთით",
-  "chat.location.direction.ne": "ჩრდილო-აღმოსავლეთით",
-  "chat.location.direction.e": "აღმოსავლეთით",
-  "chat.location.direction.se": "სამხრეთ-აღმოსავლეთით",
-  "chat.location.direction.s": "სამხრეთით",
-  "chat.location.direction.sw": "სამხრეთ-დასავლეთით",
-  "chat.location.direction.w": "დასავლეთით",
-  "chat.location.direction.nw": "ჩრდილო-დასავლეთით",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "ზარი გაიგზავნა",
-  "chat.ring.received_summary": "შენ დაგირეკა",
-  "chat.ring.alert.title": "{sender} გირეკავს",
-  "chat.ring.alert.body": "შეამოწმე შენი შეტყობინებები",
-  "chat.ring.alert.open": "გახსნა",
-  "chat.ring.alert.snooze": "1 საათით გადადება",
-  "chat.ring.sent_snoozed": "ზარი გაიგზავნა · გადადებულია",
-  "chat.ring.sent_too_soon": "ზარი გაიგზავნა · ძალიან ადრე",
-  "chat.ring.sent_not_allowed": "ზარი გაიგზავნა · არ არის დაშვებული",
   "chat.attach.send_anyway": "მაინც გაგზავნა",
   "chat.attach.bitchat_unopenable": "მან შეიძლება ეს ვერ გახსნას",
   "chat.attach.bitchat_unopenable_body":
@@ -779,6 +741,48 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "მდებარეობის არხი ადამიანებს ინტერნეტით წვდება, ფოტოები, ფაილები და ხმოვანი ჩანაწერები კი ბლუთუზით მოძრაობს, ამიტომ ისინი ვერასოდეს მიაღწევდნენ.",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "მდებარეობა გაზიარებულია",
+  "chat.location.received_summary": "გააზიარა თავისი მდებარეობა",
+  "chat.location.title": "მდებარეობა",
+  "chat.location.away": "{distance} {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "რუკებში გახსნა",
+  "chat.location.no_forward": "მდებარეობები არ გადაიგზავნება",
+  "chat.location.no_forward_body":
+    "მდებარეობა ერთ ადამიანს ეგზავნება. თუ გინდა, სხვასაც ჰქონდეს, გააზიარე შენი.",
+  "chat.location.no_fix": "დაუშვი მდებარეობა, რომ ნახო, რამდენად შორსაა ეს",
+  "chat.location.send_title": "შენი მდებარეობის გაგზავნა",
+  "chat.location.send_body":
+    "{name} ერთ წერტილს დაინახავს: სად ხარ ახლა. ის განუწყვეტლივ არ განახლდება.",
+  "chat.location.send": "მდებარეობის გაგზავნა",
+  "chat.location.finding": "შენი მდებარეობის ძებნა…",
+  "chat.location.no_location": "შენი მდებარეობის მიღება ვერ მოხერხდა",
+  "chat.location.no_location_body":
+    "დაუშვი მდებარეობასთან წვდომა და დარწმუნდი, რომ მდებარეობის სერვისები ჩართულია, შემდეგ კი სცადე ხელახლა.",
+  "chat.location.not_delivered": "შენი მდებარეობის გაგზავნა ვერ მოხერხდა",
+  "chat.location.not_delivered_body":
+    "მდებარეობა მხოლოდ მაშინ ღირს გასაგზავნად, სანამ მიმდინარეა, ამიტომ რიგში არ ჩერდება. სცადე, როცა {name} მიღწევადი იქნება.",
+  "chat.location.direction.n": "ჩრდილოეთით",
+  "chat.location.direction.ne": "ჩრდილო-აღმოსავლეთით",
+  "chat.location.direction.e": "აღმოსავლეთით",
+  "chat.location.direction.se": "სამხრეთ-აღმოსავლეთით",
+  "chat.location.direction.s": "სამხრეთით",
+  "chat.location.direction.sw": "სამხრეთ-დასავლეთით",
+  "chat.location.direction.w": "დასავლეთით",
+  "chat.location.direction.nw": "ჩრდილო-დასავლეთით",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "ზარი გაიგზავნა",
+  "chat.ring.received_summary": "შენ დაგირეკა",
+  "chat.ring.alert.title": "{sender} გირეკავს",
+  "chat.ring.alert.body": "შეამოწმე შენი შეტყობინებები",
+  "chat.ring.alert.open": "გახსნა",
+  "chat.ring.alert.snooze": "1 საათით გადადება",
+  "chat.ring.sent_snoozed": "ზარი გაიგზავნა · გადადებულია",
+  "chat.ring.sent_too_soon": "ზარი გაიგზავნა · ძალიან ადრე",
+  "chat.ring.sent_not_allowed": "ზარი გაიგზავნა · არ არის დაშვებული",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "აქ ხმოვანი ჩანაწერები მიუწვდომელია",
   "chat.voice.hold_live": "დააკავე პირდაპირ სასაუბროდ",
@@ -790,6 +794,7 @@ export const strings: Strings = {
   "chat.voice.limit_reached": "ორწუთიან ზღვარს მიაღწიე, გაუშვი გასაგზავნად",
   "chat.voice.limit_sent": "ორწუთიან ზღვარს მიაღწიე, ჩანაწერი გაიგზავნა",
   "chat.voice.stop_send": "ჩაწერის შეწყვეტა და გაგზავნა",
+  "chat.voice.not_recorded": "ხმოვანი ჩანაწერი არ ჩაიწერა",
   "chat.video_note.hold": "ვიდეოჩანაწერისთვის ხანგრძლივად დააჭირეთ",
   "chat.video_note.a11y_toggle":
     "ჩაწერის დასაწყებად ან შესაჩერებლად ორჯერ შეეხეთ.",
@@ -875,11 +880,6 @@ export const strings: Strings = {
     "ამ ტოკენის მთელი შიგთავსი უკვე შენს საფულეშია, ამიტომ არაფერი დამატებულა.",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc": "გადაეცა მეშს, რომ შეძლებისდაგვარად მიიტანოს",
-  "chat.info.queued_desc": "ინახება ამ ტელეფონზე, სანამ მისკენ გზა გაჩნდება",
-  "chat.info.reclaimed": "დაბრუნებულია",
-  "chat.info.reclaimed_desc":
-    "ეს გადახდა შენს საფულეში დაიბრუნე, ამიტომ ის არ მიიტანება",
   "chat.info.about": "შესახებ",
   "chat.info.group_desc":
     "პირადი ჯგუფი. მისი წაკითხვა მხოლოდ მის წევრებს შეუძლიათ, ბლუთუზით თუ ინტერნეტით.",
@@ -1971,71 +1971,14 @@ export const strings: Strings = {
   "settings.section.network": "ქსელი და რელეები",
   "settings.section.network_desc":
     "ინტერნეტზე გადასვლა, Nostr რელეები, bitchat-თან თავსებადობა",
+  "settings.section.storage": "საცავი და მონაცემები",
+  "settings.section.storage_desc": "მოხმარება და ქეში",
   "settings.section.permissions": "ნებართვები",
   "settings.section.permissions_desc":
     "ბლუთუზი, მდებარეობა, შეტყობინებები, კამერა, მიკროფონი",
-  "settings.section.storage": "საცავი და მონაცემები",
   "settings.section.diagnostics": "დიაგნოსტიკა",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "გადამზიდები",
-  "settings.group.internet": "ინტერნეტი",
-  "settings.group.nearby": "ახლოს",
-  "settings.group.sync": "სინქრონიზაცია",
-  "settings.group.messages": "შეტყობინებები",
-  "settings.group.local": "ლოკალური",
-  "settings.group.media": "მედია",
-  "settings.group.reset": "საწყისზე დაბრუნება",
-  "settings.group.always_on": "ყოველთვის ჩართული",
-  "settings.group.notifications": "შეტყობინებები",
-  "settings.group.lock": "აპის დაბლოკვა",
-  "settings.group.blocked": "დაბლოკილი",
-  "settings.group.theme": "თემა",
-  "settings.group.font": "შრიფტი",
-  "settings.group.language": "ენა",
   "settings.section.diagnostics_desc":
     "კავშირის მდგომარეობა და ახლომდებარე მოწყობილობები",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "ბლუთუზ-კავშირები",
-  "settings.diag.ble_links_desc":
-    "მოწყობილობები, რომლებთანაც ეს ტელეფონი პირდაპირაა დაკავშირებული",
-  "settings.diag.lan": "ლოკალური ქსელი",
-  "settings.diag.lan_desc": "ერთ Wi-Fi ქსელში მყოფი ტელეფონები",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "ტელეფონიდან ტელეფონამდე როუტერის გარეშე",
-  "settings.diag.wifi_active": "მუშაობს",
-  "settings.diag.wifi_unsupported": "ამ მოწყობილობაზე მხარდაჭერილი არ არის",
-  "settings.diag.wifi_permission": "დაბლოკილია ნებართვით",
-  "settings.diag.wifi_unavailable": "ამჟამად მიუწვდომელია",
-  "settings.diag.wifi_unpaired": "არაფერია დაწყვილებული",
-  "settings.diag.wifi_unknown": "ელოდება რადიოს",
-  "settings.diag.relays": "Nostr რელეები",
-  "settings.diag.relays_desc":
-    "გამოიყენება მდებარეობის არხებისა და ინტერნეტით მისაწვდომობისთვის",
-  "settings.diag.connected": "დაკავშირებულია",
-  "settings.diag.disconnected": "არ არის დაკავშირებული",
-  "settings.diag.peer_direct": "პირდაპირი კავშირი",
-  "settings.diag.peer_relayed": "მოისმინა სხვა მოწყობილობის მეშვეობით",
-  "settings.diag.peer_relay_direct": "სარელეო კვანძი · პირდაპირი კავშირი",
-  "settings.diag.peer_relay_relayed":
-    "სარელეო კვანძი · მოისმინა სხვა მოწყობილობის მეშვეობით",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "სიგნალის მაჩვენებელი არ არის",
-  "settings.diag.no_peers": "მიღწევადობის ზონაში არავინაა",
-  "settings.diag.gcs_size": "ფილტრის ზომა",
-  "settings.diag.gcs_size_desc":
-    "ყველაზე დიდი სინქრონიზაციის ფილტრი, რომელიც ეთერში გავიდა",
-  "settings.diag.fpr": "ცრუ დადებითის მაჩვენებელი",
-  "settings.diag.fpr_desc": "რამდენად ხშირად ამბობს ფილტრი, რომ პაკეტი გვაკლია",
-  "settings.diag.footnote":
-    "აქ არაფრის შეცვლა შეიძლება. ეს მნიშვნელობები ფიქსირებულია, რომ Airhop bitchat-თან თავსებადი დარჩეს.",
-  "settings.diag.share": "დიაგნოსტიკის გაზიარება",
-  "settings.diag.share_desc":
-    "ტრანსპორტისა და პარამეტრების მდგომარეობა ხარვეზის ანგარიშისთვის. არასოდეს შეტყობინებები, სახელები ან გასაღებები.",
-  "settings.diag.share_fallback":
-    "გაზიარება ვერ გაიხსნა. სანაცვლოდ ანგარიში დაკოპირდა.",
-  "settings.section.storage_desc": "მოხმარება და ქეში",
   "settings.section.appearance": "გარეგნობა",
   "settings.section.appearance_desc": "თემა, შრიფტი და ენა",
   "settings.section.help": "დახმარება და უკუკავშირი",
@@ -2045,6 +1988,23 @@ export const strings: Strings = {
   "settings.section.support_desc": "დაეხმარე, რომ განვითარება არ შეწყდეს",
   "settings.section.about": "შესახებ",
   "settings.section.about_desc": "ვერსია, ცვლილებების ჩამონათვალი და კოდი",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "შეტყობინებები",
+  "settings.group.media": "მედია",
+  "settings.group.reset": "საწყისზე დაბრუნება",
+  "settings.group.always_on": "ყოველთვის ჩართული",
+  "settings.group.lock": "აპის დაბლოკვა",
+  "settings.group.notifications": "შეტყობინებები",
+  "settings.group.blocked": "დაბლოკილი",
+  "settings.group.internet": "ინტერნეტი",
+  "settings.group.local": "ლოკალური",
+  "settings.group.transports": "გადამზიდები",
+  "settings.group.nearby": "ახლოს",
+  "settings.group.sync": "სინქრონიზაცია",
+  "settings.group.theme": "თემა",
+  "settings.group.font": "შრიფტი",
+  "settings.group.language": "ენა",
 
   // ---- Settings: general ----
   "settings.general.undo": "გაგზავნის გაუქმება",
@@ -2326,6 +2286,23 @@ export const strings: Strings = {
   "settings.conn.turn_on": "ჩართვა",
   "settings.conn.turn_off": "გამორთვა",
 
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "მეშის ტრაფიკი",
+  "settings.storage.storage_usage": "საცავის მოხმარება",
+  "settings.storage.storage_usage_desc":
+    "შეტყობინებები, ecash და ქეშირებული დანართები",
+  "settings.storage.session_usage":
+    "ეს სესია · {sent} გაგზავნილი, {received} მიღებული",
+  "settings.storage.cache": "ქეში",
+  "settings.storage.cache_desc": "{size} დანართები",
+  "settings.storage.clear_cache": "დანართების ქეშის გასუფთავება",
+  "settings.storage.clear": "გასუფთავება",
+  "settings.storage.clear_title": "გავასუფთაოთ ქეშირებული მედია?",
+  "settings.storage.clear_body":
+    "ფოტოები, ვიდეოები, ხმოვანი ჩანაწერები და ფაილები წაიშლება ამ მოწყობილობიდან, გაგზავნილიც და მიღებულიც. მათი ხელახლა ჩამოტვირთვა შეუძლებელია: მათ ბუშტებში ეს წერია, და გამგზავნს ხელახლა გამოგზავნას სთხოვ. შეტყობინებები და საფულე ხელუხლებელი რჩება.",
+  "settings.storage.cleared": "ქეში გასუფთავდა",
+  "settings.storage.freed": "გათავისუფლდა {size}.",
+
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "ბლუთუზი",
   "settings.permissions.bluetooth_desc":
@@ -2350,25 +2327,52 @@ export const strings: Strings = {
     "სისტემის პარამეტრების გახსნა ამ ნებართვის შესაცვლელად",
   "settings.permissions.system": "სისტემა",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "მეშის ტრაფიკი",
-  "settings.storage.storage_usage": "საცავის მოხმარება",
-  "settings.storage.storage_usage_desc":
-    "შეტყობინებები, ecash და ქეშირებული დანართები",
-  "settings.storage.session_usage":
-    "ეს სესია · {sent} გაგზავნილი, {received} მიღებული",
-  "settings.storage.cache": "ქეში",
-  "settings.storage.cache_desc": "{size} დანართები",
-  "settings.storage.clear_cache": "დანართების ქეშის გასუფთავება",
-  "settings.storage.clear": "გასუფთავება",
-  "settings.storage.clear_title": "გავასუფთაოთ ქეშირებული მედია?",
-  "settings.storage.clear_body":
-    "ფოტოები, ვიდეოები, ხმოვანი ჩანაწერები და ფაილები წაიშლება ამ მოწყობილობიდან, გაგზავნილიც და მიღებულიც. მათი ხელახლა ჩამოტვირთვა შეუძლებელია: მათ ბუშტებში ეს წერია, და გამგზავნს ხელახლა გამოგზავნას სთხოვ. შეტყობინებები და საფულე ხელუხლებელი რჩება.",
-  "settings.storage.cleared": "ქეში გასუფთავდა",
-  "settings.storage.freed": "გათავისუფლდა {size}.",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "ბლუთუზ-კავშირები",
+  "settings.diag.ble_links_desc":
+    "მოწყობილობები, რომლებთანაც ეს ტელეფონი პირდაპირაა დაკავშირებული",
+  "settings.diag.lan": "ლოკალური ქსელი",
+  "settings.diag.lan_desc": "ერთ Wi-Fi ქსელში მყოფი ტელეფონები",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "ტელეფონიდან ტელეფონამდე როუტერის გარეშე",
+  "settings.diag.wifi_active": "მუშაობს",
+  "settings.diag.wifi_unsupported": "ამ მოწყობილობაზე მხარდაჭერილი არ არის",
+  "settings.diag.wifi_permission": "დაბლოკილია ნებართვით",
+  "settings.diag.wifi_unavailable": "ამჟამად მიუწვდომელია",
+  "settings.diag.wifi_unpaired": "არაფერია დაწყვილებული",
+  "settings.diag.wifi_unknown": "ელოდება რადიოს",
+  "settings.diag.relays": "Nostr რელეები",
+  "settings.diag.relays_desc":
+    "გამოიყენება მდებარეობის არხებისა და ინტერნეტით მისაწვდომობისთვის",
+  "settings.diag.connected": "დაკავშირებულია",
+  "settings.diag.disconnected": "არ არის დაკავშირებული",
+  "settings.diag.peer_direct": "პირდაპირი კავშირი",
+  "settings.diag.peer_relayed": "მოისმინა სხვა მოწყობილობის მეშვეობით",
+  "settings.diag.peer_relay_direct": "სარელეო კვანძი · პირდაპირი კავშირი",
+  "settings.diag.peer_relay_relayed":
+    "სარელეო კვანძი · მოისმინა სხვა მოწყობილობის მეშვეობით",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "სიგნალის მაჩვენებელი არ არის",
+  "settings.diag.no_peers": "მიღწევადობის ზონაში არავინაა",
+  "settings.diag.gcs_size": "ფილტრის ზომა",
+  "settings.diag.gcs_size_desc":
+    "ყველაზე დიდი სინქრონიზაციის ფილტრი, რომელიც ეთერში გავიდა",
+  "settings.diag.fpr": "ცრუ დადებითის მაჩვენებელი",
+  "settings.diag.fpr_desc": "რამდენად ხშირად ამბობს ფილტრი, რომ პაკეტი გვაკლია",
+  "settings.diag.footnote":
+    "აქ არაფრის შეცვლა შეიძლება. ეს მნიშვნელობები ფიქსირებულია, რომ Airhop bitchat-თან თავსებადი დარჩეს.",
+  "settings.diag.share": "დიაგნოსტიკის გაზიარება",
+  "settings.diag.share_desc":
+    "ტრანსპორტისა და პარამეტრების მდგომარეობა ხარვეზის ანგარიშისთვის. არასოდეს შეტყობინებები, სახელები ან გასაღებები.",
+  "settings.diag.share_fallback":
+    "გაზიარება ვერ გაიხსნა. სანაცვლოდ ანგარიში დაკოპირდა.",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "გარეგნობის დაყენება {value}-ზე",
+  "settings.theme.light": "ღია",
+  "settings.theme.light_desc": "ყოველთვის ღია პალიტრის გამოყენება",
+  "settings.theme.dark": "მუქი",
+  "settings.theme.dark_desc": "ყოველთვის მუქი პალიტრის გამოყენება",
   "settings.font.set_a11y": "თანაბარსიგანიანი შრიფტის დაყენება {value}-ზე",
   "settings.font.system": "სისტემური",
   "settings.font.system_desc":
@@ -2423,10 +2427,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "დასასრულებლად ხელახლა გახსენი Airhop",
   "settings.language.rtl_body":
     "{value}-ზე გადართვა კითხვის მიმართულებას ცვლის, Airhop-ს კი მიმართულების შეცვლა მხოლოდ გაშვებისას შეუძლია. დახურე და ხელახლა გახსენი, რომ გადართვა დასრულდეს. არაფერი იკარგება, და მანამდე შენი მეში დაკავშირებული რჩება.",
-  "settings.theme.light": "ღია",
-  "settings.theme.light_desc": "ყოველთვის ღია პალიტრის გამოყენება",
-  "settings.theme.dark": "მუქი",
-  "settings.theme.dark_desc": "ყოველთვის მუქი პალიტრის გამოყენება",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "ონლაინ",
@@ -2687,6 +2687,16 @@ export const plurals: Plurals = {
     other: "{count} დღის წინ",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    one: "{label}, {count} წაუკითხავი",
+    other: "{label}, {count} წაუკითხავი",
+  },
+  "a11y.new_count": {
+    one: "{label}, {count} ახალი",
+    other: "{label}, {count} ახალი",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     one: "კიდევ {count}-ის ჩვენება",
@@ -2698,53 +2708,34 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    one: "{label}, {count} წაუკითხავი",
-    other: "{label}, {count} წაუკითხავი",
-  },
-  "a11y.new_count": {
-    one: "{label}, {count} ახალი",
-    other: "{label}, {count} ახალი",
-  },
   "chat.a11y.unread": {
     one: "{count} წაუკითხავი",
     other: "{count} წაუკითხავი",
   },
-  "chat.thread.length_left": {
-    one: "დარჩა {count}",
-    other: "დარჩა {count}",
+  "chat.presence.active": {
+    one: "{count} აქტიური",
+    other: "{count} აქტიური",
   },
-  "settings.general.retention_days": {
-    one: "{count} დღე",
-    other: "{count} დღე",
+  "chat.presence.nearby": {
+    one: "{count} ახლოს",
+    other: "{count} ახლოს",
   },
-  "chat.info.group_reach": {
-    one: "{count} წევრიდან {reachable} მისაწვდომია",
-    other: "{count} წევრიდან {reachable} მისაწვდომია",
+  "chat.presence.members": {
+    one: "{count} წევრი",
+    other: "{count} წევრი",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     one: "პირადი ჯგუფი  ·  {count} წევრი",
     other: "პირადი ჯგუფი  ·  {count} წევრი",
   },
-  "chat.select.count": {
-    one: "არჩეულია {count}",
-    other: "არჩეულია {count}",
-  },
-  "chat.select.forward": {
-    one: "{count} შეტყობინების გადაგზავნა",
-    other: "{count} შეტყობინების გადაგზავნა",
-  },
-  "chat.forward.too_many_public": {
-    one: "საჯარო ოთახი ერთი ადამიანისგან ზედიზედ მხოლოდ {count} შეტყობინებას აჩვენებს, ამიტომ დანარჩენი დაიკარგება. ერთდროულად ნაკლები გადააგზავნე.",
-    other:
-      "საჯარო ოთახი ერთი ადამიანისგან ზედიზედ მხოლოდ {count} შეტყობინებას აჩვენებს, ამიტომ დანარჩენი დაიკარგება. ერთდროულად ნაკლები გადააგზავნე.",
-  },
-  "chat.voice.live_speaking_count": {
-    one: "{count} საუბრობს",
-    other: "{count} საუბრობს",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    one: "დარჩა {count}",
+    other: "დარჩა {count}",
+  },
   "chat.thread.queued_more": {
     one: "კიდევ {count} ელოდება გაგზავნას",
     other: "კიდევ {count} ელოდება გაგზავნას",
@@ -2769,10 +2760,34 @@ export const plurals: Plurals = {
     one: "{count} ახალი სასწრაფო განცხადება · გახსენი განცხადებები",
     other: "{count} ახალი სასწრაფო განცხადება · გახსენი განცხადებები",
   },
+  "chat.select.count": {
+    one: "არჩეულია {count}",
+    other: "არჩეულია {count}",
+  },
+  "chat.select.forward": {
+    one: "{count} შეტყობინების გადაგზავნა",
+    other: "{count} შეტყობინების გადაგზავნა",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    one: "{count} წევრიდან {reachable} მისაწვდომია",
+    other: "{count} წევრიდან {reachable} მისაწვდომია",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    one: "{count} საუბრობს",
+    other: "{count} საუბრობს",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     one: "{count}-ის დამატება",
     other: "{count}-ის დამატება",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     one: "ქრება {count} საათში",
     other: "ქრება {count} საათში",
@@ -2793,38 +2808,46 @@ export const plurals: Plurals = {
     other: "ყველა {count} შეტყობინების გასუფთავება",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    one: "საჯარო ოთახი ერთი ადამიანისგან ზედიზედ მხოლოდ {count} შეტყობინებას აჩვენებს, ამიტომ დანარჩენი დაიკარგება. ერთდროულად ნაკლები გადააგზავნე.",
+    other:
+      "საჯარო ოთახი ერთი ადამიანისგან ზედიზედ მხოლოდ {count} შეტყობინებას აჩვენებს, ამიტომ დანარჩენი დაიკარგება. ერთდროულად ნაკლები გადააგზავნე.",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    one: "მეშ-ხიდი ჩართულია · {count} ადამიანი ხიდის მიღმა",
+    other: "მეშ-ხიდი ჩართულია · {count} ადამიანი ხიდის მიღმა",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     one: "{count} კვანძი მიღწევადია",
     other: "{count} კვანძი მიღწევადია",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     one: "{count} გადასვლის მოშორებით",
     other: "{count} გადასვლის მოშორებით",
   },
-  "chat.presence.active": {
-    one: "{count} აქტიური",
-    other: "{count} აქტიური",
-  },
-  "chat.presence.nearby": {
-    one: "{count} ახლოს",
-    other: "{count} ახლოს",
-  },
-  "chat.presence.members": {
-    one: "{count} წევრი",
-    other: "{count} წევრი",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    one: "მეშ-ხიდი ჩართულია · {count} ადამიანი ხიდის მიღმა",
-    other: "მეშ-ხიდი ჩართულია · {count} ადამიანი ხიდის მიღმა",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    one: "საკომისიოები ბოლოს {count} დღის წინ შემოწმდა. თუ ამ ზარაფხანამ მას შემდეგ საკომისიო გაზარდა, გაგზავნა ოდნავ მეტი დაჯდება.",
+    other:
+      "საკომისიოები ბოლოს {count} დღის წინ შემოწმდა. თუ ამ ზარაფხანამ მას შემდეგ საკომისიო გაზარდა, გაგზავნა ოდნავ მეტი დაჯდება.",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     one: "ბალანსი {count} ზარაფხანაშია გაბნეული. გადაიტანე ერთში.",
     other: "ბალანსი {count} ზარაფხანაშია გაბნეული. გადაიტანე ერთში.",
+  },
+  "wallet.mint.unconfirmed_count": {
+    one: "{count} დაუდასტურებელი",
+    other: "{count} დაუდასტურებელი",
   },
   "wallet.mint.remove_pending": {
     one: "{count} გადახდა {mint}-ში ჯერ არ დასრულებულა. ზარაფხანის წაშლით მასზე უარს ამბობ, იმ ყველაფერთან ერთად, რაც მას ჯერ კიდევ შეეძლო დაებრუნებინა.",
@@ -2856,6 +2879,10 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    one: "{count} მონეტა უკვე დახარჯული იყო და წაიშალა.",
+    other: "{count} მონეტა უკვე დახარჯული იყო და წაიშალა.",
+  },
   "wallet.activity.show_more": {
     one: "კიდევ {count}-ის ჩვენება",
     other: "კიდევ {count}-ის ჩვენება",
@@ -2864,29 +2891,18 @@ export const plurals: Plurals = {
     one: "კიდევ {count} გადახდის ჩვენება",
     other: "კიდევ {count} გადახდის ჩვენება",
   },
-  "wallet.mint.unconfirmed_count": {
-    one: "{count} დაუდასტურებელი",
-    other: "{count} დაუდასტურებელი",
-  },
-  "wallet.send.stale_fee_note": {
-    one: "საკომისიოები ბოლოს {count} დღის წინ შემოწმდა. თუ ამ ზარაფხანამ მას შემდეგ საკომისიო გაზარდა, გაგზავნა ოდნავ მეტი დაჯდება.",
-    other:
-      "საკომისიოები ბოლოს {count} დღის წინ შემოწმდა. თუ ამ ზარაფხანამ მას შემდეგ საკომისიო გაზარდა, გაგზავნა ოდნავ მეტი დაჯდება.",
-  },
-  "wallet.spent_removed_detail": {
-    one: "{count} მონეტა უკვე დახარჯული იყო და წაიშალა.",
-    other: "{count} მონეტა უკვე დახარჯული იყო და წაიშალა.",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    one: "გახსნილია {count} რადიოკავშირი",
-    other: "გახსნილია {count} რადიოკავშირი",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     one: "{count} წამი",
     other: "{count} წამი",
   },
+  "settings.general.retention_days": {
+    one: "{count} დღე",
+    other: "{count} დღე",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     one: "დამატებულია {count} / {max}",
     other: "დამატებულია {count} / {max}",
@@ -2896,7 +2912,13 @@ export const plurals: Plurals = {
     other: "შეგიძლია {count} რელეს დამატება. ერთი წაშალე, რომ სხვა დაამატო.",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    one: "გახსნილია {count} რადიოკავშირი",
+    other: "გახსნილია {count} რადიოკავშირი",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     one: "{count} გადაცემა",
     other: "{count} გადაცემა",

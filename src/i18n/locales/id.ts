@@ -225,6 +225,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "Tinggalkan {name}? Kamu berhenti menerima pesannya, dan riwayatnya disingkirkan dari perangkat ini.",
   "chat.channels.more_options": "Pilihan lain untuk {name}",
+  "chat.channels.row_hint": "Ketuk dua kali lalu tahan untuk pilihan lain",
   "chat.channels.teleported_tag": "{level}  ·  berteleportasi",
 
   // ---- Chats: direct message list ----
@@ -237,8 +238,6 @@ export const strings: Strings = {
     "Ini menyingkirkan percakapan dari daftarmu dan menghapus pesannya. Kontaknya tetap disimpan, dan pesan baru dari mereka memulai obrolan yang baru.",
   "chat.dm.in_range": "dalam jangkauan",
   "chat.dm.row_hint": "Ketuk dua kali lalu tahan untuk pilihan lain",
-  "chat.channels.row_hint": "Ketuk dua kali lalu tahan untuk pilihan lain",
-  "chat.draft_preview": "Draf: {draft}",
   "chat.dm.none": "Tidak ada pesan langsung",
   "chat.dm.none_desc":
     "Buka tab Mesh lalu ketuk seorang rekan untuk memulai pesan langsung yang terenkripsi.",
@@ -246,8 +245,6 @@ export const strings: Strings = {
   "chat.group.info": "Info grup",
   "chat.dm.pin": "Sematkan obrolan",
   "chat.dm.unpin": "Lepas sematan obrolan",
-  "chat.pin_limit": "Maksimal {max} obrolan dapat disematkan",
-  "chat.pin_limit_body": "Lepas sematan salah satunya untuk memberi ruang.",
   "chat.dm.mute": "Bisukan obrolan",
   "chat.dm.unmute": "Bunyikan obrolan",
   "chat.dm.clear_body":
@@ -270,6 +267,7 @@ export const strings: Strings = {
   "chat.more": "Lainnya",
   "chat.no_messages": "Belum ada pesan",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "Draf: {draft}",
   "chat.presence.nearby_none": "Tidak ada orang di dekat sini",
   "chat.presence.active_none": "Tidak ada yang aktif",
   "chat.you": "Kamu",
@@ -277,6 +275,8 @@ export const strings: Strings = {
   "chat.a11y.group": "Grup {name}",
   "chat.a11y.muted": "dibisukan",
   "chat.a11y.pinned": "disematkan",
+  "chat.pin_limit": "Maksimal {max} obrolan dapat disematkan",
+  "chat.pin_limit_body": "Lepas sematan salah satunya untuk memberi ruang.",
 
   // ---- Chats: start something new ----
   "chat.new.title": "Mulai sesuatu yang baru",
@@ -518,7 +518,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "Lompat ke pesan terbaru",
   "chat.thread.nostr_key": "Kunci publik Nostr",
   "chat.thread.in_range": "Dalam jangkauan",
-  "chat.voice.not_recorded": "Catatan suaranya tidak terekam",
   "chat.thread.message": "Pesan",
   "chat.thread.message_placeholder": "Pesan…",
   "chat.thread.length_full": "Pesannya sudah penuh",
@@ -614,9 +613,14 @@ export const strings: Strings = {
   "chat.info.sending": "Mengirim…",
   "chat.info.failed": "Gagal terkirim",
   "chat.info.courier": "Dibawa seorang teman",
+  "chat.info.courier_desc": "Diserahkan ke mesh untuk pengiriman sebisanya",
   "chat.info.sent": "Terkirim",
   "chat.info.queued": "Menunggu untuk dikirim",
+  "chat.info.queued_desc": "Ditahan di ponsel ini sampai ada jalur ke mereka",
   "chat.info.waiting": "Menunggu…",
+  "chat.info.reclaimed": "Ditarik kembali",
+  "chat.info.reclaimed_desc":
+    "Kamu menarik pembayaran ini kembali ke dompetmu, jadi ia tidak akan dikirimkan",
   "chat.action.info": "Info pesan",
   "chat.action.save_photos": "Simpan ke foto",
   "chat.action.save_copy": "Simpan salinannya",
@@ -659,48 +663,6 @@ export const strings: Strings = {
   "chat.attach.live": "Siaran langsung",
   "chat.attach.live_desc": "Siarkan kamera Anda ke orang di sekitar",
   "chat.attach.title": "Lampirkan",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "Lokasi dibagikan",
-  "chat.location.received_summary": "Membagikan lokasinya",
-  "chat.location.title": "Lokasi",
-  "chat.location.away": "{distance} ke {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "Buka di Peta",
-  "chat.location.no_forward": "Lokasi tidak diteruskan",
-  "chat.location.no_forward_body":
-    "Sebuah lokasi dikirim ke satu orang. Bagikan lokasimu sendiri kalau kamu ingin orang lain memilikinya.",
-  "chat.location.no_fix": "Izinkan lokasi untuk melihat seberapa jauh ini",
-  "chat.location.send_title": "Kirim lokasimu",
-  "chat.location.send_body":
-    "{name} akan melihat satu titik: posisimu sekarang. Ia tidak terus diperbarui.",
-  "chat.location.send": "Kirim lokasi",
-  "chat.location.finding": "Mencari lokasimu…",
-  "chat.location.no_location": "Lokasimu tidak bisa diambil",
-  "chat.location.no_location_body":
-    "Izinkan akses lokasi dan pastikan layanan lokasi menyala, lalu coba lagi.",
-  "chat.location.not_delivered": "Lokasimu tidak bisa dikirim",
-  "chat.location.not_delivered_body":
-    "Sebuah lokasi hanya layak dikirim selagi masih terkini, jadi ia tidak diantrekan untuk nanti. Coba lagi saat {name} bisa dijangkau.",
-  "chat.location.direction.n": "utara",
-  "chat.location.direction.ne": "timur laut",
-  "chat.location.direction.e": "timur",
-  "chat.location.direction.se": "tenggara",
-  "chat.location.direction.s": "selatan",
-  "chat.location.direction.sw": "barat daya",
-  "chat.location.direction.w": "barat",
-  "chat.location.direction.nw": "barat laut",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "Bel dibunyikan",
-  "chat.ring.received_summary": "Membunyikan bel untukmu",
-  "chat.ring.alert.title": "{sender} membunyikan bel",
-  "chat.ring.alert.body": "Periksa pesanmu",
-  "chat.ring.alert.open": "Buka",
-  "chat.ring.alert.snooze": "Tunda 1 jam",
-  "chat.ring.sent_snoozed": "Bel dibunyikan · ditunda",
-  "chat.ring.sent_too_soon": "Bel dibunyikan · terlalu cepat",
-  "chat.ring.sent_not_allowed": "Bel dibunyikan · tidak diizinkan",
   "chat.attach.send_anyway": "Kirim saja",
   "chat.attach.bitchat_unopenable": "Mereka mungkin tidak bisa membuka ini",
   "chat.attach.bitchat_unopenable_body":
@@ -783,6 +745,48 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "Kanal lokasi menjangkau orang lewat internet, sedangkan foto, berkas, dan catatan suara berjalan lewat Bluetooth, jadi semuanya tidak akan pernah sampai.",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "Lokasi dibagikan",
+  "chat.location.received_summary": "Membagikan lokasinya",
+  "chat.location.title": "Lokasi",
+  "chat.location.away": "{distance} ke {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "Buka di Peta",
+  "chat.location.no_forward": "Lokasi tidak diteruskan",
+  "chat.location.no_forward_body":
+    "Sebuah lokasi dikirim ke satu orang. Bagikan lokasimu sendiri kalau kamu ingin orang lain memilikinya.",
+  "chat.location.no_fix": "Izinkan lokasi untuk melihat seberapa jauh ini",
+  "chat.location.send_title": "Kirim lokasimu",
+  "chat.location.send_body":
+    "{name} akan melihat satu titik: posisimu sekarang. Ia tidak terus diperbarui.",
+  "chat.location.send": "Kirim lokasi",
+  "chat.location.finding": "Mencari lokasimu…",
+  "chat.location.no_location": "Lokasimu tidak bisa diambil",
+  "chat.location.no_location_body":
+    "Izinkan akses lokasi dan pastikan layanan lokasi menyala, lalu coba lagi.",
+  "chat.location.not_delivered": "Lokasimu tidak bisa dikirim",
+  "chat.location.not_delivered_body":
+    "Sebuah lokasi hanya layak dikirim selagi masih terkini, jadi ia tidak diantrekan untuk nanti. Coba lagi saat {name} bisa dijangkau.",
+  "chat.location.direction.n": "utara",
+  "chat.location.direction.ne": "timur laut",
+  "chat.location.direction.e": "timur",
+  "chat.location.direction.se": "tenggara",
+  "chat.location.direction.s": "selatan",
+  "chat.location.direction.sw": "barat daya",
+  "chat.location.direction.w": "barat",
+  "chat.location.direction.nw": "barat laut",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "Bel dibunyikan",
+  "chat.ring.received_summary": "Membunyikan bel untukmu",
+  "chat.ring.alert.title": "{sender} membunyikan bel",
+  "chat.ring.alert.body": "Periksa pesanmu",
+  "chat.ring.alert.open": "Buka",
+  "chat.ring.alert.snooze": "Tunda 1 jam",
+  "chat.ring.sent_snoozed": "Bel dibunyikan · ditunda",
+  "chat.ring.sent_too_soon": "Bel dibunyikan · terlalu cepat",
+  "chat.ring.sent_not_allowed": "Bel dibunyikan · tidak diizinkan",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "Catatan suara tidak tersedia di sini",
   "chat.voice.hold_live": "Tahan untuk bicara langsung",
@@ -795,6 +799,7 @@ export const strings: Strings = {
     "Batas dua menit tercapai, lepaskan untuk mengirim",
   "chat.voice.limit_sent": "Batas dua menit tercapai, catatannya terkirim",
   "chat.voice.stop_send": "Hentikan perekaman lalu kirim",
+  "chat.voice.not_recorded": "Catatan suaranya tidak terekam",
   "chat.video_note.hold": "Tahan untuk merekam catatan video",
   "chat.video_note.a11y_toggle":
     "Ketuk dua kali untuk memulai atau menghentikan rekaman.",
@@ -882,11 +887,6 @@ export const strings: Strings = {
     "Semua isi token ini sudah ada di dompetmu, jadi tidak ada yang bertambah.",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc": "Diserahkan ke mesh untuk pengiriman sebisanya",
-  "chat.info.queued_desc": "Ditahan di ponsel ini sampai ada jalur ke mereka",
-  "chat.info.reclaimed": "Ditarik kembali",
-  "chat.info.reclaimed_desc":
-    "Kamu menarik pembayaran ini kembali ke dompetmu, jadi ia tidak akan dikirimkan",
   "chat.info.about": "Tentang",
   "chat.info.group_desc":
     "Sebuah grup pribadi. Hanya anggotanya yang bisa membacanya, lewat Bluetooth atau internet.",
@@ -1982,72 +1982,14 @@ export const strings: Strings = {
   "settings.section.network": "Jaringan dan relai",
   "settings.section.network_desc":
     "Cadangan internet, relai Nostr, kecocokan dengan bitchat",
+  "settings.section.storage": "Penyimpanan dan data",
+  "settings.section.storage_desc": "Pemakaian dan singgahan",
   "settings.section.permissions": "Izin",
   "settings.section.permissions_desc":
     "Bluetooth, lokasi, notifikasi, kamera, mikrofon",
-  "settings.section.storage": "Penyimpanan dan data",
   "settings.section.diagnostics": "Diagnostik",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "Pengangkut",
-  "settings.group.internet": "Internet",
-  "settings.group.nearby": "Di dekat sini",
-  "settings.group.sync": "Sinkronisasi",
-  "settings.group.messages": "Pesan",
-  "settings.group.local": "Lokal",
-  "settings.group.media": "Media",
-  "settings.group.reset": "Setel ulang",
-  "settings.group.always_on": "Selalu menyala",
-  "settings.group.notifications": "Notifikasi",
-  "settings.group.lock": "Kunci aplikasi",
-  "settings.group.blocked": "Diblokir",
-  "settings.group.theme": "Tema",
-  "settings.group.font": "Fon",
-  "settings.group.language": "Bahasa",
   "settings.section.diagnostics_desc":
     "Status sambungan dan perangkat di dekat sini",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "Tautan Bluetooth",
-  "settings.diag.ble_links_desc":
-    "Perangkat yang tersambung langsung dengan ponsel ini",
-  "settings.diag.lan": "Jaringan lokal",
-  "settings.diag.lan_desc": "Ponsel di satu jaringan Wi-Fi",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "Ponsel ke ponsel tanpa perute",
-  "settings.diag.wifi_active": "Berjalan",
-  "settings.diag.wifi_unsupported": "Tidak didukung di perangkat ini",
-  "settings.diag.wifi_permission": "Diblokir oleh sebuah izin",
-  "settings.diag.wifi_unavailable": "Tidak tersedia saat ini",
-  "settings.diag.wifi_unpaired": "Belum ada yang disandingkan",
-  "settings.diag.wifi_unknown": "Menunggu radio",
-  "settings.diag.relays": "Relai Nostr",
-  "settings.diag.relays_desc":
-    "Dipakai untuk kanal lokasi dan jangkauan lewat internet",
-  "settings.diag.connected": "Tersambung",
-  "settings.diag.disconnected": "Tidak tersambung",
-  "settings.diag.peer_direct": "Tautan langsung",
-  "settings.diag.peer_relayed": "Terdengar lewat perangkat lain",
-  "settings.diag.peer_relay_direct": "Simpul relai · Tautan langsung",
-  "settings.diag.peer_relay_relayed":
-    "Simpul relai · Terdengar lewat perangkat lain",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "Tidak ada pembacaan sinyal",
-  "settings.diag.no_peers": "Tidak ada siapa pun dalam jangkauan",
-  "settings.diag.gcs_size": "Ukuran filter",
-  "settings.diag.gcs_size_desc":
-    "Filter sinkronisasi terbesar yang dilepas ke udara",
-  "settings.diag.fpr": "Tingkat positif palsu",
-  "settings.diag.fpr_desc":
-    "Seberapa sering filter mengaku punya paket yang justru tidak kita punya",
-  "settings.diag.footnote":
-    "Tidak ada yang bisa diubah di sini. Nilai-nilai ini dipatok agar Airhop tetap cocok dengan bitchat.",
-  "settings.diag.share": "Bagikan diagnostik",
-  "settings.diag.share_desc":
-    "Detail transport dan pengaturan untuk laporan bug. Pesan, nama, dan kunci tidak disertakan.",
-  "settings.diag.share_fallback":
-    "Tidak bisa membuka berbagi. Laporan disalin sebagai gantinya.",
-  "settings.section.storage_desc": "Pemakaian dan singgahan",
   "settings.section.appearance": "Tampilan",
   "settings.section.appearance_desc": "Tema, fon, dan bahasa",
   "settings.section.help": "Bantuan dan masukan",
@@ -2056,6 +1998,23 @@ export const strings: Strings = {
   "settings.section.support_desc": "Bantu agar pengembangan terus berjalan",
   "settings.section.about": "Tentang",
   "settings.section.about_desc": "Versi, daftar perubahan, dan kode sumber",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "Pesan",
+  "settings.group.media": "Media",
+  "settings.group.reset": "Setel ulang",
+  "settings.group.always_on": "Selalu menyala",
+  "settings.group.lock": "Kunci aplikasi",
+  "settings.group.notifications": "Notifikasi",
+  "settings.group.blocked": "Diblokir",
+  "settings.group.internet": "Internet",
+  "settings.group.local": "Lokal",
+  "settings.group.transports": "Pengangkut",
+  "settings.group.nearby": "Di dekat sini",
+  "settings.group.sync": "Sinkronisasi",
+  "settings.group.theme": "Tema",
+  "settings.group.font": "Fon",
+  "settings.group.language": "Bahasa",
 
   // ---- Settings: general ----
   "settings.general.undo": "Batalkan kirim",
@@ -2345,6 +2304,23 @@ export const strings: Strings = {
   "settings.conn.turn_on": "Nyalakan",
   "settings.conn.turn_off": "Matikan",
 
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "Lalu lintas mesh",
+  "settings.storage.storage_usage": "Pemakaian penyimpanan",
+  "settings.storage.storage_usage_desc":
+    "Pesan, ecash, dan lampiran di singgahan",
+  "settings.storage.session_usage":
+    "Sesi ini · {sent} terkirim, {received} diterima",
+  "settings.storage.cache": "Singgahan",
+  "settings.storage.cache_desc": "{size} lampiran",
+  "settings.storage.clear_cache": "Bersihkan singgahan lampiran",
+  "settings.storage.clear": "Bersihkan",
+  "settings.storage.clear_title": "Bersihkan media di singgahan?",
+  "settings.storage.clear_body":
+    "Foto, video, catatan suara, dan berkas disingkirkan dari perangkat ini, baik yang terkirim maupun yang diterima. Semuanya tidak bisa diunduh lagi: gelembungnya akan mengatakan begitu, dan kamu bisa meminta pengirimnya mengirim ulang. Pesan dan dompet tidak tersentuh.",
+  "settings.storage.cleared": "Singgahan dibersihkan",
+  "settings.storage.freed": "Membebaskan {size}.",
+
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "Bluetooth",
   "settings.permissions.bluetooth_desc":
@@ -2369,25 +2345,53 @@ export const strings: Strings = {
     "Buka pengaturan sistem untuk mengubah izin ini",
   "settings.permissions.system": "Sistem",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "Lalu lintas mesh",
-  "settings.storage.storage_usage": "Pemakaian penyimpanan",
-  "settings.storage.storage_usage_desc":
-    "Pesan, ecash, dan lampiran di singgahan",
-  "settings.storage.session_usage":
-    "Sesi ini · {sent} terkirim, {received} diterima",
-  "settings.storage.cache": "Singgahan",
-  "settings.storage.cache_desc": "{size} lampiran",
-  "settings.storage.clear_cache": "Bersihkan singgahan lampiran",
-  "settings.storage.clear": "Bersihkan",
-  "settings.storage.clear_title": "Bersihkan media di singgahan?",
-  "settings.storage.clear_body":
-    "Foto, video, catatan suara, dan berkas disingkirkan dari perangkat ini, baik yang terkirim maupun yang diterima. Semuanya tidak bisa diunduh lagi: gelembungnya akan mengatakan begitu, dan kamu bisa meminta pengirimnya mengirim ulang. Pesan dan dompet tidak tersentuh.",
-  "settings.storage.cleared": "Singgahan dibersihkan",
-  "settings.storage.freed": "Membebaskan {size}.",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "Tautan Bluetooth",
+  "settings.diag.ble_links_desc":
+    "Perangkat yang tersambung langsung dengan ponsel ini",
+  "settings.diag.lan": "Jaringan lokal",
+  "settings.diag.lan_desc": "Ponsel di satu jaringan Wi-Fi",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "Ponsel ke ponsel tanpa perute",
+  "settings.diag.wifi_active": "Berjalan",
+  "settings.diag.wifi_unsupported": "Tidak didukung di perangkat ini",
+  "settings.diag.wifi_permission": "Diblokir oleh sebuah izin",
+  "settings.diag.wifi_unavailable": "Tidak tersedia saat ini",
+  "settings.diag.wifi_unpaired": "Belum ada yang disandingkan",
+  "settings.diag.wifi_unknown": "Menunggu radio",
+  "settings.diag.relays": "Relai Nostr",
+  "settings.diag.relays_desc":
+    "Dipakai untuk kanal lokasi dan jangkauan lewat internet",
+  "settings.diag.connected": "Tersambung",
+  "settings.diag.disconnected": "Tidak tersambung",
+  "settings.diag.peer_direct": "Tautan langsung",
+  "settings.diag.peer_relayed": "Terdengar lewat perangkat lain",
+  "settings.diag.peer_relay_direct": "Simpul relai · Tautan langsung",
+  "settings.diag.peer_relay_relayed":
+    "Simpul relai · Terdengar lewat perangkat lain",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "Tidak ada pembacaan sinyal",
+  "settings.diag.no_peers": "Tidak ada siapa pun dalam jangkauan",
+  "settings.diag.gcs_size": "Ukuran filter",
+  "settings.diag.gcs_size_desc":
+    "Filter sinkronisasi terbesar yang dilepas ke udara",
+  "settings.diag.fpr": "Tingkat positif palsu",
+  "settings.diag.fpr_desc":
+    "Seberapa sering filter mengaku punya paket yang justru tidak kita punya",
+  "settings.diag.footnote":
+    "Tidak ada yang bisa diubah di sini. Nilai-nilai ini dipatok agar Airhop tetap cocok dengan bitchat.",
+  "settings.diag.share": "Bagikan diagnostik",
+  "settings.diag.share_desc":
+    "Detail transport dan pengaturan untuk laporan bug. Pesan, nama, dan kunci tidak disertakan.",
+  "settings.diag.share_fallback":
+    "Tidak bisa membuka berbagi. Laporan disalin sebagai gantinya.",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "Setel tampilan ke {value}",
+  "settings.theme.light": "Terang",
+  "settings.theme.light_desc": "Selalu pakai palet terang",
+  "settings.theme.dark": "Gelap",
+  "settings.theme.dark_desc": "Selalu pakai palet gelap",
   "settings.font.set_a11y": "Setel fon lebar tetap ke {value}",
   "settings.font.system": "Sistem",
   "settings.font.system_desc": "Memakai fon lebar tetap bawaan perangkatmu",
@@ -2441,10 +2445,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "Buka lagi Airhop untuk menuntaskannya",
   "settings.language.rtl_body":
     "Beralih ke {value} mengubah arah baca, dan Airhop hanya bisa mengubah arah saat mulai berjalan. Tutup lalu buka lagi untuk menuntaskan peralihannya. Tidak ada yang hilang, dan mesh-mu tetap tersambung sampai kamu melakukannya.",
-  "settings.theme.light": "Terang",
-  "settings.theme.light_desc": "Selalu pakai palet terang",
-  "settings.theme.dark": "Gelap",
-  "settings.theme.dark_desc": "Selalu pakai palet gelap",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "Daring",
@@ -2698,6 +2698,14 @@ export const plurals: Plurals = {
     other: "{count} hari lalu",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    other: "{label}, {count} belum dibaca",
+  },
+  "a11y.new_count": {
+    other: "{label}, {count} baru",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     other: "Tampilkan {count} lagi",
@@ -2707,42 +2715,28 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    other: "{label}, {count} belum dibaca",
-  },
-  "a11y.new_count": {
-    other: "{label}, {count} baru",
-  },
   "chat.a11y.unread": {
     other: "{count} belum dibaca",
   },
-  "chat.thread.length_left": {
-    other: "sisa {count}",
+  "chat.presence.active": {
+    other: "{count} aktif",
   },
-  "settings.general.retention_days": {
-    other: "{count} hari",
+  "chat.presence.nearby": {
+    other: "{count} di dekat sini",
   },
-  "chat.info.group_reach": {
-    other: "{reachable} dari {count} anggota dapat dijangkau",
+  "chat.presence.members": {
+    other: "{count} anggota",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     other: "Grup pribadi  ·  {count} anggota",
   },
-  "chat.select.count": {
-    other: "{count} dipilih",
-  },
-  "chat.select.forward": {
-    other: "Teruskan {count} pesan",
-  },
-  "chat.forward.too_many_public": {
-    other:
-      "Ruang publik hanya menampilkan {count} pesan berturut-turut dari satu orang, jadi sisanya akan hilang. Teruskan lebih sedikit sekaligus.",
-  },
-  "chat.voice.live_speaking_count": {
-    other: "{count} sedang bicara",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    other: "sisa {count}",
+  },
   "chat.thread.queued_more": {
     other: "{count} lagi menunggu untuk dikirim",
   },
@@ -2761,9 +2755,29 @@ export const plurals: Plurals = {
   "chat.board.urgent_many": {
     other: "{count} pengumuman mendesak baru · buka Pengumuman",
   },
+  "chat.select.count": {
+    other: "{count} dipilih",
+  },
+  "chat.select.forward": {
+    other: "Teruskan {count} pesan",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    other: "{reachable} dari {count} anggota dapat dijangkau",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    other: "{count} sedang bicara",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     other: "Tambah {count}",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     other: "memudar dalam {count} jam",
   },
@@ -2780,31 +2794,39 @@ export const plurals: Plurals = {
     other: "Bersihkan semua {count} notifikasi",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    other:
+      "Ruang publik hanya menampilkan {count} pesan berturut-turut dari satu orang, jadi sisanya akan hilang. Teruskan lebih sedikit sekaligus.",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    other: "Jembatan mesh menyala · {count} orang di seberang jembatan",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     other: "{count} rekan dalam jangkauan",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     other: "{count} lompatan dari sini",
   },
-  "chat.presence.active": {
-    other: "{count} aktif",
-  },
-  "chat.presence.nearby": {
-    other: "{count} di dekat sini",
-  },
-  "chat.presence.members": {
-    other: "{count} anggota",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    other: "Jembatan mesh menyala · {count} orang di seberang jembatan",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    other:
+      "Biaya terakhir diperiksa {count} hari lalu. Kalau mint ini sudah menaikkannya sejak itu, pengiriman bisa jadi sedikit lebih mahal.",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     other: "Saldo terbagi di {count} mint. Pindahkan ke satu saja.",
+  },
+  "wallet.mint.unconfirmed_count": {
+    other: "{count} belum dikonfirmasi",
   },
   "wallet.mint.remove_pending": {
     other:
@@ -2831,30 +2853,25 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    other: "{count} koin sudah terpakai dan telah dihapus.",
+  },
   "wallet.activity.show_more": {
     other: "Tampilkan {count} lagi",
   },
   "wallet.activity.show_more_a11y": {
     other: "Tampilkan {count} pembayaran lagi",
   },
-  "wallet.mint.unconfirmed_count": {
-    other: "{count} belum dikonfirmasi",
-  },
-  "wallet.send.stale_fee_note": {
-    other:
-      "Biaya terakhir diperiksa {count} hari lalu. Kalau mint ini sudah menaikkannya sejak itu, pengiriman bisa jadi sedikit lebih mahal.",
-  },
-  "wallet.spent_removed_detail": {
-    other: "{count} koin sudah terpakai dan telah dihapus.",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    other: "{count} tautan radio terbuka",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     other: "{count} detik",
   },
+  "settings.general.retention_days": {
+    other: "{count} hari",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     other: "{count} dari {max} ditambahkan",
   },
@@ -2863,7 +2880,12 @@ export const plurals: Plurals = {
       "Kamu bisa menambahkan {count} relai. Singkirkan satu untuk menambah yang lain.",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    other: "{count} tautan radio terbuka",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     other: "{count} transfer",
   },

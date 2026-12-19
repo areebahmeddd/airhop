@@ -224,6 +224,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "{name} ஐ விட்டு விலகவா? அதன் செய்திகள் உங்களுக்கு வருவது நின்றுவிடும், அதன் வரலாறு இந்தச் சாதனத்திலிருந்து அகற்றப்படும்.",
   "chat.channels.more_options": "{name} க்கான மேலும் தேர்வுகள்",
+  "chat.channels.row_hint": "மேலும் தேர்வுகளுக்கு இருமுறை தட்டிப் பிடித்திருங்கள்",
   "chat.channels.teleported_tag": "{level}  ·  தொலைவிலிருந்து",
 
   // ---- Chats: direct message list ----
@@ -236,8 +237,6 @@ export const strings: Strings = {
     "இது உரையாடலை உங்கள் பட்டியலிலிருந்து அகற்றி அதன் செய்திகளை நீக்குகிறது. தொடர்பு அப்படியே இருக்கும், அவர்களிடமிருந்து வரும் புதிய செய்தி புதிய அரட்டையைத் தொடங்கும்.",
   "chat.dm.in_range": "வரம்பில்",
   "chat.dm.row_hint": "மேலும் தேர்வுகளுக்கு இருமுறை தட்டிப் பிடித்திருங்கள்",
-  "chat.channels.row_hint": "மேலும் தேர்வுகளுக்கு இருமுறை தட்டிப் பிடித்திருங்கள்",
-  "chat.draft_preview": "வரைவு: {draft}",
   "chat.dm.none": "நேரடிச் செய்திகள் இல்லை",
   "chat.dm.none_desc":
     "குறியாக்கம் செய்யப்பட்ட நேரடிச் செய்தியைத் தொடங்க மெஷ் தாவலுக்குச் சென்று ஒரு பியரைத் தட்டுங்கள்.",
@@ -245,8 +244,6 @@ export const strings: Strings = {
   "chat.group.info": "குழுத் தகவல்",
   "chat.dm.pin": "அரட்டையை முள்ளால் குத்து",
   "chat.dm.unpin": "அரட்டையின் முள்ளை அகற்று",
-  "chat.pin_limit": "அதிகபட்சம் {max} அரட்டைகளை முள்ளால் குத்தலாம்",
-  "chat.pin_limit_body": "இடம் பெற ஒன்றின் பின்னை நீக்குங்கள்.",
   "chat.dm.mute": "அரட்டையை ஒலியடக்கு",
   "chat.dm.unmute": "அரட்டையின் ஒலியடக்கத்தை நீக்கு",
   "chat.dm.clear_body":
@@ -269,6 +266,7 @@ export const strings: Strings = {
   "chat.more": "மேலும்",
   "chat.no_messages": "இன்னும் செய்திகள் இல்லை",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "வரைவு: {draft}",
   "chat.presence.nearby_none": "அருகில் யாரும் இல்லை",
   "chat.presence.active_none": "யாரும் செயலில் இல்லை",
   "chat.you": "நீங்கள்",
@@ -276,6 +274,8 @@ export const strings: Strings = {
   "chat.a11y.group": "குழு {name}",
   "chat.a11y.muted": "ஒலியடக்கம்",
   "chat.a11y.pinned": "முள்ளால் குத்தப்பட்டது",
+  "chat.pin_limit": "அதிகபட்சம் {max} அரட்டைகளை முள்ளால் குத்தலாம்",
+  "chat.pin_limit_body": "இடம் பெற ஒன்றின் பின்னை நீக்குங்கள்.",
 
   // ---- Chats: start something new ----
   "chat.new.title": "புதிதாக ஒன்றைத் தொடங்குங்கள்",
@@ -514,7 +514,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "சமீபத்திய செய்திக்குச் செல்",
   "chat.thread.nostr_key": "Nostr பொதுச் சாவி",
   "chat.thread.in_range": "வரம்பில்",
-  "chat.voice.not_recorded": "குரல் குறிப்பு பதிவாகவில்லை",
   "chat.thread.message": "செய்தி",
   "chat.thread.message_placeholder": "செய்தி…",
   "chat.thread.length_full": "செய்தி நிரம்பிவிட்டது",
@@ -607,9 +606,15 @@ export const strings: Strings = {
   "chat.info.sending": "அனுப்புகிறது…",
   "chat.info.failed": "அனுப்ப முடியவில்லை",
   "chat.info.courier": "ஒரு நண்பர் சுமந்து சென்றார்",
+  "chat.info.courier_desc": "இயன்றவரை சேர்ப்பிக்க மெஷிடம் ஒப்படைக்கப்பட்டது",
   "chat.info.sent": "அனுப்பப்பட்டது",
   "chat.info.queued": "அனுப்பக் காத்திருக்கிறது",
+  "chat.info.queued_desc":
+    "அவர்களை அடைய வழி கிடைக்கும் வரை இந்தத் தொலைபேசியிலேயே வைக்கப்பட்டுள்ளது",
   "chat.info.waiting": "காத்திருக்கிறது…",
+  "chat.info.reclaimed": "திரும்பப் பெறப்பட்டது",
+  "chat.info.reclaimed_desc":
+    "இந்தப் பணப்பரிமாற்றத்தை உங்கள் பணப்பைக்கே திரும்ப எடுத்துக்கொண்டீர்கள், எனவே இது சேர்ப்பிக்கப்படாது",
   "chat.action.info": "செய்தித் தகவல்",
   "chat.action.save_photos": "புகைப்படங்களில் சேமி",
   "chat.action.save_copy": "ஒரு நகலைச் சேமி",
@@ -652,49 +657,6 @@ export const strings: Strings = {
   "chat.attach.live": "நேரலைக்குச் செல்",
   "chat.attach.live_desc": "அருகிலுள்ளவர்களுக்கு உங்கள் கேமராவை நேரலையாக்குங்கள்",
   "chat.attach.title": "இணை",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "இடம் பகிரப்பட்டது",
-  "chat.location.received_summary": "தன் இடத்தைப் பகிர்ந்தார்",
-  "chat.location.title": "இடம்",
-  "chat.location.away": "{distance} {direction} நோக்கி",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "வரைபடத்தில் திற",
-  "chat.location.no_forward": "இடங்கள் முன்னனுப்பப்படுவதில்லை",
-  "chat.location.no_forward_body":
-    "ஓர் இடம் ஒருவருக்கு மட்டுமே அனுப்பப்படுகிறது. வேறொருவரிடம் இருக்க வேண்டுமெனில் உங்கள் இடத்தைப் பகிருங்கள்.",
-  "chat.location.no_fix":
-    "இது எவ்வளவு தொலைவில் என்பதைப் பார்க்க இட அணுகலை அனுமதியுங்கள்",
-  "chat.location.send_title": "உங்கள் இடத்தை அனுப்பு",
-  "chat.location.send_body":
-    "{name} ஒரு புள்ளியைப் பார்ப்பார்: நீங்கள் இப்போது இருக்கும் இடம். இது தொடர்ந்து புதுப்பிக்கப்படாது.",
-  "chat.location.send": "இடத்தை அனுப்பு",
-  "chat.location.finding": "உங்கள் இடத்தைக் கண்டறிகிறது…",
-  "chat.location.no_location": "உங்கள் இடத்தைப் பெற முடியவில்லை",
-  "chat.location.no_location_body":
-    "இட அணுகலை அனுமதித்து, இடச் சேவைகள் இயக்கத்தில் உள்ளதா என உறுதிசெய்து, மீண்டும் முயலுங்கள்.",
-  "chat.location.not_delivered": "உங்கள் இடத்தை அனுப்ப முடியவில்லை",
-  "chat.location.not_delivered_body":
-    "ஓர் இடம் தற்போதையதாக இருக்கும்போது மட்டுமே அனுப்பத் தகுந்தது, எனவே அது பின்னுக்கு வரிசையில் வைக்கப்படுவதில்லை. {name} ஐ அடையக்கூடியபோது மீண்டும் முயலுங்கள்.",
-  "chat.location.direction.n": "வடக்கு",
-  "chat.location.direction.ne": "வடகிழக்கு",
-  "chat.location.direction.e": "கிழக்கு",
-  "chat.location.direction.se": "தென்கிழக்கு",
-  "chat.location.direction.s": "தெற்கு",
-  "chat.location.direction.sw": "தென்மேற்கு",
-  "chat.location.direction.w": "மேற்கு",
-  "chat.location.direction.nw": "வடமேற்கு",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "அழைப்பு அனுப்பப்பட்டது",
-  "chat.ring.received_summary": "உங்களை அழைத்தார்",
-  "chat.ring.alert.title": "{sender} உங்களை அழைக்கிறார்",
-  "chat.ring.alert.body": "உங்கள் செய்திகளைச் சரிபார்க்கவும்",
-  "chat.ring.alert.open": "திற",
-  "chat.ring.alert.snooze": "1 மணிநேரம் ஒத்திவை",
-  "chat.ring.sent_snoozed": "அழைப்பு அனுப்பப்பட்டது · ஒத்திவைக்கப்பட்டது",
-  "chat.ring.sent_too_soon": "அழைப்பு அனுப்பப்பட்டது · மிக விரைவில்",
-  "chat.ring.sent_not_allowed": "அழைப்பு அனுப்பப்பட்டது · அனுமதி இல்லை",
   "chat.attach.send_anyway": "எப்படியும் அனுப்பு",
   "chat.attach.bitchat_unopenable": "அவர்களால் இதைத் திறக்க முடியாமல் போகலாம்",
   "chat.attach.bitchat_unopenable_body":
@@ -778,6 +740,49 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "இடச் சேனல் இணையம் வழியாக மக்களை அடைகிறது, புகைப்படங்கள், கோப்புகள், குரல் குறிப்புகள் புளூடூத் வழியாகப் பயணிக்கின்றன, எனவே அவை ஒருபோதும் சென்றடையாது.",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "இடம் பகிரப்பட்டது",
+  "chat.location.received_summary": "தன் இடத்தைப் பகிர்ந்தார்",
+  "chat.location.title": "இடம்",
+  "chat.location.away": "{distance} {direction} நோக்கி",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "வரைபடத்தில் திற",
+  "chat.location.no_forward": "இடங்கள் முன்னனுப்பப்படுவதில்லை",
+  "chat.location.no_forward_body":
+    "ஓர் இடம் ஒருவருக்கு மட்டுமே அனுப்பப்படுகிறது. வேறொருவரிடம் இருக்க வேண்டுமெனில் உங்கள் இடத்தைப் பகிருங்கள்.",
+  "chat.location.no_fix":
+    "இது எவ்வளவு தொலைவில் என்பதைப் பார்க்க இட அணுகலை அனுமதியுங்கள்",
+  "chat.location.send_title": "உங்கள் இடத்தை அனுப்பு",
+  "chat.location.send_body":
+    "{name} ஒரு புள்ளியைப் பார்ப்பார்: நீங்கள் இப்போது இருக்கும் இடம். இது தொடர்ந்து புதுப்பிக்கப்படாது.",
+  "chat.location.send": "இடத்தை அனுப்பு",
+  "chat.location.finding": "உங்கள் இடத்தைக் கண்டறிகிறது…",
+  "chat.location.no_location": "உங்கள் இடத்தைப் பெற முடியவில்லை",
+  "chat.location.no_location_body":
+    "இட அணுகலை அனுமதித்து, இடச் சேவைகள் இயக்கத்தில் உள்ளதா என உறுதிசெய்து, மீண்டும் முயலுங்கள்.",
+  "chat.location.not_delivered": "உங்கள் இடத்தை அனுப்ப முடியவில்லை",
+  "chat.location.not_delivered_body":
+    "ஓர் இடம் தற்போதையதாக இருக்கும்போது மட்டுமே அனுப்பத் தகுந்தது, எனவே அது பின்னுக்கு வரிசையில் வைக்கப்படுவதில்லை. {name} ஐ அடையக்கூடியபோது மீண்டும் முயலுங்கள்.",
+  "chat.location.direction.n": "வடக்கு",
+  "chat.location.direction.ne": "வடகிழக்கு",
+  "chat.location.direction.e": "கிழக்கு",
+  "chat.location.direction.se": "தென்கிழக்கு",
+  "chat.location.direction.s": "தெற்கு",
+  "chat.location.direction.sw": "தென்மேற்கு",
+  "chat.location.direction.w": "மேற்கு",
+  "chat.location.direction.nw": "வடமேற்கு",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "அழைப்பு அனுப்பப்பட்டது",
+  "chat.ring.received_summary": "உங்களை அழைத்தார்",
+  "chat.ring.alert.title": "{sender} உங்களை அழைக்கிறார்",
+  "chat.ring.alert.body": "உங்கள் செய்திகளைச் சரிபார்க்கவும்",
+  "chat.ring.alert.open": "திற",
+  "chat.ring.alert.snooze": "1 மணிநேரம் ஒத்திவை",
+  "chat.ring.sent_snoozed": "அழைப்பு அனுப்பப்பட்டது · ஒத்திவைக்கப்பட்டது",
+  "chat.ring.sent_too_soon": "அழைப்பு அனுப்பப்பட்டது · மிக விரைவில்",
+  "chat.ring.sent_not_allowed": "அழைப்பு அனுப்பப்பட்டது · அனுமதி இல்லை",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "இங்கே குரல் குறிப்புகள் கிடைக்கவில்லை",
   "chat.voice.hold_live": "நேரடியாகப் பேச அழுத்திப் பிடியுங்கள்",
@@ -789,6 +794,7 @@ export const strings: Strings = {
   "chat.voice.limit_reached": "இரண்டு நிமிட வரம்பு எட்டப்பட்டது, அனுப்ப விடுங்கள்",
   "chat.voice.limit_sent": "இரண்டு நிமிட வரம்பு எட்டப்பட்டது, குறிப்பு அனுப்பப்பட்டது",
   "chat.voice.stop_send": "பதிவை நிறுத்தி அனுப்பு",
+  "chat.voice.not_recorded": "குரல் குறிப்பு பதிவாகவில்லை",
   "chat.video_note.hold": "வீடியோ குறிப்பைப் பதிவுசெய்ய அழுத்திப் பிடிக்கவும்",
   "chat.video_note.a11y_toggle": "பதிவைத் தொடங்க அல்லது நிறுத்த இருமுறை தட்டவும்.",
   "chat.video_note.not_recorded": "வீடியோ குறிப்பு பதிவாகவில்லை",
@@ -872,12 +878,6 @@ export const strings: Strings = {
     "இந்த டோக்கனில் உள்ள அனைத்தும் ஏற்கெனவே உங்கள் பணப்பையில் உள்ளன, எனவே எதுவும் சேர்க்கப்படவில்லை.",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc": "இயன்றவரை சேர்ப்பிக்க மெஷிடம் ஒப்படைக்கப்பட்டது",
-  "chat.info.queued_desc":
-    "அவர்களை அடைய வழி கிடைக்கும் வரை இந்தத் தொலைபேசியிலேயே வைக்கப்பட்டுள்ளது",
-  "chat.info.reclaimed": "திரும்பப் பெறப்பட்டது",
-  "chat.info.reclaimed_desc":
-    "இந்தப் பணப்பரிமாற்றத்தை உங்கள் பணப்பைக்கே திரும்ப எடுத்துக்கொண்டீர்கள், எனவே இது சேர்ப்பிக்கப்படாது",
   "chat.info.about": "பற்றி",
   "chat.info.group_desc":
     "ஒரு தனிப்பட்ட குழு. அதன் உறுப்பினர்கள் மட்டுமே படிக்க முடியும், புளூடூத் அல்லது இணையம் வழியாக.",
@@ -1972,68 +1972,13 @@ export const strings: Strings = {
   "settings.section.network": "வலையமைப்பும் ரிலேக்களும்",
   "settings.section.network_desc":
     "இணைய மாற்று, Nostr ரிலேக்கள், bitchat உடன் இயைபு",
+  "settings.section.storage": "சேமிப்பும் தரவும்",
+  "settings.section.storage_desc": "பயன்பாடும் தற்காலிகச் சேமிப்பும்",
   "settings.section.permissions": "அனுமதிகள்",
   "settings.section.permissions_desc":
     "புளூடூத், இடம், அறிவிப்புகள், கேமரா, ஒலிவாங்கி",
-  "settings.section.storage": "சேமிப்பும் தரவும்",
   "settings.section.diagnostics": "கண்டறிதல்",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "கடத்திகள்",
-  "settings.group.internet": "இணையம்",
-  "settings.group.nearby": "அருகில்",
-  "settings.group.sync": "ஒத்திசைவு",
-  "settings.group.messages": "செய்திகள்",
-  "settings.group.local": "உள்ளூர்",
-  "settings.group.media": "ஊடகம்",
-  "settings.group.reset": "மீட்டமைப்பு",
-  "settings.group.always_on": "எப்போதும் இயக்கத்தில்",
-  "settings.group.notifications": "அறிவிப்புகள்",
-  "settings.group.lock": "ஆப் பூட்டு",
-  "settings.group.blocked": "தடுக்கப்பட்டவை",
-  "settings.group.theme": "தீம்",
-  "settings.group.font": "எழுத்துரு",
-  "settings.group.language": "மொழி",
   "settings.section.diagnostics_desc": "இணைப்பு நிலையும் அருகிலுள்ள சாதனங்களும்",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "புளூடூத் இணைப்புகள்",
-  "settings.diag.ble_links_desc": "இந்தத் தொலைபேசி நேரடியாக இணைந்திருக்கும் சாதனங்கள்",
-  "settings.diag.lan": "உள்ளக நெட்வொர்க்",
-  "settings.diag.lan_desc": "ஒரே Wi-Fi நெட்வொர்க்கில் உள்ள தொலைபேசிகள்",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "திசைவி இன்றி தொலைபேசியிலிருந்து தொலைபேசிக்கு",
-  "settings.diag.wifi_active": "இயங்குகிறது",
-  "settings.diag.wifi_unsupported": "இந்தச் சாதனத்தில் ஆதரிக்கப்படவில்லை",
-  "settings.diag.wifi_permission": "ஓர் அனுமதியால் தடுக்கப்பட்டது",
-  "settings.diag.wifi_unavailable": "இப்போது கிடைக்கவில்லை",
-  "settings.diag.wifi_unpaired": "எதுவும் இணைக்கப்படவில்லை",
-  "settings.diag.wifi_unknown": "வானொலிக்குக் காத்திருக்கிறது",
-  "settings.diag.relays": "Nostr ரிலேக்கள்",
-  "settings.diag.relays_desc": "இடச் சேனல்களுக்கும் இணைய அணுகலுக்கும் பயன்படுகின்றன",
-  "settings.diag.connected": "இணைக்கப்பட்டது",
-  "settings.diag.disconnected": "இணைக்கப்படவில்லை",
-  "settings.diag.peer_direct": "நேரடி இணைப்பு",
-  "settings.diag.peer_relayed": "மற்றொரு சாதனம் வழியாகக் கேட்கப்பட்டது",
-  "settings.diag.peer_relay_direct": "ரிலே முனை · நேரடி இணைப்பு",
-  "settings.diag.peer_relay_relayed":
-    "ரிலே முனை · மற்றொரு சாதனம் வழியாகக் கேட்கப்பட்டது",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "சமிக்ஞை அளவீடு இல்லை",
-  "settings.diag.no_peers": "வரம்பில் யாரும் இல்லை",
-  "settings.diag.gcs_size": "வடிகட்டி அளவு",
-  "settings.diag.gcs_size_desc": "காற்றில் அனுப்பப்பட்ட மிகப்பெரிய ஒத்திசைவு வடிகட்டி",
-  "settings.diag.fpr": "தவறான நேர்மறை விகிதம்",
-  "settings.diag.fpr_desc":
-    "நம்மிடம் இல்லாத பொட்டலம் இருப்பதாக வடிகட்டி எத்தனை முறை கூறுகிறது",
-  "settings.diag.footnote":
-    "இங்கே எதையும் மாற்ற முடியாது. Airhop bitchat உடன் இயைந்திருக்கவே இந்த மதிப்புகள் நிலைநிறுத்தப்பட்டுள்ளன.",
-  "settings.diag.share": "கண்டறிதலைப் பகிர்",
-  "settings.diag.share_desc":
-    "பிழை அறிக்கைக்கான இணைப்பு மற்றும் அமைப்பு விவரங்கள். செய்திகள், பெயர்கள் மற்றும் விசைகள் சேர்க்கப்படாது.",
-  "settings.diag.share_fallback":
-    "பகிர்வைத் திறக்க முடியவில்லை. அதற்குப் பதிலாக அறிக்கை நகலெடுக்கப்பட்டது.",
-  "settings.section.storage_desc": "பயன்பாடும் தற்காலிகச் சேமிப்பும்",
   "settings.section.appearance": "தோற்றம்",
   "settings.section.appearance_desc": "தீம், எழுத்துரு, மொழி",
   "settings.section.help": "உதவியும் கருத்தும்",
@@ -2043,6 +1988,23 @@ export const strings: Strings = {
   "settings.section.support_desc": "வளர்ச்சி தொடர உதவுங்கள்",
   "settings.section.about": "பற்றி",
   "settings.section.about_desc": "பதிப்பு, மாற்றப் பட்டியல், மூலக் குறியீடு",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "செய்திகள்",
+  "settings.group.media": "ஊடகம்",
+  "settings.group.reset": "மீட்டமைப்பு",
+  "settings.group.always_on": "எப்போதும் இயக்கத்தில்",
+  "settings.group.lock": "ஆப் பூட்டு",
+  "settings.group.notifications": "அறிவிப்புகள்",
+  "settings.group.blocked": "தடுக்கப்பட்டவை",
+  "settings.group.internet": "இணையம்",
+  "settings.group.local": "உள்ளூர்",
+  "settings.group.transports": "கடத்திகள்",
+  "settings.group.nearby": "அருகில்",
+  "settings.group.sync": "ஒத்திசைவு",
+  "settings.group.theme": "தீம்",
+  "settings.group.font": "எழுத்துரு",
+  "settings.group.language": "மொழி",
 
   // ---- Settings: general ----
   "settings.general.undo": "அனுப்பியதைத் திரும்பப்பெறல்",
@@ -2324,6 +2286,23 @@ export const strings: Strings = {
   "settings.conn.turn_on": "இயக்கு",
   "settings.conn.turn_off": "முடக்கு",
 
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "மெஷ் போக்குவரத்து",
+  "settings.storage.storage_usage": "சேமிப்புப் பயன்பாடு",
+  "settings.storage.storage_usage_desc":
+    "செய்திகள், ecash, தற்காலிகச் சேமிப்பில் உள்ள இணைப்புகள்",
+  "settings.storage.session_usage":
+    "இந்த அமர்வு · {sent} அனுப்பப்பட்டது, {received} பெறப்பட்டது",
+  "settings.storage.cache": "தற்காலிகச் சேமிப்பு",
+  "settings.storage.cache_desc": "{size} இணைப்புகள்",
+  "settings.storage.clear_cache": "இணைப்புகளின் தற்காலிகச் சேமிப்பை அழி",
+  "settings.storage.clear": "அழி",
+  "settings.storage.clear_title": "தற்காலிகச் சேமிப்பில் உள்ள ஊடகத்தை அழிக்கவா?",
+  "settings.storage.clear_body":
+    "புகைப்படங்கள், வீடியோக்கள், குரல் குறிப்புகள், கோப்புகள் இந்தச் சாதனத்திலிருந்து அகற்றப்படும், அனுப்பியவையும் பெற்றவையும் சேர்த்து. அவற்றை மீண்டும் பதிவிறக்க முடியாது: அவற்றின் குமிழிகள் அதைச் சொல்லும், அனுப்பியவரிடம் மீண்டும் அனுப்பச் சொல்லலாம். செய்திகளும் பணப்பையும் தொடப்படாமல் இருக்கும்.",
+  "settings.storage.cleared": "தற்காலிகச் சேமிப்பு அழிக்கப்பட்டது",
+  "settings.storage.freed": "{size} விடுவிக்கப்பட்டது.",
+
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "புளூடூத்",
   "settings.permissions.bluetooth_desc":
@@ -2348,25 +2327,50 @@ export const strings: Strings = {
     "இந்த அனுமதியை மாற்ற அமைப்பு அமைவுகளைத் திற",
   "settings.permissions.system": "அமைப்பு",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "மெஷ் போக்குவரத்து",
-  "settings.storage.storage_usage": "சேமிப்புப் பயன்பாடு",
-  "settings.storage.storage_usage_desc":
-    "செய்திகள், ecash, தற்காலிகச் சேமிப்பில் உள்ள இணைப்புகள்",
-  "settings.storage.session_usage":
-    "இந்த அமர்வு · {sent} அனுப்பப்பட்டது, {received} பெறப்பட்டது",
-  "settings.storage.cache": "தற்காலிகச் சேமிப்பு",
-  "settings.storage.cache_desc": "{size} இணைப்புகள்",
-  "settings.storage.clear_cache": "இணைப்புகளின் தற்காலிகச் சேமிப்பை அழி",
-  "settings.storage.clear": "அழி",
-  "settings.storage.clear_title": "தற்காலிகச் சேமிப்பில் உள்ள ஊடகத்தை அழிக்கவா?",
-  "settings.storage.clear_body":
-    "புகைப்படங்கள், வீடியோக்கள், குரல் குறிப்புகள், கோப்புகள் இந்தச் சாதனத்திலிருந்து அகற்றப்படும், அனுப்பியவையும் பெற்றவையும் சேர்த்து. அவற்றை மீண்டும் பதிவிறக்க முடியாது: அவற்றின் குமிழிகள் அதைச் சொல்லும், அனுப்பியவரிடம் மீண்டும் அனுப்பச் சொல்லலாம். செய்திகளும் பணப்பையும் தொடப்படாமல் இருக்கும்.",
-  "settings.storage.cleared": "தற்காலிகச் சேமிப்பு அழிக்கப்பட்டது",
-  "settings.storage.freed": "{size} விடுவிக்கப்பட்டது.",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "புளூடூத் இணைப்புகள்",
+  "settings.diag.ble_links_desc": "இந்தத் தொலைபேசி நேரடியாக இணைந்திருக்கும் சாதனங்கள்",
+  "settings.diag.lan": "உள்ளக நெட்வொர்க்",
+  "settings.diag.lan_desc": "ஒரே Wi-Fi நெட்வொர்க்கில் உள்ள தொலைபேசிகள்",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "திசைவி இன்றி தொலைபேசியிலிருந்து தொலைபேசிக்கு",
+  "settings.diag.wifi_active": "இயங்குகிறது",
+  "settings.diag.wifi_unsupported": "இந்தச் சாதனத்தில் ஆதரிக்கப்படவில்லை",
+  "settings.diag.wifi_permission": "ஓர் அனுமதியால் தடுக்கப்பட்டது",
+  "settings.diag.wifi_unavailable": "இப்போது கிடைக்கவில்லை",
+  "settings.diag.wifi_unpaired": "எதுவும் இணைக்கப்படவில்லை",
+  "settings.diag.wifi_unknown": "வானொலிக்குக் காத்திருக்கிறது",
+  "settings.diag.relays": "Nostr ரிலேக்கள்",
+  "settings.diag.relays_desc": "இடச் சேனல்களுக்கும் இணைய அணுகலுக்கும் பயன்படுகின்றன",
+  "settings.diag.connected": "இணைக்கப்பட்டது",
+  "settings.diag.disconnected": "இணைக்கப்படவில்லை",
+  "settings.diag.peer_direct": "நேரடி இணைப்பு",
+  "settings.diag.peer_relayed": "மற்றொரு சாதனம் வழியாகக் கேட்கப்பட்டது",
+  "settings.diag.peer_relay_direct": "ரிலே முனை · நேரடி இணைப்பு",
+  "settings.diag.peer_relay_relayed":
+    "ரிலே முனை · மற்றொரு சாதனம் வழியாகக் கேட்கப்பட்டது",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "சமிக்ஞை அளவீடு இல்லை",
+  "settings.diag.no_peers": "வரம்பில் யாரும் இல்லை",
+  "settings.diag.gcs_size": "வடிகட்டி அளவு",
+  "settings.diag.gcs_size_desc": "காற்றில் அனுப்பப்பட்ட மிகப்பெரிய ஒத்திசைவு வடிகட்டி",
+  "settings.diag.fpr": "தவறான நேர்மறை விகிதம்",
+  "settings.diag.fpr_desc":
+    "நம்மிடம் இல்லாத பொட்டலம் இருப்பதாக வடிகட்டி எத்தனை முறை கூறுகிறது",
+  "settings.diag.footnote":
+    "இங்கே எதையும் மாற்ற முடியாது. Airhop bitchat உடன் இயைந்திருக்கவே இந்த மதிப்புகள் நிலைநிறுத்தப்பட்டுள்ளன.",
+  "settings.diag.share": "கண்டறிதலைப் பகிர்",
+  "settings.diag.share_desc":
+    "பிழை அறிக்கைக்கான இணைப்பு மற்றும் அமைப்பு விவரங்கள். செய்திகள், பெயர்கள் மற்றும் விசைகள் சேர்க்கப்படாது.",
+  "settings.diag.share_fallback":
+    "பகிர்வைத் திறக்க முடியவில்லை. அதற்குப் பதிலாக அறிக்கை நகலெடுக்கப்பட்டது.",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "தோற்றத்தை {value} ஆக அமை",
+  "settings.theme.light": "ஒளி",
+  "settings.theme.light_desc": "எப்போதும் ஒளி வண்ணத்தட்டைப் பயன்படுத்து",
+  "settings.theme.dark": "இருள்",
+  "settings.theme.dark_desc": "எப்போதும் இருள் வண்ணத்தட்டைப் பயன்படுத்து",
   "settings.font.set_a11y": "ஒரே அகல எழுத்துருவை {value} ஆக அமை",
   "settings.font.system": "அமைப்பு",
   "settings.font.system_desc":
@@ -2421,10 +2425,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "முடிக்க Airhop ஐ மீண்டும் திறங்கள்",
   "settings.language.rtl_body":
     "{value} க்கு மாறுவது படிக்கும் திசையை மாற்றுகிறது, Airhop தொடங்கும்போது மட்டுமே திசையை மாற்ற முடியும். மாற்றத்தை முடிக்க அதை மூடிவிட்டு மீண்டும் திறங்கள். எதுவும் இழக்கப்படாது, நீங்கள் அப்படிச் செய்யும் வரை உங்கள் மெஷ் இணைந்தே இருக்கும்.",
-  "settings.theme.light": "ஒளி",
-  "settings.theme.light_desc": "எப்போதும் ஒளி வண்ணத்தட்டைப் பயன்படுத்து",
-  "settings.theme.dark": "இருள்",
-  "settings.theme.dark_desc": "எப்போதும் இருள் வண்ணத்தட்டைப் பயன்படுத்து",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "ஆன்லைன்",
@@ -2684,6 +2684,16 @@ export const plurals: Plurals = {
     other: "{count} நாட்களுக்கு முன்பு",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    one: "{label}, {count} படிக்கப்படாதது",
+    other: "{label}, {count} படிக்கப்படாதவை",
+  },
+  "a11y.new_count": {
+    one: "{label}, {count} புதியது",
+    other: "{label}, {count} புதியவை",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     one: "மேலும் {count} காட்டு",
@@ -2695,53 +2705,34 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    one: "{label}, {count} படிக்கப்படாதது",
-    other: "{label}, {count} படிக்கப்படாதவை",
-  },
-  "a11y.new_count": {
-    one: "{label}, {count} புதியது",
-    other: "{label}, {count} புதியவை",
-  },
   "chat.a11y.unread": {
     one: "{count} படிக்கப்படாதது",
     other: "{count} படிக்கப்படாதவை",
   },
-  "chat.thread.length_left": {
-    one: "{count} மீதம்",
-    other: "{count} மீதம்",
+  "chat.presence.active": {
+    one: "{count} செயலில்",
+    other: "{count} செயலில்",
   },
-  "settings.general.retention_days": {
-    one: "{count} நாள்",
-    other: "{count} நாட்கள்",
+  "chat.presence.nearby": {
+    one: "{count} அருகில்",
+    other: "{count} அருகில்",
   },
-  "chat.info.group_reach": {
-    one: "{count} உறுப்பினரில் {reachable} பேரை அடைய முடியும்",
-    other: "{count} உறுப்பினர்களில் {reachable} பேரை அடைய முடியும்",
+  "chat.presence.members": {
+    one: "{count} உறுப்பினர்",
+    other: "{count} உறுப்பினர்கள்",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     one: "தனிப்பட்ட குழு  ·  {count} உறுப்பினர்",
     other: "தனிப்பட்ட குழு  ·  {count} உறுப்பினர்கள்",
   },
-  "chat.select.count": {
-    one: "{count} தேர்ந்தெடுக்கப்பட்டது",
-    other: "{count} தேர்ந்தெடுக்கப்பட்டன",
-  },
-  "chat.select.forward": {
-    one: "{count} செய்தியை முன்னனுப்பு",
-    other: "{count} செய்திகளை முன்னனுப்பு",
-  },
-  "chat.forward.too_many_public": {
-    one: "ஒரு பொது அறை ஒருவரிடமிருந்து தொடர்ச்சியாக {count} செய்தியை மட்டுமே காட்டும், எனவே மீதமுள்ளவை இழக்கப்படும். ஒரே நேரத்தில் குறைவாக முன்னனுப்புங்கள்.",
-    other:
-      "ஒரு பொது அறை ஒருவரிடமிருந்து தொடர்ச்சியாக {count} செய்திகளை மட்டுமே காட்டும், எனவே மீதமுள்ளவை இழக்கப்படும். ஒரே நேரத்தில் குறைவாக முன்னனுப்புங்கள்.",
-  },
-  "chat.voice.live_speaking_count": {
-    one: "{count} பேர் பேசுகிறார்",
-    other: "{count} பேர் பேசுகிறார்கள்",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    one: "{count} மீதம்",
+    other: "{count} மீதம்",
+  },
   "chat.thread.queued_more": {
     one: "மேலும் {count} அனுப்பக் காத்திருக்கிறது",
     other: "மேலும் {count} அனுப்பக் காத்திருக்கின்றன",
@@ -2766,10 +2757,34 @@ export const plurals: Plurals = {
     one: "{count} புதிய அவசரப் பலகைப் பதிவு · பலகைப் பதிவுகளைத் திறக்கவும்",
     other: "{count} புதிய அவசரப் பலகைப் பதிவுகள் · பலகைப் பதிவுகளைத் திறக்கவும்",
   },
+  "chat.select.count": {
+    one: "{count} தேர்ந்தெடுக்கப்பட்டது",
+    other: "{count} தேர்ந்தெடுக்கப்பட்டன",
+  },
+  "chat.select.forward": {
+    one: "{count} செய்தியை முன்னனுப்பு",
+    other: "{count} செய்திகளை முன்னனுப்பு",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    one: "{count} உறுப்பினரில் {reachable} பேரை அடைய முடியும்",
+    other: "{count} உறுப்பினர்களில் {reachable} பேரை அடைய முடியும்",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    one: "{count} பேர் பேசுகிறார்",
+    other: "{count} பேர் பேசுகிறார்கள்",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     one: "{count} ஐச் சேர்",
     other: "{count} ஐச் சேர்",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     one: "{count} மணிநேரத்தில் மறையும்",
     other: "{count} மணிநேரங்களில் மறையும்",
@@ -2790,38 +2805,46 @@ export const plurals: Plurals = {
     other: "எல்லா {count} அறிவிப்புகளையும் அழி",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    one: "ஒரு பொது அறை ஒருவரிடமிருந்து தொடர்ச்சியாக {count} செய்தியை மட்டுமே காட்டும், எனவே மீதமுள்ளவை இழக்கப்படும். ஒரே நேரத்தில் குறைவாக முன்னனுப்புங்கள்.",
+    other:
+      "ஒரு பொது அறை ஒருவரிடமிருந்து தொடர்ச்சியாக {count} செய்திகளை மட்டுமே காட்டும், எனவே மீதமுள்ளவை இழக்கப்படும். ஒரே நேரத்தில் குறைவாக முன்னனுப்புங்கள்.",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    one: "மெஷ் பாலம் இயக்கத்தில் · பாலத்துக்கு அப்பால் {count} நபர்",
+    other: "மெஷ் பாலம் இயக்கத்தில் · பாலத்துக்கு அப்பால் {count} பேர்",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     one: "வரம்பில் {count} பியர்",
     other: "வரம்பில் {count} பியர்கள்",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     one: "{count} தாவல் தொலைவில்",
     other: "{count} தாவல்கள் தொலைவில்",
   },
-  "chat.presence.active": {
-    one: "{count} செயலில்",
-    other: "{count} செயலில்",
-  },
-  "chat.presence.nearby": {
-    one: "{count} அருகில்",
-    other: "{count} அருகில்",
-  },
-  "chat.presence.members": {
-    one: "{count} உறுப்பினர்",
-    other: "{count} உறுப்பினர்கள்",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    one: "மெஷ் பாலம் இயக்கத்தில் · பாலத்துக்கு அப்பால் {count} நபர்",
-    other: "மெஷ் பாலம் இயக்கத்தில் · பாலத்துக்கு அப்பால் {count} பேர்",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    one: "கட்டணங்கள் கடைசியாக {count} நாளுக்கு முன்பு சரிபார்க்கப்பட்டன. அதன் பிறகு இந்த நாணயச்சாலை கட்டணத்தை உயர்த்தியிருந்தால், அனுப்புவதற்குச் சற்று அதிகம் ஆகலாம்.",
+    other:
+      "கட்டணங்கள் கடைசியாக {count} நாட்களுக்கு முன்பு சரிபார்க்கப்பட்டன. அதன் பிறகு இந்த நாணயச்சாலை கட்டணத்தை உயர்த்தியிருந்தால், அனுப்புவதற்குச் சற்று அதிகம் ஆகலாம்.",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     one: "இருப்பு {count} நாணயச்சாலையில் பிரிந்துள்ளது. அதை ஒன்றுக்கு நகர்த்துங்கள்.",
     other: "இருப்பு {count} நாணயச்சாலைகளில் பிரிந்துள்ளது. அதை ஒன்றுக்கு நகர்த்துங்கள்.",
+  },
+  "wallet.mint.unconfirmed_count": {
+    one: "{count} உறுதிசெய்யப்படாதது",
+    other: "{count} உறுதிசெய்யப்படாதவை",
   },
   "wallet.mint.remove_pending": {
     one: "{mint} இல் {count} பணம் செலுத்துதல் இன்னும் நிறைவடையவில்லை. நாணயச்சாலையை அகற்றினால் அது கைவிடப்படும், அது இன்னும் திருப்பித் தரக்கூடிய எதனுடனும் சேர்த்து.",
@@ -2853,6 +2876,10 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    one: "{count} நாணயம் ஏற்கெனவே செலவழிக்கப்பட்டிருந்தது, அது அகற்றப்பட்டுவிட்டது.",
+    other: "{count} நாணயங்கள் ஏற்கெனவே செலவழிக்கப்பட்டிருந்தன, அவை அகற்றப்பட்டுவிட்டன.",
+  },
   "wallet.activity.show_more": {
     one: "மேலும் {count} காட்டு",
     other: "மேலும் {count} காட்டு",
@@ -2861,29 +2888,18 @@ export const plurals: Plurals = {
     one: "மேலும் {count} பணப்பரிமாற்றத்தைக் காட்டு",
     other: "மேலும் {count} பணப்பரிமாற்றங்களைக் காட்டு",
   },
-  "wallet.mint.unconfirmed_count": {
-    one: "{count} உறுதிசெய்யப்படாதது",
-    other: "{count} உறுதிசெய்யப்படாதவை",
-  },
-  "wallet.send.stale_fee_note": {
-    one: "கட்டணங்கள் கடைசியாக {count} நாளுக்கு முன்பு சரிபார்க்கப்பட்டன. அதன் பிறகு இந்த நாணயச்சாலை கட்டணத்தை உயர்த்தியிருந்தால், அனுப்புவதற்குச் சற்று அதிகம் ஆகலாம்.",
-    other:
-      "கட்டணங்கள் கடைசியாக {count} நாட்களுக்கு முன்பு சரிபார்க்கப்பட்டன. அதன் பிறகு இந்த நாணயச்சாலை கட்டணத்தை உயர்த்தியிருந்தால், அனுப்புவதற்குச் சற்று அதிகம் ஆகலாம்.",
-  },
-  "wallet.spent_removed_detail": {
-    one: "{count} நாணயம் ஏற்கெனவே செலவழிக்கப்பட்டிருந்தது, அது அகற்றப்பட்டுவிட்டது.",
-    other: "{count} நாணயங்கள் ஏற்கெனவே செலவழிக்கப்பட்டிருந்தன, அவை அகற்றப்பட்டுவிட்டன.",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    one: "{count} வானொலி இணைப்பு திறந்துள்ளது",
-    other: "{count} வானொலி இணைப்புகள் திறந்துள்ளன",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     one: "{count} விநாடி",
     other: "{count} விநாடிகள்",
   },
+  "settings.general.retention_days": {
+    one: "{count} நாள்",
+    other: "{count} நாட்கள்",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     one: "{max} இல் {count} சேர்க்கப்பட்டது",
     other: "{max} இல் {count} சேர்க்கப்பட்டன",
@@ -2893,7 +2909,13 @@ export const plurals: Plurals = {
     other: "{count} ரிலேக்களைச் சேர்க்கலாம். இன்னொன்றைச் சேர்க்க ஒன்றை அகற்றுங்கள்.",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    one: "{count} வானொலி இணைப்பு திறந்துள்ளது",
+    other: "{count} வானொலி இணைப்புகள் திறந்துள்ளன",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     one: "{count} பரிமாற்றம்",
     other: "{count} பரிமாற்றங்கள்",

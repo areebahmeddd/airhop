@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Sehemu ya chini",
   "footer.tagline": "Mawasiliano ya mesh ya faragha",
-  "footer.credit": "© Imetengenezwa kwa {heart} na {author}",
   "footer.group.download": "Pakua",
   "footer.group.resources": "Rasilimali",
   "footer.group.social": "Mitandao",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Masharti ya Huduma",
   "footer.link.privacy": "Sera ya Faragha",
   "footer.link.license": "Leseni ya Mradi",
+  "footer.credit": "© Imetengenezwa kwa {heart} na {author}",
 
-  "settings.theme.group": "Mandhari ya rangi",
-  "settings.theme.light": "Mandhari nyepesi",
-  "settings.theme.dark": "Mandhari nyeusi",
   "settings.language.label": "Lugha",
   "settings.language.suggestion": "Tazama ukurasa huu kwa Kiswahili",
   "settings.language.dismiss": "Funga",
+  "settings.theme.group": "Mandhari ya rangi",
+  "settings.theme.light": "Mandhari nyepesi",
+  "settings.theme.dark": "Mandhari nyeusi",
 
   "home.hero.release": "Toleo jipya zaidi",
   "home.hero.title": "Ujumbe unaofanya kazi bila intaneti.",
@@ -49,13 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "hakuna akaunti",
   "home.hero.body.no_tracking": "hakuna ufuatiliaji",
   "home.hero.download": "Pakua programu",
-  "home.hero.badges": "Leseni ya MIT · Bure na chanzo huria · Inafanya kazi na bitchat",
   "home.hero.group.mobile": "Simu",
   "home.hero.group.other": "Nyingine",
   "home.hero.option.zapstore": "Imetiwa saini kwenye Nostr",
   "home.hero.option.apk": "Upakuaji wa moja kwa moja",
   "home.hero.option.soon": "Inakuja hivi karibuni",
   "home.hero.option.relay": "Kituo cha kupitisha",
+  "home.hero.badges": "Leseni ya MIT · Bure na chanzo huria · Inafanya kazi na bitchat",
 
   "home.about.eyebrow": "Airhop ni nini",
   "home.about.title": "Programu nyingi hutegemea seva kuu.",
@@ -162,24 +162,24 @@ const strings: Strings = {
   "home.features.messaging.dms.name": "Ujumbe wa faragha wa moja kwa moja",
   "home.features.messaging.dms.line":
     "Umefichwa mwanzo hadi mwisho, na uthibitisho wa kufika na kusomwa.",
-  "home.features.messaging.location.name": "Njia za eneo",
-  "home.features.messaging.location.line":
-    "Vyumba vilivyofungamana na mahali, kutoka mtaa mmoja hadi mkoa.",
   "home.features.messaging.groups.name": "Njia na vikundi vya faragha",
   "home.features.messaging.groups.line":
     "Viungo vya mwaliko kwa chumba, au orodha iliyotiwa saini ya hadi watu 64.",
+  "home.features.messaging.location.name": "Njia za eneo",
+  "home.features.messaging.location.line":
+    "Vyumba vilivyofungamana na mahali, kutoka mtaa mmoja hadi mkoa.",
   "home.features.messaging.board.name": "Ubao wa matangazo",
   "home.features.messaging.board.line": "Matangazo yaliyobandikwa eneo fulani hadi siku saba.",
+  "home.features.messaging.files.name": "Picha, video na faili",
+  "home.features.messaging.files.line": "Muundo wowote, hadi MiB 1, bila kuhitaji mtandao.",
+  "home.features.messaging.notes.name": "Ujumbe wa sauti",
+  "home.features.messaging.notes.line": "Sauti iliyorekodiwa, haraka kuliko kuandika maelekezo.",
   "home.features.messaging.voice.name": "Sauti na video ya moja kwa moja",
   "home.features.messaging.voice.line":
     "Shikilia kipaza sauti uzungumze, au tangaza moja kwa moja kwa kamera, kwa yeyote aliye ndani ya masafa.",
   "home.features.messaging.ring.name": "Piga kengele",
   "home.features.messaging.ring.line":
     "Piga kengele kwenye simu ya mwasiliani aliye karibu ili aangalie ujumbe wake.",
-  "home.features.messaging.notes.name": "Ujumbe wa sauti",
-  "home.features.messaging.notes.line": "Sauti iliyorekodiwa, haraka kuliko kuandika maelekezo.",
-  "home.features.messaging.files.name": "Picha, video na faili",
-  "home.features.messaging.files.line": "Muundo wowote, hadi MiB 1, bila kuhitaji mtandao.",
   "home.features.messaging.forward.name": "Hifadhi na upitishe",
   "home.features.messaging.forward.line":
     "Umefungwa na kubebwa na simu iliyo karibu hadi ufike kwa mhusika.",
@@ -207,16 +207,16 @@ const strings: Strings = {
   "home.features.networking.mesh.name": "Mesh ya Bluetooth",
   "home.features.networking.mesh.line":
     "Bila intaneti, bila rauta, kwenye simu ambazo watu tayari wanazo.",
-  "home.features.networking.lan.name": "Mtandao wa karibu",
-  "home.features.networking.lan.line": "Wi-Fi ya pamoja au hotspot, iPhone na Android pamoja.",
   "home.features.networking.hops.name": "Upeanaji wa hatua nyingi",
   "home.features.networking.hops.line": "Kila simu hupitisha jumbe, hadi hatua saba.",
-  "home.features.networking.bridge.name": "Daraja la mesh",
-  "home.features.networking.bridge.line":
-    "Huunganisha mazungumzo yako ya wazi na kundi lililo nje ya masafa kupitia intaneti.",
   "home.features.networking.wifi.name": "Njia ya haraka ya Wi-Fi",
   "home.features.networking.wifi.line":
     "Uhamishaji wa haraka zaidi kati ya Android mbili au iPhone mbili.",
+  "home.features.networking.lan.name": "Mtandao wa karibu",
+  "home.features.networking.lan.line": "Wi-Fi ya pamoja au hotspot, iPhone na Android pamoja.",
+  "home.features.networking.bridge.name": "Daraja la mesh",
+  "home.features.networking.bridge.line":
+    "Huunganisha mazungumzo yako ya wazi na kundi lililo nje ya masafa kupitia intaneti.",
   "home.features.networking.bitchat.name": "Inaendana na bitchat",
   "home.features.networking.bitchat.line":
     "Programu zote mbili hujiunga na mesh moja bila usanidi.",

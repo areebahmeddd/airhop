@@ -218,6 +218,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "مغادرة {name}؟ لن تصلك رسائلها بعد الآن، وسيُزال سجلها من هذا الجهاز.",
   "chat.channels.more_options": "خيارات أخرى لـ {name}",
+  "chat.channels.row_hint": "اضغط مرتين مع الاستمرار لمزيد من الخيارات",
   "chat.channels.teleported_tag": "{level}  ·  عن بُعد",
 
   // ---- Chats: direct message list ----
@@ -230,8 +231,6 @@ export const strings: Strings = {
     "يزيل هذا المحادثة من قائمتك ويحذف رسائلها. تبقى جهة الاتصال محفوظة، وأي رسالة جديدة منها تبدأ محادثة جديدة.",
   "chat.dm.in_range": "ضمن النطاق",
   "chat.dm.row_hint": "اضغط مرتين مع الاستمرار لمزيد من الخيارات",
-  "chat.channels.row_hint": "اضغط مرتين مع الاستمرار لمزيد من الخيارات",
-  "chat.draft_preview": "مسودة: {draft}",
   "chat.dm.none": "لا توجد رسائل مباشرة",
   "chat.dm.none_desc":
     "انتقل إلى تبويب الشبكة واضغط على نظير لبدء رسالة مباشرة مشفّرة.",
@@ -239,8 +238,6 @@ export const strings: Strings = {
   "chat.group.info": "معلومات المجموعة",
   "chat.dm.pin": "تثبيت المحادثة",
   "chat.dm.unpin": "إلغاء تثبيت المحادثة",
-  "chat.pin_limit": "يمكن تثبيت {max} محادثات كحد أقصى",
-  "chat.pin_limit_body": "ألغِ تثبيت إحداها لإفساح المجال.",
   "chat.dm.mute": "كتم المحادثة",
   "chat.dm.unmute": "إلغاء الكتم",
   "chat.dm.clear_body": "حذف كل الرسائل مع {name}؟ لا يمكن التراجع عن هذا.",
@@ -262,6 +259,7 @@ export const strings: Strings = {
   "chat.more": "المزيد",
   "chat.no_messages": "لا توجد رسائل بعد",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "مسودة: {draft}",
   "chat.presence.nearby_none": "لا أحد بالجوار",
   "chat.presence.active_none": "لا أحد نشط",
   "chat.you": "أنت",
@@ -269,6 +267,8 @@ export const strings: Strings = {
   "chat.a11y.group": "المجموعة {name}",
   "chat.a11y.muted": "مكتومة",
   "chat.a11y.pinned": "مثبّتة",
+  "chat.pin_limit": "يمكن تثبيت {max} محادثات كحد أقصى",
+  "chat.pin_limit_body": "ألغِ تثبيت إحداها لإفساح المجال.",
 
   // ---- Chats: start something new ----
   "chat.new.title": "ابدأ شيئًا جديدًا",
@@ -502,7 +502,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "الانتقال إلى أحدث رسالة",
   "chat.thread.nostr_key": "مفتاح Nostr العام",
   "chat.thread.in_range": "ضمن النطاق",
-  "chat.voice.not_recorded": "لم تُسجَّل الملاحظة الصوتية",
   "chat.thread.message": "رسالة",
   "chat.thread.message_placeholder": "رسالة…",
   "chat.thread.length_full": "الرسالة ممتلئة",
@@ -591,9 +590,13 @@ export const strings: Strings = {
   "chat.info.sending": "جارٍ الإرسال…",
   "chat.info.failed": "فشل الإرسال",
   "chat.info.courier": "حملها شخص آخر",
+  "chat.info.courier_desc": "سُلّمت إلى الشبكة للتوصيل قدر المستطاع",
   "chat.info.sent": "أُرسلت",
   "chat.info.queued": "بانتظار الإرسال",
+  "chat.info.queued_desc": "محفوظة على هذا الهاتف حتى يتوفر مسار إليهم",
   "chat.info.waiting": "بالانتظار…",
+  "chat.info.reclaimed": "تم الاسترجاع",
+  "chat.info.reclaimed_desc": "استرجعت هذه الدفعة إلى محفظتك، لذلك لن تُسلَّم",
   "chat.action.info": "معلومات الرسالة",
   "chat.action.save_photos": "حفظ في الصور",
   "chat.action.save_copy": "حفظ نسخة",
@@ -635,48 +638,6 @@ export const strings: Strings = {
   "chat.attach.live": "بث مباشر",
   "chat.attach.live_desc": "بث الكاميرا للأشخاص القريبين",
   "chat.attach.title": "إرفاق",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "تمت مشاركة الموقع",
-  "chat.location.received_summary": "شارك موقعه",
-  "chat.location.title": "الموقع",
-  "chat.location.away": "{distance} {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "فتح في الخرائط",
-  "chat.location.no_forward": "لا تُعاد المواقع توجيهًا",
-  "chat.location.no_forward_body":
-    "يُرسل الموقع إلى شخص واحد. شارك موقعك أنت بدلًا من ذلك إن أردت أن يحصل عليه شخص آخر.",
-  "chat.location.no_fix": "اسمح بالموقع لترى كم يبعد هذا",
-  "chat.location.send_title": "أرسل موقعك",
-  "chat.location.send_body":
-    "سيرى {name} نقطة واحدة: مكانك الآن. ولا يستمر في التحديث.",
-  "chat.location.send": "إرسال الموقع",
-  "chat.location.finding": "جارٍ تحديد موقعك…",
-  "chat.location.no_location": "تعذّر الحصول على موقعك",
-  "chat.location.no_location_body":
-    "اسمح بالوصول إلى الموقع وتأكد من تفعيل خدمات الموقع، ثم حاول مرة أخرى.",
-  "chat.location.not_delivered": "تعذّر إرسال موقعك",
-  "chat.location.not_delivered_body":
-    "الموقع لا يستحق الإرسال إلا وهو حديث، لذلك لا يُحفظ لوقت لاحق. حاول مرة أخرى عندما يكون {name} متاحًا.",
-  "chat.location.direction.n": "شمالًا",
-  "chat.location.direction.ne": "شمال شرق",
-  "chat.location.direction.e": "شرقًا",
-  "chat.location.direction.se": "جنوب شرق",
-  "chat.location.direction.s": "جنوبًا",
-  "chat.location.direction.sw": "جنوب غرب",
-  "chat.location.direction.w": "غربًا",
-  "chat.location.direction.nw": "شمال غرب",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "أُرسل الرنين",
-  "chat.ring.received_summary": "رنّ لك",
-  "chat.ring.alert.title": "{sender} يرنّ لك",
-  "chat.ring.alert.body": "تحقق من رسائلك",
-  "chat.ring.alert.open": "فتح",
-  "chat.ring.alert.snooze": "تأجيل لمدة ساعة واحدة",
-  "chat.ring.sent_snoozed": "أُرسل الرنين · مؤجَّل",
-  "chat.ring.sent_too_soon": "أُرسل الرنين · مبكر جدًا",
-  "chat.ring.sent_not_allowed": "أُرسل الرنين · غير مسموح",
   "chat.attach.send_anyway": "أرسل على أي حال",
   "chat.attach.bitchat_unopenable": "قد لا يتمكنوا من فتح هذا",
   "chat.attach.bitchat_unopenable_body":
@@ -753,6 +714,48 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "قناة الموقع تصل إلى الناس عبر الإنترنت، والصور والملفات والملاحظات الصوتية تنتقل عبر البلوتوث، فلن تصل أبدًا.",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "تمت مشاركة الموقع",
+  "chat.location.received_summary": "شارك موقعه",
+  "chat.location.title": "الموقع",
+  "chat.location.away": "{distance} {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "فتح في الخرائط",
+  "chat.location.no_forward": "لا تُعاد المواقع توجيهًا",
+  "chat.location.no_forward_body":
+    "يُرسل الموقع إلى شخص واحد. شارك موقعك أنت بدلًا من ذلك إن أردت أن يحصل عليه شخص آخر.",
+  "chat.location.no_fix": "اسمح بالموقع لترى كم يبعد هذا",
+  "chat.location.send_title": "أرسل موقعك",
+  "chat.location.send_body":
+    "سيرى {name} نقطة واحدة: مكانك الآن. ولا يستمر في التحديث.",
+  "chat.location.send": "إرسال الموقع",
+  "chat.location.finding": "جارٍ تحديد موقعك…",
+  "chat.location.no_location": "تعذّر الحصول على موقعك",
+  "chat.location.no_location_body":
+    "اسمح بالوصول إلى الموقع وتأكد من تفعيل خدمات الموقع، ثم حاول مرة أخرى.",
+  "chat.location.not_delivered": "تعذّر إرسال موقعك",
+  "chat.location.not_delivered_body":
+    "الموقع لا يستحق الإرسال إلا وهو حديث، لذلك لا يُحفظ لوقت لاحق. حاول مرة أخرى عندما يكون {name} متاحًا.",
+  "chat.location.direction.n": "شمالًا",
+  "chat.location.direction.ne": "شمال شرق",
+  "chat.location.direction.e": "شرقًا",
+  "chat.location.direction.se": "جنوب شرق",
+  "chat.location.direction.s": "جنوبًا",
+  "chat.location.direction.sw": "جنوب غرب",
+  "chat.location.direction.w": "غربًا",
+  "chat.location.direction.nw": "شمال غرب",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "أُرسل الرنين",
+  "chat.ring.received_summary": "رنّ لك",
+  "chat.ring.alert.title": "{sender} يرنّ لك",
+  "chat.ring.alert.body": "تحقق من رسائلك",
+  "chat.ring.alert.open": "فتح",
+  "chat.ring.alert.snooze": "تأجيل لمدة ساعة واحدة",
+  "chat.ring.sent_snoozed": "أُرسل الرنين · مؤجَّل",
+  "chat.ring.sent_too_soon": "أُرسل الرنين · مبكر جدًا",
+  "chat.ring.sent_not_allowed": "أُرسل الرنين · غير مسموح",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "الملاحظات الصوتية غير متاحة هنا",
   "chat.voice.hold_live": "اضغط مع الاستمرار للتحدث مباشرة",
@@ -764,6 +767,7 @@ export const strings: Strings = {
   "chat.voice.limit_reached": "بلغت حد الدقيقتين، أفلت للإرسال",
   "chat.voice.limit_sent": "بلغت حد الدقيقتين، أُرسلت الملاحظة",
   "chat.voice.stop_send": "إيقاف التسجيل والإرسال",
+  "chat.voice.not_recorded": "لم تُسجَّل الملاحظة الصوتية",
   "chat.video_note.hold": "اضغط مطولاً لتسجيل ملاحظة فيديو",
   "chat.video_note.a11y_toggle": "انقر مرتين لبدء التسجيل أو إيقافه.",
   "chat.video_note.not_recorded": "لم تُسجَّل ملاحظة الفيديو",
@@ -845,10 +849,6 @@ export const strings: Strings = {
     "كل ما في هذا التوكن موجود في محفظتك بالفعل، فلم يُضَف شيء.",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc": "سُلّمت إلى الشبكة للتوصيل قدر المستطاع",
-  "chat.info.queued_desc": "محفوظة على هذا الهاتف حتى يتوفر مسار إليهم",
-  "chat.info.reclaimed": "تم الاسترجاع",
-  "chat.info.reclaimed_desc": "استرجعت هذه الدفعة إلى محفظتك، لذلك لن تُسلَّم",
   "chat.info.about": "حول",
   "chat.info.group_desc":
     "مجموعة خاصة. لا يقرؤها إلا أعضاؤها، عبر البلوتوث أو الإنترنت.",
@@ -1893,65 +1893,13 @@ export const strings: Strings = {
   "settings.section.network": "الشبكة والمُرحِّلات",
   "settings.section.network_desc":
     "الرجوع إلى الإنترنت، مُرحِّلات Nostr، التوافق مع bitchat",
+  "settings.section.storage": "التخزين والبيانات",
+  "settings.section.storage_desc": "الاستخدام والتخزين المؤقت",
   "settings.section.permissions": "الأذونات",
   "settings.section.permissions_desc":
     "البلوتوث، الموقع، الإشعارات، الكاميرا، الميكروفون",
-  "settings.section.storage": "التخزين والبيانات",
   "settings.section.diagnostics": "التشخيص",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "وسائل النقل",
-  "settings.group.internet": "الإنترنت",
-  "settings.group.nearby": "بالجوار",
-  "settings.group.sync": "المزامنة",
-  "settings.group.messages": "الرسائل",
-  "settings.group.local": "محلي",
-  "settings.group.media": "الوسائط",
-  "settings.group.reset": "إعادة الضبط",
-  "settings.group.always_on": "مفعّل دائمًا",
-  "settings.group.notifications": "الإشعارات",
-  "settings.group.lock": "قفل التطبيق",
-  "settings.group.blocked": "المحظورون",
-  "settings.group.theme": "المظهر",
-  "settings.group.font": "الخط",
-  "settings.group.language": "اللغة",
   "settings.section.diagnostics_desc": "حالة الاتصال والأجهزة القريبة",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "وصلات البلوتوث",
-  "settings.diag.ble_links_desc": "الأجهزة المتصلة بهذا الهاتف مباشرة",
-  "settings.diag.lan": "الشبكة المحلية",
-  "settings.diag.lan_desc": "هواتف على شبكة Wi-Fi واحدة",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "من هاتف إلى هاتف دون موجّه",
-  "settings.diag.wifi_active": "يعمل",
-  "settings.diag.wifi_unsupported": "غير مدعوم على هذا الجهاز",
-  "settings.diag.wifi_permission": "محظور بإذن",
-  "settings.diag.wifi_unavailable": "غير متاح الآن",
-  "settings.diag.wifi_unpaired": "لا يوجد اقتران",
-  "settings.diag.wifi_unknown": "بانتظار وحدة الراديو",
-  "settings.diag.relays": "مُرحِّلات Nostr",
-  "settings.diag.relays_desc": "تُستخدم لقنوات الموقع والوصول عبر الإنترنت",
-  "settings.diag.connected": "متصل",
-  "settings.diag.disconnected": "غير متصل",
-  "settings.diag.peer_direct": "وصلة مباشرة",
-  "settings.diag.peer_relayed": "سُمع عبر جهاز آخر",
-  "settings.diag.peer_relay_direct": "عقدة تمرير · وصلة مباشرة",
-  "settings.diag.peer_relay_relayed": "عقدة تمرير · سُمع عبر جهاز آخر",
-  "settings.diag.rssi": "{dbm} ديسيبل مللي",
-  "settings.diag.no_rssi": "لا قراءة إشارة",
-  "settings.diag.no_peers": "لا أحد ضمن النطاق",
-  "settings.diag.gcs_size": "حجم المرشّح",
-  "settings.diag.gcs_size_desc": "أكبر مرشّح مزامنة أُرسل عبر الأثير",
-  "settings.diag.fpr": "معدّل الإيجابيات الخاطئة",
-  "settings.diag.fpr_desc": "كم مرة يدّعي المرشّح وجود حزمة تنقصنا",
-  "settings.diag.footnote":
-    "لا شيء هنا قابل للتغيير. هذه القيم ثابتة ليبقى Airhop متوافقًا مع bitchat.",
-  "settings.diag.share": "مشاركة بيانات التشخيص",
-  "settings.diag.share_desc":
-    "حالة النقل والإعدادات لتقرير خلل. لا رسائل ولا أسماء ولا مفاتيح أبداً.",
-  "settings.diag.share_fallback": "تعذّر فتح المشاركة. نُسخ التقرير بدلاً من ذلك.",
-  "settings.section.storage_desc": "الاستخدام والتخزين المؤقت",
   "settings.section.appearance": "المظهر",
   "settings.section.appearance_desc": "المظهر والخط واللغة",
   "settings.section.help": "المساعدة والملاحظات",
@@ -1961,6 +1909,23 @@ export const strings: Strings = {
   "settings.section.support_desc": "ساعد في إبقاء التطوير نشطًا",
   "settings.section.about": "حول",
   "settings.section.about_desc": "الإصدار وسجل التغييرات والمصدر",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "الرسائل",
+  "settings.group.media": "الوسائط",
+  "settings.group.reset": "إعادة الضبط",
+  "settings.group.always_on": "مفعّل دائمًا",
+  "settings.group.lock": "قفل التطبيق",
+  "settings.group.notifications": "الإشعارات",
+  "settings.group.blocked": "المحظورون",
+  "settings.group.internet": "الإنترنت",
+  "settings.group.local": "محلي",
+  "settings.group.transports": "وسائل النقل",
+  "settings.group.nearby": "بالجوار",
+  "settings.group.sync": "المزامنة",
+  "settings.group.theme": "المظهر",
+  "settings.group.font": "الخط",
+  "settings.group.language": "اللغة",
 
   // ---- Settings: general ----
   "settings.general.undo": "التراجع عن الإرسال",
@@ -2233,6 +2198,23 @@ export const strings: Strings = {
   "settings.conn.turn_on": "تفعيل",
   "settings.conn.turn_off": "تعطيل",
 
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "حركة بيانات الشبكة",
+  "settings.storage.storage_usage": "استهلاك التخزين",
+  "settings.storage.storage_usage_desc":
+    "الرسائل والنقد الإلكتروني والمرفقات المخزّنة مؤقتًا",
+  "settings.storage.session_usage":
+    "هذه الجلسة · {sent} مرسلة، {received} مستلمة",
+  "settings.storage.cache": "التخزين المؤقت",
+  "settings.storage.cache_desc": "{size} من المرفقات",
+  "settings.storage.clear_cache": "مسح التخزين المؤقت للمرفقات",
+  "settings.storage.clear": "مسح",
+  "settings.storage.clear_title": "مسح الوسائط المخزّنة مؤقتًا؟",
+  "settings.storage.clear_body":
+    "تُزال الصور ومقاطع الفيديو والملاحظات الصوتية والملفات من هذا الجهاز، المرسلة والمستلمة على السواء. ولا يمكن تنزيلها مرة أخرى: ستقول فقاعاتها ذلك، ويمكنك أن تطلب من المرسل إعادة الإرسال. الرسائل والمحفظة دون مساس.",
+  "settings.storage.cleared": "مُسح التخزين المؤقت",
+  "settings.storage.freed": "حُرّرت {size}.",
+
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "البلوتوث",
   "settings.permissions.bluetooth_desc":
@@ -2256,25 +2238,47 @@ export const strings: Strings = {
   "settings.permissions.open_settings": "فتح إعدادات النظام لتغيير هذا الإذن",
   "settings.permissions.system": "النظام",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "حركة بيانات الشبكة",
-  "settings.storage.storage_usage": "استهلاك التخزين",
-  "settings.storage.storage_usage_desc":
-    "الرسائل والنقد الإلكتروني والمرفقات المخزّنة مؤقتًا",
-  "settings.storage.session_usage":
-    "هذه الجلسة · {sent} مرسلة، {received} مستلمة",
-  "settings.storage.cache": "التخزين المؤقت",
-  "settings.storage.cache_desc": "{size} من المرفقات",
-  "settings.storage.clear_cache": "مسح التخزين المؤقت للمرفقات",
-  "settings.storage.clear": "مسح",
-  "settings.storage.clear_title": "مسح الوسائط المخزّنة مؤقتًا؟",
-  "settings.storage.clear_body":
-    "تُزال الصور ومقاطع الفيديو والملاحظات الصوتية والملفات من هذا الجهاز، المرسلة والمستلمة على السواء. ولا يمكن تنزيلها مرة أخرى: ستقول فقاعاتها ذلك، ويمكنك أن تطلب من المرسل إعادة الإرسال. الرسائل والمحفظة دون مساس.",
-  "settings.storage.cleared": "مُسح التخزين المؤقت",
-  "settings.storage.freed": "حُرّرت {size}.",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "وصلات البلوتوث",
+  "settings.diag.ble_links_desc": "الأجهزة المتصلة بهذا الهاتف مباشرة",
+  "settings.diag.lan": "الشبكة المحلية",
+  "settings.diag.lan_desc": "هواتف على شبكة Wi-Fi واحدة",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "من هاتف إلى هاتف دون موجّه",
+  "settings.diag.wifi_active": "يعمل",
+  "settings.diag.wifi_unsupported": "غير مدعوم على هذا الجهاز",
+  "settings.diag.wifi_permission": "محظور بإذن",
+  "settings.diag.wifi_unavailable": "غير متاح الآن",
+  "settings.diag.wifi_unpaired": "لا يوجد اقتران",
+  "settings.diag.wifi_unknown": "بانتظار وحدة الراديو",
+  "settings.diag.relays": "مُرحِّلات Nostr",
+  "settings.diag.relays_desc": "تُستخدم لقنوات الموقع والوصول عبر الإنترنت",
+  "settings.diag.connected": "متصل",
+  "settings.diag.disconnected": "غير متصل",
+  "settings.diag.peer_direct": "وصلة مباشرة",
+  "settings.diag.peer_relayed": "سُمع عبر جهاز آخر",
+  "settings.diag.peer_relay_direct": "عقدة تمرير · وصلة مباشرة",
+  "settings.diag.peer_relay_relayed": "عقدة تمرير · سُمع عبر جهاز آخر",
+  "settings.diag.rssi": "{dbm} ديسيبل مللي",
+  "settings.diag.no_rssi": "لا قراءة إشارة",
+  "settings.diag.no_peers": "لا أحد ضمن النطاق",
+  "settings.diag.gcs_size": "حجم المرشّح",
+  "settings.diag.gcs_size_desc": "أكبر مرشّح مزامنة أُرسل عبر الأثير",
+  "settings.diag.fpr": "معدّل الإيجابيات الخاطئة",
+  "settings.diag.fpr_desc": "كم مرة يدّعي المرشّح وجود حزمة تنقصنا",
+  "settings.diag.footnote":
+    "لا شيء هنا قابل للتغيير. هذه القيم ثابتة ليبقى Airhop متوافقًا مع bitchat.",
+  "settings.diag.share": "مشاركة بيانات التشخيص",
+  "settings.diag.share_desc":
+    "حالة النقل والإعدادات لتقرير خلل. لا رسائل ولا أسماء ولا مفاتيح أبداً.",
+  "settings.diag.share_fallback": "تعذّر فتح المشاركة. نُسخ التقرير بدلاً من ذلك.",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "ضبط المظهر على {value}",
+  "settings.theme.light": "فاتح",
+  "settings.theme.light_desc": "استخدم اللوحة الفاتحة دائمًا",
+  "settings.theme.dark": "داكن",
+  "settings.theme.dark_desc": "استخدم اللوحة الداكنة دائمًا",
   "settings.font.set_a11y": "ضبط الخط أحادي المسافة على {value}",
   "settings.font.system": "النظام",
   "settings.font.system_desc": "يستخدم الخط أحادي المسافة الافتراضي لجهازك",
@@ -2328,10 +2332,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "أعد فتح Airhop لإتمام التبديل",
   "settings.language.rtl_body":
     "التبديل إلى {value} يغيّر اتجاه القراءة، ولا يستطيع Airhop تغيير الاتجاه إلا عند بدء تشغيله. أغلقه وافتحه من جديد لإتمام التبديل. لا يضيع شيء، وتبقى شبكتك متصلة حتى تفعل ذلك.",
-  "settings.theme.light": "فاتح",
-  "settings.theme.light_desc": "استخدم اللوحة الفاتحة دائمًا",
-  "settings.theme.dark": "داكن",
-  "settings.theme.dark_desc": "استخدم اللوحة الداكنة دائمًا",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "متصل",
@@ -2588,6 +2588,24 @@ export const plurals: Plurals = {
     other: "قبل {count} يوم",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    zero: "{label}، {count} غير مقروءة",
+    one: "{label}، {count} غير مقروءة",
+    two: "{label}، اثنتان غير مقروءتين",
+    few: "{label}، {count} غير مقروءة",
+    many: "{label}، {count} غير مقروءة",
+    other: "{label}، {count} غير مقروءة",
+  },
+  "a11y.new_count": {
+    zero: "{label}، {count} جديدة",
+    one: "{label}، {count} جديدة",
+    two: "{label}، اثنتان جديدتان",
+    few: "{label}، {count} جديدة",
+    many: "{label}، {count} جديدة",
+    other: "{label}، {count} جديدة",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     zero: "عرض {count} أخرى",
@@ -2607,22 +2625,6 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    zero: "{label}، {count} غير مقروءة",
-    one: "{label}، {count} غير مقروءة",
-    two: "{label}، اثنتان غير مقروءتين",
-    few: "{label}، {count} غير مقروءة",
-    many: "{label}، {count} غير مقروءة",
-    other: "{label}، {count} غير مقروءة",
-  },
-  "a11y.new_count": {
-    zero: "{label}، {count} جديدة",
-    one: "{label}، {count} جديدة",
-    two: "{label}، اثنتان جديدتان",
-    few: "{label}، {count} جديدة",
-    many: "{label}، {count} جديدة",
-    other: "{label}، {count} جديدة",
-  },
   "chat.a11y.unread": {
     zero: "{count} غير مقروءة",
     one: "{count} غير مقروءة",
@@ -2631,30 +2633,32 @@ export const plurals: Plurals = {
     many: "{count} غير مقروءة",
     other: "{count} غير مقروءة",
   },
-  "chat.thread.length_left": {
-    zero: "بقي {count}",
-    one: "بقي {count} حرف",
-    two: "بقي حرفان",
-    few: "بقي {count} أحرف",
-    many: "بقي {count} حرفًا",
-    other: "بقي {count}",
+  "chat.presence.active": {
+    zero: "{count} نشط",
+    one: "{count} نشط",
+    two: "اثنان نشطان",
+    few: "{count} نشطون",
+    many: "{count} نشطًا",
+    other: "{count} نشط",
   },
-  "settings.general.retention_days": {
-    zero: "{count} يوم",
-    one: "{count} يوم",
-    two: "يومان",
-    few: "{count} أيام",
-    many: "{count} يومًا",
-    other: "{count} يوم",
+  "chat.presence.nearby": {
+    zero: "{count} بالجوار",
+    one: "{count} بالجوار",
+    two: "اثنان بالجوار",
+    few: "{count} بالجوار",
+    many: "{count} بالجوار",
+    other: "{count} بالجوار",
   },
-  "chat.info.group_reach": {
-    zero: "يمكن الوصول إلى {reachable} من {count} عضو",
-    one: "يمكن الوصول إلى {reachable} من {count} عضو",
-    two: "يمكن الوصول إلى {reachable} من عضوين",
-    few: "يمكن الوصول إلى {reachable} من {count} أعضاء",
-    many: "يمكن الوصول إلى {reachable} من {count} عضوًا",
-    other: "يمكن الوصول إلى {reachable} من {count} عضو",
+  "chat.presence.members": {
+    zero: "{count} عضو",
+    one: "{count} عضو",
+    two: "عضوان",
+    few: "{count} أعضاء",
+    many: "{count} عضوًا",
+    other: "{count} عضو",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     zero: "مجموعة خاصة  ·  {count} عضو",
     one: "مجموعة خاصة  ·  {count} عضو",
@@ -2663,41 +2667,16 @@ export const plurals: Plurals = {
     many: "مجموعة خاصة  ·  {count} عضوًا",
     other: "مجموعة خاصة  ·  {count} عضو",
   },
-  "chat.select.count": {
-    zero: "{count} محددة",
-    one: "{count} محددة",
-    two: "اثنتان محددتان",
-    few: "{count} محددة",
-    many: "{count} محددة",
-    other: "{count} محددة",
-  },
-  "chat.select.forward": {
-    zero: "إعادة توجيه {count} رسالة",
-    one: "إعادة توجيه {count} رسالة",
-    two: "إعادة توجيه رسالتين",
-    few: "إعادة توجيه {count} رسائل",
-    many: "إعادة توجيه {count} رسالة",
-    other: "إعادة توجيه {count} رسالة",
-  },
-  "chat.forward.too_many_public": {
-    zero: "لا تعرض الغرفة العامة إلا {count} رسالة متتالية من الشخص الواحد، فيضيع الباقي. أعد توجيه عدد أقل في كل مرة.",
-    one: "لا تعرض الغرفة العامة إلا {count} رسالة متتالية من الشخص الواحد، فيضيع الباقي. أعد توجيه عدد أقل في كل مرة.",
-    two: "لا تعرض الغرفة العامة إلا رسالتين متتاليتين من الشخص الواحد، فيضيع الباقي. أعد توجيه عدد أقل في كل مرة.",
-    few: "لا تعرض الغرفة العامة إلا {count} رسائل متتالية من الشخص الواحد، فيضيع الباقي. أعد توجيه عدد أقل في كل مرة.",
-    many: "لا تعرض الغرفة العامة إلا {count} رسالةً متتالية من الشخص الواحد، فيضيع الباقي. أعد توجيه عدد أقل في كل مرة.",
-    other:
-      "لا تعرض الغرفة العامة إلا {count} رسالة متتالية من الشخص الواحد، فيضيع الباقي. أعد توجيه عدد أقل في كل مرة.",
-  },
-  "chat.voice.live_speaking_count": {
-    zero: "{count} يتحدثون",
-    one: "{count} يتحدث",
-    two: "اثنان يتحدثان",
-    few: "{count} يتحدثون",
-    many: "{count} يتحدثون",
-    other: "{count} يتحدثون",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    zero: "بقي {count}",
+    one: "بقي {count} حرف",
+    two: "بقي حرفان",
+    few: "بقي {count} أحرف",
+    many: "بقي {count} حرفًا",
+    other: "بقي {count}",
+  },
   "chat.thread.queued_more": {
     zero: "{count} رسالة أخرى بانتظار الإرسال",
     one: "{count} رسالة أخرى بانتظار الإرسال",
@@ -2746,6 +2725,44 @@ export const plurals: Plurals = {
     many: "{count} إعلانًا عاجلًا جديدًا · افتح الإعلانات",
     other: "{count} إعلان عاجل جديد · افتح الإعلانات",
   },
+  "chat.select.count": {
+    zero: "{count} محددة",
+    one: "{count} محددة",
+    two: "اثنتان محددتان",
+    few: "{count} محددة",
+    many: "{count} محددة",
+    other: "{count} محددة",
+  },
+  "chat.select.forward": {
+    zero: "إعادة توجيه {count} رسالة",
+    one: "إعادة توجيه {count} رسالة",
+    two: "إعادة توجيه رسالتين",
+    few: "إعادة توجيه {count} رسائل",
+    many: "إعادة توجيه {count} رسالة",
+    other: "إعادة توجيه {count} رسالة",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    zero: "يمكن الوصول إلى {reachable} من {count} عضو",
+    one: "يمكن الوصول إلى {reachable} من {count} عضو",
+    two: "يمكن الوصول إلى {reachable} من عضوين",
+    few: "يمكن الوصول إلى {reachable} من {count} أعضاء",
+    many: "يمكن الوصول إلى {reachable} من {count} عضوًا",
+    other: "يمكن الوصول إلى {reachable} من {count} عضو",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    zero: "{count} يتحدثون",
+    one: "{count} يتحدث",
+    two: "اثنان يتحدثان",
+    few: "{count} يتحدثون",
+    many: "{count} يتحدثون",
+    other: "{count} يتحدثون",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     zero: "إضافة {count}",
     one: "إضافة {count}",
@@ -2754,6 +2771,8 @@ export const plurals: Plurals = {
     many: "إضافة {count}",
     other: "إضافة {count}",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     zero: "يختفي خلال {count} ساعة",
     one: "يختفي خلال {count} ساعة",
@@ -2790,7 +2809,28 @@ export const plurals: Plurals = {
     other: "مسح كل الإشعارات البالغة {count}",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    zero: "لا تعرض الغرفة العامة إلا {count} رسالة متتالية من الشخص الواحد، فيضيع الباقي. أعد توجيه عدد أقل في كل مرة.",
+    one: "لا تعرض الغرفة العامة إلا {count} رسالة متتالية من الشخص الواحد، فيضيع الباقي. أعد توجيه عدد أقل في كل مرة.",
+    two: "لا تعرض الغرفة العامة إلا رسالتين متتاليتين من الشخص الواحد، فيضيع الباقي. أعد توجيه عدد أقل في كل مرة.",
+    few: "لا تعرض الغرفة العامة إلا {count} رسائل متتالية من الشخص الواحد، فيضيع الباقي. أعد توجيه عدد أقل في كل مرة.",
+    many: "لا تعرض الغرفة العامة إلا {count} رسالةً متتالية من الشخص الواحد، فيضيع الباقي. أعد توجيه عدد أقل في كل مرة.",
+    other:
+      "لا تعرض الغرفة العامة إلا {count} رسالة متتالية من الشخص الواحد، فيضيع الباقي. أعد توجيه عدد أقل في كل مرة.",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    zero: "جسر الشبكة مفعّل · {count} شخص عبر الجسر",
+    one: "جسر الشبكة مفعّل · {count} شخص عبر الجسر",
+    two: "جسر الشبكة مفعّل · شخصان عبر الجسر",
+    few: "جسر الشبكة مفعّل · {count} أشخاص عبر الجسر",
+    many: "جسر الشبكة مفعّل · {count} شخصًا عبر الجسر",
+    other: "جسر الشبكة مفعّل · {count} شخص عبر الجسر",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     zero: "{count} نظير ضمن النطاق",
     one: "{count} نظير ضمن النطاق",
@@ -2799,6 +2839,8 @@ export const plurals: Plurals = {
     many: "{count} نظيرًا ضمن النطاق",
     other: "{count} نظير ضمن النطاق",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     zero: "على بعد {count} قفزة",
     one: "على بعد {count} قفزة",
@@ -2807,39 +2849,16 @@ export const plurals: Plurals = {
     many: "على بعد {count} قفزة",
     other: "على بعد {count} قفزة",
   },
-  "chat.presence.active": {
-    zero: "{count} نشط",
-    one: "{count} نشط",
-    two: "اثنان نشطان",
-    few: "{count} نشطون",
-    many: "{count} نشطًا",
-    other: "{count} نشط",
-  },
-  "chat.presence.nearby": {
-    zero: "{count} بالجوار",
-    one: "{count} بالجوار",
-    two: "اثنان بالجوار",
-    few: "{count} بالجوار",
-    many: "{count} بالجوار",
-    other: "{count} بالجوار",
-  },
-  "chat.presence.members": {
-    zero: "{count} عضو",
-    one: "{count} عضو",
-    two: "عضوان",
-    few: "{count} أعضاء",
-    many: "{count} عضوًا",
-    other: "{count} عضو",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    zero: "جسر الشبكة مفعّل · {count} شخص عبر الجسر",
-    one: "جسر الشبكة مفعّل · {count} شخص عبر الجسر",
-    two: "جسر الشبكة مفعّل · شخصان عبر الجسر",
-    few: "جسر الشبكة مفعّل · {count} أشخاص عبر الجسر",
-    many: "جسر الشبكة مفعّل · {count} شخصًا عبر الجسر",
-    other: "جسر الشبكة مفعّل · {count} شخص عبر الجسر",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    zero: "فُحصت الرسوم آخر مرة قبل {count} يوم. إن رفعت دار السك هذه رسومها منذ ذلك الحين، فقد يكلّف الإرسال أكثر قليلًا.",
+    one: "فُحصت الرسوم آخر مرة قبل {count} يوم. إن رفعت دار السك هذه رسومها منذ ذلك الحين، فقد يكلّف الإرسال أكثر قليلًا.",
+    two: "فُحصت الرسوم آخر مرة قبل يومين. إن رفعت دار السك هذه رسومها منذ ذلك الحين، فقد يكلّف الإرسال أكثر قليلًا.",
+    few: "فُحصت الرسوم آخر مرة قبل {count} أيام. إن رفعت دار السك هذه رسومها منذ ذلك الحين، فقد يكلّف الإرسال أكثر قليلًا.",
+    many: "فُحصت الرسوم آخر مرة قبل {count} يومًا. إن رفعت دار السك هذه رسومها منذ ذلك الحين، فقد يكلّف الإرسال أكثر قليلًا.",
+    other:
+      "فُحصت الرسوم آخر مرة قبل {count} يوم. إن رفعت دار السك هذه رسومها منذ ذلك الحين، فقد يكلّف الإرسال أكثر قليلًا.",
   },
 
   // ---- Wallet: mints ----
@@ -2850,6 +2869,14 @@ export const plurals: Plurals = {
     few: "الرصيد موزّع على {count} دور سك. انقله إلى واحدة.",
     many: "الرصيد موزّع على {count} دار سك. انقله إلى واحدة.",
     other: "الرصيد موزّع على {count} دار سك. انقله إلى واحدة.",
+  },
+  "wallet.mint.unconfirmed_count": {
+    zero: "{count} غير مؤكدة",
+    one: "{count} غير مؤكدة",
+    two: "اثنتان غير مؤكدتين",
+    few: "{count} غير مؤكدة",
+    many: "{count} غير مؤكدة",
+    other: "{count} غير مؤكدة",
   },
   "wallet.mint.remove_pending": {
     zero: "هناك {count} دفعة لدى {mint} لم تُسوَّ بعد. إزالة دار السك تتخلى عنها، مع كل ما كانت ستعيده.",
@@ -2901,6 +2928,14 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    zero: "{count} عملة كانت منفقة بالفعل وقد أُزيلت.",
+    one: "{count} عملة كانت منفقة بالفعل وقد أُزيلت.",
+    two: "عملتان كانتا منفقتين بالفعل وقد أُزيلتا.",
+    few: "{count} عملات كانت منفقة بالفعل وقد أُزيلت.",
+    many: "{count} عملةً كانت منفقة بالفعل وقد أُزيلت.",
+    other: "{count} عملة كانت منفقة بالفعل وقد أُزيلت.",
+  },
   "wallet.activity.show_more": {
     zero: "عرض {count} أخرى",
     one: "عرض {count} أخرى",
@@ -2917,41 +2952,8 @@ export const plurals: Plurals = {
     many: "عرض {count} دفعة أخرى",
     other: "عرض {count} دفعة أخرى",
   },
-  "wallet.mint.unconfirmed_count": {
-    zero: "{count} غير مؤكدة",
-    one: "{count} غير مؤكدة",
-    two: "اثنتان غير مؤكدتين",
-    few: "{count} غير مؤكدة",
-    many: "{count} غير مؤكدة",
-    other: "{count} غير مؤكدة",
-  },
-  "wallet.send.stale_fee_note": {
-    zero: "فُحصت الرسوم آخر مرة قبل {count} يوم. إن رفعت دار السك هذه رسومها منذ ذلك الحين، فقد يكلّف الإرسال أكثر قليلًا.",
-    one: "فُحصت الرسوم آخر مرة قبل {count} يوم. إن رفعت دار السك هذه رسومها منذ ذلك الحين، فقد يكلّف الإرسال أكثر قليلًا.",
-    two: "فُحصت الرسوم آخر مرة قبل يومين. إن رفعت دار السك هذه رسومها منذ ذلك الحين، فقد يكلّف الإرسال أكثر قليلًا.",
-    few: "فُحصت الرسوم آخر مرة قبل {count} أيام. إن رفعت دار السك هذه رسومها منذ ذلك الحين، فقد يكلّف الإرسال أكثر قليلًا.",
-    many: "فُحصت الرسوم آخر مرة قبل {count} يومًا. إن رفعت دار السك هذه رسومها منذ ذلك الحين، فقد يكلّف الإرسال أكثر قليلًا.",
-    other:
-      "فُحصت الرسوم آخر مرة قبل {count} يوم. إن رفعت دار السك هذه رسومها منذ ذلك الحين، فقد يكلّف الإرسال أكثر قليلًا.",
-  },
-  "wallet.spent_removed_detail": {
-    zero: "{count} عملة كانت منفقة بالفعل وقد أُزيلت.",
-    one: "{count} عملة كانت منفقة بالفعل وقد أُزيلت.",
-    two: "عملتان كانتا منفقتين بالفعل وقد أُزيلتا.",
-    few: "{count} عملات كانت منفقة بالفعل وقد أُزيلت.",
-    many: "{count} عملةً كانت منفقة بالفعل وقد أُزيلت.",
-    other: "{count} عملة كانت منفقة بالفعل وقد أُزيلت.",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    zero: "{count} وصلة لاسلكية مفتوحة",
-    one: "{count} وصلة لاسلكية مفتوحة",
-    two: "وصلتان لاسلكيتان مفتوحتان",
-    few: "{count} وصلات لاسلكية مفتوحة",
-    many: "{count} وصلةً لاسلكية مفتوحة",
-    other: "{count} وصلة لاسلكية مفتوحة",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     zero: "{count} ثانية",
     one: "{count} ثانية",
@@ -2960,6 +2962,16 @@ export const plurals: Plurals = {
     many: "{count} ثانيةً",
     other: "{count} ثانية",
   },
+  "settings.general.retention_days": {
+    zero: "{count} يوم",
+    one: "{count} يوم",
+    two: "يومان",
+    few: "{count} أيام",
+    many: "{count} يومًا",
+    other: "{count} يوم",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     zero: "أُضيف {count} من {max}",
     one: "أُضيف {count} من {max}",
@@ -2977,7 +2989,17 @@ export const plurals: Plurals = {
     other: "يمكنك إضافة {count} مُرحِّل. أزل واحدًا لإضافة آخر.",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    zero: "{count} وصلة لاسلكية مفتوحة",
+    one: "{count} وصلة لاسلكية مفتوحة",
+    two: "وصلتان لاسلكيتان مفتوحتان",
+    few: "{count} وصلات لاسلكية مفتوحة",
+    many: "{count} وصلةً لاسلكية مفتوحة",
+    other: "{count} وصلة لاسلكية مفتوحة",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     zero: "{count} عملية نقل",
     one: "{count} عملية نقل",

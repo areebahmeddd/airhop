@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Sidfot",
   "footer.tagline": "Privat mesh-kommunikation",
-  "footer.credit": "© Gjord med {heart} av {author}",
   "footer.group.download": "Ladda ner",
   "footer.group.resources": "Resurser",
   "footer.group.social": "Sociala medier",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Användarvillkor",
   "footer.link.privacy": "Integritetspolicy",
   "footer.link.license": "Projektlicens",
+  "footer.credit": "© Gjord med {heart} av {author}",
 
-  "settings.theme.group": "Färgtema",
-  "settings.theme.light": "Ljust tema",
-  "settings.theme.dark": "Mörkt tema",
   "settings.language.label": "Språk",
   "settings.language.suggestion": "Visa den här sidan på svenska",
   "settings.language.dismiss": "Stäng",
+  "settings.theme.group": "Färgtema",
+  "settings.theme.light": "Ljust tema",
+  "settings.theme.dark": "Mörkt tema",
 
   "home.hero.release": "Senaste versionen",
   "home.hero.title": "Meddelanden som fungerar utan internet.",
@@ -49,13 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "inga konton",
   "home.hero.body.no_tracking": "ingen spårning",
   "home.hero.download": "Ladda ner appen",
-  "home.hero.badges": "MIT-licens · Fri och öppen källkod · Fungerar med bitchat",
   "home.hero.group.mobile": "Mobil",
   "home.hero.group.other": "Övrigt",
   "home.hero.option.zapstore": "Signerad på Nostr",
   "home.hero.option.apk": "Direkt nedladdning",
   "home.hero.option.soon": "Kommer snart",
   "home.hero.option.relay": "Relänod",
+  "home.hero.badges": "MIT-licens · Fri och öppen källkod · Fungerar med bitchat",
 
   "home.about.eyebrow": "Vad är Airhop",
   "home.about.title": "De flesta appar är beroende av en central server.",
@@ -159,24 +159,24 @@ const strings: Strings = {
   "home.features.messaging.summary": "Allt en meddelandeapp har, med noll infrastruktur bakom.",
   "home.features.messaging.dms.name": "Privata direktmeddelanden",
   "home.features.messaging.dms.line": "Krypterade hela vägen, med leverans- och läskvitton.",
-  "home.features.messaging.location.name": "Platskanaler",
-  "home.features.messaging.location.line":
-    "Rum knutna till en plats, från ett kvarter till en region.",
   "home.features.messaging.groups.name": "Privata kanaler och grupper",
   "home.features.messaging.groups.line":
     "Inbjudningslänkar till ett rum, eller en signerad lista på upp till 64.",
+  "home.features.messaging.location.name": "Platskanaler",
+  "home.features.messaging.location.line":
+    "Rum knutna till en plats, från ett kvarter till en region.",
   "home.features.messaging.board.name": "Anslagstavla",
   "home.features.messaging.board.line": "Anslag fästa vid ett område i upp till sju dagar.",
+  "home.features.messaging.files.name": "Foton, video och filer",
+  "home.features.messaging.files.line": "Alla format, upp till 1 MiB, utan att täckning behövs.",
+  "home.features.messaging.notes.name": "Röstmeddelanden",
+  "home.features.messaging.notes.line": "Inspelat ljud, snabbare än att skriva en vägbeskrivning.",
   "home.features.messaging.voice.name": "Direktsänd röst och video",
   "home.features.messaging.voice.line":
     "Håll in mikrofonen för att prata, eller sänd live med kameran, till alla inom räckhåll.",
   "home.features.messaging.ring.name": "Ring",
   "home.features.messaging.ring.line":
     "Låt telefonen hos en kontakt i närheten ringa så att hen kollar sina meddelanden.",
-  "home.features.messaging.notes.name": "Röstmeddelanden",
-  "home.features.messaging.notes.line": "Inspelat ljud, snabbare än att skriva en vägbeskrivning.",
-  "home.features.messaging.files.name": "Foton, video och filer",
-  "home.features.messaging.files.line": "Alla format, upp till 1 MiB, utan att täckning behövs.",
   "home.features.messaging.forward.name": "Lagra och vidarebefordra",
   "home.features.messaging.forward.line":
     "Förseglat och buret av en telefon i närheten tills det kommer fram.",
@@ -203,18 +203,18 @@ const strings: Strings = {
   "home.features.networking.mesh.name": "Bluetooth-mesh",
   "home.features.networking.mesh.line":
     "Inget internet, ingen router, på telefoner folk redan äger.",
-  "home.features.networking.lan.name": "Lokalt nätverk",
-  "home.features.networking.lan.line":
-    "Delat Wi-Fi eller en hotspot, iPhone och Android tillsammans.",
   "home.features.networking.hops.name": "Vidarebefordran i flera hopp",
   "home.features.networking.hops.line":
     "Varje telefon skickar meddelanden vidare, upp till sju hopp.",
-  "home.features.networking.bridge.name": "Mesh-brygga",
-  "home.features.networking.bridge.line":
-    "Kopplar din öppna chatt till en grupp utanför räckvidd via internet.",
   "home.features.networking.wifi.name": "Snabb väg via Wi-Fi",
   "home.features.networking.wifi.line":
     "Snabbare överföringar mellan två Android eller två iPhone.",
+  "home.features.networking.lan.name": "Lokalt nätverk",
+  "home.features.networking.lan.line":
+    "Delat Wi-Fi eller en hotspot, iPhone och Android tillsammans.",
+  "home.features.networking.bridge.name": "Mesh-brygga",
+  "home.features.networking.bridge.line":
+    "Kopplar din öppna chatt till en grupp utanför räckvidd via internet.",
   "home.features.networking.bitchat.name": "bitchat-kompatibel",
   "home.features.networking.bitchat.line":
     "Båda apparna ansluter till samma mesh utan inställningar.",

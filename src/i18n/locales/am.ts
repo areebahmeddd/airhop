@@ -212,6 +212,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "{name} ን ትለቃለህ? መልእክቶቹን መቀበል ታቆማለህ፤ ታሪኩም ከዚህ መሣሪያ ይወገዳል።",
   "chat.channels.more_options": "ለ{name} ተጨማሪ አማራጮች",
+  "chat.channels.row_hint": "ለተጨማሪ አማራጮች ሁለቴ ንካና ያዝ",
   "chat.channels.teleported_tag": "{level}  ·  ከርቀት",
 
   // ---- Chats: direct message list ----
@@ -224,16 +225,12 @@ export const strings: Strings = {
     "ይህ ውይይቱን ከዝርዝርህ ያስወግዳል፤ መልእክቶቹንም ይሰርዛል። እውቂያው ይቀራል፤ ከእነሱ የሚመጣ አዲስ መልእክትም አዲስ ውይይት ይጀምራል።",
   "chat.dm.in_range": "በክልል ውስጥ",
   "chat.dm.row_hint": "ለተጨማሪ አማራጮች ሁለቴ ንካና ያዝ",
-  "chat.channels.row_hint": "ለተጨማሪ አማራጮች ሁለቴ ንካና ያዝ",
-  "chat.draft_preview": "ረቂቅ፦ {draft}",
   "chat.dm.none": "ቀጥተኛ መልእክቶች የሉም",
   "chat.dm.none_desc": "የተመሰጠረ ቀጥተኛ መልእክት ለመጀመር ወደ ሜሽ ትር ሂድና አንድ አቻ ንካ።",
   "chat.dm.contact_info": "የእውቂያ መረጃ",
   "chat.group.info": "የቡድን መረጃ",
   "chat.dm.pin": "ውይይቱን ሰካ",
   "chat.dm.unpin": "የውይይቱን ሰካታ አንሳ",
-  "chat.pin_limit": "ቢበዛ {max} ውይይቶችን መሰካት ይቻላል",
-  "chat.pin_limit_body": "ቦታ ለማግኘት አንዱን ይንቀሉ።",
   "chat.dm.mute": "ውይይቱን ድምፅ አጥፋ",
   "chat.dm.unmute": "የውይይቱን ድምፅ መልስ",
   "chat.dm.clear_body": "ከ{name} ጋር ያሉ ሁሉም መልእክቶች ይሰረዙ? ይህ ሊመለስ አይችልም።",
@@ -255,6 +252,7 @@ export const strings: Strings = {
   "chat.more": "ተጨማሪ",
   "chat.no_messages": "ገና መልእክቶች የሉም",
   "chat.sender_preview": "{sender}፦ {preview}",
+  "chat.draft_preview": "ረቂቅ፦ {draft}",
   "chat.presence.nearby_none": "በአቅራቢያ ማንም የለም",
   "chat.presence.active_none": "ንቁ ማንም የለም",
   "chat.you": "አንተ",
@@ -262,6 +260,8 @@ export const strings: Strings = {
   "chat.a11y.group": "ቡድን {name}",
   "chat.a11y.muted": "ድምፅ ጠፍቷል",
   "chat.a11y.pinned": "ተሰክቷል",
+  "chat.pin_limit": "ቢበዛ {max} ውይይቶችን መሰካት ይቻላል",
+  "chat.pin_limit_body": "ቦታ ለማግኘት አንዱን ይንቀሉ።",
 
   // ---- Chats: start something new ----
   "chat.new.title": "አዲስ ነገር ጀምር",
@@ -481,7 +481,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "ወደ የቅርቡ መልእክት ዝለል",
   "chat.thread.nostr_key": "የNostr ይፋዊ ቁልፍ",
   "chat.thread.in_range": "በክልል ውስጥ",
-  "chat.voice.not_recorded": "የድምፅ መልእክቱ አልተቀዳም",
   "chat.thread.message": "መልእክት",
   "chat.thread.message_placeholder": "መልእክት…",
   "chat.thread.length_full": "መልእክቱ ሞልቷል",
@@ -567,9 +566,13 @@ export const strings: Strings = {
   "chat.info.sending": "እየተላከ…",
   "chat.info.failed": "መላክ አልተሳካም",
   "chat.info.courier": "በጓደኛ የተጓጓዘ",
+  "chat.info.courier_desc": "በተቻለ መጠን እንዲደርስ ለሜሹ ተሰጥቷል",
   "chat.info.sent": "ተልኳል",
   "chat.info.queued": "ለመላክ በመጠባበቅ ላይ",
+  "chat.info.queued_desc": "ወደ እነሱ የሚወስድ መንገድ እስኪኖር ድረስ በዚህ ስልክ ላይ ተይዟል",
   "chat.info.waiting": "በመጠባበቅ ላይ…",
+  "chat.info.reclaimed": "መልሶ ተገኝቷል",
+  "chat.info.reclaimed_desc": "ይህን ክፍያ ወደ ቦርሳህ መልሰኸዋል፤ ስለዚህ አይደርስም",
   "chat.action.info": "የመልእክት መረጃ",
   "chat.action.save_photos": "ወደ ፎቶዎች አስቀምጥ",
   "chat.action.save_copy": "ቅጂ አስቀምጥ",
@@ -611,47 +614,6 @@ export const strings: Strings = {
   "chat.attach.live": "በቀጥታ ይልቀቁ",
   "chat.attach.live_desc": "ካሜራዎን በአቅራቢያ ላሉ ሰዎች ያሰራጩ",
   "chat.attach.title": "አያይዝ",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "አካባቢ ተጋርቷል",
-  "chat.location.received_summary": "አካባቢያቸውን አጋርተዋል",
-  "chat.location.title": "አካባቢ",
-  "chat.location.away": "{distance} {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "በMaps ውስጥ ክፈት",
-  "chat.location.no_forward": "አካባቢዎች አይተላለፉም",
-  "chat.location.no_forward_body":
-    "አካባቢ የሚላከው ለአንድ ሰው ነው። ሌላ ሰው እንዲኖረው ከፈለግህ በምትኩ የራስህን አጋራ።",
-  "chat.location.no_fix": "ይህ ምን ያህል እንደሚርቅ ለማየት አካባቢን ፍቀድ",
-  "chat.location.send_title": "አካባቢህን ላክ",
-  "chat.location.send_body": "{name} አንድ ነጥብ ብቻ ያያል፦ አሁን ያለህበትን። መዘመኑን አይቀጥልም።",
-  "chat.location.send": "አካባቢ ላክ",
-  "chat.location.finding": "አካባቢህ እየተፈለገ…",
-  "chat.location.no_location": "አካባቢህ ሊገኝ አልቻለም",
-  "chat.location.no_location_body":
-    "የአካባቢ መዳረሻን ፍቀድና የአካባቢ አገልግሎቶች መብራታቸውን አረጋግጥ፣ ከዚያ እንደገና ሞክር።",
-  "chat.location.not_delivered": "አካባቢህ ሊላክ አልቻለም",
-  "chat.location.not_delivered_body":
-    "አካባቢ የሚላከው ወቅታዊ ሆኖ ሳለ ብቻ ስለሆነ ለኋላ በተራ ላይ አይቀመጥም። {name} ሊደረስበት ሲችል እንደገና ሞክር።",
-  "chat.location.direction.n": "ሰሜን",
-  "chat.location.direction.ne": "ሰሜን ምስራቅ",
-  "chat.location.direction.e": "ምስራቅ",
-  "chat.location.direction.se": "ደቡብ ምስራቅ",
-  "chat.location.direction.s": "ደቡብ",
-  "chat.location.direction.sw": "ደቡብ ምዕራብ",
-  "chat.location.direction.w": "ምዕራብ",
-  "chat.location.direction.nw": "ሰሜን ምዕራብ",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "ደወል ተልኳል",
-  "chat.ring.received_summary": "ደውለውልሃል",
-  "chat.ring.alert.title": "{sender} እየደወለልህ ነው",
-  "chat.ring.alert.body": "መልእክቶችህን አረጋግጥ",
-  "chat.ring.alert.open": "ክፈት",
-  "chat.ring.alert.snooze": "ለ1 ሰዓት አዘግይ",
-  "chat.ring.sent_snoozed": "ደወል ተልኳል · ተላልፏል",
-  "chat.ring.sent_too_soon": "ደወል ተልኳል · በጣም ቶሎ",
-  "chat.ring.sent_not_allowed": "ደወል ተልኳል · አልተፈቀደም",
   "chat.attach.send_anyway": "ለማንኛውም ላክ",
   "chat.attach.bitchat_unopenable": "ይህን መክፈት ላይችሉ ይችላሉ",
   "chat.attach.bitchat_unopenable_body":
@@ -726,6 +688,47 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "የአካባቢ ሰርጥ ሰዎችን የሚደርሰው በኢንተርኔት ነው፤ ፎቶዎች፣ ፋይሎችና የድምፅ መልእክቶች ደግሞ በብሉቱዝ ይጓዛሉ፤ ስለዚህ ፈጽሞ አይደርሱም።",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "አካባቢ ተጋርቷል",
+  "chat.location.received_summary": "አካባቢያቸውን አጋርተዋል",
+  "chat.location.title": "አካባቢ",
+  "chat.location.away": "{distance} {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "በMaps ውስጥ ክፈት",
+  "chat.location.no_forward": "አካባቢዎች አይተላለፉም",
+  "chat.location.no_forward_body":
+    "አካባቢ የሚላከው ለአንድ ሰው ነው። ሌላ ሰው እንዲኖረው ከፈለግህ በምትኩ የራስህን አጋራ።",
+  "chat.location.no_fix": "ይህ ምን ያህል እንደሚርቅ ለማየት አካባቢን ፍቀድ",
+  "chat.location.send_title": "አካባቢህን ላክ",
+  "chat.location.send_body": "{name} አንድ ነጥብ ብቻ ያያል፦ አሁን ያለህበትን። መዘመኑን አይቀጥልም።",
+  "chat.location.send": "አካባቢ ላክ",
+  "chat.location.finding": "አካባቢህ እየተፈለገ…",
+  "chat.location.no_location": "አካባቢህ ሊገኝ አልቻለም",
+  "chat.location.no_location_body":
+    "የአካባቢ መዳረሻን ፍቀድና የአካባቢ አገልግሎቶች መብራታቸውን አረጋግጥ፣ ከዚያ እንደገና ሞክር።",
+  "chat.location.not_delivered": "አካባቢህ ሊላክ አልቻለም",
+  "chat.location.not_delivered_body":
+    "አካባቢ የሚላከው ወቅታዊ ሆኖ ሳለ ብቻ ስለሆነ ለኋላ በተራ ላይ አይቀመጥም። {name} ሊደረስበት ሲችል እንደገና ሞክር።",
+  "chat.location.direction.n": "ሰሜን",
+  "chat.location.direction.ne": "ሰሜን ምስራቅ",
+  "chat.location.direction.e": "ምስራቅ",
+  "chat.location.direction.se": "ደቡብ ምስራቅ",
+  "chat.location.direction.s": "ደቡብ",
+  "chat.location.direction.sw": "ደቡብ ምዕራብ",
+  "chat.location.direction.w": "ምዕራብ",
+  "chat.location.direction.nw": "ሰሜን ምዕራብ",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "ደወል ተልኳል",
+  "chat.ring.received_summary": "ደውለውልሃል",
+  "chat.ring.alert.title": "{sender} እየደወለልህ ነው",
+  "chat.ring.alert.body": "መልእክቶችህን አረጋግጥ",
+  "chat.ring.alert.open": "ክፈት",
+  "chat.ring.alert.snooze": "ለ1 ሰዓት አዘግይ",
+  "chat.ring.sent_snoozed": "ደወል ተልኳል · ተላልፏል",
+  "chat.ring.sent_too_soon": "ደወል ተልኳል · በጣም ቶሎ",
+  "chat.ring.sent_not_allowed": "ደወል ተልኳል · አልተፈቀደም",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "እዚህ የድምፅ መልእክቶች አይገኙም",
   "chat.voice.hold_live": "በቀጥታ ለመናገር ተጭነህ ያዝ",
@@ -737,6 +740,7 @@ export const strings: Strings = {
   "chat.voice.limit_reached": "የሁለት ደቂቃ ገደብ ተደርሷል፤ ለመላክ ልቀቅ",
   "chat.voice.limit_sent": "የሁለት ደቂቃ ገደብ ተደርሶ መልእክቱ ተልኳል",
   "chat.voice.stop_send": "ቅጂውን አቁምና ላክ",
+  "chat.voice.not_recorded": "የድምፅ መልእክቱ አልተቀዳም",
   "chat.video_note.hold": "የቪዲዮ ማስታወሻ ለመቅረጽ ይያዙ",
   "chat.video_note.a11y_toggle": "ለመጀመር ወይም ለማቆም ሁለቴ ይንኩ።",
   "chat.video_note.not_recorded": "የቪዲዮ ማስታወሻው አልተቀረጸም",
@@ -817,10 +821,6 @@ export const strings: Strings = {
     "በዚህ ቶከን ውስጥ ያለው ሁሉ አስቀድሞ በቦርሳህ ውስጥ ነው፤ ስለዚህ ምንም አልተጨመረም።",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc": "በተቻለ መጠን እንዲደርስ ለሜሹ ተሰጥቷል",
-  "chat.info.queued_desc": "ወደ እነሱ የሚወስድ መንገድ እስኪኖር ድረስ በዚህ ስልክ ላይ ተይዟል",
-  "chat.info.reclaimed": "መልሶ ተገኝቷል",
-  "chat.info.reclaimed_desc": "ይህን ክፍያ ወደ ቦርሳህ መልሰኸዋል፤ ስለዚህ አይደርስም",
   "chat.info.about": "ስለ",
   "chat.info.group_desc": "የግል ቡድን። ማንበብ የሚችሉት አባላቱ ብቻ ናቸው፤ በብሉቱዝም ሆነ በኢንተርኔት።",
   "chat.info.teleported_desc":
@@ -1833,64 +1833,12 @@ export const strings: Strings = {
   "settings.section.network": "አውታረ መረብና አስተላላፊዎች",
   "settings.section.network_desc":
     "የኢንተርኔት አማራጭ፣ የNostr አስተላላፊዎች፣ ከbitchat ጋር ተኳሃኝነት",
+  "settings.section.storage": "ማከማቻና መረጃ",
+  "settings.section.storage_desc": "አጠቃቀምና ጊዜያዊ ማከማቻ",
   "settings.section.permissions": "ፈቃዶች",
   "settings.section.permissions_desc": "ብሉቱዝ፣ አካባቢ፣ ማሳወቂያዎች፣ ካሜራ፣ ማይክ",
-  "settings.section.storage": "ማከማቻና መረጃ",
   "settings.section.diagnostics": "ምርመራ",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "የመተላለፊያ መንገዶች",
-  "settings.group.internet": "ኢንተርኔት",
-  "settings.group.nearby": "በአቅራቢያ",
-  "settings.group.sync": "ማመሳሰል",
-  "settings.group.messages": "መልእክቶች",
-  "settings.group.local": "አካባቢያዊ",
-  "settings.group.media": "ሚዲያ",
-  "settings.group.reset": "ዳግም ማስጀመር",
-  "settings.group.always_on": "ሁልጊዜ በርቷል",
-  "settings.group.notifications": "ማሳወቂያዎች",
-  "settings.group.lock": "የመተግበሪያ መቆለፊያ",
-  "settings.group.blocked": "የታገዱ",
-  "settings.group.theme": "ገጽታ",
-  "settings.group.font": "ቅርጸ ቁምፊ",
-  "settings.group.language": "ቋንቋ",
   "settings.section.diagnostics_desc": "የግንኙነት ሁኔታና በአቅራቢያ ያሉ መሣሪያዎች",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "የብሉቱዝ አገናኞች",
-  "settings.diag.ble_links_desc": "ይህ ስልክ በቀጥታ የተገናኘባቸው መሣሪያዎች",
-  "settings.diag.lan": "የአካባቢ አውታረ መረብ",
-  "settings.diag.lan_desc": "በአንድ Wi-Fi አውታረ መረብ ላይ ያሉ ስልኮች",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "ከስልክ ወደ ስልክ ያለ ራውተር",
-  "settings.diag.wifi_active": "እየሠራ ነው",
-  "settings.diag.wifi_unsupported": "በዚህ መሣሪያ ላይ አይደገፍም",
-  "settings.diag.wifi_permission": "በአንድ ፈቃድ ታግዷል",
-  "settings.diag.wifi_unavailable": "አሁን አይገኝም",
-  "settings.diag.wifi_unpaired": "ምንም አልተጣመረም",
-  "settings.diag.wifi_unknown": "ሬዲዮውን እየጠበቀ",
-  "settings.diag.relays": "የNostr አስተላላፊዎች",
-  "settings.diag.relays_desc": "ለአካባቢ ሰርጦችና ለኢንተርኔት ተደራሽነት ያገለግላሉ",
-  "settings.diag.connected": "ተገናኝቷል",
-  "settings.diag.disconnected": "አልተገናኘም",
-  "settings.diag.peer_direct": "ቀጥተኛ አገናኝ",
-  "settings.diag.peer_relayed": "በሌላ መሣሪያ በኩል የተሰማ",
-  "settings.diag.peer_relay_direct": "የማስተላለፊያ ኖድ · ቀጥተኛ አገናኝ",
-  "settings.diag.peer_relay_relayed": "የማስተላለፊያ ኖድ · በሌላ መሣሪያ በኩል የተሰማ",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "የምልክት ንባብ የለም",
-  "settings.diag.no_peers": "በክልል ውስጥ ማንም የለም",
-  "settings.diag.gcs_size": "የማጣሪያ መጠን",
-  "settings.diag.gcs_size_desc": "በአየር ላይ የተላከው ትልቁ የማመሳሰያ ማጣሪያ",
-  "settings.diag.fpr": "የሐሰት አዎንታዊ መጠን",
-  "settings.diag.fpr_desc": "ማጣሪያው የሌለንን ጥቅል አለ የሚልበት ድግግሞሽ",
-  "settings.diag.footnote":
-    "እዚህ ምንም ሊቀየር አይችልም። Airhop ከbitchat ጋር ተኳሃኝ ሆኖ እንዲቀጥል እነዚህ እሴቶች ቋሚ ናቸው።",
-  "settings.diag.share": "የምርመራ መረጃ አጋራ",
-  "settings.diag.share_desc":
-    "ለስህተት ሪፖርት የመተላለፊያ እና የቅንብር ዝርዝሮች። መልእክቶች፣ ስሞች ወይም ቁልፎች በፍጹም አይካተቱም።",
-  "settings.diag.share_fallback": "ማጋራት አልተከፈተም። ሪፖርቱ በምትኩ ተቀድቷል።",
-  "settings.section.storage_desc": "አጠቃቀምና ጊዜያዊ ማከማቻ",
   "settings.section.appearance": "መልክ",
   "settings.section.appearance_desc": "ገጽታ፣ ቅርጸ ቁምፊና ቋንቋ",
   "settings.section.help": "እገዛና አስተያየት",
@@ -1899,6 +1847,23 @@ export const strings: Strings = {
   "settings.section.support_desc": "ልማቱ እንዲቀጥል እርዳ",
   "settings.section.about": "ስለ",
   "settings.section.about_desc": "ስሪት፣ የለውጥ መዝገብና ምንጭ",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "መልእክቶች",
+  "settings.group.media": "ሚዲያ",
+  "settings.group.reset": "ዳግም ማስጀመር",
+  "settings.group.always_on": "ሁልጊዜ በርቷል",
+  "settings.group.lock": "የመተግበሪያ መቆለፊያ",
+  "settings.group.notifications": "ማሳወቂያዎች",
+  "settings.group.blocked": "የታገዱ",
+  "settings.group.internet": "ኢንተርኔት",
+  "settings.group.local": "አካባቢያዊ",
+  "settings.group.transports": "የመተላለፊያ መንገዶች",
+  "settings.group.nearby": "በአቅራቢያ",
+  "settings.group.sync": "ማመሳሰል",
+  "settings.group.theme": "ገጽታ",
+  "settings.group.font": "ቅርጸ ቁምፊ",
+  "settings.group.language": "ቋንቋ",
 
   // ---- Settings: general ----
   "settings.general.undo": "መላክን መመለስ",
@@ -2166,6 +2131,21 @@ export const strings: Strings = {
   "settings.conn.turn_on": "አብራ",
   "settings.conn.turn_off": "አጥፋ",
 
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "የሜሽ ትራፊክ",
+  "settings.storage.storage_usage": "የማከማቻ አጠቃቀም",
+  "settings.storage.storage_usage_desc": "መልእክቶች፣ ecash እና የተቀመጡ አባሪዎች",
+  "settings.storage.session_usage": "ይህ ክፍለ ጊዜ · {sent} ተልኳል፣ {received} ደርሷል",
+  "settings.storage.cache": "ጊዜያዊ ማከማቻ",
+  "settings.storage.cache_desc": "{size} አባሪዎች",
+  "settings.storage.clear_cache": "የአባሪ ጊዜያዊ ማከማቻን አጽዳ",
+  "settings.storage.clear": "አጽዳ",
+  "settings.storage.clear_title": "የተቀመጠ ሚዲያ ይጽዳ?",
+  "settings.storage.clear_body":
+    "ፎቶዎች፣ ቪዲዮዎች፣ የድምፅ መልእክቶችና ፋይሎች ከዚህ መሣሪያ ይወገዳሉ፤ የተላኩትም የደረሱትም። እንደገና ሊወርዱ አይችሉም፦ አረፋዎቻቸው ይህንኑ ይናገራሉ፤ ላኪውንም እንደገና እንዲልክ መጠየቅ ትችላለህ። መልእክቶችና ቦርሳ አይነኩም።",
+  "settings.storage.cleared": "ጊዜያዊ ማከማቻው ጸድቷል",
+  "settings.storage.freed": "{size} ተለቋል።",
+
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "ብሉቱዝ",
   "settings.permissions.bluetooth_desc":
@@ -2189,23 +2169,47 @@ export const strings: Strings = {
   "settings.permissions.open_settings": "ይህን ፈቃድ ለመቀየር የስርዓት ቅንብሮችን ክፈት",
   "settings.permissions.system": "ስርዓት",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "የሜሽ ትራፊክ",
-  "settings.storage.storage_usage": "የማከማቻ አጠቃቀም",
-  "settings.storage.storage_usage_desc": "መልእክቶች፣ ecash እና የተቀመጡ አባሪዎች",
-  "settings.storage.session_usage": "ይህ ክፍለ ጊዜ · {sent} ተልኳል፣ {received} ደርሷል",
-  "settings.storage.cache": "ጊዜያዊ ማከማቻ",
-  "settings.storage.cache_desc": "{size} አባሪዎች",
-  "settings.storage.clear_cache": "የአባሪ ጊዜያዊ ማከማቻን አጽዳ",
-  "settings.storage.clear": "አጽዳ",
-  "settings.storage.clear_title": "የተቀመጠ ሚዲያ ይጽዳ?",
-  "settings.storage.clear_body":
-    "ፎቶዎች፣ ቪዲዮዎች፣ የድምፅ መልእክቶችና ፋይሎች ከዚህ መሣሪያ ይወገዳሉ፤ የተላኩትም የደረሱትም። እንደገና ሊወርዱ አይችሉም፦ አረፋዎቻቸው ይህንኑ ይናገራሉ፤ ላኪውንም እንደገና እንዲልክ መጠየቅ ትችላለህ። መልእክቶችና ቦርሳ አይነኩም።",
-  "settings.storage.cleared": "ጊዜያዊ ማከማቻው ጸድቷል",
-  "settings.storage.freed": "{size} ተለቋል።",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "የብሉቱዝ አገናኞች",
+  "settings.diag.ble_links_desc": "ይህ ስልክ በቀጥታ የተገናኘባቸው መሣሪያዎች",
+  "settings.diag.lan": "የአካባቢ አውታረ መረብ",
+  "settings.diag.lan_desc": "በአንድ Wi-Fi አውታረ መረብ ላይ ያሉ ስልኮች",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "ከስልክ ወደ ስልክ ያለ ራውተር",
+  "settings.diag.wifi_active": "እየሠራ ነው",
+  "settings.diag.wifi_unsupported": "በዚህ መሣሪያ ላይ አይደገፍም",
+  "settings.diag.wifi_permission": "በአንድ ፈቃድ ታግዷል",
+  "settings.diag.wifi_unavailable": "አሁን አይገኝም",
+  "settings.diag.wifi_unpaired": "ምንም አልተጣመረም",
+  "settings.diag.wifi_unknown": "ሬዲዮውን እየጠበቀ",
+  "settings.diag.relays": "የNostr አስተላላፊዎች",
+  "settings.diag.relays_desc": "ለአካባቢ ሰርጦችና ለኢንተርኔት ተደራሽነት ያገለግላሉ",
+  "settings.diag.connected": "ተገናኝቷል",
+  "settings.diag.disconnected": "አልተገናኘም",
+  "settings.diag.peer_direct": "ቀጥተኛ አገናኝ",
+  "settings.diag.peer_relayed": "በሌላ መሣሪያ በኩል የተሰማ",
+  "settings.diag.peer_relay_direct": "የማስተላለፊያ ኖድ · ቀጥተኛ አገናኝ",
+  "settings.diag.peer_relay_relayed": "የማስተላለፊያ ኖድ · በሌላ መሣሪያ በኩል የተሰማ",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "የምልክት ንባብ የለም",
+  "settings.diag.no_peers": "በክልል ውስጥ ማንም የለም",
+  "settings.diag.gcs_size": "የማጣሪያ መጠን",
+  "settings.diag.gcs_size_desc": "በአየር ላይ የተላከው ትልቁ የማመሳሰያ ማጣሪያ",
+  "settings.diag.fpr": "የሐሰት አዎንታዊ መጠን",
+  "settings.diag.fpr_desc": "ማጣሪያው የሌለንን ጥቅል አለ የሚልበት ድግግሞሽ",
+  "settings.diag.footnote":
+    "እዚህ ምንም ሊቀየር አይችልም። Airhop ከbitchat ጋር ተኳሃኝ ሆኖ እንዲቀጥል እነዚህ እሴቶች ቋሚ ናቸው።",
+  "settings.diag.share": "የምርመራ መረጃ አጋራ",
+  "settings.diag.share_desc":
+    "ለስህተት ሪፖርት የመተላለፊያ እና የቅንብር ዝርዝሮች። መልእክቶች፣ ስሞች ወይም ቁልፎች በፍጹም አይካተቱም።",
+  "settings.diag.share_fallback": "ማጋራት አልተከፈተም። ሪፖርቱ በምትኩ ተቀድቷል።",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "መልክን ወደ {value} አዘጋጅ",
+  "settings.theme.light": "ብሩህ",
+  "settings.theme.light_desc": "ሁልጊዜ ብሩህ ቀለሞችን ተጠቀም",
+  "settings.theme.dark": "ጨለማ",
+  "settings.theme.dark_desc": "ሁልጊዜ ጨለማ ቀለሞችን ተጠቀም",
   "settings.font.set_a11y": "የተስተካከለ ስፋት ቅርጸ ቁምፊን ወደ {value} አዘጋጅ",
   "settings.font.system": "ስርዓት",
   "settings.font.system_desc": "የመሣሪያህን ነባሪ የተስተካከለ ስፋት ቅርጸ ቁምፊ ይጠቀማል",
@@ -2258,10 +2262,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "ለማጠናቀቅ Airhop ን እንደገና ክፈት",
   "settings.language.rtl_body":
     "ወደ {value} መቀየር የንባብ አቅጣጫውን ይቀይራል፤ Airhop ደግሞ አቅጣጫውን መቀየር የሚችለው ሲጀምር ብቻ ነው። መቀየሩን ለማጠናቀቅ ዝጋውና እንደገና ክፈተው። ምንም አይጠፋም፤ እስከዚያ ድረስም ሜሽህ ተገናኝቶ ይቆያል።",
-  "settings.theme.light": "ብሩህ",
-  "settings.theme.light_desc": "ሁልጊዜ ብሩህ ቀለሞችን ተጠቀም",
-  "settings.theme.dark": "ጨለማ",
-  "settings.theme.dark_desc": "ሁልጊዜ ጨለማ ቀለሞችን ተጠቀም",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "ኦንላይን",
@@ -2496,6 +2496,16 @@ export const plurals: Plurals = {
     other: "ከ{count} ቀን በፊት",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    one: "{label}፣ {count} ያልተነበበ",
+    other: "{label}፣ {count} ያልተነበቡ",
+  },
+  "a11y.new_count": {
+    one: "{label}፣ {count} አዲስ",
+    other: "{label}፣ {count} አዲስ",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     one: "{count} ተጨማሪ አሳይ",
@@ -2507,53 +2517,34 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    one: "{label}፣ {count} ያልተነበበ",
-    other: "{label}፣ {count} ያልተነበቡ",
-  },
-  "a11y.new_count": {
-    one: "{label}፣ {count} አዲስ",
-    other: "{label}፣ {count} አዲስ",
-  },
   "chat.a11y.unread": {
     one: "{count} ያልተነበበ",
     other: "{count} ያልተነበቡ",
   },
-  "chat.thread.length_left": {
-    one: "{count} ቀርቷል",
-    other: "{count} ቀርተዋል",
+  "chat.presence.active": {
+    one: "{count} ንቁ",
+    other: "{count} ንቁዎች",
   },
-  "settings.general.retention_days": {
-    one: "{count} ቀን",
-    other: "{count} ቀናት",
+  "chat.presence.nearby": {
+    one: "{count} በአቅራቢያ",
+    other: "{count} በአቅራቢያ",
   },
-  "chat.info.group_reach": {
-    one: "ከ{count} አባል {reachable} ይደረሳል",
-    other: "ከ{count} አባላት {reachable} ይደረሳሉ",
+  "chat.presence.members": {
+    one: "{count} አባል",
+    other: "{count} አባላት",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     one: "የግል ቡድን  ·  {count} አባል",
     other: "የግል ቡድን  ·  {count} አባላት",
   },
-  "chat.select.count": {
-    one: "{count} ተመርጧል",
-    other: "{count} ተመርጠዋል",
-  },
-  "chat.select.forward": {
-    one: "{count} መልእክት አስተላልፍ",
-    other: "{count} መልእክቶች አስተላልፍ",
-  },
-  "chat.forward.too_many_public": {
-    one: "የሕዝብ ክፍል ከአንድ ሰው በተከታታይ የሚያሳየው {count} መልእክት ብቻ ነው፤ ስለዚህ የቀሩት ይጠፋሉ። በአንድ ጊዜ ጥቂት አስተላልፍ።",
-    other:
-      "የሕዝብ ክፍል ከአንድ ሰው በተከታታይ የሚያሳየው {count} መልእክቶች ብቻ ነው፤ ስለዚህ የቀሩት ይጠፋሉ። በአንድ ጊዜ ጥቂት አስተላልፍ።",
-  },
-  "chat.voice.live_speaking_count": {
-    one: "{count} እየተናገረ ነው",
-    other: "{count} እየተናገሩ ናቸው",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    one: "{count} ቀርቷል",
+    other: "{count} ቀርተዋል",
+  },
   "chat.thread.queued_more": {
     one: "{count} ተጨማሪ ለመላክ በመጠባበቅ ላይ",
     other: "{count} ተጨማሪ ለመላክ በመጠባበቅ ላይ",
@@ -2578,10 +2569,34 @@ export const plurals: Plurals = {
     one: "{count} አዲስ አስቸኳይ ማስታወቂያ · ማስታወቂያዎችን ክፈት",
     other: "{count} አዲስ አስቸኳይ ማስታወቂያዎች · ማስታወቂያዎችን ክፈት",
   },
+  "chat.select.count": {
+    one: "{count} ተመርጧል",
+    other: "{count} ተመርጠዋል",
+  },
+  "chat.select.forward": {
+    one: "{count} መልእክት አስተላልፍ",
+    other: "{count} መልእክቶች አስተላልፍ",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    one: "ከ{count} አባል {reachable} ይደረሳል",
+    other: "ከ{count} አባላት {reachable} ይደረሳሉ",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    one: "{count} እየተናገረ ነው",
+    other: "{count} እየተናገሩ ናቸው",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     one: "{count} ጨምር",
     other: "{count} ጨምር",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     one: "በ{count} ሰዓት ውስጥ ይጠፋል",
     other: "በ{count} ሰዓት ውስጥ ይጠፋል",
@@ -2602,38 +2617,46 @@ export const plurals: Plurals = {
     other: "ሁሉንም {count} ማሳወቂያዎች አጽዳ",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    one: "የሕዝብ ክፍል ከአንድ ሰው በተከታታይ የሚያሳየው {count} መልእክት ብቻ ነው፤ ስለዚህ የቀሩት ይጠፋሉ። በአንድ ጊዜ ጥቂት አስተላልፍ።",
+    other:
+      "የሕዝብ ክፍል ከአንድ ሰው በተከታታይ የሚያሳየው {count} መልእክቶች ብቻ ነው፤ ስለዚህ የቀሩት ይጠፋሉ። በአንድ ጊዜ ጥቂት አስተላልፍ።",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    one: "የሜሽ ድልድይ በርቷል · {count} ሰው ከድልድዩ ማዶ",
+    other: "የሜሽ ድልድይ በርቷል · {count} ሰዎች ከድልድዩ ማዶ",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     one: "{count} አቻ በክልል ውስጥ",
     other: "{count} አቻዎች በክልል ውስጥ",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     one: "{count} ዝላይ ርቀት",
     other: "{count} ዝላዮች ርቀት",
   },
-  "chat.presence.active": {
-    one: "{count} ንቁ",
-    other: "{count} ንቁዎች",
-  },
-  "chat.presence.nearby": {
-    one: "{count} በአቅራቢያ",
-    other: "{count} በአቅራቢያ",
-  },
-  "chat.presence.members": {
-    one: "{count} አባል",
-    other: "{count} አባላት",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    one: "የሜሽ ድልድይ በርቷል · {count} ሰው ከድልድዩ ማዶ",
-    other: "የሜሽ ድልድይ በርቷል · {count} ሰዎች ከድልድዩ ማዶ",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    one: "ክፍያዎቹ መጨረሻ የተመረመሩት ከ{count} ቀን በፊት ነው። ይህ ሚንት ከዚያ ወዲህ ክፍያውን ጨምሮ ከሆነ መላኩ ትንሽ ተጨማሪ ሊያስከፍል ይችላል።",
+    other:
+      "ክፍያዎቹ መጨረሻ የተመረመሩት ከ{count} ቀን በፊት ነው። ይህ ሚንት ከዚያ ወዲህ ክፍያውን ጨምሮ ከሆነ መላኩ ትንሽ ተጨማሪ ሊያስከፍል ይችላል።",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     one: "ቀሪ ሂሳቡ በ{count} ሚንት ተከፋፍሏል። ወደ አንድ አዛውረው።",
     other: "ቀሪ ሂሳቡ በ{count} ሚንቶች ተከፋፍሏል። ወደ አንድ አዛውረው።",
+  },
+  "wallet.mint.unconfirmed_count": {
+    one: "{count} ያልተረጋገጠ",
+    other: "{count} ያልተረጋገጡ",
   },
   "wallet.mint.remove_pending": {
     one: "በ{mint} ያለ {count} ክፍያ ገና አልተጠናቀቀም። ሚንቱን ማስወገድ ክፍያውን አሁንም ሊመልሰው ከሚችለው ሁሉ ጋር ይተወዋል።",
@@ -2663,6 +2686,10 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    one: "{count} ሳንቲም አስቀድሞ ወጪ ሆኖ ስለነበር ተወግዷል።",
+    other: "{count} ሳንቲሞች አስቀድመው ወጪ ሆነው ስለነበር ተወግደዋል።",
+  },
   "wallet.activity.show_more": {
     one: "{count} ተጨማሪ አሳይ",
     other: "{count} ተጨማሪ አሳይ",
@@ -2671,29 +2698,18 @@ export const plurals: Plurals = {
     one: "{count} ተጨማሪ ክፍያ አሳይ",
     other: "{count} ተጨማሪ ክፍያዎች አሳይ",
   },
-  "wallet.mint.unconfirmed_count": {
-    one: "{count} ያልተረጋገጠ",
-    other: "{count} ያልተረጋገጡ",
-  },
-  "wallet.send.stale_fee_note": {
-    one: "ክፍያዎቹ መጨረሻ የተመረመሩት ከ{count} ቀን በፊት ነው። ይህ ሚንት ከዚያ ወዲህ ክፍያውን ጨምሮ ከሆነ መላኩ ትንሽ ተጨማሪ ሊያስከፍል ይችላል።",
-    other:
-      "ክፍያዎቹ መጨረሻ የተመረመሩት ከ{count} ቀን በፊት ነው። ይህ ሚንት ከዚያ ወዲህ ክፍያውን ጨምሮ ከሆነ መላኩ ትንሽ ተጨማሪ ሊያስከፍል ይችላል።",
-  },
-  "wallet.spent_removed_detail": {
-    one: "{count} ሳንቲም አስቀድሞ ወጪ ሆኖ ስለነበር ተወግዷል።",
-    other: "{count} ሳንቲሞች አስቀድመው ወጪ ሆነው ስለነበር ተወግደዋል።",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    one: "{count} የሬዲዮ አገናኝ ክፍት ነው",
-    other: "{count} የሬዲዮ አገናኞች ክፍት ናቸው",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     one: "{count} ሰከንድ",
     other: "{count} ሰከንድ",
   },
+  "settings.general.retention_days": {
+    one: "{count} ቀን",
+    other: "{count} ቀናት",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     one: "ከ{max} ውስጥ {count} ተጨምሯል",
     other: "ከ{max} ውስጥ {count} ተጨምሯል",
@@ -2703,7 +2719,13 @@ export const plurals: Plurals = {
     other: "{count} አስተላላፊዎችን መጨመር ትችላለህ። ሌላ ለመጨመር አንዱን አስወግድ።",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    one: "{count} የሬዲዮ አገናኝ ክፍት ነው",
+    other: "{count} የሬዲዮ አገናኞች ክፍት ናቸው",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     one: "{count} ዝውውር",
     other: "{count} ዝውውሮች",

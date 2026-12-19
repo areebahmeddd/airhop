@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Footer",
   "footer.tagline": "Komunikasi mesh yang privat",
-  "footer.credit": "© Dibuat dengan {heart} oleh {author}",
   "footer.group.download": "Unduh",
   "footer.group.resources": "Sumber daya",
   "footer.group.social": "Sosial",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Ketentuan Layanan",
   "footer.link.privacy": "Kebijakan Privasi",
   "footer.link.license": "Lisensi Proyek",
+  "footer.credit": "© Dibuat dengan {heart} oleh {author}",
 
-  "settings.theme.group": "Tema warna",
-  "settings.theme.light": "Tema terang",
-  "settings.theme.dark": "Tema gelap",
   "settings.language.label": "Bahasa",
   "settings.language.suggestion": "Lihat halaman ini dalam bahasa Indonesia",
   "settings.language.dismiss": "Tutup",
+  "settings.theme.group": "Tema warna",
+  "settings.theme.light": "Tema terang",
+  "settings.theme.dark": "Tema gelap",
 
   "home.hero.release": "Rilis terbaru",
   "home.hero.title": "Pesan yang tetap jalan tanpa internet.",
@@ -49,13 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "tanpa akun",
   "home.hero.body.no_tracking": "tanpa pelacakan",
   "home.hero.download": "Unduh aplikasinya",
-  "home.hero.badges": "Berlisensi MIT · Gratis dan sumber terbuka · Bekerja dengan bitchat",
   "home.hero.group.mobile": "Ponsel",
   "home.hero.group.other": "Lainnya",
   "home.hero.option.zapstore": "Ditandatangani di Nostr",
   "home.hero.option.apk": "Unduhan langsung",
   "home.hero.option.soon": "Segera hadir",
   "home.hero.option.relay": "Node relai",
+  "home.hero.badges": "Berlisensi MIT · Gratis dan sumber terbuka · Bekerja dengan bitchat",
 
   "home.about.eyebrow": "Apa itu Airhop",
   "home.about.title": "Sebagian besar aplikasi bergantung pada server pusat.",
@@ -161,26 +161,26 @@ const strings: Strings = {
   "home.features.messaging.dms.name": "Pesan langsung privat",
   "home.features.messaging.dms.line":
     "Terenkripsi ujung ke ujung, dengan tanda terkirim dan terbaca.",
-  "home.features.messaging.location.name": "Kanal lokasi",
-  "home.features.messaging.location.line":
-    "Ruang yang terikat pada satu tempat, dari satu blok sampai satu wilayah.",
   "home.features.messaging.groups.name": "Kanal dan grup privat",
   "home.features.messaging.groups.line":
     "Tautan undangan untuk sebuah ruang, atau daftar bertanda tangan hingga 64 orang.",
+  "home.features.messaging.location.name": "Kanal lokasi",
+  "home.features.messaging.location.line":
+    "Ruang yang terikat pada satu tempat, dari satu blok sampai satu wilayah.",
   "home.features.messaging.board.name": "Papan pengumuman",
   "home.features.messaging.board.line":
     "Pengumuman yang tersemat pada suatu area hingga tujuh hari.",
+  "home.features.messaging.files.name": "Foto, video, dan berkas",
+  "home.features.messaging.files.line": "Format apa pun, hingga 1 MiB, tanpa perlu sinyal.",
+  "home.features.messaging.notes.name": "Pesan suara",
+  "home.features.messaging.notes.line":
+    "Audio terekam, lebih cepat daripada mengetik petunjuk arah.",
   "home.features.messaging.voice.name": "Suara dan video langsung",
   "home.features.messaging.voice.line":
     "Tahan mikrofon untuk bicara, atau siaran langsung dari kamera, ke siapa pun dalam jangkauan.",
   "home.features.messaging.ring.name": "Bunyikan bel",
   "home.features.messaging.ring.line":
     "Bunyikan ponsel kontak di dekat Anda agar dia memeriksa pesannya.",
-  "home.features.messaging.notes.name": "Pesan suara",
-  "home.features.messaging.notes.line":
-    "Audio terekam, lebih cepat daripada mengetik petunjuk arah.",
-  "home.features.messaging.files.name": "Foto, video, dan berkas",
-  "home.features.messaging.files.line": "Format apa pun, hingga 1 MiB, tanpa perlu sinyal.",
   "home.features.messaging.forward.name": "Simpan dan teruskan",
   "home.features.messaging.forward.line":
     "Disegel dan dibawa ponsel di sekitar sampai tiba di tujuan.",
@@ -208,15 +208,15 @@ const strings: Strings = {
   "home.features.networking.mesh.name": "Mesh Bluetooth",
   "home.features.networking.mesh.line":
     "Tanpa internet, tanpa router, di ponsel yang sudah dimiliki orang.",
-  "home.features.networking.lan.name": "Jaringan lokal",
-  "home.features.networking.lan.line": "Wi-Fi bersama atau hotspot, iPhone dan Android bersama.",
   "home.features.networking.hops.name": "Relai multi-hop",
   "home.features.networking.hops.line": "Setiap ponsel meneruskan pesan, hingga tujuh hop.",
+  "home.features.networking.wifi.name": "Jalur cepat Wi-Fi",
+  "home.features.networking.wifi.line": "Transfer lebih cepat antara dua Android atau dua iPhone.",
+  "home.features.networking.lan.name": "Jaringan lokal",
+  "home.features.networking.lan.line": "Wi-Fi bersama atau hotspot, iPhone dan Android bersama.",
   "home.features.networking.bridge.name": "Jembatan mesh",
   "home.features.networking.bridge.line":
     "Menghubungkan obrolan publik Anda dengan kerumunan di luar jangkauan lewat internet.",
-  "home.features.networking.wifi.name": "Jalur cepat Wi-Fi",
-  "home.features.networking.wifi.line": "Transfer lebih cepat antara dua Android atau dua iPhone.",
   "home.features.networking.bitchat.name": "Kompatibel dengan bitchat",
   "home.features.networking.bitchat.line":
     "Kedua aplikasi bergabung ke mesh yang sama tanpa penyiapan.",

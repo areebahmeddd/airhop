@@ -217,6 +217,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "{name} ਛੱਡਣਾ ਹੈ? ਤੁਹਾਨੂੰ ਇਸ ਦੇ ਸੁਨੇਹੇ ਮਿਲਣੇ ਬੰਦ ਹੋ ਜਾਣਗੇ, ਅਤੇ ਇਸ ਦਾ ਇਤਿਹਾਸ ਇਸ ਡੀਵਾਈਸ ਤੋਂ ਹਟਾ ਦਿੱਤਾ ਜਾਵੇਗਾ।",
   "chat.channels.more_options": "{name} ਲਈ ਹੋਰ ਵਿਕਲਪ",
+  "chat.channels.row_hint": "ਹੋਰ ਵਿਕਲਪਾਂ ਲਈ ਦੋ ਵਾਰ ਦਬਾ ਕੇ ਰੱਖੋ",
   "chat.channels.teleported_tag": "{level}  ·  ਟੈਲੀਪੋਰਟ ਕੀਤਾ",
 
   // ---- Chats: direct message list ----
@@ -229,8 +230,6 @@ export const strings: Strings = {
     "ਇਹ ਗੱਲਬਾਤ ਤੁਹਾਡੀ ਸੂਚੀ ਵਿੱਚੋਂ ਹਟਾ ਦਿੰਦਾ ਹੈ ਅਤੇ ਇਸ ਦੇ ਸੁਨੇਹੇ ਮਿਟਾ ਦਿੰਦਾ ਹੈ। ਸੰਪਰਕ ਰਹਿ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਉਹਨਾਂ ਵੱਲੋਂ ਨਵਾਂ ਸੁਨੇਹਾ ਆਉਣ ’ਤੇ ਨਵੀਂ ਗੱਲਬਾਤ ਸ਼ੁਰੂ ਹੋ ਜਾਂਦੀ ਹੈ।",
   "chat.dm.in_range": "ਪਹੁੰਚ ਵਿੱਚ",
   "chat.dm.row_hint": "ਹੋਰ ਵਿਕਲਪਾਂ ਲਈ ਦੋ ਵਾਰ ਦਬਾ ਕੇ ਰੱਖੋ",
-  "chat.channels.row_hint": "ਹੋਰ ਵਿਕਲਪਾਂ ਲਈ ਦੋ ਵਾਰ ਦਬਾ ਕੇ ਰੱਖੋ",
-  "chat.draft_preview": "ਡਰਾਫਟ: {draft}",
   "chat.dm.none": "ਕੋਈ ਸਿੱਧਾ ਸੁਨੇਹਾ ਨਹੀਂ",
   "chat.dm.none_desc":
     "ਇਨਕ੍ਰਿਪਟਡ DM ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਮੈਸ਼ ਟੈਬ ’ਤੇ ਜਾਓ ਅਤੇ ਕਿਸੇ ਪੀਅਰ ’ਤੇ ਦਬਾਓ।",
@@ -238,8 +237,6 @@ export const strings: Strings = {
   "chat.group.info": "ਗਰੁੱਪ ਜਾਣਕਾਰੀ",
   "chat.dm.pin": "ਗੱਲਬਾਤ ਪਿੰਨ ਕਰੋ",
   "chat.dm.unpin": "ਗੱਲਬਾਤ ਅਨਪਿੰਨ ਕਰੋ",
-  "chat.pin_limit": "ਵੱਧ ਤੋਂ ਵੱਧ {max} ਗੱਲਬਾਤਾਂ ਪਿੰਨ ਕੀਤੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ",
-  "chat.pin_limit_body": "ਥਾਂ ਬਣਾਉਣ ਲਈ ਇੱਕ ਨੂੰ ਅਨਪਿੰਨ ਕਰੋ।",
   "chat.dm.mute": "ਗੱਲਬਾਤ ਮਿਊਟ ਕਰੋ",
   "chat.dm.unmute": "ਗੱਲਬਾਤ ਅਨਮਿਊਟ ਕਰੋ",
   "chat.dm.clear_body":
@@ -262,6 +259,7 @@ export const strings: Strings = {
   "chat.more": "ਹੋਰ",
   "chat.no_messages": "ਹਾਲੇ ਕੋਈ ਸੁਨੇਹਾ ਨਹੀਂ",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "ਡਰਾਫਟ: {draft}",
   "chat.presence.nearby_none": "ਨੇੜੇ ਕੋਈ ਨਹੀਂ",
   "chat.presence.active_none": "ਕੋਈ ਸਰਗਰਮ ਨਹੀਂ",
   "chat.you": "ਤੁਸੀਂ",
@@ -269,6 +267,8 @@ export const strings: Strings = {
   "chat.a11y.group": "ਗਰੁੱਪ {name}",
   "chat.a11y.muted": "ਮਿਊਟ ਕੀਤਾ",
   "chat.a11y.pinned": "ਪਿੰਨ ਕੀਤਾ",
+  "chat.pin_limit": "ਵੱਧ ਤੋਂ ਵੱਧ {max} ਗੱਲਬਾਤਾਂ ਪਿੰਨ ਕੀਤੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ",
+  "chat.pin_limit_body": "ਥਾਂ ਬਣਾਉਣ ਲਈ ਇੱਕ ਨੂੰ ਅਨਪਿੰਨ ਕਰੋ।",
 
   // ---- Chats: start something new ----
   "chat.new.title": "ਕੁਝ ਨਵਾਂ ਸ਼ੁਰੂ ਕਰੋ",
@@ -499,7 +499,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "ਸਭ ਤੋਂ ਨਵੇਂ ਸੁਨੇਹੇ ’ਤੇ ਜਾਓ",
   "chat.thread.nostr_key": "Nostr ਜਨਤਕ ਕੁੰਜੀ",
   "chat.thread.in_range": "ਪਹੁੰਚ ਵਿੱਚ",
-  "chat.voice.not_recorded": "ਵੌਇਸ ਨੋਟ ਰਿਕਾਰਡ ਨਹੀਂ ਹੋਇਆ",
   "chat.thread.message": "ਸੁਨੇਹਾ",
   "chat.thread.message_placeholder": "ਸੁਨੇਹਾ…",
   "chat.thread.length_full": "ਸੁਨੇਹਾ ਭਰ ਗਿਆ ਹੈ",
@@ -588,9 +587,14 @@ export const strings: Strings = {
   "chat.info.sending": "ਭੇਜ ਰਹੇ ਹਾਂ…",
   "chat.info.failed": "ਭੇਜਿਆ ਨਹੀਂ ਗਿਆ",
   "chat.info.courier": "ਕਿਸੇ ਸਾਥੀ ਨੇ ਪਹੁੰਚਾਇਆ",
+  "chat.info.courier_desc": "ਵੱਧ ਤੋਂ ਵੱਧ ਕੋਸ਼ਿਸ਼ ਨਾਲ ਪਹੁੰਚਾਉਣ ਲਈ ਮੈਸ਼ ਨੂੰ ਸੌਂਪਿਆ",
   "chat.info.sent": "ਭੇਜਿਆ",
   "chat.info.queued": "ਭੇਜਣ ਦੀ ਉਡੀਕ ਵਿੱਚ",
+  "chat.info.queued_desc": "ਜਦੋਂ ਤੱਕ ਉਹਨਾਂ ਤੱਕ ਰਸਤਾ ਨਹੀਂ ਮਿਲਦਾ, ਇਸੇ ਫ਼ੋਨ ’ਤੇ ਰੱਖਿਆ",
   "chat.info.waiting": "ਉਡੀਕ ਵਿੱਚ…",
+  "chat.info.reclaimed": "ਵਾਪਸ ਲਿਆ",
+  "chat.info.reclaimed_desc":
+    "ਤੁਸੀਂ ਇਹ ਭੁਗਤਾਨ ਆਪਣੇ ਵਾਲਿਟ ਵਿੱਚ ਵਾਪਸ ਲੈ ਲਿਆ, ਇਸ ਲਈ ਇਹ ਨਹੀਂ ਪਹੁੰਚੇਗਾ",
   "chat.action.info": "ਸੁਨੇਹਾ ਜਾਣਕਾਰੀ",
   "chat.action.save_photos": "ਫ਼ੋਟੋਆਂ ਵਿੱਚ ਸੰਭਾਲੋ",
   "chat.action.save_copy": "ਇੱਕ ਕਾਪੀ ਸੰਭਾਲੋ",
@@ -632,48 +636,6 @@ export const strings: Strings = {
   "chat.attach.live": "ਲਾਈਵ ਜਾਓ",
   "chat.attach.live_desc": "ਆਪਣਾ ਕੈਮਰਾ ਨੇੜਲੇ ਲੋਕਾਂ ਤੱਕ ਸਟ੍ਰੀਮ ਕਰੋ",
   "chat.attach.title": "ਨੱਥੀ ਕਰੋ",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "ਟਿਕਾਣਾ ਸਾਂਝਾ ਕੀਤਾ ਗਿਆ",
-  "chat.location.received_summary": "ਆਪਣਾ ਟਿਕਾਣਾ ਸਾਂਝਾ ਕੀਤਾ",
-  "chat.location.title": "ਟਿਕਾਣਾ",
-  "chat.location.away": "{distance} {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "ਨਕਸ਼ਿਆਂ ਵਿੱਚ ਖੋਲ੍ਹੋ",
-  "chat.location.no_forward": "ਟਿਕਾਣੇ ਅੱਗੇ ਨਹੀਂ ਭੇਜੇ ਜਾਂਦੇ",
-  "chat.location.no_forward_body":
-    "ਟਿਕਾਣਾ ਇੱਕ ਵਿਅਕਤੀ ਨੂੰ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ। ਜੇ ਤੁਸੀਂ ਚਾਹੁੰਦੇ ਹੋ ਕਿ ਇਹ ਕਿਸੇ ਹੋਰ ਕੋਲ ਵੀ ਹੋਵੇ ਤਾਂ ਇਸ ਦੀ ਥਾਂ ਆਪਣਾ ਸਾਂਝਾ ਕਰੋ।",
-  "chat.location.no_fix": "ਇਹ ਕਿੰਨੀ ਦੂਰ ਹੈ, ਇਹ ਦੇਖਣ ਲਈ ਟਿਕਾਣੇ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ",
-  "chat.location.send_title": "ਆਪਣਾ ਟਿਕਾਣਾ ਭੇਜੋ",
-  "chat.location.send_body":
-    "{name} ਨੂੰ ਇੱਕ ਬਿੰਦੂ ਦਿਸੇਗਾ: ਤੁਸੀਂ ਇਸ ਵੇਲੇ ਕਿੱਥੇ ਹੋ। ਇਹ ਲਗਾਤਾਰ ਅੱਪਡੇਟ ਨਹੀਂ ਹੁੰਦਾ ਰਹਿੰਦਾ।",
-  "chat.location.send": "ਟਿਕਾਣਾ ਭੇਜੋ",
-  "chat.location.finding": "ਤੁਹਾਡਾ ਟਿਕਾਣਾ ਲੱਭ ਰਹੇ ਹਾਂ…",
-  "chat.location.no_location": "ਤੁਹਾਡਾ ਟਿਕਾਣਾ ਨਹੀਂ ਮਿਲ ਸਕਿਆ",
-  "chat.location.no_location_body":
-    "ਟਿਕਾਣੇ ਦੀ ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ ਅਤੇ ਪੱਕਾ ਕਰੋ ਕਿ ਟਿਕਾਣਾ ਸੇਵਾਵਾਂ ਚਾਲੂ ਹਨ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-  "chat.location.not_delivered": "ਤੁਹਾਡਾ ਟਿਕਾਣਾ ਭੇਜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ",
-  "chat.location.not_delivered_body":
-    "ਟਿਕਾਣਾ ਭੇਜਣ ਦਾ ਮਤਲਬ ਉਦੋਂ ਹੀ ਹੈ ਜਦੋਂ ਉਹ ਤਾਜ਼ਾ ਹੋਵੇ, ਇਸ ਲਈ ਇਹ ਬਾਅਦ ਲਈ ਕਤਾਰ ਵਿੱਚ ਨਹੀਂ ਲਾਇਆ ਜਾਂਦਾ। ਜਦੋਂ {name} ਤੱਕ ਪਹੁੰਚ ਹੋਵੇ ਤਾਂ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-  "chat.location.direction.n": "ਉੱਤਰ",
-  "chat.location.direction.ne": "ਉੱਤਰ-ਪੂਰਬ",
-  "chat.location.direction.e": "ਪੂਰਬ",
-  "chat.location.direction.se": "ਦੱਖਣ-ਪੂਰਬ",
-  "chat.location.direction.s": "ਦੱਖਣ",
-  "chat.location.direction.sw": "ਦੱਖਣ-ਪੱਛਮ",
-  "chat.location.direction.w": "ਪੱਛਮ",
-  "chat.location.direction.nw": "ਉੱਤਰ-ਪੱਛਮ",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "ਘੰਟੀ ਭੇਜੀ ਗਈ",
-  "chat.ring.received_summary": "ਤੁਹਾਨੂੰ ਘੰਟੀ ਵਜਾਈ",
-  "chat.ring.alert.title": "{sender} ਤੁਹਾਨੂੰ ਘੰਟੀ ਵਜਾ ਰਿਹਾ ਹੈ",
-  "chat.ring.alert.body": "ਆਪਣੇ ਸੁਨੇਹੇ ਵੇਖੋ",
-  "chat.ring.alert.open": "ਖੋਲ੍ਹੋ",
-  "chat.ring.alert.snooze": "1 ਘੰਟੇ ਲਈ ਰੋਕੋ",
-  "chat.ring.sent_snoozed": "ਘੰਟੀ ਭੇਜੀ ਗਈ · ਟਾਲੀ ਹੋਈ",
-  "chat.ring.sent_too_soon": "ਘੰਟੀ ਭੇਜੀ ਗਈ · ਬਹੁਤ ਜਲਦੀ",
-  "chat.ring.sent_not_allowed": "ਘੰਟੀ ਭੇਜੀ ਗਈ · ਇਜਾਜ਼ਤ ਨਹੀਂ",
   "chat.attach.send_anyway": "ਫਿਰ ਵੀ ਭੇਜੋ",
   "chat.attach.bitchat_unopenable": "ਸ਼ਾਇਦ ਉਹ ਇਸ ਨੂੰ ਖੋਲ੍ਹ ਨਾ ਸਕਣ",
   "chat.attach.bitchat_unopenable_body":
@@ -752,6 +714,48 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "ਟਿਕਾਣਾ ਚੈਨਲ ਲੋਕਾਂ ਤੱਕ ਇੰਟਰਨੈੱਟ ਰਾਹੀਂ ਪਹੁੰਚਦਾ ਹੈ, ਅਤੇ ਫ਼ੋਟੋਆਂ, ਫ਼ਾਈਲਾਂ ਤੇ ਵੌਇਸ ਨੋਟ ਬਲੂਟੁੱਥ ’ਤੇ ਸਫ਼ਰ ਕਰਦੇ ਹਨ, ਇਸ ਲਈ ਉਹ ਕਦੇ ਪਹੁੰਚਣਗੇ ਹੀ ਨਹੀਂ।",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "ਟਿਕਾਣਾ ਸਾਂਝਾ ਕੀਤਾ ਗਿਆ",
+  "chat.location.received_summary": "ਆਪਣਾ ਟਿਕਾਣਾ ਸਾਂਝਾ ਕੀਤਾ",
+  "chat.location.title": "ਟਿਕਾਣਾ",
+  "chat.location.away": "{distance} {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "ਨਕਸ਼ਿਆਂ ਵਿੱਚ ਖੋਲ੍ਹੋ",
+  "chat.location.no_forward": "ਟਿਕਾਣੇ ਅੱਗੇ ਨਹੀਂ ਭੇਜੇ ਜਾਂਦੇ",
+  "chat.location.no_forward_body":
+    "ਟਿਕਾਣਾ ਇੱਕ ਵਿਅਕਤੀ ਨੂੰ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ। ਜੇ ਤੁਸੀਂ ਚਾਹੁੰਦੇ ਹੋ ਕਿ ਇਹ ਕਿਸੇ ਹੋਰ ਕੋਲ ਵੀ ਹੋਵੇ ਤਾਂ ਇਸ ਦੀ ਥਾਂ ਆਪਣਾ ਸਾਂਝਾ ਕਰੋ।",
+  "chat.location.no_fix": "ਇਹ ਕਿੰਨੀ ਦੂਰ ਹੈ, ਇਹ ਦੇਖਣ ਲਈ ਟਿਕਾਣੇ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ",
+  "chat.location.send_title": "ਆਪਣਾ ਟਿਕਾਣਾ ਭੇਜੋ",
+  "chat.location.send_body":
+    "{name} ਨੂੰ ਇੱਕ ਬਿੰਦੂ ਦਿਸੇਗਾ: ਤੁਸੀਂ ਇਸ ਵੇਲੇ ਕਿੱਥੇ ਹੋ। ਇਹ ਲਗਾਤਾਰ ਅੱਪਡੇਟ ਨਹੀਂ ਹੁੰਦਾ ਰਹਿੰਦਾ।",
+  "chat.location.send": "ਟਿਕਾਣਾ ਭੇਜੋ",
+  "chat.location.finding": "ਤੁਹਾਡਾ ਟਿਕਾਣਾ ਲੱਭ ਰਹੇ ਹਾਂ…",
+  "chat.location.no_location": "ਤੁਹਾਡਾ ਟਿਕਾਣਾ ਨਹੀਂ ਮਿਲ ਸਕਿਆ",
+  "chat.location.no_location_body":
+    "ਟਿਕਾਣੇ ਦੀ ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ ਅਤੇ ਪੱਕਾ ਕਰੋ ਕਿ ਟਿਕਾਣਾ ਸੇਵਾਵਾਂ ਚਾਲੂ ਹਨ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "chat.location.not_delivered": "ਤੁਹਾਡਾ ਟਿਕਾਣਾ ਭੇਜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ",
+  "chat.location.not_delivered_body":
+    "ਟਿਕਾਣਾ ਭੇਜਣ ਦਾ ਮਤਲਬ ਉਦੋਂ ਹੀ ਹੈ ਜਦੋਂ ਉਹ ਤਾਜ਼ਾ ਹੋਵੇ, ਇਸ ਲਈ ਇਹ ਬਾਅਦ ਲਈ ਕਤਾਰ ਵਿੱਚ ਨਹੀਂ ਲਾਇਆ ਜਾਂਦਾ। ਜਦੋਂ {name} ਤੱਕ ਪਹੁੰਚ ਹੋਵੇ ਤਾਂ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "chat.location.direction.n": "ਉੱਤਰ",
+  "chat.location.direction.ne": "ਉੱਤਰ-ਪੂਰਬ",
+  "chat.location.direction.e": "ਪੂਰਬ",
+  "chat.location.direction.se": "ਦੱਖਣ-ਪੂਰਬ",
+  "chat.location.direction.s": "ਦੱਖਣ",
+  "chat.location.direction.sw": "ਦੱਖਣ-ਪੱਛਮ",
+  "chat.location.direction.w": "ਪੱਛਮ",
+  "chat.location.direction.nw": "ਉੱਤਰ-ਪੱਛਮ",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "ਘੰਟੀ ਭੇਜੀ ਗਈ",
+  "chat.ring.received_summary": "ਤੁਹਾਨੂੰ ਘੰਟੀ ਵਜਾਈ",
+  "chat.ring.alert.title": "{sender} ਤੁਹਾਨੂੰ ਘੰਟੀ ਵਜਾ ਰਿਹਾ ਹੈ",
+  "chat.ring.alert.body": "ਆਪਣੇ ਸੁਨੇਹੇ ਵੇਖੋ",
+  "chat.ring.alert.open": "ਖੋਲ੍ਹੋ",
+  "chat.ring.alert.snooze": "1 ਘੰਟੇ ਲਈ ਰੋਕੋ",
+  "chat.ring.sent_snoozed": "ਘੰਟੀ ਭੇਜੀ ਗਈ · ਟਾਲੀ ਹੋਈ",
+  "chat.ring.sent_too_soon": "ਘੰਟੀ ਭੇਜੀ ਗਈ · ਬਹੁਤ ਜਲਦੀ",
+  "chat.ring.sent_not_allowed": "ਘੰਟੀ ਭੇਜੀ ਗਈ · ਇਜਾਜ਼ਤ ਨਹੀਂ",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "ਇੱਥੇ ਵੌਇਸ ਨੋਟ ਉਪਲਬਧ ਨਹੀਂ",
   "chat.voice.hold_live": "ਸਿੱਧਾ ਬੋਲਣ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ",
@@ -763,6 +767,7 @@ export const strings: Strings = {
   "chat.voice.limit_reached": "ਦੋ ਮਿੰਟ ਦੀ ਹੱਦ ਪੂਰੀ, ਭੇਜਣ ਲਈ ਛੱਡੋ",
   "chat.voice.limit_sent": "ਦੋ ਮਿੰਟ ਦੀ ਹੱਦ ਪੂਰੀ, ਨੋਟ ਭੇਜ ਦਿੱਤਾ",
   "chat.voice.stop_send": "ਰਿਕਾਰਡਿੰਗ ਰੋਕ ਕੇ ਭੇਜੋ",
+  "chat.voice.not_recorded": "ਵੌਇਸ ਨੋਟ ਰਿਕਾਰਡ ਨਹੀਂ ਹੋਇਆ",
   "chat.video_note.hold": "ਵੀਡੀਓ ਨੋਟ ਰਿਕਾਰਡ ਕਰਨ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ",
   "chat.video_note.a11y_toggle": "ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਜਾਂ ਬੰਦ ਕਰਨ ਲਈ ਦੋ ਵਾਰ ਟੈਪ ਕਰੋ।",
   "chat.video_note.not_recorded": "ਵੀਡੀਓ ਨੋਟ ਰਿਕਾਰਡ ਨਹੀਂ ਹੋਇਆ",
@@ -843,11 +848,6 @@ export const strings: Strings = {
     "ਇਸ ਟੋਕਨ ਵਿੱਚ ਜੋ ਕੁਝ ਹੈ ਉਹ ਸਭ ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੇ ਵਾਲਿਟ ਵਿੱਚ ਹੈ, ਇਸ ਲਈ ਕੁਝ ਨਹੀਂ ਜੋੜਿਆ ਗਿਆ।",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc": "ਵੱਧ ਤੋਂ ਵੱਧ ਕੋਸ਼ਿਸ਼ ਨਾਲ ਪਹੁੰਚਾਉਣ ਲਈ ਮੈਸ਼ ਨੂੰ ਸੌਂਪਿਆ",
-  "chat.info.queued_desc": "ਜਦੋਂ ਤੱਕ ਉਹਨਾਂ ਤੱਕ ਰਸਤਾ ਨਹੀਂ ਮਿਲਦਾ, ਇਸੇ ਫ਼ੋਨ ’ਤੇ ਰੱਖਿਆ",
-  "chat.info.reclaimed": "ਵਾਪਸ ਲਿਆ",
-  "chat.info.reclaimed_desc":
-    "ਤੁਸੀਂ ਇਹ ਭੁਗਤਾਨ ਆਪਣੇ ਵਾਲਿਟ ਵਿੱਚ ਵਾਪਸ ਲੈ ਲਿਆ, ਇਸ ਲਈ ਇਹ ਨਹੀਂ ਪਹੁੰਚੇਗਾ",
   "chat.info.about": "ਬਾਰੇ",
   "chat.info.group_desc":
     "ਇੱਕ ਨਿੱਜੀ ਗਰੁੱਪ। ਇਸ ਨੂੰ ਸਿਰਫ਼ ਇਸਦੇ ਮੈਂਬਰ ਪੜ੍ਹ ਸਕਦੇ ਹਨ, ਬਲੂਟੁੱਥ ਜਾਂ ਇੰਟਰਨੈੱਟ ਰਾਹੀਂ।",
@@ -1889,65 +1889,12 @@ export const strings: Strings = {
   "settings.section.privacy_desc": "Airhop ਲੌਕ, ਸੂਚਨਾਵਾਂ, ਬਲਾਕ ਕੀਤੇ ਪੀਅਰ",
   "settings.section.network": "ਨੈੱਟਵਰਕ ਅਤੇ ਰਿਲੇ",
   "settings.section.network_desc": "ਇੰਟਰਨੈੱਟ ਸਹਾਰਾ, Nostr ਰਿਲੇ, bitchat ਅਨੁਕੂਲਤਾ",
+  "settings.section.storage": "ਭੰਡਾਰ ਅਤੇ ਡਾਟਾ",
+  "settings.section.storage_desc": "ਵਰਤੋਂ ਅਤੇ ਕੈਸ਼",
   "settings.section.permissions": "ਇਜਾਜ਼ਤਾਂ",
   "settings.section.permissions_desc": "ਬਲੂਟੁੱਥ, ਟਿਕਾਣਾ, ਸੂਚਨਾਵਾਂ, ਕੈਮਰਾ, ਮਾਈਕ",
-  "settings.section.storage": "ਭੰਡਾਰ ਅਤੇ ਡਾਟਾ",
   "settings.section.diagnostics": "ਜਾਂਚ-ਪੜਤਾਲ",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "ਟ੍ਰਾਂਸਪੋਰਟ",
-  "settings.group.internet": "ਇੰਟਰਨੈੱਟ",
-  "settings.group.nearby": "ਨੇੜੇ",
-  "settings.group.sync": "ਸਿੰਕ",
-  "settings.group.messages": "ਸੁਨੇਹੇ",
-  "settings.group.local": "ਸਥਾਨਕ",
-  "settings.group.media": "ਮੀਡੀਆ",
-  "settings.group.reset": "ਮੁੜ-ਸੈੱਟ",
-  "settings.group.always_on": "ਹਮੇਸ਼ਾ ਚਾਲੂ",
-  "settings.group.notifications": "ਸੂਚਨਾਵਾਂ",
-  "settings.group.lock": "ਐਪ ਲੌਕ",
-  "settings.group.blocked": "ਬਲਾਕ ਕੀਤੇ",
-  "settings.group.theme": "ਥੀਮ",
-  "settings.group.font": "ਫ਼ੌਂਟ",
-  "settings.group.language": "ਭਾਸ਼ਾ",
   "settings.section.diagnostics_desc": "ਕਨੈਕਸ਼ਨ ਦੀ ਹਾਲਤ ਅਤੇ ਨੇੜਲੇ ਡੀਵਾਈਸ",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "ਬਲੂਟੁੱਥ ਲਿੰਕ",
-  "settings.diag.ble_links_desc": "ਉਹ ਡੀਵਾਈਸ ਜਿਨ੍ਹਾਂ ਨਾਲ ਇਹ ਫ਼ੋਨ ਸਿੱਧਾ ਜੁੜਿਆ ਹੋਇਆ ਹੈ",
-  "settings.diag.lan": "ਸਥਾਨਕ ਨੈੱਟਵਰਕ",
-  "settings.diag.lan_desc": "ਇੱਕੋ Wi-Fi ਨੈੱਟਵਰਕ ਵਾਲੇ ਫ਼ੋਨ",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "ਬਿਨਾਂ ਰਾਊਟਰ ਫ਼ੋਨ ਤੋਂ ਫ਼ੋਨ",
-  "settings.diag.wifi_active": "ਚੱਲ ਰਿਹਾ ਹੈ",
-  "settings.diag.wifi_unsupported": "ਇਸ ਡੀਵਾਈਸ ’ਤੇ ਸਮਰਥਿਤ ਨਹੀਂ",
-  "settings.diag.wifi_permission": "ਕਿਸੇ ਇਜਾਜ਼ਤ ਨੇ ਰੋਕਿਆ",
-  "settings.diag.wifi_unavailable": "ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ",
-  "settings.diag.wifi_unpaired": "ਕੁਝ ਵੀ ਜੋੜਿਆ ਨਹੀਂ",
-  "settings.diag.wifi_unknown": "ਰੇਡੀਓ ਦੀ ਉਡੀਕ",
-  "settings.diag.relays": "Nostr ਰਿਲੇ",
-  "settings.diag.relays_desc": "ਟਿਕਾਣਾ ਚੈਨਲਾਂ ਅਤੇ ਇੰਟਰਨੈੱਟ ਪਹੁੰਚ ਲਈ ਵਰਤੇ ਜਾਂਦੇ ਹਨ",
-  "settings.diag.connected": "ਜੁੜਿਆ",
-  "settings.diag.disconnected": "ਜੁੜਿਆ ਨਹੀਂ",
-  "settings.diag.peer_direct": "ਸਿੱਧਾ ਲਿੰਕ",
-  "settings.diag.peer_relayed": "ਕਿਸੇ ਹੋਰ ਡੀਵਾਈਸ ਰਾਹੀਂ ਸੁਣਿਆ",
-  "settings.diag.peer_relay_direct": "ਰਿਲੇ ਨੋਡ · ਸਿੱਧਾ ਲਿੰਕ",
-  "settings.diag.peer_relay_relayed": "ਰਿਲੇ ਨੋਡ · ਕਿਸੇ ਹੋਰ ਡੀਵਾਈਸ ਰਾਹੀਂ ਸੁਣਿਆ",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "ਸਿਗਨਲ ਦਾ ਕੋਈ ਪਾਠ ਨਹੀਂ",
-  "settings.diag.no_peers": "ਪਹੁੰਚ ਵਿੱਚ ਕੋਈ ਨਹੀਂ",
-  "settings.diag.gcs_size": "ਛਾਣਨੀ ਦਾ ਆਕਾਰ",
-  "settings.diag.gcs_size_desc": "ਹਵਾ ’ਤੇ ਪਾਈ ਗਈ ਸਭ ਤੋਂ ਵੱਡੀ ਸਿੰਕ ਛਾਣਨੀ",
-  "settings.diag.fpr": "ਝੂਠੇ ਹਾਂ-ਪੱਖੀ ਦੀ ਦਰ",
-  "settings.diag.fpr_desc": "ਛਾਣਨੀ ਕਿੰਨੀ ਵਾਰ ਸਾਡੇ ਕੋਲ ਨਾ ਹੋਏ ਪੈਕਟ ਦਾ ਦਾਅਵਾ ਕਰਦੀ ਹੈ",
-  "settings.diag.footnote":
-    "ਇੱਥੇ ਕੁਝ ਵੀ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ। ਇਹ ਮੁੱਲ ਪੱਕੇ ਹਨ ਤਾਂ ਜੋ Airhop bitchat ਨਾਲ ਅਨੁਕੂਲ ਰਹੇ।",
-  "settings.diag.share": "ਡਾਇਗਨੌਸਟਿਕਸ ਸਾਂਝੇ ਕਰੋ",
-  "settings.diag.share_desc":
-    "ਬੱਗ ਰਿਪੋਰਟ ਲਈ ਕਨੈਕਸ਼ਨ ਅਤੇ ਸੈਟਿੰਗਾਂ ਦੇ ਵੇਰਵੇ। ਸੁਨੇਹੇ, ਨਾਂ ਅਤੇ ਕੁੰਜੀਆਂ ਸ਼ਾਮਲ ਨਹੀਂ ਹਨ।",
-  "settings.diag.share_fallback":
-    "ਸਾਂਝਾ ਕਰਨਾ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਿਆ। ਇਸ ਦੀ ਥਾਂ ਰਿਪੋਰਟ ਕਾਪੀ ਹੋ ਗਈ।",
-  "settings.section.storage_desc": "ਵਰਤੋਂ ਅਤੇ ਕੈਸ਼",
   "settings.section.appearance": "ਦਿੱਖ",
   "settings.section.appearance_desc": "ਥੀਮ, ਫ਼ੌਂਟ ਅਤੇ ਭਾਸ਼ਾ",
   "settings.section.help": "ਮਦਦ ਅਤੇ ਸੁਝਾਅ",
@@ -1957,6 +1904,23 @@ export const strings: Strings = {
   "settings.section.support_desc": "ਵਿਕਾਸ ਚੱਲਦਾ ਰੱਖਣ ਵਿੱਚ ਮਦਦ ਕਰੋ",
   "settings.section.about": "ਬਾਰੇ",
   "settings.section.about_desc": "ਸੰਸਕਰਣ, ਤਬਦੀਲੀਆਂ ਅਤੇ ਸਰੋਤ",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "ਸੁਨੇਹੇ",
+  "settings.group.media": "ਮੀਡੀਆ",
+  "settings.group.reset": "ਮੁੜ-ਸੈੱਟ",
+  "settings.group.always_on": "ਹਮੇਸ਼ਾ ਚਾਲੂ",
+  "settings.group.lock": "ਐਪ ਲੌਕ",
+  "settings.group.notifications": "ਸੂਚਨਾਵਾਂ",
+  "settings.group.blocked": "ਬਲਾਕ ਕੀਤੇ",
+  "settings.group.internet": "ਇੰਟਰਨੈੱਟ",
+  "settings.group.local": "ਸਥਾਨਕ",
+  "settings.group.transports": "ਟ੍ਰਾਂਸਪੋਰਟ",
+  "settings.group.nearby": "ਨੇੜੇ",
+  "settings.group.sync": "ਸਿੰਕ",
+  "settings.group.theme": "ਥੀਮ",
+  "settings.group.font": "ਫ਼ੌਂਟ",
+  "settings.group.language": "ਭਾਸ਼ਾ",
 
   // ---- Settings: general ----
   "settings.general.undo": "ਭੇਜਣਾ ਵਾਪਸ ਲਵੋ",
@@ -2227,6 +2191,21 @@ export const strings: Strings = {
   "settings.conn.turn_on": "ਚਾਲੂ ਕਰੋ",
   "settings.conn.turn_off": "ਬੰਦ ਕਰੋ",
 
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "ਮੈਸ਼ ਟ੍ਰੈਫ਼ਿਕ",
+  "settings.storage.storage_usage": "ਭੰਡਾਰ ਵਰਤੋਂ",
+  "settings.storage.storage_usage_desc": "ਸੁਨੇਹੇ, ecash, ਅਤੇ ਕੈਸ਼ ਕੀਤੀਆਂ ਅਟੈਚਮੈਂਟਾਂ",
+  "settings.storage.session_usage": "ਇਹ ਸੈਸ਼ਨ · {sent} ਭੇਜੇ, {received} ਮਿਲੇ",
+  "settings.storage.cache": "ਕੈਸ਼",
+  "settings.storage.cache_desc": "{size} ਅਟੈਚਮੈਂਟਾਂ ਦੀਆਂ",
+  "settings.storage.clear_cache": "ਅਟੈਚਮੈਂਟ ਕੈਸ਼ ਸਾਫ਼ ਕਰੋ",
+  "settings.storage.clear": "ਸਾਫ਼ ਕਰੋ",
+  "settings.storage.clear_title": "ਕੈਸ਼ ਕੀਤਾ ਮੀਡੀਆ ਸਾਫ਼ ਕਰਨਾ ਹੈ?",
+  "settings.storage.clear_body":
+    "ਫ਼ੋਟੋਆਂ, ਵੀਡੀਓ, ਵੌਇਸ ਨੋਟ ਅਤੇ ਫ਼ਾਈਲਾਂ ਇਸ ਡੀਵਾਈਸ ਤੋਂ ਹਟਾ ਦਿੱਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ, ਭੇਜੀਆਂ ਵੀ ਅਤੇ ਮਿਲੀਆਂ ਵੀ। ਇਹ ਦੁਬਾਰਾ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਦੀਆਂ: ਇਹਨਾਂ ਦੇ ਬੁਲਬੁਲੇ ਇਹ ਦੱਸ ਦੇਣਗੇ, ਅਤੇ ਤੁਸੀਂ ਭੇਜਣ ਵਾਲੇ ਨੂੰ ਦੁਬਾਰਾ ਭੇਜਣ ਲਈ ਕਹਿ ਸਕਦੇ ਹੋ। ਸੁਨੇਹੇ ਅਤੇ ਵਾਲਿਟ ਉਵੇਂ ਦੇ ਉਵੇਂ ਰਹਿੰਦੇ ਹਨ।",
+  "settings.storage.cleared": "ਕੈਸ਼ ਸਾਫ਼ ਹੋ ਗਿਆ",
+  "settings.storage.freed": "{size} ਖ਼ਾਲੀ ਕੀਤੇ।",
+
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "ਬਲੂਟੁੱਥ",
   "settings.permissions.bluetooth_desc":
@@ -2250,23 +2229,48 @@ export const strings: Strings = {
   "settings.permissions.open_settings": "ਇਹ ਇਜਾਜ਼ਤ ਬਦਲਣ ਲਈ ਸਿਸਟਮ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ",
   "settings.permissions.system": "ਸਿਸਟਮ",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "ਮੈਸ਼ ਟ੍ਰੈਫ਼ਿਕ",
-  "settings.storage.storage_usage": "ਭੰਡਾਰ ਵਰਤੋਂ",
-  "settings.storage.storage_usage_desc": "ਸੁਨੇਹੇ, ecash, ਅਤੇ ਕੈਸ਼ ਕੀਤੀਆਂ ਅਟੈਚਮੈਂਟਾਂ",
-  "settings.storage.session_usage": "ਇਹ ਸੈਸ਼ਨ · {sent} ਭੇਜੇ, {received} ਮਿਲੇ",
-  "settings.storage.cache": "ਕੈਸ਼",
-  "settings.storage.cache_desc": "{size} ਅਟੈਚਮੈਂਟਾਂ ਦੀਆਂ",
-  "settings.storage.clear_cache": "ਅਟੈਚਮੈਂਟ ਕੈਸ਼ ਸਾਫ਼ ਕਰੋ",
-  "settings.storage.clear": "ਸਾਫ਼ ਕਰੋ",
-  "settings.storage.clear_title": "ਕੈਸ਼ ਕੀਤਾ ਮੀਡੀਆ ਸਾਫ਼ ਕਰਨਾ ਹੈ?",
-  "settings.storage.clear_body":
-    "ਫ਼ੋਟੋਆਂ, ਵੀਡੀਓ, ਵੌਇਸ ਨੋਟ ਅਤੇ ਫ਼ਾਈਲਾਂ ਇਸ ਡੀਵਾਈਸ ਤੋਂ ਹਟਾ ਦਿੱਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ, ਭੇਜੀਆਂ ਵੀ ਅਤੇ ਮਿਲੀਆਂ ਵੀ। ਇਹ ਦੁਬਾਰਾ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਦੀਆਂ: ਇਹਨਾਂ ਦੇ ਬੁਲਬੁਲੇ ਇਹ ਦੱਸ ਦੇਣਗੇ, ਅਤੇ ਤੁਸੀਂ ਭੇਜਣ ਵਾਲੇ ਨੂੰ ਦੁਬਾਰਾ ਭੇਜਣ ਲਈ ਕਹਿ ਸਕਦੇ ਹੋ। ਸੁਨੇਹੇ ਅਤੇ ਵਾਲਿਟ ਉਵੇਂ ਦੇ ਉਵੇਂ ਰਹਿੰਦੇ ਹਨ।",
-  "settings.storage.cleared": "ਕੈਸ਼ ਸਾਫ਼ ਹੋ ਗਿਆ",
-  "settings.storage.freed": "{size} ਖ਼ਾਲੀ ਕੀਤੇ।",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "ਬਲੂਟੁੱਥ ਲਿੰਕ",
+  "settings.diag.ble_links_desc": "ਉਹ ਡੀਵਾਈਸ ਜਿਨ੍ਹਾਂ ਨਾਲ ਇਹ ਫ਼ੋਨ ਸਿੱਧਾ ਜੁੜਿਆ ਹੋਇਆ ਹੈ",
+  "settings.diag.lan": "ਸਥਾਨਕ ਨੈੱਟਵਰਕ",
+  "settings.diag.lan_desc": "ਇੱਕੋ Wi-Fi ਨੈੱਟਵਰਕ ਵਾਲੇ ਫ਼ੋਨ",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "ਬਿਨਾਂ ਰਾਊਟਰ ਫ਼ੋਨ ਤੋਂ ਫ਼ੋਨ",
+  "settings.diag.wifi_active": "ਚੱਲ ਰਿਹਾ ਹੈ",
+  "settings.diag.wifi_unsupported": "ਇਸ ਡੀਵਾਈਸ ’ਤੇ ਸਮਰਥਿਤ ਨਹੀਂ",
+  "settings.diag.wifi_permission": "ਕਿਸੇ ਇਜਾਜ਼ਤ ਨੇ ਰੋਕਿਆ",
+  "settings.diag.wifi_unavailable": "ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ",
+  "settings.diag.wifi_unpaired": "ਕੁਝ ਵੀ ਜੋੜਿਆ ਨਹੀਂ",
+  "settings.diag.wifi_unknown": "ਰੇਡੀਓ ਦੀ ਉਡੀਕ",
+  "settings.diag.relays": "Nostr ਰਿਲੇ",
+  "settings.diag.relays_desc": "ਟਿਕਾਣਾ ਚੈਨਲਾਂ ਅਤੇ ਇੰਟਰਨੈੱਟ ਪਹੁੰਚ ਲਈ ਵਰਤੇ ਜਾਂਦੇ ਹਨ",
+  "settings.diag.connected": "ਜੁੜਿਆ",
+  "settings.diag.disconnected": "ਜੁੜਿਆ ਨਹੀਂ",
+  "settings.diag.peer_direct": "ਸਿੱਧਾ ਲਿੰਕ",
+  "settings.diag.peer_relayed": "ਕਿਸੇ ਹੋਰ ਡੀਵਾਈਸ ਰਾਹੀਂ ਸੁਣਿਆ",
+  "settings.diag.peer_relay_direct": "ਰਿਲੇ ਨੋਡ · ਸਿੱਧਾ ਲਿੰਕ",
+  "settings.diag.peer_relay_relayed": "ਰਿਲੇ ਨੋਡ · ਕਿਸੇ ਹੋਰ ਡੀਵਾਈਸ ਰਾਹੀਂ ਸੁਣਿਆ",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "ਸਿਗਨਲ ਦਾ ਕੋਈ ਪਾਠ ਨਹੀਂ",
+  "settings.diag.no_peers": "ਪਹੁੰਚ ਵਿੱਚ ਕੋਈ ਨਹੀਂ",
+  "settings.diag.gcs_size": "ਛਾਣਨੀ ਦਾ ਆਕਾਰ",
+  "settings.diag.gcs_size_desc": "ਹਵਾ ’ਤੇ ਪਾਈ ਗਈ ਸਭ ਤੋਂ ਵੱਡੀ ਸਿੰਕ ਛਾਣਨੀ",
+  "settings.diag.fpr": "ਝੂਠੇ ਹਾਂ-ਪੱਖੀ ਦੀ ਦਰ",
+  "settings.diag.fpr_desc": "ਛਾਣਨੀ ਕਿੰਨੀ ਵਾਰ ਸਾਡੇ ਕੋਲ ਨਾ ਹੋਏ ਪੈਕਟ ਦਾ ਦਾਅਵਾ ਕਰਦੀ ਹੈ",
+  "settings.diag.footnote":
+    "ਇੱਥੇ ਕੁਝ ਵੀ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ। ਇਹ ਮੁੱਲ ਪੱਕੇ ਹਨ ਤਾਂ ਜੋ Airhop bitchat ਨਾਲ ਅਨੁਕੂਲ ਰਹੇ।",
+  "settings.diag.share": "ਡਾਇਗਨੌਸਟਿਕਸ ਸਾਂਝੇ ਕਰੋ",
+  "settings.diag.share_desc":
+    "ਬੱਗ ਰਿਪੋਰਟ ਲਈ ਕਨੈਕਸ਼ਨ ਅਤੇ ਸੈਟਿੰਗਾਂ ਦੇ ਵੇਰਵੇ। ਸੁਨੇਹੇ, ਨਾਂ ਅਤੇ ਕੁੰਜੀਆਂ ਸ਼ਾਮਲ ਨਹੀਂ ਹਨ।",
+  "settings.diag.share_fallback":
+    "ਸਾਂਝਾ ਕਰਨਾ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਿਆ। ਇਸ ਦੀ ਥਾਂ ਰਿਪੋਰਟ ਕਾਪੀ ਹੋ ਗਈ।",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "ਦਿੱਖ {value} ਸੈੱਟ ਕਰੋ",
+  "settings.theme.light": "ਹਲਕਾ",
+  "settings.theme.light_desc": "ਹਮੇਸ਼ਾ ਹਲਕਾ ਰੰਗ-ਪੱਟ ਵਰਤੋ",
+  "settings.theme.dark": "ਗੂੜ੍ਹਾ",
+  "settings.theme.dark_desc": "ਹਮੇਸ਼ਾ ਗੂੜ੍ਹਾ ਰੰਗ-ਪੱਟ ਵਰਤੋ",
   "settings.font.set_a11y": "ਇੱਕ-ਚੌੜਾਈ ਫ਼ੌਂਟ {value} ਸੈੱਟ ਕਰੋ",
   "settings.font.system": "ਸਿਸਟਮ",
   "settings.font.system_desc": "ਤੁਹਾਡੇ ਡੀਵਾਈਸ ਦਾ ਮੂਲ ਇੱਕ-ਚੌੜਾਈ ਫ਼ੌਂਟ ਵਰਤਦਾ ਹੈ",
@@ -2320,10 +2324,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "ਮੁਕਾਉਣ ਲਈ Airhop ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ",
   "settings.language.rtl_body":
     "{value} ਚੁਣਨ ਨਾਲ ਪੜ੍ਹਨ ਦੀ ਦਿਸ਼ਾ ਬਦਲ ਜਾਂਦੀ ਹੈ, ਅਤੇ Airhop ਦਿਸ਼ਾ ਸਿਰਫ਼ ਸ਼ੁਰੂ ਹੁੰਦਿਆਂ ਹੀ ਬਦਲ ਸਕਦਾ ਹੈ। ਬਦਲਾਅ ਮੁਕਾਉਣ ਲਈ ਇਸ ਨੂੰ ਬੰਦ ਕਰ ਕੇ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ। ਕੁਝ ਵੀ ਨਹੀਂ ਗੁਆਚਦਾ, ਅਤੇ ਉਦੋਂ ਤੱਕ ਤੁਹਾਡਾ ਮੈਸ਼ ਜੁੜਿਆ ਰਹਿੰਦਾ ਹੈ।",
-  "settings.theme.light": "ਹਲਕਾ",
-  "settings.theme.light_desc": "ਹਮੇਸ਼ਾ ਹਲਕਾ ਰੰਗ-ਪੱਟ ਵਰਤੋ",
-  "settings.theme.dark": "ਗੂੜ੍ਹਾ",
-  "settings.theme.dark_desc": "ਹਮੇਸ਼ਾ ਗੂੜ੍ਹਾ ਰੰਗ-ਪੱਟ ਵਰਤੋ",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "ਆਨਲਾਈਨ",
@@ -2566,6 +2566,16 @@ export const plurals: Plurals = {
     other: "{count} ਦਿਨ ਪਹਿਲਾਂ",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    one: "{label}, {count} ਅਣਪੜ੍ਹਿਆ",
+    other: "{label}, {count} ਅਣਪੜ੍ਹੇ",
+  },
+  "a11y.new_count": {
+    one: "{label}, {count} ਨਵਾਂ",
+    other: "{label}, {count} ਨਵੇਂ",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     one: "{count} ਹੋਰ ਦਿਖਾਓ",
@@ -2577,53 +2587,34 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    one: "{label}, {count} ਅਣਪੜ੍ਹਿਆ",
-    other: "{label}, {count} ਅਣਪੜ੍ਹੇ",
-  },
-  "a11y.new_count": {
-    one: "{label}, {count} ਨਵਾਂ",
-    other: "{label}, {count} ਨਵੇਂ",
-  },
   "chat.a11y.unread": {
     one: "{count} ਅਣਪੜ੍ਹਿਆ",
     other: "{count} ਅਣਪੜ੍ਹੇ",
   },
-  "chat.thread.length_left": {
-    one: "{count} ਬਾਕੀ",
-    other: "{count} ਬਾਕੀ",
+  "chat.presence.active": {
+    one: "{count} ਸਰਗਰਮ",
+    other: "{count} ਸਰਗਰਮ",
   },
-  "settings.general.retention_days": {
-    one: "{count} ਦਿਨ",
-    other: "{count} ਦਿਨ",
+  "chat.presence.nearby": {
+    one: "{count} ਨੇੜੇ",
+    other: "{count} ਨੇੜੇ",
   },
-  "chat.info.group_reach": {
-    one: "{count} ਮੈਂਬਰ ਵਿੱਚੋਂ {reachable} ਤੱਕ ਪਹੁੰਚ",
-    other: "{count} ਮੈਂਬਰਾਂ ਵਿੱਚੋਂ {reachable} ਤੱਕ ਪਹੁੰਚ",
+  "chat.presence.members": {
+    one: "{count} ਮੈਂਬਰ",
+    other: "{count} ਮੈਂਬਰ",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     one: "ਨਿੱਜੀ ਗਰੁੱਪ  ·  {count} ਮੈਂਬਰ",
     other: "ਨਿੱਜੀ ਗਰੁੱਪ  ·  {count} ਮੈਂਬਰ",
   },
-  "chat.select.count": {
-    one: "{count} ਚੁਣਿਆ",
-    other: "{count} ਚੁਣੇ",
-  },
-  "chat.select.forward": {
-    one: "{count} ਸੁਨੇਹਾ ਅੱਗੇ ਭੇਜੋ",
-    other: "{count} ਸੁਨੇਹੇ ਅੱਗੇ ਭੇਜੋ",
-  },
-  "chat.forward.too_many_public": {
-    one: "ਜਨਤਕ ਕਮਰਾ ਇੱਕ ਵਿਅਕਤੀ ਦਾ ਲਗਾਤਾਰ ਸਿਰਫ਼ {count} ਸੁਨੇਹਾ ਦਿਖਾਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਬਾਕੀ ਗੁਆਚ ਜਾਣਗੇ। ਇੱਕ ਵਾਰ ਵਿੱਚ ਘੱਟ ਸੁਨੇਹੇ ਅੱਗੇ ਭੇਜੋ।",
-    other:
-      "ਜਨਤਕ ਕਮਰਾ ਇੱਕ ਵਿਅਕਤੀ ਦੇ ਲਗਾਤਾਰ ਸਿਰਫ਼ {count} ਸੁਨੇਹੇ ਦਿਖਾਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਬਾਕੀ ਗੁਆਚ ਜਾਣਗੇ। ਇੱਕ ਵਾਰ ਵਿੱਚ ਘੱਟ ਸੁਨੇਹੇ ਅੱਗੇ ਭੇਜੋ।",
-  },
-  "chat.voice.live_speaking_count": {
-    one: "{count} ਬੋਲ ਰਿਹਾ ਹੈ",
-    other: "{count} ਬੋਲ ਰਹੇ ਹਨ",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    one: "{count} ਬਾਕੀ",
+    other: "{count} ਬਾਕੀ",
+  },
   "chat.thread.queued_more": {
     one: "{count} ਹੋਰ ਭੇਜਣ ਦੀ ਉਡੀਕ ਵਿੱਚ",
     other: "{count} ਹੋਰ ਭੇਜਣ ਦੀ ਉਡੀਕ ਵਿੱਚ",
@@ -2648,10 +2639,34 @@ export const plurals: Plurals = {
     one: "{count} ਨਵਾਂ ਜ਼ਰੂਰੀ ਨੋਟਿਸ · ਨੋਟਿਸ ਖੋਲ੍ਹੋ",
     other: "{count} ਨਵੇਂ ਜ਼ਰੂਰੀ ਨੋਟਿਸ · ਨੋਟਿਸ ਖੋਲ੍ਹੋ",
   },
+  "chat.select.count": {
+    one: "{count} ਚੁਣਿਆ",
+    other: "{count} ਚੁਣੇ",
+  },
+  "chat.select.forward": {
+    one: "{count} ਸੁਨੇਹਾ ਅੱਗੇ ਭੇਜੋ",
+    other: "{count} ਸੁਨੇਹੇ ਅੱਗੇ ਭੇਜੋ",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    one: "{count} ਮੈਂਬਰ ਵਿੱਚੋਂ {reachable} ਤੱਕ ਪਹੁੰਚ",
+    other: "{count} ਮੈਂਬਰਾਂ ਵਿੱਚੋਂ {reachable} ਤੱਕ ਪਹੁੰਚ",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    one: "{count} ਬੋਲ ਰਿਹਾ ਹੈ",
+    other: "{count} ਬੋਲ ਰਹੇ ਹਨ",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     one: "{count} ਜੋੜੋ",
     other: "{count} ਜੋੜੋ",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     one: "{count} ਘੰਟੇ ਵਿੱਚ ਮਿਟੇਗਾ",
     other: "{count} ਘੰਟਿਆਂ ਵਿੱਚ ਮਿਟੇਗਾ",
@@ -2672,38 +2687,46 @@ export const plurals: Plurals = {
     other: "ਸਾਰੀਆਂ {count} ਸੂਚਨਾਵਾਂ ਸਾਫ਼ ਕਰੋ",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    one: "ਜਨਤਕ ਕਮਰਾ ਇੱਕ ਵਿਅਕਤੀ ਦਾ ਲਗਾਤਾਰ ਸਿਰਫ਼ {count} ਸੁਨੇਹਾ ਦਿਖਾਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਬਾਕੀ ਗੁਆਚ ਜਾਣਗੇ। ਇੱਕ ਵਾਰ ਵਿੱਚ ਘੱਟ ਸੁਨੇਹੇ ਅੱਗੇ ਭੇਜੋ।",
+    other:
+      "ਜਨਤਕ ਕਮਰਾ ਇੱਕ ਵਿਅਕਤੀ ਦੇ ਲਗਾਤਾਰ ਸਿਰਫ਼ {count} ਸੁਨੇਹੇ ਦਿਖਾਉਂਦਾ ਹੈ, ਇਸ ਲਈ ਬਾਕੀ ਗੁਆਚ ਜਾਣਗੇ। ਇੱਕ ਵਾਰ ਵਿੱਚ ਘੱਟ ਸੁਨੇਹੇ ਅੱਗੇ ਭੇਜੋ।",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    one: "ਮੈਸ਼ ਪੁਲ ਚਾਲੂ · ਪੁਲ ਦੇ ਪਾਰ {count} ਵਿਅਕਤੀ",
+    other: "ਮੈਸ਼ ਪੁਲ ਚਾਲੂ · ਪੁਲ ਦੇ ਪਾਰ {count} ਲੋਕ",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     one: "{count} ਪੀਅਰ ਪਹੁੰਚ ਵਿੱਚ",
     other: "{count} ਪੀਅਰ ਪਹੁੰਚ ਵਿੱਚ",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     one: "{count} ਹੌਪ ਦੂਰ",
     other: "{count} ਹੌਪ ਦੂਰ",
   },
-  "chat.presence.active": {
-    one: "{count} ਸਰਗਰਮ",
-    other: "{count} ਸਰਗਰਮ",
-  },
-  "chat.presence.nearby": {
-    one: "{count} ਨੇੜੇ",
-    other: "{count} ਨੇੜੇ",
-  },
-  "chat.presence.members": {
-    one: "{count} ਮੈਂਬਰ",
-    other: "{count} ਮੈਂਬਰ",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    one: "ਮੈਸ਼ ਪੁਲ ਚਾਲੂ · ਪੁਲ ਦੇ ਪਾਰ {count} ਵਿਅਕਤੀ",
-    other: "ਮੈਸ਼ ਪੁਲ ਚਾਲੂ · ਪੁਲ ਦੇ ਪਾਰ {count} ਲੋਕ",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    one: "ਫ਼ੀਸਾਂ ਆਖ਼ਰੀ ਵਾਰ {count} ਦਿਨ ਪਹਿਲਾਂ ਦੇਖੀਆਂ ਗਈਆਂ ਸਨ। ਜੇ ਇਸ ਮਿੰਟ ਨੇ ਉਦੋਂ ਤੋਂ ਆਪਣੀ ਫ਼ੀਸ ਵਧਾ ਦਿੱਤੀ ਹੈ ਤਾਂ ਭੇਜਣਾ ਥੋੜ੍ਹਾ ਮਹਿੰਗਾ ਪੈ ਸਕਦਾ ਹੈ।",
+    other:
+      "ਫ਼ੀਸਾਂ ਆਖ਼ਰੀ ਵਾਰ {count} ਦਿਨ ਪਹਿਲਾਂ ਦੇਖੀਆਂ ਗਈਆਂ ਸਨ। ਜੇ ਇਸ ਮਿੰਟ ਨੇ ਉਦੋਂ ਤੋਂ ਆਪਣੀ ਫ਼ੀਸ ਵਧਾ ਦਿੱਤੀ ਹੈ ਤਾਂ ਭੇਜਣਾ ਥੋੜ੍ਹਾ ਮਹਿੰਗਾ ਪੈ ਸਕਦਾ ਹੈ।",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     one: "ਬੈਲੰਸ {count} ਮਿੰਟ ਵਿੱਚ ਵੰਡਿਆ ਹੋਇਆ ਹੈ। ਇਸ ਨੂੰ ਇੱਕ ’ਤੇ ਲੈ ਜਾਓ।",
     other: "ਬੈਲੰਸ {count} ਮਿੰਟਾਂ ਵਿੱਚ ਵੰਡਿਆ ਹੋਇਆ ਹੈ। ਇਸ ਨੂੰ ਇੱਕ ’ਤੇ ਲੈ ਜਾਓ।",
+  },
+  "wallet.mint.unconfirmed_count": {
+    one: "{count} ਅਪੁਸ਼ਟ",
+    other: "{count} ਅਪੁਸ਼ਟ",
   },
   "wallet.mint.remove_pending": {
     one: "{mint} ’ਤੇ {count} ਭੁਗਤਾਨ ਅਜੇ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ। ਮਿੰਟ ਹਟਾਉਣ ਨਾਲ ਇਹ ਛੱਡ ਦਿੱਤਾ ਜਾਵੇਗਾ, ਉਸ ਸਭ ਸਮੇਤ ਜੋ ਇਹ ਅਜੇ ਵਾਪਸ ਲਿਆ ਸਕਦਾ ਸੀ।",
@@ -2735,6 +2758,10 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    one: "{count} ਸਿੱਕਾ ਪਹਿਲਾਂ ਹੀ ਖ਼ਰਚਿਆ ਜਾ ਚੁੱਕਾ ਸੀ, ਇਸ ਲਈ ਉਹ ਹਟਾ ਦਿੱਤਾ ਗਿਆ।",
+    other: "{count} ਸਿੱਕੇ ਪਹਿਲਾਂ ਹੀ ਖ਼ਰਚੇ ਜਾ ਚੁੱਕੇ ਸਨ, ਇਸ ਲਈ ਉਹ ਹਟਾ ਦਿੱਤੇ ਗਏ।",
+  },
   "wallet.activity.show_more": {
     one: "{count} ਹੋਰ ਦਿਖਾਓ",
     other: "{count} ਹੋਰ ਦਿਖਾਓ",
@@ -2743,29 +2770,18 @@ export const plurals: Plurals = {
     one: "{count} ਹੋਰ ਭੁਗਤਾਨ ਦਿਖਾਓ",
     other: "{count} ਹੋਰ ਭੁਗਤਾਨ ਦਿਖਾਓ",
   },
-  "wallet.mint.unconfirmed_count": {
-    one: "{count} ਅਪੁਸ਼ਟ",
-    other: "{count} ਅਪੁਸ਼ਟ",
-  },
-  "wallet.send.stale_fee_note": {
-    one: "ਫ਼ੀਸਾਂ ਆਖ਼ਰੀ ਵਾਰ {count} ਦਿਨ ਪਹਿਲਾਂ ਦੇਖੀਆਂ ਗਈਆਂ ਸਨ। ਜੇ ਇਸ ਮਿੰਟ ਨੇ ਉਦੋਂ ਤੋਂ ਆਪਣੀ ਫ਼ੀਸ ਵਧਾ ਦਿੱਤੀ ਹੈ ਤਾਂ ਭੇਜਣਾ ਥੋੜ੍ਹਾ ਮਹਿੰਗਾ ਪੈ ਸਕਦਾ ਹੈ।",
-    other:
-      "ਫ਼ੀਸਾਂ ਆਖ਼ਰੀ ਵਾਰ {count} ਦਿਨ ਪਹਿਲਾਂ ਦੇਖੀਆਂ ਗਈਆਂ ਸਨ। ਜੇ ਇਸ ਮਿੰਟ ਨੇ ਉਦੋਂ ਤੋਂ ਆਪਣੀ ਫ਼ੀਸ ਵਧਾ ਦਿੱਤੀ ਹੈ ਤਾਂ ਭੇਜਣਾ ਥੋੜ੍ਹਾ ਮਹਿੰਗਾ ਪੈ ਸਕਦਾ ਹੈ।",
-  },
-  "wallet.spent_removed_detail": {
-    one: "{count} ਸਿੱਕਾ ਪਹਿਲਾਂ ਹੀ ਖ਼ਰਚਿਆ ਜਾ ਚੁੱਕਾ ਸੀ, ਇਸ ਲਈ ਉਹ ਹਟਾ ਦਿੱਤਾ ਗਿਆ।",
-    other: "{count} ਸਿੱਕੇ ਪਹਿਲਾਂ ਹੀ ਖ਼ਰਚੇ ਜਾ ਚੁੱਕੇ ਸਨ, ਇਸ ਲਈ ਉਹ ਹਟਾ ਦਿੱਤੇ ਗਏ।",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    one: "{count} ਰੇਡੀਓ ਲਿੰਕ ਖੁੱਲ੍ਹਾ",
-    other: "{count} ਰੇਡੀਓ ਲਿੰਕ ਖੁੱਲ੍ਹੇ",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     one: "{count} ਸਕਿੰਟ",
     other: "{count} ਸਕਿੰਟ",
   },
+  "settings.general.retention_days": {
+    one: "{count} ਦਿਨ",
+    other: "{count} ਦਿਨ",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     one: "{max} ਵਿੱਚੋਂ {count} ਜੋੜਿਆ",
     other: "{max} ਵਿੱਚੋਂ {count} ਜੋੜੇ",
@@ -2775,7 +2791,13 @@ export const plurals: Plurals = {
     other: "ਤੁਸੀਂ {count} ਰਿਲੇ ਜੋੜ ਸਕਦੇ ਹੋ। ਹੋਰ ਜੋੜਨ ਲਈ ਇੱਕ ਹਟਾਓ।",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    one: "{count} ਰੇਡੀਓ ਲਿੰਕ ਖੁੱਲ੍ਹਾ",
+    other: "{count} ਰੇਡੀਓ ਲਿੰਕ ਖੁੱਲ੍ਹੇ",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     one: "{count} ਤਬਾਦਲਾ",
     other: "{count} ਤਬਾਦਲੇ",

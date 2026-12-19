@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Footer",
   "footer.tagline": "Pribadong komunikasyong mesh",
-  "footer.credit": "© Ginawa nang may {heart} ni {author}",
   "footer.group.download": "I-download",
   "footer.group.resources": "Mga mapagkukunan",
   "footer.group.social": "Social",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Mga Tuntunin ng Serbisyo",
   "footer.link.privacy": "Patakaran sa Privacy",
   "footer.link.license": "Lisensya ng Proyekto",
+  "footer.credit": "© Ginawa nang may {heart} ni {author}",
 
-  "settings.theme.group": "Tema ng kulay",
-  "settings.theme.light": "Maliwanag na tema",
-  "settings.theme.dark": "Madilim na tema",
   "settings.language.label": "Wika",
   "settings.language.suggestion": "Tingnan ang pahinang ito sa Filipino",
   "settings.language.dismiss": "Isara",
+  "settings.theme.group": "Tema ng kulay",
+  "settings.theme.light": "Maliwanag na tema",
+  "settings.theme.dark": "Madilim na tema",
 
   "home.hero.release": "Pinakabagong bersyon",
   "home.hero.title": "Pagmemensahe na gumagana kahit walang internet.",
@@ -49,13 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "walang account",
   "home.hero.body.no_tracking": "walang pagsubaybay",
   "home.hero.download": "I-download ang app",
-  "home.hero.badges": "Lisensyadong MIT · Libre at open source · Gumagana sa bitchat",
   "home.hero.group.mobile": "Mobile",
   "home.hero.group.other": "Iba pa",
   "home.hero.option.zapstore": "Nilagdaan sa Nostr",
   "home.hero.option.apk": "Direktang download",
   "home.hero.option.soon": "Malapit na",
   "home.hero.option.relay": "Relay node",
+  "home.hero.badges": "Lisensyadong MIT · Libre at open source · Gumagana sa bitchat",
 
   "home.about.eyebrow": "Ano ang Airhop",
   "home.about.title": "Karamihan sa mga app ay umaasa sa isang sentral na server.",
@@ -163,25 +163,25 @@ const strings: Strings = {
   "home.features.messaging.dms.name": "Pribadong direktang mensahe",
   "home.features.messaging.dms.line":
     "Naka-encrypt mula dulo hanggang dulo, may resibo ng paghahatid at pagbabasa.",
-  "home.features.messaging.location.name": "Channel ayon sa lokasyon",
-  "home.features.messaging.location.line":
-    "Mga silid na nakatali sa isang lugar, mula isang bloke hanggang isang rehiyon.",
   "home.features.messaging.groups.name": "Pribadong channel at grupo",
   "home.features.messaging.groups.line":
     "Link ng imbitasyon para sa silid, o nilagdaang listahan ng hanggang 64.",
+  "home.features.messaging.location.name": "Channel ayon sa lokasyon",
+  "home.features.messaging.location.line":
+    "Mga silid na nakatali sa isang lugar, mula isang bloke hanggang isang rehiyon.",
   "home.features.messaging.board.name": "Bulletin board",
   "home.features.messaging.board.line":
     "Mga paskil na nakadikit sa isang lugar nang hanggang pitong araw.",
+  "home.features.messaging.files.name": "Larawan, video at file",
+  "home.features.messaging.files.line": "Anumang format, hanggang 1 MiB, walang kailangang signal.",
+  "home.features.messaging.notes.name": "Voice note",
+  "home.features.messaging.notes.line": "Naitalang audio, mas mabilis kaysa mag-type ng direksyon.",
   "home.features.messaging.voice.name": "Live na boses at video",
   "home.features.messaging.voice.line":
     "Pindutin ang mikropono para makipag-usap, o mag-live sa camera, sa sinumang nasa saklaw.",
   "home.features.messaging.ring.name": "Tumawag",
   "home.features.messaging.ring.line":
     "Patunugin ang telepono ng kalapit na contact para tingnan niya ang kanyang mga mensahe.",
-  "home.features.messaging.notes.name": "Voice note",
-  "home.features.messaging.notes.line": "Naitalang audio, mas mabilis kaysa mag-type ng direksyon.",
-  "home.features.messaging.files.name": "Larawan, video at file",
-  "home.features.messaging.files.line": "Anumang format, hanggang 1 MiB, walang kailangang signal.",
   "home.features.messaging.forward.name": "Itago at ipasa",
   "home.features.messaging.forward.line":
     "Nakaselyo at dala ng kalapit na telepono hanggang makarating ito.",
@@ -211,17 +211,17 @@ const strings: Strings = {
   "home.features.networking.mesh.name": "Bluetooth mesh",
   "home.features.networking.mesh.line":
     "Walang internet, walang router, sa mga teleponong meron na ang mga tao.",
-  "home.features.networking.lan.name": "Lokal na network",
-  "home.features.networking.lan.line": "Iisang Wi-Fi o hotspot, magkasama ang iPhone at Android.",
   "home.features.networking.hops.name": "Multi-hop na relay",
   "home.features.networking.hops.line":
     "Ipinapasa ng bawat telepono ang mensahe, hanggang pitong hop.",
-  "home.features.networking.bridge.name": "Tulay ng mesh",
-  "home.features.networking.bridge.line":
-    "Ikinokonekta ang iyong pampublikong usapan sa pangkat na wala sa saklaw, sa pamamagitan ng internet.",
   "home.features.networking.wifi.name": "Mabilis na daan sa Wi-Fi",
   "home.features.networking.wifi.line":
     "Mas mabilis na paglipat sa pagitan ng dalawang Android o dalawang iPhone.",
+  "home.features.networking.lan.name": "Lokal na network",
+  "home.features.networking.lan.line": "Iisang Wi-Fi o hotspot, magkasama ang iPhone at Android.",
+  "home.features.networking.bridge.name": "Tulay ng mesh",
+  "home.features.networking.bridge.line":
+    "Ikinokonekta ang iyong pampublikong usapan sa pangkat na wala sa saklaw, sa pamamagitan ng internet.",
   "home.features.networking.bitchat.name": "Tugma sa bitchat",
   "home.features.networking.bitchat.line":
     "Parehong app ay sumasali sa iisang mesh nang walang setup.",

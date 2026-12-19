@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Stopka",
   "footer.tagline": "Prywatna komunikacja mesh",
-  "footer.credit": "© Zrobione z {heart} przez {author}",
   "footer.group.download": "Pobierz",
   "footer.group.resources": "Materiały",
   "footer.group.social": "Społeczności",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Regulamin",
   "footer.link.privacy": "Polityka prywatności",
   "footer.link.license": "Licencja projektu",
+  "footer.credit": "© Zrobione z {heart} przez {author}",
 
-  "settings.theme.group": "Motyw kolorystyczny",
-  "settings.theme.light": "Motyw jasny",
-  "settings.theme.dark": "Motyw ciemny",
   "settings.language.label": "Język",
   "settings.language.suggestion": "Zobacz tę stronę po polsku",
   "settings.language.dismiss": "Zamknij",
+  "settings.theme.group": "Motyw kolorystyczny",
+  "settings.theme.light": "Motyw jasny",
+  "settings.theme.dark": "Motyw ciemny",
 
   "home.hero.release": "Najnowsza wersja",
   "home.hero.title": "Wiadomości, które działają bez internetu.",
@@ -49,13 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "bez kont",
   "home.hero.body.no_tracking": "bez śledzenia",
   "home.hero.download": "Pobierz aplikację",
-  "home.hero.badges": "Licencja MIT · Wolna i otwartoźródłowa · Działa z bitchat",
   "home.hero.group.mobile": "Mobilne",
   "home.hero.group.other": "Inne",
   "home.hero.option.zapstore": "Podpisane w Nostr",
   "home.hero.option.apk": "Pobieranie bezpośrednie",
   "home.hero.option.soon": "Wkrótce",
   "home.hero.option.relay": "Węzeł przekaźnikowy",
+  "home.hero.badges": "Licencja MIT · Wolna i otwartoźródłowa · Działa z bitchat",
 
   "home.about.eyebrow": "Czym jest Airhop",
   "home.about.title": "Większość aplikacji zależy od centralnego serwera.",
@@ -162,23 +162,23 @@ const strings: Strings = {
   "home.features.messaging.dms.name": "Prywatne wiadomości bezpośrednie",
   "home.features.messaging.dms.line":
     "Szyfrowane od końca do końca, z potwierdzeniem dostarczenia i odczytania.",
-  "home.features.messaging.location.name": "Kanały lokalizacyjne",
-  "home.features.messaging.location.line": "Pokoje przypisane do miejsca, od przecznicy po region.",
   "home.features.messaging.groups.name": "Prywatne kanały i grupy",
   "home.features.messaging.groups.line":
     "Linki z zaproszeniem do pokoju albo podpisana lista do 64 osób.",
+  "home.features.messaging.location.name": "Kanały lokalizacyjne",
+  "home.features.messaging.location.line": "Pokoje przypisane do miejsca, od przecznicy po region.",
   "home.features.messaging.board.name": "Tablica ogłoszeń",
   "home.features.messaging.board.line": "Ogłoszenia przypięte do obszaru nawet na siedem dni.",
+  "home.features.messaging.files.name": "Zdjęcia, wideo i pliki",
+  "home.features.messaging.files.line": "Dowolny format, do 1 MiB, bez potrzeby zasięgu.",
+  "home.features.messaging.notes.name": "Notatki głosowe",
+  "home.features.messaging.notes.line": "Nagrany dźwięk, szybszy niż pisanie wskazówek.",
   "home.features.messaging.voice.name": "Głos i wideo na żywo",
   "home.features.messaging.voice.line":
     "Przytrzymaj mikrofon, by mówić, albo nadawaj na żywo z kamery, do wszystkich w zasięgu.",
   "home.features.messaging.ring.name": "Zadzwoń",
   "home.features.messaging.ring.line":
     "Zadzwoń na telefon pobliskiego kontaktu, by sprawdził wiadomości.",
-  "home.features.messaging.notes.name": "Notatki głosowe",
-  "home.features.messaging.notes.line": "Nagrany dźwięk, szybszy niż pisanie wskazówek.",
-  "home.features.messaging.files.name": "Zdjęcia, wideo i pliki",
-  "home.features.messaging.files.line": "Dowolny format, do 1 MiB, bez potrzeby zasięgu.",
   "home.features.messaging.forward.name": "Zapisz i przekaż",
   "home.features.messaging.forward.line":
     "Zapieczętowana i niesiona przez pobliski telefon, aż dotrze do adresata.",
@@ -206,16 +206,16 @@ const strings: Strings = {
   "home.features.networking.mesh.name": "Sieć mesh Bluetooth",
   "home.features.networking.mesh.line":
     "Bez internetu, bez routera, na telefonach, które ludzie już mają.",
-  "home.features.networking.lan.name": "Sieć lokalna",
-  "home.features.networking.lan.line": "Wspólne Wi-Fi lub hotspot, iPhone i Android razem.",
   "home.features.networking.hops.name": "Przekazywanie wieloskokowe",
   "home.features.networking.hops.line": "Każdy telefon podaje wiadomości dalej, do siedmiu skoków.",
-  "home.features.networking.bridge.name": "Most mesh",
-  "home.features.networking.bridge.line":
-    "Łączy twoją publiczną rozmowę z tłumem poza zasięgiem przez internet.",
   "home.features.networking.wifi.name": "Szybka ścieżka Wi-Fi",
   "home.features.networking.wifi.line":
     "Szybsze przesyłanie między dwoma Androidami albo dwoma iPhone'ami.",
+  "home.features.networking.lan.name": "Sieć lokalna",
+  "home.features.networking.lan.line": "Wspólne Wi-Fi lub hotspot, iPhone i Android razem.",
+  "home.features.networking.bridge.name": "Most mesh",
+  "home.features.networking.bridge.line":
+    "Łączy twoją publiczną rozmowę z tłumem poza zasięgiem przez internet.",
   "home.features.networking.bitchat.name": "Zgodny z bitchat",
   "home.features.networking.bitchat.line":
     "Obie aplikacje dołączają do tej samej sieci mesh bez konfiguracji.",

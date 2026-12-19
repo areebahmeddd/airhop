@@ -222,6 +222,8 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "Покинуть {name}? Вы перестанете получать сообщения, а история будет удалена с этого устройства.",
   "chat.channels.more_options": "Ещё действия для {name}",
+  "chat.channels.row_hint":
+    "Дважды коснитесь и удерживайте для других действий",
   "chat.channels.teleported_tag": "{level}  ·  телепорт",
 
   // ---- Chats: direct message list ----
@@ -234,9 +236,6 @@ export const strings: Strings = {
     "Разговор исчезнет из списка, а его сообщения будут удалены. Контакт сохранится, и новое сообщение от него начнёт чат заново.",
   "chat.dm.in_range": "в зоне действия",
   "chat.dm.row_hint": "Дважды коснитесь и удерживайте для других действий",
-  "chat.channels.row_hint":
-    "Дважды коснитесь и удерживайте для других действий",
-  "chat.draft_preview": "Черновик: {draft}",
   "chat.dm.none": "Личных сообщений нет",
   "chat.dm.none_desc":
     "Перейдите на вкладку «Сеть» и коснитесь узла, чтобы начать зашифрованную переписку.",
@@ -244,8 +243,6 @@ export const strings: Strings = {
   "chat.group.info": "О группе",
   "chat.dm.pin": "Закрепить чат",
   "chat.dm.unpin": "Открепить чат",
-  "chat.pin_limit": "Можно закрепить не более {max} чатов",
-  "chat.pin_limit_body": "Открепите один, чтобы освободить место.",
   "chat.dm.mute": "Отключить уведомления чата",
   "chat.dm.unmute": "Включить уведомления",
   "chat.dm.clear_body": "Удалить все сообщения с {name}? Это нельзя отменить.",
@@ -267,6 +264,7 @@ export const strings: Strings = {
   "chat.more": "Ещё",
   "chat.no_messages": "Сообщений пока нет",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "Черновик: {draft}",
   "chat.presence.nearby_none": "Никого поблизости",
   "chat.presence.active_none": "Никто не активен",
   "chat.you": "Вы",
@@ -274,6 +272,8 @@ export const strings: Strings = {
   "chat.a11y.group": "Группа {name}",
   "chat.a11y.muted": "без уведомлений",
   "chat.a11y.pinned": "закреплён",
+  "chat.pin_limit": "Можно закрепить не более {max} чатов",
+  "chat.pin_limit_body": "Открепите один, чтобы освободить место.",
 
   // ---- Chats: start something new ----
   "chat.new.title": "Начать что-то новое",
@@ -517,7 +517,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "Перейти к последнему сообщению",
   "chat.thread.nostr_key": "Публичный ключ Nostr",
   "chat.thread.in_range": "В зоне действия",
-  "chat.voice.not_recorded": "Голосовая заметка не записалась",
   "chat.thread.message": "Сообщение",
   "chat.thread.message_placeholder": "Сообщение…",
   "chat.thread.length_full": "Сообщение заполнено",
@@ -611,9 +610,15 @@ export const strings: Strings = {
   "chat.info.sending": "Отправка…",
   "chat.info.failed": "Не отправлено",
   "chat.info.courier": "Несёт другой человек",
+  "chat.info.courier_desc": "Передано сети для доставки по возможности",
   "chat.info.sent": "Отправлено",
   "chat.info.queued": "Ждёт отправки",
+  "chat.info.queued_desc":
+    "Хранится на этом телефоне, пока не появится маршрут",
   "chat.info.waiting": "Ожидание…",
+  "chat.info.reclaimed": "Возвращено",
+  "chat.info.reclaimed_desc":
+    "Вы вернули этот платёж в кошелёк, поэтому он не будет доставлен",
   "chat.action.info": "Сведения о сообщении",
   "chat.action.save_photos": "Сохранить в фото",
   "chat.action.save_copy": "Сохранить копию",
@@ -656,48 +661,6 @@ export const strings: Strings = {
   "chat.attach.live": "Начать эфир",
   "chat.attach.live_desc": "Транслируйте камеру людям поблизости",
   "chat.attach.title": "Вложить",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "Геопозиция отправлена",
-  "chat.location.received_summary": "Поделился геопозицией",
-  "chat.location.title": "Геопозиция",
-  "chat.location.away": "{distance} {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "Открыть в картах",
-  "chat.location.no_forward": "Геопозиция не пересылается",
-  "chat.location.no_forward_body":
-    "Геопозиция отправляется одному человеку. Если она нужна кому-то ещё, отправьте свою.",
-  "chat.location.no_fix": "Разрешите геопозицию, чтобы увидеть расстояние",
-  "chat.location.send_title": "Отправить геопозицию",
-  "chat.location.send_body":
-    "{name} увидит одну точку: где вы сейчас. Она не обновляется.",
-  "chat.location.send": "Отправить геопозицию",
-  "chat.location.finding": "Определяем вашу геопозицию…",
-  "chat.location.no_location": "Не удалось определить геопозицию",
-  "chat.location.no_location_body":
-    "Разрешите доступ к геопозиции, убедитесь, что службы геолокации включены, и попробуйте снова.",
-  "chat.location.not_delivered": "Не удалось отправить геопозицию",
-  "chat.location.not_delivered_body":
-    "Геопозицию стоит отправлять, только пока она актуальна, поэтому она не откладывается на потом. Попробуйте снова, когда {name} будет доступен.",
-  "chat.location.direction.n": "к северу",
-  "chat.location.direction.ne": "к северо-востоку",
-  "chat.location.direction.e": "к востоку",
-  "chat.location.direction.se": "к юго-востоку",
-  "chat.location.direction.s": "к югу",
-  "chat.location.direction.sw": "к юго-западу",
-  "chat.location.direction.w": "к западу",
-  "chat.location.direction.nw": "к северо-западу",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "Звонок отправлен",
-  "chat.ring.received_summary": "Позвонил вам",
-  "chat.ring.alert.title": "{sender} звонит вам",
-  "chat.ring.alert.body": "Проверьте свои сообщения",
-  "chat.ring.alert.open": "Открыть",
-  "chat.ring.alert.snooze": "Отложить на 1 час",
-  "chat.ring.sent_snoozed": "Звонок отправлен · отложено",
-  "chat.ring.sent_too_soon": "Звонок отправлен · слишком рано",
-  "chat.ring.sent_not_allowed": "Звонок отправлен · не разрешено",
   "chat.attach.send_anyway": "Всё равно отправить",
   "chat.attach.bitchat_unopenable": "Возможно, они не смогут это открыть",
   "chat.attach.bitchat_unopenable_body":
@@ -779,6 +742,48 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "Канал местоположения доходит до людей через интернет, а фото, файлы и голосовые заметки идут по Bluetooth, поэтому они никогда не дойдут.",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "Геопозиция отправлена",
+  "chat.location.received_summary": "Поделился геопозицией",
+  "chat.location.title": "Геопозиция",
+  "chat.location.away": "{distance} {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "Открыть в картах",
+  "chat.location.no_forward": "Геопозиция не пересылается",
+  "chat.location.no_forward_body":
+    "Геопозиция отправляется одному человеку. Если она нужна кому-то ещё, отправьте свою.",
+  "chat.location.no_fix": "Разрешите геопозицию, чтобы увидеть расстояние",
+  "chat.location.send_title": "Отправить геопозицию",
+  "chat.location.send_body":
+    "{name} увидит одну точку: где вы сейчас. Она не обновляется.",
+  "chat.location.send": "Отправить геопозицию",
+  "chat.location.finding": "Определяем вашу геопозицию…",
+  "chat.location.no_location": "Не удалось определить геопозицию",
+  "chat.location.no_location_body":
+    "Разрешите доступ к геопозиции, убедитесь, что службы геолокации включены, и попробуйте снова.",
+  "chat.location.not_delivered": "Не удалось отправить геопозицию",
+  "chat.location.not_delivered_body":
+    "Геопозицию стоит отправлять, только пока она актуальна, поэтому она не откладывается на потом. Попробуйте снова, когда {name} будет доступен.",
+  "chat.location.direction.n": "к северу",
+  "chat.location.direction.ne": "к северо-востоку",
+  "chat.location.direction.e": "к востоку",
+  "chat.location.direction.se": "к юго-востоку",
+  "chat.location.direction.s": "к югу",
+  "chat.location.direction.sw": "к юго-западу",
+  "chat.location.direction.w": "к западу",
+  "chat.location.direction.nw": "к северо-западу",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "Звонок отправлен",
+  "chat.ring.received_summary": "Позвонил вам",
+  "chat.ring.alert.title": "{sender} звонит вам",
+  "chat.ring.alert.body": "Проверьте свои сообщения",
+  "chat.ring.alert.open": "Открыть",
+  "chat.ring.alert.snooze": "Отложить на 1 час",
+  "chat.ring.sent_snoozed": "Звонок отправлен · отложено",
+  "chat.ring.sent_too_soon": "Звонок отправлен · слишком рано",
+  "chat.ring.sent_not_allowed": "Звонок отправлен · не разрешено",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "Голосовые заметки здесь недоступны",
   "chat.voice.hold_live": "Удерживайте, чтобы говорить в эфир",
@@ -792,6 +797,7 @@ export const strings: Strings = {
     "Достигнут предел в две минуты, отпустите для отправки",
   "chat.voice.limit_sent": "Достигнут предел в две минуты, заметка отправлена",
   "chat.voice.stop_send": "Остановить запись и отправить",
+  "chat.voice.not_recorded": "Голосовая заметка не записалась",
   "chat.video_note.hold": "Удерживайте, чтобы записать видеосообщение",
   "chat.video_note.a11y_toggle":
     "Дважды коснитесь, чтобы начать или остановить запись.",
@@ -876,12 +882,6 @@ export const strings: Strings = {
     "Всё из этого токена уже в вашем кошельке, поэтому ничего не добавилось.",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc": "Передано сети для доставки по возможности",
-  "chat.info.queued_desc":
-    "Хранится на этом телефоне, пока не появится маршрут",
-  "chat.info.reclaimed": "Возвращено",
-  "chat.info.reclaimed_desc":
-    "Вы вернули этот платёж в кошелёк, поэтому он не будет доставлен",
   "chat.info.about": "Описание",
   "chat.info.group_desc":
     "Приватная группа. Читать её могут только участники, через Bluetooth или интернет.",
@@ -1973,72 +1973,14 @@ export const strings: Strings = {
   "settings.section.network": "Сеть и ретрансляторы",
   "settings.section.network_desc":
     "Резервный интернет, ретрансляторы Nostr, совместимость с bitchat",
+  "settings.section.storage": "Хранилище и данные",
+  "settings.section.storage_desc": "Использование и кэш",
   "settings.section.permissions": "Разрешения",
   "settings.section.permissions_desc":
     "Bluetooth, геопозиция, уведомления, камера, микрофон",
-  "settings.section.storage": "Хранилище и данные",
   "settings.section.diagnostics": "Диагностика",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "Транспорты",
-  "settings.group.internet": "Интернет",
-  "settings.group.nearby": "Поблизости",
-  "settings.group.sync": "Синхронизация",
-  "settings.group.messages": "Сообщения",
-  "settings.group.local": "Локально",
-  "settings.group.media": "Медиа",
-  "settings.group.reset": "Сброс",
-  "settings.group.always_on": "Всегда включено",
-  "settings.group.notifications": "Уведомления",
-  "settings.group.lock": "Блокировка приложения",
-  "settings.group.blocked": "Заблокированные",
-  "settings.group.theme": "Оформление",
-  "settings.group.font": "Шрифт",
-  "settings.group.language": "Язык",
   "settings.section.diagnostics_desc":
     "Состояние соединения и устройства поблизости",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "Соединения Bluetooth",
-  "settings.diag.ble_links_desc":
-    "Устройства, с которыми этот телефон соединён напрямую",
-  "settings.diag.lan": "Локальная сеть",
-  "settings.diag.lan_desc": "Телефоны в одной сети Wi-Fi",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "Телефон к телефону без роутера",
-  "settings.diag.wifi_active": "Работает",
-  "settings.diag.wifi_unsupported": "Не поддерживается на этом устройстве",
-  "settings.diag.wifi_permission": "Заблокировано разрешением",
-  "settings.diag.wifi_unavailable": "Сейчас недоступно",
-  "settings.diag.wifi_unpaired": "Ничего не связано",
-  "settings.diag.wifi_unknown": "Ждём радиомодуль",
-  "settings.diag.relays": "Ретрансляторы Nostr",
-  "settings.diag.relays_desc":
-    "Используются для каналов местоположения и охвата через интернет",
-  "settings.diag.connected": "Подключено",
-  "settings.diag.disconnected": "Не подключено",
-  "settings.diag.peer_direct": "Прямая связь",
-  "settings.diag.peer_relayed": "Слышно через другое устройство",
-  "settings.diag.peer_relay_direct": "Узел-ретранслятор · Прямая связь",
-  "settings.diag.peer_relay_relayed":
-    "Узел-ретранслятор · Слышно через другое устройство",
-  "settings.diag.rssi": "{dbm} дБм",
-  "settings.diag.no_rssi": "Нет данных о сигнале",
-  "settings.diag.no_peers": "В зоне действия никого",
-  "settings.diag.gcs_size": "Размер фильтра",
-  "settings.diag.gcs_size_desc":
-    "Самый большой фильтр синхронизации, отправленный в эфир",
-  "settings.diag.fpr": "Доля ложных срабатываний",
-  "settings.diag.fpr_desc":
-    "Как часто фильтр заявляет о пакете, которого у нас нет",
-  "settings.diag.footnote":
-    "Здесь ничего нельзя изменить. Эти значения зафиксированы, чтобы Airhop оставался совместимым с bitchat.",
-  "settings.diag.share": "Поделиться диагностикой",
-  "settings.diag.share_desc":
-    "Сведения о подключении и настройках для отчёта об ошибке. Сообщения, имена и ключи не включаются.",
-  "settings.diag.share_fallback":
-    "Не удалось открыть меню «Поделиться». Отчёт скопирован.",
-  "settings.section.storage_desc": "Использование и кэш",
   "settings.section.appearance": "Оформление",
   "settings.section.appearance_desc": "Тема, шрифт и язык",
   "settings.section.help": "Помощь и отзывы",
@@ -2048,6 +1990,23 @@ export const strings: Strings = {
   "settings.section.support_desc": "Помогите продолжать разработку",
   "settings.section.about": "О приложении",
   "settings.section.about_desc": "Версия, список изменений и исходный код",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "Сообщения",
+  "settings.group.media": "Медиа",
+  "settings.group.reset": "Сброс",
+  "settings.group.always_on": "Всегда включено",
+  "settings.group.lock": "Блокировка приложения",
+  "settings.group.notifications": "Уведомления",
+  "settings.group.blocked": "Заблокированные",
+  "settings.group.internet": "Интернет",
+  "settings.group.local": "Локально",
+  "settings.group.transports": "Транспорты",
+  "settings.group.nearby": "Поблизости",
+  "settings.group.sync": "Синхронизация",
+  "settings.group.theme": "Оформление",
+  "settings.group.font": "Шрифт",
+  "settings.group.language": "Язык",
 
   // ---- Settings: general ----
   "settings.general.undo": "Отмена отправки",
@@ -2337,6 +2296,23 @@ export const strings: Strings = {
   "settings.conn.turn_on": "Включить",
   "settings.conn.turn_off": "Выключить",
 
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "Трафик сети",
+  "settings.storage.storage_usage": "Использование памяти",
+  "settings.storage.storage_usage_desc":
+    "Сообщения, ecash и кэшированные вложения",
+  "settings.storage.session_usage":
+    "Эта сессия · отправлено {sent}, получено {received}",
+  "settings.storage.cache": "Кэш",
+  "settings.storage.cache_desc": "{size} вложений",
+  "settings.storage.clear_cache": "Очистить кэш вложений",
+  "settings.storage.clear": "Очистить",
+  "settings.storage.clear_title": "Очистить кэшированные медиа?",
+  "settings.storage.clear_body":
+    "Фото, видео, голосовые заметки и файлы будут удалены с этого устройства — и отправленные, и полученные. Скачать их снова нельзя: их сообщения так и скажут, а отправителя можно попросить прислать заново. Сообщения и кошелёк не затрагиваются.",
+  "settings.storage.cleared": "Кэш очищен",
+  "settings.storage.freed": "Освобождено {size}.",
+
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "Bluetooth",
   "settings.permissions.bluetooth_desc":
@@ -2361,25 +2337,53 @@ export const strings: Strings = {
     "Открыть системные настройки, чтобы изменить это разрешение",
   "settings.permissions.system": "Система",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "Трафик сети",
-  "settings.storage.storage_usage": "Использование памяти",
-  "settings.storage.storage_usage_desc":
-    "Сообщения, ecash и кэшированные вложения",
-  "settings.storage.session_usage":
-    "Эта сессия · отправлено {sent}, получено {received}",
-  "settings.storage.cache": "Кэш",
-  "settings.storage.cache_desc": "{size} вложений",
-  "settings.storage.clear_cache": "Очистить кэш вложений",
-  "settings.storage.clear": "Очистить",
-  "settings.storage.clear_title": "Очистить кэшированные медиа?",
-  "settings.storage.clear_body":
-    "Фото, видео, голосовые заметки и файлы будут удалены с этого устройства — и отправленные, и полученные. Скачать их снова нельзя: их сообщения так и скажут, а отправителя можно попросить прислать заново. Сообщения и кошелёк не затрагиваются.",
-  "settings.storage.cleared": "Кэш очищен",
-  "settings.storage.freed": "Освобождено {size}.",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "Соединения Bluetooth",
+  "settings.diag.ble_links_desc":
+    "Устройства, с которыми этот телефон соединён напрямую",
+  "settings.diag.lan": "Локальная сеть",
+  "settings.diag.lan_desc": "Телефоны в одной сети Wi-Fi",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "Телефон к телефону без роутера",
+  "settings.diag.wifi_active": "Работает",
+  "settings.diag.wifi_unsupported": "Не поддерживается на этом устройстве",
+  "settings.diag.wifi_permission": "Заблокировано разрешением",
+  "settings.diag.wifi_unavailable": "Сейчас недоступно",
+  "settings.diag.wifi_unpaired": "Ничего не связано",
+  "settings.diag.wifi_unknown": "Ждём радиомодуль",
+  "settings.diag.relays": "Ретрансляторы Nostr",
+  "settings.diag.relays_desc":
+    "Используются для каналов местоположения и охвата через интернет",
+  "settings.diag.connected": "Подключено",
+  "settings.diag.disconnected": "Не подключено",
+  "settings.diag.peer_direct": "Прямая связь",
+  "settings.diag.peer_relayed": "Слышно через другое устройство",
+  "settings.diag.peer_relay_direct": "Узел-ретранслятор · Прямая связь",
+  "settings.diag.peer_relay_relayed":
+    "Узел-ретранслятор · Слышно через другое устройство",
+  "settings.diag.rssi": "{dbm} дБм",
+  "settings.diag.no_rssi": "Нет данных о сигнале",
+  "settings.diag.no_peers": "В зоне действия никого",
+  "settings.diag.gcs_size": "Размер фильтра",
+  "settings.diag.gcs_size_desc":
+    "Самый большой фильтр синхронизации, отправленный в эфир",
+  "settings.diag.fpr": "Доля ложных срабатываний",
+  "settings.diag.fpr_desc":
+    "Как часто фильтр заявляет о пакете, которого у нас нет",
+  "settings.diag.footnote":
+    "Здесь ничего нельзя изменить. Эти значения зафиксированы, чтобы Airhop оставался совместимым с bitchat.",
+  "settings.diag.share": "Поделиться диагностикой",
+  "settings.diag.share_desc":
+    "Сведения о подключении и настройках для отчёта об ошибке. Сообщения, имена и ключи не включаются.",
+  "settings.diag.share_fallback":
+    "Не удалось открыть меню «Поделиться». Отчёт скопирован.",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "Установить оформление: {value}",
+  "settings.theme.light": "Светлое",
+  "settings.theme.light_desc": "Всегда использовать светлую палитру",
+  "settings.theme.dark": "Тёмное",
+  "settings.theme.dark_desc": "Всегда использовать тёмную палитру",
   "settings.font.set_a11y": "Установить моноширинный шрифт: {value}",
   "settings.font.system": "Системный",
   "settings.font.system_desc":
@@ -2434,10 +2438,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "Откройте Airhop заново, чтобы завершить",
   "settings.language.rtl_body":
     "Переключение на {value} меняет направление чтения, а Airhop может сменить направление только при запуске. Закройте приложение и откройте снова, чтобы завершить переключение. Ничего не потеряется, и до тех пор ваша сеть остаётся на связи.",
-  "settings.theme.light": "Светлое",
-  "settings.theme.light_desc": "Всегда использовать светлую палитру",
-  "settings.theme.dark": "Тёмное",
-  "settings.theme.dark_desc": "Всегда использовать тёмную палитру",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "В сети",
@@ -2699,6 +2699,20 @@ export const plurals: Plurals = {
     other: "{count} дня назад",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    one: "{label}, {count} непрочитанное",
+    few: "{label}, {count} непрочитанных",
+    many: "{label}, {count} непрочитанных",
+    other: "{label}, {count} непрочитанного",
+  },
+  "a11y.new_count": {
+    one: "{label}, {count} новое",
+    few: "{label}, {count} новых",
+    many: "{label}, {count} новых",
+    other: "{label}, {count} нового",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     one: "Показать ещё {count}",
@@ -2714,75 +2728,46 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    one: "{label}, {count} непрочитанное",
-    few: "{label}, {count} непрочитанных",
-    many: "{label}, {count} непрочитанных",
-    other: "{label}, {count} непрочитанного",
-  },
-  "a11y.new_count": {
-    one: "{label}, {count} новое",
-    few: "{label}, {count} новых",
-    many: "{label}, {count} новых",
-    other: "{label}, {count} нового",
-  },
   "chat.a11y.unread": {
     one: "{count} непрочитанное",
     few: "{count} непрочитанных",
     many: "{count} непрочитанных",
     other: "{count} непрочитанного",
   },
-  "chat.thread.length_left": {
-    one: "остался {count}",
-    few: "осталось {count}",
-    many: "осталось {count}",
-    other: "осталось {count}",
+  "chat.presence.active": {
+    one: "{count} активен",
+    few: "{count} активны",
+    many: "{count} активны",
+    other: "{count} активно",
   },
-  "settings.general.retention_days": {
-    one: "{count} день",
-    few: "{count} дня",
-    many: "{count} дней",
-    other: "{count} дня",
+  "chat.presence.nearby": {
+    one: "{count} поблизости",
+    few: "{count} поблизости",
+    many: "{count} поблизости",
+    other: "{count} поблизости",
   },
-  "chat.info.group_reach": {
-    one: "Доступно: {reachable} из {count} участника",
-    few: "Доступно: {reachable} из {count} участников",
-    many: "Доступно: {reachable} из {count} участников",
-    other: "Доступно: {reachable} из {count} участника",
+  "chat.presence.members": {
+    one: "{count} участник",
+    few: "{count} участника",
+    many: "{count} участников",
+    other: "{count} участника",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     one: "Приватная группа  ·  {count} участник",
     few: "Приватная группа  ·  {count} участника",
     many: "Приватная группа  ·  {count} участников",
     other: "Приватная группа  ·  {count} участника",
   },
-  "chat.select.count": {
-    one: "Выбрано {count}",
-    few: "Выбрано {count}",
-    many: "Выбрано {count}",
-    other: "Выбрано {count}",
-  },
-  "chat.select.forward": {
-    one: "Переслать {count} сообщение",
-    few: "Переслать {count} сообщения",
-    many: "Переслать {count} сообщений",
-    other: "Переслать {count} сообщения",
-  },
-  "chat.forward.too_many_public": {
-    one: "Публичная комната показывает только {count} сообщение подряд от одного человека, поэтому остальные пропадут. Пересылайте меньше за раз.",
-    few: "Публичная комната показывает только {count} сообщения подряд от одного человека, поэтому остальные пропадут. Пересылайте меньше за раз.",
-    many: "Публичная комната показывает только {count} сообщений подряд от одного человека, поэтому остальные пропадут. Пересылайте меньше за раз.",
-    other:
-      "Публичная комната показывает только {count} сообщения подряд от одного человека, поэтому остальные пропадут. Пересылайте меньше за раз.",
-  },
-  "chat.voice.live_speaking_count": {
-    one: "{count} говорит",
-    few: "{count} говорят",
-    many: "{count} говорят",
-    other: "{count} говорит",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    one: "остался {count}",
+    few: "осталось {count}",
+    many: "осталось {count}",
+    other: "осталось {count}",
+  },
   "chat.thread.queued_more": {
     one: "Ещё {count} ждёт отправки",
     few: "Ещё {count} ждут отправки",
@@ -2819,12 +2804,44 @@ export const plurals: Plurals = {
     many: "{count} новых срочных объявлений · открыть Объявления",
     other: "{count} нового срочного объявления · открыть Объявления",
   },
+  "chat.select.count": {
+    one: "Выбрано {count}",
+    few: "Выбрано {count}",
+    many: "Выбрано {count}",
+    other: "Выбрано {count}",
+  },
+  "chat.select.forward": {
+    one: "Переслать {count} сообщение",
+    few: "Переслать {count} сообщения",
+    many: "Переслать {count} сообщений",
+    other: "Переслать {count} сообщения",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    one: "Доступно: {reachable} из {count} участника",
+    few: "Доступно: {reachable} из {count} участников",
+    many: "Доступно: {reachable} из {count} участников",
+    other: "Доступно: {reachable} из {count} участника",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    one: "{count} говорит",
+    few: "{count} говорят",
+    many: "{count} говорят",
+    other: "{count} говорит",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     one: "Добавить: {count}",
     few: "Добавить: {count}",
     many: "Добавить: {count}",
     other: "Добавить: {count}",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     one: "исчезнет через {count} час",
     few: "исчезнет через {count} часа",
@@ -2853,44 +2870,46 @@ export const plurals: Plurals = {
     other: "Очистить все {count} уведомления",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    one: "Публичная комната показывает только {count} сообщение подряд от одного человека, поэтому остальные пропадут. Пересылайте меньше за раз.",
+    few: "Публичная комната показывает только {count} сообщения подряд от одного человека, поэтому остальные пропадут. Пересылайте меньше за раз.",
+    many: "Публичная комната показывает только {count} сообщений подряд от одного человека, поэтому остальные пропадут. Пересылайте меньше за раз.",
+    other:
+      "Публичная комната показывает только {count} сообщения подряд от одного человека, поэтому остальные пропадут. Пересылайте меньше за раз.",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    one: "Мост сети включён · {count} человек через мост",
+    few: "Мост сети включён · {count} человека через мост",
+    many: "Мост сети включён · {count} человек через мост",
+    other: "Мост сети включён · {count} человека через мост",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     one: "{count} узел в зоне действия",
     few: "{count} узла в зоне действия",
     many: "{count} узлов в зоне действия",
     other: "{count} узла в зоне действия",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     one: "в {count} переходе",
     few: "в {count} переходах",
     many: "в {count} переходах",
     other: "в {count} перехода",
   },
-  "chat.presence.active": {
-    one: "{count} активен",
-    few: "{count} активны",
-    many: "{count} активны",
-    other: "{count} активно",
-  },
-  "chat.presence.nearby": {
-    one: "{count} поблизости",
-    few: "{count} поблизости",
-    many: "{count} поблизости",
-    other: "{count} поблизости",
-  },
-  "chat.presence.members": {
-    one: "{count} участник",
-    few: "{count} участника",
-    many: "{count} участников",
-    other: "{count} участника",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    one: "Мост сети включён · {count} человек через мост",
-    few: "Мост сети включён · {count} человека через мост",
-    many: "Мост сети включён · {count} человек через мост",
-    other: "Мост сети включён · {count} человека через мост",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    one: "Комиссии проверялись {count} день назад. Если этот монетный двор с тех пор поднял комиссию, отправка может стоить чуть дороже.",
+    few: "Комиссии проверялись {count} дня назад. Если этот монетный двор с тех пор поднял комиссию, отправка может стоить чуть дороже.",
+    many: "Комиссии проверялись {count} дней назад. Если этот монетный двор с тех пор поднял комиссию, отправка может стоить чуть дороже.",
+    other:
+      "Комиссии проверялись {count} дня назад. Если этот монетный двор с тех пор поднял комиссию, отправка может стоить чуть дороже.",
   },
 
   // ---- Wallet: mints ----
@@ -2899,6 +2918,12 @@ export const plurals: Plurals = {
     few: "Баланс разбит по {count} монетным дворам. Перенесите его в один.",
     many: "Баланс разбит по {count} монетным дворам. Перенесите его в один.",
     other: "Баланс разбит по {count} монетным дворам. Перенесите его в один.",
+  },
+  "wallet.mint.unconfirmed_count": {
+    one: "{count} не подтверждено",
+    few: "{count} не подтверждено",
+    many: "{count} не подтверждено",
+    other: "{count} не подтверждено",
   },
   "wallet.mint.remove_pending": {
     one: "{count} платёж в {mint} ещё не завершён. Удалив монетный двор, вы откажетесь от него вместе со всем, что он ещё мог бы вернуть.",
@@ -2940,6 +2965,12 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    one: "{count} монета была уже потрачена и удалена.",
+    few: "{count} монеты были уже потрачены и удалены.",
+    many: "{count} монет были уже потрачены и удалены.",
+    other: "{count} монеты были уже потрачены и удалены.",
+  },
   "wallet.activity.show_more": {
     one: "Показать ещё {count}",
     few: "Показать ещё {count}",
@@ -2952,39 +2983,22 @@ export const plurals: Plurals = {
     many: "Показать ещё {count} платежей",
     other: "Показать ещё {count} платежа",
   },
-  "wallet.mint.unconfirmed_count": {
-    one: "{count} не подтверждено",
-    few: "{count} не подтверждено",
-    many: "{count} не подтверждено",
-    other: "{count} не подтверждено",
-  },
-  "wallet.send.stale_fee_note": {
-    one: "Комиссии проверялись {count} день назад. Если этот монетный двор с тех пор поднял комиссию, отправка может стоить чуть дороже.",
-    few: "Комиссии проверялись {count} дня назад. Если этот монетный двор с тех пор поднял комиссию, отправка может стоить чуть дороже.",
-    many: "Комиссии проверялись {count} дней назад. Если этот монетный двор с тех пор поднял комиссию, отправка может стоить чуть дороже.",
-    other:
-      "Комиссии проверялись {count} дня назад. Если этот монетный двор с тех пор поднял комиссию, отправка может стоить чуть дороже.",
-  },
-  "wallet.spent_removed_detail": {
-    one: "{count} монета была уже потрачена и удалена.",
-    few: "{count} монеты были уже потрачены и удалены.",
-    many: "{count} монет были уже потрачены и удалены.",
-    other: "{count} монеты были уже потрачены и удалены.",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    one: "Открыто {count} радиосоединение",
-    few: "Открыто {count} радиосоединения",
-    many: "Открыто {count} радиосоединений",
-    other: "Открыто {count} радиосоединения",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     one: "{count} секунда",
     few: "{count} секунды",
     many: "{count} секунд",
     other: "{count} секунды",
   },
+  "settings.general.retention_days": {
+    one: "{count} день",
+    few: "{count} дня",
+    many: "{count} дней",
+    other: "{count} дня",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     one: "Добавлено {count} из {max}",
     few: "Добавлено {count} из {max}",
@@ -2999,7 +3013,15 @@ export const plurals: Plurals = {
       "Можно добавить {count} ретранслятора. Уберите один, чтобы добавить другой.",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    one: "Открыто {count} радиосоединение",
+    few: "Открыто {count} радиосоединения",
+    many: "Открыто {count} радиосоединений",
+    other: "Открыто {count} радиосоединения",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     one: "{count} передача",
     few: "{count} передачи",

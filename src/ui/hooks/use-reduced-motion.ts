@@ -5,11 +5,11 @@
 // expands forever is close to the textbook trigger.
 //
 // For React Native `Animated`, such as the radar's sonar sweep, and for a
-// Modal's animation in `AppModal`. Anything driven
-// by Reanimated is already covered and must not be gated a second time: every
-// Reanimated config defaults to `ReduceMotion.System`, so `withSpring`,
-// `withTiming` and the layout animations become instant on their own, which
-// covers the bottom sheet's spring, the toast fade and every list reorder.
+// Modal's animation in `AppModal`. Anything driven by Reanimated is already
+// covered and must not be gated a second time: every Reanimated config
+// defaults to `ReduceMotion.System`, so `withSpring`, `withTiming` and the
+// layout animations become instant on their own, which covers the bottom
+// sheet's spring, the toast fade and every list reorder.
 //
 // Reanimated exports its own `useReducedMotion()`, but per its docs that reads
 // the value once at app start and never re-renders on change. The radar loops

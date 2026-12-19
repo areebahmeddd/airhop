@@ -228,6 +228,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "{name} kanalından ayrılınsın mı? Mesajlarını almayı bırakacaksın ve geçmişi bu cihazdan kaldırılacak.",
   "chat.channels.more_options": "{name} için diğer seçenekler",
+  "chat.channels.row_hint": "Diğer seçenekler için iki kez dokunup basılı tut",
   "chat.channels.teleported_tag": "{level}  ·  ışınlandı",
 
   // ---- Chats: direct message list ----
@@ -240,8 +241,6 @@ export const strings: Strings = {
     "Bu, konuşmayı listenden kaldırır ve mesajlarını siler. Kişi kalır ve ondan gelecek yeni bir mesaj yeni bir sohbet başlatır.",
   "chat.dm.in_range": "menzilde",
   "chat.dm.row_hint": "Diğer seçenekler için iki kez dokunup basılı tut",
-  "chat.channels.row_hint": "Diğer seçenekler için iki kez dokunup basılı tut",
-  "chat.draft_preview": "Taslak: {draft}",
   "chat.dm.none": "Doğrudan mesaj yok",
   "chat.dm.none_desc":
     "Şifreli bir doğrudan mesaj başlatmak için Mesh sekmesine gidip bir eşe dokun.",
@@ -249,8 +248,6 @@ export const strings: Strings = {
   "chat.group.info": "Grup bilgisi",
   "chat.dm.pin": "Sohbeti sabitle",
   "chat.dm.unpin": "Sohbet sabitlemesini kaldır",
-  "chat.pin_limit": "En fazla {max} sohbet sabitlenebilir",
-  "chat.pin_limit_body": "Yer açmak için birinin sabitlemesini kaldır.",
   "chat.dm.mute": "Sohbeti sessize al",
   "chat.dm.unmute": "Sohbetin sesini aç",
   "chat.dm.clear_body":
@@ -273,6 +270,7 @@ export const strings: Strings = {
   "chat.more": "Daha fazla",
   "chat.no_messages": "Henüz mesaj yok",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "Taslak: {draft}",
   "chat.presence.nearby_none": "Yakında kimse yok",
   "chat.presence.active_none": "Etkin kimse yok",
   "chat.you": "Sen",
@@ -280,6 +278,8 @@ export const strings: Strings = {
   "chat.a11y.group": "{name} grubu",
   "chat.a11y.muted": "sessize alındı",
   "chat.a11y.pinned": "sabitlendi",
+  "chat.pin_limit": "En fazla {max} sohbet sabitlenebilir",
+  "chat.pin_limit_body": "Yer açmak için birinin sabitlemesini kaldır.",
 
   // ---- Chats: start something new ----
   "chat.new.title": "Yeni bir şey başlat",
@@ -519,7 +519,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "En son mesaja atla",
   "chat.thread.nostr_key": "Nostr açık anahtarı",
   "chat.thread.in_range": "Menzilde",
-  "chat.voice.not_recorded": "Sesli not kaydedilmedi",
   "chat.thread.message": "Mesaj",
   "chat.thread.message_placeholder": "Mesaj…",
   "chat.thread.length_full": "Mesaj doldu",
@@ -612,9 +611,16 @@ export const strings: Strings = {
   "chat.info.sending": "Gönderiliyor…",
   "chat.info.failed": "Gönderilemedi",
   "chat.info.courier": "Bir dost tarafından taşındı",
+  "chat.info.courier_desc":
+    "Elden gelenin en iyisiyle teslim için mesh'e devredildi",
   "chat.info.sent": "Gönderildi",
   "chat.info.queued": "Gönderilmeyi bekliyor",
+  "chat.info.queued_desc":
+    "Onlara bir yol açılana kadar bu telefonda tutuluyor",
   "chat.info.waiting": "Bekleniyor…",
+  "chat.info.reclaimed": "Geri alındı",
+  "chat.info.reclaimed_desc":
+    "Bu ödemeyi cüzdanına geri aldın, bu yüzden teslim edilmeyecek",
   "chat.action.info": "Mesaj bilgisi",
   "chat.action.save_photos": "Fotoğraflara kaydet",
   "chat.action.save_copy": "Bir kopyasını kaydet",
@@ -656,49 +662,6 @@ export const strings: Strings = {
   "chat.attach.live": "Canlı yayına geç",
   "chat.attach.live_desc": "Kameranı yakındaki kişilere yayınla",
   "chat.attach.title": "Ekle",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "Konum paylaşıldı",
-  "chat.location.received_summary": "Konumunu paylaştı",
-  "chat.location.title": "Konum",
-  "chat.location.away": "{distance} {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "Haritalar'da aç",
-  "chat.location.no_forward": "Konumlar iletilmez",
-  "chat.location.no_forward_body":
-    "Bir konum tek bir kişiye gönderilir. Başkasının da bilmesini istiyorsan bunun yerine kendi konumunu paylaş.",
-  "chat.location.no_fix":
-    "Bunun ne kadar uzakta olduğunu görmek için konuma izin ver",
-  "chat.location.send_title": "Konumunu gönder",
-  "chat.location.send_body":
-    "{name} tek bir nokta görecek: şu anda bulunduğun yer. Güncellenmeyi sürdürmez.",
-  "chat.location.send": "Konum gönder",
-  "chat.location.finding": "Konumun bulunuyor…",
-  "chat.location.no_location": "Konumun alınamadı",
-  "chat.location.no_location_body":
-    "Konum erişimine izin ver ve konum hizmetlerinin açık olduğundan emin ol, sonra yeniden dene.",
-  "chat.location.not_delivered": "Konumun gönderilemedi",
-  "chat.location.not_delivered_body":
-    "Bir konum yalnızca güncelken göndermeye değer, bu yüzden sonrası için sıraya alınmaz. {name} ulaşılabilir olduğunda yeniden dene.",
-  "chat.location.direction.n": "kuzey",
-  "chat.location.direction.ne": "kuzeydoğu",
-  "chat.location.direction.e": "doğu",
-  "chat.location.direction.se": "güneydoğu",
-  "chat.location.direction.s": "güney",
-  "chat.location.direction.sw": "güneybatı",
-  "chat.location.direction.w": "batı",
-  "chat.location.direction.nw": "kuzeybatı",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "Çaldırıldı",
-  "chat.ring.received_summary": "Seni aradı",
-  "chat.ring.alert.title": "{sender} seni arıyor",
-  "chat.ring.alert.body": "Mesajlarını kontrol et",
-  "chat.ring.alert.open": "Aç",
-  "chat.ring.alert.snooze": "1 saat ertele",
-  "chat.ring.sent_snoozed": "Çaldırıldı · ertelendi",
-  "chat.ring.sent_too_soon": "Çaldırıldı · çok erken",
-  "chat.ring.sent_not_allowed": "Çaldırıldı · izin verilmedi",
   "chat.attach.send_anyway": "Yine de gönder",
   "chat.attach.bitchat_unopenable": "Bunu açamayabilirler",
   "chat.attach.bitchat_unopenable_body":
@@ -779,6 +742,49 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "Bir konum kanalı insanlara internet üzerinden ulaşır, fotoğraflar, dosyalar ve sesli notlar ise Bluetooth üzerinden gider, dolayısıyla hiçbir zaman varmazlardı.",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "Konum paylaşıldı",
+  "chat.location.received_summary": "Konumunu paylaştı",
+  "chat.location.title": "Konum",
+  "chat.location.away": "{distance} {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "Haritalar'da aç",
+  "chat.location.no_forward": "Konumlar iletilmez",
+  "chat.location.no_forward_body":
+    "Bir konum tek bir kişiye gönderilir. Başkasının da bilmesini istiyorsan bunun yerine kendi konumunu paylaş.",
+  "chat.location.no_fix":
+    "Bunun ne kadar uzakta olduğunu görmek için konuma izin ver",
+  "chat.location.send_title": "Konumunu gönder",
+  "chat.location.send_body":
+    "{name} tek bir nokta görecek: şu anda bulunduğun yer. Güncellenmeyi sürdürmez.",
+  "chat.location.send": "Konum gönder",
+  "chat.location.finding": "Konumun bulunuyor…",
+  "chat.location.no_location": "Konumun alınamadı",
+  "chat.location.no_location_body":
+    "Konum erişimine izin ver ve konum hizmetlerinin açık olduğundan emin ol, sonra yeniden dene.",
+  "chat.location.not_delivered": "Konumun gönderilemedi",
+  "chat.location.not_delivered_body":
+    "Bir konum yalnızca güncelken göndermeye değer, bu yüzden sonrası için sıraya alınmaz. {name} ulaşılabilir olduğunda yeniden dene.",
+  "chat.location.direction.n": "kuzey",
+  "chat.location.direction.ne": "kuzeydoğu",
+  "chat.location.direction.e": "doğu",
+  "chat.location.direction.se": "güneydoğu",
+  "chat.location.direction.s": "güney",
+  "chat.location.direction.sw": "güneybatı",
+  "chat.location.direction.w": "batı",
+  "chat.location.direction.nw": "kuzeybatı",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "Çaldırıldı",
+  "chat.ring.received_summary": "Seni aradı",
+  "chat.ring.alert.title": "{sender} seni arıyor",
+  "chat.ring.alert.body": "Mesajlarını kontrol et",
+  "chat.ring.alert.open": "Aç",
+  "chat.ring.alert.snooze": "1 saat ertele",
+  "chat.ring.sent_snoozed": "Çaldırıldı · ertelendi",
+  "chat.ring.sent_too_soon": "Çaldırıldı · çok erken",
+  "chat.ring.sent_not_allowed": "Çaldırıldı · izin verilmedi",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "Sesli notlar burada kullanılamıyor",
   "chat.voice.hold_live": "Canlı konuşmak için basılı tut",
@@ -792,6 +798,7 @@ export const strings: Strings = {
     "İki dakika sınırına ulaşıldı, göndermek için bırak",
   "chat.voice.limit_sent": "İki dakika sınırına ulaşıldı, not gönderildi",
   "chat.voice.stop_send": "Kaydı durdur ve gönder",
+  "chat.voice.not_recorded": "Sesli not kaydedilmedi",
   "chat.video_note.hold": "Görüntülü not kaydetmek için basılı tut",
   "chat.video_note.a11y_toggle":
     "Kaydı başlatmak veya durdurmak için iki kez dokun.",
@@ -876,13 +883,6 @@ export const strings: Strings = {
     "Bu jetondaki her şey zaten cüzdanında, bu yüzden hiçbir şey eklenmedi.",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc":
-    "Elden gelenin en iyisiyle teslim için mesh'e devredildi",
-  "chat.info.queued_desc":
-    "Onlara bir yol açılana kadar bu telefonda tutuluyor",
-  "chat.info.reclaimed": "Geri alındı",
-  "chat.info.reclaimed_desc":
-    "Bu ödemeyi cüzdanına geri aldın, bu yüzden teslim edilmeyecek",
   "chat.info.about": "Hakkında",
   "chat.info.group_desc":
     "Özel bir grup. Yalnızca üyeleri okuyabilir, Bluetooth ya da internet üzerinden.",
@@ -1967,69 +1967,13 @@ export const strings: Strings = {
   "settings.section.network": "Ağ ve aktarıcılar",
   "settings.section.network_desc":
     "İnternet yedeği, Nostr aktarıcıları, bitchat uyumluluğu",
+  "settings.section.storage": "Depolama ve veri",
+  "settings.section.storage_desc": "Kullanım ve önbellek",
   "settings.section.permissions": "İzinler",
   "settings.section.permissions_desc":
     "Bluetooth, konum, bildirimler, kamera, mikrofon",
-  "settings.section.storage": "Depolama ve veri",
   "settings.section.diagnostics": "Tanılama",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "Taşıyıcılar",
-  "settings.group.internet": "İnternet",
-  "settings.group.nearby": "Yakında",
-  "settings.group.sync": "Eşitleme",
-  "settings.group.messages": "Mesajlar",
-  "settings.group.local": "Yerel",
-  "settings.group.media": "Medya",
-  "settings.group.reset": "Sıfırlama",
-  "settings.group.always_on": "Her zaman açık",
-  "settings.group.notifications": "Bildirimler",
-  "settings.group.lock": "Uygulama kilidi",
-  "settings.group.blocked": "Engellenenler",
-  "settings.group.theme": "Tema",
-  "settings.group.font": "Yazı tipi",
-  "settings.group.language": "Dil",
   "settings.section.diagnostics_desc": "Bağlantı durumu ve yakındaki cihazlar",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "Bluetooth bağlantıları",
-  "settings.diag.ble_links_desc": "Bu telefonun doğrudan bağlı olduğu cihazlar",
-  "settings.diag.lan": "Yerel ağ",
-  "settings.diag.lan_desc": "Aynı Wi-Fi ağındaki telefonlar",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "Yönlendirici olmadan telefondan telefona",
-  "settings.diag.wifi_active": "Çalışıyor",
-  "settings.diag.wifi_unsupported": "Bu cihazda desteklenmiyor",
-  "settings.diag.wifi_permission": "Bir izin tarafından engellendi",
-  "settings.diag.wifi_unavailable": "Şu anda kullanılamıyor",
-  "settings.diag.wifi_unpaired": "Hiçbir şey eşleştirilmedi",
-  "settings.diag.wifi_unknown": "Telsiz bekleniyor",
-  "settings.diag.relays": "Nostr aktarıcıları",
-  "settings.diag.relays_desc":
-    "Konum kanalları ve internet erişimi için kullanılır",
-  "settings.diag.connected": "Bağlı",
-  "settings.diag.disconnected": "Bağlı değil",
-  "settings.diag.peer_direct": "Doğrudan bağlantı",
-  "settings.diag.peer_relayed": "Başka bir cihaz üzerinden duyuldu",
-  "settings.diag.peer_relay_direct": "Aktarma düğümü · Doğrudan bağlantı",
-  "settings.diag.peer_relay_relayed":
-    "Aktarma düğümü · Başka bir cihaz üzerinden duyuldu",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "Sinyal okuması yok",
-  "settings.diag.no_peers": "Menzilde kimse yok",
-  "settings.diag.gcs_size": "Filtre boyutu",
-  "settings.diag.gcs_size_desc": "Havaya verilen en büyük eşitleme filtresi",
-  "settings.diag.fpr": "Yanlış pozitif oranı",
-  "settings.diag.fpr_desc":
-    "Filtrenin, bizde olmayan bir paketi var diye göstermesinin sıklığı",
-  "settings.diag.footnote":
-    "Buradaki hiçbir şey değiştirilemez. Airhop bitchat ile uyumlu kalsın diye bu değerler sabittir.",
-  "settings.diag.share": "Tanılamayı paylaş",
-  "settings.diag.share_desc":
-    "Hata raporu için bağlantı ve ayar ayrıntıları. Mesajlar, adlar ve anahtarlar hariç tutulur.",
-  "settings.diag.share_fallback":
-    "Paylaşım açılamadı. Bunun yerine rapor kopyalandı.",
-  "settings.section.storage_desc": "Kullanım ve önbellek",
   "settings.section.appearance": "Görünüm",
   "settings.section.appearance_desc": "Tema, yazı tipi ve dil",
   "settings.section.help": "Yardım ve geri bildirim",
@@ -2038,6 +1982,23 @@ export const strings: Strings = {
   "settings.section.support_desc": "Geliştirmenin sürmesine yardım et",
   "settings.section.about": "Hakkında",
   "settings.section.about_desc": "Sürüm, değişiklik listesi ve kaynak kodu",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "Mesajlar",
+  "settings.group.media": "Medya",
+  "settings.group.reset": "Sıfırlama",
+  "settings.group.always_on": "Her zaman açık",
+  "settings.group.lock": "Uygulama kilidi",
+  "settings.group.notifications": "Bildirimler",
+  "settings.group.blocked": "Engellenenler",
+  "settings.group.internet": "İnternet",
+  "settings.group.local": "Yerel",
+  "settings.group.transports": "Taşıyıcılar",
+  "settings.group.nearby": "Yakında",
+  "settings.group.sync": "Eşitleme",
+  "settings.group.theme": "Tema",
+  "settings.group.font": "Yazı tipi",
+  "settings.group.language": "Dil",
 
   // ---- Settings: general ----
   "settings.general.undo": "Göndermeyi geri alma",
@@ -2322,6 +2283,23 @@ export const strings: Strings = {
   "settings.conn.turn_on": "Aç",
   "settings.conn.turn_off": "Kapat",
 
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "Mesh trafiği",
+  "settings.storage.storage_usage": "Depolama kullanımı",
+  "settings.storage.storage_usage_desc":
+    "Mesajlar, ecash ve önbellekteki ekler",
+  "settings.storage.session_usage":
+    "Bu oturum · {sent} gönderildi, {received} alındı",
+  "settings.storage.cache": "Önbellek",
+  "settings.storage.cache_desc": "{size} ek",
+  "settings.storage.clear_cache": "Ek önbelleğini temizle",
+  "settings.storage.clear": "Temizle",
+  "settings.storage.clear_title": "Önbellekteki medya temizlensin mi?",
+  "settings.storage.clear_body":
+    "Fotoğraflar, videolar, sesli notlar ve dosyalar bu cihazdan kaldırılır; gönderilenler de alınanlar da. Yeniden indirilemezler: baloncukları bunu söyler ve gönderenden yeniden göndermesini isteyebilirsin. Mesajlar ve cüzdan dokunulmadan kalır.",
+  "settings.storage.cleared": "Önbellek temizlendi",
+  "settings.storage.freed": "{size} boşaltıldı.",
+
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "Bluetooth",
   "settings.permissions.bluetooth_desc":
@@ -2346,25 +2324,51 @@ export const strings: Strings = {
     "Bu izni değiştirmek için sistem ayarlarını aç",
   "settings.permissions.system": "Sistem",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "Mesh trafiği",
-  "settings.storage.storage_usage": "Depolama kullanımı",
-  "settings.storage.storage_usage_desc":
-    "Mesajlar, ecash ve önbellekteki ekler",
-  "settings.storage.session_usage":
-    "Bu oturum · {sent} gönderildi, {received} alındı",
-  "settings.storage.cache": "Önbellek",
-  "settings.storage.cache_desc": "{size} ek",
-  "settings.storage.clear_cache": "Ek önbelleğini temizle",
-  "settings.storage.clear": "Temizle",
-  "settings.storage.clear_title": "Önbellekteki medya temizlensin mi?",
-  "settings.storage.clear_body":
-    "Fotoğraflar, videolar, sesli notlar ve dosyalar bu cihazdan kaldırılır; gönderilenler de alınanlar da. Yeniden indirilemezler: baloncukları bunu söyler ve gönderenden yeniden göndermesini isteyebilirsin. Mesajlar ve cüzdan dokunulmadan kalır.",
-  "settings.storage.cleared": "Önbellek temizlendi",
-  "settings.storage.freed": "{size} boşaltıldı.",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "Bluetooth bağlantıları",
+  "settings.diag.ble_links_desc": "Bu telefonun doğrudan bağlı olduğu cihazlar",
+  "settings.diag.lan": "Yerel ağ",
+  "settings.diag.lan_desc": "Aynı Wi-Fi ağındaki telefonlar",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "Yönlendirici olmadan telefondan telefona",
+  "settings.diag.wifi_active": "Çalışıyor",
+  "settings.diag.wifi_unsupported": "Bu cihazda desteklenmiyor",
+  "settings.diag.wifi_permission": "Bir izin tarafından engellendi",
+  "settings.diag.wifi_unavailable": "Şu anda kullanılamıyor",
+  "settings.diag.wifi_unpaired": "Hiçbir şey eşleştirilmedi",
+  "settings.diag.wifi_unknown": "Telsiz bekleniyor",
+  "settings.diag.relays": "Nostr aktarıcıları",
+  "settings.diag.relays_desc":
+    "Konum kanalları ve internet erişimi için kullanılır",
+  "settings.diag.connected": "Bağlı",
+  "settings.diag.disconnected": "Bağlı değil",
+  "settings.diag.peer_direct": "Doğrudan bağlantı",
+  "settings.diag.peer_relayed": "Başka bir cihaz üzerinden duyuldu",
+  "settings.diag.peer_relay_direct": "Aktarma düğümü · Doğrudan bağlantı",
+  "settings.diag.peer_relay_relayed":
+    "Aktarma düğümü · Başka bir cihaz üzerinden duyuldu",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "Sinyal okuması yok",
+  "settings.diag.no_peers": "Menzilde kimse yok",
+  "settings.diag.gcs_size": "Filtre boyutu",
+  "settings.diag.gcs_size_desc": "Havaya verilen en büyük eşitleme filtresi",
+  "settings.diag.fpr": "Yanlış pozitif oranı",
+  "settings.diag.fpr_desc":
+    "Filtrenin, bizde olmayan bir paketi var diye göstermesinin sıklığı",
+  "settings.diag.footnote":
+    "Buradaki hiçbir şey değiştirilemez. Airhop bitchat ile uyumlu kalsın diye bu değerler sabittir.",
+  "settings.diag.share": "Tanılamayı paylaş",
+  "settings.diag.share_desc":
+    "Hata raporu için bağlantı ve ayar ayrıntıları. Mesajlar, adlar ve anahtarlar hariç tutulur.",
+  "settings.diag.share_fallback":
+    "Paylaşım açılamadı. Bunun yerine rapor kopyalandı.",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "Görünümü {value} yap",
+  "settings.theme.light": "Açık",
+  "settings.theme.light_desc": "Her zaman açık paleti kullan",
+  "settings.theme.dark": "Koyu",
+  "settings.theme.dark_desc": "Her zaman koyu paleti kullan",
   "settings.font.set_a11y": "Eş aralıklı yazı tipini {value} yap",
   "settings.font.system": "Sistem",
   "settings.font.system_desc":
@@ -2419,10 +2423,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "Bitirmek için Airhop'u yeniden aç",
   "settings.language.rtl_body":
     "{value} diline geçmek okuma yönünü değiştirir ve Airhop yönünü yalnızca başlarken değiştirebilir. Geçişi tamamlamak için kapat ve yeniden aç. Hiçbir şey kaybolmaz ve o ana kadar mesh'in bağlı kalır.",
-  "settings.theme.light": "Açık",
-  "settings.theme.light_desc": "Her zaman açık paleti kullan",
-  "settings.theme.dark": "Koyu",
-  "settings.theme.dark_desc": "Her zaman koyu paleti kullan",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "Çevrimiçi",
@@ -2676,6 +2676,16 @@ export const plurals: Plurals = {
     other: "{count} gün önce",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    one: "{label}, {count} okunmamış",
+    other: "{label}, {count} okunmamış",
+  },
+  "a11y.new_count": {
+    one: "{label}, {count} yeni",
+    other: "{label}, {count} yeni",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     one: "{count} tane daha göster",
@@ -2687,53 +2697,34 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    one: "{label}, {count} okunmamış",
-    other: "{label}, {count} okunmamış",
-  },
-  "a11y.new_count": {
-    one: "{label}, {count} yeni",
-    other: "{label}, {count} yeni",
-  },
   "chat.a11y.unread": {
     one: "{count} okunmamış",
     other: "{count} okunmamış",
   },
-  "chat.thread.length_left": {
-    one: "{count} kaldı",
-    other: "{count} kaldı",
+  "chat.presence.active": {
+    one: "{count} etkin",
+    other: "{count} etkin",
   },
-  "settings.general.retention_days": {
-    one: "{count} gün",
-    other: "{count} gün",
+  "chat.presence.nearby": {
+    one: "yakında {count}",
+    other: "yakında {count}",
   },
-  "chat.info.group_reach": {
-    one: "{count} üyeden {reachable} tanesine ulaşılabiliyor",
-    other: "{count} üyeden {reachable} tanesine ulaşılabiliyor",
+  "chat.presence.members": {
+    one: "{count} üye",
+    other: "{count} üye",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     one: "Özel grup  ·  {count} üye",
     other: "Özel grup  ·  {count} üye",
   },
-  "chat.select.count": {
-    one: "{count} seçildi",
-    other: "{count} seçildi",
-  },
-  "chat.select.forward": {
-    one: "{count} mesajı ilet",
-    other: "{count} mesajı ilet",
-  },
-  "chat.forward.too_many_public": {
-    one: "Herkese açık bir oda bir kişiden art arda yalnızca {count} mesaj gösterir, bu yüzden kalanı kaybolur. Bir seferde daha az ilet.",
-    other:
-      "Herkese açık bir oda bir kişiden art arda yalnızca {count} mesaj gösterir, bu yüzden kalanı kaybolur. Bir seferde daha az ilet.",
-  },
-  "chat.voice.live_speaking_count": {
-    one: "{count} kişi konuşuyor",
-    other: "{count} kişi konuşuyor",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    one: "{count} kaldı",
+    other: "{count} kaldı",
+  },
   "chat.thread.queued_more": {
     one: "Gönderilmeyi bekleyen {count} tane daha",
     other: "Gönderilmeyi bekleyen {count} tane daha",
@@ -2758,10 +2749,34 @@ export const plurals: Plurals = {
     one: "{count} yeni acil duyuru · Duyuruları aç",
     other: "{count} yeni acil duyuru · Duyuruları aç",
   },
+  "chat.select.count": {
+    one: "{count} seçildi",
+    other: "{count} seçildi",
+  },
+  "chat.select.forward": {
+    one: "{count} mesajı ilet",
+    other: "{count} mesajı ilet",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    one: "{count} üyeden {reachable} tanesine ulaşılabiliyor",
+    other: "{count} üyeden {reachable} tanesine ulaşılabiliyor",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    one: "{count} kişi konuşuyor",
+    other: "{count} kişi konuşuyor",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     one: "{count} ekle",
     other: "{count} ekle",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     one: "{count} saat içinde solar",
     other: "{count} saat içinde solar",
@@ -2782,38 +2797,46 @@ export const plurals: Plurals = {
     other: "{count} bildirimin tümünü temizle",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    one: "Herkese açık bir oda bir kişiden art arda yalnızca {count} mesaj gösterir, bu yüzden kalanı kaybolur. Bir seferde daha az ilet.",
+    other:
+      "Herkese açık bir oda bir kişiden art arda yalnızca {count} mesaj gösterir, bu yüzden kalanı kaybolur. Bir seferde daha az ilet.",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    one: "Mesh köprüsü açık · köprünün karşısında {count} kişi",
+    other: "Mesh köprüsü açık · köprünün karşısında {count} kişi",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     one: "menzilde {count} eş",
     other: "menzilde {count} eş",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     one: "{count} sıçrama uzakta",
     other: "{count} sıçrama uzakta",
   },
-  "chat.presence.active": {
-    one: "{count} etkin",
-    other: "{count} etkin",
-  },
-  "chat.presence.nearby": {
-    one: "yakında {count}",
-    other: "yakında {count}",
-  },
-  "chat.presence.members": {
-    one: "{count} üye",
-    other: "{count} üye",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    one: "Mesh köprüsü açık · köprünün karşısında {count} kişi",
-    other: "Mesh köprüsü açık · köprünün karşısında {count} kişi",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    one: "Ücretler en son {count} gün önce denetlendi. Bu darphane o zamandan beri ücretini artırdıysa gönderim biraz daha fazlaya mal olabilir.",
+    other:
+      "Ücretler en son {count} gün önce denetlendi. Bu darphane o zamandan beri ücretini artırdıysa gönderim biraz daha fazlaya mal olabilir.",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     one: "Bakiye {count} darphaneye bölünmüş. Tek bir yere taşı.",
     other: "Bakiye {count} darphaneye bölünmüş. Tek bir yere taşı.",
+  },
+  "wallet.mint.unconfirmed_count": {
+    one: "{count} onaylanmamış",
+    other: "{count} onaylanmamış",
   },
   "wallet.mint.remove_pending": {
     one: "{mint} üzerindeki {count} ödeme henüz sonuçlanmadı. Darphaneyi kaldırırsan bu ödemeden, hâlâ geri getirebileceği her şeyle birlikte vazgeçmiş olursun.",
@@ -2845,6 +2868,10 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    one: "{count} jeton zaten harcanmıştı ve kaldırıldı.",
+    other: "{count} jeton zaten harcanmıştı ve kaldırıldı.",
+  },
   "wallet.activity.show_more": {
     one: "{count} tane daha göster",
     other: "{count} tane daha göster",
@@ -2853,29 +2880,18 @@ export const plurals: Plurals = {
     one: "{count} ödeme daha göster",
     other: "{count} ödeme daha göster",
   },
-  "wallet.mint.unconfirmed_count": {
-    one: "{count} onaylanmamış",
-    other: "{count} onaylanmamış",
-  },
-  "wallet.send.stale_fee_note": {
-    one: "Ücretler en son {count} gün önce denetlendi. Bu darphane o zamandan beri ücretini artırdıysa gönderim biraz daha fazlaya mal olabilir.",
-    other:
-      "Ücretler en son {count} gün önce denetlendi. Bu darphane o zamandan beri ücretini artırdıysa gönderim biraz daha fazlaya mal olabilir.",
-  },
-  "wallet.spent_removed_detail": {
-    one: "{count} jeton zaten harcanmıştı ve kaldırıldı.",
-    other: "{count} jeton zaten harcanmıştı ve kaldırıldı.",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    one: "{count} telsiz bağlantısı açık",
-    other: "{count} telsiz bağlantısı açık",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     one: "{count} saniye",
     other: "{count} saniye",
   },
+  "settings.general.retention_days": {
+    one: "{count} gün",
+    other: "{count} gün",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     one: "{max} taneden {count} tanesi eklendi",
     other: "{max} taneden {count} tanesi eklendi",
@@ -2886,7 +2902,13 @@ export const plurals: Plurals = {
       "{count} aktarıcı ekleyebilirsin. Başka bir tane eklemek için birini kaldır.",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    one: "{count} telsiz bağlantısı açık",
+    other: "{count} telsiz bağlantısı açık",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     one: "{count} aktarım",
     other: "{count} aktarım",

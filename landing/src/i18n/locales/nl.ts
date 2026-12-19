@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Voettekst",
   "footer.tagline": "Privé mesh-communicatie",
-  "footer.credit": "© Gemaakt met {heart} door {author}",
   "footer.group.download": "Downloaden",
   "footer.group.resources": "Bronnen",
   "footer.group.social": "Sociaal",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Gebruiksvoorwaarden",
   "footer.link.privacy": "Privacybeleid",
   "footer.link.license": "Projectlicentie",
+  "footer.credit": "© Gemaakt met {heart} door {author}",
 
-  "settings.theme.group": "Kleurthema",
-  "settings.theme.light": "Licht thema",
-  "settings.theme.dark": "Donker thema",
   "settings.language.label": "Taal",
   "settings.language.suggestion": "Bekijk deze pagina in het Nederlands",
   "settings.language.dismiss": "Sluiten",
+  "settings.theme.group": "Kleurthema",
+  "settings.theme.light": "Licht thema",
+  "settings.theme.dark": "Donker thema",
 
   "home.hero.release": "Nieuwste versie",
   "home.hero.title": "Berichten die werken zonder internet.",
@@ -49,13 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "geen accounts",
   "home.hero.body.no_tracking": "geen tracking",
   "home.hero.download": "Download de app",
-  "home.hero.badges": "MIT-licentie · Gratis en opensource · Werkt met bitchat",
   "home.hero.group.mobile": "Mobiel",
   "home.hero.group.other": "Overig",
   "home.hero.option.zapstore": "Ondertekend op Nostr",
   "home.hero.option.apk": "Directe download",
   "home.hero.option.soon": "Binnenkort",
   "home.hero.option.relay": "Relaisnode",
+  "home.hero.badges": "MIT-licentie · Gratis en opensource · Werkt met bitchat",
 
   "home.about.eyebrow": "Wat is Airhop",
   "home.about.title": "De meeste apps hangen af van een centrale server.",
@@ -162,24 +162,24 @@ const strings: Strings = {
     "Alles wat een berichtenapp heeft, met nul infrastructuur erachter.",
   "home.features.messaging.dms.name": "Privé directe berichten",
   "home.features.messaging.dms.line": "End-to-end versleuteld, met afgifte- en leesbevestigingen.",
-  "home.features.messaging.location.name": "Locatiekanalen",
-  "home.features.messaging.location.line":
-    "Ruimtes gebonden aan een plek, van één blok tot een regio.",
   "home.features.messaging.groups.name": "Privékanalen en groepen",
   "home.features.messaging.groups.line":
     "Uitnodigingslinks voor een ruimte, of een ondertekende lijst van maximaal 64.",
+  "home.features.messaging.location.name": "Locatiekanalen",
+  "home.features.messaging.location.line":
+    "Ruimtes gebonden aan een plek, van één blok tot een regio.",
   "home.features.messaging.board.name": "Prikbord",
   "home.features.messaging.board.line": "Mededelingen die tot zeven dagen aan een gebied hangen.",
+  "home.features.messaging.files.name": "Foto's, video en bestanden",
+  "home.features.messaging.files.line": "Elk formaat, tot 1 MiB, zonder bereik nodig.",
+  "home.features.messaging.notes.name": "Spraakberichten",
+  "home.features.messaging.notes.line": "Opgenomen audio, sneller dan een route uittypen.",
   "home.features.messaging.voice.name": "Live spraak en video",
   "home.features.messaging.voice.line":
     "Houd de microfoon ingedrukt om te praten, of ga live met de camera, voor iedereen binnen bereik.",
   "home.features.messaging.ring.name": "Bellen",
   "home.features.messaging.ring.line":
     "Laat de telefoon van een contact in de buurt overgaan zodat die de berichten bekijkt.",
-  "home.features.messaging.notes.name": "Spraakberichten",
-  "home.features.messaging.notes.line": "Opgenomen audio, sneller dan een route uittypen.",
-  "home.features.messaging.files.name": "Foto's, video en bestanden",
-  "home.features.messaging.files.line": "Elk formaat, tot 1 MiB, zonder bereik nodig.",
   "home.features.messaging.forward.name": "Opslaan en doorsturen",
   "home.features.messaging.forward.line":
     "Verzegeld en meegedragen door een telefoon in de buurt tot het aankomt.",
@@ -207,15 +207,15 @@ const strings: Strings = {
   "home.features.networking.mesh.name": "Bluetooth-mesh",
   "home.features.networking.mesh.line":
     "Geen internet, geen router, op telefoons die mensen al hebben.",
-  "home.features.networking.lan.name": "Lokaal netwerk",
-  "home.features.networking.lan.line": "Gedeelde Wi-Fi of een hotspot, iPhone en Android samen.",
   "home.features.networking.hops.name": "Multi-hop doorgifte",
   "home.features.networking.hops.line": "Elke telefoon geeft berichten door, tot zeven hops.",
+  "home.features.networking.wifi.name": "Wi-Fi-sneltraject",
+  "home.features.networking.wifi.line": "Snellere overdracht tussen twee Androids of twee iPhones.",
+  "home.features.networking.lan.name": "Lokaal netwerk",
+  "home.features.networking.lan.line": "Gedeelde Wi-Fi of een hotspot, iPhone en Android samen.",
   "home.features.networking.bridge.name": "Mesh-brug",
   "home.features.networking.bridge.line":
     "Verbindt je openbare chat via internet met een groep buiten bereik.",
-  "home.features.networking.wifi.name": "Wi-Fi-sneltraject",
-  "home.features.networking.wifi.line": "Snellere overdracht tussen twee Androids of twee iPhones.",
   "home.features.networking.bitchat.name": "bitchat-compatibel",
   "home.features.networking.bitchat.line":
     "Beide apps sluiten zich zonder instellen aan op dezelfde mesh.",

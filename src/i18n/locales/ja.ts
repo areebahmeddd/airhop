@@ -222,6 +222,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "{name}を退出しますか。以後メッセージは届かず、履歴はこの端末から削除されます。",
   "chat.channels.more_options": "{name}のその他の操作",
+  "chat.channels.row_hint": "ダブルタップして長押しでその他の操作",
   "chat.channels.teleported_tag": "{level}  ·  テレポート中",
 
   // ---- Chats: direct message list ----
@@ -234,8 +235,6 @@ export const strings: Strings = {
     "会話が一覧から消え、そのメッセージも削除されます。連絡先は残るので、相手から新しくメッセージが来れば新しいチャットが始まります。",
   "chat.dm.in_range": "圏内",
   "chat.dm.row_hint": "ダブルタップして長押しでその他の操作",
-  "chat.channels.row_hint": "ダブルタップして長押しでその他の操作",
-  "chat.draft_preview": "下書き: {draft}",
   "chat.dm.none": "ダイレクトメッセージはありません",
   "chat.dm.none_desc":
     "メッシュタブでピアをタップすると、暗号化されたDMを始められます。",
@@ -243,8 +242,6 @@ export const strings: Strings = {
   "chat.group.info": "グループ情報",
   "chat.dm.pin": "チャットをピン留め",
   "chat.dm.unpin": "ピン留めを解除",
-  "chat.pin_limit": "ピン留めできるチャットは最大{max}件です",
-  "chat.pin_limit_body": "どれかの固定を外してください。",
   "chat.dm.mute": "チャットをミュート",
   "chat.dm.unmute": "ミュートを解除",
   "chat.dm.clear_body":
@@ -267,6 +264,7 @@ export const strings: Strings = {
   "chat.more": "その他",
   "chat.no_messages": "メッセージはまだありません",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "下書き: {draft}",
   "chat.presence.nearby_none": "近くに誰もいません",
   "chat.presence.active_none": "アクティブな人はいません",
   "chat.you": "あなた",
@@ -274,6 +272,8 @@ export const strings: Strings = {
   "chat.a11y.group": "グループ {name}",
   "chat.a11y.muted": "ミュート中",
   "chat.a11y.pinned": "ピン留め中",
+  "chat.pin_limit": "ピン留めできるチャットは最大{max}件です",
+  "chat.pin_limit_body": "どれかの固定を外してください。",
 
   // ---- Chats: start something new ----
   "chat.new.title": "新しく始める",
@@ -514,7 +514,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "最新のメッセージへ移動",
   "chat.thread.nostr_key": "Nostr公開鍵",
   "chat.thread.in_range": "圏内",
-  "chat.voice.not_recorded": "ボイスメモを録音できませんでした",
   "chat.thread.message": "メッセージ",
   "chat.thread.message_placeholder": "メッセージ…",
   "chat.thread.length_full": "メッセージが上限です",
@@ -607,9 +606,14 @@ export const strings: Strings = {
   "chat.info.sending": "送信中…",
   "chat.info.failed": "送信できませんでした",
   "chat.info.courier": "別の人が運んでいます",
+  "chat.info.courier_desc": "できる限り届けるようメッシュに委ねました",
   "chat.info.sent": "送信済み",
   "chat.info.queued": "送信待ち",
+  "chat.info.queued_desc": "相手への経路ができるまでこの端末で保持しています",
   "chat.info.waiting": "待機中…",
+  "chat.info.reclaimed": "回収済み",
+  "chat.info.reclaimed_desc":
+    "この支払いをウォレットに戻したため、配信されません",
   "chat.action.info": "メッセージの詳細",
   "chat.action.save_photos": "写真に保存",
   "chat.action.save_copy": "コピーを保存",
@@ -651,48 +655,6 @@ export const strings: Strings = {
   "chat.attach.live": "ライブ配信",
   "chat.attach.live_desc": "近くの人にカメラを配信",
   "chat.attach.title": "添付",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "位置情報を共有しました",
-  "chat.location.received_summary": "位置情報を共有しました",
-  "chat.location.title": "位置情報",
-  "chat.location.away": "{distance} {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "マップで開く",
-  "chat.location.no_forward": "位置情報は転送されません",
-  "chat.location.no_forward_body":
-    "位置情報は一人に向けて送られます。他の人にも渡したい場合は、自分の位置情報を送ってください。",
-  "chat.location.no_fix": "距離を見るには位置情報を許可してください",
-  "chat.location.send_title": "位置情報を送る",
-  "chat.location.send_body":
-    "{name}には今の場所という一点だけが見えます。更新され続けることはありません。",
-  "chat.location.send": "位置情報を送信",
-  "chat.location.finding": "位置情報を取得中…",
-  "chat.location.no_location": "位置情報を取得できませんでした",
-  "chat.location.no_location_body":
-    "位置情報へのアクセスを許可し、位置情報サービスがオンになっていることを確認してから、もう一度お試しください。",
-  "chat.location.not_delivered": "位置情報を送信できませんでした",
-  "chat.location.not_delivered_body":
-    "位置情報は今のものだからこそ意味があるので、あとで送るために保留はしません。{name}とつながったときにもう一度お試しください。",
-  "chat.location.direction.n": "北",
-  "chat.location.direction.ne": "北東",
-  "chat.location.direction.e": "東",
-  "chat.location.direction.se": "南東",
-  "chat.location.direction.s": "南",
-  "chat.location.direction.sw": "南西",
-  "chat.location.direction.w": "西",
-  "chat.location.direction.nw": "北西",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "呼び出し済み",
-  "chat.ring.received_summary": "呼び出しを受けました",
-  "chat.ring.alert.title": "{sender}が呼び出しています",
-  "chat.ring.alert.body": "メッセージを確認してください",
-  "chat.ring.alert.open": "開く",
-  "chat.ring.alert.snooze": "1時間スヌーズ",
-  "chat.ring.sent_snoozed": "呼び出し済み · スヌーズ中",
-  "chat.ring.sent_too_soon": "呼び出し済み · 早すぎます",
-  "chat.ring.sent_not_allowed": "呼び出し済み · 許可されていません",
   "chat.attach.send_anyway": "それでも送信",
   "chat.attach.bitchat_unopenable": "相手が開けないかもしれません",
   "chat.attach.bitchat_unopenable_body":
@@ -775,6 +737,48 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "位置チャンネルはインターネット経由で人に届き、写真、ファイル、ボイスメモはBluetoothを通るため、決して届きません。",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "位置情報を共有しました",
+  "chat.location.received_summary": "位置情報を共有しました",
+  "chat.location.title": "位置情報",
+  "chat.location.away": "{distance} {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "マップで開く",
+  "chat.location.no_forward": "位置情報は転送されません",
+  "chat.location.no_forward_body":
+    "位置情報は一人に向けて送られます。他の人にも渡したい場合は、自分の位置情報を送ってください。",
+  "chat.location.no_fix": "距離を見るには位置情報を許可してください",
+  "chat.location.send_title": "位置情報を送る",
+  "chat.location.send_body":
+    "{name}には今の場所という一点だけが見えます。更新され続けることはありません。",
+  "chat.location.send": "位置情報を送信",
+  "chat.location.finding": "位置情報を取得中…",
+  "chat.location.no_location": "位置情報を取得できませんでした",
+  "chat.location.no_location_body":
+    "位置情報へのアクセスを許可し、位置情報サービスがオンになっていることを確認してから、もう一度お試しください。",
+  "chat.location.not_delivered": "位置情報を送信できませんでした",
+  "chat.location.not_delivered_body":
+    "位置情報は今のものだからこそ意味があるので、あとで送るために保留はしません。{name}とつながったときにもう一度お試しください。",
+  "chat.location.direction.n": "北",
+  "chat.location.direction.ne": "北東",
+  "chat.location.direction.e": "東",
+  "chat.location.direction.se": "南東",
+  "chat.location.direction.s": "南",
+  "chat.location.direction.sw": "南西",
+  "chat.location.direction.w": "西",
+  "chat.location.direction.nw": "北西",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "呼び出し済み",
+  "chat.ring.received_summary": "呼び出しを受けました",
+  "chat.ring.alert.title": "{sender}が呼び出しています",
+  "chat.ring.alert.body": "メッセージを確認してください",
+  "chat.ring.alert.open": "開く",
+  "chat.ring.alert.snooze": "1時間スヌーズ",
+  "chat.ring.sent_snoozed": "呼び出し済み · スヌーズ中",
+  "chat.ring.sent_too_soon": "呼び出し済み · 早すぎます",
+  "chat.ring.sent_not_allowed": "呼び出し済み · 許可されていません",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "ここではボイスメモを使えません",
   "chat.voice.hold_live": "長押しでライブ通話",
@@ -786,6 +790,7 @@ export const strings: Strings = {
   "chat.voice.limit_reached": "2分の上限に達しました、離すと送信します",
   "chat.voice.limit_sent": "2分の上限に達し、メモを送信しました",
   "chat.voice.stop_send": "録音を止めて送信",
+  "chat.voice.not_recorded": "ボイスメモを録音できませんでした",
   "chat.video_note.hold": "長押ししてビデオメモを録画",
   "chat.video_note.a11y_toggle": "ダブルタップで録画を開始または停止します。",
   "chat.video_note.not_recorded": "ビデオメモを録画できませんでした",
@@ -867,11 +872,6 @@ export const strings: Strings = {
     "このトークンの中身はすべてすでにウォレットにあるため、何も追加されませんでした。",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc": "できる限り届けるようメッシュに委ねました",
-  "chat.info.queued_desc": "相手への経路ができるまでこの端末で保持しています",
-  "chat.info.reclaimed": "回収済み",
-  "chat.info.reclaimed_desc":
-    "この支払いをウォレットに戻したため、配信されません",
   "chat.info.about": "概要",
   "chat.info.group_desc":
     "プライベートグループです。メンバーだけが読めます。Bluetooth でもインターネットでも同じです。",
@@ -1960,67 +1960,13 @@ export const strings: Strings = {
   "settings.section.network": "ネットワークとリレー",
   "settings.section.network_desc":
     "インターネットへの切り替え、Nostrリレー、bitchatとの互換性",
+  "settings.section.storage": "ストレージとデータ",
+  "settings.section.storage_desc": "使用量とキャッシュ",
   "settings.section.permissions": "権限",
   "settings.section.permissions_desc":
     "Bluetooth、位置情報、通知、カメラ、マイク",
-  "settings.section.storage": "ストレージとデータ",
   "settings.section.diagnostics": "診断",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "通信経路",
-  "settings.group.internet": "インターネット",
-  "settings.group.nearby": "近く",
-  "settings.group.sync": "同期",
-  "settings.group.messages": "メッセージ",
-  "settings.group.local": "ローカル",
-  "settings.group.media": "メディア",
-  "settings.group.reset": "リセット",
-  "settings.group.always_on": "常時オン",
-  "settings.group.notifications": "通知",
-  "settings.group.lock": "アプリロック",
-  "settings.group.blocked": "ブロック中",
-  "settings.group.theme": "テーマ",
-  "settings.group.font": "フォント",
-  "settings.group.language": "言語",
   "settings.section.diagnostics_desc": "接続状況と近くの端末",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "Bluetooth接続",
-  "settings.diag.ble_links_desc": "この端末が直接つながっている端末",
-  "settings.diag.lan": "ローカルネットワーク",
-  "settings.diag.lan_desc": "同じWi-Fiにつながった端末同士",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "ルーターを使わない端末同士の通信",
-  "settings.diag.wifi_active": "動作中",
-  "settings.diag.wifi_unsupported": "この端末では対応していません",
-  "settings.diag.wifi_permission": "権限によりブロックされています",
-  "settings.diag.wifi_unavailable": "今は利用できません",
-  "settings.diag.wifi_unpaired": "ペアリングなし",
-  "settings.diag.wifi_unknown": "無線モジュールを待っています",
-  "settings.diag.relays": "Nostrリレー",
-  "settings.diag.relays_desc":
-    "位置チャンネルとインターネット経由の到達に使われます",
-  "settings.diag.connected": "接続済み",
-  "settings.diag.disconnected": "未接続",
-  "settings.diag.peer_direct": "直接リンク",
-  "settings.diag.peer_relayed": "別の端末を経由して受信",
-  "settings.diag.peer_relay_direct": "リレーノード · 直接リンク",
-  "settings.diag.peer_relay_relayed": "リレーノード · 別の端末を経由して受信",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "電波強度の値がありません",
-  "settings.diag.no_peers": "圏内に誰もいません",
-  "settings.diag.gcs_size": "フィルタのサイズ",
-  "settings.diag.gcs_size_desc": "電波に載せた最大の同期フィルタ",
-  "settings.diag.fpr": "誤検出率",
-  "settings.diag.fpr_desc": "手元にないパケットがあるとフィルタが言う頻度",
-  "settings.diag.footnote":
-    "ここでは何も変更できません。Airhopがbitchatとの互換性を保つため、これらの値は固定です。",
-  "settings.diag.share": "診断情報を共有",
-  "settings.diag.share_desc":
-    "不具合報告用の通信手段と設定の状態。メッセージ、名前、鍵は含まれません。",
-  "settings.diag.share_fallback":
-    "共有を開けませんでした。代わりにレポートをコピーしました。",
-  "settings.section.storage_desc": "使用量とキャッシュ",
   "settings.section.appearance": "外観",
   "settings.section.appearance_desc": "テーマ、フォント、言語",
   "settings.section.help": "ヘルプとフィードバック",
@@ -2029,6 +1975,23 @@ export const strings: Strings = {
   "settings.section.support_desc": "開発の継続を支える",
   "settings.section.about": "このアプリについて",
   "settings.section.about_desc": "バージョン、変更履歴、ソースコード",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "メッセージ",
+  "settings.group.media": "メディア",
+  "settings.group.reset": "リセット",
+  "settings.group.always_on": "常時オン",
+  "settings.group.lock": "アプリロック",
+  "settings.group.notifications": "通知",
+  "settings.group.blocked": "ブロック中",
+  "settings.group.internet": "インターネット",
+  "settings.group.local": "ローカル",
+  "settings.group.transports": "通信経路",
+  "settings.group.nearby": "近く",
+  "settings.group.sync": "同期",
+  "settings.group.theme": "テーマ",
+  "settings.group.font": "フォント",
+  "settings.group.language": "言語",
 
   // ---- Settings: general ----
   "settings.general.undo": "送信の取り消し",
@@ -2312,6 +2275,22 @@ export const strings: Strings = {
   "settings.conn.turn_on": "オンにする",
   "settings.conn.turn_off": "オフにする",
 
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "メッシュ通信量",
+  "settings.storage.storage_usage": "ストレージ使用量",
+  "settings.storage.storage_usage_desc":
+    "メッセージ、ecash、キャッシュした添付",
+  "settings.storage.session_usage": "今回の起動 · 送信{sent}、受信{received}",
+  "settings.storage.cache": "キャッシュ",
+  "settings.storage.cache_desc": "添付{size}",
+  "settings.storage.clear_cache": "添付のキャッシュを消去",
+  "settings.storage.clear": "消去",
+  "settings.storage.clear_title": "キャッシュしたメディアを消去しますか",
+  "settings.storage.clear_body":
+    "送ったものも受け取ったものも含め、写真、動画、ボイスメモ、ファイルがこの端末から削除されます。再ダウンロードはできません。吹き出しにその旨が表示され、送信者に送り直してもらうことはできます。メッセージとウォレットはそのままです。",
+  "settings.storage.cleared": "キャッシュを消去しました",
+  "settings.storage.freed": "{size}を解放しました。",
+
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "Bluetooth",
   "settings.permissions.bluetooth_desc":
@@ -2335,24 +2314,49 @@ export const strings: Strings = {
   "settings.permissions.open_settings": "システム設定を開いてこの権限を変更",
   "settings.permissions.system": "システム",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "メッシュ通信量",
-  "settings.storage.storage_usage": "ストレージ使用量",
-  "settings.storage.storage_usage_desc":
-    "メッセージ、ecash、キャッシュした添付",
-  "settings.storage.session_usage": "今回の起動 · 送信{sent}、受信{received}",
-  "settings.storage.cache": "キャッシュ",
-  "settings.storage.cache_desc": "添付{size}",
-  "settings.storage.clear_cache": "添付のキャッシュを消去",
-  "settings.storage.clear": "消去",
-  "settings.storage.clear_title": "キャッシュしたメディアを消去しますか",
-  "settings.storage.clear_body":
-    "送ったものも受け取ったものも含め、写真、動画、ボイスメモ、ファイルがこの端末から削除されます。再ダウンロードはできません。吹き出しにその旨が表示され、送信者に送り直してもらうことはできます。メッセージとウォレットはそのままです。",
-  "settings.storage.cleared": "キャッシュを消去しました",
-  "settings.storage.freed": "{size}を解放しました。",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "Bluetooth接続",
+  "settings.diag.ble_links_desc": "この端末が直接つながっている端末",
+  "settings.diag.lan": "ローカルネットワーク",
+  "settings.diag.lan_desc": "同じWi-Fiにつながった端末同士",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "ルーターを使わない端末同士の通信",
+  "settings.diag.wifi_active": "動作中",
+  "settings.diag.wifi_unsupported": "この端末では対応していません",
+  "settings.diag.wifi_permission": "権限によりブロックされています",
+  "settings.diag.wifi_unavailable": "今は利用できません",
+  "settings.diag.wifi_unpaired": "ペアリングなし",
+  "settings.diag.wifi_unknown": "無線モジュールを待っています",
+  "settings.diag.relays": "Nostrリレー",
+  "settings.diag.relays_desc":
+    "位置チャンネルとインターネット経由の到達に使われます",
+  "settings.diag.connected": "接続済み",
+  "settings.diag.disconnected": "未接続",
+  "settings.diag.peer_direct": "直接リンク",
+  "settings.diag.peer_relayed": "別の端末を経由して受信",
+  "settings.diag.peer_relay_direct": "リレーノード · 直接リンク",
+  "settings.diag.peer_relay_relayed": "リレーノード · 別の端末を経由して受信",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "電波強度の値がありません",
+  "settings.diag.no_peers": "圏内に誰もいません",
+  "settings.diag.gcs_size": "フィルタのサイズ",
+  "settings.diag.gcs_size_desc": "電波に載せた最大の同期フィルタ",
+  "settings.diag.fpr": "誤検出率",
+  "settings.diag.fpr_desc": "手元にないパケットがあるとフィルタが言う頻度",
+  "settings.diag.footnote":
+    "ここでは何も変更できません。Airhopがbitchatとの互換性を保つため、これらの値は固定です。",
+  "settings.diag.share": "診断情報を共有",
+  "settings.diag.share_desc":
+    "不具合報告用の通信手段と設定の状態。メッセージ、名前、鍵は含まれません。",
+  "settings.diag.share_fallback":
+    "共有を開けませんでした。代わりにレポートをコピーしました。",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "外観を{value}に設定",
+  "settings.theme.light": "ライト",
+  "settings.theme.light_desc": "常にライトの配色を使います",
+  "settings.theme.dark": "ダーク",
+  "settings.theme.dark_desc": "常にダークの配色を使います",
   "settings.font.set_a11y": "等幅フォントを{value}に設定",
   "settings.font.system": "システム",
   "settings.font.system_desc": "端末の既定の等幅フォントを使います",
@@ -2406,10 +2410,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "Airhopを開き直すと完了します",
   "settings.language.rtl_body":
     "{value}に切り替えると読む方向が変わりますが、Airhopが表示方向を変えられるのは起動時だけです。いったん閉じて開き直すと切り替えが完了します。失われるものはなく、それまでメッシュはつながったままです。",
-  "settings.theme.light": "ライト",
-  "settings.theme.light_desc": "常にライトの配色を使います",
-  "settings.theme.dark": "ダーク",
-  "settings.theme.dark_desc": "常にダークの配色を使います",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "オンライン",
@@ -2661,6 +2661,14 @@ export const plurals: Plurals = {
     other: "{count}日前",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    other: "{label}、未読{count}件",
+  },
+  "a11y.new_count": {
+    other: "{label}、新着{count}件",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     other: "他{count}件を表示",
@@ -2670,42 +2678,28 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    other: "{label}、未読{count}件",
-  },
-  "a11y.new_count": {
-    other: "{label}、新着{count}件",
-  },
   "chat.a11y.unread": {
     other: "未読{count}件",
   },
-  "chat.thread.length_left": {
-    other: "残り{count}",
+  "chat.presence.active": {
+    other: "{count}人がアクティブ",
   },
-  "settings.general.retention_days": {
-    other: "{count}日",
+  "chat.presence.nearby": {
+    other: "近くに{count}人",
   },
-  "chat.info.group_reach": {
-    other: "{count}人中{reachable}人がつながっています",
+  "chat.presence.members": {
+    other: "メンバー{count}人",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     other: "プライベートグループ  ·  {count}人",
   },
-  "chat.select.count": {
-    other: "{count}件を選択中",
-  },
-  "chat.select.forward": {
-    other: "{count}件のメッセージを転送",
-  },
-  "chat.forward.too_many_public": {
-    other:
-      "公開ルームでは同じ人からの連続したメッセージは{count}件までしか表示されないため、残りは失われます。一度に転送する数を減らしてください。",
-  },
-  "chat.voice.live_speaking_count": {
-    other: "{count}人が話しています",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    other: "残り{count}",
+  },
   "chat.thread.queued_more": {
     other: "他に{count}件が送信待ちです",
   },
@@ -2724,9 +2718,29 @@ export const plurals: Plurals = {
   "chat.board.urgent_many": {
     other: "新着の緊急のお知らせ{count}件 · お知らせを開く",
   },
+  "chat.select.count": {
+    other: "{count}件を選択中",
+  },
+  "chat.select.forward": {
+    other: "{count}件のメッセージを転送",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    other: "{count}人中{reachable}人がつながっています",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    other: "{count}人が話しています",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     other: "{count}人を追加",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     other: "あと{count}時間で消えます",
   },
@@ -2743,31 +2757,39 @@ export const plurals: Plurals = {
     other: "{count}件の通知をすべて消去",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    other:
+      "公開ルームでは同じ人からの連続したメッセージは{count}件までしか表示されないため、残りは失われます。一度に転送する数を減らしてください。",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    other: "メッシュブリッジがオン · ブリッジ越しに{count}人",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     other: "圏内に{count}台のピア",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     other: "{count}ホップ先",
   },
-  "chat.presence.active": {
-    other: "{count}人がアクティブ",
-  },
-  "chat.presence.nearby": {
-    other: "近くに{count}人",
-  },
-  "chat.presence.members": {
-    other: "メンバー{count}人",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    other: "メッシュブリッジがオン · ブリッジ越しに{count}人",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    other:
+      "手数料を最後に確認したのは{count}日前です。それ以降にこのミントが手数料を上げていた場合、送信費用が少し高くなることがあります。",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     other: "残高が{count}か所のミントに分かれています。1つにまとめてください。",
+  },
+  "wallet.mint.unconfirmed_count": {
+    other: "{count}件が未確認",
   },
   "wallet.mint.remove_pending": {
     other:
@@ -2794,30 +2816,25 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    other: "{count}枚のコインはすでに使用済みだったため削除しました。",
+  },
   "wallet.activity.show_more": {
     other: "他{count}件を表示",
   },
   "wallet.activity.show_more_a11y": {
     other: "他{count}件の支払いを表示",
   },
-  "wallet.mint.unconfirmed_count": {
-    other: "{count}件が未確認",
-  },
-  "wallet.send.stale_fee_note": {
-    other:
-      "手数料を最後に確認したのは{count}日前です。それ以降にこのミントが手数料を上げていた場合、送信費用が少し高くなることがあります。",
-  },
-  "wallet.spent_removed_detail": {
-    other: "{count}枚のコインはすでに使用済みだったため削除しました。",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    other: "無線リンク{count}本が開いています",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     other: "{count}秒",
   },
+  "settings.general.retention_days": {
+    other: "{count}日",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     other: "{max}件中{count}件を追加済み",
   },
@@ -2826,7 +2843,12 @@ export const plurals: Plurals = {
       "追加できるリレーは{count}件です。別のものを追加するには1つ削除してください。",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    other: "無線リンク{count}本が開いています",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     other: "{count}件の転送",
   },

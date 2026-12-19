@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Pie de página",
   "footer.tagline": "Comunicación mesh privada",
-  "footer.credit": "© Hecho con {heart} por {author}",
   "footer.group.download": "Descargar",
   "footer.group.resources": "Recursos",
   "footer.group.social": "Redes",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Términos del servicio",
   "footer.link.privacy": "Política de privacidad",
   "footer.link.license": "Licencia del proyecto",
+  "footer.credit": "© Hecho con {heart} por {author}",
 
-  "settings.theme.group": "Tema de color",
-  "settings.theme.light": "Tema claro",
-  "settings.theme.dark": "Tema oscuro",
   "settings.language.label": "Idioma",
   "settings.language.suggestion": "Ver esta página en español",
   "settings.language.dismiss": "Cerrar",
+  "settings.theme.group": "Tema de color",
+  "settings.theme.light": "Tema claro",
+  "settings.theme.dark": "Tema oscuro",
 
   "home.hero.release": "Última versión",
   "home.hero.title": "Mensajería que funciona sin internet.",
@@ -49,13 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "sin cuentas",
   "home.hero.body.no_tracking": "sin rastreo",
   "home.hero.download": "Descargar la app",
-  "home.hero.badges": "Licencia MIT · Libre y de código abierto · Compatible con bitchat",
   "home.hero.group.mobile": "Móvil",
   "home.hero.group.other": "Otros",
   "home.hero.option.zapstore": "Firmado en Nostr",
   "home.hero.option.apk": "Descarga directa",
   "home.hero.option.soon": "Próximamente",
   "home.hero.option.relay": "Nodo repetidor",
+  "home.hero.badges": "Licencia MIT · Libre y de código abierto · Compatible con bitchat",
 
   "home.about.eyebrow": "Qué es Airhop",
   "home.about.title": "Casi todas las apps dependen de un servidor central.",
@@ -162,25 +162,25 @@ const strings: Strings = {
   "home.features.messaging.dms.name": "Mensajes directos privados",
   "home.features.messaging.dms.line":
     "Cifrados de extremo a extremo, con confirmación de entrega y de lectura.",
-  "home.features.messaging.location.name": "Canales por ubicación",
-  "home.features.messaging.location.line":
-    "Salas ligadas a un lugar, desde una manzana hasta una región.",
   "home.features.messaging.groups.name": "Canales y grupos privados",
   "home.features.messaging.groups.line":
     "Enlaces de invitación para una sala, o una lista firmada de hasta 64.",
+  "home.features.messaging.location.name": "Canales por ubicación",
+  "home.features.messaging.location.line":
+    "Salas ligadas a un lugar, desde una manzana hasta una región.",
   "home.features.messaging.board.name": "Tablón de anuncios",
   "home.features.messaging.board.line":
     "Avisos fijados a una zona durante un máximo de siete días.",
+  "home.features.messaging.files.name": "Fotos, vídeo y archivos",
+  "home.features.messaging.files.line": "Cualquier formato, hasta 1 MiB, sin necesidad de señal.",
+  "home.features.messaging.notes.name": "Notas de voz",
+  "home.features.messaging.notes.line": "Audio grabado, más rápido que escribir indicaciones.",
   "home.features.messaging.voice.name": "Voz y vídeo en directo",
   "home.features.messaging.voice.line":
     "Mantén pulsado el micro para hablar, o emite en directo con la cámara, a quien esté al alcance.",
   "home.features.messaging.ring.name": "Llamar",
   "home.features.messaging.ring.line":
     "Haz sonar el teléfono de un contacto cercano para que revise sus mensajes.",
-  "home.features.messaging.notes.name": "Notas de voz",
-  "home.features.messaging.notes.line": "Audio grabado, más rápido que escribir indicaciones.",
-  "home.features.messaging.files.name": "Fotos, vídeo y archivos",
-  "home.features.messaging.files.line": "Cualquier formato, hasta 1 MiB, sin necesidad de señal.",
   "home.features.messaging.forward.name": "Almacenar y reenviar",
   "home.features.messaging.forward.line":
     "Sellado y transportado por un teléfono cercano hasta que llega a su destino.",
@@ -208,17 +208,17 @@ const strings: Strings = {
   "home.features.networking.mesh.name": "Red mesh por Bluetooth",
   "home.features.networking.mesh.line":
     "Sin internet, sin router, en teléfonos que la gente ya tiene.",
-  "home.features.networking.lan.name": "Red local",
-  "home.features.networking.lan.line":
-    "Wi-Fi compartido o un punto de acceso, iPhone y Android juntos.",
   "home.features.networking.hops.name": "Retransmisión multisalto",
   "home.features.networking.hops.line": "Cada teléfono reenvía los mensajes, hasta siete saltos.",
-  "home.features.networking.bridge.name": "Puente mesh",
-  "home.features.networking.bridge.line":
-    "Conecta tu chat público con un grupo fuera de alcance a través de internet.",
   "home.features.networking.wifi.name": "Vía rápida Wi-Fi",
   "home.features.networking.wifi.line":
     "Transferencias más rápidas entre dos Android o dos iPhone.",
+  "home.features.networking.lan.name": "Red local",
+  "home.features.networking.lan.line":
+    "Wi-Fi compartido o un punto de acceso, iPhone y Android juntos.",
+  "home.features.networking.bridge.name": "Puente mesh",
+  "home.features.networking.bridge.line":
+    "Conecta tu chat público con un grupo fuera de alcance a través de internet.",
   "home.features.networking.bitchat.name": "Compatible con bitchat",
   "home.features.networking.bitchat.line":
     "Ambas apps se unen a la misma red mesh sin configurar nada.",

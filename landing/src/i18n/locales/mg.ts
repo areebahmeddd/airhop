@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Faran'ny pejy",
   "footer.tagline": "Fifandraisana manokana amin'ny harato",
-  "footer.credit": "© Namboarin'i {author} tamin'ny {heart}",
   "footer.group.download": "Alaivo",
   "footer.group.resources": "Loharano",
   "footer.group.social": "Sosialy",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Fepetra fampiasana",
   "footer.link.privacy": "Politikan'ny fiainana manokana",
   "footer.link.license": "Fahazoan-dalan'ny tetikasa",
+  "footer.credit": "© Namboarin'i {author} tamin'ny {heart}",
 
-  "settings.theme.group": "Lokon'ny endrika",
-  "settings.theme.light": "Endrika mazava",
-  "settings.theme.dark": "Endrika maizina",
   "settings.language.label": "Fiteny",
   "settings.language.suggestion": "Jereo amin'ny teny malagasy ity pejy ity",
   "settings.language.dismiss": "Esory",
+  "settings.theme.group": "Lokon'ny endrika",
+  "settings.theme.light": "Endrika mazava",
+  "settings.theme.dark": "Endrika maizina",
 
   "home.hero.release": "Famoahana farany",
   "home.hero.title": "Hafatra mandeha tsy misy Internet.",
@@ -49,14 +49,14 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "tsy misy kaonty",
   "home.hero.body.no_tracking": "tsy misy fanarahan-dia",
   "home.hero.download": "Alaivo ny rindranasa",
-  "home.hero.badges":
-    "Fahazoan-dalana MIT · Maimaim-poana sy misokatra · Mifanaraka amin'ny bitchat",
   "home.hero.group.mobile": "Finday",
   "home.hero.group.other": "Hafa",
   "home.hero.option.zapstore": "Voasonia amin'ny Nostr",
   "home.hero.option.apk": "Fakana mivantana",
   "home.hero.option.soon": "Ho avy tsy ho ela",
   "home.hero.option.relay": "Fitaovana mpampita",
+  "home.hero.badges":
+    "Fahazoan-dalana MIT · Maimaim-poana sy misokatra · Mifanaraka amin'ny bitchat",
 
   "home.about.eyebrow": "Inona ny Airhop",
   "home.about.title": "Ny ankamaroan'ny rindranasa dia miankina amin'ny mpizara afovoany.",
@@ -164,25 +164,25 @@ const strings: Strings = {
   "home.features.messaging.dms.name": "Hafatra mivantana manokana",
   "home.features.messaging.dms.line":
     "Voafono tanteraka, miaraka amin'ny fanamarinana fanaterana sy famakiana.",
-  "home.features.messaging.location.name": "Fantsonan-toerana",
-  "home.features.messaging.location.line":
-    "Efi-trano mifamatotra amin'ny toerana, hatramin'ny bloka ka hatramin'ny faritra.",
   "home.features.messaging.groups.name": "Fantsona sy vondrona manokana",
   "home.features.messaging.groups.line":
     "Rohy fanasana ho an'ny efitrano, na lisitra voasonia hatramin'ny 64.",
+  "home.features.messaging.location.name": "Fantsonan-toerana",
+  "home.features.messaging.location.line":
+    "Efi-trano mifamatotra amin'ny toerana, hatramin'ny bloka ka hatramin'ny faritra.",
   "home.features.messaging.board.name": "Takelaka filazana",
   "home.features.messaging.board.line": "Filazana mipetaka amin'ny faritra hatramin'ny fito andro.",
+  "home.features.messaging.files.name": "Sary, horonan-tsary ary rakitra",
+  "home.features.messaging.files.line": "Endrika rehetra, hatramin'ny 1 MiB, tsy mila famantarana.",
+  "home.features.messaging.notes.name": "Naoty feo",
+  "home.features.messaging.notes.line":
+    "Feo voarakitra, haingana kokoa noho ny manoratra toromarika.",
   "home.features.messaging.voice.name": "Feo sy horonan-tsary mivantana",
   "home.features.messaging.voice.line":
     "Tazony ny mikrô hiresahana, na mandefasa mivantana amin'ny fakantsary, ho an'izay ao anatin'ny fetra.",
   "home.features.messaging.ring.name": "Antsoy",
   "home.features.messaging.ring.line":
     "Ampanenoy ny findain'ny fifandraisana akaiky mba hijereny ny hafany.",
-  "home.features.messaging.notes.name": "Naoty feo",
-  "home.features.messaging.notes.line":
-    "Feo voarakitra, haingana kokoa noho ny manoratra toromarika.",
-  "home.features.messaging.files.name": "Sary, horonan-tsary ary rakitra",
-  "home.features.messaging.files.line": "Endrika rehetra, hatramin'ny 1 MiB, tsy mila famantarana.",
   "home.features.messaging.forward.name": "Tehirizo ary ampitao",
   "home.features.messaging.forward.line":
     "Voaisy tombo-kase ary entin'ny findy akaiky mandra-pahatongany aminy.",
@@ -211,17 +211,17 @@ const strings: Strings = {
   "home.features.networking.mesh.name": "Harato Bluetooth",
   "home.features.networking.mesh.line":
     "Tsy misy Internet, tsy misy router, amin'ny findy efa ananan'ny olona.",
-  "home.features.networking.lan.name": "Tambajotra eo an-toerana",
-  "home.features.networking.lan.line": "Wi-Fi iombonana na hotspot, iPhone sy Android miaraka.",
   "home.features.networking.hops.name": "Fampitana an-dingana maro",
   "home.features.networking.hops.line":
     "Mampita ny hafatra ny findy tsirairay, hatramin'ny dingana fito.",
-  "home.features.networking.bridge.name": "Tetezan'ny harato",
-  "home.features.networking.bridge.line":
-    "Mampifandray ny resakao ho an'ny daholobe amin'ny vondrona lavitra ny fetra, amin'ny alalan'ny aterineto.",
   "home.features.networking.wifi.name": "Lalana haingana Wi-Fi",
   "home.features.networking.wifi.line":
     "Famindrana haingana kokoa eo amin'ny Android roa na iPhone roa.",
+  "home.features.networking.lan.name": "Tambajotra eo an-toerana",
+  "home.features.networking.lan.line": "Wi-Fi iombonana na hotspot, iPhone sy Android miaraka.",
+  "home.features.networking.bridge.name": "Tetezan'ny harato",
+  "home.features.networking.bridge.line":
+    "Mampifandray ny resakao ho an'ny daholobe amin'ny vondrona lavitra ny fetra, amin'ny alalan'ny aterineto.",
   "home.features.networking.bitchat.name": "Mifanaraka amin'ny bitchat",
   "home.features.networking.bitchat.line":
     "Miditra amin'ny harato iray ny rindranasa roa tsy mila fandrindrana.",

@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "ქვედა ნაწილი",
   "footer.tagline": "პირადი მეშ-კომუნიკაცია",
-  "footer.credit": "© შექმნა {author}-მა {heart}-ით",
   "footer.group.download": "ჩამოტვირთვა",
   "footer.group.resources": "რესურსები",
   "footer.group.social": "სოციალური",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "მომსახურების პირობები",
   "footer.link.privacy": "კონფიდენციალურობის პოლიტიკა",
   "footer.link.license": "პროექტის ლიცენზია",
+  "footer.credit": "© შექმნა {author}-მა {heart}-ით",
 
-  "settings.theme.group": "ფერის თემა",
-  "settings.theme.light": "ღია თემა",
-  "settings.theme.dark": "მუქი თემა",
   "settings.language.label": "ენა",
   "settings.language.suggestion": "იხილეთ ეს გვერდი ქართულად",
   "settings.language.dismiss": "დახურვა",
+  "settings.theme.group": "ფერის თემა",
+  "settings.theme.light": "ღია თემა",
+  "settings.theme.dark": "მუქი თემა",
 
   "home.hero.release": "უახლესი გამოშვება",
   "home.hero.title": "შეტყობინებები, რომლებიც ინტერნეტის გარეშე მუშაობს.",
@@ -49,13 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "ანგარიშების გარეშე",
   "home.hero.body.no_tracking": "თვალყურის დევნების გარეშე",
   "home.hero.download": "აპლიკაციის ჩამოტვირთვა",
-  "home.hero.badges": "MIT ლიცენზია · უფასო და ღია კოდით · მუშაობს bitchat-თან",
   "home.hero.group.mobile": "მობილური",
   "home.hero.group.other": "სხვა",
   "home.hero.option.zapstore": "ხელმოწერილია Nostr-ზე",
   "home.hero.option.apk": "პირდაპირი ჩამოტვირთვა",
   "home.hero.option.soon": "მალე",
   "home.hero.option.relay": "სარელეო კვანძი",
+  "home.hero.badges": "MIT ლიცენზია · უფასო და ღია კოდით · მუშაობს bitchat-თან",
 
   "home.about.eyebrow": "რა არის Airhop",
   "home.about.title": "აპლიკაციების უმეტესობა ცენტრალურ სერვერზეა დამოკიდებული.",
@@ -162,23 +162,23 @@ const strings: Strings = {
   "home.features.messaging.dms.name": "პირადი შეტყობინებები",
   "home.features.messaging.dms.line":
     "ბოლოდან ბოლომდე დაშიფრული, მიწოდებისა და წაკითხვის დადასტურებით.",
-  "home.features.messaging.location.name": "მდებარეობის არხები",
-  "home.features.messaging.location.line": "ადგილთან მიბმული ოთახები, ერთი კვარტლიდან რეგიონამდე.",
   "home.features.messaging.groups.name": "პირადი არხები და ჯგუფები",
   "home.features.messaging.groups.line":
     "მოსაწვევი ბმულები ოთახისთვის, ან ხელმოწერილი სია 64 კაცამდე.",
+  "home.features.messaging.location.name": "მდებარეობის არხები",
+  "home.features.messaging.location.line": "ადგილთან მიბმული ოთახები, ერთი კვარტლიდან რეგიონამდე.",
   "home.features.messaging.board.name": "საინფორმაციო დაფა",
   "home.features.messaging.board.line": "ზონაზე მიმაგრებული განცხადებები შვიდ დღემდე.",
+  "home.features.messaging.files.name": "ფოტოები, ვიდეო და ფაილები",
+  "home.features.messaging.files.line": "ნებისმიერი ფორმატი, 1 MiB-მდე, კავშირის გარეშე.",
+  "home.features.messaging.notes.name": "ხმოვანი ჩანაწერები",
+  "home.features.messaging.notes.line": "ჩაწერილი აუდიო, მიმართულებების აკრეფაზე სწრაფი.",
   "home.features.messaging.voice.name": "ცოცხალი ხმა და ვიდეო",
   "home.features.messaging.voice.line":
     "დააჭირეთ მიკროფონს და ილაპარაკეთ, ან გადაეცით პირდაპირ კამერით, ყველას, ვინც მიწვდომაშია.",
   "home.features.messaging.ring.name": "დარეკვა",
   "home.features.messaging.ring.line":
     "დაარეკინეთ ახლომდებარე კონტაქტის ტელეფონი, რომ შეტყობინებები შეამოწმოს.",
-  "home.features.messaging.notes.name": "ხმოვანი ჩანაწერები",
-  "home.features.messaging.notes.line": "ჩაწერილი აუდიო, მიმართულებების აკრეფაზე სწრაფი.",
-  "home.features.messaging.files.name": "ფოტოები, ვიდეო და ფაილები",
-  "home.features.messaging.files.line": "ნებისმიერი ფორმატი, 1 MiB-მდე, კავშირის გარეშე.",
   "home.features.messaging.forward.name": "შენახვა და გადაცემა",
   "home.features.messaging.forward.line":
     "დალუქული და ახლომდებარე ტელეფონით ტარებული, სანამ მათ არ მიაღწევს.",
@@ -206,16 +206,16 @@ const strings: Strings = {
   "home.features.networking.mesh.name": "ბლუთუზ-მეში",
   "home.features.networking.mesh.line":
     "არც ინტერნეტი, არც როუტერი, იმ ტელეფონებზე, რომლებიც ხალხს უკვე აქვს.",
-  "home.features.networking.lan.name": "ლოკალური ქსელი",
-  "home.features.networking.lan.line": "საერთო Wi-Fi ან ჰოტსპოტი, iPhone და Android ერთად.",
   "home.features.networking.hops.name": "მრავალსაფეხურიანი რელე",
   "home.features.networking.hops.line":
     "ყოველი ტელეფონი შეტყობინებებს გადასცემს, შვიდ საფეხურამდე.",
+  "home.features.networking.wifi.name": "Wi-Fi-ის სწრაფი გზა",
+  "home.features.networking.wifi.line": "უფრო სწრაფი გადაცემა ორ Android-ს ან ორ iPhone-ს შორის.",
+  "home.features.networking.lan.name": "ლოკალური ქსელი",
+  "home.features.networking.lan.line": "საერთო Wi-Fi ან ჰოტსპოტი, iPhone და Android ერთად.",
   "home.features.networking.bridge.name": "მეშ-ხიდი",
   "home.features.networking.bridge.line":
     "აკავშირებს თქვენს საჯარო მიმოწერას მიწვდომის მიღმა მყოფ ჯგუფთან ინტერნეტით.",
-  "home.features.networking.wifi.name": "Wi-Fi-ის სწრაფი გზა",
-  "home.features.networking.wifi.line": "უფრო სწრაფი გადაცემა ორ Android-ს ან ორ iPhone-ს შორის.",
   "home.features.networking.bitchat.name": "bitchat-თან თავსებადი",
   "home.features.networking.bitchat.line":
     "ორივე აპლიკაცია იმავე მეშს უერთდება კონფიგურაციის გარეშე.",

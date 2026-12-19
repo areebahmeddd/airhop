@@ -217,6 +217,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "{name} မှ ထွက်မလား? ၎င်း၏မက်ဆေ့ဂျ်များ ရရှိတော့မည် မဟုတ်ဘဲ မှတ်တမ်းကိုလည်း ဤစက်မှ ဖယ်ရှားပါမည်။",
   "chat.channels.more_options": "{name} အတွက် ထပ်မံရွေးချယ်စရာများ",
+  "chat.channels.row_hint": "ထပ်မံရွေးချယ်စရာများအတွက် နှစ်ချက်နှိပ်ပြီး ဖိထားပါ",
   "chat.channels.teleported_tag": "{level}  ·  အဝေးမှ",
 
   // ---- Chats: direct message list ----
@@ -229,8 +230,6 @@ export const strings: Strings = {
     "ဤသည်က စကားပြောကို သင့်စာရင်းမှ ဖယ်ရှားပြီး ၎င်း၏မက်ဆေ့ဂျ်များကို ဖျက်ပါသည်။ အဆက်အသွယ်မှာ ကျန်နေပြီး ၎င်းတို့ထံမှ မက်ဆေ့ဂျ်အသစ်တစ်ခုက စကားပြောအသစ်တစ်ခု စတင်ပါလိမ့်မည်။",
   "chat.dm.in_range": "အကွာအဝေးအတွင်း",
   "chat.dm.row_hint": "ထပ်မံရွေးချယ်စရာများအတွက် နှစ်ချက်နှိပ်ပြီး ဖိထားပါ",
-  "chat.channels.row_hint": "ထပ်မံရွေးချယ်စရာများအတွက် နှစ်ချက်နှိပ်ပြီး ဖိထားပါ",
-  "chat.draft_preview": "မူကြမ်း: {draft}",
   "chat.dm.none": "တိုက်ရိုက်မက်ဆေ့ဂျ် မရှိပါ",
   "chat.dm.none_desc":
     "စာဝှက်ထားသော တိုက်ရိုက်မက်ဆေ့ဂျ် စတင်ရန် မက်ရှ်တဘ်သို့သွား၍ လုပ်ဖော်ကိုင်ဖက်တစ်ဦးကို နှိပ်ပါ။",
@@ -238,8 +237,6 @@ export const strings: Strings = {
   "chat.group.info": "အဖွဲ့ အချက်အလက်",
   "chat.dm.pin": "စကားပြော ပင်ထိုးပါ",
   "chat.dm.unpin": "စကားပြော ပင်ဖြုတ်ပါ",
-  "chat.pin_limit": "စကားပြော အများဆုံး {max} ခု ပင်ထိုးနိုင်သည်",
-  "chat.pin_limit_body": "နေရာရရန် တစ်ခုကို ပင်ဖြုတ်ပါ။",
   "chat.dm.mute": "စကားပြော အသံပိတ်ပါ",
   "chat.dm.unmute": "စကားပြော အသံဖွင့်ပါ",
   "chat.dm.clear_body": "{name} နှင့် မက်ဆေ့ဂျ်အားလုံးကို ဖျက်မလား? ဤအရာကို ပြန်ပြင်၍ မရပါ။",
@@ -261,6 +258,7 @@ export const strings: Strings = {
   "chat.more": "ထပ်မံ",
   "chat.no_messages": "မက်ဆေ့ဂျ် မရှိသေးပါ",
   "chat.sender_preview": "{sender} — {preview}",
+  "chat.draft_preview": "မူကြမ်း: {draft}",
   "chat.presence.nearby_none": "အနီးအနားတွင် မည်သူမျှ မရှိ",
   "chat.presence.active_none": "လှုပ်ရှားနေသူ မရှိ",
   "chat.you": "သင်",
@@ -268,6 +266,8 @@ export const strings: Strings = {
   "chat.a11y.group": "အဖွဲ့ {name}",
   "chat.a11y.muted": "အသံပိတ်ထားသည်",
   "chat.a11y.pinned": "ပင်ထိုးထားသည်",
+  "chat.pin_limit": "စကားပြော အများဆုံး {max} ခု ပင်ထိုးနိုင်သည်",
+  "chat.pin_limit_body": "နေရာရရန် တစ်ခုကို ပင်ဖြုတ်ပါ။",
 
   // ---- Chats: start something new ----
   "chat.new.title": "အသစ်တစ်ခု စတင်ပါ",
@@ -499,7 +499,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "နောက်ဆုံးမက်ဆေ့ဂျ်သို့ ခုန်ပါ",
   "chat.thread.nostr_key": "Nostr အများသုံးသော့",
   "chat.thread.in_range": "အကွာအဝေးအတွင်း",
-  "chat.voice.not_recorded": "အသံမှတ်စု အသံမဖမ်းခဲ့ပါ",
   "chat.thread.message": "မက်ဆေ့ဂျ်",
   "chat.thread.message_placeholder": "မက်ဆေ့ဂျ်…",
   "chat.thread.length_full": "မက်ဆေ့ဂျ် ပြည့်နေပါပြီ",
@@ -587,9 +586,13 @@ export const strings: Strings = {
   "chat.info.sending": "ပို့နေသည်…",
   "chat.info.failed": "ပို့၍ မရပါ",
   "chat.info.courier": "မိတ်ဆွေတစ်ဦးက သယ်ဆောင်ပေးသည်",
+  "chat.info.courier_desc": "အတတ်နိုင်ဆုံး ပို့ဆောင်ရန် မက်ရှ်ထံ အပ်နှံထားသည်",
   "chat.info.sent": "ပို့ပြီး",
   "chat.info.queued": "ပို့ရန် စောင့်နေသည်",
+  "chat.info.queued_desc": "၎င်းတို့ထံ လမ်းကြောင်းရရှိသည်အထိ ဤဖုန်းပေါ်တွင် ထိန်းထားသည်",
   "chat.info.waiting": "စောင့်နေသည်…",
+  "chat.info.reclaimed": "ပြန်ယူပြီး",
+  "chat.info.reclaimed_desc": "ဤငွေပေးချေမှုကို သင့်ပိုက်ဆံအိတ်သို့ ပြန်ယူထားသဖြင့် ပို့ဆောင်မည် မဟုတ်ပါ",
   "chat.action.info": "မက်ဆေ့ဂျ် အချက်အလက်",
   "chat.action.save_photos": "ဓာတ်ပုံများသို့ သိမ်းပါ",
   "chat.action.save_copy": "မိတ္တူတစ်ခု သိမ်းပါ",
@@ -631,48 +634,6 @@ export const strings: Strings = {
   "chat.attach.live": "တိုက်ရိုက်ထုတ်လွှင့်ရန်",
   "chat.attach.live_desc": "အနီးရှိလူများထံ သင့်ကင်မရာကို တိုက်ရိုက်လွှင့်ပါ",
   "chat.attach.title": "ပူးတွဲပါ",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "တည်နေရာ မျှဝေခဲ့သည်",
-  "chat.location.received_summary": "၎င်းတို့၏ တည်နေရာကို မျှဝေခဲ့သည်",
-  "chat.location.title": "တည်နေရာ",
-  "chat.location.away": "{distance} {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "မြေပုံ အက်ပ်တွင် ဖွင့်ပါ",
-  "chat.location.no_forward": "တည်နေရာများကို ထပ်ဆင့်မပို့ပါ",
-  "chat.location.no_forward_body":
-    "တည်နေရာကို လူတစ်ဦးထံသာ ပို့သည်။ အခြားသူတစ်ဦး ရစေလိုပါက ယင်းအစား သင့်ကိုယ်ပိုင်တည်နေရာကို မျှဝေပါ။",
-  "chat.location.no_fix": "ဤနေရာ မည်မျှဝေးသည်ကို ကြည့်ရန် တည်နေရာကို ခွင့်ပြုပါ",
-  "chat.location.send_title": "သင့်တည်နေရာ ပို့ပါ",
-  "chat.location.send_body":
-    "{name} သည် အမှတ်တစ်ခုသာ မြင်ရမည် — သင် ယခုရှိသည့်နေရာ။ ဆက်တိုက် အပ်ဒိတ်မလုပ်ပါ။",
-  "chat.location.send": "တည်နေရာ ပို့ပါ",
-  "chat.location.finding": "သင့်တည်နေရာကို ရှာနေသည်…",
-  "chat.location.no_location": "သင့်တည်နေရာကို မရရှိနိုင်ပါ",
-  "chat.location.no_location_body":
-    "တည်နေရာအသုံးပြုခွင့်ကို ခွင့်ပြုပြီး တည်နေရာဝန်ဆောင်မှုများ ဖွင့်ထားကြောင်း စစ်ဆေးပါ၊ ထို့နောက် ထပ်စမ်းကြည့်ပါ။",
-  "chat.location.not_delivered": "သင့်တည်နေရာကို မပို့နိုင်ခဲ့ပါ",
-  "chat.location.not_delivered_body":
-    "တည်နေရာသည် လက်ရှိဖြစ်နေမှသာ ပို့ထိုက်သဖြင့် နောက်မှပို့ရန် တန်းစီမထားပါ။ {name} ကို ဆက်သွယ်နိုင်သည့်အခါ ထပ်စမ်းကြည့်ပါ။",
-  "chat.location.direction.n": "မြောက်",
-  "chat.location.direction.ne": "အရှေ့မြောက်",
-  "chat.location.direction.e": "အရှေ့",
-  "chat.location.direction.se": "အရှေ့တောင်",
-  "chat.location.direction.s": "တောင်",
-  "chat.location.direction.sw": "အနောက်တောင်",
-  "chat.location.direction.w": "အနောက်",
-  "chat.location.direction.nw": "အနောက်မြောက်",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "ဖုန်းမြည်ပြီး",
-  "chat.ring.received_summary": "သင့်ကို ဖုန်းမြည်ခဲ့သည်",
-  "chat.ring.alert.title": "{sender} က သင့်ကို ဖုန်းမြည်နေသည်",
-  "chat.ring.alert.body": "သင့်စာများကို စစ်ဆေးပါ",
-  "chat.ring.alert.open": "ဖွင့်ရန်",
-  "chat.ring.alert.snooze": "1 နာရီ ဆိုင်းငံ့ရန်",
-  "chat.ring.sent_snoozed": "ဖုန်းမြည်ပြီး · ရွှေ့ဆိုင်းထား",
-  "chat.ring.sent_too_soon": "ဖုန်းမြည်ပြီး · အလွန်စောသည်",
-  "chat.ring.sent_not_allowed": "ဖုန်းမြည်ပြီး · ခွင့်မပြု",
   "chat.attach.send_anyway": "မည်သို့ပင်ဖြစ်စေ ပို့ပါ",
   "chat.attach.bitchat_unopenable": "၎င်းတို့ ဤအရာကို မဖွင့်နိုင်ဘဲ ဖြစ်နိုင်သည်",
   "chat.attach.bitchat_unopenable_body":
@@ -747,6 +708,48 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "တည်နေရာချန်နယ်သည် အင်တာနက်မှတစ်ဆင့် လူများထံ ရောက်ရှိပြီး ဓာတ်ပုံ၊ ဖိုင်နှင့် အသံမှတ်စုများမှာ ဘလူးတုသ်မှ သွားလာသဖြင့် ဘယ်တော့မှ ရောက်မည်မဟုတ်ပါ။",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "တည်နေရာ မျှဝေခဲ့သည်",
+  "chat.location.received_summary": "၎င်းတို့၏ တည်နေရာကို မျှဝေခဲ့သည်",
+  "chat.location.title": "တည်နေရာ",
+  "chat.location.away": "{distance} {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "မြေပုံ အက်ပ်တွင် ဖွင့်ပါ",
+  "chat.location.no_forward": "တည်နေရာများကို ထပ်ဆင့်မပို့ပါ",
+  "chat.location.no_forward_body":
+    "တည်နေရာကို လူတစ်ဦးထံသာ ပို့သည်။ အခြားသူတစ်ဦး ရစေလိုပါက ယင်းအစား သင့်ကိုယ်ပိုင်တည်နေရာကို မျှဝေပါ။",
+  "chat.location.no_fix": "ဤနေရာ မည်မျှဝေးသည်ကို ကြည့်ရန် တည်နေရာကို ခွင့်ပြုပါ",
+  "chat.location.send_title": "သင့်တည်နေရာ ပို့ပါ",
+  "chat.location.send_body":
+    "{name} သည် အမှတ်တစ်ခုသာ မြင်ရမည် — သင် ယခုရှိသည့်နေရာ။ ဆက်တိုက် အပ်ဒိတ်မလုပ်ပါ။",
+  "chat.location.send": "တည်နေရာ ပို့ပါ",
+  "chat.location.finding": "သင့်တည်နေရာကို ရှာနေသည်…",
+  "chat.location.no_location": "သင့်တည်နေရာကို မရရှိနိုင်ပါ",
+  "chat.location.no_location_body":
+    "တည်နေရာအသုံးပြုခွင့်ကို ခွင့်ပြုပြီး တည်နေရာဝန်ဆောင်မှုများ ဖွင့်ထားကြောင်း စစ်ဆေးပါ၊ ထို့နောက် ထပ်စမ်းကြည့်ပါ။",
+  "chat.location.not_delivered": "သင့်တည်နေရာကို မပို့နိုင်ခဲ့ပါ",
+  "chat.location.not_delivered_body":
+    "တည်နေရာသည် လက်ရှိဖြစ်နေမှသာ ပို့ထိုက်သဖြင့် နောက်မှပို့ရန် တန်းစီမထားပါ။ {name} ကို ဆက်သွယ်နိုင်သည့်အခါ ထပ်စမ်းကြည့်ပါ။",
+  "chat.location.direction.n": "မြောက်",
+  "chat.location.direction.ne": "အရှေ့မြောက်",
+  "chat.location.direction.e": "အရှေ့",
+  "chat.location.direction.se": "အရှေ့တောင်",
+  "chat.location.direction.s": "တောင်",
+  "chat.location.direction.sw": "အနောက်တောင်",
+  "chat.location.direction.w": "အနောက်",
+  "chat.location.direction.nw": "အနောက်မြောက်",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "ဖုန်းမြည်ပြီး",
+  "chat.ring.received_summary": "သင့်ကို ဖုန်းမြည်ခဲ့သည်",
+  "chat.ring.alert.title": "{sender} က သင့်ကို ဖုန်းမြည်နေသည်",
+  "chat.ring.alert.body": "သင့်စာများကို စစ်ဆေးပါ",
+  "chat.ring.alert.open": "ဖွင့်ရန်",
+  "chat.ring.alert.snooze": "1 နာရီ ဆိုင်းငံ့ရန်",
+  "chat.ring.sent_snoozed": "ဖုန်းမြည်ပြီး · ရွှေ့ဆိုင်းထား",
+  "chat.ring.sent_too_soon": "ဖုန်းမြည်ပြီး · အလွန်စောသည်",
+  "chat.ring.sent_not_allowed": "ဖုန်းမြည်ပြီး · ခွင့်မပြု",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "ဤနေရာတွင် အသံမှတ်စုများ မရနိုင်ပါ",
   "chat.voice.hold_live": "တိုက်ရိုက်ပြောရန် ဖိထားပါ",
@@ -758,6 +761,7 @@ export const strings: Strings = {
   "chat.voice.limit_reached": "နှစ်မိနစ် ကန့်သတ်ချက် ရောက်ပါပြီ၊ ပို့ရန် လွှတ်ပါ",
   "chat.voice.limit_sent": "နှစ်မိနစ် ကန့်သတ်ချက်ရောက်၍ မှတ်စုကို ပို့လိုက်ပါပြီ",
   "chat.voice.stop_send": "အသံဖမ်းခြင်း ရပ်ပြီး ပို့ပါ",
+  "chat.voice.not_recorded": "အသံမှတ်စု အသံမဖမ်းခဲ့ပါ",
   "chat.video_note.hold": "ဗီဒီယိုမှတ်စု ရိုက်ရန် ဖိထားပါ",
   "chat.video_note.a11y_toggle": "ရိုက်ကူးမှု စတင်ရန် သို့မဟုတ် ရပ်ရန် နှစ်ချက်နှိပ်ပါ။",
   "chat.video_note.not_recorded": "ဗီဒီယိုမှတ်စု မရိုက်ကူးနိုင်ခဲ့ပါ",
@@ -839,10 +843,6 @@ export const strings: Strings = {
     "ဤတိုကင်ရှိ အရာအားလုံးသည် သင့်ပိုက်ဆံအိတ်တွင် ရှိပြီးဖြစ်၍ ဘာမျှ ထပ်မထည့်ပါ။",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc": "အတတ်နိုင်ဆုံး ပို့ဆောင်ရန် မက်ရှ်ထံ အပ်နှံထားသည်",
-  "chat.info.queued_desc": "၎င်းတို့ထံ လမ်းကြောင်းရရှိသည်အထိ ဤဖုန်းပေါ်တွင် ထိန်းထားသည်",
-  "chat.info.reclaimed": "ပြန်ယူပြီး",
-  "chat.info.reclaimed_desc": "ဤငွေပေးချေမှုကို သင့်ပိုက်ဆံအိတ်သို့ ပြန်ယူထားသဖြင့် ပို့ဆောင်မည် မဟုတ်ပါ",
   "chat.info.about": "အကြောင်း",
   "chat.info.group_desc":
     "သီးသန့်အဖွဲ့တစ်ခု။ ၎င်း၏ အဖွဲ့ဝင်များသာ ဖတ်နိုင်ပြီး ဘလူးတုသ် သို့မဟုတ် အင်တာနက်ဖြင့် ဖြစ်သည်။",
@@ -1888,66 +1888,13 @@ export const strings: Strings = {
   "settings.section.network": "ကွန်ရက်နှင့် ထပ်ဆင့်လွှင့်စက်များ",
   "settings.section.network_desc":
     "အင်တာနက်အရန်၊ Nostr ထပ်ဆင့်လွှင့်စက်များ၊ bitchat ကိုက်ညီမှု",
+  "settings.section.storage": "သိုလှောင်မှုနှင့် အချက်အလက်",
+  "settings.section.storage_desc": "အသုံးပြုမှုနှင့် ကက်ရှ်",
   "settings.section.permissions": "ခွင့်ပြုချက်များ",
   "settings.section.permissions_desc":
     "ဘလူးတုသ်၊ တည်နေရာ၊ အကြောင်းကြားချက်များ၊ ကင်မရာ၊ မိုက်",
-  "settings.section.storage": "သိုလှောင်မှုနှင့် အချက်အလက်",
   "settings.section.diagnostics": "ရောဂါရှာဖွေမှု",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "သယ်ဆောင်ရေးလမ်းကြောင်းများ",
-  "settings.group.internet": "အင်တာနက်",
-  "settings.group.nearby": "အနီးအနား",
-  "settings.group.sync": "ထပ်တူညီစေခြင်း",
-  "settings.group.messages": "မက်ဆေ့ဂျ်များ",
-  "settings.group.local": "စက်တွင်း",
-  "settings.group.media": "မီဒီယာ",
-  "settings.group.reset": "ပြန်လည်သတ်မှတ်ခြင်း",
-  "settings.group.always_on": "အမြဲဖွင့်ထား",
-  "settings.group.notifications": "အကြောင်းကြားချက်များ",
-  "settings.group.lock": "အက်ပ်လော့ခ်",
-  "settings.group.blocked": "ပိတ်ဆို့ထားသည်",
-  "settings.group.theme": "အပြင်အဆင်",
-  "settings.group.font": "ဖောင့်",
-  "settings.group.language": "ဘာသာစကား",
   "settings.section.diagnostics_desc": "ချိတ်ဆက်မှုအခြေအနေနှင့် အနီးအနားရှိစက်များ",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "ဘလူးတုသ် ချိတ်ဆက်မှုများ",
-  "settings.diag.ble_links_desc": "ဤဖုန်း တိုက်ရိုက်ချိတ်ဆက်ထားသော စက်များ",
-  "settings.diag.lan": "ဒေသတွင်းကွန်ရက်",
-  "settings.diag.lan_desc": "တူညီသော Wi-Fi ကွန်ရက်ရှိ ဖုန်းများ",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "ရောက်တာ မလိုဘဲ ဖုန်းမှဖုန်းသို့",
-  "settings.diag.wifi_active": "အလုပ်လုပ်နေသည်",
-  "settings.diag.wifi_unsupported": "ဤစက်တွင် မထောက်ပံ့ပါ",
-  "settings.diag.wifi_permission": "ခွင့်ပြုချက်တစ်ခုကြောင့် ပိတ်ဆို့ထားသည်",
-  "settings.diag.wifi_unavailable": "ယခုအချိန် မရနိုင်ပါ",
-  "settings.diag.wifi_unpaired": "တွဲထားမှု မရှိပါ",
-  "settings.diag.wifi_unknown": "ရေဒီယိုကို စောင့်နေသည်",
-  "settings.diag.relays": "Nostr ထပ်ဆင့်လွှင့်စက်များ",
-  "settings.diag.relays_desc": "တည်နေရာချန်နယ်များနှင့် အင်တာနက်ဆက်သွယ်မှုအတွက် အသုံးပြုသည်",
-  "settings.diag.connected": "ချိတ်ဆက်ထားသည်",
-  "settings.diag.disconnected": "မချိတ်ဆက်ထားပါ",
-  "settings.diag.peer_direct": "တိုက်ရိုက်ချိတ်ဆက်မှု",
-  "settings.diag.peer_relayed": "အခြားစက်မှတစ်ဆင့် ကြားရသည်",
-  "settings.diag.peer_relay_direct": "ထပ်ဆင့်လွှင့်ဆုံမှတ် · တိုက်ရိုက်ချိတ်ဆက်မှု",
-  "settings.diag.peer_relay_relayed": "ထပ်ဆင့်လွှင့်ဆုံမှတ် · အခြားစက်မှတစ်ဆင့် ကြားရသည်",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "အချက်ပြဖတ်ချက် မရှိပါ",
-  "settings.diag.no_peers": "အကွာအဝေးအတွင်း မည်သူမျှ မရှိပါ",
-  "settings.diag.gcs_size": "စစ်ထုတ်ကိရိယာ အရွယ်အစား",
-  "settings.diag.gcs_size_desc": "လေထဲသို့ ထုတ်လွှင့်ခဲ့သော အကြီးဆုံး ထပ်တူညီစေမှုစစ်ထုတ်ကိရိယာ",
-  "settings.diag.fpr": "မှားယွင်းသောအပြုသဘောနှုန်း",
-  "settings.diag.fpr_desc": "ကျွန်ုပ်တို့တွင်မရှိသော ပက်ကတ်ရှိသည်ဟု စစ်ထုတ်ကိရိယာက အခိုက်အတန့်ဆိုသည့်နှုန်း",
-  "settings.diag.footnote":
-    "ဤနေရာတွင် ဘာမျှ ပြောင်းလဲ၍ မရပါ။ Airhop သည် bitchat နှင့် ကိုက်ညီနေစေရန် ဤတန်ဖိုးများကို သတ်မှတ်ထားပါသည်။",
-  "settings.diag.share": "ရောဂါရှာဖွေချက် မျှဝေရန်",
-  "settings.diag.share_desc":
-    "ချို့ယွင်းချက် အစီရင်ခံစာအတွက် ချိတ်ဆက်မှုနှင့် ဆက်တင်အသေးစိတ်များ။ စာများ၊ အမည်များနှင့် သော့များ မပါဝင်ပါ။",
-  "settings.diag.share_fallback":
-    "မျှဝေမှုကို ဖွင့်၍မရပါ။ ယင်းအစား အစီရင်ခံစာကို ကူးယူထားပါသည်။",
-  "settings.section.storage_desc": "အသုံးပြုမှုနှင့် ကက်ရှ်",
   "settings.section.appearance": "အသွင်အပြင်",
   "settings.section.appearance_desc": "အပြင်အဆင်၊ ဖောင့်နှင့် ဘာသာစကား",
   "settings.section.help": "အကူအညီနှင့် အကြံပြုချက်",
@@ -1957,6 +1904,23 @@ export const strings: Strings = {
   "settings.section.support_desc": "ဖွံ့ဖြိုးတိုးတက်မှု ဆက်လက်လုပ်ဆောင်နိုင်ရန် ကူညီပါ",
   "settings.section.about": "အကြောင်း",
   "settings.section.about_desc": "ဗားရှင်း၊ ပြောင်းလဲမှုမှတ်တမ်းနှင့် အရင်းအမြစ်",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "မက်ဆေ့ဂျ်များ",
+  "settings.group.media": "မီဒီယာ",
+  "settings.group.reset": "ပြန်လည်သတ်မှတ်ခြင်း",
+  "settings.group.always_on": "အမြဲဖွင့်ထား",
+  "settings.group.lock": "အက်ပ်လော့ခ်",
+  "settings.group.notifications": "အကြောင်းကြားချက်များ",
+  "settings.group.blocked": "ပိတ်ဆို့ထားသည်",
+  "settings.group.internet": "အင်တာနက်",
+  "settings.group.local": "စက်တွင်း",
+  "settings.group.transports": "သယ်ဆောင်ရေးလမ်းကြောင်းများ",
+  "settings.group.nearby": "အနီးအနား",
+  "settings.group.sync": "ထပ်တူညီစေခြင်း",
+  "settings.group.theme": "အပြင်အဆင်",
+  "settings.group.font": "ဖောင့်",
+  "settings.group.language": "ဘာသာစကား",
 
   // ---- Settings: general ----
   "settings.general.undo": "ပို့ခြင်းကို ပြန်ရုပ်သိမ်းပါ",
@@ -2227,6 +2191,22 @@ export const strings: Strings = {
   "settings.conn.turn_on": "ဖွင့်ပါ",
   "settings.conn.turn_off": "ပိတ်ပါ",
 
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "မက်ရှ် ဒေတာအသွားအလာ",
+  "settings.storage.storage_usage": "သိုလှောင်မှုအသုံးပြုမှု",
+  "settings.storage.storage_usage_desc":
+    "မက်ဆေ့ဂျ်များ၊ ecash နှင့် သိမ်းထားသော ပူးတွဲဖိုင်များ",
+  "settings.storage.session_usage": "ဤအကြိမ် · ပို့ပြီး {sent}၊ လက်ခံပြီး {received}",
+  "settings.storage.cache": "ကက်ရှ်",
+  "settings.storage.cache_desc": "ပူးတွဲဖိုင် {size}",
+  "settings.storage.clear_cache": "ပူးတွဲဖိုင်ကက်ရှ်ကို ရှင်းပါ",
+  "settings.storage.clear": "ရှင်းပါ",
+  "settings.storage.clear_title": "သိမ်းထားသောမီဒီယာကို ရှင်းမလား?",
+  "settings.storage.clear_body":
+    "ဓာတ်ပုံ၊ ဗီဒီယို၊ အသံမှတ်စုနှင့် ဖိုင်များကို ပို့သည်ဖြစ်စေ လက်ခံသည်ဖြစ်စေ ဤစက်မှ ဖယ်ရှားပါမည်။ ပြန်ဒေါင်းလုဒ်လုပ်၍ မရတော့ပါ — ၎င်းတို့၏ပူဖောင်းများက ထိုသို့ ဖော်ပြပါမည်၊ ပေးပို့သူကို ပြန်ပို့ခိုင်းနိုင်ပါသည်။ မက်ဆေ့ဂျ်များနှင့် ပိုက်ဆံအိတ်ကို မထိပါ။",
+  "settings.storage.cleared": "ကက်ရှ်ကို ရှင်းပြီးပါပြီ",
+  "settings.storage.freed": "{size} လွတ်သွားပါပြီ။",
+
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "ဘလူးတုသ်",
   "settings.permissions.bluetooth_desc":
@@ -2250,24 +2230,48 @@ export const strings: Strings = {
   "settings.permissions.open_settings": "ဤခွင့်ပြုချက်ကို ပြောင်းရန် စနစ်ဆက်တင်များကို ဖွင့်ပါ",
   "settings.permissions.system": "စနစ်",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "မက်ရှ် ဒေတာအသွားအလာ",
-  "settings.storage.storage_usage": "သိုလှောင်မှုအသုံးပြုမှု",
-  "settings.storage.storage_usage_desc":
-    "မက်ဆေ့ဂျ်များ၊ ecash နှင့် သိမ်းထားသော ပူးတွဲဖိုင်များ",
-  "settings.storage.session_usage": "ဤအကြိမ် · ပို့ပြီး {sent}၊ လက်ခံပြီး {received}",
-  "settings.storage.cache": "ကက်ရှ်",
-  "settings.storage.cache_desc": "ပူးတွဲဖိုင် {size}",
-  "settings.storage.clear_cache": "ပူးတွဲဖိုင်ကက်ရှ်ကို ရှင်းပါ",
-  "settings.storage.clear": "ရှင်းပါ",
-  "settings.storage.clear_title": "သိမ်းထားသောမီဒီယာကို ရှင်းမလား?",
-  "settings.storage.clear_body":
-    "ဓာတ်ပုံ၊ ဗီဒီယို၊ အသံမှတ်စုနှင့် ဖိုင်များကို ပို့သည်ဖြစ်စေ လက်ခံသည်ဖြစ်စေ ဤစက်မှ ဖယ်ရှားပါမည်။ ပြန်ဒေါင်းလုဒ်လုပ်၍ မရတော့ပါ — ၎င်းတို့၏ပူဖောင်းများက ထိုသို့ ဖော်ပြပါမည်၊ ပေးပို့သူကို ပြန်ပို့ခိုင်းနိုင်ပါသည်။ မက်ဆေ့ဂျ်များနှင့် ပိုက်ဆံအိတ်ကို မထိပါ။",
-  "settings.storage.cleared": "ကက်ရှ်ကို ရှင်းပြီးပါပြီ",
-  "settings.storage.freed": "{size} လွတ်သွားပါပြီ။",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "ဘလူးတုသ် ချိတ်ဆက်မှုများ",
+  "settings.diag.ble_links_desc": "ဤဖုန်း တိုက်ရိုက်ချိတ်ဆက်ထားသော စက်များ",
+  "settings.diag.lan": "ဒေသတွင်းကွန်ရက်",
+  "settings.diag.lan_desc": "တူညီသော Wi-Fi ကွန်ရက်ရှိ ဖုန်းများ",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "ရောက်တာ မလိုဘဲ ဖုန်းမှဖုန်းသို့",
+  "settings.diag.wifi_active": "အလုပ်လုပ်နေသည်",
+  "settings.diag.wifi_unsupported": "ဤစက်တွင် မထောက်ပံ့ပါ",
+  "settings.diag.wifi_permission": "ခွင့်ပြုချက်တစ်ခုကြောင့် ပိတ်ဆို့ထားသည်",
+  "settings.diag.wifi_unavailable": "ယခုအချိန် မရနိုင်ပါ",
+  "settings.diag.wifi_unpaired": "တွဲထားမှု မရှိပါ",
+  "settings.diag.wifi_unknown": "ရေဒီယိုကို စောင့်နေသည်",
+  "settings.diag.relays": "Nostr ထပ်ဆင့်လွှင့်စက်များ",
+  "settings.diag.relays_desc": "တည်နေရာချန်နယ်များနှင့် အင်တာနက်ဆက်သွယ်မှုအတွက် အသုံးပြုသည်",
+  "settings.diag.connected": "ချိတ်ဆက်ထားသည်",
+  "settings.diag.disconnected": "မချိတ်ဆက်ထားပါ",
+  "settings.diag.peer_direct": "တိုက်ရိုက်ချိတ်ဆက်မှု",
+  "settings.diag.peer_relayed": "အခြားစက်မှတစ်ဆင့် ကြားရသည်",
+  "settings.diag.peer_relay_direct": "ထပ်ဆင့်လွှင့်ဆုံမှတ် · တိုက်ရိုက်ချိတ်ဆက်မှု",
+  "settings.diag.peer_relay_relayed": "ထပ်ဆင့်လွှင့်ဆုံမှတ် · အခြားစက်မှတစ်ဆင့် ကြားရသည်",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "အချက်ပြဖတ်ချက် မရှိပါ",
+  "settings.diag.no_peers": "အကွာအဝေးအတွင်း မည်သူမျှ မရှိပါ",
+  "settings.diag.gcs_size": "စစ်ထုတ်ကိရိယာ အရွယ်အစား",
+  "settings.diag.gcs_size_desc": "လေထဲသို့ ထုတ်လွှင့်ခဲ့သော အကြီးဆုံး ထပ်တူညီစေမှုစစ်ထုတ်ကိရိယာ",
+  "settings.diag.fpr": "မှားယွင်းသောအပြုသဘောနှုန်း",
+  "settings.diag.fpr_desc": "ကျွန်ုပ်တို့တွင်မရှိသော ပက်ကတ်ရှိသည်ဟု စစ်ထုတ်ကိရိယာက အခိုက်အတန့်ဆိုသည့်နှုန်း",
+  "settings.diag.footnote":
+    "ဤနေရာတွင် ဘာမျှ ပြောင်းလဲ၍ မရပါ။ Airhop သည် bitchat နှင့် ကိုက်ညီနေစေရန် ဤတန်ဖိုးများကို သတ်မှတ်ထားပါသည်။",
+  "settings.diag.share": "ရောဂါရှာဖွေချက် မျှဝေရန်",
+  "settings.diag.share_desc":
+    "ချို့ယွင်းချက် အစီရင်ခံစာအတွက် ချိတ်ဆက်မှုနှင့် ဆက်တင်အသေးစိတ်များ။ စာများ၊ အမည်များနှင့် သော့များ မပါဝင်ပါ။",
+  "settings.diag.share_fallback":
+    "မျှဝေမှုကို ဖွင့်၍မရပါ။ ယင်းအစား အစီရင်ခံစာကို ကူးယူထားပါသည်။",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "အသွင်အပြင်ကို {value} အဖြစ် သတ်မှတ်ပါ",
+  "settings.theme.light": "အလင်း",
+  "settings.theme.light_desc": "အလင်းအရောင်စဉ်ကို အမြဲသုံးပါ",
+  "settings.theme.dark": "အမှောင်",
+  "settings.theme.dark_desc": "အမှောင်အရောင်စဉ်ကို အမြဲသုံးပါ",
   "settings.font.set_a11y": "အကျယ်တူဖောင့်ကို {value} အဖြစ် သတ်မှတ်ပါ",
   "settings.font.system": "စနစ်",
   "settings.font.system_desc": "သင့်စက်၏ မူလအကျယ်တူဖောင့်ကို သုံးသည်",
@@ -2321,10 +2325,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "ပြီးမြောက်စေရန် Airhop ကို ပြန်ဖွင့်ပါ",
   "settings.language.rtl_body":
     "{value} သို့ ပြောင်းခြင်းသည် ဖတ်ရှုသည့် ဦးတည်ချက်ကို ပြောင်းလဲစေပြီး Airhop သည် စတင်ချိန်တွင်သာ ဦးတည်ချက်ကို ပြောင်းနိုင်သည်။ ပြောင်းလဲမှုပြီးမြောက်စေရန် ပိတ်ပြီး ပြန်ဖွင့်ပါ။ ဘာမျှ ဆုံးရှုံးမည်မဟုတ်ဘဲ ထိုအချိန်အထိ သင့်မက်ရှ် ချိတ်ဆက်ထားဆဲ ဖြစ်ပါမည်။",
-  "settings.theme.light": "အလင်း",
-  "settings.theme.light_desc": "အလင်းအရောင်စဉ်ကို အမြဲသုံးပါ",
-  "settings.theme.dark": "အမှောင်",
-  "settings.theme.dark_desc": "အမှောင်အရောင်စဉ်ကို အမြဲသုံးပါ",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "အွန်လိုင်း",
@@ -2564,6 +2564,14 @@ export const plurals: Plurals = {
     other: "လွန်ခဲ့သော {count} ရက်",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    other: "{label}၊ မဖတ်ရသေးသည် {count} ခု",
+  },
+  "a11y.new_count": {
+    other: "{label}၊ အသစ် {count} ခု",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     other: "နောက်ထပ် {count} ခု ပြပါ",
@@ -2573,42 +2581,28 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    other: "{label}၊ မဖတ်ရသေးသည် {count} ခု",
-  },
-  "a11y.new_count": {
-    other: "{label}၊ အသစ် {count} ခု",
-  },
   "chat.a11y.unread": {
     other: "မဖတ်ရသေးသည် {count} ခု",
   },
-  "chat.thread.length_left": {
-    other: "{count} လုံး ကျန်သည်",
+  "chat.presence.active": {
+    other: "{count} ဦး လှုပ်ရှားနေသည်",
   },
-  "settings.general.retention_days": {
-    other: "{count} ရက်",
+  "chat.presence.nearby": {
+    other: "အနီးအနားတွင် {count} ဦး",
   },
-  "chat.info.group_reach": {
-    other: "အဖွဲ့ဝင် {count} ဦးအနက် {reachable} ဦးကို ဆက်သွယ်နိုင်သည်",
+  "chat.presence.members": {
+    other: "အဖွဲ့ဝင် {count} ဦး",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     other: "သီးသန့်အဖွဲ့  ·  အဖွဲ့ဝင် {count} ဦး",
   },
-  "chat.select.count": {
-    other: "{count} ခု ရွေးထားသည်",
-  },
-  "chat.select.forward": {
-    other: "မက်ဆေ့ဂျ် {count} ခု ထပ်ဆင့်ပို့ပါ",
-  },
-  "chat.forward.too_many_public": {
-    other:
-      "အများသုံး အခန်းသည် လူတစ်ဦးထံမှ ဆက်တိုက် မက်ဆေ့ဂျ် {count} ခုကိုသာ ပြသဖြင့် ကျန်သည်များ ပျောက်သွားမည်။ တစ်ကြိမ်လျှင် နည်းနည်းစီ ထပ်ဆင့်ပို့ပါ။",
-  },
-  "chat.voice.live_speaking_count": {
-    other: "{count} ဦး စကားပြောနေသည်",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    other: "{count} လုံး ကျန်သည်",
+  },
   "chat.thread.queued_more": {
     other: "နောက်ထပ် {count} ခု ပို့ရန် စောင့်နေသည်",
   },
@@ -2627,9 +2621,29 @@ export const plurals: Plurals = {
   "chat.board.urgent_many": {
     other: "အရေးပေါ် အသိပေးချက်အသစ် {count} ခု · အသိပေးချက်များကို ဖွင့်ပါ",
   },
+  "chat.select.count": {
+    other: "{count} ခု ရွေးထားသည်",
+  },
+  "chat.select.forward": {
+    other: "မက်ဆေ့ဂျ် {count} ခု ထပ်ဆင့်ပို့ပါ",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    other: "အဖွဲ့ဝင် {count} ဦးအနက် {reachable} ဦးကို ဆက်သွယ်နိုင်သည်",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    other: "{count} ဦး စကားပြောနေသည်",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     other: "{count} ဦး ထည့်ပါ",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     other: "{count} နာရီအကြာတွင် မှိန်သွားမည်",
   },
@@ -2646,31 +2660,39 @@ export const plurals: Plurals = {
     other: "အကြောင်းကြားချက် {count} ခုလုံး ရှင်းပါ",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    other:
+      "အများသုံး အခန်းသည် လူတစ်ဦးထံမှ ဆက်တိုက် မက်ဆေ့ဂျ် {count} ခုကိုသာ ပြသဖြင့် ကျန်သည်များ ပျောက်သွားမည်။ တစ်ကြိမ်လျှင် နည်းနည်းစီ ထပ်ဆင့်ပို့ပါ။",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    other: "မက်ရှ်တံတား ဖွင့်ထားသည် · တံတားတစ်ဖက်တွင် {count} ဦး",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     other: "အကွာအဝေးအတွင်း လုပ်ဖော်ကိုင်ဖက် {count} ဦး",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     other: "{count} ခုန် အကွာ",
   },
-  "chat.presence.active": {
-    other: "{count} ဦး လှုပ်ရှားနေသည်",
-  },
-  "chat.presence.nearby": {
-    other: "အနီးအနားတွင် {count} ဦး",
-  },
-  "chat.presence.members": {
-    other: "အဖွဲ့ဝင် {count} ဦး",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    other: "မက်ရှ်တံတား ဖွင့်ထားသည် · တံတားတစ်ဖက်တွင် {count} ဦး",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    other:
+      "အခကြေးငွေများကို နောက်ဆုံးစစ်ဆေးခဲ့သည်မှာ လွန်ခဲ့သော {count} ရက်က ဖြစ်သည်။ ဤမင့်က ထိုအချိန်မှစ၍ အခကြေးငွေတိုးထားပါက ပို့ခြင်းသည် အနည်းငယ် ပိုကုန်ကျနိုင်သည်။",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     other: "လက်ကျန်ကို မင့် {count} ခုတွင် ခွဲထားသည်။ တစ်ခုတည်းသို့ ရွှေ့ပါ။",
+  },
+  "wallet.mint.unconfirmed_count": {
+    other: "အတည်မပြုရသေးသည် {count} ခု",
   },
   "wallet.mint.remove_pending": {
     other:
@@ -2695,30 +2717,25 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    other: "အကြွေစေ့ {count} ခုကို သုံးပြီးဖြစ်သဖြင့် ဖယ်ရှားလိုက်ပါပြီ။",
+  },
   "wallet.activity.show_more": {
     other: "နောက်ထပ် {count} ခု ပြပါ",
   },
   "wallet.activity.show_more_a11y": {
     other: "နောက်ထပ် ငွေပေးချေမှု {count} ခု ပြပါ",
   },
-  "wallet.mint.unconfirmed_count": {
-    other: "အတည်မပြုရသေးသည် {count} ခု",
-  },
-  "wallet.send.stale_fee_note": {
-    other:
-      "အခကြေးငွေများကို နောက်ဆုံးစစ်ဆေးခဲ့သည်မှာ လွန်ခဲ့သော {count} ရက်က ဖြစ်သည်။ ဤမင့်က ထိုအချိန်မှစ၍ အခကြေးငွေတိုးထားပါက ပို့ခြင်းသည် အနည်းငယ် ပိုကုန်ကျနိုင်သည်။",
-  },
-  "wallet.spent_removed_detail": {
-    other: "အကြွေစေ့ {count} ခုကို သုံးပြီးဖြစ်သဖြင့် ဖယ်ရှားလိုက်ပါပြီ။",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    other: "ရေဒီယိုချိတ်ဆက်မှု {count} ခု ဖွင့်ထားသည်",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     other: "{count} စက္ကန့်",
   },
+  "settings.general.retention_days": {
+    other: "{count} ရက်",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     other: "{max} ခုအနက် {count} ခု ထည့်ပြီး",
   },
@@ -2726,7 +2743,12 @@ export const plurals: Plurals = {
     other: "ထပ်ဆင့်လွှင့်စက် {count} ခုအထိ ထည့်နိုင်သည်။ နောက်တစ်ခုထည့်ရန် တစ်ခုကို ဖယ်ပါ။",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    other: "ရေဒီယိုချိတ်ဆက်မှု {count} ခု ဖွင့်ထားသည်",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     other: "လွှဲပြောင်းမှု {count} ခု",
   },
