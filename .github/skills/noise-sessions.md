@@ -2,8 +2,9 @@
 description: >
   Reference for Noise sessions and the Double Ratchet in Airhop: when to use XX
   vs X, how a handshake runs and recovers, the transport message format, and
-  how the ratchet is seeded. Mistakes here produce sessions that appear
-  established but silently fail to decrypt, with no thrown error.
+  how the ratchet is seeded. Read this before touching noise-xx.ts, noise-x.ts,
+  double-ratchet.ts or any handshake logic. Mistakes here produce sessions that
+  appear established but silently fail to decrypt, with no thrown error.
 ---
 
 # Noise Sessions
@@ -28,12 +29,12 @@ How two peers get a live encrypted session, keep it, and heal it when the two si
 
 ## Which Pattern
 
-| Pattern  | Algorithm name                     | Use                                            |
-| -------- | ---------------------------------- | ---------------------------------------------- |
-| Noise XX | `Noise_XX_25519_ChaChaPoly_SHA256` | Live sessions between reachable peers          |
-| Noise X  | `Noise_X_25519_ChaChaPoly_SHA256`  | One-way seals: courier envelopes, internet DMs |
+| Pattern  | Algorithm name                     | Use                                                                  |
+| -------- | ---------------------------------- | -------------------------------------------------------------------- |
+| Noise XX | `Noise_XX_25519_ChaChaPoly_SHA256` | Live sessions between reachable peers                                |
+| Noise X  | `Noise_X_25519_ChaChaPoly_SHA256`  | One-way seals: courier envelopes, internet DMs between Airhop phones |
 
-XX whenever the peer can answer. X only for a one-way seal: courier mail and, between Airhop phones, internet DMs. It has no forward secrecy of its own, which is why both seal to prekeys when they can (see [`courier-envelopes.md`](courier-envelopes.md) and [`nostr-gift-wrap.md`](nostr-gift-wrap.md)).
+XX whenever the peer can answer, X only when it cannot. X has no forward secrecy of its own, which is why both of its uses seal to prekeys when they can (see [`courier-envelopes.md`](courier-envelopes.md) and [`nostr-gift-wrap.md`](nostr-gift-wrap.md)).
 
 ## Noise XX Handshake
 

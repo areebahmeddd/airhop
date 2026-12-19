@@ -52,7 +52,7 @@ npm run verify:vendored
 
 ## Deliberate Choices
 
-**Built here, not vendored.** Upstream publishes a prebuilt xcframework as a release download for Swift Package Manager and an aar on Maven. Either route puts a large binary nobody here compiled into the app, which is what [`scripts/verify-vendored.js`](../../scripts/verify-vendored.js) exists to prevent.
+**Built here, not vendored.** Upstream publishes a prebuilt xcframework as a release download for Swift Package Manager and an aar on Maven. Either route puts a large binary nobody here compiled into the app, which is what `scripts/verify-vendored.js` exists to prevent.
 
 **Pinned by commit, and gomobile taken from `go.mod`.** Upstream resolves dnstt by a name that moves and gomobile with `@latest`, so the same script run twice can produce different binaries. An unversioned `go install` resolves through IPtProxy's own module instead, where their `tool` directive already pins it.
 
@@ -66,7 +66,7 @@ npm run verify:vendored
 
 1. Move `IPTPROXY_VERSION` and `IPTPROXY_COMMIT` in `TOOLCHAIN.env` together, and `DNSTT_COMMIT` if their submodule moved.
 2. Check `GOMOBILE_VERSION` against the `golang.org/x/mobile` line in their `go.mod`. The build fails loudly if it drifts.
-3. Rebuild both platforms, re-record the hashes, and update the entries in [`src/data/licenses.ts`](../../src/data/licenses.ts) and `s.version` in [`ios/IPtProxy.podspec`](../../ios/IPtProxy.podspec), which Sync Native Lockfiles carries into `Podfile.lock`.
+3. Rebuild both platforms, re-record the hashes, and update the entries in `src/data/licenses.ts` and `s.version` in `ios/IPtProxy.podspec`, which Sync Native Lockfiles carries into `Podfile.lock`.
 4. Read their changelog for renames in the binding surface. The build checks the names the app binds, but not a behavior change.
 5. Run govulncheck over what the build compiles, once by hand rather than in CI, since it fetches a tool and a database. After `fetch-sources.sh`, work in `.native-build/iptproxy-src/iptproxy/IPtProxy.go`. Install govulncheck for the host first, since `go run` would build it for Android and fail to start. Then scan each target with the Go version `TOOLCHAIN.env` pins:
 

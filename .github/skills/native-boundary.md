@@ -1,10 +1,10 @@
 ---
 description: >
-  Reference for the boundary between TypeScript and native code. Read this before
-  adding or modifying anything in android/, ios/, native/ or src/bridge/. Native
-  code exposes raw bytes; all protocol logic lives in
-  TypeScript. Putting routing, parsing, or crypto decisions in Swift or Kotlin
-  is an architectural violation.
+  Reference for the boundary between TypeScript and native code. Read this
+  before adding or modifying anything in android/, ios/, native/ or src/bridge/.
+  Native code exposes raw bytes; all protocol logic lives in TypeScript. Putting
+  routing, parsing or crypto decisions in Swift or Kotlin is an architectural
+  violation.
 ---
 
 # Native Boundary
@@ -32,7 +32,9 @@ Native does **not**:
 - parse packet headers, or check TTL, flags or type;
 - make routing decisions, or know what a peer ID is;
 - encrypt, decrypt or sign;
-- decide whom to dial. LAN native reports mDNS names and opens the sockets it is told to (`lan-controller.ts`, `lan-dial-policy.ts`); `AirhopLANModule.localSubnets` reports interface addresses and judges nothing, and `isOnLocalSubnet` in `src/core/move/local-subnet.ts` decides whether a transfer code's address may be dialed. `connectToAddress` dials an address a session peer handed over, chosen in `lan-direct-dial.ts`; native refuses only what is not an IPv4 literal, so nothing is looked up, and `lanPort` reports the listener's port.
+- decide whom to dial.
+
+LAN native reports mDNS names and opens the sockets it is told to (`lan-controller.ts`, `lan-dial-policy.ts`). `AirhopLANModule.localSubnets` reports interface addresses and judges nothing; `isOnLocalSubnet` in `src/core/move/local-subnet.ts` decides whether a transfer code's address may be dialed. `connectToAddress` dials an address a session peer handed over, chosen in `lan-direct-dial.ts`; native refuses only what is not an IPv4 literal, so nothing is looked up, and `lanPort` reports the listener's port.
 
 The exceptions are `native/arti/` and `native/iptproxy/`: a Tor client and its pluggable transports, each owning a SOCKS5 listener and its own lifecycle. They still know nothing about packets, routing or encryption, and both platforms build the same sources.
 
@@ -40,7 +42,7 @@ The exceptions are `native/arti/` and `native/iptproxy/`: a Tor client and its p
 
 - **Hand-maintained, not Codegen input.** `package.json` declares no `codegenConfig`. The modules are legacy bridge modules resolved through the New Architecture interop layer; the spec shape is kept so both platforms expose one surface and a Codegen migration has a starting point. No business logic in these files.
 - **Bytes cross as base64 strings.** Encode before calling, decode on receipt.
-- **Stream framing** on Wi-Fi Aware and LAN is `[u32 BE length][bytes]`, applied by native, byte-identical on both. BLE writes are single ATT values, 512 bytes at most; fragmentation happens in TypeScript.
+- **Stream framing** on Wi-Fi Aware and LAN is `[u32 BE length][bytes]`, applied by native, byte-identical on both. BLE writes are single ATT values, 512 bytes at most; fragmentation happens in TypeScript. Native reports each BLE link's frame limit as a raw number (`maxFrame` on `linkConnected`, and `linkMaxFrameChanged` when the central's MTU exchange lands after its subscription): a central link takes long writes, a peripheral link only the notification its central's MTU allows. Android caps both at 512, since its stack throws on a longer value; iOS can report a little more on a large MTU, which only a relayed fragment uses.
 - **Refuse, never pretend.** A start that cannot run rejects with a `code` the caller branches on (`RADIO_OFF`, `PERMISSION_DENIED`, `UNSUPPORTED`, `LAN_UNAVAILABLE` and so on), rather than resolving and leaving a dead radio behind a UI that believes it runs.
 - **Optional modules** use `TurboModuleRegistry.get` and callers optional-chain: a missing module is an answer (unsupported), not a crash. Only `AirhopBLE` is `getEnforcing`. `NativeAirhopRelaySocket.ts` is the exception: a classic `RCTEventEmitter` read from `NativeModules`, so callers gate on `isRelaySocketNativeAvailable()`.
 - **Events** go through `NativeEventEmitter`, named `<Module>.<event>`, except `TorStatusChanged` and `RelaySocketEvent`. Only a spec whose module emits carries `addListener` / `removeListeners`. Subscribe through the emitting module (`nativeEvents(module)` in `src/services/native-events.ts`), never `DeviceEventEmitter` alone: an iOS `RCTEventEmitter` drops every event while its listener count is zero, and only the module's own `addListener` raises it. Removing the subscriptions on stop lowers the count, so iOS stops sending while the mesh is stopped. `src/__tests__/lifecycle/native-events.test.ts` fails on an Airhop event subscribed without its module, and the iOS harness models the gate. `AirhopBLE.meshStopRequested` is the exception: Android only, emitted with no gate, and kept on `DeviceEventEmitter` so it holds no iOS count.
@@ -68,6 +70,10 @@ TurboModule specs are named `Native<Name>.ts` in `src/bridge/`, Codegen's conven
 
 `AirhopForegroundService`, `AirhopBootReceiver`, `AirhopBootService` and `AirhopMeshWidget` (Kotlin) have no spec: `setBackgroundServiceEnabled` on the BLE module starts and stops the first, `setAutoStartOnBoot` on the App module arms the start after a reboot, and `setMeshSnapshot` on the App module gives the notice and the widget one count to show. On iOS the same call writes the App Group store the `AirhopWidget` extension (`ios/AirhopWidget/`) reads, and asks WidgetKit to reload; the extension has no bridge, and draws only what that store holds.
 
+## One Module per Contract
+
+There is one BLE module (`AirhopBLEModule`). Extend it; never add a second. The same holds for every radio: a new capability goes into the module that owns the radio, and a new spec exists only for a genuinely separate contract, as pairing (a precondition to having Wi-Fi links) and the relay socket (an iOS-only shim) are.
+
 ## BLE Contract
 
 ```typescript
@@ -83,16 +89,18 @@ setBackgroundServiceEnabled(enabled: boolean): Promise<void>
 requestEnableBluetooth(): Promise<boolean>
 ```
 
-| Event                           | Payload                                             |
-| ------------------------------- | --------------------------------------------------- |
-| `AirhopBLE.packetReceived`      | `{ linkID, dataBase64 }`                            |
-| `AirhopBLE.linkConnected`       | `{ linkID, role: "central" \| "peripheral", rssi }` |
-| `AirhopBLE.linkDisconnected`    | `{ linkID }`                                        |
-| `AirhopBLE.rssiUpdated`         | `{ linkID, rssi }`                                  |
-| `AirhopBLE.adapterStateChanged` | `{ enabled }`, on a real change only                |
-| `AirhopBLE.scanFailed`          | `{ errorCode }`, Android                            |
-| `AirhopBLE.powerStateChanged`   | `{ batteryPercent, charging }`, Android, coalesced  |
-| `AirhopBLE.meshStopRequested`   | `{}`, Android notification button                   |
+| Event                           | Payload                                                        |
+| ------------------------------- | -------------------------------------------------------------- |
+| `AirhopBLE.packetReceived`      | `{ linkID, dataBase64 }`                                       |
+| `AirhopBLE.linkConnected`       | `{ linkID, role: "central" \| "peripheral", rssi, maxFrame? }` |
+| `AirhopBLE.linkMaxFrameChanged` | `{ linkID, maxFrame }`, a peripheral link's late MTU exchange  |
+| `AirhopBLE.linkDisconnected`    | `{ linkID }`                                                   |
+| `AirhopBLE.rssiUpdated`         | `{ linkID, rssi }`                                             |
+| `AirhopBLE.adapterStateChanged` | `{ enabled }`, on a real change only                           |
+| `AirhopBLE.scanFailed`          | `{ errorCode }`, Android                                       |
+| `AirhopBLE.advertiseFailed`     | `{ errorCode }`, Android                                       |
+| `AirhopBLE.powerStateChanged`   | `{ batteryPercent, charging }`, Android, coalesced             |
+| `AirhopBLE.meshStopRequested`   | `{}`, Android notification button                              |
 
 `localName` is Android's peer ID for scan-response service data; iOS accepts it for signature parity and advertises the service UUID alone.
 
@@ -125,10 +133,6 @@ Both native modules hold these as constants and advertise, scan and serve on the
 | ------------------- | -------------------------------------- |
 | Service UUID        | `F47B5E2D-4A9E-4C5A-9B3F-8E1D2C3A4B5C` |
 | Characteristic UUID | `A1B2C3D4-E5F6-4A5B-8C9D-0E1F2A3B4C5D` |
-
-## One Module per Contract
-
-There is one BLE module (`AirhopBLEModule`). Extend it; never add a second. The same holds for every radio: a new capability goes into the module that owns the radio, and a new spec exists only for a genuinely separate contract, as pairing (a precondition to having Wi-Fi links) and the Tor socket (an iOS-only shim) are.
 
 ## What Not to Do
 

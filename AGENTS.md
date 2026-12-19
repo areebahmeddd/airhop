@@ -165,16 +165,12 @@ Comments here are dense on purpose. The bar for keeping one is that it says some
 
 ## Common Mistakes to Avoid
 
-| Mistake                                     | Correct approach                                                                  |
-| ------------------------------------------- | --------------------------------------------------------------------------------- |
-| Using `Math.random()` for a nonce           | `crypto.getRandomValues`, or `secureRandom()` for a privacy-relevant number       |
-| Storing keys in a Zustand store             | Zustand persists to MMKV; keys go through `src/core/crypto/keychain.ts`           |
-| Writing routing logic in Swift or Kotlin    | Routing lives in `src/core/mesh/routing/flood-router.ts`                          |
-| Creating a new native module for BLE        | Extend `AirhopBLEModule`; there is one BLE module                                 |
-| Hardcoding a relay URL                      | `GeoRelayDirectory` reads `src/data/relays.ts`, generated from `nostr_relays.csv` |
-| Writing a user-facing string inline         | Add a key to `src/i18n/locales/en.ts` and use `T("key")`                          |
-| Using `marginLeft` / `left` in a stylesheet | Use `marginStart` / `start`, so right-to-left flips                               |
-| Changing packet byte layout "to fix a bug"  | Understand the wire format in `docs/spec/PROTOCOLS.md` first                      |
+| Mistake                                    | Correct approach                                                                  |
+| ------------------------------------------ | --------------------------------------------------------------------------------- |
+| Writing routing logic in Swift or Kotlin   | Routing lives in `src/core/mesh/routing/flood-router.ts`                          |
+| Creating a new native module for BLE       | Extend `AirhopBLEModule`; there is one BLE module                                 |
+| Hardcoding a relay URL                     | `GeoRelayDirectory` reads `src/data/relays.ts`, generated from `nostr_relays.csv` |
+| Changing packet byte layout "to fix a bug" | Understand the wire format in `docs/spec/PROTOCOLS.md` first                      |
 
 ## Specialized Agents
 

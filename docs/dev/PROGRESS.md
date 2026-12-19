@@ -80,7 +80,7 @@ What exists, grouped by the milestone that opened each area; later work in an ar
 
 - [x] Noise XX: the full pattern over `@noble`, transport encrypt and decrypt, replay window
 - [x] Noise X: one-way seals for courier mail and internet DMs
-- [x] Fragmentation: split and reassemble (467 data bytes per 512-byte frame), dropped after 30 s idle or 5 min in all, 128 concurrent assemblies
+- [x] Fragmentation: split and reassemble (464 data bytes per 512-byte frame, cut smaller for a narrower link), dropped after 30 s idle or 5 min in all, 128 concurrent assemblies
 - [x] Gossip sync: GCS filter reconciliation (Golomb-Rice, TLV wire format)
 - [x] Courier store: sealed envelopes, trust tiers, spray-and-wait, daily recipient tags
 - [x] Message router: broadcast, unicast, courier fallback
@@ -90,8 +90,9 @@ What exists, grouped by the milestone that opened each area; later work in an ar
 ### v0.7.0: Internet Bridge and Voice
 
 - [x] Nostr client: SimplePool, auto-reconnect, proxy config, and relay sign-in (NIP-42) with each operation's own key, one key per connection
-- [x] Forward-secret internet DMs between Airhop phones: sealed to a one-time or weekly last-resort key handed over privately; bitchat peers keep plain NIP-17
+- [x] Forward-secret internet DMs between Airhop phones: sealed to a one-time or weekly last-resort key handed over privately; bitchat peers keep bitchat's gift wrap
 - [x] NIP-17/59 gift-wrap DMs, HKDF key derivation
+- [x] Plain NIP-17 DMs from other Nostr apps shown as text and answered in the form those apps read
 - [x] Geo-relays: Haversine nearest relays from the bundled CSV; the channel info sheet lists the relays carrying a cell and marks the ones the user added
 - [x] Geohash presence: kind 20001 heartbeats every 40 to 80 s, never finer than precision 5
 - [x] Nostr courier drops (kind 1401, NIP-40 expiry)

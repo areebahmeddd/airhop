@@ -126,10 +126,10 @@ Airhop chooses a transport per message. Bluetooth is the only one that needs no 
 Notes on the numbers:
 
 - Text messages (channel and DM) are tiny and effectively instant on any transport. Throughput only matters for files.
-- The ~18 KiB/s figure is 467 bytes per fragment sent one every 25 ms. The delay is required: without it the radio drops fragments and the transfer never completes.
+- The ~18 KiB/s figure is 464 bytes per fragment sent one every 25 ms. A link whose MTU leaves less than a full 512-byte frame carries smaller fragments, and a send is cut for the narrowest link it goes down. The delay is required: without it the radio drops fragments and the transfer never completes.
 - A channel attachment paces at 30 ms instead (~15 KiB/s), since each broadcast fragment requires one radio write per connected peer, increasing airtime usage as the room grows.
 - A 1 MiB file (the per-file cap) takes about 56 seconds to one peer. bitchat rejects anything larger as it decodes the packet, so raising the cap would break compatibility.
-- LAN needs no such pacing, since the 25 ms delay is a Bluetooth requirement rather than a protocol one. The 467-byte fragment size stays regardless: the receiver reassembles by index and a peer may be relaying to Bluetooth next.
+- LAN needs no such pacing, since the 25 ms delay is a Bluetooth requirement rather than a protocol one. The Bluetooth-sized fragments stay regardless: the receiver reassembles by index and a peer may be relaying to Bluetooth next.
 - Wi-Fi Aware doesn't work across platforms. Apple requires pairing that Android can't complete, so connections are limited to Android-to-Android or iPhone-to-iPhone (iOS 26+, paired once).
 - Nostr relays carry small signed events, not file bytes. A photo or voice note for someone out of radio range, or a voice note to a group, goes the way bitchat sends one ([Blossom](https://github.com/nostr-protocol/nips/blob/master/B7.md)): encrypted on the phone under a key of its own, uploaded to a public media server, and pointed at by a private message that carries the key. The server holds ciphertext it cannot open and sees the uploading and downloading IP addresses. Videos and other files travel only over Bluetooth, LAN or Wi-Fi, since bitchat renders only photos and voice notes this way.
 - A courier envelope is sealed to a one-time prekey before it leaves, so the carrier holding it cannot read it, and it is dropped after 24 hours if nobody meets the recipient. Text only: media is never couriered.

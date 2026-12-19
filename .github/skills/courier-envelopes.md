@@ -2,7 +2,7 @@
 description: >
   Reference for one-time prekey bundles (0x24), the forward-secret courier
   envelopes that seal to them, and how carriers deposit, hand over and spray
-  them. Read before touching prekey-bundle.ts, prekey-store.ts, courier-store.ts
+  them. Read this before touching prekey-bundle.ts, prekey-store.ts, courier-store.ts
   or any offline-delivery path. Breaking forward secrecy here is silent: the
   message still delivers, it just stops being protected.
 ---
@@ -25,7 +25,7 @@ How a DM reaches someone out of range: sealed once, carried by phones that may m
 
 ## Why Prekeys
 
-An envelope sealed to the recipient's long-lived static key is exposed the day that key leaks. Each device therefore publishes a batch of single-use public keys; a sender seals to one, the recipient opens it and destroys that key, and a later compromise of the static key opens no past mail. It fails **silently** if broken, so reviews check it explicitly.
+An envelope sealed to the recipient's long-lived static key is exposed the day that key leaks. Each device therefore publishes a batch of single-use public keys; a sender seals to one, the recipient opens it and destroys that key, and a later compromise of the static key opens no past mail. Broken, it fails **silently**, so reviews check it explicitly.
 
 ## Prekey Bundle (`0x24`)
 
@@ -40,7 +40,12 @@ TLV with 2-byte big-endian lengths. Broadcast and relayed; never carried by goss
 
 The signature covers, in order: the 1-byte-length-prefixed context `"bitchat-prekey-bundle-v1"`, the 32-byte Noise key, a 1-byte prekey count, each (id BE, key), then `generatedAt` BE. Duplicate prekey IDs are refused at decode, so one consumed ID never shadows another.
 
-**Accepting one** (`onPrekeyBundle`, as bitchat's `BLEService.handlePrekeyBundle`): the owner is `hex(SHA-256(noiseStaticPublicKey))[0:16]`; the packet's `senderID` must be that owner; the packet signature and the bundle signature must both verify against `bundleSigningKey(owner)`: a key the owner proved in a session (`0x21`), or a verified contact's, never the announce pin or an unverified card, since whoever signed the bundle reads the mail sealed to it. With no such key yet the flood still relays it for others, and it is held (the latest per owner, 64 owners, oldest owner out, bitchat's `pendingPrekeyBundleCap`) until the owner's proof lands, then checked against the proven key. Bundles are never synced, so one dropped here may not come again. Our own bundle coming back is ignored. `ingest` records the key each bundle verified under, lets a bundle under another key replace it whatever its date, and refuses one dated more than 5 minutes ahead, since a far-future date would pin itself as newest (bitchat's `maxFutureClockSkewSeconds`). `assign` never seals to a record with no verifying key. Every proof drops what is held for that peer under any other key (`forgetUnlessSignedBy`, bitchat's `invalidate(forNoiseKey:unlessSignedBy:)`).
+**Accepting one** (`onPrekeyBundle`, as bitchat's `BLEService.handlePrekeyBundle`):
+
+- **Owner.** `hex(SHA-256(noiseStaticPublicKey))[0:16]`, and the packet's `senderID` must be that owner. Our own bundle coming back is ignored.
+- **Signatures.** The packet signature and the bundle signature must both verify against `bundleSigningKey(owner)`: a key the owner proved in a session (`0x21`), or a verified contact's. Never the announce pin or an unverified card, since whoever signed the bundle reads the mail sealed to it.
+- **No key yet.** The flood still relays it for others, and it is held (the latest per owner, 64 owners, oldest owner out, bitchat's `pendingPrekeyBundleCap`) until the owner's proof lands, then checked against the proven key. Bundles are never synced, so one dropped here may not come again. Every proof drops what is held for that peer under any other key (`forgetUnlessSignedBy`, bitchat's `invalidate(forNoiseKey:unlessSignedBy:)`).
+- **Storing.** `ingest` records the key each bundle verified under, lets a bundle under another key replace it whatever its date, and refuses one dated more than 5 minutes ahead, since a far-future date would pin itself as newest (bitchat's `maxFutureClockSkewSeconds`). `assign` never seals to a record with no verifying key.
 
 ## Prekey Rules
 

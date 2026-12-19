@@ -4,8 +4,8 @@ description: >
   the bitchat1: envelope inside them, courier drops (kind 1401) and relay
   subscriptions. Read this before touching src/core/nostr/. The layering has
   key and verification requirements that are not obvious from the NIPs alone,
-  and the cipher sent is deliberately not the published NIP-44, though the
-  published one is opened on receive.
+  and the cipher sent to bitchat peers is deliberately not the published
+  NIP-44, which is opened on receive and sent only to standard Nostr clients.
 ---
 
 # Nostr Gift Wrap and Courier Relay
@@ -14,18 +14,19 @@ How a DM, a receipt or parked courier mail crosses the internet when no radio re
 
 ## Key Files
 
-| Path                                 | Holds                                                                                            |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| `src/core/nostr/gift-wrap.ts`        | `wrapDm`, `unwrapDm`, `deriveNostrPrivKey`                                                       |
-| `src/core/nostr/bitchat-nip44.ts`    | bitchat's `nip44-v2` encryption, even-Y key normalization                                        |
-| `src/core/nostr/bitchat-envelope.ts` | The `bitchat1:` content: DM, receipt, contact card and prekey batch                              |
-| `src/core/nostr/courier-relay.ts`    | `publishCourierDrop`, `subscribeCourierDrops` (kind 1401)                                        |
-| `src/core/nostr/nostr-client.ts`     | `NostrClient`: pool, per-relay subscriptions, `isConnected`, `isDMConnected`                     |
-| `src/core/nostr/processed-events.ts` | Wraps and courier mail already opened, kept across launches (own MMKV partition, wiped on panic) |
-| `src/core/nostr/geohash-identity.ts` | Per-cell identity for location channels and their DMs                                            |
-| `src/services/mesh-service.ts`       | Inbox subscription, `publishNostrAck`, `sendReadReceipts`                                        |
-| `src/services/tor-routing.ts`        | Whether relay sockets may open at all                                                            |
-| `bitchat/bitchat/Nostr/`             | Reference: `NostrProtocol.swift`, `NostrEmbeddedBitChat.swift`                                   |
+| Path                                                 | Holds                                                                                            |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `src/core/nostr/gift-wrap.ts`                        | `wrapDm`, `wrapPlainDm`, `unwrapDm`, `deriveNostrPrivKey`                                        |
+| `src/core/nostr/bitchat-nip44.ts`                    | bitchat's `nip44-v2` encryption, even-Y key normalization                                        |
+| `src/core/nostr/bitchat-envelope.ts`                 | The `bitchat1:` content: DM, receipt, contact card and prekey batch                              |
+| `src/core/nostr/dm-prekeys.ts`, `dm-prekey-store.ts` | Forward-secret DMs between Airhop phones: key batches and the local pool                         |
+| `src/core/nostr/courier-relay.ts`                    | `publishCourierDrop`, `subscribeCourierDrops` (kind 1401)                                        |
+| `src/core/nostr/nostr-client.ts`                     | `NostrClient`: pool, per-relay subscriptions, `isConnected`, `isDMConnected`                     |
+| `src/core/nostr/processed-events.ts`                 | Wraps and courier mail already opened, kept across launches (own MMKV partition, wiped on panic) |
+| `src/core/nostr/geohash-identity.ts`                 | Per-cell identity for location channels and their DMs                                            |
+| `src/services/mesh-service.ts`                       | Inbox subscription, `publishNostrAck`, `sendReadReceipts`                                        |
+| `src/services/tor-routing.ts`                        | Whether relay sockets may open at all                                                            |
+| `bitchat/bitchat/Nostr/`                             | Reference: `NostrProtocol.swift`, `NostrEmbeddedBitChat.swift`                                   |
 
 ## Keys
 
@@ -47,8 +48,8 @@ content (a bitchat1: envelope)
 ```
 
 - **Cipher.** Both layers use `bitchatNip44Encrypt`: XChaCha20-Poly1305, key `HKDF(compressed ECDH point, salt empty, info "nip44-v2")`, no padding, framed `"v2:" + base64url(nonce24 || ciphertext || tag)`. It is not NIP-44 and must stay byte-identical to bitchat's, since the event signature covers the ciphertext. Reaching for `nip44` in nostr-tools to send moves a bitchat peer onto NIP-44 for every later reply, silently at both ends.
-- **Receiving the published NIP-44 v2.** bitchat also speaks it, to standard Nostr clients, and learns each npub's mode from what it receives, so Airhop opens it (nostr-tools) but never sends it. Every layer whose content starts `"v2:"` is legacy and anything else is NIP-44, and the seal must match its gift wrap. The NIP-44 path takes bitchat's checks for that mode: every outer `p` tag names us, the seal has no tags, and the rumor is unsigned, its `id` is its real one, and its `p` tags, if any, name us.
-- **Plain NIP-17.** A rumor without the `bitchat1:` envelope, from another Nostr app, shows as text under the sender's npub, keyed by the rumor ID, with no receipts. It is dropped when empty, over 16 KiB, prefixed `verify:`, or our own self-copy.
+- **Receiving the published NIP-44 v2.** bitchat also speaks it, to standard Nostr clients, and learns each npub's mode from what it receives, so Airhop opens it (nostr-tools) and sends it only to a standard client (below). Every layer whose content starts `"v2:"` is bitchat's cipher and anything else is NIP-44, and the seal must match its gift wrap. The NIP-44 path takes bitchat's checks for that mode: every outer `p` tag names us, the seal has no tags, and the rumor is unsigned, its `id` is its real one, and its `p` tags, if any, name us.
+- **Plain NIP-17.** A rumor without the `bitchat1:` envelope, from another Nostr app, shows as text under the sender's npub, keyed by the rumor ID, with no receipts. It is dropped when empty, over 16 KiB, prefixed `verify:`, or our own self-copy. A Nostr-only sender of one goes into `plainSenders` (`nostr-keys-store.ts`), and a `bitchat1:` DM from them takes them out. Replies to a sender in it go through `wrapPlainDm`: published NIP-44 in both layers, the rumor `[["p", recipient]]` with its `id` and the text bare, seal and wrap backdated up to two days by `secureRandom` (nostr-tools' NIP-59 helpers blur with `Math.random`). No timer, no receipt expected: a relay accepting it resolves the outbox entry, and the rumor keeps the message's `createdAtMs`, so a retry has the same `id`. The thread offers no reactions there, since that app would show the raw token.
 - **Keys.** Private keys are normalized to even Y before ECDH, and decrypt tries both parities of the sender's x-only key, as bitchat does.
 - **Timestamps.** Seal and wrap `created_at` are randomized ±15 minutes (bitchat's window, not NIP-59's two days). The rumor keeps the real send time.
 - **The throwaway key** is new for every wrap, so relays see neither sender nor linkage between wraps.
@@ -67,13 +68,18 @@ No recipient tag is checked on the rumor: the seal is encrypted to our key, so a
 
 bitchat never puts raw text in a Nostr DM. The rumor's content is `"bitchat1:" + base64url(packet)`, where the packet is an unsigned `NOISE_ENCRYPTED` frame (the mesh wire format) holding a Noise payload: `PRIVATE_MESSAGE`, `DELIVERED`, `READ_RECEIPT`, or Airhop's `CONTACT_CARD` and `DM_PREKEYS`. A bitchat client drops a DM without the prefix.
 
-- Content is capped at one `PrivateMessagePacket`, 255 UTF-8 bytes; `encodeBitchatDmEnvelope` returns null past it. Decoding also accepts bitchat's extended content (`0x02`, up to 16,000 bytes), which it sends only for a media marker.
+- Content is capped at one `PrivateMessagePacket`, 255 UTF-8 bytes; `encodeBitchatDmEnvelope` returns null past it. A remote media marker alone goes longer, as extended content (`0x02`, up to 16,000 bytes), as bitchat sends it.
 - A pseudonymous (location-channel) DM puts random bytes in `senderID`, never our mesh ID, which would tie the cell identity to it.
 - **Receipts.** A message read after its sender left range has no mesh route for its receipt, so `sendReadReceipts` sends it over Nostr; a DM that arrived over Nostr is acknowledged over Nostr. Couriered mail is acknowledged over both routes.
 
 ## Forward-Secret DMs Between Airhop Phones
 
-`src/core/nostr/dm-prekeys.ts`, `dm-prekey-store.ts`; [PROTOCOLS section 7.2](../../docs/spec/PROTOCOLS.md#72-forward-secret-internet-dms-between-airhop-phones). To a peer proven to run Airhop the `bitchat1:` content goes sealed (Noise X, `"airhop1:"` prefix) to one of their one-time keys, else their weekly last-resort key, else the long-term key as bitchat sends it. Keys arrive in a signed batch (`0x57`) meant for one contact, inside the session with `0x54` or inside a gift wrap, never broadcast. The seal proves the sender's peer ID: it binds the npub to that peer, over a mapping another peer only claimed, and a one-time key opens only for the peer it was handed to and is deleted as it opens. Batches carry a rising `issuedAt`, so a delayed copy cannot roll a contact back. A message under the long-term key earns its sender a batch; one that does not open earns a batch flagged to resend queued mail, even from a peer not yet proven. The local pool (four keychain values) never evicts a key a contact may still seal to, and holds at most one batch unused and one retired per contact. Receipts, batches and location DMs stay unsealed.
+The construction is in [PROTOCOLS.md section 7.2](../../docs/spec/PROTOCOLS.md#72-forward-secret-internet-dms-between-airhop-phones).
+
+- **Sealing.** To a peer proven to run Airhop, the `bitchat1:` content goes sealed (Noise X, `"airhop1:"` prefix) to one of their one-time keys, else their weekly last-resort key, else the long-term key as bitchat sends it. Receipts, batches and location DMs stay unsealed.
+- **What the seal proves.** The sender's peer ID: it binds the npub to that peer, over a mapping another peer only claimed. A one-time key opens only for the peer it was handed to and is deleted as it opens.
+- **Batches.** Keys arrive in a signed batch (`0x57`) meant for one contact, inside the session with `0x54` or inside a gift wrap, never broadcast. Each carries a rising `issuedAt`, so a delayed copy cannot roll a contact back. A message under the long-term key earns its sender a batch; one that does not open earns a batch flagged to resend queued mail, even from a peer not yet proven.
+- **Local pool.** Four keychain values. It never evicts a key a contact may still seal to, and holds at most one batch unused and one retired per contact.
 
 ## Courier Drop (Kind 1401)
 
@@ -101,10 +107,10 @@ content: base64(CourierEnvelope TLV), as bitchat's createCourierDropEvent
 
 ## What Not to Do
 
-- Use nostr-tools `nip44`, or any standard NIP-44 library, for DM layers.
+- Use nostr-tools `nip44`, or any standard NIP-44 library, for a DM layer to anyone outside `plainSenders`.
 - Sign the rumor, or skip `verifyEvent(seal)` or the `seal.pubkey === rumor.pubkey` check.
 - Reuse a throwaway key across wraps or drops, or sign a drop with the device identity.
 - Use the Ed25519 signing key directly with nostr-tools; derive the secp256k1 key first.
-- Put raw text in a DM rumor, or our mesh ID in a location-channel envelope.
+- Put raw text in a DM rumor to anyone outside `plainSenders`, or our mesh ID in a location-channel envelope.
 - Subscribe across relays in one call, or open a relay socket around the Tor gate.
 - Pass `onauth` to nostr-tools or turn on `automaticallyAuth`, sign in with the main key for a gift wrap or courier drop, or prove a second key on a connection that has already seen one.

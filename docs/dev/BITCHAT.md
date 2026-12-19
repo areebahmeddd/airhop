@@ -159,7 +159,7 @@ Packets exceeding the link MTU are split into **469-byte fragments**:
 - Fragments relay independently through the mesh.
 - Reassembly happens at each receiving node (up to **128 concurrent assemblies**, **30 s timeout** from the last fragment received). All assemblies share 16 MiB, and each is capped at the largest frame its claimed type can decode from. A fragment whose inner type is itself a fragment is dropped, a reassembled `IS_RSR` packet is accepted only when every fragment carried `IS_RSR`, and a fragmented `REQUEST_SYNC` is taken only at TTL 0 and without `IS_RSR`.
 
-The default figure is sized so a fragment and its header fit a 512-byte write. bitchat cuts to the link's own write limit less 43 bytes instead, so on a link that negotiated more than 512 its fragments are larger, and it never cuts a fragment into fragments again. A client that fragments differently breaks interop with no error on either side. Airhop derives its own figure from the frame budget instead; see [PROTOCOLS.md](../spec/PROTOCOLS.md#34-fragmentation-the-budget-is-the-frame).
+The default figure is sized so a fragment and its header fit a 512-byte write. A packet too long for its link is cut to that link's write limit less 43 bytes instead, so on a link that negotiated more than 512 its fragments are larger, and a fragment is never cut into fragments again. The chunk size is the sender's choice, since a receiver reassembles by index. Airhop derives its own from the frame budget; see [PROTOCOLS.md](../spec/PROTOCOLS.md#34-fragmentation-the-budget-is-the-frame).
 
 ### 3.6 Presence and Discovery
 
@@ -678,7 +678,7 @@ These are bitchat's constants, not Airhop's.
 | Announce interval (isolated)  | 4 s                                | Presence heartbeat when alone                                                                                    |
 | Announce interval (connected) | 15 s ± 4 s, dense 30 s ± 8 s       | Presence heartbeat when in mesh                                                                                  |
 | Peer reachable window         | 60 s verified, 45 s unverified     | How long a peer stays "reachable" after last announce                                                            |
-| Fragment size                 | 469 bytes                          | Per-fragment chunk (BLE MTU limited)                                                                             |
+| Fragment size                 | 469 bytes                          | Per-fragment chunk at 512 bytes; a link's own write limit less 43 otherwise                                      |
 | Max concurrent assemblies     | 128                                | Fragment reassembly slots                                                                                        |
 | Fragment timeout              | 30 s, from the last fragment       | Abandon incomplete fragment sets                                                                                 |
 | Fragment assembly cap         | By claimed type, 16 MiB across all | Reassembled payload hard limit                                                                                   |
@@ -704,13 +704,16 @@ These are bitchat's constants, not Airhop's.
 
 ### Where Airhop Differs
 
-Airhop matches every value a carrier or peer can observe, because anything on the wire is judged by the other device's limits. Its only deliberate differences are local:
+Airhop holds to every limit a carrier or peer enforces, because anything on the wire is judged by the other device's limits. Where it differs, the value is its own to choose:
 
-| Constant        | bitchat | Airhop |
-| --------------- | ------- | ------ |
-| Outbox TTL      | 24 h    | 7 days |
-| DM inbox window | 24 h    | 7 days |
+| Constant             | bitchat | Airhop |
+| -------------------- | ------- | ------ |
+| Outbox TTL           | 24 h    | 7 days |
+| DM inbox window      | 24 h    | 7 days |
+| Fragment size        | 469 B   | 464 B  |
+| Couriers per message | 3       | 4      |
+| Reassembly budget    | 16 MiB  | 8 MiB  |
 
-The outbox is the sender's own queue and never goes on the wire. Courier envelopes held by others still expire at 24 h, as bitchat carriers enforce, so the sender's queue is the only thing that can deliver on a later encounter, and a week covers people who do not meet daily. Retries stay bounded by the 8-attempt cap rather than the clock, so the longer life costs no airtime. The inbox window follows it, because a sender republishes unacknowledged mail only on a delivery opportunity, so a one-day window would lose a message to someone away longer than that.
+The outbox is the sender's own queue and never goes on the wire. Courier envelopes held by others still expire at 24 h, as bitchat carriers enforce, so the sender's queue is the only thing that can deliver on a later encounter, and a week covers people who do not meet daily. Retries stay bounded by the 8-attempt cap rather than the clock, so the longer life costs no airtime. The inbox window follows it, because a sender republishes unacknowledged mail only on a delivery opportunity, so a one-day window would lose a message to someone away longer than that. Fragment size and courier count are the sender's choice, and 8 MiB still reassembles seven full files at once ([PROTOCOLS.md section 3.4](../spec/PROTOCOLS.md#34-fragmentation-the-budget-is-the-frame)).
 
 _For how Airhop behaves, read [ARCHITECTURE.md](../spec/ARCHITECTURE.md). The bitchat protocol is public domain (Unlicense). Airhop is MIT licensed._

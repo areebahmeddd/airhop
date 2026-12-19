@@ -6,7 +6,7 @@
 
 ## Before Any Suggestion
 
-Read [`AGENTS.md`](../AGENTS.md) at the repository root in full. It is the canonical guide for every agent here, Copilot included: where things live, the crypto, storage, protocol, native, copy, TypeScript, design and comment rules, and the four documents to read before writing code. Follow it exactly; where this file and `AGENTS.md` could disagree, `AGENTS.md` wins.
+Read [`AGENTS.md`](../AGENTS.md) at the repository root in full. It is the canonical guide for every agent here, Copilot included. Follow it exactly; where this file and `AGENTS.md` could disagree, `AGENTS.md` wins.
 
 Before working on a subsystem, also read its skill in [`skills/`](skills/). `AGENTS.md` lists which skill covers what.
 

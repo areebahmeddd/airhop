@@ -9,7 +9,7 @@ This directory contains the application source code, organized by architectural 
 | `app/`           | The root component and the tab state machine                                 |
 | `bridge/`        | Hand-maintained TurboModule specs, resolved through the interop layer        |
 | `core/crypto/`   | Identity, Noise XX/X, Double Ratchet, and contact exchange                   |
-| `core/encoding/` | Binary and base64 encoding helpers shared across the protocol                |
+| `core/encoding/` | Base64 shared across the protocol                                            |
 | `core/mesh/`     | The mesh protocol, split by concern (see below)                              |
 | `core/move/`     | Device transfer: the code, handshake and bundle, pure                        |
 | `core/nostr/`    | Nostr client, NIP-59 gift-wrap, geohash relay discovery, and presence        |
