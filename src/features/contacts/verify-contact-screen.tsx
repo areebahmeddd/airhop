@@ -9,11 +9,11 @@
 //
 //   Scan their code     they are here, and the camera witnesses the exchange.
 //                       Imports keys as well as confirming them, which is why
-//                       it alone may re-pin (addVerifiedContact)
+//                       it alone may re-pin (addVerifiedContact).
 //   Compare a code      each reads their own six words over a channel they
 //                       trust, and the other checks them against "Their code".
 //                       The app witnesses nothing, the human does. Imports
-//                       nothing, so it grants no re-pinning power
+//                       nothing, so it grants no re-pinning power.
 //
 // Both earn the same shield, and differ only in what else they may do. Either
 // way the shield is per phone: checking their code verifies them here, and they

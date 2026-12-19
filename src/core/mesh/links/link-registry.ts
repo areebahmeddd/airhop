@@ -8,9 +8,9 @@
 // It holds links and answers questions about them. What it decides is which
 // of a peer's links a broadcast goes down, a link-table question, which
 // Bluetooth links are too backed up to take live media (CROWDED_BLE_QUEUE),
-// and which are too narrow for a frame (maxFrame).
-// Which packet goes where, what makes a peer count as direct, and what a
-// refused write means all stay in services/mesh-service.ts.
+// and which are too narrow for a frame (maxFrame). Which packet goes where,
+// what makes a peer count as direct, and what a refused write means all stay
+// in services/mesh-service.ts.
 //
 // Two things a change here must keep. One question gets one answer covering
 // every transport, never an answer per transport for the caller to combine.
@@ -416,8 +416,7 @@ export class LinkRegistry {
   // How crowded the mesh looks. The flood router scales relay jitter and the
   // time-critical TTL cap by it.
   //
-  // Peers, not links, and Bluetooth only. Both halves matter and both match
-  // bitchat, whose degree is `peerRegistry.connectedCount`:
+  // Peers, not links, and Bluetooth only. Both halves matter:
   //
   //   * Peers, because Bluetooth is dual-role. Two phones that meet each dial
   //     the other, so one neighbor is two links, and counting links reads a
@@ -529,16 +528,16 @@ export class LinkRegistry {
   }
 
   // The writes one broadcast makes, each a list of links tried in turn until
-  // one takes the bytes: per transport, one per bound peer, on its most
-  // recently bound link with its others behind it, and one per link nobody has
-  // announced on, since that could be anyone.
+  // one takes the bytes: per transport, one per bound peer, its links in send
+  // order (inSendOrder), and one per link nobody has announced on, since that
+  // could be anyone.
   //
   // One per peer because Bluetooth is dual-role: two phones that meet each dial
   // the other, and writing both links doubles the airtime of everything the
   // mesh floods for a copy the far deduplicator throws away. Per transport, so
-  // a peer also held on LAN keeps getting its Bluetooth copy. A peer's links
-  // go in send order (inSendOrder), and a link too narrow for `frame` drops out,
-  // taking the write with it when it was the peer's last.
+  // a peer also held on LAN keeps getting its Bluetooth copy. A link too narrow
+  // for `frame` drops out, taking the write with it when it was the peer's
+  // last.
   private fanout(options: BroadcastOptions): string[][] {
     const ingressPeer =
       options.exclude === undefined

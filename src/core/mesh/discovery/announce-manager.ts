@@ -30,10 +30,10 @@ import {
 } from "../wire/packet-codec";
 import { fitNickname, normalizeNickname } from "./nickname";
 
-// Announce cadence adapts to whether we can currently hear anyone, matching
-// bitchat: a short tick while isolated, so a first link hears from us again
-// within seconds (the announce sent at link-up can be lost), then a jittered
-// 15-30s once connected to keep steady-state traffic (and battery) low.
+// Announce cadence adapts to whether we can currently hear anyone: a short
+// tick while isolated, so a first link hears from us again within seconds (the
+// announce sent at link-up can be lost), then a jittered 15-30s once connected
+// to keep steady-state traffic (and battery) low.
 const ANNOUNCE_ISOLATED_MS = 4_000;
 const ANNOUNCE_CONNECTED_MIN_MS = 15_000;
 // Exported because ANNOUNCE is the only thing that refreshes a peer's
@@ -62,10 +62,9 @@ export const ANNOUNCE_MAX_SKEW_MS = 15 * 60 * 1000;
 // Whether an ANNOUNCE is close enough to our clock to act on.
 //
 // The `now < ANNOUNCE_MAX_SKEW_MS` guard accepts everything early in the epoch
-// rather than underflowing. bitchat does the same thing for the same reason: a
-// device whose clock has not been set yet should still be able to join a mesh,
-// and unsigned subtraction on a near-zero clock is how that turns into silently
-// dropping every packet instead.
+// rather than underflowing. A device whose clock has not been set yet should
+// still be able to join a mesh, and unsigned subtraction on a near-zero clock is
+// how that turns into silently dropping every packet instead.
 export function isAnnounceFresh(
   timestampMs: number,
   nowMs: number,
@@ -80,9 +79,9 @@ export function isAnnounceFresh(
 const TLV_NICKNAME = 0x01;
 const TLV_NOISE_PUB = 0x02;
 const TLV_SIGNING_PUB = 0x03;
-const TLV_CAPABILITIES = 0x05; // bitchat capabilities bitfield (little-endian)
-const TLV_BRIDGE_GEOHASH = 0x06; // bitchat bridge cell (decoded, ignored)
-// A geohash is at most 12 characters; bitchat writes and reads no longer cell.
+const TLV_CAPABILITIES = 0x05; // capabilities bitfield (little-endian)
+const TLV_BRIDGE_GEOHASH = 0x06; // bridge cell (decoded, ignored)
+// A geohash is at most 12 characters.
 const MAX_GEOHASH_BYTES = 12;
 
 // Airlink's own TLVs, read but never written.
@@ -120,13 +119,12 @@ export const Capability = {
   bridge: 1 << 7,
   // Finalized direct-message media encrypted as Noise payload 0x20 before
   // outer BLE fragmentation. A peer without this bit needs the signed directed
-  // raw-file path, which is not confidential and is being retired.
+  // raw-file path, which is not confidential.
   //
   // A discovery hint only: enough to start a handshake, never enough to select
   // encrypted sending or create a pin. Anyone can copy a victim's public Noise
   // key and self-sign an announce carrying whatever bits they like, so only the
-  // same bit inside an authenticated 0x21 decides anything. Same rule bitchat
-  // applies to its own private-media migration.
+  // same bit inside an authenticated 0x21 decides anything.
   privateMedia: 1 << 8,
   // Stable private-media IDs are durably deduplicated by the receiver, so a
   // sender may safely retry. Does not replace bit 8; it only adds retry.
@@ -160,8 +158,7 @@ export const Capability = {
 } as const;
 
 // Minimal little-endian encoding with trailing zero bytes dropped, always at
-// least one byte so an empty set stays distinct from an absent TLV, as bitchat
-// encodes it.
+// least one byte so an empty set stays distinct from an absent TLV.
 export function encodeCapabilities(bits: number): Uint8Array {
   let value = bits >>> 0;
   const bytes: number[] = [];
@@ -173,7 +170,7 @@ export function encodeCapabilities(bits: number): Uint8Array {
 }
 
 // Reads the low bytes into a JS-safe integer; bytes beyond the defined bits are
-// ignored for forward compatibility, as bitchat decodes them.
+// ignored for forward compatibility.
 export function decodeCapabilities(value: Uint8Array): number {
   let bits = 0;
   const n = Math.min(value.length, 6); // stay within 2^48 to avoid float loss
@@ -186,7 +183,7 @@ export interface AnnounceInfo {
   nickname: string;
   noisePubKey: Uint8Array; // 32 bytes X25519
   signingPubKey: Uint8Array; // 32 bytes Ed25519
-  capabilities: number; // bitchat capability bits (TLV 0x05); 0 when absent
+  capabilities: number; // capability bits (TLV 0x05); 0 when absent
   bridgeGeohash?: string; // rendezvous cell a bridge peer advertises (TLV 0x06)
   firmwareVersion?: number; // relay firmware version (TLV 0xB0), packed
   isRelay: boolean; // relay marker (TLV 0xB1 bit 0); false when absent
@@ -214,8 +211,7 @@ export function encodeAnnouncePayload(
   writeTlv(buf, TLV_NOISE_PUB, identity.noiseStaticPubKey);
   writeTlv(buf, TLV_SIGNING_PUB, identity.signingPubKey);
 
-  // Only advertise capabilities when we have some: a peer with no bits looks
-  // like an old client (no TLV), matching bitchat's nil-when-absent semantics.
+  // Only advertise capabilities when we have some; an absent TLV reads as none.
   if (capabilities !== 0) {
     writeTlv(buf, TLV_CAPABILITIES, encodeCapabilities(capabilities));
   }
@@ -316,9 +312,8 @@ export class AnnounceManager {
   // window only; ingress refuses anything older.
   private readonly stamped: number[] = [];
 
-  // Build and return a signed ANNOUNCE packet ready to send. TLV 0x04 is never
-  // written (see encodeAnnouncePayload).
-  // Pass capabilities (bitchat capability bits) to include TLV 0x05.
+  // A signed ANNOUNCE ready to send. Nonzero capabilities ride TLV 0x05; TLV
+  // 0x04 is never written (see encodeAnnouncePayload).
   buildPacket(
     identity: Identity,
     nickname: string,
@@ -417,9 +412,8 @@ export class AnnounceManager {
     this.broadcastFn = null;
   }
 
-  // Validate that an incoming ANNOUNCE packet is self-consistent:
-  // the signature must verify against the signing key declared in the payload.
-  // Returns parsed info on success, null on failure (caller must drop the packet).
+  // Self-consistency only: the signature must verify against the signing key
+  // the payload itself carries. Null means drop the packet.
   validateAndParse(packet: Packet): AnnounceInfo | null {
     const info = decodeAnnouncePayload(packet.payload, packet.senderID);
     if (!info) return null;

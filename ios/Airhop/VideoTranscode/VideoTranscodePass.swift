@@ -3,12 +3,11 @@
 // TypeScript planned (core/mesh/video/transcode-plan.ts). No decisions here:
 // whether to shrink, to what budget, and whether to retry are all TypeScript's.
 //
-// bitchat's VideoTranscoder pass, with three additions. The video
-// composition and the writer both carry BT.709, which is what makes
+// The video composition and the writer both carry BT.709, which is what makes
 // AVFoundation tone map an HDR (HLG, Dolby Vision) source to SDR rather than
 // pass HDR values through as if they were SDR; the order matters, since a
 // 10-bit to 8-bit cut before the color conversion bands. The pass reports
-// progress and can be canceled, leaving no file behind. And the writer gets no
+// progress and can be canceled, leaving no file behind. The writer gets no
 // metadata, so the source's location, device and dates stay behind.
 //
 // No React import, so `swift test` covers it on any Mac.
@@ -85,8 +84,8 @@ enum VideoTranscodeProbing {
 }
 
 final class VideoTranscodePass {
-  // The AAC encoder's floor at 16 kHz mono varies by OS; bitchat falls
-  // back to its push-to-talk bitrate when the planned one is refused.
+  // The AAC encoder's floor at 16 kHz mono varies by OS, so a refused planned
+  // bitrate falls back to the push-to-talk one.
   private static let fallbackAudioBitrate = 16_000
   private static let audioSampleRate = 16_000.0
   // Progress is reported in steps of this, not per frame.

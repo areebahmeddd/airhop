@@ -186,8 +186,9 @@ export function formatPercent(fraction: number): string {
 // a file just over the cap never reads as equal to it ("1.1 MiB, over the
 // 1.0 MiB limit").
 export function formatBytes(bytes: number, roundUp = false): string {
-  // Ungrouped: no branch exceeds 1023 before promotion, and "1,023 B" is
-  // noise. Latin digits with the locale's decimal separator ("1,4 MiB").
+  // Ungrouped: no branch shows more than 1024 before the unit switches at the
+  // exact boundary, and "1,023 B" is noise. Latin digits with the locale's
+  // decimal separator ("1,4 MiB").
   const round = roundUp ? Math.ceil : (value: number) => value;
   if (bytes < 1024) return `${formatFixed(bytes, 0)} B`;
   if (bytes < 1024 * 1024) {

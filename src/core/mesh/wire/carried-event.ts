@@ -13,8 +13,8 @@ const GEOHASH_PRESENCE_KIND = 20001;
 export const LOCATION_NOTE_KIND = 1;
 const REACTION_KIND = 7;
 
-// What a gateway carries either way, as bitchat does: geohash chat, and the
-// kind 1 notes and kind 7 reactions an offline bitchat phone posts to a place.
+// What a gateway carries either way: geohash chat, and the kind 1 notes and
+// kind 7 reactions an offline phone posts to a place.
 // Nothing else (DMs, profiles, courier drops) crosses.
 export const GATEWAY_CARRIED_KINDS: ReadonlySet<number> = new Set([
   GEOHASH_CHANNEL_KIND,

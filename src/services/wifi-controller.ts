@@ -1,7 +1,7 @@
-// Decides whether the WiFi Aware fast path should be running, and makes reality
-// match: a desired state, an observed outcome, and one idempotent pass that
-// closes the gap and schedules a retry when it cannot. radio-controller.ts's
-// counterpart.
+// Decides whether the Wi-Fi Aware fast path should be running, and makes
+// reality match: a desired state, an observed outcome, and one idempotent pass
+// that closes the gap and schedules a retry when it cannot.
+// radio-controller.ts's counterpart.
 //
 // Both platforms, one reconciler. What differs is which failures each can
 // report, and every one is a `code` rather than a platform check. The one
@@ -10,7 +10,7 @@
 //
 // Unlike the BLE controller, no blocker is published. This is an extra link
 // between two phones on the same platform and BLE carries everything either
-// way, so a user whose WiFi is off has not lost the mesh. `onState` reports
+// way, so a user whose Wi-Fi is off has not lost the mesh. `onState` reports
 // which situation the transport is in, so the Mesh tab can say the fast path is
 // off in the same neutral voice it uses for battery saver.
 
@@ -50,7 +50,7 @@ export type WiFiDropReason = "radio" | "session";
 type WiFiFailure =
   // No Aware hardware, or an OS too old for the data path. Permanent.
   | "unsupported"
-  // WiFi off, tethering, the OS reclaiming the radio. Clears on its own.
+  // Wi-Fi off, tethering, the OS reclaiming the radio. Clears on its own.
   | "unavailable"
   // NEARBY_WIFI_DEVICES (or location, below API 33) missing.
   | "permission"
@@ -198,8 +198,8 @@ export class WiFiController {
         this.shortRunsAtMs.push(now);
       }
       this.started = false;
-      // Not reported as "WiFi off": the same edge arrives when native rebuilds
-      // the attach on a device whose WiFi is on. The retry answers within half
+      // Not reported as "Wi-Fi off": the same edge arrives when native rebuilds
+      // the attach on a device whose Wi-Fi is on. The retry answers within half
       // a second with a code that says which it was.
       this.generation += 1;
       // Idempotent; native has usually torn it down already.
@@ -207,7 +207,7 @@ export class WiFiController {
       // Android says when the radio is back, so the ladder is a backstop there;
       // iOS reports only the falling edge, so the ladder is its recovery. Only a
       // run that lasted resets it: a flapping transport pinned to the first rung
-      // is radio churn some WiFi stacks do not survive.
+      // is radio churn some Wi-Fi stacks do not survive.
       if (ranStably) this.attempt = 0;
       if (this.shortRunsAtMs.length >= UNSTABLE_RUNS) {
         this.unstable = true;
@@ -327,7 +327,8 @@ export class WiFiController {
       }
       // "unavailable" is the one the user can act on and the only one the Mesh
       // tab shows. A transient failure is reported as no reading rather than as
-      // WiFi being off, which would send someone to a toggle that is already on.
+      // Wi-Fi being off, which would send someone to a toggle that is already
+      // on.
       this.report(
         failure === "unavailable"
           ? "unavailable"

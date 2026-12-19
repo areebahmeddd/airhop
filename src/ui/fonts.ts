@@ -1,9 +1,9 @@
-// Single source of truth for the selectable monospace fonts.
+// The selectable monospace fonts.
 //
-// Adding a new font is a one-line entry here (plus loading its file in app.tsx).
-// Both the Appearance picker and the FontFamily.mono resolver (ui/theme.ts) read
-// from this table, so the family string is never duplicated and a new option can
-// never be silently mismapped the way a hand-written ternary would.
+// Adding one is an entry here plus loading its file in app.tsx. The Appearance
+// picker and the FontFamily.mono resolver (ui/theme.ts) both read this table,
+// so a family string is never written twice and an option cannot map to the
+// wrong font.
 
 import type { TranslationKey } from "@i18n";
 import type { FeatherIconName } from "@react-native-vector-icons/feather/static";

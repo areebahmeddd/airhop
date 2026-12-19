@@ -15,7 +15,7 @@
        decouples the mesh from the location permission and toggle, which is
        what lets discovery run in the background. The system scrubs
        iBeacon and Eddystone payloads in exchange; Airhop's 128-bit service
-       data is untouched, so bitchat interop is unaffected. -->
+       data is untouched. -->
   <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
   <uses-permission android:name="android.permission.CAMERA"/>
   <!-- ConnectivityManager.requestNetwork() throws SecurityException without
@@ -166,8 +166,8 @@
       android:name="org.onemindlabs.airhop.service.AirhopBootService"
       android:foregroundServiceType="connectedDevice"
       android:exported="false"/>
-    <!-- exported=true: BOOT_COMPLETED is a protected broadcast, and API 33+
-         requires every manifest receiver to state exported explicitly. -->
+    <!-- exported=true: BOOT_COMPLETED is a protected broadcast, and Android 12
+         requires every component with an intent filter to state exported. -->
     <receiver
       android:name="org.onemindlabs.airhop.service.AirhopBootReceiver"
       android:exported="true">

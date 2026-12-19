@@ -29,13 +29,11 @@ import { formatBytes, formatDuration, formatPercent } from "@utils/format";
 import React, { useMemo } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-// Attachments leave one at a time on one paced queue, so at most this many
-// transfer cards can be telling the user anything; the rest are at 0% and get
-// counted on a single line instead.
+// Sends leave one at a time on one paced queue, so past this many cards the
+// rest sit at 0% and are counted on a single line instead.
 const TRANSFER_CARD_LIMIT = 2;
 
-// A card's X glyph, kept small so the card stays compact. The percentage beside
-// it sits further away than the slop reaches.
+// A card's X glyph, kept small so the card stays compact.
 const TRANSFER_CLOSE_SIZE = 16;
 
 // One video being shrunk, pass by pass: one that comes out over budget is
@@ -109,12 +107,9 @@ export default function TransferProgressList({
 
   if (mine.length === 0 && preparing.length === 0) return null;
 
-  // Only the front of the queue gets a card. Attachments go out one at a time
-  // over one paced radio queue, so everything behind the first is sitting at 0%
-  // by definition: five voice notes fired off in a row produced five near
-  // identical cards, four of them reporting nothing, shoving the thread and the
-  // compose bar up the screen. One card for what is moving, one line for what
-  // is waiting.
+  // Only the front of the queue gets a card: a row of identical cards at 0%
+  // would push the thread and the compose bar up the screen while reporting
+  // nothing.
   const shown = mine.slice(0, TRANSFER_CARD_LIMIT);
   const queued = mine.length - shown.length;
 

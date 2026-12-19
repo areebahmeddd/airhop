@@ -1,5 +1,4 @@
-// Receive-side ceilings on a packet's decoded payload, per type, as bitchat
-// bounds them.
+// Receive-side ceilings on a packet's decoded payload, per type.
 //
 // DEFLATE lets ~1 KB on air declare ~1 MB decoded, which dedup and gossip then
 // hold on every node, so only media types get the framed-file ceiling; the rest
@@ -17,7 +16,7 @@ const MAX_DEFLATE_RATIO = 1032;
 // encoder, like this one, leaves those uncompressed.
 const MAX_MEDIA_DEFLATE_RATIO = 32;
 
-const FRAGMENT_BYTES = 1_280; // 13 B header + a 464 B chunk
+const FRAGMENT_BYTES = 1_280; // 13 B header + a chunk (Airhop sends 464 B)
 const CONTROL_BYTES = 4 * 1024; // announce, board post, prekeys: under ~750 B
 const REQUEST_SYNC_BYTES = 8 * 1024; // a 400 B filter plus TLVs
 const ENVELOPE_BYTES = 64 * 1024; // 16 KiB courier or carrier body plus TLVs

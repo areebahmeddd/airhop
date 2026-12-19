@@ -1,6 +1,6 @@
 // AirhopBLEModule: dual-role BLE GATT server + central for Airhop mesh.
 //
-// Mirrors the iOS AirhopBLEModule.swift contract exactly. Four operations:
+// The same bridge contract as AirhopBLEModule.swift. Four operations:
 //   1. Advertise as a GATT Server with the Airhop service UUID.
 //   2. Scan as a GATT Central for peers advertising the same UUID.
 //   3. Accept incoming writes and emit them to TypeScript as events.
@@ -109,12 +109,11 @@ private const val REQUEST_ENABLE_BT = 0xB1E
 
 // Ceiling on simultaneous central-role (GATT client) links.
 //
-// Matches bitchat TransportConfig.bleMaxCentralLinks = 6. An Android
-// controller typically supports around seven concurrent GATT client
-// connections, and connectGatt past that fails with status 133. Uncapped, a
-// phone in a crowded room dials every advertiser it sees, fails most of them and
-// retries on every scan callback, which burns the radio and destabilizes the
-// links that did connect.
+// An Android controller typically supports around seven concurrent GATT
+// client connections, and connectGatt past that fails with status 133.
+// Uncapped, a phone in a crowded room dials every advertiser it sees, fails
+// most of them and retries on every scan callback, which burns the radio and
+// destabilizes the links that did connect.
 //
 // The mesh does not need every peer to be a direct neighbor: flood routing
 // with TTL 7 reaches the rest of the room through the six it has.
@@ -1020,9 +1019,9 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             }
             promise.resolve(null)
         } catch (e: Exception) {
-            // Typically a background-start restriction on Android 12+. The mesh
-            // runs fine in the foreground either way; the reconciler retries on
-            // the next resume.
+            // Typically the background-start restriction. The mesh runs fine in
+            // the foreground either way; the reconciler retries on the next
+            // resume.
             Log.w(
                 TAG,
                 "Foreground service ${if (enabled) "start" else "stop"} refused: ${e.message}",
@@ -2066,10 +2065,11 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                 if (newState == BluetoothProfile.STATE_CONNECTED) {
                     noteLinkOpened(linkID)
                     // Negotiate a larger MTU before service discovery or any I/O.
-                    // At the default 23-byte MTU, ANNOUNCE/handshake writes silently
-                    // truncate and nothing works. Service discovery is deferred to
-                    // onMtuChanged. The 200 ms settle improves MTU-request
-                    // reliability across controllers.
+                    // At the default 23 bytes every write over 20 bytes needs a
+                    // long write, and the far side can notify only 20 bytes at a
+                    // time. Service discovery is deferred to onMtuChanged. The
+                    // 200 ms settle improves MTU-request reliability across
+                    // controllers.
                     mainHandler.postDelayed(
                         {
                             try {
@@ -2130,7 +2130,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                     gatt.setCharacteristicNotification(char, true)
                     val descriptor = char.getDescriptor(CCCD_UUID)
                     if (descriptor == null) {
-                        // No CCCD => can't receive notifications => unusable link.
+                        // No CCCD, so no notifications: the link is unusable.
                         gatt.disconnect()
                         return
                     }
@@ -2188,7 +2188,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                 )
             }
 
-            // Deprecated version for API < 33
+            // The overload the stack calls below API 33.
             @Suppress("DEPRECATION")
             override fun onCharacteristicChanged(
                 gatt: BluetoothGatt,

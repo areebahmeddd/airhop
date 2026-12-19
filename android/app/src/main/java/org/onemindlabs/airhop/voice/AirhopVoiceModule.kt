@@ -3,14 +3,13 @@
 // Turns the microphone into a stream of AAC-LC frames and turns a stream of
 // AAC-LC frames back into sound. Nothing else: no protocol, no routing, no
 // buffering policy. The burst wire format lives in voice-capture.ts and the
-// jitter buffer in voice-player.ts, exactly as the BLE and WiFi modules leave
-// routing to TypeScript.
+// jitter buffer in voice-player.ts.
 //
-// Format is fixed by the wire protocol (VoiceBurstCodec.aacLC16kMono = 0x01,
-// shared with bitchat): AAC-LC, 16 kHz, mono, 16 kbps, 1024 samples per frame,
-// raw frames with no ADTS header. MediaCodec emits exactly that shape, and the
-// decoder is handed the matching AudioSpecificConfig directly rather than
-// waiting for one on the wire.
+// Format is fixed by the wire protocol (VoiceBurstCodec.aacLC16kMono = 0x01):
+// AAC-LC, 16 kHz, mono, 16 kbps, 1024 samples per frame, raw frames with no
+// ADTS header. MediaCodec emits exactly that shape, and the decoder is handed
+// the matching AudioSpecificConfig directly rather than waiting for one on the
+// wire.
 //
 // Threading contract: every @ReactMethod returns immediately. Capture runs on
 // its own thread and playback on another, so a slow encoder, a busy speaker, or
@@ -59,11 +58,8 @@ private const val EVT_PLAYBACK_LEVEL = "AirhopVoice.playbackLevel"
 // Full scale for 16-bit PCM, for turning a block of samples into a 0..1 level.
 private const val PCM_FULL_SCALE = 32_768.0
 
-// Loudness of a block of 16-bit mono PCM, 0 (silence) to 1 (clipping).
-//
-// Plain RMS, deliberately unshaped: speech sits low on a linear scale, so a
-// meter drawn straight from this barely moves. The curve that makes it read
-// well belongs in the UI, where it can be tuned without rebuilding the app.
+// Loudness of a block of 16-bit mono PCM, 0 (silence) to 1 (clipping). Plain
+// RMS, deliberately unshaped; NativeAirhopVoice.ts says why the curve is the UI's.
 private fun rmsLevel(pcm: ByteArray, length: Int): Double {
     if (length < 2) return 0.0
     var sum = 0.0
@@ -180,7 +176,7 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
     // next frame event rather than sent on its own. The frames already cross the
     // bridge fifteen times a second, which is the rate a meter wants, so this
     // costs no extra traffic and cannot drift out of step with the audio it
-    // describes. See rmsLevel.
+    // describes.
     @Volatile private var captureLevel = 0.0
 
     // ---- Playback state ----
@@ -586,8 +582,7 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
     // The burst ended: play out what is queued, then release the speaker, and
     // resolve only then. Stopping at once would cut every burst's last
     // syllable, since the speaker trails arrival by the jitter window and the
-    // tail is still queued when END lands. Matches finishAfterDrain in
-    // bitchat's PTTBurstPlayer.
+    // tail is still queued when END lands.
     @ReactMethod
     fun finishPlayback(promise: Promise) {
         playback.finish { promise.resolve(null) }

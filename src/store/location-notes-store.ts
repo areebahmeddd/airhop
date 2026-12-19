@@ -1,12 +1,12 @@
 // Transient store for Nostr location notes (kind-1 notes tagged to a geohash).
 //
-// This is the online half of the notices sheet: bitchat bridges geohash board
-// posts to Nostr as kind-1 notes and also lets people post standalone location
-// notes. We subscribe per active geo cell (geohash-channel-service) and drop the
-// results here. Not persisted: these are re-fetched from relays on every
-// subscribe, and NIP-40 expiries are enforced client-side because relays are not
-// required to. The board's own signed posts live in board-store; the UI merges
-// the two, preferring the board copy of a bridged note.
+// This is the online half of the notices sheet: geohash board posts are bridged
+// to Nostr as kind-1 notes, and people also post standalone location notes. We
+// subscribe per active geo cell (geohash-channel-service) and drop the results
+// here. Not persisted: these are re-fetched from relays on every subscribe, and
+// NIP-40 expiries are enforced client-side because relays are not required to.
+// The board's own signed posts live in board-store; the UI merges the two,
+// preferring the board copy of a bridged note.
 //
 // A geohash notice exists twice, and the two copies are retracted by different
 // mechanisms, so both are honored here:

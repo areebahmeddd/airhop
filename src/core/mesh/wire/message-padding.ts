@@ -1,17 +1,16 @@
-// PKCS#7-style privacy padding, byte-identical to bitchat's MessagePadding.
+// PKCS#7-style privacy padding.
 //
 // Every pad byte equals the pad length, so the length lives in the last byte
 // and every decoder strips it the same way whichever block rule the sender
 // used. Two block rules coexist and must not be swapped:
 //
-//   - optimalBlockSize, the wire rule, as bitchat pads: the frame grows to
-//     the next multiple of 256 up to 2048, so every frame up to 2048 bytes
-//     needs 0 to 255 pad bytes and none goes out at its true length.
-//   - signingBlockSize, the signing rule bitchat signs under:
-//     256, 512, 1024 or 2048 with 16 bytes of headroom. The Ed25519 signature
-//     covers the unsigned encoding padded this way, so a single byte of
-//     difference means no bitchat node verifies an Airhop packet, or the
-//     reverse.
+//   - optimalBlockSize, the wire rule: the frame grows to the next multiple
+//     of 256 up to 2048, so every frame up to 2048 bytes needs 0 to 255 pad
+//     bytes and none goes out at its true length.
+//   - signingBlockSize, the signing rule: 256, 512, 1024 or 2048 with 16
+//     bytes of headroom. The Ed25519 signature covers the unsigned encoding
+//     padded this way, so a single byte of difference means no bitchat node
+//     verifies an Airhop packet, or the reverse.
 
 // Every multiple of 256 up to 2048: the gap between two blocks never exceeds
 // the 255 bytes a single-byte pad length can express.

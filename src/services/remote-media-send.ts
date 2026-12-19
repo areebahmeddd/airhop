@@ -1,7 +1,7 @@
-// Sends a photo or voice note through a Blossom server, as bitchat does
-// for a peer no radio reaches and for a voice note to a group: sealed
-// (remote-media-blob.ts), uploaded (blossom-upload.ts), and pointed at by a
-// marker that leaves as an ordinary private message or group post.
+// Sends a photo or voice note through a Blossom server for a peer no radio
+// reaches and for a voice note to a group: sealed (remote-media-blob.ts),
+// uploaded (blossom-upload.ts), and pointed at by a marker that leaves as an
+// ordinary private message or group post.
 //
 // The row keeps its file and caption; only the wire text is the marker, so the
 // outbox resends it like any DM and a receipt lands on the same row.

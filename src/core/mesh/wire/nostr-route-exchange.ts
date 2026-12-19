@@ -1,10 +1,10 @@
-// Noise payload 0x22, bitchat's nostrRouteExchange: a peer's Nostr key,
-// bound to its mesh keys by a signature from that Nostr key.
+// Noise payload 0x22, the Nostr route exchange: a peer's Nostr key, bound to
+// its mesh keys by a signature from that Nostr key.
 //
 //   "[FAVORITED]:" npub ":" b64url(noiseKey) ":" b64url(signingKey) ":" b64url(sig)
 //
-// UTF-8 text with no length prefix, the same string bitchat appends to a
-// [FAVORITED] notice and puts in an invite acceptance. base64url is unpadded.
+// UTF-8 text with no length prefix, the same string appended to a [FAVORITED]
+// notice and put in an invite acceptance. base64url is unpadded.
 // `sig` is BIP-340 by the npub over
 //
 //   SHA-256("bitchat-invite-v1" || noiseKey(32) || signingKey(32))
@@ -13,7 +13,7 @@
 // proves the sender holds the Noise key. Together they prove one person holds
 // both, which no third party can forge, unlike a 0x54 that names any key.
 //
-// Parsing follows bitchat: an exact "[FAVORITED]:" prefix, at least five
+// Parsing accepts an exact "[FAVORITED]:" prefix, at least five
 // colon-separated fields (more are ignored), an npub in bech32 or 64-char hex
 // in any case, and base64url that may carry padding or "+" and "/".
 
@@ -29,11 +29,11 @@ const BINDING_DOMAIN = new TextEncoder().encode("bitchat-invite-v1");
 const KEY_SIZE = 32;
 const SIGNATURE_SIZE = 64;
 const HEX_32 = /^[0-9a-f]{64}$/;
-// bitchat's decoder takes both alphabets and strips any trailing "=".
+// Either alphabet, with any trailing "=" stripped.
 const BASE64_ANY = /^[A-Za-z0-9\-_+/]*=*$/;
 
 export interface NostrRouteExchange {
-  // Canonical lowercase bech32, as bitchat stores it.
+  // Canonical lowercase bech32.
   npub: string;
   // The same key, 32 bytes x-only: what NOSTR_KEY (0x54) carries.
   nostrPubKey: Uint8Array;
@@ -60,7 +60,7 @@ export function buildNostrRouteExchange(
   if (noisePubKey.length !== KEY_SIZE || signingPubKey.length !== KEY_SIZE) {
     throw new Error("nostr-route-exchange: mesh keys are 32 bytes");
   }
-  // BIP-340 with fresh auxiliary randomness, as bitchat signs.
+  // BIP-340 with fresh auxiliary randomness.
   const signature = schnorr.sign(
     nostrRouteBindingDigest(noisePubKey, signingPubKey),
     nostrPrivKey,
@@ -147,9 +147,9 @@ export function verifyNostrRouteExchange(
   }
 }
 
-// bitchat's npub normalizer: trimmed and lowercased, then bech32 with the
-// "npub" prefix or 64 hex characters, always 32 bytes. A key off the curve
-// passes here and fails verify, as on bitchat.
+// The npub normalizer: trimmed and lowercased, then bech32 with the "npub"
+// prefix or 64 hex characters, always 32 bytes. A key off the curve passes
+// here and fails verify.
 function decodeNostrPubKey(raw: string): Uint8Array | null {
   const lower = raw.trim().toLowerCase();
   let hex: string;

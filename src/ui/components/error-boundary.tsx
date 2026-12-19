@@ -54,11 +54,11 @@ export class ErrorBoundary extends React.Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo): void {
-    // console, and nothing else. There is no crash reporter and deliberately
-    // never will be: the Privacy screen promises no telemetry, and a stack trace
-    // from a messenger is what that promise exists to cover. Dev builds land in
-    // Metro, release builds in logcat for whoever holds the phone. The tag is
-    // one dotted token so the i18n audit reads it as an identifier.
+    // To the console and nothing else. There is no crash reporter, by design:
+    // the Privacy screen promises no telemetry, and a stack trace from a
+    // messenger is what that promise exists to cover. Dev builds land in Metro,
+    // release builds in logcat for whoever holds the phone. The tag is one
+    // dotted token so the i18n audit reads it as an identifier.
     console.error("Airhop.ErrorBoundary", error, info.componentStack);
   }
 

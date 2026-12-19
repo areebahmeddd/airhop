@@ -43,7 +43,7 @@ export type BannerTone =
 // How far along Airhop's Tor bootstrap is; see `torBootstrap`.
 export type TorBootstrapPhase = "idle" | "starting" | "blocked";
 
-// State of the WiFi Aware fast path, the high-bandwidth transport that carries
+// State of the Wi-Fi Aware fast path, the high-bandwidth transport that carries
 // photos and files between two phones on the same platform. BLE carries
 // everything without it, so none of this is ever a blocker.
 //
@@ -51,7 +51,7 @@ export type TorBootstrapPhase = "idle" | "starting" | "blocked";
 //                which is the only honest thing to render for "no reading".
 //   unsupported  no Aware hardware, or iOS below 26.
 //   active       attached, publishing and subscribing.
-//   unavailable  the device has it, but not right now: WiFi switched off,
+//   unavailable  the device has it, but not right now: Wi-Fi switched off,
 //                tethering, battery saver. Android only, since iOS exposes no
 //                equivalent reading. The only state worth a banner: it is the
 //                one the user can undo, and the difference it makes (a video
@@ -98,11 +98,10 @@ export type LanState =
 // The single reason the BLE mesh cannot run right now, or "none".
 //
 // One value rather than independent booleans (adapterEnabled,
-// permissionGranted and the like). Booleans describe states that cannot
-// occur, and nothing stops them contradicting each other,
-// which is how "permission granted, Bluetooth on, radios dead" becomes a state
-// the UI has no vocabulary for. One value, set from one place, cannot disagree
-// with itself.
+// permissionGranted and the like). Booleans describe states that cannot occur,
+// and nothing stops them contradicting each other, which is how "permission
+// granted, Bluetooth on, radios dead" becomes a state the UI has no vocabulary
+// for. One value, set from one place, cannot disagree with itself.
 //
 // Ordered loosely by how early it stops us:
 //   unsupported            no BLE hardware. Nothing will ever fix this.
@@ -198,7 +197,7 @@ interface MeshStateStore {
   // nothing sent back reaches us; see publishLiveCells in
   // services/geohash-channel-service for why null is not the empty list.
   liveGeoCells: string[] | null;
-  // State of the WiFi Aware fast path (see services/wifi-controller).
+  // State of the Wi-Fi Aware fast path (see services/wifi-controller).
   wifiFastPath: WifiFastPath;
   // State of the LAN transport (see services/lan-controller).
   lanState: LanState;
@@ -259,8 +258,9 @@ interface MeshStateStore {
   // Another phone is running this identity, which splits its sessions between
   // the two. Cleared once the other goes quiet, and whenever the mesh stops.
   identityElsewhere: boolean;
-  // Chosen presence. Session-level: the mesh starts Online on every launch, so
-  // this resets to match rather than being restored from disk.
+  // Chosen presence. Not persisted here: each mesh start sets it from the
+  // settings store's stayInvisible (Invisible or Online), since Away lasts only
+  // the session.
   presenceStatus: PresenceStatus;
 
   setClockSkewed: (skewed: boolean) => void;
@@ -384,8 +384,8 @@ export interface MeshBannerInputs {
   // This chipset has no BLE peripheral role, so the device can scan and relay
   // but can never be discovered. Optional, defaulting to the capable case.
   advertisingUnsupported?: boolean;
-  // State of the WiFi Aware fast path. Optional and defaulting to "unknown", so
-  // a caller with no reading says nothing rather than guessing.
+  // State of the Wi-Fi Aware fast path. Optional and defaulting to "unknown",
+  // so a caller with no reading says nothing rather than guessing.
   wifiFastPath?: WifiFastPath;
   // State of the LAN transport. Same default and the same reason.
   lanState?: LanState;
@@ -460,7 +460,7 @@ function bleBlockerBanner(
         tone: "caution",
       };
 
-    // Red only when it leaves nothing. WiFi Aware and LAN carry the mesh
+    // Red only when it leaves nothing. Wi-Fi Aware and LAN carry the mesh
     // without Bluetooth, so "mesh unavailable" over a working LAN is false, and
     // a red banner over a working mesh teaches people to ignore the color. The
     // action stays either way: Bluetooth is still worth back for range, for the
@@ -573,10 +573,10 @@ export function computeMeshBanners(inputs: MeshBannerInputs): MeshBanner[] {
   }
 
   // A permanent property of the hardware, not a fault and not actionable: some
-  // chipsets ship no BLE peripheral role, so the phone can
-  // see everyone and nobody can see it. Said once, then dismissible, because it
-  // will be true for as long as the user owns the phone and there is no button
-  // that changes it. Ranked below the hard blockers: the mesh IS working.
+  // chipsets ship no BLE peripheral role, so the phone can see everyone and
+  // nobody can see it. Said once, then dismissible, because it will be true for
+  // as long as the user owns the phone and there is no button that changes it.
+  // Ranked below the hard blockers: the mesh IS working.
   if (inputs.advertisingUnsupported === true) {
     banners.push({
       key: "ble-advertising-unsupported",
@@ -628,9 +628,9 @@ export function computeMeshBanners(inputs: MeshBannerInputs): MeshBanner[] {
     });
   }
 
-  // The WiFi Aware fast path exists on this device but is not usable right now,
-  // which in practice means WiFi is switched off. Placed above the internet
-  // block rather than inside it, and deliberately: Aware is a direct
+  // The Wi-Fi Aware fast path exists on this device but is not usable right
+  // now, which in practice means Wi-Fi is switched off. Placed above the
+  // internet block rather than inside it, and deliberately: Aware is a direct
   // phone-to-phone radio, so it is just as relevant in pure-Bluetooth mode.
   //
   // Neutral, and with no button, because nothing is broken. Every message, photo

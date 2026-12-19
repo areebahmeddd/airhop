@@ -27,10 +27,9 @@ export const CACHE_FILE_PREFIX = "airhop_";
 // Clear treat them like any other attachment.
 export const INCOMING_FILE_PREFIX = `${CACHE_FILE_PREFIX}in_`;
 
-// The most received media kept on disk, bitchat's quota. Retention is the age
-// bound and this the size bound; whichever is reached first wins. Without it
-// anyone who announces once could fill the phone's storage, a 1 MiB file at a
-// time.
+// The most received media kept on disk. Retention is the age bound and this the
+// size bound; whichever is reached first wins. Without it anyone who announces
+// once could fill the phone's storage, a 1 MiB file at a time.
 const INCOMING_QUOTA_BYTES = 100 * 1024 * 1024;
 
 // Received in a DM. Kept apart so a busy public room cannot evict a contact's
@@ -211,7 +210,7 @@ let cleanupStarted = false;
 
 // Delete a row's files once the row is gone and nothing else points at them,
 // for every way a row leaves the chat store: a removed message, a cleared or
-// left conversation, the 200-message trim and disappearing messages. Started
+// left conversation, the history trim and disappearing messages. Started
 // with the app and with the boot start; a second call does nothing.
 export function startAttachmentCleanup(): void {
   if (cleanupStarted) return;
@@ -281,12 +280,12 @@ export function getAttachmentCacheBytes(): number {
   return attachmentFiles().reduce((sum, file) => sum + file.size, 0);
 }
 
-// How long a received or sent attachment stays on disk by default: seven days,
-// matching bitchat's media retention sweep. The person can choose 14 or 30 in
-// General (settings-store's mediaRetentionDays), and the received-media quota
-// above can remove a file sooner. Files sit in the OS cache directory, which
-// the system may reclaim under storage pressure, but that is not a retention
-// guarantee anyone should rely on.
+// How long a received or sent attachment stays on disk by default: seven days.
+// The person can choose 14 or 30 in General (settings-store's
+// mediaRetentionDays), and the received-media quota above can remove a file
+// sooner. Files sit in the OS cache directory, which the system may reclaim
+// under storage pressure, but that is not a retention guarantee anyone should
+// rely on.
 //
 // Seven days is long enough that a thread stays browsable across a week away
 // from signal, and short enough that a seized phone is not an archive.

@@ -297,7 +297,7 @@ export class LiveVideoSendSession {
   // The microphone would not open, or was lost mid-stream: the picture goes
   // on silent. The first START promised sound, and viewers offer a sound
   // toggle on it. A keyframe always carries a fresh START, so asking for one
-  // now tells every viewer, Airhop or bitchat, within a frame.
+  // now tells every viewer within a frame.
   dropSound(): void {
     if (!this.withSound || this.stopping !== null) return;
     this.withSound = false;
@@ -440,8 +440,7 @@ export class LiveVideoSendSession {
     this.pacer.drain(at, (packet) => this.sendPacket(packet));
   }
 
-  // bitchat's marks: back off at 0.6 s of the route's packets queued, drop
-  // video at 1.5 s.
+  // Back off at 0.6 s of the route's packets queued, drop video at 1.5 s.
   private setMarks(): void {
     this.highWater = Math.max(6, Math.floor((this.packetBudget * 6) / 10));
     this.skipWater = Math.max(18, Math.floor((this.packetBudget * 3) / 2));

@@ -2,15 +2,14 @@
 // and voice-player.ts are written against, implemented on top of the native
 // AirhopVoice module.
 //
-// Everything above these two classes is platform-agnostic and already tested:
-// the burst wire format, the jitter buffer, the relay policy. Everything below
-// them is AudioRecord/MediaCodec on Android and AVAudioEngine/AVAudioConverter
-// on iOS. This file is the seam, and it is deliberately thin.
+// Everything above these two classes is platform-agnostic: the burst wire
+// format, the jitter buffer, the relay policy. Everything below them is
+// AudioRecord/MediaCodec on Android and AVAudioEngine/AVAudioConverter on iOS.
+// This file is the seam, and it is deliberately thin.
 //
 // If the native module is missing (a platform where it did not register),
-// `isLiveVoiceAvailable` reports false and the app keeps using voice notes.
-// Live voice degrading to a voice note is a designed fallback, not a failure:
-// the whole feature is an optimization of a gesture that already works.
+// `isLiveVoiceAvailable` reports false and holding the mic records a voice
+// note, the gesture live voice builds on.
 
 import NativeAirhopVoice from "@bridge/NativeAirhopVoice";
 import { base64ToBytes, bytesToBase64 } from "@core/encoding/base64";
@@ -192,9 +191,8 @@ export class NativeAudioPlayback implements AudioPlaybackBackend {
     if (!native || frames.length === 0) return;
     if (burstIDHex === this.refusedBurst) return;
 
-    // Not being watched: track the burst but make no sound. Audio starting on
-    // its own from a screen the user is not on is the fastest way to make a
-    // feature like this hated.
+    // Not being watched: track the burst but make no sound, so audio never
+    // starts on its own from a screen the user is not on.
     if (!this.isAudible()) {
       if (this.openBurst !== null) {
         this.openBurst = null;

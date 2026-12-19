@@ -3,8 +3,8 @@
 // sit under it. The height follows the photo's own shape, clamped: unclamped, a
 // phone screenshot (about 0.45 wide-to-tall) would be a column half the screen
 // high, and a panorama would be a letterbox slit. Beyond the clamp the photo is
-// center-cropped to fit, which is what every messenger does, and tapping still
-// opens the untouched original full screen.
+// center-cropped to fit, and tapping still opens the untouched original full
+// screen.
 export const MEDIA_BUBBLE_WIDTH = 220;
 const MEDIA_MIN_ASPECT = 0.75; // portrait floor: 220 x 293
 const MEDIA_MAX_ASPECT = 1.9; // landscape ceiling: 220 x 116

@@ -1,5 +1,5 @@
-// Chat state: channels and messages.
-// MMKV-persisted so messages survive app restarts.
+// Chat state: channels, their messages and per-conversation settings, persisted
+// to MMKV with each thread under a key of its own (see throttledChatStorage).
 
 import {
   hasRemoteMediaMarkerPrefix,
@@ -34,15 +34,16 @@ import { useSettingsStore } from "./settings-store";
 
 export type AttachmentType = "image" | "voice" | "document" | "video";
 
-// Delivery lifecycle of an outgoing message, WhatsApp-style. Only meaningful on
-// your own messages (isMine). "carried" means handed to a store-and-forward
-// courier (best-effort physical delivery); "sent" means it left the device;
-// "delivered"/"read" are confirmed by the recipient over the mesh.
+// Delivery lifecycle of an outgoing message (isMine only). "sent" means it left
+// the device; "delivered" and "read" are the recipient's receipts, over
+// whichever transport carried them.
 export type MessageStatus =
   | "sending"
   | "sent"
-  | "carried" // handed to a store-and-forward courier (a device will ferry it)
-  | "queued" // held locally, retried over the mesh/internet when a route returns
+  // Handed to a store-and-forward courier, or to a gateway to publish.
+  | "carried"
+  // Held locally, retried over the mesh or the internet when a route returns.
+  | "queued"
   | "delivered"
   | "read"
   | "failed"
@@ -68,9 +69,8 @@ const STATUS_RANK: Record<MessageStatus, number> = {
   reclaimed: 5,
 };
 
-// Metadata for a file attached to a chat message.
-// The `uri` field holds a local file URI on the sender's device.
-// When received over the mesh the uri is populated from the decoded bytes.
+// A file attached to a chat message. `uri` is always local: the picked file on
+// the sender's phone, the received bytes saved to the cache on the recipient's.
 export interface ChatAttachment {
   type: AttachmentType;
   uri: string;
@@ -237,7 +237,7 @@ interface ChatState {
   // No per-channel transport or visibility setting: one the send path does not
   // enforce, and one implying encryption at that, is worse than none. A channel
   // is private only by holding a key (channelKeys below).
-  // User-created channels pinned to the top of "Your Rooms" (WhatsApp-style).
+  // Conversations pinned to the top of their list, capped per list.
   pinnedChannels: string[];
   // Conversations (channels or DMs) the user has muted.
   mutedChannels: string[];
@@ -507,8 +507,8 @@ function markCleared(
   return { ...kept, [channel]: now };
 }
 
-// Default channels shown on first launch, mirroring bitchat's channel hierarchy.
-// Mesh: BLE-only broadcast channel. Location channels: Nostr, sorted by coverage.
+// The channels a first launch shows: #bluetooth, then the location levels from
+// the smallest cell to the widest.
 export const DEFAULT_CHANNELS = [
   "#bluetooth",
   "#block",
@@ -519,9 +519,9 @@ export const DEFAULT_CHANNELS = [
 ];
 
 // The widest location channels are the noisiest, so they start muted on a fresh
-// install: the user opts into #city and #region by unmuting, rather than being
-// flooded by them out of the box. Their per-row unread still shows; muted just
-// keeps them from badging the app or raising notifications until unmuted.
+// install: the user opts into them by unmuting, rather than being flooded out
+// of the box. Their per-row unread still shows; muted only keeps them from
+// badging the app or raising notifications.
 const DEFAULT_MUTED_CHANNELS = ["#city", "#province", "#region"];
 
 // Where a private channel with this key belongs, given the rooms already

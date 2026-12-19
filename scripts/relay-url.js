@@ -9,8 +9,7 @@
 // Those are one relay, and bitchat collapses them before picking a cell's
 // relays, so Airhop does too, or its picks diverge from theirs.
 
-// Returns "wss://host[:port]" or null. Mirrors bitchat's
-// GeoRelayDirectory.validatedDirectoryAddress: ASCII only, wss/https scheme,
+// Returns "wss://host[:port]" or null: ASCII only, wss/https scheme,
 // no credentials/query/fragment/path, a real DNS hostname (>= 2 labels, each
 // 1-63 chars of [a-z0-9-] with no leading/trailing dash), not an IPv4 address,
 // not a special-use name (localhost, local, internal, home.arpa). An explicit

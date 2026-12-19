@@ -99,7 +99,7 @@ interface SettingsState {
   backgroundMeshEnabled: boolean;
   // Android only: start the mesh automatically after boot.
   autoStartOnBoot: boolean;
-  // Whether to run the mesh over the current WiFi network.
+  // Whether to run the mesh over the current Wi-Fi network.
   lanTransportEnabled: boolean;
   // Whether to run the Wi-Fi Aware fast path. On by default; the switch exists
   // for phones whose Wi-Fi chip resets when a data path is opened.

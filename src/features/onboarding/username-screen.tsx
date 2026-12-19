@@ -1,5 +1,5 @@
 // Onboarding step 3: the username reveal. Shows the human-readable name derived
-// from the generated peer ID, and that it is permanent and unique to them.
+// from the new peer ID, and that it is permanent.
 
 import { useT, type Translator } from "@i18n";
 import PrimaryButton from "@ui/components/primary-button";

@@ -36,9 +36,9 @@
 //     sender identity.
 //   - A legacy rumor's recipient tag is not checked: the seal is encrypted to
 //     the recipient's key, so only a rumor meant for us can open at all.
-//   - The seal (kind 13) is signed by the REAL sender key, providing
-//     deniability only at the gift-wrap layer while still authenticating
-//     the sender to the recipient.
+//   - The seal (kind 13) is signed by the sender's real key, which is what
+//     authenticates them to the recipient. Only the gift-wrap layer is
+//     anonymous.
 
 import { hkdf } from "@noble/hashes/hkdf.js";
 import { sha256 } from "@noble/hashes/sha2.js";
@@ -83,7 +83,7 @@ export interface DecryptedDm {
   format: GiftWrapFormat;
   // The rumor's NIP-01 id, computed here whether or not it carried one. A
   // stable message ID for content with no envelope of its own (a plain NIP-17
-  // DM), the same one bitchat files it under.
+  // DM).
   rumorId: string;
 }
 
@@ -104,8 +104,8 @@ export function wrapDm(
   const recipientXOnly = hexToBytes(recipientPubkeyHex);
 
   // Step 1: Rumor (kind 14, unsigned: per NIP-17 a rumor is never signed).
-  // Empty tags, matching bitchat (the recipient is targeted by the gift wrap's
-  // `p` tag, not the rumor).
+  // Empty tags (the recipient is targeted by the gift wrap's `p` tag, not the
+  // rumor).
   const rumor: UnsignedEvent = {
     kind: KIND_DM_RUMOR,
     pubkey: senderPubkey,
@@ -212,7 +212,7 @@ function randomizedTimestamp(): number {
 }
 
 // How far the inner rumor's clock may sit ahead of ours before we stop believing
-// it. Matches the skew bitchat tolerates on the same field.
+// it.
 const RUMOR_CLOCK_SKEW_SECONDS = 15 * 60;
 
 // NIP-17 lets a sender backdate the wrap two days.
@@ -278,7 +278,7 @@ export function unwrapDm(
 
   // Step 2: Verify the seal's signature. Per NIP-17 the seal is signed by the
   // real sender key; without this check DMs are forgeable by anyone who knows
-  // the recipient's pubkey. bitchat's seal is BIP-340 Schnorr, which nostr-tools
+  // the recipient's pubkey. The seal is BIP-340 Schnorr, which nostr-tools
   // verifyEvent checks.
   if (!verifyEvent(seal)) {
     throw new Error("Seal signature invalid");
@@ -289,8 +289,8 @@ export function unwrapDm(
   if (format === "nip44" && seal.tags.length !== 0) {
     throw new Error("Seal carries tags");
   }
-  // A seal in the other cipher is refused, as bitchat does, so neither
-  // layer can be swapped to steer the other's checks.
+  // A seal in the other cipher is refused, so neither layer can be swapped to
+  // steer the other's checks.
   if (layerFormat(seal.content) !== format) {
     throw new Error("Seal cipher differs from the gift wrap's");
   }
@@ -312,7 +312,6 @@ export function unwrapDm(
     throw new Error("Rumor is not a well-formed DM");
   }
 
-  // Ensure the seal's signer is who the rumor claims to be.
   if (seal.pubkey !== rumor.pubkey) {
     throw new Error("Rumor pubkey does not match seal signer");
   }
@@ -333,7 +332,7 @@ export function unwrapDm(
   // someone choose where their message lands in your timeline.
   //
   // The exact lookback, unlike the wrap window, so a rewrapped envelope cannot
-  // revive an old message. Same check as bitchat's.
+  // revive an old message.
   const nowSec = Date.now() / 1000;
   const tooOld =
     rumor.created_at < nowSec - lookbackSeconds - RUMOR_CLOCK_SKEW_SECONDS;
@@ -394,11 +393,11 @@ function outerTagsAddressOnly(tags: string[][], me: string): boolean {
   );
 }
 
-// bitchat's NIP-17 rumor rules. No signature, since a signed rumor is
-// evidence the sender could not deny. A claimed `id` must be the real one,
-// or two copies of one message would file twice. Tags may be empty; if not,
-// a `p` tag names us, or names anyone on a copy the sender addressed to
-// itself (a multi-device self-copy).
+// The NIP-17 rumor rules. No signature, since a signed rumor is evidence the
+// sender could not deny. A claimed `id` must be the real one, or two copies of
+// one message would file twice. Tags may be empty; if not, a `p` tag names us,
+// or names anyone on a copy the sender addressed to itself (a multi-device
+// self-copy).
 function isStandardRumor(
   rumor: UnsignedEvent & { id?: unknown; sig?: unknown },
   rumorId: string,

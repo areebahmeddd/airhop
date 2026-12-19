@@ -1,5 +1,5 @@
 // The reactions a message carries, as chips under its bubble. Tapping one
-// sends the same reaction again, which bitchat reads as a toggle: it adds
+// sends the same reaction again, which every client reads as a toggle: it adds
 // yours, or takes it back when it is already there.
 
 import type { AggregatedReaction } from "@core/mesh/wire/message-interaction";

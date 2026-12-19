@@ -1,15 +1,13 @@
-// Shared reader layout for legal documents (Terms of Service, Privacy
-// Policy) rendered natively in-app, rather than sending the user out to
-// the website. FAQ stays an external link since it benefits from the
-// website's search and formatting; these two are short enough to read
-// as plain settled text.
+// Shared reader layout for the Terms of Service and Privacy Policy, rendered
+// in-app rather than sending the user out to the website. FAQ stays an external
+// link, since it benefits from the website's search and formatting; these two
+// are short enough to read as plain text.
 //
-// Mirrors the landing page's structure, not just its words: a section can
-// be a plain paragraph or a bulleted list, and either can contain inline
-// **bold** emphasis and [label](url) links, the same shape as the
-// <ul>/<strong>/<a> markup on landing/src/pages/PrivacyPage.tsx and
-// TermsPage.tsx, so the two stay visually consistent, not just textually.
-// Links (including mailto:) open externally, matching the anchors on the site.
+// Mirrors the landing page's structure, not just its words: a section is a
+// paragraph or a bulleted list, and either may carry inline **bold** and
+// [label](url) links, the same shape as the <ul>/<strong>/<a> markup on
+// landing/src/pages/PrivacyPage.tsx and TermsPage.tsx. Links, mailto: included,
+// open externally, as the anchors on the site do.
 
 import { t } from "@i18n";
 import {
@@ -28,9 +26,8 @@ import {
   useSharedStyles,
 } from "../settings-primitives";
 
-// A block is either a paragraph string or a bulleted list of strings.
-// Any string (paragraph or bullet item) may contain **bold** spans and
-// [label](url) links.
+// A paragraph or a bulleted list. Any string in either may carry **bold**
+// spans and [label](url) links.
 export type LegalBlock = string | { bullets: string[] };
 
 export interface LegalSection {
@@ -96,10 +93,9 @@ export default function LegalDocScreen({
   );
 }
 
-// Splits on **bold** and [label](url) markers and renders each span inline
-// within one Text. RN Text nests fine, and an unstyled nested Text inherits
-// its parent's color/fontSize, so bold spans only need to add fontWeight and
-// links only need the underline color plus an onPress that opens the URL.
+// Splits on **bold** and [label](url) markers and renders each span inside one
+// Text. A nested Text inherits its parent's color and size, so a bold span adds
+// only its weight and a link only its underline and onPress.
 const RICH_TOKEN = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
 const LINK_TOKEN = /^\[([^\]]+)\]\(([^)]+)\)$/;
 

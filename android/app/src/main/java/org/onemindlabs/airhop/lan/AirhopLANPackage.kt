@@ -8,9 +8,8 @@ import com.facebook.react.uimanager.ViewManager
 
 class AirhopLANPackage : ReactPackage {
 
-    // No API gate, unlike the WiFi package: NsdManager has been available since
-    // API 16, well below this app's floor. The module reports its own
-    // unavailability instead, since a device with mDNS can still be on no
+    // No API gate: NsdManager predates this app's floor. The module reports its
+    // own unavailability instead, since a device with mDNS can still be on no
     // network at all.
     @Suppress("OVERRIDE_DEPRECATION")
     override fun createNativeModules(reactContext: ReactApplicationContext): List<NativeModule> =

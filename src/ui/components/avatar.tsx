@@ -1,5 +1,5 @@
-// A circular badge showing the first two characters of a username,
-// with a background color deterministically derived from the peer ID.
+// A circle holding a username's initials, colored from the peer ID so one peer
+// looks the same everywhere.
 
 import React, { useMemo } from "react";
 import { StyleSheet, Text, View } from "react-native";
@@ -22,7 +22,7 @@ interface Props {
   // and ringed with the accent color like an active one, instead of always
   // showing its full peer color.
   active?: boolean;
-  // Presence dot overlaid at the bottom-right, shown only when the peer is
+  // Presence dot overlaid at the bottom end corner, shown only when the peer is
   // reachable. "offline" draws nothing: absence already says it, and a gray
   // dot on every offline avatar is noise. Omit for no dot. `ringColor` should
   // match the background the avatar sits on so the dot reads as a badge;

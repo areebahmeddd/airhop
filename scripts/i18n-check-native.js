@@ -187,8 +187,9 @@ function readPlurals(file) {
 
 const QUANTITIES = ["zero", "one", "two", "few", "many", "other"];
 
-// aapt2 reads these before the XML parser does, so they fail the build rather
-// than the review.
+// Both fail the Android build rather than the review: aapt2 rejects a bare
+// apostrophe inside <string> (an orthography such as Malagasy's haraton'ny
+// writes them), and the XML parser a raw metacharacter.
 const BARE_APOSTROPHE = /(^|[^\\])'/;
 const UNESCAPED_XML = /&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)|<|>/;
 
@@ -253,9 +254,6 @@ for (const [dir, code] of wanted) {
     if (value === undefined) errors.push(`android ${code}: missing ${key}`);
     else if (value.trim().length === 0)
       errors.push(`android ${code}: empty ${key}`);
-    // aapt2 rejects a bare apostrophe inside <string>, so an orthography that
-    // writes them (Malagasy's haraton'ny) breaks the build rather than degrading
-    // it. The XML metacharacters below are the parser's problem, not aapt's.
     else if (BARE_APOSTROPHE.test(value))
       errors.push(
         `android ${code}: unescaped apostrophe in ${key}, write \\' instead`,

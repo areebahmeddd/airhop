@@ -1,8 +1,8 @@
 // When a received unit is shown or heard: on the sender's clock, 350 ms behind
 // the first unit, so bursty mesh delivery still plays at an even pace. A unit
 // that would show more than 1.5 s late, or more than 3 s early, rebases the
-// clock instead of stalling the picture or racing it. bitchat's decoder
-// pacing, as LIVE_VIDEO_V1 "Receiver behavior" specifies it.
+// clock instead of stalling the picture or racing it, as LIVE_VIDEO_V1
+// "Receiver behavior" specifies.
 //
 // One clock per stream, shared by both tracks, so picture and sound stay
 // together. Pure: the caller supplies time.
@@ -26,9 +26,9 @@
 const JITTER_MS = 350;
 const REBASE_LATE_MS = 1_500;
 const REBASE_EARLY_MS = 3_000;
-// About four seconds at the High preset. A queue this deep means the caller
-// stopped draining (the app went to the background), and what it holds is
-// already stale.
+// About two and a half seconds at the High preset (24 pictures and about 16
+// sound frames a second). A queue this deep means the caller stopped draining
+// (the app went to the background), and what it holds is already stale.
 const MAX_QUEUED = 96;
 // How far ahead of its moment sound is handed over: a little over two 64 ms
 // AAC frames, more than one 40 ms playout tick plus a stall of that size.

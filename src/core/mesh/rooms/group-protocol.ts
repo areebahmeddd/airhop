@@ -24,7 +24,7 @@
 //   are required.
 //
 // All TLVs use a 2-byte big-endian length and unknown types are skipped, so a
-// field bitchat adds later never breaks a signature here. ChaCha20-Poly1305
+// field added later never breaks a signature here. ChaCha20-Poly1305
 // is RFC 8439 (12-byte nonce, 16-byte tag) with AAD = groupID || epoch(4B BE),
 // matching CryptoKit's ChaChaPoly so the two clients interoperate.
 
@@ -59,8 +59,7 @@ const NONCE_LENGTH = 12;
 const TAG_LENGTH = 16;
 
 const enc = new TextEncoder();
-// Strict, as bitchat decodes every group string: a field that is not valid
-// UTF-8 is absent rather than repaired.
+// Strict: a field that is not valid UTF-8 is absent rather than repaired.
 const strictDec = new TextDecoder("utf-8", { fatal: true });
 
 const STATE_DOMAIN = enc.encode("bitchat-group-v1");
@@ -278,7 +277,7 @@ export function decodeRoster(data: Uint8Array): GroupMember[] | null {
 // ---- admins and member routing ----
 
 // The admin list a group signs with: the creator alone when unset or empty,
-// duplicates dropped in order, as bitchat normalizes a group.
+// duplicates dropped in order.
 function normalizedAdmins(group: BitchatGroup): string[] {
   const admins =
     group.adminFingerprints === undefined ||
@@ -523,7 +522,7 @@ function v3SigningContent(
 }
 
 // Sign a state as `signerFingerprint` (the creator by default). TLV 0x07 takes
-// the v1 or v2 form exactly as bitchat picks it. The v3 signature (0x0C) goes
+// the v1 or v2 form the header describes. The v3 signature (0x0C) goes
 // on every state, over an empty routing map when no member has a Nostr key.
 export function signGroupState(
   group: BitchatGroup,
@@ -617,7 +616,7 @@ export interface HeldGroupAuthority {
 }
 
 // Whether the Noise-authenticated sender may hand us this state, then whether
-// its signature holds. The rules bitchat applies on receipt:
+// its signature holds:
 //   - the sender is the signer named in the state;
 //   - for a group we hold, the signer is an admin we already pin (creator
 //     included) and keeps the signing key our stored roster gives it, so a
@@ -700,7 +699,7 @@ export function encodeGroupState(
   }
 }
 
-// Decodes every field bitchat sends. A decoded state always carries
+// Decodes every defined field. A decoded state always carries
 // adminFingerprints, signerFingerprint and crewModeEnabled, defaulted to the
 // creator-only v1 values when the wire leaves them out.
 export function decodeGroupState(data: Uint8Array): GroupStatePayload | null {
@@ -1002,8 +1001,8 @@ function groupMessageSigningContentV2(
   );
 }
 
-// Seal a group message into a 0x25 payload, signed v1 (0x06) and v2 (0x0D) as
-// bitchat always does, with the Nostr binding when one is given.
+// Seal a group message into a 0x25 payload, signed v1 (0x06) and v2 (0x0D),
+// with the Nostr binding when one is given.
 // Returns null on encode failure.
 export function sealGroupMessage(args: {
   content: string;
@@ -1085,8 +1084,8 @@ export function sealGroupMessage(args: {
 
 // Open + verify a group message envelope with the epoch key. Roster membership
 // of the sender is the CALLER's check; this only proves the author holds
-// senderSigningKey. The v1 signature is required and the v2 one must verify
-// when present. Returns null on any failure.
+// senderSigningKey. Both the v1 and the v2 signature are required. Returns
+// null on any failure.
 export function openGroupMessage(
   env: GroupMessageEnvelope,
   key: Uint8Array,
@@ -1147,7 +1146,7 @@ export function openGroupMessage(
         break;
     }
   }
-  // bitchat refuses an ID with a control character.
+  // An ID with a control character is refused.
   if (
     messageID === undefined ||
     messageID.length === 0 ||
@@ -1267,7 +1266,7 @@ function precedes(a: Uint8Array, b: Uint8Array): boolean {
 // clear on every group message so relays can carry group traffic, so anyone who
 // has seen one could craft a state naming themselves creator with a roster that
 // omits the victim, and the victim's client would destroy its own key and drop
-// the room. bitchat checks in the same order.
+// the room.
 export function groupStateAction(
   state: Pick<GroupStatePayload, "creatorFingerprint" | "members" | "epoch"> &
     Partial<Pick<GroupStatePayload, "key">>,

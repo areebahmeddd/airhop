@@ -37,11 +37,11 @@ const SESSION_TIMEOUT_MS = 3_000;
 // if packets arrive much faster than they are played back).
 const MAX_BUFFERED_FRAMES = 64;
 
-// Concurrent inbound bursts, bitchat's limit.
+// Concurrent inbound bursts.
 const MAX_CONCURRENT_SESSIONS = 8;
 
 // Total audio bytes one burst may deliver before it is cut off, and the rate it
-// may deliver them at, as bitchat sets them.
+// may deliver them at.
 //
 // The buffer cap above bounds MEMORY; these bound TIME. Without them a peer in
 // range can hold the floor indefinitely, streaming into whichever room the
@@ -52,22 +52,20 @@ const MAX_CONCURRENT_SESSIONS = 8;
 const MAX_BURST_BYTES = 384 * 1024;
 const MAX_BYTES_PER_SECOND = 6_000;
 
-// How long an END waits for DATA it counts but this side has not heard, as
-// long as bitchat waits. Each relay hop jitters every packet on its own,
-// so the last DATA and the END, sent in one tick, can swap places on a relayed
-// path; the straggler is tens of milliseconds behind, and one lost for good
-// costs only this wait.
+// How long an END waits for DATA it counts but this side has not heard. Each
+// relay hop jitters every packet on its own, so the last DATA and the END,
+// sent in one tick, can swap places on a relayed path; the straggler is tens of
+// milliseconds behind, and one lost for good costs only this wait.
 const END_GRACE_MS = 500;
 
 // How many closed bursts are remembered: ended, canceled, or cut off for
 // breaking a cap. A straggler after END would otherwise open a fresh session
 // that clips the real tail and holds the floor for the idle timeout; one after
 // CANCELED would play the words the talker took back; and a cut-off burst's
-// next packet would hand a flooding peer a fresh budget. bitchat caps its
-// finished-burst registry at 32 too. Bounded by count alone: an entry only has
-// to outlive the stragglers and floods of its own burst, and a burst is
-// identified by 8 random bytes, so a talker starting a genuinely new one is
-// never affected.
+// next packet would hand a flooding peer a fresh budget. Bounded by count
+// alone: an entry only has to outlive the stragglers and floods of its own
+// burst, and a burst is identified by 8 random bytes, so a talker starting a
+// genuinely new one is never affected.
 const MAX_CLOSED_MEMORY = 32;
 
 // Signed distance from `b` to `a` on the 16-bit sequence ring, so a burst that
@@ -81,8 +79,8 @@ function seqDiff(a: number, b: number): number {
 
 // Injected playback backend, which the platform satisfies.
 export interface AudioPlaybackBackend {
-  // Called when the jitter buffer delivers a batch of ordered frames.
-  // frames are in sequence order, ready for decoding and playback.
+  // A batch the jitter buffer released, in sequence order, ready to decode and
+  // play.
   playFrames(
     burstIDHex: string,
     codec: VoiceCodecId,
@@ -392,7 +390,7 @@ export class VoicePlayer {
   // So the first burst to produce audio keeps the speaker until it ends. The
   // others are still counted as talkers (the banner says how many), and their
   // voice notes still arrive afterwards, so nothing is lost; it is only not
-  // heard live. bitchat follows the same rule.
+  // heard live.
   private floorKey: string | null = null;
   // Bursts closed by END, CANCELED or a cap, oldest first (MAX_CLOSED_MEMORY).
   // A packet for one of these opens nothing. One for a burst whose END is still
@@ -411,8 +409,7 @@ export class VoicePlayer {
   //
   // A group-scoped burst is refused here: it only ever travels sealed inside a
   // member's Noise session, so one broadcast in the clear is either misbuilt or
-  // someone injecting audio into a group they cannot reach. bitchat drops
-  // it on the public path too.
+  // someone injecting audio into a group they cannot reach.
   handlePacket(packet: Packet, senderPeerID: string): void {
     const burst = decodeBurstPacket(packet.payload);
     if (burst === null || burst.groupID !== undefined) return;
@@ -491,8 +488,7 @@ export class VoicePlayer {
         // The one case that silences the speaker rather than letting it finish.
         // A retraction means the talker wants what they said thrown away, and
         // up to two seconds of it can still be queued in the audio pipeline;
-        // stopping the session there is what stops it being played, as in
-        // bitchat.
+        // stopping the session there is what stops it being played.
         this.stopFloor(key, burstIDHex);
         break;
       }

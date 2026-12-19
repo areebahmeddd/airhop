@@ -1,6 +1,6 @@
 // AirhopBLEModule: dual-role BLE GATT server + central for Airhop mesh.
 //
-// This module does exactly four things and nothing else:
+// The same bridge contract as AirhopBLEModule.kt. Four operations:
 //   1. Advertise as a GATT Peripheral with the Airhop service UUID.
 //   2. Scan as a GATT Central for peers advertising the same UUID.
 //   3. Accept incoming writes from connected peers and emit them to TypeScript.
@@ -60,14 +60,15 @@ final class AirhopBLEModule: RCTEventEmitter {
   // connection attempt if the CBPeripheral is deallocated, and `connect(_:)`
   // does not retain it for us.
   private var centralLinks: [String: CBPeripheral] = [:]
-  // bitchat TransportConfig.bleMaxCentralLinks.
+  // A controller holds only a handful of client links; dialing past that
+  // fails and destabilizes the links already up.
   private static let maxCentralLinks = 6
   // Central links whose characteristic is discovered and notifying, i.e. the
   // only ones that can actually carry a write. Retained-but-not-ready links
   // live in centralLinks without appearing here.
   private var readyCentralLinks: Set<String> = []
   // CoreBluetooth never times out a connect, so a peer that leaves mid-dial
-  // would hold a slot until Bluetooth restarts. bitchat allows 8s.
+  // would hold a slot until Bluetooth restarts.
   private static let centralReadyTimeoutSec: TimeInterval = 10
   private var centralAttempts: [String: UInt64] = [:]
   private var nextCentralAttempt: UInt64 = 0
@@ -80,8 +81,7 @@ final class AirhopBLEModule: RCTEventEmitter {
   // A scan without duplicates reports each peer once, so a central link that
   // drops on screen is not found again until the scan restarts. One restart
   // per interval at most, so a peer that keeps failing is redialed at that
-  // pace rather than in a loop. bitchat scans with duplicates on screen
-  // to the same end. On `queue`.
+  // pace rather than in a loop. On `queue`.
   private static let rescanDelaySec: TimeInterval = 5
   private var rescanPending = false
   // linkID -> CBCentral (peripheral role connections from remote centrals)
@@ -208,7 +208,7 @@ final class AirhopBLEModule: RCTEventEmitter {
     }
   }
 
-  // MARK: Peripheral (advertising)
+  // MARK: Managers and reconciliation
 
   // Both managers are created exactly once, on first use, and kept for the
   // life of the process. The mesh calls startScanning/startAdvertising on every
@@ -308,6 +308,8 @@ final class AirhopBLEModule: RCTEventEmitter {
       actuallyAdvertising = false
     }
   }
+
+  // MARK: Peripheral (advertising)
 
   // Must be called on `queue`, with the peripheral manager powered on.
   private func registerService() {
@@ -446,11 +448,11 @@ final class AirhopBLEModule: RCTEventEmitter {
     }
   }
 
-  // Also cancels every link this side dialed, pending dials included, as
-  // bitchat's BLEService does when it stops. Otherwise an Away phone stays
-  // connected to its neighbors and is woken by their traffic, and after a
-  // panic wipe the new identity announces down the connection that carried
-  // the old one's LEAVE. Invisible only stops advertising, so it keeps them.
+  // Also cancels every link this side dialed, pending dials included.
+  // Otherwise an Away phone stays connected to its neighbors and is woken by
+  // their traffic, and after a panic wipe the new identity announces down the
+  // connection that carried the old one's LEAVE. Invisible only stops
+  // advertising, so it keeps them.
   @objc
   func stopScanning(
     _ resolve: @escaping RCTPromiseResolveBlock,
@@ -492,8 +494,8 @@ final class AirhopBLEModule: RCTEventEmitter {
   // uses: the mesh asks before it scans, and without a manager the answer on
   // every cold launch would be "Bluetooth off" on a healthy iPhone.
   // CBManager.authorization is a static property and needs no manager at all, so
-  // a denied permission is reported as denied rather than as an absent radio,
-  // which send the user to different places.
+  // a denied permission is reported as denied rather than as an absent radio:
+  // the two send the user to different places.
   @objc
   func getRadioState(
     _ resolve: @escaping RCTPromiseResolveBlock,

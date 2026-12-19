@@ -2,8 +2,7 @@
 //
 // A location channel is scoped by a geohash, which is precise but unreadable.
 // The cell's center is reverse-geocoded once (best-effort, device-side) and the
-// result cached, so the UI can show "~Old Town" beside the coverage tag,
-// matching how bitchat labels its location channels.
+// result cached, so the UI can show "~Old Town" beside the coverage tag.
 //
 // Geocoding is best-effort: it needs a network round-trip and a platform
 // geocoder, and either can be unavailable. Every failure resolves to no name and

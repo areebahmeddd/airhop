@@ -1,5 +1,5 @@
-// Channel and group detail sheet, opened from the chat list's info icon and
-// the thread header. Shows About, an at-a-glance facts card (privacy, reach,
+// Channel and group detail sheet, opened from a chat row's More sheet and the
+// thread header. Shows About, an at-a-glance facts card (privacy, reach,
 // geohash) and Members, then the actions: a group's creator adds members, and
 // Leave asks first. A default channel cannot be left, so it shows a protocol
 // lock notice instead.
@@ -123,12 +123,10 @@ export default function ChannelInfoSheet({
   const [showAddMembers, setShowAddMembers] = useState(false);
   const [addSelected, setAddSelected] = useState<Set<string>>(new Set());
 
-  // Members is the last section in this sheet, so its search field sits near the
-  // bottom of a long scroll. Opening it raises the keyboard, which shortens the
-  // sheet from below, and the field the user just asked for can end up under
-  // the fold. Riding to the end of the scroll puts the field and the list it
-  // filters back in view, which is where someone who just tapped Search is
-  // looking. Deferred a frame so the layout has already shrunk.
+  // Members is the last section, so its search field sits at the bottom of a
+  // long scroll, and the keyboard it raises shortens the sheet from below and
+  // can hide it. Scrolling to the end brings the field and the list it filters
+  // back into view, deferred a frame so the layout has already shrunk.
   const bodyRef = useRef<ScrollViewInstance>(null);
   useEffect(() => {
     if (!searching) return;
@@ -264,11 +262,10 @@ export default function ChannelInfoSheet({
         ? T("chat.info.teleported_desc")
         : T("chat.info.custom_desc"));
 
-  // The three at-a-glance facts, computed once so the card below stays
-  // declarative: privacy (is it encrypted), reach (which transports carry it),
-  // and location (the geohash, for geo channels), in one card rather than
-  // spread across paragraph-heavy sections restating the same thing.
-  // "unlock" for public (unencrypted), distinct from the reach row's "globe".
+  // The at-a-glance facts, computed once so the card below stays declarative:
+  // privacy (is it encrypted), reach (which transports carry it) and location
+  // (the geohash, for geo channels). "unlock" for public, distinct from the
+  // reach row's "globe".
   const privacyIcon: FeatherIconName = encrypted ? "lock" : "unlock";
   const privacyColor = encrypted ? Colors.e2ee : Colors.danger;
   const privacyLabel = encrypted
@@ -368,8 +365,9 @@ export default function ChannelInfoSheet({
     if (addSelected.size === 0) return;
     // Same as remove: this returns false when we are not the creator, when
     // none of the picked peers has usable keys, or when the roster would pass
-    // the cap, and unreported all three look identical to success. Success needs nothing said:
-    // the roster below is a live subscription, so the new members appear in it.
+    // the cap, and unreported all three look identical to success. Success
+    // needs nothing said: the roster below is a live subscription, so the new
+    // members appear in it.
     const ok =
       getMeshService()?.addGroupMembers(groupIDHex, [...addSelected]) === true;
     setAddSelected(new Set());
@@ -467,7 +465,7 @@ export default function ChannelInfoSheet({
 
   return (
     <BottomSheet visible onClose={onClose} sheetStyle={styles.sheet} scrollable>
-      {/* Top-right corner action, mirroring the pencil on the contact sheet:
+      {/* Corner action at the end, mirroring the pencil on the contact sheet:
               a location channel with a resolved cell gets a bookmark toggle. */}
       {isGeo && geohash !== null && (
         <Pressable

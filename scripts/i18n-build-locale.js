@@ -4,9 +4,9 @@
 //
 //   node scripts/i18n-build-locale.js <code> <translations.json>
 //
-// The translator supplies `{ key: text }` and nothing else. Key order, section
-// markers and escaping come from `en.ts`, so the emitted file is complete and
-// ordered by construction and the only thing left to review is the words.
+// The translator supplies `{ key: text }` and nothing else. Key order and
+// section markers come from `en.ts` and escaping from the emitter, so the file
+// is complete and ordered by construction and only the words need review.
 //
 // Fatal: a missing or extra key, an empty string, a placeholder that does not
 // match English, a plural set that is not the language's CLDR categories (plus

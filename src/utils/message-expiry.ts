@@ -12,10 +12,11 @@
 // phone alone, timed from when it reached this phone (ChatMessage.receivedAtMs).
 //
 // Rows still in flight are kept past the window (see isMessageExpired), and so
-// is a Cashu token received in a DM. It is claimed only by hand, from its bubble, so deleting the row deletes the
-// recipient's only copy of the money. Such a row stays until the wallet has
-// recorded the token as taken in, which only the sweep knows (WalletClaims);
-// everywhere else it stays, so nothing is ever hidden that the sweep would keep.
+// is a Cashu token received in a DM. It is claimed only by hand, from its
+// bubble, so deleting the row deletes the recipient's only copy of the money.
+// The sweep, which alone knows what the wallet has taken in (WalletClaims),
+// keeps such a row until the token is claimed. Everywhere else it is kept
+// outright, so nothing is hidden that the sweep would keep.
 // A token posted to a room was never one person's: everyone there read it, and
 // whoever claimed it first holds it, so its row expires like any other.
 

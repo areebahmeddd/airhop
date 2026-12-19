@@ -60,9 +60,9 @@ function peerIdBytes(peerID: string | null): Uint8Array {
 
 // A null sender is a pseudonymous DM (a location channel), which must not carry
 // our durable mesh ID: that would tie the per-cell identity to it. It gets
-// fresh random bytes per envelope instead, as bitchat does. The gift wrap
-// authenticates the sender; the field is only what that sender says its mesh
-// identity is (see decodeBitchatEnvelope).
+// fresh random bytes per envelope instead. The gift wrap authenticates the
+// sender; the field is only what that sender says its mesh identity is (see
+// decodeBitchatEnvelope).
 function wrap(
   senderPeerID: string | null,
   recipientPeerID: string | null,
@@ -85,8 +85,8 @@ function wrap(
 }
 
 // Build the "bitchat1:" content for a private message. Null when the content is
-// longer than one PrivateMessagePacket (255 bytes), matching bitchat, unless it
-// is a remote media marker, which bitchat lets run longer here alone.
+// longer than one PrivateMessagePacket (255 bytes), unless it is a remote media
+// marker, the one content allowed to run longer here.
 export function encodeBitchatDmEnvelope(
   senderPeerID: string | null,
   recipientPeerID: string | null,
@@ -149,7 +149,7 @@ export function encodeBitchatCardEnvelope(
   return wrap(senderPeerID, recipientPeerID, payload);
 }
 
-// A signed group state for one member, as bitchat sends it over Nostr.
+// A signed group state for one member, sent over Nostr.
 export function encodeBitchatGroupStateEnvelope(
   senderPeerID: string,
   recipientPeerID: string,

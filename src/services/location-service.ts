@@ -5,9 +5,9 @@
 // one time coordinates leave the device is a pin the user confirms, sealed to
 // one person.
 //
-// Deliberately COARSE accuracy, never Highest: a geohash cell is 150 m across
-// at its finest here, so GPS-grade precision would buy nothing and cost
-// battery and privacy.
+// Balanced accuracy, never High or Highest: a geohash cell is 150 m across at
+// its finest here, so GPS-grade precision would buy nothing and cost battery
+// and privacy.
 //
 // Every failure path returns null rather than throwing. Location is optional:
 // the app must stay fully usable over BLE with location denied, so a refusal
@@ -85,9 +85,8 @@ export async function locationPermissionState(): Promise<{
   }
 }
 
-// Current coarse position, or null if unavailable/denied.
-// Served from a short cache so several callers on one screen don't each
-// trigger a separate fix.
+// Current coarse position, or null if unavailable or denied. Served from a
+// short cache so several callers on one screen do not each trigger a fix.
 //
 // The permission is checked before the cache, and a denial drops it: a fix
 // taken while allowed is still a position, and serving it after the grant was
@@ -95,12 +94,11 @@ export async function locationPermissionState(): Promise<{
 // to REFRESH_MS. iOS keeps the process alive across a revoke, so this is
 // reachable there.
 //
-// Short of that, a failed fix serves the last one, as bitchat keeps its
-// cell until access is revoked. Android gives a backgrounded app without
-// background location no fix at all, so otherwise a bridge or gateway with
-// the screen off would drop its cell within REFRESH_MS. Location switched off
-// for the whole phone is a revocation in all but name (iOS reports it as one),
-// so it drops the fix too.
+// Short of that, a failed fix serves the last one: Android gives a backgrounded
+// app without background location no fix at all, so otherwise a bridge or
+// gateway with the screen off would drop its cell within REFRESH_MS. Location
+// switched off for the whole phone is a revocation in all but name (iOS reports
+// it as one), so it drops the fix too.
 export async function getCoarseLocation(
   forceRefresh = false,
 ): Promise<Coords | null> {
@@ -239,7 +237,7 @@ export function clearLocationCache(): void {
 
 // Pick the address component that matches the cell's coverage. A 2-char cell is
 // a whole region, a 5-char cell a city, a 7-char cell a block, so the useful
-// label differs by length. Mirrors bitchat's per-level naming.
+// label differs by length.
 function pickName(
   geohash: string,
   a: Location.LocationGeocodedAddress,

@@ -29,13 +29,13 @@ import type { NostrClient } from "./nostr-client";
 // Event kind per PROTOCOLS.md section 8.
 const KIND_COURIER_DROP = 1401;
 
-// Ceiling on the backfill a relay may replay when the subscription opens,
-// bitchat's courierDrops limit. It bounds a flood, not honest volume: the
-// daily tag is computable by anyone who heard our announce, and a relay returns
-// the newest drops first, so junk parked after real mail pushes it out of the
-// window. 100 raises that cost. There is deliberately no paging with `until`,
-// as in bitchat: a flood can outrun any page budget, every junk page costs
-// Schnorr checks, and this path is only a fallback to the mesh and the outbox.
+// Ceiling on the backfill a relay may replay when the subscription opens. It
+// bounds a flood, not honest volume: the daily tag is computable by anyone who
+// heard our announce, and a relay returns the newest drops first, so junk
+// parked after real mail pushes it out of the window. 100 raises that cost.
+// There is deliberately no paging with `until`: a flood can outrun any page
+// budget, every junk page costs Schnorr checks, and this path is only a
+// fallback to the mesh and the outbox.
 const MAX_BACKFILL_DROPS = 100;
 
 // Publish a sealed courier envelope to Nostr as a kind 1401 event.
@@ -44,8 +44,7 @@ const MAX_BACKFILL_DROPS = 100;
 // Signed with a throwaway key minted here, and deliberately not a parameter so
 // no caller can pass the device identity. The envelope authenticates its sender
 // internally through Noise X, so a stable publisher key adds nothing and makes
-// every drop attributable to one npub. bitchat mints per publish too
-// (BridgeCourierService).
+// every drop attributable to one npub.
 export async function publishCourierDrop(
   envelope: SealedEnvelope,
   client: NostrClient,

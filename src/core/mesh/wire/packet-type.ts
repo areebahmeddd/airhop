@@ -6,7 +6,7 @@
 // Airhop's own types live at 0x50 and up; see the note there before adding one.
 export const enum PacketType {
   ANNOUNCE = 0x01, // "I'm here" with nickname
-  CHANNEL_MSG = 0x02, // Public channel message
+  CHANNEL_MSG = 0x02, // #bluetooth message, bare UTF-8
   LEAVE = 0x03, // Peer departing
   COURIER_ENV = 0x04, // Store-and-forward envelope
   NOISE_HANDSHAKE = 0x10, // Noise XX handshake (init or response)

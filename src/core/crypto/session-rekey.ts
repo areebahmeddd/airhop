@@ -1,10 +1,10 @@
 // When a live Noise session is replaced by a fresh handshake, and how long the
 // one it replaced keeps decrypting.
 //
-// bitchat expires a session at 24 hours of age and starts a new handshake
-// at 90% of that, polled once a minute (NoiseSession.needsRenegotiation).
-// Airhop keeps the same clock so a session with either client rotates on the
-// same schedule, and a leaked transport key reads at most a day of traffic.
+// A session expires at 24 hours of age and a new handshake starts at 90% of
+// that, polled once a minute. bitchat keeps the same clock, so a session with
+// either client rotates on the same schedule, and a leaked transport key reads
+// at most a day of traffic.
 //
 // Only one side starts the timed handshake. Two Airhop phones reach 90% within
 // milliseconds of each other, and two crossed initiations cost a tiebreak and

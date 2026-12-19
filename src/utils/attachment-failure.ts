@@ -21,8 +21,8 @@ export type AttachmentFailure =
   // The TLV did not parse: truncated, bad lengths, or a length field that
   // disagrees with the bytes behind it.
   | "malformed"
-  // A type outside the allow-list Airhop and bitchat share. Usually a client
-  // sending something Airhop does not render rather than an attack.
+  // A type outside the shared allow-list. Usually a client sending something
+  // Airhop does not render rather than an attack.
   | "unsupported-type"
   // The declared type and the file's leading bytes disagree, so the file is
   // lying about what it is. Refused before anything reaches disk.

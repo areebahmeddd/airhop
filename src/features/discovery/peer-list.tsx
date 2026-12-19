@@ -137,9 +137,9 @@ export default function PeerList({
     }
   }, [addContactTrigger]);
 
-  // Belt-and-suspenders: mesh-service already keeps a blocked peer's announces
-  // out of the store, but a peer blocked mid-session is already cached, and
-  // filtering here makes it disappear at once instead of at TTL eviction.
+  // mesh-service already keeps a blocked peer's announces out of the store,
+  // but a peer blocked mid-session is already cached, and filtering here makes
+  // it disappear at once instead of at TTL eviction.
   // Memoized because the result goes straight to RadarView, and a fresh array
   // each render would make the radar re-bucket every peer.
   const peerList = useMemo(

@@ -16,7 +16,7 @@ interface ImageShape {
 }
 
 // A malformed or truncated header answers no, so the file is re-encoded rather
-// than sent for a bitchat receiver to refuse.
+// than sent for a receiver to refuse.
 export function withinImageLimits(mime: string, bytes: Uint8Array): boolean {
   const shape =
     mime === "image/png"

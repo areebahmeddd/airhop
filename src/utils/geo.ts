@@ -51,8 +51,8 @@ export function bearingDegrees(from: Point, to: Point): number {
 
 // The eight-point compass label for a bearing.
 //
-// Eight rather than sixteen: "north-east" is a direction somebody walks in,
-// "east-north-east" is one they have to think about. The arrow already carries
+// Eight rather than sixteen: "northeast" is a direction somebody walks in,
+// "east-northeast" is one they have to think about. The arrow already carries
 // the precision the extra words would.
 export type CompassPoint = "n" | "ne" | "e" | "se" | "s" | "sw" | "w" | "nw";
 

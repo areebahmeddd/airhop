@@ -1,22 +1,19 @@
-// Payload compression in bitchat's format: raw DEFLATE plus the original size.
-//
-// bitchat compresses payloads with raw DEFLATE (RFC 1951, no zlib header) and
-// stores the original size so the receiver can restore it, using Apple's
-// COMPRESSION_ZLIB.
+// Payload compression: raw DEFLATE (RFC 1951, no zlib header) plus the
+// original size, so the receiver can restore it.
 //
 // DEFLATE output is not canonical: any conforming encoder emits a valid stream,
 // but not the same bytes. A decoded packet keeps its wire form (WirePayload in
 // packet-codec.ts), so only a packet this node originates passes through here,
-// and the signature covers the bytes this emits. A verifier that re-compresses
-// instead, as bitchat does, needs its own encoder to produce those bytes.
-// pako's original hash does not match reference zlib; `legacyHash: false`
-// selects the one that does, and it is set explicitly so parity with reference
-// zlib does not ride on a default. Apple's encoder differs on some inputs
-// (PROTOCOLS.md section 2.2).
+// and the signature covers the bytes this emits. The output still tracks
+// reference zlib byte for byte, so a peer that re-compresses to verify gets the
+// same bytes. pako's original hash does not match reference zlib;
+// `legacyHash: false` selects the one that does, and it is set explicitly so
+// that parity does not ride on a default. Apple's encoder differs on some
+// inputs (PROTOCOLS.md section 2.2).
 
 import { deflateRaw, Inflate } from "pako";
 
-// Don't compress below this size (bitchat Constants.compressionThresholdBytes).
+// Don't compress below this size.
 export const COMPRESSION_THRESHOLD = 100;
 
 // decompress()'s own ceiling.
@@ -34,8 +31,10 @@ const DEFLATE_OPTIONS: NonNullable<Parameters<typeof deflateRaw>[1]> = {
 };
 
 // Whether compressing is worthwhile: large enough, and not already high-entropy
-// (already-compressed / encrypted data barely shrinks). Mirrors bitchat's
-// unique-byte-ratio heuristic exactly so both sides make the same decision.
+// (compressed or encrypted data barely shrinks). The unique-byte rule keeps the
+// signed compression flag in agreement with a peer that re-compresses to
+// verify. A peer that verifies the received wire form accepts either choice,
+// so a different heuristic there costs nothing.
 export function shouldCompress(data: Uint8Array): boolean {
   if (data.length < COMPRESSION_THRESHOLD) return false;
   const unique = new Set(data).size;
@@ -44,7 +43,7 @@ export function shouldCompress(data: Uint8Array): boolean {
 }
 
 // Compress with raw DEFLATE. Returns null when the input is too small or the
-// result is not smaller than the input (bitchat: compressedSize < data.count).
+// result is not smaller than the input.
 export function compress(data: Uint8Array): Uint8Array | null {
   if (data.length < COMPRESSION_THRESHOLD) return null;
   try {
@@ -64,9 +63,8 @@ export function compress(data: Uint8Array): Uint8Array | null {
 // expands to a gigabyte, and inflating it whole before noticing is an
 // out-of-memory crash any unauthenticated peer in radio range can trigger.
 //
-// bitchat bounds the output the same way, inflating into a buffer
-// sized at exactly `originalSize`. Stopping at the first byte over the limit is
-// that check applied continuously. A valid stream inflates to exactly
+// Stopping at the first byte over the limit is the same bound as inflating into
+// a buffer sized at exactly `originalSize`. A valid stream inflates to exactly
 // `originalSize`, so nothing legitimate is refused.
 export function decompress(
   compressed: Uint8Array,

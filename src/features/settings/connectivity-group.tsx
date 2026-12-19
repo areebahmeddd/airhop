@@ -1,17 +1,17 @@
 // The connectivity rows on the settings hub: background running and start on
-// boot (Android), live voice, the mesh bridge, the internet gateway, the link
-// to Tor, and with Tor on iOS the mint opt-in. On the hub rather than a
-// drill-in, so the switches people actually reach for are one scroll from
-// opening Settings.
+// boot (Android), live voice and live video, the mesh bridge, the internet
+// gateway, the link to Tor, and with Tor on iOS the mint opt-in. On the hub
+// rather than a drill-in, so the switches people actually reach for are one
+// scroll from opening Settings.
 //
 // Its own component rather than inlined into the hub: the toggles share a
 // confirm sheet, and none of that belongs in a screen whose job is navigation.
 //
-// The five toggles above Tor confirm in both directions, through the same
-// sheet, so the same gesture on adjacent rows does one thing. Each changes
-// what the phone does with other people's radios, data, or voices, and the
-// sheet spells out the direction being moved in: what turning it on costs, or
-// what turning it off loses.
+// The toggles above Tor confirm in both directions, through the same sheet,
+// so the same gesture on adjacent rows does one thing. Each changes what the
+// phone does with other people's radios, data, or voices, and the sheet spells
+// out the direction being moved in: what turning it on costs, or what turning
+// it off loses.
 
 import { useT, type TranslationKey } from "@i18n";
 import { syncBootStart } from "@services/boot-sync";
@@ -189,9 +189,9 @@ export default function ConnectivityGroup({
     }
   }
   // What the sheet is asking about, and whether it is up. Two pieces of state
-  // rather than one nullable: the sheet slides out over ~200ms, and it still
-  // has to draw its own words on the way down. `pending` is therefore never
-  // cleared, only replaced by the next tap.
+  // rather than one nullable: the sheet takes a moment to slide out, and it
+  // still has to draw its own words on the way down. `pending` is therefore
+  // never cleared, only replaced by the next tap.
   const [pending, setPending] = useState<Pending | null>(null);
   const [confirmVisible, setConfirmVisible] = useState(false);
 

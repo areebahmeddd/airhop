@@ -90,8 +90,7 @@ export function isGeoChannel(channel: string): boolean {
 const GEOHASH_ALPHABET = "0123456789bcdefghjkmnpqrstuvwxyz";
 
 // Canonicalize raw user input into a geohash: lowercase, drop a leading #,
-// discard anything outside the alphabet, cap at 12 chars. The same rule as
-// bitchat, so both apps accept the same strings.
+// discard anything outside the alphabet, cap at 12 chars.
 export function normalizeGeohash(raw: string): string {
   return [...raw.trim().toLowerCase().replace(/#/g, "")]
     .filter((c) => GEOHASH_ALPHABET.includes(c))
@@ -99,9 +98,9 @@ export function normalizeGeohash(raw: string): string {
     .slice(0, 12);
 }
 
-// A geohash the user may teleport to: 1 to 12 alphabet chars, as bitchat
-// accepts. A 1-char cell is thousands of kilometers wide, but bitchat users
-// post there and link to it, so refusing it would strand those links.
+// A geohash the user may teleport to: 1 to 12 alphabet chars. A 1-char cell is
+// thousands of kilometers wide, but bitchat users post there and link to it, so
+// refusing it would strand those links.
 export function isValidGeohash(gh: string): boolean {
   return (
     gh.length >= 1 &&

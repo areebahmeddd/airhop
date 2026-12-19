@@ -5,8 +5,7 @@
 // a surface, units plus AAC frames become an MP4, and a file becomes a smaller
 // one to the plan it is handed (VideoTranscoder). Nothing else: no protocol,
 // no pacing, no packet knowledge, no sizing decisions. Those live in
-// core/mesh/video/, live-video-*.ts and video-prepare.ts, exactly as the voice
-// module leaves the burst format to TypeScript.
+// core/mesh/video/, live-video-*.ts and video-prepare.ts.
 //
 // Units cross the bridge as base64 Annex B with SPS and PPS on every keyframe,
 // the LIVE_VIDEO_V1 unit format. Audio is not captured here; the microphone

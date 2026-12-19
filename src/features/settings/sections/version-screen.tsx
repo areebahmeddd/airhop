@@ -258,7 +258,7 @@ export default function VersionScreen({ onBack }: Props): React.JSX.Element {
 
   async function checkForUpdates() {
     // Skipped rather than leaked: the same fail-closed choice as the wallet's
-    // mint gate. (The relay directory is vendored and avoids the question.)
+    // mint gate.
     const block = updateNetworkBlock();
     if (block !== null) {
       setCheck({ status: block === "tor" ? "tor-blocked" : "internet-off" });

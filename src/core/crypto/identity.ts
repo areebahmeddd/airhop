@@ -14,7 +14,7 @@ import { peerIDFromNoiseKey } from "./peer-id";
 // signing PRIVATE key (deriveNostrPrivKey, core/nostr/gift-wrap), so the
 // Ed25519 public key bears no relation to it. MeshService owns it as
 // `nostrPubKeyHex`, derived once at construction, and that is what the
-// ANNOUNCE TLV and the QR contact card carry.
+// in-session Nostr key payload (0x54) and the QR contact card carry.
 export interface Identity {
   noiseStaticPrivKey: Uint8Array;
   noiseStaticPubKey: Uint8Array;

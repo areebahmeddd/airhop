@@ -6,15 +6,15 @@
 // in-flight transfers so the chat UI can show a progress card with percentage,
 // speed and ETA.
 //
-// Two honesties to keep in mind when reading these numbers:
+// How far the numbers can be trusted:
 //   - Send progress reflects bytes handed to the radio, not bytes the far side
 //     confirmed. There is no per-fragment acknowledgment, so "sent" is
 //     optimistic.
-//   - Receive progress reflects chunks that actually arrived and reassembled,
-//     so it is exact.
+//   - Receive progress reflects fragments that actually arrived, so it is
+//     exact.
 //
 // Not persisted: a transfer that did not finish before the app closed is gone,
-// there is no resume.
+// since there is no resume.
 
 import { create } from "zustand";
 import type { AttachmentType } from "./chat-store";
@@ -92,9 +92,9 @@ const SETTLE_MS = 4000;
 const STALL_AFTER_MS = 12_000;
 
 // A transfer that stays silent this long is declared failed: the peer is out of
-// range for good, not merely slow. Until there is a resume back-channel, a
-// stalled receive cannot recover on its own (the sender already sent and freed
-// its chunks), so the failure is surfaced rather than left looking stalled.
+// range for good, not merely slow. With no resume back-channel a stalled
+// receive cannot recover on its own (the sender already sent and freed its
+// fragments), so the failure is surfaced rather than left looking stalled.
 const STALL_FAIL_AFTER_MS = 45_000;
 
 export const useTransferStore = create<TransferState>()((set, get) => ({
@@ -193,10 +193,10 @@ export const useTransferStore = create<TransferState>()((set, get) => ({
     setTimeout(() => get().dismiss(id), SETTLE_MS);
   },
 
-  // Cancel is initiated by the user. The actual teardown (dropping queued
-  // packets or a partial reassembly) is done by FileTransferService; this just
-  // reflects it in the UI, then clears the card quickly since a canceled
-  // transfer needs no lingering "done" state.
+  // A send the user stopped. FileTransferService drops its queued fragments;
+  // this reflects it on the card, then clears the card quickly since a
+  // canceled transfer needs no lingering "done" state. A receive cannot be
+  // stopped, so its card is dismissed instead.
   cancel(id) {
     set((state) => {
       const existing = state.transfers[id];

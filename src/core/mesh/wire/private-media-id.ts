@@ -1,11 +1,11 @@
-// bitchat's stable message ID for a private photo or voice note, derived from
-// fields already on the wire (bitchat PrivateMediaMessageIdentity, v1).
+// The stable message ID for a private photo or voice note, derived from fields
+// already on the wire.
 //
 // Both ends compute it independently: the sender keys its bubble by it, and the
 // receiver keys its row by it and answers with a Noise DELIVERED carrying it.
 // That is the whole receipt contract for private media, and a sealed file
 // (Noise payload 0x20) always keeps it. A name outside the two shapes below
-// yields null, which bitchat treats as the legacy path: no receipt, no dedup.
+// yields null, which means the fallback path: no receipt, no dedup.
 //
 // Byte for byte, so a change here breaks receipts with every bitchat phone.
 
@@ -31,7 +31,7 @@ export function privateMediaStableID(
   fileName: string | undefined,
 ): string | null {
   if (fileName === undefined || fileName.length === 0) return null;
-  // bitchat takes the last path component and refuses a name that had more.
+  // A name with a path component is refused.
   if (fileName.includes("/")) return null;
 
   const dot = fileName.lastIndexOf(".");

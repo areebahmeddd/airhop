@@ -1,7 +1,6 @@
-// Flood limit on inbound public messages, as bitchat limits them:
-// a token bucket per sender and one per normalized text across senders. A
-// refused sender spends no text bucket. Both tables are capped, since keys
-// come off the air.
+// Flood limit on inbound public messages: a token bucket per sender and one per
+// normalized text across senders. A refused sender spends no text bucket. Both
+// tables are capped, since keys come off the air.
 
 import {
   parseReaction,
@@ -17,7 +16,7 @@ const CONTENT_REFILL_PER_SEC = 0.5;
 const MAX_BUCKETS = 2000;
 const BUCKET_IDLE_MS = 10 * 60 * 1000;
 
-// bitchat's content key prefix.
+// Content key prefix.
 const CONTENT_KEY_CHARS = 256;
 
 interface Bucket {
@@ -25,10 +24,10 @@ interface Bucket {
   lastRefillMs: number;
 }
 
-// As bitchat normalizes text, without the hash. A quoted reply is keyed
-// by its parts, so replies to one message do not share a bucket just because
-// a long quote header filled the prefix.
-// None for a reaction, which only its sender's bucket limits.
+// Normalized text, unhashed. A quoted reply is keyed by its
+// parts, so replies to one message do not share a bucket just because a long
+// quote header filled the prefix. None for a reaction, which only its sender's
+// bucket limits.
 export function publicContentKey(text: string): string | null {
   if (parseReaction(text) !== null) return null;
   return replyAwareContentKey(text, normalizeContent);

@@ -1,7 +1,6 @@
-// Backing store for the custom alert modal (src/ui/components/alert-modal.tsx),
-// a drop-in replacement for React Native's native `Alert.alert` so every
-// notice/confirm dialog in the app matches its own design language instead
-// of the OS-default alert box. Not persisted, purely transient UI state.
+// Backing store for AlertModal (src/ui/components/alert-modal.tsx), which
+// stands in for React Native's `Alert.alert` so every dialog matches the app's
+// design rather than the OS alert box. Transient, never persisted.
 
 import { t } from "@i18n";
 import { create } from "zustand";
@@ -75,7 +74,7 @@ export function confirmAlert(
       unsubscribe();
       resolve(value);
     };
-    // custom-alert hides before calling onPress, so this fires on a confirm
+    // AlertModal hides before calling onPress, so this fires on a confirm
     // too. Deferring a tick lets that onPress settle first.
     const unsubscribe = useAlertStore.subscribe((state) => {
       if (state.visible) return;

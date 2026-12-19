@@ -85,8 +85,8 @@ const ADVERTISE_FAILED_FEATURE_UNSUPPORTED = 5;
 
 // The advertising retry: 3 s more for each refusal in a row, to 30 s. Not the
 // ladder above, which a refusal never climbs: startAdvertising resolves before
-// the stack answers, so each pass reads as a success, and a
-// slot another app holds would be asked for five times a second.
+// the stack answers, so each pass reads as a success, and a slot another app
+// holds would be asked for five times a second.
 const ADVERTISE_RETRY_STEP_MS = 3_000;
 const ADVERTISE_RETRY_MAX_MS = 30_000;
 
@@ -204,9 +204,9 @@ export class RadioController {
     void this.reconcile();
   }
 
-  // Invisible: keep scanning and relaying, stop announcing ourselves. Crucially
-  // NOT the same as stopping the mesh: the background service stays up,
-  // because the mesh is still doing work.
+  // Invisible: keep scanning and relaying, stop announcing ourselves. Not the
+  // same as stopping the mesh: the background service stays up, because the
+  // mesh is still doing work.
   setDiscoverable(enabled: boolean): void {
     if (this.desired.discoverable === enabled) return;
     this.desired.discoverable = enabled;
@@ -401,24 +401,14 @@ export class RadioController {
       scanning: true,
       advertising: this.desired.discoverable,
     });
-    // The background service exists to keep a RUNNING mesh alive off-screen, so
-    // it is tied to the mesh running, not to advertising. Invisible stops
-    // advertising and must keep relaying.
-    //
-    // Gated on SCANNING, not on the combined result.
-    //
-    // Issued whatever `applyRadios` reports, this puts a persistent "Airhop mesh
-    // active" notification over a phone whose scanner has just refused. Gating it
-    // on `ok` alone has the opposite fault: `ok` is also false when only
-    // ADVERTISING failed, and a device that scans and relays perfectly well but
-    // cannot advertise would then lose the service that keeps it alive off
-    // screen. Both directions are wrong for the same reason, which is that `ok`
-    // answers "did every call succeed" and the service exists for "is this device
-    // still doing mesh work".
-    //
-    // Scanning is that question. A phone that scans is receiving and relaying
-    // for everyone around it, which is worth holding the process up for whether
-    // or not anybody can see it back. The retry below re-asserts advertising.
+    // The background service keeps a running mesh alive off screen, so it
+    // follows scanning: not advertising, which Invisible turns off while the
+    // mesh still relays, and not `ok`, which is also false when only
+    // advertising failed. Issued regardless, it would post "Airhop mesh active"
+    // over a scanner that has just refused. A phone that scans is receiving and
+    // relaying for everyone around it, which is worth holding the process up
+    // for whether or not anybody can see it. The retry below re-asserts
+    // advertising.
     await this.setBackgroundService(this.backgroundWanted("none"));
 
     if (ok) {
@@ -577,12 +567,10 @@ export class RadioController {
 
     // A device with no BLE peripheral role never gets asked again.
     //
-    // Some chipsets report a null bluetoothLeAdvertiser, and
-    // native answers UNSUPPORTED. That is not a transient refusal. Treated as
-    // one, applyRadios would return false, reconcileOnce would schedule a retry,
-    // and with the backoff capped at five seconds startAdvertising would go out
-    // that often for as long as the mesh ran: battery and logcat spend, forever,
-    // on a question whose answer cannot change.
+    // Some chipsets report a null bluetoothLeAdvertiser, and native answers
+    // UNSUPPORTED. That is not a transient refusal. Treated as one, the backoff
+    // capped at five seconds would send startAdvertising that often for as long
+    // as the mesh ran, on a question whose answer cannot change.
     //
     // Scanning and relaying are untouched, so the mesh still works from this
     // phone's side. What it loses is being discovered, which is why the store is
@@ -625,9 +613,9 @@ export class RadioController {
   // Whether the process must outlive the screen. It belongs to the mesh, not to
   // Bluetooth: Wi-Fi Aware and LAN die with a frozen process too. Kept through
   // what the OS hands back unprompted (Bluetooth toggled off, airplane mode,
-  // Aware withdrawn by doze or battery saver), since only a
-  // living process can resume when it does. A refused permission or missing
-  // hardware waits on the user, so nothing engaged means no notification.
+  // Aware withdrawn by doze or battery saver), since only a living process can
+  // resume when it does. A refused permission or missing hardware waits on the
+  // user, so nothing engaged means no notification.
   private backgroundWanted(blocker: BleBlocker): boolean {
     if (!useSettingsStore.getState().backgroundMeshEnabled) return false;
     if (this.actual.scanning) return true;

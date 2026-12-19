@@ -1,8 +1,8 @@
 // Contact info sheet: the single source of truth for "who is this DM with".
 //
-// Shown from two places, and intentionally the SAME component in both so they
-// never drift: tapping the header inside a DM thread, and the "Contact info"
-// action on the DM list's More sheet. Shows identity, how long you have been
+// Shown from two places, deliberately one component so they never drift:
+// tapping the header inside a DM thread, and the "Contact info" action on
+// the DM list's More sheet. Shows identity, how long you have been
 // chatting, reachability, verification, and the encryption guarantee, plus
 // rename, verify, pay and ring. Removing or blocking lives on the DM list's
 // More sheet, not here.
@@ -142,15 +142,13 @@ export default function ContactInfoSheet({
   // What they call themselves, which the sheet keeps showing after a rename so
   // the identity that was verified never disappears behind a label.
   const ownName = peerID ? resolvePeerOwnName(peerID) : "";
-  // The pencil is offered to any peer and says why when it cannot be used. A
-  // control that is not there cannot teach that renaming exists or what unlocks
-  // it; shown and explained, the same tap does both.
+  // The pencil is offered to any peer and says why when it cannot be used: a
+  // missing control cannot teach that renaming exists or what unlocks it.
   //
-  // Offered on a location-channel pseudonym too, where it cannot be used: a
-  // per-cell name changes when someone moves, so a label pinned to it would
-  // outlive the thing it names. Hiding it would leave the sheet with no answer
-  // to "can I call them something else", and the answer is a real path rather
-  // than a no: swap cards, then rename. The note below names the step.
+  // That includes a location-channel pseudonym, which cannot be renamed since
+  // a per-cell name changes when someone moves and a label pinned to it would
+  // outlive what it names. There the answer is a real path, swap cards and
+  // then rename, and the note below names the step.
   const canRename = peerID !== null;
   // Renaming needs their keys, not their verification. See setLocalNickname
   // for why that is the whole gate.
@@ -185,8 +183,8 @@ export default function ContactInfoSheet({
   // Only for a location-channel pseudonym we still have a cell bound to, since
   // that cell is the encrypted channel the card travels over. A cell key works
   // only in its own cell, so both sides lose the thread as soon as either moves.
-  // What the card hands over is the KEYS (see sendGeoDm for what the envelope
-  // already carried), which is what makes them reachable anywhere.
+  // The card hands over the keys (see sendGeoDm for what the envelope already
+  // carried), which is what makes them reachable anywhere.
   const geoDmPubkey = isAnonymous
     ? (peerID?.slice(NOSTR_ID_PREFIX.length) ?? null)
     : null;
@@ -205,8 +203,8 @@ export default function ContactInfoSheet({
   const canKeep =
     geoDmPubkey !== null && geoDmCell !== undefined && nostrConnected;
   // Read from the store rather than held locally, so "already shared" survives
-  // closing the sheet and relaunching the app. Giving away a durable identity
-  // twice because the button forgot is exactly the mistake worth designing out.
+  // closing the sheet and relaunching the app, and a durable identity is never
+  // given away twice because the button forgot.
   const kept = useChatStore((s) =>
     geoDmPubkey !== null
       ? s.geoCardExchange[geoDmPubkey]?.sentMine === true

@@ -1,19 +1,12 @@
-// Deterministic human-readable usernames derived from a peer's public key.
+// Deterministic human-readable usernames derived from a peer's public key, as
+// ARCHITECTURE.md section 2 (Names) describes.
 //
-// Format: <adjective>-<noun>-<4-hex-suffix>
-// Example: "swift-falcon-6925"
-//
-// Both word lists are exactly 128 entries (power of 2) so the byte-modulo
-// mapping is perfectly uniform. The first byte of the peer ID selects the
-// adjective; the second byte selects the noun. The suffix is the first
-// 4 hex characters of the peer ID for visual disambiguation.
-//
-// Properties:
-//   - Deterministic: same peerID always gives the same username.
-//   - 65,536 distinct names: the adjective and noun come from the same two
-//     bytes the suffix shows, so the words add readability, not entropy.
-//   - Human-readable: common English words, no offensive terms.
-//   - Consistent with ARCHITECTURE.md section 2, Names.
+// Format: <adjective>-<noun>-<4-hex-suffix>, e.g. "swift-falcon-6925". The
+// first byte of the peer ID picks the adjective, the second the noun, and the
+// suffix is the ID's first 4 hex characters. Each list holds exactly 128
+// common, inoffensive English words, so the byte-modulo mapping is uniform.
+// The words come from the same two bytes the suffix shows, so there are 65,536
+// names and the words add readability, not entropy.
 
 import { safetyNumberIndices } from "@core/crypto/fingerprint";
 
@@ -281,8 +274,10 @@ const NOUNS: readonly string[] = [
   "trace",
 ] as const;
 
-// Verify both lists are exactly 128 entries at module load time (caught in tests).
-// Cast to number to avoid TS const-narrowing on .length comparisons.
+// The byte-modulo mapping needs exactly 128 of each, so a list edited off that
+// count fails at load, which every test importing this catches. The casts stop
+// TypeScript narrowing the literal lengths, which would make the check a type
+// error.
 const _adjLen = ADJECTIVES.length as number;
 const _nounLen = NOUNS.length as number;
 if (_adjLen !== 128 || _nounLen !== 128) {

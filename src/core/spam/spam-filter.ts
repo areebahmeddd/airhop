@@ -1,6 +1,5 @@
-// Decides whether an incoming public message is hidden. bitchat's filter with
-// the same limits, so both hide the same messages, apart from replies and
-// reactions.
+// Decides whether an incoming public message is hidden. The limits match
+// bitchat's, so both hide the same messages, apart from replies and reactions.
 //
 // Each sender gets three token buckets (messages, characters, links) plus three
 // repetition checks: a message that repeats itself internally, a near-copy of
@@ -11,9 +10,9 @@
 //
 // A reply's quote header is judged apart from its body. Replies to one message
 // share a header, so judged whole, a room answering one question reads as one
-// text spread around, and bitchat does not tell them apart. The header
-// meets the same checks with a looser allowance, which still hides an advert
-// carried in it.
+// text spread around, and bitchat does not tell them apart. The header meets
+// the same checks with a looser allowance, which still hides an advert carried
+// in it.
 //
 // A reaction meets only its sender's message rate, as an attachment does.
 // Several people sending the same one, or one person toggling it, is the
@@ -126,9 +125,9 @@ export class SpamFilter {
   // admitted would judge the copies it hid against nothing, and show them.
   // Later copies cost nothing, since the first verdict is remembered.
   //
-  // An attachment passes `isText` false, as bitchat judges media: one message
-  // against the sender's rate, shared with their text, and nothing else, so a
-  // flood of photos is hidden where bitchat hides it.
+  // An attachment passes `isText` false: one message against the sender's
+  // rate, shared with their text, and nothing else, so a flood of photos is
+  // hidden where bitchat hides it.
   check(
     senderKey: string,
     messageID: string,

@@ -1,7 +1,6 @@
 // The numbers for one transcode pass: which part of the source to keep,
 // whether it keeps its sound, and the size, frame rate and bitrate of the
-// picture. bitchat's VideoTranscoder.plan, so a clip shrunk here for a
-// bitchat phone is the clip it would have made itself.
+// picture.
 //
 // The bitrate comes from the budget spread over the kept length; resolution
 // and frame rate follow the bitrate, and the upright shape is kept in 16-pixel

@@ -7,7 +7,7 @@
 // implementations, and the mesh engine does not know which it has.
 //
 // This is the only transport that reaches an iPhone and an Android phone over
-// something other than Bluetooth. WiFi Aware cannot: Apple demands a paired
+// something other than Bluetooth. Wi-Fi Aware cannot: Apple demands a paired
 // data path Android cannot complete. Being plain IP, this does not care which
 // phone anyone owns.
 //
@@ -42,8 +42,8 @@ export interface Spec extends TurboModule {
   // socket. Rejects with a `code` the caller branches on, since they separate
   // retrying from giving up:
   //
-  //   LAN_UNSUPPORTED     no mDNS stack, or an OS below the floor. Permanent.
-  //   LAN_UNAVAILABLE     no network, or not on WiFi. Clears on its own.
+  //   LAN_UNSUPPORTED     no mDNS stack. Permanent.
+  //   LAN_UNAVAILABLE     no network, or not on Wi-Fi. Clears on its own.
   //   PERMISSION_DENIED   local network access refused. Android asks at
   //                       runtime; on iOS the prompt is raised by browsing, and
   //                       a refusal is only reversible in Settings.
@@ -108,7 +108,7 @@ export interface Spec extends TurboModule {
   //   AirhopLAN.moveClosed    { connectionID }
   //
   // Open a listening socket on a free port, or keep the open one. Resolves with
-  // the port and this phone's IPv4 addresses on local interfaces (WiFi joined
+  // the port and this phone's IPv4 addresses on local interfaces (Wi-Fi joined
   // or served, ethernet, USB tethering), read afresh on every call so a caller
   // can poll while the person joins a network. Rejects with MOVE_LISTEN_FAILED.
   startMoveListener(): Promise<{ port: number; hosts: string[] }>;

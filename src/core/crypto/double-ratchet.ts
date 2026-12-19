@@ -27,8 +27,8 @@ import { hmac } from "@noble/hashes/hmac.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex, randomBytes } from "@noble/hashes/utils.js";
 
-// Hard limit on skipped message keys stored at once. Protects against
-// memory-exhaustion by a peer that sends many out-of-order messages.
+// Cap on stored skipped message keys, and on the gap one message may skip,
+// which bounds the memory and the KDF work a peer can force.
 const MAX_SKIP = 1000;
 
 // KDF info strings. Fixed ASCII constants; never change these.
@@ -123,11 +123,12 @@ function decodeHeader(buf: Uint8Array): MessageHeader {
 export interface RatchetState {
   // Sending ratchet key pair. Rotated with each DH ratchet step.
   DHs: RatchetKeyPair;
-  // Receiver's current ratchet public key. null until first message received.
+  // The peer's current ratchet public key. Null on a receiver until its first
+  // message arrives.
   DHr: Uint8Array | null;
   // Root key. 32 bytes.
   RK: Uint8Array;
-  // Sending chain key. null if no messages have been sent since last DH step.
+  // Sending chain key. Null on a receiver until its first DH ratchet step.
   CKs: Uint8Array | null;
   // Receiving chain key. null until first message received.
   CKr: Uint8Array | null;

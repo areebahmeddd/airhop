@@ -12,8 +12,8 @@
 # sourcing TOOLCHAIN.env here. This keeps unrelated Docker layers cached when
 # a single toolchain pin changes.
 #
-# Apple slices are built separately by build-apple.sh.
-# Built through build-in-container.sh.
+# Run through build-in-container.sh. Apple slices are built on a Mac by
+# build-apple.sh.
 
 FROM rust:1.100.1-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578
 

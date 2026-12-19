@@ -10,8 +10,8 @@
 //   [1 byte:  original packet type]
 //   [rest:    fragment data (fragmentDataSize of the frame budget)]
 //
-// The "original packet" carried in fragment data is the full 96+ byte wire
-// encoding of the original packet (as returned by encodePacket).
+// The data, joined in index order, is the original packet's whole wire
+// encoding (encodePacket), header and signature included.
 
 import { hexToBytes } from "@noble/hashes/utils.js";
 import {
@@ -50,8 +50,7 @@ const FRAG_HEADER_LEN = 13; // 8 + 2 + 2 + 1
 //       little as one byte, then adds a 4-byte original-size field
 // Fragments are deliberately unsigned, so no 64-byte signature: authenticity is
 // carried by the inner packet, checked after reassembly (verified when signed,
-// authenticated by its Noise session when a DM). bitchat does the same, and
-// neither side's fragment path inspects one.
+// authenticated by its Noise session when a DM).
 const FRAME_OVERHEAD = 16 + 8 + 8 + FRAG_HEADER_LEN + 3; // 48
 
 // The least data a fragment other than the last may carry. Receivers refuse
@@ -122,7 +121,7 @@ export function smallestFragmentFrame(
   );
 }
 
-// Max simultaneous reassembly slots, bitchat's.
+// Max simultaneous reassembly slots.
 const MAX_CONCURRENT = 128;
 
 // Bytes every assembly together may hold. Each slot is capped by its type's
@@ -160,7 +159,7 @@ const MAX_FRAME_OVERHEAD_BYTES =
 
 // An assembly holds no more than the frame its claimed type could decode to,
 // so a stream labeled as a public message cannot buffer a file's worth of
-// memory. bitchat caps an assembly the same way.
+// memory.
 function maxAssemblyBytes(originalType: number): number {
   return maxPayloadBytes(originalType as PacketType) + MAX_FRAME_OVERHEAD_BYTES;
 }
@@ -180,7 +179,7 @@ export interface AssemblyInfo {
   // single link can be attributed to the peer on that link.
   origin: string | null;
   // Whether every fragment carried IS_RSR. A reassembled sync reply passes
-  // only when this holds, as bitchat requires, so a fresh stream of
+  // only when this holds, so a fresh stream of
   // unflagged fragments cannot smuggle an old packet in as a solicited reply.
   allRSR: boolean;
 }
@@ -310,7 +309,7 @@ export function decodeFragmentPayload(
   const total = view.getUint16(10, false);
 
   if (total === 0 || total > MAX_FRAGMENTS || index >= total) return null;
-  // A fragment of a fragment is refused, as bitchat refuses it: no
+  // A fragment of a fragment is refused: no
   // conformant sender cuts one again, and nesting is how a stream would hide
   // its real type from the per-type checks above it.
   if (payload[12] === PacketType.FRAGMENT) return null;

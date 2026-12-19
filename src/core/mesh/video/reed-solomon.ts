@@ -1,8 +1,8 @@
 // The erasure code behind a live video block's PARITY packets: systematic
 // Reed-Solomon over GF(2^8) with field polynomial 0x11D and a Cauchy
-// generator, so any k of a block's k + r symbols rebuild it. bitchat's
-// ReedSolomonErasure, coefficient for coefficient, since a parity symbol made
-// on one client is solved on another.
+// generator, so any k of a block's k + r symbols rebuild it. It matches
+// bitchat's coefficient for coefficient, since a parity symbol made on one
+// client is solved on another.
 
 const FIELD = 256;
 

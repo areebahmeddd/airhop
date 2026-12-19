@@ -189,7 +189,7 @@ function attachmentKindWord(type: AttachmentType): string {
 // the memo / amount summary instead, never the raw token.
 export function searchableMessageText(message: ChatMessage): string {
   // A reaction is a chip, not a message, so there is no row to land on. A
-  // shared bitchat file's marker holds its key, so only its label is searched.
+  // Blossom file's marker holds its key, so only its label is searched.
   if (message.systemKey === undefined) {
     if (parseReaction(message.text) !== null) return "";
     if (hasRemoteMediaMarkerPrefix(message.text)) {

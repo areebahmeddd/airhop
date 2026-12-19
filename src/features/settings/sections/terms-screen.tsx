@@ -1,4 +1,4 @@
-// Terms of Service, rendered in-app. Mirrors the content AND structure
+// Terms of Service, rendered in-app. Mirrors the content and structure
 // published at airhop.1mindlabs.org/terms-of-service, with the same sections,
 // order, and bold emphasis.
 //

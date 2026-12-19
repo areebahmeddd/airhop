@@ -1,10 +1,11 @@
 // Create a private group: pick a name and members from the peers currently in
-// range, then hand it to mesh-service, which signs the roster + epoch key and
+// range, then hand it to mesh-service, which signs the roster and epoch key and
 // invites each member over their Noise session. The group then appears as a
 // `group:<id>` channel.
 //
-// Members must be reachable now (we need their Noise + signing keys to build the
-// roster and deliver the invite). Peers we lack keys for cannot be added yet.
+// Members must be reachable now: building the roster and delivering the invite
+// take their Noise and signing keys, so a peer without them cannot be added
+// yet.
 
 import {
   GROUP_MAX_MEMBERS,

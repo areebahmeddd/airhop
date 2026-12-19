@@ -2,7 +2,7 @@
 // is sent.
 //
 // A phone camera produces several megabytes, and Bluetooth carries about
-// 18 KiB/s: even a photo at the 512 KiB receive cap takes half a minute.
+// 18 KiB/s: even a photo at the 512 KiB photo budget takes half a minute.
 //
 // It changes nothing on the wire. The result is an ordinary JPEG in an ordinary
 // FILE_TRANSFER packet, so a bitchat peer sees a photo it already knew how to
@@ -146,8 +146,8 @@ async function fitToBudget(
     sizeBytes: fileSize(uri),
   };
   // A GIF or PNG small enough goes as it is. HEIC, which an iPhone camera
-  // produces and neither Airhop nor bitchat carries, resolves to octet-stream,
-  // so it goes through the JPEG pass below and arrives as a photo.
+  // produces and the mesh does not carry, resolves to octet-stream, so it goes
+  // through the JPEG pass below and arrives as a photo.
   //
   // The type is also checked against the bytes. A caller may have renamed the
   // file (`.png` on a JPEG) and passed no usable type, so the type came from

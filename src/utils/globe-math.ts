@@ -36,8 +36,7 @@ export interface Projection {
   cosC: number;
 }
 
-// Into [-180, 180]. JavaScript's % keeps the dividend's sign, as Swift's
-// truncatingRemainder does, so this matches bitchat's at every input.
+// Into [-180, 180]. JavaScript's % keeps the dividend's sign.
 export function normalizeLon(lon: number): number {
   "worklet";
   let x = lon % 360;
@@ -159,7 +158,7 @@ export function cellSpanLat(precision: number): number {
 
 /**
  * @public `globe-math.test.ts` checks both spans against the geohash grid;
- * zoom only needs the latitude one, as bitchat's does.
+ * zoom only needs the latitude one.
  */
 export function cellSpanLon(precision: number): number {
   "worklet";
@@ -190,8 +189,7 @@ export function zoomForPrecision(
 }
 
 // How far a cell of this precision reaches at its widest, in meters, for the
-// readout. bitchat's table (common geohash dimension tables), so both apps
-// quote the same size for the same cell.
+// readout, from the common geohash dimension tables.
 export function cellCoverageMeters(precision: number): number {
   "worklet";
   switch (precision) {
@@ -249,8 +247,7 @@ function cubicBezier(
   return sample(s, y1, y2);
 }
 
-// Material's standard curve, cubic-bezier(0.4, 0, 0.2, 1), which bitchat's
-// globe animates with.
+// Material's standard curve, cubic-bezier(0.4, 0, 0.2, 1).
 export function fastOutSlowIn(t: number): number {
   "worklet";
   return cubicBezier(t, 0.4, 0, 0.2, 1);

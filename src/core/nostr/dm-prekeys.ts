@@ -16,8 +16,8 @@
 // so relays learn nothing and no stranger can spend a contact's keys. It is
 // signed by the issuer's Ed25519 key and names its recipient, so a batch
 // forwarded to someone else is refused. A sender holding no key it may seal
-// to (first contact, a long silence) sends under the long-term key as bitchat
-// does, and the recipient answers with a batch.
+// to (first contact, a long silence) sends under the long-term key, and the
+// recipient answers with a batch.
 //
 //   batch  [version=1][flags u8: bit 0 resend queued mail][issuedAt u64]
 //          [lastResort: id u32, pub 32, createdAt u64]
@@ -44,7 +44,7 @@ const FLAG_RESEND = 0x01;
 const HEADER_BYTES = 55;
 const SIGN_DOMAIN = new TextEncoder().encode("airhop-dm-prekeys-v1");
 const SEAL_PROLOGUE = new TextEncoder().encode("airhop-dm-prekey-seal-v1");
-// bitchat's buckets. A private message carries at most 255 bytes of text
+// A private message carries at most 255 bytes of text
 // (PRIVATE_MESSAGE_MAX_CONTENT_BYTES) or one media marker of about 510, so a
 // short envelope fits 512, and the longest text with a timer, or a marker, fits
 // 1024.

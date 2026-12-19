@@ -1,5 +1,5 @@
-// bitchat's default channels: always present and never left, part of the
-// protocol rather than anything the user created.
+// The default channels: always present and never left, part of the protocol
+// rather than anything the user created.
 
 import { type TranslationKey } from "@i18n";
 import { DEFAULT_CHANNELS } from "@store/chat-store";

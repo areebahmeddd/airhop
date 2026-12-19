@@ -1,11 +1,10 @@
 // Diagnostics sub-screen: what the radios are actually doing, right now.
 //
-// Read-only, deliberately and completely. bitchat's equivalent lets you change
-// protocol parameters (GCS filter size, GATT link caps, relay on/off), and that
-// is the wrong shape here: the constants match bitchat byte-for-byte, so a
-// slider that changes one stops this node interoperating. The link
-// cap is a safety limit (Android refuses past about 7 GATT clients), and turning
-// relay off makes a node a freeloader on everyone else's mesh.
+// Read-only, deliberately and completely. Protocol parameters (GCS filter size,
+// GATT link caps, relay on/off) are not settings: the constants match bitchat
+// byte for byte, so a slider that changes one stops this node interoperating.
+// The link cap is a safety limit (Android refuses past about 7 GATT clients),
+// and turning relay off makes a node a freeloader on everyone else's mesh.
 //
 // So this screen answers questions and offers no decisions. The question it
 // exists for is the one a field report cannot answer without it: when two phones
@@ -57,7 +56,7 @@ interface Props {
 // someone watching the screen while walking between rooms sees it move.
 const REFRESH_MS = 2000;
 
-// The WiFi fast path, in words. `unknown` is deliberately not "off": it means
+// The Wi-Fi fast path, in words. `unknown` is deliberately not "off": it means
 // the module has not answered yet, which is a different thing from unsupported
 // and is worth telling apart when a device never reports.
 function wifiLabel(state: string): string {

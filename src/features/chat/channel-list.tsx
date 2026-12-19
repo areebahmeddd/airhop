@@ -1,8 +1,8 @@
-// Channel list screen, in two sections: Default channels (bitchat-compatible,
-// cannot be left) and Your channels (channels you created or joined). Private
-// groups are listed under Direct (utils/chat-list). Tap a row to open its
-// thread; swipe or long-press it for More: info, mute and clear, plus pin and
-// Leave for Your channels.
+// Channel list screen, in two sections: Default channels (cannot be left) and
+// Your channels (channels you created or joined). Private groups are listed
+// under Direct (utils/chat-list). Tap a row to open its thread; swipe or
+// long-press it for More: info, mute and clear, plus pin and Leave for Your
+// channels.
 //
 // Creating a channel lives in start-new-sheet, not here: the header "+" is on
 // both Chats sub-tabs, so app.tsx mounts the chooser alongside this list.
@@ -158,11 +158,10 @@ export default function ChannelList({
       ),
     [messages, nowMs, messageRetentionDays],
   );
-  // Live BLE peer count. This is the right number ONLY for #bluetooth, the
-  // local-mesh channel; the geohash channels are populated over Nostr, not BLE.
-  // People still reachable, as the thread header counts them: a peer who
-  // walked off without a LEAVE stays in the store until something evicts it.
-  // Ticked like the header, since presence lapses without a store change.
+  // Reachable Bluetooth peers, the count for #bluetooth only (geohash channels
+  // fill over Nostr). Counted as the thread header counts them: a peer who
+  // walked off without a LEAVE stays in the store until something evicts it,
+  // and presence lapses without a store change, so this ticks like the header.
   const peers = usePeerStore((s) => s.peers);
   const [presenceClock, setPresenceClock] = useState(Date.now);
   useEffect(() => {
@@ -272,12 +271,10 @@ export default function ChannelList({
     pinnedChannels,
   );
 
-  // Section-level unread totals, computed from the FULL channel list (not the
-  // possibly-collapsed/sliced `data` below) so the badge stays accurate even
-  // while a section is collapsed or showing only its top rows.
-  //
-  // Delegates to utils/unread so the muted rule ("a muted channel keeps its
-  // own row count but adds to no header") is written once, not once per file.
+  // Section unread totals come from the full channel list, not the collapsed
+  // `data` below, so a collapsed section's badge stays right. utils/unread
+  // owns the muted rule: a muted channel keeps its own row count but adds to
+  // no header.
   function sectionUnread(list: string[]): number {
     const inSection = new Set(list);
     return sumUnread(unreadCounts, mutedChannels, (channel) =>
@@ -396,14 +393,12 @@ export default function ChannelList({
     const isDefault = DEFAULT_CHANNEL_NAMES.has(item);
     const isPinned = isYourChannel && pinnedChannels.includes(item);
     const isMuted = mutedChannels.includes(item);
-    // Presence count and its label depend on the channel's transport:
-    // #bluetooth counts BLE peers in range; a geohash channel counts people
-    // active in its cell over Nostr. The BLE count on a geo channel would read
-    // "0 nearby" while a city's worth of people are on it over the internet.
+    // #bluetooth counts Bluetooth peers in range; a geohash channel counts
+    // people active in its cell over Nostr, where a Bluetooth count would read
+    // "0 nearby" with a city's worth of people on it.
     const isGeo = isGeoChannel(item);
-    // Others only. "Nearby" and "active" say who else can hear you, as the
-    // Mesh tab and bitchat count them; alone, the row says so rather than
-    // "1 nearby".
+    // Others only: "nearby" and "active" say who else can hear you, as the
+    // Mesh tab counts them, and alone the row says so rather than "1 nearby".
     const presenceCount = isGeo ? (geoCounts[item] ?? 0) : peerCount;
     const presenceText =
       presenceCount === 0

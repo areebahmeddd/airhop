@@ -1,7 +1,6 @@
 // Congestion control for a broadcast stream nobody answers: the signal is the
 // sender's own outbound queue, since on a mesh the first hop is the usual
-// bottleneck and a growing queue is pure latency. bitchat's
-// LiveVideoCongestionController, constant for constant.
+// bottleneck and a growing queue is pure latency.
 //
 // The bitrate backs off multiplicatively, probes back up additively once the
 // queue has stayed short, and when the queue is far behind video is skipped

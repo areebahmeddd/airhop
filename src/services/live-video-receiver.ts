@@ -62,9 +62,9 @@ const BURST_ALLOWANCE_SECONDS = 3;
 const QUIET_MS = 4_000;
 // A stream that shows no picture in this long is let go, with its empty
 // recording and its MAX_STREAMS slot. A late joiner gets a picture at the next
-// keyframe, two seconds at most, so this is generous. It is not shut out
-// (bitchat never lets one go): a sender sending sound only has no keyframe to
-// offer, and its next packet opens the stream again.
+// keyframe, two seconds at most, so this is generous. It is not shut out: a
+// sender sending sound only has no keyframe to offer, and its next packet opens
+// the stream again.
 const PICTURE_DEADLINE_MS = 10_000;
 const CLOSE_AFTER_SILENCE_MS = 90_000;
 // Fine enough for 24 fps; the clock below is what keeps frames even.

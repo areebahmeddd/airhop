@@ -1,8 +1,5 @@
 // Wire payload shared by the ping (0x26) and pong (0x27) mesh-diagnostic types.
 //
-// Byte-identical to bitchat's, so an Airhop /ping resolves against a bitchat
-// node and vice versa.
-//
 // Layout (9 bytes):
 //   8 bytes  random nonce (a pong echoes the nonce of the ping it answers)
 //   1 byte   origin TTL: the TTL the packet launched with, so the receiver can
@@ -27,7 +24,7 @@ export function encodeMeshPing(payload: MeshPingPayload): Uint8Array {
 }
 
 // Accepts trailing bytes so a future revision can extend the format without
-// breaking older clients (matches bitchat's tolerant decode).
+// breaking a client that predates it.
 export function decodeMeshPing(data: Uint8Array): MeshPingPayload | null {
   if (data.length < ENCODED_LENGTH) return null;
   return {

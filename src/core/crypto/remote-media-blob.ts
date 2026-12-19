@@ -1,12 +1,12 @@
-// A file shared through a Blossom server, sealed and opened as bitchat does
-// it: AES-256-GCM under a fresh key per file, stored as nonce (12) ||
-// ciphertext || tag (16). The server holds only that blob; the key and both
-// digests travel inside the end-to-end encrypted message that points at it.
+// A file shared through a Blossom server, sealed in bitchat's format:
+// AES-256-GCM under a fresh key per file, stored as nonce (12) || ciphertext ||
+// tag (16). The server holds only that blob; the key and both digests travel
+// inside the end-to-end encrypted message that points at it.
 //
-// The checks run in bitchat's order: the server's bytes against the
-// ciphertext digest before any decryption, then the plaintext's length and
-// digest after it. The digests are what make an untrusted server safe to read
-// from: it can withhold the file, never change it.
+// The checks run in order: the server's bytes against the ciphertext digest
+// before any decryption, then the plaintext's length and digest after it. The
+// digests are what make an untrusted server safe to read from: it can withhold
+// the file, never change it.
 
 import { gcm } from "@noble/ciphers/aes.js";
 import { sha256 } from "@noble/hashes/sha2.js";

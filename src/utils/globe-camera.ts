@@ -1,11 +1,10 @@
 // Where the globe picker is looking, and every way that changes: drags,
 // pinches, taps, flings, the + and - buttons, and the opening flight.
 //
-// bitchat's constants, so a gesture moves the globe the same distance in both
-// apps. The selection is always the cell under the screen center at the
-// current precision; nothing selects by where a finger landed. Plain data and
-// worklets: the camera lives in a shared value on the UI thread, and the tests
-// drive the same functions on JS.
+// The selection is always the cell under the screen center at the current
+// precision; nothing selects by where a finger landed. Plain data and worklets:
+// the camera lives in a shared value on the UI thread, and the tests drive the
+// same functions on JS.
 
 import { encodeGeohash, geohashCenter } from "./geohash-grid";
 import {
@@ -18,9 +17,8 @@ import {
   zoomForPrecision,
 } from "./globe-math";
 
-// Animation lengths, in ms, matched to bitchat so the two globes fly alike.
-// They are the globe's own physics rather than the app's motion vocabulary in
-// theme.ts: a 1.4 s flight is not a sheet or a fade.
+// Animation lengths, in ms. They are the globe's own physics rather than the
+// app's motion vocabulary in theme.ts: a 1.4 s flight is not a sheet or a fade.
 export const FLY_IN_MS = 1400;
 const FOCUS_MS = 450;
 const DOUBLE_TAP_MS = 500;
@@ -91,9 +89,8 @@ export interface StartTarget {
 
 // Where the picker opens: the given cell, else the coarsest of the cells the
 // phone is standing in, else a wide default. The coarsest rather than the
-// finest: the picker shows a country to choose from, not the
-// user's street to whoever is looking at the screen. Callers pass only valid
-// geohashes.
+// finest: the picker shows a country to choose from, not the user's street to
+// whoever is looking at the screen. Callers pass only valid geohashes.
 export function startTarget(
   initial: string | null,
   nearby: readonly string[],
@@ -267,8 +264,8 @@ export function introTween(
 
 // A tap focuses the point under it; a double tap also zooms in. Neither ever
 // coarsens the cell. Past precision 7 the size comes from the + button, not
-// the zoom; bitchat re-derives it from the zoom here, which snaps a
-// building-sized cell back to a block.
+// the zoom: re-deriving it from the zoom here would snap a building-sized cell
+// back to a block.
 export function focusTween(
   c: Camera,
   lat: number,

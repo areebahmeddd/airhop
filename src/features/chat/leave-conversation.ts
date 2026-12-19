@@ -28,8 +28,8 @@ export function leaveConversation(channel: string): void {
 }
 
 // Asks first, since leaving deletes the history on this device. Only a group's
-// creator can change its roster and there is no handover (bitchat has none
-// either), so the creator is told nobody can manage the group once they leave.
+// creator can change its roster and there is no handover, so the creator is
+// told nobody can manage the group once they leave.
 export function confirmLeaveConversation(
   channel: string,
   name: string,

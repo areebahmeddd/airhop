@@ -1,4 +1,4 @@
-// The native contract for the high-bandwidth WiFi transport.
+// The native contract for the high-bandwidth Wi-Fi Aware transport.
 //
 // Hand-maintained, not Codegen input. See NativeAirhopBLE.ts for why.
 //
@@ -37,9 +37,9 @@ export interface Spec extends TurboModule {
   // branches on, since they separate retrying from giving up:
   //
   //   WIFI_AWARE_UNSUPPORTED    no hardware, or an OS below the floor. Permanent.
-  //   WIFI_AWARE_UNAVAILABLE    WiFi off, tethering, battery saver. Android only.
+  //   WIFI_AWARE_UNAVAILABLE    Wi-Fi off, tethering, battery saver. Android only.
   //   WIFI_AWARE_UNPAIRED       iOS only, nobody to reach. Not retried: only a
-  //                             pairing changes it, and the pairing module says so.
+  //                             pairing changes it, as the pairing module says.
   //   PERMISSION_DENIED         Android only. iOS gates on an entitlement, a fact
   //                             about the build, so it arrives as UNSUPPORTED.
   //   WIFI_AWARE_ATTACH_FAILED  anything else.

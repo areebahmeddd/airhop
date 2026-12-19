@@ -1,18 +1,15 @@
-// Global alert modal, the visual counterpart to src/store/alert-store.ts's
-// `showAlert()`. Mounted once at the app root (app.tsx) so any screen can call
-// `showAlert(title, message, buttons)` and get this design-language dialog
-// instead of the OS-native Alert.alert box.
+// The dialog behind `showAlert()` in src/store/alert-store.ts, used in place of
+// the OS Alert.alert box. Mounted once at the app root (app.tsx).
 //
-// It rides the app's one BottomSheet, so a confirm or a notice slides up from
-// the bottom exactly like every picker and panel does, landing within a thumb's
-// reach, rather than dropping a generic card in the middle of the screen. One
-// modal language, everywhere.
+// It rides the app's one BottomSheet, so a confirm or a notice slides up within
+// a thumb's reach like every picker and panel, rather than as a card in the
+// middle of the screen.
 //
-// Buttons stack full-width, the most notable action on top: a non-cancel button
-// (destructive red, or solid default) first, the cancel button, if any, plain
-// underneath and so closest to the thumb, the safe action easiest to hit. A
-// backdrop tap or a drag-down dismisses; neither invokes a button's onPress, so
-// a stray gesture can never trigger a destructive action.
+// Buttons stack full-width, the most notable action on top: the others first (a
+// default one filled, a destructive one in red), then the cancel button, if
+// any, closest to the thumb, so the safe action is the easiest to hit. A
+// backdrop tap or a drag-down dismisses without invoking any onPress, so a
+// stray gesture can never trigger a destructive action.
 
 import { type AlertButtonConfig, useAlertStore } from "@store/alert-store";
 import React, { useMemo } from "react";
@@ -132,8 +129,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       alignItems: "center",
       justifyContent: "center",
     },
-    // A destructive confirm that does not acknowledge the tap reads as "it
-    // didn't take", which is how a wipe gets tapped twice.
+    // Every button answers the press: a confirm that does not acknowledge the
+    // tap reads as "it didn't take", which is how a wipe gets tapped twice.
     btnFilledPressed: {
       opacity: PRESSED_OPACITY,
     },

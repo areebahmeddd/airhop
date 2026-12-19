@@ -46,8 +46,8 @@ class SceneDelegate: ExpoAppSceneDelegate {
   //
   // Backgrounding, never `sceneWillResignActive`: a permission prompt, a share
   // sheet and Control Center all resign active with the app still on screen,
-  // and covering there dimmed the app behind every onboarding prompt. iOS takes
-  // the snapshot after this returns, so there is no gap to be caught in.
+  // and covering there would dim the app behind every onboarding prompt. iOS
+  // takes the snapshot after this returns, so there is no gap to be caught in.
   override func sceneDidEnterBackground(_ scene: UIScene) {
     super.sceneDidEnterBackground(scene)
     guard privacyCover == nil, let window else { return }
