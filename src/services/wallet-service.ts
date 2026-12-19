@@ -1791,6 +1791,40 @@ export async function quoteSend(params: {
   }
 }
 
+// An amount the held coins cannot make is first swapped at the mint into coins
+// that can, as cashu-ts's own `send` does, so only a send with no mint in reach
+// asks the user to overpay. A NUT-07 check goes first: a swap sent into a dead
+// zone holds its coins in doubt, where the check fails clean and the offline
+// token stays on offer. A coin the mint calls spent or pending would have the
+// swap refused in doubt too, so the quote stands and reconcile drops it.
+export async function exactSendQuote(quote: SendQuote): Promise<SendQuote> {
+  if (quote.exact || mintNetworkBlock() !== null) return quote;
+  const epoch = walletEpoch;
+  try {
+    const wallet = await getWallet(quote.mintUrl, quote.unit);
+    const states = await wallet.groupProofsByState(
+      quote.proofs.map(toProofLike),
+    );
+    if (states.spent.length > 0 || states.pending.length > 0) return quote;
+  } catch (err) {
+    if (err instanceof WalletError && err.code === "locked") throw err;
+    return quote;
+  }
+  assertSameWallet(epoch);
+  const swapped = await swapToAmount(
+    quote.mintUrl,
+    quote.unit,
+    quote.amount,
+    quote.proofs,
+  );
+  if (!swapped) return quote;
+  return quoteSend({
+    amount: quote.amount,
+    mintUrl: quote.mintUrl,
+    unit: quote.unit,
+  });
+}
+
 // Reserve the proofs, serialize the token and open a pending transaction.
 // Nothing is destroyed until `confirmSend`; the token is kept for re-sharing.
 export async function prepareSend(params: {
@@ -2668,9 +2702,12 @@ async function replayLostSwap(tx: WalletTx, pass: PassGuard): Promise<void> {
 
   if (pass.halted()) return;
   let recovered: SendResponse = { keep: [], send: [] };
+  // Whether the mint said it signed nothing, as against never being asked.
+  let restoreAnswered = false;
   if (!advertisesNoRestore(tx.mintUrl)) {
     try {
       recovered = await restoreSwapOutputs(wallet, preview);
+      restoreAnswered = true;
     } catch (err) {
       // Refused, or no NUT-09 after all: nothing to restore. Anything else
       // is retried.
@@ -2720,13 +2757,25 @@ async function replayLostSwap(tx: WalletTx, pass: PassGuard): Promise<void> {
     return;
   }
 
+  // A stranger's token spent, with the mint saying it signed nothing for us:
+  // somebody else redeemed it, which is what the receive row should say.
+  // Without that answer the spend may be our own lost swap.
+  const spentElsewhere =
+    tx.kind === "receive" &&
+    restoreAnswered &&
+    !neverHappened &&
+    (await anyInputSpent(wallet, preview.inputs));
+  if (pass.wiped()) return;
+
   // Never signed, so the swap did not complete. Inputs go back; their state is
   // for `dropSpentProofs`.
   store.releaseReserved(tx.id);
   store.updateTx(tx.id, {
     status: "failed",
     swapPreview: undefined,
-    ...txFailure("wallet.svc.swap_lost"),
+    ...txFailure(
+      spentElsewhere ? "wallet.svc.already_spent" : "wallet.svc.swap_lost",
+    ),
   });
 }
 
@@ -3613,13 +3662,7 @@ const MELT_SWAPDOWN_MIN_OVERAGE = 16;
 // `prepareMelt` sizes the NUT-08 blanks from the actual overage, so the excess
 // returns as change regardless. Time is: the reservation holds every input for
 // minutes of routing, so paying 100 from a single 512 and walking into a dead
-// zone leaves 412 nobody can be handed. Best effort, and the give-up rules are
-// what make it safe in front of a confirmed payment:
-//   nothing sent   melt with the original selection (slow success, not a
-//                  failure).
-//   request sent   the mint may have taken the inputs and spending them again
-//                  would be a guess, so fail and let `reconcile` settle the
-//                  swap; a retry picks up whatever it decided.
+// zone leaves 412 nobody can be handed.
 async function swapDownForMelt(
   wallet: Wallet,
   quote: MeltQuote,
@@ -3628,32 +3671,59 @@ async function swapDownForMelt(
   const overage = selection.total - quote.total;
   if (overage < MELT_SWAPDOWN_MIN_OVERAGE) return selection;
   if (overage * 100 < quote.total * MELT_SWAPDOWN_PERCENT) return selection;
+  const swapped = await swapToAmount(
+    quote.mintUrl,
+    quote.unit,
+    quote.total,
+    selection.selected,
+  );
+  if (!swapped) return selection;
+  // Re-select through the same path, so fees and shortfalls behave identically.
+  return selectForMelt(
+    wallet,
+    quote,
+    useWalletStore.getState().proofs[accountKey(quote.mintUrl, quote.unit)] ??
+      [],
+  );
+}
 
+// Swap `selected` at the mint for coins that make `target` exactly, plus the
+// recipient's input fee, with the change credited beside them. Best effort,
+// and the give-up rules are what make it safe in front of a payment:
+//   nothing sent   false, and the caller goes on with what it had.
+//   request sent   the mint may have taken the inputs and spending them again
+//                  would be a guess, so throw and let `reconcile` settle the
+//                  swap; a retry picks up whatever it decided.
+async function swapToAmount(
+  mintUrl: string,
+  unit: string,
+  target: number,
+  selected: StoredProof[],
+): Promise<boolean> {
   const store = useWalletStore.getState();
   const epoch = walletEpoch;
   const txId = newTxId();
   let staged = false;
   let result: SendResponse;
-  const offered = new Set(selection.selected.map((p) => p.secret));
+  const offered = new Set(selected.map((p) => p.secret));
   let spending = 0;
   try {
-    const online = await getWallet(quote.mintUrl, quote.unit);
+    const online = await getWallet(mintUrl, unit);
     const { preview, stored } = await prepareRecoverableSwap(online, () =>
-      online.prepareSwapToSend(
-        quote.total,
-        selection.selected.map(toProofLike),
-        { includeFees: true },
-      ),
+      online.prepareSwapToSend(target, selected.map(toProofLike), {
+        includeFees: true,
+      }),
     );
     assertSameWallet(epoch);
     // Only what the swap spends; the rest never leaves the pool.
-    const inputs = matchStored(selection.selected, preview.inputs);
-    if (inputs.length !== preview.inputs.length) return selection;
+    const inputs = matchStored(selected, preview.inputs);
+    if (inputs.length !== preview.inputs.length) return false;
     try {
-      reserveSwapInputs(txId, quote.mintUrl, quote.unit, inputs);
+      reserveSwapInputs(txId, mintUrl, unit, inputs);
     } catch {
-      // Raced by another payment; nothing sent, the melt's reservation reports it.
-      return selection;
+      // Raced by another payment; nothing sent, the caller's reservation
+      // reports it.
+      return false;
     }
     spending = sumProofs(inputs);
     store.addTx({
@@ -3661,8 +3731,8 @@ async function swapDownForMelt(
       kind: "swap",
       status: "pending",
       amount: spending,
-      unit: quote.unit,
-      mintUrl: quote.mintUrl,
+      unit,
+      mintUrl,
       createdAtMs: Date.now(),
       updatedAtMs: Date.now(),
       swapPreview: stored,
@@ -3674,17 +3744,17 @@ async function swapDownForMelt(
     if (walletReplaced(epoch)) throw lockedError();
     if (!staged) {
       store.releaseReserved(txId);
-      return selection;
+      return false;
     }
     // Nothing moved, so this is the "nothing sent" case after all.
     if (err instanceof StaleKeysetError) {
       discardStagedSwap(txId);
-      return selection;
+      return false;
     }
     if (isReusedCounter(err)) {
       discardStagedSwap(txId);
-      await catchUpAccount(quote.mintUrl, quote.unit);
-      return selection;
+      await catchUpAccount(mintUrl, unit);
+      return false;
     }
     const walletErr = asWalletError(err, "mint-error");
     if (isDefiniteRefusal(err)) {
@@ -3701,7 +3771,7 @@ async function swapDownForMelt(
   const fresh = [...result.keep, ...result.send].filter(
     (p) => !offered.has(p.secret),
   );
-  creditProofs(quote.mintUrl, quote.unit, fresh, { verified: true });
+  creditProofs(mintUrl, unit, fresh, { verified: true });
   const received = fresh.reduce((sum, p) => sum + p.amount.toNumber(), 0);
   store.updateTx(txId, {
     status: "completed",
@@ -3709,14 +3779,7 @@ async function swapDownForMelt(
     fee: Math.max(0, spending - received),
     swapPreview: undefined,
   });
-
-  // Re-select through the same path, so fees and shortfalls behave identically.
-  return selectForMelt(
-    wallet,
-    quote,
-    useWalletStore.getState().proofs[accountKey(quote.mintUrl, quote.unit)] ??
-      [],
-  );
+  return true;
 }
 
 // Pay a quoted invoice. Proofs are reserved first and dropped only on confirmed
@@ -4021,6 +4084,17 @@ export async function consolidateMints(params: {
     } catch (err) {
       // Paid, change outstanding: report the move at its worst-case fee.
       if (!(err instanceof WalletError && err.code === "change-pending")) {
+        // Nothing paid the invoice, so its row must not wait for money. One
+        // that may yet be paid stays pending for the claim to settle.
+        const unpaid =
+          !(err instanceof WalletError) ||
+          (!err.inDoubt && err.code !== "locked");
+        if (unpaid) {
+          abandonDeposit(
+            deposit.txId,
+            failureOf(asWalletError(err, "mint-error")),
+          );
+        }
         throw err;
       }
       meltFee = quote.feeReserve;

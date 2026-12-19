@@ -946,6 +946,8 @@ export const useWalletStore = create<WalletState>()(
         set({ nutzapPubkey: pubkey });
       },
 
+      // ---- Backup / NUT-13 counters ----
+
       setBackupEnabled(enabled) {
         set(
           enabled
@@ -981,6 +983,8 @@ export const useWalletStore = create<WalletState>()(
       resetCounters() {
         set({ counters: {} });
       },
+
+      // ---- Claims and settled nutzaps ----
 
       markTokenClaimed(firstSecret) {
         set((state) =>

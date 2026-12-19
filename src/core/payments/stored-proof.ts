@@ -24,8 +24,7 @@ export interface StoredProof {
   derived?: boolean;
   receivedAtMs?: number;
   // Unverified only: the transaction that brought the coin in (an offline
-  // receive, or a reclaimed send). A refresh swaps each receipt on its own,
-  // so a mint refusing one token's coins cannot block the others.
+  // receive, or a reclaimed send), the receipt a refresh swaps it under.
   receiptTxId?: string;
 }
 

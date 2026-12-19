@@ -315,9 +315,9 @@ export type TokenRead =
 
 const MALFORMED: TokenRead = { ok: false, reason: "malformed" };
 
-// Null unless it cleanly parses with a positive amount. No permissive mode
-// (bitchat shows a generic chip for V4 it cannot walk): a full CBOR decoder
-// failing means the token is malformed; an unpriced card is worse than text.
+// Null unless it cleanly parses with a positive amount. Unlike bitchat, no
+// generic chip for a V4 token that will not parse: a full CBOR decoder failing
+// means the token is malformed; an unpriced card is worse than text.
 export function decodeToken(
   raw: string,
   keysets: readonly KeysetRef[] = [],
@@ -374,10 +374,11 @@ export function readToken(
   }
   let amount = 0;
   for (const proof of token.proofs) {
-    const value = proof.amount.toNumber();
-    if (!Number.isFinite(value) || value <= 0 || value > MAX_AMOUNT) {
-      return MALFORMED;
-    }
+    // A u64 on the wire: toNumber throws past 2^53, so bound it as a bigint
+    // first. MAX_AMOUNT sits below 2^53, so the conversion is then exact.
+    const big = proof.amount.toBigInt();
+    if (big <= 0n || big > BigInt(MAX_AMOUNT)) return MALFORMED;
+    const value = Number(big);
     amount += value;
     if (amount > MAX_AMOUNT) return MALFORMED;
   }
@@ -428,9 +429,8 @@ function mintHostOf(mintUrl: string): string {
 // alphanumeric code of at most 12 characters. Omitted, or blank once trimmed,
 // is NUT-00's sat; cashu-ts already folds an absent or empty one into "sat". An
 // invalid one makes the token malformed rather than sats, since the amount
-// would otherwise read in a currency the sender never named. bitchat hides
-// the amount on the same rule; ASCII only here, so no lookalike letter sits
-// beside an amount.
+// would otherwise read in a currency the sender never named. ASCII only, so no
+// lookalike letter sits beside an amount.
 function parseUnit(unit: string | undefined): string | null {
   if (unit === undefined) return "sat";
   if (typeof unit !== "string") return null;
@@ -752,7 +752,10 @@ export function isLikelyTestMint(mint: {
   }
   try {
     const host = new URL(mint.url).hostname.toLowerCase();
-    return host.includes("testnut") || /(^|.)test./.test(host);
+    // By label, so testnet.x or test-mint.x counts and contest.x does not.
+    return host
+      .split(/[.-]/)
+      .some((label) => label === "test" || TEST_MINT_WORDS.test(label));
   } catch {
     return false;
   }

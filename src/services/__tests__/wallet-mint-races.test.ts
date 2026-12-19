@@ -9,13 +9,10 @@
 // may have spent it, or gone because the mint says so. Exactly one.
 
 import { generateRecoveryPhrase } from "@core/payments/wallet-seed";
-import { useSettingsStore } from "@store/settings-store";
 import {
   accountKey,
-  bootstrapWalletStorage,
   isWalletStorageReady,
   useWalletStore,
-  whenWalletHydrated,
   wipeWalletStorage,
 } from "@store/wallet-store";
 import { txFailureVerbatim } from "@utils/message-text";
@@ -43,7 +40,12 @@ import {
   restoreFromRecoveryPhrase,
   resumeWalletService,
 } from "../wallet-service";
-import { spendable, strangersTokenAt } from "./wallet-test-helpers";
+import {
+  openMintWorld,
+  receiveOffline,
+  spendable,
+  strangersTokenAt,
+} from "./wallet-test-helpers";
 
 jest.setTimeout(60_000);
 
@@ -91,12 +93,12 @@ async function fund(sats: number): Promise<void> {
 }
 
 beforeAll(async () => {
-  await bootstrapWalletStorage();
-  await whenWalletHydrated();
+  ({ world, fabric } = await openMintWorld(
+    7,
+    "wallet-mint-races",
+    "https://races.test",
+  ));
   expect(await initWalletService()).toBe(true);
-  world = new World({ seed: 7, name: "wallet-mint-races" });
-  fabric = new MintFabric(world, "https://races.test");
-  fabric.install();
 });
 
 afterAll(() => {
@@ -202,14 +204,7 @@ describe("replaying a lost swap", () => {
       "stored",
     );
     fabric.setConditions({ swapResponseLost: false });
-    useSettingsStore.setState({ internetEnabled: false });
-    try {
-      expect((await receiveToken(await strangersToken(16))).outcome).toBe(
-        "stored",
-      );
-    } finally {
-      useSettingsStore.setState({ internetEnabled: true });
-    }
+    await receiveOffline(await strangersToken(16));
     const stored = useWalletStore
       .getState()
       .history.find((t) => t.kind === "receive" && t.amount === 16);
@@ -225,16 +220,8 @@ describe("replaying a lost swap", () => {
 
 describe("swaps hold their inputs", () => {
   it("keeps a refresh's coins out of reach of a send while the mint answers", async () => {
-    const token = await strangersToken(8);
     // Internet off: stored with no swap staged, so only a refresh swaps it.
-    useSettingsStore.setState({ internetEnabled: false });
-    let stored;
-    try {
-      stored = await receiveToken(token);
-    } finally {
-      useSettingsStore.setState({ internetEnabled: true });
-    }
-    expect(stored.outcome).toBe("stored");
+    await receiveOffline(await strangersToken(8));
 
     fabric.setConditions({ latencyMs: 40 });
     const refresh = refreshAccount(fabric.url, UNIT);

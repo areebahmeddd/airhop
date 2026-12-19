@@ -19,7 +19,7 @@ import {
   whenWalletHydrated,
 } from "@store/wallet-store";
 import { act, render, screen, userEvent } from "@testing-library/react-native";
-import { formatDuration } from "@utils/format";
+import { formatDuration, formatUnitAmount } from "@utils/format";
 import { peerIDToUsername } from "@utils/username";
 import type React from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -38,6 +38,8 @@ jest.mock("@services/mesh-service", () => ({
 jest.mock("@services/wallet-service", () => ({
   ...jest.requireActual("@services/wallet-service"),
   quoteSend: jest.fn(),
+  // As with no mint in reach: the quote stands as priced.
+  exactSendQuote: jest.fn((quote: unknown) => Promise.resolve(quote)),
   prepareSend: jest.fn(),
   createLightningDeposit: jest.fn(),
   claimLightningDeposit: jest.fn(() => Promise.resolve(0)),
@@ -49,7 +51,7 @@ jest.mock("expo-network", () => ({
   useNetworkState: () => ({ isConnected: true, isInternetReachable: true }),
 }));
 
-// Reanimated has no native half under jest.
+// The copy glyph animates on Reanimated, which has no native half under jest.
 jest.mock("@ui/components/copy-glyph", () => ({
   __esModule: true,
   default: () => null,
@@ -60,8 +62,8 @@ jest.mock("react-native-qrcode-svg", () => ({
   default: () => null,
 }));
 
-// Reanimated has no native half under jest, so the sheet is its contents while
-// open. A handoff waits until the test says every sheet has slid out.
+// The sheet animates on Reanimated too, so here it is its contents while open,
+// and `afterSheetsClose` queues each handoff for `flushHandoffs`.
 let mockWaiting: (() => void)[] = [];
 jest.mock("@ui/components/bottom-sheet", () => ({
   __esModule: true,
@@ -247,4 +249,33 @@ it("opens the help sheet when asked from outside", async () => {
   );
   expect(screen.getByText(t("wallet.explain.title"))).toBeTruthy();
   expect(screen.getByText(t("wallet.explain.intro"))).toBeTruthy();
+});
+
+it("shows each mint's balance in its unit when consolidating", async () => {
+  const other = "https://mint-two.example";
+  useWalletStore.getState().clearAll();
+  for (const [mint, amount] of [
+    [MINT, 150],
+    [other, 50],
+  ] as const) {
+    useWalletStore.getState().addMint(mint, { units: ["usd"] });
+    useWalletStore
+      .getState()
+      .addProofs(mint, "usd", [
+        { id: "00ab", amount, secret: `s-${mint}`, C: "02c1", verified: true },
+      ]);
+  }
+
+  await renderScreen();
+  const user = userEvent.setup();
+  await user.press(
+    screen.getByRole("button", { name: t("wallet.mint.title") }),
+  );
+  await user.press(
+    screen.getByRole("button", { name: t("wallet.mint.consolidate") }),
+  );
+  await flushHandoffs();
+  expect(
+    screen.getByText(formatUnitAmount(150, "usd"), { exact: false }),
+  ).toBeTruthy();
 });

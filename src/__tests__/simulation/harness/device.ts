@@ -99,8 +99,8 @@ export interface DeviceSpec {
   locationServicesEnabled?: boolean;
   permissionSettleMs?: number;
   hasBluetooth?: boolean;
-  // Some Android chipsets have no BLE peripheral role at
-  // all: they scan and receive but can never be discovered.
+  // Some Android chipsets have no BLE peripheral role at all: they scan and
+  // receive but can never be discovered.
   canAdvertise?: boolean;
   grantPermissions?: boolean;
   internetEnabled?: boolean;
@@ -178,7 +178,7 @@ interface Inner {
   // The real wipe, every partition and the keychain registry included. Null
   // unless the spec asked for it.
   panicWipe: (() => Promise<{ keysDestroyed: boolean }>) | null;
-  // Installs a WiFi native module into THIS sandbox's copy of the bridge shim.
+  // Installs a Wi-Fi native module into THIS sandbox's copy of the bridge shim.
   // Captured inside the registry for the same reason everything else here is:
   // the shim holds a module-scope singleton, and each phone has its own copy.
   installWifi: (m: WifiNativeModule | null) => void;
@@ -340,7 +340,7 @@ interface MeshLike {
 export class SimDevice {
   readonly id: string;
   readonly platform: Platform;
-  // Devices this phone has paired with for WiFi Aware, which is the gate
+  // Devices this phone has paired with for Wi-Fi Aware, which is the gate
   // WifiFabric enforces on iOS. Owned here rather than in the fabric, so a
   // device carries its own paired list the way a real one does.
   readonly wifiPairedWith = new Set<string>();
@@ -404,7 +404,7 @@ export class SimDevice {
     return this.inner.mesh.getMeshService();
   }
 
-  // Wire this phone into a WiFi fabric.
+  // Wire this phone into a Wi-Fi fabric.
   //
   // Writes go out through the shim's installed module; inbound events are
   // raised on THIS device's own emitter, which is what mesh-service subscribed
@@ -433,7 +433,7 @@ export class SimDevice {
     });
   }
 
-  // The LAN transport has one more direction than WiFi Aware: the app asks to
+  // The LAN transport has one more direction than Wi-Fi Aware: the app asks to
   // publish under a name, and asks to dial a peer. Both are handed to the
   // fabric, which is what knows who is on which network.
   attachLanPort(port: LanPort): void {
@@ -517,8 +517,8 @@ export class SimDevice {
   foreground(): void {
     this.inner.os.appForeground = true;
     this.inner.os.log("user", "APP_ACTIVE");
-    // Unconditional on resume; the controller reads the device
-    // itself rather than the resume handler guessing what changed.
+    // Unconditional on resume; the controller reads the device itself rather
+    // than the resume handler guessing what changed.
     this.mesh?.retryRadios();
     this.inner.native.radioPort?.radiosChanged();
   }
@@ -1596,12 +1596,21 @@ export class SimDevice {
   // Transactions still holding a swap preview, meaning a /v1/swap whose answer
   // this phone never saw. The count is what a scenario asserts on either side of
   // a reconcile: non-zero is money the mint may be holding against outputs only
-  // this device can unblind, and zero afterwards is the recovery having run.
+  // this device can unblind, and zero afterward is the recovery having run.
   pendingSwapPreviews(): number {
     const history = this.inner.stores.walletStore.getState().history as
       { status: string; swapPreview?: unknown }[] | undefined;
     return (history ?? []).filter(
       (tx) => tx.status === "pending" && tx.swapPreview !== undefined,
+    ).length;
+  }
+
+  // Activity rows of one kind still pending, the ones a user sees waiting.
+  pendingTxCount(kind: string): number {
+    const history = this.inner.stores.walletStore.getState().history as
+      { kind: string; status: string }[] | undefined;
+    return (history ?? []).filter(
+      (tx) => tx.kind === kind && tx.status === "pending",
     ).length;
   }
 
@@ -1856,7 +1865,7 @@ function buildSandbox(
     >;
     // Under this phone's frame: expo-notifications subscribes at import, and a
     // listener filed outside any device would hear every phone's events.
-    // The global fetch is put back afterwards: something in that import graph
+    // The global fetch is put back afterward: something in that import graph
     // installs its own, which would shadow a mint fabric installed before this
     // phone was built and send every wallet call nowhere.
     let panicWipe: Inner["panicWipe"] = null;
