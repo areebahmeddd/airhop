@@ -1645,8 +1645,8 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - react-native-vector-icons-feather (14.0.0)
-  - react-native-vector-icons-material-design-icons (14.0.0)
+  - react-native-vector-icons-feather (14.0.2)
+  - react-native-vector-icons-material-design-icons (14.0.2)
   - React-NativeModulesApple (0.88.2):
     - hermes-engine
     - React-bridging
@@ -2792,8 +2792,8 @@ SPEC CHECKSUMS:
   react-native-get-random-values: 625b34d7f8a66d85c594071603f748d756bd90da
   react-native-safe-area-context: 56700b839169ce88ffcec68c40447916fe512462
   react-native-skia: 667a8155c6db4f16d631020b303bc7c5f85a78bc
-  react-native-vector-icons-feather: 32f485a696f1ac4c3e17216782e7b26475e9e6d4
-  react-native-vector-icons-material-design-icons: 811f6c4447a60d8a66394644093dcffdc546772f
+  react-native-vector-icons-feather: b7803717bd0da65cc6f229f3165d997a3a9ecb97
+  react-native-vector-icons-material-design-icons: 2feb568484fd30aa33dbff7fc440eab8fa92346c
   React-NativeModulesApple: 7e06f2afe67d07bb332be671993683e3265b67dc
   React-networking: 2f67c1ac489f080355a0a16ce5f4312fd603152c
   React-oscompat: 040a591fb237ed29ffe2fc09d01f901203c1f895
