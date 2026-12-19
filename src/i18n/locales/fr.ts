@@ -1291,7 +1291,7 @@ export const strings: Strings = {
   "wallet.send.building": "Construction…",
   "wallet.send.build": "Construire le jeton",
   "wallet.send.inexact_body":
-    "Tes pièces ne peuvent pas faire exactement {amount} {unit} hors ligne. Le plus petit jeton que tu peux construire vaut {spend} {unit}, et hors ligne il n’y a pas de monnaie rendue : les {extra} {unit} en trop vont au destinataire.\n\nActualiser auprès du mint en étant connecté découperait tes pièces en coupures qui donnent le compte exact.",
+    "Tes pièces ne peuvent pas faire exactement {amount} {unit} hors ligne. Le plus petit jeton que tu peux construire vaut {spend} {unit}, et hors ligne il n’y a pas de monnaie rendue : les {extra} {unit} en trop vont au destinataire.",
   "wallet.send.send_amount": "Envoyer {amount}",
   "wallet.send.sent_to": "{amount} {unit} envoyés à {name}",
   "wallet.send.sent_to_body":
@@ -1631,7 +1631,7 @@ export const strings: Strings = {
     "Le service de maillage ne tourne pas, il n’y a donc aucun moyen de remettre le jeton. Rien n’a été débité.",
   "wallet.xfer.could_not_send": "Impossible d’envoyer",
   "wallet.xfer.inexact_body":
-    "Tes pièces ne peuvent pas faire exactement {amount} {unit} hors ligne. Le plus petit jeton que tu peux construire vaut {spend} {unit}, et les {extra} {unit} en trop leur reviennent sans aucun moyen de les reprendre.\n\nActualiser auprès du mint en étant connecté découpe tes pièces en coupures qui donnent le compte exact.",
+    "Tes pièces ne peuvent pas faire exactement {amount} {unit} hors ligne. Le plus petit jeton que tu peux construire vaut {spend} {unit}, et les {extra} {unit} en trop leur reviennent sans aucun moyen de les reprendre.",
   "wallet.xfer.send_amount": "Envoyer {amount}",
   "wallet.xfer.mesh_offline": "Maillage hors ligne",
 

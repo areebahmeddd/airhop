@@ -1289,7 +1289,7 @@ export const strings: Strings = {
   "wallet.send.building": "Wird erstellt…",
   "wallet.send.build": "Token erstellen",
   "wallet.send.inexact_body":
-    "Deine Münzen ergeben offline nicht genau {amount} {unit}. Der kleinste Token, den du bauen kannst, sind {spend} {unit}, und offline gibt es kein Wechselgeld: Die zusätzlichen {extra} {unit} gehen an die Empfängerseite.\n\nEin Aktualisieren beim Mint mit Internet würde deine Münzen in Stückelungen aufteilen, die das genau ergeben.",
+    "Deine Münzen ergeben offline nicht genau {amount} {unit}. Der kleinste Token, den du bauen kannst, sind {spend} {unit}, und offline gibt es kein Wechselgeld: Die zusätzlichen {extra} {unit} gehen an die Empfängerseite.",
   "wallet.send.send_amount": "{amount} senden",
   "wallet.send.sent_to": "{amount} {unit} an {name} gesendet",
   "wallet.send.sent_to_body":
@@ -1629,7 +1629,7 @@ export const strings: Strings = {
     "Der Mesh-Dienst läuft nicht, es gibt also keine Möglichkeit, den Token zu übergeben. Es wurde nichts abgezogen.",
   "wallet.xfer.could_not_send": "Senden nicht möglich",
   "wallet.xfer.inexact_body":
-    "Deine Münzen ergeben offline nicht genau {amount} {unit}. Der kleinste Token, den du bauen kannst, sind {spend} {unit}, und die zusätzlichen {extra} {unit} gehen an die andere Seite, ohne dass du sie zurückbekommst.\n\nEin Aktualisieren beim Mint mit Internet teilt deine Münzen in Stückelungen auf, die das genau ergeben.",
+    "Deine Münzen ergeben offline nicht genau {amount} {unit}. Der kleinste Token, den du bauen kannst, sind {spend} {unit}, und die zusätzlichen {extra} {unit} gehen an die andere Seite, ohne dass du sie zurückbekommst.",
   "wallet.xfer.send_amount": "{amount} senden",
   "wallet.xfer.mesh_offline": "Mesh offline",
 

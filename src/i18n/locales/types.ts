@@ -1,16 +1,11 @@
 // The shape every locale file must have.
 //
 // `en.ts` is the source of truth: it declares the keys, and the types below
-// are derived from it. Any locale added later is annotated `Strings` /
-// `Plurals`, so a missing key, a stray key, or a typo is a compile error under
-// the `npm run typecheck` that CI already runs. A partial locale is
-// unrepresentable here, which is why Airhop needs neither a runtime fallback nor
-// a localization coverage test: the .xcstrings format bitchat uses permits
-// partial locales, this one does not.
-//
-// So a locale ships once it is complete, and adding an English key breaks every
-// incomplete locale at compile time instead of degrading it at runtime in
-// front of a user.
+// are derived from it. Every other locale is annotated `Strings` / `Plurals`,
+// so a missing key, a stray key or a typo fails `npm run typecheck`. A partial
+// locale is unrepresentable, which is why there is no runtime fallback and no
+// coverage test: adding an English key breaks every incomplete locale at
+// compile time instead of degrading it in front of a user.
 
 import type { plurals, strings } from "./en";
 

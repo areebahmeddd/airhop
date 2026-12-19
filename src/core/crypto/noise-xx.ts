@@ -9,7 +9,7 @@
 //
 // Transport messages: [4-byte BE nonce prefix][ciphertext+16-byte Poly1305 tag]
 // The nonce is prepended so the receiver can decrypt out-of-order messages
-// using the sliding-window replay guard, as bitchat's transport cipher does.
+// using the sliding-window replay guard.
 
 import { chacha20poly1305 } from "@noble/ciphers/chacha.js";
 import { x25519 } from "@noble/curves/ed25519.js";
@@ -17,7 +17,6 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { concatBytes } from "@noble/hashes/utils.js";
 import { makeNonce, noiseHkdf } from "./noise-primitives";
 
-// Protocol name: 31 bytes, padded to 32 with a trailing zero byte.
 const PROTOCOL_NAME_BYTES = new TextEncoder().encode(
   "Noise_XX_25519_ChaChaPoly_SHA256",
 );
@@ -83,8 +82,7 @@ function chachaDecrypt(
 
 // Bit `o` records nonce `highest - o`, stored LSB-first: byte `o >> 3`, mask
 // `1 << (o & 7)`. A new highest nonce ages every recorded offset by `shift`,
-// which on this layout is a left shift carrying from the byte below, as
-// bitchat does.
+// which on this layout is a left shift carrying from the byte below.
 class ReplayWindow {
   private highest = 0;
   private readonly bits = new Uint8Array(REPLAY_BYTES);
@@ -135,7 +133,6 @@ function makeTransportSession(
   exporterSecret: Uint8Array,
 ): NoiseSession {
   let sendCounter = 0;
-  let recvCounter = 0;
   const recvReplay = new ReplayWindow();
   const sk = sendKey.slice();
   const rk = recvKey.slice();
@@ -176,7 +173,6 @@ function makeTransportSession(
       const payload = message.slice(TRANSPORT_NONCE_PREFIX_LEN);
       const plaintext = chachaDecrypt(rk, n, new Uint8Array(0), payload);
       recvReplay.markSeen(n);
-      recvCounter = Math.max(recvCounter, n + 1);
       return plaintext;
     },
   };
@@ -398,7 +394,7 @@ export class NoiseHandshake {
 
     // Three outputs, not two. HKDF derives each block from the previous one, so
     // k1 and k2 are bit-identical to a two-output split: the transport keys
-    // bitchat negotiates are untouched by asking for a third value here.
+    // are untouched by asking for a third value here.
     const [k1, k2, exporterSecret] = noiseHkdf(this.ck, new Uint8Array(0), 3);
 
     // Initiator sends with k1, receives with k2. Responder is flipped.

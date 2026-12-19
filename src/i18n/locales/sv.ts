@@ -1257,7 +1257,7 @@ export const strings: Strings = {
   "wallet.send.building": "Bygger…",
   "wallet.send.build": "Bygg token",
   "wallet.send.inexact_body":
-    "Dina mynt kan inte bilda exakt {amount} {unit} offline. Det minsta tokenet du kan bygga är {spend} {unit}, och offline finns ingen växel: de extra {extra} {unit} går till mottagaren.\n\nAtt uppdatera hos minten medan du är online skulle dela dina mynt i valörer som går jämnt upp.",
+    "Dina mynt kan inte bilda exakt {amount} {unit} offline. Det minsta tokenet du kan bygga är {spend} {unit}, och offline finns ingen växel: de extra {extra} {unit} går till mottagaren.",
   "wallet.send.send_amount": "Skicka {amount}",
   "wallet.send.sent_to": "{amount} {unit} skickat till {name}",
   "wallet.send.sent_to_body":
@@ -1591,7 +1591,7 @@ export const strings: Strings = {
     "Meshtjänsten är inte igång, så det finns inget sätt att lämna över tokenet. Inget har dragits.",
   "wallet.xfer.could_not_send": "Kunde inte skicka",
   "wallet.xfer.inexact_body":
-    "Dina mynt kan inte bilda exakt {amount} {unit} offline. Det minsta tokenet du kan bygga är {spend} {unit}, och de extra {extra} {unit} går till dem utan något sätt att få tillbaka dem.\n\nAtt uppdatera hos minten medan du är online delar dina mynt i valörer som går jämnt upp.",
+    "Dina mynt kan inte bilda exakt {amount} {unit} offline. Det minsta tokenet du kan bygga är {spend} {unit}, och de extra {extra} {unit} går till dem utan något sätt att få tillbaka dem.",
   "wallet.xfer.send_amount": "Skicka {amount}",
   "wallet.xfer.mesh_offline": "Meshen är offline",
 

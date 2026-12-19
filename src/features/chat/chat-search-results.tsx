@@ -1,8 +1,7 @@
 // Global search results: ranked "Chats" (name matches) and "Messages"
 // (content matches) sections, shown in place of the channel/DM list while
-// the App-level search bar has an active query. Mirrors the WhatsApp /
-// Telegram / Signal convention of one unified search surface across every
-// chat, not scoped to whichever sub-tab happens to be selected.
+// the App-level search bar has an active query. One search across every chat,
+// as the major messengers have it, not scoped to the selected sub-tab.
 
 import { isUrgent } from "@core/mesh/wire/board-packet";
 import { t, useT, type TranslationKey } from "@i18n";
@@ -305,7 +304,7 @@ export default function ChatSearchResults({
   return (
     <View style={styles.container}>
       {/* Filter chips, always available so you can browse by kind without
-          typing anything, WhatsApp-style. Tapping the active one clears it. */}
+          typing anything. Tapping the active one clears it. */}
       <ScrollView
         horizontal
         style={styles.chipScroll}

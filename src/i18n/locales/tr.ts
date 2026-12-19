@@ -1260,7 +1260,7 @@ export const strings: Strings = {
   "wallet.send.building": "Oluşturuluyor…",
   "wallet.send.build": "Jeton oluştur",
   "wallet.send.inexact_body":
-    "Jetonların çevrimdışı olarak tam {amount} {unit} yapamıyor. Oluşturabileceğin en küçük jeton {spend} {unit} ve çevrimdışıyken para üstü yoktur: fazladan {extra} {unit} alıcıya gider.\n\nÇevrimiçiyken darphanede yenilemek, jetonlarını bunu tam tutturacak birimlere böler.",
+    "Jetonların çevrimdışı olarak tam {amount} {unit} yapamıyor. Oluşturabileceğin en küçük jeton {spend} {unit} ve çevrimdışıyken para üstü yoktur: fazladan {extra} {unit} alıcıya gider.",
   "wallet.send.send_amount": "{amount} gönder",
   "wallet.send.sent_to": "{name} kişisine {amount} {unit} gönderildi",
   "wallet.send.sent_to_body":
@@ -1596,7 +1596,7 @@ export const strings: Strings = {
     "Mesh hizmeti çalışmıyor, bu yüzden jetonu devretmenin bir yolu yok. Hiçbir şey düşülmedi.",
   "wallet.xfer.could_not_send": "Gönderilemedi",
   "wallet.xfer.inexact_body":
-    "Jetonların çevrimdışı olarak tam {amount} {unit} yapamıyor. Oluşturabileceğin en küçük jeton {spend} {unit} ve fazladan {extra} {unit} geri alma olanağı olmadan onlara gider.\n\nÇevrimiçiyken darphanede yenilemek, jetonlarını bunu tam tutturacak birimlere böler.",
+    "Jetonların çevrimdışı olarak tam {amount} {unit} yapamıyor. Oluşturabileceğin en küçük jeton {spend} {unit} ve fazladan {extra} {unit} geri alma olanağı olmadan onlara gider.",
   "wallet.xfer.send_amount": "{amount} gönder",
   "wallet.xfer.mesh_offline": "Mesh çevrimdışı",
 

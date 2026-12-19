@@ -153,7 +153,12 @@ export function disableAppLock(): void {
 // subscribes, a "covered" lock is settled at once, since only noteForeground
 // leaves it and the lock face offers no Unlock there; a "locked" one already
 // shows Unlock.
+//
+// A lock already turned off is stood down on subscribing: a wipe resumed at
+// launch resets the settings before the shell subscribes, so the change itself
+// is never seen.
 export function watchAppLock(): () => void {
+  if (!useSettingsStore.getState().appLockEnabled) release();
   const { phase } = useAppLockStore.getState();
   const active = AppState.currentState === "active";
   let away = phase !== "open" && !active;

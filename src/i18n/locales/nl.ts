@@ -1274,7 +1274,7 @@ export const strings: Strings = {
   "wallet.send.building": "Bezig met maken…",
   "wallet.send.build": "Token maken",
   "wallet.send.inexact_body":
-    "Je munten kunnen offline niet precies {amount} {unit} maken. Het kleinste token dat je kunt maken is {spend} {unit}, en offline bestaat er geen wisselgeld: de extra {extra} {unit} gaat naar de ontvanger.\n\nVerversen bij de mint terwijl je online bent zou je munten opsplitsen in coupures die precies uitkomen.",
+    "Je munten kunnen offline niet precies {amount} {unit} maken. Het kleinste token dat je kunt maken is {spend} {unit}, en offline bestaat er geen wisselgeld: de extra {extra} {unit} gaat naar de ontvanger.",
   "wallet.send.send_amount": "{amount} sturen",
   "wallet.send.sent_to": "{amount} {unit} naar {name} gestuurd",
   "wallet.send.sent_to_body":
@@ -1609,7 +1609,7 @@ export const strings: Strings = {
     "De meshdienst draait niet, dus er is geen manier om het token af te geven. Er is niets afgeschreven.",
   "wallet.xfer.could_not_send": "Sturen lukte niet",
   "wallet.xfer.inexact_body":
-    "Je munten kunnen offline niet precies {amount} {unit} maken. Het kleinste token dat je kunt maken is {spend} {unit}, en de extra {extra} {unit} gaat naar hen zonder dat je het terug kunt halen.\n\nVerversen bij de mint terwijl je online bent splitst je munten op in coupures die precies uitkomen.",
+    "Je munten kunnen offline niet precies {amount} {unit} maken. Het kleinste token dat je kunt maken is {spend} {unit}, en de extra {extra} {unit} gaat naar hen zonder dat je het terug kunt halen.",
   "wallet.xfer.send_amount": "{amount} sturen",
   "wallet.xfer.mesh_offline": "Mesh offline",
 

@@ -1173,7 +1173,7 @@ export const strings: Strings = {
   "wallet.send.building": "建立中…",
   "wallet.send.build": "建立代幣",
   "wallet.send.inexact_body":
-    "你的幣在離線狀態下湊不出剛好 {amount} {unit}。能建立的最小代幣是 {spend} {unit}，而離線是沒有找零的：多出的 {extra} {unit} 會歸收款方。\n\n連上網路時到鑄幣廠重新整理一次，可以把你的幣拆成湊得出這個精確金額的面額。",
+    "你的幣在離線狀態下湊不出剛好 {amount} {unit}。能建立的最小代幣是 {spend} {unit}，而離線是沒有找零的：多出的 {extra} {unit} 會歸收款方。",
   "wallet.send.send_amount": "傳送 {amount}",
   "wallet.send.sent_to": "{amount} {unit} 已傳送給 {name}",
   "wallet.send.sent_to_body":
@@ -1497,7 +1497,7 @@ export const strings: Strings = {
     "網狀網路服務沒有在跑，所以沒有辦法把代幣交出去。沒有扣掉任何金額。",
   "wallet.xfer.could_not_send": "無法傳送",
   "wallet.xfer.inexact_body":
-    "你的幣在離線狀態下湊不出剛好 {amount} {unit}。能建立的最小代幣是 {spend} {unit}，多出的 {extra} {unit} 會歸對方，而且要不回來。\n\n連上網路時到鑄幣廠重新整理一次，會把你的幣拆成湊得出這個精確金額的面額。",
+    "你的幣在離線狀態下湊不出剛好 {amount} {unit}。能建立的最小代幣是 {spend} {unit}，多出的 {extra} {unit} 會歸對方，而且要不回來。",
   "wallet.xfer.send_amount": "傳送 {amount}",
   "wallet.xfer.mesh_offline": "網狀網路已離線",
 

@@ -1,10 +1,9 @@
 // Notification center: the history behind the bell icon.
 //
-// A single running list of inbound activity across DMs, channels and board
-// notices, the way Instagram's activity tab or a chat app's notification history
-// reads: avatar, who it was from, which room, a one-line preview, and when. Tap
-// a row to jump straight to that conversation or channel. The data comes from
-// activity-store, which logs one entry per inbound message or notice.
+// One running list of inbound activity across DMs, channels and board notices:
+// avatar, who it was from, which room, a one-line preview, and when. A tap
+// jumps to that conversation. The entries come from activity-store, which logs
+// one per inbound message or notice.
 
 import { t, tPlural, useT } from "@i18n";
 import { chevronBack, textAlignEnd } from "@i18n/layout";
@@ -55,10 +54,10 @@ export default function NotificationCenter({
   // Two things a person can mean by "deal with these", offered together.
   //
   // Clearing empties this list and nothing else, as a notification shade does:
-  // the messages stay unread and their rows keep a count. Marking read is the
-  // action that clears both, kept separate so Clear never silently discards
-  // track of something nobody looked at. Clearing sits behind a confirm, like
-  // every other irreversible action here.
+  // the messages stay unread and their rows keep a count. Marking read clears
+  // both, and stays separate so Clear never loses track of something nobody
+  // looked at. Clearing sits behind a confirm, like every other irreversible
+  // action here.
   function markAllRead(): void {
     const chat = useChatStore.getState();
     // Their tray entries go too, or read messages stay on the lock screen.
@@ -194,7 +193,11 @@ function Row({
       layout={LinearTransition.duration(Duration.slow)}
     >
       <Pressable
-        style={[styles.row, !entry.seen && styles.rowUnseen]}
+        style={({ pressed }) => [
+          styles.row,
+          !entry.seen && styles.rowUnseen,
+          pressed && styles.rowPressed,
+        ]}
         onPress={onPress}
         accessibilityRole="button"
         accessibilityLabel={a11y}
@@ -266,6 +269,9 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       paddingHorizontal: Spacing.base,
       paddingVertical: Spacing.md,
       minHeight: 68,
+    },
+    rowPressed: {
+      backgroundColor: Colors.surfacePressed,
     },
     rowUnseen: {
       backgroundColor: Colors.accentGhost,

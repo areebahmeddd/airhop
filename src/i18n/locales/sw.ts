@@ -1271,7 +1271,7 @@ export const strings: Strings = {
   "wallet.send.building": "Inatengeneza…",
   "wallet.send.build": "Tengeneza tokeni",
   "wallet.send.inexact_body":
-    "Sarafu zako haziwezi kutoa {amount} {unit} kamili nje ya mtandao. Tokeni ndogo zaidi unayoweza kutengeneza ni {spend} {unit}, na nje ya mtandao hakuna chenji: {extra} {unit} za ziada zitamwendea mpokeaji.\n\nKusasisha kwenye mint ukiwa mtandaoni kungegawanya sarafu zako kwenye vipande vinavyotoshea sawasawa.",
+    "Sarafu zako haziwezi kutoa {amount} {unit} kamili nje ya mtandao. Tokeni ndogo zaidi unayoweza kutengeneza ni {spend} {unit}, na nje ya mtandao hakuna chenji: {extra} {unit} za ziada zitamwendea mpokeaji.",
   "wallet.send.send_amount": "Tuma {amount}",
   "wallet.send.sent_to": "{amount} {unit} zimetumwa kwa {name}",
   "wallet.send.sent_to_body":
@@ -1613,7 +1613,7 @@ export const strings: Strings = {
     "Huduma ya mesh haiendeshwi, kwa hivyo hakuna njia ya kukabidhi tokeni. Hakuna kilichopunguzwa.",
   "wallet.xfer.could_not_send": "Haikuweza kutumwa",
   "wallet.xfer.inexact_body":
-    "Sarafu zako haziwezi kutoa {amount} {unit} kamili nje ya mtandao. Tokeni ndogo zaidi unayoweza kutengeneza ni {spend} {unit}, na {extra} {unit} za ziada zitawaendea bila njia ya kuzirudisha.\n\nKusasisha kwenye mint ukiwa mtandaoni hugawanya sarafu zako kwenye vipande vinavyotoshea sawasawa.",
+    "Sarafu zako haziwezi kutoa {amount} {unit} kamili nje ya mtandao. Tokeni ndogo zaidi unayoweza kutengeneza ni {spend} {unit}, na {extra} {unit} za ziada zitawaendea bila njia ya kuzirudisha.",
   "wallet.xfer.send_amount": "Tuma {amount}",
   "wallet.xfer.mesh_offline": "Mesh haipo mtandaoni",
 

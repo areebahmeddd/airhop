@@ -1,4 +1,4 @@
-// Attachment wire format, byte-compatible with bitchat's file packet.
+// Attachment wire format.
 //
 // A whole file travels as ONE FILE_TRANSFER (0x22) packet whose payload is a TLV
 // blob, and the fragment layer splits it into frames that fit a single BLE write.
@@ -10,9 +10,8 @@
 
 import { bytesToHex } from "@noble/hashes/utils.js";
 
-// Limits. MAX_FILE_BYTES is bitchat's ceiling, which both clients accept on
-// receive for a file of any type. The per-type figures are send-side budgets
-// matching the ones bitchat applies when it prepares media; neither client
+// Limits. MAX_FILE_BYTES is the receive ceiling both clients share, for a file
+// of any type. The per-type figures are send-side budgets; neither client
 // applies them on receive.
 
 export const MAX_FILE_BYTES = 1 * 1024 * 1024;
@@ -21,26 +20,23 @@ export const MAX_IMAGE_BYTES = 512 * 1024;
 
 // What the resizer fits a photo to: half the 512 KiB photo budget above, for
 // half the airtime (14.1 s to one peer and 17.0 s to the room at a full frame,
-// longer on a narrow link). bitchat's own photos are 45 KB at a 448 px edge,
-// so this stays generous by comparison.
+// longer on a narrow link).
 export const MAX_SENT_IMAGE_BYTES = 256 * 1024;
 
 // Longest video the camera will record, in seconds. A recording is shrunk
 // before it is sent (video-prepare.ts), so this bounds the picture rather than
-// the file: 15 s still keeps sound and 10 fps at bitchat's 100 KiB, where a
-// minute drops to a silent 6 fps.
+// the file: 15 s still keeps sound and 10 fps at 100 KiB, where a minute drops
+// to a silent 6 fps.
 export const MAX_VIDEO_SECONDS = 15;
 
-// The largest video a bitchat phone is sent: its
-// LiveVideoLimits.maxVideoFileBytes, which both its clips and a finished live
-// stream are fitted to. A video for the Bluetooth room, or for a DM to anyone
-// not known to run Airhop, is shrunk under it.
+// The largest video a bitchat phone is sent: the cap both its clips and a
+// finished live stream are fitted to. A video for the Bluetooth room, or for a
+// DM to anyone not known to run Airhop, is shrunk under it.
 export const MAX_BITCHAT_VIDEO_BYTES = 100 * 1024;
 
 // Worst-case reassembled frame: the 1 MiB payload plus the TLV metadata (max
-// fileName + mimeType) and the binary packet envelope. Matches bitchat's, so
-// the fragment reassembler and packet decoder accept the largest file a bitchat
-// peer can send.
+// fileName + mimeType) and the binary packet envelope, so the fragment
+// reassembler and packet decoder accept the largest file a peer can send.
 export const MAX_FRAMED_FILE_BYTES =
   MAX_FILE_BYTES + 0xffff * 2 + 18 + (16 + 8 + 8 + 64);
 
@@ -48,10 +44,10 @@ export const MAX_FRAMED_FILE_BYTES =
 // only for two exact shapes: `img_<UUID>.jpg` and `voice_<UUID>.m4a` (it also
 // accepts a 16-hex-digit voice token). Any other name makes
 // privateMediaStableID (private-media-id.ts) return null, dropping it onto the
-// legacy path: no delivery receipt, no arrival dedup, and repeat arrivals
+// fallback path: no delivery receipt, no arrival dedup, and repeat arrivals
 // stacking up as "name (1)", "name (2)". Nobody reads the name of a photo or a
 // voice note, since both render as media rather than a file row, so matching
-// bitchat's shape costs nothing and buys the receipts.
+// the shape costs nothing and buys the receipts.
 export function wireMediaName(
   kind: "image" | "voice",
   extension: "jpg" | "m4a",
@@ -79,7 +75,7 @@ export function isVideoNoteName(name: string | undefined): boolean {
   return name !== undefined && VIDEO_NOTE_NAME.test(name);
 }
 
-// A shrunk video, under bitchat's `clip_` stem. No client shows the name; it
+// A shrunk video, under the `clip_` stem. No client shows the name; it
 // has to stay clear of `video_`, below, and carry a whole UUID where bitchat
 // writes 8 hex digits, since the UUID is what the stable ID above hashes.
 export function videoClipName(): string {
@@ -109,12 +105,12 @@ export function liveVideoStreamOf(name: string | undefined): string | null {
 // none (expo-media-library EmptyFileExtensionException).
 //
 // A supplied name is kept and only gains an extension if it had none. A missing
-// one is generated, in bitchat's stable-ID shape for photos and voice notes,
+// one is generated, in the stable-ID shape for photos and voice notes,
 // which costs nothing because neither is shown by name.
 //
 // The extension follows the MIME type, never the reverse. A live-voice burst
 // finalizes as ADTS AAC rather than an MP4 container, so it is `.aac` and gets
-// no bitchat stable ID (that shape requires `.m4a`); naming it `.m4a` would
+// no stable ID (that shape requires `.m4a`); naming it `.m4a` would
 // promise a container that is not there.
 export function wireFileName(
   kind: AttachmentKind,
@@ -191,8 +187,8 @@ export function receivedFileName(name: string, mimeType: string): string {
 }
 
 // RFC 4122 version 4, from the platform CSPRNG so ids never repeat: two photos
-// naming the same id would collide in bitchat's dedup and the second would be
-// discarded as a duplicate.
+// naming the same id would collide in the receiver's dedup and the second would
+// be discarded as a duplicate.
 function uuidV4(): string {
   const b = crypto.getRandomValues(new Uint8Array(16));
   b[6] = (b[6] & 0x0f) | 0x40; // version 4
@@ -201,14 +197,13 @@ function uuidV4(): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-// ---- MIME allow-list (bitchat's, plus video for Airhop) ----
+// ---- MIME allow-list ----
 
 // bitchat accepts every one of these, including video, but only renders images
 // and voice notes: an unrecognized type resolves to application/octet-stream,
 // and only images and voice surface as media.
 // So a video or a document reaches a bitchat peer and lands as a plain
-// "[file] name.ext" line it cannot open. Airhop renders both properly, and there
-// is no bitchat feature to break either way.
+// "[file] name.ext" line it cannot open. Airhop renders both properly.
 const BITCHAT_ALLOWED_MIME = new Set([
   "image/jpeg",
   "image/jpg",
@@ -218,7 +213,7 @@ const BITCHAT_ALLOWED_MIME = new Set([
   "audio/mp4",
   "audio/m4a",
   // Android recorders label AAC-in-MP4 this way. Airhop's own voice notes go
-  // as audio/mp4, bitchat's name for it.
+  // as audio/mp4.
   "audio/x-m4a",
   "audio/aac",
   "audio/mpeg",
@@ -257,9 +252,8 @@ function startsWithIsoBox(data: Uint8Array): boolean {
   return ISO_BMFF_FIRST_BOXES.has(String.fromCharCode(...data.subarray(4, 8)));
 }
 
-// Validate a file's leading bytes against its declared MIME type (bitchat
-// MimeType.matches). octet-stream and unknown types skip validation (bitchat is
-// lenient for m4a too). Guards against a peer mislabeling content.
+// Validate a file's leading bytes against its declared MIME type. octet-stream
+// and unknown types skip validation. Guards against a peer mislabeling content.
 export function mimeMatchesMagic(
   mime: string | undefined,
   data: Uint8Array,
@@ -311,7 +305,7 @@ export function mimeMatchesMagic(
     case "audio/mp4":
     case "audio/m4a":
     case "audio/aac":
-      // Recorder output varies by platform; bitchat is lenient (size-capped).
+      // Recorder output varies by platform, so only the size is checked.
       return data.length > 100;
     case "audio/mpeg":
     case "audio/mp3":
@@ -362,7 +356,7 @@ export function mimeMatchesMagic(
   }
 }
 
-// Attachment kind derived from the MIME type, since bitchat's packet carries no
+// Attachment kind derived from the MIME type, since the packet carries no
 // explicit type field.
 export type AttachmentKind = "image" | "voice" | "video" | "document";
 
@@ -395,7 +389,7 @@ const MIME_BY_EXTENSION: Record<string, string> = {
 // The MIME type to put on the wire, which is never blank and never something
 // the far side will refuse.
 //
-// A receiver (ours and bitchat's alike) drops a file whose type is not on the
+// A receiver on either client drops a file whose type is not on the
 // allow-list, and an empty string is not on the allow-list, so a picker that
 // returns no type would make an attachment that sends successfully, shows a
 // full progress bar, and silently never arrives. Anything unrecognized becomes
@@ -411,8 +405,8 @@ export function resolveMimeType(
   return MIME_BY_EXTENSION[ext] ?? "application/octet-stream";
 }
 
-// The most a send may carry for each kind: send-side budgets, matching the
-// photo and voice-note sizes bitchat sends. Both clients accept up to
+// The most a send may carry for each kind: send-side budgets. Both clients
+// accept up to
 // MAX_FILE_BYTES of any type on receive, so these bound airtime rather than
 // guard the far side, and are checked before the first fragment goes out.
 export function maxBytesForType(type: AttachmentKind): number {
@@ -429,6 +423,9 @@ const TLV_MIMETYPE = 0x03;
 const TLV_CONTENT = 0x04;
 const TLV_CHANNEL = 0x05; // Airhop extension: channel name
 const TLV_DURATION = 0x06; // Airhop extension: voice-note duration ms
+// Even at Opus's 6 kbps floor 1 MiB plays about 23 minutes, so a longer
+// duration is garbage and the player's own reading stands.
+const MAX_DURATION_MS = 60 * 60 * 1000;
 const TLV_CAPTION = 0x07; // Airhop extension: attachment caption text
 
 // A caption is chat text, not a document: keep it short so a huge string can't
@@ -451,7 +448,7 @@ function u32(n: number): number[] {
   return [(n >>> 24) & 0xff, (n >>> 16) & 0xff, (n >>> 8) & 0xff, n & 0xff];
 }
 
-// Encode a FilePacket to the bitchat TLV blob. Returns null when the content is
+// Encode a FilePacket to the TLV blob. Returns null when the content is
 // empty or exceeds the 1 MiB ceiling.
 //
 // The metadata tags are built in a plain array and the file bytes are copied in
@@ -469,7 +466,7 @@ export function encodeFilePacket(p: FilePacket): Uint8Array | null {
       head.push(TLV_FILENAME, ...u16(b.length), ...b);
     }
   }
-  // fileSize: u16 length = 4, then u32 value (bitchat canonical).
+  // fileSize: u16 length = 4, then u32 value.
   head.push(TLV_FILESIZE, ...u16(4), ...u32(p.content.length));
   if (p.mimeType !== undefined) {
     const b = enc.encode(p.mimeType);
@@ -495,7 +492,7 @@ export function encodeFilePacket(p: FilePacket): Uint8Array | null {
       head.push(TLV_CAPTION, ...u16(b.length), ...b);
     }
   }
-  // content: u32 length (bitchat canonical), then bytes.
+  // content: u32 length, then bytes.
   head.push(TLV_CONTENT, ...u32(p.content.length));
 
   const out = new Uint8Array(head.length + p.content.length);
@@ -510,8 +507,8 @@ function bigEndian(bytes: Uint8Array): number {
   return bytes.reduce((v, byte) => v * 256 + byte, 0);
 }
 
-// Decode a bitchat TLV blob. Tolerates bitchat's legacy encodings (fileSize
-// len 8, content len 2). Returns null when malformed or over the size cap.
+// Decode a file TLV blob. Also accepts a u64 fileSize and a u16 content length,
+// as bitchat's decoder does. Returns null when malformed or over the size cap.
 export function decodeFilePacket(data: Uint8Array): FilePacket | null {
   let off = 0;
   let fileName: string | undefined;
@@ -534,7 +531,7 @@ export function decodeFilePacket(data: Uint8Array): FilePacket | null {
     const type = data[off++];
     let len: number | null;
     if (type === TLV_CONTENT) {
-      // canonical u32, fall back to legacy u16
+      // canonical u32, fall back to u16
       const snap = off;
       const canonical = readLen(4);
       if (canonical !== null && off + canonical <= data.length) {
@@ -556,8 +553,7 @@ export function decodeFilePacket(data: Uint8Array): FilePacket | null {
         break;
       case TLV_FILESIZE:
         // The content bytes are what is kept, but a declared size over the
-        // ceiling is refused outright, as bitchat does, so both clients reject
-        // the same packet.
+        // ceiling is refused outright, so both clients reject the same packet.
         if ((len === 4 || len === 8) && bigEndian(value) > MAX_FILE_BYTES) {
           return null;
         }
@@ -570,8 +566,13 @@ export function decodeFilePacket(data: Uint8Array): FilePacket | null {
         break;
       case TLV_DURATION:
         if (len === 4) {
-          durationMs =
-            (value[0] << 24) | (value[1] << 16) | (value[2] << 8) | value[3];
+          const ms =
+            ((value[0] << 24) |
+              (value[1] << 16) |
+              (value[2] << 8) |
+              value[3]) >>>
+            0;
+          if (ms <= MAX_DURATION_MS) durationMs = ms;
         }
         break;
       case TLV_CAPTION:

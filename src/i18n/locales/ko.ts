@@ -1241,7 +1241,7 @@ export const strings: Strings = {
   "wallet.send.building": "만드는 중…",
   "wallet.send.build": "토큰 만들기",
   "wallet.send.inexact_body":
-    "보유한 코인으로는 오프라인에서 정확히 {amount} {unit}을(를) 만들 수 없습니다. 만들 수 있는 가장 작은 토큰은 {spend} {unit}이며, 오프라인에서는 거스름돈이 없어 초과분 {extra} {unit}은(는) 받는 사람에게 갑니다.\n\n온라인 상태에서 민트에서 새로 고치면 코인이 이 금액에 딱 맞는 단위로 나뉩니다.",
+    "보유한 코인으로는 오프라인에서 정확히 {amount} {unit}을(를) 만들 수 없습니다. 만들 수 있는 가장 작은 토큰은 {spend} {unit}이며, 오프라인에서는 거스름돈이 없어 초과분 {extra} {unit}은(는) 받는 사람에게 갑니다.",
   "wallet.send.send_amount": "{amount} 보내기",
   "wallet.send.sent_to": "{amount} {unit}을(를) {name}에게 보냈습니다",
   "wallet.send.sent_to_body":
@@ -1573,7 +1573,7 @@ export const strings: Strings = {
     "메시 서비스가 실행 중이 아니라 토큰을 건넬 방법이 없습니다. 차감된 것은 없습니다.",
   "wallet.xfer.could_not_send": "보내지 못했습니다",
   "wallet.xfer.inexact_body":
-    "보유한 코인으로는 오프라인에서 정확히 {amount} {unit}을(를) 만들 수 없습니다. 만들 수 있는 가장 작은 토큰은 {spend} {unit}이며, 초과분 {extra} {unit}은(는) 되찾을 방법 없이 상대에게 갑니다.\n\n온라인 상태에서 민트에서 새로 고치면 코인이 이 금액에 딱 맞는 단위로 나뉩니다.",
+    "보유한 코인으로는 오프라인에서 정확히 {amount} {unit}을(를) 만들 수 없습니다. 만들 수 있는 가장 작은 토큰은 {spend} {unit}이며, 초과분 {extra} {unit}은(는) 되찾을 방법 없이 상대에게 갑니다.",
   "wallet.xfer.send_amount": "{amount} 보내기",
   "wallet.xfer.mesh_offline": "메시 오프라인",
 

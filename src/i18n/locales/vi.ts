@@ -1254,7 +1254,7 @@ export const strings: Strings = {
   "wallet.send.building": "Đang dựng…",
   "wallet.send.build": "Dựng token",
   "wallet.send.inexact_body":
-    "Các đồng của bạn không tạo ra được đúng {amount} {unit} khi ngoại tuyến. Token nhỏ nhất bạn dựng được là {spend} {unit}, mà ngoại tuyến thì không có tiền thối: phần dư {extra} {unit} sẽ thuộc về người nhận.\n\nLàm mới ở nhà đúc khi có mạng sẽ chia các đồng của bạn thành các mệnh giá tạo ra đúng số này.",
+    "Các đồng của bạn không tạo ra được đúng {amount} {unit} khi ngoại tuyến. Token nhỏ nhất bạn dựng được là {spend} {unit}, mà ngoại tuyến thì không có tiền thối: phần dư {extra} {unit} sẽ thuộc về người nhận.",
   "wallet.send.send_amount": "Gửi {amount}",
   "wallet.send.sent_to": "Đã gửi {amount} {unit} cho {name}",
   "wallet.send.sent_to_body":
@@ -1588,7 +1588,7 @@ export const strings: Strings = {
     "Dịch vụ mạng lưới không chạy, nên không có cách nào giao token đi. Chưa có khoản nào bị trừ.",
   "wallet.xfer.could_not_send": "Không gửi được",
   "wallet.xfer.inexact_body":
-    "Các đồng của bạn không tạo ra được đúng {amount} {unit} khi ngoại tuyến. Token nhỏ nhất bạn dựng được là {spend} {unit}, và phần dư {extra} {unit} sẽ về tay họ mà không có cách nào lấy lại.\n\nLàm mới ở nhà đúc khi có mạng sẽ chia các đồng của bạn thành các mệnh giá tạo ra đúng số này.",
+    "Các đồng của bạn không tạo ra được đúng {amount} {unit} khi ngoại tuyến. Token nhỏ nhất bạn dựng được là {spend} {unit}, và phần dư {extra} {unit} sẽ về tay họ mà không có cách nào lấy lại.",
   "wallet.xfer.send_amount": "Gửi {amount}",
   "wallet.xfer.mesh_offline": "Mạng lưới ngoại tuyến",
 

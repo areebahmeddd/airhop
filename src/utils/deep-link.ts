@@ -1,12 +1,11 @@
-// Airhop deep links.
-//
-// Two shapes, both opened by tapping a shared link (the URL scheme is
+// Airhop deep links, opened by tapping a shared link (the URL scheme is
 // registered in Info.plist and AndroidManifest.xml):
-//   airhop://channel/<name>   join a public channel by name
+//   airhop://channel/<name>   join a channel by name, with ?k=<key> if private
 //   airhop://peer/<peerID>    start a DM with a peer (16 hex chars)
 //
-// And airhop://mesh, which the home screen widget opens. It names a tab and
-// does nothing else, so any app may fire it for no more than a tab switch.
+// A scanned contact card (airhop:v1/<base64url>) is recognized here too. And
+// airhop://mesh, which the home screen widget opens, names a tab and does
+// nothing else, so any app may fire it for no more than a tab switch.
 //
 // Parsing is pure and defensive: anything malformed returns null, so a stray
 // link can never join a garbage channel or open a bogus DM.
@@ -57,8 +56,8 @@ export function parseAirhopLink(url: string): DeepLink | null {
   if (kind === "channel") {
     const name = value.replace(/^#+/, "").trim();
     if (name.length < 1 || name.length > MAX_CHANNEL_NAME) return null;
-    // No whitespace or control chars in a channel name.
-    if (/\s/.test(name)) return null;
+    // No whitespace or control characters in a channel name.
+    if (/[\s\p{Cc}]/u.test(name)) return null;
     const params = new URLSearchParams(match[3] ?? "");
     const key = params.get("k");
     return {

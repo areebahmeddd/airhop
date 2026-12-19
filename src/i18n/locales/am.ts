@@ -1172,7 +1172,7 @@ export const strings: Strings = {
   "wallet.send.building": "እየተገነባ…",
   "wallet.send.build": "ቶከን ገንባ",
   "wallet.send.inexact_body":
-    "ሳንቲሞችህ ከመስመር ውጭ በትክክል {amount} {unit} ሊሠሩ አይችሉም። ልትገነባው የምትችለው ትንሹ ቶከን {spend} {unit} ነው፤ ከመስመር ውጭ ደግሞ መልስ የለም፦ ተጨማሪው {extra} {unit} ወደ ተቀባዩ ይሄዳል።\n\nበመስመር ላይ ሆነህ በሚንቱ ማደስ ሳንቲሞችህን ይህን ትክክለኛ የሚያደርጉ ክፍልፋዮች ይከፋፍላቸዋል።",
+    "ሳንቲሞችህ ከመስመር ውጭ በትክክል {amount} {unit} ሊሠሩ አይችሉም። ልትገነባው የምትችለው ትንሹ ቶከን {spend} {unit} ነው፤ ከመስመር ውጭ ደግሞ መልስ የለም፦ ተጨማሪው {extra} {unit} ወደ ተቀባዩ ይሄዳል።",
   "wallet.send.send_amount": "{amount} ላክ",
   "wallet.send.sent_to": "{amount} {unit} ወደ {name} ተልኳል",
   "wallet.send.sent_to_body":
@@ -1495,7 +1495,7 @@ export const strings: Strings = {
     "የሜሽ አገልግሎቱ እየሠራ አይደለም፤ ስለዚህ ቶከኑን የሚያስተላልፍበት መንገድ የለም። ምንም አልተቀነሰም።",
   "wallet.xfer.could_not_send": "መላክ አልተቻለም",
   "wallet.xfer.inexact_body":
-    "ሳንቲሞችህ ከመስመር ውጭ በትክክል {amount} {unit} ሊሠሩ አይችሉም። ልትገነባው የምትችለው ትንሹ ቶከን {spend} {unit} ነው፤ ተጨማሪው {extra} {unit} ደግሞ መልሶ የማይገኝ ሆኖ ወደ እነሱ ይሄዳል።\n\nበመስመር ላይ ሆነህ በሚንቱ ማደስ ሳንቲሞችህን ይህን ትክክለኛ የሚያደርጉ ክፍልፋዮች ይከፋፍላቸዋል።",
+    "ሳንቲሞችህ ከመስመር ውጭ በትክክል {amount} {unit} ሊሠሩ አይችሉም። ልትገነባው የምትችለው ትንሹ ቶከን {spend} {unit} ነው፤ ተጨማሪው {extra} {unit} ደግሞ መልሶ የማይገኝ ሆኖ ወደ እነሱ ይሄዳል።",
   "wallet.xfer.send_amount": "{amount} ላክ",
   "wallet.xfer.mesh_offline": "ሜሽ ከመስመር ውጭ",
 

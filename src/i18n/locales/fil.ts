@@ -1303,7 +1303,7 @@ export const strings: Strings = {
   "wallet.send.building": "Binubuo…",
   "wallet.send.build": "Bumuo ng token",
   "wallet.send.inexact_body":
-    "Hindi kayang gawing eksaktong {amount} {unit} ng mga barya mo nang offline. Ang pinakamaliit na token na kaya mong buuin ay {spend} {unit}, at walang sukli kapag offline: mapupunta sa tatanggap ang dagdag na {extra} {unit}.\n\nKapag nag-refresh sa mint habang online, mahahati ang mga barya mo sa mga denominasyong eksaktong bagay dito.",
+    "Hindi kayang gawing eksaktong {amount} {unit} ng mga barya mo nang offline. Ang pinakamaliit na token na kaya mong buuin ay {spend} {unit}, at walang sukli kapag offline: mapupunta sa tatanggap ang dagdag na {extra} {unit}.",
   "wallet.send.send_amount": "Magpadala ng {amount}",
   "wallet.send.sent_to": "{amount} {unit} ang naipadala kay {name}",
   "wallet.send.sent_to_body":
@@ -1644,7 +1644,7 @@ export const strings: Strings = {
     "Hindi tumatakbo ang serbisyo ng mesh, kaya walang paraan para ipasa ang token. Walang naibawas.",
   "wallet.xfer.could_not_send": "Hindi naipadala",
   "wallet.xfer.inexact_body":
-    "Hindi kayang gawing eksaktong {amount} {unit} ng mga barya mo nang offline. Ang pinakamaliit na token na kaya mong buuin ay {spend} {unit}, at mapupunta sa kanila ang dagdag na {extra} {unit} nang walang paraan para mabawi ito.\n\nKapag nag-refresh sa mint habang online, nahahati ang mga barya mo sa mga denominasyong eksaktong bagay dito.",
+    "Hindi kayang gawing eksaktong {amount} {unit} ng mga barya mo nang offline. Ang pinakamaliit na token na kaya mong buuin ay {spend} {unit}, at mapupunta sa kanila ang dagdag na {extra} {unit} nang walang paraan para mabawi ito.",
   "wallet.xfer.send_amount": "Magpadala ng {amount}",
   "wallet.xfer.mesh_offline": "Offline ang mesh",
 

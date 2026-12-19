@@ -1,4 +1,4 @@
-// Privacy Policy, rendered in-app. Mirrors the content AND structure
+// Privacy Policy, rendered in-app. Mirrors the content and structure
 // published at airhop.1mindlabs.org/privacy-policy, with the same bullets and
 // bold emphasis, minus the one section ("This website") that only applies
 // to the landing site itself.
@@ -95,10 +95,10 @@ const SECTIONS: LegalSection[] = [
   {
     heading: "Location channels (optional)",
     paragraphs: [
-      "Location channels let you talk to people in the same area. Location permission is optional and only requested when you use them.",
+      "Location channels let you talk to people in the same area, and a fresh install joins them. Location permission is optional: Airhop asks for it after setup, and without it these channels reach only people nearby over Bluetooth.",
       {
         bullets: [
-          "**Exact coordinates never leave your device** and are never stored. Your position is truncated to a grid cell, and the smallest cell we ever publish is roughly 150 meters across. The one exception is a location pin you choose to send in a direct message, which carries your real coordinates, encrypted to that person.",
+          "**Exact coordinates never leave your device** and are never stored. Your position is truncated to a grid cell: the smallest the app picks for you is roughly 150 meters across, and anything finer is a cell you choose yourself. The one exception is a location pin you choose to send in a direct message, which carries your real coordinates, encrypted to that person.",
           "A cell still reveals an approximate area to peers and relays. A finer cell reveals a smaller area.",
           "Each cell uses a separate key derived on your device, so by that key the cells you only read cannot be linked to one another, or to your main identity. A post is different: it carries your display name, and one made from inside the cell also goes over Bluetooth under your main identity, so posting links that cell to you.",
           "Revoking location permission stops the app resolving your cell. A location channel then opens only for a place you pick by hand, marked as teleported.",

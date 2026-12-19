@@ -1257,7 +1257,7 @@ export const strings: Strings = {
   "wallet.send.building": "作成中…",
   "wallet.send.build": "トークンを作成",
   "wallet.send.inexact_body":
-    "お持ちのコインでは、オフラインでちょうど{amount} {unit}を作れません。作れる最小のトークンは{spend} {unit}で、オフラインではお釣りがないため、余分な{extra} {unit}は受取人のものになります。\n\nオンラインのうちにミントで更新すると、ちょうどの額を作れる単位に分割されます。",
+    "お持ちのコインでは、オフラインでちょうど{amount} {unit}を作れません。作れる最小のトークンは{spend} {unit}で、オフラインではお釣りがないため、余分な{extra} {unit}は受取人のものになります。",
   "wallet.send.send_amount": "{amount}を送る",
   "wallet.send.sent_to": "{amount} {unit}を{name}に送りました",
   "wallet.send.sent_to_body":
@@ -1590,7 +1590,7 @@ export const strings: Strings = {
     "メッシュのサービスが動いていないため、トークンを渡す手段がありません。何も引かれていません。",
   "wallet.xfer.could_not_send": "送信できませんでした",
   "wallet.xfer.inexact_body":
-    "お持ちのコインでは、オフラインでちょうど{amount} {unit}を作れません。作れる最小のトークンは{spend} {unit}で、余分な{extra} {unit}は取り戻す手立てなく相手のものになります。\n\nオンラインのうちにミントで更新すると、ちょうどの額を作れる単位に分割されます。",
+    "お持ちのコインでは、オフラインでちょうど{amount} {unit}を作れません。作れる最小のトークンは{spend} {unit}で、余分な{extra} {unit}は取り戻す手立てなく相手のものになります。",
   "wallet.xfer.send_amount": "{amount}を送る",
   "wallet.xfer.mesh_offline": "メッシュがオフラインです",
 

@@ -1,13 +1,12 @@
-// "Forward to..." target picker. Reuses the existing send pipeline: a forward
-// is just composing a new message with the original content in a different
-// channel/DM, so it needs no protocol changes at all.
+// The "Forward to..." target picker. A forward is a new message carrying the
+// original content, sent through the normal pipeline, so nothing on the wire
+// marks it.
 //
 // Targets are grouped by kind so a long chat list stays scannable, each kind in
-// its own bordered box (matching the Appearance sheet): Channels (a private one
-// marked with a lock), private Groups, Location rooms, and Direct messages.
-// Forwarding into a public room asks first, naming the room: one mis-tap there
-// publishes somebody's private words, and a location room's copy goes to
-// public relays for good.
+// its own bordered box: Channels (a private one marked with a lock), Location
+// rooms, private Groups, and Direct messages. Forwarding into a public room
+// asks first, naming the room: one mis-tap there publishes somebody's private
+// words, and a location room's copy goes to public relays for good.
 
 import { t, tPlural, useT, type TranslationKey } from "@i18n";
 import {
@@ -263,7 +262,11 @@ export default function ForwardSheet({
                     <React.Fragment key={item}>
                       {i > 0 && <View style={styles.divider} />}
                       <Pressable
-                        style={[styles.row, blocked && styles.rowBlocked]}
+                        style={({ pressed }) => [
+                          styles.row,
+                          blocked && styles.rowBlocked,
+                          pressed && styles.rowPressed,
+                        ]}
                         onPress={() => handlePick(item)}
                         disabled={sentTo !== null}
                         accessibilityRole="button"
@@ -370,6 +373,9 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       gap: Spacing.md,
       paddingVertical: Spacing["sm-md"],
       paddingHorizontal: Spacing["sm-md"],
+    },
+    rowPressed: {
+      backgroundColor: Colors.surfacePressed,
     },
     rowBlocked: {
       opacity: DISABLED_OPACITY,

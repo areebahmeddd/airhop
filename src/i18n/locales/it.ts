@@ -1283,7 +1283,7 @@ export const strings: Strings = {
   "wallet.send.building": "Costruzione…",
   "wallet.send.build": "Costruisci il token",
   "wallet.send.inexact_body":
-    "Le tue monete non possono comporre esattamente {amount} {unit} offline. Il token più piccolo che puoi costruire è di {spend} {unit}, e offline non esiste il resto: i {extra} {unit} in più vanno al destinatario.\n\nAggiornare presso il mint quando sei online dividerebbe le tue monete in tagli che danno la cifra esatta.",
+    "Le tue monete non possono comporre esattamente {amount} {unit} offline. Il token più piccolo che puoi costruire è di {spend} {unit}, e offline non esiste il resto: i {extra} {unit} in più vanno al destinatario.",
   "wallet.send.send_amount": "Invia {amount}",
   "wallet.send.sent_to": "{amount} {unit} inviati a {name}",
   "wallet.send.sent_to_body":
@@ -1621,7 +1621,7 @@ export const strings: Strings = {
     "Il servizio mesh non è in funzione, quindi non c’è modo di consegnare il token. Non è stato detratto nulla.",
   "wallet.xfer.could_not_send": "Non è stato possibile inviare",
   "wallet.xfer.inexact_body":
-    "Le tue monete non possono comporre esattamente {amount} {unit} offline. Il token più piccolo che puoi costruire è di {spend} {unit}, e i {extra} {unit} in più vanno a loro senza alcun modo di riaverli.\n\nAggiornare presso il mint quando sei online divide le tue monete in tagli che danno la cifra esatta.",
+    "Le tue monete non possono comporre esattamente {amount} {unit} offline. Il token più piccolo che puoi costruire è di {spend} {unit}, e i {extra} {unit} in più vanno a loro senza alcun modo di riaverli.",
   "wallet.xfer.send_amount": "Invia {amount}",
   "wallet.xfer.mesh_offline": "Mesh offline",
 

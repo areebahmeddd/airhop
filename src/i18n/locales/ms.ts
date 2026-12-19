@@ -1279,7 +1279,7 @@ export const strings: Strings = {
   "wallet.send.building": "Membina…",
   "wallet.send.build": "Bina token",
   "wallet.send.inexact_body":
-    "Syiling anda tidak boleh membentuk tepat {amount} {unit} secara luar talian. Token terkecil yang boleh anda bina ialah {spend} {unit}, dan secara luar talian tiada baki tukaran: tambahan {extra} {unit} jatuh kepada penerima.\n\nMenyegar semula di mint semasa dalam talian akan memecahkan syiling anda kepada denominasi yang menepatinya.",
+    "Syiling anda tidak boleh membentuk tepat {amount} {unit} secara luar talian. Token terkecil yang boleh anda bina ialah {spend} {unit}, dan secara luar talian tiada baki tukaran: tambahan {extra} {unit} jatuh kepada penerima.",
   "wallet.send.send_amount": "Hantar {amount}",
   "wallet.send.sent_to": "{amount} {unit} dihantar kepada {name}",
   "wallet.send.sent_to_body":
@@ -1617,7 +1617,7 @@ export const strings: Strings = {
     "Perkhidmatan mesh tidak berjalan, jadi tiada cara untuk menyerahkan tokennya. Tiada apa-apa ditolak.",
   "wallet.xfer.could_not_send": "Tidak dapat menghantar",
   "wallet.xfer.inexact_body":
-    "Syiling anda tidak boleh membentuk tepat {amount} {unit} secara luar talian. Token terkecil yang boleh anda bina ialah {spend} {unit}, dan tambahan {extra} {unit} jatuh kepada mereka tanpa cara untuk mendapatkannya semula.\n\nMenyegar semula di mint semasa dalam talian akan memecahkan syiling anda kepada denominasi yang menepatinya.",
+    "Syiling anda tidak boleh membentuk tepat {amount} {unit} secara luar talian. Token terkecil yang boleh anda bina ialah {spend} {unit}, dan tambahan {extra} {unit} jatuh kepada mereka tanpa cara untuk mendapatkannya semula.",
   "wallet.xfer.send_amount": "Hantar {amount}",
   "wallet.xfer.mesh_offline": "Mesh luar talian",
 

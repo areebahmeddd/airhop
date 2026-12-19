@@ -1278,7 +1278,7 @@ export const strings: Strings = {
   "wallet.send.building": "Construyendo…",
   "wallet.send.build": "Construir el token",
   "wallet.send.inexact_body":
-    "Tus monedas no pueden formar exactamente {amount} {unit} sin conexión. El token más pequeño que puedes construir es de {spend} {unit}, y sin conexión no hay cambio: los {extra} {unit} de más van al destinatario.\n\nActualizar en la casa de moneda con conexión dividiría tus monedas en denominaciones que dan la cifra exacta.",
+    "Tus monedas no pueden formar exactamente {amount} {unit} sin conexión. El token más pequeño que puedes construir es de {spend} {unit}, y sin conexión no hay cambio: los {extra} {unit} de más van al destinatario.",
   "wallet.send.send_amount": "Enviar {amount}",
   "wallet.send.sent_to": "{amount} {unit} enviados a {name}",
   "wallet.send.sent_to_body":
@@ -1617,7 +1617,7 @@ export const strings: Strings = {
     "El servicio de malla no está en marcha, así que no hay forma de entregar el token. No se ha descontado nada.",
   "wallet.xfer.could_not_send": "No se pudo enviar",
   "wallet.xfer.inexact_body":
-    "Tus monedas no pueden formar exactamente {amount} {unit} sin conexión. El token más pequeño que puedes construir es de {spend} {unit}, y los {extra} {unit} de más van a parar a ellos sin forma de recuperarlos.\n\nActualizar en la casa de moneda con conexión divide tus monedas en denominaciones que dan la cifra exacta.",
+    "Tus monedas no pueden formar exactamente {amount} {unit} sin conexión. El token más pequeño que puedes construir es de {spend} {unit}, y los {extra} {unit} de más van a parar a ellos sin forma de recuperarlos.",
   "wallet.xfer.send_amount": "Enviar {amount}",
   "wallet.xfer.mesh_offline": "Malla sin conexión",
 

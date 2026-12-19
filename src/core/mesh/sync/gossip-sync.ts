@@ -9,7 +9,7 @@
 //   2. On receiving a REQUEST_SYNC from a peer, decode the filter and send
 //      back any packets we have that the peer appears to be missing.
 //
-// Three rules bitchat enforces too:
+// Three rules:
 //
 //   * REQUEST_SYNC is link-local (ttl 0). It asks what the peer on the far end
 //     of this link is missing; relaying it asks the wrong node.
@@ -51,8 +51,8 @@ export const GCS_TARGET_FPR = 0.01; // 1%
 // anything outside 1..32.
 const GCS_MAX_P = 32;
 
-// One store per kind of packet, sized as bitchat sizes its own, so one
-// kind flooding cannot evict another's history. Group messages are opaque to
+// One store per kind of packet, so one kind flooding cannot evict another's
+// history. Group messages are opaque to
 // anyone outside the group and so carried unverified. Board posts take the
 // board store's own cap; a post is a control frame, so 200 need no byte
 // budget.
@@ -61,26 +61,28 @@ const MESSAGE_BUDGET_BYTES = 8 * 1024 * 1024;
 const GROUP_CAPACITY = 200;
 const GROUP_BUDGET_BYTES = 4 * 1024 * 1024;
 const BOARD_CAPACITY = 200;
-// Announces are kept one per peer, the latest, as bitchat keeps them. It sets
-// no count; this one is Airhop's, since a verified announce costs nothing more
-// than a freshly minted identity.
+// Announces are kept one per peer, the latest, and capped in count, since a
+// verified announce costs nothing more than a freshly minted identity.
 const ANNOUNCE_CAPACITY = 1000;
 // Sync replies remembered without being kept (see GossipSync.noteReply), as
 // many as the message store holds.
 const DECLINED_CAPACITY = MESSAGE_CAPACITY;
 
 // REQUEST_SYNC and every packet sent in answer to one travel exactly one hop.
-// bitchat sets ttl 0 in both directions. See the header note for what goes
-// wrong without it.
+// See the header note for what goes wrong without it.
 const SYNC_TTL = 0;
 
 // How long a packet stays worth offering, per type. One blanket window would be
 // wrong in both directions: it would keep presence alive after its sender left,
 // and expire board posts meant to outlive everyone carrying them.
 
-// Presence that outlives its sender misreports who is in the room. 60s matches
-// bitchat's stale-peer timeout.
+// Presence that outlives its sender misreports who is in the room. 60s is the
+// stale-peer timeout.
 const MAX_AGE_ANNOUNCE_MS = 60_000;
+// How far ahead of the local clock a candidate may be. It matches the skew
+// ingress accepts (and bitchat's), so nothing shown and relayed is then
+// refused to a peer backfilling it.
+const MAX_FUTURE_SKEW_MS = 2 * 60 * 1000;
 // Carrying the room's recent history across a partition is the point of gossip.
 // bitchat serves and accepts six hours of it. A shorter window here would
 // refuse the backfill it sends.
@@ -90,7 +92,7 @@ export const MAX_AGE_MESSAGE_MS = 6 * 60 * 60 * 1000;
 // backstop against an entry sitting in the sync store forever.
 const MAX_AGE_BOARD_MS = 7 * 24 * 60 * 60 * 1000;
 
-// Group messages, same window public messages get, as in bitchat. A group
+// Group messages, same window public messages get. A group
 // is a conversation, and a member who was away for a while is the case backfill
 // exists for. A roster change rotates the epoch key, so a message sealed under
 // the old one stops being readable whatever its age.
@@ -98,7 +100,7 @@ const MAX_AGE_GROUP_MS = MAX_AGE_MESSAGE_MS;
 
 // One REQUEST_SYNC can replay the whole store, so a peer asking in a tight loop
 // is an amplifier pointed at us and at the shared radio. Bounds how often one
-// peer can make us run a diff pass. bitchat's limit.
+// peer can make us run a diff pass.
 const RESPONSE_LIMIT_MAX = 8;
 const RESPONSE_LIMIT_WINDOW_MS = 30_000;
 
@@ -107,8 +109,7 @@ const RESPONSE_LIMIT_WINDOW_MS = 30_000;
 const TYPE_BIT_ANNOUNCE = 0;
 const TYPE_BIT_MESSAGE = 1;
 const TYPE_BIT_BOARD = 8; // board posts persist and sync until expiry
-// Private group messages. bitchat caches, advertises and serves group
-// packets under this bit, and it is a group's only store-and-forward. The
+// Private group messages. Sync is a group's only store-and-forward. The
 // payload stays sealed under the epoch key, so a relay learns nothing by
 // carrying it.
 const TYPE_BIT_GROUP = 10;
@@ -168,14 +169,14 @@ export interface SyncRound {
   everyTicks: number; // of the 15 s sync tick
 }
 
-// One request per round rather than one filter over everything, as bitchat
-// sends one per due schedule. Each round gets the whole 400-byte filter and its
-// own since-cursor. In one filter a busy room's messages push board posts
-// behind the cursor, where nobody offers them again, and with six hours of
-// messages held that takes minutes rather than days.
+// One request per round rather than one filter over everything. Each round
+// gets the whole 400-byte filter and its own since-cursor. In one filter a busy
+// room's messages push board posts behind the cursor, where nobody offers them
+// again, and with six hours of messages held that takes minutes rather than
+// days.
 //
-// The rounds are bitchat's: announces, public and group messages together
-// (its message schedule, 15 s), and board posts alone every 60 s. Airhop's
+// The rounds: announces, public and group messages together every 15 s, and
+// board posts alone every 60 s. Airhop's
 // named channels ride the message round. That is at most three requests per
 // peer in any 30 s, well inside the eight a responder answers.
 export const SYNC_ROUNDS: readonly SyncRound[] = [
@@ -224,8 +225,8 @@ export function isSyncReplyInWindow(packet: Packet, now: number): boolean {
 
 // Whether a tracked packet is still worth advertising or offering.
 //
-// A future timestamp is treated as expired rather than fresh: a packet stamped
-// past the local clock is either a badly skewed device or a sender trying to
+// A timestamp further ahead than MAX_FUTURE_SKEW_MS counts as expired
+// rather than fresh: it is either a badly skewed device or a sender trying to
 // pin an entry at the head of everyone's candidate set forever, and neither is
 // something to carry on someone else's behalf.
 function isFreshCandidate(
@@ -235,12 +236,12 @@ function isFreshCandidate(
   const maxAge = maxAgeForType(packet.type);
   if (maxAge === null) return false;
   const age = now - packet.timestamp;
-  return age >= -MAX_AGE_ANNOUNCE_MS && age <= maxAge;
+  return age >= -MAX_FUTURE_SKEW_MS && age <= maxAge;
 }
 
 // The bitfield is a little-endian integer, 1-8 bytes with trailing zero bytes
 // trimmed (bit 8 widens it from 1 to 2 bytes). Unknown high bits are ignored by
-// the decoder, so old clients simply never match the newer bits.
+// the decoder, so a client that does not know a bit simply never matches it.
 function encodeTypeFlags(types: number): Uint8Array {
   const bytes: number[] = [];
   let v = types;
@@ -279,8 +280,8 @@ function deriveP(fpr: number): number {
   return Math.max(1, Math.ceil(Math.log2(1 / f)));
 }
 
-// Roughly how many elements fit in a filter of this size at this P, per
-// bitchat's GCS spec: N_max ~= floor((8 * sizeBytes) / (P + 2)). An estimate
+// Roughly how many elements fit in a filter of this size at this P:
+// N_max ~= floor((8 * sizeBytes) / (P + 2)). An estimate
 // only; the encoder below trims further if the real encoding overflows.
 function estimateMaxElements(sizeBytes: number, p: number): number {
   return Math.max(1, Math.floor((8 * sizeBytes) / (p + 2)));
@@ -294,7 +295,7 @@ function estimateMaxElements(sizeBytes: number, p: number): number {
 // timestamp. Trimming in hash order would leave an arbitrary subset that no
 // timestamp describes.
 //
-// M formula: M = count * 2^P, matching bitchat.
+// M formula: M = count * 2^P.
 // This gives FPR ~= 1/2^P per element regardless of the set size.
 export function buildGcsFilter(
   h64s: bigint[],
@@ -335,10 +336,10 @@ export function buildGcsFilter(
       : encodeGolombRice(sorted, p);
   };
 
-  // Shrink until it fits. Dropping 10% per pass converges quickly and matches
-  // bitchat's loop. Emitting nothing on overflow would be worse than it sounds:
-  // an empty filter reads as "I have nothing", so the responder replies with
-  // its entire store, and overflow is likeliest on the busiest mesh.
+  // Shrink until it fits. Dropping 10% per pass converges quickly. Emitting
+  // nothing on overflow would be worse than it sounds: an empty filter reads as
+  // "I have nothing", so the responder replies with its entire store, and
+  // overflow is likeliest on the busiest mesh.
   let count = Math.min(h64s.length, cap);
   let encoded = encodeFirst(count);
   while (encoded.length > maxBytes && count > 1) {
@@ -443,8 +444,8 @@ export function decodeGcsFilter(
   return values;
 }
 
-// An h64 into [1, M), as bitchat maps it. The encoder and the
-// lookup must agree: a bucket of 0 is stored as 1.
+// An h64 into [1, M), as bitchat maps it. The encoder and the lookup must
+// agree: a bucket of 0 is stored as 1.
 function mapToRange(h64: bigint, modulo: bigint): bigint {
   const x = h64 % modulo;
   return x === 0n ? 1n : x;
@@ -565,9 +566,9 @@ export function decodeGossipFilterPayload(
   }
 
   if (p === undefined || m === undefined || data === undefined) return null;
-  // As bitchat decodes it: m 0 would make every membership
-  // test a division by zero, and a p outside 1..32 is no filter anyone built.
-  // m 1 stays valid; it is the empty filter meaning "I hold nothing".
+  // m 0 would make every membership test a division by
+  // zero, and a p outside 1..32 is no filter anyone built. m 1 stays valid; it
+  // is the empty filter meaning "I hold nothing".
   if (p < 1 || p > GCS_MAX_P || m === 0) return null;
   return { p, m, data, types, since };
 }
@@ -852,7 +853,7 @@ export class GossipSync {
     // Decoded first, which costs a few TLVs, so a malformed request spends
     // none of its peer's budget. The limit then comes before the diff pass,
     // the expensive part, which a peer asking in a loop must not make us pay
-    // for. bitchat limits first; either order answers it the same.
+    // for.
     const params = decodeGossipFilterPayload(filterPacket.payload);
     if (params === null) return [];
     if (
@@ -921,5 +922,3 @@ interface FilterEntry {
 interface DeclinedEntry extends FilterEntry {
   sender: string;
 }
-
-// ---- Helpers ----

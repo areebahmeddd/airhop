@@ -1274,7 +1274,7 @@ export const strings: Strings = {
   "wallet.send.building": "Merakit…",
   "wallet.send.build": "Rakit token",
   "wallet.send.inexact_body":
-    "Koinmu tidak bisa membentuk tepat {amount} {unit} secara luring. Token terkecil yang bisa kamu rakit adalah {spend} {unit}, dan saat luring tidak ada kembalian: tambahan {extra} {unit} jatuh ke penerima.\n\nMenyegarkan di mint selagi daring akan memecah koinmu menjadi pecahan yang pas.",
+    "Koinmu tidak bisa membentuk tepat {amount} {unit} secara luring. Token terkecil yang bisa kamu rakit adalah {spend} {unit}, dan saat luring tidak ada kembalian: tambahan {extra} {unit} jatuh ke penerima.",
   "wallet.send.send_amount": "Kirim {amount}",
   "wallet.send.sent_to": "{amount} {unit} terkirim ke {name}",
   "wallet.send.sent_to_body":
@@ -1611,7 +1611,7 @@ export const strings: Strings = {
     "Layanan mesh tidak berjalan, jadi tidak ada cara menyerahkan tokennya. Tidak ada yang dipotong.",
   "wallet.xfer.could_not_send": "Tidak bisa mengirim",
   "wallet.xfer.inexact_body":
-    "Koinmu tidak bisa membentuk tepat {amount} {unit} secara luring. Token terkecil yang bisa kamu rakit adalah {spend} {unit}, dan tambahan {extra} {unit} jatuh ke mereka tanpa cara untuk mengambilnya kembali.\n\nMenyegarkan di mint selagi daring akan memecah koinmu menjadi pecahan yang pas.",
+    "Koinmu tidak bisa membentuk tepat {amount} {unit} secara luring. Token terkecil yang bisa kamu rakit adalah {spend} {unit}, dan tambahan {extra} {unit} jatuh ke mereka tanpa cara untuk mengambilnya kembali.",
   "wallet.xfer.send_amount": "Kirim {amount}",
   "wallet.xfer.mesh_offline": "Mesh luring",
 

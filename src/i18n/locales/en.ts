@@ -7,7 +7,8 @@
 // Sections follow the app: shell, onboarding, chats, mesh, wallet, contacts,
 // settings. Keys are flat and dotted, `<area>.<screen>.<thing>`.
 //
-// Rules, all enforced by `__tests__/catalog.test.ts` unless noted:
+// Rules. `__tests__/catalog.test.ts` enforces all but Whole sentences and
+// Never claim, which are the reviewer's:
 //
 //   Punctuation      Having started a second sentence, finish it. Titles,
 //                    buttons and one-line row subtitles take no full stop;
@@ -397,13 +398,13 @@ export const strings = {
   "chat.jump.dir.w": "W",
   "chat.jump.dir.nw": "NW",
   "chat.jump.open_n": "Open the cell to the north",
-  "chat.jump.open_ne": "Open the cell to the north-east",
+  "chat.jump.open_ne": "Open the cell to the northeast",
   "chat.jump.open_e": "Open the cell to the east",
-  "chat.jump.open_se": "Open the cell to the south-east",
+  "chat.jump.open_se": "Open the cell to the southeast",
   "chat.jump.open_s": "Open the cell to the south",
-  "chat.jump.open_sw": "Open the cell to the south-west",
+  "chat.jump.open_sw": "Open the cell to the southwest",
   "chat.jump.open_w": "Open the cell to the west",
-  "chat.jump.open_nw": "Open the cell to the north-west",
+  "chat.jump.open_nw": "Open the cell to the northwest",
   "chat.jump.open_place": "Open {name}",
   "chat.jump.remove_place": "Remove {name} from saved places",
   "chat.jump.go": "Go",
@@ -708,13 +709,13 @@ export const strings = {
   "chat.location.not_delivered_body":
     "A location is only worth sending while it is current, so it is not queued for later. Try again when {name} is reachable.",
   "chat.location.direction.n": "north",
-  "chat.location.direction.ne": "north-east",
+  "chat.location.direction.ne": "northeast",
   "chat.location.direction.e": "east",
-  "chat.location.direction.se": "south-east",
+  "chat.location.direction.se": "southeast",
   "chat.location.direction.s": "south",
-  "chat.location.direction.sw": "south-west",
+  "chat.location.direction.sw": "southwest",
   "chat.location.direction.w": "west",
-  "chat.location.direction.nw": "north-west",
+  "chat.location.direction.nw": "northwest",
 
   // ---- Chat: ring ----
   "chat.ring.sent_summary": "Ring sent",
@@ -1275,7 +1276,7 @@ export const strings = {
   "wallet.send.building": "Building…",
   "wallet.send.build": "Build token",
   "wallet.send.inexact_body":
-    "Your coins can’t make exactly {amount} {unit} offline. The smallest token you can build is {spend} {unit}, and offline there is no change: the extra {extra} {unit} goes to the recipient.\n\nRefreshing at the mint while online would split your coins into denominations that make this exact.",
+    "Your coins can’t make exactly {amount} {unit} offline. The smallest token you can build is {spend} {unit}, and offline there is no change: the extra {extra} {unit} goes to the recipient.",
   "wallet.send.send_amount": "Send {amount}",
   "wallet.send.sent_to": "{amount} {unit} sent to {name}",
   "wallet.send.sent_to_body":
@@ -1609,7 +1610,7 @@ export const strings = {
     "The mesh service is not running, so there is no way to hand the token over. Nothing has been deducted.",
   "wallet.xfer.could_not_send": "Could not send",
   "wallet.xfer.inexact_body":
-    "Your coins can’t make exactly {amount} {unit} offline. The smallest token you can build is {spend} {unit}, and the extra {extra} {unit} goes to them with no way to get it back.\n\nRefreshing at the mint while online splits your coins into denominations that make this exact.",
+    "Your coins can’t make exactly {amount} {unit} offline. The smallest token you can build is {spend} {unit}, and the extra {extra} {unit} goes to them with no way to get it back.",
   "wallet.xfer.send_amount": "Send {amount}",
   "wallet.xfer.mesh_offline": "Mesh offline",
 

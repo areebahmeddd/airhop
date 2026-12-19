@@ -1211,7 +1211,7 @@ export const strings: Strings = {
   "wallet.send.building": "جارٍ البناء…",
   "wallet.send.build": "بناء التوكن",
   "wallet.send.inexact_body":
-    "لا تستطيع عملاتك تكوين {amount} {unit} بالضبط دون اتصال. أصغر توكن يمكنك بناؤه هو {spend} {unit}، وبلا اتصال لا يوجد باقٍ: الـ {extra} {unit} الإضافية تذهب إلى المستلم.\n\nتحديث العملات عند دار السك أثناء الاتصال سيقسّمها إلى فئات تجعل هذا المبلغ دقيقًا.",
+    "لا تستطيع عملاتك تكوين {amount} {unit} بالضبط دون اتصال. أصغر توكن يمكنك بناؤه هو {spend} {unit}، وبلا اتصال لا يوجد باقٍ: الـ {extra} {unit} الإضافية تذهب إلى المستلم.",
   "wallet.send.send_amount": "إرسال {amount}",
   "wallet.send.sent_to": "أُرسلت {amount} {unit} إلى {name}",
   "wallet.send.sent_to_body":
@@ -1539,7 +1539,7 @@ export const strings: Strings = {
     "خدمة الشبكة لا تعمل، فلا سبيل إلى تسليم التوكن. ولم يُخصم شيء.",
   "wallet.xfer.could_not_send": "تعذّر الإرسال",
   "wallet.xfer.inexact_body":
-    "لا تستطيع عملاتك تكوين {amount} {unit} بالضبط دون اتصال. أصغر توكن يمكنك بناؤه هو {spend} {unit}، والـ {extra} {unit} الإضافية تذهب إليهم دون سبيل لاستعادتها.\n\nتحديث العملات عند دار السك أثناء الاتصال يقسّمها إلى فئات تجعل هذا المبلغ دقيقًا.",
+    "لا تستطيع عملاتك تكوين {amount} {unit} بالضبط دون اتصال. أصغر توكن يمكنك بناؤه هو {spend} {unit}، والـ {extra} {unit} الإضافية تذهب إليهم دون سبيل لاستعادتها.",
   "wallet.xfer.send_amount": "إرسال {amount}",
   "wallet.xfer.mesh_offline": "الشبكة غير متصلة",
 

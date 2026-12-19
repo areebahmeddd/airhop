@@ -1302,7 +1302,7 @@ export const strings: Strings = {
   "wallet.send.building": "Amboarina…",
   "wallet.send.build": "Amboary ny tapakila",
   "wallet.send.inexact_body":
-    "Tsy mahavita {amount} {unit} tsy misy Internet ny vola madinikao. Ny tapakila kely indrindra azonao amboarina dia {spend} {unit}, ary tsy misy fanoloran-tsisa raha tsy misy Internet: ny {extra} {unit} fanampiny dia lasan'ny mpandray.\n\nNy fanavaozana any amin'ny mpamoaka rehefa misy Internet dia hizara ny vola madinikao ho sanda mahalasa ny marina.",
+    "Tsy mahavita {amount} {unit} tsy misy Internet ny vola madinikao. Ny tapakila kely indrindra azonao amboarina dia {spend} {unit}, ary tsy misy fanoloran-tsisa raha tsy misy Internet: ny {extra} {unit} fanampiny dia lasan'ny mpandray.",
   "wallet.send.send_amount": "Alefaso {amount}",
   "wallet.send.sent_to": "{amount} {unit} nalefa tany amin'i {name}",
   "wallet.send.sent_to_body":
@@ -1644,7 +1644,7 @@ export const strings: Strings = {
     "Tsy mandeha ny serivisin'ny harato, ka tsy misy fomba hanolorana ny tapakila. Tsy nisy nesorina.",
   "wallet.xfer.could_not_send": "Tsy voalefa",
   "wallet.xfer.inexact_body":
-    "Tsy mahavita {amount} {unit} tsy misy Internet ny vola madinikao. Ny tapakila kely indrindra azonao amboarina dia {spend} {unit}, ary lasany ny {extra} {unit} fanampiny tsy misy fomba hamerenana azy.\n\nNy fanavaozana any amin'ny mpamoaka rehefa misy Internet dia mizara ny vola madinikao ho sanda mahalasa ny marina.",
+    "Tsy mahavita {amount} {unit} tsy misy Internet ny vola madinikao. Ny tapakila kely indrindra azonao amboarina dia {spend} {unit}, ary lasany ny {extra} {unit} fanampiny tsy misy fomba hamerenana azy.",
   "wallet.xfer.send_amount": "Alefaso {amount}",
   "wallet.xfer.mesh_offline": "Tsy mandeha ny harato",
 

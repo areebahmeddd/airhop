@@ -18,7 +18,6 @@ import { crossedThreshold } from "@platform/haptics";
 import { Feather } from "@react-native-vector-icons/feather/static";
 import { useChatStore } from "@store/chat-store";
 import AppModal from "@ui/components/app-modal";
-import { useReducedMotion } from "@ui/hooks/use-reduced-motion";
 import {
   FontSize,
   FontWeight,
@@ -96,7 +95,6 @@ export default function LiveVideoViewer({
   const T = useT();
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
-  const reduceMotion = useReducedMotion();
 
   const rows = useChatStore((s) => s.messages[target.channel]);
   const state = liveVideoViewerState(rows, target);
@@ -164,7 +162,7 @@ export default function LiveVideoViewer({
       // Transparent, so the thread stays in its window under the viewer: its
       // bubble keeps its picture, and a pull down shows it.
       transparent
-      animationType={reduceMotion ? "fade" : "slide"}
+      animationType="slide"
       onRequestClose={onClose}
     >
       <KeepScreenOn />

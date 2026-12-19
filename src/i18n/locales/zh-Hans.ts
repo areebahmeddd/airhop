@@ -1172,7 +1172,7 @@ export const strings: Strings = {
   "wallet.send.building": "构建中…",
   "wallet.send.build": "构建代币",
   "wallet.send.inexact_body":
-    "你的币在离线状态下凑不出正好 {amount} {unit}。能构建的最小代币是 {spend} {unit}，而离线是没有找零的：多出的 {extra} {unit} 会归接收方。\n\n联网时在铸币厂刷新一次，可以把你的币拆成能凑出这个精确金额的面额。",
+    "你的币在离线状态下凑不出正好 {amount} {unit}。能构建的最小代币是 {spend} {unit}，而离线是没有找零的：多出的 {extra} {unit} 会归接收方。",
   "wallet.send.send_amount": "发送 {amount}",
   "wallet.send.sent_to": "{amount} {unit} 已发送给 {name}",
   "wallet.send.sent_to_body":
@@ -1496,7 +1496,7 @@ export const strings: Strings = {
     "网状网络服务没有在运行，所以没有办法把代币交出去。没有扣除任何金额。",
   "wallet.xfer.could_not_send": "无法发送",
   "wallet.xfer.inexact_body":
-    "你的币在离线状态下凑不出正好 {amount} {unit}。能构建的最小代币是 {spend} {unit}，多出的 {extra} {unit} 会归对方，并且要不回来。\n\n联网时在铸币厂刷新一次，会把你的币拆成能凑出这个精确金额的面额。",
+    "你的币在离线状态下凑不出正好 {amount} {unit}。能构建的最小代币是 {spend} {unit}，多出的 {extra} {unit} 会归对方，并且要不回来。",
   "wallet.xfer.send_amount": "发送 {amount}",
   "wallet.xfer.mesh_offline": "网状网络已离线",
 

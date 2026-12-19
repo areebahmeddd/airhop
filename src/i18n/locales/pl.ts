@@ -1275,7 +1275,7 @@ export const strings: Strings = {
   "wallet.send.building": "Budowanie…",
   "wallet.send.build": "Zbuduj token",
   "wallet.send.inexact_body":
-    "Twoje monety nie złożą offline dokładnie {amount} {unit}. Najmniejszy token, jaki możesz zbudować, to {spend} {unit}, a offline nie ma reszty: dodatkowe {extra} {unit} trafia do odbiorcy.\n\nOdświeżenie w mennicy przy internecie rozbiłoby twoje monety na nominały, które zejdą się co do jednostki.",
+    "Twoje monety nie złożą offline dokładnie {amount} {unit}. Najmniejszy token, jaki możesz zbudować, to {spend} {unit}, a offline nie ma reszty: dodatkowe {extra} {unit} trafia do odbiorcy.",
   "wallet.send.send_amount": "Wyślij {amount}",
   "wallet.send.sent_to": "Wysłano {amount} {unit} do {name}",
   "wallet.send.sent_to_body":
@@ -1612,7 +1612,7 @@ export const strings: Strings = {
     "Usługa sieci mesh nie działa, więc nie ma jak przekazać tokena. Nic nie zostało pobrane.",
   "wallet.xfer.could_not_send": "Nie udało się wysłać",
   "wallet.xfer.inexact_body":
-    "Twoje monety nie złożą offline dokładnie {amount} {unit}. Najmniejszy token, jaki możesz zbudować, to {spend} {unit}, a dodatkowe {extra} {unit} trafia do nich bez możliwości odzyskania.\n\nOdświeżenie w mennicy przy internecie rozbija twoje monety na nominały, które zejdą się co do jednostki.",
+    "Twoje monety nie złożą offline dokładnie {amount} {unit}. Najmniejszy token, jaki możesz zbudować, to {spend} {unit}, a dodatkowe {extra} {unit} trafia do nich bez możliwości odzyskania.",
   "wallet.xfer.send_amount": "Wyślij {amount}",
   "wallet.xfer.mesh_offline": "Sieć mesh offline",
 
