@@ -54,6 +54,25 @@ describe("threadReactions", () => {
     ]);
   });
 
+  it("hides a reaction of this phone's that failed, and does not count it", () => {
+    const target = row();
+    const failed = react(target, "👍", {
+      isMine: true,
+      senderID: "me",
+      status: "failed",
+    });
+    const summary = threadReactions([target, failed]);
+    expect([...summary.hiddenMessageIDs]).toEqual([failed.id]);
+    expect(summary.reactionsByMessageID.has(target.id)).toBe(false);
+    // The next tap is an add, for this phone as for everyone who receives it.
+    const again = react(target, "👍", { isMine: true, senderID: "me" });
+    expect(
+      threadReactions([target, failed, again]).reactionsByMessageID.get(
+        target.id,
+      ),
+    ).toEqual([{ emoji: "👍", count: 1, includesCurrentUser: true }]);
+  });
+
   it("toggles a sender's second identical reaction off", () => {
     const target = row();
     const on = react(target, "🔥", { senderID: BOB });
@@ -118,6 +137,19 @@ describe("isRetractedReaction and previewRow", () => {
       react(target, "👍", { senderID: ALICE }),
     ];
     expect(isRetractedReaction(rows, 2)).toBe(false);
+  });
+
+  it("passes over a reaction of this phone's that failed", () => {
+    const target = row({ text: "lunch?" });
+    const failed = react(target, "👍", {
+      isMine: true,
+      senderID: "me",
+      status: "failed",
+    });
+    expect(previewRow([target, failed])).toBe(target);
+    // Tapped again and delivered, it stands, as the thread's chip says.
+    const again = react(target, "👍", { isMine: true, senderID: "me" });
+    expect(previewRow([target, failed, again])).toBe(again);
   });
 
   it("is not fooled by plain text or an empty thread", () => {

@@ -7,6 +7,7 @@
 // take their Noise and signing keys, so a peer without them cannot be added
 // yet.
 
+import { normalizeNickname } from "@core/mesh/discovery/nickname";
 import {
   GROUP_MAX_MEMBERS,
   GROUP_NAME_MAX_CHARACTERS,
@@ -85,10 +86,13 @@ export function NewGroupSheet({ visible, onClose, onBack, onCreated }: Props) {
     setError(null);
   }
 
+  // As createGroup will store it, so a name of only invisible characters
+  // never enables Create.
+  const cleanName = normalizeNickname(name);
+
   function handleCreate() {
-    const trimmed = name.trim();
-    if (trimmed.length === 0 || selected.size === 0) return;
-    const id = getMeshService()?.createGroup(trimmed, [...selected]);
+    if (cleanName.length === 0 || selected.size === 0) return;
+    const id = getMeshService()?.createGroup(cleanName, [...selected]);
     if (id === undefined || id === null) {
       setError(t("chat.group.unreachable"));
       return;
@@ -107,7 +111,7 @@ export function NewGroupSheet({ visible, onClose, onBack, onCreated }: Props) {
     onBack();
   }
 
-  const canCreate = name.trim().length > 0 && selected.size > 0;
+  const canCreate = cleanName.length > 0 && selected.size > 0;
 
   return (
     <BottomSheet

@@ -58,6 +58,7 @@ import {
   isAnnounceFresh,
   type AnnounceInfo,
 } from "@core/mesh/discovery/announce-manager";
+import { normalizeNickname } from "@core/mesh/discovery/nickname";
 import {
   LinkRegistry,
   TRANSPORT_KINDS,
@@ -7861,8 +7862,10 @@ export class MeshService {
   // member a creator-signed invite over their Noise session. Returns the group
   // ID hex, or null when a member's keys are unknown (no session/announce yet).
   createGroup(name: string, memberPeerIDs: string[]): string | null {
-    const trimmed = name.trim();
-    if (trimmed.length === 0) return null;
+    // As members will read it (see the state handler), so the creator's
+    // screen and the signed state carry the same name.
+    const normalized = normalizeNickname(name);
+    if (normalized.length === 0) return null;
     const self = this.memberFor(this.identity.peerID);
     if (self === null) return null;
 
@@ -7877,7 +7880,7 @@ export class MeshService {
 
     const group: BitchatGroup = {
       groupID: newGroupID(),
-      name: trimmed,
+      name: normalized,
       // Epoch starts at 1 (0 is never used on the wire), so a rotation always
       // lands on a strictly higher epoch.
       epoch: 1,
@@ -8160,7 +8163,10 @@ export class MeshService {
     if (!verifyGroupStateFromSender(state, senderFingerprint, known)) {
       return;
     }
-    const name = state.name.trim();
+    // Names reach the screen as they arrive, so strip what changes how they
+    // read, as an announced nickname is. Only after the signature check, which
+    // covers the raw bytes.
+    const name = normalizeNickname(state.name);
     if (
       name.length === 0 ||
       new TextEncoder().encode(state.name).length > GROUP_NAME_MAX_BYTES
@@ -8168,6 +8174,10 @@ export class MeshService {
       return;
     }
     state.name = name;
+    state.members = state.members.map((m) => ({
+      ...m,
+      nickname: normalizeNickname(m.nickname),
+    }));
 
     // What this state means for us, and in which order the questions are
     // asked. See groupStateAction: the creator pin has to come before the
@@ -8588,8 +8598,8 @@ export class MeshService {
       }
     }
     // The v2 signature covers the nickname.
-    const nickname =
-      plain.senderNickname.length > 0 ? plain.senderNickname : member.nickname;
+    const claimed = normalizeNickname(plain.senderNickname);
+    const nickname = claimed.length > 0 ? claimed : member.nickname;
     const channel = groupChannel(bytesToHex(env.groupID));
     useChatStore.getState().addChannel(channel);
     useChatStore.getState().addMessage({
