@@ -133,9 +133,7 @@ const TYPE_BIT_AIRHOP_CHANNEL = 24;
 // the one place this table diverges from theirs. An attachment is up to 1 MiB,
 // so serving one from sync is about a minute of exclusive radio time
 // per asking peer, against a GCS filter sized at 400 bytes for items that are
-// small and numerous. bitchat's own reassembly also expires 30 seconds after the
-// first fragment, so a re-flooded file frequently fails on arrival anyway and
-// the airtime buys nothing.
+// small and numerous.
 //
 // The interop cost is bounded and symmetric: a bitchat peer may ask for bit 7
 // and we answer with nothing, and we never ask for it ourselves. Neither side

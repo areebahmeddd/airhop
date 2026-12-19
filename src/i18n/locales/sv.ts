@@ -699,9 +699,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "Ringning skickad · för tidigt",
   "chat.ring.sent_not_allowed": "Ringning skickad · inte tillåten",
   "chat.attach.send_anyway": "Skicka ändå",
-  "chat.attach.bitchat_too_big": "Det här kanske inte kommer fram",
-  "chat.attach.bitchat_too_big_body":
-    "{name} använder bitchat, som ger upp halvvägs vid en stor fil. Filer under ungefär 350 KiB kommer fram tillförlitligt. Till en Airhop-kontakt finns ingen sådan gräns.",
   "chat.attach.bitchat_unopenable": "De kanske inte kan öppna det här",
   "chat.attach.bitchat_unopenable_body":
     "{name} använder bitchat, som visar foton och röstmeddelanden men listar allt annat som en fil den inte kan öppna. Det kommer fram, de kanske bara inte kan titta på det.",

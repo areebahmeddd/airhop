@@ -77,6 +77,9 @@ private const val EVT_PACKET_RECEIVED = "AirhopBLE.packetReceived"
 private const val EVT_LINK_CONNECTED = "AirhopBLE.linkConnected"
 private const val EVT_LINK_DISCONNECTED = "AirhopBLE.linkDisconnected"
 private const val EVT_RSSI_UPDATED = "AirhopBLE.rssiUpdated"
+// A peripheral link's frame limit moved after its linkConnected reported one:
+// the central's MTU exchange landed after its subscription.
+private const val EVT_LINK_MAX_FRAME_CHANGED = "AirhopBLE.linkMaxFrameChanged"
 // Bluetooth radio turned on/off at the OS level. Without this the UI cannot
 // tell "Bluetooth is off" apart from "nobody is nearby". Both look like an
 // empty peer list, which is impossible for a user to diagnose.
@@ -192,7 +195,8 @@ private enum class PowerMode(
 private const val DEFAULT_ATT_MTU = 23
 
 // ATT write-command header: one byte opcode plus a two-byte handle. The usable
-// payload of a write without response is MTU minus this.
+// payload of a write without response is MTU minus this, and of a notification
+// too, whose header is the same three bytes.
 private const val ATT_WRITE_OVERHEAD = 3
 
 // The largest frame this app puts on the radio, mirroring MAX_BLE_FRAME in
@@ -250,6 +254,11 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // can actually carry the frame (see writeToLink). Absent means negotiation has
     // not answered yet, in which case the BLE default applies.
     private val centralMtu = ConcurrentHashMap<String, Int>()
+    // Negotiated ATT MTU per peripheral link, which caps every notification to
+    // that central. Absent means the central has not exchanged one, so the BLE
+    // default applies. Written and read under its own lock beside
+    // announcedLinks: see the server's onMtuChanged.
+    private val serverMtu = HashMap<String, Int>()
 
     // Advertised peerIDs (hex) we already have (or are opening) a central link
     // to, so a repeated scan callback, or the same peer under a rotated MAC,
@@ -311,6 +320,10 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     private val errorWindowMs = 5 * 60_000L
     private val blockDurationMs = 15 * 60_000L
 
+    // Every moment below is SystemClock.elapsedRealtime(): a wall-clock step
+    // (a manual change, an NTP correction) would otherwise reap every link at
+    // once or hold a block long past its 15 minutes.
+    //
     // linkID -> last moment we heard anything from that device. Seeded when the
     // link opens, so silence is measured from connect rather than from a first
     // byte that may never come.
@@ -328,7 +341,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
 
     private fun isBlocked(address: String): Boolean {
         val until = blockedUntil[address] ?: return false
-        if (System.currentTimeMillis() >= until) {
+        if (SystemClock.elapsedRealtime() >= until) {
             // Blocks expire on their own. A device broken an hour ago may be
             // fine now, and a permanent blocklist would shrink the mesh for
             // reasons nobody can see.
@@ -340,7 +353,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     }
 
     private fun noteTraffic(linkID: String) {
-        lastHeardAt[linkID] = System.currentTimeMillis()
+        lastHeardAt[linkID] = SystemClock.elapsedRealtime()
         everSpoke.add(linkID)
     }
 
@@ -350,7 +363,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
 
     private fun noteLinkOpened(linkID: String) {
         Log.i(TAG, "BLE link up (${linkRole(linkID)})")
-        lastHeardAt[linkID] = System.currentTimeMillis()
+        lastHeardAt[linkID] = SystemClock.elapsedRealtime()
         everSpoke.remove(linkID)
     }
 
@@ -360,7 +373,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         everSpoke.remove(linkID)
         if (status == BluetoothGatt.GATT_SUCCESS) return
         val address = linkID.substringAfter(':')
-        val now = System.currentTimeMillis()
+        val now = SystemClock.elapsedRealtime()
         val history = errorHistory.getOrPut(address) { mutableListOf() }
         synchronized(history) {
             history.removeAll { now - it > errorWindowMs }
@@ -389,9 +402,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         val task =
             object : Runnable {
                 override fun run() {
-                    val elapsed = SystemClock.elapsedRealtime()
-                    for ((linkID, queue) in writeQueues) releaseStalled(linkID, queue, elapsed)
-                    val now = System.currentTimeMillis()
+                    val now = SystemClock.elapsedRealtime()
+                    for ((linkID, queue) in writeQueues) releaseStalled(linkID, queue, now)
                     for ((linkID, heardAt) in lastHeardAt) {
                         val silentFor = now - heardAt
                         val limit =
@@ -429,6 +441,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         everSpoke.remove(linkID)
         preparedWrites.remove(linkID)
         centralMtu.remove(linkID)
+        synchronized(serverMtu) { serverMtu.remove(linkID) }
         try {
             centralLinks.remove(linkID)?.let {
                 it.disconnect()
@@ -849,6 +862,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         peripheralLinks.clear()
         notifyingLinks.clear()
         announcedLinks.clear()
+        synchronized(serverMtu) { serverMtu.clear() }
         centralPeerIDs.clear()
         linkToAdvertisedPeerID.clear()
         preparedWrites.clear()
@@ -1165,6 +1179,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             peripheralLinks.clear()
             notifyingLinks.clear()
             announcedLinks.clear()
+            synchronized(serverMtu) { serverMtu.clear() }
             // Half-written long writes and queued notifies go with their links.
             preparedWrites.clear()
             discardAllWrites("p:")
@@ -1822,6 +1837,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                     peripheralLinks.remove(linkID)
                     notifyingLinks.remove(linkID)
                     announcedLinks.remove(linkID)
+                    synchronized(serverMtu) { serverMtu.remove(linkID) }
                     // A long write abandoned mid-transaction. Dropped, or the next
                     // connection from the same MAC resumes into a half-written frame.
                     preparedWrites.remove(linkID)
@@ -1956,15 +1972,18 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                 if (descriptor.uuid == CCCD_UUID && peripheralLinks.containsKey(linkID)) {
                     if (value.isNotEmpty() && value[0].toInt() == 0x01) {
                         notifyingLinks.add(linkID)
-                        if (announcedLinks.add(linkID)) {
-                            emitEvent(
-                                EVT_LINK_CONNECTED,
-                                WritableNativeMap().apply {
-                                    putString("linkID", linkID)
-                                    putString("role", "peripheral")
-                                    putInt("rssi", -99)
-                                },
-                            )
+                        synchronized(serverMtu) {
+                            if (announcedLinks.add(linkID)) {
+                                emitEvent(
+                                    EVT_LINK_CONNECTED,
+                                    WritableNativeMap().apply {
+                                        putString("linkID", linkID)
+                                        putString("role", "peripheral")
+                                        putInt("rssi", -99)
+                                        putInt("maxFrame", peripheralMaxFrame(linkID))
+                                    },
+                                )
+                            }
                         }
                     } else if (value.isNotEmpty() && value.all { it.toInt() == 0 }) {
                         notifyingLinks.remove(linkID)
@@ -1979,7 +1998,40 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             override fun onNotificationSent(device: BluetoothDevice, status: Int) {
                 onHandOffComplete("p:${device.address}", status)
             }
+
+            // The central's MTU exchange. It usually lands before the
+            // subscription, but server callbacks arrive on binder threads in no
+            // guaranteed order, so one landing after linkConnected is reported
+            // as a change. Recorded and checked under the lock the subscription
+            // takes, and emitted inside it, so JS never sees the change before
+            // the connect it amends.
+            override fun onMtuChanged(device: BluetoothDevice, mtu: Int) {
+                val linkID = "p:${device.address}"
+                synchronized(serverMtu) {
+                    serverMtu[linkID] = mtu
+                    if (announcedLinks.contains(linkID)) {
+                        emitEvent(
+                            EVT_LINK_MAX_FRAME_CHANGED,
+                            WritableNativeMap().apply {
+                                putString("linkID", linkID)
+                                putInt("maxFrame", peripheralMaxFrame(linkID))
+                            },
+                        )
+                    }
+                }
+            }
         }
+
+    // The longest frame a link delivers whole, reported raw to JS, which sizes
+    // fragments by it. A notification cannot be a long write, so a peripheral
+    // link carries MTU-3. A central link carries MAX_BLE_FRAME as a long write
+    // (writeCharacteristic). Neither goes past MAX_BLE_FRAME, whatever the MTU:
+    // from API 33 writeCharacteristic and notifyCharacteristicChanged both throw
+    // on a value over the 512-byte attribute ceiling.
+    //
+    // Reads serverMtu, so its callers hold that lock.
+    private fun peripheralMaxFrame(linkID: String): Int =
+        minOf(MAX_BLE_FRAME, (serverMtu[linkID] ?: DEFAULT_ATT_MTU) - ATT_WRITE_OVERHEAD)
 
     // TRANSPORT_LE forces a BLE (not BR/EDR) connection; omitting it is a
     // common source of spurious GATT status 133 failures. On API 37 every
@@ -2114,6 +2166,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                         putString("linkID", linkID)
                         putString("role", "central")
                         putInt("rssi", -99)
+                        putInt("maxFrame", MAX_BLE_FRAME)
                     },
                 )
             }

@@ -703,9 +703,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "Дзвінок надіслано · зарано",
   "chat.ring.sent_not_allowed": "Дзвінок надіслано · не дозволено",
   "chat.attach.send_anyway": "Усе одно надіслати",
-  "chat.attach.bitchat_too_big": "Це може не дійти",
-  "chat.attach.bitchat_too_big_body":
-    "{name} користується bitchat, який здається на півдорозі, коли файл великий. Приблизно до 350 KiB надійно. Надсилання контакту в Airhop такої межі не має.",
   "chat.attach.bitchat_unopenable": "Вони можуть не зуміти це відкрити",
   "chat.attach.bitchat_unopenable_body":
     "{name} користується bitchat, який показує фото й голосові нотатки, але все інше подає як файл, що його він не може відкрити. Воно дійде, вони просто можуть не зуміти його переглянути.",

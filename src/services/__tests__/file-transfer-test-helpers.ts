@@ -30,7 +30,7 @@ export const META = {
   durationMs: 0,
 };
 
-// Big enough to exceed one 469-byte fragment several times over. High-entropy
+// Big enough to exceed one full-frame fragment several times over. High-entropy
 // fill so the codec's raw-DEFLATE compression can't shrink it into one frame
 // (an all-one-byte file would compress away and never fragment).
 export const FILE = (() => {

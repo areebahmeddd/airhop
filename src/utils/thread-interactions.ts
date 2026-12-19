@@ -7,6 +7,7 @@
 import {
   aggregateReactions,
   encodeReply,
+  isReactionTarget,
   isReactionToggleOff,
   makeReplySnippet,
   matchesQuotedSnippet,
@@ -229,6 +230,7 @@ export function canReactTo(row: ChatMessage): boolean {
     row.liveVideo === undefined &&
     // Peers never got it, so a reaction would point at nothing.
     row.status !== "failed" &&
-    !mayContainToken(row.text)
+    !mayContainToken(row.text) &&
+    isReactionTarget(reactionTargetID(row))
   );
 }

@@ -690,9 +690,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "زنگ فرستاده شد · خیلی زود",
   "chat.ring.sent_not_allowed": "زنگ فرستاده شد · مجاز نیست",
   "chat.attach.send_anyway": "به هر حال بفرست",
-  "chat.attach.bitchat_too_big": "شاید نرسد",
-  "chat.attach.bitchat_too_big_body":
-    "{name} روی bitchat است، که فایل بزرگ را در میانهٔ راه رها می‌کند. کمتر از حدود 350 KiB مطمئن است. فرستادن به یک مخاطب Airhop چنین محدودیتی ندارد.",
   "chat.attach.bitchat_unopenable": "شاید نتوانند این را باز کنند",
   "chat.attach.bitchat_unopenable_body":
     "{name} روی bitchat است، که عکس و پیام صوتی را نشان می‌دهد اما هر چیز دیگر را فایلی می‌شمارد که نمی‌تواند بازش کند. می‌رسد، فقط شاید نتوانند ببینندش.",

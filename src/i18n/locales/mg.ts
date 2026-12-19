@@ -714,9 +714,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "Nalefa ny antso · aloha loatra",
   "chat.ring.sent_not_allowed": "Nalefa ny antso · tsy azo atao",
   "chat.attach.send_anyway": "Alefaso ihany",
-  "chat.attach.bitchat_too_big": "Mety tsy ho tonga ity",
-  "chat.attach.bitchat_too_big_body":
-    "Ao amin'ny bitchat i {name}, izay mandao antsasa-dalana ny rakitra lehibe. Azo antoka ny latsaky ny 350 KiB eo ho eo. Tsy misy fetra toy izany ny fandefasana amin'ny fifandraisana Airhop.",
   "chat.attach.bitchat_unopenable": "Mety tsy ho voasokany ity",
   "chat.attach.bitchat_unopenable_body":
     "Ao amin'ny bitchat i {name}, izay mampiseho sary sy naoty feo fa manisy ny ambiny rehetra ho rakitra tsy voasokany. Ho tonga ihany izy, fa mety tsy ho hitany.",

@@ -254,9 +254,9 @@ describe("startNotificationPipeline", () => {
     expect(mockHandleInbound.mock.calls[0][0]).toMatchObject({ id: "r1" });
   });
 
-  // The row stays hidden, so its "@alice" would raise a banner for nothing
-  // anyone can see, past the mute.
-  test("does not take a reaction for a mention in a muted channel", () => {
+  // Its fields are whatever the sender typed, so its "@alice" must not ping
+  // past the mute.
+  test("does not take a line framed as a reaction for a mention in a muted channel", () => {
     mockChat.mutedChannels = ["#mesh"];
     startNotificationPipeline(() => "alice");
 

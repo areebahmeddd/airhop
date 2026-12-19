@@ -655,9 +655,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "已响铃 · 过于频繁",
   "chat.ring.sent_not_allowed": "已响铃 · 未获允许",
   "chat.attach.send_anyway": "仍然发送",
-  "chat.attach.bitchat_too_big": "这可能送不到",
-  "chat.attach.bitchat_too_big_body":
-    "{name} 用的是 bitchat，它遇到大文件会传到一半就放弃。大约 350 KiB 以下比较可靠。发给 Airhop 联系人则没有这个限制。",
   "chat.attach.bitchat_unopenable": "对方可能打不开这个",
   "chat.attach.bitchat_unopenable_body":
     "{name} 用的是 bitchat，它能显示照片和语音留言，其余一律列为打不开的文件。文件会送到，只是对方可能看不了。",

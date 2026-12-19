@@ -674,9 +674,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "ဖုန်းမြည်ပြီး · အလွန်စောသည်",
   "chat.ring.sent_not_allowed": "ဖုန်းမြည်ပြီး · ခွင့်မပြု",
   "chat.attach.send_anyway": "မည်သို့ပင်ဖြစ်စေ ပို့ပါ",
-  "chat.attach.bitchat_too_big": "ဤအရာ မရောက်နိုင်ပါ",
-  "chat.attach.bitchat_too_big_body":
-    "{name} သည် bitchat ပေါ်တွင် ရှိပြီး ၎င်းက ဖိုင်ကြီးကို လမ်းတစ်ဝက်တွင် စွန့်ပစ်တတ်သည်။ 350 KiB ခန့်အောက်သည် စိတ်ချရသည်။ Airhop အဆက်အသွယ်ထံ ပို့လျှင် ထိုကန့်သတ်ချက် မရှိပါ။",
   "chat.attach.bitchat_unopenable": "၎င်းတို့ ဤအရာကို မဖွင့်နိုင်ဘဲ ဖြစ်နိုင်သည်",
   "chat.attach.bitchat_unopenable_body":
     "{name} သည် bitchat ပေါ်တွင် ရှိပြီး ၎င်းက ဓာတ်ပုံနှင့် အသံမှတ်စုများကို ပြသော်လည်း ကျန်အရာများကို မဖွင့်နိုင်သောဖိုင်အဖြစ် စာရင်းပြုစုသည်။ ရောက်ပါလိမ့်မည်၊ သို့သော် ကြည့်၍မရဘဲ ဖြစ်နိုင်သည်။",

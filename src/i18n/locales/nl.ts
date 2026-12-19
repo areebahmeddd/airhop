@@ -704,9 +704,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "Gebeld · te vroeg",
   "chat.ring.sent_not_allowed": "Gebeld · niet toegestaan",
   "chat.attach.send_anyway": "Toch sturen",
-  "chat.attach.bitchat_too_big": "Dit komt misschien niet aan",
-  "chat.attach.bitchat_too_big_body":
-    "{name} zit op bitchat, dat halverwege opgeeft bij een groot bestand. Onder ongeveer 350 KiB is betrouwbaar. Naar een Airhop-contact sturen kent die grens niet.",
   "chat.attach.bitchat_unopenable": "Ze kunnen dit misschien niet openen",
   "chat.attach.bitchat_unopenable_body":
     "{name} zit op bitchat, dat foto’s en spraakberichten laat zien maar al het andere als een bestand toont dat het niet kan openen. Het komt aan, ze kunnen het alleen misschien niet bekijken.",

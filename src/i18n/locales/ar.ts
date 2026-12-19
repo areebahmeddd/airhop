@@ -678,9 +678,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "أُرسل الرنين · مبكر جدًا",
   "chat.ring.sent_not_allowed": "أُرسل الرنين · غير مسموح",
   "chat.attach.send_anyway": "أرسل على أي حال",
-  "chat.attach.bitchat_too_big": "قد لا يصل هذا",
-  "chat.attach.bitchat_too_big_body":
-    "{name} يستخدم bitchat، وهو يتوقف في منتصف الملف الكبير. ما دون 350 KiB تقريبًا موثوق. أما الإرسال إلى جهة اتصال على Airhop فلا حد له.",
   "chat.attach.bitchat_unopenable": "قد لا يتمكنوا من فتح هذا",
   "chat.attach.bitchat_unopenable_body":
     "{name} يستخدم bitchat، وهو يعرض الصور والملاحظات الصوتية لكنه يدرج ما عداها كملف لا يستطيع فتحه. سيصل الملف، لكنهم قد لا يتمكنوا من عرضه.",

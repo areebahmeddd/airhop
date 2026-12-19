@@ -40,13 +40,16 @@ import { base64ToBytes } from "@core/encoding/base64";
 import { Capability } from "@core/mesh/discovery/announce-manager";
 import { encodeDmMessage } from "@core/mesh/wire/dm-payload";
 import { NoisePayloadType } from "@core/mesh/wire/noise-payload";
+import { encodeNostrKey } from "@core/mesh/wire/nostr-key-payload";
+import { buildNostrRouteExchange } from "@core/mesh/wire/nostr-route-exchange";
 import {
   decodePacket,
   Flags,
   PacketType,
   type Packet,
 } from "@core/mesh/wire/packet-codec";
-import { bytesToHex } from "@noble/hashes/utils.js";
+import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
+import { generateSecretKey, getPublicKey } from "nostr-tools";
 import { SimDevice, type DeviceSpec } from "../harness/device";
 import { noCrashes } from "../harness/invariants";
 import { RadioFabric } from "../harness/radio-fabric";
@@ -103,6 +106,7 @@ interface Internals {
   onNostrKey: (...args: unknown[]) => void;
   seedRatchet: (...args: unknown[]) => unknown;
   router: { sendNoisePayload: (...args: unknown[]) => boolean };
+  identity: { noiseStaticPubKey: Uint8Array; signingPubKey: Uint8Array };
 }
 
 function internals(device: SimDevice): Internals {
@@ -429,6 +433,139 @@ test("SK03 a peer that proves no ratchet gets no Nostr key and no ratchet", asyn
   s.check(
     "and with no session left, an npub on his contact still reads as bitchat",
     !internals(alice).peerRunsAirhop(bob.peerID),
+  );
+
+  s.expectNone("process health", noCrashes([alice, bob]));
+  s.assert();
+});
+
+// Bob as a bitchat phone: a session and a proof without the ratchet bit, and
+// no 0x54 of his own.
+function playsBitchat(bob: SimDevice): Internals {
+  const bobMesh = internals(bob);
+  const caps = bobMesh.localCapabilities.bind(bobMesh);
+  bobMesh.localCapabilities = (forPeer?: string) =>
+    caps(forPeer) & ~Capability.doubleRatchet;
+  bobMesh.sendNostrKey = () => {};
+  return bobMesh;
+}
+
+// bob's 0x22 naming `nostrPriv`'s key, as his phone builds it.
+function sendRouteExchange(
+  bob: SimDevice,
+  to: SimDevice,
+  nostrPriv = generateSecretKey(),
+): void {
+  const bobMesh = internals(bob);
+  bobMesh.router.sendNoisePayload(
+    to.peerID,
+    NoisePayloadType.NOSTR_ROUTE_EXCHANGE,
+    buildNostrRouteExchange(
+      nostrPriv,
+      bobMesh.identity.noiseStaticPubKey,
+      bobMesh.identity.signingPubKey,
+    ),
+  );
+}
+
+test("SK03b a bitchat peer's new npub replaces his contact's only when the npub signed it", async () => {
+  // A bitchat phone can regenerate its Nostr key and keep its Noise key. The
+  // contact keeps its first npub against a bare claim (0x54), but one the new
+  // npub signed over his mesh keys (0x22) replaces it, or DMs would go to a
+  // dead inbox.
+  const s = (scenario = new Scenario({
+    id: "SK03b",
+    title: "a signed 0x22 replaces a contact's npub",
+    seed: 1313,
+  }));
+  const { alice, bob } = pair(s);
+  const bobMesh = playsBitchat(bob);
+
+  s.check("alice and bob hear each other", await met(s, alice, bob));
+  s.check("they are talking", await talking(s, alice, bob));
+  const contacts = alice.store("contactsStore");
+  const npubOnFile = (): string | undefined =>
+    (
+      contacts.getState().contacts as Record<
+        string,
+        { nostrPubkeyHex?: string }
+      >
+    )[bob.peerID]?.nostrPubkeyHex;
+  (contacts.getState().setNostrPubkey as (p: string, k: string) => void)(
+    bob.peerID,
+    "cc".repeat(32),
+  );
+  const claimed = getPublicKey(generateSecretKey());
+  bobMesh.router.sendNoisePayload(
+    alice.peerID,
+    NoisePayloadType.NOSTR_KEY,
+    encodeNostrKey(hexToBytes(claimed)),
+  );
+  s.check(
+    "a bare claim arrives",
+    await waitFor(
+      s.world,
+      () => internals(alice).registry.nostrPubkeyFor(bob.peerID) === claimed,
+    ),
+  );
+  s.check(
+    "and leaves the first npub on his contact",
+    npubOnFile() === "cc".repeat(32),
+  );
+
+  const rotated = generateSecretKey();
+  sendRouteExchange(bob, alice, rotated);
+  s.check(
+    "the npub he signed replaces it",
+    await waitFor(s.world, () => npubOnFile() === getPublicKey(rotated)),
+    `on file: ${npubOnFile()}`,
+  );
+
+  s.expectNone("process health", noCrashes([alice, bob]));
+  s.assert();
+});
+
+test("SK03c a bitchat peer's 0x22 is answered once per session, even after ours went", async () => {
+  // A peer that keeps a 0x22 only from someone it has messaged may have set
+  // aside the one alice sent first. His own is answered once more, and only
+  // once, so neither side loops.
+  const s = (scenario = new Scenario({
+    id: "SK03c",
+    title: "one answer per session to a bitchat 0x22",
+    seed: 1323,
+  }));
+  const { alice, bob } = pair(s);
+  playsBitchat(bob);
+  let routeExchanges = 0;
+  const aliceRouter = internals(alice).router;
+  const send = aliceRouter.sendNoisePayload.bind(aliceRouter);
+  aliceRouter.sendNoisePayload = (...args: unknown[]) => {
+    if (args[1] === NoisePayloadType.NOSTR_ROUTE_EXCHANGE) {
+      routeExchanges++;
+    }
+    return send(...args);
+  };
+
+  s.check("alice and bob hear each other", await met(s, alice, bob));
+  s.check("they are talking", await talking(s, alice, bob));
+  s.check(
+    "alice sent hers once the DMs went both ways",
+    routeExchanges === 1,
+    `sent ${routeExchanges}`,
+  );
+
+  sendRouteExchange(bob, alice);
+  s.check(
+    "his is answered",
+    await waitFor(s.world, () => routeExchanges === 2),
+    `sent ${routeExchanges}`,
+  );
+  sendRouteExchange(bob, alice);
+  await advanceFor(s.world, 5_000);
+  s.check(
+    "and a second is not",
+    routeExchanges === 2,
+    `sent ${routeExchanges}`,
   );
 
   s.expectNone("process health", noCrashes([alice, bob]));

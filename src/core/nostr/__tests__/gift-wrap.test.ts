@@ -20,6 +20,7 @@ import {
   giftWrapSince,
   unwrapDm,
   wrapDm,
+  wrapPlainDm,
 } from "../gift-wrap";
 
 function makePair(): { priv: Uint8Array; pub: string } {
@@ -613,6 +614,85 @@ describe("wrapDm sends only bitchat's legacy envelope", () => {
     const dm = unwrapDm(event, recipient.priv, 3600);
     expect(dm.format).toBe("legacy");
     expect(dm.content).toBe(content);
+  });
+});
+
+// What a standard Nostr client sends and reads, checked against nostr-tools'
+// own NIP-59 unwrap as that client would run it.
+describe("wrapPlainDm", () => {
+  it("opens in a standard client as a kind 14 naming its recipient", () => {
+    const sender = makePair();
+    const recipient = makePair();
+    const sentAtMs = Date.now() - 5_000;
+    const { event } = wrapPlainDm(
+      "hi from airhop",
+      sender.priv,
+      recipient.pub,
+      sentAtMs,
+    );
+
+    expect(event.kind).toBe(1059);
+    expect(event.tags).toEqual([["p", recipient.pub]]);
+    expect(event.content.startsWith("v2:")).toBe(false);
+    const rumor = nip59.unwrapEvent(event, recipient.priv);
+    expect(rumor).toMatchObject({
+      kind: 14,
+      pubkey: sender.pub,
+      content: "hi from airhop",
+      tags: [["p", recipient.pub]],
+      created_at: Math.floor(sentAtMs / 1000),
+    });
+    expect(rumor.id).toBe(getEventHash(rumor));
+    expect(rumor).not.toHaveProperty("sig");
+  });
+
+  it("opens here too, as the NIP-44 DM it is", () => {
+    const sender = makePair();
+    const recipient = makePair();
+    const { event } = wrapPlainDm(
+      "hello",
+      sender.priv,
+      recipient.pub,
+      Date.now(),
+    );
+    const dm = unwrapDm(event, recipient.priv, 3600);
+    expect(dm).toMatchObject({
+      format: "nip44",
+      content: "hello",
+      senderPubkey: sender.pub,
+    });
+  });
+
+  it("keeps the rumor id across retries of one message", () => {
+    const sender = makePair();
+    const recipient = makePair();
+    const sentAtMs = Date.now() - 60_000;
+    const first = wrapPlainDm("again", sender.priv, recipient.pub, sentAtMs);
+    const retry = wrapPlainDm("again", sender.priv, recipient.pub, sentAtMs);
+
+    expect(retry.event.id).not.toBe(first.event.id);
+    expect(nip59.unwrapEvent(retry.event, recipient.priv).id).toBe(
+      nip59.unwrapEvent(first.event, recipient.priv).id,
+    );
+  });
+
+  it("backdates the seal and the wrap within NIP-59's two days", () => {
+    const sender = makePair();
+    const recipient = makePair();
+    const { event } = wrapPlainDm("x", sender.priv, recipient.pub, Date.now());
+    const seal = JSON.parse(
+      nip44.decrypt(
+        event.content,
+        nip44.getConversationKey(recipient.priv, event.pubkey),
+      ),
+    ) as Event;
+    const now = Math.floor(Date.now() / 1000);
+    for (const createdAt of [event.created_at, seal.created_at]) {
+      expect(createdAt).toBeLessThanOrEqual(now);
+      expect(createdAt).toBeGreaterThanOrEqual(now - 2 * 24 * 60 * 60 - 1);
+    }
+    expect(seal.tags).toEqual([]);
+    expect(verifyEvent(seal)).toBe(true);
   });
 });
 

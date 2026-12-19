@@ -674,9 +674,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "घण्टी पठाइयो · धेरै चाँडो",
   "chat.ring.sent_not_allowed": "घण्टी पठाइयो · अनुमति छैन",
   "chat.attach.send_anyway": "जे भए पनि पठाउनुहोस्",
-  "chat.attach.bitchat_too_big": "यो नपुग्न सक्छ",
-  "chat.attach.bitchat_too_big_body":
-    "{name} bitchat मा हुनुहुन्छ, जसले ठूलो फाइलमा बीचैमा हार मान्छ। लगभग 350 KiB भन्दा कम भरपर्दो हुन्छ। Airhop को सम्पर्कलाई पठाउँदा त्यस्तो सीमा हुँदैन।",
   "chat.attach.bitchat_unopenable": "उनीहरूले यो खोल्न नसक्न सक्छन्",
   "chat.attach.bitchat_unopenable_body":
     "{name} bitchat मा हुनुहुन्छ, जसले तस्बिर र आवाज टिपोट देखाउँछ तर अरू सबैलाई आफूले खोल्न नसक्ने फाइलका रूपमा सूचीबद्ध गर्छ। यो पुग्छ, बस उनीहरूले हेर्न नसक्न सक्छन्।",

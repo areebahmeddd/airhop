@@ -659,9 +659,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "โทรเรียกแล้ว · เร็วเกินไป",
   "chat.ring.sent_not_allowed": "โทรเรียกแล้ว · ไม่ได้รับอนุญาต",
   "chat.attach.send_anyway": "ส่งเลย",
-  "chat.attach.bitchat_too_big": "สิ่งนี้อาจไปไม่ถึง",
-  "chat.attach.bitchat_too_big_body":
-    "{name} ใช้ bitchat ซึ่งจะล้มเลิกกลางคันกับไฟล์ขนาดใหญ่ ต่ำกว่าราว 350 KiB จะเชื่อถือได้ การส่งให้ผู้ติดต่อที่ใช้ Airhop ไม่มีขีดจำกัดแบบนี้",
   "chat.attach.bitchat_unopenable": "พวกเขาอาจเปิดสิ่งนี้ไม่ได้",
   "chat.attach.bitchat_unopenable_body":
     "{name} ใช้ bitchat ซึ่งแสดงรูปภาพและข้อความเสียงได้ แต่จะแสดงอย่างอื่นเป็นไฟล์ที่เปิดไม่ได้ มันจะไปถึง เพียงแต่พวกเขาอาจดูไม่ได้",

@@ -138,6 +138,8 @@ describe("canReactTo", () => {
     expect(canReactTo(row({ text: "cashuBo2FteCJodHRwczovL21pbnQ" }))).toBe(
       false,
     );
+    // An ID from another client whose prefix the reaction grammar refuses.
+    expect(canReactTo(row({ id: "a.b:c-1234" }))).toBe(false);
   });
 });
 

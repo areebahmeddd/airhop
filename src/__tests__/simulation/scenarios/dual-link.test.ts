@@ -21,6 +21,7 @@ jest.mock("@bridge/NativeAirhopWiFi", () => {
 });
 
 import { base64ToBytes, bytesToBase64 } from "@core/encoding/base64";
+import { fragmentPacket } from "@core/mesh/routing/fragment-manager";
 import {
   decodePacket,
   encodePacket,
@@ -202,6 +203,74 @@ test("DL02 a duplicate direct announce binds the link it arrives on, if it verif
   );
   s.check(
     "a duplicate that does not verify binds nothing",
+    links.peerOf("link3:alice") === undefined,
+    `${String(links.peerOf("link3:alice"))}`,
+  );
+  s.expectNone("process health", noCrashes([alice, bob]));
+  s.assert(true);
+});
+
+test("DL03 a duplicate announce cut into fragments binds its link too", async () => {
+  // A greeting is cut for each link it goes down, so a neighbor whose second
+  // link is a narrow notification sends its announce there as a stream of
+  // its own. Rebuilt after the whole copy came over the first link, it is a
+  // duplicate, and binds its link as a duplicate whole announce does: only
+  // when it verifies, and only when the whole stream came over that link.
+  const s = (scenario = new Scenario({
+    id: "DL03",
+    title: "a second link is bound by a fragmented duplicate announce",
+    seed: 603,
+  }));
+  const radio = new RadioFabric(s.world);
+  const [alice, bob] = ["alice", "bob"].map((id, i) =>
+    SimDevice.create(s.world, {
+      id,
+      platform: "android",
+      seedByte: 31 + i * 13,
+    }),
+  );
+  for (const d of [alice, bob]) radio.add(d);
+  s.track(alice, bob);
+  let announce: string | null = null;
+  radio.tapWrites((from, _linkID, dataBase64) => {
+    const packet = decodePacket(base64ToBytes(dataBase64));
+    if (from !== alice.id || packet?.type !== PacketType.ANNOUNCE) return;
+    if (packet.ttl === 7) announce = dataBase64;
+  });
+  for (const d of [alice, bob]) d.launch();
+  s.check(
+    "bob holds alice as a direct peer",
+    await waitFor(s.world, () => bob.peers().includes(alice.peerID), 30_000),
+  );
+  const heard = decodePacket(base64ToBytes(announce ?? ""));
+  if (heard === null) throw new Error("no direct announce from alice captured");
+
+  type Links = { peerOf: (linkID: string) => string | undefined };
+  const links = (bob.mesh as unknown as { links: Links }).links;
+  const cut = (packet: typeof heard): string[] =>
+    fragmentPacket(
+      packet,
+      { peerID: alice.peerID },
+      encodePacket(packet),
+      120,
+    ).map((f) => bytesToBase64(encodePacket(f)));
+  const forged = { ...heard, signature: new Uint8Array(64) };
+  delete forged.wirePayload;
+  const native = bob.native as AndroidBleModule;
+  native.simulatePeerConnect("link2:alice");
+  native.simulatePeerConnect("link3:alice");
+  await advanceFor(s.world, 50);
+  for (const f of cut(forged)) bob.native.fabricDeliver("link3:alice", f);
+  for (const f of cut(heard)) bob.native.fabricDeliver("link2:alice", f);
+  await advanceFor(s.world, 200);
+
+  s.check(
+    "the link the fragmented copy came over is bound to alice",
+    links.peerOf("link2:alice") === alice.peerID,
+    `${String(links.peerOf("link2:alice"))}`,
+  );
+  s.check(
+    "a fragmented copy that does not verify binds nothing",
     links.peerOf("link3:alice") === undefined,
     `${String(links.peerOf("link3:alice"))}`,
   );

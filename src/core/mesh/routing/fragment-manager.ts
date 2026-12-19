@@ -1,5 +1,5 @@
 // Fragment manager: split a packet too large for one BLE frame into frames that
-// fit, and reassemble them on the far side.
+// fit the links it goes down, and reassemble them on the far side.
 //
 // Wire-compatible with bitchat's fragmentation.
 //
@@ -8,7 +8,7 @@
 //   [2 bytes: fragment index (u16 BE, 0-based)]
 //   [2 bytes: total fragment count (u16 BE)]
 //   [1 byte:  original packet type]
-//   [rest:    fragment data (up to FRAG_DATA_SIZE bytes)]
+//   [rest:    fragment data (fragmentDataSize of the frame budget)]
 //
 // The "original packet" carried in fragment data is the full 96+ byte wire
 // encoding of the original packet (as returned by encodePacket).
@@ -24,8 +24,9 @@ import {
 } from "../wire/packet-codec";
 import { maxPayloadBytes } from "../wire/payload-limits";
 
-// The Bluetooth ceiling on a single ATT attribute value, and therefore on every
-// frame we hand the radio.
+// The Bluetooth ceiling on a single ATT attribute value, and so on every frame
+// this node originates or cuts. A link can carry less: a notification is held
+// to the MTU its central negotiated (LinkRegistry.maxFrame).
 //
 // This has to be a FRAME budget, not a payload budget. Spent as the latter, 469
 // payload bytes plus a 16-byte header, an 8-byte senderID and a 64-byte
@@ -45,18 +46,81 @@ const FRAG_HEADER_LEN = 13; // 8 + 2 + 2 + 1
 //    8  senderID
 //    8  recipientID, present on a DM fragment (a public one omits it)
 //   13  the fragment header above
+//    3  compression: the encoder compresses a payload that shrinks by as
+//       little as one byte, then adds a 4-byte original-size field
 // Fragments are deliberately unsigned, so no 64-byte signature: authenticity is
 // carried by the inner packet, checked after reassembly (verified when signed,
 // authenticated by its Noise session when a DM). bitchat does the same, and
 // neither side's fragment path inspects one.
-const FRAME_OVERHEAD = 16 + 8 + 8 + FRAG_HEADER_LEN; // 45
+const FRAME_OVERHEAD = 16 + 8 + 8 + FRAG_HEADER_LEN + 3; // 48
 
-// Maximum data bytes per fragment, derived so the encoded frame lands exactly on
-// the budget. bitchat computes 469 from the same budget with a smaller header
-// (and cuts a larger link's limit less 43 instead); being a couple of bytes
-// under it costs nothing, because the chunk size is a sender-side choice that
-// the receiver never has to agree with.
-export const FRAG_DATA_SIZE = MAX_BLE_FRAME - FRAME_OVERHEAD; // 467 bytes
+// The least data a fragment other than the last may carry. Receivers refuse
+// smaller (see decodeFragmentPayload), so no sender here cuts one smaller.
+// Refusing smaller bounds a slot's entries by its byte budget over 64, where
+// empty or tiny fragments would pack up to 10,000 map entries into almost no
+// bytes, across every slot.
+const MIN_NONFINAL_FRAGMENT_BYTES = 64;
+
+// The smallest link that can carry a fragment at all. A link below it takes
+// only packets that fit it whole, and is left out when a send picks its
+// fragment size, so one narrow neighbor cannot shrink everyone's fragments to
+// nothing.
+export const MIN_FRAGMENT_FRAME = FRAME_OVERHEAD + MIN_NONFINAL_FRAGMENT_BYTES;
+
+// The narrowest link a packet `length` bytes long can reach: whole when it is
+// shorter than the smallest fragment frame, otherwise cut into fragments.
+export function packetFloor(length: number): number {
+  return Math.min(length, MIN_FRAGMENT_FRAME);
+}
+
+// The narrowest link a fragment `length` bytes long may go down: the frame it
+// fills, and never below the smallest fragment frame. A fragment is never cut
+// again, and a short last one would otherwise reach a link too narrow for the
+// rest of its stream and open an assembly there that can never finish.
+export function fragmentFloor(length: number): number {
+  return Math.max(length, MIN_FRAGMENT_FRAME);
+}
+
+// The most fragments one stream may have: receivers drop a header claiming
+// more, Airhop's and bitchat's alike, so a send that would need more is
+// refused before its first fragment goes.
+export const MAX_FRAGMENTS = 10_000;
+
+// Data bytes per fragment for a frame budget, sized so the encoded frame lands
+// on the budget. Never above MAX_BLE_FRAME's share, whatever the link claims.
+// bitchat cuts 469 for a 512-byte budget with its smaller v1 header; the chunk
+// size is a sender-side choice that the receiver never has to agree with.
+export function fragmentDataSize(frame: number): number {
+  return Math.min(frame, MAX_BLE_FRAME) - FRAME_OVERHEAD;
+}
+
+// Data bytes per fragment at the full frame, which is what a link that reports
+// no limit takes.
+/** @public The wire vectors and fragment tests size their packets by it. */
+export const FRAG_DATA_SIZE = fragmentDataSize(MAX_BLE_FRAME); // 464 bytes
+
+// Whether a packet `length` bytes long can be sent as fragments sized for
+// `frame`: the frame holds a fragment, and the count is within MAX_FRAGMENTS.
+export function canFragment(length: number, frame: number): boolean {
+  return (
+    frame >= MIN_FRAGMENT_FRAME &&
+    Math.ceil(length / fragmentDataSize(frame)) <= MAX_FRAGMENTS
+  );
+}
+
+// The narrowest frame that carries a packet `length` bytes long in at most
+// `count` fragments (and never more than MAX_FRAGMENTS), and never below
+// MIN_FRAGMENT_FRAME. Past MAX_BLE_FRAME, no frame can.
+export function smallestFragmentFrame(
+  length: number,
+  count: number = MAX_FRAGMENTS,
+): number {
+  const fragments = Math.max(1, Math.min(count, MAX_FRAGMENTS));
+  return Math.max(
+    MIN_FRAGMENT_FRAME,
+    FRAME_OVERHEAD + Math.ceil(length / fragments),
+  );
+}
 
 // Max simultaneous reassembly slots, bitchat's.
 const MAX_CONCURRENT = 128;
@@ -70,17 +134,10 @@ const MAX_CONCURRENT = 128;
 // cancel genuine transfers.
 const MAX_TOTAL_BYTES = 8 * 1024 * 1024;
 
-// The least data a fragment other than the last may carry. No sender cuts one
-// smaller: bitchat never goes under 64 bytes, and Airhop's are
-// FRAG_DATA_SIZE. Refusing smaller bounds a slot's entries by its byte budget
-// over 64, where empty or tiny fragments would pack up to 10,000 map entries
-// into almost no bytes, across every slot.
-const MIN_NONFINAL_FRAGMENT_BYTES = 64;
-
 // How long a partial assembly may sit SILENT before it is dropped. Measured
 // from the last fragment that arrived, not from the first.
 //
-// That distinction is the whole point. A 512 KiB photo is about 1,120
+// That distinction is the whole point. A 512 KiB file is about 1,130
 // fragments, and the sender paces them 25 ms apart to one peer and 30 ms to
 // the room, so it cannot arrive in under ~28 seconds; a 1 MiB file takes about
 // 56 seconds at the shorter spacing. A timeout on total duration
@@ -89,10 +146,11 @@ const MIN_NONFINAL_FRAGMENT_BYTES = 64;
 // file silently. Idle time is the thing that actually means the sender is
 // gone.
 const TIMEOUT_MS = 30_000;
-// And a cap on the whole, far past the slowest real transfer (the 1 MiB file's
-// minute), so a sender trickling one fragment every half-minute cannot hold a
-// slot and its bytes for good.
-const MAX_LIFETIME_MS = 5 * 60_000;
+// And a cap on the whole, so a sender trickling one fragment every half-minute
+// cannot hold a slot and its bytes for good. A full-frame 1 MiB file takes
+// about a minute; one cut for a narrow link takes several times that, so
+// senders hold a paced Bluetooth send well inside this (file-transfer-service).
+export const MAX_ASSEMBLY_LIFETIME_MS = 5 * 60_000;
 
 // Everything a frame carries besides its payload: the v2 header, sender and
 // recipient, the widest route (255 hops), the compressed-size field, the
@@ -137,6 +195,10 @@ export interface FragmentProgress {
   received: number; // fragments received so far
   total: number; // fragments expected
   receivedBytes: number; // data bytes received so far
+  // Data bytes in the largest fragment so far. Every fragment but the last is
+  // cut to one size, which the sender chose for its narrowest link, so this
+  // times `total` estimates the whole within one fragment.
+  chunkBytes: number;
 }
 export type FragmentProgressCallback = (info: FragmentProgress) => void;
 
@@ -145,29 +207,32 @@ export interface FragmentIdentity {
   peerID: string; // 16 hex chars = 8 bytes
 }
 
-// Split `packet` (must be too large to fit in one BLE frame) into fragment
-// packets ready to hand to the FloodRouter. `data` is the packet's encoding,
-// passed by a caller that already has it so a large file is not compressed
-// twice.
+// Split `packet` into fragment packets of at most `frame` bytes each, ready to
+// hand to the FloodRouter. The packet must be too large for that frame, and
+// canFragment must hold for it. `data` is the packet's encoding, passed by a
+// caller that already has it so a large file is not compressed twice.
 export function fragmentPacket(
   packet: Packet,
   identity: FragmentIdentity,
   data: Uint8Array = encodePacket(packet),
+  frame: number = MAX_BLE_FRAME,
 ): Packet[] {
-  if (data.length <= MAX_BLE_FRAME) {
+  if (data.length <= Math.min(frame, MAX_BLE_FRAME)) {
     throw new Error("fragmentPacket called on packet that fits in one frame");
   }
+  if (!canFragment(data.length, frame)) {
+    throw new Error("Fragment: packet too large for this frame budget");
+  }
 
-  const total = Math.ceil(data.length / FRAG_DATA_SIZE);
-  if (total > 0xffff) throw new Error("Fragment: packet too large to fragment");
-
+  const chunkSize = fragmentDataSize(frame);
+  const total = Math.ceil(data.length / chunkSize);
   const streamID = crypto.getRandomValues(new Uint8Array(8));
   const senderIDBytes = hexToBytes(identity.peerID);
   const fragments: Packet[] = [];
 
   for (let i = 0; i < total; i++) {
     // A view: buildFragmentPayload copies it.
-    const chunk = data.subarray(i * FRAG_DATA_SIZE, (i + 1) * FRAG_DATA_SIZE);
+    const chunk = data.subarray(i * chunkSize, (i + 1) * chunkSize);
     const payload = buildFragmentPayload(
       streamID,
       i,
@@ -244,7 +309,7 @@ export function decodeFragmentPayload(
   const index = view.getUint16(8, false);
   const total = view.getUint16(10, false);
 
-  if (total === 0 || total > 10_000 || index >= total) return null;
+  if (total === 0 || total > MAX_FRAGMENTS || index >= total) return null;
   // A fragment of a fragment is refused, as bitchat refuses it: no
   // conformant sender cuts one again, and nesting is how a stream would hide
   // its real type from the per-type checks above it.
@@ -284,7 +349,10 @@ interface Assembly {
   startedAt: number;
   origin: string | null;
   allRSR: boolean;
+  // The least TTL any fragment arrived with. See receive.
+  minTTL: number;
   byteCount: number;
+  chunkBytes: number;
 }
 
 export class FragmentManager {
@@ -296,8 +364,14 @@ export class FragmentManager {
 
   // Process a received fragment packet. Calls `onComplete` with the
   // reassembled inner Packet when the last fragment arrives.
-  // `fromSenderID` is the 8-byte senderID from the outer fragment packet, and
-  // `origin` is an opaque name for where this fragment came from (a link).
+  // `fromSenderID` is the 8-byte senderID from the outer fragment packet,
+  // `origin` is an opaque name for where this fragment came from (a link), and
+  // `ttl` is the outer fragment's TTL.
+  //
+  // The packet is handed on with the least TTL its fragments arrived with,
+  // since relays spend the fragments' TTL, never the inner packet's: a
+  // neighbor's own announce rebuilt from fragments a third peer relayed must
+  // read as relayed, not as theirs, or it binds the link to the wrong peer.
   receive(
     fromSenderID: Uint8Array,
     payload: Uint8Array,
@@ -305,6 +379,7 @@ export class FragmentManager {
     onProgress?: FragmentProgressCallback,
     origin?: string,
     isRSR = false,
+    ttl = Number.POSITIVE_INFINITY,
   ): void {
     const header = decodeFragmentPayload(payload);
     if (header === null) return;
@@ -317,7 +392,7 @@ export class FragmentManager {
     // a fragment that is about to be rejected anyway is still a one-packet
     // eviction primitive against a full table.
     //
-    // One fragment reaches this size despite the 512-byte frame budget because
+    // One fragment reaches this size despite the frame budget because
     // the outer packet may be DEFLATE-compressed and the decoder inflates up to
     // the sender-declared size: ~25 bytes on the wire, megabytes after.
     if (header.data.length > maxAssemblyBytes(header.originalType)) return;
@@ -341,7 +416,9 @@ export class FragmentManager {
         startedAt: now,
         origin: origin ?? null,
         allRSR: true,
+        minTTL: ttl,
         byteCount: 0,
+        chunkBytes: 0,
       };
       this.assemblies.set(key, asm);
     } else if (
@@ -372,9 +449,11 @@ export class FragmentManager {
 
     asm.fragments.set(header.index, header.data);
     asm.byteCount += header.data.length;
+    asm.chunkBytes = Math.max(asm.chunkBytes, header.data.length);
     this.totalBytes += header.data.length;
     if (asm.origin !== origin) asm.origin = null;
     if (!isRSR) asm.allRSR = false;
+    asm.minTTL = Math.min(asm.minTTL, ttl);
     // Progress keeps the assembly alive: a transfer that is still arriving is
     // not a stale one, however long it has been running.
     asm.updatedAt = Date.now();
@@ -389,6 +468,7 @@ export class FragmentManager {
       received: asm.fragments.size,
       total: asm.total,
       receivedBytes: asm.byteCount,
+      chunkBytes: asm.chunkBytes,
     });
 
     if (asm.fragments.size === asm.total) {
@@ -404,6 +484,7 @@ export class FragmentManager {
       // The type every fragment claimed is what sized the assembly, so a packet
       // that turns out to be something else is refused.
       if (packet !== null && packet.type === asm.originalType) {
+        packet.ttl = Math.min(packet.ttl, asm.minTTL);
         onComplete(packet, {
           startedAt: asm.startedAt,
           origin: asm.origin,
@@ -442,7 +523,7 @@ export class FragmentManager {
     for (const [key, asm] of this.assemblies) {
       if (
         asm.updatedAt < now - TIMEOUT_MS ||
-        asm.startedAt < now - MAX_LIFETIME_MS
+        asm.startedAt < now - MAX_ASSEMBLY_LIFETIME_MS
       ) {
         this.drop(key);
       }

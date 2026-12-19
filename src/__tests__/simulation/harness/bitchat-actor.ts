@@ -92,11 +92,9 @@ const FRAG_HEADER_LEN = 13;
 const FRAG_MAX_TOTAL = 10_000;
 const FRAG_MAX_CONCURRENT = 128;
 
-// Counted from the FIRST fragment of a stream, not the last, because bitchat
-// stamps a stream's start once and never refreshes it. Airhop's own
-// reassembler times out on idle instead, which is the better policy and
-// precisely why this has to be modeled here: Airhop's behavior cannot stand in
-// for bitchat's.
+// Counted from the stream's last new fragment, as bitchat's
+// BLEFragmentAssemblyBuffer counts it, so a transfer still arriving stays
+// alive however long it runs.
 const FRAG_LIFETIME_MS = 30_000;
 
 // bitchat's courier lifetime plus one hour of clock-skew slack.
@@ -237,19 +235,15 @@ export class BitchatActor implements RadioNode {
   // Signing keys learned from verified announces, which is the only thing that
   // binds a peerID to an identity.
   private readonly peerKeys = new Map<string, Uint8Array>();
-  // In-progress fragment reassembly, keyed by sender and stream. Modeled on
-  // bitchat's assembler, including the detail that matters most:
-  // `startedAtMs` is stamped once and never refreshed, so the window is
-  // measured from the first fragment rather than the last. That is bitchat's
-  // real behavior, and the reason a large Airhop transfer can be dropped on
-  // arrival however well the radio is doing.
+  // In-progress fragment reassembly, keyed by sender and stream, modeled on
+  // bitchat's assembler.
   private readonly assemblies = new Map<
     string,
     {
       chunks: Map<number, Uint8Array>;
       total: number;
       innerType: number;
-      startedAtMs: number;
+      lastFragmentAtMs: number;
     }
   >();
   private announceTimer: ReturnType<typeof setInterval> | null = null;
@@ -814,10 +808,11 @@ export class BitchatActor implements RadioNode {
         chunks: new Map(),
         total,
         innerType: p[12],
-        startedAtMs: this.world.now,
+        lastFragmentAtMs: this.world.now,
       };
       this.assemblies.set(key, entry);
     }
+    if (!entry.chunks.has(index)) entry.lastFragmentAtMs = this.world.now;
     entry.chunks.set(index, p.subarray(FRAG_HEADER_LEN));
     if (entry.chunks.size < entry.total) return;
 
@@ -843,16 +838,15 @@ export class BitchatActor implements RadioNode {
     if (inner.type === PacketType.FILE_TRANSFER) this.onFileTransfer(inner);
   }
 
-  // Drop any stream that has been open longer than the window. Measured from the
-  // first fragment, per the comment on `assemblies`.
+  // Drop any stream that has taken no new fragment for the window.
   private expireStaleAssemblies(): void {
     for (const [key, entry] of this.assemblies) {
-      if (this.world.now - entry.startedAtMs <= FRAG_LIFETIME_MS) continue;
+      if (this.world.now - entry.lastFragmentAtMs <= FRAG_LIFETIME_MS) continue;
       this.assemblies.delete(key);
       this.seen.expiredAssemblies++;
       this.world.say(
         "BITCHAT_ASSEMBLY_EXPIRED",
-        `${this.id} gave up on a stream after ${String(FRAG_LIFETIME_MS / 1000)}s with ${String(entry.chunks.size)}/${String(entry.total)} fragments`,
+        `${this.id} gave up on a stream idle ${String(FRAG_LIFETIME_MS / 1000)}s with ${String(entry.chunks.size)}/${String(entry.total)} fragments`,
       );
     }
   }

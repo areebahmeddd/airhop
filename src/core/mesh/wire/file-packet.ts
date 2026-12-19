@@ -19,19 +19,10 @@ export const MAX_FILE_BYTES = 1 * 1024 * 1024;
 export const MAX_VOICE_BYTES = 512 * 1024;
 export const MAX_IMAGE_BYTES = 512 * 1024;
 
-// What the resizer fits a photo to, under the 512 KiB photo budget above. The
-// two differ because of a receiver-side limit in bitchat.
-//
-// bitchat expires a half-built assembly 30 seconds after the FIRST fragment
-// arrives, not 30 seconds after the last: it stamps an assembly once and never
-// refreshes the stamp. At the fragment spacing both clients use, 25 ms to one
-// peer and 30 ms to the room, 512 KiB is around 1,120 frames: 28.1 s in a DM
-// and 33.7 s in the room, so a photo at the budget misses the window in the
-// room and lands in a DM only if the link never makes us retry a single frame.
-// 256 KiB is 14.0 s and 16.9 s, which leaves room for the backoff a busy link
-// forces. bitchat's own photos are 45 KB at a 448px edge, so this stays
-// generous by comparison, and Airhop-to-Airhop is unaffected either way: our
-// own reassembly times out on idle, not on total duration.
+// What the resizer fits a photo to: half the 512 KiB photo budget above, for
+// half the airtime (14.1 s to one peer and 17.0 s to the room at a full frame,
+// longer on a narrow link). bitchat's own photos are 45 KB at a 448 px edge,
+// so this stays generous by comparison.
 export const MAX_SENT_IMAGE_BYTES = 256 * 1024;
 
 // Longest video the camera will record, in seconds. A recording is shrunk
@@ -45,17 +36,6 @@ export const MAX_VIDEO_SECONDS = 15;
 // stream are fitted to. A video for the Bluetooth room, or for a DM to anyone
 // not known to run Airhop, is shrunk under it.
 export const MAX_BITCHAT_VIDEO_BYTES = 100 * 1024;
-
-// The largest transfer that reliably completes inside bitchat's 30-second
-// assembly window, with room for the retries a busy link forces. At the 25 ms
-// (one peer) and 30 ms (the room) fragment spacing both clients use, and 467
-// data bytes per frame, this is 19.2 s and 23.0 s.
-//
-// Not a cap: Airhop-to-Airhop happily carries the full MAX_FILE_BYTES, because
-// our own reassembly times out on idle rather than on total duration. It is the
-// line past which sending to a BITCHAT peer is worth warning about, since above
-// it the file is dropped on arrival and we would otherwise show a sent tick.
-export const MAX_BITCHAT_TRANSFER_BYTES = 350 * 1024;
 
 // Worst-case reassembled frame: the 1 MiB payload plus the TLV metadata (max
 // fileName + mimeType) and the binary packet envelope. Matches bitchat's, so
@@ -237,9 +217,8 @@ const BITCHAT_ALLOWED_MIME = new Set([
   "image/webp",
   "audio/mp4",
   "audio/m4a",
-  // Receive-side leniency, not something we send: Android recorders and older
-  // Airhop builds label AAC-in-MP4 this way. bitchat would reject it, so we
-  // send the canonical audio/mp4 (see resolveMimeType) and accept both.
+  // Android recorders label AAC-in-MP4 this way. Airhop's own voice notes go
+  // as audio/mp4, bitchat's name for it.
   "audio/x-m4a",
   "audio/aac",
   "audio/mpeg",

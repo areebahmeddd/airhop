@@ -17,7 +17,7 @@ const MAX_DEFLATE_RATIO = 1032;
 // encoder, like this one, leaves those uncompressed.
 const MAX_MEDIA_DEFLATE_RATIO = 32;
 
-const FRAGMENT_BYTES = 1_280; // 13 B header + a 467 B chunk
+const FRAGMENT_BYTES = 1_280; // 13 B header + a 464 B chunk
 const CONTROL_BYTES = 4 * 1024; // announce, board post, prekeys: under ~750 B
 const REQUEST_SYNC_BYTES = 8 * 1024; // a 400 B filter plus TLVs
 const ENVELOPE_BYTES = 64 * 1024; // 16 KiB courier or carrier body plus TLVs

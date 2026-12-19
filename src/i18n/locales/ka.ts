@@ -700,9 +700,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "ზარი გაიგზავნა · ძალიან ადრე",
   "chat.ring.sent_not_allowed": "ზარი გაიგზავნა · არ არის დაშვებული",
   "chat.attach.send_anyway": "მაინც გაგზავნა",
-  "chat.attach.bitchat_too_big": "ეს შეიძლება ვერ მივიდეს",
-  "chat.attach.bitchat_too_big_body":
-    "{name} bitchat-ზეა, რომელიც დიდ ფაილს შუა გზაზე ანებებს თავს. დაახლოებით 350 KiB-ზე ნაკლები საიმედოა. Airhop-ის კონტაქტისთვის გაგზავნას ასეთი ზღვარი არ აქვს.",
   "chat.attach.bitchat_unopenable": "მან შეიძლება ეს ვერ გახსნას",
   "chat.attach.bitchat_unopenable_body":
     "{name} bitchat-ზეა, რომელიც ფოტოებსა და ხმოვან ჩანაწერებს აჩვენებს, დანარჩენ ყველაფერს კი ისეთ ფაილად ასახელებს, რომელსაც ვერ ხსნის. მივა, უბრალოდ შეიძლება ვერ ნახოს.",

@@ -705,9 +705,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "Kengele imepigwa · mapema mno",
   "chat.ring.sent_not_allowed": "Kengele imepigwa · hairuhusiwi",
   "chat.attach.send_anyway": "Tuma hata hivyo",
-  "chat.attach.bitchat_too_big": "Hii huenda isifike",
-  "chat.attach.bitchat_too_big_body":
-    "{name} yupo kwenye bitchat, ambayo hukata tamaa katikati ya faili kubwa. Chini ya takribani 350 KiB hutegemewa. Kuituma kwa anwani ya Airhop hakuna kikomo cha aina hiyo.",
   "chat.attach.bitchat_unopenable": "Huenda wasiweze kuifungua hii",
   "chat.attach.bitchat_unopenable_body":
     "{name} yupo kwenye bitchat, ambayo huonyesha picha na noti za sauti lakini huorodhesha kila kitu kingine kama faili isiyoweza kuifungua. Itafika, ila huenda wasiweze kuiona.",

@@ -61,6 +61,7 @@ import {
 import {
   LinkRegistry,
   TRANSPORT_KINDS,
+  type BluetoothScope,
   type Link,
   type TransportKind,
 } from "@core/mesh/links/link-registry";
@@ -106,10 +107,13 @@ import {
 } from "@core/mesh/rooms/group-protocol";
 import { FloodRouter } from "@core/mesh/routing/flood-router";
 import {
-  FRAG_DATA_SIZE,
+  canFragment,
+  fragmentFloor,
   FragmentManager,
   fragmentPacket,
   MAX_BLE_FRAME,
+  MIN_FRAGMENT_FRAME,
+  packetFloor,
   type AssemblyInfo,
   type FragmentProgress,
 } from "@core/mesh/routing/fragment-manager";
@@ -268,6 +272,7 @@ import {
   giftWrapSince,
   unwrapDm,
   wrapDm,
+  wrapPlainDm,
   type DecryptedDm,
 } from "@core/nostr/gift-wrap";
 import { NostrClient } from "@core/nostr/nostr-client";
@@ -830,6 +835,9 @@ export class MeshService {
   // Bluetooth links whose disconnect was just handled, and when. See
   // LATE_FRAME_MS.
   private readonly bleClosedAt = new Map<string, number>();
+  // Bluetooth links too narrow at link-up for our greeting (greetLink), and the
+  // frame it needs. Greeted again once linkMaxFrameChanged raises one to it.
+  private readonly ungreeted = new Map<string, number>();
   // In-progress Noise XX handshakes keyed by remote peerID.
   private readonly pendingHandshakes = new Map<string, PendingHandshake>();
   private readonly handshakeLimiter = new HandshakeRateLimiter();
@@ -873,12 +881,14 @@ export class MeshService {
     { session: NoiseSession; key: Uint8Array }
   >();
   // A 0x22 from a bitchat peer that outran its session's proof, held for the
-  // same reason, and the sessions ours has gone out under.
+  // same reason, the sessions ours has gone out under, and those ours went
+  // under as an answer to theirs (sendNostrRouteExchange).
   private readonly earlyRouteExchanges = new Map<
     string,
     { session: NoiseSession; body: Uint8Array }
   >();
   private readonly routeExchangeSentUnder = new WeakSet<NoiseSession>();
+  private readonly routeExchangeAnsweredUnder = new WeakSet<NoiseSession>();
   // The npub each peer's proven session named this process (applyNostrKey).
   // Unlike the registry's, never one a card supplied, so it can vouch.
   private readonly npubNamedInSession = new Map<string, string>();
@@ -1119,23 +1129,13 @@ export class MeshService {
     // Resolves to whether at least one link took the packet. Callers that do not
     // care (most of them) can ignore it; the fragment pacer cannot, because a
     // refused write it does not retry is a file the far side can never finish.
-    const broadcastFn = async (packet: Packet): Promise<boolean> => {
+    const broadcastFn = (packet: Packet, frame?: number): Promise<boolean> => {
       this.floodRouter.originate(packet);
       // Our own broadcasts are gossipable too: a peer who arrives later should
       // be able to catch up on messages we originated, not just relayed ones.
       this.gossip.track(packet);
-      const raw = encodePacket(packet);
       // Every neighbor, every radio.
-      if (raw.length <= MAX_BLE_FRAME) {
-        return this.links.broadcast(bytesToBase64(raw));
-      }
-      const b64 = bytesToBase64(raw);
-      const [wifi, lan, ble] = await Promise.all([
-        this.links.broadcast(b64, { kind: "wifi" }),
-        this.links.broadcast(b64, { kind: "lan" }),
-        this.writeFragments(packet, raw),
-      ]);
-      return wifi || lan || ble;
+      return this.broadcastEverywhere(packet, encodePacket(packet), { frame });
     };
     this.broadcastPacket = broadcastFn;
 
@@ -1154,19 +1154,10 @@ export class MeshService {
       const link = this.links.linkFor(recipientPeerID);
       if (link !== undefined) {
         if (link.kind === "ble") this.floodRouter.originate(packet);
-        const raw = encodePacket(packet);
-        if (link.kind === "ble" && raw.length > MAX_BLE_FRAME) {
-          return this.writeFragments(packet, raw, link.id);
-        }
-        return this.links
-          .send(link.id, bytesToBase64(raw), writeTtlMs(packet.type))
-          .then(
-            () => true,
-            () => {
-              if (link.kind === "wifi") this.onLinkGone(link.id);
-              return false;
-            },
-          );
+        return this.sendPacketOnLink(link.id, packet).then((sent) => {
+          if (!sent && link.kind === "wifi") this.onLinkGone(link.id);
+          return sent;
+        });
       }
       // No direct link: flood the recipient-addressed, TTL-bounded packet over
       // the mesh so an intermediate node relays it to the recipient. This is
@@ -1213,8 +1204,14 @@ export class MeshService {
         return link === undefined || link.kind === "ble";
       },
       // A DM rides only a link held to its recipient (it is never flooded), so
-      // without one a refused fragment has nowhere to go.
-      (recipientPeerID) => this.links.linkFor(recipientPeerID) !== undefined,
+      // without one, or with only links too narrow for the fragment, a refused
+      // fragment has nowhere to go. The roomiest link is the one linkFor gives.
+      (recipientPeerID, frameLength) => {
+        const link = this.links.linkFor(recipientPeerID);
+        return (
+          link !== undefined && this.links.maxFrame(link.id) >= frameLength
+        );
+      },
       () => this.links.degree(),
       // A file arrived in their thread, which may be the DM that lets them
       // learn our Nostr key (sendNostrKey).
@@ -1223,19 +1220,40 @@ export class MeshService {
         this.sendReceipt(senderPeerID, DmPayloadType.DELIVERED, messageID);
       },
       // The Bluetooth queues a fragment just joined: a DM's one link, or the
-      // first link of each neighbor a channel file fans out to.
-      (recipientPeerID, isDM) => {
+      // first link of each neighbor a channel file fans out to at its frame.
+      (recipientPeerID, isDM, frame) => {
         const ids = isDM
           ? [this.links.linkFor(recipientPeerID)].flatMap((l) =>
               l?.kind === "ble" ? [l.id] : [],
             )
-          : this.links.fanoutLinks({ kind: "ble" });
+          : this.links.fanoutLinks({ kind: "ble", frame });
         return ids.map((linkID) => ({
           linkID,
           depth: this.links.queueDepth(linkID),
         }));
       },
-      () => this.links.fanoutLinks().length > 0,
+      (frameLength) =>
+        this.links.fanoutLinks({ frame: frameLength }).length > 0,
+      // The frame a file's fragments are cut to: a DM's link's, or a room's
+      // narrowest Bluetooth neighbor that clears the floor, as
+      // broadcastBluetooth cuts a packet for the narrowest that holds a
+      // fragment. With none, the file goes at the full frame to the Wi-Fi
+      // Aware and LAN neighbors, and is refused only when every neighbor is a
+      // Bluetooth one too narrow.
+      (recipientPeerID, isDM, floor) => {
+        if (!isDM) {
+          const budget = this.links.bluetoothBudget({ frame: floor });
+          if (budget !== undefined) return budget;
+          const ble = this.links.size("ble");
+          return ble > 0 && ble === this.links.size()
+            ? undefined
+            : MAX_BLE_FRAME;
+        }
+        const link = this.links.linkFor(recipientPeerID);
+        return link?.kind === "ble"
+          ? this.links.cutFrame(link.id)
+          : MAX_BLE_FRAME;
+      },
     );
 
     this.router = new MessageRouter(
@@ -1287,7 +1305,7 @@ export class MeshService {
       // A refused write is NOT a disconnect. The link's queue may simply be
       // full, or the GATT server mid-setup, and the link is fine a moment
       // later. Teardown belongs to the disconnect event.
-      void this.links.broadcast(bytesToBase64(encodePacket(packet)), {
+      void this.broadcastEverywhere(packet, encodePacket(packet), {
         everyLink: true,
       });
     };
@@ -1653,42 +1671,31 @@ export class MeshService {
     this.subs = [
       bleEvents.addListener(
         "AirhopBLE.linkConnected",
-        ({ linkID }: { linkID: string; role: string; rssi: number }) => {
+        ({
+          linkID,
+          maxFrame,
+        }: {
+          linkID: string;
+          role: string;
+          rssi: number;
+          maxFrame?: number;
+        }) => {
           this.bleClosedAt.delete(linkID);
-          this.links.open("ble", linkID);
-          // Immediately send our ANNOUNCE to the newly connected peer,
-          // throttling how often a NEW one is minted (0.15 s, gating even
-          // forced announces). The packet ID covers the timestamp, so every
-          // freshly minted announce is a distinct packet every relay floods at
-          // TTL 7, and a room of phones meeting at once would saturate the air.
-          //
-          // The packet is still sent on the new link every time, so a new
-          // neighbor always learns us immediately; only the re-origination is
-          // throttled. Inside the window the SAME bytes go out, so every relay's
-          // deduplicator suppresses the flood instead of amplifying it.
-          this.links
-            .send(
-              linkID,
-              bytesToBase64(encodePacket(this.currentAnnouncePacket())),
-            )
-            .catch(() => {});
-          // Publish our prekey bundle to the new peer so they can seal
-          // forward-secret courier mail to us while we are offline.
-          //
-          // To the NEW LINK only, and reusing the current bundle packet rather
-          // than minting a fresh one. A full-mesh broadcast of a freshly
-          // timestamped packet on every link-up is quadratic in a crowded room
-          // and, because each copy carries a distinct packet ID, no deduplicator
-          // can suppress it: every emission flood-fills the mesh at TTL 7. With
-          // twelve phones meeting at once that is 90% of all airtime before
-          // anyone has said a word. The bundle still reaches the wider mesh,
-          // because the new peer relays it (gossip sync never carries one);
-          // what stops is re-originating it N times per peer.
-          const bundle = this.currentPrekeyBundlePacket();
-          if (bundle !== null) {
-            this.links
-              .send(linkID, bytesToBase64(encodePacket(bundle)))
-              .catch(() => {});
+          this.links.open("ble", linkID, maxFrame);
+          this.greetLink(linkID);
+        },
+      ),
+
+      // The far central's MTU exchange landed after it subscribed, so the
+      // limit linkConnected carried is stale. A link too narrow for our
+      // greeting gets it once the new limit makes room.
+      bleEvents.addListener(
+        "AirhopBLE.linkMaxFrameChanged",
+        ({ linkID, maxFrame }: { linkID: string; maxFrame: number }) => {
+          this.links.setMaxFrame(linkID, maxFrame);
+          const needs = this.ungreeted.get(linkID);
+          if (needs !== undefined && this.links.maxFrame(linkID) >= needs) {
+            this.greetLink(linkID);
           }
         },
       ),
@@ -2041,6 +2048,7 @@ export class MeshService {
     // write instead of a write to every neighbor. We never plan routes
     // ourselves (see core/mesh/routing/source-route.ts for why), but a bitchat
     // peer that has is owed the hop it asked for.
+    const raw = encodePacket(relay);
     const nextHop = nextHopFor(relay, this.identity.peerID);
     if (nextHop !== null) {
       // Skipping the ingress link continues the search rather than ending it:
@@ -2048,7 +2056,15 @@ export class MeshService {
       // packet arrived over the first.
       for (const link of this.links.linksFor(nextHop)) {
         if (link.id === ingressLinkID) continue;
-        void this.sendPacketOnLink(link.id, relay);
+        // A fragment too long for this link tries the peer's next, and one
+        // that fits none of them goes to the flood below.
+        if (
+          relay.type === PacketType.FRAGMENT &&
+          fragmentFloor(raw.length) > this.links.maxFrame(link.id)
+        ) {
+          continue;
+        }
+        void this.sendPacketOnLink(link.id, relay, raw);
         return;
       }
       // Next hop is not reachable from here. Fall through to flooding rather
@@ -2057,52 +2073,99 @@ export class MeshService {
       // other implementations specify.
     }
 
-    const raw = encodePacket(relay);
     if (raw.length <= MAX_BLE_FRAME && isLiveMedia(relay.type)) {
       // Live media goes once per neighbor, on its fastest link, as it leaves
       // its origin. Every other type keeps one copy per transport, a
       // redundancy chat can afford and a stream cannot: a stream started at
       // Wi-Fi's budget would be copied onto every Bluetooth link at many times
       // what Bluetooth carries. A Bluetooth neighbor whose queue is already
-      // crowded is passed by (CROWDED_BLE_QUEUE), so its chat still gets out.
+      // crowded is passed by (CROWDED_BLE_QUEUE), so its chat still gets out,
+      // and so is one too narrow for the frame.
       void this.links.broadcastFastest(bytesToBase64(raw), {
         ttlMs: LIVE_WRITE_TTL_MS,
         exclude: ingressLinkID,
       });
       return;
     }
-    // A fragment is never cut again, whatever its size: bitchat drops a
-    // fragment of a fragment, and a peer whose link negotiated a larger MTU
-    // sends fragments over 512 bytes. It goes whole down every link; a link too
-    // small for it refuses or truncates the write, and the far side's decoder
-    // drops what arrives short.
-    if (raw.length <= MAX_BLE_FRAME || relay.type === PacketType.FRAGMENT) {
-      this.links.relay(bytesToBase64(raw), ingressLinkID);
-      return;
-    }
-    // Arrived whole over Wi-Fi or LAN and too long for a Bluetooth frame: whole
-    // onward where it fits, cut up where it does not, or every Bluetooth
-    // neighbor refuses it and the mesh splits along the radio boundary.
-    const b64 = bytesToBase64(raw);
-    void this.links.broadcast(b64, { kind: "wifi", exclude: ingressLinkID });
-    void this.links.broadcast(b64, { kind: "lan", exclude: ingressLinkID });
-    void this.writeFragments(relay, raw, undefined, ingressLinkID);
+    // Everything else floods, cut up for any Bluetooth link too narrow to take
+    // it whole: uncut, those links would refuse it and the mesh would split
+    // along them.
+    void this.broadcastEverywhere(relay, raw, { exclude: ingressLinkID });
   }
 
-  // One packet down one link, cut into fragments when it would overflow a
-  // Bluetooth frame. Resolves true only when the whole packet went: every
-  // fragment written, or the single write accepted. A link we no longer hold
-  // resolves false, since nothing was handed to anybody.
-  private sendPacketOnLink(linkID: string, packet: Packet): Promise<boolean> {
+  // One packet to every link (or every link but `exclude`'s peer, for a
+  // relay): whole down Wi-Fi Aware and LAN, which carry any length, and sized
+  // for Bluetooth by broadcastBluetooth. Resolves to whether any link took it.
+  private async broadcastEverywhere(
+    packet: Packet,
+    raw: Uint8Array,
+    scope: BluetoothScope = {},
+  ): Promise<boolean> {
+    const b64 = bytesToBase64(raw);
+    const [ble, wifi, lan] = await Promise.all([
+      this.broadcastBluetooth(packet, raw, b64, scope),
+      this.links.broadcast(b64, { ...scope, kind: "wifi" }),
+      this.links.broadcast(b64, { ...scope, kind: "lan" }),
+    ]);
+    return ble || wifi || lan;
+  }
+
+  // Bluetooth's share of a broadcast. Whole when every link able to carry a
+  // fragment delivers the packet whole; otherwise cut once, for the narrowest
+  // of them (LinkRegistry.bluetoothBudget), so one set of fragments fits every
+  // neighbor and every hop beyond. A link too narrow for even a fragment takes
+  // only what fits it whole, rather than shrinking everyone's fragments to
+  // nothing.
+  //
+  // A fragment arriving to be relayed is never cut again (bitchat drops a
+  // fragment of a fragment), so it goes to the links it fits (fragmentFloor).
+  // It can be past 512 bytes: bitchat sizes its fragments to the write limit
+  // of the link they leave on, which iOS reports past it on an MTU of 517.
+  private broadcastBluetooth(
+    packet: Packet,
+    raw: Uint8Array,
+    b64: string,
+    scope: BluetoothScope,
+  ): Promise<boolean> {
+    const options = { ...scope, kind: "ble" as const };
+    if (packet.type === PacketType.FRAGMENT) {
+      return this.links.broadcast(b64, {
+        ...options,
+        frame: Math.max(fragmentFloor(raw.length), scope.frame ?? 0),
+      });
+    }
+    const budget = this.links.bluetoothBudget({
+      ...scope,
+      frame: packetFloor(raw.length),
+    });
+    if (budget === undefined) return Promise.resolve(false);
+    if (raw.length <= budget) return this.links.broadcast(b64, options);
+    // Every fragment held to the links the stream was cut for, so a link that
+    // opens narrower mid-stream, or one that fits only the short last
+    // fragment, starts no assembly it cannot finish.
+    return this.writeFragments(packet, raw, budget, {
+      ...scope,
+      frame: Math.max(budget, scope.frame ?? 0),
+    });
+  }
+
+  // One packet down one link, cut into fragments when it would overflow the
+  // link's Bluetooth frame. Resolves true only when the whole packet went:
+  // every fragment written, or the single write accepted. A link we no longer
+  // hold resolves false, since nothing was handed to anybody, and so does a
+  // fragment too long for the link, which is never cut again.
+  private sendPacketOnLink(
+    linkID: string,
+    packet: Packet,
+    raw: Uint8Array = encodePacket(packet),
+  ): Promise<boolean> {
     const kind = this.links.kindOf(linkID);
     if (kind === undefined) return Promise.resolve(false);
-    const raw = encodePacket(packet);
-    if (
-      kind === "ble" &&
-      raw.length > MAX_BLE_FRAME &&
-      packet.type !== PacketType.FRAGMENT
-    ) {
-      return this.writeFragments(packet, raw, linkID);
+    if (kind === "ble" && packet.type !== PacketType.FRAGMENT) {
+      const frame = this.links.cutFrame(linkID);
+      if (raw.length > frame) {
+        return this.writeFragments(packet, raw, frame, { linkID });
+      }
     }
     return this.links
       .send(linkID, bytesToBase64(raw), writeTtlMs(packet.type))
@@ -2110,6 +2173,44 @@ export class MeshService {
         () => true,
         () => false,
       );
+  }
+
+  // What a new Bluetooth link hears from us first: our announce, then our
+  // prekey bundle.
+  //
+  // The announce is sent on the new link every time, so a new neighbor always
+  // learns us immediately, but how often a NEW one is minted is throttled
+  // (0.15 s, gating even forced announces). The packet ID covers the
+  // timestamp, so every freshly minted announce is a distinct packet every
+  // relay floods at TTL 7, and a room of phones meeting at once would saturate
+  // the air. Inside the window the SAME bytes go out, so every relay's
+  // deduplicator suppresses the flood instead of amplifying it.
+  //
+  // The bundle lets the new peer seal forward-secret courier mail to us while
+  // we are offline. To the NEW LINK only, and reusing the current bundle
+  // packet rather than minting a fresh one. A full-mesh broadcast of a freshly
+  // timestamped packet on every link-up is quadratic in a crowded room and,
+  // because each copy carries a distinct packet ID, no deduplicator can
+  // suppress it: every emission flood-fills the mesh at TTL 7. With twelve
+  // phones meeting at once that is 90% of all airtime before anyone has said a
+  // word. The bundle still reaches the wider mesh, because the new peer relays
+  // it (gossip sync never carries one); what stops is re-originating it N
+  // times per peer.
+  //
+  // A link still too narrow for them, as before its central's MTU exchange
+  // (20 bytes), is remembered with the frame they need, whole or as the
+  // smallest fragment, and greeted when the exchange lands.
+  private greetLink(linkID: string): void {
+    const announce = this.currentAnnouncePacket();
+    const bundle = this.currentPrekeyBundlePacket();
+    let needs = 0;
+    for (const packet of bundle === null ? [announce] : [announce, bundle]) {
+      const raw = encodePacket(packet);
+      needs = Math.max(needs, packetFloor(raw.length));
+      void this.sendPacketOnLink(linkID, packet, raw);
+    }
+    if (this.links.maxFrame(linkID) < needs) this.ungreeted.set(linkID, needs);
+    else this.ungreeted.delete(linkID);
   }
 
   // A link closed on any transport. A peer whose last link this was is no
@@ -2120,6 +2221,7 @@ export class MeshService {
     // Pongs are limited per link, so the entry goes with it; otherwise one
     // stays for every link ever pinged over.
     this.lastPongAtByLink.delete(linkID);
+    this.ungreeted.delete(linkID);
     const peerID = this.links.close(linkID);
     // After the close, so a room file asks about the links left without it.
     this.fileXfer.onLinkGone(linkID);
@@ -2136,38 +2238,37 @@ export class MeshService {
     this.forgetPeerStateSends(peerID);
   }
 
-  // A packet longer than one Bluetooth frame, written as fragments: the radio
-  // truncates or refuses a longer write, so it would never arrive. To one link,
-  // or to every Bluetooth neighbor when none is given, less `excludeLinkID`.
-  // Spaced as file fragments are, since they share the radio's write queue.
-  // Wi-Fi and LAN carry the packet whole.
+  // A packet longer than a Bluetooth frame, written as fragments of at most
+  // `frame` bytes: the radio truncates or refuses a longer write, so it would
+  // never arrive. To one link, or to every Bluetooth neighbor (less the
+  // scope's exclusion), each fragment going to the links it fits. Spaced as
+  // file fragments are, since they share the radio's write queue. Wi-Fi and
+  // LAN carry the packet whole.
   //
   // Fragments name the packet's author, not us, as bitchat's do: the far side
   // keys the assembly and its progress card by that sender, and a relayed or
   // replayed packet is still somebody else's.
   //
   // To one link, the first refused write ends it: the stream can no longer
-  // complete, so the rest would be airtime for nothing.
+  // complete, so the rest would be airtime for nothing. A packet that would
+  // need more fragments than a receiver accepts, or a frame too small to hold
+  // one, is refused before any goes.
   private async writeFragments(
     packet: Packet,
     raw: Uint8Array,
-    linkID?: string,
-    excludeLinkID?: string,
+    frame: number,
+    to: { readonly linkID: string } | BluetoothScope,
   ): Promise<boolean> {
-    if (linkID !== undefined && this.links.kindOf(linkID) === undefined) {
+    if ("linkID" in to && this.links.kindOf(to.linkID) === undefined) {
       return false;
     }
-    // The same fanout the broadcast below makes, so a relay whose only other
-    // Bluetooth link is the ingress peer's second one paces nothing.
-    const anyBluetooth = (): boolean =>
-      this.links.fanoutLinks({ kind: "ble", exclude: excludeLinkID }).length >
-      0;
-    if (linkID === undefined && !anyBluetooth()) return false;
+    if (!canFragment(raw.length, frame)) return false;
     let delivered = true;
     const fragments = fragmentPacket(
       packet,
       { peerID: bytesToHex(packet.senderID) },
       raw,
+      frame,
     );
     for (let i = 0; i < fragments.length; i++) {
       if (i > 0) {
@@ -2176,22 +2277,27 @@ export class MeshService {
         );
       }
       this.floodRouter.originate(fragments[i]);
-      const b64 = bytesToBase64(encodePacket(fragments[i]));
-      if (linkID === undefined) {
-        // Every Bluetooth link gone mid-stream, as on a stop: nobody is left
-        // to finish it.
-        if (!anyBluetooth()) return false;
-        const sent = await this.links.broadcast(b64, {
-          kind: "ble",
-          exclude: excludeLinkID,
-        });
+      const bytes = encodePacket(fragments[i]);
+      const b64 = bytesToBase64(bytes);
+      if (!("linkID" in to)) {
+        // The same fanout the broadcast below makes. Nobody left to take the
+        // fragment, every Bluetooth link gone mid-stream as on a stop, means
+        // nobody can finish it; and a relay whose only other Bluetooth link
+        // is the ingress peer's second one paces nothing.
+        const options = {
+          ...to,
+          kind: "ble" as const,
+          frame: Math.max(fragmentFloor(bytes.length), to.frame ?? 0),
+        };
+        if (this.links.fanoutLinks(options).length === 0) return false;
+        const sent = await this.links.broadcast(b64, options);
         delivered &&= sent;
         continue;
       }
       // Re-checked per fragment: the registry resolves a write to a link that
       // closed mid-stream, which would count a stream cut short as sent.
-      if (this.links.kindOf(linkID) === undefined) return false;
-      const sent = await this.links.send(linkID, b64).then(
+      if (this.links.kindOf(to.linkID) === undefined) return false;
+      const sent = await this.links.send(to.linkID, b64).then(
         () => true,
         () => false,
       );
@@ -2269,6 +2375,7 @@ export class MeshService {
         (progress) => this.onFragmentProgress(progress, packet),
         linkID,
         packet.isRSR === true,
+        packet.ttl,
       );
       return;
     }
@@ -2696,8 +2803,15 @@ export class MeshService {
     // precondition of its handler, and onVoiceFrame relies on that.
     if (!this.mayRelay(inner)) return;
     // The same packet may also arrive whole over another radio, or as a second
-    // fragment stream from another relay.
-    if (!this.floodRouter.admit(inner)) return;
+    // fragment stream from another relay. Or from the same neighbor down its
+    // second link: a greeting is cut for each link it goes down, so a
+    // dual-linked neighbor's announce can arrive as two streams, and the
+    // second binds its link as a duplicate whole announce would. Only a stream
+    // that came wholly over that link says anything about who holds it.
+    if (!this.floodRouter.admit(inner)) {
+      if (info.origin === linkID) this.bindSecondLink(inner, linkID);
+      return;
+    }
     if (inner.isRSR === true) this.gossip.noteReply(inner);
     this.routePacket(inner, linkID);
   }
@@ -2977,7 +3091,7 @@ export class MeshService {
       const peerID = peerIDOfDm(channel);
       return (
         this.registry.get(peerID)?.session !== undefined &&
-        this.links.hasPeer(peerID)
+        this.hasLiveLink(peerID)
       );
     }
     // Public: somebody has to be linked, or the burst is shouted at nobody.
@@ -3025,13 +3139,51 @@ export class MeshService {
       this.unicastFn(peerID, packet);
       return;
     }
-    // A burst packet always fits one frame.
+    void this.sendLiveOnLink(link, packet).catch(() => {
+      if (link.kind === "wifi") this.onLinkGone(link.id);
+    });
+  }
+
+  // Whether a peer's own link can carry a sealed live frame: one that takes
+  // it whole, or at least cut into fragments. A Bluetooth link before its
+  // central's MTU exchange (20 bytes) takes neither.
+  private hasLiveLink(peerID: string): boolean {
+    const link = this.links.linkFor(peerID);
+    return (
+      link !== undefined && this.links.maxFrame(link.id) >= MIN_FRAGMENT_FRAME
+    );
+  }
+
+  // One sealed live frame (a DM or group voice packet, a DM video packet)
+  // down one link, with the live deadline. A Bluetooth link too narrow for it
+  // whole gets it as fragments, as bitchat sends it, written back to back
+  // rather than paced: the native queue already hands writes over one at a
+  // time, and spacing would make every frame late on the links that are
+  // slowest anyway. A full 512-byte link takes it in one write.
+  // Resolves to the link's queue depth after the last write, as links.send
+  // does, and rejects on the first refusal, since the frame cannot complete.
+  private async sendLiveOnLink(link: Link, packet: Packet): Promise<number> {
+    const raw = encodePacket(packet);
     if (link.kind === "ble") this.floodRouter.originate(packet);
-    void this.links
-      .send(link.id, bytesToBase64(encodePacket(packet)), LIVE_WRITE_TTL_MS)
-      .catch(() => {
-        if (link.kind === "wifi") this.onLinkGone(link.id);
-      });
+    const frame =
+      link.kind === "ble"
+        ? this.links.cutFrame(link.id)
+        : Number.POSITIVE_INFINITY;
+    if (raw.length <= frame) {
+      return this.links.send(link.id, bytesToBase64(raw), LIVE_WRITE_TTL_MS);
+    }
+    if (!canFragment(raw.length, frame)) throw new Error("FRAME_TOO_LARGE");
+    const author = { peerID: bytesToHex(packet.senderID) };
+    let queued = 0;
+    for (const fragment of fragmentPacket(packet, author, raw, frame)) {
+      this.floodRouter.originate(fragment);
+      queued = await this.links.send(
+        link.id,
+        bytesToBase64(encodePacket(fragment)),
+        LIVE_WRITE_TTL_MS,
+      );
+    }
+    return queued;
   }
 
   // The thread a sealed burst belongs to: the DM, or for a group burst (as
@@ -3144,8 +3296,9 @@ export class MeshService {
           // deliberately not gossiped: live audio is worthless once it is
           // late. Once per neighbor on its fastest link, as a relay forwards
           // it, with the live deadline, so a frame stuck behind a full radio
-          // queue is dropped rather than played late. One packet always fits
-          // a Bluetooth frame (the 210-byte burst budget).
+          // queue is dropped rather than played late. One packet fits a full
+          // Bluetooth frame (the 210-byte burst budget); a link narrower than
+          // it is passed by rather than sent a frame it would truncate.
           this.floodRouter.originate(packet);
           void this.links.broadcastFastest(
             bytesToBase64(encodePacket(packet)),
@@ -3334,7 +3487,7 @@ export class MeshService {
       const peerID = peerIDOfDm(channel);
       return (
         this.registry.get(peerID)?.session !== undefined &&
-        this.links.hasPeer(peerID)
+        this.hasLiveLink(peerID)
       );
     }
     return channel === BRIDGE_CHANNEL && this.links.size() > 0;
@@ -3369,7 +3522,8 @@ export class MeshService {
           // Only down the direct link canSendLiveVideo asked for: without one,
           // unicastFn would flood every packet across the mesh. A packet that
           // finds no session is gone, as a voice frame is. One sealed packet
-          // pads to 512 bytes, a single write on any link.
+          // pads to 512 bytes: a single write on a full link, fragments on a
+          // narrower Bluetooth one (sendLiveOnLink).
           const link = this.links.linkFor(dmPeer);
           const packet =
             link === undefined
@@ -3380,32 +3534,25 @@ export class MeshService {
                   payload,
                 );
           if (link === undefined || packet === null) return;
-          if (link.kind === "ble") this.floodRouter.originate(packet);
           // The live deadline although the packet is NOISE_ENCRYPTED on the
           // wire: it carries a live frame, as stale behind a full queue as a
           // room's. A refusal is a full radio queue, as in the room. On Wi-Fi
           // Aware it is a link gone, as unicastFn reads it, so the next packet
           // takes the peer's next link, and once that is Bluetooth the stream
           // narrows to its budget (routeBudget).
-          void this.links
-            .send(
-              link.id,
-              bytesToBase64(encodePacket(packet)),
-              LIVE_WRITE_TTL_MS,
-            )
-            .then(
-              (queued) =>
-                session.noteWrites({ sent: 1, refused: 0, skipped: 0, queued }),
-              () => {
-                session.noteWrites({
-                  sent: 0,
-                  refused: 1,
-                  skipped: 0,
-                  queued: 0,
-                });
-                if (link.kind === "wifi") this.onLinkGone(link.id);
-              },
-            );
+          void this.sendLiveOnLink(link, packet).then(
+            (queued) =>
+              session.noteWrites({ sent: 1, refused: 0, skipped: 0, queued }),
+            () => {
+              session.noteWrites({
+                sent: 0,
+                refused: 1,
+                skipped: 0,
+                queued: 0,
+              });
+              if (link.kind === "wifi") this.onLinkGone(link.id);
+            },
+          );
           return;
         }
         const packet: Packet = {
@@ -3420,7 +3567,8 @@ export class MeshService {
         };
         packet.signature = signPacket(packet, this.identity.signingPrivKey);
         // Never gossiped, as a voice burst is not: late, it is worthless. One
-        // packet always fits a Bluetooth frame, so every link takes it whole.
+        // packet fits a full Bluetooth frame, and a link narrower than it is
+        // passed by rather than sent a frame it would truncate.
         this.floodRouter.originate(packet);
         void this.links
           .broadcastFastest(bytesToBase64(encodePacket(packet)), {
@@ -4359,7 +4507,7 @@ export class MeshService {
   //
   // Returns the packet rather than sending it, so fragmentation and pacing stay
   // with the file-transfer service: a 512 KiB photo is one Noise ciphertext
-  // that still has to be split into 467-byte fragments.
+  // that still has to be split into fragments sized for its link.
   private sealFileForPeer(
     recipientPeerID: string,
     fileTlv: Uint8Array,
@@ -4909,14 +5057,22 @@ export class MeshService {
   // only to a saved contact or a conversation that went both ways, so one
   // message from a stranger does not earn our npub. An Airhop peer gets 0x54
   // instead.
-  private sendNostrRouteExchange(peerID: string): void {
+  //
+  // `answering` is a reply to theirs, allowed once more per session even
+  // after ours went, so a peer that keeps a 0x22 only from someone it has
+  // messaged still gets one sent after it did.
+  private sendNostrRouteExchange(peerID: string, answering = false): void {
     const session = this.registry.sessionFor(peerID);
     if (session === undefined || !this.provenSessions.has(session)) return;
-    if (this.routeExchangeSentUnder.has(session)) return;
+    const sentUnder = answering
+      ? this.routeExchangeAnsweredUnder
+      : this.routeExchangeSentUnder;
+    if (sentUnder.has(session)) return;
     if (this.registry.provedCapability(peerID, Capability.doubleRatchet)) {
       return;
     }
     if (!this.conversedWith(peerID)) return;
+    if (answering) this.routeExchangeAnsweredUnder.add(session);
     this.routeExchangeSentUnder.add(session);
     this.router.sendNoisePayload(
       peerID,
@@ -4956,10 +5112,14 @@ export class MeshService {
     ) {
       return;
     }
+    // Ahead of applyNostrKey, whose first-key-wins write then finds it held.
+    useContactsStore
+      .getState()
+      .replaceNostrPubkey(peerID, bytesToHex(exchange.nostrPubKey));
     this.applyNostrKey(peerID, exchange.nostrPubKey);
     this.vouchNostrKey(bytesToHex(exchange.nostrPubKey), peerID);
     // In kind, as bitchat answers one.
-    this.sendNostrRouteExchange(peerID);
+    this.sendNostrRouteExchange(peerID, true);
   }
 
   // Our Nostr key, inside the session rather than in the public announce, so a
@@ -7257,7 +7417,9 @@ export class MeshService {
 
   // Start (or resume) an encrypted geohash DM with a channel participant. Binds
   // their per-cell pubkey to this channel's geohash so a reply is sent from our
-  // matching per-cell identity. The caller then opens dm:nostr_<pubkey>.
+  // matching per-cell identity, unless that key already holds a thread with
+  // our main identity or another cell (livesElsewhere). The caller then opens
+  // dm:nostr_<pubkey>.
   // `displayName` is the `nick#last4` the channel renders, which is the only
   // place that name exists: a geo DM carries no nickname of its own, so without
   // carrying it over the conversation would read as "anon#last4" everywhere.
@@ -8693,7 +8855,7 @@ export class MeshService {
         // Real type/name are unknown until the file's TLV decodes on completion.
         type: "document",
         name: t("notif.incoming_file"),
-        totalBytes: p.total * FRAG_DATA_SIZE,
+        totalBytes: p.total * p.chunkBytes,
         startedAtMs: Date.now(),
       });
     }
@@ -8723,7 +8885,7 @@ export class MeshService {
     if (
       p.originalType === PacketType.NOISE_ENCRYPTED &&
       toUs &&
-      p.total * FRAG_DATA_SIZE > SEALED_FILE_CARD_MIN_BYTES &&
+      p.total * p.chunkBytes > SEALED_FILE_CARD_MIN_BYTES &&
       this.registry.sessionFor(senderHex) !== undefined
     ) {
       return dmChannel(senderHex);
@@ -8997,6 +9159,9 @@ export class MeshService {
     text: string,
   ): boolean {
     const pubkey = recipientPeerID.slice(NOSTR_ID_PREFIX.length);
+    if (this.writesPlainNostr(pubkey)) {
+      return this.publishPlainNostrDm(pubkey, msgID, text);
+    }
     const geohash = useChatStore.getState().geoDmCells[pubkey];
     if (geohash === undefined) return this.publishNostrDm(pubkey, msgID, text);
     const sent =
@@ -9005,6 +9170,15 @@ export class MeshService {
       ) ?? false;
     if (sent) useOutboxStore.getState().markNostrSent(msgID);
     return sent;
+  }
+
+  // A location DM keeps bitchat's form; otherwise someone whose last DM came
+  // from a standard Nostr app is answered in its plain NIP-17.
+  private writesPlainNostr(pubkey: string): boolean {
+    return (
+      useChatStore.getState().geoDmCells[pubkey] === undefined &&
+      useNostrKeysStore.getState().plainSenders[pubkey] === true
+    );
   }
 
   // Attempt delivery over the best available transport, without queueing.
@@ -9260,6 +9434,36 @@ export class MeshService {
     return true;
   }
 
+  // A DM to someone writing from a standard Nostr app, which reads neither
+  // bitchat's cipher nor its envelope (wrapPlainDm), so it carries no timer
+  // or receipt request. Nothing will ever acknowledge it, so a relay taking it
+  // settles the entry and the row stays "sent"; until one does it waits in the
+  // outbox as any relay DM does. The rumor keeps the message's own time across
+  // retries.
+  private publishPlainNostrDm(
+    recipientPubkeyHex: string,
+    messageID: string,
+    text: string,
+  ): boolean {
+    if (this.nostrClient === null || !this.dmRelaysConnected) return false;
+    if (utf8ByteLength(text) > PLAIN_DM_MAX_BYTES) return false;
+    const outbox = useOutboxStore.getState();
+    const createdAtMs =
+      outbox.pending.find((m) => m.id === messageID)?.createdAtMs ?? Date.now();
+    const { event } = wrapPlainDm(
+      text,
+      this.nostrPrivKey,
+      recipientPubkeyHex,
+      createdAtMs,
+    );
+    outbox.markNostrSent(messageID);
+    void this.nostrClient.publish(event, undefined, "throwaway").then(
+      () => this.dropQueued(messageID),
+      () => this.onRelayAnswer(messageID, false),
+    );
+    return true;
+  }
+
   // An internet DM to an Airhop peer goes sealed to a key they handed over:
   // one of their one-time keys while any is left, else their last-resort key
   // while fresh. With neither (first contact, or a peer long silent) it goes
@@ -9333,9 +9537,9 @@ export class MeshService {
   }
 
   // Send a file attachment over the mesh. One FILE_TRANSFER packet per file,
-  // which the fragment layer splits into 467-byte fragments, routed via unicast
-  // (DM) or broadcast (channel). The receiver reassembles, saves to cache, and
-  // adds a ChatMessage.
+  // which the fragment layer splits into Bluetooth-sized fragments, routed via
+  // unicast (DM) or broadcast (channel). The receiver reassembles, saves to
+  // cache, and adds a ChatMessage.
   //
   // Media rides the mesh only (never Nostr), so returns whether a route exists
   // right now: for a DM, a direct link to that peer; for a channel, any live
@@ -9710,8 +9914,14 @@ export class MeshService {
       if (isNostrId(peerID)) {
         // Relays are the only route to a Nostr-only peer. Not an attempt
         // either way: a relay is not a route that acknowledges, and when none
-        // is live the rest of the batch fares the same.
-        if (!nostrDue || overPacket) continue;
+        // is live the rest of the batch fares the same. The plain form takes
+        // what bitchat's envelope cannot, such as a token with its proofs.
+        const tooBig = this.writesPlainNostr(
+          peerID.slice(NOSTR_ID_PREFIX.length),
+        )
+          ? utf8ByteLength(msg.text) > PLAIN_DM_MAX_BYTES
+          : overPacket;
+        if (!nostrDue || tooBig) continue;
         if (!this.sendToNostrPeer(peerID, msg.id, msg.text)) break;
         useChatStore.getState().setMessageStatus(msg.channel, msg.id, "sent");
         continue;
@@ -10343,6 +10553,15 @@ export class MeshService {
           ) {
             return;
           }
+          // A key bound to a location cell writing to our main npub: filed in
+          // that thread, it would be answered from the cell key, tying the
+          // two together (livesElsewhere in the geohash service).
+          if (
+            peerID === undefined &&
+            useChatStore.getState().geoDmCells[dm.senderPubkey] !== undefined
+          ) {
+            return;
+          }
 
           // Plain NIP-17 text, from a Nostr client outside bitchat: no
           // envelope, so no message ID, receipts or timer of its own.
@@ -10358,6 +10577,8 @@ export class MeshService {
           // message or a delivery/read receipt. Decode and dispatch.
           const opened = this.openInternetDm(dm.content, peerID);
           if (opened === null) return;
+          // Written in bitchat's envelope, so the npub reads ours again.
+          useNostrKeysStore.getState().notePlainSender(dm.senderPubkey, false);
           // A group post: its seal proves the author and the roster their
           // membership, whoever wrapped it.
           const groupPost = decodeBitchatGroupMessageEnvelope(opened.envelope);
@@ -10485,12 +10706,19 @@ export class MeshService {
   // as text, with no receipt, since the sender's client reads none. Dropped
   // when empty, over 16 KiB, a "verify:" probe, or our own copy of a send
   // (Airhop links no second device, so a self-copy has nothing to file).
+  //
+  // A Nostr-only sender is then answered in the form their client reads
+  // (sendToNostrPeer). One we know as a mesh peer keeps bitchat's, since the
+  // mesh and its receipts still reach them.
   private onPlainNostrDm(dm: DecryptedDm, senderKey: string): void {
     if (dm.senderPubkey === this.nostrPubKeyHex) return;
     if (dm.content.startsWith("verify:")) return;
     if (dm.content.trim().length === 0) return;
     if (new TextEncoder().encode(dm.content).length > PLAIN_DM_MAX_BYTES) {
       return;
+    }
+    if (isNostrId(senderKey)) {
+      useNostrKeysStore.getState().notePlainSender(dm.senderPubkey, true);
     }
     const channel = dmChannel(senderKey);
     const filed = useChatStore.getState().addMessage({
@@ -10899,6 +11127,7 @@ export class MeshService {
     // So a link whose connect event went unheard still reopens on its first
     // frame after a restart (the packet listener).
     this.bleClosedAt.clear();
+    this.ungreeted.clear();
   }
 
   // Permanent teardown, for a wipe or a re-onboard. stop() is reversible (Away

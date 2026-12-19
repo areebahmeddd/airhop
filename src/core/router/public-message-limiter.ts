@@ -4,7 +4,7 @@
 // come off the air.
 
 import {
-  isBoundedReaction,
+  parseReaction,
   replyAwareContentKey,
 } from "../mesh/wire/message-interaction";
 
@@ -30,7 +30,7 @@ interface Bucket {
 // a long quote header filled the prefix.
 // None for a reaction, which only its sender's bucket limits.
 export function publicContentKey(text: string): string | null {
-  if (isBoundedReaction(text)) return null;
+  if (parseReaction(text) !== null) return null;
   return replyAwareContentKey(text, normalizeContent);
 }
 

@@ -133,7 +133,8 @@ export interface ChatMessage {
   // send. Disappearing messages count from it rather than from `timestampMs`,
   // which is the sender's clock: a courier or Nostr message days late would
   // otherwise vanish on arrival, and a sender whose clock runs fast would keep
-  // theirs longer. Never sent. Absent only on rows stored before it existed.
+  // theirs longer. Never sent. addMessage sets it; a row built outside it
+  // falls back to timestampMs.
   receivedAtMs?: number;
   isMine: boolean;
   attachment?: ChatAttachment;
@@ -156,9 +157,8 @@ export interface ChatMessage {
   // person, and so the only ones that may be re-translated.
   //
   // `text` is still written and holds the rendering from the moment the row was
-  // created. It is the fallback for rows saved before this field existed, and
-  // what the wire paths read. Read both through `messageText()` in
-  // `@utils/message-text`; never read `text` directly to put words on screen.
+  // created, and is what the wire paths read. Read both through `messageText()`
+  // in `@utils/message-text`; never read `text` directly to put words on screen.
   systemKey?: CatalogKey;
   systemVars?: TranslationVars;
   // Set only on the sender's own outgoing copy of a forwarded message.

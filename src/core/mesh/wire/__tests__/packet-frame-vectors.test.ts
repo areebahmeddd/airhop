@@ -399,8 +399,9 @@ describe("fragment wire constants", () => {
   });
 
   test("the data chunk leaves room for the whole envelope", () => {
-    // 16 header + 8 senderID + 8 recipientID + 13 fragment header = 45.
-    expect(FRAG_DATA_SIZE).toBe(MAX_BLE_FRAME - 45);
+    // 16 header + 8 senderID + 8 recipientID + 13 fragment header, and 3 for
+    // a compression that saves one byte and adds a 4-byte size field = 48.
+    expect(FRAG_DATA_SIZE).toBe(MAX_BLE_FRAME - 48);
   });
 });
 

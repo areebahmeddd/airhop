@@ -44,11 +44,9 @@ import {
 } from "@core/mesh/sync/gossip-sync";
 import { CARRIER_MAX_EVENT_AGE_SECONDS as GATEWAY_MAX_EVENT_AGE_SECONDS } from "@core/mesh/wire/carried-event";
 import {
-  MAX_BITCHAT_TRANSFER_BYTES,
   MAX_FILE_BYTES,
   MAX_FRAMED_FILE_BYTES,
   MAX_IMAGE_BYTES,
-  MAX_SENT_IMAGE_BYTES,
   MAX_VOICE_BYTES,
 } from "@core/mesh/wire/file-packet";
 import { decodePacket, PacketType } from "@core/mesh/wire/packet-codec";
@@ -595,18 +593,16 @@ testWithBitchat("X03 Airhop's constants match the bitchat sources", () => {
     );
   }
 
-  // Airhop sends photos well under the image ceiling because bitchat expires a
-  // half-built file this many seconds after its FIRST fragment, not its last.
-  // If upstream ever refreshes that stamp or lengthens the window, Airhop's send
-  // budget is leaving usable headroom on the table and should be revisited.
+  // bitchat drops an assembly idle this long, the timeout Airhop's reassembler
+  // and the bitchat actor both keep.
   const fragmentLifetime = swiftConstant(
     transport,
     "bleFragmentLifetimeSeconds",
   );
   s.check(
-    "bitchat's fragment assembly window is still 30s from the first fragment",
+    "bitchat's fragment idle timeout is still 30s",
     fragmentLifetime === 30,
-    `bitchat=${String(fragmentLifetime)}s drives MAX_SENT_IMAGE_BYTES=${String(MAX_SENT_IMAGE_BYTES / 1024)}KiB and the ${String(MAX_BITCHAT_TRANSFER_BYTES / 1024)}KiB warning`,
+    `bitchat=${String(fragmentLifetime)}s`,
   );
 
   // Live voice replay window. Airhop drops a burst older than this before it

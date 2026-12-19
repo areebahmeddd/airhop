@@ -2,9 +2,10 @@
 //
 // Message flow (send):
 //   1. Build a rumor (kind 14, unsigned) containing the plaintext.
-//   2. Seal the rumor: encrypt with bitchat's legacy cipher to the recipient;
-//      sign the seal with the SENDER's real key (required by NIP-17 so
-//      recipients can authenticate who sent the message).
+//   2. Seal the rumor: encrypt to the recipient (bitchat's legacy cipher, or
+//      NIP-44 for a standard client, below); sign the seal with the SENDER's
+//      real key (required by NIP-17 so recipients can authenticate who sent
+//      the message).
 //   3. Gift-wrap the seal: encrypt the same way using a fresh throwaway key;
 //      sign the gift wrap with that throwaway key. This hides the sender
 //      identity from relay operators.
@@ -16,21 +17,23 @@
 //   4. Check the rumor is a well-formed kind 14 whose claimed sender is the
 //      seal's signer.
 //
-// Two ciphers open, one is sent. bitchat learns each npub's mode from what
-// that npub sends it: its legacy "v2:" cipher (bitchat-nip44.ts),
-// or the published NIP-44 v2 a standard Nostr client uses. Every layer whose
-// content starts "v2:" is legacy and anything else is NIP-44, and the seal
-// must use the gift wrap's. Airhop opens both, so a peer whose mode flips, or
-// a standard client, still reaches it, but only ever sends legacy: answering
-// in NIP-44 would make bitchat record the mode and stop speaking legacy to
-// us. The NIP-44 path takes bitchat's checks for that mode: every outer
-// `p` tag names us, the seal has no tags, and the rumor is unsigned, any `id`
-// it carries is its real one, and its `p` tags, if any, name us.
+// bitchat learns each npub's mode from what that npub sends it: its legacy
+// "v2:" cipher (bitchat-nip44.ts), or the published NIP-44 v2 a standard Nostr
+// client uses. Every layer whose content starts "v2:" is legacy and anything
+// else is NIP-44, and the seal must use the gift wrap's. Airhop opens both, so
+// a peer whose mode flips, or a standard client, still reaches it. It answers
+// in legacy (wrapDm), since answering a bitchat peer in NIP-44 would make
+// bitchat record the mode and stop speaking legacy to us, except an npub whose
+// last DM came from a standard client, which reads nothing else (wrapPlainDm).
+// The NIP-44 path takes bitchat's checks for that mode: every outer `p` tag
+// names us, the seal has no tags, and the rumor is unsigned, any `id` it
+// carries is its real one, and its `p` tags, if any, name us.
 //
 // Security notes:
 //   - Relay operators see: kind 1059, recipient pubkey, and a timestamp
-//     randomized +/-15 minutes (bitchat's window, not NIP-59's two days).
-//     They cannot read the content or the sender identity.
+//     randomized +/-15 minutes (bitchat's window), or up to two days back for
+//     a standard client (NIP-59's). They cannot read the content or the
+//     sender identity.
 //   - A legacy rumor's recipient tag is not checked: the seal is encrypted to
 //     the recipient's key, so only a rumor meant for us can open at all.
 //   - The seal (kind 13) is signed by the REAL sender key, providing
@@ -53,6 +56,7 @@ import {
 import {
   getConversationKey as nip44ConversationKey,
   decrypt as nip44Decrypt,
+  encrypt as nip44Encrypt,
 } from "nostr-tools/nip44";
 import { secureRandom } from "../crypto/secure-random";
 import { bitchatNip44Decrypt, bitchatNip44Encrypt } from "./bitchat-nip44";
@@ -144,6 +148,60 @@ export function wrapDm(
   );
 
   return { event: giftWrap, wrapperPubkey: ephemeralPubkey };
+}
+
+// A DM as a standard Nostr client writes one: NIP-17 under the published
+// NIP-44, the text bare in a rumor that names its recipient and carries its
+// own id. The seal and wrap are backdated up to NIP-59's two days, as those
+// clients date theirs. `createdAtMs` is the message's own time, so a retry is
+// the same rumor, with the same id, to a client that collapses copies by it.
+export function wrapPlainDm(
+  content: string,
+  senderPrivKey: Uint8Array,
+  recipientPubkeyHex: string,
+  createdAtMs: number,
+): GiftWrapResult {
+  const rumorBase: UnsignedEvent = {
+    kind: KIND_DM_RUMOR,
+    pubkey: getPublicKey(senderPrivKey),
+    created_at: Math.floor(createdAtMs / 1000),
+    tags: [["p", recipientPubkeyHex]],
+    content,
+  };
+  const rumor = { ...rumorBase, id: getEventHash(rumorBase) };
+
+  const sealEvent = finalizeEvent(
+    {
+      kind: KIND_SEAL,
+      created_at: backdatedTimestamp(),
+      tags: [],
+      content: nip44Encrypt(
+        JSON.stringify(rumor),
+        nip44ConversationKey(senderPrivKey, recipientPubkeyHex),
+      ),
+    },
+    senderPrivKey,
+  );
+
+  const ephemeralPrivKey = generateSecretKey();
+  const giftWrap = finalizeEvent(
+    {
+      kind: KIND_GIFT_WRAP,
+      created_at: backdatedTimestamp(),
+      tags: [["p", recipientPubkeyHex]],
+      content: nip44Encrypt(
+        JSON.stringify(sealEvent),
+        nip44ConversationKey(ephemeralPrivKey, recipientPubkeyHex),
+      ),
+    },
+    ephemeralPrivKey,
+  );
+
+  return { event: giftWrap, wrapperPubkey: getPublicKey(ephemeralPrivKey) };
+}
+
+function backdatedTimestamp(): number {
+  return Math.floor(Date.now() / 1000 - secureRandom() * WRAP_BACKDATE_SECONDS);
 }
 
 function randomizedTimestamp(): number {

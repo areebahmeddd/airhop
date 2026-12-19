@@ -27,6 +27,7 @@ import { DeviceOS } from "./os";
 
 const EVT_LINK_CONNECTED = "AirhopBLE.linkConnected";
 const EVT_LINK_DISCONNECTED = "AirhopBLE.linkDisconnected";
+const EVT_LINK_MAX_FRAME_CHANGED = "AirhopBLE.linkMaxFrameChanged";
 const EVT_ADAPTER_STATE = "AirhopBLE.adapterStateChanged";
 const EVT_MESH_STOP_REQUESTED = "AirhopBLE.meshStopRequested";
 const EVT_PACKET_RECEIVED = "AirhopBLE.packetReceived";
@@ -442,17 +443,27 @@ export class AndroidBleModule implements BleNativeModule {
     return this.scanning && this.os.adapter === "on";
   }
 
-  // The medium brought a link up. Role is from THIS device's point of view.
+  // The medium brought a link up. Role is from THIS device's point of view,
+  // and `maxFrame` is the frame limit native reports when the medium sets one.
   fabricLinkUp(
     linkID: string,
     role: "central" | "peripheral",
     rssi: number,
+    maxFrame?: number,
   ): void {
     const generation = this.os.gattGeneration;
     if (role === "central") this.centralLinks.set(linkID, { generation });
     else this.peripheralLinks.set(linkID, { generation });
     this.os.runOnThread("binder", () => {
-      this.emitEvent(EVT_LINK_CONNECTED, { linkID, role, rssi });
+      this.emitEvent(EVT_LINK_CONNECTED, { linkID, role, rssi, maxFrame });
+    });
+  }
+
+  // The central's MTU exchange landed after it subscribed (onMtuChanged).
+  fabricMaxFrameChanged(linkID: string, maxFrame: number): void {
+    if (!this.peripheralLinks.has(linkID)) return;
+    this.os.runOnThread("binder", () => {
+      this.emitEvent(EVT_LINK_MAX_FRAME_CHANGED, { linkID, maxFrame });
     });
   }
 

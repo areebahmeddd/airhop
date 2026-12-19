@@ -238,6 +238,45 @@ describe("geohash DM", () => {
     }
   });
 
+  // One key writing to two of our identities is probing whether they are one
+  // person: a reply from either would say so. Dropped unacknowledged.
+  it("keeps a key in the first cell it wrote to", () => {
+    const { alice, aliceCell, bobCell, sent, bobPublished, newBob, receive } =
+      geoDmPair();
+    useChatStore.getState().setGeoDmCell(aliceCell, "u4pruz");
+    alice.sendGeoDm(GEOHASH, bobCell, "m-2", "hi");
+
+    receive(newBob(), sent[0]);
+
+    expect(bobPublished).toHaveLength(0);
+    const chat = useChatStore.getState();
+    expect(chat.messages[`dm:nostr_${aliceCell}`] ?? []).toHaveLength(0);
+    expect(chat.geoDmCells[aliceCell]).toBe("u4pruz");
+  });
+
+  it("never reaches a thread our main identity holds with the same key", () => {
+    const { alice, aliceCell, bobCell, sent, bobPublished, newBob, receive } =
+      geoDmPair();
+    const thread = `dm:nostr_${aliceCell}`;
+    useChatStore.getState().addMessage({
+      id: "to-npub",
+      channel: thread,
+      senderID: `nostr_${aliceCell}`,
+      senderNickname: "anon",
+      text: "hi",
+      timestampMs: Date.now(),
+      isMine: false,
+    });
+    alice.sendGeoDm(GEOHASH, bobCell, "m-3", "hi");
+
+    receive(newBob(), sent[0]);
+
+    expect(bobPublished).toHaveLength(0);
+    const chat = useChatStore.getState();
+    expect(chat.messages[thread]?.map((m) => m.id)).toEqual(["to-npub"]);
+    expect(chat.geoDmCells[aliceCell]).toBeUndefined();
+  });
+
   // A deleted or blocked conversation owes no read receipts.
   it("forgets the read receipts of a conversation that is gone", () => {
     const { alice, aliceCell, bobCell, sent, bobPublished, newBob, receive } =
@@ -293,9 +332,9 @@ describe("geohash DM", () => {
     expect(bobPublished).toHaveLength(2);
   });
 
-  // One key writing to two of Bob's cells lands in one thread. A receipt from
-  // the other cell would tell the sender both cells are Bob.
-  it("sends each read receipt from the cell its message was sent to", () => {
+  // One key writing to two of Bob's cells: only the first cell's message is
+  // kept, so no receipt from the other cell tells the sender both are Bob.
+  it("sends a read receipt only from the cell a key first wrote to", () => {
     useChatStore.getState().clearAll();
     const bobPublished: { content: string; pubkey: string }[] = [];
     const bobSigning = ed25519.utils.randomSecretKey();
@@ -342,7 +381,6 @@ describe("geohash DM", () => {
     });
     expect(Object.fromEntries(signers)).toEqual({
       "m-here": bobCellOf(GEOHASH).pubKeyHex,
-      "m-there": bobCellOf(OTHER).pubKeyHex,
     });
   });
 });
@@ -402,6 +440,30 @@ describe("the geo-DM cell binding", () => {
     service.registerGeoDmPeer(PEER, GEOHASH);
     useChatStore.getState().removeChannel(`dm:nostr_${PEER}`);
     expect(service.geohashForGeoDmPeer(PEER)).toBeUndefined();
+  });
+
+  it("keeps the first cell, and never binds onto a thread our main identity holds", () => {
+    const service = new GeohashChannelService(
+      mockClient([]),
+      ed25519.utils.randomSecretKey(),
+      "alice",
+    );
+    service.registerGeoDmPeer(PEER, GEOHASH);
+    service.registerGeoDmPeer(PEER, "u4pruz");
+    expect(service.geohashForGeoDmPeer(PEER)).toBe(GEOHASH);
+
+    const writer = "cc".repeat(32);
+    useChatStore.getState().addMessage({
+      id: "to-npub",
+      channel: `dm:nostr_${writer}`,
+      senderID: `nostr_${writer}`,
+      senderNickname: "anon",
+      text: "hi",
+      timestampMs: Date.now(),
+      isMine: false,
+    });
+    service.registerGeoDmPeer(writer, GEOHASH);
+    expect(service.geohashForGeoDmPeer(writer)).toBeUndefined();
   });
 
   it("is destroyed with everything else on a wipe", () => {

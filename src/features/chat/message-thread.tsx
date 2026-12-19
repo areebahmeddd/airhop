@@ -12,7 +12,6 @@ import {
 import {
   isVideoNoteName,
   liveVideoStreamOf,
-  MAX_BITCHAT_TRANSFER_BYTES,
   MAX_VIDEO_SECONDS,
   maxBytesForType,
   videoNoteName,
@@ -120,6 +119,7 @@ import { loadDraft, saveDraft } from "@store/composer-drafts";
 import { isVerified, useContactsStore } from "@store/contacts-store";
 import { useGroupStore } from "@store/group-store";
 import { locationOffBanner, useMeshStateStore } from "@store/mesh-state-store";
+import { useNostrKeysStore } from "@store/nostr-keys-store";
 import { isPerson, isPresent, usePeerStore } from "@store/peer-store";
 import { placeNameKey, usePlaceNamesStore } from "@store/place-names-store";
 import { UPLOAD_QUALITY_VALUES, useSettingsStore } from "@store/settings-store";
@@ -487,12 +487,11 @@ const COMPOSER_SCRIM = "rgba(0,0,0,0.85)";
 
 // A voice note is speech on a ~18 KiB/s radio, so it is recorded as speech:
 // mono, 16 kHz (the band a voice actually occupies), 16 kbps. A two-minute note
-// is then about 235 KiB, some 15 s of airtime in a room, inside bitchat's 30 s
-// reassembly window. The stock HIGH_QUALITY preset is 44.1 kHz stereo at 128
-// kbps, eight times the bytes for nothing anyone can hear on a phone speaker,
-// which would put a one-minute note over the 512 KiB wire cap and spend a
-// minute of Bluetooth getting there. Still AAC in an .m4a container, so bitchat
-// and any ordinary player read it unchanged.
+// is then about 235 KiB, some 15 s of airtime in a room. The stock HIGH_QUALITY
+// preset is 44.1 kHz stereo at 128 kbps, eight times the bytes for nothing
+// anyone can hear on a phone speaker, which would put a one-minute note over
+// the 512 KiB wire cap and spend a minute of Bluetooth getting there. Still AAC
+// in an .m4a container, so bitchat and any ordinary player read it unchanged.
 const VOICE_RECORDING = {
   ...RecordingPresets.HIGH_QUALITY,
   sampleRate: 16000,
@@ -1653,6 +1652,16 @@ export default function MessageThread({
   const geoDmCell = useChatStore((s) =>
     geoDmPubkey !== null ? s.geoDmCells[geoDmPubkey] : undefined,
   );
+  // Someone writing from a standard Nostr app would get a reaction as its raw
+  // token, so none is offered. A location DM goes in bitchat's form anyway.
+  const writesPlain = useNostrKeysStore(
+    (s) =>
+      geoDmPubkey !== null &&
+      geoDmCell === undefined &&
+      s.plainSenders[geoDmPubkey] === true,
+  );
+  const reactable = (row: ChatMessage): boolean =>
+    !writesPlain && canReactTo(row);
   const liveGeoCells = useMeshStateStore((s) => s.liveGeoCells);
   const leftGeoCell =
     geoDmCell !== undefined &&
@@ -3690,52 +3699,24 @@ export default function MessageThread({
     });
   }
 
-  // What to warn about before sending this to the peer in this DM, or null when
-  // there is nothing to say.
-  //
-  // Two separate problems, both only with a bitchat recipient:
-  //
-  //   size  bitchat expires a half-built file 30 seconds after the FIRST piece
-  //         arrives, not the last, so anything past that window is dropped on
-  //         arrival however well the transfer went.
-  //   kind  bitchat stores a document but shows it as a "[file] name.ext" line
-  //         it cannot open.
-  //
-  // A video that will be shrunk is judged on what goes out, not what was
-  // picked: fitted to bitchat's 100 KiB, it is never too big. bitchat plays
-  // video, so the kind is no warning for one.
+  // A caution before sending a document to a bitchat peer in this DM, which
+  // stores it but shows it as a "[file] name.ext" line it cannot open. Null
+  // for anything else.
   //
   // Channels and groups are skipped: they have many recipients of unknown kinds,
   // so a warning there would fire almost always and mean almost nothing.
   function bitchatMediaCaution(
     type: ChatAttachment["type"],
-    sizeBytes: number | undefined,
   ): { title: string; body: string } | null {
-    if (!isDM) return null;
+    if (type !== "document" || !isDM) return null;
     if (getMeshService()?.peerRunsAirhop(peerIDOfDm(channel)) !== false)
       return null;
-    const shrunk = type === "video" && canTranscodeVideo();
-    if (
-      !shrunk &&
-      sizeBytes !== undefined &&
-      sizeBytes > MAX_BITCHAT_TRANSFER_BYTES
-    ) {
-      return {
-        title: t("chat.attach.bitchat_too_big"),
-        body: t("chat.attach.bitchat_too_big_body", {
-          name: resolveDisplayName(peerIDOfDm(channel)),
-        }),
-      };
-    }
-    if (type === "document") {
-      return {
-        title: t("chat.attach.bitchat_unopenable"),
-        body: t("chat.attach.bitchat_unopenable_body", {
-          name: resolveDisplayName(peerIDOfDm(channel)),
-        }),
-      };
-    }
-    return null;
+    return {
+      title: t("chat.attach.bitchat_unopenable"),
+      body: t("chat.attach.bitchat_unopenable_body", {
+        name: resolveDisplayName(peerIDOfDm(channel)),
+      }),
+    };
   }
 
   // Send the staged attachment with its optional caption, then clear the
@@ -3770,13 +3751,9 @@ export default function MessageThread({
             caption,
           });
         };
-        // A bitchat recipient handles a large file or a document very
-        // differently from an Airhop one, and neither difference is visible
-        // from this screen, so say it before the send rather than leaving the
-        // user with a sent tick and a confused friend. Images never get here:
-        // they are always resized under the send budget, and bitchat renders
-        // them.
-        const caution = bitchatMediaCaution(p.type, p.sizeBytes);
+        // Nothing on this screen shows it, so say it before the send rather
+        // than leaving the user with a sent tick and a confused friend.
+        const caution = bitchatMediaCaution(p.type);
         if (caution !== null) {
           showAlert(caution.title, caution.body, [
             {
@@ -4464,18 +4441,6 @@ export default function MessageThread({
         },
       );
     };
-    const caution = bitchatMediaCaution("video", note.sizeBytes);
-    if (caution !== null) {
-      showAlert(caution.title, caution.body, [
-        {
-          text: T("common.cancel"),
-          style: "cancel",
-          onPress: () => discardPickerCopy(uri),
-        },
-        { text: T("chat.attach.send_anyway"), onPress: send },
-      ]);
-      return;
-    }
     send();
   }
 
@@ -4814,10 +4779,6 @@ export default function MessageThread({
         recorded,
         wireMediaName("voice", "m4a"),
       );
-      // audio/mp4 is bitchat's name for AAC-in-MP4, which is what the recorder
-      // produces. "audio/x-m4a" is on neither Airhop's nor bitchat's
-      // allow-list, so a note labeled that way is refused on arrival while
-      // looking sent here.
       const file = new FileSystem.File(uri);
       const sizeBytes = file.exists ? file.size : undefined;
       const send = (): void =>
@@ -4825,25 +4786,11 @@ export default function MessageThread({
           "voice",
           uri,
           wireMediaName("voice", "m4a"),
+          // bitchat's name for AAC-in-MP4, which the recorder produces.
           "audio/mp4",
           durationMs,
           { sizeBytes },
         );
-      // A note large enough to outrun bitchat's reassembly window gets the
-      // picker's caution, as a picked file does. At 16 kbps that takes more
-      // than the two-minute cap (about 234 KiB), so it rarely shows.
-      const caution = bitchatMediaCaution("voice", sizeBytes);
-      if (caution !== null) {
-        showAlert(caution.title, caution.body, [
-          {
-            text: T("common.cancel"),
-            style: "cancel",
-            onPress: () => discardPickerCopy(uri),
-          },
-          { text: T("chat.attach.send_anyway"), onPress: send },
-        ]);
-        return;
-      }
       send();
     } catch {
       // Same reasoning as the empty-recording branch above: never fail mute.
@@ -5825,7 +5772,7 @@ export default function MessageThread({
                   onPressSender={isDM ? handlePressDMSender : handlePressSender}
                   highlighted={item.id === highlightedMessageId}
                   reactions={reactionSummary.reactionsByMessageID.get(item.id)}
-                  onReact={canReactTo(item) ? handleReact : undefined}
+                  onReact={reactable(item) ? handleReact : undefined}
                   onPressQuote={
                     quotedTargets.has(item.id) ? handlePressQuote : undefined
                   }
@@ -7035,7 +6982,7 @@ export default function MessageThread({
             : undefined
         }
         onReact={
-          actionSheet !== null && canReactTo(actionSheet)
+          actionSheet !== null && reactable(actionSheet)
             ? (emoji) => sendReaction(actionSheet, emoji)
             : undefined
         }

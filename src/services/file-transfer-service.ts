@@ -7,13 +7,17 @@
 // duration) that bitchat skips.
 //
 //   Send:    file bytes -> BitchatFilePacket TLV -> one FILE_TRANSFER packet
-//            -> fragmentPacket -> paced FRAGMENT writes, one BLE frame each
+//            -> fragmentPacket -> paced FRAGMENT writes, each sized for the
+//            links the file goes down
 //   Receive: FRAGMENT packets -> FragmentManager reassembles the FILE_TRANSFER
 //            packet -> decode TLV -> validate MIME -> cache file -> ChatMessage
 
 import {
+  canFragment,
   fragmentPacket,
+  MAX_ASSEMBLY_LIFETIME_MS,
   MAX_BLE_FRAME,
+  smallestFragmentFrame,
 } from "@core/mesh/routing/fragment-manager";
 import { originTtl } from "@core/mesh/routing/origin-ttl";
 import {
@@ -89,7 +93,8 @@ export const FRAGMENT_SPACING_MS = 30;
 //
 // Fragment SIZE does not change with it. The receiver reassembles by index, the
 // next hop may be Bluetooth, and bitchat refuses an over-size frame as it
-// decodes, so 467 bytes is protocol and stays whatever carries it.
+// decodes, so a fragment is never cut larger than a Bluetooth frame, whatever
+// carries it.
 const FAST_LINK_SPACING_MS = 0;
 
 // How long to wait after the radio REFUSES a fragment before offering it again.
@@ -106,6 +111,17 @@ const REFUSED_BACKOFF_MS = 60;
 // that will not take a single byte, which is a peer that has gone, not a busy
 // radio. Counted per transfer so one dead conversation cannot fail another.
 const REFUSAL_LIMIT = 250;
+
+// The longest a paced Bluetooth send may plan to take, fragments times
+// spacing: half of MAX_ASSEMBLY_LIFETIME_MS, leaving the rest for refusals'
+// backoff and the relay hops beyond. Like MIN_FRAGMENT_FRAME, it bounds the
+// narrowest frame a send is cut for: a room neighbor narrower than that is
+// left out of the budget and the fanout, since it could not finish the file
+// anyway, and a DM whose link is narrower fails. Only a large file meets it:
+// 1 MiB to the room plans about 68 s in full frames and 235 s cut for a
+// 182-byte link, which is left out, while a 512 KiB voice note (117 s) still
+// reaches it.
+const PACED_SEND_LIMIT_MS = MAX_ASSEMBLY_LIFETIME_MS / 2;
 
 // Progress-store write throttle: refresh the card ~4x/sec rather than on every
 // drained fragment.
@@ -141,7 +157,14 @@ export interface AttachmentMeta {
 // and a `Promise<boolean>` is silently assignable to a `void` return: crossing
 // the two type-checks, and the only symptom is dropped fragments on a busy
 // radio.
-export type PacedBroadcastFn = (packet: Packet) => Promise<boolean>;
+//
+// A broadcast is handed the transfer's frame: the narrowest Bluetooth link its
+// fragments may go down, so a neighbor left out of the budget is left out of
+// every write too.
+export type PacedBroadcastFn = (
+  packet: Packet,
+  frame: number,
+) => Promise<boolean>;
 export type PacedUnicastFn = (
   recipientPeerID: string,
   packet: Packet,
@@ -173,11 +196,18 @@ export type UsesBleRadioFn = (
   isDM: boolean,
 ) => boolean;
 
-// Whether a DM recipient still holds a link to us. Asked only after a refusal,
-// to tell a peer that has gone from a radio that is busy. Absent, every
-// refusal is treated as busy. Never asked for a channel file, which any link
-// can carry.
-export type IsReachableFn = (recipientPeerID: string) => boolean;
+// Whether a DM recipient still holds a link to us able to carry a frame of
+// `frameLength` bytes. Asked only after a refusal, to tell a peer that has
+// gone, or kept only a link too narrow for this file's fragments, from a radio
+// that is busy. Absent, every refusal is treated as busy.
+export type IsReachableFn = (
+  recipientPeerID: string,
+  frameLength: number,
+) => boolean;
+
+// Whether any link a room file goes down is still open and able to carry a
+// frame of `frameLength` bytes, on any transport.
+export type HasFanoutLinkFn = (frameLength: number) => boolean;
 
 // A Bluetooth link a fragment just went down, and its queue depth as the write
 // reported it.
@@ -195,7 +225,19 @@ export interface BleQueue {
 export type BleQueuesFn = (
   recipientPeerID: string,
   isDM: boolean,
+  frame: number,
 ) => readonly BleQueue[];
+
+// The frame a transfer's fragments are cut to: a DM's link's, or for a room
+// the narrowest Bluetooth neighbor at least `floor` wide, so one set of
+// fragments reaches every neighbor able to finish it. Undefined when a room
+// has Bluetooth neighbors and none clears the floor. Asked once, as the
+// transfer starts. Absent, MAX_BLE_FRAME.
+export type FrameBudgetFn = (
+  recipientPeerID: string,
+  isDM: boolean,
+  floor: number,
+) => number | undefined;
 
 // Answer a sealed photo or voice note with a DELIVERED carrying its stable ID,
 // which is what the sender's bubble is keyed by (bitchat's private media
@@ -267,6 +309,9 @@ export class FileTransferService {
       drainsBy: Map<string, number>;
       // A DM rides one link; a room file reaches every neighbor.
       isDM: boolean;
+      // The frame its fragments were cut to (or its one packet's length),
+      // which a link has to carry for it to go on.
+      frameLength: number;
       // Set once every fragment is queued, until it counts as sent.
       settleTimer: ReturnType<typeof setTimeout> | null;
       onOutcome?: SendOutcome;
@@ -293,7 +338,8 @@ export class FileTransferService {
   private readonly getDegree: () => number;
   private readonly ackPrivateFile?: AckPrivateFileFn;
   private readonly bleQueuesFor?: BleQueuesFn;
-  private readonly hasFanoutLink?: () => boolean;
+  private readonly hasFanoutLink?: HasFanoutLinkFn;
+  private readonly frameFor?: FrameBudgetFn;
   // Hands a finished live stream's file to the row the stream left; true when
   // it took the row. Set by mesh-service once live video is running.
   absorbLiveVideo?: (
@@ -326,9 +372,10 @@ export class FileTransferService {
     getDegree: () => number = () => 0,
     ackPrivateFile?: AckPrivateFileFn,
     bleQueuesFor?: BleQueuesFn,
-    // Whether any link a room file goes down is still open, on any transport,
-    // asked once a closed link is gone from it. Absent, none is.
-    hasFanoutLink?: () => boolean,
+    // Asked once a closed link has left the fanout, and after a refusal.
+    // Absent, a closed link leaves none, and a refusal is a busy radio.
+    hasFanoutLink?: HasFanoutLinkFn,
+    frameFor?: FrameBudgetFn,
   ) {
     this.identity = identity;
     this.broadcast = broadcast;
@@ -341,6 +388,7 @@ export class FileTransferService {
     this.ackPrivateFile = ackPrivateFile;
     this.bleQueuesFor = bleQueuesFor;
     this.hasFanoutLink = hasFanoutLink;
+    this.frameFor = frameFor;
   }
 
   // Receive a fully reassembled FILE_TRANSFER packet from the fragment layer.
@@ -484,11 +532,37 @@ export class FileTransferService {
     }
 
     // One packet becomes many BLE fragments; a small file may fit in one frame.
+    // The floor is the narrowest frame that carries it: whole, or in no more
+    // fragments than a receiver accepts and this path's pacing finishes inside
+    // PACED_SEND_LIMIT_MS. A file whose floor no link clears (a DM's link, or
+    // every neighbor of an all-Bluetooth room) fails here rather than as a
+    // card that never finishes.
     const encoded = encodePacket(pkt);
-    const items: Packet[] =
-      encoded.length > MAX_BLE_FRAME
-        ? fragmentPacket(pkt, this.identity, encoded)
-        : [pkt];
+    const spacing = this.spacingFor(isDM, recipientPeerID);
+    const floor = Math.min(
+      encoded.length,
+      smallestFragmentFrame(
+        encoded.length,
+        spacing > 0 ? Math.floor(PACED_SEND_LIMIT_MS / spacing) : undefined,
+      ),
+    );
+    const frame =
+      this.frameFor === undefined
+        ? MAX_BLE_FRAME
+        : this.frameFor(recipientPeerID, isDM, floor);
+    if (frame === undefined || Math.min(frame, MAX_BLE_FRAME) < floor) {
+      onOutcome?.(false);
+      return;
+    }
+    let items: Packet[];
+    if (encoded.length <= Math.min(frame, MAX_BLE_FRAME)) {
+      items = [pkt];
+    } else if (canFragment(encoded.length, frame)) {
+      items = fragmentPacket(pkt, this.identity, encoded, frame);
+    } else {
+      onOutcome?.(false);
+      return;
+    }
 
     // A counter, not just the clock: two attachments queued in the same
     // millisecond would otherwise share an id, and the second would take over
@@ -505,6 +579,7 @@ export class FileTransferService {
       started: false,
       drainsBy: new Map(),
       isDM,
+      frameLength: Math.min(encoded.length, frame, MAX_BLE_FRAME),
       settleTimer: null,
       onOutcome,
     });
@@ -579,12 +654,13 @@ export class FileTransferService {
 
     // Its turn has come, so its card's stall clock starts now rather than at
     // the moment it joined the queue behind somebody's minute-long transfer.
-    if (next.transferId !== undefined) {
-      const starting = this.outbound.get(next.transferId);
-      if (starting !== undefined && !starting.started) {
-        starting.started = true;
-        useTransferStore.getState().advance(next.transferId, 0);
-      }
+    const sending =
+      next.transferId !== undefined
+        ? this.outbound.get(next.transferId)
+        : undefined;
+    if (next.transferId !== undefined && sending?.started === false) {
+      sending.started = true;
+      useTransferStore.getState().advance(next.transferId, 0);
     }
 
     let accepted = false;
@@ -603,7 +679,7 @@ export class FileTransferService {
     try {
       accepted = next.isDM
         ? await this.unicast(next.recipientPeerID, next.pkt)
-        : await this.broadcast(next.pkt);
+        : await this.broadcast(next.pkt, sending?.frameLength ?? 0);
     } catch {
       // A transport that threw is a transport that did not take it.
       accepted = false;
@@ -619,7 +695,7 @@ export class FileTransferService {
     if (accepted) {
       if (tx !== undefined) {
         tx.refusals = 0;
-        this.noteBleQueues(tx.drainsBy, next.recipientPeerID, next.isDM);
+        this.noteBleQueues(tx, next.recipientPeerID);
       }
       if (next.transferId !== undefined) {
         this.reportSendProgress(next.transferId, next.weight ?? 0);
@@ -632,11 +708,13 @@ export class FileTransferService {
       // gone, so requeueing would resurrect a transfer the user stopped.
     } else {
       tx.refusals += 1;
-      // A DM whose peer has no link left cannot be taken by any amount of
-      // backing off, and retrying it holds the shared queue for everyone
-      // else's attachments for the full refusal budget.
-      const unreachable =
-        next.isDM && this.isReachable?.(next.recipientPeerID) === false;
+      // A fragment no remaining link can carry (a DM's peer gone, or every
+      // link left too narrow for it) cannot be taken by any amount of backing
+      // off, and retrying it holds the shared queue for everyone else's
+      // attachments for the full refusal budget.
+      const unreachable = next.isDM
+        ? this.isReachable?.(next.recipientPeerID, tx.frameLength) === false
+        : this.hasFanoutLink?.(tx.frameLength) === false;
       if (unreachable || tx.refusals >= REFUSAL_LIMIT) {
         this.failTransfer(next.transferId);
       } else {
@@ -711,16 +789,22 @@ export class FileTransferService {
   // up with the spacing drains at least that fast. Only the latest write per
   // link counts, as everything before it sits ahead of it in the same queue.
   private noteBleQueues(
-    drainsBy: Map<string, number>,
+    tx: {
+      readonly drainsBy: Map<string, number>;
+      readonly isDM: boolean;
+      readonly frameLength: number;
+    },
     recipientPeerID: string,
-    isDM: boolean,
   ): void {
-    const queues = this.bleQueuesFor?.(recipientPeerID, isDM) ?? [];
+    const queues =
+      this.bleQueuesFor?.(recipientPeerID, tx.isDM, tx.frameLength) ?? [];
     if (queues.length === 0) return;
-    const spacing = isDM ? FRAGMENT_SPACING_DIRECTED_MS : FRAGMENT_SPACING_MS;
+    const spacing = tx.isDM
+      ? FRAGMENT_SPACING_DIRECTED_MS
+      : FRAGMENT_SPACING_MS;
     const now = Date.now();
     for (const { linkID, depth } of queues) {
-      drainsBy.set(linkID, now + depth * spacing + DRAIN_MARGIN_MS);
+      tx.drainsBy.set(linkID, now + depth * spacing + DRAIN_MARGIN_MS);
     }
   }
 
@@ -739,7 +823,10 @@ export class FileTransferService {
       tx.drainsBy.delete(linkID);
       if (tx.isDM) {
         this.failTransfer(transferId);
-      } else if (tx.drainsBy.size === 0 && this.hasFanoutLink?.() !== true) {
+      } else if (
+        tx.drainsBy.size === 0 &&
+        this.hasFanoutLink?.(tx.frameLength) !== true
+      ) {
         this.failTransfer(transferId);
       }
     }

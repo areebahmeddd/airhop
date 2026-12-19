@@ -728,9 +728,6 @@ export const strings = {
   "chat.ring.sent_not_allowed": "Ring sent · not allowed",
 
   "chat.attach.send_anyway": "Send anyway",
-  "chat.attach.bitchat_too_big": "This may not arrive",
-  "chat.attach.bitchat_too_big_body":
-    "{name} is on bitchat, which gives up on a large file part-way through. Under about 350 KiB is reliable. Sending it to an Airhop contact has no such limit.",
   "chat.attach.bitchat_unopenable": "They may not be able to open this",
   "chat.attach.bitchat_unopenable_body":
     "{name} is on bitchat, which shows photos and voice notes but lists anything else as a file it cannot open. It will arrive, they just may not be able to view it.",

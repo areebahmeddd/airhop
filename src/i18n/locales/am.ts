@@ -653,9 +653,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "ደወል ተልኳል · በጣም ቶሎ",
   "chat.ring.sent_not_allowed": "ደወል ተልኳል · አልተፈቀደም",
   "chat.attach.send_anyway": "ለማንኛውም ላክ",
-  "chat.attach.bitchat_too_big": "ይህ ላይደርስ ይችላል",
-  "chat.attach.bitchat_too_big_body":
-    "{name} በbitchat ላይ ነው፤ እሱ ደግሞ ትልቅ ፋይልን በመሃል ላይ ይተወዋል። ከ350 KiB በታች አስተማማኝ ነው። ለAirhop እውቂያ መላክ እንዲህ ያለ ገደብ የለውም።",
   "chat.attach.bitchat_unopenable": "ይህን መክፈት ላይችሉ ይችላሉ",
   "chat.attach.bitchat_unopenable_body":
     "{name} በbitchat ላይ ነው፤ እሱ ፎቶዎችንና የድምፅ መልእክቶችን ያሳያል፤ ሌላውን ግን ሊከፍተው እንደማይችል ፋይል ይዘረዝረዋል። ይደርሳል፤ ላያዩት ብቻ ይችላሉ።",

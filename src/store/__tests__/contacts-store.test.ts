@@ -71,6 +71,26 @@ describe("setNostrPubkey", () => {
   });
 });
 
+describe("replaceNostrPubkey", () => {
+  it("replaces a key already bound", () => {
+    state().addContact(makeContact({ nostrPubkeyHex: "cc".repeat(32) }));
+    state().replaceNostrPubkey("aabbccdd00112233", "dd".repeat(32));
+    expect(state().getContact("aabbccdd00112233")?.nostrPubkeyHex).toBe(
+      "dd".repeat(32),
+    );
+  });
+
+  it("still never invents a contact, nor binds an empty key", () => {
+    state().replaceNostrPubkey("aabbccdd00112233", "dd".repeat(32));
+    expect(state().getContact("aabbccdd00112233")).toBeUndefined();
+    state().addContact(makeContact({ nostrPubkeyHex: "cc".repeat(32) }));
+    state().replaceNostrPubkey("aabbccdd00112233", "");
+    expect(state().getContact("aabbccdd00112233")?.nostrPubkeyHex).toBe(
+      "cc".repeat(32),
+    );
+  });
+});
+
 // A name only you see, kept apart from the one they announce.
 //
 // As one field, renaming somebody would destroy the only copy of what they

@@ -136,7 +136,9 @@ interface ContactsState {
   //   localNickname    kept unless the caller supplies one
   //   nickname         a name already on file wins over one arriving now
   //   nostrPubkeyHex   first key wins, matching setNostrPubkey, bar an
-  //                    in-person scan, which replaces it with the keys
+  //                    in-person scan, which replaces it with the keys, and
+  //                    a 0x22 the npub signed over the peer's mesh keys
+  //                    (replaceNostrPubkey)
   //   noise/signing    filled when absent, replaced only by an in-person scan
   //
   // The last is the security-relevant one. `signingPubKeyHex` is not a display
@@ -161,6 +163,12 @@ interface ContactsState {
   // not authoritative). No-op when no contact exists for the peer,
   // so we never manufacture a contact for a stranger just because we heard them.
   setNostrPubkey: (peerID: string, nostrPubkeyHex: string) => void;
+  // The one exception, for a 0x22 the caller verified under a proven session:
+  // the npub signed this peer's mesh keys and the session proves the Noise
+  // key. A bitchat phone can regenerate its Nostr key and keep its Noise key,
+  // and the old npub would then take DMs that never arrive. Still no-op when
+  // no contact exists.
+  replaceNostrPubkey: (peerID: string, nostrPubkeyHex: string) => void;
   // Bind the mesh keys a peer PROVED, onto a contact saved without them.
   //
   // `saveIfAbsent` reaches only what the live registry held at that instant, so
@@ -336,6 +344,21 @@ export const useContactsStore = create<ContactsState>()(
             existing.nostrPubkeyHex !== undefined &&
             existing.nostrPubkeyHex.length > 0
           )
+            return state;
+          return {
+            contacts: {
+              ...state.contacts,
+              [peerID]: { ...existing, nostrPubkeyHex },
+            },
+          };
+        });
+      },
+
+      replaceNostrPubkey(peerID, nostrPubkeyHex) {
+        if (nostrPubkeyHex.length === 0) return;
+        set((state) => {
+          const existing = state.contacts[peerID];
+          if (!existing || existing.nostrPubkeyHex === nostrPubkeyHex)
             return state;
           return {
             contacts: {

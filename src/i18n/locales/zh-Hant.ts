@@ -655,9 +655,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "已響鈴 · 過於頻繁",
   "chat.ring.sent_not_allowed": "已響鈴 · 未獲允許",
   "chat.attach.send_anyway": "還是傳送",
-  "chat.attach.bitchat_too_big": "這可能送不到",
-  "chat.attach.bitchat_too_big_body":
-    "{name} 用的是 bitchat，它遇到大檔案會傳到一半就放棄。大約 350 KiB 以下比較可靠。傳給 Airhop 聯絡人則沒有這種限制。",
   "chat.attach.bitchat_unopenable": "對方可能打不開這個",
   "chat.attach.bitchat_unopenable_body":
     "{name} 用的是 bitchat，它能顯示照片和語音留言，其餘一律列為打不開的檔案。檔案會送到，只是對方可能看不了。",

@@ -711,9 +711,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "Sonnerie envoyée · trop tôt",
   "chat.ring.sent_not_allowed": "Sonnerie envoyée · non autorisée",
   "chat.attach.send_anyway": "Envoyer quand même",
-  "chat.attach.bitchat_too_big": "Cela pourrait ne pas arriver",
-  "chat.attach.bitchat_too_big_body":
-    "{name} est sur bitchat, qui abandonne en cours de route sur un gros fichier. En dessous de 350 KiB environ, c’est fiable. L’envoyer à un contact Airhop n’a pas cette limite.",
   "chat.attach.bitchat_unopenable": "Il pourrait ne pas réussir à l’ouvrir",
   "chat.attach.bitchat_unopenable_body":
     "{name} est sur bitchat, qui affiche les photos et les notes vocales mais liste tout le reste comme un fichier qu’il ne peut pas ouvrir. Cela arrivera, mais il ne pourra peut-être pas le voir.",

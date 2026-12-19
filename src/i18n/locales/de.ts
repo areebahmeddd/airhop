@@ -716,9 +716,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "Geklingelt · zu früh",
   "chat.ring.sent_not_allowed": "Geklingelt · nicht erlaubt",
   "chat.attach.send_anyway": "Trotzdem senden",
-  "chat.attach.bitchat_too_big": "Das kommt vielleicht nicht an",
-  "chat.attach.bitchat_too_big_body":
-    "{name} nutzt bitchat, und das bricht bei einer großen Datei mittendrin ab. Unter etwa 350 KiB ist zuverlässig. An einen Airhop-Kontakt gesendet gibt es diese Grenze nicht.",
   "chat.attach.bitchat_unopenable":
     "Das lässt sich dort vielleicht nicht öffnen",
   "chat.attach.bitchat_unopenable_body":

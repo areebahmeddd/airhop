@@ -20,8 +20,8 @@
 // point, and judged as text it would read as one text spread around.
 
 import {
-  isBoundedReaction,
   MAX_REPLY_SNIPPET_LENGTH,
+  parseReaction,
   parseReply,
 } from "../mesh/wire/message-interaction";
 import { countLinks } from "./link-counter";
@@ -160,7 +160,7 @@ export class SpamFilter {
     state.rate.prune(oldestTrusted);
 
     const verdict =
-      isText && !isBoundedReaction(content)
+      isText && parseReaction(content) === null
         ? this.judgeText(senderKey, state, content, time, now)
         : admitRate(state, [1, 0, 0], time, now);
     this.senders.set(senderKey, state);

@@ -686,9 +686,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "벨 울림 · 너무 잦음",
   "chat.ring.sent_not_allowed": "벨 울림 · 허용되지 않음",
   "chat.attach.send_anyway": "그래도 보내기",
-  "chat.attach.bitchat_too_big": "도착하지 않을 수 있습니다",
-  "chat.attach.bitchat_too_big_body":
-    "{name}은(는) bitchat을 쓰는데, 큰 파일은 중간에 포기합니다. 약 350 KiB 이하가 안정적입니다. Airhop 연락처에게 보낼 때는 이런 제한이 없습니다.",
   "chat.attach.bitchat_unopenable": "상대가 열지 못할 수 있습니다",
   "chat.attach.bitchat_unopenable_body":
     "{name}은(는) bitchat을 쓰는데, 사진과 음성 메모는 보여주지만 나머지는 열 수 없는 파일로 표시합니다. 도착은 하지만 볼 수 없을 수 있습니다.",

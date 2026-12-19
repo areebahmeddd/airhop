@@ -22,6 +22,7 @@ import type { CBManagerState, DeviceOS } from "./os";
 
 const EVT_LINK_CONNECTED = "AirhopBLE.linkConnected";
 const EVT_LINK_DISCONNECTED = "AirhopBLE.linkDisconnected";
+const EVT_LINK_MAX_FRAME_CHANGED = "AirhopBLE.linkMaxFrameChanged";
 const EVT_ADAPTER_STATE = "AirhopBLE.adapterStateChanged";
 const EVT_PACKET_RECEIVED = "AirhopBLE.packetReceived";
 const EVT_RSSI_UPDATED = "AirhopBLE.rssiUpdated";
@@ -416,6 +417,7 @@ export class IosBleModule implements BleNativeModule {
     linkID: string,
     role: "central" | "peripheral",
     rssi: number,
+    maxFrame?: number,
   ): void {
     const generation = this.os.gattGeneration;
     if (role === "central") {
@@ -425,7 +427,16 @@ export class IosBleModule implements BleNativeModule {
       this.peripheralLinks.set(linkID, { generation });
     }
     this.os.runOnThread("bleQueue", () => {
-      this.emitEvent(EVT_LINK_CONNECTED, { linkID, role, rssi });
+      this.emitEvent(EVT_LINK_CONNECTED, { linkID, role, rssi, maxFrame });
+    });
+  }
+
+  // The central's MTU exchange landed after it subscribed, which iOS notices
+  // on its next write.
+  fabricMaxFrameChanged(linkID: string, maxFrame: number): void {
+    if (!this.peripheralLinks.has(linkID)) return;
+    this.os.runOnThread("bleQueue", () => {
+      this.emitEvent(EVT_LINK_MAX_FRAME_CHANGED, { linkID, maxFrame });
     });
   }
 

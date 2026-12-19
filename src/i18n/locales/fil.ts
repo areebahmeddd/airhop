@@ -719,9 +719,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "Naipadala ang tawag · masyadong maaga",
   "chat.ring.sent_not_allowed": "Naipadala ang tawag · hindi pinapayagan",
   "chat.attach.send_anyway": "Ipadala pa rin",
-  "chat.attach.bitchat_too_big": "Maaaring hindi ito dumating",
-  "chat.attach.bitchat_too_big_body":
-    "Nasa bitchat si {name}, na sumusuko sa gitna kapag malaki ang file. Maaasahan ang mas mababa sa mga 350 KiB. Walang ganoong limitasyon kapag ipinadala ito sa isang contact sa Airhop.",
   "chat.attach.bitchat_unopenable": "Maaaring hindi nila ito mabuksan",
   "chat.attach.bitchat_unopenable_body":
     "Nasa bitchat si {name}, na nagpapakita ng mga larawan at voice note pero inililista ang lahat ng iba bilang file na hindi nito mabuksan. Darating ito, hindi lang nila ito matitingnan.",

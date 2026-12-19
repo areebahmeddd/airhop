@@ -1,9 +1,8 @@
 // Fit a photo inside the 256 KiB send budget (MAX_SENT_IMAGE_BYTES) before it
 // is sent.
 //
-// A phone camera produces several megabytes, and at Bluetooth's ~18 KiB/s even
-// a file at the 512 KiB photo cap takes most of bitchat's 30-second assembly
-// window (see MAX_SENT_IMAGE_BYTES).
+// A phone camera produces several megabytes, and Bluetooth carries about
+// 18 KiB/s: even a photo at the 512 KiB receive cap takes half a minute.
 //
 // It changes nothing on the wire. The result is an ordinary JPEG in an ordinary
 // FILE_TRANSFER packet, so a bitchat peer sees a photo it already knew how to

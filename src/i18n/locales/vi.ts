@@ -692,9 +692,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "Đã gọi chuông · quá sớm",
   "chat.ring.sent_not_allowed": "Đã gọi chuông · không được phép",
   "chat.attach.send_anyway": "Vẫn gửi",
-  "chat.attach.bitchat_too_big": "Tệp này có thể không tới nơi",
-  "chat.attach.bitchat_too_big_body":
-    "{name} đang dùng bitchat, ứng dụng này bỏ dở giữa chừng với tệp lớn. Dưới khoảng 350 KiB thì đáng tin cậy. Gửi cho một liên hệ Airhop thì không có giới hạn như vậy.",
   "chat.attach.bitchat_unopenable": "Họ có thể không mở được tệp này",
   "chat.attach.bitchat_unopenable_body":
     "{name} đang dùng bitchat, ứng dụng này hiện được ảnh và tin nhắn thoại nhưng liệt mọi thứ khác thành tệp nó không mở được. Tệp sẽ tới nơi, chỉ là họ có thể không xem được.",

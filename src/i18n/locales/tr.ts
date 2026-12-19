@@ -700,9 +700,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "Çaldırıldı · çok erken",
   "chat.ring.sent_not_allowed": "Çaldırıldı · izin verilmedi",
   "chat.attach.send_anyway": "Yine de gönder",
-  "chat.attach.bitchat_too_big": "Bu ulaşmayabilir",
-  "chat.attach.bitchat_too_big_body":
-    "{name} bitchat kullanıyor ve büyük bir dosyada yarı yolda pes ediyor. Yaklaşık 350 KiB altı güvenilirdir. Bir Airhop kişisine göndermenin böyle bir sınırı yoktur.",
   "chat.attach.bitchat_unopenable": "Bunu açamayabilirler",
   "chat.attach.bitchat_unopenable_body":
     "{name} bitchat kullanıyor; fotoğrafları ve sesli notları gösterir ama diğer her şeyi açamadığı bir dosya olarak listeler. Ulaşacak, yalnızca görüntüleyemeyebilirler.",

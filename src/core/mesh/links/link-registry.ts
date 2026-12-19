@@ -6,8 +6,9 @@
 // sockets, so they are not this file's concern.
 //
 // It holds links and answers questions about them. What it decides is which
-// of a peer's links a broadcast goes down, a link-table question, and which
-// Bluetooth links are too backed up to take live media (CROWDED_BLE_QUEUE).
+// of a peer's links a broadcast goes down, a link-table question, which
+// Bluetooth links are too backed up to take live media (CROWDED_BLE_QUEUE),
+// and which are too narrow for a frame (maxFrame).
 // Which packet goes where, what makes a peer count as direct, and what a
 // refused write means all stay in services/mesh-service.ts.
 //
@@ -20,6 +21,7 @@
 // writers are injected and nothing here imports native code, so this runs in CI
 // without a radio.
 
+import { MAX_BLE_FRAME } from "../routing/fragment-manager";
 import { BLE_PACKET_BUDGET } from "../video/live-video-quality";
 import { LIVE_WRITE_TTL_MS } from "./write-deadline";
 
@@ -99,6 +101,10 @@ interface FastestOptions {
 interface BroadcastOptions {
   // Restrict to one transport.
   readonly kind?: TransportKind;
+  // Leave out the links that cannot deliver a frame this long whole (maxFrame).
+  // `broadcast` holds it to at least the bytes it writes; a caller passes more
+  // to keep a short frame off links too narrow for the rest of its stream.
+  readonly frame?: number;
   // The link the bytes arrived on, for a relay. Nothing goes back down it, nor
   // to the peer bound to it on any other link: that peer already holds them.
   readonly exclude?: string;
@@ -107,6 +113,10 @@ interface BroadcastOptions {
   // link that never hears one stays unbound and takes a copy of everything.
   readonly everyLink?: boolean;
 }
+
+// A Bluetooth broadcast's options, for a caller carrying them through several
+// writes, as a packet cut into fragments for the fanout is.
+export type BluetoothScope = Omit<BroadcastOptions, "kind">;
 
 export class LinkRegistry {
   // linkID to the transport that opened it, in the order links came up.
@@ -143,6 +153,11 @@ export class LinkRegistry {
     { depth: number; atMs: number }
   >();
 
+  // linkID to the longest frame its native module said it delivers whole.
+  // Bluetooth only: a notification is held to the MTU the far central
+  // negotiated, which can be far under MAX_BLE_FRAME.
+  private readonly maxFrameByLink = new Map<string, number>();
+
   private sent = 0;
 
   constructor(
@@ -153,9 +168,20 @@ export class LinkRegistry {
   // ---- Lifecycle ----
 
   // Idempotent, so a repeated event for a link we hold leaves its binding alone.
-  open(kind: TransportKind, linkID: string): void {
-    if (this.kindByLink.has(linkID)) return;
-    this.kindByLink.set(linkID, kind);
+  // A `maxFrame` still lands on a link already held: a frame that arrived
+  // before the connect event opens the link without one.
+  open(kind: TransportKind, linkID: string, maxFrame?: number): void {
+    if (!this.kindByLink.has(linkID)) this.kindByLink.set(linkID, kind);
+    if (maxFrame !== undefined) this.setMaxFrame(linkID, maxFrame);
+  }
+
+  // A link's native module reporting a new frame limit, as it does when the
+  // far central's MTU exchange lands after its subscription. Ignored for a
+  // link we do not hold, and for a value that is not a frame length.
+  setMaxFrame(linkID: string, maxFrame: number): void {
+    if (!this.kindByLink.has(linkID)) return;
+    if (!Number.isInteger(maxFrame) || maxFrame <= 0) return;
+    this.maxFrameByLink.set(linkID, maxFrame);
   }
 
   // Returns the peer only when this was its last link, so the caller can run
@@ -168,6 +194,7 @@ export class LinkRegistry {
   close(linkID: string): string | undefined {
     this.kindByLink.delete(linkID);
     this.depthByLink.delete(linkID);
+    this.maxFrameByLink.delete(linkID);
     const peerID = this.peerByLink.get(linkID);
     this.peerByLink.delete(linkID);
     if (peerID === undefined) return undefined;
@@ -188,7 +215,7 @@ export class LinkRegistry {
   // Binding adds a link rather than replacing the peer's others, so a peer
   // reached over two transports, or over both Bluetooth roles, keeps all of them.
   // Most recently bound goes first, which is the one a send prefers within a
-  // transport.
+  // transport among links of equal room and proof (inSendOrder).
   bind(linkID: string, peerID: string): void {
     if (!this.kindByLink.has(linkID)) return;
     // A link claimed by a different peer keeps one owner: drop the old claim
@@ -275,18 +302,45 @@ export class LinkRegistry {
   // must not send a packet back down the link it arrived on, and should try the
   // peer's other links before falling back to flooding.
   //
-  // Ordered by `SEND_PREFERENCE`, then most recently bound first within a
-  // transport, which is the link the peer most recently proved it was on.
+  // Ordered by `SEND_PREFERENCE`, then within a transport as inSendOrder
+  // ranks them.
   linksFor(peerID: string): readonly Link[] {
     const linkIDs = this.linksByPeer.get(peerID);
     if (linkIDs === undefined) return [];
     const links: Link[] = [];
     for (const kind of SEND_PREFERENCE) {
-      for (const id of linkIDs) {
-        if (this.kindByLink.get(id) === kind) links.push({ id, kind });
+      const ofKind = linkIDs.filter((id) => this.kindByLink.get(id) === kind);
+      for (const id of this.inSendOrder(peerID, ofKind)) {
+        links.push({ id, kind });
       }
     }
     return links;
+  }
+
+  // Roomiest first, then one a handshake proved, then most recently bound
+  // (the sort is stable). A peer met in both Bluetooth roles is two links that
+  // can differ several times over: the one we write to takes long writes to
+  // MAX_BLE_FRAME, the one we notify on only what its central's MTU allows.
+  // Preferring the roomier keeps a packet whole, or in fewer fragments, and
+  // gives every caller asking for the peer's link the same answer, so a file's
+  // fragments and the queue watched for them are the same link.
+  //
+  // Proof before recency because anyone in range can replay a peer's announce
+  // onto a link of their own, and binding it makes it the most recent. Sent
+  // down it, a DM is dropped unread; a link the session's handshake came over
+  // cannot be claimed that way. Only at equal room: a roomier link still leads,
+  // proven or not, or every file to a peer would be cut for its narrow one.
+  //
+  // Room counts only up to MAX_BLE_FRAME (cutFrame), the most any write uses,
+  // so a link reporting more (an MTU of 517 on iOS) does not outrank a proven
+  // one at 512. Wi-Fi Aware and LAN, unlimited, tie there too and fall to
+  // proof.
+  private inSendOrder(peerID: string, linkIDs: string[]): string[] {
+    const proven = (id: string): number =>
+      this.provenByLink.get(id) === peerID ? 1 : 0;
+    return linkIDs.sort(
+      (a, b) => this.cutFrame(b) - this.cutFrame(a) || proven(b) - proven(a),
+    );
   }
 
   // The peer's preferred link among those a handshake proved, for a write that
@@ -302,7 +356,9 @@ export class LinkRegistry {
   // from its origin and at every relay: a peer held on Bluetooth and LAN takes
   // the LAN copy alone, and the Bluetooth airtime goes to neighbors with
   // nothing faster. `exclude` is a relay's ingress link, as in `fanout`.
-  fastestLinks(exclude?: string): readonly Link[] {
+  // `frame` leaves out links too narrow for it, and a peer none of whose
+  // links is wide enough.
+  fastestLinks(exclude?: string, frame?: number): readonly Link[] {
     const ingressPeer =
       exclude === undefined ? undefined : this.peerByLink.get(exclude);
     const links: Link[] = [];
@@ -313,9 +369,13 @@ export class LinkRegistry {
       if (kind === undefined) continue;
       const peerID = this.peerByLink.get(linkID);
       if (peerID !== undefined && peerID === ingressPeer) continue;
-      const fastest = peerID === undefined ? undefined : this.linkFor(peerID);
-      const link = fastest ?? { id: linkID, kind };
-      if (seen.has(link.id)) continue;
+      const link =
+        peerID === undefined
+          ? this.fits(linkID, frame)
+            ? { id: linkID, kind }
+            : undefined
+          : this.linksFor(peerID).find((l) => this.fits(l.id, frame));
+      if (link === undefined || seen.has(link.id)) continue;
       seen.add(link.id);
       links.push(link);
     }
@@ -392,6 +452,46 @@ export class LinkRegistry {
     return reading.depth;
   }
 
+  // The longest frame this link delivers whole: what its native module
+  // reported for a Bluetooth link, MAX_BLE_FRAME for one that reported
+  // nothing, and no limit for Wi-Fi Aware or LAN, which stream over a socket.
+  // 0 for a link we do not hold.
+  maxFrame(linkID: string): number {
+    const kind = this.kindByLink.get(linkID);
+    if (kind === undefined) return 0;
+    if (kind !== "ble") return Number.POSITIVE_INFINITY;
+    return this.maxFrameByLink.get(linkID) ?? MAX_BLE_FRAME;
+  }
+
+  // The longest frame this node cuts its own packets to for a link: what the
+  // link delivers whole, and never past MAX_BLE_FRAME. Wi-Fi Aware and LAN
+  // carry any length whole, so only a Bluetooth write is ever cut; they count
+  // as MAX_BLE_FRAME here, which ranks them level in inSendOrder.
+  cutFrame(linkID: string): number {
+    return Math.min(this.maxFrame(linkID), MAX_BLE_FRAME);
+  }
+
+  private fits(linkID: string, frame: number | undefined): boolean {
+    return frame === undefined || frame <= this.maxFrame(linkID);
+  }
+
+  // The frame a Bluetooth broadcast with these options cuts its packets to:
+  // the narrowest write, each counted at its roomiest link (cutFrame), since a
+  // write goes down whichever of a peer's links fits. With `frame`, a write
+  // that cannot carry that many is left out, as the broadcast would leave it
+  // out, so a caller picking a fragment size can pass the smallest frame worth
+  // cutting to and keep one tiny link from shrinking everyone's. Undefined
+  // when no write is left.
+  bluetoothBudget(scope: BluetoothScope = {}): number | undefined {
+    let budget: number | undefined;
+    for (const linkIDs of this.fanout({ ...scope, kind: "ble" })) {
+      // Roomiest first (inSendOrder).
+      const roomiest = this.cutFrame(linkIDs[0]);
+      budget = budget === undefined ? roomiest : Math.min(budget, roomiest);
+    }
+    return budget;
+  }
+
   // Whether live media passes this link by (CROWDED_BLE_QUEUE). Lapsing with
   // the reading means the next live write goes and takes a fresh one, so a
   // neighbor nobody else writes to is not shut out for good.
@@ -409,10 +509,15 @@ export class LinkRegistry {
   // Rejects exactly as the radio did, so callers keep their own failure
   // handling, and resolves to the link's queue depth (LinkWriteFn). A link we
   // do not hold resolves 0 instead: it is the outcome the radio would have
-  // produced for a socket that closed a moment ago.
+  // produced for a socket that closed a moment ago. A frame longer than the
+  // link delivers whole is refused unwritten, since the far side could only
+  // drop what arrived of it.
   send(linkID: string, dataBase64: string, ttlMs = 0): Promise<number> {
     const kind = this.kindByLink.get(linkID);
     if (kind === undefined) return Promise.resolve(0);
+    if (!this.fits(linkID, frameLength(dataBase64))) {
+      return Promise.reject(new Error("FRAME_TOO_LARGE"));
+    }
     this.sent += Math.ceil((dataBase64.length * 3) / 4);
     return this.writers[kind](linkID, dataBase64, ttlMs).then((depth) => {
       // A link closed while the write was in flight stays forgotten.
@@ -431,7 +536,9 @@ export class LinkRegistry {
   // One per peer because Bluetooth is dual-role: two phones that meet each dial
   // the other, and writing both links doubles the airtime of everything the
   // mesh floods for a copy the far deduplicator throws away. Per transport, so
-  // a peer also held on LAN keeps getting its Bluetooth copy.
+  // a peer also held on LAN keeps getting its Bluetooth copy. A peer's links
+  // go in send order (inSendOrder), and a link too narrow for `frame` drops out,
+  // taking the write with it when it was the peer's last.
   private fanout(options: BroadcastOptions): string[][] {
     const ingressPeer =
       options.exclude === undefined
@@ -444,19 +551,20 @@ export class LinkRegistry {
       for (const linkID of this.linkIDs(kind)) {
         if (linkID === options.exclude) continue;
         const peerID = this.peerByLink.get(linkID);
-        if (peerID === undefined) {
-          writes.push([linkID]);
-          continue;
-        }
-        if (peerID === ingressPeer) continue;
-        if (options.everyLink === true) {
-          writes.push([linkID]);
+        if (peerID !== undefined && peerID === ingressPeer) continue;
+        if (peerID === undefined || options.everyLink === true) {
+          if (this.fits(linkID, options.frame)) writes.push([linkID]);
           continue;
         }
         if (covered.has(peerID)) continue;
         covered.add(peerID);
-        const peerLinks = this.linksByPeer.get(peerID) ?? [linkID];
-        writes.push(peerLinks.filter((id) => this.kindByLink.get(id) === kind));
+        const peerLinks = (this.linksByPeer.get(peerID) ?? [linkID]).filter(
+          (id) =>
+            this.kindByLink.get(id) === kind && this.fits(id, options.frame),
+        );
+        if (peerLinks.length > 0) {
+          writes.push(this.inSendOrder(peerID, peerLinks));
+        }
       }
     }
     return writes;
@@ -481,8 +589,9 @@ export class LinkRegistry {
     dataBase64: string,
     options: BroadcastOptions = {},
   ): Promise<boolean> {
+    const frame = Math.max(frameLength(dataBase64), options.frame ?? 0);
     const results = await Promise.all(
-      this.fanout(options).map((linkIDs) =>
+      this.fanout({ ...options, frame }).map((linkIDs) =>
         this.writeFirst(linkIDs, dataBase64, 0),
       ),
     );
@@ -497,7 +606,7 @@ export class LinkRegistry {
     dataBase64: string,
     options: FastestOptions,
   ): Promise<FastestResult> {
-    const links = this.fastestLinks(options.exclude);
+    const links = this.fastestLinks(options.exclude, frameLength(dataBase64));
     const open = links.filter((link) => !this.crowded(link));
     const skippedDepths = links
       .filter((link) => this.crowded(link))
@@ -534,11 +643,15 @@ export class LinkRegistry {
     }
     return null;
   }
+}
 
-  // Onward to everyone but the peer the bytes arrived from. A packet does not
-  // need to go back to the peer it just came from, and doing so is how a
-  // two-node mesh spins.
-  relay(dataBase64: string, ingressLinkID: string): void {
-    void this.broadcast(dataBase64, { exclude: ingressLinkID });
-  }
+// The bytes a padded base64 string decodes to, which is all bytesToBase64
+// produces: the frame a write puts on the radio.
+function frameLength(dataBase64: string): number {
+  const padding = dataBase64.endsWith("==")
+    ? 2
+    : dataBase64.endsWith("=")
+      ? 1
+      : 0;
+  return Math.floor((dataBase64.length * 3) / 4) - padding;
 }

@@ -38,6 +38,7 @@ enum AirhopBLEQueue {
 private enum BLEEvent {
   static let packetReceived = "AirhopBLE.packetReceived"
   static let linkConnected = "AirhopBLE.linkConnected"
+  static let linkMaxFrameChanged = "AirhopBLE.linkMaxFrameChanged"
   static let linkDisconnected = "AirhopBLE.linkDisconnected"
   static let rssiUpdated = "AirhopBLE.rssiUpdated"
   static let adapterStateChanged = "AirhopBLE.adapterStateChanged"
@@ -85,6 +86,10 @@ final class AirhopBLEModule: RCTEventEmitter {
   private var rescanPending = false
   // linkID -> CBCentral (peripheral role connections from remote centrals)
   private var peripheralLinks: [String: CBCentral] = [:]
+  // linkID -> the maxFrame last reported for a subscribed central. Only
+  // subscribed ones: a central that writes first has had no linkConnected for
+  // a change to amend.
+  private var peripheralMaxFrames: [String: Int] = [:]
 
   // Per-link RSSI pollers.
   //
@@ -155,6 +160,7 @@ final class AirhopBLEModule: RCTEventEmitter {
     [
       BLEEvent.packetReceived,
       BLEEvent.linkConnected,
+      BLEEvent.linkMaxFrameChanged,
       BLEEvent.linkDisconnected,
       BLEEvent.rssiUpdated,
       BLEEvent.adapterStateChanged,
@@ -1026,9 +1032,15 @@ extension AirhopBLEModule: CBPeripheralDelegate {
     guard !readyCentralLinks.contains(linkID) else { return }
     readyCentralLinks.insert(linkID)
     centralAttempts.removeValue(forKey: linkID)
+    // The longest frame this link delivers whole, which JS sizes fragments by:
+    // an acknowledged write reaches the attribute maximum as a long write, and
+    // one without response whatever the MTU allows (drainCentralLink).
+    let maxFrame = max(
+      peripheral.maximumWriteValueLength(for: .withResponse),
+      peripheral.maximumWriteValueLength(for: .withoutResponse))
     sendEvent(
       withName: BLEEvent.linkConnected,
-      body: ["linkID": linkID, "role": "central", "rssi": -99])
+      body: ["linkID": linkID, "role": "central", "rssi": -99, "maxFrame": maxFrame])
   }
 
   func peripheral(
@@ -1133,6 +1145,7 @@ extension AirhopBLEModule: CBPeripheralManagerDelegate {
       discardWrites(linkID)
     }
     peripheralLinks.removeAll()
+    peripheralMaxFrames.removeAll()
   }
 
   func peripheralManager(
@@ -1159,9 +1172,15 @@ extension AirhopBLEModule: CBPeripheralManagerDelegate {
     let linkID = peripheralLinkID(for: central)
     peripheralLinks[linkID] = central
     if liveMediaActive { applyConnectionLatency(to: central) }
+    // A notification cannot be a long write, so this link delivers whole only
+    // what the central's MTU allows, often well under 512 bytes. A central
+    // usually settles its MTU before subscribing, but CoreBluetooth reports no
+    // later change to a peripheral, so didReceiveWrite reads it again.
+    let maxFrame = central.maximumUpdateValueLength
+    peripheralMaxFrames[linkID] = maxFrame
     sendEvent(
       withName: BLEEvent.linkConnected,
-      body: ["linkID": linkID, "role": "peripheral", "rssi": -99])
+      body: ["linkID": linkID, "role": "peripheral", "rssi": -99, "maxFrame": maxFrame])
   }
 
   func peripheralManager(
@@ -1172,6 +1191,7 @@ extension AirhopBLEModule: CBPeripheralManagerDelegate {
     AirhopLog.ble.notice("BLE link down (peripheral)")
     let linkID = peripheralLinkID(for: central)
     peripheralLinks.removeValue(forKey: linkID)
+    peripheralMaxFrames.removeValue(forKey: linkID)
     discardWrites(linkID)
     sendEvent(withName: BLEEvent.linkDisconnected, body: ["linkID": linkID])
   }
@@ -1209,6 +1229,15 @@ extension AirhopBLEModule: CBPeripheralManagerDelegate {
       let linkID = peripheralLinkID(for: central)
       if peripheralLinks[linkID] == nil {
         peripheralLinks[linkID] = central
+      }
+      // An MTU exchange that landed after the subscription shows here first,
+      // since a peripheral hears of it through nothing else.
+      let maxFrame = central.maximumUpdateValueLength
+      if let reported = peripheralMaxFrames[linkID], reported != maxFrame {
+        peripheralMaxFrames[linkID] = maxFrame
+        sendEvent(
+          withName: BLEEvent.linkMaxFrameChanged,
+          body: ["linkID": linkID, "maxFrame": maxFrame])
       }
       sendEvent(
         withName: BLEEvent.packetReceived,

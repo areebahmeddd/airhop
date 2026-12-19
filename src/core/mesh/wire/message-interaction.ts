@@ -5,7 +5,9 @@
 // bitchat gives meaning to, sent wherever a text message goes: mesh
 // broadcast, location channel, DM and group. So the bounds below are the
 // receiver's, byte for byte: a reaction this side accepts and bitchat
-// refuses shows there as raw text.
+// refuses shows there as raw text. Reactions are held tighter than that: one
+// emoji on an ID-token target, so words pinned onto a message as a reaction
+// show as the message they are.
 //
 // Swift counts in grapheme clusters (`String.count`) and trims with Foundation
 // character sets, neither of which JavaScript has. `graphemes` and the two trim
@@ -36,10 +38,16 @@ export const MAX_REPLY_SNIPPET_LENGTH = 80;
 export const REACTION_TARGET_PREFIX_LENGTH = 8;
 
 const REACT_PREFIX = "[react:";
-// bitchat accepts a target of up to 16 characters and an emoji of up to 4,
-// so any 16-hex peer-ID-length key or a ZWJ family emoji fits.
-const MAX_REACTION_TARGET_LENGTH = 16;
-const MAX_REACTION_EMOJI_LENGTH = 4;
+// A message ID's leading characters: every client draws its IDs from these
+// (UUIDs, hex digests, group keys). Room for a 16-hex peer-ID-length key.
+const REACTION_TARGET = /^[0-9A-Za-z_-]{1,16}$/;
+// Ample for a ZWJ family or a tagged subdivision flag.
+const MAX_REACTION_EMOJI_CODE_POINTS = 16;
+// The whole message, counted before any grapheme work, so one padded out with
+// combining marks costs nothing to refuse.
+const MAX_REACTION_CODE_POINTS = 80;
+// The digits and symbols a keycap emoji is built on.
+const KEYCAP_BASE = /^[0-9#*]/;
 
 const REPLY_PREFIX = "> @";
 const ELLIPSIS = "…";
@@ -64,20 +72,40 @@ const STABLE_ID_HEX_LENGTH = 32;
 // ---- Whitespace, as Foundation defines it ----
 
 // CharacterSet.whitespaces on Apple platforms: Zs, tab, and U+200B, which
-// Foundation still counts as a space.
-const WS = "\\t \\u00A0\\u1680\\u2000-\\u200B\\u202F\\u205F\\u3000";
+// Foundation still counts as a space. All are single UTF-16 units.
+const WS = new Set<number>([
+  0x09, 0x20, 0xa0, 0x1680, 0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005,
+  0x2006, 0x2007, 0x2008, 0x2009, 0x200a, 0x200b, 0x202f, 0x205f, 0x3000,
+]);
 // .whitespacesAndNewlines adds U+000A to U+000D, NEL and the two separators.
 // Not String.trim(), which also strips U+FEFF and keeps NEL.
-const WSNL = `${WS}\\n\\u000B\\u000C\\r\\u0085\\u2028\\u2029`;
-const TRIM_WS = new RegExp(`^[${WS}]+|[${WS}]+$`, "g");
-const TRIM_WSNL = new RegExp(`^[${WSNL}]+|[${WSNL}]+$`, "g");
+const WSNL = new Set<number>([
+  ...WS,
+  0x0a,
+  0x0b,
+  0x0c,
+  0x0d,
+  0x85,
+  0x2028,
+  0x2029,
+]);
+
+// Index scans rather than an anchored `[...]+$` regex, which backtracks
+// quadratically over a long inner run of spaces on every message it meets.
+function trimSet(text: string, set: ReadonlySet<number>): string {
+  let start = 0;
+  let end = text.length;
+  while (start < end && set.has(text.charCodeAt(start))) start++;
+  while (end > start && set.has(text.charCodeAt(end - 1))) end--;
+  return start === 0 && end === text.length ? text : text.slice(start, end);
+}
 
 function trimWhitespace(text: string): string {
-  return text.replace(TRIM_WS, "");
+  return trimSet(text, WS);
 }
 
 function trimWhitespaceAndNewlines(text: string): string {
-  return text.replace(TRIM_WSNL, "");
+  return trimSet(text, WSNL);
 }
 
 // ---- Grapheme clusters ----
@@ -284,8 +312,7 @@ const strictUtf8 = new TextDecoder("utf-8", { fatal: true });
 // ---- Reactions ----
 
 export interface ParsedReaction {
-  // As sent: neither case-folded nor checked for hex, since bitchat
-  // matches it case-insensitively and accepts any characters but a colon.
+  // As sent, not case-folded: bitchat matches it case-insensitively.
   targetShortID: string;
   emoji: string;
 }
@@ -293,6 +320,13 @@ export interface ParsedReaction {
 // The prefix of a message ID that a reaction carries.
 export function reactionShortID(messageID: string): string {
   return characterPrefix(messageID, REACTION_TARGET_PREFIX_LENGTH);
+}
+
+// Whether a reaction to this message would parse: an ID from the wire may hold
+// characters the target grammar refuses, and the reaction would then show as
+// its raw line.
+export function isReactionTarget(messageID: string): boolean {
+  return REACTION_TARGET.test(reactionShortID(messageID));
 }
 
 // `[react:<id8>:<emoji>]`. There is no removal form: the same token again from
@@ -318,39 +352,72 @@ export function parseReaction(content: string): ParsedReaction | null {
   const first = content.charCodeAt(start);
   if (first < 0x80 && first !== 0x5b) return null;
   if (first === 0x5b && !content.startsWith(REACT_PREFIX, start)) return null;
+  // Two UTF-16 units per code point at most, so a long text skips the count.
+  if (content.length > MAX_REACTION_CODE_POINTS * 2) return null;
+  if (!content.includes(REACT_PREFIX)) return null;
+  if (codePointCount(content) > MAX_REACTION_CODE_POINTS) return null;
 
-  const trimmed = trimWhitespaceAndNewlines(content);
-  if (!hasCharacterPrefix(trimmed, REACT_PREFIX) || !trimmed.endsWith("]")) {
-    return null;
-  }
-  const inner = trimmed.slice(REACT_PREFIX.length, -1);
-  const sep = indexOfCharacters(inner, ":");
+  const inner = reactionEnvelopeInner(content);
+  if (inner === null) return null;
+  const sep = inner.indexOf(":");
   if (sep === -1) return null;
   const targetShortID = inner.slice(0, sep);
   const emoji = inner.slice(sep + 1);
-  if (targetShortID.length === 0 || emoji.length === 0) return null;
-  if (characterCount(targetShortID) > MAX_REACTION_TARGET_LENGTH) return null;
-  if (characterCount(emoji) > MAX_REACTION_EMOJI_LENGTH) return null;
+  if (!REACTION_TARGET.test(targetShortID) || !isReactionEmoji(emoji)) {
+    return null;
+  }
   return { targetShortID, emoji };
 }
 
-// Ample for any real emoji, short of one padded with combining marks.
-const MAX_BOUNDED_REACTION_CODE_POINTS = 80;
+// A line framed as a reaction, well formed or not. A mention inside one is
+// never taken at its word, since its fields are whatever the sender typed:
+// `[react:@me:👍]` is refused as a reaction yet must not ping anyone.
+export function isReactionEnvelope(content: string): boolean {
+  if (!content.includes(REACT_PREFIX)) return false;
+  const inner = reactionEnvelopeInner(content);
+  return inner !== null && inner.includes(":") && !inner.includes("]");
+}
 
-// A reaction the public flood checks hold to its sender's rate alone. Several
-// people sending the same one, or one person toggling it, is the point, not a
-// repeat. Anything longer is judged as the text it is, and so is one with "@"
-// or whitespace in a field, which only a disguised mention or action has (as
-// bitchat judges it).
-export function isBoundedReaction(content: string): boolean {
-  // Two UTF-16 units per code point at most, so a long text skips the count.
-  if (content.length > MAX_BOUNDED_REACTION_CODE_POINTS * 2) return false;
-  if (codePointCount(content) > MAX_BOUNDED_REACTION_CODE_POINTS) return false;
-  const reaction = parseReaction(content);
+// What sits between `[react:` and the closing bracket of a one-line message.
+function reactionEnvelopeInner(content: string): string | null {
+  const trimmed = trimWhitespaceAndNewlines(content);
+  if (
+    !trimmed.startsWith(REACT_PREFIX) ||
+    !trimmed.endsWith("]") ||
+    /[\n\r]/.test(trimmed)
+  ) {
+    return null;
+  }
+  return trimmed.slice(REACT_PREFIX.length, -1);
+}
+
+// One emoji, as a chip shows it: a single grapheme of pictographs (regional
+// indicators and skin tones among them) and the components that join them,
+// holding a pictograph or a keycap. "FREE" and "t.me" are text, whatever they
+// are sent as.
+function isReactionEmoji(emoji: string): boolean {
+  const points = Array.from(emoji, (ch) => ch.codePointAt(0) ?? 0);
+  if (points.length === 0 || points.length > MAX_REACTION_EMOJI_CODE_POINTS) {
+    return false;
+  }
+  const keycap = KEYCAP_BASE.test(emoji) && points.includes(0x20e3);
+  let pictograph = false;
+  for (let i = 0; i < points.length; i++) {
+    const cp = points[i];
+    if (isPictographic(cp)) pictograph = true;
+    else if (!isEmojiComponent(cp) && !(i === 0 && keycap)) return false;
+  }
+  return (pictograph || keycap) && graphemes(emoji).length === 1;
+}
+
+// What an emoji sequence joins its pictographs with: variation selector 16,
+// ZWJ, the keycap mark and tag characters.
+function isEmojiComponent(cp: number): boolean {
   return (
-    reaction !== null &&
-    !/[@\p{White_Space}]/u.test(reaction.targetShortID) &&
-    !/[@\p{White_Space}]/u.test(reaction.emoji)
+    cp === 0xfe0f ||
+    cp === 0x200d ||
+    cp === 0x20e3 ||
+    (cp >= 0xe0020 && cp <= 0xe007f)
   );
 }
 
@@ -412,7 +479,7 @@ export interface ReactionSummary {
   hiddenMessageIDs: Set<string>;
 }
 
-// All of this user's identities count as one reactor, as in bitchat.
+// All of this user's identities count as one reactor.
 const ME = "me";
 
 function actorOf(entry: ReactionTimelineEntry): string {
@@ -618,6 +685,9 @@ export function previewOf(content: string): MessagePreview {
   const body = parseReply(content)?.body ?? content;
   const media = parseRemoteMediaMarker(body);
   if (media !== null) return { kind: "remote-media", media };
+  // A marker this side cannot read still carries a key, so it is never shown
+  // as text.
+  if (hasRemoteMediaMarkerPrefix(body)) return { kind: "file" };
   if (hasCharacterPrefix(body, VOICE_PREFIX)) return { kind: "voice" };
   if (hasCharacterPrefix(body, IMAGE_PREFIX)) return { kind: "photo" };
   if (hasCharacterPrefix(body, FILE_PREFIX)) return { kind: "file" };

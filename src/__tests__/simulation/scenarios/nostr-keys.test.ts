@@ -17,8 +17,10 @@
 //         is handed a batch.
 //   NK06  A plain NIP-17 DM from a Nostr client outside bitchat is filed as
 //         text under its npub with no receipt, a "verify:" probe is not, and
-//         the reply goes back as a bitchat1: envelope, the only form Airhop
-//         sends.
+//         the reply goes back as that client reads it, once: plain NIP-17,
+//         settled when a relay takes it, and a long one sent offline goes
+//         once relays return. A bitchat1: envelope from the same npub turns
+//         the replies back to bitchat's form.
 //   NK07  A DM down a direct link that silently stalls reaches its peer over
 //         Nostr seconds later, and shows once.
 //   NK08  A DM to a peer in range whose handshake never answers waits out
@@ -44,11 +46,13 @@ import { base64ToBytes } from "@core/encoding/base64";
 import { PacketType } from "@core/mesh/wire/packet-type";
 import {
   BITCHAT_ENVELOPE_PREFIX,
+  decodeBitchatEnvelope,
   encodeBitchatDmEnvelope,
 } from "@core/nostr/bitchat-envelope";
 import { unwrapDm, wrapDm } from "@core/nostr/gift-wrap";
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import * as nip17 from "nostr-tools/nip17";
+import * as nip59 from "nostr-tools/nip59";
 import { generateSecretKey, getPublicKey } from "nostr-tools/pure";
 import { SimDevice, type DeviceSpec } from "../harness/device";
 import { noCrashes } from "../harness/invariants";
@@ -576,7 +580,7 @@ test("NK05 a sealed DM proves its sender, and a phone without keys is handed som
   s.assert();
 });
 
-test("NK06 a plain NIP-17 DM is shown as text, and answered as bitchat1:", async () => {
+test("NK06 a plain NIP-17 DM is shown as text, and answered in kind", async () => {
   const s = (scenario = new Scenario({
     id: "NK06",
     title: "plain NIP-17 from another client",
@@ -595,6 +599,29 @@ test("NK06 a plain NIP-17 DM is shown as text, and answered as bitchat1:", async
     relay
       .eventsOfKind(1059)
       .filter((e) => e.tags.some((t) => t[0] === "p" && t[1] === strangerPub));
+  // What the stranger's client shows: plain rumors only, as nostr-tools opens
+  // them, so a bitchat1: wrap never counts.
+  const plainRepliesTo = (text: string) =>
+    wrapsToStranger().filter((e) => {
+      try {
+        return nip59.unwrapEvent(e as never, stranger).content === text;
+      } catch {
+        return false;
+      }
+    }).length;
+  const enveloped = (text: string) =>
+    wrapsToStranger().some((e) => {
+      try {
+        const dm = unwrapDm(e as never, stranger, Number.POSITIVE_INFINITY);
+        return (
+          dm.format === "legacy" &&
+          dm.content.startsWith(BITCHAT_ENVELOPE_PREFIX) &&
+          decodeBitchatEnvelope(dm.content)?.content === text
+        );
+      } catch {
+        return false;
+      }
+    });
 
   relay.inject(
     nip17.wrapEvent(stranger, { publicKey: alice.nostrPubkey }, "verify:abc"),
@@ -627,20 +654,57 @@ test("NK06 a plain NIP-17 DM is shown as text, and answered as bitchat1:", async
 
   alice.send(thread, "hi back");
   s.check(
-    "the reply is a bitchat1: envelope",
+    "the reply opens in the stranger's client as plain text",
+    await waitFor(s.world, () => plainRepliesTo("hi back") === 1, 120_000),
+  );
+  s.check(
+    "and settles once a relay takes it",
     await waitFor(
       s.world,
       () =>
-        wrapsToStranger().some((e) => {
-          try {
-            const dm = unwrapDm(e as never, stranger, Number.POSITIVE_INFINITY);
-            return dm.content.startsWith(BITCHAT_ENVELOPE_PREFIX);
-          } catch {
-            return false;
-          }
-        }),
-      120_000,
+        alice.outboxSize() === 0 &&
+        alice.messages(thread).find((m) => m.text === "hi back")?.status ===
+          "sent",
+      30_000,
     ),
+  );
+  // Past the daily republish an unanswered bitchat DM gets.
+  await s.world.advance(25 * 60 * 60 * 1000);
+  s.check(
+    "with no second copy",
+    plainRepliesTo("hi back") === 1,
+    `copies=${String(plainRepliesTo("hi back"))}`,
+  );
+
+  // Past the 255 bytes bitchat's envelope carries, as a token with its proofs
+  // runs: the plain form takes it, and one sent offline goes once relays
+  // return.
+  const long = "longer words ".repeat(50);
+  relay.setOffline(alice.id, true);
+  alice.send(thread, long);
+  await s.world.advance(60_000);
+  relay.setOffline(alice.id, false);
+  s.check(
+    "a long reply sent offline goes once relays return",
+    await waitFor(s.world, () => plainRepliesTo(long) === 1, 10 * 60_000),
+  );
+
+  relay.inject(
+    wrapDm(
+      encodeBitchatDmEnvelope(null, null, "from-bitchat", "now on bitchat")!,
+      stranger,
+      alice.nostrPubkey,
+    ).event as never,
+  );
+  await waitFor(
+    s.world,
+    () => alice.texts(thread).includes("now on bitchat"),
+    60_000,
+  );
+  alice.send(thread, "welcome over");
+  s.check(
+    "an envelope from them turns the replies back to bitchat1:",
+    await waitFor(s.world, () => enveloped("welcome over"), 120_000),
   );
 
   s.expectNone("process health", noCrashes([alice]));

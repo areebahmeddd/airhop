@@ -702,9 +702,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "Bel dibunyikan · terlalu cepat",
   "chat.ring.sent_not_allowed": "Bel dibunyikan · tidak diizinkan",
   "chat.attach.send_anyway": "Kirim saja",
-  "chat.attach.bitchat_too_big": "Ini mungkin tidak sampai",
-  "chat.attach.bitchat_too_big_body":
-    "{name} memakai bitchat, yang menyerah di tengah jalan pada berkas besar. Di bawah kira-kira 350 KiB terbilang andal. Mengirimkannya ke kontak Airhop tidak punya batas seperti itu.",
   "chat.attach.bitchat_unopenable": "Mereka mungkin tidak bisa membuka ini",
   "chat.attach.bitchat_unopenable_body":
     "{name} memakai bitchat, yang menampilkan foto dan catatan suara tetapi mendaftar hal lain sebagai berkas yang tidak bisa dibukanya. Ia akan sampai, mereka saja yang mungkin tidak bisa melihatnya.",

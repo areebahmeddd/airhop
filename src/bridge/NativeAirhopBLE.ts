@@ -119,7 +119,9 @@ export interface Spec extends TurboModule {
 // Events emitted by native code:
 //
 //   AirhopBLE.packetReceived    { linkID, dataBase64 }
-//   AirhopBLE.linkConnected     { linkID, role: 'central' | 'peripheral', rssi }
+//   AirhopBLE.linkConnected     { linkID, role: 'central' | 'peripheral', rssi,
+//                                 maxFrame? }
+//   AirhopBLE.linkMaxFrameChanged { linkID, maxFrame }
 //   AirhopBLE.linkDisconnected  { linkID }
 //   AirhopBLE.rssiUpdated       { linkID, rssi }
 //   AirhopBLE.adapterStateChanged { enabled }
@@ -128,7 +130,21 @@ export interface Spec extends TurboModule {
 //   AirhopBLE.powerStateChanged { batteryPercent, charging }  Android
 //   AirhopBLE.meshStopRequested {}                    Android
 //
-// Four of them carry a constraint worth stating:
+// Five of them carry a constraint worth stating:
+//
+// linkConnected's maxFrame is the longest frame the link delivers whole, a raw
+// number TypeScript sizes fragments by. A central link takes long writes, so at
+// least 512; a peripheral link notifies, which cannot be a long write, so only
+// its central's negotiated MTU less 3: often under 512, and 20 before any
+// exchange. Android never reports past 512, since from API 33 its write and
+// notify calls throw on a longer value; iOS reports what CoreBluetooth allows,
+// which an MTU of 517 puts a little past 512, and only relayed fragments cut by
+// a peer ever use that. A link reporting none is taken at 512.
+//
+// linkMaxFrameChanged amends a peripheral link's maxFrame when the MTU exchange
+// lands after the subscription: Android's server callbacks run on binder
+// threads in no guaranteed order, and CoreBluetooth tells a peripheral of no
+// change at all, so iOS reads the limit again on each inbound write.
 //
 // adapterStateChanged fires on a real change only. Emitting it from every
 // CBManager state callback reads as a radio change, which restarts the radios,

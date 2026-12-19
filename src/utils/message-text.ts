@@ -39,8 +39,7 @@ export function translateStored(
 }
 
 export function messageText(message: ChatMessage): string {
-  // No key means user content, or a row written before the field existed.
-  // Either way `text` is the answer.
+  // No key means user content, whose words are `text` as sent.
   if (message.systemKey === undefined) return message.text;
   return translateStored(message.systemKey, message.systemVars);
 }

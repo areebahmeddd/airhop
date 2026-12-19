@@ -622,3 +622,156 @@ describe("a file the codec cannot carry", () => {
     expect(service.pendingCount).toBe(0);
   });
 });
+
+// Fragments are cut once, for the links there when the file starts. When only
+// links too narrow for them are left, no amount of backing off gets one
+// through, and retrying holds the shared queue for everyone else.
+describe("a file no remaining link can carry", () => {
+  const DM = "dm:1122334455667788";
+  const fits182 = (frameLength: number): boolean => frameLength <= 182;
+
+  function makeNarrowService(
+    isReachable?: (peerID: string, frameLength: number) => boolean,
+    hasFanoutLink?: (frameLength: number) => boolean,
+  ) {
+    const service = new FileTransferService(
+      IDENTITY,
+      jest.fn().mockResolvedValue(false),
+      jest.fn().mockResolvedValue(false),
+      (peerID) => peerID,
+      SEAL,
+      undefined,
+      isReachable,
+      undefined,
+      undefined,
+      undefined,
+      hasFanoutLink,
+      () => 512,
+    );
+    return service;
+  }
+
+  it("fails a DM on the first refusal once its peer's links are too narrow", async () => {
+    const isReachable = jest.fn((_peerID: string, n: number) => fits182(n));
+    const service = makeNarrowService(isReachable);
+    const outcome = jest.fn();
+    service.sendBytes(FILE, META, DM, outcome);
+    await tick(1, 60);
+    expect(isReachable).toHaveBeenCalledWith("1122334455667788", 512);
+    expect(outcome).toHaveBeenCalledWith(false);
+    expect(service.pendingCount).toBe(0);
+  });
+
+  it("fails a room file on the first refusal once every link is too narrow", async () => {
+    const hasFanoutLink = jest.fn(fits182);
+    const service = makeNarrowService(undefined, hasFanoutLink);
+    const outcome = jest.fn();
+    service.sendBytes(FILE, META, "#bluetooth", outcome);
+    await tick(1, 60);
+    expect(hasFanoutLink).toHaveBeenCalledWith(512);
+    expect(outcome).toHaveBeenCalledWith(false);
+  });
+
+  it("keeps backing off while a link able to carry it is still there", async () => {
+    const service = makeNarrowService(undefined, () => true);
+    const outcome = jest.fn();
+    service.sendBytes(FILE, META, "#bluetooth", outcome);
+    await tick(5, 60);
+    expect(outcome).not.toHaveBeenCalled();
+  });
+});
+
+// A receiver drops an assembly still incomplete five minutes after its first
+// fragment, so a paced Bluetooth send is never cut for a link so narrow it
+// would take more than half of that. The floor goes to the budget, which in a
+// room leaves narrower neighbors out, and a budget under it is refused.
+describe("a paced send longer than a receiver holds the assembly", () => {
+  const PHOTO = (() => {
+    const f = new Uint8Array(400_000);
+    for (let i = 0; i < f.length; i++) f[i] = (i * 167 + 13) & 0xff;
+    return f;
+  })();
+
+  function makeFramedService(
+    frame: number | undefined | ((floor: number) => number | undefined),
+    usesBleRadio = true,
+  ) {
+    const broadcast = jest.fn().mockResolvedValue(true);
+    const frameFor = jest.fn(
+      (_peerID: string, _isDM: boolean, floor: number) =>
+        typeof frame === "function" ? frame(floor) : frame,
+    );
+    const service = new FileTransferService(
+      IDENTITY,
+      broadcast,
+      jest.fn().mockResolvedValue(true),
+      (peerID) => peerID,
+      SEAL,
+      () => usesBleRadio,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      frameFor,
+    );
+    return { service, broadcast, frameFor };
+  }
+
+  // 400 KB at 30 ms fits 5,000 fragments in 150 s: 81 data bytes each, a
+  // 129-byte frame with the envelope.
+  it("asks for a budget no narrower than it can finish at", () => {
+    const { service, frameFor } = makeFramedService(512);
+    service.sendBytes(PHOTO, META, "#bluetooth");
+    const floor = frameFor.mock.calls[0][2];
+    expect(floor).toBeGreaterThanOrEqual(129);
+    expect(floor).toBeLessThanOrEqual(130);
+  });
+
+  // 400 KB in 64-byte fragments is 6,250 of them, over three minutes at 30 ms.
+  it("is refused before it starts", () => {
+    const { service, broadcast } = makeFramedService(112);
+    const outcome = jest.fn();
+    service.sendBytes(PHOTO, META, "#bluetooth", outcome);
+    expect(outcome).toHaveBeenCalledWith(false);
+    expect(service.pendingCount).toBe(0);
+    expect(broadcast).not.toHaveBeenCalled();
+    expect(Object.keys(useTransferStore.getState().transfers)).toHaveLength(0);
+  });
+
+  // A room whose every Bluetooth neighbor is under the floor.
+  it("is refused when no link clears the floor", () => {
+    const { service, broadcast } = makeFramedService(undefined);
+    const outcome = jest.fn();
+    service.sendBytes(PHOTO, META, "#bluetooth", outcome);
+    expect(outcome).toHaveBeenCalledWith(false);
+    expect(broadcast).not.toHaveBeenCalled();
+  });
+
+  // Every write carries the budget, so the fanout leaves out a neighbor the
+  // budget left out.
+  it("hands each write the frame it was cut for", async () => {
+    const { service, broadcast } = makeFramedService(512);
+    service.sendBytes(PHOTO, META, "#bluetooth");
+    await tick();
+    expect(broadcast).toHaveBeenCalledWith(expect.anything(), 512);
+  });
+
+  it("goes when the fragments are larger", () => {
+    const { service } = makeFramedService(182);
+    const outcome = jest.fn();
+    service.sendBytes(PHOTO, META, "#bluetooth", outcome);
+    expect(outcome).not.toHaveBeenCalled();
+    expect(service.pendingCount).toBeGreaterThan(0);
+  });
+
+  // Unpaced, nothing on the path is Bluetooth and the same fragments take
+  // no time at all.
+  it("goes when nothing on the path paces it", () => {
+    const { service } = makeFramedService(112, false);
+    const outcome = jest.fn();
+    service.sendBytes(PHOTO, META, "#bluetooth", outcome);
+    expect(outcome).not.toHaveBeenCalled();
+    expect(service.pendingCount).toBeGreaterThan(0);
+  });
+});

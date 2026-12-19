@@ -694,9 +694,6 @@ export const strings: Strings = {
   "chat.ring.sent_too_soon": "呼び出し済み · 早すぎます",
   "chat.ring.sent_not_allowed": "呼び出し済み · 許可されていません",
   "chat.attach.send_anyway": "それでも送信",
-  "chat.attach.bitchat_too_big": "これは届かないかもしれません",
-  "chat.attach.bitchat_too_big_body":
-    "{name}はbitchatを使っていて、大きなファイルは途中であきらめてしまいます。およそ350KiB以下なら確実です。Airhopの連絡先に送る場合はこの制限はありません。",
   "chat.attach.bitchat_unopenable": "相手が開けないかもしれません",
   "chat.attach.bitchat_unopenable_body":
     "{name}はbitchatを使っていて、写真とボイスメモは表示できますが、それ以外は開けないファイルとして並ぶだけです。届きはしますが、見られない可能性があります。",

@@ -904,13 +904,34 @@ export class GeohashChannelService {
   // and sending first (before they message us) still routes correctly.
   // `displayName` is the `nick#last4` the channel rendered. Optional because a
   // geo DM carries no nickname: only the channel that introduced the two people
-  // knows it, and only once they have posted there.
+  // knows it, and only once they have posted there. Refused for a key whose
+  // conversation lives elsewhere (livesElsewhere), which leaves the thread
+  // on the identity it already has.
   registerGeoDmPeer(
     pubkey: string,
     geohash: string,
     displayName?: string,
   ): void {
+    if (this.livesElsewhere(pubkey, geohash)) return;
     useChatStore.getState().setGeoDmCell(pubkey, geohash, displayName);
+  }
+
+  // Whether a key's conversation belongs somewhere a geo DM in `geohash` must
+  // not reach: another cell, or a thread our main identity holds with it.
+  // bitchat and Airhop derive a key per cell, so one key writing to two of our
+  // identities is someone testing whether they are one person, and a reply in
+  // the shared thread, sent from whichever key it is bound to, would say yes.
+  // The first place wins. A thread folded away by a card exchange resolves
+  // elsewhere and is not ours to guard.
+  private livesElsewhere(pubkey: string, geohash: string): boolean {
+    const chat = useChatStore.getState();
+    const cell = chat.geoDmCells[pubkey];
+    if (cell !== undefined) return cell !== geohash;
+    const thread = dmChannel(nostrId(pubkey));
+    return (
+      chat.resolveChannel(thread) === thread &&
+      (chat.messages[thread] ?? []).some((m) => m.isSystem !== true)
+    );
   }
 
   // Send an end-to-end encrypted DM to a participant's per-geohash pubkey, from
@@ -1059,6 +1080,7 @@ export class GeohashChannelService {
     // must not learn we are here, and must not be able to reopen a thread the
     // block closed.
     if (isBlockedPubkey(dm.senderPubkey)) return;
+    if (this.livesElsewhere(dm.senderPubkey, geohash)) return;
     const env = decodeBitchatEnvelope(dm.content);
     if (env === null) return;
 
@@ -1082,10 +1104,12 @@ export class GeohashChannelService {
     // where we met is a location breadcrumb with nothing left to serve), and a
     // late message on the old rail must not quietly write it back. Nor may a
     // receipt, or a message the user's delete refused: deleting the thread
-    // dropped the cell too.
+    // dropped the cell too. Written straight to the store: livesElsewhere
+    // passed on arrival, and the row just filed would now read as a thread
+    // our main identity holds.
     const bindCell = (): void => {
       if (channel === pseudonymous) {
-        this.registerGeoDmPeer(dm.senderPubkey, geohash, name);
+        useChatStore.getState().setGeoDmCell(dm.senderPubkey, geohash, name);
       }
     };
 

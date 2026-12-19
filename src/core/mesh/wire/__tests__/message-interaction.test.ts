@@ -11,7 +11,7 @@ import {
   encodeReply,
   graphemes,
   hasRemoteMediaMarkerPrefix,
-  isBoundedReaction,
+  isReactionEnvelope,
   isReactionToggleOff,
   makeReplySnippet,
   matchesQuotedSnippet,
@@ -107,26 +107,52 @@ describe("parseReaction", () => {
     expect(parseReaction("\u000C[react:abcd1234:👍]")).toBeNull();
   });
 
-  it("bounds the target at 16 characters and the emoji at 4", () => {
-    expect(parseReaction(`[react:${"a".repeat(16)}:x]`)).not.toBeNull();
-    expect(parseReaction(`[react:${"a".repeat(17)}:x]`)).toBeNull();
-    expect(parseReaction("[react:a:hi]")?.emoji).toBe("hi");
-    expect(parseReaction("[react:a:hello]")).toBeNull();
-    expect(parseReaction("[react:a:👨\u200D👩\u200D👧\u200D👦]")?.emoji).toBe(
-      "👨\u200D👩\u200D👧\u200D👦",
-    );
-    expect(parseReaction("[react:a:👍🏽👍🏽👍🏽👍🏽]")).not.toBeNull();
-    expect(parseReaction("[react:a:👍🏽👍🏽👍🏽👍🏽👍🏽]")).toBeNull();
-    expect(parseReaction("[react:a:🇺🇸🇬🇧🇫🇷🇩🇪]")).not.toBeNull();
-    expect(parseReaction("[react:a:🇺🇸🇬🇧🇫🇷🇩🇪🇯🇵]")).toBeNull();
+  it("takes a target of up to 16 ID characters", () => {
+    expect(parseReaction(`[react:${"a".repeat(16)}:👍]`)).not.toBeNull();
+    expect(parseReaction(`[react:${"a".repeat(17)}:👍]`)).toBeNull();
+    expect(parseReaction("[react:A_b-9:👍]")).not.toBeNull();
+    for (const target of ["@alice", "ab cd", " ab ", "t.me", "ab\u0301"]) {
+      expect(parseReaction(`[react:${target}:👍]`)).toBeNull();
+    }
   });
 
-  it("splits at the first colon and keeps inner spaces", () => {
-    expect(parseReaction("[react:a:b:c]")).toEqual({
-      targetShortID: "a",
-      emoji: "b:c",
-    });
-    expect(parseReaction("[react: ab :x]")?.targetShortID).toBe(" ab ");
+  it("takes one emoji, however it is built", () => {
+    for (const emoji of [
+      "👍🏽",
+      "👨\u200D👩\u200D👧\u200D👦",
+      "🇺🇸",
+      "🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}",
+      "1\uFE0F\u20E3",
+      "#\u20E3",
+      "©",
+    ]) {
+      expect(parseReaction(`[react:a:${emoji}]`)?.emoji).toBe(emoji);
+    }
+  });
+
+  it("refuses text, several emoji, and an emoji padded with marks", () => {
+    for (const emoji of [
+      "FREE",
+      "t.me",
+      "hi",
+      "x",
+      "1",
+      "@me",
+      "👍 x",
+      "👍👍",
+      "🇺🇸🇬🇧",
+      "b:c",
+      `👍${"\u0301".repeat(3)}`,
+      `👍${"\uFE0F".repeat(16)}`,
+    ]) {
+      expect(parseReaction(`[react:a:${emoji}]`)).toBeNull();
+    }
+    expect(parseReaction(`[react:a:👍${"\u0301".repeat(900)}]`)).toBeNull();
+  });
+
+  it("refuses a reaction split over lines", () => {
+    expect(parseReaction("[react:a:\n👍]")).toBeNull();
+    expect(parseReaction("[react:a\r:👍]")).toBeNull();
   });
 
   it("needs a target and an emoji", () => {
@@ -139,39 +165,40 @@ describe("parseReaction", () => {
   });
 });
 
-describe("isBoundedReaction", () => {
-  it("takes a reaction as sent", () => {
-    expect(isBoundedReaction(encodeReaction("👍", "abcd1234-full-id"))).toBe(
+describe("isReactionEnvelope", () => {
+  it("covers every reaction", () => {
+    expect(isReactionEnvelope(encodeReaction("👍", "abcd1234-full-id"))).toBe(
       true,
     );
-    expect(
-      isBoundedReaction(
-        "[react:abcd1234:\u{1F468}\u200D\u{1F469}\u200D\u{1F467}\u200D\u{1F466}]",
-      ),
-    ).toBe(true);
+    expect(isReactionEnvelope(" [react:7831339C:❤️]\n")).toBe(true);
   });
 
-  it("refuses anything more than a reaction", () => {
-    expect(isBoundedReaction("[react:abcd1234:👍] buy now")).toBe(false);
-    expect(isBoundedReaction("plain text")).toBe(false);
-  });
-
-  it("refuses a field holding @ or whitespace, as a dressed-up mention would", () => {
+  it("covers a one-line reaction that does not parse", () => {
     for (const forged of [
-      "[react:@alice:👍]",
-      "[react:abcd1234:@me]",
-      "[react:ab cd:👍]",
-      "[react:abcd1234:👍\u00A0x]",
+      "[react:@me:👍]",
+      "[react:7831339C:@me]",
+      "[react:hugs you:🫂]",
     ]) {
-      expect(parseReaction(forged)).not.toBeNull();
-      expect(isBoundedReaction(forged)).toBe(false);
+      expect(parseReaction(forged)).toBeNull();
+      expect(isReactionEnvelope(forged)).toBe(true);
     }
   });
 
-  it("refuses an emoji padded with combining marks", () => {
-    const padded = `[react:abcd1234:e${"\u0301".repeat(80)}]`;
-    expect(parseReaction(padded)).not.toBeNull();
-    expect(isBoundedReaction(padded)).toBe(false);
+  it("leaves text around or after a reaction to be read", () => {
+    expect(isReactionEnvelope("[react:7831339C:👍] hello @me [1]")).toBe(false);
+    expect(isReactionEnvelope("hello @me [react:a:👍]")).toBe(false);
+    expect(isReactionEnvelope("[react:a:👍]\n@me")).toBe(false);
+    expect(isReactionEnvelope("[react:no-colon]")).toBe(false);
+    expect(isReactionEnvelope("plain text")).toBe(false);
+  });
+
+  it("reads a long inner run of spaces in one pass", () => {
+    // A trim that backtracks takes seconds over this, on every message.
+    const hostile = `[react:${" ".repeat(200_000)}x`;
+    const started = Date.now();
+    expect(isReactionEnvelope(hostile)).toBe(false);
+    expect(parseReaction(hostile)).toBeNull();
+    expect(Date.now() - started).toBeLessThan(1_000);
   });
 });
 
@@ -422,6 +449,7 @@ describe("previewOf", () => {
     });
     expect(previewOf(`cashuB${"a".repeat(11)}`).kind).toBe("text");
     expect(previewOf(marker(descriptor())).kind).toBe("remote-media");
+    expect(previewOf(marker(descriptor({ v: 2 })))).toEqual({ kind: "file" });
   });
 });
 
