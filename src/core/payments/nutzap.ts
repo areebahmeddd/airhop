@@ -164,7 +164,7 @@ export function parseNutzapInfo(event: Event): NutzapInfo | null {
         .map((unit) => unit.toLowerCase());
       if (units.length > 0) mintUnits[value] = units;
     } else if (name === "relay" && relays.length < MAX_RELAYS) {
-      // Held to the bar any relay a peer names is: wss to a public host. A
+      // Held to the rule for any relay a peer names: wss to a public host. A
       // payee's list cannot point this phone at its own network.
       const relay = validateRelayUrl(value);
       if (relay !== null && !relays.includes(relay)) relays.push(relay);

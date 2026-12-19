@@ -54,7 +54,7 @@ What each area holds is in [PROGRESS.md](../dev/PROGRESS.md#what-exists).
 | v0.8.0  | Identity and forward secrecy                                  | Double Ratchet passing its tests. Courier mail survives the recipient's long-term key leaking. A scanned card is trusted, a linked one is not |
 | v0.9.0  | Two transports beside Bluetooth, one fast, one cross-platform | Attachments over same-platform Wi-Fi Aware. An iPhone and an Android carrying the mesh over shared Wi-Fi with Bluetooth idle                  |
 | v0.9.5  | Localization, with the compiler enforcing completeness        | Every screen reads from the catalogs, and CI cannot regress it                                                                                |
-| v0.9.6  | A real wallet, not a token viewer                             | Ecash sent and received offline over BLE, topped up and cashed out over Lightning, and rebuilt on a new phone from twelve words               |
+| v0.9.6  | A real wallet, not a token viewer                             | Ecash sent and received offline over BLE, topped up and cashed out over Lightning, and rebuilt on a new phone from 12 words                   |
 | v1.0.0  | Production UI and public release                              | UI complete, accessibility audited, submitted to both stores                                                                                  |
 
 ### Planned
@@ -217,7 +217,7 @@ Airhop cannot be recommended for high-risk use until someone outside the project
 
 ### Risk 3: Crypto Cost on Old Phones
 
-- **Probability:** Medium. X25519 is well under a millisecond on a current phone and can be ten times slower on a budget one from 2019.
+- **Probability:** Medium. X25519 is well under a millisecond on a current phone and can be 10 times slower on a budget one from 2019.
 - **Impact:** A burst of handshakes blocks the JS thread, which also runs the UI.
 - **Mitigation:** Sessions are cached, so the X25519 cost is paid per handshake rather than per message, and inbound handshakes are rate limited (10 a minute per claimed peer, 30 first messages a minute in total). Crypto still runs on the JS thread. Moving it off is open, and is measured in the v2.0.0 low-end profiling.
 

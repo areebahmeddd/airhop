@@ -144,7 +144,7 @@ The sender seals **once** per send pass and addresses the same bytes to every co
 **On a verified announce** (`sprayCourierTo`):
 
 - **On a link a handshake proved** (`LinkRegistry.provenLinkFor`): hand over the peer's own mail with a budget of 1, retired only once the write lands (`offerHandover` / `commitHandover`); then spray half the budget of anything else, once per peer, never back to its depositor and never their own mail (`offerSpray` / `commitSpray`). Both commit only after the transport confirms, so a full GATT queue costs nothing.
-- **Heard through relays, or on a link not yet proved:** flood the peer's own mail toward them at most once per envelope per 10 minutes, and keep carrying it (`offerRemoteHandover`). Never spray: a flood cannot confirm a carrier took the copy, so no budget would be spent and every peer within seven hops would end up carrying one.
+- **Heard through relays, or on a link not yet proved:** flood the peer's own mail toward them at most once per envelope per 10 minutes, and keep carrying it (`offerRemoteHandover`). Never spray: a flood cannot confirm a carrier took the copy, so no budget would be spent and every peer within 7 hops would end up carrying one.
 
 A link is proved when a Noise handshake with the peer completes over it while it is bound to them (`noteLinkProven`), and the proof goes with the binding. A direct announce on an unproved link opens a handshake, or reruns the session already held, and its completion hands the mail over at once. The binding alone is not enough: anyone in range can replay a peer's fresh announce onto a link of their own, and a handover down it deletes the carried copy.
 

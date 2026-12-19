@@ -511,7 +511,7 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Media attachments:</strong> deleted automatically after the window you
-                choose in General (seven days by default, or 14 or 30). There is no keep-forever
+                choose in General (7 days by default, or 14 or 30). There is no keep-forever
                 option. Also removed by clearing the cache, a panic wipe, or removing the app.
               </li>
               <li>

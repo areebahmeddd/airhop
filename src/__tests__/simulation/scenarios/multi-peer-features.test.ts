@@ -1240,7 +1240,7 @@ test("F14 a group name cannot reverse or break the line it renders on", async ()
     `name=${JSON.stringify(own?.name)}`,
   );
 
-  // A creator that signs names as typed, as bitchat does: the next invite
+  // A creator that signs names only trimmed, as bitchat does: the next invite
   // carries the override and the line break, in the name and in a member's
   // nickname, and the receiver strips them after checking the signature.
   const groupStore = alice.store("groupStore");
