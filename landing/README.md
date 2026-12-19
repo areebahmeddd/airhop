@@ -43,7 +43,7 @@ React landing page for [airhop.1mindlabs.org](https://airhop.1mindlabs.org).
 
 - **INP is not measured here.** It requires real user interactions, and TBT is a lab metric that does not replace it. Use [CrUX](https://developer.chrome.com/docs/crux) or Search Console Core Web Vitals for field data. TTFB above is a lab figure and depends on the Cloudflare edge that served it.
 - **CLS is effectively zero.** Lazy-loaded sections reserve their space using sized placeholders, including the screenshot frame, relay map, and release badge.
-- **Mobile LCP is above the 2.5 s target at 3.28 s.** The page is client-rendered and the main entry chunk must download and execute before the hero can paint. Cloudflare improved FCP from 2.11 s to 1.74 s, but LCP remained almost unchanged at 3.28 s. The bottleneck is client-side execution, which prerendering the hero or deferring below-the-fold sections would address. Desktop LCP is 0.92 s.
+- **Mobile LCP is above the 2.5 s target.** The page is client-rendered, so the main entry chunk must download and execute before the hero can paint. The bottleneck is client-side execution, which prerendering the hero or deferring below-the-fold sections would address.
 - **Best Practices is 92 because of Cloudflare Bot Fight Mode.** Its injected bot-detection script is blocked by the site's `script-src 'self'` CSP, producing a console error. The script uses a per-request token, so it cannot be safely allowlisted with a fixed hash. Disabling Bot Fight Mode restores the score to 100. Adding `'unsafe-inline'` to the CSP is not recommended.
 
 ## Internationalization

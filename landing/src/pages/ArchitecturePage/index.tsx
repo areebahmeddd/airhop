@@ -319,31 +319,6 @@ export default function ArchitecturePage() {
                 gossip sync is fixed on both platforms at once, because there is only one
                 implementation of it.
               </p>
-
-              <Table
-                head={["Layer", "What lives there", "Native?"]}
-                rows={[
-                  ["src/ui/", "shared components and theme tokens", "No"],
-                  [
-                    "src/features/",
-                    "chat, discovery, wallet, contacts, settings, onboarding, lock",
-                    "No",
-                  ],
-                  ["src/store/", "Zustand slices persisted to MMKV", "No"],
-                  ["src/services/", "mesh-service, wallet-service, payment-router", "No"],
-                  [
-                    "src/core/",
-                    "crypto, mesh, nostr, payments, router, move, spam, encoding",
-                    "No",
-                  ],
-                  ["src/bridge/", "TurboModule specs, the only meeting point", "Interface only"],
-                  [
-                    "ios/ · android/",
-                    "CoreBluetooth, GATT server, Wi-Fi Aware, mDNS, Arti, foreground service",
-                    "Yes",
-                  ],
-                ]}
-              />
             </Section>
 
             <Section
@@ -460,7 +435,7 @@ export default function ArchitecturePage() {
                   [
                     "Store-and-forward",
                     "Holding a message until a route to the recipient appears",
-                    "Courier envelopes, 40 at a time, discarded after 24 hours",
+                    "Courier envelopes: a carrier holds 40 at most, each for 24 hours",
                   ],
                   [
                     "TLV",
@@ -477,7 +452,7 @@ export default function ArchitecturePage() {
                   [
                     "Ed25519",
                     "A signature scheme",
-                    "Signs what you post. Every phone checks it before showing anything, and checks files, board posts, voice, video and departures before relaying them too",
+                    "Signs what you post. Every phone checks it before showing anything, and checks announces, public posts, files, voice, video and departures before relaying them too",
                   ],
                   [
                     "X25519",
@@ -529,7 +504,7 @@ export default function ArchitecturePage() {
                   [
                     "Event kind",
                     "A number declaring what an event is for",
-                    "Twelve are used, listed in the internet layer section",
+                    "Every one Airhop uses is listed in the internet layer section",
                   ],
                   [
                     "secp256k1",
@@ -700,7 +675,7 @@ export default function ArchitecturePage() {
                     "Everything BLE carries",
                     "Everything BLE carries, same platform only",
                     "DMs, private groups and channels, location channels",
-                    "Sealed text envelopes, up to 16 KiB each",
+                    "Sealed DM text, 255 bytes per message",
                   ],
                   [
                     "Needs internet",
@@ -739,7 +714,7 @@ export default function ArchitecturePage() {
                     "Latency per hop",
                     "10 to 220 ms, randomized to avoid collisions",
                     "Network round trip",
-                    "n/a",
+                    "Link round trip",
                     "Relay round trip, more over Tor",
                     "Whenever the carrier meets the recipient",
                   ],
@@ -752,9 +727,9 @@ export default function ArchitecturePage() {
                 with nobody in the middle. A message hops from phone to phone up to seven times,
                 which is how a room becomes a mesh. It works in a field, a basement, a blackout. The
                 cost is speed: a BLE write is small, and the stack drops writes handed over faster
-                than it can send them, so fragments are paced apart. The fragment size never changes
-                across transports, because the receiver reassembles by index and the next hop may be
-                Bluetooth again.
+                than it can send them, so fragments are paced apart. Fragments stay Bluetooth-sized
+                on every transport, because the receiver reassembles by index and the next hop may
+                be Bluetooth again.
               </p>
 
               <h3 className="text-ink pt-2 text-base font-bold">Local network</h3>
@@ -813,9 +788,9 @@ export default function ArchitecturePage() {
               <Note label="How they combine">
                 A phone runs every transport it can at once. When a peer is directly linked more
                 than one way, a packet addressed to it takes the fastest link: Wi-Fi Aware, then
-                LAN, then Bluetooth. If that link drops mid-transfer the next one carries on, and
-                the receiver reassembles by index, so a file that started over Wi-Fi and finished
-                over Bluetooth looks the same on arrival.
+                LAN, then Bluetooth. If that link drops mid-transfer, another link wide enough for
+                the fragments already cut carries on, and the receiver reassembles by index, so a
+                file that started over Wi-Fi and finished over Bluetooth looks the same on arrival.
               </Note>
             </Section>
 
@@ -842,6 +817,11 @@ export default function ArchitecturePage() {
                 rows={[
                   ["TTL", "7 hops at most", "A packet circulating forever"],
                   [
+                    "Crowd clamp",
+                    "public TTL cut to 6 with 3 to 5 neighbors, 5 with 6 or more",
+                    "A dense room multiplying copies of a message that has plenty of phones to reach anyway",
+                  ],
+                  [
                     "Relay jitter",
                     "10 to 220 ms, random, longer in a crowd",
                     "Every phone in a room answering in the same millisecond and colliding",
@@ -850,11 +830,6 @@ export default function ArchitecturePage() {
                     "Deduplication",
                     "1000-entry LRU, 5 minute window",
                     "The same packet being re-forwarded every time it loops back",
-                  ],
-                  [
-                    "Crowd clamp",
-                    "public TTL cut to 6 with 3 to 5 neighbors, 5 with 6 or more",
-                    "A dense room multiplying copies of a message that has plenty of phones to reach anyway",
                   ],
                 ]}
               />
@@ -869,7 +844,9 @@ export default function ArchitecturePage() {
               <h3 className="text-ink pt-2 text-base font-bold">Fragments</h3>
               <p>
                 A BLE write is small. Anything larger than one fragment is split, paced and
-                reassembled on the far side.
+                reassembled on the far side. A send is cut once, for the narrowest Bluetooth link it
+                goes down: 464 bytes of data in a full 512-byte frame, fewer where a phone
+                negotiated less, and a link too narrow for even one fragment is left out.
               </p>
 
               <Figure caption="Fragmentation of a file at the 1 MiB cap. The cap exists to stay compatible with bitchat's decoder and to keep a transfer down to something a person will actually wait for.">
@@ -904,7 +881,7 @@ export default function ArchitecturePage() {
                   [
                     "Sync interval",
                     "1 s after a new link, then every 15 s, board posts every 60 s",
-                    "Sent to direct neighbors only, one request per kind",
+                    "Sent to direct neighbors only, one request per round",
                   ],
                   ["Message window", "6 hours", "How far back a returning peer catches up"],
                   [
@@ -933,7 +910,11 @@ export default function ArchitecturePage() {
                 head={["Limit", "Value", "Why"]}
                 rows={[
                   ["Pool size", "40 envelopes", "Bounded storage cost for the carrier"],
-                  ["Verified-tier sub-cap", "20 envelopes", "Strangers cannot crowd out favorites"],
+                  [
+                    "Verified-tier sub-cap",
+                    "20 envelopes",
+                    "Verified mail cannot crowd out favorites",
+                  ],
                   [
                     "Per-peer quota",
                     "5 favorite, 2 verified",
@@ -1031,22 +1012,10 @@ export default function ArchitecturePage() {
                 Invisible survives a relaunch and a start at boot, since it is a choice about being
                 seen. Away lasts until you change it or the app restarts.
               </p>
-
-              <Table
-                head={["Behavior", "Interval", "Why"]}
-                rows={[
-                  [
-                    "Presence broadcast",
-                    "On a new link, then 15 to 30 s",
-                    "Silent with nobody linked, so a lone phone spends nothing on it",
-                  ],
-                  ["Gossip sync", "1 s on a new link, then 15 s", "Lets a returning peer catch up"],
-                  ["Direct peer timeout", "45 s", "Handles unreported link drops beyond broadcast"],
-                  ["Mesh peer timeout", "60 s", "Relayed peers get longer, packets arrive late"],
-                  ["Geohash heartbeat", "40 to 80 s, randomized", "Avoids lockstep announcements"],
-                  ["Participant window", "5 min", "How long a key stays listed as present"],
-                ]}
-              />
+              <p>
+                A phone announces itself on each new link and then every 15 to 30 seconds, and stays
+                silent with nobody linked, so a lone phone spends nothing on it.
+              </p>
 
               <p>
                 On Android the mesh survives backgrounding through a foreground service, which is
@@ -1109,9 +1078,9 @@ export default function ArchitecturePage() {
                 would the two static keys, which stay derivable forever.
               </p>
               <p>
-                Between two Airhop phones the session itself is replaced every 24 hours, and the
-                ratchet starts fresh on the new one, so a leaked session key reads at most a day of
-                traffic.
+                Between two Airhop phones the session itself is replaced at least once a day, and
+                the ratchet starts fresh on the new one, so a leaked session key reads at most a day
+                of traffic.
               </p>
 
               <Figure caption="Every message type and what protects it. A direct message or attachment is not signed: its session proves the sender to the recipient alone, so it stays deniable.">
@@ -1285,9 +1254,10 @@ export default function ArchitecturePage() {
               </p>
               <p>
                 Staying out of the fragment scheduler is the hard part, and it is solved with size.
-                A burst is capped at 210 bytes, comfortably under the 467 bytes a fragment carries,
-                so live audio is never split, and a frame that waits over 1.5 s behind other traffic
-                is dropped rather than played late.
+                A burst is capped at 210 bytes, comfortably under the 464 bytes a fragment carries,
+                so live audio is never split: a Bluetooth link too narrow for a burst is passed
+                over, and a frame that waits over 1.5 s behind other traffic is dropped rather than
+                played late.
               </p>
 
               <Figure caption="Live frames on top, the reliable copy underneath. Both rows carry the same audio; only the timing is different.">
@@ -1501,7 +1471,9 @@ export default function ArchitecturePage() {
                 over privately inside your conversation, or to a weekly last-resort key deleted 15
                 days after it was made, so a key stolen later cannot open a message whose prekey is
                 already gone. With no prekey under a week old, as before the first one arrives, a
-                message goes under the long-term key, and bitchat peers always get plain NIP-17.
+                message goes under the long-term key, and a bitchat peer always gets bitchat's form.
+                Someone writing from another Nostr app is answered in the published NIP-44 their app
+                reads.
               </p>
 
               <Table
@@ -1510,6 +1482,12 @@ export default function ArchitecturePage() {
                   ["14", "Rumor, the unsigned inner message"],
                   ["13", "Seal, signed by you, encrypted to them"],
                   ["1059", "Gift wrap, signed by a throwaway key"],
+                  [
+                    "10050",
+                    <>
+                      Your DM relay list, the relays your inbox reads (<NIP n="17" />)
+                    </>,
+                  ],
                   ["20000", "Location channel message, and a mesh bridge copy"],
                   ["20001", "Location channel and mesh bridge presence heartbeat"],
                   ["20002", "Private channel message, sealed with the channel key"],
@@ -1529,12 +1507,6 @@ export default function ArchitecturePage() {
                   ],
                   ["10019", "Wallet info, where to send nutzaps"],
                   [
-                    "10050",
-                    <>
-                      Your DM relay list, the relays your inbox reads (<NIP n="17" />)
-                    </>,
-                  ],
-                  [
                     "22242",
                     <>
                       Relay sign-in (<NIP n="42" />
@@ -1542,6 +1514,7 @@ export default function ArchitecturePage() {
                       two of your keys on one connection
                     </>,
                   ],
+                  ["24242", "Blossom upload sign-in, signed by a key made for that one upload"],
                 ]}
               />
 
@@ -1899,11 +1872,12 @@ export default function ArchitecturePage() {
                 <strong className="text-ink">The bridge is kept tiny</strong>, because anything
                 richer would put protocol knowledge on the native side. TypeScript calls down to
                 start and stop advertising, start and stop scanning, open a network listener, and
-                write bytes to a link. Native calls back up with nine events: a packet arrived, a
-                link connected, a link disconnected, a signal reading changed, Bluetooth turned on
-                or off, the battery or charging state changed, a scan failed, advertising failed,
-                and the mesh was stopped from the notification. Bytes cross base64-encoded, because
-                that is the only representation both runtimes agree on safely.
+                write bytes to a link. Native calls back up only to say a packet arrived, a link
+                connected, a link's frame limit changed, a link disconnected, a signal reading
+                changed, Bluetooth turned on or off, the battery or charging state changed, a scan
+                or advertising failed, or the mesh was stopped from the notification. Bytes cross
+                base64-encoded, because that is the only representation both runtimes agree on
+                safely.
               </p>
             </Section>
 
@@ -1940,11 +1914,10 @@ export default function ArchitecturePage() {
 
               <h3 className="text-ink pt-2 text-base font-bold">Packet types</h3>
               <p>
-                Everything up to <C>0x2D</C> is bitchat-defined and shared. bitchat allocates
-                forward and has reached <C>0x2D</C>, so Airhop's own types start at <C>0x50</C>,
-                well clear of the values bitchat is still handing out. A type one side does not
-                recognize is relayed, not read, so an Airhop extension crosses a mesh of bitchat
-                phones without ever being shown to their users.
+                Types below <C>0x50</C> are bitchat's and shared. bitchat allocates them forward
+                from the bottom, so Airhop's own start at <C>0x50</C>, well clear. A type one side
+                does not recognize is relayed, not read, so an Airhop extension crosses a mesh of
+                bitchat phones without ever being shown to their users.
               </p>
 
               <Table
@@ -1960,7 +1933,7 @@ export default function ArchitecturePage() {
                     "0x11",
                     "Post-handshake encrypted payload, Double Ratchet messages included",
                   ],
-                  ["FRAGMENT", "0x20", "One piece of a larger message, 467 bytes of data"],
+                  ["FRAGMENT", "0x20", "One piece of a larger message, up to 464 bytes of data"],
                   ["REQUEST_SYNC", "0x21", "GCS gossip filter, never relayed"],
                   ["FILE_TRANSFER", "0x22", "File, image, voice note, 1 MiB cap"],
                   ["BOARD_POST", "0x23", "Signed bulletin post, 1 hour to 7 day expiry"],
@@ -2103,8 +2076,8 @@ export default function ArchitecturePage() {
                 <strong className="text-ink">Attachments in a public room.</strong> A photo, file or
                 voice note posted to the public Bluetooth room is signed but not encrypted, exactly
                 like the text beside it, so every device relaying it can open it. A direct one is
-                sealed to its recipient instead. Media stays on the mesh either way, and is never
-                sent over the internet.
+                sealed to its recipient instead, and a photo or voice note that goes over the
+                internet is encrypted before it leaves the phone.
                 <br />
                 <br />
                 <strong className="text-ink">Mint trust.</strong> Ecash requires trusting a mint to

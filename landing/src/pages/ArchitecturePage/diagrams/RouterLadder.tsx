@@ -80,8 +80,8 @@ export function RouterLadder() {
         );
       })}
       <text x={16} y={306} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        Bluetooth is the path that always exists. The transport layer owns the link maps and takes
-        Wi-Fi instead when one is up, and both
+        Bluetooth is the path that always exists. The link registry takes Wi-Fi Aware or LAN instead
+        when one reaches the peer, and all three
       </text>
       <text x={16} y={322} fontFamily={MONO} fontSize={10} fill={MUTED}>
         carry the same Noise session, so the router never has to know which radio it got.

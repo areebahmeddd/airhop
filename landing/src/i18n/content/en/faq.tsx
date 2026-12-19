@@ -195,15 +195,13 @@ export const FAQ_SECTIONS: FaqSection[] = [
                 <strong>Voice notes:</strong> up to 512 KiB.
               </li>
               <li>
-                <strong>Photos:</strong> fitted to 256 KiB, so they finish inside bitchat&apos;s
-                30-second reassembly window.
+                <strong>Photos:</strong> fitted to 256 KiB, about 14 seconds over Bluetooth.
               </li>
             </ul>
             Bluetooth carries roughly 18 KiB/s, so a file near the 1 MiB limit takes about 56
-            seconds, but it works with no internet at all. A bitchat phone gives the whole file that
-            same 30 seconds, so past about 350 KiB the app warns you it may not arrive. Over Wi-Fi
-            the gap between fragments is dropped, since it exists for the Bluetooth radio rather
-            than for the protocol, and the same file moves in about a second.
+            seconds, but it works with no internet at all. Over Wi-Fi the gap between fragments is
+            dropped, since it exists for the Bluetooth radio rather than for the protocol, and the
+            same file moves in about a second.
           </>
         ),
       },

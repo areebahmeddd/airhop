@@ -466,7 +466,8 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Nostr events.</strong> secp256k1 Schnorr signatures, with private messages
-                sealed using key agreement, HKDF-SHA256, and XChaCha20-Poly1305.
+                sealed using key agreement, HKDF-SHA256, and XChaCha20-Poly1305, or with NIP-44 for
+                someone writing from a standard Nostr app.
               </li>
               <li>
                 <strong>Ecash.</strong> Cashu blind signatures, which stop a mint linking issuance
@@ -518,7 +519,9 @@ export default function PrivacyPage() {
                 one and from first reading on the other; with a bitchat user, in a chat started from
                 a location channel, and in rooms, channels and groups, and for media in any chat, it
                 applies to your phone only. Messages still being delivered, and payments sent to you
-                in a direct message that you have not claimed, stay until they are done.
+                in a direct message that you have not claimed, stay until they are done. Each chat
+                keeps only its newest messages: 500 in a direct message, group or private channel,
+                and 200 in a public one.
               </li>
               <li>
                 <strong>Groups, contacts, and keys:</strong> until you delete them, run a panic
