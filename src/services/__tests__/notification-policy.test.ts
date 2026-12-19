@@ -16,7 +16,9 @@ import type { ChatMessage } from "@store/chat-store";
 import { RING_COOLDOWN_MS, RING_STALENESS_MS } from "@store/ring-store";
 import {
   attachmentSummary,
+  isOpenRoom,
   isReplayedRoomMessage,
+  isRoomAlertRepeat,
   NEARBY_COOLDOWN_MS,
   nearbyNotificationContent,
   notificationContentFor,
@@ -24,6 +26,7 @@ import {
   paymentNotificationContent,
   ringNotificationContent,
   ringVerdict,
+  ROOM_ALERT_COOLDOWN_MS,
   ROOM_REPLAY_WINDOW_MS,
   shouldHapticPing,
   shouldNotifyNearby,
@@ -478,6 +481,52 @@ describe("isReplayedRoomMessage", () => {
     expect(replayed("dm:0123456789abcdef")).toBe(false);
     expect(replayed("group:abc")).toBe(false);
     expect(replayed("#secret", old, true)).toBe(false);
+  });
+});
+
+describe("isRoomAlertRepeat", () => {
+  const nowMs = 1_700_000_000_000;
+  const repeat = (p: {
+    channel?: string;
+    hasChannelKey?: boolean;
+    mentionsMe?: boolean;
+    lastAlertAtMs?: number;
+  }) =>
+    isRoomAlertRepeat({
+      openRoom: isOpenRoom(p.channel ?? "#bluetooth", p.hasChannelKey ?? false),
+      mentionsMe: p.mentionsMe ?? false,
+      lastAlertAtMs: p.lastAlertAtMs,
+      nowMs,
+    });
+
+  it("holds a public room's next line inside the window", () => {
+    expect(repeat({ lastAlertAtMs: nowMs - 1000 })).toBe(true);
+    expect(
+      repeat({ channel: "geohash:u4pruy", lastAlertAtMs: nowMs - 1000 }),
+    ).toBe(true);
+  });
+
+  it("rings again once the window has passed", () => {
+    expect(repeat({ lastAlertAtMs: nowMs - ROOM_ALERT_COOLDOWN_MS })).toBe(
+      false,
+    );
+    expect(repeat({})).toBe(false);
+  });
+
+  it("never holds a mention or private mail", () => {
+    const recent = nowMs - 1000;
+    expect(repeat({ mentionsMe: true, lastAlertAtMs: recent })).toBe(false);
+    expect(
+      repeat({ channel: "dm:0123456789abcdef", lastAlertAtMs: recent }),
+    ).toBe(false);
+    expect(repeat({ channel: "group:abc", lastAlertAtMs: recent })).toBe(false);
+    expect(
+      repeat({
+        channel: "#secret",
+        hasChannelKey: true,
+        lastAlertAtMs: recent,
+      }),
+    ).toBe(false);
   });
 });
 
