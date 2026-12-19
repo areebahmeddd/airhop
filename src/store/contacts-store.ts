@@ -17,7 +17,7 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { getStorage } from "./mmkv";
+import { zustandStorage } from "./mmkv";
 
 // Cap on a local nickname, matching the 32 bytes a contact card carries for the
 // peer's own name. A label the user types has no wire format of its own, but
@@ -136,7 +136,9 @@ interface ContactsState {
   //   localNickname    kept unless the caller supplies one
   //   nickname         a name already on file wins over one arriving now
   //   nostrPubkeyHex   first key wins, matching setNostrPubkey, bar an
-  //                    in-person scan, which replaces it with the keys
+  //                    in-person scan, which replaces it with the keys, and
+  //                    a 0x22 the npub signed over the peer's mesh keys
+  //                    (replaceNostrPubkey)
   //   noise/signing    filled when absent, replaced only by an in-person scan
   //
   // The last is the security-relevant one. `signingPubKeyHex` is not a display
@@ -161,6 +163,12 @@ interface ContactsState {
   // not authoritative). No-op when no contact exists for the peer,
   // so we never manufacture a contact for a stranger just because we heard them.
   setNostrPubkey: (peerID: string, nostrPubkeyHex: string) => void;
+  // The one exception, for a 0x22 the caller verified under a proven session:
+  // the npub signed this peer's mesh keys and the session proves the Noise
+  // key. A bitchat phone can regenerate its Nostr key and keep its Noise key,
+  // and the old npub would then take DMs that never arrive. Still no-op when
+  // no contact exists.
+  replaceNostrPubkey: (peerID: string, nostrPubkeyHex: string) => void;
   // Bind the mesh keys a peer PROVED, onto a contact saved without them.
   //
   // `saveIfAbsent` reaches only what the live registry held at that instant, so
@@ -196,12 +204,12 @@ interface ContactsState {
   // Give a contact a name only you see. An empty string clears it and hands the
   // peer their own name back.
   //
-  // Gated on holding their keys, not on verification, matching bitchat's
-  // `canEditLocalAlias`. The label is typed against one specific peer ID and
-  // never leaves the device, so no attacker can cause one, and the sheet keeps
-  // `ownNicknameFor` beside it so the claimed identity stays checkable after a
-  // rename. A label on an identity the app cannot address is a label on
-  // nothing, which is the case the gate still refuses.
+  // Gated on holding their keys, not on verification. The label is typed
+  // against one specific peer ID and never leaves the device, so no attacker
+  // can cause one, and the sheet keeps `ownNicknameFor` beside it so the
+  // claimed identity stays checkable after a rename. A label on an identity the
+  // app cannot address is a label on nothing, which is the case the gate still
+  // refuses.
   setLocalNickname: (peerID: string, nickname: string) => void;
   // Grant or revoke Ring for one contact. Same key gate as setLocalNickname.
   setAllowRing: (peerID: string, allow: boolean) => void;
@@ -281,16 +289,6 @@ function mergeContact(prior: Contact | undefined, next: Contact): Contact {
   };
 }
 
-const storage = getStorage("contacts-store");
-
-const mmkvStorage = {
-  getItem: (name: string): string | null => storage.getString(name) ?? null,
-  setItem: (name: string, value: string): void => storage.set(name, value),
-  removeItem: (name: string): void => {
-    storage.remove(name);
-  },
-};
-
 export const useContactsStore = create<ContactsState>()(
   persist(
     (set, get) => ({
@@ -346,6 +344,21 @@ export const useContactsStore = create<ContactsState>()(
             existing.nostrPubkeyHex !== undefined &&
             existing.nostrPubkeyHex.length > 0
           )
+            return state;
+          return {
+            contacts: {
+              ...state.contacts,
+              [peerID]: { ...existing, nostrPubkeyHex },
+            },
+          };
+        });
+      },
+
+      replaceNostrPubkey(peerID, nostrPubkeyHex) {
+        if (nostrPubkeyHex.length === 0) return;
+        set((state) => {
+          const existing = state.contacts[peerID];
+          if (!existing || existing.nostrPubkeyHex === nostrPubkeyHex)
             return state;
           return {
             contacts: {
@@ -502,7 +515,7 @@ export const useContactsStore = create<ContactsState>()(
     }),
     {
       name: "contacts-store",
-      storage: createJSONStorage(() => mmkvStorage),
+      storage: createJSONStorage(() => zustandStorage("contacts-store")),
     },
   ),
 );

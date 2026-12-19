@@ -1,6 +1,6 @@
-# Airhop's pluggable transports
+# Airhop's Pluggable Transports
 
-[IPtProxy](https://github.com/tladesignz/IPtProxy), built from source and compiled twice: an `.aar` loaded by the Android app and an `.xcframework` linked into the iOS app. It packages obfs4, Snowflake and WebTunnel as a library rather than the executables they normally are: obfs4 and WebTunnel come from [Lyrebird](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird), Snowflake from [its own project](https://snowflake.torproject.org).
+[IPtProxy](https://github.com/tladesignz/IPtProxy), built from source and compiled twice: an `.aar` loaded by the Android app and an `.xcframework` linked into the iOS app. It packages obfs4, Snowflake and WebTunnel as a library rather than the executables they normally are. obfs4 and WebTunnel come from [Lyrebird](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/lyrebird), and Snowflake from [its own project](https://snowflake.torproject.org).
 
 The app gets local SOCKS5 listeners on ports the library chooses, and hands those ports to the Tor client in [`native/arti`](../arti), which dials them to reach a bridge.
 
@@ -40,18 +40,19 @@ node scripts/verify-vendored.js --write
 npm run verify:vendored
 ```
 
-The `git add` is not optional on a first build. `verify-vendored.js` hashes tracked files, so a binary that has never been added is invisible to it and `--write` would record a manifest that silently omits it.
+> [!IMPORTANT]
+> The `git add` is not optional on a first build. `verify-vendored.js` hashes tracked files, so a binary that has never been added is invisible to it and `--write` would record a manifest that silently omits it.
 
-## What the build verifies
+## What the Build Verifies
 
 - **Exactly the ABIs and slices the app packages.** A missing one is what a partial target list produces, and it only surfaces on a user's phone. An extra one is upstream's default list creeping back in, which would commit a macOS slice nothing links.
 - **16 KiB page alignment** (Android). Google Play requires it. Read back with `llvm-readelf`, never assumed from the toolchain default.
 - **The generated binding surface.** gomobile derives class and symbol names from the Go package, so a rename upstream would otherwise surface as a crash on a phone or a compile error in the app.
 - **No build-machine paths.** An absolute path from a developer's disk inside a shipped binary is both a reproducibility failure and a small leak about whoever built it.
 
-## Deliberate choices
+## Deliberate Choices
 
-**Built here, not vendored.** Upstream publishes a prebuilt xcframework as a release download for Swift Package Manager and an aar on Maven. Either route puts a large binary nobody here compiled into the app, which is what [`scripts/verify-vendored.js`](../../scripts/verify-vendored.js) exists to prevent.
+**Built here, not vendored.** Upstream publishes a prebuilt xcframework as a release download for Swift Package Manager and an aar on Maven. Either route puts a large binary nobody here compiled into the app, which is what `scripts/verify-vendored.js` exists to prevent.
 
 **Pinned by commit, and gomobile taken from `go.mod`.** Upstream resolves dnstt by a name that moves and gomobile with `@latest`, so the same script run twice can produce different binaries. An unversioned `go install` resolves through IPtProxy's own module instead, where their `tool` directive already pins it.
 
@@ -65,9 +66,9 @@ The `git add` is not optional on a first build. `verify-vendored.js` hashes trac
 
 1. Move `IPTPROXY_VERSION` and `IPTPROXY_COMMIT` in `TOOLCHAIN.env` together, and `DNSTT_COMMIT` if their submodule moved.
 2. Check `GOMOBILE_VERSION` against the `golang.org/x/mobile` line in their `go.mod`. The build fails loudly if it drifts.
-3. Rebuild both platforms, re-record the hashes, and update the entries in [`src/data/licenses.ts`](../../src/data/licenses.ts) and `s.version` in [`ios/IPtProxy.podspec`](../../ios/IPtProxy.podspec), which Sync Native Lockfiles carries into `Podfile.lock`.
+3. Rebuild both platforms, re-record the hashes, and update the entries in `src/data/licenses.ts` and `s.version` in `ios/IPtProxy.podspec`, which Sync Native Lockfiles carries into `Podfile.lock`.
 4. Read their changelog for renames in the binding surface. The build checks the names the app binds, but not a behavior change.
-5. Run govulncheck over what the build compiles, once by hand rather than in CI, since it fetches a tool and a database. After `fetch-sources.sh`, in `.native-build/iptproxy-src/iptproxy/IPtProxy.go`, install it for the host first (`go run` would build it for Android and fail to start), then scan each target with the Go version `TOOLCHAIN.env` pins:
+5. Run govulncheck over what the build compiles, once by hand rather than in CI, since it fetches a tool and a database. After `fetch-sources.sh`, work in `.native-build/iptproxy-src/iptproxy/IPtProxy.go`. Install govulncheck for the host first, since `go run` would build it for Android and fail to start. Then scan each target with the Go version `TOOLCHAIN.env` pins:
 
    ```bash
    GOBIN="$PWD/../../go-tools" go install golang.org/x/vuln/cmd/govulncheck@v1.9.0
@@ -75,7 +76,7 @@ The `git add` is not optional on a first build. `verify-vendored.js` hashes trac
    GOOS=ios GOARCH=arm64 CGO_ENABLED=0 ../../go-tools/govulncheck ./...
    ```
 
-   A reachable finding goes upstream as an issue, and the update waits for a tag that carries the fix.
+   A reachable finding goes upstream as an issue, and the update waits for a tag that carries the fix. Known and accepted: GO-2026-7068 and GO-2026-7069 (`pion/dtls` session caching lets a DTLS server skip client authentication), reached only through Snowflake's proxy mode, which Airhop never starts; and GO-2026-7051 (`x/net` IDNA conversion is slow on a crafted hostname), where the only hostnames are the broker and front domains in the bridge configuration.
 
 Run the container build twice from clean and confirm `SHA256SUMS.android` does not move. If it does, something unpinned leaked into the build.
 

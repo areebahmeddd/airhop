@@ -13,12 +13,8 @@ import NativeAirhopWiFiPairing, {
 } from "@bridge/NativeAirhopWiFiPairing";
 import { t } from "@i18n";
 import { useMeshStateStore } from "@store/mesh-state-store";
-import type { useThemeColors } from "@ui/theme";
 import type { EventSubscription } from "react-native";
 import { nativeEvents } from "./native-events";
-
-// The palette object a screen holds, named the way settings-primitives does.
-type ThemeColors = ReturnType<typeof useThemeColors>;
 
 // Pairing is two-sided, the way Bluetooth pairing is: one phone looks, the
 // other is looked at, at the same moment.
@@ -26,7 +22,7 @@ export type PairingMode = "find" | "discoverable";
 
 // False on Android, where the Network screen hides the section rather than
 // offering a control that could do nothing.
-export function hasWiFiPairing(): boolean {
+function hasWiFiPairing(): boolean {
   return (
     NativeAirhopWiFiPairing !== null && NativeAirhopWiFiPairing !== undefined
   );
@@ -43,7 +39,7 @@ let active: WiFiPairingWatcher | null = null;
 // Resolves on dismissal, paired or not: the result arrives through the watcher.
 export async function presentWiFiPairing(
   mode: PairingMode,
-  colors: ThemeColors,
+  colors: PairingColors,
 ): Promise<void> {
   if (!hasWiFiPairing()) return;
   try {
@@ -70,7 +66,7 @@ export async function presentWiFiPairing(
 
 // Narrowed to the four the launcher paints with, so the bridge payload cannot
 // become a second copy of the palette.
-function palette(colors: ThemeColors): PairingColors {
+function palette(colors: PairingColors): PairingColors {
   return {
     bg: colors.bg,
     surface: colors.surface,

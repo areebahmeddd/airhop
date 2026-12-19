@@ -86,8 +86,6 @@ jobs:
           set -euo pipefail
           rustup toolchain install "$RUST_VERSION" --profile minimal
           rustup default "$RUST_VERSION"
-          # Apple's nm cannot read the LLVM bitcode rustc embeds, so symbol
-          # verification uses the toolchain's own llvm-nm.
           rustup component add llvm-tools
           rustup target add \
             aarch64-apple-ios \
@@ -154,8 +152,6 @@ jobs:
       - name: Place rebuilt libraries
         run: |
           set -euo pipefail
-          # Cleared first: copying over the checkout merges, it does not replace,
-          # leaving old architecture files that the build no longer produces.
           rm -rf ios/Frameworks/arti.xcframework \
                  ios/Frameworks/IPtProxy.xcframework \
                  android/app/src/main/jniLibs \
@@ -168,17 +164,15 @@ jobs:
             [ -s "$lib" ] || { echo "::error::Missing $lib."; exit 1; }
           done
           [ -s android/app/libs/IPtProxy.aar ] || { echo '::error::Missing IPtProxy.aar.'; exit 1; }
+
           slices=$(find ios/Frameworks/arti.xcframework -name '*.a' | wc -l)
           [ "$slices" -eq 2 ] || { echo "::error::Expected 2 arti slices, found $slices."; exit 1; }
-          # gomobile emits a framework bundle rather than a bare archive.
           slices=$(find ios/Frameworks/IPtProxy.xcframework -name 'IPtProxy.framework' | wc -l)
           [ "$slices" -eq 2 ] || { echo "::error::Expected 2 IPtProxy slices, found $slices."; exit 1; }
 
       - name: Record hashes
         run: |
           set -euo pipefail
-          # Staged first: verify-vendored.js hashes the files git knows about, so
-          # a binary that has never been added is invisible to it.
           git add android/app/src/main/jniLibs android/app/libs ios/Frameworks
           node scripts/verify-vendored.js --write
           git add vendor.lock.json \
@@ -212,13 +206,9 @@ jobs:
           git commit -m "chore(native): rebuild the Tor client and pluggable transports" \
             -m "Android in the pinned container on ubuntu, Apple on macOS. Versions and toolchain: native/arti/TOOLCHAIN.env."
 
-          # Buffer the pack instead of streaming it chunked: this push carries
-          # a few hundred MB of static libraries.
           git config http.postBuffer 524288000
           git push origin "HEAD:$TARGET_REF"
 
-          # A token push starts no CI, so the branch's checks would predate the
-          # binaries it now carries. A dispatch is exempt.
           gh workflow run ci.yml --ref "$TARGET_REF"
 
           {

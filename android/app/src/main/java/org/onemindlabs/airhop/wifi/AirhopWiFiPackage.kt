@@ -1,7 +1,6 @@
 // Registers AirhopWiFiModule with the React Native bridge.
 package org.onemindlabs.airhop.wifi
 
-import android.os.Build
 import com.facebook.react.ReactPackage
 import com.facebook.react.bridge.NativeModule
 import com.facebook.react.bridge.ReactApplicationContext
@@ -11,15 +10,7 @@ class AirhopWiFiPackage : ReactPackage {
 
     @Suppress("OVERRIDE_DEPRECATION")
     override fun createNativeModules(reactContext: ReactApplicationContext): List<NativeModule> {
-        // The data path needs API 29: the peer's address is a link-local IPv6
-        // delivered in WifiAwareNetworkInfo, which does not exist below it.
-        // Discovery alone is no use, so on older devices the module is simply
-        // absent and TypeScript reads a missing module as unsupported.
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            listOf(AirhopWiFiModule(reactContext))
-        } else {
-            emptyList()
-        }
+        return listOf(AirhopWiFiModule(reactContext))
     }
 
     @Suppress("OVERRIDE_DEPRECATION")

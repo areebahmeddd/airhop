@@ -3,9 +3,9 @@
 //
 // The globe picker draws the world from Natural Earth (public domain): 110m
 // land polygons, admin-0 boundary lines and 50m populated places. The three
-// GeoJSON files are byte-identical to the ones bitchat-ios and bitchat-android
-// bundle, so both apps draw the same coastlines and the same city dots. They
-// are vendored in this repo and never fetched: the globe has to draw offline.
+// GeoJSON files are byte-identical to the ones bitchat bundles, so both apps
+// draw the same coastlines and the same city dots. They are vendored in this
+// repo and never fetched: the globe has to draw offline.
 //
 // Coordinates are packed rather than shipped as JSON. Land and borders carry
 // two decimals in the source, so hundredths of a degree fit an Int16 exactly

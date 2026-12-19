@@ -1,3 +1,4 @@
+import DitherWave from "@/components/ui/DitherWave";
 import { formatShortDate, useDirection, useLanguage, useT, type TranslationKey } from "@/i18n";
 import { useRichText } from "@/i18n/rich-text";
 import { REPO_LINKS, STORE_LINKS } from "@/lib/links";
@@ -6,10 +7,10 @@ import {
   ArrowRight,
   ChevronDown,
   Download,
-  Globe,
   Laptop,
   Monitor,
   Play,
+  RadioTower,
   Smartphone,
   Terminal,
   Zap,
@@ -37,13 +38,13 @@ const DOWNLOAD_GROUPS: DownloadGroup[] = [
     options: [
       {
         label: "App Store",
-        description: "iOS 16.0+",
+        description: "iOS 17.0+",
         icon: Smartphone,
         href: STORE_LINKS.appStore,
       },
       {
         label: "Google Play",
-        description: "Android 10.0+",
+        description: "Android 12.0+",
         icon: Play,
         href: STORE_LINKS.playStore,
       },
@@ -62,12 +63,17 @@ const DOWNLOAD_GROUPS: DownloadGroup[] = [
     ],
   },
   {
-    headingKey: "home.hero.group.desktop",
+    headingKey: "home.hero.group.other",
     options: [
       { label: "macOS", descriptionKey: "home.hero.option.soon", icon: Laptop },
       { label: "Windows", descriptionKey: "home.hero.option.soon", icon: Monitor },
-      { label: "Web", descriptionKey: "home.hero.option.soon", icon: Globe },
-      { label: "CLI", descriptionKey: "home.hero.option.soon", icon: Terminal },
+      {
+        label: "Relay node",
+        description: "ESP32 · LoRa",
+        icon: RadioTower,
+        href: REPO_LINKS.firmwareReleases,
+      },
+      { label: "CLI", description: "Linux · Raspberry Pi", icon: Terminal, href: STORE_LINKS.npm },
     ],
   },
 ];
@@ -164,7 +170,7 @@ function DownloadDropdown() {
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.15, ease: "easeOut" }}
-          className="border-line bg-card absolute top-full left-1/2 z-20 mt-2 grid max-h-[min(70vh,32rem)] w-[22rem] max-w-[calc(100vw-3rem)] -translate-x-1/2 grid-cols-[1.15fr_0.85fr] gap-2 overflow-y-auto overscroll-contain rounded-2xl border p-2 sm:w-[32rem] sm:gap-4 sm:p-3"
+          className="border-line bg-card absolute top-full left-1/2 z-20 mt-2 grid max-h-[min(70vh,32rem)] w-[22rem] max-w-[calc(100vw-3rem)] -translate-x-1/2 grid-cols-2 gap-2 overflow-y-auto overscroll-contain rounded-2xl border p-2 sm:w-[32rem] sm:gap-4 sm:p-3"
         >
           {DOWNLOAD_GROUPS.map((group, gi) => (
             <div
@@ -247,12 +253,13 @@ export default function Hero() {
   const ForwardArrow = useDirection() === "rtl" ? ArrowLeft : ArrowRight;
 
   return (
-    <section className="px-6 md:px-10">
+    <section className="relative isolate flex min-h-[calc(100svh-var(--nav-h))] flex-col px-6 md:px-10">
+      <DitherWave />
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
-        className="mx-auto flex max-w-3xl flex-col items-center pt-10 pb-16 text-center md:pt-14 md:pb-20"
+        className="mx-auto flex max-w-3xl flex-1 flex-col items-center justify-center pt-10 pb-[max(11rem,9vw)] text-center md:pt-14"
       >
         <div className="mb-7 flex h-7 items-center">
           <a
@@ -267,7 +274,7 @@ export default function Hero() {
               dir="ltr"
             >
               <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                <span className="bg-ok absolute inline-flex h-full w-full animate-ping rounded-full opacity-50" />
+                <span className="bg-ok absolute inline-flex h-full w-full animate-ping rounded-full opacity-50 [animation-iteration-count:3]" />
                 <span className="bg-ok relative inline-flex h-1.5 w-1.5 rounded-full" />
               </span>
               {RELEASE_VERSION}

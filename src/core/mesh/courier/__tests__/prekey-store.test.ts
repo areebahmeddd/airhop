@@ -181,7 +181,7 @@ describe("LocalPrekeyStore", () => {
     }
   });
 
-  it("keeps its keys when the clock is set back", () => {
+  it("keeps its keys when the clock is set back inside the skew allowance", () => {
     jest.useFakeTimers();
     try {
       const slot = memorySlot();
@@ -191,13 +191,77 @@ describe("LocalPrekeyStore", () => {
         noise.pub,
         signPriv,
       )!;
-      jest.setSystemTime(Date.now() - 60 * 60 * 1000);
+      jest.setSystemTime(Date.now() - 4 * 60 * 1000);
       const reopened = new LocalPrekeyStore(slot);
       for (const p of bundle.prekeys) {
         expect(x25519.getPublicKey(reopened.privForId(p.id)!)).toEqual(
           p.publicKey,
         );
       }
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  // Senders may already have sealed to the published keys, so a clock set
+  // back must not cost them, and their retention restarts from the step.
+  it("keeps its published keys when the clock is set back", () => {
+    jest.useFakeTimers();
+    try {
+      const slot = memorySlot();
+      const signPriv = ed25519.utils.randomSecretKey();
+      const noise = x25519Keypair();
+      const bundle = new LocalPrekeyStore(slot).buildBundle(
+        noise.pub,
+        signPriv,
+      )!;
+      const ids = bundle.prekeys.map((p) => p.id);
+      jest.setSystemTime(Date.now() - 60 * 60 * 1000);
+
+      const reopened = new LocalPrekeyStore(slot);
+      for (const id of ids) expect(reopened.privForId(id)).not.toBeNull();
+      const same = reopened.buildBundle(noise.pub, signPriv)!;
+      expect(same.prekeys.map((p) => p.id)).toEqual(ids);
+      expect(same.generatedAt).toBe(bundle.generatedAt);
+      // The restamp persisted: a later reopen still lists them.
+      const again = new LocalPrekeyStore(slot).buildBundle(
+        noise.pub,
+        signPriv,
+      )!;
+      expect(again.prekeys.map((p) => p.id)).toEqual(ids);
+
+      jest.setSystemTime(Date.now() + 30 * 24 * 60 * 60 * 1000 + 1);
+      const later = new LocalPrekeyStore(slot).buildBundle(
+        noise.pub,
+        signPriv,
+      )!;
+      expect(later.prekeys.some((p) => ids.includes(p.id))).toBe(false);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it("does not open a spent key after the clock is set back", () => {
+    jest.useFakeTimers();
+    try {
+      const day = 24 * 60 * 60 * 1000;
+      const slot = memorySlot();
+      const store = new LocalPrekeyStore(slot);
+      const signPriv = ed25519.utils.randomSecretKey();
+      const noise = x25519Keypair();
+      const id = store.buildBundle(noise.pub, signPriv)!.prekeys[0].id;
+      const t = Date.now();
+      store.consume(id);
+      expect(store.privForId(id, t)).not.toBeNull();
+      expect(store.privForId(id, t - 4 * 60 * 1000)).not.toBeNull();
+      expect(store.privForId(id, t - day)).toBeNull();
+
+      // Pruned at the stepped-back clock, the spent key is gone from the
+      // keychain item, not merely refused.
+      jest.setSystemTime(t - day);
+      store.buildBundle(noise.pub, signPriv);
+      jest.setSystemTime(t);
+      expect(new LocalPrekeyStore(slot).privForId(id, t)).toBeNull();
     } finally {
       jest.useRealTimers();
     }
@@ -300,142 +364,190 @@ describe("LocalPrekeyStore", () => {
 });
 
 describe("PeerPrekeyStore", () => {
-  it("assigns distinct prekeys until the pool runs out", () => {
-    const local = new LocalPrekeyStore(memorySlot());
-    const peers = new PeerPrekeyStore(freshId("peers"));
+  // An owner: their Noise key, their signing key, and a pool of prekeys.
+  function owner(): {
+    noise: { priv: Uint8Array; pub: Uint8Array };
+    signPriv: Uint8Array;
+    signPub: Uint8Array;
+    local: LocalPrekeyStore;
+  } {
     const signPriv = ed25519.utils.randomSecretKey();
-    const noise = x25519Keypair();
-    const bundle = local.buildBundle(noise.pub, signPriv)!;
+    return {
+      noise: x25519Keypair(),
+      signPriv,
+      signPub: ed25519.getPublicKey(signPriv),
+      local: new LocalPrekeyStore(memorySlot()),
+    };
+  }
 
-    peers.ingest(bundle);
+  it("assigns distinct prekeys until the pool runs out", () => {
+    const o = owner();
+    const peers = new PeerPrekeyStore(freshId("peers"));
+    peers.ingest(o.local.buildBundle(o.noise.pub, o.signPriv)!, o.signPub);
     const assigned = new Set<number>();
     for (let i = 0; i < PREKEY_MAX_PREKEYS; i++) {
-      const a = peers.assign(noise.pub, `msg-${i}`)!;
+      const a = peers.assign(o.noise.pub, `msg-${i}`)!;
       expect(assigned.has(a.id)).toBe(false);
       assigned.add(a.id);
     }
     // Pool exhausted: no more to hand out.
-    expect(peers.assign(noise.pub, "msg-new")).toBeNull();
+    expect(peers.assign(o.noise.pub, "msg-new")).toBeNull();
   });
 
   // A message is re-sealed on every courier sweep. Spending a prekey per seal
   // burns the owner's bundle, and every copy but the first leaves its key live.
   it("seals every copy of one message to the same prekey", () => {
-    const local = new LocalPrekeyStore(memorySlot());
+    const o = owner();
     const peers = new PeerPrekeyStore(freshId("peers"));
-    const noise = x25519Keypair();
-    peers.ingest(
-      local.buildBundle(noise.pub, ed25519.utils.randomSecretKey())!,
-    );
+    peers.ingest(o.local.buildBundle(o.noise.pub, o.signPriv)!, o.signPub);
 
-    const first = peers.assign(noise.pub, "msg-a")!;
-    expect(peers.assign(noise.pub, "msg-a")!.id).toBe(first.id);
-    expect(peers.assign(noise.pub, "msg-b")!.id).not.toBe(first.id);
+    const first = peers.assign(o.noise.pub, "msg-a")!;
+    expect(peers.assign(o.noise.pub, "msg-a")!.id).toBe(first.id);
+    expect(peers.assign(o.noise.pub, "msg-b")!.id).not.toBe(first.id);
   });
 
   // Past a week the owner may have retired the key, and an envelope sealed to
   // it would be dropped unread, so the caller falls back to the static seal.
   it("seals to no prekey from a bundle older than a week", () => {
-    const local = new LocalPrekeyStore(memorySlot());
+    const o = owner();
     const peers = new PeerPrekeyStore(freshId("peers"));
-    const noise = x25519Keypair();
-    const bundle = local.buildBundle(
-      noise.pub,
-      ed25519.utils.randomSecretKey(),
-    )!;
-    peers.ingest(bundle);
+    const bundle = o.local.buildBundle(o.noise.pub, o.signPriv)!;
+    peers.ingest(bundle, o.signPub);
 
     const week = 7 * 24 * 60 * 60 * 1000;
     expect(
-      peers.assign(noise.pub, "msg-a", bundle.generatedAt + week),
+      peers.assign(o.noise.pub, "msg-a", bundle.generatedAt + week),
     ).not.toBeNull();
     expect(
-      peers.assign(noise.pub, "msg-b", bundle.generatedAt + week + 1),
+      peers.assign(o.noise.pub, "msg-b", bundle.generatedAt + week + 1),
     ).toBeNull();
   });
 
   // The owner's top-up keeps its unconsumed keys, so a newer bundle must not
   // make a key already sealed to look unused, or re-seal a message elsewhere.
   it("keeps what it sealed across the owner's next bundle", () => {
-    const local = new LocalPrekeyStore(memorySlot());
+    const o = owner();
     const peers = new PeerPrekeyStore(freshId("peers"));
-    const signPriv = ed25519.utils.randomSecretKey();
-    const noise = x25519Keypair();
-    peers.ingest(local.buildBundle(noise.pub, signPriv)!);
-    const a = peers.assign(noise.pub, "msg-a")!;
-    const b = peers.assign(noise.pub, "msg-b")!;
+    peers.ingest(o.local.buildBundle(o.noise.pub, o.signPriv)!, o.signPub);
+    const a = peers.assign(o.noise.pub, "msg-a")!;
+    const b = peers.assign(o.noise.pub, "msg-b")!;
 
     // The owner opens msg-a: its key goes, msg-b's stays on offer.
-    expect(local.consume(a.id)).toBe(true);
-    expect(local.consume(a.id)).toBe(false);
-    peers.ingest(local.buildBundle(noise.pub, signPriv)!);
+    expect(o.local.consume(a.id)).toBe(true);
+    expect(o.local.consume(a.id)).toBe(false);
+    peers.ingest(o.local.buildBundle(o.noise.pub, o.signPriv)!, o.signPub);
 
-    expect(peers.assign(noise.pub, "msg-b")!.id).toBe(b.id);
-    const c = peers.assign(noise.pub, "msg-c")!;
+    expect(peers.assign(o.noise.pub, "msg-b")!.id).toBe(b.id);
+    const c = peers.assign(o.noise.pub, "msg-c")!;
     expect([a.id, b.id]).not.toContain(c.id);
     // A message whose key the owner spent gets a fresh one.
-    expect(peers.assign(noise.pub, "msg-a")!.id).not.toBe(a.id);
+    expect(peers.assign(o.noise.pub, "msg-a")!.id).not.toBe(a.id);
   });
 
   it("ignores an older bundle and adopts a newer one", () => {
+    const o = owner();
     const peers = new PeerPrekeyStore(freshId("peers"));
-    const signPriv = ed25519.utils.randomSecretKey();
-    const noise = x25519Keypair();
     // Two pools under one Noise key, so the prekey handed out shows which
     // bundle the store is holding.
-    const held = new LocalPrekeyStore(memorySlot()).buildBundle(
-      noise.pub,
-      signPriv,
-    )!;
+    const held = o.local.buildBundle(o.noise.pub, o.signPriv)!;
     const other = new LocalPrekeyStore(memorySlot()).buildBundle(
-      noise.pub,
-      signPriv,
+      o.noise.pub,
+      o.signPriv,
     )!;
     const pubsOf = (b: typeof held): string[] =>
       b.prekeys.map((k) => bytesToHex(k.publicKey));
 
-    peers.ingest(held);
-    const first = peers.assign(noise.pub, "msg-1")!;
+    peers.ingest(held, o.signPub);
+    const first = peers.assign(o.noise.pub, "msg-1")!;
 
-    peers.ingest({ ...other, generatedAt: held.generatedAt - 1000 });
+    peers.ingest({ ...other, generatedAt: held.generatedAt - 1000 }, o.signPub);
     // Ignored: the assignment stands and fresh keys still come from `held`.
-    expect(bytesToHex(peers.assign(noise.pub, "msg-1")!.publicKey)).toBe(
+    expect(bytesToHex(peers.assign(o.noise.pub, "msg-1")!.publicKey)).toBe(
       bytesToHex(first.publicKey),
     );
     expect(pubsOf(held)).toContain(
-      bytesToHex(peers.assign(noise.pub, "msg-2")!.publicKey),
+      bytesToHex(peers.assign(o.noise.pub, "msg-2")!.publicKey),
     );
 
-    peers.ingest({ ...other, generatedAt: held.generatedAt + 1000 });
+    peers.ingest({ ...other, generatedAt: held.generatedAt + 1000 }, o.signPub);
     expect(pubsOf(other)).toContain(
-      bytesToHex(peers.assign(noise.pub, "msg-3")!.publicKey),
+      bytesToHex(peers.assign(o.noise.pub, "msg-3")!.publicKey),
+    );
+  });
+
+  // A bundle held under someone else's key was never the owner's, so its date
+  // cannot shut the owner's out, and nothing sealed to it carries over.
+  it("lets the owner's bundle replace one held under another key, whatever its date", () => {
+    const o = owner();
+    const forger = owner();
+    const peers = new PeerPrekeyStore(freshId("peers"));
+    const now = Date.now();
+    const forged = forger.local.buildBundle(o.noise.pub, forger.signPriv)!;
+    peers.ingest(
+      { ...forged, generatedAt: now + 4 * 60_000 },
+      forger.signPub,
+      now,
+    );
+    const sealed = peers.assign(o.noise.pub, "msg-a")!;
+    expect(forged.prekeys.map((p) => p.id)).toContain(sealed.id);
+
+    const genuine = o.local.buildBundle(o.noise.pub, o.signPriv)!;
+    peers.ingest({ ...genuine, generatedAt: now }, o.signPub, now);
+    const resealed = peers.assign(o.noise.pub, "msg-a", now)!;
+    expect(bytesToHex(resealed.publicKey)).toBe(
+      bytesToHex(genuine.prekeys[0].publicKey),
     );
   });
 
   // "Newer" is judged by the bundle's own date, and bundles are persisted, so
-  // one dated years ahead would shut out every genuine bundle after it.
-  it("refuses a bundle dated past the announce skew", () => {
+  // one dated ahead would shut out every genuine bundle after it.
+  it("refuses a bundle dated more than five minutes ahead", () => {
+    const o = owner();
     const peers = new PeerPrekeyStore(freshId("peers"));
-    const local = new LocalPrekeyStore(memorySlot());
-    const noise = x25519Keypair();
-    const b = local.buildBundle(noise.pub, ed25519.utils.randomSecretKey())!;
+    const b = o.local.buildBundle(o.noise.pub, o.signPriv)!;
     const now = Date.now();
-    peers.ingest({ ...b, generatedAt: now + 16 * 60_000 }, now);
-    expect(peers.has(noise.pub)).toBe(false);
-    peers.ingest({ ...b, generatedAt: now + 14 * 60_000 }, now);
-    expect(peers.has(noise.pub)).toBe(true);
+    peers.ingest({ ...b, generatedAt: now + 5 * 60_000 + 1 }, o.signPub, now);
+    expect(peers.has(o.noise.pub)).toBe(false);
+    peers.ingest({ ...b, generatedAt: now + 5 * 60_000 }, o.signPub, now);
+    expect(peers.has(o.noise.pub)).toBe(true);
   });
 
-  it("forgets one peer's bundle", () => {
-    const peers = new PeerPrekeyStore(freshId("peers"));
-    const local = new LocalPrekeyStore(memorySlot());
-    const noise = x25519Keypair();
-    peers.ingest(
-      local.buildBundle(noise.pub, ed25519.utils.randomSecretKey())!,
+  // A record that names no verifying key was never checked against one the
+  // owner proved, so whoever signed it may be someone else.
+  it("seals to no record without its verifying key", () => {
+    const o = owner();
+    const id = freshId("peers");
+    const bundle = o.local.buildBundle(o.noise.pub, o.signPriv)!;
+    getStorage(id).set(
+      "peers",
+      JSON.stringify({
+        [bytesToHex(o.noise.pub)]: {
+          generatedAt: bundle.generatedAt,
+          prekeys: bundle.prekeys.map((p) => ({
+            id: p.id,
+            pub: bytesToHex(p.publicKey),
+          })),
+          usedIds: [],
+          receivedAt: Date.now(),
+        },
+      }),
     );
-    peers.forget(noise.pub);
-    expect(peers.has(noise.pub)).toBe(false);
-    expect(peers.assign(noise.pub, "msg")).toBeNull();
+    const peers = new PeerPrekeyStore(id);
+    expect(peers.has(o.noise.pub)).toBe(true);
+    expect(peers.assign(o.noise.pub, "msg")).toBeNull();
+  });
+
+  it("forgets a bundle unless the key its owner proved signed it", () => {
+    const o = owner();
+    const forger = owner();
+    const peers = new PeerPrekeyStore(freshId("peers"));
+    peers.ingest(o.local.buildBundle(o.noise.pub, o.signPriv)!, o.signPub);
+    peers.forgetUnlessSignedBy(o.noise.pub, o.signPub);
+    expect(peers.assign(o.noise.pub, "msg-a")).not.toBeNull();
+
+    peers.forgetUnlessSignedBy(o.noise.pub, forger.signPub);
+    expect(peers.has(o.noise.pub)).toBe(false);
+    expect(peers.assign(o.noise.pub, "msg-b")).toBeNull();
   });
 });
 
@@ -449,7 +561,7 @@ describe("forward-secret courier seal/open via prekey", () => {
 
     // Sender stores it and assigns a prekey to seal to.
     const senderPeers = new PeerPrekeyStore(freshId("peers"));
-    senderPeers.ingest(bundle);
+    senderPeers.ingest(bundle, ed25519.getPublicKey(recipSignPriv));
     const prekey = senderPeers.assign(recipNoise.pub, "msg")!;
 
     const sender = x25519Keypair();

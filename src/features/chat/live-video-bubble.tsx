@@ -32,9 +32,8 @@ import React, {
 } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import LiveBadge from "./live-badge";
+import { MEDIA_BUBBLE_WIDTH } from "./media-bubble-size";
 
-// MEDIA_BUBBLE_WIDTH in message-thread.tsx, the width of every media bubble.
-const WIDTH = 220;
 const SOUND_BADGE = 32;
 
 const noop = (): (() => void) => () => undefined;
@@ -138,7 +137,7 @@ export default function LiveVideoBubble({
 function createStyles(Colors: ReturnType<typeof useThemeColors>) {
   return StyleSheet.create({
     frame: {
-      width: WIDTH,
+      width: MEDIA_BUBBLE_WIDTH,
       borderRadius: Radius.md,
       overflow: "hidden",
       // The picture's own ground until the first keyframe paints it.

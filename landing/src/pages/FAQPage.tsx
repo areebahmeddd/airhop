@@ -76,7 +76,7 @@ export default function FAQPage() {
           meta={T("page.faq.meta")}
         />
 
-        <EnglishContent className="mt-12 space-y-8">
+        <EnglishContent className="mt-14 space-y-8">
           {FAQ_SECTIONS.map((section) => (
             <section key={section.heading}>
               <h2 className="text-mute mb-3 font-mono text-[11px] font-semibold tracking-[0.2em] uppercase">
@@ -85,7 +85,7 @@ export default function FAQPage() {
               <div className="border-line bg-card divide-line divide-y overflow-hidden rounded-2xl border">
                 {section.questions.map((item) => (
                   <details key={item.q} className="disclose group">
-                    <summary className="hover:bg-card-subtle flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 transition-colors duration-150">
+                    <summary className="hover:bg-card-subtle flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 transition-colors duration-150 [&::-webkit-details-marker]:hidden">
                       <span className="text-ink text-sm font-medium">{item.q}</span>
                       <Plus
                         size={14}

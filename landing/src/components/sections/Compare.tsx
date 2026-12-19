@@ -1,4 +1,5 @@
 import SectionHeader from "@/components/ui/SectionHeader";
+import SwipeHint from "@/components/ui/SwipeHint";
 import { useT, type TranslationKey, type Translator } from "@/i18n";
 import { BITCHAT_URL, REPO_URL } from "@/lib/links";
 import { motion } from "motion/react";
@@ -178,6 +179,7 @@ export default function Compare() {
           transition={{ duration: 0.25, ease: "easeOut" }}
           className="mx-auto mt-10 max-w-6xl"
         >
+          <SwipeHint />
           <div className="border-line bg-card overflow-hidden rounded-2xl border">
             <div className="overflow-x-auto [contain:layout]">
               <table className="w-full min-w-[720px] border-collapse text-start">
@@ -206,7 +208,7 @@ export default function Compare() {
                             href={row.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="bg-ink text-canvas inline-flex h-6 items-center rounded-full px-2.5 font-mono text-[10px] font-semibold tracking-[0.18em] uppercase transition-opacity duration-150 hover:opacity-90"
+                            className="bg-ink text-canvas inline-flex h-6 items-center rounded-full ps-[0.625rem] pe-[calc(0.625rem-0.18em)] font-mono text-[10px] font-semibold tracking-[0.18em] uppercase transition-opacity duration-150 hover:opacity-90"
                           >
                             {row.name}
                           </a>

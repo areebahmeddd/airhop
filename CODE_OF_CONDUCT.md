@@ -18,13 +18,13 @@ We are committed to making this project a welcoming and respectful space for eve
 - Sharing someone's private information without their consent
 - Any conduct that would be inappropriate in a professional setting
 
+## Reporting
+
+Report violations privately by email to [hi@areeb.dev](mailto:hi@areeb.dev). All reports will be handled confidentially.
+
 ## Enforcement
 
 Maintainers have the right to remove, edit, or reject any contribution or comment that violates this Code of Conduct. Repeated or severe violations may result in a temporary or permanent ban from the project.
-
-## Reporting
-
-Report violations by opening a [GitHub issue](https://github.com/areebahmeddd/airhop/issues) or contacting a maintainer directly. All reports will be handled confidentially.
 
 ## Enforcement Guidelines
 

@@ -53,7 +53,10 @@ export interface RadioNode {
       linkID: string,
       role: "central" | "peripheral",
       rssi: number,
+      maxFrame?: number,
     ): void;
+    // Absent on a node that models no MTU (the bitchat actor).
+    fabricMaxFrameChanged?(linkID: string, maxFrame: number): void;
     fabricLinkDown(linkID: string): void;
     fabricDeliver(linkID: string, dataBase64: string): void;
     fabricRssi(linkID: string, rssi: number): void;
@@ -98,6 +101,10 @@ interface Link {
   aLinkID: string;
   bLinkID: string;
   rssi: number;
+  // The longest frame each side's writes deliver whole: the scanner writes as
+  // GATT central, the advertiser notifies, held to the scanner's MTU.
+  aMaxFrame: number;
+  bMaxFrame: number;
   // Delivery time of the last packet queued on this link, so ordering is
   // preserved without a real queue.
   aLastDeliveryAt: number;
@@ -124,11 +131,10 @@ const SECOND_PREFIX = "link2:";
 
 // Simultaneous central-role links a phone can hold. A radio limit, not a policy
 // one: Android controllers manage roughly seven GATT client connections and
-// refuse the rest with status 133. Mirrors bitchat-ios
-// TransportConfig.bleMaxCentralLinks and the cap both Airhop native modules
-// enforce. Without this the simulation would let 25 phones hold 300
-// simultaneous connections, which is not a network any of this code will ever
-// meet, and would hide the crowd behavior that actually matters.
+// refuse the rest with status 133. The same cap bitchat and both Airhop
+// native modules enforce. Without this the simulation would let 25 phones hold
+// 300 simultaneous connections, which is not a network any of this code will
+// ever meet, and would hide the crowd behavior that actually matters.
 const MAX_CENTRAL_LINKS = 6;
 
 export class RadioFabric {
@@ -141,6 +147,9 @@ export class RadioFabric {
   // Off by default: a second link per pair changes the link table, and with it
   // every scenario's seeded timing.
   private dualLinks = false;
+  // Per phone, the notification limit its central role negotiates
+  // (limitNotifications). Absent, MAX_BLE_FRAME.
+  private readonly notifyLimits = new Map<string, number>();
   private readonly rng: Prng;
   // Pending discovery timers, so a device that stops advertising mid-discovery
   // does not connect anyway.
@@ -166,6 +175,27 @@ export class RadioFabric {
     world.onClose(() => {
       this.disposed = true;
     });
+  }
+
+  // A phone whose GATT central role negotiates a small MTU (185 here, leaving
+  // 182 bytes a notification). Every link it dials from
+  // then on carries no larger notification to it, and the phone serving that
+  // link is told so at link-up, as native tells it.
+  limitNotifications(deviceID: string, maxFrame: number): void {
+    this.notifyLimits.set(deviceID, maxFrame);
+  }
+
+  // That phone's MTU exchange landing after it subscribed: every link it has
+  // dialed now notifies up to `maxFrame`, and the phone serving each is told.
+  renegotiateNotifications(deviceID: string, maxFrame: number): void {
+    this.notifyLimits.set(deviceID, maxFrame);
+    for (const link of this.links.values()) {
+      if (link.a !== deviceID) continue;
+      link.bMaxFrame = maxFrame;
+      this.devices
+        .get(link.b)
+        ?.native.fabricMaxFrameChanged?.(link.bLinkID, maxFrame);
+    }
   }
 
   // ---- membership ----
@@ -458,12 +488,15 @@ export class RadioFabric {
     const rssi = this.rng.int(-90, -40);
     const isSecond = key.endsWith(SECOND_KEY);
     const prefix = isSecond ? SECOND_PREFIX : FIRST_PREFIX;
+    const notifyLimit = this.notifyLimits.get(scanner);
     const link: Link = {
       a: scanner,
       b: advertiser,
       aLinkID: `${prefix}${advertiser}`,
       bLinkID: `${prefix}${scanner}`,
       rssi,
+      aMaxFrame: MAX_BLE_FRAME,
+      bMaxFrame: notifyLimit ?? MAX_BLE_FRAME,
       aLastDeliveryAt: this.world.now,
       bLastDeliveryAt: this.world.now,
     };
@@ -473,7 +506,7 @@ export class RadioFabric {
     // The scanner is GATT central; the advertiser is peripheral. Each side is
     // told about its own handle only.
     s.native.fabricLinkUp(link.aLinkID, "central", rssi);
-    a.native.fabricLinkUp(link.bLinkID, "peripheral", rssi);
+    a.native.fabricLinkUp(link.bLinkID, "peripheral", rssi, notifyLimit);
     if (!isSecond) this.considerSecondLink(key);
   }
 
@@ -510,19 +543,21 @@ export class RadioFabric {
     this.bytesOnAir += bytes;
     this.countType(dataBase64);
 
-    // A real link cannot carry a frame past the ATT attribute ceiling. Android
-    // truncates the write to MTU-3 and the far side's decoder rejects what is
-    // left; iOS refuses it outright. Either way nothing arrives, so the fabric
-    // drops it and counts it.
+    // A real link cannot carry a frame past the ATT attribute ceiling, nor a
+    // notification past its central's MTU. Android truncates the write to
+    // MTU-3 and the far side's decoder rejects what is left; iOS refuses it
+    // outright. Either way nothing arrives, so the fabric drops it and counts
+    // it.
     //
     // A fabric that accepts any size lets an oversized fragment pass every
     // simulation while every attachment vanishes on real hardware.
     // `framesOversized` exists so a scenario can assert it never happened.
-    if (bytes > MAX_BLE_FRAME) {
+    const limit = link.a === fromID ? link.aMaxFrame : link.bMaxFrame;
+    if (bytes > limit) {
       this.framesOversized++;
       this.world.say(
         "FRAME_OVERSIZED",
-        `${fromID} -> ${toID} ${String(bytes)}B exceeds the ${String(MAX_BLE_FRAME)}B link limit, dropped`,
+        `${fromID} -> ${toID} ${String(bytes)}B exceeds the ${String(limit)}B link limit, dropped`,
       );
       return;
     }

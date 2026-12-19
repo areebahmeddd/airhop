@@ -6,6 +6,7 @@ import { bytesToBase64 } from "@core/encoding/base64";
 import {
   BLE_PACKET_BUDGET,
   LIVE_VIDEO_QUALITIES,
+  WIFI_PACKET_BUDGET,
 } from "@core/mesh/video/live-video-quality";
 import { decodeVideoBurstPacket } from "@core/mesh/video/video-burst-packet";
 import { DeviceEventEmitter } from "react-native";
@@ -295,6 +296,41 @@ describe("LiveVideoSendSession", () => {
       await advance(125);
     }
     expect(s.stats()).toMatchObject({ congested: false, skipping: false });
+    const stopping = s.stop(true);
+    await advance(200);
+    await stopping;
+  });
+
+  // Bluetooth links left after Wi-Fi drops sit near 24 queued, the crowded
+  // skip's mark: behind on Bluetooth's marks, well inside Wi-Fi's.
+  test("a route narrowed to Bluetooth backs the stream off on its marks for the rest of it", async () => {
+    let routeBudget = WIFI_PACKET_BUDGET;
+    const s = new LiveVideoSendSession(LIVE_VIDEO_QUALITIES.high, {
+      send: () => undefined,
+      audio: null,
+      onFailure: () => undefined,
+      packetBudget: WIFI_PACKET_BUDGET,
+      routeBudget: () => routeBudget,
+      now: () => now,
+    });
+    await s.start();
+    let pts = 0;
+    const run = async (ms: number) => {
+      for (let t = 0; t < ms; t += 125, pts += 125) {
+        encoded(pts, pts === 0);
+        s.noteWrites({ sent: 1, refused: 0, skipped: 1, queued: 24 });
+        await advance(125);
+      }
+    };
+    await run(1_000);
+    expect(s.stats().congested).toBe(false);
+    routeBudget = BLE_PACKET_BUDGET;
+    await run(1_000);
+    expect(s.stats().congested).toBe(true);
+    expect(s.summary().packetBudget).toBe(BLE_PACKET_BUDGET);
+    routeBudget = WIFI_PACKET_BUDGET;
+    await run(1_000);
+    expect(s.summary().packetBudget).toBe(BLE_PACKET_BUDGET);
     const stopping = s.stop(true);
     await advance(200);
     await stopping;

@@ -1,12 +1,17 @@
-// Replays bitchat-ios's shared wire vectors (fixtures/bitchat-ios.json) against
+// Replays bitchat's shared wire vectors (fixtures/bitchat.json) against
 // Airhop's own codecs.
 //
-// The file is bitchat-ios's, copied byte for byte from its test target, where
-// BitchatVectorReplayTests and BitchatAppVectorReplayTests replay the same cases
-// against the iOS codecs. Never edit or regenerate it here: refresh it from
-// upstream, then fix whatever stops passing.
+// The file is bitchat's, copied byte for byte from its test target, which
+// replays the same cases against its own codecs. Never edit or regenerate it
+// here: refresh it from upstream, then fix whatever stops passing.
 //
-// Three outcomes per case. A plain test asserts bitchat-ios's expected value,
+// It predates the conformance fixture that wire-format-vectors.test.ts replays,
+// and what stays here is the edge cases that file does not hold. Wire padding
+// is the conformance fixture's alone: this file pads on the wire by the older
+// rule, which now serves only the signing preimage, so its block sizes and
+// padded encodings are not replayed, and its padded frames are only decoded.
+//
+// Three outcomes per case. A plain test asserts bitchat's expected value,
 // adapted in place where a comment says why (DEFLATE streams, noise payload
 // dispatch). A case in SKIPPED pins an input Airhop's API cannot express by
 // design. A case in DIVERGES still asserts bitchat's value and is marked
@@ -27,7 +32,7 @@ import {
 } from "../../discovery/announce-manager";
 import { FragmentManager } from "../../routing/fragment-manager";
 import { decodeFilePacket, encodeFilePacket } from "../file-packet";
-import { optimalBlockSize, pad, unpad } from "../message-padding";
+import { pad, unpad } from "../message-padding";
 import {
   decodeNoisePayload,
   decodePrivateMessagePacket,
@@ -48,7 +53,7 @@ import {
   decodePeerStatePacket,
   encodePeerStatePacket,
 } from "../peer-state-packet";
-import fixture from "./fixtures/bitchat-ios.json";
+import fixture from "./fixtures/bitchat.json";
 
 interface VectorCase<I, E> {
   kind: string;
@@ -81,14 +86,14 @@ const SKIPPED = new Set([
   // expressible.
   "file_packet_tlv/file_packet_4_big.bin",
   "file_packet_tlv/file_packet_5_mismatch.bin",
-  // Airhop refuses to encode empty content, which bitchat-ios refuses to decode.
+  // Airhop refuses to encode empty content, which bitchat refuses to decode.
   "file_packet_tlv/file_packet_3_empty.bin",
   // A Noise key under 32 bytes is refused: a peer ID is the hash of a 32-byte
   // Curve25519 key, so a shorter one can name nobody.
   "announce_decode/announce_noise_key_16_bytes_accepted",
 ]);
 
-// Where Airhop's output differs from bitchat-ios's, keyed `kind/name`. Both
+// Where Airhop's output differs from bitchat's, keyed `kind/name`. Both
 // are inputs Airhop never builds: it sends v2 frames and its own 32-byte key.
 const DIVERGES = new Set([
   // A v1 payload past 0xffff wraps the u16 length instead of refusing to encode.
@@ -131,7 +136,7 @@ function replay<I, E>(
 
 describe("the vector file", () => {
   // A kind this suite does not know would otherwise pass by running nothing.
-  test("every kind it holds is replayed below", () => {
+  test("every kind it holds is known here", () => {
     expect(ALL).toHaveLength(181);
     expect([...new Set(ALL.map((c) => c.kind))].sort()).toEqual(
       [
@@ -142,6 +147,7 @@ describe("the vector file", () => {
         "file_packet_tlv",
         "fragment_payload",
         "noise_payload",
+        // The older rule, superseded on the wire. See the header.
         "optimal_block_size",
         "packet_decode_accept",
         "packet_decode_reject",
@@ -171,15 +177,6 @@ describe("padding", () => {
   );
 });
 
-describe("optimal_block_size", () => {
-  replay<{ size: number }, { block: number }>(
-    "optimal_block_size",
-    ({ size }, { block }) => {
-      expect(optimalBlockSize(size)).toBe(block);
-    },
-  );
-});
-
 describe("unpad", () => {
   replay<{ data: Hex }, { unpadded: Hex }>(
     "unpad",
@@ -201,7 +198,7 @@ describe("should_compress", () => {
 describe("compress", () => {
   // DEFLATE output is not canonical, so what this pins is that each side inflates
   // the other's stream and agrees on whether to compress at all. Airhop's relay
-  // path never recompresses (WirePayload); bitchat-ios's does (PROTOCOLS.md
+  // path never recompresses (WirePayload); bitchat's does (PROTOCOLS.md
   // section 2.2).
   replay<{ payload: Hex }, { compressed: Hex | null }>(
     "compress",
@@ -276,8 +273,8 @@ describe("packet_encode", () => {
     decoded_route?: Hex[] | null;
   }
 
-  // bitchat-ios's DEFLATE matches zlib level 5 here and pako runs level 6, as
-  // bitchat-android does, so a fresh encode carries a different stream.
+  // bitchat's DEFLATE matches zlib level 5 here and pako runs level 6, so a
+  // fresh encode carries a different stream.
   const deflateDiffers = new Set(["v1_a_b33_300_signed"]);
 
   replay<PacketInput, Expected>("packet_encode", (input, e, name) => {
@@ -286,7 +283,6 @@ describe("packet_encode", () => {
     if (deflateDiffers.has(name)) {
       expect(hex(decodePacket(ours)?.payload)).toBe(hex(p.payload));
     } else {
-      expect(hex(encodePacket(p, true))).toBe(expand(e.padded));
       expect(hex(ours)).toBe(expand(e.unpadded));
     }
     if (e.padded === null || e.unpadded === null) return;
@@ -297,6 +293,7 @@ describe("packet_encode", () => {
     }
 
     // Decoding bitchat's own frame, which is what a receiver and a relay see.
+    // Padded by the older rule, which a decoder still has to take.
     const d = decodePacket(bytes(e.padded))!;
     expect(d).not.toBeNull();
     expect(hex(d.payload)).toBe(expand(e.decoded_payload));
@@ -416,9 +413,9 @@ describe("announce_tlv", () => {
     });
   });
 
-  // Airhop reading bitchat-ios's encoding, which holds even where Airhop
+  // Airhop reading bitchat's encoding, which holds even where Airhop
   // cannot produce the same bytes itself.
-  describe("decodes bitchat-ios's encoding", () => {
+  describe("decodes bitchat's encoding", () => {
     test.each(cases.filter((c) => c.expected.roundtrip !== undefined))(
       "$name",
       ({ expected }) => {
@@ -578,7 +575,7 @@ describe("file_packet_tlv", () => {
     );
   });
 
-  describe("decodes bitchat-ios's encoding", () => {
+  describe("decodes bitchat's encoding", () => {
     test.each(cases.filter((c) => c.expected.roundtrip !== undefined))(
       "$name",
       ({ expected }) => {
@@ -613,7 +610,15 @@ describe("fragment_payload", () => {
     { full_data: Hex; fragments: Fragment[] }
   >("fragment_payload", ({ packet, pad: padded }, e) => {
     const inner = packetOf({ ...packet, signature: null });
-    expect(hex(encodePacket(inner, padded))).toBe(e.full_data);
+    // A padded inner frame and the padded fragment frames follow the older wire
+    // rule, so they are decoded rather than reproduced.
+    if (padded) {
+      expect(hex(decodePacket(bytes(e.full_data))?.payload)).toBe(
+        hex(inner.payload),
+      );
+    } else {
+      expect(hex(encodePacket(inner, false))).toBe(e.full_data);
+    }
 
     const frames = e.fragments.map((f) => {
       const p = packetOf({
@@ -622,7 +627,6 @@ describe("fragment_payload", () => {
         signature: null,
       });
       expect(hex(encodePacket(p, false))).toBe(f.encoded_unpadded);
-      expect(hex(encodePacket(p, true))).toBe(f.encoded_padded);
       return decodePacket(bytes(f.encoded_padded))!;
     });
 

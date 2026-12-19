@@ -59,8 +59,8 @@
 
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<!-- The App Store category, matching bitchat's. Set here as well as in App
-	     Store Connect so the two cannot disagree. No LSMinimumSystemVersion: it
+	<!-- The App Store category. Set here as well as in App Store Connect
+	     so the two cannot disagree. No LSMinimumSystemVersion: it
 	     is a macOS key; the iOS floor is IPHONEOS_DEPLOYMENT_TARGET. -->
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.social-networking</string>
@@ -75,8 +75,6 @@
 	</dict>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Airhop uses Bluetooth to communicate with nearby devices on the mesh.</string>
-	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>Airhop uses Bluetooth to advertise your presence to nearby peers.</string>
 	<!-- The LAN transport: mDNS discovery and TCP links over the network the
 	     phone is on. Without this key iOS shows its own generic wording. -->
 	<key>NSLocalNetworkUsageDescription</key>

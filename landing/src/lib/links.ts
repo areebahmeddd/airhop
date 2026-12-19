@@ -6,6 +6,8 @@ export const REPO_URL = `https://github.com/${GITHUB_OWNER}/airhop`;
 
 export const FIRMWARE_URL = `https://github.com/${GITHUB_OWNER}/airlink`;
 
+export const CLI_URL = `https://github.com/${GITHUB_OWNER}/airhop-cli`;
+
 export const SPONSOR_URL = `https://github.com/sponsors/${GITHUB_OWNER}`;
 
 export const AUTHOR_NAME = "Areeb Ahmed";
@@ -25,6 +27,7 @@ export const STORE_LINKS = {
   testFlight: "https://testflight.apple.com/join/airhop",
   playStore: "https://play.google.com/store/apps/details?id=org.onemindlabs.airhop",
   zapstore: "https://zapstore.dev/apps/org.onemindlabs.airhop",
+  npm: "https://npmjs.com/package/@areebahmeddd/airhop-cli",
 } as const;
 
 export const REPO_LINKS = {
@@ -37,11 +40,12 @@ export const REPO_LINKS = {
   progressDoc: `${REPO_URL}/blob/main/docs/dev/PROGRESS.md`,
   roadmapDoc: `${REPO_URL}/blob/main/docs/design/ROADMAP.md`,
   visionDoc: `${REPO_URL}/blob/main/docs/design/VISION.md`,
-  airhopWhitepaper: `${REPO_URL}/blob/main/docs/paper/airhop/airhop-whitepaper.pdf`,
-  airlinkWhitepaper: `${REPO_URL}/blob/main/docs/paper/airlink/airlink-whitepaper.pdf`,
+  airhopWhitepaper: `${AUTHOR_URL}/airhop-whitepaper.pdf`,
+  airlinkWhitepaper: `${AUTHOR_URL}/airlink-whitepaper.pdf`,
   issues: `${REPO_URL}/issues`,
   discussions: `${REPO_URL}/discussions`,
   releases: `${REPO_URL}/releases/latest`,
+  firmwareReleases: `${FIRMWARE_URL}/releases/latest`,
   apk: `${REPO_URL}/releases/latest/download/airhop.apk`,
   pressAssets: `${REPO_URL}/tree/maintainer/press-kit/press/out`,
 } as const;

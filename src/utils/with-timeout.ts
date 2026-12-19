@@ -69,3 +69,8 @@ export function settleOr<T>(
 ): Promise<T> {
   return withTimeout(promise, ms, fallback).catch(() => fallback);
 }
+
+// A plain pause, for a sequence that spaces its own steps.
+export function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}

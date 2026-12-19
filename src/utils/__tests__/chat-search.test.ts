@@ -113,7 +113,7 @@ describe("searchNotices", () => {
   ];
 
   it("matches notice content and points at its room", () => {
-    const hits = searchNotices("dog", notices);
+    const hits = searchNotices("dog", notices, 0);
     expect(hits).toHaveLength(1);
     expect(hits[0].id).toBe("n1");
     expect(hits[0].channel).toBe("#bluetooth");
@@ -121,12 +121,29 @@ describe("searchNotices", () => {
   });
 
   it("falls back to matching the author's name", () => {
-    const hits = searchNotices("dana", notices);
+    const hits = searchNotices("dana", notices, 0);
     expect(hits.map((h) => h.id)).toEqual(["n2"]);
   });
 
   it("returns nothing for an unrelated query", () => {
-    expect(searchNotices("spaceship", notices)).toHaveLength(0);
+    expect(searchNotices("spaceship", notices, 0)).toHaveLength(0);
+  });
+
+  // The store drops an expired location note only when it next touches that
+  // cell, so search is where one held past its expiry would surface.
+  it("leaves out a notice whose expiry has come, by content or by author", () => {
+    const expiring: SearchableNotice = {
+      id: "n3",
+      channel: "geohash:9q8yy",
+      content: "Free coffee at the corner",
+      author: "kim",
+      timestampMs: 1000,
+      isUrgent: false,
+      expiresAtMs: 5000,
+    };
+    expect(searchNotices("coffee", [expiring], 4999)).toHaveLength(1);
+    expect(searchNotices("coffee", [expiring], 5000)).toHaveLength(0);
+    expect(searchNotices("kim", [expiring], 5000)).toHaveLength(0);
   });
 });
 
@@ -281,16 +298,20 @@ describe("snippet edges", () => {
   });
 
   it("cuts a notice shown for its author on a character boundary", () => {
-    const hits = searchNotices("sam", [
-      {
-        id: "n1",
-        channel: "#bluetooth",
-        content: `a${SMILE.repeat(80)}`,
-        author: "sam",
-        timestampMs: 1,
-        isUrgent: false,
-      },
-    ]);
+    const hits = searchNotices(
+      "sam",
+      [
+        {
+          id: "n1",
+          channel: "#bluetooth",
+          content: `a${SMILE.repeat(80)}`,
+          author: "sam",
+          timestampMs: 1,
+          isUrgent: false,
+        },
+      ],
+      0,
+    );
     expect(loneSurrogate(hits[0].snippet)).toBe(false);
     expect(hits[0].snippet.endsWith("…")).toBe(true);
   });

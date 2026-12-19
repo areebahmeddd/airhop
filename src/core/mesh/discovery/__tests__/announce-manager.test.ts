@@ -6,7 +6,7 @@
 // The freshness window is the only thing stopping a captured announce being
 // replayed later to fake a presence, and phone clocks disagree, so it has to be
 // generous in both directions without being loose. The capability bytes must
-// match bitchat's PeerCapabilities encoding exactly, so a bitchat gateway reads
+// match bitchat's capability encoding exactly, so a bitchat gateway reads
 // our advertisement and we read its.
 import { ed25519, x25519 } from "@noble/curves/ed25519.js";
 import { sha256 } from "@noble/hashes/sha2.js";
@@ -39,7 +39,7 @@ function makeIdentity(): Identity {
   };
 }
 
-// bitchat PeerCapabilities.localSupported = [.vouch, .prekeys, .groups]
+// What a bitchat client advertises: vouch, prekeys and groups.
 //   prekeys 1<<0 | groups 1<<3 | vouch 1<<5 = 0x01 | 0x08 | 0x20 = 0x29
 const BITCHAT_LOCAL_SUPPORTED = 0x29;
 
@@ -70,74 +70,71 @@ describe("isAnnounceFresh", () => {
   // Well past the guard window so the real comparison is what is being tested.
   const NOW = 10 * ANNOUNCE_MAX_SKEW_MS;
 
-  test("accepts an announce stamped now", () => {
+  it("accepts an announce stamped now", () => {
     expect(isAnnounceFresh(NOW, NOW)).toBe(true);
   });
 
-  test("accepts clock skew in both directions up to the bound", () => {
+  it("accepts clock skew in both directions up to the bound", () => {
     expect(isAnnounceFresh(NOW - ANNOUNCE_MAX_SKEW_MS, NOW)).toBe(true);
     expect(isAnnounceFresh(NOW + ANNOUNCE_MAX_SKEW_MS, NOW)).toBe(true);
   });
 
-  test("refuses a replayed announce from beyond the bound", () => {
+  it("refuses a replayed announce from beyond the bound", () => {
     expect(isAnnounceFresh(NOW - ANNOUNCE_MAX_SKEW_MS - 1, NOW)).toBe(false);
     // An hour-old capture is the actual attack: still signed, still key-bound.
     expect(isAnnounceFresh(NOW - 60 * 60 * 1000, NOW)).toBe(false);
   });
 
-  test("refuses a far-future timestamp", () => {
-    // The forward half, which iOS does not check. Parking a timestamp in the
+  it("refuses a far-future timestamp", () => {
+    // The forward half, which bitchat does not check. Parking a timestamp in the
     // future is how you build a packet that never becomes stale.
     expect(isAnnounceFresh(NOW + ANNOUNCE_MAX_SKEW_MS + 1, NOW)).toBe(false);
   });
 
-  test("accepts everything when the clock has not been set yet", () => {
+  it("accepts everything when the clock has not been set yet", () => {
     // A device early in the epoch must still be able to join a mesh. Without
     // the guard this underflows and drops every announce instead.
     expect(isAnnounceFresh(0, 0)).toBe(true);
     expect(isAnnounceFresh(ANNOUNCE_MAX_SKEW_MS * 5, 1000)).toBe(true);
   });
 
-  test("is never tighter than either upstream in the direction it checks", () => {
-    // iOS BLEPacketFreshnessPolicy: 900s, backwards only.
-    // Android AnnouncementIdentityValidator: 600s, symmetric.
-    // Anything either upstream accepts, we must accept, or we drop legitimate
-    // bitchat traffic.
+  it("is never tighter than bitchat in the direction it checks", () => {
+    // bitchat: 900s, backwards only. Anything it accepts, we must accept, or
+    // we drop legitimate traffic.
     expect(ANNOUNCE_MAX_SKEW_MS).toBeGreaterThanOrEqual(900 * 1000);
-    expect(ANNOUNCE_MAX_SKEW_MS).toBeGreaterThanOrEqual(600 * 1000);
   });
 });
 
 describe("encodeCapabilities / decodeCapabilities", () => {
-  test("gateway bit is a single 0x04 byte", () => {
+  it("gateway bit is a single 0x04 byte", () => {
     expect([...encodeCapabilities(Capability.gateway)]).toEqual([0x04]);
   });
 
-  test("empty set encodes to a single zero byte (distinct from absent)", () => {
+  it("empty set encodes to a single zero byte (distinct from absent)", () => {
     // Mirrors bitchat's repeat/while: at least one byte even for rawValue 0.
     expect([...encodeCapabilities(0)]).toEqual([0x00]);
   });
 
-  test("bitchat localSupported encodes to 0x29", () => {
+  it("bitchat localSupported encodes to 0x29", () => {
     expect([...encodeCapabilities(BITCHAT_LOCAL_SUPPORTED)]).toEqual([0x29]);
   });
 
   // Proven inside a session only, never announced, but the bit is still wire:
   // Airhop-only bits start at 24, clear of bitchat's.
-  test("the ratchet bit is Airhop's 1 << 26", () => {
+  it("the ratchet bit is Airhop's 1 << 26", () => {
     expect(Capability.doubleRatchet).toBe(1 << 26);
   });
 
-  test("bridge bit (1<<7) fits one byte, trailing zeros dropped", () => {
+  it("bridge bit (1<<7) fits one byte, trailing zeros dropped", () => {
     expect([...encodeCapabilities(Capability.bridge)]).toEqual([0x80]);
   });
 
-  test("multi-byte value is little-endian with trailing zeros dropped", () => {
+  it("multi-byte value is little-endian with trailing zeros dropped", () => {
     // 0x0100 -> [0x00, 0x01]; the high zero byte is dropped after that.
     expect([...encodeCapabilities(0x0100)]).toEqual([0x00, 0x01]);
   });
 
-  test("decode is the inverse and ignores bytes beyond the low bits", () => {
+  it("decode is the inverse and ignores bytes beyond the low bits", () => {
     expect(decodeCapabilities(new Uint8Array([0x04]))).toBe(Capability.gateway);
     expect(decodeCapabilities(new Uint8Array([0x29]))).toBe(
       BITCHAT_LOCAL_SUPPORTED,
@@ -152,7 +149,7 @@ describe("encodeCapabilities / decodeCapabilities", () => {
 });
 
 describe("ANNOUNCE capabilities TLV", () => {
-  test("gateway-on announce carries the exact bytes 05 01 04", () => {
+  it("gateway-on announce carries the exact bytes 05 01 04", () => {
     const id = makeIdentity();
     const payload = encodeAnnouncePayload(id, "alice", Capability.gateway);
     // Type 0x05, length 1, value 0x04, read as a TLV rather than matched as
@@ -162,7 +159,7 @@ describe("ANNOUNCE capabilities TLV", () => {
     );
   });
 
-  test("gateway-off announce omits the capabilities TLV", () => {
+  it("gateway-off announce omits the capabilities TLV", () => {
     const id = makeIdentity();
     const payload = encodeAnnouncePayload(id, "alice", 0);
     const decoded = decodeAnnouncePayload(payload, new Uint8Array(8));
@@ -172,7 +169,7 @@ describe("ANNOUNCE capabilities TLV", () => {
     expect(readTlv(payload, TLV_CAPABILITIES)).toBeNull();
   });
 
-  test("round-trips the gateway capability through decode", () => {
+  it("round-trips the gateway capability through decode", () => {
     const id = makeIdentity();
     const payload = encodeAnnouncePayload(
       id,
@@ -185,7 +182,7 @@ describe("ANNOUNCE capabilities TLV", () => {
     expect(info!.capabilities & Capability.groups).toBe(Capability.groups);
   });
 
-  test("buildPacket signs an announce whose capabilities survive validation", () => {
+  it("buildPacket signs an announce whose capabilities survive validation", () => {
     const id = makeIdentity();
     const mgr = new AnnounceManager();
     const pkt = mgr.buildPacket(id, "carol", Capability.gateway);
@@ -201,7 +198,7 @@ describe("ANNOUNCE capabilities TLV", () => {
 describe("ANNOUNCE carries no Nostr key", () => {
   const TLV_RETIRED_NOSTR = 0x07;
 
-  test("an announce never writes TLV 0x07", () => {
+  it("an announce never writes TLV 0x07", () => {
     const id = makeIdentity();
     const pkt = new AnnounceManager().buildPacket(
       id,
@@ -212,7 +209,7 @@ describe("ANNOUNCE carries no Nostr key", () => {
     expect(readTlv(pkt.payload, TLV_RETIRED_NOSTR)).toBeNull();
   });
 
-  test("a 0x07 from elsewhere is skipped and costs nothing else", () => {
+  it("a 0x07 from elsewhere is skipped and costs nothing else", () => {
     const id = makeIdentity();
     const base = encodeAnnouncePayload(id, "judy", Capability.gateway);
     const withKey = new Uint8Array([
@@ -230,7 +227,7 @@ describe("ANNOUNCE carries no Nostr key", () => {
 });
 
 describe("ANNOUNCE bridge geohash TLV (0x06)", () => {
-  test("round-trips the advertised rendezvous cell", () => {
+  it("round-trips the advertised rendezvous cell", () => {
     const id = makeIdentity();
     const payload = encodeAnnouncePayload(
       id,
@@ -245,14 +242,14 @@ describe("ANNOUNCE bridge geohash TLV (0x06)", () => {
     expect(info!.capabilities & Capability.bridge).toBe(Capability.bridge);
   });
 
-  test("omits the TLV when no cell is set (non-bridging peer)", () => {
+  it("omits the TLV when no cell is set (non-bridging peer)", () => {
     const id = makeIdentity();
     const payload = encodeAnnouncePayload(id, "eve", 0, undefined);
     const info = decodeAnnouncePayload(payload, new Uint8Array(8));
     expect(info?.bridgeGeohash).toBeUndefined();
   });
 
-  test("a bridge advertises both the capability bit and the cell", () => {
+  it("a bridge advertises both the capability bit and the cell", () => {
     const id = makeIdentity();
     const mgr = new AnnounceManager();
     const pkt = mgr.buildPacket(
@@ -288,7 +285,7 @@ describe("relay TLVs (0xB0, 0xB1)", () => {
     return new Uint8Array([...payload, ...fw, ...role]);
   }
 
-  test("a relay announce decodes as a relay", () => {
+  it("a relay announce decodes as a relay", () => {
     const id = makeIdentity();
     const base = encodeAnnouncePayload(id, "AirhopRelay-4213");
     const info = decodeAnnouncePayload(
@@ -298,7 +295,7 @@ describe("relay TLVs (0xB0, 0xB1)", () => {
     expect(info?.isRelay).toBe(true);
   });
 
-  test("a reserved bit alone does not make a peer a relay", () => {
+  it("a reserved bit alone does not make a peer a relay", () => {
     // Only bit 0 means "not a person".
     const id = makeIdentity();
     const base = encodeAnnouncePayload(id, "AirhopRelay-4213");
@@ -309,7 +306,7 @@ describe("relay TLVs (0xB0, 0xB1)", () => {
     expect(info?.isRelay).toBe(false);
   });
 
-  test("reserved bits beside bit 0 are ignored", () => {
+  it("reserved bits beside bit 0 are ignored", () => {
     const id = makeIdentity();
     const base = encodeAnnouncePayload(id, "AirhopRelay-4213");
     const info = decodeAnnouncePayload(
@@ -319,7 +316,7 @@ describe("relay TLVs (0xB0, 0xB1)", () => {
     expect(info?.isRelay).toBe(true);
   });
 
-  test("an ordinary peer is not a relay and carries no firmware version", () => {
+  it("an ordinary peer is not a relay and carries no firmware version", () => {
     const id = makeIdentity();
     const info = decodeAnnouncePayload(
       encodeAnnouncePayload(id, "grace"),
@@ -329,7 +326,7 @@ describe("relay TLVs (0xB0, 0xB1)", () => {
     expect(info?.firmwareVersion).toBeUndefined();
   });
 
-  test("the firmware version decodes as the packed big-endian number", () => {
+  it("the firmware version decodes as the packed big-endian number", () => {
     const id = makeIdentity();
     const base = encodeAnnouncePayload(id, "AirhopRelay-4213");
     const first = decodeAnnouncePayload(
@@ -350,7 +347,7 @@ describe("relay TLVs (0xB0, 0xB1)", () => {
     expect(top?.firmwareVersion).toBe(0x80000001);
   });
 
-  test("a firmware version of any other length is skipped, not misread", () => {
+  it("a firmware version of any other length is skipped, not misread", () => {
     const id = makeIdentity();
     const base = encodeAnnouncePayload(id, "AirhopRelay-4213");
     for (const version of [[], [0x01, 0x00, 0x00], [0, 0, 1, 0, 0]]) {
@@ -364,7 +361,7 @@ describe("relay TLVs (0xB0, 0xB1)", () => {
     }
   });
 
-  test("the relay tail does not disturb the keys ahead of it", () => {
+  it("the relay tail does not disturb the keys ahead of it", () => {
     // The half that actually matters. A relay is only useful if we still learn
     // its Noise and signing keys, which is what lets it join the mesh at all.
     const id = makeIdentity();
@@ -379,7 +376,7 @@ describe("relay TLVs (0xB0, 0xB1)", () => {
     expect(info!.nickname).toBe("AirhopRelay-4213");
   });
 
-  test("we never advertise the role TLV ourselves", () => {
+  it("we never advertise the role TLV ourselves", () => {
     // Airhop is a phone. Claiming to be a relay would put us behind the
     // glyph and take our own Message button away on every other device.
     const id = makeIdentity();
@@ -393,7 +390,7 @@ describe("relay TLVs (0xB0, 0xB1)", () => {
     expect(readTlv(payload, 0xb0)).toBeNull();
   });
 
-  test("a signed relay announce passes validation with the flag intact", () => {
+  it("a signed relay announce passes validation with the flag intact", () => {
     // The flag rides inside signed bytes, so it reaches us only if the whole
     // announce verifies. It is also why the flag proves nothing: the node
     // signing the claim is the node making it, which is the entire reason this
@@ -408,7 +405,7 @@ describe("relay TLVs (0xB0, 0xB1)", () => {
     expect(info!.isRelay).toBe(true);
   });
 
-  test("a tampered role byte takes the whole announce down", () => {
+  it("a tampered role byte takes the whole announce down", () => {
     const id = makeIdentity();
     const mgr = new AnnounceManager();
     const pkt = mgr.buildPacket(id, "AirhopRelay-4213");

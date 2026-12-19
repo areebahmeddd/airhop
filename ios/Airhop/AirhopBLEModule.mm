@@ -24,15 +24,11 @@ RCT_EXTERN_METHOD(startScanning:(NSArray<NSString *> *)serviceUUIDs
 RCT_EXTERN_METHOD(stopScanning:(RCTPromiseResolveBlock)resolve
                   rejecter:(RCTPromiseRejectBlock)reject)
 
-// The radio, the authorization, and (for parity with Android) the two location
-// facts that gate scanning there.
+// The radio, the authorization and the power facts, in one answer.
 RCT_EXTERN_METHOD(getRadioState:(RCTPromiseResolveBlock)resolve
                   rejecter:(RCTPromiseRejectBlock)reject)
 
 RCT_EXTERN_METHOD(requestEnableBluetooth:(RCTPromiseResolveBlock)resolve
-                  rejecter:(RCTPromiseRejectBlock)reject)
-
-RCT_EXTERN_METHOD(openLocationSettings:(RCTPromiseResolveBlock)resolve
                   rejecter:(RCTPromiseRejectBlock)reject)
 
 // Both no-ops on iOS: background BLE comes from UIBackgroundModes, and

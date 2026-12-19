@@ -60,17 +60,15 @@ describe("recipient tag", () => {
     },
   );
 
+  // The rotation is the only unlinkability the scheme has, and it is weak (the
+  // HMAC key is public). Losing it entirely would be worse.
   it("rotates daily, so mail cannot be followed by tag across days", () => {
-    // The rotation is the only unlinkability the scheme has, and it is weak
-    // (the HMAC key is public). Losing it entirely would be worse.
     const [day0, day20000] = vectors.recipientTag.cases;
-    expect(day0.tagHex).not.toBe(day20000.tagHex);
-  });
-
-  it("is 16 bytes, the length the TLV declares", () => {
-    for (const c of vectors.recipientTag.cases) {
-      expect(hexToBytes(c.tagHex)).toHaveLength(16);
-    }
+    const first = computeRecipientTag(key, day0.nowMillis);
+    expect(first).toHaveLength(16);
+    expect(hex(computeRecipientTag(key, day20000.nowMillis))).not.toBe(
+      hex(first),
+    );
   });
 });
 
@@ -217,9 +215,9 @@ describe("bitchat's published vectors", () => {
   });
 });
 
-// Seals made by an independent Noise implementation with bitchat-ios's
+// Seals made by an independent Noise implementation with bitchat's
 // prologues. Opening them is what shows our transcript, prologue included,
-// is the one the spec and bitchat-ios run; the vectors carry no ciphertext of
+// is the one the spec and bitchat run; the vectors carry no ciphertext of
 // ours, so they cannot agree with us by construction.
 describe("courier seals from a reference Noise implementation", () => {
   const recipientPriv = hexToBytes(seals.recipientStaticPriv);

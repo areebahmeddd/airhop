@@ -27,9 +27,13 @@ const path = require("path") as NodePath;
 const SETTINGS_DIR = path.join(__dirname, "..");
 
 // Where each destination's rows are rendered. The hub's own rows are split
-// across it and the connectivity group it embeds.
+// across it and the connectivity group and Appearance sheet it embeds.
 const SOURCE_FILES: Record<string, string[]> = {
-  root: ["profile-screen.tsx", "connectivity-group.tsx"],
+  root: [
+    "profile-screen.tsx",
+    "connectivity-group.tsx",
+    "appearance-sheet.tsx",
+  ],
   general: ["sections/general-screen.tsx"],
   security: ["sections/security-screen.tsx"],
   network: ["sections/network-screen.tsx"],

@@ -5,8 +5,13 @@
 // empty line and the conversation looks like nothing happened. Every branch
 // below is a shape that reaches the list in normal use.
 import { getEncodedToken, type Token } from "@cashu/cashu-ts";
+import { bytesToBase64Url } from "@core/encoding/base64";
+import {
+  encodeReaction,
+  encodeReply,
+} from "@core/mesh/wire/message-interaction";
 import { toProofLike } from "@core/payments/cashu";
-import { t } from "@i18n";
+import { stripIsolates, t } from "@i18n";
 import type { ChatAttachment, ChatMessage } from "@store/chat-store";
 import { messagePreviewEntry, messagePreviewText } from "../message-preview";
 
@@ -116,9 +121,58 @@ describe("messagePreviewText", () => {
       expect(entry.preview).not.toContain("cashu");
     });
 
-    it("leaves a token inside a sentence as the sender's words", () => {
+    it("names a token inside a sentence rather than showing it", () => {
       const text = `for lunch ${token}`;
-      expect(messagePreviewText(message({ text }))).toBe(text);
+      const preview = messagePreviewText(message({ text }));
+      expect(preview).toBe(t("chat.preview.ecash"));
+      expect(preview).not.toContain("cashu");
+    });
+  });
+
+  // bitchat's in-text conventions, which never show their raw form.
+  describe("reactions, replies and shared media", () => {
+    it("reads a reaction as one", () => {
+      const entry = messagePreviewEntry(
+        message({ text: encodeReaction("👍", "0123456789abcdef") }),
+      );
+      expect(entry.previewKey).toBe("chat.preview.reaction");
+      expect(entry.previewVars).toEqual({ emoji: "👍" });
+      // Stored without isolates, as the bell stores everything.
+      expect(entry.preview).toBe(
+        stripIsolates(t("chat.preview.reaction", { emoji: "👍" })),
+      );
+    });
+
+    it("previews a reply as its body", () => {
+      const text = encodeReply("alice", "where are you", "by the *gate*");
+      expect(messagePreviewText(message({ text }))).toBe("by the gate");
+    });
+
+    it("names a Blossom file by its kind and never shows the marker", () => {
+      const b64 = (value: Uint8Array | string): string =>
+        bytesToBase64Url(
+          typeof value === "string" ? new TextEncoder().encode(value) : value,
+        );
+      const descriptor = {
+        v: 1,
+        u: "https://blossom.example.com/abc",
+        k: b64(new Uint8Array(32).fill(7)),
+        h: "a".repeat(64),
+        p: "b".repeat(64),
+        m: "audio/mp4",
+        n: "note.m4a",
+        s: 1000,
+      };
+      const text = `[bitchat-media:v1:${b64(JSON.stringify(descriptor))}]`;
+      expect(messagePreviewText(message({ text }))).toBe(
+        t("transfer.kind.voice_preview"),
+      );
+    });
+
+    it("lets an attachment name itself under a blank caption", () => {
+      expect(
+        messagePreviewText(message({ text: "  ", attachment: attachment() })),
+      ).toBe(t("transfer.kind.photo_preview"));
     });
   });
 });

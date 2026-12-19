@@ -3,20 +3,26 @@
 // One source of truth so the Chats and Messages sections cannot diverge and show
 // a teleported cell or a group by its raw store key. The `#` is stripped because
 // search rows already carry a hash icon.
-//   - `dm:<peerID>`          -> the peer's username
+//   - `dm:<peerID>`          -> the peer's name, as the DM list shows it
 //   - `geohash:<gh>`         -> the bare geohash (icon supplies the #)
 //   - `group:<id>`           -> the group's name from group-store
 //   - `#name` / everything   -> the name without its leading #
 
 import { t } from "@i18n";
 import { useGroupStore } from "@store/group-store";
-import { isManualGeoChannel, manualGeohashOf } from "./channel-key";
-import { peerIDToUsername } from "./username";
+import {
+  isDmChannel,
+  isGroupChannel,
+  isManualGeoChannel,
+  manualGeohashOf,
+  peerIDOfDm,
+} from "./channel-key";
+import { resolveDisplayName } from "./peer-display-name";
 
 export function conversationDisplayName(channel: string): string {
-  if (channel.startsWith("dm:")) return peerIDToUsername(channel.slice(3));
+  if (isDmChannel(channel)) return resolveDisplayName(peerIDOfDm(channel));
   if (isManualGeoChannel(channel)) return manualGeohashOf(channel) ?? channel;
-  if (channel.startsWith("group:")) {
+  if (isGroupChannel(channel)) {
     return (
       useGroupStore.getState().nameForChannel(channel) ?? t("chat.group_badge")
     );
@@ -31,7 +37,7 @@ export function conversationDisplayName(channel: string): string {
 // public channel keeps its own "#name". Not for DMs (those use the
 // sender/contact name).
 export function channelLabel(channel: string): string {
-  if (channel.startsWith("group:")) {
+  if (isGroupChannel(channel)) {
     return (
       useGroupStore.getState().nameForChannel(channel) ?? t("chat.group_badge")
     );

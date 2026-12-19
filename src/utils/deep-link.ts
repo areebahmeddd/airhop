@@ -26,8 +26,13 @@ export type DeepLink =
 // chat-store) must still fit through this parser when it is shared onwards.
 export const MAX_CHANNEL_NAME = 30;
 
+// Direction marks, embeddings, overrides and isolates. Text copied out of a
+// right-to-left app often carries one at either end, and in a link it would
+// fail the match or ride along into a channel key.
+const DIRECTION_FORMATTING = /[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
+
 export function parseAirhopLink(url: string): DeepLink | null {
-  const trimmed = url.trim();
+  const trimmed = url.replace(DIRECTION_FORMATTING, "").trim();
 
   // Contact card from a scanned QR: airhop:v1/<base64url>. Decoding (and key
   // verification) happens in the caller, which owns the crypto.

@@ -44,19 +44,13 @@ function key(m: SeenMessage): string {
 // sendChannelMessage generated. That is correct behavior (a broadcaster never
 // receives its own broadcast back), so comparing raw id sets across devices
 // would report a failure on a perfectly converged room.
-export function convergence(
-  devices: SimDevice[],
-  channel: string,
-  // Messages the harness knows were never deliverable to anyone, e.g. sent
-  // while the sender was alone, so their absence is not a failure.
-  ignore: (m: SeenMessage) => boolean = () => false,
-): Finding[] {
+export function convergence(devices: SimDevice[], channel: string): Finding[] {
   if (devices.length < 2) return [];
   const inboundOf = new Map<string, Map<string, string>>();
   for (const d of devices) {
     const rows = new Map<string, string>();
     for (const m of d.messages(channel)) {
-      if (m.isMine || m.isSystem === true || ignore(m)) continue;
+      if (m.isMine || m.isSystem === true) continue;
       rows.set(key(m), m.senderID);
     }
     inboundOf.set(d.id, rows);
@@ -166,16 +160,8 @@ export function noDuplicateText(
 // Nothing rendered claims to come from a peer ID that no device in the world
 // owns. A forged or corrupted packet must be dropped before display, never
 // shown with an attacker-chosen sender.
-export function noForgedSenders(
-  devices: SimDevice[],
-  // Peer IDs that are legitimately expected beyond the simulated phones, e.g. a
-  // bitchat actor or a deliberately injected adversary the scenario is about.
-  extraLegitimate: string[] = [],
-): Finding[] {
-  const legit = new Set<string>([
-    ...devices.map((d) => d.peerID),
-    ...extraLegitimate,
-  ]);
+export function noForgedSenders(devices: SimDevice[]): Finding[] {
+  const legit = new Set<string>(devices.map((d) => d.peerID));
   const findings: Finding[] = [];
   for (const d of devices) {
     const all = d.allMessages();

@@ -165,6 +165,8 @@ const IGNORE = new Set([
   "MIT License",
   // The code's own name, which every language shipped borrows as is.
   "QR",
+  // An HTTP header name, sent to a server and never shown.
+  "Content-Type",
   // Error class names, assigned to `this.name` so a stack trace reads well.
   "WalletError",
   "AttachmentTooLargeError",
@@ -195,6 +197,9 @@ const IDENTIFIERS = new Set([
   "UNSUPPORTED",
   "UNREADABLE",
   "MIC_BUSY",
+  // HTTP methods.
+  "GET",
+  "PUT",
   // The Unicode normalization form passed to `normalize`.
   "NFC",
   // The unit label for bitcoin, shown as is like the currency code "USD".

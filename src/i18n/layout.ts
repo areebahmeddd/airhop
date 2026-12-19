@@ -61,19 +61,6 @@ export const arrowBack: "arrow-left" | "arrow-right" = isRTLLayout
   ? "arrow-right"
   : "arrow-left";
 
-export const arrowForward: "arrow-left" | "arrow-right" = isRTLLayout
-  ? "arrow-left"
-  : "arrow-right";
-
-/**
- * @public Mirrors a horizontal offset, for a value that has to stay a number: a
- * translateX, where the sign is the direction and there is no `start`/`end`. No
- * call site yet, kept for the first animation without a logical form.
- */
-export function mirrorX(value: number): number {
-  return isRTLLayout ? -value : value;
-}
-
 // Row swipe actions on the trailing edge. ReanimatedSwipeable names its panels
 // by physical side, so `renderRightActions` opens from the right in every
 // language, which on a mirrored row is the leading edge.

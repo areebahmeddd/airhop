@@ -19,6 +19,8 @@
 //     participant list does. Counting someone the roster no longer shows would
 //     make the two disagree.
 
+import { peerIDFromFingerprint } from "@core/crypto/peer-id";
+
 export interface GroupReach {
   // Members other than you, minus anyone blocked.
   total: number;
@@ -42,7 +44,7 @@ export function groupReach(
   let total = 0;
   let reachable = 0;
   for (const fingerprint of memberFingerprints) {
-    const peerID = fingerprint.slice(0, 16);
+    const peerID = peerIDFromFingerprint(fingerprint);
     if (peerID === localPeerID) continue;
     if (blockedPeerIDs.has(peerID)) continue;
     total++;

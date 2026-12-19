@@ -18,7 +18,6 @@ import {
   LineHeight,
   Radius,
   Spacing,
-  TAB_BAR_CLEARANCE,
   useThemeColors,
 } from "@ui/theme";
 import React, { useMemo } from "react";
@@ -149,11 +148,6 @@ function RichText({
 
 function createStyles(Colors: ReturnType<typeof useThemeColors>) {
   return StyleSheet.create({
-    content: {
-      padding: Spacing.base,
-      paddingBottom: TAB_BAR_CLEARANCE,
-      gap: Spacing.xl,
-    },
     lastUpdated: {
       fontSize: FontSize.xs,
       color: Colors.textMuted,

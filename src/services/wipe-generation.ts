@@ -6,8 +6,7 @@
 // identity's Nostr key alive in a closure.
 //
 // Capture before the first await, re-check before acting; both calls are
-// synchronous, so nothing interleaves between them. bitchat-ios gates startup
-// on the same kind of token (`capturePanicLifecycleGeneration`).
+// synchronous, so nothing interleaves between them.
 //
 // Importless: panic-wipe.ts imports this, so importing back would be a cycle.
 

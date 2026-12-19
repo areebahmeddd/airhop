@@ -29,6 +29,12 @@ import {
   Spacing,
   useThemeColors,
 } from "@ui/theme";
+import {
+  groupIDOf,
+  isDmChannel,
+  isGroupChannel,
+  peerIDOfDm,
+} from "@utils/channel-key";
 import { formatClockTime, formatShortDate } from "@utils/format";
 import { groupReach, type GroupReach } from "@utils/group-reach";
 import { messagePreviewText } from "@utils/message-preview";
@@ -53,20 +59,23 @@ export default function MessageInfoSheet({
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
 
-  const isDM = message?.channel.startsWith("dm:") ?? false;
-  const isGroup = message?.channel.startsWith("group:") ?? false;
+  const isDM = message ? isDmChannel(message.channel) : false;
+  const isGroup = message ? isGroupChannel(message.channel) : false;
   const status = message?.status;
   // In a DM there is exactly one recipient, so "who saw it" is simply them.
   const peerName =
-    message && isDM ? resolveDisplayName(message.channel.slice(3)) : "";
+    message && isDM ? resolveDisplayName(peerIDOfDm(message.channel)) : "";
+  // Read implies delivered: a delivery receipt can be lost where the read one
+  // arrives, and the sheet would show it read but not yet delivered.
+  const deliveredAtMs = message?.deliveredAtMs ?? message?.readAtMs;
 
   // Live rather than sampled at send time: people walk in and out of range, and
   // the sheet is opened to ask the question now. All three stores are
   // subscribed, so an open sheet updates as the mesh changes.
   const groupRoster = useGroupStore((s) => {
     const c = message?.channel ?? "";
-    if (!c.startsWith("group:")) return undefined;
-    return s.groups.find((g) => g.groupID === c.slice("group:".length));
+    if (!isGroupChannel(c)) return undefined;
+    return s.groups.find((g) => g.groupID === groupIDOf(c));
   });
   const peers = usePeerStore((s) => s.peers);
   const blockedPeerIDs = useBlockedStore((s) => s.blockedPeerIDs);
@@ -170,17 +179,17 @@ export default function MessageInfoSheet({
                         styles={styles}
                         icon="check-all"
                         color={
-                          message.deliveredAtMs !== undefined
+                          deliveredAtMs !== undefined
                             ? Colors.textSecondary
                             : Colors.textMuted
                         }
                         label={T("chat.info.delivered_to", { name: peerName })}
                         time={
-                          message.deliveredAtMs !== undefined
-                            ? formatDateTime(message.deliveredAtMs)
+                          deliveredAtMs !== undefined
+                            ? formatDateTime(deliveredAtMs)
                             : undefined
                         }
-                        pending={message.deliveredAtMs === undefined}
+                        pending={deliveredAtMs === undefined}
                       />
                       <InfoLine
                         styles={styles}

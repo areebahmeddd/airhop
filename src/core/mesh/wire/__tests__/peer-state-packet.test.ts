@@ -14,10 +14,7 @@ const KEY = ed25519.getPublicKey(new Uint8Array(32).fill(7));
 describe("wire values", () => {
   // These are fixed by bitchat. Changing one silently makes every private
   // transfer with a bitchat peer take the unencrypted fallback path instead.
-  test("authenticatedPeerState is 0x21", () => {
-    expect(NoisePayloadType.AUTHENTICATED_PEER_STATE).toBe(0x21);
-  });
-  test("privateFile is 0x20, with 0x09 accepted from prerelease bitchat-ios", () => {
+  test("privateFile is 0x20, with 0x09 accepted from prerelease bitchat", () => {
     expect(NoisePayloadType.PRIVATE_FILE).toBe(0x20);
     expect(NoisePayloadType.PRIVATE_FILE_LEGACY_ALIAS).toBe(0x09);
   });
@@ -58,10 +55,12 @@ describe("encode / decode", () => {
 
   test("a high bit widens the field and survives the round trip", () => {
     const bits = Capability.privateMedia | Capability.privateMediaReceipts;
-    const decoded = decodePeerStatePacket(
-      encodePeerStatePacket({ capabilities: bits, signingPubKey: KEY }),
-    )!;
-    expect(decoded.capabilities).toBe(bits);
+    const encoded = encodePeerStatePacket({
+      capabilities: bits,
+      signingPubKey: KEY,
+    });
+    expect(encoded[2]).toBe(2);
+    expect(decodePeerStatePacket(encoded)!.capabilities).toBe(bits);
   });
 });
 

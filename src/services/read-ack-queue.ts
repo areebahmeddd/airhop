@@ -1,9 +1,10 @@
 // Read receipts owed per conversation, sent when the user opens it.
 //
-// Bounded per conversation, oldest dropped first: the chat store keeps only a
-// thread's newest MAX_PER_CHANNEL messages, so an older ID names a bubble that
-// is gone, and a chatty or hostile sender would otherwise grow the set until
-// the thread opened and then draw one receipt per ID in a burst.
+// Bounded per conversation, oldest dropped first: each receipt is a packet or
+// gift wrap of its own, all sent when the thread opens, so a chatty or hostile
+// sender would otherwise draw one per message it sent.
+export const MAX_READ_ACKS_PER_CHAT = 200;
+
 export class ReadAckQueue {
   // Sets iterate in insertion order, so the first ID is always the oldest.
   private readonly pending = new Map<string, Set<string>>();

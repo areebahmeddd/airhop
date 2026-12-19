@@ -1,5 +1,6 @@
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
+import EdgeBlur from "@/components/ui/EdgeBlur";
 import LanguageSuggestion from "@/components/ui/LanguageSuggestion";
 import { useT } from "@/i18n";
 import HomePage from "@/pages/HomePage";
@@ -11,7 +12,6 @@ const ROUTES = [
   { path: "/", Component: HomePage },
   { path: "/architecture", Component: lazy(() => import("@/pages/ArchitecturePage")) },
   { path: "/faq", Component: lazy(() => import("@/pages/FAQPage")) },
-  { path: "/blogs", Component: lazy(() => import("@/pages/BlogsPage")) },
   { path: "/brand", Component: lazy(() => import("@/pages/BrandPage")) },
   { path: "/privacy-policy", Component: lazy(() => import("@/pages/PrivacyPage")) },
   { path: "/terms-of-service", Component: lazy(() => import("@/pages/TermsPage")) },
@@ -54,7 +54,7 @@ export default function App() {
   const T = useT();
 
   return (
-    <div className="bg-canvas text-ink selection:bg-line selection:text-ink flex min-h-screen flex-col font-sans">
+    <div className="bg-canvas text-ink selection:bg-ink/20 selection:text-ink flex min-h-screen flex-col font-sans">
       <ScrollManager />
       <a
         href="#main-content"
@@ -75,6 +75,7 @@ export default function App() {
         </Suspense>
       </div>
       <Footer />
+      <EdgeBlur />
     </div>
   );
 }

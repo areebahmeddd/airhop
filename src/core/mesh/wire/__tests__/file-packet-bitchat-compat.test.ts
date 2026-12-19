@@ -1,19 +1,9 @@
-// An attachment Airhop sends must decode in bitchat, on both of its clients.
+// An attachment Airhop sends must decode in bitchat.
 //
 // This is the closest thing to a cross-client field test that CI can run.
-// `decodeLikeBitchatIOS` and `decodeLikeBitchatAndroid` below are faithful ports
-// of `BitchatFilePacket.decode` from bitchat-ios and bitchat-android, kept
-// literal so they can be diffed against the originals. Airhop's real encoder is
-// run through both.
-//
-// Two clients rather than one, because they do not agree with each other:
-//
-//   * iOS declares `fileName: String?` and accepts a packet without one.
-//   * Android does `val n = name ?: return null`, so a missing filename drops
-//     the whole transfer.
-//
-// Anything Airhop emits has to satisfy the stricter of the two, and a change
-// that only ever gets tested against an iPhone would not reveal that.
+// `decodeLikeBitchat` below is a faithful port of bitchat's file packet
+// decoder, kept literal so it can be diffed against the original. Airhop's real
+// encoder is run through it.
 //
 // The failure this guards is silent on both ends. bitchat logs a decode failure
 // to its own console and shows nothing; Airhop pages out every fragment, marks
@@ -34,7 +24,7 @@ interface Decoded {
   content: Uint8Array;
 }
 
-// ---- Port of bitchat-ios BitchatFilePacket.decode ----
+// ---- Port of bitchat's decoder ----
 
 const TLV_FILENAME = 0x01;
 const TLV_FILESIZE = 0x02;
@@ -49,9 +39,9 @@ function be(data: Uint8Array, at: number, bytes: number): number | null {
   return v;
 }
 
-// iOS: unknown tags hit `case nil: continue`, having already read a 2-byte
-// length. Content prefers a 4-byte length and falls back to 2 bytes.
-function decodeLikeBitchatIOS(data: Uint8Array): Decoded | null {
+// bitchat: unknown tags hit `case nil: continue`, having already read a
+// 2-byte length. Content prefers a 4-byte length and falls back to 2 bytes.
+function decodeLikeBitchat(data: Uint8Array): Decoded | null {
   let cursor = 0;
   let fileName: string | undefined;
   let fileSize: number | undefined;
@@ -114,167 +104,96 @@ function decodeLikeBitchatIOS(data: Uint8Array): Decoded | null {
   return { fileName, fileSize: fileSize ?? total, mimeType, content };
 }
 
-// ---- Port of bitchat-android BitchatFilePacket.decode ----
-
-// Android differs in three ways that matter: content length is ALWAYS 4 bytes
-// with no 2-byte fallback, FILE_SIZE must be exactly 4 bytes or the packet is
-// rejected, and the filename is mandatory.
-function decodeLikeBitchatAndroid(data: Uint8Array): Decoded | null {
-  let off = 0;
-  let name: string | undefined;
-  let size: number | undefined;
-  let mime: string | undefined;
-  let content: Uint8Array | undefined;
-
-  while (off < data.length) {
-    if (data.length - off < 3) return null;
-    const t = data[off];
-    off += 1;
-
-    let len: number | null;
-    if (t === TLV_CONTENT) {
-      len = be(data, off, 4);
-      if (len === null) return null;
-      off += 4;
-    } else {
-      len = be(data, off, 2);
-      if (len === null) return null;
-      off += 2;
-    }
-    if (len < 0 || off + len > data.length) return null;
-
-    if (!KNOWN.has(t)) {
-      off += len; // unknown tag: advance past the value
-      continue;
-    }
-    const value = data.subarray(off, off + len);
-    off += len;
-
-    if (t === TLV_FILENAME) name = new TextDecoder().decode(value);
-    else if (t === TLV_FILESIZE) {
-      if (len !== 4) return null;
-      let n = 0;
-      for (const b of value) n = n * 256 + b;
-      size = n;
-    } else if (t === TLV_MIMETYPE) mime = new TextDecoder().decode(value);
-    else if (t === TLV_CONTENT) {
-      content = content === undefined ? value : concat(content, value);
-    }
-  }
-
-  if (name === undefined) return null; // `val n = name ?: return null`
-  if (content === undefined) return null;
-  return {
-    fileName: name,
-    fileSize: size ?? content.length,
-    mimeType: mime ?? "application/octet-stream",
-    content,
-  };
-}
-
-function concat(a: Uint8Array, b: Uint8Array): Uint8Array {
-  const out = new Uint8Array(a.length + b.length);
-  out.set(a, 0);
-  out.set(b, a.length);
-  return out;
-}
-
 // ---- The contract ----
-
-const CLIENTS: [string, (d: Uint8Array) => Decoded | null][] = [
-  ["bitchat-ios", decodeLikeBitchatIOS],
-  ["bitchat-android", decodeLikeBitchatAndroid],
-];
 
 function bytes(n: number, fill = 0xab): Uint8Array {
   return new Uint8Array(n).fill(fill);
 }
 
-describe.each(CLIENTS)(
-  "an Airhop attachment decodes in %s",
-  (_name, decode) => {
-    it("carries a photo with its name, mime and bytes intact", () => {
-      const content = bytes(4096);
-      const wire = encodeFilePacket({
-        fileName: wireMediaName("image", "jpg"),
-        mimeType: "image/jpeg",
-        content,
-      });
-      const out = decode(wire!);
-
-      expect(out).not.toBeNull();
-      expect(out?.content).toEqual(content);
-      expect(out?.mimeType).toBe("image/jpeg");
-      expect(out?.fileName).toMatch(/^img_[0-9a-f-]{36}\.jpg$/);
-      expect(out?.fileSize).toBe(content.length);
+describe("an Airhop attachment decodes in bitchat", () => {
+  it("carries a photo with its name, mime and bytes intact", () => {
+    const content = bytes(4096);
+    const wire = encodeFilePacket({
+      fileName: wireMediaName("image", "jpg"),
+      mimeType: "image/jpeg",
+      content,
     });
+    const out = decodeLikeBitchat(wire!);
 
-    it("survives every Airhop-only tag it does not understand", () => {
-      // channel (0x05), duration (0x06) and caption (0x07) are ours. bitchat skips
-      // each by reading a 2-byte length, so an encoder that used any other width
-      // would desync the cursor and lose the whole file, not just the tag.
-      const content = bytes(2048);
-      const wire = encodeFilePacket({
-        fileName: wireMediaName("voice", "m4a"),
-        mimeType: "audio/mp4",
-        content,
-        channel: "#bluetooth",
-        durationMs: 4200,
-        caption: "the words that come with it",
-      });
-      const out = decode(wire!);
+    expect(out).not.toBeNull();
+    expect(out?.content).toEqual(content);
+    expect(out?.mimeType).toBe("image/jpeg");
+    expect(out?.fileName).toMatch(/^img_[0-9a-f-]{36}\.jpg$/);
+    expect(out?.fileSize).toBe(content.length);
+  });
 
-      expect(out?.content).toEqual(content);
-      expect(out?.fileName).toMatch(/^voice_[0-9a-f-]{36}\.m4a$/);
+  it("survives every Airhop-only tag it does not understand", () => {
+    // channel (0x05), duration (0x06) and caption (0x07) are ours. bitchat skips
+    // each by reading a 2-byte length, so an encoder that used any other width
+    // would desync the cursor and lose the whole file, not just the tag.
+    const content = bytes(2048);
+    const wire = encodeFilePacket({
+      fileName: wireMediaName("voice", "m4a"),
+      mimeType: "audio/mp4",
+      content,
+      channel: "#bluetooth",
+      durationMs: 4200,
+      caption: "the words that come with it",
     });
+    const out = decodeLikeBitchat(wire!);
 
-    it("always sends a filename, which Android requires and iOS does not", () => {
-      // Nothing named: the send path's wireFileName still produces one.
-      const wire = encodeFilePacket({
-        fileName: wireFileName("document", undefined, "application/pdf"),
-        mimeType: "application/pdf",
-        content: bytes(64),
-      });
-      expect(decode(wire!)?.fileName).toMatch(/^file_[0-9a-f-]{36}\.pdf$/);
-    });
+    expect(out?.content).toEqual(content);
+    expect(out?.fileName).toMatch(/^voice_[0-9a-f-]{36}\.m4a$/);
+  });
 
-    it("handles a document at the largest size Airhop will send", () => {
-      const content = bytes(MAX_FILE_BYTES);
-      const wire = encodeFilePacket({
-        fileName: "big.bin",
-        mimeType: "application/octet-stream",
-        content,
-      });
-      const out = decode(wire!);
-      expect(out?.content.length).toBe(MAX_FILE_BYTES);
-      expect(out?.fileSize).toBe(MAX_FILE_BYTES);
+  it("names a file the sender left unnamed", () => {
+    // Nothing named: the send path's wireFileName still produces one.
+    const wire = encodeFilePacket({
+      fileName: wireFileName("document", undefined, "application/pdf"),
+      mimeType: "application/pdf",
+      content: bytes(64),
     });
+    expect(decodeLikeBitchat(wire!)?.fileName).toMatch(
+      /^file_[0-9a-f-]{36}\.pdf$/,
+    );
+  });
 
-    it("handles a one-byte file without a length-width edge case", () => {
-      const wire = encodeFilePacket({
-        fileName: "x.txt",
-        mimeType: "text/plain",
-        content: bytes(1),
-      });
-      expect(decode(wire!)?.content.length).toBe(1);
+  it("handles a document at the largest size Airhop will send", () => {
+    const content = bytes(MAX_FILE_BYTES);
+    const wire = encodeFilePacket({
+      fileName: "big.bin",
+      mimeType: "application/octet-stream",
+      content,
     });
+    const out = decodeLikeBitchat(wire!);
+    expect(out?.content.length).toBe(MAX_FILE_BYTES);
+    expect(out?.fileSize).toBe(MAX_FILE_BYTES);
+  });
 
-    // Lengths are UTF-8 byte counts, not characters: a character count would
-    // truncate the name and desync the cursor past the caption bitchat skips.
-    it("carries a unicode filename, and skips a unicode caption cleanly", () => {
-      const content = bytes(32);
-      const wire = encodeFilePacket({
-        fileName: "café 東京.jpg",
-        mimeType: "image/jpeg",
-        content,
-        caption: "café ☕ 東京",
-      });
-      const out = decode(wire!);
-      expect(out?.fileName).toBe("café 東京.jpg");
-      expect(out?.content).toEqual(content);
+  it("handles a one-byte file without a length-width edge case", () => {
+    const wire = encodeFilePacket({
+      fileName: "x.txt",
+      mimeType: "text/plain",
+      content: bytes(1),
     });
-  },
-);
+    expect(decodeLikeBitchat(wire!)?.content.length).toBe(1);
+  });
+
+  // Lengths are UTF-8 byte counts, not characters: a character count would
+  // truncate the name and desync the cursor past the caption bitchat skips.
+  it("carries a unicode filename, and skips a unicode caption cleanly", () => {
+    const content = bytes(32);
+    const wire = encodeFilePacket({
+      fileName: "café 東京.jpg",
+      mimeType: "image/jpeg",
+      content,
+      caption: "café ☕ 東京",
+    });
+    const out = decodeLikeBitchat(wire!);
+    expect(out?.fileName).toBe("café 東京.jpg");
+    expect(out?.content).toEqual(content);
+  });
+});
 
 // ---- Port of bitchat's finalized-voice-note matcher ----
 //
@@ -289,22 +208,14 @@ describe.each(CLIENTS)(
 // heard and then a second bubble repeating it, and the sender has no way to
 // know.
 //
-// Ports of ChatLiveVoiceCoordinator.burstID(fromVoiceFileName:) on iOS and
-// LiveVoiceManager.burstIDFromVoiceFileName on Android. They agree, and are
-// kept apart so they can be diffed against the originals.
-function burstIDLikeBitchatIOS(fileName: string): string | null {
+// A port of how bitchat reads a burst ID out of a voice file name, kept literal
+// so it can be diffed against the original.
+function burstIDLikeBitchat(fileName: string): string | null {
   if (!fileName.startsWith("voice_")) return null;
   const afterPrefix = fileName.slice("voice_".length);
   const hex = afterPrefix.slice(0, 16);
   if (hex.length !== 16 || !/^[0-9a-fA-F]{16}$/.test(hex)) return null;
   return hex;
-}
-
-function burstIDLikeBitchatAndroid(fileName: string): string | null {
-  if (!fileName.startsWith("voice_")) return null;
-  const id = fileName.slice("voice_".length).slice(0, 16);
-  if (id.length !== 16 || !/^[0-9a-fA-F]{16}$/.test(id)) return null;
-  return id.toLowerCase();
 }
 
 describe("a live burst and its recording are one message", () => {
@@ -313,11 +224,10 @@ describe("a live burst and its recording are one message", () => {
   const noteName = (burstIDHex: string) => `voice_${burstIDHex}.aac`;
   const burstIDHex = "a3f10c92b47d5e60";
 
-  it("both clients recover the burst ID from the note's name", () => {
+  it("bitchat recovers the burst ID from the note's name", () => {
     const name = wireFileName("voice", noteName(burstIDHex), "audio/aac");
     expect(name).toBe("voice_a3f10c92b47d5e60.aac");
-    expect(burstIDLikeBitchatIOS(name)).toBe(burstIDHex);
-    expect(burstIDLikeBitchatAndroid(name)).toBe(burstIDHex);
+    expect(burstIDLikeBitchat(name)).toBe(burstIDHex);
   });
 
   // Names Airhop could plausibly regress to. None errors; each just silently
@@ -329,8 +239,7 @@ describe("a live burst and its recording are one message", () => {
       wireMediaName("voice", "m4a"), // voice_<uuid>: hyphens are not hex
       `${burstIDHex}.aac`, // ID without the prefix
     ]) {
-      expect(burstIDLikeBitchatIOS(name)).toBeNull();
-      expect(burstIDLikeBitchatAndroid(name)).toBeNull();
+      expect(burstIDLikeBitchat(name)).toBeNull();
     }
   });
 });

@@ -12,6 +12,7 @@
 // store/wallet-store).
 
 import { createMMKV } from "react-native-mmkv";
+import type { StateStorage } from "zustand/middleware";
 
 type Storage = ReturnType<typeof createMMKV>;
 
@@ -24,4 +25,17 @@ export function getStorage(id: string): Storage {
     handles.set(id, handle);
   }
   return handle;
+}
+
+// A partition as zustand's persist storage, for the stores that keep one JSON
+// blob. The chat store writes each thread under its own key instead.
+export function zustandStorage(id: string): StateStorage {
+  const storage = getStorage(id);
+  return {
+    getItem: (name) => storage.getString(name) ?? null,
+    setItem: (name, value) => storage.set(name, value),
+    removeItem: (name) => {
+      storage.remove(name);
+    },
+  };
 }

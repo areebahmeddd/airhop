@@ -20,6 +20,7 @@
 // it listens on.
 
 import NativeAirhopLAN from "@bridge/NativeAirhopLAN";
+import { bytesToHex } from "@noble/hashes/utils.js";
 import type { LanState } from "@store/mesh-state-store";
 import { dialTargets } from "./lan-dial-policy";
 
@@ -95,10 +96,7 @@ function classify(error: unknown): LanFailure {
 // to a cafe stops and starts on the way, and one name across both would hand an
 // observer the link this denies.
 export function newInstanceName(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(8));
-  let hex = "";
-  for (const b of bytes) hex += b.toString(16).padStart(2, "0");
-  return hex;
+  return bytesToHex(crypto.getRandomValues(new Uint8Array(8)));
 }
 
 export class LANController {

@@ -1,4 +1,4 @@
-// Raw-DEFLATE payload compression, at parity with bitchat's CompressionUtil.
+// Raw-DEFLATE payload compression, at parity with bitchat's.
 import { deflateRaw } from "pako";
 import {
   compress,
@@ -59,8 +59,8 @@ describe("packet-compression", () => {
     });
   });
 
-  // Byte-for-byte parity with reference zlib, the implementation behind
-  // bitchat-android's java.util.zip.Deflater(DEFAULT_COMPRESSION, nowrap).
+  // Byte-for-byte parity with reference zlib's raw DEFLATE at its default
+  // level.
   //
   // The expected bytes are frozen test vectors rather than a live zlib call, so
   // the reference cannot drift with the host's zlib version, and so this suite
@@ -150,9 +150,8 @@ describe("packet-compression", () => {
 // packet declaring 100 bytes can carry a stream that expands to a gigabyte, and
 // any unauthenticated peer in radio range can crash the app with one.
 //
-// Both bitchat clients bound the output the same way: iOS inflates into a buffer
-// allocated at exactly originalSize, Android does the same and then probes for
-// one byte more.
+// bitchat bounds the output the same way: it inflates into a buffer allocated
+// at exactly originalSize.
 describe("decompress bounds a lying size claim", () => {
   // Highly compressible, so a small stream expands a long way. 4 MiB of zeros
   // deflates to a few KB and is enough to show the cap working without making
@@ -221,9 +220,9 @@ describe("decompress input validation", () => {
 });
 
 describe("payload ceiling", () => {
-  // Matches bitchat-android's MAX_PAYLOAD_LENGTH. The decoder caps each packet
-  // type well below it; this is decompress()'s own backstop.
-  it("is 10 MiB, matching bitchat", () => {
+  // The decoder caps each packet type well below it; this is decompress()'s
+  // own backstop.
+  it("is 10 MiB", () => {
     expect(MAX_PAYLOAD_BYTES).toBe(10 * 1024 * 1024);
   });
 });

@@ -14,8 +14,15 @@
 // degrades geohash channels rather than breaking the app.
 
 import { MAX_USEFUL_ACCURACY_M } from "@core/mesh/wire/location-pin";
+import { decodeGeohash } from "@core/nostr/geohash-presence";
+import {
+  claimPlaceLookup,
+  placeNameKey,
+  settlePlaceLookup,
+} from "@store/place-names-store";
 import { withTimeout } from "@utils/with-timeout";
 import * as Location from "expo-location";
+import { internetOff, torClaimed } from "./network-gate";
 
 export interface Coords {
   lat: number;
@@ -87,6 +94,13 @@ export async function locationPermissionState(): Promise<{
 // revoked would keep the location channels and the bridge on that cell for up
 // to REFRESH_MS. iOS keeps the process alive across a revoke, so this is
 // reachable there.
+//
+// Short of that, a failed fix serves the last one, as bitchat keeps its
+// cell until access is revoked. Android gives a backgrounded app without
+// background location no fix at all, so otherwise a bridge or gateway with
+// the screen off would drop its cell within REFRESH_MS. Location switched off
+// for the whole phone is a revocation in all but name (iOS reports it as one),
+// so it drops the fix too.
 export async function getCoarseLocation(
   forceRefresh = false,
 ): Promise<Coords | null> {
@@ -116,18 +130,21 @@ export async function getCoarseLocation(
         COARSE_FIX_TIMEOUT_MS,
         null,
       ));
-    if (!resolved) return null;
-
-    const coords: Coords = {
-      lat: resolved.coords.latitude,
-      lng: resolved.coords.longitude,
-    };
-    cached = { coords, atMs: Date.now() };
-    return coords;
+    if (resolved) {
+      const coords: Coords = {
+        lat: resolved.coords.latitude,
+        lng: resolved.coords.longitude,
+      };
+      cached = { coords, atMs: Date.now() };
+      return coords;
+    }
   } catch {
-    // Location services off at the OS level, or no fix available.
-    return null;
+    // No fix available, or location off for the whole phone.
   }
+  if (cached === null) return null;
+  const enabled = await Location.hasServicesEnabledAsync().catch(() => false);
+  if (!enabled) cached = null;
+  return cached?.coords ?? null;
 }
 
 // A pin says where someone is now, so an old fix is not good enough.
@@ -218,4 +235,53 @@ export function clearLocationCache(): void {
   cached = null;
   hereCache = null;
   hereGeneration += 1;
+}
+
+// Pick the address component that matches the cell's coverage. A 2-char cell is
+// a whole region, a 5-char cell a city, a 7-char cell a block, so the useful
+// label differs by length. Mirrors bitchat's per-level naming.
+function pickName(
+  geohash: string,
+  a: Location.LocationGeocodedAddress,
+): string | null {
+  const n = geohash.length;
+  let name: string | null;
+  if (n <= 2) name = a.region ?? a.country;
+  else if (n <= 4) name = a.region ?? a.subregion ?? a.city;
+  else if (n === 5) name = a.city ?? a.subregion ?? a.region;
+  else if (n === 6) name = a.district ?? a.city ?? a.subregion;
+  else name = a.district ?? a.name ?? a.street ?? a.city;
+  const trimmed = name?.trim();
+  return trimmed && trimmed.length > 0 ? trimmed : null;
+}
+
+// Kick off a best-effort name lookup for a geohash cell, into the place-names
+// store, if none is cached or on its way.
+export function resolvePlaceName(geohash: string): void {
+  if (geohash.length === 0) return;
+  // The geocoder is a system service (Play services, Apple's daemons), so
+  // neither the internet switch nor the Tor proxy reaches it: the cell's
+  // center would go out from this device's own address. Nothing is claimed,
+  // so a later call looks the cell up once allowed.
+  if (internetOff() || torClaimed()) return;
+  const key = placeNameKey(geohash);
+  const claimed = claimPlaceLookup(key);
+  if (claimed === null) return;
+  void (async () => {
+    let name: string | null = null;
+    try {
+      const { lat, lng } = decodeGeohash(geohash);
+      const results = await Location.reverseGeocodeAsync({
+        latitude: lat,
+        longitude: lng,
+      });
+      const first = results[0];
+      name = first ? pickName(geohash, first) : null;
+    } catch {
+      // Geocoder or network unavailable: leave it unresolved so a later call
+      // can try again. The UI just omits the name meanwhile.
+    } finally {
+      settlePlaceLookup(key, name, claimed);
+    }
+  })();
 }

@@ -6,7 +6,7 @@
 //     or not. relayDecision says whether it goes further, at what TTL.
 //   - Relay is delayed by a random jitter so the room's relays do not collide.
 //   - Duplicate packets (same ID within 5 min) are dropped silently. Unlike
-//     bitchat-ios, which cancels its pending relay on a duplicate once it has
+//     bitchat, which cancels its pending relay on a duplicate once it has
 //     more than two neighbors, a duplicate never cancels this node's: Bluetooth
 //     links are point to point, so a neighbor's copy reaching us says nothing
 //     about whether our other neighbors have it.
@@ -15,6 +15,7 @@
 // they are relayed are checked by the caller first (mesh-service mayRelay),
 // between a `seen` peek and the `receive` that records the ID.
 import { equalBytes } from "@noble/curves/utils.js";
+import { bytesToHex } from "@noble/hashes/utils.js";
 import { isLiveMedia } from "../links/write-deadline";
 import { boardUrgentFlag } from "../wire/board-packet";
 import {
@@ -27,11 +28,10 @@ import {
 import { isRelayFirmwareType } from "../wire/packet-type";
 import { Deduplicator } from "./deduplicator";
 
-// bitchat-ios TransportConfig.messageTTLDefault. Anything higher is clamped.
+// bitchat's default TTL. Anything higher is clamped.
 const DEFAULT_TTL = 7;
 
-// Neighbor count at which the mesh counts as dense, bitchat-ios
-// TransportConfig.bleHighDegreeThreshold.
+// Neighbor count at which the mesh counts as dense, bitchat's threshold.
 const HIGH_DEGREE_THRESHOLD = 6;
 
 // Media fragments and live voice and video: bleFragmentRelayTtlCap and
@@ -99,9 +99,9 @@ export function relayLimit(
     : BROADCAST_TTL_CAP_MID;
 }
 
-// Types that travel to one peer, given a recipient: bitchat-ios
-// BLEReceivePipeline's isDirectedEncrypted set. A directed packet is relayed at
-// full depth with no clamp, since fewer hops means fewer deliveries.
+// Types that travel to one peer, given a recipient: bitchat's directed set. A
+// directed packet is relayed at full depth with no clamp, since fewer hops
+// means fewer deliveries.
 function isDirectedType(type: PacketType): boolean {
   switch (type) {
     case PacketType.NOISE_ENCRYPTED:
@@ -129,14 +129,12 @@ function broadcastDelayMs(degree: number): number {
   return randomInt(100, 220);
 }
 
-// Whether to relay `packet`, and how, or null for no relay. Mirrors bitchat-ios
-// RelayController.decide over the inputs BLEReceivePipeline.relayDecision
-// derives from the packet.
+// Whether to relay `packet`, and how, or null for no relay. The same decision
+// bitchat makes from the same inputs.
 //
-// A recipient means the packet is not a broadcast. An all-0xFF recipient,
-// which bitchat-android writes on its broadcasts, counts as none here, so
-// such a fragment is clamped like any broadcast rather than relayed at full
-// depth.
+// A recipient means the packet is not a broadcast. An all-0xFF recipient is the
+// broadcast sentinel and counts as none here, so such a fragment is clamped
+// like any broadcast rather than relayed at full depth.
 export function relayDecision(
   packet: Packet,
   degree: number,
@@ -196,7 +194,7 @@ export class FloodRouter {
   private readonly dedup = new Deduplicator();
   // Fragments in a set of their own. One 1 MiB file is over two thousand of
   // them, which in the shared set would push every message ID out in about
-  // half a minute instead of five. bitchat-ios keeps fragments out of its
+  // half a minute instead of five. bitchat keeps fragments out of its
   // message dedup entirely; a set is still needed here, since fragments are
   // relayed and a loop must end.
   private readonly fragmentDedup = new Deduplicator();
@@ -287,9 +285,7 @@ export class FloodRouter {
     send: SendFn,
     delayMs: number,
   ): void {
-    const idKey = Array.from(pid)
-      .map((b) => b.toString(16).padStart(2, "0"))
-      .join("");
+    const idKey = bytesToHex(pid);
 
     const timer = setTimeout(() => {
       this.pending.delete(idKey);

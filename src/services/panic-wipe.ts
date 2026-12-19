@@ -10,8 +10,8 @@
 //   3. Resets in-memory state.
 //   4. Empties the cache directory (photos, videos, voice notes), which is not
 //      in MMKV and would otherwise survive.
-//   Then the slow native steps (the notification tray, the widget, Tor's
-//   state), and 5. clears the intent.
+//   Then the slow native steps (the notification tray, the widget, the
+//   clipboard, Tor's state), and 5. clears the intent.
 //
 // The data goes before anything slow: a keychain or native call that stalls
 // must not hold messages on disk for its deadline, in a gesture whose threat
@@ -27,7 +27,7 @@
 import NativeAirhopTor from "@bridge/NativeAirhopTor";
 import { wipeAllSecrets } from "@core/crypto/keychain";
 import { dropPendingProcessedEvents } from "@core/nostr/processed-events";
-import { teardownTorState } from "@core/nostr/tor-teardown-handle";
+import { clearClipboard } from "@platform/clipboard";
 import { useActivityStore } from "@store/activity-store";
 import { useBlockedStore } from "@store/blocked-store";
 import { useBoardStore } from "@store/board-store";
@@ -36,7 +36,7 @@ import { dropPendingChatPersistence, useChatStore } from "@store/chat-store";
 import { clearDrafts } from "@store/composer-drafts";
 import { useContactsStore } from "@store/contacts-store";
 import { useGeohashBookmarksStore } from "@store/geohash-bookmarks-store";
-import { clearOwedGroupStates } from "@store/group-invite-outbox-store";
+import { clearOwedGroupStates } from "@store/group-invite-outbox";
 import { useGroupStore } from "@store/group-store";
 import { useIncomingRingStore } from "@store/incoming-ring-store";
 import { useLocationNotesStore } from "@store/location-notes-store";
@@ -60,6 +60,7 @@ import {
   clearBackgroundNotice,
   stopBackgroundNotice,
 } from "./background-notice";
+import { cancelBlossomUploads } from "./blossom-upload";
 import { resetBoardAlerts } from "./board-alerts";
 import { syncAutoStartOnBoot } from "./boot-sync";
 import { settleLiveVideoWork } from "./live-video-work";
@@ -67,6 +68,8 @@ import { clearLocationCache } from "./location-service";
 import { stopNotificationPipeline } from "./notification-pipeline";
 import { dismissAllNotifications } from "./notification-service";
 import { setNutzapRebinder, stopNutzapWatcher } from "./nutzap-watcher-handle";
+import { cancelRemoteMediaDownloads } from "./remote-media-fetch";
+import { teardownTorState } from "./tor-teardown-handle";
 import { cancelAllVideoPreparation } from "./video-prepare";
 import { resetWalletService } from "./wallet-service";
 import { bumpWipeGeneration } from "./wipe-generation";
@@ -153,6 +156,9 @@ export const MMKV_STORE_IDS = [
   // held-quick-actions holds replies typed into notifications and not sent
   // yet: message content, like the conversations above.
   "held-quick-actions",
+  // dm-relay-list holds a digest of the account's published relay list,
+  // which names the account.
+  "dm-relay-list",
 ] as const;
 
 // What the wipe managed to do. Only the one claim the caller must not make
@@ -359,9 +365,12 @@ export async function panicWipe(): Promise<PanicWipeResult> {
   //    Awaited: it yields between batches rather than holding the thread, and
   //    awaiting it is what keeps step 5 honest.
   //
-  //    Video work first: a recording the stopped mesh is still finishing, or
-  //    a video still being shrunk, would otherwise land in the cache just
-  //    after it was emptied.
+  //    Video work and downloads first: a recording the stopped mesh is still
+  //    finishing, a video still being shrunk, or a shared file still arriving
+  //    would otherwise land in the cache just after it was emptied.
+  cancelRemoteMediaDownloads();
+  // Writes nothing, but would still send a file the wipe has just erased.
+  cancelBlossomUploads();
   await settleOr(
     Promise.all([settleLiveVideoWork(), cancelAllVideoPreparation()]).then(
       () => undefined,
@@ -396,6 +405,8 @@ export async function panicWipe(): Promise<PanicWipeResult> {
   // The home screen widget is the same kind of surface: back to "Open Airhop",
   // with the count and its time gone, and the notice's count back to zero.
   await settleOr(clearBackgroundNotice(), BEST_EFFORT_TIMEOUT_MS, undefined);
+  // The clipboard may still hold a copied token, recovery phrase or message.
+  await settleOr(clearClipboard(), BEST_EFFORT_TIMEOUT_MS, false);
 
   // Stop Arti and destroy its data directory, on both platforms.
   //

@@ -206,8 +206,7 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
     private class VoiceFocus(val request: AudioFocusRequest, val refused: Boolean)
 
     // Null when there is no audio manager or the request threw, which says
-    // nothing about the microphone. minSdk is 26, so AudioFocusRequest is
-    // always there.
+    // nothing about the microphone.
     private fun requestVoiceFocus(onLoss: () -> Unit): VoiceFocus? {
         val manager = audioManager ?: return null
         val request =
@@ -426,11 +425,11 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
                 failCapture(generation, gate, "MIC_BUSY", "Microphone interrupted")
             }
             focus = voiceFocus
-            // Android 10 and later hand a capture that a call has silenced a
-            // stream of zeros rather than an error, so the refused focus is the
-            // only sign of it. Recording on would send silence as a burst, and
-            // the caller's fallback (a voice note, or video without sound)
-            // would never run.
+            // Android hands a capture that a call has silenced a stream of
+            // zeros rather than an error, so the refused focus is the only
+            // sign of it. Recording on would send silence as a burst, and the
+            // caller's fallback (a voice note, or video without sound) would
+            // never run.
             if (voiceFocus?.refused == true) {
                 failCapture(generation, gate, "MIC_BUSY", "Microphone held by a call")
                 return

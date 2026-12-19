@@ -1,10 +1,11 @@
 // What a phone does with packets arriving in an awkward order or at an awkward
-// time: its own fragments echoed back, a prekey bundle that outran its owner's
-// announce, live voice from a talker whose clock runs ahead, live voice the
-// listener silenced by playing something else, a DM held up by a handshake
-// that never answers, and a relay node's announce marking it as equipment.
+// time: its own fragments echoed back, a prekey bundle that arrived before its
+// owner proved their key, live voice from a talker whose clock runs ahead,
+// live voice the listener silenced by playing something else, a DM held up by
+// a handshake that never answers, a relay node's announce marking it as
+// equipment, a neighbor whose announces stop while its link stays up, and a DM
+// queued behind one no route can carry.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
   (
@@ -32,7 +33,10 @@ jest.mock("@bridge/NativeAirhopVoice", () => {
 
 import type { Identity } from "@core/crypto/identity";
 import { base64ToBytes, bytesToBase64 } from "@core/encoding/base64";
-import { encodeAnnouncePayload } from "@core/mesh/discovery/announce-manager";
+import {
+  Capability,
+  encodeAnnouncePayload,
+} from "@core/mesh/discovery/announce-manager";
 import {
   encodeBurstData,
   encodeBurstEnd,
@@ -140,26 +144,20 @@ function signed(
   return bytesToBase64(encodePacket(packet));
 }
 
-function bundleFrom(
-  owner: Identity,
-  prekeyByte: number,
-  at: number,
-  signWith: Uint8Array = owner.signingPrivKey,
-): string {
+function bundleFrom(owner: Identity, prekeyByte: number, at: number): string {
   const bundle = signPrekeyBundle(
     {
       noiseStaticPublicKey: owner.noiseStaticPubKey,
       prekeys: [{ id: 1, publicKey: new Uint8Array(32).fill(prekeyByte) }],
       generatedAt: at,
     },
-    signWith,
+    owner.signingPrivKey,
   );
   return signed(
     owner,
     PacketType.PREKEY_BUNDLE,
     encodePrekeyBundle(bundle)!,
     at,
-    signWith,
   );
 }
 
@@ -222,13 +220,14 @@ test("MI01 our own fragments echoed back open no assembly", async () => {
   s.assert();
 });
 
-test("MI02 a prekey bundle that outran its owner's announce is kept and used", async () => {
-  // The owner's announce and bundle go out together and are relayed with
-  // independent jitter, so a node two hops away often gets the bundle first.
-  // Bundles are never synced, so one dropped then may never come again.
+test("MI02 a prekey bundle is kept only once its owner proves their key", async () => {
+  // Courier mail sealed to a prekey opens under that prekey alone, so whoever
+  // signed the bundle reads it. An announce proves nothing, since it can pair
+  // anyone's Noise key with any signing key, so a bundle waits for its owner's
+  // proof inside a session and is then checked against the key proved.
   const s = (scenario = new Scenario({
     id: "MI02",
-    title: "prekey bundle before announce",
+    title: "prekey bundle held until proof",
     seed: 92,
   }));
   const { radio, alice, bob } = await pair(s);
@@ -236,12 +235,6 @@ test("MI02 a prekey bundle that outran its owner's announce is kept and used", a
   const now = (): number => s.world.wallClock();
 
   radio.injectTo(bob.id, alice.id, bundleFrom(dave, 9, now()));
-  await s.world.advance(500);
-  s.check(
-    "nothing is kept before dave's key is known",
-    prekeysHeldFor(bob, dave.noiseStaticPubKey).length === 0,
-  );
-
   radio.injectTo(
     bob.id,
     alice.id,
@@ -255,45 +248,30 @@ test("MI02 a prekey bundle that outran its owner's announce is kept and used", a
   await s.world.advance(500);
   s.check("bob heard dave's announce", bob.peers().includes(dave.peerID));
   s.check(
-    "dave's held bundle was checked and kept once his key was pinned",
-    prekeysHeldFor(bob, dave.noiseStaticPubKey).includes("09".repeat(32)),
-    `held: ${JSON.stringify(prekeysHeldFor(bob, dave.noiseStaticPubKey))}`,
+    "dave's bundle is not kept on his announce alone",
+    prekeysHeldFor(bob, dave.noiseStaticPubKey).length === 0,
   );
 
-  // The held bundle is checked against the key the announce pins, so one
-  // signed by anybody else is still refused when the real owner turns up.
-  const erin = stranger(81);
-  const mallory = stranger(91);
-  radio.injectTo(
-    bob.id,
-    alice.id,
-    bundleFrom(erin, 7, now(), mallory.signingPrivKey),
-  );
-  await s.world.advance(500);
-  radio.injectTo(
-    bob.id,
-    alice.id,
-    signed(
-      erin,
-      PacketType.ANNOUNCE,
-      encodeAnnouncePayload(erin, "erin"),
-      now(),
-    ),
-  );
-  await s.world.advance(500);
-  s.check("bob heard erin's announce", bob.peers().includes(erin.peerID));
+  const aliceNoise = alice.identity.noiseStaticPubKey;
   s.check(
-    "a held bundle erin did not sign is refused",
-    prekeysHeldFor(bob, erin.noiseStaticPubKey).length === 0,
+    "alice's bundle from the link-up is not kept before a session",
+    prekeysHeldFor(bob, aliceNoise).length === 0,
   );
+  bob.sendDm(alice.peerID, "hello");
+  const kept = await waitFor(
+    s.world,
+    () => prekeysHeldFor(bob, aliceNoise).length > 0,
+    20_000,
+  );
+  s.check("it is kept once her session proves her key", kept);
   s.expectNone("process health", noCrashes([alice, bob]));
   s.assert();
 });
 
 test("MI03 live voice from a clock running ahead is heard; too far ahead or too old is not", async () => {
-  // bitchat-ios bounds only the past for live frames (30 s) and leaves the
+  // bitchat bounds only the past for live frames (30 s) and leaves the
   // future to its two-minute ingress guard. Bounding the future at 30 s here
-  // would cut a fast-clocked talker off at every Airhop hop while bitchat-ios
+  // would cut a fast-clocked talker off at every Airhop hop while bitchat
   // phones hear and relay them.
   const s = (scenario = new Scenario({
     id: "MI03",
@@ -340,7 +318,7 @@ test("MI03 live voice from a clock running ahead is heard; too far ahead or too 
 });
 
 test("MI04 a burst silenced for a note stays quiet to its end, and the next one plays", async () => {
-  // bitchat-ios stops a burst when a note starts: one sound at a time, and the
+  // bitchat stops a burst when a note starts: one sound at a time, and the
   // listener chose the note.
   const s = (scenario = new Scenario({
     id: "MI04",
@@ -386,7 +364,7 @@ test("MI04 a burst silenced for a note stays quiet to its end, and the next one 
 test("MI05 a DM waiting on a handshake is not spent like a failed send", async () => {
   // Under a handshake nothing carrying the words has left the phone. Charged as
   // an attempt, a peer in range whose handshake never answers would see the
-  // message fail within minutes; bitchat-ios keeps it, bounded by the outbox's
+  // message fail within minutes; bitchat keeps it, bounded by the outbox's
   // week.
   const s = (scenario = new Scenario({
     id: "MI05",
@@ -475,6 +453,100 @@ test("MI06 a relay node's announce marks it as equipment until one without the m
     "a newer announce without it makes the node a person again",
     cleared?.isRelay === false && cleared.firmwareVersion === undefined,
     JSON.stringify(cleared),
+  );
+  s.expectNone("process health", noCrashes([alice, bob]));
+  s.assert();
+});
+
+test("MI07 a neighbor that goes quiet on a held link is still reached over the radio", async () => {
+  // A phone in the background announces once a minute or less, far past any
+  // announce window. Its link is up, so as in bitchat it is reachable: still on
+  // the radar, and a DM to it still takes the session rather than waiting for
+  // its next announce.
+  const s = (scenario = new Scenario({
+    id: "MI07",
+    title: "quiet neighbor on a held link",
+    seed: 97,
+  }));
+  const { radio, alice, bob } = await pair(s);
+  alice.sendDm(bob.peerID, "hello");
+  const opened = await waitFor(
+    s.world,
+    () => bob.texts(`dm:${alice.peerID}`).includes("hello"),
+    20_000,
+  );
+  s.check("a session carries their first DM", opened, "precondition");
+
+  radio.loseWrites(
+    (fromID, dataBase64) =>
+      fromID === bob.id &&
+      decodePacket(base64ToBytes(dataBase64))?.type === PacketType.ANNOUNCE,
+  );
+  await s.world.advance(5 * 60_000);
+
+  s.check(
+    "bob is still on alice's radar",
+    alice.reachablePeers().includes(bob.peerID),
+    alice.reachablePeers().join(","),
+  );
+  const result = alice.sendDm(bob.peerID, "still there?");
+  s.check("the DM leaves over the radio", result === "sent", result);
+  const arrived = await waitFor(
+    s.world,
+    () => bob.texts(`dm:${alice.peerID}`).includes("still there?"),
+    10_000,
+  );
+  s.check("bob gets it", arrived);
+  s.expectNone("process health", noCrashes([alice, bob]));
+  s.assert();
+});
+
+test("MI08 a DM queued behind a message too long for bitchat still goes", async () => {
+  // Bob plays a bitchat phone: a session and a proof, without the ratchet bit.
+  // A token over 255 bytes has no form bitchat reads (no Noise message, no
+  // relay envelope, no courier seal), so it waits; the short DM queued after
+  // it must not wait with it once bob is back.
+  const s = (scenario = new Scenario({
+    id: "MI08",
+    title: "short DM behind an unsendable one",
+    seed: 98,
+  }));
+  const { radio, alice, bob } = await pair(s);
+  const bobMesh = bob.mesh as unknown as {
+    localCapabilities: (forPeer?: string) => number;
+  };
+  const caps = bobMesh.localCapabilities.bind(bobMesh);
+  bobMesh.localCapabilities = (forPeer?: string) =>
+    caps(forPeer) & ~Capability.doubleRatchet;
+  alice.sendDm(bob.peerID, "hello");
+  const opened = await waitFor(
+    s.world,
+    () => bob.texts(`dm:${alice.peerID}`).includes("hello"),
+    20_000,
+  );
+  s.check("a session carries their first DM", opened, "precondition");
+
+  radio.setIsolated(bob.id, true);
+  await s.world.advance(90_000);
+  alice.sendDm(bob.peerID, `cashuB${"a".repeat(300)}`);
+  alice.sendDm(bob.peerID, "short one");
+  radio.setIsolated(bob.id, false);
+
+  const arrived = await waitFor(
+    s.world,
+    () => bob.texts(`dm:${alice.peerID}`).includes("short one"),
+    60_000,
+  );
+  s.check("the short DM reaches bob", arrived);
+  const settled = await waitFor(
+    s.world,
+    () => alice.outboxSize() === 1,
+    10_000,
+  );
+  s.check(
+    "the long one still waits for a route that can carry it",
+    settled,
+    `outbox=${String(alice.outboxSize())}`,
   );
   s.expectNone("process health", noCrashes([alice, bob]));
   s.assert();

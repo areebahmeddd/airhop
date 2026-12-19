@@ -27,13 +27,12 @@ import AppModal from "@ui/components/app-modal";
 import BottomSheet, { afterSheetsClose } from "@ui/components/bottom-sheet";
 import PrimaryButton from "@ui/components/primary-button";
 import SafetyWords from "@ui/components/safety-words";
+import { ScannerFrame, ScannerTopBar } from "@ui/components/scanner-chrome";
 import TextButton from "@ui/components/text-button";
 import { useAnnounce } from "@ui/hooks/use-announce";
 import {
-  BUTTON_HEIGHT,
   FontSize,
   FontWeight,
-  HIT_SLOP,
   LineHeight,
   Radius,
   Spacing,
@@ -69,7 +68,7 @@ const FAILURE_BODY: Record<SenderFailure, TranslationKey> = {
   permission: "settings.transfer.failed_permission",
   "wrong-phone": "settings.transfer.failed_wrong_phone",
   incompatible: "settings.transfer.failed_incompatible",
-  canceled: "settings.transfer.failed_cancelled",
+  canceled: "settings.transfer.failed_canceled",
   storage: "settings.transfer.failed_storage",
   interrupted: "settings.transfer.failed_interrupted",
 };
@@ -103,6 +102,7 @@ export default function TransferOutFlow({
   const [modalOpen, setModalOpen] = useState(false);
   const [stage, setStage] = useState<Stage>({ kind: "scan" });
   const [wrongCode, setWrongCode] = useState(false);
+  const [cameraFailed, setCameraFailed] = useState(false);
   const [showPermissionHint, setShowPermissionHint] = useState(false);
   const scannedRef = useRef(false);
   const senderRef = useRef<MoveSender | null>(null);
@@ -176,6 +176,7 @@ export default function TransferOutFlow({
     senderRef.current = null;
     resolved.current = false;
     setWrongCode(false);
+    setCameraFailed(false);
     setStage({ kind: "scan" });
   }
 
@@ -315,7 +316,7 @@ export default function TransferOutFlow({
   const cameraGranted = permission?.granted === true;
   // Refused, not merely unanswered: "undetermined" is the prompt still showing.
   const cameraDenied = permission?.status === "denied";
-  const scanning = stage.kind === "scan" && cameraGranted;
+  const scanning = stage.kind === "scan" && cameraGranted && !cameraFailed;
 
   function renderSheet(): React.JSX.Element {
     return (
@@ -554,18 +555,11 @@ export default function TransferOutFlow({
           body: T("settings.transfer.unconfirmed_body"),
           actions: (
             <>
-              <Pressable
-                style={({ pressed }) => [
-                  styles.dangerBtn,
-                  pressed && styles.dangerBtnPressed,
-                ]}
+              <PrimaryButton
+                variant="danger"
+                label={T("settings.transfer.erase_cta")}
                 onPress={() => void handleEraseUnconfirmed()}
-                accessibilityRole="button"
-              >
-                <Text style={styles.dangerBtnLabel}>
-                  {T("settings.transfer.erase_cta")}
-                </Text>
-              </Pressable>
+              />
               <TextButton
                 label={T("settings.transfer.keep_cta")}
                 onPress={handleKeepUnconfirmed}
@@ -645,34 +639,37 @@ export default function TransferOutFlow({
         actions: <TextButton label={T("common.close")} onPress={closeModal} />,
       });
     }
+    if (cameraFailed) {
+      return renderPanel({
+        icon: "camera-off",
+        title: T("common.camera_failed"),
+        actions: (
+          <>
+            <PrimaryButton
+              label={T("common.try_again")}
+              onPress={() => setCameraFailed(false)}
+            />
+            <TextButton label={T("common.close")} onPress={closeModal} />
+          </>
+        ),
+      });
+    }
     // White on a dark scrim over the camera in either theme, like every scanner.
     return (
       <SafeAreaView style={styles.scanChrome}>
-        <View style={styles.scanTopBar}>
-          <Pressable
-            onPress={closeModal}
-            style={styles.scanIconBtn}
-            hitSlop={HIT_SLOP}
-            accessibilityRole="button"
-            accessibilityLabel={T("common.close")}
-          >
-            <Feather name="x" size={22} color={SCAN_CHROME} />
-          </Pressable>
-          <Text style={styles.scanTitle} accessibilityRole="header">
-            {T("settings.transfer.scan_title")}
-          </Text>
-          <View style={styles.scanIconBtn} />
-        </View>
-        <View style={styles.scanFrameWrap} pointerEvents="none">
-          <View style={styles.scanFrame} />
-          <Text style={styles.scanHint} accessibilityLiveRegion="polite">
-            {T(
-              wrongCode
-                ? "settings.transfer.wrong_code"
-                : "settings.transfer.aim",
-            )}
-          </Text>
-        </View>
+        <ScannerTopBar
+          title={T("settings.transfer.scan_title")}
+          onClose={closeModal}
+          closeLabel={T("common.close")}
+        />
+        <ScannerFrame
+          hint={T(
+            wrongCode
+              ? "settings.transfer.wrong_code"
+              : "settings.transfer.aim",
+          )}
+          hintChanges
+        />
       </SafeAreaView>
     );
   }
@@ -689,9 +686,11 @@ export default function TransferOutFlow({
           ? T("contacts.verify.camera_off")
           : !cameraGranted
             ? T("contacts.verify.waiting_camera")
-            : wrongCode
-              ? T("settings.transfer.wrong_code")
-              : null;
+            : cameraFailed
+              ? T("common.camera_failed")
+              : wrongCode
+                ? T("settings.transfer.wrong_code")
+                : null;
   // The sending percentage is one phase, announced once rather than per step.
   const sending = stage.kind === "run" && stage.state.phase === "sending";
   // Silent while the modal is shut, though its body still renders. The trigger
@@ -718,6 +717,7 @@ export default function TransferOutFlow({
               facing="back"
               barcodeScannerSettings={{ barcodeTypes: ["qr"] }}
               onBarcodeScanned={(r) => handleScanned(r.data)}
+              onMountError={() => setCameraFailed(true)}
             />
           ) : null}
           {renderModalBody()}
@@ -759,11 +759,6 @@ function runHeading(state: SenderState, T: Translator): string {
 function LockedOn(): React.JSX.Element {
   return <SettingSwitch value disabled />;
 }
-
-// Over a live camera image, whatever the theme. The contact scanners' values.
-const SCAN_CHROME = "#FFFFFF";
-const SCAN_SCRIM = "rgba(0,0,0,0.4)";
-const SCAN_FRAME_SIZE = 240;
 
 function createStyles(Colors: ReturnType<typeof useThemeColors>) {
   return StyleSheet.create({
@@ -856,67 +851,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       backgroundColor: Colors.textPrimary,
       borderRadius: Radius.xs,
     },
-    dangerBtn: {
-      minHeight: BUTTON_HEIGHT,
-      borderRadius: Radius.full,
-      // The outlined pill of a second action; destructive reads in the label.
-      backgroundColor: Colors.surfaceRaised,
-      borderWidth: 1,
-      borderColor: Colors.borderStrong,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    dangerBtnPressed: {
-      backgroundColor: Colors.surfacePressed,
-    },
-    dangerBtnLabel: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: Colors.danger,
-    },
     scanChrome: {
       flex: 1,
-    },
-    scanTopBar: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      paddingHorizontal: Spacing.base,
-      paddingTop: Spacing.sm,
-    },
-    scanIconBtn: {
-      width: 40,
-      height: 40,
-      borderRadius: Radius.full,
-      backgroundColor: SCAN_SCRIM,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    scanTitle: {
-      flex: 1,
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: SCAN_CHROME,
-      textAlign: "center",
-    },
-    scanFrameWrap: {
-      flex: 1,
-      alignItems: "center",
-      justifyContent: "center",
-      gap: Spacing.lg,
-      paddingHorizontal: Spacing.xl,
-    },
-    scanFrame: {
-      width: SCAN_FRAME_SIZE,
-      height: SCAN_FRAME_SIZE,
-      borderRadius: Radius.xl,
-      borderWidth: 2,
-      borderColor: SCAN_CHROME,
-    },
-    scanHint: {
-      fontSize: FontSize.sm,
-      color: SCAN_CHROME,
-      textAlign: "center",
     },
   });
 }

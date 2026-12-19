@@ -80,7 +80,7 @@ const NAV_COLUMNS: {
     headingKey: "footer.group.resources",
     links: [
       { labelKey: "footer.link.architecture", href: "/architecture/", external: false },
-      { labelKey: "footer.link.blogs", href: "/blogs/", external: false },
+      { labelKey: "footer.link.brand", href: "/brand/", external: false },
       { labelKey: "footer.link.faq", href: "/faq/", external: false },
     ],
   },
@@ -152,7 +152,7 @@ export default function Footer() {
                 >
                   {T(col.headingKey)}
                 </p>
-                <ul className="space-y-1" aria-labelledby={`${headingId}-${col.headingKey}`}>
+                <ul aria-labelledby={`${headingId}-${col.headingKey}`}>
                   {col.links.map((link) => (
                     <li key={link.labelKey} className="flex">
                       {link.external ? (
@@ -160,14 +160,14 @@ export default function Footer() {
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-secondary hover:text-ink inline-flex min-h-7 min-w-7 items-center text-[13px] leading-normal transition-colors duration-150"
+                          className="text-secondary hover:text-ink inline-flex min-h-8 min-w-8 items-center text-[13px] leading-normal transition-colors duration-150"
                         >
                           {T(link.labelKey)}
                         </a>
                       ) : (
                         <Link
                           to={link.href}
-                          className="text-secondary hover:text-ink inline-flex min-h-7 min-w-7 items-center text-[13px] leading-normal transition-colors duration-150"
+                          className="text-secondary hover:text-ink inline-flex min-h-8 min-w-8 items-center text-[13px] leading-normal transition-colors duration-150"
                         >
                           {T(link.labelKey)}
                         </Link>
@@ -185,7 +185,7 @@ export default function Footer() {
             <Credit />
           </p>
 
-          <div className="flex items-center gap-2">
+          <div className="ms-auto flex items-center gap-2">
             <LanguagePicker />
             <ThemeToggle />
           </div>

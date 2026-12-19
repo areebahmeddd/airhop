@@ -18,14 +18,12 @@ import {
 import { t, tPlural } from "@i18n";
 import type { ChatAttachment, ChatMessage } from "@store/chat-store";
 import { RING_COOLDOWN_MS, RING_STALENESS_MS } from "@store/ring-store";
-import { isManualGeoChannel } from "@utils/channel-key";
+import {
+  isDmChannel,
+  isGroupChannel,
+  isManualGeoChannel,
+} from "@utils/channel-key";
 import { messagePreviewText } from "@utils/message-preview";
-
-// A DM channel is keyed "dm:<peerID>" (see chat-store). Everything else is a
-// public channel like "#city".
-export function isDirectMessage(channel: string): boolean {
-  return channel.startsWith("dm:");
-}
 
 // One-line preview of an attachment, mirroring how WhatsApp/Signal summarize a
 // media message in the notification and chat list.
@@ -76,7 +74,7 @@ export function notificationContentFor(
   title: string;
   body: string;
 } {
-  if (isDirectMessage(msg.channel)) {
+  if (isDmChannel(msg.channel)) {
     if (hidePreviews) {
       return { title: t("notif.hidden.title"), body: t("notif.hidden.dm") };
     }
@@ -86,7 +84,7 @@ export function notificationContentFor(
   // it is already the only thing allowed past a mute. Reading identically to
   // every other line would make the notification the user most needs to pick
   // out the hardest to find. Names the sender rather than the room, since who
-  // is asking is the useful half. Matches bitchat's sendMentionNotification.
+  // is asking is the useful half.
   if (mentionsMe) {
     if (hidePreviews) {
       return {
@@ -142,11 +140,7 @@ export function offersQuickActions(p: {
   appLockEnabled: boolean;
 }): boolean {
   if (p.hidePreviews || p.appLockEnabled) return false;
-  return (
-    p.channel.startsWith("dm:") ||
-    p.channel.startsWith("group:") ||
-    p.hasChannelKey
-  );
+  return isDmChannel(p.channel) || isGroupChannel(p.channel) || p.hasChannelKey;
 }
 
 // Older public-room messages are replayed history (relay lookback, mesh sync),

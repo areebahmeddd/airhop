@@ -3,9 +3,24 @@
 
 import {
   activeMentionQuery,
+  activeSlashQuery,
   applyMention,
   mentionsNickname,
 } from "../mentions";
+import { longestNormalized } from "./longest-normalized";
+
+describe("activeSlashQuery", () => {
+  it("returns the partial command while it is typed at the start", () => {
+    expect(activeSlashQuery("/hu")).toBe("hu");
+    expect(activeSlashQuery("/HU")).toBe("hu");
+    expect(activeSlashQuery("/")).toBe("");
+  });
+
+  it("returns null once the command has an argument or is not first", () => {
+    expect(activeSlashQuery("/hug foo")).toBeNull();
+    expect(activeSlashQuery("not /hug")).toBeNull();
+  });
+});
 
 describe("activeMentionQuery", () => {
   it("returns the partial while typing a mention at the end", () => {
@@ -85,6 +100,26 @@ describe("mentionsNickname", () => {
   it("ignores a non-word-start @ and an empty nickname", () => {
     expect(mentionsNickname("mail me at ana@host", "ana")).toBe(false);
     expect(mentionsNickname("@ana", "")).toBe(false);
+  });
+});
+
+// NFC reorders a run of combining marks in quadratic time; a public message
+// can hold 64 KiB of them.
+describe("mentionsNickname on a message built to be slow", () => {
+  const MARKS = "\u0316\u0301".repeat(16_000);
+
+  it("answers without normalizing the whole message", () => {
+    const longest = longestNormalized(() => {
+      expect(mentionsNickname(`a${MARKS} @ana`, "ana")).toBe(true);
+      expect(mentionsNickname(`@a${MARKS}`, "ana")).toBe(false);
+      expect(mentionsNickname(`a${MARKS}`, "ana")).toBe(false);
+    });
+    expect(longest).toBeLessThan(256);
+  });
+
+  it("reads a name followed by a long run of marks as before", () => {
+    expect(mentionsNickname(`@bob${MARKS}`, "bob")).toBe(true);
+    expect(mentionsNickname(`@bo${MARKS}`, "bob")).toBe(false);
   });
 });
 

@@ -21,6 +21,10 @@ export class BoundedIdSet {
     if (oldest !== undefined) this.ids.delete(oldest);
   }
 
+  delete(id: string): void {
+    this.ids.delete(id);
+  }
+
   clear(): void {
     this.ids.clear();
   }

@@ -130,7 +130,7 @@ describe("Noise XX handshake", () => {
 });
 
 // The first Noise_XX_25519_ChaChaPoly_SHA256 vector of the cacophony set,
-// which bitchat-ios tests against too. Its handshake messages carry payloads,
+// which bitchat tests against too. Its handshake messages carry payloads,
 // which this handshake never sends, so they cannot be compared; the split
 // depends only on the keys and the DH results, so the transport messages pin
 // the key schedule, which key each side sends with, and the nonce layout.
@@ -237,7 +237,7 @@ describe("published vector", () => {
 
 // The window has to age every recorded nonce when a higher one arrives. Shifted
 // the wrong way it forgets the most recent ones, which then decrypt a second
-// time (bitchat ships that bug; after 0..100 in order it accepts 93..99 again).
+// time (after 0..100 in order it would accept 93..99 again).
 describe("replay window", () => {
   function sessionPair() {
     const i = NoiseHandshake.createInitiator(makeKeypair().priv);

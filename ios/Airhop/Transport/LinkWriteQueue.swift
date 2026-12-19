@@ -6,7 +6,7 @@
 // live, which TypeScript sets for live media; one that reaches the head past it
 // is dropped unsent, since a stale live frame only costs airtime. Native never
 // reads the bytes to decide this. Each hand-off checks only the head, as
-// bitchat-ios's live branch does with its per-notification deadline, so it costs
+// bitchat's live branch does with its per-notification deadline, so it costs
 // one comparison; an append sweeps the whole queue, so an expired frame stuck
 // behind a live one never holds a slot. Dropping keeps the survivors' order.
 //
@@ -14,7 +14,7 @@
 import Foundation
 
 struct LinkWriteQueue {
-  // bitchat-ios's notification buffer cap (blePendingNotificationsCapCount):
+  // bitchat's notification buffer cap (blePendingNotificationsCapCount):
   // at most 64 KiB of 512-byte frames per link. Past it the caller hears
   // WRITE_BUSY rather than queueing more.
   static let capacity = 128

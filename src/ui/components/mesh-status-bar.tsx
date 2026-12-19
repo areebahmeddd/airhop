@@ -43,7 +43,7 @@ const RESUME_PILL_HEIGHT = 24;
 interface Props {
   banners: MeshBanner[];
   // Perform a banner's one-tap fix. Every blocker a user can act on carries
-  // one: the settings in question (the OS location toggle, the app's own
+  // one: the settings in question (the Bluetooth switch, the app's own
   // permission page) are not somewhere people think to look when a chat app
   // says it cannot see anyone.
   onAction?: (kind: BannerAction) => void;
@@ -90,8 +90,6 @@ function actionHint(kind: BannerAction): string {
       return t("mesh.banner.hint.resume");
     case "enable-bluetooth":
       return t("mesh.banner.hint.enable_bluetooth");
-    case "open-location-settings":
-      return t("mesh.banner.hint.location_settings");
     case "open-app-settings":
       return t("mesh.banner.hint.app_settings");
     case "open-background-limits":

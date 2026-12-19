@@ -13,7 +13,7 @@ export {
   type LanguageCode,
   type LanguageSpec,
 } from "./languages.ts";
-export type { PluralKey, TranslationKey } from "./locales/types.ts";
+export type { TranslationKey } from "./locales/types.ts";
 
 const LOADERS: Record<Exclude<LanguageCode, "en">, () => Promise<{ locale: Locale }>> = {
   ar: () => import("./locales/ar.ts"),

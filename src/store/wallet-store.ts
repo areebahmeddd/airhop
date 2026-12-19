@@ -26,7 +26,7 @@
 import { KEYCHAIN_ITEMS, readSecret, writeSecret } from "@core/crypto/keychain";
 import { bytesToBase64 } from "@core/encoding/base64";
 import { NUTZAP_LOOKBACK_S } from "@core/payments/nutzap";
-import type { StoredProof } from "@core/payments/stored-proof";
+import { sumProofs, type StoredProof } from "@core/payments/stored-proof";
 import type { CatalogKey, TranslationVars } from "@i18n";
 import { createMMKV, deleteMMKV } from "react-native-mmkv";
 import { create } from "zustand";
@@ -579,10 +579,6 @@ export type WalletData = Pick<
   | "counters"
 >;
 
-function sum(proofs: StoredProof[]): number {
-  return proofs.reduce((total, p) => total + p.amount, 0);
-}
-
 // Coins derive from the phrase from first launch; `unbacked` is reported only
 // once `backupEnabled` says the user has seen the words.
 export function selectAccounts(
@@ -607,17 +603,90 @@ export function selectAccounts(
         key,
         mintUrl,
         unit,
-        balance: sum(proofs),
-        unverified: sum(proofs.filter((p) => p.verified !== true)),
+        balance: sumProofs(proofs),
+        unverified: sumProofs(proofs.filter((p) => p.verified !== true)),
         unbacked:
           state.backupEnabled === true
-            ? sum(proofs.filter((p) => p.derived !== true))
+            ? sumProofs(proofs.filter((p) => p.derived !== true))
             : 0,
-        reserved: sum(reserved),
+        reserved: sumProofs(reserved),
         proofCount: proofs.length,
       };
     })
     .sort((a, b) => b.balance - a.balance || a.key.localeCompare(b.key));
+}
+
+// One currency's totals across every mint.
+export interface UnitTotal {
+  unit: string;
+  balance: number;
+  unverified: number;
+  reserved: number;
+}
+
+// Units are separate currencies, never summed. Sats lead: the only unit
+// Airhop mints into.
+export function unitTotalsOf(accounts: AccountBalance[]): UnitTotal[] {
+  const totals = new Map<
+    string,
+    { balance: number; unverified: number; reserved: number }
+  >();
+  for (const account of accounts) {
+    const current = totals.get(account.unit) ?? {
+      balance: 0,
+      unverified: 0,
+      reserved: 0,
+    };
+    current.balance += account.balance;
+    current.unverified += account.unverified;
+    current.reserved += account.reserved;
+    totals.set(account.unit, current);
+  }
+  return [...totals.entries()]
+    .map(([unit, v]) => ({ unit, ...v }))
+    .sort((a, b) => (a.unit === "sat" ? -1 : b.unit === "sat" ? 1 : 0));
+}
+
+// The accounts the Mints sheet lists. A multi-currency mint has one account
+// per unit, so this is the funded accounts plus one row (sat preferred) per
+// empty mint, not four empty rows that read as four mints.
+export function visibleAccountsOf(
+  accounts: AccountBalance[],
+): AccountBalance[] {
+  const funded = accounts.filter(
+    (a) => a.balance > 0 || a.reserved > 0 || a.proofCount > 0,
+  );
+  const covered = new Set(funded.map((a) => a.mintUrl));
+  const placeholders = new Map<string, AccountBalance>();
+  for (const account of accounts) {
+    if (covered.has(account.mintUrl)) continue;
+    const current = placeholders.get(account.mintUrl);
+    if (
+      current === undefined ||
+      (current.unit !== "sat" && account.unit === "sat")
+    ) {
+      placeholders.set(account.mintUrl, account);
+    }
+  }
+  return [...funded, ...placeholders.values()];
+}
+
+// Sends with a token still to hand over. A normal send is reserved and
+// reclaimable. A nutzap whose relay publish failed is locked to the recipient,
+// so has no reservation, but still needs delivering; leaving it out would
+// strand the value.
+export function selectPendingSends(
+  state: Pick<WalletData, "history" | "reserved">,
+): WalletTx[] {
+  return state.history.filter(
+    (tx) =>
+      tx.status === "pending" &&
+      (tx.kind === "send" || tx.kind === "nutzap-out") &&
+      // A lock whose answer was lost: only its replay knows if the coins
+      // moved, so nothing here may act on them.
+      !(tx.kind === "nutzap-out" && tx.swapPreview !== undefined) &&
+      (state.reserved[tx.id] !== undefined || Boolean(tx.token)),
+  );
 }
 
 // Every cached keyset with its unit, flat (cashu-ts matches by id). A V4 token
@@ -743,7 +812,7 @@ export const useWalletStore = create<WalletState>()(
           });
           added = novel.length;
           duplicates = incoming.length - novel.length;
-          addedValue = sum(novel);
+          addedValue = sumProofs(novel);
           if (novel.length === 0) return state;
           return {
             proofs: { ...state.proofs, [key]: [...existing, ...novel] },

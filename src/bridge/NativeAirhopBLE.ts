@@ -65,25 +65,15 @@ export interface Spec extends TurboModule {
 
   // Everything the device will report about whether BLE can run right now.
   //
-  // Needed at startup, since adapterStateChanged only fires on a change, and
-  // needed as one answer, since the facts are not independent: on Android 11 and
-  // below a granted permission does not imply a scan returns results, because the
-  // OS location toggle gates them separately. Must answer before any native
-  // manager exists, or a healthy phone reports Bluetooth off on every cold launch.
+  // Needed at startup, since adapterStateChanged only fires on a change. Must
+  // answer before any native manager exists, or a healthy phone reports
+  // Bluetooth off on every cold launch.
   getRadioState(): Promise<{
     supported: boolean;
     poweredOn: boolean;
     // "unknown" means the platform has not answered yet, not that it refused.
-    // Android reports what the mesh needs at this API level: the three Bluetooth
-    // runtime permissions from API 31, ACCESS_FINE_LOCATION below it.
+    // Android reports the three Bluetooth runtime permissions together.
     authorization: "granted" | "denied" | "blocked" | "unknown";
-    // Android: whether a scan counts as a location access here, and so whether
-    // the toggle below is load-bearing. True only below API 31, where
-    // `neverForLocation` does not exist. Always false on iOS.
-    locationRequiredForScan: boolean;
-    // Android: the OS location toggle, reported literally. Only matters while
-    // locationRequiredForScan is true. Always true on iOS.
-    locationServicesEnabled: boolean;
     // 0 to 100, or -1 when unreported. Feeds services/power-policy.ts. Always -1
     // on iOS, which exposes no scan-rate control for it to inform.
     batteryPercent: number;
@@ -110,9 +100,6 @@ export interface Spec extends TurboModule {
   // no such API and resolves false, leaving the caller to open Settings.
   requestEnableBluetooth(): Promise<boolean>;
 
-  // Open OS location settings (Android). Resolves false on iOS.
-  openLocationSettings(): Promise<boolean>;
-
   // Hold the process up so BLE and the relay socket survive backgrounding.
   //
   // Deliberately not tied to advertising: driving it from startAdvertising would
@@ -132,15 +119,32 @@ export interface Spec extends TurboModule {
 // Events emitted by native code:
 //
 //   AirhopBLE.packetReceived    { linkID, dataBase64 }
-//   AirhopBLE.linkConnected     { linkID, role: 'central' | 'peripheral', rssi }
+//   AirhopBLE.linkConnected     { linkID, role: 'central' | 'peripheral', rssi,
+//                                 maxFrame? }
+//   AirhopBLE.linkMaxFrameChanged { linkID, maxFrame }
 //   AirhopBLE.linkDisconnected  { linkID }
 //   AirhopBLE.rssiUpdated       { linkID, rssi }
 //   AirhopBLE.adapterStateChanged { enabled }
 //   AirhopBLE.scanFailed        { errorCode }         Android
+//   AirhopBLE.advertiseFailed   { errorCode }         Android
 //   AirhopBLE.powerStateChanged { batteryPercent, charging }  Android
 //   AirhopBLE.meshStopRequested {}                    Android
 //
-// Four of them carry a constraint worth stating:
+// Five of them carry a constraint worth stating:
+//
+// linkConnected's maxFrame is the longest frame the link delivers whole, a raw
+// number TypeScript sizes fragments by. A central link takes long writes, so at
+// least 512; a peripheral link notifies, which cannot be a long write, so only
+// its central's negotiated MTU less 3: often under 512, and 20 before any
+// exchange. Android never reports past 512, since from API 33 its write and
+// notify calls throw on a longer value; iOS reports what CoreBluetooth allows,
+// which an MTU of 517 puts a little past 512, and only relayed fragments cut by
+// a peer ever use that. A link reporting none is taken at 512.
+//
+// linkMaxFrameChanged amends a peripheral link's maxFrame when the MTU exchange
+// lands after the subscription: Android's server callbacks run on binder
+// threads in no guaranteed order, and CoreBluetooth tells a peripheral of no
+// change at all, so iOS reads the limit again on each inbound write.
 //
 // adapterStateChanged fires on a real change only. Emitting it from every
 // CBManager state callback reads as a radio change, which restarts the radios,
@@ -151,7 +155,9 @@ export interface Spec extends TurboModule {
 // cannot observe for itself, since it already believes it is scanning, so without
 // the event `actual.scanning` stays true forever and nothing retries. errorCode 6
 // is SCAN_FAILED_SCANNING_TOO_FREQUENTLY and needs a longer stand-down than the
-// usual backoff ladder.
+// usual backoff ladder. advertiseFailed is the same for AdvertiseCallback's
+// onStartFailure, minus ADVERTISE_FAILED_ALREADY_STARTED, which native keeps:
+// the advertiser it names is running.
 //
 // powerStateChanged is coalesced to meaningful battery movement, charger changes
 // and the Battery Saver switch, not the per-1% stream ACTION_BATTERY_CHANGED

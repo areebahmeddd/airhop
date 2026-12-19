@@ -1,6 +1,6 @@
-// The file-transfer TLV (bitchat's BitchatFilePacket): round trips, the MIME
+// The file-transfer TLV (bitchat's file packet): round trips, the MIME
 // allow-list, the size caps and the file names put on the wire. That the bytes
-// decode in both bitchat clients is pinned in file-packet-bitchat-compat.test.ts.
+// decode in bitchat is pinned in file-packet-bitchat-compat.test.ts.
 import {
   decodeFilePacket,
   encodeFilePacket,
@@ -77,12 +77,12 @@ describe("file-packet", () => {
         content: new Uint8Array(16).fill(1),
       })!;
       // 0x07 is the caption tag; it must not appear when unused, so a plain
-      // bitchat file frame stays byte-for-byte what bitchat would produce.
+      // file frame stays byte-for-byte what bitchat would produce.
       expect([...enc]).not.toContain(0x07);
       expect(decodeFilePacket(enc)!.caption).toBeUndefined();
     });
 
-    // Both bitchat clients reject an empty file and enforce the same 1 MiB
+    // bitchat rejects an empty file and enforces the same 1 MiB
     // ceiling, so Airhop refuses to encode either rather than send a frame that
     // decodes nowhere.
     it("rejects empty content", () => {
@@ -330,19 +330,19 @@ describe("ensureFileExtension", () => {
 
 // A video note is an ordinary video file marked by its name alone.
 describe("video note names", () => {
-  test("a fresh name reads as a note and survives the wire name", () => {
+  it("a fresh name reads as a note and survives the wire name", () => {
     const name = videoNoteName();
     expect(isVideoNoteName(name)).toBe(true);
     expect(wireFileName("video", name, "video/mp4")).toBe(name);
   });
 
-  test("a repeat arrival's suffix still reads as a note", () => {
+  it("a repeat arrival's suffix still reads as a note", () => {
     const stem = videoNoteName().replace(/\.mp4$/, "");
     expect(isVideoNoteName(`${stem} (1).mp4`)).toBe(true);
   });
 
   // bitchat's finished live stream is `video_<16 hex>.mp4`; a clip is clip_*.
-  test("other videos are not notes", () => {
+  it("other videos are not notes", () => {
     for (const name of [
       undefined,
       "video_0102030405060708.mp4",
@@ -356,7 +356,7 @@ describe("video note names", () => {
 });
 
 describe("live video file names", () => {
-  test("a stream's file names it, and only it", () => {
+  it("a stream's file names it, and only it", () => {
     const name = liveVideoFileName("0102030405060708");
     expect(name).toBe("video_0102030405060708.mp4");
     expect(liveVideoStreamOf(name)).toBe("0102030405060708");

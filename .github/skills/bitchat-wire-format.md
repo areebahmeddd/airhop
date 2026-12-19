@@ -3,7 +3,7 @@ description: >
   Reference for the bitchat v2 binary wire format. Read this before touching
   src/core/mesh/wire/packet-codec.ts, the BLE native modules, or any code that
   constructs or parses packets. A one-byte mistake silently breaks
-  interoperability with every bitchat-ios and bitchat-android node on the mesh.
+  interoperability with every bitchat node on the mesh.
 ---
 
 # bitchat Wire Format
@@ -22,8 +22,7 @@ The packet frame, the type registry and the payloads every other subsystem rides
 | `src/core/mesh/wire/private-media-id.ts`                                                      | bitchat's stable ID for a sealed photo or voice note         |
 | `src/core/mesh/discovery/announce-manager.ts`                                                 | `ANNOUNCE` TLV and capability bits                           |
 | `src/core/router/message-router.ts`                                                           | Public channel payloads (`channelPacketType` and its codecs) |
-| `bitchat/ios/localPackages/BitFoundation/Sources/BitFoundation/`                              | Reference: `BinaryProtocol.swift`, `MessageType.swift`       |
-| `bitchat/android/app/src/main/java/com/bitchat/android/protocol/`                             | Reference: `BinaryProtocol.kt`                               |
+| `bitchat/localPackages/BitFoundation/Sources/BitFoundation/`                                  | Reference: `BinaryProtocol.swift`, `MessageType.swift`       |
 | `src/core/mesh/wire/__tests__/packet-frame-vectors.test.ts`, `packet-payload-vectors.test.ts` | Byte layouts pinned against bitchat                          |
 
 ## Frame
@@ -60,12 +59,12 @@ signature     64 bytes   only with SIGNED (Ed25519)
 
 **TTL.** Announces and directed traffic leave at `7`. A broadcast this node authors draws its TTL from the top three values under its degree's relay ceiling (`origin-ttl.ts`), so the maximum alone does not mark the author. Relays clamp and decrement per [`mesh-routing.md`](mesh-routing.md).
 
-**Broadcast** has three spellings, all accepted by `isBroadcast`: `HAS_RECIPIENT` clear (what Airhop and bitchat-ios emit; decoded as all-zeros), an all-zero `recipientID`, and an all-`0xFF` `recipientID` with the flag set, which bitchat-android writes on live voice and public files.
+**Broadcast** has three spellings, all accepted by `isBroadcast`: `HAS_RECIPIENT` clear (what Airhop and bitchat emit; decoded as all-zeros), an all-zero `recipientID`, and an all-`0xFF` `recipientID` with the flag set.
 
 **Padding** means two different things ([PROTOCOLS section 2.1](../../docs/spec/PROTOCOLS.md#21-padding-two-different-rules)):
 
-- The **signing preimage** is padded for every type, always.
-- The **outbound frame** is PKCS#7-padded only where ciphertext length leaks plaintext length: `NOISE_ENCRYPTED`, `NOISE_HANDSHAKE` and `CHANNEL_ENC` (`padsBLEFrame`). Decoders accept either form.
+- The **signing preimage** is padded for every type, always, by the signing rule (`signingBlockSize`: 256, 512, 1024 or 2048 with 16 bytes of headroom), which bitchat signs over.
+- The **outbound frame** is PKCS#7-padded only where ciphertext length leaks plaintext length: `NOISE_ENCRYPTED`, `NOISE_HANDSHAKE` and `CHANNEL_ENC` (`padsBLEFrame`), by the wire rule (`optimalBlockSize`: the next multiple of 256 up to 2048), as bitchat pads. Decoders accept either form. Never swap the two rules.
 
 ## Signing and Packet ID
 
@@ -81,9 +80,9 @@ No nonce field; deduplication is content-addressed (`computePacketId`, bitchat's
 
 ## Packet Type Registry
 
-Everything below `0x50` is bitchat's. bitchat allocates forward and has reached `0x2D` (`0x2A` and `0x2B` reserved for courier spray-ack, `0x2C` `announceV2`, `0x2D` live video, which Airhop sends and plays), so Airhop's extensions start at `0x50`. `conformance.test.ts` parses bitchat's `MessageType.swift` and fails if its frontier comes within 16 of an Airhop type. bitchat-android implements only `0x01` to `0x03`, `0x10`, `0x11`, `0x20` to `0x22` and `0x29`.
+Everything below `0x50` is bitchat's. bitchat allocates forward, with `0x2A` and `0x2B` reserved for courier spray-ack. `0x2D` is live video under bitchat's LIVE_VIDEO_V1 spec. Airhop's extensions start at `0x50`. `conformance.test.ts` parses bitchat's `MessageType.swift` and fails if its frontier comes within 16 of an Airhop type.
 
-A bitchat node never interprets a type it does not know, but it relays it: the unknown case falls through to `scheduleRelayIfNeeded`, and `RelayController.decide` treats it as an ordinary broadcast. An Airhop-only type therefore crosses a mesh of bitchat phones, invisible to their users. Two projects giving one number two meanings is the risk, not relaying.
+A bitchat node never interprets a type it does not know, but it relays it as an ordinary broadcast, so an Airhop-only type crosses a mesh of bitchat phones, invisible to their users.
 
 | Name                 | Hex             | Direction         | Carries                                                   |
 | -------------------- | --------------- | ----------------- | --------------------------------------------------------- |
@@ -108,7 +107,7 @@ A bitchat node never interprets a type it does not know, but it relays it: the u
 
 `0xA0` to `0xA3` are reserved for the node-to-node update protocol of Airlink, Airhop's relay firmware (MANIFEST, REQUEST, CHUNK, STATUS), sent at TTL 0 between two nodes. Never allocate an Airhop type there: `isRelayFirmwareType` in `packet-type.ts` names the range, `relayDecision` never relays one whatever TTL it claims, and conformance X05 reads every value of the `PacketType` enum and fails on one inside it.
 
-Every type has a decoded-payload ceiling in `payload-limits.ts`, mirroring bitchat-ios `PacketPayloadLimits`. A new type needing more than a v1 frame has to be added there before it ships, or receivers drop it.
+Every type has a decoded-payload ceiling in `payload-limits.ts`, mirroring bitchat's `PacketPayloadLimits`. A new type needing more than a v1 frame has to be added there before it ships, or receivers drop it.
 
 ## Public Channel Payloads
 
@@ -119,9 +118,9 @@ The packet type decides the payload, so neither form carries a marker byte.
 | `#bluetooth` | `0x02` | The message text as UTF-8, nothing else                        |
 | Any other    | `0x51` | `[chLen u8][channel][idLen u8][msgId][cellLen u8][cell][text]` |
 
-bitchat's mesh has one public room, and `BLEPublicMessageHandler` renders the whole payload as the body, so `#bluetooth` sends and accepts the bare form. It needs no message ID: bitchat-ios derives one from sender, timestamp and content (`MeshMessageIdentity.stableID`), and Airhop's `bridgeStableID` matches it. The payload is decoded strictly; invalid UTF-8 is dropped, not rendered as replacement characters.
+bitchat's mesh has one public room, and `BLEPublicMessageHandler` renders the whole payload as the body, so `#bluetooth` sends and accepts the bare form. It needs no message ID: bitchat derives one from sender, timestamp and content (`MeshMessageIdentity.stableID`), and Airhop's `bridgeStableID` matches it. The payload is decoded strictly; invalid UTF-8 is dropped, not rendered as replacement characters.
 
-Location cells travel under `0x51`, where both bitchat clients see an unknown type and relay it. `cell` is the geohash a location level was written in (empty otherwise, or with no fix), and a receiver drops a level message only when both cells are known and differ ([PROTOCOLS section 3.7](../../docs/spec/PROTOCOLS.md#37-public-channel-messages)). Catch-up comes from its own gossip-sync bit, 24, which bitchat masks off ([PROTOCOLS section 5.2](../../docs/spec/PROTOCOLS.md#52-sync-type-bits)).
+Location cells travel under `0x51`, which bitchat relays without interpreting. `cell` is the geohash a location level was written in (empty otherwise, or with no fix), and a receiver drops a level message only when both cells are known and differ ([PROTOCOLS section 3.7](../../docs/spec/PROTOCOLS.md#37-public-channel-messages)). Catch-up comes from its own gossip-sync bit, 24, which bitchat masks off ([PROTOCOLS section 5.2](../../docs/spec/PROTOCOLS.md#52-sync-type-bits)).
 
 ## ANNOUNCE TLV
 
@@ -144,26 +143,28 @@ No announce carries a Nostr key; it goes inside the session as `0x54`. Receive r
 
 The plaintext of `NOISE_ENCRYPTED` is `[type u8][body]` (`NoisePayloadType`). bitchat drops an unknown type, so raw text is never valid here. Full table and capability bits: [PROTOCOLS section 3.3](../../docs/spec/PROTOCOLS.md#33-noise-inner-payload-types).
 
-| Type          | Name                                | Type             | Name                                                        |
-| ------------- | ----------------------------------- | ---------------- | ----------------------------------------------------------- |
-| `0x01`        | `PRIVATE_MESSAGE`                   | `0x20`           | `PRIVATE_FILE`                                              |
-| `0x02`        | `READ_RECEIPT`                      | `0x09`           | alias of `0x20`, accepted, never sent                       |
-| `0x03`        | `DELIVERED`                         | `0x21`           | `AUTHENTICATED_PEER_STATE`                                  |
-| `0x06`/`0x07` | `GROUP_INVITE` / `GROUP_KEY_UPDATE` | `0x22`           | `CONTACT_CARD` (Airhop)                                     |
-| `0x08`        | `VOICE_FRAME`                       | `0x50` to `0x53` | `LOCATION_PIN`, `RING`, `RING_ACK`, `RING_REFUSED` (Airhop) |
-| `0x0A`        | `VIDEO_FRAME`                       | `0x54`           | `NOSTR_KEY` (Airhop), 32-byte x-only key                    |
-|               |                                     | `0x55`           | `RATCHET_MESSAGE` (Airhop), one Double Ratchet message      |
-|               |                                     | `0x56`           | `LAN_ENDPOINT` (Airhop), where the LAN transport listens    |
-|               |                                     | `0x57`           | `DM_PREKEYS` (Airhop), a signed internet DM key batch       |
+| Type          | Name                                | Type             | Name                                                          |
+| ------------- | ----------------------------------- | ---------------- | ------------------------------------------------------------- |
+| `0x01`        | `PRIVATE_MESSAGE`                   | `0x20`           | `PRIVATE_FILE`                                                |
+| `0x02`        | `READ_RECEIPT`                      | `0x09`           | alias of `0x20`, accepted, never sent                         |
+| `0x03`        | `DELIVERED`                         | `0x21`           | `AUTHENTICATED_PEER_STATE`                                    |
+| `0x06`/`0x07` | `GROUP_INVITE` / `GROUP_KEY_UPDATE` | `0x22`           | `NOSTR_ROUTE_EXCHANGE`, a signed npub binding (bitchat)       |
+| `0x08`        | `VOICE_FRAME`                       | `0x50` to `0x53` | `LOCATION_PIN`, `RING`, `RING_ACK`, `RING_REFUSED` (Airhop)   |
+| `0x0A`        | `VIDEO_FRAME`                       | `0x54`           | `NOSTR_KEY` (Airhop), 32-byte x-only key                      |
+|               |                                     | `0x55`           | `RATCHET_MESSAGE` (Airhop), one Double Ratchet message        |
+|               |                                     | `0x56`           | `LAN_ENDPOINT` (Airhop), where the LAN transport listens      |
+|               |                                     | `0x57`           | `DM_PREKEYS` (Airhop), a signed internet DM key batch         |
+|               |                                     | `0x58`           | `CONTACT_CARD` (Airhop), location-DM contact card, Nostr only |
 
-- A `NOISE_ENCRYPTED` packet is unsigned, so a DM over the mesh is deniable (courier mail and internet DMs are not: a courier deposit and a gift wrap's seal are signed; the `0x57` prekey batch inside is signed and names its recipient, so it shows two phones exchanged keys, never what they said); a signature arriving on one (bitchat-ios signs a DM it source-routes) is ignored.
-- `PRIVATE_MESSAGE` fields have one-byte lengths, so message ID and content are each capped at 255 UTF-8 bytes on all three clients. To a peer proven by bit 26, the disappearing timer TLVs `0x50`/`0x51` follow the content.
+- A `NOISE_ENCRYPTED` packet is unsigned, so a DM over the mesh is deniable (courier mail and internet DMs are not: a courier deposit and a gift wrap's seal are signed; the `0x57` prekey batch inside is signed and names its recipient, so it shows two phones exchanged keys, never what they said); a signature arriving on one (bitchat signs a DM it source-routes) is ignored.
+- `GROUP_KEY_UPDATE` (`0x07`) also carries a group key-sync request, told apart from a state by its `"BCKS1\0"` magic (`group-key-sync.ts`).
+- `PRIVATE_MESSAGE` fields have one-byte lengths, so message ID and content are each capped at 255 UTF-8 bytes, as in bitchat. The one exception is a remote media marker over Nostr, which goes as extended content (`0x02`, a two-byte length), as bitchat sends it. To a peer proven by bit 26, the disappearing timer TLVs `0x50`/`0x51` follow the content.
 - A DM attachment goes only sealed as `0x20`, and only to a peer that proved capability bit 8 inside its `0x21`. The cleartext directed `FILE_TRANSFER` is still received, never sent.
 - A sealed photo or voice note is keyed by `privateMediaStableID` (`media-<32 hex>`, from sender, recipient and an `img_<UUID>.jpg` or `voice_<UUID>.m4a` name), and the receiver answers with a `DELIVERED` naming it.
 - A sealed Airhop video note or clip (`note_<UUID>.mp4`, `clip_<UUID>.mp4`) is keyed by `privateVideoStableID` instead: the same shape under Airhop's own domain, `airhop-private-video-message-v1`. bitchat has no video ID and ignores the `DELIVERED`. Never widen it to bitchat's `clip_<8 hex>` names.
 - Capabilities in `0x21` are authoritative; announced bits are a hint that chooses wording, never how to send.
 - Bits 24 to 26 (`ring`, `locationPin`, `doubleRatchet`) travel in `0x21` only, never in an announce. Bit 26 marks an Airhop peer: it gates every Airhop-only session payload (`0x54` to `0x57`) and the timer TLVs `0x50`/`0x51`, so bitchat never receives a type it does not know.
-- Airhop's own Noise payload types start at `0x50`; `0x22` is the one exception.
+- Airhop's own Noise payload types start at `0x50`.
 
 A Nostr DM carries the same bytes: an unsigned `NOISE_ENCRYPTED` packet holding a Noise payload, base64url behind `bitchat1:` (`bitchat-envelope.ts`, see [`nostr-gift-wrap.md`](nostr-gift-wrap.md)).
 
@@ -188,7 +189,7 @@ The peer ID derives from the Noise static key, never the Ed25519 key. A scanner 
 
 - Change a byte of the frame layout without bumping the protocol version.
 - Sign over an unpadded preimage, or re-compress a received payload before verifying or relaying it.
-- Treat only `HAS_RECIPIENT` clear as broadcast; bitchat-android's all-`0xFF` form is a broadcast too.
+- Treat only `HAS_RECIPIENT` clear as broadcast; an all-`0xFF` recipient with the flag set is a broadcast too.
 - Claim a type byte below `0x50`, or put a Nostr key in an announce.
 - Put a marker byte, channel field or message ID into a `#bluetooth` payload.
 - Emit the `0x04` neighbor TLV or originate a source route.

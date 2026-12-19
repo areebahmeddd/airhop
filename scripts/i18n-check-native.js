@@ -138,8 +138,7 @@ for (const code of lprojs) {
 // Android tries the exact tag, then the parent language, then the parent's
 // children. Without a `pt`, an Angolan or Mozambican phone reaches that third
 // step and gets whichever child wins. Holding European at the parent settles
-// every `pt-*` outside Brazil, which is what those countries write and how
-// bitchat-android lays it out.
+// every `pt-*` outside Brazil, which is what those countries write.
 const PARENT_QUALIFIER = { "pt-PT": "values-pt" };
 
 // Otherwise the legacy qualifier takes a two-letter language and a `-r` region;

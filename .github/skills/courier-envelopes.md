@@ -2,7 +2,7 @@
 description: >
   Reference for one-time prekey bundles (0x24), the forward-secret courier
   envelopes that seal to them, and how carriers deposit, hand over and spray
-  them. Read before touching prekey-bundle.ts, prekey-store.ts, courier-store.ts
+  them. Read this before touching prekey-bundle.ts, prekey-store.ts, courier-store.ts
   or any offline-delivery path. Breaking forward secrecy here is silent: the
   message still delivers, it just stops being protected.
 ---
@@ -13,19 +13,19 @@ How a DM reaches someone out of range: sealed once, carried by phones that may m
 
 ## Key Files
 
-| Path                                                             | Holds                                                                                                 |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `src/core/mesh/wire/prekey-bundle.ts`                            | Bundle codec, signing and verification                                                                |
-| `src/core/mesh/courier/prekey-store.ts`                          | `LocalPrekeyStore` (ours, keychain) and `PeerPrekeyStore` (theirs, MMKV)                              |
-| `src/core/mesh/courier/courier-store.ts`                         | Envelope codec, recipient tag, prologues, the carried pool                                            |
-| `src/core/nostr/courier-relay.ts`                                | Kind 1401 relay drops (see [`nostr-gift-wrap.md`](nostr-gift-wrap.md))                                |
-| `src/services/mesh-service.ts`                                   | `sendViaCourier`, `onCourierEnvelope`, `openCourierEnvelopeForUs`, `sprayCourierTo`, `onPrekeyBundle` |
-| `bitchat/ios/localPackages/BitFoundation/Sources/BitFoundation/` | Reference: `PrekeyBundle.swift`, `CourierEnvelope.swift`                                              |
-| `bitchat/ios/bitchat/Services/Courier/CourierStore.swift`        | Reference: the carrier's pool                                                                         |
+| Path                                                         | Holds                                                                                                 |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `src/core/mesh/wire/prekey-bundle.ts`                        | Bundle codec, signing and verification                                                                |
+| `src/core/mesh/courier/prekey-store.ts`                      | `LocalPrekeyStore` (ours, keychain) and `PeerPrekeyStore` (theirs, MMKV)                              |
+| `src/core/mesh/courier/courier-store.ts`                     | Envelope codec, recipient tag, prologues, the carried pool                                            |
+| `src/core/nostr/courier-relay.ts`                            | Kind 1401 relay drops (see [`nostr-gift-wrap.md`](nostr-gift-wrap.md))                                |
+| `src/services/mesh-service.ts`                               | `sendViaCourier`, `onCourierEnvelope`, `openCourierEnvelopeForUs`, `sprayCourierTo`, `onPrekeyBundle` |
+| `bitchat/localPackages/BitFoundation/Sources/BitFoundation/` | Reference: `PrekeyBundle.swift`, `CourierEnvelope.swift`                                              |
+| `bitchat/bitchat/Services/Courier/CourierStore.swift`        | Reference: the carrier's pool                                                                         |
 
 ## Why Prekeys
 
-An envelope sealed to the recipient's long-lived static key is exposed the day that key leaks. Each device therefore publishes a batch of single-use public keys; a sender seals to one, the recipient opens it and destroys that key, and a later compromise of the static key opens no past mail. It fails **silently** if broken, so reviews check it explicitly.
+An envelope sealed to the recipient's long-lived static key is exposed the day that key leaks. Each device therefore publishes a batch of single-use public keys; a sender seals to one, the recipient opens it and destroys that key, and a later compromise of the static key opens no past mail. Broken, it fails **silently**, so reviews check it explicitly.
 
 ## Prekey Bundle (`0x24`)
 
@@ -40,21 +40,27 @@ TLV with 2-byte big-endian lengths. Broadcast and relayed; never carried by goss
 
 The signature covers, in order: the 1-byte-length-prefixed context `"bitchat-prekey-bundle-v1"`, the 32-byte Noise key, a 1-byte prekey count, each (id BE, key), then `generatedAt` BE. Duplicate prekey IDs are refused at decode, so one consumed ID never shadows another.
 
-**Accepting one** (`onPrekeyBundle`, as bitchat-ios `BLEService.handlePrekeyBundle`): the owner is `hex(SHA-256(noiseStaticPublicKey))[0:16]`; the packet's `senderID` must be that owner; the packet signature and the bundle signature must both verify against `knownSigningKey(owner)` (proven in a session, then saved contact, then announce pin). With no key yet the flood still relays it for others, and it is held (the latest per owner, 64 owners, oldest owner out, bitchat-ios's `pendingPrekeyBundleCap`) until an announce from that owner is accepted, then checked against the key that announce pins, so a forged one is still refused. An announce and its bundle leave together and race through relays, and bundles are never synced, so one dropped here may not come again. Our own bundle coming back is ignored. `ingest` refuses one dated more than 15 minutes ahead, since a far-future date would pin itself as newest (bitchat-ios has no such bound). When a session proof (`0x21`) corrects a peer's signing key, bundles taken under the wrong one are dropped (`forget`).
+**Accepting one** (`onPrekeyBundle`, as bitchat's `BLEService.handlePrekeyBundle`):
+
+- **Owner.** `hex(SHA-256(noiseStaticPublicKey))[0:16]`, and the packet's `senderID` must be that owner. Our own bundle coming back is ignored.
+- **Signatures.** The packet signature and the bundle signature must both verify against `bundleSigningKey(owner)`: a key the owner proved in a session (`0x21`), or a verified contact's. Never the announce pin or an unverified card, since whoever signed the bundle reads the mail sealed to it.
+- **No key yet.** The flood still relays it for others, and it is held (the latest per owner, 64 owners, oldest owner out, bitchat's `pendingPrekeyBundleCap`) until the owner's proof lands, then checked against the proven key. Bundles are never synced, so one dropped here may not come again. Every proof drops what is held for that peer under any other key (`forgetUnlessSignedBy`, bitchat's `invalidate(forNoiseKey:unlessSignedBy:)`).
+- **Storing.** `ingest` records the key each bundle verified under, lets a bundle under another key replace it whatever its date, and refuses one dated more than 5 minutes ahead, since a far-future date would pin itself as newest (bitchat's `maxFutureClockSkewSeconds`). `assign` never seals to a record with no verifying key.
 
 ## Prekey Rules
 
 - **Bundles are public by design.** They carry only public halves; bitchat floods them in the clear, and sealing them breaks interop.
 - **Private prekeys never leave the device.** One keychain item, `airhop.prekeys.local.v1` (`KEYCHAIN_ITEMS.localPrekeys`), one blob. Never MMKV: it appends, so a deleted key lingers in the file until a rewrite. Peer bundles are public and stay in MMKV. The panic wipe deletes both; prekeys never move to a new phone.
 - **Keychain failures leave no state.** A read that throws mints nothing, writes nothing and builds no bundle, and the next use retries (an iOS relaunch before first unlock lands here). A write that throws keeps the state in memory and retries on the next change.
-- **Single use, consumed first.** Consume the prekey the moment an envelope opens under it, before any block, payload-type or message-ID check can return, then publish a fresh bundle (`emitPrekeyBundle(true)`) so senders stop using it. bitchat-ios consumes inside `openPrekeyPayload` for the same reason.
-- **One prekey per message.** `PeerPrekeyStore.assign(noiseKey, messageID)` returns the prekey already assigned to that message, so every re-seal for a new courier or a retry spends the same one (bitchat-ios `assignRecipientPrekey`). A newer bundle from the owner keeps used IDs and assignments for prekeys it still offers.
+- **Single use, consumed first.** Consume the prekey the moment an envelope opens under it, before any block, payload-type or message-ID check can return, then publish a fresh bundle (`emitPrekeyBundle(true)`) so senders stop using it. bitchat consumes inside `openPrekeyPayload` for the same reason.
+- **One prekey per message.** `PeerPrekeyStore.assign(noiseKey, messageID)` returns the prekey already assigned to that message, so every re-seal for a new courier or a retry spends the same one (bitchat's `assignRecipientPrekey`). A newer bundle from the owner keeps used IDs and assignments for prekeys it still offers.
 - **Grace, then gone.** A consumed private key is kept 48 h so a second in-flight envelope sealed to it still opens, then dropped. At most 8 consumed keys are kept whatever their age, an Airhop-only cap: anyone holding our bundle can spend prekeys at will, and every one kept grows a keychain value some platforms cap near 2 KiB.
+- **A clock set back.** A spent key's age is read from when it was spent, and a stamp more than 5 minutes ahead of the clock means the clock stepped back, so the key counts as expired at once rather than outliving the step; a smaller gap counts as no time (`elapsed`, as bitchat's `LocalPrekeyStore`). An unused key keeps opening instead, since senders may already have sealed to it: `prune` restamps it to the step, so its retention restarts there rather than being lost or lengthened.
 - **Retired after a month.** An unused key leaves the bundle 30 days after it was made and opens for 7 days and 25 h more: the bundle is re-dated every 3 days, so the last one listing a key can be dated the day it left, a sender may seal to that for 7 days, and the envelope may travel a day. Each record stores when its key was made.
 
 ## Envelope
 
-TLV with 2-byte big-endian lengths, byte-identical to bitchat-ios `CourierEnvelope`:
+TLV with 2-byte big-endian lengths, byte-identical to bitchat's `CourierEnvelope`:
 
 | Tag    | Field        | Notes                                                     |
 | ------ | ------------ | --------------------------------------------------------- |
@@ -146,7 +152,7 @@ A link is proved when a Noise handshake with the peer completes over it while it
 
 - Seal a bundle, or store one without verifying both signatures against the owner's held key.
 - Serialize a private prekey anywhere but its keychain item.
-- Seal or open without bitchat-ios's prologue for the envelope's version.
+- Seal or open without bitchat's prologue for the envelope's version.
 - Return before consuming a prekey that opened an envelope, or spend a second prekey on a re-seal of one message.
 - Derive the routing tag from the prekey instead of the static key.
 - Identify the sender from the packet header.

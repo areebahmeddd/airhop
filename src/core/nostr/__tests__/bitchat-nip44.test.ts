@@ -1,5 +1,5 @@
 // Round-trip + structural tests for bitchat's nip44-v2 Nostr DM encryption. A
-// real bitchat-ios ciphertext is opened in nostr-dm-interop.test.ts; these lock
+// real bitchat ciphertext is opened in nostr-dm-interop.test.ts; these lock
 // in the scheme's shape and self-consistency. Peers are addressed by their
 // BIP-340 x-only key, the one a Nostr event carries, so a raw scalar that lands
 // on odd Y still has to round-trip.

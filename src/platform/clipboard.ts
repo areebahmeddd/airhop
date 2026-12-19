@@ -11,3 +11,8 @@ const SECRET: Clipboard.SetStringOptions = { android: { isSensitive: true } };
 export function copySecret(text: string): Promise<boolean> {
   return Clipboard.setStringAsync(text, SECRET);
 }
+
+// Whatever was copied, a secret or a message, outlives the app otherwise.
+export function clearClipboard(): Promise<boolean> {
+  return Clipboard.setStringAsync("");
+}

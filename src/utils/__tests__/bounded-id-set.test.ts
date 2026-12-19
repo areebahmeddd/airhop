@@ -30,6 +30,16 @@ describe("BoundedIdSet", () => {
     expect(set.has("b")).toBe(true);
   });
 
+  it("forgets a deleted ID", () => {
+    const set = new BoundedIdSet(2);
+    set.add("a");
+    set.add("b");
+    set.delete("a");
+
+    expect(set.has("a")).toBe(false);
+    expect(set.size).toBe(1);
+  });
+
   it("empties on clear", () => {
     const set = new BoundedIdSet(2);
     set.add("a");

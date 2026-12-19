@@ -20,6 +20,7 @@ import type {
 } from "@core/mesh/voice/voice-capture";
 import type { AudioPlaybackBackend } from "@core/mesh/voice/voice-player";
 import { t } from "@i18n";
+import { settleOr } from "@utils/with-timeout";
 import { NativeEventEmitter, type EventSubscription } from "react-native";
 
 const EVT_FRAME = "AirhopVoice.frame";
@@ -111,14 +112,11 @@ export class NativeAudioCapture implements AudioCaptureBackend {
     const errorSub = this.errorSub;
     // Best-effort: the mic is already gone if this throws, and a failure here
     // must not stop the burst from being closed off cleanly.
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    await Promise.race([
-      NativeAirhopVoice?.stopCapture().catch(() => undefined),
-      new Promise<void>((resolve) => {
-        timer = setTimeout(resolve, STOP_FLUSH_TIMEOUT_MS);
-      }),
-    ]);
-    clearTimeout(timer);
+    await settleOr(
+      NativeAirhopVoice?.stopCapture() ?? Promise.resolve(),
+      STOP_FLUSH_TIMEOUT_MS,
+      undefined,
+    );
     frameSub?.remove();
     errorSub?.remove();
     if (this.frameSub === frameSub) this.frameSub = null;

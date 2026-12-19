@@ -37,10 +37,7 @@ export async function turnOnLocation(): Promise<boolean> {
   useMeshStateStore.getState().setLocationGranted(granted);
   if (!granted) return false;
   // Act on the grant, as the Permissions screen does: re-resolve the cells so
-  // the channels reach the internet now rather than on the next resume. On
-  // Android 11 and below the mesh's own permission IS location, so the radios
-  // may be waiting on this grant too; elsewhere retryRadios finds nothing to do.
+  // the channels reach the internet now rather than on the next resume.
   getMeshService()?.refreshGeoChannels();
-  getMeshService()?.retryRadios();
   return true;
 }

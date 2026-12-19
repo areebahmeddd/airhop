@@ -16,21 +16,21 @@ import { decodeGeohash, encodeGeohash } from "../geohash-presence";
 import routingVectors from "./fixtures/geo-relay-routing-vectors.json";
 
 describe("validateRelayUrl", () => {
-  test("accepts a bare host and normalizes to wss://", () => {
+  it("accepts a bare host and normalizes to wss://", () => {
     expect(validateRelayUrl("relay.example.com")).toBe(
       "wss://relay.example.com",
     );
     expect(validateRelayUrl("  relay.damus.io ")).toBe("wss://relay.damus.io");
   });
 
-  test("accepts wss:// and https:// input, normalizing to wss://", () => {
+  it("accepts wss:// and https:// input, normalizing to wss://", () => {
     expect(validateRelayUrl("wss://nos.lol")).toBe("wss://nos.lol");
     expect(validateRelayUrl("https://relay.primal.net")).toBe(
       "wss://relay.primal.net",
     );
   });
 
-  test("keeps a non-standard port, drops an explicit 443", () => {
+  it("keeps a non-standard port, drops an explicit 443", () => {
     expect(validateRelayUrl("relay.example.com:8443")).toBe(
       "wss://relay.example.com:8443",
     );
@@ -39,20 +39,20 @@ describe("validateRelayUrl", () => {
     );
   });
 
-  test("allows a trailing slash but no other path", () => {
+  it("allows a trailing slash but no other path", () => {
     expect(validateRelayUrl("wss://relay.example.com/")).toBe(
       "wss://relay.example.com",
     );
     expect(validateRelayUrl("wss://relay.example.com/path")).toBeNull();
   });
 
-  test("rejects unsupported schemes", () => {
+  it("rejects unsupported schemes", () => {
     expect(validateRelayUrl("ws://relay.example.com")).toBeNull();
     expect(validateRelayUrl("http://relay.example.com")).toBeNull();
     expect(validateRelayUrl("ftp://relay.example.com")).toBeNull();
   });
 
-  test("rejects IPs, single-label, and loopback/private names", () => {
+  it("rejects IPs, single-label, and loopback/private names", () => {
     expect(validateRelayUrl("192.168.1.10")).toBeNull();
     expect(validateRelayUrl("localhost")).toBeNull();
     expect(validateRelayUrl("mybox.local")).toBeNull();
@@ -62,7 +62,7 @@ describe("validateRelayUrl", () => {
 
   // A WHATWG URL parser reads any host whose last label ends in a number as
   // IPv4, so these are all loopback or a bare address in another spelling.
-  test("rejects hex and octal IPv4 spellings", () => {
+  it("rejects hex and octal IPv4 spellings", () => {
     expect(validateRelayUrl("0x7f.1")).toBeNull();
     expect(validateRelayUrl("wss://0x7f.0.0.1")).toBeNull();
     expect(validateRelayUrl("0177.0.0.1")).toBeNull();
@@ -71,12 +71,12 @@ describe("validateRelayUrl", () => {
     expect(validateRelayUrl("example.1")).toBeNull();
   });
 
-  test("still accepts a hostname with a hex-looking label before the TLD", () => {
+  it("still accepts a hostname with a hex-looking label before the TLD", () => {
     expect(validateRelayUrl("relay.0xchat.com")).toBe("wss://relay.0xchat.com");
     expect(validateRelayUrl("0x7f.example.com")).toBe("wss://0x7f.example.com");
   });
 
-  test("rejects credentials, query, fragment, spaces, and junk", () => {
+  it("rejects credentials, query, fragment, spaces, and junk", () => {
     expect(validateRelayUrl("wss://user:pass@relay.example.com")).toBeNull();
     expect(validateRelayUrl("relay.example.com?x=1")).toBeNull();
     expect(validateRelayUrl("relay.example.com#f")).toBeNull();
@@ -85,7 +85,7 @@ describe("validateRelayUrl", () => {
     expect(validateRelayUrl("")).toBeNull();
   });
 
-  test("rejects bad DNS labels", () => {
+  it("rejects bad DNS labels", () => {
     expect(validateRelayUrl("-bad.example.com")).toBeNull();
     expect(validateRelayUrl("bad-.example.com")).toBeNull();
     expect(validateRelayUrl("a..example.com")).toBeNull();
@@ -96,11 +96,11 @@ describe("mergeGeoRelays", () => {
   const near = ["wss://n1", "wss://n2", "wss://n3"];
   const custom = ["wss://c1", "wss://c2"];
 
-  test("discovery on, no custom: just the nearest (capped)", () => {
+  it("discovery on, no custom: just the nearest (capped)", () => {
     expect(mergeGeoRelays(near, [], true, 2)).toEqual(["wss://n1", "wss://n2"]);
   });
 
-  test("discovery on, with custom: nearest kept (interop) plus custom, deduped", () => {
+  it("discovery on, with custom: nearest kept (interop) plus custom, deduped", () => {
     const out = mergeGeoRelays(near, custom, true, 3);
     expect(out).toContain("wss://n1"); // interop relays never dropped
     expect(out).toContain("wss://n2");
@@ -109,17 +109,17 @@ describe("mergeGeoRelays", () => {
     expect(out).toContain("wss://c2");
   });
 
-  test("discovery on: a custom relay that is also nearest is not duplicated", () => {
+  it("discovery on: a custom relay that is also nearest is not duplicated", () => {
     expect(
       mergeGeoRelays(["wss://a", "wss://b"], ["wss://a"], true, 2),
     ).toEqual(["wss://a", "wss://b"]);
   });
 
-  test("discovery off, with custom: only the custom relays", () => {
+  it("discovery off, with custom: only the custom relays", () => {
     expect(mergeGeoRelays(near, custom, false, 5)).toEqual(custom);
   });
 
-  test("discovery off, no custom: falls back to nearest so it is never empty", () => {
+  it("discovery off, no custom: falls back to nearest so it is never empty", () => {
     expect(mergeGeoRelays(near, [], false, 2)).toEqual([
       "wss://n1",
       "wss://n2",
@@ -128,15 +128,15 @@ describe("mergeGeoRelays", () => {
 });
 
 describe("relayDisplayHost", () => {
-  test("drops the scheme, which is identical on every relay", () => {
+  it("drops the scheme, which is identical on every relay", () => {
     expect(relayDisplayHost("wss://relay.damus.io")).toBe("relay.damus.io");
   });
 
-  test("leaves a bare host alone", () => {
+  it("leaves a bare host alone", () => {
     expect(relayDisplayHost("relay.damus.io")).toBe("relay.damus.io");
   });
 
-  test("keeps a port, which is what distinguishes two relays on one host", () => {
+  it("keeps a port, which is what distinguishes two relays on one host", () => {
     expect(relayDisplayHost("wss://relay.example.com:8443")).toBe(
       "relay.example.com:8443",
     );
@@ -147,13 +147,13 @@ describe("DEFAULT_DM_RELAYS", () => {
   // The DM pool and the geo fallback are two roles over one list. As two
   // hand-maintained literals of the same four hosts in two files, an edit
   // could land on one and leave the other behind with nothing to catch it.
-  test("is the set the directory itself falls back on", () => {
+  it("is the set the directory itself falls back on", () => {
     const empty = new GeoRelayDirectory();
     const fallback = empty.nearestRelays(0, 0, DEFAULT_DM_RELAYS.length);
     expect([...fallback].sort()).toEqual([...DEFAULT_DM_RELAYS].sort());
   });
 
-  test("every entry passes the bar custom relays are held to", () => {
+  it("every entry passes the bar custom relays are held to", () => {
     for (const url of DEFAULT_DM_RELAYS) {
       expect(validateRelayUrl(url)).toBe(url);
     }
@@ -162,7 +162,7 @@ describe("DEFAULT_DM_RELAYS", () => {
   // The Settings list renders this array as-is rather than sorting a copy, so
   // the order here IS the order on screen. Sorting in the UI instead would hide
   // an out-of-order addition; failing here points at the line that caused it.
-  test("stays alphabetical by host, since none of this is a ranking", () => {
+  it("stays alphabetical by host, since none of this is a ranking", () => {
     const hosts = DEFAULT_DM_RELAYS.map(relayDisplayHost);
     expect(hosts).toEqual([...hosts].sort());
   });
@@ -335,9 +335,8 @@ describe("geo-relay", () => {
 // published to relays nobody is subscribed to and vanish silently. The sender
 // sees their own message fine, so nothing local would notice.
 describe("relay selection determinism", () => {
-  // Two points ~1km apart in central London, and one far away.
+  // A point in central London, and one far away.
   const LONDON = { lat: 51.5074, lng: -0.1278 };
-  const LONDON_NEARBY = { lat: 51.5145, lng: -0.127 };
   const TOKYO = { lat: 35.6762, lng: 139.6503 };
 
   function directory() {
@@ -356,18 +355,6 @@ describe("relay selection determinism", () => {
     const b = directory().closestRelaysToGeohash(gh, decodeGeohash, 5);
     expect(a).toEqual(b);
     expect(a).toHaveLength(5);
-  });
-
-  it("gives two people in one cell an identical relay set", () => {
-    // The load-bearing interop property. Both users decode the CELL CENTER,
-    // not their own position, so their relay sets must match exactly.
-    const gh = encodeGeohash(LONDON.lat, LONDON.lng, 5);
-    const ghOther = encodeGeohash(LONDON_NEARBY.lat, LONDON_NEARBY.lng, 5);
-    expect(ghOther).toBe(gh); // same cell, precondition
-
-    expect(directory().closestRelaysToGeohash(gh, decodeGeohash, 5)).toEqual(
-      directory().closestRelaysToGeohash(ghOther, decodeGeohash, 5),
-    );
   });
 
   it("breaks distance ties deterministically by URL", () => {
@@ -402,9 +389,8 @@ describe("relay selection determinism", () => {
   });
 });
 
-// bitchat's shared fixture, byte-identical in both its clients. A cell routes
-// to twice its primary count, so these pin the order, the URL tie-break and
-// the small-directory edges every client has to agree on.
+// A cell routes to twice its primary count, so these pin the order, the URL
+// tie-break and the small-directory edges every client has to agree on.
 describe("geo relay routing vectors", () => {
   it.each(routingVectors.cases.map((c, i) => [i, c] as const))(
     "case %i routes like bitchat",

@@ -3,6 +3,7 @@
 // Ordering is asserted rather than assumed: couriers are chosen by taking the
 // first few `directPeers()`, so a reshuffle silently changes who carries the
 // mail.
+import { MAX_BLE_FRAME } from "../../routing/fragment-manager";
 import {
   CROWDED_BLE_QUEUE,
   LinkRegistry,
@@ -216,14 +217,49 @@ describe("LinkRegistry", () => {
 
     it("names a proven link even when the preferred one is not", () => {
       links.open("ble", "c:1");
-      links.open("ble", "p:1");
+      links.open("ble", "p:1", 182);
+      links.bind("p:1", "alice");
+      links.prove("p:1", "alice");
+      // Roomier, so preferred, but no handshake ran over it.
+      links.bind("c:1", "alice");
+
+      expect(links.linkFor("alice")?.id).toBe("c:1");
+      expect(links.provenLinkFor("alice")?.id).toBe("p:1");
+    });
+
+    // Anyone in range can replay a peer's announce onto a link of their own,
+    // which binds it as the most recent. Sends must stay on the proven one.
+    it("ranks a proven link ahead of one bound after it at equal room", () => {
+      links.open("ble", "c:1");
+      links.open("ble", "c:2");
       links.bind("c:1", "alice");
       links.prove("c:1", "alice");
-      // Bound later, so preferred, but no handshake ran over it.
-      links.bind("p:1", "alice");
+      links.bind("c:2", "alice");
 
-      expect(links.linkFor("alice")?.id).toBe("p:1");
-      expect(links.provenLinkFor("alice")?.id).toBe("c:1");
+      expect(links.linkFor("alice")?.id).toBe("c:1");
+      expect(links.fastestLinks().map((link) => link.id)).toEqual(["c:1"]);
+    });
+
+    // An iOS link with an MTU of 517 reports a little past 512, which no
+    // write ever uses.
+    it("counts room only up to the largest frame a write uses", () => {
+      links.open("ble", "c:1");
+      links.open("ble", "c:2", 514);
+      links.bind("c:1", "alice");
+      links.prove("c:1", "alice");
+      links.bind("c:2", "alice");
+
+      expect(links.linkFor("alice")?.id).toBe("c:1");
+    });
+
+    it("ranks proof on links with no frame limit too", () => {
+      links.open("lan", "lan-in-1");
+      links.open("lan", "lan-out-1");
+      links.bind("lan-in-1", "alice");
+      links.prove("lan-in-1", "alice");
+      links.bind("lan-out-1", "alice");
+
+      expect(links.linkFor("alice")?.id).toBe("lan-in-1");
     });
 
     it("lasts only as long as the binding", () => {
@@ -632,22 +668,20 @@ describe("LinkRegistry", () => {
       expect(rec.writes.map((w) => w.linkID)).toEqual(["c:1"]);
     });
 
-    it("relay() writes to every link except the one the bytes arrived on", async () => {
+    it("a relay writes to every link except the one the bytes arrived on", async () => {
       links.open("ble", "c:1");
       links.open("ble", "c:2");
       links.open("wifi", "wifi-1");
 
-      links.relay("AAAA", "c:1");
-      await Promise.resolve();
+      await links.broadcast("AAAA", { exclude: "c:1" });
 
       expect(rec.writes.map((w) => w.linkID)).toEqual(["c:2", "wifi-1"]);
     });
 
-    it("relay() over a single link writes nothing, so a two-node mesh cannot spin", async () => {
+    it("a relay over a single link writes nothing, so a two-node mesh cannot spin", async () => {
       links.open("ble", "c:1");
 
-      links.relay("AAAA", "c:1");
-      await Promise.resolve();
+      await links.broadcast("AAAA", { exclude: "c:1" });
 
       expect(rec.writes).toHaveLength(0);
     });
@@ -677,9 +711,8 @@ describe("LinkRegistry", () => {
       expect(rec.writes.map((w) => w.linkID)).toEqual(["p:a", "p:b", "c:new"]);
     });
 
-    it("relay() sends nothing back to the peer it came from, on either link", async () => {
-      links.relay("AAAA", "c:a");
-      await Promise.resolve();
+    it("a relay sends nothing back to the peer it came from, on either link", async () => {
+      await links.broadcast("AAAA", { exclude: "c:a" });
 
       expect(rec.writes.map((w) => w.linkID)).toEqual(["p:b"]);
     });
@@ -736,6 +769,169 @@ describe("LinkRegistry", () => {
         "c:a",
         "p:a",
       ]);
+    });
+  });
+
+  // A notification is held to the MTU the far central negotiated, so a
+  // Bluetooth link can carry far less than MAX_BLE_FRAME, and a frame past it
+  // arrives truncated, which the far decoder drops.
+  describe("frame limits", () => {
+    // Exactly `length` bytes once decoded.
+    const frame = (length: number): string => btoa("\0".repeat(length));
+
+    it("takes a Bluetooth link at MAX_BLE_FRAME until it reports a limit", () => {
+      links.open("ble", "p:1");
+      links.open("wifi", "wifi-1");
+
+      expect(links.maxFrame("p:1")).toBe(MAX_BLE_FRAME);
+      expect(links.maxFrame("wifi-1")).toBe(Number.POSITIVE_INFINITY);
+      expect(links.maxFrame("gone")).toBe(0);
+
+      // A frame can open the link before its connect event says how wide it is.
+      links.open("ble", "p:1", 182);
+      expect(links.maxFrame("p:1")).toBe(182);
+      links.setMaxFrame("p:1", 244);
+      expect(links.maxFrame("p:1")).toBe(244);
+    });
+
+    it("ignores a limit for a link it does not hold, or one that is not a length", () => {
+      links.setMaxFrame("p:1", 182);
+      links.open("ble", "p:1");
+      expect(links.maxFrame("p:1")).toBe(MAX_BLE_FRAME);
+
+      for (const bad of [0, -1, 1.5, Number.NaN]) links.setMaxFrame("p:1", bad);
+      expect(links.maxFrame("p:1")).toBe(MAX_BLE_FRAME);
+    });
+
+    it("forgets a closed link's limit", () => {
+      links.open("ble", "p:1", 182);
+      links.close("p:1");
+      links.open("ble", "p:1");
+
+      expect(links.maxFrame("p:1")).toBe(MAX_BLE_FRAME);
+    });
+
+    it("refuses to write a frame longer than the link delivers whole", async () => {
+      links.open("ble", "p:1", 182);
+
+      await expect(links.send("p:1", frame(183))).rejects.toThrow(
+        "FRAME_TOO_LARGE",
+      );
+      expect(rec.writes).toHaveLength(0);
+      expect(links.bytesSent).toBe(0);
+
+      await links.send("p:1", frame(182));
+      expect(rec.writes).toHaveLength(1);
+    });
+
+    it("prefers a peer's roomier link, and keeps recency between equals", () => {
+      links.open("ble", "c:a");
+      links.open("ble", "p:a", 182);
+      links.bind("c:a", "peer-a");
+      links.bind("p:a", "peer-a");
+
+      expect(links.linkFor("peer-a")?.id).toBe("c:a");
+
+      links.setMaxFrame("p:a", MAX_BLE_FRAME);
+      expect(links.linkFor("peer-a")?.id).toBe("p:a");
+    });
+
+    it("broadcast() passes a narrow link by, for the peer's link that fits", async () => {
+      links.open("ble", "c:a");
+      links.open("ble", "p:a", 182);
+      links.bind("c:a", "peer-a");
+      links.bind("p:a", "peer-a");
+      links.open("ble", "p:b", 182);
+      links.bind("p:b", "peer-b");
+      links.open("ble", "p:new", 20);
+
+      await expect(links.broadcast(frame(300))).resolves.toBe(true);
+      expect(rec.writes.map((w) => w.linkID)).toEqual(["c:a"]);
+      rec.writes.length = 0;
+
+      await links.broadcast(frame(150));
+      expect(rec.writes.map((w) => w.linkID)).toEqual(["c:a", "p:b"]);
+    });
+
+    // A short last fragment fits a link the rest of its stream never could.
+    it("broadcast() keeps a short frame off links below the floor it is given", async () => {
+      links.open("ble", "p:wide", 182);
+      links.open("ble", "p:narrow", 64);
+
+      await links.broadcast(frame(40), { frame: 112 });
+      expect(rec.writes.map((w) => w.linkID)).toEqual(["p:wide"]);
+    });
+
+    it("broadcast() resolves false when no link fits the frame", async () => {
+      links.open("ble", "p:1", 182);
+
+      await expect(links.broadcast(frame(300))).resolves.toBe(false);
+      expect(rec.writes).toHaveLength(0);
+    });
+
+    it("bluetoothBudget() is the narrowest write, each peer at its roomiest link", () => {
+      links.open("ble", "p:a", 182);
+      links.open("ble", "p:b", 244);
+      links.open("ble", "c:c");
+      links.open("ble", "p:c", 100);
+      links.bind("p:a", "peer-a");
+      links.bind("p:b", "peer-b");
+      links.bind("c:c", "peer-c");
+      links.bind("p:c", "peer-c");
+
+      expect(links.bluetoothBudget()).toBe(182);
+      links.close("p:a");
+      expect(links.bluetoothBudget()).toBe(244);
+      // Every link, for our own announce, so peer-c's narrow one counts.
+      expect(links.bluetoothBudget({ everyLink: true })).toBe(100);
+    });
+
+    it("bluetoothBudget() stops at the largest frame a write uses, and counts Bluetooth only", () => {
+      links.open("ble", "c:1", 514);
+      links.open("lan", "lan-in-1");
+
+      expect(links.bluetoothBudget()).toBe(MAX_BLE_FRAME);
+      links.close("c:1");
+      expect(links.bluetoothBudget()).toBeUndefined();
+    });
+
+    it("cutFrame() is what a link takes whole, up to the largest frame a write uses", () => {
+      links.open("ble", "p:1", 182);
+      links.open("ble", "c:1", 514);
+      links.open("lan", "lan-in-1");
+
+      expect(links.cutFrame("p:1")).toBe(182);
+      expect(links.cutFrame("c:1")).toBe(MAX_BLE_FRAME);
+      expect(links.cutFrame("lan-in-1")).toBe(MAX_BLE_FRAME);
+      expect(links.cutFrame("gone")).toBe(0);
+    });
+
+    it("bluetoothBudget() leaves out a link too narrow for the floor it is given", () => {
+      links.open("ble", "p:a", 182);
+      links.open("ble", "p:tiny", 20);
+
+      expect(links.bluetoothBudget()).toBe(20);
+      expect(links.bluetoothBudget({ frame: 112 })).toBe(182);
+      expect(
+        links.bluetoothBudget({ frame: 112, exclude: "p:a" }),
+      ).toBeUndefined();
+    });
+
+    it("fanoutLinks() with a frame names only the writes that carry it", () => {
+      links.open("ble", "p:a", 182);
+      links.open("ble", "p:b");
+
+      expect(links.fanoutLinks({ kind: "ble", frame: 200 })).toEqual(["p:b"]);
+    });
+
+    it("broadcastFastest() leaves a narrow link out rather than counting it refused", async () => {
+      links.open("ble", "p:a", 100);
+      links.open("ble", "p:b");
+
+      await expect(
+        links.broadcastFastest(frame(150), { ttlMs: LIVE_WRITE_TTL_MS }),
+      ).resolves.toMatchObject({ sent: 1, refused: 0, skipped: 0 });
+      expect(rec.writes.map((w) => w.linkID)).toEqual(["p:b"]);
     });
   });
 });

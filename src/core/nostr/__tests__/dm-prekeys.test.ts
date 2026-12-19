@@ -1,10 +1,9 @@
 // Forward-secret internet DMs: the batch a phone hands one contact, the seal a
 // DM goes under, and the stores behind both.
 
-import * as keychain from "@core/crypto/keychain";
-import { DM_PREKEY_ITEMS, writeSecretSync } from "@core/crypto/keychain";
-import { peerIDFromNoiseKey } from "@core/crypto/peer-id";
 import { ed25519, x25519 } from "@noble/curves/ed25519.js";
+import * as keychain from "../../crypto/keychain";
+import { peerIDFromNoiseKey } from "../../crypto/peer-id";
 import {
   LocalDmPrekeyStore,
   PeerDmPrekeyStore,
@@ -33,7 +32,8 @@ const now = (): number => clock;
 
 beforeEach(() => {
   clock = 1_800_000_000_000;
-  for (const item of DM_PREKEY_ITEMS) writeSecretSync(item, "");
+  for (const item of keychain.DM_PREKEY_ITEMS)
+    keychain.writeSecretSync(item, "");
 });
 
 afterEach(() => {
@@ -229,7 +229,7 @@ describe("our keys", () => {
       issued(keys, contact(i));
       clock += 8 * DAY;
     }
-    for (const item of DM_PREKEY_ITEMS) {
+    for (const item of keychain.DM_PREKEY_ITEMS) {
       expect(keychain.readSecretSync(item)?.length ?? 0).toBeLessThanOrEqual(
         2048,
       );

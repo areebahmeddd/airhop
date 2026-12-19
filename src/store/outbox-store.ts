@@ -11,7 +11,7 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { getStorage } from "./mmkv";
+import { zustandStorage } from "./mmkv";
 
 export interface PendingMessage {
   // Mirrors the ChatMessage id so the UI can reconcile delivery state.
@@ -56,7 +56,7 @@ export const MAX_SEND_ATTEMPTS = 8;
 export const ATTEMPT_MIN_INTERVAL_MS = 2 * 60 * 1000;
 
 // An accepted relay copy is republished daily, as cover for a relay that
-// prunes it, the day a courier drop and bitchat-ios's outbox both last. One no
+// prunes it, the day a courier drop and bitchat's outbox both last. One no
 // relay accepted waits only the attempt spacing.
 export const NOSTR_REPUBLISH_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
@@ -111,16 +111,6 @@ interface OutboxState {
   evictExpired: (nowMs?: number) => PendingMessage[];
   clearAll: () => void;
 }
-
-const storage = getStorage("outbox-store");
-
-const mmkvStorage = {
-  getItem: (name: string): string | null => storage.getString(name) ?? null,
-  setItem: (name: string, value: string): void => storage.set(name, value),
-  removeItem: (name: string): void => {
-    storage.remove(name);
-  },
-};
 
 export const useOutboxStore = create<OutboxState>()(
   persist(
@@ -224,7 +214,7 @@ export const useOutboxStore = create<OutboxState>()(
     }),
     {
       name: "outbox-store",
-      storage: createJSONStorage(() => mmkvStorage),
+      storage: createJSONStorage(() => zustandStorage("outbox-store")),
     },
   ),
 );

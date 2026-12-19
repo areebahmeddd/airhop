@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## v1.0.11 · Albatross (2026-11-21)
 
@@ -19,8 +19,6 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - feat: upgrade to Expo SDK 58 and React Native 0.88 (by @areebahmeddd) [75cd869]
 - feat: video notes, spam filter and widgets (by @areebahmeddd) [e165b20]
 - fix: improve voice, chat, wallet and background reliability; add an optional app lock (by @areebahmeddd) [792c580]
-
-Special thanks to @robdplatt for identifying and reporting several issues in production! 🙂
 
 **Full changelog:** [v1.0.9..v1.0.10](https://github.com/areebahmeddd/airhop/compare/v1.0.9..v1.0.10)
 
@@ -100,8 +98,6 @@ Special thanks to @robdplatt for identifying and reporting several issues in pro
 - feat: Wi-Fi Aware fast path for iOS (by @areebahmeddd) [99b000f]
 - feat: auto-updater for Android (by @areebahmeddd) [d576d16]
 - refactor: mesh service to utilize LinkRegistry for managing links across radios (by @areebahmeddd) [1dee3ed]
-
-Special thanks to @robdplatt for identifying and reporting several issues in production! 🙂
 
 **Full changelog:** [v1.0.2..v1.0.3](https://github.com/areebahmeddd/airhop/compare/v1.0.2..v1.0.3)
 

@@ -13,45 +13,21 @@
 //
 // The prologue is mixed into the transcript before the recipient's static key,
 // as Noise always does, and must match on both sides or nothing opens. It is
-// required rather than defaulting to empty because bitchat-ios always seals
+// required rather than defaulting to empty because bitchat always seals
 // with one, and an empty prologue fails silently: callers pass the courier
 // layer's wire constants (COURIER_PROLOGUE, prekeyPrologue).
 
 import { chacha20poly1305 } from "@noble/ciphers/chacha.js";
 import { x25519 } from "@noble/curves/ed25519.js";
-import { hmac } from "@noble/hashes/hmac.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { concatBytes } from "@noble/hashes/utils.js";
+import { makeNonce, noiseHkdf } from "./noise-primitives";
 
 const PROTOCOL_NAME_BYTES = new TextEncoder().encode(
   "Noise_X_25519_ChaChaPoly_SHA256",
 );
 
 const TAG_LEN = 16;
-
-function noiseHkdf(
-  ck: Uint8Array,
-  ikm: Uint8Array,
-  count: 2 | 3,
-): Uint8Array[] {
-  const tempKey = hmac(sha256, ck, ikm);
-  const out: Uint8Array[] = [];
-  let prev = new Uint8Array(0);
-  for (let i = 1; i <= count; i++) {
-    const data = new Uint8Array(prev.length + 1);
-    data.set(prev);
-    data[prev.length] = i;
-    prev = hmac(sha256, tempKey, data);
-    out.push(prev.slice());
-  }
-  return out;
-}
-
-function makeNonce(counter: number): Uint8Array {
-  const nonce = new Uint8Array(12);
-  new DataView(nonce.buffer).setUint32(4, counter >>> 0, true);
-  return nonce;
-}
 
 // Symmetric state bundled into a plain object to avoid class overhead
 // for a one-shot operation.

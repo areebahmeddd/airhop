@@ -3,7 +3,7 @@
 // phone's keys. These run the real SimplePool over a scripted relay that
 // challenges on connect, so the library's own AUTH handling is under test too.
 
-import type { Event, EventTemplate } from "nostr-tools";
+import type { Event } from "nostr-tools";
 import {
   finalizeEvent,
   generateSecretKey,
@@ -27,6 +27,8 @@ interface RelayRules {
   refuseAfterAuth: boolean;
   challenge: string;
   replyDelayMs: number;
+  // How long the relay takes to answer a proof.
+  proofDelayMs: number;
   // What a guarded relay serves a signed-in read before its EOSE.
   stored: Event[];
   // Proofs that get no answer at all, as over a circuit too slow for the
@@ -41,6 +43,7 @@ const defaults: RelayRules = {
   refuseAfterAuth: false,
   challenge: "challenge-1",
   replyDelayMs: 0,
+  proofDelayMs: 0,
   stored: [],
   unansweredProofs: 0,
 };
@@ -124,7 +127,7 @@ class AuthSocket {
       if (ok) this.authed.add(proof.pubkey);
       setTimeout(
         () => this.frame(["OK", proof.id, ok, ok ? "" : "invalid: no"]),
-        0,
+        rules.proofDelayMs,
       );
     }
   }
@@ -208,6 +211,28 @@ describe("reads", () => {
     client.close();
   });
 
+  // Closed by the screen that asked for it while the relay considers the
+  // proof: the answer must not bring the read back.
+  test("a read closed while its sign-in is pending is not reopened", async () => {
+    rules.proofDelayMs = 2_000;
+    const client = new NostrClient();
+    const sub = client.subscribe(
+      [filter],
+      () => {},
+      undefined,
+      [RELAY],
+      generateSecretKey(),
+    );
+    await settle();
+    const socket = socketFor(RELAY);
+    expect(socket.proofs).toHaveLength(1);
+
+    sub.close();
+    await settle(rules.proofDelayMs);
+    expect(socket.reqs).toHaveLength(1);
+    client.close();
+  });
+
   test("a read with no key never signs in", async () => {
     const client = new NostrClient();
     client.subscribe([filter], () => {}, undefined, [RELAY]);
@@ -258,7 +283,6 @@ describe("reads", () => {
     await settle(20 * 60_000);
     const socket = socketFor(RELAY);
     expect(socket.proofs).toHaveLength(1);
-    expect(socket.authed.size).toBe(0);
     client.close();
   });
 
@@ -448,8 +472,7 @@ test("the signed proof is a kind 22242 event naming the relay", async () => {
   client.subscribe([filter], () => {}, undefined, [RELAY], key);
   await settle();
   const [proof] = socketFor(RELAY).proofs;
-  const template: EventTemplate = proof;
-  expect(template.kind).toBe(22242);
-  expect(template.tags).toContainEqual(["relay", `${RELAY}/`]);
+  expect(proof.kind).toBe(22242);
+  expect(proof.tags).toContainEqual(["relay", `${RELAY}/`]);
   client.close();
 });

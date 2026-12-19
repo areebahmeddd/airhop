@@ -3,6 +3,7 @@ import { Caption, FILL, INK, LINE, MONO, MUTED } from "./primitives";
 export function ProtectionStack() {
   const rows = [
     ["Direct message", "Noise XX + Double Ratchet", "yes", "no"],
+    ["Direct attachment", "sealed in the recipient's Noise session", "yes", "no"],
     [
       "DM over the internet",
       "NIP-17 gift wrap, sealed to a prekey between Airhop phones",
@@ -14,7 +15,6 @@ export function ProtectionStack() {
     ["Private group", "ChaCha20-Poly1305 under an epoch key", "yes", "yes"],
     ["Public channel", "signed only, readable by design", "no", "yes"],
     ["Location channel", "signed only, readable by design", "no", "yes"],
-    ["Direct attachment", "sealed in the recipient's Noise session", "yes", "no"],
     ["Room attachment", "signed only, readable by design", "no", "yes"],
   ];
   return (

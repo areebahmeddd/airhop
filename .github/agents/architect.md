@@ -20,14 +20,13 @@ When the user shows you a file, a diff or a described change, work through this 
 
 ### 1. Build Order
 
-- `src/core/` code added or changed: it has tests in the same change.
 - `src/features/` code added: the `src/core/` service it depends on exists and is tested.
 - `src/ui/` code added: the feature logic behind it lives in `src/features/` and works.
 
 ### 2. Layer Boundaries
 
 - `src/core/` imports nothing from `src/services/`, `src/features/`, `src/ui/` or `src/bridge/`. It may use `@store/mmkv`, `@utils/` and `@data/`.
-- Native modules are reached through `src/bridge/` from `src/services/`, `src/platform/` or `src/app/` only. A screen or component calling one directly is a violation.
+- Native modules are reached through `src/bridge/` from `src/services/`, `src/platform/` or `src/app/` only. A screen or component calling one directly is a violation. Native views (`NativeAirhopVideoViews.ts`) are components, so a screen renders them directly; a type import from a spec is not a call either.
 - Native code in `android/` or `ios/` carries no routing logic, crypto decision or packet interpretation; it moves raw bytes. `native/arti/` and `native/iptproxy/` own a SOCKS5 listener and their lifecycle, and know nothing about mesh packets.
 - A new BLE module instead of an extension to `AirhopBLEModule` is a violation.
 - A new packet type's codec sits in its own module in `src/core/mesh/wire/`, with only the wiring in `src/services/mesh-service.ts`.
@@ -40,7 +39,7 @@ When the user shows you a file, a diff or a described change, work through this 
 - A new packet type sits at `0x50` or above (PROTOCOLS.md section 3); anything in bitchat's range is a hard rejection.
 - BLE Service UUID or Characteristic UUID changed: hard rejection.
 - Peer ID derivation changed: hard rejection.
-- A change bitchat reads: has it been exchanged with bitchat-ios and bitchat-android?
+- A change bitchat reads: has it been exchanged with bitchat?
 
 ### 4. Crypto Compliance
 
@@ -56,7 +55,7 @@ When the user shows you a file, a diff or a described change, work through this 
 
 ### 6. Testing
 
-- New `src/core/` code has unit tests in the change.
+- New or changed `src/core/` code has unit tests in the change.
 - A bug fix has a test that fails without it.
 - A wire or crypto contract is pinned to literal expected bytes (bitchat's or the spec's), not only to a round trip through the code under test.
 

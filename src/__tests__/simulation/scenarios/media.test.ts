@@ -6,7 +6,6 @@
 // stream of small packets that must NOT enter the fragment scheduler. Both share
 // one radio. Every scenario here is about what happens when they share it badly.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
   (
@@ -259,6 +258,388 @@ test("M10 a photo at the send budget arrives, every frame legal", async () => {
 
   s.expectNone("exactly once", exactlyOnce(devices));
   s.expectNone("every frame fits a BLE write", noOversizedFrames(radio));
+  s.expectNone("process health", noCrashes(devices));
+  s.assert(true);
+});
+
+test("M17 a photo reaches neighbors on narrow links, cut once for the narrowest", async () => {
+  // A notification is held to the MTU its central negotiated: 182 bytes here,
+  // and 20 from a central that never exchanges one.
+  // The narrow phones only dial out (no peripheral role), so every link to
+  // them is one they dialed and everything sent down it is a notification.
+  // Fragments cut for a full 512-byte frame would reach only the 512
+  // neighbor; one set cut for 182 reaches all three, and the 20-byte one must
+  // not shrink it to nothing.
+  const s = (scenario = new Scenario({
+    id: "M17",
+    title: "per-link frame limits: 20, 182, 244 and 512 around one hub",
+    seed: 37,
+  }));
+  const radio = new RadioFabric(s.world);
+  radio.limitNotifications("a-tiny", 20);
+  radio.limitNotifications("b-old", 182);
+  radio.limitNotifications("c-mid", 244);
+  const dialer = (id: string, seedByte: number): DeviceSpec => ({
+    ...android(id, seedByte),
+    canAdvertise: false,
+  });
+  const devices = [
+    dialer("a-tiny", 11),
+    dialer("b-old", 22),
+    dialer("c-mid", 33),
+    android("d-new", 44),
+    android("hub", 55),
+  ].map((spec) => SimDevice.create(s.world, spec));
+  for (const d of devices) radio.add(d);
+  s.track(...devices);
+  for (const d of devices) d.launch();
+  const [, old, mid, fresh, hub] = devices;
+  const receivers = [old, mid, fresh];
+  await waitFor(
+    s.world,
+    () => receivers.every((d) => d.isDirectPeer(hub.peerID)),
+    30_000,
+  );
+
+  const channel = "#bluetooth";
+  for (const d of devices) d.joinChannel(channel);
+  const photo = media.jpeg(20_000);
+  hub.sendAttachment(channel, photo, {
+    type: "image",
+    name: "narrow.jpg",
+    mimeType: "image/jpeg",
+  });
+  const arrived = await waitFor(
+    s.world,
+    () => receivers.every((d) => d.attachments(channel).length > 0),
+    120_000,
+  );
+  s.check(
+    "every neighbor able to carry a fragment has the photo",
+    arrived,
+    receivers
+      .map((d) => `${d.id}=${String(d.attachments(channel).length)}`)
+      .join(" "),
+  );
+  for (const d of receivers) {
+    const uri = d.attachments(channel)[0]?.attachment?.uri;
+    const stored = uri === undefined ? null : d.readAttachment(uri);
+    s.check(
+      `${d.id}'s copy is byte-identical`,
+      stored !== null && sameBytes(stored, photo),
+    );
+  }
+
+  // A private photo to the 182 neighbor: the handshake, the sealed file and
+  // its receipt all cross the narrow link.
+  const thread = `dm:${old.peerID}`;
+  hub.send(thread, "one more");
+  const sealable = await waitFor(
+    s.world,
+    () => hub.mesh?.canSealPrivateMedia(old.peerID) === true,
+    30_000,
+  );
+  s.check("a session with the 182 neighbor is up", sealable);
+  const secret = media.jpeg(6_000);
+  hub.sendAttachment(thread, secret, {
+    type: "image",
+    name: "private.jpg",
+    mimeType: "image/jpeg",
+  });
+  const sealedIn = await waitFor(
+    s.world,
+    () => old.attachments(`dm:${hub.peerID}`).length > 0,
+    60_000,
+  );
+  s.check("the private photo crossed the narrow link", sealedIn);
+
+  s.expectNone("every frame fits its link", noOversizedFrames(radio));
+  s.expectNone("process health", noCrashes(devices));
+  s.assert(true);
+});
+
+test("M18 a relay cuts a long packet for its narrow link but never re-cuts a fragment", async () => {
+  // A chain: the sender's one link is a full 512, the relay's link onward is
+  // a 182 notification to a phone that only dials out. A long message arrives
+  // whole and the relay cuts it for the narrow link. The sender's photo
+  // arrives already cut for 512, and a fragment is never cut again, so it
+  // stops at the relay rather than going onward as frames the narrow link
+  // would truncate.
+  const s = (scenario = new Scenario({
+    id: "M18",
+    title: "relaying across a narrow link: packets re-cut, fragments not",
+    seed: 41,
+  }));
+  const radio = new RadioFabric(s.world);
+  radio.limitNotifications("a-old", 182);
+  const devices = [
+    { ...android("a-old", 11), canAdvertise: false },
+    android("m-relay", 22),
+    android("z-sender", 33),
+  ].map((spec) => SimDevice.create(s.world, spec));
+  for (const d of devices) radio.add(d);
+  radio.setChain(["a-old", "m-relay", "z-sender"]);
+  s.track(...devices);
+  for (const d of devices) d.launch();
+  const [old, relay, sender] = devices;
+  await waitFor(
+    s.world,
+    () => relay.isDirectPeer(old.peerID) && relay.isDirectPeer(sender.peerID),
+    30_000,
+  );
+
+  const channel = "#bluetooth";
+  for (const d of devices) d.joinChannel(channel);
+  // A public message is verified against a key learned from an announce, so
+  // the far end has to have heard the sender's first.
+  await waitFor(s.world, () => old.peers().includes(sender.peerID), 60_000);
+  const long =
+    "Water point by the old mill is dry, so we moved north past the quarry. " +
+    "Bring spare batteries and a paper map; the ridge trail forks twice " +
+    "after the bridge, take the left both times. Medic tent opens at dawn " +
+    "near the bus depot, ask for Lena or Tomas if the gate is locked. " +
+    "Radios on channel six, check in every hour on the hour.";
+  sender.send(channel, long);
+  const relayed = await waitFor(
+    s.world,
+    () => old.texts(channel).includes(long),
+    30_000,
+  );
+  s.check(
+    "a message longer than the narrow link crosses it",
+    relayed,
+    `sender=${String(sender.texts(channel).length)} relay=${String(relay.texts(channel).length)} old=${String(old.texts(channel).length)}`,
+  );
+
+  const photo = media.jpeg(8_000);
+  sender.sendAttachment(channel, photo, {
+    type: "image",
+    name: "chain.jpg",
+    mimeType: "image/jpeg",
+  });
+  const atRelay = await waitFor(
+    s.world,
+    () => relay.attachments(channel).length > 0,
+    60_000,
+  );
+  s.check("the relay has the photo", atRelay);
+
+  s.expectNone("every frame fits its link", noOversizedFrames(radio));
+  s.expectNone("process health", noCrashes(devices));
+  s.assert(true);
+});
+
+test("M19 live DM voice crosses a link too narrow for one sealed frame", async () => {
+  // A sealed live frame is padded past what a 182-byte notification carries.
+  // Written whole it is refused at the link and the burst is silent; cut
+  // into fragments, as bitchat sends it, every frame arrives.
+  const s = (scenario = new Scenario({
+    id: "M19",
+    title: "live DM voice over a 182-byte link",
+    seed: 43,
+  }));
+  const radio = new RadioFabric(s.world);
+  radio.limitNotifications("a-old", 182);
+  const devices = [
+    { ...android("a-old", 11), canAdvertise: false },
+    android("hub", 22),
+  ].map((spec) => SimDevice.create(s.world, spec));
+  for (const d of devices) radio.add(d);
+  s.track(...devices);
+  for (const d of devices) d.launch();
+  const [old, hub] = devices;
+  await waitFor(s.world, () => old.isDirectPeer(hub.peerID), 30_000);
+
+  const thread = `dm:${old.peerID}`;
+  hub.send(thread, "can you hear me");
+  const sealed = await waitFor(
+    s.world,
+    () => hub.mesh?.canSealPrivateMedia(old.peerID) === true,
+    30_000,
+  );
+  s.check("a session with the 182 neighbor is up", sealed);
+
+  old.listenTo(`dm:${hub.peerID}`);
+  s.check("hub keyed up", await hub.startVoiceBurst(thread));
+  await s.world.advance(1_500);
+  await hub.stopVoiceBurst();
+  await s.world.advance(2_000);
+  const played = old.voice?.framesPlayed.length ?? 0;
+  s.check("the old phone heard the burst", played > 0, `${String(played)}`);
+
+  s.expectNone("every frame fits its link", noOversizedFrames(radio));
+  s.expectNone("process health", noCrashes(devices));
+  s.assert(true);
+});
+
+test("M20 a link whose MTU exchange lands late hears the greeting it missed", async () => {
+  // A central that subscribes before exchanging its MTU leaves 20 bytes a
+  // notification, too few for an announce whole or for one fragment of it.
+  // When the exchange lands the link is greeted then, rather than waiting on
+  // the next periodic announce.
+  const s = (scenario = new Scenario({
+    id: "M20",
+    title: "greeting a link once its MTU exchange lands",
+    seed: 47,
+  }));
+  const radio = new RadioFabric(s.world);
+  radio.limitNotifications("a-late", 20);
+  const devices = [
+    { ...android("a-late", 11), canAdvertise: false },
+    android("hub", 22),
+  ].map((spec) => SimDevice.create(s.world, spec));
+  for (const d of devices) radio.add(d);
+  s.track(...devices);
+  for (const d of devices) d.launch();
+  const [late, hub] = devices;
+  await waitFor(s.world, () => hub.isDirectPeer(late.peerID), 30_000);
+  await s.world.advance(3_000);
+  s.check(
+    "nothing from the hub fits 20 bytes, so the late phone has not heard it",
+    !late.peers().includes(hub.peerID),
+  );
+
+  // At once: the periodic announce, the other way it could arrive, is
+  // seconds out.
+  radio.renegotiateNotifications("a-late", 182);
+  const greeted = await waitFor(
+    s.world,
+    () => late.peers().includes(hub.peerID),
+    300,
+  );
+  s.check("the hub's greeting followed the exchange at once", greeted);
+
+  s.expectNone("every frame fits its link", noOversizedFrames(radio));
+  s.expectNone("process health", noCrashes(devices));
+  s.assert(true);
+});
+
+test("M21 a large room file leaves out a neighbor too narrow to finish it in time", async () => {
+  // Cut for a 182-byte neighbor, 700 KB is over 5,000 fragments, more than
+  // the room's pacing lands inside a receiver's assembly lifetime with room
+  // to spare. That neighbor is left out of the budget, as one under 112 bytes
+  // is: everyone else gets the file in full frames, and it gets no write of
+  // it. A private file that large to it alone does not start.
+  const s = (scenario = new Scenario({
+    id: "M21",
+    title: "a narrow neighbor that could not finish a large file is left out",
+    seed: 53,
+  }));
+  const radio = new RadioFabric(s.world);
+  radio.limitNotifications("a-old", 182);
+  const devices = [
+    { ...android("a-old", 11), canAdvertise: false },
+    android("d-new", 22),
+    android("hub", 33),
+  ].map((spec) => SimDevice.create(s.world, spec));
+  for (const d of devices) radio.add(d);
+  s.track(...devices);
+  for (const d of devices) d.launch();
+  const [old, fresh, hub] = devices;
+  await waitFor(
+    s.world,
+    () => old.isDirectPeer(hub.peerID) && fresh.isDirectPeer(hub.peerID),
+    30_000,
+  );
+
+  const channel = "#bluetooth";
+  for (const d of devices) d.joinChannel(channel);
+  let toOld = 0;
+  radio.tapWrites((from, linkID, dataBase64) => {
+    const packet = decodePacket(base64ToBytes(dataBase64));
+    if (from === hub.id && linkID.endsWith("a-old")) {
+      if (packet?.type === PacketType.FRAGMENT) toOld++;
+    }
+  });
+  const file = media.pdf(700_000);
+  let outcome: boolean | null = null;
+  hub.sendAttachment(
+    channel,
+    file,
+    { type: "document", name: "big.pdf", mimeType: "application/pdf" },
+    (ok) => {
+      outcome = ok;
+    },
+  );
+  const arrived = await waitFor(
+    s.world,
+    () => fresh.attachments(channel).length > 0,
+    120_000,
+  );
+  s.check("the full-frame neighbor has the file", arrived);
+  const uri = fresh.attachments(channel)[0]?.attachment?.uri;
+  const stored = uri === undefined ? null : fresh.readAttachment(uri);
+  s.check(
+    "its copy is byte-identical",
+    stored !== null && sameBytes(stored, file),
+  );
+  s.check("the narrow neighbor was sent none of it", toOld === 0, `${toOld}`);
+  await waitFor(s.world, () => outcome !== null, 30_000);
+  s.check("the send settled as sent", outcome === true, `${String(outcome)}`);
+
+  const thread = `dm:${old.peerID}`;
+  hub.send(thread, "a big one coming");
+  await waitFor(
+    s.world,
+    () => hub.mesh?.canSealPrivateMedia(old.peerID) === true,
+    30_000,
+  );
+  let dmOutcome: boolean | null = null;
+  hub.sendAttachment(
+    thread,
+    media.pdf(900_000),
+    { type: "document", name: "bigger.pdf", mimeType: "application/pdf" },
+    (ok) => {
+      dmOutcome = ok;
+    },
+  );
+  s.check(
+    "a private file too large for its 182-byte link to finish is refused",
+    dmOutcome === false,
+    `${String(dmOutcome)}`,
+  );
+
+  s.expectNone("every frame fits its link", noOversizedFrames(radio));
+  s.expectNone("process health", noCrashes(devices));
+  s.assert(true);
+});
+
+test("M22 a large room file with only a narrow neighbor is refused", async () => {
+  // The same file with nobody able to finish it: refused before a write,
+  // rather than paced for minutes into an assembly that expires.
+  const s = (scenario = new Scenario({
+    id: "M22",
+    title: "a room file no neighbor could finish in time",
+    seed: 59,
+  }));
+  const radio = new RadioFabric(s.world);
+  radio.limitNotifications("a-old", 182);
+  const devices = [
+    { ...android("a-old", 11), canAdvertise: false },
+    android("hub", 22),
+  ].map((spec) => SimDevice.create(s.world, spec));
+  for (const d of devices) radio.add(d);
+  s.track(...devices);
+  for (const d of devices) d.launch();
+  const [old, hub] = devices;
+  await waitFor(s.world, () => old.isDirectPeer(hub.peerID), 30_000);
+
+  const channel = "#bluetooth";
+  for (const d of devices) d.joinChannel(channel);
+  let outcome: boolean | null = null;
+  hub.sendAttachment(
+    channel,
+    media.pdf(700_000),
+    { type: "document", name: "big.pdf", mimeType: "application/pdf" },
+    (ok) => {
+      outcome = ok;
+    },
+  );
+  s.check(
+    "the send is refused at once",
+    outcome === false,
+    `${String(outcome)}`,
+  );
   s.expectNone("process health", noCrashes(devices));
   s.assert(true);
 });
@@ -1174,17 +1555,16 @@ test("M12 a photo Airhop sends is reassembled by a bitchat phone", async () => {
   }));
   const radio = new RadioFabric(s.world);
   const alice = SimDevice.create(s.world, android("alice", 11));
-  const droid = new BitchatActor(s.world, {
-    id: "droid",
-    platform: "android",
+  const bitchat = new BitchatActor(s.world, {
+    id: "bitchat",
     seedByte: 231,
     channels: ["#bluetooth"],
   });
   radio.add(alice);
-  radio.add(droid);
+  radio.add(bitchat);
   s.track(alice);
   alice.launch();
-  droid.launch();
+  bitchat.launch();
 
   const channel = "#bluetooth";
   alice.joinChannel(channel);
@@ -1193,7 +1573,7 @@ test("M12 a photo Airhop sends is reassembled by a bitchat phone", async () => {
   // ANNOUNCE, so there is nothing to test until the two have met.
   const met = await waitFor(
     s.world,
-    () => droid.seen.knownPeers.has(alice.peerID),
+    () => bitchat.seen.knownPeers.has(alice.peerID),
     30_000,
   );
   s.check("the bitchat phone learned alice and her signing key", met);
@@ -1208,16 +1588,16 @@ test("M12 a photo Airhop sends is reassembled by a bitchat phone", async () => {
 
   const arrived = await waitFor(
     s.world,
-    () => droid.seen.filesReceived.length > 0,
+    () => bitchat.seen.filesReceived.length > 0,
     120_000,
   );
   s.check(
     "bitchat reassembled the fragments into a file",
     arrived,
-    `filesReceived=${droid.seen.filesReceived.length} expired=${droid.seen.expiredAssemblies}`,
+    `filesReceived=${bitchat.seen.filesReceived.length} expired=${bitchat.seen.expiredAssemblies}`,
   );
 
-  const file = droid.seen.filesReceived[0];
+  const file = bitchat.seen.filesReceived[0];
   s.check(
     "the photo is byte-identical to what alice sent",
     file !== undefined && sameBytes(file.content, photo),
@@ -1230,12 +1610,11 @@ test("M12 a photo Airhop sends is reassembled by a bitchat phone", async () => {
     file?.mime === "image/jpeg" && (file?.name ?? "").startsWith("img_"),
     `name=${String(file?.name)} mime=${String(file?.mime)}`,
   );
-  // The window is measured from the first fragment, so a transfer that is too
-  // large or paced too slowly shows up here rather than as a missing photo.
+  // A stream that stalls shows up here rather than as a missing photo.
   s.check(
     "no stream was abandoned inside bitchat's assembly window",
-    droid.seen.expiredAssemblies === 0,
-    `${droid.seen.expiredAssemblies} expired`,
+    bitchat.seen.expiredAssemblies === 0,
+    `${bitchat.seen.expiredAssemblies} expired`,
   );
   s.check(
     "it went as fragmented FILE_TRANSFER, the path bitchat understands",
@@ -1248,74 +1627,8 @@ test("M12 a photo Airhop sends is reassembled by a bitchat phone", async () => {
   s.assert(true);
 });
 
-test("M11 a bitchat-android voice burst reaches an Airhop speaker", async () => {
-  // Broadcast has two encodings on the wire and both mean the same thing.
-  // bitchat-ios and Airhop leave the recipient field out; bitchat-android
-  // writes eight 0xFF bytes with HAS_RECIPIENT set. Live voice is refused
-  // unless the packet is addressed to everyone, so a receiver that knows only
-  // the first encoding drops every Android burst, silently and completely: no
-  // error, no bubble, just a person talking and nobody hearing it.
-  const s = (scenario = new Scenario({
-    id: "M11",
-    title: "the all-0xFF broadcast sentinel is accepted",
-    seed: 37,
-  }));
-  const radio = new RadioFabric(s.world);
-  const bob = SimDevice.create(s.world, android("bob", 22));
-  const droid = new BitchatActor(s.world, {
-    id: "droid",
-    platform: "android",
-    seedByte: 230,
-  });
-  radio.add(bob);
-  radio.add(droid);
-  s.track(bob);
-  bob.launch();
-  droid.launch();
-
-  const channel = "#bluetooth";
-  bob.joinChannel(channel);
-  bob.listenTo(channel);
-
-  // The signing key travels in the ANNOUNCE, and an unverifiable voice frame is
-  // dropped, so there is nothing to test until bob has one.
-  const met = await waitFor(
-    s.world,
-    () => bob.peers().includes(droid.peerID),
-    30_000,
-  );
-  s.check("bob learned the bitchat peer and its signing key", met);
-
-  droid.sendVoiceBurst();
-  // Past the 350ms jitter buffer, so the player has released what it holds.
-  await s.world.advance(2_000);
-
-  s.check(
-    "bob's speaker played the burst",
-    (bob.voice?.framesPlayed.length ?? 0) > 0,
-    `${String(bob.voice?.framesPlayed.length ?? 0)} frames played`,
-  );
-  // The frames that came out of the speaker are the ones the bitchat node put
-  // in, not something the player synthesized to cover a gap.
-  s.check(
-    "the audio is what was spoken, byte for byte",
-    (bob.voice?.framesPlayed ?? []).some(
-      (f) => f.length === 60 && f.every((b) => b === 0x5a),
-    ),
-    `frame sizes: [${(bob.voice?.framesPlayed ?? []).map((f) => f.length).join(",")}]`,
-  );
-  s.check(
-    "it arrived as VOICE_FRAME (0x29), not through the fragment scheduler",
-    radio.countOfType(0x29) > 0 && radio.countOfType(0x20) === 0,
-    `airtime: ${radio.airtimeReport()}`,
-  );
-  s.expectNone("every frame fits a BLE write", noOversizedFrames(radio));
-  s.expectNone("process health", noCrashes([bob]));
-  s.assert(true);
-});
-
 test("M13 past 100 MiB of received media, the oldest file goes and the newest plays", async () => {
-  // bitchat-ios keeps received media under a 100 MiB quota, oldest first. The
+  // bitchat keeps received media under a 100 MiB quota, oldest first. The
   // disk is filled directly rather than over a radio: it is the eviction that
   // is under test, not 100 MiB of Bluetooth.
   const s = (scenario = new Scenario({

@@ -2,9 +2,8 @@
 <!-- AirhopMeshWidget's provider.
 
      Home screen only: a lock screen or always-on surface is read by whoever holds
-     the phone. Two by two, as targetCellWidth/Height from API 31; below it the
-     launcher rounds the 110dp minimums up to whole cells, two each way on a
-     phone.
+     the phone. Two by two, as targetCellWidth/Height; a launcher that ignores
+     them rounds the 110dp minimums up to whole cells, two each way on a phone.
 
      Resizable in width only, from two cells to four (276dp, four portrait cells
      in Android's sizing table): wider lets a long caption sit on one line and

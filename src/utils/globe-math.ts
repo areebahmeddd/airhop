@@ -249,8 +249,8 @@ function cubicBezier(
   return sample(s, y1, y2);
 }
 
-// Material's standard curve, cubic-bezier(0.4, 0, 0.2, 1), which both bitchat
-// globes animate with.
+// Material's standard curve, cubic-bezier(0.4, 0, 0.2, 1), which bitchat's
+// globe animates with.
 export function fastOutSlowIn(t: number): number {
   "worklet";
   return cubicBezier(t, 0.4, 0, 0.2, 1);

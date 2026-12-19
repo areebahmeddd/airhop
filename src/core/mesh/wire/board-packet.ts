@@ -1,9 +1,9 @@
 // Bulletin-board wire format (MessageType.boardPost = 0x23 payloads).
 //
-// Byte-identical to bitchat BoardPackets.swift so a signed Airhop board post or
-// tombstone verifies on bitchat-ios and bitchat-android and vice versa. A board
-// post is a signed, persistent notice designed to outlive chat: it lives until
-// its author-chosen expiry (max 7 days). A tombstone is a signed deletion marker
+// Byte-identical to bitchat's board packets, so a signed Airhop board post or
+// tombstone verifies on bitchat and vice versa. A board post is a signed,
+// persistent notice designed to outlive chat: it lives until its author-chosen
+// expiry (max 7 days). A tombstone is a signed deletion marker
 // only the author's key can produce.
 //
 // TLV layout (type u8, length u16 big-endian, value):
@@ -24,6 +24,7 @@
 // NOT the TLV, so field reordering or padding cannot change what was signed.
 
 import { ed25519 } from "@noble/curves/ed25519.js";
+import { concatBytes } from "@noble/hashes/utils.js";
 
 export const BoardWireConstants = {
   POST_ID_LENGTH: 16,
@@ -34,6 +35,8 @@ export const BoardWireConstants = {
   GEOHASH_MAX_LENGTH: 12,
   // Posts may live at most 7 days past their creation timestamp.
   MAX_LIFETIME_MS: 7 * 24 * 60 * 60 * 1000,
+  // The shortest lifetime either client offers. Not enforced on receipt.
+  MIN_LIFETIME_MS: 60 * 60 * 1000,
   POST_SIGNING_CONTEXT: "bitchat-board-v1",
   TOMBSTONE_SIGNING_CONTEXT: "bitchat-board-del-v1",
 } as const;
@@ -92,8 +95,8 @@ export const URGENT: number = URGENT_FLAG;
 
 // Whether a board payload is an urgent post, from its flags TLV alone. The
 // relay decision asks it of every board packet it forwards, before (or
-// without) a full decode, so it reads no further than that one field. Same
-// walk as bitchat-ios BoardWire.urgentFlag(in:).
+// without) a full decode, so it reads no further than that one field, as
+// bitchat does.
 export function boardUrgentFlag(payload: Uint8Array): boolean {
   let off = 0;
   while (off + 3 <= payload.length) {
@@ -138,7 +141,7 @@ function postSigningBytes(p: Omit<BoardPost, "signature">): Uint8Array {
   parts.push(u64be(p.createdAt));
   parts.push(u64be(p.expiresAt));
   parts.push(new Uint8Array([p.flags & 0xff]));
-  return concat(parts);
+  return concatBytes(...parts);
 }
 
 function tombstoneSigningBytes(
@@ -149,7 +152,7 @@ function tombstoneSigningBytes(
   appendContext(parts, BoardWireConstants.TOMBSTONE_SIGNING_CONTEXT);
   parts.push(postID);
   parts.push(u64be(deletedAt));
-  return concat(parts);
+  return concatBytes(...parts);
 }
 
 function appendContext(parts: Uint8Array[], context: string): void {
@@ -164,17 +167,6 @@ function appendLengthPrefixed(parts: Uint8Array[], value: Uint8Array): void {
   new DataView(len.buffer).setUint16(0, clipped.length, false);
   parts.push(len);
   parts.push(clipped);
-}
-
-function concat(parts: Uint8Array[]): Uint8Array {
-  const total = parts.reduce((n, p) => n + p.length, 0);
-  const out = new Uint8Array(total);
-  let off = 0;
-  for (const p of parts) {
-    out.set(p, off);
-    off += p.length;
-  }
-  return out;
 }
 
 function tlv(parts: Uint8Array[], type: TLV, value: Uint8Array): void {
@@ -249,7 +241,7 @@ export function encodeBoardWire(wire: BoardWire): Uint8Array {
     tlv(parts, TLV.DELETED_AT, u64be(t.deletedAt));
     tlv(parts, TLV.SIGNATURE, t.signature);
   }
-  return concat(parts);
+  return concatBytes(...parts);
 }
 
 function isValidGeohashField(geohash: string): boolean {

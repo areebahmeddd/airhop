@@ -189,10 +189,6 @@ export class LanFabric {
     );
   }
 
-  addressOf(deviceID: string): string | undefined {
-    return this.addresses.get(deviceID);
-  }
-
   linkCount(): number {
     return this.links.size;
   }

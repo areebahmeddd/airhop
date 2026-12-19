@@ -1,7 +1,7 @@
 // The JS side of AirhopBootReceiver/AirhopBootService: registers the
 // "Airhop.BootStartMesh" headless task Android runs with no Activity and no
 // UI. Every step below is a check, never a request: unlike
-// startMeshWithPermissions in app.tsx, nothing here can prompt.
+// startMeshWithPermissions in mesh-launch, nothing here can prompt.
 //
 // The boot-start sync lives in ./boot-sync instead: this file pulls in
 // mesh-service.ts, which loads the native BLE module at import, and callers
@@ -10,16 +10,17 @@
 
 import { loadIdentity } from "@core/crypto/identity";
 import { hasBlePermissions } from "@platform/ble-permissions";
-import { getMeshService, initMeshService } from "@services/mesh-service";
-import {
-  notifyTorAppForeground,
-  primeTorRoutingOnStartup,
-} from "@services/tor-routing";
 import { settleStaleSendsOnce } from "@store/chat-store";
 import { useSettingsStore } from "@store/settings-store";
 import { peerIDToUsername } from "@utils/username";
+import { sleep } from "@utils/with-timeout";
 import { AppRegistry, Platform } from "react-native";
 import { startBackgroundNotice } from "./background-notice";
+import { getMeshService, initMeshService } from "./mesh-service";
+import {
+  notifyTorAppForeground,
+  primeTorRoutingOnStartup,
+} from "./tor-routing";
 
 import { startAttachmentCleanup } from "./attachment-cache";
 import { sweepMediaIfDue } from "./media-retention";
@@ -89,7 +90,7 @@ async function bootStartMesh(): Promise<void> {
   startAttachmentCleanup();
   startMessageRetention((ids) => getMeshService()?.forgetReadAcks(ids));
 
-  await new Promise<void>((resolve) => setTimeout(resolve, MESH_SETTLE_MS));
+  await sleep(MESH_SETTLE_MS);
 }
 
 // Must match the taskKey AirhopBootService.getTaskConfig() passes natively.

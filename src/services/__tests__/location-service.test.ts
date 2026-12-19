@@ -20,6 +20,7 @@ const mockLocation = {
   // The maxAge the last call to getLastKnownPositionAsync asked for.
   lastMaxAge: undefined as number | undefined,
   lastKnownCalls: 0,
+  servicesEnabled: true,
 };
 
 jest.mock("expo-location", () => ({
@@ -33,6 +34,7 @@ jest.mock("expo-location", () => ({
     return Promise.resolve(mockLocation.lastKnown);
   },
   getCurrentPositionAsync: () => Promise.resolve(mockLocation.current),
+  hasServicesEnabledAsync: () => Promise.resolve(mockLocation.servicesEnabled),
 }));
 
 function fix(accuracy: number | null): Fix {
@@ -111,6 +113,28 @@ describe("getFreshLocation", () => {
 describe("getCoarseLocation", () => {
   beforeEach(() => {
     mockLocation.status = "granted";
+    mockLocation.servicesEnabled = true;
+    clearLocationCache();
+  });
+
+  // Android gives a backgrounded app without background location no fix.
+  it("keeps the last fix when a new one fails", async () => {
+    mockLocation.lastKnown = fix(30);
+    await getCoarseLocation();
+    mockLocation.lastKnown = null;
+    mockLocation.current = null;
+    expect(await getCoarseLocation(true)).toEqual({ lat: 1, lng: 2 });
+  });
+
+  it("drops the last fix once location is off for the whole phone", async () => {
+    mockLocation.lastKnown = fix(30);
+    await getCoarseLocation();
+    mockLocation.lastKnown = null;
+    mockLocation.current = null;
+    mockLocation.servicesEnabled = false;
+    expect(await getCoarseLocation(true)).toBeNull();
+    mockLocation.servicesEnabled = true;
+    expect(await getCoarseLocation(true)).toBeNull();
   });
 
   it("stops serving its cached fix once the permission is revoked", async () => {

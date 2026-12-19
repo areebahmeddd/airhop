@@ -8,7 +8,7 @@ import type { BitcoinUnit } from "@core/payments/cashu";
 import type { LanguageCode, LanguagePreference } from "@i18n";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { getStorage } from "./mmkv";
+import { zustandStorage } from "./mmkv";
 
 // "system" is the unset state, not a listed choice: until you pick a side the
 // app is whichever the phone is, and follows it when the phone changes. The
@@ -106,8 +106,9 @@ interface SettingsState {
   wifiAwareEnabled: boolean;
   // Master switch for Nostr and other internet-backed features.
   internetEnabled: boolean;
-  // Off requires a custom relay; otherwise relay discovery could silently fall
-  // back to the bundled directory. The store and merge hook enforce this too.
+  // RELAY_SOURCE_INVARIANT: off requires a custom relay; otherwise relay
+  // discovery could silently fall back to the bundled directory. The store and
+  // merge hook enforce this too.
   geoRelayDiscovery: boolean;
   // User-added relay URLs, also the sole source when discovery is off.
   customRelays: string[];
@@ -233,16 +234,6 @@ export const DEVICE_SETTINGS = [
   "permissionPrimerSeen",
   "backgroundLimitsAcknowledged",
 ] as const satisfies readonly (keyof SettingsState)[];
-
-const storage = getStorage("settings-store");
-
-const mmkvStorage = {
-  getItem: (name: string): string | null => storage.getString(name) ?? null,
-  setItem: (name: string, value: string): void => storage.set(name, value),
-  removeItem: (name: string): void => {
-    storage.remove(name);
-  },
-};
 
 export const useSettingsStore = create<SettingsState>()(
   persist(
@@ -394,7 +385,7 @@ export const useSettingsStore = create<SettingsState>()(
     }),
     {
       name: "settings-store",
-      storage: createJSONStorage(() => mmkvStorage),
+      storage: createJSONStorage(() => zustandStorage("settings-store")),
       version: 1,
       // Re-validate the custom relays coming off disk. MMKV is plain storage,
       // and unlike every other persisted field these are hostnames rehydration

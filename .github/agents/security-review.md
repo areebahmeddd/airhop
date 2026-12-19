@@ -54,14 +54,14 @@ Check for:
 
 ### 3. Packet Signing & Verification
 
-**Rule:** Every outgoing packet is signed, except the types bitchat leaves unsigned (Noise handshakes, Noise transport, fragments, ping, pong and carrier broadcasts). Noise transport (`NOISE_ENCRYPTED`) carries every DM, receipt and Double Ratchet message (Noise payload `0x55`) unsigned, as bitchat-ios sends it: the session's AEAD authenticates it to the recipient alone, so a DM over the mesh is deniable (courier mail and internet DMs are not: a courier deposit and a gift wrap's seal are signed; the `0x57` DM prekey batch inside is signed and names its recipient, so it shows two phones exchanged keys, never what they said). A signature arriving on one (bitchat-ios signs a DM it source-routes, bitchat-android signs every one) is ignored. A group message from bitchat arrives unsigned and authenticates inside its ciphertext, so its handler keys on the inner signing key, never the outer sender ID. Every signed incoming packet is verified before display or action, and one that fails is dropped silently. The codec only encodes and decodes: `signPacket` and `verifyPacket` are called by `mesh-service.ts`. Relaying is separate: a relay forwards bytes it may not be able to check, except `LEAVE`, `FILE_TRANSFER`, `VOICE_FRAME`, `VIDEO_FRAME` and `BOARD_POST`, which are verified before the relay decision (`mayRelay`).
+**Rule:** Every outgoing packet is signed, except the types bitchat leaves unsigned (Noise handshakes, Noise transport, fragments, ping, pong and carrier broadcasts). Noise transport (`NOISE_ENCRYPTED`) carries every DM, receipt and Double Ratchet message (Noise payload `0x55`) unsigned, as bitchat sends it: the session's AEAD authenticates it to the recipient alone, so a DM over the mesh is deniable (courier mail and internet DMs are not: a courier deposit and a gift wrap's seal are signed; the `0x57` DM prekey batch inside is signed and names its recipient, so it shows two phones exchanged keys, never what they said). A signature arriving on one (bitchat signs a DM it source-routes) is ignored. A group message from bitchat arrives unsigned and authenticates inside its ciphertext, so its handler keys on the inner signing key, never the outer sender ID. Every signed incoming packet is verified before display or action, and one that fails is dropped silently. Encoding never signs and decoding never verifies: whoever builds a packet calls `signPacket`, and whoever acts on one calls `verifyPacket`. Relaying is separate: a relay forwards bytes it may not be able to check, except the types `mayRelay` verifies before the relay decision (listed below).
 
 Check for:
 
 - A send path that puts a packet of a signed type on the air without `signPacket`, or signs a `NOISE_ENCRYPTED` packet: **FAIL**
 - A receive path that acts on a signed type without `verifyPacket` against the sender's resolved key: **FAIL**
 - An unsigned kind trusted on its outer sender ID: **FAIL**
-- A `LEAVE`, `FILE_TRANSFER`, `VOICE_FRAME`, `VIDEO_FRAME` or `BOARD_POST` relayed, or its ID recorded, before `mayRelay` passes it: **FAIL**. Ingress may peek at the duplicate set first (`FloodRouter.seen`, which records nothing), so a copy of an ID already accepted skips the check
+- An `ANNOUNCE`, `CHANNEL_MSG`, `CHANNEL_MSG_AIRHOP`, `LEAVE`, `FILE_TRANSFER`, `VOICE_FRAME`, `VIDEO_FRAME`, `BOARD_POST` or broadcast `NOSTR_CARRIER` relayed, or its ID recorded, before `mayRelay` passes it: **FAIL**. An announce gated on a key pinned before it, rather than on what it proves itself: **FAIL**. Ingress may peek at the duplicate set first (`FloodRouter.seen`, which records nothing), so a copy of an ID already accepted skips the check
 - Anything tracked in `gossip-sync.ts` for serving before its handler accepted it, or served from a store another kind can evict: **FAIL**
 - A relay of a packet addressed to this node or sent under its own ID, or a relay TTL above what `relayDecision` allows: **FAIL**
 - Any UI render path (`src/features/`) that displays a message before signature verification: **FAIL**
@@ -89,7 +89,7 @@ Check for:
 - Static key reuse across sessions (static keys are long-term; ephemeral keys are per-handshake): **FAIL** if ephemeral keys are cached
 - MixHash/MixKey called out of order versus the Noise XX pattern: **FAIL**
 - Prologue data not included in hash if used: **FAIL**
-- A courier seal or open without bitchat-ios's prologue for its version (`sealPrologue`): **FAIL**
+- A courier seal or open without bitchat's prologue for its version (`sealPrologue`): **FAIL**
 - Replay window aging recorded nonces the wrong way (a new highest nonce must shift the LSB-first bitmap left; see `noise-sessions.md`): **FAIL**
 - Inbound handshakes not rate-limited, or a failed msg2/msg3 discarding the pending handshake instead of being read on a clone: **FAIL**
 - Session keys not cleared from memory after session end: **WARN**
@@ -129,7 +129,7 @@ Check for:
 - A token's declared unit trusted without checking it against its keysets, or coins locked to another key stored as balance: **FAIL**
 - A coin marked verified by anything but a swap the mint signed: **FAIL**
 - The recovery phrase shown or read for display before `confirmDeviceOwner` passes (unless the OS reports no lock at all): **FAIL**
-- NIP-60 wallet state not encrypted before Nostr publication: **FAIL**
+- Wallet state or proofs published to Nostr unencrypted: **FAIL**
 
 ### 9. Device Transfer (`src/core/move/`, `src/services/move-*.ts`)
 

@@ -2,18 +2,16 @@
 //
 // When bridging, a peer republishes its public #bluetooth mesh messages to a
 // geohash-cell rendezvous on Nostr, so a separate mesh island subscribed to the
-// same cell sees them. Byte-compatible with bitchat NostrProtocol
-// createBridgeMeshEvent / createBridgePresenceEvent.
+// same cell sees them. Byte-compatible with bitchat's bridge events.
 //
 // A distinct `r` tag (not `g`) keeps bridge traffic out of geohash-channel
 // subscriptions, which filter on `#g`. Messages are kind 20000; presence
 // heartbeats are kind 20001. Both are signed by an unlinkable per-cell identity,
 // so a relay or gateway cannot forge them.
 
-import { sha256 } from "@noble/hashes/sha2.js";
-import { bytesToHex } from "@noble/hashes/utils.js";
 import { finalizeEvent, type Event as NostrEvent } from "nostr-tools";
 import { normalizeNickname } from "../mesh/discovery/nickname";
+import { meshMessageStableID } from "../mesh/wire/message-interaction";
 
 const KIND_BRIDGE_MESSAGE = 20000;
 const KIND_BRIDGE_PRESENCE = 20001;
@@ -21,24 +19,21 @@ const TAG_RENDEZVOUS = "r";
 const TAG_NICKNAME = "n";
 const TAG_MESH = "m";
 
-// Content-derived, cross-device-stable ID for a public mesh message. Every
-// device recomputes the same value from the signed wire fields (sender ID, ms
-// timestamp, trimmed content), so a bridged copy can be matched against the
-// radio copy already on the timeline without a wire ID. Mirrors bitchat
-// MeshMessageIdentity.stableID (SHA-256 hex, first 32 chars).
+// The public mesh message's stable ID (`meshMessageStableID`), which lets a
+// bridged copy be matched against the radio copy already on the timeline
+// without a wire ID. Reactions name the message by the same value.
 export function bridgeStableID(
   senderIDHex: string,
   timestampMs: number,
   content: string,
 ): string {
-  const input = `${senderIDHex.toLowerCase()}|${timestampMs}|${content.trim()}`;
-  return bytesToHex(sha256(new TextEncoder().encode(input))).slice(0, 32);
+  return meshMessageStableID(senderIDHex, timestampMs, content);
 }
 
 // Build + sign a rendezvous copy of a public mesh message. `meshSenderID`/
 // `meshTimestampMs` are the origin coordinates of the radio send; with the
 // content they derive the stable ID receivers dedup on. Omit them for a message
-// with no radio origin (none today, but the codec stays general).
+// with no radio origin.
 export function createBridgeMeshEvent(params: {
   content: string;
   cell: string;

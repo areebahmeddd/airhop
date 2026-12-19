@@ -2,7 +2,7 @@
 // inbox's whole lookback on every subscribe, so without a record that outlives
 // the process each launch opens, files and acknowledges the week again: a
 // burst of DELIVERED acks that tells every sender we are online, and a thread
-// the user deleted reappearing. bitchat-ios keeps the same record
+// the user deleted reappearing. bitchat keeps the same record
 // (NostrProcessedEventStore) for the same reason.
 //
 // Keyed by whatever names one delivery: a gift wrap's event ID, so a sender's

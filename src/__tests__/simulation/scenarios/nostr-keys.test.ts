@@ -15,8 +15,19 @@
 //   NK05  A sealed DM from an npub nobody maps proves its sender, and a phone
 //         holding none of the peer's keys sends under the long-term key and
 //         is handed a batch.
+//   NK06  A plain NIP-17 DM from a Nostr client outside bitchat is filed as
+//         text under its npub with no receipt, a "verify:" probe is not, and
+//         the reply goes back as that client reads it, once: plain NIP-17,
+//         settled when a relay takes it, and a long one sent offline goes
+//         once relays return. A bitchat1: envelope from the same npub turns
+//         the replies back to bitchat's form.
+//   NK07  A DM down a direct link that silently stalls reaches its peer over
+//         Nostr seconds later, and shows once.
+//   NK08  A DM to a peer in range whose handshake never answers waits out
+//         the handshake, then goes over Nostr, and shows once.
+//   NK09  A bitchat favorite notice over Nostr is neither shown nor
+//         acknowledged, while a message beside it gets its receipt.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }
@@ -31,7 +42,18 @@ jest.mock("@bridge/NativeAirhopWiFi", () => {
   return { __esModule: true, default: shim.wifiBridge };
 });
 
+import { base64ToBytes } from "@core/encoding/base64";
+import { PacketType } from "@core/mesh/wire/packet-type";
+import {
+  BITCHAT_ENVELOPE_PREFIX,
+  decodeBitchatEnvelope,
+  encodeBitchatDmEnvelope,
+} from "@core/nostr/bitchat-envelope";
+import { unwrapDm, wrapDm } from "@core/nostr/gift-wrap";
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
+import * as nip17 from "nostr-tools/nip17";
+import * as nip59 from "nostr-tools/nip59";
+import { generateSecretKey, getPublicKey } from "nostr-tools/pure";
 import { SimDevice, type DeviceSpec } from "../harness/device";
 import { noCrashes } from "../harness/invariants";
 import { RadioFabric } from "../harness/radio-fabric";
@@ -555,5 +577,297 @@ test("NK05 a sealed DM proves its sender, and a phone without keys is handed som
   );
 
   s.expectNone("process health", noCrashes([alice, bob]));
+  s.assert();
+});
+
+test("NK06 a plain NIP-17 DM is shown as text, and answered in kind", async () => {
+  const s = (scenario = new Scenario({
+    id: "NK06",
+    title: "plain NIP-17 from another client",
+    seed: 606,
+  }));
+  const relay = new RelayFabric(s.world);
+  const alice = SimDevice.create(s.world, online("alice", 11), relay);
+  s.track(alice);
+  alice.launch();
+  await relayUp(s, relay, alice);
+
+  const stranger = generateSecretKey();
+  const strangerPub = getPublicKey(stranger);
+  const thread = `dm:nostr_${strangerPub}`;
+  const wrapsToStranger = () =>
+    relay
+      .eventsOfKind(1059)
+      .filter((e) => e.tags.some((t) => t[0] === "p" && t[1] === strangerPub));
+  // What the stranger's client shows: plain rumors only, as nostr-tools opens
+  // them, so a bitchat1: wrap never counts.
+  const plainRepliesTo = (text: string) =>
+    wrapsToStranger().filter((e) => {
+      try {
+        return nip59.unwrapEvent(e as never, stranger).content === text;
+      } catch {
+        return false;
+      }
+    }).length;
+  const enveloped = (text: string) =>
+    wrapsToStranger().some((e) => {
+      try {
+        const dm = unwrapDm(e as never, stranger, Number.POSITIVE_INFINITY);
+        return (
+          dm.format === "legacy" &&
+          dm.content.startsWith(BITCHAT_ENVELOPE_PREFIX) &&
+          decodeBitchatEnvelope(dm.content)?.content === text
+        );
+      } catch {
+        return false;
+      }
+    });
+
+  relay.inject(
+    nip17.wrapEvent(stranger, { publicKey: alice.nostrPubkey }, "verify:abc"),
+  );
+  relay.inject(
+    nip17.wrapEvent(
+      stranger,
+      { publicKey: alice.nostrPubkey },
+      "hello from another app",
+    ),
+  );
+  s.check(
+    "the plain DM is filed under the npub",
+    await waitFor(
+      s.world,
+      () => alice.texts(thread).includes("hello from another app"),
+      60_000,
+    ),
+  );
+  await s.world.advance(10_000);
+  s.check(
+    "the verify: probe is not",
+    !alice.texts(thread).some((t) => t.startsWith("verify:")),
+  );
+  s.check(
+    "and no receipt goes back",
+    wrapsToStranger().length === 0,
+    `wraps=${String(wrapsToStranger().length)}`,
+  );
+
+  alice.send(thread, "hi back");
+  s.check(
+    "the reply opens in the stranger's client as plain text",
+    await waitFor(s.world, () => plainRepliesTo("hi back") === 1, 120_000),
+  );
+  s.check(
+    "and settles once a relay takes it",
+    await waitFor(
+      s.world,
+      () =>
+        alice.outboxSize() === 0 &&
+        alice.messages(thread).find((m) => m.text === "hi back")?.status ===
+          "sent",
+      30_000,
+    ),
+  );
+  // Past the daily republish an unanswered bitchat DM gets.
+  await s.world.advance(25 * 60 * 60 * 1000);
+  s.check(
+    "with no second copy",
+    plainRepliesTo("hi back") === 1,
+    `copies=${String(plainRepliesTo("hi back"))}`,
+  );
+
+  // Past the 255 bytes bitchat's envelope carries, as a token with its proofs
+  // runs: the plain form takes it, and one sent offline goes once relays
+  // return.
+  const long = "longer words ".repeat(50);
+  relay.setOffline(alice.id, true);
+  alice.send(thread, long);
+  await s.world.advance(60_000);
+  relay.setOffline(alice.id, false);
+  s.check(
+    "a long reply sent offline goes once relays return",
+    await waitFor(s.world, () => plainRepliesTo(long) === 1, 10 * 60_000),
+  );
+
+  relay.inject(
+    wrapDm(
+      encodeBitchatDmEnvelope(null, null, "from-bitchat", "now on bitchat")!,
+      stranger,
+      alice.nostrPubkey,
+    ).event as never,
+  );
+  await waitFor(
+    s.world,
+    () => alice.texts(thread).includes("now on bitchat"),
+    60_000,
+  );
+  alice.send(thread, "welcome over");
+  s.check(
+    "an envelope from them turns the replies back to bitchat1:",
+    await waitFor(s.world, () => enveloped("welcome over"), 120_000),
+  );
+
+  s.expectNone("process health", noCrashes([alice]));
+  s.assert();
+});
+
+test("NK07 a DM down a stalled direct link goes over Nostr seconds later", async () => {
+  const s = (scenario = new Scenario({
+    id: "NK07",
+    title: "failover from a stalled link",
+    seed: 707,
+  }));
+  const radio = new RadioFabric(s.world);
+  const relay = new RelayFabric(s.world);
+  const alice = SimDevice.create(s.world, online("alice", 11), relay);
+  const bob = SimDevice.create(s.world, online("bob", 22), relay);
+  radio.add(alice);
+  radio.add(bob);
+  s.track(alice, bob);
+  alice.launch();
+  bob.launch();
+  await relayUp(s, relay, alice);
+  await relayUp(s, relay, bob);
+
+  alice.send(`dm:${bob.peerID}`, "hello");
+  await waitFor(
+    s.world,
+    () => bob.texts(`dm:${alice.peerID}`).includes("hello"),
+    60_000,
+  );
+  bob.send(`dm:${alice.peerID}`, "hi");
+  s.check(
+    "they talk in range",
+    await waitFor(
+      s.world,
+      () => alice.texts(`dm:${bob.peerID}`).includes("hi"),
+      60_000,
+    ),
+  );
+  await s.world.advance(5_000);
+
+  // The link stays up, but nothing alice writes arrives.
+  const restore = radio.loseWrites((fromID) => fromID === alice.id);
+  alice.send(`dm:${bob.peerID}`, "are you still there?");
+  s.check(
+    "bob reads it over Nostr within seconds",
+    await waitFor(
+      s.world,
+      () => bob.texts(`dm:${alice.peerID}`).includes("are you still there?"),
+      15_000,
+    ),
+  );
+  restore();
+  await s.world.advance(30_000);
+  s.check(
+    "and once, whichever copy lands later",
+    copiesOf(bob, "are you still there?") === 1,
+    `copies=${String(copiesOf(bob, "are you still there?"))}`,
+  );
+
+  s.expectNone("process health", noCrashes([alice, bob]));
+  s.assert();
+});
+
+test("NK08 a DM whose handshake never answers goes over Nostr after it", async () => {
+  const s = (scenario = new Scenario({
+    id: "NK08",
+    title: "failover from a stalled handshake",
+    seed: 808,
+  }));
+  const radio = new RadioFabric(s.world);
+  const relay = new RelayFabric(s.world);
+  const alice = SimDevice.create(s.world, online("alice", 11), relay);
+  const bob = SimDevice.create(s.world, online("bob", 22), relay);
+  // Announces cross both ways, but none of bob's handshake messages does, so
+  // alice hears him and no session can form.
+  radio.loseWrites(
+    (fromID, data) =>
+      fromID === bob.id &&
+      base64ToBytes(data)[1] === PacketType.NOISE_HANDSHAKE,
+  );
+  radio.add(alice);
+  radio.add(bob);
+  s.track(alice, bob);
+  alice.launch();
+  bob.launch();
+  scanCard(s, alice, bob);
+  scanCard(s, bob, alice);
+  await relayUp(s, relay, alice);
+  await relayUp(s, relay, bob);
+  await s.world.advance(10_000);
+
+  alice.send(`dm:${bob.peerID}`, "can you hear me?");
+  await s.world.advance(20_000);
+  s.check(
+    "the handshake gets its time first",
+    !bob.texts(`dm:${alice.peerID}`).includes("can you hear me?"),
+  );
+  s.check(
+    "then bob reads it over Nostr",
+    await waitFor(
+      s.world,
+      () => bob.texts(`dm:${alice.peerID}`).includes("can you hear me?"),
+      30_000,
+    ),
+  );
+  await s.world.advance(30_000);
+  s.check(
+    "once",
+    copiesOf(bob, "can you hear me?") === 1,
+    `copies=${String(copiesOf(bob, "can you hear me?"))}`,
+  );
+
+  s.expectNone("process health", noCrashes([alice, bob]));
+  s.assert();
+});
+
+test("NK09 a favorite notice over Nostr is neither shown nor acknowledged", async () => {
+  const s = (scenario = new Scenario({
+    id: "NK09",
+    title: "favorite notices stay silent",
+    seed: 909,
+  }));
+  const relay = new RelayFabric(s.world);
+  const alice = SimDevice.create(s.world, online("alice", 11), relay);
+  s.track(alice);
+  alice.launch();
+  await relayUp(s, relay, alice);
+
+  const stranger = generateSecretKey();
+  const strangerPub = getPublicKey(stranger);
+  const thread = `dm:nostr_${strangerPub}`;
+  const wrapsToStranger = () =>
+    relay
+      .eventsOfKind(1059)
+      .filter((e) => e.tags.some((t) => t[0] === "p" && t[1] === strangerPub));
+  const send = (messageID: string, text: string) =>
+    relay.inject(
+      wrapDm(
+        encodeBitchatDmEnvelope(null, null, messageID, text)!,
+        stranger,
+        alice.nostrPubkey,
+      ).event as never,
+    );
+
+  send("fav-1", "[FAVORITED]");
+  await s.world.advance(10_000);
+  s.check(
+    "the notice draws no row and no receipt",
+    alice.texts(thread).length === 0 && wrapsToStranger().length === 0,
+    `rows=${String(alice.texts(thread).length)} wraps=${String(wrapsToStranger().length)}`,
+  );
+
+  send("msg-1", "hello");
+  s.check(
+    "a message beside it is shown and acknowledged",
+    (await waitFor(
+      s.world,
+      () => alice.texts(thread).includes("hello"),
+      60_000,
+    )) && (await waitFor(s.world, () => wrapsToStranger().length > 0, 60_000)),
+  );
+
+  s.expectNone("process health", noCrashes([alice]));
   s.assert();
 });

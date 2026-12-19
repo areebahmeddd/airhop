@@ -76,7 +76,7 @@ export default function LanguageSuggestion() {
               type="button"
               onClick={dismiss}
               aria-label={T("settings.language.dismiss")}
-              className="text-mute hover:bg-inner hover:text-ink flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors duration-150"
+              className="text-mute hover:bg-inner hover:text-ink relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors duration-150 after:absolute after:-inset-2 after:content-['']"
             >
               <X size={14} aria-hidden="true" />
             </button>

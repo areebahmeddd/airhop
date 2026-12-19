@@ -6,7 +6,7 @@
 // days so the same recipient cannot be tracked over time. Those two pull
 // against each other: stability within a day is asserted here, rotation across
 // days against the published vectors in courier-vectors.test.ts.
-import { ed25519, x25519 } from "@noble/curves/ed25519.js";
+import { x25519 } from "@noble/curves/ed25519.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { getStorage } from "@store/mmkv";
 import { noiseXOpen, noiseXSeal } from "../../../crypto/noise-x";
@@ -19,7 +19,7 @@ import {
 } from "../courier-store";
 
 function makeNoiseKeypair() {
-  const priv = ed25519.utils.randomSecretKey();
+  const priv = x25519.utils.randomSecretKey();
   const pub = x25519.getPublicKey(priv);
   return { priv, pub };
 }
@@ -523,7 +523,7 @@ describe("CourierStore duplicate envelopes", () => {
 
   test("never replenishes a budget once the branch has sprayed", () => {
     // Otherwise replaying the depositor's packet resets the budget and
-    // spray-and-wait never terminates. bitchat guards the same case.
+    // spray-and-wait never terminates.
     const store = freshStore();
     const a = makeNoiseKeypair();
     const tag = new Uint8Array(16).fill(0x32);

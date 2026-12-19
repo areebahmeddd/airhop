@@ -1,6 +1,10 @@
 // What a message list does when its content size changes.
 
-import { resolveLandingSettle, resolveThreadScroll } from "../thread-scroll";
+import {
+  firstUnreadIndex,
+  resolveLandingSettle,
+  resolveThreadScroll,
+} from "../thread-scroll";
 
 describe("resolveThreadScroll", () => {
   describe("opening a thread", () => {
@@ -151,5 +155,35 @@ describe("resolveLandingSettle", () => {
     expect(resolveLandingSettle({ distanceFromBottom: -30, tolerance })).toBe(
       "finish",
     );
+  });
+});
+
+describe("firstUnreadIndex", () => {
+  const mine = { isMine: true };
+  const theirs = { isMine: false };
+
+  it("lands on the oldest of the unread messages", () => {
+    expect(firstUnreadIndex([theirs, theirs, theirs, theirs], 3)).toBe(1);
+  });
+
+  it("skips your own messages, which are never unread", () => {
+    // Two unread from them with a reply of yours between: the count is theirs
+    // alone, so the landing is the older of their two.
+    expect(firstUnreadIndex([theirs, theirs, mine, theirs], 2)).toBe(1);
+  });
+
+  it("lands on the oldest left when some unread are not shown", () => {
+    // Blocked or expired rows are counted by the store but not drawn here.
+    expect(firstUnreadIndex([mine, theirs, theirs], 5)).toBe(1);
+  });
+
+  it("leaves a single unread newest message to the ordinary landing", () => {
+    expect(firstUnreadIndex([theirs, mine, theirs], 1)).toBeNull();
+  });
+
+  it("is null with nothing unread", () => {
+    expect(firstUnreadIndex([theirs, theirs], 0)).toBeNull();
+    expect(firstUnreadIndex([], 3)).toBeNull();
+    expect(firstUnreadIndex([mine, mine], 2)).toBeNull();
   });
 });

@@ -62,8 +62,6 @@ export class WifiFabric {
   // Counters a scenario can assert on.
   framesCarried = 0;
   bytesCarried = 0;
-  refusedCrossPlatform = 0;
-  refusedUnpaired = 0;
 
   constructor(private readonly world: World) {
     world.onClose(() => {
@@ -106,7 +104,6 @@ export class WifiFabric {
     const b = this.nodes.get(bID);
     if (a === undefined || b === undefined) return false;
     if (a.platform !== b.platform) {
-      this.refusedCrossPlatform++;
       this.world.say(
         "WIFI_CROSS_PLATFORM",
         `${aID} (${a.platform}) and ${bID} (${b.platform}) cannot see each other`,
@@ -118,7 +115,6 @@ export class WifiFabric {
         a.wifiPairedWith?.has(bID) === true &&
         b.wifiPairedWith?.has(aID) === true;
       if (!paired) {
-        this.refusedUnpaired++;
         this.world.say(
           "WIFI_UNPAIRED",
           `${aID} and ${bID} are not paired, so there is nothing to discover`,

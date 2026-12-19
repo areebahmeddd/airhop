@@ -1,11 +1,10 @@
 // The old phone's transfer screen around the sender: what happens to a
 // transfer when the screen goes away under it, including an erase that lands
-// after, and whether a camera grant made in Settings is noticed without leaving
-// the tab.
+// after; whether a camera grant made in Settings is noticed without leaving the
+// tab; and what a camera that will not start shows.
 
 import { t } from "@i18n";
 import { act, render, screen, userEvent } from "@testing-library/react-native";
-import type React from "react";
 import { AppState, type AppStateStatus } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import TransferOutFlow from "../transfer-out-flow";
@@ -42,6 +41,7 @@ const mockRequestPermission = jest.fn(() =>
   Promise.resolve(mockStoredPermission),
 );
 let mockOnScanned: ((r: { data: string }) => void) | null = null;
+let mockOnMountError: (() => void) | null = null;
 
 jest.mock("expo-camera", () => {
   const { useState } = jest.requireActual<typeof import("react")>("react");
@@ -53,10 +53,13 @@ jest.mock("expo-camera", () => {
     },
     CameraView: ({
       onBarcodeScanned,
+      onMountError,
     }: {
       onBarcodeScanned: (r: { data: string }) => void;
+      onMountError: () => void;
     }) => {
       mockOnScanned = onBarcodeScanned;
+      mockOnMountError = onMountError;
       return null;
     },
   };
@@ -106,20 +109,7 @@ jest.mock("@services/move-marker", () => ({
 
 // Reanimated has no native half under jest, so the sheet is its contents while
 // open, and a handoff runs at once.
-jest.mock("@ui/components/bottom-sheet", () => ({
-  __esModule: true,
-  default: ({
-    visible,
-    children,
-  }: {
-    visible: boolean;
-    children: React.ReactNode;
-  }) => (visible ? children : null),
-  afterSheetsClose: (open: () => void) => {
-    open();
-    return () => {};
-  },
-}));
+jest.mock("@ui/components/bottom-sheet");
 
 const METRICS = {
   frame: { x: 0, y: 0, width: 390, height: 844 },
@@ -134,6 +124,7 @@ beforeEach(() => {
   mockGetPermission.mockClear();
   mockRequestPermission.mockClear();
   mockOnScanned = null;
+  mockOnMountError = null;
   mockSenderChange = null;
   appStateListener = null;
   jest
@@ -305,6 +296,29 @@ describe("a camera grant made in Settings", () => {
     await renderFlow();
     await pressContinue();
     expect(screen.queryByText(t("contacts.verify.camera_off"))).toBeNull();
+    expect(screen.getByText(t("settings.transfer.scan_title"))).toBeTruthy();
+  });
+});
+
+// Granted, but the camera would not start: a black viewfinder would look like a
+// scanner that cannot see.
+describe("a camera that fails to start", () => {
+  it("says so, and Try again mounts it again", async () => {
+    mockStoredPermission = GRANTED;
+    mockHookPermission = GRANTED;
+    await renderFlow();
+    await pressContinue();
+    await act(async () => {
+      mockOnMountError?.();
+    });
+    expect(screen.getByText(t("common.camera_failed"))).toBeTruthy();
+    expect(screen.queryByText(t("settings.transfer.scan_title"))).toBeNull();
+
+    mockOnMountError = null;
+    await userEvent
+      .setup()
+      .press(screen.getByRole("button", { name: t("common.try_again") }));
+    expect(mockOnMountError).not.toBeNull();
     expect(screen.getByText(t("settings.transfer.scan_title"))).toBeTruthy();
   });
 });

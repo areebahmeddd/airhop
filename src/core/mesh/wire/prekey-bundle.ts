@@ -1,7 +1,7 @@
 // One-time prekey bundles (MessageType 0x24).
 //
-// Byte-identical to bitchat PrekeyBundle.swift. A bundle publishes a batch of
-// one-time Curve25519 public prekeys bound to the owner's Noise static key by an
+// Byte-identical to bitchat's. A bundle publishes a batch of one-time
+// Curve25519 public prekeys bound to the owner's Noise static key by an
 // Ed25519 signature over domain-prefixed canonical bytes. Anyone holding the
 // owner's announce-verified signing key can verify a bundle offline, which is
 // what lets a bundle travel while its owner is away; Airhop floods its own to
@@ -14,10 +14,11 @@
 //   0x01 noiseStaticPublicKey (32B)
 //   0x02 prekeys              (N x [id u32-BE || pubkey 32B], 1..8 entries)
 //   0x03 generatedAt         (u64-BE ms; newer replaces older per noise key)
-//   0x04 signature           (64B Ed25519 over signableBytes)
+//   0x04 signature           (64B Ed25519 over prekeyBundleSignableBytes)
 // Unknown TLVs are skipped for forward compatibility.
 
 import { ed25519 } from "@noble/curves/ed25519.js";
+import { concatBytes } from "@noble/hashes/utils.js";
 
 export const PREKEY_KEY_LENGTH = 32;
 export const PREKEY_SIGNATURE_LENGTH = 64;
@@ -71,20 +72,9 @@ function paddedKey(key: Uint8Array): Uint8Array {
   return out;
 }
 
-function concat(parts: Uint8Array[]): Uint8Array {
-  const total = parts.reduce((n, p) => n + p.length, 0);
-  const out = new Uint8Array(total);
-  let off = 0;
-  for (const p of parts) {
-    out.set(p, off);
-    off += p.length;
-  }
-  return out;
-}
-
 // Canonical bytes covered by the Ed25519 signature: domain context, owner key,
 // prekey count, each (id, key) pair, and the generation time. Encoders and
-// verifiers must derive these identically (matches Swift signableBytes()).
+// verifiers must derive these identically (as bitchat derives them).
 export function prekeyBundleSignableBytes(
   fields: Omit<PrekeyBundle, "signature">,
 ): Uint8Array {
@@ -99,7 +89,7 @@ export function prekeyBundleSignableBytes(
     parts.push(paddedKey(prekey.publicKey));
   }
   parts.push(u64be(fields.generatedAt));
-  return concat(parts);
+  return concatBytes(...parts);
 }
 
 export function signPrekeyBundle(
@@ -146,7 +136,7 @@ export function encodePrekeyBundle(bundle: PrekeyBundle): Uint8Array | null {
     entries.push(u32be(prekey.id));
     entries.push(prekey.publicKey);
   }
-  const entriesBytes = concat(entries);
+  const entriesBytes = concatBytes(...entries);
 
   const parts: Uint8Array[] = [];
   const tlv = (type: TLV, value: Uint8Array) => {
@@ -158,7 +148,7 @@ export function encodePrekeyBundle(bundle: PrekeyBundle): Uint8Array | null {
   tlv(TLV.PREKEYS, entriesBytes);
   tlv(TLV.GENERATED_AT, u64be(bundle.generatedAt));
   tlv(TLV.SIGNATURE, bundle.signature);
-  return concat(parts);
+  return concatBytes(...parts);
 }
 
 export function decodePrekeyBundle(data: Uint8Array): PrekeyBundle | null {

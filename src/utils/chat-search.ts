@@ -6,6 +6,10 @@
 // matching, no external dependency: this is what the query actually needs
 // to read as "top hits" instead of a raw chronological dump.
 
+import {
+  hasRemoteMediaMarkerPrefix,
+  parseReaction,
+} from "@core/mesh/wire/message-interaction";
 import { findTokensInText, mayContainToken } from "@core/payments/cashu";
 import { getLanguage, stripIsolates, t } from "@i18n";
 import type { AttachmentType, ChatMessage } from "@store/chat-store";
@@ -13,7 +17,7 @@ import { selectKeysetRefs, useWalletStore } from "@store/wallet-store";
 import { conversationDisplayName } from "./conversation-display-name";
 import { formatTokenSummary } from "./format";
 import { messagePreviewText } from "./message-preview";
-import { messageText } from "./message-text";
+import { messageBody } from "./message-text";
 import { scoreMatch, searchKey } from "./search-text";
 import { isCharacterBoundary, truncateToCodePoints } from "./utf8-budget";
 
@@ -56,6 +60,9 @@ export interface SearchableNotice {
   author: string;
   timestampMs: number;
   isUrgent: boolean;
+  // NIP-40 expiry for a location note, a board post's own for a post. The
+  // stores drop an expired one only when they next touch its cell.
+  expiresAtMs?: number;
 }
 
 export interface NoticeHit {
@@ -181,6 +188,14 @@ function attachmentKindWord(type: AttachmentType): string {
 // Cashu-token messages embed an opaque encoded blob in `text`, so those match
 // the memo / amount summary instead, never the raw token.
 export function searchableMessageText(message: ChatMessage): string {
+  // A reaction is a chip, not a message, so there is no row to land on. A
+  // shared bitchat file's marker holds its key, so only its label is searched.
+  if (message.systemKey === undefined) {
+    if (parseReaction(message.text) !== null) return "";
+    if (hasRemoteMediaMarkerPrefix(message.text)) {
+      return messagePreviewText(message);
+    }
+  }
   if (message.text && mayContainToken(message.text)) {
     const tokens = findTokensInText(
       message.text,
@@ -194,7 +209,7 @@ export function searchableMessageText(message: ChatMessage): string {
   const parts: string[] = [];
   // Resolved, so a system row is searchable by the words currently on screen
   // rather than by whatever language it was written in.
-  const text = messageText(message);
+  const text = messageBody(message);
   if (text) parts.push(text);
   if (message.attachment) {
     if (message.attachment.name) parts.push(message.attachment.name);
@@ -207,7 +222,7 @@ export function searchableMessageText(message: ChatMessage): string {
 //
 // NFC for the reason `mentionsNickname` gives: two keyboards emit the same
 // accented character differently, which Vietnamese and Korean hit hardest.
-// Isolates stripped because a system row is searched through `messageText`, and
+// Isolates stripped because a system row is searched through `messageBody`, and
 // a query never contains them.
 //
 // Both come back together because `buildSnippet` slices by index, so a snippet
@@ -274,15 +289,18 @@ export function searchChats(query: string, channels: string[]): ChatHit[] {
 
 // Search board notices by content, falling back to the author's name (so
 // "sam" finds notices Sam posted). The room `channel` is already resolved on
-// each notice, so a tapped result opens the right board.
+// each notice, so a tapped result opens the right board. A notice expired by
+// `nowMs` is left out, as the board it would open leaves it out.
 export function searchNotices(
   query: string,
   notices: SearchableNotice[],
+  nowMs: number,
 ): NoticeHit[] {
   const q = searchKey(query.trim());
   if (!q) return [];
   const hits: NoticeHit[] = [];
   for (const n of notices) {
+    if (n.expiresAtMs !== undefined && n.expiresAtMs <= nowMs) continue;
     const content = searchable(n.content);
     const contentIndex = content.hay.indexOf(q);
     if (contentIndex !== -1) {

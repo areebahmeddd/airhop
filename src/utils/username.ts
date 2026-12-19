@@ -295,6 +295,10 @@ if (_adjLen !== 128 || _nounLen !== 128) {
 // public key, prefixed to distinguish it from a 16-hex mesh peer ID.
 export const NOSTR_ID_PREFIX = "nostr_";
 
+export function nostrId(pubkeyHex: string): string {
+  return `${NOSTR_ID_PREFIX}${pubkeyHex}`;
+}
+
 export function isNostrId(id: string): boolean {
   return id.startsWith(NOSTR_ID_PREFIX);
 }

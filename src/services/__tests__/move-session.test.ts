@@ -213,10 +213,6 @@ jest.mock("../notification-service", () => ({
 jest.mock("../notification-pipeline", () => ({
   stopNotificationPipeline: jest.fn(),
 }));
-jest.mock("@i18n", () => ({
-  ...jest.requireActual("@i18n"),
-  applyLayoutDirection: jest.fn(),
-}));
 jest.mock("@data/app-info", () => {
   const rigState = globalThis as unknown as {
     __moveSide: string;
@@ -323,13 +319,13 @@ async function rig(
   oldPhone.mmkv.getStorage("chat-store").set(
     "airhop-chat",
     JSON.stringify({
-      state: {
-        messages: { "#treehouse": [{ id: "m1", text: "hello" }] },
-        channelKeys: { "#treehouse": "a2V5" },
-      },
+      state: { channelKeys: { "#treehouse": "a2V5" } },
       version: 0,
     }),
   );
+  oldPhone.mmkv
+    .getStorage("chat-store")
+    .set("messages:#treehouse", JSON.stringify([{ id: "m1", text: "hello" }]));
   oldPhone.mmkv
     .getStorage("contacts-store")
     .set(
@@ -452,6 +448,7 @@ describe("device transfer, end to end", () => {
     expect(r.oldPhone.marker.readMoveMarker()).toBeNull();
     expect(await identityOf(r.oldPhone)).toBe(r.peerID);
     expect(await identityOf(r.newPhone)).toBeNull();
+    expect(r.oldPhone.mesh.destroyMeshService).not.toHaveBeenCalled();
     r.receiver.dispose();
   });
 
@@ -662,10 +659,9 @@ describe("device transfer, end to end", () => {
     expect(await until(() => lastPhase(r.receiverStates) === "done")).toBe(
       true,
     );
-    const chat =
-      r.newPhone.mmkv.getStorage("chat-store").getString("airhop-chat") ?? "";
-    expect(chat).toContain("a2V5");
-    expect(chat).not.toContain("hello");
+    const chat = r.newPhone.mmkv.getStorage("chat-store");
+    expect(chat.getString("airhop-chat")).toContain("a2V5");
+    expect(chat.getAllKeys()).toEqual(["airhop-chat"]);
     r.receiver.dispose();
   });
 });
@@ -804,7 +800,7 @@ describe("device transfer, the words both phones show", () => {
     r.receiver.dispose();
   });
 
-  it("I04 someone who read the code races the real old phone: the new phone installs nothing unless its person confirms", async () => {
+  it("someone who read the code races the real old phone: the new phone installs nothing unless its person confirms", async () => {
     const r = await rig(undefined, false);
     const evilStates: SenderModule.SenderState[] = [];
     r.send({ from: "evil", states: evilStates });

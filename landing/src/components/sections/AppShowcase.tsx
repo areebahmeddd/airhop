@@ -2,7 +2,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import { useTheme } from "@/hooks/useTheme";
 import { useT, type TranslationKey } from "@/i18n";
 import { motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 
 const SCREENS: {
   base: string;
@@ -42,6 +42,18 @@ const SCREENS: {
   },
 ];
 
+const STACK_DEPTH = 2;
+
+function cardStyle(depth: number, index: number): CSSProperties {
+  if (depth < 0) return { zIndex: index, opacity: 0, transform: "translateY(1.5rem)" };
+  const step = Math.min(depth, STACK_DEPTH);
+  return {
+    zIndex: index,
+    opacity: depth > STACK_DEPTH ? 0 : 1 - 0.25 * step,
+    transform: `translateY(${-0.75 * step}rem) scale(${1 - 0.06 * step})`,
+  };
+}
+
 export default function AppShowcase() {
   const T = useT();
   const [active, setActive] = useState(0);
@@ -51,7 +63,12 @@ export default function AppShowcase() {
 
   function select(index: number) {
     setActive(index);
-    setLoaded((prev) => (prev.includes(index) ? prev : [...prev, index]));
+    setLoaded((prev) => {
+      const stack = Array.from({ length: STACK_DEPTH + 1 }, (_, d) => index - d).filter(
+        (i) => i >= 0 && !prev.includes(i),
+      );
+      return stack.length ? [...prev, ...stack] : prev;
+    });
   }
 
   return (
@@ -63,8 +80,49 @@ export default function AppShowcase() {
           sub={T("home.showcase.sub")}
         />
 
-        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div className="flex flex-col gap-2 lg:col-span-5">
+        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:hidden">
+            <div className="no-scrollbar border-line flex overflow-x-auto border-b">
+              {SCREENS.map((screen, i) => (
+                <button
+                  key={screen.base}
+                  type="button"
+                  aria-pressed={i === active}
+                  onClick={(e) => {
+                    select(i);
+                    e.currentTarget.scrollIntoView({
+                      block: "nearest",
+                      inline: "nearest",
+                      behavior: reduceMotion ? "auto" : "smooth",
+                    });
+                  }}
+                  className={`label relative flex min-h-11 shrink-0 grow items-center justify-center px-2 text-[10px] font-semibold tracking-widest transition-colors duration-150 ${
+                    i === active ? "text-ink" : "text-secondary hover:text-ink active:opacity-80"
+                  }`}
+                >
+                  {T(screen.titleKey)}
+                  {i === active ? (
+                    <motion.span
+                      layoutId="showcase-tab"
+                      aria-hidden="true"
+                      className="bg-ink absolute inset-x-2 -bottom-px h-0.5 rounded-full"
+                      transition={
+                        reduceMotion ? { duration: 0 } : { duration: 0.25, ease: "easeOut" }
+                      }
+                    />
+                  ) : null}
+                </button>
+              ))}
+            </div>
+            <p
+              aria-live="polite"
+              className="text-secondary mx-auto mt-4 min-h-[2lh] max-w-sm text-center text-sm leading-snug"
+            >
+              {T(SCREENS[active].captionKey)}
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2 max-lg:hidden lg:col-span-5">
             {SCREENS.map((screen, i) => (
               <button
                 key={screen.base}
@@ -103,26 +161,29 @@ export default function AppShowcase() {
             className="lg:col-span-7"
           >
             <div
-              className="border-line bg-card-subtle relative mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border"
+              className="relative mx-auto mt-6 w-full max-w-[360px]"
               style={{ aspectRatio: "1290 / 2000" }}
             >
-              {SCREENS.map((screen, i) =>
-                loaded.includes(i) ? (
-                  <img
-                    key={screen.base}
-                    src={`/screens/${screen.base}-${theme}.png`}
-                    alt={i === active ? T(screen.altKey) : ""}
-                    width={1290}
-                    height={2796}
-                    loading="lazy"
-                    decoding="async"
-                    aria-hidden={i === active ? undefined : true}
-                    className={`absolute inset-x-0 bottom-0 w-full transition-opacity duration-300 ease-out ${
-                      i === active ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
-                ) : null,
-              )}
+              {SCREENS.map((screen, i) => (
+                <div
+                  key={screen.base}
+                  aria-hidden={i === active ? undefined : true}
+                  className="border-line bg-card-subtle absolute inset-0 origin-top overflow-hidden rounded-2xl border transition-[transform,opacity] duration-300 ease-out"
+                  style={cardStyle(active - i, i)}
+                >
+                  {loaded.includes(i) ? (
+                    <img
+                      src={`/screens/${screen.base}-${theme}.png`}
+                      alt={i === active ? T(screen.altKey) : ""}
+                      width={1290}
+                      height={2796}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-x-0 bottom-0 w-full"
+                    />
+                  ) : null}
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>

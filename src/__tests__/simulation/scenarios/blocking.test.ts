@@ -6,7 +6,6 @@
 // Each case sends a control message first, so a pass cannot mean "nothing
 // arrives over Nostr at all".
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }
@@ -76,8 +75,8 @@ function block(device: SimDevice, peerID: string): void {
   (device.mesh as unknown as { forgetPeer: (p: string) => void }).forgetPeer(
     peerID,
   );
-  call("contactsStore", "removeContact", peerID);
-  call("chatStore", "removeChannel", `dm:${peerID}`);
+  // The thread and contact stay, set aside for an unblock to bring back.
+  call("chatStore", "markChannelRead", `dm:${peerID}`);
 }
 
 function heardAnywhere(device: SimDevice, text: string): boolean {
@@ -303,6 +302,15 @@ test("BL04 couriered mail from a blocked peer still spends its one-time key", as
   );
   // Long enough for every announce and prekey bundle to land.
   await s.world.advance(10_000);
+  // A bundle is sealed to only once its owner has proven their key in a
+  // session, as it is for anyone alice has talked to.
+  alice.sendDm(bob.peerID, "before the block");
+  const talked = await waitForCoarse(
+    s.world,
+    () => bob.texts(`dm:${alice.peerID}`).includes("before the block"),
+    30_000,
+  );
+  s.check("alice and bob have talked", talked, "precondition");
 
   block(bob, alice.peerID);
   radio.setTopology([["alice", "carrier"]]);
@@ -449,9 +457,9 @@ test("BL05 blocking a contact also blocks the location pseudonym folded into the
     !heardAnywhere(alice, "it's me again"),
   );
   s.check(
-    "and no thread opens for them",
-    !alice.channels().includes(`dm:${bob.peerID}`),
-    `channels=${alice.channels().join(",")}`,
+    "and their set-aside thread gains nothing unread",
+    alice.unread(`dm:${bob.peerID}`) === 0,
+    `unread=${alice.unread(`dm:${bob.peerID}`)}`,
   );
 
   s.expectNone("process health", noCrashes(cast));
@@ -596,5 +604,141 @@ test("BL07 unblocking a contact blocked from a room hears them on Nostr in their
   );
 
   s.expectNone("process health", noCrashes(cast));
+  s.assert(true);
+});
+
+// The thread menu blocks a Nostr-only sender without forgetPeer, which is a
+// mesh teardown. What is queued for them must not go out anyway.
+test("BL08 blocking a Nostr-only sender drops the mail queued for them", async () => {
+  const s = (scenario = new Scenario({
+    id: "BL08",
+    title: "a block from the thread drops queued mail",
+    seed: 818,
+  }));
+  const relay = new RelayFabric(s.world);
+  const alice = SimDevice.create(s.world, online("alice", 11), relay);
+  s.track(alice);
+  alice.launch();
+  await waitForCoarse(
+    s.world,
+    () => relay.connectionCount("alice") > 0,
+    30_000,
+  );
+
+  const blocked = ed25519.utils.randomSecretKey();
+  const kept = ed25519.utils.randomSecretKey();
+  const blockedHex = deriveGeohashIdentity(
+    deriveGeohashSeed(blocked),
+    CELL,
+  ).pubKeyHex;
+  const keptHex = deriveGeohashIdentity(
+    deriveGeohashSeed(kept),
+    CELL,
+  ).pubKeyHex;
+  const outbox = () =>
+    alice.store("outboxStore").getState() as unknown as {
+      enqueue: (msg: Record<string, unknown>) => unknown;
+      pending: { id: string }[];
+    };
+  for (const [id, hex] of [
+    ["bl08-blocked", blockedHex],
+    ["bl08-kept", keptHex],
+  ]) {
+    outbox().enqueue({
+      id,
+      recipientPeerID: `nostr_${hex}`,
+      channel: `dm:nostr_${hex}`,
+      text: "queued",
+      createdAtMs: Date.now(),
+    });
+  }
+  (alice.store("blockedStore").getState().blockPeer as (id: string) => void)(
+    `nostr_${blockedHex}`,
+  );
+
+  const ids = outbox().pending.map((m) => m.id);
+  s.check("the blocked sender's mail is gone", !ids.includes("bl08-blocked"));
+  s.check("anyone else's is still queued", ids.includes("bl08-kept"));
+
+  s.expectNone("process health", noCrashes([alice]));
+  s.assert(true);
+});
+
+test("BL09 blocking a peer also blocks the Nostr key a shared group's roster carries for them", async () => {
+  const s = (scenario = new Scenario({
+    id: "BL09",
+    title: "a block covers the roster key that routes to no mapping",
+    seed: 819,
+  }));
+  const relay = new RelayFabric(s.world);
+  const alice = SimDevice.create(s.world, online("alice", 11), relay);
+  const bob = SimDevice.create(s.world, online("bob", 22), relay);
+  s.track(alice, bob);
+  alice.launch();
+  await waitForCoarse(
+    s.world,
+    () => relay.connectionCount("alice") > 0,
+    30_000,
+  );
+
+  // A group both are in, whose roster names a key for bob that alice has
+  // never seen route to him. A peer ID is the fingerprint's first 16 hex.
+  const roster = deriveGeohashIdentity(
+    deriveGeohashSeed(ed25519.utils.randomSecretKey()),
+    CELL,
+  );
+  alice.store("groupStore").setState({
+    groups: [
+      {
+        groupID: "ab".repeat(16),
+        name: "crew",
+        epoch: 1,
+        members: [
+          {
+            fingerprint: bob.peerID.padEnd(64, "0"),
+            signingKey: "00".repeat(32),
+            nickname: "bob",
+            nostrPubkey: roster.pubKeyHex,
+          },
+        ],
+        creatorFingerprint: bob.peerID.padEnd(64, "0"),
+        key: "00".repeat(32),
+      },
+    ],
+  });
+  const write = (id: string, text: string): void => {
+    const envelope = encodeBitchatDmEnvelope(null, null, id, text);
+    relay.inject(
+      wrapDm(envelope ?? "", roster.privKey, alice.nostrPubkey).event,
+    );
+  };
+
+  write("bl09-control", "from the roster key");
+  s.check(
+    "the control message from that key opens a thread",
+    await waitForCoarse(
+      s.world,
+      () => heardAnywhere(alice, "from the roster key"),
+      30_000,
+    ),
+  );
+
+  block(alice, bob.peerID);
+  s.check(
+    "the roster key is blocked with them",
+    (
+      alice.store("blockedStore").getState() as unknown as {
+        isBlocked: (key: string) => boolean;
+      }
+    ).isBlocked(`nostr_${roster.pubKeyHex}`),
+  );
+  write("bl09-blocked", "still me");
+  await s.world.advance(20_000);
+  s.check(
+    "nothing from the roster key lands anywhere",
+    !heardAnywhere(alice, "still me"),
+  );
+
+  s.expectNone("process health", noCrashes([alice, bob]));
   s.assert(true);
 });

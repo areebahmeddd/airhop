@@ -4,7 +4,6 @@
 // "the app survives": it is "the app refuses, and tells the user nothing false
 // while refusing".
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
   (
@@ -707,7 +706,7 @@ test("C02 the strict signature rule still lets genuine traffic through", async (
   );
 
   // Signed and within the decode cap, but past a v1 frame's 65,535 bytes: no
-  // client composes one, so it is shown to nobody, as bitchat-ios drops it.
+  // client composes one, so it is shown to nobody, as bitchat drops it.
   const oversized = "x".repeat(0x10000);
   inject(
     s,
@@ -1186,7 +1185,7 @@ test("C13 a forged msg2 does not cost the genuine handshake", async () => {
 test("C13b a forged msg1 under a peer's ID displaces its live attempt, and the DM recovers", async () => {
   // The case a clone cannot cover. A msg1 is how a peer that restarted opens a
   // new handshake, so a fresh one replaces a responder attempt in flight, and
-  // its claimed sender is unauthenticated. bitchat-ios yields the same way. The
+  // its claimed sender is unauthenticated. bitchat yields the same way. The
   // accepted cost is one handshake round: the message is delayed, not lost.
   const s = (scenario = new Scenario({
     id: "C13b",

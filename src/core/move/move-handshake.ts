@@ -6,6 +6,7 @@
 // prologue, so a party that never read the code fails at message 2. Any failure
 // throws and the caller drops the connection.
 
+import { equalBytes } from "@noble/curves/utils.js";
 import { concatBytes } from "@noble/hashes/utils.js";
 import { NoiseHandshake, type NoiseSession } from "../crypto/noise-xx";
 
@@ -13,13 +14,6 @@ const PROLOGUE_LABEL = new TextEncoder().encode("airhop-move-v1");
 
 function prologueFor(token: Uint8Array): Uint8Array {
   return concatBytes(PROLOGUE_LABEL, token);
-}
-
-function sameKey(a: Uint8Array, b: Uint8Array): boolean {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
-  return diff === 0;
 }
 
 export interface HandshakeStep {
@@ -71,7 +65,7 @@ export class MoveHandshake {
       // Thrown before the caller sends message 3, which carries our static key.
       if (
         this.expectedRemote === null ||
-        !sameKey(session.remoteStaticPubKey, this.expectedRemote)
+        !equalBytes(session.remoteStaticPubKey, this.expectedRemote)
       ) {
         throw new Error("move-handshake: not the phone that was scanned");
       }

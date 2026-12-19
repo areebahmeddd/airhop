@@ -8,23 +8,45 @@
 // swallowed once here rather than at each call site.
 //
 // Not wired to reduced-motion. That setting is about animation, and haptics are
-// what the app falls back to when motion is off (see radar-view). Android
-// applies the system haptics setting below this layer; iOS exposes no equivalent
-// to read.
+// what the app falls back to when motion is off (see radar-view).
+//
+// On Android, feedback that answers a finger goes through the view's haptic
+// constants rather than the vibration patterns expo plays for the iOS styles:
+// the device tunes them, and the system's touch feedback switch silences them,
+// which a plain vibration ignores. Feedback that answers an event instead (money
+// settling, a message arriving, a ring) stays a vibration, so turning touch
+// feedback off never mutes news. Every constant used exists from API 30, below
+// the app's minimum.
 
 import * as Haptics from "expo-haptics";
+import { Platform } from "react-native";
+
+const { AndroidHaptics } = Haptics;
+
+function touch(
+  android: Haptics.AndroidHaptics,
+  ios: () => Promise<void>,
+): void {
+  const done =
+    Platform.OS === "android"
+      ? Haptics.performAndroidHapticsAsync(android)
+      : ios();
+  void done.catch(() => {});
+}
 
 // A silent action landed. Copying is the case that matters: the only visual
 // confirmation is a glyph under the thumb that just covered it.
 export function acknowledged(): void {
-  void Haptics.selectionAsync().catch(() => {});
+  touch(AndroidHaptics.Confirm, () => Haptics.selectionAsync());
 }
 
 // A press-and-hold crossed its threshold. The only gesture with no visible
 // progress, so the tick is what confirms the hold is working: a long-press
 // opening a menu, or a held voice or video note starting or locking.
 export function held(): void {
-  void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+  touch(AndroidHaptics.Long_Press, () =>
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium),
+  );
 }
 
 // An operation completed while the user may not be watching the screen: a scan,
@@ -48,16 +70,16 @@ export function arrived(): void {
 // it. Selection-style because neither outcome is destructive, unlike `armed`.
 // Entering the zone only, so a drag settling near the line does not chatter.
 export function crossedThreshold(): void {
-  void Haptics.selectionAsync().catch(() => {});
+  touch(AndroidHaptics.Context_Click, () => Haptics.selectionAsync());
 }
 
 // A finger moved the globe picker onto a new cell. The cell is chosen by what
 // sits under the crosshair, not by where the finger is, so the tick is what
 // says the selection changed while the eyes are on the land. Only under a
 // finger: a flight or a fling crosses dozens of cells and would buzz
-// throughout.
+// throughout. Android's lightest tick, the one it gives a dial's every step.
 export function stepped(): void {
-  void Haptics.selectionAsync().catch(() => {});
+  touch(AndroidHaptics.Clock_Tick, () => Haptics.selectionAsync());
 }
 
 // A drag ran into a stop it cannot pass: a trimmer handle at the shortest or
@@ -66,7 +88,7 @@ export function stepped(): void {
 // says the stop is deliberate. Entering the stop only, so a finger pressing
 // against it does not chatter.
 export function reachedLimit(): void {
-  void Haptics.selectionAsync().catch(() => {});
+  touch(AndroidHaptics.Context_Click, () => Haptics.selectionAsync());
 }
 
 // A hold crossed into "let go now and this is thrown away": sliding a
@@ -74,13 +96,17 @@ export function reachedLimit(): void {
 // `crossedThreshold` uses, because push-to-talk is used without looking and the
 // destructive threshold has to be tellable apart by feel.
 export function armed(): void {
-  void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Rigid).catch(() => {});
+  touch(AndroidHaptics.Reject, () =>
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Rigid),
+  );
 }
 
 // A hold ended, or backed out of an armed threshold. The light counterpart to
 // `held`, closing the pair a press-and-hold opens.
 export function released(): void {
-  void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+  touch(AndroidHaptics.Gesture_End, () =>
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light),
+  );
 }
 
 // Something irreversible happened with no dialog in front of it. The panic

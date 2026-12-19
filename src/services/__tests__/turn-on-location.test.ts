@@ -10,7 +10,6 @@ const mockRequest = jest.fn<Promise<boolean>, []>();
 const mockShowBlockedAlert = jest.fn();
 const mockMesh = {
   refreshGeoChannels: jest.fn(),
-  retryRadios: jest.fn(),
 };
 
 jest.mock("../location-service", () => ({
@@ -36,7 +35,6 @@ describe("turnOnLocation", () => {
     expect(mockRequest).toHaveBeenCalledTimes(1);
     expect(useMeshStateStore.getState().locationGranted).toBe(true);
     expect(mockMesh.refreshGeoChannels).toHaveBeenCalledTimes(1);
-    expect(mockMesh.retryRadios).toHaveBeenCalledTimes(1);
     expect(mockShowBlockedAlert).not.toHaveBeenCalled();
   });
 

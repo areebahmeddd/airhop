@@ -4,12 +4,12 @@
 //
 // Same contract: both ends derive it from fields already on the wire, the
 // sender keys its bubble by it, and the receiver keys its row by it and answers
-// a sealed file with a Noise DELIVERED naming it. bitchat-ios ignores a
-// DELIVERED for an ID it does not hold, so a bitchat peer simply never confirms.
+// a sealed file with a Noise DELIVERED naming it. bitchat ignores a
+// DELIVERED for an ID it does not hold, so a bitchat peer never confirms.
 //
 // Its own domain string, so it can never collide with a bitchat media ID, and
 // only Airhop's own UUID-shaped names. bitchat names a clip `clip_<8 hex>`:
-// keyed on 32 bits, two distinct bitchat clips could share an ID and the second
+// keyed on 32 bits, two distinct clips could share an ID and the second
 // would be dropped as a repeat. A receiver's renamed repeat (`note_x (1).mp4`)
 // gets no ID either, since its name is not what the sender hashed.
 

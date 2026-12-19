@@ -45,6 +45,24 @@ describe("parseAirhopLink: peers", () => {
   });
 });
 
+// Copied out of right-to-left text, a link often carries a direction mark or
+// an isolate at either end.
+describe("parseAirhopLink: direction formatting", () => {
+  it("ignores marks and isolates around and inside a link", () => {
+    expect(
+      parseAirhopLink("\u200Fairhop://channel/secret?k=AbC-_123\u200E"),
+    ).toEqual({
+      kind: "channel",
+      channel: "#secret",
+      key: "AbC-_123",
+      overNostr: false,
+    });
+    expect(
+      parseAirhopLink("\u2067airhop://peer/0123456789abcdef\u2069"),
+    ).toEqual({ kind: "peer", peerID: "0123456789abcdef" });
+  });
+});
+
 describe("parseAirhopLink: private channel key + reach", () => {
   it("extracts the key from ?k=", () => {
     expect(parseAirhopLink("airhop://channel/secret?k=AbC-_123")).toEqual({

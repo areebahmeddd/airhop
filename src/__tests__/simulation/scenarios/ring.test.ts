@@ -2,7 +2,6 @@
 // grant is made after the first message throughout, since that is the order
 // people use, and the proof that lights the button must follow it.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }

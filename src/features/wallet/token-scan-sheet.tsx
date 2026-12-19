@@ -18,6 +18,7 @@ import BottomSheet from "@ui/components/bottom-sheet";
 import ChoiceList from "@ui/components/choice-list";
 import {
   BUTTON_HEIGHT,
+  CameraChrome,
   FontSize,
   FontWeight,
   HIT_SLOP,
@@ -192,7 +193,7 @@ export default function TokenScanSheet({
                 accessibilityRole="button"
                 accessibilityLabel={T("wallet.scan.close")}
               >
-                <Feather name="x" size={20} color="#FFFFFF" />
+                <Feather name="x" size={20} color={CameraChrome.foreground} />
               </Pressable>
             </View>
             <View style={styles.reticle} />
@@ -290,21 +291,21 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       borderRadius: Radius.full,
       alignItems: "center",
       justifyContent: "center",
-      backgroundColor: "rgba(0,0,0,0.45)",
+      backgroundColor: CameraChrome.scrim,
     },
     // Dims: it sits on the live camera, where a fill change would not show.
     cameraIconBtnPressed: {
       opacity: PRESSED_OPACITY,
     },
     reticle: {
-      width: 240,
-      height: 240,
+      width: CameraChrome.frameSize,
+      height: CameraChrome.frameSize,
       borderRadius: Radius.xl,
       borderWidth: 2,
-      borderColor: "rgba(255,255,255,0.85)",
+      borderColor: CameraChrome.foreground,
     },
     cameraMiss: {
-      color: "#FFFFFF",
+      color: CameraChrome.foreground,
       fontSize: FontSize.sm,
       fontWeight: FontWeight.semibold,
       textAlign: "center",
@@ -313,7 +314,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       lineHeight: LineHeight.sm,
     },
     cameraHint: {
-      color: "#FFFFFF",
+      color: CameraChrome.foreground,
       fontSize: FontSize.sm,
       textAlign: "center",
       paddingHorizontal: Spacing.xl,

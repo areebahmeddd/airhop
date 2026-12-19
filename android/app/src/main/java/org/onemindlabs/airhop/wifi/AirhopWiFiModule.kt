@@ -203,10 +203,6 @@ private const val PEER_STALE_MS = 5 * 60_000L
 
 private const val LOG_CAPACITY = 300
 
-// The peer's address is a link-local IPv6 in WifiAwareNetworkInfo, which is
-// API 29; below it there is no data path and AirhopWiFiPackage registers
-// nothing.
-@RequiresApi(Build.VERSION_CODES.Q)
 class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
     ReactContextBaseJavaModule(reactContext) {
 
@@ -784,7 +780,6 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
     // Zero free publish, subscribe or data-path slots is the one hardware
     // answer to "attached and nothing ever connects".
     private fun appendResources(out: StringBuilder) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
         val resources =
             runCatching { awareManager()?.availableAwareResources }.getOrNull() ?: return
         out.append("Available: ")
@@ -981,7 +976,6 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
                         }
                     }
 
-                    // API 31; never invoked below it.
                     override fun onServiceLost(peerHandle: PeerHandle, reason: Int) {
                         onState {
                             if (generation != discoveryGeneration.get()) return@onState

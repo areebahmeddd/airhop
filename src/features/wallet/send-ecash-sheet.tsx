@@ -1,5 +1,5 @@
-// The sheet for paying a person, shared by the DM thread and the contact info
-// sheet so there is one amount field and one account of what Send did: copies
+// The sheet for paying a person, shared by the DM thread, the contact info
+// sheet and the Mesh tab so there is one amount field and one account of what Send did: copies
 // would drift on what happens to the user's money. It picks no rail.
 // `payPerson` chooses from who the recipient is and what is reachable, and
 // returns the rail used and whether the payment can still be reclaimed; this

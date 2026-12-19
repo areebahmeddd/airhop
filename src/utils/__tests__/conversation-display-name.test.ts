@@ -5,6 +5,7 @@
 // there is no icon, so it keeps it. Getting either wrong shows a raw store key
 // (`geohash:tdr1k`, `group:9f2a`) to the user.
 import { hexToBytes } from "@noble/hashes/utils.js";
+import { useContactsStore } from "@store/contacts-store";
 import { useGroupStore } from "@store/group-store";
 import {
   channelLabel,
@@ -40,6 +41,20 @@ describe("conversationDisplayName", () => {
     expect(conversationDisplayName(`dm:${peerID}`)).toBe(
       peerIDToUsername(peerID),
     );
+  });
+
+  // The DM list shows the contact's name, so search has to find it by that.
+  it("resolves a DM with a contact to the contact's name", () => {
+    const peerID = "fedcba9876543210";
+    useContactsStore.getState().addContact({
+      peerID,
+      noisePubKeyHex: "aa".repeat(32),
+      signingPubKeyHex: "bb".repeat(32),
+      nickname: "Alice",
+      addedAtMs: 1_700_000_000_000,
+      source: "qr",
+    });
+    expect(conversationDisplayName(`dm:${peerID}`)).toBe("Alice");
   });
 
   // The icon beside the row already says "channel", so a second # reads as a typo.

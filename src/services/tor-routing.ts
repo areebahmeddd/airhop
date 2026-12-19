@@ -30,7 +30,6 @@ import NativeAirhopTor, {
   type Spec as TorModule,
   type TorStatus,
 } from "@bridge/NativeAirhopTor";
-import { setTorTeardown } from "@core/nostr/tor-teardown-handle";
 import { OBFS4_BRIDGE_LINES, SNOWFLAKE_BRIDGE_LINES } from "@data/bridges";
 import {
   useMeshStateStore,
@@ -41,6 +40,7 @@ import { useWebSocketImplementation } from "nostr-tools/pool";
 import { Platform } from "react-native";
 import { getMeshService } from "./mesh-service";
 import { RelayWebSocket, setRelaySocketRoute } from "./relay-websocket";
+import { setTorTeardown } from "./tor-teardown-handle";
 
 export interface TorRoutingResult {
   ok: boolean;

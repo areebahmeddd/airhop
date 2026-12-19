@@ -7,7 +7,8 @@
 // Which link a direct packet takes is decided inside `unicast`, beside the link
 // maps, so there is no Wi-Fi tier here to consult the transport a second time.
 
-import { hexToBytes } from "@noble/hashes/utils.js";
+import { equalBytes } from "@noble/curves/utils.js";
+import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import { type NoiseSession } from "../crypto/noise-xx";
 import { ANNOUNCE_CONNECTED_MAX_MS } from "../mesh/discovery/announce-manager";
 import { originTtl } from "../mesh/routing/origin-ttl";
@@ -27,14 +28,14 @@ import {
   type Packet,
 } from "../mesh/wire/packet-codec";
 
-// Timeout for a peer directly connected over BLE (no ANNOUNCE heard within this
-// window means the radio link is gone). A backstop only: a real drop fires
-// linkDisconnected, which calls markIndirect.
+// Timeout for a peer marked direct whose link is no longer held: a backstop for
+// a binding that went without markIndirect. A peer on a held link needs no
+// window at all (see `live`).
 //
 // Derived rather than a literal, because ANNOUNCE is the only thing that
 // refreshes lastSeenMs: a window narrower than one announce interval expires
 // peers that are still there. Close to bitchat's 45-60 s reachability
-// retention (TransportConfig.bleReachabilityRetention*Seconds).
+// retention.
 const DIRECT_PEER_TTL_MS = ANNOUNCE_CONNECTED_MAX_MS * 1.5;
 
 // Timeout for mesh peers learned via relayed ANNOUNCEs (not directly connected).
@@ -50,8 +51,9 @@ export interface PeerEntry {
   signingPubKey: Uint8Array; // 32-byte Ed25519
   nickname: string;
   lastSeenMs: number;
-  // Whether this peer is directly connected over BLE (link event received).
-  // Direct peers use the shorter DIRECT_PEER_TTL_MS; mesh peers use 60s.
+  // Whether this peer's announce arrived over a link we hold, until that link
+  // drops. Never evicted for the cap. Reachability asks the link registry
+  // itself (`holdsLink`), which this flag can trail.
   isDirect: boolean;
   // Nostr public key (secp256k1 hex) this peer named inside a Noise session
   // (NoisePayloadType.NOSTR_KEY) or that a contact card carried, if any.
@@ -82,8 +84,8 @@ export interface PeerEntry {
   session?: NoiseSession;
 }
 
-// Capability bits (bitchat PeerCapabilities). Kept here so registry queries need
-// not import announce-manager.
+// Capability bits, bitchat's. Kept here so registry queries need not import
+// announce-manager.
 const CAPABILITY_GATEWAY = 1 << 2;
 const CAPABILITY_BRIDGE = 1 << 7;
 
@@ -103,15 +105,17 @@ const CAPABILITY_BRIDGE = 1 << 7;
 // state the same way.
 const MAX_TRACKED_PEERS = 200;
 
-function sameKey(a: Uint8Array, b: Uint8Array): boolean {
-  if (a.length !== b.length) return false;
-  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
-  return true;
-}
-
 // Live map of recently seen peers (keyed by peerID hex string).
 export class PeerRegistry {
   private readonly peers = new Map<string, PeerEntry>();
+
+  // `holdsLink` answers whether a link bound to this peer is open now, on any
+  // transport. A peer on one is reachable however long ago it announced, as a
+  // connected peer is in bitchat: a phone in the background announces far
+  // less often than any window here.
+  constructor(
+    private readonly holdsLink: (peerID: string) => boolean = () => false,
+  ) {}
 
   // `trusted` marks an out-of-band identity the user established in person (a
   // scanned QR contact card), which outranks anything learned over the air and
@@ -140,10 +144,10 @@ export class PeerRegistry {
     // announce come from the same unverified source, so accepting any of it
     // would still let an attacker rewrite how that peer is presented.
     //
-    // Mirrors bitchat BLEAnnounceTrustPolicy .signingKeyMismatch / .keyMismatch.
+    // bitchat refuses a conflicting announce the same way.
     if (existing !== undefined && entry.trusted !== true) {
-      if (!sameKey(existing.signingPubKey, entry.signingPubKey)) return;
-      if (!sameKey(existing.noisePubKey, entry.noisePubKey)) return;
+      if (!equalBytes(existing.signingPubKey, entry.signingPubKey)) return;
+      if (!equalBytes(existing.noisePubKey, entry.noisePubKey)) return;
     }
 
     // `trusted` is a caller-supplied hint about the source, not peer state, so
@@ -195,7 +199,7 @@ export class PeerRegistry {
     if (e === undefined) return true;
     if (
       e.signingKeyAuthenticated === true &&
-      !sameKey(e.signingPubKey, signingPubKey)
+      !equalBytes(e.signingPubKey, signingPubKey)
     ) {
       return false;
     }
@@ -306,9 +310,15 @@ export class PeerRegistry {
   get(peerID: string): PeerEntry | undefined {
     const e = this.peers.get(peerID);
     if (!e) return undefined;
+    return this.live(e, Date.now()) ? e : undefined;
+  }
+
+  // Held on a link now, or heard within its window. The one rule every
+  // reachability question here reads.
+  private live(e: PeerEntry, now: number): boolean {
+    if (this.holdsLink(e.peerID)) return true;
     const ttl = e.isDirect ? DIRECT_PEER_TTL_MS : PEER_REACHABLE_TTL_MS;
-    if (Date.now() - e.lastSeenMs > ttl) return undefined;
-    return e;
+    return now - e.lastSeenMs <= ttl;
   }
 
   isReachable(peerID: string): boolean {
@@ -364,10 +374,7 @@ export class PeerRegistry {
 
   reachablePeers(): PeerEntry[] {
     const now = Date.now();
-    return [...this.peers.values()].filter((e) => {
-      const ttl = e.isDirect ? DIRECT_PEER_TTL_MS : PEER_REACHABLE_TTL_MS;
-      return now - e.lastSeenMs <= ttl;
-    });
+    return [...this.peers.values()].filter((e) => this.live(e, now));
   }
 
   // A reachable peer advertising the gateway capability, if any. Used to pick an
@@ -407,8 +414,7 @@ export class PeerRegistry {
   evictStale(): void {
     const now = Date.now();
     for (const [id, e] of this.peers) {
-      const ttl = e.isDirect ? DIRECT_PEER_TTL_MS : PEER_REACHABLE_TTL_MS;
-      if (now - e.lastSeenMs > ttl) this.peers.delete(id);
+      if (!this.live(e, now)) this.peers.delete(id);
     }
   }
 
@@ -437,22 +443,21 @@ export const MESH_PUBLIC_CHANNEL = "#bluetooth";
 // payload. No marker byte, no heuristic: 0x02 is bare text, 0x51 is framed.
 //
 //   0x02  the mesh room. Payload is the message text as UTF-8 and nothing
-//         else, matching bitchat (BLEService.sendMessage,
-//         BLEPublicMessageHandler). bitchat renders the whole payload, so
-//         anything wrapped around the text is displayed as part of it.
+//         else: bitchat renders the whole payload, so anything wrapped around
+//         the text is displayed as part of it.
 //   0x51  a named Airhop channel, i.e. a location cell. bitchat has the same
 //         location channels but publishes them to Nostr, never over Bluetooth,
 //         so its BLE mesh has one public room and a peer already receives the
 //         Nostr copy. Under 0x02 this would land in that room as well,
 //         addressed to an audience its author never chose. As an unknown type
-//         both bitchat clients relay it without reading it.
+//         bitchat relays it unread.
 //
 // The mesh room carries no message ID because both implementations derive the
-// same content-stable one from sender, timestamp and content (`bridgeStableID`
-// here, `MeshMessageIdentity.stableID` there). Named channels carry one for two
-// reasons: a location cell goes out over BLE and Nostr signed by different
-// keys, so a shared ID is what collapses the copies; and packet dedup hashes
-// the payload, so an ID is what distinguishes "ok" sent twice in one second.
+// same content-stable one from sender, timestamp and content (`bridgeStableID`).
+// Named channels carry one for two reasons: a location cell goes out over BLE
+// and Nostr signed by different keys, so a shared ID is what collapses the
+// copies; and packet dedup hashes the payload, so an ID is what distinguishes
+// "ok" sent twice in one second.
 
 // Which packet type carries a message to this channel.
 export function channelPacketType(channel: string): PacketType {
@@ -465,7 +470,7 @@ export function encodeMeshPublicPayload(text: string): Uint8Array {
   return new TextEncoder().encode(text);
 }
 
-// Decoded strictly, the way bitchat-ios decodes it, so a malformed or non-text
+// Decoded strictly, the way bitchat decodes it, so a malformed or non-text
 // payload is dropped rather than rendered as a row of replacement characters.
 export function decodeMeshPublicPayload(payload: Uint8Array): string | null {
   if (payload.length < 1) return null;
@@ -546,10 +551,7 @@ export function decodeAirhopChannelPayload(
 // 16 hex chars from 8 random bytes: short enough to stay cheap on the wire,
 // wide enough that collisions are irrelevant at mesh scale.
 export function newMessageId(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(8));
-  let hex = "";
-  for (const b of bytes) hex += b.toString(16).padStart(2, "0");
-  return hex;
+  return bytesToHex(crypto.getRandomValues(new Uint8Array(8)));
 }
 
 // Encodes the DM payload for Noise-encrypted unicast, byte-compatible with
@@ -645,7 +647,7 @@ export class MessageRouter {
     const peer = this.registry.get(recipientPeerID);
 
     // This is the path a bitchat peer's DM travels: NOISE_ENCRYPTED carrying a
-    // bitchat NoisePayload private message.
+    // NoisePayload private message.
     if (peer?.session !== undefined) {
       const payload = encodeDmPayload(messageID, text, peer.session, timer);
       // Content longer than one PrivateMessagePacket (255 bytes) falls through

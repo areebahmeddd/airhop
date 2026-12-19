@@ -1,6 +1,6 @@
 // The receiving side of one live video stream: packets in, decodable units
-// out, per track in sequence order. bitchat's VideoStreamAssembler, so a
-// stream from either client plays the same here.
+// out, per track in sequence order. As bitchat assembles them, so a stream
+// from either client plays the same here.
 //
 // Packets arrive duplicated, reordered or not at all. A DATA shard is parsed
 // the moment it lands; parity rebuilds lost shards once any k symbols of a

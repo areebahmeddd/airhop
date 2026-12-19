@@ -23,7 +23,6 @@ import {
 } from "@ui/theme";
 import React, { useMemo } from "react";
 import { Platform, StyleSheet, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 interface Props {
   visible: boolean;
@@ -74,7 +73,6 @@ export default function PermissionPrimerSheet({
 }: Props): React.JSX.Element {
   const Colors = useThemeColors();
   const T = useT();
-  const insets = useSafeAreaInsets();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
   const rows = useMemo(() => reasons(T), [T]);
 
@@ -85,8 +83,7 @@ export default function PermissionPrimerSheet({
     <BottomSheet
       visible={visible}
       onClose={onAcknowledge}
-      // Bottom padding is inline because it has to clear the home indicator.
-      sheetStyle={[styles.sheet, { paddingBottom: Spacing.xl + insets.bottom }]}
+      sheetStyle={styles.sheet}
     >
       <View style={styles.head}>
         <Text style={styles.title}>{T("onboarding.primer.title")}</Text>
@@ -124,6 +121,7 @@ function createStyles(
   return StyleSheet.create({
     sheet: {
       paddingHorizontal: Spacing.xl,
+      paddingBottom: Spacing.xl,
       gap: Spacing.base,
     },
     head: {

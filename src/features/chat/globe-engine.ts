@@ -3,9 +3,8 @@
 //
 // The rules (what a drag does, how far a fling goes, which cell is selected)
 // live in src/utils/globe-camera.ts and are tested there; this module only
-// sequences them, the way bitchat-ios's GlobeState and GlobeTouchSurface do.
-// It all runs in worklets so a busy JS thread (Noise handshakes, a relay
-// backlog) cannot stutter the globe under a finger.
+// sequences them. It all runs in worklets so a busy JS thread (Noise
+// handshakes, a relay backlog) cannot stutter the globe under a finger.
 //
 // The clock is the UI runtime's requestAnimationFrame, run only while
 // something moves, and a frame republishes the camera only when a flight or
@@ -204,8 +203,8 @@ export function stepPrecision(
 
 // ---- Touch ----
 //
-// One handler for every touch rather than stacked recognizers, as both bitchat
-// globes do: the centroid of all fingers pans, their spread pinches, in the
+// One handler for every touch rather than stacked recognizers, as bitchat's
+// globe does: the centroid of all fingers pans, their spread pinches, in the
 // same gesture, and a quick tap focuses at once while a second tap close
 // behind it also zooms. Waiting to rule out a double tap would make every
 // single tap feel late.
@@ -431,7 +430,7 @@ export function touchesUp(
       now - t.downTime < TAP_MAX_MS &&
       Math.hypot(t.movedX, t.movedY) < TOUCH_SLOP;
     const r = globeRadius(g.camera);
-    // A tap off the disc, on space, focuses nothing, as on bitchat.
+    // A tap off the disc, on space, focuses nothing.
     const at =
       isTap && r > 0
         ? unproject(

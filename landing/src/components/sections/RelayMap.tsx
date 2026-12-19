@@ -28,6 +28,28 @@ const DOT_MAX_RADIUS = 6.5;
 
 const HIT_RADIUS = 9;
 
+const SCROLL_SETTLE_MS = 150;
+
+function whenScrollSettles(run: () => void): () => void {
+  let timer = setTimeout(done, SCROLL_SETTLE_MS);
+
+  function onScroll() {
+    clearTimeout(timer);
+    timer = setTimeout(done, SCROLL_SETTLE_MS);
+  }
+
+  function done() {
+    window.removeEventListener("scroll", onScroll);
+    run();
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  return () => {
+    clearTimeout(timer);
+    window.removeEventListener("scroll", onScroll);
+  };
+}
+
 function dotRadius(relays: number): number {
   return Math.min(DOT_MAX_RADIUS, DOT_MIN_RADIUS + Math.sqrt(relays) * DOT_SCALE);
 }
@@ -170,19 +192,23 @@ export default function RelayMap() {
 
   useEffect(() => {
     let canceled = false;
+    let cancelSettle = () => {};
 
     fetch(worldAtlas)
       .then((res) => res.json())
       .then((topology: Topology) => {
         if (canceled) return;
-        const countries = feature(topology, topology.objects["countries"]);
-        const features = "features" in countries ? countries.features : [countries];
-        setLand(features.filter((f) => f.id !== ANTARCTICA_ID));
+        cancelSettle = whenScrollSettles(() => {
+          const countries = feature(topology, topology.objects["countries"]);
+          const features = "features" in countries ? countries.features : [countries];
+          setLand(features.filter((f) => f.id !== ANTARCTICA_ID));
+        });
       })
       .catch(() => {});
 
     return () => {
       canceled = true;
+      cancelSettle();
     };
   }, []);
 

@@ -52,25 +52,17 @@ export const ANNOUNCE_TTL = 7;
 // correctly signed and correctly key-bound, so every other check passes, and a
 // peer who left hours ago keeps reappearing in the room.
 //
-// Both upstreams bound this, but differently, so this is a choice rather than a
-// port. bitchat-ios uses 900s and only looks backwards
-// (BLEPacketFreshnessPolicy: `timestamp < now - maxAge`); bitchat-android uses
-// 10 minutes and compares the absolute difference
-// (AnnouncementIdentityValidator MAX_CLOCK_SKEW_MS), which also rejects
-// timestamps from the future.
-//
-// We take 15 minutes AND make it symmetric, which is the union of what the two
-// accept: never tighter than either upstream in the direction it checks, so no
-// announce that a bitchat device would accept is refused here. The forward
-// bound is the cheap half: it costs nothing and stops a peer parking a
-// far-future timestamp, which is the obvious way to make a packet that never
-// goes stale.
+// bitchat uses the same 15 minutes but only looks backwards. Ours is
+// symmetric yet never tighter in the direction bitchat checks, so no announce
+// a bitchat device would accept is refused here. The forward bound is the cheap
+// half: it costs nothing and stops a peer parking a far-future timestamp, which
+// is the obvious way to make a packet that never goes stale.
 export const ANNOUNCE_MAX_SKEW_MS = 15 * 60 * 1000;
 
 // Whether an ANNOUNCE is close enough to our clock to act on.
 //
 // The `now < ANNOUNCE_MAX_SKEW_MS` guard accepts everything early in the epoch
-// rather than underflowing. iOS does the same thing for the same reason: a
+// rather than underflowing. bitchat does the same thing for the same reason: a
 // device whose clock has not been set yet should still be able to join a mesh,
 // and unsigned subtraction on a near-zero clock is how that turns into silently
 // dropping every packet instead.
@@ -83,15 +75,14 @@ export function isAnnounceFresh(
   return Math.abs(nowMs - timestampMs) <= maxSkewMs;
 }
 
-// ANNOUNCE TLV types. 0x01-0x06 are bitchat's (Packets.swift TLVType); we must
-// not reuse them. bitchat's 0x05 is a capabilities bitfield and 0x06 is a bridge
-// geohash. An unknown tag is skipped, and no announce carries a Nostr key.
+// ANNOUNCE TLV types. 0x01-0x06 are bitchat's and must not be reused. An
+// unknown tag is skipped, and no announce carries a Nostr key.
 const TLV_NICKNAME = 0x01;
 const TLV_NOISE_PUB = 0x02;
 const TLV_SIGNING_PUB = 0x03;
 const TLV_CAPABILITIES = 0x05; // bitchat capabilities bitfield (little-endian)
 const TLV_BRIDGE_GEOHASH = 0x06; // bitchat bridge cell (decoded, ignored)
-// A geohash is at most 12 characters; bitchat-ios writes and reads no longer cell.
+// A geohash is at most 12 characters; bitchat writes and reads no longer cell.
 const MAX_GEOHASH_BYTES = 12;
 
 // Airlink's own TLVs, read but never written.
@@ -116,7 +107,7 @@ const RELAY_ROLE_DEDICATED = 1 << 0;
 // this decoder does not know how to read, so it is skipped like an unknown tag.
 const FIRMWARE_VERSION_BYTES = 4;
 
-// Capability bits, byte-for-byte with bitchat PeerCapabilities (BitFoundation).
+// Capability bits, byte-for-byte with bitchat's.
 // Advertised in ANNOUNCE TLV 0x05 so peers can degrade per-feature.
 export const Capability = {
   prekeys: 1 << 0,
@@ -143,8 +134,8 @@ export const Capability = {
   // Bit 10 is bitchat's, reserved for a test-build feature it keeps decodable
   // so the bit is never reused. bitchat allocates upward from bit 0, so
   // Airhop-only bits start at 24 and cannot collide, the same reason Airhop's
-  // packet types start at 0x50. bitchat never sets them, which is what hides
-  // these actions toward a bitchat peer.
+  // packet types start at 0x50. A bitchat peer never sets them, which is what
+  // hides these actions toward it.
 
   // This device currently accepts a Ring (NoisePayloadType.RING, 0x51) from
   // the peer it is talking to.
@@ -169,8 +160,8 @@ export const Capability = {
 } as const;
 
 // Minimal little-endian encoding with trailing zero bytes dropped, always at
-// least one byte so an empty set stays distinct from an absent TLV. Mirrors
-// bitchat PeerCapabilities.encoded().
+// least one byte so an empty set stays distinct from an absent TLV, as bitchat
+// encodes it.
 export function encodeCapabilities(bits: number): Uint8Array {
   let value = bits >>> 0;
   const bytes: number[] = [];
@@ -182,7 +173,7 @@ export function encodeCapabilities(bits: number): Uint8Array {
 }
 
 // Reads the low bytes into a JS-safe integer; bytes beyond the defined bits are
-// ignored for forward compatibility. Mirrors bitchat PeerCapabilities(encoded:).
+// ignored for forward compatibility, as bitchat decodes them.
 export function decodeCapabilities(value: Uint8Array): number {
   let bits = 0;
   const n = Math.min(value.length, 6); // stay within 2^48 to avoid float loss

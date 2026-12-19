@@ -34,7 +34,7 @@ const DARK_COLORS = [
 ];
 
 const SEMANTIC_COLORS = [
-  { name: "Green", hex: "#16A34A", use: "In range, and end-to-end encrypted" },
+  { name: "Green", hex: "#147638", use: "In range, and end-to-end encrypted" },
   { name: "Blue", hex: "#2563EB", use: "Verified contact, and traffic over a relay" },
   { name: "Violet", hex: "#7C3AED", use: "Onion-routed traffic (Tor)" },
   { name: "Teal", hex: "#0D9488", use: "This device is acting as an internet gateway" },
@@ -56,7 +56,7 @@ const DOWNLOADS = [
 const FACTS = [
   { k: "Name", v: "Airhop" },
   { k: "Category", v: "Messaging" },
-  { k: "Platforms", v: "iOS 16.0 and later, Android 10.0 and later" },
+  { k: "Platforms", v: "iOS 17.0 and later, Android 12.0 and later" },
   { k: "Price", v: "Free. No ads, no subscriptions, no in-app purchases" },
   { k: "License", v: "MIT" },
   { k: "Maintainer", v: "Areeb Ahmed, independent" },
@@ -69,11 +69,19 @@ const BOILERPLATE_SHORT =
   "Airhop is a free, open-source messenger that works with no internet: nearby phones form a Bluetooth mesh and relay messages for each other.";
 
 const BOILERPLATE_LONG =
-  "Airhop is a free, open-source messenger for iOS and Android that keeps working when the network does not. Phones near each other form a Bluetooth mesh and pass messages along, up to seven hops deep, with no towers, no servers and no accounts. Identity is a key pair generated on the device, direct messages are end-to-end encrypted with Noise XX and Double Ratchet, and Cashu ecash can move device to device with neither phone online. When the internet is available, Nostr relays extend location channels beyond Bluetooth range. Airhop is wire-compatible with bitchat and is maintained independently by Areeb Ahmed under the MIT license.";
+  "Airhop is a free, open-source messenger for iOS and Android that keeps working when the network does not. Phones near each other form a Bluetooth mesh and pass messages along, up to 7 hops deep, with no towers, no servers and no accounts. Identity is a key pair generated on the device, direct messages are end-to-end encrypted with Noise XX and Double Ratchet, and Cashu ecash can move device to device with neither phone online. When the internet is available, Nostr relays extend location channels beyond Bluetooth range. Airhop is wire-compatible with bitchat and is maintained independently by Areeb Ahmed under the MIT license.";
 
 const COPIED_MS = 1500;
 
-function CopyRow({ value, children }: { value: string; children: React.ReactNode }) {
+function CopyRow({
+  value,
+  label = value,
+  children,
+}: {
+  value: string;
+  label?: string;
+  children: React.ReactNode;
+}) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -100,7 +108,7 @@ function CopyRow({ value, children }: { value: string; children: React.ReactNode
       type="button"
       onClick={copy}
       className="group border-line hover:bg-card-subtle active:bg-inner flex w-full items-center gap-3 border-b py-2.5 text-start transition-colors"
-      aria-label={`Copy ${value}`}
+      aria-label={`Copy ${label}`}
     >
       {children}
       <span className="text-mute group-hover:text-secondary relative h-3.5 w-3.5 shrink-0 transition-colors">
@@ -127,7 +135,7 @@ function Swatch({ name, hex, use }: { name: string; hex: string; use: string }) 
         <span className="text-ink block text-xs font-semibold">{name}</span>
         <span className="text-secondary block truncate text-[11px]">{use}</span>
       </span>
-      <span className="text-mute w-20 shrink-0 text-end text-[11px] tracking-wider uppercase">
+      <span className="text-mute w-20 shrink-0 text-end font-mono text-[11px] tracking-wider uppercase">
         {hex}
       </span>
     </CopyRow>
@@ -136,7 +144,7 @@ function Swatch({ name, hex, use }: { name: string; hex: string; use: string }) 
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="border-line border-t pt-10">
+    <section className="border-line border-t pt-12 first:border-t-0 first:pt-0">
       <h2 className="text-ink text-lg font-semibold tracking-tight">{title}</h2>
       <div className="mt-6">{children}</div>
     </section>
@@ -179,7 +187,7 @@ export default function BrandPage() {
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <div className="border-line rounded-2xl border p-4">
-                <p className="text-mute text-[10px] font-bold tracking-[0.18em] uppercase">
+                <p className="text-mute font-mono text-[10px] font-bold tracking-[0.18em] uppercase">
                   Clear space
                 </p>
                 <p className="text-secondary mt-2 text-xs leading-relaxed">
@@ -188,7 +196,7 @@ export default function BrandPage() {
                 </p>
               </div>
               <div className="border-line rounded-2xl border p-4">
-                <p className="text-mute text-[10px] font-bold tracking-[0.18em] uppercase">
+                <p className="text-mute font-mono text-[10px] font-bold tracking-[0.18em] uppercase">
                   Minimum size
                 </p>
                 <p className="text-secondary mt-2 text-xs leading-relaxed">
@@ -223,7 +231,7 @@ export default function BrandPage() {
             </p>
             <div className="mt-6 space-y-8">
               <div>
-                <p className="text-mute mb-1 text-[10px] font-bold tracking-[0.18em] uppercase">
+                <p className="text-mute mb-1 font-mono text-[10px] font-bold tracking-[0.18em] uppercase">
                   Core
                 </p>
                 <div className="border-line border-t">
@@ -233,7 +241,7 @@ export default function BrandPage() {
                 </div>
               </div>
               <div>
-                <p className="text-mute mb-1 text-[10px] font-bold tracking-[0.18em] uppercase">
+                <p className="text-mute mb-1 font-mono text-[10px] font-bold tracking-[0.18em] uppercase">
                   Dark
                 </p>
                 <div className="border-line border-t">
@@ -243,7 +251,7 @@ export default function BrandPage() {
                 </div>
               </div>
               <div>
-                <p className="text-mute mb-1 text-[10px] font-bold tracking-[0.18em] uppercase">
+                <p className="text-mute mb-1 font-mono text-[10px] font-bold tracking-[0.18em] uppercase">
                   Semantic
                 </p>
                 <div className="border-line border-t">
@@ -258,7 +266,7 @@ export default function BrandPage() {
           <Panel title="Type">
             <div className="space-y-4">
               <div className="border-line rounded-2xl border p-5">
-                <p className="text-mute text-[10px] font-bold tracking-[0.18em] uppercase">
+                <p className="text-mute font-mono text-[10px] font-bold tracking-[0.18em] uppercase">
                   Primary
                 </p>
                 <p className="text-ink mt-2 font-sans text-2xl font-bold tracking-tight">
@@ -270,7 +278,7 @@ export default function BrandPage() {
                 </p>
               </div>
               <div className="border-line rounded-2xl border p-5">
-                <p className="text-mute text-[10px] font-bold tracking-[0.18em] uppercase">
+                <p className="text-mute font-mono text-[10px] font-bold tracking-[0.18em] uppercase">
                   Secondary
                 </p>
                 <p className="text-ink mt-2 font-mono text-2xl font-bold tracking-tight">
@@ -283,7 +291,9 @@ export default function BrandPage() {
               </div>
             </div>
             <div className="border-line mt-4 rounded-2xl border p-5">
-              <p className="text-mute text-[10px] font-bold tracking-[0.18em] uppercase">Scale</p>
+              <p className="text-mute font-mono text-[10px] font-bold tracking-[0.18em] uppercase">
+                Scale
+              </p>
               <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:grid-cols-3">
                 {[
                   ["Display", "38 / 30"],
@@ -338,9 +348,9 @@ export default function BrandPage() {
             </dl>
 
             <div className="mt-6 space-y-3">
-              <CopyRow value={BOILERPLATE_SHORT}>
+              <CopyRow value={BOILERPLATE_SHORT} label="one line">
                 <span className="min-w-0 flex-1">
-                  <span className="text-mute block text-[10px] font-bold tracking-[0.18em] uppercase">
+                  <span className="text-mute block font-mono text-[10px] font-bold tracking-[0.18em] uppercase">
                     One line
                   </span>
                   <span className="text-secondary mt-1 block text-xs leading-relaxed">
@@ -348,9 +358,9 @@ export default function BrandPage() {
                   </span>
                 </span>
               </CopyRow>
-              <CopyRow value={BOILERPLATE_LONG}>
+              <CopyRow value={BOILERPLATE_LONG} label="full paragraph">
                 <span className="min-w-0 flex-1">
-                  <span className="text-mute block text-[10px] font-bold tracking-[0.18em] uppercase">
+                  <span className="text-mute block font-mono text-[10px] font-bold tracking-[0.18em] uppercase">
                     Full paragraph
                   </span>
                   <span className="text-secondary mt-1 block text-xs leading-relaxed">

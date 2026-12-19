@@ -1,7 +1,12 @@
 // Drafts outlive a thread's remount but nothing else: an empty save removes
 // one, the cap drops the stalest, and a wipe leaves none.
 
-import { clearDrafts, loadDraft, saveDraft } from "../composer-drafts";
+import {
+  clearDrafts,
+  loadDraft,
+  moveDraft,
+  saveDraft,
+} from "../composer-drafts";
 
 beforeEach(() => {
   clearDrafts();
@@ -35,6 +40,24 @@ describe("composer drafts", () => {
     expect(loadDraft("#c0")).toBe("still typing");
     expect(loadDraft("#c1")).toBe("");
     expect(loadDraft("#c64")).toBe("one more");
+  });
+
+  it("moves a draft to the conversation it was folded into", () => {
+    saveDraft("dm:nostr_ab", "half typed");
+    moveDraft("dm:nostr_ab", "dm:aabbccdd00112233", false);
+    expect(loadDraft("dm:nostr_ab")).toBe("");
+    expect(loadDraft("dm:aabbccdd00112233")).toBe("half typed");
+  });
+
+  it("keeps the draft on screen when both conversations hold one", () => {
+    saveDraft("dm:nostr_ab", "on screen");
+    saveDraft("dm:aabbccdd00112233", "older");
+    moveDraft("dm:nostr_ab", "dm:aabbccdd00112233", true);
+    expect(loadDraft("dm:aabbccdd00112233")).toBe("on screen");
+
+    saveDraft("dm:nostr_cd", "elsewhere");
+    moveDraft("dm:nostr_cd", "dm:aabbccdd00112233", false);
+    expect(loadDraft("dm:aabbccdd00112233")).toBe("on screen");
   });
 
   it("leaves nothing after a wipe", () => {

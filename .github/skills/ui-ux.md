@@ -18,7 +18,7 @@ The design system's values and the interaction rules behind them, for anyone add
 | Type              | 10, 11, 13, 15, 17, 20, 24, 30, 38; 10 is glyph-only                                         |
 | Line height       | One per size: 15, 16, 20, 22, 40; tight 12, 17 for a pill glyph                              |
 | Radius            | 2, 6, 10, 14, 20, 28, `full`                                                                 |
-| Motion            | `Duration.base` 180ms, `Duration.slow` 220ms                                                 |
+| Motion            | `Duration.base` 180 ms, `Duration.slow` 220 ms                                               |
 | Touch floor       | `MIN_TOUCH` 44                                                                               |
 | Full-width button | `BUTTON_HEIGHT` 50                                                                           |
 | Long press        | `LONG_PRESS_MS` 320                                                                          |
@@ -63,7 +63,7 @@ style={({ pressed }) => [styles.cta, pressed && styles.ctaPressed]}
 
 A row cannot dim: a white row on an off-white page loses nothing visible. An accent button cannot darken: its fill is the accent, so darkening means recoloring the label, which reads as a state change. Always the `style={({ pressed }) => ...}` callback, never component state, which re-renders twice per tap.
 
-Feedback under 400ms is the point (Doherty). Anything slower needs its own progress.
+Feedback under 400 ms is the point (Doherty). Anything slower needs its own progress.
 
 ## Targets Match Their Meaning
 
@@ -78,7 +78,7 @@ Grow **height only** when targets are adjacent. Two 44pt-wide targets whose cent
 
 ## Concentric Radius
 
-```
+```text
 inner radius = outer radius - padding
 ```
 
@@ -133,6 +133,8 @@ Durations come from `Duration`, so a list reorder, a sheet dismissal and a toast
 
 Haptics come from `@platform/haptics` by name, never `expo-haptics` directly. This is lint-enforced. A gesture threshold that changes the outcome earns a tick, because a threshold is otherwise invisible: the scrim fades continuously and says nothing about where the line is.
 
+On Android, a verb that answers a touch plays a system haptic constant, which honors the touch feedback switch. A verb that answers an event (a payment settling, a message arriving, a ring) stays a vibration, so that switch never mutes news. A new verb picks its side by the same test.
+
 ## Where to Read More
 
 - [Laws of UX](https://lawsofux.com/) for the named laws: Fitts, Hick, Jakob, Doherty, Prägnanz, Common Region, Similarity
@@ -146,7 +148,7 @@ Haptics come from `@platform/haptics` by name, never `expo-haptics` directly. Th
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | A `Pressable` with no pressed style                       | Add the treatment for its surface kind                                                                    |
 | A literal `50`, `320` or `0.85` in a style                | `BUTTON_HEIGHT`, `LONG_PRESS_MS`, `PRESSED_OPACITY`                                                       |
-| Arithmetic on a token (`FontSize.xs - 1`)                 | Add the missing value to the scale; eslint rejects the arithmetic                                         |
+| Arithmetic on a token (`FontSize.xs - 1`)                 | Add the missing value to the scale; ESLint rejects the arithmetic                                         |
 | A hand-picked inner radius                                | `outer - padding`                                                                                         |
 | Contrast checked against the page                         | Check against the surface the element sits on                                                             |
 | Importing `Colors` or `DarkColors` directly               | `useThemeColors()`, or the screen ignores the theme setting                                               |

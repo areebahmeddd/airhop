@@ -64,7 +64,6 @@ describe("base64url", () => {
     expect(bytesToBase64(TRICKY)).toBe("+/+/");
     expect(bytesToBase64Url(TRICKY)).toBe("-_-_");
     expect(bytesToBase64Url(HELLO)).toBe("aGVsbG8");
-    expect(bytesToBase64Url(HELLO)).not.toContain("=");
   });
 
   it("round-trips", () => {

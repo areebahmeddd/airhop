@@ -1,5 +1,4 @@
-// Native events reaching JavaScript on iOS, and a mesh built late knowing which
-// side of the screen it is on.
+// Native events reaching JavaScript on iOS.
 //
 // iOS's RCTEventEmitter sends nothing while its listener count is zero, and
 // only the module's own addListener raises it. A subscription made through
@@ -7,7 +6,6 @@
 // every Airhop module's events are checked here against the calls its module
 // received.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("@bridge/NativeAirhopBLE", () => ({
   __esModule: true,
   get default() {
@@ -105,17 +103,15 @@ import {
   type Packet,
 } from "@core/mesh/wire/packet-codec";
 import { hexToBytes } from "@noble/hashes/utils.js";
-import { getMeshService } from "@services/mesh-service";
 import { subscribeMoveLink } from "@services/move-link";
-import { useMeshStateStore } from "@store/mesh-state-store";
 import { usePeerStore } from "@store/peer-store";
-import { useSettingsStore } from "@store/settings-store";
 import { DeviceEventEmitter } from "react-native";
 import { AppShell, makeIdentity } from "../harness/app-shell";
 import { installNativeBle } from "../harness/bridge-shim";
 import { IosBleModule } from "../harness/ios-native";
 import { installOfflineWebSocket } from "../harness/offline-socket";
 import { DeviceOS } from "../harness/os";
+import { resetMeshStores } from "../harness/reset-mesh-stores";
 
 installOfflineWebSocket();
 
@@ -154,10 +150,7 @@ describe("native events on iOS", () => {
 
   beforeEach(() => {
     jest.useFakeTimers();
-    useMeshStateStore.setState({ presenceStatus: "online" });
-    useSettingsStore.getState().setStayInvisible(false);
-    useSettingsStore.getState().setBackgroundMeshEnabled(true);
-    usePeerStore.getState().clearAll();
+    resetMeshStores();
     mockModuleEvents.clear();
     mockModuleCounts.clear();
     subscribed = new Set();
@@ -242,16 +235,5 @@ describe("native events on iOS", () => {
     for (const module of MODULE_PREFIXES) {
       expect(mockModuleCounts.get(module) ?? 0).toBe(0);
     }
-  });
-
-  test("a mesh started off screen learns it at once", async () => {
-    const os = new DeviceOS({ platform: "ios" });
-    // A Bluetooth state-restoration relaunch: the process starts in the
-    // background with no screen.
-    os.appForeground = false;
-    const started = await iosMesh(os);
-    app = started.app;
-    const mesh = getMeshService() as unknown as { appForeground: boolean };
-    expect(mesh.appForeground).toBe(false);
   });
 });

@@ -53,6 +53,9 @@ export interface RelayConditions {
   // Accept the EVENT but never send OK. A publisher awaiting an ack must time
   // out rather than wedge.
   withholdOk: boolean;
+  // Answer every EVENT with OK false and store nothing, as a relay that is
+  // rate limiting or rejecting writes does.
+  refusePublish: boolean;
 }
 
 const DEFAULT_CONDITIONS: RelayConditions = {
@@ -62,6 +65,7 @@ const DEFAULT_CONDITIONS: RelayConditions = {
   duplicate: 0,
   withholdEose: false,
   withholdOk: false,
+  refusePublish: false,
 };
 
 interface Subscription {
@@ -170,6 +174,13 @@ class VirtualSocket {
     const swallowed = this.fabric.roll(relay.conditions.swallowPublish);
     this.fabric.publishCount++;
 
+    if (relay.conditions.refusePublish) {
+      this.fabric.later(relay.conditions.latencyMs, () => {
+        this.deliver(JSON.stringify(["OK", event.id, false, "blocked"]));
+      });
+      return;
+    }
+
     if (!relay.conditions.withholdOk) {
       this.fabric.later(relay.conditions.latencyMs, () => {
         this.deliver(JSON.stringify(["OK", event.id, true, ""]));
@@ -256,7 +267,6 @@ export class RelayFabric {
   private disposed = false;
 
   publishCount = 0;
-  deliveryCount = 0;
 
   constructor(private readonly world: World) {
     this.rng = world.rng.fork("relay");
@@ -306,7 +316,6 @@ export class RelayFabric {
   fanout(relay: Relay, event: NostrEventLike): void {
     for (const sub of [...relay.subs]) {
       if (!sub.filters.some((f) => matches(f, event))) continue;
-      this.deliveryCount++;
       sub.socket.deliver(JSON.stringify(["EVENT", sub.id, event]));
       if (this.rng.chance(relay.conditions.duplicate)) {
         this.note("RELAY_DUPLICATED", `${relay.url} ${event.id.slice(0, 8)}`);

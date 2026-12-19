@@ -22,6 +22,7 @@ import type { CBManagerState, DeviceOS } from "./os";
 
 const EVT_LINK_CONNECTED = "AirhopBLE.linkConnected";
 const EVT_LINK_DISCONNECTED = "AirhopBLE.linkDisconnected";
+const EVT_LINK_MAX_FRAME_CHANGED = "AirhopBLE.linkMaxFrameChanged";
 const EVT_ADAPTER_STATE = "AirhopBLE.adapterStateChanged";
 const EVT_PACKET_RECEIVED = "AirhopBLE.packetReceived";
 const EVT_RSSI_UPDATED = "AirhopBLE.rssiUpdated";
@@ -231,8 +232,6 @@ export class IosBleModule implements BleNativeModule {
       authorization,
       // Never gates BLE on iOS: CoreBluetooth has no location coupling to
       // assert away, so there is nothing for the blocker to consider.
-      locationRequiredForScan: false,
-      locationServicesEnabled: true,
       // CoreBluetooth exposes no scan-rate control, so a battery reading would
       // have nothing to drive.
       batteryPercent: -1,
@@ -243,10 +242,6 @@ export class IosBleModule implements BleNativeModule {
 
   // No such API on iOS; the caller falls back to Settings.
   async requestEnableBluetooth(): Promise<boolean> {
-    return false;
-  }
-
-  async openLocationSettings(): Promise<boolean> {
     return false;
   }
 
@@ -422,6 +417,7 @@ export class IosBleModule implements BleNativeModule {
     linkID: string,
     role: "central" | "peripheral",
     rssi: number,
+    maxFrame?: number,
   ): void {
     const generation = this.os.gattGeneration;
     if (role === "central") {
@@ -431,7 +427,16 @@ export class IosBleModule implements BleNativeModule {
       this.peripheralLinks.set(linkID, { generation });
     }
     this.os.runOnThread("bleQueue", () => {
-      this.emitEvent(EVT_LINK_CONNECTED, { linkID, role, rssi });
+      this.emitEvent(EVT_LINK_CONNECTED, { linkID, role, rssi, maxFrame });
+    });
+  }
+
+  // The central's MTU exchange landed after it subscribed, which iOS notices
+  // on its next write.
+  fabricMaxFrameChanged(linkID: string, maxFrame: number): void {
+    if (!this.peripheralLinks.has(linkID)) return;
+    this.os.runOnThread("bleQueue", () => {
+      this.emitEvent(EVT_LINK_MAX_FRAME_CHANGED, { linkID, maxFrame });
     });
   }
 
@@ -480,14 +485,6 @@ export class IosBleModule implements BleNativeModule {
         rssi: -60,
       });
     });
-  }
-
-  staleLinkCount(): number {
-    let stale = 0;
-    for (const [, link] of this.centralLinks) {
-      if (link.generation !== this.os.gattGeneration) stale++;
-    }
-    return stale;
   }
 }
 

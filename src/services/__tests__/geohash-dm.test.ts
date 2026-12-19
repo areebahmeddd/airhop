@@ -6,18 +6,20 @@ import { decodePacket } from "@core/mesh/wire/packet-codec";
 import {
   decodeBitchatEnvelope,
   encodeBitchatAckEnvelope,
+  encodeBitchatDmEnvelope,
 } from "@core/nostr/bitchat-envelope";
 import {
   deriveGeohashIdentity,
   deriveGeohashSeed,
 } from "@core/nostr/geohash-identity";
-import { unwrapDm } from "@core/nostr/gift-wrap";
+import { unwrapDm, wrapDm } from "@core/nostr/gift-wrap";
 import type { NostrClient } from "@core/nostr/nostr-client";
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { useChatStore } from "@store/chat-store";
 import { useMeshStateStore } from "@store/mesh-state-store";
 import { useOutboxStore } from "@store/outbox-store";
 import { resolveDisplayName } from "@utils/peer-display-name";
+import { finalizeEvent, type Event as NostrEvent } from "nostr-tools";
 import { GeohashChannelService } from "../geohash-channel-service";
 
 // The position the service resolves cells from. Driven per test so "we have no
@@ -236,6 +238,45 @@ describe("geohash DM", () => {
     }
   });
 
+  // One key writing to two of our identities is probing whether they are one
+  // person: a reply from either would say so. Dropped unacknowledged.
+  it("keeps a key in the first cell it wrote to", () => {
+    const { alice, aliceCell, bobCell, sent, bobPublished, newBob, receive } =
+      geoDmPair();
+    useChatStore.getState().setGeoDmCell(aliceCell, "u4pruz");
+    alice.sendGeoDm(GEOHASH, bobCell, "m-2", "hi");
+
+    receive(newBob(), sent[0]);
+
+    expect(bobPublished).toHaveLength(0);
+    const chat = useChatStore.getState();
+    expect(chat.messages[`dm:nostr_${aliceCell}`] ?? []).toHaveLength(0);
+    expect(chat.geoDmCells[aliceCell]).toBe("u4pruz");
+  });
+
+  it("never reaches a thread our main identity holds with the same key", () => {
+    const { alice, aliceCell, bobCell, sent, bobPublished, newBob, receive } =
+      geoDmPair();
+    const thread = `dm:nostr_${aliceCell}`;
+    useChatStore.getState().addMessage({
+      id: "to-npub",
+      channel: thread,
+      senderID: `nostr_${aliceCell}`,
+      senderNickname: "anon",
+      text: "hi",
+      timestampMs: Date.now(),
+      isMine: false,
+    });
+    alice.sendGeoDm(GEOHASH, bobCell, "m-3", "hi");
+
+    receive(newBob(), sent[0]);
+
+    expect(bobPublished).toHaveLength(0);
+    const chat = useChatStore.getState();
+    expect(chat.messages[thread]?.map((m) => m.id)).toEqual(["to-npub"]);
+    expect(chat.geoDmCells[aliceCell]).toBeUndefined();
+  });
+
   // A deleted or blocked conversation owes no read receipts.
   it("forgets the read receipts of a conversation that is gone", () => {
     const { alice, aliceCell, bobCell, sent, bobPublished, newBob, receive } =
@@ -267,6 +308,80 @@ describe("geohash DM", () => {
 
     // One read receipt, for the message still on this phone.
     expect(bobPublished).toHaveLength(3);
+  });
+
+  // Read while the DM relays are down: the receipt waits for them rather than
+  // going into a pool that drops it.
+  it("keeps a read receipt owed until a DM relay is live", () => {
+    const { alice, aliceCell, bobCell, sent, bobPublished, newBob, receive } =
+      geoDmPair();
+    alice.sendGeoDm(GEOHASH, bobCell, "m-offline", "hi");
+    const bob = newBob();
+    receive(bob, sent[0]);
+    expect(bobPublished).toHaveLength(1);
+    const client = (bob as unknown as { client: { isDMConnected: boolean } })
+      .client;
+
+    client.isDMConnected = false;
+    bob.sendGeoReadReceipts(aliceCell);
+    expect(bobPublished).toHaveLength(1);
+
+    client.isDMConnected = true;
+    bob.sendGeoReadReceipts(aliceCell);
+    bob.sendGeoReadReceipts(aliceCell);
+    expect(bobPublished).toHaveLength(2);
+  });
+
+  // One key writing to two of Bob's cells: only the first cell's message is
+  // kept, so no receipt from the other cell tells the sender both are Bob.
+  it("sends a read receipt only from the cell a key first wrote to", () => {
+    useChatStore.getState().clearAll();
+    const bobPublished: { content: string; pubkey: string }[] = [];
+    const bobSigning = ed25519.utils.randomSecretKey();
+    const bob = new GeohashChannelService(
+      mockClient(bobPublished),
+      bobSigning,
+      "bob",
+    );
+    const OTHER = "u4pruz";
+    const bobCellOf = (geohash: string) =>
+      deriveGeohashIdentity(deriveGeohashSeed(bobSigning), geohash);
+    const sender = deriveGeohashIdentity(
+      deriveGeohashSeed(ed25519.utils.randomSecretKey()),
+      GEOHASH,
+    );
+    const receive = (
+      bob as unknown as { handleGeoDm: (e: unknown, g: string) => void }
+    ).handleGeoDm.bind(bob);
+    for (const [id, geohash] of [
+      ["m-here", GEOHASH],
+      ["m-there", OTHER],
+    ]) {
+      const envelope = encodeBitchatDmEnvelope(null, null, id, "hi")!;
+      const { event } = wrapDm(
+        envelope,
+        sender.privKey,
+        bobCellOf(geohash).pubKeyHex,
+      );
+      receive(event, geohash);
+    }
+    bobPublished.length = 0;
+
+    bob.sendGeoReadReceipts(sender.pubKeyHex);
+
+    const signers = bobPublished.map((wrap) => {
+      const dm = unwrapDm(
+        wrap as never,
+        sender.privKey,
+        Number.POSITIVE_INFINITY,
+      );
+      const env = decodeBitchatEnvelope(dm.content)!;
+      expect(env.type).toBe(NoisePayloadType.READ_RECEIPT);
+      return [env.messageID, dm.senderPubkey];
+    });
+    expect(Object.fromEntries(signers)).toEqual({
+      "m-here": bobCellOf(GEOHASH).pubKeyHex,
+    });
   });
 });
 
@@ -325,6 +440,30 @@ describe("the geo-DM cell binding", () => {
     service.registerGeoDmPeer(PEER, GEOHASH);
     useChatStore.getState().removeChannel(`dm:nostr_${PEER}`);
     expect(service.geohashForGeoDmPeer(PEER)).toBeUndefined();
+  });
+
+  it("keeps the first cell, and never binds onto a thread our main identity holds", () => {
+    const service = new GeohashChannelService(
+      mockClient([]),
+      ed25519.utils.randomSecretKey(),
+      "alice",
+    );
+    service.registerGeoDmPeer(PEER, GEOHASH);
+    service.registerGeoDmPeer(PEER, "u4pruz");
+    expect(service.geohashForGeoDmPeer(PEER)).toBe(GEOHASH);
+
+    const writer = "cc".repeat(32);
+    useChatStore.getState().addMessage({
+      id: "to-npub",
+      channel: `dm:nostr_${writer}`,
+      senderID: `nostr_${writer}`,
+      senderNickname: "anon",
+      text: "hi",
+      timestampMs: Date.now(),
+      isMine: false,
+    });
+    service.registerGeoDmPeer(writer, GEOHASH);
+    expect(service.geohashForGeoDmPeer(writer)).toBeUndefined();
   });
 
   it("is destroyed with everything else on a wipe", () => {
@@ -618,26 +757,9 @@ describe("a geo DM the relays cannot take", () => {
     ).pubKeyHex;
 
   // As the main identity's DM path refuses: the caller keeps it queued rather
-  // than ticking a message that is still on this phone.
-  it("is refused while no relay is live", () => {
-    const published: { content: string; pubkey: string }[] = [];
-    const client = {
-      ...mockClient(published),
-      isConnected: false,
-      isDMConnected: false,
-    } as unknown as NostrClient;
-    const service = new GeohashChannelService(
-      client,
-      ed25519.utils.randomSecretKey(),
-      "alice",
-    );
-    expect(service.sendGeoDm(GEOHASH, pubkey(), "gm-8", "hello")).toBe(false);
-    expect(published).toHaveLength(0);
-  });
-
-  // A geo DM goes to the DM relays alone, so a live location or custom relay
-  // is no route for it.
-  it("is refused while only relays it does not use are live", () => {
+  // than ticking a message that is still on this phone. A geo DM goes to the DM
+  // relays alone, so a live location or custom relay is no route for it.
+  it("is refused while no DM relay is live", () => {
     const published: { content: string; pubkey: string }[] = [];
     const client = {
       ...mockClient(published),
@@ -724,5 +846,96 @@ describe("a receipt for a geo DM", () => {
     ).handleGeoDm(bobPublished[0], GEOHASH);
 
     expect(useOutboxStore.getState().pending).toHaveLength(0);
+  });
+});
+
+// Someone who has posted in the cell and then writes to us: the conversation
+// carries the name their posts carried, and follows it when they rename. A
+// presence heartbeat carries no name and changes nothing.
+describe("the name of a location peer who writes first", () => {
+  const GEOHASH = "u4pruy";
+  // Teleported, so it subscribes with a fixed geohash and no location fix.
+  const CHANNEL = `geohash:${GEOHASH}`;
+
+  async function meetAlice() {
+    useChatStore.getState().clearAll();
+    let onCellEvent: ((event: NostrEvent) => void) | null = null;
+    const bobClient = {
+      ...mockClient([]),
+      subscribe: (
+        filters: { kinds?: number[] }[],
+        onEvent: (event: NostrEvent) => void,
+      ) => {
+        if (filters[0]?.kinds?.includes(20000) === true) onCellEvent = onEvent;
+        return { close: () => undefined };
+      },
+    } as unknown as NostrClient;
+    const bobSigning = ed25519.utils.randomSecretKey();
+    const bob = new GeohashChannelService(bobClient, bobSigning, "bob");
+    useChatStore.getState().addChannel(CHANNEL);
+    await bob.refresh();
+
+    const aliceSigning = ed25519.utils.randomSecretKey();
+    const aliceKey = deriveGeohashIdentity(
+      deriveGeohashSeed(aliceSigning),
+      GEOHASH,
+    );
+    const post = (kind: number, nick?: string): void => {
+      const tags = [["g", GEOHASH]];
+      if (nick !== undefined) tags.push(["n", nick]);
+      onCellEvent!(
+        finalizeEvent(
+          {
+            kind,
+            created_at: Math.floor(Date.now() / 1000),
+            tags,
+            content: kind === 20000 ? "hi all" : "",
+          },
+          aliceKey.privKey,
+        ),
+      );
+    };
+    const sent: { content: string; pubkey: string }[] = [];
+    const alice = new GeohashChannelService(
+      mockClient(sent),
+      aliceSigning,
+      "alice",
+    );
+    const bobCell = deriveGeohashIdentity(
+      deriveGeohashSeed(bobSigning),
+      GEOHASH,
+    ).pubKeyHex;
+    const dm = (id: string): void => {
+      alice.sendGeoDm(GEOHASH, bobCell, id, "hello bob");
+      (
+        bob as unknown as { handleGeoDm: (e: unknown, g: string) => void }
+      ).handleGeoDm(sent[sent.length - 1], GEOHASH);
+    };
+    const aliceID = `nostr_${aliceKey.pubKeyHex}`;
+    return { post, dm, aliceID, tail: aliceKey.pubKeyHex.slice(-4) };
+  }
+
+  it("names their first message with the name the cell knows", async () => {
+    const { post, dm, aliceID, tail } = await meetAlice();
+    post(20000, "alice");
+    dm("m-1");
+
+    expect(resolveDisplayName(aliceID)).toBe(`alice#${tail}`);
+    const row = useChatStore.getState().messages[`dm:${aliceID}`]?.[0];
+    expect(row?.senderNickname).toBe(`alice#${tail}`);
+  });
+
+  it("follows a rename in the cell, and not a heartbeat", async () => {
+    const { post, dm, aliceID, tail } = await meetAlice();
+    post(20000, "alice");
+    dm("m-1");
+    post(20000, "alicia");
+    expect(resolveDisplayName(aliceID)).toBe(`alicia#${tail}`);
+
+    post(20001);
+    dm("m-2");
+    expect(resolveDisplayName(aliceID)).toBe(`alicia#${tail}`);
+    const rows = useChatStore.getState().messages[`dm:${aliceID}`] ?? [];
+    expect(rows.at(-1)?.senderNickname).toBe(`alicia#${tail}`);
   });
 });

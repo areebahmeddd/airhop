@@ -148,7 +148,7 @@ export class MoveReceiver {
     if (active === null || this.state.phase !== "confirm") return;
     this.active = null;
     void settleOr(
-      this.sendOn(active, encodeAbort(MoveAbortReason.CANCELLED)),
+      this.sendOn(active, encodeAbort(MoveAbortReason.CANCELED)),
       ABORT_SEND_MS,
       undefined,
     ).then(() => closeMove(active.connectionID));
@@ -176,7 +176,7 @@ export class MoveReceiver {
     const told =
       this.active !== null
         ? settleOr(
-            this.send(encodeAbort(MoveAbortReason.CANCELLED)),
+            this.send(encodeAbort(MoveAbortReason.CANCELED)),
             ABORT_SEND_MS,
             undefined,
           )
@@ -433,7 +433,7 @@ export class MoveReceiver {
           phase === "receiving"
         ) {
           this.fail(
-            message.reason === MoveAbortReason.CANCELLED
+            message.reason === MoveAbortReason.CANCELED
               ? "canceled"
               : "interrupted",
           );

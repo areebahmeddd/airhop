@@ -61,15 +61,25 @@ interface PeerState {
   clearAll: () => void;
 }
 
-// A peer is "reachable" if seen within the router's mesh reachability window
-// (PEER_REACHABLE_TTL_MS).
-//
-// Exported because this is also what the UI's green dot means. Every screen
-// that renders presence reads it rather than its own literal, so the radar and
-// the peer list cannot disagree about the same peer. 60s is one missed ANNOUNCE
-// of slack against the 15-30s jitter in announce-manager, and it is the eviction
-// cutoff below, so anything shorter grays out peers the store still holds.
+/**
+ * @public Tests age a peer past it. How long a peer with no link we hold stays
+ * reachable after its last announce: the router's mesh window
+ * (PEER_REACHABLE_TTL_MS). 60s is one missed ANNOUNCE of slack against the
+ * 15-30s jitter in announce-manager, and it is the eviction cutoff below, so
+ * anything shorter grays out peers the store still holds.
+ */
 export const REACHABLE_TTL_MS = PEER_REACHABLE_TTL_MS;
+
+// Whether a peer is reachable, which is also what the UI's green dot means.
+// Every screen that renders presence reads this rather than its own test, so
+// the radar and the peer list cannot disagree about the same peer.
+//
+// A peer on a link we hold counts however long ago it announced, as the router
+// counts it (PeerRegistry): a phone in the background announces far less often
+// than the window, and is still right there.
+export function isPresent(peer: NearbyPeer, nowMs: number): boolean {
+  return peer.isDirect === true || nowMs - peer.lastSeenMs <= REACHABLE_TTL_MS;
+}
 
 // Ceiling on how many peers the radar will hold.
 //
@@ -100,10 +110,9 @@ export function countReachablePeers(
   peers: Map<string, NearbyPeer>,
   nowMs: number = Date.now(),
 ): number {
-  const cutoff = nowMs - REACHABLE_TTL_MS;
   let count = 0;
   for (const peer of peers.values()) {
-    if (peer.lastSeenMs >= cutoff && isPerson(peer)) count++;
+    if (isPresent(peer, nowMs) && isPerson(peer)) count++;
   }
   return count;
 }
@@ -116,10 +125,9 @@ export function reachablePeerIDs(
   peers: Map<string, NearbyPeer>,
   nowMs: number = Date.now(),
 ): Set<string> {
-  const cutoff = nowMs - REACHABLE_TTL_MS;
   const ids = new Set<string>();
   for (const peer of peers.values()) {
-    if (peer.lastSeenMs >= cutoff) ids.add(peer.peerID);
+    if (isPresent(peer, nowMs)) ids.add(peer.peerID);
   }
   return ids;
 }
@@ -166,9 +174,9 @@ export const usePeerStore = create<PeerState>()((set, get) => ({
       const next = new Map(state.peers);
       // Deliberately does NOT refresh lastSeenMs. RSSI is polled every few
       // seconds off the GATT link, so treating it as liveness would pin a peer
-      // as "just seen" forever even after their ANNOUNCE timer died, a ghost
-      // peer that evictStale could never remove. Reachability stays driven by
-      // ANNOUNCEs.
+      // as "just seen" forever, even once its link is no longer bound to it, a
+      // ghost peer that evictStale could never remove. Reachability stays
+      // driven by ANNOUNCEs and the link's own lifecycle (setDirect).
       next.set(peerID, { ...existing, rssi });
       return { peers: next };
     });
@@ -212,7 +220,8 @@ export const usePeerStore = create<PeerState>()((set, get) => ({
       // one does, so an idle sweep does not re-render the radar.
       let next: Map<string, NearbyPeer> | null = null;
       for (const [id, peer] of state.peers) {
-        if (peer.lastSeenMs >= cutoff) continue;
+        // A held link is presence; its drop clears isDirect (setDirect).
+        if (peer.isDirect === true || peer.lastSeenMs >= cutoff) continue;
         next ??= new Map(state.peers);
         next.delete(id);
       }
@@ -225,8 +234,8 @@ export const usePeerStore = create<PeerState>()((set, get) => ({
   },
 
   reachablePeers() {
-    const cutoff = Date.now() - REACHABLE_TTL_MS;
-    return [...get().peers.values()].filter((p) => p.lastSeenMs >= cutoff);
+    const now = Date.now();
+    return [...get().peers.values()].filter((p) => isPresent(p, now));
   },
 
   markPeersSeen() {
@@ -250,10 +259,9 @@ export const usePeerStore = create<PeerState>()((set, get) => ({
 // By peer ID, not by count: a count cannot tell a newcomer from a swap, so one
 // person leaving as another arrives would report nothing changed.
 export function hasUnseenPeers(state: PeerState, nowMs = Date.now()): boolean {
-  const cutoff = nowMs - REACHABLE_TTL_MS;
   for (const peer of state.peers.values()) {
     if (
-      peer.lastSeenMs >= cutoff &&
+      isPresent(peer, nowMs) &&
       isPerson(peer) &&
       !state.seenPeerIDs.has(peer.peerID)
     ) {

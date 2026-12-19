@@ -49,7 +49,7 @@ const SECTIONS: LegalSection[] = [
     heading: "No warranty",
     paragraphs: [
       'Airhop is provided "as is" without any warranty of any kind. We make no guarantees about reliability, availability, or fitness for a particular purpose.',
-      "The app has not been formally security-audited by an external firm. An audit is planned but has not been completed. **Do not rely on Airhop as your only means of communication in life-safety situations.**",
+      "The app has not been formally security-audited by an external firm. **Do not rely on Airhop as your only means of communication in life-safety situations.**",
     ],
   },
   {
@@ -82,7 +82,7 @@ export default function TermsScreen({ onBack }: Props): React.JSX.Element {
   return (
     <LegalDocScreen
       title="Terms of Service"
-      lastUpdated="November 1, 2026"
+      lastUpdated="December 1, 2026"
       sections={SECTIONS}
       onBack={onBack}
     />

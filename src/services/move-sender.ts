@@ -30,7 +30,7 @@ import {
 import { APP_VERSION } from "@data/app-info";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { safetyNumberWords } from "@utils/username";
-import { settleOr } from "@utils/with-timeout";
+import { settleOr, sleep } from "@utils/with-timeout";
 import { destroyMeshService } from "./mesh-service";
 import {
   closeMove,
@@ -87,10 +87,6 @@ const ABORT_SEND_MS = 1_000;
 // Lets the new phone close first: closing with bytes still arriving can reset
 // the socket and discard the release just sent.
 const RELEASE_LINGER_MS = 2_000;
-
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
 
 export interface SenderHooks {
   onChange: (state: SenderState) => void;
@@ -224,7 +220,7 @@ export class MoveSender {
       }
       // No END, so no commit: nothing moved.
       await settleOr(
-        this.send(encodeAbort(MoveAbortReason.CANCELLED)),
+        this.send(encodeAbort(MoveAbortReason.CANCELED)),
         ABORT_SEND_MS,
         undefined,
       );
@@ -248,7 +244,7 @@ export class MoveSender {
     // Settled first so the stream stops; torn down once the abort has left.
     this.settled = true;
     void settleOr(
-      this.send(encodeAbort(MoveAbortReason.CANCELLED)),
+      this.send(encodeAbort(MoveAbortReason.CANCELED)),
       ABORT_SEND_MS,
       undefined,
     ).then(() => {
@@ -278,7 +274,7 @@ export class MoveSender {
         }
         if (this.canceled) return null;
       }
-      await delay(DIAL_RETRY_MS);
+      await sleep(DIAL_RETRY_MS);
     }
     if (!this.canceled) this.fail(failure);
     return null;
@@ -391,7 +387,7 @@ export class MoveSender {
           ? "incompatible"
           : message.reason === MoveAbortReason.STORAGE
             ? "storage"
-            : message.reason === MoveAbortReason.CANCELLED
+            : message.reason === MoveAbortReason.CANCELED
               ? "canceled"
               : "interrupted",
       );

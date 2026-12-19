@@ -7,7 +7,6 @@
 // online. These relaunch a real phone against a real relay pool and count what
 // it sends.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }
@@ -194,7 +193,7 @@ test("IR02 a courier drop opened before a relaunch is not opened again", async (
     ),
   );
   // They talk first: a phone hands its Nostr key over only inside a session,
-  // and bob's acknowledgement goes to that key.
+  // and bob's acknowledgment goes to that key.
   alice.send(`dm:${bob.peerID}`, "hi on the mesh");
   s.check(
     "they talked on the mesh",

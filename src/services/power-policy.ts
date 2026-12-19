@@ -5,14 +5,12 @@
 // pocket all day it is the single largest battery cost there is. So how hard the
 // radios run depends on whether the app is on screen and on the battery left.
 //
-// The bands and the mode table follow bitchat-android's PowerProfileResolver
-// (mesh/PowerManager.kt) deliberately: its thresholds are field-tested, and
-// inventing different numbers would be guessing. Two things are ours:
+// Two things shape the design:
 //
-//   * Hysteresis. bitchat-android re-resolves on every ACTION_BATTERY_CHANGED,
-//     which fires on every 1% step. A phone sitting at 20% while discharging, or
-//     wobbling either side of it while charging, would flip modes repeatedly,
-//     and every flip restarts the scanner, which costs more than it saves.
+//   * Hysteresis. ACTION_BATTERY_CHANGED fires on every 1% step. Without it, a
+//     phone sitting at 20% while discharging, or wobbling either side of it
+//     while charging, would flip modes repeatedly, and every flip restarts the
+//     scanner, which costs more than it saves.
 //   * The policy lives in TypeScript rather than in the native module, because
 //     the radios are already owned by one reconciler (radio-controller.ts) and
 //     "how hard" belongs next to "whether at all". It also makes the decision a
@@ -24,7 +22,6 @@
 export type PowerMode =
   "performance" | "balanced" | "power-saver" | "ultra-low-power";
 
-// Matches bitchat-android's AppConstants.Power.
 const CRITICAL_BATTERY_PERCENT = 10;
 const LOW_BATTERY_PERCENT = 20;
 
@@ -71,8 +68,7 @@ export function bandFor(
   return "normal";
 }
 
-// The mode to run in. Mirrors bitchat-android's resolver, in the same order,
-// because the ordering IS the policy:
+// The mode to run in. The ordering IS the policy:
 //
 //   * Background dominates everything. Off screen, nobody is waiting on
 //     discovery latency, so there is no reason to pay for it, and this is where

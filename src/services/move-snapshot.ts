@@ -28,11 +28,13 @@ import {
 } from "@core/crypto/keychain";
 import type { MoveSection } from "@core/move/move-bundle";
 import { x25519 } from "@noble/curves/ed25519.js";
+import { equalBytes } from "@noble/curves/utils.js";
 import { hexToBytes } from "@noble/hashes/utils.js";
 import { useBlockedStore } from "@store/blocked-store";
 import {
   dropPendingChatPersistence,
   flushChatPersistence,
+  isThreadStorageKey,
   useChatStore,
 } from "@store/chat-store";
 import { useContactsStore } from "@store/contacts-store";
@@ -55,7 +57,8 @@ interface MovedPartition {
   // "history": only with the chats. An outbox without its threads would resend
   // messages that appear nowhere.
   carry: "always" | "history";
-  edit?: (value: string, history: boolean) => string;
+  // The value to send for `key`, or null to leave the key behind.
+  edit?: (key: string, value: string, history: boolean) => string | null;
   reload: () => void;
 }
 
@@ -81,14 +84,14 @@ const PARTITIONS: Record<StoreId, MovedPartition | null> = {
   // Rooms and their keys always move; without history their threads are empty.
   "chat-store": {
     carry: "always",
-    edit: (value, history) =>
-      history
-        ? value
-        : editPersisted(value, (state) => {
-            state.messages = {};
-            state.unreadCounts = {};
-            state.lastThread = "";
-          }),
+    edit: (key, value, history) => {
+      if (history) return value;
+      if (isThreadStorageKey(key)) return null;
+      return editPersisted(value, (state) => {
+        state.unreadCounts = {};
+        state.lastThread = "";
+      });
+    },
     reload: () => void useChatStore.persist.rehydrate(),
   },
   "blocked-store": {
@@ -108,7 +111,7 @@ const PARTITIONS: Record<StoreId, MovedPartition | null> = {
   "activity-store": null,
   "settings-store": {
     carry: "always",
-    edit: (value) =>
+    edit: (_key, value) =>
       editPersisted(value, (state) => {
         for (const key of DEVICE_SETTINGS) delete state[key];
       }),
@@ -157,6 +160,8 @@ const PARTITIONS: Record<StoreId, MovedPartition | null> = {
   "move-marker": null,
   // Sent by this phone's next mesh start, which a move ends.
   "held-quick-actions": null,
+  // The new phone publishes the list once more, which replaces the same one.
+  "dm-relay-list": null,
 };
 
 const SECRETS: Record<SecretName, "move" | "regenerate"> = {
@@ -229,7 +234,8 @@ export async function snapshotForMove(
     for (const key of storage.getAllKeys()) {
       const value = storage.getString(key);
       if (value === undefined) continue;
-      entries[key] = policy.edit ? policy.edit(value, history) : value;
+      const sent = policy.edit ? policy.edit(key, value, history) : value;
+      if (sent !== null) entries[key] = sent;
     }
     if (Object.keys(entries).length === 0) continue;
     sections.push({
@@ -279,10 +285,6 @@ function identityNoiseKey(raw: string): Uint8Array | null {
   }
 }
 
-function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
-  return a.length === b.length && a.every((v, i) => v === b[i]);
-}
-
 function parseEntries(data: Uint8Array): Record<string, string> | null {
   try {
     const parsed: unknown = JSON.parse(fromUtf8.decode(data));
@@ -321,7 +323,7 @@ export async function applyMove(
   if (identityData === undefined) throw new MoveApplyError("invalid");
   const identityRaw = fromUtf8.decode(identityData);
   const noiseKey = identityNoiseKey(identityRaw);
-  if (noiseKey === null || !sameBytes(noiseKey, senderNoiseKey)) {
+  if (noiseKey === null || !equalBytes(noiseKey, senderNoiseKey)) {
     throw new MoveApplyError("invalid");
   }
   const partitions: [StoreId, Record<string, string>][] = [];
@@ -371,7 +373,7 @@ export async function applyMove(
   }
 
   const identity = await loadIdentity().catch(() => null);
-  if (identity === null || !sameBytes(identity.noiseStaticPubKey, noiseKey)) {
+  if (identity === null || !equalBytes(identity.noiseStaticPubKey, noiseKey)) {
     throw new MoveApplyError("storage");
   }
   // A condemned identity from an earlier refused wipe is overwritten now, and

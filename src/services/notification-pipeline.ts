@@ -4,8 +4,8 @@
 // Module level rather than in a component, because the mesh outlives the UI.
 // Swiping the app from recents on Android destroys the Activity and unmounts
 // React while the foreground service keeps the mesh running, and a boot start
-// never mounts it at all. Started with the mesh (app.tsx startMeshDependents and
-// boot-start), stopped by the panic wipe.
+// never mounts it at all. Started with the mesh (startMeshDependents in
+// mesh-launch, and boot-start), stopped by the panic wipe.
 //
 // Everything a handler consults is read when the event arrives, so a mute, a
 // setting or the open thread changed while it runs is honored. What needs
@@ -15,18 +15,25 @@
 // Kept free of mesh-service: panic-wipe imports this, and must stay loadable
 // without the native BLE module that mesh-service pulls in.
 
+import { isReactionEnvelope } from "@core/mesh/wire/message-interaction";
 import { ringPulse } from "@platform/haptics";
+import { startRingAlert } from "@platform/ring-alert";
 import { useActivityStore } from "@store/activity-store";
 import { selectLockOpen, useAppLockStore } from "@store/app-lock-store";
 import { subscribeInboundMessages, useChatStore } from "@store/chat-store";
 import type { QuickAction } from "@store/held-quick-actions";
 import { useIncomingRingStore } from "@store/incoming-ring-store";
 import { countReachablePeers, usePeerStore } from "@store/peer-store";
-import { subscribeInboundRings } from "@store/ring-store";
+import {
+  RING_ALERT_DURATION_MS,
+  subscribeInboundRings,
+} from "@store/ring-store";
 import { useSettingsStore } from "@store/settings-store";
+import { dmChannel, isDmChannel } from "@utils/channel-key";
 import { mentionsNickname } from "@utils/mentions";
 import { messagePreviewEntry } from "@utils/message-preview";
 import { systemPreview } from "@utils/message-text";
+import { isRetractedReaction } from "@utils/thread-interactions";
 import { sumUnread } from "@utils/unread";
 import { AppState, Platform } from "react-native";
 import {
@@ -98,12 +105,19 @@ export function startNotificationPipeline(
     ) {
       return;
     }
+    // Taking a reaction back tells nobody anything: no banner, no bell entry.
+    const thread = chat.messages[msg.channel] ?? [];
+    const at = thread.findIndex((m) => m.id === msg.id);
+    if (at !== -1 && isRetractedReaction(thread, at)) return;
     const isMuted = chat.mutedChannels.includes(msg.channel);
     // Being @-mentioned overrides mute, the way every major chat app treats a
     // mention: even a muted channel pings and logs a bell entry when it is you
     // being addressed by name.
+    // Not by a line framed as a reaction, well formed or not: anyone can fill
+    // its fields with "@name".
     const mentionsMe =
       !msg.isSystem &&
+      !isReactionEnvelope(msg.text) &&
       mentionsNickname(msg.text, ownNickname(), ownMentionSuffix(msg.channel));
     // A muted conversation otherwise stays silent: no system notification, no
     // haptic, and no bell entry. Its unread still shows on its own row.
@@ -127,7 +141,7 @@ export function startNotificationPipeline(
       useActivityStore.getState().record({
         id: msg.id,
         channel: msg.channel,
-        isDM: msg.channel.startsWith("dm:"),
+        isDM: isDmChannel(msg.channel),
         senderID: msg.senderID,
         senderNickname: msg.senderNickname,
         // Spread, so an attachment with no caption logs its key too and the
@@ -159,7 +173,7 @@ export function startNotificationPipeline(
   // seen, and always on iOS, where the tray's pulses are the only sound a ring
   // has.
   const stopRings = subscribeInboundRings((ring) => {
-    const channel = `dm:${ring.peerID}`;
+    const channel = dmChannel(ring.peerID);
     if (isReadingChannel(channel)) {
       ringPulse();
       return;
@@ -178,6 +192,14 @@ export function startNotificationPipeline(
     useIncomingRingStore.getState().show(ring);
     if (!isAppActive() || Platform.OS === "ios") {
       void raiseRingNotification(ring.peerID, ring.senderName);
+    }
+    // No overlay is mounted to ring it, so the loop starts here. Only for the
+    // ring now sounding: one behind another waits, as it would on screen.
+    const overlay = useIncomingRingStore.getState();
+    if (overlay.overlays === 0 && overlay.current?.ringID === ring.ringID) {
+      void startRingAlert(
+        ring.receivedAtMs + RING_ALERT_DURATION_MS - Date.now(),
+      );
     }
   });
 

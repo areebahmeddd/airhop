@@ -69,8 +69,14 @@ describe("nostr carrier", () => {
   });
 
   it("rejects an unknown direction byte on decode", () => {
-    // Hand-build a TLV with direction 0x09.
-    const bad = new Uint8Array([0x01, 0x00, 0x01, 0x09]);
+    const bad = encodeNostrCarrier({
+      direction: CarrierDirection.TO_GATEWAY,
+      geohash: "u4pruy",
+      eventJSON,
+    })!;
+    expect(decodeNostrCarrier(bad)).not.toBeNull();
+    // The direction TLV comes first, so byte 3 is its value.
+    bad[3] = 0x09;
     expect(decodeNostrCarrier(bad)).toBeNull();
   });
 

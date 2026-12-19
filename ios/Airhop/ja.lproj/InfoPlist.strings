@@ -1,7 +1,6 @@
 /* Keys mirror ios/Airhop/Info.plist, the English copy. Guarded by npm run i18n:native. */
 
 "NSBluetoothAlwaysUsageDescription" = "Airhopは、メッシュ上の近くのデバイスと通信するためにBluetoothを使います。";
-"NSBluetoothPeripheralUsageDescription" = "Airhopは、近くのピアにあなたの存在を知らせるためにBluetoothを使います。";
 "NSLocalNetworkUsageDescription" = "Airhopは、大きなデータ（動画や大きなファイル）を送るために、ローカルネットワークで近くのデバイスに直接つなぎます。";
 "NSCameraUsageDescription" = "Airhopは、連絡先のQRコードを読み取るため、また近くのピアと共有する写真や動画を撮影するためにカメラを使います。";
 "NSMicrophoneUsageDescription" = "Airhopは、ボイスメモやビデオメモを録音するため、また近くのピアにライブ音声を届けるためにマイクを使います。";

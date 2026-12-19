@@ -26,6 +26,7 @@ import {
 import { useIncomingRingStore } from "@store/incoming-ring-store";
 import { RING_ALERT_DURATION_MS } from "@store/ring-store";
 import { useSettingsStore } from "@store/settings-store";
+import { dmChannel, isDmChannel, peerIDOfDm } from "@utils/channel-key";
 import { channelLabel } from "@utils/conversation-display-name";
 import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
@@ -83,9 +84,9 @@ const ARRIVED_COOLDOWN_MS = 3_000;
 
 // Own channel, same reason nearby has one: per-category system control, so
 // silencing messages doesn't silence Ring or vice versa. MAX importance for
-// the heads-up card; the ringing itself is the overlay's native loop
-// (PROTOCOLS.md section 3.3), so one card is enough. Re-posting would only
-// get quieter under Android 15's notification cooldown.
+// the heads-up card; the ringing itself is the native loop (PROTOCOLS.md
+// section 3.3), so one card is enough. Re-posting would only get quieter
+// under Android 15's notification cooldown.
 //
 // PUBLIC on the lock screen: the card says "X is ringing you" and nothing
 // else, and hide-previews already blanks the name.
@@ -233,10 +234,10 @@ function runQuickAction(
 
 // Ask for notification permission. Kept separate from configureNotifications so
 // the prompt can be sequenced with the Bluetooth and location prompts in one
-// place (startMeshDependents in app.tsx) rather than racing them, which on a
-// fresh install swallows this prompt and can crash. Denial degrades gracefully:
-// no system notifications, but in-app badges and the foreground haptic still
-// work.
+// place (startMeshDependents in mesh-launch) rather than racing them, which on
+// a fresh install swallows this prompt and can crash. Denial degrades
+// gracefully: no system notifications, but in-app badges and the foreground
+// haptic still work.
 // Never throws: a permission-layer failure must not take down mesh startup.
 export async function requestNotificationPermission(): Promise<void> {
   try {
@@ -726,16 +727,19 @@ export async function dismissMessageNotificationFor(
 // update happens before the first await, so a caller may rely on the overlay
 // having moved on.
 //
-// The loop is stopped directly only when no overlay owns it, which is the
-// state after a JS reload mid-ring. With an overlay up for somebody else,
-// their ring keeps sounding: opening one conversation must not silence a
-// ring from another.
+// The loop is stopped directly only when no overlay owns it: after a JS
+// reload mid-ring, or for this ring sounding with no overlay mounted, which
+// notification-pipeline started. Somebody else's ring keeps sounding:
+// opening one conversation must not silence a ring from another.
 export async function endRingAlertFor(channel: string): Promise<void> {
   const overlay = useIncomingRingStore.getState();
   if (overlay.current === null) {
     await stopRingAlert();
-  } else if (channel.startsWith("dm:")) {
-    overlay.removeFor(channel.slice(3));
+  } else if (isDmChannel(channel)) {
+    const peerID = peerIDOfDm(channel);
+    const unowned = overlay.overlays === 0 && overlay.current.peerID === peerID;
+    overlay.removeFor(peerID);
+    if (unowned) await stopRingAlert();
   }
   for (let pulse = 0; pulse < IOS_RING_PULSE_SECONDS.length; pulse++) {
     const id = ringIdFor(channel, pulse);
@@ -766,7 +770,7 @@ export async function raiseRingNotification(
   senderName: string,
   remainingMs = RING_ALERT_DURATION_MS,
 ): Promise<void> {
-  const channel = `dm:${peerID}`;
+  const channel = dmChannel(peerID);
   const { title, body } = ringNotificationContent(
     senderName,
     useSettingsStore.getState().hideNotificationPreviews,

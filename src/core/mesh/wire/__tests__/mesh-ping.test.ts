@@ -1,4 +1,4 @@
-// Mesh ping/pong payload: byte-compatible with bitchat MeshPingPayload.
+// Mesh ping/pong payload: byte-compatible with bitchat's.
 import {
   decodeMeshPing,
   encodeMeshPing,

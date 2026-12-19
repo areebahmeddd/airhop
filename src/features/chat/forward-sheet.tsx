@@ -14,10 +14,10 @@ import {
   Feather,
   type FeatherIconName,
 } from "@react-native-vector-icons/feather/static";
-import { isGeoChannel } from "@services/geohash-channel-service";
 import { showAlert } from "@store/alert-store";
+import { useBlockedStore } from "@store/blocked-store";
 import { useChatStore } from "@store/chat-store";
-import { groupChannel, useGroupStore } from "@store/group-store";
+import { useGroupStore } from "@store/group-store";
 import Avatar from "@ui/components/avatar";
 import BottomSheet from "@ui/components/bottom-sheet";
 import UpperText from "@ui/components/upper-text";
@@ -29,6 +29,13 @@ import {
   Spacing,
   useThemeColors,
 } from "@ui/theme";
+import {
+  groupChannel,
+  isDmChannel,
+  isGeoChannel,
+  isGroupChannel,
+  peerIDOfDm,
+} from "@utils/channel-key";
 import { channelLabel } from "@utils/conversation-display-name";
 import { mediaBlockedReason } from "@utils/media-policy";
 import { resolveDisplayName } from "@utils/peer-display-name";
@@ -41,6 +48,7 @@ import {
   PUBLIC_FORWARD_BURST,
   publicForwardReach,
 } from "./forward-rules";
+import { isBlockedThread } from "./set-aside-blocked-thread";
 
 interface Props {
   visible: boolean;
@@ -77,8 +85,8 @@ type ForwardKind = "channel" | "group" | "location" | "dm";
 // Location rooms by level (#block) and teleported cells alike are Locations:
 // both publish to the area's relays, which "Channels" would not suggest.
 function kindOf(channel: string): ForwardKind {
-  if (channel.startsWith("dm:")) return "dm";
-  if (channel.startsWith("group:")) return "group";
+  if (isDmChannel(channel)) return "dm";
+  if (isGroupChannel(channel)) return "group";
   if (isGeoChannel(channel)) return "location";
   return "channel";
 }
@@ -87,11 +95,12 @@ function isSealed(channel: string): boolean {
   return useChatStore.getState().channelKeys[channel] !== undefined;
 }
 
-// Section order top-to-bottom. Only non-empty sections render.
+// Section order top-to-bottom, rooms then people, groups beside DMs as the
+// Chats lists keep them. Only non-empty sections render.
 const SECTION_ORDER: { kind: ForwardKind; titleKey: TranslationKey }[] = [
   { kind: "channel", titleKey: "chat.forward.channels" },
-  { kind: "group", titleKey: "chat.forward.groups" },
   { kind: "location", titleKey: "chat.forward.locations" },
+  { kind: "group", titleKey: "chat.forward.groups" },
   { kind: "dm", titleKey: "chat.forward.dms" },
 ];
 
@@ -118,6 +127,9 @@ export default function ForwardSheet({
   const styles = useMemo(() => createStyles(Colors), [Colors]);
   const channels = useChatStore((s) => s.channels);
   const groups = useGroupStore((s) => s.groups);
+  // The store's state, not its isBlocked alone: that function never changes,
+  // so only a new state recomputes what a block hides.
+  const blocked = useBlockedStore();
   const [sentTo, setSentTo] = useState<string | null>(null);
 
   const sections = useMemo(() => {
@@ -125,14 +137,17 @@ export default function ForwardSheet({
     // that removed us can seal nothing.
     const held = new Set(groups.map((g) => groupChannel(g.groupID)));
     const targets = channels.filter(
-      (c) => c !== excludeChannel && (kindOf(c) !== "group" || held.has(c)),
+      (c) =>
+        c !== excludeChannel &&
+        (kindOf(c) !== "group" || held.has(c)) &&
+        !isBlockedThread(c, blocked.isBlocked),
     );
     return SECTION_ORDER.map(({ kind, titleKey }) => ({
       kind,
       titleKey,
       data: targets.filter((c) => kindOf(c) === kind),
     })).filter((s) => s.data.length > 0);
-  }, [channels, excludeChannel, groups]);
+  }, [channels, excludeChannel, groups, blocked]);
 
   // The half-second before the sheet closes is there to let the checkmark
   // register as confirmation. It has to be cancellable: the sheet is draggable,
@@ -163,7 +178,7 @@ export default function ForwardSheet({
       return null;
     }
     return t(
-      channel.startsWith("dm:")
+      isDmChannel(channel)
         ? "chat.forward.too_long_for_dm"
         : "chat.forward.too_long_for_public",
     );
@@ -171,7 +186,7 @@ export default function ForwardSheet({
 
   function targetLabel(channel: string): string {
     return kindOf(channel) === "dm"
-      ? resolveDisplayName(channel.slice(3))
+      ? resolveDisplayName(peerIDOfDm(channel))
       : channelLabel(channel);
   }
 
@@ -269,7 +284,7 @@ export default function ForwardSheet({
                         {kind === "dm" ? (
                           <Avatar
                             username={label}
-                            peerID={item.slice(3)}
+                            peerID={peerIDOfDm(item)}
                             size={36}
                           />
                         ) : (

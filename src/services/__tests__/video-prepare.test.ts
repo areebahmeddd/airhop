@@ -342,7 +342,7 @@ describe("prepareVideoForSend", () => {
   });
 
   test("a pass native cannot decode is refused as unreadable, not failed", async () => {
-    // Media3 below Android 10, handed an HDR source it will not tone map.
+    // A format the device has no decoder for.
     native.transcodeVideo.mockRejectedValueOnce(
       Object.assign(new Error("decoding format unsupported"), {
         code: "UNREADABLE",

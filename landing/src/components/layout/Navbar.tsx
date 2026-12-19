@@ -99,7 +99,7 @@ export default function Navbar() {
                 key={item.href}
                 to={item.href}
                 onClick={() => setIsOpen(false)}
-                className="text-ink hover:bg-inner active:bg-hover flex min-h-11 items-center rounded-lg px-3 text-[15px] font-medium transition-colors duration-150"
+                className="text-ink hover:bg-inner active:bg-hover flex min-h-11 items-center rounded-[10px] px-3 text-[15px] font-medium transition-colors duration-150"
               >
                 {T(item.labelKey)}
               </Link>

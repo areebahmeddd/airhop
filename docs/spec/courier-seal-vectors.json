@@ -2,9 +2,9 @@
   "_comment": [
     "Noise_X_25519_ChaChaPoly_SHA256 courier seals, made by the Python",
     "noiseprotocol package (a spec implementation, not Airhop's) with a",
-    "fixed ephemeral key and bitchat-ios's prologues",
+    "fixed ephemeral key and bitchat's prologues",
     "(NoiseEncryptionService: courierPrologue, prekeyPrologue). Airhop",
-    "asserts it opens each one; bitchat-ios follows the same transcript.",
+    "asserts it opens each one; bitchat follows the same transcript.",
     "The recipient opens v2 with the one-time prekey's private key, which",
     "here is recipientStaticPriv. All hex lowercase."
   ],

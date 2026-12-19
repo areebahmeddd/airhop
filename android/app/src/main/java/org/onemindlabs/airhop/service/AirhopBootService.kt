@@ -2,7 +2,7 @@
 // "Airhop.BootStartMesh" headless task (src/services/boot-start.ts), which
 // loads the identity, checks permissions and starts the mesh.
 //
-// A HeadlessJsTaskService because Android 8+ refuses a background-started
+// A HeadlessJsTaskService because Android refuses a background-started
 // service with no foreground promotion, and a fresh process after a reboot
 // has neither JS nor AirhopForegroundService running yet to provide one.
 package org.onemindlabs.airhop.service
@@ -15,7 +15,6 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
-import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
@@ -49,17 +48,10 @@ class AirhopBootService : HeadlessJsTaskService() {
                 this,
                 NOTIFICATION_ID,
                 buildNotification(),
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
-                } else {
-                    0
-                },
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE,
             )
         } catch (e: Exception) {
-            if (
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                    e is ForegroundServiceStartNotAllowedException
-            ) {
+            if (e is ForegroundServiceStartNotAllowedException) {
                 Log.w(TAG, "Not allowed to start in the foreground right now")
             } else {
                 Log.w(TAG, "Foreground promotion failed: ${e.message}")

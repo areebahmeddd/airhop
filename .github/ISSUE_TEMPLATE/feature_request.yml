@@ -34,7 +34,6 @@ body:
         - Networking (mesh, transports)
         - Internet (Nostr, Tor, bridges)
         - Payments (Cashu)
-        - AI
         - Settings and UI
         - Documentation
         - Other

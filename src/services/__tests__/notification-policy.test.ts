@@ -16,7 +16,6 @@ import type { ChatMessage } from "@store/chat-store";
 import { RING_COOLDOWN_MS, RING_STALENESS_MS } from "@store/ring-store";
 import {
   attachmentSummary,
-  isDirectMessage,
   isReplayedRoomMessage,
   NEARBY_COOLDOWN_MS,
   nearbyNotificationContent,
@@ -54,13 +53,6 @@ function msg(overrides: Partial<ChatMessage>): ChatMessage {
     ...overrides,
   };
 }
-
-describe("isDirectMessage", () => {
-  it("recognizes the dm: prefix", () => {
-    expect(isDirectMessage("dm:abc")).toBe(true);
-    expect(isDirectMessage("#city")).toBe(false);
-  });
-});
 
 describe("shouldSystemNotify", () => {
   it("notifies for an inbound message while backgrounded", () => {
@@ -237,7 +229,7 @@ describe("attachment previews", () => {
   it("isolates a document's filename", () => {
     expect(
       attachmentSummary({ type: "document", uri: "x", name: "تقرير.pdf" }),
-    ).toContain("\u2068تقرير.pdf\u2069");
+    ).toContain(isolated("تقرير.pdf"));
   });
 
   // A lock screen is readable by anyone holding the phone, and a token is money

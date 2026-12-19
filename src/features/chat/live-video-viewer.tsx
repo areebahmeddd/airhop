@@ -18,7 +18,6 @@ import { crossedThreshold } from "@platform/haptics";
 import { Feather } from "@react-native-vector-icons/feather/static";
 import { useChatStore } from "@store/chat-store";
 import AppModal from "@ui/components/app-modal";
-import RingAlertSheet from "@ui/components/ring-alert-sheet";
 import { useReducedMotion } from "@ui/hooks/use-reduced-motion";
 import {
   FontSize,
@@ -60,6 +59,7 @@ import {
   liveVideoViewerState,
   type LiveVideoViewerTarget,
 } from "./live-video-viewer-state";
+import RingAlertSheet from "./ring-alert-sheet";
 import { useExclusivePlayback } from "./use-exclusive-playback";
 
 const CONTROL_SIZE = MIN_TOUCH;
@@ -175,7 +175,6 @@ export default function LiveVideoViewer({
           <Animated.View style={[styles.fill, dragStyle]}>
             <SafeAreaView
               style={styles.root}
-              edges={["top", "bottom"]}
               // VoiceOver's escape gesture, a two-finger scrub.
               onAccessibilityEscape={onClose}
             >

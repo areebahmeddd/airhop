@@ -35,13 +35,12 @@ import { useContactsStore } from "@store/contacts-store";
 import AppModal from "@ui/components/app-modal";
 import Avatar from "@ui/components/avatar";
 import BottomSheet from "@ui/components/bottom-sheet";
+import PrimaryButton from "@ui/components/primary-button";
+import { ScannerFrame, ScannerTopBar } from "@ui/components/scanner-chrome";
 import {
-  BUTTON_HEIGHT,
-  DISABLED_OPACITY,
   FontFamily,
   FontSize,
   FontWeight,
-  HIT_SLOP,
   LineHeight,
   Radius,
   Spacing,
@@ -433,27 +432,13 @@ export default function AddContactScreen({
             onMountError={handleCameraMountError}
           />
           <SafeAreaView style={styles.scanChrome}>
-            <View style={styles.scanTopBar}>
-              <Pressable
-                onPress={() => setStage("entry")}
-                style={styles.scanIconBtn}
-                hitSlop={HIT_SLOP}
-                accessibilityRole="button"
-                accessibilityLabel={T("common.back")}
-              >
-                <Feather name={chevronBack} size={24} color="#FFFFFF" />
-              </Pressable>
-              <Text style={styles.scanTitle}>
-                {T("contacts.qr.scan_title")}
-              </Text>
-              <View style={styles.scanIconBtn} />
-            </View>
-
-            <View style={styles.scanFrameWrap} pointerEvents="none">
-              <View style={styles.scanFrame} />
-              <Text style={styles.scanHint}>{T("contacts.qr.aim")}</Text>
-            </View>
-
+            <ScannerTopBar
+              title={T("contacts.qr.scan_title")}
+              onClose={() => setStage("entry")}
+              closeLabel={T("common.back")}
+              closeIcon={chevronBack}
+            />
+            <ScannerFrame hint={T("contacts.qr.aim")} />
             <View style={styles.scanBottomBar} />
           </SafeAreaView>
         </View>
@@ -496,19 +481,11 @@ export default function AddContactScreen({
               {error ? <Text style={styles.errorText}>{error}</Text> : null}
             </View>
 
-            <Pressable
-              style={[
-                styles.primaryBtn,
-                !canContinueManual && styles.primaryBtnDisabled,
-              ]}
+            <PrimaryButton
+              label={T("common.continue")}
               onPress={handleManualContinue}
               disabled={!canContinueManual}
-              accessibilityRole="button"
-              accessibilityLabel={T("common.continue")}
-              accessibilityState={{ disabled: !canContinueManual }}
-            >
-              <Text style={styles.primaryBtnText}>{T("common.continue")}</Text>
-            </Pressable>
+            />
 
             <View style={styles.dividerRow}>
               <View style={styles.dividerLine} />
@@ -587,21 +564,17 @@ export default function AddContactScreen({
             </View>
 
             <View style={styles.confirmActions}>
-              <Pressable
-                style={styles.primaryBtn}
-                onPress={handleConfirmAdd}
-                accessibilityRole="button"
-                accessibilityLabel={confirmPrimaryLabel}
-              >
-                <Text style={styles.primaryBtnText}>{confirmPrimaryLabel}</Text>
-              </Pressable>
-              <Pressable
+              <PrimaryButton
+                variant="outline"
+                label={T("common.back")}
                 onPress={handleRescan}
-                accessibilityRole="button"
-                accessibilityLabel={T("common.back")}
-              >
-                <Text style={styles.rescanText}>{T("common.back")}</Text>
-              </Pressable>
+                style={styles.confirmAction}
+              />
+              <PrimaryButton
+                label={confirmPrimaryLabel}
+                onPress={handleConfirmAdd}
+                style={styles.confirmAction}
+              />
             </View>
           </>
         )}
@@ -623,44 +596,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     scanChrome: {
       flex: 1,
       justifyContent: "space-between",
-    },
-    scanTopBar: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      paddingHorizontal: Spacing.base,
-      paddingTop: Spacing.sm,
-    },
-    scanIconBtn: {
-      width: 40,
-      height: 40,
-      borderRadius: Radius.full,
-      backgroundColor: "rgba(0,0,0,0.4)",
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    scanTitle: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: "#FFFFFF",
-    },
-    scanFrameWrap: {
-      flex: 1,
-      alignItems: "center",
-      justifyContent: "center",
-      gap: Spacing.lg,
-    },
-    scanFrame: {
-      width: 240,
-      height: 240,
-      borderRadius: Radius.xl,
-      borderWidth: 2,
-      borderColor: "#FFFFFF",
-    },
-    scanHint: {
-      fontSize: FontSize.sm,
-      color: "#FFFFFF",
-      textAlign: "center",
     },
     scanBottomBar: {
       alignItems: "center",
@@ -780,23 +715,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.textMuted,
       lineHeight: LineHeight.xs,
     },
-    primaryBtn: {
-      width: "100%",
-      minHeight: BUTTON_HEIGHT,
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      paddingVertical: Spacing.md,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    primaryBtnDisabled: {
-      opacity: DISABLED_OPACITY,
-    },
-    primaryBtnText: {
-      fontSize: FontSize.base,
-      color: Colors.textInverse,
-      fontWeight: FontWeight.bold,
-    },
     confirmBody: {
       alignItems: "center",
       gap: Spacing.xs,
@@ -829,13 +747,9 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontWeight: FontWeight.semibold,
     },
     confirmActions: {
-      alignItems: "center",
-      gap: Spacing.base,
+      flexDirection: "row",
+      gap: Spacing.sm,
     },
-    rescanText: {
-      fontSize: FontSize.base,
-      color: Colors.textSecondary,
-      fontWeight: FontWeight.medium,
-    },
+    confirmAction: { flex: 1 },
   });
 }

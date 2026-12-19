@@ -1,12 +1,43 @@
-// What the wallet suites share: a token from a stranger's wallet, and a receive
-// made with the internet off.
+// What the wallet suites share: a simulated mint in a fresh world, the balance
+// held at a mint, a token from a stranger's wallet, and a receive made with the
+// internet off.
 
 import { getEncodedToken, Mint, Wallet, type Token } from "@cashu/cashu-ts";
 
-import { receiveToken } from "@services/wallet-service";
 import { useSettingsStore } from "@store/settings-store";
+import {
+  accountKey,
+  bootstrapWalletStorage,
+  useWalletStore,
+  whenWalletHydrated,
+} from "@store/wallet-store";
+import { MintFabric } from "../../__tests__/simulation/harness/mint-fabric";
+import { World } from "../../__tests__/simulation/harness/world";
+import { receiveToken } from "../wallet-service";
 
 const UNIT = "sat";
+
+// Boots wallet storage and installs one simulated mint. The suite closes the
+// world in its own afterAll.
+export async function openMintWorld(
+  seed: number,
+  name: string,
+  mintUrl: string,
+): Promise<{ world: World; fabric: MintFabric }> {
+  await bootstrapWalletStorage();
+  await whenWalletHydrated();
+  const world = new World({ seed, name });
+  const fabric = new MintFabric(world, mintUrl);
+  fabric.install();
+  return { world, fabric };
+}
+
+// What the wallet holds at a mint, reserved sends excluded.
+export function spendable(mintUrl: string): number {
+  return (
+    useWalletStore.getState().proofs[accountKey(mintUrl, UNIT)] ?? []
+  ).reduce((sum, p) => sum + p.amount, 0);
+}
 
 export async function strangersTokenAt(
   mintUrl: string,

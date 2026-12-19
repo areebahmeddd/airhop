@@ -2,14 +2,14 @@
 
 The two compiled dependencies Airhop ships. Both are built from source here rather than pulled in as prebuilt binaries, and both outputs are committed.
 
-## Directory layout
+## Directory Layout
 
 | Directory               | Holds                                                                     |
 | ----------------------- | ------------------------------------------------------------------------- |
 | [`arti/`](arti)         | The embedded Tor client, in Rust. One crate, two FFI faces                |
 | [`iptproxy/`](iptproxy) | obfs4, Snowflake and WebTunnel, in Go, as a library rather than processes |
 
-`arti/` puts a SOCKS5 listener on loopback; `iptproxy/` runs the transports that reach a bridge and hands `arti/` the ports they landed on. Each directory has its own README covering its build, what that build verifies, and how to update it.
+`arti/` puts a SOCKS5 listener on loopback. `iptproxy/` runs the transports that reach a bridge and hands `arti/` the ports they landed on. Each directory has its own README covering its build, what that build verifies, and how to update it.
 
 Both builds read their pins from [`arti/TOOLCHAIN.env`](arti/TOOLCHAIN.env), and share an NDK and a container image.
 
@@ -31,11 +31,11 @@ node scripts/verify-vendored.js --write
 npm run verify:vendored
 ```
 
-Output is written straight into `android/` and `ios/`. [`scripts/verify-vendored.js`](../scripts/verify-vendored.js) hashes every committed binary, and the `SHA256SUMS` files the build scripts write, against `vendor.lock.json`, so a binary cannot change without a recorded rebuild. That does not prove a binary corresponds to this source; rebuilding it does. The Android container build is reproducible: run it twice from clean and `SHA256SUMS.android` must not move.
+Output is written straight into `android/` and `ios/`. `scripts/verify-vendored.js` hashes every committed binary, and the `SHA256SUMS` files the build scripts write, against `vendor.lock.json`, so a binary cannot change without a recorded rebuild. That does not prove a binary corresponds to this source; rebuilding it does. The Android container build is reproducible: run it twice from clean and `SHA256SUMS.android` must not move.
 
 ## Tests
 
-Only `arti/` has them here. `iptproxy/` is upstream Go behind a generated binding, so what it needs checking is the binding surface and the packaged slices, which its build does. The Swift and Kotlin modules that consume both have their own tests under `ios/` and `android/`; see each README.
+Only `arti/` has them here. `iptproxy/` is upstream Go behind a generated binding, so what needs checking is the binding surface and the packaged slices, and its build checks both. The Swift and Kotlin modules that consume both have their own tests under `ios/` and `android/`, covered in each README.
 
 ```sh
 # The first step of either arti build script, before any cross compiling

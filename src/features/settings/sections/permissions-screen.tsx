@@ -255,14 +255,6 @@ export default function PermissionsScreen({
           // and the controller is the one place that knows how to tell those
           // apart.
           getMeshService()?.retryRadios();
-          // Android 11 and below asks for ACCESS_FINE_LOCATION here, because
-          // that is the permission the mesh needs there. The same grant is what
-          // the location channels run on, so record it and act on it rather than
-          // leaving the two branches each doing half of what the other needs.
-          if (result.granted && result.locationRequired) {
-            useMeshStateStore.getState().setLocationGranted(true);
-            getMeshService()?.refreshGeoChannels();
-          }
           break;
         }
         case "location": {
@@ -274,10 +266,6 @@ export default function PermissionsScreen({
           // app resume, which reads as the permission not having worked.
           if (granted) {
             getMeshService()?.refreshGeoChannels();
-            // Android 11 and below: the permission the mesh waits on IS
-            // location, so granting it here can unblock the radios as well.
-            // Harmless above API 31, where the reconciler finds nothing to do.
-            getMeshService()?.retryRadios();
           }
           break;
         }

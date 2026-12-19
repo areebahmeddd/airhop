@@ -43,7 +43,7 @@ import {
   restoreFromRecoveryPhrase,
   resumeWalletService,
 } from "../wallet-service";
-import { strangersTokenAt } from "./wallet-test-helpers";
+import { spendable, strangersTokenAt } from "./wallet-test-helpers";
 
 jest.setTimeout(60_000);
 
@@ -55,13 +55,6 @@ let fabric: MintFabric;
 
 function key(): string {
   return accountKey(fabric.url, UNIT);
-}
-
-function spendable(): number {
-  return (useWalletStore.getState().proofs[key()] ?? []).reduce(
-    (sum, p) => sum + p.amount,
-    0,
-  );
 }
 
 function reservedTotal(): number {
@@ -172,7 +165,7 @@ describe("replaying a lost swap", () => {
 
     expect(tx(forwarded.txId)?.status).toBe("failed");
     expect(reservedTotal()).toBe(0);
-    expect(spendable()).toBe(8);
+    expect(spendable(fabric.url)).toBe(8);
     const receipt = useWalletStore
       .getState()
       .history.find((t) => t.kind === "receive");
@@ -198,7 +191,7 @@ describe("replaying a lost swap", () => {
     // for fresh ones rather than put back as confirmed.
     expect(tx(forwarded.txId)?.status).toBe("failed");
     for (const secret of others) expect(fabric.isSpent(secret)).toBe(true);
-    expect(spendable()).toBe(24);
+    expect(spendable(fabric.url)).toBe(24);
   });
 
   it("closes the receipt the killed send's other coins came in under", async () => {
@@ -256,7 +249,7 @@ describe("swaps hold their inputs", () => {
     const result = await refresh;
     expect(result.swapped).toBe(8);
     expect(reservedTotal()).toBe(0);
-    expect(spendable()).toBe(8);
+    expect(spendable(fabric.url)).toBe(8);
   });
 
   it("holds a lock's inputs while its answer is missing, then settles them", async () => {
@@ -275,7 +268,7 @@ describe("swaps hold their inputs", () => {
     // Whatever the lock spent is held, not spendable, so nothing else can pick
     // it while the mint's answer is outstanding.
     expect(reservedTotal()).toBeGreaterThan(0);
-    expect(spendable() + reservedTotal()).toBe(16);
+    expect(spendable(fabric.url) + reservedTotal()).toBe(16);
 
     fabric.setConditions({ swapResponseLost: false });
     await reconcile();
@@ -288,7 +281,7 @@ describe("swaps hold their inputs", () => {
     expect(lock?.token).toBeDefined();
     expect(lock?.swapPreview).toBeUndefined();
     expect(reservedTotal()).toBe(0);
-    expect(spendable()).toBe(8);
+    expect(spendable(fabric.url)).toBe(8);
   });
 
   it("gives a refused lock's coins straight back", async () => {
@@ -308,7 +301,7 @@ describe("swaps hold their inputs", () => {
     ).rejects.toMatchObject({ code: "mint-error", inDoubt: false });
 
     expect(reservedTotal()).toBe(0);
-    expect(spendable()).toBe(16);
+    expect(spendable(fabric.url)).toBe(16);
     const lock = useWalletStore
       .getState()
       .history.find((t) => t.kind === "nutzap-out");
@@ -377,7 +370,7 @@ describe("a melt in flight", () => {
       .history.find((t) => t.kind === "melt");
     expect(melt?.status).toBe("completed");
     expect(reservedTotal()).toBe(0);
-    expect(spendable()).toBe(32);
+    expect(spendable(fabric.url)).toBe(32);
   });
 
   it("is not failed by a pass that began before its blanks and outlived it", async () => {
@@ -437,12 +430,12 @@ describe("a deposit reconcile claimed first", () => {
       mintUrl: fabric.url,
     });
     await reconcile();
-    expect(spendable()).toBe(16);
+    expect(spendable(fabric.url)).toBe(16);
 
     expect(await claimLightningDeposit(fabric.url, UNIT, deposit.quoteId)).toBe(
       16,
     );
-    expect(spendable()).toBe(16);
+    expect(spendable(fabric.url)).toBe(16);
   });
 });
 
@@ -467,13 +460,13 @@ describe("a melt that never sent its request", () => {
       updatedAtMs: Date.now(),
       quoteId: "never-sent",
     });
-    expect(spendable()).toBe(0);
+    expect(spendable(fabric.url)).toBe(0);
 
     await reconcile();
 
     expect(tx("melt-killed")?.status).toBe("failed");
     expect(reservedTotal()).toBe(0);
-    expect(spendable()).toBe(32);
+    expect(spendable(fabric.url)).toBe(32);
   });
 });
 
@@ -528,7 +521,7 @@ describe("claiming again while the first claim is in doubt", () => {
     expect((await receiveToken(token)).outcome).toBe("swapped");
     await reconcile();
     expect(receipts().map((t) => t.status)).toEqual(["completed", "failed"]);
-    expect(spendable()).toBe(8);
+    expect(spendable(fabric.url)).toBe(8);
   });
 
   it("reads as already claimed once the replay recovers the first", async () => {
@@ -554,7 +547,7 @@ describe("claiming again while the first claim is in doubt", () => {
 
     expect(fabric.swapCount).toBe(swaps);
     expect(receipts().map((t) => t.status)).toEqual(["completed"]);
-    expect(spendable()).toBe(8);
+    expect(spendable(fabric.url)).toBe(8);
   });
 });
 
@@ -604,7 +597,7 @@ describe("a nutzap, once locked to their key", () => {
     const txId = await locked();
 
     expect(reclaimSend(txId)).toBe(false);
-    expect(spendable()).toBe(8);
+    expect(spendable(fabric.url)).toBe(8);
     expect(reservedTotal()).toBe(0);
   });
 
@@ -616,7 +609,7 @@ describe("a nutzap, once locked to their key", () => {
     // A failed delivery says nothing about whether the recipient can spend
     // the coins, so they stay out of reach.
     expect(reclaimSend(txId)).toBe(false);
-    expect(spendable()).toBe(8);
+    expect(spendable(fabric.url)).toBe(8);
     expect(reservedTotal()).toBe(0);
   });
 });
@@ -648,7 +641,7 @@ describe("a nutzap lock", () => {
     expect(
       (useWalletStore.getState().proofs[key()] ?? []).map((p) => p.secret),
     ).toContain(unconfirmed.secret);
-    expect(spendable()).toBe(16);
+    expect(spendable(fabric.url)).toBe(16);
   });
 });
 
@@ -733,6 +726,6 @@ describe("a panic wipe during a mint round trip", () => {
 
     await addMint(fabric.url);
     await fund(8);
-    expect(spendable()).toBe(8);
+    expect(spendable(fabric.url)).toBe(8);
   });
 });

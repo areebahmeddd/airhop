@@ -1,23 +1,19 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
   <!-- Location is for location channels, not for Bluetooth. BLE needs no
-       location from API 31 (neverForLocation below), so it is requested only
-       when a location channel is opened. FINE is not capped at API 30: #block
-       is geohash precision 7 (~150 m) and a coarse fix snaps to a far larger
-       grid, so a coarse-only build would place people in the wrong cell. On
-       API <=30 both are still required for BLE; platform/ble-permissions.ts
-       knows the difference. -->
+       location (neverForLocation below), so it is requested only when a
+       location channel is opened. FINE because #block is geohash precision 7
+       (~150 m) and a coarse fix snaps to a far larger grid, so a coarse-only
+       build would place people in the wrong cell. -->
   <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
   <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
   <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
-  <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
-  <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
   <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE"/>
   <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
   <!-- neverForLocation: a scan result is read for the service UUID, the peer
        ID in the scan response and RSSI, none of which is a position. The flag
-       decouples the mesh from the location permission and toggle on API 31+,
-       which is what lets discovery run in the background. The system scrubs
+       decouples the mesh from the location permission and toggle, which is
+       what lets discovery run in the background. The system scrubs
        iBeacon and Eddystone payloads in exchange; Airhop's 128-bit service
        data is untouched, so bitchat interop is unaffected. -->
   <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
@@ -45,9 +41,9 @@
   <uses-permission android:name="android.permission.WAKE_LOCK"/>
   <!-- Android 13+ (API 33) runtime permission for Wi-Fi Aware discovery. The
        same-platform Wi-Fi fast path is optional, so a denial never blocks the
-       BLE mesh. Below API 33 Aware needs fine location instead, which is asked
-       for only on API <=30, where BLE needs it, so Android 12 and 12L go
-       without the fast path rather than see a location prompt for it.
+       BLE mesh. Below API 33 Aware needs fine location instead, so Android 12
+       and 12L go without the fast path rather than see a location prompt for
+       it.
 
        neverForLocation for the same reason as BLUETOOTH_SCAN: a Wi-Fi Aware peer
        handle is an opaque discovery token, not a position. -->
@@ -118,7 +114,7 @@
   <!-- Puts Airhop under Settings > Apps > Airhop > Language on Android 13, so
        someone whose system language Airhop does not ship can still pick one it
        does. Reaches only the strings the OS renders. -->
-  <application android:name=".MainApplication" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:theme="@style/AppTheme" android:supportsRtl="true" android:enableOnBackInvokedCallback="false" android:requestLegacyExternalStorage="true" android:localeConfig="@xml/locales_config" tools:targetApi="33">
+  <application android:name=".MainApplication" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:theme="@style/AppTheme" android:supportsRtl="true" android:enableOnBackInvokedCallback="false" android:localeConfig="@xml/locales_config" tools:targetApi="33">
     <!-- Android 16 ignores the portrait lock on any display at least 600dp
          wide (a foldable's inner screen, a tablet, a desktop window). The shell
          has no breakpoints and is laid out for a phone in portrait, so

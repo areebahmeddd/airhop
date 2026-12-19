@@ -1,10 +1,8 @@
 // Fit a photo inside the 256 KiB send budget (MAX_SENT_IMAGE_BYTES) before it
 // is sent.
 //
-// A phone camera produces several megabytes, and at Bluetooth's ~18 KiB/s even
-// a file at the 512 KiB photo cap takes most of bitchat's 30-second assembly
-// window (see MAX_SENT_IMAGE_BYTES). Every messenger resizes before sending for
-// the same reason.
+// A phone camera produces several megabytes, and Bluetooth carries about
+// 18 KiB/s: even a photo at the 512 KiB receive cap takes half a minute.
 //
 // It changes nothing on the wire. The result is an ordinary JPEG in an ordinary
 // FILE_TRANSFER packet, so a bitchat peer sees a photo it already knew how to
@@ -27,6 +25,7 @@ import {
   mimeMatchesMagic,
   resolveMimeType,
 } from "@core/mesh/wire/file-packet";
+import { withinImageLimits } from "@core/mesh/wire/image-limits";
 import * as FileSystem from "expo-file-system";
 import {
   ImageManipulator,
@@ -85,11 +84,14 @@ function fileSize(uri: string): number {
 }
 
 // Whether the file's own bytes agree with the type about to be declared for
-// it. An unreadable file answers no, which only costs a re-encode attempt.
-async function bytesMatchMime(uri: string, mimeType: string): Promise<boolean> {
+// it, and its header with what a bitchat receiver accepts. An unreadable
+// file answers no, which only costs a re-encode attempt.
+async function sendableAsIs(uri: string, mimeType: string): Promise<boolean> {
   try {
     const bytes = await new FileSystem.File(uri).bytes();
-    return mimeMatchesMagic(mimeType, bytes);
+    return (
+      mimeMatchesMagic(mimeType, bytes) && withinImageLimits(mimeType, bytes)
+    );
   } catch {
     return false;
   }
@@ -152,11 +154,16 @@ async function fitToBudget(
   // the name; the receiver compares the declared type with the magic bytes and
   // drops a mismatch, so a mislabeled file is re-encoded into a JPEG that is
   // what it says.
+  //
+  // So is the header, since bitchat refuses an image with an edge past
+  // 4096 px or more than 120 frames. One past either is re-encoded like a
+  // photo: a long screenshot then comes out at 1600 px on its long edge, and
+  // an animation as its first frame.
   if (
     SENT_AS_IS.has(original.mimeType) &&
     original.sizeBytes > 0 &&
     original.sizeBytes <= MAX_SENT_IMAGE_BYTES &&
-    (await bytesMatchMime(uri, original.mimeType))
+    (await sendableAsIs(uri, original.mimeType))
   ) {
     return original;
   }

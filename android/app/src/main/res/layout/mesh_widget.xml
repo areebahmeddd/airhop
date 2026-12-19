@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The home screen widget, at least 2 by 2 cells (110dp square below API 31).
+<!-- The home screen widget, at least 2 by 2 cells.
 
      The mark, then the reading: count, caption, and the time on a line of its
      own and the full width, so neither a long caption nor a narrow cell can
@@ -18,7 +18,7 @@
      and 2xs between lines.
 
      The defaults are the "Open Airhop" state, which is also what the picker's
-     preview shows from API 31: no count, so no invented one. -->
+     preview shows: no count, so no invented one. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"

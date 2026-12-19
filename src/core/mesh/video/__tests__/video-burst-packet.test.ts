@@ -1,5 +1,5 @@
 // bitchat's live video packet against the golden vectors in its
-// LIVE_VIDEO_V1 spec, which both bitchat clients test byte for byte.
+// LIVE_VIDEO_V1 spec, which bitchat tests byte for byte.
 
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import {

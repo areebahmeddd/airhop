@@ -19,13 +19,7 @@ import { t } from "@i18n";
 import { secp256k1 } from "@noble/curves/secp256k1.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { useSettingsStore } from "@store/settings-store";
-import {
-  accountKey,
-  bootstrapWalletStorage,
-  keysetRefsOf,
-  useWalletStore,
-  whenWalletHydrated,
-} from "@store/wallet-store";
+import { accountKey, keysetRefsOf, useWalletStore } from "@store/wallet-store";
 import { MintFabric } from "../../__tests__/simulation/harness/mint-fabric";
 import { World } from "../../__tests__/simulation/harness/world";
 import {
@@ -41,7 +35,11 @@ import {
   resetWalletService,
   settleReclaim,
 } from "../wallet-service";
-import { receiveOffline, strangersTokenAt } from "./wallet-test-helpers";
+import {
+  openMintWorld,
+  receiveOffline,
+  strangersTokenAt,
+} from "./wallet-test-helpers";
 
 jest.setTimeout(60_000);
 
@@ -90,11 +88,11 @@ async function refusedToken(sats: number): Promise<string> {
 }
 
 beforeAll(async () => {
-  await bootstrapWalletStorage();
-  await whenWalletHydrated();
-  world = new World({ seed: 41, name: "wallet-receipts" });
-  fabric = new MintFabric(world, "https://receipts.test");
-  fabric.install();
+  ({ world, fabric } = await openMintWorld(
+    41,
+    "wallet-receipts",
+    "https://receipts.test",
+  ));
 });
 
 afterAll(() => {
@@ -217,6 +215,25 @@ describe("a receipt worth no more than its fee", () => {
     expect(result.receipts[dust]).toBe("skipped");
     expect(result.stillUnverified).toBe(1);
     expect(row(dust)?.status).toBe("pending");
+  });
+});
+
+describe("a claim at a mint that charges input fees", () => {
+  it("says what landed, and records the fee", async () => {
+    fabric.setConditions({ inputFeePpk: 1000 });
+    await addMint(fabric.url);
+    const token = await strangersToken(16);
+
+    const result = await receiveToken(token);
+
+    expect(result.outcome).toBe("swapped");
+    expect(result.amount).toBe(sum(held()));
+    expect(result.amount).toBeLessThan(16);
+    const claim = useWalletStore
+      .getState()
+      .history.find((t) => t.kind === "receive");
+    expect(claim?.amount).toBe(result.amount);
+    expect(claim?.fee).toBe(16 - result.amount);
   });
 });
 

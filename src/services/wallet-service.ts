@@ -19,15 +19,11 @@
 // network.
 
 import {
-  HttpResponseError,
-  isMintOperationError,
   MeltChangeError,
   Mint,
-  NetworkError,
   OutputData,
   setGlobalRequestOptions,
   StaleKeysetError,
-  UnknownKeysetError,
   Wallet,
   type CounterSource,
   type GetInfoResponse,
@@ -41,7 +37,13 @@ import {
   type SerializedOutputData,
   type SwapPreview,
 } from "@cashu/cashu-ts";
-import { KEYCHAIN_ITEMS, readSecret, writeSecret } from "@core/crypto/keychain";
+import {
+  deleteSecret,
+  KEYCHAIN_ITEMS,
+  readSecret,
+  writeSecret,
+} from "@core/crypto/keychain";
+import { PRIVATE_MESSAGE_MAX_CONTENT_BYTES } from "@core/mesh/wire/noise-payload";
 import type { NostrClient } from "@core/nostr/nostr-client";
 import {
   bareToken,
@@ -60,6 +62,12 @@ import {
   type TokenRead,
 } from "@core/payments/cashu";
 import {
+  matchStored,
+  verifiedFirst,
+  verifiedFirstAsync,
+} from "@core/payments/coin-selection";
+import { KEYSET_TTL_MS } from "@core/payments/keyset-age";
+import {
   acceptsUnit,
   fetchNutzapInfo,
   publishNutzap,
@@ -68,7 +76,9 @@ import {
   type NutzapInfo,
   type ReceivedNutzap,
 } from "@core/payments/nutzap";
-import type { StoredProof } from "@core/payments/stored-proof";
+import { groupByReceipt, oldestOf, receiptsOf } from "@core/payments/receipts";
+import { bareInvoice } from "@core/payments/scan";
+import { sumProofs, type StoredProof } from "@core/payments/stored-proof";
 import {
   rebuildSwapPreview,
   storeSwapPreview,
@@ -84,7 +94,7 @@ import {
   recoveryPhraseToSeed,
   storePhrase,
 } from "@core/payments/wallet-seed";
-import { stripIsolates, t, type CatalogKey, type TranslationVars } from "@i18n";
+import { stripIsolates, t } from "@i18n";
 import { secp256k1 } from "@noble/curves/secp256k1.js";
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import { useBlockedStore } from "@store/blocked-store";
@@ -102,16 +112,33 @@ import {
   type StoredMint,
   type WalletTx,
 } from "@store/wallet-store";
-import { formatUnitAmount } from "@utils/format";
-import {
-  translateStored,
-  txFailure,
-  txFailureVerbatim,
-  type TxFailure,
-} from "@utils/message-text";
+import { amountParts, formatUnitAmount, unitLabel } from "@utils/format";
+import { txFailure, type TxFailure } from "@utils/message-text";
+import { nostrId } from "@utils/username";
+import { utf8ByteLength } from "@utils/utf8-budget";
 import { Platform } from "react-native";
+import {
+  currentWipeGeneration,
+  isCurrentWipeGeneration,
+} from "./wipe-generation";
 
 import { internetOff, torClaimed } from "./network-gate";
+import {
+  asWalletError,
+  failureOf,
+  isAlreadySpentError,
+  isDefiniteRefusal,
+  isMintRefusal,
+  isMintSilent,
+  isPendingRefusal,
+  isRestoreMissing,
+  isReusedCounter,
+  WalletError,
+} from "./wallet-errors";
+
+// Consumers import the class from here, never from wallet-errors: suites that
+// replace this module replace the class with it.
+export { WalletError } from "./wallet-errors";
 
 // ---- Network limits ----
 
@@ -144,256 +171,13 @@ async function withMeltTimeout<T>(run: () => Promise<T>): Promise<T> {
   }
 }
 
-// ---- Errors ----
-
-export type WalletErrorCode =
-  // The encrypted proof store could not be opened (Keychain/Keystore refused).
-  | "locked"
-  // The mint could not be reached. The offline path may still be available.
-  | "offline"
-  // Tor is on and this platform would send the mint request in the clear.
-  | "tor-blocked"
-  // Not enough spendable balance at any single mint for this amount.
-  | "insufficient"
-  // The exact amount cannot be made from the proofs held, offline.
-  | "inexact"
-  // No mint is configured, or the named mint is unknown.
-  | "no-mint"
-  // An incoming payment named a mint this wallet does not hold. A refusal, not
-  // a failure: retrying cannot fix it.
-  | "untrusted-mint"
-  // The mint does not support a NUT this operation needs.
-  | "unsupported"
-  // The mint accepted the request and rejected it on its own terms.
-  | "mint-error"
-  // The token string did not decode.
-  | "invalid-token"
-  // What was pasted to pay is not a Lightning invoice.
-  | "invalid-invoice"
-  // The token is not what it claims: a DLEQ witness that fails, a unit its
-  // coins do not have, coins locked to someone else. Do not credit it.
-  | "forged-token"
-  // The mint says these proofs are already spent.
-  | "already-spent"
-  // A melt is PAID but its NUT-08 change is not unblinded yet. Not a failure:
-  // `reconcile` recovers the unused reserve. Neither "refused" nor "success"
-  // would be true, hence its own code.
-  | "change-pending";
-
-// Airhop's words for a failure, kept as a key because a transaction row that
-// stores them outlives the language they were written in. A plain string is a
-// mint's or the platform's own text, stored as it came.
-interface FailureCopy {
-  key: CatalogKey;
-  vars?: TranslationVars;
-}
-
-export class WalletError extends Error {
-  readonly code: WalletErrorCode;
-  readonly detail?: string;
-  // The mint may have acted and never said. The money is committed until
-  // `reconcile` finds out, so a caller must not pay again another way.
-  readonly inDoubt: boolean;
-  readonly copy?: FailureCopy;
-  // The mint's NUT-00 error code, when it sent one.
-  readonly mintCode?: number;
-
-  constructor(
-    code: WalletErrorCode,
-    message: string | FailureCopy,
-    detail?: string,
-    opts: { inDoubt?: boolean; mintCode?: number } = {},
-  ) {
-    super(
-      typeof message === "string"
-        ? message
-        : translateStored(message.key, message.vars),
-    );
-    this.name = "WalletError";
-    this.code = code;
-    this.detail = detail;
-    this.inDoubt = opts.inDoubt === true;
-    this.mintCode = opts.mintCode;
-    if (typeof message !== "string") this.copy = message;
-  }
-}
-
-// What a transaction row stores for this failure.
-function failureOf(err: WalletError): TxFailure {
-  return err.copy === undefined
-    ? txFailureVerbatim(err.message)
-    : txFailure(err.copy.key, err.copy.vars);
-}
-
-// Whether the mint itself answered with a NUT error, the only failure that
-// says what the mint did with the request. A 5xx, a 429, a proxy's error page
-// or a dropped connection says nothing: the mint may have acted and the answer
-// been lost on the way, so a recovery step meeting one leaves its stored
-// outputs for the next pass. cashu-ts wraps a 12xxx answer in
-// `StaleKeysetError`, with the mint's answer as `cause`.
-function isMintRefusal(err: unknown): boolean {
-  return isMintOperationError(
-    err instanceof StaleKeysetError ? err.cause : err,
-  );
-}
-
-// Whether a failure after a swap or melt was sent proves the mint did nothing.
-// Only a mint refusal does, and not "already spent" (see `isAlreadySpentError`)
-// or "pending" (see `isPendingRefusal`). Anything else, including an error
-// raised here after the mint's answer arrived, leaves open that the mint
-// signed outputs only the stored preview can recover.
-function isDefiniteRefusal(err: unknown): boolean {
-  if (!isMintRefusal(err) || isPendingRefusal(err)) return false;
-  return !isAlreadySpentError(asWalletError(err, "mint-error"));
-}
-
-// The NUT error codes the wallet branches on (the registry in cashu/nuts
-// error_codes.md, which cashu-ts v5 exports as `MintErrorCode`).
-const NUT_PROOFS_ALREADY_SPENT = 11001;
-const NUT_PROOFS_PENDING = 11002;
-const NUT_OUTPUTS_ALREADY_SIGNED = 11003;
-const NUT_OUTPUTS_PENDING = 11004;
-const NUT_QUOTE_PENDING = 20005;
-const NUT_PENDING_CODES = new Set([
-  NUT_PROOFS_PENDING,
-  NUT_OUTPUTS_PENDING,
-  NUT_QUOTE_PENDING,
-]);
-
-// The inputs, outputs or quote are tied up in an operation the mint has not
-// finished, possibly our own: cashu-ts's NUT-19 retry of a request a gateway
-// timed out meets exactly this while the first attempt is still paying. Mints
-// that send a generic code say it in words.
-function isPendingRefusal(err: unknown): boolean {
-  if (!isMintOperationError(err)) return false;
-  return NUT_PENDING_CODES.has(err.code) || /pending/i.test(err.message);
-}
-
-// 11003: an output reuses a counter this phrase has already had signed (a
-// restore that missed a keyset or unit, the phrase in use on another phone).
-// Nothing moved, and the inputs are good; the cure is to catch the counters up
-// and try again, never to refuse the coins or settle a nutzap.
-function isReusedCounter(err: unknown): boolean {
-  return (
-    asWalletError(err, "mint-error").mintCode === NUT_OUTPUTS_ALREADY_SIGNED
-  );
-}
+// ---- Restore support ----
 
 // A mint without NUT-09 says so in /v1/info. An empty list says nothing, so
 // the restore is tried.
 function advertisesNoRestore(mintUrl: string): boolean {
   const nuts = storedMint(mintUrl)?.supportedNuts;
   return nuts !== undefined && nuts.length > 0 && !nuts.includes(9);
-}
-
-// The other way a mint without NUT-09 says so: a plain 404 from the endpoint.
-// Any other failure of a restore is not that answer, and is retried.
-function isRestoreMissing(err: unknown): boolean {
-  return (
-    err instanceof HttpResponseError &&
-    !isMintOperationError(err) &&
-    err.status === 404
-  );
-}
-
-// cashu-ts retries lost requests on NUT-19 mints, so "already spent" may be our
-// own earlier attempt succeeding. It means "the mint has taken these inputs",
-// never "the operation failed"; callers must ask the mint which.
-//
-// By code where sent: 11003 (outputs already signed) also says "already" but
-// means a reused counter, and reading it as spent drops inputs the mint never
-// took. The text is the fallback for mints that send no code.
-function isAlreadySpentError(err: WalletError): boolean {
-  if (err.mintCode === NUT_PROOFS_ALREADY_SPENT) return true;
-  if (err.mintCode === NUT_OUTPUTS_ALREADY_SIGNED) return false;
-  const text = err.detail ?? err.message;
-  if (/already signed|signed before|blinded/i.test(text)) return false;
-  return /spent|already|TOKEN_ALREADY/i.test(text);
-}
-
-// Whether a failure is the radio rather than the mint, read from the whole
-// cause chain. An operation meeting an unseen keyset id refreshes first, and a
-// failed refresh surfaces as `UnknownKeysetError: ... mint refresh failed` with
-// the transport error as `cause`; the top line never says network. The receive
-// path branches on this, and misreading a dead zone as a mint refusal refuses a
-// good token that should have been stored offline.
-function isNetworkFailure(err: unknown): boolean {
-  // Bounded so a cycle in `cause` cannot hang the error path.
-  let current: unknown = err;
-  for (let depth = 0; current != null && depth < 8; depth += 1) {
-    // The mint answered, so its wording ("payment timeout") says nothing about
-    // the transport.
-    if (isMintOperationError(current)) return false;
-    // cashu-ts wraps every transport failure in it: a refused connection, a
-    // dropped socket, its own request timeout.
-    if (current instanceof NetworkError) return true;
-    // Several keysets' keys failing to load arrive as one error per keyset.
-    if (Array.isArray(current)) return current.some(isNetworkFailure);
-    current = current instanceof Error ? current.cause : undefined;
-  }
-  return false;
-}
-
-// Whether a failure before any swap left says nothing about the coins: the
-// radio, a rate limit or a server error (an HTTP failure that is not a NUT
-// error), or a keyset the mint was never successfully asked about. Coins are
-// refused for good only on a NUT error or a local check the mint's own keys
-// disprove; after anything else they wait for the next try.
-function isMintSilent(err: unknown): boolean {
-  let current: unknown = err;
-  // Bounded so a cycle in `cause` cannot hang the error path.
-  for (let depth = 0; current != null && depth < 8; depth += 1) {
-    if (isMintOperationError(current)) return false;
-    if (current instanceof WalletError) {
-      return current.code === "offline" || current.code === "tor-blocked";
-    }
-    if (current instanceof HttpResponseError) return true;
-    if (current instanceof UnknownKeysetError && !current.refreshed) {
-      return true;
-    }
-    const cause = current instanceof Error ? current.cause : undefined;
-    // Several keysets' keys failing to load arrive as one error per keyset.
-    if (Array.isArray(cause)) return cause.some(isMintSilent);
-    current = cause;
-  }
-  return isNetworkFailure(err);
-}
-
-function asWalletError(err: unknown, fallback: WalletErrorCode): WalletError {
-  if (err instanceof WalletError) return err;
-  // The mint's 12xxx answer, wrapped in cashu-ts's instruction to its caller.
-  // The copy stays clear of the words `isAlreadySpentError` looks for.
-  if (err instanceof StaleKeysetError) {
-    return new WalletError(
-      "mint-error",
-      { key: "wallet.svc.keyset_rotated" },
-      t("wallet.svc.keyset_rotated_body"),
-    );
-  }
-  if (isMintOperationError(err)) {
-    // No detail: `String(err)` is the same text again behind a class name.
-    return new WalletError("mint-error", err.message, undefined, {
-      mintCode: err.code,
-    });
-  }
-  const message = err instanceof Error ? err.message : String(err);
-  // The platform's own text ("Network request failed") would follow ours in
-  // whatever language the OS speaks, adding nothing.
-  if (isNetworkFailure(err)) {
-    return new WalletError("offline", { key: "wallet.svc.mint_unreachable" });
-  }
-  // A server error, a rate limit or a proxy's page in the mint's place. The
-  // body can be a whole HTML page, so it is not shown; the status says enough.
-  if (
-    err instanceof HttpResponseError &&
-    (err.status >= 500 || err.status === 429)
-  ) {
-    return new WalletError(fallback, {
-      key: "wallet.svc.mint_http_error",
-      vars: { status: err.status },
-    });
-  }
-  return new WalletError(fallback, message);
 }
 
 // ---- Network policy ----
@@ -501,10 +285,6 @@ function walletOptions(unit: string): {
     counterSource,
   };
 }
-
-// How long a cached keyset is trusted online. Mints rotate rarely; a day keeps
-// fees and keys current without a round trip per send.
-const KEYSET_TTL_MS = 24 * 60 * 60 * 1000;
 
 function storedMint(mintUrl: string): StoredMint | undefined {
   return useWalletStore.getState().mints[normalizeMintUrl(mintUrl)];
@@ -1184,7 +964,7 @@ export function mintHoldings(mintUrl: string): {
   const add = (key: string, proofs: StoredProof[]): void => {
     const { mintUrl: owner, unit } = parseAccountKey(key);
     if (owner !== url) return;
-    const value = proofs.reduce((sum, p) => sum + p.amount, 0);
+    const value = sumProofs(proofs);
     byUnit.set(unit, (byUnit.get(unit) ?? 0) + value);
   };
   for (const [key, proofs] of Object.entries(state.proofs)) add(key, proofs);
@@ -1667,9 +1447,17 @@ async function receiveTokenOnce(
     assertSameWallet(epoch);
     creditProofs(url, info.unit, result.keep, { verified: true });
     markClaimed(info);
-    store.updateTx(txId, { status: "completed", swapPreview: undefined });
+    // What landed, net of the mint's input fees, which is what the row and the
+    // "+amount" both say.
+    const received = result.keep.reduce((s, p) => s + p.amount.toNumber(), 0);
+    store.updateTx(txId, {
+      status: "completed",
+      amount: received,
+      fee: Math.max(0, info.amount - received),
+      swapPreview: undefined,
+    });
     return {
-      amount: info.amount,
+      amount: received,
       unit: info.unit,
       mintUrl: url,
       memo: info.memo,
@@ -1758,11 +1546,11 @@ function overOfflineCap(
 ): boolean {
   const cap = OFFLINE_UNVERIFIED_CAP[unit];
   if (cap === undefined) return false;
-  const held = (
-    useWalletStore.getState().proofs[accountKey(mintUrl, unit)] ?? []
-  )
-    .filter((p) => p.verified !== true)
-    .reduce((sum, p) => sum + p.amount, 0);
+  const held = sumProofs(
+    (useWalletStore.getState().proofs[accountKey(mintUrl, unit)] ?? []).filter(
+      (p) => p.verified !== true,
+    ),
+  );
   return held + amount > cap;
 }
 
@@ -1903,19 +1691,13 @@ export interface SendQuote {
 export interface PreparedSend extends SendQuote {
   txId: string;
   token: string;
+  // The same coins without their DLEQ proofs, when those carry the token past
+  // one private message: what a bitchat phone can be sent.
+  compactToken?: string;
 }
 
-// Whole days a send was priced from a fee schedule past `KEYSET_TTL_MS`, the
-// age at which it is no longer trusted online, or null while fresh. Every
-// screen that confirms a send says so: a mint that raised its input fee since
-// takes more than the quote said.
-export function staleFeeDays(
-  pricedFromCacheAgeMs: number | undefined,
-): number | null {
-  if (pricedFromCacheAgeMs === undefined) return null;
-  if (pricedFromCacheAgeMs < KEYSET_TTL_MS) return null;
-  return Math.floor(pricedFromCacheAgeMs / KEYSET_TTL_MS);
-}
+// Re-exported for the send confirmations that show it.
+export { staleFeeDays } from "@core/payments/keyset-age";
 
 // `keysetCacheAtMs` is stamped whenever keysets (and `input_fee_ppk`) refresh.
 function feeCacheAgeMs(mintUrl: string): number | undefined {
@@ -1957,7 +1739,7 @@ export async function quoteSend(params: {
       }).send;
     const chosen = verifiedFirst(account.proofs, send);
     const selected = matchStored(account.proofs, chosen);
-    const spend = selected.reduce((s, p) => s + p.amount, 0);
+    const spend = sumProofs(selected);
     // `matchStored` silently drops proofs it cannot map. Trusted blindly, that
     // quotes `exact: true` with a short or empty list and a negative fee, and
     // `prepareSend` reserves nothing, serializes a worthless token and reports
@@ -2030,7 +1812,10 @@ export async function prepareSend(params: {
       "inexact",
       {
         key: "wallet.svc.spend_changed",
-        vars: { spend: quote.spend, unit: quote.unit },
+        vars: {
+          spend: amountParts(quote.spend, quote.unit).amount,
+          unit: unitLabel(quote.unit),
+        },
       },
       t("wallet.svc.spend_changed_body"),
     );
@@ -2040,15 +1825,12 @@ export async function prepareSend(params: {
       "inexact",
       {
         key: "wallet.svc.inexact_title",
-        vars: {
-          amount: params.amount,
-          unit: quote.unit,
-        },
+        vars: amountParts(params.amount, quote.unit),
       },
       t("wallet.svc.inexact_detail", {
-        spend: quote.spend,
-        unit: quote.unit,
-        extra: quote.spend - quote.amount,
+        spend: amountParts(quote.spend, quote.unit).amount,
+        unit: unitLabel(quote.unit),
+        extra: amountParts(quote.spend - quote.amount, quote.unit).amount,
       }),
     );
   }
@@ -2086,7 +1868,16 @@ export async function prepareSend(params: {
     token,
   });
 
-  return { ...quote, txId, token };
+  const compactToken =
+    utf8ByteLength(token) > PRIVATE_MESSAGE_MAX_CONTENT_BYTES
+      ? buildToken(quote.mintUrl, quote.proofs, quote.unit, params.memo, false)
+      : undefined;
+  return {
+    ...quote,
+    txId,
+    token,
+    ...(compactToken !== undefined && { compactToken }),
+  };
 }
 
 export function confirmSend(txId: string): void {
@@ -2173,7 +1964,9 @@ export function failSend(txId: string, reason: TxFailure): void {
 }
 
 // The named mint, or one covering the amount alone: a token cannot combine
-// proofs from two mints.
+// proofs from two mints. Of those, the largest balance that still covers it
+// after the mint's cached input fees (unknown fees count as none), so one
+// mint's fees never fail a send another could pay.
 function pickAccount(
   amount: number,
   unit: string,
@@ -2185,9 +1978,13 @@ function pickAccount(
     .map(([key, proofs]) => ({
       mintUrl: key.slice(0, key.length - unit.length - 1),
       proofs,
-      balance: proofs.reduce((s, p) => s + p.amount, 0),
+      balance: sumProofs(proofs),
     }))
-    .sort((a, b) => b.balance - a.balance);
+    .sort(
+      (a, b) =>
+        b.balance - a.balance ||
+        (a.mintUrl < b.mintUrl ? -1 : a.mintUrl > b.mintUrl ? 1 : 0),
+    );
 
   if (candidates.length === 0) {
     throw new WalletError(
@@ -2209,67 +2006,33 @@ function pickAccount(
     return hit;
   }
 
-  const covering = candidates.find((c) => c.balance >= amount);
-  if (covering) return covering;
+  const covering = candidates.filter((c) => c.balance >= amount);
+  const afterFees = covering.find(
+    (c) =>
+      selectProofsForAmount(
+        c.proofs,
+        amount,
+        storedMint(c.mintUrl)?.feePpkByKeysetId,
+      ) !== null,
+  );
+  const picked = afterFees ?? covering.at(0);
+  if (picked) return picked;
 
   const total = candidates.reduce((s, c) => s + c.balance, 0);
   if (total >= amount) {
     throw new WalletError(
       "insufficient",
       { key: "wallet.svc.split_across_mints" },
-      t("wallet.svc.no_single_mint", { amount, unit }),
+      t("wallet.svc.no_single_mint", amountParts(amount, unit)),
     );
   }
   throw new WalletError("insufficient", {
     key: "wallet.svc.have_tried_send",
-    vars: { total, unit, amount },
+    vars: {
+      ...amountParts(amount, unit),
+      total: amountParts(total, unit).amount,
+    },
   });
-}
-
-// A selection from the verified coins alone when they can make it, else from
-// all of them. `select` throws, or comes back short, when the pool cannot.
-function verifiedFirst(
-  proofs: StoredProof[],
-  select: (pool: StoredProof[]) => Proof[],
-): Proof[] {
-  const verified = proofs.filter((p) => p.verified === true);
-  if (verified.length > 0 && verified.length < proofs.length) {
-    try {
-      const chosen = select(verified);
-      if (chosen.length > 0) return chosen;
-    } catch {
-      // Not enough among the verified: every coin is a candidate.
-    }
-  }
-  return select(proofs);
-}
-
-// verifiedFirst for a selection that resolves later.
-async function verifiedFirstAsync<T>(
-  proofs: StoredProof[],
-  select: (pool: StoredProof[]) => Promise<T>,
-): Promise<T> {
-  const verified = proofs.filter((p) => p.verified === true);
-  if (verified.length > 0 && verified.length < proofs.length) {
-    try {
-      return await select(verified);
-    } catch {
-      // Not enough among the verified: every coin is a candidate.
-    }
-  }
-  return select(proofs);
-}
-
-// By secret, so a reservation removes exactly the rows cashu-ts chose. Drops
-// what it cannot find; callers check the count.
-function matchStored(stored: StoredProof[], chosen: Proof[]): StoredProof[] {
-  const bySecret = new Map(stored.map((p) => [p.secret, p]));
-  const out: StoredProof[] = [];
-  for (const proof of chosen) {
-    const hit = bySecret.get(proof.secret);
-    if (hit) out.push(hit);
-  }
-  return out;
 }
 
 // ---- Refresh / reconcile ----
@@ -2419,7 +2182,7 @@ async function refreshAccountOnce(
       recordTx({
         kind: "swap",
         status: "failed",
-        amount: lost.reduce((s, p) => s + p.amount, 0),
+        amount: sumProofs(lost),
         unit,
         mintUrl: url,
         spentRemoved: true,
@@ -2441,7 +2204,7 @@ async function refreshAccountOnce(
       const outcome = await swapIntoFreshProofs(wallet, url, unit, underived);
       if (outcome.status === "swapped") {
         result.swapped += outcome.received;
-        result.securedForBackup = underived.reduce((s, p) => s + p.amount, 0);
+        result.securedForBackup = sumProofs(underived);
       }
     }
   }
@@ -2456,7 +2219,7 @@ async function refreshAccountOnce(
   );
   let attempted = 0;
   for (const [receipt, coins] of groups) {
-    const face = coins.reduce((s, p) => s + p.amount, 0);
+    const face = sumProofs(coins);
     // A receipt worth no more than its own fee cannot be swapped alone. Not
     // merged into another receipt, which would tie their fates together.
     if (
@@ -2483,20 +2246,6 @@ async function refreshAccountOnce(
     0,
   );
   return result;
-}
-
-// Coins with no receipt form one group.
-function groupByReceipt(coins: StoredProof[]): Map<string, StoredProof[]> {
-  const groups = new Map<string, StoredProof[]>();
-  for (const coin of coins) {
-    const receipt = coin.receiptTxId ?? "";
-    groups.set(receipt, [...(groups.get(receipt) ?? []), coin]);
-  }
-  return groups;
-}
-
-function oldestOf(coins: StoredProof[]): number {
-  return Math.min(...coins.map((p) => p.receivedAtMs ?? 0));
 }
 
 // The mint's NUT-02 fee for spending `coins`, from the freshly loaded keysets.
@@ -2533,7 +2282,7 @@ async function swapIntoFreshProofs(
 ): Promise<SwapOutcome> {
   const store = useWalletStore.getState();
   const epoch = walletEpoch;
-  const face = inputs.reduce((s, p) => s + p.amount, 0);
+  const face = sumProofs(inputs);
   const txId = newTxId();
   let staged = false;
   // Before the keys a prepare may fetch, and again before the swap.
@@ -2631,7 +2380,7 @@ function refuseReceipt(
   store.removeProofs(url, unit, secrets);
   store.unmarkTokensClaimed(secrets);
   const token = buildToken(url, coins, unit);
-  const face = coins.reduce((s, p) => s + p.amount, 0);
+  const face = sumProofs(coins);
   const row = store.history.find((tx) => tx.id === receipt);
   if (row === undefined) {
     recordTx({
@@ -2650,12 +2399,6 @@ function refuseReceipt(
     ...(row.kind === "send" ? txFailure("wallet.svc.reclaim_refused") : reason),
     token,
   });
-}
-
-function receiptsOf(coins: StoredProof[]): Set<string> {
-  return new Set(
-    coins.flatMap((p) => (p.receiptTxId !== undefined ? [p.receiptTxId] : [])),
-  );
 }
 
 // Close offline receipts none of whose coins this wallet still holds: swapped
@@ -3174,8 +2917,7 @@ function accountsToRedeem(): string[] {
       proofs.filter((p) => p.verified !== true && !claimed.has(p.secret)),
     );
     const swappable = [...receipts.values()].filter(
-      (coins) =>
-        coins.reduce((s, p) => s + p.amount, 0) > feeForProofs(coins, fees),
+      (coins) => sumProofs(coins) > feeForProofs(coins, fees),
     );
     if (swappable.length === 0) continue;
     due.push({
@@ -3743,12 +3485,30 @@ export async function quoteLightningWithdrawal(params: {
   assertMintNetworkAllowed();
   const unit = params.unit ?? "sat";
   const url = normalizeMintUrl(params.mintUrl);
-  const invoice = params.invoice.trim().replace(/^lightning:/i, "");
-  if (!/^ln(bc|tb|bcrt)[0-9a-z]+$/i.test(invoice)) {
+  const invoice = bareInvoice(params.invoice);
+  if (invoice === null) {
     throw new WalletError(
       "invalid-invoice",
       { key: "wallet.svc.not_an_invoice" },
       t("wallet.svc.not_an_invoice_body"),
+    );
+  }
+  // An earlier payment of it may still go through, and the user was told not
+  // to pay it again until the mint says.
+  const inDoubt = useWalletStore
+    .getState()
+    .history.some(
+      (tx) =>
+        tx.kind === "melt" &&
+        tx.status === "pending" &&
+        tx.invoice?.toLowerCase() === invoice,
+    );
+  if (inDoubt) {
+    throw new WalletError(
+      "mint-error",
+      { key: "wallet.svc.lock_in_doubt" },
+      t("wallet.svc.payment_in_doubt_body"),
+      { inDoubt: true },
     );
   }
 
@@ -3766,13 +3526,17 @@ export async function quoteLightningWithdrawal(params: {
   const feeReserve = quote.fee_reserve.toNumber();
   const total = amount + feeReserve;
 
-  const balance = (
-    useWalletStore.getState().proofs[accountKey(url, unit)] ?? []
-  ).reduce((s, p) => s + p.amount, 0);
+  const balance = sumProofs(
+    useWalletStore.getState().proofs[accountKey(url, unit)] ?? [],
+  );
   if (balance < total) {
     throw new WalletError("insufficient", {
       key: "wallet.svc.invoice_needs",
-      vars: { total, unit, balance },
+      vars: {
+        total: amountParts(total, unit).amount,
+        unit: unitLabel(unit),
+        balance: amountParts(balance, unit).amount,
+      },
     });
   }
 
@@ -3816,7 +3580,7 @@ function selectForMelt(
     // `matchStored` drops unmapped proofs, which would under-fund the melt.
     if (
       selected.length !== chosen.length ||
-      selected.reduce((s, p) => s + p.amount, 0) < quote.total
+      sumProofs(selected) < quote.total
     ) {
       throw new Error("melt selection did not map back to stored proofs");
     }
@@ -3835,7 +3599,7 @@ function selectForMelt(
   }
   return {
     selected,
-    total: selected.reduce((sum, p) => sum + p.amount, 0),
+    total: sumProofs(selected),
   };
 }
 
@@ -3891,7 +3655,7 @@ async function swapDownForMelt(
       // Raced by another payment; nothing sent, the melt's reservation reports it.
       return selection;
     }
-    spending = inputs.reduce((sum, p) => sum + p.amount, 0);
+    spending = sumProofs(inputs);
     store.addTx({
       id: txId,
       kind: "swap",
@@ -4187,11 +3951,11 @@ export async function consolidateMints(params: {
 
   const store = useWalletStore.getState();
   const available = store.proofs[accountKey(from, unit)] ?? [];
-  const sourceBalance = available.reduce((s, p) => s + p.amount, 0);
+  const sourceBalance = sumProofs(available);
   if (sourceBalance <= 0) {
     throw new WalletError("insufficient", {
       key: "wallet.svc.nothing_to_move",
-      vars: { mint: hostOf(from), unit },
+      vars: { mint: hostOf(from), unit: unitLabel(unit) },
     });
   }
 
@@ -4341,10 +4105,18 @@ async function getNutzapPrivKeyHex(): Promise<string> {
   // Single-flight: two concurrent first reads would each mint a key, and the
   // loser's pubkey could be published while the keychain holds the other.
   nutzapPrivKey ??= (async () => {
+    const generation = currentWipeGeneration();
     const existing = asNutzapKey(await readSecret(P2PK_KEY_ITEM));
     if (existing !== null) return existing;
+    // A panic wipe that starts mid-read must not find a key minted after its
+    // keychain sweep: the next identity would publish it and link the two.
+    if (!isCurrentWipeGeneration(generation)) throw lockedError();
     const fresh = bytesToHex(secp256k1.utils.randomSecretKey());
     await writeSecret(P2PK_KEY_ITEM, fresh);
+    if (!isCurrentWipeGeneration(generation)) {
+      await deleteSecret(P2PK_KEY_ITEM);
+      throw lockedError();
+    }
     return fresh;
   })();
   try {
@@ -4352,8 +4124,9 @@ async function getNutzapPrivKeyHex(): Promise<string> {
     if (walletEpoch === epoch) nutzapKeySeen = key;
     return key;
   } catch (error) {
-    // Do not cache a locked keychain as the answer.
-    nutzapPrivKey = null;
+    // Do not cache a locked keychain as the answer, nor clear a newer
+    // epoch's read.
+    if (walletEpoch === epoch) nutzapPrivKey = null;
     throw error;
   }
 }
@@ -4695,10 +4468,10 @@ export async function findNutzapTarget(params: {
   const shared = info.mintUrls.find(
     (advertised) =>
       acceptsUnit(info, advertised, params.unit) &&
-      (
+      sumProofs(
         state.proofs[accountKey(normalizeMintUrl(advertised), params.unit)] ??
-        []
-      ).reduce((s, p) => s + p.amount, 0) >= params.amount,
+          [],
+      ) >= params.amount,
   );
   if (shared === undefined) {
     return { ok: false, reason: t("wallet.pay.why_no_shared_mint") };
@@ -4827,7 +4600,7 @@ export function startNutzapWatcher(params: {
         // phone announce them.
         const blocked = useBlockedStore
           .getState()
-          .isBlocked(`nostr_${zap.senderPubkey}`);
+          .isBlocked(nostrId(zap.senderPubkey));
         if (amount > 0 && !blocked) {
           params.onRedeemed?.(amount, zap.unit, zap.senderPubkey);
         }

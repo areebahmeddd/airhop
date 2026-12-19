@@ -38,6 +38,7 @@ enum AirhopBLEQueue {
 private enum BLEEvent {
   static let packetReceived = "AirhopBLE.packetReceived"
   static let linkConnected = "AirhopBLE.linkConnected"
+  static let linkMaxFrameChanged = "AirhopBLE.linkMaxFrameChanged"
   static let linkDisconnected = "AirhopBLE.linkDisconnected"
   static let rssiUpdated = "AirhopBLE.rssiUpdated"
   static let adapterStateChanged = "AirhopBLE.adapterStateChanged"
@@ -59,14 +60,14 @@ final class AirhopBLEModule: RCTEventEmitter {
   // connection attempt if the CBPeripheral is deallocated, and `connect(_:)`
   // does not retain it for us.
   private var centralLinks: [String: CBPeripheral] = [:]
-  // bitchat-ios TransportConfig.bleMaxCentralLinks.
+  // bitchat TransportConfig.bleMaxCentralLinks.
   private static let maxCentralLinks = 6
   // Central links whose characteristic is discovered and notifying, i.e. the
   // only ones that can actually carry a write. Retained-but-not-ready links
   // live in centralLinks without appearing here.
   private var readyCentralLinks: Set<String> = []
   // CoreBluetooth never times out a connect, so a peer that leaves mid-dial
-  // would hold a slot until Bluetooth restarts. bitchat-ios allows 8s.
+  // would hold a slot until Bluetooth restarts. bitchat allows 8s.
   private static let centralReadyTimeoutSec: TimeInterval = 10
   private var centralAttempts: [String: UInt64] = [:]
   private var nextCentralAttempt: UInt64 = 0
@@ -79,12 +80,16 @@ final class AirhopBLEModule: RCTEventEmitter {
   // A scan without duplicates reports each peer once, so a central link that
   // drops on screen is not found again until the scan restarts. One restart
   // per interval at most, so a peer that keeps failing is redialed at that
-  // pace rather than in a loop. bitchat-ios scans with duplicates on screen
+  // pace rather than in a loop. bitchat scans with duplicates on screen
   // to the same end. On `queue`.
   private static let rescanDelaySec: TimeInterval = 5
   private var rescanPending = false
   // linkID -> CBCentral (peripheral role connections from remote centrals)
   private var peripheralLinks: [String: CBCentral] = [:]
+  // linkID -> the maxFrame last reported for a subscribed central. Only
+  // subscribed ones: a central that writes first has had no linkConnected for
+  // a change to amend.
+  private var peripheralMaxFrames: [String: Int] = [:]
 
   // Per-link RSSI pollers.
   //
@@ -155,6 +160,7 @@ final class AirhopBLEModule: RCTEventEmitter {
     [
       BLEEvent.packetReceived,
       BLEEvent.linkConnected,
+      BLEEvent.linkMaxFrameChanged,
       BLEEvent.linkDisconnected,
       BLEEvent.rssiUpdated,
       BLEEvent.adapterStateChanged,
@@ -173,7 +179,7 @@ final class AirhopBLEModule: RCTEventEmitter {
       }
       self.overdueDials.removeAll()
       // A scan without duplicates reports each peer once, so a peer whose dial
-      // was canceled is found again only by a fresh scan, as in bitchat-ios.
+      // was canceled is found again only by a fresh scan.
       self.restartScan()
     }
   }
@@ -441,7 +447,7 @@ final class AirhopBLEModule: RCTEventEmitter {
   }
 
   // Also cancels every link this side dialed, pending dials included, as
-  // bitchat-ios's BLEService does when it stops. Otherwise an Away phone stays
+  // bitchat's BLEService does when it stops. Otherwise an Away phone stays
   // connected to its neighbors and is woken by their traffic, and after a
   // panic wipe the new identity announces down the connection that carried
   // the old one's LEAVE. Invisible only stops advertising, so it keeps them.
@@ -499,8 +505,6 @@ final class AirhopBLEModule: RCTEventEmitter {
           "supported": false,
           "poweredOn": false,
           "authorization": "unknown",
-          "locationRequiredForScan": false,
-          "locationServicesEnabled": true,
           // Present here as well as in the full answer below: the
           // reconciler reads every field, and a missing one arrives in
           // JS as undefined rather than as an error anyone would see.
@@ -530,13 +534,6 @@ final class AirhopBLEModule: RCTEventEmitter {
         "supported": manager.state != .unsupported,
         "poweredOn": manager.state == .poweredOn,
         "authorization": authorization,
-        // Both are Android concerns. CoreBluetooth has no location
-        // coupling to assert away, so there is nothing here for the
-        // shared blocker logic to weigh: `locationRequiredForScan` false
-        // is what stops it inventing a blocker that cannot apply on this
-        // platform, and the toggle beside it is then never read.
-        "locationRequiredForScan": false,
-        "locationServicesEnabled": true,
         // Android-only inputs to the power policy. CoreBluetooth
         // exposes no scan-rate control, so a battery reading here would
         // have nothing to drive; -1 tells the policy to leave the mode
@@ -556,15 +553,6 @@ final class AirhopBLEModule: RCTEventEmitter {
   // pretending to offer something the platform will not do.
   @objc
   func requestEnableBluetooth(
-    _ resolve: @escaping RCTPromiseResolveBlock,
-    rejecter reject: @escaping RCTPromiseRejectBlock
-  ) {
-    resolve(false)
-  }
-
-  // Android-only; location never gates BLE scanning here.
-  @objc
-  func openLocationSettings(
     _ resolve: @escaping RCTPromiseResolveBlock,
     rejecter reject: @escaping RCTPromiseRejectBlock
   ) {
@@ -599,10 +587,9 @@ final class AirhopBLEModule: RCTEventEmitter {
   }
 
   // Asks every subscribed central for a short connection interval while live
-  // media is sent or watched, as bitchat raises connection priority for a
-  // stream, and for .medium afterwards: CoreBluetooth cannot withdraw a
-  // request, so a central asked once keeps .medium for the rest of that
-  // connection rather than whatever it chose itself. Only the peripheral role
+  // media is sent or watched, and for .medium afterwards: CoreBluetooth cannot
+  // withdraw a request, so a central asked once keeps .medium for the rest of
+  // that connection rather than whatever it chose itself. Only the peripheral role
   // has this call; CoreBluetooth gives a central no say over the interval.
   @objc
   func setLiveMediaActive(
@@ -865,9 +852,8 @@ extension AirhopBLEModule: CBCentralManagerDelegate {
   ) {
     let linkID = centralLinkID(for: peripheral)
     guard centralLinks[linkID] == nil else { return }
-    // Ceiling on simultaneous central-role links, matching bitchat-ios
-    // TransportConfig.bleMaxCentralLinks. A phone in a crowded room that
-    // dials every advertiser it sees exhausts the controller and thrashes;
+    // Ceiling on simultaneous central-role links. A phone in a crowded room
+    // that dials every advertiser it sees exhausts the controller and thrashes;
     // flood routing reaches the rest of the room through the links it has.
     guard centralLinks.count < Self.maxCentralLinks else { return }
     // Retain before connecting. CoreBluetooth does not hold a strong
@@ -1046,9 +1032,15 @@ extension AirhopBLEModule: CBPeripheralDelegate {
     guard !readyCentralLinks.contains(linkID) else { return }
     readyCentralLinks.insert(linkID)
     centralAttempts.removeValue(forKey: linkID)
+    // The longest frame this link delivers whole, which JS sizes fragments by:
+    // an acknowledged write reaches the attribute maximum as a long write, and
+    // one without response whatever the MTU allows (drainCentralLink).
+    let maxFrame = max(
+      peripheral.maximumWriteValueLength(for: .withResponse),
+      peripheral.maximumWriteValueLength(for: .withoutResponse))
     sendEvent(
       withName: BLEEvent.linkConnected,
-      body: ["linkID": linkID, "role": "central", "rssi": -99])
+      body: ["linkID": linkID, "role": "central", "rssi": -99, "maxFrame": maxFrame])
   }
 
   func peripheral(
@@ -1153,6 +1145,7 @@ extension AirhopBLEModule: CBPeripheralManagerDelegate {
       discardWrites(linkID)
     }
     peripheralLinks.removeAll()
+    peripheralMaxFrames.removeAll()
   }
 
   func peripheralManager(
@@ -1179,9 +1172,15 @@ extension AirhopBLEModule: CBPeripheralManagerDelegate {
     let linkID = peripheralLinkID(for: central)
     peripheralLinks[linkID] = central
     if liveMediaActive { applyConnectionLatency(to: central) }
+    // A notification cannot be a long write, so this link delivers whole only
+    // what the central's MTU allows, often well under 512 bytes. A central
+    // usually settles its MTU before subscribing, but CoreBluetooth reports no
+    // later change to a peripheral, so didReceiveWrite reads it again.
+    let maxFrame = central.maximumUpdateValueLength
+    peripheralMaxFrames[linkID] = maxFrame
     sendEvent(
       withName: BLEEvent.linkConnected,
-      body: ["linkID": linkID, "role": "peripheral", "rssi": -99])
+      body: ["linkID": linkID, "role": "peripheral", "rssi": -99, "maxFrame": maxFrame])
   }
 
   func peripheralManager(
@@ -1192,6 +1191,7 @@ extension AirhopBLEModule: CBPeripheralManagerDelegate {
     AirhopLog.ble.notice("BLE link down (peripheral)")
     let linkID = peripheralLinkID(for: central)
     peripheralLinks.removeValue(forKey: linkID)
+    peripheralMaxFrames.removeValue(forKey: linkID)
     discardWrites(linkID)
     sendEvent(withName: BLEEvent.linkDisconnected, body: ["linkID": linkID])
   }
@@ -1229,6 +1229,15 @@ extension AirhopBLEModule: CBPeripheralManagerDelegate {
       let linkID = peripheralLinkID(for: central)
       if peripheralLinks[linkID] == nil {
         peripheralLinks[linkID] = central
+      }
+      // An MTU exchange that landed after the subscription shows here first,
+      // since a peripheral hears of it through nothing else.
+      let maxFrame = central.maximumUpdateValueLength
+      if let reported = peripheralMaxFrames[linkID], reported != maxFrame {
+        peripheralMaxFrames[linkID] = maxFrame
+        sendEvent(
+          withName: BLEEvent.linkMaxFrameChanged,
+          body: ["linkID": linkID, "maxFrame": maxFrame])
       }
       sendEvent(
         withName: BLEEvent.packetReceived,

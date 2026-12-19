@@ -11,12 +11,7 @@
 
 import { t } from "@i18n";
 import { useSettingsStore } from "@store/settings-store";
-import {
-  accountKey,
-  bootstrapWalletStorage,
-  useWalletStore,
-  whenWalletHydrated,
-} from "@store/wallet-store";
+import { accountKey, useWalletStore } from "@store/wallet-store";
 import {
   MintFabric,
   simInvoice,
@@ -32,7 +27,11 @@ import {
   reconcile,
   resetWalletService,
 } from "../wallet-service";
-import { strangersTokenAt } from "./wallet-test-helpers";
+import {
+  openMintWorld,
+  spendable,
+  strangersTokenAt,
+} from "./wallet-test-helpers";
 
 jest.setTimeout(60_000);
 
@@ -41,12 +40,6 @@ const RECIPIENT_P2PK = "02" + "11".repeat(32);
 
 let world: World;
 let fabric: MintFabric;
-
-function spendable(): number {
-  return (
-    useWalletStore.getState().proofs[accountKey(fabric.url, UNIT)] ?? []
-  ).reduce((sum, p) => sum + p.amount, 0);
-}
 
 function reservedTotal(): number {
   return Object.values(useWalletStore.getState().reserved).reduce(
@@ -64,11 +57,11 @@ function strangersToken(sats: number): Promise<string> {
 }
 
 beforeAll(async () => {
-  await bootstrapWalletStorage();
-  await whenWalletHydrated();
-  world = new World({ seed: 61, name: "wallet-stale-keyset" });
-  fabric = new MintFabric(world, "https://stale.test");
-  fabric.install();
+  ({ world, fabric } = await openMintWorld(
+    61,
+    "wallet-stale-keyset",
+    "https://stale.test",
+  ));
 });
 
 afterAll(() => {
@@ -95,7 +88,7 @@ describe("a claim after the mint rotated", () => {
 
     expect((await receiveToken(token)).outcome).toBe("swapped");
 
-    expect(spendable()).toBe(8);
+    expect(spendable(fabric.url)).toBe(8);
     expect(rows("receive").map((tx) => tx.status)).toEqual(["completed"]);
   });
 
@@ -119,7 +112,7 @@ describe("a claim after the mint rotated", () => {
         .getState()
         .history.some((tx) => tx.swapPreview !== undefined),
     ).toBe(false);
-    expect(spendable()).toBe(8);
+    expect(spendable(fabric.url)).toBe(8);
   });
 });
 
@@ -140,7 +133,7 @@ describe("a nutzap lock after the mint rotated", () => {
     expect(locked.reduce((s, p) => s + p.amount.toNumber(), 0)).toBe(8);
     expect(rows("nutzap-out")).toHaveLength(1);
     expect(reservedTotal()).toBe(0);
-    expect(spendable()).toBe(8);
+    expect(spendable(fabric.url)).toBe(8);
   });
 });
 
@@ -160,7 +153,7 @@ describe("an offline receipt redeemed after the mint rotated", () => {
     await reconcile();
     await reconcile();
 
-    expect(spendable()).toBe(8);
+    expect(spendable(fabric.url)).toBe(8);
     const coins =
       useWalletStore.getState().proofs[accountKey(fabric.url, UNIT)] ?? [];
     expect(coins.every((p) => p.verified === true)).toBe(true);
@@ -183,7 +176,7 @@ describe("a Lightning payment after the mint rotated", () => {
     const paid = await payLightningInvoice(quote);
 
     expect(paid.paid).toBe(32);
-    expect(spendable()).toBe(64 - 32 - paid.fee);
+    expect(spendable(fabric.url)).toBe(64 - 32 - paid.fee);
     expect(reservedTotal()).toBe(0);
     expect(
       useWalletStore

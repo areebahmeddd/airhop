@@ -1,11 +1,16 @@
 // Private group wire + crypto (0x25 messages, creator-signed state over Noise).
 import { ed25519, x25519 } from "@noble/curves/ed25519.js";
+import { bytesToHex } from "@noble/hashes/utils.js";
 import {
   decodeGroupEnvelope,
   decodeGroupState,
   decodeRoster,
   encodeGroupState,
   encodeRoster,
+  GROUP_MAX_EPOCH,
+  GROUP_MAX_EPOCH_STEP,
+  GROUP_MAX_MEMBERS,
+  GROUP_NAME_MAX_BYTES,
   groupFingerprint,
   groupStateAction,
   newGroupID,
@@ -61,7 +66,7 @@ describe("group state (invite/key update)", () => {
     const group: BitchatGroup = {
       groupID: newGroupID(),
       name: "trip planning",
-      epoch: 0,
+      epoch: 1,
       members: [creator.member, other.member],
       creatorFingerprint: creator.member.fingerprint,
     };
@@ -74,6 +79,70 @@ describe("group state (invite/key update)", () => {
     expect(decoded.members).toHaveLength(2);
     expect([...decoded.key]).toEqual([...key]);
     expect(verifyGroupState(decoded)).toBe(true);
+  });
+
+  it("carries a full group at its largest, and refuses one member more", () => {
+    // 64-byte names, a Nostr route each and every member an admin: the
+    // biggest state the cap allows.
+    const people = Array.from({ length: GROUP_MAX_MEMBERS }, (_, i) =>
+      member(`${i}`.padEnd(64, "x")),
+    );
+    for (const p of people) {
+      p.member.nostrPubkeyHex = bytesToHex(
+        crypto.getRandomValues(new Uint8Array(32)),
+      );
+    }
+    const creator = people[0];
+    const group: BitchatGroup = {
+      groupID: newGroupID(),
+      name: "n".repeat(GROUP_NAME_MAX_BYTES),
+      epoch: 3,
+      members: people.map((p) => p.member),
+      creatorFingerprint: creator.member.fingerprint,
+      adminFingerprints: people.map((p) => p.member.fingerprint),
+    };
+    const state = signGroupState(group, newGroupKey(), creator.signPriv)!;
+    const bytes = encodeGroupState(state)!;
+    // The gift wrap test in bitchat-envelope sends 16 KiB.
+    expect(bytes.length).toBeLessThan(16 * 1024);
+    const decoded = decodeGroupState(bytes)!;
+    expect(decoded.members).toHaveLength(GROUP_MAX_MEMBERS);
+    expect(decoded.members[63].nostrPubkeyHex).toBe(
+      people[63].member.nostrPubkeyHex,
+    );
+    expect(verifyGroupState(decoded)).toBe(true);
+
+    const extra = member("one too many").member;
+    expect(
+      signGroupState(
+        { ...group, members: [...group.members, extra] },
+        newGroupKey(),
+        creator.signPriv,
+      ),
+    ).toBeNull();
+  });
+
+  // Outside bitchat's range, a state it refuses would split the roster, and
+  // the ceiling's next rotation would wrap to 0.
+  it.each([0, GROUP_MAX_EPOCH + 1])("refuses a state at epoch %d", (epoch) => {
+    const creator = member("creator");
+    const group: BitchatGroup = {
+      groupID: newGroupID(),
+      name: "g",
+      epoch,
+      members: [creator.member],
+      creatorFingerprint: creator.member.fingerprint,
+    };
+    const state = signGroupState(group, newGroupKey(), creator.signPriv)!;
+    expect(decodeGroupState(encodeGroupState(state)!)).toBeNull();
+    const top = signGroupState(
+      { ...group, epoch: GROUP_MAX_EPOCH },
+      newGroupKey(),
+      creator.signPriv,
+    )!;
+    expect(decodeGroupState(encodeGroupState(top)!)?.epoch).toBe(
+      GROUP_MAX_EPOCH,
+    );
   });
 
   it("fails verification if the roster is tampered", () => {
@@ -128,7 +197,7 @@ describe("group message (0x25)", () => {
       senderSigningPrivKey: sender.signPriv,
       timestampMs: 1,
       groupID,
-      epoch: 0,
+      epoch: 1,
       key: newGroupKey(),
     })!;
     const env = decodeGroupEnvelope(payload)!;
@@ -167,7 +236,6 @@ describe("groupStateAction", () => {
   const member = (fingerprint: string) => ({
     fingerprint,
     nickname: "x",
-    noiseKey: new Uint8Array(32),
     signingKey: new Uint8Array(32),
   });
 
@@ -181,13 +249,13 @@ describe("groupStateAction", () => {
     epoch,
   });
 
-  test("a first-contact invite that includes us is applied", () => {
+  it("a first-contact invite that includes us is applied", () => {
     expect(
       groupStateAction(state(CREATOR, [CREATOR, ME]), { myFingerprint: ME }),
     ).toBe("apply");
   });
 
-  test("a new epoch from the same creator is applied", () => {
+  it("a new epoch from the same creator is applied", () => {
     expect(
       groupStateAction(state(CREATOR, [CREATOR, ME]), {
         heldCreatorFingerprint: CREATOR,
@@ -196,7 +264,7 @@ describe("groupStateAction", () => {
     ).toBe("apply");
   });
 
-  test("the real creator dropping us from the roster is a removal", () => {
+  it("the real creator dropping us from the roster is a removal", () => {
     expect(
       groupStateAction(state(CREATOR, [CREATOR]), {
         heldCreatorFingerprint: CREATOR,
@@ -205,7 +273,7 @@ describe("groupStateAction", () => {
     ).toBe("remove");
   });
 
-  test("an attacker naming themselves creator cannot replace the roster", () => {
+  it("an attacker naming themselves creator cannot replace the roster", () => {
     expect(
       groupStateAction(state(ATTACKER, [ATTACKER, ME]), {
         heldCreatorFingerprint: CREATOR,
@@ -217,7 +285,7 @@ describe("groupStateAction", () => {
   // A roster we were never in, for a group we do not hold, is somebody else's
   // group rather than an eviction. The removal branch stays reachable only with
   // a held group.
-  test("a roster for a group we do not hold is refused, not removed", () => {
+  it("a roster for a group we do not hold is refused, not removed", () => {
     expect(
       groupStateAction(state(CREATOR, [CREATOR]), { myFingerprint: ME }),
     ).toBe("reject");
@@ -225,7 +293,7 @@ describe("groupStateAction", () => {
 
   // Same fingerprint, different key: the fingerprint is a hash of the Noise
   // key, but the roster pairs it with a signing key the state itself supplies.
-  test("a state whose creator signs with another key is refused", () => {
+  it("a state whose creator signs with another key is refused", () => {
     expect(
       groupStateAction(state(CREATOR, [CREATOR, ME]), {
         heldCreatorFingerprint: CREATOR,
@@ -236,7 +304,7 @@ describe("groupStateAction", () => {
   });
 
   // An old state from the real creator, replayed, must not re-run a removal.
-  test("a stale epoch is refused before the removal branch", () => {
+  it("a stale epoch is refused before the removal branch", () => {
     expect(
       groupStateAction(state(CREATOR, [CREATOR], 1), {
         heldCreatorFingerprint: CREATOR,
@@ -246,7 +314,18 @@ describe("groupStateAction", () => {
     ).toBe("reject");
   });
 
-  test("the creator check runs before the roster check", () => {
+  it("a jump past the epoch step is refused, one at it applied", () => {
+    const ctx = {
+      heldCreatorFingerprint: CREATOR,
+      heldEpoch: 2,
+      myFingerprint: ME,
+    };
+    const at = (epoch: number) => state(CREATOR, [CREATOR, ME], epoch);
+    expect(groupStateAction(at(2 + GROUP_MAX_EPOCH_STEP), ctx)).toBe("apply");
+    expect(groupStateAction(at(3 + GROUP_MAX_EPOCH_STEP), ctx)).toBe("reject");
+  });
+
+  it("the creator check runs before the roster check", () => {
     // Same input differing only in the held creator. If the roster check ran
     // first, both of these would come back "remove".
     const hostile = state(ATTACKER, [ATTACKER]);
@@ -262,5 +341,43 @@ describe("groupStateAction", () => {
         myFingerprint: ME,
       }),
     ).toBe("remove");
+  });
+
+  // Two co-admins rotating at once both reach the same epoch with different
+  // keys. Every member keeps the smaller key, so they converge.
+  describe("two rotations to the same epoch", () => {
+    const low = new Uint8Array(32).fill(1);
+    const high = new Uint8Array(32).fill(2);
+    const ctx = (heldKey: Uint8Array) => ({
+      heldCreatorFingerprint: CREATOR,
+      heldEpoch: 2,
+      heldKey,
+      myFingerprint: ME,
+    });
+    const at2 = (key: Uint8Array) => ({
+      ...state(CREATOR, [CREATOR, ME], 2),
+      key,
+    });
+
+    it("the smaller key replaces the held one", () => {
+      expect(groupStateAction(at2(low), ctx(high))).toBe("apply");
+    });
+
+    it("the larger key is refused", () => {
+      expect(groupStateAction(at2(high), ctx(low))).toBe("reject");
+    });
+
+    it("the same key is applied again", () => {
+      expect(groupStateAction(at2(low), ctx(low))).toBe("apply");
+    });
+
+    it("a newer epoch is applied whatever its key", () => {
+      expect(
+        groupStateAction(
+          { ...state(CREATOR, [CREATOR, ME], 3), key: high },
+          ctx(low),
+        ),
+      ).toBe("apply");
+    });
   });
 });

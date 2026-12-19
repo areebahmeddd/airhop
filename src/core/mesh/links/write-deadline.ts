@@ -4,9 +4,9 @@
 
 import { PacketType } from "../wire/packet-codec";
 
-// bitchat's live video branch value (BLEOutboundPacketPolicy.liveQueueDeadline,
-// 1.5 s). A live frame later than this has missed every jitter buffer behind
-// it, and holding it only delays the frames queued after it.
+// bitchat's live queue deadline, 1.5 s. A live frame later than this has missed
+// every jitter buffer behind it, and holding it only delays the frames queued
+// after it.
 export const LIVE_WRITE_TTL_MS = 1_500;
 
 // Push-to-talk and live video: worthless once late, and sent at a steady rate,

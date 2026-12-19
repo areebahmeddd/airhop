@@ -1,9 +1,6 @@
 // Polyfill must be the first import. Required before any @noble/* usage.
 import "react-native-get-random-values";
 
-import NativeAirhopApp from "@bridge/NativeAirhopApp";
-import AirhopBLE from "@bridge/NativeAirhopBLE";
-import type { Identity } from "@core/crypto/identity";
 import { loadIdentity } from "@core/crypto/identity";
 import { sweepOrphanedSecrets } from "@core/crypto/keychain";
 import { JetBrainsMono_400Regular } from "@expo-google-fonts/jetbrains-mono";
@@ -14,6 +11,7 @@ import DmList from "@features/chat/dm-list";
 import { JoinLinkSheet } from "@features/chat/join-link-sheet";
 import MessageThread from "@features/chat/message-thread";
 import NotificationCenter from "@features/chat/notification-center";
+import RingAlertSheet from "@features/chat/ring-alert-sheet";
 import { StartNewSheet } from "@features/chat/start-new-sheet";
 import PeerList from "@features/discovery/peer-list";
 import LockScreen from "@features/lock/lock-screen";
@@ -31,26 +29,13 @@ import WalletScreen, {
 } from "@features/wallet/wallet-screen";
 import {
   initI18n,
-  LANGUAGES,
-  needsRelaunch,
   refreshDeviceLanguage,
-  resolvePreference,
-  t,
-  translatorFor,
   useT,
   useTPlural,
-  useWantedLanguage,
   type TranslationKey,
 } from "@i18n";
 import { arrowBack, isRTLLayout } from "@i18n/layout";
-import { getBatterySettingsTargets } from "@platform/battery-optimization";
-import {
-  ensureBlePermissions,
-  hasBlePermissions,
-  type BlePermissionResult,
-} from "@platform/ble-permissions";
-import { succeeded } from "@platform/haptics";
-import { showBlockedAlert } from "@platform/permissions";
+import { crossedThreshold } from "@platform/haptics";
 import {
   Feather,
   type FeatherIconName,
@@ -58,8 +43,7 @@ import {
 import { watchAppLock } from "@services/app-lock";
 import { startAttachmentCleanup } from "@services/attachment-cache";
 import { setAudioForPlayback } from "@services/audio-session";
-import { startBackgroundNotice } from "@services/background-notice";
-import { registerBootStartTask, syncBootStart } from "@services/boot-start";
+import { registerBootStartTask } from "@services/boot-start";
 import { registerKeepAliveTask } from "@services/keep-alive";
 import { planLaunch, readLaunchIdentity } from "@services/launch-identity";
 import {
@@ -68,90 +52,52 @@ import {
   joinSheetPrefill,
   shareInstead,
 } from "@services/link-router";
-import {
-  hasLocationPermission,
-  requestLocationPermission,
-} from "@services/location-service";
+import { hasLocationPermission } from "@services/location-service";
 import { sweepMediaIfDue } from "@services/media-retention";
 import {
-  destroyMeshService,
-  getMeshService,
-  initMeshService,
-  type MeshService,
-} from "@services/mesh-service";
+  handleBannerAction,
+  startMeshDependents,
+  startMeshWithPermissions,
+} from "@services/mesh-launch";
+import { destroyMeshService, getMeshService } from "@services/mesh-service";
 import {
   startMessageRetention,
   sweepMessagesIfDue,
 } from "@services/message-retention";
 import { clearMoveMarker, readMoveMarker } from "@services/move-marker";
-import { handleQuickAction } from "@services/notification-actions";
-import { startNotificationPipeline } from "@services/notification-pipeline";
 import {
   configureNotifications,
   dismissNearbyNotification,
   dismissNotificationsFor,
   dismissPaymentNotifications,
-  isAppActive,
-  notifyPaymentReceived,
-  requestNotificationPermission,
   setNotificationNavigator,
   setNotificationsActiveChannel,
   setTabNavigator,
 } from "@services/notification-service";
-import {
-  rebindNutzapWatcher,
-  setNutzapRebinder,
-  setNutzapWatcher,
-} from "@services/nutzap-watcher-handle";
 import { panicWipe } from "@services/panic-wipe";
-import { startReclaimFollow } from "@services/payment-router";
-import {
-  applyPresence,
-  applyStartupPresence,
-  resumePresence,
-} from "@services/presence-service";
-import { startReachabilityWatch } from "@services/reachability";
+import { applyPresence } from "@services/presence-service";
 import {
   notifyTorAppForeground,
-  primeTorRoutingOnStartup,
   revalidateTorRouting,
 } from "@services/tor-routing";
-import { turnOnLocation } from "@services/turn-on-location";
 import { discardStaleVideoWork } from "@services/video-prepare";
-import {
-  initWalletService,
-  publishOwnNutzapInfo,
-  reconcile,
-  reconcileIfDue,
-  startNutzapWatcher,
-} from "@services/wallet-service";
-import {
-  currentWipeGeneration,
-  isCurrentWipeGeneration,
-} from "@services/wipe-generation";
+import { reconcileIfDue } from "@services/wallet-service";
 import { isPanicWipePending } from "@services/wipe-marker";
 import { useActivityStore } from "@store/activity-store";
-import { showAlert } from "@store/alert-store";
 import { selectLockOpen, useAppLockStore } from "@store/app-lock-store";
 import {
   flushChatPersistence,
   settleStaleSendsOnce,
   useChatStore,
 } from "@store/chat-store";
-import {
-  useMeshBanners,
-  useMeshStateStore,
-  type BannerAction,
-} from "@store/mesh-state-store";
+import { useMeshBanners, useMeshStateStore } from "@store/mesh-state-store";
 import { hasUnseenPeers, usePeerStore } from "@store/peer-store";
 import {
   acknowledgePermissionPrimer,
-  showPermissionPrimer,
   usePermissionPrimerStore,
 } from "@store/permission-primer-store";
 import { useSettingsStore } from "@store/settings-store";
 import { useTransferStore } from "@store/transfer-store";
-import { useWalletStore } from "@store/wallet-store";
 import AlertModal from "@ui/components/alert-modal";
 import Avatar from "@ui/components/avatar";
 import {
@@ -159,12 +105,13 @@ import {
   installGlobalErrorHandler,
 } from "@ui/components/error-boundary";
 import MeshStatusBar from "@ui/components/mesh-status-bar";
-import RingAlertSheet from "@ui/components/ring-alert-sheet";
 import SearchField from "@ui/components/search-field";
 import TransferBadge from "@ui/components/transfer-badge";
+import UnreadBadge from "@ui/components/unread-badge";
 import {
   FontSize,
   FontWeight,
+  HEADER_ICON_SIZE,
   hitSlopFor,
   LineHeight,
   MaxFontScale,
@@ -181,11 +128,10 @@ import {
   type ChannelFilter,
   type DmFilter,
 } from "@utils/chat-filter";
+import { chatListOf, type ChatList } from "@utils/chat-list";
 import { isMeshLink } from "@utils/deep-link";
-import { amountParts } from "@utils/format";
 import { sumUnread } from "@utils/unread";
 import { peerIDToUsername } from "@utils/username";
-import { settleOr } from "@utils/with-timeout";
 import { useFonts } from "expo-font";
 import { NavigationBar } from "expo-navigation-bar";
 import { StatusBar } from "expo-status-bar";
@@ -214,12 +160,14 @@ import {
   usePanGesture,
   type PanGestureConfig,
 } from "react-native-gesture-handler";
+import { useSharedValue } from "react-native-reanimated";
 import {
   initialWindowMetrics,
   SafeAreaProvider,
   SafeAreaView,
 } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
+import { useRtlRelaunchNotice } from "./use-rtl-relaunch-notice";
 
 // Layout direction is a native flag that React Native reads once, at startup,
 // before anything mounts. Setting it here, at module scope, is the only place
@@ -252,7 +200,6 @@ DeviceEventEmitter.addListener("AirhopBLE.meshStopRequested", () => {
   applyPresence("away", mesh === null ? "" : peerIDToUsername(mesh.peerID));
 });
 
-type ChatSubTab = "channels" | "dms";
 type ChatView =
   { kind: "list" } | { kind: "thread"; channel: string } | { kind: "search" };
 
@@ -267,420 +214,6 @@ interface MessageTarget {
 
 // Placeholder peer ID shown before identity is loaded from secure storage.
 const FALLBACK_PEER_ID = "0000000000000000";
-
-// The timeouts below are in launch order: show the primer, prompt for
-// permissions, then check the grant (the identity read's is in
-// services/launch-identity). Each is a backstop against a step that can hang
-// rather than fail, which the app cannot detect from the inside.
-
-// The primer is a sheet the user dismisses, so this is deliberately long enough
-// to read it twice. It guards against the sheet never appearing at all, and is
-// not a limit on how long someone may take.
-const PRIMER_TIMEOUT_MS = 120_000;
-
-// How long the permission conversation may hold the mesh start.
-//
-// `PermissionsAndroid.requestMultiple` settles when the user answers a dialog
-// hosted by another process, so it can be orphaned by an Activity destroyed
-// while the dialog is up, which is what an OEM that reaps the Activity behind a
-// foreground service does. Past this deadline the mesh starts regardless and the
-// radio controller reads the real grant off the device, as it would have anyway.
-const PERMISSION_PROMPT_TIMEOUT_MS = 60_000;
-
-// A `PermissionsAndroid.check` is a synchronous binder call behind a promise, so
-// anything past this is the binder wedged rather than a slow answer.
-const PERMISSION_CHECK_TIMEOUT_MS = 3_000;
-
-// Request the BLE runtime permissions the OS requires, THEN start the mesh.
-// Without the grant, native startScanning/startAdvertising throw and are
-// swallowed: a silent, total discovery failure. A denial is surfaced rather
-// than left quiet (see applyBlePermissionResult), and the service still starts
-// so Nostr (internet) transport keeps working even when BLE is unavailable.
-async function startMeshWithPermissions(
-  identity: Identity,
-  nickname: string,
-): Promise<void> {
-  // Explain the ask before the OS makes it, once per install.
-  //
-  // Gated on the permission not already being held, so it never appears for a
-  // returning user whose grant is settled, and on the flag, so a user who
-  // declined does not get the lecture again on every launch. It resolves however
-  // the sheet is dismissed, so nothing here can hang: a primer that failed to
-  // resolve would hold BLE startup behind it forever, which is a far worse bug
-  // than the one it exists to prevent.
-  //
-  // Android-only in practice, and correctly so: hasBlePermissions() resolves
-  // true on iOS, where CoreBluetooth prompts on first use and carries Airhop's
-  // NSBluetoothAlwaysUsageDescription string. That prompt IS the primer there,
-  // and iOS has no location coupling to explain away. The sheet still renders
-  // correctly on iOS if it is ever shown; it simply is not needed.
-  //
-  // Both awaits below are time-boxed, and the deadline is the point of them
-  // rather than a nicety. Everything from here to initMeshService() is a
-  // conversation with the OS about permissions, and the mesh must not wait for it
-  // to finish. It is not a conversation the app controls: the primer resolves on
-  // a sheet the user has to dismiss, and `PermissionsAndroid.requestMultiple`
-  // settles on a dialog hosted by another process, which an Activity teardown
-  // can orphan. Either one going quiet would leave a running app with no mesh at
-  // all and a Mesh tab reading "starting..." for the rest of the session, which
-  // is indistinguishable from a broken radio.
-  //
-  // Missing the deadline costs nothing that matters. The radio controller reads
-  // the real grant off the device on its first pass and publishes the true
-  // blocker, so a permission answer that arrives late, or never, changes only
-  // how quickly the banner is right, not whether the mesh exists.
-  const settings = useSettingsStore.getState();
-  if (
-    !settings.permissionPrimerSeen &&
-    !(await settleOr(hasBlePermissions(), PERMISSION_CHECK_TIMEOUT_MS, false))
-  ) {
-    settings.markPermissionPrimerSeen();
-    await settleOr(showPermissionPrimer(), PRIMER_TIMEOUT_MS, undefined);
-    // The sheet never came up, or came up and was never dismissed. Put the
-    // store back in step so a later caller is not told a primer is on screen.
-    acknowledgePermissionPrimer();
-  }
-
-  // `null` is "the OS never answered", which is different from every answer it
-  // could have given and must not be rendered as one. Nothing is published for
-  // it: the controller's own reading of the device is the better source, and
-  // guessing here would put a red banner over a permission the user may well
-  // have granted.
-  const perm = await settleOr<BlePermissionResult | null>(
-    ensureBlePermissions(),
-    PERMISSION_PROMPT_TIMEOUT_MS,
-    null,
-  );
-  if (perm !== null) applyBlePermissionResult(perm);
-
-  // Apply the persisted Tor preference BEFORE the mesh starts, so the very first
-  // relay pool is built on the right socket: the capped one on iOS, routed
-  // through Tor for a Tor user, so the clear net never leaks.
-  //
-  // Guarded because it is the last thing standing between here and the mesh
-  // existing. As a bare call, a throw here stops initMeshService on the next line
-  // from running, and because this function is void-ed at both call sites the
-  // failure is silent: a fully rendered app whose getMeshService() returns null
-  // forever.
-  try {
-    primeTorRoutingOnStartup();
-  } catch {
-    // Tor is a preference, not a prerequisite. The pool comes up on the direct
-    // socket and the Privacy screen reports Tor as off, which is true.
-  }
-  initMeshService(identity, nickname);
-  // A new mesh assumes the foreground, and the mount effect's AppState report
-  // reached no mesh. On an iOS relaunch into the background (Bluetooth state
-  // restoration) that would run the radios and the location heartbeat as if on
-  // screen until the first AppState change.
-  getMeshService()?.setAppForeground(AppState.currentState !== "background");
-  applyStartupPresence();
-  // Re-syncs the native auto-start flag on every real launch, in case a
-  // toggle's own write was ever missed.
-  syncBootStart(useSettingsStore.getState());
-  // The grant may have landed while the mesh was still being built, and the
-  // controller stops retrying once it has published a permission blocker. This
-  // is the nudge that turns "denied" into a running radio without a relaunch.
-  getMeshService()?.retryRadios();
-  startMeshDependents();
-}
-
-// Turn a permission answer into the one reason the mesh cannot run.
-//
-// Split out so the startup path and the Permissions screen cannot drift: both
-// need the blocked/denied distinction and the Settings deep link.
-function applyBlePermissionResult(perm: BlePermissionResult): void {
-  // Record WHY the mesh cannot run, not merely that it cannot.
-  //
-  // A single "granted" boolean would collapse two situations that need
-  // different responses: denied but re-askable, and denied for good. Only the
-  // first is fixed by asking again, so rendering both as "Bluetooth permission
-  // needed" sends half of them nowhere. The controller re-reads the device on
-  // its first pass and corrects this either way; setting it here means the
-  // banner is right during the very first frames rather than after the first
-  // reconcile.
-  const blocker = useMeshStateStore.getState().setBleBlocker;
-  // Recorded separately, and BEFORE the mesh starts, so the controller's first
-  // reconcile refines the platform's coarse "denied" into the permanent form
-  // rather than offering a prompt that will never appear.
-  useMeshStateStore.getState().setBlePermissionBlocked(perm.blockedForever);
-  if (perm.granted) {
-    blocker("starting");
-  } else if (perm.locationRequired) {
-    // Android 11 and below, where what the user was just shown was a location
-    // dialog. Checked before the blocked/denied split because both of those
-    // resolve to the same action, so naming the right permission matters more
-    // than distinguishing them. See BleBlocker in the mesh state store.
-    blocker("location-permission");
-  } else if (perm.blockedForever) {
-    blocker("permission-blocked");
-  } else {
-    blocker("permission-denied");
-  }
-  if (!perm.granted && perm.blockedForever) {
-    // The OS will not prompt again, so the only way out is Settings. Same
-    // deep-linked dialog the camera and photo flows use, rather than a
-    // dead-end box reciting a path to tap through.
-    showBlockedAlert({
-      label: t("permission.bluetooth.label"),
-      purpose: t("permission.bluetooth.purpose"),
-    });
-  }
-  // A denial that can still be re-asked gets no dialog. The Mesh banner already
-  // says what is wrong and carries the button that fixes it, and stacking a
-  // modal on top of that is two things to dismiss for one problem.
-}
-
-// The mesh startMeshDependents last ran for. See below.
-let dependentsStartedFor: MeshService | null = null;
-
-// Follows the mint list for NIP-61; replaced, never stacked, on a restart.
-let stopMintFollow: (() => void) | null = null;
-
-function mintSetKey(mints: Record<string, unknown>): string {
-  return Object.keys(mints).sort().join(" ");
-}
-
-// Everything that rides on a started mesh: notifications, the wallet, and the
-// permission prompts that are not the mesh's own.
-//
-// Separated from the mesh start so it is unmistakable that nothing here can
-// prevent the mesh existing. Every branch is fire-and-forget by design.
-//
-// Once per mesh, whoever started it. A launch that finds a mesh already
-// running (a boot start, or an Activity recreated under the foreground
-// service) leaves the mesh alone but still owes it these, and a second call
-// for the same mesh must not stack watchers or prompt twice. A new mesh, after
-// a wipe re-onboards, gets its own run.
-function startMeshDependents(): void {
-  const mesh = getMeshService();
-  if (mesh === null || mesh === dependentsStartedFor) return;
-  dependentsStartedFor = mesh;
-
-  // Arrivals become notifications, bell entries and the badge. Idempotent:
-  // a boot start may already have started it for this mesh.
-  const nickname = peerIDToUsername(mesh.peerID);
-  startNotificationPipeline(
-    () => nickname,
-    (channel) => getMeshService()?.mentionSuffixFor(channel) ?? null,
-    handleQuickAction,
-  );
-  startBackgroundNotice();
-
-  // A network coming back nudges relays, Tor, queued mail and the wallet.
-  startReachabilityWatch();
-  startReclaimFollow();
-
-  // Open the encrypted ecash store and settle anything left in flight. Proofs
-  // live in an AES-256 MMKV file whose key is in the Keychain/Keystore, so this
-  // is async and must happen before the Wallet tab can spend. Failure leaves
-  // the wallet locked rather than silently falling back to plaintext storage.
-  //
-  // `reconcile` then finishes the work a previous session could not: Lightning
-  // deposits whose invoice was paid after the app was closed, and reserved
-  // sends whose recipient has since redeemed them.
-  void (async () => {
-    // A panic wipe can land in any await gap below. Re-checked after each one so
-    // startup cannot resurrect the identity it destroyed. See wipe-generation.ts.
-    const generation = currentWipeGeneration();
-
-    const unlocked = await initWalletService();
-    if (!unlocked || !isCurrentWipeGeneration(generation)) return;
-
-    // Settling leftovers is a background chore, not a prerequisite. It walks
-    // every pending deposit and reserved send, one mint round trip at a time,
-    // so on a bad network it can take minutes. Awaiting it here would hold the
-    // nutzap watcher behind it and quietly drop incoming payments for that
-    // whole window. Nothing below depends on its result.
-    void reconcile().catch(() => {
-      // Offline, or the mint is down. Retried on the next launch.
-    });
-
-    // Register how to (re)attach the nutzap watcher, then attach it.
-    //
-    // Registered rather than only called, because the watcher captures a
-    // NostrClient and that instance dies with every transport rebuild, so without
-    // rebinding, toggling Tor or internet fallback ends NIP-61 for the rest of the
-    // session and silently stops redeeming incoming payments. The mesh service
-    // calls the rebinder after it builds a transport, so the subscription follows
-    // the client instead of outliving it.
-    setNutzapRebinder(() => {
-      const live = getMeshService()?.getNostrClient();
-      const myPubkey = getMeshService()?.getNostrPubKeyHex();
-      if (!live || !myPubkey) {
-        // Internet is off, or the mesh is stopped. Drop the old subscription
-        // rather than leaving it against a closed pool.
-        setNutzapWatcher(null);
-        return;
-      }
-      if (!isCurrentWipeGeneration(generation)) return;
-      // setNutzapWatcher stops whatever it replaces, so this cannot stack.
-      setNutzapWatcher(
-        startNutzapWatcher({
-          myPubkey,
-          client: live,
-          onRedeemed: (amount, unit, from) => {
-            const parts = amountParts(amount, unit);
-            const payer = from.slice(0, 12);
-            // An alert would wait unseen while the app is away, so a
-            // notification says it instead.
-            if (!isAppActive()) {
-              void notifyPaymentReceived(parts.amount, parts.unit, payer);
-              return;
-            }
-            succeeded();
-            showAlert(
-              t("wallet.nutzap.received_title", parts),
-              t("wallet.nutzap.received_body", { from: payer }),
-            );
-          },
-        }),
-      );
-    });
-
-    const client = getMeshService()?.getNostrClient();
-    const privKey = getMeshService()?.getNostrPrivKey();
-    if (!client || !privKey) return;
-    // Tell the network how to pay us (NIP-61 kind 10019). A no-op without a
-    // mint configured.
-    await publishOwnNutzapInfo({
-      client,
-      privKey,
-      relays: client.activeRelays,
-    });
-    if (!isCurrentWipeGeneration(generation)) return;
-    rebindNutzapWatcher();
-
-    // The 10019 and the watcher's `#u` filter follow the mint list. Keyed on
-    // the set: records change on every keyset refresh.
-    stopMintFollow?.();
-    stopMintFollow = useWalletStore.subscribe((state, prev) => {
-      if (mintSetKey(state.mints) === mintSetKey(prev.mints)) return;
-      if (!isCurrentWipeGeneration(generation)) return;
-      const live = getMeshService()?.getNostrClient();
-      const key = getMeshService()?.getNostrPrivKey();
-      if (live && key) {
-        void publishOwnNutzapInfo({
-          client: live,
-          privKey: key,
-          relays: live.activeRelays,
-        });
-      }
-      rebindNutzapWatcher();
-    });
-  })();
-
-  // Remaining permission prompts, sequenced one after another so the OS never
-  // shows two at once (concurrent prompts race on a fresh install: the
-  // notification prompt gets swallowed, and can crash). Runs after the
-  // mesh has started so BLE is never held up waiting on any of them.
-  //   1. Location powers the geohash public channels (#block...#region): without a
-  //      position the app cannot resolve its cell, so they stay BLE-only and
-  //      never show internet participants or bitchat traffic. On Android the BLE
-  //      grant above already covers it; on iOS this is the only place it is asked.
-  //   2. Notifications, last, so it lands cleanly after the others.
-  void (async () => {
-    const granted =
-      (await hasLocationPermission()) || (await requestLocationPermission());
-    // Reflect the grant on the Mesh banner: without it the location channels
-    // reach only people nearby, and saying so beats a quietly small room.
-    useMeshStateStore.getState().setLocationGranted(granted);
-    if (granted) getMeshService()?.refreshGeoChannels();
-    await requestNotificationPermission();
-  })();
-}
-
-// Carry out the fix a Mesh banner offers.
-//
-// The banner names an intent; this turns it into the platform call. Keeping the
-// two apart means the store stays free of native imports and Linking, and the
-// copy for a blocker lives next to the logic that decides the blocker applies.
-//
-// Every branch ends by re-reading the device rather than assuming the fix
-// worked: the user may cancel the Bluetooth dialog, or wander out of Settings
-// without changing anything, and a banner that clears itself optimistically is
-// how you end up with a green UI over a dead radio.
-//
-// Not the Tor screen: that is in-app navigation, handled where the tab state
-// lives.
-async function handleBannerAction(
-  kind: Exclude<BannerAction, "open-tor-settings">,
-  nickname: string,
-): Promise<void> {
-  switch (kind) {
-    case "resume":
-      resumePresence(nickname);
-      return;
-
-    case "enable-bluetooth": {
-      // Android can show the system enable dialog in place. iOS cannot (Apple
-      // provides no API to turn the radio on from inside an app), so it
-      // resolves false and falls back to Settings rather than offering a
-      // button that does nothing.
-      const enabled = await AirhopBLE.requestEnableBluetooth().catch(
-        () => false,
-      );
-      if (!enabled) await Linking.openSettings().catch(() => undefined);
-      break;
-    }
-
-    case "open-location-settings": {
-      const opened = await AirhopBLE.openLocationSettings().catch(() => false);
-      if (!opened) await Linking.openSettings().catch(() => undefined);
-      break;
-    }
-
-    case "open-app-settings":
-      await Linking.openSettings().catch(() => undefined);
-      break;
-
-    // Shared with the banner inside a location channel, so the two cannot
-    // disagree. It retries the radios itself on a grant.
-    case "enable-location":
-      await turnOnLocation();
-      return;
-
-    case "open-background-limits": {
-      // Walk the ladder for this device and stop at the first screen that
-      // opens: the OEM's own autostart list where one is known (Xiaomi's,
-      // Oppo's, vivo's), then the standard battery-optimization list, which
-      // exists everywhere and is where the whitelist actually lives. There is
-      // no single Android surface for this, which is exactly why describing
-      // where to tap does not work: the path differs on every skin.
-      //
-      // The two kinds dispatch differently and cannot be swapped: an ACTION
-      // goes through sendIntent, which builds Intent(action) and pre-resolves
-      // it, while a URL goes through openURL, which builds ACTION_VIEW on the
-      // parsed URI. An action posted as an `intent:` URL resolves to nothing.
-      //
-      // Acknowledged either way. The whitelist itself is not readable back, so
-      // "did it work" is unanswerable; taking the user to the right screen is
-      // the whole of what the app can do, and repeating the advice afterwards
-      // would be nagging someone who has already acted on it.
-      useSettingsStore.getState().markBackgroundLimitsAcknowledged();
-      let opened = false;
-      for (const target of getBatterySettingsTargets()) {
-        opened = await (
-          target.kind === "intent"
-            ? Linking.sendIntent(target.action)
-            : Linking.openURL(target.uri)
-        ).then(
-          () => true,
-          () => false,
-        );
-        if (opened) break;
-      }
-      // Nothing on the ladder resolved: an OEM that has moved its screens and a
-      // stripped build with no battery settings activity. The app's own
-      // settings page always exists and battery controls are reachable from it,
-      // so it is a landing place rather than a dead end.
-      if (!opened) await Linking.openSettings().catch(() => undefined);
-      // Nothing about the radios changed, so there is nothing to re-read.
-      return;
-    }
-  }
-  getMeshService()?.retryRadios();
-}
 
 // ---- Root component ----
 
@@ -726,56 +259,7 @@ function AppContent(): React.JSX.Element {
   const T = useT();
   const TP = useTPlural();
 
-  // The restart notice, and the only place it is raised.
-  //
-  // A right-to-left language is a preference until the next launch (see
-  // `@i18n`), and two routes arrive there: the picker, and a first launch on a
-  // right-to-left phone. One owner, so both say the same thing once.
-  //
-  // Written in the language being waited for, not the one on screen: its reader
-  // is by definition somebody who cannot read the current UI language.
-  const languagePreference = useSettingsStore((s) => s.language);
-  // Watched too, so a phone-language change under "system" raises it.
-  const wantedLanguage = useWantedLanguage();
-  const noticeShownFor = useRef<string | null>(null);
-  useEffect(() => {
-    // Cleared once nothing waits, so going back and choosing it again re-asks.
-    if (!needsRelaunch(languagePreference)) {
-      noticeShownFor.current = null;
-      return;
-    }
-    const target = resolvePreference(languagePreference);
-    if (noticeShownFor.current === target) return;
-    noticeShownFor.current = target;
-    const inTarget = translatorFor(target);
-    // Offered where the platform allows it, not merely asked for: a warm start
-    // flips the frame while the JS context survives, so only a cold process gets
-    // both. iOS cannot relaunch itself (App Store policy), so there this stays a
-    // notice. Platform check, not module presence: AirhopApp exists on iOS too,
-    // for recentLog, and rejects restart there.
-    const canRestart = Platform.OS === "android";
-    showAlert(
-      inTarget("settings.language.rtl_title"),
-      inTarget("settings.language.rtl_body", {
-        value: inTarget(LANGUAGES[target].nameKey),
-      }),
-      canRestart
-        ? [
-            { text: inTarget("common.cancel"), style: "cancel" },
-            {
-              text: inTarget("settings.language.rtl_restart"),
-              onPress: () => {
-                // A refused restart leaves the app running and the notice
-                // already read, so the user does by hand what the body asks.
-                void NativeAirhopApp?.restart().catch(() => {});
-              },
-            },
-          ]
-        : // Passed rather than left to the alert's default, which would say
-          // OK in the language on screen under a title in the target one.
-          [{ text: inTarget("common.ok") }],
-    );
-  }, [languagePreference, wantedLanguage]);
+  useRtlRelaunchNotice();
 
   // appReady guards against a flash of the welcome screen on every launch.
   // The identity check is async, so nothing renders until it resolves.
@@ -827,8 +311,7 @@ function AppContent(): React.JSX.Element {
   const [onboardingStep, setOnboardingStep] = useState<OnboardingStep | null>(
     null,
   );
-  const [generatedPeerID, setGeneratedPeerID] =
-    useState<string>(FALLBACK_PEER_ID);
+  const [localPeerID, setLocalPeerID] = useState<string>(FALLBACK_PEER_ID);
   // Held here so backing out of a transfer asks neither again.
   const [welcomeAgreed, setWelcomeAgreed] = useState(false);
   const [welcomeGreeted, setWelcomeGreeted] = useState(false);
@@ -846,7 +329,7 @@ function AppContent(): React.JSX.Element {
   // sends the user straight to the screen that resolves it.
   const [profileEntryView, setProfileEntryView] =
     useState<SettingsView>("root");
-  const [chatSubTab, setChatSubTab] = useState<ChatSubTab>("channels");
+  const [chatSubTab, setChatSubTab] = useState<ChatList>("channels");
   const [channelFilter, setChannelFilter] = useState<ChannelFilter>("all");
   const [dmFilter, setDmFilter] = useState<DmFilter>("all");
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
@@ -861,6 +344,9 @@ function AppContent(): React.JSX.Element {
   const [startNewTrigger, setStartNewTrigger] = useState(0);
   // A link the OS handed over, shown in the Join sheet until joined or closed.
   const [pendingJoinLink, setPendingJoinLink] = useState<string | null>(null);
+  // The OS returns the launch link for the life of the process, so it is read
+  // once, or onboarding after a wipe would reopen it.
+  const initialURLRead = useRef(false);
   const [meshViewMode, setMeshViewMode] = useState<"list" | "radar">("radar");
   // Counter-based trigger: incrementing tells PeerList to open the add-contact scanner.
   const [meshAddCounter, setMeshAddCounter] = useState(0);
@@ -878,13 +364,11 @@ function AppContent(): React.JSX.Element {
   const activityUnseen = useActivityStore((s) =>
     s.entries.reduce((n, e) => (e.seen ? n : n + 1), 0),
   );
-  const {
-    setActiveChannel,
-    unreadCounts,
-    mutedChannels,
-    markChannelRead,
-    setLastThread,
-  } = useChatStore();
+  const setActiveChannel = useChatStore((s) => s.setActiveChannel);
+  const unreadCounts = useChatStore((s) => s.unreadCounts);
+  const mutedChannels = useChatStore((s) => s.mutedChannels);
+  const markChannelRead = useChatStore((s) => s.markChannelRead);
+  const setLastThread = useChatStore((s) => s.setLastThread);
   const meshBanners = useMeshBanners();
   const primerVisible = usePermissionPrimerStore((s) => s.visible);
 
@@ -893,7 +377,9 @@ function AppContent(): React.JSX.Element {
   // Driven by the in-app theme, not the OS scheme, so forcing dark while the
   // phone is light still gets light buttons. Under edge-to-edge the bar is
   // transparent and the app's content draws behind it, so only the button
-  // contrast is left to set. No-op on iOS, which has no such bar.
+  // contrast is left to set. No-op on iOS, which has no such bar. Like the
+  // status bar's, the style names the button color: the library's type docs
+  // say it names the bar, but native maps "dark" to dark buttons.
   //
   // Set imperatively rather than through the declarative <NavigationBar>
   // component, and the difference is the whole point. That component keeps a
@@ -908,7 +394,7 @@ function AppContent(): React.JSX.Element {
   // nothing left to fire into a dead Activity.
   useEffect(() => {
     if (Platform.OS !== "android") return;
-    NavigationBar.setStyle(resolvedTheme === "dark" ? "dark" : "light");
+    NavigationBar.setStyle(resolvedTheme === "dark" ? "light" : "dark");
   }, [resolvedTheme]);
 
   // On mount: check for an existing persisted identity. If found, skip
@@ -934,7 +420,7 @@ function AppContent(): React.JSX.Element {
         setKeysUnreadable(false);
         if (plan.kind === "boot") {
           const existing = plan.identity;
-          setGeneratedPeerID(existing.peerID);
+          setLocalPeerID(existing.peerID);
           setOnboardingStep(null);
           // Android can destroy the Activity while the foreground service keeps
           // the process (and the JS runtime, and the mesh) alive. Reopening then
@@ -965,7 +451,7 @@ function AppContent(): React.JSX.Element {
           // channel name is persisted by setLastThread and cleared by closeThread.
           const { lastThread } = useChatStore.getState();
           if (lastThread) {
-            if (lastThread.startsWith("dm:")) setChatSubTab("dms");
+            setChatSubTab(chatListOf(lastThread));
             setChatView({ kind: "thread", channel: lastThread });
           }
         } else {
@@ -1067,16 +553,18 @@ function AppContent(): React.JSX.Element {
 
   // Aggregate unread for the badges, muted conversations excluded (their
   // per-row count still shows; they just do not shout at the app level). Split
-  // by the "dm:" prefix (see chat-store) so the Channels/Direct segments show
-  // which side the activity is on, from one source of truth.
+  // by chatListOf so the Channels/Direct segments show which side the activity
+  // is on, from one source of truth.
   const chatsUnread = sumUnread(unreadCounts, mutedChannels);
   const channelsUnread = sumUnread(
     unreadCounts,
     mutedChannels,
-    (channel) => !channel.startsWith("dm:"),
+    (channel) => chatListOf(channel) === "channels",
   );
-  const dmsUnread = sumUnread(unreadCounts, mutedChannels, (channel) =>
-    channel.startsWith("dm:"),
+  const dmsUnread = sumUnread(
+    unreadCounts,
+    mutedChannels,
+    (channel) => chatListOf(channel) === "dms",
   );
 
   // Derived state computed before any early return so hook call order is stable.
@@ -1100,7 +588,7 @@ function AppContent(): React.JSX.Element {
       : "";
   const isSearching =
     onboardingStep === null && tab === "chats" && chatView.kind === "search";
-  const username = peerIDToUsername(generatedPeerID);
+  const username = peerIDToUsername(localPeerID);
 
   // Android hardware/gesture back button: exit a message thread, or cancel
   // an in-progress search. Otherwise back would fall through to minimizing
@@ -1120,7 +608,7 @@ function AppContent(): React.JSX.Element {
     if (!isInThread && !isSearching) return;
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
       if (isInThread) {
-        setChatView({ kind: "list" });
+        closeThreadRef.current();
       } else {
         cancelSearchRef.current();
       }
@@ -1240,9 +728,8 @@ function AppContent(): React.JSX.Element {
       //
       // Never compare the BLE permission against the last known value and act
       // only on a change. Every blocker that is not a permission (Bluetooth
-      // switched off, location services switched off, a grant that has not yet
-      // reached the Bluetooth stack) would then come back to a mesh that decided
-      // nothing needed doing. The controller is a reconciler: it reads the
+      // switched off, a grant that has not yet reached the Bluetooth stack)
+      // would then come back to a mesh that decided nothing needed doing. The controller is a reconciler: it reads the
       // device itself and issues only the calls that change something, so calling
       // it on every resume is both correct and free.
       getMeshService()?.retryRadios();
@@ -1413,7 +900,10 @@ function AppContent(): React.JSX.Element {
       const prefill = joinSheetPrefill(url);
       if (prefill !== null) setPendingJoinLink(prefill);
     };
-    void Linking.getInitialURL().then((url) => handle(url ?? null));
+    if (!initialURLRead.current) {
+      initialURLRead.current = true;
+      void Linking.getInitialURL().then((url) => handle(url ?? null));
+    }
     const sub = Linking.addEventListener("url", ({ url }) => handle(url));
     return () => sub.remove();
   }, [appReady, onboardingStep]);
@@ -1425,8 +915,9 @@ function AppContent(): React.JSX.Element {
     setLastThread(channel);
     // So returning to list view lands on whichever sub-tab this channel
     // actually belongs to. That matters when opened from search, which spans
-    // both; a no-op when opened from the list itself (already the right tab).
-    setChatSubTab(channel.startsWith("dm:") ? "dms" : "channels");
+    // both, and for a group made from the + sheet on Channels, which lists it
+    // under Direct; a no-op when opened from the list itself.
+    setChatSubTab(chatListOf(channel));
     // The thread render is gated on `tab === "chats"`, so setting the view
     // without the tab would open nothing: a tapped notification, a deep link or
     // the restored last thread would land on whatever tab is showing.
@@ -1526,7 +1017,7 @@ function AppContent(): React.JSX.Element {
   // Jump to the conversation a transfer belongs to (from the global badge).
   function openTransferChannel(channel: string): void {
     setLastThread(channel);
-    setChatSubTab(channel.startsWith("dm:") ? "dms" : "channels");
+    setChatSubTab(chatListOf(channel));
     navigateToTab("chats", false);
     setChatView({ kind: "thread", channel });
   }
@@ -1565,6 +1056,11 @@ function AppContent(): React.JSX.Element {
   //
   // Memoized so the native handler is reconfigured only when these change. A
   // memoized config is not workletized automatically, hence the directive.
+  //
+  // Nothing on screen follows the finger, so a tick marks the point where
+  // letting go acts, as the sheet's does. Entering only, so a finger resting
+  // near the line does not chatter.
+  const swipePast = useSharedValue(false);
   const swipeConfig = useMemo<PanGestureConfig>(
     () => ({
       activeOffsetX: [-20, 20],
@@ -1574,6 +1070,26 @@ function AppContent(): React.JSX.Element {
           ? { right: 0, width: EDGE_BACK_ZONE }
           : { left: 0, width: EDGE_BACK_ZONE }
         : undefined,
+      onActivate: () => {
+        "worklet";
+        swipePast.value = false;
+      },
+      onUpdate: (event) => {
+        "worklet";
+        const forward = isRTLLayout
+          ? event.translationX > 0
+          : event.translationX < 0;
+        const index = TABS.findIndex((t) => t.id === tab);
+        const acts = canGoBackInTab
+          ? !forward
+          : forward
+            ? index < TABS.length - 1
+            : index > 0;
+        const past = acts && Math.abs(event.translationX) > 60;
+        if (past === swipePast.value) return;
+        swipePast.value = past;
+        if (past) scheduleOnRN(crossedThreshold);
+      },
       onDeactivate: (event) => {
         "worklet";
         const passedThreshold =
@@ -1594,7 +1110,7 @@ function AppContent(): React.JSX.Element {
         if (target) scheduleOnRN(navigateToTab, target.id, true);
       },
     }),
-    [tab, canGoBackInTab, goBackInTab, navigateToTab],
+    [tab, canGoBackInTab, goBackInTab, navigateToTab, swipePast],
   );
   const swipeGesture = usePanGesture(swipeConfig);
 
@@ -1612,7 +1128,7 @@ function AppContent(): React.JSX.Element {
   // destroyed, or holding a timer over it.
   if (wipeInProgress) {
     return (
-      <GestureHandlerRootView style={{ flex: 1 }}>
+      <GestureHandlerRootView style={styles.flexFill}>
         <SafeAreaProvider initialMetrics={initialWindowMetrics}>
           <View style={styles.wiping}>
             <Text style={styles.wipingTitle} accessibilityRole="header">
@@ -1630,7 +1146,7 @@ function AppContent(): React.JSX.Element {
   // Ahead of the appReady gate, like the wiping screen: the launch waits on it.
   if (transferRecovery !== null) {
     return (
-      <GestureHandlerRootView style={{ flex: 1 }}>
+      <GestureHandlerRootView style={styles.flexFill}>
         <SafeAreaProvider initialMetrics={initialWindowMetrics}>
           {transferRecovery === "sender" ? (
             <TransferRecoveryScreen
@@ -1669,7 +1185,7 @@ function AppContent(): React.JSX.Element {
   // without an identity, and none is loaded.
   if (keysUnreadable) {
     return (
-      <GestureHandlerRootView style={{ flex: 1 }}>
+      <GestureHandlerRootView style={styles.flexFill}>
         <SafeAreaProvider initialMetrics={initialWindowMetrics}>
           <AlertModal />
           <KeysUnreadableScreen
@@ -1691,7 +1207,7 @@ function AppContent(): React.JSX.Element {
   // useFonts above).
   if (!appReady) {
     return (
-      <GestureHandlerRootView style={{ flex: 1 }}>
+      <GestureHandlerRootView style={styles.flexFill}>
         <SafeAreaProvider initialMetrics={initialWindowMetrics}>
           <View style={{ flex: 1, backgroundColor: Colors.bg }} />
         </SafeAreaProvider>
@@ -1700,7 +1216,7 @@ function AppContent(): React.JSX.Element {
   }
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
+    <GestureHandlerRootView style={styles.flexFill}>
       <SafeAreaProvider initialMetrics={initialWindowMetrics}>
         <StatusBar style={resolvedTheme === "dark" ? "light" : "dark"} />
         <AlertModal />
@@ -1738,7 +1254,7 @@ function AppContent(): React.JSX.Element {
                 <TransferInScreen
                   onCancel={() => setOnboardingStep("welcome")}
                   onComplete={(peerID) => {
-                    setGeneratedPeerID(peerID);
+                    setLocalPeerID(peerID);
                     setOnboardingStep("reveal");
                   }}
                 />
@@ -1746,14 +1262,14 @@ function AppContent(): React.JSX.Element {
               {onboardingStep === "generating" && (
                 <IdentityScreen
                   onComplete={(peerID) => {
-                    setGeneratedPeerID(peerID);
+                    setLocalPeerID(peerID);
                     setOnboardingStep("reveal");
                   }}
                 />
               )}
               {onboardingStep === "reveal" && (
                 <UsernameScreen
-                  peerID={generatedPeerID}
+                  peerID={localPeerID}
                   onEnter={() => {
                     setOnboardingStep(null);
                     // Identity was just generated and saved by IdentityScreen.
@@ -1761,7 +1277,7 @@ function AppContent(): React.JSX.Element {
                     loadIdentity()
                       .then((id) => {
                         if (id) {
-                          setGeneratedPeerID(id.peerID);
+                          setLocalPeerID(id.peerID);
                           void startMeshWithPermissions(
                             id,
                             peerIDToUsername(id.peerID),
@@ -1846,20 +1362,11 @@ function AppContent(): React.JSX.Element {
                               {T("chat.subtab.channels")}
                             </Text>
                             {channelsUnread > 0 && (
-                              <View
+                              <UnreadBadge
+                                count={channelsUnread}
+                                variant="ring"
                                 style={styles.segBadge}
-                                // Already spoken by the label above; left
-                                // visible it would be read a second time.
-                                importantForAccessibility="no-hide-descendants"
-                                accessibilityElementsHidden
-                              >
-                                <Text
-                                  style={styles.segBadgeText}
-                                  maxFontSizeMultiplier={MaxFontScale.badge}
-                                >
-                                  {channelsUnread > 99 ? "99+" : channelsUnread}
-                                </Text>
-                              </View>
+                              />
                             )}
                           </Pressable>
                           <Pressable
@@ -1902,18 +1409,11 @@ function AppContent(): React.JSX.Element {
                               {T("chat.subtab.direct")}
                             </Text>
                             {dmsUnread > 0 && (
-                              <View
+                              <UnreadBadge
+                                count={dmsUnread}
+                                variant="ring"
                                 style={styles.segBadge}
-                                importantForAccessibility="no-hide-descendants"
-                                accessibilityElementsHidden
-                              >
-                                <Text
-                                  style={styles.segBadgeText}
-                                  maxFontSizeMultiplier={MaxFontScale.badge}
-                                >
-                                  {dmsUnread > 99 ? "99+" : dmsUnread}
-                                </Text>
-                              </View>
+                              />
                             )}
                           </Pressable>
                         </View>
@@ -1939,18 +1439,11 @@ function AppContent(): React.JSX.Element {
                             color={Colors.textSecondary}
                           />
                           {activityUnseen > 0 && (
-                            <View
+                            <UnreadBadge
+                              count={activityUnseen}
+                              variant="ring"
                               style={styles.bellBadge}
-                              importantForAccessibility="no-hide-descendants"
-                              accessibilityElementsHidden
-                            >
-                              <Text
-                                style={styles.bellBadgeText}
-                                maxFontSizeMultiplier={MaxFontScale.badge}
-                              >
-                                {activityUnseen > 99 ? "99+" : activityUnseen}
-                              </Text>
-                            </View>
+                            />
                           )}
                         </Pressable>
                         {/* On both sub-tabs, so the header keeps its shape
@@ -2231,7 +1724,7 @@ function AppContent(): React.JSX.Element {
                       key={openThread}
                       channel={openThread}
                       localNickname={username}
-                      localPeerID={generatedPeerID}
+                      localPeerID={localPeerID}
                       onBack={closeThread}
                       targetMessageId={
                         messageTarget?.channel === openThread
@@ -2247,7 +1740,7 @@ function AppContent(): React.JSX.Element {
                       // Scoped to this thread's list so the back button reflects what the user
                       // actually returns to, matching the Channels/Direct split.
                       backUnreadCount={
-                        openThread.startsWith("dm:")
+                        chatListOf(openThread) === "dms"
                           ? dmsUnread
                           : channelsUnread
                       }
@@ -2280,7 +1773,7 @@ function AppContent(): React.JSX.Element {
                     <ProfileScreen
                       key={`profile-${profileResetSignal}`}
                       initialView={profileEntryView}
-                      peerID={generatedPeerID}
+                      peerID={localPeerID}
                       username={username}
                       onCanGoBackChange={setProfileCanGoBack}
                       popSignal={profilePopSignal}
@@ -2314,9 +1807,13 @@ function AppContent(): React.JSX.Element {
                         // All that is left here is putting the shell back to
                         // a first-run state.
                         setWipeInProgress(false);
-                        setGeneratedPeerID(FALLBACK_PEER_ID);
+                        setLocalPeerID(FALLBACK_PEER_ID);
                         setWelcomeAgreed(false);
                         setWelcomeGreeted(false);
+                        // A link or token from before the wipe belongs to
+                        // the identity just destroyed.
+                        setPendingJoinLink(null);
+                        setWalletAction(null);
                         // Reset navigation to the fresh-start landing tab.
                         // Panic wipe is triggered from Profile, so without this
                         // the re-onboarded app reopens on the Profile screen
@@ -2352,17 +1849,19 @@ function AppContent(): React.JSX.Element {
 
               {/* box-none so taps in the gaps reach the content beneath.
 
-                  A SafeAreaView for its bottom edge: an absolutely positioned
-                  child is laid out against its parent's PADDING box, so
-                  `bottom: 0` sits within the outer inset rather than above
-                  it, and under three-button navigation (about 48pt) the
-                  system buttons would draw over the tab bar.
+                  A SafeAreaView for its bottom and side edges: an absolutely
+                  positioned child is laid out against its parent's PADDING
+                  box, so `bottom: 0` sits within the outer inset rather than
+                  above it, and under three-button navigation (about 48pt) the
+                  system buttons would draw over the tab bar. The sides matter
+                  in landscape, which Android 16 allows on a large screen
+                  despite the portrait lock, where a cutout can sit beside it.
 
                   Not `useSafeAreaInsets`: the provider renders inside this
                   component, so the hook would sit above it and throw. */}
               {!isInThread && (
                 <SafeAreaView
-                  edges={["bottom"]}
+                  edges={["bottom", "left", "right"]}
                   style={styles.floatingBottom}
                   pointerEvents="box-none"
                 >
@@ -2406,7 +1905,7 @@ function AppContent(): React.JSX.Element {
                               {id === "profile" ? (
                                 <Avatar
                                   username={username}
-                                  peerID={generatedPeerID}
+                                  peerID={localPeerID}
                                   size={20}
                                   active={active}
                                 />
@@ -2427,18 +1926,11 @@ function AppContent(): React.JSX.Element {
                                 />
                               )}
                               {unread > 0 && (
-                                <View
+                                <UnreadBadge
+                                  count={unread}
+                                  variant="ring"
                                   style={styles.tabBadge}
-                                  importantForAccessibility="no-hide-descendants"
-                                  accessibilityElementsHidden
-                                >
-                                  <Text
-                                    style={styles.tabBadgeText}
-                                    maxFontSizeMultiplier={MaxFontScale.badge}
-                                  >
-                                    {unread > 99 ? "99+" : String(unread)}
-                                  </Text>
-                                </View>
+                                />
                               )}
                             </View>
                             <Text
@@ -2492,21 +1984,6 @@ const TABS: { id: MainTab; labelKey: TranslationKey; icon: string }[] = [
 // How near the leading edge a back-swipe has to start. Matches the width iOS
 // uses for its interactive pop.
 const EDGE_BACK_ZONE = 44;
-
-// The drawn size of a header icon button. Deliberately smaller than MIN_TOUCH so
-// the header stays light; hitSlopFor() makes up the difference for the thumb.
-const HEADER_ICON_SIZE = 32;
-
-// Shared by the three count badges (tab, bell, segment), which are the same
-// 16pt circle holding the same 10pt digit and must center it identically.
-//
-// includeFontPadding is Android-only and on by default: the box reserves
-// ascender and descender room a digit never uses, so a numeral that centers on
-// iOS sits low on Android.
-const BADGE_DIGIT = {
-  includeFontPadding: false,
-  lineHeight: LineHeight["2xsTight"],
-} as const;
 
 // ---- Styles ----
 
@@ -2656,24 +2133,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       position: "absolute",
       top: -4,
       end: -4,
-      backgroundColor: Colors.accent,
-      borderRadius: Radius.full,
-      minWidth: 16,
-      height: 16,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: Spacing.xs,
-      borderWidth: 1.5,
-      borderColor: Colors.bg,
-    },
-    bellBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-      // Fixed-width digits so a count ticking 9 -> 10 -> 11 does not make the
-      // badge breathe. Same on all three badge styles below.
-      fontVariant: ["tabular-nums"],
-      ...BADGE_DIGIT,
     },
     content: {
       flex: 1,
@@ -2739,49 +2198,19 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       borderWidth: 1.5,
       borderColor: Colors.surface,
     },
+    // The ring is cut from the surface each badge sits on: the tab bar here,
+    // the segmented track below.
     tabBadge: {
       position: "absolute",
       top: -4,
       end: -8,
-      minWidth: 16,
-      height: 16,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: 3,
-      borderWidth: 1.5,
       borderColor: Colors.surface,
     },
-    tabBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-      fontVariant: ["tabular-nums"],
-      ...BADGE_DIGIT,
-    },
-    // The unread badge on the Channels/Direct control: 16pt, like the tab and
-    // bell badges, since all three sit on chrome.
     segBadge: {
       position: "absolute",
       top: -5,
       end: -6,
-      minWidth: 16,
-      height: 16,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-      alignItems: "center",
-      justifyContent: "center",
-      paddingHorizontal: 3,
-      borderWidth: 1.5,
       borderColor: Colors.surfaceRaised,
-    },
-    segBadgeText: {
-      fontSize: FontSize["2xs"],
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-      fontVariant: ["tabular-nums"],
-      ...BADGE_DIGIT,
     },
     tabLabel: {
       fontSize: FontSize["2xs"],

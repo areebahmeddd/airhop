@@ -1,5 +1,5 @@
 // Packetizer to a lossy, reordering channel to assembler, with synthetic units
-// and a fake clock: bitchat's VideoStreamLossSimulationTests, case for case.
+// and a fake clock: bitchat's loss simulation tests, case for case.
 
 import { Prng } from "../../../../__tests__/simulation/harness/prng";
 import { LIVE_VIDEO_QUALITIES } from "../live-video-quality";

@@ -1,8 +1,8 @@
-// Where media (photos, videos, files, voice notes) may be sent.
+// Where media (photos, videos, files, voice notes) may be sent over the mesh.
 //
-// Media rides the BLE file-transfer path only: it is flood-broadcast over
-// Bluetooth, never bridged to Nostr, and is signed but not encrypted. So it is
-// offered only where that is coherent:
+// The mesh file-transfer path is flood-broadcast over Bluetooth, never bridged
+// to Nostr, and signed but not encrypted outside a DM. So it is offered only
+// where that is coherent:
 //   - `#bluetooth`, the public Bluetooth-mesh channel (public anyway, and
 //     everyone there is reachable over BLE).
 //   - Direct mesh DMs (`dm:<peerID>`), which travel over BLE to that peer.
@@ -14,12 +14,19 @@
 //     broadcasting unencrypted media would quietly break that privacy.
 //   - Geohash DMs (`dm:nostr_<pubkey>`) are Nostr-only pseudonym chats.
 //
-// This mirrors bitchat's `canSendMediaInCurrentContext` (media only in `.mesh`
-// and mesh peer DMs), so the two apps behave the same about what a channel can
-// carry.
+// bitchat draws the same line (media only in the mesh room and mesh peer DMs),
+// so the two apps agree on what a channel can carry. A photo or voice note to
+// a DM peer out of range, and a voice note to a group, can go through a
+// Blossom server instead, sealed end to end; remote-media-send.ts decides that.
 
 import { MESH_PUBLIC_CHANNEL } from "@core/router/message-router";
 import { t } from "@i18n";
+import {
+  isDmChannel,
+  isGeoChannel,
+  isGroupChannel,
+  isNostrDmChannel,
+} from "./channel-key";
 
 // The public BLE broadcast channel: bitchat's single mesh room, which its UI
 // labels "bluetooth" rather than naming as a channel.
@@ -37,24 +44,8 @@ import { t } from "@i18n";
 export const BRIDGE_CHANNEL = MESH_PUBLIC_CHANNEL;
 
 export function canSendMedia(channel: string): boolean {
-  if (channel.startsWith("dm:")) return !channel.startsWith("dm:nostr_");
+  if (isDmChannel(channel)) return !isNostrDmChannel(channel);
   return channel === BRIDGE_CHANNEL;
-}
-
-// The location-scoped channels, listed here rather than imported so this stays
-// a pure util with no service dependencies. Source of truth for the named ones
-// is GEO_CHANNEL_PRECISION in services/geohash-channel-service; a teleported
-// cell is keyed `geohash:<gh>`. Pinned by this module's tests.
-const GEO_CHANNELS = new Set([
-  "#block",
-  "#neighborhood",
-  "#city",
-  "#province",
-  "#region",
-]);
-
-function isLocationChannel(channel: string): boolean {
-  return GEO_CHANNELS.has(channel) || channel.startsWith("geohash:");
 }
 
 // Whether a screenshot here should tell the other people in the conversation.
@@ -80,8 +71,8 @@ export function notifiesOnScreenshot(
   channel: string,
   hasChannelKey: boolean,
 ): boolean {
-  if (channel.startsWith("dm:")) return true;
-  if (channel.startsWith("group:")) return true;
+  if (isDmChannel(channel)) return true;
+  if (isGroupChannel(channel)) return true;
   return hasChannelKey;
 }
 
@@ -91,15 +82,15 @@ export function notifiesOnScreenshot(
 // null wherever media IS allowed, so a caller can key off this one call.
 export function mediaBlockedReason(channel: string): string | null {
   if (canSendMedia(channel)) return null;
-  if (channel.startsWith("dm:nostr_")) {
+  if (isNostrDmChannel(channel)) {
     return t("media.blocked.nostr_only");
   }
-  if (isLocationChannel(channel)) {
+  if (isGeoChannel(channel)) {
     return t("media.blocked.location_channel");
   }
   // Everything left is private: a `#name` channel or a `group:<id>`.
   return t(
-    channel.startsWith("group:")
+    isGroupChannel(channel)
       ? "media.blocked.private_group"
       : "media.blocked.private_channel",
   );

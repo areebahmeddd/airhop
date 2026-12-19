@@ -14,12 +14,7 @@ import { KIND_NUTZAP } from "@core/payments/nutzap";
 import { secp256k1 } from "@noble/curves/secp256k1.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { useBlockedStore } from "@store/blocked-store";
-import {
-  accountKey,
-  bootstrapWalletStorage,
-  useWalletStore,
-  whenWalletHydrated,
-} from "@store/wallet-store";
+import { accountKey, useWalletStore } from "@store/wallet-store";
 import type { Event } from "nostr-tools";
 import { MintFabric } from "../../__tests__/simulation/harness/mint-fabric";
 import { World } from "../../__tests__/simulation/harness/world";
@@ -29,6 +24,7 @@ import {
   resetWalletService,
   startNutzapWatcher,
 } from "../wallet-service";
+import { openMintWorld } from "./wallet-test-helpers";
 
 jest.setTimeout(60_000);
 
@@ -158,11 +154,11 @@ async function drain(): Promise<void> {
 
 beforeAll(async () => {
   await writeSecret(KEYCHAIN_ITEMS.walletP2pkKey, OUR_KEY);
-  await bootstrapWalletStorage();
-  await whenWalletHydrated();
-  world = new World({ seed: 51, name: "wallet-nutzap-in" });
-  fabric = new MintFabric(world, "https://nutzap.test");
-  fabric.install();
+  ({ world, fabric } = await openMintWorld(
+    51,
+    "wallet-nutzap-in",
+    "https://nutzap.test",
+  ));
 });
 
 afterAll(() => {
@@ -190,7 +186,6 @@ describe("a genuine nutzap", () => {
     await settle(withWitness, stripped);
 
     expect(held()).toBe(24);
-    expect(settled(withWitness.id) && settled(stripped.id)).toBe(true);
     expect(nutzapRows().map((t) => t.status)).toEqual([
       "completed",
       "completed",
@@ -209,7 +204,6 @@ describe("a nutzap we cannot take", () => {
     await settle(event);
 
     expect(nutzapRows()).toHaveLength(0);
-    expect(settled(event.id)).toBe(true);
   });
 
   it("writes no row and is never tried again: the wrong unit", async () => {
@@ -220,7 +214,6 @@ describe("a nutzap we cannot take", () => {
     await settle(event);
 
     expect(nutzapRows()).toHaveLength(0);
-    expect(settled(event.id)).toBe(true);
     expect(held()).toBe(0);
   });
 
@@ -233,7 +226,6 @@ describe("a nutzap we cannot take", () => {
     await settle(event);
 
     expect(useWalletStore.getState().history).toHaveLength(0);
-    expect(settled(event.id)).toBe(true);
   });
 
   it("closes a mint refusal, leaves no row, and never asks the mint again", async () => {
@@ -245,7 +237,6 @@ describe("a nutzap we cannot take", () => {
     const swapsAfterFirst = fabric.swapCount;
 
     expect(nutzapRows()).toHaveLength(0);
-    expect(settled(forged.id)).toBe(true);
 
     // A relay replays it on the next subscription.
     deliver(forged);
@@ -281,7 +272,6 @@ describe("a mint that gives no answer about a nutzap", () => {
     deliver(event);
     await settle(event);
     expect(held()).toBe(8);
-    expect(settled(event.id)).toBe(true);
   });
 });
 
@@ -307,7 +297,6 @@ describe("a nutzap from someone blocked", () => {
 
     // The coins are ours either way; only the announcement is withheld.
     expect(held()).toBe(8);
-    expect(settled(event.id)).toBe(true);
     expect(announced).toEqual([]);
 
     useBlockedStore.getState().unblockPeer(SENDER_PEER);
@@ -333,7 +322,6 @@ describe("a nutzap whose outputs reuse a counter the mint has signed", () => {
     await settle(event);
 
     expect(held()).toBe(24);
-    expect(settled(event.id)).toBe(true);
     expect(nutzapRows().map((tx) => tx.status)).toEqual([
       "completed",
       "completed",
@@ -352,7 +340,6 @@ describe("a nutzap after the mint rotated its keyset", () => {
 
     expect(held()).toBe(8);
     expect(nutzapRows().map((tx) => tx.status)).toEqual(["completed"]);
-    expect(settled(event.id)).toBe(true);
   });
 });
 

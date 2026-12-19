@@ -1,6 +1,6 @@
 // Store-and-forward courier system.
 //
-// Compatible with bitchat-ios CourierStore.swift.
+// Compatible with bitchat's courier.
 //
 // When no transport can reach a recipient, a message is sealed (Noise X) into
 // a courier envelope and handed to connected peers who may physically encounter
@@ -14,58 +14,54 @@
 // one envelope, so nothing here may re-seal.
 //
 // Envelope wire format (COURIER_ENV payload, and a kind 1401 drop's content):
-// TLVs of [type u8][length u16 BE][value], as bitchat's CourierEnvelope.
+// TLVs of [type u8][length u16 BE][value], as bitchat's envelope.
 //   0x01  recipient tag   HMAC-SHA256(recipientNoisePub, dayEpoch)[0:16]
 //   0x02  expiry          Unix milliseconds, u64 BE
 //   0x03  ciphertext      Noise X sealed payload
 //   0x04  copies          spray-and-wait budget, u8; omitted at 1 (carry-only)
 //   0x05  prekey ID       one-time prekey sealed to (v2); absent for a static seal
 
+import { equalBytes } from "@noble/curves/utils.js";
 import { hmac } from "@noble/hashes/hmac.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import { getStorage } from "@store/mmkv";
 import { base64ToBytes, bytesToBase64 } from "../../encoding/base64";
 
-// Constants per PROTOCOLS.md section 6. Every value here matches bitchat's
-// CourierStore.Limits and CourierEnvelope, because a carrier applies its own
-// limits to envelopes it did not write: anything we exceed is simply dropped by
-// the other side, and anything we fail to enforce is a slot someone else can
-// take from us.
+// Constants per PROTOCOLS.md section 6. Every value here matches bitchat's,
+// because a carrier applies its own limits to envelopes it did not write:
+// anything we exceed is simply dropped by the other side, and anything we fail
+// to enforce is a slot someone else can take from us.
 const POOL_SIZE = 40;
 // Verified-tier mail can never crowd out favorites' share of the pool.
 const VERIFIED_POOL_SIZE = 20;
-// How long an envelope is worth carrying, matching CourierEnvelope
-// .maxLifetimeSeconds. Exported because mesh-service stamps the envelopes it
-// originates and the two must not drift.
+// How long an envelope is worth carrying. Exported because mesh-service stamps
+// the envelopes it originates and the two must not drift.
 export const ENVELOPE_TTL_MS = 24 * 60 * 60 * 1000;
-// Tolerance on a depositor's expiry, matching Limits.maxExpirySlack. Absorbs
-// clock skew between two phones without letting anyone park mail indefinitely.
+// Tolerance on a depositor's expiry. Absorbs clock skew between two phones
+// without letting anyone park mail indefinitely.
 const EXPIRY_SLACK_MS = 60 * 60 * 1000;
-const MAX_ENVELOPE_BYTES = 16 * 1024; // 16 KiB plaintext cap
+const MAX_ENVELOPE_BYTES = 16 * 1024; // 16 KiB ciphertext cap
 const FAVORITE_QUOTA = 5;
 const VERIFIED_QUOTA = 2;
 
-// Spray-and-wait: initial copy budget per envelope, matching bitchat's
-// TransportConfig.courierInitialCopies. Exported so the sender stamps the same
-// number every carrier clamps against.
+// Spray-and-wait: initial copy budget per envelope. Exported so the sender
+// stamps the same number every carrier clamps against.
 export const COURIER_INITIAL_COPIES = 4;
 
-// Hard ceiling on a decoded spray budget, matching bitchat's
-// CourierEnvelope.maxCopies. `copies` is unauthenticated input deciding how
-// often a carrier re-emits, so an unclamped byte makes every carrier an
-// amplifier for whoever claims 255.
+// Hard ceiling on a decoded spray budget. `copies` is unauthenticated input
+// deciding how often a carrier re-emits, so an unclamped byte makes every
+// carrier an amplifier for whoever claims 255.
 const MAX_COPIES = 8;
 
 // How long an envelope waits before it is flooded toward its recipient again
-// after one of their relayed announces, matching bitchat's
-// TransportConfig.courierRemoteHandoverCooldownSeconds. They announce every
-// 15 to 30 s, and each flood crosses the whole mesh.
+// after one of their relayed announces. They announce every 15 to 30 s, and
+// each flood crosses the whole mesh.
 const REMOTE_HANDOVER_COOLDOWN_MS = 10 * 60 * 1000;
 
 // ---- Seal prologues ----
 
-// The Noise X prologue bitchat-ios seals with (NoiseEncryptionService
+// The Noise X prologue bitchat seals with (NoiseEncryptionService
 // courierPrologue and prekeyPrologue). A static seal (v1) and a one-time-prekey
 // seal (v2) differ, and the v2 one binds the prekey ID, so a ciphertext cannot
 // be opened against another prekey.
@@ -90,7 +86,7 @@ export function sealPrologue(prekeyID: number | undefined): Uint8Array {
 
 // ---- Recipient tag ----
 
-// Matches CourierEnvelope.recipientTag(noiseStaticKey:epochDay:) in BitFoundation.
+// Matches bitchat's recipient tag:
 // HMAC-SHA256(key=noiseStaticKey,
 //             message="bitchat-courier-tag-v1" || epochDay_BE4)[0:16]
 // epochDay = floor(unixSeconds / 86400) as u32 BE (rotates daily).
@@ -101,7 +97,7 @@ export function computeRecipientTag(
   nowMs: number = Date.now(),
 ): Uint8Array {
   const epochDay = Math.floor(nowMs / (86400 * 1000));
-  // 4-byte BE u32 epoch day (matches Swift epochDay(for:) which returns UInt32)
+  // 4-byte BE u32 epoch day, as bitchat writes it.
   const dayBuf = new Uint8Array(4);
   new DataView(dayBuf.buffer).setUint32(0, epochDay >>> 0, false);
   const message = new Uint8Array(TAG_CONTEXT.length + 4);
@@ -137,14 +133,6 @@ const ENV_TLV_COPIES = 0x04;
 const ENV_TLV_PREKEY_ID = 0x05;
 const TAG_LENGTH = 16;
 
-// Not constant-time: every caller compares public routing material (recipient
-// tag, ciphertext, announced Noise public key), never a secret.
-function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
-  if (a.length !== b.length) return false;
-  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
-  return true;
-}
-
 function appendTlv(type: number, value: Uint8Array, into: number[]): void {
   into.push(type);
   into.push((value.length >> 8) & 0xff);
@@ -173,7 +161,7 @@ export function encodeEnvelopePayload(env: SealedEnvelope): Uint8Array {
 
   appendTlv(ENV_TLV_CIPHERTEXT, env.ciphertext, bytes);
 
-  // Omit copies TLV when == 1 (carry-only); matches bitchat-ios wire format
+  // Omit copies TLV when == 1 (carry-only); matches bitchat's wire format
   if (env.copies > 1) {
     appendTlv(ENV_TLV_COPIES, new Uint8Array([env.copies & 0xff]), bytes);
   }
@@ -396,7 +384,7 @@ export class CourierStore {
     // depositor's packet must never replenish what was spent, or the scheme
     // never terminates.
     const dupe = this.envelopes.find((e) =>
-      sameBytes(e.ciphertext, env.ciphertext),
+      equalBytes(e.ciphertext, env.ciphertext),
     );
     if (dupe !== undefined) {
       if (dupe.sprayedTo.size === 0 && env.copies > dupe.copies) {
@@ -459,7 +447,7 @@ export class CourierStore {
     this.evictExpired();
     const offered: SealedEnvelope[] = [];
     for (const e of this.envelopes) {
-      if (!tags.some((t) => sameBytes(e.recipientTag, t))) continue;
+      if (!tags.some((t) => equalBytes(e.recipientTag, t))) continue;
       offered.push({
         recipientTag: e.recipientTag,
         expiryMs: e.expiryMs,
@@ -476,7 +464,7 @@ export class CourierStore {
   // no-op instead of removing the wrong one.
   commitHandover(ciphertext: Uint8Array): boolean {
     const idx = this.envelopes.findIndex((e) =>
-      sameBytes(e.ciphertext, ciphertext),
+      equalBytes(e.ciphertext, ciphertext),
     );
     if (idx < 0) return false;
     this.envelopes.splice(idx, 1);
@@ -496,7 +484,7 @@ export class CourierStore {
     this.evictExpired();
     const offered: SealedEnvelope[] = [];
     for (const e of this.envelopes) {
-      if (!tags.some((t) => sameBytes(e.recipientTag, t))) continue;
+      if (!tags.some((t) => equalBytes(e.recipientTag, t))) continue;
       // A clock moved back counts as cooled down, not as hours left to wait.
       if (
         e.lastRemoteHandoverAt !== undefined &&
@@ -523,20 +511,19 @@ export class CourierStore {
   // once the write is accepted, so a refused one leaves this peer eligible to be
   // sprayed again on the next encounter.
   //
-  // Four exclusions, and each is load-bearing:
+  // Four exclusions, each load-bearing, and bitchat applies all four:
   //
   //   copies < 2   nothing to halve; a carry-only copy is the end of its branch
   //   sprayedTo    once per peer, not once per announce. Announces arrive
   //                continuously, so without it a budget decays 4 -> 2 -> 1
   //                against one neighbor without ever reaching a new carrier.
-  //                bitchat tracks the same set
   //   depositor    they handed us this envelope, so they demonstrably hold it.
   //                Spraying it back spends half a budget on a hop that delivers
   //                nothing, and leaves a SENDER carrying their own outgoing mail
-  //                as third-party mail. bitchat excludes depositorNoiseKey too
+  //                as third-party mail.
   //   their mail   addressed TO this peer, which offerHandover delivers. Both
   //                commit only once the write lands, so running handover first
-  //                does not take it out of this pass. bitchat excludes it too
+  //                does not take it out of this pass.
   offerSpray(
     peerNoisePub: Uint8Array,
     now: number = Date.now(),
@@ -549,8 +536,8 @@ export class CourierStore {
     for (const e of this.envelopes) {
       if (e.copies < 2) continue;
       if (e.sprayedTo.has(peerKey)) continue;
-      if (sameBytes(e.depositorNoisePub, peerNoisePub)) continue;
-      if (theirTags.some((t) => sameBytes(e.recipientTag, t))) continue;
+      if (equalBytes(e.depositorNoisePub, peerNoisePub)) continue;
+      if (theirTags.some((t) => equalBytes(e.recipientTag, t))) continue;
       toSpray.push({
         recipientTag: e.recipientTag,
         expiryMs: e.expiryMs,
@@ -573,7 +560,7 @@ export class CourierStore {
     given: number,
   ): boolean {
     const peerKey = bytesToHex(peerNoisePub);
-    const e = this.envelopes.find((x) => sameBytes(x.ciphertext, ciphertext));
+    const e = this.envelopes.find((x) => equalBytes(x.ciphertext, ciphertext));
     if (e === undefined) return false;
     if (e.sprayedTo.has(peerKey)) return false;
     if (given < 1 || e.copies <= given) return false;

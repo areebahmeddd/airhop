@@ -16,7 +16,6 @@ import {
   findChatTokens,
   isLikelyTestMint,
   TOKEN_QR_ERROR_CORRECTION,
-  TOKEN_QR_MAX_CHARS,
   TOKEN_QR_SIZE,
   tokenQrPayload,
 } from "@core/payments/cashu";
@@ -46,13 +45,12 @@ import {
   payPerson,
   receiveTrustingMint,
   reclaimTokenSend,
+  reportWalletError,
 } from "@services/payment-router";
 import {
   addMint as addMintService,
-  claimLightningDeposit,
   confirmSend,
   consolidateMints,
-  createLightningDeposit,
   enableWalletBackup,
   getRecoveryPhrase,
   hostOf,
@@ -75,28 +73,28 @@ import {
   type PreparedSend,
   type RestoreResult,
 } from "@services/wallet-service";
-import { showAlert, useAlertStore } from "@store/alert-store";
+import { confirmAlert, showAlert } from "@store/alert-store";
+import { useBlockedStore } from "@store/blocked-store";
 import { useContactsStore } from "@store/contacts-store";
 import { useMeshStateStore } from "@store/mesh-state-store";
-import { isPerson, REACHABLE_TTL_MS, usePeerStore } from "@store/peer-store";
 import { useSettingsStore } from "@store/settings-store";
 import {
   isWalletStorageReady,
   selectAccounts,
+  selectPendingSends,
+  unitTotalsOf,
   useWalletStore,
+  visibleAccountsOf,
   whenWalletHydrated,
   type AccountBalance,
   type WalletTx,
 } from "@store/wallet-store";
-import Avatar from "@ui/components/avatar";
 import BottomSheet, { afterSheetsClose } from "@ui/components/bottom-sheet";
 import ChoiceList from "@ui/components/choice-list";
-import CopyGlyph from "@ui/components/copy-glyph";
 import PixelBird, { BIRD_ROWS } from "@ui/components/pixel-bird";
 import PrimaryButton from "@ui/components/primary-button";
 import UpperText from "@ui/components/upper-text";
 import { useBirdFlap } from "@ui/hooks/use-bird-flap";
-import { useCopy } from "@ui/hooks/use-copy";
 import { usePullRefreshColors } from "@ui/hooks/use-pull-refresh";
 import {
   BUTTON_HEIGHT,
@@ -117,18 +115,18 @@ import {
   amountParts,
   formatAgo,
   formatAmount,
-  formatDuration,
   formatNumber,
   formatUnitAmount,
-  parseWholeNumber,
+  parseUnitAmount,
+  takesDecimals,
   unitLabel,
 } from "@utils/format";
 import { txErrorText } from "@utils/message-text";
-import { nostrShortLabel, peerIDToUsername } from "@utils/username";
+import { nostrId, nostrShortLabel, peerIDToUsername } from "@utils/username";
 import * as Clipboard from "expo-clipboard";
 import { useNetworkState } from "expo-network";
 import { nip19 } from "nostr-tools";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Animated,
@@ -143,8 +141,22 @@ import {
   View,
 } from "react-native";
 import QRCode from "react-native-qrcode-svg";
+import { useShallow } from "zustand/react/shallow";
+import DepositSheet from "./deposit-sheet";
+import HelpSheet from "./help-sheet";
+import MintPicker from "./mint-picker";
+import PeerPickerSheet from "./peer-picker-sheet";
 import { confirmOwnerForPhrase } from "./phrase-access";
+import SheetActions from "./sheet-actions";
 import TokenScanSheet, { type ScanTarget } from "./token-scan-sheet";
+import {
+  isCredit,
+  isNeutral,
+  isVoided,
+  txIcon,
+  txStatusNote,
+  txTitle,
+} from "./tx-format";
 
 // Asked from outside: the app header's help button, or a `cashu:` link the OS
 // delivered, which only fills in Receive.
@@ -178,16 +190,31 @@ const ACTIVITY_ROW_HEIGHT = 64;
 // the sheet it returns to waits this out rather than stacking on it.
 const SCANNER_EXIT_MS = 260;
 
-// How often to poll a pending Lightning deposit while its sheet is open.
-const DEPOSIT_POLL_MS = 3000;
+// A withdrawal quote this close to its expiry is priced again rather than
+// paid: the payment's swap and request must reach the mint while it holds.
+const MELT_QUOTE_MARGIN_MS = 30_000;
 
 // Three rows answer "did that go through"; the rest waits for a tap.
 const ACTIVITY_COLLAPSED_COUNT = 3;
+
+// Each "Show more" adds this many rows. The history keeps hundreds, every one
+// reachable, without drawing them all at once.
+const ACTIVITY_PAGE = 20;
 
 interface Props {
   action?: WalletAction | null;
   // Clears `action` once taken, so a repeat request is still a change.
   onActionHandled?: () => void;
+}
+
+function ownNpub(): string | null {
+  const hex = getMeshService()?.getNostrPubKeyHex();
+  if (hex === undefined || hex.length === 0) return null;
+  try {
+    return nip19.npubEncode(hex);
+  } catch {
+    return null;
+  }
 }
 
 export default function WalletScreen({
@@ -207,6 +234,13 @@ export default function WalletScreen({
   const history = useWalletStore((s) => s.history);
   const backupEnabled = useWalletStore((s) => s.backupEnabled);
   const backupVerified = useWalletStore((s) => s.backupVerified);
+  // The pending cards and activity rows say how long ago each entry was made,
+  // so an idle screen still has to age them.
+  const [nowMs, setNowMs] = useState(Date.now);
+  useEffect(() => {
+    const id = setInterval(() => setNowMs(Date.now()), 30_000);
+    return () => clearInterval(id);
+  }, []);
 
   const accounts = useMemo<AccountBalance[]>(
     () => selectAccounts({ proofs, mints, reserved, backupEnabled }),
@@ -227,20 +261,6 @@ export default function WalletScreen({
     };
   }, [locked]);
 
-  const peers = usePeerStore((s) => s.peers);
-  const [peerClock, setPeerClock] = useState(() => Date.now());
-  useEffect(() => {
-    const timer = setInterval(() => setPeerClock(Date.now()), 30_000);
-    return () => clearInterval(timer);
-  }, []);
-  // People only: a relay node has no wallet, and its sheet offers no payment.
-  const onlinePeers = useMemo(() => {
-    const cutoff = peerClock - REACHABLE_TTL_MS;
-    return [...peers.values()].filter(
-      (peer) => peer.lastSeenMs >= cutoff && isPerson(peer),
-    );
-  }, [peerClock, peers]);
-
   // ---- Sheet state ----
   const [showReceive, setShowReceive] = useState(false);
   const [showSend, setShowSend] = useState(false);
@@ -251,6 +271,10 @@ export default function WalletScreen({
   const [showPeerPicker, setShowPeerPicker] = useState(false);
   const [showConsolidate, setShowConsolidate] = useState(false);
   const [scannerTarget, setScannerTarget] = useState<ScanTarget | null>(null);
+  // Whether a dismissed scanner hands back to the sheet that opened it. Only a
+  // sheet's own Scan does; the Receive chooser and the card's Scan open the
+  // scanner from nothing, so dismissing it must land on nothing.
+  const scannerReturnsRef = useRef(false);
   // Receive and Send open a chooser first; Lightning and Zap live behind it.
   const [chooser, setChooser] = useState<"receive" | "send" | null>(null);
   const [showMints, setShowMints] = useState(false);
@@ -287,31 +311,39 @@ export default function WalletScreen({
   const [zapNpub, setZapNpub] = useState("");
 
   // Shown in Receive, so the key a Zap needs is somewhere the user can find it.
-  const myNpub = useMemo(() => {
-    const hex = getMeshService()?.getNostrPubKeyHex();
-    if (hex === undefined || hex.length === 0) return null;
-    try {
-      return nip19.npubEncode(hex);
-    } catch {
-      return null;
-    }
-  }, []);
+  // Read on every render, not memoized: a tab opened from a link at launch can
+  // mount before the mesh service exists, and opening Receive renders again.
+  const myNpub = ownNpub();
 
   // Contacts from a QR card or a mesh session already carry a Nostr key, so
   // offer them rather than 63 typed characters.
   const contacts = useContactsStore((c) => c.contacts);
+  // A block from a room keeps the contact, but not as someone to pay.
+  // `isBlocked` reads the store, so its lists are selected too: a block or an
+  // unblock still re-runs the filter.
+  const blocked = useBlockedStore(
+    useShallow((s) => ({
+      blockedPeerIDs: s.blockedPeerIDs,
+      blockedAliases: s.blockedAliases,
+      isBlocked: s.isBlocked,
+    })),
+  );
   const zapContacts = useMemo(
     () =>
       Object.values(contacts)
-        .filter((c) => c.nostrPubkeyHex !== undefined)
+        .filter(
+          (c) =>
+            c.nostrPubkeyHex !== undefined &&
+            !blocked.isBlocked(c.peerID) &&
+            !blocked.isBlocked(nostrId(c.nostrPubkeyHex)),
+        )
         .sort((a, b) => a.nickname.localeCompare(b.nickname))
         .slice(0, 8),
-    [contacts],
+    [contacts, blocked],
   );
   const [zapAmount, setZapAmount] = useState("");
   const [zapNote, setZapNote] = useState("");
   const [mintUrlInput, setMintUrlInput] = useState("");
-  const [depositAmount, setDepositAmount] = useState("");
   // Lightning acts on one mint at a time: ecash cannot be pooled across mints.
   const [activeMint, setActiveMint] = useState<string | null>(null);
   const [withdrawInvoice, setWithdrawInvoice] = useState("");
@@ -320,14 +352,8 @@ export default function WalletScreen({
   // The latest send's token, still reserved and reclaimable.
   const [pending, setPending] = useState<PreparedSend | null>(null);
   const pendingStaleDays = staleFeeDays(pending?.pricedFromCacheAgeMs);
+  // The open top-up's invoice. Held here so opening Top up starts afresh.
   const [deposit, setDeposit] = useState<LightningDeposit | null>(null);
-  // Copy invoice is wide enough to confirm in words, not only a glyph swap.
-  const { copied: invoiceCopied, copy: copyInvoice } = useCopy();
-
-  const [depositClock, setDepositClock] = useState(0);
-  const depositExpiresAtMs = deposit?.expiresAtMs;
-  const depositExpired =
-    depositExpiresAtMs !== undefined && depositClock >= depositExpiresAtMs;
 
   // Per action, so the spinner sits on the button that caused it.
   const [busy, setBusy] = useState<string | null>(null);
@@ -366,47 +392,17 @@ export default function WalletScreen({
 
   // ---- Derived balances ----
 
-  // Units are separate currencies, never summed. Sats lead: the only unit
-  // Airhop mints into.
-  const unitTotals = useMemo(() => {
-    const totals = new Map<
-      string,
-      { balance: number; unverified: number; reserved: number }
-    >();
-    for (const account of accounts) {
-      const current = totals.get(account.unit) ?? {
-        balance: 0,
-        unverified: 0,
-        reserved: 0,
-      };
-      current.balance += account.balance;
-      current.unverified += account.unverified;
-      current.reserved += account.reserved;
-      totals.set(account.unit, current);
-    }
-    return [...totals.entries()]
-      .map(([unit, v]) => ({ unit, ...v }))
-      .sort((a, b) => (a.unit === "sat" ? -1 : b.unit === "sat" ? 1 : 0));
-  }, [accounts]);
+  const unitTotals = useMemo(() => unitTotalsOf(accounts), [accounts]);
 
   const primary = unitTotals.find((u) => u.unit === "sat") ??
     unitTotals[0] ?? { unit: "sat", balance: 0, unverified: 0, reserved: 0 };
+  // A currency is typed as it is shown, with its cents.
+  const amountKeyboard = takesDecimals(primary.unit)
+    ? "decimal-pad"
+    : "number-pad";
 
-  // Sends with a token still to hand over. A normal send is reserved and
-  // reclaimable. A nutzap whose relay publish failed is locked to the
-  // recipient, so has no reservation, but still needs delivering; leaving it
-  // out would strand the value.
   const pendingSends = useMemo(
-    () =>
-      history.filter(
-        (tx) =>
-          tx.status === "pending" &&
-          (tx.kind === "send" || tx.kind === "nutzap-out") &&
-          // A lock whose answer was lost: only its replay knows if the coins
-          // moved, so nothing here may act on them.
-          !(tx.kind === "nutzap-out" && tx.swapPreview !== undefined) &&
-          (reserved[tx.id] !== undefined || Boolean(tx.token)),
-      ),
+    () => selectPendingSends({ history, reserved }),
     [history, reserved],
   );
 
@@ -415,15 +411,21 @@ export default function WalletScreen({
     [history],
   );
 
-  const recent = useMemo(() => history.slice(0, 12), [history]);
   const activityHint = useRichText("wallet.activity.none_hint", {
     help: <Text style={styles.activityHintAccent}>?</Text>,
   });
 
-  const [showAllActivity, setShowAllActivity] = useState(false);
-  const visibleActivity = showAllActivity
-    ? recent
-    : recent.slice(0, ACTIVITY_COLLAPSED_COUNT);
+  const [activityLimit, setActivityLimit] = useState(ACTIVITY_COLLAPSED_COUNT);
+  const visibleActivity = useMemo(
+    () => history.slice(0, activityLimit),
+    [history, activityLimit],
+  );
+  const moreActivity = Math.min(ACTIVITY_PAGE, history.length - activityLimit);
+  // History can shrink under an open list (a restore, a wipe), so "Show less"
+  // needs rows past the collapsed three to hide, not just a raised limit.
+  const activityExpanded =
+    activityLimit > ACTIVITY_COLLAPSED_COUNT &&
+    history.length > ACTIVITY_COLLAPSED_COUNT;
 
   const mintList = useMemo(() => Object.values(mints), [mints]);
 
@@ -443,27 +445,10 @@ export default function WalletScreen({
     [accounts, mints],
   );
 
-  // For the Mints sheet. A multi-currency mint has one account per unit, so
-  // show funded accounts plus one row (sat preferred) per empty mint, not four
-  // empty rows that read as four mints.
-  const visibleAccounts = useMemo(() => {
-    const funded = accounts.filter(
-      (a) => a.balance > 0 || a.reserved > 0 || a.proofCount > 0,
-    );
-    const covered = new Set(funded.map((a) => a.mintUrl));
-    const placeholders = new Map<string, AccountBalance>();
-    for (const account of accounts) {
-      if (covered.has(account.mintUrl)) continue;
-      const current = placeholders.get(account.mintUrl);
-      if (
-        current === undefined ||
-        (current.unit !== "sat" && account.unit === "sat")
-      ) {
-        placeholders.set(account.mintUrl, account);
-      }
-    }
-    return [...funded, ...placeholders.values()];
-  }, [accounts]);
+  const visibleAccounts = useMemo(
+    () => visibleAccountsOf(accounts),
+    [accounts],
+  );
 
   // What the recovery phrase could NOT rebuild: received coins carry the
   // sender's secrets until a swap re-issues them under ours. The backup sheet
@@ -514,39 +499,6 @@ export default function WalletScreen({
     () => accounts.filter((a) => a.unit === primary.unit && a.balance > 0),
     [accounts, primary.unit],
   );
-
-  // ---- Error surface ----
-
-  // The service carries the "why" in `detail`; this only picks the title.
-  const reportError = useCallback((err: unknown, fallbackTitle: string) => {
-    // A code's title ("Mint refused") would contradict "nobody knows yet".
-    if (err instanceof WalletError && err.inDoubt) {
-      showAlert(err.message, err.detail ?? "");
-      return;
-    }
-    if (err instanceof WalletError) {
-      const titles: Record<string, string> = {
-        locked: t("wallet.err.locked"),
-        offline: t("wallet.err.mint_unreachable"),
-        "tor-blocked": t("wallet.err.tor_blocked"),
-        insufficient: t("wallet.err.insufficient"),
-        inexact: t("wallet.err.exact_amount"),
-        "no-mint": t("wallet.err.no_mint"),
-        unsupported: t("wallet.err.mint_unsupported"),
-        "mint-error": t("wallet.err.mint_refused"),
-        "invalid-token": t("wallet.err.unreadable"),
-        "forged-token": t("wallet.err.rejected"),
-        "already-spent": t("wallet.err.already_spent"),
-        "change-pending": t("wallet.err.change_pending"),
-      };
-      showAlert(
-        titles[err.code] ?? fallbackTitle,
-        err.detail ? `${err.message}\n\n${err.detail}` : err.message,
-      );
-      return;
-    }
-    showAlert(fallbackTitle, String(err));
-  }, []);
 
   // ---- Receive ----
 
@@ -613,7 +565,7 @@ export default function WalletScreen({
         );
       }
     } catch (err) {
-      reportError(err, t("wallet.receive.failed"));
+      reportWalletError(err, t("wallet.receive.failed"));
     } finally {
       setBusy(null);
     }
@@ -654,7 +606,8 @@ export default function WalletScreen({
     }, SCANNER_EXIT_MS);
   }
 
-  function openScanner(target: ScanTarget): void {
+  function openScanner(target: ScanTarget, fromSheet = false): void {
+    scannerReturnsRef.current = fromSheet;
     setChooser(null);
     if (target === "token") setShowReceive(false);
     else if (target === "invoice") setShowWithdraw(false);
@@ -673,7 +626,7 @@ export default function WalletScreen({
     if (scannerTarget === null) return;
     const target = scannerTarget;
     setScannerTarget(null);
-    reopenSheetFor(target);
+    if (scannerReturnsRef.current) reopenSheetFor(target);
   }
 
   // A scan fills the field rather than acting. The sheet shows what is about
@@ -703,7 +656,7 @@ export default function WalletScreen({
   // ---- Send ----
 
   async function handleSend(): Promise<void> {
-    const amount = parseWholeNumber(sendAmount);
+    const amount = parseUnitAmount(sendAmount, primary.unit);
     if (amount === null) return;
     setBusy("send");
     try {
@@ -730,7 +683,7 @@ export default function WalletScreen({
           // sliding out.
           afterSheetsClose(() => setPending(prepared));
         } catch (err) {
-          reportError(err, t("wallet.send.build_failed"));
+          reportWalletError(err, t("wallet.send.build_failed"));
         } finally {
           setBusy(null);
         }
@@ -759,7 +712,7 @@ export default function WalletScreen({
       }
       await commit(false);
     } catch (err) {
-      reportError(err, t("wallet.send.build_failed"));
+      reportWalletError(err, t("wallet.send.build_failed"));
     } finally {
       setBusy(null);
     }
@@ -893,12 +846,14 @@ export default function WalletScreen({
 
   async function handleZap(): Promise<void> {
     const npubRaw = zapNpub.trim();
-    const amount = parseWholeNumber(zapAmount);
+    const amount = parseUnitAmount(zapAmount, primary.unit);
     if (!npubRaw || amount === null) return;
 
     let recipientPubkey: string;
     try {
-      if (npubRaw.startsWith("npub")) {
+      // Bech32 is case-insensitive, and an npub copied from a QR code may be all
+      // caps.
+      if (/^npub1/i.test(npubRaw)) {
         const decoded = nip19.decode(npubRaw);
         if (decoded.type !== "npub") throw new Error(t("wallet.zap.not_npub"));
         recipientPubkey = decoded.data;
@@ -991,7 +946,7 @@ export default function WalletScreen({
         }),
       );
     } catch (err) {
-      reportError(err, t("wallet.mint.add_failed"));
+      reportWalletError(err, t("wallet.mint.add_failed"));
     } finally {
       setBusy(null);
     }
@@ -1020,7 +975,7 @@ export default function WalletScreen({
       if (failed.length === 0) return;
       const hosts = [...new Set(failed.map((a) => hostOf(a.mintUrl)))];
       if (failed.length === funded.length) {
-        reportError(
+        reportWalletError(
           (results[0] as PromiseRejectedResult | undefined)?.reason,
           t("wallet.refresh.failed"),
         );
@@ -1083,7 +1038,7 @@ export default function WalletScreen({
           : t("wallet.refresh.all_confirmed"),
       );
     } catch (err) {
-      reportError(err, t("wallet.refresh.failed"));
+      reportWalletError(err, t("wallet.refresh.failed"));
     } finally {
       setRefreshingMint(null);
     }
@@ -1173,7 +1128,7 @@ export default function WalletScreen({
       setVerifyError(false);
       setBackupStep("show");
     } catch (err) {
-      reportError(err, t("wallet.backup.setup_failed"));
+      reportWalletError(err, t("wallet.backup.setup_failed"));
       setBackupStep(null);
     } finally {
       setBusy(null);
@@ -1214,40 +1169,10 @@ export default function WalletScreen({
         setBackupStep("show");
       }
     } catch (err) {
-      reportError(err, t("wallet.backup.no_phrase"));
+      reportWalletError(err, t("wallet.backup.no_phrase"));
     } finally {
       setBusy(null);
     }
-  }
-
-  // Watches the alert store's visibility: a backdrop dismissal fires no button
-  // and must count as cancel.
-  function confirmReplacePhrase(body: string): Promise<boolean> {
-    return new Promise((resolve) => {
-      let settled = false;
-      const finish = (value: boolean): void => {
-        if (settled) return;
-        settled = true;
-        unsubscribe();
-        resolve(value);
-      };
-      const unsubscribe = useAlertStore.subscribe((state) => {
-        if (state.visible) return;
-        setTimeout(() => finish(false), 0);
-      });
-      showAlert(t("wallet.backup.replace_title"), body, [
-        {
-          text: T("common.cancel"),
-          style: "cancel",
-          onPress: () => finish(false),
-        },
-        {
-          text: t("wallet.backup.replace"),
-          style: "destructive",
-          onPress: () => finish(true),
-        },
-      ]);
-    });
   }
 
   function closeBackupSheet(): void {
@@ -1293,7 +1218,14 @@ export default function WalletScreen({
       const body = backupEnabled
         ? t("wallet.backup.replace_body")
         : t("wallet.backup.replace_unseen_body");
-      if (!(await confirmReplacePhrase(body))) return;
+      if (
+        !(await confirmAlert(
+          t("wallet.backup.replace_title"),
+          body,
+          t("wallet.backup.replace"),
+        ))
+      )
+        return;
     }
 
     setBusy("restore");
@@ -1316,7 +1248,7 @@ export default function WalletScreen({
       setRestoreResult(result);
       setRestoreInput("");
     } catch (err) {
-      reportError(err, t("wallet.backup.restore_failed"));
+      reportWalletError(err, t("wallet.backup.restore_failed"));
     } finally {
       setBusy(null);
       setRestoreProgress(null);
@@ -1389,82 +1321,6 @@ export default function WalletScreen({
     }
   }
 
-  // ---- Lightning deposit ----
-
-  // `again`: the amount of an expired invoice being replaced.
-  async function handleCreateDeposit(again?: number): Promise<void> {
-    const amount = again ?? parseWholeNumber(depositAmount);
-    const mintUrl = activeMint ?? mintList[0]?.url;
-    if (amount === null || !mintUrl) return;
-    setBusy("deposit");
-    try {
-      const created = await createLightningDeposit({
-        amount,
-        mintUrl,
-        unit: "sat",
-        description: t("wallet.ln.deposit_memo"),
-      });
-      setDeposit(created);
-      setDepositClock(Date.now());
-      setDepositAmount("");
-    } catch (err) {
-      reportError(err, t("wallet.ln.invoice_failed"));
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  // A bolt11 invoice expires in minutes; without a clock the wait reads as a
-  // hang.
-  useEffect(() => {
-    if (!showDeposit || depositExpiresAtMs === undefined) return;
-    const timer = setInterval(() => setDepositClock(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, [showDeposit, depositExpiresAtMs]);
-
-  // Stops when the sheet closes or the invoice expires. Giving up loses
-  // nothing: `reconcile` claims a late payment on the next launch or pull.
-  useEffect(() => {
-    if (!deposit || !showDeposit || depositExpired) return;
-    let canceled = false;
-    // A round trip can outlast the interval; two claims on one quote make the
-    // loser report a spurious error.
-    let inFlight = false;
-    const timer = setInterval(() => {
-      if (inFlight) return;
-      inFlight = true;
-      void (async () => {
-        try {
-          const minted = await claimLightningDeposit(
-            deposit.mintUrl,
-            deposit.unit,
-            deposit.quoteId,
-          );
-          if (canceled || minted <= 0) return;
-          // Usually paid from another app, so the buzz says it landed.
-          succeeded();
-          setDeposit(null);
-          setShowDeposit(false);
-          showAlert(
-            `+${formatUnitAmount(minted, deposit.unit)}`,
-            t("wallet.ln.deposit_credited", {
-              ...amountParts(minted, deposit.unit),
-              mint: hostOf(deposit.mintUrl),
-            }),
-          );
-        } catch {
-          // Still unpaid, or the mint blinked. Keep polling.
-        } finally {
-          inFlight = false;
-        }
-      })();
-    }, DEPOSIT_POLL_MS);
-    return () => {
-      canceled = true;
-      clearInterval(timer);
-    };
-  }, [deposit, showDeposit, depositExpired]);
-
   // ---- Lightning withdrawal ----
 
   async function handleQuoteWithdraw(): Promise<void> {
@@ -1477,7 +1333,7 @@ export default function WalletScreen({
         await quoteLightningWithdrawal({ invoice, mintUrl, unit: "sat" }),
       );
     } catch (err) {
-      reportError(err, t("wallet.ln.price_failed"));
+      reportWalletError(err, t("wallet.ln.price_failed"));
     } finally {
       setBusy(null);
     }
@@ -1485,6 +1341,16 @@ export default function WalletScreen({
 
   async function handlePayWithdraw(): Promise<void> {
     if (!withdrawQuote) return;
+    // A confirm left open past the quote's expiry would only be refused. The
+    // tap prices it again instead, and the new figures are what the next tap
+    // pays, so nothing is paid at a price the user has not seen.
+    if (
+      withdrawQuote.expiresAtMs !== undefined &&
+      withdrawQuote.expiresAtMs - Date.now() < MELT_QUOTE_MARGIN_MS
+    ) {
+      await handleQuoteWithdraw();
+      return;
+    }
     const { unit } = withdrawQuote;
     setBusy("withdrawPay");
     try {
@@ -1518,7 +1384,7 @@ export default function WalletScreen({
         setWithdrawQuote(null);
         setWithdrawInvoice("");
       }
-      reportError(err, t("wallet.ln.payment_failed"));
+      reportWalletError(err, t("wallet.ln.payment_failed"));
     } finally {
       setBusy(null);
     }
@@ -1929,7 +1795,7 @@ export default function WalletScreen({
                   {formatUnitAmount(tx.amount, tx.unit)}
                 </Text>
                 <Text style={styles.pendingTime}>
-                  {formatAgo(tx.createdAtMs)}
+                  {formatAgo(tx.createdAtMs, nowMs)}
                 </Text>
               </View>
               <Text style={styles.pendingBody}>
@@ -2015,7 +1881,7 @@ export default function WalletScreen({
             </View>
           );
         })}
-        {recent.length === 0 ? (
+        {history.length === 0 ? (
           <>
             <View style={styles.activityEmpty}>
               <Text style={styles.emptyTitle}>{T("wallet.activity.none")}</Text>
@@ -2041,7 +1907,7 @@ export default function WalletScreen({
                   <View style={styles.historyText}>
                     <Text style={styles.historyTitle}>{txTitle(tx)}</Text>
                     <Text style={styles.historySub}>
-                      {formatAgo(tx.createdAtMs)}
+                      {formatAgo(tx.createdAtMs, nowMs)}
                       {" · "}
                       {hostOf(tx.mintUrl)}
                       {txStatusNote(tx) !== undefined
@@ -2080,11 +1946,7 @@ export default function WalletScreen({
                       styles.historyAmount,
                       isVoided(tx)
                         ? styles.historyVoid
-                        : isNeutral(tx)
-                          ? styles.historyNeutral
-                          : isCredit(tx)
-                            ? styles.historyCredit
-                            : styles.historyDebit,
+                        : isNeutral(tx) && styles.historyNeutral,
                     ]}
                   >
                     {isVoided(tx) || isNeutral(tx)
@@ -2097,7 +1959,7 @@ export default function WalletScreen({
                 </View>
               </View>
             ))}
-            {recent.length > ACTIVITY_COLLAPSED_COUNT && (
+            {moreActivity > 0 && (
               <>
                 <View style={styles.historyDivider} />
                 <Pressable
@@ -2105,28 +1967,44 @@ export default function WalletScreen({
                     styles.historyMoreRow,
                     pressed && styles.listRowPressed,
                   ]}
-                  onPress={() => setShowAllActivity((v) => !v)}
-                  accessibilityRole="button"
-                  accessibilityState={{ expanded: showAllActivity }}
-                  accessibilityLabel={
-                    showAllActivity
-                      ? T("wallet.activity.show_fewer")
-                      : TP(
-                          "wallet.activity.show_more_a11y",
-                          recent.length - ACTIVITY_COLLAPSED_COUNT,
-                        )
+                  onPress={() =>
+                    setActivityLimit((limit) => limit + ACTIVITY_PAGE)
                   }
+                  accessibilityRole="button"
+                  accessibilityLabel={TP(
+                    "wallet.activity.show_more_a11y",
+                    moreActivity,
+                  )}
                 >
                   <Text style={styles.historyMoreText}>
-                    {showAllActivity
-                      ? T("wallet.activity.show_less")
-                      : TP(
-                          "wallet.activity.show_more",
-                          recent.length - ACTIVITY_COLLAPSED_COUNT,
-                        )}
+                    {TP("wallet.activity.show_more", moreActivity)}
                   </Text>
                   <Feather
-                    name={showAllActivity ? "chevron-up" : "chevron-down"}
+                    name="chevron-down"
+                    size={14}
+                    color={Colors.textMuted}
+                  />
+                </Pressable>
+              </>
+            )}
+            {activityExpanded && (
+              <>
+                <View style={styles.historyDivider} />
+                <Pressable
+                  style={({ pressed }) => [
+                    styles.historyMoreRow,
+                    pressed && styles.listRowPressed,
+                  ]}
+                  onPress={() => setActivityLimit(ACTIVITY_COLLAPSED_COUNT)}
+                  accessibilityRole="button"
+                  accessibilityState={{ expanded: true }}
+                  accessibilityLabel={T("wallet.activity.show_fewer")}
+                >
+                  <Text style={styles.historyMoreText}>
+                    {T("wallet.activity.show_less")}
+                  </Text>
+                  <Feather
+                    name="chevron-up"
                     size={14}
                     color={Colors.textMuted}
                   />
@@ -2405,65 +2283,7 @@ export default function WalletScreen({
         </ScrollView>
       </BottomSheet>
 
-      <BottomSheet
-        visible={showHelp}
-        onClose={() => setShowHelp(false)}
-        sheetStyle={[styles.modalSheet, styles.scrollSheet]}
-        scrollable
-      >
-        <ScrollView showsVerticalScrollIndicator={false}>
-          <View style={styles.infoPanel}>
-            {[
-              {
-                icon: "help-circle" as const,
-                title: T("wallet.explain.title"),
-                body: T("wallet.explain.intro"),
-              },
-              {
-                icon: "arrow-up" as const,
-                title: T("wallet.explain.send"),
-                body: T("wallet.explain.send_desc"),
-              },
-              {
-                icon: "arrow-down" as const,
-                title: T("wallet.explain.receive"),
-                body: T("wallet.explain.receive_desc"),
-              },
-              {
-                icon: "zap" as const,
-                title: T("wallet.explain.zap"),
-                body: T("wallet.explain.zap_desc"),
-              },
-              {
-                icon: "plus" as const,
-                title: T("wallet.mint.add_short"),
-                body: T("wallet.explain.add_mint_desc"),
-              },
-              {
-                icon: "shield" as const,
-                title: T("wallet.backup.phrase"),
-                body: T("wallet.explain.phrase_desc"),
-              },
-            ].map((row, index) => (
-              <View key={row.title}>
-                {index > 0 && <View style={styles.infoPanelDivider} />}
-                <View style={styles.infoPanelRow}>
-                  <Feather
-                    name={row.icon}
-                    size={16}
-                    color={Colors.textMuted}
-                    style={styles.infoPanelIcon}
-                  />
-                  <View style={styles.infoPanelText}>
-                    <Text style={styles.infoPanelTitle}>{row.title}</Text>
-                    <Text style={styles.infoPanelBody}>{row.body}</Text>
-                  </View>
-                </View>
-              </View>
-            ))}
-          </View>
-        </ScrollView>
-      </BottomSheet>
+      <HelpSheet visible={showHelp} onClose={() => setShowHelp(false)} />
 
       <BottomSheet
         visible={showReceive}
@@ -2495,48 +2315,45 @@ export default function WalletScreen({
             <Feather name="copy" size={16} color={Colors.accent} />
           </Pressable>
         )}
-        <TextInput
-          style={styles.tokenInput}
-          value={tokenInput}
-          onChangeText={setTokenInput}
-          placeholder="cashuB..."
-          placeholderTextColor={Colors.textMuted}
-          multiline
-          numberOfLines={3}
-          autoCapitalize="none"
-          autoCorrect={false}
-          selectionColor={Colors.selection}
-        />
-        <Pressable
-          style={({ pressed }) => [
-            styles.generatedActionBtn,
-            pressed && styles.generatedActionBtnPressed,
-          ]}
-          onPress={() => void handlePasteToken()}
-          accessibilityRole="button"
-          accessibilityLabel={T("wallet.receive.paste")}
-        >
-          <Feather name="clipboard" size={18} color={Colors.accent} />
-          <Text style={styles.generatedActionText}>
-            {T("wallet.receive.paste")}
-          </Text>
-        </Pressable>
-        <Pressable
-          style={({ pressed }) => [
-            styles.generatedActionBtn,
-            pressed && styles.generatedActionBtnPressed,
-          ]}
-          onPress={() => openScanner("token")}
-          accessibilityRole="button"
-          accessibilityLabel={T("wallet.receive.scan")}
-        >
-          <Feather name="camera" size={18} color={Colors.accent} />
-          <Text style={styles.generatedActionText}>
-            {T("wallet.receive.scan_short")}
-          </Text>
-        </Pressable>
+        <View style={styles.fieldWithTools}>
+          <TextInput
+            style={[styles.tokenInput, styles.fieldInput]}
+            value={tokenInput}
+            onChangeText={setTokenInput}
+            placeholder="cashuB..."
+            placeholderTextColor={Colors.textMuted}
+            multiline
+            numberOfLines={3}
+            autoCapitalize="none"
+            autoCorrect={false}
+            selectionColor={Colors.selection}
+          />
+          <View style={styles.fieldTools}>
+            <Pressable
+              style={({ pressed }) => [
+                styles.fieldTool,
+                pressed && styles.neutralPressed,
+              ]}
+              onPress={() => void handlePasteToken()}
+              accessibilityRole="button"
+              accessibilityLabel={T("wallet.receive.paste")}
+            >
+              <Feather name="clipboard" size={18} color={Colors.textMuted} />
+            </Pressable>
+            <Pressable
+              style={({ pressed }) => [
+                styles.fieldTool,
+                pressed && styles.neutralPressed,
+              ]}
+              onPress={() => openScanner("token", true)}
+              accessibilityRole="button"
+              accessibilityLabel={T("wallet.receive.scan")}
+            >
+              <Feather name="camera" size={18} color={Colors.textMuted} />
+            </Pressable>
+          </View>
+        </View>
         <SheetActions
-          styles={styles}
           confirmLabel={
             busy === "receive"
               ? T("wallet.receive.receiving")
@@ -2559,9 +2376,11 @@ export default function WalletScreen({
           style={styles.tokenInput}
           value={sendAmount}
           onChangeText={setSendAmount}
-          placeholder={T("wallet.send.amount_in", { unit: primary.unit })}
+          placeholder={T("wallet.send.amount_in", {
+            unit: unitLabel(primary.unit),
+          })}
           placeholderTextColor={Colors.textMuted}
-          keyboardType="number-pad"
+          keyboardType={amountKeyboard}
           returnKeyType="next"
           selectionColor={Colors.selection}
         />
@@ -2575,7 +2394,6 @@ export default function WalletScreen({
           selectionColor={Colors.selection}
         />
         <SheetActions
-          styles={styles}
           confirmLabel={
             busy === "send" ? T("wallet.send.building") : T("wallet.send.build")
           }
@@ -2645,9 +2463,11 @@ export default function WalletScreen({
           style={[styles.tokenInput, styles.tokenInputCompact]}
           value={zapAmount}
           onChangeText={setZapAmount}
-          placeholder={T("wallet.send.amount_in", { unit: primary.unit })}
+          placeholder={T("wallet.send.amount_in", {
+            unit: unitLabel(primary.unit),
+          })}
           placeholderTextColor={Colors.textMuted}
-          keyboardType="number-pad"
+          keyboardType={amountKeyboard}
           selectionColor={Colors.selection}
         />
         <TextInput
@@ -2660,7 +2480,6 @@ export default function WalletScreen({
           selectionColor={Colors.selection}
         />
         <SheetActions
-          styles={styles}
           confirmLabel={
             busy === "zap" ? T("wallet.zap.sending") : T("wallet.explain.zap")
           }
@@ -2697,7 +2516,6 @@ export default function WalletScreen({
           selectionColor={Colors.selection}
         />
         <SheetActions
-          styles={styles}
           confirmLabel={
             busy === "addMint" ? T("wallet.mint.checking") : T("common.add")
           }
@@ -2880,198 +2698,18 @@ export default function WalletScreen({
         </View>
       </BottomSheet>
 
-      {/* Lightning deposit */}
-      <BottomSheet
+      <DepositSheet
         visible={showDeposit}
-        onClose={() => {
-          setShowDeposit(false);
-          setDeposit(null);
-        }}
-        sheetStyle={[styles.modalSheet, styles.scrollSheet]}
-        scrollable
-      >
-        <Text style={styles.modalTitle}>{T("wallet.ln.deposit_title")}</Text>
-        {deposit === null ? (
-          <>
-            <Text style={styles.modalSubtitle}>
-              {T("wallet.ln.deposit_body")}
-            </Text>
-            <TextInput
-              style={styles.tokenInput}
-              value={depositAmount}
-              onChangeText={setDepositAmount}
-              placeholder={T("wallet.ln.amount_placeholder")}
-              placeholderTextColor={Colors.textMuted}
-              keyboardType="number-pad"
-              selectionColor={Colors.selection}
-            />
-            <MintPicker
-              styles={styles}
-              Colors={Colors}
-              label={T("wallet.mint.issued_by")}
-              options={mintList.map((m) => ({
-                mintUrl: m.url,
-                sub: m.name ?? hostOf(m.url),
-              }))}
-              selected={activeMint}
-              onSelect={setActiveMint}
-            />
-            <SheetActions
-              styles={styles}
-              confirmLabel={
-                busy === "deposit"
-                  ? T("wallet.ln.requesting")
-                  : T("wallet.ln.get_invoice")
-              }
-              confirmDisabled={!depositAmount.trim() || busy !== null}
-              onConfirm={() => void handleCreateDeposit()}
-              onCancel={() => setShowDeposit(false)}
-            />
-          </>
-        ) : (
-          <>
-            <ScrollView
-              contentContainerStyle={styles.sheetBody}
-              showsVerticalScrollIndicator={false}
-            >
-              {/* An expired invoice cannot be paid, so none of it is offered:
-                  no QR to scan, no text to copy, only a new invoice. */}
-              {!depositExpired && (
-                <>
-                  <Text style={styles.modalSubtitle}>
-                    {T("wallet.ln.pay_invoice_for", {
-                      ...amountParts(deposit.amount, deposit.unit),
-                    })}
-                  </Text>
-                  {/* bech32 uppercases losslessly into QR alphanumeric mode, a
-                      denser code. Length checked so a long invoice falls back
-                      to text instead of throwing. */}
-                  {deposit.invoice.length <= TOKEN_QR_MAX_CHARS && (
-                    <View style={styles.qrFrame}>
-                      <QRCode
-                        value={deposit.invoice.toUpperCase()}
-                        size={qrSize}
-                        ecl={TOKEN_QR_ERROR_CORRECTION}
-                        backgroundColor="#FFFFFF"
-                        color="#000000"
-                      />
-                    </View>
-                  )}
-                  {/* Head first: the `lnbc` prefix and amount are all a person
-                      can check by eye. */}
-                  <View style={styles.readonlyValueBox}>
-                    <Text
-                      style={styles.readonlyValue}
-                      selectable
-                      numberOfLines={4}
-                      ellipsizeMode="tail"
-                    >
-                      {deposit.invoice}
-                    </Text>
-                  </View>
-                  {/* Weighted, not equal: Open finishes the job on this phone
-                      and leads, Copy serves other routes, Close walks away. */}
-                  <View style={styles.generatedActions}>
-                    <Pressable
-                      style={({ pressed }) => [
-                        styles.generatedPrimaryBtn,
-                        pressed && styles.accentPressed,
-                      ]}
-                      onPress={() => void openInvoiceInWallet(deposit.invoice)}
-                      accessibilityRole="button"
-                      accessibilityLabel={T("wallet.ln.open_wallet")}
-                    >
-                      <Feather
-                        name="external-link"
-                        size={18}
-                        color={Colors.textInverse}
-                      />
-                      <Text style={styles.generatedPrimaryText}>
-                        {T("wallet.ln.open_wallet_short")}
-                      </Text>
-                    </Pressable>
-                    <Pressable
-                      style={({ pressed }) => [
-                        styles.generatedActionBtn,
-                        pressed && styles.generatedActionBtnPressed,
-                      ]}
-                      onPress={() => copyInvoice(deposit.invoice)}
-                      accessibilityRole="button"
-                      accessibilityLabel={T("wallet.ln.copy_invoice")}
-                    >
-                      <CopyGlyph
-                        copied={invoiceCopied}
-                        size={18}
-                        color={Colors.accent}
-                      />
-                      <Text style={styles.generatedActionText}>
-                        {invoiceCopied
-                          ? T("common.copied")
-                          : T("wallet.ln.copy_invoice")}
-                      </Text>
-                    </Pressable>
-                  </View>
-                </>
-              )}
-              {depositExpired ? (
-                <View style={styles.waitingRow}>
-                  <Feather name="clock" size={16} color={Colors.textMuted} />
-                  <Text style={styles.waitingText}>
-                    {T("wallet.ln.expired_body")}
-                  </Text>
-                </View>
-              ) : (
-                <View style={styles.waitingRow}>
-                  <ActivityIndicator size="small" color={Colors.textMuted} />
-                  <Text style={styles.waitingText}>
-                    {depositExpiresAtMs === undefined
-                      ? T("wallet.ln.waiting")
-                      : T("wallet.ln.waiting_expires", {
-                          countdown: formatCountdown(
-                            depositExpiresAtMs - depositClock,
-                          ),
-                        })}
-                  </Text>
-                </View>
-              )}
-            </ScrollView>
-            <View style={styles.modalActions}>
-              {depositExpired && (
-                <Pressable
-                  style={({ pressed }) => [
-                    styles.modalConfirm,
-                    pressed && styles.accentPressed,
-                  ]}
-                  disabled={busy !== null}
-                  onPress={() => {
-                    const amount = deposit.amount;
-                    setDeposit(null);
-                    void handleCreateDeposit(amount);
-                  }}
-                  accessibilityRole="button"
-                  accessibilityLabel={T("wallet.ln.new_invoice")}
-                >
-                  <Text style={styles.modalConfirmText}>
-                    {T("wallet.ln.new_invoice_short")}
-                  </Text>
-                </Pressable>
-              )}
-              {/* Borderless, so it does not read as a peer of the actions above. */}
-              <Pressable
-                style={({ pressed }) => [
-                  styles.modalDismiss,
-                  pressed && styles.neutralPressed,
-                ]}
-                onPress={() => setShowDeposit(false)}
-                accessibilityRole="button"
-                accessibilityLabel={T("common.close")}
-              >
-                <Text style={styles.modalDismissText}>{T("common.close")}</Text>
-              </Pressable>
-            </View>
-          </>
-        )}
-      </BottomSheet>
+        onClose={() => setShowDeposit(false)}
+        deposit={deposit}
+        onDepositChange={setDeposit}
+        mints={mintList}
+        activeMint={activeMint}
+        onSelectMint={setActiveMint}
+        busy={busy}
+        onBusyChange={setBusy}
+        qrSize={qrSize}
+      />
 
       {/* Lightning withdrawal */}
       <BottomSheet
@@ -3084,38 +2722,41 @@ export default function WalletScreen({
       >
         <Text style={styles.modalTitle}>{T("wallet.ln.withdraw_title")}</Text>
         <Text style={styles.modalSubtitle}>{T("wallet.ln.withdraw_body")}</Text>
-        <TextInput
-          style={[styles.tokenInput, styles.tokenInputMono]}
-          value={withdrawInvoice}
-          onChangeText={(text) => {
-            setWithdrawInvoice(text);
-            setWithdrawQuote(null);
-          }}
-          placeholder="lnbc..."
-          placeholderTextColor={Colors.textMuted}
-          multiline
-          numberOfLines={3}
-          autoCapitalize="none"
-          autoCorrect={false}
-          selectionColor={Colors.selection}
-        />
-        <Pressable
-          style={({ pressed }) => [
-            styles.generatedActionBtn,
-            pressed && styles.generatedActionBtnPressed,
-          ]}
-          onPress={() => openScanner("invoice")}
-          accessibilityRole="button"
-          accessibilityLabel={T("wallet.ln.scan_invoice")}
-        >
-          <Feather name="camera" size={18} color={Colors.accent} />
-          <Text style={styles.generatedActionText}>
-            {T("wallet.receive.scan_short")}
-          </Text>
-        </Pressable>
+        <View style={styles.fieldWithTools}>
+          <TextInput
+            style={[
+              styles.tokenInput,
+              styles.tokenInputMono,
+              styles.fieldInput,
+            ]}
+            value={withdrawInvoice}
+            onChangeText={(text) => {
+              setWithdrawInvoice(text);
+              setWithdrawQuote(null);
+            }}
+            placeholder="lnbc..."
+            placeholderTextColor={Colors.textMuted}
+            multiline
+            numberOfLines={3}
+            autoCapitalize="none"
+            autoCorrect={false}
+            selectionColor={Colors.selection}
+          />
+          <View style={styles.fieldTools}>
+            <Pressable
+              style={({ pressed }) => [
+                styles.fieldTool,
+                pressed && styles.neutralPressed,
+              ]}
+              onPress={() => openScanner("invoice", true)}
+              accessibilityRole="button"
+              accessibilityLabel={T("wallet.ln.scan_invoice")}
+            >
+              <Feather name="camera" size={18} color={Colors.textMuted} />
+            </Pressable>
+          </View>
+        </View>
         <MintPicker
-          styles={styles}
-          Colors={Colors}
           label={T("wallet.ln.paid_from")}
           options={splitAccounts.map((a) => ({
             mintUrl: a.mintUrl,
@@ -3154,7 +2795,6 @@ export default function WalletScreen({
           </View>
         )}
         <SheetActions
-          styles={styles}
           confirmLabel={
             withdrawQuote
               ? busy === "withdrawPay"
@@ -3205,7 +2845,6 @@ export default function WalletScreen({
               </View>
             ))}
             <SheetActions
-              styles={styles}
               confirmLabel={
                 busy === "backup"
                   ? T("wallet.backup.preparing")
@@ -3255,7 +2894,6 @@ export default function WalletScreen({
             </Pressable>
             {backupStep === "show" ? (
               <SheetActions
-                styles={styles}
                 confirmLabel={T("wallet.backup.written_down")}
                 confirmDisabled={false}
                 onConfirm={() => setBackupStep("verify")}
@@ -3297,8 +2935,6 @@ export default function WalletScreen({
                     setVerifyAnswers((prev) => ({ ...prev, [position]: text }));
                     setVerifyError(false);
                   }}
-                  placeholder="word"
-                  placeholderTextColor={Colors.textMuted}
                   autoCapitalize="none"
                   autoCorrect={false}
                   autoComplete="off"
@@ -3311,18 +2947,26 @@ export default function WalletScreen({
                 {T("wallet.backup.verify_mismatch")}
               </Text>
             )}
-            <SheetActions
-              styles={styles}
-              confirmLabel={T("wallet.backup.confirm")}
-              confirmDisabled={
-                verifyPositionList.some(
-                  (p) => (verifyAnswers[p] ?? "").trim().length === 0,
-                ) || busy !== null
-              }
-              onConfirm={handleVerifyPhrase}
-              onCancel={() => setBackupStep("show")}
-              cancelLabel={T("common.back")}
-            />
+            {/* A step back, not a dismissal: laid out like every other Back
+                step, side by side, rather than stacked like a Cancel. */}
+            <View style={styles.stepActions}>
+              <PrimaryButton
+                variant="outline"
+                label={T("common.back")}
+                onPress={() => setBackupStep("show")}
+                style={styles.stepAction}
+              />
+              <PrimaryButton
+                label={T("wallet.backup.confirm")}
+                onPress={handleVerifyPhrase}
+                disabled={
+                  verifyPositionList.some(
+                    (p) => (verifyAnswers[p] ?? "").trim().length === 0,
+                  ) || busy !== null
+                }
+                style={styles.stepAction}
+              />
+            </View>
           </>
         )}
       </BottomSheet>
@@ -3369,7 +3013,6 @@ export default function WalletScreen({
               </View>
             )}
             <SheetActions
-              styles={styles}
               confirmLabel={
                 busy === "restore"
                   ? T("wallet.backup.scanning")
@@ -3500,7 +3143,6 @@ export default function WalletScreen({
           );
         })}
         <SheetActions
-          styles={styles}
           confirmLabel={
             busy === "consolidate"
               ? T("wallet.mint.moving")
@@ -3560,62 +3202,11 @@ export default function WalletScreen({
       </BottomSheet>
 
       {/* Peer picker for a mesh hand-off */}
-      <BottomSheet
+      <PeerPickerSheet
         visible={showPeerPicker}
         onClose={() => setShowPeerPicker(false)}
-        sheetStyle={styles.modalSheet}
-      >
-        <Text style={styles.modalTitle}>{T("wallet.send.to_peer_short")}</Text>
-        <Text style={styles.modalSubtitle}>{T("wallet.send.mesh_note")}</Text>
-        {onlinePeers.length === 0 ? (
-          <View style={styles.emptyCard}>
-            <Text style={styles.emptyTitle}>{T("wallet.send.no_peers")}</Text>
-            <Text style={styles.emptyBody}>
-              {T("wallet.send.no_peers_note")}
-            </Text>
-          </View>
-        ) : (
-          onlinePeers.map((peer) => {
-            const username = peerIDToUsername(peer.peerID);
-            return (
-              <Pressable
-                key={peer.peerID}
-                style={({ pressed }) => [
-                  styles.peerPickerRow,
-                  pressed && styles.listRowPressed,
-                ]}
-                onPress={() => handleSendTokenToPeer(peer.peerID)}
-                accessibilityRole="button"
-                accessibilityLabel={T("wallet.send.send_to", {
-                  name: username,
-                })}
-              >
-                <Avatar username={username} peerID={peer.peerID} size={40} />
-                <View style={styles.peerPickerInfo}>
-                  <Text style={styles.peerPickerName}>{username}</Text>
-                  <Text style={styles.peerPickerID}>
-                    {peer.peerID.slice(0, 8)}
-                  </Text>
-                </View>
-                <Feather name="send" size={16} color={Colors.textMuted} />
-              </Pressable>
-            );
-          })
-        )}
-        <View style={styles.modalActions}>
-          <Pressable
-            style={({ pressed }) => [
-              styles.modalCancel,
-              pressed && styles.neutralPressed,
-            ]}
-            onPress={() => setShowPeerPicker(false)}
-            accessibilityRole="button"
-            accessibilityLabel={T("common.cancel")}
-          >
-            <Text style={styles.modalCancelText}>{T("common.cancel")}</Text>
-          </Pressable>
-        </View>
-      </BottomSheet>
+        onPick={handleSendTokenToPeer}
+      />
     </ScrollView>
   );
 }
@@ -3667,93 +3258,6 @@ function ActionButton({
   );
 }
 
-// `cancelLabel` is overridable: mid-flow the secondary goes back, and "Cancel"
-// there reads as discarding the step.
-function SheetActions({
-  styles,
-  confirmLabel,
-  confirmDisabled,
-  onConfirm,
-  onCancel,
-  cancelLabel = t("common.cancel"),
-}: {
-  styles: Styles;
-  confirmLabel: string;
-  confirmDisabled: boolean;
-  onConfirm: () => void;
-  onCancel: () => void;
-  cancelLabel?: string;
-}): React.JSX.Element {
-  return (
-    <View style={styles.modalActions}>
-      <PrimaryButton
-        label={confirmLabel}
-        onPress={onConfirm}
-        disabled={confirmDisabled}
-      />
-      <PrimaryButton label={cancelLabel} onPress={onCancel} variant="outline" />
-    </View>
-  );
-}
-
-// A single option renders as a line of text, not a one-row picker.
-function MintPicker({
-  styles,
-  Colors,
-  label,
-  options,
-  selected,
-  onSelect,
-}: {
-  styles: Styles;
-  Colors: ReturnType<typeof useThemeColors>;
-  label: string;
-  options: { mintUrl: string; sub: string }[];
-  selected: string | null;
-  onSelect: (mintUrl: string) => void;
-}): React.JSX.Element | null {
-  if (options.length === 0) return null;
-  if (options.length === 1) {
-    return (
-      <Text style={styles.modalSubtitle}>
-        {label} {hostOf(options[0].mintUrl)}
-      </Text>
-    );
-  }
-  return (
-    <>
-      <Text style={styles.modalSubtitle}>{label}</Text>
-      {options.map((option) => {
-        const active = option.mintUrl === selected;
-        return (
-          <Pressable
-            key={option.mintUrl}
-            style={({ pressed }) => [
-              styles.pickRow,
-              active && styles.pickRowSelected,
-              pressed && styles.neutralPressed,
-            ]}
-            onPress={() => onSelect(option.mintUrl)}
-            accessibilityRole="radio"
-            accessibilityState={{ selected: active }}
-            accessibilityLabel={`${label} ${hostOf(option.mintUrl)}`}
-          >
-            <Feather
-              name={active ? "check-circle" : "circle"}
-              size={18}
-              color={active ? Colors.accent : Colors.textMuted}
-            />
-            <View style={styles.pickInfo}>
-              <Text style={styles.pickTitle}>{hostOf(option.mintUrl)}</Text>
-              <Text style={styles.pickSub}>{option.sub}</Text>
-            </View>
-          </Pressable>
-        );
-      })}
-    </>
-  );
-}
-
 function QuoteRow({
   styles,
   label,
@@ -3773,114 +3277,10 @@ function QuoteRow({
 
 // ---- Wallet handoff ----
 
-// For the Lightning wallet the user pays it FROM.
-function openInvoiceInWallet(invoice: string): Promise<void> {
-  return handOffToWallet(`lightning:${invoice}`);
-}
-
 // `cashu:` is NUT-00's scheme. The handoff and the QR wear it; Share passes the
 // bare token, which every wallet reads. `bareToken` prevents `cashu:cashu:`.
 function openTokenInWallet(token: string): Promise<void> {
   return handOffToWallet(`cashu:${bareToken(token) ?? token}`);
-}
-
-// ---- Transaction formatting ----
-
-function isCredit(tx: WalletTx): boolean {
-  return tx.kind === "receive" || tx.kind === "mint" || tx.kind === "nutzap-in";
-}
-
-// No money moved: a reclaim, an expired mint quote, a failed send. `isCredit`
-// keys off `kind` alone, so these are checked first. A failed swap that
-// removed already-spent proofs is a real reduction.
-function isVoided(tx: WalletTx): boolean {
-  if (tx.status === "reclaimed" || tx.status === "expired") return true;
-  return tx.status === "failed" && tx.spentRemoved !== true;
-}
-
-// A swap trades coins at the same mint; signing it would read as a payment.
-function isNeutral(tx: WalletTx): boolean {
-  return tx.kind === "swap" && tx.status !== "failed";
-}
-
-function txIcon(tx: WalletTx): FeatherIconName {
-  switch (tx.kind) {
-    case "receive":
-      return "arrow-down-left";
-    case "send":
-      return "arrow-up-right";
-    case "mint":
-      return "download";
-    case "melt":
-      return "upload";
-    case "nutzap-in":
-    case "nutzap-out":
-      return "zap";
-    case "swap":
-      return "refresh-cw";
-  }
-}
-
-function txTitle(tx: WalletTx): string {
-  switch (tx.kind) {
-    case "receive":
-      // Nothing arrived, so the failure goes in the title, not a note.
-      if (tx.status === "failed") return t("wallet.activity.receive_failed");
-      return tx.status === "pending"
-        ? t("wallet.activity.received_unconfirmed")
-        : t("wallet.activity.received");
-    case "send":
-      if (tx.status === "reclaimed") return t("wallet.activity.reclaimed");
-      if (tx.status === "failed") return t("wallet.activity.send_failed");
-      return t("wallet.activity.sent");
-    case "mint":
-      return t("wallet.activity.ln_deposit");
-    case "melt":
-      return t("wallet.activity.ln_withdrawal");
-    case "nutzap-in":
-      // Written before the swap that pays it, so pending is not money yet.
-      return tx.status === "pending"
-        ? t("wallet.activity.nutzap_claiming")
-        : t("wallet.activity.nutzap_received");
-    case "nutzap-out":
-      return t("wallet.zap.sent");
-    case "swap":
-      if (tx.spentRemoved === true) return t("wallet.activity.spent_removed");
-      if (tx.status === "failed") return t("wallet.refresh.failed");
-      // Persisted before the request, so visible in flight; past tense would
-      // claim a reissue the mint has not confirmed.
-      return tx.status === "pending"
-        ? t("wallet.activity.refreshing")
-        : t("wallet.activity.refreshed");
-  }
-}
-
-// Undefined when the title already says it (no "Reclaimed · reclaimed").
-// Catalog keys, never the raw enum value.
-function txStatusNote(tx: WalletTx): string | undefined {
-  if (tx.status === "completed") return undefined;
-  if (
-    tx.kind === "send" &&
-    (tx.status === "reclaimed" || tx.status === "failed")
-  )
-    return undefined;
-  switch (tx.status) {
-    case "pending":
-      return t("wallet.activity.status_pending");
-    case "failed":
-      return t("wallet.activity.status_failed");
-    case "reclaimed":
-      return t("wallet.activity.status_reclaimed");
-    case "expired":
-      return t("wallet.activity.status_expired");
-  }
-}
-
-// m:ss, which needs no unit abbreviation in any language. Rounded up, so the
-// last second shows "0:01" rather than "0:00" while the invoice still pays;
-// `formatDuration` clamps a tick past the deadline at zero.
-function formatCountdown(remainingMs: number): string {
-  return formatDuration(Math.ceil(remainingMs / 1000));
 }
 
 function createStyles(Colors: ReturnType<typeof useThemeColors>) {
@@ -4079,25 +3479,10 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.danger,
       fontWeight: FontWeight.medium,
     },
-    emptyCard: {
-      backgroundColor: Colors.surface,
-      borderRadius: Radius.lg,
-      borderWidth: 1,
-      borderColor: Colors.border,
-      padding: Spacing.xl,
-      alignItems: "center",
-      gap: Spacing.sm,
-    },
     emptyTitle: {
       fontSize: FontSize.base,
       color: Colors.textSecondary,
       fontWeight: FontWeight.medium,
-    },
-    emptyBody: {
-      fontSize: FontSize.sm,
-      color: Colors.textMuted,
-      textAlign: "center",
-      lineHeight: LineHeight.sm,
     },
     npubRow: {
       flexDirection: "row",
@@ -4410,17 +3795,13 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.danger,
       marginTop: Spacing.xs,
     },
+    // The sign and the arrow say which way the money went. Green means end to
+    // end encrypted and red means destructive, so neither marks a direction.
     historyAmount: {
       fontSize: FontSize.sm,
-      color: Colors.textSecondary,
+      color: Colors.textPrimary,
       fontFamily: FontFamily.mono,
       fontWeight: FontWeight.semibold,
-    },
-    historyCredit: {
-      color: Colors.success,
-    },
-    historyDebit: {
-      color: Colors.danger,
     },
     historyVoid: {
       color: Colors.textMuted,
@@ -4445,48 +3826,12 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontWeight: FontWeight.medium,
       color: Colors.textMuted,
     },
-    infoPanel: {
-      backgroundColor: Colors.surface,
-      borderRadius: Radius.lg,
-      borderWidth: 1,
-      borderColor: Colors.border,
-      padding: Spacing.base,
-      gap: Spacing.md,
-    },
-    infoPanelRow: {
-      flexDirection: "row",
-      gap: Spacing.md,
-      alignItems: "flex-start",
-      paddingVertical: Spacing.xs,
-    },
-    infoPanelIcon: {
-      marginTop: Spacing["2xs"],
-      flexShrink: 0,
-    },
-    infoPanelText: {
-      flex: 1,
-      gap: 3,
-    },
-    infoPanelTitle: {
-      fontSize: FontSize.sm,
-      fontWeight: FontWeight.semibold,
-      color: Colors.textPrimary,
-    },
-    infoPanelBody: {
-      fontSize: FontSize.sm,
-      color: Colors.textMuted,
-      lineHeight: LineHeight.sm,
-    },
-    infoPanelDivider: {
-      height: StyleSheet.hairlineWidth,
-      backgroundColor: Colors.border,
-    },
     modalSheet: {
       paddingHorizontal: Spacing.xl,
       paddingBottom: Spacing.xl,
       gap: Spacing.md,
     },
-    // The Mints, backup, help, token and invoice sheets can outgrow the screen.
+    // The Mints, backup and token sheets can outgrow the screen.
     scrollSheet: {
       maxHeight: "80%",
     },
@@ -4597,6 +3942,30 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       minHeight: 80,
       textAlignVertical: "top",
     },
+    fieldWithTools: {
+      flexDirection: "row",
+      alignItems: "flex-start",
+      backgroundColor: Colors.surfaceRaised,
+      borderRadius: Radius.xl,
+      borderWidth: 1,
+      borderColor: Colors.border,
+    },
+    fieldInput: {
+      flex: 1,
+      backgroundColor: "transparent",
+      borderWidth: 0,
+    },
+    fieldTools: {
+      paddingVertical: Spacing.xs,
+      paddingEnd: Spacing.xs,
+    },
+    fieldTool: {
+      width: MIN_TOUCH,
+      height: MIN_TOUCH,
+      borderRadius: Radius.full,
+      alignItems: "center",
+      justifyContent: "center",
+    },
     tokenInputCompact: {
       minHeight: 0,
       fontFamily: undefined,
@@ -4630,6 +3999,12 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       marginTop: Spacing.xs,
       gap: Spacing.sm,
     },
+    stepActions: {
+      flexDirection: "row",
+      marginTop: Spacing.xs,
+      gap: Spacing.sm,
+    },
+    stepAction: { flex: 1 },
     modalCancel: {
       width: "100%",
       minHeight: BUTTON_HEIGHT,
@@ -4653,20 +4028,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     },
     accentPressed: {
       opacity: PRESSED_OPACITY,
-    },
-    modalDismiss: {
-      width: "100%",
-      minHeight: BUTTON_HEIGHT,
-      paddingVertical: Spacing.md,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.surfaceRaised,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    modalDismissText: {
-      fontSize: FontSize.base,
-      color: Colors.textSecondary,
-      fontWeight: FontWeight.semibold,
     },
     modalConfirm: {
       width: "100%",
@@ -4778,44 +4139,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontSize: FontSize.sm,
       fontWeight: FontWeight.semibold,
       color: Colors.accent,
-    },
-    generatedPrimaryBtn: {
-      width: "100%",
-      minHeight: BUTTON_HEIGHT,
-      paddingVertical: Spacing.md,
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: Spacing.xs,
-      borderRadius: Radius.full,
-      backgroundColor: Colors.accent,
-    },
-    generatedPrimaryText: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.bold,
-      color: Colors.textInverse,
-    },
-    peerPickerRow: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: Spacing.md,
-      paddingVertical: Spacing.md,
-      borderBottomWidth: StyleSheet.hairlineWidth,
-      borderBottomColor: Colors.border,
-    },
-    peerPickerInfo: {
-      flex: 1,
-      gap: Spacing["2xs"],
-    },
-    peerPickerName: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: Colors.textPrimary,
-    },
-    peerPickerID: {
-      fontSize: FontSize.xs,
-      color: Colors.textMuted,
-      fontFamily: FontFamily.mono,
     },
   });
 }

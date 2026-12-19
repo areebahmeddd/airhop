@@ -4,12 +4,7 @@
 // Runs the real wallet service against the simulated mint.
 
 import { useSettingsStore } from "@store/settings-store";
-import {
-  accountKey,
-  bootstrapWalletStorage,
-  useWalletStore,
-  whenWalletHydrated,
-} from "@store/wallet-store";
+import { accountKey, useWalletStore } from "@store/wallet-store";
 import { Platform } from "react-native";
 import { MintFabric } from "../../__tests__/simulation/harness/mint-fabric";
 import { World } from "../../__tests__/simulation/harness/world";
@@ -21,7 +16,11 @@ import {
   refreshAccount,
   resetWalletService,
 } from "../wallet-service";
-import { receiveOffline, strangersTokenAt } from "./wallet-test-helpers";
+import {
+  openMintWorld,
+  receiveOffline,
+  strangersTokenAt,
+} from "./wallet-test-helpers";
 
 jest.setTimeout(60_000);
 
@@ -71,11 +70,11 @@ function watchRequests(onRequest: (path: string) => void): {
 }
 
 beforeAll(async () => {
-  await bootstrapWalletStorage();
-  await whenWalletHydrated();
-  world = new World({ seed: 31, name: "wallet-reconcile" });
-  fabric = new MintFabric(world, "https://reconcile.test");
-  fabric.install();
+  ({ world, fabric } = await openMintWorld(
+    31,
+    "wallet-reconcile",
+    "https://reconcile.test",
+  ));
   others = ["https://second.test", "https://third.test"].map((url) => {
     const other = new MintFabric(world, url);
     other.setConditions({ latencyMs: 0 });

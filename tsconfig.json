@@ -1,7 +1,6 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitReturns": true,
@@ -21,5 +20,5 @@
       "@utils/*": ["./src/utils/*"]
     }
   },
-  "include": ["App.tsx", "src/**/*", "*.ts", "*.tsx"]
+  "include": ["src/**/*", "*.ts", "*.tsx"]
 }

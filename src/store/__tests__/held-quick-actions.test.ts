@@ -1,13 +1,13 @@
 // Replies typed into a notification before the mesh could send them, kept
 // across the process ending.
 
-import { getStorage } from "@store/mmkv";
-import { OUTBOX_TTL_MS } from "@store/outbox-store";
 import {
   clearHeldQuickActions,
   holdQuickAction,
   loadHeldQuickActions,
 } from "../held-quick-actions";
+import { getStorage } from "../mmkv";
+import { OUTBOX_TTL_MS } from "../outbox-store";
 
 const NOW = 1_700_000_000_000;
 

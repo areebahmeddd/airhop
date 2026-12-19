@@ -3,8 +3,7 @@
 // Android allows one outstanding GATT operation per link and refuses a write
 // made while another is in flight, so the module hands over the head and waits
 // for its completion callback (onCharacteristicWrite as central,
-// onNotificationSent as peripheral) before the next. The bounds and the retry
-// rules match bitchat-android's per-link send queue.
+// onNotificationSent as peripheral) before the next.
 //
 // Ownership: whoever is told SEND (by offer, completed, retryDue or
 // releaseStalled) is the one caller that may hand the head to the radio,
@@ -215,8 +214,8 @@ internal class LinkWriteQueue(
         const val MAX_ENTRIES = 256
         const val MAX_BYTES = 1L shl 20
 
-        // bitchat-android waits this long before offering a refused write
-        // again: a busy stack frees up within a connection interval or two.
+        // How long before a refused write is offered again: a busy stack frees
+        // up within a connection interval or two.
         const val RETRY_DELAY_MS = 15L
 
         // About two seconds of refusals at RETRY_DELAY_MS. A stack refusing
@@ -224,7 +223,7 @@ internal class LinkWriteQueue(
         // queue, and one with no deadline takes the link down (Next.WEDGED).
         const val MAX_REFUSALS = 128
 
-        // bitchat-android's MAX_CALLBACK_RETRIES.
+        // Times a write is retried after a failed completion callback.
         const val MAX_FAILURES = 3
 
         // The same two seconds MAX_REFUSALS allows. A write the stack took

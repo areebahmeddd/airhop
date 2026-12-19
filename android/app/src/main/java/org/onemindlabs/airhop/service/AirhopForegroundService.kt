@@ -18,7 +18,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
-import android.os.Build
 import android.os.IBinder
 import android.provider.Settings
 import android.util.Log
@@ -64,11 +63,7 @@ class AirhopForegroundService : Service() {
                 this,
                 NOTIFICATION_ID,
                 buildNotification(shown),
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
-                } else {
-                    0
-                },
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE,
             )
             synchronized(lock) {
                 running = this
@@ -79,10 +74,7 @@ class AirhopForegroundService : Service() {
                 if (reading != shown) post()
             }
         } catch (e: Exception) {
-            if (
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                    e is ForegroundServiceStartNotAllowedException
-            ) {
+            if (e is ForegroundServiceStartNotAllowedException) {
                 Log.w(TAG, "Not allowed to start in the foreground right now")
             } else {
                 Log.w(TAG, "Foreground promotion failed: ${e.message}")

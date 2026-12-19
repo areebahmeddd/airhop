@@ -70,6 +70,22 @@ describe("PacketStore", () => {
     expect(store.payloadBytes).toBe(6);
   });
 
+  // A copy of a held message in another wire form: kept only when smaller,
+  // and never renewed as the newest.
+  test("insertOnce keeps the smaller form in its place", () => {
+    const store = new PacketStore(2);
+    store.insert("a", packet(5, 1));
+    store.insert("b", packet(3, 2));
+    store.insertOnce("a", packet(9, 3));
+    expect(tags(store)).toEqual([1, 2]);
+    expect(store.payloadBytes).toBe(8);
+    store.insertOnce("a", packet(2, 4));
+    expect(tags(store)).toEqual([4, 2]);
+    expect(store.payloadBytes).toBe(5);
+    store.insertOnce("c", packet(1, 5));
+    expect(tags(store)).toEqual([2, 5]);
+  });
+
   test("removeWhere and clear keep the byte count honest", () => {
     const store = new PacketStore(10);
     for (let i = 0; i < 4; i++) store.insert(`k${i}`, packet(2, i));

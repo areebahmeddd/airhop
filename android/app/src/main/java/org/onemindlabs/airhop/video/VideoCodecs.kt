@@ -1,9 +1,9 @@
 // The MediaCodec and MediaMuxer pieces behind AirhopVideoModule: Annex B
 // helpers, an H.264 encoder fed with camera YUV, and an MP4 writer.
 //
-// Ported from bitchat-android's live video codecs, so a stream encoded here
-// decodes in bitchat and its recording is the same MP4. The wire carries Annex B
-// with 4-byte start codes and SPS + PPS in-band on every IDR.
+// A stream encoded here decodes in bitchat and its recording is the same MP4.
+// The wire carries Annex B with 4-byte start codes and SPS + PPS in-band on
+// every IDR.
 package org.onemindlabs.airhop.video
 
 import android.media.MediaCodec
@@ -11,7 +11,6 @@ import android.media.MediaCodecInfo
 import android.media.MediaCodecList
 import android.media.MediaFormat
 import android.media.MediaMuxer
-import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import java.io.File
@@ -152,7 +151,7 @@ internal class H264Encoder(
                         }
                         .getOrDefault(false)
                 }
-                .sortedBy { info -> if (info.isHardwareAcceleratedCompat()) 0 else 1 }
+                .sortedBy { info -> if (info.isHardwareAccelerated) 0 else 1 }
         for (info in candidates) {
             val capabilities = info.getCapabilitiesForType(MediaFormat.MIMETYPE_VIDEO_AVC)
             val attempt = format(true)
@@ -398,10 +397,3 @@ internal fun ByteBuffer.toByteArray(): ByteArray {
     copy.rewind()
     return ByteArray(copy.remaining()).also(copy::get)
 }
-
-private fun MediaCodecInfo.isHardwareAcceleratedCompat(): Boolean =
-    if (Build.VERSION.SDK_INT >= 29) {
-        isHardwareAccelerated
-    } else {
-        !name.startsWith("OMX.google.") && !name.startsWith("c2.android.")
-    }

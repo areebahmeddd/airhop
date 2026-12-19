@@ -111,6 +111,7 @@ describe("Deduplicator", () => {
       jest.advanceTimersByTime(5 * 60 * 1000 + 1);
 
       expect(dedup.has(packetId(0x01))).toBe(false);
+      expect(dedup.size).toBe(0);
     });
 
     it("purgeExpired() removes entries older than 5 minutes", () => {

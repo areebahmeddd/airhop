@@ -267,8 +267,8 @@ export class WiFiController {
 
   private async reconcileOnce(): Promise<void> {
     const generation = this.generation;
-    // No module: Android below API 29, where the package does not register one.
-    // iOS registers it everywhere and rejects below iOS 26 instead.
+    // No module: both platforms register one (iOS rejects below iOS 26
+    // instead), so this is a build without it, which has no fast path.
     if (NativeAirhopWiFi === null || NativeAirhopWiFi === undefined) {
       this.unsupported = true;
       this.report("unsupported");

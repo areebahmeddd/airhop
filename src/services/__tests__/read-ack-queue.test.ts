@@ -1,11 +1,10 @@
-import { MAX_PER_CHANNEL } from "@store/chat-store";
-import { ReadAckQueue } from "../read-ack-queue";
+import { MAX_READ_ACKS_PER_CHAT, ReadAckQueue } from "../read-ack-queue";
 
 describe("ReadAckQueue", () => {
-  // A thread shows its newest 200 messages, so no more receipts than that are
-  // owed, and opening it sends each once.
+  // Opening a thread sends each owed receipt once, and no more than the
+  // newest 200, however many arrived.
   test("250 messages from one sender leave 200 owed, the newest", () => {
-    const q = new ReadAckQueue(MAX_PER_CHANNEL);
+    const q = new ReadAckQueue(MAX_READ_ACKS_PER_CHAT);
     for (let i = 0; i < 250; i++) q.add("alice", `m${i}`);
     const sent = q.take("alice");
     expect(sent).toHaveLength(200);

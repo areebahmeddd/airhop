@@ -7,9 +7,7 @@
 // snapshot means; Android draws the same states from the same rules.
 //
 // Drawn to match the Android widget and the app: theme.ts colors, the pixel
-// mark, the count as the app draws a display figure. The extension targets
-// iOS 17, the first with containerBackground and disfavoredLocations; on iOS 16
-// the app runs and the widget is simply not offered.
+// mark, the count as the app draws a display figure.
 import SwiftUI
 import UIKit
 import WidgetKit

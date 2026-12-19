@@ -25,7 +25,7 @@ const FOREGROUND: PowerInputs = {
 const BACKGROUND: PowerInputs = { ...FOREGROUND, appForeground: false };
 
 describe("battery bands", () => {
-  test("maps levels to bands at the bitchat thresholds", () => {
+  test("maps levels to bands at 20% and 10%", () => {
     expect(bandFor(100, null)).toBe("normal");
     expect(bandFor(21, null)).toBe("normal");
     expect(bandFor(20, null)).toBe("low");
@@ -41,9 +41,9 @@ describe("battery bands", () => {
     expect(bandFor(null, "critical")).toBe("normal");
   });
 
-  // Hysteresis: dropping in is immediate, climbing out needs headroom. This is
-  // ours, not bitchat's: they re-resolve on every 1% step, which on a phone
-  // hovering at a threshold means a scanner restart every few seconds.
+  // Hysteresis: dropping in is immediate, climbing out needs headroom, so a
+  // phone hovering at a threshold does not restart its scanner every few
+  // seconds.
   test("entering a lower band happens immediately", () => {
     expect(bandFor(20, "normal")).toBe("low");
     expect(bandFor(10, "low")).toBe("critical");

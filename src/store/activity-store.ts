@@ -12,7 +12,7 @@
 import type { CatalogKey, TranslationVars } from "@i18n";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { getStorage } from "./mmkv";
+import { zustandStorage } from "./mmkv";
 
 export interface ActivityEntry {
   // The originating message id, so the same message is never logged twice.
@@ -80,16 +80,6 @@ interface ActivityState {
   unseenNoticesFor: (geohash: string) => number;
   clearAll: () => void;
 }
-
-const storage = getStorage("activity-store");
-
-const mmkvStorage = {
-  getItem: (name: string): string | null => storage.getString(name) ?? null,
-  setItem: (name: string, value: string): void => storage.set(name, value),
-  removeItem: (name: string): void => {
-    storage.remove(name);
-  },
-};
 
 export const useActivityStore = create<ActivityState>()(
   persist(
@@ -197,7 +187,7 @@ export const useActivityStore = create<ActivityState>()(
     }),
     {
       name: "activity",
-      storage: createJSONStorage(() => mmkvStorage),
+      storage: createJSONStorage(() => zustandStorage("activity-store")),
     },
   ),
 );

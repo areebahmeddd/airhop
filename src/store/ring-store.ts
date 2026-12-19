@@ -10,7 +10,7 @@
 import type { RingRefusalReasonValue } from "@core/mesh/wire/ring-payload";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { getStorage } from "./mmkv";
+import { zustandStorage } from "./mmkv";
 
 // A repeat ring from the same sender inside this window is refused by the
 // receiver, and the sender's button holds for the same window so it never
@@ -62,16 +62,6 @@ interface RingState {
   isSnoozed: (peerID: string, nowMs: number) => boolean;
   msSinceLastReceived: (peerID: string, nowMs: number) => number | null;
 }
-
-const storage = getStorage("ring-store");
-
-const mmkvStorage = {
-  getItem: (name: string): string | null => storage.getString(name) ?? null,
-  setItem: (name: string, value: string): void => storage.set(name, value),
-  removeItem: (name: string): void => {
-    storage.remove(name);
-  },
-};
 
 export const useRingStore = create<RingState>()(
   persist(
@@ -152,7 +142,7 @@ export const useRingStore = create<RingState>()(
     }),
     {
       name: "ring-store",
-      storage: createJSONStorage(() => mmkvStorage),
+      storage: createJSONStorage(() => zustandStorage("ring-store")),
     },
   ),
 );

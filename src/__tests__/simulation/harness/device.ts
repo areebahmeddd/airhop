@@ -71,6 +71,7 @@ const P = {
   location: "expo-location",
   walletService: "@services/wallet-service",
   ecashTransfer: "@services/payment-router",
+  messageSend: "@services/message-send",
   reachability: "@services/reachability",
   torRouting: "@services/tor-routing",
   panicWipe: "@services/panic-wipe",
@@ -98,7 +99,7 @@ export interface DeviceSpec {
   locationServicesEnabled?: boolean;
   permissionSettleMs?: number;
   hasBluetooth?: boolean;
-  // Some Android chipsets at the API 26 floor have no BLE peripheral role at
+  // Some Android chipsets have no BLE peripheral role at
   // all: they scan and receive but can never be discovered.
   canAdvertise?: boolean;
   grantPermissions?: boolean;
@@ -163,6 +164,9 @@ interface Inner {
   // The payment ladder every screen calls. Held so a scenario can pay the way
   // the app pays, rather than reaching past it into the wallet primitives.
   pay: PayLike;
+  // The thread's own send: transport choice, contact save and the status the
+  // row settles on.
+  transmit: (msg: Record<string, unknown>) => void;
   // What tells the wallet the network or its own switches let it reach the
   // mints again. The app starts it beside the wallet.
   startReachabilityWatch: () => void;
@@ -318,7 +322,7 @@ interface MeshLike {
     content: string,
     geohash: string,
     urgent: boolean,
-    expiryDays: number,
+    lifetimeMs: number,
   ) => boolean;
   sendMeshPing: (peerID: string) => Promise<unknown>;
   getNostrPubKeyHex: () => string;
@@ -615,23 +619,16 @@ export class SimDevice {
     call(this.inner.stores.chatStore, "setActiveChannel", "");
   }
 
-  // Compose and send, exactly as message-thread.tsx does it.
-  //
-  // Reproducing the screen matters here rather than calling the service
-  // directly, because the SCREEN owns three things the service does not: the
-  // local echo, the message id that echo carries, and the mapping from a send
-  // result to a delivery status. A harness that called sendChannelMessage()
-  // straight would never render the sender's own message and would never see a
-  // status at all, so every unread, badge and delivery-tick assertion below it
-  // would be vacuous.
-  //
-  // Mirrors message-thread.tsx handleSend transmit, with the undo
-  // window off (undoSendSeconds <= 0), which is the immediate-send path.
+  // Compose and send as message-thread.tsx does: the screen adds the local
+  // echo, then hands the row to the same transmitMessage it calls, with the
+  // undo window off. Calling the service directly would never render the
+  // sender's own message or settle a status, so every unread, badge and
+  // delivery-tick assertion would be vacuous. Returns the status the row has
+  // once the send returns; a relay's later answer can still move it.
   send(channel: string, text: string, nearbyOnly = false): string {
     const id = `${this.peerID}-${this.world.now}-${this.msgSeq++}`;
     this.log("SEND", `${channel}: ${text}`);
-    call(this.inner.stores.chatStore, "addChannel", channel);
-    call(this.inner.stores.chatStore, "addMessage", {
+    const msg = {
       id,
       channel,
       senderID: this.peerID,
@@ -640,65 +637,12 @@ export class SimDevice {
       timestampMs: this.world.now,
       isMine: true,
       status: "sending",
-    });
-
-    const service = this.mesh;
-    if (service === null) {
-      call(
-        this.inner.stores.chatStore,
-        "setMessageStatus",
-        channel,
-        id,
-        "failed",
-      );
-      return "failed";
-    }
-
-    let status: string;
-    if (channel.startsWith("dm:")) {
-      // Sending to someone saves them as a contact, as message-thread.tsx
-      // does, with whatever keys the peer store holds for them right now.
-      const dmPeerID = channel.slice(3);
-      const peers = this.inner.stores.peerStore.getState().peers as Map<
-        string,
-        { nickname: string; noisePubKeyHex: string }
-      >;
-      const known = peers.get(dmPeerID);
-      call(
-        this.inner.stores.contactsStore,
-        "saveIfAbsent",
-        dmPeerID,
-        known?.nickname ?? dmPeerID.slice(0, 8),
-        known?.noisePubKeyHex ?? "",
-      );
-      const result = service.sendDm(dmPeerID, text, id);
-      status =
-        result === "needs-courier"
-          ? "carried"
-          : result === "queued"
-            ? "queued"
-            : "sent";
-    } else if (channel.startsWith("group:")) {
-      // Mirrors message-thread.tsx: sealing the packet is not reaching anyone.
-      const sent = service.sendGroupMessage(
-        channel.slice("group:".length),
-        text,
-        id,
-      ) as { sealed: boolean; meshLinks: number } | undefined;
-      status = sent?.sealed === true && sent.meshLinks > 0 ? "sent" : "failed";
-    } else {
-      const sent = service.sendChannelMessage(channel, text, id, nearbyOnly);
-      // Mirrors message-thread.tsx: a location channel with no live relay but a
-      // reachable gateway peer is "carried", not "failed".
-      status =
-        sent.meshLinks > 0 || sent.nostr
-          ? "sent"
-          : sent.gateway
-            ? "carried"
-            : "failed";
-    }
-    call(this.inner.stores.chatStore, "setMessageStatus", channel, id, status);
-    return status;
+      ...(nearbyOnly ? { nearbyOnly: true } : {}),
+    };
+    call(this.inner.stores.chatStore, "addChannel", channel);
+    call(this.inner.stores.chatStore, "addMessage", msg);
+    this.inner.transmit(msg);
+    return this.messages(channel).find((m) => m.id === id)?.status ?? "missing";
   }
 
   // Kept for scenarios that want the raw service outcome rather than the
@@ -811,7 +755,8 @@ export class SimDevice {
     };
   }
 
-  // Peers heard from inside REACHABLE_TTL_MS, which is what the radar draws.
+  // Peers on a held link or heard from inside REACHABLE_TTL_MS, which is what
+  // the radar draws.
   // The map outlives reachability, so `peers` is the wider set.
   reachablePeers(): string[] {
     const state = this.inner.stores.peerStore.getState() as {
@@ -1013,11 +958,11 @@ export class SimDevice {
     content: string,
     geohash = "",
     urgent = false,
-    expiryDays = 1,
+    lifetimeMs = 24 * 60 * 60 * 1000,
   ): boolean {
     this.log("POST_NOTICE", content);
     return (
-      this.mesh?.createBoardPost(content, geohash, urgent, expiryDays) === true
+      this.mesh?.createBoardPost(content, geohash, urgent, lifetimeMs) === true
     );
   }
 
@@ -1899,6 +1844,9 @@ function buildSandbox(
 
     const wallet = require(P.walletService) as WalletServiceLike;
     const pay = require(P.ecashTransfer) as PayLike;
+    const { transmitMessage: transmit } = require(P.messageSend) as {
+      transmitMessage: Inner["transmit"];
+    };
     const { startReachabilityWatch } = require(P.reachability) as {
       startReachabilityWatch: () => void;
     };
@@ -1949,6 +1897,7 @@ function buildSandbox(
       voice,
       wallet,
       pay,
+      transmit,
       startReachabilityWatch,
       setTorRouting,
       panicWipe,

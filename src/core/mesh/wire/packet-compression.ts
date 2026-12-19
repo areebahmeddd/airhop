@@ -1,33 +1,30 @@
-// Payload compression in bitchat's CompressionUtil format: raw DEFLATE plus the
-// original size.
+// Payload compression in bitchat's format: raw DEFLATE plus the original size.
 //
 // bitchat compresses payloads with raw DEFLATE (RFC 1951, no zlib header) and
-// stores the original size so the receiver can restore it. bitchat-ios uses
-// Apple's COMPRESSION_ZLIB, bitchat-android java.util.zip.Deflater at
-// DEFAULT_COMPRESSION with nowrap=true.
+// stores the original size so the receiver can restore it, using Apple's
+// COMPRESSION_ZLIB.
 //
 // DEFLATE output is not canonical: any conforming encoder emits a valid stream,
 // but not the same bytes. A decoded packet keeps its wire form (WirePayload in
 // packet-codec.ts), so only a packet this node originates passes through here,
 // and the signature covers the bytes this emits. A verifier that re-compresses
-// instead, as bitchat-ios does, needs its own encoder to produce those bytes.
+// instead, as bitchat does, needs its own encoder to produce those bytes.
 // pako's original hash does not match reference zlib; `legacyHash: false`
-// selects the one that does, which is what bitchat-android's Deflater emits,
-// and it is set explicitly so parity does not ride on a default. Apple's encoder
-// differs on some inputs (PROTOCOLS.md section 2.2).
+// selects the one that does, and it is set explicitly so parity with reference
+// zlib does not ride on a default. Apple's encoder differs on some inputs
+// (PROTOCOLS.md section 2.2).
 
 import { deflateRaw, Inflate } from "pako";
 
 // Don't compress below this size (bitchat Constants.compressionThresholdBytes).
 export const COMPRESSION_THRESHOLD = 100;
 
-// decompress()'s own ceiling, matching bitchat-android's MAX_PAYLOAD_LENGTH.
+// decompress()'s own ceiling.
 // The decoder refuses far smaller sizes per packet type before calling it (see
 // payload-limits.ts); this bounds any other caller.
 export const MAX_PAYLOAD_BYTES = 10 * 1024 * 1024;
 
-// zlib DEFAULT_COMPRESSION, the level bitchat-android passes. Do not change: it
-// would break the parity above.
+// zlib DEFAULT_COMPRESSION. Do not change: it would break the parity above.
 const COMPRESSION_LEVEL = 6;
 
 // Do not change `legacyHash`, for the reason at the top of this file.
@@ -67,7 +64,7 @@ export function compress(data: Uint8Array): Uint8Array | null {
 // expands to a gigabyte, and inflating it whole before noticing is an
 // out-of-memory crash any unauthenticated peer in radio range can trigger.
 //
-// Both bitchat clients bound the output the same way, inflating into a buffer
+// bitchat bounds the output the same way, inflating into a buffer
 // sized at exactly `originalSize`. Stopping at the first byte over the limit is
 // that check applied continuously. A valid stream inflates to exactly
 // `originalSize`, so nothing legitimate is refused.

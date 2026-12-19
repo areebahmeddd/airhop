@@ -21,7 +21,6 @@
 //     venue WiFi lets mDNS through and drops the TCP, and the app cannot tell
 //     before trying.
 
-jest.mock("expo-location", () => ({}));
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
     require("../harness/event-router") as { routerModule: () => unknown }

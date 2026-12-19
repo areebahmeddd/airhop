@@ -69,7 +69,7 @@ describe("tokenizeFormatting", () => {
     ]);
   });
 
-  it("allows a formatted span to be the entire message", () => {
+  it("keeps the spaces inside a span", () => {
     expect(tokenizeFormatting("*only bold*")).toEqual([
       { kind: "bold", value: "only bold" },
     ]);

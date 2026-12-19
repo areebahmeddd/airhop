@@ -11,6 +11,11 @@
 //
 // Exactly 32 bytes. Anything longer is refused rather than read as a prefix,
 // so a later version has to take a new type instead of being half understood.
+// And a point on the curve: a key no event can be addressed to would only make
+// every later send to it throw.
+
+import { schnorr } from "@noble/curves/secp256k1.js";
+import { bytesToNumberBE } from "@noble/curves/utils.js";
 
 const NOSTR_KEY_SIZE = 32;
 
@@ -22,5 +27,11 @@ export function encodeNostrKey(xOnlyPubKey: Uint8Array): Uint8Array {
 }
 
 export function decodeNostrKey(body: Uint8Array): Uint8Array | null {
-  return body.length === NOSTR_KEY_SIZE ? body.slice() : null;
+  if (body.length !== NOSTR_KEY_SIZE) return null;
+  try {
+    schnorr.utils.lift_x(bytesToNumberBE(body));
+  } catch {
+    return null;
+  }
+  return body.slice();
 }

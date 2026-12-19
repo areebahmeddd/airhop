@@ -109,34 +109,33 @@ describe("presence", () => {
 //
 // Presence is the one thing in this app that publishes location on purpose, so
 // what it refuses to publish is as much the feature as what it publishes. Each
-// rule below comes from the cross-platform GeohashPresenceSpec, which both
-// bitchat clients implement identically.
+// rule below comes from bitchat's GeohashPresenceSpec.
 describe("presence broadcast policy", () => {
-  test("coarse cells may broadcast: region, province, city", () => {
+  it("coarse cells may broadcast: region, province, city", () => {
     expect(mayBroadcastPresence(2)).toBe(true); // region
     expect(mayBroadcastPresence(4)).toBe(true); // province
     expect(mayBroadcastPresence(5)).toBe(true); // city
   });
 
-  test("fine cells never broadcast: neighborhood, block, building", () => {
+  it("fine cells never broadcast: neighborhood, block, building", () => {
     expect(mayBroadcastPresence(6)).toBe(false); // neighborhood
     expect(mayBroadcastPresence(7)).toBe(false); // block
     expect(mayBroadcastPresence(8)).toBe(false); // building
     expect(mayBroadcastPresence(9)).toBe(false);
   });
 
-  test("an unknown precision is refused rather than allowed", () => {
+  it("an unknown precision is refused rather than allowed", () => {
     expect(mayBroadcastPresence(99)).toBe(false);
     expect(mayBroadcastPresence(0)).toBe(false);
   });
 });
 
 describe("heartbeat timing", () => {
-  test("the round interval centers on 60s", () => {
+  it("the round interval centers on 60s", () => {
     expect(nextHeartbeatDelayMs(() => 0.5)).toBe(60_000);
   });
 
-  test("both delays stay inside their window for any random value", () => {
+  it("both delays stay inside their window for any random value", () => {
     for (let i = 0; i <= 100; i++) {
       const r = i / 100;
       const beat = nextHeartbeatDelayMs(() => r);

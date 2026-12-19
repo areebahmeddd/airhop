@@ -1,5 +1,5 @@
 // bitchat's stable message ID for a private photo or voice note, derived from
-// fields already on the wire (bitchat-ios PrivateMediaMessageIdentity, v1).
+// fields already on the wire (bitchat PrivateMediaMessageIdentity, v1).
 //
 // Both ends compute it independently: the sender keys its bubble by it, and the
 // receiver keys its row by it and answers with a Noise DELIVERED carrying it.
@@ -7,7 +7,7 @@
 // (Noise payload 0x20) always keeps it. A name outside the two shapes below
 // yields null, which bitchat treats as the legacy path: no receipt, no dedup.
 //
-// Byte for byte, so a change here breaks receipts with every bitchat-ios phone.
+// Byte for byte, so a change here breaks receipts with every bitchat phone.
 
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";

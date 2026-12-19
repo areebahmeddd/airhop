@@ -58,3 +58,40 @@ export function showAlert(
 ): void {
   useAlertStore.getState().show(title, message, buttons);
 }
+
+// Promise over the alert store. A backdrop tap fires no onPress, so a
+// button-only promise would never settle and its caller would hang. Watching
+// `visible` resolves any dismissal that was not a confirm as false.
+export function confirmAlert(
+  title: string,
+  message: string,
+  confirmLabel: string,
+): Promise<boolean> {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (value: boolean): void => {
+      if (settled) return;
+      settled = true;
+      unsubscribe();
+      resolve(value);
+    };
+    // custom-alert hides before calling onPress, so this fires on a confirm
+    // too. Deferring a tick lets that onPress settle first.
+    const unsubscribe = useAlertStore.subscribe((state) => {
+      if (state.visible) return;
+      setTimeout(() => finish(false), 0);
+    });
+    showAlert(title, message, [
+      {
+        text: t("common.cancel"),
+        style: "cancel",
+        onPress: () => finish(false),
+      },
+      {
+        text: confirmLabel,
+        style: "destructive",
+        onPress: () => finish(true),
+      },
+    ]);
+  });
+}

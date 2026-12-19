@@ -29,11 +29,11 @@ import { getMeshService } from "@services/mesh-service";
 import { useContactsStore } from "@store/contacts-store";
 import AppModal from "@ui/components/app-modal";
 import SafetyWords from "@ui/components/safety-words";
+import { ScannerFrame, ScannerTopBar } from "@ui/components/scanner-chrome";
 import {
   BUTTON_HEIGHT,
   FontSize,
   FontWeight,
-  HIT_SLOP,
   LineHeight,
   MIN_TOUCH,
   PRESSED_OPACITY,
@@ -113,6 +113,7 @@ export default function VerifyContactScreen({
   const [stage, setStage] = useState<Stage>("choose");
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [compared, setCompared] = useState(false);
+  const [cameraFailed, setCameraFailed] = useState(false);
   // Only the first read per scan session counts, so a code lingering in frame
   // can't fire the handler repeatedly.
   const scannedRef = useRef(false);
@@ -173,6 +174,7 @@ export default function VerifyContactScreen({
     scannedRef.current = false;
     setOutcome(null);
     setCompared(false);
+    setCameraFailed(false);
     setStage("choose");
   }
 
@@ -259,6 +261,7 @@ export default function VerifyContactScreen({
   const granted = permission?.granted === true;
   const denied = permission != null && !permission.granted;
   const awaitingAnswer = !granted && !denied;
+  const viewfinder = stage === "camera" && outcome === null && granted;
 
   return (
     <AppModal
@@ -269,34 +272,22 @@ export default function VerifyContactScreen({
       onRequestClose={onClose}
     >
       <View style={styles.root}>
-        {stage === "camera" && outcome === null && granted && (
+        {viewfinder && !cameraFailed && (
           <CameraView
             style={StyleSheet.absoluteFill}
             facing="back"
             barcodeScannerSettings={{ barcodeTypes: ["qr"] }}
             onBarcodeScanned={(r) => handleScanned(r.data)}
+            onMountError={() => setCameraFailed(true)}
           />
         )}
 
         <SafeAreaView style={styles.chrome}>
-          <View style={styles.topBar}>
-            <Pressable
-              onPress={onClose}
-              style={({ pressed }) => [
-                styles.iconBtn,
-                pressed && styles.pressed,
-              ]}
-              hitSlop={HIT_SLOP}
-              accessibilityRole="button"
-              accessibilityLabel={T("common.close")}
-            >
-              <Feather name="x" size={22} color="#FFFFFF" />
-            </Pressable>
-            <Text style={styles.title}>
-              {T("contacts.verify.title", { name })}
-            </Text>
-            <View style={styles.iconBtn} />
-          </View>
+          <ScannerTopBar
+            title={T("contacts.verify.title", { name })}
+            onClose={onClose}
+            closeLabel={T("common.close")}
+          />
 
           {stage === "choose" && (
             <View style={styles.resultCard}>
@@ -498,12 +489,9 @@ export default function VerifyContactScreen({
             </View>
           )}
 
-          {stage === "camera" && outcome === null && granted && (
+          {viewfinder && !cameraFailed && (
             <>
-              <View style={styles.frameWrap} pointerEvents="none">
-                <View style={styles.frame} />
-                <Text style={styles.hint}>{T("contacts.verify.aim")}</Text>
-              </View>
+              <ScannerFrame hint={T("contacts.verify.aim")} />
               <View style={styles.bottomBar} />
             </>
           )}
@@ -515,6 +503,40 @@ export default function VerifyContactScreen({
               <Text style={styles.resultBody}>
                 {T("contacts.verify.waiting_camera")}
               </Text>
+            </View>
+          )}
+
+          {/* Granted, but the camera would not start: the same card as a
+              denial, with a retry where Settings would be. */}
+          {viewfinder && cameraFailed && (
+            <View style={styles.resultCard}>
+              <View style={[styles.resultIcon, styles.iconNeutral]}>
+                <Feather name="camera-off" size={26} color="#FFFFFF" />
+              </View>
+              <Text style={styles.resultTitle}>
+                {T("common.camera_failed")}
+              </Text>
+              <Pressable
+                style={({ pressed }) => [
+                  styles.primaryBtn,
+                  pressed && styles.pressed,
+                ]}
+                onPress={() => setCameraFailed(false)}
+                accessibilityRole="button"
+                accessibilityLabel={T("common.try_again")}
+              >
+                <Text style={styles.primaryBtnText}>
+                  {T("common.try_again")}
+                </Text>
+              </Pressable>
+              <Pressable
+                style={({ pressed }) => pressed && styles.pressed}
+                onPress={onClose}
+                accessibilityRole="button"
+                accessibilityLabel={T("common.close")}
+              >
+                <Text style={styles.secondaryText}>{T("common.close")}</Text>
+              </Pressable>
             </View>
           )}
 
@@ -608,9 +630,9 @@ export default function VerifyContactScreen({
                 style={({ pressed }) => pressed && styles.pressed}
                 onPress={onClose}
                 accessibilityRole="button"
-                accessibilityLabel={T("common.cancel")}
+                accessibilityLabel={T("common.close")}
               >
-                <Text style={styles.secondaryText}>{T("common.cancel")}</Text>
+                <Text style={styles.secondaryText}>{T("common.close")}</Text>
               </Pressable>
             </View>
           )}
@@ -645,9 +667,9 @@ export default function VerifyContactScreen({
                 style={({ pressed }) => pressed && styles.pressed}
                 onPress={onClose}
                 accessibilityRole="button"
-                accessibilityLabel={T("common.cancel")}
+                accessibilityLabel={T("common.close")}
               >
-                <Text style={styles.secondaryText}>{T("common.cancel")}</Text>
+                <Text style={styles.secondaryText}>{T("common.close")}</Text>
               </Pressable>
             </View>
           )}
@@ -666,44 +688,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     chrome: {
       flex: 1,
       justifyContent: "space-between",
-    },
-    topBar: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      paddingHorizontal: Spacing.base,
-      paddingTop: Spacing.sm,
-    },
-    iconBtn: {
-      width: 40,
-      height: 40,
-      borderRadius: Radius.full,
-      backgroundColor: "rgba(0,0,0,0.4)",
-      alignItems: "center",
-      justifyContent: "center",
-    },
-    title: {
-      fontSize: FontSize.base,
-      fontWeight: FontWeight.semibold,
-      color: "#FFFFFF",
-    },
-    frameWrap: {
-      flex: 1,
-      alignItems: "center",
-      justifyContent: "center",
-      gap: Spacing.lg,
-    },
-    frame: {
-      width: 240,
-      height: 240,
-      borderRadius: Radius.xl,
-      borderWidth: 2,
-      borderColor: "#FFFFFF",
-    },
-    hint: {
-      fontSize: FontSize.sm,
-      color: "#FFFFFF",
-      textAlign: "center",
     },
     bottomBar: {
       paddingBottom: Spacing.xl,

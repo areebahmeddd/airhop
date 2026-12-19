@@ -1,4 +1,4 @@
-// The transcode plan, case for case against bitchat-ios's VideoTranscoder.plan
+// The transcode plan, case for case against bitchat's VideoTranscoder.plan
 // (its VideoTranscoderTests, then the same formula worked by hand), and the
 // Airhop budget above it.
 
@@ -30,7 +30,7 @@ describe("planTranscode at bitchat's budget", () => {
     expect(BITCHAT_BITS).toBeCloseTo(753_664, 6);
   });
 
-  test("10 s portrait: sound, a 320 long edge, 15 fps (bitchat-ios)", () => {
+  test("10 s portrait: sound, a 320 long edge, 15 fps (bitchat)", () => {
     const plan = planTranscode(
       source(10_000),
       BITCHAT_BITS,
@@ -48,7 +48,7 @@ describe("planTranscode at bitchat's budget", () => {
     });
   });
 
-  test("60 s landscape: silent, a 192 long edge, 6 fps (bitchat-ios)", () => {
+  test("60 s landscape: silent, a 192 long edge, 6 fps (bitchat)", () => {
     const plan = planTranscode(
       source(60_000, 1920, 1080),
       BITCHAT_BITS,
@@ -94,7 +94,7 @@ describe("planTranscode at bitchat's budget", () => {
     expect(tenMinutes.keepMs).toBe(60_000);
   });
 
-  test("a short or unknown length plans as bitchat-ios does", () => {
+  test("a short or unknown length plans as bitchat does", () => {
     expect(
       planTranscode(source(200), BITCHAT_BITS, MAX_BITCHAT_VIDEO_BYTES).keepMs,
     ).toBe(500);
@@ -106,7 +106,7 @@ describe("planTranscode at bitchat's budget", () => {
     }
   });
 
-  test("never past bitchat-ios's 320 edge, however short", () => {
+  test("never past bitchat's 320 edge, however short", () => {
     const plan = planTranscode(
       source(500),
       BITCHAT_BITS,
@@ -213,7 +213,7 @@ describe("planTranscode for another Airhop phone", () => {
     expect(plan.audioBitrate).toBe(12_000);
   });
 
-  // bitchat's own budget keeps bitchat-ios's 600 kbps ceiling (above).
+  // bitchat's own budget keeps its 600 kbps ceiling (above).
   test("the picture tops out at 350 kbps however short the clip", () => {
     for (const durationMs of [500, 5_000, 20_000]) {
       const plan = planTranscode(

@@ -1,5 +1,5 @@
 // A proof as the wallet keeps it: Cashu's fields as plain JSON, plus what the
-// wallet knows about where it came from.
+// wallet knows about where it came from, and the face value of a set of them.
 
 export interface SerializedDleq {
   e: string;
@@ -27,4 +27,12 @@ export interface StoredProof {
   // receive, or a reclaimed send). A refresh swaps each receipt on its own,
   // so a mint refusing one token's coins cannot block the others.
   receiptTxId?: string;
+}
+
+// Face value in the account's unit. Only for the stored shape: a cashu-ts
+// `Proof` carries an `Amount`, not a number.
+export function sumProofs(
+  proofs: readonly Pick<StoredProof, "amount">[],
+): number {
+  return proofs.reduce((total, p) => total + p.amount, 0);
 }

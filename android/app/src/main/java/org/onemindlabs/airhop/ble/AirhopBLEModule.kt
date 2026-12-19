@@ -38,7 +38,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
-import android.location.LocationManager
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Handler
@@ -46,7 +45,6 @@ import android.os.Looper
 import android.os.ParcelUuid
 import android.os.PowerManager
 import android.os.SystemClock
-import android.provider.Settings
 import android.util.Base64
 import android.util.Log
 import androidx.core.content.ContextCompat
@@ -79,6 +77,9 @@ private const val EVT_PACKET_RECEIVED = "AirhopBLE.packetReceived"
 private const val EVT_LINK_CONNECTED = "AirhopBLE.linkConnected"
 private const val EVT_LINK_DISCONNECTED = "AirhopBLE.linkDisconnected"
 private const val EVT_RSSI_UPDATED = "AirhopBLE.rssiUpdated"
+// A peripheral link's frame limit moved after its linkConnected reported one:
+// the central's MTU exchange landed after its subscription.
+private const val EVT_LINK_MAX_FRAME_CHANGED = "AirhopBLE.linkMaxFrameChanged"
 // Bluetooth radio turned on/off at the OS level. Without this the UI cannot
 // tell "Bluetooth is off" apart from "nobody is nearby". Both look like an
 // empty peer list, which is impossible for a user to diagnose.
@@ -86,6 +87,9 @@ private const val EVT_ADAPTER_STATE = "AirhopBLE.adapterStateChanged"
 // The platform refused a scan after startScan() returned cleanly. Without it
 // the reconciler believes it is scanning and never retries.
 private const val EVT_SCAN_FAILED = "AirhopBLE.scanFailed"
+// The same for advertising: startAdvertising() returns before the stack answers
+// through AdvertiseCallback.
+private const val EVT_ADVERTISE_FAILED = "AirhopBLE.advertiseFailed"
 // The user tapped "Stop mesh" on the background notification. Handled in JS so
 // the shutdown is the same one the Status picker performs.
 private const val EVT_MESH_STOP_REQUESTED = "AirhopBLE.meshStopRequested"
@@ -105,7 +109,7 @@ private const val REQUEST_ENABLE_BT = 0xB1E
 
 // Ceiling on simultaneous central-role (GATT client) links.
 //
-// Matches bitchat-ios TransportConfig.bleMaxCentralLinks = 6. An Android
+// Matches bitchat TransportConfig.bleMaxCentralLinks = 6. An Android
 // controller typically supports around seven concurrent GATT client
 // connections, and connectGatt past that fails with status 133. Uncapped, a
 // phone in a crowded room dials every advertiser it sees, fails most of them and
@@ -120,8 +124,7 @@ private const val MAX_CENTRAL_LINKS = 6
 //
 // Mechanism only. The decision lives in TypeScript (services/power-policy.ts),
 // beside "whether to run the radios at all", where it can be unit tested. This
-// enum is the vocabulary the two sides share, and the numbers are the ones
-// bitchat-android's PowerProfileResolver arrived at.
+// enum is the vocabulary the two sides share.
 //
 // The five knobs move together on purpose. A duty-cycled LOW_POWER scan next to
 // a LOW_LATENCY advertise at full TX power saves almost nothing: the advertiser
@@ -192,7 +195,8 @@ private enum class PowerMode(
 private const val DEFAULT_ATT_MTU = 23
 
 // ATT write-command header: one byte opcode plus a two-byte handle. The usable
-// payload of a write without response is MTU minus this.
+// payload of a write without response is MTU minus this, and of a notification
+// too, whose header is the same three bytes.
 private const val ATT_WRITE_OVERHEAD = 3
 
 // The largest frame this app puts on the radio, mirroring MAX_BLE_FRAME in
@@ -250,11 +254,15 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // can actually carry the frame (see writeToLink). Absent means negotiation has
     // not answered yet, in which case the BLE default applies.
     private val centralMtu = ConcurrentHashMap<String, Int>()
+    // Negotiated ATT MTU per peripheral link, which caps every notification to
+    // that central. Absent means the central has not exchanged one, so the BLE
+    // default applies. Written and read under its own lock beside
+    // announcedLinks: see the server's onMtuChanged.
+    private val serverMtu = HashMap<String, Int>()
 
     // Advertised peerIDs (hex) we already have (or are opening) a central link
     // to, so a repeated scan callback, or the same peer under a rotated MAC,
-    // never opens a duplicate link. Mirrors bitchat's peerID-in-scan-response
-    // dedup (BluetoothGattClientManager.handleScanResult).
+    // never opens a duplicate link.
     private val centralPeerIDs = ConcurrentHashMap.newKeySet<String>()
     private val linkToAdvertisedPeerID = ConcurrentHashMap<String, String>()
 
@@ -285,10 +293,10 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // A connection slot (see MAX_CENTRAL_LINKS) held by something that will not
     // talk is a neighbor we cannot reach.
     //
-    // Three failure modes from bitchat-android's DeviceMonitoringManager, each of
-    // which looks healthy to the adapter: a device that connects and never speaks,
-    // one that goes silent mid-session (BLE supervision timeouts are long), and
-    // one that disconnects with an error repeatedly.
+    // Three failure modes, each of which looks healthy to the adapter: a device
+    // that connects and never speaks, one that goes silent mid-session (BLE
+    // supervision timeouts are long), and one that disconnects with an error
+    // repeatedly.
     //
     // Lives in native rather than TypeScript because it is about connection
     // lifetime and needs no knowledge of packets. "Did any byte arrive" is
@@ -312,6 +320,10 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     private val errorWindowMs = 5 * 60_000L
     private val blockDurationMs = 15 * 60_000L
 
+    // Every moment below is SystemClock.elapsedRealtime(): a wall-clock step
+    // (a manual change, an NTP correction) would otherwise reap every link at
+    // once or hold a block long past its 15 minutes.
+    //
     // linkID -> last moment we heard anything from that device. Seeded when the
     // link opens, so silence is measured from connect rather than from a first
     // byte that may never come.
@@ -329,7 +341,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
 
     private fun isBlocked(address: String): Boolean {
         val until = blockedUntil[address] ?: return false
-        if (System.currentTimeMillis() >= until) {
+        if (SystemClock.elapsedRealtime() >= until) {
             // Blocks expire on their own. A device broken an hour ago may be
             // fine now, and a permanent blocklist would shrink the mesh for
             // reasons nobody can see.
@@ -341,7 +353,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     }
 
     private fun noteTraffic(linkID: String) {
-        lastHeardAt[linkID] = System.currentTimeMillis()
+        lastHeardAt[linkID] = SystemClock.elapsedRealtime()
         everSpoke.add(linkID)
     }
 
@@ -351,7 +363,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
 
     private fun noteLinkOpened(linkID: String) {
         Log.i(TAG, "BLE link up (${linkRole(linkID)})")
-        lastHeardAt[linkID] = System.currentTimeMillis()
+        lastHeardAt[linkID] = SystemClock.elapsedRealtime()
         everSpoke.remove(linkID)
     }
 
@@ -361,7 +373,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         everSpoke.remove(linkID)
         if (status == BluetoothGatt.GATT_SUCCESS) return
         val address = linkID.substringAfter(':')
-        val now = System.currentTimeMillis()
+        val now = SystemClock.elapsedRealtime()
         val history = errorHistory.getOrPut(address) { mutableListOf() }
         synchronized(history) {
             history.removeAll { now - it > errorWindowMs }
@@ -390,9 +402,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         val task =
             object : Runnable {
                 override fun run() {
-                    val elapsed = SystemClock.elapsedRealtime()
-                    for ((linkID, queue) in writeQueues) releaseStalled(linkID, queue, elapsed)
-                    val now = System.currentTimeMillis()
+                    val now = SystemClock.elapsedRealtime()
+                    for ((linkID, queue) in writeQueues) releaseStalled(linkID, queue, now)
                     for ((linkID, heardAt) in lastHeardAt) {
                         val silentFor = now - heardAt
                         val limit =
@@ -430,6 +441,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         everSpoke.remove(linkID)
         preparedWrites.remove(linkID)
         centralMtu.remove(linkID)
+        synchronized(serverMtu) { serverMtu.remove(linkID) }
         try {
             centralLinks.remove(linkID)?.let {
                 it.disconnect()
@@ -850,6 +862,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         peripheralLinks.clear()
         notifyingLinks.clear()
         announcedLinks.clear()
+        synchronized(serverMtu) { serverMtu.clear() }
         centralPeerIDs.clear()
         linkToAdvertisedPeerID.clear()
         preparedWrites.clear()
@@ -874,17 +887,12 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         )
     }
 
-    // Everything the device will tell us about whether BLE can run right now.
-    //
-    // More than the adapter's on/off, because on API <=30 a granted scan permission
-    // with the OS location toggle off produces a scan that starts cleanly, reports
-    // no error, and returns results to nobody, which is indistinguishable from
-    // "nobody is nearby" without a banner saying so.
+    // Everything the device will tell us about whether BLE can run right now,
+    // and the power facts the scan rate follows.
     @ReactMethod
     fun getRadioState(promise: Promise) {
         val result = WritableNativeMap()
         val bt = adapter
-        val locationGates = locationRequiredForScan()
 
         result.putBoolean("supported", bt != null)
         result.putBoolean(
@@ -898,11 +906,6 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             },
         )
         result.putString("authorization", currentAuthorization())
-        // Both reported literally. Whether the toggle matters is a separate
-        // fact, so blockerFor decides rather than receiving a decision. Same
-        // split as the power policy, and for the same reason.
-        result.putBoolean("locationRequiredForScan", locationGates)
-        result.putBoolean("locationServicesEnabled", locationServicesEnabled())
         result.putInt("batteryPercent", batteryPercent)
         result.putBoolean("charging", charging)
         result.putBoolean("powerSaveMode", isPowerSaveMode())
@@ -922,56 +925,18 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // so that split is made in JS where the request result is available, and
     // reported back through the same BleBlocker the banner reads.
     //
-    // Answers for what the mesh needs at this API level, which is the same list
-    // platform/ble-permissions.ts requests. The two must stay in step.
+    // The same three permissions platform/ble-permissions.ts requests, and the
+    // two must stay in step. neverForLocation on BLUETOOTH_SCAN keeps location
+    // out of it.
     private fun currentAuthorization(): String {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            // neverForLocation means location is not part of this from API 31:
-            // the three Bluetooth runtime permissions are the requirement.
-            val needed =
-                listOf(
-                    Manifest.permission.BLUETOOTH_SCAN,
-                    Manifest.permission.BLUETOOTH_ADVERTISE,
-                    Manifest.permission.BLUETOOTH_CONNECT,
-                )
-            return if (needed.all(::hasPermission)) "granted" else "denied"
-        }
-        // API <=30: BLUETOOTH and BLUETOOTH_ADMIN are install-time normal
-        // permissions and are always held, but a scan is a location access with
-        // no way to say otherwise, so ACCESS_FINE_LOCATION is the runtime
-        // permission the mesh is really waiting on.
-        return if (hasPermission(Manifest.permission.ACCESS_FINE_LOCATION)) "granted" else "denied"
+        val needed =
+            listOf(
+                Manifest.permission.BLUETOOTH_SCAN,
+                Manifest.permission.BLUETOOTH_ADVERTISE,
+                Manifest.permission.BLUETOOTH_CONNECT,
+            )
+        return if (needed.all(::hasPermission)) "granted" else "denied"
     }
-
-    // Whether a BLE scan on this device counts as a location access.
-    //
-    // The manifest declares neverForLocation on BLUETOOTH_SCAN, which from API
-    // 31 releases scanning from both the location permission and the OS toggle.
-    // Neither the flag nor BLUETOOTH_SCAN exists below that, so on API <=30 a
-    // scan is a location access and results are withheld without both.
-    //
-    // Reported to JS rather than acted on here, so services/radio-controller.ts
-    // keeps deciding what blocks the mesh and stays testable without a device.
-    private fun locationRequiredForScan(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.S
-
-    // The OS-wide location toggle, which is not the location permission. Only
-    // load-bearing while locationRequiredForScan() is true. From API 28 there is
-    // a direct query; below that the provider list is the only signal.
-    private fun locationServicesEnabled(): Boolean =
-        try {
-            val lm = reactContext.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
-            when {
-                lm == null -> true
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.P -> lm.isLocationEnabled
-                else ->
-                    lm.isProviderEnabled(LocationManager.GPS_PROVIDER) ||
-                        lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
-            }
-        } catch (e: Exception) {
-            // Unreadable: assume it is on rather than accusing the user of a
-            // setting we could not check.
-            true
-        }
 
     // Ask the OS to turn Bluetooth on, so the Mesh banner offers a button
     // instead of instructions. Resolves true only once the adapter is actually
@@ -988,11 +953,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             promise.resolve(true)
             return
         }
-        // From API 31 the enable dialog itself requires BLUETOOTH_CONNECT.
-        if (
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                !hasPermission(Manifest.permission.BLUETOOTH_CONNECT)
-        ) {
+        // The enable dialog itself requires BLUETOOTH_CONNECT.
+        if (!hasPermission(Manifest.permission.BLUETOOTH_CONNECT)) {
             promise.resolve(false)
             return
         }
@@ -1037,24 +999,6 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             promise?.resolve(enabled)
         } catch (e: Exception) {
             // Already settled.
-        }
-    }
-
-    // Take the user to the OS location settings. The banner offering this is the
-    // only place the app can explain why an Android phone with Bluetooth on and
-    // every permission granted still finds nobody.
-    @ReactMethod
-    fun openLocationSettings(promise: Promise) {
-        try {
-            val intent =
-                Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-            reactContext.startActivity(intent)
-            promise.resolve(true)
-        } catch (e: Exception) {
-            Log.w(TAG, "Could not open location settings: ${e.message}")
-            promise.resolve(false)
         }
     }
 
@@ -1121,8 +1065,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
 
     // `localName` carries our 16-hex-char peerID (Airhop passes identity.peerID).
     // We advertise its first 8 bytes as scan-response service data rather than
-    // mutating the global Bluetooth adapter name, which matches bitchat-android and
-    // lets scanners identify/de-dup us before connecting.
+    // mutating the global Bluetooth adapter name, which lets scanners
+    // identify/de-dup us before connecting.
     @ReactMethod
     fun startAdvertising(serviceUUID: String, localName: String, promise: Promise) {
         // Refuse loudly when we cannot actually advertise. The platform advertiser
@@ -1139,10 +1083,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             promise.reject("RADIO_OFF", "Bluetooth is switched off")
             return
         }
-        if (
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                !hasPermission(Manifest.permission.BLUETOOTH_ADVERTISE)
-        ) {
+        if (!hasPermission(Manifest.permission.BLUETOOTH_ADVERTISE)) {
             promise.reject("PERMISSION_DENIED", "BLUETOOTH_ADVERTISE not granted yet")
             return
         }
@@ -1238,6 +1179,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             peripheralLinks.clear()
             notifyingLinks.clear()
             announcedLinks.clear()
+            synchronized(serverMtu) { serverMtu.clear() }
             // Half-written long writes and queued notifies go with their links.
             preparedWrites.clear()
             discardAllWrites("p:")
@@ -1253,10 +1195,6 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
 
     @ReactMethod
     fun startScanning(serviceUUIDs: ReadableArray, promise: Promise) {
-        // Every precondition the platform will not report. startScan() succeeds
-        // and returns nothing when a location prerequisite is missing, which is
-        // indistinguishable from an empty room. Those prerequisites exist only
-        // below API 31. See locationRequiredForScan().
         val bt = adapter
         if (bt == null) {
             promise.reject("UNSUPPORTED", "This device has no Bluetooth adapter")
@@ -1266,26 +1204,9 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             promise.reject("RADIO_OFF", "Bluetooth is switched off")
             return
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            if (!hasPermission(Manifest.permission.BLUETOOTH_SCAN)) {
-                promise.reject("PERMISSION_DENIED", "BLUETOOTH_SCAN not granted yet")
-                return
-            }
-        } else {
-            if (!hasPermission(Manifest.permission.ACCESS_FINE_LOCATION)) {
-                promise.reject(
-                    "PERMISSION_DENIED",
-                    "Location permission is required for BLE scan results below API 31",
-                )
-                return
-            }
-            if (!locationServicesEnabled()) {
-                promise.reject(
-                    "LOCATION_SERVICES_OFF",
-                    "Android withholds BLE scan results while location services are off",
-                )
-                return
-            }
+        if (!hasPermission(Manifest.permission.BLUETOOTH_SCAN)) {
+            promise.reject("PERMISSION_DENIED", "BLUETOOTH_SCAN not granted yet")
+            return
         }
         val scanner = bt.bluetoothLeScanner
         if (scanner == null) {
@@ -1375,10 +1296,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             promise.reject("UNKNOWN_LINK", "No active link with ID $linkID")
             return
         }
-        if (
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                !hasPermission(Manifest.permission.BLUETOOTH_CONNECT)
-        ) {
+        if (!hasPermission(Manifest.permission.BLUETOOTH_CONNECT)) {
             promise.reject("PERMISSION_DENIED", "BLUETOOTH_CONNECT required")
             return
         }
@@ -1498,8 +1416,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             Log.e(TAG, "BLUETOOTH_CONNECT permission missing", e)
             HandOff.DENIED
         } catch (e: Exception) {
-            // bitchat-android treats a throw from the stack as a refusal: the
-            // retry bound and a disconnect end it if the link is really dead.
+            // A throw from the stack counts as a refusal: the retry bound and a
+            // disconnect end it if the link is really dead.
             Log.w(TAG, "BLE hand-off failed: ${e.message}")
             HandOff.REFUSED
         }
@@ -1578,8 +1496,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // ---- Live media ----
 
     // Whether a live stream is being sent or watched, so central links ask for
-    // the short connection interval it needs. bitchat raises connection priority
-    // for the same window.
+    // the short connection interval it needs.
     @Volatile private var liveMediaActive = false
 
     @ReactMethod
@@ -1805,6 +1722,17 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
 
             override fun onStartFailure(errorCode: Int) {
                 Log.e(TAG, "Advertising failed: $errorCode")
+                // The advertiser this callback started is already running.
+                if (errorCode == ADVERTISE_FAILED_ALREADY_STARTED) return
+                // Cleared so a power-mode change does not restart an advertiser
+                // that never ran. The retry belongs to the reconciler.
+                advertisingActive = false
+                emitEvent(
+                    EVT_ADVERTISE_FAILED,
+                    WritableNativeMap().apply {
+                        putInt("errorCode", errorCode)
+                    },
+                )
             }
         }
 
@@ -1909,6 +1837,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                     peripheralLinks.remove(linkID)
                     notifyingLinks.remove(linkID)
                     announcedLinks.remove(linkID)
+                    synchronized(serverMtu) { serverMtu.remove(linkID) }
                     // A long write abandoned mid-transaction. Dropped, or the next
                     // connection from the same MAC resumes into a half-written frame.
                     preparedWrites.remove(linkID)
@@ -2043,15 +1972,18 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                 if (descriptor.uuid == CCCD_UUID && peripheralLinks.containsKey(linkID)) {
                     if (value.isNotEmpty() && value[0].toInt() == 0x01) {
                         notifyingLinks.add(linkID)
-                        if (announcedLinks.add(linkID)) {
-                            emitEvent(
-                                EVT_LINK_CONNECTED,
-                                WritableNativeMap().apply {
-                                    putString("linkID", linkID)
-                                    putString("role", "peripheral")
-                                    putInt("rssi", -99)
-                                },
-                            )
+                        synchronized(serverMtu) {
+                            if (announcedLinks.add(linkID)) {
+                                emitEvent(
+                                    EVT_LINK_CONNECTED,
+                                    WritableNativeMap().apply {
+                                        putString("linkID", linkID)
+                                        putString("role", "peripheral")
+                                        putInt("rssi", -99)
+                                        putInt("maxFrame", peripheralMaxFrame(linkID))
+                                    },
+                                )
+                            }
                         }
                     } else if (value.isNotEmpty() && value.all { it.toInt() == 0 }) {
                         notifyingLinks.remove(linkID)
@@ -2066,7 +1998,40 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             override fun onNotificationSent(device: BluetoothDevice, status: Int) {
                 onHandOffComplete("p:${device.address}", status)
             }
+
+            // The central's MTU exchange. It usually lands before the
+            // subscription, but server callbacks arrive on binder threads in no
+            // guaranteed order, so one landing after linkConnected is reported
+            // as a change. Recorded and checked under the lock the subscription
+            // takes, and emitted inside it, so JS never sees the change before
+            // the connect it amends.
+            override fun onMtuChanged(device: BluetoothDevice, mtu: Int) {
+                val linkID = "p:${device.address}"
+                synchronized(serverMtu) {
+                    serverMtu[linkID] = mtu
+                    if (announcedLinks.contains(linkID)) {
+                        emitEvent(
+                            EVT_LINK_MAX_FRAME_CHANGED,
+                            WritableNativeMap().apply {
+                                putString("linkID", linkID)
+                                putInt("maxFrame", peripheralMaxFrame(linkID))
+                            },
+                        )
+                    }
+                }
+            }
         }
+
+    // The longest frame a link delivers whole, reported raw to JS, which sizes
+    // fragments by it. A notification cannot be a long write, so a peripheral
+    // link carries MTU-3. A central link carries MAX_BLE_FRAME as a long write
+    // (writeCharacteristic). Neither goes past MAX_BLE_FRAME, whatever the MTU:
+    // from API 33 writeCharacteristic and notifyCharacteristicChanged both throw
+    // on a value over the 512-byte attribute ceiling.
+    //
+    // Reads serverMtu, so its callers hold that lock.
+    private fun peripheralMaxFrame(linkID: String): Int =
+        minOf(MAX_BLE_FRAME, (serverMtu[linkID] ?: DEFAULT_ATT_MTU) - ATT_WRITE_OVERHEAD)
 
     // TRANSPORT_LE forces a BLE (not BR/EDR) connection; omitting it is a
     // common source of spurious GATT status 133 failures. On API 37 every
@@ -2103,8 +2068,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                     // Negotiate a larger MTU before service discovery or any I/O.
                     // At the default 23-byte MTU, ANNOUNCE/handshake writes silently
                     // truncate and nothing works. Service discovery is deferred to
-                    // onMtuChanged. The 200 ms settle matches bitchat and improves
-                    // MTU-request reliability across controllers.
+                    // onMtuChanged. The 200 ms settle improves MTU-request
+                    // reliability across controllers.
                     mainHandler.postDelayed(
                         {
                             try {
@@ -2201,6 +2166,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                         putString("linkID", linkID)
                         putString("role", "central")
                         putInt("rssi", -99)
+                        putInt("maxFrame", MAX_BLE_FRAME)
                     },
                 )
             }

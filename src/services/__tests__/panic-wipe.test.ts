@@ -1,6 +1,7 @@
 // The panic wipe: what it destroys, in what order, and how it behaves when a
 // step fails or the process dies partway.
 import { wipeAllSecrets } from "@core/crypto/keychain";
+import { clearClipboard } from "@platform/clipboard";
 import { useChatStore } from "@store/chat-store";
 import { useMeshStateStore } from "@store/mesh-state-store";
 import {
@@ -69,6 +70,10 @@ jest.mock("../background-notice", () => ({
   clearBackgroundNotice: jest.fn().mockResolvedValue(undefined),
 }));
 
+jest.mock("@platform/clipboard", () => ({
+  clearClipboard: jest.fn().mockResolvedValue(true),
+}));
+
 // Provide a full in-memory MMKV implementation so Zustand's persist middleware
 // (which calls getString/set/remove) works correctly, while still exposing a
 // shared clearAll spy so tests can assert on it.
@@ -98,6 +103,9 @@ jest.mock("react-native-mmkv", () => {
     }
     remove(key: string): void {
       this._store.delete(key);
+    }
+    getAllKeys(): string[] {
+      return [...this._store.keys()];
     }
     // Nothing is encrypted in the mock.
     encrypt(): void {}
@@ -199,7 +207,7 @@ describe("panicWipe", () => {
     expect(reopened).toEqual([]);
   });
 
-  test("clears keys before MMKV (order: secure first)", async () => {
+  test("starts the key wipe before clearing MMKV", async () => {
     const callOrder: string[] = [];
     mockClearKeys.mockImplementation(() => {
       callOrder.push("keys");
@@ -384,6 +392,11 @@ describe("panicWipe", () => {
     expect(dismissAllNotifications).toHaveBeenCalled();
   });
 
+  test("empties the clipboard", async () => {
+    await panicWipe();
+    expect(clearClipboard).toHaveBeenCalled();
+  });
+
   test("stops turning arrivals into notifications before clearing anything", async () => {
     const stop = stopNotificationPipeline as jest.Mock;
     stop.mockClear();
@@ -540,11 +553,14 @@ describe("panic wipe and the persistence throttle", () => {
 
     const { createMMKV } = require("react-native-mmkv") as {
       createMMKV: (o: { id: string }) => {
+        getAllKeys(): string[];
         getString(k: string): string | undefined;
       };
     };
-    const raw = createMMKV({ id: "chat-store" }).getString("airhop-chat") ?? "";
-    expect(raw).not.toContain("the meeting is at four");
+    const file = createMMKV({ id: "chat-store" });
+    for (const key of file.getAllKeys()) {
+      expect(file.getString(key)).not.toContain("the meeting is at four");
+    }
     expect(useChatStore.getState().messages).toEqual({});
   });
 });
