@@ -1,5 +1,4 @@
-// The sender's congestion control (case for case against bitchat's
-// LiveVideoCongestionControllerTests) and its pacing queue.
+// The sender's congestion control and its pacing queue.
 
 import { LiveVideoCongestionController } from "../live-video-congestion";
 import { LiveVideoPacer } from "../live-video-pacer";

@@ -1,4 +1,4 @@
-// Noise payload 0x22, bitchat's nostrRouteExchange: the string, its
+// Noise payload 0x22, the Nostr route exchange: the string, its
 // binding signature, and the checks a receiver makes before trusting it.
 
 import { schnorr } from "@noble/curves/secp256k1.js";
@@ -184,7 +184,7 @@ describe("parseNostrRouteExchange", () => {
     it.each([
       ["a missing field", parts.slice(0, 4).join(":")],
       ["a bare [FAVORITED] notice", "[FAVORITED]"],
-      ["the old one-field notice", `[FAVORITED]:${parts[1]}`],
+      ["the one-field favorite notice", `[FAVORITED]:${parts[1]}`],
       ["[UNFAVORITED]", good.replace("[FAVORITED]", "[UNFAVORITED]")],
       ["leading whitespace", ` ${good}`],
       ["an nsec", variant(1, "nsec1" + parts[1].slice(5))],

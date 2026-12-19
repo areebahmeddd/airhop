@@ -70,15 +70,13 @@ describe("mergeChannel and what points at the thread", () => {
   const MESH = "dm:aabbccdd00112233";
 
   function inbound(id: string, channel: string, at: number): ChatMessage {
-    return {
+    return makeMessage({
       id,
       channel,
-      senderID: "aabbccdd00112233",
       senderNickname: "sam",
       text: id,
       timestampMs: at,
-      isMine: false,
-    };
+    });
   }
 
   beforeEach(() => {
@@ -228,7 +226,7 @@ describe("the contact-card exchange state", () => {
     });
   });
 
-  it("records the halves the other way round just as well", () => {
+  it("records the halves the other way around just as well", () => {
     const chat = useChatStore.getState();
     chat.noteGeoCardExchange(PEER_CELL_KEY, { theirPeerID: THEIR_PEER_ID });
     chat.noteGeoCardExchange(PEER_CELL_KEY, { sentMine: true });

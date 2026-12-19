@@ -1,4 +1,4 @@
-// The public-room flood limit, at bitchat's numbers.
+// The public-room flood limit.
 
 import {
   PublicMessageLimiter,

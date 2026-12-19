@@ -5,11 +5,10 @@
 // replays the same cases against its own codecs. Never edit or regenerate it
 // here: refresh it from upstream, then fix whatever stops passing.
 //
-// It predates the conformance fixture that wire-format-vectors.test.ts replays,
-// and what stays here is the edge cases that file does not hold. Wire padding
-// is the conformance fixture's alone: this file pads on the wire by the older
-// rule, which now serves only the signing preimage, so its block sizes and
-// padded encodings are not replayed, and its padded frames are only decoded.
+// It holds the edge cases the conformance fixture (wire-format-vectors.test.ts)
+// does not. Wire padding is the conformance fixture's alone: this file
+// pads on the wire by the signing block rule, so its block sizes and padded
+// encodings are not replayed, and its padded frames are only decoded.
 //
 // Three outcomes per case. A plain test asserts bitchat's expected value,
 // adapted in place where a comment says why (DEFLATE streams, noise payload
@@ -147,7 +146,7 @@ describe("the vector file", () => {
         "file_packet_tlv",
         "fragment_payload",
         "noise_payload",
-        // The older rule, superseded on the wire. See the header.
+        // The signing block rule, not the wire one. See the header.
         "optimal_block_size",
         "packet_decode_accept",
         "packet_decode_reject",
@@ -293,7 +292,7 @@ describe("packet_encode", () => {
     }
 
     // Decoding bitchat's own frame, which is what a receiver and a relay see.
-    // Padded by the older rule, which a decoder still has to take.
+    // Padded by the signing block rule, which a decoder has to take too.
     const d = decodePacket(bytes(e.padded))!;
     expect(d).not.toBeNull();
     expect(hex(d.payload)).toBe(expand(e.decoded_payload));
@@ -610,8 +609,8 @@ describe("fragment_payload", () => {
     { full_data: Hex; fragments: Fragment[] }
   >("fragment_payload", ({ packet, pad: padded }, e) => {
     const inner = packetOf({ ...packet, signature: null });
-    // A padded inner frame and the padded fragment frames follow the older wire
-    // rule, so they are decoded rather than reproduced.
+    // A padded inner frame and the padded fragment frames follow the signing
+    // block rule, so they are decoded rather than reproduced.
     if (padded) {
       expect(hex(decodePacket(bytes(e.full_data))?.payload)).toBe(
         hex(inner.payload),

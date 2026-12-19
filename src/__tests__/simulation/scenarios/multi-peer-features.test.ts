@@ -251,7 +251,7 @@ test("F02 a bulletin notice outlives the conversation and reaches a latecomer", 
     60_000,
   );
   s.check(
-    "someone who arrived afterwards catches up through gossip",
+    "someone who arrived afterward catches up through gossip",
     caughtUp,
     `latecomer notices=[${latecomer
       .notices()

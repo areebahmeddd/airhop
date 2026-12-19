@@ -33,7 +33,7 @@ import {
 function makeIdentity() {
   const signingPrivKey = ed25519.utils.randomSecretKey();
   const signingPubKey = ed25519.getPublicKey(signingPrivKey);
-  // peerID = first 8 bytes of pubkey as hex
+  // Any 8-byte ID serves: nothing here checks how a peer ID was derived.
   const peerID = Array.from(signingPubKey.slice(0, 8))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
@@ -242,8 +242,8 @@ describe("fragmentPacket", () => {
     }
   });
 
-  // bitchat leaves fragments unsigned and neither side's fragment path
-  // inspects one; the inner packet is signed and re-verified after reassembly.
+  // Fragments are unsigned; the inner packet is signed and re-verified after
+  // reassembly.
   test("fragments are unsigned", () => {
     const packet = makeLargePacket(FRAG_DATA_SIZE * 2, identity);
     const frags = fragmentPacket(packet, identity);
@@ -334,6 +334,17 @@ describe("decodeFragmentPayload", () => {
     expect(decodeFragmentPayload(header(1, 3, 64))).not.toBeNull();
     expect(decodeFragmentPayload(header(2, 3, 10))).not.toBeNull();
     expect(decodeFragmentPayload(header(0, 1, 1))).not.toBeNull();
+  });
+
+  test("a fragment whose original type is FRAGMENT is refused", () => {
+    const identity = makeIdentity();
+    const [first] = fragmentPacket(
+      makeLargePacket(FRAG_DATA_SIZE * 2, identity),
+      identity,
+    );
+    const nested = first.payload.slice();
+    nested[12] = PacketType.FRAGMENT;
+    expect(decodeFragmentPayload(nested)).toBeNull();
   });
 });
 
@@ -920,7 +931,11 @@ describe("a spoofed fragment cannot damage somebody else's transfer", () => {
     expect(completed).toHaveLength(1);
     expect(completed[0].payload).toEqual(packet.payload);
   });
+});
 
+// What a finished stream reports about how it arrived, which the receive path
+// reads to judge a rebuilt packet's freshness and sync-reply status.
+describe("FragmentManager completion info", () => {
   test("completion names the one link a stream came over, and when it began", () => {
     // The receive path decides whether an old packet inside fresh fragments
     // is a sync reply by asking about the link it arrived on, so a stream
@@ -1029,16 +1044,5 @@ describe("a spoofed fragment cannot damage somebody else's transfer", () => {
     };
     expect(ttls(() => 7)).toEqual([7]);
     expect(ttls((i) => (i === 1 ? 5 : 6))).toEqual([5]);
-  });
-
-  test("a fragment whose original type is FRAGMENT is refused", () => {
-    const identity = makeIdentity();
-    const [first] = fragmentPacket(
-      makeLargePacket(FRAG_DATA_SIZE * 2, identity),
-      identity,
-    );
-    const nested = first.payload.slice();
-    nested[12] = PacketType.FRAGMENT;
-    expect(decodeFragmentPayload(nested)).toBeNull();
   });
 });

@@ -1,10 +1,10 @@
-// Fixed vectors for the bitchat v2 wire format: peer ID derivation, the packet
+// Fixed vectors for the v2 wire format: peer ID derivation, the packet
 // frame, signing, packet IDs, the announce TLVs, and the fragment and UUID
 // constants.
 //
-// All of it is a wire contract shared with bitchat, so
-// it is pinned to the literal bytes PROTOCOLS.md gives
-// rather than to whatever the current code produces. A change here is a
+// All of it is a wire contract shared with bitchat, so it is pinned to the
+// literal bytes PROTOCOLS.md gives rather than to whatever the current code
+// produces. A change here is a
 // protocol change and has to be deliberate: the same key must derive the same
 // peer ID on every app and every version, or identities move.
 
@@ -40,7 +40,7 @@ import {
 // PROTOCOLS.md: peerID = hex(SHA-256(noiseStaticPubKey)).slice(0, 16)
 
 // The production derivation, pinned to a known vector: gossip sync and DM
-// addressing key on it, and bitchat derives it identically.
+// addressing key on it.
 describe("peer ID derivation", () => {
   test("is the first 8 bytes of SHA-256 over the Noise key, as hex", () => {
     // SHA-256(0x00 * 32) = 66687aadf862bd776c8fc18b8e9f8e20...
@@ -136,9 +136,9 @@ describe("packet header byte layout (v2)", () => {
   test("bytes[35-98] are signature (64 bytes)", () =>
     expect(buf.slice(35, 99).every((b) => b === 0x5a)).toBe(true));
   // Core is 16 header + 8 senderID + 8 recipientID + 3 payload + 64 sig = 99,
-  // and an ANNOUNCE goes out at exactly that: bitchat pads only Noise frames on
-  // the wire, because an announce's
-  // length reveals nothing its cleartext TLVs do not already publish. The
+  // and an ANNOUNCE goes out at exactly that: only Noise frames are padded on
+  // the wire, because an announce's length reveals nothing its cleartext TLVs
+  // do not already publish. The
   // signing preimage is padded for every type, which is a separate thing and is
   // covered in packet-codec.test.ts.
   test("an announce frame goes out unpadded", () =>
@@ -161,7 +161,6 @@ describe("packet header byte layout (v2)", () => {
 });
 
 // ---- Flag Bit Values ----
-// Must match bitchat's exactly.
 
 describe("flag bit values", () => {
   test("HAS_RECIPIENT = 0x01", () => expect(Flags.HAS_RECIPIENT).toBe(0x01));
@@ -219,8 +218,7 @@ describe("packet encode/decode round-trip", () => {
 });
 
 // ---- Signature Coverage ----
-// Signing matches bitchat toBinaryDataForSigning():
-// encode with ttl=0, isRSR=false, hasSignature=0, then sign the bytes.
+// Signing: encode with ttl=0, isRSR=false, hasSignature=0, then sign the bytes.
 // This lets relay nodes decrement TTL without invalidating the signature.
 
 describe("signature coverage (relay TTL compat)", () => {
@@ -257,7 +255,6 @@ describe("signature coverage (relay TTL compat)", () => {
 });
 
 // ---- PacketID Derivation ----
-// Matches bitchat:
 //   SHA-256(type[1] | senderID[8] | timestamp_u64_BE[8] | payload)[0:16]
 
 describe("packet ID derivation (dedup and gossip sync key)", () => {
@@ -298,8 +295,7 @@ describe("packet ID derivation (dedup and gossip sync key)", () => {
 });
 
 // ---- ANNOUNCE TLV Format ----
-// ANNOUNCE payload uses 1-byte type + 1-byte length TLVs, as bitchat writes
-// them.
+// ANNOUNCE payload uses 1-byte type + 1-byte length TLVs.
 //   0x01 nickname, 0x02 noisePub (32 bytes), 0x03 signingPub (32 bytes)
 
 // Walk TLV payload and return map of type -> value bytes.
@@ -389,7 +385,7 @@ describe("ANNOUNCE TLV encoding", () => {
 
 // ---- Fragment Constants ----
 // PROTOCOLS.md: the FRAME is the budget, and the fragment header is 13 bytes.
-// The chunk is derived from the frame, never the other way round, so a
+// The chunk is derived from the frame, never the other way around, so a
 // payload budget can never let an oversized frame through;
 // fragment-manager.test.ts asserts the encoded frame directly.
 

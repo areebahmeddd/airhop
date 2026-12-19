@@ -145,8 +145,8 @@ describe("board wire", () => {
   });
 });
 
-// The relay's peek, as bitchat does it: the flags TLV
-// alone, with no decode and no signature check.
+// The relay's peek: the flags TLV alone, with no decode and no signature
+// check.
 describe("boardUrgentFlag", () => {
   it("reads the urgent bit from a post's flags", () => {
     const urgent = samplePost({ flags: URGENT }).post;

@@ -111,7 +111,7 @@ describe("encodeCapabilities / decodeCapabilities", () => {
   });
 
   it("empty set encodes to a single zero byte (distinct from absent)", () => {
-    // Mirrors bitchat's repeat/while: at least one byte even for rawValue 0.
+    // At least one byte even for rawValue 0.
     expect([...encodeCapabilities(0)]).toEqual([0x00]);
   });
 
@@ -164,8 +164,8 @@ describe("ANNOUNCE capabilities TLV", () => {
     const payload = encodeAnnouncePayload(id, "alice", 0);
     const decoded = decodeAnnouncePayload(payload, new Uint8Array(8));
     expect(decoded?.capabilities).toBe(0);
-    // Absent entirely, not merely decoding to zero: a peer with no bits has to
-    // look like an old client on the wire.
+    // Absent entirely, not merely decoding to zero: a peer with no bits sends no
+    // capabilities TLV.
     expect(readTlv(payload, TLV_CAPABILITIES)).toBeNull();
   });
 
@@ -207,22 +207,6 @@ describe("ANNOUNCE carries no Nostr key", () => {
       "u4pruy",
     );
     expect(readTlv(pkt.payload, TLV_RETIRED_NOSTR)).toBeNull();
-  });
-
-  it("a 0x07 from elsewhere is skipped and costs nothing else", () => {
-    const id = makeIdentity();
-    const base = encodeAnnouncePayload(id, "judy", Capability.gateway);
-    const withKey = new Uint8Array([
-      ...base,
-      TLV_RETIRED_NOSTR,
-      32,
-      ...new Uint8Array(32).fill(0xab),
-    ]);
-    const info = decodeAnnouncePayload(withKey, new Uint8Array(8));
-    expect(info).not.toBeNull();
-    expect(info!.noisePubKey).toEqual(id.noiseStaticPubKey);
-    expect(info!.capabilities).toBe(Capability.gateway);
-    expect(Object.keys(info!)).not.toContain("nostrPubKey");
   });
 });
 

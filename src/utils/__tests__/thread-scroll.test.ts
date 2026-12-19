@@ -25,7 +25,7 @@ describe("resolveThreadScroll", () => {
     it("still lands when a mid-settle measurement reported the reader off the bottom", () => {
       // Content that grows between the scroll and the throttled scroll event it
       // triggers reads as "not at the bottom" for a moment. Nobody moved, so
-      // the landing must not be abandoned half way.
+      // the landing must not be abandoned halfway.
       expect(
         resolveThreadScroll({
           landing: true,

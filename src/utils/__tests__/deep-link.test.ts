@@ -29,6 +29,11 @@ describe("parseAirhopLink: channels", () => {
     expect(parseAirhopLink("airhop://channel/a%20b")).toBeNull();
     expect(parseAirhopLink(`airhop://channel/${"x".repeat(40)}`)).toBeNull();
   });
+
+  it("rejects a control character in a name", () => {
+    expect(parseAirhopLink("airhop://channel/a%01b")).toBeNull();
+    expect(parseAirhopLink("airhop://channel/a%7Fb")).toBeNull();
+  });
 });
 
 describe("parseAirhopLink: peers", () => {

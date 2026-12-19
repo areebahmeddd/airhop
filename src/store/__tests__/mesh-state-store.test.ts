@@ -54,7 +54,7 @@ describe("computeMeshBanners", () => {
     ["the background-limits advisory", { backgroundLimitsBrand: "Oppo" }],
     ["the reduced-scan note", { powerSaving: true }],
     ["the clock-skew banner", { clockSkewed: true }],
-    ["the WiFi fast-path note", { wifiFastPath: "unavailable" as const }],
+    ["the Wi-Fi fast-path note", { wifiFastPath: "unavailable" as const }],
   ])("suppresses %s while Away", (_name, inputs) => {
     expect(
       computeMeshBanners({
@@ -74,8 +74,8 @@ describe("computeMeshBanners", () => {
   });
 
   // Bluetooth off is only a blocker when it leaves nothing. Said over a working
-  // LAN or WiFi Aware link it is false, and a red banner over a working mesh is
-  // how people learn to ignore the color.
+  // LAN or Wi-Fi Aware link it is false, and a red banner over a working mesh
+  // is how people learn to ignore the color.
   it("softens Bluetooth-off while another local transport carries the mesh", () => {
     for (const inputs of [
       { lanState: "active" as const },
@@ -394,7 +394,7 @@ describe("computeMeshBanners", () => {
     expect(keys).toContain("internet-off");
   });
 
-  it("ranks below the blockers, which are the reason to act", () => {
+  it("ranks the reduced-scan note below the blockers, which are the reason to act", () => {
     const keys = computeMeshBanners({
       ...HEALTHY,
       bleBlocker: "adapter-off",
@@ -450,10 +450,10 @@ describe("clock skew banner", () => {
   });
 });
 
-// The WiFi Aware fast path, which is an accelerator and never a blocker. It gets
-// a note only when the user could act on it, and never a color that suggests
-// something is broken: every message still sends over Bluetooth.
-describe("the WiFi fast-path note", () => {
+// The Wi-Fi Aware fast path, which is an accelerator and never a blocker. It
+// gets a note only when the user could act on it, and never a color that
+// suggests something is broken: every message still sends over Bluetooth.
+describe("the Wi-Fi fast-path note", () => {
   it("says nothing when the fast path is running", () => {
     expect(computeMeshBanners({ ...HEALTHY, wifiFastPath: "active" })).toEqual(
       [],
@@ -478,7 +478,7 @@ describe("the WiFi fast-path note", () => {
     ).toEqual([]);
   });
 
-  it("raises a neutral, actionless note when WiFi is switched off", () => {
+  it("raises a neutral, actionless note when Wi-Fi is switched off", () => {
     const banners = computeMeshBanners({
       ...HEALTHY,
       wifiFastPath: "unavailable",

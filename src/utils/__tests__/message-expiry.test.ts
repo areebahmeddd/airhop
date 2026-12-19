@@ -40,7 +40,7 @@ describe("isMessageExpired", () => {
 
   it("expires a room post a gateway carried, which nothing moves on", () => {
     const carried = msg({
-      channel: "geo:city",
+      channel: "geohash:9q8yy",
       receivedAtMs: 0,
       isMine: true,
       status: "carried",

@@ -2,18 +2,18 @@
 //
 // For the lifecycle tests, and for a simulated phone with no relay fabric.
 // Starting the mesh also builds the Nostr transport, and nostr-tools'
-// SimplePool will happily open real sockets to relay.damus.io and friends from
-// inside CI. That is wrong on four counts: a test must not depend on the
-// internet, the connections outlive the test (Jest force-kills the worker over
-// the open handles), a relay being slow would make an unrelated
-// assertion flake, and on Node 22 and later a refused one kills the worker outright
-// (nostr-tools closes the socket from its error handler, and that WebSocket
-// fires the error again from close, until the stack runs out).
+// SimplePool would open real sockets to public relays from inside CI. That is
+// wrong on four counts: a test must not depend on the internet, the
+// connections outlive the test (Jest force-kills the worker over the open
+// handles), a slow relay would make an unrelated assertion flake, and on Node
+// 22 and later a refused one kills the worker outright (nostr-tools closes the
+// socket from its error handler, and that WebSocket fires the error again from
+// close, until the stack runs out).
 //
 // Swapping the implementation rather than disabling the internet setting keeps
 // the code path honest: buildNostrTransport still runs, the pool is still
-// created, reconnect logic still schedules, and the sockets simply fail to
-// open, which is exactly what a phone with no signal sees.
+// created, reconnect logic still schedules, and the sockets fail to open,
+// which is what a phone with no signal sees.
 
 import { useWebSocketImplementation } from "nostr-tools/pool";
 

@@ -6,7 +6,7 @@
 // be readable by an app it was not compiled with.
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { sha256 } from "@noble/hashes/sha2.js";
-import { bytesToHex } from "@noble/hashes/utils.js";
+import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import {
   computePacketId,
   decodePacket,
@@ -37,20 +37,10 @@ function request(gs: GossipSync, identity: ReturnType<typeof makeIdentity>) {
   return gs.buildFilterPacket(identity, PEER, MESSAGE_ROUND);
 }
 
-function hexToBytes(hex: string): Uint8Array {
-  const out = new Uint8Array(hex.length >> 1);
-  for (let i = 0; i < out.length; i++) {
-    out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
-  }
-  return out;
-}
-
 function makeIdentity() {
   const signingPrivKey = ed25519.utils.randomSecretKey();
   const signingPubKey = ed25519.getPublicKey(signingPrivKey);
-  const peerID = Array.from(signingPubKey.slice(0, 8))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
+  const peerID = bytesToHex(signingPubKey.slice(0, 8));
   return { signingPrivKey, peerID };
 }
 
@@ -168,7 +158,7 @@ describe("GossipSync class", () => {
   });
 
   // The empty filter reads "I hold nothing", so the answer is everything: how
-  // a newcomer collects what it missed, as bitchat asks too.
+  // a newcomer collects what it missed.
   test("an empty store still asks, with the empty filter", () => {
     const gs = new GossipSync();
     const decoded = decodeGossipFilterPayload(request(gs, identity).payload)!;
@@ -223,8 +213,7 @@ describe("GossipSync class", () => {
 });
 
 // The properties in this block are the ones that stop one rejoining peer from
-// turning into a mesh-wide packet storm. Each maps to a rule the other
-// implementations enforce; see the header of gossip-sync.ts.
+// turning into a mesh-wide packet storm. See the header of gossip-sync.ts.
 describe("GossipSync: link-local contract", () => {
   const identity = makeIdentity();
 
@@ -239,11 +228,7 @@ describe("GossipSync: link-local contract", () => {
     gs.track(makePacket(PacketType.ANNOUNCE, 0, new Uint8Array(4)));
     const pkt = request(gs, identity);
     expect(pkt.flags & Flags.HAS_RECIPIENT).toBeTruthy();
-    expect(
-      Array.from(pkt.recipientID)
-        .map((b) => b.toString(16).padStart(2, "0"))
-        .join(""),
-    ).toBe(PEER);
+    expect(bytesToHex(pkt.recipientID)).toBe(PEER);
   });
 
   // Responses must not go back carrying their ORIGINAL ttl (5-7, whatever
@@ -367,6 +352,15 @@ describe("GossipSync: candidate age bounds", () => {
       makePacket(PacketType.CHANNEL_MSG, -10 * 60_000, new Uint8Array([1])),
     );
     expect(gs.handleFilter(emptyFilterPacket())).toHaveLength(0);
+  });
+
+  // Ingress shows and relays a packet up to two minutes ahead, so sync must
+  // keep serving it too, or a fast sender's message is never backfilled.
+  test("a packet inside the ingress skew is still carried", () => {
+    const gs = new GossipSync();
+    gs.track(makePacket(PacketType.CHANNEL_MSG, -90_000, new Uint8Array([1])));
+    gs.prune();
+    expect(gs.handleFilter(emptyFilterPacket())).toHaveLength(1);
   });
 
   test("prune drops expired candidates", () => {
@@ -532,7 +526,7 @@ describe("GossipSync: sinceTimestamp cursor", () => {
 describe("GossipSync: response rate limiting", () => {
   // A response can replay the whole store. A peer that asks in a tight loop is
   // an amplifier pointed at us and at the shared radio, so bound how often one
-  // peer can make us pay for a diff pass. bitchat: 8 per 30s.
+  // peer can make us pay for a diff pass.
   test("one peer gets at most 8 answers in the window", () => {
     const gs = new GossipSync();
     gs.track(makePacket(PacketType.CHANNEL_MSG, 0, new Uint8Array([1])));
@@ -563,8 +557,7 @@ describe("GossipSync: response rate limiting", () => {
     expect(gs.handleFilter(emptyFilterPacket(), "peer-a")).toHaveLength(1);
   });
 
-  // bitchat refuses the same values, and a
-  // request that cannot be read should not cost its sender a slot either.
+  // A request that cannot be read should not cost its sender a slot.
   test("a malformed request spends none of the budget", () => {
     const gs = new GossipSync();
     gs.track(makePacket(PacketType.CHANNEL_MSG, 0, new Uint8Array([1])));
@@ -615,8 +608,8 @@ describe("GossipSync: request decode bounds", () => {
   });
 });
 
-// One store per kind, sized as bitchat sizes its own, so one kind cannot
-// evict another's history, and only what was accepted is kept.
+// One store per kind, so one kind cannot evict another's history, and only
+// what was accepted is kept.
 describe("GossipSync: stores", () => {
   const offered = (gs: GossipSync, type: PacketType): number =>
     gs.handleFilter(emptyFilterPacket()).filter((p) => p.type === type).length;
@@ -636,7 +629,7 @@ describe("GossipSync: stores", () => {
       );
     }
     expect(offered(gs, PacketType.CHANNEL_MSG)).toBe(5);
-    // Group messages keep bitchat's 200, newest first out of the door.
+    // Group messages keep 200, newest first out of the door.
     expect(offered(gs, PacketType.GROUP_MESSAGE)).toBe(200);
   });
 
@@ -797,7 +790,7 @@ describe("GossipSync: a packet in bucket 0", () => {
   });
 });
 
-// bitchat sends one request per due schedule. In one union filter a busy
+// One request per round. In one union filter a busy
 // room's messages push an older board post behind the since-cursor, and it is
 // never offered again.
 describe("GossipSync: one request per round", () => {

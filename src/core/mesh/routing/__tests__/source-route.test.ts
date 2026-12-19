@@ -16,7 +16,7 @@ function bytes(peerIDHex: string): Uint8Array {
   return out;
 }
 
-// Alice -> [route] -> Dave. bitchat's routing extension lists intermediate hops
+// Alice -> [route] -> Dave. The routing extension lists intermediate hops
 // only: the sender and the recipient are never in the route.
 function routed(route: string[], recipient = DAVE, version = 2): Packet {
   return {

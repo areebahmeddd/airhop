@@ -48,7 +48,7 @@ describe("Double Ratchet", () => {
     expect(decode(pt)).toBe("hello");
   });
 
-  test("multiple sequential messages Alice -> Bob", () => {
+  test("decrypts a run of messages from one sender in the order sent", () => {
     const { alice, bob } = makeAliceBob();
     const messages = ["msg0", "msg1", "msg2", "msg3", "msg4"];
 

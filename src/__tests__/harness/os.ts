@@ -109,8 +109,8 @@ export interface DeviceOptions {
   permissionSettleMs?: number;
   // Whether the device has a Bluetooth adapter at all.
   hasBluetooth?: boolean;
-  // Some chipsets have a working central role and no
-  // peripheral one, so they scan and relay but can never be discovered.
+  // Some chipsets have a working central role and no peripheral one, so they
+  // scan and relay but can never be discovered.
   canAdvertise?: boolean;
   // Install-time permissions the manifest declares. Only the ones a
   // foreground service type's prerequisite reads are modeled; the default is
@@ -128,8 +128,8 @@ export interface DeviceOptions {
   // Label used by the shared sink to say which phone a line came from.
   label?: string;
   // Multi-device simulation only. Wraps every native-to-JS callback so the
-  // event router knows whose code is running; see simulation/harness/event-router.ts.
-  // Without it a phone's native events would be delivered to every phone.
+  // event router (simulation/harness/event-router.ts) knows whose code is
+  // running. Without it a phone's native events would reach every phone.
   runAs?: <T>(fn: () => T) => T;
 }
 
@@ -190,8 +190,8 @@ export class DeviceOS {
 
   // There is exactly one clock in this harness: Jest's fake timers. The OS
   // model, the native modules, and the real mesh-service (whose timers are bare
-  // setTimeouts) all schedule onto it, so their
-  // ordering in a scenario is the same ordering they would have on a device.
+  // setTimeouts) all schedule onto it, so their ordering in a scenario is the
+  // same ordering they would have on a device.
   // Running two clocks side by side would let the harness invent an interleave
   // that hardware never produces, which is the one thing a race-condition
   // harness must not do.

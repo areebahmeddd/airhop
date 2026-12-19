@@ -234,8 +234,7 @@ describe("VoicePlayer resource caps", () => {
   });
 });
 
-// The inbound ceilings that stop one talker holding the floor indefinitely,
-// bitchat's limits.
+// The inbound ceilings that stop one talker holding the floor indefinitely.
 describe("VoicePlayer inbound burst caps", () => {
   function makeBackend(): AudioPlaybackBackend {
     return {
@@ -619,7 +618,7 @@ describe("packets after a burst is closed", () => {
 });
 
 // A group burst rides a member's Noise session, never a public VOICE_FRAME.
-// bitchat drops one that arrives broadcast, and so does the player.
+// One that arrives broadcast is dropped.
 describe("group-scoped bursts", () => {
   const groupID = new Uint8Array(16).fill(0x5a);
   const backend: AudioPlaybackBackend = {

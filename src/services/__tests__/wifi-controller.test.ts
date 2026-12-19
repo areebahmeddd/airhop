@@ -1,4 +1,4 @@
-// The WiFi fast path's reconciler, which retries an attach that can succeed
+// The Wi-Fi fast path's reconciler, which retries an attach that can succeed
 // later and stops asking one that never will. A reconciler that gets that
 // permanent/transient split wrong is worse than none.
 //
@@ -72,7 +72,7 @@ describe("a device that can run the fast path", () => {
   });
 });
 
-describe("WiFi switched off when the mesh starts", () => {
+describe("Wi-Fi switched off when the mesh starts", () => {
   test("keeps retrying, and comes up when the radio returns", async () => {
     mockStartWiFi.mockImplementation(() =>
       rejectWith("WIFI_AWARE_UNAVAILABLE"),
@@ -145,7 +145,7 @@ describe("a device with no fast path at all", () => {
     expect(mockStartWiFi).toHaveBeenCalledTimes(1);
 
     // Neither a resume nor the radio appearing may reopen the question: no
-    // chipset grows a WiFi Aware radio, and no phone downgrades its API level.
+    // chipset grows a Wi-Fi Aware radio, and no phone downgrades its API level.
     wifi.refresh();
     wifi.onAvailabilityChanged(true);
     await settle(120_000);
@@ -267,7 +267,7 @@ describe("stopping", () => {
   test("going Away mid-attach releases the session native did open", async () => {
     // The attach is in flight when the user chooses Away. Native completes it
     // regardless, so the handle exists and something has to hand it back;
-    // returning early on the flipped intent would leave a live WiFi Aware
+    // returning early on the flipped intent would leave a live Wi-Fi Aware
     // session over a mesh the user just stopped.
     let finishAttach: () => void = () => undefined;
     mockStartWiFi.mockImplementation(
@@ -375,7 +375,7 @@ describe("reporting the fast path's state", () => {
     expect(seen).toEqual(["active"]);
   });
 
-  test("reports WiFi being off, and only once across a ladder of retries", async () => {
+  test("reports Wi-Fi being off, and only once across a ladder of retries", async () => {
     mockStartWiFi.mockImplementation(() =>
       rejectWith("WIFI_AWARE_UNAVAILABLE"),
     );
@@ -389,9 +389,9 @@ describe("reporting the fast path's state", () => {
     expect(seen).toEqual(["unavailable"]);
   });
 
-  // Switching WiFi off mid-session, which is the banner's real trigger. Native
+  // Switching Wi-Fi off mid-session, which is the banner's real trigger. Native
   // reports the drop, the retry re-reads the radio, and THAT is what names it.
-  test("reports WiFi off once the retry confirms the radio is the reason", async () => {
+  test("reports Wi-Fi off once the retry confirms the radio is the reason", async () => {
     mockStartWiFi.mockResolvedValue(undefined);
     const seen: string[] = [];
     const wifi = new WiFiController((state) => seen.push(state));
@@ -410,9 +410,9 @@ describe("reporting the fast path's state", () => {
   });
 
   // The same `available: false` also arrives when native rebuilds the attach
-  // on a device whose WiFi is on. Calling that "WiFi off" would send the user
+  // on a device whose Wi-Fi is on. Calling that "Wi-Fi off" would send the user
   // to a toggle that is already on.
-  test("does not blame WiFi for a drop that turns out to be a refusal", async () => {
+  test("does not blame Wi-Fi for a drop that turns out to be a refusal", async () => {
     mockStartWiFi.mockResolvedValue(undefined);
     const seen: string[] = [];
     const wifi = new WiFiController((state) => seen.push(state));
@@ -427,10 +427,10 @@ describe("reporting the fast path's state", () => {
     expect(seen).toEqual(["active", "permission"]);
   });
 
-  // "Attach failed for some other reason" is not "WiFi is off". Saying so would
-  // send someone to a toggle that is already on, so it reports no reading,
-  // which from a cold start means saying nothing at all.
-  test("stays silent on an unnameable failure rather than blaming WiFi", async () => {
+  // "Attach failed for some other reason" is not "Wi-Fi is off". Saying so
+  // would send someone to a toggle that is already on, so it reports no
+  // reading, which from a cold start means saying nothing at all.
+  test("stays silent on an unnameable failure rather than blaming Wi-Fi", async () => {
     mockStartWiFi.mockImplementation(() =>
       rejectWith("WIFI_AWARE_ATTACH_FAILED"),
     );
@@ -459,7 +459,7 @@ describe("reporting the fast path's state", () => {
     // Losing the radio clears `started`, so the next pass really re-attaches.
     // The drop itself says nothing (only the re-attach knows why), and what it
     // finds is a failure it cannot name, so the live claim is retracted to "no
-    // reading" rather than upgraded into a WiFi-off banner.
+    // reading" rather than upgraded into a Wi-Fi-off banner.
     wifi.onAvailabilityChanged(false);
     wifi.onAvailabilityChanged(true);
     await settle(60_000);
@@ -483,7 +483,7 @@ describe("reporting the fast path's state", () => {
 
 // The pairing gate, which only iOS arms.
 //
-// Apple's WiFi Aware has no unpaired mode, so an attach with nothing paired
+// Apple's Wi-Fi Aware has no unpaired mode, so an attach with nothing paired
 // stands up a listener and a browser that can never find anybody. The gate is
 // also the only thing that can tear the transport back down when the user
 // removes their last pairing in the Settings app, which is a state change native

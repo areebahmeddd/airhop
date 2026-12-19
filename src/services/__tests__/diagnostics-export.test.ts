@@ -272,7 +272,10 @@ describe("buildDiagnosticsReport", () => {
       "Ingress faults: 3 (last: RangeError, undecoded)",
     );
   });
+});
 
+// The collector that reads the live stores and the platform into a snapshot.
+describe("getDiagnosticsReport", () => {
   it("reports a running Bluetooth mesh as active and a blocker by name", async () => {
     useMeshStateStore.setState({ bleBlocker: "none" });
     expect(await getDiagnosticsReport()).toContain("  Bluetooth: active · ");

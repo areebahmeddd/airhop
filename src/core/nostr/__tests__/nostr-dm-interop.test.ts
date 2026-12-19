@@ -99,11 +99,9 @@ describe("Nostr DM interop round-trip", () => {
   });
 });
 
-// A gift wrap made by bitchat release 733098bb and frozen with its recipient
-// key, copied from bitchat's test fixtures
-// (bitchatTests/Nostr/Fixtures/LegacyPrivateEnvelope733098bb.json and its
-// RecipientKey file) into docs/spec/nostr-dm-vectors-bitchat.json. bitchat
-// still decrypts it, so Airhop must too. Its rumor is plain text, not a
+// A gift wrap made by bitchat and frozen with its recipient key, copied from
+// bitchat's own test fixtures into docs/spec/nostr-dm-vectors-bitchat.json.
+// bitchat still decrypts it, so Airhop must too. Its rumor is plain text, not a
 // bitchat1 envelope, so there is no envelope to decode here.
 describe("a gift wrap bitchat produced", () => {
   const { event, recipientPrivateKey } = vectors.legacyPrivateEnvelope733098bb;

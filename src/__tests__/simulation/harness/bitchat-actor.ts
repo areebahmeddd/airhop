@@ -578,8 +578,8 @@ export class BitchatActor implements RadioNode {
     // It is not dropped from the mesh. bitchat's type switch only logs an
     // unknown type, then schedules a relay like every other packet, and its
     // relay decision sees nothing special in one, so it takes the ordinary
-    // broadcast relay path. Forwarding bytes a node
-    // cannot read is what lets a mesh carry types not every node implements.
+    // broadcast relay path. Forwarding bytes a node cannot read is what lets a
+    // mesh carry types not every node implements.
     const unknownType = !BITCHAT_KNOWN_TYPES.has(packet.type);
     if (unknownType) {
       this.seen.droppedUnknownTypes.set(

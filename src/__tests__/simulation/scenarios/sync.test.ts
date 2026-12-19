@@ -238,9 +238,9 @@ test("SY01 catching up after a partition does not re-flood the mesh", async () =
   // The load-bearing half. Catching up is only correct if it stays local: a
   // node that relays what it was just handed turns one catch-up into a storm.
   // Carol answering dave's own sync request, which may land in this window, is
-  // not a relay: a well-formed answer is IS_RSR at ttl 0 and never forwarded
-  // (SY02). Only ttl 0 is excused, since an answer with a live ttl is the
-  // regression this scenario catches.
+  // not a relay: a well-formed answer is IS_RSR at ttl 0 and never forwarded.
+  // Only ttl 0 is excused, since an answer with a live ttl is the storm this
+  // scenario catches.
   const aliceSenderID = alice.peerID;
   const rebroadcast = carolAir.packets.filter(
     (p) =>
@@ -259,13 +259,13 @@ test("SY01 catching up after a partition does not re-flood the mesh", async () =
   s.assert(true);
 });
 
-test("SY02 sync requests and their answers never leave the link", async () => {
+test("SY02 a phone's own sync requests never leave the link", async () => {
   // REQUEST_SYNC is a question about what the phone on the far end of THIS
   // link is missing. Relaying it asks a node that was never being addressed,
   // and every hop it travels multiplies the answers.
   const s = (scenario = new Scenario({
     id: "SY02",
-    title: "sync traffic is link-local in both directions",
+    title: "every sync request goes out at ttl 0",
     seed: 92,
   }));
   const { radio, devices } = phones(s, ["alice", "bob", "carol"]);
@@ -673,36 +673,8 @@ test("SY07 a fragmented sync reply is let in only when it was asked for", async 
     title: "old packets inside fresh fragments",
     seed: 97,
   }));
-  const { radio, devices } = phones(s, ["alice", "carol", "mallory"]);
-  const [alice, carol, mallory] = devices;
-  radio.setFullMesh();
-  for (const d of devices) d.launch();
-  const channel = "#den";
-  for (const d of devices) d.joinChannel(channel);
-  const met = await waitForCoarse(
-    s.world,
-    () => carol.peers().includes(alice.peerID),
-    45_000,
-  );
-  s.check("carol holds alice's key", met);
-
-  radio.setTopology([["carol", "mallory"]]);
-  await waitForCoarse(
-    s.world,
-    () => radio.isLinked("carol", "mallory"),
-    30_000,
-  );
-
   // Carol's own request to mallory is what opens the window.
-  let asked = false;
-  const stopTap = radio.tapWrites((who, linkID, dataBase64) => {
-    if (who !== carol.id || linkID !== `link:${mallory.id}`) return;
-    const p = decodePacket(base64ToBytes(dataBase64));
-    if (p?.type === PacketType.REQUEST_SYNC) asked = true;
-  });
-  const requested = await waitFor(s.world, () => asked, 40_000);
-  stopTap();
-  s.check("carol asked mallory for a sync", requested);
+  const { radio, alice, carol, mallory, channel } = await askedNeighbor(s);
 
   const staleAt = s.world.wallClock() - 6 * 60_000;
   const replyText = incompressible(s.world, 900);
@@ -746,7 +718,7 @@ test("SY07 a fragmented sync reply is let in only when it was asked for", async 
     !carol.texts(channel).includes(replayText),
   );
 
-  s.expectNone("process health", noCrashes(devices));
+  s.expectNone("process health", noCrashes([alice, carol, mallory]));
   s.assert(true);
 });
 
@@ -944,17 +916,17 @@ function syncRequest(opts: {
   return bytesToBase64(encodePacket(packet));
 }
 
-// Mallory's own periodic sync requests would draw answers indistinguishable
-// from the ones under test, so her gossip round is stopped.
+// Stops a phone's periodic gossip round. Its own sync requests would otherwise
+// draw answers, or open response windows, indistinguishable from the ones under
+// test.
 function silenceSync(device: SimDevice): void {
   (device.mesh as unknown as { gossip: { stop: () => void } }).gossip.stop();
 }
 
 test("SY11 a sync request is answered only when it is the link peer's own", async () => {
   // One request can draw a node's whole store down a link, so it is answered
-  // only when it is what bitchat would answer: link-local, from the peer
-  // bound to the link it came in on, and signed by that peer. A relayed one
-  // asks every node it reaches.
+  // only when it is link-local, from the peer bound to the link it came in
+  // on, and signed by that peer. A relayed one asks every node it reaches.
   const s = (scenario = new Scenario({
     id: "SY11",
     title: "unsigned, relayed, misattributed and misaddressed sync requests",
@@ -1169,8 +1141,8 @@ test("SY13 a sync reply carrying TTL is refused", async () => {
 });
 
 test("SY14 a stale packet at TTL 0 without IS_RSR is refused", async () => {
-  // bitchat refuses a packet at TTL 0 with no flag once it is stale, and so
-  // does Airhop: TTL 0 alone claims nothing.
+  // A packet at TTL 0 with no flag is refused once it is stale: TTL 0 alone
+  // claims nothing.
   const s = (scenario = new Scenario({
     id: "SY14",
     title: "TTL 0 is not a sync reply",
@@ -1404,9 +1376,9 @@ test("SY16 history a newcomer cannot verify is offered once, not every round", a
 });
 
 test("SY17 a phone meeting a holder gets the history within seconds, not on the next tick", async () => {
-  // A request goes a second after a neighbor's first link binds, as on
-  // bitchat. Left to the 15 s tick, which restarts with every launch, a
-  // phone that keeps relaunching would never catch up.
+  // A request goes a second after a neighbor's first link binds. Left to the
+  // 15 s tick, which restarts with every launch, a phone that keeps
+  // relaunching would never catch up.
   const s = (scenario = new Scenario({
     id: "SY17",
     title: "history arrives on meeting",
@@ -1465,8 +1437,8 @@ test("SY17 a phone meeting a holder gets the history within seconds, not on the 
 
 test("SY18 an author that relaunched can serve its own message again", async () => {
   // The sync store lives in memory, so a relaunch empties it. A sync reply
-  // carrying the author's own message is carried again, as on bitchat,
-  // or the author's filter would claim it while it could never serve it.
+  // carrying the author's own message is carried again, or the author's
+  // filter would claim it while it could never serve it.
   const s = (scenario = new Scenario({
     id: "SY18",
     title: "own history after a relaunch",

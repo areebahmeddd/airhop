@@ -92,15 +92,16 @@ describe("markChannelRead", () => {
       preview: "hey",
       timestampMs: 1,
     });
-    useChatStore.getState().addMessage({
-      id: "m1",
-      channel: "#bluetooth",
-      senderID: "x",
-      senderNickname: "sam",
-      text: "hey",
-      timestampMs: 1,
-      isMine: false,
-    });
+    useChatStore.getState().addMessage(
+      makeMessage({
+        id: "m1",
+        channel: "#bluetooth",
+        senderID: "x",
+        senderNickname: "sam",
+        text: "hey",
+        timestampMs: 1,
+      }),
+    );
     expect(useChatStore.getState().unreadCounts["#bluetooth"]).toBe(1);
     expect(useActivityStore.getState().unseenCount()).toBe(1);
 

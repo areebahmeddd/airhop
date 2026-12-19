@@ -1,7 +1,6 @@
-// Wire-format tests for the bitchat-compatible binary codec. These lock in
-// byte-level behavior that must match bitchat: v1 + v2
-// headers, PKCS#7 padding, raw-DEFLATE compression, and signing over the padded
-// encoding.
+// Wire-format tests for the binary codec. These lock in byte-level behavior
+// that must match bitchat: v1 + v2 headers, PKCS#7 padding, raw-DEFLATE
+// compression, and signing over the padded encoding.
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { deflateRaw } from "pako";
 import { optimalBlockSize, pad, signingBlockSize } from "../message-padding";
@@ -28,7 +27,7 @@ function makePacket(overrides: Partial<Packet> = {}): Packet {
     flags: Flags.SIGNED,
     senderID: new Uint8Array([0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88]),
     recipientID: new Uint8Array(8),
-    timestamp: 1_700_000_000_000, // milliseconds, per bitchat
+    timestamp: 1_700_000_000_000, // milliseconds
     signature: new Uint8Array(64),
     payload: new TextEncoder().encode("hello"),
     ...overrides,
@@ -126,7 +125,7 @@ describe("packet-codec", () => {
     });
   });
 
-  describe("compression (raw DEFLATE, bitchat-compatible)", () => {
+  describe("compression (raw DEFLATE)", () => {
     it("compresses a large low-entropy payload and restores it exactly", () => {
       // 500 bytes of repetitive text: >100 threshold, low unique-byte ratio.
       const original = new TextEncoder().encode("ab".repeat(250));
@@ -252,10 +251,9 @@ describe("packet-codec", () => {
     });
   });
 
-  // The wire pads to the next multiple of 256, as bitchat does; the signing
-  // preimage keeps the power-of-two blocks with 16 bytes of headroom. The two
-  // disagree at exactly the sizes below, which is where swapping them would
-  // show.
+  // The wire pads to the next multiple of 256; the signing preimage keeps the
+  // power-of-two blocks with 16 bytes of headroom. The two disagree at exactly
+  // the sizes below, which is where swapping them would show.
   describe("wire padding versus the signing preimage", () => {
     const RECIPIENT = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]);
     // v2 header 16, sender 8, recipient 8.
@@ -336,8 +334,7 @@ describe("packet-codec", () => {
         expect(ed25519.verify(p.signature, preimage, pub)).toBe(true);
         expect(verifyPacket(p, pub)).toBe(true);
 
-        // Two bitchat releases signed the wire-padded encoding instead,
-        // which Airhop does not accept (no workaround for that upstream bug).
+        // A signature over the wire-padded encoding is refused.
         const wirePadded = pad(unsigned, optimalBlockSize(size));
         if (wirePadded.length !== preimage.length) {
           const other = ed25519.sign(wirePadded, priv);
@@ -361,7 +358,7 @@ describe("packet-codec", () => {
     });
   });
 
-  // bitchat signs and verifies over the RE-ENCODED packet, so a re-encode has
+  // Signatures cover the RE-ENCODED packet, so a re-encode has
   // to reproduce the originator's exact bytes. DEFLATE output is not canonical
   // and the two implementations use different encoders (Apple's
   // compression_encode_buffer in bitchat, pako here), so a re-encode must reuse
@@ -396,7 +393,7 @@ describe("packet-codec", () => {
     // implementation, by the signing rule, so a preimage is always built with
     // signingBlockSize. The wire frame follows the per-type policy, and
     // ANNOUNCE, which this fixture builds, is one of the types bitchat does not
-    // pad. Getting these the same way round is the whole point of the fixture.
+    // pad. Getting these the same way around is the whole point of the fixture.
     function buildFrame(
       ttl: number,
       compressedPayload: Uint8Array,
@@ -436,8 +433,8 @@ describe("packet-codec", () => {
       const foreignBytes = deflateRaw(payload, LEGACY_ENCODER);
       const priv = ed25519.utils.randomSecretKey();
       const pub = ed25519.getPublicKey(priv);
-      // Signing preimage: same frame with ttl=0 and no signature (bitchat
-      // toBinaryDataForSigning), always padded whatever the wire form is.
+      // Signing preimage: same frame with ttl=0 and no signature, always
+      // padded whatever the wire form is.
       const preimage = buildFrame(
         0,
         foreignBytes,
@@ -483,11 +480,9 @@ describe("packet-codec", () => {
       expect(Array.from(encodePacket(decoded))).toEqual(Array.from(frame));
     });
 
-    // Decoder tolerance is not optional. bitchat's own padding notes leave
-    // "does the other platform's decoder tolerate trailing bytes" as an open
-    // question, and an implementation that pads a type we do not must still be
-    // readable here, or a peer upgrading its padding policy silently becomes
-    // unreachable rather than noisily incompatible.
+    // Decoder tolerance is not optional: an implementation that pads a type we
+    // do not must still be readable here, or a peer changing its padding
+    // policy silently becomes unreachable rather than noisily incompatible.
     it("decodes and verifies a foreign frame that WAS padded", () => {
       const payload = new TextEncoder().encode(TEXT);
       const foreignBytes = deflateRaw(payload, LEGACY_ENCODER);
@@ -609,7 +604,7 @@ describe("packet-codec", () => {
   });
 
   describe("packet type constants (match bitchat MessageType)", () => {
-    it("core types", () => {
+    it("keeps bitchat's byte for each core type", () => {
       expect(PacketType.ANNOUNCE).toBe(0x01);
       expect(PacketType.CHANNEL_MSG).toBe(0x02);
       expect(PacketType.LEAVE).toBe(0x03);

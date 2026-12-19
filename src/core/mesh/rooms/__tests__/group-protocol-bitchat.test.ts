@@ -117,7 +117,7 @@ interface SwiftStateArgs {
   admins?: Ident[];
   signer?: Ident;
   crew?: boolean;
-  // Extra TLVs appended at the end, as a later bitchat might add.
+  // Extra TLVs appended at the end, as a later client might add.
   trailing?: Uint8Array[];
 }
 

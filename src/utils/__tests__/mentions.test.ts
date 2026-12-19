@@ -117,7 +117,7 @@ describe("mentionsNickname on a message built to be slow", () => {
     expect(longest).toBeLessThan(256);
   });
 
-  it("reads a name followed by a long run of marks as before", () => {
+  it("still matches a name followed by a long run of marks", () => {
     expect(mentionsNickname(`@bob${MARKS}`, "bob")).toBe(true);
     expect(mentionsNickname(`@bo${MARKS}`, "bob")).toBe(false);
   });

@@ -1,4 +1,4 @@
-// Prekey bundle wire format + signing (0x24), byte-compatible with bitchat.
+// Prekey bundle wire format + signing (0x24).
 import { ed25519, x25519 } from "@noble/curves/ed25519.js";
 import {
   decodePrekeyBundle,

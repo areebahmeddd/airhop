@@ -748,8 +748,6 @@ describe("cold start and permissions", () => {
     v.assert();
   });
 
-  // iOS variants of the launch path.
-
   // A Tor start that took the process down leaves its marker. The next launch
   // must neither start Tor again (the crash would replay on every launch) nor
   // quietly go direct (the leak the user turned Tor on to avoid).
@@ -814,6 +812,8 @@ describe("cold start and permissions", () => {
       useMeshStateStore.getState().setTorBootstrap("idle");
     }
   });
+
+  // iOS variants of the launch path.
 
   test("S17 iOS cold launch with a perfectly healthy radio", async () => {
     const os = new DeviceOS({ platform: "ios" });

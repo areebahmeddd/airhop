@@ -24,7 +24,7 @@ describe("SlidingWindowLimiter", () => {
     expect(l.tryAcquire("a", 2_000)).toBe(true);
   });
 
-  test("allows records nothing", () => {
+  test("allows() checks the limit without recording a hit", () => {
     const l = new SlidingWindowLimiter(1, 1000);
     expect(l.allows("a", 0)).toBe(true);
     expect(l.allows("a", 0)).toBe(true);

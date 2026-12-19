@@ -1,6 +1,6 @@
 // The same-platform fast path.
 //
-// ARCHITECTURE.md lists WiFi Aware as an accelerator that the mesh engine is
+// ARCHITECTURE.md lists Wi-Fi Aware as an accelerator that the mesh engine is
 // not supposed to notice: the same packet frames as BLE, one table of links, and
 // it carries what BLE cannot. These scenarios form real links over
 // harness/wifi-fabric.ts rather than taking that on trust.
@@ -75,14 +75,14 @@ const iphone = (id: string, seedByte: number): DeviceSpec => ({
 
 const CHANNEL = "#bluetooth";
 
-test("W-F01 two phones meet over WiFi with no Bluetooth between them", async () => {
+test("W-F01 two phones meet over Wi-Fi with no Bluetooth between them", async () => {
   const s = (scenario = new Scenario({
     id: "W-F01",
     title: "discovery and delivery on the fast path alone",
     seed: 900,
   }));
   // A radio fabric with NO topology between them: both phones have BLE running
-  // and can hear nobody. Anything that happens below happened over WiFi.
+  // and can hear nobody. Anything that happens below happened over Wi-Fi.
   const radio = new RadioFabric(s.world);
   const wifi = new WifiFabric(s.world);
   const a = SimDevice.create(s.world, android("a", 11));
@@ -98,7 +98,7 @@ test("W-F01 two phones meet over WiFi with no Bluetooth between them", async () 
 
   wifi.link("a", "b");
 
-  // mesh-service announces itself the instant a WiFi link comes up, which is
+  // mesh-service announces itself the instant a Wi-Fi link comes up, which is
   // what turns a socket into a discovered peer.
   const met = await waitFor(
     s.world,
@@ -106,7 +106,7 @@ test("W-F01 two phones meet over WiFi with no Bluetooth between them", async () 
     30_000,
   );
   s.check(
-    "each phone discovered the other over WiFi",
+    "each phone discovered the other over Wi-Fi",
     met,
     `a sees ${a.peers().length}, b sees ${b.peers().length}`,
   );
@@ -146,7 +146,7 @@ test("W-F01 two phones meet over WiFi with no Bluetooth between them", async () 
   s.assert(true);
 });
 
-test("W-F02 two paired iPhones meet over WiFi with no Bluetooth between them", async () => {
+test("W-F02 two paired iPhones meet over Wi-Fi with no Bluetooth between them", async () => {
   const s = (scenario = new Scenario({
     id: "W-F02",
     title: "the iOS fast path, end to end",
@@ -177,7 +177,7 @@ test("W-F02 two paired iPhones meet over WiFi with no Bluetooth between them", a
     30_000,
   );
   s.check(
-    "each iPhone discovered the other over WiFi",
+    "each iPhone discovered the other over Wi-Fi",
     met,
     `a sees ${a.peers().length}, b sees ${b.peers().length}`,
   );
@@ -210,7 +210,7 @@ test("W-F02 two paired iPhones meet over WiFi with no Bluetooth between them", a
   s.assert(true);
 });
 
-test("W-F03 after WiFi drops, a relink resumes delivery without a restart", async () => {
+test("W-F03 after Wi-Fi drops, a relink resumes delivery without a restart", async () => {
   const s = (scenario = new Scenario({
     id: "W-F03",
     title: "a lost link comes back without a restart",
@@ -231,7 +231,7 @@ test("W-F03 after WiFi drops, a relink resumes delivery without a restart", asyn
   wifi.link("a", "b");
 
   s.check(
-    "they met over WiFi",
+    "they met over Wi-Fi",
     await waitFor(s.world, () => a.peers().includes(b.peerID), 30_000),
   );
   a.joinChannel(CHANNEL);
@@ -270,7 +270,7 @@ test("W-F03 after WiFi drops, a relink resumes delivery without a restart", asyn
   s.assert(true);
 });
 
-test("W-F04 a photo too big for one BLE frame crosses WiFi in one piece", async () => {
+test("W-F04 a photo too big for one BLE frame crosses Wi-Fi in one piece", async () => {
   const s = (scenario = new Scenario({
     id: "W-F04",
     title: "the reason the fast path exists",
@@ -290,14 +290,14 @@ test("W-F04 a photo too big for one BLE frame crosses WiFi in one piece", async 
   b.launch();
   wifi.link("a", "b");
   s.check(
-    "they met over WiFi",
+    "they met over Wi-Fi",
     await waitFor(s.world, () => a.peers().includes(b.peerID), 30_000),
   );
   a.joinChannel(CHANNEL);
   b.joinChannel(CHANNEL);
 
-  // 64 KiB is around 140 BLE frames at the 467-byte data ceiling, paced 25 to
-  // 30 ms apart: about four seconds of exclusive radio time. Over WiFi it is one
+  // 64 KiB is around 140 BLE frames at the 464-byte data ceiling, paced 25 to
+  // 30 ms apart: about four seconds of exclusive radio time. Over Wi-Fi it is one
   // write. The mesh engine composes it identically either way, which is the
   // property under test.
   // Real JPEG magic bytes. The transfer layer refuses a file whose declared
@@ -405,7 +405,7 @@ test("W-F06 a public message on both radios is still read once", async () => {
   s.assert(true);
 });
 
-test("W-F07 a message crosses a WiFi hop and a Bluetooth hop to get there", async () => {
+test("W-F07 a message crosses a Wi-Fi hop and a Bluetooth hop to get there", async () => {
   const s = (scenario = new Scenario({
     id: "W-F07",
     title: "the mesh engine does not care which radio carried a packet",
@@ -422,7 +422,7 @@ test("W-F07 a message crosses a WiFi hop and a Bluetooth hop to get there", asyn
     wifi.add(d);
   }
   // a and c are nowhere near each other on either radio. The only path is
-  // a --WiFi--> middle --BLE--> c, so the packet has to change transport
+  // a --Wi-Fi--> middle --BLE--> c, so the packet has to change transport
   // mid-flight to arrive. This is the claim ARCHITECTURE.md makes when it says
   // the mesh engine does not care which radio is carrying a message.
   radio.setTopology([["middle", "c"]]);
@@ -443,7 +443,7 @@ test("W-F07 a message crosses a WiFi hop and a Bluetooth hop to get there", asyn
     `a=${a.peers().length} c=${c.peers().length}`,
   );
   // This assertion is the scenario's own control, and it is why no code-level
-  // one is needed. Given a has zero Bluetooth links and c has no WiFi link, a
+  // one is needed. Given a has zero Bluetooth links and c has no Wi-Fi link, a
   // message from a that reaches c cannot have arrived without changing
   // transport somewhere in the middle. The three checks together cannot be
   // satisfied by any single-radio path.
@@ -489,7 +489,7 @@ test("W-F07 a message crosses a WiFi hop and a Bluetooth hop to get there", asyn
   s.assert(true);
 });
 
-test("W-F08 losing WiFi mid-conversation falls back to Bluetooth", async () => {
+test("W-F08 losing Wi-Fi mid-conversation falls back to Bluetooth", async () => {
   const s = (scenario = new Scenario({
     id: "W-F08",
     title: "the fast path going away is not the conversation going away",
@@ -509,7 +509,7 @@ test("W-F08 losing WiFi mid-conversation falls back to Bluetooth", async () => {
   await waitFor(s.world, () => a.peers().includes(b.peerID), 30_000);
 
   // Each device keys the thread by the OTHER party, and the session is
-  // established before WiFi arrives so the failover below is about routing
+  // established before Wi-Fi arrives so the failover below is about routing
   // rather than about a handshake that had not finished.
   const toB = `dm:${b.peerID}`;
   const fromA = `dm:${a.peerID}`;
@@ -528,7 +528,7 @@ test("W-F08 losing WiFi mid-conversation falls back to Bluetooth", async () => {
 
   a.send(toB, "while wifi is up");
   s.check(
-    "a message went over WiFi",
+    "a message went over Wi-Fi",
     await waitFor(
       s.world,
       () => b.texts(fromA).includes("while wifi is up"),
@@ -536,7 +536,7 @@ test("W-F08 losing WiFi mid-conversation falls back to Bluetooth", async () => {
     ),
   );
 
-  // WiFi Aware is the first thing to go when phones drift apart or the OS
+  // Wi-Fi Aware is the first thing to go when phones drift apart or the OS
   // reclaims the radio, and it goes without warning. Bluetooth is still there;
   // the user should never notice more than a change in speed.
   wifi.unlink("a", "b");
@@ -561,9 +561,9 @@ test("W-F08 losing WiFi mid-conversation falls back to Bluetooth", async () => {
 // The scenario that answers "is the fast path actually used", as opposed to
 // "does it work when it is the only thing available".
 //
-// W-F04 proves a photo crosses WiFi with the BLE topology deliberately empty.
+// W-F04 proves a photo crosses Wi-Fi with the BLE topology deliberately empty.
 // That is a real property, but it is not the configuration anybody is ever in:
-// two phones close enough to hold a WiFi link are close enough to be Bluetooth
+// two phones close enough to hold a Wi-Fi link are close enough to be Bluetooth
 // neighbors too, so the shipped case has BOTH radios up and the interesting
 // question is which one the file takes.
 //
@@ -571,7 +571,7 @@ test("W-F08 losing WiFi mid-conversation falls back to Bluetooth", async () => {
 // decorative, and nothing about the app's behavior would say so.
 //
 // Airhop has no size threshold for the transport. What it has instead is the
-// direct-link shortcut: an addressed packet goes to the WiFi link when the
+// direct-link shortcut: an addressed packet goes to the Wi-Fi link when the
 // recipient has been mapped to one, which is the whole reason the mapping
 // exists (ARCHITECTURE.md, "Transport Stack"). If that mapping never
 // populates in practice, or the BLE path wins the race, every attachment
@@ -592,7 +592,7 @@ test("W-F09 with both radios up, a DM attachment still takes the fast path", asy
     radio.add(d);
     wifi.add(d);
   }
-  // Both radios reach: BLE neighbors AND a WiFi link. This is the shipped
+  // Both radios reach: BLE neighbors AND a Wi-Fi link. This is the shipped
   // configuration, and the one no other scenario in this file covers.
   radio.setTopology([["a", "b"]]);
   s.track(a, b);
@@ -652,7 +652,7 @@ test("W-F09 with both radios up, a DM attachment still takes the fast path", asy
   // wifiSpent near zero while bleSpent cleared the file size, and a
   // both-radios flood would show both above it.
   s.check(
-    "WiFi carried the file",
+    "Wi-Fi carried the file",
     wifiSpent > bytes.length,
     `wifi=${wifiSpent} file=${bytes.length}`,
   );

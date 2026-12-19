@@ -330,7 +330,7 @@ test("BL04 couriered mail from a blocked peer still spends its one-time key", as
         localPrekeys: { state: { prekeys: { id: number }[] } | null };
       }
     ).localPrekeys.state?.prekeys.map((p) => p.id);
-  // Live before the handover, so its absence afterwards is the burn and not a
+  // Live before the handover, so its absence afterward is the burn and not a
   // key that was never bob's to spend.
   s.check(
     "it was sealed to one of bob's live one-time keys",
@@ -740,5 +740,87 @@ test("BL09 blocking a peer also blocks the Nostr key a shared group's roster car
   );
 
   s.expectNone("process health", noCrashes([alice, bob]));
+  s.assert(true);
+});
+
+test("BL10 a block made while the mesh was stopped still drops the mail queued for them", async () => {
+  const s = (scenario = new Scenario({
+    id: "BL10",
+    title: "a block during Away holds once the mesh starts again",
+    seed: 820,
+  }));
+  const radio = new RadioFabric(s.world);
+  const relay = new RelayFabric(s.world);
+  const alice = SimDevice.create(
+    s.world,
+    { ...online("alice", 11), internetEnabled: false },
+    relay,
+  );
+  const bob = SimDevice.create(s.world, online("bob", 22), relay);
+  const cast = [alice, bob];
+  for (const d of cast) radio.add(d);
+  s.track(...cast);
+  for (const d of cast) d.launch();
+
+  s.check(
+    "they met on the mesh",
+    await waitForCoarse(
+      s.world,
+      () =>
+        alice.peers().includes(bob.peerID) &&
+        bob.peers().includes(alice.peerID),
+      30_000,
+    ),
+  );
+  // A delivered DM hands bob's Nostr key over inside the session, so alice
+  // has an internet route to bob once she is online.
+  alice.send(`dm:${bob.peerID}`, "hello on the mesh");
+  s.check(
+    "the first DM is delivered on the mesh",
+    await waitForCoarse(
+      s.world,
+      () =>
+        alice
+          .messages(`dm:${bob.peerID}`)
+          .some(
+            (m) => m.text === "hello on the mesh" && m.status === "delivered",
+          ),
+      60_000,
+    ),
+  );
+
+  radio.setIsolated("bob", true);
+  await waitForCoarse(s.world, () => !radio.isLinked("alice", "bob"), 20_000);
+  alice.send(`dm:${bob.peerID}`, "queued before the block");
+  await s.world.advance(5_000);
+  s.check("the second DM waits in the outbox", alice.outboxSize() === 1);
+
+  // Away stops the mesh; the block lands while nothing is subscribed.
+  const mesh = alice.mesh as unknown as {
+    stop: () => void;
+    start: (nickname: string) => void;
+  };
+  mesh.stop();
+  block(alice, bob.peerID);
+  alice.setSetting("internetEnabled", true);
+  mesh.start("alice");
+  alice.foreground();
+  await s.world.advance(30_000);
+
+  s.check(
+    "the blocked peer never receives it",
+    !heardAnywhere(bob, "queued before the block"),
+  );
+  s.check("the outbox holds nothing for them", alice.outboxSize() === 0);
+  const row = alice
+    .messages(`dm:${bob.peerID}`)
+    .find((m) => m.text === "queued before the block");
+  s.check(
+    "and the row says it failed",
+    row?.status === "failed",
+    `status=${String(row?.status)}`,
+  );
+
+  s.expectNone("process health", noCrashes(cast));
   s.assert(true);
 });

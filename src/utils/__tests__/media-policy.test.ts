@@ -1,7 +1,7 @@
-// Media policy: media rides BLE only, so it is offered only where it can
-// actually deliver, and the two apps agree on what a channel can carry. The
-// boundaries are load-bearing
-// (an unencrypted photo must never be offered in a private channel), so pin them.
+// Media rides BLE only, so it is offered only where it can deliver, and the
+// two apps agree on what a channel can carry. The boundaries are load-bearing
+// (an unencrypted photo must never be offered in a private channel), so they
+// are pinned here.
 
 import {
   canSendMedia,
@@ -40,7 +40,7 @@ describe("canSendMedia", () => {
 
 // The grayed attach and mic buttons say this when tapped, so every blocked
 // context has to give its OWN reason. A private channel told "it would never
-// arrive" (the location-channel reason) would be simply wrong, and the named
+// arrive" (the location-channel reason) would be wrong, and the named
 // location channels are `#`-prefixed exactly like a private channel, so that
 // boundary is the one worth pinning.
 describe("mediaBlockedReason", () => {

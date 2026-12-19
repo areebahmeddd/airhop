@@ -1,5 +1,4 @@
-// The live video erasure code, case for case against bitchat's
-// ReedSolomonErasureTests.
+// The live video erasure code, case for case against bitchat's own tests.
 
 import { Prng } from "../../../../__tests__/simulation/harness/prng";
 import {
@@ -75,9 +74,9 @@ describe("Reed-Solomon erasure", () => {
 
 // Every test above checks this code against itself, which a coefficient
 // order differing from bitchat's would pass while repair between the two
-// apps fails after the first loss. These bytes come from bitchat's
-// ReedSolomonErasure.encode, not from this code, so they hold only if both
-// apps build the same Cauchy rows.
+// apps fails after the first loss. These bytes come from bitchat's encoder,
+// not from this code, so they hold only if both apps build the same Cauchy
+// rows.
 describe("parity vector from bitchat", () => {
   const hex = (s: string): Uint8Array =>
     Uint8Array.from(s.split(" ").map((b) => parseInt(b, 16)));

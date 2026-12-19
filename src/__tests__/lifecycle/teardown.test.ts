@@ -63,7 +63,7 @@ describe("teardown, replacement and races", () => {
   test("S21 going Away while a reconcile is mid-flight must not revive the radios", async () => {
     // The controller reads the device before touching a radio, and that read is
     // async. Presence changes are synchronous, so "Away" can land in exactly
-    // that window, and without a re-check afterwards the pass would go on to
+    // that window, and without a re-check afterward the pass would go on to
     // start the radios the user just asked to stop.
     const os = new DeviceOS({
       platform: "android",
@@ -106,7 +106,7 @@ describe("teardown, replacement and races", () => {
     v.assert();
   });
 
-  test("S23 panic wipe: nothing the old identity owned may fire afterwards", async () => {
+  test("S23 panic wipe: nothing the old identity owned may fire afterward", async () => {
     const os = new DeviceOS({
       platform: "android",
       apiLevel: 34,

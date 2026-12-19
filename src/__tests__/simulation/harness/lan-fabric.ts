@@ -12,7 +12,7 @@
 //   2. Linking is a decision. The fabric never opens a link on its own: a
 //      device dials, having been told who to. A wrong cap shows up here as a
 //      wrong socket count.
-//   3. Client isolation exists. Most venue WiFi passes mDNS and drops the TCP,
+//   3. Client isolation exists. Most venue Wi-Fi passes mDNS and drops the TCP,
 //      and nothing in the app can detect it before trying.
 //   4. mDNS filtering exists too. Ships, hotels and conferences drop the
 //      multicast and still pass the TCP, so only a dial at an address handed
@@ -169,7 +169,7 @@ export class LanFabric {
     this.world.say("LAN_LEFT", `${deviceID} left the network`);
   }
 
-  // Make a network behave the way most guest WiFi does: mDNS crosses, TCP does
+  // Make a network behave the way most guest Wi-Fi does: mDNS crosses, TCP does
   // not. Cannot be detected before dialing, which is the point.
   setClientIsolation(network: string, isolated: boolean): void {
     if (isolated) this.isolated.add(network);
