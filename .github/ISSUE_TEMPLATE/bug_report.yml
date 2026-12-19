@@ -72,8 +72,8 @@ body:
     id: peer
     attributes:
       label: Other device
-      description: What the second device runs, if one is involved.
-      placeholder: bitchat 2.2.0
+      description: The second device's app, version and phone, if any.
+      placeholder: bitchat (version) on iPhone 15
 
   - type: textarea
     id: extra
