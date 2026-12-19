@@ -136,14 +136,14 @@ Notes on the numbers:
 
 Timing intervals:
 
-| Behavior                   | Interval                     | Why                                                                 |
-| -------------------------- | ---------------------------- | ------------------------------------------------------------------- |
-| Presence broadcast         | On a new link, then 15-30 s  | Silent with nobody linked, so a lone phone spends nothing on it     |
-| Gossip sync                | 1 s on a new link, then 15 s | Lets a peer returning from out of range catch up on missed messages |
-| Direct peer timeout        | 45 s                         | Handles unreported link drops beyond broadcast                      |
-| Mesh peer timeout          | 60 s                         | Relayed peers get longer, since multi-hop packets arrive late       |
-| Geohash presence heartbeat | 40-80 s                      | Randomized so a fixed interval cannot fingerprint the sender        |
-| Geohash participant window | 5 min                        | Covers several heartbeats, so a missed round does not drop the peer |
+| Behavior                   | Interval                       | Why                                                                 |
+| -------------------------- | ------------------------------ | ------------------------------------------------------------------- |
+| Presence broadcast         | On a new link, then 15 to 30 s | Silent with nobody linked, so a lone phone spends nothing on it     |
+| Gossip sync                | 1 s on a new link, then 15 s   | Lets a peer returning from out of range catch up on missed messages |
+| Direct peer timeout        | 45 s                           | Handles unreported link drops beyond broadcast                      |
+| Mesh peer timeout          | 60 s                           | Relayed peers get longer, since multi-hop packets arrive late       |
+| Geohash presence heartbeat | 40 to 80 s                     | Randomized so a fixed interval cannot fingerprint the sender        |
+| Geohash participant window | 5 min                          | Covers several heartbeats, so a missed round does not drop the peer |
 
 ## How Airhop Compares
 

@@ -128,7 +128,7 @@ What exists, grouped by the milestone that opened each area; later work in an ar
 - [x] Completeness enforced by `tsc`: every locale is a `Record<TranslationKey, string>` derived from the English catalog, so a partial locale does not compile and there is no runtime fallback
 - [x] Every user-facing string in the catalog, zero hardcoded, enforced in CI
 - [x] A catalog for every shipped language, the same set the landing site serves
-- [x] Locale store, in-app picker, and device language negotiation through `Intl`
+- [x] Locale store, in-app picker, and device language negotiation through `expo-localization`
 - [x] CLDR plurals for every locale, checked against Node's ICU for every integer 0 to 2000
 - [x] Right to left for Arabic, Persian and Urdu: `textAlignEnd`, mirrored chevrons and logical properties app-wide, with the radar exempt as a polar plot of physical space
 - [x] Layout direction pinned at startup, and a direction change applied on the next launch rather than by restarting the process

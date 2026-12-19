@@ -425,7 +425,7 @@ Carried in ANNOUNCE TLV `0x05` and `0x21` TLV `0x01`, minimal little-endian.
 | 25  | locationPin          | Proven only, never announced (bitchat never sets it, so it would mark the phone). Reads a location pin (`0x50`)         |
 | 26  | doubleRatchet        | Proven only, never announced. Gates `0x54` to `0x57` and the timer TLVs; the mark of an Airhop peer                     |
 
-**Bit 1 (`wifiBulk`) stays clear.** bitchat sets it by default and offers private media from 16 KiB to any peer advertising it (`0x24`), waiting up to 2.5 s for an accept before falling back to BLE. Airhop leaves it unset until it answers `0x24`, or every file a bitchat phone sends it would wait out that timeout.
+**Bit 1 (`wifiBulk`) stays clear.** bitchat sets it by default and offers private media from 16 KiB to any peer advertising it (`0x24`), waiting up to 2.5 s for an accept before falling back to BLE. Airhop does not answer that offer and leaves the bit unset, or every file a bitchat phone sends it would wait out that timeout.
 
 bitchat allocates upward from bit 0, so Airhop-only bits start at 24, as Airhop's packet types start at `0x50`.
 
@@ -473,7 +473,7 @@ Truncation to the budget counts **UTF-8 bytes and drops whole code points**. Cou
 
 ### 3.6 Some types are verified before they are relayed
 
-Every other packet type is relayed first and checked afterwards. That is the right default: a relay carries traffic for peers whose signing keys it has never seen, and demanding a key before forwarding would break multi-hop delivery for exactly the strangers the mesh exists to reach.
+Every other packet type is relayed first and checked afterward. That is the right default: a relay carries traffic for peers whose signing keys it has never seen, and demanding a key before forwarding would break multi-hop delivery for exactly the strangers the mesh exists to reach.
 
 The types below are the exception: each is handled before a relay is scheduled, and relayed only if its handler accepted it. Each costs nothing to forge under any peer ID in earshot, and forwarding one already refused spends the room's airtime and carries the attack onward to any node that checks less strictly; a whole file arriving over Wi-Fi or LAN would be cut into thousands of Bluetooth fragments.
 

@@ -44,10 +44,11 @@ export const FAQ_SECTIONS: FaqSection[] = [
         q: "Can I run it on a computer?",
         a: (
           <>
-            On Linux and Raspberry Pi, with <TextLink href={CLI_URL}>airhop-cli</TextLink>: a mesh
-            node with a terminal chat screen and scriptable commands. It joins the same mesh as the
-            phones nearby, relays and carries offline mail for them, and reaches people off the mesh
-            over Nostr. It is a node with its own identity, not a copy of your phone.
+            Yes, on Linux and Raspberry Pi, with <TextLink href={CLI_URL}>airhop-cli</TextLink>: a
+            mesh node with a terminal chat screen and scriptable commands. It joins the same mesh as
+            the phones nearby, relays and carries offline mail for them, and reaches people off the
+            mesh over Nostr. It has its own identity rather than a copy of your phone&apos;s. macOS
+            and Windows are coming soon.
           </>
         ),
       },

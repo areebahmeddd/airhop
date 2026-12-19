@@ -91,9 +91,9 @@ A terminal node relays, carries courier mail and bridges to Nostr where phones a
 - [x] Airhop's mesh running in Node.js
 - [x] A daemon, with a terminal chat screen and commands
 - [x] Public mesh, location channels, encrypted DMs, relaying and courier mail
-- [x] Installs from npm and as a single file
+- [x] Installs as a Debian package, a single file or from npm
 
-**Milestone:** A Raspberry Pi running Airhop CLI relays BLE packets between two mobile nodes.
+**Milestone:** A Raspberry Pi running airhop-cli relays BLE packets between two mobile nodes.
 
 ##### Smartwatch Companions
 
@@ -191,7 +191,7 @@ Airhop cannot be recommended for high-risk use until someone outside the project
 - [ ] Full UI/UX audit against established messaging conventions (Signal, WhatsApp, Telegram interaction patterns)
 - [ ] Redesign on the existing design system: typography scale, spacing, color tokens, light and dark
 - [ ] Screen reader support and dynamic text sizing across every screen
-- [ ] Performance profiling on the oldest supported hardware (2 GiB RAM Android, iPhone 8), with animations that degrade gracefully
+- [ ] Performance profiling on the oldest supported hardware (2 GiB RAM Android, iPhone XS), with animations that degrade gracefully
 
 ##### Transparency and Public Knowledge
 
