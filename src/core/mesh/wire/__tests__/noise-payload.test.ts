@@ -57,6 +57,13 @@ describe("noise-payload", () => {
       expect(decodePrivateMessagePacket(enc)!.content).toBe("日本語 café");
     });
 
+    it("refuses an empty messageID both ways, as bitchat does", () => {
+      expect(encodePrivateMessagePacket("", "hi")).toBeNull();
+      expect(
+        decodePrivateMessagePacket(new Uint8Array([0x00, 0, 0x01, 1, 0x68])),
+      ).toBeNull();
+    });
+
     it("returns null for a malformed TLV buffer", () => {
       expect(
         decodePrivateMessagePacket(new Uint8Array([0x00, 5, 1, 2])),

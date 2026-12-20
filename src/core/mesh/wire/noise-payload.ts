@@ -122,8 +122,9 @@ function utf8(s: string): Uint8Array {
 }
 
 // Encode a PrivateMessagePacket: [0x00,len,messageID][0x01,len,content], then
-// an Airhop peer's disappearing timer (dm-timer.ts). Returns null when either
-// field exceeds its single-byte length; see PRIVATE_MESSAGE_MAX_CONTENT_BYTES.
+// an Airhop peer's disappearing timer (dm-timer.ts). Returns null for an empty
+// messageID, which bitchat refuses, or when either field exceeds its
+// single-byte length; see PRIVATE_MESSAGE_MAX_CONTENT_BYTES.
 // `extended` lets content past that go as 0x02 instead, which only the Nostr
 // envelope asks for, and only for a remote media marker.
 export function encodePrivateMessagePacket(
@@ -137,7 +138,7 @@ export function encodePrivateMessagePacket(
   const limit = extended
     ? EXTENDED_CONTENT_MAX_BYTES
     : PRIVATE_MESSAGE_MAX_CONTENT_BYTES;
-  if (id.length > 255 || c.length > limit) return null;
+  if (id.length === 0 || id.length > 255 || c.length > limit) return null;
   const long = c.length > PRIVATE_MESSAGE_MAX_CONTENT_BYTES;
   const extra = timer === undefined ? [] : encodeDmTimer(timer);
   const out = new Uint8Array(
@@ -184,9 +185,10 @@ export function decodePrivateMessagePacket(
     if (off + len > data.length) return null;
     const value = data.slice(off, off + len);
     off += len;
-    // A second ID or body is refused rather than letting the last one win.
+    // A second ID or body is refused rather than letting the last one win, and
+    // so is an empty ID, which would key receipts and dedup on nothing.
     if (type === TLV_MESSAGE_ID) {
-      if (messageID !== null) return null;
+      if (messageID !== null || len === 0) return null;
       messageID = dec.decode(value);
     } else if (type === TLV_CONTENT || type === TLV_EXTENDED_CONTENT) {
       if (content !== null) return null;

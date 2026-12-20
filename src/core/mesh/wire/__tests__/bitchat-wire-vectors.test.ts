@@ -67,6 +67,8 @@ const ALL = fixture.cases as unknown as VectorCase<unknown, unknown>[];
 
 // Cases whose input Airhop's API cannot express, keyed `kind/name`.
 const SKIPPED = new Set([
+  // An empty message ID, which bitchat refuses to encode since this dump.
+  "private_message_tlv/pm_encode__0",
   // Airhop never writes TLV 0x04: the list hands any listener the adjacency graph.
   "announce_tlv/announce_1_bob",
   "announce_tlv/announce_6_erin",

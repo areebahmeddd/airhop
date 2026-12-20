@@ -744,7 +744,7 @@ PrivateMessagePacket = 0x00 || len(messageID) || messageID
 
 `0x01` is `NoisePayloadType.privateMessage`. Both TLV lengths are 1 byte, so **messageID and content are each capped at 255 bytes** (UTF-8 bytes, not characters) in Airhop and bitchat, and both return nothing rather than truncating. A message too long to encode has no courier representation anywhere and stays in the sender's outbox instead.
 
-bitchat also defines extended content, `0x02 || len16(content) || content` with a big-endian 2-byte length of at most 16,000 bytes. It sends that only in a Nostr DM, and only for a `[bitchat-media:v1:...]` marker past 255 bytes. Airhop sends it under the same two conditions, decodes it on every path, and refuses a second message ID or content field.
+bitchat also defines extended content, `0x02 || len16(content) || content` with a big-endian 2-byte length of at most 16,000 bytes. It sends that only in a Nostr DM, and only for a `[bitchat-media:v1:...]` marker past 255 bytes. Airhop sends it under the same two conditions, decodes it on every path, and refuses a second message ID or content field. Both clients refuse an empty message ID.
 
 The message ID is what makes the rest work. Spray-and-wait puts several copies on the mesh by design, and the sender seals afresh on each later pass, so no envelope-derived identity can collapse them. The recipient dedupes on the sender's ID, and because it has one to name, it can acknowledge the message and later mark it read.
 
