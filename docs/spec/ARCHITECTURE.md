@@ -1144,7 +1144,7 @@ The native layer exposes an identical TypeScript interface on both platforms, so
 
 Gradle builds `android/` into an `.aab` and Xcode builds `ios/` into an `.ipa`, and the stores treat the result as a fully native app.
 
-Android is automated end to end. `ci.yml` builds a full R8-minified release on every change, so a broken keep rule or a dependency that stops being 16 KiB aligned fails a pull request rather than a tagged release. `release.yml` builds the APK and AAB unsigned in one job, with no secrets, and signs them in a second job that checks out nothing and runs only the SDK's build tools, refusing any signer but the release certificate pinned in the workflow.
+Android is automated end to end. `ci.yml` builds a full R8-minified release on every change, so a broken keep rule or a dependency that stops being 16 KiB aligned fails a pull request rather than a tagged release. `release.yml` builds the APK and AAB unsigned in one job, with no secrets, and signs them in a second job that checks out nothing and runs only the SDK's build tools, refusing any signer but the release certificate pinned in the workflow. The GitHub release stays a draft until the signed APK, the SBOM and the source manifest are on it, so a failed build never publishes an empty release.
 
 iOS is automated up to review submission. `ci.yml` compiles an unsigned Release build on a macOS runner, so native and release-only breakage fails the same pull request Android does. The `ios-release` job in `release.yml` signs with the distribution certificate, uploads to TestFlight through fastlane and pushes the listing; submitting for review is done by hand.
 

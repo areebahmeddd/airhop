@@ -153,6 +153,8 @@ jobs:
           name: ${{ steps.title.outputs.name }}
           body_path: RELEASE_NOTES.md
           prerelease: ${{ steps.resolve.outputs.prerelease }}
+          # Published by the publish job once every asset is on it.
+          draft: true
 
   # Runs npm and Gradle, and so thousands of packages' code, which is why it
   # gets no secret and no write token. The key lives only in android-sign.
@@ -336,6 +338,7 @@ jobs:
             dist/airhop.apk
             dist/airhop.apk.intoto.jsonl
           overwrite_files: false
+          draft: true
 
       # Attest the uploaded AAB before Play re-signs it.
       - name: Attest AAB build provenance
@@ -515,6 +518,7 @@ jobs:
           tag_name: ${{ needs.release.outputs.tag }}
           files: airhop.spdx.json
           overwrite_files: false
+          draft: true
 
   source-manifest:
     name: Publish Source Manifest
@@ -555,3 +559,26 @@ jobs:
           tag_name: ${{ needs.release.outputs.tag }}
           files: airhop-${{ needs.release.outputs.tag }}-sources.sha256
           overwrite_files: false
+          draft: true
+
+  # The release stays a draft until its assets are on it, so a failed build
+  # never leaves a public release, or a "latest", without its APK. TestFlight
+  # is not waited on: the GitHub release carries nothing from it.
+  publish:
+    name: Publish release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: [release, android-sign, sbom, source-manifest]
+    permissions:
+      contents: write
+
+    steps:
+      - name: Publish the draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.release.outputs.tag }}
+          PRERELEASE: ${{ needs.release.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          if [ "$PRERELEASE" = "true" ]; then latest="--latest=false"; else latest="--latest"; fi
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false "$latest"
