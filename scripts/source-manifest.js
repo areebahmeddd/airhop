@@ -85,7 +85,7 @@ function main() {
     const hash = createHash("sha256")
       .update(fs.readFileSync(file))
       .digest("hex");
-    // Two spaces is the binary-mode separator sha256sum expects.
+    // sha256sum's own line format: hash, two spaces, path.
     lines.push(`${hash}  ${file}`);
   }
 

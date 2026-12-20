@@ -74,9 +74,8 @@ jest.mock("@platform/clipboard", () => ({
   clearClipboard: jest.fn().mockResolvedValue(true),
 }));
 
-// Provide a full in-memory MMKV implementation so Zustand's persist middleware
-// (which calls getString/set/remove) works correctly, while still exposing a
-// shared clearAll spy so tests can assert on it.
+// A full in-memory MMKV, so Zustand's persist middleware (getString, set,
+// remove) runs, with one shared clearAll spy to assert on.
 jest.mock("react-native-mmkv", () => {
   const clearAll = jest.fn();
   const opened: string[] = [];

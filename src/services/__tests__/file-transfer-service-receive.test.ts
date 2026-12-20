@@ -244,6 +244,23 @@ describe("receiving a file", () => {
     });
   }
 
+  // A service that reports each private media receipt it would send back.
+  function receiver(): { service: FileTransferService; ack: jest.Mock } {
+    const ack = jest.fn();
+    const service = new FileTransferService(
+      IDENTITY,
+      jest.fn().mockResolvedValue(true),
+      jest.fn().mockResolvedValue(true),
+      (peerID) => peerID,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      ack,
+    );
+    return { service, ack };
+  }
+
   beforeEach(() => {
     jest.useRealTimers();
     globalThis.__cache.clear();
@@ -374,22 +391,6 @@ describe("receiving a file", () => {
       return tlv;
     }
 
-    function receiver(): { service: FileTransferService; ack: jest.Mock } {
-      const ack = jest.fn();
-      const service = new FileTransferService(
-        IDENTITY,
-        jest.fn().mockResolvedValue(true),
-        jest.fn().mockResolvedValue(true),
-        (peerID) => peerID,
-        undefined,
-        undefined,
-        undefined,
-        undefined,
-        ack,
-      );
-      return { service, ack };
-    }
-
     it("keys the row by the stable ID and acknowledges it", async () => {
       const { service, ack } = receiver();
       service.onSealedFile(SENDER, stablePhoto());
@@ -429,8 +430,8 @@ describe("receiving a file", () => {
   });
 
   // bitchat gives video no stable ID, so two Airhop phones derive their own
-  // for the UUID names Airhop writes. bitchat's own 8-hex clip names must stay
-  // on the legacy path: deduplicating on 32 bits would drop a distinct clip.
+  // for the UUID names Airhop writes. bitchat's own 8-hex clip names keep a
+  // per-arrival ID: deduplicating on 32 bits would drop a distinct clip.
   describe("a sealed video under Airhop's stable-ID name", () => {
     const SENDER = "1122334455667788";
     // An ISO BMFF file type box, which is all the MIME check reads.
@@ -446,22 +447,6 @@ describe("receiving a file", () => {
       });
       if (tlv === null) throw new Error("no TLV");
       return tlv;
-    }
-
-    function receiver(): { service: FileTransferService; ack: jest.Mock } {
-      const ack = jest.fn();
-      const service = new FileTransferService(
-        IDENTITY,
-        jest.fn().mockResolvedValue(true),
-        jest.fn().mockResolvedValue(true),
-        (peerID) => peerID,
-        undefined,
-        undefined,
-        undefined,
-        undefined,
-        ack,
-      );
-      return { service, ack };
     }
 
     it.each([
@@ -484,7 +469,7 @@ describe("receiving a file", () => {
       },
     );
 
-    it("leaves bitchat's 8-hex clip on the legacy path, unacknowledged", async () => {
+    it("gives bitchat's 8-hex clip a per-arrival ID, unacknowledged", async () => {
       const { service, ack } = receiver();
       service.onSealedFile(SENDER, sealedVideo("clip_1a2b3c4d.mp4"));
       await settle();

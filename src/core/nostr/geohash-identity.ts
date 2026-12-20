@@ -6,14 +6,14 @@
 // history to their durable identity, and correlate the block/city/region cells
 // they post in as one person. A fresh key per geohash breaks those links.
 //
-// Derivation matches bitchat's (NostrIdentityBridge):
+// Derivation:
 //
 //   privkey = HMAC-SHA256(seed, utf8(geohash) || u32_be(i))
 //
 // trying i = 0, 1, 2... until the result is a valid secp256k1 scalar. Nothing on
 // the wire depends on the derivation, only that each geohash gets its own
-// unlinkable key, so bitchat and Airhop interoperate without sharing seeds
-// (they couldn't anyway; the seed never leaves the device).
+// unlinkable key, so clients interoperate without sharing seeds (they couldn't
+// anyway; the seed never leaves the device).
 //
 // The seed here is derived from the existing Ed25519 signing key rather than
 // stored separately. It is a one-way HMAC, so the seed cannot be walked back to
@@ -63,9 +63,9 @@ export function deriveGeohashIdentity(
   for (let i = 0; i < 10; i++) {
     const input = new Uint8Array(label.length + 4);
     input.set(label, 0);
-    // Big-endian counter, as bitchat uses. It only matters if i > 0, which
-    // essentially never happens: a random 32-byte HMAC is a valid scalar with
-    // overwhelming probability.
+    // Big-endian counter. It only matters if i > 0, which essentially never
+    // happens: a random 32-byte HMAC is a valid scalar with overwhelming
+    // probability.
     new DataView(input.buffer).setUint32(label.length, i, false);
 
     const candidate = hmac(sha256, seed, input);
@@ -74,16 +74,16 @@ export function deriveGeohashIdentity(
     }
   }
 
-  // Fallback mirrors bitchat: hash seed || label and use that.
+  // Fallback: hash seed || label and use that.
   const fallback = sha256(new Uint8Array([...seed, ...label]));
   return { privKey: fallback, pubKeyHex: getPublicKey(fallback) };
 }
 
-// Display name convention shared with bitchat: the self-asserted nickname is
-// suffixed with the last 4 hex chars of the pubkey, so two people who pick the
-// same nickname in a public channel remain distinguishable. Nicknames here are
-// untrusted decoration; the pubkey is the identity. Normalized as an announced
-// name is, so a bidi override cannot reorder the suffix that tells them apart.
+// Display name convention: the self-asserted nickname is suffixed with the last
+// 4 hex chars of the pubkey, so two people who pick the same nickname in a
+// public channel remain distinguishable. Nicknames here are untrusted
+// decoration; the pubkey is the identity. Normalized as an announced name is,
+// so a bidi override cannot reorder the suffix that tells them apart.
 export function geohashDisplayName(
   pubkeyHex: string,
   nickname?: string,

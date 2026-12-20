@@ -2,7 +2,7 @@
 //
 // A DM and a caption are wire fields measured in UTF-8 bytes, which
 // `TextInput`'s `maxLength` cannot count; see `@utils/utf8-budget`. A public
-// room's limit is the spam filter's: bitchat hides any public message over its
+// room's limit is the spam filter's: receivers hide any public message over its
 // per-minute character budget, so a longer one is never seen.
 
 import { MAX_CAPTION_BYTES } from "@core/mesh/wire/file-packet";
@@ -27,7 +27,7 @@ export function clampCaption(text: string, channel: string): string {
   );
 }
 
-// Characters, counted as code points the way bitchat counts them.
+// Characters, counted as code points the way the spam filter counts them.
 export const PUBLIC_MESSAGE_MAX_CHARS = CHARACTER_BUCKET.capacity;
 
 export function clampPublicText(text: string): string {

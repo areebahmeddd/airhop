@@ -205,8 +205,8 @@ async fn negotiate(stream: &mut TcpStream) -> io::Result<Request> {
             stream.read_exact(&mut len).await?;
             let mut name = vec![0u8; len[0] as usize];
             stream.read_exact(&mut name).await?;
-            // Hostnames are ASCII on the wire. Anything else is a malformed
-            // request rather than something to guess at.
+            // Hostnames are ASCII on the wire, so bytes that are not even
+            // UTF-8 are a malformed request rather than something to guess at.
             String::from_utf8(name)
                 .map_err(|_| io::Error::new(io::ErrorKind::InvalidData, "hostname is not UTF-8"))?
         }

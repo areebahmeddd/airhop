@@ -19,6 +19,9 @@ jest.mock("../wallet-service", () => ({
     }
   },
   quoteSend: jest.fn(),
+  // As with no mint in reach: the quote stands as priced.
+  exactSendQuote: jest.fn((quote: unknown) => Promise.resolve(quote)),
+  mintNetworkBlock: jest.fn(() => null),
   prepareSend: jest.fn(),
   findNutzapTarget: jest.fn(),
   lockProofsForNutzap: jest.fn(),
@@ -42,10 +45,12 @@ import { useContactsStore } from "@store/contacts-store";
 import { getMeshService } from "../mesh-service";
 import { describePayResult, payPerson } from "../payment-router";
 import {
+  exactSendQuote,
   failNutzapDelivery,
   failSend,
   findNutzapTarget,
   lockProofsForNutzap,
+  mintNetworkBlock,
   prepareSend,
   publishLockedNutzap,
   quoteSend,
@@ -468,6 +473,8 @@ describe("payPerson asks before money moves", () => {
 
   it("puts the stale fee note in the overpay question when that is the one asked", async () => {
     useMesh({ directLink: true, route: "sent" });
+    // No mint to swap at, so the overpay warning is the confirm.
+    jest.mocked(mintNetworkBlock).mockReturnValueOnce("internet-off");
     mockedQuote.mockResolvedValueOnce({
       mintUrl: MINT,
       unit: "sat",
@@ -486,6 +493,31 @@ describe("payPerson asks before money moves", () => {
     expect(stripIsolates(asked[0]?.message ?? "")).toMatch(
       /last checked 1 day ago/,
     );
+  });
+
+  it("asks before an inexact amount reaches the mint for a swap", async () => {
+    useMesh({ directLink: true, route: "sent" });
+    answer = "cancel";
+    mockedQuote.mockResolvedValueOnce({
+      mintUrl: MINT,
+      unit: "sat",
+      amount: 500,
+      spend: 512,
+      fee: 0,
+      exact: false,
+      proofs: [],
+      unverified: false,
+    });
+
+    const result = await payPerson({
+      peerID: PEER,
+      amount: 500,
+      recipientName: "Ana",
+    });
+
+    expect(result).toBeNull();
+    expect(asked).toHaveLength(1);
+    expect(exactSendQuote).not.toHaveBeenCalled();
   });
 
   it("spends nothing when the user says no", async () => {
@@ -601,7 +633,7 @@ describe("a token too large for the queue", () => {
     });
   });
 
-  // bitchat sends its own tokens this way, and could not take ours whole.
+  // bitchat could not take a token with its proofs whole.
   it("sends a bitchat peer the coins without their DLEQ proofs", async () => {
     const compact = "cashuBcompact";
     mockedPrepare.mockResolvedValue({

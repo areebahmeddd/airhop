@@ -62,9 +62,9 @@ const BURST_ALLOWANCE_SECONDS = 3;
 const QUIET_MS = 4_000;
 // A stream that shows no picture in this long is let go, with its empty
 // recording and its MAX_STREAMS slot. A late joiner gets a picture at the next
-// keyframe, two seconds at most, so this is generous. It is not shut out
-// (bitchat never lets one go): a sender sending sound only has no keyframe to
-// offer, and its next packet opens the stream again.
+// keyframe, two seconds at most, so this is generous. It is not shut out: a
+// sender sending sound only has no keyframe to offer, and its next packet opens
+// the stream again.
 const PICTURE_DEADLINE_MS = 10_000;
 const CLOSE_AFTER_SILENCE_MS = 90_000;
 // Fine enough for 24 fps; the clock below is what keeps frames even.
@@ -124,7 +124,8 @@ export interface LiveVideoReceiverDeps {
   // Live voice owns the speaker while anyone is talking.
   playAudio: (streamKey: string, frames: Uint8Array[]) => void;
   stopAudio: (streamKey: string) => void;
-  // A stream opened or closed; `streamCount` has the new number.
+  // A stream opened, closed, went quiet or resumed; `streamCount` and
+  // `liveCount` have the new numbers.
   onStreamsChanged?: () => void;
   // Monotonic milliseconds.
   now?: () => number;
@@ -254,6 +255,13 @@ export class LiveVideoReceiver {
   // Streams being received, a picture yet or not.
   get streamCount(): number {
     return this.streams.size;
+  }
+
+  // Streams with packets arriving, not quiet ones waiting to resume.
+  get liveCount(): number {
+    let live = 0;
+    for (const stream of this.streams.values()) if (!stream.quiet) live++;
+    return live;
   }
 
   // ---- Sound ----
@@ -496,6 +504,7 @@ export class LiveVideoReceiver {
   private setQuiet(stream: Stream, quiet: boolean): void {
     stream.quiet = quiet;
     this.updateRow(stream);
+    this.deps.onStreamsChanged?.();
   }
 
   private record(stream: Stream, unit: Unit): void {
@@ -532,6 +541,12 @@ export class LiveVideoReceiver {
       }
     }
     if (sound.length > 0) this.deps.playAudio(stream.key, sound);
+    // Left the thread with the sound on: release the speaker, which would
+    // otherwise sit open waiting for frames and keep other apps ducked. The
+    // choice stays, so coming back resumes the sound.
+    else if (!watching && this.audibleRow === stream.rowID) {
+      this.deps.stopAudio(stream.key);
+    }
   }
 
   private cancel(stream: Stream): void {

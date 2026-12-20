@@ -318,8 +318,8 @@ test("MI03 live voice from a clock running ahead is heard; too far ahead or too 
 });
 
 test("MI04 a burst silenced for a note stays quiet to its end, and the next one plays", async () => {
-  // bitchat stops a burst when a note starts: one sound at a time, and the
-  // listener chose the note.
+  // A note starting stops a burst: one sound at a time, and the listener
+  // chose the note.
   const s = (scenario = new Scenario({
     id: "MI04",
     title: "live voice silenced by the listener",
@@ -364,7 +364,7 @@ test("MI04 a burst silenced for a note stays quiet to its end, and the next one 
 test("MI05 a DM waiting on a handshake is not spent like a failed send", async () => {
   // Under a handshake nothing carrying the words has left the phone. Charged as
   // an attempt, a peer in range whose handshake never answers would see the
-  // message fail within minutes; bitchat keeps it, bounded by the outbox's
+  // message fail within minutes. It is kept instead, bounded by the outbox's
   // week.
   const s = (scenario = new Scenario({
     id: "MI05",
@@ -460,9 +460,9 @@ test("MI06 a relay node's announce marks it as equipment until one without the m
 
 test("MI07 a neighbor that goes quiet on a held link is still reached over the radio", async () => {
   // A phone in the background announces once a minute or less, far past any
-  // announce window. Its link is up, so as in bitchat it is reachable: still on
-  // the radar, and a DM to it still takes the session rather than waiting for
-  // its next announce.
+  // announce window. Its link is up, so it is reachable: still on the radar,
+  // and a DM to it still takes the session rather than waiting for its next
+  // announce.
   const s = (scenario = new Scenario({
     id: "MI07",
     title: "quiet neighbor on a held link",

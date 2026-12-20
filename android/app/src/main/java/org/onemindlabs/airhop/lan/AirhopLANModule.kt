@@ -1,7 +1,7 @@
 // The LAN transport: mDNS discovery over ordinary TCP.
 //
 // The only transport that reaches an iPhone from an Android phone over
-// something other than Bluetooth. WiFi Aware cannot, because Apple demands a
+// something other than Bluetooth. Wi-Fi Aware cannot, because Apple demands a
 // paired data path Android has no way to complete. This is plain IP, so it does
 // not care which phone anyone owns.
 //
@@ -71,10 +71,10 @@ private const val TAG = "AirhopLANModule"
 // this is mDNS over an ordinary one.
 private const val SERVICE_TYPE = "_airhop-lan-v1._tcp"
 
-// Interface names that can carry local peers: WiFi joined or served, ethernet,
-// USB tethering (rndis, usb, and ncm from Android 11). Cellular (rmnet, ccmni)
-// is absent because nobody else is on it. Android identifies its own access
-// point the same way, by name (config_tether_wifi_regexs).
+// Interface names that can carry local peers: Wi-Fi joined or served, ethernet,
+// USB tethering (rndis, usb, ncm). Cellular (rmnet, ccmni) is absent because
+// nobody else is on it. Android identifies its own access point the same way,
+// by name (config_tether_wifi_regexs).
 private val LOCAL_IFACE_PREFIXES =
     arrayOf("wlan", "softap", "ap", "swlan", "eth", "rndis", "usb", "ncm")
 
@@ -88,7 +88,7 @@ private const val EVT_MOVE_CONNECTED = "AirhopLAN.moveConnected"
 private const val EVT_MOVE_DATA = "AirhopLAN.moveData"
 private const val EVT_MOVE_CLOSED = "AirhopLAN.moveClosed"
 
-// Liveness, the same numbers as the WiFi module: a zero-length heartbeat every
+// Liveness, the same numbers as the Wi-Fi module: a zero-length heartbeat every
 // 8 s against FrameReader's read deadline, so a peer that walked off the network
 // without a FIN is closed in about thirty seconds. LAN outranks Bluetooth for a
 // peer held on both, so a dead one would take every DM until noticed.
@@ -168,7 +168,6 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
 
     // Resolved per call, never cached: a service not yet ready when the module
     // is constructed would otherwise latch null for the life of the process.
-    // Same reasoning as AirhopWiFiModule.awareManager().
     private fun nsdManager(): NsdManager? =
         try {
             reactContext.applicationContext.getSystemService(NsdManager::class.java)
@@ -273,7 +272,7 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
     // The Wi-Fi and ethernet networks joined now, as the callback reports them.
     private val localNetworks = ConcurrentHashMap.newKeySet<Network>()
 
-    // Multicast is dropped by WiFi power save unless something holds this lock,
+    // Multicast is dropped by Wi-Fi power save unless something holds this lock,
     // which is why the app can find peers while the screen is on and silently
     // stops the moment it is off. Held for as long as the transport runs.
     private var multicastLock: WifiManager.MulticastLock? = null
@@ -283,14 +282,14 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
     // callback, and only the second is a reason to restart.
     private val sessionGeneration = AtomicInteger(0)
 
-    // Resolves run one at a time below API 34.
+    // Resolves run one at a time.
     //
     // NsdManager.resolveService is documented as one outstanding resolve per
     // manager, and issuing a second while the first is in flight fails both with
     // FAILURE_ALREADY_ACTIVE. mDNS answers arrive as a burst, one per device, so
-    // this is the ordinary case rather than a race. API 34 added
+    // this is the ordinary case rather than a race. API 34 deprecated it for
     // registerServiceInfoCallback, which has no such limit, but the floor here
-    // is lower than that.
+    // is lower than that and one path serves every version.
     private val resolveQueue = ArrayDeque<NsdServiceInfo>()
     private var resolving = false
     // The name in flight, so a repeat sighting of it is not queued behind itself.
@@ -487,7 +486,7 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
     // listener and the browser are dead while this module still believes it is
     // running, so every later start resolves instantly having done nothing.
     //
-    // Two watchers: NetworkCallback for a WiFi or ethernet network joining or
+    // Two watchers: NetworkCallback for a Wi-Fi or ethernet network joining or
     // leaving, TETHER_STATE_CHANGED for a hotspot. A served network gets no
     // Network object, so the callback alone would miss that case.
     private fun registerNetworkWatchers() {
@@ -933,7 +932,8 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
             }
             return
         }
-        // A transfer's own protocol writes first, as on iOS.
+        // A mesh link stays silent until the far end speaks (see `heard`); a
+        // transfer sends heartbeats from the start, as on iOS.
         if (!link.move && !link.heard) return
         ioExecutor.execute {
             try {

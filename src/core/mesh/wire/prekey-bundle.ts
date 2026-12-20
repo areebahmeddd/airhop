@@ -1,14 +1,13 @@
 // One-time prekey bundles (MessageType 0x24).
 //
-// Byte-identical to bitchat's. A bundle publishes a batch of one-time
-// Curve25519 public prekeys bound to the owner's Noise static key by an
-// Ed25519 signature over domain-prefixed canonical bytes. Anyone holding the
-// owner's announce-verified signing key can verify a bundle offline, which is
-// what lets a bundle travel while its owner is away; Airhop floods its own to
-// each new link and does not carry them in gossip sync (PROTOCOLS.md section
-// 5.2). Senders seal courier mail to one of these prekeys (one-way Noise X)
-// instead of the owner's long-lived static key, restoring forward secrecy for
-// asynchronous first contact.
+// A bundle publishes a batch of one-time Curve25519 public prekeys bound to
+// the owner's Noise static key by an Ed25519 signature over domain-prefixed
+// canonical bytes. Anyone holding the owner's announce-verified signing key
+// can verify a bundle offline, which is what lets a bundle travel while its
+// owner is away; Airhop floods its own to each new link and does not carry
+// them in gossip sync (PROTOCOLS.md section 5.2). Senders seal courier mail to
+// one of these prekeys (one-way Noise X) instead of the owner's long-lived
+// static key, restoring forward secrecy for asynchronous first contact.
 //
 // TLV layout (type u8, length u16 big-endian, value):
 //   0x01 noiseStaticPublicKey (32B)
@@ -74,7 +73,7 @@ function paddedKey(key: Uint8Array): Uint8Array {
 
 // Canonical bytes covered by the Ed25519 signature: domain context, owner key,
 // prekey count, each (id, key) pair, and the generation time. Encoders and
-// verifiers must derive these identically (as bitchat derives them).
+// verifiers must derive these identically.
 export function prekeyBundleSignableBytes(
   fields: Omit<PrekeyBundle, "signature">,
 ): Uint8Array {

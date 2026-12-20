@@ -5,6 +5,7 @@
 
 import { useActivityStore } from "../activity-store";
 import { useChatStore } from "../chat-store";
+import { useOutboxStore } from "../outbox-store";
 import { makeMessage, state } from "./chat-store-test-helpers";
 
 beforeEach(() => {
@@ -200,4 +201,36 @@ describe("activity entries of a cleared or left conversation", () => {
       ]);
     },
   );
+});
+
+describe("unsent messages", () => {
+  function queue(id: string, channel: string, text = "hello"): void {
+    useOutboxStore.getState().enqueue({
+      id,
+      recipientPeerID: "aabbccdd00112233",
+      channel,
+      text,
+      createdAtMs: 1_700_000_000_000,
+    });
+    state().addMessage(makeMessage({ id, channel, text, isMine: true }));
+  }
+
+  beforeEach(() => {
+    useOutboxStore.getState().clearAll();
+  });
+
+  it.each([
+    ["clearing", (c: string) => state().clearChannelMessages(c)],
+    ["leaving", (c: string) => state().removeChannel(c)],
+  ])("go with the conversation on %s it", (_, end) => {
+    queue("gone", "dm:aabbccdd00112233");
+    // Money the wallet's Pending still tracks, reclaimed only from there.
+    queue("token", "dm:aabbccdd00112233", `cashuB${"a".repeat(60)}`);
+    queue("kept", "dm:1122334455667788");
+    end("dm:aabbccdd00112233");
+    expect(useOutboxStore.getState().pending.map((p) => p.id)).toEqual([
+      "token",
+      "kept",
+    ]);
+  });
 });

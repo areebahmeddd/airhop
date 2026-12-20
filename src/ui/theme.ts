@@ -6,9 +6,7 @@
 // Rule: if a color does not communicate information, it should not exist.
 
 import { useSettingsStore, type ThemePreference } from "@store/settings-store";
-import { useMemo } from "react";
-import { useColorScheme, type ColorSchemeName } from "react-native";
-import { MONO_FONTS } from "./fonts";
+import { Platform, useColorScheme, type ColorSchemeName } from "react-native";
 
 export const Colors = {
   // ---- Backgrounds ----
@@ -308,16 +306,11 @@ export const FontWeight = {
   bold: "700" as const,
 };
 
-// Monospace family for keys, geohashes, IDs, and wallet amounts: the system
-// monospace by default, or the bundled JetBrains Mono (loaded in app.tsx). If
-// that font ever fails to load, the platform substitutes its own monospace, so
-// text never disappears.
+// The system monospace, for keys, geohashes, IDs and wallet amounts. iOS has
+// no "monospace" family and would fall back to the proportional system face:
+// "ui-monospace" asks it for SF Mono.
 export const FontFamily = {
-  // Resolved live from the user's Appearance choice through MONO_FONTS. Read at
-  // style-build time; useThemeColors below recomputes styles when it changes.
-  get mono(): string {
-    return MONO_FONTS[useSettingsStore.getState().monoFont].family;
-  },
+  mono: Platform.OS === "ios" ? "ui-monospace" : "monospace",
 };
 
 export const Radius = {
@@ -497,21 +490,14 @@ function resolveTheme(
     : preference;
 }
 
-// The palette for the active mode. Re-renders when the preference, the OS
-// scheme, or the mono-font choice changes.
+// The palette for the active mode. Re-renders when the preference or the OS
+// scheme changes.
 export function useThemeColors(): Record<keyof typeof Colors, string> {
   const preference = useSettingsStore((s) => s.theme);
-  // Part of the identity on purpose: it does not change the palette, but a fresh
-  // object forces every memoized style to recompute and re-read FontFamily.mono,
-  // so a font change applies live like a theme switch.
-  const monoFont = useSettingsStore((s) => s.monoFont);
   const systemScheme = useColorScheme();
-  const base =
-    resolveTheme(preference, systemScheme) === "dark" ? DarkColors : Colors;
-  return useMemo(() => {
-    void monoFont;
-    return { ...base };
-  }, [base, monoFont]);
+  return resolveTheme(preference, systemScheme) === "dark"
+    ? DarkColors
+    : Colors;
 }
 
 // Same resolution as useThemeColors(), but returns just "light" | "dark",

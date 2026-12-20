@@ -31,9 +31,11 @@ let current: Theme = readStored() ?? "dark";
 function paint(theme: Theme) {
   document.documentElement.dataset.theme = theme;
 
-  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((tag) => {
-    tag.content = THEME_COLOR[theme];
-  });
+  document
+    .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+    .forEach((tag) => {
+      tag.content = THEME_COLOR[theme];
+    });
 }
 
 function publish(theme: Theme) {

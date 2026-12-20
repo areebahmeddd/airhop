@@ -7,13 +7,11 @@
 // share one public chat. Mesh-only peers (no internet) reach the rendezvous
 // through a nearby bridge peer via toBridge/fromBridge carriers.
 //
-// The design is bitchat's (rendezvous events, the loop caches, per-role rate
-// limits, a jittered downlink) but keeps the dedup simple: both the radio copy
-// and the bridged copy key the timeline row on the same content-derived stable
-// ID, so duplicates collapse in either arrival order without alias-removal
-// bookkeeping. The radio copy still wins the row: the chat store replaces a
-// bridged row when the signed radio copy arrives, since the hint the bridged
-// row is keyed on is unsigned.
+// Dedup stays simple: both the radio copy and the bridged copy key the timeline
+// row on the same content-derived stable ID, so duplicates collapse in either
+// arrival order without alias-removal bookkeeping. The radio copy still wins
+// the row: the chat store replaces a bridged row when the signed radio copy
+// arrives, since the hint the bridged row is keyed on is unsigned.
 //
 // Two halves, with different consent:
 //   - Receiving fromBridge carriers over the radio is passive and leaks
@@ -93,13 +91,13 @@ export const MAX_PENDING_DOWNLINKS = 30;
 // Holdoff before a downlink goes out. Every online bridger on an island hears
 // the same relay event at about the same moment, so sending at once means each
 // of them puts it on the radio. The spread lets the first carrier's broadcast
-// reach the others, which then stand down (bitchat uses 0.2 to 1.5 s).
+// reach the others, which then stand down.
 export const DOWNLINK_HOLDOFF_MIN_MS = 200;
 export const DOWNLINK_HOLDOFF_MAX_MS = 1_500;
 // Uplink deposits accepted per depositor per rolling minute.
 export const UPLINK_EVENTS_PER_MINUTE_PER_DEPOSITOR = 10;
 // Deposits held while no relay is live, bounded in total and per depositor so
-// one peer cannot fill the bag. bitchat's limits.
+// one peer cannot fill the bag.
 export const MAX_QUEUED_UPLINKS = 20;
 export const MAX_QUEUED_UPLINKS_PER_DEPOSITOR = 5;
 // Accepted rendezvous events per rolling minute, in total and per signer.
@@ -116,8 +114,7 @@ const PRESENCE_MIN_INTERVAL_MS = 30_000;
 // Maintenance tick while bridging: presence, participant pruning, and a cell
 // re-resolve that recovers a launch which raced the location permission.
 const PRESENCE_INTERVAL_MS = 4 * 60 * 1000;
-// Event and radio-copy IDs each loop-prevention set remembers, as in
-// bitchat.
+// Event and radio-copy IDs each loop-prevention set remembers.
 export const ID_SET_CAP = 512;
 // Prefix that separates the rendezvous identity from the location-channel
 // identity for the same cell. Without it the bridge would sign with the user's
@@ -238,9 +235,8 @@ export class BridgeService {
   private presenceTimer: ReturnType<typeof setTimeout> | null = null;
   private lastPresenceAtMs = 0;
   // The heartbeat names a precision-6 cell, finer than location presence ever
-  // goes, so it is sent only while on screen, as geohash presence is and as
-  // bitchat is by being suspended. Carrying deposits and downlinks needs
-  // no heartbeat and goes on in the background.
+  // goes, so it is sent only while on screen, as geohash presence is. Carrying
+  // deposits and downlinks needs no heartbeat and goes on in the background.
   private foreground = true;
 
   constructor(
@@ -682,7 +678,7 @@ export class BridgeService {
     if (typeof event.id !== "string") return;
 
     // The Schnorr check is the expensive part, so each direction runs its
-    // cheap gates first, in bitchat's order.
+    // cheap gates first.
     if (carrier.direction === CarrierDirection.TO_BRIDGE) {
       this.handleUplinkDeposit(carrier, event, fromPeerID);
     } else {
@@ -747,10 +743,9 @@ export class BridgeService {
     }
   }
 
-  // A deposit no relay took goes back in the bag, as bitchat's relay
-  // manager queues a send for a relay that is not connected, including across
-  // a relay-pool rebuild. Not once the bag was dropped since: that is the user
-  // withdrawing it.
+  // A deposit no relay took goes back in the bag, including across a relay-pool
+  // rebuild. Not once the bag was dropped since: that is the user withdrawing
+  // it.
   private publishUplink(item: QueuedUplink): void {
     const client = this.client;
     if (client === null) return;

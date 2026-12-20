@@ -216,6 +216,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "{name} छाड्ने? तपाईंले यसका सन्देश पाउन छाड्नुहुनेछ, र यसको इतिहास यो यन्त्रबाट हट्नेछ।",
   "chat.channels.more_options": "{name} का थप विकल्प",
+  "chat.channels.row_hint": "थप विकल्पका लागि दुई पटक थिचेर समाउनुहोस्",
   "chat.channels.teleported_tag": "{level}  ·  टाढाबाट",
 
   // ---- Chats: direct message list ----
@@ -228,16 +229,12 @@ export const strings: Strings = {
     "यसले कुराकानी तपाईंको सूचीबाट हटाउँछ र यसका सन्देश मेटाउँछ। सम्पर्क रहन्छ, र उनीहरूको नयाँ सन्देशले नयाँ च्याट सुरु गर्छ।",
   "chat.dm.in_range": "दायरामा",
   "chat.dm.row_hint": "थप विकल्पका लागि दुई पटक थिचेर समाउनुहोस्",
-  "chat.channels.row_hint": "थप विकल्पका लागि दुई पटक थिचेर समाउनुहोस्",
-  "chat.draft_preview": "मस्यौदा: {draft}",
   "chat.dm.none": "कुनै सिधा सन्देश छैन",
   "chat.dm.none_desc": "गुप्तीकृत सिधा सन्देश सुरु गर्न मेश ट्याबमा गएर कुनै पियर थिच्नुहोस्।",
   "chat.dm.contact_info": "सम्पर्कको जानकारी",
   "chat.group.info": "समूहको जानकारी",
   "chat.dm.pin": "च्याट टाँस्नुहोस्",
   "chat.dm.unpin": "च्याटको टाँस हटाउनुहोस्",
-  "chat.pin_limit": "बढीमा {max} वटा च्याट टाँस्न सकिन्छ",
-  "chat.pin_limit_body": "ठाउँ बनाउन एउटा अनपिन गर्नुहोस्।",
   "chat.dm.mute": "च्याट मौन गर्नुहोस्",
   "chat.dm.unmute": "च्याटको मौनता हटाउनुहोस्",
   "chat.dm.clear_body": "{name} सँगका सबै सन्देश मेटाउने? यो फिर्ता गर्न सकिँदैन।",
@@ -259,6 +256,7 @@ export const strings: Strings = {
   "chat.more": "थप",
   "chat.no_messages": "अझै कुनै सन्देश छैन",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "मस्यौदा: {draft}",
   "chat.presence.nearby_none": "नजिकै कोही छैन",
   "chat.presence.active_none": "कोही सक्रिय छैन",
   "chat.you": "तपाईं",
@@ -266,6 +264,8 @@ export const strings: Strings = {
   "chat.a11y.group": "समूह {name}",
   "chat.a11y.muted": "मौन",
   "chat.a11y.pinned": "टाँसिएको",
+  "chat.pin_limit": "बढीमा {max} वटा च्याट टाँस्न सकिन्छ",
+  "chat.pin_limit_body": "ठाउँ बनाउन एउटा अनपिन गर्नुहोस्।",
 
   // ---- Chats: start something new ----
   "chat.new.title": "केही नयाँ सुरु गर्नुहोस्",
@@ -497,7 +497,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "पछिल्लो सन्देशमा जानुहोस्",
   "chat.thread.nostr_key": "Nostr सार्वजनिक कुञ्जी",
   "chat.thread.in_range": "दायरामा",
-  "chat.voice.not_recorded": "आवाज टिपोट रेकर्ड भएन",
   "chat.thread.message": "सन्देश",
   "chat.thread.message_placeholder": "सन्देश…",
   "chat.thread.length_full": "सन्देश भरियो",
@@ -586,9 +585,14 @@ export const strings: Strings = {
   "chat.info.sending": "पठाउँदै…",
   "chat.info.failed": "पठाउन सकिएन",
   "chat.info.courier": "एक साथीले बोके",
+  "chat.info.courier_desc": "सकेसम्म पुर्‍याउन मेशलाई सुम्पिएको",
   "chat.info.sent": "पठाइयो",
   "chat.info.queued": "पठाउने पर्खाइमा",
+  "chat.info.queued_desc": "उनीहरूसम्म बाटो नभेटिएसम्म यही फोनमा राखिएको",
   "chat.info.waiting": "पर्खँदै…",
+  "chat.info.reclaimed": "फिर्ता लिइयो",
+  "chat.info.reclaimed_desc":
+    "तपाईंले यो भुक्तानी आफ्नो वालेटमा फिर्ता लिनुभयो, त्यसैले यो पुर्‍याइने छैन",
   "chat.action.info": "सन्देशको जानकारी",
   "chat.action.save_photos": "तस्बिरमा सुरक्षित गर्नुहोस्",
   "chat.action.save_copy": "एक प्रति सुरक्षित गर्नुहोस्",
@@ -631,48 +635,6 @@ export const strings: Strings = {
   "chat.attach.live": "लाइभ जानुहोस्",
   "chat.attach.live_desc": "आफ्नो क्यामेरा नजिकका मानिसहरूलाई स्ट्रिम गर्नुहोस्",
   "chat.attach.title": "जोड्नुहोस्",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "स्थान बाँडियो",
-  "chat.location.received_summary": "आफ्नो स्थान बाँडे",
-  "chat.location.title": "स्थान",
-  "chat.location.away": "{distance} {direction} तिर",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "नक्सामा खोल्नुहोस्",
-  "chat.location.no_forward": "स्थान फरवार्ड गरिँदैन",
-  "chat.location.no_forward_body":
-    "स्थान एक जनालाई मात्र पठाइन्छ। अरू कसैसँग होस् भन्ने चाहनुहुन्छ भने बरु आफ्नो बाँड्नुहोस्।",
-  "chat.location.no_fix": "यो कति टाढा छ हेर्न स्थानको अनुमति दिनुहोस्",
-  "chat.location.send_title": "आफ्नो स्थान पठाउनुहोस्",
-  "chat.location.send_body":
-    "{name} ले एउटा बिन्दु देख्नेछन्: तपाईं अहिले कहाँ हुनुहुन्छ। यो अद्यावधिक भइरहँदैन।",
-  "chat.location.send": "स्थान पठाउनुहोस्",
-  "chat.location.finding": "तपाईंको स्थान खोज्दै…",
-  "chat.location.no_location": "तपाईंको स्थान लिन सकिएन",
-  "chat.location.no_location_body":
-    "स्थान पहुँचलाई अनुमति दिनुहोस् र स्थान सेवा खुला छ भन्ने पक्का गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।",
-  "chat.location.not_delivered": "तपाईंको स्थान पठाउन सकिएन",
-  "chat.location.not_delivered_body":
-    "स्थान ताजा हुँदा मात्र पठाउन लायक हुन्छ, त्यसैले यो पछिका लागि लाइनमा राखिँदैन। {name} सम्म पुग्न सकिने भएपछि फेरि प्रयास गर्नुहोस्।",
-  "chat.location.direction.n": "उत्तर",
-  "chat.location.direction.ne": "उत्तरपूर्व",
-  "chat.location.direction.e": "पूर्व",
-  "chat.location.direction.se": "दक्षिणपूर्व",
-  "chat.location.direction.s": "दक्षिण",
-  "chat.location.direction.sw": "दक्षिणपश्चिम",
-  "chat.location.direction.w": "पश्चिम",
-  "chat.location.direction.nw": "उत्तरपश्चिम",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "घण्टी पठाइयो",
-  "chat.ring.received_summary": "तपाईंलाई घण्टी बजायो",
-  "chat.ring.alert.title": "{sender} तपाईंलाई घण्टी बजाउँदै हुनुहुन्छ",
-  "chat.ring.alert.body": "आफ्ना सन्देशहरू जाँच गर्नुहोस्",
-  "chat.ring.alert.open": "खोल्नुहोस्",
-  "chat.ring.alert.snooze": "1 घण्टाका लागि स्थगन गर्नुहोस्",
-  "chat.ring.sent_snoozed": "घण्टी पठाइयो · पछि सारिएको",
-  "chat.ring.sent_too_soon": "घण्टी पठाइयो · धेरै चाँडो",
-  "chat.ring.sent_not_allowed": "घण्टी पठाइयो · अनुमति छैन",
   "chat.attach.send_anyway": "जे भए पनि पठाउनुहोस्",
   "chat.attach.bitchat_unopenable": "उनीहरूले यो खोल्न नसक्न सक्छन्",
   "chat.attach.bitchat_unopenable_body":
@@ -749,6 +711,48 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "स्थान च्यानल मानिससम्म इन्टरनेटबाट पुग्छ, र तस्बिर, फाइल र आवाज टिपोट ब्लुटुथबाट यात्रा गर्छन्, त्यसैले ती कहिल्यै पुग्ने थिएनन्।",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "स्थान बाँडियो",
+  "chat.location.received_summary": "आफ्नो स्थान बाँडे",
+  "chat.location.title": "स्थान",
+  "chat.location.away": "{distance} {direction} तिर",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "नक्सामा खोल्नुहोस्",
+  "chat.location.no_forward": "स्थान फरवार्ड गरिँदैन",
+  "chat.location.no_forward_body":
+    "स्थान एक जनालाई मात्र पठाइन्छ। अरू कसैसँग होस् भन्ने चाहनुहुन्छ भने बरु आफ्नो बाँड्नुहोस्।",
+  "chat.location.no_fix": "यो कति टाढा छ हेर्न स्थानको अनुमति दिनुहोस्",
+  "chat.location.send_title": "आफ्नो स्थान पठाउनुहोस्",
+  "chat.location.send_body":
+    "{name} ले एउटा बिन्दु देख्नेछन्: तपाईं अहिले कहाँ हुनुहुन्छ। यो अद्यावधिक भइरहँदैन।",
+  "chat.location.send": "स्थान पठाउनुहोस्",
+  "chat.location.finding": "तपाईंको स्थान खोज्दै…",
+  "chat.location.no_location": "तपाईंको स्थान लिन सकिएन",
+  "chat.location.no_location_body":
+    "स्थान पहुँचलाई अनुमति दिनुहोस् र स्थान सेवा खुला छ भन्ने पक्का गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।",
+  "chat.location.not_delivered": "तपाईंको स्थान पठाउन सकिएन",
+  "chat.location.not_delivered_body":
+    "स्थान ताजा हुँदा मात्र पठाउन लायक हुन्छ, त्यसैले यो पछिका लागि लाइनमा राखिँदैन। {name} सम्म पुग्न सकिने भएपछि फेरि प्रयास गर्नुहोस्।",
+  "chat.location.direction.n": "उत्तर",
+  "chat.location.direction.ne": "उत्तरपूर्व",
+  "chat.location.direction.e": "पूर्व",
+  "chat.location.direction.se": "दक्षिणपूर्व",
+  "chat.location.direction.s": "दक्षिण",
+  "chat.location.direction.sw": "दक्षिणपश्चिम",
+  "chat.location.direction.w": "पश्चिम",
+  "chat.location.direction.nw": "उत्तरपश्चिम",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "घण्टी पठाइयो",
+  "chat.ring.received_summary": "तपाईंलाई घण्टी बजायो",
+  "chat.ring.alert.title": "{sender} तपाईंलाई घण्टी बजाउँदै हुनुहुन्छ",
+  "chat.ring.alert.body": "आफ्ना सन्देशहरू जाँच गर्नुहोस्",
+  "chat.ring.alert.open": "खोल्नुहोस्",
+  "chat.ring.alert.snooze": "1 घण्टाका लागि स्थगन गर्नुहोस्",
+  "chat.ring.sent_snoozed": "घण्टी पठाइयो · पछि सारिएको",
+  "chat.ring.sent_too_soon": "घण्टी पठाइयो · धेरै चाँडो",
+  "chat.ring.sent_not_allowed": "घण्टी पठाइयो · अनुमति छैन",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "यहाँ आवाज टिपोट उपलब्ध छैनन्",
   "chat.voice.hold_live": "प्रत्यक्ष बोल्न थिचिराख्नुहोस्",
@@ -760,6 +764,7 @@ export const strings: Strings = {
   "chat.voice.limit_reached": "दुई मिनेटको सीमा पुग्यो, पठाउन छाड्नुहोस्",
   "chat.voice.limit_sent": "दुई मिनेटको सीमा पुग्यो, टिपोट पठाइयो",
   "chat.voice.stop_send": "रेकर्डिङ रोकेर पठाउनुहोस्",
+  "chat.voice.not_recorded": "आवाज टिपोट रेकर्ड भएन",
   "chat.video_note.hold": "भिडियो नोट रेकर्ड गर्न थिचिराख्नुहोस्",
   "chat.video_note.a11y_toggle": "रेकर्डिङ सुरु वा बन्द गर्न दुई पटक ट्याप गर्नुहोस्।",
   "chat.video_note.not_recorded": "भिडियो नोट रेकर्ड भएन",
@@ -786,16 +791,6 @@ export const strings: Strings = {
   "chat.live_video.audience_room": "ब्लुटुथ दायराभित्रका सबैले हेर्न सक्छन्।",
   "chat.live_video.audience_dm": "केवल {name} ले हेर्न सक्नुहुन्छ।",
   "chat.live_video.nobody": "अहिले हेर्नका लागि दायराभित्र कोही छैन।",
-  "chat.live_video.quality_low": "कम",
-  "chat.live_video.quality_medium": "मध्यम",
-  "chat.live_video.quality_high": "उच्च",
-  "chat.live_video.quality_low_hint": "ब्लुटुथमार्फत धेरै हप टाढाका मानिसहरूसम्म पुग्छ",
-  "chat.live_video.quality_medium_hint":
-    "अझ स्पष्ट, Wi-Fi Aware वा उही Wi-Fi मा हेर्नेहरूका लागि",
-  "chat.live_video.quality_high_hint":
-    "सबैभन्दा स्पष्ट, Wi-Fi Aware वा उही Wi-Fi मा हेर्नेहरूका लागि",
-  "chat.live_video.quality_needs_wifi": "नजिकै Wi-Fi चाहिन्छ",
-  "chat.live_video.quality_bluetooth_note": "मध्यम र उच्चलाई नजिकै Wi-Fi चाहिन्छ",
   "chat.live_video.signal_good": "गति मिलाइरहेको छ",
   "chat.live_video.signal_weak": "पछि पर्दैछ",
   "chat.live_video.signal_poor": "भिडियोका लागि धेरै ढिलो, आवाज मात्र पठाइँदैछ",
@@ -839,11 +834,6 @@ export const strings: Strings = {
     "यो टोकनमा भएको सबै पहिल्यै तपाईंको वालेटमा छ, त्यसैले केही थपिएन।",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc": "सकेसम्म पुर्‍याउन मेशलाई सुम्पिएको",
-  "chat.info.queued_desc": "उनीहरूसम्म बाटो नभेटिएसम्म यही फोनमा राखिएको",
-  "chat.info.reclaimed": "फिर्ता लिइयो",
-  "chat.info.reclaimed_desc":
-    "तपाईंले यो भुक्तानी आफ्नो वालेटमा फिर्ता लिनुभयो, त्यसैले यो पुर्‍याइने छैन",
   "chat.info.about": "बारेमा",
   "chat.info.group_desc":
     "एउटा निजी समूह। यसका सदस्यले मात्र पढ्न सक्छन्, ब्लुटुथ वा इन्टरनेटमार्फत।",
@@ -1205,11 +1195,11 @@ export const strings: Strings = {
   "wallet.send.building": "बन्दै…",
   "wallet.send.build": "टोकन बनाउनुहोस्",
   "wallet.send.inexact_body":
-    "तपाईंका सिक्काले अफलाइन ठ्याक्कै {amount} {unit} बनाउन सक्दैनन्। तपाईंले बनाउन सक्ने सबैभन्दा सानो टोकन {spend} {unit} हो, र अफलाइनमा फिर्ता हुँदैन: थप {extra} {unit} पाउनेलाई नै जान्छ।\n\nअनलाइन हुँदा टकसारमा ताजा गरे तपाईंका सिक्का ठ्याक्कै मिल्ने अङ्कमा बाँडिन्थे।",
+    "तपाईंका सिक्काले अफलाइन ठ्याक्कै {amount} {unit} बनाउन सक्दैनन्। तपाईंले बनाउन सक्ने सबैभन्दा सानो टोकन {spend} {unit} हो, र अफलाइनमा फिर्ता हुँदैन: थप {extra} {unit} पाउनेलाई नै जान्छ।",
   "wallet.send.send_amount": "{amount} पठाउनुहोस्",
   "wallet.send.sent_to": "{name} लाई {amount} {unit} पठाइयो",
   "wallet.send.sent_to_body":
-    "{route} उनीहरूले पाए भनेर तपाईंले पक्का नगरेसम्म, वा टकसारले टोकन साटियो भनेर हामीलाई नभनेसम्म यो गतिविधि अन्तर्गत फिर्ता लिन मिल्छ।",
+    "{route} उनीहरूले पाए भनेर तपाईंले पक्का नगरेसम्म, वा टकसारले टोकन साटियो भनेर नजनाएसम्म यो गतिविधि अन्तर्गत फिर्ता लिन मिल्छ।",
   "wallet.send.copy_token": "टोकन प्रतिलिपि गर्नुहोस्",
   "wallet.send.share_token": "टोकन साझा गर्नुहोस्",
   "wallet.send.open_in_wallet": "यो टोकन अर्को वालेटमा खोल्नुहोस्",
@@ -1533,7 +1523,7 @@ export const strings: Strings = {
     "मेश सेवा चलिरहेको छैन, त्यसैले टोकन सुम्पने कुनै उपाय छैन। केही पनि कटेको छैन।",
   "wallet.xfer.could_not_send": "पठाउन सकिएन",
   "wallet.xfer.inexact_body":
-    "तपाईंका सिक्काले अफलाइन ठ्याक्कै {amount} {unit} बनाउन सक्दैनन्। तपाईंले बनाउन सक्ने सबैभन्दा सानो टोकन {spend} {unit} हो, र थप {extra} {unit} फिर्ता ल्याउने उपायबिनै उनीहरूकहाँ जान्छ।\n\nअनलाइन हुँदा टकसारमा ताजा गरे तपाईंका सिक्का ठ्याक्कै मिल्ने अङ्कमा बाँडिन्छन्।",
+    "तपाईंका सिक्काले अफलाइन ठ्याक्कै {amount} {unit} बनाउन सक्दैनन्। तपाईंले बनाउन सक्ने सबैभन्दा सानो टोकन {spend} {unit} हो, र थप {extra} {unit} फिर्ता ल्याउने उपायबिनै उनीहरूकहाँ जान्छ।",
   "wallet.xfer.send_amount": "{amount} पठाउनुहोस्",
   "wallet.xfer.mesh_offline": "मेश अफलाइन",
 
@@ -1883,67 +1873,14 @@ export const strings: Strings = {
   "settings.section.privacy_desc": "Airhop लक, सूचना, रोकिएका पियर",
   "settings.section.network": "सञ्जाल र रिले",
   "settings.section.network_desc": "इन्टरनेट विकल्प, Nostr रिले, bitchat सँग मेल",
+  "settings.section.storage": "भण्डारण र डेटा",
+  "settings.section.storage_desc": "प्रयोग र क्यास",
   "settings.section.permissions": "अनुमति",
   "settings.section.permissions_desc": "ब्लुटुथ, स्थान, सूचना, क्यामेरा, माइक्रोफोन",
-  "settings.section.storage": "भण्डारण र डेटा",
   "settings.section.diagnostics": "निदान",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "वाहक",
-  "settings.group.internet": "इन्टरनेट",
-  "settings.group.nearby": "नजिकै",
-  "settings.group.sync": "समक्रमण",
-  "settings.group.messages": "सन्देश",
-  "settings.group.local": "स्थानीय",
-  "settings.group.media": "मिडिया",
-  "settings.group.reset": "रिसेट",
-  "settings.group.always_on": "सधैँ खुला",
-  "settings.group.notifications": "सूचना",
-  "settings.group.lock": "एप लक",
-  "settings.group.blocked": "रोकिएका",
-  "settings.group.theme": "थिम",
-  "settings.group.font": "फन्ट",
-  "settings.group.language": "भाषा",
   "settings.section.diagnostics_desc": "जडानको स्थिति र नजिकका यन्त्र",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "ब्लुटुथ जडान",
-  "settings.diag.ble_links_desc": "यो फोन सिधै जोडिएका यन्त्र",
-  "settings.diag.lan": "स्थानीय नेटवर्क",
-  "settings.diag.lan_desc": "एउटै Wi-Fi नेटवर्कका फोनहरू",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "राउटरबिना फोनदेखि फोन",
-  "settings.diag.wifi_active": "चल्दै",
-  "settings.diag.wifi_unsupported": "यो यन्त्रमा समर्थित छैन",
-  "settings.diag.wifi_permission": "कुनै अनुमतिले रोकेको",
-  "settings.diag.wifi_unavailable": "अहिले उपलब्ध छैन",
-  "settings.diag.wifi_unpaired": "केही पनि जोडा मिलाइएको छैन",
-  "settings.diag.wifi_unknown": "रेडियोको पर्खाइमा",
-  "settings.diag.relays": "Nostr रिले",
-  "settings.diag.relays_desc": "स्थान च्यानल र इन्टरनेट पहुँचका लागि प्रयोग हुन्छन्",
-  "settings.diag.connected": "जोडिएको",
-  "settings.diag.disconnected": "जोडिएको छैन",
-  "settings.diag.peer_direct": "सिधा जडान",
-  "settings.diag.peer_relayed": "अर्को यन्त्रमार्फत सुनिएको",
-  "settings.diag.peer_relay_direct": "रिले नोड · सिधा जडान",
-  "settings.diag.peer_relay_relayed": "रिले नोड · अर्को यन्त्रमार्फत सुनिएको",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "सङ्केतको नाप छैन",
-  "settings.diag.no_peers": "दायरामा कोही छैन",
-  "settings.diag.gcs_size": "फिल्टरको आकार",
-  "settings.diag.gcs_size_desc": "हावामा पठाइएको सबैभन्दा ठूलो समक्रमण फिल्टर",
-  "settings.diag.fpr": "गलत सङ्केतको दर",
-  "settings.diag.fpr_desc": "हामीसँग नभएको प्याकेट छ भनेर फिल्टरले कति पटक दाबी गर्छ",
-  "settings.diag.footnote":
-    "यहाँ केही पनि बदल्न सकिँदैन। Airhop bitchat सँग मिल्दो रहोस् भनेर यी मान तय गरिएका हुन्।",
-  "settings.diag.share": "निदान साझा गर्नुहोस्",
-  "settings.diag.share_desc":
-    "बग रिपोर्टका लागि जडान र सेटिङका विवरण। सन्देश, नाम र कुञ्जी समावेश हुँदैनन्।",
-  "settings.diag.share_fallback":
-    "साझेदारी खोल्न सकिएन। बरु रिपोर्ट प्रतिलिपि गरियो।",
-  "settings.section.storage_desc": "प्रयोग र क्यास",
   "settings.section.appearance": "रूप",
-  "settings.section.appearance_desc": "थिम, फन्ट र भाषा",
+  "settings.section.appearance_desc": "थिम र भाषा",
   "settings.section.help": "सहायता र प्रतिक्रिया",
   "settings.section.help_desc":
     "हामीलाई सम्पर्क गर्नुहोस्, त्रुटि जनाउनुहोस्, वा बारम्बार सोधिने प्रश्न पढ्नुहोस्",
@@ -1951,6 +1888,22 @@ export const strings: Strings = {
   "settings.section.support_desc": "विकास चलिरहन मद्दत गर्नुहोस्",
   "settings.section.about": "बारेमा",
   "settings.section.about_desc": "संस्करण, परिवर्तनको सूची, र स्रोत कोड",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "सन्देश",
+  "settings.group.media": "मिडिया",
+  "settings.group.reset": "रिसेट",
+  "settings.group.always_on": "सधैँ खुला",
+  "settings.group.lock": "एप लक",
+  "settings.group.notifications": "सूचना",
+  "settings.group.blocked": "रोकिएका",
+  "settings.group.internet": "इन्टरनेट",
+  "settings.group.local": "स्थानीय",
+  "settings.group.transports": "वाहक",
+  "settings.group.nearby": "नजिकै",
+  "settings.group.sync": "समक्रमण",
+  "settings.group.theme": "थिम",
+  "settings.group.language": "भाषा",
 
   // ---- Settings: general ----
   "settings.general.undo": "पठाएको फिर्ता",
@@ -2144,7 +2097,7 @@ export const strings: Strings = {
     "माइक थिचिराख्दा तपाईं बोल्दै गर्दा नै आवाज ब्लुटुथ दायराका सबैसम्म जान्छ, र उनीहरूको आवाज तपाईंको फोनमा बज्छ। छोडेपछि त्यही अडियो आवाज टिपोटका रूपमा पनि पठाइन्छ।",
   "settings.conn.live_voice_off_title": "प्रत्यक्ष आवाज बन्द गर्ने?",
   "settings.conn.live_voice_off_body":
-    "माइक थिचिराख्दा बरु आवाज टिपोट रेकर्ड हुन्छ। छाड्दा त्यो पठिन्छ, र नबजाएसम्म कसैले सुन्दैन।",
+    "तपाईं अब प्रत्यक्ष बोल्न सक्नुहुन्न, र अरूको प्रत्यक्ष आवाज बज्दैन। त्यो भने आवाज टिपोटका रूपमा आइपुग्छ।",
   "settings.conn.live_video": "लाइभ भिडियो",
   "settings.conn.live_video_desc":
     "आफ्नो क्यामेरा नजिकका मानिसहरूलाई स्ट्रिम गर्नुहोस्, र उनीहरूको हेर्नुहोस्",
@@ -2159,7 +2112,7 @@ export const strings: Strings = {
   "settings.conn.tor_desc": "थप गोपनीयताका लागि Nostr ट्राफिक Tor बाट पठाउनुहोस्",
   "settings.conn.tor_on_title": "Nostr ट्राफिक Tor बाट पठाउने?",
   "settings.conn.tor_on_body":
-    "रिलेले तपाईंको IP ठेगाना देख्न छाड्नेछन्। जोडिन बढी समय लाग्छ र सन्देश ढिलो आइपुग्छन्। ब्लुटुथमा असर पर्दैन।",
+    "Nostr रिलेले तपाईंको IP ठेगाना देख्न छाड्नेछन्। जोडिन बढी समय लाग्छ र सन्देश ढिलो आइपुग्छन्। ब्लुटुथमा असर पर्दैन।",
   "settings.conn.tor_off_title": "Tor बाटो बन्द गर्ने?",
   "settings.conn.tor_off_body":
     "Nostr ट्राफिक तपाईंको सामान्य जडानमा फर्कन्छ, त्यसैले रिलेले तपाईंको IP ठेगाना फेरि देख्छन्। ब्लुटुथमा जे भए पनि असर पर्दैन।",
@@ -2211,7 +2164,7 @@ export const strings: Strings = {
     "तपाईंका सार्वजनिक #bluetooth सन्देश इन्टरनेटमार्फत तपाईंको टोलमा प्रकाशित हुनेछन्, ताकि ब्लुटुथ दायराभन्दा पर भएकाले पनि पढ्न सकून्। तपाईंको फोनले तपाईंकै डेटाबाट नजिकका फोनका पुल भएर आउने सन्देश पनि पुर्याउनेछ। निजी सन्देश कहिल्यै पुलबाट जाँदैनन्, र “नजिक मात्र” ले कुनै एउटा सन्देशलाई स्थानीय राख्छ।",
   "settings.conn.bridge_off_title": "मेश पुल बन्द गर्ने?",
   "settings.conn.bridge_off_body":
-    "तपाईंका सार्वजनिक #bluetooth सन्देश फेरि ब्लुटुथ दायरामै रहनेछन्, र तपाईंको फोनले अरूका लागि पुल भएर आउने सन्देश पुर्याउन छाड्नेछ। नजिकको कुनै पुलले ब्लुटुथबाट ल्याउने सन्देश भने यहाँ देखिइरहनेछन्।",
+    "तपाईंका सार्वजनिक #bluetooth सन्देश फेरि ब्लुटुथ दायरामै रहनेछन्, र तपाईंको फोनले अरूका लागि पुल भएर आउने सन्देश पुर्याउन छाड्नेछ।",
   "settings.conn.bridge_needs_location": "मेश पुललाई स्थान चाहिन्छ",
   "settings.conn.bridge_needs_location_desc":
     "यसले स्थानको नापबाट तपाईंको टोल पत्ता लगाउँछ। पुल बनाउन थाल्न स्थानको अनुमति दिनुहोस्।",
@@ -2222,6 +2175,21 @@ export const strings: Strings = {
     "Tor, पुल र गेटवे सबैले इन्टरनेट चलाउँछन्। तिनलाई चलाउन सञ्जाल अन्तर्गतको इन्टरनेट विकल्प खोल्नुहोस्।",
   "settings.conn.turn_on": "खोल्नुहोस्",
   "settings.conn.turn_off": "बन्द गर्नुहोस्",
+
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "मेश ट्राफिक",
+  "settings.storage.storage_usage": "भण्डारण प्रयोग",
+  "settings.storage.storage_usage_desc": "सन्देश, ecash, र क्यासमा रहेका संलग्नक",
+  "settings.storage.session_usage": "यो सत्र · {sent} पठाइयो, {received} लिइयो",
+  "settings.storage.cache": "क्यास",
+  "settings.storage.cache_desc": "{size} संलग्नक",
+  "settings.storage.clear_cache": "संलग्नकको क्यास सफा गर्नुहोस्",
+  "settings.storage.clear": "सफा गर्नुहोस्",
+  "settings.storage.clear_title": "क्यासमा रहेको मिडिया सफा गर्ने?",
+  "settings.storage.clear_body":
+    "तस्बिर, भिडियो, आवाज टिपोट र फाइल यो यन्त्रबाट हट्छन्, पठाइएका र आएका दुवै। तिनलाई फेरि डाउनलोड गर्न सकिँदैन: तिनका बबलले त्यही भन्नेछन्, र तपाईंले पठाउनेलाई फेरि पठाउन भन्न सक्नुहुन्छ। सन्देश र वालेट नछोइकनै रहन्छन्।",
+  "settings.storage.cleared": "क्यास सफा भयो",
+  "settings.storage.freed": "{size} खाली भयो।",
 
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "ब्लुटुथ",
@@ -2246,29 +2214,48 @@ export const strings: Strings = {
   "settings.permissions.open_settings": "यो अनुमति बदल्न प्रणाली सेटिङ खोल्नुहोस्",
   "settings.permissions.system": "प्रणाली",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "मेश ट्राफिक",
-  "settings.storage.storage_usage": "भण्डारण प्रयोग",
-  "settings.storage.storage_usage_desc": "सन्देश, ecash, र क्यासमा रहेका संलग्नक",
-  "settings.storage.session_usage": "यो सत्र · {sent} पठाइयो, {received} लिइयो",
-  "settings.storage.cache": "क्यास",
-  "settings.storage.cache_desc": "{size} संलग्नक",
-  "settings.storage.clear_cache": "संलग्नकको क्यास सफा गर्नुहोस्",
-  "settings.storage.clear": "सफा गर्नुहोस्",
-  "settings.storage.clear_title": "क्यासमा रहेको मिडिया सफा गर्ने?",
-  "settings.storage.clear_body":
-    "तस्बिर, भिडियो, आवाज टिपोट र फाइल यो यन्त्रबाट हट्छन्, पठाइएका र आएका दुवै। तिनलाई फेरि डाउनलोड गर्न सकिँदैन: तिनका बबलले त्यही भन्नेछन्, र तपाईंले पठाउनेलाई फेरि पठाउन भन्न सक्नुहुन्छ। सन्देश र वालेट नछोइकनै रहन्छन्।",
-  "settings.storage.cleared": "क्यास सफा भयो",
-  "settings.storage.freed": "{size} खाली भयो।",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "ब्लुटुथ जडान",
+  "settings.diag.ble_links_desc": "यो फोन सिधै जोडिएका यन्त्र",
+  "settings.diag.lan": "स्थानीय नेटवर्क",
+  "settings.diag.lan_desc": "एउटै Wi-Fi नेटवर्कका फोनहरू",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "राउटरबिना फोनदेखि फोन",
+  "settings.diag.wifi_active": "चल्दै",
+  "settings.diag.wifi_unsupported": "यो यन्त्रमा समर्थित छैन",
+  "settings.diag.wifi_permission": "कुनै अनुमतिले रोकेको",
+  "settings.diag.wifi_unavailable": "अहिले उपलब्ध छैन",
+  "settings.diag.wifi_unpaired": "केही पनि जोडा मिलाइएको छैन",
+  "settings.diag.wifi_unknown": "रेडियोको पर्खाइमा",
+  "settings.diag.relays": "Nostr रिले",
+  "settings.diag.relays_desc": "स्थान च्यानल र इन्टरनेट पहुँचका लागि प्रयोग हुन्छन्",
+  "settings.diag.connected": "जोडिएको",
+  "settings.diag.disconnected": "जोडिएको छैन",
+  "settings.diag.peer_direct": "सिधा जडान",
+  "settings.diag.peer_relayed": "अर्को यन्त्रमार्फत सुनिएको",
+  "settings.diag.peer_relay_direct": "रिले नोड · सिधा जडान",
+  "settings.diag.peer_relay_relayed": "रिले नोड · अर्को यन्त्रमार्फत सुनिएको",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "सङ्केतको नाप छैन",
+  "settings.diag.no_peers": "दायरामा कोही छैन",
+  "settings.diag.gcs_size": "फिल्टरको आकार",
+  "settings.diag.gcs_size_desc": "हावामा पठाइएको सबैभन्दा ठूलो समक्रमण फिल्टर",
+  "settings.diag.fpr": "गलत सङ्केतको दर",
+  "settings.diag.fpr_desc": "हामीसँग नभएको प्याकेट छ भनेर फिल्टरले कति पटक दाबी गर्छ",
+  "settings.diag.footnote":
+    "यहाँ केही पनि बदल्न सकिँदैन। Airhop bitchat सँग मिल्दो रहोस् भनेर यी मान तय गरिएका हुन्।",
+  "settings.diag.share": "निदान साझा गर्नुहोस्",
+  "settings.diag.share_desc":
+    "बग रिपोर्टका लागि जडान र सेटिङका विवरण। सन्देश, नाम र कुञ्जी समावेश हुँदैनन्।",
+  "settings.diag.share_fallback":
+    "साझेदारी खोल्न सकिएन। बरु रिपोर्ट प्रतिलिपि गरियो।",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "रूप {value} बनाउनुहोस्",
-  "settings.font.set_a11y": "समान चौडाइको फन्ट {value} बनाउनुहोस्",
-  "settings.font.system": "प्रणाली",
-  "settings.font.system_desc":
-    "तपाईंको यन्त्रको पूर्वनिर्धारित समान चौडाइको फन्ट चलाउँछ",
-  "settings.font.jetbrains": "JetBrains Mono",
-  "settings.font.jetbrains_desc": "आधुनिक र पढ्न सजिलो",
+  "settings.theme.light": "उज्यालो",
+  "settings.theme.light_desc": "सधैँ उज्यालो रङ चलाउनुहोस्",
+  "settings.theme.dark": "अँध्यारो",
+  "settings.theme.dark_desc": "सधैँ अँध्यारो रङ चलाउनुहोस्",
   "settings.language.en": "अङ्ग्रेजी",
   "settings.language.am": "अम्हारिक",
   "settings.language.ar": "अरबी",
@@ -2317,10 +2304,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "पूरा गर्न Airhop फेरि खोल्नुहोस्",
   "settings.language.rtl_body":
     "{value} मा बदल्दा पढ्ने दिशा बदलिन्छ, र Airhop ले दिशा सुरु हुँदा मात्र बदल्न सक्छ। बदलाइ पूरा गर्न यसलाई बन्द गरेर फेरि खोल्नुहोस्। केही हराउँदैन, र तपाईंले त्यसो नगरेसम्म तपाईंको मेश जोडिइरहन्छ।",
-  "settings.theme.light": "उज्यालो",
-  "settings.theme.light_desc": "सधैँ उज्यालो रङ चलाउनुहोस्",
-  "settings.theme.dark": "अँध्यारो",
-  "settings.theme.dark_desc": "सधैँ अँध्यारो रङ चलाउनुहोस्",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "अनलाइन",
@@ -2461,28 +2444,11 @@ export const strings: Strings = {
   "settings.about.licenses_desc": "तेस्रो पक्षका खुला स्रोत प्याकेज",
   "settings.about.licenses_a11y": "तेस्रो पक्षका इजाजतपत्र हेर्नुहोस्",
   "settings.version.codename": "सङ्केत नाम",
-  "settings.version.checking": "जाँच्दै",
   "settings.version.check": "अद्यावधिक जाँच्नुहोस्",
-  "settings.version.checking_title": "अद्यावधिक जाँच्दै",
-  "settings.version.up_to_date": "तपाईं पछिल्लो संस्करणमा हुनुहुन्छ।",
-  "settings.version.release_notes": "संस्करणका टिपोट हेर्नुहोस्",
   "settings.version.credit": "{author} द्वारा {heart} सहित बनाइएको",
   "settings.version.heart_a11y": "माया",
   "settings.version.number": "संस्करण {version}",
-  "settings.version.update_to": "{version} मा अद्यावधिक गर्नुहोस्",
-  "settings.version.update_to_a11y": "संस्करण {version} मा अद्यावधिक गर्नुहोस्",
   "settings.version.released_under": "{license} अन्तर्गत जारी",
-  "settings.version.notes_a11y": "संस्करण {version} का टिपोट हेर्नुहोस्",
-  "settings.version.tor_paused":
-    "Tor खुला हुँदा अद्यावधिकको जाँच रोकिन्छ, ताकि यसले तपाईंको IP नखोलोस्। संस्करणको पृष्ठ ब्राउजरमा हेर्नुहोस्।",
-  "settings.version.internet_off":
-    "इन्टरनेट बन्द हुँदा अद्यावधिक रोकिएका छन्। सेटिङमा {setting} खोल्नुहोस्।",
-  "settings.version.check_failed":
-    "अद्यावधिक जाँच्न सकिएन। आफ्नो जडान जाँचेर फेरि प्रयास गर्नुहोस्।",
-  "settings.version.downloading": "डाउनलोड हुँदैछ {percent}%",
-  "settings.version.install": "इन्स्टल गर्नुहोस्",
-  "settings.version.download_failed":
-    "डाउनलोड असफल भयो। आफ्नो जडान जाँच गरी फेरि प्रयास गर्नुहोस्।",
 
   // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.too_large": "{kind} {size} को छ, जुन {cap} को सीमाभन्दा बढी हो।",
@@ -2564,6 +2530,16 @@ export const plurals: Plurals = {
     other: "{count} दिन अघि",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    one: "{label}, {count} नपढिएको",
+    other: "{label}, {count} नपढिएका",
+  },
+  "a11y.new_count": {
+    one: "{label}, {count} नयाँ",
+    other: "{label}, {count} नयाँ",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     one: "थप {count} देखाउनुहोस्",
@@ -2575,53 +2551,34 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    one: "{label}, {count} नपढिएको",
-    other: "{label}, {count} नपढिएका",
-  },
-  "a11y.new_count": {
-    one: "{label}, {count} नयाँ",
-    other: "{label}, {count} नयाँ",
-  },
   "chat.a11y.unread": {
     one: "{count} नपढिएको",
     other: "{count} नपढिएका",
   },
-  "chat.thread.length_left": {
-    one: "{count} बाँकी",
-    other: "{count} बाँकी",
+  "chat.presence.active": {
+    one: "{count} सक्रिय",
+    other: "{count} सक्रिय",
   },
-  "settings.general.retention_days": {
-    one: "{count} दिन",
-    other: "{count} दिन",
+  "chat.presence.nearby": {
+    one: "{count} नजिकै",
+    other: "{count} नजिकै",
   },
-  "chat.info.group_reach": {
-    one: "{count} मध्ये {reachable} सदस्यसम्म पुग्न सकिन्छ",
-    other: "{count} मध्ये {reachable} सदस्यसम्म पुग्न सकिन्छ",
+  "chat.presence.members": {
+    one: "{count} सदस्य",
+    other: "{count} सदस्य",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     one: "निजी समूह  ·  {count} सदस्य",
     other: "निजी समूह  ·  {count} सदस्य",
   },
-  "chat.select.count": {
-    one: "{count} छानियो",
-    other: "{count} छानिए",
-  },
-  "chat.select.forward": {
-    one: "{count} सन्देश फरवार्ड गर्नुहोस्",
-    other: "{count} सन्देश फरवार्ड गर्नुहोस्",
-  },
-  "chat.forward.too_many_public": {
-    one: "सार्वजनिक कोठाले एक जनाका लगातार {count} सन्देश मात्र देखाउँछ, त्यसैले बाँकी हराउँछन्। एक पटकमा थोरै फरवार्ड गर्नुहोस्।",
-    other:
-      "सार्वजनिक कोठाले एक जनाका लगातार {count} सन्देश मात्र देखाउँछ, त्यसैले बाँकी हराउँछन्। एक पटकमा थोरै फरवार्ड गर्नुहोस्।",
-  },
-  "chat.voice.live_speaking_count": {
-    one: "{count} जना बोल्दै",
-    other: "{count} जना बोल्दै",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    one: "{count} बाँकी",
+    other: "{count} बाँकी",
+  },
   "chat.thread.queued_more": {
     one: "थप {count} पठाउने पर्खाइमा",
     other: "थप {count} पठाउने पर्खाइमा",
@@ -2646,10 +2603,34 @@ export const plurals: Plurals = {
     one: "{count} नयाँ जरुरी नोटिस · नोटिस खोल्नुहोस्",
     other: "{count} नयाँ जरुरी नोटिस · नोटिस खोल्नुहोस्",
   },
+  "chat.select.count": {
+    one: "{count} छानियो",
+    other: "{count} छानिए",
+  },
+  "chat.select.forward": {
+    one: "{count} सन्देश फरवार्ड गर्नुहोस्",
+    other: "{count} सन्देश फरवार्ड गर्नुहोस्",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    one: "{count} मध्ये {reachable} सदस्यसम्म पुग्न सकिन्छ",
+    other: "{count} मध्ये {reachable} सदस्यसम्म पुग्न सकिन्छ",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    one: "{count} जना बोल्दै",
+    other: "{count} जना बोल्दै",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     one: "{count} थप्नुहोस्",
     other: "{count} थप्नुहोस्",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     one: "{count} घण्टामा मेटिन्छ",
     other: "{count} घण्टामा मेटिन्छ",
@@ -2670,38 +2651,46 @@ export const plurals: Plurals = {
     other: "सबै {count} सूचना सफा गर्नुहोस्",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    one: "सार्वजनिक कोठाले एक जनाका लगातार {count} सन्देश मात्र देखाउँछ, त्यसैले बाँकी हराउँछन्। एक पटकमा थोरै फरवार्ड गर्नुहोस्।",
+    other:
+      "सार्वजनिक कोठाले एक जनाका लगातार {count} सन्देश मात्र देखाउँछ, त्यसैले बाँकी हराउँछन्। एक पटकमा थोरै फरवार्ड गर्नुहोस्।",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    one: "मेश पुल खुला · पुलपारि {count} जना",
+    other: "मेश पुल खुला · पुलपारि {count} जना",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     one: "दायरामा {count} पियर",
     other: "दायरामा {count} पियर",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     one: "{count} हप टाढा",
     other: "{count} हप टाढा",
   },
-  "chat.presence.active": {
-    one: "{count} सक्रिय",
-    other: "{count} सक्रिय",
-  },
-  "chat.presence.nearby": {
-    one: "{count} नजिकै",
-    other: "{count} नजिकै",
-  },
-  "chat.presence.members": {
-    one: "{count} सदस्य",
-    other: "{count} सदस्य",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    one: "मेश पुल खुला · पुलपारि {count} जना",
-    other: "मेश पुल खुला · पुलपारि {count} जना",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    one: "शुल्क अन्तिम पटक {count} दिनअघि जाँचिएको थियो। त्यसयता यो टकसारले शुल्क बढाएको छ भने पठाउँदा अलि बढी लाग्न सक्छ।",
+    other:
+      "शुल्क अन्तिम पटक {count} दिनअघि जाँचिएको थियो। त्यसयता यो टकसारले शुल्क बढाएको छ भने पठाउँदा अलि बढी लाग्न सक्छ।",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     one: "ब्यालेन्स {count} टकसारमा बाँडिएको छ। यसलाई एउटैमा सार्नुहोस्।",
     other: "ब्यालेन्स {count} टकसारमा बाँडिएको छ। यसलाई एउटैमा सार्नुहोस्।",
+  },
+  "wallet.mint.unconfirmed_count": {
+    one: "{count} अपुष्ट",
+    other: "{count} अपुष्ट",
   },
   "wallet.mint.remove_pending": {
     one: "{mint} मा {count} भुक्तानी अझै टुङ्गिएको छैन। टकसार हटाउँदा त्यो छोडिन्छ, त्यसले अझै फिर्ता ल्याउन सक्ने सबैसँगै।",
@@ -2731,6 +2720,10 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    one: "{count} सिक्का पहिले नै खर्च भइसकेको थियो र हटाइयो।",
+    other: "{count} सिक्का पहिले नै खर्च भइसकेका थिए र हटाइए।",
+  },
   "wallet.activity.show_more": {
     one: "थप {count} देखाउनुहोस्",
     other: "थप {count} देखाउनुहोस्",
@@ -2739,29 +2732,18 @@ export const plurals: Plurals = {
     one: "थप {count} भुक्तानी देखाउनुहोस्",
     other: "थप {count} भुक्तानी देखाउनुहोस्",
   },
-  "wallet.mint.unconfirmed_count": {
-    one: "{count} अपुष्ट",
-    other: "{count} अपुष्ट",
-  },
-  "wallet.send.stale_fee_note": {
-    one: "शुल्क अन्तिम पटक {count} दिनअघि जाँचिएको थियो। त्यसयता यो टकसारले शुल्क बढाएको छ भने पठाउँदा अलि बढी लाग्न सक्छ।",
-    other:
-      "शुल्क अन्तिम पटक {count} दिनअघि जाँचिएको थियो। त्यसयता यो टकसारले शुल्क बढाएको छ भने पठाउँदा अलि बढी लाग्न सक्छ।",
-  },
-  "wallet.spent_removed_detail": {
-    one: "{count} सिक्का पहिले नै खर्च भइसकेको थियो र हटाइयो।",
-    other: "{count} सिक्का पहिले नै खर्च भइसकेका थिए र हटाइए।",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    one: "{count} रेडियो जडान खुला",
-    other: "{count} रेडियो जडान खुला",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     one: "{count} सेकेन्ड",
     other: "{count} सेकेन्ड",
   },
+  "settings.general.retention_days": {
+    one: "{count} दिन",
+    other: "{count} दिन",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     one: "{max} मध्ये {count} थपियो",
     other: "{max} मध्ये {count} थपियो",
@@ -2771,7 +2753,13 @@ export const plurals: Plurals = {
     other: "तपाईं {count} रिले थप्न सक्नुहुन्छ। अर्को थप्न एउटा हटाउनुहोस्।",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    one: "{count} रेडियो जडान खुला",
+    other: "{count} रेडियो जडान खुला",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     one: "{count} स्थानान्तरण",
     other: "{count} स्थानान्तरण",

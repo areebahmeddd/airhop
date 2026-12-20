@@ -9,9 +9,32 @@ export function MeshBridge() {
       aria-label="Two Bluetooth mesh islands linked over the internet by the mesh bridge"
     >
       <Arrow id="mb-arrow" />
-      <Box x={16} y={132} w={220} h={76} label="Island A" sub="a Bluetooth crowd" strong />
-      <Box x={684} y={132} w={220} h={76} label="Island B" sub="a Bluetooth crowd" strong />
-      <line x1={240} y1={170} x2={680} y2={170} stroke={LINE} strokeDasharray="5 4" />
+      <Box
+        x={16}
+        y={132}
+        w={220}
+        h={76}
+        label="Island A"
+        sub="a Bluetooth crowd"
+        strong
+      />
+      <Box
+        x={684}
+        y={132}
+        w={220}
+        h={76}
+        label="Island B"
+        sub="a Bluetooth crowd"
+        strong
+      />
+      <line
+        x1={240}
+        y1={170}
+        x2={680}
+        y2={170}
+        stroke={LINE}
+        strokeDasharray="5 4"
+      />
       <text
         x={460}
         y={162}
@@ -24,7 +47,14 @@ export function MeshBridge() {
       >
         NO BLUETOOTH
       </text>
-      <Box x={350} y={20} w={220} h={76} label="Rendezvous cell" sub="geohash #r on Nostr" />
+      <Box
+        x={350}
+        y={20}
+        w={220}
+        h={76}
+        label="Rendezvous cell"
+        sub="geohash #r on Nostr"
+      />
       <line
         x1={150}
         y1={132}
@@ -44,12 +74,12 @@ export function MeshBridge() {
         markerEnd="url(#mb-arrow)"
       />
       <text x={16} y={244} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        Off by default. Each island publishes its public #bluetooth chat to the shared neighborhood
-        cell and listens to it and the 8 around it,
+        Off by default. Each island publishes its public #bluetooth chat to the
+        shared neighborhood cell and listens to it and the 8 around it,
       </text>
       <text x={16} y={262} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        signed by an unlinkable per-cell key. A mesh-only phone rides through a bridge peer. DMs
-        never cross the bridge.
+        signed by an unlinkable per-cell key. A mesh-only phone rides through a
+        bridge peer. DMs never cross the bridge.
       </text>
     </svg>
   );

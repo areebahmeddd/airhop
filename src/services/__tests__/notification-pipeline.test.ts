@@ -199,7 +199,9 @@ describe("startNotificationPipeline", () => {
 
     arrive(message({ id: "m2", text: "@alice are you there" }));
     expect(mockHandleInbound).toHaveBeenCalledTimes(1);
-    expect(mockHandleInbound.mock.calls[0][2]).toBe(true);
+    expect(mockHandleInbound.mock.calls[0][2]).toMatchObject({
+      mentionsMe: true,
+    });
   });
 
   test("replayed room history is not news, even when it names the user", () => {
@@ -394,12 +396,17 @@ describe("startNotificationPipeline", () => {
     });
     arrive(message({ id: "m4", channel: "dm:x" }));
 
-    expect(mockHandleInbound.mock.calls.map((c) => c[3])).toEqual([
+    const opts = mockHandleInbound.mock.calls.map(
+      (c) => c[2] as { quickActions: boolean; openRoom: boolean },
+    );
+    expect(opts.map((o) => o.quickActions)).toEqual([
       true,
       false,
       false,
       false,
     ]);
+    // Only the room's card is held to the room's alert window.
+    expect(opts.map((o) => o.openRoom)).toEqual([false, true, false, false]);
   });
 
   // Cards already in the shade carry buttons that would answer past it.

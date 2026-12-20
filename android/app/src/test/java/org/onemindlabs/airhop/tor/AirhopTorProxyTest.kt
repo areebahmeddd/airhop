@@ -1,7 +1,6 @@
 package org.onemindlabs.airhop.tor
 
 import java.io.IOException
-import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.Proxy
 import java.net.ProxySelector
@@ -66,7 +65,7 @@ class AirhopTorProxyTest {
     private fun select(uri: String): List<Proxy> = ProxySelector.getDefault().select(URI(uri))
 
     private fun socks(port: Int) =
-        listOf(Proxy(Proxy.Type.SOCKS, InetSocketAddress(InetAddress.getLoopbackAddress(), port)))
+        listOf(Proxy(Proxy.Type.SOCKS, InetSocketAddress(AirhopTorProxy.LOOPBACK, port)))
 
     @Test
     fun installsAirhopsSelectorAsTheDefault() {

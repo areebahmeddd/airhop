@@ -1,8 +1,7 @@
 // Activity feed: the history behind the bell icon.
 //
 // Every inbound message from someone else is logged here as one entry, so the
-// bell screen can show a running list of what happened while you were away, the
-// way Instagram's activity tab or any chat app's notification history does. It
+// bell screen can show a running list of what happened while you were away. It
 // spans both DMs and channels because a notification can come from either.
 //
 // This is a view-side convenience log, not a source of truth: the messages

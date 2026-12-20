@@ -1,6 +1,6 @@
 // Airhop's stable message ID for a private video note or clip, the counterpart
-// of bitchat's privateMediaStableID (private-media-id.ts) for the two video
-// names bitchat gives no ID.
+// of privateMediaStableID (private-media-id.ts) for the two video names
+// bitchat gives no ID.
 //
 // Same contract: both ends derive it from fields already on the wire, the
 // sender keys its bubble by it, and the receiver keys its row by it and answers
@@ -26,8 +26,8 @@ const VIDEO_NAME_RE =
 
 const enc = new TextEncoder();
 
-// Sender and recipient are 16-hex peer IDs, lower-cased as bitchat's are, so
-// both directions of a chat stay distinct.
+// Sender and recipient are 16-hex peer IDs, lower-cased, so both directions
+// of a chat stay distinct.
 export function privateVideoStableID(
   senderPeerID: string,
   recipientPeerID: string,

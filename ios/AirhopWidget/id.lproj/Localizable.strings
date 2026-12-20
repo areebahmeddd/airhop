@@ -1,4 +1,4 @@
-/* Written from android/app/src/main/res/values-id/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+/* Written from android/app/src/main/res/values-in/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
 
 "mesh_bluetooth_off" = "Bluetooth mati · tidak memindai";
 "widget_label" = "Rekan dalam jangkauan";

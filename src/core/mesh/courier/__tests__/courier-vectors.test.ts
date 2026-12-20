@@ -1,4 +1,4 @@
-// The courier wire format, checked against two published vector files.
+// The courier wire format and seal, checked against published vector files.
 //
 // `courier-test-vectors.json` is ours, so another implementation can be written
 // without reading this code. `courier-test-vectors-bitchat.json` is bitchat's,

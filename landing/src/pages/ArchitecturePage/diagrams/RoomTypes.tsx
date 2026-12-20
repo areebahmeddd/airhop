@@ -2,8 +2,18 @@ import { Caption, FILL, INK, LINE, MONO, MUTED, SOFT } from "./primitives";
 
 export function RoomTypes() {
   const rooms = [
-    { t: "Public channel", k: "no key", w: "anyone in range", r: "mesh, optionally bridged" },
-    { t: "Location channel", k: "no key", w: "anyone in the cell", r: "mesh + internet" },
+    {
+      t: "Public channel",
+      k: "no key",
+      w: "anyone in range",
+      r: "mesh, optionally bridged",
+    },
+    {
+      t: "Location channel",
+      k: "no key",
+      w: "anyone in the cell",
+      r: "mesh + internet",
+    },
     {
       t: "Private channel",
       k: "key in the invite link",
@@ -38,26 +48,51 @@ export function RoomTypes() {
               stroke={INK}
               strokeWidth={i > 1 ? 1.5 : 1}
             />
-            <text x={x + 16} y={44} fontFamily={MONO} fontSize={12} fontWeight={700} fill={INK}>
+            <text
+              x={x + 16}
+              y={44}
+              fontFamily={MONO}
+              fontSize={12}
+              fontWeight={700}
+              fill={INK}
+            >
               {r.t}
             </text>
             <line x1={x + 16} y1={56} x2={x + 196} y2={56} stroke={LINE} />
             <Caption x={x + 16} y={78}>
               KEY
             </Caption>
-            <text x={x + 16} y={98} fontFamily={MONO} fontSize={10} fill={MUTED}>
+            <text
+              x={x + 16}
+              y={98}
+              fontFamily={MONO}
+              fontSize={10}
+              fill={MUTED}
+            >
               {r.k}
             </text>
             <Caption x={x + 16} y={128}>
               WHO GETS IN
             </Caption>
-            <text x={x + 16} y={148} fontFamily={MONO} fontSize={10} fill={MUTED}>
+            <text
+              x={x + 16}
+              y={148}
+              fontFamily={MONO}
+              fontSize={10}
+              fill={MUTED}
+            >
               {r.w}
             </text>
             <Caption x={x + 16} y={178}>
               REACH
             </Caption>
-            <text x={x + 16} y={198} fontFamily={MONO} fontSize={10} fill={MUTED}>
+            <text
+              x={x + 16}
+              y={198}
+              fontFamily={MONO}
+              fontSize={10}
+              fill={MUTED}
+            >
               {r.r}
             </text>
           </g>

@@ -1,7 +1,6 @@
-// Profile and settings screen.
-// Identity block + a WhatsApp-style nav list that drills into its own
-// sub-screens (src/features/settings/sections/*). Panic wipe stays here,
-// at the very bottom, outside every section.
+// The Profile tab and settings hub: the identity block, then a nav list that
+// drills into the sub-screens in sections/. The panic wipe stays here, at the
+// very bottom, outside every section.
 
 import { t, useT, type Translator } from "@i18n";
 import { warned } from "@platform/haptics";
@@ -99,7 +98,7 @@ async function shareOrIgnore(
   }
 }
 
-// Presence on the mesh. Online broadcasts + scans, Away stops the mesh
+// Presence on the mesh. Online advertises and scans, Away stops the mesh
 // entirely, Invisible keeps scanning but stops advertising.
 type Status = PresenceStatus;
 
@@ -184,7 +183,7 @@ interface Props {
   peerID: string;
   username: string;
   // Raised before anything is destroyed, so the shell can put its wiping screen
-  // up. Separate from `onWipe`, which lands when the wipe has FINISHED: the gap
+  // up. Separate from `onWipe`, which lands when the wipe has finished: the gap
   // between them is seconds on a phone with a full cache, and the sheet has no
   // way to say so.
   onWipeStart?: () => void;
@@ -250,12 +249,12 @@ export default function ProfileScreen({
   const [showTransferModal, setShowTransferModal] = useState(false);
   const [showAppearanceSheet, setShowAppearanceSheet] = useState(false);
 
-  // The QR encodes a full contact card (peer ID + Noise, Ed25519 and Nostr
-  // public keys + nickname), not just the peer ID. A bare ID carries nothing a
-  // scanner can verify or encrypt to; the card lets the other device confirm
-  // the ID really is the fingerprint of these keys and open an encrypted
-  // session immediately. The mesh service signs it with the identity it
-  // already holds, so nobody can swap the Nostr key in a forwarded copy and
+  // The QR encodes a full contact card (peer ID, the Noise, Ed25519 and Nostr
+  // public keys, and the nickname), not just the peer ID. A bare ID carries
+  // nothing a scanner can verify or encrypt to; the card lets the other device
+  // confirm the ID really is the fingerprint of these keys and open an
+  // encrypted session immediately. The mesh service signs it with the identity
+  // it already holds, so nobody can swap the Nostr key in a forwarded copy and
   // this screen never touches the signing key. The plain ID stands in while
   // the mesh service isn't up, or still runs an identity this screen has left.
   const qrValue = useMemo(() => {
@@ -357,12 +356,13 @@ export default function ProfileScreen({
     if (wipeInFlight.current) return;
     wipeInFlight.current = true;
 
-    // Order matters. The mesh comes down FIRST: it is a live process with radios
-    // open and relay subscriptions running, and anything that lands while the
-    // wipe is in flight would be written straight back into the stores the wipe
-    // just cleared. Stopping first also lets the goodbye packet go out under the
-    // identity that is about to cease existing, which is the last honest moment
-    // to send it. Destroying rather than stopping releases the key material too.
+    // Order matters. The mesh comes down first: it is a live process with
+    // radios open and relay subscriptions running, and anything that lands
+    // while the wipe is in flight would be written straight back into the
+    // stores the wipe just cleared. Stopping first also lets the goodbye packet
+    // go out under the identity that is about to cease existing, which is the
+    // last honest moment to send it. Destroying rather than stopping releases
+    // the key material too.
     destroyMeshService();
 
     // Then hand the screen over, before the first destructive step rather than
@@ -425,8 +425,8 @@ export default function ProfileScreen({
     }
   }
 
-  // Panic button taps: a single tap opens the confirm sheet; three quick taps
-  // are an escape-hatch easter egg that wipes immediately, no confirmation.
+  // A single tap opens the confirm sheet; three quick taps wipe at once with no
+  // confirmation, for when there is no time to read a sheet.
   const wipeTapCount = useRef(0);
   const wipeTapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // The triple-tap window is a live timer on an irreversible action, so it goes
@@ -455,7 +455,7 @@ export default function ProfileScreen({
 
   function handleSelectStatus(next: Status): void {
     // Shared with the background notification's "Stop mesh" action, so both
-    // routes into Away do exactly the same thing. See services/presence.
+    // routes into Away do exactly the same thing. See presence-service.
     applyPresence(next, username);
     setShowStatusModal(false);
   }
@@ -473,8 +473,8 @@ export default function ProfileScreen({
   }
 
   // The same card the QR encodes, as text, for when there is no camera between
-  // the two people. Copy only: the string is ~250 characters, so the box shows
-  // enough to recognize and the glyph does the work.
+  // the two people. Copy only: the string is about 250 characters, so the box
+  // shows enough to recognize and the glyph does the work.
   function handleCopyContactCode(): void {
     copyContactCode(qrValue);
   }

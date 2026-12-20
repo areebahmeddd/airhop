@@ -130,9 +130,9 @@ extension Notification.Name {
 /// Outside the manager because AirhopRelaySocket reads it off the main actor, and
 /// the manager is @MainActor. Both sides read these, so the port cannot drift.
 enum AirhopTorEndpoint {
-  /// 39050, not 9050. Nothing else on the device is expected to hold it, and
-  /// keeping clear of the conventional Tor port avoids colliding with a
-  /// separately installed Tor the user is running for something else.
+  /// 39050, not 9050, to stay clear of a separately installed Tor on the
+  /// conventional port. bitchat uses the same port, so with Tor on in both
+  /// apps the second start is refused as `tor_port_busy`.
   static let socksHost = "127.0.0.1"
   static let socksPort = 39050
 }
@@ -234,7 +234,7 @@ public final class AirhopTorManager: ObservableObject {
     // acquires Arti's state-directory lock, and starting a transport opens a
     // listener and may reach the network. None of that belongs on the thread
     // drawing the settings screen.
-    Task.detached(priority: .userInitiated) { [weak self] in
+    Task.detached(priority: .userInitiated) {
       // Transports first, because Arti needs the ports they landed on and
       // those are assigned by the library rather than chosen.
       //
@@ -243,7 +243,7 @@ public final class AirhopTorManager: ObservableObject {
       // to have one.
       guard let ports = AirhopIPtProxy.shared.start(AirhopTransport.named(in: lines)) else {
         await MainActor.run {
-          self?.failAttempt(epoch)
+          self.failAttempt(epoch)
           completion?(.transports)
         }
         return
@@ -266,7 +266,7 @@ public final class AirhopTorManager: ObservableObject {
         AirhopIPtProxy.shared.stop()
       }
       await MainActor.run {
-        guard let self, epoch == self.attemptEpoch else {
+        guard epoch == self.attemptEpoch else {
           // Superseded by a later attempt, which owns the outcome.
           // Reported as success: the path monitor bumps the epoch on a
           // network change, and failing here would have the JS side
@@ -452,9 +452,9 @@ public final class AirhopTorManager: ObservableObject {
   func wipeState() async {
     // Revoke auto-start consent first, or the wipe does not stick. A live
     // NWPathMonitor calls ensureRunningOnForeground() on every satisfied
-    // path update and its only gate is this flag, so a Wi-Fi to cellular
-    // handover seconds later would restart Arti and repopulate exactly the
-    // evidence this exists to destroy.
+    // path update in the foreground and this flag is what gates it, so a
+    // Wi-Fi to cellular handover seconds later would restart Arti and
+    // repopulate exactly the evidence this exists to destroy.
     allowAutoStart = false
     bridgeLines = ""
     #if canImport(Network)
@@ -591,10 +591,13 @@ public final class AirhopTorManager: ObservableObject {
       guard pathMonitor == nil else { return }
       let monitor = NWPathMonitor()
       pathMonitor = monitor
+      // Only in the foreground: in the background Arti is dormant on purpose,
+      // and the return to the foreground wakes it anyway.
       monitor.pathUpdateHandler = { [weak self] path in
         guard path.status == .satisfied else { return }
         Task { @MainActor in
-          self?.ensureRunningOnForeground()
+          guard let self, self.isAppForeground else { return }
+          self.ensureRunningOnForeground()
         }
       }
       monitor.start(queue: DispatchQueue.global(qos: .utility))

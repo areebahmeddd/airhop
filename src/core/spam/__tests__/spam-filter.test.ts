@@ -1,5 +1,5 @@
-// The public spam filter, case for case, so Airhop hides exactly what bitchat
-// hides.
+// The public spam filter, case for case, so Airhop hides what bitchat hides
+// except where spam-filter.ts says otherwise.
 
 import { countLinks } from "../link-counter";
 import { normalizeForComparison } from "../repetition-detector";

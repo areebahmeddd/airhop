@@ -72,7 +72,7 @@ export class World {
     this.rng = new Prng(this.seed);
     if (fakeTimersInstalled()) jest.setSystemTime(SIM_EPOCH_MS);
     // A sub-stream of its own, so a scenario drawing from `rng` does not shift
-    // every jitter the app draws, and the other way round.
+    // every jitter the app draws, and the other way around.
     const jitter = this.rng.fork("math-random");
     this.randomSpy = jest
       .spyOn(Math, "random")

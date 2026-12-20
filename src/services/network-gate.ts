@@ -2,9 +2,9 @@
 //
 // Predicates rather than one verdict, because the sites compose them
 // differently. The OS geocoder refuses a Tor claim on both platforms, since it
-// runs in a system process no app proxy reaches. The update check and a Blossom
-// request refuse it on iOS only, where nothing but the Nostr socket is proxied;
-// on Android the request rides Tor. All refuse with the internet off.
+// runs in a system process no app proxy reaches. A Blossom request refuses it
+// on iOS only, where nothing but the Nostr socket is proxied; on Android the
+// request rides Tor. All refuse with the internet off.
 //
 // Stores only, no native module, so the panic wipe and the stores that import
 // this stay loadable without a native host.

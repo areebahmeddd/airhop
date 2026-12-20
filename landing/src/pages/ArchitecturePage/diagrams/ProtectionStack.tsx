@@ -3,14 +3,24 @@ import { Caption, FILL, INK, LINE, MONO, MUTED } from "./primitives";
 export function ProtectionStack() {
   const rows = [
     ["Direct message", "Noise XX + Double Ratchet", "yes", "no"],
-    ["Direct attachment", "sealed in the recipient's Noise session", "yes", "no"],
+    [
+      "Direct attachment",
+      "sealed in the recipient's Noise session",
+      "yes",
+      "no",
+    ],
     [
       "DM over the internet",
       "NIP-17 gift wrap, sealed to a prekey between Airhop phones",
       "yes",
       "yes",
     ],
-    ["Courier envelope", "Noise X to a one-time prekey, else the static key", "yes", "yes"],
+    [
+      "Courier envelope",
+      "Noise X to a one-time prekey, else the static key",
+      "yes",
+      "yes",
+    ],
     ["Private channel", "XChaCha20-Poly1305, key in the link", "yes", "yes"],
     ["Private group", "ChaCha20-Poly1305 under an epoch key", "yes", "yes"],
     ["Public channel", "signed only, readable by design", "no", "yes"],
@@ -51,10 +61,23 @@ export function ProtectionStack() {
               stroke={LINE}
               strokeWidth={0.8}
             />
-            <text x={24} y={y + 21} fontFamily={MONO} fontSize={11} fontWeight={600} fill={INK}>
+            <text
+              x={24}
+              y={y + 21}
+              fontFamily={MONO}
+              fontSize={11}
+              fontWeight={600}
+              fill={INK}
+            >
               {r[0]}
             </text>
-            <text x={250} y={y + 21} fontFamily={MONO} fontSize={10.5} fill={MUTED}>
+            <text
+              x={250}
+              y={y + 21}
+              fontFamily={MONO}
+              fontSize={10.5}
+              fill={MUTED}
+            >
               {r[1]}
             </text>
             <text

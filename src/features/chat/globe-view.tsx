@@ -69,8 +69,8 @@ function font(family: string, size: number, weight: "500" | "600"): SkFont {
   return matchFont({ fontFamily: family, fontSize: size, fontWeight: weight });
 }
 
-// Line widths are bitchat's, in device pixels (`px` is one, in points), so a
-// coastline is the same hairline on every screen.
+// Line widths are in device pixels (`px` is one, in points), so a coastline is
+// the same hairline on every screen.
 function makeInk(Colors: ReturnType<typeof useThemeColors>): GlobeInk {
   const px = 1 / PixelRatio.get();
   return {
@@ -170,10 +170,9 @@ const GlobeCanvas = React.memo(function GlobeCanvas({
     );
   });
 
-  // Raw touches, read the way bitchat's touch surface reads them. Nothing in
-  // the picker competes for them, so the gesture is never activated; a manual
-  // gesture does not end on its own either, so it is ended once the last
-  // finger is off.
+  // Raw touches, for the engine's one handler. Nothing in the picker competes
+  // for them, so the gesture is never activated; a manual gesture does not
+  // end on its own either, so it is ended once the last finger is off.
   const gesture = useManualGesture({
     onTouchesDown: (e) => {
       "worklet";

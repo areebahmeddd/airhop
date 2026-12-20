@@ -7,9 +7,8 @@
 // cleared after the last, and any launch that finds it set replays the wipe.
 // Every step is a delete or a clear, so a replay is idempotent.
 //
-// One marker, where bitchat keeps two: its second covers
-// UserDefaults.synchronize() reporting a write that never landed. MMKV writes
-// reach a kernel-owned mmap that a force-stop cannot lose.
+// One marker is enough: MMKV writes reach a kernel-owned mmap that a force-stop
+// cannot lose, so no write can be reported and never land.
 //
 // The partition is deliberately absent from MMKV_STORE_IDS, since a wipe that
 // clears its own marker destroys the only thing that could finish the job.

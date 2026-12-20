@@ -118,6 +118,8 @@ export interface StoredMint {
   addedAtMs: number;
   name?: string;
   description?: string;
+  // NUT-06: the mint says its ecash is not backed by real funds.
+  demo?: boolean;
   units?: string[];
   supportedNuts?: number[];
   // cashu-ts `keyChain.cache`, verbatim. Public keys only, so not secret, but
@@ -946,6 +948,8 @@ export const useWalletStore = create<WalletState>()(
         set({ nutzapPubkey: pubkey });
       },
 
+      // ---- Backup / NUT-13 counters ----
+
       setBackupEnabled(enabled) {
         set(
           enabled
@@ -981,6 +985,8 @@ export const useWalletStore = create<WalletState>()(
       resetCounters() {
         set({ counters: {} });
       },
+
+      // ---- Claims and settled nutzaps ----
 
       markTokenClaimed(firstSecret) {
         set((state) =>

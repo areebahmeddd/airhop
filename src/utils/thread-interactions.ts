@@ -26,8 +26,18 @@ import { truncateToUtf8Bytes, utf8ByteLength } from "./utf8-budget";
 
 type ThreadRow = Pick<
   ChatMessage,
-  "id" | "text" | "senderID" | "isMine" | "isSystem" | "reactionID"
+  "id" | "text" | "senderID" | "isMine" | "isSystem" | "reactionID" | "status"
 >;
+
+// A reaction of this phone's that failed is taken to have reached nobody, so
+// it stays hidden but does not count, in the thread or the chat list: the chip
+// shows what peers were known to get, and the next tap adds the reaction
+// rather than taking it back.
+function isUnsentReaction(row: ThreadRow): boolean {
+  return (
+    row.isMine && row.status === "failed" && parseReaction(row.text) !== null
+  );
+}
 
 // The visible thread, aggregated. A row Airhop wrote (systemKey) holds Airhop's
 // words rather than the sender's, so it is a system line here too: it neither
@@ -35,7 +45,10 @@ type ThreadRow = Pick<
 export function threadReactions(
   rows: readonly (ThreadRow & Pick<ChatMessage, "systemKey">)[],
 ): ReactionSummary {
-  const entries: ReactionTimelineEntry[] = rows.map((row) => {
+  const unsent = rows.filter(isUnsentReaction);
+  const counted =
+    unsent.length === 0 ? rows : rows.filter((row) => !unsent.includes(row));
+  const entries: ReactionTimelineEntry[] = counted.map((row) => {
     const target = reactionTargetID(row);
     return {
       id: row.id,
@@ -46,7 +59,9 @@ export function threadReactions(
       ...(target !== row.id ? { aliasIDs: [target] } : {}),
     };
   });
-  return aggregateReactions(entries);
+  const summary = aggregateReactions(entries);
+  for (const row of unsent) summary.hiddenMessageIDs.add(row.id);
+  return summary;
 }
 
 // For a memoized bubble: a new summary rebuilds every array, so identity says
@@ -103,8 +118,11 @@ function reactionOffAfter(
 // reaction counts only while it stands: one added and taken back since leaves
 // nothing to report.
 export function previewRow<T extends ThreadRow>(
-  rows: readonly T[],
+  thread: readonly T[],
 ): T | undefined {
+  const rows = thread.some(isUnsentReaction)
+    ? thread.filter((row) => !isUnsentReaction(row))
+    : thread;
   const last = rows.length - 1;
   for (let i = last; i >= 0; i--) {
     if (!reactionOffAfter(rows, i, i) && !reactionOffAfter(rows, i, last)) {

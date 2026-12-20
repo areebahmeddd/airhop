@@ -221,6 +221,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "Lämna {name}? Du slutar få kanalens meddelanden, och historiken tas bort från den här enheten.",
   "chat.channels.more_options": "Fler val för {name}",
+  "chat.channels.row_hint": "Tryck två gånger och håll kvar för fler val",
   "chat.channels.teleported_tag": "{level}  ·  teleporterad",
 
   // ---- Chats: direct message list ----
@@ -233,8 +234,6 @@ export const strings: Strings = {
     "Detta tar bort konversationen från din lista och raderar dess meddelanden. Kontakten behålls, och ett nytt meddelande därifrån startar en ny chatt.",
   "chat.dm.in_range": "inom räckhåll",
   "chat.dm.row_hint": "Tryck två gånger och håll kvar för fler val",
-  "chat.channels.row_hint": "Tryck två gånger och håll kvar för fler val",
-  "chat.draft_preview": "Utkast: {draft}",
   "chat.dm.none": "Inga direktmeddelanden",
   "chat.dm.none_desc":
     "Gå till Mesh-fliken och tryck på en peer för att starta ett krypterat direktmeddelande.",
@@ -242,8 +241,6 @@ export const strings: Strings = {
   "chat.group.info": "Gruppinfo",
   "chat.dm.pin": "Fäst chatten",
   "chat.dm.unpin": "Lossa chatten",
-  "chat.pin_limit": "Högst {max} chattar kan fästas",
-  "chat.pin_limit_body": "Lossa en för att göra plats.",
   "chat.dm.mute": "Tysta chatten",
   "chat.dm.unmute": "Slå på ljudet för chatten",
   "chat.dm.clear_body":
@@ -266,6 +263,7 @@ export const strings: Strings = {
   "chat.more": "Mer",
   "chat.no_messages": "Inga meddelanden än",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "Utkast: {draft}",
   "chat.presence.nearby_none": "Ingen i närheten",
   "chat.presence.active_none": "Ingen aktiv",
   "chat.you": "Du",
@@ -273,6 +271,8 @@ export const strings: Strings = {
   "chat.a11y.group": "Gruppen {name}",
   "chat.a11y.muted": "tystad",
   "chat.a11y.pinned": "fäst",
+  "chat.pin_limit": "Högst {max} chattar kan fästas",
+  "chat.pin_limit_body": "Lossa en för att göra plats.",
 
   // ---- Chats: start something new ----
   "chat.new.title": "Börja något nytt",
@@ -516,7 +516,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "Hoppa till senaste meddelandet",
   "chat.thread.nostr_key": "Publik Nostr-nyckel",
   "chat.thread.in_range": "Inom räckhåll",
-  "chat.voice.not_recorded": "Röstmeddelandet spelades inte in",
   "chat.thread.message": "Meddelande",
   "chat.thread.message_placeholder": "Meddelande…",
   "chat.thread.length_full": "Meddelandet är fullt",
@@ -611,9 +610,16 @@ export const strings: Strings = {
   "chat.info.sending": "Skickar…",
   "chat.info.failed": "Sändningen misslyckades",
   "chat.info.courier": "Buret av en vän",
+  "chat.info.courier_desc":
+    "Överlämnat till meshen för leverans efter bästa förmåga",
   "chat.info.sent": "Skickat",
   "chat.info.queued": "Väntar på att skickas",
+  "chat.info.queued_desc":
+    "Hålls kvar på den här telefonen tills det finns en väg fram till dem",
   "chat.info.waiting": "Väntar…",
+  "chat.info.reclaimed": "Tillbakataget",
+  "chat.info.reclaimed_desc":
+    "Du tog tillbaka betalningen till din plånbok, så den levereras inte",
   "chat.action.info": "Meddelandeinfo",
   "chat.action.save_photos": "Spara bland foton",
   "chat.action.save_copy": "Spara en kopia",
@@ -656,48 +662,6 @@ export const strings: Strings = {
   "chat.attach.live": "Sänd live",
   "chat.attach.live_desc": "Strömma din kamera till folk i närheten",
   "chat.attach.title": "Bifoga",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "Plats delad",
-  "chat.location.received_summary": "Delade sin plats",
-  "chat.location.title": "Plats",
-  "chat.location.away": "{distance} {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "Öppna i Kartor",
-  "chat.location.no_forward": "Platser vidarebefordras inte",
-  "chat.location.no_forward_body":
-    "En plats skickas till en person. Dela din egen i stället om du vill att någon annan ska ha den.",
-  "chat.location.no_fix": "Tillåt plats för att se hur långt bort det här är",
-  "chat.location.send_title": "Skicka din plats",
-  "chat.location.send_body":
-    "{name} ser en enda punkt: var du är nu. Den fortsätter inte att uppdateras.",
-  "chat.location.send": "Skicka plats",
-  "chat.location.finding": "Hittar din plats…",
-  "chat.location.no_location": "Din plats kunde inte hämtas",
-  "chat.location.no_location_body":
-    "Tillåt platsåtkomst och se till att platstjänsterna är på, och försök sedan igen.",
-  "chat.location.not_delivered": "Din plats kunde inte skickas",
-  "chat.location.not_delivered_body":
-    "En plats är bara värd att skicka så länge den är aktuell, så den läggs inte i kö till senare. Försök igen när {name} går att nå.",
-  "chat.location.direction.n": "norr",
-  "chat.location.direction.ne": "nordost",
-  "chat.location.direction.e": "öster",
-  "chat.location.direction.se": "sydost",
-  "chat.location.direction.s": "söder",
-  "chat.location.direction.sw": "sydväst",
-  "chat.location.direction.w": "väster",
-  "chat.location.direction.nw": "nordväst",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "Ringning skickad",
-  "chat.ring.received_summary": "Ringde dig",
-  "chat.ring.alert.title": "{sender} ringer dig",
-  "chat.ring.alert.body": "Kolla dina meddelanden",
-  "chat.ring.alert.open": "Öppna",
-  "chat.ring.alert.snooze": "Snooza i 1 timme",
-  "chat.ring.sent_snoozed": "Ringning skickad · uppskjuten",
-  "chat.ring.sent_too_soon": "Ringning skickad · för tidigt",
-  "chat.ring.sent_not_allowed": "Ringning skickad · inte tillåten",
   "chat.attach.send_anyway": "Skicka ändå",
   "chat.attach.bitchat_unopenable": "De kanske inte kan öppna det här",
   "chat.attach.bitchat_unopenable_body":
@@ -778,6 +742,48 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "En platskanal når fram över internet, och foton, filer och röstmeddelanden går över Bluetooth, så de skulle aldrig komma fram.",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "Plats delad",
+  "chat.location.received_summary": "Delade sin plats",
+  "chat.location.title": "Plats",
+  "chat.location.away": "{distance} {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "Öppna i Kartor",
+  "chat.location.no_forward": "Platser vidarebefordras inte",
+  "chat.location.no_forward_body":
+    "En plats skickas till en person. Dela din egen i stället om du vill att någon annan ska ha den.",
+  "chat.location.no_fix": "Tillåt plats för att se hur långt bort det här är",
+  "chat.location.send_title": "Skicka din plats",
+  "chat.location.send_body":
+    "{name} ser en enda punkt: var du är nu. Den fortsätter inte att uppdateras.",
+  "chat.location.send": "Skicka plats",
+  "chat.location.finding": "Hittar din plats…",
+  "chat.location.no_location": "Din plats kunde inte hämtas",
+  "chat.location.no_location_body":
+    "Tillåt platsåtkomst och se till att platstjänsterna är på, och försök sedan igen.",
+  "chat.location.not_delivered": "Din plats kunde inte skickas",
+  "chat.location.not_delivered_body":
+    "En plats är bara värd att skicka så länge den är aktuell, så den läggs inte i kö till senare. Försök igen när {name} går att nå.",
+  "chat.location.direction.n": "norr",
+  "chat.location.direction.ne": "nordost",
+  "chat.location.direction.e": "öster",
+  "chat.location.direction.se": "sydost",
+  "chat.location.direction.s": "söder",
+  "chat.location.direction.sw": "sydväst",
+  "chat.location.direction.w": "väster",
+  "chat.location.direction.nw": "nordväst",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "Ringning skickad",
+  "chat.ring.received_summary": "Ringde dig",
+  "chat.ring.alert.title": "{sender} ringer dig",
+  "chat.ring.alert.body": "Kolla dina meddelanden",
+  "chat.ring.alert.open": "Öppna",
+  "chat.ring.alert.snooze": "Snooza i 1 timme",
+  "chat.ring.sent_snoozed": "Ringning skickad · uppskjuten",
+  "chat.ring.sent_too_soon": "Ringning skickad · för tidigt",
+  "chat.ring.sent_not_allowed": "Ringning skickad · inte tillåten",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "Röstmeddelanden går inte här",
   "chat.voice.hold_live": "Håll in för att prata live",
@@ -791,6 +797,7 @@ export const strings: Strings = {
   "chat.voice.limit_sent":
     "Gränsen på två minuter är nådd, meddelandet skickat",
   "chat.voice.stop_send": "Stoppa inspelningen och skicka",
+  "chat.voice.not_recorded": "Röstmeddelandet spelades inte in",
   "chat.video_note.hold": "Håll in för att spela in en videoanteckning",
   "chat.video_note.a11y_toggle":
     "Tryck två gånger för att starta eller stoppa inspelningen.",
@@ -818,17 +825,6 @@ export const strings: Strings = {
   "chat.live_video.audience_room": "Alla inom Bluetooth-räckvidd kan titta.",
   "chat.live_video.audience_dm": "Bara {name} kan titta.",
   "chat.live_video.nobody": "Ingen är inom räckhåll för att titta just nu.",
-  "chat.live_video.quality_low": "Låg",
-  "chat.live_video.quality_medium": "Mellan",
-  "chat.live_video.quality_high": "Hög",
-  "chat.live_video.quality_low_hint": "Når folk flera hopp bort via Bluetooth",
-  "chat.live_video.quality_medium_hint":
-    "Skarpare, för tittare via Wi-Fi Aware eller samma Wi-Fi",
-  "chat.live_video.quality_high_hint":
-    "Skarpast, för tittare via Wi-Fi Aware eller samma Wi-Fi",
-  "chat.live_video.quality_needs_wifi": "Behöver Wi-Fi i närheten",
-  "chat.live_video.quality_bluetooth_note":
-    "Mellan och Hög behöver Wi-Fi i närheten",
   "chat.live_video.signal_good": "Hänger med",
   "chat.live_video.signal_weak": "Halkar efter",
   "chat.live_video.signal_poor": "För långsamt för video, bara ljud skickas",
@@ -873,13 +869,6 @@ export const strings: Strings = {
     "Allt i tokenet finns redan i din plånbok, så inget lades till.",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc":
-    "Överlämnat till meshen för leverans efter bästa förmåga",
-  "chat.info.queued_desc":
-    "Hålls kvar på den här telefonen tills det finns en väg fram till dem",
-  "chat.info.reclaimed": "Tillbakataget",
-  "chat.info.reclaimed_desc":
-    "Du tog tillbaka betalningen till din plånbok, så den levereras inte",
   "chat.info.about": "Om",
   "chat.info.group_desc":
     "En privat grupp. Bara medlemmarna kan läsa den, via Bluetooth eller internet.",
@@ -1257,7 +1246,7 @@ export const strings: Strings = {
   "wallet.send.building": "Bygger…",
   "wallet.send.build": "Bygg token",
   "wallet.send.inexact_body":
-    "Dina mynt kan inte bilda exakt {amount} {unit} offline. Det minsta tokenet du kan bygga är {spend} {unit}, och offline finns ingen växel: de extra {extra} {unit} går till mottagaren.\n\nAtt uppdatera hos minten medan du är online skulle dela dina mynt i valörer som går jämnt upp.",
+    "Dina mynt kan inte bilda exakt {amount} {unit} offline. Det minsta tokenet du kan bygga är {spend} {unit}, och offline finns ingen växel: de extra {extra} {unit} går till mottagaren.",
   "wallet.send.send_amount": "Skicka {amount}",
   "wallet.send.sent_to": "{amount} {unit} skickat till {name}",
   "wallet.send.sent_to_body":
@@ -1591,7 +1580,7 @@ export const strings: Strings = {
     "Meshtjänsten är inte igång, så det finns inget sätt att lämna över tokenet. Inget har dragits.",
   "wallet.xfer.could_not_send": "Kunde inte skicka",
   "wallet.xfer.inexact_body":
-    "Dina mynt kan inte bilda exakt {amount} {unit} offline. Det minsta tokenet du kan bygga är {spend} {unit}, och de extra {extra} {unit} går till dem utan något sätt att få tillbaka dem.\n\nAtt uppdatera hos minten medan du är online delar dina mynt i valörer som går jämnt upp.",
+    "Dina mynt kan inte bilda exakt {amount} {unit} offline. Det minsta tokenet du kan bygga är {spend} {unit}, och de extra {extra} {unit} går till dem utan något sätt att få tillbaka dem.",
   "wallet.xfer.send_amount": "Skicka {amount}",
   "wallet.xfer.mesh_offline": "Meshen är offline",
 
@@ -1961,72 +1950,16 @@ export const strings: Strings = {
   "settings.section.network": "Nätverk och reläer",
   "settings.section.network_desc":
     "Internet som reserv, Nostr-reläer, bitchat-kompatibilitet",
+  "settings.section.storage": "Lagring och data",
+  "settings.section.storage_desc": "Användning och cache",
   "settings.section.permissions": "Behörigheter",
   "settings.section.permissions_desc":
     "Bluetooth, plats, aviseringar, kamera, mikrofon",
-  "settings.section.storage": "Lagring och data",
   "settings.section.diagnostics": "Diagnostik",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "Transporter",
-  "settings.group.internet": "Internet",
-  "settings.group.nearby": "I närheten",
-  "settings.group.sync": "Synk",
-  "settings.group.messages": "Meddelanden",
-  "settings.group.local": "Lokalt",
-  "settings.group.media": "Media",
-  "settings.group.reset": "Återställning",
-  "settings.group.always_on": "Alltid på",
-  "settings.group.notifications": "Aviseringar",
-  "settings.group.lock": "Applås",
-  "settings.group.blocked": "Blockerade",
-  "settings.group.theme": "Tema",
-  "settings.group.font": "Teckensnitt",
-  "settings.group.language": "Språk",
   "settings.section.diagnostics_desc":
     "Anslutningsstatus och enheter i närheten",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "Bluetooth-länkar",
-  "settings.diag.ble_links_desc":
-    "Enheter som telefonen är direkt ansluten till",
-  "settings.diag.lan": "Lokalt nätverk",
-  "settings.diag.lan_desc": "Telefoner i samma Wi-Fi-nätverk",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "Telefon till telefon utan router",
-  "settings.diag.wifi_active": "Igång",
-  "settings.diag.wifi_unsupported": "Stöds inte på den här enheten",
-  "settings.diag.wifi_permission": "Blockerat av en behörighet",
-  "settings.diag.wifi_unavailable": "Inte tillgängligt just nu",
-  "settings.diag.wifi_unpaired": "Inget parkopplat",
-  "settings.diag.wifi_unknown": "Väntar på radion",
-  "settings.diag.relays": "Nostr-reläer",
-  "settings.diag.relays_desc":
-    "Används för platskanaler och räckvidd över internet",
-  "settings.diag.connected": "Ansluten",
-  "settings.diag.disconnected": "Inte ansluten",
-  "settings.diag.peer_direct": "Direktlänk",
-  "settings.diag.peer_relayed": "Hörd via en annan enhet",
-  "settings.diag.peer_relay_direct": "Relänod · Direktlänk",
-  "settings.diag.peer_relay_relayed": "Relänod · Hörd via en annan enhet",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "Ingen signalavläsning",
-  "settings.diag.no_peers": "Ingen inom räckhåll",
-  "settings.diag.gcs_size": "Filterstorlek",
-  "settings.diag.gcs_size_desc": "Största synkfilter som skickats ut",
-  "settings.diag.fpr": "Andel falska träffar",
-  "settings.diag.fpr_desc":
-    "Hur ofta filtret påstår att vi har ett paket vi saknar",
-  "settings.diag.footnote":
-    "Inget här går att ändra. Värdena är låsta för att Airhop ska förbli kompatibelt med bitchat.",
-  "settings.diag.share": "Dela diagnostik",
-  "settings.diag.share_desc":
-    "Anslutnings- och inställningsdetaljer för en felrapport. Meddelanden, namn och nycklar utesluts.",
-  "settings.diag.share_fallback":
-    "Det gick inte att öppna delning. Rapporten kopierades i stället.",
-  "settings.section.storage_desc": "Användning och cache",
   "settings.section.appearance": "Utseende",
-  "settings.section.appearance_desc": "Tema, teckensnitt och språk",
+  "settings.section.appearance_desc": "Tema och språk",
   "settings.section.help": "Hjälp och synpunkter",
   "settings.section.help_desc":
     "Kontakta oss, rapportera en bugg eller läs vanliga frågor",
@@ -2034,6 +1967,22 @@ export const strings: Strings = {
   "settings.section.support_desc": "Hjälp till att hålla utvecklingen igång",
   "settings.section.about": "Om",
   "settings.section.about_desc": "Version, ändringslogg och källkod",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "Meddelanden",
+  "settings.group.media": "Media",
+  "settings.group.reset": "Återställning",
+  "settings.group.always_on": "Alltid på",
+  "settings.group.lock": "Applås",
+  "settings.group.notifications": "Aviseringar",
+  "settings.group.blocked": "Blockerade",
+  "settings.group.internet": "Internet",
+  "settings.group.local": "Lokalt",
+  "settings.group.transports": "Transporter",
+  "settings.group.nearby": "I närheten",
+  "settings.group.sync": "Synk",
+  "settings.group.theme": "Tema",
+  "settings.group.language": "Språk",
 
   // ---- Settings: general ----
   "settings.general.undo": "Ångra sändning",
@@ -2232,7 +2181,7 @@ export const strings: Strings = {
     "Att hålla in mikrofonen skickar din röst till alla inom Bluetooth-räckhåll medan du talar, och deras röst spelas upp i din telefon. När du släpper skickas samma ljud också som ett röstmeddelande.",
   "settings.conn.live_voice_off_title": "Stänga av direktröst?",
   "settings.conn.live_voice_off_body":
-    "Att hålla in mikrofonen spelar in ett röstmeddelande i stället. Det skickas när du släpper, och ingen hör det förrän de spelar upp det.",
+    "Du kan inte längre prata direkt, och andras direktröst spelas inte upp. Den kommer ändå fram som ett röstmeddelande.",
   "settings.conn.live_video": "Livevideo",
   "settings.conn.live_video_desc":
     "Strömma din kamera till folk i närheten och se deras",
@@ -2248,7 +2197,7 @@ export const strings: Strings = {
     "Skicka Nostr-trafik genom Tor för extra integritet",
   "settings.conn.tor_on_title": "Skicka Nostr-trafik genom Tor?",
   "settings.conn.tor_on_body":
-    "Reläer slutar se din IP-adress. Det tar längre tid att ansluta och meddelanden kommer fram långsammare. Bluetooth påverkas inte.",
+    "Nostr-reläer slutar se din IP-adress. Det tar längre tid att ansluta och meddelanden kommer fram långsammare. Bluetooth påverkas inte.",
   "settings.conn.tor_off_title": "Stänga av Tor-routing?",
   "settings.conn.tor_off_body":
     "Nostr-trafiken går tillbaka över din vanliga uppkoppling, så reläerna ser din IP-adress igen. Bluetooth påverkas inte i något av fallen.",
@@ -2302,7 +2251,7 @@ export const strings: Strings = {
     "Dina öppna #bluetooth-meddelanden publiceras till din stadsdel över internet, så folk bortom Bluetooth-räckhåll kan läsa dem. Din telefon bär också bryggade meddelanden åt telefoner i närheten med din data. Privata meddelanden bryggas aldrig, och ”endast i närheten” håller ett enskilt meddelande lokalt.",
   "settings.conn.bridge_off_title": "Stänga av meshbryggan?",
   "settings.conn.bridge_off_body":
-    "Dina öppna #bluetooth-meddelanden stannar inom Bluetooth-räckhåll igen, och din telefon slutar bära bryggade meddelanden åt andra. Meddelanden som en brygga i närheten för fram över Bluetooth visas fortfarande här.",
+    "Dina öppna #bluetooth-meddelanden stannar inom Bluetooth-räckhåll igen, och din telefon slutar bära bryggade meddelanden åt andra.",
   "settings.conn.bridge_needs_location": "Meshbryggan behöver plats",
   "settings.conn.bridge_needs_location_desc":
     "Den hittar din stadsdel utifrån en platsbestämning. Ge platsbehörighet för att börja brygga.",
@@ -2313,6 +2262,23 @@ export const strings: Strings = {
     "Tor, bryggan och gatewayen använder alla internet. Slå på Internet som reserv under Nätverk för att använda dem.",
   "settings.conn.turn_on": "Slå på",
   "settings.conn.turn_off": "Stäng av",
+
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "Meshtrafik",
+  "settings.storage.storage_usage": "Lagringsanvändning",
+  "settings.storage.storage_usage_desc":
+    "Meddelanden, ecash och cachade bilagor",
+  "settings.storage.session_usage":
+    "Den här sessionen · {sent} skickat, {received} mottaget",
+  "settings.storage.cache": "Cache",
+  "settings.storage.cache_desc": "{size} bilagor",
+  "settings.storage.clear_cache": "Rensa bilagecachen",
+  "settings.storage.clear": "Rensa",
+  "settings.storage.clear_title": "Rensa cachad media?",
+  "settings.storage.clear_body":
+    "Foton, videor, röstmeddelanden och filer tas bort från enheten, både skickade och mottagna. De går inte att hämta igen: bubblorna säger till om det, och du kan be avsändaren skicka på nytt. Meddelanden och plånbok är orörda.",
+  "settings.storage.cleared": "Cachen rensad",
+  "settings.storage.freed": "Frigjorde {size}.",
 
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "Bluetooth",
@@ -2338,30 +2304,51 @@ export const strings: Strings = {
     "Öppna systeminställningarna för att ändra behörigheten",
   "settings.permissions.system": "System",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "Meshtrafik",
-  "settings.storage.storage_usage": "Lagringsanvändning",
-  "settings.storage.storage_usage_desc":
-    "Meddelanden, ecash och cachade bilagor",
-  "settings.storage.session_usage":
-    "Den här sessionen · {sent} skickat, {received} mottaget",
-  "settings.storage.cache": "Cache",
-  "settings.storage.cache_desc": "{size} bilagor",
-  "settings.storage.clear_cache": "Rensa bilagecachen",
-  "settings.storage.clear": "Rensa",
-  "settings.storage.clear_title": "Rensa cachad media?",
-  "settings.storage.clear_body":
-    "Foton, videor, röstmeddelanden och filer tas bort från enheten, både skickade och mottagna. De går inte att hämta igen: bubblorna säger till om det, och du kan be avsändaren skicka på nytt. Meddelanden och plånbok är orörda.",
-  "settings.storage.cleared": "Cachen rensad",
-  "settings.storage.freed": "Frigjorde {size}.",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "Bluetooth-länkar",
+  "settings.diag.ble_links_desc":
+    "Enheter som telefonen är direkt ansluten till",
+  "settings.diag.lan": "Lokalt nätverk",
+  "settings.diag.lan_desc": "Telefoner i samma Wi-Fi-nätverk",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "Telefon till telefon utan router",
+  "settings.diag.wifi_active": "Igång",
+  "settings.diag.wifi_unsupported": "Stöds inte på den här enheten",
+  "settings.diag.wifi_permission": "Blockerat av en behörighet",
+  "settings.diag.wifi_unavailable": "Inte tillgängligt just nu",
+  "settings.diag.wifi_unpaired": "Inget parkopplat",
+  "settings.diag.wifi_unknown": "Väntar på radion",
+  "settings.diag.relays": "Nostr-reläer",
+  "settings.diag.relays_desc":
+    "Används för platskanaler och räckvidd över internet",
+  "settings.diag.connected": "Ansluten",
+  "settings.diag.disconnected": "Inte ansluten",
+  "settings.diag.peer_direct": "Direktlänk",
+  "settings.diag.peer_relayed": "Hörd via en annan enhet",
+  "settings.diag.peer_relay_direct": "Relänod · Direktlänk",
+  "settings.diag.peer_relay_relayed": "Relänod · Hörd via en annan enhet",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "Ingen signalavläsning",
+  "settings.diag.no_peers": "Ingen inom räckhåll",
+  "settings.diag.gcs_size": "Filterstorlek",
+  "settings.diag.gcs_size_desc": "Största synkfilter som skickats ut",
+  "settings.diag.fpr": "Andel falska träffar",
+  "settings.diag.fpr_desc":
+    "Hur ofta filtret påstår att vi har ett paket vi saknar",
+  "settings.diag.footnote":
+    "Inget här går att ändra. Värdena är låsta för att Airhop ska förbli kompatibelt med bitchat.",
+  "settings.diag.share": "Dela diagnostik",
+  "settings.diag.share_desc":
+    "Anslutnings- och inställningsdetaljer för en felrapport. Meddelanden, namn och nycklar utesluts.",
+  "settings.diag.share_fallback":
+    "Det gick inte att öppna delning. Rapporten kopierades i stället.",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "Ställ in utseendet på {value}",
-  "settings.font.set_a11y": "Ställ in det fasta teckensnittet på {value}",
-  "settings.font.system": "System",
-  "settings.font.system_desc": "Använder enhetens vanliga fasta teckensnitt",
-  "settings.font.jetbrains": "JetBrains Mono",
-  "settings.font.jetbrains_desc": "Modernt och lättläst",
+  "settings.theme.light": "Ljust",
+  "settings.theme.light_desc": "Använd alltid den ljusa paletten",
+  "settings.theme.dark": "Mörkt",
+  "settings.theme.dark_desc": "Använd alltid den mörka paletten",
   "settings.language.en": "Engelska",
   "settings.language.am": "Amhariska",
   "settings.language.ar": "Arabiska",
@@ -2410,10 +2397,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "Öppna Airhop igen för att slutföra",
   "settings.language.rtl_body":
     "Att byta till {value} ändrar läsriktningen, och Airhop kan bara byta riktning när appen startar. Stäng den och öppna den igen för att slutföra bytet. Inget går förlorat, och din mesh förblir ansluten tills du gör det.",
-  "settings.theme.light": "Ljust",
-  "settings.theme.light_desc": "Använd alltid den ljusa paletten",
-  "settings.theme.dark": "Mörkt",
-  "settings.theme.dark_desc": "Använd alltid den mörka paletten",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "Online",
@@ -2565,29 +2548,11 @@ export const strings: Strings = {
   "settings.about.licenses_desc": "Tredjepartspaket med öppen källkod",
   "settings.about.licenses_a11y": "Visa tredjepartslicenser",
   "settings.version.codename": "Kodnamn",
-  "settings.version.checking": "Söker",
   "settings.version.check": "Sök efter uppdateringar",
-  "settings.version.checking_title": "Söker efter uppdateringar",
-  "settings.version.up_to_date": "Du har den senaste versionen.",
-  "settings.version.release_notes": "Visa versionsinformation",
   "settings.version.credit": "Gjord med {heart} av {author}",
   "settings.version.heart_a11y": "kärlek",
   "settings.version.number": "Version {version}",
-  "settings.version.update_to": "Uppdatera till {version}",
-  "settings.version.update_to_a11y": "Uppdatera till version {version}",
   "settings.version.released_under": "Utgiven under {license}",
-  "settings.version.notes_a11y":
-    "Visa versionsinformation för version {version}",
-  "settings.version.tor_paused":
-    "Uppdateringskontrollen är pausad medan Tor är på, så den inte kan läcka din IP. Titta på utgåvesidan i en webbläsare.",
-  "settings.version.internet_off":
-    "Uppdateringar är pausade medan internet är avstängt. Slå på {setting} i Inställningar.",
-  "settings.version.check_failed":
-    "Kunde inte söka efter uppdateringar. Kontrollera din uppkoppling och försök igen.",
-  "settings.version.downloading": "Laddar ner {percent} %",
-  "settings.version.install": "Installera",
-  "settings.version.download_failed":
-    "Nedladdningen misslyckades. Kontrollera din anslutning och försök igen.",
 
   // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.too_large": "{kind} är {size}, över gränsen på {cap}.",
@@ -2672,6 +2637,16 @@ export const plurals: Plurals = {
     other: "för {count} dagar sedan",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    one: "{label}, {count} oläst",
+    other: "{label}, {count} olästa",
+  },
+  "a11y.new_count": {
+    one: "{label}, {count} ny",
+    other: "{label}, {count} nya",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     one: "Visa {count} till",
@@ -2683,53 +2658,34 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    one: "{label}, {count} oläst",
-    other: "{label}, {count} olästa",
-  },
-  "a11y.new_count": {
-    one: "{label}, {count} ny",
-    other: "{label}, {count} nya",
-  },
   "chat.a11y.unread": {
     one: "{count} oläst",
     other: "{count} olästa",
   },
-  "chat.thread.length_left": {
-    one: "{count} kvar",
-    other: "{count} kvar",
+  "chat.presence.active": {
+    one: "{count} aktiv",
+    other: "{count} aktiva",
   },
-  "settings.general.retention_days": {
-    one: "{count} dag",
-    other: "{count} dagar",
+  "chat.presence.nearby": {
+    one: "{count} i närheten",
+    other: "{count} i närheten",
   },
-  "chat.info.group_reach": {
-    one: "{reachable} av {count} medlem nåbar",
-    other: "{reachable} av {count} medlemmar nåbara",
+  "chat.presence.members": {
+    one: "{count} medlem",
+    other: "{count} medlemmar",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     one: "Privat grupp  ·  {count} medlem",
     other: "Privat grupp  ·  {count} medlemmar",
   },
-  "chat.select.count": {
-    one: "{count} vald",
-    other: "{count} valda",
-  },
-  "chat.select.forward": {
-    one: "Vidarebefordra {count} meddelande",
-    other: "Vidarebefordra {count} meddelanden",
-  },
-  "chat.forward.too_many_public": {
-    one: "Ett offentligt rum visar bara {count} meddelande i rad från en och samma person, så resten skulle gå förlorat. Vidarebefordra färre åt gången.",
-    other:
-      "Ett offentligt rum visar bara {count} meddelanden i rad från en och samma person, så resten skulle gå förlorat. Vidarebefordra färre åt gången.",
-  },
-  "chat.voice.live_speaking_count": {
-    one: "{count} talar",
-    other: "{count} talar",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    one: "{count} kvar",
+    other: "{count} kvar",
+  },
   "chat.thread.queued_more": {
     one: "{count} till väntar på att skickas",
     other: "{count} till väntar på att skickas",
@@ -2754,10 +2710,34 @@ export const plurals: Plurals = {
     one: "{count} nytt brådskande anslag · öppna Anslag",
     other: "{count} nya brådskande anslag · öppna Anslag",
   },
+  "chat.select.count": {
+    one: "{count} vald",
+    other: "{count} valda",
+  },
+  "chat.select.forward": {
+    one: "Vidarebefordra {count} meddelande",
+    other: "Vidarebefordra {count} meddelanden",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    one: "{reachable} av {count} medlem nåbar",
+    other: "{reachable} av {count} medlemmar nåbara",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    one: "{count} talar",
+    other: "{count} talar",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     one: "Lägg till {count}",
     other: "Lägg till {count}",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     one: "bleknar om {count} timme",
     other: "bleknar om {count} timmar",
@@ -2778,38 +2758,46 @@ export const plurals: Plurals = {
     other: "Rensa alla {count} aviseringar",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    one: "Ett offentligt rum visar bara {count} meddelande i rad från en och samma person, så resten skulle gå förlorat. Vidarebefordra färre åt gången.",
+    other:
+      "Ett offentligt rum visar bara {count} meddelanden i rad från en och samma person, så resten skulle gå förlorat. Vidarebefordra färre åt gången.",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    one: "Meshbrygga på · {count} person på andra sidan bryggan",
+    other: "Meshbrygga på · {count} personer på andra sidan bryggan",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     one: "{count} peer inom räckhåll",
     other: "{count} peers inom räckhåll",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     one: "{count} hopp bort",
     other: "{count} hopp bort",
   },
-  "chat.presence.active": {
-    one: "{count} aktiv",
-    other: "{count} aktiva",
-  },
-  "chat.presence.nearby": {
-    one: "{count} i närheten",
-    other: "{count} i närheten",
-  },
-  "chat.presence.members": {
-    one: "{count} medlem",
-    other: "{count} medlemmar",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    one: "Meshbrygga på · {count} person på andra sidan bryggan",
-    other: "Meshbrygga på · {count} personer på andra sidan bryggan",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    one: "Avgifterna kontrollerades senast för {count} dag sedan. Om minten har höjt sin avgift sedan dess kan sändningen kosta lite mer.",
+    other:
+      "Avgifterna kontrollerades senast för {count} dagar sedan. Om minten har höjt sin avgift sedan dess kan sändningen kosta lite mer.",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     one: "Saldot är uppdelat på {count} mint. Flytta det till en.",
     other: "Saldot är uppdelat på {count} mintar. Flytta det till en.",
+  },
+  "wallet.mint.unconfirmed_count": {
+    one: "{count} obekräftad",
+    other: "{count} obekräftade",
   },
   "wallet.mint.remove_pending": {
     one: "{count} betalning hos {mint} har inte slutförts än. Att ta bort minten överger den, med allt den fortfarande skulle föra tillbaka.",
@@ -2841,6 +2829,10 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    one: "{count} mynt var redan förbrukat och har tagits bort.",
+    other: "{count} mynt var redan förbrukade och har tagits bort.",
+  },
   "wallet.activity.show_more": {
     one: "Visa {count} till",
     other: "Visa {count} till",
@@ -2849,29 +2841,18 @@ export const plurals: Plurals = {
     one: "Visa {count} betalning till",
     other: "Visa {count} betalningar till",
   },
-  "wallet.mint.unconfirmed_count": {
-    one: "{count} obekräftad",
-    other: "{count} obekräftade",
-  },
-  "wallet.send.stale_fee_note": {
-    one: "Avgifterna kontrollerades senast för {count} dag sedan. Om minten har höjt sin avgift sedan dess kan sändningen kosta lite mer.",
-    other:
-      "Avgifterna kontrollerades senast för {count} dagar sedan. Om minten har höjt sin avgift sedan dess kan sändningen kosta lite mer.",
-  },
-  "wallet.spent_removed_detail": {
-    one: "{count} mynt var redan förbrukat och har tagits bort.",
-    other: "{count} mynt var redan förbrukade och har tagits bort.",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    one: "{count} radiolänk öppen",
-    other: "{count} radiolänkar öppna",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     one: "{count} sekund",
     other: "{count} sekunder",
   },
+  "settings.general.retention_days": {
+    one: "{count} dag",
+    other: "{count} dagar",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     one: "{count} av {max} tillagt",
     other: "{count} av {max} tillagda",
@@ -2882,7 +2863,13 @@ export const plurals: Plurals = {
       "Du kan lägga till {count} reläer. Ta bort ett för att lägga till ett annat.",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    one: "{count} radiolänk öppen",
+    other: "{count} radiolänkar öppna",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     one: "{count} överföring",
     other: "{count} överföringar",

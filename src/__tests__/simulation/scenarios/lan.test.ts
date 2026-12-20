@@ -13,12 +13,12 @@
 //     where consent is a precondition, because an mDNS record tells everyone on
 //     the network, and whoever runs it, that this phone is carrying Airhop.
 //   * A message crosses between an iPhone and an Android phone. Neither
-//     Bluetooth range nor WiFi Aware is available here, so if it arrives, it
+//     Bluetooth range nor Wi-Fi Aware is available here, so if it arrives, it
 //     arrived over LAN. This is the gap the transport exists to fill.
 //   * A crowded network does not become a full mesh. Thirty phones each hold
 //     eight links, not twenty-nine.
 //   * Client isolation looks like an empty network and not like a bug. Most
-//     venue WiFi lets mDNS through and drops the TCP, and the app cannot tell
+//     venue Wi-Fi lets mDNS through and drops the TCP, and the app cannot tell
 //     before trying.
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
@@ -34,8 +34,8 @@ jest.mock("@bridge/NativeAirhopLAN", () => {
   const shim = require("../../harness/bridge-shim");
   return { __esModule: true, default: shim.lanBridge };
 });
-// Live voice is offered only where the native module exists. Without this,
-// L06 would pass without having asked anything.
+// Live voice is offered only where the native module exists, so without this
+// L06's live voice check could never pass.
 jest.mock("@bridge/NativeAirhopVoice", () => {
   const { createNativeVoiceMock } = require("../harness/media-fabric");
   return { __esModule: true, default: createNativeVoiceMock().module };
@@ -126,7 +126,7 @@ test("L01 nothing is published until the user turns the transport on", async () 
 test("L02 an iPhone and an Android phone meet over the network", async () => {
   const s = (scenario = new Scenario({
     id: "L02",
-    title: "the gap WiFi Aware cannot fill",
+    title: "the gap Wi-Fi Aware cannot fill",
     seed: 701,
   }));
   const { lan, devices } = room(s, [

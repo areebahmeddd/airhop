@@ -124,7 +124,7 @@ test("C03 replaying captured packets does not duplicate anything", async () => {
   // The original has to land, or "nothing was added" would be measured
   // against a thread that never had it.
   s.check(
-    "the original arrived once",
+    "the original arrived",
     await waitFor(
       s.world,
       () => bob.texts(channel).includes("the message worth replaying"),
@@ -495,11 +495,11 @@ test("C07 seeded soak: eight phones, hundreds of random events", async () => {
     s,
     Array.from({ length: 8 }, (_, i) => android(`p${String(i)}`, 5 + i * 7)),
   );
-  // WiFi runs alongside Bluetooth for the whole soak.
+  // Wi-Fi runs alongside Bluetooth for the whole soak.
   //
   // Every scenario in wifi.test.ts is deterministic and small: two or three phones,
   // a link brought up or torn down at a moment the test chose. None of that
-  // answers what happens when WiFi flaps in a crowded room while people
+  // answers what happens when Wi-Fi flaps in a crowded room while people
   // background their phones and the Bluetooth radio is already degraded. The
   // phones here are all Android, so any pair can link.
   const wifi = new WifiFabric(s.world);
@@ -584,7 +584,7 @@ test("C07 seeded soak: eight phones, hundreds of random events", async () => {
       },
     },
     {
-      name: "two phones find each other over WiFi",
+      name: "two phones find each other over Wi-Fi",
       run: () => {
         const a = rng.pick(devices);
         const b = rng.pick(devices.filter((d) => d.id !== a.id));
@@ -592,7 +592,7 @@ test("C07 seeded soak: eight phones, hundreds of random events", async () => {
       },
     },
     {
-      name: "a WiFi link drops",
+      name: "a Wi-Fi link drops",
       run: () => {
         const a = rng.pick(devices);
         const b = rng.pick(devices.filter((d) => d.id !== a.id));
@@ -653,11 +653,11 @@ test("C07 seeded soak: eight phones, hundreds of random events", async () => {
     radio.packetsDelivered > 100,
     `${radio.packetsDelivered} packets, ${radio.packetsDropped} dropped, ${radio.packetsCorrupted} corrupted`,
   );
-  // Without this, the two WiFi actions could be silently doing nothing and the
+  // Without this, the two Wi-Fi actions could be silently doing nothing and the
   // soak would still pass every invariant, which is the failure mode where a
   // test reports coverage it does not have.
   s.check(
-    "WiFi was genuinely part of the churn, not a no-op action",
+    "Wi-Fi was genuinely part of the churn, not a no-op action",
     wifi.framesCarried > 0,
     `${wifi.framesCarried} frames, ${wifi.bytesCarried} bytes, ${wifi.linkCount()} links still up`,
   );

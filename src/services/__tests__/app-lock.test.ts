@@ -236,6 +236,20 @@ describe("across a remount", () => {
     stop();
   });
 
+  // A wipe resumed at launch resets the settings before the shell subscribes,
+  // so the change itself is never seen.
+  it("stands down a lock already turned off before it subscribes", () => {
+    setLock(true, 0);
+    noteBackground(at(0));
+    expect(phase()).toBe("locked");
+    setLock(false);
+
+    const stop = watchAppLock();
+
+    expect(phase()).toBe("open");
+    stop();
+  });
+
   it("leaves a locked lock alone when it remounts already back", () => {
     setLock(true, 0);
     noteBackground(at(0));

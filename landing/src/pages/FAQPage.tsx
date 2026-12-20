@@ -17,8 +17,12 @@ function toPlainText(node: React.ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(toPlainText).join("");
   if (isValidElement(node)) {
-    const text = toPlainText((node.props as { children?: React.ReactNode }).children);
-    return typeof node.type === "string" && BLOCK_TAGS.has(node.type) ? ` ${text} ` : text;
+    const text = toPlainText(
+      (node.props as { children?: React.ReactNode }).children,
+    );
+    return typeof node.type === "string" && BLOCK_TAGS.has(node.type)
+      ? ` ${text} `
+      : text;
   }
   return "";
 }
@@ -68,7 +72,10 @@ export default function FAQPage() {
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: schema }}
+      />
       <div className="mx-auto max-w-2xl px-6 py-16">
         <PageHeader
           eyebrow={T("page.faq.eyebrow")}
@@ -79,22 +86,26 @@ export default function FAQPage() {
         <EnglishContent className="mt-14 space-y-8">
           {FAQ_SECTIONS.map((section) => (
             <section key={section.heading}>
-              <h2 className="text-mute mb-3 font-mono text-[11px] font-semibold tracking-[0.2em] uppercase">
+              <h2 className="mb-3 font-mono text-[11px] font-semibold tracking-[0.2em] text-mute uppercase">
                 {section.heading}
               </h2>
-              <div className="border-line bg-card divide-line divide-y overflow-hidden rounded-2xl border">
+              <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
                 {section.questions.map((item) => (
                   <details key={item.q} className="disclose group">
-                    <summary className="hover:bg-card-subtle flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 transition-colors duration-150 [&::-webkit-details-marker]:hidden">
-                      <span className="text-ink text-sm font-medium">{item.q}</span>
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 transition-colors duration-150 hover:bg-card-subtle [&::-webkit-details-marker]:hidden">
+                      <span className="text-sm font-medium text-ink">
+                        {item.q}
+                      </span>
                       <Plus
                         size={14}
                         strokeWidth={2}
-                        className="text-mute shrink-0 transition-transform duration-150 group-open:rotate-45"
+                        className="shrink-0 text-mute transition-transform duration-150 group-open:rotate-45"
                         aria-hidden="true"
                       />
                     </summary>
-                    <div className="text-secondary px-5 pb-4 text-sm leading-relaxed">{item.a}</div>
+                    <div className="px-5 pb-4 text-sm leading-relaxed text-secondary">
+                      {item.a}
+                    </div>
                   </details>
                 ))}
               </div>
@@ -102,8 +113,8 @@ export default function FAQPage() {
           ))}
         </EnglishContent>
 
-        <div className="border-line mt-14 border-t pt-8">
-          <p className="text-secondary text-sm">
+        <div className="mt-14 border-t border-line pt-8">
+          <p className="text-sm text-secondary">
             <ContactLine />
           </p>
         </div>

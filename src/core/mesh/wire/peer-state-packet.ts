@@ -116,7 +116,7 @@ export function decodePeerStatePacket(
         break;
       default:
         // Unknown TLVs are skipped, so a future field never invalidates a
-        // packet an older client can otherwise fully understand.
+        // packet a client that predates it can otherwise fully understand.
         break;
     }
   }

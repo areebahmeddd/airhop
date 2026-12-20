@@ -1,7 +1,5 @@
 // Long-press context menu for a message: the quick reactions, then reply,
 // info, save, forward, copy, select and, in a public room, block the sender.
-// It shares the bottom-sheet chrome of the attachment picker and the channel
-// info sheet.
 
 import {
   hasRemoteMediaMarkerPrefix,
@@ -86,8 +84,8 @@ export default function MessageActionSheet({
   // offered. A place is, and explains why not when tapped: someone looking for
   // how to pass a location on is told, rather than finding nothing.
   // A live stream has nothing to forward until it ends as a recording.
-  // A shared bitchat file's marker carries the key to it, so it is neither
-  // copied nor passed on.
+  // A Blossom file's marker carries the key to it, so it is neither copied nor
+  // passed on.
   const carriesMediaKey = hasRemoteMediaMarkerPrefix(message.text);
   const canForward =
     (message.systemKey === undefined || message.locationPin !== undefined) &&

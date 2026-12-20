@@ -130,7 +130,7 @@ export interface Spec extends TurboModule {
 //   AirhopBLE.powerStateChanged { batteryPercent, charging }  Android
 //   AirhopBLE.meshStopRequested {}                    Android
 //
-// Five of them carry a constraint worth stating:
+// Several carry a constraint worth stating.
 //
 // linkConnected's maxFrame is the longest frame the link delivers whole, a raw
 // number TypeScript sizes fragments by. A central link takes long writes, so at

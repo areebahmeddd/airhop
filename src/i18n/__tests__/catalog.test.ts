@@ -178,11 +178,8 @@ describe("plural categories", () => {
 
 describe("do not translate", () => {
   // These strings are not copy: they cross the wire, or an identity derives from
-  // them, so a translated variant is an interop bug. bitchat matches an
-  // incoming emote by its English substring, and is itself fully localized while
-  // still keeping these as English literals. See docs/spec/ARCHITECTURE.md.
-  //
-  // Two rules, and the difference matters.
+  // them, so a translated variant is an interop bug: bitchat matches an
+  // incoming emote by its English substring.
   //
   // ABSENT: never reaches the catalog at all, because the moment one is
   // translatable somebody translates it.

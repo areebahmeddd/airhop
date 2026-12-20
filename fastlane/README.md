@@ -69,7 +69,7 @@ Submitting for review is done by hand in App Store Connect.
 
 ### Release Candidates
 
-`scripts/release.sh X.Y.Z-rc.N` stamps version `X.Y.Z`, with a build number ending in `N`, on a commit off main and tags it `vX.Y.Z-rc.N`. Only the tag is pushed. The workflow publishes a GitHub pre-release with the signed APK, uploads the build to TestFlight and keeps the AAB as an artifact for the Play Console's closed testing track. The landing page, the in-app update check and the App Store listing stay on the last final release, and Zapstore is not published for a candidate. A fix found in testing lands on main and goes out as `rc.N+1`. The final `vX.Y.Z` is tagged from main and installs over every candidate.
+`scripts/release.sh X.Y.Z-rc.N` stamps version `X.Y.Z`, with a build number ending in `N`, on a commit off main and tags it `vX.Y.Z-rc.N`. Only the tag is pushed. The workflow publishes a GitHub pre-release with the signed APK, uploads the build to TestFlight and keeps the AAB as an artifact for the Play Console's closed testing track. The landing page and the App Store listing stay on the last final release, and Zapstore is not published for a candidate. A fix found in testing lands on main and goes out as `rc.N+1`. The final `vX.Y.Z` is tagged from main and installs over every candidate.
 
 Pre-releases stay until deleted by hand. A TestFlight build expires on its own after 90 days.
 

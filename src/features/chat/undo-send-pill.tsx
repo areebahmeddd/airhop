@@ -1,6 +1,6 @@
 // Undo Send pill: shown just above the compose bar while a message is held in
-// its brief send window. A thin line drains left-to-right over the window as a
-// countdown; tapping Undo pulls the message back into the input.
+// its brief send window. A thin line along its bottom shrinks toward the start
+// edge as a countdown; tapping Undo pulls the message back into the input.
 
 import { useT } from "@i18n";
 import { Feather } from "@react-native-vector-icons/feather/static";

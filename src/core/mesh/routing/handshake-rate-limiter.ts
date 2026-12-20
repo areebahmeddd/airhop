@@ -1,13 +1,12 @@
 // How many Noise handshake messages this node processes or starts, per claimed
-// peer and in total. The numbers are bitchat's (NoiseSecurityConstants:
-// 10 per peer and 30 globally, per minute).
+// peer and in total, per minute.
 //
-// Where the global bucket applies differs on purpose. bitchat counts every
-// handshake message in it, so 30 forged msg1 a minute also starve our own
-// initiations and the msg2/msg3 that complete them. Here it counts inbound msg1
-// only: the one message that is unauthenticated, creates state and floods a
-// reply. Everything else is bounded per peer, and a continuation is only
-// processed against a handshake this node already holds.
+// Where the global bucket applies differs from bitchat on purpose. bitchat
+// counts every handshake message in it, so 30 forged msg1 a minute also starve
+// our own initiations and the msg2/msg3 that complete them. Here it counts
+// inbound msg1 only: the one message that is unauthenticated, creates state and
+// floods a reply. Everything else is bounded per peer, and a continuation is
+// only processed against a handshake this node already holds.
 import { SlidingWindowLimiter } from "./sliding-window-limiter";
 
 const WINDOW_MS = 60_000;

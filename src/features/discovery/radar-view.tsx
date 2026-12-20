@@ -265,7 +265,6 @@ function RadarView({ peers, now, onSelectPeer }: Props): React.JSX.Element {
     };
   }, []);
 
-  // Bucket peers into rings by signal strength, falling back to recency.
   const byRing: [NearbyPeer[], NearbyPeer[], NearbyPeer[]] = [[], [], []];
   for (const peer of peers) {
     if (peer.rssi !== undefined) {

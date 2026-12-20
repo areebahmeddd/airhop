@@ -203,11 +203,10 @@ export function stepPrecision(
 
 // ---- Touch ----
 //
-// One handler for every touch rather than stacked recognizers, as bitchat's
-// globe does: the centroid of all fingers pans, their spread pinches, in the
-// same gesture, and a quick tap focuses at once while a second tap close
-// behind it also zooms. Waiting to rule out a double tap would make every
-// single tap feel late.
+// One handler for every touch rather than stacked recognizers: the centroid of
+// all fingers pans, their spread pinches, in the same gesture, and a quick tap
+// focuses at once while a second tap close behind it also zooms. Waiting to
+// rule out a double tap would make every single tap feel late.
 
 // Movement under this many points is a tap, not a drag.
 const TOUCH_SLOP = 8;

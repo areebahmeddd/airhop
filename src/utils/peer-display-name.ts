@@ -32,10 +32,10 @@ import {
 } from "./username";
 
 // A Nostr/geohash pseudonym (`nostr_<pubkey>`) is named the same way the cell
-// chat names it (and the same way bitchat does): `anon#<last4>` of the pubkey,
-// or `<nick>#<last4>`, never the npub label, so the person seen as "anon#ed17"
-// in the channel is not "npub...d4ed17" in the DM header, the DM list or the
-// contact-info sheet. The stored message senderNickname uses this exact form.
+// chat names it: `anon#<last4>` of the pubkey, or `<nick>#<last4>`, never the
+// npub label, so the person seen as "anon#ed17" in the channel is not
+// "npub...d4ed17" in the DM header, the DM list or the contact-info sheet. The
+// stored message senderNickname uses this exact form.
 function nostrPseudonym(peerID: string): string {
   const pubkey = peerID.slice(NOSTR_ID_PREFIX.length);
   // Their geohash nickname rides the `n` tag on channel messages and nothing

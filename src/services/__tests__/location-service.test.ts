@@ -21,6 +21,8 @@ const mockLocation = {
   lastMaxAge: undefined as number | undefined,
   lastKnownCalls: 0,
   servicesEnabled: true,
+  // Whether the last live fix let Android show its location settings dialog.
+  lastMayShowDialog: undefined as boolean | undefined,
 };
 
 jest.mock("expo-location", () => ({
@@ -33,7 +35,12 @@ jest.mock("expo-location", () => ({
     mockLocation.lastKnownCalls += 1;
     return Promise.resolve(mockLocation.lastKnown);
   },
-  getCurrentPositionAsync: () => Promise.resolve(mockLocation.current),
+  getCurrentPositionAsync: (options?: {
+    mayShowUserSettingsDialog?: boolean;
+  }) => {
+    mockLocation.lastMayShowDialog = options?.mayShowUserSettingsDialog ?? true;
+    return Promise.resolve(mockLocation.current);
+  },
   hasServicesEnabledAsync: () => Promise.resolve(mockLocation.servicesEnabled),
 }));
 
@@ -56,6 +63,13 @@ describe("getPinLocation", () => {
     mockLocation.lastKnown = fix(12_000);
     mockLocation.current = fix(80);
     expect((await getPinLocation())?.accuracyM).toBe(80);
+  });
+
+  it("may ask to turn location on, since the user is sending a pin", async () => {
+    mockLocation.lastKnown = null;
+    mockLocation.current = fix(80);
+    await getPinLocation();
+    expect(mockLocation.lastMayShowDialog).toBe(true);
   });
 
   it("refuses when no fix is precise enough", async () => {
@@ -87,6 +101,8 @@ describe("getFreshLocation", () => {
     mockLocation.lastKnown = fix(12_000);
     mockLocation.current = fix(9_000);
     expect(await getFreshLocation()).toBeNull();
+    // Reading a card is no request to turn location on.
+    expect(mockLocation.lastMayShowDialog).toBe(false);
   });
 
   it("shares a recent fix across callers", async () => {
@@ -124,6 +140,13 @@ describe("getCoarseLocation", () => {
     mockLocation.lastKnown = null;
     mockLocation.current = null;
     expect(await getCoarseLocation(true)).toEqual({ lat: 1, lng: 2 });
+  });
+
+  it("never asks Android to turn location on", async () => {
+    mockLocation.lastKnown = null;
+    mockLocation.current = fix(30);
+    await getCoarseLocation(true);
+    expect(mockLocation.lastMayShowDialog).toBe(false);
   });
 
   it("drops the last fix once location is off for the whole phone", async () => {

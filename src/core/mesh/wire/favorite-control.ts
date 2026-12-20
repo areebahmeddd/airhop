@@ -12,7 +12,7 @@
 // its own payload type, never private-message text.
 //
 // Trimmed, then only the bare marker or the marker and a colon counts, the
-// only forms bitchat sends. A person's own "[FAVORITED] nice" is a message.
+// only forms sent. A person's own "[FAVORITED] nice" is a message.
 
 const PREFIXES = ["[FAVORITED]", "[UNFAVORITED]"] as const;
 

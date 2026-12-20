@@ -49,13 +49,14 @@ class AirhopForegroundService : Service() {
 
     // Android 14 requires the service type to be passed here, not just declared
     // in the manifest, and it must be one the app currently holds a permission
-    // for. ServiceCompat handles the version split.
+    // for. connectedDevice is satisfied by CHANGE_NETWORK_STATE, an install-time
+    // permission, so revoking Bluetooth does not refuse it. ServiceCompat
+    // handles the version split.
     //
     // startForegroundService() can succeed and this call still throw a moment
-    // later, when the app has slipped into the background in between (Android
-    // 12+) or lost the Bluetooth permission the connectedDevice type is granted
-    // against. The mesh runs fine in the foreground either way, so the service
-    // stands down rather than take the whole app with it.
+    // later, when the app has slipped into the background in between. The mesh
+    // runs fine in the foreground either way, so the service stands down rather
+    // than take the whole app with it.
     private fun promoteToForeground() {
         try {
             val shown = reading

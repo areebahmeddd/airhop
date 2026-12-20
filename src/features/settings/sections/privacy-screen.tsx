@@ -1,4 +1,4 @@
-// Privacy Policy, rendered in-app. Mirrors the content AND structure
+// Privacy Policy, rendered in-app. Mirrors the content and structure
 // published at airhop.1mindlabs.org/privacy-policy, with the same bullets and
 // bold emphasis, minus the one section ("This website") that only applies
 // to the landing site itself.
@@ -34,10 +34,10 @@ const SECTIONS: LegalSection[] = [
           "**Identity keys.** An Ed25519 signing key and a Noise static key are generated locally when you set up the app and stored in your device's secure storage (iOS Keychain or Android Keystore). A Nostr key and a separate identity for each location cell you use are derived from that signing key rather than stored separately. One-time prekeys, which let someone leave you a protected message while you are away, are random keys kept in the same secure storage. Your public keys are shared with peers you communicate with. **Private keys never leave your device**, except when you move Airhop to a new phone of your own, which sends them directly between the two phones over your local network, encrypted, after your phone confirms it is you.",
           "**Display name and preferences.** Your generated display name, any names you give your contacts, and app settings are stored locally.",
           "**Message history.** Conversations are stored locally on your device and are never sent to us. They are protected by the operating system's app sandbox and whole-device encryption, not by a separate app-level cipher, so a person with access to an unlocked device can read them. Delete a conversation at any time, wipe everything with panic wipe, or set Disappearing messages for a chat, or as the default for new chats, to clear messages after 1, 7 or 30 days.",
-          "**Private group state.** Group names, member lists, and the current group key are stored locally so you can keep reading the group. A change to the group that a member or a relay has not yet accepted waits on your device, for up to seven days, until it can be delivered. They are removed by panic wipe or by removing the app.",
-          "**Bulletin-board notices.** Signed public notices, and the deletion markers that retract them, persist until the author's chosen expiry, at most seven days. These are public to the mesh or area they were posted to, not private messages. A note left in a location channel with no expiry goes only to Nostr relays, which keep it under their own policies.",
-          "**Media attachments.** Photos, videos, voice notes, and files you send or receive are written to the app's cache so they stay viewable. They are deleted automatically once they pass the retention window set in General (seven days by default), and also by panic wipe, by clearing the cache in settings, or by removing the app. Received files share a 100 MiB budget, and the oldest are removed first once it is full.",
-          "**Queued outgoing messages.** A private message that has not yet been delivered stays in a local queue on your device so it can be sent once the recipient is reachable again. It is **dropped after seven days** if it never goes through.",
+          "**Private group state.** Group names, member lists, and the current group key are stored locally so you can keep reading the group. A change to the group that a member or a relay has not yet accepted waits on your device, for up to 7 days, until it can be delivered. They are removed by panic wipe or by removing the app.",
+          "**Bulletin-board notices.** Signed public notices, and the deletion markers that retract them, persist until the author's chosen expiry, at most 7 days. These are public to the mesh or area they were posted to, not private messages. A note left in a location channel with no expiry goes only to Nostr relays, which keep it under their own policies.",
+          "**Media attachments.** Photos, videos, voice notes, and files you send or receive are written to the app's cache so they stay viewable. They are deleted automatically once they pass the retention window set in General (7 days by default), and also by panic wipe, by clearing the cache in settings, or by removing the app. Received files share a 100 MiB budget, and the oldest are removed first once it is full.",
+          "**Queued outgoing messages.** A private message that has not yet been delivered stays in a local queue on your device so it can be sent once the recipient is reachable again. It is **dropped after 7 days** if it never goes through.",
           "**Courier envelopes.** If your device acts as a mesh courier for another user, it may hold an opaque end-to-end encrypted envelope for up to 24 hours. **The courier cannot read the contents.**",
           "**Ecash wallet.** Cashu tokens are bearer instruments, so they are kept in a separate file encrypted with AES-256 under a key held in your device's secure storage. The same file holds the mints you added, their public keys, and your transaction history (amounts, timestamps, and the mint involved). The wallet's twelve-word recovery phrase is created when the wallet is first set up and lives in secure storage alongside your identity keys, never in the wallet file. **No payment backend is involved and none of this is transmitted to us.**",
         ],
@@ -86,7 +86,6 @@ const SECTIONS: LegalSection[] = [
           "**Public channel messages.** These include a channel identifier, timestamp, the public key for that cell, and your display name.",
           "**Your message relays.** So others know where to reach you, Airhop publishes the relays it reads private messages on, signed with your Nostr key. It names relays only, never who you talk to.",
           "**Photos and voice notes over the internet.** A photo or voice note for someone out of Bluetooth range, or a voice note to a group, is encrypted on your phone and uploaded to a public Blossom media server, with the link and key sent inside the private message or group post, as bitchat does. One sent to you is fetched when you tap it, or on its own from a verified contact or in a group. The server sees the IP address of whoever uploads or fetches the file and when, never the content, which the recipient checks against the digests the message carries. Nothing is uploaded or fetched with the internet switch off, or on iOS while Tor is on; on Android, Tor covers both.",
-          "**Update check.** Check for updates asks GitHub for the latest release, and on Android an update you install downloads from there too, so GitHub sees your IP address. Nothing goes out with the internet switch off, or on iOS while Tor is on.",
           "**Third-party relays.** Nostr relays are operated by third parties whose retention and privacy practices are outside this project's control. A relay may refuse a request until the app signs in. Airhop signs in only when refused, with the key that request already belongs to, and never proves two of your keys on one connection, which would link them for that relay.",
         ],
       },
@@ -95,10 +94,10 @@ const SECTIONS: LegalSection[] = [
   {
     heading: "Location channels (optional)",
     paragraphs: [
-      "Location channels let you talk to people in the same area. Location permission is optional and only requested when you use them.",
+      "Location channels let you talk to people in the same area, and a fresh install joins them. Location permission is optional: Airhop asks for it after setup, and without it these channels reach only people nearby over Bluetooth.",
       {
         bullets: [
-          "**Exact coordinates never leave your device** and are never stored. Your position is truncated to a grid cell, and the smallest cell we ever publish is roughly 150 meters across. The one exception is a location pin you choose to send in a direct message, which carries your real coordinates, encrypted to that person.",
+          "**Exact coordinates never leave your device** and are never stored. Your position is truncated to a grid cell: the smallest the app picks for you is roughly 150 meters across, and anything finer is a cell you choose yourself. The one exception is a location pin you choose to send in a direct message, which carries your real coordinates, encrypted to that person.",
           "A cell still reveals an approximate area to peers and relays. A finer cell reveals a smaller area.",
           "Each cell uses a separate key derived on your device, so by that key the cells you only read cannot be linked to one another, or to your main identity. A post is different: it carries your display name, and one made from inside the cell also goes over Bluetooth under your main identity, so posting links that cell to you.",
           "Revoking location permission stops the app resolving your cell. A location channel then opens only for a place you pick by hand, marked as teleported.",
@@ -169,10 +168,10 @@ const SECTIONS: LegalSection[] = [
     paragraphs: [
       {
         bullets: [
-          "**Undelivered private messages:** until delivered, or seven days, whichever comes first.",
+          "**Undelivered private messages:** until delivered, or 7 days, whichever comes first.",
           "**Courier envelopes carried for others:** until handed over, or 24 hours.",
-          "**Public bulletin-board notices:** until the author's chosen expiry, at most seven days.",
-          "**Media attachments:** deleted automatically after the window you choose in General (seven days by default, or 14 or 30). There is no keep-forever option. Also removed by clearing the cache, a panic wipe, or removing the app.",
+          "**Public bulletin-board notices:** until the author's chosen expiry, at most 7 days.",
+          "**Media attachments:** deleted automatically after the window you choose in General (7 days by default, or 14 or 30). There is no keep-forever option. Also removed by clearing the cache, a panic wipe, or removing the app.",
           "**Messages:** until you delete them, or for 1, 7 or 30 days if you turn on Disappearing messages (off by default). In a direct message with another Airhop phone the timer is shared, so both phones delete their copy, counted from sending on one and from first reading on the other; with a bitchat user, in a chat started from a location channel, and in rooms, channels and groups, and for media in any chat, it applies to your phone only. Messages still being delivered, and payments sent to you in a direct message that you have not claimed, stay until they are done. Each chat keeps only its newest messages: 500 in a direct message, group or private channel, and 200 in a public one.",
           "**Groups, contacts, and keys:** until you delete them, run a panic wipe, or remove the app.",
           "**Wallet transaction history:** the most recent 500 entries, until you run a panic wipe or remove the app.",

@@ -38,11 +38,15 @@ object AirhopTorProxy {
 
     private val DIRECT = listOf(Proxy.NO_PROXY)
 
+    // Arti listens on 127.0.0.1 only. InetAddress.getLoopbackAddress() is ::1
+    // on Android, where nothing listens, so the address is spelled out; raw
+    // bytes need no lookup.
+    internal val LOOPBACK: InetAddress = InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1))
+
     // Where traffic goes while Tor is wanted but not yet listening. Nothing can
     // listen on port 0, so every connection fails at once; an empty answer
     // would not do, since OkHttp reads it as DIRECT.
-    private val HELD =
-        Proxy(Proxy.Type.SOCKS, InetSocketAddress(InetAddress.getLoopbackAddress(), 0))
+    private val HELD = Proxy(Proxy.Type.SOCKS, InetSocketAddress(LOOPBACK, 0))
 
     // Written from the module's worker, read on whichever thread opens a
     // connection.
@@ -187,7 +191,7 @@ object AirhopTorProxy {
             // OkHttp hands an unresolved host to a SOCKS proxy, so the lookup
             // happens at the exit rather than leaking a DNS query for the host
             // the user is trying to reach privately.
-            Proxy(Proxy.Type.SOCKS, InetSocketAddress(InetAddress.getLoopbackAddress(), it))
+            Proxy(Proxy.Type.SOCKS, InetSocketAddress(LOOPBACK, it))
         }
         pool.evictAll()
     }

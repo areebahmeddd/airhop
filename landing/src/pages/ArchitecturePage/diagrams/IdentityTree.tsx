@@ -28,9 +28,30 @@ export function IdentityTree() {
         strong
       />
 
-      <line x1={220} y1={162} x2={286} y2={70} stroke={LINE} markerEnd="url(#id-arrow)" />
-      <line x1={220} y1={162} x2={286} y2={148} stroke={LINE} markerEnd="url(#id-arrow)" />
-      <line x1={220} y1={248} x2={286} y2={226} stroke={LINE} markerEnd="url(#id-arrow)" />
+      <line
+        x1={220}
+        y1={162}
+        x2={286}
+        y2={70}
+        stroke={LINE}
+        markerEnd="url(#id-arrow)"
+      />
+      <line
+        x1={220}
+        y1={162}
+        x2={286}
+        y2={148}
+        stroke={LINE}
+        markerEnd="url(#id-arrow)"
+      />
+      <line
+        x1={220}
+        y1={248}
+        x2={286}
+        y2={226}
+        stroke={LINE}
+        markerEnd="url(#id-arrow)"
+      />
 
       <Box
         x={290}
@@ -40,14 +61,56 @@ export function IdentityTree() {
         label="Nostr key (secp256k1)"
         sub="HKDF, airhop-nostr-key-v1"
       />
-      <Box x={290} y={120} w={232} h={54} label="Per-geohash key" sub="one identity per cell" />
-      <Box x={290} y={198} w={232} h={54} label="Peer ID" sub="SHA-256(noisePub) first 8 bytes" />
+      <Box
+        x={290}
+        y={120}
+        w={232}
+        h={54}
+        label="Per-geohash key"
+        sub="one identity per cell"
+      />
+      <Box
+        x={290}
+        y={198}
+        w={232}
+        h={54}
+        label="Peer ID"
+        sub="SHA-256(noisePub) first 8 bytes"
+      />
 
-      <line x1={526} y1={71} x2={588} y2={71} stroke={LINE} markerEnd="url(#id-arrow)" />
-      <line x1={526} y1={147} x2={588} y2={147} stroke={LINE} markerEnd="url(#id-arrow)" />
-      <line x1={526} y1={225} x2={588} y2={225} stroke={LINE} markerEnd="url(#id-arrow)" />
+      <line
+        x1={526}
+        y1={71}
+        x2={588}
+        y2={71}
+        stroke={LINE}
+        markerEnd="url(#id-arrow)"
+      />
+      <line
+        x1={526}
+        y1={147}
+        x2={588}
+        y2={147}
+        stroke={LINE}
+        markerEnd="url(#id-arrow)"
+      />
+      <line
+        x1={526}
+        y1={225}
+        x2={588}
+        y2={225}
+        stroke={LINE}
+        markerEnd="url(#id-arrow)"
+      />
 
-      <Box x={592} y={44} w={304} h={54} label="Internet DMs" sub="one stable Nostr identity" />
+      <Box
+        x={592}
+        y={44}
+        w={304}
+        h={54}
+        label="Internet DMs"
+        sub="one stable Nostr identity"
+      />
       <Box
         x={592}
         y={120}
@@ -66,8 +129,8 @@ export function IdentityTree() {
       />
 
       <text x={16} y={306} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        Both roots live in the iOS Keychain or Android Keystore. No private key derived from them is
-        ever uploaded.
+        Both roots live in the iOS Keychain or Android Keystore. No private key
+        derived from them is ever uploaded.
       </text>
     </svg>
   );

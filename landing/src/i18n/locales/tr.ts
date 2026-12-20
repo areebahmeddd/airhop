@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Alt bilgi",
   "footer.tagline": "Özel mesh iletişimi",
-  "footer.credit": "© {author} tarafından {heart} ile yapıldı",
   "footer.group.download": "İndir",
   "footer.group.resources": "Kaynaklar",
   "footer.group.social": "Sosyal",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Kullanım Koşulları",
   "footer.link.privacy": "Gizlilik Politikası",
   "footer.link.license": "Proje Lisansı",
+  "footer.credit": "© {author} tarafından {heart} ile yapıldı",
 
-  "settings.theme.group": "Renk teması",
-  "settings.theme.light": "Açık tema",
-  "settings.theme.dark": "Koyu tema",
   "settings.language.label": "Dil",
   "settings.language.suggestion": "Bu sayfayı Türkçe görüntüle",
   "settings.language.dismiss": "Kapat",
+  "settings.theme.group": "Renk teması",
+  "settings.theme.light": "Açık tema",
+  "settings.theme.dark": "Koyu tema",
 
   "home.hero.release": "En son sürüm",
   "home.hero.title": "İnternetsiz çalışan mesajlaşma.",
@@ -49,12 +49,14 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "hesap yok",
   "home.hero.body.no_tracking": "takip yok",
   "home.hero.download": "Uygulamayı indir",
-  "home.hero.badges": "MIT lisanslı · Ücretsiz ve açık kaynak · bitchat ile uyumlu",
   "home.hero.group.mobile": "Mobil",
   "home.hero.group.other": "Diğer",
   "home.hero.option.zapstore": "Nostr üzerinde imzalı",
   "home.hero.option.apk": "Doğrudan indirme",
   "home.hero.option.soon": "Yakında",
+  "home.hero.option.relay": "Aktarma düğümü",
+  "home.hero.badges":
+    "MIT lisanslı · Ücretsiz ve açık kaynak · bitchat ile uyumlu",
 
   "home.about.eyebrow": "Airhop nedir",
   "home.about.title": "Çoğu uygulama merkezi bir sunucuya bağımlıdır.",
@@ -68,10 +70,11 @@ const strings: Strings = {
   "home.about.body.identity":
     "Kimliğiniz, cihazınızda üretilen ve {ios_keychain} ya da {android_keystore} içinde saklanan bir {ed25519} anahtar çiftidir. Hesap yok, kayıt yok ve herhangi bir sunucuya dokunan hiçbir şey yok; yani uygulama silindikten sonra size geri götürecek hiçbir iz kalmaz.",
   "home.about.body.crypto":
-    "Her oturum, kimliği doğrulanmış bir el sıkışma için {noise} protokolünü kullanır. Canlı doğrudan mesajlar {ratchet} algoritmasını kullanır; yani daha sonra sızan bir anahtar, önceden gönderilmiş mesajları açamaz. Acil silme, tüm anahtarları ve mesajları saniyeler içinde yok eder.",
+    "Her oturum, kimliği doğrulanmış bir el sıkışma için {noise} protokolünü kullanır. Canlı doğrudan mesajlar {ratchet} algoritmasını kullanır; yani daha sonra sızan bir anahtar, önceden gönderilmiş mesajları açamaz. Acil silme, tüm anahtarları ve mesajları bir saniyeden kısa sürede yok eder.",
   "home.about.body.internet":
     "Siz ve bir kişiniz Bluetooth menzilinin dışındayken {nostr} röleleri internet üzerinden köprü görevi görür; {nip17} biçiminde paketlenmiş doğrudan mesajlar kullanılır, böylece ikiniz de çevrimiçi olduğunuzda mesh ağı dünya geneline uzanır. {tor} desteği hem iOS'ta hem de Android'de {arti} ile mevcuttur; Tor’u engelleyen ağlar için {obfs4}, {snowflake} ve {webtunnel} köprüleri de var.",
-  "home.about.optional.title": "Airhop'ta açabileceğiniz isteğe bağlı özellikler var:",
+  "home.about.optional.title":
+    "Airhop'ta açabileceğiniz isteğe bağlı özellikler var:",
   "home.about.optional.payments.label": "Çevrimdışı ödemeler:",
   "home.about.optional.payments.body":
     "{cashu} {ecash} protokolünü kullanarak mesh ağı üzerinden ödeme gönderin ve alın.",
@@ -86,9 +89,11 @@ const strings: Strings = {
   "home.situations.disaster.line":
     "Baz istasyonları çökmüş. Panodaki bir duyuru oradan geçen herkese ulaşır.",
   "home.situations.offgrid.label": "Şebeke dışı",
-  "home.situations.offgrid.line": "Patikada ikinci gün. Son sinyal çubuğu dün kayboldu.",
+  "home.situations.offgrid.line":
+    "Patikada ikinci gün. Son sinyal çubuğu dün kayboldu.",
   "home.situations.protest.label": "Protesto",
-  "home.situations.protest.line": "Bir el ilanındaki QR kodu, yürüyüş için şifreli bir kanal açar.",
+  "home.situations.protest.line":
+    "Bir el ilanındaki QR kodu, yürüyüş için şifreli bir kanal açar.",
   "home.situations.festival.label": "Festival",
   "home.situations.festival.line":
     "Alanda sinyal yok. Mesajlar yabancıların telefonları üzerinden sekiyor.",
@@ -103,7 +108,8 @@ const strings: Strings = {
   "home.showcase.mesh.alt":
     "Airhop uygulamasının Mesh ekranı; yakındaki dört eş, sinyal gücüne göre bir radar üzerinde dizilmiş.",
   "home.showcase.chats.title": "Sohbetler",
-  "home.showcase.chats.caption": "Sıradan konuşmalar. Her mesajı ileten telefonlar onu açamaz.",
+  "home.showcase.chats.caption":
+    "Sıradan konuşmalar. Her mesajı ileten telefonlar onu açamaz.",
   "home.showcase.chats.alt":
     "Elektrik kesintisi sırasında Airhop'ta üç telefon üzerinden iletilen bir doğrudan mesaj konuşması.",
   "home.showcase.channels.title": "Kanallar",
@@ -118,7 +124,7 @@ const strings: Strings = {
     "Airhop uygulamasının cüzdan ekranı; Bluetooth ile gönderilebilen bir ecash bakiyesi gösteriliyor.",
   "home.showcase.identity.title": "Kimlik",
   "home.showcase.identity.caption":
-    "Kayıt yok, telefon numarası yok, e-posta yok. Yalnızca bu telefondan hiç çıkmayan bir anahtar.",
+    "Kayıt yok, telefon numarası yok, e-posta yok. Yalnızca telefonunuzda duran bir anahtar.",
   "home.showcase.identity.alt":
     "Airhop uygulamasının profil ekranı; cihazda üretilmiş, hesapsız bir kimlik gösteriliyor.",
 
@@ -144,7 +150,8 @@ const strings: Strings = {
   "home.how.legend.nostr": "Nostr köprüsü (internet, çevrimiçiyken)",
 
   "home.map.aria": "Nostr rölelerinin konumlarının dünya haritası",
-  "home.map.summary": "Nostr köprüsü · dünya genelinde {locations} içinde {relays}",
+  "home.map.summary":
+    "Nostr köprüsü · dünya genelinde {locations} içinde {relays}",
   "home.map.detail": "{place} · {relays} · {hosts}",
   "home.map.site_aria": "{host}, {relays}",
 
@@ -157,60 +164,72 @@ const strings: Strings = {
   "home.features.messaging.summary":
     "Bir mesajlaşma uygulamasında olan her şey, arkasında sıfır altyapıyla.",
   "home.features.messaging.dms.name": "Özel doğrudan mesajlar",
-  "home.features.messaging.dms.line": "Uçtan uca şifreli, iletim ve okundu bilgisiyle.",
-  "home.features.messaging.location.name": "Konum kanalları",
-  "home.features.messaging.location.line": "Bir yere bağlı odalar, bir sokaktan bir bölgeye kadar.",
+  "home.features.messaging.dms.line":
+    "Uçtan uca şifreli, iletim ve okundu bilgisiyle.",
   "home.features.messaging.groups.name": "Özel kanallar ve gruplar",
   "home.features.messaging.groups.line":
     "Bir oda için davet bağlantıları ya da en fazla 64 kişilik imzalı bir liste.",
+  "home.features.messaging.location.name": "Konum kanalları",
+  "home.features.messaging.location.line":
+    "Bir yere bağlı odalar, bir sokaktan bir bölgeye kadar.",
   "home.features.messaging.board.name": "İlan panosu",
   "home.features.messaging.board.line":
     "Bir alana en fazla yedi gün boyunca iliştirilen duyurular.",
+  "home.features.messaging.files.name": "Fotoğraf, video ve dosyalar",
+  "home.features.messaging.files.line":
+    "Her biçim, 1 MiB'a kadar, sinyale gerek olmadan.",
+  "home.features.messaging.notes.name": "Sesli notlar",
+  "home.features.messaging.notes.line":
+    "Kaydedilmiş ses, tarif yazmaktan daha hızlı.",
   "home.features.messaging.voice.name": "Canlı ses ve görüntü",
   "home.features.messaging.voice.line":
     "Konuşmak için mikrofonu basılı tutun ya da kamerayla canlı yayın açın, menzildeki herkese.",
   "home.features.messaging.ring.name": "Çağır",
   "home.features.messaging.ring.line":
     "Yakındaki bir kişinin telefonunu çaldırın, mesajlarına baksın.",
-  "home.features.messaging.notes.name": "Sesli notlar",
-  "home.features.messaging.notes.line": "Kaydedilmiş ses, tarif yazmaktan daha hızlı.",
-  "home.features.messaging.files.name": "Fotoğraf, video ve dosyalar",
-  "home.features.messaging.files.line": "Her biçim, 1 MiB'a kadar, sinyale gerek olmadan.",
   "home.features.messaging.forward.name": "Sakla ve ilet",
   "home.features.messaging.forward.line":
     "Mühürlenir ve alıcısına ulaşana dek yakındaki bir telefon tarafından taşınır.",
 
   "home.features.identity.title": "Kimlik",
-  "home.features.identity.summary": "Kaydedilecek bir şey yok, el konulacak bir şey yok.",
+  "home.features.identity.summary":
+    "Kaydedilecek bir şey yok, el konulacak bir şey yok.",
   "home.features.identity.keys.name": "Anahtar çifti kimliği",
   "home.features.identity.keys.line":
     "Bu telefonda üretilir, sistemin anahtar zincirinde saklanır.",
   "home.features.identity.names.name": "Okunabilir adlar",
-  "home.features.identity.names.line": "Anahtarınızdan türetilir, asla seçilmez ya da kaydedilmez.",
+  "home.features.identity.names.line":
+    "Anahtarınızdan türetilir, asla seçilmez ya da kaydedilmez.",
   "home.features.identity.qr.name": "QR ile kişiler",
-  "home.features.identity.qr.line": "Tek tarama yalnızca adlarını değil, anahtarlarını da taşır.",
+  "home.features.identity.qr.line":
+    "Tek tarama yalnızca adlarını değil, anahtarlarını da taşır.",
   "home.features.identity.forward.name": "İleriye dönük gizlilik",
-  "home.features.identity.forward.line": "Sızan bir anahtar eski mesajları açamaz.",
+  "home.features.identity.forward.line":
+    "Sızan bir anahtar eski mesajları açamaz.",
   "home.features.identity.move.name": "Yeni telefona taşıma",
   "home.features.identity.move.line":
     "Sohbetler ve cüzdan taşınır, ardından eski telefon kendini siler.",
   "home.features.identity.panic.name": "Acil silme",
-  "home.features.identity.panic.line": "Her anahtar ve her mesaj saniyeler içinde yok edilir.",
+  "home.features.identity.panic.line":
+    "Her anahtar ve her mesaj bir saniyeden kısa sürede yok edilir.",
 
   "home.features.networking.title": "Ağ",
   "home.features.networking.summary": "Telefonların kendisi ağdır.",
   "home.features.networking.mesh.name": "Bluetooth mesh",
   "home.features.networking.mesh.line":
     "İnternet yok, yönlendirici yok; insanların zaten sahip olduğu telefonlarda.",
-  "home.features.networking.lan.name": "Yerel ağ",
-  "home.features.networking.lan.line": "Ortak Wi-Fi ya da hotspot, iPhone ve Android birlikte.",
   "home.features.networking.hops.name": "Çok atlamalı aktarma",
-  "home.features.networking.hops.line": "Her telefon mesajları iletir, en fazla yedi atlama.",
+  "home.features.networking.hops.line":
+    "Her telefon mesajları iletir, en fazla yedi atlama.",
+  "home.features.networking.wifi.name": "Wi-Fi hızlı yolu",
+  "home.features.networking.wifi.line":
+    "İki Android ya da iki iPhone arasında daha hızlı aktarım.",
+  "home.features.networking.lan.name": "Yerel ağ",
+  "home.features.networking.lan.line":
+    "Ortak Wi-Fi ya da hotspot, iPhone ve Android birlikte.",
   "home.features.networking.bridge.name": "Mesh köprüsü",
   "home.features.networking.bridge.line":
     "Açık sohbetinizi internet üzerinden menzil dışındaki bir kalabalıkla birleştirir.",
-  "home.features.networking.wifi.name": "Wi-Fi hızlı yolu",
-  "home.features.networking.wifi.line": "İki Android ya da iki iPhone arasında daha hızlı aktarım.",
   "home.features.networking.bitchat.name": "bitchat uyumlu",
   "home.features.networking.bitchat.line":
     "İki uygulama da hiçbir kurulum olmadan aynı mesh ağına katılır.",
@@ -221,7 +240,8 @@ const strings: Strings = {
   "home.features.internet.nostr.line":
     "Doğrudan mesajlar ve konum kanalları telsiz menzilinin ötesinde de akmayı sürdürür.",
   "home.features.internet.relays.name": "Coğrafi röle keşfi",
-  "home.features.internet.relays.line": "300'den fazla bağımsız açık röle, hiçbiri bize ait değil.",
+  "home.features.internet.relays.line":
+    "300'den fazla bağımsız açık röle, hiçbiri bize ait değil.",
   "home.features.internet.gateway.name": "İnternet ağ geçidi",
   "home.features.internet.gateway.line":
     "Bağlantınızı ödünç verin ki yakındaki çevrimdışı bir telefon konum kanallarına ulaşsın.",
@@ -230,7 +250,8 @@ const strings: Strings = {
     "Her iki platformda da yönlendirilir, böylece röleler IP adresinizi asla görmez.",
 
   "home.features.optional.title": "İsteğe bağlı",
-  "home.features.optional.summary": "Varsayılan olarak kapalı. İstediğinizde açık.",
+  "home.features.optional.summary":
+    "Varsayılan olarak kapalı. İstediğinizde açık.",
   "home.features.optional.cashu.name": "Cashu ecash",
   "home.features.optional.cashu.line":
     "Hiçbir telefon çevrimiçi değilken yanınızdaki kişiye ödeme yapın.",
@@ -256,7 +277,8 @@ const strings: Strings = {
   "home.compare.col.open_source": "Açık kaynak",
   "home.compare.mark.yes": "Evet",
   "home.compare.mark.no": "Hayır",
-  "home.compare.mark.partial": "Kısmen, istemciler açık kaynak, sunucular değil",
+  "home.compare.mark.partial":
+    "Kısmen, istemciler açık kaynak, sunucular değil",
   "home.compare.mark.partial_hint": "İstemciler açık kaynak, sunucular değil",
   "home.compare.transport.servers": "Merkezi sunucular",
   "home.compare.transport.onion": "Soğan yönlendirme (hizmet düğümleri)",
@@ -269,7 +291,8 @@ const strings: Strings = {
   "home.explore.sub":
     "Kod, protokol ve planlar herkese açık. Sınırlar da öyle. Bize inanmadan önce kendiniz doğrulayın.",
   "home.explore.audit.chip": "Denetim bekleniyor",
-  "home.explore.audit.headline": "Airhop henüz dış bir güvenlik denetiminden geçmedi.",
+  "home.explore.audit.headline":
+    "Airhop henüz dış bir güvenlik denetiminden geçmedi.",
   "home.explore.audit.body":
     "{headline} Tüm kod bizzat gözden geçirilir ve yayımlanmadan önce bir {review} üzerinden geçirilir; kullandığı kriptografi kütüphanesi de Cure53 tarafından denetlenmiştir, ancak bu, uygulamanın kendisinin resmi denetiminin yerini tutmaz. {version} için bir denetim planlanıyor. O zamana kadar hassas kullanımlar için buna güvenmeyin.",
   "home.explore.audit.link.review": "güvenlik incelemesi aracı",
@@ -283,9 +306,11 @@ const strings: Strings = {
   "home.explore.architecture.desc":
     "Gönder'e dokunmaktan telsizdeki baytlara kadar tam teknik döküm.",
   "home.explore.roadmap.title": "Yol haritası",
-  "home.explore.roadmap.desc": "v0.5.0'dan v2.0.0'a sürüm hedefleri, planlanan denetim dahil.",
+  "home.explore.roadmap.desc":
+    "v0.5.0'dan v2.0.0'a sürüm hedefleri, planlanan denetim dahil.",
   "home.explore.vision.title": "Vizyon",
-  "home.explore.vision.desc": "Airhop neden var ve baskı altında değişmeyen ilkeler.",
+  "home.explore.vision.desc":
+    "Airhop neden var ve baskı altında değişmeyen ilkeler.",
   "home.explore.brand.title": "Marka kiti",
   "home.explore.brand.desc":
     "Piksel kuş, renk ve tipografi belirteçleri, basın malzemeleri ve hazır metinler.",
@@ -358,7 +383,8 @@ const strings: Strings = {
   "seo.privacy.breadcrumb": "Gizlilik Politikası",
 
   "seo.terms.title": "Kullanım Koşulları — Airhop",
-  "seo.terms.description": "Airhop uygulamasının ve web sitesinin kullanımını düzenleyen koşullar.",
+  "seo.terms.description":
+    "Airhop uygulamasının ve web sitesinin kullanımını düzenleyen koşullar.",
   "seo.terms.breadcrumb": "Kullanım Koşulları",
 
   "seo.notfound.title": "Sayfa Bulunamadı — Airhop",

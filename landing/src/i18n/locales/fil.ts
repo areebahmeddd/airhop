@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Footer",
   "footer.tagline": "Pribadong komunikasyong mesh",
-  "footer.credit": "© Ginawa nang may {heart} ni {author}",
   "footer.group.download": "I-download",
   "footer.group.resources": "Mga mapagkukunan",
   "footer.group.social": "Social",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Mga Tuntunin ng Serbisyo",
   "footer.link.privacy": "Patakaran sa Privacy",
   "footer.link.license": "Lisensya ng Proyekto",
+  "footer.credit": "© Ginawa nang may {heart} ni {author}",
 
-  "settings.theme.group": "Tema ng kulay",
-  "settings.theme.light": "Maliwanag na tema",
-  "settings.theme.dark": "Madilim na tema",
   "settings.language.label": "Wika",
   "settings.language.suggestion": "Tingnan ang pahinang ito sa Filipino",
   "settings.language.dismiss": "Isara",
+  "settings.theme.group": "Tema ng kulay",
+  "settings.theme.light": "Maliwanag na tema",
+  "settings.theme.dark": "Madilim na tema",
 
   "home.hero.release": "Pinakabagong bersyon",
   "home.hero.title": "Pagmemensahe na gumagana kahit walang internet.",
@@ -49,15 +49,18 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "walang account",
   "home.hero.body.no_tracking": "walang pagsubaybay",
   "home.hero.download": "I-download ang app",
-  "home.hero.badges": "Lisensyadong MIT · Libre at open source · Gumagana sa bitchat",
   "home.hero.group.mobile": "Mobile",
   "home.hero.group.other": "Iba pa",
   "home.hero.option.zapstore": "Nilagdaan sa Nostr",
   "home.hero.option.apk": "Direktang download",
   "home.hero.option.soon": "Malapit na",
+  "home.hero.option.relay": "Relay node",
+  "home.hero.badges":
+    "Lisensyadong MIT · Libre at open source · Gumagana sa bitchat",
 
   "home.about.eyebrow": "Ano ang Airhop",
-  "home.about.title": "Karamihan sa mga app ay umaasa sa isang sentral na server.",
+  "home.about.title":
+    "Karamihan sa mga app ay umaasa sa isang sentral na server.",
   "home.about.sub":
     "Ang server ay puwedeng bantayan, patayin o harangan. Walang ganoon ang Airhop, kaya walang kompanyang mapipilit at walang serbisyong maisasara.",
   "home.about.card": "Teknikal na pangkalahatang-ideya",
@@ -68,10 +71,11 @@ const strings: Strings = {
   "home.about.body.identity":
     "Ang iyong pagkakakilanlan ay isang pares ng susing {ed25519} na nilikha sa iyong device at nakaimbak sa {ios_keychain} o {android_keystore}. Walang account, walang pagpaparehistro, at walang anumang dumadaan sa server, kaya kapag binura mo ang app, walang naiiwang anumang makakaugnay sa iyo.",
   "home.about.body.crypto":
-    "Bawat sesyon ay gumagamit ng protokol na {noise} para sa napatunayang handshake. Ang mga live na direktang mensahe ay gumagamit ng algoritmong {ratchet}, ibig sabihin kahit tumagas ang isang susi sa hinaharap, hindi nito mabubuksan ang mga mensaheng naipadala na. Ang panic wipe ay sumisira sa lahat ng susi at mensahe sa loob ng ilang segundo.",
+    "Bawat sesyon ay gumagamit ng protokol na {noise} para sa napatunayang handshake. Ang mga live na direktang mensahe ay gumagamit ng algoritmong {ratchet}, ibig sabihin kahit tumagas ang isang susi sa hinaharap, hindi nito mabubuksan ang mga mensaheng naipadala na. Ang panic wipe ay sumisira sa lahat ng susi at mensahe sa loob ng wala pang isang segundo.",
   "home.about.body.internet":
     "Kapag ikaw at ang iyong kontak ay wala na sa saklaw ng Bluetooth, ang mga relay ng {nostr} ang nagsisilbing tulay sa internet, gamit ang mga direktang mensaheng nakabalot sa anyong {nip17}, kaya umaabot sa buong mundo ang mesh tuwing pareho kayong online. Available ang suporta sa {tor} sa iOS at Android, sa pamamagitan ng {arti}, may mga bridge na {obfs4}, {snowflake} at {webtunnel} para sa mga network na humaharang sa Tor.",
-  "home.about.optional.title": "May mga opsyonal na tampok ang Airhop na puwede mong buksan:",
+  "home.about.optional.title":
+    "May mga opsyonal na tampok ang Airhop na puwede mong buksan:",
   "home.about.optional.payments.label": "Offline na bayad:",
   "home.about.optional.payments.body":
     "Magpadala at tumanggap ng bayad sa mesh gamit ang protokol na {cashu} {ecash}.",
@@ -121,7 +125,7 @@ const strings: Strings = {
     "Ang wallet screen ng Airhop app, nagpapakita ng balanseng ecash na puwedeng ipadala sa Bluetooth.",
   "home.showcase.identity.title": "Pagkakakilanlan",
   "home.showcase.identity.caption":
-    "Walang sign up, walang numero ng telepono, walang email. Isang susi lamang na hindi umaalis sa teleponong ito.",
+    "Walang sign up, walang numero ng telepono, walang email. Isang susi lamang na nasa telepono mo lang.",
   "home.showcase.identity.alt":
     "Ang profile screen ng Airhop app, nagpapakita ng pagkakakilanlang nilikha sa device nang walang account.",
 
@@ -142,7 +146,8 @@ const strings: Strings = {
     "Kapag may internet, dinadala ng mga relay ng Nostr ang parehong usapan nang mas malayo, puwedeng dumaan sa Tor.",
   "home.how.diagram": "BLE mesh · lokal na network sa pagitan ng mga device",
   "home.how.legend.node": "Node ng BLE mesh (offline)",
-  "home.how.legend.relay": "Pagpapasa sa maraming hakbang (naka-encrypt na Noise XX)",
+  "home.how.legend.relay":
+    "Pagpapasa sa maraming hakbang (naka-encrypt na Noise XX)",
   "home.how.legend.bitchat": "Tugma sa bitchat sa iisang mesh",
   "home.how.legend.nostr": "Tulay na Nostr (internet, kapag online)",
 
@@ -162,25 +167,27 @@ const strings: Strings = {
   "home.features.messaging.dms.name": "Pribadong direktang mensahe",
   "home.features.messaging.dms.line":
     "Naka-encrypt mula dulo hanggang dulo, may resibo ng paghahatid at pagbabasa.",
-  "home.features.messaging.location.name": "Channel ayon sa lokasyon",
-  "home.features.messaging.location.line":
-    "Mga silid na nakatali sa isang lugar, mula isang bloke hanggang isang rehiyon.",
   "home.features.messaging.groups.name": "Pribadong channel at grupo",
   "home.features.messaging.groups.line":
     "Link ng imbitasyon para sa silid, o nilagdaang listahan ng hanggang 64.",
+  "home.features.messaging.location.name": "Channel ayon sa lokasyon",
+  "home.features.messaging.location.line":
+    "Mga silid na nakatali sa isang lugar, mula isang bloke hanggang isang rehiyon.",
   "home.features.messaging.board.name": "Bulletin board",
   "home.features.messaging.board.line":
     "Mga paskil na nakadikit sa isang lugar nang hanggang pitong araw.",
+  "home.features.messaging.files.name": "Larawan, video at file",
+  "home.features.messaging.files.line":
+    "Anumang format, hanggang 1 MiB, walang kailangang signal.",
+  "home.features.messaging.notes.name": "Voice note",
+  "home.features.messaging.notes.line":
+    "Naitalang audio, mas mabilis kaysa mag-type ng direksyon.",
   "home.features.messaging.voice.name": "Live na boses at video",
   "home.features.messaging.voice.line":
     "Pindutin ang mikropono para makipag-usap, o mag-live sa camera, sa sinumang nasa saklaw.",
   "home.features.messaging.ring.name": "Tumawag",
   "home.features.messaging.ring.line":
     "Patunugin ang telepono ng kalapit na contact para tingnan niya ang kanyang mga mensahe.",
-  "home.features.messaging.notes.name": "Voice note",
-  "home.features.messaging.notes.line": "Naitalang audio, mas mabilis kaysa mag-type ng direksyon.",
-  "home.features.messaging.files.name": "Larawan, video at file",
-  "home.features.messaging.files.line": "Anumang format, hanggang 1 MiB, walang kailangang signal.",
   "home.features.messaging.forward.name": "Itago at ipasa",
   "home.features.messaging.forward.line":
     "Nakaselyo at dala ng kalapit na telepono hanggang makarating ito.",
@@ -191,7 +198,8 @@ const strings: Strings = {
   "home.features.identity.keys.line":
     "Nilikha sa teleponong ito, nakaimbak sa keychain ng sistema.",
   "home.features.identity.names.name": "Nababasang pangalan",
-  "home.features.identity.names.line": "Hango sa iyong susi, hindi pinipili o inirerehistro.",
+  "home.features.identity.names.line":
+    "Hango sa iyong susi, hindi pinipili o inirerehistro.",
   "home.features.identity.qr.name": "Kontak sa QR",
   "home.features.identity.qr.line":
     "Isang scan ang nagdadala ng kanilang susi, hindi lang ng pangalan.",
@@ -203,30 +211,32 @@ const strings: Strings = {
     "Lilipat ang mga chat at wallet, saka mabubura ang lumang telepono.",
   "home.features.identity.panic.name": "Panic wipe",
   "home.features.identity.panic.line":
-    "Bawat susi at bawat mensahe ay nasisira sa loob ng ilang segundo.",
+    "Bawat susi at bawat mensahe ay nasisira sa loob ng wala pang isang segundo.",
 
   "home.features.networking.title": "Networking",
   "home.features.networking.summary": "Ang mga telepono mismo ang network.",
   "home.features.networking.mesh.name": "Bluetooth mesh",
   "home.features.networking.mesh.line":
     "Walang internet, walang router, sa mga teleponong meron na ang mga tao.",
-  "home.features.networking.lan.name": "Lokal na network",
-  "home.features.networking.lan.line": "Iisang Wi-Fi o hotspot, magkasama ang iPhone at Android.",
   "home.features.networking.hops.name": "Multi-hop na relay",
   "home.features.networking.hops.line":
     "Ipinapasa ng bawat telepono ang mensahe, hanggang pitong hop.",
-  "home.features.networking.bridge.name": "Tulay ng mesh",
-  "home.features.networking.bridge.line":
-    "Ikinokonekta ang iyong pampublikong usapan sa pangkat na wala sa saklaw, sa pamamagitan ng internet.",
   "home.features.networking.wifi.name": "Mabilis na daan sa Wi-Fi",
   "home.features.networking.wifi.line":
     "Mas mabilis na paglipat sa pagitan ng dalawang Android o dalawang iPhone.",
+  "home.features.networking.lan.name": "Lokal na network",
+  "home.features.networking.lan.line":
+    "Iisang Wi-Fi o hotspot, magkasama ang iPhone at Android.",
+  "home.features.networking.bridge.name": "Tulay ng mesh",
+  "home.features.networking.bridge.line":
+    "Ikinokonekta ang iyong pampublikong usapan sa pangkat na wala sa saklaw, sa pamamagitan ng internet.",
   "home.features.networking.bitchat.name": "Tugma sa bitchat",
   "home.features.networking.bitchat.line":
     "Parehong app ay sumasali sa iisang mesh nang walang setup.",
 
   "home.features.internet.title": "Internet",
-  "home.features.internet.summary": "Karagdagan, hindi kailanman kinakailangan.",
+  "home.features.internet.summary":
+    "Karagdagan, hindi kailanman kinakailangan.",
   "home.features.internet.nostr.name": "Pambalik sa Nostr",
   "home.features.internet.nostr.line":
     "Patuloy ang mga direktang mensahe at channel ayon sa lokasyon kahit lampas na sa saklaw ng radyo.",
@@ -241,7 +251,8 @@ const strings: Strings = {
     "Ruruta sa parehong plataporma, kaya hindi kailanman nakikita ng mga relay ang iyong IP.",
 
   "home.features.optional.title": "Opsyonal",
-  "home.features.optional.summary": "Nakasara bilang default. Bukas kapag gusto mo.",
+  "home.features.optional.summary":
+    "Nakasara bilang default. Bukas kapag gusto mo.",
   "home.features.optional.cashu.name": "Cashu ecash",
   "home.features.optional.cashu.line":
     "Bayaran ang taong katabi mo kahit walang teleponong online.",
@@ -267,8 +278,10 @@ const strings: Strings = {
   "home.compare.col.open_source": "Open source",
   "home.compare.mark.yes": "Oo",
   "home.compare.mark.no": "Hindi",
-  "home.compare.mark.partial": "Bahagya, open source ang mga client, ang mga server ay hindi",
-  "home.compare.mark.partial_hint": "Open source ang mga client, ang mga server ay hindi",
+  "home.compare.mark.partial":
+    "Bahagya, open source ang mga client, ang mga server ay hindi",
+  "home.compare.mark.partial_hint":
+    "Open source ang mga client, ang mga server ay hindi",
   "home.compare.transport.servers": "Sentralisadong server",
   "home.compare.transport.onion": "Onion routing (service node)",
   "home.compare.transport.nostr": "Mga relay ng Nostr",
@@ -280,7 +293,8 @@ const strings: Strings = {
   "home.explore.sub":
     "Pampubliko ang code, protokol at mga plano. Gayundin ang mga limitasyon. Suriin mo mismo bago maniwala sa amin.",
   "home.explore.audit.chip": "Hinihintay ang audit",
-  "home.explore.audit.headline": "Hindi pa sumasailalim ang Airhop sa panlabas na security audit.",
+  "home.explore.audit.headline":
+    "Hindi pa sumasailalim ang Airhop sa panlabas na security audit.",
   "home.explore.audit.body":
     "{headline} Personal na sinusuri ang lahat ng code at pinararaan sa isang {review} bago ilabas, at na-audit ng Cure53 ang cryptographic library na ginagamit nito, ngunit hindi iyon kapalit ng pormal na audit ng app mismo. May nakaplanong isa para sa {version}. Hanggang doon, huwag itong asahan sa mga sensitibong gamit.",
   "home.explore.audit.link.review": "ahente ng pagsusuri sa seguridad",
@@ -371,11 +385,13 @@ const strings: Strings = {
   "seo.privacy.breadcrumb": "Patakaran sa Privacy",
 
   "seo.terms.title": "Mga Tuntunin ng Serbisyo — Airhop",
-  "seo.terms.description": "Ang mga tuntuning namamahala sa paggamit ng app at website ng Airhop.",
+  "seo.terms.description":
+    "Ang mga tuntuning namamahala sa paggamit ng app at website ng Airhop.",
   "seo.terms.breadcrumb": "Mga Tuntunin ng Serbisyo",
 
   "seo.notfound.title": "Hindi Natagpuan ang Pahina — Airhop",
-  "seo.notfound.description": "Ang pahinang hinahanap mo ay wala o inilipat na.",
+  "seo.notfound.description":
+    "Ang pahinang hinahanap mo ay wala o inilipat na.",
 };
 
 const plurals: Plurals = {

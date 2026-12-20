@@ -55,9 +55,9 @@ class AirhopMeshWidget : AppWidgetProvider() {
     }
 
     // All three are system-only broadcasts still delivered to manifest
-    // receivers from API 26. A zone or 12/24-hour change makes the shown time
-    // wrong, a clock change can make the reading stale, and a language change
-    // leaves the lines in the old one.
+    // receivers despite the implicit-broadcast limits. A zone or 12/24-hour
+    // change makes the shown time wrong, a clock change can make the reading
+    // stale, and a language change leaves the lines in the old one.
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             Intent.ACTION_TIME_CHANGED,

@@ -35,7 +35,7 @@ import {
 export const GROUP_KEY_SYNC_MAGIC = new TextEncoder().encode("BCKS1\0");
 const SIGNING_DOMAIN = new TextEncoder().encode("bitchat-group-keysync-v1");
 
-// bitchat sends at most one request per group and admin in this window.
+// At most one request per group and admin in this window.
 export const GROUP_KEY_SYNC_COOLDOWN_MS = 10_000;
 
 export interface GroupKeySyncRequest {

@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "အောက်ခြေ",
   "footer.tagline": "သီးသန့် mesh ဆက်သွယ်ရေး",
-  "footer.credit": "© {author} က {heart} ဖြင့် ဖန်တီးထားသည်",
   "footer.group.download": "ဒေါင်းလုဒ်",
   "footer.group.resources": "အရင်းအမြစ်များ",
   "footer.group.social": "လူမှုကွန်ရက်",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "ဝန်ဆောင်မှုစည်းကမ်းများ",
   "footer.link.privacy": "ကိုယ်ရေးလုံခြုံမှုမူဝါဒ",
   "footer.link.license": "ပရောဂျက်လိုင်စင်",
+  "footer.credit": "© {author} က {heart} ဖြင့် ဖန်တီးထားသည်",
 
-  "settings.theme.group": "အရောင်အပြင်အဆင်",
-  "settings.theme.light": "အလင်းအပြင်အဆင်",
-  "settings.theme.dark": "အမှောင်အပြင်အဆင်",
   "settings.language.label": "ဘာသာစကား",
   "settings.language.suggestion": "ဤစာမျက်နှာကို မြန်မာဘာသာဖြင့် ကြည့်ရန်",
   "settings.language.dismiss": "ပိတ်ရန်",
+  "settings.theme.group": "အရောင်အပြင်အဆင်",
+  "settings.theme.light": "အလင်းအပြင်အဆင်",
+  "settings.theme.dark": "အမှောင်အပြင်အဆင်",
 
   "home.hero.release": "နောက်ဆုံးထွက်ဗားရှင်း",
   "home.hero.title": "အင်တာနက်မလိုဘဲ အလုပ်လုပ်သော စာပို့စနစ်။",
@@ -49,12 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "အကောင့်မရှိ",
   "home.hero.body.no_tracking": "ခြေရာခံမှုမရှိ",
   "home.hero.download": "အက်ပ်ဒေါင်းလုဒ်လုပ်ရန်",
-  "home.hero.badges": "MIT လိုင်စင် · အခမဲ့နှင့် ပွင့်လင်းအရင်းအမြစ် · bitchat နှင့် တွဲသုံးနိုင်",
   "home.hero.group.mobile": "မိုဘိုင်း",
   "home.hero.group.other": "အခြား",
   "home.hero.option.zapstore": "Nostr တွင် လက်မှတ်ထိုးထားသည်",
   "home.hero.option.apk": "တိုက်ရိုက်ဒေါင်းလုဒ်",
   "home.hero.option.soon": "မကြာမီလာမည်",
+  "home.hero.option.relay": "Relay node",
+  "home.hero.badges": "MIT လိုင်စင် · အခမဲ့နှင့် ပွင့်လင်းအရင်းအမြစ် · bitchat နှင့် တွဲသုံးနိုင်",
 
   "home.about.eyebrow": "Airhop ဆိုတာဘာလဲ",
   "home.about.title": "အက်ပ်အများစုသည် ဗဟိုဆာဗာတစ်ခုအပေါ် မှီခိုနေသည်။",
@@ -68,12 +69,14 @@ const strings: Strings = {
   "home.about.body.identity":
     "သင့်အထောက်အထားမှာ သင့်စက်ပေါ်တွင် ဖန်တီးပြီး {ios_keychain} သို့မဟုတ် {android_keystore} ထဲတွင် သိမ်းဆည်းထားသော {ed25519} သော့တွဲဖြစ်သည်။ အကောင့်မရှိ၊ မှတ်ပုံတင်ရန်မလို၊ ဆာဗာတစ်ခုကို ထိတွေ့သည့်အရာလည်း မရှိပါ။ ဆိုလိုသည်မှာ အက်ပ်ကို ဖျက်လိုက်သည်နှင့် သင့်ဆီပြန်လမ်းကြောင်းပေးမည့် အရာတစ်စုံတစ်ရာ မကျန်ခဲ့ပါ။",
   "home.about.body.crypto":
-    "အသုံးပြုမှုတိုင်းသည် အတည်ပြုထားသော လက်ဆွဲနှုတ်ဆက်မှုအတွက် {noise} ပရိုတိုကောကို သုံးသည်။ တိုက်ရိုက်ပေးပို့သော စာများသည် {ratchet} အယ်လဂိုရီသမ်ကို သုံးသည်။ ဆိုလိုသည်မှာ နောင်တွင် သော့ပေါက်ကြားလျှင်ပင် ပို့ပြီးသားစာများကို ဖွင့်၍မရပါ။ အရေးပေါ်ဖျက်ခြင်းသည် သော့နှင့်စာအားလုံးကို စက္ကန့်အနည်းငယ်အတွင်း ဖျက်ဆီးပစ်သည်။",
+    "အသုံးပြုမှုတိုင်းသည် အတည်ပြုထားသော လက်ဆွဲနှုတ်ဆက်မှုအတွက် {noise} ပရိုတိုကောကို သုံးသည်။ တိုက်ရိုက်ပေးပို့သော စာများသည် {ratchet} အယ်လဂိုရီသမ်ကို သုံးသည်။ ဆိုလိုသည်မှာ နောင်တွင် သော့ပေါက်ကြားလျှင်ပင် ပို့ပြီးသားစာများကို ဖွင့်၍မရပါ။ အရေးပေါ်ဖျက်ခြင်းသည် သော့နှင့်စာအားလုံးကို တစ်စက္ကန့်အတွင်း ဖျက်ဆီးပစ်သည်။",
   "home.about.body.internet":
     "သင်နှင့် သင့်အဆက်အသွယ်သည် Bluetooth အကွာအဝေးပြင်ပတွင် ရှိနေချိန်တွင် {nostr} ရီလေများသည် အင်တာနက်မှတစ်ဆင့် တံတားအဖြစ် ဆောင်ရွက်ပေးပြီး {nip17} ပုံစံဖြင့် ထုပ်ပိုးထားသော တိုက်ရိုက်စာများကို သုံးသည်။ ထို့ကြောင့် နှစ်ဦးစလုံး အွန်လိုင်းရောက်နေချိန်တွင် mesh သည် ကမ္ဘာအနှံ့ ကျယ်ပြန့်သွားသည်။ {tor} အထောက်အပံ့ကို iOS နှင့် Android နှစ်ခုစလုံးတွင် {arti} မှတစ်ဆင့် ရနိုင်ပြီး Tor ကို ပိတ်ဆို့သော ကွန်ရက်များအတွက် {obfs4}၊ {snowflake} နှင့် {webtunnel} bridge များလည်း ရှိသည်။",
-  "home.about.optional.title": "Airhop တွင် သင်ကိုယ်တိုင် ဖွင့်နိုင်သော ရွေးချယ်စရာလုပ်ဆောင်ချက်များ ရှိသည်:",
+  "home.about.optional.title":
+    "Airhop တွင် သင်ကိုယ်တိုင် ဖွင့်နိုင်သော ရွေးချယ်စရာလုပ်ဆောင်ချက်များ ရှိသည်:",
   "home.about.optional.payments.label": "အွန်လိုင်းမလိုသော ငွေပေးချေမှု:",
-  "home.about.optional.payments.body": "{cashu} {ecash} ပရိုတိုကောကို သုံးပြီး mesh ပေါ်တွင် ငွေပေး၊ ငွေလက်ခံပါ။",
+  "home.about.optional.payments.body":
+    "{cashu} {ecash} ပရိုတိုကောကို သုံးပြီး mesh ပေါ်တွင် ငွေပေး၊ ငွေလက်ခံပါ။",
   "home.about.body.compatible":
     "Airhop သည် ပရိုတိုကောအဆင့်တွင် bitchat နှင့် တွဲသုံးနိုင်သည်။ တူညီသော mesh ပေါ်ရှိ Airhop စက်နှင့် bitchat စက်တို့သည် အချင်းချင်း အလိုအလျောက် ရှာတွေ့ပြီး မည်သည့်ပြင်ဆင်မှုမျှမလိုဘဲ စာများ ဖလှယ်နိုင်သည်။",
 
@@ -87,22 +90,26 @@ const strings: Strings = {
   "home.situations.offgrid.label": "ကွန်ရက်ပြင်ပ",
   "home.situations.offgrid.line": "လမ်းပေါ် ဒုတိယနေ့။ နောက်ဆုံးလိုင်းတံသည် မနေ့က ပျောက်သွားပြီ။",
   "home.situations.protest.label": "ဆန္ဒပြပွဲ",
-  "home.situations.protest.line": "လက်ကမ်းစာစောင်ပေါ်ရှိ QR ကုဒ်တစ်ခုက ချီတက်ပွဲအတွက် စာဝှက်ထားသောလိုင်းကို ဖွင့်ပေးသည်။",
+  "home.situations.protest.line":
+    "လက်ကမ်းစာစောင်ပေါ်ရှိ QR ကုဒ်တစ်ခုက ချီတက်ပွဲအတွက် စာဝှက်ထားသောလိုင်းကို ဖွင့်ပေးသည်။",
   "home.situations.festival.label": "ပွဲတော်",
-  "home.situations.festival.line": "ပွဲခင်းတွင် လိုင်းမမိပါ။ စာများသည် မသိသောသူများ၏ ဖုန်းများမှတစ်ဆင့် ခုန်ကူးသွားသည်။",
+  "home.situations.festival.line":
+    "ပွဲခင်းတွင် လိုင်းမမိပါ။ စာများသည် မသိသောသူများ၏ ဖုန်းများမှတစ်ဆင့် ခုန်ကူးသွားသည်။",
 
   "home.showcase.eyebrow": "အက်ပ်ကို ကြည့်ရန်",
   "home.showcase.title": "သာမန်စာပို့အက်ပ်တစ်ခု၊ အွန်လိုင်းမလိုဘဲ။",
   "home.showcase.sub":
     "စကားပြောခန်းများ၊ လိုင်းများ၊ ပိုက်ဆံအိတ်နှင့် အထောက်အထား။ အပေါ်ယံမှာ ရင်းနှီးပြီး အောက်တွင် mesh က အလုပ်လုပ်နေသည်။",
   "home.showcase.mesh.title": "Mesh",
-  "home.showcase.mesh.caption": "အကွာအဝေးအတွင်းရှိ လူတိုင်းကို နီးစပ်မှုအလိုက် စီထားသည်။ ဘယ်သူ့ကိုမှ အရင်ထည့်စရာမလိုပါ။",
+  "home.showcase.mesh.caption":
+    "အကွာအဝေးအတွင်းရှိ လူတိုင်းကို နီးစပ်မှုအလိုက် စီထားသည်။ ဘယ်သူ့ကိုမှ အရင်ထည့်စရာမလိုပါ။",
   "home.showcase.mesh.alt":
     "Airhop အက်ပ်၏ Mesh မျက်နှာပြင်၊ အနီးအနားရှိ စက်လေးလုံးကို လိုင်းအားအလိုက် ရေဒါပေါ်တွင် စီထားသည်။",
   "home.showcase.chats.title": "စကားပြောခန်းများ",
   "home.showcase.chats.caption":
     "သာမန်စကားပြောဆိုမှုများ။ စာတစ်စောင်ချင်းစီကို လက်ဆင့်ကမ်းပေးသော ဖုန်းများသည် ၎င်းကို ဖွင့်၍မရပါ။",
-  "home.showcase.chats.alt": "မီးပျက်နေချိန်တွင် Airhop ပေါ်ရှိ တိုက်ရိုက်စကားပြောဆိုမှုတစ်ခု၊ ဖုန်းသုံးလုံးမှတစ်ဆင့် ပို့ဆောင်ခဲ့သည်။",
+  "home.showcase.chats.alt":
+    "မီးပျက်နေချိန်တွင် Airhop ပေါ်ရှိ တိုက်ရိုက်စကားပြောဆိုမှုတစ်ခု၊ ဖုန်းသုံးလုံးမှတစ်ဆင့် ပို့ဆောင်ခဲ့သည်။",
   "home.showcase.channels.title": "လိုင်းများ",
   "home.showcase.channels.caption":
     "လမ်းတစ်လမ်းလောက်သေးသည်မှ ဒေသတစ်ခုလုံးလောက်ကျယ်သည်အထိ အများပြည်သူအခန်းများ၊ ထိုနေရာရှိ မည်သူမဆိုအတွက် ဖွင့်ထားသည်။",
@@ -115,7 +122,7 @@ const strings: Strings = {
     "Airhop အက်ပ်၏ ပိုက်ဆံအိတ်မျက်နှာပြင်၊ Bluetooth ဖြင့် ပို့နိုင်သော ecash လက်ကျန်ကို ပြထားသည်။",
   "home.showcase.identity.title": "အထောက်အထား",
   "home.showcase.identity.caption":
-    "စာရင်းသွင်းစရာမလို၊ ဖုန်းနံပါတ်မလို၊ အီးမေးလ်မလို။ ဤဖုန်းမှ ဘယ်တော့မှမထွက်သော သော့တစ်ခုသာ။",
+    "စာရင်းသွင်းစရာမလို၊ ဖုန်းနံပါတ်မလို၊ အီးမေးလ်မလို။ သင့်ဖုန်းပေါ်တွင်သာ ရှိသော သော့တစ်ခုသာ။",
   "home.showcase.identity.alt":
     "Airhop အက်ပ်၏ ကိုယ်ရေးအချက်အလက်မျက်နှာပြင်၊ အကောင့်မလိုဘဲ စက်ပေါ်တွင်ဖန်တီးထားသော အထောက်အထားကို ပြထားသည်။",
 
@@ -151,65 +158,83 @@ const strings: Strings = {
     "စကားပြော၊ အထောက်အထား၊ ကွန်ရက်နှင့် ငွေကြေး။ အားလုံးကို လိုင်းမလို၊ အကောင့်မလို၊ ကြားထဲမှာ ဘာမှမပါဘဲ အလုပ်လုပ်ရန် တည်ဆောက်ထားသည်။",
 
   "home.features.messaging.title": "စာပို့ခြင်း",
-  "home.features.messaging.summary": "စာပို့အက်ပ်တစ်ခုတွင် ရှိသင့်သမျှ၊ နောက်ကွယ်တွင် အခြေခံအဆောက်အအုံ လုံးဝမပါဘဲ။",
+  "home.features.messaging.summary":
+    "စာပို့အက်ပ်တစ်ခုတွင် ရှိသင့်သမျှ၊ နောက်ကွယ်တွင် အခြေခံအဆောက်အအုံ လုံးဝမပါဘဲ။",
   "home.features.messaging.dms.name": "သီးသန့်တိုက်ရိုက်စာများ",
-  "home.features.messaging.dms.line": "အဆုံးမှအဆုံး စာဝှက်ထားပြီး ရောက်ကြောင်းနှင့် ဖတ်ကြောင်း အသိပေးချက်ပါဝင်သည်။",
-  "home.features.messaging.location.name": "တည်နေရာလိုင်းများ",
-  "home.features.messaging.location.line": "နေရာတစ်ခုနှင့် ချိတ်ဆက်ထားသောအခန်းများ၊ လမ်းတစ်လမ်းမှ ဒေသတစ်ခုအထိ။",
+  "home.features.messaging.dms.line":
+    "အဆုံးမှအဆုံး စာဝှက်ထားပြီး ရောက်ကြောင်းနှင့် ဖတ်ကြောင်း အသိပေးချက်ပါဝင်သည်။",
   "home.features.messaging.groups.name": "သီးသန့်လိုင်းများနှင့် အုပ်စုများ",
-  "home.features.messaging.groups.line": "အခန်းအတွက် ဖိတ်ကြားလင့်ခ်များ၊ သို့မဟုတ် ၆၄ ဦးအထိ လက်မှတ်ထိုးထားသောစာရင်း။",
+  "home.features.messaging.groups.line":
+    "အခန်းအတွက် ဖိတ်ကြားလင့်ခ်များ၊ သို့မဟုတ် ၆၄ ဦးအထိ လက်မှတ်ထိုးထားသောစာရင်း။",
+  "home.features.messaging.location.name": "တည်နေရာလိုင်းများ",
+  "home.features.messaging.location.line":
+    "နေရာတစ်ခုနှင့် ချိတ်ဆက်ထားသောအခန်းများ၊ လမ်းတစ်လမ်းမှ ဒေသတစ်ခုအထိ။",
   "home.features.messaging.board.name": "ကြေညာစာအုပ်",
-  "home.features.messaging.board.line": "ဧရိယာတစ်ခုတွင် ခုနစ်ရက်အထိ ကပ်ထားသော အကြောင်းကြားချက်များ။",
+  "home.features.messaging.board.line":
+    "ဧရိယာတစ်ခုတွင် ခုနစ်ရက်အထိ ကပ်ထားသော အကြောင်းကြားချက်များ။",
+  "home.features.messaging.files.name": "ဓာတ်ပုံ၊ ဗီဒီယိုနှင့် ဖိုင်များ",
+  "home.features.messaging.files.line": "မည်သည့်ပုံစံမဆို၊ ၁ MiB အထိ၊ လိုင်းမလိုဘဲ။",
+  "home.features.messaging.notes.name": "အသံမှတ်စု",
+  "home.features.messaging.notes.line": "အသံသွင်းထားသောအရာ၊ လမ်းညွှန်ရိုက်ထည့်ရသည်ထက် မြန်သည်။",
   "home.features.messaging.voice.name": "တိုက်ရိုက်အသံနှင့် ဗီဒီယို",
   "home.features.messaging.voice.line":
     "မိုက်ကို ဖိပြီး စကားပြောပါ၊ သို့မဟုတ် ကင်မရာဖြင့် တိုက်ရိုက်ထုတ်လွှင့်ပါ၊ အကွာအဝေးအတွင်းရှိ မည်သူ့ထံမဆို။",
   "home.features.messaging.ring.name": "ဖုန်းမြည်စေမည်",
-  "home.features.messaging.ring.line": "အနီးရှိ အဆက်အသွယ်၏ ဖုန်းကို မြည်စေ၍ မက်ဆေ့ချ်များကို စစ်ဆေးစေပါ။",
-  "home.features.messaging.notes.name": "အသံမှတ်စု",
-  "home.features.messaging.notes.line": "အသံသွင်းထားသောအရာ၊ လမ်းညွှန်ရိုက်ထည့်ရသည်ထက် မြန်သည်။",
-  "home.features.messaging.files.name": "ဓာတ်ပုံ၊ ဗီဒီယိုနှင့် ဖိုင်များ",
-  "home.features.messaging.files.line": "မည်သည့်ပုံစံမဆို၊ ၁ MiB အထိ၊ လိုင်းမလိုဘဲ။",
+  "home.features.messaging.ring.line":
+    "အနီးရှိ အဆက်အသွယ်၏ ဖုန်းကို မြည်စေ၍ မက်ဆေ့ချ်များကို စစ်ဆေးစေပါ။",
   "home.features.messaging.forward.name": "သိမ်းပြီးဆက်ပို့ခြင်း",
-  "home.features.messaging.forward.line": "ချိပ်ပိတ်ထားပြီး လက်ခံသူထံရောက်သည်အထိ အနီးအနားရှိဖုန်းက သယ်ဆောင်သွားသည်။",
+  "home.features.messaging.forward.line":
+    "ချိပ်ပိတ်ထားပြီး လက်ခံသူထံရောက်သည်အထိ အနီးအနားရှိဖုန်းက သယ်ဆောင်သွားသည်။",
 
   "home.features.identity.title": "အထောက်အထား",
   "home.features.identity.summary": "မှတ်ပုံတင်စရာမရှိ၊ သိမ်းဆည်းစရာလည်း မရှိ။",
   "home.features.identity.keys.name": "သော့တွဲအထောက်အထား",
-  "home.features.identity.keys.line": "ဤဖုန်းပေါ်တွင် ဖန်တီးပြီး စနစ်၏သော့သိုလှောင်ရာတွင် သိမ်းထားသည်။",
+  "home.features.identity.keys.line":
+    "ဤဖုန်းပေါ်တွင် ဖန်တီးပြီး စနစ်၏သော့သိုလှောင်ရာတွင် သိမ်းထားသည်။",
   "home.features.identity.names.name": "ဖတ်၍ရသောအမည်များ",
-  "home.features.identity.names.line": "သင့်သော့မှ ဆင်းသက်လာပြီး ရွေးချယ်ခြင်း သို့မဟုတ် မှတ်ပုံတင်ခြင်း မရှိပါ။",
+  "home.features.identity.names.line":
+    "သင့်သော့မှ ဆင်းသက်လာပြီး ရွေးချယ်ခြင်း သို့မဟုတ် မှတ်ပုံတင်ခြင်း မရှိပါ။",
   "home.features.identity.qr.name": "QR အဆက်အသွယ်များ",
-  "home.features.identity.qr.line": "တစ်ကြိမ်စကင်ဖတ်ရုံဖြင့် အမည်သာမက ၎င်းတို့၏သော့များပါ ပါလာသည်။",
+  "home.features.identity.qr.line":
+    "တစ်ကြိမ်စကင်ဖတ်ရုံဖြင့် အမည်သာမက ၎င်းတို့၏သော့များပါ ပါလာသည်။",
   "home.features.identity.forward.name": "ရှေ့သို့လျှို့ဝှက်မှု",
-  "home.features.identity.forward.line": "ပေါက်ကြားသွားသော သော့ဖြင့် ယခင်စာများကို မဖွင့်နိုင်ပါ။",
+  "home.features.identity.forward.line":
+    "ပေါက်ကြားသွားသော သော့ဖြင့် ယခင်စာများကို မဖွင့်နိုင်ပါ။",
   "home.features.identity.move.name": "ဖုန်းအသစ်သို့ ပြောင်းရွှေ့ခြင်း",
-  "home.features.identity.move.line": "ချက်တင်များနှင့် ပိုက်ဆံအိတ် ပြောင်းရွှေ့ပြီး ဖုန်းဟောင်းက သူ့ကိုယ်သူ ဖျက်သည်။",
+  "home.features.identity.move.line":
+    "ချက်တင်များနှင့် ပိုက်ဆံအိတ် ပြောင်းရွှေ့ပြီး ဖုန်းဟောင်းက သူ့ကိုယ်သူ ဖျက်သည်။",
   "home.features.identity.panic.name": "အရေးပေါ်ဖျက်ခြင်း",
-  "home.features.identity.panic.line": "သော့တိုင်းနှင့် စာတိုင်းကို စက္ကန့်အနည်းငယ်အတွင်း ဖျက်ဆီးသည်။",
+  "home.features.identity.panic.line": "သော့တိုင်းနှင့် စာတိုင်းကို တစ်စက္ကန့်အတွင်း ဖျက်ဆီးသည်။",
 
   "home.features.networking.title": "ကွန်ရက်",
   "home.features.networking.summary": "ဖုန်းများကိုယ်တိုင်က ကွန်ရက်ဖြစ်သည်။",
   "home.features.networking.mesh.name": "Bluetooth mesh",
-  "home.features.networking.mesh.line": "အင်တာနက်မလို၊ ရောက်တာမလို၊ လူများလက်ထဲမှာ ရှိပြီးသားဖုန်းများပေါ်တွင်။",
-  "home.features.networking.lan.name": "ဒေသတွင်းကွန်ရက်",
-  "home.features.networking.lan.line": "မျှဝေ Wi-Fi သို့မဟုတ် hotspot ဖြင့် iPhone နှင့် Android အတူတကွ။",
+  "home.features.networking.mesh.line":
+    "အင်တာနက်မလို၊ ရောက်တာမလို၊ လူများလက်ထဲမှာ ရှိပြီးသားဖုန်းများပေါ်တွင်။",
   "home.features.networking.hops.name": "အဆင့်များစွာ ထပ်ဆင့်ပို့ခြင်း",
   "home.features.networking.hops.line": "ဖုန်းတိုင်းက စာများကို ဆက်ပို့ပေးပြီး ခုနစ်ဆင့်အထိ။",
+  "home.features.networking.wifi.name": "Wi-Fi အမြန်လမ်း",
+  "home.features.networking.wifi.line":
+    "Android နှစ်လုံး သို့မဟုတ် iPhone နှစ်လုံးကြား ပိုမြန်သောလွှဲပြောင်းမှု။",
+  "home.features.networking.lan.name": "ဒေသတွင်းကွန်ရက်",
+  "home.features.networking.lan.line":
+    "မျှဝေ Wi-Fi သို့မဟုတ် hotspot ဖြင့် iPhone နှင့် Android အတူတကွ။",
   "home.features.networking.bridge.name": "Mesh တံတား",
   "home.features.networking.bridge.line":
     "သင့်အများပြည်သူစကားပြောခန်းကို အင်တာနက်မှတစ်ဆင့် အကွာအဝေးပြင်ပရှိ လူစုနှင့် ချိတ်ဆက်ပေးသည်။",
-  "home.features.networking.wifi.name": "Wi-Fi အမြန်လမ်း",
-  "home.features.networking.wifi.line": "Android နှစ်လုံး သို့မဟုတ် iPhone နှစ်လုံးကြား ပိုမြန်သောလွှဲပြောင်းမှု။",
   "home.features.networking.bitchat.name": "bitchat နှင့် တွဲသုံးနိုင်",
-  "home.features.networking.bitchat.line": "အက်ပ်နှစ်ခုစလုံး ပြင်ဆင်စရာမလိုဘဲ တူညီသော mesh သို့ ဝင်သည်။",
+  "home.features.networking.bitchat.line":
+    "အက်ပ်နှစ်ခုစလုံး ပြင်ဆင်စရာမလိုဘဲ တူညီသော mesh သို့ ဝင်သည်။",
 
   "home.features.internet.title": "အင်တာနက်",
-  "home.features.internet.summary": "ဖြည့်စွက်ချက်တစ်ခုသာ၊ ဘယ်တော့မှ မဖြစ်မနေလိုအပ်ချက် မဟုတ်ပါ။",
+  "home.features.internet.summary":
+    "ဖြည့်စွက်ချက်တစ်ခုသာ၊ ဘယ်တော့မှ မဖြစ်မနေလိုအပ်ချက် မဟုတ်ပါ။",
   "home.features.internet.nostr.name": "Nostr အရံလမ်းကြောင်း",
   "home.features.internet.nostr.line":
     "တိုက်ရိုက်စာများနှင့် တည်နေရာလိုင်းများသည် ရေဒီယိုအကွာအဝေးကျော်လွန်၍လည်း ဆက်လက်စီးဆင်းနေသည်။",
   "home.features.internet.relays.name": "ပထဝီရီလေရှာဖွေမှု",
-  "home.features.internet.relays.line": "လွတ်လပ်သော အများပြည်သူရီလေ ၃၀၀ ကျော်၊ တစ်ခုမှ ကျွန်ုပ်တို့၏မဟုတ်ပါ။",
+  "home.features.internet.relays.line":
+    "လွတ်လပ်သော အများပြည်သူရီလေ ၃၀၀ ကျော်၊ တစ်ခုမှ ကျွန်ုပ်တို့၏မဟုတ်ပါ။",
   "home.features.internet.gateway.name": "အင်တာနက်တံခါးပေါက်",
   "home.features.internet.gateway.line":
     "အနီးအနားရှိ အွန်လိုင်းမရှိသောဖုန်းက တည်နေရာလိုင်းများသို့ ရောက်နိုင်ရန် သင့်ချိတ်ဆက်မှုကို ချေးပေးပါ။",
@@ -220,18 +245,22 @@ const strings: Strings = {
   "home.features.optional.title": "ရွေးချယ်စရာ",
   "home.features.optional.summary": "မူလအားဖြင့် ပိတ်ထားသည်။ လိုချင်သည့်အခါ ဖွင့်ပါ။",
   "home.features.optional.cashu.name": "Cashu ecash",
-  "home.features.optional.cashu.line": "ဖုန်းတစ်လုံးမှ အွန်လိုင်းမရှိချိန်တွင် ဘေးနားကလူကို ငွေပေးပါ။",
+  "home.features.optional.cashu.line":
+    "ဖုန်းတစ်လုံးမှ အွန်လိုင်းမရှိချိန်တွင် ဘေးနားကလူကို ငွေပေးပါ။",
   "home.features.optional.lightning.name": "Lightning",
-  "home.features.optional.lightning.line": "Lightning ကွန်ရက်မှတစ်ဆင့် bitcoin ဖြင့် ဖြည့်ပါ သို့မဟုတ် ထုတ်ယူပါ။",
+  "home.features.optional.lightning.line":
+    "Lightning ကွန်ရက်မှတစ်ဆင့် bitcoin ဖြင့် ဖြည့်ပါ သို့မဟုတ် ထုတ်ယူပါ။",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
     "Nostr အဆက်အသွယ်ကို ငွေပေးပါ၊ သူ၏ကီးဖြင့် သော့ခတ်ထား၍ သူတစ်ဦးတည်းသာ သုံးနိုင်သည်။",
   "home.features.optional.recovery.name": "ပိုက်ဆံအိတ် ပြန်လည်ရယူခြင်း",
-  "home.features.optional.recovery.line": "စကားလုံး ဆယ့်နှစ်လုံးဖြင့် ဖုန်းအသစ်ပေါ်တွင် လက်ကျန်ငွေကို ပြန်တည်ဆောက်သည်။",
+  "home.features.optional.recovery.line":
+    "စကားလုံး ဆယ့်နှစ်လုံးဖြင့် ဖုန်းအသစ်ပေါ်တွင် လက်ကျန်ငွေကို ပြန်တည်ဆောက်သည်။",
 
   "home.compare.eyebrow": "နှိုင်းယှဉ်ချက်",
   "home.compare.title": "အွန်လိုင်းမလို၊ အပိုပစ္စည်းမလို၊ ပွင့်လင်းသည်။",
-  "home.compare.sub": "ဤနေရာရှိ အက်ပ်တိုင်းသည် တစ်ခုခုတွင် ကောင်းသည်။ သို့သော် ကွန်ရက်ရပ်သွားချိန်တွင် ဆက်အလုပ်လုပ်နိုင်သည်မှာ အနည်းငယ်သာ။",
+  "home.compare.sub":
+    "ဤနေရာရှိ အက်ပ်တိုင်းသည် တစ်ခုခုတွင် ကောင်းသည်။ သို့သော် ကွန်ရက်ရပ်သွားချိန်တွင် ဆက်အလုပ်လုပ်နိုင်သည်မှာ အနည်းငယ်သာ။",
   "home.compare.col.project": "ပရောဂျက်",
   "home.compare.col.transport": "ပို့လွှတ်နည်း",
   "home.compare.col.encryption": "စာဝှက်ခြင်း",
@@ -240,7 +269,8 @@ const strings: Strings = {
   "home.compare.col.open_source": "ပွင့်လင်းအရင်းအမြစ်",
   "home.compare.mark.yes": "ဟုတ်သည်",
   "home.compare.mark.no": "မဟုတ်ပါ",
-  "home.compare.mark.partial": "တစ်စိတ်တစ်ပိုင်း၊ client များ ပွင့်လင်းသော်လည်း ဆာဗာများ မပွင့်လင်းပါ",
+  "home.compare.mark.partial":
+    "တစ်စိတ်တစ်ပိုင်း၊ client များ ပွင့်လင်းသော်လည်း ဆာဗာများ မပွင့်လင်းပါ",
   "home.compare.mark.partial_hint": "client များ ပွင့်လင်းသော်လည်း ဆာဗာများ မပွင့်လင်းပါ",
   "home.compare.transport.servers": "ဗဟိုချုပ်ကိုင်ဆာဗာများ",
   "home.compare.transport.onion": "ကြက်သွန်လမ်းကြောင်း (ဝန်ဆောင်မှု node များ)",
@@ -261,15 +291,20 @@ const strings: Strings = {
   "home.explore.source.desc":
     "အားလုံး GitHub ပေါ်တွင် MIT လိုင်စင်ဖြင့်။ Issue၊ pull request နှင့် ဆွေးနွေးမှုများ ဖွင့်ထားသည်။",
   "home.explore.protocol.title": "ပရိုတိုကောသတ်မှတ်ချက်",
-  "home.explore.protocol.desc": "တိကျသောပို့လွှတ်မှုပုံစံ၊ BLE UUID များနှင့် ကိန်းသေများ၊ bitchat နှင့် မျှဝေထားသည်။",
+  "home.explore.protocol.desc":
+    "တိကျသောပို့လွှတ်မှုပုံစံ၊ BLE UUID များနှင့် ကိန်းသေများ၊ bitchat နှင့် မျှဝေထားသည်။",
   "home.explore.architecture.title": "ဖွဲ့စည်းပုံ",
-  "home.explore.architecture.desc": "ပို့မည်ကို နှိပ်သည်မှစ၍ ရေဒီယိုပေါ်ရှိ ဘိုက်များအထိ နည်းပညာအပြည့်အစုံ ခွဲခြမ်းစိတ်ဖြာချက်။",
+  "home.explore.architecture.desc":
+    "ပို့မည်ကို နှိပ်သည်မှစ၍ ရေဒီယိုပေါ်ရှိ ဘိုက်များအထိ နည်းပညာအပြည့်အစုံ ခွဲခြမ်းစိတ်ဖြာချက်။",
   "home.explore.roadmap.title": "လမ်းပြမြေပုံ",
-  "home.explore.roadmap.desc": "v0.5.0 မှ v2.0.0 အထိ ဗားရှင်းရည်မှန်းချက်များ၊ စီစဉ်ထားသောစစ်ဆေးမှုအပါအဝင်။",
+  "home.explore.roadmap.desc":
+    "v0.5.0 မှ v2.0.0 အထိ ဗားရှင်းရည်မှန်းချက်များ၊ စီစဉ်ထားသောစစ်ဆေးမှုအပါအဝင်။",
   "home.explore.vision.title": "မျှော်မှန်းချက်",
-  "home.explore.vision.desc": "Airhop ဘာကြောင့်ရှိသလဲ၊ ဖိအားအောက်တွင်လည်း မပြောင်းလဲသော အခြေခံမူများ။",
+  "home.explore.vision.desc":
+    "Airhop ဘာကြောင့်ရှိသလဲ၊ ဖိအားအောက်တွင်လည်း မပြောင်းလဲသော အခြေခံမူများ။",
   "home.explore.brand.title": "အမှတ်တံဆိပ်အစုံ",
-  "home.explore.brand.desc": "ပစ်ဆယ်ငှက်၊ အရောင်နှင့် စာလုံးတိုကင်များ၊ သတင်းမီဒီယာပစ္စည်းများနှင့် အသင့်သုံးစာသားများ။",
+  "home.explore.brand.desc":
+    "ပစ်ဆယ်ငှက်၊ အရောင်နှင့် စာလုံးတိုကင်များ၊ သတင်းမီဒီယာပစ္စည်းများနှင့် အသင့်သုံးစာသားများ။",
 
   "home.contribute.eyebrow": "ဤပရောဂျက်ကို ပံ့ပိုးပါ",
   "home.contribute.title": "လွတ်လပ်ပြီး ပွင့်လင်းစွာ။",

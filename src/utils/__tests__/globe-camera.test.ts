@@ -199,7 +199,7 @@ describe("animations", () => {
     expect(precisionTween(c, 99)?.targetPrecision).toBe(12);
   });
 
-  it("takes the short way round the antimeridian", () => {
+  it("takes the short way around the antimeridian", () => {
     const c = laidOut(0, 170, 2);
     const tween = focusTween(c, 0, -170, false);
     expect(tween.dLon).toBeCloseTo(20, 9);

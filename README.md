@@ -120,8 +120,8 @@ Airhop chooses a transport per message. Bluetooth is the only one that needs no 
 | iPhone to Android | Yes                                                    | Yes                                     | No                                         | Yes                             | Yes                                      |
 | Range             | 30 to 50 m indoors, up to 100 m line of sight, per hop | Wherever the network reaches            | ~30 m                                      | Global                          | Wherever the carrier walks               |
 | Max hops          | 7                                                      | 7, shared with Bluetooth                | 7, shared with Bluetooth                   | 1                               | 4 carriers per round, 24 h per copy      |
-| Speed             | ~18 KiB/s to one peer, ~15 KiB/s to a channel          | Network speed, no radio pacing          | Link speed, no radio pacing                | Not used for files              | Not used for files                       |
-| Latency per hop   | 10 to 220 ms, randomized to avoid collisions           | Network round trip                      | n/a                                        | Relay round trip, more over Tor | Whenever the carrier meets the recipient |
+| Speed             | ~18 KiB/s to one peer, ~15 KiB/s to a channel          | Network speed                           | Link speed                                 | Not used for files              | Not used for files                       |
+| Latency per hop   | 10 to 220 ms, randomized to avoid collisions           | Network round trip                      | Link round trip                            | Relay round trip, more over Tor | Whenever the carrier meets the recipient |
 
 Notes on the numbers:
 
@@ -129,21 +129,21 @@ Notes on the numbers:
 - The ~18 KiB/s figure is 464 bytes per fragment sent one every 25 ms. A link whose MTU leaves less than a full 512-byte frame carries smaller fragments, and a send is cut for the narrowest link it goes down. The delay is required: without it the radio drops fragments and the transfer never completes.
 - A channel attachment paces at 30 ms instead (~15 KiB/s), since each broadcast fragment requires one radio write per connected peer, increasing airtime usage as the room grows.
 - A 1 MiB file (the per-file cap) takes about 56 seconds to one peer. bitchat rejects anything larger as it decodes the packet, so raising the cap would break compatibility.
-- LAN needs no such pacing, since the 25 ms delay is a Bluetooth requirement rather than a protocol one. The Bluetooth-sized fragments stay regardless: the receiver reassembles by index and a peer may be relaying to Bluetooth next.
+- LAN and Wi-Fi Aware need no such pacing, since the 25 ms delay is a Bluetooth requirement rather than a protocol one. The Bluetooth-sized fragments stay regardless: the receiver reassembles by index and a peer may be relaying to Bluetooth next.
 - Wi-Fi Aware doesn't work across platforms. Apple requires pairing that Android can't complete, so connections are limited to Android-to-Android or iPhone-to-iPhone (iOS 26+, paired once).
 - Nostr relays carry small signed events, not file bytes. A photo or voice note for someone out of radio range, or a voice note to a group, goes the way bitchat sends one ([Blossom](https://github.com/nostr-protocol/nips/blob/master/B7.md)): encrypted on the phone under a key of its own, uploaded to a public media server, and pointed at by a private message that carries the key. The server holds ciphertext it cannot open and sees the uploading and downloading IP addresses. Videos and other files travel only over Bluetooth, LAN or Wi-Fi, since bitchat renders only photos and voice notes this way.
-- A courier envelope is sealed to a one-time prekey before it leaves, so the carrier holding it cannot read it, and it is dropped after 24 hours if nobody meets the recipient. Text only: media is never couriered.
+- A courier envelope is sealed to a one-time prekey before it leaves, so the carrier holding it cannot read it, and it is dropped after 24 hours if nobody meets the recipient.
 
 Timing intervals:
 
-| Behavior                   | Interval                     | Why                                                                 |
-| -------------------------- | ---------------------------- | ------------------------------------------------------------------- |
-| Presence broadcast         | On a new link, then 15-30 s  | Silent with nobody linked, so a lone phone spends nothing on it     |
-| Gossip sync                | 1 s on a new link, then 15 s | Lets a peer returning from out of range catch up on missed messages |
-| Direct peer timeout        | 45 s                         | Handles unreported link drops beyond broadcast                      |
-| Mesh peer timeout          | 60 s                         | Relayed peers get longer, since multi-hop packets arrive late       |
-| Geohash presence heartbeat | 40-80 s                      | Randomized so a fixed interval cannot fingerprint the sender        |
-| Geohash participant window | 5 min                        | Covers several heartbeats, so a missed round does not drop the peer |
+| Behavior                   | Interval                       | Why                                                                 |
+| -------------------------- | ------------------------------ | ------------------------------------------------------------------- |
+| Presence broadcast         | On a new link, then 15 to 30 s | Silent with nobody linked, so a lone phone spends nothing on it     |
+| Gossip sync                | 1 s on a new link, then 15 s   | Lets a peer returning from out of range catch up on missed messages |
+| Direct peer timeout        | 45 s                           | Handles unreported link drops beyond broadcast                      |
+| Mesh peer timeout          | 60 s                           | Relayed peers get longer, since multi-hop packets arrive late       |
+| Geohash presence heartbeat | 40 to 80 s                     | Randomized so a fixed interval cannot fingerprint the sender        |
+| Geohash participant window | 5 min                          | Covers several heartbeats, so a missed round does not drop the peer |
 
 ## How Airhop Compares
 

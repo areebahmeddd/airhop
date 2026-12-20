@@ -213,6 +213,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "退出 {name}？你将不再收到它的消息，它的历史记录也会从这台设备上移除。",
   "chat.channels.more_options": "{name} 的更多选项",
+  "chat.channels.row_hint": "双击并按住可查看更多选项",
   "chat.channels.teleported_tag": "{level}  ·  远程",
 
   // ---- Chats: direct message list ----
@@ -225,16 +226,12 @@ export const strings: Strings = {
     "这会把该对话从你的列表中移除并删除它的消息。联系人会保留，对方再次发来消息时会开启一段新的聊天。",
   "chat.dm.in_range": "在范围内",
   "chat.dm.row_hint": "双击并按住可查看更多选项",
-  "chat.channels.row_hint": "双击并按住可查看更多选项",
-  "chat.draft_preview": "草稿：{draft}",
   "chat.dm.none": "没有私信",
   "chat.dm.none_desc": "前往网状网络标签页，点按一个节点即可开始加密私信。",
   "chat.dm.contact_info": "联系人信息",
   "chat.group.info": "群组信息",
   "chat.dm.pin": "置顶聊天",
   "chat.dm.unpin": "取消置顶聊天",
-  "chat.pin_limit": "最多可置顶 {max} 个聊天",
-  "chat.pin_limit_body": "取消置顶一个即可腾出位置。",
   "chat.dm.mute": "静音聊天",
   "chat.dm.unmute": "取消静音聊天",
   "chat.dm.clear_body": "删除与 {name} 的所有消息？此操作无法撤销。",
@@ -256,6 +253,7 @@ export const strings: Strings = {
   "chat.more": "更多",
   "chat.no_messages": "还没有消息",
   "chat.sender_preview": "{sender}：{preview}",
+  "chat.draft_preview": "草稿：{draft}",
   "chat.presence.nearby_none": "附近没有人",
   "chat.presence.active_none": "无人活跃",
   "chat.you": "你",
@@ -263,6 +261,8 @@ export const strings: Strings = {
   "chat.a11y.group": "群组 {name}",
   "chat.a11y.muted": "已静音",
   "chat.a11y.pinned": "已置顶",
+  "chat.pin_limit": "最多可置顶 {max} 个聊天",
+  "chat.pin_limit_body": "取消置顶一个即可腾出位置。",
 
   // ---- Chats: start something new ----
   "chat.new.title": "开始新的对话",
@@ -486,7 +486,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "跳到最新消息",
   "chat.thread.nostr_key": "Nostr 公钥",
   "chat.thread.in_range": "在范围内",
-  "chat.voice.not_recorded": "语音留言没有录上",
   "chat.thread.message": "消息",
   "chat.thread.message_placeholder": "消息…",
   "chat.thread.length_full": "消息已达上限",
@@ -568,9 +567,13 @@ export const strings: Strings = {
   "chat.info.sending": "发送中…",
   "chat.info.failed": "发送失败",
   "chat.info.courier": "由一位朋友捎带",
+  "chat.info.courier_desc": "已交给网状网络尽力送达",
   "chat.info.sent": "已发送",
   "chat.info.queued": "等待发送",
+  "chat.info.queued_desc": "先留在这台手机上，直到有路径能送到对方",
   "chat.info.waiting": "等待中…",
+  "chat.info.reclaimed": "已收回",
+  "chat.info.reclaimed_desc": "你已把这笔付款收回自己的钱包，因此它不会送达",
   "chat.action.info": "消息信息",
   "chat.action.save_photos": "保存到照片",
   "chat.action.save_copy": "保存副本",
@@ -612,48 +615,6 @@ export const strings: Strings = {
   "chat.attach.live": "开始直播",
   "chat.attach.live_desc": "向附近的人直播你的摄像头",
   "chat.attach.title": "附件",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "已分享位置",
-  "chat.location.received_summary": "分享了自己的位置",
-  "chat.location.title": "位置",
-  "chat.location.away": "{direction} {distance}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "在地图中打开",
-  "chat.location.no_forward": "位置不能转发",
-  "chat.location.no_forward_body":
-    "一个位置只发给一个人。如果你想让别人也拿到，请分享你自己的位置。",
-  "chat.location.no_fix": "允许定位即可看到这里有多远",
-  "chat.location.send_title": "发送你的位置",
-  "chat.location.send_body":
-    "{name} 只会看到一个点：你此刻所在的位置。它不会持续更新。",
-  "chat.location.send": "发送位置",
-  "chat.location.finding": "正在查找你的位置…",
-  "chat.location.no_location": "无法获取你的位置",
-  "chat.location.no_location_body":
-    "请允许定位访问并确认定位服务已开启，然后重试。",
-  "chat.location.not_delivered": "无法发送你的位置",
-  "chat.location.not_delivered_body":
-    "位置只在当下才有意义，所以它不会排队等到以后再发。等能联系到 {name} 时再试一次。",
-  "chat.location.direction.n": "正北",
-  "chat.location.direction.ne": "东北",
-  "chat.location.direction.e": "正东",
-  "chat.location.direction.se": "东南",
-  "chat.location.direction.s": "正南",
-  "chat.location.direction.sw": "西南",
-  "chat.location.direction.w": "正西",
-  "chat.location.direction.nw": "西北",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "已响铃",
-  "chat.ring.received_summary": "响铃通知你",
-  "chat.ring.alert.title": "{sender} 正在响铃",
-  "chat.ring.alert.body": "请查看你的消息",
-  "chat.ring.alert.open": "打开",
-  "chat.ring.alert.snooze": "暂停 1 小时",
-  "chat.ring.sent_snoozed": "已响铃 · 已推迟",
-  "chat.ring.sent_too_soon": "已响铃 · 过于频繁",
-  "chat.ring.sent_not_allowed": "已响铃 · 未获允许",
   "chat.attach.send_anyway": "仍然发送",
   "chat.attach.bitchat_unopenable": "对方可能打不开这个",
   "chat.attach.bitchat_unopenable_body":
@@ -729,6 +690,48 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "位置频道通过互联网触达他人，而照片、文件和语音留言走的是蓝牙，所以它们永远送不到。",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "已分享位置",
+  "chat.location.received_summary": "分享了自己的位置",
+  "chat.location.title": "位置",
+  "chat.location.away": "{direction} {distance}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "在地图中打开",
+  "chat.location.no_forward": "位置不能转发",
+  "chat.location.no_forward_body":
+    "一个位置只发给一个人。如果你想让别人也拿到，请分享你自己的位置。",
+  "chat.location.no_fix": "允许定位即可看到这里有多远",
+  "chat.location.send_title": "发送你的位置",
+  "chat.location.send_body":
+    "{name} 只会看到一个点：你此刻所在的位置。它不会持续更新。",
+  "chat.location.send": "发送位置",
+  "chat.location.finding": "正在查找你的位置…",
+  "chat.location.no_location": "无法获取你的位置",
+  "chat.location.no_location_body":
+    "请允许定位访问并确认定位服务已开启，然后重试。",
+  "chat.location.not_delivered": "无法发送你的位置",
+  "chat.location.not_delivered_body":
+    "位置只在当下才有意义，所以它不会排队等到以后再发。等能联系到 {name} 时再试一次。",
+  "chat.location.direction.n": "正北",
+  "chat.location.direction.ne": "东北",
+  "chat.location.direction.e": "正东",
+  "chat.location.direction.se": "东南",
+  "chat.location.direction.s": "正南",
+  "chat.location.direction.sw": "西南",
+  "chat.location.direction.w": "正西",
+  "chat.location.direction.nw": "西北",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "已响铃",
+  "chat.ring.received_summary": "响铃通知你",
+  "chat.ring.alert.title": "{sender} 正在响铃",
+  "chat.ring.alert.body": "请查看你的消息",
+  "chat.ring.alert.open": "打开",
+  "chat.ring.alert.snooze": "暂停 1 小时",
+  "chat.ring.sent_snoozed": "已响铃 · 已推迟",
+  "chat.ring.sent_too_soon": "已响铃 · 过于频繁",
+  "chat.ring.sent_not_allowed": "已响铃 · 未获允许",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "此处不支持语音留言",
   "chat.voice.hold_live": "按住实时通话",
@@ -740,6 +743,7 @@ export const strings: Strings = {
   "chat.voice.limit_reached": "已达两分钟上限，松开即可发送",
   "chat.voice.limit_sent": "已达两分钟上限，留言已发送",
   "chat.voice.stop_send": "停止录制并发送",
+  "chat.voice.not_recorded": "语音留言没有录上",
   "chat.video_note.hold": "按住录制视频留言",
   "chat.video_note.a11y_toggle": "轻点两下开始或停止录制。",
   "chat.video_note.not_recorded": "视频留言未能录制",
@@ -766,16 +770,6 @@ export const strings: Strings = {
   "chat.live_video.audience_room": "蓝牙范围内的所有人都能观看。",
   "chat.live_video.audience_dm": "只有{name}能观看。",
   "chat.live_video.nobody": "现在范围内没有人可以观看。",
-  "chat.live_video.quality_low": "低",
-  "chat.live_video.quality_medium": "中",
-  "chat.live_video.quality_high": "高",
-  "chat.live_video.quality_low_hint": "通过蓝牙可传到隔几跳的人",
-  "chat.live_video.quality_medium_hint":
-    "更清晰，适合通过 Wi-Fi Aware 或同一 Wi-Fi 观看的人",
-  "chat.live_video.quality_high_hint":
-    "最清晰，适合通过 Wi-Fi Aware 或同一 Wi-Fi 观看的人",
-  "chat.live_video.quality_needs_wifi": "需要附近有 Wi-Fi",
-  "chat.live_video.quality_bluetooth_note": "中和高需要附近有 Wi-Fi",
   "chat.live_video.signal_good": "跟得上",
   "chat.live_video.signal_weak": "正在落后",
   "chat.live_video.signal_poor": "太慢无法传视频，仅发送声音",
@@ -819,10 +813,6 @@ export const strings: Strings = {
     "这个代币里的所有内容都已经在你的钱包里了，所以没有新增任何东西。",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc": "已交给网状网络尽力送达",
-  "chat.info.queued_desc": "先留在这台手机上，直到有路径能送到对方",
-  "chat.info.reclaimed": "已收回",
-  "chat.info.reclaimed_desc": "你已把这笔付款收回自己的钱包，因此它不会送达",
   "chat.info.about": "关于",
   "chat.info.group_desc":
     "一个私密群组。只有成员能读到，无论经由蓝牙还是互联网。",
@@ -1172,7 +1162,7 @@ export const strings: Strings = {
   "wallet.send.building": "构建中…",
   "wallet.send.build": "构建代币",
   "wallet.send.inexact_body":
-    "你的币在离线状态下凑不出正好 {amount} {unit}。能构建的最小代币是 {spend} {unit}，而离线是没有找零的：多出的 {extra} {unit} 会归接收方。\n\n联网时在铸币厂刷新一次，可以把你的币拆成能凑出这个精确金额的面额。",
+    "你的币在离线状态下凑不出正好 {amount} {unit}。能构建的最小代币是 {spend} {unit}，而离线是没有找零的：多出的 {extra} {unit} 会归接收方。",
   "wallet.send.send_amount": "发送 {amount}",
   "wallet.send.sent_to": "{amount} {unit} 已发送给 {name}",
   "wallet.send.sent_to_body":
@@ -1496,7 +1486,7 @@ export const strings: Strings = {
     "网状网络服务没有在运行，所以没有办法把代币交出去。没有扣除任何金额。",
   "wallet.xfer.could_not_send": "无法发送",
   "wallet.xfer.inexact_body":
-    "你的币在离线状态下凑不出正好 {amount} {unit}。能构建的最小代币是 {spend} {unit}，多出的 {extra} {unit} 会归对方，并且要不回来。\n\n联网时在铸币厂刷新一次，会把你的币拆成能凑出这个精确金额的面额。",
+    "你的币在离线状态下凑不出正好 {amount} {unit}。能构建的最小代币是 {spend} {unit}，多出的 {extra} {unit} 会归对方，并且要不回来。",
   "wallet.xfer.send_amount": "发送 {amount}",
   "wallet.xfer.mesh_offline": "网状网络已离线",
 
@@ -1832,72 +1822,36 @@ export const strings: Strings = {
   "settings.section.privacy_desc": "锁定 Airhop、通知、已屏蔽的节点",
   "settings.section.network": "网络与中继",
   "settings.section.network_desc": "互联网回退、Nostr 中继、bitchat 兼容",
+  "settings.section.storage": "存储与数据",
+  "settings.section.storage_desc": "用量与缓存",
   "settings.section.permissions": "权限",
   "settings.section.permissions_desc": "蓝牙、定位、通知、相机、麦克风",
-  "settings.section.storage": "存储与数据",
   "settings.section.diagnostics": "诊断",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "传输方式",
-  "settings.group.internet": "互联网",
-  "settings.group.nearby": "附近",
-  "settings.group.sync": "同步",
-  "settings.group.messages": "消息",
-  "settings.group.local": "本地",
-  "settings.group.media": "媒体",
-  "settings.group.reset": "重置",
-  "settings.group.always_on": "始终开启",
-  "settings.group.notifications": "通知",
-  "settings.group.lock": "应用锁",
-  "settings.group.blocked": "已屏蔽",
-  "settings.group.theme": "主题",
-  "settings.group.font": "字体",
-  "settings.group.language": "语言",
   "settings.section.diagnostics_desc": "连接状态与附近设备",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "蓝牙链路",
-  "settings.diag.ble_links_desc": "这台手机直接连着的设备",
-  "settings.diag.lan": "局域网",
-  "settings.diag.lan_desc": "同一 Wi-Fi 网络下的手机",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "不需要路由器的手机对手机",
-  "settings.diag.wifi_active": "运行中",
-  "settings.diag.wifi_unsupported": "这台设备不支持",
-  "settings.diag.wifi_permission": "被某项权限拦截",
-  "settings.diag.wifi_unavailable": "现在不可用",
-  "settings.diag.wifi_unpaired": "未配对",
-  "settings.diag.wifi_unknown": "等待无线模块",
-  "settings.diag.relays": "Nostr 中继",
-  "settings.diag.relays_desc": "用于位置频道和互联网触达",
-  "settings.diag.connected": "已连接",
-  "settings.diag.disconnected": "未连接",
-  "settings.diag.peer_direct": "直连链路",
-  "settings.diag.peer_relayed": "经由另一台设备听到",
-  "settings.diag.peer_relay_direct": "中继节点 · 直连链路",
-  "settings.diag.peer_relay_relayed": "中继节点 · 经由另一台设备听到",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "没有信号读数",
-  "settings.diag.no_peers": "范围内没有人",
-  "settings.diag.gcs_size": "过滤器大小",
-  "settings.diag.gcs_size_desc": "发到空中的最大同步过滤器",
-  "settings.diag.fpr": "误报率",
-  "settings.diag.fpr_desc": "过滤器多久会误称我们缺了某个数据包",
-  "settings.diag.footnote":
-    "这里的内容都不能改。这些数值是固定的，好让 Airhop 保持与 bitchat 兼容。",
-  "settings.diag.share": "分享诊断信息",
-  "settings.diag.share_desc":
-    "用于错误报告的连接与设置详情。不包含消息、名字或密钥。",
-  "settings.diag.share_fallback": "无法打开分享。已改为复制报告。",
-  "settings.section.storage_desc": "用量与缓存",
   "settings.section.appearance": "外观",
-  "settings.section.appearance_desc": "主题、字体和语言",
+  "settings.section.appearance_desc": "主题和语言",
   "settings.section.help": "帮助与反馈",
   "settings.section.help_desc": "联系我们、报告问题，或阅读常见问题",
   "settings.section.support": "支持",
   "settings.section.support_desc": "帮助开发持续下去",
   "settings.section.about": "关于",
   "settings.section.about_desc": "版本、更新日志和源码",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "消息",
+  "settings.group.media": "媒体",
+  "settings.group.reset": "重置",
+  "settings.group.always_on": "始终开启",
+  "settings.group.lock": "应用锁",
+  "settings.group.notifications": "通知",
+  "settings.group.blocked": "已屏蔽",
+  "settings.group.internet": "互联网",
+  "settings.group.local": "本地",
+  "settings.group.transports": "传输方式",
+  "settings.group.nearby": "附近",
+  "settings.group.sync": "同步",
+  "settings.group.theme": "主题",
+  "settings.group.language": "语言",
 
   // ---- Settings: general ----
   "settings.general.undo": "撤回发送",
@@ -2084,7 +2038,7 @@ export const strings: Strings = {
     "按住麦克风时，你说的话会边说边发给蓝牙范围内的每个人，他们的声音也会在你手机上播放。松开后，同一段语音还会作为语音留言发出。",
   "settings.conn.live_voice_off_title": "关闭实时语音？",
   "settings.conn.live_voice_off_body":
-    "按住麦克风会改为录一条语音留言。松手后才发出，别人不点开就听不到。",
+    "你将无法再实时通话，别人的实时语音也不会播放。它仍会作为语音留言送达。",
   "settings.conn.live_video": "直播视频",
   "settings.conn.live_video_desc": "向附近的人直播你的摄像头，也观看他们的直播",
   "settings.conn.live_video_on_title": "开启直播视频？",
@@ -2098,7 +2052,7 @@ export const strings: Strings = {
   "settings.conn.tor_desc": "把 Nostr 流量经 Tor 转发，进一步保护隐私",
   "settings.conn.tor_on_title": "把 Nostr 流量经 Tor 转发？",
   "settings.conn.tor_on_body":
-    "中继将看不到你的 IP 地址。连接会更慢，消息也来得更慢。蓝牙不受影响。",
+    "Nostr 中继将看不到你的 IP 地址。连接会更慢，消息也来得更慢。蓝牙不受影响。",
   "settings.conn.tor_off_title": "关闭 Tor 路由？",
   "settings.conn.tor_off_body":
     "Nostr 流量会回到你的普通连接上，中继又能看到你的 IP 地址了。无论哪种方式，蓝牙都不受影响。",
@@ -2150,7 +2104,7 @@ export const strings: Strings = {
     "你在公开 #bluetooth 里的消息会通过互联网发布到你所在的社区，所以蓝牙范围之外的人也能读到。你的手机还会用你的流量，为附近的手机转运桥接消息。私密消息永远不会被桥接，而“仅限附近”能让某一条消息留在本地。",
   "settings.conn.bridge_off_title": "关闭网状网络桥接？",
   "settings.conn.bridge_off_body":
-    "你在公开 #bluetooth 里的消息又只留在蓝牙范围内，你的手机也不再为别人转运桥接消息。附近的桥接设备通过蓝牙带来的消息仍会显示在这里。",
+    "你在公开 #bluetooth 里的消息又只留在蓝牙范围内，你的手机也不再为别人转运桥接消息。",
   "settings.conn.bridge_needs_location": "网状网络桥接需要定位",
   "settings.conn.bridge_needs_location_desc":
     "它靠一次定位来确定你所在的社区。授予定位权限即可开始桥接。",
@@ -2161,6 +2115,21 @@ export const strings: Strings = {
     "Tor、桥接和网关都要用互联网。请在网络里开启互联网回退才能使用它们。",
   "settings.conn.turn_on": "开启",
   "settings.conn.turn_off": "关闭",
+
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "网状网流量",
+  "settings.storage.storage_usage": "存储用量",
+  "settings.storage.storage_usage_desc": "消息、ecash 和缓存的附件",
+  "settings.storage.session_usage": "本次会话 · 发送 {sent}，接收 {received}",
+  "settings.storage.cache": "缓存",
+  "settings.storage.cache_desc": "{size} 的附件",
+  "settings.storage.clear_cache": "清除附件缓存",
+  "settings.storage.clear": "清除",
+  "settings.storage.clear_title": "清除缓存的媒体？",
+  "settings.storage.clear_body":
+    "照片、视频、语音留言和文件都会从这台设备上移除，收到的和发出的一样。它们无法再次下载：气泡里会写明这一点，你可以请发送方重发。消息和钱包不受影响。",
+  "settings.storage.cleared": "缓存已清除",
+  "settings.storage.freed": "释放了 {size}。",
 
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "蓝牙",
@@ -2185,28 +2154,47 @@ export const strings: Strings = {
   "settings.permissions.open_settings": "打开系统设置以更改该权限",
   "settings.permissions.system": "系统",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "网状网流量",
-  "settings.storage.storage_usage": "存储用量",
-  "settings.storage.storage_usage_desc": "消息、ecash 和缓存的附件",
-  "settings.storage.session_usage": "本次会话 · 发送 {sent}，接收 {received}",
-  "settings.storage.cache": "缓存",
-  "settings.storage.cache_desc": "{size} 的附件",
-  "settings.storage.clear_cache": "清除附件缓存",
-  "settings.storage.clear": "清除",
-  "settings.storage.clear_title": "清除缓存的媒体？",
-  "settings.storage.clear_body":
-    "照片、视频、语音留言和文件都会从这台设备上移除，收到的和发出的一样。它们无法再次下载：气泡里会写明这一点，你可以请发送方重发。消息和钱包不受影响。",
-  "settings.storage.cleared": "缓存已清除",
-  "settings.storage.freed": "释放了 {size}。",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "蓝牙链路",
+  "settings.diag.ble_links_desc": "这台手机直接连着的设备",
+  "settings.diag.lan": "局域网",
+  "settings.diag.lan_desc": "同一 Wi-Fi 网络下的手机",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "不需要路由器的手机对手机",
+  "settings.diag.wifi_active": "运行中",
+  "settings.diag.wifi_unsupported": "这台设备不支持",
+  "settings.diag.wifi_permission": "被某项权限拦截",
+  "settings.diag.wifi_unavailable": "现在不可用",
+  "settings.diag.wifi_unpaired": "未配对",
+  "settings.diag.wifi_unknown": "等待无线模块",
+  "settings.diag.relays": "Nostr 中继",
+  "settings.diag.relays_desc": "用于位置频道和互联网触达",
+  "settings.diag.connected": "已连接",
+  "settings.diag.disconnected": "未连接",
+  "settings.diag.peer_direct": "直连链路",
+  "settings.diag.peer_relayed": "经由另一台设备听到",
+  "settings.diag.peer_relay_direct": "中继节点 · 直连链路",
+  "settings.diag.peer_relay_relayed": "中继节点 · 经由另一台设备听到",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "没有信号读数",
+  "settings.diag.no_peers": "范围内没有人",
+  "settings.diag.gcs_size": "过滤器大小",
+  "settings.diag.gcs_size_desc": "发到空中的最大同步过滤器",
+  "settings.diag.fpr": "误报率",
+  "settings.diag.fpr_desc": "过滤器多久会误称我们缺了某个数据包",
+  "settings.diag.footnote":
+    "这里的内容都不能改。这些数值是固定的，好让 Airhop 保持与 bitchat 兼容。",
+  "settings.diag.share": "分享诊断信息",
+  "settings.diag.share_desc":
+    "用于错误报告的连接与设置详情。不包含消息、名字或密钥。",
+  "settings.diag.share_fallback": "无法打开分享。已改为复制报告。",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "把外观设为 {value}",
-  "settings.font.set_a11y": "把等宽字体设为 {value}",
-  "settings.font.system": "系统",
-  "settings.font.system_desc": "使用你设备的默认等宽字体",
-  "settings.font.jetbrains": "JetBrains Mono",
-  "settings.font.jetbrains_desc": "现代，易读",
+  "settings.theme.light": "浅色",
+  "settings.theme.light_desc": "始终使用浅色配色",
+  "settings.theme.dark": "深色",
+  "settings.theme.dark_desc": "始终使用深色配色",
   "settings.language.en": "英语",
   "settings.language.am": "阿姆哈拉语",
   "settings.language.ar": "阿拉伯语",
@@ -2254,10 +2242,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "重新打开 Airhop 以完成切换",
   "settings.language.rtl_body":
     "切换到 {value} 会改变阅读方向，而 Airhop 只能在启动时改变方向。请关掉再打开一次以完成切换。什么都不会丢失，在此之前你的网状网络也保持连接。",
-  "settings.theme.light": "浅色",
-  "settings.theme.light_desc": "始终使用浅色配色",
-  "settings.theme.dark": "深色",
-  "settings.theme.dark_desc": "始终使用深色配色",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "在线",
@@ -2393,26 +2377,11 @@ export const strings: Strings = {
   "settings.about.licenses_desc": "第三方开源软件包",
   "settings.about.licenses_a11y": "查看第三方许可",
   "settings.version.codename": "代号",
-  "settings.version.checking": "检查中",
   "settings.version.check": "检查更新",
-  "settings.version.checking_title": "正在检查更新",
-  "settings.version.up_to_date": "你用的已经是最新版本。",
-  "settings.version.release_notes": "查看发行说明",
   "settings.version.credit": "由 {author} 用 {heart} 制作",
   "settings.version.heart_a11y": "爱",
   "settings.version.number": "版本 {version}",
-  "settings.version.update_to": "更新到 {version}",
-  "settings.version.update_to_a11y": "更新到版本 {version}",
   "settings.version.released_under": "以 {license} 发布",
-  "settings.version.notes_a11y": "查看 {version} 版的发行说明",
-  "settings.version.tor_paused":
-    "Tor 开启期间会暂停检查更新，以免泄露你的 IP。请在浏览器里查看发行页面。",
-  "settings.version.internet_off":
-    "互联网关闭期间会暂停更新。请在设置中打开{setting}。",
-  "settings.version.check_failed": "无法检查更新。请检查你的网络连接后重试。",
-  "settings.version.downloading": "正在下载 {percent}%",
-  "settings.version.install": "安装",
-  "settings.version.download_failed": "下载失败。请检查网络连接后重试。",
 
   // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.too_large": "{kind}有 {size}，超过了 {cap} 的上限。",
@@ -2488,6 +2457,14 @@ export const plurals: Plurals = {
     other: "{count} 天前",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    other: "{label}，{count} 条未读",
+  },
+  "a11y.new_count": {
+    other: "{label}，{count} 条新的",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     other: "再显示 {count} 个",
@@ -2497,42 +2474,28 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    other: "{label}，{count} 条未读",
-  },
-  "a11y.new_count": {
-    other: "{label}，{count} 条新的",
-  },
   "chat.a11y.unread": {
     other: "{count} 条未读",
   },
-  "chat.thread.length_left": {
-    other: "还剩 {count}",
+  "chat.presence.active": {
+    other: "{count} 位活跃",
   },
-  "settings.general.retention_days": {
-    other: "{count} 天",
+  "chat.presence.nearby": {
+    other: "{count} 位在附近",
   },
-  "chat.info.group_reach": {
-    other: "{count} 位成员中有 {reachable} 位可以触达",
+  "chat.presence.members": {
+    other: "{count} 位成员",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     other: "私密群组  ·  {count} 位成员",
   },
-  "chat.select.count": {
-    other: "已选择 {count} 条",
-  },
-  "chat.select.forward": {
-    other: "转发 {count} 条消息",
-  },
-  "chat.forward.too_many_public": {
-    other:
-      "公开房间只会显示同一个人连续发送的 {count} 条消息，其余的会丢失。请每次少转发一些。",
-  },
-  "chat.voice.live_speaking_count": {
-    other: "{count} 人正在说话",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    other: "还剩 {count}",
+  },
   "chat.thread.queued_more": {
     other: "还有 {count} 条等待发送",
   },
@@ -2551,9 +2514,29 @@ export const plurals: Plurals = {
   "chat.board.urgent_many": {
     other: "{count} 条新的紧急公告 · 打开公告",
   },
+  "chat.select.count": {
+    other: "已选择 {count} 条",
+  },
+  "chat.select.forward": {
+    other: "转发 {count} 条消息",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    other: "{count} 位成员中有 {reachable} 位可以触达",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    other: "{count} 人正在说话",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     other: "添加 {count} 位",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     other: "{count} 小时后消退",
   },
@@ -2570,31 +2553,39 @@ export const plurals: Plurals = {
     other: "清空全部 {count} 条通知",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    other:
+      "公开房间只会显示同一个人连续发送的 {count} 条消息，其余的会丢失。请每次少转发一些。",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    other: "网状网络桥接已开 · 桥接对面有 {count} 人",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     other: "范围内有 {count} 个节点",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     other: "隔 {count} 跳",
   },
-  "chat.presence.active": {
-    other: "{count} 位活跃",
-  },
-  "chat.presence.nearby": {
-    other: "{count} 位在附近",
-  },
-  "chat.presence.members": {
-    other: "{count} 位成员",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    other: "网状网络桥接已开 · 桥接对面有 {count} 人",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    other:
+      "手续费上次核对是在 {count} 天前。如果这个铸币厂之后调高了费率，这笔发送可能会略贵一些。",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     other: "余额分散在 {count} 个铸币厂。把它归拢到一个。",
+  },
+  "wallet.mint.unconfirmed_count": {
+    other: "{count} 份未确认",
   },
   "wallet.mint.remove_pending": {
     other:
@@ -2619,30 +2610,25 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    other: "有 {count} 枚币早已被花掉，它们已被移除。",
+  },
   "wallet.activity.show_more": {
     other: "再显示 {count} 条",
   },
   "wallet.activity.show_more_a11y": {
     other: "再显示 {count} 笔付款",
   },
-  "wallet.mint.unconfirmed_count": {
-    other: "{count} 份未确认",
-  },
-  "wallet.send.stale_fee_note": {
-    other:
-      "手续费上次核对是在 {count} 天前。如果这个铸币厂之后调高了费率，这笔发送可能会略贵一些。",
-  },
-  "wallet.spent_removed_detail": {
-    other: "有 {count} 枚币早已被花掉，它们已被移除。",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    other: "已打开 {count} 条无线链路",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     other: "{count} 秒",
   },
+  "settings.general.retention_days": {
+    other: "{count} 天",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     other: "已添加 {count} 个，上限 {max} 个",
   },
@@ -2650,7 +2636,12 @@ export const plurals: Plurals = {
     other: "你最多能添加 {count} 个中继。先移除一个才能再加。",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    other: "已打开 {count} 条无线链路",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     other: "{count} 项传输",
   },

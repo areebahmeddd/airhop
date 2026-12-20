@@ -15,7 +15,7 @@ This directory contains the application source code, organized by architectural 
 | `core/nostr/`    | Nostr client, NIP-59 gift-wrap, geohash relay discovery, and presence        |
 | `core/payments/` | Cashu tokens, DLEQ, proof selection, NIP-61 events, and BIP-39 seed handling |
 | `core/router/`   | Transport selection through `PeerRegistry` and `MessageRouter`               |
-| `core/spam/`     | Public spam filter, bitchat's limits: rate buckets and repetition checks     |
+| `core/spam/`     | Public spam filter: rate buckets and repetition checks                       |
 | `services/`      | Runtime services including mesh, wallet, and transfer orchestration          |
 | `features/`      | Screen-level logic that connects services to the UI                          |
 | `store/`         | Zustand state slices with MMKV persistence                                   |
@@ -39,7 +39,7 @@ The mesh protocol is the largest subsystem, so it is grouped by concern rather t
 | `rooms/`     | Private-channel and private-group crypto                          |
 | `courier/`   | Store-and-forward envelopes and the one-time prekeys they seal to |
 | `voice/`     | Live push-to-talk capture and playback                            |
-| `video/`     | Live video packets, erasure code, stream send and receive         |
+| `video/`     | Live video packets, erasure code, and a sent video's shrink plan  |
 
 `wire/` holds the bytes that must stay compatible with bitchat, so a change to byte layout is visible as a change under one directory.
 
@@ -113,7 +113,7 @@ The test suite follows four principles:
 | `core/nostr/`    | Gift-wrap, DM prekeys, relay sign-in (real pool, scripted relay), geohash identity, relay discovery, bitchat interoperability | Live relays                 |
 | `core/payments/` | Cashu BDHKE, DLEQ, proof selection, Nutzap, seed handling                                                                     | Mint connectivity           |
 | `core/router/`   | Peer registry and transport selection                                                                                         | Native transports           |
-| `core/spam/`     | Rate buckets, near-copy and disguise detection, bitchat's test cases                                                          | None                        |
+| `core/spam/`     | Rate buckets, near-copy and disguise detection                                                                                | None                        |
 | `i18n/`          | Catalog completeness, plural rules, right-to-left layout helpers                                                              | None                        |
 | `services/`      | Per-service behavior: payments, geohash channels, transfers, policy                                                           | Physical radios (simulated) |
 | `features/`      | Screen rules (compose budget, forwarding, message links, video trim), the settings index and screens, the wallet screen       | Native views                |

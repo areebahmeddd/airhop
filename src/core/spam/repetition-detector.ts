@@ -190,8 +190,8 @@ export function alignmentUpperBound(
 }
 
 // Distinct trigrams as sorted hashes, the cheap pre-check before an alignment.
-// bitchat's polynomial hash; with code points below 2^21 it stays an exact
-// integer in a double, where Swift's wraps.
+// A polynomial hash; with code points below 2^21 it stays an exact integer in
+// a double.
 export function trigramsOf(text: readonly number[]): number[] {
   if (text.length < 3) return [];
   const hashes: number[] = [];

@@ -44,11 +44,11 @@ Wire decoders are fuzzed, and where bitchat publishes or implies a byte layout a
 - Crash recovery
 - A seeded soak of hundreds of random events across eight phones
 
-Each simulated phone is a fully isolated copy of the app driven through a modeled OS and radio. A conformance suite checks Airhop's constants against a local bitchat checkout, and skips when there is none.
+Each simulated phone is a fully isolated copy of the app driven through a modeled OS and radio. A conformance suite runs a bitchat actor beside Airhop phones, with messages crossing in both directions.
 
 **Still cannot be verified without hardware:** real BLE discovery timing, MTU negotiation, CoreBluetooth on real silicon, OEM battery managers, and real Tor circuits. The simulation models the OS contract; it cannot prove the hardware honors it.
 
-**Built with:** Claude in Claude Code, working against a local checkout of bitchat as the protocol source of truth. The multi-device simulation, the adversarial scenarios, and the [security review](SECURITY-REVIEW.md) were produced the same way. Every claim here is meant to be checkable against the code rather than taken on trust.
+**Built with:** Claude in Claude Code, working against bitchat's source as the protocol source of truth. The multi-device simulation, the adversarial scenarios, and the [security review](SECURITY-REVIEW.md) were produced the same way. Every claim here is meant to be checkable against the code rather than taken on trust.
 
 **Known gaps, accepted:**
 
@@ -96,7 +96,7 @@ What exists, grouped by the milestone that opened each area; later work in an ar
 - [x] Geo-relays: Haversine nearest relays from the bundled CSV; the channel info sheet lists the relays carrying a cell and marks the ones the user added
 - [x] Geohash presence: kind 20001 heartbeats every 40 to 80 s, never finer than precision 5
 - [x] Nostr courier drops (kind 1401, NIP-40 expiry)
-- [x] Arti embedded on both platforms from one Rust crate behind `AirhopTorModule`: lifecycle, real bootstrap progress, dormancy, per-destination circuit isolation, and a SOCKS5 listener on 39050. Android installs the proxy into React Native's OkHttp client so `fetch` is covered too. iOS routes only WebSockets through Arti, so with Tor on it refuses the update check and Blossom media, and mint calls unless the clear-net setting allows them, rather than send them in the clear
+- [x] Arti embedded on both platforms from one Rust crate behind `AirhopTorModule`: lifecycle, real bootstrap progress, dormancy, per-destination circuit isolation, and a SOCKS5 listener on 39050. Android installs the proxy into React Native's OkHttp client so `fetch` is covered too. iOS routes only WebSockets through Arti, so with Tor on it refuses Blossom media, and mint calls unless the clear-net setting allows them, rather than send them in the clear
 - [x] Bridges and pluggable transports: obfs4, Snowflake and WebTunnel compiled in, reached over loopback because iOS forbids the child processes Arti would otherwise manage. Built-in bridge lines are synced from the Tor Project; off by default
 - [x] Reproducible native builds: the Android container build pins Rust, the NDK and a Debian snapshot, and the Apple build produces the xcframework; both verify exported symbols, and Android also verifies 16 KiB page alignment and that no build-machine path survived ([native/README.md](../../native/README.md))
 - [x] Tor routing: the single toggle and startup choke point. Every relay connection is dialed through the proxy, so Tor fails closed
@@ -128,7 +128,7 @@ What exists, grouped by the milestone that opened each area; later work in an ar
 - [x] Completeness enforced by `tsc`: every locale is a `Record<TranslationKey, string>` derived from the English catalog, so a partial locale does not compile and there is no runtime fallback
 - [x] Every user-facing string in the catalog, zero hardcoded, enforced in CI
 - [x] A catalog for every shipped language, the same set the landing site serves
-- [x] Locale store, in-app picker, and device language negotiation through `Intl`
+- [x] Locale store, in-app picker, and device language negotiation through `expo-localization`
 - [x] CLDR plurals for every locale, checked against Node's ICU for every integer 0 to 2000
 - [x] Right to left for Arabic, Persian and Urdu: `textAlignEnd`, mirrored chevrons and logical properties app-wide, with the radar exempt as a polar plot of physical space
 - [x] Layout direction pinned at startup, and a direction change applied on the next launch rather than by restarting the process
@@ -142,7 +142,7 @@ What exists, grouped by the milestone that opened each area; later work in an ar
 
 ### v0.9.6: Cashu Wallet
 
-- [x] Cashu tokens: detection (identical to bitchat's), decoding, NUT-12 DLEQ verification against cached keysets, fee-aware proof selection
+- [x] Cashu tokens: detection, decoding, NUT-12 DLEQ verification against cached keysets, fee-aware proof selection
 - [x] NIP-61 kind 9321 / 10019 construction and parsing
 - [x] BIP-39 recovery phrase, kept in the keychain
 - [x] Wallet store: AES-256 encrypted proofs, per (mint, unit) accounts, reserved bucket, history, NUT-13 counters

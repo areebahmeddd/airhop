@@ -189,9 +189,9 @@ export function mergeGeoRelays(
 
 // Validate + normalize a user-entered relay to a `wss://host[:port]` URL, or
 // return null if it is not a well-formed public relay. A custom relay a user
-// pins is held to the same bar as bitchat's reviewed directory: ASCII only,
-// wss/https scheme, no credentials/query/fragment/path, and a public DNS
-// hostname (isPublicHostname). A non-standard port is kept.
+// pins is held to the same bar as the bundled directory: ASCII only, wss/https
+// scheme, no credentials/query/fragment/path, and a public DNS hostname
+// (isPublicHostname). A non-standard port is kept.
 export function validateRelayUrl(raw: string): string | null {
   const value = raw.trim();
   // Printable ASCII only (no spaces, no control characters).

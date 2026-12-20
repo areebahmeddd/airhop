@@ -44,7 +44,7 @@ describe("presence", () => {
 
     it("encodes origin (0, 0)", () => {
       // A coordinate on a split line falls into the upper half, so the origin
-      // lands in the north-east cell.
+      // lands in the northeast cell.
       expect(encodeGeohash(0, 0, 5)).toBe("s0000");
     });
   });
@@ -109,7 +109,7 @@ describe("presence", () => {
 //
 // Presence is the one thing in this app that publishes location on purpose, so
 // what it refuses to publish is as much the feature as what it publishes. Each
-// rule below comes from bitchat's GeohashPresenceSpec.
+// rule below comes from the cross-platform presence spec.
 describe("presence broadcast policy", () => {
   it("coarse cells may broadcast: region, province, city", () => {
     expect(mayBroadcastPresence(2)).toBe(true); // region

@@ -1,4 +1,13 @@
-import { Arrow, Box, Caption, INK, LINE, MONO, MUTED, SOFT } from "./primitives";
+import {
+  Arrow,
+  Box,
+  Caption,
+  INK,
+  LINE,
+  MONO,
+  MUTED,
+  SOFT,
+} from "./primitives";
 
 export function VoiceBurst() {
   return (
@@ -12,8 +21,23 @@ export function VoiceBurst() {
       <Caption x={16} y={24}>
         WHILE YOU ARE STILL TALKING
       </Caption>
-      <Box x={16} y={36} w={128} h={60} label="mic" sub="AAC-LC 16 kHz" strong />
-      <line x1={148} y1={66} x2={186} y2={66} stroke={LINE} markerEnd="url(#vb-arrow)" />
+      <Box
+        x={16}
+        y={36}
+        w={128}
+        h={60}
+        label="mic"
+        sub="AAC-LC 16 kHz"
+        strong
+      />
+      <line
+        x1={148}
+        y1={66}
+        x2={186}
+        y2={66}
+        stroke={LINE}
+        markerEnd="url(#vb-arrow)"
+      />
       {[0, 1, 2, 3].map((i) => (
         <g key={i}>
           <rect
@@ -28,17 +52,52 @@ export function VoiceBurst() {
           />
         </g>
       ))}
-      <text x={332} y={70} fontFamily={MONO} fontSize={13} fontWeight={700} fill={MUTED}>
+      <text
+        x={332}
+        y={70}
+        fontFamily={MONO}
+        fontSize={13}
+        fontWeight={700}
+        fill={MUTED}
+      >
         ...
       </text>
       <text x={190} y={104} fontFamily={MONO} fontSize={9.5} fill={MUTED}>
         64 ms each, about 130 bytes
       </text>
-      <line x1={360} y1={66} x2={398} y2={66} stroke={LINE} markerEnd="url(#vb-arrow)" />
-      <Box x={402} y={36} w={186} h={60} label="voice packets" sub="210 bytes, never fragmented" />
-      <line x1={592} y1={66} x2={630} y2={66} stroke={LINE} markerEnd="url(#vb-arrow)" />
+      <line
+        x1={360}
+        y1={66}
+        x2={398}
+        y2={66}
+        stroke={LINE}
+        markerEnd="url(#vb-arrow)"
+      />
+      <Box
+        x={402}
+        y={36}
+        w={186}
+        h={60}
+        label="voice packets"
+        sub="210 bytes, never fragmented"
+      />
+      <line
+        x1={592}
+        y1={66}
+        x2={630}
+        y2={66}
+        stroke={LINE}
+        markerEnd="url(#vb-arrow)"
+      />
       <Box x={634} y={36} w={140} h={60} label="jitter buffer" sub="350 ms" />
-      <line x1={778} y1={66} x2={816} y2={66} stroke={LINE} markerEnd="url(#vb-arrow)" />
+      <line
+        x1={778}
+        y1={66}
+        x2={816}
+        y2={66}
+        stroke={LINE}
+        markerEnd="url(#vb-arrow)"
+      />
       <Box x={820} y={36} w={86} h={60} label="ear" strong />
 
       <Caption x={16} y={166}>
@@ -53,7 +112,14 @@ export function VoiceBurst() {
         sub="the same audio as a file"
         strong
       />
-      <line x1={220} y1={208} x2={402} y2={208} stroke={LINE} markerEnd="url(#vb-arrow)" />
+      <line
+        x1={220}
+        y1={208}
+        x2={402}
+        y2={208}
+        stroke={LINE}
+        markerEnd="url(#vb-arrow)"
+      />
       <Box
         x={406}
         y={178}
@@ -62,7 +128,14 @@ export function VoiceBurst() {
         label="sent every time"
         sub="even if the live burst worked"
       />
-      <line x1={638} y1={208} x2={676} y2={208} stroke={LINE} markerEnd="url(#vb-arrow)" />
+      <line
+        x1={638}
+        y1={208}
+        x2={676}
+        y2={208}
+        stroke={LINE}
+        markerEnd="url(#vb-arrow)"
+      />
       <Box
         x={680}
         y={178}
@@ -73,12 +146,12 @@ export function VoiceBurst() {
       />
 
       <text x={16} y={272} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        The two paths are not alternatives. Live frames give you sub-second audio; the note that
-        follows is what makes delivery
+        The two paths are not alternatives. Live frames give you sub-second
+        audio; the note that follows is what makes delivery
       </text>
       <text x={16} y={288} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        reliable. If the note arrives after a complete burst it silently replaces the partial file,
-        with no second message.
+        reliable. If the note arrives after a complete burst it silently
+        replaces the partial file, with no second message.
       </text>
     </svg>
   );

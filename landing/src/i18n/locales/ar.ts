@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "تذييل الصفحة",
   "footer.tagline": "تواصل شبكي خاص",
-  "footer.credit": "© صُنع بـ {heart} على يد {author}",
   "footer.group.download": "التنزيل",
   "footer.group.resources": "المصادر",
   "footer.group.social": "التواصل",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "شروط الخدمة",
   "footer.link.privacy": "سياسة الخصوصية",
   "footer.link.license": "رخصة المشروع",
+  "footer.credit": "© صُنع بـ {heart} على يد {author}",
 
-  "settings.theme.group": "سمة الألوان",
-  "settings.theme.light": "السمة الفاتحة",
-  "settings.theme.dark": "السمة الداكنة",
   "settings.language.label": "اللغة",
   "settings.language.suggestion": "اعرض هذه الصفحة بالعربية",
   "settings.language.dismiss": "إغلاق",
+  "settings.theme.group": "سمة الألوان",
+  "settings.theme.light": "السمة الفاتحة",
+  "settings.theme.dark": "السمة الداكنة",
 
   "home.hero.release": "أحدث إصدار",
   "home.hero.title": "مراسلة تعمل بلا إنترنت.",
@@ -49,12 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "بلا حسابات",
   "home.hero.body.no_tracking": "بلا تتبّع",
   "home.hero.download": "تنزيل التطبيق",
-  "home.hero.badges": "رخصة MIT · مجاني ومفتوح المصدر · متوافق مع bitchat",
   "home.hero.group.mobile": "الهاتف",
   "home.hero.group.other": "أخرى",
   "home.hero.option.zapstore": "موقّع عبر Nostr",
   "home.hero.option.apk": "تنزيل مباشر",
   "home.hero.option.soon": "قريبًا",
+  "home.hero.option.relay": "عقدة ترحيل",
+  "home.hero.badges": "رخصة MIT · مجاني ومفتوح المصدر · متوافق مع bitchat",
 
   "home.about.eyebrow": "ما هو Airhop",
   "home.about.title": "معظم التطبيقات تعتمد على خادم مركزي.",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "هويتك زوج مفاتيح {ed25519} يُنشأ على جهازك ويُحفظ في {ios_keychain} أو {android_keystore}. لا حسابات ولا تسجيل ولا شيء يمر بأي خادم، فحذف التطبيق لا يترك ما يدل عليك.",
   "home.about.body.crypto":
-    "كل جلسة تستخدم بروتوكول {noise} لمصافحة موثّقة. والرسائل المباشرة الحية تستخدم خوارزمية {ratchet}، أي أن تسرّب مفتاح لاحقًا لا يكفي لفتح الرسائل المرسلة سابقًا. والمسح الطارئ يتلف كل المفاتيح والرسائل في ثوانٍ.",
+    "كل جلسة تستخدم بروتوكول {noise} لمصافحة موثّقة. والرسائل المباشرة الحية تستخدم خوارزمية {ratchet}، أي أن تسرّب مفتاح لاحقًا لا يكفي لفتح الرسائل المرسلة سابقًا. والمسح الطارئ يتلف كل المفاتيح والرسائل في أقل من ثانية.",
   "home.about.body.internet":
     "حين تكون أنت وجهة اتصالك خارج نطاق Bluetooth، تعمل مُرحّلات {nostr} كجسر عبر الإنترنت، مستخدمةً رسائل مباشرة مغلّفة بصيغة {nip17}، فتمتد الشبكة المتشابكة عالميًا طالما كنتما متصلين. ودعم {tor} متاح على iOS و Android عبر {arti}، مع جسور {obfs4}، {snowflake} و {webtunnel} للشبكات التي تحجب Tor.",
   "home.about.optional.title": "في Airhop مزايا اختيارية يمكنك تفعيلها:",
@@ -83,24 +84,29 @@ const strings: Strings = {
   "home.situations.sub":
     "الكوارث الطبيعية، وقطع الإنترنت، والاحتجاجات الحاشدة، أو عطلة أسبوع عادية خارج التغطية.",
   "home.situations.disaster.label": "كارثة",
-  "home.situations.disaster.line": "الأبراج معطّلة. إشعار على اللوحة يصل إلى كل من يمر من هناك.",
+  "home.situations.disaster.line":
+    "الأبراج معطّلة. إشعار على اللوحة يصل إلى كل من يمر من هناك.",
   "home.situations.offgrid.label": "خارج الشبكة",
-  "home.situations.offgrid.line": "اليوم الثاني على المسار. آخر شرطة إشارة اختفت أمس.",
+  "home.situations.offgrid.line":
+    "اليوم الثاني على المسار. آخر شرطة إشارة اختفت أمس.",
   "home.situations.protest.label": "احتجاج",
   "home.situations.protest.line": "رمز QR على منشور يفتح قناة مشفّرة للمسيرة.",
   "home.situations.festival.label": "مهرجان",
-  "home.situations.festival.line": "لا إشارة في الموقع. الرسائل تقفز عبر هواتف الغرباء.",
+  "home.situations.festival.line":
+    "لا إشارة في الموقع. الرسائل تقفز عبر هواتف الغرباء.",
 
   "home.showcase.eyebrow": "شاهد التطبيق",
   "home.showcase.title": "تطبيق مراسلة عادي، بلا اتصال.",
   "home.showcase.sub":
     "محادثات وقنوات ومحفظة وهوية. مألوف من الخارج، وتحته شبكة متشابكة تؤدي العمل.",
   "home.showcase.mesh.title": "الشبكة",
-  "home.showcase.mesh.caption": "كل من في النطاق، مرتّبون حسب قربهم. لا حاجة إلى إضافة أحد أولًا.",
+  "home.showcase.mesh.caption":
+    "كل من في النطاق، مرتّبون حسب قربهم. لا حاجة إلى إضافة أحد أولًا.",
   "home.showcase.mesh.alt":
     "شاشة الشبكة في تطبيق Airhop، وتظهر أربعة أجهزة قريبة موزّعة على رادار حسب قوة الإشارة.",
   "home.showcase.chats.title": "المحادثات",
-  "home.showcase.chats.caption": "محادثات عادية. الهواتف التي تمرّر كل رسالة لا تستطيع فتحها.",
+  "home.showcase.chats.caption":
+    "محادثات عادية. الهواتف التي تمرّر كل رسالة لا تستطيع فتحها.",
   "home.showcase.chats.alt":
     "محادثة رسائل مباشرة في Airhop أثناء انقطاع الكهرباء، مُنقولة عبر ثلاثة هواتف.",
   "home.showcase.channels.title": "القنوات",
@@ -115,7 +121,7 @@ const strings: Strings = {
     "شاشة المحفظة في تطبيق Airhop، وتعرض رصيد ecash يمكن إرساله عبر Bluetooth.",
   "home.showcase.identity.title": "الهوية",
   "home.showcase.identity.caption":
-    "بلا تسجيل ولا رقم هاتف ولا بريد. مجرد مفتاح لا يغادر هذا الهاتف أبدًا.",
+    "بلا تسجيل ولا رقم هاتف ولا بريد. مجرد مفتاح لا يوجد إلا على هاتفك.",
   "home.showcase.identity.alt":
     "شاشة الملف الشخصي في تطبيق Airhop، وتعرض هوية أُنشئت على الجهاز بلا حساب.",
 
@@ -147,86 +153,112 @@ const strings: Strings = {
 
   "home.features.eyebrow": "ماذا يفعل",
   "home.features.title": "تطبيق مراسلة حقيقي، لا عرض تجريبي.",
-  "home.features.sub": "محادثة وهوية وشبكة ومال. كل ذلك مبني ليعمل بلا إشارة وبلا حساب وبلا وسيط.",
+  "home.features.sub":
+    "محادثة وهوية وشبكة ومال. كل ذلك مبني ليعمل بلا إشارة وبلا حساب وبلا وسيط.",
 
   "home.features.messaging.title": "المراسلة",
-  "home.features.messaging.summary": "كل ما في تطبيق المراسلة، بلا أي بنية تحتية خلفه.",
+  "home.features.messaging.summary":
+    "كل ما في تطبيق المراسلة، بلا أي بنية تحتية خلفه.",
   "home.features.messaging.dms.name": "رسائل مباشرة خاصة",
-  "home.features.messaging.dms.line": "مشفّرة من طرف إلى طرف، مع إشعارات التسليم والقراءة.",
-  "home.features.messaging.location.name": "قنوات حسب الموقع",
-  "home.features.messaging.location.line": "غرف مرتبطة بمكان، من حيّ واحد إلى منطقة كاملة.",
+  "home.features.messaging.dms.line":
+    "مشفّرة من طرف إلى طرف، مع إشعارات التسليم والقراءة.",
   "home.features.messaging.groups.name": "قنوات ومجموعات خاصة",
-  "home.features.messaging.groups.line": "روابط دعوة لغرفة، أو قائمة موقّعة تصل إلى 64 عضوًا.",
+  "home.features.messaging.groups.line":
+    "روابط دعوة لغرفة، أو قائمة موقّعة تصل إلى 64 عضوًا.",
+  "home.features.messaging.location.name": "قنوات حسب الموقع",
+  "home.features.messaging.location.line":
+    "غرف مرتبطة بمكان، من حيّ واحد إلى منطقة كاملة.",
   "home.features.messaging.board.name": "لوحة إعلانات",
-  "home.features.messaging.board.line": "إشعارات مثبّتة على منطقة لمدة تصل إلى سبعة أيام.",
+  "home.features.messaging.board.line":
+    "إشعارات مثبّتة على منطقة لمدة تصل إلى سبعة أيام.",
+  "home.features.messaging.files.name": "صور وفيديو وملفات",
+  "home.features.messaging.files.line":
+    "أي صيغة، حتى 1 MiB، بلا حاجة إلى إشارة.",
+  "home.features.messaging.notes.name": "رسائل صوتية",
+  "home.features.messaging.notes.line": "صوت مسجّل، أسرع من كتابة الاتجاهات.",
   "home.features.messaging.voice.name": "صوت وفيديو مباشر",
   "home.features.messaging.voice.line":
     "اضغط على الميكروفون لتتحدث، أو ابدأ بثًا مباشرًا بالكاميرا، إلى كل من في النطاق.",
   "home.features.messaging.ring.name": "رنّ",
-  "home.features.messaging.ring.line": "اجعل هاتف جهة اتصال قريبة يرنّ لتتفقد رسائلها.",
-  "home.features.messaging.notes.name": "رسائل صوتية",
-  "home.features.messaging.notes.line": "صوت مسجّل، أسرع من كتابة الاتجاهات.",
-  "home.features.messaging.files.name": "صور وفيديو وملفات",
-  "home.features.messaging.files.line": "أي صيغة، حتى 1 MiB، بلا حاجة إلى إشارة.",
+  "home.features.messaging.ring.line":
+    "اجعل هاتف جهة اتصال قريبة يرنّ لتتفقد رسائلها.",
   "home.features.messaging.forward.name": "التخزين وإعادة الإرسال",
-  "home.features.messaging.forward.line": "مختومة ويحملها هاتف قريب حتى تصل إلى صاحبها.",
+  "home.features.messaging.forward.line":
+    "مختومة ويحملها هاتف قريب حتى تصل إلى صاحبها.",
 
   "home.features.identity.title": "الهوية",
   "home.features.identity.summary": "لا شيء يُسجَّل، ولا شيء يُصادَر.",
   "home.features.identity.keys.name": "هوية بزوج مفاتيح",
-  "home.features.identity.keys.line": "تُنشأ على هذا الهاتف وتُحفظ في سلسلة مفاتيح النظام.",
+  "home.features.identity.keys.line":
+    "تُنشأ على هذا الهاتف وتُحفظ في سلسلة مفاتيح النظام.",
   "home.features.identity.names.name": "أسماء مقروءة",
   "home.features.identity.names.line": "مشتقّة من مفتاحك، لا تُختار ولا تُسجَّل.",
   "home.features.identity.qr.name": "جهات اتصال بـ QR",
   "home.features.identity.qr.line": "مسحة واحدة تنقل مفاتيحهم، لا أسماءهم فقط.",
   "home.features.identity.forward.name": "السرية المستقبلية",
-  "home.features.identity.forward.line": "المفتاح المسرَّب لا يفتح الرسائل السابقة.",
+  "home.features.identity.forward.line":
+    "المفتاح المسرَّب لا يفتح الرسائل السابقة.",
   "home.features.identity.move.name": "النقل إلى هاتف جديد",
-  "home.features.identity.move.line": "تنتقل المحادثات والمحفظة، ثم يمحو الهاتف القديم نفسه.",
+  "home.features.identity.move.line":
+    "تنتقل المحادثات والمحفظة، ثم يمحو الهاتف القديم نفسه.",
   "home.features.identity.panic.name": "مسح طارئ",
-  "home.features.identity.panic.line": "كل مفتاح وكل رسالة يُتلفان في ثوانٍ.",
+  "home.features.identity.panic.line":
+    "كل مفتاح وكل رسالة يُتلفان في أقل من ثانية.",
 
   "home.features.networking.title": "الشبكة",
   "home.features.networking.summary": "الهواتف نفسها هي الشبكة.",
   "home.features.networking.mesh.name": "شبكة Bluetooth متشابكة",
-  "home.features.networking.mesh.line": "بلا إنترنت وبلا موجّه، على هواتف يملكها الناس أصلًا.",
-  "home.features.networking.lan.name": "الشبكة المحلية",
-  "home.features.networking.lan.line": "Wi-Fi مشترك أو نقطة اتصال، iPhone وAndroid معًا.",
+  "home.features.networking.mesh.line":
+    "بلا إنترنت وبلا موجّه، على هواتف يملكها الناس أصلًا.",
   "home.features.networking.hops.name": "ترحيل متعدد القفزات",
   "home.features.networking.hops.line": "كل هاتف يمرّر الرسائل، حتى سبع قفزات.",
-  "home.features.networking.bridge.name": "جسر بين الشبكات",
-  "home.features.networking.bridge.line": "يربط محادثتك العامة بحشد خارج النطاق عبر الإنترنت.",
   "home.features.networking.wifi.name": "مسار Wi-Fi السريع",
-  "home.features.networking.wifi.line": "نقل أسرع بين جهازي Android أو جهازي iPhone.",
+  "home.features.networking.wifi.line":
+    "نقل أسرع بين جهازي Android أو جهازي iPhone.",
+  "home.features.networking.lan.name": "الشبكة المحلية",
+  "home.features.networking.lan.line":
+    "Wi-Fi مشترك أو نقطة اتصال، iPhone وAndroid معًا.",
+  "home.features.networking.bridge.name": "جسر بين الشبكات",
+  "home.features.networking.bridge.line":
+    "يربط محادثتك العامة بحشد خارج النطاق عبر الإنترنت.",
   "home.features.networking.bitchat.name": "متوافق مع bitchat",
-  "home.features.networking.bitchat.line": "التطبيقان ينضمان إلى الشبكة نفسها بلا إعداد.",
+  "home.features.networking.bitchat.line":
+    "التطبيقان ينضمان إلى الشبكة نفسها بلا إعداد.",
 
   "home.features.internet.title": "الإنترنت",
   "home.features.internet.summary": "امتداد، لا شرط أبدًا.",
   "home.features.internet.nostr.name": "احتياطي عبر Nostr",
-  "home.features.internet.nostr.line": "الرسائل المباشرة وقنوات الموقع تستمر خارج نطاق اللاسلكي.",
+  "home.features.internet.nostr.line":
+    "الرسائل المباشرة وقنوات الموقع تستمر خارج نطاق اللاسلكي.",
   "home.features.internet.relays.name": "اكتشاف المُرحّلات الجغرافية",
-  "home.features.internet.relays.line": "أكثر من 300 مُرحّل عام مستقل، لا يخصّنا منها شيء.",
+  "home.features.internet.relays.line":
+    "أكثر من 300 مُرحّل عام مستقل، لا يخصّنا منها شيء.",
   "home.features.internet.gateway.name": "بوابة إنترنت",
-  "home.features.internet.gateway.line": "أعِر اتصالك ليصل هاتف قريب دون اتصال إلى قنوات الموقع.",
+  "home.features.internet.gateway.line":
+    "أعِر اتصالك ليصل هاتف قريب دون اتصال إلى قنوات الموقع.",
   "home.features.internet.tor.name": "تكامل مع Tor",
-  "home.features.internet.tor.line": "موجَّه على المنصتين، فلا ترى المُرحّلات عنوان IP الخاص بك.",
+  "home.features.internet.tor.line":
+    "موجَّه على المنصتين، فلا ترى المُرحّلات عنوان IP الخاص بك.",
 
   "home.features.optional.title": "اختياري",
   "home.features.optional.summary": "معطّل افتراضيًا. يعمل حين تريد.",
   "home.features.optional.cashu.name": "ecash عبر Cashu",
-  "home.features.optional.cashu.line": "ادفع لمن بجوارك دون أن يكون أي هاتف متصلًا.",
+  "home.features.optional.cashu.line":
+    "ادفع لمن بجوارك دون أن يكون أي هاتف متصلًا.",
   "home.features.optional.lightning.name": "Lightning",
-  "home.features.optional.lightning.line": "اشحن أو اسحب بـ bitcoin عبر شبكة Lightning.",
+  "home.features.optional.lightning.line":
+    "اشحن أو اسحب بـ bitcoin عبر شبكة Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
     "ادفع لجهة اتصال على Nostr، مقفلًا بمفتاحها فلا ينفقه غيرها.",
   "home.features.optional.recovery.name": "استعادة المحفظة",
-  "home.features.optional.recovery.line": "اثنتا عشرة كلمة تعيد بناء رصيدك على هاتف جديد.",
+  "home.features.optional.recovery.line":
+    "اثنتا عشرة كلمة تعيد بناء رصيدك على هاتف جديد.",
 
   "home.compare.eyebrow": "المقارنة",
   "home.compare.title": "يعمل دون اتصال، وبلا عتاد إضافي، ومفتوح.",
-  "home.compare.sub": "كل تطبيق هنا يجيد شيئًا. لكن بعضها فقط يظل يعمل حين تتوقف الشبكة.",
+  "home.compare.sub":
+    "كل تطبيق هنا يجيد شيئًا. لكن بعضها فقط يظل يعمل حين تتوقف الشبكة.",
   "home.compare.col.project": "المشروع",
   "home.compare.col.transport": "الناقل",
   "home.compare.col.encryption": "التشفير",
@@ -235,7 +267,8 @@ const strings: Strings = {
   "home.compare.col.open_source": "مفتوح المصدر",
   "home.compare.mark.yes": "نعم",
   "home.compare.mark.no": "لا",
-  "home.compare.mark.partial": "جزئيًا، العملاء مفتوحو المصدر والخوادم ليست كذلك",
+  "home.compare.mark.partial":
+    "جزئيًا، العملاء مفتوحو المصدر والخوادم ليست كذلك",
   "home.compare.mark.partial_hint": "العملاء مفتوحو المصدر والخوادم ليست كذلك",
   "home.compare.transport.servers": "خوادم مركزية",
   "home.compare.transport.onion": "توجيه بصلي (عقد خدمة)",
@@ -256,13 +289,17 @@ const strings: Strings = {
   "home.explore.source.desc":
     "كل شيء على GitHub برخصة MIT. المشكلات وطلبات الدمج والنقاشات مفتوحة.",
   "home.explore.protocol.title": "مواصفات البروتوكول",
-  "home.explore.protocol.desc": "صيغة النقل الدقيقة ومعرّفات BLE والثوابت، مشتركة مع bitchat.",
+  "home.explore.protocol.desc":
+    "صيغة النقل الدقيقة ومعرّفات BLE والثوابت، مشتركة مع bitchat.",
   "home.explore.architecture.title": "البنية",
-  "home.explore.architecture.desc": "التفصيل التقني الكامل، من ضغطة إرسال إلى البايتات على الأثير.",
+  "home.explore.architecture.desc":
+    "التفصيل التقني الكامل، من ضغطة إرسال إلى البايتات على الأثير.",
   "home.explore.roadmap.title": "خارطة الطريق",
-  "home.explore.roadmap.desc": "أهداف الإصدارات من v0.5.0 إلى v2.0.0، بما فيها التدقيق المقرر.",
+  "home.explore.roadmap.desc":
+    "أهداف الإصدارات من v0.5.0 إلى v2.0.0، بما فيها التدقيق المقرر.",
   "home.explore.vision.title": "الرؤية",
-  "home.explore.vision.desc": "لماذا وُجد Airhop، والمبادئ التي لا تتغير تحت الضغط.",
+  "home.explore.vision.desc":
+    "لماذا وُجد Airhop، والمبادئ التي لا تتغير تحت الضغط.",
   "home.explore.brand.title": "حزمة العلامة",
   "home.explore.brand.desc":
     "الطائر البكسلي، ورموز الألوان والخطوط، ومواد الصحافة والنصوص الجاهزة.",

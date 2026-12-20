@@ -2,8 +2,10 @@
 // Ratchet, the Nostr key that reaches a peer over the internet, and when the
 // session itself is renewed.
 //
-//   SK01-SK03  The Nostr key and the ratchet bit ride inside the session
-//              (0x54, bit 26 of 0x21), never the public announce.
+//   SK01-SK03c The Nostr key and the ratchet bit ride inside the session
+//              (0x54, bit 26 of 0x21), never the public announce. A
+//              bitchat peer's signed 0x22 replaces his npub and is answered
+//              once a session.
 //   SK04-SK07  The daily rekey: who starts it, the minute a replaced session
 //              keeps decrypting (longer while a file is arriving), a peer
 //              that restarted, and a wipe mid-rekey.
@@ -377,12 +379,7 @@ test("SK03 a peer that proves no ratchet gets no Nostr key and no ratchet", asyn
     seed: 1303,
   }));
   const { alice, bob } = pair(s);
-  const bobMesh = internals(bob);
-  const caps = bobMesh.localCapabilities.bind(bobMesh);
-  bobMesh.localCapabilities = (forPeer?: string) =>
-    caps(forPeer) & ~Capability.doubleRatchet;
-  // Nor does bitchat hand over a Nostr key inside the session.
-  bobMesh.sendNostrKey = () => {};
+  playsBitchat(bob);
   const aliceSends: number[] = [];
   const aliceRouter = internals(alice).router;
   const send = aliceRouter.sendNoisePayload.bind(aliceRouter);
@@ -440,7 +437,7 @@ test("SK03 a peer that proves no ratchet gets no Nostr key and no ratchet", asyn
 });
 
 // Bob as a bitchat phone: a session and a proof without the ratchet bit, and
-// no 0x54 of his own.
+// no 0x54 of his own, since bitchat hands over no Nostr key inside the session.
 function playsBitchat(bob: SimDevice): Internals {
   const bobMesh = internals(bob);
   const caps = bobMesh.localCapabilities.bind(bobMesh);
@@ -924,6 +921,14 @@ interface TimerView {
   dmTimers: Record<string, { ms: number; setAtMs: number; setBy: string }>;
 }
 
+function setTimer(device: SimDevice, peer: SimDevice, ms: number): void {
+  (
+    device.mesh as unknown as {
+      setDisappearingTimer: (peerID: string, ms: number) => void;
+    }
+  ).setDisappearingTimer(peer.peerID, ms);
+}
+
 function chatTimer(device: SimDevice, peer: SimDevice): number | undefined {
   const state = device.store("chatStore").getState() as unknown as TimerView;
   return state.dmTimers[`dm:${peer.peerID}`]?.ms;
@@ -961,11 +966,7 @@ test("SK09 a disappearing timer set on one phone holds on both, message by messa
     rowTimer(bob, alice, "hello") === 0,
   );
 
-  (
-    alice.mesh as unknown as {
-      setDisappearingTimer: (peerID: string, ms: number) => void;
-    }
-  ).setDisappearingTimer(bob.peerID, DAY_MS);
+  setTimer(alice, bob, DAY_MS);
   s.check(
     "the change reaches bob's phone",
     await waitFor(s.world, () => chatTimer(bob, alice) === DAY_MS, 20_000),
@@ -995,12 +996,6 @@ test("SK09 a disappearing timer set on one phone holds on both, message by messa
   );
 
   // Both change it at once: the phones settle on one.
-  const setTimer = (d: SimDevice, peer: SimDevice, ms: number): void =>
-    (
-      d.mesh as unknown as {
-        setDisappearingTimer: (peerID: string, ms: number) => void;
-      }
-    ).setDisappearingTimer(peer.peerID, ms);
   setTimer(alice, bob, 7 * DAY_MS);
   setTimer(bob, alice, 30 * DAY_MS);
   await advanceFor(s.world, 10_000);
@@ -1043,11 +1038,7 @@ test("SK10 a timer set before the peer proves it runs Airhop waits for that proo
   }));
   const { alice, bob } = pair(s);
   s.check("alice and bob hear each other", await met(s, alice, bob));
-  (
-    alice.mesh as unknown as {
-      setDisappearingTimer: (peerID: string, ms: number) => void;
-    }
-  ).setDisappearingTimer(bob.peerID, 7 * DAY_MS);
+  setTimer(alice, bob, 7 * DAY_MS);
   await advanceFor(s.world, 10_000);
   s.check("alice's chat keeps it", chatTimer(alice, bob) === 7 * DAY_MS);
   s.check(
@@ -1132,11 +1123,7 @@ test("SK10c a timer change that expired unsent goes again when the peer is back"
   s.check("they are talking", await talking(s, alice, bob));
   radio.setIsolated("bob", true);
   await waitFor(s.world, () => !radio.isLinked("alice", "bob"), 30_000);
-  (
-    alice.mesh as unknown as {
-      setDisappearingTimer: (peerID: string, ms: number) => void;
-    }
-  ).setDisappearingTimer(bob.peerID, 7 * DAY_MS);
+  setTimer(alice, bob, 7 * DAY_MS);
   const outbox = alice.store("outboxStore").getState() as unknown as {
     pending: { id: string; timerSetAtMs?: number }[];
     resolve: (id: string) => void;

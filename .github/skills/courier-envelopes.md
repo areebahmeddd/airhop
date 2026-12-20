@@ -13,15 +13,15 @@ How a DM reaches someone out of range: sealed once, carried by phones that may m
 
 ## Key Files
 
-| Path                                                         | Holds                                                                                                 |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| `src/core/mesh/wire/prekey-bundle.ts`                        | Bundle codec, signing and verification                                                                |
-| `src/core/mesh/courier/prekey-store.ts`                      | `LocalPrekeyStore` (ours, keychain) and `PeerPrekeyStore` (theirs, MMKV)                              |
-| `src/core/mesh/courier/courier-store.ts`                     | Envelope codec, recipient tag, prologues, the carried pool                                            |
-| `src/core/nostr/courier-relay.ts`                            | Kind 1401 relay drops (see [`nostr-gift-wrap.md`](nostr-gift-wrap.md))                                |
-| `src/services/mesh-service.ts`                               | `sendViaCourier`, `onCourierEnvelope`, `openCourierEnvelopeForUs`, `sprayCourierTo`, `onPrekeyBundle` |
-| `bitchat/localPackages/BitFoundation/Sources/BitFoundation/` | Reference: `PrekeyBundle.swift`, `CourierEnvelope.swift`                                              |
-| `bitchat/bitchat/Services/Courier/CourierStore.swift`        | Reference: the carrier's pool                                                                         |
+| Path                                                                                                                                                              | Holds                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `src/core/mesh/wire/prekey-bundle.ts`                                                                                                                             | Bundle codec, signing and verification                                                                |
+| `src/core/mesh/courier/prekey-store.ts`                                                                                                                           | `LocalPrekeyStore` (ours, keychain) and `PeerPrekeyStore` (theirs, MMKV)                              |
+| `src/core/mesh/courier/courier-store.ts`                                                                                                                          | Envelope codec, recipient tag, prologues, the carried pool                                            |
+| `src/core/nostr/courier-relay.ts`                                                                                                                                 | Kind 1401 relay drops (see [`nostr-gift-wrap.md`](nostr-gift-wrap.md))                                |
+| `src/services/mesh-service.ts`                                                                                                                                    | `sendViaCourier`, `onCourierEnvelope`, `openCourierEnvelopeForUs`, `sprayCourierTo`, `onPrekeyBundle` |
+| [`localPackages/BitFoundation/Sources/BitFoundation/`](https://github.com/permissionlesstech/bitchat/tree/main/localPackages/BitFoundation/Sources/BitFoundation) | Reference: `PrekeyBundle.swift`, `CourierEnvelope.swift`                                              |
+| [`bitchat/Services/Courier/CourierStore.swift`](https://github.com/permissionlesstech/bitchat/blob/main/bitchat/Services/Courier/CourierStore.swift)              | Reference: the carrier's pool                                                                         |
 
 ## Why Prekeys
 
@@ -52,7 +52,7 @@ The signature covers, in order: the 1-byte-length-prefixed context `"bitchat-pre
 - **Bundles are public by design.** They carry only public halves; bitchat floods them in the clear, and sealing them breaks interop.
 - **Private prekeys never leave the device.** One keychain item, `airhop.prekeys.local.v1` (`KEYCHAIN_ITEMS.localPrekeys`), one blob. Never MMKV: it appends, so a deleted key lingers in the file until a rewrite. Peer bundles are public and stay in MMKV. The panic wipe deletes both; prekeys never move to a new phone.
 - **Keychain failures leave no state.** A read that throws mints nothing, writes nothing and builds no bundle, and the next use retries (an iOS relaunch before first unlock lands here). A write that throws keeps the state in memory and retries on the next change.
-- **Single use, consumed first.** Consume the prekey the moment an envelope opens under it, before any block, payload-type or message-ID check can return, then publish a fresh bundle (`emitPrekeyBundle(true)`) so senders stop using it. bitchat consumes inside `openPrekeyPayload` for the same reason.
+- **Single use, consumed first.** Consume the prekey the moment an envelope opens under it, before any block, payload-type or message-ID check can return, then publish a fresh bundle (`emitPrekeyBundle(true)`) so senders stop using it.
 - **One prekey per message.** `PeerPrekeyStore.assign(noiseKey, messageID)` returns the prekey already assigned to that message, so every re-seal for a new courier or a retry spends the same one (bitchat's `assignRecipientPrekey`). A newer bundle from the owner keeps used IDs and assignments for prekeys it still offers.
 - **Grace, then gone.** A consumed private key is kept 48 h so a second in-flight envelope sealed to it still opens, then dropped. At most 8 consumed keys are kept whatever their age, an Airhop-only cap: anyone holding our bundle can spend prekeys at will, and every one kept grows a keychain value some platforms cap near 2 KiB.
 - **A clock set back.** A spent key's age is read from when it was spent, and a stamp more than 5 minutes ahead of the clock means the clock stepped back, so the key counts as expired at once rather than outliving the step; a smaller gap counts as no time (`elapsed`, as bitchat's `LocalPrekeyStore`). An unused key keeps opening instead, since senders may already have sealed to it: `prune` restamps it to the step, so its retention restarts there rather than being lost or lengthened.
@@ -144,7 +144,7 @@ The sender seals **once** per send pass and addresses the same bytes to every co
 **On a verified announce** (`sprayCourierTo`):
 
 - **On a link a handshake proved** (`LinkRegistry.provenLinkFor`): hand over the peer's own mail with a budget of 1, retired only once the write lands (`offerHandover` / `commitHandover`); then spray half the budget of anything else, once per peer, never back to its depositor and never their own mail (`offerSpray` / `commitSpray`). Both commit only after the transport confirms, so a full GATT queue costs nothing.
-- **Heard through relays, or on a link not yet proved:** flood the peer's own mail toward them at most once per envelope per 10 minutes, and keep carrying it (`offerRemoteHandover`). Never spray: a flood cannot confirm a carrier took the copy, so no budget would be spent and every peer within seven hops would end up carrying one.
+- **Heard through relays, or on a link not yet proved:** flood the peer's own mail toward them at most once per envelope per 10 minutes, and keep carrying it (`offerRemoteHandover`). Never spray: a flood cannot confirm a carrier took the copy, so no budget would be spent and every peer within 7 hops would end up carrying one.
 
 A link is proved when a Noise handshake with the peer completes over it while it is bound to them (`noteLinkProven`), and the proof goes with the binding. A direct announce on an unproved link opens a handshake, or reruns the session already held, and its completion hands the mail over at once. The binding alone is not enough: anyone in range can replay a peer's fresh announce onto a link of their own, and a handover down it deletes the carried copy.
 

@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 
 function Yes({ T }: { T: Translator }) {
   return (
-    <span className="text-ink font-mono text-sm">
+    <span className="font-mono text-sm text-ink">
       <span aria-hidden="true">&#10003;</span>
       <span className="sr-only">{T("home.compare.mark.yes")}</span>
     </span>
@@ -15,7 +15,7 @@ function Yes({ T }: { T: Translator }) {
 
 function No({ T }: { T: Translator }) {
   return (
-    <span className="text-mute font-mono text-sm">
+    <span className="font-mono text-sm text-mute">
       <span aria-hidden="true">&#10005;</span>
       <span className="sr-only">{T("home.compare.mark.no")}</span>
     </span>
@@ -24,7 +24,10 @@ function No({ T }: { T: Translator }) {
 
 function Partial({ T }: { T: Translator }) {
   return (
-    <span className="text-secondary font-mono text-sm" title={T("home.compare.mark.partial_hint")}>
+    <span
+      className="font-mono text-sm text-secondary"
+      title={T("home.compare.mark.partial_hint")}
+    >
       <span aria-hidden="true">~</span>
       <span className="sr-only">{T("home.compare.mark.partial")}</span>
     </span>
@@ -180,16 +183,16 @@ export default function Compare() {
           className="mx-auto mt-10 max-w-6xl"
         >
           <SwipeHint />
-          <div className="border-line bg-card overflow-hidden rounded-2xl border">
+          <div className="overflow-hidden rounded-2xl border border-line bg-card">
             <div className="overflow-x-auto [contain:layout]">
               <table className="w-full min-w-[720px] border-collapse text-start">
                 <thead>
-                  <tr className="border-line border-b">
+                  <tr className="border-b border-line">
                     {HEAD.map((key) => (
                       <th
                         key={key}
                         scope="col"
-                        className="label text-secondary px-5 py-3.5 text-start text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap"
+                        className="label px-5 py-3.5 text-start text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap text-secondary"
                       >
                         {T(key)}
                       </th>
@@ -200,15 +203,20 @@ export default function Compare() {
                   {ROWS.map((row, i) => (
                     <tr
                       key={row.name}
-                      className={i % 2 === 1 ? "bg-card-subtle" : "bg-transparent"}
+                      className={
+                        i % 2 === 1 ? "bg-card-subtle" : "bg-transparent"
+                      }
                     >
-                      <th scope="row" className="px-5 py-3.5 text-start font-normal">
+                      <th
+                        scope="row"
+                        className="px-5 py-3.5 text-start font-normal"
+                      >
                         {row.self ? (
                           <a
                             href={row.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="bg-ink text-canvas inline-flex h-6 items-center rounded-full ps-[0.625rem] pe-[calc(0.625rem-0.18em)] font-mono text-[10px] font-semibold tracking-[0.18em] uppercase transition-opacity duration-150 hover:opacity-90"
+                            className="inline-flex h-6 items-center rounded-full bg-ink ps-[0.625rem] pe-[calc(0.625rem-0.18em)] font-mono text-[10px] font-semibold tracking-[0.18em] text-canvas uppercase transition-opacity duration-150 hover:opacity-90"
                           >
                             {row.name}
                           </a>
@@ -217,16 +225,19 @@ export default function Compare() {
                             href={row.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-secondary hover:text-ink text-sm font-medium transition-colors duration-150"
+                            className="text-sm font-medium text-secondary transition-colors duration-150 hover:text-ink"
                           >
                             {row.name}
                           </a>
                         )}
                       </th>
-                      <td className="text-secondary px-5 py-3.5 text-[13px]">
+                      <td className="px-5 py-3.5 text-[13px] text-secondary">
                         {row.transportKey ? T(row.transportKey) : row.transport}
                       </td>
-                      <td className="text-secondary px-5 py-3.5 font-mono text-xs" dir="ltr">
+                      <td
+                        className="px-5 py-3.5 font-mono text-xs text-secondary"
+                        dir="ltr"
+                      >
                         {row.encryption}
                       </td>
                       <td className="px-5 py-3.5">

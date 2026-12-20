@@ -51,7 +51,6 @@ import {
   isCurrentWipeGeneration,
 } from "./wipe-generation";
 
-// bitchat's request timeout.
 const DOWNLOAD_TIMEOUT_MS = 45_000;
 
 export type RemoteMediaResult = "loaded" | "failed" | RemoteMediaBlock;
@@ -136,7 +135,7 @@ async function fetchIntoRow(
 ): Promise<RemoteMediaResult> {
   const mimeType = media.mimeType.trim().toLowerCase();
   const type = typeFromMime(mimeType);
-  // What bitchat renders; anything else stays a card.
+  // Only an image or a voice note renders; anything else stays a card.
   if ((type !== "image" && type !== "voice") || !isAllowedMime(mimeType)) {
     return "failed";
   }

@@ -216,8 +216,7 @@ describe("packetizer budget", () => {
   // frame: 16 header + 8 senderID + payload + 64 signature. Padding that
   // ~309-byte frame rounds it up to the next block, which costs airtime on
   // every packet of a call and, once a burst batches more frames, pushes it
-  // into the fragment scheduler. bitchat leaves voice frames unpadded for the
-  // same reason.
+  // into the fragment scheduler.
   //
   // The padding check compares against the frame's own unpadded encoding rather
   // than against a size limit. A limit is a moving target: a padded voice frame

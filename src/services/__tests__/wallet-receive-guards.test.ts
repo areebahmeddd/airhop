@@ -27,7 +27,7 @@ import {
   reconcile,
   resetWalletService,
 } from "../wallet-service";
-import { openMintWorld } from "./wallet-test-helpers";
+import { openMintWorld, spendable } from "./wallet-test-helpers";
 
 jest.setTimeout(60_000);
 
@@ -45,9 +45,7 @@ let world: World;
 let fabric: MintFabric;
 
 function held(): number {
-  return (
-    useWalletStore.getState().proofs[accountKey(fabric.url, UNIT)] ?? []
-  ).reduce((sum, p) => sum + p.amount, 0);
+  return spendable(fabric.url);
 }
 
 function receipts(): number {

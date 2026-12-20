@@ -8,7 +8,13 @@ export function FloodPropagation() {
     { x: 440, y: 150, ttl: "5", label: "", sub: "" },
     { x: 630, y: 80, ttl: "4", label: "", sub: "" },
     { x: 630, y: 220, ttl: "4", label: "", sub: "" },
-    { x: 820, y: 150, ttl: "", label: "them", sub: "arrives with 3 hops to spare" },
+    {
+      x: 820,
+      y: 150,
+      ttl: "",
+      label: "them",
+      sub: "arrives with 3 hops to spare",
+    },
   ];
   const edges = [
     { a: 0, b: 1, dup: false },
@@ -111,11 +117,27 @@ export function FloodPropagation() {
           </g>
         );
       })}
-      <text x={450} y={286} textAnchor="middle" fontFamily={MONO} fontSize={10} fill={MUTED}>
-        The number is the hop budget stamped on the packet as it leaves that phone.
+      <text
+        x={450}
+        y={286}
+        textAnchor="middle"
+        fontFamily={MONO}
+        fontSize={10}
+        fill={MUTED}
+      >
+        The number is the hop budget stamped on the packet as it leaves that
+        phone.
       </text>
-      <text x={450} y={302} textAnchor="middle" fontFamily={MONO} fontSize={10} fill={MUTED}>
-        ✕ is a second copy reaching a phone that already forwarded, so it is dropped.
+      <text
+        x={450}
+        y={302}
+        textAnchor="middle"
+        fontFamily={MONO}
+        fontSize={10}
+        fill={MUTED}
+      >
+        ✕ is a second copy reaching a phone that already forwarded, so it is
+        dropped.
       </text>
     </svg>
   );

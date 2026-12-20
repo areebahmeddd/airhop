@@ -251,7 +251,7 @@ fn install_crypto_provider() {
 /// arti refuses a state or cache directory that is group- or world-readable.
 /// The mode is explicit because the umask is not: an app's 0077 gives 0700 by
 /// accident, a host's 0022 gives 0755 and fails the check. Applied on every
-/// call, so a loose directory from an earlier build is tightened.
+/// call, so a directory that already exists with a looser mode is tightened.
 fn create_private_dir(path: &Path) -> std::io::Result<()> {
     #[cfg(unix)]
     {
@@ -696,8 +696,7 @@ mod test {
         );
     }
 
-    /// A privacy property, not bookkeeping: one guard seeing this client talk to
-    /// five named relays is a correlatable shape even with every byte opaque.
+    /// A privacy property, not bookkeeping: see [`isolation_map`].
     #[test]
     fn isolation_is_stable_per_key_and_distinct_between_keys() {
         let _serial = test_lock();

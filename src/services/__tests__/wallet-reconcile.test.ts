@@ -3,8 +3,9 @@
 //
 // Runs the real wallet service against the simulated mint.
 
+import { getDecodedToken } from "@cashu/cashu-ts";
 import { useSettingsStore } from "@store/settings-store";
-import { accountKey, useWalletStore } from "@store/wallet-store";
+import { accountKey, keysetRefsOf, useWalletStore } from "@store/wallet-store";
 import { Platform } from "react-native";
 import { MintFabric } from "../../__tests__/simulation/harness/mint-fabric";
 import { World } from "../../__tests__/simulation/harness/world";
@@ -223,5 +224,51 @@ describe("offline receipts once the network is back", () => {
     }
     expect(swaps).toBe(1);
     expect(unverifiedAt(fabric.url)).toBe(0);
+  });
+});
+
+describe("a receive somebody else redeemed first", () => {
+  it("closes as already spent, not as a swap the mint lost", async () => {
+    const token = await strangersToken(8);
+    const ids = keysetRefsOf(useWalletStore.getState().mints).map((k) => k.id);
+    for (const proof of getDecodedToken(token, ids).proofs) {
+      fabric.markSpent(proof.secret);
+    }
+    await expect(receiveToken(token)).rejects.toMatchObject({
+      code: "already-spent",
+    });
+
+    await reconcile();
+    const row = useWalletStore
+      .getState()
+      .history.find((t) => t.kind === "receive");
+    expect(row?.status).toBe("failed");
+    expect(row?.errorKey).toBe("wallet.svc.already_spent");
+  });
+
+  it("blames nobody when the mint cannot say what it signed", async () => {
+    // Without NUT-09 the spend may be this phone's own swap, its answer lost.
+    fabric.setConditions({ nut09: false });
+    try {
+      const token = await strangersToken(8);
+      const ids = keysetRefsOf(useWalletStore.getState().mints).map(
+        (k) => k.id,
+      );
+      for (const proof of getDecodedToken(token, ids).proofs) {
+        fabric.markSpent(proof.secret);
+      }
+      await expect(receiveToken(token)).rejects.toMatchObject({
+        code: "already-spent",
+      });
+
+      await reconcile();
+      const row = useWalletStore
+        .getState()
+        .history.find((t) => t.kind === "receive");
+      expect(row?.status).toBe("failed");
+      expect(row?.errorKey).toBe("wallet.svc.swap_lost");
+    } finally {
+      fabric.setConditions({ nut09: true });
+    }
   });
 });

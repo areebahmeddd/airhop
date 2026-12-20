@@ -1,8 +1,6 @@
-// Orchestrated panic wipe: clears all keys and message data in one call.
-//
-// This is the single entry point for the "triple-tap logo" wipe gesture and
-// any other UI surface that needs to destroy user data. In order, matching the
-// step numbers below:
+// The panic wipe: clears all keys and message data in one call, for the
+// triple-tap gesture and every other surface that destroys user data. In
+// order, matching the step numbers below:
 //   0. Silences a live ring, records the intent, then stops everything that
 //      could write this identity back to disk.
 //   1. Starts removing every private key from the OS keychain, awaited after 3.
@@ -89,75 +87,60 @@ const BEST_EFFORT_TIMEOUT_MS = 2_000;
 // binder is wedged rather than the device slow.
 const KEY_WIPE_TIMEOUT_MS = 5_000;
 
-// The IDs used by all MMKV storage instances in src/store/ and src/core/.
-// peer-store is intentionally absent: it uses in-memory Zustand with no MMKV
-// persistence, so it resets automatically when the process restarts.
-// wallet-store is absent here on purpose: it is encrypted, so it is destroyed
-// by wipeWalletStorage below rather than cleared through this list.
-// blocked-store records who this identity has blocked, which is tied to this
-// identity's relationships, same as chat data, so it goes too.
-// If a new persisted store is added, add its MMKV ID here.
-// One exception, and it is not an oversight: the wipe marker's partition
-// (services/wipe-marker) must never appear here. It records that this wipe is
-// running, so clearing it halfway through destroys the only thing that could
-// finish the job after a crash.
-// outbox-store holds undelivered plaintext DMs awaiting a route, exactly the
-// kind of content a panic wipe exists to destroy, so it must be cleared too.
-// contacts-store holds who this identity knows, plus their public keys, the
-// social graph a panic wipe is meant to erase.
-// activity-store holds the notification feed: message previews and sender
-// names, exactly the plaintext content a panic wipe must destroy.
-// settings-store holds only device preferences (theme, quality), but a wipe is
-// meant to leave a clean first-run state, so it is reset too.
+// Every MMKV partition the wipe clears. A new persisted store adds its ID here.
+//
+// Four are absent on purpose. peer-store is in-memory only and dies with the
+// process. wallet-store is encrypted and destroyed by wipeWalletStorage below.
+// The install marker (services/install-marker) only says this install once had
+// an identity. The wipe marker's partition (services/wipe-marker) must never
+// appear: it records that this wipe is running, so clearing it halfway destroys
+// the only thing that could finish the job after a crash.
 export const MMKV_STORE_IDS = [
   "chat-store",
+  // Who this identity has blocked: its relationships, like the chats.
   "blocked-store",
+  // Undelivered plaintext DMs awaiting a route.
   "outbox-store",
+  // Who this identity knows and their public keys: the social graph.
   "contacts-store",
+  // The notification feed: message previews and sender names.
   "activity-store",
+  // Only device preferences, reset so the wipe leaves a first-run state.
   "settings-store",
-  // board-store holds signed public bulletin-board posts tied to this identity's
-  // signing key; a wipe erases them along with the rest of this identity's data.
+  // Signed public board posts tied to this identity's signing key.
   "board-store",
-  // prekey-store holds peers' prekey bundles and internet DM prekeys, which say
-  // who this identity talks to. Our own prekey private keys are keychain items.
+  // Peers' prekey bundles and internet DM prekeys, which say who this identity
+  // talks to. Its own prekey private keys are keychain items.
   "prekey-store",
-  // courier-store holds sealed envelopes carried for other people. Unreadable
-  // here (each is Noise X to a key this device does not hold), but a bag of a
-  // neighbor's mail is evidence this phone stood next to whoever deposited it,
-  // and a recipient tag names who it is for to anyone who heard that person
-  // announce.
+  // Sealed envelopes carried for other people. Unreadable here (each is Noise X
+  // to a key this device does not hold), but a bag of a neighbor's mail is
+  // evidence this phone stood next to whoever deposited it, and a recipient tag
+  // names who it is for to anyone who heard that person announce.
   "courier-store",
-  // group-store holds private-group epoch keys, which decrypt every group
-  // message; destroy them on panic like any other conversation key material.
+  // Private-group epoch keys, which decrypt every group message.
   "group-store",
-  // group-invite-outbox holds signed group states owed to members who were not
-  // reachable yet, each carrying the same epoch key. Same reasoning as above.
+  // Signed group states owed to members not reachable yet, each carrying the
+  // same epoch key.
   "group-invite-outbox",
-  // geohash-bookmarks-store holds cells the user saved; a bookmark reveals a
-  // place they care about, so it is erased with the rest of their data.
+  // Saved cells: a bookmark reveals a place the user cares about.
   "geohash-bookmarks-store",
-  // place-names-store caches geocoded names for cells the user has opened, which
-  // trace the places they have been active in; cleared on panic.
+  // Geocoded names for cells the user opened, a trace of where they have been.
   "place-names-store",
-  // ring-store holds who rang whom and when, and any active snooze: the
-  // same relationship and timing metadata activity-store is here for.
+  // Who rang whom and when, and any active snooze: the same relationship and
+  // timing metadata as the feed.
   "ring-store",
-  // move-marker records a transfer in progress. Unlike the wipe marker it
-  // belongs here: an erased phone has no transfer left to recover.
+  // A transfer in progress. Unlike the wipe marker it belongs here: an erased
+  // phone has no transfer left to recover.
   "move-marker",
-  // nostr-processed-events lists the gift wraps and courier mail this
-  // identity opened, which says who writes to it, and the DMs disappearing
-  // messages removed (store/expired-messages).
+  // The gift wraps and courier mail this identity opened, which says who writes
+  // to it, and the DMs disappearing messages removed (store/expired-messages).
   "nostr-processed-events",
-  // nostr-keys-store pairs the npubs that wrote to this identity with the mesh
-  // peers they claim to be, the same who-talks-to-whom the inbox IDs reveal.
+  // The npubs that wrote to this identity paired with the mesh peers they claim
+  // to be, the same who-talks-to-whom the inbox IDs reveal.
   "nostr-keys-store",
-  // held-quick-actions holds replies typed into notifications and not sent
-  // yet: message content, like the conversations above.
+  // Replies typed into notifications and not sent yet: message content.
   "held-quick-actions",
-  // dm-relay-list holds a digest of the account's published relay list,
-  // which names the account.
+  // A digest of the account's published relay list, which names the account.
   "dm-relay-list",
 ] as const;
 
@@ -313,7 +296,7 @@ export async function panicWipe(): Promise<PanicWipeResult> {
     // Same rule, and no risk of disagreeing with the controller that publishes
     // it: destroyMeshService() ran before this, so the WiFiController holding
     // the last reading is already gone and the next one starts from "unknown"
-    // too. Left set, a wipe on a phone with WiFi off would open the fresh
+    // too. Left set, a wipe on a phone with Wi-Fi off would open the fresh
     // install on a note about a transport it has not tried yet.
     wifiFastPath: "unknown",
     // Same rule for the LAN transport, which a wipe has just switched off along

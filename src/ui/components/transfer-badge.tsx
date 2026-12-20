@@ -1,9 +1,8 @@
-// Floating badge for attachment transfers happening outside the current view.
+// Floating badge for attachment transfers running outside the current view.
 //
-// The in-thread progress card disappears when you leave that thread, but the
-// transfer keeps running. This badge keeps it visible from anywhere (chat list,
-// Mesh, Wallet), the way WhatsApp shows an ongoing upload, and tapping it jumps
-// back to the conversation the transfer belongs to.
+// The in-thread progress card goes when you leave that thread, but the transfer
+// keeps running. This badge keeps it visible from anywhere (chat list, Mesh,
+// Wallet), and tapping it jumps back to the conversation it belongs to.
 
 import { t, tPlural } from "@i18n";
 import { Feather } from "@react-native-vector-icons/feather/static";

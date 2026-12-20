@@ -1,5 +1,10 @@
 import React from "react";
-import { PLACEHOLDER, useT, type TranslationKey, type TranslationVars } from "./index.ts";
+import {
+  PLACEHOLDER,
+  useT,
+  type TranslationKey,
+  type TranslationVars,
+} from "./index.ts";
 
 export function useRichText(
   key: TranslationKey,

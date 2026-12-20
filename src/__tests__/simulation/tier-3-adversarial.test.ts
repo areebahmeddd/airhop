@@ -706,7 +706,7 @@ test("C02 the strict signature rule still lets genuine traffic through", async (
   );
 
   // Signed and within the decode cap, but past a v1 frame's 65,535 bytes: no
-  // client composes one, so it is shown to nobody, as bitchat drops it.
+  // client composes one, so it is shown to nobody.
   const oversized = "x".repeat(0x10000);
   inject(
     s,
@@ -818,7 +818,7 @@ test("C09 a forged LEAVE is neither acted on nor passed along", async () => {
   // Driven through the actual "user goes Away" path rather than an injected
   // packet, because the goodbye has to survive its own shutdown to be worth
   // anything. MeshService.stop() sends the LEAVE before taking the radios
-  // down; with those two the other way round the farewell would be handed to a
+  // down; with those two the other way around the farewell would be handed to a
   // transport already told to shut, and a departing peer would vanish by
   // timeout instead of by announcement.
   alice.mesh?.stop();
@@ -1185,8 +1185,8 @@ test("C13 a forged msg2 does not cost the genuine handshake", async () => {
 test("C13b a forged msg1 under a peer's ID displaces its live attempt, and the DM recovers", async () => {
   // The case a clone cannot cover. A msg1 is how a peer that restarted opens a
   // new handshake, so a fresh one replaces a responder attempt in flight, and
-  // its claimed sender is unauthenticated. bitchat yields the same way. The
-  // accepted cost is one handshake round: the message is delayed, not lost.
+  // its claimed sender is unauthenticated. The accepted cost is one handshake
+  // round: the message is delayed, not lost.
   const s = (scenario = new Scenario({
     id: "C13b",
     title: "handshake displaced by a forged opening",
@@ -1944,7 +1944,7 @@ test("C11b a genuine ratchet message replayed past dedup does not evict the sess
   // shown.
   const filler = dedupCapacity();
   for (let i = 0; i < filler; i++) {
-    const filler: Packet = {
+    const packet: Packet = {
       type: PacketType.NOISE_ENCRYPTED,
       ttl: 0,
       flags: Flags.HAS_RECIPIENT,
@@ -1954,7 +1954,7 @@ test("C11b a genuine ratchet message replayed past dedup does not evict the sess
       signature: new Uint8Array(64),
       payload: new Uint8Array(16),
     };
-    inject(s, radio, bob.id, mallory.id, bytesToBase64(encodePacket(filler)));
+    inject(s, radio, bob.id, mallory.id, bytesToBase64(encodePacket(packet)));
   }
   // The control: the replay got past dedup and reached the session, the only
   // place it could cost anything. Still in dedup, it would be dropped first and

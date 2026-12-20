@@ -12,7 +12,7 @@
 // for itself, and the announce carrying direct neighbors (TLV 0x04) is
 // decode-only, since Airhop never sends the list.
 //
-// bitchat-wire-vectors.test.ts replays an older bitchat dump for the edge
+// bitchat-wire-vectors.test.ts replays a second bitchat dump for the edge
 // cases this file does not hold (decoder rejects, TLV corner cases,
 // compression).
 
@@ -370,8 +370,8 @@ describe("noisePayload", () => {
     expect(hex(d?.body)).toBe(c.bodyHex);
   });
 
-  // bitchat accepts 0x09 from its own prerelease builds and folds it into
-  // the private file; Airhop recognizes it at dispatch the same way.
+  // bitchat folds 0x09 into the private file on receive; Airhop recognizes it
+  // at dispatch the same way.
   test("the legacy private-file alias decodes", () => {
     const d = decodeNoisePayload(
       hexToBytes(vectors.noisePayload.legacyPrivateFileAliasHex),

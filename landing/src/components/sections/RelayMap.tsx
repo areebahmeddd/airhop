@@ -51,7 +51,10 @@ function whenScrollSettles(run: () => void): () => void {
 }
 
 function dotRadius(relays: number): number {
-  return Math.min(DOT_MAX_RADIUS, DOT_MIN_RADIUS + Math.sqrt(relays) * DOT_SCALE);
+  return Math.min(
+    DOT_MAX_RADIUS,
+    DOT_MIN_RADIUS + Math.sqrt(relays) * DOT_SCALE,
+  );
 }
 
 function spanningEdges(sites: readonly RelaySite[]): [number, number][] {
@@ -121,7 +124,8 @@ function createCountryLookup(features: readonly ExtendedFeature[]) {
     for (let i = 0; i < features.length; i++) {
       const [[west, south], [east, north]] = boxes[i];
       if (lat < south || lat > north) continue;
-      const withinLng = west <= east ? lng >= west && lng <= east : lng >= west || lng <= east;
+      const withinLng =
+        west <= east ? lng >= west && lng <= east : lng >= west || lng <= east;
       if (!withinLng) continue;
 
       if (geoContains(features[i], [lng, lat])) {
@@ -177,7 +181,10 @@ function SiteDetail({ detail }: { detail: SiteDetailData }) {
     [detail.hosts, detail.others],
   );
   const vars = useMemo(
-    () => ({ place: detail.place, relays: TPlural("home.map.relays", detail.relays) }),
+    () => ({
+      place: detail.place,
+      relays: TPlural("home.map.relays", detail.relays),
+    }),
     [detail.place, detail.relays, TPlural],
   );
 
@@ -200,7 +207,8 @@ export default function RelayMap() {
         if (canceled) return;
         cancelSettle = whenScrollSettles(() => {
           const countries = feature(topology, topology.objects["countries"]);
-          const features = "features" in countries ? countries.features : [countries];
+          const features =
+            "features" in countries ? countries.features : [countries];
           setLand(features.filter((f) => f.id !== ANTARCTICA_ID));
         });
       })
@@ -215,7 +223,10 @@ export default function RelayMap() {
   const map = useMemo(() => {
     if (!land) return null;
 
-    const collection = { type: "FeatureCollection", features: land } as ExtendedFeatureCollection;
+    const collection = {
+      type: "FeatureCollection",
+      features: land,
+    } as ExtendedFeatureCollection;
     const projection = geoNaturalEarth1().fitExtent(
       [
         [PADDING, PADDING],
@@ -244,7 +255,10 @@ export default function RelayMap() {
     return { countries: land.map((f) => path(f) ?? ""), sites, points, arcs };
   }, [land]);
 
-  const countryAt = useMemo(() => (land ? createCountryLookup(land) : null), [land]);
+  const countryAt = useMemo(
+    () => (land ? createCountryLookup(land) : null),
+    [land],
+  );
 
   const detail = useMemo(() => {
     if (!map || active === null) return null;
@@ -252,7 +266,9 @@ export default function RelayMap() {
     if (!site) return null;
 
     return {
-      place: countryAt?.(site.lng, site.lat) || formatCoordinates(site.lat, site.lng),
+      place:
+        countryAt?.(site.lng, site.lat) ||
+        formatCoordinates(site.lat, site.lng),
       relays: site.relays,
       hosts: site.hosts.join(", "),
       others: site.relays - site.hosts.length,
@@ -308,7 +324,7 @@ export default function RelayMap() {
   return (
     <div className="px-6 pt-5 pb-3">
       <p
-        className="label text-secondary mb-2 h-4 truncate text-[10px] leading-4 font-bold tracking-widest"
+        className="label mb-2 h-4 truncate text-[10px] leading-4 font-bold tracking-widest text-secondary"
         aria-live="polite"
         aria-atomic="true"
       >
@@ -316,7 +332,10 @@ export default function RelayMap() {
         {detail ? <SiteDetail detail={detail} /> : <MapSummary />}
       </p>
 
-      <div style={{ width: "100%", aspectRatio: `${WIDTH} / ${HEIGHT}` }} dir="ltr">
+      <div
+        style={{ width: "100%", aspectRatio: `${WIDTH} / ${HEIGHT}` }}
+        dir="ltr"
+      >
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           style={{ width: "100%", height: "100%" }}
@@ -333,7 +352,12 @@ export default function RelayMap() {
             .relay-arc, .relay-dot { transition: stroke-opacity 160ms ease-out, fill-opacity 160ms ease-out, r 160ms ease-out; }
             .relay-hit { cursor: pointer; outline: none; }
           `}</style>
-          <rect width={WIDTH} height={HEIGHT} fill="transparent" onClick={clear} />
+          <rect
+            width={WIDTH}
+            height={HEIGHT}
+            fill="transparent"
+            onClick={clear}
+          />
 
           {map?.countries.map((d, i) => (
             <path
@@ -354,7 +378,11 @@ export default function RelayMap() {
               stroke="var(--t-ink)"
               strokeWidth={1}
               strokeOpacity={
-                active === null ? 0.3 : arc.a === active || arc.b === active ? 0.75 : 0.08
+                active === null
+                  ? 0.3
+                  : arc.a === active || arc.b === active
+                    ? 0.75
+                    : 0.08
               }
               strokeLinecap="round"
               className="relay-arc"

@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Voettekst",
   "footer.tagline": "Privé mesh-communicatie",
-  "footer.credit": "© Gemaakt met {heart} door {author}",
   "footer.group.download": "Downloaden",
   "footer.group.resources": "Bronnen",
   "footer.group.social": "Sociaal",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Gebruiksvoorwaarden",
   "footer.link.privacy": "Privacybeleid",
   "footer.link.license": "Projectlicentie",
+  "footer.credit": "© Gemaakt met {heart} door {author}",
 
-  "settings.theme.group": "Kleurthema",
-  "settings.theme.light": "Licht thema",
-  "settings.theme.dark": "Donker thema",
   "settings.language.label": "Taal",
   "settings.language.suggestion": "Bekijk deze pagina in het Nederlands",
   "settings.language.dismiss": "Sluiten",
+  "settings.theme.group": "Kleurthema",
+  "settings.theme.light": "Licht thema",
+  "settings.theme.dark": "Donker thema",
 
   "home.hero.release": "Nieuwste versie",
   "home.hero.title": "Berichten die werken zonder internet.",
@@ -49,12 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "geen accounts",
   "home.hero.body.no_tracking": "geen tracking",
   "home.hero.download": "Download de app",
-  "home.hero.badges": "MIT-licentie · Gratis en opensource · Werkt met bitchat",
   "home.hero.group.mobile": "Mobiel",
   "home.hero.group.other": "Overig",
   "home.hero.option.zapstore": "Ondertekend op Nostr",
   "home.hero.option.apk": "Directe download",
   "home.hero.option.soon": "Binnenkort",
+  "home.hero.option.relay": "Relaisnode",
+  "home.hero.badges": "MIT-licentie · Gratis en opensource · Werkt met bitchat",
 
   "home.about.eyebrow": "Wat is Airhop",
   "home.about.title": "De meeste apps hangen af van een centrale server.",
@@ -68,10 +69,11 @@ const strings: Strings = {
   "home.about.body.identity":
     "Je identiteit is een {ed25519}-sleutelpaar dat op je apparaat wordt aangemaakt en bewaard in {ios_keychain} of {android_keystore}. Er zijn geen accounts, geen registraties en niets dat een server raakt, oftewel na het verwijderen van de app blijft er niets achter dat naar jou leidt.",
   "home.about.body.crypto":
-    "Elke sessie gebruikt het {noise}-protocol voor een geauthenticeerde handshake. Live directe berichten gebruiken het {ratchet}-algoritme, oftewel een sleutel die later uitlekt, kan al verzonden berichten niet openen. Noodwissen vernietigt alle sleutels en berichten in enkele seconden.",
+    "Elke sessie gebruikt het {noise}-protocol voor een geauthenticeerde handshake. Live directe berichten gebruiken het {ratchet}-algoritme, oftewel een sleutel die later uitlekt, kan al verzonden berichten niet openen. Noodwissen vernietigt alle sleutels en berichten in minder dan een seconde.",
   "home.about.body.internet":
     "Als jij en een contact buiten Bluetooth-bereik zijn, dienen {nostr}-relays als brug via internet, met directe berichten ingepakt volgens {nip17}, zodat de mesh wereldwijd reikt zodra jullie allebei online zijn. Ondersteuning voor {tor} is er op iOS en Android, via {arti}, met {obfs4}-, {snowflake}- en {webtunnel}-bridges voor netwerken die Tor blokkeren.",
-  "home.about.optional.title": "Airhop heeft optionele functies die je kunt inschakelen:",
+  "home.about.optional.title":
+    "Airhop heeft optionele functies die je kunt inschakelen:",
   "home.about.optional.payments.label": "Offline betalingen:",
   "home.about.optional.payments.body":
     "Verstuur en ontvang betalingen over de mesh met het {cashu} {ecash}-protocol.",
@@ -121,7 +123,7 @@ const strings: Strings = {
     "Het wallet-scherm van de Airhop-app, met een ecash-saldo dat via Bluetooth verstuurd kan worden.",
   "home.showcase.identity.title": "Identiteit",
   "home.showcase.identity.caption":
-    "Geen aanmelding, geen telefoonnummer, geen e-mail. Alleen een sleutel die deze telefoon nooit verlaat.",
+    "Geen aanmelding, geen telefoonnummer, geen e-mail. Alleen een sleutel die alleen op je telefoon staat.",
   "home.showcase.identity.alt":
     "Het profielscherm van de Airhop-app, met een identiteit die op het apparaat is aangemaakt, zonder account.",
 
@@ -160,60 +162,72 @@ const strings: Strings = {
   "home.features.messaging.summary":
     "Alles wat een berichtenapp heeft, met nul infrastructuur erachter.",
   "home.features.messaging.dms.name": "Privé directe berichten",
-  "home.features.messaging.dms.line": "End-to-end versleuteld, met afgifte- en leesbevestigingen.",
-  "home.features.messaging.location.name": "Locatiekanalen",
-  "home.features.messaging.location.line":
-    "Ruimtes gebonden aan een plek, van één blok tot een regio.",
+  "home.features.messaging.dms.line":
+    "End-to-end versleuteld, met afgifte- en leesbevestigingen.",
   "home.features.messaging.groups.name": "Privékanalen en groepen",
   "home.features.messaging.groups.line":
     "Uitnodigingslinks voor een ruimte, of een ondertekende lijst van maximaal 64.",
+  "home.features.messaging.location.name": "Locatiekanalen",
+  "home.features.messaging.location.line":
+    "Ruimtes gebonden aan een plek, van één blok tot een regio.",
   "home.features.messaging.board.name": "Prikbord",
-  "home.features.messaging.board.line": "Mededelingen die tot zeven dagen aan een gebied hangen.",
+  "home.features.messaging.board.line":
+    "Mededelingen die tot zeven dagen aan een gebied hangen.",
+  "home.features.messaging.files.name": "Foto's, video en bestanden",
+  "home.features.messaging.files.line":
+    "Elk formaat, tot 1 MiB, zonder bereik nodig.",
+  "home.features.messaging.notes.name": "Spraakberichten",
+  "home.features.messaging.notes.line":
+    "Opgenomen audio, sneller dan een route uittypen.",
   "home.features.messaging.voice.name": "Live spraak en video",
   "home.features.messaging.voice.line":
     "Houd de microfoon ingedrukt om te praten, of ga live met de camera, voor iedereen binnen bereik.",
   "home.features.messaging.ring.name": "Bellen",
   "home.features.messaging.ring.line":
     "Laat de telefoon van een contact in de buurt overgaan zodat die de berichten bekijkt.",
-  "home.features.messaging.notes.name": "Spraakberichten",
-  "home.features.messaging.notes.line": "Opgenomen audio, sneller dan een route uittypen.",
-  "home.features.messaging.files.name": "Foto's, video en bestanden",
-  "home.features.messaging.files.line": "Elk formaat, tot 1 MiB, zonder bereik nodig.",
   "home.features.messaging.forward.name": "Opslaan en doorsturen",
   "home.features.messaging.forward.line":
     "Verzegeld en meegedragen door een telefoon in de buurt tot het aankomt.",
 
   "home.features.identity.title": "Identiteit",
-  "home.features.identity.summary": "Niets te registreren, niets in beslag te nemen.",
+  "home.features.identity.summary":
+    "Niets te registreren, niets in beslag te nemen.",
   "home.features.identity.keys.name": "Identiteit als sleutelpaar",
   "home.features.identity.keys.line":
     "Aangemaakt op deze telefoon, bewaard in de sleutelhanger van het systeem.",
   "home.features.identity.names.name": "Leesbare namen",
-  "home.features.identity.names.line": "Afgeleid van je sleutel, nooit gekozen of geregistreerd.",
+  "home.features.identity.names.line":
+    "Afgeleid van je sleutel, nooit gekozen of geregistreerd.",
   "home.features.identity.qr.name": "Contacten via QR",
-  "home.features.identity.qr.line": "Eén scan draagt hun sleutels over, niet alleen hun naam.",
+  "home.features.identity.qr.line":
+    "Eén scan draagt hun sleutels over, niet alleen hun naam.",
   "home.features.identity.forward.name": "Voorwaartse geheimhouding",
-  "home.features.identity.forward.line": "Een gelekte sleutel opent geen oude berichten.",
+  "home.features.identity.forward.line":
+    "Een gelekte sleutel opent geen oude berichten.",
   "home.features.identity.move.name": "Overstappen naar een nieuwe telefoon",
   "home.features.identity.move.line":
     "Chats en wallet verhuizen mee, dan wist de oude telefoon zichzelf.",
   "home.features.identity.panic.name": "Noodwissen",
-  "home.features.identity.panic.line": "Elke sleutel en elk bericht vernietigd in enkele seconden.",
+  "home.features.identity.panic.line":
+    "Elke sleutel en elk bericht vernietigd in minder dan een seconde.",
 
   "home.features.networking.title": "Netwerk",
   "home.features.networking.summary": "De telefoons zijn het netwerk.",
   "home.features.networking.mesh.name": "Bluetooth-mesh",
   "home.features.networking.mesh.line":
     "Geen internet, geen router, op telefoons die mensen al hebben.",
-  "home.features.networking.lan.name": "Lokaal netwerk",
-  "home.features.networking.lan.line": "Gedeelde Wi-Fi of een hotspot, iPhone en Android samen.",
   "home.features.networking.hops.name": "Multi-hop doorgifte",
-  "home.features.networking.hops.line": "Elke telefoon geeft berichten door, tot zeven hops.",
+  "home.features.networking.hops.line":
+    "Elke telefoon geeft berichten door, tot zeven hops.",
+  "home.features.networking.wifi.name": "Wi-Fi-sneltraject",
+  "home.features.networking.wifi.line":
+    "Snellere overdracht tussen twee Androids of twee iPhones.",
+  "home.features.networking.lan.name": "Lokaal netwerk",
+  "home.features.networking.lan.line":
+    "Gedeelde Wi-Fi of een hotspot, iPhone en Android samen.",
   "home.features.networking.bridge.name": "Mesh-brug",
   "home.features.networking.bridge.line":
     "Verbindt je openbare chat via internet met een groep buiten bereik.",
-  "home.features.networking.wifi.name": "Wi-Fi-sneltraject",
-  "home.features.networking.wifi.line": "Snellere overdracht tussen twee Androids of twee iPhones.",
   "home.features.networking.bitchat.name": "bitchat-compatibel",
   "home.features.networking.bitchat.line":
     "Beide apps sluiten zich zonder instellen aan op dezelfde mesh.",
@@ -260,8 +274,10 @@ const strings: Strings = {
   "home.compare.col.open_source": "Opensource",
   "home.compare.mark.yes": "Ja",
   "home.compare.mark.no": "Nee",
-  "home.compare.mark.partial": "Deels, de clients zijn opensource, de servers niet",
-  "home.compare.mark.partial_hint": "De clients zijn opensource, de servers niet",
+  "home.compare.mark.partial":
+    "Deels, de clients zijn opensource, de servers niet",
+  "home.compare.mark.partial_hint":
+    "De clients zijn opensource, de servers niet",
   "home.compare.transport.servers": "Gecentraliseerde servers",
   "home.compare.transport.onion": "Onion-routing (serviceknooppunten)",
   "home.compare.transport.nostr": "Nostr-relays",
@@ -273,7 +289,8 @@ const strings: Strings = {
   "home.explore.sub":
     "De code, het protocol en de plannen zijn openbaar. De beperkingen ook. Controleer het zelf voordat je ons op ons woord gelooft.",
   "home.explore.audit.chip": "Audit in afwachting",
-  "home.explore.audit.headline": "Airhop heeft nog geen externe beveiligingsaudit gehad.",
+  "home.explore.audit.headline":
+    "Airhop heeft nog geen externe beveiligingsaudit gehad.",
   "home.explore.audit.body":
     "{headline} Alle code wordt persoonlijk nagelezen en voor publicatie door een {review} gehaald, en de gebruikte cryptografiebibliotheek is door Cure53 geaudit, maar dat vervangt geen formele audit van de app zelf. Er staat er een gepland voor {version}. Vertrouw er tot die tijd niet op voor gevoelige situaties.",
   "home.explore.audit.link.review": "beveiligingsbeoordelingsagent",
@@ -287,7 +304,8 @@ const strings: Strings = {
   "home.explore.architecture.desc":
     "De volledige technische uitsplitsing, van het tikken op verzenden tot de bytes op de radio.",
   "home.explore.roadmap.title": "Roadmap",
-  "home.explore.roadmap.desc": "Versiedoelen van v0.5.0 tot v2.0.0, inclusief de geplande audit.",
+  "home.explore.roadmap.desc":
+    "Versiedoelen van v0.5.0 tot v2.0.0, inclusief de geplande audit.",
   "home.explore.vision.title": "Visie",
   "home.explore.vision.desc":
     "Waarom Airhop bestaat, en de principes die onder druk niet veranderen.",
@@ -363,11 +381,13 @@ const strings: Strings = {
   "seo.privacy.breadcrumb": "Privacybeleid",
 
   "seo.terms.title": "Gebruiksvoorwaarden — Airhop",
-  "seo.terms.description": "De voorwaarden voor het gebruik van de Airhop-app en de website.",
+  "seo.terms.description":
+    "De voorwaarden voor het gebruik van de Airhop-app en de website.",
   "seo.terms.breadcrumb": "Gebruiksvoorwaarden",
 
   "seo.notfound.title": "Pagina niet gevonden — Airhop",
-  "seo.notfound.description": "De pagina die je zoekt bestaat niet of is verplaatst.",
+  "seo.notfound.description":
+    "De pagina die je zoekt bestaat niet of is verplaatst.",
 };
 
 const plurals: Plurals = {

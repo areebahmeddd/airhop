@@ -226,6 +226,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "{name} verlaten? Je krijgt de berichten niet meer, en de geschiedenis wordt van dit toestel gehaald.",
   "chat.channels.more_options": "Meer opties voor {name}",
+  "chat.channels.row_hint": "Tik twee keer en houd vast voor meer opties",
   "chat.channels.teleported_tag": "{level}  ·  geteleporteerd",
 
   // ---- Chats: direct message list ----
@@ -238,8 +239,6 @@ export const strings: Strings = {
     "Hiermee haal je het gesprek uit je lijst en verwijder je de berichten. Het contact blijft staan, en een nieuw bericht van diegene begint een nieuwe chat.",
   "chat.dm.in_range": "binnen bereik",
   "chat.dm.row_hint": "Tik twee keer en houd vast voor meer opties",
-  "chat.channels.row_hint": "Tik twee keer en houd vast voor meer opties",
-  "chat.draft_preview": "Concept: {draft}",
   "chat.dm.none": "Geen directe berichten",
   "chat.dm.none_desc":
     "Ga naar het Mesh-tabblad en tik op een peer om een versleuteld direct bericht te beginnen.",
@@ -247,8 +246,6 @@ export const strings: Strings = {
   "chat.group.info": "Groepsinfo",
   "chat.dm.pin": "Chat vastzetten",
   "chat.dm.unpin": "Chat losmaken",
-  "chat.pin_limit": "Er kunnen maximaal {max} chats worden vastgezet",
-  "chat.pin_limit_body": "Maak er een los om ruimte te maken.",
   "chat.dm.mute": "Chat dempen",
   "chat.dm.unmute": "Chat weer aanzetten",
   "chat.dm.clear_body":
@@ -271,6 +268,7 @@ export const strings: Strings = {
   "chat.more": "Meer",
   "chat.no_messages": "Nog geen berichten",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "Concept: {draft}",
   "chat.presence.nearby_none": "Niemand in de buurt",
   "chat.presence.active_none": "Niemand actief",
   "chat.you": "Jij",
@@ -278,6 +276,8 @@ export const strings: Strings = {
   "chat.a11y.group": "Groep {name}",
   "chat.a11y.muted": "gedempt",
   "chat.a11y.pinned": "vastgezet",
+  "chat.pin_limit": "Er kunnen maximaal {max} chats worden vastgezet",
+  "chat.pin_limit_body": "Maak er een los om ruimte te maken.",
 
   // ---- Chats: start something new ----
   "chat.new.title": "Iets nieuws beginnen",
@@ -521,7 +521,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "Naar het laatste bericht",
   "chat.thread.nostr_key": "Publieke Nostr-sleutel",
   "chat.thread.in_range": "Binnen bereik",
-  "chat.voice.not_recorded": "Het spraakbericht is niet opgenomen",
   "chat.thread.message": "Bericht",
   "chat.thread.message_placeholder": "Bericht…",
   "chat.thread.length_full": "Het bericht is vol",
@@ -616,9 +615,16 @@ export const strings: Strings = {
   "chat.info.sending": "Bezig met sturen…",
   "chat.info.failed": "Versturen mislukt",
   "chat.info.courier": "Meegedragen door een vriend",
+  "chat.info.courier_desc":
+    "Aan de mesh gegeven om zo goed mogelijk te bezorgen",
   "chat.info.sent": "Verstuurd",
   "chat.info.queued": "Wacht om verstuurd te worden",
+  "chat.info.queued_desc":
+    "Vastgehouden op deze telefoon tot er een route naar ze is",
   "chat.info.waiting": "Wachten…",
+  "chat.info.reclaimed": "Teruggenomen",
+  "chat.info.reclaimed_desc":
+    "Je hebt deze betaling teruggenomen in je portemonnee, dus hij wordt niet bezorgd",
   "chat.action.info": "Berichtinfo",
   "chat.action.save_photos": "Opslaan in foto’s",
   "chat.action.save_copy": "Een kopie opslaan",
@@ -661,48 +667,6 @@ export const strings: Strings = {
   "chat.attach.live": "Live gaan",
   "chat.attach.live_desc": "Stream je camera naar mensen in de buurt",
   "chat.attach.title": "Bijvoegen",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "Locatie gedeeld",
-  "chat.location.received_summary": "Heeft de locatie gedeeld",
-  "chat.location.title": "Locatie",
-  "chat.location.away": "{distance} naar het {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "Openen in Maps",
-  "chat.location.no_forward": "Locaties worden niet doorgestuurd",
-  "chat.location.no_forward_body":
-    "Een locatie gaat naar één persoon. Deel die van jou als je wilt dat iemand anders hem heeft.",
-  "chat.location.no_fix": "Sta locatie toe om te zien hoe ver dit is",
-  "chat.location.send_title": "Je locatie sturen",
-  "chat.location.send_body":
-    "{name} ziet één punt: waar je nu bent. Het blijft niet bijwerken.",
-  "chat.location.send": "Locatie sturen",
-  "chat.location.finding": "Je locatie zoeken…",
-  "chat.location.no_location": "Je locatie kon niet worden opgehaald",
-  "chat.location.no_location_body":
-    "Sta locatietoegang toe en controleer of locatievoorzieningen aanstaan, en probeer het dan opnieuw.",
-  "chat.location.not_delivered": "Je locatie kon niet worden gestuurd",
-  "chat.location.not_delivered_body":
-    "Een locatie is alleen de moeite waard zolang hij actueel is, dus hij komt niet in de wachtrij voor later. Probeer het opnieuw als {name} bereikbaar is.",
-  "chat.location.direction.n": "noorden",
-  "chat.location.direction.ne": "noordoosten",
-  "chat.location.direction.e": "oosten",
-  "chat.location.direction.se": "zuidoosten",
-  "chat.location.direction.s": "zuiden",
-  "chat.location.direction.sw": "zuidwesten",
-  "chat.location.direction.w": "westen",
-  "chat.location.direction.nw": "noordwesten",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "Gebeld",
-  "chat.ring.received_summary": "Heeft je gebeld",
-  "chat.ring.alert.title": "{sender} belt je",
-  "chat.ring.alert.body": "Bekijk je berichten",
-  "chat.ring.alert.open": "Openen",
-  "chat.ring.alert.snooze": "1 uur uitstellen",
-  "chat.ring.sent_snoozed": "Gebeld · uitgesteld",
-  "chat.ring.sent_too_soon": "Gebeld · te vroeg",
-  "chat.ring.sent_not_allowed": "Gebeld · niet toegestaan",
   "chat.attach.send_anyway": "Toch sturen",
   "chat.attach.bitchat_unopenable": "Ze kunnen dit misschien niet openen",
   "chat.attach.bitchat_unopenable_body":
@@ -786,6 +750,48 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "Een locatiekanaal bereikt mensen via internet, en foto’s, bestanden en spraakberichten gaan via Bluetooth, dus die zouden nooit aankomen.",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "Locatie gedeeld",
+  "chat.location.received_summary": "Heeft de locatie gedeeld",
+  "chat.location.title": "Locatie",
+  "chat.location.away": "{distance} naar het {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "Openen in Maps",
+  "chat.location.no_forward": "Locaties worden niet doorgestuurd",
+  "chat.location.no_forward_body":
+    "Een locatie gaat naar één persoon. Deel die van jou als je wilt dat iemand anders hem heeft.",
+  "chat.location.no_fix": "Sta locatie toe om te zien hoe ver dit is",
+  "chat.location.send_title": "Je locatie sturen",
+  "chat.location.send_body":
+    "{name} ziet één punt: waar je nu bent. Het blijft niet bijwerken.",
+  "chat.location.send": "Locatie sturen",
+  "chat.location.finding": "Je locatie zoeken…",
+  "chat.location.no_location": "Je locatie kon niet worden opgehaald",
+  "chat.location.no_location_body":
+    "Sta locatietoegang toe en controleer of locatievoorzieningen aanstaan, en probeer het dan opnieuw.",
+  "chat.location.not_delivered": "Je locatie kon niet worden gestuurd",
+  "chat.location.not_delivered_body":
+    "Een locatie is alleen de moeite waard zolang hij actueel is, dus hij komt niet in de wachtrij voor later. Probeer het opnieuw als {name} bereikbaar is.",
+  "chat.location.direction.n": "noorden",
+  "chat.location.direction.ne": "noordoosten",
+  "chat.location.direction.e": "oosten",
+  "chat.location.direction.se": "zuidoosten",
+  "chat.location.direction.s": "zuiden",
+  "chat.location.direction.sw": "zuidwesten",
+  "chat.location.direction.w": "westen",
+  "chat.location.direction.nw": "noordwesten",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "Gebeld",
+  "chat.ring.received_summary": "Heeft je gebeld",
+  "chat.ring.alert.title": "{sender} belt je",
+  "chat.ring.alert.body": "Bekijk je berichten",
+  "chat.ring.alert.open": "Openen",
+  "chat.ring.alert.snooze": "1 uur uitstellen",
+  "chat.ring.sent_snoozed": "Gebeld · uitgesteld",
+  "chat.ring.sent_too_soon": "Gebeld · te vroeg",
+  "chat.ring.sent_not_allowed": "Gebeld · niet toegestaan",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "Spraakberichten zijn hier niet mogelijk",
   "chat.voice.hold_live": "Houd vast om live te praten",
@@ -799,6 +805,7 @@ export const strings: Strings = {
     "Grens van twee minuten bereikt, laat los om te versturen",
   "chat.voice.limit_sent": "Grens van twee minuten bereikt, bericht verstuurd",
   "chat.voice.stop_send": "Opname stoppen en versturen",
+  "chat.voice.not_recorded": "Het spraakbericht is niet opgenomen",
   "chat.video_note.hold": "Houd ingedrukt voor een videonotitie",
   "chat.video_note.a11y_toggle":
     "Tik twee keer om de opname te starten of te stoppen.",
@@ -827,18 +834,6 @@ export const strings: Strings = {
     "Iedereen binnen Bluetooth-bereik kan kijken.",
   "chat.live_video.audience_dm": "Alleen {name} kan kijken.",
   "chat.live_video.nobody": "Er is nu niemand binnen bereik om te kijken.",
-  "chat.live_video.quality_low": "Laag",
-  "chat.live_video.quality_medium": "Middel",
-  "chat.live_video.quality_high": "Hoog",
-  "chat.live_video.quality_low_hint":
-    "Bereikt via Bluetooth mensen een paar sprongen verderop",
-  "chat.live_video.quality_medium_hint":
-    "Scherper, voor kijkers via Wi-Fi Aware of hetzelfde Wi-Fi-netwerk",
-  "chat.live_video.quality_high_hint":
-    "Scherpst, voor kijkers via Wi-Fi Aware of hetzelfde Wi-Fi-netwerk",
-  "chat.live_video.quality_needs_wifi": "Heeft Wi-Fi in de buurt nodig",
-  "chat.live_video.quality_bluetooth_note":
-    "Middel en Hoog hebben Wi-Fi in de buurt nodig",
   "chat.live_video.signal_good": "Houdt het bij",
   "chat.live_video.signal_weak": "Loopt achter",
   "chat.live_video.signal_poor":
@@ -884,13 +879,6 @@ export const strings: Strings = {
     "Alles in dit token zit al in je portemonnee, dus er is niets bijgekomen.",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc":
-    "Aan de mesh gegeven om zo goed mogelijk te bezorgen",
-  "chat.info.queued_desc":
-    "Vastgehouden op deze telefoon tot er een route naar ze is",
-  "chat.info.reclaimed": "Teruggenomen",
-  "chat.info.reclaimed_desc":
-    "Je hebt deze betaling teruggenomen in je portemonnee, dus hij wordt niet bezorgd",
   "chat.info.about": "Over",
   "chat.info.group_desc":
     "Een privégroep. Alleen de leden kunnen hem lezen, via Bluetooth of internet.",
@@ -1274,11 +1262,11 @@ export const strings: Strings = {
   "wallet.send.building": "Bezig met maken…",
   "wallet.send.build": "Token maken",
   "wallet.send.inexact_body":
-    "Je munten kunnen offline niet precies {amount} {unit} maken. Het kleinste token dat je kunt maken is {spend} {unit}, en offline bestaat er geen wisselgeld: de extra {extra} {unit} gaat naar de ontvanger.\n\nVerversen bij de mint terwijl je online bent zou je munten opsplitsen in coupures die precies uitkomen.",
+    "Je munten kunnen offline niet precies {amount} {unit} maken. Het kleinste token dat je kunt maken is {spend} {unit}, en offline bestaat er geen wisselgeld: de extra {extra} {unit} gaat naar de ontvanger.",
   "wallet.send.send_amount": "{amount} sturen",
   "wallet.send.sent_to": "{amount} {unit} naar {name} gestuurd",
   "wallet.send.sent_to_body":
-    "{route} Je kunt het terugnemen onder Activiteit tot je bevestigt dat ze het hebben, of tot de mint ons vertelt dat het token is ingewisseld.",
+    "{route} Je kunt het terugnemen onder Activiteit tot je bevestigt dat ze het hebben, of tot de mint meldt dat het token is ingewisseld.",
   "wallet.send.copy_token": "Token kopiëren",
   "wallet.send.share_token": "Token delen",
   "wallet.send.open_in_wallet": "Dit token in een andere portemonnee openen",
@@ -1609,7 +1597,7 @@ export const strings: Strings = {
     "De meshdienst draait niet, dus er is geen manier om het token af te geven. Er is niets afgeschreven.",
   "wallet.xfer.could_not_send": "Sturen lukte niet",
   "wallet.xfer.inexact_body":
-    "Je munten kunnen offline niet precies {amount} {unit} maken. Het kleinste token dat je kunt maken is {spend} {unit}, en de extra {extra} {unit} gaat naar hen zonder dat je het terug kunt halen.\n\nVerversen bij de mint terwijl je online bent splitst je munten op in coupures die precies uitkomen.",
+    "Je munten kunnen offline niet precies {amount} {unit} maken. Het kleinste token dat je kunt maken is {spend} {unit}, en de extra {extra} {unit} gaat naar hen zonder dat je het terug kunt halen.",
   "wallet.xfer.send_amount": "{amount} sturen",
   "wallet.xfer.mesh_offline": "Mesh offline",
 
@@ -1991,74 +1979,16 @@ export const strings: Strings = {
   "settings.section.network": "Netwerk en relays",
   "settings.section.network_desc":
     "Terugval op internet, Nostr-relays, bitchat-compatibiliteit",
+  "settings.section.storage": "Opslag en gegevens",
+  "settings.section.storage_desc": "Gebruik en cache",
   "settings.section.permissions": "Rechten",
   "settings.section.permissions_desc":
     "Bluetooth, locatie, meldingen, camera, microfoon",
-  "settings.section.storage": "Opslag en gegevens",
   "settings.section.diagnostics": "Diagnostiek",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "Transporten",
-  "settings.group.internet": "Internet",
-  "settings.group.nearby": "In de buurt",
-  "settings.group.sync": "Synchronisatie",
-  "settings.group.messages": "Berichten",
-  "settings.group.local": "Lokaal",
-  "settings.group.media": "Media",
-  "settings.group.reset": "Resetten",
-  "settings.group.always_on": "Altijd aan",
-  "settings.group.notifications": "Meldingen",
-  "settings.group.lock": "App-vergrendeling",
-  "settings.group.blocked": "Geblokkeerd",
-  "settings.group.theme": "Thema",
-  "settings.group.font": "Lettertype",
-  "settings.group.language": "Taal",
   "settings.section.diagnostics_desc":
     "Verbindingsstatus en toestellen in de buurt",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "Bluetooth-verbindingen",
-  "settings.diag.ble_links_desc":
-    "Toestellen waarmee deze telefoon rechtstreeks verbonden is",
-  "settings.diag.lan": "Lokaal netwerk",
-  "settings.diag.lan_desc": "Telefoons op hetzelfde Wi-Fi-netwerk",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "Van telefoon naar telefoon zonder router",
-  "settings.diag.wifi_active": "Actief",
-  "settings.diag.wifi_unsupported": "Niet ondersteund op dit toestel",
-  "settings.diag.wifi_permission": "Geblokkeerd door een recht",
-  "settings.diag.wifi_unavailable": "Op dit moment niet beschikbaar",
-  "settings.diag.wifi_unpaired": "Niets gekoppeld",
-  "settings.diag.wifi_unknown": "Wachten op de radio",
-  "settings.diag.relays": "Nostr-relays",
-  "settings.diag.relays_desc":
-    "Gebruikt voor locatiekanalen en bereik via internet",
-  "settings.diag.connected": "Verbonden",
-  "settings.diag.disconnected": "Niet verbonden",
-  "settings.diag.peer_direct": "Directe verbinding",
-  "settings.diag.peer_relayed": "Gehoord via een ander toestel",
-  "settings.diag.peer_relay_direct": "Relayknooppunt · Directe verbinding",
-  "settings.diag.peer_relay_relayed":
-    "Relayknooppunt · Gehoord via een ander toestel",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "Geen signaalmeting",
-  "settings.diag.no_peers": "Niemand binnen bereik",
-  "settings.diag.gcs_size": "Filtergrootte",
-  "settings.diag.gcs_size_desc":
-    "Het grootste synchronisatiefilter dat de lucht in ging",
-  "settings.diag.fpr": "Percentage valse positieven",
-  "settings.diag.fpr_desc":
-    "Hoe vaak het filter een pakket claimt dat wij niet hebben",
-  "settings.diag.footnote":
-    "Hier valt niets te veranderen. Deze waarden liggen vast zodat Airhop compatibel blijft met bitchat.",
-  "settings.diag.share": "Diagnose delen",
-  "settings.diag.share_desc":
-    "Verbindings- en instellingsdetails voor een bugrapport. Berichten, namen en sleutels worden uitgesloten.",
-  "settings.diag.share_fallback":
-    "Delen kon niet worden geopend. Rapport in plaats daarvan gekopieerd.",
-  "settings.section.storage_desc": "Gebruik en cache",
   "settings.section.appearance": "Weergave",
-  "settings.section.appearance_desc": "Thema, lettertype en taal",
+  "settings.section.appearance_desc": "Thema en taal",
   "settings.section.help": "Hulp en feedback",
   "settings.section.help_desc":
     "Neem contact op, meld een fout of lees de veelgestelde vragen",
@@ -2066,6 +1996,22 @@ export const strings: Strings = {
   "settings.section.support_desc": "Help de ontwikkeling op gang te houden",
   "settings.section.about": "Over",
   "settings.section.about_desc": "Versie, wijzigingslog en broncode",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "Berichten",
+  "settings.group.media": "Media",
+  "settings.group.reset": "Resetten",
+  "settings.group.always_on": "Altijd aan",
+  "settings.group.lock": "App-vergrendeling",
+  "settings.group.notifications": "Meldingen",
+  "settings.group.blocked": "Geblokkeerd",
+  "settings.group.internet": "Internet",
+  "settings.group.local": "Lokaal",
+  "settings.group.transports": "Transporten",
+  "settings.group.nearby": "In de buurt",
+  "settings.group.sync": "Synchronisatie",
+  "settings.group.theme": "Thema",
+  "settings.group.language": "Taal",
 
   // ---- Settings: general ----
   "settings.general.undo": "Verzenden ongedaan maken",
@@ -2268,7 +2214,7 @@ export const strings: Strings = {
     "Als je de microfoon ingedrukt houdt, gaat je stem terwijl je praat naar iedereen binnen Bluetooth-bereik, en die van hen komt uit jouw telefoon. Als je loslaat, wordt hetzelfde geluid ook als spraakbericht verstuurd.",
   "settings.conn.live_voice_off_title": "Live spraak uitzetten?",
   "settings.conn.live_voice_off_body":
-    "De microfoon ingedrukt houden neemt dan een spraakbericht op. Het gaat weg als je loslaat, en niemand hoort het tot ze het afspelen.",
+    "Je kunt niet meer live praten, en live spraak van anderen wordt niet afgespeeld. Die komt toch aan als spraakbericht.",
   "settings.conn.live_video": "Livevideo",
   "settings.conn.live_video_desc":
     "Stream je camera naar mensen in de buurt en kijk naar die van hen",
@@ -2284,7 +2230,7 @@ export const strings: Strings = {
     "Laat Nostr-verkeer via Tor lopen voor extra privacy",
   "settings.conn.tor_on_title": "Nostr-verkeer via Tor laten lopen?",
   "settings.conn.tor_on_body":
-    "Relays zien je IP-adres niet meer. Verbinden duurt langer en berichten komen trager aan. Bluetooth verandert niet.",
+    "Nostr-relays zien je IP-adres niet meer. Verbinden duurt langer en berichten komen trager aan. Bluetooth verandert niet.",
   "settings.conn.tor_off_title": "Routeren via Tor uitzetten?",
   "settings.conn.tor_off_body":
     "Nostr-verkeer gaat weer over je gewone verbinding, dus relays zien je IP-adres weer. Bluetooth verandert hoe dan ook niet.",
@@ -2338,7 +2284,7 @@ export const strings: Strings = {
     "Je openbare #bluetooth-berichten worden via internet in je buurt gepubliceerd, zodat mensen buiten Bluetooth-bereik ze kunnen lezen. Je telefoon brengt met jouw data ook gekoppelde berichten over voor telefoons in de buurt. Privéberichten gaan nooit over de brug, en “alleen dichtbij” houdt een los bericht lokaal.",
   "settings.conn.bridge_off_title": "Meshbrug uitzetten?",
   "settings.conn.bridge_off_body":
-    "Je openbare #bluetooth-berichten blijven weer binnen Bluetooth-bereik, en je telefoon brengt geen gekoppelde berichten meer over voor anderen. Berichten die een brug in de buurt via Bluetooth brengt, verschijnen hier nog steeds.",
+    "Je openbare #bluetooth-berichten blijven weer binnen Bluetooth-bereik, en je telefoon brengt geen gekoppelde berichten meer over voor anderen.",
   "settings.conn.bridge_needs_location": "De meshbrug heeft locatie nodig",
   "settings.conn.bridge_needs_location_desc":
     "Hij vindt je buurt aan de hand van een locatiemeting. Geef locatietoestemming om te gaan koppelen.",
@@ -2349,6 +2295,23 @@ export const strings: Strings = {
     "Tor, de brug en de gateway gebruiken allemaal internet. Zet terugval op internet aan onder Netwerk om ze te gebruiken.",
   "settings.conn.turn_on": "Aanzetten",
   "settings.conn.turn_off": "Uitzetten",
+
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "Meshverkeer",
+  "settings.storage.storage_usage": "Opslaggebruik",
+  "settings.storage.storage_usage_desc":
+    "Berichten, ecash en bijlagen in de cache",
+  "settings.storage.session_usage":
+    "Deze sessie · {sent} verstuurd, {received} ontvangen",
+  "settings.storage.cache": "Cache",
+  "settings.storage.cache_desc": "{size} aan bijlagen",
+  "settings.storage.clear_cache": "Bijlagecache leegmaken",
+  "settings.storage.clear": "Leegmaken",
+  "settings.storage.clear_title": "Media in de cache leegmaken?",
+  "settings.storage.clear_body":
+    "Foto’s, video’s, spraakberichten en bestanden worden van dit toestel gehaald, zowel verstuurd als ontvangen. Ze zijn niet opnieuw te downloaden: hun ballonnen zeggen dat, en je kunt de afzender vragen ze opnieuw te sturen. Berichten en portemonnee blijven ongemoeid.",
+  "settings.storage.cleared": "Cache leeggemaakt",
+  "settings.storage.freed": "{size} vrijgemaakt.",
 
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "Bluetooth",
@@ -2374,31 +2337,53 @@ export const strings: Strings = {
     "Systeeminstellingen openen om dit recht te wijzigen",
   "settings.permissions.system": "Systeem",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "Meshverkeer",
-  "settings.storage.storage_usage": "Opslaggebruik",
-  "settings.storage.storage_usage_desc":
-    "Berichten, ecash en bijlagen in de cache",
-  "settings.storage.session_usage":
-    "Deze sessie · {sent} verstuurd, {received} ontvangen",
-  "settings.storage.cache": "Cache",
-  "settings.storage.cache_desc": "{size} aan bijlagen",
-  "settings.storage.clear_cache": "Bijlagecache leegmaken",
-  "settings.storage.clear": "Leegmaken",
-  "settings.storage.clear_title": "Media in de cache leegmaken?",
-  "settings.storage.clear_body":
-    "Foto’s, video’s, spraakberichten en bestanden worden van dit toestel gehaald, zowel verstuurd als ontvangen. Ze zijn niet opnieuw te downloaden: hun ballonnen zeggen dat, en je kunt de afzender vragen ze opnieuw te sturen. Berichten en portemonnee blijven ongemoeid.",
-  "settings.storage.cleared": "Cache leeggemaakt",
-  "settings.storage.freed": "{size} vrijgemaakt.",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "Bluetooth-verbindingen",
+  "settings.diag.ble_links_desc":
+    "Toestellen waarmee deze telefoon rechtstreeks verbonden is",
+  "settings.diag.lan": "Lokaal netwerk",
+  "settings.diag.lan_desc": "Telefoons op hetzelfde Wi-Fi-netwerk",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "Van telefoon naar telefoon zonder router",
+  "settings.diag.wifi_active": "Actief",
+  "settings.diag.wifi_unsupported": "Niet ondersteund op dit toestel",
+  "settings.diag.wifi_permission": "Geblokkeerd door een recht",
+  "settings.diag.wifi_unavailable": "Op dit moment niet beschikbaar",
+  "settings.diag.wifi_unpaired": "Niets gekoppeld",
+  "settings.diag.wifi_unknown": "Wachten op de radio",
+  "settings.diag.relays": "Nostr-relays",
+  "settings.diag.relays_desc":
+    "Gebruikt voor locatiekanalen en bereik via internet",
+  "settings.diag.connected": "Verbonden",
+  "settings.diag.disconnected": "Niet verbonden",
+  "settings.diag.peer_direct": "Directe verbinding",
+  "settings.diag.peer_relayed": "Gehoord via een ander toestel",
+  "settings.diag.peer_relay_direct": "Relayknooppunt · Directe verbinding",
+  "settings.diag.peer_relay_relayed":
+    "Relayknooppunt · Gehoord via een ander toestel",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "Geen signaalmeting",
+  "settings.diag.no_peers": "Niemand binnen bereik",
+  "settings.diag.gcs_size": "Filtergrootte",
+  "settings.diag.gcs_size_desc":
+    "Het grootste synchronisatiefilter dat de lucht in ging",
+  "settings.diag.fpr": "Percentage valse positieven",
+  "settings.diag.fpr_desc":
+    "Hoe vaak het filter een pakket claimt dat wij niet hebben",
+  "settings.diag.footnote":
+    "Hier valt niets te veranderen. Deze waarden liggen vast zodat Airhop compatibel blijft met bitchat.",
+  "settings.diag.share": "Diagnose delen",
+  "settings.diag.share_desc":
+    "Verbindings- en instellingsdetails voor een bugrapport. Berichten, namen en sleutels worden uitgesloten.",
+  "settings.diag.share_fallback":
+    "Delen kon niet worden geopend. Rapport in plaats daarvan gekopieerd.",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "Weergave op {value} zetten",
-  "settings.font.set_a11y": "Vaste-breedtelettertype op {value} zetten",
-  "settings.font.system": "Systeem",
-  "settings.font.system_desc":
-    "Gebruikt het standaard vaste-breedtelettertype van je toestel",
-  "settings.font.jetbrains": "JetBrains Mono",
-  "settings.font.jetbrains_desc": "Modern en makkelijk te lezen",
+  "settings.theme.light": "Licht",
+  "settings.theme.light_desc": "Altijd het lichte palet gebruiken",
+  "settings.theme.dark": "Donker",
+  "settings.theme.dark_desc": "Altijd het donkere palet gebruiken",
   "settings.language.en": "Engels",
   "settings.language.am": "Amhaars",
   "settings.language.ar": "Arabisch",
@@ -2447,10 +2432,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "Open Airhop opnieuw om het af te maken",
   "settings.language.rtl_body":
     "Overschakelen naar {value} verandert de leesrichting, en Airhop kan de richting alleen bij het starten veranderen. Sluit de app en open hem opnieuw om de overstap af te maken. Er gaat niets verloren, en tot die tijd blijft je mesh verbonden.",
-  "settings.theme.light": "Licht",
-  "settings.theme.light_desc": "Altijd het lichte palet gebruiken",
-  "settings.theme.dark": "Donker",
-  "settings.theme.dark_desc": "Altijd het donkere palet gebruiken",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "Online",
@@ -2604,29 +2585,11 @@ export const strings: Strings = {
   "settings.about.licenses_desc": "Opensourcepakketten van derden",
   "settings.about.licenses_a11y": "Licenties van derden bekijken",
   "settings.version.codename": "Codenaam",
-  "settings.version.checking": "Bezig met controleren",
   "settings.version.check": "Op updates controleren",
-  "settings.version.checking_title": "Op updates aan het controleren",
-  "settings.version.up_to_date": "Je hebt de nieuwste versie.",
-  "settings.version.release_notes": "Release-opmerkingen bekijken",
   "settings.version.credit": "Gemaakt met {heart} door {author}",
   "settings.version.heart_a11y": "liefde",
   "settings.version.number": "Versie {version}",
-  "settings.version.update_to": "Bijwerken naar {version}",
-  "settings.version.update_to_a11y": "Bijwerken naar versie {version}",
   "settings.version.released_under": "Uitgebracht onder {license}",
-  "settings.version.notes_a11y":
-    "Release-opmerkingen van versie {version} bekijken",
-  "settings.version.tor_paused":
-    "De updatecontrole staat stil zolang Tor aanstaat, zodat je IP niet uitlekt. Bekijk de releasepagina in een browser.",
-  "settings.version.internet_off":
-    "Updates staan stil zolang internet uit staat. Zet {setting} aan in Instellingen.",
-  "settings.version.check_failed":
-    "Er kon niet op updates worden gecontroleerd. Controleer je verbinding en probeer het opnieuw.",
-  "settings.version.downloading": "Downloaden {percent}%",
-  "settings.version.install": "Installeren",
-  "settings.version.download_failed":
-    "Downloaden mislukt. Controleer je verbinding en probeer het opnieuw.",
 
   // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.too_large":
@@ -2712,6 +2675,16 @@ export const plurals: Plurals = {
     other: "{count} dagen geleden",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    one: "{label}, {count} ongelezen",
+    other: "{label}, {count} ongelezen",
+  },
+  "a11y.new_count": {
+    one: "{label}, {count} nieuw",
+    other: "{label}, {count} nieuw",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     one: "Nog {count} tonen",
@@ -2723,53 +2696,34 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    one: "{label}, {count} ongelezen",
-    other: "{label}, {count} ongelezen",
-  },
-  "a11y.new_count": {
-    one: "{label}, {count} nieuw",
-    other: "{label}, {count} nieuw",
-  },
   "chat.a11y.unread": {
     one: "{count} ongelezen",
     other: "{count} ongelezen",
   },
-  "chat.thread.length_left": {
-    one: "{count} over",
-    other: "{count} over",
+  "chat.presence.active": {
+    one: "{count} actief",
+    other: "{count} actief",
   },
-  "settings.general.retention_days": {
-    one: "{count} dag",
-    other: "{count} dagen",
+  "chat.presence.nearby": {
+    one: "{count} in de buurt",
+    other: "{count} in de buurt",
   },
-  "chat.info.group_reach": {
-    one: "{reachable} van {count} lid bereikbaar",
-    other: "{reachable} van {count} leden bereikbaar",
+  "chat.presence.members": {
+    one: "{count} lid",
+    other: "{count} leden",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     one: "Privégroep  ·  {count} lid",
     other: "Privégroep  ·  {count} leden",
   },
-  "chat.select.count": {
-    one: "{count} geselecteerd",
-    other: "{count} geselecteerd",
-  },
-  "chat.select.forward": {
-    one: "{count} bericht doorsturen",
-    other: "{count} berichten doorsturen",
-  },
-  "chat.forward.too_many_public": {
-    one: "Een openbare ruimte toont maar {count} bericht achter elkaar van één persoon, dus de rest zou verloren gaan. Stuur er minder tegelijk door.",
-    other:
-      "Een openbare ruimte toont maar {count} berichten achter elkaar van één persoon, dus de rest zou verloren gaan. Stuur er minder tegelijk door.",
-  },
-  "chat.voice.live_speaking_count": {
-    one: "{count} aan het woord",
-    other: "{count} aan het woord",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    one: "{count} over",
+    other: "{count} over",
+  },
   "chat.thread.queued_more": {
     one: "Nog {count} in de wachtrij",
     other: "Nog {count} in de wachtrij",
@@ -2794,10 +2748,34 @@ export const plurals: Plurals = {
     one: "{count} nieuwe dringende mededeling · open Mededelingen",
     other: "{count} nieuwe dringende mededelingen · open Mededelingen",
   },
+  "chat.select.count": {
+    one: "{count} geselecteerd",
+    other: "{count} geselecteerd",
+  },
+  "chat.select.forward": {
+    one: "{count} bericht doorsturen",
+    other: "{count} berichten doorsturen",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    one: "{reachable} van {count} lid bereikbaar",
+    other: "{reachable} van {count} leden bereikbaar",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    one: "{count} aan het woord",
+    other: "{count} aan het woord",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     one: "{count} toevoegen",
     other: "{count} toevoegen",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     one: "vervaagt over {count} uur",
     other: "vervaagt over {count} uur",
@@ -2818,38 +2796,46 @@ export const plurals: Plurals = {
     other: "Alle {count} meldingen leegmaken",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    one: "Een openbare ruimte toont maar {count} bericht achter elkaar van één persoon, dus de rest zou verloren gaan. Stuur er minder tegelijk door.",
+    other:
+      "Een openbare ruimte toont maar {count} berichten achter elkaar van één persoon, dus de rest zou verloren gaan. Stuur er minder tegelijk door.",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    one: "Meshbrug aan · {count} persoon aan de overkant van de brug",
+    other: "Meshbrug aan · {count} mensen aan de overkant van de brug",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     one: "{count} peer binnen bereik",
     other: "{count} peers binnen bereik",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     one: "{count} hop verderop",
     other: "{count} hops verderop",
   },
-  "chat.presence.active": {
-    one: "{count} actief",
-    other: "{count} actief",
-  },
-  "chat.presence.nearby": {
-    one: "{count} in de buurt",
-    other: "{count} in de buurt",
-  },
-  "chat.presence.members": {
-    one: "{count} lid",
-    other: "{count} leden",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    one: "Meshbrug aan · {count} persoon aan de overkant van de brug",
-    other: "Meshbrug aan · {count} mensen aan de overkant van de brug",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    one: "De kosten zijn voor het laatst {count} dag geleden gecontroleerd. Als deze mint ze sindsdien heeft verhoogd, kan de verzending iets meer kosten.",
+    other:
+      "De kosten zijn voor het laatst {count} dagen geleden gecontroleerd. Als deze mint ze sindsdien heeft verhoogd, kan de verzending iets meer kosten.",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     one: "Saldo verdeeld over {count} mint. Verplaats het naar één.",
     other: "Saldo verdeeld over {count} mints. Verplaats het naar één.",
+  },
+  "wallet.mint.unconfirmed_count": {
+    one: "{count} onbevestigd",
+    other: "{count} onbevestigd",
   },
   "wallet.mint.remove_pending": {
     one: "{count} betaling bij {mint} is nog niet afgerond. Als je de mint verwijdert, wordt die opgegeven, met alles wat die nog zou terugbrengen.",
@@ -2881,6 +2867,10 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    one: "{count} munt was al besteed en is verwijderd.",
+    other: "{count} munten waren al besteed en zijn verwijderd.",
+  },
   "wallet.activity.show_more": {
     one: "Nog {count} tonen",
     other: "Nog {count} tonen",
@@ -2889,29 +2879,18 @@ export const plurals: Plurals = {
     one: "Nog {count} betaling tonen",
     other: "Nog {count} betalingen tonen",
   },
-  "wallet.mint.unconfirmed_count": {
-    one: "{count} onbevestigd",
-    other: "{count} onbevestigd",
-  },
-  "wallet.send.stale_fee_note": {
-    one: "De kosten zijn voor het laatst {count} dag geleden gecontroleerd. Als deze mint ze sindsdien heeft verhoogd, kan de verzending iets meer kosten.",
-    other:
-      "De kosten zijn voor het laatst {count} dagen geleden gecontroleerd. Als deze mint ze sindsdien heeft verhoogd, kan de verzending iets meer kosten.",
-  },
-  "wallet.spent_removed_detail": {
-    one: "{count} munt was al besteed en is verwijderd.",
-    other: "{count} munten waren al besteed en zijn verwijderd.",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    one: "{count} radioverbinding open",
-    other: "{count} radioverbindingen open",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     one: "{count} seconde",
     other: "{count} seconden",
   },
+  "settings.general.retention_days": {
+    one: "{count} dag",
+    other: "{count} dagen",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     one: "{count} van {max} toegevoegd",
     other: "{count} van {max} toegevoegd",
@@ -2922,7 +2901,13 @@ export const plurals: Plurals = {
       "Je kunt {count} relays toevoegen. Haal er een weg om er nog een toe te voegen.",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    one: "{count} radioverbinding open",
+    other: "{count} radioverbindingen open",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     one: "{count} overdracht",
     other: "{count} overdrachten",

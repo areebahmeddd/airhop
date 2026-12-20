@@ -9,7 +9,6 @@ dist/
 build/
 
 # Project-specific Artifacts
-bitchat/
 cli/
 firmware/
 landing/

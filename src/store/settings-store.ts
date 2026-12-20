@@ -16,9 +16,6 @@ import { zustandStorage } from "./mmkv";
 // there is never a row that means "no, really, the other one".
 export type ThemePreference = "light" | "dark" | "system";
 export type UploadQuality = "low" | "medium" | "high";
-// The typeface for the app's monospace text (keys, IDs, geohashes, amounts):
-// the device's built-in monospace, or a bundled coding font.
-export type MonoFont = "system" | "jetbrains";
 
 // expo-image-picker's `quality` option (0-1 JPEG compression factor).
 export const UPLOAD_QUALITY_VALUES: Record<UploadQuality, number> = {
@@ -72,8 +69,6 @@ interface SettingsState {
   // and so does the panic wipe (it resets after clearing storage), since the
   // native RTL flag it describes survives both.
   frameLanguage: LanguageCode | null;
-  // Monospace typeface for keys, IDs, geohashes, and amounts.
-  monoFont: MonoFont;
   // Seconds to hold a sent message for undo. Zero sends immediately.
   undoSendSeconds: number;
   autoDownloadMedia: boolean;
@@ -99,7 +94,7 @@ interface SettingsState {
   backgroundMeshEnabled: boolean;
   // Android only: start the mesh automatically after boot.
   autoStartOnBoot: boolean;
-  // Whether to run the mesh over the current WiFi network.
+  // Whether to run the mesh over the current Wi-Fi network.
   lanTransportEnabled: boolean;
   // Whether to run the Wi-Fi Aware fast path. On by default; the switch exists
   // for phones whose Wi-Fi chip resets when a data path is opened.
@@ -143,7 +138,6 @@ interface SettingsState {
   setTheme: (theme: ThemePreference) => void;
   setLanguage: (language: LanguagePreference) => void;
   setFrameLanguage: (code: LanguageCode) => void;
-  setMonoFont: (font: MonoFont) => void;
   setUndoSendSeconds: (seconds: number) => void;
   setAutoDownloadMedia: (enabled: boolean) => void;
   setUploadQuality: (quality: UploadQuality) => void;
@@ -188,7 +182,6 @@ const DEFAULTS = {
   // follows the device's language, since React Native allows right to left
   // by default, which is why i18n startup tries the device language first.
   frameLanguage: null as LanguageCode | null,
-  monoFont: "system",
   undoSendSeconds: 2,
   autoDownloadMedia: true,
   uploadQuality: "high",
@@ -248,9 +241,6 @@ export const useSettingsStore = create<SettingsState>()(
       },
       setFrameLanguage(code) {
         set({ frameLanguage: code });
-      },
-      setMonoFont(font) {
-        set({ monoFont: font });
       },
       setUndoSendSeconds(seconds) {
         set({ undoSendSeconds: seconds });

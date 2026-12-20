@@ -31,11 +31,13 @@ import { utf8ByteLength } from "@utils/utf8-budget";
 import { getMeshService, type MeshService } from "./mesh-service";
 import {
   addMint,
+  exactSendQuote,
   failNutzapDelivery,
   failSend,
   findNutzapTarget,
   hostOf,
   lockProofsForNutzap,
+  mintNetworkBlock,
   prepareSend,
   publishLockedNutzap,
   quoteSend,
@@ -45,6 +47,7 @@ import {
   WalletError,
   type NutzapTarget,
   type ReceiveResult,
+  type SendQuote,
 } from "./wallet-service";
 
 // How long a payment to someone in range waits for their session proof, which
@@ -372,27 +375,36 @@ async function payAsToken(params: {
   // The inexact warning is asked regardless: overpaying is a separate question.
   confirmed: boolean;
 }): Promise<PayResult | null> {
-  const quote = await quoteSend({ amount: params.amount, unit: params.unit });
+  const priced = await quoteSend({ amount: params.amount, unit: params.unit });
   // A stale fee schedule, and ecash the mint never confirmed, are noted in
-  // whichever confirmation this quote gets.
-  const staleDays = staleFeeDays(quote.pricedFromCacheAgeMs);
-  const confirmNote =
-    (staleDays === null
-      ? ""
-      : `\n\n${tPlural("wallet.send.stale_fee_note", staleDays)}`) +
-    (quote.unverified ? `\n\n${t("wallet.send.unverified_note")}` : "");
+  // whichever confirmation a quote gets.
+  const noteFor = (q: SendQuote): string => {
+    const staleDays = staleFeeDays(q.pricedFromCacheAgeMs);
+    return (
+      (staleDays === null
+        ? ""
+        : `\n\n${tPlural("wallet.send.stale_fee_note", staleDays)}`) +
+      (q.unverified ? `\n\n${t("wallet.send.unverified_note")}` : "")
+    );
+  };
   // A confirm already given was the nutzap's, which carried no note, so a
-  // noted one asks again about the token that actually goes.
-  if (quote.exact && (!params.confirmed || confirmNote !== "")) {
+  // noted one asks again about the token that actually goes. Asked before an
+  // inexact amount is swapped, so a payment declined here never reaches the
+  // mint; with no mint to swap at, the overpay warning below is the confirm.
+  const swappable = priced.exact || mintNetworkBlock() === null;
+  let asked = false;
+  if (swappable && (!params.confirmed || noteFor(priced) !== "")) {
     const confirmed = await confirmPayment(
       params.amount,
       params.unit,
       params.name,
       false,
-      confirmNote,
+      noteFor(priced),
     );
     if (!confirmed) return null;
+    asked = true;
   }
+  const quote = await exactSendQuote(priced);
   if (!quote.exact) {
     // Before reserving: an inexact send overpays irreversibly once redeemed.
     const confirmed = await confirmAlert(
@@ -401,7 +413,7 @@ async function payAsToken(params: {
         ...amountParts(params.amount, params.unit),
         spend: amountParts(quote.spend, params.unit).amount,
         extra: amountParts(quote.spend - params.amount, params.unit).amount,
-      }) + confirmNote,
+      }) + (asked ? "" : noteFor(quote)),
       t("wallet.xfer.send_amount", {
         amount: amountParts(quote.spend, params.unit).amount,
       }),
@@ -411,6 +423,7 @@ async function payAsToken(params: {
 
   const prepared = await prepareSend({
     amount: params.amount,
+    mintUrl: quote.mintUrl,
     unit: params.unit,
     memo: params.memo,
     counterparty: params.peerID,
@@ -543,8 +556,8 @@ export interface DeliverableToken {
 
 // The token as this peer is sent it. A bitchat phone takes one only inside a
 // single private message, which DLEQ proofs usually overrun, so it gets the
-// coins without them, as bitchat sends its own. An Airhop phone keeps
-// them, to check the token offline, and the ratchet carries the length.
+// coins without them. An Airhop phone keeps them, to check the token offline,
+// and the ratchet carries the length.
 function tokenForPeer(peerID: string, prepared: DeliverableToken): string {
   if (prepared.compactToken === undefined) return prepared.token;
   const airhop =

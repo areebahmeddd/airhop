@@ -138,7 +138,7 @@ describe("parseNutzapInfo", () => {
     expect(info).toBeNull();
   });
 
-  it("ignores non-http mint tags and non-ws relay tags", () => {
+  it("ignores non-http mint tags, and relay tags that are not wss to a public host", () => {
     const info = parseNutzapInfo(
       event({
         kind: KIND_NUTZAP_INFO,
@@ -146,6 +146,8 @@ describe("parseNutzapInfo", () => {
           ["mint", "javascript:alert(1)"],
           ["mint", MINT],
           ["relay", "http://not-a-relay"],
+          ["relay", "ws://relay.example"],
+          ["relay", "wss://192.168.1.1"],
           ["pubkey", P2PK],
         ],
       }),

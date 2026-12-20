@@ -226,6 +226,8 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "Hialana amin'ny {name}? Tsy handray ny hafatrany intsony ianao, ary hesorina amin'ity fitaovana ity ny tantarany.",
   "chat.channels.more_options": "Safidy fanampiny ho an'ny {name}",
+  "chat.channels.row_hint":
+    "Tsindrio indroa ary hazony raha te hahita safidy fanampiny",
   "chat.channels.teleported_tag": "{level}  ·  avy lavitra",
 
   // ---- Chats: direct message list ----
@@ -239,9 +241,6 @@ export const strings: Strings = {
   "chat.dm.in_range": "ao anatin'ny fetra",
   "chat.dm.row_hint":
     "Tsindrio indroa ary hazony raha te hahita safidy fanampiny",
-  "chat.channels.row_hint":
-    "Tsindrio indroa ary hazony raha te hahita safidy fanampiny",
-  "chat.draft_preview": "Volavola: {draft}",
   "chat.dm.none": "Tsy misy hafatra mivantana",
   "chat.dm.none_desc":
     "Mandehana any amin'ny takelaka Harato ary tsindrio teboka iray mba hanomboka hafatra mivantana voafono.",
@@ -249,8 +248,6 @@ export const strings: Strings = {
   "chat.group.info": "Mombamomba ny vondrona",
   "chat.dm.pin": "Apetaho ny resaka",
   "chat.dm.unpin": "Esory ny fametahana",
-  "chat.pin_limit": "Resaka {max} farafahabetsany no azo apetaka",
-  "chat.pin_limit_body": "Esory ny iray mba hisy toerana.",
   "chat.dm.mute": "Ampanginy ny resaka",
   "chat.dm.unmute": "Avereno ny feon'ny resaka",
   "chat.dm.clear_body":
@@ -273,6 +270,7 @@ export const strings: Strings = {
   "chat.more": "Bebe kokoa",
   "chat.no_messages": "Mbola tsy misy hafatra",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "Volavola: {draft}",
   "chat.presence.nearby_none": "Tsy misy olona akaiky",
   "chat.presence.active_none": "Tsy misy mavitrika",
   "chat.you": "Ianao",
@@ -280,6 +278,8 @@ export const strings: Strings = {
   "chat.a11y.group": "Vondrona {name}",
   "chat.a11y.muted": "nampanginina",
   "chat.a11y.pinned": "napetaka",
+  "chat.pin_limit": "Resaka {max} farafahabetsany no azo apetaka",
+  "chat.pin_limit_body": "Esory ny iray mba hisy toerana.",
 
   // ---- Chats: start something new ----
   "chat.new.title": "Manomboha zavatra vaovao",
@@ -529,7 +529,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "Mankany amin'ny hafatra farany",
   "chat.thread.nostr_key": "Lakile ho an'ny daholobe Nostr",
   "chat.thread.in_range": "Ao anatin'ny fetra",
-  "chat.voice.not_recorded": "Tsy voarakitra ilay naoty feo",
   "chat.thread.message": "Hafatra",
   "chat.thread.message_placeholder": "Hafatra…",
   "chat.thread.length_full": "Feno ny hafatra",
@@ -624,9 +623,16 @@ export const strings: Strings = {
   "chat.info.sending": "Alefa…",
   "chat.info.failed": "Tsy voalefa",
   "chat.info.courier": "Nentin'ny namana",
+  "chat.info.courier_desc":
+    "Natolotra ny harato mba hoentina araka izay azo atao",
   "chat.info.sent": "Nalefa",
   "chat.info.queued": "Miandry halefa",
+  "chat.info.queued_desc":
+    "Tehirizina eto amin'ity finday ity mandra-pisian'ny lalana mankany aminy",
   "chat.info.waiting": "Miandry…",
+  "chat.info.reclaimed": "Naverina",
+  "chat.info.reclaimed_desc":
+    "Naverinao tao amin'ny kitapom-bolanao ity fandoavam-bola ity, ka tsy ho tonga izy",
   "chat.action.info": "Mombamomba ny hafatra",
   "chat.action.save_photos": "Tehirizo ao amin'ny sary",
   "chat.action.save_copy": "Tehirizo dika mitovy",
@@ -670,49 +676,6 @@ export const strings: Strings = {
   "chat.attach.live_desc":
     "Alefaso mivantana amin'ny olona akaiky ny fakantsarinao",
   "chat.attach.title": "Ampiaraho",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "Nozaraina ny toerana",
-  "chat.location.received_summary": "Nizara ny toerany",
-  "chat.location.title": "Toerana",
-  "chat.location.away": "{distance} {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "Sokafy ao amin'ny Sarintany",
-  "chat.location.no_forward": "Tsy ampitaina ny toerana",
-  "chat.location.no_forward_body":
-    "Olona iray ihany no andefasana toerana. Zarao ny anao raha tianao ho azon'olon-kafa.",
-  "chat.location.no_fix":
-    "Avelao ny toerana mba hahitanao hoe lavitra hatraiza ity",
-  "chat.location.send_title": "Alefaso ny toeranao",
-  "chat.location.send_body":
-    "Teboka iray no ho hitan'i {name}: izay misy anao izao. Tsy mihavao tsy tapaka izy io.",
-  "chat.location.send": "Alefaso ny toerana",
-  "chat.location.finding": "Mitady ny toeranao…",
-  "chat.location.no_location": "Tsy azo ny toeranao",
-  "chat.location.no_location_body":
-    "Avelao ny fidirana amin'ny toerana ary hamarino fa mandeha ny serivisy toerana, avy eo andramo indray.",
-  "chat.location.not_delivered": "Tsy voalefa ny toeranao",
-  "chat.location.not_delivered_body":
-    "Mendrika halefa ny toerana rehefa mbola ankehitriny izy, ka tsy apetraka am-pilaharana ho amin'ny manaraka. Andramo indray rehefa tratra i {name}.",
-  "chat.location.direction.n": "avaratra",
-  "chat.location.direction.ne": "avaratra-atsinanana",
-  "chat.location.direction.e": "atsinanana",
-  "chat.location.direction.se": "atsimo-atsinanana",
-  "chat.location.direction.s": "atsimo",
-  "chat.location.direction.sw": "atsimo-andrefana",
-  "chat.location.direction.w": "andrefana",
-  "chat.location.direction.nw": "avaratra-andrefana",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "Nalefa ny antso",
-  "chat.ring.received_summary": "Niantso anao",
-  "chat.ring.alert.title": "Miantso i {sender}",
-  "chat.ring.alert.body": "Jereo ny hafatrao",
-  "chat.ring.alert.open": "Sokafy",
-  "chat.ring.alert.snooze": "Ahemoro 1 ora",
-  "chat.ring.sent_snoozed": "Nalefa ny antso · nahemotra",
-  "chat.ring.sent_too_soon": "Nalefa ny antso · aloha loatra",
-  "chat.ring.sent_not_allowed": "Nalefa ny antso · tsy azo atao",
   "chat.attach.send_anyway": "Alefaso ihany",
   "chat.attach.bitchat_unopenable": "Mety tsy ho voasokany ity",
   "chat.attach.bitchat_unopenable_body":
@@ -795,6 +758,49 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "Mahatratra ny olona amin'ny Internet ny fantsonan-toerana, ary amin'ny Bluetooth no andehanan'ny sary, ny rakitra ary ny naoty feo, ka tsy ho tonga mihitsy izy ireo.",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "Nozaraina ny toerana",
+  "chat.location.received_summary": "Nizara ny toerany",
+  "chat.location.title": "Toerana",
+  "chat.location.away": "{distance} {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "Sokafy ao amin'ny Sarintany",
+  "chat.location.no_forward": "Tsy ampitaina ny toerana",
+  "chat.location.no_forward_body":
+    "Olona iray ihany no andefasana toerana. Zarao ny anao raha tianao ho azon'olon-kafa.",
+  "chat.location.no_fix":
+    "Avelao ny toerana mba hahitanao hoe lavitra hatraiza ity",
+  "chat.location.send_title": "Alefaso ny toeranao",
+  "chat.location.send_body":
+    "Teboka iray no ho hitan'i {name}: izay misy anao izao. Tsy mihavao tsy tapaka izy io.",
+  "chat.location.send": "Alefaso ny toerana",
+  "chat.location.finding": "Mitady ny toeranao…",
+  "chat.location.no_location": "Tsy azo ny toeranao",
+  "chat.location.no_location_body":
+    "Avelao ny fidirana amin'ny toerana ary hamarino fa mandeha ny serivisy toerana, avy eo andramo indray.",
+  "chat.location.not_delivered": "Tsy voalefa ny toeranao",
+  "chat.location.not_delivered_body":
+    "Mendrika halefa ny toerana rehefa mbola ankehitriny izy, ka tsy apetraka am-pilaharana ho amin'ny manaraka. Andramo indray rehefa tratra i {name}.",
+  "chat.location.direction.n": "avaratra",
+  "chat.location.direction.ne": "avaratra-atsinanana",
+  "chat.location.direction.e": "atsinanana",
+  "chat.location.direction.se": "atsimo-atsinanana",
+  "chat.location.direction.s": "atsimo",
+  "chat.location.direction.sw": "atsimo-andrefana",
+  "chat.location.direction.w": "andrefana",
+  "chat.location.direction.nw": "avaratra-andrefana",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "Nalefa ny antso",
+  "chat.ring.received_summary": "Niantso anao",
+  "chat.ring.alert.title": "Miantso i {sender}",
+  "chat.ring.alert.body": "Jereo ny hafatrao",
+  "chat.ring.alert.open": "Sokafy",
+  "chat.ring.alert.snooze": "Ahemoro 1 ora",
+  "chat.ring.sent_snoozed": "Nalefa ny antso · nahemotra",
+  "chat.ring.sent_too_soon": "Nalefa ny antso · aloha loatra",
+  "chat.ring.sent_not_allowed": "Nalefa ny antso · tsy azo atao",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "Tsy misy naoty feo eto",
   "chat.voice.hold_live": "Hazony raha te hiteny mivantana",
@@ -808,6 +814,7 @@ export const strings: Strings = {
     "Tratra ny fetra roa minitra, alefaso mba handefa",
   "chat.voice.limit_sent": "Tratra ny fetra roa minitra, nalefa ny naoty",
   "chat.voice.stop_send": "Ajanony ny fandraketana ary alefaso",
+  "chat.voice.not_recorded": "Tsy voarakitra ilay naoty feo",
   "chat.video_note.hold": "Tazomy mba handraketana naoty video",
   "chat.video_note.a11y_toggle":
     "Tsindrio indroa mba hanombohana na hampitsaharana ny fandraketana.",
@@ -838,18 +845,6 @@ export const strings: Strings = {
   "chat.live_video.audience_dm": "I {name} ihany no afaka mijery.",
   "chat.live_video.nobody":
     "Tsy misy olona ao anatin'ny fahatratrarana hijery amin'izao.",
-  "chat.live_video.quality_low": "Ambany",
-  "chat.live_video.quality_medium": "Antonony",
-  "chat.live_video.quality_high": "Avo",
-  "chat.live_video.quality_low_hint":
-    "Mahatratra olona lavitra dingana maromaro amin'ny Bluetooth",
-  "chat.live_video.quality_medium_hint":
-    "Mazava kokoa, ho an'ny mpijery amin'ny Wi-Fi Aware na Wi-Fi iray ihany",
-  "chat.live_video.quality_high_hint":
-    "Mazava indrindra, ho an'ny mpijery amin'ny Wi-Fi Aware na Wi-Fi iray ihany",
-  "chat.live_video.quality_needs_wifi": "Mila Wi-Fi akaiky",
-  "chat.live_video.quality_bluetooth_note":
-    "Mila Wi-Fi akaiky ny Antonony sy Avo",
   "chat.live_video.signal_good": "Manaraka tsara",
   "chat.live_video.signal_weak": "Mihemotra",
   "chat.live_video.signal_poor":
@@ -896,13 +891,6 @@ export const strings: Strings = {
     "Efa ao amin'ny kitapom-bolanao avokoa ny zava-drehetra ao amin'ity tapakila ity, ka tsy nisy nampiana.",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc":
-    "Natolotra ny harato mba hoentina araka izay azo atao",
-  "chat.info.queued_desc":
-    "Tehirizina eto amin'ity finday ity mandra-pisian'ny lalana mankany aminy",
-  "chat.info.reclaimed": "Naverina",
-  "chat.info.reclaimed_desc":
-    "Naverinao tao amin'ny kitapom-bolanao ity fandoavam-bola ity, ka tsy ho tonga izy",
   "chat.info.about": "Mombamomba",
   "chat.info.group_desc":
     "Vondrona manokana. Ny mpikambana ao aminy ihany no mahavaky azy, na amin'ny Bluetooth na amin'ny aterineto.",
@@ -1302,7 +1290,7 @@ export const strings: Strings = {
   "wallet.send.building": "Amboarina…",
   "wallet.send.build": "Amboary ny tapakila",
   "wallet.send.inexact_body":
-    "Tsy mahavita {amount} {unit} tsy misy Internet ny vola madinikao. Ny tapakila kely indrindra azonao amboarina dia {spend} {unit}, ary tsy misy fanoloran-tsisa raha tsy misy Internet: ny {extra} {unit} fanampiny dia lasan'ny mpandray.\n\nNy fanavaozana any amin'ny mpamoaka rehefa misy Internet dia hizara ny vola madinikao ho sanda mahalasa ny marina.",
+    "Tsy mahavita {amount} {unit} tsy misy Internet ny vola madinikao. Ny tapakila kely indrindra azonao amboarina dia {spend} {unit}, ary tsy misy fanoloran-tsisa raha tsy misy Internet: ny {extra} {unit} fanampiny dia lasan'ny mpandray.",
   "wallet.send.send_amount": "Alefaso {amount}",
   "wallet.send.sent_to": "{amount} {unit} nalefa tany amin'i {name}",
   "wallet.send.sent_to_body":
@@ -1644,7 +1632,7 @@ export const strings: Strings = {
     "Tsy mandeha ny serivisin'ny harato, ka tsy misy fomba hanolorana ny tapakila. Tsy nisy nesorina.",
   "wallet.xfer.could_not_send": "Tsy voalefa",
   "wallet.xfer.inexact_body":
-    "Tsy mahavita {amount} {unit} tsy misy Internet ny vola madinikao. Ny tapakila kely indrindra azonao amboarina dia {spend} {unit}, ary lasany ny {extra} {unit} fanampiny tsy misy fomba hamerenana azy.\n\nNy fanavaozana any amin'ny mpamoaka rehefa misy Internet dia mizara ny vola madinikao ho sanda mahalasa ny marina.",
+    "Tsy mahavita {amount} {unit} tsy misy Internet ny vola madinikao. Ny tapakila kely indrindra azonao amboarina dia {spend} {unit}, ary lasany ny {extra} {unit} fanampiny tsy misy fomba hamerenana azy.",
   "wallet.xfer.send_amount": "Alefaso {amount}",
   "wallet.xfer.mesh_offline": "Tsy mandeha ny harato",
 
@@ -2030,74 +2018,16 @@ export const strings: Strings = {
   "settings.section.network": "Tambajotra sy mpanelanelana",
   "settings.section.network_desc":
     "Fialana amin'ny Internet, mpanelanelana Nostr, fifanarahana amin'ny bitchat",
+  "settings.section.storage": "Fitahirizana sy angona",
+  "settings.section.storage_desc": "Fampiasana sy tahiry vonjimaika",
   "settings.section.permissions": "Alalana",
   "settings.section.permissions_desc":
     "Bluetooth, toerana, fampandrenesana, fakan-tsary, mikrô",
-  "settings.section.storage": "Fitahirizana sy angona",
   "settings.section.diagnostics": "Fitiliana",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "Fitaterana",
-  "settings.group.internet": "Aterineto",
-  "settings.group.nearby": "Akaiky",
-  "settings.group.sync": "Fampifanarahana",
-  "settings.group.messages": "Hafatra",
-  "settings.group.local": "Eo an-toerana",
-  "settings.group.media": "Media",
-  "settings.group.reset": "Famerenana",
-  "settings.group.always_on": "Mandeha foana",
-  "settings.group.notifications": "Fampandrenesana",
-  "settings.group.lock": "Hidin'ny fampiharana",
-  "settings.group.blocked": "Voasakana",
-  "settings.group.theme": "Lohahevitra",
-  "settings.group.font": "Endri-tsoratra",
-  "settings.group.language": "Fiteny",
   "settings.section.diagnostics_desc":
     "Toe-javatry ny fifandraisana sy ny fitaovana akaiky",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "Rohy Bluetooth",
-  "settings.diag.ble_links_desc":
-    "Ny fitaovana ifandraisan'ity findy ity mivantana",
-  "settings.diag.lan": "Tambajotra an-toerana",
-  "settings.diag.lan_desc": "Findy ao amin'ny tambajotra Wi-Fi iray",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "Findy mankamin'ny findy tsy misy router",
-  "settings.diag.wifi_active": "Mandeha",
-  "settings.diag.wifi_unsupported": "Tsy raisina eto amin'ity fitaovana ity",
-  "settings.diag.wifi_permission": "Voasakan'ny alalana iray",
-  "settings.diag.wifi_unavailable": "Tsy misy izao",
-  "settings.diag.wifi_unpaired": "Tsy misy nampifanarahana",
-  "settings.diag.wifi_unknown": "Miandry ny radiô",
-  "settings.diag.relays": "Mpanelanelana Nostr",
-  "settings.diag.relays_desc":
-    "Ampiasaina ho an'ny fantsonan-toerana sy ny fahatratrarana amin'ny Internet",
-  "settings.diag.connected": "Mifandray",
-  "settings.diag.disconnected": "Tsy mifandray",
-  "settings.diag.peer_direct": "Rohy mivantana",
-  "settings.diag.peer_relayed": "Re tamin'ny alalan'ny fitaovana hafa",
-  "settings.diag.peer_relay_direct": "Teboka mpanelanelana · Rohy mivantana",
-  "settings.diag.peer_relay_relayed":
-    "Teboka mpanelanelana · Re tamin'ny alalan'ny fitaovana hafa",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "Tsy misy famakiana famantarana",
-  "settings.diag.no_peers": "Tsy misy olona ao anatin'ny fetra",
-  "settings.diag.gcs_size": "Haben'ny sivana",
-  "settings.diag.gcs_size_desc":
-    "Sivana fampifanarahana lehibe indrindra nalefa an-drivotra",
-  "settings.diag.fpr": "Tahan'ny fahadisoana diso",
-  "settings.diag.fpr_desc":
-    "Impiry ny sivana no milaza diso fa tsy manana fonosana isika",
-  "settings.diag.footnote":
-    "Tsy misy azo ovaina eto. Raikitra ireo sanda ireo mba hijanonan'ny Airhop hifanaraka amin'ny bitchat.",
-  "settings.diag.share": "Zarao ny diagnostika",
-  "settings.diag.share_desc":
-    "Antsipirihan'ny fifandraisana sy ny fandrindrana ho an'ny tatitra olana. Tsy tafiditra ny hafatra, anarana ary lakile.",
-  "settings.diag.share_fallback":
-    "Tsy nisokatra ny fizarana. Nadika kosa ilay tatitra.",
-  "settings.section.storage_desc": "Fampiasana sy tahiry vonjimaika",
   "settings.section.appearance": "Endrika",
-  "settings.section.appearance_desc": "Lohahevitra, endri-tsoratra ary fiteny",
+  "settings.section.appearance_desc": "Lohahevitra sy fiteny",
   "settings.section.help": "Fanampiana sy hevitra",
   "settings.section.help_desc":
     "Mifandraisa aminay, tatero ny diso, na vakio ny fanontaniana matetika",
@@ -2105,6 +2035,22 @@ export const strings: Strings = {
   "settings.section.support_desc": "Ampio mba tsy hijanona ny fampandrosoana",
   "settings.section.about": "Mombamomba",
   "settings.section.about_desc": "Kinova, lisitry ny fiovana ary loharano",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "Hafatra",
+  "settings.group.media": "Media",
+  "settings.group.reset": "Famerenana",
+  "settings.group.always_on": "Mandeha foana",
+  "settings.group.lock": "Hidin'ny fampiharana",
+  "settings.group.notifications": "Fampandrenesana",
+  "settings.group.blocked": "Voasakana",
+  "settings.group.internet": "Aterineto",
+  "settings.group.local": "Eo an-toerana",
+  "settings.group.transports": "Fitaterana",
+  "settings.group.nearby": "Akaiky",
+  "settings.group.sync": "Fampifanarahana",
+  "settings.group.theme": "Lohahevitra",
+  "settings.group.language": "Fiteny",
 
   // ---- Settings: general ----
   "settings.general.undo": "Foano ny fandefasana",
@@ -2320,7 +2266,7 @@ export const strings: Strings = {
     "Ny fihazonana ny mikrô dia mandefa ny feonao amin'ny olona rehetra ao anatin'ny fetran'ny Bluetooth raha vao miteny ianao, ary maneno eo amin'ny findinao ny feony. Rehefa avelanao ny mikrô, dia alefa ho naoty feo koa io feo io ihany.",
   "settings.conn.live_voice_off_title": "Vonoina ny feo mivantana?",
   "settings.conn.live_voice_off_body":
-    "Ny fihazonana ny mikrô dia mandrakitra naoty feo kosa. Alefa izy rehefa avelanao, ary tsy misy mandre azy raha tsy mampandeha azy.",
+    "Tsy afaka miresaka mivantana intsony ianao, ary tsy alefa intsony ny feo mivantanan'ny hafa. Tonga ho naoty feo ihany izy.",
   "settings.conn.live_video": "Horonan-tsary mivantana",
   "settings.conn.live_video_desc":
     "Alefaso mivantana amin'ny olona akaiky ny fakantsarinao, ary jereo ny azy ireo",
@@ -2336,7 +2282,7 @@ export const strings: Strings = {
     "Ento amin'ny Tor ny fifamoivoizana Nostr ho fiarovana fanampiny",
   "settings.conn.tor_on_title": "Hoentina amin'ny Tor ny fifamoivoizana Nostr?",
   "settings.conn.tor_on_body":
-    "Tsy hahita ny adiresy IP-nao intsony ny mpanelanelana. Maharitra ela kokoa ny fifandraisana ary miadana kokoa ny fahatongavan'ny hafatra. Tsy voakasika ny Bluetooth.",
+    "Tsy hahita ny adiresy IP-nao intsony ny mpanelanelana Nostr. Maharitra ela kokoa ny fifandraisana ary miadana kokoa ny fahatongavan'ny hafatra. Tsy voakasika ny Bluetooth.",
   "settings.conn.tor_off_title": "Vonoina ny fitondrana amin'ny Tor?",
   "settings.conn.tor_off_body":
     "Miverina amin'ny fifandraisanao mahazatra ny fifamoivoizana Nostr, ka hahita ny adiresy IP-nao indray ny mpanelanelana. Na ahoana na ahoana, tsy voakasika ny Bluetooth.",
@@ -2393,7 +2339,7 @@ export const strings: Strings = {
     "Havoaka any amin'ny fokontaninao amin'ny Internet ny hafatrao #bluetooth ho an'ny daholobe, ka ho vakin'ny olona ivelan'ny fetran'ny Bluetooth. Hitondra ihany koa ny hafatra mandalo tetezana ho an'ny findy akaiky amin'ny angonao ny findinao. Tsy mandalo tetezana mihitsy ny hafatra manokana, ary ny “akaiky ihany” dia mitazona ny hafatra tsirairay eo an-toerana.",
   "settings.conn.bridge_off_title": "Vonoina ny tetezan'ny harato?",
   "settings.conn.bridge_off_body":
-    "Miverina mijanona ao anatin'ny fetran'ny Bluetooth ny hafatrao #bluetooth ho an'ny daholobe, ary mitsahatra tsy mitondra hafatra mandalo tetezana ho an'ny hafa intsony ny findinao. Mbola miseho eto ihany ny hafatra entin'ny tetezana akaiky amin'ny Bluetooth.",
+    "Miverina mijanona ao anatin'ny fetran'ny Bluetooth ny hafatrao #bluetooth ho an'ny daholobe, ary mitsahatra tsy mitondra hafatra mandalo tetezana ho an'ny hafa intsony ny findinao.",
   "settings.conn.bridge_needs_location": "Mila toerana ny tetezan'ny harato",
   "settings.conn.bridge_needs_location_desc":
     "Mahita ny fokontaninao avy amin'ny toerana izy. Avelao ny toerana mba hanombohana ny tetezana.",
@@ -2404,6 +2350,23 @@ export const strings: Strings = {
     "Samy mampiasa ny Internet ny Tor, ny tetezana ary ny vavahady. Alefaso ny Fialana amin'ny Internet ao amin'ny Tambajotra mba hampiasana azy ireo.",
   "settings.conn.turn_on": "Alefaso",
   "settings.conn.turn_off": "Vonoy",
+
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "Fifamoivoizan'ny harato",
+  "settings.storage.storage_usage": "Fampiasana fitahirizana",
+  "settings.storage.storage_usage_desc":
+    "Hafatra, ecash ary fanampiny voatahiry vonjimaika",
+  "settings.storage.session_usage":
+    "Ity fivoriana ity · {sent} nalefa, {received} voaray",
+  "settings.storage.cache": "Tahiry vonjimaika",
+  "settings.storage.cache_desc": "{size} fanampiny",
+  "settings.storage.clear_cache": "Fafao ny tahiry vonjimaikan'ny fanampiny",
+  "settings.storage.clear": "Fafao",
+  "settings.storage.clear_title": "Hofafana ny media voatahiry vonjimaika?",
+  "settings.storage.clear_body":
+    "Esorina amin'ity fitaovana ity ny sary, ny horonan-tsary, ny naoty feo ary ny rakitra, na ny nalefa na ny voaray. Tsy azo alaina indray izy ireo: holazain'ny baorina izany, ary azonao angatahina amin'ny mpandefa ny handefa azy indray. Tsy voakasika ny hafatra sy ny kitapom-bola.",
+  "settings.storage.cleared": "Voafafa ny tahiry vonjimaika",
+  "settings.storage.freed": "Nanafaka {size}.",
 
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "Bluetooth",
@@ -2429,31 +2392,53 @@ export const strings: Strings = {
     "Sokafy ny fandrindran'ny rafitra mba hanova ity alalana ity",
   "settings.permissions.system": "Rafitra",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "Fifamoivoizan'ny harato",
-  "settings.storage.storage_usage": "Fampiasana fitahirizana",
-  "settings.storage.storage_usage_desc":
-    "Hafatra, ecash ary fanampiny voatahiry vonjimaika",
-  "settings.storage.session_usage":
-    "Ity fivoriana ity · {sent} nalefa, {received} voaray",
-  "settings.storage.cache": "Tahiry vonjimaika",
-  "settings.storage.cache_desc": "{size} fanampiny",
-  "settings.storage.clear_cache": "Fafao ny tahiry vonjimaikan'ny fanampiny",
-  "settings.storage.clear": "Fafao",
-  "settings.storage.clear_title": "Hofafana ny media voatahiry vonjimaika?",
-  "settings.storage.clear_body":
-    "Esorina amin'ity fitaovana ity ny sary, ny horonan-tsary, ny naoty feo ary ny rakitra, na ny nalefa na ny voaray. Tsy azo alaina indray izy ireo: holazain'ny baorina izany, ary azonao angatahina amin'ny mpandefa ny handefa azy indray. Tsy voakasika ny hafatra sy ny kitapom-bola.",
-  "settings.storage.cleared": "Voafafa ny tahiry vonjimaika",
-  "settings.storage.freed": "Nanafaka {size}.",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "Rohy Bluetooth",
+  "settings.diag.ble_links_desc":
+    "Ny fitaovana ifandraisan'ity findy ity mivantana",
+  "settings.diag.lan": "Tambajotra an-toerana",
+  "settings.diag.lan_desc": "Findy ao amin'ny tambajotra Wi-Fi iray",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "Findy mankamin'ny findy tsy misy router",
+  "settings.diag.wifi_active": "Mandeha",
+  "settings.diag.wifi_unsupported": "Tsy raisina eto amin'ity fitaovana ity",
+  "settings.diag.wifi_permission": "Voasakan'ny alalana iray",
+  "settings.diag.wifi_unavailable": "Tsy misy izao",
+  "settings.diag.wifi_unpaired": "Tsy misy nampifanarahana",
+  "settings.diag.wifi_unknown": "Miandry ny radiô",
+  "settings.diag.relays": "Mpanelanelana Nostr",
+  "settings.diag.relays_desc":
+    "Ampiasaina ho an'ny fantsonan-toerana sy ny fahatratrarana amin'ny Internet",
+  "settings.diag.connected": "Mifandray",
+  "settings.diag.disconnected": "Tsy mifandray",
+  "settings.diag.peer_direct": "Rohy mivantana",
+  "settings.diag.peer_relayed": "Re tamin'ny alalan'ny fitaovana hafa",
+  "settings.diag.peer_relay_direct": "Teboka mpanelanelana · Rohy mivantana",
+  "settings.diag.peer_relay_relayed":
+    "Teboka mpanelanelana · Re tamin'ny alalan'ny fitaovana hafa",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "Tsy misy famakiana famantarana",
+  "settings.diag.no_peers": "Tsy misy olona ao anatin'ny fetra",
+  "settings.diag.gcs_size": "Haben'ny sivana",
+  "settings.diag.gcs_size_desc":
+    "Sivana fampifanarahana lehibe indrindra nalefa an-drivotra",
+  "settings.diag.fpr": "Tahan'ny fahadisoana diso",
+  "settings.diag.fpr_desc":
+    "Impiry ny sivana no milaza diso fa tsy manana fonosana isika",
+  "settings.diag.footnote":
+    "Tsy misy azo ovaina eto. Raikitra ireo sanda ireo mba hijanonan'ny Airhop hifanaraka amin'ny bitchat.",
+  "settings.diag.share": "Zarao ny diagnostika",
+  "settings.diag.share_desc":
+    "Antsipirihan'ny fifandraisana sy ny fandrindrana ho an'ny tatitra olana. Tsy tafiditra ny hafatra, anarana ary lakile.",
+  "settings.diag.share_fallback":
+    "Tsy nisokatra ny fizarana. Nadika kosa ilay tatitra.",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "Ataovy {value} ny endrika",
-  "settings.font.set_a11y": "Ataovy {value} ny endri-tsoratra mitovy elanelana",
-  "settings.font.system": "Rafitra",
-  "settings.font.system_desc":
-    "Mampiasa ny endri-tsoratra mitovy elanelana mahazatry ny fitaovanao",
-  "settings.font.jetbrains": "JetBrains Mono",
-  "settings.font.jetbrains_desc": "Maoderina sy mora vakiana",
+  "settings.theme.light": "Mazava",
+  "settings.theme.light_desc": "Mampiasa ny loko mazava foana",
+  "settings.theme.dark": "Maizina",
+  "settings.theme.dark_desc": "Mampiasa ny loko maizina foana",
   "settings.language.en": "Anglisy",
   "settings.language.am": "Amharika",
   "settings.language.ar": "Arabo",
@@ -2502,10 +2487,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "Sokafy indray ny Airhop mba hamitana",
   "settings.language.rtl_body":
     "Manova ny lalan'ny famakiana ny fifindrana amin'ny {value}, ary rehefa manomboka ihany ny Airhop no afaka manova lalana. Akatony izy ary sokafy indray mba hamitana ny fiovana. Tsy misy very, ary mifandray hatrany ny haratonao mandra-pahatongan'izany.",
-  "settings.theme.light": "Mazava",
-  "settings.theme.light_desc": "Mampiasa ny loko mazava foana",
-  "settings.theme.dark": "Maizina",
-  "settings.theme.dark_desc": "Mampiasa ny loko maizina foana",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "An-tserasera",
@@ -2664,29 +2645,11 @@ export const strings: Strings = {
   "settings.about.licenses_desc": "Fonosana misokatra avy amin'ny hafa",
   "settings.about.licenses_a11y": "Jereo ny fahazoan-dalana avy amin'ny hafa",
   "settings.version.codename": "Anarana kaody",
-  "settings.version.checking": "Karohina",
   "settings.version.check": "Tadiavo ny fanavaozana",
-  "settings.version.checking_title": "Mitady fanavaozana",
-  "settings.version.up_to_date": "Amin'ny kinova farany ianao.",
-  "settings.version.release_notes": "Jereo ny fanamarihana famoahana",
   "settings.version.credit": "Noforonin'i {author} tamin'ny {heart}",
   "settings.version.heart_a11y": "fitiavana",
   "settings.version.number": "Kinova {version}",
-  "settings.version.update_to": "Havaozy ho {version}",
-  "settings.version.update_to_a11y": "Havaozy ho kinova {version}",
   "settings.version.released_under": "Navoaka araka ny {license}",
-  "settings.version.notes_a11y":
-    "Jereo ny fanamarihana famoahana ho an'ny kinova {version}",
-  "settings.version.tor_paused":
-    "Miato ny fitadiavana fanavaozana raha mandeha ny Tor, mba tsy hitsoahan'ny IP-nao. Jereo ao amin'ny mpitety ny pejin'ny famoahana.",
-  "settings.version.internet_off":
-    "Miato ny fanavaozana raha maty ny aterineto. Alefaso ny {setting} ao amin'ny Fikirana.",
-  "settings.version.check_failed":
-    "Tsy voatady ny fanavaozana. Jereo ny fifandraisanao ary andramo indray.",
-  "settings.version.downloading": "Misintona {percent}%",
-  "settings.version.install": "Apetraho",
-  "settings.version.download_failed":
-    "Tsy nahomby ny fisintomana. Jereo ny fifandraisanao ary andramo indray.",
 
   // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.too_large": "{kind} dia {size}, mihoatra ny fetra {cap}.",
@@ -2772,6 +2735,16 @@ export const plurals: Plurals = {
     other: "{count} andro lasa",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    one: "{label}, {count} tsy voavaky",
+    other: "{label}, {count} tsy voavaky",
+  },
+  "a11y.new_count": {
+    one: "{label}, {count} vaovao",
+    other: "{label}, {count} vaovao",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     one: "Asehoy {count} hafa",
@@ -2783,53 +2756,34 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    one: "{label}, {count} tsy voavaky",
-    other: "{label}, {count} tsy voavaky",
-  },
-  "a11y.new_count": {
-    one: "{label}, {count} vaovao",
-    other: "{label}, {count} vaovao",
-  },
   "chat.a11y.unread": {
     one: "{count} tsy voavaky",
     other: "{count} tsy voavaky",
   },
-  "chat.thread.length_left": {
-    one: "{count} sisa",
-    other: "{count} sisa",
+  "chat.presence.active": {
+    one: "{count} mavitrika",
+    other: "{count} mavitrika",
   },
-  "settings.general.retention_days": {
-    one: "{count} andro",
-    other: "{count} andro",
+  "chat.presence.nearby": {
+    one: "{count} akaiky",
+    other: "{count} akaiky",
   },
-  "chat.info.group_reach": {
-    one: "{reachable} amin'ny mpikambana {count} no azo tratrarina",
-    other: "{reachable} amin'ny mpikambana {count} no azo tratrarina",
+  "chat.presence.members": {
+    one: "mpikambana {count}",
+    other: "mpikambana {count}",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     one: "Vondrona manokana  ·  mpikambana {count}",
     other: "Vondrona manokana  ·  mpikambana {count}",
   },
-  "chat.select.count": {
-    one: "{count} voafantina",
-    other: "{count} voafantina",
-  },
-  "chat.select.forward": {
-    one: "Alefaso ny hafatra {count}",
-    other: "Alefaso ny hafatra {count}",
-  },
-  "chat.forward.too_many_public": {
-    one: "Hafatra {count} misesy avy amin'olona iray ihany no asehon'ny efitra ho an'ny daholobe, ka ho very ny ambiny. Ampitao vitsivitsy kokoa indray mandeha.",
-    other:
-      "Hafatra {count} misesy avy amin'olona iray ihany no asehon'ny efitra ho an'ny daholobe, ka ho very ny ambiny. Ampitao vitsivitsy kokoa indray mandeha.",
-  },
-  "chat.voice.live_speaking_count": {
-    one: "{count} miteny",
-    other: "{count} miteny",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    one: "{count} sisa",
+    other: "{count} sisa",
+  },
   "chat.thread.queued_more": {
     one: "{count} hafa miandry halefa",
     other: "{count} hafa miandry halefa",
@@ -2854,10 +2808,34 @@ export const plurals: Plurals = {
     one: "{count} filazana maika vaovao · sokafy ny Filazana",
     other: "{count} filazana maika vaovao · sokafy ny Filazana",
   },
+  "chat.select.count": {
+    one: "{count} voafantina",
+    other: "{count} voafantina",
+  },
+  "chat.select.forward": {
+    one: "Alefaso ny hafatra {count}",
+    other: "Alefaso ny hafatra {count}",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    one: "{reachable} amin'ny mpikambana {count} no azo tratrarina",
+    other: "{reachable} amin'ny mpikambana {count} no azo tratrarina",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    one: "{count} miteny",
+    other: "{count} miteny",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     one: "Ampidiro {count}",
     other: "Ampidiro {count}",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     one: "milevona afaka {count} ora",
     other: "milevona afaka {count} ora",
@@ -2878,33 +2856,37 @@ export const plurals: Plurals = {
     other: "Fafao ny fampandrenesana {count} rehetra",
   },
 
-  // ---- Mesh: peer list ----
-  "mesh.peers_in_range": {
-    one: "teboka {count} ao anatin'ny fetra",
-    other: "teboka {count} ao anatin'ny fetra",
-  },
-  "mesh.peer.hops_away": {
-    one: "dingana {count} lavitra",
-    other: "dingana {count} lavitra",
-  },
-  "chat.presence.active": {
-    one: "{count} mavitrika",
-    other: "{count} mavitrika",
-  },
-  "chat.presence.nearby": {
-    one: "{count} akaiky",
-    other: "{count} akaiky",
-  },
-  "chat.presence.members": {
-    one: "mpikambana {count}",
-    other: "mpikambana {count}",
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    one: "Hafatra {count} misesy avy amin'olona iray ihany no asehon'ny efitra ho an'ny daholobe, ka ho very ny ambiny. Ampitao vitsivitsy kokoa indray mandeha.",
+    other:
+      "Hafatra {count} misesy avy amin'olona iray ihany no asehon'ny efitra ho an'ny daholobe, ka ho very ny ambiny. Ampitao vitsivitsy kokoa indray mandeha.",
   },
 
-  // ---- Mesh: status banners ----
+  // ---- Mesh: status banner ----
   "mesh.banner.bridge_across": {
     one: "Mandeha ny tetezan'ny harato · olona {count} any ampitan'ny tetezana",
     other:
       "Mandeha ny tetezan'ny harato · olona {count} any ampitan'ny tetezana",
+  },
+
+  // ---- Mesh: radar ----
+  "mesh.peers_in_range": {
+    one: "teboka {count} ao anatin'ny fetra",
+    other: "teboka {count} ao anatin'ny fetra",
+  },
+
+  // ---- Mesh: peer list ----
+  "mesh.peer.hops_away": {
+    one: "dingana {count} lavitra",
+    other: "dingana {count} lavitra",
+  },
+
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    one: "{count} andro lasa izay no nijerena farany ny saram-pandoavana. Raha nampiakatra ny azy ity mpamoaka ity taorian'izay, dia mety ho lafo kely kokoa ny fandefasana.",
+    other:
+      "{count} andro lasa izay no nijerena farany ny saram-pandoavana. Raha nampiakatra ny azy ity mpamoaka ity taorian'izay, dia mety ho lafo kely kokoa ny fandefasana.",
   },
 
   // ---- Wallet: mints ----
@@ -2912,6 +2894,10 @@ export const plurals: Plurals = {
     one: "Miparitaka amin'ny mpamoaka {count} ny vola. Afindrao amin'ny iray.",
     other:
       "Miparitaka amin'ny mpamoaka {count} ny vola. Afindrao amin'ny iray.",
+  },
+  "wallet.mint.unconfirmed_count": {
+    one: "{count} tsy voamarina",
+    other: "{count} tsy voamarina",
   },
   "wallet.mint.remove_pending": {
     one: "Mbola tsy vita ny fandoavana {count} ao amin'i {mint}. Raha esorina ny mpamoaka dia hafoy izy, miaraka amin'izay rehetra mbola mety haveriny.",
@@ -2944,6 +2930,10 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    one: "Efa lany ny vola madinika {count}, ka nesorina izy io.",
+    other: "Efa lany ny vola madinika {count}, ka nesorina izy ireo.",
+  },
   "wallet.activity.show_more": {
     one: "Asehoy {count} hafa",
     other: "Asehoy {count} hafa",
@@ -2952,29 +2942,18 @@ export const plurals: Plurals = {
     one: "Asehoy fandoavam-bola {count} hafa",
     other: "Asehoy fandoavam-bola {count} hafa",
   },
-  "wallet.mint.unconfirmed_count": {
-    one: "{count} tsy voamarina",
-    other: "{count} tsy voamarina",
-  },
-  "wallet.send.stale_fee_note": {
-    one: "{count} andro lasa izay no nijerena farany ny saram-pandoavana. Raha nampiakatra ny azy ity mpamoaka ity taorian'izay, dia mety ho lafo kely kokoa ny fandefasana.",
-    other:
-      "{count} andro lasa izay no nijerena farany ny saram-pandoavana. Raha nampiakatra ny azy ity mpamoaka ity taorian'izay, dia mety ho lafo kely kokoa ny fandefasana.",
-  },
-  "wallet.spent_removed_detail": {
-    one: "Efa lany ny vola madinika {count}, ka nesorina izy io.",
-    other: "Efa lany ny vola madinika {count}, ka nesorina izy ireo.",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    one: "Rohy radiô {count} misokatra",
-    other: "Rohy radiô {count} misokatra",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     one: "{count} segondra",
     other: "{count} segondra",
   },
+  "settings.general.retention_days": {
+    one: "{count} andro",
+    other: "{count} andro",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     one: "{count} amin'ny {max} voampiditra",
     other: "{count} amin'ny {max} voampiditra",
@@ -2985,7 +2964,13 @@ export const plurals: Plurals = {
       "Afaka mampiditra mpanelanelana {count} ianao. Esory ny iray mba hampidirana hafa.",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    one: "Rohy radiô {count} misokatra",
+    other: "Rohy radiô {count} misokatra",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     one: "Famindrana {count}",
     other: "Famindrana {count}",

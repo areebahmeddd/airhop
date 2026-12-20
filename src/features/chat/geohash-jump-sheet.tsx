@@ -1,9 +1,9 @@
 // Teleport to a geohash: open a public location channel for a cell you are not
 // physically in. The user picks the cell on the globe or types its geohash, we
-// normalize and validate it exactly as bitchat does, then hand it to
-// mesh-service, which joins the cell as a `geohash:<gh>` channel and brings up
-// its Nostr subscription. The channel then appears under Your channels and
-// interoperates with bitchat clients in the same cell.
+// normalize and validate it, then hand it to mesh-service, which joins the cell
+// as a `geohash:<gh>` channel and brings up its Nostr subscription. The channel
+// then appears under Your channels and interoperates with bitchat clients in
+// the same cell.
 //
 // Every way in (the globe, the field, a nearby cell, a saved place) ends in
 // openGeohash, so one rule decides between the user's own named channel and a
@@ -302,7 +302,7 @@ export function GeohashJumpSheet({
           {localChannel !== null
             ? T("chat.jump.already_here", { name: localChannel })
             : // The name is appended, never substituted: the level is always
-              // true, and the name is a best-effort lookup that is simply
+              // true, and the name is a best-effort lookup that is
               // absent offline or where the geocoder has nothing to say.
               `${t("chat.jump.level_cell", { level: level ?? "" })}${
                 typedName !== undefined ? ` · ~${typedName}` : ""
@@ -355,7 +355,10 @@ export function GeohashJumpSheet({
               return (
                 <Pressable
                   key={gh}
-                  style={styles.savedRow}
+                  style={({ pressed }) => [
+                    styles.savedRow,
+                    pressed && styles.rowPressed,
+                  ]}
                   onPress={() => openGeohash(gh)}
                   accessibilityRole="button"
                   accessibilityLabel={T("chat.jump.open_place", {
@@ -548,6 +551,9 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     savedList: {
       maxHeight: 168,
       flexShrink: 1,
+    },
+    rowPressed: {
+      backgroundColor: Colors.surfacePressed,
     },
     savedRow: {
       flexDirection: "row",

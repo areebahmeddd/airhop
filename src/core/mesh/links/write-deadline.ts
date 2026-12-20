@@ -4,7 +4,7 @@
 
 import { PacketType } from "../wire/packet-codec";
 
-// bitchat's live queue deadline, 1.5 s. A live frame later than this has missed
+// Live queue deadline, 1.5 s. A live frame later than this has missed
 // every jitter buffer behind it, and holding it only delays the frames queued
 // after it.
 export const LIVE_WRITE_TTL_MS = 1_500;

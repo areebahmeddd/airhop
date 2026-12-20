@@ -1,11 +1,13 @@
 // Create a private group: pick a name and members from the peers currently in
-// range, then hand it to mesh-service, which signs the roster + epoch key and
+// range, then hand it to mesh-service, which signs the roster and epoch key and
 // invites each member over their Noise session. The group then appears as a
 // `group:<id>` channel.
 //
-// Members must be reachable now (we need their Noise + signing keys to build the
-// roster and deliver the invite). Peers we lack keys for cannot be added yet.
+// Members must be reachable now: building the roster and delivering the invite
+// take their Noise and signing keys, so a peer without them cannot be added
+// yet.
 
+import { normalizeNickname } from "@core/mesh/discovery/nickname";
 import {
   GROUP_MAX_MEMBERS,
   GROUP_NAME_MAX_CHARACTERS,
@@ -84,10 +86,13 @@ export function NewGroupSheet({ visible, onClose, onBack, onCreated }: Props) {
     setError(null);
   }
 
+  // As createGroup will store it, so a name of only invisible characters
+  // never enables Create.
+  const cleanName = normalizeNickname(name);
+
   function handleCreate() {
-    const trimmed = name.trim();
-    if (trimmed.length === 0 || selected.size === 0) return;
-    const id = getMeshService()?.createGroup(trimmed, [...selected]);
+    if (cleanName.length === 0 || selected.size === 0) return;
+    const id = getMeshService()?.createGroup(cleanName, [...selected]);
     if (id === undefined || id === null) {
       setError(t("chat.group.unreachable"));
       return;
@@ -106,7 +111,7 @@ export function NewGroupSheet({ visible, onClose, onBack, onCreated }: Props) {
     onBack();
   }
 
-  const canCreate = name.trim().length > 0 && selected.size > 0;
+  const canCreate = cleanName.length > 0 && selected.size > 0;
 
   return (
     <BottomSheet

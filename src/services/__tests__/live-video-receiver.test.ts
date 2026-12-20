@@ -74,14 +74,15 @@ let watching: string | null = null;
 
 function setup() {
   const played: string[] = [];
+  const stopped: string[] = [];
   const receiver = new LiveVideoReceiver({
     resolveNickname: () => "alice",
     watchedChannel: () => watching,
     playAudio: (key) => played.push(key),
-    stopAudio: () => undefined,
+    stopAudio: (key) => stopped.push(key),
     now: () => now,
   });
-  return { receiver, played };
+  return { receiver, played, stopped };
 }
 
 function stream() {
@@ -222,6 +223,28 @@ describe("LiveVideoReceiver", () => {
     expect(played.length).toBeGreaterThan(0);
   });
 
+  // Otherwise the speaker sits open waiting for frames, keeping other apps
+  // ducked until the stream ends.
+  test("leaving the room with the sound on releases the speaker, and coming back resumes it", () => {
+    const { receiver, played, stopped } = setup();
+    const { packetizer, streamID } = stream();
+    watching = ROOM;
+    for (const p of packetizer.start()) receiver.onPacket(SENDER, ROOM, p);
+    receiver.setAudible(liveVideoRowID(SENDER, streamID));
+    feed(receiver, packetizer, 2);
+    expect(stopped).toHaveLength(0);
+
+    watching = null;
+    feed(receiver, packetizer, 1, 2_000);
+    expect(stopped.length).toBeGreaterThan(0);
+    expect(receiver.audible).toBe(liveVideoRowID(SENDER, streamID));
+
+    const heard = played.length;
+    watching = ROOM;
+    feed(receiver, packetizer, 1, 3_000);
+    expect(played.length).toBeGreaterThan(heard);
+  });
+
   test("a quiet stream says it is reconnecting, then picks up again", () => {
     const { receiver } = setup();
     const { packetizer, streamID } = stream();
@@ -231,8 +254,12 @@ describe("LiveVideoReceiver", () => {
     jest.advanceTimersByTime(5_000);
     const id = liveVideoRowID(SENDER, streamID);
     expect(row(id)?.liveVideo?.state).toBe("reconnecting");
+    // Still open, but no longer holding the radio's fast interval.
+    expect(receiver.streamCount).toBe(1);
+    expect(receiver.liveCount).toBe(0);
     feed(receiver, packetizer, 1, 6_000);
     expect(row(id)?.liveVideo?.state).toBe("live");
+    expect(receiver.liveCount).toBe(1);
   });
 
   test("CANCELED takes the row away and keeps no recording", () => {

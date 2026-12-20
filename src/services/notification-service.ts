@@ -1,12 +1,11 @@
 // Local system notifications: inbound messages, nearby peers, Ring and
 // payments redeemed in the background.
 //
-// "Local" is the whole point. There is no push server and no FCM: notifications
-// are raised by the running app process the moment a message lands over any
-// transport (BLE, WiFi, courier, Nostr), which keeps the no-central-servers
-// ethos intact. On Android the foreground service keeps that process alive in
-// the background so this still fires when the app is not on screen; on iOS it
-// fires whenever the OS has the app awake (a BLE wake, or in the foreground).
+// There is no push server and no FCM: the running app process raises each
+// notification the moment a message lands over any transport (BLE, Wi-Fi,
+// courier, Nostr). On Android the foreground service keeps that process alive
+// with the app off screen; on iOS it fires whenever the OS has the app awake (a
+// BLE wake, or in the foreground).
 //
 // The pure decisions (whether to notify, and the text) live in
 // notification-policy.ts. This module owns the platform side effects and the
@@ -31,6 +30,7 @@ import { channelLabel } from "@utils/conversation-display-name";
 import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
 import {
+  isRoomAlertRepeat,
   NEARBY_COOLDOWN_MS,
   nearbyNotificationContent,
   notificationContentFor,
@@ -45,16 +45,14 @@ import {
   isCurrentWipeGeneration,
 } from "./wipe-generation";
 
-// Android notification channel for messages. Separate from the silent
-// "mesh running" foreground-service channel, and high importance so messages
-// surface as a heads-up the way a chat app should.
+// Android notification channel for messages. Separate from the silent "mesh
+// running" foreground-service channel, and high importance so a message
+// arrives as a heads-up card.
 const MESSAGES_CHANNEL_ID = "messages";
 
-// Nearby peers get their own Android channel, at low importance: it lands in
-// the shade without a sound or a heads-up card, and the user can silence this
-// one category from system settings without losing message notifications. That
-// per-category control is the whole reason to split the channel rather than
-// reuse the messages one at a lower priority.
+// Nearby peers get their own Android channel, at low importance: the notice
+// lands in the shade with no sound or heads-up card, and the user can silence
+// this one category in system settings without losing message notifications.
 const NEARBY_CHANNEL_ID = "nearby";
 // One id, so a later notice replaces the last rather than stacking.
 const NEARBY_NOTIFICATION_ID = "nearby_peers";
@@ -118,11 +116,13 @@ let categoryLanguage: string | null = null;
 let categoryRegistration: Promise<void> = Promise.resolve();
 let configured = false;
 let responseSub: Notifications.EventSubscription | null = null;
-// When the last nearby notice went out, for the cooldown. Module state, not
-// persisted: a relaunch is already a rare event, and starting a fresh app run
-// with a clean cooldown is the behavior a user would expect anyway.
+// When the last nearby notice went out, for the cooldown. Not persisted: a
+// relaunch is rare, and a fresh run may start with a clean cooldown.
 let lastNearbyNotifiedAtMs: number | null = null;
 let lastArrivedAtMs = 0;
+// When each open room's card last rang, for `isRoomAlertRepeat`. Cleared as
+// the card is, so the next line after a read rings again.
+const lastRoomAlertAtMs = new Map<string, number>();
 // One notice per payment, never replacing another: the counter separates two
 // redeemed in the same millisecond (a backlog drained on reconnect), and the
 // time keeps a relaunch's first id off one still in the tray.
@@ -232,12 +232,12 @@ function runQuickAction(
   }
 }
 
-// Ask for notification permission. Kept separate from configureNotifications so
-// the prompt can be sequenced with the Bluetooth and location prompts in one
-// place (startMeshDependents in mesh-launch) rather than racing them, which on
-// a fresh install swallows this prompt and can crash. Denial degrades
-// gracefully: no system notifications, but in-app badges and the foreground
-// haptic still work.
+// Ask for notification permission. Separate from configureNotifications so the
+// prompt is sequenced with the Bluetooth and location prompts in one place
+// (startMeshDependents in mesh-launch) rather than racing them, which on a
+// fresh install swallows this prompt and can crash. Denied, there are no system
+// notifications, but in-app badges and the foreground haptic still work.
+//
 // Never throws: a permission-layer failure must not take down mesh startup.
 export async function requestNotificationPermission(): Promise<void> {
   try {
@@ -246,7 +246,7 @@ export async function requestNotificationPermission(): Promise<void> {
       await Notifications.requestPermissionsAsync();
     }
   } catch {
-    // Notifications simply stay off; the app is fully usable without them.
+    // Notifications stay off; the app works without them.
   }
 }
 
@@ -260,9 +260,9 @@ export async function configureNotifications(): Promise<void> {
   Notifications.setNotificationHandler({
     handleNotification: (notification) =>
       Promise.resolve({
-        // We only present while backgrounded; if one is delivered while the app
-        // is foregrounded, keep it quiet since the in-app badges already cover
-        // it. Badge/list still update so nothing is lost.
+        // Presented only while backgrounded. One delivered in the foreground
+        // stays quiet, since the in-app badges cover it; the badge and the
+        // list still update.
         //
         // A ring is the exception for sound alone: on iOS the overlay can only
         // buzz, and these pulses are what make a foreground ring audible. No
@@ -453,14 +453,20 @@ async function registerMessageCategory(language: string): Promise<void> {
 export async function handleInboundMessage(
   msg: ChatMessage,
   totalUnread: number,
-  // Whether this message names the local user. Decided by the caller, which is
-  // the only place that knows our own nickname; this file stays a pure renderer
-  // of whatever it is handed.
-  mentionsMe = false,
-  // Whether the card carries Reply and Mark as read (offersQuickActions),
-  // decided by the caller, which holds the chat and settings state.
-  quickActions = false,
+  // Decided by the caller, which holds the chat and settings state and knows
+  // this phone's nickname.
+  opts: {
+    // The message names the local user.
+    mentionsMe?: boolean;
+    // The card carries Reply and Mark as read (offersQuickActions).
+    quickActions?: boolean;
+    // A keyless mesh room or location cell (isOpenRoom).
+    openRoom?: boolean;
+  } = {},
 ): Promise<void> {
+  const mentionsMe = opts.mentionsMe === true;
+  const quickActions = opts.quickActions === true;
+  const nowMs = Date.now();
   if (
     shouldHapticPing({
       isMine: msg.isMine,
@@ -470,7 +476,6 @@ export async function handleInboundMessage(
       activeChannel,
     })
   ) {
-    const nowMs = Date.now();
     if (nowMs - lastArrivedAtMs >= ARRIVED_COOLDOWN_MS) {
       lastArrivedAtMs = nowMs;
       arrived();
@@ -486,6 +491,19 @@ export async function handleInboundMessage(
   ) {
     return;
   }
+  if (
+    isRoomAlertRepeat({
+      openRoom: opts.openRoom === true,
+      mentionsMe,
+      lastAlertAtMs: lastRoomAlertAtMs.get(msg.channel),
+      nowMs,
+    })
+  ) {
+    return;
+  }
+  // A mention starts the window too, so the next plain line does not replace
+  // its card at once.
+  if (opts.openRoom === true) lastRoomAlertAtMs.set(msg.channel, nowMs);
 
   const { title, body } = notificationContentFor(
     msg,
@@ -521,11 +539,9 @@ export async function handleInboundMessage(
 // shouldNotifyNearby only lets through an empty mesh coming alive while the app
 // is in the background, and then only once per cooldown.
 //
-// This is the one background event that is not a message and still worth
-// surfacing. On Android the foreground service keeps the mesh scanning with the
-// app off screen, so peers really are found while nobody is looking; without
-// this, the only way to learn the mesh had come alive around you was to open
-// the app and check.
+// The one background event that is not a message and still worth surfacing.
+// On Android the foreground service keeps the mesh scanning with the app off
+// screen, so peers really are found while nobody is looking.
 export async function handleNearbyPeers(
   peerCount: number,
   previousPeerCount: number,
@@ -621,17 +637,16 @@ export async function dismissNearbyNotification(): Promise<void> {
   }
 }
 
-// Clear the notification for a conversation once the user opens it, matching how
-// every chat app clears a chat's notification when you read it. Opening the
+// Clear a conversation's notification once the user opens it. Opening the
 // thread also answers a ring, so the ring ends here too.
 export async function dismissNotificationsFor(channel: string): Promise<void> {
   await dismissMessageNotificationFor(channel);
   await endRingAlertFor(channel);
 }
 
-// What became of a reply typed into a card, when it is not simply sent. Nobody
-// is looking at the thread, so a card says it instead, and a tap opens the
-// thread: a failed row there offers Retry.
+// What became of a reply typed into a card, when it did not go out whole.
+// Nobody is looking at the thread, so a card says it instead, and a tap opens
+// the thread: a failed row there offers Retry.
 //   failed: it did not go out, or was not allowed to any more
 //   held: nothing can send it yet; it goes at the next mesh start
 //   cut: longer than a card reply may run, so its end was not sent
@@ -690,6 +705,7 @@ async function dismissHeldCard(channel: string): Promise<void> {
 // Take every message card out of the shade, for the moment the app lock is
 // switched on: their Reply and Mark as read would act past it.
 export async function dismissMessageNotifications(): Promise<void> {
+  lastRoomAlertAtMs.clear();
   let presented: Notifications.Notification[];
   try {
     presented = await Notifications.getPresentedNotificationsAsync();
@@ -714,6 +730,7 @@ export async function dismissMessageNotifications(): Promise<void> {
 export async function dismissMessageNotificationFor(
   channel: string,
 ): Promise<void> {
+  lastRoomAlertAtMs.delete(channel);
   try {
     await Notifications.dismissNotificationAsync(channelToId(channel));
   } catch {
@@ -902,6 +919,7 @@ export async function dismissAllNotifications(): Promise<void> {
   // A held tap or answer names a conversation the wipe has just destroyed.
   pendingChannel = null;
   pendingTab = null;
+  lastRoomAlertAtMs.clear();
   clearHeldQuickActions();
   try {
     await Notifications.dismissAllNotificationsAsync();

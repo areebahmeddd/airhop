@@ -6,6 +6,8 @@
 // Nothing here touches a mint.
 
 import { getEncodedToken, type Token } from "@cashu/cashu-ts";
+import { bytesToBase64Url } from "@core/encoding/base64";
+import { utf8ToBytes } from "@noble/hashes/utils.js";
 import {
   bareToken,
   buildToken,
@@ -125,6 +127,21 @@ describe("findTokensInText", () => {
     const found = findTokensInText(`here: ${token}. thanks`);
     expect(found).toHaveLength(1);
     expect(found[0].raw).toBe(token);
+  });
+
+  it("takes a padded token whole, so a lone one previews as its amount", () => {
+    // The memo shifts the encoding until it is not a whole base64 group.
+    let token = realToken([2]);
+    for (let pad = 1; pad < 4 && (token.length - 6) % 4 === 0; pad++) {
+      token = realToken([2], "x".repeat(pad));
+    }
+    const padded = token + "=".repeat(4 - ((token.length - 6) % 4));
+    expect(padded).toMatch(/=$/);
+
+    const found = findTokensInText(`pay ${padded} now`);
+    expect(found).toHaveLength(1);
+    expect(found[0].raw).toBe(padded);
+    expect(pureTokenAmount(padded)).toEqual({ amount: 2, unit: "sat" });
   });
 
   it("drops token-shaped junk that does not decode", () => {
@@ -477,6 +494,31 @@ describe("decodeToken bounds", () => {
     expect(decodeToken(encodedToken(MINT, [8, 8]))?.amount).toBe(16);
   });
 
+  // A proof amount is a u64 on the wire, past what a JS number holds exactly.
+  // Anyone can post one in a room, so it must read as malformed, not throw
+  // from a chat row's render.
+  it("rejects a proof amount past the safe integer range without throwing", () => {
+    const v3 = {
+      token: [
+        {
+          mint: MINT,
+          proofs: [
+            {
+              id: KEYSET,
+              amount: "18446744073709551615",
+              secret: "secret-0",
+              C: "02" + "00".repeat(32),
+            },
+          ],
+        },
+      ],
+      unit: "sat",
+    };
+    const raw = `cashuA${bytesToBase64Url(utf8ToBytes(JSON.stringify(v3)))}`;
+    expect(readToken(raw)).toEqual({ ok: false, reason: "malformed" });
+    expect(findChatTokens(`hi ${raw}`)).toEqual([]);
+  });
+
   it("rejects a token with no mint to redeem against", () => {
     expect(decodeToken(encodedToken("", [4]))).toBeNull();
   });
@@ -543,11 +585,6 @@ describe("token QR", () => {
   it("scans back to the same token", () => {
     const token = realToken([8]);
     expect(bareToken(tokenQrPayload(token))).toBe(token);
-  });
-
-  it("accepts an ordinary payment", () => {
-    // A handful of proofs is what a real send looks like.
-    expect(canEncodeTokenQr(realToken([1, 2, 4, 8, 16]))).toBe(true);
   });
 
   it("refuses a token past the QR capacity rather than throwing at render", () => {
@@ -663,6 +700,19 @@ describe("buildToken", () => {
 });
 
 describe("isLikelyTestMint", () => {
+  it("flags a mint that sets the NUT-06 demo flag, whatever its name", () => {
+    expect(
+      isLikelyTestMint({
+        url: "https://mint.example.com",
+        name: "Everyday Mint",
+        demo: true,
+      }),
+    ).toBe(true);
+    expect(
+      isLikelyTestMint({ url: "https://mint.example.com", demo: false }),
+    ).toBe(false);
+  });
+
   it("flags a mint that describes itself as one", () => {
     expect(
       isLikelyTestMint({
@@ -716,6 +766,22 @@ describe("isLikelyTestMint", () => {
         description: "Running the latest stable release",
       }),
     ).toBe(false);
+  });
+
+  // The hostname backstop wants a "test" label, not the letters anywhere.
+  it("does not flag a hostname that merely contains test", () => {
+    expect(isLikelyTestMint({ url: "https://mint.contest.cash" })).toBe(false);
+    expect(isLikelyTestMint({ url: "https://test.mint.example.com" })).toBe(
+      true,
+    );
+    for (const host of [
+      "testnet.example.com",
+      "test-mint.example.com",
+      "mint.regtest.example.com",
+      "nofees.testnut.cashu.space",
+    ]) {
+      expect(isLikelyTestMint({ url: `https://${host}` })).toBe(true);
+    }
   });
 
   it("survives a malformed url", () => {

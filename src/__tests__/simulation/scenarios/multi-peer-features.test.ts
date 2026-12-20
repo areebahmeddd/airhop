@@ -8,8 +8,8 @@
 // internet gateway and the mesh bridge have their own file,
 // gateway-bridge.test.ts.
 //
-// So each scenario here puts the bystander in the room and asserts what they
-// can and cannot see.
+// So most scenarios here put a bystander in the room and assert what they can
+// and cannot see.
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
@@ -251,7 +251,7 @@ test("F02 a bulletin notice outlives the conversation and reaches a latecomer", 
     60_000,
   );
   s.check(
-    "someone who arrived afterwards catches up through gossip",
+    "someone who arrived afterward catches up through gossip",
     caughtUp,
     `latecomer notices=[${latecomer
       .notices()
@@ -1179,6 +1179,113 @@ test("F12 a group invite to someone who just walked off waits for them, and can 
     45_000,
   );
   s.check("the invite and its chat are gone", withdrawn);
+
+  s.expectNone("process health", noCrashes(cast));
+  s.assert(true);
+});
+
+test("F14 a group name cannot reverse or break the line it renders on", async () => {
+  const s = (scenario = new Scenario({
+    id: "F14",
+    title:
+      "group created under a name carrying a bidi override and a line break",
+    seed: 614,
+  }));
+  const radio = new RadioFabric(s.world);
+  const alice = SimDevice.create(s.world, android("alice", 11));
+  const bob = SimDevice.create(s.world, android("bob", 22));
+  const carol = SimDevice.create(s.world, android("carol", 33));
+  const cast = [alice, bob, carol];
+  for (const d of cast) radio.add(d);
+  s.track(...cast);
+  for (const d of cast) d.launch();
+  await waitForCoarse(
+    s.world,
+    () =>
+      alice.peers().includes(bob.peerID) &&
+      alice.peers().includes(carol.peerID),
+  );
+
+  const groupID = alice.createGroup("south\u202Egate\ncrew", [bob.peerID]);
+  s.check("the group was created", groupID !== null);
+  if (groupID === null) {
+    s.assert();
+    return;
+  }
+  const invited = await waitForCoarse(
+    s.world,
+    () => bob.isInvitedTo(groupID),
+    45_000,
+  );
+  s.check("bob gets the invite", invited);
+  const invite = (
+    bob.store("groupStore").getState().invite as (
+      id: string,
+    ) => { name: string } | undefined
+  )(groupID);
+  s.check(
+    "the name arrives on one line, without the override",
+    invite?.name === "southgate crew",
+    `name=${JSON.stringify(invite?.name)}`,
+  );
+  const own = (
+    alice.store("groupStore").getState().groups as {
+      groupID: string;
+      name: string;
+    }[]
+  ).find((g) => g.groupID === groupID);
+  s.check(
+    "the creator keeps the same name its members see",
+    own?.name === "southgate crew",
+    `name=${JSON.stringify(own?.name)}`,
+  );
+
+  // A creator that signs names only trimmed, as bitchat does: the next invite
+  // carries the override and the line break, in the name and in a member's
+  // nickname, and the receiver strips them after checking the signature.
+  const groupStore = alice.store("groupStore");
+  const held = groupStore.getState().groups as {
+    groupID: string;
+    name: string;
+    members: { nickname: string }[];
+  }[];
+  groupStore.setState({
+    groups: held.map((g) =>
+      g.groupID === groupID
+        ? {
+            ...g,
+            name: "north\u202Egate\nteam",
+            members: g.members.map((m) => ({
+              ...m,
+              nickname: `${m.nickname}\u202E\n`,
+            })),
+          }
+        : g,
+    ),
+  });
+  const added = (
+    alice.mesh as unknown as {
+      addGroupMembers: (id: string, peerIDs: string[]) => boolean;
+    }
+  ).addGroupMembers(groupID, [carol.peerID]);
+  s.check("alice invited carol", added);
+  await waitForCoarse(s.world, () => carol.isInvitedTo(groupID), 45_000);
+  const carolInvite = (
+    carol.store("groupStore").getState().invite as (
+      id: string,
+    ) => { name: string; members: { nickname: string }[] } | undefined
+  )(groupID);
+  s.check(
+    "a raw name arrives on one line, without the override",
+    carolInvite?.name === "northgate team",
+    `name=${JSON.stringify(carolInvite?.name)}`,
+  );
+  s.check(
+    "so do the members' nicknames",
+    carolInvite !== undefined &&
+      carolInvite.members.every((m) => !/[\u202E\n]/.test(m.nickname)),
+    `nicknames=${JSON.stringify(carolInvite?.members.map((m) => m.nickname))}`,
+  );
 
   s.expectNone("process health", noCrashes(cast));
   s.assert(true);

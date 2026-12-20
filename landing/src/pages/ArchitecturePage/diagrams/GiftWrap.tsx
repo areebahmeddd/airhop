@@ -18,7 +18,14 @@ export function GiftWrap() {
         stroke={INK}
         strokeWidth={1.5}
       />
-      <text x={36} y={58} fontFamily={MONO} fontSize={12} fontWeight={700} fill={INK}>
+      <text
+        x={36}
+        y={58}
+        fontFamily={MONO}
+        fontSize={12}
+        fontWeight={700}
+        fill={INK}
+      >
         kind 1059 · gift wrap
       </text>
       <text x={36} y={76} fontFamily={MONO} fontSize={10} fill={MUTED}>
@@ -35,7 +42,14 @@ export function GiftWrap() {
         stroke={INK}
         strokeWidth={1.2}
       />
-      <text x={76} y={122} fontFamily={MONO} fontSize={12} fontWeight={700} fill={INK}>
+      <text
+        x={76}
+        y={122}
+        fontFamily={MONO}
+        fontSize={12}
+        fontWeight={700}
+        fill={INK}
+      >
         kind 13 · seal
       </text>
       <text x={76} y={140} fontFamily={MONO} fontSize={10} fill={MUTED}>
@@ -52,7 +66,14 @@ export function GiftWrap() {
         stroke={INK}
         strokeWidth={1.2}
       />
-      <text x={116} y={182} fontFamily={MONO} fontSize={12} fontWeight={700} fill={INK}>
+      <text
+        x={116}
+        y={182}
+        fontFamily={MONO}
+        fontSize={12}
+        fontWeight={700}
+        fill={INK}
+      >
         kind 14 · rumor
       </text>
       <text x={116} y={200} fontFamily={MONO} fontSize={10} fill={MUTED}>
@@ -70,7 +91,14 @@ export function GiftWrap() {
         label="an event"
         sub="from a key it has never seen before"
       />
-      <Box x={620} y={114} w={286} h={44} label="a timestamp" sub="randomized to blur timing" />
+      <Box
+        x={620}
+        y={114}
+        w={286}
+        h={44}
+        label="a timestamp"
+        sub="randomized to blur timing"
+      />
       <Box
         x={620}
         y={170}

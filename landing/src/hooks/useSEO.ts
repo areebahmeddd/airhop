@@ -3,7 +3,9 @@ import { alternates, canonicalUrl, isIndexable, type PageSeo } from "@/lib/seo";
 import { useEffect } from "react";
 
 function setMeta(attr: "name" | "property", key: string, content: string) {
-  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+  let el = document.head.querySelector<HTMLMetaElement>(
+    `meta[${attr}="${key}"]`,
+  );
   if (!el) {
     el = document.createElement("meta");
     el.setAttribute(attr, key);
@@ -23,7 +25,9 @@ function setLink(rel: string, href: string) {
 }
 
 function setAlternates(path: string, enabled: boolean) {
-  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+  document.head
+    .querySelectorAll('link[rel="alternate"][hreflang]')
+    .forEach((el) => el.remove());
   if (!enabled) return;
   for (const link of alternates(path)) {
     const el = document.createElement("link");
@@ -35,7 +39,9 @@ function setAlternates(path: string, enabled: boolean) {
 }
 
 function setOgLocales(active: string, withAlternates: boolean) {
-  document.head.querySelectorAll('meta[property="og:locale"]').forEach((el) => el.remove());
+  document.head
+    .querySelectorAll('meta[property="og:locale"]')
+    .forEach((el) => el.remove());
   document.head
     .querySelectorAll('meta[property="og:locale:alternate"]')
     .forEach((el) => el.remove());
@@ -65,7 +71,11 @@ export function useSEO(page: PageSeo) {
     setMeta(
       "name",
       "robots",
-      noIndex ? "noindex, nofollow" : indexable ? "index, follow" : "noindex, follow",
+      noIndex
+        ? "noindex, nofollow"
+        : indexable
+          ? "index, follow"
+          : "noindex, follow",
     );
     if (noIndex) {
       document.head.querySelector('link[rel="canonical"]')?.remove();

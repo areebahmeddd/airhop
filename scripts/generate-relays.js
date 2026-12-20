@@ -6,14 +6,11 @@
 // from the CSV at runtime, because Metro does not bundle .csv as an asset and
 // the file would be unreachable from the app.
 //
-// The CSV is vendored in this repo at assets/data/nostr_relays.csv and is the
-// single source of truth at runtime. Airhop does not fetch a relay list at
-// runtime from any third-party URL. Bundling it means no network dependency on
-// first launch, no third party learning who is asking for relays, and no fetch
-// to fail offline (which is exactly when this app matters most).
-//
-// Upstream: .github/workflows/sync-relays.yml proposes a weekly refresh of the
-// vendored CSV from georelays, as a pull request for review.
+// The app never fetches a relay list. Bundling it means no network dependency
+// on first launch, no third party learning who is asking for relays, and no
+// fetch to fail offline, which is exactly when this app matters most. The
+// vendored CSV changes only through .github/workflows/sync-relays.yml, which
+// proposes a weekly refresh from georelays as a pull request for review.
 //
 // Rows are canonicalized, not copied: the feed lists many hosts twice, bare and
 // with an explicit :443, and those are one relay. The CSV stays byte-identical
@@ -38,9 +35,9 @@ const LANDING_OUT = path.join(
   "relays.ts",
 );
 
-// The map names a couple of relays per location on hover. One site hosts 137 of
-// them, so listing every host would be noise as well as bulk. Two names plus the
-// count is the readable form.
+// The map names a couple of relays per location on hover. One site hosts over a
+// hundred of them, so listing every host would be noise as well as bulk. Two
+// names plus the count is the readable form.
 const HOSTS_PER_SITE = 2;
 
 const lines = fs
@@ -73,12 +70,11 @@ for (const line of lines) {
   relays.push({ url: u, lat: la, lng: ln });
 }
 
-// JSON.stringify, not a bare "${...}". The URL comes from a CSV this repo syncs
-// from upstream, so it is untrusted input that ends up inside a TypeScript
-// source file that gets bundled into the app. validate-relays.js gates the sync
-// and currently rejects anything with a quote in it, but escaping here means a
-// regression in that validator cannot turn a relay hostname into code.
-// The landing-page path below does the same.
+// JSON.stringify, not a bare "${...}". The URL comes from a CSV synced from
+// upstream, so it is untrusted input that ends up in a bundled source file.
+// validate-relays.js rejects anything with a quote in it, but escaping here
+// means a regression in that validator cannot turn a relay hostname into code.
+// The landing-page output below does the same.
 const body = relays
   .map(
     (r) =>

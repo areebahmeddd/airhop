@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "바닥글",
   "footer.tagline": "사적인 메시 통신",
-  "footer.credit": "© {author}가 {heart}을 담아 만듦",
   "footer.group.download": "다운로드",
   "footer.group.resources": "자료",
   "footer.group.social": "소셜",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "이용약관",
   "footer.link.privacy": "개인정보 처리방침",
   "footer.link.license": "프로젝트 라이선스",
+  "footer.credit": "© {author}가 {heart}을 담아 만듦",
 
-  "settings.theme.group": "색상 테마",
-  "settings.theme.light": "밝은 테마",
-  "settings.theme.dark": "어두운 테마",
   "settings.language.label": "언어",
   "settings.language.suggestion": "이 페이지를 한국어로 보기",
   "settings.language.dismiss": "닫기",
+  "settings.theme.group": "색상 테마",
+  "settings.theme.light": "밝은 테마",
+  "settings.theme.dark": "어두운 테마",
 
   "home.hero.release": "최신 릴리스",
   "home.hero.title": "인터넷 없이도 되는 메시징.",
@@ -49,12 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "계정 없음",
   "home.hero.body.no_tracking": "추적 없음",
   "home.hero.download": "앱 다운로드",
-  "home.hero.badges": "MIT 라이선스 · 무료 오픈소스 · bitchat과 호환",
   "home.hero.group.mobile": "모바일",
   "home.hero.group.other": "기타",
   "home.hero.option.zapstore": "Nostr에서 서명됨",
   "home.hero.option.apk": "직접 다운로드",
   "home.hero.option.soon": "곧 제공",
+  "home.hero.option.relay": "중계 노드",
+  "home.hero.badges": "MIT 라이선스 · 무료 오픈소스 · bitchat과 호환",
 
   "home.about.eyebrow": "Airhop이란",
   "home.about.title": "대부분의 앱은 중앙 서버에 의존합니다.",
@@ -68,10 +69,11 @@ const strings: Strings = {
   "home.about.body.identity":
     "당신의 신원은 기기에서 생성되어 {ios_keychain} 또는 {android_keystore}에 저장되는 {ed25519} 키 쌍입니다. 계정도 가입도 없고 서버에 닿는 것도 없습니다. 즉 앱을 삭제하면 당신으로 이어지는 흔적이 남지 않습니다.",
   "home.about.body.crypto":
-    "모든 세션은 인증된 핸드셰이크에 {noise} 프로토콜을 사용합니다. 실시간 다이렉트 메시지는 {ratchet} 알고리즘을 사용하므로, 나중에 키가 유출되더라도 이미 보낸 메시지는 열 수 없습니다. 긴급 삭제는 모든 키와 메시지를 몇 초 만에 파기합니다.",
+    "모든 세션은 인증된 핸드셰이크에 {noise} 프로토콜을 사용합니다. 실시간 다이렉트 메시지는 {ratchet} 알고리즘을 사용하므로, 나중에 키가 유출되더라도 이미 보낸 메시지는 열 수 없습니다. 긴급 삭제는 모든 키와 메시지를 1초 안에 파기합니다.",
   "home.about.body.internet":
     "당신과 상대가 Bluetooth 범위를 벗어나면 {nostr} 릴레이가 인터넷을 통한 다리 역할을 하며, {nip17} 형식으로 감싼 다이렉트 메시지를 사용합니다. 그래서 둘 다 온라인이면 메시는 전 세계로 넓어집니다. {tor} 지원은 iOS와 Android 모두에서 {arti}로 제공되며, Tor를 차단하는 네트워크를 위한 {obfs4}, {snowflake}와 {webtunnel} 브리지도 있습니다.",
-  "home.about.optional.title": "Airhop에는 직접 켤 수 있는 선택 기능이 있습니다:",
+  "home.about.optional.title":
+    "Airhop에는 직접 켤 수 있는 선택 기능이 있습니다:",
   "home.about.optional.payments.label": "오프라인 결제:",
   "home.about.optional.payments.body":
     "{cashu} {ecash} 프로토콜을 사용해 메시 위에서 결제를 주고받습니다.",
@@ -80,21 +82,25 @@ const strings: Strings = {
 
   "home.situations.eyebrow": "필요해지는 순간",
   "home.situations.title": "네트워크가 멈추는 날을 위해.",
-  "home.situations.sub": "자연재해, 인터넷 차단, 대규모 시위, 또는 통신이 닿지 않는 평범한 주말.",
+  "home.situations.sub":
+    "자연재해, 인터넷 차단, 대규모 시위, 또는 통신이 닿지 않는 평범한 주말.",
   "home.situations.disaster.label": "재해",
   "home.situations.disaster.line":
     "기지국이 죽었습니다. 게시판의 공지가 지나가는 모든 사람에게 닿습니다.",
   "home.situations.offgrid.label": "통신망 밖",
-  "home.situations.offgrid.line": "산길에 들어선 지 이틀째. 마지막 신호 막대는 어제 사라졌습니다.",
+  "home.situations.offgrid.line":
+    "산길에 들어선 지 이틀째. 마지막 신호 막대는 어제 사라졌습니다.",
   "home.situations.protest.label": "시위",
-  "home.situations.protest.line": "전단의 QR 코드가 행진을 위한 암호화된 채널을 엽니다.",
+  "home.situations.protest.line":
+    "전단의 QR 코드가 행진을 위한 암호화된 채널을 엽니다.",
   "home.situations.festival.label": "페스티벌",
   "home.situations.festival.line":
     "행사장에 신호가 없습니다. 메시지가 낯선 사람들의 휴대폰을 건너 이동합니다.",
 
   "home.showcase.eyebrow": "앱 살펴보기",
   "home.showcase.title": "평범한 메신저, 인터넷 없이.",
-  "home.showcase.sub": "대화, 채널, 지갑, 그리고 신원. 겉은 익숙하고, 아래에서는 메시가 일합니다.",
+  "home.showcase.sub":
+    "대화, 채널, 지갑, 그리고 신원. 겉은 익숙하고, 아래에서는 메시가 일합니다.",
   "home.showcase.mesh.title": "메시",
   "home.showcase.mesh.caption":
     "범위 안의 모든 사람이 가까운 순서대로 놓입니다. 먼저 추가할 사람은 없습니다.",
@@ -117,7 +123,7 @@ const strings: Strings = {
     "Airhop 앱의 지갑 화면. Bluetooth로 보낼 수 있는 ecash 잔액이 표시되어 있습니다.",
   "home.showcase.identity.title": "신원",
   "home.showcase.identity.caption":
-    "가입도, 전화번호도, 이메일도 없습니다. 이 휴대폰을 떠나지 않는 키 하나뿐입니다.",
+    "가입도, 전화번호도, 이메일도 없습니다. 내 휴대폰에만 있는 키 하나뿐입니다.",
   "home.showcase.identity.alt":
     "Airhop 앱의 프로필 화면. 계정 없이 기기에서 생성된 신원이 표시되어 있습니다.",
 
@@ -153,24 +159,31 @@ const strings: Strings = {
     "대화, 신원, 네트워크, 그리고 돈. 모두 신호 없이, 계정 없이, 중간에 아무것도 없이 작동하도록 만들었습니다.",
 
   "home.features.messaging.title": "메시징",
-  "home.features.messaging.summary": "메신저가 갖춘 모든 것을, 뒤에 아무 기반 시설도 없이.",
+  "home.features.messaging.summary":
+    "메신저가 갖춘 모든 것을, 뒤에 아무 기반 시설도 없이.",
   "home.features.messaging.dms.name": "사적인 다이렉트 메시지",
   "home.features.messaging.dms.line": "종단 간 암호화, 전송 및 읽음 표시 포함.",
-  "home.features.messaging.location.name": "위치 채널",
-  "home.features.messaging.location.line": "장소에 묶인 방. 한 블록에서 한 지역까지.",
   "home.features.messaging.groups.name": "비공개 채널과 그룹",
-  "home.features.messaging.groups.line": "방 초대 링크, 또는 최대 64명의 서명된 명단.",
+  "home.features.messaging.groups.line":
+    "방 초대 링크, 또는 최대 64명의 서명된 명단.",
+  "home.features.messaging.location.name": "위치 채널",
+  "home.features.messaging.location.line":
+    "장소에 묶인 방. 한 블록에서 한 지역까지.",
   "home.features.messaging.board.name": "게시판",
-  "home.features.messaging.board.line": "한 지역에 최대 7일 동안 붙어 있는 공지.",
+  "home.features.messaging.board.line":
+    "한 지역에 최대 7일 동안 붙어 있는 공지.",
+  "home.features.messaging.files.name": "사진, 영상, 파일",
+  "home.features.messaging.files.line":
+    "형식은 자유롭게, 최대 1 MiB, 신호 없이도.",
+  "home.features.messaging.notes.name": "음성 메모",
+  "home.features.messaging.notes.line":
+    "녹음된 음성. 길 안내를 입력하는 것보다 빠릅니다.",
   "home.features.messaging.voice.name": "실시간 음성과 영상",
   "home.features.messaging.voice.line":
     "마이크를 눌러 말하거나 카메라로 라이브를 켜세요. 범위 안의 누구에게나 닿습니다.",
   "home.features.messaging.ring.name": "벨 울리기",
-  "home.features.messaging.ring.line": "가까운 연락처의 휴대폰 벨을 울려 메시지를 확인하게 합니다.",
-  "home.features.messaging.notes.name": "음성 메모",
-  "home.features.messaging.notes.line": "녹음된 음성. 길 안내를 입력하는 것보다 빠릅니다.",
-  "home.features.messaging.files.name": "사진, 영상, 파일",
-  "home.features.messaging.files.line": "형식은 자유롭게, 최대 1 MiB, 신호 없이도.",
+  "home.features.messaging.ring.line":
+    "가까운 연락처의 휴대폰 벨을 울려 메시지를 확인하게 합니다.",
   "home.features.messaging.forward.name": "저장 후 전달",
   "home.features.messaging.forward.line":
     "봉인된 채 가까운 휴대폰이 상대에게 닿을 때까지 지니고 갑니다.",
@@ -178,32 +191,44 @@ const strings: Strings = {
   "home.features.identity.title": "신원",
   "home.features.identity.summary": "등록할 것도, 압수당할 것도 없습니다.",
   "home.features.identity.keys.name": "키 쌍 신원",
-  "home.features.identity.keys.line": "이 휴대폰에서 만들어 OS 키체인에 보관합니다.",
+  "home.features.identity.keys.line":
+    "이 휴대폰에서 만들어 OS 키체인에 보관합니다.",
   "home.features.identity.names.name": "읽을 수 있는 이름",
-  "home.features.identity.names.line": "당신의 키에서 파생되며, 고르거나 등록하지 않습니다.",
+  "home.features.identity.names.line":
+    "당신의 키에서 파생되며, 고르거나 등록하지 않습니다.",
   "home.features.identity.qr.name": "QR 연락처",
-  "home.features.identity.qr.line": "한 번 스캔하면 이름뿐 아니라 키까지 전해집니다.",
+  "home.features.identity.qr.line":
+    "한 번 스캔하면 이름뿐 아니라 키까지 전해집니다.",
   "home.features.identity.forward.name": "전방향 비밀성",
-  "home.features.identity.forward.line": "키가 유출되어도 지난 메시지는 열리지 않습니다.",
+  "home.features.identity.forward.line":
+    "키가 유출되어도 지난 메시지는 열리지 않습니다.",
   "home.features.identity.move.name": "새 휴대폰으로 이전",
-  "home.features.identity.move.line": "대화와 지갑이 옮겨지고, 이전 휴대폰은 스스로 지워집니다.",
+  "home.features.identity.move.line":
+    "대화와 지갑이 옮겨지고, 이전 휴대폰은 스스로 지워집니다.",
   "home.features.identity.panic.name": "긴급 삭제",
-  "home.features.identity.panic.line": "모든 키와 메시지를 몇 초 만에 파기합니다.",
+  "home.features.identity.panic.line":
+    "모든 키와 메시지를 1초 안에 파기합니다.",
 
   "home.features.networking.title": "네트워킹",
   "home.features.networking.summary": "휴대폰 자체가 네트워크입니다.",
   "home.features.networking.mesh.name": "Bluetooth 메시",
-  "home.features.networking.mesh.line": "인터넷도 공유기도 없이, 이미 가지고 있는 휴대폰에서.",
-  "home.features.networking.lan.name": "로컬 네트워크",
-  "home.features.networking.lan.line": "같은 Wi-Fi나 핫스팟에서 iPhone과 Android가 함께.",
+  "home.features.networking.mesh.line":
+    "인터넷도 공유기도 없이, 이미 가지고 있는 휴대폰에서.",
   "home.features.networking.hops.name": "멀티홉 중계",
-  "home.features.networking.hops.line": "휴대폰마다 메시지를 넘겨 최대 7홉까지.",
-  "home.features.networking.bridge.name": "메시 브리지",
-  "home.features.networking.bridge.line": "공개 대화를 인터넷을 통해 범위 밖의 무리와 잇습니다.",
+  "home.features.networking.hops.line":
+    "휴대폰마다 메시지를 넘겨 최대 7홉까지.",
   "home.features.networking.wifi.name": "Wi-Fi 고속 경로",
-  "home.features.networking.wifi.line": "Android끼리 또는 iPhone끼리는 더 빠르게 주고받습니다.",
+  "home.features.networking.wifi.line":
+    "Android끼리 또는 iPhone끼리는 더 빠르게 주고받습니다.",
+  "home.features.networking.lan.name": "로컬 네트워크",
+  "home.features.networking.lan.line":
+    "같은 Wi-Fi나 핫스팟에서 iPhone과 Android가 함께.",
+  "home.features.networking.bridge.name": "메시 브리지",
+  "home.features.networking.bridge.line":
+    "공개 대화를 인터넷을 통해 범위 밖의 무리와 잇습니다.",
   "home.features.networking.bitchat.name": "bitchat 호환",
-  "home.features.networking.bitchat.line": "두 앱 모두 설정 없이 같은 메시에 참여합니다.",
+  "home.features.networking.bitchat.line":
+    "두 앱 모두 설정 없이 같은 메시에 참여합니다.",
 
   "home.features.internet.title": "인터넷",
   "home.features.internet.summary": "확장일 뿐, 결코 조건이 아닙니다.",
@@ -223,14 +248,17 @@ const strings: Strings = {
   "home.features.optional.title": "선택 기능",
   "home.features.optional.summary": "기본은 꺼짐. 원할 때 켜기.",
   "home.features.optional.cashu.name": "Cashu ecash",
-  "home.features.optional.cashu.line": "어느 휴대폰도 온라인이 아닌 채로 옆 사람에게 지불합니다.",
+  "home.features.optional.cashu.line":
+    "어느 휴대폰도 온라인이 아닌 채로 옆 사람에게 지불합니다.",
   "home.features.optional.lightning.name": "Lightning",
-  "home.features.optional.lightning.line": "Lightning 네트워크로 bitcoin을 충전하거나 인출합니다.",
+  "home.features.optional.lightning.line":
+    "Lightning 네트워크로 bitcoin을 충전하거나 인출합니다.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
     "Nostr 연락처에게 지불하며, 그 사람의 키로 잠가 그 사람만 쓸 수 있게 합니다.",
   "home.features.optional.recovery.name": "지갑 복구",
-  "home.features.optional.recovery.line": "단어 열두 개로 새 휴대폰에서 잔액을 다시 만듭니다.",
+  "home.features.optional.recovery.line":
+    "단어 열두 개로 새 휴대폰에서 잔액을 다시 만듭니다.",
 
   "home.compare.eyebrow": "비교하면",
   "home.compare.title": "오프라인에서, 추가 장비 없이, 열린 채로.",
@@ -244,7 +272,8 @@ const strings: Strings = {
   "home.compare.col.open_source": "오픈소스",
   "home.compare.mark.yes": "예",
   "home.compare.mark.no": "아니오",
-  "home.compare.mark.partial": "일부. 클라이언트는 오픈소스이고 서버는 아닙니다",
+  "home.compare.mark.partial":
+    "일부. 클라이언트는 오픈소스이고 서버는 아닙니다",
   "home.compare.mark.partial_hint": "클라이언트는 오픈소스이고 서버는 아닙니다",
   "home.compare.transport.servers": "중앙 서버",
   "home.compare.transport.onion": "어니언 라우팅 (서비스 노드)",
@@ -257,7 +286,8 @@ const strings: Strings = {
   "home.explore.sub":
     "코드도 프로토콜도 계획도 공개되어 있습니다. 한계도 마찬가지입니다. 우리 말을 믿기 전에 직접 확인하세요.",
   "home.explore.audit.chip": "감사 예정",
-  "home.explore.audit.headline": "Airhop은 아직 외부 보안 감사를 받지 않았습니다.",
+  "home.explore.audit.headline":
+    "Airhop은 아직 외부 보안 감사를 받지 않았습니다.",
   "home.explore.audit.body":
     "{headline} 모든 코드는 직접 검토하고 배포 전에 {review}를 거치며, 사용하는 암호 라이브러리는 Cure53의 감사를 받았습니다. 하지만 그것이 앱 자체에 대한 공식 감사를 대신하지는 않습니다. 감사는 {version}에 예정되어 있습니다. 그때까지는 민감한 용도로 의존하지 마세요.",
   "home.explore.audit.link.review": "보안 검토 에이전트",
@@ -265,16 +295,20 @@ const strings: Strings = {
   "home.explore.source.desc":
     "모두 GitHub에 MIT 라이선스로. 이슈, 풀 리퀘스트, 토론이 열려 있습니다.",
   "home.explore.protocol.title": "프로토콜 명세",
-  "home.explore.protocol.desc": "정확한 전송 형식, BLE UUID, 상수. bitchat과 공유합니다.",
+  "home.explore.protocol.desc":
+    "정확한 전송 형식, BLE UUID, 상수. bitchat과 공유합니다.",
   "home.explore.architecture.title": "아키텍처",
   "home.explore.architecture.desc":
     "보내기를 누른 순간부터 전파에 실리는 바이트까지, 전체 기술 해설.",
   "home.explore.roadmap.title": "로드맵",
-  "home.explore.roadmap.desc": "v0.5.0부터 v2.0.0까지의 버전 목표. 예정된 감사도 포함합니다.",
+  "home.explore.roadmap.desc":
+    "v0.5.0부터 v2.0.0까지의 버전 목표. 예정된 감사도 포함합니다.",
   "home.explore.vision.title": "비전",
-  "home.explore.vision.desc": "Airhop이 존재하는 이유와, 압박 속에서도 바뀌지 않는 원칙.",
+  "home.explore.vision.desc":
+    "Airhop이 존재하는 이유와, 압박 속에서도 바뀌지 않는 원칙.",
   "home.explore.brand.title": "브랜드 키트",
-  "home.explore.brand.desc": "픽셀 새, 색상과 서체 토큰, 보도 자료와 정형 문구.",
+  "home.explore.brand.desc":
+    "픽셀 새, 색상과 서체 토큰, 보도 자료와 정형 문구.",
 
   "home.contribute.eyebrow": "이 프로젝트를 후원하기",
   "home.contribute.title": "독립적으로, 공개된 채로.",

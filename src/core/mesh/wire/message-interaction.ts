@@ -1,5 +1,5 @@
-// bitchat's in-text conventions for reactions, quoted replies, public
-// message IDs and Blossom media markers.
+// In-text conventions for reactions, quoted replies, public message IDs and
+// Blossom media markers.
 //
 // None of these is a packet type. Each is ordinary message text that
 // bitchat gives meaning to, sent wherever a text message goes: mesh
@@ -21,7 +21,7 @@ import { bytesToBase64Url, tryBase64UrlToBytes } from "../../encoding/base64";
 
 // ---- Constants ----
 
-// The context menu's reaction choices, in bitchat's order.
+// The context menu's reaction choices.
 export const QUICK_REACTION_PALETTE: readonly string[] = [
   "👍",
   "❤️",
@@ -423,7 +423,7 @@ function isEmojiComponent(cp: number): boolean {
 
 // ---- Public message IDs ----
 
-// bitchat's ID for a public mesh message, which carries none on the wire:
+// The ID for a public mesh message, which carries none on the wire:
 // every phone derives it from the signed fields. The sender's 16-hex peer ID,
 // the packet timestamp in milliseconds, and the text with surrounding
 // whitespace trimmed (the radio copy is untrimmed, the bridged copy trimmed).
@@ -667,8 +667,7 @@ function collapseLineBreaks(text: string): string {
 // ---- Previews ----
 
 // What a message reads as in a preview or a quote. The caller turns the
-// non-text kinds into localized labels; bitchat sends its labels in the
-// user's language, except "Cashu ecash", which it never translates.
+// non-text kinds into localized labels.
 export type MessagePreview =
   | { kind: "reaction"; emoji: string }
   | { kind: "remote-media"; media: RemoteMediaInfo }
@@ -717,9 +716,9 @@ export interface RemoteMediaDescriptor extends RemoteMediaInfo {
   plainSha256: string;
 }
 
-// A message that is only `[bitchat-media:v1:<base64url JSON>]`, validated as
-// bitchat validates it before it renders one: version 1, an HTTPS URL on a
-// public host, a 32-byte key, two SHA-256 digests, and a size in (0, 2 MiB].
+// A message that is only `[bitchat-media:v1:<base64url JSON>]`, validated
+// before it renders: version 1, an HTTPS URL on a public host, a 32-byte key,
+// two SHA-256 digests, and a size in (0, 2 MiB].
 export function parseRemoteMediaDescriptor(
   content: string,
 ): RemoteMediaDescriptor | null {
@@ -775,9 +774,9 @@ export function parseRemoteMediaDescriptor(
   };
 }
 
-// The marker for a file this node shared, keys sorted as bitchat's encoder
-// sorts them. The caller has the descriptor from its own upload, so it is not
-// validated again here; the parser is what guards what arrives.
+// The marker for a file this node shared, keys sorted. The caller has the
+// descriptor from its own upload, so it is not validated again here; the
+// parser is what guards what arrives.
 export function encodeRemoteMediaMarker(media: RemoteMediaDescriptor): string {
   const json = JSON.stringify({
     h: media.cipherSha256,
@@ -802,15 +801,14 @@ export function parseRemoteMediaMarker(
   return { kind, mimeType, sizeBytes, fileName };
 }
 
-// bitchat never copies a message that even starts like a marker, valid or
-// not, so the key cannot reach the clipboard. The same test suits Airhop's
-// copy and share actions.
+// A message that even starts like a marker, valid or not, is never copied or
+// shared, so the key cannot reach the clipboard.
 export function hasRemoteMediaMarkerPrefix(content: string): boolean {
   const body = parseReply(content)?.body ?? content;
   return trimWhitespaceAndNewlines(body).startsWith(MEDIA_MARKER_PREFIX);
 }
 
-// bitchat's base64url decoder: either alphabet, trailing padding optional,
+// The marker's base64url: either alphabet, trailing padding optional,
 // nothing else. atob alone would also skip whitespace.
 const BASE64_ANY = /^[A-Za-z0-9+/\-_]*=*$/;
 
@@ -822,8 +820,7 @@ function decodeLenientBase64Url(text: string): Uint8Array | null {
 }
 
 // The host of a `URL(string:)` with an https scheme, no user or password, and
-// a public host, or null. Lowercased first, as bitchat reads `url.host` before
-// its host rule.
+// a public host, or null. Lowercased before the host rule.
 export function remoteHttpsHost(raw: string): string | null {
   if (characterCount(raw) > MAX_MEDIA_URL_LENGTH) return null;
   // URL(string:) refuses spaces and controls outright.
@@ -842,7 +839,7 @@ export function isRemoteHttpsURL(raw: string): boolean {
 
 // ---- Reply-aware content keys ----
 
-// bitchat's nickname cap plus a "#abcd" suffix, the longest name a quote
+// The nickname cap plus a "#abcd" suffix, the longest name a quote
 // header honestly carries.
 const MAX_QUOTED_SENDER_UTF8_BYTES = 255 + 5;
 // Eight code points per snippet character leaves room for any real emoji.

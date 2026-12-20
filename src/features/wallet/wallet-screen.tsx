@@ -52,6 +52,7 @@ import {
   confirmSend,
   consolidateMints,
   enableWalletBackup,
+  exactSendQuote,
   getRecoveryPhrase,
   hostOf,
   markBackupVerified,
@@ -98,6 +99,8 @@ import { useBirdFlap } from "@ui/hooks/use-bird-flap";
 import { usePullRefreshColors } from "@ui/hooks/use-pull-refresh";
 import {
   BUTTON_HEIGHT,
+  CHIP_HEIGHT,
+  CHIP_HIT_SLOP,
   DISABLED_OPACITY,
   FontFamily,
   FontSize,
@@ -440,6 +443,7 @@ export default function WalletScreen({
             url: a.mintUrl,
             name: mints[a.mintUrl]?.name,
             description: mints[a.mintUrl]?.description,
+            demo: mints[a.mintUrl]?.demo,
           }),
       ),
     [accounts, mints],
@@ -451,8 +455,8 @@ export default function WalletScreen({
   );
 
   // What the recovery phrase could NOT rebuild: received coins carry the
-  // sender's secrets until a swap re-issues them under ours. The backup sheet
-  // names an amount only where the guarantee does not hold.
+  // sender's secrets until a swap re-issues them under the phrase. The backup
+  // sheet names an amount only where the guarantee does not hold.
   const unbackedBalance = useMemo(
     () =>
       accounts
@@ -662,7 +666,9 @@ export default function WalletScreen({
     try {
       // Quote first so an inexact amount is explained before anything is
       // reserved.
-      const quote = await quoteSend({ amount, unit: primary.unit });
+      const quote = await exactSendQuote(
+        await quoteSend({ amount, unit: primary.unit }),
+      );
       // Also the inexact alert's confirm, which runs after this function's
       // guard has ended, so it owns its busy flag and error report.
       const commit = async (allowInexact: boolean): Promise<void> => {
@@ -670,6 +676,7 @@ export default function WalletScreen({
         try {
           const prepared = await prepareSend({
             amount,
+            mintUrl: quote.mintUrl,
             unit: primary.unit,
             memo: sendMemo.trim() || undefined,
             allowInexact,
@@ -1204,11 +1211,11 @@ export default function WalletScreen({
       );
       return;
     }
-    // Coins from the old phrase stay spendable but stop being restorable.
-    // Asked whenever value is held, not only with backup on: the phrase exists
-    // from wallet creation.
-    // An unreadable phrase counts as a different one: replacing words the
-    // phone could not show is exactly the case to ask about.
+    // Coins from the old phrase stay spendable but stop being restorable, so
+    // this asks whenever value is held, not only with backup on: the phrase
+    // exists from wallet creation. An unreadable phrase counts as a different
+    // one, since replacing words the phone could not show is exactly the case
+    // to ask about.
     const current = await getRecoveryPhrase().catch(() => undefined);
     const samePhrase =
       typeof current === "string" &&
@@ -2194,6 +2201,7 @@ export default function WalletScreen({
                             url: account.mintUrl,
                             name: record?.name,
                             description: record?.description,
+                            demo: record?.demo,
                           }) && (
                             <View style={styles.testBadge}>
                               <UpperText style={styles.testBadgeText}>
@@ -2429,6 +2437,7 @@ export default function WalletScreen({
                     pressed && styles.neutralPressed,
                   ]}
                   onPress={() => setZapNpub(selected ? "" : hex)}
+                  hitSlop={CHIP_HIT_SLOP}
                   accessibilityRole="button"
                   accessibilityState={{ selected }}
                   accessibilityLabel={T("wallet.zap.contact", {
@@ -3133,7 +3142,7 @@ export default function WalletScreen({
               <View style={styles.pickInfo}>
                 <Text style={styles.pickTitle}>{hostOf(account.mintUrl)}</Text>
                 <Text style={styles.pickSub}>
-                  {formatNumber(account.balance)} {account.unit}
+                  {formatUnitAmount(account.balance, account.unit)}
                   {isTarget
                     ? ` ${t("wallet.mint.destination")}`
                     : ` ${t("wallet.mint.will_move")}`}
@@ -3508,12 +3517,18 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.textSecondary,
       fontFamily: FontFamily.mono,
     },
+    // Rows clear two slops so a wrapped chip never takes a tap meant for the
+    // line above.
     zapContacts: {
       flexDirection: "row",
       flexWrap: "wrap",
-      gap: Spacing.xs,
+      columnGap: Spacing.xs,
+      rowGap: CHIP_HIT_SLOP.top + CHIP_HIT_SLOP.bottom,
     },
     zapContactChip: {
+      justifyContent: "center",
+      minHeight: CHIP_HEIGHT,
+      minWidth: MIN_TOUCH,
       paddingHorizontal: Spacing.sm,
       paddingVertical: Spacing.xs,
       borderRadius: Radius.full,
@@ -3835,7 +3850,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     scrollSheet: {
       maxHeight: "80%",
     },
-    // A scrolling body's own spacing.
     sheetBody: {
       gap: Spacing.md,
     },
@@ -3898,8 +3912,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       flexDirection: "row",
       gap: Spacing.sm,
     },
-    // Exactly one Activity row tall, the height of the recovery phrase row
-    // above it, rather than a box held open for rows that are not there.
     activityHint: {
       fontSize: FontSize.sm,
       color: Colors.textMuted,
@@ -3909,6 +3921,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.accent,
       fontWeight: FontWeight.semibold,
     },
+    // Exactly one Activity row tall, the height of the recovery phrase row
+    // above it, rather than a box held open for rows that are not there.
     activityEmpty: {
       minHeight: ACTIVITY_ROW_HEIGHT,
       alignItems: "center",
@@ -4043,6 +4057,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.textInverse,
       fontWeight: FontWeight.bold,
     },
+    // White in both themes: a scanner wants dark modules on a light ground.
     qrFrame: {
       alignSelf: "center",
       padding: Spacing.base,

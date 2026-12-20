@@ -24,9 +24,10 @@ import { bytesToHex } from "@noble/hashes/utils.js";
 import type { LanState } from "@store/mesh-state-store";
 import { dialTargets } from "./lan-dial-policy";
 
-// Retry schedule for a start that was refused. Matches the WiFi ladder: nothing
-// the user is looking at depends on this transport, so being a few seconds late
-// costs nothing and polling a network interface in a pocket is not free.
+// Retry schedule for a start that was refused. Matches the Wi-Fi ladder:
+// nothing the user is looking at depends on this transport, so being a few
+// seconds late costs nothing and polling a network interface in a pocket is not
+// free.
 const BACKOFF_MS = [500, 1500, 4000, 10_000, 30_000] as const;
 
 // Rungs a permission refusal climbs before the ladder stops, about two seconds
@@ -63,7 +64,7 @@ const DIAL_REVIEW_MS = 15_000;
 type LanFailure =
   // No mDNS stack, or an OS below the floor. Permanent.
   | "unsupported"
-  // No network, or not on WiFi. Clears on its own.
+  // No network, or not on Wi-Fi. Clears on its own.
   | "unavailable"
   // Local network access refused. Android asks at runtime; on iOS the prompt is
   // raised by browsing and a refusal is only reversible in Settings.
@@ -161,7 +162,7 @@ export class LANController {
   private disposed = false;
   // Bumped whenever intent changes under an in-flight start, so a resolve that
   // lands late cannot mark the transport started against an intent that has
-  // already moved on. Same guard, and the same reason, as the WiFi controller.
+  // already moved on. Same guard, and the same reason, as the Wi-Fi controller.
   private generation = 0;
 
   setEnabled(enabled: boolean): void {

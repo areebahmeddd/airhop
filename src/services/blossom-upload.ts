@@ -1,8 +1,8 @@
 // Puts an opaque blob on a public Blossom server (BUD-02) and returns its URL.
 //
-// The servers are bitchat's list for encrypted blobs, those it found to
-// accept `application/octet-stream`. A server that fails is passed over for
-// five minutes, so one that is down costs one upload a timeout, not every one.
+// The servers are ones known to accept `application/octet-stream`. A server
+// that fails is passed over for five minutes, so one that is down costs one
+// upload a timeout, not every one.
 
 import { isRemoteHttpsURL } from "@core/mesh/wire/message-interaction";
 import { blossomUploadAuthorization } from "@core/nostr/blossom-auth";
@@ -15,8 +15,6 @@ const SERVERS = [
   "https://blossom.data.haus",
 ] as const;
 
-// bitchat's figures: the request timeout, the cooldown on a failed server,
-// and the most of a reply it reads.
 const UPLOAD_TIMEOUT_MS = 45_000;
 const FAILED_SERVER_COOLDOWN_MS = 5 * 60_000;
 const MAX_RESPONSE_CHARS = 64 * 1024;

@@ -114,11 +114,6 @@ const CATALOG: {
         repo: "https://github.com/expo/expo/tree/main/packages/expo-image-picker",
       },
       {
-        name: "expo-intent-launcher",
-        license: "MIT",
-        repo: "https://github.com/expo/expo/tree/main/packages/expo-intent-launcher",
-      },
-      {
         name: "expo-keep-awake",
         license: "MIT",
         repo: "https://github.com/expo/expo/tree/main/packages/expo-keep-awake",
@@ -188,13 +183,8 @@ const CATALOG: {
   {
     category: "UI & rendering",
     description:
-      "What draws the screen: fonts, icons, assets, gestures, animation, SVG, the globe and QR codes.",
+      "What draws the screen: icons, assets, gestures, animation, SVG, the globe and QR codes.",
     packages: [
-      {
-        name: "@expo-google-fonts/jetbrains-mono",
-        license: "MIT AND OFL-1.1",
-        repo: "https://github.com/expo/google-fonts/tree/main/font-packages/jetbrains-mono",
-      },
       {
         name: "@react-native-vector-icons/feather",
         license: "MIT",
@@ -209,11 +199,6 @@ const CATALOG: {
         name: "expo-asset",
         license: "MIT",
         repo: "https://github.com/expo/expo/tree/main/packages/expo-asset",
-      },
-      {
-        name: "expo-font",
-        license: "MIT",
-        repo: "https://github.com/expo/expo/tree/main/packages/expo-font",
       },
       {
         name: "react-native-gesture-handler",

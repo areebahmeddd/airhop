@@ -27,9 +27,13 @@ function Built() {
       ),
       bitchat: <TextLink href={BITCHAT_URL}>bitchat</TextLink>,
       wire_protocol: (
-        <TextLink href={REPO_LINKS.protocolsDoc}>{T("home.about.link.wire_protocol")}</TextLink>
+        <TextLink href={REPO_LINKS.protocolsDoc}>
+          {T("home.about.link.wire_protocol")}
+        </TextLink>
       ),
-      ecash: <TextLink href="https://en.wikipedia.org/wiki/Ecash">ecash</TextLink>,
+      ecash: (
+        <TextLink href="https://en.wikipedia.org/wiki/Ecash">ecash</TextLink>
+      ),
     }),
     [T],
   );
@@ -61,7 +65,11 @@ function Identity() {
 function Crypto() {
   const nodes = useMemo(
     () => ({
-      noise: <TextLink href="https://noiseprotocol.org/noise.html">Noise XX</TextLink>,
+      noise: (
+        <TextLink href="https://noiseprotocol.org/noise.html">
+          Noise XX
+        </TextLink>
+      ),
       ratchet: (
         <TextLink href="https://signal.org/docs/specifications/doubleratchet">
           Double Ratchet
@@ -79,16 +87,24 @@ function Internet() {
     () => ({
       nostr: <TextLink href="https://nostr.org">Nostr</TextLink>,
       nip17: (
-        <TextLink href="https://github.com/nostr-protocol/nips/blob/master/17.md">NIP-17</TextLink>
+        <TextLink href="https://github.com/nostr-protocol/nips/blob/master/17.md">
+          NIP-17
+        </TextLink>
       ),
       tor: <TextLink href="https://torproject.org">Tor</TextLink>,
-      arti: <TextLink href="https://gitlab.torproject.org/tpo/core/arti">Arti</TextLink>,
+      arti: (
+        <TextLink href="https://gitlab.torproject.org/tpo/core/arti">
+          Arti
+        </TextLink>
+      ),
       obfs4: (
         <TextLink href="https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/obfs4">
           obfs4
         </TextLink>
       ),
-      snowflake: <TextLink href="https://snowflake.torproject.org">Snowflake</TextLink>,
+      snowflake: (
+        <TextLink href="https://snowflake.torproject.org">Snowflake</TextLink>
+      ),
       webtunnel: (
         <TextLink href="https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/webtunnel">
           WebTunnel
@@ -105,12 +121,19 @@ function Payments() {
   const nodes = useMemo(
     () => ({
       cashu: <TextLink href="https://cashu.space">Cashu</TextLink>,
-      ecash: <TextLink href="https://en.wikipedia.org/wiki/Ecash">ecash</TextLink>,
+      ecash: (
+        <TextLink href="https://en.wikipedia.org/wiki/Ecash">ecash</TextLink>
+      ),
     }),
     [],
   );
 
-  return <Paragraph translationKey="home.about.optional.payments.body" nodes={nodes} />;
+  return (
+    <Paragraph
+      translationKey="home.about.optional.payments.body"
+      nodes={nodes}
+    />
+  );
 }
 
 export default function About() {
@@ -130,16 +153,16 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="border-line bg-card mx-auto mt-10 max-w-6xl overflow-hidden rounded-2xl border"
+          className="mx-auto mt-10 max-w-6xl overflow-hidden rounded-2xl border border-line bg-card"
         >
-          <div className="border-line border-b px-6 py-3 select-none">
-            <p className="label text-secondary text-[10px] font-bold tracking-widest">
+          <div className="border-b border-line px-6 py-3 select-none">
+            <p className="label text-[10px] font-bold tracking-widest text-secondary">
               <span aria-hidden="true">&#9679;</span> {T("home.about.card")}
             </p>
           </div>
 
-          <div className="divide-line grid grid-cols-1 md:grid-cols-2 md:divide-x">
-            <div className="text-secondary mono space-y-5 p-6 text-[13px] leading-relaxed sm:p-8">
+          <div className="grid grid-cols-1 divide-line md:grid-cols-2 md:divide-x">
+            <div className="mono space-y-5 p-6 text-[13px] leading-relaxed text-secondary sm:p-8">
               <p>
                 <Built />
               </p>
@@ -151,15 +174,17 @@ export default function About() {
               </p>
             </div>
 
-            <div className="text-secondary border-line mono space-y-5 border-t p-6 text-[13px] leading-relaxed sm:p-8 md:border-t-0">
+            <div className="mono space-y-5 border-t border-line p-6 text-[13px] leading-relaxed text-secondary sm:p-8 md:border-t-0">
               <p>
                 <Internet />
               </p>
               <div>
-                <p className="text-ink font-semibold">{T("home.about.optional.title")}</p>
+                <p className="font-semibold text-ink">
+                  {T("home.about.optional.title")}
+                </p>
                 <ol className="mt-3 list-decimal space-y-2 ps-5">
                   <li>
-                    <span className="text-ink font-semibold">
+                    <span className="font-semibold text-ink">
                       {T("home.about.optional.payments.label")}
                     </span>{" "}
                     <Payments />

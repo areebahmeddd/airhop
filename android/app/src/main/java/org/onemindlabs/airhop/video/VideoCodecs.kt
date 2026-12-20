@@ -1,9 +1,8 @@
 // The MediaCodec and MediaMuxer pieces behind AirhopVideoModule: Annex B
 // helpers, an H.264 encoder fed with camera YUV, and an MP4 writer.
 //
-// A stream encoded here decodes in bitchat and its recording is the same MP4.
-// The wire carries Annex B with 4-byte start codes and SPS + PPS in-band on
-// every IDR.
+// The wire carries LIVE_VIDEO_V1's units: Annex B with 4-byte start codes and
+// SPS + PPS in-band on every IDR, so a stream encoded here decodes in bitchat.
 package org.onemindlabs.airhop.video
 
 import android.media.MediaCodec

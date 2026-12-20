@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Подвал",
   "footer.tagline": "Приватная mesh-связь",
-  "footer.credit": "© Сделано с {heart} автором {author}",
   "footer.group.download": "Загрузка",
   "footer.group.resources": "Материалы",
   "footer.group.social": "Соцсети",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Условия использования",
   "footer.link.privacy": "Политика конфиденциальности",
   "footer.link.license": "Лицензия проекта",
+  "footer.credit": "© Сделано с {heart} автором {author}",
 
-  "settings.theme.group": "Цветовая тема",
-  "settings.theme.light": "Светлая тема",
-  "settings.theme.dark": "Тёмная тема",
   "settings.language.label": "Язык",
   "settings.language.suggestion": "Посмотреть эту страницу на русском",
   "settings.language.dismiss": "Закрыть",
+  "settings.theme.group": "Цветовая тема",
+  "settings.theme.light": "Светлая тема",
+  "settings.theme.dark": "Тёмная тема",
 
   "home.hero.release": "Последний релиз",
   "home.hero.title": "Сообщения, которые работают без интернета.",
@@ -49,12 +49,14 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "без аккаунтов",
   "home.hero.body.no_tracking": "без слежки",
   "home.hero.download": "Скачать приложение",
-  "home.hero.badges": "Лицензия MIT · Бесплатно и с открытым кодом · Работает с bitchat",
   "home.hero.group.mobile": "Мобильные",
   "home.hero.group.other": "Другое",
   "home.hero.option.zapstore": "Подписано в Nostr",
   "home.hero.option.apk": "Прямая загрузка",
   "home.hero.option.soon": "Скоро",
+  "home.hero.option.relay": "Узел-ретранслятор",
+  "home.hero.badges":
+    "Лицензия MIT · Бесплатно и с открытым кодом · Работает с bitchat",
 
   "home.about.eyebrow": "Что такое Airhop",
   "home.about.title": "Большинство приложений зависит от центрального сервера.",
@@ -68,10 +70,11 @@ const strings: Strings = {
   "home.about.body.identity":
     "Ваша личность — это пара ключей {ed25519}, созданная на вашем устройстве и хранящаяся в {ios_keychain} или {android_keystore}. Нет ни аккаунтов, ни регистрации, ничего, что обращалось бы к серверу, то есть после удаления приложения не остаётся ничего, что вело бы к вам.",
   "home.about.body.crypto":
-    "Каждая сессия использует протокол {noise} для аутентифицированного рукопожатия. Живые личные сообщения используют алгоритм {ratchet}, то есть ключ, утекший позже, не откроет уже отправленные сообщения. Экстренное стирание уничтожает все ключи и сообщения за считаные секунды.",
+    "Каждая сессия использует протокол {noise} для аутентифицированного рукопожатия. Живые личные сообщения используют алгоритм {ratchet}, то есть ключ, утекший позже, не откроет уже отправленные сообщения. Экстренное стирание уничтожает все ключи и сообщения менее чем за секунду.",
   "home.about.body.internet":
     "Когда вы и ваш собеседник вне зоны действия Bluetooth, реле {nostr} служат мостом через интернет, используя личные сообщения в обёртке формата {nip17}, поэтому mesh расширяется до глобальной, пока вы оба в сети. Поддержка {tor} доступна на iOS и Android, через {arti}, с мостами {obfs4}, {snowflake} и {webtunnel} для сетей, которые блокируют Tor.",
-  "home.about.optional.title": "В Airhop есть дополнительные функции, которые можно включить:",
+  "home.about.optional.title":
+    "В Airhop есть дополнительные функции, которые можно включить:",
   "home.about.optional.payments.label": "Офлайн-платежи:",
   "home.about.optional.payments.body":
     "Отправляйте и получайте платежи через mesh по протоколу {cashu} {ecash}.",
@@ -89,7 +92,8 @@ const strings: Strings = {
   "home.situations.offgrid.line":
     "Второй день на маршруте. Последняя палочка сигнала пропала вчера.",
   "home.situations.protest.label": "Протест",
-  "home.situations.protest.line": "QR-код на листовке открывает зашифрованный канал для шествия.",
+  "home.situations.protest.line":
+    "QR-код на листовке открывает зашифрованный канал для шествия.",
   "home.situations.festival.label": "Фестиваль",
   "home.situations.festival.line":
     "На площадке нет сигнала. Сообщения перескакивают через телефоны незнакомцев.",
@@ -120,7 +124,7 @@ const strings: Strings = {
     "Экран кошелька приложения Airhop с балансом ecash, который можно отправить через Bluetooth.",
   "home.showcase.identity.title": "Личность",
   "home.showcase.identity.caption":
-    "Без регистрации, без номера телефона, без почты. Только ключ, который никогда не покидает этот телефон.",
+    "Без регистрации, без номера телефона, без почты. Только ключ, который есть лишь на вашем телефоне.",
   "home.showcase.identity.alt":
     "Экран профиля приложения Airhop с личностью, созданной на устройстве, без аккаунта.",
 
@@ -159,24 +163,29 @@ const strings: Strings = {
   "home.features.messaging.summary":
     "Всё, что есть у мессенджера, при нулевой инфраструктуре позади.",
   "home.features.messaging.dms.name": "Приватные личные сообщения",
-  "home.features.messaging.dms.line": "Сквозное шифрование, отметки о доставке и прочтении.",
-  "home.features.messaging.location.name": "Каналы по местоположению",
-  "home.features.messaging.location.line": "Комнаты, привязанные к месту, от квартала до региона.",
+  "home.features.messaging.dms.line":
+    "Сквозное шифрование, отметки о доставке и прочтении.",
   "home.features.messaging.groups.name": "Приватные каналы и группы",
   "home.features.messaging.groups.line":
     "Ссылки-приглашения в комнату или подписанный список до 64 участников.",
+  "home.features.messaging.location.name": "Каналы по местоположению",
+  "home.features.messaging.location.line":
+    "Комнаты, привязанные к месту, от квартала до региона.",
   "home.features.messaging.board.name": "Доска объявлений",
-  "home.features.messaging.board.line": "Объявления, закреплённые за районом на срок до семи дней.",
+  "home.features.messaging.board.line":
+    "Объявления, закреплённые за районом на срок до семи дней.",
+  "home.features.messaging.files.name": "Фото, видео и файлы",
+  "home.features.messaging.files.line":
+    "Любой формат, до 1 МиБ, сигнал не нужен.",
+  "home.features.messaging.notes.name": "Голосовые заметки",
+  "home.features.messaging.notes.line":
+    "Запись голоса, быстрее, чем набирать указания.",
   "home.features.messaging.voice.name": "Живой голос и видео",
   "home.features.messaging.voice.line":
     "Удерживайте микрофон, чтобы говорить, или ведите прямой эфир с камеры для всех в зоне действия.",
   "home.features.messaging.ring.name": "Позвонить",
   "home.features.messaging.ring.line":
     "Заставьте телефон контакта поблизости зазвонить, чтобы он проверил сообщения.",
-  "home.features.messaging.notes.name": "Голосовые заметки",
-  "home.features.messaging.notes.line": "Запись голоса, быстрее, чем набирать указания.",
-  "home.features.messaging.files.name": "Фото, видео и файлы",
-  "home.features.messaging.files.line": "Любой формат, до 1 МиБ, сигнал не нужен.",
   "home.features.messaging.forward.name": "Сохранить и передать",
   "home.features.messaging.forward.line":
     "Запечатано и перенесено телефоном поблизости, пока не дойдёт до адресата.",
@@ -184,36 +193,44 @@ const strings: Strings = {
   "home.features.identity.title": "Личность",
   "home.features.identity.summary": "Нечего регистрировать, нечего изымать.",
   "home.features.identity.keys.name": "Личность как пара ключей",
-  "home.features.identity.keys.line": "Создана на этом телефоне, хранится в хранилище ключей ОС.",
+  "home.features.identity.keys.line":
+    "Создана на этом телефоне, хранится в хранилище ключей ОС.",
   "home.features.identity.names.name": "Читаемые имена",
   "home.features.identity.names.line":
     "Выводятся из вашего ключа, их не выбирают и не регистрируют.",
   "home.features.identity.qr.name": "Контакты по QR",
-  "home.features.identity.qr.line": "Одно сканирование передаёт их ключи, а не только имя.",
+  "home.features.identity.qr.line":
+    "Одно сканирование передаёт их ключи, а не только имя.",
   "home.features.identity.forward.name": "Прямая секретность",
-  "home.features.identity.forward.line": "Утёкший ключ не откроет прошлые сообщения.",
+  "home.features.identity.forward.line":
+    "Утёкший ключ не откроет прошлые сообщения.",
   "home.features.identity.move.name": "Переезд на новый телефон",
-  "home.features.identity.move.line": "Чаты и кошелёк переезжают, а старый телефон стирает себя.",
+  "home.features.identity.move.line":
+    "Чаты и кошелёк переезжают, а старый телефон стирает себя.",
   "home.features.identity.panic.name": "Экстренное стирание",
-  "home.features.identity.panic.line": "Все ключи и сообщения уничтожаются за считаные секунды.",
+  "home.features.identity.panic.line":
+    "Все ключи и сообщения уничтожаются менее чем за секунду.",
 
   "home.features.networking.title": "Сеть",
   "home.features.networking.summary": "Телефоны и есть сеть.",
   "home.features.networking.mesh.name": "Bluetooth-mesh",
   "home.features.networking.mesh.line":
     "Без интернета, без роутера, на телефонах, которые у людей уже есть.",
-  "home.features.networking.lan.name": "Локальная сеть",
-  "home.features.networking.lan.line": "Общий Wi-Fi или точка доступа, iPhone и Android вместе.",
   "home.features.networking.hops.name": "Ретрансляция по цепочке",
   "home.features.networking.hops.line":
     "Каждый телефон передаёт сообщения дальше, до семи переходов.",
+  "home.features.networking.wifi.name": "Быстрый путь по Wi-Fi",
+  "home.features.networking.wifi.line":
+    "Быстрее передача между двумя Android или двумя iPhone.",
+  "home.features.networking.lan.name": "Локальная сеть",
+  "home.features.networking.lan.line":
+    "Общий Wi-Fi или точка доступа, iPhone и Android вместе.",
   "home.features.networking.bridge.name": "Мост между mesh",
   "home.features.networking.bridge.line":
     "Связывает ваш публичный чат с группой за пределами зоны действия через интернет.",
-  "home.features.networking.wifi.name": "Быстрый путь по Wi-Fi",
-  "home.features.networking.wifi.line": "Быстрее передача между двумя Android или двумя iPhone.",
   "home.features.networking.bitchat.name": "Совместимость с bitchat",
-  "home.features.networking.bitchat.line": "Оба приложения входят в одну mesh без настройки.",
+  "home.features.networking.bitchat.line":
+    "Оба приложения входят в одну mesh без настройки.",
 
   "home.features.internet.title": "Интернет",
   "home.features.internet.summary": "Дополнение, но никогда не требование.",
@@ -231,16 +248,20 @@ const strings: Strings = {
     "Маршрутизация на обеих платформах, чтобы реле никогда не видели ваш IP.",
 
   "home.features.optional.title": "Дополнительно",
-  "home.features.optional.summary": "По умолчанию выключено. Включается, когда захотите.",
+  "home.features.optional.summary":
+    "По умолчанию выключено. Включается, когда захотите.",
   "home.features.optional.cashu.name": "Ecash на Cashu",
-  "home.features.optional.cashu.line": "Платите человеку рядом, когда ни один телефон не в сети.",
+  "home.features.optional.cashu.line":
+    "Платите человеку рядом, когда ни один телефон не в сети.",
   "home.features.optional.lightning.name": "Lightning",
-  "home.features.optional.lightning.line": "Пополнение и вывод в биткоине через сеть Lightning.",
+  "home.features.optional.lightning.line":
+    "Пополнение и вывод в биткоине через сеть Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
     "Платите контакту в Nostr с блокировкой на его ключ, чтобы потратить мог только он.",
   "home.features.optional.recovery.name": "Восстановление кошелька",
-  "home.features.optional.recovery.line": "Двенадцать слов восстановят баланс на новом телефоне.",
+  "home.features.optional.recovery.line":
+    "Двенадцать слов восстановят баланс на новом телефоне.",
 
   "home.compare.eyebrow": "Сравнение",
   "home.compare.title": "Офлайн, без отдельного железа и открыто.",
@@ -267,7 +288,8 @@ const strings: Strings = {
   "home.explore.sub":
     "Код, протокол и планы открыты. Ограничения тоже. Проверьте сами, прежде чем верить нам на слово.",
   "home.explore.audit.chip": "Аудит ожидается",
-  "home.explore.audit.headline": "Airhop ещё не проходил внешний аудит безопасности.",
+  "home.explore.audit.headline":
+    "Airhop ещё не проходил внешний аудит безопасности.",
   "home.explore.audit.body":
     "{headline} Весь код проверяется лично и прогоняется через {review} перед выпуском, а используемая криптографическая библиотека прошла аудит Cure53, но это не заменяет формальный аудит самого приложения. Он запланирован на {version}. До тех пор не полагайтесь на приложение в чувствительных сценариях.",
   "home.explore.audit.link.review": "агент проверки безопасности",
@@ -281,9 +303,11 @@ const strings: Strings = {
   "home.explore.architecture.desc":
     "Полный технический разбор, от нажатия «отправить» до байтов в эфире.",
   "home.explore.roadmap.title": "Дорожная карта",
-  "home.explore.roadmap.desc": "Цели версий от v0.5.0 до v2.0.0, включая запланированный аудит.",
+  "home.explore.roadmap.desc":
+    "Цели версий от v0.5.0 до v2.0.0, включая запланированный аудит.",
   "home.explore.vision.title": "Видение",
-  "home.explore.vision.desc": "Зачем существует Airhop и какие принципы не меняются под давлением.",
+  "home.explore.vision.desc":
+    "Зачем существует Airhop и какие принципы не меняются под давлением.",
   "home.explore.brand.title": "Брендбук",
   "home.explore.brand.desc":
     "Пиксельная птица, токены цвета и типографики, материалы для прессы и заготовки текстов.",
@@ -322,7 +346,8 @@ const strings: Strings = {
   "page.terms.title": "Условия использования",
 
   "page.notfound.title": "Страница не найдена",
-  "page.notfound.body": "Страница, которую вы ищете, не существует или была перемещена.",
+  "page.notfound.body":
+    "Страница, которую вы ищете, не существует или была перемещена.",
 
   "page.english_only": "Эта страница доступна только на английском языке.",
 
@@ -356,11 +381,13 @@ const strings: Strings = {
   "seo.privacy.breadcrumb": "Политика конфиденциальности",
 
   "seo.terms.title": "Условия использования — Airhop",
-  "seo.terms.description": "Условия, регулирующие использование приложения и сайта Airhop.",
+  "seo.terms.description":
+    "Условия, регулирующие использование приложения и сайта Airhop.",
   "seo.terms.breadcrumb": "Условия использования",
 
   "seo.notfound.title": "Страница не найдена — Airhop",
-  "seo.notfound.description": "Страница, которую вы ищете, не существует или была перемещена.",
+  "seo.notfound.description":
+    "Страница, которую вы ищете, не существует или была перемещена.",
 };
 
 const plurals: Plurals = {

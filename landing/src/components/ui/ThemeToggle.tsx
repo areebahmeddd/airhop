@@ -45,7 +45,8 @@ const OPTIONS: {
 ];
 
 function spin(node: SVGGElement | null) {
-  if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    return;
 
   const step = getComputedStyle(node).getPropertyValue("--spin-step").trim();
   const easing = getComputedStyle(document.documentElement)
@@ -63,7 +64,10 @@ function spin(node: SVGGElement | null) {
 export default function ThemeToggle() {
   const T = useT();
   const theme = useTheme();
-  const marks = useRef<Record<Theme, SVGGElement | null>>({ light: null, dark: null });
+  const marks = useRef<Record<Theme, SVGGElement | null>>({
+    light: null,
+    dark: null,
+  });
 
   const pick = (value: Theme) => {
     spin(marks.current[value]);
@@ -74,12 +78,14 @@ export default function ThemeToggle() {
     <div
       role="group"
       aria-label={T("settings.theme.group")}
-      className="border-line bg-inner relative flex h-7 shrink-0 items-center rounded-full border p-px"
+      className="relative flex h-7 shrink-0 items-center rounded-full border border-line bg-inner p-px"
     >
       <span
         aria-hidden="true"
-        className={`theme-knob bg-canvas pointer-events-none absolute start-px top-px h-6 w-6 rounded-full transition-transform duration-200 ease-out ${
-          theme === "dark" ? "translate-x-6 rtl:-translate-x-6" : "translate-x-0"
+        className={`theme-knob pointer-events-none absolute start-px top-px h-6 w-6 rounded-full bg-canvas transition-transform duration-200 ease-out ${
+          theme === "dark"
+            ? "translate-x-6 rtl:-translate-x-6"
+            : "translate-x-0"
         }`}
       />
       {OPTIONS.map(({ value, labelKey, active, mark, glyph }) => (

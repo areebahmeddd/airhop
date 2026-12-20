@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "ქვედა ნაწილი",
   "footer.tagline": "პირადი მეშ-კომუნიკაცია",
-  "footer.credit": "© შექმნა {author}-მა {heart}-ით",
   "footer.group.download": "ჩამოტვირთვა",
   "footer.group.resources": "რესურსები",
   "footer.group.social": "სოციალური",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "მომსახურების პირობები",
   "footer.link.privacy": "კონფიდენციალურობის პოლიტიკა",
   "footer.link.license": "პროექტის ლიცენზია",
+  "footer.credit": "© შექმნა {author}-მა {heart}-ით",
 
-  "settings.theme.group": "ფერის თემა",
-  "settings.theme.light": "ღია თემა",
-  "settings.theme.dark": "მუქი თემა",
   "settings.language.label": "ენა",
   "settings.language.suggestion": "იხილეთ ეს გვერდი ქართულად",
   "settings.language.dismiss": "დახურვა",
+  "settings.theme.group": "ფერის თემა",
+  "settings.theme.light": "ღია თემა",
+  "settings.theme.dark": "მუქი თემა",
 
   "home.hero.release": "უახლესი გამოშვება",
   "home.hero.title": "შეტყობინებები, რომლებიც ინტერნეტის გარეშე მუშაობს.",
@@ -49,15 +49,17 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "ანგარიშების გარეშე",
   "home.hero.body.no_tracking": "თვალყურის დევნების გარეშე",
   "home.hero.download": "აპლიკაციის ჩამოტვირთვა",
-  "home.hero.badges": "MIT ლიცენზია · უფასო და ღია კოდით · მუშაობს bitchat-თან",
   "home.hero.group.mobile": "მობილური",
   "home.hero.group.other": "სხვა",
   "home.hero.option.zapstore": "ხელმოწერილია Nostr-ზე",
   "home.hero.option.apk": "პირდაპირი ჩამოტვირთვა",
   "home.hero.option.soon": "მალე",
+  "home.hero.option.relay": "სარელეო კვანძი",
+  "home.hero.badges": "MIT ლიცენზია · უფასო და ღია კოდით · მუშაობს bitchat-თან",
 
   "home.about.eyebrow": "რა არის Airhop",
-  "home.about.title": "აპლიკაციების უმეტესობა ცენტრალურ სერვერზეა დამოკიდებული.",
+  "home.about.title":
+    "აპლიკაციების უმეტესობა ცენტრალურ სერვერზეა დამოკიდებული.",
   "home.about.sub":
     "სერვერზე შეიძლება თვალყური ადევნონ, გამორთონ ან დაბლოკონ. Airhop-ს ასეთი არ აქვს, ამიტომ არც კომპანიაა, ვისზეც ზეწოლა მოხდება, და არც სერვისი, რომელსაც დახურავენ.",
   "home.about.card": "ტექნიკური მიმოხილვა",
@@ -68,7 +70,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "თქვენი ვინაობა არის {ed25519} გასაღებების წყვილი, რომელიც თქვენს მოწყობილობაზე იქმნება და ინახება {ios_keychain}-ში ან {android_keystore}-ში. არც ანგარიშებია, არც რეგისტრაცია და არაფერი, რაც სერვერს შეეხება, ამიტომ აპლიკაციის წაშლის შემდეგ არაფერი რჩება, რაც თქვენამდე მიიყვანს.",
   "home.about.body.crypto":
-    "თითოეული სესია ავთენტიფიცირებული ხელის ჩამორთმევისთვის {noise} პროტოკოლს იყენებს. პირდაპირი ცოცხალი შეტყობინებები {ratchet} ალგორითმს იყენებს, ამიტომ მოგვიანებით გაჟონილი გასაღებით უკვე გაგზავნილ შეტყობინებებს ვერ გახსნიან. საგანგებო წაშლა ყველა გასაღებსა და შეტყობინებას წამებში ანადგურებს.",
+    "თითოეული სესია ავთენტიფიცირებული ხელის ჩამორთმევისთვის {noise} პროტოკოლს იყენებს. პირდაპირი ცოცხალი შეტყობინებები {ratchet} ალგორითმს იყენებს, ამიტომ მოგვიანებით გაჟონილი გასაღებით უკვე გაგზავნილ შეტყობინებებს ვერ გახსნიან. საგანგებო წაშლა ყველა გასაღებსა და შეტყობინებას წამზე ნაკლებ დროში ანადგურებს.",
   "home.about.body.internet":
     "როცა თქვენ და კონტაქტი ბლუთუზის მიღმა ხართ, {nostr} რელეები ინტერნეტ-ხიდად მუშაობს და {nip17} ფორმის შეფუთულ პირად შეტყობინებებს იყენებს, ასე რომ მეში გლობალურად ვრცელდება, სანამ ორივე ონლაინ ხართ. {tor}-ის მხარდაჭერა არსებობს iOS-სა და Android-ზე, {arti}-ით, {obfs4}-ის, {snowflake}-ისა და {webtunnel}-ის ხიდებით იმ ქსელებისთვის, რომლებიც Tor-ს ბლოკავს.",
   "home.about.optional.title":
@@ -89,7 +91,8 @@ const strings: Strings = {
   "home.situations.offgrid.label": "ქსელს გარეთ",
   "home.situations.offgrid.line": "ბილიკზე მეორე დღეა. ბოლო ზოლი გუშინ გაქრა.",
   "home.situations.protest.label": "აქცია",
-  "home.situations.protest.line": "ფლაერზე დატანილი QR კოდი მსვლელობისთვის დაშიფრულ არხს ხსნის.",
+  "home.situations.protest.line":
+    "ფლაერზე დატანილი QR კოდი მსვლელობისთვის დაშიფრულ არხს ხსნის.",
   "home.situations.festival.label": "ფესტივალი",
   "home.situations.festival.line":
     "ტერიტორიაზე კავშირი არ არის. შეტყობინებები უცნობების ტელეფონებით მიდის.",
@@ -120,7 +123,7 @@ const strings: Strings = {
     "Airhop-ის აპლიკაციის საფულის ეკრანი, სადაც ჩანს ecash-ის ბალანსი, რომლის გაგზავნაც ბლუთუზით შეიძლება.",
   "home.showcase.identity.title": "ვინაობა",
   "home.showcase.identity.caption":
-    "არც რეგისტრაცია, არც ტელეფონის ნომერი, არც ელფოსტა. მხოლოდ გასაღები, რომელიც ამ ტელეფონს არასდროს ტოვებს.",
+    "არც რეგისტრაცია, არც ტელეფონის ნომერი, არც ელფოსტა. მხოლოდ გასაღები, რომელიც მხოლოდ თქვენს ტელეფონზეა.",
   "home.showcase.identity.alt":
     "Airhop-ის აპლიკაციის პროფილის ეკრანი, სადაც ჩანს მოწყობილობაზე შექმნილი ვინაობა ანგარიშის გარეშე.",
 
@@ -161,29 +164,34 @@ const strings: Strings = {
   "home.features.messaging.dms.name": "პირადი შეტყობინებები",
   "home.features.messaging.dms.line":
     "ბოლოდან ბოლომდე დაშიფრული, მიწოდებისა და წაკითხვის დადასტურებით.",
-  "home.features.messaging.location.name": "მდებარეობის არხები",
-  "home.features.messaging.location.line": "ადგილთან მიბმული ოთახები, ერთი კვარტლიდან რეგიონამდე.",
   "home.features.messaging.groups.name": "პირადი არხები და ჯგუფები",
   "home.features.messaging.groups.line":
     "მოსაწვევი ბმულები ოთახისთვის, ან ხელმოწერილი სია 64 კაცამდე.",
+  "home.features.messaging.location.name": "მდებარეობის არხები",
+  "home.features.messaging.location.line":
+    "ადგილთან მიბმული ოთახები, ერთი კვარტლიდან რეგიონამდე.",
   "home.features.messaging.board.name": "საინფორმაციო დაფა",
-  "home.features.messaging.board.line": "ზონაზე მიმაგრებული განცხადებები შვიდ დღემდე.",
+  "home.features.messaging.board.line":
+    "ზონაზე მიმაგრებული განცხადებები შვიდ დღემდე.",
+  "home.features.messaging.files.name": "ფოტოები, ვიდეო და ფაილები",
+  "home.features.messaging.files.line":
+    "ნებისმიერი ფორმატი, 1 MiB-მდე, კავშირის გარეშე.",
+  "home.features.messaging.notes.name": "ხმოვანი ჩანაწერები",
+  "home.features.messaging.notes.line":
+    "ჩაწერილი აუდიო, მიმართულებების აკრეფაზე სწრაფი.",
   "home.features.messaging.voice.name": "ცოცხალი ხმა და ვიდეო",
   "home.features.messaging.voice.line":
     "დააჭირეთ მიკროფონს და ილაპარაკეთ, ან გადაეცით პირდაპირ კამერით, ყველას, ვინც მიწვდომაშია.",
   "home.features.messaging.ring.name": "დარეკვა",
   "home.features.messaging.ring.line":
     "დაარეკინეთ ახლომდებარე კონტაქტის ტელეფონი, რომ შეტყობინებები შეამოწმოს.",
-  "home.features.messaging.notes.name": "ხმოვანი ჩანაწერები",
-  "home.features.messaging.notes.line": "ჩაწერილი აუდიო, მიმართულებების აკრეფაზე სწრაფი.",
-  "home.features.messaging.files.name": "ფოტოები, ვიდეო და ფაილები",
-  "home.features.messaging.files.line": "ნებისმიერი ფორმატი, 1 MiB-მდე, კავშირის გარეშე.",
   "home.features.messaging.forward.name": "შენახვა და გადაცემა",
   "home.features.messaging.forward.line":
     "დალუქული და ახლომდებარე ტელეფონით ტარებული, სანამ მათ არ მიაღწევს.",
 
   "home.features.identity.title": "ვინაობა",
-  "home.features.identity.summary": "არაფერია დასარეგისტრირებელი, არაფერია ჩამოსართმევი.",
+  "home.features.identity.summary":
+    "არაფერია დასარეგისტრირებელი, არაფერია ჩამოსართმევი.",
   "home.features.identity.keys.name": "გასაღებების წყვილი როგორც ვინაობა",
   "home.features.identity.keys.line":
     "ამ ტელეფონზე შექმნილი, სისტემის გასაღებთა სათავსოში შენახული.",
@@ -191,29 +199,35 @@ const strings: Strings = {
   "home.features.identity.names.line":
     "თქვენი გასაღებიდან მიღებული, არც არჩეული და არც დარეგისტრირებული.",
   "home.features.identity.qr.name": "QR-კონტაქტები",
-  "home.features.identity.qr.line": "ერთი სკანირება მათ გასაღებებს ატარებს, და არა მხოლოდ სახელს.",
+  "home.features.identity.qr.line":
+    "ერთი სკანირება მათ გასაღებებს ატარებს, და არა მხოლოდ სახელს.",
   "home.features.identity.forward.name": "წინმსწრები საიდუმლოება",
-  "home.features.identity.forward.line": "გაჟონილი გასაღები წარსულ შეტყობინებებს ვერ ხსნის.",
+  "home.features.identity.forward.line":
+    "გაჟონილი გასაღები წარსულ შეტყობინებებს ვერ ხსნის.",
   "home.features.identity.move.name": "ახალ ტელეფონზე გადატანა",
-  "home.features.identity.move.line": "ჩატები და საფულე გადადის, შემდეგ ძველი ტელეფონი თავს შლის.",
+  "home.features.identity.move.line":
+    "ჩატები და საფულე გადადის, შემდეგ ძველი ტელეფონი თავს შლის.",
   "home.features.identity.panic.name": "საგანგებო წაშლა",
-  "home.features.identity.panic.line": "ყველა გასაღები და შეტყობინება წამებში ნადგურდება.",
+  "home.features.identity.panic.line":
+    "ყველა გასაღები და შეტყობინება წამზე ნაკლებ დროში ნადგურდება.",
 
   "home.features.networking.title": "ქსელი",
   "home.features.networking.summary": "ტელეფონები თავად არიან ქსელი.",
   "home.features.networking.mesh.name": "ბლუთუზ-მეში",
   "home.features.networking.mesh.line":
     "არც ინტერნეტი, არც როუტერი, იმ ტელეფონებზე, რომლებიც ხალხს უკვე აქვს.",
-  "home.features.networking.lan.name": "ლოკალური ქსელი",
-  "home.features.networking.lan.line": "საერთო Wi-Fi ან ჰოტსპოტი, iPhone და Android ერთად.",
   "home.features.networking.hops.name": "მრავალსაფეხურიანი რელე",
   "home.features.networking.hops.line":
     "ყოველი ტელეფონი შეტყობინებებს გადასცემს, შვიდ საფეხურამდე.",
+  "home.features.networking.wifi.name": "Wi-Fi-ის სწრაფი გზა",
+  "home.features.networking.wifi.line":
+    "უფრო სწრაფი გადაცემა ორ Android-ს ან ორ iPhone-ს შორის.",
+  "home.features.networking.lan.name": "ლოკალური ქსელი",
+  "home.features.networking.lan.line":
+    "საერთო Wi-Fi ან ჰოტსპოტი, iPhone და Android ერთად.",
   "home.features.networking.bridge.name": "მეშ-ხიდი",
   "home.features.networking.bridge.line":
     "აკავშირებს თქვენს საჯარო მიმოწერას მიწვდომის მიღმა მყოფ ჯგუფთან ინტერნეტით.",
-  "home.features.networking.wifi.name": "Wi-Fi-ის სწრაფი გზა",
-  "home.features.networking.wifi.line": "უფრო სწრაფი გადაცემა ორ Android-ს ან ორ iPhone-ს შორის.",
   "home.features.networking.bitchat.name": "bitchat-თან თავსებადი",
   "home.features.networking.bitchat.line":
     "ორივე აპლიკაცია იმავე მეშს უერთდება კონფიგურაციის გარეშე.",
@@ -234,17 +248,20 @@ const strings: Strings = {
     "ორივე პლატფორმაზე გატარებული, ამიტომ რელეები თქვენს IP-ს ვერასდროს ხედავენ.",
 
   "home.features.optional.title": "არასავალდებულო",
-  "home.features.optional.summary": "ნაგულისხმევად გამორთული. ჩართული, როცა მოგინდებათ.",
+  "home.features.optional.summary":
+    "ნაგულისხმევად გამორთული. ჩართული, როცა მოგინდებათ.",
   "home.features.optional.cashu.name": "Cashu ecash",
   "home.features.optional.cashu.line":
     "გადაუხადეთ გვერდით მდგომს, ისე რომ არცერთი ტელეფონი ონლაინ არ იყოს.",
   "home.features.optional.lightning.name": "Lightning",
-  "home.features.optional.lightning.line": "შეავსეთ ან გაიტანეთ bitcoin-ში Lightning-ის ქსელით.",
+  "home.features.optional.lightning.line":
+    "შეავსეთ ან გაიტანეთ bitcoin-ში Lightning-ის ქსელით.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
     "გადაუხადეთ Nostr-ის კონტაქტს, მის გასაღებზე ჩაკეტილად, რომ მხოლოდ მან შეძლოს მისი დახარჯვა.",
   "home.features.optional.recovery.name": "საფულის აღდგენა",
-  "home.features.optional.recovery.line": "თორმეტი სიტყვა ახალ ტელეფონზე თქვენს ნაშთს აღადგენს.",
+  "home.features.optional.recovery.line":
+    "თორმეტი სიტყვა ახალ ტელეფონზე თქვენს ნაშთს აღადგენს.",
 
   "home.compare.eyebrow": "როგორ ედრება",
   "home.compare.title": "ოფლაინ, დამატებითი მოწყობილობის გარეშე და ღია.",
@@ -258,7 +275,8 @@ const strings: Strings = {
   "home.compare.col.open_source": "ღია კოდი",
   "home.compare.mark.yes": "დიახ",
   "home.compare.mark.no": "არა",
-  "home.compare.mark.partial": "ნაწილობრივ, კლიენტები ღია კოდისაა, სერვერები არა",
+  "home.compare.mark.partial":
+    "ნაწილობრივ, კლიენტები ღია კოდისაა, სერვერები არა",
   "home.compare.mark.partial_hint": "კლიენტები ღია კოდისაა, სერვერები არა",
   "home.compare.transport.servers": "ცენტრალიზებული სერვერები",
   "home.compare.transport.onion": "ხახვისებრი მარშრუტიზაცია (სერვის-კვანძები)",
@@ -271,7 +289,8 @@ const strings: Strings = {
   "home.explore.sub":
     "კოდი, პროტოკოლი და გეგმები საჯაროა. შეზღუდვებიც. შეამოწმეთ თავად, სანამ ჩვენს სიტყვას დაუჯერებთ.",
   "home.explore.audit.chip": "აუდიტი მოსალოდნელია",
-  "home.explore.audit.headline": "Airhop-ს ჯერ არ ჩაუტარებია გარე უსაფრთხოების აუდიტი.",
+  "home.explore.audit.headline":
+    "Airhop-ს ჯერ არ ჩაუტარებია გარე უსაფრთხოების აუდიტი.",
   "home.explore.audit.body":
     "{headline} მთელი კოდი პირადად მოწმდება და გამოშვებამდე {review}-ს გაივლის, ხოლო კრიპტოგრაფიული ბიბლიოთეკა, რომელსაც ის იყენებს, Cure53-ის მიერ არის აუდიტირებული, მაგრამ ეს თავად აპლიკაციის ფორმალურ აუდიტს არ ანაცვლებს. ერთი დაგეგმილია {version}-ისთვის. მანამდე ნუ დაეყრდნობით მას მგრძნობიარე შემთხვევებში.",
   "home.explore.audit.link.review": "უსაფრთხოების მიმოხილვის აგენტი",
@@ -367,7 +386,8 @@ const strings: Strings = {
   "seo.terms.breadcrumb": "მომსახურების პირობები",
 
   "seo.notfound.title": "გვერდი ვერ მოიძებნა — Airhop",
-  "seo.notfound.description": "გვერდი, რომელსაც ეძებთ, არ არსებობს ან გადატანილია.",
+  "seo.notfound.description":
+    "გვერდი, რომელსაც ეძებთ, არ არსებობს ან გადატანილია.",
 };
 
 const plurals: Plurals = {

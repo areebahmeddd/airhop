@@ -316,13 +316,6 @@ export const SETTINGS_INDEX = [
     target: { kind: "sheet", sheet: "appearance" },
   },
   {
-    key: "font",
-    labelKey: "settings.group.font",
-    sectionKey: "settings.section.appearance",
-    icon: "type",
-    target: { kind: "sheet", sheet: "appearance" },
-  },
-  {
     key: "language",
     labelKey: "settings.group.language",
     sectionKey: "settings.section.appearance",

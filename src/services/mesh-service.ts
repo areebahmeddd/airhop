@@ -58,6 +58,7 @@ import {
   isAnnounceFresh,
   type AnnounceInfo,
 } from "@core/mesh/discovery/announce-manager";
+import { normalizeNickname } from "@core/mesh/discovery/nickname";
 import {
   LinkRegistry,
   TRANSPORT_KINDS,
@@ -125,7 +126,7 @@ import { GossipSync, isSyncReplyInWindow } from "@core/mesh/sync/gossip-sync";
 import { RequestSyncManager } from "@core/mesh/sync/request-sync-manager";
 import {
   BLE_PACKET_BUDGET,
-  LIVE_VIDEO_QUALITIES,
+  liveVideoQualityFor,
   WIFI_PACKET_BUDGET,
   type LiveVideoQuality,
 } from "@core/mesh/video/live-video-quality";
@@ -437,7 +438,7 @@ const OUTBOX_SWEEP_INTERVAL_MS = 45_000;
 // Events arrive in bursts: a foreground round trip alone raises several.
 const OUTBOX_RETRY_MIN_INTERVAL_MS = 10_000;
 
-// The wait before the first sync request to a new direct peer, bitchat's.
+// The wait before the first sync request to a new direct peer.
 const INITIAL_SYNC_DELAY_MS = 1_000;
 
 // Where a channel message actually went. `meshLinks === 0 && !nostr` means it
@@ -460,8 +461,8 @@ export interface ChannelSendResult {
   settled?: Promise<ChannelSendResult>;
 }
 
-// What a group send actually achieved. Groups have no delivery receipts on
-// Airhop or bitchat, so this is the only honest signal the UI ever gets.
+// What a group send actually achieved. Groups have no delivery receipts, so
+// this is the only honest signal the UI ever gets.
 export interface GroupSendResult {
   // We held the group and its key, and the packet was built and handed to the
   // radio.
@@ -522,11 +523,9 @@ const INBOX_LOOKBACK_SECONDS = OUTBOX_TTL_MS / 1000;
 const MESH_PONG_MIN_INTERVAL_MS = 100;
 
 // A Noise handshake with no reply within this window is treated as dead and
-// dropped lazily on the next send, so a lost msg2/msg3 (or a peer that went away
-// mid-handshake) never wedges future mesh DMs to that peer. bitchat gets the same
-// recovery from event-driven session clears (decrypt failure, stale-link
-// announce); an age check is the equivalent safety net here. Generous enough to
-// cover a multi-hop round trip.
+// dropped lazily on the next send, so a lost msg2/msg3 (or a peer that went
+// away mid-handshake) never wedges future mesh DMs to that peer. Generous
+// enough to cover a multi-hop round trip.
 const HANDSHAKE_TIMEOUT_MS = 30_000;
 
 // A 32-byte key as stored hex.
@@ -535,18 +534,17 @@ const HEX_32 = /^[0-9a-f]{64}$/;
 // Cap on each per-session record of ids seen or sent, dropping the oldest.
 const MAX_REMEMBERED_IDS = 2000;
 
-// Owners whose prekey bundle is held awaiting their proof, bitchat's cap.
+// Owners whose prekey bundle is held awaiting their proof.
 const PENDING_PREKEY_BUNDLE_CAP = 64;
 
 // How stale a live-voice frame may be before it is treated as a straggler or a
-// replay rather than something anyone should start hearing. bitchat's
-// bound.
+// replay rather than something anyone should start hearing.
 export const PTT_FRAME_MAX_AGE_MS = 30_000;
 
 const KEY_REFUSED_ROW_PREFIX = "key-refused-";
 
 // How far a packet's timestamp may sit from our clock before we refuse to carry
-// or act on it, bitchat's window.
+// or act on it.
 //
 // This is the general replay bound. The deduplicator cannot be it: its window is
 // five minutes and its state is per device, so it says nothing about a phone
@@ -636,7 +634,7 @@ interface HeldSession {
 }
 
 // Schnorr checks spent per minute deciding whether to relay a broadcast
-// carrier, bitchat's budget, so junk cannot keep the JS thread verifying.
+// carrier, so junk cannot keep the JS thread verifying.
 const CARRIER_VERIFICATIONS_PER_MINUTE = 720;
 // Our own room posts held for a relay (holdRelayPost), on the same bounds as
 // a gateway's bag: no more than it holds, and no older than a carried event
@@ -647,21 +645,19 @@ const HELD_RELAY_POST_MAX_AGE_MS = CARRIER_MAX_EVENT_AGE_SECONDS * 1000;
 // room for a few posts to a full group before the oldest goes.
 const MAX_HELD_GROUP_ENVELOPES = 4 * GROUP_MAX_MEMBERS;
 
-// The 0x21 proof budget per session, bitchat's: up to three more
-// echoes and three re-sends of our own, at least a second apart. bitchat
-// re-sends when a send is waiting on the proof; Airhop re-sends every 1.8 s
-// (its probe delay) while the peer's proof has not arrived.
+// The 0x21 proof budget per session: up to three more echoes and three re-sends
+// of our own, at least a second apart. A re-send goes every 1.8 s (the probe
+// delay) while the peer's proof has not arrived.
 const PEER_STATE_EXTRA_SENDS = 3;
 const PEER_STATE_MIN_GAP_MS = 1_000;
 const PEER_STATE_PROBE_DELAY_MS = 1_800;
-// How long a mesh DM waits for DELIVERED before a copy also goes to relays:
-// bitchat's mesh-first window.
+// How long a mesh DM waits for DELIVERED before a copy also goes to relays.
 const DM_NOSTR_FAILOVER_MS = 4_000;
-// The longest plain NIP-17 DM shown, bitchat's bound for one.
+// The longest plain NIP-17 DM shown.
 const PLAIN_DM_MAX_BYTES = 16 * 1024;
 
-// Trim a nickname to the board's 64-byte wire cap, by
-// UTF-8 length rather than character count so multibyte names cannot overflow.
+// Trim a nickname to the board's 64-byte wire cap, by UTF-8 length rather than
+// character count so multibyte names cannot overflow.
 function clampNickname(nickname: string): string {
   let n = nickname;
   while (new TextEncoder().encode(n).length > 64) n = n.slice(0, -1);
@@ -734,11 +730,10 @@ export class MeshService {
   >();
   // Last key-sync request per "group:admin fingerprint", held to
   // GROUP_KEY_SYNC_COOLDOWN_MS, and last answer per "group:requester
-  // fingerprint". bitchat limits only the asking side; an answer re-signs
-  // a whole roster, so it is limited here too, to half the asking window: one
-  // request reaching us by both mesh and Nostr is answered once, and an
-  // honest re-ask a cooldown later, however its delivery jittered, is not
-  // refused.
+  // fingerprint". An answer re-signs a whole roster, so the answering side is
+  // limited too, to half the asking window: one request reaching us by both
+  // mesh and Nostr is answered once, and an honest re-ask a cooldown later,
+  // however its delivery jittered, is not refused.
   private readonly keySyncAskedAt = new Map<string, number>();
   private readonly keySyncAnsweredAt = new Map<string, number>();
   private readonly gateway = new GatewayCarrier({
@@ -849,8 +844,8 @@ export class MeshService {
 
   // Double Ratchet states keyed by peerID, each bound to the Noise session it
   // was seeded from and ignored under any other (see ratchetFor). The ratchet
-  // is null until the peer proves Capability.doubleRatchet inside that
-  // session: bitchat peers keep the plain NOISE_ENCRYPTED transport.
+  // is null until the peer proves Capability.doubleRatchet inside that session;
+  // a peer without it keeps the plain NOISE_ENCRYPTED transport.
   private readonly drStates = new Map<string, BoundRatchet>();
 
   // Session renewal (see core/crypto/session-rekey.ts). When each session was
@@ -880,9 +875,9 @@ export class MeshService {
     string,
     { session: NoiseSession; key: Uint8Array }
   >();
-  // A 0x22 from a bitchat peer that outran its session's proof, held for the
-  // same reason, the sessions ours has gone out under, and those ours went
-  // under as an answer to theirs (sendNostrRouteExchange).
+  // A 0x22 from a peer that outran its session's proof, held for the same
+  // reason, the sessions ours has gone out under, and those ours went under as
+  // an answer to theirs (sendNostrRouteExchange).
   private readonly earlyRouteExchanges = new Map<
     string,
     { session: NoiseSession; body: Uint8Array }
@@ -1160,12 +1155,11 @@ export class MeshService {
         });
       }
       // No direct link: flood the recipient-addressed, TTL-bounded packet over
-      // the mesh so an intermediate node relays it to the recipient. This is
-      // bitchat's multi-hop delivery for directed packets: the recipientID and
-      // TTL are already on the packet, every node relays it (handleFrame), and
-      // only the addressee's handler claims it. File transfers are excluded:
-      // they are far too large to flood and stay a direct-link feature. No-op
-      // when we have no neighbor to relay through.
+      // the mesh so an intermediate node relays it to the recipient. The
+      // recipientID and TTL are already on the packet, every node relays it
+      // (handleFrame), and only the addressee's handler claims it. File
+      // transfers are excluded: they are far too large to flood and stay a
+      // direct-link feature. No-op when we have no neighbor to relay through.
       //
       // Any neighbor, on any transport, not Bluetooth alone: a phone may hold
       // LAN links and no Bluetooth at all, and past the LAN cap not everyone
@@ -1394,6 +1388,16 @@ export class MeshService {
     // forgetPeer drops the npub mapping with the session, and a block from a
     // room keeps the contact. Lifting the block gives the contact's npub back,
     // or their internet DMs and receipts would land in a stranger's thread.
+    //
+    // The subscription sees only changes, so a block made while the mesh was
+    // stopped (Away) drops its mail here instead.
+    const blocked = useBlockedStore.getState();
+    for (const id of [
+      ...blocked.blockedPeerIDs,
+      ...Object.keys(blocked.blockedAliases),
+    ]) {
+      this.dropQueuedFor(id);
+    }
     this.blockedUnsub = useBlockedStore.subscribe((state, prev) => {
       for (const alias of Object.keys(state.blockedAliases)) {
         if (prev.blockedAliases[alias] === undefined) this.dropQueuedFor(alias);
@@ -1985,11 +1989,11 @@ export class MeshService {
   // nor acted on. Relaying one costs everyone downstream airtime and re-seeds
   // an attacker's recording into a mesh that had already forgotten it.
   //
-  // IS_RSR is judged on its own, fresh or not, as bitchat does: a sync
-  // reply stays on the link it was asked on (ttl 0), comes from the peer on the
-  // far end of that link while our request to it is open, and is a type we
-  // asked for within the age we would serve it for. The flag alone is a claim
-  // anyone can make. Everything else is held to the window, ttl 0 or not.
+  // IS_RSR is judged on its own, fresh or not: a sync reply stays on the link
+  // it was asked on (ttl 0), comes from the peer on the far end of that link
+  // while our request to it is open, and is a type we asked for within the age
+  // we would serve it for. The flag alone is a claim anyone can make.
+  // Everything else is held to the window, ttl 0 or not.
   private isFreshOrSolicited(packet: Packet, linkID: string): boolean {
     const now = Date.now();
     // Sync replays history, so a reply may be old but never dated ahead of the
@@ -2017,14 +2021,14 @@ export class MeshService {
     return false;
   }
 
-  // A late fragment of a transfer already under way. bitchat stamps every
-  // fragment with the time of the packet inside, so a transfer that outlasts
-  // the window (a large file at its pacing, a
-  // retransmit, a relay, a sender clock running slow) would lose every fragment
-  // after that point. A stream whose first fragment passed the ingress checks
-  // is live traffic, not a replay. An unknown stream still has to pass them, so
-  // nothing old starts an assembly or gets relayed, and onReassembled still
-  // dates the packet inside against the transfer's start.
+  // A late fragment of a transfer already under way. Every fragment carries the
+  // time of the packet inside, so a transfer that outlasts the window (a large
+  // file at its pacing, a retransmit, a relay, a sender clock running slow)
+  // would lose every fragment after that point. A stream whose first fragment
+  // passed the ingress checks is live traffic, not a replay. An unknown stream
+  // still has to pass them, so nothing old starts an assembly or gets relayed,
+  // and onReassembled still dates the packet inside against the transfer's
+  // start.
   //
   // Checked before isFreshOrSolicited so these fragments do not count toward
   // the clock-skew warning.
@@ -2046,8 +2050,8 @@ export class MeshService {
   private relayPacket(relay: Packet, ingressLinkID: string): void {
     // Someone upstream computed a path that names us. Honor it: one unicast
     // write instead of a write to every neighbor. We never plan routes
-    // ourselves (see core/mesh/routing/source-route.ts for why), but a bitchat
-    // peer that has is owed the hop it asked for.
+    // ourselves (see core/mesh/routing/source-route.ts for why), but a peer
+    // that has is owed the hop it asked for.
     const raw = encodePacket(relay);
     const nextHop = nextHopFor(relay, this.identity.peerID);
     if (nextHop !== null) {
@@ -2245,9 +2249,9 @@ export class MeshService {
   // file fragments are, since they share the radio's write queue. Wi-Fi and
   // LAN carry the packet whole.
   //
-  // Fragments name the packet's author, not us, as bitchat's do: the far side
-  // keys the assembly and its progress card by that sender, and a relayed or
-  // replayed packet is still somebody else's.
+  // Fragments name the packet's author, not us: the far side keys the assembly
+  // and its progress card by that sender, and a relayed or replayed packet is
+  // still somebody else's.
   //
   // To one link, the first refused write ends it: the stream can no longer
   // complete, so the rest would be airtime for nothing. A packet that would
@@ -2418,27 +2422,26 @@ export class MeshService {
   // Relaying first and checking in the handler is the default: a relay carries
   // traffic for peers whose keys it has never seen, and demanding one before
   // forwarding would break multi-hop delivery for exactly the strangers the
-  // mesh exists to reach. bitchat makes exceptions, handling these before
-  // it schedules a relay and relaying only what its handler accepted: an
-  // announce, a public message, a file, a board post, a voice frame and a
-  // LEAVE. Each costs nothing to forge under any sender ID in earshot, and a
-  // forged one relayed spends the room's airtime carrying it to nodes that may
-  // check less; a whole file arriving over Wi-Fi or LAN would be cut into
-  // thousands of Bluetooth fragments. It also gates a prekey bundle and the
-  // fragment completing a reassembly it refuses. Airhop does not: a bundle is
-  // relayed while it is held for its owner's proof, which gating would stop,
-  // and a fragment is relayed as it arrives. Checking before the ID is recorded
-  // also stops a forged copy arriving first from taking the packet ID, which
-  // leaves the signature out, and shadowing the genuine one. A copy whose ID is
-  // already recorded never gets here, so a packet that passed is never checked
-  // again.
+  // mesh exists to reach. The exceptions are handled before a relay is
+  // scheduled, and only what the handler accepted is relayed: an announce, a
+  // public message, a file, a board post, a voice frame and a LEAVE. Each costs
+  // nothing to forge under any sender ID in earshot, and a forged one relayed
+  // spends the room's airtime carrying it to nodes that may check less; a whole
+  // file arriving over Wi-Fi or LAN would be cut into thousands of Bluetooth
+  // fragments. A prekey bundle and the fragment completing a reassembly are not
+  // gated, unlike on bitchat: a bundle is relayed while it is held for its
+  // owner's proof, which gating would stop, and a fragment is relayed as it
+  // arrives. Checking before the ID is recorded also stops a forged copy
+  // arriving first from taking the packet ID, which leaves the signature out,
+  // and shadowing the genuine one. A copy whose ID is already recorded never
+  // gets here, so a packet that passed is never checked again.
   //
   // A packet failing here is dropped whole, since each check is also a
   // precondition of its handler. The cost is a genuine one whose author's
-  // announce never reached us: it stops here, as at a bitchat relay.
-  // Announces flood at ttl 7 every 15-30 s, so that author is rarely unknown
-  // for long. An announce is held only to what it proves on its own, never to
-  // a key pinned before it, or whoever announced first could silence the peer.
+  // announce never reached us: it stops here. Announces flood at ttl 7 every
+  // 15-30 s, so that author is rarely unknown for long. An announce is held
+  // only to what it proves on its own, never to a key pinned before it, or
+  // whoever announced first could silence the peer.
   private mayRelay(packet: Packet): boolean {
     switch (packet.type) {
       // A sync reply of either kind is never relayed, and must reach noteReply
@@ -2950,15 +2953,15 @@ export class MeshService {
   // Alice in one room and play her voice out of strangers' phones days later,
   // attributed to her and presented as live.
   //
-  // Live voice and video share bitchat's admission: broadcast, not our own,
-  // no more than 30 s old, then the signature. 30 s is generous next to the
-  // couple of seconds a frame needs to cross the mesh, and tight enough that a
-  // stream cannot outlive the moment it was sent.
+  // Live voice and video share one admission: broadcast, not our own, no more
+  // than 30 s old, then the signature. 30 s is generous next to the couple of
+  // seconds a frame needs to cross the mesh, and tight enough that a stream
+  // cannot outlive the moment it was sent.
   //
-  // Only the past is bounded here, as bitchat bounds it. A frame dated
-  // ahead is left to the two-minute guard every packet and every reassembled
-  // one already passed (PACKET_MAX_SKEW_MS), so a talker whose clock runs fast
-  // is heard and relayed rather than cut off.
+  // Only the past is bounded here. A frame dated ahead is left to the
+  // two-minute guard every packet and every reassembled one already passed
+  // (PACKET_MAX_SKEW_MS), so a talker whose clock runs fast is heard and
+  // relayed rather than cut off.
   private liveFrameIsAuthentic(packet: Packet): boolean {
     const senderID = bytesToHex(packet.senderID);
     if (senderID === this.identity.peerID) return false;
@@ -3098,10 +3101,10 @@ export class MeshService {
     return this.links.size() > 0;
   }
 
-  // The members a group burst goes to: each one we hold a link to and a
-  // session with, under the key the roster names. Live audio cannot wait for
-  // a handshake, so a member without both is not sent to; the burst is no
-  // note in a group, so they miss it, as on bitchat.
+  // The members a group burst goes to: each one we hold a link to and a session
+  // with, under the key the roster names. Live audio cannot wait for a
+  // handshake, so a member without both is skipped and misses the burst: in a
+  // group it is not also kept as a note.
   private groupVoiceTargets(groupIDHex: string): string[] {
     const group = useGroupStore.getState().get(groupIDHex);
     if (group === undefined) return [];
@@ -3154,14 +3157,14 @@ export class MeshService {
     );
   }
 
-  // One sealed live frame (a DM or group voice packet, a DM video packet)
-  // down one link, with the live deadline. A Bluetooth link too narrow for it
-  // whole gets it as fragments, as bitchat sends it, written back to back
-  // rather than paced: the native queue already hands writes over one at a
-  // time, and spacing would make every frame late on the links that are
-  // slowest anyway. A full 512-byte link takes it in one write.
-  // Resolves to the link's queue depth after the last write, as links.send
-  // does, and rejects on the first refusal, since the frame cannot complete.
+  // One sealed live frame (a DM or group voice packet, a DM video packet) down
+  // one link, with the live deadline. A Bluetooth link too narrow for it whole
+  // gets it as fragments, written back to back rather than paced: the native
+  // queue already hands writes over one at a time, and spacing would make every
+  // frame late on the links that are slowest anyway. A full 512-byte link takes
+  // it in one write. Resolves to the link's queue depth after the last write,
+  // as links.send does, and rejects on the first refusal, since the frame
+  // cannot complete.
   private async sendLiveOnLink(link: Link, packet: Packet): Promise<number> {
     const raw = encodePacket(packet);
     if (link.kind === "ble") this.floodRouter.originate(packet);
@@ -3186,9 +3189,9 @@ export class MeshService {
     return queued;
   }
 
-  // The thread a sealed burst belongs to: the DM, or for a group burst (as
-  // bitchat sends one, to each member over Noise) that group, provided
-  // the session's Noise key is on its roster. Null for one that is neither.
+  // The thread a sealed burst belongs to: the DM, or for a group burst (sent to
+  // each member over Noise) that group, provided the session's Noise key is on
+  // its roster. Null for one that is neither.
   private voiceBurstChannel(
     body: Uint8Array,
     session: NoiseSession,
@@ -3511,10 +3514,10 @@ export class MeshService {
     // is crowded, and the Wi-Fi viewers keep their pace. Only once nothing
     // faster is left does the stream narrow to Bluetooth (routeBudget).
     const overBluetooth = this.liveVideoOverBluetooth(channel);
-    // The studio offers only Low over Bluetooth, but a Wi-Fi link can drop
+    // The studio picks the preset at Go live, but a Wi-Fi link can drop
     // between its check and this one, and High paced to Bluetooth's budget
     // would queue nearly all of its packets out of sight.
-    const preset = overBluetooth ? LIVE_VIDEO_QUALITIES.low : quality;
+    const preset = overBluetooth ? liveVideoQualityFor(true) : quality;
     const senderID = hexToBytes(this.identity.peerID);
     const session = new LiveVideoSendSession(preset, {
       send: (payload) => {
@@ -3648,12 +3651,10 @@ export class MeshService {
   }
 
   // Whether a stream in `channel` would go over Bluetooth, which sets its
-  // packet budget, and which the studio asks before going live so it can
-  // offer only the presets Bluetooth carries. Wi-Fi Aware and LAN carry far
-  // more. A DM stream rides its peer's fastest link; a room stream goes to
-  // each neighbor on its fastest link, so it is held to Bluetooth's pace while
-  // any neighbor has nothing faster. Only the first hop is known here. With
-  // no channel, the room.
+  // preset and packet budget. A DM stream rides its peer's fastest link. A room
+  // stream goes to each neighbor on its fastest link, so it is held to
+  // Bluetooth's pace while any neighbor has nothing faster. Only the first hop
+  // is known here. With no channel, the room.
   liveVideoOverBluetooth(channel: string = BRIDGE_CHANNEL): boolean {
     if (isDmChannel(channel)) {
       return (this.links.linkFor(peerIDOfDm(channel))?.kind ?? "ble") === "ble";
@@ -3679,8 +3680,9 @@ export class MeshService {
   // chat is open, since a stream being received is also being relayed. A hint:
   // a radio that refuses it changes nothing else.
   private syncLiveMedia(): void {
+    // Quiet streams do not count: one may wait 90 s to resume.
     const active =
-      this.liveVideoSend !== null || (this.liveVideo?.streamCount ?? 0) > 0;
+      this.liveVideoSend !== null || (this.liveVideo?.liveCount ?? 0) > 0;
     if (active === this.liveMediaActive) return;
     this.liveMediaActive = active;
     // Through a promise, so a module that throws rather than rejecting cannot
@@ -3722,10 +3724,10 @@ export class MeshService {
   // A responder attempt that dies while we still hold a session with its peer
   // is the one that cannot heal by itself. The initiator completed on msg2 and
   // seals under the new keys; its msg3 never reached us, so we seal under the
-  // old ones, and each side's traffic fails at the other. recoverSession sees
-  // a session on both sides and does nothing. As bitchat does on the same
-  // rollback, the old session stays and we make one initiator attempt of our
-  // own, whose session replaces it only on completion.
+  // old ones, and each side's traffic fails at the other. recoverSession sees a
+  // session on both sides and does nothing. On that rollback the old session
+  // stays and we make one initiator attempt of our own, whose session replaces
+  // it only on completion.
   //
   // A msg3 is most often lost to a link dropping, so the peer may be out of
   // reach when the attempt falls due. It stays filed until they are heard
@@ -3790,8 +3792,8 @@ export class MeshService {
       // The claimed sender is unauthenticated, so a forged msg1 under a peer's
       // ID replaces a live responder attempt, or our initiator attempt when we
       // sort higher, and that peer's genuine reply then finds a handshake it
-      // does not belong to. bitchat yields the same way. The rate limit
-      // bounds it, and the next attempt, or the outbox, recovers.
+      // does not belong to. The rate limit bounds it, and the next attempt, or
+      // the outbox, recovers.
       if (
         prior?.role === "initiator" &&
         Date.now() - prior.startedAt <= HANDSHAKE_TIMEOUT_MS &&
@@ -3996,7 +3998,7 @@ export class MeshService {
 
   // Keep a replaced session, and the ratchet bound to it, decrypting for
   // HELD_SESSION_GRACE_MS. The far side may still be sealing under it: it has
-  // not read our msg3 yet, or bitchat rekeyed toward us mid-conversation.
+  // not read our msg3 yet, or the peer rekeyed toward us mid-conversation.
   // Nothing new is ever sealed under a held session.
   private holdSession(peerID: string, session: NoiseSession): void {
     const now = Date.now();
@@ -4149,14 +4151,14 @@ export class MeshService {
     }
   }
 
-  // Sealed traffic arrived from a peer we hold no session with. They still
-  // hold theirs: a crash or a dead battery is a link drop with no LEAVE, and
-  // the other side keeps its session on purpose. Nobody would initiate (they
-  // have a session, we are not sending), so the sender's retries stay
-  // undecryptable. Open the handshake from here, as bitchat does on the same
-  // packet. Only for a peer that has announced, so a spray of forged sender
-  // IDs cannot fan out into flooded handshakes; and only when there is no
-  // session, so a replay or a forged ciphertext never evicts working keys.
+  // Sealed traffic arrived from a peer we hold no session with. They still hold
+  // theirs: a crash or a dead battery is a link drop with no LEAVE, and the
+  // other side keeps its session on purpose. Nobody would initiate (they have a
+  // session, we are not sending), so the sender's retries stay undecryptable.
+  // Open the handshake from here. Only for a peer that has announced, so a
+  // spray of forged sender IDs cannot fan out into flooded handshakes; and only
+  // when there is no session, so a replay or a forged ciphertext never evicts
+  // working keys.
   private recoverSession(senderID: string): void {
     const peer = this.registry.get(senderID);
     if (peer === undefined || peer.session !== undefined) return;
@@ -4369,9 +4371,9 @@ export class MeshService {
 
   // Re-send our 0x21 to a peer in session whose ring answer moved since they
   // were last told. Safe to repeat: onAuthenticatedPeerState overwrites, and
-  // echoes within a small per-session budget on both Airhop and bitchat. Called
-  // from the announce handler too, which is what catches a peer who was past
-  // the reachability window when the grant flipped.
+  // echoes within a small per-session budget on both sides. Called from the
+  // announce handler too, which is what catches a peer who was past the
+  // reachability window when the grant flipped.
   private reproveRingGrant(peerID: string): void {
     if (this.registry.sessionFor(peerID) === undefined) {
       this.ringGrantProven.delete(peerID);
@@ -4388,13 +4390,12 @@ export class MeshService {
     }
   }
 
-  // Our own 0x21 sends this session, per peer, on bitchat's budget:
-  // the first echo of their proof goes at once, then up to
-  // PEER_STATE_EXTRA_SENDS more, each at least PEER_STATE_MIN_GAP_MS after our
-  // last proof, so a peer recovering from a lost proof converges and two
-  // clients cannot bounce proofs off each other forever. Our own proof is
-  // re-sent the same way, PEER_STATE_PROBE_DELAY_MS after it, while theirs has
-  // not arrived. Cleared when a session is adopted.
+  // Our own 0x21 sends this session, per peer: the first echo of their proof
+  // goes at once, then up to PEER_STATE_EXTRA_SENDS more, each at least
+  // PEER_STATE_MIN_GAP_MS after our last proof, so a peer recovering from a
+  // lost proof converges and two clients cannot bounce proofs off each other
+  // forever. Our own proof is re-sent the same way, PEER_STATE_PROBE_DELAY_MS
+  // after it, while theirs has not arrived. Cleared when a session is adopted.
   private readonly peerStateSends = new Map<
     string,
     {
@@ -5118,7 +5119,7 @@ export class MeshService {
       .replaceNostrPubkey(peerID, bytesToHex(exchange.nostrPubKey));
     this.applyNostrKey(peerID, exchange.nostrPubKey);
     this.vouchNostrKey(bytesToHex(exchange.nostrPubKey), peerID);
-    // In kind, as bitchat answers one.
+    // Answered in kind.
     this.sendNostrRouteExchange(peerID, true);
   }
 
@@ -5388,8 +5389,8 @@ export class MeshService {
     this.flushOutbox(peerID);
   }
 
-  // Decrypt an incoming NOISE_ENCRYPTED DM. This is the path a bitchat peer's
-  // messages and receipts arrive on: a bitchat NoisePayload (typed) rather than
+  // Decrypt an incoming NOISE_ENCRYPTED DM. This is the path a Noise-only
+  // peer's messages and receipts arrive on: a typed NoisePayload rather than
   // raw text. Dispatches private messages to the chat store and delivery/read
   // receipts to message status, mirroring the Double Ratchet path.
   private onNoiseEncrypted(packet: Packet): void {
@@ -5457,9 +5458,8 @@ export class MeshService {
     }
 
     // A whole file, sealed to us. The two accepted values are canonicalized
-    // here: 0x20 is what every current client sends and what we emit, and 0x09
-    // is the value prerelease bitchat builds shipped. Accepting the alias
-    // costs nothing and those builds exist; emitting it is what we never do.
+    // here: 0x20 is the one we emit, and 0x09 an alias some bitchat builds
+    // send. Accepting it costs nothing; emitting it is what we never do.
     if (
       payload.type === NoisePayloadType.PRIVATE_FILE ||
       payload.type === NoisePayloadType.PRIVATE_FILE_LEGACY_ALIAS
@@ -5889,7 +5889,7 @@ export class MeshService {
     return {
       type: PacketType.NOISE_HANDSHAKE,
       ttl: 7,
-      flags: Flags.HAS_RECIPIENT, // directed, unsigned (matches bitchat)
+      flags: Flags.HAS_RECIPIENT,
       senderID: hexToBytes(this.identity.peerID),
       recipientID,
       timestamp: Date.now(),
@@ -5908,8 +5908,7 @@ export class MeshService {
 
     // A correctly signed, correctly key-bound announce is still replayable
     // forever if nothing bounds its age: capture one and rebroadcast it, and a
-    // peer who left keeps reappearing. Both upstreams bound it (see
-    // ANNOUNCE_MAX_SKEW_MS). Cheapest check here, so it goes first.
+    // peer who left keeps reappearing. Cheapest check here, so it goes first.
     if (!isAnnounceFresh(packet.timestamp, Date.now())) return null;
 
     // The claimed senderID must be the one this announce's Noise key derives
@@ -5959,8 +5958,7 @@ export class MeshService {
     // A link binds to one peer, so binding it to a relayed announce would
     // overwrite its real owner (breaking disconnect cleanup and mis-attributing
     // RSSI), and the reverse binding would send a handshake for a peer who is
-    // not on that link down it, where it never completes. bitchat applies the
-    // same max-TTL rule before binding an address to a peer.
+    // not on that link down it, where it never completes.
     //
     // TTL is a plaintext header field an attacker sets to whatever it likes,
     // though. Taken at face value, one hostile peer over one real link could
@@ -6114,11 +6112,10 @@ export class MeshService {
       // A new neighbor is also a new carrier for mail we owe people nobody here
       // reaches.
       if (direct) this.courierQueuedMail();
-      // A saved contact on a link we hold gets a session now rather than on
-      // the first message, so everything a session proves (signing key, ring
-      // grant, private media) holds before either side types. bitchat opens
-      // one on the same edge for a peer whose announce hints at private
-      // media; a contact is the better gate, since an announce is free to
+      // A saved contact on a link we hold gets a session now rather than on the
+      // first message, so everything a session proves (signing key, ring grant,
+      // private media) holds before either side types. A contact is the gate,
+      // not an announce hinting at private media, since an announce is free to
       // mint. Direct only: a flooded msg1 to every contact on the mesh would
       // cost a room what the announce throttle saves it.
       if (direct && hasKeys(useContactsStore.getState().getContact(peerID))) {
@@ -6140,11 +6137,11 @@ export class MeshService {
   // under-send).
   //
   // The answer can replay the whole store, so only a request that is plainly
-  // the link peer's own is answered, as bitchat answers: link-local (ttl 0;
-  // one with headroom was crafted or relayed), from the peer this link is bound
-  // to, and signed by it. The budget is then that peer's alone. Neither
-  // implementation sends a request before verifying the far side's announce,
-  // which is what binds the link, so this refuses nothing either sends.
+  // the link peer's own is answered: link-local (ttl 0; one with headroom was
+  // crafted or relayed), from the peer this link is bound to, and signed by it.
+  // The budget is then that peer's alone. Neither implementation sends a
+  // request before verifying the far side's announce, which is what binds the
+  // link, so this refuses nothing either sends.
   private onRequestSync(packet: Packet, linkID: string): void {
     if (packet.ttl !== 0 || this.isRequestSyncForAnother(packet)) return;
     const senderID = bytesToHex(packet.senderID);
@@ -6268,10 +6265,9 @@ export class MeshService {
       text,
       this.wireTimerFor(recipientPeerID, messageID),
     );
-    // A PrivateMessagePacket caps content at 255 bytes, and bitchat's does too,
-    // so an oversized message has no courier representation on either side.
-    // Refusing leaves it queued, which is honest, rather than sealing something
-    // no recipient can read.
+    // A PrivateMessagePacket caps content at 255 bytes, so an oversized message
+    // has no courier representation. Refusing leaves it queued, which is
+    // honest, rather than sealing something no recipient can read.
     if (inner === null) return false;
 
     try {
@@ -6296,11 +6292,10 @@ export class MeshService {
         // will carry at all. The outbox keeps retrying for 7 days regardless;
         // this only bounds how long a third party holds a copy for us.
         expiryMs: Date.now() + ENVELOPE_TTL_MS,
-        // The FULL budget to every courier, as bitchat hands it. Splitting it
-        // across couriers instead looks
-        // conservative and is not: three couriers would get one copy each, a
-        // budget below two cannot be sprayed, and the busier the room the less
-        // the mail travels.
+        // The FULL budget to every courier. Splitting it across couriers
+        // instead looks conservative and is not: three couriers would get one
+        // copy each, a budget below two cannot be sprayed, and the busier the
+        // room the less the mail travels.
         //
         // Safe because CourierStore.deposit collapses identical ciphertext and
         // raises a budget only before the first spray, so copies merge downward
@@ -6531,8 +6526,8 @@ export class MeshService {
       const fromPeerID = peerIDFromNoiseKey(senderStaticPubKey);
       if (useBlockedStore.getState().isBlocked(fromPeerID)) return;
 
-      // The plaintext is a typed Noise payload, exactly as bitchat seals it, and
-      // anything but a private message has nothing useful to render.
+      // The plaintext is a typed Noise payload, and anything but a private
+      // message has nothing useful to render.
       const typed = decodeNoisePayload(plaintext);
       if (typed === null || typed.type !== NoisePayloadType.PRIVATE_MESSAGE) {
         return;
@@ -6818,8 +6813,7 @@ export class MeshService {
   private onChannelMsg(packet: Packet): void {
     const text = decodeMeshPublicPayload(packet.payload);
     if (text === null) return;
-    // Key the row on the content-stable ID (the one bitchat derives from the
-    // same fields) so a radio copy and a bridged copy
+    // Key the row on the content-stable ID so a radio copy and a bridged copy
     // collapse to one bubble in either arrival order, and tell the bridge the
     // message is already on the radio so it never re-bridges it (loop rule 3).
     this.acceptPublicMessage(packet, BRIDGE_CHANNEL, text, (senderID) => {
@@ -7071,8 +7065,7 @@ export class MeshService {
     //
     // A teleported cell (geohash:<gh>) is a REMOTE place: nobody in Bluetooth
     // range is in it, so a BLE broadcast would only leak the cell to neighbors
-    // for no reach. It goes over Nostr only, matching bitchat's Nostr-only
-    // location channels.
+    // for no reach. It goes over Nostr only.
     const teleported = isManualGeoChannel(channel);
     // A location level's radio copy names the cell it was written in, so a
     // phone standing in another one drops it (inChannelCell). With no fix it
@@ -7407,8 +7400,8 @@ export class MeshService {
     return this.geoChannels?.participantsFor(channel) ?? [];
   }
 
-  // The `#abcd` bitchat adds to a mention of us in a location channel: the end
-  // of our cell key. Null where the channel has no cell.
+  // The `#abcd` a location-channel mention of us carries: the end of our cell
+  // key. Null where the channel has no cell.
   mentionSuffixFor(channel: string): string | null {
     const geohash = this.geoChannels?.geohashFor(channel) ?? null;
     if (geohash === null || this.geoChannels === null) return null;
@@ -7537,11 +7530,11 @@ export class MeshService {
     });
   }
 
-  // Post a permanent, standalone Nostr note (bitchat's geo "∞" option): a
-  // location note with NO NIP-40 expiry and NO mesh board copy. It reaches
-  // online readers of the cell only (there is no mesh board post to flood), and
-  // is added optimistically to the local notices so the author sees it. Returns
-  // false when the content is empty/oversized or no relay carried it.
+  // Post a permanent, standalone Nostr note: a location note with NO NIP-40
+  // expiry and NO mesh board copy. It reaches online readers of the cell only
+  // (there is no mesh board post to flood), and is added optimistically to the
+  // local notices so the author sees it. Returns false when the content is
+  // empty/oversized or no relay carried it.
   async createPermanentNote(
     content: string,
     geohash: string,
@@ -7695,8 +7688,7 @@ export class MeshService {
   // rebuilt.
   private greetingAnnounce: { packet: Packet; builtAtMs: number } | null = null;
 
-  // The floor on how often a forced announce may be re-originated,
-  // bitchat's.
+  // The floor on how often a forced announce may be re-originated.
   private static readonly FORCE_ANNOUNCE_MIN_INTERVAL_MS = 150;
 
   private currentAnnouncePacket(): Packet {
@@ -7869,8 +7861,10 @@ export class MeshService {
   // member a creator-signed invite over their Noise session. Returns the group
   // ID hex, or null when a member's keys are unknown (no session/announce yet).
   createGroup(name: string, memberPeerIDs: string[]): string | null {
-    const trimmed = name.trim();
-    if (trimmed.length === 0) return null;
+    // As members will read it (see the state handler), so the creator's
+    // screen and the signed state carry the same name.
+    const normalized = normalizeNickname(name);
+    if (normalized.length === 0) return null;
     const self = this.memberFor(this.identity.peerID);
     if (self === null) return null;
 
@@ -7885,9 +7879,9 @@ export class MeshService {
 
     const group: BitchatGroup = {
       groupID: newGroupID(),
-      name: trimmed,
-      // Epoch starts at 1, as bitchat's does (0 is never used on the wire), so
-      // a rotation always lands on a strictly higher epoch.
+      name: normalized,
+      // Epoch starts at 1 (0 is never used on the wire), so a rotation always
+      // lands on a strictly higher epoch.
       epoch: 1,
       members: this.withNostrRoutes(members),
       creatorFingerprint: self.fingerprint,
@@ -7997,8 +7991,8 @@ export class MeshService {
 
   // Creator-side: add members to a group. Rotates the key (epoch + 1) on every
   // roster change, invites the new members (0x06) and key-updates the existing
-  // ones (0x07), as bitchat does. Returns false when we are not the creator, no
-  // valid new member remains, or the roster would pass the member cap.
+  // ones (0x07). Returns false when we are not the creator, no valid new member
+  // remains, or the roster would pass the member cap.
   addGroupMembers(groupIDHex: string, memberPeerIDs: string[]): boolean {
     const group = useGroupStore.getState().get(groupIDHex);
     if (group === undefined) return false;
@@ -8049,11 +8043,10 @@ export class MeshService {
     return true;
   }
 
-  // Creator-side: remove a member by fingerprint. Rotates the key so the removed
-  // member can no longer decrypt, key-updates every remaining member (0x07), and
-  // sends the removee a creator-signed state (roster without them) carrying an
-  // all-zero throwaway key so their client deactivates the group, as bitchat
-  // does.
+  // Creator-side: remove a member by fingerprint. Rotates the key so the
+  // removed member can no longer decrypt, key-updates every remaining member
+  // (0x07), and sends the removee a creator-signed state (roster without them)
+  // carrying an all-zero throwaway key so their client deactivates the group.
   removeGroupMember(groupIDHex: string, fingerprint: string): boolean {
     const group = useGroupStore.getState().get(groupIDHex);
     if (group === undefined) return false;
@@ -8169,7 +8162,10 @@ export class MeshService {
     if (!verifyGroupStateFromSender(state, senderFingerprint, known)) {
       return;
     }
-    const name = state.name.trim();
+    // Names reach the screen as they arrive, so strip what changes how they
+    // read, as an announced nickname is. Only after the signature check, which
+    // covers the raw bytes.
+    const name = normalizeNickname(state.name);
     if (
       name.length === 0 ||
       new TextEncoder().encode(state.name).length > GROUP_NAME_MAX_BYTES
@@ -8177,6 +8173,10 @@ export class MeshService {
       return;
     }
     state.name = name;
+    state.members = state.members.map((m) => ({
+      ...m,
+      nickname: normalizeNickname(m.nickname),
+    }));
 
     // What this state means for us, and in which order the questions are
     // asked. See groupStateAction: the creator pin has to come before the
@@ -8261,9 +8261,9 @@ export class MeshService {
     // history with it, and a conversation and every message in it would vanish
     // with no explanation. The user can delete the thread themselves.
     //
-    // Recorded as left through the removal's epoch, as bitchat records it:
-    // an older key update arriving late over its other route would otherwise
-    // read as a fresh invite to a group that has moved on.
+    // Recorded as left through the removal's epoch: an older key update
+    // arriving late over its other route would otherwise read as a fresh invite
+    // to a group that has moved on.
     if (action === "remove") {
       const name = held?.name ?? state.name;
       this.postsAheadOfEpoch.delete(groupIDHex);
@@ -8352,9 +8352,9 @@ export class MeshService {
     };
     packet.signature = signPacket(packet, this.identity.signingPrivKey);
     this.broadcastPacket(packet);
-    // Every member we hold no link to also gets it over Nostr, as bitchat
-    // sends one, when a route there is known. A member in range gets both and
-    // keeps one: the message ID is shared.
+    // Every member we hold no link to also gets it over Nostr when a route
+    // there is known. A member in range gets both and keeps one: the message ID
+    // is shared.
     let relayMembers = 0;
     const accepted: Promise<boolean>[] = [];
     if (this.internetTransportAllowed()) {
@@ -8383,8 +8383,8 @@ export class MeshService {
         }
       }
     }
-    // Report reach, not just that we sealed it. There are no group receipts on
-    // Airhop or bitchat, so this tick is the only thing the user ever sees.
+    // Report reach, not just that we sealed it. There are no group receipts, so
+    // this tick is the only thing the user ever sees.
     return {
       sealed: true,
       meshLinks: this.links.size(),
@@ -8597,8 +8597,8 @@ export class MeshService {
       }
     }
     // The v2 signature covers the nickname.
-    const nickname =
-      plain.senderNickname.length > 0 ? plain.senderNickname : member.nickname;
+    const claimed = normalizeNickname(plain.senderNickname);
+    const nickname = claimed.length > 0 ? claimed : member.nickname;
     const channel = groupChannel(bytesToHex(env.groupID));
     useChatStore.getState().addChannel(channel);
     useChatStore.getState().addMessage({
@@ -8907,13 +8907,12 @@ export class MeshService {
     if (!isValidCarrierGeohash(carrier.geohash)) return;
     // Bridge carriers belong to the BridgeService, which does its own event
     // verification, dedup and per-depositor rate limiting. A deposit asks this
-    // phone to publish from its own connection and is budgeted by who made
-    // it, so it has to be addressed to us and signed by the peer it names, as
-    // bitchat requires of every directed carrier; otherwise a rotating
-    // forged sender ID gets a fresh budget each time. That packet check is
-    // skipped when the bridge would refuse the deposit anyway. fromBridge
-    // broadcasts are unsigned by design and stay accepted as they are, with
-    // the bridge on or off.
+    // phone to publish from its own connection and is budgeted by who made it,
+    // so it has to be addressed to us and signed by the peer it names;
+    // otherwise a rotating forged sender ID gets a fresh budget each time. That
+    // packet check is skipped when the bridge would refuse the deposit anyway.
+    // fromBridge broadcasts are unsigned by design and stay accepted as they
+    // are, with the bridge on or off.
     if (carrier.direction === CarrierDirection.TO_BRIDGE) {
       const senderID = bytesToHex(packet.senderID);
       if (bytesToHex(packet.recipientID) !== this.identity.peerID) return;
@@ -9081,8 +9080,9 @@ export class MeshService {
   // Send a DM, queueing it for later delivery if no route exists right now.
   //
   // `messageID` ties the queued copy back to the ChatMessage the UI already
-  // rendered, so a later flush can mark that exact bubble delivered. Omit it for
-  // internal resends (flushOutbox passes the original id back in).
+  // rendered, so a later flush can mark that exact bubble delivered. A send
+  // with no row of its own (a screenshot notice, a caption) omits it and gets
+  // a fresh one.
   sendDm(
     recipientPeerID: string,
     text: string,
@@ -9198,8 +9198,7 @@ export class MeshService {
     // The Double Ratchet first (Airhop-to-Airhop only), for its per-message
     // forward secrecy on top of the Noise transport. Every path carries the
     // message id and supports receipts: the ratchet via its own envelope, Noise
-    // via the bitchat PrivateMessagePacket, and Nostr via the bitchat1
-    // envelope.
+    // via the PrivateMessagePacket, and Nostr via the bitchat1 envelope.
     const drState = this.ratchetFor(recipientPeerID);
     const hasDirectLink = this.links.hasPeer(recipientPeerID);
     // A directed encrypted packet reaches the peer over the mesh either by a
@@ -9244,9 +9243,8 @@ export class MeshService {
     // Priority 2: Noise XX handshake when we can reach the peer over the mesh
     // but have no session yet. Gated on canReachMesh (not a direct link), so a
     // peer reachable only multi-hop still gets a handshake: msg1 is a
-    // recipient-addressed, TTL-7 packet FLOODED via unicastFn, exactly as
-    // bitchat does. Every
-    // relay forwards it and only the addressee acts on it; the msg2/msg3 replies
+    // recipient-addressed, TTL-7 packet FLOODED via unicastFn. Every relay
+    // forwards it and only the addressee acts on it; the msg2/msg3 replies
     // flood back the same way (see onNoiseHandshake).
     if (peer !== undefined && peer.session === undefined && canReachMesh) {
       if (
@@ -9289,8 +9287,8 @@ export class MeshService {
     // internet on purpose: when a radio already reaches this peer (directly, or
     // multi-hop through a neighbor), using a relay instead would spend data and
     // hand a third party the metadata for a hop we can make ourselves. The
-    // messageID rides inside the bitchat PrivateMessagePacket so receipts resolve
-    // to the right bubble.
+    // messageID rides inside the PrivateMessagePacket so receipts resolve to
+    // the right bubble.
     //
     // Gated on `canReachMesh` like Priority 1: the packet is recipient-addressed
     // and TTL-bounded, so with no direct link the unicast floods it for a relay
@@ -9386,12 +9384,12 @@ export class MeshService {
     return npub !== undefined && npub.length > 0 ? npub : undefined;
   }
 
-  // Publish a gift-wrapped DM to relays, wrapped in bitchat's `bitchat1:`
-  // envelope so a bitchat client can parse it (and we can parse theirs). Returns
-  // false when no relay is live or the content does not fit a
-  // PrivateMessagePacket, so callers fall back to courier and the outbox. The
-  // single place the service seals a DM for Nostr, so the nostr_ reply path and
-  // trySendDm stay identical.
+  // Publish a gift-wrapped DM to relays, wrapped in the `bitchat1:` envelope so
+  // a bitchat client can parse it (and we can parse theirs). Returns false when
+  // no relay is live or the content does not fit a PrivateMessagePacket, so
+  // callers fall back to courier and the outbox. The single place the service
+  // seals a DM for Nostr, so the nostr_ reply path and trySendDm stay
+  // identical.
   //
   // A pool with no live relay is not a route: there is no signal, or Tor is
   // still building circuits. Claiming "sent" there skips the courier copy and
@@ -9409,7 +9407,7 @@ export class MeshService {
   ): boolean {
     if (this.nostrClient === null || !this.dmRelaysConnected) return false;
     // No embedded recipient peer ID: we only know the Nostr pubkey, not the
-    // peer's mesh ID, exactly as bitchat's geohash DMs do.
+    // peer's mesh ID.
     const envelope = encodeBitchatDmEnvelope(
       this.identity.peerID,
       null,
@@ -9464,11 +9462,11 @@ export class MeshService {
     return true;
   }
 
-  // An internet DM to an Airhop peer goes sealed to a key they handed over:
-  // one of their one-time keys while any is left, else their last-resort key
-  // while fresh. With neither (first contact, or a peer long silent) it goes
-  // as bitchat sends it, under their long-term key, and they answer with a
-  // batch. Each send, a retry included, spends a key of its own.
+  // An internet DM to an Airhop peer goes sealed to a key they handed over: one
+  // of their one-time keys while any is left, else their last-resort key while
+  // fresh. With neither (first contact, or a peer long silent) it goes under
+  // their long-term key, and they answer with a batch. Each send, a retry
+  // included, spends a key of its own.
   private sealInternetDm(envelope: string, peerID?: string): string {
     if (peerID === undefined || !this.peerRunsAirhop(peerID)) return envelope;
     const chosen = this.peerDmPrekeys.take(peerID);
@@ -9498,7 +9496,7 @@ export class MeshService {
   }
 
   // Publish a delivery/read receipt for a Nostr DM back to the sender's pubkey,
-  // in bitchat's envelope format.
+  // in the `bitchat1:` envelope.
   private publishNostrAck(
     recipientPubkeyHex: string,
     type:
@@ -9550,11 +9548,10 @@ export class MeshService {
   // link returns.
   //
   // A DM also needs a session and the peer's proof, inside it, that it reads a
-  // sealed file (capability bit 8). A DM attachment is never sent in the
-  // clear: bitchat classes that form as a legacy fallback it is removing. With
-  // no session, as for a pin or a ring, the handshake starts and the send is
-  // refused; a retry a moment later finds the session and the 0x21 proof that
-  // follows it on both sides.
+  // sealed file (capability bit 8). A DM attachment is never sent in the clear.
+  // With no session, as for a pin or a ring, the handshake starts and the send
+  // is refused; a retry a moment later finds the session and the 0x21 proof
+  // that follows it on both sides.
   sendAttachment(
     channel: string,
     bytes: Uint8Array,
@@ -9577,9 +9574,9 @@ export class MeshService {
   }
 
   // Whether a photo or voice note for `channel` goes through a Blossom server
-  // (remote-media-send.ts) instead of sendAttachment, by bitchat's rule: in
-  // a DM when no link reaches the peer and a relay route does, in a group for a
-  // voice note whenever relays are a route. Never in a location DM.
+  // (remote-media-send.ts) instead of sendAttachment: in a DM when no link
+  // reaches the peer and a relay route does, in a group for a voice note
+  // whenever relays are a route. Never in a location DM.
   sendsMediaRemotely(channel: string, type: AttachmentMeta["type"]): boolean {
     if (!this.internetTransportAllowed()) return false;
     if (isGroupChannel(channel)) {
@@ -9939,11 +9936,11 @@ export class MeshService {
       // clear the entry, and lose the message before the recipient came back.
       // A delivery receipt is what clears it.
       //
-      // Only the flood is charged as an attempt. Under a handshake the words
-      // never left the device, so charging it would fail a message to a peer
-      // in range whose handshake is slow to answer within minutes, where
-      // bitchat keeps it. The outbox's week (OUTBOX_TTL_MS) still bounds
-      // it, and the handshake limiter paces the handshakes it asks for.
+      // Of the two, only the flood is charged as an attempt. Under a handshake
+      // the words never left the device, so charging it would fail a message to
+      // a peer in range whose handshake is slow to answer within minutes. The
+      // outbox's week (OUTBOX_TTL_MS) still bounds it, and the handshake
+      // limiter paces the handshakes it asks for.
       if (result === "handshaking") continue;
       if (result === "sent" && !hadDirectLink) {
         outbox.markAttempted(msg.id);
@@ -10563,8 +10560,8 @@ export class MeshService {
             return;
           }
 
-          // Plain NIP-17 text, from a Nostr client outside bitchat: no
-          // envelope, so no message ID, receipts or timer of its own.
+          // Plain NIP-17 text, from a standard Nostr client: no envelope, so no
+          // message ID, receipts or timer of its own.
           if (
             !dm.content.startsWith(BITCHAT_ENVELOPE_PREFIX) &&
             parseSealedDm(dm.content) === null
@@ -10573,8 +10570,8 @@ export class MeshService {
             return;
           }
 
-          // The rumor content is a bitchat `bitchat1:` envelope: a private
-          // message or a delivery/read receipt. Decode and dispatch.
+          // The rumor content is a `bitchat1:` envelope: a private message or a
+          // delivery/read receipt. Decode and dispatch.
           const opened = this.openInternetDm(dm.content, peerID);
           if (opened === null) return;
           // Written in bitchat's envelope, so the npub reads ours again.
@@ -10702,10 +10699,10 @@ export class MeshService {
     );
   }
 
-  // A plain NIP-17 DM, filed as bitchat files one: under the rumor's id,
-  // as text, with no receipt, since the sender's client reads none. Dropped
-  // when empty, over 16 KiB, a "verify:" probe, or our own copy of a send
-  // (Airhop links no second device, so a self-copy has nothing to file).
+  // A plain NIP-17 DM, filed under the rumor's id, as text, with no receipt,
+  // since the sender's client reads none. Dropped when empty, over 16 KiB, a
+  // "verify:" probe, or our own copy of a send (Airhop links no second device,
+  // so a self-copy has nothing to file).
   //
   // A Nostr-only sender is then answered in the form their client reads
   // (sendToNostrPeer). One we know as a mesh peer keeps bitchat's, since the

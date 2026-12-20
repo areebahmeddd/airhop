@@ -3,9 +3,8 @@
 # Build arti.xcframework for iOS device and simulator and install it into
 # ios/Frameworks/.
 #
-# macOS only. Apple device and simulator static libraries are linked into the
-# app by Xcode, so this part of the native build cannot run in the Linux
-# container.
+# macOS only: the Apple targets need the Xcode SDKs, lipo and xcodebuild, so
+# this part of the native build cannot run in the Linux container.
 #
 #     native/arti/build-apple.sh [--clean]
 
@@ -31,11 +30,12 @@ command -v cargo >/dev/null || fail "cargo is not on PATH"
 command -v cbindgen >/dev/null || fail "cbindgen is not installed: cargo install cbindgen --version $CBINDGEN_VERSION --locked"
 command -v xcodebuild >/dev/null || fail "xcodebuild is not on PATH"
 
-actual_rust="$(rustc --version | awk '{print $2}')"
+# From the crate, so rustup reads rust-toolchain.toml as cargo will below.
+actual_rust="$(cd "$SCRIPT_DIR" && rustc --version | awk '{print $2}')"
 [ "$actual_rust" = "$RUST_VERSION" ] || fail "rustc is $actual_rust, TOOLCHAIN.env pins $RUST_VERSION"
 
-# arti.h is a build output, so the generator affects the shipped artifact.
-# A different cbindgen can change formatting/type rendering, moving the hash without Rust changes.
+# arti.h ships in the xcframework, so its generator is pinned: another cbindgen
+# can render the same Rust differently and move the hash.
 actual_cbindgen="$(cbindgen --version | awk '{print $2}')"
 [ "$actual_cbindgen" = "$CBINDGEN_VERSION" ] || fail "cbindgen is $actual_cbindgen, TOOLCHAIN.env pins $CBINDGEN_VERSION"
 
@@ -160,7 +160,7 @@ build_target() {
   before=$(du -m "$produced" | cut -f1)
   normalize_archive "$produced"
   after=$(du -m "$produced" | cut -f1)
-  info "  $target: ${before} MB -> ${after} MB"
+  info "  $target: ${before} MiB -> ${after} MiB"
 
   verify_target "$target"
 }

@@ -20,7 +20,7 @@ describe("geohashBounds", () => {
   });
 
   it("boxes a known cell", () => {
-    // "u" is the north-east quadrant-ish cell covering much of Europe.
+    // "u" is the northeast quadrant-ish cell covering much of Europe.
     const b = geohashBounds("u");
     expect(b.minLat).toBe(45);
     expect(b.maxLat).toBe(90);

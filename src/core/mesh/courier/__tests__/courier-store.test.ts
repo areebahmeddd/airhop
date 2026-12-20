@@ -1,11 +1,11 @@
 // The courier's mailbag: what it accepts, who it offers mail to, how it spends a
 // spray budget, and what survives a restart.
 //
-// Recipient tags decide who a stored envelope is offered to. A tag has to be
-// stable for a day so a courier can match it repeatedly, and unlinkable across
-// days so the same recipient cannot be tracked over time. Those two pull
-// against each other: stability within a day is asserted here, rotation across
-// days against the published vectors in courier-vectors.test.ts.
+// Recipient tags decide who a stored envelope is offered to. A tag holds for a
+// UTC day so a courier can match it repeatedly, then rotates. Rotation is not
+// unlinkability, since the HMAC key is the recipient's public Noise key
+// (PROTOCOLS.md section 6.3). Stability within a day is asserted here, rotation
+// across days against the published vectors in courier-vectors.test.ts.
 import { x25519 } from "@noble/curves/ed25519.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { getStorage } from "@store/mmkv";

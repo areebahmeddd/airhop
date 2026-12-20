@@ -69,7 +69,6 @@ android/captures/
 *.jks
 
 # Project-specific Artifacts
-bitchat/
 cli/
 firmware/
 

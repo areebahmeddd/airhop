@@ -5,7 +5,11 @@ import { useT, type TranslationKey } from "@/i18n";
 import { LifeBuoy, Megaphone, Mountain, Tent } from "lucide-react";
 import { motion } from "motion/react";
 
-const SITUATIONS: { labelKey: TranslationKey; lineKey: TranslationKey; Icon: typeof LifeBuoy }[] = [
+const SITUATIONS: {
+  labelKey: TranslationKey;
+  lineKey: TranslationKey;
+  Icon: typeof LifeBuoy;
+}[] = [
   {
     labelKey: "home.situations.disaster.label",
     lineKey: "home.situations.disaster.line",
@@ -47,7 +51,7 @@ export default function Situations() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.2, delay: i * 0.05, ease: "easeOut" }}
-              className="group border-line bg-card hover:border-line-strong relative flex min-h-[228px] flex-col overflow-hidden rounded-2xl border p-6 transition-colors duration-200"
+              className="group relative flex min-h-[228px] flex-col overflow-hidden rounded-2xl border border-line bg-card p-6 transition-colors duration-200 hover:border-line-strong"
             >
               <CardTexture Icon={s.Icon} />
 
@@ -55,7 +59,9 @@ export default function Situations() {
                 <LeaderLabel as="h3" index={i + 1} label={T(s.labelKey)} />
               </div>
 
-              <p className="text-secondary relative mt-3 text-sm leading-relaxed">{T(s.lineKey)}</p>
+              <p className="relative mt-3 text-sm leading-relaxed text-secondary">
+                {T(s.lineKey)}
+              </p>
             </motion.div>
           ))}
         </div>

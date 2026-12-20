@@ -27,7 +27,9 @@ export default function TextLink({
   return (
     <a
       href={href}
-      {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      {...(href.startsWith("http")
+        ? { target: "_blank", rel: "noopener noreferrer" }
+        : {})}
       className={className}
     >
       {children}

@@ -8,7 +8,7 @@
 // ContactCard binary layout (fixed header, variable nickname, trailing npub):
 //
 //   [0]        u8     version (1)
-//   [1-8]      bytes  peerID (8 bytes, first half of SHA-256(noisePub))
+//   [1-8]      bytes  peerID (first 8 bytes of SHA-256(noisePub))
 //   [9-40]     bytes  Noise static public key (32 bytes, X25519)
 //   [41-72]    bytes  Ed25519 signing public key (32 bytes)
 //   [73]       u8     nickname length (0-32)

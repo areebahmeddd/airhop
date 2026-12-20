@@ -78,9 +78,8 @@ describe("bitchat vector: file packet TLV", () => {
     );
   });
 
-  // The tag order is not incidental: bitchat's decoder walks tags in sequence and
-  // an out-of-order blob decodes into the wrong fields rather than failing. So
-  // fileSize sits straight after the fileName TLV.
+  // The tag order is bitchat's encoder order, so the frame matches its bytes
+  // exactly: fileSize sits straight after the fileName TLV.
   test("fileSize carries a u16 length of 4 and a u32 value", () => {
     const encoded = encodeFilePacket({
       fileName: "x",
@@ -289,9 +288,8 @@ describe("bitchat vector: public channel message payload", () => {
     }
   });
 
-  // Clear of bitchat's frontier, which moves forward. conformance.test.ts
-  // checks the margin against bitchat's own enum; this only pins the value so
-  // a change here is deliberate.
+  // Clear of bitchat's frontier, which moves forward. This pins the value so a
+  // change here is deliberate.
   test("the Airhop channel type sits in the Airhop range", () => {
     expect(PacketType.CHANNEL_MSG_AIRHOP).toBe(0x51);
   });

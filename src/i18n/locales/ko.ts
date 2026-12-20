@@ -220,6 +220,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "{name}에서 나갈까요? 이 채널의 메시지를 더 이상 받지 않으며, 기록은 이 기기에서 제거됩니다.",
   "chat.channels.more_options": "{name}의 추가 옵션",
+  "chat.channels.row_hint": "두 번 탭한 뒤 길게 눌러 추가 옵션 보기",
   "chat.channels.teleported_tag": "{level}  ·  텔레포트",
 
   // ---- Chats: direct message list ----
@@ -232,16 +233,12 @@ export const strings: Strings = {
     "목록에서 대화를 없애고 메시지를 삭제합니다. 연락처는 남으며, 상대가 새 메시지를 보내면 새 채팅이 시작됩니다.",
   "chat.dm.in_range": "범위 내",
   "chat.dm.row_hint": "두 번 탭한 뒤 길게 눌러 추가 옵션 보기",
-  "chat.channels.row_hint": "두 번 탭한 뒤 길게 눌러 추가 옵션 보기",
-  "chat.draft_preview": "임시 저장: {draft}",
   "chat.dm.none": "다이렉트 메시지가 없습니다",
   "chat.dm.none_desc": "메시 탭에서 피어를 탭해 암호화된 DM을 시작하세요.",
   "chat.dm.contact_info": "연락처 정보",
   "chat.group.info": "그룹 정보",
   "chat.dm.pin": "채팅 고정",
   "chat.dm.unpin": "채팅 고정 해제",
-  "chat.pin_limit": "채팅은 최대 {max}개까지 고정할 수 있습니다",
-  "chat.pin_limit_body": "하나를 고정 해제하면 새로 고정할 수 있습니다.",
   "chat.dm.mute": "채팅 음소거",
   "chat.dm.unmute": "채팅 음소거 해제",
   "chat.dm.clear_body":
@@ -264,6 +261,7 @@ export const strings: Strings = {
   "chat.more": "더 보기",
   "chat.no_messages": "아직 메시지가 없습니다",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "임시 저장: {draft}",
   "chat.presence.nearby_none": "근처에 아무도 없음",
   "chat.presence.active_none": "활동 중인 사람 없음",
   "chat.you": "나",
@@ -271,6 +269,8 @@ export const strings: Strings = {
   "chat.a11y.group": "그룹 {name}",
   "chat.a11y.muted": "음소거됨",
   "chat.a11y.pinned": "고정됨",
+  "chat.pin_limit": "채팅은 최대 {max}개까지 고정할 수 있습니다",
+  "chat.pin_limit_body": "하나를 고정 해제하면 새로 고정할 수 있습니다.",
 
   // ---- Chats: start something new ----
   "chat.new.title": "새로 시작하기",
@@ -507,7 +507,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "최신 메시지로 이동",
   "chat.thread.nostr_key": "Nostr 공개 키",
   "chat.thread.in_range": "범위 내",
-  "chat.voice.not_recorded": "음성 메모가 녹음되지 않았습니다",
   "chat.thread.message": "메시지",
   "chat.thread.message_placeholder": "메시지…",
   "chat.thread.length_full": "메시지가 가득 찼습니다",
@@ -598,9 +597,14 @@ export const strings: Strings = {
   "chat.info.sending": "보내는 중…",
   "chat.info.failed": "보내지 못함",
   "chat.info.courier": "다른 기기가 실어 나름",
+  "chat.info.courier_desc": "최선 전달을 위해 메시에 넘겨짐",
   "chat.info.sent": "보냄",
   "chat.info.queued": "전송 대기 중",
+  "chat.info.queued_desc": "상대에게 갈 경로가 생길 때까지 이 휴대폰에 보관됨",
   "chat.info.waiting": "기다리는 중…",
+  "chat.info.reclaimed": "회수됨",
+  "chat.info.reclaimed_desc":
+    "이 결제를 지갑으로 되돌렸으므로 전달되지 않습니다",
   "chat.action.info": "메시지 정보",
   "chat.action.save_photos": "사진에 저장",
   "chat.action.save_copy": "사본 저장",
@@ -643,48 +647,6 @@ export const strings: Strings = {
   "chat.attach.live": "라이브 시작",
   "chat.attach.live_desc": "근처 사람들에게 카메라를 스트리밍",
   "chat.attach.title": "첨부",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "위치 공유됨",
-  "chat.location.received_summary": "위치를 공유했습니다",
-  "chat.location.title": "위치",
-  "chat.location.away": "{distance} {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "지도에서 열기",
-  "chat.location.no_forward": "위치는 전달되지 않습니다",
-  "chat.location.no_forward_body":
-    "위치는 한 사람에게만 보냅니다. 다른 사람에게도 알리고 싶다면 내 위치를 직접 공유하세요.",
-  "chat.location.no_fix": "얼마나 떨어져 있는지 보려면 위치를 허용하세요",
-  "chat.location.send_title": "내 위치 보내기",
-  "chat.location.send_body":
-    "{name}에게는 지금 있는 곳 한 지점만 보입니다. 계속 갱신되지 않습니다.",
-  "chat.location.send": "위치 보내기",
-  "chat.location.finding": "위치를 찾는 중…",
-  "chat.location.no_location": "위치를 가져오지 못했습니다",
-  "chat.location.no_location_body":
-    "위치 접근을 허용하고 위치 서비스가 켜져 있는지 확인한 다음 다시 시도하세요.",
-  "chat.location.not_delivered": "위치를 보내지 못했습니다",
-  "chat.location.not_delivered_body":
-    "위치는 최신일 때만 보낼 가치가 있어 나중을 위해 대기시키지 않습니다. {name}에게 닿을 수 있을 때 다시 시도하세요.",
-  "chat.location.direction.n": "북쪽",
-  "chat.location.direction.ne": "북동쪽",
-  "chat.location.direction.e": "동쪽",
-  "chat.location.direction.se": "남동쪽",
-  "chat.location.direction.s": "남쪽",
-  "chat.location.direction.sw": "남서쪽",
-  "chat.location.direction.w": "서쪽",
-  "chat.location.direction.nw": "북서쪽",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "벨 울림",
-  "chat.ring.received_summary": "벨이 울렸습니다",
-  "chat.ring.alert.title": "{sender}님이 벨을 울리고 있습니다",
-  "chat.ring.alert.body": "메시지를 확인하세요",
-  "chat.ring.alert.open": "열기",
-  "chat.ring.alert.snooze": "1시간 동안 끄기",
-  "chat.ring.sent_snoozed": "벨 울림 · 미룸",
-  "chat.ring.sent_too_soon": "벨 울림 · 너무 잦음",
-  "chat.ring.sent_not_allowed": "벨 울림 · 허용되지 않음",
   "chat.attach.send_anyway": "그래도 보내기",
   "chat.attach.bitchat_unopenable": "상대가 열지 못할 수 있습니다",
   "chat.attach.bitchat_unopenable_body":
@@ -766,6 +728,48 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "위치 채널은 인터넷으로 사람들에게 도달하고, 사진과 파일과 음성 메모는 블루투스로 오갑니다. 그래서 결코 도착하지 못합니다.",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "위치 공유됨",
+  "chat.location.received_summary": "위치를 공유했습니다",
+  "chat.location.title": "위치",
+  "chat.location.away": "{distance} {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "지도에서 열기",
+  "chat.location.no_forward": "위치는 전달되지 않습니다",
+  "chat.location.no_forward_body":
+    "위치는 한 사람에게만 보냅니다. 다른 사람에게도 알리고 싶다면 내 위치를 직접 공유하세요.",
+  "chat.location.no_fix": "얼마나 떨어져 있는지 보려면 위치를 허용하세요",
+  "chat.location.send_title": "내 위치 보내기",
+  "chat.location.send_body":
+    "{name}에게는 지금 있는 곳 한 지점만 보입니다. 계속 갱신되지 않습니다.",
+  "chat.location.send": "위치 보내기",
+  "chat.location.finding": "위치를 찾는 중…",
+  "chat.location.no_location": "위치를 가져오지 못했습니다",
+  "chat.location.no_location_body":
+    "위치 접근을 허용하고 위치 서비스가 켜져 있는지 확인한 다음 다시 시도하세요.",
+  "chat.location.not_delivered": "위치를 보내지 못했습니다",
+  "chat.location.not_delivered_body":
+    "위치는 최신일 때만 보낼 가치가 있어 나중을 위해 대기시키지 않습니다. {name}에게 닿을 수 있을 때 다시 시도하세요.",
+  "chat.location.direction.n": "북쪽",
+  "chat.location.direction.ne": "북동쪽",
+  "chat.location.direction.e": "동쪽",
+  "chat.location.direction.se": "남동쪽",
+  "chat.location.direction.s": "남쪽",
+  "chat.location.direction.sw": "남서쪽",
+  "chat.location.direction.w": "서쪽",
+  "chat.location.direction.nw": "북서쪽",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "벨 울림",
+  "chat.ring.received_summary": "벨이 울렸습니다",
+  "chat.ring.alert.title": "{sender}님이 벨을 울리고 있습니다",
+  "chat.ring.alert.body": "메시지를 확인하세요",
+  "chat.ring.alert.open": "열기",
+  "chat.ring.alert.snooze": "1시간 동안 끄기",
+  "chat.ring.sent_snoozed": "벨 울림 · 미룸",
+  "chat.ring.sent_too_soon": "벨 울림 · 너무 잦음",
+  "chat.ring.sent_not_allowed": "벨 울림 · 허용되지 않음",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "여기서는 음성 메모를 쓸 수 없습니다",
   "chat.voice.hold_live": "길게 눌러 실시간으로 말하기",
@@ -777,6 +781,7 @@ export const strings: Strings = {
   "chat.voice.limit_reached": "2분 제한에 도달했으니 놓으면 전송됩니다",
   "chat.voice.limit_sent": "2분 제한에 도달해 메모를 보냈습니다",
   "chat.voice.stop_send": "녹음을 멈추고 보내기",
+  "chat.voice.not_recorded": "음성 메모가 녹음되지 않았습니다",
   "chat.video_note.hold": "길게 눌러 영상 메모 녹화",
   "chat.video_note.a11y_toggle": "녹화를 시작하거나 멈추려면 두 번 탭하세요.",
   "chat.video_note.not_recorded": "영상 메모가 녹화되지 않았습니다",
@@ -804,18 +809,6 @@ export const strings: Strings = {
   "chat.live_video.audience_room": "블루투스 범위 안의 누구나 볼 수 있습니다.",
   "chat.live_video.audience_dm": "{name} 님만 볼 수 있습니다.",
   "chat.live_video.nobody": "지금은 범위 안에 볼 사람이 없습니다.",
-  "chat.live_video.quality_low": "낮음",
-  "chat.live_video.quality_medium": "보통",
-  "chat.live_video.quality_high": "높음",
-  "chat.live_video.quality_low_hint":
-    "블루투스로 여러 홉 떨어진 사람까지 닿습니다",
-  "chat.live_video.quality_medium_hint":
-    "더 선명함, Wi-Fi Aware나 같은 Wi-Fi로 보는 사람용",
-  "chat.live_video.quality_high_hint":
-    "가장 선명함, Wi-Fi Aware나 같은 Wi-Fi로 보는 사람용",
-  "chat.live_video.quality_needs_wifi": "근처에 Wi-Fi가 필요합니다",
-  "chat.live_video.quality_bluetooth_note":
-    "보통과 높음은 근처에 Wi-Fi가 필요합니다",
   "chat.live_video.signal_good": "원활함",
   "chat.live_video.signal_weak": "뒤처지는 중",
   "chat.live_video.signal_poor": "영상을 보내기엔 너무 느려 소리만 보내는 중",
@@ -860,11 +853,6 @@ export const strings: Strings = {
     "이 토큰의 내용이 모두 이미 지갑에 있어 추가된 것이 없습니다.",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc": "최선 전달을 위해 메시에 넘겨짐",
-  "chat.info.queued_desc": "상대에게 갈 경로가 생길 때까지 이 휴대폰에 보관됨",
-  "chat.info.reclaimed": "회수됨",
-  "chat.info.reclaimed_desc":
-    "이 결제를 지갑으로 되돌렸으므로 전달되지 않습니다",
   "chat.info.about": "정보",
   "chat.info.group_desc":
     "비공개 그룹입니다. 멤버만 읽을 수 있으며, 블루투스로든 인터넷으로든 마찬가지입니다.",
@@ -1241,7 +1229,7 @@ export const strings: Strings = {
   "wallet.send.building": "만드는 중…",
   "wallet.send.build": "토큰 만들기",
   "wallet.send.inexact_body":
-    "보유한 코인으로는 오프라인에서 정확히 {amount} {unit}을(를) 만들 수 없습니다. 만들 수 있는 가장 작은 토큰은 {spend} {unit}이며, 오프라인에서는 거스름돈이 없어 초과분 {extra} {unit}은(는) 받는 사람에게 갑니다.\n\n온라인 상태에서 민트에서 새로 고치면 코인이 이 금액에 딱 맞는 단위로 나뉩니다.",
+    "보유한 코인으로는 오프라인에서 정확히 {amount} {unit}을(를) 만들 수 없습니다. 만들 수 있는 가장 작은 토큰은 {spend} {unit}이며, 오프라인에서는 거스름돈이 없어 초과분 {extra} {unit}은(는) 받는 사람에게 갑니다.",
   "wallet.send.send_amount": "{amount} 보내기",
   "wallet.send.sent_to": "{amount} {unit}을(를) {name}에게 보냈습니다",
   "wallet.send.sent_to_body":
@@ -1573,7 +1561,7 @@ export const strings: Strings = {
     "메시 서비스가 실행 중이 아니라 토큰을 건넬 방법이 없습니다. 차감된 것은 없습니다.",
   "wallet.xfer.could_not_send": "보내지 못했습니다",
   "wallet.xfer.inexact_body":
-    "보유한 코인으로는 오프라인에서 정확히 {amount} {unit}을(를) 만들 수 없습니다. 만들 수 있는 가장 작은 토큰은 {spend} {unit}이며, 초과분 {extra} {unit}은(는) 되찾을 방법 없이 상대에게 갑니다.\n\n온라인 상태에서 민트에서 새로 고치면 코인이 이 금액에 딱 맞는 단위로 나뉩니다.",
+    "보유한 코인으로는 오프라인에서 정확히 {amount} {unit}을(를) 만들 수 없습니다. 만들 수 있는 가장 작은 토큰은 {spend} {unit}이며, 초과분 {extra} {unit}은(는) 되찾을 방법 없이 상대에게 갑니다.",
   "wallet.xfer.send_amount": "{amount} 보내기",
   "wallet.xfer.mesh_offline": "메시 오프라인",
 
@@ -1935,73 +1923,36 @@ export const strings: Strings = {
   "settings.section.network": "네트워크 및 릴레이",
   "settings.section.network_desc":
     "인터넷 대체 경로, Nostr 릴레이, bitchat 호환성",
+  "settings.section.storage": "저장 공간 및 데이터",
+  "settings.section.storage_desc": "사용량과 캐시",
   "settings.section.permissions": "권한",
   "settings.section.permissions_desc": "블루투스, 위치, 알림, 카메라, 마이크",
-  "settings.section.storage": "저장 공간 및 데이터",
   "settings.section.diagnostics": "진단",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "전송 방식",
-  "settings.group.internet": "인터넷",
-  "settings.group.nearby": "근처",
-  "settings.group.sync": "동기화",
-  "settings.group.messages": "메시지",
-  "settings.group.local": "로컬",
-  "settings.group.media": "미디어",
-  "settings.group.reset": "초기화",
-  "settings.group.always_on": "항상 켜짐",
-  "settings.group.notifications": "알림",
-  "settings.group.lock": "앱 잠금",
-  "settings.group.blocked": "차단됨",
-  "settings.group.theme": "테마",
-  "settings.group.font": "글꼴",
-  "settings.group.language": "언어",
   "settings.section.diagnostics_desc": "연결 상태와 근처 기기",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "블루투스 링크",
-  "settings.diag.ble_links_desc": "이 휴대폰이 직접 연결된 기기",
-  "settings.diag.lan": "로컬 네트워크",
-  "settings.diag.lan_desc": "같은 Wi-Fi에 연결된 휴대폰",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "공유기 없이 휴대폰 대 휴대폰",
-  "settings.diag.wifi_active": "실행 중",
-  "settings.diag.wifi_unsupported": "이 기기에서 지원되지 않음",
-  "settings.diag.wifi_permission": "권한으로 차단됨",
-  "settings.diag.wifi_unavailable": "지금은 사용할 수 없음",
-  "settings.diag.wifi_unpaired": "페어링된 기기 없음",
-  "settings.diag.wifi_unknown": "무선 장치를 기다리는 중",
-  "settings.diag.relays": "Nostr 릴레이",
-  "settings.diag.relays_desc": "위치 채널과 인터넷 도달에 사용됩니다",
-  "settings.diag.connected": "연결됨",
-  "settings.diag.disconnected": "연결되지 않음",
-  "settings.diag.peer_direct": "직접 링크",
-  "settings.diag.peer_relayed": "다른 기기를 통해 들음",
-  "settings.diag.peer_relay_direct": "릴레이 노드 · 직접 링크",
-  "settings.diag.peer_relay_relayed": "릴레이 노드 · 다른 기기를 통해 들음",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "신호 측정값 없음",
-  "settings.diag.no_peers": "범위 내에 아무도 없음",
-  "settings.diag.gcs_size": "필터 크기",
-  "settings.diag.gcs_size_desc": "전파에 실어 보낸 가장 큰 동기화 필터",
-  "settings.diag.fpr": "거짓 양성 비율",
-  "settings.diag.fpr_desc": "우리에게 없는 패킷을 있다고 필터가 주장하는 빈도",
-  "settings.diag.footnote":
-    "여기서는 아무것도 바꿀 수 없습니다. Airhop이 bitchat과 계속 호환되도록 이 값들은 고정되어 있습니다.",
-  "settings.diag.share": "진단 정보 공유",
-  "settings.diag.share_desc":
-    "버그 신고용 연결 및 설정 세부 정보입니다. 메시지, 이름, 키는 포함되지 않습니다.",
-  "settings.diag.share_fallback":
-    "공유를 열 수 없습니다. 대신 보고서를 복사했습니다.",
-  "settings.section.storage_desc": "사용량과 캐시",
   "settings.section.appearance": "화면",
-  "settings.section.appearance_desc": "테마, 글꼴, 언어",
+  "settings.section.appearance_desc": "테마 및 언어",
   "settings.section.help": "도움말 및 의견",
   "settings.section.help_desc": "문의하기, 버그 신고, 자주 묻는 질문 읽기",
   "settings.section.support": "후원",
   "settings.section.support_desc": "개발이 계속되도록 도와주세요",
   "settings.section.about": "정보",
   "settings.section.about_desc": "버전, 변경 내역, 소스",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "메시지",
+  "settings.group.media": "미디어",
+  "settings.group.reset": "초기화",
+  "settings.group.always_on": "항상 켜짐",
+  "settings.group.lock": "앱 잠금",
+  "settings.group.notifications": "알림",
+  "settings.group.blocked": "차단됨",
+  "settings.group.internet": "인터넷",
+  "settings.group.local": "로컬",
+  "settings.group.transports": "전송 방식",
+  "settings.group.nearby": "근처",
+  "settings.group.sync": "동기화",
+  "settings.group.theme": "테마",
+  "settings.group.language": "언어",
 
   // ---- Settings: general ----
   "settings.general.undo": "보내기 취소",
@@ -2199,7 +2150,7 @@ export const strings: Strings = {
     "마이크를 누르고 있으면 말하는 즉시 블루투스 범위 안의 모두에게 목소리가 전달되고, 상대방의 목소리도 내 휴대폰에서 재생됩니다. 손을 떼면 같은 음성이 음성 메모로도 전송됩니다.",
   "settings.conn.live_voice_off_title": "실시간 음성을 끌까요?",
   "settings.conn.live_voice_off_body":
-    "마이크를 누르고 있으면 대신 음성 메모가 녹음됩니다. 손을 떼면 전송되고, 상대가 재생하기 전까지는 아무도 듣지 못합니다.",
+    "더 이상 실시간으로 말할 수 없고, 다른 사람의 실시간 음성도 재생되지 않습니다. 음성은 음성 메모로 도착합니다.",
   "settings.conn.live_video": "라이브 영상",
   "settings.conn.live_video_desc":
     "근처 사람들에게 카메라를 스트리밍하고 그들의 방송도 보세요",
@@ -2215,7 +2166,7 @@ export const strings: Strings = {
     "추가 프라이버시를 위해 Nostr 트래픽을 Tor로 보냅니다",
   "settings.conn.tor_on_title": "Nostr 트래픽을 Tor로 보낼까요?",
   "settings.conn.tor_on_body":
-    "릴레이가 내 IP 주소를 더 이상 보지 못합니다. 연결에 시간이 더 걸리고 메시지도 느리게 도착합니다. 블루투스에는 영향이 없습니다.",
+    "Nostr 릴레이가 내 IP 주소를 더 이상 보지 못합니다. 연결에 시간이 더 걸리고 메시지도 느리게 도착합니다. 블루투스에는 영향이 없습니다.",
   "settings.conn.tor_off_title": "Tor 경로 설정을 끌까요?",
   "settings.conn.tor_off_body":
     "Nostr 트래픽이 일반 연결로 돌아가므로 릴레이가 다시 내 IP 주소를 보게 됩니다. 어느 쪽이든 블루투스에는 영향이 없습니다.",
@@ -2269,7 +2220,7 @@ export const strings: Strings = {
     "공개 #bluetooth 메시지가 인터넷을 통해 내 동네에 게시되어, 블루투스 범위 밖의 사람들도 읽을 수 있게 됩니다. 내 휴대폰은 내 데이터로 근처 휴대폰들의 브리지된 메시지도 전달합니다. 비공개 메시지는 절대 브리지되지 않으며, “근처만”을 쓰면 해당 메시지 하나는 지역에 머무릅니다.",
   "settings.conn.bridge_off_title": "메시 브리지를 끌까요?",
   "settings.conn.bridge_off_body":
-    "공개 #bluetooth 메시지가 다시 블루투스 범위 안에만 머물고, 내 휴대폰은 더 이상 다른 사람의 브리지된 메시지를 전달하지 않습니다. 근처 브리지가 블루투스로 전해 주는 메시지는 계속 여기에 표시됩니다.",
+    "공개 #bluetooth 메시지가 다시 블루투스 범위 안에만 머물고, 내 휴대폰은 더 이상 다른 사람의 브리지된 메시지를 전달하지 않습니다.",
   "settings.conn.bridge_needs_location": "메시 브리지에는 위치가 필요합니다",
   "settings.conn.bridge_needs_location_desc":
     "위치 측정으로 내 동네를 찾습니다. 브리지를 시작하려면 위치 권한을 허용하세요.",
@@ -2280,6 +2231,21 @@ export const strings: Strings = {
     "Tor, 브리지, 게이트웨이는 모두 인터넷을 사용합니다. 사용하려면 네트워크 항목에서 인터넷 대체 경로를 켜세요.",
   "settings.conn.turn_on": "켜기",
   "settings.conn.turn_off": "끄기",
+
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "메시 트래픽",
+  "settings.storage.storage_usage": "저장 공간 사용량",
+  "settings.storage.storage_usage_desc": "메시지, ecash, 캐시된 첨부 파일",
+  "settings.storage.session_usage": "이번 세션 · 보냄 {sent}, 받음 {received}",
+  "settings.storage.cache": "캐시",
+  "settings.storage.cache_desc": "첨부 파일 {size}",
+  "settings.storage.clear_cache": "첨부 파일 캐시 지우기",
+  "settings.storage.clear": "지우기",
+  "settings.storage.clear_title": "캐시된 미디어를 지울까요?",
+  "settings.storage.clear_body":
+    "보낸 것과 받은 것 모두, 사진과 동영상, 음성 메모, 파일이 이 기기에서 제거됩니다. 다시 다운로드할 수 없으며, 해당 말풍선에 그렇게 표시되고 보낸 사람에게 다시 보내달라고 요청할 수 있습니다. 메시지와 지갑은 그대로 유지됩니다.",
+  "settings.storage.cleared": "캐시를 지웠습니다",
+  "settings.storage.freed": "{size}을(를) 확보했습니다.",
 
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "블루투스",
@@ -2304,28 +2270,48 @@ export const strings: Strings = {
   "settings.permissions.open_settings": "이 권한을 바꾸려면 시스템 설정 열기",
   "settings.permissions.system": "시스템",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "메시 트래픽",
-  "settings.storage.storage_usage": "저장 공간 사용량",
-  "settings.storage.storage_usage_desc": "메시지, ecash, 캐시된 첨부 파일",
-  "settings.storage.session_usage": "이번 세션 · 보냄 {sent}, 받음 {received}",
-  "settings.storage.cache": "캐시",
-  "settings.storage.cache_desc": "첨부 파일 {size}",
-  "settings.storage.clear_cache": "첨부 파일 캐시 지우기",
-  "settings.storage.clear": "지우기",
-  "settings.storage.clear_title": "캐시된 미디어를 지울까요?",
-  "settings.storage.clear_body":
-    "보낸 것과 받은 것 모두, 사진과 동영상, 음성 메모, 파일이 이 기기에서 제거됩니다. 다시 다운로드할 수 없으며, 해당 말풍선에 그렇게 표시되고 보낸 사람에게 다시 보내달라고 요청할 수 있습니다. 메시지와 지갑은 그대로 유지됩니다.",
-  "settings.storage.cleared": "캐시를 지웠습니다",
-  "settings.storage.freed": "{size}을(를) 확보했습니다.",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "블루투스 링크",
+  "settings.diag.ble_links_desc": "이 휴대폰이 직접 연결된 기기",
+  "settings.diag.lan": "로컬 네트워크",
+  "settings.diag.lan_desc": "같은 Wi-Fi에 연결된 휴대폰",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "공유기 없이 휴대폰 대 휴대폰",
+  "settings.diag.wifi_active": "실행 중",
+  "settings.diag.wifi_unsupported": "이 기기에서 지원되지 않음",
+  "settings.diag.wifi_permission": "권한으로 차단됨",
+  "settings.diag.wifi_unavailable": "지금은 사용할 수 없음",
+  "settings.diag.wifi_unpaired": "페어링된 기기 없음",
+  "settings.diag.wifi_unknown": "무선 장치를 기다리는 중",
+  "settings.diag.relays": "Nostr 릴레이",
+  "settings.diag.relays_desc": "위치 채널과 인터넷 도달에 사용됩니다",
+  "settings.diag.connected": "연결됨",
+  "settings.diag.disconnected": "연결되지 않음",
+  "settings.diag.peer_direct": "직접 링크",
+  "settings.diag.peer_relayed": "다른 기기를 통해 들음",
+  "settings.diag.peer_relay_direct": "릴레이 노드 · 직접 링크",
+  "settings.diag.peer_relay_relayed": "릴레이 노드 · 다른 기기를 통해 들음",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "신호 측정값 없음",
+  "settings.diag.no_peers": "범위 내에 아무도 없음",
+  "settings.diag.gcs_size": "필터 크기",
+  "settings.diag.gcs_size_desc": "전파에 실어 보낸 가장 큰 동기화 필터",
+  "settings.diag.fpr": "거짓 양성 비율",
+  "settings.diag.fpr_desc": "우리에게 없는 패킷을 있다고 필터가 주장하는 빈도",
+  "settings.diag.footnote":
+    "여기서는 아무것도 바꿀 수 없습니다. Airhop이 bitchat과 계속 호환되도록 이 값들은 고정되어 있습니다.",
+  "settings.diag.share": "진단 정보 공유",
+  "settings.diag.share_desc":
+    "버그 신고용 연결 및 설정 세부 정보입니다. 메시지, 이름, 키는 포함되지 않습니다.",
+  "settings.diag.share_fallback":
+    "공유를 열 수 없습니다. 대신 보고서를 복사했습니다.",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "화면을 {value}(으)로 설정",
-  "settings.font.set_a11y": "고정폭 글꼴을 {value}(으)로 설정",
-  "settings.font.system": "시스템",
-  "settings.font.system_desc": "기기의 기본 고정폭 글꼴을 사용합니다",
-  "settings.font.jetbrains": "JetBrains Mono",
-  "settings.font.jetbrains_desc": "현대적이고 읽기 쉬움",
+  "settings.theme.light": "밝게",
+  "settings.theme.light_desc": "항상 밝은 색상표 사용",
+  "settings.theme.dark": "어둡게",
+  "settings.theme.dark_desc": "항상 어두운 색상표 사용",
   "settings.language.en": "영어",
   "settings.language.am": "암하라어",
   "settings.language.ar": "아랍어",
@@ -2373,10 +2359,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "Airhop을 다시 열어 마무리하세요",
   "settings.language.rtl_body":
     "{value}(으)로 전환하면 읽는 방향이 바뀌며, Airhop은 시작할 때만 방향을 바꿀 수 있습니다. 닫았다가 다시 열어 전환을 마치세요. 잃는 것은 없으며, 그때까지 메시 연결도 유지됩니다.",
-  "settings.theme.light": "밝게",
-  "settings.theme.light_desc": "항상 밝은 색상표 사용",
-  "settings.theme.dark": "어둡게",
-  "settings.theme.dark_desc": "항상 어두운 색상표 사용",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "온라인",
@@ -2519,28 +2501,11 @@ export const strings: Strings = {
   "settings.about.licenses_desc": "서드파티 오픈 소스 패키지",
   "settings.about.licenses_a11y": "서드파티 라이선스 보기",
   "settings.version.codename": "코드네임",
-  "settings.version.checking": "확인하는 중",
   "settings.version.check": "업데이트 확인",
-  "settings.version.checking_title": "업데이트를 확인하는 중",
-  "settings.version.up_to_date": "최신 버전을 사용 중입니다.",
-  "settings.version.release_notes": "릴리스 노트 보기",
   "settings.version.credit": "{heart}을 담아 {author} 제작",
   "settings.version.heart_a11y": "사랑",
   "settings.version.number": "버전 {version}",
-  "settings.version.update_to": "{version}(으)로 업데이트",
-  "settings.version.update_to_a11y": "버전 {version}(으)로 업데이트",
   "settings.version.released_under": "{license}에 따라 배포됨",
-  "settings.version.notes_a11y": "버전 {version}의 릴리스 노트 보기",
-  "settings.version.tor_paused":
-    "IP가 새지 않도록 Tor가 켜져 있는 동안에는 업데이트 확인이 중지됩니다. 브라우저에서 릴리스 페이지를 확인하세요.",
-  "settings.version.internet_off":
-    "인터넷이 꺼져 있는 동안에는 업데이트가 일시 중지됩니다. 설정에서 {setting}을(를) 켜세요.",
-  "settings.version.check_failed":
-    "업데이트를 확인하지 못했습니다. 연결을 확인하고 다시 시도하세요.",
-  "settings.version.downloading": "다운로드 중 {percent}%",
-  "settings.version.install": "설치",
-  "settings.version.download_failed":
-    "다운로드에 실패했습니다. 연결을 확인한 후 다시 시도하세요.",
 
   // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.too_large": "{kind}이(가) {size}(으)로 {cap} 제한을 넘습니다.",
@@ -2621,6 +2586,14 @@ export const plurals: Plurals = {
     other: "{count}일 전",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    other: "{label}, 읽지 않음 {count}개",
+  },
+  "a11y.new_count": {
+    other: "{label}, 새 항목 {count}개",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     other: "{count}개 더 보기",
@@ -2630,42 +2603,28 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    other: "{label}, 읽지 않음 {count}개",
-  },
-  "a11y.new_count": {
-    other: "{label}, 새 항목 {count}개",
-  },
   "chat.a11y.unread": {
     other: "읽지 않음 {count}개",
   },
-  "chat.thread.length_left": {
-    other: "{count}자 남음",
+  "chat.presence.active": {
+    other: "활동 중 {count}명",
   },
-  "settings.general.retention_days": {
-    other: "{count}일",
+  "chat.presence.nearby": {
+    other: "근처에 {count}명",
   },
-  "chat.info.group_reach": {
-    other: "멤버 {count}명 중 {reachable}명에게 연결 가능",
+  "chat.presence.members": {
+    other: "멤버 {count}명",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     other: "비공개 그룹  ·  멤버 {count}명",
   },
-  "chat.select.count": {
-    other: "{count}개 선택됨",
-  },
-  "chat.select.forward": {
-    other: "메시지 {count}개 전달",
-  },
-  "chat.forward.too_many_public": {
-    other:
-      "공개 방에서는 한 사람의 연속 메시지를 {count}개까지만 보여 주므로 나머지는 사라집니다. 한 번에 더 적게 전달하세요.",
-  },
-  "chat.voice.live_speaking_count": {
-    other: "{count}명이 말하는 중",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    other: "{count}자 남음",
+  },
   "chat.thread.queued_more": {
     other: "{count}개가 더 전송을 기다리는 중",
   },
@@ -2684,9 +2643,29 @@ export const plurals: Plurals = {
   "chat.board.urgent_many": {
     other: "새 긴급 공지 {count}개 · 공지 열기",
   },
+  "chat.select.count": {
+    other: "{count}개 선택됨",
+  },
+  "chat.select.forward": {
+    other: "메시지 {count}개 전달",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    other: "멤버 {count}명 중 {reachable}명에게 연결 가능",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    other: "{count}명이 말하는 중",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     other: "{count}명 추가",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     other: "{count}시간 후 사라짐",
   },
@@ -2703,31 +2682,39 @@ export const plurals: Plurals = {
     other: "알림 {count}개 모두 지우기",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    other:
+      "공개 방에서는 한 사람의 연속 메시지를 {count}개까지만 보여 주므로 나머지는 사라집니다. 한 번에 더 적게 전달하세요.",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    other: "메시 브리지 켜짐 · 브리지 건너편에 {count}명",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     other: "범위 내 피어 {count}명",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     other: "{count}홉 거리",
   },
-  "chat.presence.active": {
-    other: "활동 중 {count}명",
-  },
-  "chat.presence.nearby": {
-    other: "근처에 {count}명",
-  },
-  "chat.presence.members": {
-    other: "멤버 {count}명",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    other: "메시 브리지 켜짐 · 브리지 건너편에 {count}명",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    other:
+      "수수료를 마지막으로 확인한 것은 {count}일 전입니다. 그 이후 이 민트가 수수료를 올렸다면 전송 비용이 조금 더 들 수 있습니다.",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     other: "잔액이 민트 {count}곳에 나뉘어 있습니다. 한 곳으로 옮기세요.",
+  },
+  "wallet.mint.unconfirmed_count": {
+    other: "미확인 {count}개",
   },
   "wallet.mint.remove_pending": {
     other:
@@ -2754,30 +2741,25 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    other: "코인 {count}개가 이미 사용되어 제거되었습니다.",
+  },
   "wallet.activity.show_more": {
     other: "{count}개 더 보기",
   },
   "wallet.activity.show_more_a11y": {
     other: "결제 {count}건 더 보기",
   },
-  "wallet.mint.unconfirmed_count": {
-    other: "미확인 {count}개",
-  },
-  "wallet.send.stale_fee_note": {
-    other:
-      "수수료를 마지막으로 확인한 것은 {count}일 전입니다. 그 이후 이 민트가 수수료를 올렸다면 전송 비용이 조금 더 들 수 있습니다.",
-  },
-  "wallet.spent_removed_detail": {
-    other: "코인 {count}개가 이미 사용되어 제거되었습니다.",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    other: "무선 링크 {count}개 열림",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     other: "{count}초",
   },
+  "settings.general.retention_days": {
+    other: "{count}일",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     other: "{max}개 중 {count}개 추가됨",
   },
@@ -2786,7 +2768,12 @@ export const plurals: Plurals = {
       "릴레이는 {count}개까지 추가할 수 있습니다. 하나를 제거해야 다른 것을 추가할 수 있습니다.",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    other: "무선 링크 {count}개 열림",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     other: "전송 {count}건",
   },

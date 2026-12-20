@@ -108,12 +108,12 @@ Every BLE packet is a compact big-endian binary structure:
 └───────┴──────┴─────┴───────────┴───────┴──────────┴───────────┴───────────┴─────────┴─────────┴───────────┘
 ```
 
-- The fixed header is 14 bytes in version 1 (two-byte length) and 16 in version 2 (four-byte length).
+- The fixed header is 14 bytes in version 1 (2-byte length) and 16 in version 2 (4-byte length).
 - Flags: `0x01` recipient present, `0x02` signature present, `0x04` compressed, `0x08` source route present (version 2 only), `0x10` `IS_RSR` (a sync reply).
 - **Version 2** packets may carry an explicit **source route**: a hop count and that many 8-byte peer IDs.
 - **Signatures** (Ed25519) cover the packet re-encoded with TTL 0 and `IS_RSR` clear, so relays can change both without invalidating them.
 - Only Noise packets (`noiseHandshake`, `noiseEncrypted`) are **padded** on the air, so a ciphertext's length does not reveal its plaintext's. They are padded with PKCS#7 to the smallest multiple of 256 bytes up to 2,048, with no headroom. Every other type goes out at its natural size.
-- The **signing preimage** is padded by a different rule from the wire: to 256, 512, 1,024 or 2,048 bytes with 16 bytes of headroom. bitchat also accepts a signature over the 256-byte stride, which two of its own earlier releases signed.
+- The **signing preimage** is padded by a different rule from the wire: to 256, 512, 1,024 or 2,048 bytes with 16 bytes of headroom. bitchat also accepts a signature over the 256-byte stride.
 - **Raw [DEFLATE](https://datatracker.ietf.org/doc/html/rfc1951) compression** (`COMPRESSION_ZLIB`) is applied to a payload of 100 bytes or more unless it looks already compressed or encrypted. A compressed payload is preceded by its original size.
 - **Receivers cap each packet's decoded payload by type**, compressed or not: about 1.13 MiB for `fileTransfer` and `noiseEncrypted`, 128 KiB for messages and groups, 64 KiB for courier and carrier envelopes, 8 KiB for `requestSync`, 1,280 bytes for a fragment and 4 KiB for other control types. A declared expansion above 1032:1 is rejected, or above 32:1 for `fileTransfer` and `noiseEncrypted`, and the encoder leaves those types uncompressed rather than exceed it.
 
@@ -137,7 +137,7 @@ Messages propagate through a **deterministic controlled flood** (not pure floodi
 
 **Jitter:**
 
-- Broadcast relays wait a **random 10–220 ms** before re-sending, wider as the link count grows (10–40 ms at two links or fewer, 100–220 ms at ten or more). Handshakes wait 10–35 ms, other directed traffic 20–60 ms, and fragments and voice frames 8–25 ms.
+- Broadcast relays wait a **random 10 to 220 ms** before re-sending, wider as the link count grows (10 to 40 ms at 2 links or fewer, 100 to 220 ms at 10 or more). Handshakes wait 10 to 35 ms, other directed traffic 20 to 60 ms, and fragments and voice frames 8 to 25 ms.
 - This lets duplicate suppression win; the first copy silences retransmits.
 
 **Fanout Subsetting:**
@@ -155,7 +155,7 @@ Announcements carry up to **10 direct-neighbor IDs**, giving each node a **shall
 
 Packets exceeding the link MTU are split into **469-byte fragments**:
 
-- Each fragment carries a 13-byte header: an 8-byte fragment ID, a two-byte index, a two-byte total and the original packet type.
+- Each fragment carries a 13-byte header: an 8-byte fragment ID, a 2-byte index, a 2-byte total and the original packet type.
 - Fragments relay independently through the mesh.
 - Reassembly happens at each receiving node (up to **128 concurrent assemblies**, **30 s timeout** from the last fragment received). All assemblies share 16 MiB, and each is capped at the largest frame its claimed type can decode from. A fragment whose inner type is itself a fragment is dropped, a reassembled `IS_RSR` packet is accepted only when every fragment carried `IS_RSR`, and a fragmented `REQUEST_SYNC` is taken only at TTL 0 and without `IS_RSR`.
 
@@ -483,7 +483,7 @@ Without internet, bitchat is a local encrypted mesh chat for people in the same 
 ### 10.2 What Is Observable
 
 - **BLE proximity and identity**: anyone with a BLE scanner can detect that a device with bitchat is nearby. The peer ID never rotates, and announces carry the nickname and static keys in cleartext, so a passive listener can follow a device between places, even across days.
-- **Mesh topology**: announces list up to ten direct neighbors, which hands one sniffer the local adjacency graph, and packets leave their origin at the default TTL, so hop distance points at the originator.
+- **Mesh topology**: announces list up to 10 direct neighbors, which hands one sniffer the local adjacency graph, and packets leave their origin at the default TTL, so hop distance points at the originator.
 - **PTT timing fingerprint**: a live burst's steady cadence (about 15 packets a second) reveals that someone is speaking, even under Noise encryption.
 - **Mesh participation**: a relay device is detectable as an active node.
 
@@ -673,7 +673,7 @@ These are bitchat's constants, not Airhop's.
 | ----------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | TTL default                   | 7                                  | Max hops for a packet                                                                                            |
 | Dense graph threshold         | 6                                  | ≥ 6 links = dense; clamp broadcast TTL to 5                                                                      |
-| Jitter range                  | 10–220 ms                          | Broadcast relay wait before re-sending                                                                           |
+| Jitter range                  | 10 to 220 ms                       | Broadcast relay wait before re-sending                                                                           |
 | Dedup seen-set                | 1,000 entries, 5 min expiry        | Duplicate suppression                                                                                            |
 | Announce interval (isolated)  | 4 s                                | Presence heartbeat when alone                                                                                    |
 | Announce interval (connected) | 15 s ± 4 s, dense 30 s ± 8 s       | Presence heartbeat when in mesh                                                                                  |
@@ -714,6 +714,6 @@ Airhop holds to every limit a carrier or peer enforces, because anything on the 
 | Couriers per message | 3       | 4      |
 | Reassembly budget    | 16 MiB  | 8 MiB  |
 
-The outbox is the sender's own queue and never goes on the wire. Courier envelopes held by others still expire at 24 h, as bitchat carriers enforce, so the sender's queue is the only thing that can deliver on a later encounter, and a week covers people who do not meet daily. Retries stay bounded by the 8-attempt cap rather than the clock, so the longer life costs no airtime. The inbox window follows it, because a sender republishes unacknowledged mail only on a delivery opportunity, so a one-day window would lose a message to someone away longer than that. Fragment size and courier count are the sender's choice, and 8 MiB still reassembles seven full files at once ([PROTOCOLS.md section 3.4](../spec/PROTOCOLS.md#34-fragmentation-the-budget-is-the-frame)).
+The outbox is the sender's own queue and never goes on the wire. Courier envelopes held by others still expire at 24 h, as bitchat carriers enforce, so the sender's queue is the only thing that can deliver on a later encounter, and a week covers people who do not meet daily. Retries stay bounded by the 8-attempt cap rather than the clock, so the longer life costs no airtime. The inbox window follows it, because a sender republishes unacknowledged mail only on a delivery opportunity, so a 1-day window would lose a message to someone away longer than that. Fragment size and courier count are the sender's choice, and 8 MiB still reassembles seven full files at once ([PROTOCOLS.md section 3.4](../spec/PROTOCOLS.md#34-fragmentation-the-budget-is-the-frame)).
 
 _For how Airhop behaves, read [ARCHITECTURE.md](../spec/ARCHITECTURE.md). The bitchat protocol is public domain (Unlicense). Airhop is MIT licensed._

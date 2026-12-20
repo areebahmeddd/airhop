@@ -5,7 +5,7 @@
 // rather than at app scope where only the app could stop it. A panic wipe
 // destroys the mesh, the keys and every store; a subscription left running
 // against the wiped identity holds that identity's Nostr private key alive in a
-// closure for the rest of the process, which is precisely what the wipe exists to
+// closure for the rest of the process, which is what the wipe exists to
 // prevent.
 
 type StopFn = () => void;

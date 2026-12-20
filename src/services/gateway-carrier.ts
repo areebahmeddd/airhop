@@ -1,16 +1,16 @@
 // Gateway: carry geohash chat between the mesh and Nostr for neighbors with no
 // internet of their own, over the 0x28 carrier's gateway directions.
 //
-//   fromGateway (broadcast): a gateway with internet rebroadcast a geohash
+//   fromGateway (broadcast): a gateway with internet rebroadcasts a geohash
 //     event; surface it so mesh-only users see the channel.
 //   toGateway (directed to us): a mesh-only peer asks us to publish its event
 //     to Nostr. Only honored when this device is a gateway.
 //
 // Either way the event is verified against its own Schnorr signature before
-// it is acted on, so a relay or gateway cannot forge or alter it. The limits
-// are bitchat's: events past the freshness window are dropped (receivers
-// drop them too), and no more than a set number of ferries ride the mesh in
-// any rolling minute, since BLE airtime is scarce.
+// it is acted on, so a relay or gateway cannot forge or alter it. Events past
+// the freshness window are dropped (receivers drop them too), and no more than
+// a set number of ferries ride the mesh in any rolling minute, since BLE
+// airtime is scarce.
 //
 // One instance lives as long as its MeshService, which owns the radio, the
 // relay pool and the bridge directions, and lends them through the hooks.
@@ -175,10 +175,10 @@ export class GatewayCarrier {
     if (bytesToHex(packet.recipientID) !== this.hooks.selfPeerID()) return;
     if (!acceptsDeposits()) return;
 
-    // Structural gate: only ever publish a fresh event of a
-    // carried kind whose own #g tag matches the carrier's cell. Without this
-    // the gateway is an open proxy that would relay any kind, any content, to
-    // any cell on a mesh peer's say-so.
+    // Structural gate: only ever publish a fresh event of a carried kind whose
+    // own #g tag matches the carrier's cell. Without this the gateway is an
+    // open proxy that would relay any kind, any content, to any cell on a mesh
+    // peer's say-so.
     const depositor = bytesToHex(packet.senderID);
     if (!this.fitsCell(event, carrier.geohash)) return;
 
@@ -250,10 +250,9 @@ export class GatewayCarrier {
   // it back, the downlink rebroadcaster must not push it onto the mesh again
   // (the originating peer and its neighbors already hold the BLE copy).
   //
-  // A deposit no relay took goes back in the bag for the next flush, as
-  // bitchat's relay manager queues a send for a relay that is not
-  // connected, including across a relay-pool rebuild. Not once the bag was
-  // dropped since: that is the user withdrawing it.
+  // A deposit no relay took goes back in the bag for the next flush, including
+  // across a relay-pool rebuild. Not once the bag was dropped since: that is
+  // the user withdrawing it.
   private publishDeposit(
     depositor: string,
     geohash: string,

@@ -9,8 +9,7 @@
 // Originating would require a topology, and the only source of one is the
 // `directNeighbors` TLV (`0x04`): every node publishing, in cleartext, who it
 // is connected to. For an app built for protests and blackouts, that hands the
-// social graph of a room to any nearby radio to save relay bandwidth. bitchat's
-// own peer-ID rotation analysis reaches the same conclusion about their client.
+// social graph of a room to any nearby radio to save relay bandwidth.
 // So we emit no `0x04`, build no topology, and attach no routes; flooding is
 // the documented fallback either way.
 

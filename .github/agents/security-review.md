@@ -108,7 +108,7 @@ Check for:
 
 ### 7. Prekeys (`0x24` courier bundles, `0x57` internet DM batches)
 
-Prekey bundles carry only **public** prekeys and are broadcast in the clear, signed, exactly as bitchat does. Do not flag an unencrypted bundle: publishing the public halves is the design. Check instead for:
+Prekey bundles carry only **public** prekeys and are broadcast in the clear, signed. Do not flag an unencrypted bundle: publishing the public halves is the design. Check instead for:
 
 - Bundle not Ed25519-signed by the owner's identity key: **FAIL**
 - Bundle accepted without verifying that signature against the key held for the owner, or from a packet whose sender is not the owner: **FAIL**

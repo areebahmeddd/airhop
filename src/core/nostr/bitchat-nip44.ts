@@ -17,7 +17,7 @@
 // x-only keys: Nostr pubkeys are 32-byte x-only, BIP-340 even-Y by convention, so
 // the point is 0x02||x. Private keys are normalized to even-Y so ECDH is
 // consistent (raw random scalars can land on odd-Y). Decrypt tries 0x02 then 0x03
-// for the sender's x-only key, matching bitchat.
+// for the sender's x-only key.
 
 import { xchacha20poly1305 } from "@noble/ciphers/chacha.js";
 import { secp256k1 } from "@noble/curves/secp256k1.js";
@@ -34,8 +34,8 @@ const TAG_SIZE = 16;
 
 // Normalize a secret key so its public key has an even Y (BIP-340). A raw random
 // scalar can land on odd Y, which would make the x-only (0x02||x) point we use in
-// ECDH the wrong (negated) point and break interop. bitchat's Schnorr keys are
-// always even-Y, so we match by negating the scalar (n - d) when needed.
+// ECDH the wrong (negated) point and break interop. Schnorr keys are always
+// even-Y, so the scalar is negated (n - d) when needed.
 export function normalizeSecretKeyEvenY(priv: Uint8Array): Uint8Array {
   const pub = secp256k1.getPublicKey(priv, true);
   if (pub[0] === 0x02) return priv;

@@ -37,6 +37,7 @@ import { isRetractedReaction } from "@utils/thread-interactions";
 import { sumUnread } from "@utils/unread";
 import { AppState, Platform } from "react-native";
 import {
+  isOpenRoom,
   isReplayedRoomMessage,
   offersQuickActions,
 } from "./notification-policy";
@@ -110,11 +111,9 @@ export function startNotificationPipeline(
     const at = thread.findIndex((m) => m.id === msg.id);
     if (at !== -1 && isRetractedReaction(thread, at)) return;
     const isMuted = chat.mutedChannels.includes(msg.channel);
-    // Being @-mentioned overrides mute, the way every major chat app treats a
-    // mention: even a muted channel pings and logs a bell entry when it is you
-    // being addressed by name.
-    // Not by a line framed as a reaction, well formed or not: anyone can fill
-    // its fields with "@name".
+    // Being @-mentioned overrides mute: a muted channel still pings and logs a
+    // bell entry when it addresses you by name. Not a line framed as a
+    // reaction, well formed or not: anyone can fill its fields with "@name".
     const mentionsMe =
       !msg.isSystem &&
       !isReactionEnvelope(msg.text) &&
@@ -123,16 +122,20 @@ export function startNotificationPipeline(
     // haptic, and no bell entry. Its unread still shows on its own row.
     if (isMuted && !mentionsMe) return;
     const settings = useSettingsStore.getState();
+    const hasChannelKey = chat.channelKeys[msg.channel] !== undefined;
     void handleInboundMessage(
       msg,
       sumUnread(chat.unreadCounts, chat.mutedChannels),
-      mentionsMe,
-      offersQuickActions({
-        channel: msg.channel,
-        hasChannelKey: chat.channelKeys[msg.channel] !== undefined,
-        hidePreviews: settings.hideNotificationPreviews,
-        appLockEnabled: settings.appLockEnabled,
-      }),
+      {
+        mentionsMe,
+        quickActions: offersQuickActions({
+          channel: msg.channel,
+          hasChannelKey,
+          hidePreviews: settings.hideNotificationPreviews,
+          appLockEnabled: settings.appLockEnabled,
+        }),
+        openRoom: isOpenRoom(msg.channel, hasChannelKey),
+      },
     );
     // Bell history logs real notifications only: skip the conversation being
     // read (that is not a notification), the same activeChannel rule the

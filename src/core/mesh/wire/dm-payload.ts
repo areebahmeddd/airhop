@@ -2,7 +2,7 @@
 //
 // Receipts need two things in the encrypted payload that raw text cannot carry:
 // a type discriminator, and the message id a receipt refers to. Type values
-// mirror bitchat's Noise payload types, though this format is Airhop-to-Airhop
+// mirror the Noise payload types, though this format is Airhop-to-Airhop
 // only. Its bitchat-compatible counterpart is the PrivateMessagePacket in
 // noise-payload.ts.
 //

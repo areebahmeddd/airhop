@@ -1,5 +1,5 @@
-// Peer state: nearby peers discovered via ANNOUNCE packets.
-// Not persisted: peer list is always rebuilt from live BLE discovery.
+// Nearby peers, learned from their announces on any transport. Not persisted:
+// the list is rebuilt from live announces after every launch.
 
 import { PEER_REACHABLE_TTL_MS } from "@core/router/message-router";
 import { create } from "zustand";
@@ -10,10 +10,10 @@ export interface NearbyPeer {
   lastSeenMs: number;
   noisePubKeyHex: string; // hex of 32-byte X25519 pub
   rssi?: number; // dBm
-  // Whether this peer's ANNOUNCE arrived over a BLE link we hold, rather than
-  // relayed through the mesh. A direct peer cannot be invented: it requires an
-  // actual GATT connection. That makes it the one thing worth protecting when
-  // the list has to be trimmed.
+  // Whether we hold a link to this peer (Bluetooth, Wi-Fi Aware or LAN),
+  // rather than hearing them relayed through the mesh. A direct peer cannot be
+  // invented: it takes an actual connection. That makes it the one thing worth
+  // protecting when the list has to be trimmed.
   isDirect?: boolean;
   // A relay node rather than a person, per the relay role TLV. Changes how the
   // peer is drawn, takes away the actions that make no sense against a box on
@@ -61,13 +61,12 @@ interface PeerState {
   clearAll: () => void;
 }
 
-/**
- * @public Tests age a peer past it. How long a peer with no link we hold stays
- * reachable after its last announce: the router's mesh window
- * (PEER_REACHABLE_TTL_MS). 60s is one missed ANNOUNCE of slack against the
- * 15-30s jitter in announce-manager, and it is the eviction cutoff below, so
- * anything shorter grays out peers the store still holds.
- */
+// How long a peer with no link we hold stays reachable after its last
+// announce: the router's mesh window (PEER_REACHABLE_TTL_MS). 60 s is one
+// missed ANNOUNCE of slack against the 15 to 30 s jitter in announce-manager,
+// and it is the eviction cutoff below, so anything shorter grays out peers the
+// store still holds.
+/** @public Tests age a peer past it. */
 export const REACHABLE_TTL_MS = PEER_REACHABLE_TTL_MS;
 
 // Whether a peer is reachable, which is also what the UI's green dot means.
@@ -146,8 +145,8 @@ export const usePeerStore = create<PeerState>()((set, get) => ({
       next.set(peer.peerID, { ...existing, ...peer, lastSeenMs: Date.now() });
       // Bound the list on insert.
       //
-      // Directly connected peers are never trimmed: holding a GATT link to
-      // someone is proof they exist, and they are exactly who an attacker would
+      // Directly connected peers are never trimmed: holding a link to someone
+      // is proof they exist, and they are exactly who an attacker would
       // want pushed off the radar. Everything else goes oldest-seen first.
       if (existing === undefined && next.size > MAX_TRACKED_PEERS) {
         const evictable = [...next.values()]

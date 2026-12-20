@@ -35,7 +35,8 @@ fail() { printf '\033[0;31merror:\033[0m %s\n' "$*" >&2; exit 1; }
 command -v cargo >/dev/null || fail "cargo is not on PATH"
 command -v cargo-ndk >/dev/null || fail "cargo-ndk is not installed: cargo install cargo-ndk --version $CARGO_NDK_VERSION --locked"
 
-actual_rust="$(rustc --version | awk '{print $2}')"
+# From the crate, so rustup reads rust-toolchain.toml as cargo will below.
+actual_rust="$(cd "$SCRIPT_DIR" && rustc --version | awk '{print $2}')"
 [ "$actual_rust" = "$RUST_VERSION" ] || fail "rustc is $actual_rust, TOOLCHAIN.env pins $RUST_VERSION"
 
 actual_ndk_tool="$(cargo ndk --version | awk '{print $2}')"
@@ -75,8 +76,8 @@ fi
 # times. The checks after the build read the finished library rather than calling
 # it, so a crate that aborts on its first `start` passes every one of them.
 #
-# The dev profile, because cargo compiles test harnesses with unwinding whatever
-# the profile says.
+# In the dev profile: cargo builds test harnesses with unwinding whatever the
+# profile says, so the release profile would test nothing more.
 
 info "Running the crate's tests on the host"
 (

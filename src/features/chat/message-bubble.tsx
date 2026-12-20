@@ -133,14 +133,10 @@ interface Props {
   renderState: string;
   formatTime: (ms: number) => string;
   onLongPress: (item: ChatMessage) => void;
-  // Tapping the failed indicator on one of your own messages resends it. Only
-  // wired for text messages, the only kind this bubble owns the send path for.
+  // Tapping the failed tick on one of your own messages resends it.
   onRetry?: (item: ChatMessage) => void;
-  // Tapping the avatar or name opens a profile sheet for that sender, same
-  // "tap a peer to see who they are" affordance as the Mesh tab. Omitted in
-  // a DM thread (there's only one other participant, already reachable via
-  // the header). Only wired for channels, where a message can come from
-  // any of several people.
+  // Tapping the avatar or name opens that sender's profile; in a DM, the same
+  // card the header opens.
   onPressSender?: (item: ChatMessage) => void;
   // Briefly true right after navigating here from a search result, so the
   // matched message is unmistakable among a screen of otherwise-identical
@@ -250,9 +246,9 @@ function MessageBubble({
         ? () => onPressQuote(item)
         : undefined;
 
-  // A round video note stands on its own, as it does in every messenger that
-  // has one: a circle inside a bubble reads as a picture of a circle. Its time
-  // and ticks keep the bubble's color in a pill beneath it.
+  // A round video note stands on its own: a circle inside a bubble reads as a
+  // picture of a circle. Its time and ticks keep the bubble's color in a pill
+  // beneath it.
   const bare =
     item.attachment?.type === "video" &&
     isVideoNoteName(item.attachment.name) &&
@@ -538,8 +534,8 @@ function MessageBubble({
               </View>
             )}
 
-            {/* Tagged like a forwarded message: icon and label above the
-                translated text below, findable at a glance in a thread. */}
+            {/* A ring is tagged like a forwarded message, icon and label
+                above the text, so it stands out in a thread. */}
             {item.ring === true && (
               <View style={styles.ringTag}>
                 <Feather
@@ -566,8 +562,8 @@ function MessageBubble({
               />
             )}
 
-            {/* The message text is the one-line summary the conversation list
-                and notifications read, so it is suppressed here where the card
+            {/* A pin's text is the one-line summary the conversation list and
+                notifications read, so it is suppressed here where the card
                 says the same thing better. */}
             {item.locationPin && (
               <LocationCard pin={item.locationPin} isMine={item.isMine} />
@@ -755,12 +751,12 @@ function renderMessageText(
 
 const MENTION_SUFFIX_STYLE: TextStyle = { fontWeight: FontWeight.regular };
 
-// Render message text with @mentions emphasized and URLs tappable, the way
-// every chat app does. A mention is an "@" at a word start followed by nickname
-// characters; anything else (an email's "@", a lone "@") is left plain.
-// Highlighting is syntactic, so it does not need the roster. A link opens in
-// the system browser (see openMessageLink); it keeps the bubble's long-press so
-// a message that is nothing but a link can still reach the action sheet.
+// Message text with @mentions emphasized and URLs tappable. A mention is an "@"
+// at a word start followed by nickname characters; anything else (an email's
+// "@", a lone "@") is left plain. Highlighting is syntactic, so it does not
+// need the roster. A link opens in the system browser (see openMessageLink);
+// it keeps the bubble's long-press so a message that is nothing but a link can
+// still reach the action sheet.
 function renderInlineTokens(
   text: string,
   mentionStyle: StyleProp<TextStyle>,

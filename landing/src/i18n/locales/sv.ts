@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Sidfot",
   "footer.tagline": "Privat mesh-kommunikation",
-  "footer.credit": "© Gjord med {heart} av {author}",
   "footer.group.download": "Ladda ner",
   "footer.group.resources": "Resurser",
   "footer.group.social": "Sociala medier",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Användarvillkor",
   "footer.link.privacy": "Integritetspolicy",
   "footer.link.license": "Projektlicens",
+  "footer.credit": "© Gjord med {heart} av {author}",
 
-  "settings.theme.group": "Färgtema",
-  "settings.theme.light": "Ljust tema",
-  "settings.theme.dark": "Mörkt tema",
   "settings.language.label": "Språk",
   "settings.language.suggestion": "Visa den här sidan på svenska",
   "settings.language.dismiss": "Stäng",
+  "settings.theme.group": "Färgtema",
+  "settings.theme.light": "Ljust tema",
+  "settings.theme.dark": "Mörkt tema",
 
   "home.hero.release": "Senaste versionen",
   "home.hero.title": "Meddelanden som fungerar utan internet.",
@@ -49,12 +49,14 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "inga konton",
   "home.hero.body.no_tracking": "ingen spårning",
   "home.hero.download": "Ladda ner appen",
-  "home.hero.badges": "MIT-licens · Fri och öppen källkod · Fungerar med bitchat",
   "home.hero.group.mobile": "Mobil",
   "home.hero.group.other": "Övrigt",
   "home.hero.option.zapstore": "Signerad på Nostr",
   "home.hero.option.apk": "Direkt nedladdning",
   "home.hero.option.soon": "Kommer snart",
+  "home.hero.option.relay": "Relänod",
+  "home.hero.badges":
+    "MIT-licens · Fri och öppen källkod · Fungerar med bitchat",
 
   "home.about.eyebrow": "Vad är Airhop",
   "home.about.title": "De flesta appar är beroende av en central server.",
@@ -68,10 +70,11 @@ const strings: Strings = {
   "home.about.body.identity":
     "Din identitet är ett {ed25519}-nyckelpar som skapas på din enhet och sparas i {ios_keychain} eller {android_keystore}. Det finns inga konton, ingen registrering och inget som rör en server, det vill säga när appen raderas finns inget kvar som leder tillbaka till dig.",
   "home.about.body.crypto":
-    "Varje session använder {noise}-protokollet för en autentiserad handskakning. Direktmeddelanden i realtid använder {ratchet}-algoritmen, det vill säga en nyckel som läcker senare kan inte öppna redan skickade meddelanden. Nödradering förstör alla nycklar och meddelanden på några sekunder.",
+    "Varje session använder {noise}-protokollet för en autentiserad handskakning. Direktmeddelanden i realtid använder {ratchet}-algoritmen, det vill säga en nyckel som läcker senare kan inte öppna redan skickade meddelanden. Nödradering förstör alla nycklar och meddelanden på under en sekund.",
   "home.about.body.internet":
     "När du och en kontakt är utanför Bluetooth-räckvidd fungerar {nostr}-reläer som en brygga över internet, med direktmeddelanden inslagna enligt {nip17}, så att meshet når hela världen så länge ni båda är uppkopplade. Stöd för {tor} finns på både iOS och Android, via {arti}, med {obfs4}-, {snowflake}- och {webtunnel}-bryggor för nät som blockerar Tor.",
-  "home.about.optional.title": "Airhop har valfria funktioner som du kan slå på:",
+  "home.about.optional.title":
+    "Airhop har valfria funktioner som du kan slå på:",
   "home.about.optional.payments.label": "Betalningar offline:",
   "home.about.optional.payments.body":
     "Skicka och ta emot betalningar över meshet med {cashu} {ecash}-protokollet.",
@@ -83,9 +86,11 @@ const strings: Strings = {
   "home.situations.sub":
     "Naturkatastrofer, internetavbrott, massprotester, eller en vanlig helg utanför täckning.",
   "home.situations.disaster.label": "Katastrof",
-  "home.situations.disaster.line": "Masterna är nere. Ett anslag på tavlan når alla som går förbi.",
+  "home.situations.disaster.line":
+    "Masterna är nere. Ett anslag på tavlan når alla som går förbi.",
   "home.situations.offgrid.label": "Utanför nätet",
-  "home.situations.offgrid.line": "Andra dagen på leden. Sista täckningsstrecket försvann i går.",
+  "home.situations.offgrid.line":
+    "Andra dagen på leden. Sista täckningsstrecket försvann i går.",
   "home.situations.protest.label": "Protest",
   "home.situations.protest.line":
     "En QR-kod på ett flygblad öppnar en krypterad kanal för marschen.",
@@ -119,7 +124,7 @@ const strings: Strings = {
     "Plånboksskärmen i Airhop-appen, med ett ecash-saldo som kan skickas via Bluetooth.",
   "home.showcase.identity.title": "Identitet",
   "home.showcase.identity.caption":
-    "Ingen registrering, inget telefonnummer, ingen e-post. Bara en nyckel som aldrig lämnar den här telefonen.",
+    "Ingen registrering, inget telefonnummer, ingen e-post. Bara en nyckel som bara finns på din telefon.",
   "home.showcase.identity.alt":
     "Profilskärmen i Airhop-appen, med en identitet som skapats på enheten utan konto.",
 
@@ -140,7 +145,8 @@ const strings: Strings = {
     "När det finns internet bär Nostr-reläer samma samtal längre, om du vill via Tor.",
   "home.how.diagram": "BLE-mesh · lokalt nätverk mellan enheter",
   "home.how.legend.node": "BLE-mesh-nod (offline)",
-  "home.how.legend.relay": "Vidarebefordran över flera hopp (Noise XX-krypterad)",
+  "home.how.legend.relay":
+    "Vidarebefordran över flera hopp (Noise XX-krypterad)",
   "home.how.legend.bitchat": "bitchat-kompatibel på samma mesh",
   "home.how.legend.nostr": "Nostr-brygga (internet, när uppkopplad)",
 
@@ -155,27 +161,32 @@ const strings: Strings = {
     "Chatt, identitet, nätverk och pengar. Allt byggt för att fungera utan täckning, utan konto och utan något däremellan.",
 
   "home.features.messaging.title": "Meddelanden",
-  "home.features.messaging.summary": "Allt en meddelandeapp har, med noll infrastruktur bakom.",
+  "home.features.messaging.summary":
+    "Allt en meddelandeapp har, med noll infrastruktur bakom.",
   "home.features.messaging.dms.name": "Privata direktmeddelanden",
-  "home.features.messaging.dms.line": "Krypterade hela vägen, med leverans- och läskvitton.",
-  "home.features.messaging.location.name": "Platskanaler",
-  "home.features.messaging.location.line":
-    "Rum knutna till en plats, från ett kvarter till en region.",
+  "home.features.messaging.dms.line":
+    "Krypterade hela vägen, med leverans- och läskvitton.",
   "home.features.messaging.groups.name": "Privata kanaler och grupper",
   "home.features.messaging.groups.line":
     "Inbjudningslänkar till ett rum, eller en signerad lista på upp till 64.",
+  "home.features.messaging.location.name": "Platskanaler",
+  "home.features.messaging.location.line":
+    "Rum knutna till en plats, från ett kvarter till en region.",
   "home.features.messaging.board.name": "Anslagstavla",
-  "home.features.messaging.board.line": "Anslag fästa vid ett område i upp till sju dagar.",
+  "home.features.messaging.board.line":
+    "Anslag fästa vid ett område i upp till sju dagar.",
+  "home.features.messaging.files.name": "Foton, video och filer",
+  "home.features.messaging.files.line":
+    "Alla format, upp till 1 MiB, utan att täckning behövs.",
+  "home.features.messaging.notes.name": "Röstmeddelanden",
+  "home.features.messaging.notes.line":
+    "Inspelat ljud, snabbare än att skriva en vägbeskrivning.",
   "home.features.messaging.voice.name": "Direktsänd röst och video",
   "home.features.messaging.voice.line":
     "Håll in mikrofonen för att prata, eller sänd live med kameran, till alla inom räckhåll.",
   "home.features.messaging.ring.name": "Ring",
   "home.features.messaging.ring.line":
     "Låt telefonen hos en kontakt i närheten ringa så att hen kollar sina meddelanden.",
-  "home.features.messaging.notes.name": "Röstmeddelanden",
-  "home.features.messaging.notes.line": "Inspelat ljud, snabbare än att skriva en vägbeskrivning.",
-  "home.features.messaging.files.name": "Foton, video och filer",
-  "home.features.messaging.files.line": "Alla format, upp till 1 MiB, utan att täckning behövs.",
   "home.features.messaging.forward.name": "Lagra och vidarebefordra",
   "home.features.messaging.forward.line":
     "Förseglat och buret av en telefon i närheten tills det kommer fram.",
@@ -183,37 +194,41 @@ const strings: Strings = {
   "home.features.identity.title": "Identitet",
   "home.features.identity.summary": "Inget att registrera, inget att beslagta.",
   "home.features.identity.keys.name": "Identitet som nyckelpar",
-  "home.features.identity.keys.line": "Skapad på den här telefonen, sparad i systemets nyckelring.",
+  "home.features.identity.keys.line":
+    "Skapad på den här telefonen, sparad i systemets nyckelring.",
   "home.features.identity.names.name": "Läsbara namn",
-  "home.features.identity.names.line": "Härledda ur din nyckel, aldrig valda eller registrerade.",
+  "home.features.identity.names.line":
+    "Härledda ur din nyckel, aldrig valda eller registrerade.",
   "home.features.identity.qr.name": "Kontakter via QR",
-  "home.features.identity.qr.line": "En skanning bär deras nycklar, inte bara deras namn.",
+  "home.features.identity.qr.line":
+    "En skanning bär deras nycklar, inte bara deras namn.",
   "home.features.identity.forward.name": "Framåtsekretess",
-  "home.features.identity.forward.line": "En läckt nyckel låser inte upp gamla meddelanden.",
+  "home.features.identity.forward.line":
+    "En läckt nyckel låser inte upp gamla meddelanden.",
   "home.features.identity.move.name": "Flytt till ny telefon",
   "home.features.identity.move.line":
     "Chattar och plånbok följer med, sedan raderar den gamla telefonen sig själv.",
   "home.features.identity.panic.name": "Nödradering",
   "home.features.identity.panic.line":
-    "Varje nyckel och varje meddelande förstörda på några sekunder.",
+    "Varje nyckel och varje meddelande förstörda på under en sekund.",
 
   "home.features.networking.title": "Nätverk",
   "home.features.networking.summary": "Telefonerna är nätverket.",
   "home.features.networking.mesh.name": "Bluetooth-mesh",
   "home.features.networking.mesh.line":
     "Inget internet, ingen router, på telefoner folk redan äger.",
-  "home.features.networking.lan.name": "Lokalt nätverk",
-  "home.features.networking.lan.line":
-    "Delat Wi-Fi eller en hotspot, iPhone och Android tillsammans.",
   "home.features.networking.hops.name": "Vidarebefordran i flera hopp",
   "home.features.networking.hops.line":
     "Varje telefon skickar meddelanden vidare, upp till sju hopp.",
-  "home.features.networking.bridge.name": "Mesh-brygga",
-  "home.features.networking.bridge.line":
-    "Kopplar din öppna chatt till en grupp utanför räckvidd via internet.",
   "home.features.networking.wifi.name": "Snabb väg via Wi-Fi",
   "home.features.networking.wifi.line":
     "Snabbare överföringar mellan två Android eller två iPhone.",
+  "home.features.networking.lan.name": "Lokalt nätverk",
+  "home.features.networking.lan.line":
+    "Delat Wi-Fi eller en hotspot, iPhone och Android tillsammans.",
+  "home.features.networking.bridge.name": "Mesh-brygga",
+  "home.features.networking.bridge.line":
+    "Kopplar din öppna chatt till en grupp utanför räckvidd via internet.",
   "home.features.networking.bitchat.name": "bitchat-kompatibel",
   "home.features.networking.bitchat.line":
     "Båda apparna ansluter till samma mesh utan inställningar.",
@@ -224,7 +239,8 @@ const strings: Strings = {
   "home.features.internet.nostr.line":
     "Direktmeddelanden och platskanaler fortsätter flöda bortom radioräckvidd.",
   "home.features.internet.relays.name": "Hitta geo-reläer",
-  "home.features.internet.relays.line": "Över 300 oberoende offentliga reläer, inget av dem vårt.",
+  "home.features.internet.relays.line":
+    "Över 300 oberoende offentliga reläer, inget av dem vårt.",
   "home.features.internet.gateway.name": "Internetgateway",
   "home.features.internet.gateway.line":
     "Låna ut din uppkoppling så att en frånkopplad telefon i närheten når platskanaler.",
@@ -244,7 +260,8 @@ const strings: Strings = {
   "home.features.optional.nutzaps.line":
     "Betala en Nostr-kontakt, låst till hens nyckel så att bara hen kan spendera det.",
   "home.features.optional.recovery.name": "Återställning av plånbok",
-  "home.features.optional.recovery.line": "Tolv ord bygger upp ditt saldo igen på en ny telefon.",
+  "home.features.optional.recovery.line":
+    "Tolv ord bygger upp ditt saldo igen på en ny telefon.",
 
   "home.compare.eyebrow": "Så står den sig",
   "home.compare.title": "Offline, utan extra hårdvara och öppen.",
@@ -258,8 +275,10 @@ const strings: Strings = {
   "home.compare.col.open_source": "Öppen källkod",
   "home.compare.mark.yes": "Ja",
   "home.compare.mark.no": "Nej",
-  "home.compare.mark.partial": "Delvis, klienterna har öppen källkod, servrarna inte",
-  "home.compare.mark.partial_hint": "Klienterna har öppen källkod, servrarna inte",
+  "home.compare.mark.partial":
+    "Delvis, klienterna har öppen källkod, servrarna inte",
+  "home.compare.mark.partial_hint":
+    "Klienterna har öppen källkod, servrarna inte",
   "home.compare.transport.servers": "Centraliserade servrar",
   "home.compare.transport.onion": "Onion-routing (tjänstenoder)",
   "home.compare.transport.nostr": "Nostr-reläer",
@@ -271,7 +290,8 @@ const strings: Strings = {
   "home.explore.sub":
     "Koden, protokollet och planerna är offentliga. Begränsningarna också. Kontrollera själv innan du tar oss på orden.",
   "home.explore.audit.chip": "Granskning väntar",
-  "home.explore.audit.headline": "Airhop har ännu inte genomgått någon extern säkerhetsgranskning.",
+  "home.explore.audit.headline":
+    "Airhop har ännu inte genomgått någon extern säkerhetsgranskning.",
   "home.explore.audit.body":
     "{headline} All kod granskas personligen och körs genom en {review} före publicering, och kryptobiblioteket som används är granskat av Cure53, men det ersätter inte en formell granskning av appen i sig. En är planerad till {version}. Förlita dig inte på appen för känsliga fall innan dess.",
   "home.explore.audit.link.review": "säkerhetsgranskningsagent",
@@ -288,7 +308,8 @@ const strings: Strings = {
   "home.explore.roadmap.desc":
     "Versionsmål från v0.5.0 till v2.0.0, inklusive den planerade granskningen.",
   "home.explore.vision.title": "Vision",
-  "home.explore.vision.desc": "Varför Airhop finns, och principerna som inte ändras under press.",
+  "home.explore.vision.desc":
+    "Varför Airhop finns, och principerna som inte ändras under press.",
   "home.explore.brand.title": "Varumärkespaket",
   "home.explore.brand.desc":
     "Pixelfågeln, färg- och typografitokens, pressmaterial och färdiga texter.",
@@ -361,11 +382,13 @@ const strings: Strings = {
   "seo.privacy.breadcrumb": "Integritetspolicy",
 
   "seo.terms.title": "Användarvillkor — Airhop",
-  "seo.terms.description": "Villkoren som styr användningen av Airhop-appen och webbplatsen.",
+  "seo.terms.description":
+    "Villkoren som styr användningen av Airhop-appen och webbplatsen.",
   "seo.terms.breadcrumb": "Användarvillkor",
 
   "seo.notfound.title": "Sidan hittades inte — Airhop",
-  "seo.notfound.description": "Sidan du letar efter finns inte eller har flyttats.",
+  "seo.notfound.description":
+    "Sidan du letar efter finns inte eller har flyttats.",
 };
 
 const plurals: Plurals = {

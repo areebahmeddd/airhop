@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Pengaki",
   "footer.tagline": "Komunikasi mesh peribadi",
-  "footer.credit": "© Dibuat dengan {heart} oleh {author}",
   "footer.group.download": "Muat turun",
   "footer.group.resources": "Sumber",
   "footer.group.social": "Sosial",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Terma Perkhidmatan",
   "footer.link.privacy": "Dasar Privasi",
   "footer.link.license": "Lesen Projek",
+  "footer.credit": "© Dibuat dengan {heart} oleh {author}",
 
-  "settings.theme.group": "Tema warna",
-  "settings.theme.light": "Tema cerah",
-  "settings.theme.dark": "Tema gelap",
   "settings.language.label": "Bahasa",
   "settings.language.suggestion": "Lihat halaman ini dalam bahasa Melayu",
   "settings.language.dismiss": "Tutup",
+  "settings.theme.group": "Tema warna",
+  "settings.theme.light": "Tema cerah",
+  "settings.theme.dark": "Tema gelap",
 
   "home.hero.release": "Keluaran terkini",
   "home.hero.title": "Pemesejan yang berfungsi tanpa internet.",
@@ -49,12 +49,14 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "tiada akaun",
   "home.hero.body.no_tracking": "tiada penjejakan",
   "home.hero.download": "Muat turun aplikasi",
-  "home.hero.badges": "Berlesen MIT · Percuma dan sumber terbuka · Serasi dengan bitchat",
   "home.hero.group.mobile": "Mudah alih",
   "home.hero.group.other": "Lain-lain",
   "home.hero.option.zapstore": "Ditandatangani di Nostr",
   "home.hero.option.apk": "Muat turun terus",
   "home.hero.option.soon": "Akan datang",
+  "home.hero.option.relay": "Nod geganti",
+  "home.hero.badges":
+    "Berlesen MIT · Percuma dan sumber terbuka · Serasi dengan bitchat",
 
   "home.about.eyebrow": "Apakah Airhop",
   "home.about.title": "Kebanyakan aplikasi bergantung pada pelayan pusat.",
@@ -68,10 +70,11 @@ const strings: Strings = {
   "home.about.body.identity":
     "Identiti anda ialah pasangan kunci {ed25519} yang dijana pada peranti anda dan disimpan dalam {ios_keychain} atau {android_keystore}. Tiada akaun, tiada pendaftaran, dan tiada apa-apa yang menyentuh mana-mana pelayan, iaitu selepas aplikasi dipadamkan, tiada apa-apa yang menjejaki anda.",
   "home.about.body.crypto":
-    "Setiap sesi menggunakan protokol {noise} untuk jabat tangan yang disahkan. Mesej terus langsung menggunakan algoritma {ratchet}, iaitu kunci yang bocor kemudian tidak dapat membuka mesej yang telah dihantar. Pemadaman kecemasan memusnahkan semua kunci dan mesej dalam beberapa saat.",
+    "Setiap sesi menggunakan protokol {noise} untuk jabat tangan yang disahkan. Mesej terus langsung menggunakan algoritma {ratchet}, iaitu kunci yang bocor kemudian tidak dapat membuka mesej yang telah dihantar. Pemadaman kecemasan memusnahkan semua kunci dan mesej dalam masa kurang daripada sesaat.",
   "home.about.body.internet":
     "Apabila anda dan kenalan anda berada di luar jangkauan Bluetooth, geganti {nostr} bertindak sebagai jambatan melalui internet, menggunakan mesej terus yang dibalut mengikut format {nip17}, jadi rangkaian mesh meluas ke seluruh dunia setiap kali anda berdua dalam talian. Sokongan {tor} tersedia pada iOS dan Android, melalui {arti}, dengan jambatan {obfs4}, {snowflake} dan {webtunnel} untuk rangkaian yang menyekat Tor.",
-  "home.about.optional.title": "Airhop mempunyai ciri pilihan yang boleh anda hidupkan:",
+  "home.about.optional.title":
+    "Airhop mempunyai ciri pilihan yang boleh anda hidupkan:",
   "home.about.optional.payments.label": "Pembayaran luar talian:",
   "home.about.optional.payments.body":
     "Hantar dan terima pembayaran melalui rangkaian mesh menggunakan protokol {cashu} {ecash}.",
@@ -86,9 +89,11 @@ const strings: Strings = {
   "home.situations.disaster.line":
     "Menara tumbang. Notis di papan sampai kepada sesiapa yang lalu di situ.",
   "home.situations.offgrid.label": "Luar grid",
-  "home.situations.offgrid.line": "Hari kedua di denai. Bar isyarat terakhir hilang semalam.",
+  "home.situations.offgrid.line":
+    "Hari kedua di denai. Bar isyarat terakhir hilang semalam.",
   "home.situations.protest.label": "Perhimpunan",
-  "home.situations.protest.line": "Kod QR pada risalah membuka saluran tersulit untuk perarakan.",
+  "home.situations.protest.line":
+    "Kod QR pada risalah membuka saluran tersulit untuk perarakan.",
   "home.situations.festival.label": "Festival",
   "home.situations.festival.line":
     "Tiada isyarat di kawasan itu. Mesej melompat melalui telefon orang yang tidak dikenali.",
@@ -119,7 +124,7 @@ const strings: Strings = {
     "Skrin dompet aplikasi Airhop, memaparkan baki ecash yang boleh dihantar melalui Bluetooth.",
   "home.showcase.identity.title": "Identiti",
   "home.showcase.identity.caption":
-    "Tiada pendaftaran, tiada nombor telefon, tiada e-mel. Hanya satu kunci yang tidak pernah meninggalkan telefon ini.",
+    "Tiada pendaftaran, tiada nombor telefon, tiada e-mel. Hanya satu kunci yang wujud pada telefon anda sahaja.",
   "home.showcase.identity.alt":
     "Skrin profil aplikasi Airhop, memaparkan identiti yang dijana pada peranti tanpa akaun.",
 
@@ -140,12 +145,14 @@ const strings: Strings = {
     "Apabila ada internet, geganti Nostr membawa perbualan yang sama lebih jauh, jika mahu melalui Tor.",
   "home.how.diagram": "Mesh BLE · rangkaian tempatan antara peranti",
   "home.how.legend.node": "Nod mesh BLE (luar talian)",
-  "home.how.legend.relay": "Penyampaian berbilang lompatan (disulitkan Noise XX)",
+  "home.how.legend.relay":
+    "Penyampaian berbilang lompatan (disulitkan Noise XX)",
   "home.how.legend.bitchat": "Serasi bitchat pada rangkaian mesh yang sama",
   "home.how.legend.nostr": "Jambatan Nostr (internet, apabila dalam talian)",
 
   "home.map.aria": "Peta dunia lokasi geganti Nostr",
-  "home.map.summary": "Jambatan Nostr · {relays} di {locations} di seluruh dunia",
+  "home.map.summary":
+    "Jambatan Nostr · {relays} di {locations} di seluruh dunia",
   "home.map.detail": "{place} · {relays} · {hosts}",
   "home.map.site_aria": "{host}, {relays}",
 
@@ -160,32 +167,34 @@ const strings: Strings = {
   "home.features.messaging.dms.name": "Mesej terus peribadi",
   "home.features.messaging.dms.line":
     "Disulitkan hujung ke hujung, dengan pengesahan hantar dan baca.",
-  "home.features.messaging.location.name": "Saluran lokasi",
-  "home.features.messaging.location.line":
-    "Bilik yang terikat pada sesuatu tempat, dari satu blok hingga satu wilayah.",
   "home.features.messaging.groups.name": "Saluran dan kumpulan peribadi",
   "home.features.messaging.groups.line":
     "Pautan jemputan untuk sebuah bilik, atau senarai bertandatangan sehingga 64 orang.",
+  "home.features.messaging.location.name": "Saluran lokasi",
+  "home.features.messaging.location.line":
+    "Bilik yang terikat pada sesuatu tempat, dari satu blok hingga satu wilayah.",
   "home.features.messaging.board.name": "Papan notis",
   "home.features.messaging.board.line":
     "Notis yang disematkan pada sesuatu kawasan sehingga tujuh hari.",
+  "home.features.messaging.files.name": "Foto, video dan fail",
+  "home.features.messaging.files.line":
+    "Sebarang format, sehingga 1 MiB, tanpa perlukan isyarat.",
+  "home.features.messaging.notes.name": "Nota suara",
+  "home.features.messaging.notes.line":
+    "Audio yang dirakam, lebih pantas daripada menaip arah jalan.",
   "home.features.messaging.voice.name": "Suara dan video langsung",
   "home.features.messaging.voice.line":
     "Tekan dan tahan mikrofon untuk bercakap, atau siarkan secara langsung dengan kamera, kepada sesiapa dalam jangkauan.",
   "home.features.messaging.ring.name": "Dering",
   "home.features.messaging.ring.line":
     "Deringkan telefon kenalan berdekatan supaya dia menyemak mesejnya.",
-  "home.features.messaging.notes.name": "Nota suara",
-  "home.features.messaging.notes.line":
-    "Audio yang dirakam, lebih pantas daripada menaip arah jalan.",
-  "home.features.messaging.files.name": "Foto, video dan fail",
-  "home.features.messaging.files.line": "Sebarang format, sehingga 1 MiB, tanpa perlukan isyarat.",
   "home.features.messaging.forward.name": "Simpan dan sampaikan",
   "home.features.messaging.forward.line":
     "Dimeterai dan dibawa oleh telefon berdekatan sehingga sampai kepada penerima.",
 
   "home.features.identity.title": "Identiti",
-  "home.features.identity.summary": "Tiada apa untuk didaftarkan, tiada apa untuk dirampas.",
+  "home.features.identity.summary":
+    "Tiada apa untuk didaftarkan, tiada apa untuk dirampas.",
   "home.features.identity.keys.name": "Identiti pasangan kunci",
   "home.features.identity.keys.line":
     "Dijana pada telefon ini, disimpan dalam rantai kunci sistem.",
@@ -193,32 +202,35 @@ const strings: Strings = {
   "home.features.identity.names.line":
     "Diterbitkan daripada kunci anda, tidak pernah dipilih atau didaftarkan.",
   "home.features.identity.qr.name": "Kenalan melalui QR",
-  "home.features.identity.qr.line": "Satu imbasan membawa kunci mereka, bukan hanya nama.",
+  "home.features.identity.qr.line":
+    "Satu imbasan membawa kunci mereka, bukan hanya nama.",
   "home.features.identity.forward.name": "Kerahsiaan hadapan",
-  "home.features.identity.forward.line": "Kunci yang bocor tidak dapat membuka mesej lama.",
+  "home.features.identity.forward.line":
+    "Kunci yang bocor tidak dapat membuka mesej lama.",
   "home.features.identity.move.name": "Pindah ke telefon baharu",
   "home.features.identity.move.line":
     "Sembang dan dompet ikut berpindah, kemudian telefon lama memadam dirinya.",
   "home.features.identity.panic.name": "Pemadaman kecemasan",
   "home.features.identity.panic.line":
-    "Setiap kunci dan setiap mesej dimusnahkan dalam beberapa saat.",
+    "Setiap kunci dan setiap mesej dimusnahkan dalam masa kurang daripada sesaat.",
 
   "home.features.networking.title": "Rangkaian",
   "home.features.networking.summary": "Telefon itulah rangkaiannya.",
   "home.features.networking.mesh.name": "Mesh Bluetooth",
   "home.features.networking.mesh.line":
     "Tanpa internet, tanpa penghala, pada telefon yang orang sudah miliki.",
-  "home.features.networking.lan.name": "Rangkaian setempat",
-  "home.features.networking.lan.line": "Wi-Fi dikongsi atau hotspot, iPhone dan Android bersama.",
   "home.features.networking.hops.name": "Geganti berbilang lompatan",
   "home.features.networking.hops.line":
     "Setiap telefon menghantar mesej seterusnya, sehingga tujuh lompatan.",
-  "home.features.networking.bridge.name": "Jambatan mesh",
-  "home.features.networking.bridge.line":
-    "Menghubungkan perbualan awam anda dengan kumpulan di luar jangkauan melalui internet.",
   "home.features.networking.wifi.name": "Laluan pantas Wi-Fi",
   "home.features.networking.wifi.line":
     "Pemindahan lebih pantas antara dua Android atau dua iPhone.",
+  "home.features.networking.lan.name": "Rangkaian setempat",
+  "home.features.networking.lan.line":
+    "Wi-Fi dikongsi atau hotspot, iPhone dan Android bersama.",
+  "home.features.networking.bridge.name": "Jambatan mesh",
+  "home.features.networking.bridge.line":
+    "Menghubungkan perbualan awam anda dengan kumpulan di luar jangkauan melalui internet.",
   "home.features.networking.bitchat.name": "Serasi dengan bitchat",
   "home.features.networking.bitchat.line":
     "Kedua-dua aplikasi menyertai rangkaian mesh yang sama tanpa persediaan.",
@@ -229,7 +241,8 @@ const strings: Strings = {
   "home.features.internet.nostr.line":
     "Mesej terus dan saluran lokasi terus mengalir di luar jangkauan radio.",
   "home.features.internet.relays.name": "Penemuan geo-geganti",
-  "home.features.internet.relays.line": "Lebih 300 geganti awam bebas, tiada satu pun milik kami.",
+  "home.features.internet.relays.line":
+    "Lebih 300 geganti awam bebas, tiada satu pun milik kami.",
   "home.features.internet.gateway.name": "Get laluan internet",
   "home.features.internet.gateway.line":
     "Pinjamkan sambungan anda supaya telefon luar talian berdekatan dapat mencapai saluran lokasi.",
@@ -238,7 +251,8 @@ const strings: Strings = {
     "Dilalukan pada kedua-dua platform, jadi geganti tidak pernah melihat IP anda.",
 
   "home.features.optional.title": "Pilihan",
-  "home.features.optional.summary": "Dimatikan secara lalai. Dihidupkan bila anda mahu.",
+  "home.features.optional.summary":
+    "Dimatikan secara lalai. Dihidupkan bila anda mahu.",
   "home.features.optional.cashu.name": "Ecash Cashu",
   "home.features.optional.cashu.line":
     "Bayar orang di sebelah anda tanpa satu pun telefon dalam talian.",
@@ -264,7 +278,8 @@ const strings: Strings = {
   "home.compare.col.open_source": "Sumber terbuka",
   "home.compare.mark.yes": "Ya",
   "home.compare.mark.no": "Tidak",
-  "home.compare.mark.partial": "Sebahagian, kliennya sumber terbuka, pelayannya tidak",
+  "home.compare.mark.partial":
+    "Sebahagian, kliennya sumber terbuka, pelayannya tidak",
   "home.compare.mark.partial_hint": "Kliennya sumber terbuka, pelayannya tidak",
   "home.compare.transport.servers": "Pelayan berpusat",
   "home.compare.transport.onion": "Penghalaan bawang (nod perkhidmatan)",
@@ -277,7 +292,8 @@ const strings: Strings = {
   "home.explore.sub":
     "Kod, protokol dan rancangan adalah umum. Batasannya juga. Semak sendiri sebelum mempercayai kata-kata kami.",
   "home.explore.audit.chip": "Audit belum dijalankan",
-  "home.explore.audit.headline": "Airhop belum menjalani audit keselamatan luaran.",
+  "home.explore.audit.headline":
+    "Airhop belum menjalani audit keselamatan luaran.",
   "home.explore.audit.body":
     "{headline} Semua kod disemak sendiri dan dilalukan melalui {review} sebelum dikeluarkan, dan pustaka kriptografi yang digunakannya telah diaudit oleh Cure53, tetapi itu bukan pengganti audit rasmi bagi aplikasi itu sendiri. Satu audit dirancang untuk {version}. Sehingga itu, jangan bergantung padanya untuk kegunaan sensitif.",
   "home.explore.audit.link.review": "ejen semakan keselamatan",
@@ -334,13 +350,15 @@ const strings: Strings = {
   "page.terms.title": "Terma Perkhidmatan",
 
   "page.notfound.title": "Halaman tidak ditemui",
-  "page.notfound.body": "Halaman yang anda cari tidak wujud atau telah dipindahkan.",
+  "page.notfound.body":
+    "Halaman yang anda cari tidak wujud atau telah dipindahkan.",
 
   "page.english_only": "Halaman ini hanya tersedia dalam bahasa Inggeris.",
 
   "seo.breadcrumb.home": "Laman utama",
 
-  "seo.home.title": "Airhop — Aplikasi pemesejan peribadi, mengutamakan luar talian",
+  "seo.home.title":
+    "Airhop — Aplikasi pemesejan peribadi, mengutamakan luar talian",
   "seo.home.description":
     "Pemesejan peribadi antara peranti untuk iOS dan Android. Tanpa internet, tanpa pelayan, tanpa akaun. Berhubung melalui rangkaian mesh Bluetooth di mana-mana.",
 
@@ -368,11 +386,13 @@ const strings: Strings = {
   "seo.privacy.breadcrumb": "Dasar Privasi",
 
   "seo.terms.title": "Terma Perkhidmatan — Airhop",
-  "seo.terms.description": "Terma yang mengawal penggunaan aplikasi dan laman web Airhop.",
+  "seo.terms.description":
+    "Terma yang mengawal penggunaan aplikasi dan laman web Airhop.",
   "seo.terms.breadcrumb": "Terma Perkhidmatan",
 
   "seo.notfound.title": "Halaman Tidak Ditemui — Airhop",
-  "seo.notfound.description": "Halaman yang anda cari tidak wujud atau telah dipindahkan.",
+  "seo.notfound.description":
+    "Halaman yang anda cari tidak wujud atau telah dipindahkan.",
 };
 
 const plurals: Plurals = {

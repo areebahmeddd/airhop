@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "அடிக்குறிப்பு",
   "footer.tagline": "தனிப்பட்ட மெஷ் தொடர்பு",
-  "footer.credit": "© {author} {heart} உடன் உருவாக்கியது",
   "footer.group.download": "பதிவிறக்கம்",
   "footer.group.resources": "வளங்கள்",
   "footer.group.social": "சமூகம்",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "சேவை விதிமுறைகள்",
   "footer.link.privacy": "தனியுரிமைக் கொள்கை",
   "footer.link.license": "திட்ட உரிமம்",
+  "footer.credit": "© {author} {heart} உடன் உருவாக்கியது",
 
-  "settings.theme.group": "நிற வடிவமைப்பு",
-  "settings.theme.light": "வெளிர் வடிவமைப்பு",
-  "settings.theme.dark": "இருண்ட வடிவமைப்பு",
   "settings.language.label": "மொழி",
   "settings.language.suggestion": "இந்தப் பக்கத்தைத் தமிழில் பார்க்க",
   "settings.language.dismiss": "மூடு",
+  "settings.theme.group": "நிற வடிவமைப்பு",
+  "settings.theme.light": "வெளிர் வடிவமைப்பு",
+  "settings.theme.dark": "இருண்ட வடிவமைப்பு",
 
   "home.hero.release": "சமீபத்திய வெளியீடு",
   "home.hero.title": "இணையம் இல்லாமலும் இயங்கும் செய்தி பரிமாற்றம்.",
@@ -49,12 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "கணக்குகள் இல்லை",
   "home.hero.body.no_tracking": "கண்காணிப்பு இல்லை",
   "home.hero.download": "செயலியைப் பதிவிறக்கு",
-  "home.hero.badges": "MIT உரிமம் · இலவசம், திறந்த மூலம் · bitchat உடன் இணக்கம்",
   "home.hero.group.mobile": "கைபேசி",
   "home.hero.group.other": "பிற",
   "home.hero.option.zapstore": "Nostr இல் கையொப்பமிடப்பட்டது",
   "home.hero.option.apk": "நேரடிப் பதிவிறக்கம்",
   "home.hero.option.soon": "விரைவில்",
+  "home.hero.option.relay": "ரிலே முனை",
+  "home.hero.badges": "MIT உரிமம் · இலவசம், திறந்த மூலம் · bitchat உடன் இணக்கம்",
 
   "home.about.eyebrow": "Airhop என்றால் என்ன",
   "home.about.title": "பெரும்பாலான செயலிகள் ஒரு மைய சேவையகத்தை நம்பியுள்ளன.",
@@ -68,7 +69,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "உங்கள் அடையாளம் என்பது உங்கள் சாதனத்தில் உருவாக்கப்பட்டு {ios_keychain} அல்லது {android_keystore} இல் சேமிக்கப்படும் {ed25519} சாவி இணை. கணக்குகள் இல்லை, பதிவு இல்லை, எந்தச் சேவையகத்தையும் தொடுவது இல்லை; அதாவது செயலியை நீக்கிய பின் உங்களைத் திரும்பக் காட்டும் எதுவும் மிஞ்சாது.",
   "home.about.body.crypto":
-    "ஒவ்வொரு அமர்வும் சரிபார்க்கப்பட்ட கைகுலுக்கலுக்கு {noise} நெறிமுறையைப் பயன்படுத்துகிறது. நேரடிச் செய்திகள் {ratchet} வழிமுறையைப் பயன்படுத்துகின்றன; அதாவது பிற்பாடு ஒரு சாவி கசிந்தாலும், ஏற்கெனவே அனுப்பிய செய்திகளைத் திறக்க முடியாது. அவசர அழிப்பு அனைத்துச் சாவிகளையும் செய்திகளையும் சில நொடிகளில் அழிக்கிறது.",
+    "ஒவ்வொரு அமர்வும் சரிபார்க்கப்பட்ட கைகுலுக்கலுக்கு {noise} நெறிமுறையைப் பயன்படுத்துகிறது. நேரடிச் செய்திகள் {ratchet} வழிமுறையைப் பயன்படுத்துகின்றன; அதாவது பிற்பாடு ஒரு சாவி கசிந்தாலும், ஏற்கெனவே அனுப்பிய செய்திகளைத் திறக்க முடியாது. அவசர அழிப்பு அனைத்துச் சாவிகளையும் செய்திகளையும் ஒரு நொடிக்குள் அழிக்கிறது.",
   "home.about.body.internet":
     "நீங்களும் உங்கள் தொடர்பும் Bluetooth எல்லைக்கு வெளியே இருக்கும்போது, {nostr} மறுபரப்பிகள் இணையம் வழியாகப் பாலமாகச் செயல்படுகின்றன; {nip17} வடிவில் பொதிந்த நேரடிச் செய்திகள் பயன்படுத்தப்படுகின்றன, எனவே இருவரும் இணையத்தில் இருக்கும்போது மெஷ் உலகளவில் விரிகிறது. {tor} ஆதரவு iOS மற்றும் Android இரண்டிலும் {arti} வழியாக உள்ளது; Tor-ஐத் தடுக்கும் நெட்வொர்க்குகளுக்கு {obfs4}, {snowflake} மற்றும் {webtunnel} பாலங்களும் உள்ளன.",
   "home.about.optional.title": "Airhop இல் நீங்கள் இயக்கக்கூடிய விருப்ப அம்சங்கள் உள்ளன:",
@@ -86,7 +87,8 @@ const strings: Strings = {
   "home.situations.disaster.line":
     "கோபுரங்கள் செயலிழந்துவிட்டன. பலகையில் உள்ள அறிவிப்பு அருகில் செல்லும் அனைவரையும் சென்றடைகிறது.",
   "home.situations.offgrid.label": "வலையமைப்புக்கு வெளியே",
-  "home.situations.offgrid.line": "பாதையில் இரண்டாவது நாள். கடைசிச் சமிக்ஞைக் கோடு நேற்றே மறைந்துவிட்டது.",
+  "home.situations.offgrid.line":
+    "பாதையில் இரண்டாவது நாள். கடைசிச் சமிக்ஞைக் கோடு நேற்றே மறைந்துவிட்டது.",
   "home.situations.protest.label": "போராட்டம்",
   "home.situations.protest.line":
     "துண்டுப் பிரசுரத்தில் உள்ள ஒரு QR குறியீடு பேரணிக்கான மறையாக்கப்பட்ட தடத்தைத் திறக்கிறது.",
@@ -120,7 +122,7 @@ const strings: Strings = {
     "Airhop செயலியின் பணப்பைத் திரை, Bluetooth வழியாக அனுப்பக்கூடிய ecash இருப்பைக் காட்டுகிறது.",
   "home.showcase.identity.title": "அடையாளம்",
   "home.showcase.identity.caption":
-    "பதிவு இல்லை, தொலைபேசி எண் இல்லை, மின்னஞ்சல் இல்லை. இந்தத் தொலைபேசியை விட்டு வெளியேறாத ஒரு சாவி மட்டுமே.",
+    "பதிவு இல்லை, தொலைபேசி எண் இல்லை, மின்னஞ்சல் இல்லை. உங்கள் தொலைபேசியில் மட்டுமே இருக்கும் ஒரு சாவி மட்டுமே.",
   "home.showcase.identity.alt":
     "Airhop செயலியின் சுயவிவரத் திரை, கணக்கு இல்லாமல் சாதனத்தில் உருவாக்கப்பட்ட அடையாளத்தைக் காட்டுகிறது.",
 
@@ -156,34 +158,39 @@ const strings: Strings = {
     "உரையாடல், அடையாளம், வலையமைப்பு, பணம். அனைத்தும் சமிக்ஞை இல்லாமல், கணக்கு இல்லாமல், இடையில் எதுவும் இல்லாமல் இயங்கும்படி கட்டப்பட்டவை.",
 
   "home.features.messaging.title": "செய்தி பரிமாற்றம்",
-  "home.features.messaging.summary": "ஒரு செய்தியாளரில் உள்ள அனைத்தும், பின்னால் எந்த உள்கட்டமைப்பும் இல்லாமல்.",
+  "home.features.messaging.summary":
+    "ஒரு செய்தியாளரில் உள்ள அனைத்தும், பின்னால் எந்த உள்கட்டமைப்பும் இல்லாமல்.",
   "home.features.messaging.dms.name": "தனிப்பட்ட நேரடிச் செய்திகள்",
   "home.features.messaging.dms.line":
     "முனை முதல் முனை வரை மறையாக்கம், சேர்ந்தது மற்றும் படித்தது என்ற அறிவிப்புகளுடன்.",
-  "home.features.messaging.location.name": "இட அடிப்படையிலான தடங்கள்",
-  "home.features.messaging.location.line":
-    "ஓர் இடத்துடன் பிணைந்த அறைகள், ஒரு தெருவிலிருந்து ஒரு பகுதி வரை.",
   "home.features.messaging.groups.name": "தனிப்பட்ட தடங்களும் குழுக்களும்",
   "home.features.messaging.groups.line":
     "ஓர் அறைக்கான அழைப்பு இணைப்புகள், அல்லது 64 பேர் வரையிலான கையொப்பமிட்ட பட்டியல்.",
+  "home.features.messaging.location.name": "இட அடிப்படையிலான தடங்கள்",
+  "home.features.messaging.location.line":
+    "ஓர் இடத்துடன் பிணைந்த அறைகள், ஒரு தெருவிலிருந்து ஒரு பகுதி வரை.",
   "home.features.messaging.board.name": "அறிவிப்புப் பலகை",
-  "home.features.messaging.board.line": "ஒரு பகுதியில் ஏழு நாட்கள் வரை ஒட்டப்பட்டிருக்கும் அறிவிப்புகள்.",
+  "home.features.messaging.board.line":
+    "ஒரு பகுதியில் ஏழு நாட்கள் வரை ஒட்டப்பட்டிருக்கும் அறிவிப்புகள்.",
+  "home.features.messaging.files.name": "படங்கள், காணொலி, கோப்புகள்",
+  "home.features.messaging.files.line":
+    "எந்த வடிவமும், 1 MiB வரை, சமிக்ஞை தேவையில்லை.",
+  "home.features.messaging.notes.name": "குரல் குறிப்புகள்",
+  "home.features.messaging.notes.line":
+    "பதிவு செய்யப்பட்ட ஒலி, வழியைத் தட்டச்சு செய்வதைவிட வேகமானது.",
   "home.features.messaging.voice.name": "நேரடிக் குரல் மற்றும் காணொளி",
   "home.features.messaging.voice.line":
     "ஒலிவாங்கியை அழுத்திப் பேசுங்கள், அல்லது கேமராவில் நேரலை செய்யுங்கள், எல்லைக்குள் உள்ள எவருக்கும்.",
   "home.features.messaging.ring.name": "அழை",
   "home.features.messaging.ring.line":
     "அருகிலுள்ள தொடர்பின் தொலைபேசியை ஒலிக்கச் செய்து, அவர் செய்திகளைப் பார்க்கச் செய்யுங்கள்.",
-  "home.features.messaging.notes.name": "குரல் குறிப்புகள்",
-  "home.features.messaging.notes.line": "பதிவு செய்யப்பட்ட ஒலி, வழியைத் தட்டச்சு செய்வதைவிட வேகமானது.",
-  "home.features.messaging.files.name": "படங்கள், காணொலி, கோப்புகள்",
-  "home.features.messaging.files.line": "எந்த வடிவமும், 1 MiB வரை, சமிக்ஞை தேவையில்லை.",
   "home.features.messaging.forward.name": "சேமித்துக் கடத்துதல்",
   "home.features.messaging.forward.line":
     "முத்திரையிடப்பட்டு, சேர வேண்டியவரிடம் சேரும் வரை அருகிலுள்ள தொலைபேசி சுமந்து செல்கிறது.",
 
   "home.features.identity.title": "அடையாளம்",
-  "home.features.identity.summary": "பதிவு செய்ய எதுவும் இல்லை, பறிமுதல் செய்ய எதுவும் இல்லை.",
+  "home.features.identity.summary":
+    "பதிவு செய்ய எதுவும் இல்லை, பறிமுதல் செய்ய எதுவும் இல்லை.",
   "home.features.identity.keys.name": "சாவி இணை அடையாளம்",
   "home.features.identity.keys.line":
     "இந்தத் தொலைபேசியில் உருவாக்கப்பட்டு, இயக்க முறைமையின் சாவிக் கொத்தில் சேமிக்கப்படுகிறது.",
@@ -191,32 +198,38 @@ const strings: Strings = {
   "home.features.identity.names.line":
     "உங்கள் சாவியிலிருந்து பெறப்படுகின்றன, தேர்ந்தெடுக்கப்படுவதோ பதிவு செய்யப்படுவதோ இல்லை.",
   "home.features.identity.qr.name": "QR தொடர்புகள்",
-  "home.features.identity.qr.line": "ஒரு வருடல் அவர்களின் பெயரை மட்டுமல்ல, சாவிகளையும் கொண்டு வருகிறது.",
+  "home.features.identity.qr.line":
+    "ஒரு வருடல் அவர்களின் பெயரை மட்டுமல்ல, சாவிகளையும் கொண்டு வருகிறது.",
   "home.features.identity.forward.name": "முன்னோக்கு ரகசியம்",
-  "home.features.identity.forward.line": "கசிந்த சாவியால் பழைய செய்திகளைத் திறக்க முடியாது.",
+  "home.features.identity.forward.line":
+    "கசிந்த சாவியால் பழைய செய்திகளைத் திறக்க முடியாது.",
   "home.features.identity.move.name": "புதிய தொலைபேசிக்கு மாற்றம்",
   "home.features.identity.move.line":
     "அரட்டைகளும் பணப்பையும் இடம்பெயர்கின்றன, பின் பழைய தொலைபேசி தன்னை அழித்துக்கொள்கிறது.",
   "home.features.identity.panic.name": "அவசர அழிப்பு",
   "home.features.identity.panic.line":
-    "ஒவ்வொரு சாவியும் ஒவ்வொரு செய்தியும் சில நொடிகளில் அழிக்கப்படுகிறது.",
+    "ஒவ்வொரு சாவியும் ஒவ்வொரு செய்தியும் ஒரு நொடிக்குள் அழிக்கப்படுகிறது.",
 
   "home.features.networking.title": "வலையமைப்பு",
   "home.features.networking.summary": "தொலைபேசிகளே வலையமைப்பு.",
   "home.features.networking.mesh.name": "Bluetooth மெஷ்",
   "home.features.networking.mesh.line":
     "இணையம் இல்லை, திசைவி இல்லை, மக்களிடம் ஏற்கெனவே உள்ள தொலைபேசிகளில்.",
-  "home.features.networking.lan.name": "உள்ளூர் வலையமைப்பு",
-  "home.features.networking.lan.line": "பகிர்ந்த Wi-Fi அல்லது ஹாட்ஸ்பாட், iPhone-உம் Android-உம் ஒன்றாக.",
   "home.features.networking.hops.name": "பல-தாவல் அஞ்சல்",
-  "home.features.networking.hops.line": "ஒவ்வொரு தொலைபேசியும் செய்திகளை அனுப்புகிறது, ஏழு தாவல்கள் வரை.",
+  "home.features.networking.hops.line":
+    "ஒவ்வொரு தொலைபேசியும் செய்திகளை அனுப்புகிறது, ஏழு தாவல்கள் வரை.",
+  "home.features.networking.wifi.name": "Wi-Fi விரைவுப் பாதை",
+  "home.features.networking.wifi.line":
+    "இரண்டு Android அல்லது இரண்டு iPhone இடையே வேகமான பரிமாற்றம்.",
+  "home.features.networking.lan.name": "உள்ளூர் வலையமைப்பு",
+  "home.features.networking.lan.line":
+    "பகிர்ந்த Wi-Fi அல்லது ஹாட்ஸ்பாட், iPhone-உம் Android-உம் ஒன்றாக.",
   "home.features.networking.bridge.name": "மெஷ் பாலம்",
   "home.features.networking.bridge.line":
     "உங்கள் பொது உரையாடலை இணையம் வழியாக எல்லைக்கு வெளியே உள்ள கூட்டத்துடன் இணைக்கிறது.",
-  "home.features.networking.wifi.name": "Wi-Fi விரைவுப் பாதை",
-  "home.features.networking.wifi.line": "இரண்டு Android அல்லது இரண்டு iPhone இடையே வேகமான பரிமாற்றம்.",
   "home.features.networking.bitchat.name": "bitchat உடன் இணக்கம்",
-  "home.features.networking.bitchat.line": "இரு செயலிகளும் அமைவு இல்லாமல் ஒரே மெஷில் இணைகின்றன.",
+  "home.features.networking.bitchat.line":
+    "இரு செயலிகளும் அமைவு இல்லாமல் ஒரே மெஷில் இணைகின்றன.",
 
   "home.features.internet.title": "இணையம்",
   "home.features.internet.summary": "ஒரு விரிவாக்கம், ஒருபோதும் தேவை அல்ல.",
@@ -273,7 +286,8 @@ const strings: Strings = {
   "home.explore.sub":
     "நிரல், நெறிமுறை, திட்டங்கள் அனைத்தும் பொதுவானவை. வரம்புகளும் அப்படியே. எங்கள் சொல்லை நம்புவதற்கு முன் நீங்களே சரிபாருங்கள்.",
   "home.explore.audit.chip": "தணிக்கை நிலுவையில்",
-  "home.explore.audit.headline": "Airhop இதுவரை வெளிப்புறப் பாதுகாப்புத் தணிக்கைக்கு உட்படுத்தப்படவில்லை.",
+  "home.explore.audit.headline":
+    "Airhop இதுவரை வெளிப்புறப் பாதுகாப்புத் தணிக்கைக்கு உட்படுத்தப்படவில்லை.",
   "home.explore.audit.body":
     "{headline} அனைத்து நிரலும் நேரடியாகச் சரிபார்க்கப்பட்டு, வெளியிடுவதற்கு முன் ஒரு {review} வழியாகச் செலுத்தப்படுகிறது; அது பயன்படுத்தும் மறையாக்க நூலகம் Cure53 ஆல் தணிக்கை செய்யப்பட்டது. ஆனால் அது செயலியின் முறையான தணிக்கைக்கு மாற்றாகாது. ஒரு தணிக்கை {version} இல் திட்டமிடப்பட்டுள்ளது. அதுவரை உணர்திறன் மிக்க பயன்பாடுகளுக்கு இதை நம்பாதீர்கள்.",
   "home.explore.audit.link.review": "பாதுகாப்பு மறுஆய்வு முகவர்",
@@ -290,7 +304,8 @@ const strings: Strings = {
   "home.explore.roadmap.desc":
     "v0.5.0 முதல் v2.0.0 வரையிலான பதிப்பு இலக்குகள், திட்டமிடப்பட்ட தணிக்கை உட்பட.",
   "home.explore.vision.title": "நோக்கம்",
-  "home.explore.vision.desc": "Airhop ஏன் இருக்கிறது, அழுத்தத்தின் கீழும் மாறாத கொள்கைகள்.",
+  "home.explore.vision.desc":
+    "Airhop ஏன் இருக்கிறது, அழுத்தத்தின் கீழும் மாறாத கொள்கைகள்.",
   "home.explore.brand.title": "அடையாளத் தொகுப்பு",
   "home.explore.brand.desc":
     "பிக்சல் பறவை, நிற மற்றும் எழுத்துரு அடையாளங்கள், ஊடகப் பொருட்கள், தயார் வாசகங்கள்.",
@@ -363,7 +378,8 @@ const strings: Strings = {
   "seo.privacy.breadcrumb": "தனியுரிமைக் கொள்கை",
 
   "seo.terms.title": "சேவை விதிமுறைகள் — Airhop",
-  "seo.terms.description": "Airhop செயலி மற்றும் இணையதளப் பயன்பாட்டை நிர்வகிக்கும் விதிமுறைகள்.",
+  "seo.terms.description":
+    "Airhop செயலி மற்றும் இணையதளப் பயன்பாட்டை நிர்வகிக்கும் விதிமுறைகள்.",
   "seo.terms.breadcrumb": "சேவை விதிமுறைகள்",
 
   "seo.notfound.title": "பக்கம் கிடைக்கவில்லை — Airhop",

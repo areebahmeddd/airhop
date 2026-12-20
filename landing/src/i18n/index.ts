@@ -15,7 +15,10 @@ export {
 } from "./languages.ts";
 export type { TranslationKey } from "./locales/types.ts";
 
-const LOADERS: Record<Exclude<LanguageCode, "en">, () => Promise<{ locale: Locale }>> = {
+const LOADERS: Record<
+  Exclude<LanguageCode, "en">,
+  () => Promise<{ locale: Locale }>
+> = {
   ar: () => import("./locales/ar.ts"),
   am: () => import("./locales/am.ts"),
   my: () => import("./locales/my.ts"),
@@ -108,7 +111,11 @@ function formatNumber(language: LanguageCode, value: number): string {
 
 const DATE_FORMATS = new Map<string, Intl.DateTimeFormat>();
 
-function formatIsoDate(language: LanguageCode, iso: string, month: "long" | "short"): string {
+function formatIsoDate(
+  language: LanguageCode,
+  iso: string,
+  month: "long" | "short",
+): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
 
@@ -156,8 +163,12 @@ function getTPlural(language: LanguageCode): PluralTranslator {
   if (!translator) {
     translator = (key, count, vars) => {
       const forms = catalog(language).plurals[key];
-      const template = forms[pluralRules(language).select(count)] ?? forms.other;
-      return interpolate(template, { count: formatNumber(language, count), ...vars });
+      const template =
+        forms[pluralRules(language).select(count)] ?? forms.other;
+      return interpolate(template, {
+        count: formatNumber(language, count),
+        ...vars,
+      });
     };
     PLURAL_TRANSLATORS.set(language, translator);
   }
@@ -184,10 +195,15 @@ export function useDirection(): "ltr" | "rtl" {
 
 const DISPLAY_NAMES = new Map<LanguageCode, Intl.DisplayNames>();
 
-export function languageName(inLanguage: LanguageCode, of: LanguageCode): string {
+export function languageName(
+  inLanguage: LanguageCode,
+  of: LanguageCode,
+): string {
   let names = DISPLAY_NAMES.get(inLanguage);
   if (!names) {
-    names = new Intl.DisplayNames([LANGUAGES[inLanguage].code], { type: "language" });
+    names = new Intl.DisplayNames([LANGUAGES[inLanguage].code], {
+      type: "language",
+    });
     DISPLAY_NAMES.set(inLanguage, names);
   }
   return names.of(of) ?? LANGUAGES[of].endonym;

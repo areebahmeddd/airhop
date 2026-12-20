@@ -12,7 +12,9 @@ const appJson = JSON.parse(
 const releaseDate = appJson.expo.extra?.releaseDate ?? "";
 
 if (!/^\d{4}-\d{2}-\d{2}$/.test(releaseDate)) {
-  throw new Error(`app.json expo.extra.releaseDate must be YYYY-MM-DD, got "${releaseDate}"`);
+  throw new Error(
+    `app.json expo.extra.releaseDate must be YYYY-MM-DD, got "${releaseDate}"`,
+  );
 }
 
 export default defineConfig({

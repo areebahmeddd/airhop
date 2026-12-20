@@ -1,4 +1,5 @@
-// Nostr client: SimplePool with auto-reconnect and optional Tor proxy.
+// Nostr client: one SimplePool with auto-reconnect, for every relay this phone
+// talks to.
 //
 // Publish uses first-ACK-wins: the event is sent to all relays and the promise
 // resolves on the first OK.
@@ -221,7 +222,7 @@ export class NostrClient {
   // Whether one of the default DM relays is live: the only relays a DM, a
   // location DM or a courier drop is published to. A location or custom relay
   // alone keeps isConnected true while every such publish has nowhere to go,
-  // so those sends must ask this instead (bitchat isDMRelayConnected).
+  // so those sends must ask this instead.
   get isDMConnected(): boolean {
     for (const [url, live] of this.pool.listConnectionStatus()) {
       // nostr-tools keys the pool by its own normal form, with a trailing
@@ -246,9 +247,8 @@ export class NostrClient {
   // Resolve an optional per-call relay override. Everything reaching here is
   // already a wss:// URL (the geo directory and the custom list both come
   // through validateRelayUrl); normalizeRelayUrl is the backstop for a caller
-  // passing a bare hostname, the shape bitchat stores its directory in. An empty
-  // or all-invalid override falls back to the default pool, so no caller can
-  // accidentally publish to nothing.
+  // passing a bare hostname. An empty or all-invalid override falls back to the
+  // default pool, so no caller can accidentally publish to nothing.
   private resolveRelays(relays?: string[]): string[] {
     if (relays === undefined || relays.length === 0) return this.relays;
     const normalized = relays
@@ -259,23 +259,22 @@ export class NostrClient {
       : this.relays;
   }
 
-  // Subscribe to events matching the given filter.
+  // Subscribe to events matching the given filters. The closer cancels it.
   //
   // `relays` targets a specific relay set (e.g. the geohash-closest relays for a
   // location channel) instead of the default DM pool. This is what makes public
   // geohash channels interoperate with bitchat: both clients converge on the
   // same geographically-selected relays for a cell. Omit it for DM / gift-wrap
   // traffic, which uses the default pool.
-  // Returns a closer function; call it to cancel the subscription.
   //
   // One pool subscription per relay and filter, never one across relays: the
   // pool reports a close only once every relay in a call has closed, and each
   // relay's subscription must be reopened on its own (see `open`). Dedup across
-  // relays is ours instead, in bitchat's order: look up, verify, then
-  // record. An ID is recorded only once the pump has verified its event, so a
-  // forged copy from one relay never hides the genuine one from another. (The
-  // pool's own dedup within one relay records an ID before that, which only
-  // lets a relay hide events from itself, as withholding them would.)
+  // relays is ours instead: look up, verify, then record. An ID is recorded
+  // only once the pump has verified its event, so a forged copy from one relay
+  // never hides the genuine one from another. (The pool's own dedup within one
+  // relay records an ID before that, which only lets a relay hide events from
+  // itself, as withholding them would.)
   //
   // Where a reconnect resumes is set here, as each verified event lands,
   // through nostr-tools' `lastEmitted` (see resumeCursor); dedup absorbs the
@@ -591,10 +590,10 @@ export class NostrClient {
   // location's key to the main one, say) on that relay. So a connection that
   // has seen a proof, accepted or refused, is never sent one from another key,
   // and a refused proof is not sent again for the same challenge, so that relay
-  // stays refused until it asks afresh.
-  // One the relay never answered may be sent again by the same key. A
-  // throwaway key stands for no one, so a post that brought one goes out on a
-  // connection signed in as anyone.
+  // stays refused until it asks afresh. One the relay never answered may be
+  // sent again by the same key. A throwaway key stands for no one, so a post
+  // that brought one goes out on a connection signed in as anyone.
+  //
   // nostr-tools keeps a sign-in for its connection and drops it on reconnect;
   // the record here is dropped once the relay is seen down (noteStatus), or
   // once nostr-tools asks again after an accepted one. Whichever operation is
@@ -602,6 +601,7 @@ export class NostrClient {
   // still open (nostr-tools resends those the moment it opens), but on a first
   // connect, or with the read waiting out a backoff, a post can claim it, and
   // the read stays refused on that relay until the connection drops.
+  //
   // `automaticallyAuth` stays off: it answers every challenge with one key,
   // whatever the operation.
   private async signIn(url: string, auth: RelayAuth): Promise<SignIn | null> {

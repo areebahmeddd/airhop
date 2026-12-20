@@ -87,44 +87,27 @@ const PERMISSION_PROMPT_TIMEOUT_MS = 60_000;
 // anything past this is the binder wedged rather than a slow answer.
 const PERMISSION_CHECK_TIMEOUT_MS = 3_000;
 
-// Request the BLE runtime permissions the OS requires, THEN start the mesh.
-// Without the grant, native startScanning/startAdvertising throw and are
-// swallowed: a silent, total discovery failure. A denial is surfaced rather
-// than left quiet (see applyBlePermissionResult), and the service still starts
-// so Nostr (internet) transport keeps working even when BLE is unavailable.
+// Ask for the BLE runtime permissions, then start the mesh. A denial is
+// surfaced rather than left quiet (see applyBlePermissionResult), and the mesh
+// starts regardless, so the internet half keeps working without Bluetooth.
 export async function startMeshWithPermissions(
   identity: Identity,
   nickname: string,
 ): Promise<void> {
-  // Explain the ask before the OS makes it, once per install.
+  // Explain the ask before the OS makes it: only while the permission is not
+  // yet held, and once per install, so a user who declined is not lectured
+  // again on every launch.
   //
-  // Gated on the permission not already being held, so it never appears for a
-  // returning user whose grant is settled, and on the flag, so a user who
-  // declined does not get the lecture again on every launch. It resolves however
-  // the sheet is dismissed, so nothing here can hang: a primer that failed to
-  // resolve would hold BLE startup behind it forever, which is a far worse bug
-  // than the one it exists to prevent.
+  // Android only in practice: hasBlePermissions() resolves true on iOS, where
+  // CoreBluetooth's own prompt, carrying NSBluetoothAlwaysUsageDescription, is
+  // the primer.
   //
-  // Android-only in practice, and correctly so: hasBlePermissions() resolves
-  // true on iOS, where CoreBluetooth prompts on first use and carries Airhop's
-  // NSBluetoothAlwaysUsageDescription string. That prompt IS the primer there.
-  // The sheet still renders correctly on iOS if it is ever shown; it simply is
-  // not needed.
-  //
-  // Both awaits below are time-boxed, and the deadline is the point of them
-  // rather than a nicety. Everything from here to initMeshService() is a
-  // conversation with the OS about permissions, and the mesh must not wait for it
-  // to finish. It is not a conversation the app controls: the primer resolves on
-  // a sheet the user has to dismiss, and `PermissionsAndroid.requestMultiple`
-  // settles on a dialog hosted by another process, which an Activity teardown
-  // can orphan. Either one going quiet would leave a running app with no mesh at
-  // all and a Mesh tab reading "starting..." for the rest of the session, which
-  // is indistinguishable from a broken radio.
-  //
-  // Missing the deadline costs nothing that matters. The radio controller reads
-  // the real grant off the device on its first pass and publishes the true
-  // blocker, so a permission answer that arrives late, or never, changes only
-  // how quickly the banner is right, not whether the mesh exists.
+  // Both awaits below are time-boxed. The primer resolves on a sheet the user
+  // has to dismiss, and the permission dialog can be orphaned (see
+  // PERMISSION_PROMPT_TIMEOUT_MS). Either going quiet would leave the app with
+  // no mesh and a Mesh tab reading "starting..." for the rest of the session.
+  // Missing a deadline costs only how quickly the banner is right: the radio
+  // controller reads the real grant off the device on its first pass.
   const settings = useSettingsStore.getState();
   if (
     !settings.permissionPrimerSeen &&
@@ -357,15 +340,13 @@ export function startMeshDependents(): void {
     });
   })();
 
-  // Remaining permission prompts, sequenced one after another so the OS never
-  // shows two at once (concurrent prompts race on a fresh install: the
-  // notification prompt gets swallowed, and can crash). Runs after the
-  // mesh has started so BLE is never held up waiting on any of them.
-  //   1. Location powers the geohash public channels (#block...#region): without a
-  //      position the app cannot resolve its cell, so they stay BLE-only and
-  //      never show internet participants or bitchat traffic. Asked here on
-  //      both platforms, since the Bluetooth grant above carries no location.
-  //   2. Notifications, last, so it lands cleanly after the others.
+  // The remaining permission prompts, one after another so the OS never shows
+  // two at once (concurrent prompts race on a fresh install: the notification
+  // prompt gets swallowed, and can crash), and after the mesh start so BLE
+  // never waits on them. Location first: without a position the location
+  // channels (#block to #region) cannot resolve their cell, so they stay on
+  // Bluetooth and never show internet participants. Asked on both platforms,
+  // since the Bluetooth grant carries no location. Notifications last.
   void (async () => {
     const granted =
       (await hasLocationPermission()) || (await requestLocationPermission());

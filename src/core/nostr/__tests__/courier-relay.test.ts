@@ -94,8 +94,8 @@ describe("subscribeCourierDrops", () => {
     expect(filter.kinds).toContain(1401);
   });
 
-  // bitchat's courierDrops limit. At 20, anyone who can compute the daily
-  // tag could park 20 junk drops and push real offline mail out of backfill.
+  // Anyone who can compute the daily tag can park junk drops, and the lower the
+  // limit, the fewer it takes to push real offline mail out of backfill.
   it("asks each relay for up to 100 parked drops", () => {
     const client = makeClient();
     subscribeCourierDrops([new Uint8Array(16)], client, () => {});

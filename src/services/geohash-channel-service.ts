@@ -15,8 +15,9 @@
 //     by relays near that city rather than whatever is hardcoded.
 //
 // Privacy: raw coordinates NEVER leave the device. Only the truncated geohash
-// is published, and the finest cell we ever publish is ~150 m across. Presence
-// heartbeats are additionally restricted to coarse precisions by geohash-presence.ts.
+// is published. The finest cell taken from the position is ~150 m across; a
+// finer one is only ever a cell the user picks. Presence heartbeats are
+// further restricted to coarse precisions (geohash-presence.ts).
 //
 // Degradation: with location denied, the NAMED channels resolve to no cell and
 // keep working over BLE. Location is an enhancement, never a requirement.
@@ -119,9 +120,8 @@ function isBlockedPubkey(pubkey: string): boolean {
 // A `["t","teleport"]` tag is no reason: a teleported note is still a note.
 // Airhop's own notes carry no `e` or `imeta` tag, so they always pass.
 //
-// A reply is read as bitchat reads a NIP-10 thread reference: any `e` tag
-// holding an event ID, unless marked as a mere mention. A photo carries a
-// NIP-92 `imeta` tag.
+// A reply is a NIP-10 thread reference: any `e` tag holding an event ID, unless
+// marked as a mere mention. A photo carries a NIP-92 `imeta` tag.
 const TAG_EVENT = "e";
 const TAG_MEDIA = "imeta";
 const EVENT_ID_HEX = /^[0-9a-f]{1,64}$/;
@@ -139,8 +139,8 @@ function isPlaceFeedOnly(event: NostrEvent): boolean {
   });
 }
 
-// The coverage level a geohash length maps to, as bitchat labels it, where
-// a 1-char cell is a region too. Display only.
+// The coverage level a geohash length maps to, where a 1-char cell is a region
+// too. Display only.
 export function geohashLevelName(gh: string): string {
   const n = gh.length;
   if (n <= 2) return t("mesh.level.region");
@@ -151,19 +151,16 @@ export function geohashLevelName(gh: string): string {
   return t("mesh.level.building");
 }
 
-// Max age of a per-cell DM, bitchat's DM lookback.
+// Max age of a per-cell DM.
 const GEO_DM_LOOKBACK_SECONDS = 24 * 60 * 60;
 
 // How long a sender stays listed as present in a channel after their last post.
-// Matches bitchat's activity cutoff so both apps show the same "who is here
-// now" count.
-//
 // Paired with the 40-80s presence heartbeat (nextHeartbeatDelayMs in
 // core/nostr/geohash-presence.ts), so five minutes is about four missed rounds
 // of slack. Shortening one without the other makes the list flicker.
 const PARTICIPANT_TTL_MS = 5 * 60 * 1000;
-// bitchat's cap per cell. A key costs nothing to mint, so the window alone
-// does not bound a flood of fresh ones.
+// The participant cap per cell. A key costs nothing to mint, so the window
+// alone does not bound a flood of fresh ones.
 const MAX_PARTICIPANTS_PER_CHANNEL = 1337;
 
 // Largest inbound channel message that is kept.
@@ -186,7 +183,7 @@ const TAG_NICKNAME = "n";
 
 // Nostr event kinds for the board's Nostr bridge: a geohash board post is
 // mirrored as a kind-1 location note so online users see it, and retracted with
-// a kind-5 deletion, the kinds bitchat uses for both.
+// a kind-5 deletion.
 const KIND_TEXT_NOTE = 1;
 const KIND_DELETION = 5;
 const TAG_GEOHASH = "g";
@@ -194,8 +191,8 @@ const TAG_EXPIRATION = "expiration"; // NIP-40
 // An expiry further off than this is kept as none: no note is meant to last a
 // decade, and one centuries away would only draw an absurd fade label.
 const MAX_NOTE_EXPIRY_MS = 10 * 365 * 86_400_000;
-// Written on an urgent note, as bitchat writes it, and never read back:
-// any key can write it, so urgency is trusted only from a signed board post.
+// Written on an urgent note and never read back: any key can write it, so
+// urgency is trusted only from a signed board post.
 const TAG_TOPIC = "t";
 
 // How far back the location-note feed looks.
@@ -247,8 +244,7 @@ export interface GeoParticipant {
   nickname: string;
   lastSeenMs: number;
   // True when this participant posted with a teleport marker, i.e. they are not
-  // physically in the cell. bitchat sets the same flag from the ["t","teleport"]
-  // tag, so the two apps show the same "here vs teleported" state.
+  // physically in the cell. Read from the ["t","teleport"] tag.
   teleported: boolean;
 }
 
@@ -331,8 +327,8 @@ export class GeohashChannelService {
     this.spamFilter = spamFilter;
     this.geohashSeed = deriveGeohashSeed(signingPrivKey);
     // Load the vendored relay directory synchronously. It is kept current by a
-    // weekly CI sync from bitchat's reviewed list (see geo-relay-source.ts); we
-    // never fetch it at runtime, so there is nothing to refresh here.
+    // weekly CI sync (see geo-relay-source.ts); we never fetch it at runtime,
+    // so there is nothing to refresh here.
     this.relayDirectory.loadEntries(loadGeoRelays());
   }
 
@@ -412,8 +408,7 @@ export class GeohashChannelService {
   // Reopen every live cell subscription against the relay set as it stands now.
   // relaysForGeohash is read per publish, but a subscription reads it only as it
   // opens, so without this the two split: messages go out on a relay nothing is
-  // listening to, and keep arriving from one no longer published to. bitchat
-  // reconciles its live relay connections on the same event.
+  // listening to, and keep arriving from one no longer published to.
   //
   // Not folded into refresh(), which skips a channel whose geohash is unchanged.
   // Here the geohash is always unchanged and the relays are what moved.
@@ -483,9 +478,8 @@ export class GeohashChannelService {
   // The named location channel (#city etc.) whose current cell equals `geohash`,
   // or null. Lets the teleport flow redirect to a channel the user is already
   // standing in rather than opening a duplicate teleported room for the same
-  // cell. Mirrors bitchat, which clears teleport when the target matches one of
-  // the device's own computed channels. Returns null with no location fix, since
-  // then no named channel has a resolved cell to compare against.
+  // cell. Returns null with no location fix, since then no named channel has a
+  // resolved cell to compare against.
   namedChannelForGeohash(geohash: string): string | null {
     for (const channel of Object.keys(GEO_CHANNEL_PRECISION)) {
       if (this.channelGeohash.get(channel) === geohash) return channel;
@@ -544,13 +538,13 @@ export class GeohashChannelService {
       msgId,
       this.relaysForGeohash(geohash),
       // A teleported cell is one we are not standing in, so mark our posts
-      // teleported, as bitchat's participant list reads them.
+      // teleported.
       isManualGeoChannel(channel),
       // Skip the publish attempt (and its timeout) when no relay is live, so an
       // offline send ferries to a gateway immediately instead of after ~8s.
       this.client.isConnected,
     );
-    // bitchat names a location message by its event ID, reactions too.
+    // A location message is named by its event ID, reactions too.
     useChatStore.getState().setReactionID(channel, msgId, event.id);
     if (!delivered) {
       // No relay reachable directly. If a nearby peer bridges to the internet,
@@ -591,8 +585,8 @@ export class GeohashChannelService {
     return [...map.values()]
       .filter((p) => p.lastSeenMs >= cutoff && !isBlockedPubkey(p.pubkey))
       .sort((a, b) => {
-        // People physically here first, teleported below them, matching
-        // bitchat's list ordering; within each group, most recent first.
+        // People physically here first, teleported below them; within each
+        // group, most recent first.
         if (a.teleported !== b.teleported) return a.teleported ? 1 : -1;
         return b.lastSeenMs - a.lastSeenMs;
       });
@@ -603,8 +597,8 @@ export class GeohashChannelService {
   // Tell the cells we are in that somebody is here.
   //
   // Without this an Airhop user reads the participant count and never appears
-  // in anyone else's, on Airhop or bitchat. A room that says "2 people" when
-  // five are reading it is worse than no count, because people act on it.
+  // in anyone else's. A room that says "2 people" when five are reading it is
+  // worse than no count, because people act on it.
   //
   // Three rules from the cross-platform spec:
   //
@@ -918,7 +912,7 @@ export class GeohashChannelService {
 
   // Whether a key's conversation belongs somewhere a geo DM in `geohash` must
   // not reach: another cell, or a thread our main identity holds with it.
-  // bitchat and Airhop derive a key per cell, so one key writing to two of our
+  // Every client derives a key per cell, so one key writing to two of our
   // identities is someone testing whether they are one person, and a reply in
   // the shared thread, sent from whichever key it is bound to, would say yes.
   // The first place wins. A thread folded away by a card exchange resolves
@@ -1044,9 +1038,8 @@ export class GeohashChannelService {
   }
 
   // Gift-wrap `envelope` from our per-cell identity to `recipientPubkey` and
-  // publish it to the default relays (matching bitchat's geo-DM transport).
-  // `onAnswer` hears whether any relay accepted it; receipts pass none, since a
-  // lost one has nothing to retry.
+  // publish it to the default relays. `onAnswer` hears whether any relay
+  // accepted it; receipts pass none, since a lost one has nothing to retry.
   private publishGeoWrap(
     geohash: string,
     recipientPubkey: string,
@@ -1329,9 +1322,8 @@ export class GeohashChannelService {
         },
       ],
       (event) => {
-        // A gateway carries fresh notes onto the mesh for offline bitchat
-        // phones, as their gateways do; never our own, which the mesh already
-        // has as a board post.
+        // A gateway carries fresh notes onto the mesh for offline phones; never
+        // our own, which the mesh already has as a board post.
         if (event.pubkey !== identity.pubKeyHex) {
           this.gateway?.onRelayEvent(event, geohash);
         }

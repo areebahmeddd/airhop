@@ -1,18 +1,22 @@
-const SWELL =
-  "M-200 480V130C100 124 360 186 620 220C820 246 1000 226 1180 182C1360 138 1480 82 1650 76C1810 70 1960 96 2120 120V480Z";
+import foamField from "@/assets/wave-foam.png";
+import seaField from "@/assets/wave-sea.png";
+
+const WIDTH = 1920;
+
+const HEIGHT = 320;
 
 const LAYERS = [
-  { name: "foam", seed: 23, lift: -28 },
-  { name: "sea", seed: 11, lift: 0 },
+  { name: "foam", field: foamField },
+  { name: "sea", field: seaField },
 ];
 
-function WaveLayer({ name, seed, lift }: { name: string; seed: number; lift: number }) {
+function WaveLayer({ name, field }: { name: string; field: string }) {
   const id = `wave-${name}`;
 
   return (
     <svg
       className={`dither-wave-layer dither-wave-${name}`}
-      viewBox="0 0 1920 320"
+      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       preserveAspectRatio="xMidYMax slice"
     >
       <defs>
@@ -21,75 +25,60 @@ function WaveLayer({ name, seed, lift }: { name: string; seed: number; lift: num
           x1="0"
           y1="40"
           x2="0"
-          y2="320"
+          y2={HEIGHT}
           gradientUnits="userSpaceOnUse"
         >
           <stop className="dither-wave-crest" offset="0" />
           <stop className="dither-wave-body" offset="0.55" />
           <stop className="dither-wave-fade" offset="1" />
         </linearGradient>
-        <pattern id={`${id}-dots`} width="4" height="4" patternUnits="userSpaceOnUse">
+        <pattern
+          id={`${id}-dots`}
+          width="4"
+          height="4"
+          patternUnits="userSpaceOnUse"
+        >
           <rect width="2" height="2" fill="white" />
         </pattern>
-        <filter
-          id={`${id}-dither`}
-          x="-10%"
-          y="-40%"
-          width="120%"
-          height="180%"
-          colorInterpolationFilters="sRGB"
+        <mask
+          id={`${id}-grid`}
+          maskUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width={WIDTH}
+          height={HEIGHT}
         >
-          <feGaussianBlur in="SourceAlpha" stdDeviation="24" result="blur" />
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.21"
-            numOctaves={1}
-            seed={seed}
-            result="noise"
+          <rect
+            width={WIDTH}
+            height={HEIGHT}
+            fill={`url(#${id}-dots)`}
+            shapeRendering="crispEdges"
           />
-          <feColorMatrix
-            in="noise"
-            type="matrix"
-            values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.7 0 0 0 -0.35"
-            result="grain"
-          />
-          <feComposite
-            in="blur"
-            in2="grain"
-            operator="arithmetic"
-            k1="0"
-            k2="1"
-            k3="1"
-            k4="-1"
-            result="sum"
-          />
-          <feComponentTransfer in="sum">
-            <feFuncA type="linear" slope="60" intercept="0" />
-          </feComponentTransfer>
-        </filter>
-        <mask id={`${id}-grid`} maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="320">
-          <rect width="1920" height="320" fill={`url(#${id}-dots)`} shapeRendering="crispEdges" />
         </mask>
         <mask
           id={`${id}-mask`}
           maskUnits="userSpaceOnUse"
           x="0"
           y="0"
-          width="1920"
-          height="320"
-          style={{ maskType: "alpha" }}
+          width={WIDTH}
+          height={HEIGHT}
         >
-          <g mask={`url(#${id}-grid)`}>
-            <path
-              d={SWELL}
-              transform={`translate(0 ${lift})`}
-              filter={`url(#${id}-dither)`}
-              fill="white"
-            />
-          </g>
+          <image
+            href={field}
+            width={WIDTH}
+            height={HEIGHT}
+            preserveAspectRatio="none"
+            mask={`url(#${id}-grid)`}
+            style={{ imageRendering: "pixelated" }}
+          />
         </mask>
       </defs>
-      <rect width="1920" height="320" fill={`url(#${id}-tone)`} mask={`url(#${id}-mask)`} />
+      <rect
+        width={WIDTH}
+        height={HEIGHT}
+        fill={`url(#${id}-tone)`}
+        mask={`url(#${id}-mask)`}
+      />
     </svg>
   );
 }

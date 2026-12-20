@@ -6,15 +6,30 @@ import { useT } from "@/i18n";
 import HomePage from "@/pages/HomePage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import { lazy, Suspense, useLayoutEffect, useRef } from "react";
-import { NavigationType, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
+import {
+  NavigationType,
+  Route,
+  Routes,
+  useLocation,
+  useNavigationType,
+} from "react-router-dom";
 
 const ROUTES = [
   { path: "/", Component: HomePage },
-  { path: "/architecture", Component: lazy(() => import("@/pages/ArchitecturePage")) },
+  {
+    path: "/architecture",
+    Component: lazy(() => import("@/pages/ArchitecturePage")),
+  },
   { path: "/faq", Component: lazy(() => import("@/pages/FAQPage")) },
   { path: "/brand", Component: lazy(() => import("@/pages/BrandPage")) },
-  { path: "/privacy-policy", Component: lazy(() => import("@/pages/PrivacyPage")) },
-  { path: "/terms-of-service", Component: lazy(() => import("@/pages/TermsPage")) },
+  {
+    path: "/privacy-policy",
+    Component: lazy(() => import("@/pages/PrivacyPage")),
+  },
+  {
+    path: "/terms-of-service",
+    Component: lazy(() => import("@/pages/TermsPage")),
+  },
 ];
 
 function ScrollManager() {
@@ -54,18 +69,18 @@ export default function App() {
   const T = useT();
 
   return (
-    <div className="bg-canvas text-ink selection:bg-ink/20 selection:text-ink flex min-h-screen flex-col font-sans">
+    <div className="flex min-h-screen flex-col bg-canvas font-sans text-ink selection:bg-ink/20 selection:text-ink">
       <ScrollManager />
       <a
         href="#main-content"
-        className="focus:bg-ink focus:text-canvas sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[60] focus:rounded-full focus:px-4 focus:py-2 focus:text-sm focus:font-bold"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-canvas"
       >
         {T("nav.skip")}
       </a>
       <LanguageSuggestion />
       <Navbar />
       <div className="flex flex-1 flex-col">
-        <Suspense fallback={<div className="bg-canvas flex-1" />}>
+        <Suspense fallback={<div className="flex-1 bg-canvas" />}>
           <Routes>
             {ROUTES.map(({ path, Component }) => (
               <Route key={path} path={path} element={<Component />} />

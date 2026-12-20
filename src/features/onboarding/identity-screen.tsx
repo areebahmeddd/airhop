@@ -1,7 +1,6 @@
-// Onboarding step 2: Identity generation.
-// Shown while the Ed25519 + X25519 key pair is generated and written to
-// the OS Keychain. The loading animation reassures the user that something
-// real is happening without exposing cryptographic jargon.
+// Onboarding step 2: shown while the Ed25519 and X25519 key pairs are generated
+// and written to the keychain. The animation says real work is happening
+// without any cryptographic jargon.
 
 import { useT, type TranslationKey } from "@i18n";
 import { writeNewIdentity } from "@services/launch-identity";
@@ -30,8 +29,10 @@ interface Props {
   onComplete: (peerID: string) => void;
 }
 
-// Minimum time to hold this screen on-screen, regardless of how fast the
-// underlying keygen/storage write actually completes.
+// Minimum time the screen stays up. Keygen and the keychain write usually
+// finish far sooner, and the screen would flash by unread. A failure waits too:
+// an error screen after 80 ms reads as a mistake the user made rather than as
+// attempted work.
 const MIN_DISPLAY_MS = 5000;
 
 // The steps fade in one after another rather than arriving as a block, so the
@@ -107,14 +108,6 @@ export default function IdentityScreen({
     );
     spinner.start();
 
-    // Generate and persist real Ed25519 + X25519 key pairs.
-    //
-    // Keygen + storage write typically finish in well under MIN_DISPLAY_MS, so
-    // this screen is held on-screen for a minimum duration alongside the real
-    // work. Otherwise it flashes by unreadably fast on most devices.
-    //
-    // The minimum applies to the failure too: an error screen in 80ms reads as
-    // a validation error the user caused rather than as attempted work.
     let canceled = false;
     Promise.all([writeNewIdentity(), sleep(MIN_DISPLAY_MS)])
       .then(([peerID]) => {

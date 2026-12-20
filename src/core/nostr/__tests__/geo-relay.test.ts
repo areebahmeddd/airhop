@@ -174,13 +174,13 @@ describe("geo-relay", () => {
       expect(haversineKm(52.5, 13.4, 52.5, 13.4)).toBe(0);
     });
 
-    it("calculates Berlin to London correctly (~930 km)", () => {
+    it("measures Berlin to London at about 930 km", () => {
       const km = haversineKm(52.52, 13.405, 51.5074, -0.1278);
       expect(km).toBeGreaterThan(900);
       expect(km).toBeLessThan(960);
     });
 
-    it("calculates New York to Los Angeles correctly (~3940 km)", () => {
+    it("measures New York to Los Angeles at about 3940 km", () => {
       const km = haversineKm(40.7128, -74.006, 34.0522, -118.2437);
       expect(km).toBeGreaterThan(3900);
       expect(km).toBeLessThan(4000);
@@ -188,7 +188,7 @@ describe("geo-relay", () => {
   });
 
   describe("parseRelaysCsv", () => {
-    it("parses a well-formed CSV correctly", () => {
+    it("reads each row as a wss:// URL with its coordinates", () => {
       const csv = [
         "Relay URL,Latitude,Longitude",
         "relay.damus.io,37.7749,-122.4194",
@@ -233,7 +233,7 @@ describe("geo-relay", () => {
       "relay.sydney.au,-33.869,151.209",
     ].join("\n");
 
-    it("loads CSV and returns correct relay count", () => {
+    it("counts every relay it loads", () => {
       const dir = new GeoRelayDirectory();
       dir.load(csv);
       expect(dir.size).toBe(5);
@@ -253,7 +253,7 @@ describe("geo-relay", () => {
       expect(nearest[0]).toBe("wss://relay.tokyo.jp");
     });
 
-    it("respects count limit", () => {
+    it("returns no more relays than asked for", () => {
       const dir = new GeoRelayDirectory();
       dir.load(csv);
       const nearest = dir.nearestRelays(0, 0, 3);

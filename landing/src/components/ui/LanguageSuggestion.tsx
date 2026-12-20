@@ -41,7 +41,9 @@ export default function LanguageSuggestion() {
   const T = getT(suggested ?? current);
   const rtl = spec?.direction === "rtl";
   const ForwardArrow = rtl ? ArrowLeft : ArrowRight;
-  const nudge = rtl ? "group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5";
+  const nudge = rtl
+    ? "group-hover:-translate-x-0.5"
+    : "group-hover:translate-x-0.5";
 
   return (
     <AnimatePresence>
@@ -56,16 +58,22 @@ export default function LanguageSuggestion() {
           <div
             lang={spec.code}
             dir={spec.direction}
-            className="border-line bg-card text-secondary pointer-events-auto flex max-w-full items-center gap-2 rounded-full border py-1.5 ps-4 pe-1.5 text-[13px]"
+            className="pointer-events-auto flex max-w-full items-center gap-2 rounded-full border border-line bg-card py-1.5 ps-4 pe-1.5 text-[13px] text-secondary"
           >
-            <Languages size={14} className="text-mute shrink-0" aria-hidden="true" />
+            <Languages
+              size={14}
+              className="shrink-0 text-mute"
+              aria-hidden="true"
+            />
             <a
               href={localizedPath(suggested, pathname)}
               hrefLang={suggested}
               onClick={() => rememberLanguage(suggested)}
-              className="hover:text-ink group inline-flex min-w-0 items-center gap-1.5 truncate transition-colors duration-150"
+              className="group inline-flex min-w-0 items-center gap-1.5 truncate transition-colors duration-150 hover:text-ink"
             >
-              <span className="truncate">{T("settings.language.suggestion")}</span>
+              <span className="truncate">
+                {T("settings.language.suggestion")}
+              </span>
               <ForwardArrow
                 size={13}
                 aria-hidden="true"
@@ -76,7 +84,7 @@ export default function LanguageSuggestion() {
               type="button"
               onClick={dismiss}
               aria-label={T("settings.language.dismiss")}
-              className="text-mute hover:bg-inner hover:text-ink relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors duration-150 after:absolute after:-inset-2 after:content-['']"
+              className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-mute transition-colors duration-150 after:absolute after:-inset-2 after:content-[''] hover:bg-inner hover:text-ink"
             >
               <X size={14} aria-hidden="true" />
             </button>

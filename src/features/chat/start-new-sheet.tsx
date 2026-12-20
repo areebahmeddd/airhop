@@ -18,6 +18,8 @@ import {
   FontSize,
   FontWeight,
   LineHeight,
+  MIN_TOUCH,
+  PRESSED_OPACITY,
   Radius,
   Spacing,
   useThemeColors,
@@ -106,7 +108,7 @@ export function StartNewSheet({
 
   return (
     <>
-      {/* Step 1: what are we starting? */}
+      {/* Step 1: what to start. */}
       <BottomSheet
         visible={showChooser}
         onClose={() => setShowChooser(false)}
@@ -224,9 +226,10 @@ export function StartNewSheet({
           </UpperText>
           <View style={styles.optionRow}>
             <Pressable
-              style={[
+              style={({ pressed }) => [
                 styles.optionChip,
                 !newChannelOverNostr && styles.optionChipActive,
+                pressed && styles.optionChipPressed,
               ]}
               onPress={() => setNewChannelOverNostr(false)}
               accessibilityRole="button"
@@ -250,9 +253,10 @@ export function StartNewSheet({
               </Text>
             </Pressable>
             <Pressable
-              style={[
+              style={({ pressed }) => [
                 styles.optionChip,
                 newChannelOverNostr && styles.optionChipActive,
+                pressed && styles.optionChipPressed,
               ]}
               onPress={() => setNewChannelOverNostr(true)}
               accessibilityRole="button"
@@ -287,7 +291,10 @@ export function StartNewSheet({
             the form since creating is the common case. The typed name is kept,
             so Back lands where it left. */}
         <Pressable
-          style={styles.joinLinkRow}
+          style={({ pressed }) => [
+            styles.joinLinkRow,
+            pressed && styles.pressed,
+          ]}
           onPress={() => {
             setShowJoinModal(false);
             setShowJoinLink(true);
@@ -434,12 +441,19 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       flexDirection: "row",
       alignItems: "center",
       gap: 5,
+      minHeight: MIN_TOUCH,
       paddingHorizontal: Spacing.md,
       paddingVertical: 9,
       borderRadius: Radius.full,
       borderWidth: 1,
       borderColor: Colors.border,
       backgroundColor: Colors.bg,
+    },
+    pressed: {
+      opacity: PRESSED_OPACITY,
+    },
+    optionChipPressed: {
+      backgroundColor: Colors.surfacePressed,
     },
     optionChipActive: {
       borderColor: Colors.accent,
@@ -465,7 +479,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       alignItems: "center",
       justifyContent: "center",
       gap: Spacing.xs,
-      paddingVertical: Spacing.xs,
+      minHeight: MIN_TOUCH,
     },
     joinLinkText: {
       fontSize: FontSize.sm,

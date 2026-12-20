@@ -160,7 +160,6 @@ module.exports = defineConfig([
       ".native-build/",
       "dist/",
       "build/",
-      "bitchat/",
       "cli/",
       "firmware/",
       "landing/",

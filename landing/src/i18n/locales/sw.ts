@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Sehemu ya chini",
   "footer.tagline": "Mawasiliano ya mesh ya faragha",
-  "footer.credit": "© Imetengenezwa kwa {heart} na {author}",
   "footer.group.download": "Pakua",
   "footer.group.resources": "Rasilimali",
   "footer.group.social": "Mitandao",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Masharti ya Huduma",
   "footer.link.privacy": "Sera ya Faragha",
   "footer.link.license": "Leseni ya Mradi",
+  "footer.credit": "© Imetengenezwa kwa {heart} na {author}",
 
-  "settings.theme.group": "Mandhari ya rangi",
-  "settings.theme.light": "Mandhari nyepesi",
-  "settings.theme.dark": "Mandhari nyeusi",
   "settings.language.label": "Lugha",
   "settings.language.suggestion": "Tazama ukurasa huu kwa Kiswahili",
   "settings.language.dismiss": "Funga",
+  "settings.theme.group": "Mandhari ya rangi",
+  "settings.theme.light": "Mandhari nyepesi",
+  "settings.theme.dark": "Mandhari nyeusi",
 
   "home.hero.release": "Toleo jipya zaidi",
   "home.hero.title": "Ujumbe unaofanya kazi bila intaneti.",
@@ -49,12 +49,14 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "hakuna akaunti",
   "home.hero.body.no_tracking": "hakuna ufuatiliaji",
   "home.hero.download": "Pakua programu",
-  "home.hero.badges": "Leseni ya MIT · Bure na chanzo huria · Inafanya kazi na bitchat",
   "home.hero.group.mobile": "Simu",
   "home.hero.group.other": "Nyingine",
   "home.hero.option.zapstore": "Imetiwa saini kwenye Nostr",
   "home.hero.option.apk": "Upakuaji wa moja kwa moja",
   "home.hero.option.soon": "Inakuja hivi karibuni",
+  "home.hero.option.relay": "Kituo cha kupitisha",
+  "home.hero.badges":
+    "Leseni ya MIT · Bure na chanzo huria · Inafanya kazi na bitchat",
 
   "home.about.eyebrow": "Airhop ni nini",
   "home.about.title": "Programu nyingi hutegemea seva kuu.",
@@ -68,10 +70,11 @@ const strings: Strings = {
   "home.about.body.identity":
     "Utambulisho wako ni jozi ya funguo za {ed25519} inayotengenezwa kwenye kifaa chako na kuhifadhiwa katika {ios_keychain} au {android_keystore}. Hakuna akaunti, hakuna usajili, wala kitu chochote kinachogusa seva, yaani programu ikifutwa haibaki chochote kinachokuelekea.",
   "home.about.body.crypto":
-    "Kila kipindi hutumia itifaki ya {noise} kwa uthibitishaji wa awali. Ujumbe wa moja kwa moja hutumia algoriti ya {ratchet}, yaani hata ufunguo ukivuja baadaye, hauwezi kufungua ujumbe uliokwisha tumwa. Ufutaji wa dharura huharibu funguo na ujumbe wote ndani ya sekunde chache.",
+    "Kila kipindi hutumia itifaki ya {noise} kwa uthibitishaji wa awali. Ujumbe wa moja kwa moja hutumia algoriti ya {ratchet}, yaani hata ufunguo ukivuja baadaye, hauwezi kufungua ujumbe uliokwisha tumwa. Ufutaji wa dharura huharibu funguo na ujumbe wote ndani ya chini ya sekunde moja.",
   "home.about.body.internet":
     "Wewe na mwenzako mkiwa nje ya masafa ya Bluetooth, vipeperushi vya {nostr} hufanya kazi kama daraja kupitia intaneti, vikitumia ujumbe wa moja kwa moja uliofungashwa kwa muundo wa {nip17}, hivyo mesh hufika dunia nzima kila mnapokuwa mtandaoni nyote wawili. Msaada wa {tor} upo kwenye iOS na Android, kupitia {arti}, na madaraja ya {obfs4}, {snowflake} na {webtunnel} kwa mitandao inayozuia Tor.",
-  "home.about.optional.title": "Airhop ina vipengele vya hiari unavyoweza kuwasha:",
+  "home.about.optional.title":
+    "Airhop ina vipengele vya hiari unavyoweza kuwasha:",
   "home.about.optional.payments.label": "Malipo nje ya mtandao:",
   "home.about.optional.payments.body":
     "Tuma na pokea malipo kupitia mesh ukitumia itifaki ya {cashu} {ecash}.",
@@ -86,7 +89,8 @@ const strings: Strings = {
   "home.situations.disaster.line":
     "Minara imeanguka. Tangazo ubaoni humfikia yeyote anayepita hapo.",
   "home.situations.offgrid.label": "Nje ya mtandao",
-  "home.situations.offgrid.line": "Siku ya pili njiani. Mstari wa mwisho wa mtandao ulipotea jana.",
+  "home.situations.offgrid.line":
+    "Siku ya pili njiani. Mstari wa mwisho wa mtandao ulipotea jana.",
   "home.situations.protest.label": "Maandamano",
   "home.situations.protest.line":
     "Msimbo wa QR kwenye kipeperushi hufungua njia iliyofichwa kwa ajili ya maandamano.",
@@ -120,7 +124,7 @@ const strings: Strings = {
     "Skrini ya pochi ya programu ya Airhop, ikionyesha salio la ecash linaloweza kutumwa kupitia Bluetooth.",
   "home.showcase.identity.title": "Utambulisho",
   "home.showcase.identity.caption":
-    "Hakuna kujisajili, hakuna namba ya simu, hakuna barua pepe. Ni ufunguo tu usiotoka kamwe kwenye simu hii.",
+    "Hakuna kujisajili, hakuna namba ya simu, hakuna barua pepe. Ni ufunguo tu unaokaa kwenye simu yako pekee.",
   "home.showcase.identity.alt":
     "Skrini ya wasifu ya programu ya Airhop, ikionyesha utambulisho uliotengenezwa kwenye kifaa bila akaunti.",
 
@@ -141,12 +145,14 @@ const strings: Strings = {
     "Intaneti ikiwepo, vipeperushi vya Nostr hupeleka mazungumzo yale yale mbali zaidi, kwa hiari kupitia Tor.",
   "home.how.diagram": "Mesh ya BLE · mtandao wa hapa kati ya vifaa",
   "home.how.legend.node": "Kituo cha mesh ya BLE (nje ya mtandao)",
-  "home.how.legend.relay": "Upitishaji wa hatua nyingi (umefichwa kwa Noise XX)",
+  "home.how.legend.relay":
+    "Upitishaji wa hatua nyingi (umefichwa kwa Noise XX)",
   "home.how.legend.bitchat": "Inaendana na bitchat kwenye mesh moja",
   "home.how.legend.nostr": "Daraja la Nostr (intaneti, ukiwa mtandaoni)",
 
   "home.map.aria": "Ramani ya dunia ya maeneo ya vipeperushi vya Nostr",
-  "home.map.summary": "Daraja la Nostr · {relays} katika {locations} duniani kote",
+  "home.map.summary":
+    "Daraja la Nostr · {relays} katika {locations} duniani kote",
   "home.map.detail": "{place} · {relays} · {hosts}",
   "home.map.site_aria": "{host}, {relays}",
 
@@ -161,30 +167,34 @@ const strings: Strings = {
   "home.features.messaging.dms.name": "Ujumbe wa faragha wa moja kwa moja",
   "home.features.messaging.dms.line":
     "Umefichwa mwanzo hadi mwisho, na uthibitisho wa kufika na kusomwa.",
-  "home.features.messaging.location.name": "Njia za eneo",
-  "home.features.messaging.location.line":
-    "Vyumba vilivyofungamana na mahali, kutoka mtaa mmoja hadi mkoa.",
   "home.features.messaging.groups.name": "Njia na vikundi vya faragha",
   "home.features.messaging.groups.line":
     "Viungo vya mwaliko kwa chumba, au orodha iliyotiwa saini ya hadi watu 64.",
+  "home.features.messaging.location.name": "Njia za eneo",
+  "home.features.messaging.location.line":
+    "Vyumba vilivyofungamana na mahali, kutoka mtaa mmoja hadi mkoa.",
   "home.features.messaging.board.name": "Ubao wa matangazo",
-  "home.features.messaging.board.line": "Matangazo yaliyobandikwa eneo fulani hadi siku saba.",
+  "home.features.messaging.board.line":
+    "Matangazo yaliyobandikwa eneo fulani hadi siku saba.",
+  "home.features.messaging.files.name": "Picha, video na faili",
+  "home.features.messaging.files.line":
+    "Muundo wowote, hadi MiB 1, bila kuhitaji mtandao.",
+  "home.features.messaging.notes.name": "Ujumbe wa sauti",
+  "home.features.messaging.notes.line":
+    "Sauti iliyorekodiwa, haraka kuliko kuandika maelekezo.",
   "home.features.messaging.voice.name": "Sauti na video ya moja kwa moja",
   "home.features.messaging.voice.line":
     "Shikilia kipaza sauti uzungumze, au tangaza moja kwa moja kwa kamera, kwa yeyote aliye ndani ya masafa.",
   "home.features.messaging.ring.name": "Piga kengele",
   "home.features.messaging.ring.line":
     "Piga kengele kwenye simu ya mwasiliani aliye karibu ili aangalie ujumbe wake.",
-  "home.features.messaging.notes.name": "Ujumbe wa sauti",
-  "home.features.messaging.notes.line": "Sauti iliyorekodiwa, haraka kuliko kuandika maelekezo.",
-  "home.features.messaging.files.name": "Picha, video na faili",
-  "home.features.messaging.files.line": "Muundo wowote, hadi MiB 1, bila kuhitaji mtandao.",
   "home.features.messaging.forward.name": "Hifadhi na upitishe",
   "home.features.messaging.forward.line":
     "Umefungwa na kubebwa na simu iliyo karibu hadi ufike kwa mhusika.",
 
   "home.features.identity.title": "Utambulisho",
-  "home.features.identity.summary": "Hakuna cha kusajili, hakuna cha kutaifishwa.",
+  "home.features.identity.summary":
+    "Hakuna cha kusajili, hakuna cha kutaifishwa.",
   "home.features.identity.keys.name": "Utambulisho wa jozi ya funguo",
   "home.features.identity.keys.line":
     "Umetengenezwa kwenye simu hii, umehifadhiwa katika hazina ya funguo ya mfumo.",
@@ -192,30 +202,35 @@ const strings: Strings = {
   "home.features.identity.names.line":
     "Yametokana na ufunguo wako, hayachaguliwi wala hayasajiliwi.",
   "home.features.identity.qr.name": "Anwani kwa QR",
-  "home.features.identity.qr.line": "Kuchanganua mara moja hubeba funguo zao, si jina tu.",
+  "home.features.identity.qr.line":
+    "Kuchanganua mara moja hubeba funguo zao, si jina tu.",
   "home.features.identity.forward.name": "Usiri wa mbele",
-  "home.features.identity.forward.line": "Ufunguo uliovuja hauwezi kufungua jumbe za zamani.",
+  "home.features.identity.forward.line":
+    "Ufunguo uliovuja hauwezi kufungua jumbe za zamani.",
   "home.features.identity.move.name": "Hamia simu mpya",
-  "home.features.identity.move.line": "Mazungumzo na pochi huhamia, kisha simu ya zamani hujifuta.",
+  "home.features.identity.move.line":
+    "Mazungumzo na pochi huhamia, kisha simu ya zamani hujifuta.",
   "home.features.identity.panic.name": "Ufutaji wa dharura",
   "home.features.identity.panic.line":
-    "Kila ufunguo na kila ujumbe huharibiwa ndani ya sekunde chache.",
+    "Kila ufunguo na kila ujumbe huharibiwa ndani ya chini ya sekunde moja.",
 
   "home.features.networking.title": "Mtandao",
   "home.features.networking.summary": "Simu ndizo mtandao.",
   "home.features.networking.mesh.name": "Mesh ya Bluetooth",
   "home.features.networking.mesh.line":
     "Bila intaneti, bila rauta, kwenye simu ambazo watu tayari wanazo.",
-  "home.features.networking.lan.name": "Mtandao wa karibu",
-  "home.features.networking.lan.line": "Wi-Fi ya pamoja au hotspot, iPhone na Android pamoja.",
   "home.features.networking.hops.name": "Upeanaji wa hatua nyingi",
-  "home.features.networking.hops.line": "Kila simu hupitisha jumbe, hadi hatua saba.",
-  "home.features.networking.bridge.name": "Daraja la mesh",
-  "home.features.networking.bridge.line":
-    "Huunganisha mazungumzo yako ya wazi na kundi lililo nje ya masafa kupitia intaneti.",
+  "home.features.networking.hops.line":
+    "Kila simu hupitisha jumbe, hadi hatua saba.",
   "home.features.networking.wifi.name": "Njia ya haraka ya Wi-Fi",
   "home.features.networking.wifi.line":
     "Uhamishaji wa haraka zaidi kati ya Android mbili au iPhone mbili.",
+  "home.features.networking.lan.name": "Mtandao wa karibu",
+  "home.features.networking.lan.line":
+    "Wi-Fi ya pamoja au hotspot, iPhone na Android pamoja.",
+  "home.features.networking.bridge.name": "Daraja la mesh",
+  "home.features.networking.bridge.line":
+    "Huunganisha mazungumzo yako ya wazi na kundi lililo nje ya masafa kupitia intaneti.",
   "home.features.networking.bitchat.name": "Inaendana na bitchat",
   "home.features.networking.bitchat.line":
     "Programu zote mbili hujiunga na mesh moja bila usanidi.",
@@ -225,7 +240,8 @@ const strings: Strings = {
   "home.features.internet.nostr.name": "Mbadala wa Nostr",
   "home.features.internet.nostr.line":
     "Ujumbe wa moja kwa moja na njia za eneo huendelea kutiririka nje ya masafa ya redio.",
-  "home.features.internet.relays.name": "Ugunduzi wa vipeperushi vya kijiografia",
+  "home.features.internet.relays.name":
+    "Ugunduzi wa vipeperushi vya kijiografia",
   "home.features.internet.relays.line":
     "Zaidi ya vipeperushi 300 vya umma vinavyojitegemea, hakuna hata kimoja chetu.",
   "home.features.internet.gateway.name": "Lango la intaneti",
@@ -236,7 +252,8 @@ const strings: Strings = {
     "Umeelekezwa kwenye majukwaa yote mawili, hivyo vipeperushi havioni kamwe IP yako.",
 
   "home.features.optional.title": "Hiari",
-  "home.features.optional.summary": "Imezimwa kwa chaguo-msingi. Inawaka unapotaka.",
+  "home.features.optional.summary":
+    "Imezimwa kwa chaguo-msingi. Inawaka unapotaka.",
   "home.features.optional.cashu.name": "Ecash ya Cashu",
   "home.features.optional.cashu.line":
     "Mlipe mtu aliye kando yako bila simu yoyote kuwa mtandaoni.",
@@ -262,8 +279,10 @@ const strings: Strings = {
   "home.compare.col.open_source": "Chanzo huria",
   "home.compare.mark.yes": "Ndiyo",
   "home.compare.mark.no": "Hapana",
-  "home.compare.mark.partial": "Kwa sehemu, programu za mteja ni chanzo huria, seva sivyo",
-  "home.compare.mark.partial_hint": "Programu za mteja ni chanzo huria, seva sivyo",
+  "home.compare.mark.partial":
+    "Kwa sehemu, programu za mteja ni chanzo huria, seva sivyo",
+  "home.compare.mark.partial_hint":
+    "Programu za mteja ni chanzo huria, seva sivyo",
   "home.compare.transport.servers": "Seva kuu",
   "home.compare.transport.onion": "Uelekezaji wa kitunguu (vituo vya huduma)",
   "home.compare.transport.nostr": "Vipeperushi vya Nostr",
@@ -275,7 +294,8 @@ const strings: Strings = {
   "home.explore.sub":
     "Msimbo, itifaki na mipango ni ya umma. Vikwazo pia. Thibitisha mwenyewe kabla ya kuamini maneno yetu.",
   "home.explore.audit.chip": "Ukaguzi unasubiriwa",
-  "home.explore.audit.headline": "Airhop bado haijafanyiwa ukaguzi wa usalama wa nje.",
+  "home.explore.audit.headline":
+    "Airhop bado haijafanyiwa ukaguzi wa usalama wa nje.",
   "home.explore.audit.body":
     "{headline} Msimbo wote hukaguliwa binafsi na kupitishwa kwenye {review} kabla ya kutolewa, na maktaba ya usimbaji inayotumika imekaguliwa na Cure53, lakini hilo halibadilishi ukaguzi rasmi wa programu yenyewe. Ukaguzi umepangwa kwa {version}. Hadi wakati huo, usiitegemee kwa matumizi nyeti.",
   "home.explore.audit.link.review": "wakala wa ukaguzi wa usalama",
@@ -292,7 +312,8 @@ const strings: Strings = {
   "home.explore.roadmap.desc":
     "Malengo ya matoleo kutoka v0.5.0 hadi v2.0.0, pamoja na ukaguzi uliopangwa.",
   "home.explore.vision.title": "Maono",
-  "home.explore.vision.desc": "Kwa nini Airhop ipo, na kanuni zisizobadilika chini ya shinikizo.",
+  "home.explore.vision.desc":
+    "Kwa nini Airhop ipo, na kanuni zisizobadilika chini ya shinikizo.",
   "home.explore.brand.title": "Kifurushi cha chapa",
   "home.explore.brand.desc":
     "Ndege wa pikseli, alama za rangi na uandishi, rasilimali za vyombo vya habari na maandishi tayari.",
@@ -337,7 +358,8 @@ const strings: Strings = {
 
   "seo.breadcrumb.home": "Mwanzo",
 
-  "seo.home.title": "Airhop — Programu ya ujumbe ya faragha inayotanguliza matumizi nje ya mtandao",
+  "seo.home.title":
+    "Airhop — Programu ya ujumbe ya faragha inayotanguliza matumizi nje ya mtandao",
   "seo.home.description":
     "Ujumbe wa faragha kati ya vifaa kwa iOS na Android. Bila intaneti, bila seva, bila akaunti. Wasiliana kupitia mesh ya Bluetooth popote.",
 
@@ -365,7 +387,8 @@ const strings: Strings = {
   "seo.privacy.breadcrumb": "Sera ya Faragha",
 
   "seo.terms.title": "Masharti ya Huduma — Airhop",
-  "seo.terms.description": "Masharti yanayoongoza matumizi ya programu na tovuti ya Airhop.",
+  "seo.terms.description":
+    "Masharti yanayoongoza matumizi ya programu na tovuti ya Airhop.",
   "seo.terms.breadcrumb": "Masharti ya Huduma",
 
   "seo.notfound.title": "Ukurasa Haukupatikana — Airhop",

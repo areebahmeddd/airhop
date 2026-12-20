@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "页脚",
   "footer.tagline": "私密的网状通信",
-  "footer.credit": "© 由 {author} 用 {heart} 打造",
   "footer.group.download": "下载",
   "footer.group.resources": "资源",
   "footer.group.social": "社交",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "服务条款",
   "footer.link.privacy": "隐私政策",
   "footer.link.license": "项目许可证",
+  "footer.credit": "© 由 {author} 用 {heart} 打造",
 
-  "settings.theme.group": "配色主题",
-  "settings.theme.light": "浅色主题",
-  "settings.theme.dark": "深色主题",
   "settings.language.label": "语言",
   "settings.language.suggestion": "用简体中文查看本页",
   "settings.language.dismiss": "关闭",
+  "settings.theme.group": "配色主题",
+  "settings.theme.light": "浅色主题",
+  "settings.theme.dark": "深色主题",
 
   "home.hero.release": "最新版本",
   "home.hero.title": "没有网络也能用的即时通讯。",
@@ -49,12 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "没有账号",
   "home.hero.body.no_tracking": "没有追踪",
   "home.hero.download": "下载应用",
-  "home.hero.badges": "MIT 许可 · 免费开源 · 兼容 bitchat",
   "home.hero.group.mobile": "移动端",
   "home.hero.group.other": "其他",
   "home.hero.option.zapstore": "在 Nostr 上签名",
   "home.hero.option.apk": "直接下载",
   "home.hero.option.soon": "即将推出",
+  "home.hero.option.relay": "中继节点",
+  "home.hero.badges": "MIT 许可 · 免费开源 · 兼容 bitchat",
 
   "home.about.eyebrow": "什么是 Airhop",
   "home.about.title": "大多数应用都依赖一台中心服务器。",
@@ -68,48 +69,60 @@ const strings: Strings = {
   "home.about.body.identity":
     "你的身份是一对在本机生成的 {ed25519} 密钥，保存在 {ios_keychain} 或 {android_keystore} 中。没有账号，没有注册，也没有任何东西会接触服务器，也就是说删除应用后，不会留下任何指向你的线索。",
   "home.about.body.crypto":
-    "每个会话都使用 {noise} 协议完成经过认证的握手。实时私信使用 {ratchet} 算法，也就是说即使密钥日后泄露，也无法打开已发送的消息。紧急擦除会在数秒内销毁所有密钥和消息。",
+    "每个会话都使用 {noise} 协议完成经过认证的握手。实时私信使用 {ratchet} 算法，也就是说即使密钥日后泄露，也无法打开已发送的消息。紧急擦除会在一秒内销毁所有密钥和消息。",
   "home.about.body.internet":
     "当你和联系人都超出 Bluetooth 范围时，{nostr} 中继会充当互联网桥梁，使用 {nip17} 形式的礼物包装私信，因此只要你们双方都在线，网状网络就能延伸到全球。{tor} 支持在 iOS 和 Android 上均可用，通过 {arti} 实现，并为封锁 Tor 的网络提供 {obfs4}、{snowflake} 与 {webtunnel} 网桥。",
   "home.about.optional.title": "Airhop 提供了一些可以自行开启的功能：",
   "home.about.optional.payments.label": "离线支付：",
-  "home.about.optional.payments.body": "使用 {cashu} {ecash} 协议在网状网络上收发款项。",
+  "home.about.optional.payments.body":
+    "使用 {cashu} {ecash} 协议在网状网络上收发款项。",
   "home.about.body.compatible":
     "Airhop 在协议层与 bitchat 兼容。同一网状网络中的 Airhop 设备和 bitchat 设备会自动互相发现，无需任何配置即可交换消息。",
 
   "home.situations.eyebrow": "什么时候用得上",
   "home.situations.title": "为网络中断的那一天准备。",
-  "home.situations.sub": "自然灾害、断网、大规模抗议，或者只是一个没有信号的普通周末。",
+  "home.situations.sub":
+    "自然灾害、断网、大规模抗议，或者只是一个没有信号的普通周末。",
   "home.situations.disaster.label": "灾害",
-  "home.situations.disaster.line": "基站瘫痪。公告栏上的通知能传给每一个路过的人。",
+  "home.situations.disaster.line":
+    "基站瘫痪。公告栏上的通知能传给每一个路过的人。",
   "home.situations.offgrid.label": "离网",
   "home.situations.offgrid.line": "上路第二天。最后一格信号昨天就消失了。",
   "home.situations.protest.label": "抗议",
-  "home.situations.protest.line": "传单上的一个二维码就能为游行开启一条加密频道。",
+  "home.situations.protest.line":
+    "传单上的一个二维码就能为游行开启一条加密频道。",
   "home.situations.festival.label": "音乐节",
-  "home.situations.festival.line": "场地里没有信号。消息在陌生人的手机之间跳跃传递。",
+  "home.situations.festival.line":
+    "场地里没有信号。消息在陌生人的手机之间跳跃传递。",
 
   "home.showcase.eyebrow": "看看应用",
   "home.showcase.title": "一个普通的通讯工具，只是不用联网。",
-  "home.showcase.sub": "聊天、频道、钱包和身份。表面上一切如常，底下由网状网络承担全部工作。",
+  "home.showcase.sub":
+    "聊天、频道、钱包和身份。表面上一切如常，底下由网状网络承担全部工作。",
   "home.showcase.mesh.title": "网状网络",
-  "home.showcase.mesh.caption": "范围内的所有人，按距离远近排列。不需要先添加任何人。",
-  "home.showcase.mesh.alt": "Airhop 应用的网状网络界面，按信号强度在雷达图上排列了四个附近节点。",
+  "home.showcase.mesh.caption":
+    "范围内的所有人，按距离远近排列。不需要先添加任何人。",
+  "home.showcase.mesh.alt":
+    "Airhop 应用的网状网络界面，按信号强度在雷达图上排列了四个附近节点。",
   "home.showcase.chats.title": "聊天",
   "home.showcase.chats.caption": "再普通不过的对话。转发消息的手机无法打开它。",
-  "home.showcase.chats.alt": "停电期间 Airhop 中的一次私信对话，经过三部手机转发。",
+  "home.showcase.chats.alt":
+    "停电期间 Airhop 中的一次私信对话，经过三部手机转发。",
   "home.showcase.channels.title": "频道",
-  "home.showcase.channels.caption": "公共房间小到一个街区，大到整个地区，对身处其中的任何人开放。",
+  "home.showcase.channels.caption":
+    "公共房间小到一个街区，大到整个地区，对身处其中的任何人开放。",
   "home.showcase.channels.alt":
     "Airhop 应用的聊天界面，列出了按街区、社区、城市和地区划分的公共频道。",
   "home.showcase.wallet.title": "钱包",
   "home.showcase.wallet.caption":
     "在双方手机都不联网的情况下，通过 Bluetooth 把 ecash 交给身边的人。",
-  "home.showcase.wallet.alt": "Airhop 应用的钱包界面，显示可通过 Bluetooth 发送的 ecash 余额。",
+  "home.showcase.wallet.alt":
+    "Airhop 应用的钱包界面，显示可通过 Bluetooth 发送的 ecash 余额。",
   "home.showcase.identity.title": "身份",
   "home.showcase.identity.caption":
-    "无需注册，无需手机号，无需邮箱。只有一把永远不离开这部手机的密钥。",
-  "home.showcase.identity.alt": "Airhop 应用的个人资料界面，显示在设备上生成、无需账号的身份。",
+    "无需注册，无需手机号，无需邮箱。只有一把仅存于你手机上的密钥。",
+  "home.showcase.identity.alt":
+    "Airhop 应用的个人资料界面，显示在设备上生成、无需账号的身份。",
 
   "home.how.eyebrow": "工作原理",
   "home.how.title": "网状网络会自己形成。",
@@ -121,9 +134,11 @@ const strings: Strings = {
   "home.how.discover.line":
     "运行 Airhop 或 bitchat 的手机通过 Bluetooth 自动找到彼此。无需配对，无需设置。",
   "home.how.relay.title": "转发",
-  "home.how.relay.line": "消息在手机之间跳跃，最多七跳。中间的手机永远看不到自己转发的内容。",
+  "home.how.relay.line":
+    "消息在手机之间跳跃，最多七跳。中间的手机永远看不到自己转发的内容。",
   "home.how.reach.title": "传得更远",
-  "home.how.reach.line": "有网络时，Nostr 中继会把同一场对话带得更远，还可以选择经由 Tor 转发。",
+  "home.how.reach.line":
+    "有网络时，Nostr 中继会把同一场对话带得更远，还可以选择经由 Tor 转发。",
   "home.how.diagram": "BLE 网状网络 · 本地点对点网络",
   "home.how.legend.node": "BLE 网状网络节点（离线）",
   "home.how.legend.relay": "多跳转发（Noise XX 加密）",
@@ -141,25 +156,31 @@ const strings: Strings = {
     "聊天、身份、组网和支付。所有功能都为没有信号、没有账号、中间没有任何人而设计。",
 
   "home.features.messaging.title": "消息",
-  "home.features.messaging.summary": "通讯工具该有的一切，背后却没有任何基础设施。",
+  "home.features.messaging.summary":
+    "通讯工具该有的一切，背后却没有任何基础设施。",
   "home.features.messaging.dms.name": "私密私信",
   "home.features.messaging.dms.line": "端到端加密，带送达和已读回执。",
-  "home.features.messaging.location.name": "位置频道",
-  "home.features.messaging.location.line": "与地点绑定的房间，从一个街区到一整个地区。",
   "home.features.messaging.groups.name": "私密频道和群组",
-  "home.features.messaging.groups.line": "房间邀请链接，或最多 64 人的签名名单。",
+  "home.features.messaging.groups.line":
+    "房间邀请链接，或最多 64 人的签名名单。",
+  "home.features.messaging.location.name": "位置频道",
+  "home.features.messaging.location.line":
+    "与地点绑定的房间，从一个街区到一整个地区。",
   "home.features.messaging.board.name": "公告栏",
   "home.features.messaging.board.line": "钉在某个区域最多七天的通知。",
-  "home.features.messaging.voice.name": "实时语音和视频",
-  "home.features.messaging.voice.line": "按住麦克风讲话，或用摄像头直播，范围内的人都能收到。",
-  "home.features.messaging.ring.name": "响铃",
-  "home.features.messaging.ring.line": "让附近联系人的手机响铃，提醒对方查看消息。",
-  "home.features.messaging.notes.name": "语音留言",
-  "home.features.messaging.notes.line": "录好的音频，比打字描述路线更快。",
   "home.features.messaging.files.name": "照片、视频和文件",
   "home.features.messaging.files.line": "任意格式，最大 1 MiB，无需信号。",
+  "home.features.messaging.notes.name": "语音留言",
+  "home.features.messaging.notes.line": "录好的音频，比打字描述路线更快。",
+  "home.features.messaging.voice.name": "实时语音和视频",
+  "home.features.messaging.voice.line":
+    "按住麦克风讲话，或用摄像头直播，范围内的人都能收到。",
+  "home.features.messaging.ring.name": "响铃",
+  "home.features.messaging.ring.line":
+    "让附近联系人的手机响铃，提醒对方查看消息。",
   "home.features.messaging.forward.name": "存储转发",
-  "home.features.messaging.forward.line": "封装后由附近的手机携带，直到送达对方。",
+  "home.features.messaging.forward.line":
+    "封装后由附近的手机携带，直到送达对方。",
 
   "home.features.identity.title": "身份",
   "home.features.identity.summary": "没有什么需要注册，也没有什么可以被没收。",
@@ -172,50 +193,64 @@ const strings: Strings = {
   "home.features.identity.forward.name": "前向保密",
   "home.features.identity.forward.line": "密钥泄露也解不开过去的消息。",
   "home.features.identity.move.name": "迁移到新手机",
-  "home.features.identity.move.line": "聊天和钱包随之迁移，旧手机随后自行擦除。",
+  "home.features.identity.move.line":
+    "聊天和钱包随之迁移，旧手机随后自行擦除。",
   "home.features.identity.panic.name": "紧急擦除",
-  "home.features.identity.panic.line": "所有密钥和消息在数秒内销毁。",
+  "home.features.identity.panic.line": "所有密钥和消息在一秒内销毁。",
 
   "home.features.networking.title": "组网",
   "home.features.networking.summary": "手机本身就是网络。",
   "home.features.networking.mesh.name": "Bluetooth 网状网络",
-  "home.features.networking.mesh.line": "不用网络，不用路由器，就在人们已有的手机上。",
-  "home.features.networking.lan.name": "局域网",
-  "home.features.networking.lan.line": "共享 Wi-Fi 或热点，iPhone 与 Android 互通。",
+  "home.features.networking.mesh.line":
+    "不用网络，不用路由器，就在人们已有的手机上。",
   "home.features.networking.hops.name": "多跳中继",
   "home.features.networking.hops.line": "每部手机都会转发消息，最多七跳。",
-  "home.features.networking.bridge.name": "网状桥接",
-  "home.features.networking.bridge.line": "通过互联网，把你的公开聊天和范围外的人群连起来。",
   "home.features.networking.wifi.name": "Wi-Fi 快速通道",
-  "home.features.networking.wifi.line": "两台 Android 或两台 iPhone 之间传输更快。",
+  "home.features.networking.wifi.line":
+    "两台 Android 或两台 iPhone 之间传输更快。",
+  "home.features.networking.lan.name": "局域网",
+  "home.features.networking.lan.line":
+    "共享 Wi-Fi 或热点，iPhone 与 Android 互通。",
+  "home.features.networking.bridge.name": "网状桥接",
+  "home.features.networking.bridge.line":
+    "通过互联网，把你的公开聊天和范围外的人群连起来。",
   "home.features.networking.bitchat.name": "兼容 bitchat",
-  "home.features.networking.bitchat.line": "两个应用无需设置即可加入同一个网状网络。",
+  "home.features.networking.bitchat.line":
+    "两个应用无需设置即可加入同一个网状网络。",
 
   "home.features.internet.title": "互联网",
   "home.features.internet.summary": "是补充，从来不是前提。",
   "home.features.internet.nostr.name": "Nostr 兜底",
-  "home.features.internet.nostr.line": "私信和位置频道在无线电范围之外照常收发。",
+  "home.features.internet.nostr.line":
+    "私信和位置频道在无线电范围之外照常收发。",
   "home.features.internet.relays.name": "地理中继发现",
-  "home.features.internet.relays.line": "300 多个独立公共中继，没有一个是我们的。",
+  "home.features.internet.relays.line":
+    "300 多个独立公共中继，没有一个是我们的。",
   "home.features.internet.gateway.name": "互联网网关",
-  "home.features.internet.gateway.line": "借出你的连接，让附近离线的手机也能进入位置频道。",
+  "home.features.internet.gateway.line":
+    "借出你的连接，让附近离线的手机也能进入位置频道。",
   "home.features.internet.tor.name": "Tor 集成",
-  "home.features.internet.tor.line": "两个平台都走 Tor，中继永远看不到你的 IP。",
+  "home.features.internet.tor.line":
+    "两个平台都走 Tor，中继永远看不到你的 IP。",
 
   "home.features.optional.title": "可选",
   "home.features.optional.summary": "默认关闭。想开再开。",
   "home.features.optional.cashu.name": "Cashu ecash",
   "home.features.optional.cashu.line": "双方手机都不联网，也能付钱给身边的人。",
   "home.features.optional.lightning.name": "Lightning",
-  "home.features.optional.lightning.line": "通过 Lightning 网络用 bitcoin 充值或提现。",
+  "home.features.optional.lightning.line":
+    "通过 Lightning 网络用 bitcoin 充值或提现。",
   "home.features.optional.nutzaps.name": "Nutzaps",
-  "home.features.optional.nutzaps.line": "付款给 Nostr 联系人，锁定在对方的密钥上，只有对方能花。",
+  "home.features.optional.nutzaps.line":
+    "付款给 Nostr 联系人，锁定在对方的密钥上，只有对方能花。",
   "home.features.optional.recovery.name": "钱包恢复",
-  "home.features.optional.recovery.line": "十二个单词即可在新手机上恢复你的余额。",
+  "home.features.optional.recovery.line":
+    "十二个单词即可在新手机上恢复你的余额。",
 
   "home.compare.eyebrow": "横向对比",
   "home.compare.title": "离线可用、无需额外硬件、完全开放。",
-  "home.compare.sub": "这里的每个应用都有各自的长处。但只有一部分在网络失效时仍然可用。",
+  "home.compare.sub":
+    "这里的每个应用都有各自的长处。但只有一部分在网络失效时仍然可用。",
   "home.compare.col.project": "项目",
   "home.compare.col.transport": "传输方式",
   "home.compare.col.encryption": "加密",
@@ -234,22 +269,28 @@ const strings: Strings = {
 
   "home.explore.eyebrow": "开放且坦诚",
   "home.explore.title": "这里的每一条说法都可以核实。",
-  "home.explore.sub": "代码、协议和计划都是公开的，局限也是。在相信我们之前，请自己核实。",
+  "home.explore.sub":
+    "代码、协议和计划都是公开的，局限也是。在相信我们之前，请自己核实。",
   "home.explore.audit.chip": "审计待进行",
   "home.explore.audit.headline": "Airhop 尚未接受外部安全审计。",
   "home.explore.audit.body":
     "{headline} 所有代码都经过人工审阅，并在发布前通过{review}检查，其使用的密码学库已通过 Cure53 审计，但这并不能替代对应用本身的正式审计。审计计划在 {version} 进行。在那之前，请勿在敏感场景中依赖它。",
   "home.explore.audit.link.review": "安全审查代理",
   "home.explore.source.title": "源代码",
-  "home.explore.source.desc": "全部在 GitHub 上以 MIT 许可开放。议题、拉取请求和讨论均已开放。",
+  "home.explore.source.desc":
+    "全部在 GitHub 上以 MIT 许可开放。议题、拉取请求和讨论均已开放。",
   "home.explore.protocol.title": "协议规范",
-  "home.explore.protocol.desc": "确切的传输格式、BLE UUID 和常量，与 bitchat 共用。",
+  "home.explore.protocol.desc":
+    "确切的传输格式、BLE UUID 和常量，与 bitchat 共用。",
   "home.explore.architecture.title": "架构",
-  "home.explore.architecture.desc": "完整的技术拆解，从点击发送到无线电上的字节。",
+  "home.explore.architecture.desc":
+    "完整的技术拆解，从点击发送到无线电上的字节。",
   "home.explore.roadmap.title": "路线图",
-  "home.explore.roadmap.desc": "从 v0.5.0 到 v2.0.0 的版本目标，包括计划中的审计。",
+  "home.explore.roadmap.desc":
+    "从 v0.5.0 到 v2.0.0 的版本目标，包括计划中的审计。",
   "home.explore.vision.title": "愿景",
-  "home.explore.vision.desc": "Airhop 存在的理由，以及在压力下也不会改变的原则。",
+  "home.explore.vision.desc":
+    "Airhop 存在的理由，以及在压力下也不会改变的原则。",
   "home.explore.brand.title": "品牌资源",
   "home.explore.brand.desc": "像素小鸟、颜色与字体变量、媒体素材和标准文案。",
 
@@ -274,7 +315,8 @@ const strings: Strings = {
   "page.faq.eyebrow": "常见问题",
   "page.faq.title": "常见问题",
   "page.faq.meta": "关于 Airhop 的常见疑问。",
-  "page.faq.contact": "这里没有解答的问题，可以发送到 {email}，或在 {github} 上发起讨论。",
+  "page.faq.contact":
+    "这里没有解答的问题，可以发送到 {email}，或在 {github} 上发起讨论。",
 
   "page.brand.eyebrow": "品牌",
   "page.brand.title": "品牌资源",

@@ -1,9 +1,10 @@
-// The restart notice a right-to-left language waits on, and the only place
+// The restart notice a change of layout direction waits on, and the only place
 // it is raised.
 //
-// A right-to-left language is a preference until the next launch (see
-// `@i18n`), and two routes arrive there: the picker, and a first launch on a
-// right-to-left phone. One owner, so both say the same thing once.
+// A language that reads the other way from the frame is a preference until the
+// next launch (see `@i18n`). It arrives from the picker, a phone-language
+// change under "system", Reset settings, a transfer, or a first launch on a
+// right-to-left phone. One owner, so every route says the same thing once.
 //
 // Written in the language being waited for, not the one on screen: its reader
 // is by definition somebody who cannot read the current UI language.

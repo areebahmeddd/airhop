@@ -54,7 +54,7 @@ What each area holds is in [PROGRESS.md](../dev/PROGRESS.md#what-exists).
 | v0.8.0  | Identity and forward secrecy                                  | Double Ratchet passing its tests. Courier mail survives the recipient's long-term key leaking. A scanned card is trusted, a linked one is not |
 | v0.9.0  | Two transports beside Bluetooth, one fast, one cross-platform | Attachments over same-platform Wi-Fi Aware. An iPhone and an Android carrying the mesh over shared Wi-Fi with Bluetooth idle                  |
 | v0.9.5  | Localization, with the compiler enforcing completeness        | Every screen reads from the catalogs, and CI cannot regress it                                                                                |
-| v0.9.6  | A real wallet, not a token viewer                             | Ecash sent and received offline over BLE, topped up and cashed out over Lightning, and rebuilt on a new phone from twelve words               |
+| v0.9.6  | A real wallet, not a token viewer                             | Ecash sent and received offline over BLE, topped up and cashed out over Lightning, and rebuilt on a new phone from 12 words                   |
 | v1.0.0  | Production UI and public release                              | UI complete, accessibility audited, submitted to both stores                                                                                  |
 
 ### Planned
@@ -91,9 +91,9 @@ A terminal node relays, carries courier mail and bridges to Nostr where phones a
 - [x] Airhop's mesh running in Node.js
 - [x] A daemon, with a terminal chat screen and commands
 - [x] Public mesh, location channels, encrypted DMs, relaying and courier mail
-- [x] Installs from npm and as a single file
+- [x] Installs as a Debian package, a single file or from npm
 
-**Milestone:** A Raspberry Pi running Airhop CLI relays BLE packets between two mobile nodes.
+**Milestone:** A Raspberry Pi running airhop-cli relays BLE packets between two mobile nodes.
 
 ##### Smartwatch Companions
 
@@ -191,7 +191,7 @@ Airhop cannot be recommended for high-risk use until someone outside the project
 - [ ] Full UI/UX audit against established messaging conventions (Signal, WhatsApp, Telegram interaction patterns)
 - [ ] Redesign on the existing design system: typography scale, spacing, color tokens, light and dark
 - [ ] Screen reader support and dynamic text sizing across every screen
-- [ ] Performance profiling on the oldest supported hardware (2 GiB RAM Android, iPhone 8), with animations that degrade gracefully
+- [ ] Performance profiling on the oldest supported hardware (2 GiB RAM Android, iPhone XS), with animations that degrade gracefully
 
 ##### Transparency and Public Knowledge
 
@@ -217,7 +217,7 @@ Airhop cannot be recommended for high-risk use until someone outside the project
 
 ### Risk 3: Crypto Cost on Old Phones
 
-- **Probability:** Medium. X25519 is well under a millisecond on a current phone and can be ten times slower on a budget one from 2019.
+- **Probability:** Medium. X25519 is well under a millisecond on a current phone and can be 10 times slower on a budget one from 2019.
 - **Impact:** A burst of handshakes blocks the JS thread, which also runs the UI.
 - **Mitigation:** Sessions are cached, so the X25519 cost is paid per handshake rather than per message, and inbound handshakes are rate limited (10 a minute per claimed peer, 30 first messages a minute in total). Crypto still runs on the JS thread. Moving it off is open, and is measured in the v2.0.0 low-end profiling.
 
@@ -225,14 +225,10 @@ Airhop cannot be recommended for high-risk use until someone outside the project
 
 - **Probability:** Medium. bitchat ships often.
 - **Impact:** A changed constant or a new packet type breaks interop silently.
-- **Mitigation:** bitchat is the reference. Vector tests pin every byte layout bitchat defines, a conformance test checks constants against a local bitchat checkout, and the multi-device simulation runs a bitchat actor in both directions. The `@upstream-sync` agent turns each bitchat release into an integration checklist.
+- **Mitigation:** bitchat is the reference. Vector tests pin every byte layout bitchat defines, and the multi-device simulation runs a bitchat actor in both directions. The `@upstream-sync` agent turns each bitchat release into an integration checklist.
 
 ### Risk 5: Self-Certified Cryptography
 
 - **Probability:** Low to medium. Noise, the Double Ratchet and packet signing pass their tests and a full internal security review, but nobody outside the project has audited them.
 - **Impact:** A subtle state-machine error could leak keys or break interop, and Airhop cannot yet be recommended for high-risk use.
 - **Mitigation:** Reference vectors where bitchat or the specs publish them, adversarial scenarios in the simulation ([SECURITY-REVIEW.md](../dev/SECURITY-REVIEW.md#2-executive-summary)), and two independent audits in [v1.5.0](#v150-security-hardening).
-
-## 4. Porting From bitchat
-
-bitchat is public domain, so Airhop ports its logic freely. Which bitchat file each Airhop module follows is kept with the `@upstream-sync` agent, which uses that map to check each bitchat release. Everything bitchat has no equivalent for, from dual-role GATT in React Native to Noise XX and the GCS filter in TypeScript, was written for Airhop.

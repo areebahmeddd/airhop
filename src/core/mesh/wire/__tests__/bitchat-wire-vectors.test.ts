@@ -1,21 +1,22 @@
-// Replays bitchat's shared wire vectors (fixtures/bitchat.json) against
-// Airhop's own codecs.
+// Replays bitchat's wire vectors (fixtures/bitchat.json) against Airhop's own
+// codecs.
 //
-// The file is bitchat's, copied byte for byte from its test target, which
-// replays the same cases against its own codecs. Never edit or regenerate it
-// here: refresh it from upstream, then fix whatever stops passing.
+// The file is generated, not written: a harness outside this repository runs
+// bitchat's Swift codecs at the commit its `source` names and records each
+// result. Never edit it here. Refresh it from a new run, then fix whatever
+// stops passing.
 //
-// It predates the conformance fixture that wire-format-vectors.test.ts replays,
-// and what stays here is the edge cases that file does not hold. Wire padding
-// is the conformance fixture's alone: this file pads on the wire by the older
-// rule, which now serves only the signing preimage, so its block sizes and
-// padded encodings are not replayed, and its padded frames are only decoded.
+// It holds the edge cases the conformance fixture (wire-format-vectors.test.ts)
+// does not. Wire padding is the conformance fixture's alone: this file
+// pads on the wire by the signing block rule, so its block sizes and padded
+// encodings are not replayed, and its padded frames are only decoded.
 //
 // Three outcomes per case. A plain test asserts bitchat's expected value,
 // adapted in place where a comment says why (DEFLATE streams, noise payload
 // dispatch). A case in SKIPPED pins an input Airhop's API cannot express by
-// design. A case in DIVERGES still asserts bitchat's value and is marked
-// `test.failing`, so a fix turns it red and it can then move back to plain.
+// design, and is not run. A case in DIVERGES still asserts bitchat's value
+// and is marked `test.failing`, so a fix turns it red and it can then move
+// back to plain.
 //
 // Hex in the file is lowercase, and `repeat:xx*N` stands for byte xx repeated
 // N times.
@@ -68,6 +69,8 @@ const ALL = fixture.cases as unknown as VectorCase<unknown, unknown>[];
 
 // Cases whose input Airhop's API cannot express, keyed `kind/name`.
 const SKIPPED = new Set([
+  // An empty message ID, which bitchat refuses to encode since this dump.
+  "private_message_tlv/pm_encode__0",
   // Airhop never writes TLV 0x04: the list hands any listener the adjacency graph.
   "announce_tlv/announce_1_bob",
   "announce_tlv/announce_6_erin",
@@ -125,13 +128,11 @@ function replay<I, E>(
     (c) => !SKIPPED.has(key(c)) && !DIVERGES.has(key(c)),
   );
   const failing = cases.filter((c) => DIVERGES.has(key(c)));
-  const skipped = cases.filter((c) => SKIPPED.has(key(c)));
   const run = ({ input, expected, name }: VectorCase<I, E>): void =>
     body(input, expected, name);
   // Jest refuses an empty table, so each runs only when it has a row.
   if (plain.length > 0) test.each(plain)("$name", run);
   if (failing.length > 0) test.failing.each(failing)("$name", run);
-  if (skipped.length > 0) test.skip.each(skipped)("$name", run);
 }
 
 describe("the vector file", () => {
@@ -147,7 +148,7 @@ describe("the vector file", () => {
         "file_packet_tlv",
         "fragment_payload",
         "noise_payload",
-        // The older rule, superseded on the wire. See the header.
+        // The signing block rule, not the wire one. See the header.
         "optimal_block_size",
         "packet_decode_accept",
         "packet_decode_reject",
@@ -293,7 +294,7 @@ describe("packet_encode", () => {
     }
 
     // Decoding bitchat's own frame, which is what a receiver and a relay see.
-    // Padded by the older rule, which a decoder still has to take.
+    // Padded by the signing block rule, which a decoder has to take too.
     const d = decodePacket(bytes(e.padded))!;
     expect(d).not.toBeNull();
     expect(hex(d.payload)).toBe(expand(e.decoded_payload));
@@ -610,8 +611,8 @@ describe("fragment_payload", () => {
     { full_data: Hex; fragments: Fragment[] }
   >("fragment_payload", ({ packet, pad: padded }, e) => {
     const inner = packetOf({ ...packet, signature: null });
-    // A padded inner frame and the padded fragment frames follow the older wire
-    // rule, so they are decoded rather than reproduced.
+    // A padded inner frame and the padded fragment frames follow the signing
+    // block rule, so they are decoded rather than reproduced.
     if (padded) {
       expect(hex(decodePacket(bytes(e.full_data))?.payload)).toBe(
         hex(inner.payload),

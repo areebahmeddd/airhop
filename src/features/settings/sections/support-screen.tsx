@@ -40,8 +40,7 @@ interface Props {
   onBack: () => void;
 }
 
-// See the note at the top of this file for why this is the site and not the
-// checkout itself.
+// The site, not the checkout itself: see the header.
 const SUPPORT_URL = "https://airhop.1mindlabs.org/#support";
 
 const GITHUB_SPONSORS_URL = "https://github.com/sponsors/areebahmeddd";

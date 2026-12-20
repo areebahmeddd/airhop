@@ -62,7 +62,6 @@ export default function MessageInfoSheet({
   const isDM = message ? isDmChannel(message.channel) : false;
   const isGroup = message ? isGroupChannel(message.channel) : false;
   const status = message?.status;
-  // In a DM there is exactly one recipient, so "who saw it" is simply them.
   const peerName =
     message && isDM ? resolveDisplayName(peerIDOfDm(message.channel)) : "";
   // Read implies delivered: a delivery receipt can be lost where the read one

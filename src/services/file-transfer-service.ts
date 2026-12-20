@@ -1,10 +1,11 @@
-// Attachment file transfer over BLE (or WiFi when available).
+// Attachment file transfer over the mesh: Bluetooth, or a Wi-Fi Aware or LAN
+// link where a peer has one.
 //
-// Wire model (bitchat-compatible): a whole file is ONE FILE_TRANSFER (0x22)
-// packet whose payload is a BitchatFilePacket TLV. The fragment layer splits it
-// into BLE fragments that each fit one write and reassembles it on the far side,
-// so there is no app-level chunking here. Airhop adds two TLV tags (channel,
-// duration) that bitchat skips.
+// Wire model: a whole file is ONE FILE_TRANSFER (0x22) packet whose payload is
+// a BitchatFilePacket TLV. The fragment layer splits it into BLE fragments that
+// each fit one write and reassembles it on the far side, so there is no
+// app-level chunking here. Airhop adds three TLV tags (channel, duration,
+// caption) that bitchat skips.
 //
 //   Send:    file bytes -> BitchatFilePacket TLV -> one FILE_TRANSFER packet
 //            -> fragmentPacket -> paced FRAGMENT writes, each sized for the
@@ -77,10 +78,9 @@ import { sweepMediaIfDue } from "./media-retention";
 //
 // Two values, because the cost of a fragment is not the same on both paths: a
 // directed one is a single write, a broadcast one is a write per connected link,
-// so the same timer costs N times the airtime in a room of N peers. Both are
-// bitchat's fragment spacings, and as there, addressed packets get the
-// shorter one. Its 20 ms per-fragment figure is a write-time estimate that
-// sizes a timeout, not a spacing; anything under 25 ms loses packets.
+// so the same timer costs N times the airtime in a room of N peers. Addressed
+// packets get the shorter one. A 20 ms per-fragment write-time estimate sizes a
+// timeout, not a spacing; anything under 25 ms loses packets.
 const FRAGMENT_SPACING_DIRECTED_MS = 25;
 export const FRAGMENT_SPACING_MS = 30;
 
@@ -137,7 +137,7 @@ export interface AttachmentMeta {
   name: string;
   mimeType: string;
   durationMs: number;
-  // Optional WhatsApp-style caption. Rides the file packet as an Airhop TLV that
+  // Optional caption. Rides the file packet as an Airhop TLV that
   // bitchat skips, so the media and its caption travel as one message.
   caption?: string;
 }
@@ -240,17 +240,17 @@ export type FrameBudgetFn = (
 ) => number | undefined;
 
 // Answer a sealed photo or voice note with a DELIVERED carrying its stable ID,
-// which is what the sender's bubble is keyed by (bitchat's private media
-// receipt). Injected for the same reason as SealFileFn.
+// which is what the sender's bubble is keyed by. Injected for the same reason
+// as SealFileFn.
 export type AckPrivateFileFn = (
   senderPeerID: string,
   messageID: string,
 ) => void;
 
-// Naming lives in wireFileName(), which owns the extension and bitchat's
-// stable-ID shape together. Nothing here may put localized UI copy on the wire:
-// a display word is not a file name, and one without an extension arrives as a
-// file the OS cannot open.
+// Naming lives in wireFileName(), which owns the extension and the stable-ID
+// shape together. Nothing here may put localized UI copy on the wire: a display
+// word is not a file name, and one without an extension arrives as a file the
+// OS cannot open.
 
 // The one send failure worth repeating to the sender verbatim: it names a
 // limit they can do something about. Everything else that can go wrong in here
@@ -455,9 +455,9 @@ export class FileTransferService {
     for (const id of ids) this.cancel(id);
   }
 
-  // Send a file as one BitchatFilePacket. DMs unicast to the peer (routed by
-  // recipient ID, as bitchat does); channel attachments broadcast and carry the
-  // channel in an Airhop TLV so they land in the right room.
+  // Send a file as one BitchatFilePacket. DMs unicast to the peer, routed by
+  // recipient ID; channel attachments broadcast and carry the channel in an
+  // Airhop TLV so they land in the right room.
   sendBytes(
     fileBytes: Uint8Array,
     meta: AttachmentMeta,
@@ -505,8 +505,7 @@ export class FileTransferService {
 
     // A private file goes only inside the Noise session, sealed as 0x20. The
     // signed cleartext form is not confidential, every node it crosses reads
-    // the whole file, and bitchat classes it as a legacy fallback it is
-    // removing, so a DM that cannot be sealed does not go.
+    // the whole file, so a DM that cannot be sealed does not go.
     let pkt: Packet;
     if (isDM) {
       const sealed = this.sealFile?.(recipientPeerID, tlv) ?? null;
@@ -844,7 +843,7 @@ export class FileTransferService {
   //     put a malformed packet on the air.
   //   - The thread must already exist, or a stranger could conjure a
   //     conversation in someone's list out of pure garbage. Same shape as the
-  //     channel-tag check above.
+  //     channel-tag check in handleIncoming.
   //   - Throttled per sender even then, since a directed packet can be sent
   //     repeatedly by anyone in range.
   private noteRejected(

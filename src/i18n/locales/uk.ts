@@ -223,6 +223,8 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "Покинути {name}? Ви перестанете отримувати його повідомлення, а історію буде вилучено з цього пристрою.",
   "chat.channels.more_options": "Більше варіантів для {name}",
+  "chat.channels.row_hint":
+    "Торкніться двічі й утримуйте, щоб побачити більше варіантів",
   "chat.channels.teleported_tag": "{level}  ·  телепортовано",
 
   // ---- Chats: direct message list ----
@@ -236,9 +238,6 @@ export const strings: Strings = {
   "chat.dm.in_range": "у радіусі",
   "chat.dm.row_hint":
     "Торкніться двічі й утримуйте, щоб побачити більше варіантів",
-  "chat.channels.row_hint":
-    "Торкніться двічі й утримуйте, щоб побачити більше варіантів",
-  "chat.draft_preview": "Чернетка: {draft}",
   "chat.dm.none": "Немає прямих повідомлень",
   "chat.dm.none_desc":
     "Перейдіть на вкладку Mesh і торкніться піра, щоб почати зашифроване пряме повідомлення.",
@@ -246,8 +245,6 @@ export const strings: Strings = {
   "chat.group.info": "Відомості про групу",
   "chat.dm.pin": "Закріпити чат",
   "chat.dm.unpin": "Відкріпити чат",
-  "chat.pin_limit": "Можна закріпити не більше {max} чатів",
-  "chat.pin_limit_body": "Відкріпіть один, щоб звільнити місце.",
   "chat.dm.mute": "Вимкнути звук чату",
   "chat.dm.unmute": "Увімкнути звук чату",
   "chat.dm.clear_body":
@@ -270,6 +267,7 @@ export const strings: Strings = {
   "chat.more": "Ще",
   "chat.no_messages": "Повідомлень поки немає",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "Чернетка: {draft}",
   "chat.presence.nearby_none": "Нікого поблизу",
   "chat.presence.active_none": "Ніхто не активний",
   "chat.you": "Ви",
@@ -277,6 +275,8 @@ export const strings: Strings = {
   "chat.a11y.group": "Група {name}",
   "chat.a11y.muted": "звук вимкнено",
   "chat.a11y.pinned": "закріплено",
+  "chat.pin_limit": "Можна закріпити не більше {max} чатів",
+  "chat.pin_limit_body": "Відкріпіть один, щоб звільнити місце.",
 
   // ---- Chats: start something new ----
   "chat.new.title": "Почати щось нове",
@@ -517,7 +517,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "Перейти до найновішого повідомлення",
   "chat.thread.nostr_key": "Відкритий ключ Nostr",
   "chat.thread.in_range": "У радіусі",
-  "chat.voice.not_recorded": "Голосову нотатку не записано",
   "chat.thread.message": "Повідомлення",
   "chat.thread.message_placeholder": "Повідомлення…",
   "chat.thread.length_full": "Повідомлення заповнене",
@@ -614,9 +613,15 @@ export const strings: Strings = {
   "chat.info.sending": "Надсилаємо…",
   "chat.info.failed": "Не вдалося надіслати",
   "chat.info.courier": "Несе друг",
+  "chat.info.courier_desc": "Передано в mesh для доставлення в міру можливості",
   "chat.info.sent": "Надіслано",
   "chat.info.queued": "Чекає на надсилання",
+  "chat.info.queued_desc":
+    "Тримається на цьому телефоні, доки не з’явиться шлях до них",
   "chat.info.waiting": "Чекаємо…",
+  "chat.info.reclaimed": "Забрано",
+  "chat.info.reclaimed_desc":
+    "Ви забрали цей платіж назад у гаманець, тож доставлено його не буде",
   "chat.action.info": "Відомості про повідомлення",
   "chat.action.save_photos": "Зберегти у фото",
   "chat.action.save_copy": "Зберегти копію",
@@ -659,49 +664,6 @@ export const strings: Strings = {
   "chat.attach.live": "Почати ефір",
   "chat.attach.live_desc": "Транслюйте камеру людям поблизу",
   "chat.attach.title": "Прикріпити",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "Місцезнаходження надіслано",
-  "chat.location.received_summary": "Поділився своїм місцем",
-  "chat.location.title": "Місцезнаходження",
-  "chat.location.away": "{distance} на {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "Відкрити в Картах",
-  "chat.location.no_forward": "Місця не пересилаються",
-  "chat.location.no_forward_body":
-    "Місце надсилається одній людині. Поділіться натомість своїм, якщо хочете, щоб воно було в когось іншого.",
-  "chat.location.no_fix":
-    "Дозвольте місцезнаходження, щоб побачити, як це далеко",
-  "chat.location.send_title": "Надіслати ваше місцезнаходження",
-  "chat.location.send_body":
-    "{name} побачить одну точку: де ви зараз. Воно не оновлюється далі.",
-  "chat.location.send": "Надіслати місцезнаходження",
-  "chat.location.finding": "Шукаємо ваше місцезнаходження…",
-  "chat.location.no_location": "Не вдалося отримати ваше місцезнаходження",
-  "chat.location.no_location_body":
-    "Дозвольте доступ до місцезнаходження й переконайтеся, що служби місцезнаходження увімкнено, а тоді спробуйте ще раз.",
-  "chat.location.not_delivered": "Не вдалося надіслати ваше місцезнаходження",
-  "chat.location.not_delivered_body":
-    "Місце варто надсилати, лише поки воно свіже, тож у чергу на потім воно не стає. Спробуйте ще раз, коли до {name} можна буде дістатися.",
-  "chat.location.direction.n": "північ",
-  "chat.location.direction.ne": "північний схід",
-  "chat.location.direction.e": "схід",
-  "chat.location.direction.se": "південний схід",
-  "chat.location.direction.s": "південь",
-  "chat.location.direction.sw": "південний захід",
-  "chat.location.direction.w": "захід",
-  "chat.location.direction.nw": "північний захід",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "Дзвінок надіслано",
-  "chat.ring.received_summary": "Подзвонив вам",
-  "chat.ring.alert.title": "{sender} дзвонить вам",
-  "chat.ring.alert.body": "Перевірте свої повідомлення",
-  "chat.ring.alert.open": "Відкрити",
-  "chat.ring.alert.snooze": "Відкласти на 1 годину",
-  "chat.ring.sent_snoozed": "Дзвінок надіслано · відкладено",
-  "chat.ring.sent_too_soon": "Дзвінок надіслано · зарано",
-  "chat.ring.sent_not_allowed": "Дзвінок надіслано · не дозволено",
   "chat.attach.send_anyway": "Усе одно надіслати",
   "chat.attach.bitchat_unopenable": "Вони можуть не зуміти це відкрити",
   "chat.attach.bitchat_unopenable_body":
@@ -783,6 +745,49 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "Канал місцевості дістає людей через інтернет, а фото, файли та голосові нотатки йдуть через Bluetooth, тож вони ніколи б не дійшли.",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "Місцезнаходження надіслано",
+  "chat.location.received_summary": "Поділився своїм місцем",
+  "chat.location.title": "Місцезнаходження",
+  "chat.location.away": "{distance} на {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "Відкрити в Картах",
+  "chat.location.no_forward": "Місця не пересилаються",
+  "chat.location.no_forward_body":
+    "Місце надсилається одній людині. Поділіться натомість своїм, якщо хочете, щоб воно було в когось іншого.",
+  "chat.location.no_fix":
+    "Дозвольте місцезнаходження, щоб побачити, як це далеко",
+  "chat.location.send_title": "Надіслати ваше місцезнаходження",
+  "chat.location.send_body":
+    "{name} побачить одну точку: де ви зараз. Воно не оновлюється далі.",
+  "chat.location.send": "Надіслати місцезнаходження",
+  "chat.location.finding": "Шукаємо ваше місцезнаходження…",
+  "chat.location.no_location": "Не вдалося отримати ваше місцезнаходження",
+  "chat.location.no_location_body":
+    "Дозвольте доступ до місцезнаходження й переконайтеся, що служби місцезнаходження увімкнено, а тоді спробуйте ще раз.",
+  "chat.location.not_delivered": "Не вдалося надіслати ваше місцезнаходження",
+  "chat.location.not_delivered_body":
+    "Місце варто надсилати, лише поки воно свіже, тож у чергу на потім воно не стає. Спробуйте ще раз, коли до {name} можна буде дістатися.",
+  "chat.location.direction.n": "північ",
+  "chat.location.direction.ne": "північний схід",
+  "chat.location.direction.e": "схід",
+  "chat.location.direction.se": "південний схід",
+  "chat.location.direction.s": "південь",
+  "chat.location.direction.sw": "південний захід",
+  "chat.location.direction.w": "захід",
+  "chat.location.direction.nw": "північний захід",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "Дзвінок надіслано",
+  "chat.ring.received_summary": "Подзвонив вам",
+  "chat.ring.alert.title": "{sender} дзвонить вам",
+  "chat.ring.alert.body": "Перевірте свої повідомлення",
+  "chat.ring.alert.open": "Відкрити",
+  "chat.ring.alert.snooze": "Відкласти на 1 годину",
+  "chat.ring.sent_snoozed": "Дзвінок надіслано · відкладено",
+  "chat.ring.sent_too_soon": "Дзвінок надіслано · зарано",
+  "chat.ring.sent_not_allowed": "Дзвінок надіслано · не дозволено",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "Голосові нотатки тут недоступні",
   "chat.voice.hold_live": "Утримуйте, щоб говорити наживо",
@@ -796,6 +801,7 @@ export const strings: Strings = {
     "Досягнуто межі у дві хвилини, відпустіть, щоб надіслати",
   "chat.voice.limit_sent": "Досягнуто межі у дві хвилини, нотатку надіслано",
   "chat.voice.stop_send": "Зупинити запис і надіслати",
+  "chat.voice.not_recorded": "Голосову нотатку не записано",
   "chat.video_note.hold": "Утримуйте, щоб записати відеоповідомлення",
   "chat.video_note.a11y_toggle":
     "Двічі торкніться, щоб почати або зупинити запис.",
@@ -823,18 +829,6 @@ export const strings: Strings = {
   "chat.live_video.audience_room": "Дивитися можуть усі в радіусі Bluetooth.",
   "chat.live_video.audience_dm": "Дивитися може лише {name}.",
   "chat.live_video.nobody": "Зараз поруч немає нікого, хто міг би дивитися.",
-  "chat.live_video.quality_low": "Низька",
-  "chat.live_video.quality_medium": "Середня",
-  "chat.live_video.quality_high": "Висока",
-  "chat.live_video.quality_low_hint":
-    "Через Bluetooth досягає людей за кілька переходів",
-  "chat.live_video.quality_medium_hint":
-    "Чіткіша, для глядачів через Wi-Fi Aware або в тій самій мережі Wi-Fi",
-  "chat.live_video.quality_high_hint":
-    "Найчіткіша, для глядачів через Wi-Fi Aware або в тій самій мережі Wi-Fi",
-  "chat.live_video.quality_needs_wifi": "Потрібен Wi-Fi поблизу",
-  "chat.live_video.quality_bluetooth_note":
-    "Середній і Високій потрібен Wi-Fi поблизу",
   "chat.live_video.signal_good": "Встигає",
   "chat.live_video.signal_weak": "Відстає",
   "chat.live_video.signal_poor":
@@ -880,12 +874,6 @@ export const strings: Strings = {
     "Усе в цьому токені вже у вашому гаманці, тож нічого не додалося.",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc": "Передано в mesh для доставлення в міру можливості",
-  "chat.info.queued_desc":
-    "Тримається на цьому телефоні, доки не з’явиться шлях до них",
-  "chat.info.reclaimed": "Забрано",
-  "chat.info.reclaimed_desc":
-    "Ви забрали цей платіж назад у гаманець, тож доставлено його не буде",
   "chat.info.about": "Про це",
   "chat.info.group_desc":
     "Приватна група. Читати її можуть лише учасники, через Bluetooth або інтернет.",
@@ -1263,11 +1251,11 @@ export const strings: Strings = {
   "wallet.send.building": "Збираємо…",
   "wallet.send.build": "Зібрати токен",
   "wallet.send.inexact_body":
-    "Ваші монети не складуть офлайн рівно {amount} {unit}. Найменший токен, який ви можете зібрати, це {spend} {unit}, а офлайн решти не буває: додаткові {extra} {unit} дістануться одержувачу.\n\nОновлення в мінті, поки ви онлайн, розбило б ваші монети на номінали, які складаються рівно.",
+    "Ваші монети не складуть офлайн рівно {amount} {unit}. Найменший токен, який ви можете зібрати, це {spend} {unit}, а офлайн решти не буває: додаткові {extra} {unit} дістануться одержувачу.",
   "wallet.send.send_amount": "Надіслати {amount}",
   "wallet.send.sent_to": "{amount} {unit} надіслано: {name}",
   "wallet.send.sent_to_body":
-    "{route} Забрати назад можна в розділі Активність, доки ви не підтвердите, що вони це отримали, або доки мінт не скаже нам, що токен викуплено.",
+    "{route} Забрати назад можна в розділі Активність, доки ви не підтвердите, що вони це отримали, або доки мінт не повідомить, що токен викуплено.",
   "wallet.send.copy_token": "Копіювати токен",
   "wallet.send.share_token": "Поділитися токеном",
   "wallet.send.open_in_wallet": "Відкрити цей токен в іншому гаманці",
@@ -1598,7 +1586,7 @@ export const strings: Strings = {
     "Служба mesh не працює, тож передати токен ніяк. Нічого не списано.",
   "wallet.xfer.could_not_send": "Не вдалося надіслати",
   "wallet.xfer.inexact_body":
-    "Ваші монети не складуть офлайн рівно {amount} {unit}. Найменший токен, який ви можете зібрати, це {spend} {unit}, а додаткові {extra} {unit} дістануться їм без змоги повернути їх назад.\n\nОновлення в мінті, поки ви онлайн, розбиває ваші монети на номінали, які складаються рівно.",
+    "Ваші монети не складуть офлайн рівно {amount} {unit}. Найменший токен, який ви можете зібрати, це {spend} {unit}, а додаткові {extra} {unit} дістануться їм без змоги повернути їх назад.",
   "wallet.xfer.send_amount": "Надіслати {amount}",
   "wallet.xfer.mesh_offline": "Mesh офлайн",
 
@@ -1968,73 +1956,15 @@ export const strings: Strings = {
   "settings.section.network": "Мережа й релеї",
   "settings.section.network_desc":
     "Запасний інтернет, релеї Nostr, сумісність із bitchat",
+  "settings.section.storage": "Сховище й дані",
+  "settings.section.storage_desc": "Використання та кеш",
   "settings.section.permissions": "Дозволи",
   "settings.section.permissions_desc":
     "Bluetooth, місцезнаходження, сповіщення, камера, мікрофон",
-  "settings.section.storage": "Сховище й дані",
   "settings.section.diagnostics": "Діагностика",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "Транспорти",
-  "settings.group.internet": "Інтернет",
-  "settings.group.nearby": "Поблизу",
-  "settings.group.sync": "Синхронізація",
-  "settings.group.messages": "Повідомлення",
-  "settings.group.local": "Локально",
-  "settings.group.media": "Медіа",
-  "settings.group.reset": "Скидання",
-  "settings.group.always_on": "Завжди увімкнено",
-  "settings.group.notifications": "Сповіщення",
-  "settings.group.lock": "Блокування застосунку",
-  "settings.group.blocked": "Заблоковані",
-  "settings.group.theme": "Тема",
-  "settings.group.font": "Шрифт",
-  "settings.group.language": "Мова",
   "settings.section.diagnostics_desc": "Стан з’єднання та пристрої поблизу",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "Зв’язки Bluetooth",
-  "settings.diag.ble_links_desc":
-    "Пристрої, з якими цей телефон з’єднаний напряму",
-  "settings.diag.lan": "Локальна мережа",
-  "settings.diag.lan_desc": "Телефони в одній мережі Wi-Fi",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "Телефон до телефона без маршрутизатора",
-  "settings.diag.wifi_active": "Працює",
-  "settings.diag.wifi_unsupported": "Не підтримується на цьому пристрої",
-  "settings.diag.wifi_permission": "Заблоковано дозволом",
-  "settings.diag.wifi_unavailable": "Зараз недоступно",
-  "settings.diag.wifi_unpaired": "Нічого не з’єднано",
-  "settings.diag.wifi_unknown": "Чекаємо на радіо",
-  "settings.diag.relays": "Релеї Nostr",
-  "settings.diag.relays_desc":
-    "Використовуються для каналів місцевості та охоплення через інтернет",
-  "settings.diag.connected": "З’єднано",
-  "settings.diag.disconnected": "Не з’єднано",
-  "settings.diag.peer_direct": "Прямий зв’язок",
-  "settings.diag.peer_relayed": "Почуто через інший пристрій",
-  "settings.diag.peer_relay_direct": "Вузол-релей · Прямий зв’язок",
-  "settings.diag.peer_relay_relayed":
-    "Вузол-релей · Почуто через інший пристрій",
-  "settings.diag.rssi": "{dbm} дБм",
-  "settings.diag.no_rssi": "Немає показника сигналу",
-  "settings.diag.no_peers": "У радіусі нікого немає",
-  "settings.diag.gcs_size": "Розмір фільтра",
-  "settings.diag.gcs_size_desc":
-    "Найбільший фільтр синхронізації, випущений в ефір",
-  "settings.diag.fpr": "Частка хибних збігів",
-  "settings.diag.fpr_desc":
-    "Як часто фільтр стверджує, що має пакет, якого нам бракує",
-  "settings.diag.footnote":
-    "Тут нічого не можна змінити. Ці значення закріплені, щоб Airhop лишався сумісним із bitchat.",
-  "settings.diag.share": "Поділитися діагностикою",
-  "settings.diag.share_desc":
-    "Відомості про підключення та налаштування для звіту про помилку. Повідомлення, імена та ключі не включаються.",
-  "settings.diag.share_fallback":
-    "Не вдалося відкрити меню «Поділитися». Звіт скопійовано.",
-  "settings.section.storage_desc": "Використання та кеш",
   "settings.section.appearance": "Вигляд",
-  "settings.section.appearance_desc": "Тема, шрифт і мова",
+  "settings.section.appearance_desc": "Тема і мова",
   "settings.section.help": "Довідка та відгуки",
   "settings.section.help_desc":
     "Напишіть нам, повідомте про помилку або прочитайте поширені запитання",
@@ -2042,6 +1972,22 @@ export const strings: Strings = {
   "settings.section.support_desc": "Допоможіть розробці тривати",
   "settings.section.about": "Про застосунок",
   "settings.section.about_desc": "Версія, перелік змін і код",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "Повідомлення",
+  "settings.group.media": "Медіа",
+  "settings.group.reset": "Скидання",
+  "settings.group.always_on": "Завжди увімкнено",
+  "settings.group.lock": "Блокування застосунку",
+  "settings.group.notifications": "Сповіщення",
+  "settings.group.blocked": "Заблоковані",
+  "settings.group.internet": "Інтернет",
+  "settings.group.local": "Локально",
+  "settings.group.transports": "Транспорти",
+  "settings.group.nearby": "Поблизу",
+  "settings.group.sync": "Синхронізація",
+  "settings.group.theme": "Тема",
+  "settings.group.language": "Мова",
 
   // ---- Settings: general ----
   "settings.general.undo": "Скасування надсилання",
@@ -2246,7 +2192,7 @@ export const strings: Strings = {
     "Утримання мікрофона надсилає ваш голос усім у радіусі Bluetooth, поки ви говорите, а їхній голос лунає на вашому телефоні. Коли ви його відпустите, той самий звук також буде надіслано як голосову нотатку.",
   "settings.conn.live_voice_off_title": "Вимкнути живий голос?",
   "settings.conn.live_voice_off_body":
-    "Утримання мікрофона натомість записує голосову нотатку. Вона надсилається, коли ви відпускаєте, і ніхто її не чує, доки не відтворить.",
+    "Ви більше не зможете говорити наживо, а живий голос інших не відтворюватиметься. Він все одно надійде як голосова нотатка.",
   "settings.conn.live_video": "Прямий ефір",
   "settings.conn.live_video_desc":
     "Транслюйте камеру людям поблизу й дивіться їхні ефіри",
@@ -2262,7 +2208,7 @@ export const strings: Strings = {
     "Спрямовувати трафік Nostr через Tor задля додаткової приватності",
   "settings.conn.tor_on_title": "Спрямовувати трафік Nostr через Tor?",
   "settings.conn.tor_on_body":
-    "Релеї перестануть бачити вашу IP-адресу. З’єднання триває довше, а повідомлення надходять повільніше. На Bluetooth це не впливає.",
+    "Релеї Nostr перестануть бачити вашу IP-адресу. З’єднання триває довше, а повідомлення надходять повільніше. На Bluetooth це не впливає.",
   "settings.conn.tor_off_title": "Вимкнути маршрутизацію через Tor?",
   "settings.conn.tor_off_body":
     "Трафік Nostr повертається до вашого звичайного з’єднання, тож релеї знову бачать вашу IP-адресу. На Bluetooth це не впливає в жодному разі.",
@@ -2316,7 +2262,7 @@ export const strings: Strings = {
     "Ваші публічні повідомлення #bluetooth публікуватимуться у вашому районі через інтернет, тож люди поза радіусом Bluetooth зможуть їх читати. Ваш телефон також переноситиме повідомлення через міст для телефонів поблизу, використовуючи ваш трафік. Приватні повідомлення ніколи не передаються через міст, а «лише поблизу» тримає окреме повідомлення на місці.",
   "settings.conn.bridge_off_title": "Вимкнути міст mesh?",
   "settings.conn.bridge_off_body":
-    "Ваші публічні повідомлення #bluetooth знову лишаються в радіусі Bluetooth, а ваш телефон перестає переносити повідомлення через міст для інших. Повідомлення, які міст поблизу приносить через Bluetooth, і далі з’являтимуться тут.",
+    "Ваші публічні повідомлення #bluetooth знову лишаються в радіусі Bluetooth, а ваш телефон перестає переносити повідомлення через міст для інших.",
   "settings.conn.bridge_needs_location": "Мосту mesh потрібне місцезнаходження",
   "settings.conn.bridge_needs_location_desc":
     "Він визначає ваш район за координатами. Надайте дозвіл на місцезнаходження, щоб увімкнути міст.",
@@ -2327,6 +2273,23 @@ export const strings: Strings = {
     "Tor, міст і шлюз користуються інтернетом. Увімкніть Запасний інтернет у розділі Мережа, щоб ними скористатися.",
   "settings.conn.turn_on": "Увімкнути",
   "settings.conn.turn_off": "Вимкнути",
+
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "Трафік mesh",
+  "settings.storage.storage_usage": "Використання сховища",
+  "settings.storage.storage_usage_desc":
+    "Повідомлення, ecash та вкладення в кеші",
+  "settings.storage.session_usage":
+    "Цей сеанс · надіслано {sent}, отримано {received}",
+  "settings.storage.cache": "Кеш",
+  "settings.storage.cache_desc": "{size} вкладень",
+  "settings.storage.clear_cache": "Очистити кеш вкладень",
+  "settings.storage.clear": "Очистити",
+  "settings.storage.clear_title": "Очистити медіа з кешу?",
+  "settings.storage.clear_body":
+    "Фото, відео, голосові нотатки та файли вилучаються з цього пристрою, як надіслані, так і отримані. Завантажити їх знову не вийде: їхні бульбашки про це скажуть, і ви зможете попросити відправника надіслати ще раз. Повідомлення та гаманець лишаються недоторканими.",
+  "settings.storage.cleared": "Кеш очищено",
+  "settings.storage.freed": "Звільнено {size}.",
 
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "Bluetooth",
@@ -2352,31 +2315,53 @@ export const strings: Strings = {
     "Відкрити системні налаштування, щоб змінити цей дозвіл",
   "settings.permissions.system": "Система",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "Трафік mesh",
-  "settings.storage.storage_usage": "Використання сховища",
-  "settings.storage.storage_usage_desc":
-    "Повідомлення, ecash та вкладення в кеші",
-  "settings.storage.session_usage":
-    "Цей сеанс · надіслано {sent}, отримано {received}",
-  "settings.storage.cache": "Кеш",
-  "settings.storage.cache_desc": "{size} вкладень",
-  "settings.storage.clear_cache": "Очистити кеш вкладень",
-  "settings.storage.clear": "Очистити",
-  "settings.storage.clear_title": "Очистити медіа з кешу?",
-  "settings.storage.clear_body":
-    "Фото, відео, голосові нотатки та файли вилучаються з цього пристрою, як надіслані, так і отримані. Завантажити їх знову не вийде: їхні бульбашки про це скажуть, і ви зможете попросити відправника надіслати ще раз. Повідомлення та гаманець лишаються недоторканими.",
-  "settings.storage.cleared": "Кеш очищено",
-  "settings.storage.freed": "Звільнено {size}.",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "Зв’язки Bluetooth",
+  "settings.diag.ble_links_desc":
+    "Пристрої, з якими цей телефон з’єднаний напряму",
+  "settings.diag.lan": "Локальна мережа",
+  "settings.diag.lan_desc": "Телефони в одній мережі Wi-Fi",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "Телефон до телефона без маршрутизатора",
+  "settings.diag.wifi_active": "Працює",
+  "settings.diag.wifi_unsupported": "Не підтримується на цьому пристрої",
+  "settings.diag.wifi_permission": "Заблоковано дозволом",
+  "settings.diag.wifi_unavailable": "Зараз недоступно",
+  "settings.diag.wifi_unpaired": "Нічого не з’єднано",
+  "settings.diag.wifi_unknown": "Чекаємо на радіо",
+  "settings.diag.relays": "Релеї Nostr",
+  "settings.diag.relays_desc":
+    "Використовуються для каналів місцевості та охоплення через інтернет",
+  "settings.diag.connected": "З’єднано",
+  "settings.diag.disconnected": "Не з’єднано",
+  "settings.diag.peer_direct": "Прямий зв’язок",
+  "settings.diag.peer_relayed": "Почуто через інший пристрій",
+  "settings.diag.peer_relay_direct": "Вузол-релей · Прямий зв’язок",
+  "settings.diag.peer_relay_relayed":
+    "Вузол-релей · Почуто через інший пристрій",
+  "settings.diag.rssi": "{dbm} дБм",
+  "settings.diag.no_rssi": "Немає показника сигналу",
+  "settings.diag.no_peers": "У радіусі нікого немає",
+  "settings.diag.gcs_size": "Розмір фільтра",
+  "settings.diag.gcs_size_desc":
+    "Найбільший фільтр синхронізації, випущений в ефір",
+  "settings.diag.fpr": "Частка хибних збігів",
+  "settings.diag.fpr_desc":
+    "Як часто фільтр стверджує, що має пакет, якого нам бракує",
+  "settings.diag.footnote":
+    "Тут нічого не можна змінити. Ці значення закріплені, щоб Airhop лишався сумісним із bitchat.",
+  "settings.diag.share": "Поділитися діагностикою",
+  "settings.diag.share_desc":
+    "Відомості про підключення та налаштування для звіту про помилку. Повідомлення, імена та ключі не включаються.",
+  "settings.diag.share_fallback":
+    "Не вдалося відкрити меню «Поділитися». Звіт скопійовано.",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "Установити вигляд на {value}",
-  "settings.font.set_a11y": "Установити моноширинний шрифт на {value}",
-  "settings.font.system": "Системний",
-  "settings.font.system_desc":
-    "Використовує типовий моноширинний шрифт вашого пристрою",
-  "settings.font.jetbrains": "JetBrains Mono",
-  "settings.font.jetbrains_desc": "Сучасний і легкий для читання",
+  "settings.theme.light": "Світла",
+  "settings.theme.light_desc": "Завжди використовувати світлу палітру",
+  "settings.theme.dark": "Темна",
+  "settings.theme.dark_desc": "Завжди використовувати темну палітру",
   "settings.language.en": "Англійська",
   "settings.language.am": "Амхарська",
   "settings.language.ar": "Арабська",
@@ -2425,10 +2410,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "Відкрийте Airhop знову, щоб завершити",
   "settings.language.rtl_body":
     "Перехід на {value} змінює напрям читання, а Airhop може змінити напрям лише під час запуску. Закрийте його й відкрийте знову, щоб завершити перехід. Нічого не втрачається, і ваш mesh лишається з’єднаним, доки ви цього не зробите.",
-  "settings.theme.light": "Світла",
-  "settings.theme.light_desc": "Завжди використовувати світлу палітру",
-  "settings.theme.dark": "Темна",
-  "settings.theme.dark_desc": "Завжди використовувати темну палітру",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "Онлайн",
@@ -2581,28 +2562,11 @@ export const strings: Strings = {
   "settings.about.licenses_desc": "Сторонні пакунки з відкритим кодом",
   "settings.about.licenses_a11y": "Переглянути сторонні ліцензії",
   "settings.version.codename": "Кодова назва",
-  "settings.version.checking": "Перевіряємо",
   "settings.version.check": "Перевірити оновлення",
-  "settings.version.checking_title": "Перевіряємо оновлення",
-  "settings.version.up_to_date": "У вас найновіша версія.",
-  "settings.version.release_notes": "Переглянути нотатки випуску",
   "settings.version.credit": "Зроблено з {heart}, автор {author}",
   "settings.version.heart_a11y": "любов’ю",
   "settings.version.number": "Версія {version}",
-  "settings.version.update_to": "Оновити до {version}",
-  "settings.version.update_to_a11y": "Оновити до версії {version}",
   "settings.version.released_under": "Випущено за {license}",
-  "settings.version.notes_a11y": "Переглянути нотатки випуску версії {version}",
-  "settings.version.tor_paused":
-    "Перевірку оновлень призупинено, поки Tor увімкнено, щоб вона не розкрила вашу IP-адресу. Загляньте на сторінку випусків у браузері.",
-  "settings.version.internet_off":
-    "Оновлення призупинено, поки інтернет вимкнено. Увімкніть {setting} у Налаштуваннях.",
-  "settings.version.check_failed":
-    "Не вдалося перевірити оновлення. Перевірте з’єднання та спробуйте ще раз.",
-  "settings.version.downloading": "Завантаження {percent}%",
-  "settings.version.install": "Встановити",
-  "settings.version.download_failed":
-    "Не вдалося завантажити. Перевірте з’єднання та повторіть спробу.",
 
   // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.too_large": "{kind} має {size}, це понад межу в {cap}.",
@@ -2694,6 +2658,20 @@ export const plurals: Plurals = {
     other: "{count} дня тому",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    one: "{label}, {count} непрочитане",
+    few: "{label}, {count} непрочитані",
+    many: "{label}, {count} непрочитаних",
+    other: "{label}, {count} непрочитаного",
+  },
+  "a11y.new_count": {
+    one: "{label}, {count} нове",
+    few: "{label}, {count} нові",
+    many: "{label}, {count} нових",
+    other: "{label}, {count} нового",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     one: "Показати ще {count}",
@@ -2709,75 +2687,46 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    one: "{label}, {count} непрочитане",
-    few: "{label}, {count} непрочитані",
-    many: "{label}, {count} непрочитаних",
-    other: "{label}, {count} непрочитаного",
-  },
-  "a11y.new_count": {
-    one: "{label}, {count} нове",
-    few: "{label}, {count} нові",
-    many: "{label}, {count} нових",
-    other: "{label}, {count} нового",
-  },
   "chat.a11y.unread": {
     one: "{count} непрочитане",
     few: "{count} непрочитані",
     many: "{count} непрочитаних",
     other: "{count} непрочитаного",
   },
-  "chat.thread.length_left": {
-    one: "залишилося {count}",
-    few: "залишилося {count}",
-    many: "залишилося {count}",
-    other: "залишилося {count}",
+  "chat.presence.active": {
+    one: "{count} активний",
+    few: "{count} активні",
+    many: "{count} активних",
+    other: "{count} активного",
   },
-  "settings.general.retention_days": {
-    one: "{count} день",
-    few: "{count} дні",
-    many: "{count} днів",
-    other: "{count} дня",
+  "chat.presence.nearby": {
+    one: "{count} поблизу",
+    few: "{count} поблизу",
+    many: "{count} поблизу",
+    other: "{count} поблизу",
   },
-  "chat.info.group_reach": {
-    one: "{reachable} з {count} учасника доступно",
-    few: "{reachable} з {count} учасників доступно",
-    many: "{reachable} з {count} учасників доступно",
-    other: "{reachable} з {count} учасника доступно",
+  "chat.presence.members": {
+    one: "{count} учасник",
+    few: "{count} учасники",
+    many: "{count} учасників",
+    other: "{count} учасника",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     one: "Приватна група  ·  {count} учасник",
     few: "Приватна група  ·  {count} учасники",
     many: "Приватна група  ·  {count} учасників",
     other: "Приватна група  ·  {count} учасника",
   },
-  "chat.select.count": {
-    one: "{count} вибрано",
-    few: "{count} вибрано",
-    many: "{count} вибрано",
-    other: "{count} вибрано",
-  },
-  "chat.select.forward": {
-    one: "Переслати {count} повідомлення",
-    few: "Переслати {count} повідомлення",
-    many: "Переслати {count} повідомлень",
-    other: "Переслати {count} повідомлення",
-  },
-  "chat.forward.too_many_public": {
-    one: "Публічна кімната показує лише {count} повідомлення поспіль від однієї людини, тож решта загубиться. Пересилайте менше за раз.",
-    few: "Публічна кімната показує лише {count} повідомлення поспіль від однієї людини, тож решта загубиться. Пересилайте менше за раз.",
-    many: "Публічна кімната показує лише {count} повідомлень поспіль від однієї людини, тож решта загубиться. Пересилайте менше за раз.",
-    other:
-      "Публічна кімната показує лише {count} повідомлення поспіль від однієї людини, тож решта загубиться. Пересилайте менше за раз.",
-  },
-  "chat.voice.live_speaking_count": {
-    one: "{count} говорить",
-    few: "{count} говорять",
-    many: "{count} говорять",
-    other: "{count} говорить",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    one: "залишилося {count}",
+    few: "залишилося {count}",
+    many: "залишилося {count}",
+    other: "залишилося {count}",
+  },
   "chat.thread.queued_more": {
     one: "Ще {count} чекає на надсилання",
     few: "Ще {count} чекають на надсилання",
@@ -2814,12 +2763,44 @@ export const plurals: Plurals = {
     many: "{count} нових термінових оголошень · відкрити Оголошення",
     other: "{count} нового термінового оголошення · відкрити Оголошення",
   },
+  "chat.select.count": {
+    one: "{count} вибрано",
+    few: "{count} вибрано",
+    many: "{count} вибрано",
+    other: "{count} вибрано",
+  },
+  "chat.select.forward": {
+    one: "Переслати {count} повідомлення",
+    few: "Переслати {count} повідомлення",
+    many: "Переслати {count} повідомлень",
+    other: "Переслати {count} повідомлення",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    one: "{reachable} з {count} учасника доступно",
+    few: "{reachable} з {count} учасників доступно",
+    many: "{reachable} з {count} учасників доступно",
+    other: "{reachable} з {count} учасника доступно",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    one: "{count} говорить",
+    few: "{count} говорять",
+    many: "{count} говорять",
+    other: "{count} говорить",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     one: "Додати {count}",
     few: "Додати {count}",
     many: "Додати {count}",
     other: "Додати {count}",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     one: "зникне через {count} годину",
     few: "зникне через {count} години",
@@ -2848,44 +2829,46 @@ export const plurals: Plurals = {
     other: "Очистити всі {count} сповіщення",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    one: "Публічна кімната показує лише {count} повідомлення поспіль від однієї людини, тож решта загубиться. Пересилайте менше за раз.",
+    few: "Публічна кімната показує лише {count} повідомлення поспіль від однієї людини, тож решта загубиться. Пересилайте менше за раз.",
+    many: "Публічна кімната показує лише {count} повідомлень поспіль від однієї людини, тож решта загубиться. Пересилайте менше за раз.",
+    other:
+      "Публічна кімната показує лише {count} повідомлення поспіль від однієї людини, тож решта загубиться. Пересилайте менше за раз.",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    one: "Міст mesh увімкнено · {count} особа по той бік мосту",
+    few: "Міст mesh увімкнено · {count} особи по той бік мосту",
+    many: "Міст mesh увімкнено · {count} осіб по той бік мосту",
+    other: "Міст mesh увімкнено · {count} особи по той бік мосту",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     one: "{count} пір у радіусі",
     few: "{count} піри у радіусі",
     many: "{count} пірів у радіусі",
     other: "{count} піра у радіусі",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     one: "{count} стрибок звідси",
     few: "{count} стрибки звідси",
     many: "{count} стрибків звідси",
     other: "{count} стрибка звідси",
   },
-  "chat.presence.active": {
-    one: "{count} активний",
-    few: "{count} активні",
-    many: "{count} активних",
-    other: "{count} активного",
-  },
-  "chat.presence.nearby": {
-    one: "{count} поблизу",
-    few: "{count} поблизу",
-    many: "{count} поблизу",
-    other: "{count} поблизу",
-  },
-  "chat.presence.members": {
-    one: "{count} учасник",
-    few: "{count} учасники",
-    many: "{count} учасників",
-    other: "{count} учасника",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    one: "Міст mesh увімкнено · {count} особа по той бік мосту",
-    few: "Міст mesh увімкнено · {count} особи по той бік мосту",
-    many: "Міст mesh увімкнено · {count} осіб по той бік мосту",
-    other: "Міст mesh увімкнено · {count} особи по той бік мосту",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    one: "Комісії востаннє перевіряли {count} день тому. Якщо цей мінт відтоді їх підвищив, надсилання може коштувати трохи більше.",
+    few: "Комісії востаннє перевіряли {count} дні тому. Якщо цей мінт відтоді їх підвищив, надсилання може коштувати трохи більше.",
+    many: "Комісії востаннє перевіряли {count} днів тому. Якщо цей мінт відтоді їх підвищив, надсилання може коштувати трохи більше.",
+    other:
+      "Комісії востаннє перевіряли {count} дня тому. Якщо цей мінт відтоді їх підвищив, надсилання може коштувати трохи більше.",
   },
 
   // ---- Wallet: mints ----
@@ -2894,6 +2877,12 @@ export const plurals: Plurals = {
     few: "Баланс розкидано по {count} мінтах. Перенесіть його в один.",
     many: "Баланс розкидано по {count} мінтах. Перенесіть його в один.",
     other: "Баланс розкидано по {count} мінтах. Перенесіть його в один.",
+  },
+  "wallet.mint.unconfirmed_count": {
+    one: "{count} непідтверджений",
+    few: "{count} непідтверджені",
+    many: "{count} непідтверджених",
+    other: "{count} непідтвердженого",
   },
   "wallet.mint.remove_pending": {
     one: "{count} платіж у {mint} ще не завершився. Вилучивши мінт, ви відмовитеся від нього разом з усім, що він ще міг би повернути.",
@@ -2935,6 +2924,12 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    one: "{count} монету вже було витрачено та вилучено.",
+    few: "{count} монети вже було витрачено та вилучено.",
+    many: "{count} монет уже було витрачено та вилучено.",
+    other: "{count} монети вже було витрачено та вилучено.",
+  },
   "wallet.activity.show_more": {
     one: "Показати ще {count}",
     few: "Показати ще {count}",
@@ -2947,39 +2942,22 @@ export const plurals: Plurals = {
     many: "Показати ще {count} платежів",
     other: "Показати ще {count} платежу",
   },
-  "wallet.mint.unconfirmed_count": {
-    one: "{count} непідтверджений",
-    few: "{count} непідтверджені",
-    many: "{count} непідтверджених",
-    other: "{count} непідтвердженого",
-  },
-  "wallet.send.stale_fee_note": {
-    one: "Комісії востаннє перевіряли {count} день тому. Якщо цей мінт відтоді їх підвищив, надсилання може коштувати трохи більше.",
-    few: "Комісії востаннє перевіряли {count} дні тому. Якщо цей мінт відтоді їх підвищив, надсилання може коштувати трохи більше.",
-    many: "Комісії востаннє перевіряли {count} днів тому. Якщо цей мінт відтоді їх підвищив, надсилання може коштувати трохи більше.",
-    other:
-      "Комісії востаннє перевіряли {count} дня тому. Якщо цей мінт відтоді їх підвищив, надсилання може коштувати трохи більше.",
-  },
-  "wallet.spent_removed_detail": {
-    one: "{count} монету вже було витрачено та вилучено.",
-    few: "{count} монети вже було витрачено та вилучено.",
-    many: "{count} монет уже було витрачено та вилучено.",
-    other: "{count} монети вже було витрачено та вилучено.",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    one: "Відкрито {count} радіозв’язок",
-    few: "Відкрито {count} радіозв’язки",
-    many: "Відкрито {count} радіозв’язків",
-    other: "Відкрито {count} радіозв’язку",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     one: "{count} секунда",
     few: "{count} секунди",
     many: "{count} секунд",
     other: "{count} секунди",
   },
+  "settings.general.retention_days": {
+    one: "{count} день",
+    few: "{count} дні",
+    many: "{count} днів",
+    other: "{count} дня",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     one: "Додано {count} із {max}",
     few: "Додано {count} із {max}",
@@ -2993,7 +2971,15 @@ export const plurals: Plurals = {
     other: "Ви можете додати {count} релея. Вилучіть один, щоб додати інший.",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    one: "Відкрито {count} радіозв’язок",
+    few: "Відкрито {count} радіозв’язки",
+    many: "Відкрито {count} радіозв’язків",
+    other: "Відкрито {count} радіозв’язку",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     one: "{count} передача",
     few: "{count} передачі",

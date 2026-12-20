@@ -8,7 +8,7 @@
 //   AirhopWiFi.packetReceived      { linkID, dataBase64 }
 //   AirhopWiFi.linkConnected       { linkID }
 //   AirhopWiFi.linkDisconnected    { linkID }
-//   AirhopWiFi.availabilityChanged { available }
+//   AirhopWiFi.availabilityChanged { available, reason }
 //
 // Three framework facts shape this file:
 //
@@ -181,7 +181,7 @@ private const val MAX_PENDING_HELLO = 4
 private const val ACCEPT_RETRY_MS = 1_000L
 
 // A publish/subscribe pair can go quiet under the framework with no callback
-// saying so. Reopening them is what a WiFi toggle does, and a data path
+// saying so. Reopening them is what a Wi-Fi toggle does, and a data path
 // outlives the discovery session it was negotiated on, so links are kept.
 private const val DISCOVERY_IDLE_REFRESH_MS = 3 * 60_000L
 private const val STUCK_PEER_MS = 2 * 60_000L
@@ -606,7 +606,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
     private fun registerAwareReceiver() {
         if (awareReceiverRegistered) return
         try {
-            // A protected system broadcast; NOT_EXPORTED is required from API 34.
+            // Only the system sends this broadcast, so nothing else needs to reach it.
             ContextCompat.registerReceiver(
                 reactContext,
                 awareStateReceiver,
@@ -830,7 +830,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
 
     // The framework ends discovery sessions under a healthy attach on some
     // devices when Bluetooth is toggled (the radios share a chip), and on every
-    // device a moment before the state broadcast that says WiFi went off.
+    // device a moment before the state broadcast that says Wi-Fi went off.
     private fun onDiscoverySessionTerminated(which: String, generation: Int) {
         if (generation != discoveryGeneration.get()) return
         logW("Wi-Fi Aware $which session terminated by the framework")

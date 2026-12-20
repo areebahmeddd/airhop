@@ -1,4 +1,4 @@
-// Byte-parity tests for PKCS#7 padding, matching bitchat.
+// Byte-parity tests for PKCS#7 padding.
 import {
   optimalBlockSize,
   pad,

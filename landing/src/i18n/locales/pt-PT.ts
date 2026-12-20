@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Rodapé",
   "footer.tagline": "Comunicação mesh privada",
-  "footer.credit": "© Feito com {heart} por {author}",
   "footer.group.download": "Transferir",
   "footer.group.resources": "Recursos",
   "footer.group.social": "Redes",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Termos de serviço",
   "footer.link.privacy": "Política de privacidade",
   "footer.link.license": "Licença do projeto",
+  "footer.credit": "© Feito com {heart} por {author}",
 
-  "settings.theme.group": "Tema de cores",
-  "settings.theme.light": "Tema claro",
-  "settings.theme.dark": "Tema escuro",
   "settings.language.label": "Idioma",
   "settings.language.suggestion": "Ver esta página em português (Portugal)",
   "settings.language.dismiss": "Fechar",
+  "settings.theme.group": "Tema de cores",
+  "settings.theme.light": "Tema claro",
+  "settings.theme.dark": "Tema escuro",
 
   "home.hero.release": "Versão mais recente",
   "home.hero.title": "Mensagens que funcionam sem Internet.",
@@ -49,15 +49,18 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "sem contas",
   "home.hero.body.no_tracking": "sem rastreamento",
   "home.hero.download": "Transferir a aplicação",
-  "home.hero.badges": "Licença MIT · Livre e de código aberto · Funciona com o bitchat",
   "home.hero.group.mobile": "Telemóvel",
   "home.hero.group.other": "Outros",
   "home.hero.option.zapstore": "Assinado no Nostr",
   "home.hero.option.apk": "Transferência direta",
   "home.hero.option.soon": "Em breve",
+  "home.hero.option.relay": "Nó repetidor",
+  "home.hero.badges":
+    "Licença MIT · Livre e de código aberto · Funciona com o bitchat",
 
   "home.about.eyebrow": "O que é o Airhop",
-  "home.about.title": "A maioria das aplicações depende de um servidor central.",
+  "home.about.title":
+    "A maioria das aplicações depende de um servidor central.",
   "home.about.sub":
     "Um servidor pode ser vigiado, desligado ou bloqueado. O Airhop não tem nenhum, por isso não há empresa a pressionar nem serviço a fechar.",
   "home.about.card": "Visão técnica",
@@ -68,10 +71,11 @@ const strings: Strings = {
   "home.about.body.identity":
     "A sua identidade é um par de chaves {ed25519} gerado no seu dispositivo e guardado no {ios_keychain} ou no {android_keystore}. Não há contas, nem registos, nem nada que toque num servidor, ou seja, ao eliminar a aplicação não fica nada que ligue de volta a si.",
   "home.about.body.crypto":
-    "Cada sessão usa o protocolo {noise} para um handshake autenticado. As mensagens diretas em direto usam o algoritmo {ratchet}, ou seja, uma chave divulgada mais tarde não abre as mensagens já enviadas. A limpeza de pânico destrói todas as chaves e mensagens em segundos.",
+    "Cada sessão usa o protocolo {noise} para um handshake autenticado. As mensagens diretas em direto usam o algoritmo {ratchet}, ou seja, uma chave divulgada mais tarde não abre as mensagens já enviadas. A limpeza de pânico destrói todas as chaves e mensagens em menos de um segundo.",
   "home.about.body.internet":
     "Quando você e um contacto estão fora do alcance do Bluetooth, os relays do {nostr} servem de ponte pela Internet, usando mensagens diretas embrulhadas no formato {nip17}, por isso a rede mesh estende-se globalmente sempre que os dois estiverem online. O suporte a {tor} está disponível no iOS e no Android, via {arti}, com bridges {obfs4}, {snowflake} e {webtunnel} para redes que bloqueiam o Tor.",
-  "home.about.optional.title": "O Airhop tem funcionalidades opcionais que pode ativar:",
+  "home.about.optional.title":
+    "O Airhop tem funcionalidades opcionais que pode ativar:",
   "home.about.optional.payments.label": "Pagamentos offline:",
   "home.about.optional.payments.body":
     "Envie e receba pagamentos pela rede mesh usando o protocolo {cashu} {ecash}.",
@@ -89,7 +93,8 @@ const strings: Strings = {
   "home.situations.offgrid.line":
     "Dois dias de caminhada. A última barra de sinal desapareceu ontem.",
   "home.situations.protest.label": "Manifestação",
-  "home.situations.protest.line": "Um código QR num panfleto abre um canal cifrado para a marcha.",
+  "home.situations.protest.line":
+    "Um código QR num panfleto abre um canal cifrado para a marcha.",
   "home.situations.festival.label": "Festival",
   "home.situations.festival.line":
     "Sem rede no local. As mensagens saltam pelos telemóveis de desconhecidos.",
@@ -120,7 +125,7 @@ const strings: Strings = {
     "O ecrã da carteira da aplicação Airhop, mostrando um saldo em ecash que pode ser enviado por Bluetooth.",
   "home.showcase.identity.title": "Identidade",
   "home.showcase.identity.caption":
-    "Sem registo, sem número de telefone, sem email. Só uma chave que nunca sai deste telemóvel.",
+    "Sem registo, sem número de telefone, sem email. Só uma chave que existe apenas no seu telemóvel.",
   "home.showcase.identity.alt":
     "O ecrã de perfil da aplicação Airhop, mostrando uma identidade gerada no dispositivo, sem conta.",
 
@@ -161,24 +166,27 @@ const strings: Strings = {
   "home.features.messaging.dms.name": "Mensagens diretas privadas",
   "home.features.messaging.dms.line":
     "Cifradas de ponta a ponta, com confirmação de entrega e de leitura.",
-  "home.features.messaging.location.name": "Canais por localização",
-  "home.features.messaging.location.line":
-    "Salas ligadas a um lugar, de um quarteirão a uma região.",
   "home.features.messaging.groups.name": "Canais e grupos privados",
   "home.features.messaging.groups.line":
     "Links de convite para uma sala, ou uma lista assinada de até 64.",
+  "home.features.messaging.location.name": "Canais por localização",
+  "home.features.messaging.location.line":
+    "Salas ligadas a um lugar, de um quarteirão a uma região.",
   "home.features.messaging.board.name": "Quadro de avisos",
-  "home.features.messaging.board.line": "Avisos fixados numa área por até sete dias.",
+  "home.features.messaging.board.line":
+    "Avisos fixados numa área por até sete dias.",
+  "home.features.messaging.files.name": "Fotos, vídeo e ficheiros",
+  "home.features.messaging.files.line":
+    "Qualquer formato, até 1 MiB, sem precisar de rede.",
+  "home.features.messaging.notes.name": "Notas de voz",
+  "home.features.messaging.notes.line":
+    "Áudio gravado, mais rápido do que escrever indicações.",
   "home.features.messaging.voice.name": "Voz e vídeo ao vivo",
   "home.features.messaging.voice.line":
     "Prima o microfone para falar, ou transmita em direto pela câmara, para quem estiver ao alcance.",
   "home.features.messaging.ring.name": "Tocar",
   "home.features.messaging.ring.line":
     "Faça tocar o telemóvel de um contacto próximo para ele ver as mensagens.",
-  "home.features.messaging.notes.name": "Notas de voz",
-  "home.features.messaging.notes.line": "Áudio gravado, mais rápido do que escrever indicações.",
-  "home.features.messaging.files.name": "Fotos, vídeo e ficheiros",
-  "home.features.messaging.files.line": "Qualquer formato, até 1 MiB, sem precisar de rede.",
   "home.features.messaging.forward.name": "Armazenar e encaminhar",
   "home.features.messaging.forward.line":
     "Selada e transportada por um telemóvel próximo até chegar ao destino.",
@@ -189,32 +197,38 @@ const strings: Strings = {
   "home.features.identity.keys.line":
     "Criada neste telemóvel, guardada no porta-chaves do sistema.",
   "home.features.identity.names.name": "Nomes legíveis",
-  "home.features.identity.names.line": "Derivados da sua chave, nunca escolhidos nem registados.",
+  "home.features.identity.names.line":
+    "Derivados da sua chave, nunca escolhidos nem registados.",
   "home.features.identity.qr.name": "Contatos por código QR",
-  "home.features.identity.qr.line": "Uma leitura transporta as chaves, não só o nome.",
+  "home.features.identity.qr.line":
+    "Uma leitura transporta as chaves, não só o nome.",
   "home.features.identity.forward.name": "Sigilo futuro",
-  "home.features.identity.forward.line": "Uma chave divulgada não abre mensagens antigas.",
+  "home.features.identity.forward.line":
+    "Uma chave divulgada não abre mensagens antigas.",
   "home.features.identity.move.name": "Mudança de telemóvel",
   "home.features.identity.move.line":
     "Conversas e carteira vão junto, e o telemóvel antigo apaga-se.",
   "home.features.identity.panic.name": "Limpeza de pânico",
-  "home.features.identity.panic.line": "Todas as chaves e mensagens destruídas em segundos.",
+  "home.features.identity.panic.line":
+    "Todas as chaves e mensagens destruídas em menos de um segundo.",
 
   "home.features.networking.title": "Rede",
   "home.features.networking.summary": "Os telemóveis são a rede.",
   "home.features.networking.mesh.name": "Rede mesh Bluetooth",
   "home.features.networking.mesh.line":
     "Sem Internet, sem router, em telemóveis que as pessoas já têm.",
-  "home.features.networking.lan.name": "Rede local",
-  "home.features.networking.lan.line": "Wi-Fi partilhado ou um hotspot, iPhone e Android juntos.",
   "home.features.networking.hops.name": "Retransmissão em vários saltos",
-  "home.features.networking.hops.line": "Cada telemóvel passa as mensagens, até sete saltos.",
-  "home.features.networking.bridge.name": "Ponte mesh",
-  "home.features.networking.bridge.line":
-    "Liga a sua conversa pública a um grupo fora de alcance através da internet.",
+  "home.features.networking.hops.line":
+    "Cada telemóvel passa as mensagens, até sete saltos.",
   "home.features.networking.wifi.name": "Atalho por Wi-Fi",
   "home.features.networking.wifi.line":
     "Transferências mais rápidas entre dois Androids ou dois iPhones.",
+  "home.features.networking.lan.name": "Rede local",
+  "home.features.networking.lan.line":
+    "Wi-Fi partilhado ou um hotspot, iPhone e Android juntos.",
+  "home.features.networking.bridge.name": "Ponte mesh",
+  "home.features.networking.bridge.line":
+    "Liga a sua conversa pública a um grupo fora de alcance através da internet.",
   "home.features.networking.bitchat.name": "Compatível com bitchat",
   "home.features.networking.bitchat.line":
     "As duas aplicações entram na mesma rede mesh sem configuração.",
@@ -235,11 +249,14 @@ const strings: Strings = {
     "Encaminhado nas duas plataformas, por isso os relays nunca veem o seu IP.",
 
   "home.features.optional.title": "Opcional",
-  "home.features.optional.summary": "Desligado por omissão. Ligado quando quiser.",
+  "home.features.optional.summary":
+    "Desligado por omissão. Ligado quando quiser.",
   "home.features.optional.cashu.name": "Ecash com Cashu",
-  "home.features.optional.cashu.line": "Pague a quem está ao seu lado sem nenhum telemóvel online.",
+  "home.features.optional.cashu.line":
+    "Pague a quem está ao seu lado sem nenhum telemóvel online.",
   "home.features.optional.lightning.name": "Lightning",
-  "home.features.optional.lightning.line": "Carregue ou levante em bitcoin pela rede Lightning.",
+  "home.features.optional.lightning.line":
+    "Carregue ou levante em bitcoin pela rede Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
     "Pague a um contacto do Nostr, bloqueado na chave dele para que só ele possa gastar.",
@@ -259,8 +276,10 @@ const strings: Strings = {
   "home.compare.col.open_source": "Código aberto",
   "home.compare.mark.yes": "Sim",
   "home.compare.mark.no": "Não",
-  "home.compare.mark.partial": "Parcial, os clientes são de código aberto, os servidores não",
-  "home.compare.mark.partial_hint": "Os clientes são de código aberto, os servidores não",
+  "home.compare.mark.partial":
+    "Parcial, os clientes são de código aberto, os servidores não",
+  "home.compare.mark.partial_hint":
+    "Os clientes são de código aberto, os servidores não",
   "home.compare.transport.servers": "Servidores centralizados",
   "home.compare.transport.onion": "Encaminhamento onion (nós de serviço)",
   "home.compare.transport.nostr": "Relays Nostr",
@@ -290,7 +309,8 @@ const strings: Strings = {
   "home.explore.roadmap.desc":
     "Metas por versão, da v0.5.0 à v2.0.0, incluindo a auditoria planejada.",
   "home.explore.vision.title": "Visão",
-  "home.explore.vision.desc": "Por que o Airhop existe e os princípios que não mudam sob pressão.",
+  "home.explore.vision.desc":
+    "Por que o Airhop existe e os princípios que não mudam sob pressão.",
   "home.explore.brand.title": "Kit de marca",
   "home.explore.brand.desc":
     "O pássaro de píxeis, os tokens de cor e tipografia, materiais de imprensa e textos padrão.",
@@ -363,7 +383,8 @@ const strings: Strings = {
   "seo.privacy.breadcrumb": "Política de privacidade",
 
   "seo.terms.title": "Termos de serviço — Airhop",
-  "seo.terms.description": "Termos que regem o uso da aplicação e do site do Airhop.",
+  "seo.terms.description":
+    "Termos que regem o uso da aplicação e do site do Airhop.",
   "seo.terms.breadcrumb": "Termos de serviço",
 
   "seo.notfound.title": "Página não encontrada — Airhop",

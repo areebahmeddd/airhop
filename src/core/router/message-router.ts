@@ -34,13 +34,11 @@ import {
 //
 // Derived rather than a literal, because ANNOUNCE is the only thing that
 // refreshes lastSeenMs: a window narrower than one announce interval expires
-// peers that are still there. Close to bitchat's 45-60 s reachability
-// retention.
+// peers that are still there.
 const DIRECT_PEER_TTL_MS = ANNOUNCE_CONNECTED_MAX_MS * 1.5;
 
 // Timeout for mesh peers learned via relayed ANNOUNCEs (not directly connected).
 // Longer because relayed packets can take several hops and arrive late.
-// Matches bitchat's 60-second mesh reachability window.
 export const PEER_REACHABLE_TTL_MS = 60_000;
 
 // ---- Peer registry ----
@@ -59,7 +57,7 @@ export interface PeerEntry {
   // (NoisePayloadType.NOSTR_KEY) or that a contact card carried, if any.
   // Never from an announce.
   nostrPubkey?: string;
-  // bitchat capability bits announced by this peer (ANNOUNCE TLV 0x05), if any.
+  // Capability bits announced by this peer (ANNOUNCE TLV 0x05), if any.
   // 0/undefined means the peer advertised none.
   //
   // A hint. An announce is self-signed with a key carried in the same announce,
@@ -84,7 +82,7 @@ export interface PeerEntry {
   session?: NoiseSession;
 }
 
-// Capability bits, bitchat's. Kept here so registry queries need not import
+// Capability bits, kept here so registry queries need not import
 // announce-manager.
 const CAPABILITY_GATEWAY = 1 << 2;
 const CAPABILITY_BRIDGE = 1 << 7;
@@ -110,9 +108,8 @@ export class PeerRegistry {
   private readonly peers = new Map<string, PeerEntry>();
 
   // `holdsLink` answers whether a link bound to this peer is open now, on any
-  // transport. A peer on one is reachable however long ago it announced, as a
-  // connected peer is in bitchat: a phone in the background announces far
-  // less often than any window here.
+  // transport. A peer on one is reachable however long ago it announced: a
+  // phone in the background announces far less often than any window here.
   constructor(
     private readonly holdsLink: (peerID: string) => boolean = () => false,
   ) {}
@@ -143,8 +140,6 @@ export class PeerRegistry {
     // the rest) is deliberate: the nickname and capabilities in a conflicting
     // announce come from the same unverified source, so accepting any of it
     // would still let an attacker rewrite how that peer is presented.
-    //
-    // bitchat refuses a conflicting announce the same way.
     if (existing !== undefined && entry.trusted !== true) {
       if (!equalBytes(existing.signingPubKey, entry.signingPubKey)) return;
       if (!equalBytes(existing.noisePubKey, entry.noisePubKey)) return;
@@ -164,9 +159,9 @@ export class PeerRegistry {
       // Session-authenticated state outranks anything an announce carries, and
       // `update()` is the announce path. Capabilities that arrived proven (0x21)
       // stay proven, and a signing key that arrived proven stays flagged as such.
-      // Otherwise the next announce would quietly reduce a proof back to a claim,
-      // the downgrade bitchat calls out: a public announce with the bit off must
-      // not overwrite session-authenticated state.
+      // Otherwise the next announce would quietly reduce a proof back to a claim:
+      // a public announce with the bit off must not overwrite
+      // session-authenticated state.
       authenticatedCapabilities: existing?.authenticatedCapabilities,
       signingKeyAuthenticated: existing?.signingKeyAuthenticated,
       bridgeGeohash: entry.bridgeGeohash ?? existing?.bridgeGeohash,
@@ -234,7 +229,7 @@ export class PeerRegistry {
 
   // Drop the least recently seen peers once the registry is over its ceiling.
   //
-  // Direct peers are never evicted. A direct peer is one we hold an actual BLE
+  // Direct peers are never evicted. A direct peer is one we hold an actual
   // link to, which no amount of announcing can fake, so they are the entries
   // most worth keeping and the ones an attacker most wants pushed out. Anything
   // already past its TTL goes first, since it is dead weight either way.
@@ -251,8 +246,8 @@ export class PeerRegistry {
     }
   }
 
-  // Mark a peer as directly BLE-connected. Called when the BLE native module
-  // fires a linkConnected event for this peerID.
+  // Mark a peer as directly connected, for an announce that arrived over a
+  // link this phone holds, on any transport.
   markDirect(peerID: string): void {
     const e = this.peers.get(peerID);
     if (e) {
@@ -261,8 +256,8 @@ export class PeerRegistry {
     }
   }
 
-  // Mark a peer as no longer directly connected (BLE link dropped).
-  // The peer may still be reachable as a mesh peer until their ANNOUNCE expires.
+  // Mark a peer as no longer directly connected (its last link closed). The
+  // peer may still be reachable as a mesh peer until their ANNOUNCE expires.
   markIndirect(peerID: string): void {
     const e = this.peers.get(peerID);
     if (e) e.isDirect = false;
@@ -470,7 +465,7 @@ export function encodeMeshPublicPayload(text: string): Uint8Array {
   return new TextEncoder().encode(text);
 }
 
-// Decoded strictly, the way bitchat decodes it, so a malformed or non-text
+// Decoded strictly, so a malformed or non-text
 // payload is dropped rather than rendered as a row of replacement characters.
 export function decodeMeshPublicPayload(payload: Uint8Array): string | null {
   if (payload.length < 1) return null;
@@ -557,7 +552,7 @@ export function newMessageId(): string {
 // Encodes the DM payload for Noise-encrypted unicast, byte-compatible with
 // bitchat: the plaintext is a NoisePayload ([0x01] + PrivateMessagePacket TLV),
 // then Noise-encrypted. Returns null when the content is longer than one
-// PrivateMessagePacket can carry (255 bytes), matching bitchat's cap.
+// PrivateMessagePacket can carry (255 bytes).
 export function encodeDmPayload(
   messageID: string,
   text: string,
@@ -662,7 +657,7 @@ export class MessageRouter {
     return "needs-courier";
   }
 
-  // Send a delivery/read receipt over the Noise session, in bitchat's format
+  // Send a delivery/read receipt over the Noise session
   // ([type] + utf8(messageID)). Used for peers reachable only over plain Noise
   // (bitchat, or an Airhop peer without a Double Ratchet). Returns false when no
   // session exists, so the caller knows the receipt did not go out.

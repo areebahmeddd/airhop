@@ -47,11 +47,9 @@ const MAX_AMOUNT = 2_100_000_000_000_000;
 
 const TOKEN_HINTS = ["cashuA", "cashuB", "cashu:"];
 
-// bitchat's, except at the end. URI forms match from the embedded
-// `cashuA`/`cashuB`. Its closing `\b` cannot follow a `-`, which ends about
-// one token in 192, and so cut that token short. Ending on a base64url
-// character instead still leaves a sentence's full stop out.
-const TOKEN_PATTERN = /\bcashu[AB][A-Za-z0-9._-]{39,}[A-Za-z0-9_-]/g;
+// Ends on a base64url character or NUT-00 padding rather than `\b`, which
+// cuts a token ending in `-` or `=` short.
+const TOKEN_PATTERN = /\bcashu[AB][A-Za-z0-9._-]{39,}[A-Za-z0-9_-]={0,2}/g;
 
 // ---- Types ----
 
@@ -315,9 +313,9 @@ export type TokenRead =
 
 const MALFORMED: TokenRead = { ok: false, reason: "malformed" };
 
-// Null unless it cleanly parses with a positive amount. No permissive mode
-// (bitchat shows a generic chip for V4 it cannot walk): a full CBOR decoder
-// failing means the token is malformed; an unpriced card is worse than text.
+// Null unless it cleanly parses with a positive amount. Unlike bitchat, no
+// generic chip for a V4 token that will not parse: a full CBOR decoder failing
+// means the token is malformed; an unpriced card is worse than text.
 export function decodeToken(
   raw: string,
   keysets: readonly KeysetRef[] = [],
@@ -374,10 +372,11 @@ export function readToken(
   }
   let amount = 0;
   for (const proof of token.proofs) {
-    const value = proof.amount.toNumber();
-    if (!Number.isFinite(value) || value <= 0 || value > MAX_AMOUNT) {
-      return MALFORMED;
-    }
+    // A u64 on the wire: toNumber throws past 2^53, so bound it as a bigint
+    // first. MAX_AMOUNT sits below 2^53, so the conversion is then exact.
+    const big = proof.amount.toBigInt();
+    if (big <= 0n || big > BigInt(MAX_AMOUNT)) return MALFORMED;
+    const value = Number(big);
     amount += value;
     if (amount > MAX_AMOUNT) return MALFORMED;
   }
@@ -428,9 +427,8 @@ function mintHostOf(mintUrl: string): string {
 // alphanumeric code of at most 12 characters. Omitted, or blank once trimmed,
 // is NUT-00's sat; cashu-ts already folds an absent or empty one into "sat". An
 // invalid one makes the token malformed rather than sats, since the amount
-// would otherwise read in a currency the sender never named. bitchat hides
-// the amount on the same rule; ASCII only here, so no lookalike letter sits
-// beside an amount.
+// would otherwise read in a currency the sender never named. ASCII only, so no
+// lookalike letter sits beside an amount.
 function parseUnit(unit: string | undefined): string | null {
   if (unit === undefined) return "sat";
   if (typeof unit !== "string") return null;
@@ -736,9 +734,11 @@ export function selectProofsForAmount(
   return describe(covering);
 }
 
-// Test mints describe themselves as such, so no list to maintain; the hostname
-// is a backstop. Only adds a warning label, so deliberately permissive: a false
-// positive costs a badge, a false negative passes fake sats as real.
+// A mint that sets the NUT-06 `demo` flag is a test mint. The flag is optional
+// and many test mints never send it, so the words a test mint describes itself
+// with still count, and the hostname is a backstop. Only adds a warning label,
+// so deliberately permissive: a false positive costs a badge, a false negative
+// passes fake sats as real.
 const TEST_MINT_WORDS =
   /\b(testnut|fakes?wallet|tests?mint|testing|testnet|regtest|signet)\b/i;
 
@@ -746,13 +746,18 @@ export function isLikelyTestMint(mint: {
   url: string;
   name?: string;
   description?: string;
+  demo?: boolean;
 }): boolean {
+  if (mint.demo === true) return true;
   if (TEST_MINT_WORDS.test(`${mint.name ?? ""} ${mint.description ?? ""}`)) {
     return true;
   }
   try {
     const host = new URL(mint.url).hostname.toLowerCase();
-    return host.includes("testnut") || /(^|.)test./.test(host);
+    // By label, so testnet.x or test-mint.x counts and contest.x does not.
+    return host
+      .split(/[.-]/)
+      .some((label) => label === "test" || TEST_MINT_WORDS.test(label));
   } catch {
     return false;
   }

@@ -147,12 +147,13 @@ jobs:
           fi
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           tag_name: ${{ steps.resolve.outputs.tag }}
           name: ${{ steps.title.outputs.name }}
           body_path: RELEASE_NOTES.md
           prerelease: ${{ steps.resolve.outputs.prerelease }}
+          draft: true
 
   # Runs npm and Gradle, and so thousands of packages' code, which is why it
   # gets no secret and no write token. The key lives only in android-sign.
@@ -329,13 +330,14 @@ jobs:
           cp "${BUNDLE_PATH}" dist/airhop.apk.intoto.jsonl
 
       - name: Upload APK and provenance to release
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           tag_name: ${{ needs.release.outputs.tag }}
           files: |
             dist/airhop.apk
             dist/airhop.apk.intoto.jsonl
           overwrite_files: false
+          draft: true
 
       # Attest the uploaded AAB before Play re-signs it.
       - name: Attest AAB build provenance
@@ -431,7 +433,6 @@ jobs:
           fi
           bundle exec pod install
 
-      # Distribution certificate and App Store profiles (app + widget), like the Android keystore.
       - name: Decode signing certificate and profiles
         env:
           IOS_CERTIFICATE_BASE64: ${{ secrets.IOS_CERTIFICATE_BASE64 }}
@@ -510,11 +511,12 @@ jobs:
           upload-release-assets: false
 
       - name: Upload SBOM to release
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           tag_name: ${{ needs.release.outputs.tag }}
           files: airhop.spdx.json
           overwrite_files: false
+          draft: true
 
   source-manifest:
     name: Publish Source Manifest
@@ -550,8 +552,30 @@ jobs:
           subject-path: airhop-${{ needs.release.outputs.tag }}-sources.sha256
 
       - name: Upload source manifest to release
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           tag_name: ${{ needs.release.outputs.tag }}
           files: airhop-${{ needs.release.outputs.tag }}-sources.sha256
           overwrite_files: false
+          draft: true
+
+  # Kept a draft until every asset is on it, so a failed build never publishes
+  # an empty release. Not gated on TestFlight, which attaches nothing here.
+  publish:
+    name: Publish release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: [release, android-sign, sbom, source-manifest]
+    permissions:
+      contents: write
+
+    steps:
+      - name: Publish the draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.release.outputs.tag }}
+          PRERELEASE: ${{ needs.release.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          if [ "$PRERELEASE" = "true" ]; then latest="--latest=false"; else latest="--latest"; fi
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false "$latest"

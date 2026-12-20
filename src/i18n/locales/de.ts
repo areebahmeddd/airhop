@@ -229,6 +229,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "{name} verlassen? Du erhältst keine Nachrichten mehr daraus, und der Verlauf wird von diesem Gerät entfernt.",
   "chat.channels.more_options": "Weitere Optionen für {name}",
+  "chat.channels.row_hint": "Doppelt tippen und halten für weitere Optionen",
   "chat.channels.teleported_tag": "{level}  ·  teleportiert",
 
   // ---- Chats: direct message list ----
@@ -241,8 +242,6 @@ export const strings: Strings = {
     "Das entfernt die Unterhaltung aus deiner Liste und löscht ihre Nachrichten. Der Kontakt bleibt erhalten, und eine neue Nachricht von ihm beginnt einen frischen Chat.",
   "chat.dm.in_range": "in Reichweite",
   "chat.dm.row_hint": "Doppelt tippen und halten für weitere Optionen",
-  "chat.channels.row_hint": "Doppelt tippen und halten für weitere Optionen",
-  "chat.draft_preview": "Entwurf: {draft}",
   "chat.dm.none": "Keine Direktnachrichten",
   "chat.dm.none_desc":
     "Gehe zum Mesh-Tab und tippe auf einen Peer, um eine verschlüsselte DM zu starten.",
@@ -250,8 +249,6 @@ export const strings: Strings = {
   "chat.group.info": "Gruppeninfo",
   "chat.dm.pin": "Chat anheften",
   "chat.dm.unpin": "Chat loslösen",
-  "chat.pin_limit": "Höchstens {max} Chats lassen sich anheften",
-  "chat.pin_limit_body": "Löse einen davon, um Platz zu schaffen.",
   "chat.dm.mute": "Chat stummschalten",
   "chat.dm.unmute": "Stummschaltung aufheben",
   "chat.dm.clear_body":
@@ -274,6 +271,7 @@ export const strings: Strings = {
   "chat.more": "Mehr",
   "chat.no_messages": "Noch keine Nachrichten",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "Entwurf: {draft}",
   "chat.presence.nearby_none": "Niemand in der Nähe",
   "chat.presence.active_none": "Niemand aktiv",
   "chat.you": "Du",
@@ -281,6 +279,8 @@ export const strings: Strings = {
   "chat.a11y.group": "Gruppe {name}",
   "chat.a11y.muted": "stummgeschaltet",
   "chat.a11y.pinned": "angeheftet",
+  "chat.pin_limit": "Höchstens {max} Chats lassen sich anheften",
+  "chat.pin_limit_body": "Löse einen davon, um Platz zu schaffen.",
 
   // ---- Chats: start something new ----
   "chat.new.title": "Etwas Neues starten",
@@ -534,7 +534,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "Zur neuesten Nachricht springen",
   "chat.thread.nostr_key": "Öffentlicher Nostr-Schlüssel",
   "chat.thread.in_range": "In Reichweite",
-  "chat.voice.not_recorded": "Sprachnotiz wurde nicht aufgenommen",
   "chat.thread.message": "Nachricht",
   "chat.thread.message_placeholder": "Nachricht…",
   "chat.thread.length_full": "Nachricht ist voll",
@@ -628,9 +627,16 @@ export const strings: Strings = {
   "chat.info.sending": "Wird gesendet…",
   "chat.info.failed": "Senden fehlgeschlagen",
   "chat.info.courier": "Von jemandem mitgenommen",
+  "chat.info.courier_desc":
+    "Dem Mesh zur Zustellung nach bestem Bemühen übergeben",
   "chat.info.sent": "Gesendet",
   "chat.info.queued": "Wartet auf den Versand",
+  "chat.info.queued_desc":
+    "Auf diesem Telefon gehalten, bis es eine Route dorthin gibt",
   "chat.info.waiting": "Wartet…",
+  "chat.info.reclaimed": "Zurückgeholt",
+  "chat.info.reclaimed_desc":
+    "Du hast diese Zahlung in deine Wallet zurückgeholt, sie wird also nicht zugestellt",
   "chat.action.info": "Nachrichteninfo",
   "chat.action.save_photos": "In Fotos sichern",
   "chat.action.save_copy": "Kopie sichern",
@@ -672,49 +678,6 @@ export const strings: Strings = {
   "chat.attach.live": "Live gehen",
   "chat.attach.live_desc": "Streame deine Kamera an Menschen in der Nähe",
   "chat.attach.title": "Anhängen",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "Standort geteilt",
-  "chat.location.received_summary": "Hat den Standort geteilt",
-  "chat.location.title": "Standort",
-  "chat.location.away": "{distance} {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "In Karten öffnen",
-  "chat.location.no_forward": "Standorte werden nicht weitergeleitet",
-  "chat.location.no_forward_body":
-    "Ein Standort geht an eine Person. Teile stattdessen deinen eigenen, wenn ihn jemand anderes haben soll.",
-  "chat.location.no_fix":
-    "Erlaube den Standort, um zu sehen, wie weit das entfernt ist",
-  "chat.location.send_title": "Deinen Standort senden",
-  "chat.location.send_body":
-    "{name} sieht einen Punkt: wo du jetzt bist. Er wird nicht laufend aktualisiert.",
-  "chat.location.send": "Standort senden",
-  "chat.location.finding": "Dein Standort wird ermittelt…",
-  "chat.location.no_location": "Dein Standort konnte nicht ermittelt werden",
-  "chat.location.no_location_body":
-    "Erlaube den Standortzugriff und stelle sicher, dass die Ortungsdienste an sind, dann versuche es erneut.",
-  "chat.location.not_delivered": "Dein Standort konnte nicht gesendet werden",
-  "chat.location.not_delivered_body":
-    "Ein Standort lohnt sich nur, solange er aktuell ist, deshalb wird er nicht für später vorgemerkt. Versuche es erneut, wenn {name} erreichbar ist.",
-  "chat.location.direction.n": "nördlich",
-  "chat.location.direction.ne": "nordöstlich",
-  "chat.location.direction.e": "östlich",
-  "chat.location.direction.se": "südöstlich",
-  "chat.location.direction.s": "südlich",
-  "chat.location.direction.sw": "südwestlich",
-  "chat.location.direction.w": "westlich",
-  "chat.location.direction.nw": "nordwestlich",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "Geklingelt",
-  "chat.ring.received_summary": "Hat dich angeklingelt",
-  "chat.ring.alert.title": "{sender} klingelt",
-  "chat.ring.alert.body": "Sieh dir deine Nachrichten an",
-  "chat.ring.alert.open": "Öffnen",
-  "chat.ring.alert.snooze": "Für 1 Stunde zurückstellen",
-  "chat.ring.sent_snoozed": "Geklingelt · zurückgestellt",
-  "chat.ring.sent_too_soon": "Geklingelt · zu früh",
-  "chat.ring.sent_not_allowed": "Geklingelt · nicht erlaubt",
   "chat.attach.send_anyway": "Trotzdem senden",
   "chat.attach.bitchat_unopenable":
     "Das lässt sich dort vielleicht nicht öffnen",
@@ -799,6 +762,49 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "Ein Standortkanal erreicht Menschen über das Internet, und Fotos, Dateien und Sprachnotizen laufen über Bluetooth, würden also nie ankommen.",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "Standort geteilt",
+  "chat.location.received_summary": "Hat den Standort geteilt",
+  "chat.location.title": "Standort",
+  "chat.location.away": "{distance} {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "In Karten öffnen",
+  "chat.location.no_forward": "Standorte werden nicht weitergeleitet",
+  "chat.location.no_forward_body":
+    "Ein Standort geht an eine Person. Teile stattdessen deinen eigenen, wenn ihn jemand anderes haben soll.",
+  "chat.location.no_fix":
+    "Erlaube den Standort, um zu sehen, wie weit das entfernt ist",
+  "chat.location.send_title": "Deinen Standort senden",
+  "chat.location.send_body":
+    "{name} sieht einen Punkt: wo du jetzt bist. Er wird nicht laufend aktualisiert.",
+  "chat.location.send": "Standort senden",
+  "chat.location.finding": "Dein Standort wird ermittelt…",
+  "chat.location.no_location": "Dein Standort konnte nicht ermittelt werden",
+  "chat.location.no_location_body":
+    "Erlaube den Standortzugriff und stelle sicher, dass die Ortungsdienste an sind, dann versuche es erneut.",
+  "chat.location.not_delivered": "Dein Standort konnte nicht gesendet werden",
+  "chat.location.not_delivered_body":
+    "Ein Standort lohnt sich nur, solange er aktuell ist, deshalb wird er nicht für später vorgemerkt. Versuche es erneut, wenn {name} erreichbar ist.",
+  "chat.location.direction.n": "nördlich",
+  "chat.location.direction.ne": "nordöstlich",
+  "chat.location.direction.e": "östlich",
+  "chat.location.direction.se": "südöstlich",
+  "chat.location.direction.s": "südlich",
+  "chat.location.direction.sw": "südwestlich",
+  "chat.location.direction.w": "westlich",
+  "chat.location.direction.nw": "nordwestlich",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "Geklingelt",
+  "chat.ring.received_summary": "Hat dich angeklingelt",
+  "chat.ring.alert.title": "{sender} klingelt",
+  "chat.ring.alert.body": "Sieh dir deine Nachrichten an",
+  "chat.ring.alert.open": "Öffnen",
+  "chat.ring.alert.snooze": "Für 1 Stunde zurückstellen",
+  "chat.ring.sent_snoozed": "Geklingelt · zurückgestellt",
+  "chat.ring.sent_too_soon": "Geklingelt · zu früh",
+  "chat.ring.sent_not_allowed": "Geklingelt · nicht erlaubt",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "Sprachnotizen sind hier nicht verfügbar",
   "chat.voice.hold_live": "Halten, um live zu sprechen",
@@ -811,6 +817,7 @@ export const strings: Strings = {
     "Zwei-Minuten-Grenze erreicht, zum Senden loslassen",
   "chat.voice.limit_sent": "Zwei-Minuten-Grenze erreicht, Notiz gesendet",
   "chat.voice.stop_send": "Aufnahme beenden und senden",
+  "chat.voice.not_recorded": "Sprachnotiz wurde nicht aufgenommen",
   "chat.video_note.hold": "Halten für eine Videonachricht",
   "chat.video_note.a11y_toggle":
     "Doppeltippen, um die Aufnahme zu starten oder zu beenden.",
@@ -840,18 +847,6 @@ export const strings: Strings = {
   "chat.live_video.audience_dm": "Nur {name} kann zuschauen.",
   "chat.live_video.nobody":
     "Gerade ist niemand in Reichweite, der zuschauen könnte.",
-  "chat.live_video.quality_low": "Niedrig",
-  "chat.live_video.quality_medium": "Mittel",
-  "chat.live_video.quality_high": "Hoch",
-  "chat.live_video.quality_low_hint":
-    "Erreicht über Bluetooth Menschen mehrere Sprünge entfernt",
-  "chat.live_video.quality_medium_hint":
-    "Schärfer, für Zuschauer über Wi-Fi Aware oder im selben WLAN",
-  "chat.live_video.quality_high_hint":
-    "Am schärfsten, für Zuschauer über Wi-Fi Aware oder im selben WLAN",
-  "chat.live_video.quality_needs_wifi": "Braucht WLAN in der Nähe",
-  "chat.live_video.quality_bluetooth_note":
-    "Mittel und Hoch brauchen WLAN in der Nähe",
   "chat.live_video.signal_good": "Kommt mit",
   "chat.live_video.signal_weak": "Fällt zurück",
   "chat.live_video.signal_poor": "Zu langsam für Video, nur Ton wird gesendet",
@@ -897,13 +892,6 @@ export const strings: Strings = {
     "Alles in diesem Token liegt bereits in deiner Wallet, es wurde also nichts hinzugefügt.",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc":
-    "Dem Mesh zur Zustellung nach bestem Bemühen übergeben",
-  "chat.info.queued_desc":
-    "Auf diesem Telefon gehalten, bis es eine Route dorthin gibt",
-  "chat.info.reclaimed": "Zurückgeholt",
-  "chat.info.reclaimed_desc":
-    "Du hast diese Zahlung in deine Wallet zurückgeholt, sie wird also nicht zugestellt",
   "chat.info.about": "Info",
   "chat.info.group_desc":
     "Eine private Gruppe. Nur ihre Mitglieder können mitlesen, über Bluetooth oder das Internet.",
@@ -1289,11 +1277,11 @@ export const strings: Strings = {
   "wallet.send.building": "Wird erstellt…",
   "wallet.send.build": "Token erstellen",
   "wallet.send.inexact_body":
-    "Deine Münzen ergeben offline nicht genau {amount} {unit}. Der kleinste Token, den du bauen kannst, sind {spend} {unit}, und offline gibt es kein Wechselgeld: Die zusätzlichen {extra} {unit} gehen an die Empfängerseite.\n\nEin Aktualisieren beim Mint mit Internet würde deine Münzen in Stückelungen aufteilen, die das genau ergeben.",
+    "Deine Münzen ergeben offline nicht genau {amount} {unit}. Der kleinste Token, den du bauen kannst, sind {spend} {unit}, und offline gibt es kein Wechselgeld: Die zusätzlichen {extra} {unit} gehen an die Empfängerseite.",
   "wallet.send.send_amount": "{amount} senden",
   "wallet.send.sent_to": "{amount} {unit} an {name} gesendet",
   "wallet.send.sent_to_body":
-    "{route} Es bleibt unter Aktivität zurückholbar, bis du bestätigst, dass es angekommen ist, oder bis der Mint uns meldet, dass der Token eingelöst wurde.",
+    "{route} Es bleibt unter Aktivität zurückholbar, bis du bestätigst, dass es angekommen ist, oder bis der Mint meldet, dass der Token eingelöst wurde.",
   "wallet.send.copy_token": "Token kopieren",
   "wallet.send.share_token": "Token teilen",
   "wallet.send.open_in_wallet": "Diesen Token in einer anderen Wallet öffnen",
@@ -1629,7 +1617,7 @@ export const strings: Strings = {
     "Der Mesh-Dienst läuft nicht, es gibt also keine Möglichkeit, den Token zu übergeben. Es wurde nichts abgezogen.",
   "wallet.xfer.could_not_send": "Senden nicht möglich",
   "wallet.xfer.inexact_body":
-    "Deine Münzen ergeben offline nicht genau {amount} {unit}. Der kleinste Token, den du bauen kannst, sind {spend} {unit}, und die zusätzlichen {extra} {unit} gehen an die andere Seite, ohne dass du sie zurückbekommst.\n\nEin Aktualisieren beim Mint mit Internet teilt deine Münzen in Stückelungen auf, die das genau ergeben.",
+    "Deine Münzen ergeben offline nicht genau {amount} {unit}. Der kleinste Token, den du bauen kannst, sind {spend} {unit}, und die zusätzlichen {extra} {unit} gehen an die andere Seite, ohne dass du sie zurückbekommst.",
   "wallet.xfer.send_amount": "{amount} senden",
   "wallet.xfer.mesh_offline": "Mesh offline",
 
@@ -2020,73 +2008,16 @@ export const strings: Strings = {
   "settings.section.network": "Netzwerk & Relays",
   "settings.section.network_desc":
     "Internet-Rückfallebene, Nostr-Relays, bitchat-Kompatibilität",
+  "settings.section.storage": "Speicher & Daten",
+  "settings.section.storage_desc": "Belegung und Cache",
   "settings.section.permissions": "Berechtigungen",
   "settings.section.permissions_desc":
     "Bluetooth, Standort, Mitteilungen, Kamera, Mikrofon",
-  "settings.section.storage": "Speicher & Daten",
   "settings.section.diagnostics": "Diagnose",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "Übertragungswege",
-  "settings.group.internet": "Internet",
-  "settings.group.nearby": "In der Nähe",
-  "settings.group.sync": "Sync",
-  "settings.group.messages": "Nachrichten",
-  "settings.group.local": "Lokal",
-  "settings.group.media": "Medien",
-  "settings.group.reset": "Zurücksetzen",
-  "settings.group.always_on": "Immer an",
-  "settings.group.notifications": "Mitteilungen",
-  "settings.group.lock": "App-Sperre",
-  "settings.group.blocked": "Blockiert",
-  "settings.group.theme": "Erscheinungsbild",
-  "settings.group.font": "Schrift",
-  "settings.group.language": "Sprache",
   "settings.section.diagnostics_desc":
     "Verbindungsstatus und Geräte in der Nähe",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "Bluetooth-Verbindungen",
-  "settings.diag.ble_links_desc":
-    "Geräte, mit denen dieses Telefon direkt verbunden ist",
-  "settings.diag.lan": "Lokales Netzwerk",
-  "settings.diag.lan_desc": "Telefone im selben WLAN",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "Telefon zu Telefon ohne Router",
-  "settings.diag.wifi_active": "Läuft",
-  "settings.diag.wifi_unsupported": "Auf diesem Gerät nicht unterstützt",
-  "settings.diag.wifi_permission": "Durch eine Berechtigung blockiert",
-  "settings.diag.wifi_unavailable": "Gerade nicht verfügbar",
-  "settings.diag.wifi_unpaired": "Nichts gekoppelt",
-  "settings.diag.wifi_unknown": "Warte auf das Funkmodul",
-  "settings.diag.relays": "Nostr-Relays",
-  "settings.diag.relays_desc":
-    "Werden für Standortkanäle und Internetreichweite genutzt",
-  "settings.diag.connected": "Verbunden",
-  "settings.diag.disconnected": "Nicht verbunden",
-  "settings.diag.peer_direct": "Direkte Verbindung",
-  "settings.diag.peer_relayed": "Über ein anderes Gerät gehört",
-  "settings.diag.peer_relay_direct": "Relay-Knoten · Direkte Verbindung",
-  "settings.diag.peer_relay_relayed":
-    "Relay-Knoten · Über ein anderes Gerät gehört",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "Kein Signalwert",
-  "settings.diag.no_peers": "Niemand in Reichweite",
-  "settings.diag.gcs_size": "Filtergröße",
-  "settings.diag.gcs_size_desc": "Größter Sync-Filter, der gesendet wurde",
-  "settings.diag.fpr": "Falsch-Positiv-Rate",
-  "settings.diag.fpr_desc":
-    "Wie oft der Filter ein Paket meldet, das uns fehlt",
-  "settings.diag.footnote":
-    "Hier lässt sich nichts ändern. Diese Werte sind fest, damit Airhop mit bitchat kompatibel bleibt.",
-  "settings.diag.share": "Diagnose teilen",
-  "settings.diag.share_desc":
-    "Transport- und Einstellungsstatus für einen Fehlerbericht. Nie Nachrichten, Namen oder Schlüssel.",
-  "settings.diag.share_fallback":
-    "Teilen ließ sich nicht öffnen. Bericht stattdessen kopiert.",
-  "settings.section.storage_desc": "Belegung und Cache",
   "settings.section.appearance": "Erscheinungsbild",
-  "settings.section.appearance_desc": "Erscheinungsbild, Schrift und Sprache",
+  "settings.section.appearance_desc": "Erscheinungsbild und Sprache",
   "settings.section.help": "Hilfe & Feedback",
   "settings.section.help_desc":
     "Kontaktiere uns, melde einen Fehler, oder lies die FAQ",
@@ -2094,6 +2025,22 @@ export const strings: Strings = {
   "settings.section.support_desc": "Hilf, die Entwicklung am Laufen zu halten",
   "settings.section.about": "Über",
   "settings.section.about_desc": "Version, Änderungsprotokoll und Quellcode",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "Nachrichten",
+  "settings.group.media": "Medien",
+  "settings.group.reset": "Zurücksetzen",
+  "settings.group.always_on": "Immer an",
+  "settings.group.lock": "App-Sperre",
+  "settings.group.notifications": "Mitteilungen",
+  "settings.group.blocked": "Blockiert",
+  "settings.group.internet": "Internet",
+  "settings.group.local": "Lokal",
+  "settings.group.transports": "Übertragungswege",
+  "settings.group.nearby": "In der Nähe",
+  "settings.group.sync": "Sync",
+  "settings.group.theme": "Erscheinungsbild",
+  "settings.group.language": "Sprache",
 
   // ---- Settings: general ----
   "settings.general.undo": "Senden rückgängig",
@@ -2300,7 +2247,7 @@ export const strings: Strings = {
     "Wenn du das Mikrofon hältst, geht deine Stimme beim Sprechen an alle in Bluetooth-Reichweite, und ihre Stimme wird auf deinem Telefon abgespielt. Wenn du loslässt, wird dasselbe Audio zusätzlich als Sprachnotiz gesendet.",
   "settings.conn.live_voice_off_title": "Live-Sprache ausschalten?",
   "settings.conn.live_voice_off_body":
-    "Das Mikrofon zu halten nimmt dann stattdessen eine Sprachnotiz auf. Sie geht raus, wenn du loslässt, und niemand hört sie, bis sie abgespielt wird.",
+    "Du kannst nicht mehr live sprechen, und Live-Sprache von anderen wird nicht abgespielt. Sie kommt trotzdem als Sprachnotiz an.",
   "settings.conn.live_video": "Live-Video",
   "settings.conn.live_video_desc":
     "Streame deine Kamera an Menschen in der Nähe und sieh ihre",
@@ -2316,7 +2263,7 @@ export const strings: Strings = {
     "Nostr-Verkehr für zusätzliche Privatsphäre über Tor leiten",
   "settings.conn.tor_on_title": "Nostr-Verkehr über Tor leiten?",
   "settings.conn.tor_on_body":
-    "Relays sehen deine IP-Adresse nicht mehr. Der Verbindungsaufbau dauert länger, und Nachrichten kommen langsamer an. Bluetooth ist nicht betroffen.",
+    "Nostr-Relays sehen deine IP-Adresse nicht mehr. Der Verbindungsaufbau dauert länger, und Nachrichten kommen langsamer an. Bluetooth ist nicht betroffen.",
   "settings.conn.tor_off_title": "Tor-Routing ausschalten?",
   "settings.conn.tor_off_body":
     "Nostr-Verkehr läuft wieder über deine gewöhnliche Verbindung, sodass Relays deine IP-Adresse wieder sehen. Bluetooth ist so oder so nicht betroffen.",
@@ -2371,7 +2318,7 @@ export const strings: Strings = {
     "Deine öffentlichen #bluetooth-Nachrichten werden über das Internet in deinem Viertel veröffentlicht, sodass Menschen außerhalb der Bluetooth-Reichweite sie lesen können. Dein Telefon trägt außerdem gebrückte Nachrichten für Telefone in der Nähe über deine Daten. Private Nachrichten werden nie gebrückt, und „nur in der Nähe“ hält jede einzelne Nachricht lokal.",
   "settings.conn.bridge_off_title": "Die Mesh-Brücke ausschalten?",
   "settings.conn.bridge_off_body":
-    "Deine öffentlichen #bluetooth-Nachrichten bleiben wieder in Bluetooth-Reichweite, und dein Telefon trägt keine gebrückten Nachrichten mehr für andere. Nachrichten, die eine Brücke in der Nähe per Bluetooth bringt, erscheinen hier weiterhin.",
+    "Deine öffentlichen #bluetooth-Nachrichten bleiben wieder in Bluetooth-Reichweite, und dein Telefon trägt keine gebrückten Nachrichten mehr für andere.",
   "settings.conn.bridge_needs_location": "Die Mesh-Brücke braucht den Standort",
   "settings.conn.bridge_needs_location_desc":
     "Sie ermittelt dein Viertel aus einer Standortbestimmung. Erlaube den Standort, um zu brücken.",
@@ -2382,6 +2329,23 @@ export const strings: Strings = {
     "Tor, die Brücke und das Gateway nutzen alle das Internet. Schalte die Internet-Rückfallebene unter Netzwerk ein, um sie zu nutzen.",
   "settings.conn.turn_on": "Einschalten",
   "settings.conn.turn_off": "Ausschalten",
+
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "Mesh-Datenverkehr",
+  "settings.storage.storage_usage": "Speichernutzung",
+  "settings.storage.storage_usage_desc":
+    "Nachrichten, Ecash und zwischengespeicherte Anhänge",
+  "settings.storage.session_usage":
+    "Diese Sitzung · {sent} gesendet, {received} empfangen",
+  "settings.storage.cache": "Cache",
+  "settings.storage.cache_desc": "{size} an Anhängen",
+  "settings.storage.clear_cache": "Anhang-Cache leeren",
+  "settings.storage.clear": "Leeren",
+  "settings.storage.clear_title": "Zwischengespeicherte Medien leeren?",
+  "settings.storage.clear_body":
+    "Fotos, Videos, Sprachnotizen und Dateien werden von diesem Gerät entfernt, gesendete wie empfangene. Sie lassen sich nicht erneut laden: ihre Blasen sagen das, und du kannst die Absenderseite bitten, sie noch einmal zu senden. Nachrichten und Wallet bleiben unberührt.",
+  "settings.storage.cleared": "Cache geleert",
+  "settings.storage.freed": "{size} freigegeben.",
 
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "Bluetooth",
@@ -2407,31 +2371,52 @@ export const strings: Strings = {
     "Systemeinstellungen öffnen, um diese Berechtigung zu ändern",
   "settings.permissions.system": "System",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "Mesh-Datenverkehr",
-  "settings.storage.storage_usage": "Speichernutzung",
-  "settings.storage.storage_usage_desc":
-    "Nachrichten, Ecash und zwischengespeicherte Anhänge",
-  "settings.storage.session_usage":
-    "Diese Sitzung · {sent} gesendet, {received} empfangen",
-  "settings.storage.cache": "Cache",
-  "settings.storage.cache_desc": "{size} an Anhängen",
-  "settings.storage.clear_cache": "Anhang-Cache leeren",
-  "settings.storage.clear": "Leeren",
-  "settings.storage.clear_title": "Zwischengespeicherte Medien leeren?",
-  "settings.storage.clear_body":
-    "Fotos, Videos, Sprachnotizen und Dateien werden von diesem Gerät entfernt, gesendete wie empfangene. Sie lassen sich nicht erneut laden: ihre Blasen sagen das, und du kannst die Absenderseite bitten, sie noch einmal zu senden. Nachrichten und Wallet bleiben unberührt.",
-  "settings.storage.cleared": "Cache geleert",
-  "settings.storage.freed": "{size} freigegeben.",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "Bluetooth-Verbindungen",
+  "settings.diag.ble_links_desc":
+    "Geräte, mit denen dieses Telefon direkt verbunden ist",
+  "settings.diag.lan": "Lokales Netzwerk",
+  "settings.diag.lan_desc": "Telefone im selben WLAN",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "Telefon zu Telefon ohne Router",
+  "settings.diag.wifi_active": "Läuft",
+  "settings.diag.wifi_unsupported": "Auf diesem Gerät nicht unterstützt",
+  "settings.diag.wifi_permission": "Durch eine Berechtigung blockiert",
+  "settings.diag.wifi_unavailable": "Gerade nicht verfügbar",
+  "settings.diag.wifi_unpaired": "Nichts gekoppelt",
+  "settings.diag.wifi_unknown": "Warte auf das Funkmodul",
+  "settings.diag.relays": "Nostr-Relays",
+  "settings.diag.relays_desc":
+    "Werden für Standortkanäle und Internetreichweite genutzt",
+  "settings.diag.connected": "Verbunden",
+  "settings.diag.disconnected": "Nicht verbunden",
+  "settings.diag.peer_direct": "Direkte Verbindung",
+  "settings.diag.peer_relayed": "Über ein anderes Gerät gehört",
+  "settings.diag.peer_relay_direct": "Relay-Knoten · Direkte Verbindung",
+  "settings.diag.peer_relay_relayed":
+    "Relay-Knoten · Über ein anderes Gerät gehört",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "Kein Signalwert",
+  "settings.diag.no_peers": "Niemand in Reichweite",
+  "settings.diag.gcs_size": "Filtergröße",
+  "settings.diag.gcs_size_desc": "Größter Sync-Filter, der gesendet wurde",
+  "settings.diag.fpr": "Falsch-Positiv-Rate",
+  "settings.diag.fpr_desc":
+    "Wie oft der Filter ein Paket meldet, das uns fehlt",
+  "settings.diag.footnote":
+    "Hier lässt sich nichts ändern. Diese Werte sind fest, damit Airhop mit bitchat kompatibel bleibt.",
+  "settings.diag.share": "Diagnose teilen",
+  "settings.diag.share_desc":
+    "Transport- und Einstellungsstatus für einen Fehlerbericht. Nie Nachrichten, Namen oder Schlüssel.",
+  "settings.diag.share_fallback":
+    "Teilen ließ sich nicht öffnen. Bericht stattdessen kopiert.",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "Erscheinungsbild auf {value} setzen",
-  "settings.font.set_a11y": "Monospace-Schrift auf {value} setzen",
-  "settings.font.system": "System",
-  "settings.font.system_desc":
-    "Nutzt die Standard-Monospace-Schrift deines Geräts",
-  "settings.font.jetbrains": "JetBrains Mono",
-  "settings.font.jetbrains_desc": "Modern und gut lesbar",
+  "settings.theme.light": "Hell",
+  "settings.theme.light_desc": "Immer die helle Palette verwenden",
+  "settings.theme.dark": "Dunkel",
+  "settings.theme.dark_desc": "Immer die dunkle Palette verwenden",
   "settings.language.en": "Englisch",
   "settings.language.am": "Amharisch",
   "settings.language.ar": "Arabisch",
@@ -2480,10 +2465,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "Öffne Airhop neu, um abzuschließen",
   "settings.language.rtl_body":
     "Der Wechsel zu {value} ändert die Leserichtung, und Airhop kann die Richtung nur beim Start ändern. Schließe die App und öffne sie erneut, um den Wechsel abzuschließen. Nichts geht verloren, und dein Mesh bleibt bis dahin verbunden.",
-  "settings.theme.light": "Hell",
-  "settings.theme.light_desc": "Immer die helle Palette verwenden",
-  "settings.theme.dark": "Dunkel",
-  "settings.theme.dark_desc": "Immer die dunkle Palette verwenden",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "Online",
@@ -2640,29 +2621,11 @@ export const strings: Strings = {
   "settings.about.licenses_desc": "Open-Source-Pakete von Dritten",
   "settings.about.licenses_a11y": "Lizenzen von Drittanbietern ansehen",
   "settings.version.codename": "Codename",
-  "settings.version.checking": "Wird geprüft",
   "settings.version.check": "Nach Updates suchen",
-  "settings.version.checking_title": "Suche nach Updates",
-  "settings.version.up_to_date": "Du bist auf der neuesten Version.",
-  "settings.version.release_notes": "Versionshinweise ansehen",
   "settings.version.credit": "Mit {heart} gemacht von {author}",
   "settings.version.heart_a11y": "Liebe",
   "settings.version.number": "Version {version}",
-  "settings.version.update_to": "Auf {version} aktualisieren",
-  "settings.version.update_to_a11y": "Auf Version {version} aktualisieren",
   "settings.version.released_under": "Veröffentlicht unter {license}",
-  "settings.version.notes_a11y":
-    "Versionshinweise für Version {version} ansehen",
-  "settings.version.tor_paused":
-    "Die Update-Prüfung pausiert, solange Tor an ist, damit sie deine IP nicht preisgibt. Sieh dir die Releases-Seite in einem Browser an.",
-  "settings.version.internet_off":
-    "Updates pausieren, solange das Internet aus ist. Schalte in den Einstellungen {setting} ein.",
-  "settings.version.check_failed":
-    "Es konnte nicht nach Updates gesucht werden. Prüfe deine Verbindung und versuche es erneut.",
-  "settings.version.downloading": "Wird heruntergeladen: {percent} %",
-  "settings.version.install": "Installieren",
-  "settings.version.download_failed":
-    "Download fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.",
 
   // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.too_large":
@@ -2749,6 +2712,16 @@ export const plurals: Plurals = {
     other: "vor {count} Tagen",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    one: "{label}, {count} ungelesen",
+    other: "{label}, {count} ungelesen",
+  },
+  "a11y.new_count": {
+    one: "{label}, {count} neu",
+    other: "{label}, {count} neu",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     one: "{count} weiteren anzeigen",
@@ -2760,53 +2733,34 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    one: "{label}, {count} ungelesen",
-    other: "{label}, {count} ungelesen",
-  },
-  "a11y.new_count": {
-    one: "{label}, {count} neu",
-    other: "{label}, {count} neu",
-  },
   "chat.a11y.unread": {
     one: "{count} ungelesen",
     other: "{count} ungelesen",
   },
-  "chat.thread.length_left": {
-    one: "noch {count}",
-    other: "noch {count}",
+  "chat.presence.active": {
+    one: "{count} aktiv",
+    other: "{count} aktiv",
   },
-  "settings.general.retention_days": {
-    one: "{count} Tag",
-    other: "{count} Tage",
+  "chat.presence.nearby": {
+    one: "{count} in der Nähe",
+    other: "{count} in der Nähe",
   },
-  "chat.info.group_reach": {
-    one: "{reachable} von {count} Mitglied erreichbar",
-    other: "{reachable} von {count} Mitgliedern erreichbar",
+  "chat.presence.members": {
+    one: "{count} Mitglied",
+    other: "{count} Mitglieder",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     one: "Private Gruppe  ·  {count} Mitglied",
     other: "Private Gruppe  ·  {count} Mitglieder",
   },
-  "chat.select.count": {
-    one: "{count} ausgewählt",
-    other: "{count} ausgewählt",
-  },
-  "chat.select.forward": {
-    one: "{count} Nachricht weiterleiten",
-    other: "{count} Nachrichten weiterleiten",
-  },
-  "chat.forward.too_many_public": {
-    one: "Ein öffentlicher Raum zeigt nur {count} Nachricht in Folge von einer Person, der Rest ginge also verloren. Leite weniger auf einmal weiter.",
-    other:
-      "Ein öffentlicher Raum zeigt nur {count} Nachrichten in Folge von einer Person, der Rest ginge also verloren. Leite weniger auf einmal weiter.",
-  },
-  "chat.voice.live_speaking_count": {
-    one: "{count} spricht",
-    other: "{count} sprechen",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    one: "noch {count}",
+    other: "noch {count}",
+  },
   "chat.thread.queued_more": {
     one: "Noch {count} wartet auf den Versand",
     other: "Noch {count} warten auf den Versand",
@@ -2831,10 +2785,34 @@ export const plurals: Plurals = {
     one: "{count} neuer dringender Aushang · Aushänge öffnen",
     other: "{count} neue dringende Aushänge · Aushänge öffnen",
   },
+  "chat.select.count": {
+    one: "{count} ausgewählt",
+    other: "{count} ausgewählt",
+  },
+  "chat.select.forward": {
+    one: "{count} Nachricht weiterleiten",
+    other: "{count} Nachrichten weiterleiten",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    one: "{reachable} von {count} Mitglied erreichbar",
+    other: "{reachable} von {count} Mitgliedern erreichbar",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    one: "{count} spricht",
+    other: "{count} sprechen",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     one: "{count} hinzufügen",
     other: "{count} hinzufügen",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     one: "verblasst in {count} Stunde",
     other: "verblasst in {count} Stunden",
@@ -2855,38 +2833,46 @@ export const plurals: Plurals = {
     other: "Alle {count} Mitteilungen löschen",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    one: "Ein öffentlicher Raum zeigt nur {count} Nachricht in Folge von einer Person, der Rest ginge also verloren. Leite weniger auf einmal weiter.",
+    other:
+      "Ein öffentlicher Raum zeigt nur {count} Nachrichten in Folge von einer Person, der Rest ginge also verloren. Leite weniger auf einmal weiter.",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    one: "Mesh-Brücke an · {count} Person über die Brücke erreichbar",
+    other: "Mesh-Brücke an · {count} Personen über die Brücke erreichbar",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     one: "{count} Peer in Reichweite",
     other: "{count} Peers in Reichweite",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     one: "{count} Hop entfernt",
     other: "{count} Hops entfernt",
   },
-  "chat.presence.active": {
-    one: "{count} aktiv",
-    other: "{count} aktiv",
-  },
-  "chat.presence.nearby": {
-    one: "{count} in der Nähe",
-    other: "{count} in der Nähe",
-  },
-  "chat.presence.members": {
-    one: "{count} Mitglied",
-    other: "{count} Mitglieder",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    one: "Mesh-Brücke an · {count} Person über die Brücke erreichbar",
-    other: "Mesh-Brücke an · {count} Personen über die Brücke erreichbar",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    one: "Die Gebühren wurden zuletzt vor {count} Tag geprüft. Falls dieser Mint seine Gebühr seitdem erhöht hat, kann das Senden etwas mehr kosten.",
+    other:
+      "Die Gebühren wurden zuletzt vor {count} Tagen geprüft. Falls dieser Mint seine Gebühr seitdem erhöht hat, kann das Senden etwas mehr kosten.",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     one: "Guthaben auf {count} Mint verteilt. Verschiebe es auf einen.",
     other: "Guthaben auf {count} Mints verteilt. Verschiebe es auf einen.",
+  },
+  "wallet.mint.unconfirmed_count": {
+    one: "{count} unbestätigt",
+    other: "{count} unbestätigt",
   },
   "wallet.mint.remove_pending": {
     one: "{count} Zahlung bei {mint} ist noch nicht abgeschlossen. Wenn du den Mint entfernst, wird sie aufgegeben, samt allem, was sie noch zurückbringen würde.",
@@ -2918,6 +2904,10 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    one: "{count} Münze war bereits ausgegeben und wurde entfernt.",
+    other: "{count} Münzen waren bereits ausgegeben und wurden entfernt.",
+  },
   "wallet.activity.show_more": {
     one: "{count} weitere anzeigen",
     other: "{count} weitere anzeigen",
@@ -2926,29 +2916,18 @@ export const plurals: Plurals = {
     one: "{count} weitere Zahlung anzeigen",
     other: "{count} weitere Zahlungen anzeigen",
   },
-  "wallet.mint.unconfirmed_count": {
-    one: "{count} unbestätigt",
-    other: "{count} unbestätigt",
-  },
-  "wallet.send.stale_fee_note": {
-    one: "Die Gebühren wurden zuletzt vor {count} Tag geprüft. Falls dieser Mint seine Gebühr seitdem erhöht hat, kann das Senden etwas mehr kosten.",
-    other:
-      "Die Gebühren wurden zuletzt vor {count} Tagen geprüft. Falls dieser Mint seine Gebühr seitdem erhöht hat, kann das Senden etwas mehr kosten.",
-  },
-  "wallet.spent_removed_detail": {
-    one: "{count} Münze war bereits ausgegeben und wurde entfernt.",
-    other: "{count} Münzen waren bereits ausgegeben und wurden entfernt.",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    one: "{count} Funkverbindung offen",
-    other: "{count} Funkverbindungen offen",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     one: "{count} Sekunde",
     other: "{count} Sekunden",
   },
+  "settings.general.retention_days": {
+    one: "{count} Tag",
+    other: "{count} Tage",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     one: "{count} von {max} hinzugefügt",
     other: "{count} von {max} hinzugefügt",
@@ -2959,7 +2938,13 @@ export const plurals: Plurals = {
       "Du kannst {count} Relays hinzufügen. Entferne eines, um ein weiteres hinzuzufügen.",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    one: "{count} Funkverbindung offen",
+    other: "{count} Funkverbindungen offen",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     one: "{count} Übertragung",
     other: "{count} Übertragungen",

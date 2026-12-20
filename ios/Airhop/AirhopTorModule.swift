@@ -123,7 +123,7 @@ final class AirhopTorModule: RCTEventEmitter {
 
   /// A no-op here. Android holds its HTTP stack on a dead proxy; on iOS only
   /// the Nostr WebSocket is proxied, and it is held in JS, while the wallet and
-  /// the update check already refuse while Tor is on.
+  /// Blossom media already refuse while Tor is on.
   @objc
   func holdRoute(
     _ resolve: @escaping RCTPromiseResolveBlock,

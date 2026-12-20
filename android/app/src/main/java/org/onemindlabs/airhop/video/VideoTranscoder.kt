@@ -7,9 +7,8 @@
 // can (HEVC and 10-bit included), applies the track's rotation, tone maps HDR
 // to SDR, drops frames to the target rate and scales with a center crop. A
 // portrait picture is encoded portrait, so its pixels are upright with no
-// rotation flag, as bitchat writes it. Source metadata is stripped at the
-// muxer, since Transformer otherwise copies the source's location into the
-// output.
+// rotation flag. Source metadata is stripped at the muxer, since Transformer
+// otherwise copies the source's location into the output.
 //
 // Threading: Transformer is driven from its own looper thread, which this owns;
 // probes and frame grabs block, so they run on a separate one.
@@ -408,7 +407,7 @@ internal class VideoTranscoder(context: Context) {
     private companion object {
         const val PROGRESS_INTERVAL_MS = 200L
         const val JPEG_QUALITY = 70
-        // AAC-LC mono at 16 kHz, the format bitchat's clips and voice share.
+        // AAC-LC mono at 16 kHz, the format clips and voice share.
         const val AUDIO_SAMPLE_RATE = 16_000
         // The widest layout ChannelMixingMatrix knows how to fold into mono.
         const val MAX_DOWNMIX_CHANNELS = 6

@@ -31,14 +31,13 @@ export function activeMentionQuery(
 }
 
 // Slash commands offered by the "/" quick-picker. Only the ones the thread's
-// send actually acts on appear here, so the list never advertises a command that does
-// nothing. Both are IRC-style emotes: in a DM they target the peer, in a channel
-// they take a trailing @name.
-// Keys, not text: the component translates on render.
+// send acts on appear here, so the list never advertises a command that does
+// nothing. Both are IRC-style emotes: in a DM they target the peer, in a
+// channel they take a trailing @name.
 //
-// `cmd` is NOT a key and is never translated: it is the token the parser
-// matches, and the text these emotes transmit is recognized as an English
-// substring by bitchat on receipt. Only the hint describing it is localized.
+// `hintKey` is a key the component translates on render. `cmd` is never
+// translated: it is the token the parser matches, and the text these emotes
+// transmit is matched as an English substring by bitchat on receipt.
 export const SLASH_COMMANDS: {
   cmd: string;
   emoji: string;

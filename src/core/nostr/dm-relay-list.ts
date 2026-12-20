@@ -1,10 +1,10 @@
 // Our NIP-17 DM relay list (kind 10050): the relays our inbox reads.
 //
 // NIP-17 has a sender skip anyone without one, so a standard client never
-// writes to an account that has not published it. bitchat publishes the
-// same event: signed by the account key, empty content, a `relay` tag for
-// each wss:// relay, at most 8. Location identities publish none; only
-// bitchat writes to them, and it needs no list.
+// writes to an account that has not published it. The event is signed by the
+// account key, with empty content, a `relay` tag for each wss:// relay, at most
+// 8. Location identities publish none; only bitchat writes to them, and it
+// needs no list.
 
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
@@ -12,7 +12,6 @@ import { finalizeEvent, type Event } from "nostr-tools";
 
 export const KIND_DM_RELAY_LIST = 10050;
 
-// bitchat's cap.
 const MAX_LISTED_RELAYS = 8;
 
 export function listedDmRelays(relays: readonly string[]): string[] {

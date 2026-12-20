@@ -22,8 +22,16 @@ const RELAY_MAP_FALLBACK = (
   </div>
 );
 
-const STEPS: { n: string; titleKey: TranslationKey; lineKey: TranslationKey }[] = [
-  { n: "01", titleKey: "home.how.discover.title", lineKey: "home.how.discover.line" },
+const STEPS: {
+  n: string;
+  titleKey: TranslationKey;
+  lineKey: TranslationKey;
+}[] = [
+  {
+    n: "01",
+    titleKey: "home.how.discover.title",
+    lineKey: "home.how.discover.line",
+  },
   { n: "02", titleKey: "home.how.relay.title", lineKey: "home.how.relay.line" },
   { n: "03", titleKey: "home.how.reach.title", lineKey: "home.how.reach.line" },
 ];
@@ -39,7 +47,8 @@ export default function HowItWorks() {
   const T = useT();
   const ForwardArrow = useDirection() === "rtl" ? ArrowLeft : ArrowRight;
   const reduceMotion = useReducedMotion();
-  const { ref: relayMapRef, inView: relayMapInView } = useInView<HTMLDivElement>();
+  const { ref: relayMapRef, inView: relayMapInView } =
+    useInView<HTMLDivElement>();
 
   const ink = "var(--dg-ink)";
   const mute = "var(--dg-mute)";
@@ -88,7 +97,7 @@ export default function HowItWorks() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.2, delay: i * 0.05, ease: "easeOut" }}
-              className="group border-line bg-card hover:border-line-strong relative flex min-h-[228px] flex-col overflow-hidden rounded-2xl border p-6 transition-colors duration-200"
+              className="group relative flex min-h-[228px] flex-col overflow-hidden rounded-2xl border border-line bg-card p-6 transition-colors duration-200 hover:border-line-strong"
             >
               <CardTexture numeral={step.n} />
 
@@ -96,7 +105,7 @@ export default function HowItWorks() {
                 <LeaderLabel as="h3" label={T(step.titleKey)} />
               </div>
 
-              <p className="text-secondary relative mt-3 text-sm leading-relaxed">
+              <p className="relative mt-3 text-sm leading-relaxed text-secondary">
                 {T(step.lineKey)}
               </p>
             </motion.div>
@@ -112,14 +121,18 @@ export default function HowItWorks() {
         >
           <SwipeHint />
 
-          <div className="border-line bg-card overflow-hidden rounded-2xl border">
-            <div className="border-line border-b px-6 py-3 select-none">
-              <p className="label text-secondary text-[10px] font-bold tracking-widest">
+          <div className="overflow-hidden rounded-2xl border border-line bg-card">
+            <div className="border-b border-line px-6 py-3 select-none">
+              <p className="label text-[10px] font-bold tracking-widest text-secondary">
                 <span aria-hidden="true">&#9679;</span> {T("home.how.diagram")}
               </p>
             </div>
 
-            <div className="overflow-x-auto p-6 [contain:layout] sm:p-8" dir="ltr" lang="en">
+            <div
+              className="overflow-x-auto p-6 [contain:layout] sm:p-8"
+              dir="ltr"
+              lang="en"
+            >
               <svg
                 width="850"
                 height="380"
@@ -165,7 +178,11 @@ export default function HowItWorks() {
                 {!reduceMotion && (
                   <>
                     <circle r="3.5" fill={ink}>
-                      <animateMotion dur="1.8s" repeatCount="indefinite" path="M 191,184 H 379" />
+                      <animateMotion
+                        dur="1.8s"
+                        repeatCount="indefinite"
+                        path="M 191,184 H 379"
+                      />
                     </circle>
                     <circle r="3.5" fill={ink}>
                       <animateMotion
@@ -240,14 +257,28 @@ export default function HowItWorks() {
                   y="161"
                   textAnchor="middle"
                   fontSize="8"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
                   fill={mute}
                 >
                   &#9670; BLE RELAY (UP TO 7 HOPS)
                 </text>
 
-                <circle cx="85" cy="65" r="20" fill={fill} stroke={mute} strokeWidth="1.5" />
-                <circle cx="85" cy="58" r="5" fill="none" stroke={mute} strokeWidth="1.5" />
+                <circle
+                  cx="85"
+                  cy="65"
+                  r="20"
+                  fill={fill}
+                  stroke={mute}
+                  strokeWidth="1.5"
+                />
+                <circle
+                  cx="85"
+                  cy="58"
+                  r="5"
+                  fill="none"
+                  stroke={mute}
+                  strokeWidth="1.5"
+                />
                 <path
                   d="M 78,68 Q 78,66 85,66 Q 92,66 92,68"
                   fill="none"
@@ -256,8 +287,22 @@ export default function HowItWorks() {
                   strokeLinecap="round"
                 />
 
-                <circle cx="425" cy="52" r="20" fill={fill} stroke={mute} strokeWidth="1.5" />
-                <circle cx="425" cy="45" r="5" fill="none" stroke={mute} strokeWidth="1.5" />
+                <circle
+                  cx="425"
+                  cy="52"
+                  r="20"
+                  fill={fill}
+                  stroke={mute}
+                  strokeWidth="1.5"
+                />
+                <circle
+                  cx="425"
+                  cy="45"
+                  r="5"
+                  fill="none"
+                  stroke={mute}
+                  strokeWidth="1.5"
+                />
                 <path
                   d="M 418,55 Q 418,53 425,53 Q 432,53 432,55"
                   fill="none"
@@ -270,7 +315,7 @@ export default function HowItWorks() {
                   y="88"
                   textAnchor="middle"
                   fontSize="8"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
                   fill={mute}
                 >
                   RELAY
@@ -281,13 +326,20 @@ export default function HowItWorks() {
                   y="28"
                   textAnchor="middle"
                   fontSize="8"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
                   fontWeight="bold"
                   fill={relay}
                 >
                   NOSTR (ONLINE)
                 </text>
-                <circle cx="765" cy="65" r="20" fill={fill} stroke={relay} strokeWidth="1.5" />
+                <circle
+                  cx="765"
+                  cy="65"
+                  r="20"
+                  fill={fill}
+                  stroke={relay}
+                  strokeWidth="1.5"
+                />
                 <circle cx="765" cy="70" r="2" fill={relay} />
                 <path
                   d="M 758,64 A 10,10 0 0 1 772,64"
@@ -305,8 +357,22 @@ export default function HowItWorks() {
                   opacity="0.55"
                 />
 
-                <circle cx="198" cy="310" r="20" fill={fill} stroke={mute} strokeWidth="1.5" />
-                <circle cx="198" cy="303" r="5" fill="none" stroke={mute} strokeWidth="1.5" />
+                <circle
+                  cx="198"
+                  cy="310"
+                  r="20"
+                  fill={fill}
+                  stroke={mute}
+                  strokeWidth="1.5"
+                />
+                <circle
+                  cx="198"
+                  cy="303"
+                  r="5"
+                  fill="none"
+                  stroke={mute}
+                  strokeWidth="1.5"
+                />
                 <path
                   d="M 191,313 Q 191,311 198,311 Q 205,311 205,313"
                   fill="none"
@@ -319,14 +385,28 @@ export default function HowItWorks() {
                   y="346"
                   textAnchor="middle"
                   fontSize="8"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
                   fill={mute}
                 >
                   CONTACT
                 </text>
 
-                <circle cx="652" cy="310" r="20" fill={fill} stroke={mute} strokeWidth="1.5" />
-                <circle cx="652" cy="303" r="5" fill="none" stroke={mute} strokeWidth="1.5" />
+                <circle
+                  cx="652"
+                  cy="310"
+                  r="20"
+                  fill={fill}
+                  stroke={mute}
+                  strokeWidth="1.5"
+                />
+                <circle
+                  cx="652"
+                  cy="303"
+                  r="5"
+                  fill="none"
+                  stroke={mute}
+                  strokeWidth="1.5"
+                />
                 <path
                   d="M 645,313 Q 645,311 652,311 Q 659,311 659,313"
                   fill="none"
@@ -343,7 +423,14 @@ export default function HowItWorks() {
                   ] as { cx: number; label: string }[]
                 ).map(({ cx, label }) => (
                   <g key={cx}>
-                    <circle cx={cx} cy="190" r="40" fill={fill} stroke={ink} strokeWidth="2" />
+                    <circle
+                      cx={cx}
+                      cy="190"
+                      r="40"
+                      fill={fill}
+                      stroke={ink}
+                      strokeWidth="2"
+                    />
                     <circle
                       cx={cx}
                       cy="190"
@@ -363,13 +450,20 @@ export default function HowItWorks() {
                       stroke={ink}
                       strokeWidth="1.8"
                     />
-                    <circle cx={cx} cy="202" r="2" fill="none" stroke={ink} strokeWidth="1.5" />
+                    <circle
+                      cx={cx}
+                      cy="202"
+                      r="2"
+                      fill="none"
+                      stroke={ink}
+                      strokeWidth="1.5"
+                    />
                     <text
                       x={cx}
                       y="248"
                       textAnchor="middle"
                       fontSize="12"
-                      fontFamily="JetBrains Mono, monospace"
+                      fontFamily="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
                       fontWeight="bold"
                       fill={ink}
                     >
@@ -380,13 +474,18 @@ export default function HowItWorks() {
               </svg>
             </div>
 
-            <div className="divide-line border-line grid grid-cols-2 divide-x divide-y border-t select-none sm:grid-cols-4 sm:divide-y-0 max-sm:[&>:nth-child(2)]:border-e-0 max-sm:[&>:nth-child(3)]:border-b-0">
-              <div className="text-secondary mono flex items-center justify-center gap-2.5 px-4 py-4 text-[11px]">
-                <span className="border-ink bg-card h-3 w-3 shrink-0 rounded-full border-2" />
+            <div className="grid grid-cols-2 divide-x divide-y divide-line border-t border-line select-none sm:grid-cols-4 sm:divide-y-0 max-sm:[&>:nth-child(2)]:border-e-0 max-sm:[&>:nth-child(3)]:border-b-0">
+              <div className="mono flex items-center justify-center gap-2.5 px-4 py-4 text-[11px] text-secondary">
+                <span className="h-3 w-3 shrink-0 rounded-full border-2 border-ink bg-card" />
                 <span>{T(LEGEND_KEYS[0])}</span>
               </div>
-              <div className="text-secondary mono flex items-center justify-center gap-2.5 px-4 py-4 text-[11px]">
-                <svg width="32" height="8" className="shrink-0" aria-hidden="true">
+              <div className="mono flex items-center justify-center gap-2.5 px-4 py-4 text-[11px] text-secondary">
+                <svg
+                  width="32"
+                  height="8"
+                  className="shrink-0"
+                  aria-hidden="true"
+                >
                   <line
                     x1="0"
                     y1="4"
@@ -399,8 +498,13 @@ export default function HowItWorks() {
                 </svg>
                 <span>{T(LEGEND_KEYS[1])}</span>
               </div>
-              <div className="text-secondary mono flex items-center justify-center gap-2.5 px-4 py-4 text-[11px]">
-                <svg width="32" height="8" className="shrink-0" aria-hidden="true">
+              <div className="mono flex items-center justify-center gap-2.5 px-4 py-4 text-[11px] text-secondary">
+                <svg
+                  width="32"
+                  height="8"
+                  className="shrink-0"
+                  aria-hidden="true"
+                >
                   <line
                     x1="0"
                     y1="4"
@@ -413,8 +517,13 @@ export default function HowItWorks() {
                 </svg>
                 <span>{T(LEGEND_KEYS[2])}</span>
               </div>
-              <div className="text-secondary mono flex items-center justify-center gap-2.5 px-4 py-4 text-[11px]">
-                <svg width="32" height="8" className="shrink-0" aria-hidden="true">
+              <div className="mono flex items-center justify-center gap-2.5 px-4 py-4 text-[11px] text-secondary">
+                <svg
+                  width="32"
+                  height="8"
+                  className="shrink-0"
+                  aria-hidden="true"
+                >
                   <line
                     x1="0"
                     y1="4"
@@ -433,7 +542,7 @@ export default function HowItWorks() {
 
           <div
             ref={relayMapRef}
-            className="border-line bg-card mt-4 overflow-hidden rounded-2xl border"
+            className="mt-4 overflow-hidden rounded-2xl border border-line bg-card"
           >
             {relayMapInView ? (
               <Suspense fallback={RELAY_MAP_FALLBACK}>

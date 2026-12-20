@@ -61,11 +61,10 @@ export interface Contact {
   verification?: "in-person" | "fingerprint";
   // The peer's Nostr public key (secp256k1 hex), once we've learned it from a
   // v2 QR card or inside a mesh session. This is what makes an out-of-range
-  // contact reachable over the internet: the registry forgets a peer's npub 60s
-  // after their radio disappears, but a contact keeps it for good, so a DM to
-  // someone who has left Bluetooth range (or was never in it) can still fall
-  // back to a gift-wrapped Nostr DM. Absent for contacts we only know by peer
-  // ID.
+  // contact reachable over the internet: the registry holds a peer's npub in
+  // memory only, but a contact keeps it for good, so a DM to someone who has
+  // left Bluetooth range (or was never in it) can still fall back to a
+  // gift-wrapped Nostr DM. Absent for contacts we only know by peer ID.
   nostrPubkeyHex?: string;
   // A name only you see, kept apart from `nickname` above.
   //

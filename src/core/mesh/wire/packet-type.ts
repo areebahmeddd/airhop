@@ -6,7 +6,7 @@
 // Airhop's own types live at 0x50 and up; see the note there before adding one.
 export const enum PacketType {
   ANNOUNCE = 0x01, // "I'm here" with nickname
-  CHANNEL_MSG = 0x02, // Public channel message
+  CHANNEL_MSG = 0x02, // #bluetooth message, bare UTF-8
   LEAVE = 0x03, // Peer departing
   COURIER_ENV = 0x04, // Store-and-forward envelope
   NOISE_HANDSHAKE = 0x10, // Noise XX handshake (init or response)
@@ -27,9 +27,7 @@ export const enum PacketType {
   // It assigns forward, up to 0x2D (live video), so anything just past its
   // last allocated value is contested ground: one byte with two meanings
   // makes each side's parser depend on the other's validation to not misfire.
-  // 0x50 leaves them 34 values of room, and conformance.test.ts fails if they
-  // come within 16, so a future collision surfaces in CI rather than in the
-  // field. bitchat relays these types unread.
+  // 0x50 leaves them 34 values of room. bitchat relays these types unread.
   CHANNEL_ENC = 0x50, // Airhop private channel: XChaCha20-Poly1305 sealed msg
   // Not 0x02: bitchat's BLE mesh has one public room, so a location cell sent as
   // 0x02 would render there, addressed to an audience its author never chose, on

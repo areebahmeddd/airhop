@@ -485,7 +485,8 @@ describe("relayDecision", () => {
       const ttl = deg >= 6 ? 4 : 6;
       expectRelay(pkt(PacketType.FRAGMENT), deg, ttl, STREAM);
       expectRelay(pkt(PacketType.VOICE_FRAME), deg, ttl, STREAM);
-      expectRelay(pkt(PacketType.VIDEO_FRAME), deg, ttl, STREAM);
+      // 2 hops: the relayed copy is the last.
+      expectRelay(pkt(PacketType.VIDEO_FRAME), deg, 1, STREAM);
     },
   );
 
@@ -547,5 +548,7 @@ describe("relayDecision", () => {
     expect(relayLimit(PacketType.CHANNEL_MSG, false, 6)).toBe(5);
     expect(relayLimit(PacketType.VOICE_FRAME, false, 4)).toBe(7);
     expect(relayLimit(PacketType.FRAGMENT, false, 6)).toBe(5);
+    expect(relayLimit(PacketType.VIDEO_FRAME, false, 0)).toBe(2);
+    expect(relayLimit(PacketType.VIDEO_FRAME, false, 12)).toBe(2);
   });
 });

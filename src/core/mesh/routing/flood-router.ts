@@ -7,7 +7,7 @@
 //   - Relay is delayed by a random jitter so the room's relays do not collide.
 //   - Duplicate packets (same ID within 5 min) are dropped silently. Unlike
 //     bitchat, which cancels its pending relay on a duplicate once it has
-//     more than two neighbors, a duplicate never cancels this node's: Bluetooth
+//     more than 2 neighbors, a duplicate never cancels this node's: Bluetooth
 //     links are point to point, so a neighbor's copy reaching us says nothing
 //     about whether our other neighbors have it.
 //
@@ -28,33 +28,38 @@ import {
 import { isRelayFirmwareType } from "../wire/packet-type";
 import { Deduplicator } from "./deduplicator";
 
-// bitchat's default TTL. Anything higher is clamped.
+// Default TTL. Anything higher is clamped.
 const DEFAULT_TTL = 7;
 
-// Neighbor count at which the mesh counts as dense, bitchat's threshold.
+// Neighbor count at which the mesh counts as dense.
 const HIGH_DEGREE_THRESHOLD = 6;
 
-// Media fragments and live voice and video: bleFragmentRelayTtlCap and
-// bleFragmentRelayTtlCapDense, then bleFragmentRelayMinDelayMs and MaxDelayMs.
-// A stream emits 15 to 24 packets a second into a 350 ms jitter buffer, so the
-// ordinary window (up to 220 ms a hop) would spend the buffer in three hops.
+// Media fragments and live voice, whose jitter live video shares. A stream
+// emits 15 to 24 packets a second into a 350 ms jitter buffer, so the ordinary
+// window (up to 220 ms a hop) would spend the buffer in 3 hops.
 const STREAM_TTL_CAP = 7;
 const STREAM_TTL_CAP_DENSE = 5;
 const STREAM_MIN_DELAY_MS = 8;
 const STREAM_MAX_DELAY_MS = 25;
 
-// Other broadcasts, by degree (RelayController's clamp).
+// Live video reaches 2 hops, the streamer's neighbors and theirs. A relay
+// writes every packet once per neighbor, so each further hop loads another
+// ring of radios for a picture that degrades on the way.
+const LIVE_VIDEO_TTL = 2;
+
+// Other broadcasts, by degree.
 const BROADCAST_TTL_CAP_DENSE = 5;
 const BROADCAST_TTL_CAP_MID = 6;
 const BROADCAST_TTL_CAP_MID_PRIORITY = 7;
 
 // Live voice and video IDs, in a set of their own so a room stream cannot
 // push chat out of the 5 minute window (a DM stream is `NOISE_ENCRYPTED`, its
-// type unknown until decrypted, and shares the message set). Held for 150 s: the 30 s past which
-// mayRelay refuses a live frame (PTT_FRAME_MAX_AGE_MS) plus the 2 minutes a
-// sender's clock may run ahead (PACKET_MAX_SKEW_MS), since only the past is
-// bounded and a frame dated ahead stays fresh that much longer. A copy
-// replayed after the ID left would otherwise be handled and relayed again.
+// type unknown until decrypted, and shares the message set). Held for 150 s:
+// the 30 s past which mayRelay refuses a live frame (PTT_FRAME_MAX_AGE_MS)
+// plus the 2 minutes a sender's clock may run ahead (PACKET_MAX_SKEW_MS),
+// since only the past is bounded and a frame dated ahead stays fresh that much
+// longer. A copy replayed after the ID left would otherwise be handled and
+// relayed again.
 // 10,000 holds that window at Bluetooth rates (about 35 IDs a second for a
 // stream plus a push-to-talk burst); a Wi-Fi-rate stream evicts sooner, and
 // the voice player's and receiver's own memories of finished bursts and
@@ -79,16 +84,17 @@ export interface RelayDecision {
 // with, before its own hop is taken off. Shared with originTtl, so what this
 // node authors starts inside the range its neighbors' relays produce.
 //
-// Live media floods like a fragment, a stream that a dense graph must
-// contain; announces and urgent board posts get a hop more than other traffic
-// at mid degree; a thin chain (degree 2 or less) relays at full depth, since
-// every hop counts there and flooding costs little.
+// Live voice floods like a fragment, a stream a dense graph must contain, and
+// live video stops at 2 hops. Announces and urgent board posts get a hop more
+// than other traffic at mid degree. A thin chain (degree 2 or less) relays at
+// full depth, since every hop counts there and flooding costs little.
 export function relayLimit(
   type: PacketType,
   isUrgentBoard: boolean,
   degree: number,
 ): number {
   const dense = degree >= HIGH_DEGREE_THRESHOLD;
+  if (type === PacketType.VIDEO_FRAME) return LIVE_VIDEO_TTL;
   if (isStream(type)) {
     return dense ? STREAM_TTL_CAP_DENSE : STREAM_TTL_CAP;
   }
@@ -99,9 +105,8 @@ export function relayLimit(
     : BROADCAST_TTL_CAP_MID;
 }
 
-// Types that travel to one peer, given a recipient: bitchat's directed set. A
-// directed packet is relayed at full depth with no clamp, since fewer hops
-// means fewer deliveries.
+// Types that travel to one peer, given a recipient. A directed packet is
+// relayed at full depth with no clamp, since fewer hops means fewer deliveries.
 function isDirectedType(type: PacketType): boolean {
   switch (type) {
     case PacketType.NOISE_ENCRYPTED:
@@ -119,9 +124,8 @@ function randomInt(min: number, max: number): number {
   return min + Math.floor(Math.random() * (max - min + 1));
 }
 
-// Ordinary broadcast jitter, by degree (RelayController's windows). Sparse
-// relays go almost at once; the denser the room, the wider its relays spread
-// so they do not collide on the air.
+// Ordinary broadcast jitter, by degree. Sparse relays go almost at once, and
+// the denser the room, the wider its relays spread so they do not collide.
 function broadcastDelayMs(degree: number): number {
   if (degree <= 2) return randomInt(10, 40);
   if (degree <= 5) return randomInt(60, 150);
@@ -129,8 +133,7 @@ function broadcastDelayMs(degree: number): number {
   return randomInt(100, 220);
 }
 
-// Whether to relay `packet`, and how, or null for no relay. The same decision
-// bitchat makes from the same inputs.
+// Whether to relay `packet`, and how, or null for no relay.
 //
 // A recipient means the packet is not a broadcast. An all-0xFF recipient is the
 // broadcast sentinel and counts as none here, so such a fragment is clamped
@@ -174,8 +177,8 @@ export function relayDecision(
     };
   }
 
-  // ttlCap is at least 2 here and every limit at least 5, so the max(2, ...)
-  // and ttlLimit > 1 guards RelayController carries never bind.
+  // ttlCap and every limit are at least 2 here, so the relayed TTL is at
+  // least 1.
   const isUrgentBoard =
     packet.type === PacketType.BOARD_POST && boardUrgentFlag(packet.payload);
   const limit = Math.min(
@@ -194,8 +197,7 @@ export class FloodRouter {
   private readonly dedup = new Deduplicator();
   // Fragments in a set of their own. One 1 MiB file is over two thousand of
   // them, which in the shared set would push every message ID out in about
-  // half a minute instead of five. bitchat keeps fragments out of its
-  // message dedup entirely; a set is still needed here, since fragments are
+  // half a minute instead of five. A set is still needed, since fragments are
   // relayed and a loop must end.
   private readonly fragmentDedup = new Deduplicator();
   private readonly liveDedup = new Deduplicator(
@@ -221,13 +223,9 @@ export class FloodRouter {
     return this.dedupFor(packet).has(computePacketId(packet));
   }
 
-  // Process an incoming packet.
-  //
-  // Returns true if the packet is new (caller should handle it locally).
-  // Returns false if the packet is a duplicate (caller should drop silently).
-  //
-  // When the packet is new and relayDecision allows, a relay is scheduled
-  // through the provided send function.
+  // Records the ID and returns true for a new packet, which the caller then
+  // handles, scheduling a relay through `send` when relayDecision allows. A
+  // duplicate returns false and is dropped silently.
   receive(packet: Packet, send: SendFn): boolean {
     const pid = computePacketId(packet);
     const dedup = this.dedupFor(packet);

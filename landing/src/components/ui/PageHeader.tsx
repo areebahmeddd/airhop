@@ -18,7 +18,7 @@ export default function PageHeader({
     <header className="max-w-3xl">
       <Link
         to="/"
-        className="group text-secondary hover:text-ink inline-flex min-h-11 items-center gap-1.5 text-sm transition-colors duration-150"
+        className="group inline-flex min-h-11 items-center gap-1.5 text-sm text-secondary transition-colors duration-150 hover:text-ink"
       >
         <BackArrow
           className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5"
@@ -27,11 +27,13 @@ export default function PageHeader({
         {T("common.back_to_home")}
       </Link>
 
-      <p className="label text-secondary mt-6 text-[11px] font-semibold tracking-[0.2em]">
+      <p className="label mt-6 text-[11px] font-semibold tracking-[0.2em] text-secondary">
         {eyebrow}
       </p>
-      <h1 className="text-ink mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
-      {meta ? <p className="text-secondary mt-2 text-sm">{meta}</p> : null}
+      <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        {title}
+      </h1>
+      {meta ? <p className="mt-2 text-sm text-secondary">{meta}</p> : null}
     </header>
   );
 }

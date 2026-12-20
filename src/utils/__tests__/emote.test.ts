@@ -222,7 +222,7 @@ describe("expandEmote", () => {
     }
   });
 
-  it("sends the bytes it always has", () => {
+  it("sends the fixed hug and slap text a receiver matches", () => {
     expect(expandEmote("/hug @alice", "bob", false)).toEqual({
       kind: "emote",
       text: "* 🫂 bob hugs alice *",

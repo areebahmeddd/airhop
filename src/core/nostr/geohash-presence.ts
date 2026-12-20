@@ -5,12 +5,10 @@
 // on each cell's own relays. The event carries the cell in a `g` tag and an
 // empty body. Subscribers learn that the sender's Nostr pubkey is in that cell.
 //
-// Privacy: presence is only broadcast at precision-5 (~5 km x 5 km) and
-// coarser cells: never at precision 6+ which would reveal exact location.
-// Presence heartbeats are ephemeral (kind 2xxxx in Nostr) and are not
+// Privacy: presence is only broadcast at precision 5 (~5 km x 5 km) and
+// coarser, never at 6 or finer, which would place the phone to within about a
+// kilometer. Heartbeats are ephemeral (kind 2xxxx in Nostr) and are not
 // persisted by relays.
-//
-// Heartbeat interval: 40-80 s (jittered).
 
 import type { Event } from "nostr-tools";
 import { finalizeEvent } from "nostr-tools";
@@ -225,8 +223,8 @@ export class GeohashPresence {
       tags.push([TAG_MESSAGE_ID, msgId.slice(0, 32)]);
     }
     // Teleport marker: this sender is posting into a cell they are not
-    // physically in. bitchat tags the same way (["t","teleport"]) so its
-    // participant list shows them as teleported rather than nearby.
+    // physically in. Tagged ["t","teleport"] so participant lists show them as
+    // teleported rather than nearby.
     if (teleported) tags.push(["t", "teleport"]);
     const event = finalizeEvent(
       {

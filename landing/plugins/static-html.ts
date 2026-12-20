@@ -75,7 +75,9 @@ function headBlock(page: PageSeo, language: LanguageCode): string {
   if (page.translated) {
     for (const code of LANGUAGE_ORDER) {
       if (code === language) continue;
-      lines.push(`<meta property="og:locale:alternate" content="${LANGUAGES[code].ogLocale}" />`);
+      lines.push(
+        `<meta property="og:locale:alternate" content="${LANGUAGES[code].ogLocale}" />`,
+      );
     }
 
     for (const link of alternates(page.path)) {
@@ -119,9 +121,14 @@ const HEAD_END = "</head>";
 
 const MANIFEST = path.join(".vite", "manifest.json");
 
-async function catalogPreloads(root: string): Promise<Map<LanguageCode, string>> {
+async function catalogPreloads(
+  root: string,
+): Promise<Map<LanguageCode, string>> {
   const file = path.join(root, MANIFEST);
-  const manifest = JSON.parse(await readFile(file, "utf8")) as Record<string, { file: string }>;
+  const manifest = JSON.parse(await readFile(file, "utf8")) as Record<
+    string,
+    { file: string }
+  >;
   const preloads = new Map<LanguageCode, string>();
 
   for (const language of LANGUAGE_ORDER) {
@@ -143,7 +150,10 @@ async function inlineStylesheet(root: string, shell: string): Promise<string> {
   const match = STYLESHEET.exec(shell);
   if (!match) return shell;
 
-  const css = await readFile(path.join(root, match[1].replace(/^\//, "")), "utf8");
+  const css = await readFile(
+    path.join(root, match[1].replace(/^\//, "")),
+    "utf8",
+  );
   return shell.replace(match[0], () => `<style>${css}</style>`);
 }
 
@@ -154,16 +164,24 @@ async function inlineBootScript(
   const match = BOOT_SCRIPT.exec(shell);
   if (!match) return { shell, hash: null };
 
-  const js = await readFile(path.join(root, match[1].replace(/^\//, "")), "utf8");
+  const js = await readFile(
+    path.join(root, match[1].replace(/^\//, "")),
+    "utf8",
+  );
   const hash = createHash("sha256").update(js, "utf8").digest("base64");
-  return { shell: shell.replace(match[0], () => `<script>${js}</script>`), hash: `sha256-${hash}` };
+  return {
+    shell: shell.replace(match[0], () => `<script>${js}</script>`),
+    hash: `sha256-${hash}`,
+  };
 }
 
 async function allowInlineBoot(root: string, hash: string) {
   const file = path.join(root, "_headers");
   const headers = await readFile(file, "utf8");
   if (!headers.includes(CSP_SCRIPT_SRC)) {
-    throw new Error(`static-html: _headers has no "${CSP_SCRIPT_SRC}" to extend`);
+    throw new Error(
+      `static-html: _headers has no "${CSP_SCRIPT_SRC}" to extend`,
+    );
   }
   await writeFile(
     file,
@@ -186,11 +204,15 @@ export function staticHtml(): Plugin {
       const built = await readFile(path.join(root, "index.html"), "utf8");
 
       if (!BLOCK.test(built)) {
-        this.error("static-html: index.html is missing the <!-- seo:start --> block");
+        this.error(
+          "static-html: index.html is missing the <!-- seo:start --> block",
+        );
       }
 
       if (!ROOT_TAG.test(built)) {
-        this.error("static-html: index.html is missing an <html> tag to localize");
+        this.error(
+          "static-html: index.html is missing an <html> tag to localize",
+        );
       }
 
       await Promise.all(LANGUAGE_ORDER.map((code) => loadCatalog(code)));
@@ -206,7 +228,8 @@ export function staticHtml(): Plugin {
         const localized = preload
           ? shell.replace(
               HEAD_END,
-              () => `  <link rel="modulepreload" crossorigin href="${preload}" />\n  ${HEAD_END}`,
+              () =>
+                `  <link rel="modulepreload" crossorigin href="${preload}" />\n  ${HEAD_END}`,
             )
           : shell;
 

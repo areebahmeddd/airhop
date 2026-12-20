@@ -223,6 +223,7 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "Rời {name}? Bạn sẽ không nhận tin nhắn của kênh nữa, và lịch sử của nó bị gỡ khỏi thiết bị này.",
   "chat.channels.more_options": "Thêm tùy chọn cho {name}",
+  "chat.channels.row_hint": "Chạm hai lần rồi giữ để xem thêm tùy chọn",
   "chat.channels.teleported_tag": "{level}  ·  từ xa",
 
   // ---- Chats: direct message list ----
@@ -235,8 +236,6 @@ export const strings: Strings = {
     "Việc này gỡ cuộc trò chuyện khỏi danh sách của bạn và xóa tin nhắn của nó. Liên hệ vẫn được giữ, và một tin nhắn mới từ họ sẽ mở một cuộc trò chuyện mới.",
   "chat.dm.in_range": "trong tầm",
   "chat.dm.row_hint": "Chạm hai lần rồi giữ để xem thêm tùy chọn",
-  "chat.channels.row_hint": "Chạm hai lần rồi giữ để xem thêm tùy chọn",
-  "chat.draft_preview": "Bản nháp: {draft}",
   "chat.dm.none": "Không có tin nhắn riêng",
   "chat.dm.none_desc":
     "Vào thẻ Mạng lưới và chạm một nút mạng để bắt đầu tin nhắn riêng được mã hóa.",
@@ -244,8 +243,6 @@ export const strings: Strings = {
   "chat.group.info": "Thông tin nhóm",
   "chat.dm.pin": "Ghim cuộc trò chuyện",
   "chat.dm.unpin": "Bỏ ghim cuộc trò chuyện",
-  "chat.pin_limit": "Chỉ có thể ghim tối đa {max} cuộc trò chuyện",
-  "chat.pin_limit_body": "Bỏ ghim một cuộc trò chuyện để có chỗ.",
   "chat.dm.mute": "Tắt tiếng cuộc trò chuyện",
   "chat.dm.unmute": "Bật tiếng cuộc trò chuyện",
   "chat.dm.clear_body":
@@ -268,6 +265,7 @@ export const strings: Strings = {
   "chat.more": "Thêm",
   "chat.no_messages": "Chưa có tin nhắn nào",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "Bản nháp: {draft}",
   "chat.presence.nearby_none": "Không có ai ở gần",
   "chat.presence.active_none": "Không có ai đang hoạt động",
   "chat.you": "Bạn",
@@ -275,6 +273,8 @@ export const strings: Strings = {
   "chat.a11y.group": "Nhóm {name}",
   "chat.a11y.muted": "đã tắt tiếng",
   "chat.a11y.pinned": "đã ghim",
+  "chat.pin_limit": "Chỉ có thể ghim tối đa {max} cuộc trò chuyện",
+  "chat.pin_limit_body": "Bỏ ghim một cuộc trò chuyện để có chỗ.",
 
   // ---- Chats: start something new ----
   "chat.new.title": "Bắt đầu một cuộc trò chuyện mới",
@@ -509,7 +509,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "Nhảy tới tin nhắn mới nhất",
   "chat.thread.nostr_key": "Khóa công khai Nostr",
   "chat.thread.in_range": "Trong tầm",
-  "chat.voice.not_recorded": "Tin nhắn thoại không ghi được",
   "chat.thread.message": "Tin nhắn",
   "chat.thread.message_placeholder": "Tin nhắn…",
   "chat.thread.length_full": "Tin nhắn đã đầy",
@@ -605,9 +604,16 @@ export const strings: Strings = {
   "chat.info.sending": "Đang gửi…",
   "chat.info.failed": "Gửi thất bại",
   "chat.info.courier": "Được một người bạn mang giúp",
+  "chat.info.courier_desc":
+    "Đã giao cho mạng lưới chuyển đi trong khả năng tốt nhất",
   "chat.info.sent": "Đã gửi",
   "chat.info.queued": "Đang đợi gửi",
+  "chat.info.queued_desc":
+    "Được giữ trên điện thoại này cho tới khi có đường tới họ",
   "chat.info.waiting": "Đang chờ…",
+  "chat.info.reclaimed": "Đã thu hồi",
+  "chat.info.reclaimed_desc":
+    "Bạn đã lấy khoản thanh toán này về ví của mình, nên nó sẽ không được chuyển đi",
   "chat.action.info": "Thông tin tin nhắn",
   "chat.action.save_photos": "Lưu vào ảnh",
   "chat.action.save_copy": "Lưu một bản",
@@ -649,48 +655,6 @@ export const strings: Strings = {
   "chat.attach.live": "Phát trực tiếp",
   "chat.attach.live_desc": "Phát camera của bạn cho người ở gần",
   "chat.attach.title": "Đính kèm",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "Đã chia sẻ vị trí",
-  "chat.location.received_summary": "Đã chia sẻ vị trí của họ",
-  "chat.location.title": "Vị trí",
-  "chat.location.away": "{distance} về phía {direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "Mở trong Bản đồ",
-  "chat.location.no_forward": "Vị trí không được chuyển tiếp",
-  "chat.location.no_forward_body":
-    "Một vị trí chỉ gửi cho một người. Hãy chia sẻ vị trí của chính bạn nếu bạn muốn người khác có nó.",
-  "chat.location.no_fix": "Cho phép định vị để biết chỗ này cách bao xa",
-  "chat.location.send_title": "Gửi vị trí của bạn",
-  "chat.location.send_body":
-    "{name} sẽ thấy một điểm: nơi bạn đang ở lúc này. Nó không cập nhật liên tục.",
-  "chat.location.send": "Gửi vị trí",
-  "chat.location.finding": "Đang tìm vị trí của bạn…",
-  "chat.location.no_location": "Không lấy được vị trí của bạn",
-  "chat.location.no_location_body":
-    "Hãy cho phép truy cập vị trí và bảo đảm dịch vụ định vị đang bật, rồi thử lại.",
-  "chat.location.not_delivered": "Không gửi được vị trí của bạn",
-  "chat.location.not_delivered_body":
-    "Một vị trí chỉ đáng gửi khi nó còn hiện thời, nên nó không xếp hàng để gửi sau. Hãy thử lại khi liên lạc được với {name}.",
-  "chat.location.direction.n": "bắc",
-  "chat.location.direction.ne": "đông bắc",
-  "chat.location.direction.e": "đông",
-  "chat.location.direction.se": "đông nam",
-  "chat.location.direction.s": "nam",
-  "chat.location.direction.sw": "tây nam",
-  "chat.location.direction.w": "tây",
-  "chat.location.direction.nw": "tây bắc",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "Đã gọi chuông",
-  "chat.ring.received_summary": "Đã gọi chuông cho bạn",
-  "chat.ring.alert.title": "{sender} đang gọi chuông",
-  "chat.ring.alert.body": "Hãy kiểm tra tin nhắn của bạn",
-  "chat.ring.alert.open": "Mở",
-  "chat.ring.alert.snooze": "Tạm hoãn 1 giờ",
-  "chat.ring.sent_snoozed": "Đã gọi chuông · tạm hoãn",
-  "chat.ring.sent_too_soon": "Đã gọi chuông · quá sớm",
-  "chat.ring.sent_not_allowed": "Đã gọi chuông · không được phép",
   "chat.attach.send_anyway": "Vẫn gửi",
   "chat.attach.bitchat_unopenable": "Họ có thể không mở được tệp này",
   "chat.attach.bitchat_unopenable_body":
@@ -771,6 +735,48 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "Kênh vị trí tới được mọi người qua Internet, còn ảnh, tệp và tin nhắn thoại thì đi bằng Bluetooth, nên chúng sẽ chẳng bao giờ tới nơi.",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "Đã chia sẻ vị trí",
+  "chat.location.received_summary": "Đã chia sẻ vị trí của họ",
+  "chat.location.title": "Vị trí",
+  "chat.location.away": "{distance} về phía {direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "Mở trong Bản đồ",
+  "chat.location.no_forward": "Vị trí không được chuyển tiếp",
+  "chat.location.no_forward_body":
+    "Một vị trí chỉ gửi cho một người. Hãy chia sẻ vị trí của chính bạn nếu bạn muốn người khác có nó.",
+  "chat.location.no_fix": "Cho phép định vị để biết chỗ này cách bao xa",
+  "chat.location.send_title": "Gửi vị trí của bạn",
+  "chat.location.send_body":
+    "{name} sẽ thấy một điểm: nơi bạn đang ở lúc này. Nó không cập nhật liên tục.",
+  "chat.location.send": "Gửi vị trí",
+  "chat.location.finding": "Đang tìm vị trí của bạn…",
+  "chat.location.no_location": "Không lấy được vị trí của bạn",
+  "chat.location.no_location_body":
+    "Hãy cho phép truy cập vị trí và bảo đảm dịch vụ định vị đang bật, rồi thử lại.",
+  "chat.location.not_delivered": "Không gửi được vị trí của bạn",
+  "chat.location.not_delivered_body":
+    "Một vị trí chỉ đáng gửi khi nó còn hiện thời, nên nó không xếp hàng để gửi sau. Hãy thử lại khi liên lạc được với {name}.",
+  "chat.location.direction.n": "bắc",
+  "chat.location.direction.ne": "đông bắc",
+  "chat.location.direction.e": "đông",
+  "chat.location.direction.se": "đông nam",
+  "chat.location.direction.s": "nam",
+  "chat.location.direction.sw": "tây nam",
+  "chat.location.direction.w": "tây",
+  "chat.location.direction.nw": "tây bắc",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "Đã gọi chuông",
+  "chat.ring.received_summary": "Đã gọi chuông cho bạn",
+  "chat.ring.alert.title": "{sender} đang gọi chuông",
+  "chat.ring.alert.body": "Hãy kiểm tra tin nhắn của bạn",
+  "chat.ring.alert.open": "Mở",
+  "chat.ring.alert.snooze": "Tạm hoãn 1 giờ",
+  "chat.ring.sent_snoozed": "Đã gọi chuông · tạm hoãn",
+  "chat.ring.sent_too_soon": "Đã gọi chuông · quá sớm",
+  "chat.ring.sent_not_allowed": "Đã gọi chuông · không được phép",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "Không dùng được tin nhắn thoại ở đây",
   "chat.voice.hold_live": "Giữ để nói trực tiếp",
@@ -782,6 +788,7 @@ export const strings: Strings = {
   "chat.voice.limit_reached": "Đã đạt giới hạn hai phút, thả ra để gửi",
   "chat.voice.limit_sent": "Đã đạt giới hạn hai phút, tin nhắn đã gửi",
   "chat.voice.stop_send": "Dừng ghi âm và gửi",
+  "chat.voice.not_recorded": "Tin nhắn thoại không ghi được",
   "chat.video_note.hold": "Giữ để quay ghi chú video",
   "chat.video_note.a11y_toggle": "Chạm hai lần để bắt đầu hoặc dừng quay.",
   "chat.video_note.not_recorded": "Ghi chú video chưa được quay",
@@ -809,17 +816,6 @@ export const strings: Strings = {
     "Mọi người trong phạm vi Bluetooth đều xem được.",
   "chat.live_video.audience_dm": "Chỉ {name} xem được.",
   "chat.live_video.nobody": "Hiện không có ai trong phạm vi để xem.",
-  "chat.live_video.quality_low": "Thấp",
-  "chat.live_video.quality_medium": "Trung bình",
-  "chat.live_video.quality_high": "Cao",
-  "chat.live_video.quality_low_hint":
-    "Đến được người cách vài bước nhảy qua Bluetooth",
-  "chat.live_video.quality_medium_hint":
-    "Nét hơn, cho người xem qua Wi-Fi Aware hoặc cùng Wi-Fi",
-  "chat.live_video.quality_high_hint":
-    "Nét nhất, cho người xem qua Wi-Fi Aware hoặc cùng Wi-Fi",
-  "chat.live_video.quality_needs_wifi": "Cần Wi-Fi ở gần",
-  "chat.live_video.quality_bluetooth_note": "Trung bình và Cao cần Wi-Fi ở gần",
   "chat.live_video.signal_good": "Đang theo kịp",
   "chat.live_video.signal_weak": "Đang chậm lại",
   "chat.live_video.signal_poor": "Quá chậm cho video, chỉ đang gửi âm thanh",
@@ -864,13 +860,6 @@ export const strings: Strings = {
     "Mọi thứ trong token này đã có sẵn trong ví của bạn, nên không có gì được thêm vào.",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc":
-    "Đã giao cho mạng lưới chuyển đi trong khả năng tốt nhất",
-  "chat.info.queued_desc":
-    "Được giữ trên điện thoại này cho tới khi có đường tới họ",
-  "chat.info.reclaimed": "Đã thu hồi",
-  "chat.info.reclaimed_desc":
-    "Bạn đã lấy khoản thanh toán này về ví của mình, nên nó sẽ không được chuyển đi",
   "chat.info.about": "Giới thiệu",
   "chat.info.group_desc":
     "Một nhóm riêng tư. Chỉ thành viên mới đọc được, qua Bluetooth hay internet.",
@@ -1254,7 +1243,7 @@ export const strings: Strings = {
   "wallet.send.building": "Đang dựng…",
   "wallet.send.build": "Dựng token",
   "wallet.send.inexact_body":
-    "Các đồng của bạn không tạo ra được đúng {amount} {unit} khi ngoại tuyến. Token nhỏ nhất bạn dựng được là {spend} {unit}, mà ngoại tuyến thì không có tiền thối: phần dư {extra} {unit} sẽ thuộc về người nhận.\n\nLàm mới ở nhà đúc khi có mạng sẽ chia các đồng của bạn thành các mệnh giá tạo ra đúng số này.",
+    "Các đồng của bạn không tạo ra được đúng {amount} {unit} khi ngoại tuyến. Token nhỏ nhất bạn dựng được là {spend} {unit}, mà ngoại tuyến thì không có tiền thối: phần dư {extra} {unit} sẽ thuộc về người nhận.",
   "wallet.send.send_amount": "Gửi {amount}",
   "wallet.send.sent_to": "Đã gửi {amount} {unit} cho {name}",
   "wallet.send.sent_to_body":
@@ -1588,7 +1577,7 @@ export const strings: Strings = {
     "Dịch vụ mạng lưới không chạy, nên không có cách nào giao token đi. Chưa có khoản nào bị trừ.",
   "wallet.xfer.could_not_send": "Không gửi được",
   "wallet.xfer.inexact_body":
-    "Các đồng của bạn không tạo ra được đúng {amount} {unit} khi ngoại tuyến. Token nhỏ nhất bạn dựng được là {spend} {unit}, và phần dư {extra} {unit} sẽ về tay họ mà không có cách nào lấy lại.\n\nLàm mới ở nhà đúc khi có mạng sẽ chia các đồng của bạn thành các mệnh giá tạo ra đúng số này.",
+    "Các đồng của bạn không tạo ra được đúng {amount} {unit} khi ngoại tuyến. Token nhỏ nhất bạn dựng được là {spend} {unit}, và phần dư {extra} {unit} sẽ về tay họ mà không có cách nào lấy lại.",
   "wallet.xfer.send_amount": "Gửi {amount}",
   "wallet.xfer.mesh_offline": "Mạng lưới ngoại tuyến",
 
@@ -1957,72 +1946,15 @@ export const strings: Strings = {
   "settings.section.network": "Mạng và bộ chuyển tiếp",
   "settings.section.network_desc":
     "Dự phòng Internet, bộ chuyển tiếp Nostr, tương thích bitchat",
+  "settings.section.storage": "Lưu trữ và dữ liệu",
+  "settings.section.storage_desc": "Mức dùng và bộ nhớ đệm",
   "settings.section.permissions": "Quyền",
   "settings.section.permissions_desc":
     "Bluetooth, vị trí, thông báo, máy ảnh, micrô",
-  "settings.section.storage": "Lưu trữ và dữ liệu",
   "settings.section.diagnostics": "Chẩn đoán",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "Kênh truyền",
-  "settings.group.internet": "Internet",
-  "settings.group.nearby": "Ở gần",
-  "settings.group.sync": "Đồng bộ",
-  "settings.group.messages": "Tin nhắn",
-  "settings.group.local": "Nội bộ",
-  "settings.group.media": "Phương tiện",
-  "settings.group.reset": "Đặt lại",
-  "settings.group.always_on": "Luôn bật",
-  "settings.group.notifications": "Thông báo",
-  "settings.group.lock": "Khóa ứng dụng",
-  "settings.group.blocked": "Đã chặn",
-  "settings.group.theme": "Chủ đề",
-  "settings.group.font": "Phông chữ",
-  "settings.group.language": "Ngôn ngữ",
   "settings.section.diagnostics_desc": "Trạng thái kết nối và thiết bị ở gần",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "Liên kết Bluetooth",
-  "settings.diag.ble_links_desc":
-    "Các thiết bị mà điện thoại này đang nối trực tiếp",
-  "settings.diag.lan": "Mạng nội bộ",
-  "settings.diag.lan_desc": "Điện thoại trong cùng mạng Wi-Fi",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about":
-    "Điện thoại tới điện thoại không cần bộ định tuyến",
-  "settings.diag.wifi_active": "Đang chạy",
-  "settings.diag.wifi_unsupported": "Không hỗ trợ trên thiết bị này",
-  "settings.diag.wifi_permission": "Bị một quyền chặn lại",
-  "settings.diag.wifi_unavailable": "Hiện không dùng được",
-  "settings.diag.wifi_unpaired": "Chưa ghép đôi gì",
-  "settings.diag.wifi_unknown": "Đang đợi bộ thu phát",
-  "settings.diag.relays": "Bộ chuyển tiếp Nostr",
-  "settings.diag.relays_desc": "Dùng cho kênh vị trí và tầm với qua Internet",
-  "settings.diag.connected": "Đã kết nối",
-  "settings.diag.disconnected": "Chưa kết nối",
-  "settings.diag.peer_direct": "Liên kết trực tiếp",
-  "settings.diag.peer_relayed": "Nghe được qua một thiết bị khác",
-  "settings.diag.peer_relay_direct": "Nút chuyển tiếp · Liên kết trực tiếp",
-  "settings.diag.peer_relay_relayed":
-    "Nút chuyển tiếp · Nghe được qua một thiết bị khác",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "Không có chỉ số tín hiệu",
-  "settings.diag.no_peers": "Không có ai trong tầm",
-  "settings.diag.gcs_size": "Kích thước bộ lọc",
-  "settings.diag.gcs_size_desc": "Bộ lọc đồng bộ lớn nhất từng phát lên sóng",
-  "settings.diag.fpr": "Tỉ lệ báo nhầm",
-  "settings.diag.fpr_desc":
-    "Tần suất bộ lọc báo nhầm là có một gói tin mà ta thực ra còn thiếu",
-  "settings.diag.footnote":
-    "Không có gì ở đây đổi được. Các giá trị này cố định để Airhop giữ được tính tương thích với bitchat.",
-  "settings.diag.share": "Chia sẻ chẩn đoán",
-  "settings.diag.share_desc":
-    "Chi tiết kết nối và cài đặt cho báo cáo lỗi. Tin nhắn, tên và khóa được loại trừ.",
-  "settings.diag.share_fallback":
-    "Không mở được chia sẻ. Đã sao chép báo cáo thay thế.",
-  "settings.section.storage_desc": "Mức dùng và bộ nhớ đệm",
   "settings.section.appearance": "Giao diện",
-  "settings.section.appearance_desc": "Giao diện, phông chữ và ngôn ngữ",
+  "settings.section.appearance_desc": "Giao diện và ngôn ngữ",
   "settings.section.help": "Trợ giúp và phản hồi",
   "settings.section.help_desc":
     "Liên hệ với chúng tôi, báo lỗi, hoặc đọc phần Hỏi đáp",
@@ -2030,6 +1962,22 @@ export const strings: Strings = {
   "settings.section.support_desc": "Giúp việc phát triển tiếp tục",
   "settings.section.about": "Giới thiệu",
   "settings.section.about_desc": "Phiên bản, nhật ký thay đổi và mã nguồn",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "Tin nhắn",
+  "settings.group.media": "Phương tiện",
+  "settings.group.reset": "Đặt lại",
+  "settings.group.always_on": "Luôn bật",
+  "settings.group.lock": "Khóa ứng dụng",
+  "settings.group.notifications": "Thông báo",
+  "settings.group.blocked": "Đã chặn",
+  "settings.group.internet": "Internet",
+  "settings.group.local": "Nội bộ",
+  "settings.group.transports": "Kênh truyền",
+  "settings.group.nearby": "Ở gần",
+  "settings.group.sync": "Đồng bộ",
+  "settings.group.theme": "Chủ đề",
+  "settings.group.language": "Ngôn ngữ",
 
   // ---- Settings: general ----
   "settings.general.undo": "Hoàn tác gửi",
@@ -2234,7 +2182,7 @@ export const strings: Strings = {
     "Giữ micrô sẽ truyền giọng bạn tới mọi người trong tầm Bluetooth ngay khi bạn nói, và giọng họ phát trên điện thoại của bạn. Khi bạn thả tay, chính đoạn âm thanh đó cũng được gửi dưới dạng tin nhắn thoại.",
   "settings.conn.live_voice_off_title": "Tắt thoại trực tiếp?",
   "settings.conn.live_voice_off_body":
-    "Thay vào đó, giữ micrô sẽ ghi một tin nhắn thoại. Nó gửi khi bạn thả tay, và không ai nghe được cho tới khi họ bấm phát.",
+    "Bạn không thể thoại trực tiếp nữa, và thoại trực tiếp của người khác không được phát. Nó vẫn tới dưới dạng tin nhắn thoại.",
   "settings.conn.live_video": "Video trực tiếp",
   "settings.conn.live_video_desc":
     "Phát camera của bạn cho người ở gần, và xem buổi phát của họ",
@@ -2249,7 +2197,7 @@ export const strings: Strings = {
   "settings.conn.tor_desc": "Đưa lưu lượng Nostr qua Tor để riêng tư hơn",
   "settings.conn.tor_on_title": "Đưa lưu lượng Nostr qua Tor?",
   "settings.conn.tor_on_body":
-    "Các bộ chuyển tiếp sẽ không còn thấy địa chỉ IP của bạn. Việc kết nối lâu hơn và tin nhắn tới chậm hơn. Bluetooth không bị ảnh hưởng.",
+    "Các bộ chuyển tiếp Nostr sẽ không còn thấy địa chỉ IP của bạn. Việc kết nối lâu hơn và tin nhắn tới chậm hơn. Bluetooth không bị ảnh hưởng.",
   "settings.conn.tor_off_title": "Tắt định tuyến qua Tor?",
   "settings.conn.tor_off_body":
     "Lưu lượng Nostr quay về đường kết nối thông thường của bạn, nên các bộ chuyển tiếp lại thấy địa chỉ IP của bạn. Dù thế nào Bluetooth cũng không bị ảnh hưởng.",
@@ -2302,7 +2250,7 @@ export const strings: Strings = {
     "Tin nhắn #bluetooth công khai của bạn sẽ được đăng ra khu dân cư của bạn qua Internet, nên người ngoài tầm Bluetooth cũng đọc được. Điện thoại của bạn cũng sẽ chuyển tin nhắn bắc cầu cho các điện thoại ở gần bằng dữ liệu của bạn. Tin nhắn riêng tư không bao giờ được bắc cầu, và “chỉ ở gần” giữ riêng từng tin nhắn ở lại tại chỗ.",
   "settings.conn.bridge_off_title": "Tắt cầu nối mạng lưới?",
   "settings.conn.bridge_off_body":
-    "Tin nhắn #bluetooth công khai của bạn lại ở trong tầm Bluetooth, và điện thoại của bạn thôi chuyển tin nhắn bắc cầu cho người khác. Tin nhắn mà một cầu nối ở gần mang tới qua Bluetooth vẫn hiện ở đây.",
+    "Tin nhắn #bluetooth công khai của bạn lại ở trong tầm Bluetooth, và điện thoại của bạn thôi chuyển tin nhắn bắc cầu cho người khác.",
   "settings.conn.bridge_needs_location": "Cầu nối mạng lưới cần vị trí",
   "settings.conn.bridge_needs_location_desc":
     "Nó tìm ra khu dân cư của bạn từ một lần định vị. Hãy cấp quyền vị trí để bắt đầu bắc cầu.",
@@ -2313,6 +2261,22 @@ export const strings: Strings = {
     "Tor, cầu nối và cổng kết nối đều dùng Internet. Hãy bật Dự phòng Internet trong mục Mạng để dùng chúng.",
   "settings.conn.turn_on": "Bật",
   "settings.conn.turn_off": "Tắt",
+
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "Lưu lượng mạng lưới",
+  "settings.storage.storage_usage": "Mức dùng bộ nhớ",
+  "settings.storage.storage_usage_desc":
+    "Tin nhắn, ecash và tệp đính kèm lưu đệm",
+  "settings.storage.session_usage": "Phiên này · gửi {sent}, nhận {received}",
+  "settings.storage.cache": "Bộ nhớ đệm",
+  "settings.storage.cache_desc": "{size} tệp đính kèm",
+  "settings.storage.clear_cache": "Xóa bộ nhớ đệm tệp đính kèm",
+  "settings.storage.clear": "Xóa",
+  "settings.storage.clear_title": "Xóa phương tiện đã lưu đệm?",
+  "settings.storage.clear_body":
+    "Ảnh, video, tin nhắn thoại và tệp đều bị gỡ khỏi thiết bị này, cả thứ gửi lẫn thứ nhận. Chúng không tải lại được: bong bóng tin nhắn sẽ ghi rõ điều đó, và bạn có thể nhờ người gửi gửi lại. Tin nhắn và ví vẫn nguyên vẹn.",
+  "settings.storage.cleared": "Đã xóa bộ nhớ đệm",
+  "settings.storage.freed": "Đã giải phóng {size}.",
 
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "Bluetooth",
@@ -2337,30 +2301,52 @@ export const strings: Strings = {
   "settings.permissions.open_settings": "Mở cài đặt hệ thống để đổi quyền này",
   "settings.permissions.system": "Hệ thống",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "Lưu lượng mạng lưới",
-  "settings.storage.storage_usage": "Mức dùng bộ nhớ",
-  "settings.storage.storage_usage_desc":
-    "Tin nhắn, ecash và tệp đính kèm lưu đệm",
-  "settings.storage.session_usage": "Phiên này · gửi {sent}, nhận {received}",
-  "settings.storage.cache": "Bộ nhớ đệm",
-  "settings.storage.cache_desc": "{size} tệp đính kèm",
-  "settings.storage.clear_cache": "Xóa bộ nhớ đệm tệp đính kèm",
-  "settings.storage.clear": "Xóa",
-  "settings.storage.clear_title": "Xóa phương tiện đã lưu đệm?",
-  "settings.storage.clear_body":
-    "Ảnh, video, tin nhắn thoại và tệp đều bị gỡ khỏi thiết bị này, cả thứ gửi lẫn thứ nhận. Chúng không tải lại được: bong bóng tin nhắn sẽ ghi rõ điều đó, và bạn có thể nhờ người gửi gửi lại. Tin nhắn và ví vẫn nguyên vẹn.",
-  "settings.storage.cleared": "Đã xóa bộ nhớ đệm",
-  "settings.storage.freed": "Đã giải phóng {size}.",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "Liên kết Bluetooth",
+  "settings.diag.ble_links_desc":
+    "Các thiết bị mà điện thoại này đang nối trực tiếp",
+  "settings.diag.lan": "Mạng nội bộ",
+  "settings.diag.lan_desc": "Điện thoại trong cùng mạng Wi-Fi",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about":
+    "Điện thoại tới điện thoại không cần bộ định tuyến",
+  "settings.diag.wifi_active": "Đang chạy",
+  "settings.diag.wifi_unsupported": "Không hỗ trợ trên thiết bị này",
+  "settings.diag.wifi_permission": "Bị một quyền chặn lại",
+  "settings.diag.wifi_unavailable": "Hiện không dùng được",
+  "settings.diag.wifi_unpaired": "Chưa ghép đôi gì",
+  "settings.diag.wifi_unknown": "Đang đợi bộ thu phát",
+  "settings.diag.relays": "Bộ chuyển tiếp Nostr",
+  "settings.diag.relays_desc": "Dùng cho kênh vị trí và tầm với qua Internet",
+  "settings.diag.connected": "Đã kết nối",
+  "settings.diag.disconnected": "Chưa kết nối",
+  "settings.diag.peer_direct": "Liên kết trực tiếp",
+  "settings.diag.peer_relayed": "Nghe được qua một thiết bị khác",
+  "settings.diag.peer_relay_direct": "Nút chuyển tiếp · Liên kết trực tiếp",
+  "settings.diag.peer_relay_relayed":
+    "Nút chuyển tiếp · Nghe được qua một thiết bị khác",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "Không có chỉ số tín hiệu",
+  "settings.diag.no_peers": "Không có ai trong tầm",
+  "settings.diag.gcs_size": "Kích thước bộ lọc",
+  "settings.diag.gcs_size_desc": "Bộ lọc đồng bộ lớn nhất từng phát lên sóng",
+  "settings.diag.fpr": "Tỉ lệ báo nhầm",
+  "settings.diag.fpr_desc":
+    "Tần suất bộ lọc báo nhầm là có một gói tin mà ta thực ra còn thiếu",
+  "settings.diag.footnote":
+    "Không có gì ở đây đổi được. Các giá trị này cố định để Airhop giữ được tính tương thích với bitchat.",
+  "settings.diag.share": "Chia sẻ chẩn đoán",
+  "settings.diag.share_desc":
+    "Chi tiết kết nối và cài đặt cho báo cáo lỗi. Tin nhắn, tên và khóa được loại trừ.",
+  "settings.diag.share_fallback":
+    "Không mở được chia sẻ. Đã sao chép báo cáo thay thế.",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "Đặt giao diện thành {value}",
-  "settings.font.set_a11y": "Đặt phông chữ đơn cách thành {value}",
-  "settings.font.system": "Hệ thống",
-  "settings.font.system_desc":
-    "Dùng phông chữ đơn cách mặc định của thiết bị bạn",
-  "settings.font.jetbrains": "JetBrains Mono",
-  "settings.font.jetbrains_desc": "Hiện đại và dễ đọc",
+  "settings.theme.light": "Sáng",
+  "settings.theme.light_desc": "Luôn dùng bảng màu sáng",
+  "settings.theme.dark": "Tối",
+  "settings.theme.dark_desc": "Luôn dùng bảng màu tối",
   "settings.language.en": "Tiếng Anh",
   "settings.language.am": "Tiếng Amhara",
   "settings.language.ar": "Tiếng Ả Rập",
@@ -2409,10 +2395,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "Hãy mở lại Airhop để hoàn tất",
   "settings.language.rtl_body":
     "Chuyển sang {value} sẽ đổi chiều đọc, và Airhop chỉ đổi được chiều lúc khởi động. Hãy đóng rồi mở lại để hoàn tất việc chuyển. Không mất gì cả, và mạng lưới của bạn vẫn kết nối cho tới lúc đó.",
-  "settings.theme.light": "Sáng",
-  "settings.theme.light_desc": "Luôn dùng bảng màu sáng",
-  "settings.theme.dark": "Tối",
-  "settings.theme.dark_desc": "Luôn dùng bảng màu tối",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "Trực tuyến",
@@ -2562,29 +2544,11 @@ export const strings: Strings = {
   "settings.about.licenses_desc": "Các gói nguồn mở của bên thứ ba",
   "settings.about.licenses_a11y": "Xem giấy phép của bên thứ ba",
   "settings.version.codename": "Tên mã",
-  "settings.version.checking": "Đang kiểm tra",
   "settings.version.check": "Kiểm tra bản cập nhật",
-  "settings.version.checking_title": "Đang kiểm tra bản cập nhật",
-  "settings.version.up_to_date": "Bạn đang dùng phiên bản mới nhất.",
-  "settings.version.release_notes": "Xem ghi chú phát hành",
   "settings.version.credit": "Được làm bằng {heart} bởi {author}",
   "settings.version.heart_a11y": "tình yêu",
   "settings.version.number": "Phiên bản {version}",
-  "settings.version.update_to": "Cập nhật lên {version}",
-  "settings.version.update_to_a11y": "Cập nhật lên phiên bản {version}",
   "settings.version.released_under": "Phát hành theo {license}",
-  "settings.version.notes_a11y":
-    "Xem ghi chú phát hành cho phiên bản {version}",
-  "settings.version.tor_paused":
-    "Việc kiểm tra cập nhật tạm dừng khi Tor đang bật, để nó không lộ IP của bạn. Hãy xem trang phát hành trong trình duyệt.",
-  "settings.version.internet_off":
-    "Cập nhật tạm dừng khi Internet đang tắt. Bật {setting} trong Cài đặt.",
-  "settings.version.check_failed":
-    "Không kiểm tra được bản cập nhật. Hãy kiểm tra kết nối của bạn rồi thử lại.",
-  "settings.version.downloading": "Đang tải xuống {percent}%",
-  "settings.version.install": "Cài đặt",
-  "settings.version.download_failed":
-    "Tải xuống thất bại. Kiểm tra kết nối và thử lại.",
 
   // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.too_large": "{kind} nặng {size}, vượt giới hạn {cap}.",
@@ -2666,6 +2630,14 @@ export const plurals: Plurals = {
     other: "{count} ngày trước",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    other: "{label}, {count} chưa đọc",
+  },
+  "a11y.new_count": {
+    other: "{label}, {count} mới",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     other: "Hiện thêm {count}",
@@ -2675,42 +2647,28 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    other: "{label}, {count} chưa đọc",
-  },
-  "a11y.new_count": {
-    other: "{label}, {count} mới",
-  },
   "chat.a11y.unread": {
     other: "{count} chưa đọc",
   },
-  "chat.thread.length_left": {
-    other: "còn {count}",
+  "chat.presence.active": {
+    other: "{count} đang hoạt động",
   },
-  "settings.general.retention_days": {
-    other: "{count} ngày",
+  "chat.presence.nearby": {
+    other: "{count} ở gần",
   },
-  "chat.info.group_reach": {
-    other: "Tới được {reachable} trên {count} thành viên",
+  "chat.presence.members": {
+    other: "{count} thành viên",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     other: "Nhóm riêng tư  ·  {count} thành viên",
   },
-  "chat.select.count": {
-    other: "Đã chọn {count}",
-  },
-  "chat.select.forward": {
-    other: "Chuyển tiếp {count} tin nhắn",
-  },
-  "chat.forward.too_many_public": {
-    other:
-      "Phòng công khai chỉ hiện {count} tin nhắn liên tiếp từ một người, nên phần còn lại sẽ bị mất. Hãy chuyển tiếp ít hơn mỗi lần.",
-  },
-  "chat.voice.live_speaking_count": {
-    other: "{count} người đang nói",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    other: "còn {count}",
+  },
   "chat.thread.queued_more": {
     other: "Còn {count} tin nữa đang đợi gửi",
   },
@@ -2729,9 +2687,29 @@ export const plurals: Plurals = {
   "chat.board.urgent_many": {
     other: "{count} bản tin khẩn mới · mở Bản tin",
   },
+  "chat.select.count": {
+    other: "Đã chọn {count}",
+  },
+  "chat.select.forward": {
+    other: "Chuyển tiếp {count} tin nhắn",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    other: "Tới được {reachable} trên {count} thành viên",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    other: "{count} người đang nói",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     other: "Thêm {count} người",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     other: "mờ đi sau {count} giờ",
   },
@@ -2748,31 +2726,39 @@ export const plurals: Plurals = {
     other: "Xóa toàn bộ {count} thông báo",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    other:
+      "Phòng công khai chỉ hiện {count} tin nhắn liên tiếp từ một người, nên phần còn lại sẽ bị mất. Hãy chuyển tiếp ít hơn mỗi lần.",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    other: "Cầu nối mạng lưới đang bật · {count} người ở bên kia cầu nối",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     other: "{count} nút mạng trong tầm",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     other: "Cách {count} chặng",
   },
-  "chat.presence.active": {
-    other: "{count} đang hoạt động",
-  },
-  "chat.presence.nearby": {
-    other: "{count} ở gần",
-  },
-  "chat.presence.members": {
-    other: "{count} thành viên",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    other: "Cầu nối mạng lưới đang bật · {count} người ở bên kia cầu nối",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    other:
+      "Phí được kiểm tra lần cuối cách đây {count} ngày. Nếu nhà đúc này đã tăng phí kể từ đó, lần gửi này có thể tốn hơn một chút.",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     other: "Số dư nằm rải rác ở {count} nhà đúc. Hãy dời về một nơi.",
+  },
+  "wallet.mint.unconfirmed_count": {
+    other: "{count} chưa xác nhận",
   },
   "wallet.mint.remove_pending": {
     other:
@@ -2799,30 +2785,25 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    other: "{count} đồng đã bị tiêu từ trước, và chúng đã được gỡ đi.",
+  },
   "wallet.activity.show_more": {
     other: "Hiện thêm {count}",
   },
   "wallet.activity.show_more_a11y": {
     other: "Hiện thêm {count} khoản thanh toán",
   },
-  "wallet.mint.unconfirmed_count": {
-    other: "{count} chưa xác nhận",
-  },
-  "wallet.send.stale_fee_note": {
-    other:
-      "Phí được kiểm tra lần cuối cách đây {count} ngày. Nếu nhà đúc này đã tăng phí kể từ đó, lần gửi này có thể tốn hơn một chút.",
-  },
-  "wallet.spent_removed_detail": {
-    other: "{count} đồng đã bị tiêu từ trước, và chúng đã được gỡ đi.",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    other: "Đang mở {count} liên kết vô tuyến",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     other: "{count} giây",
   },
+  "settings.general.retention_days": {
+    other: "{count} ngày",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     other: "Đã thêm {count} trên {max}",
   },
@@ -2831,7 +2812,12 @@ export const plurals: Plurals = {
       "Bạn thêm được {count} bộ chuyển tiếp. Hãy gỡ một cái để thêm cái khác.",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    other: "Đang mở {count} liên kết vô tuyến",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     other: "{count} lượt truyền",
   },

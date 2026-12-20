@@ -77,7 +77,7 @@ describe("outbound pacing", () => {
 
   // Fragment spacing exists for the Bluetooth radio, which drops writes handed
   // over faster than it can make them. A link that is not a radio needs no gap,
-  // and pacing one anyway would make the WiFi fast path no faster than
+  // and pacing one anyway would make the Wi-Fi fast path no faster than
   // Bluetooth.
   describe("pacing by transport", () => {
     it("waits the Bluetooth gap when the path is Bluetooth", async () => {
@@ -176,8 +176,8 @@ describe("outbound pacing", () => {
   });
 
   it("rejects a photo over the image cap before queueing anything", () => {
-    // A photo's send budget is 512 KiB, below the 1 MiB file ceiling, as
-    // bitchat's is. Past it the send fails here, before anything is queued.
+    // A photo's send budget is 512 KiB, below the 1 MiB file ceiling. Past it
+    // the send fails here, before anything is queued.
     const { service, broadcast } = makeService();
     const tooBig = new Uint8Array(512 * 1024 + 1);
 

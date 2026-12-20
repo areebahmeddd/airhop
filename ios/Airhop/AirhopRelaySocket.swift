@@ -10,7 +10,7 @@
 // has no process-wide proxy hook. While Tor is wanted, the relay pool is held
 // until a circuit exists, so nothing reaches the direct session in its name.
 // Everything else iOS sends is issued from TypeScript and sits outside the
-// tunnel, which is why the wallet mint gate and the update check refuse rather
+// tunnel, which is why the wallet mint gate and Blossom media refuse rather
 // than route while Tor is on.
 //
 // Bridge file: AirhopRelaySocket.mm

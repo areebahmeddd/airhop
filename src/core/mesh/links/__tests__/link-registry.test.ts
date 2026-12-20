@@ -416,8 +416,8 @@ describe("LinkRegistry", () => {
     });
   });
 
-  // Matches bitchat's `peerRegistry.connectedCount`: how crowded the Bluetooth
-  // room is, which is what relay jitter and the time-critical TTL cap scale by.
+  // How crowded the Bluetooth room is, which is what relay jitter and the
+  // time-critical TTL cap scale by.
   describe("degree", () => {
     it("counts a dual-role peer once, not once per link", () => {
       links.open("ble", "c:1");

@@ -4,7 +4,7 @@
 //         Bluetooth: the npub's own DMs name the peer and the peer's proven
 //         session names the npub, so the threads fold, the reply's tick moves
 //         and the mail queued for the npub goes over the mesh.
-//   NK02  The same two halves the other way round: the session's key first,
+//   NK02  The same two halves the other way around: the session's key first,
 //         the Nostr DM naming the peer after, which moves a stranger's earlier
 //         claim on that npub, and keeps the key past the launch.
 //   NK03  The key a session handed over outlives a relaunch for a peer whose

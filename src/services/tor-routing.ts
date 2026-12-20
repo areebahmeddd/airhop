@@ -517,7 +517,7 @@ function startTorFromPreference(): void {
 // Applied rather than written, like the start above, so a pool built before
 // this ran is torn down. On Android the HTTP stack is held on a proxy nothing
 // listens on, so `fetch` fails too; iOS proxies only the Nostr socket, and its
-// wallet and update check already refuse while Tor is on.
+// wallet and Blossom media already refuse while Tor is on.
 function holdAfterFailedStart(): void {
   setNostrBlocked(true);
   setTorActive(false);

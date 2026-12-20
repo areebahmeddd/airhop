@@ -1,11 +1,10 @@
 // Draws one frame of the globe picker into a Skia picture, on the UI thread.
 //
-// Layers go in bitchat's order: water, graticule, land fills, coastlines,
-// borders, the limb, city dots and names, the selected cell and its eight
-// neighbors with their labels, then the crosshair. It leaves out
-// bitchat's decoration (a starfield, an atmosphere glow, gradient shading),
-// which Airhop's flat monochrome has no place for; the limb is a hairline
-// instead. Lakes are filled as water, where bitchat paints the Caspian as land.
+// Layers go in this order: water, graticule, land fills, coastlines, borders,
+// the limb, city dots and names, the selected cell and its eight neighbors with
+// their labels, then the crosshair. No decoration (a starfield, an atmosphere
+// glow, gradient shading), which the flat monochrome style has no place for;
+// the limb is a hairline instead. Lakes are filled as water.
 //
 // The paints arrive ready (globe-view.tsx), widths included; only alpha is
 // changed here, per label and per city as they fade toward the limb.
@@ -477,8 +476,8 @@ function drawCells(
   }
 }
 
-// Four ticks round a dot at the screen center, bitchat's mark. Static rather
-// than pulsing at rest: the selection does not need announcing twice.
+// Four ticks round a dot at the screen center. Static rather than pulsing at
+// rest: the selection does not need announcing twice.
 function drawCrosshair(
   canvas: SkCanvas,
   ink: GlobeInk,

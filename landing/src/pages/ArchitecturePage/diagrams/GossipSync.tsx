@@ -9,10 +9,33 @@ export function GossipSync() {
       aria-label="Gossip sync reconciliation using a GCS filter"
     >
       <Arrow id="gs-arrow" />
-      <Box x={16} y={40} w={190} h={62} label="Phone A" sub="was out of range" strong />
-      <Box x={714} y={40} w={190} h={62} label="Phone B" sub="stayed in the mesh" strong />
+      <Box
+        x={16}
+        y={40}
+        w={190}
+        h={62}
+        label="Phone A"
+        sub="was out of range"
+        strong
+      />
+      <Box
+        x={714}
+        y={40}
+        w={190}
+        h={62}
+        label="Phone B"
+        sub="stayed in the mesh"
+        strong
+      />
 
-      <line x1={210} y1={132} x2={710} y2={132} stroke={LINE} markerEnd="url(#gs-arrow)" />
+      <line
+        x1={210}
+        y1={132}
+        x2={710}
+        y2={132}
+        stroke={LINE}
+        markerEnd="url(#gs-arrow)"
+      />
       <rect
         x={330}
         y={112}
@@ -34,11 +57,25 @@ export function GossipSync() {
       >
         REQUEST_SYNC + GCS filter
       </text>
-      <text x={460} y={144} textAnchor="middle" fontFamily={MONO} fontSize={9.5} fill={MUTED}>
+      <text
+        x={460}
+        y={144}
+        textAnchor="middle"
+        fontFamily={MONO}
+        fontSize={9.5}
+        fill={MUTED}
+      >
         ~400 bytes for the newest ~350 packets
       </text>
 
-      <line x1={710} y1={206} x2={214} y2={206} stroke={LINE} markerEnd="url(#gs-arrow)" />
+      <line
+        x1={710}
+        y1={206}
+        x2={214}
+        y2={206}
+        stroke={LINE}
+        markerEnd="url(#gs-arrow)"
+      />
       <rect
         x={330}
         y={186}
@@ -60,13 +97,20 @@ export function GossipSync() {
       >
         only what A is missing
       </text>
-      <text x={460} y={218} textAnchor="middle" fontFamily={MONO} fontSize={9.5} fill={MUTED}>
+      <text
+        x={460}
+        y={218}
+        textAnchor="middle"
+        fontFamily={MONO}
+        fontSize={9.5}
+        fill={MUTED}
+      >
         1% false positive rate, never a full resend
       </text>
 
       <text x={16} y={256} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        Runs 1 second after a new link, then every 15 seconds, and covers the last 6 hours of
-        messages.
+        Runs 1 second after a new link, then every 15 seconds, and covers the
+        last 6 hours of messages.
       </text>
       <text x={16} y={272} fontFamily={MONO} fontSize={10} fill={MUTED}>
         Never relayed, so it stays a conversation between neighbors.

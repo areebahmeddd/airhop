@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Pied de page",
   "footer.tagline": "Communication mesh privée",
-  "footer.credit": "© Fait avec {heart} par {author}",
   "footer.group.download": "Télécharger",
   "footer.group.resources": "Ressources",
   "footer.group.social": "Réseaux",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Conditions d'utilisation",
   "footer.link.privacy": "Politique de confidentialité",
   "footer.link.license": "Licence du projet",
+  "footer.credit": "© Fait avec {heart} par {author}",
 
-  "settings.theme.group": "Thème de couleur",
-  "settings.theme.light": "Thème clair",
-  "settings.theme.dark": "Thème sombre",
   "settings.language.label": "Langue",
   "settings.language.suggestion": "Voir cette page en français",
   "settings.language.dismiss": "Fermer",
+  "settings.theme.group": "Thème de couleur",
+  "settings.theme.light": "Thème clair",
+  "settings.theme.dark": "Thème sombre",
 
   "home.hero.release": "Dernière version",
   "home.hero.title": "Une messagerie qui fonctionne sans internet.",
@@ -49,15 +49,17 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "aucun compte",
   "home.hero.body.no_tracking": "aucun pistage",
   "home.hero.download": "Télécharger l'application",
-  "home.hero.badges": "Licence MIT · Libre et open source · Compatible bitchat",
   "home.hero.group.mobile": "Mobile",
   "home.hero.group.other": "Autres",
   "home.hero.option.zapstore": "Signé sur Nostr",
   "home.hero.option.apk": "Téléchargement direct",
   "home.hero.option.soon": "Bientôt disponible",
+  "home.hero.option.relay": "Nœud relais",
+  "home.hero.badges": "Licence MIT · Libre et open source · Compatible bitchat",
 
   "home.about.eyebrow": "Qu'est-ce qu'Airhop",
-  "home.about.title": "La plupart des applications dépendent d'un serveur central.",
+  "home.about.title":
+    "La plupart des applications dépendent d'un serveur central.",
   "home.about.sub":
     "Un serveur peut être surveillé, coupé ou bloqué. Airhop n'en a aucun, donc il n'y a pas d'entreprise à faire plier ni de service à fermer.",
   "home.about.card": "Aperçu technique",
@@ -68,7 +70,7 @@ const strings: Strings = {
   "home.about.body.identity":
     "Votre identité est une paire de clés {ed25519} générée sur votre appareil et conservée dans {ios_keychain} ou {android_keystore}. Il n'y a ni compte, ni inscription, ni rien qui touche un serveur, autrement dit, une fois l'application supprimée, aucune trace ne remonte jusqu'à vous.",
   "home.about.body.crypto":
-    "Chaque session utilise le protocole {noise} pour une poignée de main authentifiée. Les messages directs en direct utilisent l'algorithme {ratchet}, autrement dit une clé divulguée plus tard ne permet pas d'ouvrir les messages déjà envoyés. L'effacement d'urgence détruit toutes les clés et tous les messages en quelques secondes.",
+    "Chaque session utilise le protocole {noise} pour une poignée de main authentifiée. Les messages directs en direct utilisent l'algorithme {ratchet}, autrement dit une clé divulguée plus tard ne permet pas d'ouvrir les messages déjà envoyés. L'effacement d'urgence détruit toutes les clés et tous les messages en moins d'une seconde.",
   "home.about.body.internet":
     "Quand vous et votre contact êtes hors de portée du Bluetooth, les relais {nostr} servent de pont par internet, avec des messages privés emballés au format {nip17}, de sorte que le mesh s'étend au monde entier dès que vous êtes tous les deux en ligne. La prise en charge de {tor} est disponible sur iOS et Android, via {arti}, avec des bridges {obfs4}, {snowflake} et {webtunnel} pour les réseaux qui bloquent Tor.",
   "home.about.optional.title":
@@ -90,7 +92,8 @@ const strings: Strings = {
   "home.situations.offgrid.line":
     "Deuxième jour sur le sentier. La dernière barre de réseau a disparu hier.",
   "home.situations.protest.label": "Manifestation",
-  "home.situations.protest.line": "Un QR code sur un tract ouvre un canal chiffré pour le cortège.",
+  "home.situations.protest.line":
+    "Un QR code sur un tract ouvre un canal chiffré pour le cortège.",
   "home.situations.festival.label": "Festival",
   "home.situations.festival.line":
     "Aucun réseau sur le site. Les messages sautent de téléphone en téléphone entre inconnus.",
@@ -121,7 +124,7 @@ const strings: Strings = {
     "L'écran du portefeuille de l'application Airhop, montrant un solde en ecash qui peut être envoyé par Bluetooth.",
   "home.showcase.identity.title": "Identité",
   "home.showcase.identity.caption":
-    "Pas d'inscription, pas de numéro de téléphone, pas d'e-mail. Juste une clé qui ne quitte jamais ce téléphone.",
+    "Pas d'inscription, pas de numéro de téléphone, pas d'e-mail. Juste une clé qui n'existe que sur votre téléphone.",
   "home.showcase.identity.alt":
     "L'écran de profil de l'application Airhop, montrant une identité générée sur l'appareil, sans compte.",
 
@@ -147,7 +150,8 @@ const strings: Strings = {
   "home.how.legend.nostr": "Pont Nostr (internet, quand connecté)",
 
   "home.map.aria": "Carte mondiale des emplacements des relais Nostr",
-  "home.map.summary": "Pont Nostr · {relays} dans {locations} à travers le monde",
+  "home.map.summary":
+    "Pont Nostr · {relays} dans {locations} à travers le monde",
   "home.map.detail": "{place} · {relays} · {hosts}",
   "home.map.site_aria": "{host}, {relays}",
 
@@ -162,26 +166,27 @@ const strings: Strings = {
   "home.features.messaging.dms.name": "Messages privés",
   "home.features.messaging.dms.line":
     "Chiffrés de bout en bout, avec accusés de remise et de lecture.",
-  "home.features.messaging.location.name": "Canaux de localisation",
-  "home.features.messaging.location.line":
-    "Des salons liés à un lieu, d'un pâté de maisons à une région.",
   "home.features.messaging.groups.name": "Canaux et groupes privés",
   "home.features.messaging.groups.line":
     "Des liens d'invitation pour un salon, ou une liste signée jusqu'à 64 personnes.",
+  "home.features.messaging.location.name": "Canaux de localisation",
+  "home.features.messaging.location.line":
+    "Des salons liés à un lieu, d'un pâté de maisons à une région.",
   "home.features.messaging.board.name": "Tableau d'affichage",
   "home.features.messaging.board.line":
     "Des avis épinglés à une zone pendant sept jours au maximum.",
+  "home.features.messaging.files.name": "Photos, vidéos et fichiers",
+  "home.features.messaging.files.line":
+    "Tous formats, jusqu'à 1 Mio, sans aucun réseau.",
+  "home.features.messaging.notes.name": "Notes vocales",
+  "home.features.messaging.notes.line":
+    "De l'audio enregistré, plus rapide que taper un itinéraire.",
   "home.features.messaging.voice.name": "Voix et vidéo en direct",
   "home.features.messaging.voice.line":
     "Maintenez le micro pour parler, ou filmez en direct, pour tous ceux à portée.",
   "home.features.messaging.ring.name": "Sonner",
   "home.features.messaging.ring.line":
     "Faites sonner le téléphone d'un contact proche pour qu'il consulte ses messages.",
-  "home.features.messaging.notes.name": "Notes vocales",
-  "home.features.messaging.notes.line":
-    "De l'audio enregistré, plus rapide que taper un itinéraire.",
-  "home.features.messaging.files.name": "Photos, vidéos et fichiers",
-  "home.features.messaging.files.line": "Tous formats, jusqu'à 1 Mio, sans aucun réseau.",
   "home.features.messaging.forward.name": "Stockage et retransmission",
   "home.features.messaging.forward.line":
     "Scellé et transporté par un téléphone proche jusqu'à destination.",
@@ -192,34 +197,38 @@ const strings: Strings = {
   "home.features.identity.keys.line":
     "Créée sur ce téléphone, conservée dans le trousseau du système.",
   "home.features.identity.names.name": "Noms lisibles",
-  "home.features.identity.names.line": "Dérivés de votre clé, jamais choisis ni enregistrés.",
+  "home.features.identity.names.line":
+    "Dérivés de votre clé, jamais choisis ni enregistrés.",
   "home.features.identity.qr.name": "Contacts par QR",
-  "home.features.identity.qr.line": "Un scan transmet leurs clés, pas seulement leur nom.",
+  "home.features.identity.qr.line":
+    "Un scan transmet leurs clés, pas seulement leur nom.",
   "home.features.identity.forward.name": "Confidentialité persistante",
-  "home.features.identity.forward.line": "Une clé divulguée n'ouvre pas les anciens messages.",
+  "home.features.identity.forward.line":
+    "Une clé divulguée n'ouvre pas les anciens messages.",
   "home.features.identity.move.name": "Passer à un nouveau téléphone",
   "home.features.identity.move.line":
     "Discussions et portefeuille suivent, puis l'ancien téléphone s'efface.",
   "home.features.identity.panic.name": "Effacement d'urgence",
   "home.features.identity.panic.line":
-    "Chaque clé et chaque message détruits en quelques secondes.",
+    "Chaque clé et chaque message détruits en moins d'une seconde.",
 
   "home.features.networking.title": "Réseau",
   "home.features.networking.summary": "Les téléphones sont le réseau.",
   "home.features.networking.mesh.name": "Mesh Bluetooth",
   "home.features.networking.mesh.line":
     "Sans internet, sans routeur, sur des téléphones que les gens ont déjà.",
-  "home.features.networking.lan.name": "Réseau local",
-  "home.features.networking.lan.line":
-    "Wi-Fi partagé ou point d'accès, iPhone et Android ensemble.",
   "home.features.networking.hops.name": "Relais multi-sauts",
-  "home.features.networking.hops.line": "Chaque téléphone relaie les messages, jusqu'à sept sauts.",
-  "home.features.networking.bridge.name": "Pont mesh",
-  "home.features.networking.bridge.line":
-    "Relie votre discussion publique à un groupe hors de portée, via internet.",
+  "home.features.networking.hops.line":
+    "Chaque téléphone relaie les messages, jusqu'à sept sauts.",
   "home.features.networking.wifi.name": "Voie rapide Wi-Fi",
   "home.features.networking.wifi.line":
     "Des transferts plus rapides entre deux Android ou deux iPhone.",
+  "home.features.networking.lan.name": "Réseau local",
+  "home.features.networking.lan.line":
+    "Wi-Fi partagé ou point d'accès, iPhone et Android ensemble.",
+  "home.features.networking.bridge.name": "Pont mesh",
+  "home.features.networking.bridge.line":
+    "Relie votre discussion publique à un groupe hors de portée, via internet.",
   "home.features.networking.bitchat.name": "Compatible bitchat",
   "home.features.networking.bitchat.line":
     "Les deux applications rejoignent le même mesh sans configuration.",
@@ -240,7 +249,8 @@ const strings: Strings = {
     "Routé sur les deux plateformes, pour que les relais ne voient jamais votre IP.",
 
   "home.features.optional.title": "Facultatif",
-  "home.features.optional.summary": "Désactivé par défaut. Activé quand vous le voulez.",
+  "home.features.optional.summary":
+    "Désactivé par défaut. Activé quand vous le voulez.",
   "home.features.optional.cashu.name": "Ecash Cashu",
   "home.features.optional.cashu.line":
     "Payez la personne à côté de vous sans qu'aucun téléphone soit en ligne.",
@@ -266,8 +276,10 @@ const strings: Strings = {
   "home.compare.col.open_source": "Open source",
   "home.compare.mark.yes": "Oui",
   "home.compare.mark.no": "Non",
-  "home.compare.mark.partial": "Partiel, les clients sont open source, les serveurs non",
-  "home.compare.mark.partial_hint": "Les clients sont open source, les serveurs non",
+  "home.compare.mark.partial":
+    "Partiel, les clients sont open source, les serveurs non",
+  "home.compare.mark.partial_hint":
+    "Les clients sont open source, les serveurs non",
   "home.compare.transport.servers": "Serveurs centralisés",
   "home.compare.transport.onion": "Routage en oignon (nœuds de service)",
   "home.compare.transport.nostr": "Relais Nostr",
@@ -337,7 +349,8 @@ const strings: Strings = {
   "page.terms.title": "Conditions d'utilisation",
 
   "page.notfound.title": "Page introuvable",
-  "page.notfound.body": "La page que vous cherchez n'existe pas ou a été déplacée.",
+  "page.notfound.body":
+    "La page que vous cherchez n'existe pas ou a été déplacée.",
 
   "page.english_only": "Cette page n'est disponible qu'en anglais.",
 
@@ -371,11 +384,13 @@ const strings: Strings = {
   "seo.privacy.breadcrumb": "Politique de confidentialité",
 
   "seo.terms.title": "Conditions d'utilisation — Airhop",
-  "seo.terms.description": "Les conditions régissant l'usage de l'application et du site Airhop.",
+  "seo.terms.description":
+    "Les conditions régissant l'usage de l'application et du site Airhop.",
   "seo.terms.breadcrumb": "Conditions d'utilisation",
 
   "seo.notfound.title": "Page introuvable — Airhop",
-  "seo.notfound.description": "La page que vous cherchez n'existe pas ou a été déplacée.",
+  "seo.notfound.description":
+    "La page que vous cherchez n'existe pas ou a été déplacée.",
 };
 
 const plurals: Plurals = {

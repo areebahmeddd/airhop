@@ -1,25 +1,22 @@
-// Runtime BLE permission gate.
-//
-// Ungranted, startScanning / startAdvertising throw SecurityException and the
-// mesh service swallows it, so the app looks fine and never sees a peer. That
-// silence is why this gate is explicit rather than lazy.
+// Runtime BLE permission gate. The radios cannot start without the grant, and
+// only a prompt in front of the user can give it, so the launch asks outright
+// rather than waiting on a refusal.
 //
 // It asks for BLUETOOTH_SCAN, BLUETOOTH_ADVERTISE and BLUETOOTH_CONNECT, and no
 // location. neverForLocation on BLUETOOTH_SCAN is accurate (a result is read
 // for service UUID, peer ID and RSSI, none of them a position) and releases
 // scanning from the location permission and the OS toggle both.
 //
-// Location is deliberately not required at every level, which would also need
-// ACCESS_BACKGROUND_LOCATION and a `location` service type: that coupling
-// costs a backgrounded phone every scan result, and anyone on "Approximate" a
-// mesh that finds nobody. The advertisement and the wire
-// protocol are untouched, so interop is unaffected.
+// Requiring location instead would also need ACCESS_BACKGROUND_LOCATION and a
+// `location` service type, and would cost a backgrounded phone every scan
+// result and anyone on "Approximate" a mesh that finds nobody. The
+// advertisement and the wire protocol are the same either way.
 //
 // location-service.ts still requests location when a geohash channel opens.
 // Denying it costs channels, not the mesh.
 //
-// iOS needs nothing here: CoreBluetooth prompts on first manager use, backed by
-// the NSBluetooth*UsageDescription strings in Info.plist.
+// iOS needs nothing here: CoreBluetooth prompts on first manager use, with the
+// NSBluetoothAlwaysUsageDescription string from Info.plist.
 
 import { PermissionsAndroid, Platform, type Permission } from "react-native";
 
@@ -110,10 +107,9 @@ export async function hasBlePermissions(): Promise<boolean> {
   return checks.every(Boolean);
 }
 
-// Request every BLE permission the mesh needs, and the extras for this API
-// level.
-// Resolves { granted: true } on iOS (handled by CoreBluetooth) and on Android
-// once all required permissions are granted.
+// Request the BLE permissions the mesh needs, and the extras for this API
+// level. Resolves { granted: true } on iOS (CoreBluetooth prompts itself) and
+// on Android once every required permission is granted.
 export async function ensureBlePermissions(): Promise<BlePermissionResult> {
   if (Platform.OS !== "android") {
     return { granted: true, denied: [], blockedForever: false };

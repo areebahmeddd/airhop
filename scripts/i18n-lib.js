@@ -97,8 +97,7 @@ function findExportedObject(source, name) {
   return found;
 }
 
-// A missing locale reads as empty instead of throwing, so `--unused` still
-// reports against the languages that do exist.
+// A missing locale reads as an empty catalog rather than throwing.
 function readLocale(code) {
   const file = path.join(LOCALES_DIR, `${code}.ts`);
   if (!fs.existsSync(file)) return { strings: {}, plurals: {} };

@@ -16,7 +16,7 @@
 // user learns nothing and sees no verification on their side. The UI must not
 // imply otherwise.
 //
-// Format (VerificationService.VerificationQR):
+// Format:
 //   bitchat://verify?v=1&noise=<64 hex>&sign=<64 hex>&nick=<utf8>
 //                   &ts=<unix seconds>&nonce=<base64url>&sig=<128 hex>
 //                   [&npub=<bech32>]
@@ -32,14 +32,13 @@ import { normalizeNickname } from "../mesh/discovery/nickname";
 import type { ContactCard } from "./contact-exchange";
 import { peerIDFromNoiseKey } from "./peer-id";
 
-// Domain separator, byte-identical to VerificationQR.context. Signing without
-// it would let a signature made for one purpose be replayed as another.
+// Domain separator. Signing without it would let a signature made for one
+// purpose be replayed as another.
 const CONTEXT = "bitchat-verify-v1";
 
-// How far the QR's timestamp may sit from ours, in either direction, bitchat's
-// limit.
+// How far the QR's timestamp may sit from ours, in either direction.
 //
-// Both directions on purpose, as bitchat does: a future-dated stamp must not buy
+// Both directions on purpose: a future-dated stamp must not buy
 // a QR a longer life than a fresh one gets. This is what stops a screenshot from
 // working tomorrow, and it is the one security property their format has that
 // ours does not.
@@ -55,10 +54,9 @@ export type BitchatQrOutcome =
   // expired code looks identical to an unreadable one through a viewfinder.
   | { ok: false; reason: "expired" | "tampered" };
 
-// Length-prefixed UTF-8, capped at 255 bytes, matching VerificationQR
-// .canonicalBytes(). The cap is part of the format rather than a guard: bitchat
-// truncates the same way, so a longer nickname has to be truncated identically
-// or the signature will not verify.
+// Length-prefixed UTF-8, capped at 255 bytes. The cap is part of the format
+// rather than a guard: bitchat truncates the same way, so a longer nickname has
+// to be truncated identically or the signature will not verify.
 function appendField(out: number[], value: string): void {
   const bytes = new TextEncoder().encode(value);
   const len = Math.min(bytes.length, 255);

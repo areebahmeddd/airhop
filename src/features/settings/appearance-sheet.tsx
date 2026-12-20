@@ -1,6 +1,6 @@
-// The Appearance sheet: theme, monospace font and language, each a group of
-// option rows with a tick on the one in use. Picking a row applies it and
-// closes the sheet, except a language that waits on a relaunch.
+// The Appearance sheet: theme and language, each a group of option rows with
+// a tick on the one in use. Picking a row applies it and closes the sheet,
+// except a language that waits on a relaunch.
 
 import {
   isShipped,
@@ -18,7 +18,6 @@ import {
 import { useSettingsStore } from "@store/settings-store";
 import BottomSheet from "@ui/components/bottom-sheet";
 import UpperText from "@ui/components/upper-text";
-import { MONO_FONT_ORDER, MONO_FONTS } from "@ui/fonts";
 import {
   FontFamily,
   FontSize,
@@ -79,10 +78,8 @@ export default function AppearanceSheet({
   // rather than nothing at all.
   const theme = useResolvedTheme();
   const setTheme = useSettingsStore((s) => s.setTheme);
-  const monoFont = useSettingsStore((s) => s.monoFont);
   const languagePreference = useSettingsStore((s) => s.language);
   const setLanguage = useSettingsStore((s) => s.setLanguage);
-  const setMonoFont = useSettingsStore((s) => s.setMonoFont);
   // The Phone language row. Its description is the language following the
   // phone resolves to, in its own script, re-read when the phone's changes.
   const phoneLanguageRow = languageRowState(
@@ -97,7 +94,7 @@ export default function AppearanceSheet({
     endonym: deviceEndonym,
   });
 
-  // Three groups outgrow a phone screen, so the body scrolls and the grab
+  // The language list outgrows a phone screen, so the body scrolls and the grab
   // handle keeps the drag.
   return (
     <BottomSheet
@@ -147,61 +144,6 @@ export default function AppearanceSheet({
                   </View>
                   <View style={shared.optionText}>
                     <Text style={shared.optionLabel}>{T(meta.labelKey)}</Text>
-                    <Text style={shared.optionDescription}>
-                      {T(meta.descriptionKey)}
-                    </Text>
-                  </View>
-                  {selected && (
-                    <Feather
-                      name="check"
-                      size={18}
-                      color={Colors.textPrimary}
-                    />
-                  )}
-                </Pressable>
-              </React.Fragment>
-            );
-          })}
-        </View>
-
-        <UpperText style={styles.appearanceGroupLabel}>
-          {T("settings.group.font")}
-        </UpperText>
-        <View style={[shared.settingsGroup, styles.appearanceGroup]}>
-          {MONO_FONT_ORDER.map((key, i) => {
-            const meta = MONO_FONTS[key];
-            const selected = key === monoFont;
-            return (
-              <React.Fragment key={key}>
-                {i > 0 && <View style={shared.groupDivider} />}
-                <Pressable
-                  style={({ pressed }) => [
-                    styles.optionRowGrouped,
-                    pressed && shared.rowPressed,
-                  ]}
-                  onPress={() => {
-                    setMonoFont(key);
-                    onClose();
-                  }}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected }}
-                  accessibilityLabel={T("settings.font.set_a11y", {
-                    value: T(meta.labelKey),
-                  })}
-                >
-                  <View style={styles.optionIconGrouped}>
-                    <Feather
-                      name={meta.icon}
-                      size={18}
-                      color={Colors.textSecondary}
-                    />
-                  </View>
-                  <View style={shared.optionText}>
-                    <Text
-                      style={[shared.optionLabel, { fontFamily: meta.family }]}
-                    >
-                      {T(meta.labelKey)}
-                    </Text>
                     <Text style={shared.optionDescription}>
                       {T(meta.descriptionKey)}
                     </Text>

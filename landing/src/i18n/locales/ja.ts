@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "フッター",
   "footer.tagline": "プライベートなメッシュ通信",
-  "footer.credit": "© {author} が {heart} を込めて制作",
   "footer.group.download": "ダウンロード",
   "footer.group.resources": "リソース",
   "footer.group.social": "ソーシャル",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "利用規約",
   "footer.link.privacy": "プライバシーポリシー",
   "footer.link.license": "プロジェクトのライセンス",
+  "footer.credit": "© {author} が {heart} を込めて制作",
 
-  "settings.theme.group": "カラーテーマ",
-  "settings.theme.light": "ライトテーマ",
-  "settings.theme.dark": "ダークテーマ",
   "settings.language.label": "言語",
   "settings.language.suggestion": "このページを日本語で表示",
   "settings.language.dismiss": "閉じる",
+  "settings.theme.group": "カラーテーマ",
+  "settings.theme.light": "ライトテーマ",
+  "settings.theme.dark": "ダークテーマ",
 
   "home.hero.release": "最新リリース",
   "home.hero.title": "インターネットなしで使えるメッセージング。",
@@ -49,12 +49,14 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "アカウントなし",
   "home.hero.body.no_tracking": "追跡なし",
   "home.hero.download": "アプリをダウンロード",
-  "home.hero.badges": "MIT ライセンス · 無料・オープンソース · bitchat と相互運用",
   "home.hero.group.mobile": "モバイル",
   "home.hero.group.other": "その他",
   "home.hero.option.zapstore": "Nostr で署名済み",
   "home.hero.option.apk": "直接ダウンロード",
   "home.hero.option.soon": "近日公開",
+  "home.hero.option.relay": "中継ノード",
+  "home.hero.badges":
+    "MIT ライセンス · 無料・オープンソース · bitchat と相互運用",
 
   "home.about.eyebrow": "Airhop とは",
   "home.about.title": "ほとんどのアプリは中央サーバーに依存しています。",
@@ -68,10 +70,11 @@ const strings: Strings = {
   "home.about.body.identity":
     "あなたの識別情報は端末上で生成される {ed25519} の鍵ペアで、{ios_keychain} または {android_keystore} に保存されます。アカウントも登録もなく、サーバーに触れるものは何もありません。つまり、アプリを削除すれば、あなたにつながる痕跡は何も残りません。",
   "home.about.body.crypto":
-    "各セッションは認証付きハンドシェイクに {noise} プロトコルを使います。ライブのダイレクトメッセージは {ratchet} アルゴリズムを使うため、後から鍵が漏えいしても送信済みのメッセージは開けません。緊急消去はすべての鍵とメッセージを数秒で破棄します。",
+    "各セッションは認証付きハンドシェイクに {noise} プロトコルを使います。ライブのダイレクトメッセージは {ratchet} アルゴリズムを使うため、後から鍵が漏えいしても送信済みのメッセージは開けません。緊急消去はすべての鍵とメッセージを1秒未満で破棄します。",
   "home.about.body.internet":
     "あなたと相手が Bluetooth の圏外にいるときは、{nostr} リレーがインターネット経由の橋渡しとなり、{nip17} 形式でギフトラップしたダイレクトメッセージを使います。そのため二人ともオンラインであれば、メッシュは世界規模に広がります。{tor} は iOS でも Android でも {arti} 経由で利用でき、Tor をブロックするネットワーク向けに{obfs4}、{snowflake}、{webtunnel} のブリッジもあります。",
-  "home.about.optional.title": "Airhop には、自分で有効にできる任意の機能があります:",
+  "home.about.optional.title":
+    "Airhop には、自分で有効にできる任意の機能があります:",
   "home.about.optional.payments.label": "オフライン決済:",
   "home.about.optional.payments.body":
     "{cashu} {ecash} プロトコルを使い、メッシュ上で送金と受け取りができます。",
@@ -86,7 +89,8 @@ const strings: Strings = {
   "home.situations.disaster.line":
     "基地局が停止。掲示板の知らせが、通りかかった人すべてに届きます。",
   "home.situations.offgrid.label": "圏外",
-  "home.situations.offgrid.line": "山道に入って 2 日目。最後のアンテナは昨日消えました。",
+  "home.situations.offgrid.line":
+    "山道に入って 2 日目。最後のアンテナは昨日消えました。",
   "home.situations.protest.label": "抗議",
   "home.situations.protest.line":
     "ビラの QR コードが、行進のための暗号化されたチャンネルを開きます。",
@@ -120,7 +124,7 @@ const strings: Strings = {
     "Airhop アプリのウォレット画面。Bluetooth で送れる ecash の残高が表示されています。",
   "home.showcase.identity.title": "識別情報",
   "home.showcase.identity.caption":
-    "登録なし、電話番号なし、メールなし。この端末から決して出ていかない鍵だけ。",
+    "登録なし、電話番号なし、メールなし。あなたの端末にだけある鍵だけ。",
   "home.showcase.identity.alt":
     "Airhop アプリのプロフィール画面。アカウントなしで端末上に生成された識別情報が表示されています。",
 
@@ -156,64 +160,81 @@ const strings: Strings = {
     "チャット、識別情報、ネットワーク、そしてお金。電波なし、アカウントなし、あいだに何も挟まずに動くよう作られています。",
 
   "home.features.messaging.title": "メッセージ",
-  "home.features.messaging.summary": "メッセンジャーにあるものすべてを、背後の基盤ゼロで。",
+  "home.features.messaging.summary":
+    "メッセンジャーにあるものすべてを、背後の基盤ゼロで。",
   "home.features.messaging.dms.name": "プライベートなダイレクトメッセージ",
-  "home.features.messaging.dms.line": "エンドツーエンド暗号化。送信済みと既読の通知つき。",
-  "home.features.messaging.location.name": "位置チャンネル",
-  "home.features.messaging.location.line": "場所に結びついたルーム。ひと区画から地域まで。",
+  "home.features.messaging.dms.line":
+    "エンドツーエンド暗号化。送信済みと既読の通知つき。",
   "home.features.messaging.groups.name": "プライベートなチャンネルとグループ",
-  "home.features.messaging.groups.line": "ルームへの招待リンク、または最大 64 人の署名済みリスト。",
+  "home.features.messaging.groups.line":
+    "ルームへの招待リンク、または最大 64 人の署名済みリスト。",
+  "home.features.messaging.location.name": "位置チャンネル",
+  "home.features.messaging.location.line":
+    "場所に結びついたルーム。ひと区画から地域まで。",
   "home.features.messaging.board.name": "掲示板",
-  "home.features.messaging.board.line": "最大 7 日間、その地域に貼り出される告知。",
+  "home.features.messaging.board.line":
+    "最大 7 日間、その地域に貼り出される告知。",
+  "home.features.messaging.files.name": "写真・動画・ファイル",
+  "home.features.messaging.files.line": "形式は自由、1 MiB まで、電波は不要。",
+  "home.features.messaging.notes.name": "ボイスメモ",
+  "home.features.messaging.notes.line":
+    "録音した音声。道順を打ち込むより速い。",
   "home.features.messaging.voice.name": "ライブ音声と映像",
   "home.features.messaging.voice.line":
     "マイクを押して話すか、カメラでライブ配信。圏内の相手に届きます。",
   "home.features.messaging.ring.name": "呼び出す",
   "home.features.messaging.ring.line":
     "近くの連絡先の電話を鳴らして、メッセージを確認してもらいます。",
-  "home.features.messaging.notes.name": "ボイスメモ",
-  "home.features.messaging.notes.line": "録音した音声。道順を打ち込むより速い。",
-  "home.features.messaging.files.name": "写真・動画・ファイル",
-  "home.features.messaging.files.line": "形式は自由、1 MiB まで、電波は不要。",
   "home.features.messaging.forward.name": "蓄積して転送",
   "home.features.messaging.forward.line":
     "封をしたまま近くの端末が運び、相手に届くまで預かります。",
 
   "home.features.identity.title": "識別情報",
-  "home.features.identity.summary": "登録するものも、押収されるものもありません。",
+  "home.features.identity.summary":
+    "登録するものも、押収されるものもありません。",
   "home.features.identity.keys.name": "鍵ペアによる識別",
-  "home.features.identity.keys.line": "この端末で生成し、OS のキーチェーンに保管します。",
+  "home.features.identity.keys.line":
+    "この端末で生成し、OS のキーチェーンに保管します。",
   "home.features.identity.names.name": "読める名前",
-  "home.features.identity.names.line": "あなたの鍵から導かれ、選ぶことも登録することもありません。",
+  "home.features.identity.names.line":
+    "あなたの鍵から導かれ、選ぶことも登録することもありません。",
   "home.features.identity.qr.name": "QR での連絡先",
-  "home.features.identity.qr.line": "一度読み取れば名前だけでなく鍵も受け取れます。",
+  "home.features.identity.qr.line":
+    "一度読み取れば名前だけでなく鍵も受け取れます。",
   "home.features.identity.forward.name": "前方秘匿性",
-  "home.features.identity.forward.line": "鍵が漏れても過去のメッセージは開けません。",
+  "home.features.identity.forward.line":
+    "鍵が漏れても過去のメッセージは開けません。",
   "home.features.identity.move.name": "新しい端末へ移行",
-  "home.features.identity.move.line": "チャットとウォレットが移り、古い端末は自らを消去します。",
+  "home.features.identity.move.line":
+    "チャットとウォレットが移り、古い端末は自らを消去します。",
   "home.features.identity.panic.name": "緊急消去",
-  "home.features.identity.panic.line": "すべての鍵とメッセージを数秒で破棄。",
+  "home.features.identity.panic.line":
+    "すべての鍵とメッセージを1秒未満で破棄。",
 
   "home.features.networking.title": "ネットワーク",
   "home.features.networking.summary": "端末そのものがネットワークです。",
   "home.features.networking.mesh.name": "Bluetooth メッシュ",
   "home.features.networking.mesh.line":
     "インターネットもルーターも不要。みんながすでに持っている端末で。",
+  "home.features.networking.hops.name": "マルチホップ中継",
+  "home.features.networking.hops.line":
+    "各端末がメッセージを受け渡し、最大 7 ホップ。",
+  "home.features.networking.wifi.name": "Wi-Fi の高速経路",
+  "home.features.networking.wifi.line":
+    "Android どうし、iPhone どうしなら転送がより速く。",
   "home.features.networking.lan.name": "ローカルネットワーク",
   "home.features.networking.lan.line":
     "共有 Wi-Fi やテザリングで、iPhone と Android がいっしょに。",
-  "home.features.networking.hops.name": "マルチホップ中継",
-  "home.features.networking.hops.line": "各端末がメッセージを受け渡し、最大 7 ホップ。",
   "home.features.networking.bridge.name": "メッシュブリッジ",
   "home.features.networking.bridge.line":
     "公開チャットを、インターネット経由で圏外の集団とつなぎます。",
-  "home.features.networking.wifi.name": "Wi-Fi の高速経路",
-  "home.features.networking.wifi.line": "Android どうし、iPhone どうしなら転送がより速く。",
   "home.features.networking.bitchat.name": "bitchat と互換",
-  "home.features.networking.bitchat.line": "どちらのアプリも設定なしで同じメッシュに参加します。",
+  "home.features.networking.bitchat.line":
+    "どちらのアプリも設定なしで同じメッシュに参加します。",
 
   "home.features.internet.title": "インターネット",
-  "home.features.internet.summary": "あくまで拡張であって、前提ではありません。",
+  "home.features.internet.summary":
+    "あくまで拡張であって、前提ではありません。",
   "home.features.internet.nostr.name": "Nostr へのフォールバック",
   "home.features.internet.nostr.line":
     "電波の届く範囲を越えても、ダイレクトメッセージと位置チャンネルは流れ続けます。",
@@ -230,7 +251,8 @@ const strings: Strings = {
   "home.features.optional.title": "任意",
   "home.features.optional.summary": "既定ではオフ。使いたいときにオン。",
   "home.features.optional.cashu.name": "Cashu の ecash",
-  "home.features.optional.cashu.line": "どちらの端末もオフラインのまま、隣の人に支払えます。",
+  "home.features.optional.cashu.line":
+    "どちらの端末もオフラインのまま、隣の人に支払えます。",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
     "Lightning ネットワーク経由で bitcoin をチャージ、または引き出し。",
@@ -238,7 +260,8 @@ const strings: Strings = {
   "home.features.optional.nutzaps.line":
     "Nostr の連絡先に支払い、相手の鍵でロックして本人しか使えないようにします。",
   "home.features.optional.recovery.name": "ウォレットの復元",
-  "home.features.optional.recovery.line": "12 個の単語で、新しい端末に残高を復元できます。",
+  "home.features.optional.recovery.line":
+    "12 個の単語で、新しい端末に残高を復元できます。",
 
   "home.compare.eyebrow": "他との比較",
   "home.compare.title": "オフラインで、追加機材なしで、オープン。",
@@ -252,8 +275,10 @@ const strings: Strings = {
   "home.compare.col.open_source": "オープンソース",
   "home.compare.mark.yes": "はい",
   "home.compare.mark.no": "いいえ",
-  "home.compare.mark.partial": "一部。クライアントはオープンソース、サーバーは非公開",
-  "home.compare.mark.partial_hint": "クライアントはオープンソース、サーバーは非公開",
+  "home.compare.mark.partial":
+    "一部。クライアントはオープンソース、サーバーは非公開",
+  "home.compare.mark.partial_hint":
+    "クライアントはオープンソース、サーバーは非公開",
   "home.compare.transport.servers": "中央集権サーバー",
   "home.compare.transport.onion": "オニオンルーティング (サービスノード)",
   "home.compare.transport.nostr": "Nostr リレー",
@@ -265,7 +290,8 @@ const strings: Strings = {
   "home.explore.sub":
     "コードもプロトコルも計画も公開しています。限界も同じく。私たちの言葉を信じる前に、ご自分で確かめてください。",
   "home.explore.audit.chip": "監査は未実施",
-  "home.explore.audit.headline": "Airhop はまだ外部のセキュリティ監査を受けていません。",
+  "home.explore.audit.headline":
+    "Airhop はまだ外部のセキュリティ監査を受けていません。",
   "home.explore.audit.body":
     "{headline} すべてのコードは自分の目で確認し、公開前に {review} を通しています。使用している暗号ライブラリは Cure53 の監査済みですが、それはアプリ自体の正式な監査の代わりにはなりません。監査は {version} で予定しています。それまでは、機微な用途で頼らないでください。",
   "home.explore.audit.link.review": "セキュリティレビューエージェント",
@@ -276,14 +302,17 @@ const strings: Strings = {
   "home.explore.protocol.desc":
     "正確なワイヤ形式、BLE の UUID、各種定数。bitchat と共有しています。",
   "home.explore.architecture.title": "アーキテクチャ",
-  "home.explore.architecture.desc": "送信をタップしてから電波に乗るバイトまで、技術的な全体像。",
+  "home.explore.architecture.desc":
+    "送信をタップしてから電波に乗るバイトまで、技術的な全体像。",
   "home.explore.roadmap.title": "ロードマップ",
   "home.explore.roadmap.desc":
     "v0.5.0 から v2.0.0 までのバージョン目標。予定している監査も含みます。",
   "home.explore.vision.title": "ビジョン",
-  "home.explore.vision.desc": "Airhop が存在する理由と、圧力がかかっても変えない原則。",
+  "home.explore.vision.desc":
+    "Airhop が存在する理由と、圧力がかかっても変えない原則。",
   "home.explore.brand.title": "ブランドキット",
-  "home.explore.brand.desc": "ピクセルの鳥、色と文字のトークン、報道向け素材と定型文。",
+  "home.explore.brand.desc":
+    "ピクセルの鳥、色と文字のトークン、報道向け素材と定型文。",
 
   "home.contribute.eyebrow": "このプロジェクトを支える",
   "home.contribute.title": "独立して、開かれたまま。",
@@ -325,7 +354,8 @@ const strings: Strings = {
 
   "seo.breadcrumb.home": "ホーム",
 
-  "seo.home.title": "Airhop — プライベートでオフラインファーストのメッセンジャー",
+  "seo.home.title":
+    "Airhop — プライベートでオフラインファーストのメッセンジャー",
   "seo.home.description":
     "iOS と Android のためのプライベートなピアツーピア通信。インターネットもサーバーもアカウントも不要。どこでも Bluetooth メッシュでつながります。",
 

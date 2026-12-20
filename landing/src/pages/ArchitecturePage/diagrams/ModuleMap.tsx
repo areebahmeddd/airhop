@@ -2,7 +2,10 @@ import { Arrow, FILL, INK, LINE, MONO, MUTED, SOFT } from "./primitives";
 
 export function ModuleMap() {
   const layers = [
-    { label: "src/ui", sub: "shared components, theme tokens. Renders, decides nothing." },
+    {
+      label: "src/ui",
+      sub: "shared components, theme tokens. Renders, decides nothing.",
+    },
     {
       label: "src/features",
       sub: "chat · discovery · wallet · contacts · settings · onboarding · lock",
@@ -19,14 +22,22 @@ export function ModuleMap() {
       label: "src/core",
       sub: "crypto · mesh · nostr · payments · router · move · spam · encoding. No native imports.",
     },
-    { label: "src/bridge", sub: "TurboModule specs. The only place native and TypeScript meet." },
+    {
+      label: "src/bridge",
+      sub: "TurboModule specs. The only place native and TypeScript meet.",
+    },
     {
       label: "ios/ · android/",
       sub: "Swift and Kotlin. Radios, encoders and Tor, moving raw bytes. No protocol logic.",
     },
   ];
   return (
-    <svg viewBox="0 0 920 416" className="h-auto w-full" role="img" aria-label="Module layering">
+    <svg
+      viewBox="0 0 920 416"
+      className="h-auto w-full"
+      role="img"
+      aria-label="Module layering"
+    >
       <Arrow id="mm-arrow" />
       {layers.map((l, i) => {
         const y = 16 + i * 54;
@@ -43,10 +54,23 @@ export function ModuleMap() {
               stroke={core ? INK : LINE}
               strokeWidth={core ? 1.5 : 1}
             />
-            <text x={90} y={y + 27} fontFamily={MONO} fontSize={12} fontWeight={700} fill={INK}>
+            <text
+              x={90}
+              y={y + 27}
+              fontFamily={MONO}
+              fontSize={12}
+              fontWeight={700}
+              fill={INK}
+            >
               {l.label}
             </text>
-            <text x={250} y={y + 27} fontFamily={MONO} fontSize={10} fill={MUTED}>
+            <text
+              x={250}
+              y={y + 27}
+              fontFamily={MONO}
+              fontSize={10}
+              fill={MUTED}
+            >
               {l.sub}
             </text>
           </g>
@@ -75,7 +99,8 @@ export function ModuleMap() {
         DEPENDS ON
       </text>
       <text x={70} y={404} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        Every arrow points down and none point back up. A layer never imports from the one above it.
+        Every arrow points down and none point back up. A layer never imports
+        from the one above it.
       </text>
     </svg>
   );

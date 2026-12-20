@@ -47,7 +47,7 @@ const NANO_BTC_PER_SAT = 10;
 
 // NUT-19: the endpoints where a repeated request must return the first
 // response rather than being processed again. These are exactly the three that
-// move value and have no quote to ask about afterwards, which is why losing
+// move value and have no quote to ask about afterward, which is why losing
 // their answer is the failure worth engineering around.
 const CACHED_ENDPOINTS = [
   { method: "POST", path: "/v1/mint/bolt11" },
@@ -120,7 +120,7 @@ export interface MintConditions {
   swapResponseLost: boolean;
   // The same failure on a deposit: the mint signs the outputs and marks the
   // quote ISSUED, and the answer never reaches the wallet. There is a quote to
-  // ask afterwards, but it only says ISSUED; the coins themselves need the
+  // ask afterward, but it only says ISSUED; the coins themselves need the
   // blinding factors the wallet stored before the request.
   mintResponseLost: boolean;
   // Whether the mint caches successful responses (NUT-19) and says so in

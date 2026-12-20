@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "የግርጌ ክፍል",
   "footer.tagline": "የግል መረብ ግንኙነት",
-  "footer.credit": "© በ {author} በ {heart} የተሠራ",
   "footer.group.download": "ማውረድ",
   "footer.group.resources": "ግብዓቶች",
   "footer.group.social": "ማህበራዊ",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "የአገልግሎት ውሎች",
   "footer.link.privacy": "የግላዊነት ፖሊሲ",
   "footer.link.license": "የፕሮጀክት ፈቃድ",
+  "footer.credit": "© በ {author} በ {heart} የተሠራ",
 
-  "settings.theme.group": "የቀለም ገጽታ",
-  "settings.theme.light": "ብሩህ ገጽታ",
-  "settings.theme.dark": "ጨለማ ገጽታ",
   "settings.language.label": "ቋንቋ",
   "settings.language.suggestion": "ይህን ገጽ በአማርኛ ይመልከቱ",
   "settings.language.dismiss": "ዝጋ",
+  "settings.theme.group": "የቀለም ገጽታ",
+  "settings.theme.light": "ብሩህ ገጽታ",
+  "settings.theme.dark": "ጨለማ ገጽታ",
 
   "home.hero.release": "የቅርብ ጊዜ ልቀት",
   "home.hero.title": "ያለ ኢንተርኔት የሚሠራ የመልእክት ልውውጥ።",
@@ -49,12 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "መለያዎች የሉም",
   "home.hero.body.no_tracking": "ክትትል የለም",
   "home.hero.download": "መተግበሪያውን ያውርዱ",
-  "home.hero.badges": "የ MIT ፈቃድ · ነጻና ክፍት ምንጭ · ከ bitchat ጋር ይሠራል",
   "home.hero.group.mobile": "ተንቀሳቃሽ",
   "home.hero.group.other": "ሌሎች",
   "home.hero.option.zapstore": "በ Nostr የተፈረመ",
   "home.hero.option.apk": "ቀጥታ ማውረድ",
   "home.hero.option.soon": "በቅርቡ ይመጣል",
+  "home.hero.option.relay": "የማስተላለፊያ መሣሪያ",
+  "home.hero.badges": "የ MIT ፈቃድ · ነጻና ክፍት ምንጭ · ከ bitchat ጋር ይሠራል",
 
   "home.about.eyebrow": "Airhop ምንድን ነው",
   "home.about.title": "አብዛኞቹ መተግበሪያዎች በአንድ ማዕከላዊ አገልጋይ ላይ ይመሠረታሉ።",
@@ -68,50 +69,62 @@ const strings: Strings = {
   "home.about.body.identity":
     "ማንነትዎ በመሣሪያዎ ላይ የተፈጠረና በ {ios_keychain} ወይም በ {android_keystore} ውስጥ የተቀመጠ የ {ed25519} ቁልፍ ጥንድ ነው። መለያ የለም፣ ምዝገባ የለም፣ አገልጋይን የሚነካ ነገርም የለም። መተግበሪያውን ሲሰርዙት ወደ እርስዎ የሚመራ ምንም አይቀርም።",
   "home.about.body.crypto":
-    "እያንዳንዱ ክፍለ ጊዜ ለተረጋገጠ የመጀመሪያ ልውውጥ የ {noise} ፕሮቶኮልን ይጠቀማል። ቀጥታ የግል መልእክቶች የ {ratchet} ስልተ ቀመርን ይጠቀማሉ፤ ማለትም ቁልፍ ወደፊት ቢወጣም እንኳ አስቀድመው የተላኩ መልእክቶችን መክፈት አይችልም። የአስቸኳይ ጊዜ ማጥፋት ሁሉንም ቁልፎችና መልእክቶች በሰከንዶች ውስጥ ያጠፋል።",
+    "እያንዳንዱ ክፍለ ጊዜ ለተረጋገጠ የመጀመሪያ ልውውጥ የ {noise} ፕሮቶኮልን ይጠቀማል። ቀጥታ የግል መልእክቶች የ {ratchet} ስልተ ቀመርን ይጠቀማሉ፤ ማለትም ቁልፍ ወደፊት ቢወጣም እንኳ አስቀድመው የተላኩ መልእክቶችን መክፈት አይችልም። የአስቸኳይ ጊዜ ማጥፋት ሁሉንም ቁልፎችና መልእክቶች ከአንድ ሰከንድ ባነሰ ጊዜ ውስጥ ያጠፋል።",
   "home.about.body.internet":
     "እርስዎና ሰዎችዎ ከ Bluetooth ክልል ውጭ ሲሆኑ የ {nostr} ማስተላለፊያዎች በኢንተርኔት በኩል እንደ ድልድይ ያገለግላሉ፤ በ {nip17} ቅርጽ የተጠቀለሉ ቀጥታ መልእክቶችን ይጠቀማሉ። ስለዚህ ሁለታችሁም በመስመር ላይ ስትሆኑ መረቡ ወደ መላው ዓለም ይዘረጋል። የ {tor} ድጋፍ በ iOS እና በ Android ላይ በ {arti} በኩል ይገኛል፤ Tor ለሚያግዱ አውታረ መረቦችም የ {obfs4}፣ የ {snowflake} እና የ {webtunnel} ድልድዮች አሉ።",
   "home.about.optional.title": "Airhop እርስዎ ማብራት የሚችሏቸው አማራጭ ባህሪዎች አሉት:",
   "home.about.optional.payments.label": "ከመስመር ውጭ ክፍያ:",
-  "home.about.optional.payments.body": "የ {cashu} {ecash} ፕሮቶኮልን በመጠቀም በመረቡ ላይ ክፍያ ይላኩ እና ይቀበሉ።",
+  "home.about.optional.payments.body":
+    "የ {cashu} {ecash} ፕሮቶኮልን በመጠቀም በመረቡ ላይ ክፍያ ይላኩ እና ይቀበሉ።",
   "home.about.body.compatible":
     "Airhop በፕሮቶኮል ደረጃ ከ bitchat ጋር ይጣጣማል። በአንድ መረብ ላይ ያሉ የ Airhop መሣሪያና የ bitchat መሣሪያ እርስ በርስ በራስ ሰር ይገኛኛሉ፤ ያለ ምንም ማዋቀር መልእክቶችን መለዋወጥ ይችላሉ።",
 
   "home.situations.eyebrow": "መቼ እንደሚያስፈልግ",
   "home.situations.title": "መረቡ ለሚቋረጥበት ቀን።",
-  "home.situations.sub": "የተፈጥሮ አደጋዎች፣ የኢንተርኔት መቋረጥ፣ ሰፊ ተቃውሞዎች፣ ወይም ከሽፋን ውጭ የሚያልፍ ተራ ቅዳሜና እሁድ።",
+  "home.situations.sub":
+    "የተፈጥሮ አደጋዎች፣ የኢንተርኔት መቋረጥ፣ ሰፊ ተቃውሞዎች፣ ወይም ከሽፋን ውጭ የሚያልፍ ተራ ቅዳሜና እሁድ።",
   "home.situations.disaster.label": "አደጋ",
-  "home.situations.disaster.line": "ማማዎቹ ወድቀዋል። በሰሌዳው ላይ ያለ ማስታወቂያ በአካባቢው ለሚያልፍ ሁሉ ይደርሳል።",
+  "home.situations.disaster.line":
+    "ማማዎቹ ወድቀዋል። በሰሌዳው ላይ ያለ ማስታወቂያ በአካባቢው ለሚያልፍ ሁሉ ይደርሳል።",
   "home.situations.offgrid.label": "ከመረብ ውጭ",
-  "home.situations.offgrid.line": "በመንገዱ ላይ ሁለተኛ ቀን። የመጨረሻው የምልክት መስመር ትናንት ጠፋ።",
+  "home.situations.offgrid.line":
+    "በመንገዱ ላይ ሁለተኛ ቀን። የመጨረሻው የምልክት መስመር ትናንት ጠፋ።",
   "home.situations.protest.label": "ተቃውሞ",
-  "home.situations.protest.line": "በወረቀት ላይ ያለ አንድ QR ኮድ ለሰልፉ የተመሰጠረ ሰርጥ ይከፍታል።",
+  "home.situations.protest.line":
+    "በወረቀት ላይ ያለ አንድ QR ኮድ ለሰልፉ የተመሰጠረ ሰርጥ ይከፍታል።",
   "home.situations.festival.label": "በዓል",
-  "home.situations.festival.line": "በስፍራው ምልክት የለም። መልእክቶች በማያውቋቸው ሰዎች ስልኮች እየዘለሉ ይሄዳሉ።",
+  "home.situations.festival.line":
+    "በስፍራው ምልክት የለም። መልእክቶች በማያውቋቸው ሰዎች ስልኮች እየዘለሉ ይሄዳሉ።",
 
   "home.showcase.eyebrow": "መተግበሪያውን ይመልከቱ",
   "home.showcase.title": "ተራ የመልእክት መተግበሪያ፣ ከመስመር ውጭ።",
-  "home.showcase.sub": "ውይይቶች፣ ሰርጦች፣ ቦርሳና ማንነት። ከላይ የተለመደ፣ ከታች ደግሞ መረቡ ሥራውን ይሠራል።",
+  "home.showcase.sub":
+    "ውይይቶች፣ ሰርጦች፣ ቦርሳና ማንነት። ከላይ የተለመደ፣ ከታች ደግሞ መረቡ ሥራውን ይሠራል።",
   "home.showcase.mesh.title": "መረብ",
-  "home.showcase.mesh.caption": "በክልሉ ውስጥ ያሉ ሁሉ በቅርበታቸው መጠን ተደርድረዋል። ማንንም አስቀድሞ መጨመር አያስፈልግም።",
+  "home.showcase.mesh.caption":
+    "በክልሉ ውስጥ ያሉ ሁሉ በቅርበታቸው መጠን ተደርድረዋል። ማንንም አስቀድሞ መጨመር አያስፈልግም።",
   "home.showcase.mesh.alt":
     "የ Airhop መተግበሪያ የመረብ ማያ ገጽ፣ በአቅራቢያ ያሉ አራት መሣሪያዎችን በምልክት ጥንካሬ መሠረት በራዳር ላይ ያሳያል።",
   "home.showcase.chats.title": "ውይይቶች",
-  "home.showcase.chats.caption": "ተራ ውይይቶች። እያንዳንዱን መልእክት የሚያስተላልፉ ስልኮች ሊከፍቱት አይችሉም።",
-  "home.showcase.chats.alt": "በኤሌክትሪክ መቋረጥ ወቅት በ Airhop ላይ የተደረገ ቀጥታ ውይይት፣ በሦስት ስልኮች በኩል የተላለፈ።",
+  "home.showcase.chats.caption":
+    "ተራ ውይይቶች። እያንዳንዱን መልእክት የሚያስተላልፉ ስልኮች ሊከፍቱት አይችሉም።",
+  "home.showcase.chats.alt":
+    "በኤሌክትሪክ መቋረጥ ወቅት በ Airhop ላይ የተደረገ ቀጥታ ውይይት፣ በሦስት ስልኮች በኩል የተላለፈ።",
   "home.showcase.channels.title": "ሰርጦች",
   "home.showcase.channels.caption":
     "እንደ አንድ ሰፈር የሚያክሉ ወይም እንደ አንድ ክልል የሚሰፉ የሕዝብ ክፍሎች፣ እዚያ ላሉ ሁሉ ክፍት።",
   "home.showcase.channels.alt":
     "የ Airhop መተግበሪያ የውይይት ማያ ገጽ፣ በሰፈር፣ በአካባቢ፣ በከተማና በክልል የተወሰኑ የሕዝብ ሰርጦችን ይዘረዝራል።",
   "home.showcase.wallet.title": "ቦርሳ",
-  "home.showcase.wallet.caption": "ሁለቱም ስልኮች በመስመር ላይ ሳይሆኑ በ Bluetooth አጠገብዎ ላለው ሰው ecash ይስጡ።",
+  "home.showcase.wallet.caption":
+    "ሁለቱም ስልኮች በመስመር ላይ ሳይሆኑ በ Bluetooth አጠገብዎ ላለው ሰው ecash ይስጡ።",
   "home.showcase.wallet.alt":
     "የ Airhop መተግበሪያ የቦርሳ ማያ ገጽ፣ በ Bluetooth ሊላክ የሚችል የ ecash ቀሪ ሂሳብ ያሳያል።",
   "home.showcase.identity.title": "ማንነት",
   "home.showcase.identity.caption":
-    "ምዝገባ የለም፣ የስልክ ቁጥር የለም፣ ኢሜይል የለም። ከዚህ ስልክ ፈጽሞ የማይወጣ አንድ ቁልፍ ብቻ።",
-  "home.showcase.identity.alt": "የ Airhop መተግበሪያ የመገለጫ ማያ ገጽ፣ ያለ መለያ በመሣሪያው ላይ የተፈጠረ ማንነት ያሳያል።",
+    "ምዝገባ የለም፣ የስልክ ቁጥር የለም፣ ኢሜይል የለም። በስልክዎ ላይ ብቻ የሚኖር አንድ ቁልፍ ብቻ።",
+  "home.showcase.identity.alt":
+    "የ Airhop መተግበሪያ የመገለጫ ማያ ገጽ፣ ያለ መለያ በመሣሪያው ላይ የተፈጠረ ማንነት ያሳያል።",
 
   "home.how.eyebrow": "እንዴት እንደሚሠራ",
   "home.how.title": "መረቡ በራሱ ይመሠረታል።",
@@ -123,9 +136,11 @@ const strings: Strings = {
   "home.how.discover.line":
     "Airhop ወይም bitchat የሚያሄዱ ስልኮች በ Bluetooth እርስ በርስ በራስ ሰር ይገኛኛሉ። ማጣመር የለም፣ ማዋቀር የለም።",
   "home.how.relay.title": "ማስተላለፍ",
-  "home.how.relay.line": "መልእክት ከስልክ ወደ ስልክ እስከ ሰባት ዝላይ ድረስ ይዘላል። በመሃል ያሉ ስልኮች የሚሸከሙትን ፈጽሞ አያዩም።",
+  "home.how.relay.line":
+    "መልእክት ከስልክ ወደ ስልክ እስከ ሰባት ዝላይ ድረስ ይዘላል። በመሃል ያሉ ስልኮች የሚሸከሙትን ፈጽሞ አያዩም።",
   "home.how.reach.title": "የበለጠ ርቀት",
-  "home.how.reach.line": "ኢንተርኔት ሲኖር የ Nostr ማስተላለፊያዎች ያንኑ ውይይት የበለጠ ያርቁታል፤ ከተፈለገም በ Tor በኩል።",
+  "home.how.reach.line":
+    "ኢንተርኔት ሲኖር የ Nostr ማስተላለፊያዎች ያንኑ ውይይት የበለጠ ያርቁታል፤ ከተፈለገም በ Tor በኩል።",
   "home.how.diagram": "የ BLE መረብ · በመሣሪያዎች መካከል ያለ አካባቢያዊ መረብ",
   "home.how.legend.node": "የ BLE መረብ መስቀለኛ (ከመስመር ውጭ)",
   "home.how.legend.relay": "የበርካታ ዝላይ ማስተላለፍ (በ Noise XX የተመሰጠረ)",
@@ -139,34 +154,43 @@ const strings: Strings = {
 
   "home.features.eyebrow": "ምን እንደሚሠራ",
   "home.features.title": "እውነተኛ የመልእክት መተግበሪያ፣ ማሳያ አይደለም።",
-  "home.features.sub": "ውይይት፣ ማንነት፣ መረብና ገንዘብ። ሁሉም ያለ ምልክት፣ ያለ መለያ እና በመሃል ምንም ሳይኖር እንዲሠሩ ተገንብተዋል።",
+  "home.features.sub":
+    "ውይይት፣ ማንነት፣ መረብና ገንዘብ። ሁሉም ያለ ምልክት፣ ያለ መለያ እና በመሃል ምንም ሳይኖር እንዲሠሩ ተገንብተዋል።",
 
   "home.features.messaging.title": "መልእክት",
-  "home.features.messaging.summary": "የመልእክት መተግበሪያ ያለው ሁሉ፣ ከኋላው ምንም መሠረተ ልማት ሳይኖር።",
+  "home.features.messaging.summary":
+    "የመልእክት መተግበሪያ ያለው ሁሉ፣ ከኋላው ምንም መሠረተ ልማት ሳይኖር።",
   "home.features.messaging.dms.name": "የግል ቀጥታ መልእክቶች",
-  "home.features.messaging.dms.line": "ከጫፍ እስከ ጫፍ የተመሰጠሩ፣ የመድረስና የመነበብ ማረጋገጫ ያላቸው።",
-  "home.features.messaging.location.name": "የቦታ ሰርጦች",
-  "home.features.messaging.location.line": "ከአንድ ቦታ ጋር የተሳሰሩ ክፍሎች፣ ከአንድ ሰፈር እስከ አንድ ክልል።",
+  "home.features.messaging.dms.line":
+    "ከጫፍ እስከ ጫፍ የተመሰጠሩ፣ የመድረስና የመነበብ ማረጋገጫ ያላቸው።",
   "home.features.messaging.groups.name": "የግል ሰርጦችና ቡድኖች",
-  "home.features.messaging.groups.line": "ለክፍል የግብዣ አገናኞች፣ ወይም እስከ 64 ሰዎች የተፈረመ ዝርዝር።",
+  "home.features.messaging.groups.line":
+    "ለክፍል የግብዣ አገናኞች፣ ወይም እስከ 64 ሰዎች የተፈረመ ዝርዝር።",
+  "home.features.messaging.location.name": "የቦታ ሰርጦች",
+  "home.features.messaging.location.line":
+    "ከአንድ ቦታ ጋር የተሳሰሩ ክፍሎች፣ ከአንድ ሰፈር እስከ አንድ ክልል።",
   "home.features.messaging.board.name": "የማስታወቂያ ሰሌዳ",
-  "home.features.messaging.board.line": "እስከ ሰባት ቀናት ድረስ በአንድ አካባቢ ተለጥፈው የሚቆዩ ማስታወቂያዎች።",
+  "home.features.messaging.board.line":
+    "እስከ ሰባት ቀናት ድረስ በአንድ አካባቢ ተለጥፈው የሚቆዩ ማስታወቂያዎች።",
+  "home.features.messaging.files.name": "ፎቶዎች፣ ቪዲዮና ፋይሎች",
+  "home.features.messaging.files.line": "ማንኛውም ቅርጸት፣ እስከ 1 MiB፣ ምልክት ሳያስፈልግ።",
+  "home.features.messaging.notes.name": "የድምጽ መልእክቶች",
+  "home.features.messaging.notes.line": "የተቀዳ ድምጽ፣ አቅጣጫ ከመተየብ ይፈጥናል።",
   "home.features.messaging.voice.name": "ቀጥታ ድምጽ እና ቪዲዮ",
   "home.features.messaging.voice.line":
     "ማይክሮፎኑን ተጭነው ይነጋገሩ፣ ወይም በካሜራ ቀጥታ ያስተላልፉ፣ በክልሉ ውስጥ ላለ ማንኛውም ሰው።",
   "home.features.messaging.ring.name": "ደውል",
-  "home.features.messaging.ring.line": "መልእክቶቻቸውን እንዲያዩ በአቅራቢያ ያለ እውቂያ ስልክ እንዲጮህ ያድርጉ።",
-  "home.features.messaging.notes.name": "የድምጽ መልእክቶች",
-  "home.features.messaging.notes.line": "የተቀዳ ድምጽ፣ አቅጣጫ ከመተየብ ይፈጥናል።",
-  "home.features.messaging.files.name": "ፎቶዎች፣ ቪዲዮና ፋይሎች",
-  "home.features.messaging.files.line": "ማንኛውም ቅርጸት፣ እስከ 1 MiB፣ ምልክት ሳያስፈልግ።",
+  "home.features.messaging.ring.line":
+    "መልእክቶቻቸውን እንዲያዩ በአቅራቢያ ያለ እውቂያ ስልክ እንዲጮህ ያድርጉ።",
   "home.features.messaging.forward.name": "አስቀምጦ ማስተላለፍ",
-  "home.features.messaging.forward.line": "ታሽጎ በአቅራቢያ ባለ ስልክ ተይዞ ወደ ተቀባዩ እስኪደርስ ድረስ ይጓዛል።",
+  "home.features.messaging.forward.line":
+    "ታሽጎ በአቅራቢያ ባለ ስልክ ተይዞ ወደ ተቀባዩ እስኪደርስ ድረስ ይጓዛል።",
 
   "home.features.identity.title": "ማንነት",
   "home.features.identity.summary": "የሚመዘገብ ነገር የለም፣ የሚወረስም ነገር የለም።",
   "home.features.identity.keys.name": "የቁልፍ ጥንድ ማንነት",
-  "home.features.identity.keys.line": "በዚህ ስልክ ላይ ተፈጥሮ በሥርዓቱ ቁልፍ ማከማቻ ውስጥ ይቀመጣል።",
+  "home.features.identity.keys.line":
+    "በዚህ ስልክ ላይ ተፈጥሮ በሥርዓቱ ቁልፍ ማከማቻ ውስጥ ይቀመጣል።",
   "home.features.identity.names.name": "ሊነበቡ የሚችሉ ስሞች",
   "home.features.identity.names.line": "ከቁልፍዎ የተገኙ ናቸው፤ አይመረጡም፣ አይመዘገቡም።",
   "home.features.identity.qr.name": "በ QR የሚገኙ እውቂያዎች",
@@ -174,46 +198,62 @@ const strings: Strings = {
   "home.features.identity.forward.name": "ወደፊት ሚስጥራዊነት",
   "home.features.identity.forward.line": "የወጣ ቁልፍ ያለፉ መልእክቶችን መክፈት አይችልም።",
   "home.features.identity.move.name": "ወደ አዲስ ስልክ ማስተላለፍ",
-  "home.features.identity.move.line": "ውይይቶችና ቦርሳው ይዛወራሉ፣ ከዚያ አሮጌው ስልክ ራሱን ያጠፋል።",
+  "home.features.identity.move.line":
+    "ውይይቶችና ቦርሳው ይዛወራሉ፣ ከዚያ አሮጌው ስልክ ራሱን ያጠፋል።",
   "home.features.identity.panic.name": "የአስቸኳይ ጊዜ ማጥፋት",
-  "home.features.identity.panic.line": "እያንዳንዱ ቁልፍና እያንዳንዱ መልእክት በሰከንዶች ውስጥ ይጠፋል።",
+  "home.features.identity.panic.line":
+    "እያንዳንዱ ቁልፍና እያንዳንዱ መልእክት ከአንድ ሰከንድ ባነሰ ጊዜ ውስጥ ይጠፋል።",
 
   "home.features.networking.title": "መረብ",
   "home.features.networking.summary": "ስልኮቹ ራሳቸው መረቡ ናቸው።",
   "home.features.networking.mesh.name": "የ Bluetooth መረብ",
-  "home.features.networking.mesh.line": "ኢንተርኔት የለም፣ ራውተር የለም፣ ሰዎች አስቀድመው በያዙት ስልክ ላይ።",
-  "home.features.networking.lan.name": "የአካባቢ አውታረ መረብ",
-  "home.features.networking.lan.line": "የጋራ Wi-Fi ወይም hotspot፣ iPhone እና Android አብረው።",
+  "home.features.networking.mesh.line":
+    "ኢንተርኔት የለም፣ ራውተር የለም፣ ሰዎች አስቀድመው በያዙት ስልክ ላይ።",
   "home.features.networking.hops.name": "ባለብዙ ዝላይ ቅብብል",
-  "home.features.networking.hops.line": "እያንዳንዱ ስልክ መልእክቶችን ያስተላልፋል፣ እስከ ሰባት ዝላይ።",
-  "home.features.networking.bridge.name": "የመረብ ድልድይ",
-  "home.features.networking.bridge.line": "የሕዝብ ውይይትዎን ከክልል ውጭ ካለ ስብስብ ጋር በኢንተርኔት ያገናኛል።",
+  "home.features.networking.hops.line":
+    "እያንዳንዱ ስልክ መልእክቶችን ያስተላልፋል፣ እስከ ሰባት ዝላይ።",
   "home.features.networking.wifi.name": "የ Wi-Fi ፈጣን መንገድ",
-  "home.features.networking.wifi.line": "በሁለት Android ወይም በሁለት iPhone መካከል ፈጣን ዝውውር።",
+  "home.features.networking.wifi.line":
+    "በሁለት Android ወይም በሁለት iPhone መካከል ፈጣን ዝውውር።",
+  "home.features.networking.lan.name": "የአካባቢ አውታረ መረብ",
+  "home.features.networking.lan.line":
+    "የጋራ Wi-Fi ወይም hotspot፣ iPhone እና Android አብረው።",
+  "home.features.networking.bridge.name": "የመረብ ድልድይ",
+  "home.features.networking.bridge.line":
+    "የሕዝብ ውይይትዎን ከክልል ውጭ ካለ ስብስብ ጋር በኢንተርኔት ያገናኛል።",
   "home.features.networking.bitchat.name": "ከ bitchat ጋር ይጣጣማል",
-  "home.features.networking.bitchat.line": "ሁለቱም መተግበሪያዎች ያለ ማዋቀር ወደ አንድ መረብ ይቀላቀላሉ።",
+  "home.features.networking.bitchat.line":
+    "ሁለቱም መተግበሪያዎች ያለ ማዋቀር ወደ አንድ መረብ ይቀላቀላሉ።",
 
   "home.features.internet.title": "ኢንተርኔት",
   "home.features.internet.summary": "ተጨማሪ እንጂ መስፈርት ፈጽሞ አይደለም።",
   "home.features.internet.nostr.name": "የ Nostr አማራጭ",
-  "home.features.internet.nostr.line": "ቀጥታ መልእክቶችና የቦታ ሰርጦች ከሬዲዮ ክልል ባሻገርም መፍሰሳቸውን ይቀጥላሉ።",
+  "home.features.internet.nostr.line":
+    "ቀጥታ መልእክቶችና የቦታ ሰርጦች ከሬዲዮ ክልል ባሻገርም መፍሰሳቸውን ይቀጥላሉ።",
   "home.features.internet.relays.name": "የጂኦ ማስተላለፊያ ፍለጋ",
-  "home.features.internet.relays.line": "ከ 300 በላይ ራሳቸውን የቻሉ የሕዝብ ማስተላለፊያዎች፣ አንዳቸውም የእኛ አይደሉም።",
+  "home.features.internet.relays.line":
+    "ከ 300 በላይ ራሳቸውን የቻሉ የሕዝብ ማስተላለፊያዎች፣ አንዳቸውም የእኛ አይደሉም።",
   "home.features.internet.gateway.name": "የኢንተርኔት መተላለፊያ",
-  "home.features.internet.gateway.line": "በአቅራቢያ ያለ ከመስመር ውጭ የሆነ ስልክ የቦታ ሰርጦችን እንዲደርስ ግንኙነትዎን ያውሱ።",
+  "home.features.internet.gateway.line":
+    "በአቅራቢያ ያለ ከመስመር ውጭ የሆነ ስልክ የቦታ ሰርጦችን እንዲደርስ ግንኙነትዎን ያውሱ።",
   "home.features.internet.tor.name": "የ Tor ውህደት",
-  "home.features.internet.tor.line": "በሁለቱም መድረኮች ላይ ይመራል፤ ስለዚህ ማስተላለፊያዎቹ የእርስዎን IP ፈጽሞ አያዩም።",
+  "home.features.internet.tor.line":
+    "በሁለቱም መድረኮች ላይ ይመራል፤ ስለዚህ ማስተላለፊያዎቹ የእርስዎን IP ፈጽሞ አያዩም።",
 
   "home.features.optional.title": "አማራጭ",
   "home.features.optional.summary": "በነባሪ ጠፍቷል። በፈለጉ ጊዜ ይብራ።",
   "home.features.optional.cashu.name": "የ Cashu ecash",
-  "home.features.optional.cashu.line": "ማንኛውም ስልክ በመስመር ላይ ሳይሆን አጠገብዎ ላለው ሰው ይክፈሉ።",
+  "home.features.optional.cashu.line":
+    "ማንኛውም ስልክ በመስመር ላይ ሳይሆን አጠገብዎ ላለው ሰው ይክፈሉ።",
   "home.features.optional.lightning.name": "Lightning",
-  "home.features.optional.lightning.line": "በ Lightning መረብ በኩል በ bitcoin ይሙሉ ወይም ያውጡ።",
+  "home.features.optional.lightning.line":
+    "በ Lightning መረብ በኩል በ bitcoin ይሙሉ ወይም ያውጡ።",
   "home.features.optional.nutzaps.name": "Nutzaps",
-  "home.features.optional.nutzaps.line": "ለ Nostr እውቂያ ይክፈሉ፤ እነሱ ብቻ እንዲያወጡት በቁልፋቸው ተቆልፎ።",
+  "home.features.optional.nutzaps.line":
+    "ለ Nostr እውቂያ ይክፈሉ፤ እነሱ ብቻ እንዲያወጡት በቁልፋቸው ተቆልፎ።",
   "home.features.optional.recovery.name": "የቦርሳ መልሶ ማግኛ",
-  "home.features.optional.recovery.line": "አሥራ ሁለት ቃላት ቀሪ ሂሳብዎን በአዲስ ስልክ ላይ መልሰው ይገነባሉ።",
+  "home.features.optional.recovery.line":
+    "አሥራ ሁለት ቃላት ቀሪ ሂሳብዎን በአዲስ ስልክ ላይ መልሰው ይገነባሉ።",
 
   "home.compare.eyebrow": "በንጽጽር",
   "home.compare.title": "ከመስመር ውጭ፣ ያለ ተጨማሪ መሣሪያ፣ እና ክፍት።",
@@ -237,20 +277,25 @@ const strings: Strings = {
 
   "home.explore.eyebrow": "ክፍትና ታማኝ",
   "home.explore.title": "እዚህ የተባለ እያንዳንዱ ነገር ሊረጋገጥ ይችላል።",
-  "home.explore.sub": "ኮዱ፣ ፕሮቶኮሉና ዕቅዶቹ ሁሉ ይፋ ናቸው። ገደቦቹም እንዲሁ። ቃላችንን ከመቀበልዎ በፊት ራስዎ ያረጋግጡ።",
+  "home.explore.sub":
+    "ኮዱ፣ ፕሮቶኮሉና ዕቅዶቹ ሁሉ ይፋ ናቸው። ገደቦቹም እንዲሁ። ቃላችንን ከመቀበልዎ በፊት ራስዎ ያረጋግጡ።",
   "home.explore.audit.chip": "ኦዲት ይጠበቃል",
   "home.explore.audit.headline": "Airhop እስካሁን የውጭ የደህንነት ኦዲት አላደረገም።",
   "home.explore.audit.body":
     "{headline} ሁሉም ኮድ በግል ይመረመራል፤ ከመለቀቁ በፊትም በ {review} ውስጥ ያልፋል። የሚጠቀመው የምስጠራ ቤተ መጻሕፍትም በ Cure53 ኦዲት ተደርጓል። ሆኖም ይህ የመተግበሪያውን መደበኛ ኦዲት አይተካም። አንድ ኦዲት ለ {version} ታቅዷል። እስከዚያ ድረስ ለስሱ ጉዳዮች በእሱ ላይ አይመኩ።",
   "home.explore.audit.link.review": "የደህንነት ግምገማ ወኪል",
   "home.explore.source.title": "ምንጭ ኮድ",
-  "home.explore.source.desc": "ሁሉም በ GitHub ላይ በ MIT ፈቃድ። ጉዳዮች፣ pull request እና ውይይቶች ክፍት ናቸው።",
+  "home.explore.source.desc":
+    "ሁሉም በ GitHub ላይ በ MIT ፈቃድ። ጉዳዮች፣ pull request እና ውይይቶች ክፍት ናቸው።",
   "home.explore.protocol.title": "የፕሮቶኮል ዝርዝር",
-  "home.explore.protocol.desc": "ትክክለኛው የማስተላለፊያ ቅርጸት፣ የ BLE UUID ዎችና ቋሚ እሴቶች፣ ከ bitchat ጋር የተጋሩ።",
+  "home.explore.protocol.desc":
+    "ትክክለኛው የማስተላለፊያ ቅርጸት፣ የ BLE UUID ዎችና ቋሚ እሴቶች፣ ከ bitchat ጋር የተጋሩ።",
   "home.explore.architecture.title": "አወቃቀር",
-  "home.explore.architecture.desc": "ላክን ከመንካት ጀምሮ በሬዲዮ ላይ እስከሚሄዱ ባይቶች ድረስ ሙሉ ቴክኒካዊ ትንተና።",
+  "home.explore.architecture.desc":
+    "ላክን ከመንካት ጀምሮ በሬዲዮ ላይ እስከሚሄዱ ባይቶች ድረስ ሙሉ ቴክኒካዊ ትንተና።",
   "home.explore.roadmap.title": "የመንገድ ካርታ",
-  "home.explore.roadmap.desc": "ከ v0.5.0 እስከ v2.0.0 ያሉ የስሪት ግቦች፣ የታቀደውን ኦዲት ጨምሮ።",
+  "home.explore.roadmap.desc":
+    "ከ v0.5.0 እስከ v2.0.0 ያሉ የስሪት ግቦች፣ የታቀደውን ኦዲት ጨምሮ።",
   "home.explore.vision.title": "ራእይ",
   "home.explore.vision.desc": "Airhop ለምን እንዳለና በጫና ውስጥም የማይለወጡ መርሆች።",
   "home.explore.brand.title": "የምልክት ስብስብ",
@@ -277,7 +322,8 @@ const strings: Strings = {
   "page.faq.eyebrow": "ተደጋጋሚ ጥያቄዎች",
   "page.faq.title": "በተደጋጋሚ የሚጠየቁ ጥያቄዎች",
   "page.faq.meta": "ስለ Airhop የተለመዱ ጥያቄዎች።",
-  "page.faq.contact": "እዚህ መልስ ያላገኙ ጥያቄዎችን ወደ {email} መላክ ወይም በ {github} ላይ ውይይት በመክፈት ማንሳት ይችላሉ።",
+  "page.faq.contact":
+    "እዚህ መልስ ያላገኙ ጥያቄዎችን ወደ {email} መላክ ወይም በ {github} ላይ ውይይት በመክፈት ማንሳት ይችላሉ።",
 
   "page.brand.eyebrow": "ምልክት",
   "page.brand.title": "የምልክት ስብስብ",

@@ -117,7 +117,7 @@ interface SwiftStateArgs {
   admins?: Ident[];
   signer?: Ident;
   crew?: boolean;
-  // Extra TLVs appended at the end, as a later bitchat might add.
+  // Extra TLVs appended at the end, as a later client might add.
   trailing?: Uint8Array[];
 }
 
@@ -338,6 +338,32 @@ describe("bitchat group state", () => {
       expect(verifyGroupStateFromSender(state, coAdmin.fp, held)).toBe(true);
       expect(verifyGroupStateFromSender(state, creator.fp)).toBe(false);
       expect(verifyGroupStateFromSender(state, airhop.fp, held)).toBe(false);
+    });
+
+    // A validly signed state from a co-admin that drops the creator would
+    // leave the group with no founder to pin, so bitchat refuses it.
+    test("refuses a state that drops the creator", () => {
+      expect(
+        decodeGroupState(swiftState({ ...args, admins: [coAdmin] })),
+      ).toBeNull();
+      expect(
+        decodeGroupState(swiftState({ ...args, members: [coAdmin, airhop] })),
+      ).toBeNull();
+      // Signed over the list it names, so only the creator check refuses it.
+      const signed = signGroupState(
+        {
+          groupID: GROUP_ID,
+          name: NAME,
+          epoch: 4,
+          members: args.members.map(asMember),
+          creatorFingerprint: creator.fp,
+          adminFingerprints: [coAdmin.fp],
+        },
+        KEY,
+        coAdmin.priv,
+        coAdmin.fp,
+      )!;
+      expect(verifyGroupState(signed)).toBe(false);
     });
 
     test("a held group pins its own admins, not the state's", () => {

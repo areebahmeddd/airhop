@@ -1,6 +1,6 @@
 // Permissions sub-screen: what the OS has granted this app, in one list.
 //
-// Two things are deliberately NOT true here, because pretending otherwise is
+// Two things are deliberately not true here, because pretending otherwise is
 // how a permissions screen becomes a lie:
 //
 //   * Nothing on this screen can revoke a permission. No mobile OS lets an app
@@ -141,7 +141,7 @@ function toState(p: PermissionLike): PermState {
   return p.canAskAgain ? "askable" : "blocked";
 }
 
-// Photos is two grants on iOS and on Android 12 and below: reading the library,
+// Photos is two grants on iOS and on Android 12 and 12L: reading the library,
 // which sending from it asks for (expo-image-picker), and adding to it, which
 // saving asks for (expo-media-library, write-only). The row names both uses, so
 // it is granted only when both are, and askable while either can still be
@@ -219,9 +219,9 @@ export default function PermissionsScreen({
     });
   }, []);
 
-  // On mount, and again whenever the app comes back to the foreground. That
-  // second one is the whole point: the user leaves for system settings, changes
-  // something, and comes back expecting this list to agree with what they did.
+  // On mount, and again whenever the app comes back to the foreground: the user
+  // leaves for system settings, changes something, and comes back expecting
+  // this list to agree.
   useEffect(() => {
     // Deferred a tick so the first read lands as an ordinary async update
     // rather than a setState inside the effect body.

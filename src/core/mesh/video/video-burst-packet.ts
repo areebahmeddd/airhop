@@ -1,6 +1,6 @@
-// bitchat's live video packet, LIVE_VIDEO_V1: the payload of a VIDEO_FRAME
-// (0x2D) broadcast, and of NoisePayloadType 0x0A inside a DM. Byte for byte
-// bitchat's LIVE_VIDEO_V1 spec; the golden vectors in its tests pin it.
+// bitchat's live video packet, LIVE_VIDEO_V1, byte for byte: the payload of a
+// VIDEO_FRAME (0x2D) broadcast, and of NoisePayloadType 0x0A inside a DM. The
+// golden vectors in its tests pin it.
 //
 //   [streamID: 8][sequence: u16][kind: u8][body]
 //
@@ -223,7 +223,7 @@ function kindIsValid(k: VideoPacketKind): boolean {
   }
 }
 
-// Null for a packet bitchat would not build: a wrong-sized stream ID, a
+// Null for a packet the format rules out: a wrong-sized stream ID, a
 // sequence out of range, or any field outside its bounds.
 export function encodeVideoBurstPacket(p: VideoBurstPacket): Uint8Array | null {
   if (

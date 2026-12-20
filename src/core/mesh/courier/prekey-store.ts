@@ -36,22 +36,21 @@ import {
 } from "../wire/prekey-bundle";
 
 // Keep a used prekey's private key this long after consumption so a second
-// in-flight envelope sealed to it still opens (bitchat's consumed-grace window).
+// in-flight envelope sealed to it still opens.
 const CONSUMED_GRACE_MS = 48 * 60 * 60 * 1000;
 // At most one batch of consumed keys is kept, whatever their age. Anyone
 // holding our public bundle can spend prekeys at will, and every one kept
-// grows a keychain value some platforms cap near 2 KiB. bitchat keeps
-// every consumed key for the grace window; this cap is Airhop's.
+// grows a keychain value some platforms cap near 2 KiB.
 const MAX_CONSUMED = PREKEY_MAX_PREKEYS;
-// Cap on stored peer bundles (sender-controlled volume via gossip).
+// Cap on stored peer bundles. Oldest received goes first.
 const MAX_PEERS = 200;
 // The oldest bundle a message is sealed to. Past it the owner may have retired
 // the prekey, so the envelope would be dropped unread; the static-key seal
-// always opens. bitchat's limit.
+// always opens.
 const MAX_BUNDLE_AGE_FOR_SEALING_MS = 7 * 24 * 60 * 60 * 1000;
 // How far ahead of our clock a bundle may be dated. "Newer" is judged by that
 // date and bundles are persisted, so one stamped far ahead would shut out every
-// genuine one after it. bitchat's allowance.
+// genuine one after it.
 const MAX_FUTURE_SKEW_MS = 5 * 60 * 1000;
 // Our own bundle is re-dated well inside that age, so a quiet pool is still
 // sealed to: without it senders would fall back to the static seal and lose
@@ -73,8 +72,8 @@ const RECORD_BYTES = 52;
 
 // Time since a key was spent. One further ahead than the bundle skew allowance
 // is no live window but a clock stepped back, and counts as infinitely old so a
-// spent key cannot outlive the step; a smaller gap counts as none, as on
-// bitchat. Unused keys are restamped instead (see prune).
+// spent key cannot outlive the step; a smaller gap counts as none. Unused keys
+// are restamped instead (see prune).
 function elapsed(stamp: number, now: number): number {
   const delta = now - stamp;
   if (delta >= 0) return delta;
@@ -249,8 +248,8 @@ export class LocalPrekeyStore {
     if (minted || stale || pruned || this.unsaved) this.persist();
   }
 
-  // A signed bundle over our current unused prekeys, for broadcast/gossip.
-  // Null while the keychain is unreadable.
+  // A signed bundle over our current unused prekeys, for broadcast. Null while
+  // the keychain is unreadable.
   buildBundle(
     noiseStaticPubKey: Uint8Array,
     signingPrivKey: Uint8Array,
@@ -401,7 +400,6 @@ export class PeerPrekeyStore {
   // one for the same noise key. What we sealed to a prekey the new bundle still
   // offers stays spent: an owner's top-up keeps its unconsumed keys, and
   // forgetting would seal a second message to a key already in flight.
-  // bitchat carries both the same way.
   //
   // One held under another key is replaced whatever its date, and nothing of
   // it carries over: its signer was not the owner, so neither its date nor
@@ -441,9 +439,9 @@ export class PeerPrekeyStore {
 
   // The prekey to seal this message to: the one it was already assigned, else
   // an unused one, marked used so a later message picks a different one. A
-  // message is re-sealed for every courier sweep, and one message spending
-  // exactly one prekey is bitchat's rule. Null when we hold no fresh
-  // prekey, or only a bundle too old or unproven to trust.
+  // message is re-sealed for every courier sweep, and one message spends
+  // exactly one prekey. Null when we hold no fresh prekey, or only a bundle too
+  // old or unproven to trust.
   assign(
     noiseStaticPubKey: Uint8Array,
     messageID: string,

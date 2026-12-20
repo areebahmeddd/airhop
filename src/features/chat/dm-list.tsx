@@ -194,13 +194,10 @@ export default function DmList({
     );
   }
 
-  // Remove contact: forget the person (contact + ephemeral peer entry) and the
-  // conversation. Not a block: if they are still nearby they reappear on the
-  // Mesh tab and can be messaged again.
-  //
-  // Not a block, so their queued mail still goes: a message the user already
-  // pressed send on is sent as far as they know, and tidying a contact list
-  // should not quietly unsend it.
+  // Remove contact: forget the person (contact and ephemeral peer entry) and
+  // the conversation. Not a block: if they are still nearby they reappear on
+  // the Mesh tab, and mail already queued to them still goes, since tidying a
+  // contact list should not quietly unsend a message.
   function handleRemoveContactDM(channel: string): void {
     setMoreOptionsDM(null);
     const peerID = peerIDOfDm(channel);
@@ -393,7 +390,7 @@ export default function DmList({
               accessibilityLabel={rowLabel}
               accessibilityHint={t("chat.dm.row_hint")}
             >
-              {/* Avatar with presence dot (green in range, gray otherwise) */}
+              {/* Avatar, with a presence dot while in range */}
               {isGroup ? (
                 <GroupGlyph size={AVATAR_SIZE} />
               ) : isRelay ? (
@@ -561,7 +558,7 @@ export default function DmList({
         contentContainerStyle={styles.list}
       />
 
-      {/* Swipe "More" sheet: clear or delete a conversation */}
+      {/* The More sheet a row's swipe or long-press opens. */}
       <BottomSheet
         visible={moreOptionsDM !== null}
         onClose={() => setMoreOptionsDM(null)}

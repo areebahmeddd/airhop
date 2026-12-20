@@ -111,11 +111,12 @@ export function PacketFrame() {
         );
       })}
       <text x={16} y={218} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        Solid boxes are always present. Dashed boxes appear only when the matching flag bit is set.
+        Solid boxes are always present. Dashed boxes appear only when the
+        matching flag bit is set.
       </text>
       <text x={16} y={236} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        The signature is computed over the packet re-encoded with ttl=0, so any relay can decrement
-        the hop count without breaking it.
+        The signature is computed over the packet re-encoded with ttl=0, so any
+        relay can decrement the hop count without breaking it.
       </text>
     </svg>
   );

@@ -1,11 +1,3 @@
-@import "@fontsource/jetbrains-mono/latin-400.css";
-@import "@fontsource/jetbrains-mono/latin-500.css";
-@import "@fontsource/jetbrains-mono/latin-600.css";
-@import "@fontsource/jetbrains-mono/latin-700.css";
-@import "@fontsource/jetbrains-mono/cyrillic-400.css";
-@import "@fontsource/jetbrains-mono/cyrillic-500.css";
-@import "@fontsource/jetbrains-mono/cyrillic-600.css";
-@import "@fontsource/jetbrains-mono/cyrillic-700.css";
 @import "tailwindcss";
 
 :root {
@@ -40,6 +32,68 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
+}
+
+@theme inline {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-canvas: var(--t-canvas);
+  --color-card: var(--t-card);
+  --color-card-subtle: var(--t-card-subtle);
+  --color-inner: var(--t-inner);
+  --color-hover: var(--t-hover);
+  --color-line: var(--t-line);
+  --color-line-strong: var(--t-line-strong);
+  --color-mute: var(--t-mute);
+  --color-secondary: var(--t-secondary);
+  --color-ink: var(--t-ink);
+  --color-relay: var(--relay);
+  --color-ok: var(--ok);
+  --color-alert: var(--alert);
+  --color-sun: var(--sun);
+  --color-moon: var(--moon);
+  --color-white: var(--t-canvas);
+  --color-black: var(--t-ink);
+  --color-gray-50: var(--t-card-subtle);
+  --color-gray-100: var(--t-inner);
+  --color-gray-200: var(--t-line);
+  --color-gray-300: var(--t-line-strong);
+  --color-gray-400: var(--t-secondary);
+  --color-gray-500: var(--t-secondary);
+  --color-gray-600: var(--t-secondary);
+  --color-gray-700: var(--t-secondary);
+  --color-gray-800: var(--t-ink);
+  --color-gray-900: var(--t-ink);
+}
+
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  scroll-padding-bottom: var(--nav-h);
+}
+
+body {
+  background-color: var(--t-canvas);
+  color: var(--t-ink);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--t-ink);
+  outline-offset: 2px;
+}
+
+#main-content:focus-visible {
+  outline: none;
 }
 
 :root[data-theme-switching] *,
@@ -128,68 +182,6 @@
   transform-origin: center;
 }
 
-@supports (interpolate-size: allow-keywords) {
-  :root {
-    interpolate-size: allow-keywords;
-  }
-}
-
-@theme inline {
-  --font-sans:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
-    sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --color-canvas: var(--t-canvas);
-  --color-card: var(--t-card);
-  --color-card-subtle: var(--t-card-subtle);
-  --color-inner: var(--t-inner);
-  --color-hover: var(--t-hover);
-  --color-line: var(--t-line);
-  --color-line-strong: var(--t-line-strong);
-  --color-mute: var(--t-mute);
-  --color-secondary: var(--t-secondary);
-  --color-ink: var(--t-ink);
-  --color-relay: var(--relay);
-  --color-ok: var(--ok);
-  --color-alert: var(--alert);
-  --color-sun: var(--sun);
-  --color-moon: var(--moon);
-  --color-white: var(--t-canvas);
-  --color-black: var(--t-ink);
-  --color-gray-50: var(--t-card-subtle);
-  --color-gray-100: var(--t-inner);
-  --color-gray-200: var(--t-line);
-  --color-gray-300: var(--t-line-strong);
-  --color-gray-400: var(--t-secondary);
-  --color-gray-500: var(--t-secondary);
-  --color-gray-600: var(--t-secondary);
-  --color-gray-700: var(--t-secondary);
-  --color-gray-800: var(--t-ink);
-  --color-gray-900: var(--t-ink);
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-  scroll-padding-bottom: var(--nav-h);
-}
-
-body {
-  background-color: var(--t-canvas);
-  color: var(--t-ink);
-  font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: antialiased;
-}
-
-:focus-visible {
-  outline: 2px solid var(--t-ink);
-  outline-offset: 2px;
-}
-
-#main-content:focus-visible {
-  outline: none;
-}
-
 .bg-card {
   background-image: linear-gradient(to bottom, var(--grad-hi), var(--grad-lo));
 }
@@ -201,12 +193,10 @@ body {
 }
 
 .dot-field {
-  -webkit-mask-image: linear-gradient(to bottom, black, transparent 72%);
   mask-image: linear-gradient(to bottom, black, transparent 72%);
 }
 
 .dot-field-up {
-  -webkit-mask-image: linear-gradient(to top, black, transparent 72%);
   mask-image: linear-gradient(to top, black, transparent 72%);
 }
 
@@ -382,12 +372,14 @@ body {
     text-transform: uppercase;
   }
 
-  :root[data-script]:not([data-script="latin"]):not([data-script="cyrillic"]) .mono {
+  :root[data-script]:not([data-script="latin"]):not([data-script="cyrillic"])
+    .mono {
     font-family: var(--font-sans);
     letter-spacing: normal;
   }
 
-  :root[data-script]:not([data-script="latin"]):not([data-script="cyrillic"]) .label {
+  :root[data-script]:not([data-script="latin"]):not([data-script="cyrillic"])
+    .label {
     font-family: var(--font-sans);
     font-weight: 600;
     text-transform: none;

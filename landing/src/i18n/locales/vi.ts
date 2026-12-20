@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Chân trang",
   "footer.tagline": "Liên lạc mesh riêng tư",
-  "footer.credit": "© Được làm với {heart} bởi {author}",
   "footer.group.download": "Tải về",
   "footer.group.resources": "Tài nguyên",
   "footer.group.social": "Mạng xã hội",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Điều khoản dịch vụ",
   "footer.link.privacy": "Chính sách quyền riêng tư",
   "footer.link.license": "Giấy phép dự án",
+  "footer.credit": "© Được làm với {heart} bởi {author}",
 
-  "settings.theme.group": "Bảng màu",
-  "settings.theme.light": "Giao diện sáng",
-  "settings.theme.dark": "Giao diện tối",
   "settings.language.label": "Ngôn ngữ",
   "settings.language.suggestion": "Xem trang này bằng tiếng Việt",
   "settings.language.dismiss": "Đóng",
+  "settings.theme.group": "Bảng màu",
+  "settings.theme.light": "Giao diện sáng",
+  "settings.theme.dark": "Giao diện tối",
 
   "home.hero.release": "Bản phát hành mới nhất",
   "home.hero.title": "Nhắn tin hoạt động không cần internet.",
@@ -49,15 +49,18 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "không tài khoản",
   "home.hero.body.no_tracking": "không theo dõi",
   "home.hero.download": "Tải ứng dụng",
-  "home.hero.badges": "Giấy phép MIT · Miễn phí và mã nguồn mở · Tương thích bitchat",
   "home.hero.group.mobile": "Di động",
   "home.hero.group.other": "Khác",
   "home.hero.option.zapstore": "Được ký trên Nostr",
   "home.hero.option.apk": "Tải trực tiếp",
   "home.hero.option.soon": "Sắp có",
+  "home.hero.option.relay": "Nút chuyển tiếp",
+  "home.hero.badges":
+    "Giấy phép MIT · Miễn phí và mã nguồn mở · Tương thích bitchat",
 
   "home.about.eyebrow": "Airhop là gì",
-  "home.about.title": "Hầu hết ứng dụng đều phụ thuộc vào một máy chủ trung tâm.",
+  "home.about.title":
+    "Hầu hết ứng dụng đều phụ thuộc vào một máy chủ trung tâm.",
   "home.about.sub":
     "Máy chủ có thể bị giám sát, tắt đi hoặc chặn. Airhop không có máy chủ nào, nên không có công ty nào để gây sức ép và không có dịch vụ nào để đóng.",
   "home.about.card": "Tổng quan kỹ thuật",
@@ -68,10 +71,11 @@ const strings: Strings = {
   "home.about.body.identity":
     "Danh tính của bạn là một cặp khóa {ed25519} được tạo trên thiết bị của bạn và lưu trong {ios_keychain} hoặc {android_keystore}. Không có tài khoản, không đăng ký, và không có gì chạm tới máy chủ nào, tức là sau khi xóa ứng dụng, không còn gì dẫn ngược về bạn.",
   "home.about.body.crypto":
-    "Mỗi phiên dùng giao thức {noise} cho bước bắt tay có xác thực. Tin nhắn trực tiếp theo thời gian thực dùng thuật toán {ratchet}, tức là khóa bị lộ về sau cũng không mở được những tin nhắn đã gửi. Xóa khẩn cấp hủy mọi khóa và tin nhắn trong vài giây.",
+    "Mỗi phiên dùng giao thức {noise} cho bước bắt tay có xác thực. Tin nhắn trực tiếp theo thời gian thực dùng thuật toán {ratchet}, tức là khóa bị lộ về sau cũng không mở được những tin nhắn đã gửi. Xóa khẩn cấp hủy mọi khóa và tin nhắn trong chưa đầy một giây.",
   "home.about.body.internet":
     "Khi bạn và người liên hệ ở ngoài tầm Bluetooth, các relay {nostr} đóng vai trò cầu nối qua internet, dùng tin nhắn trực tiếp được bọc theo định dạng {nip17}, nhờ vậy mạng mesh vươn ra toàn cầu mỗi khi cả hai đều trực tuyến. Hỗ trợ {tor} có trên cả iOS và Android, qua {arti}, kèm bridge {obfs4}, {snowflake} và {webtunnel} cho những mạng chặn Tor.",
-  "home.about.optional.title": "Airhop có những tính năng tùy chọn mà bạn có thể bật:",
+  "home.about.optional.title":
+    "Airhop có những tính năng tùy chọn mà bạn có thể bật:",
   "home.about.optional.payments.label": "Thanh toán ngoại tuyến:",
   "home.about.optional.payments.body":
     "Gửi và nhận thanh toán qua mạng mesh bằng giao thức {cashu} {ecash}.",
@@ -89,7 +93,8 @@ const strings: Strings = {
   "home.situations.offgrid.line":
     "Ngày thứ hai trên đường mòn. Vạch sóng cuối cùng đã biến mất từ hôm qua.",
   "home.situations.protest.label": "Biểu tình",
-  "home.situations.protest.line": "Một mã QR trên tờ rơi mở ra một kênh mã hóa cho đoàn tuần hành.",
+  "home.situations.protest.line":
+    "Một mã QR trên tờ rơi mở ra một kênh mã hóa cho đoàn tuần hành.",
   "home.situations.festival.label": "Lễ hội",
   "home.situations.festival.line":
     "Không có sóng trong khuôn viên. Tin nhắn nhảy qua điện thoại của những người lạ.",
@@ -120,7 +125,7 @@ const strings: Strings = {
     "Màn hình ví của ứng dụng Airhop, hiển thị số dư ecash có thể gửi qua Bluetooth.",
   "home.showcase.identity.title": "Danh tính",
   "home.showcase.identity.caption":
-    "Không đăng ký, không số điện thoại, không email. Chỉ một khóa không bao giờ rời khỏi máy này.",
+    "Không đăng ký, không số điện thoại, không email. Chỉ một khóa chỉ nằm trên máy của bạn.",
   "home.showcase.identity.alt":
     "Màn hình hồ sơ của ứng dụng Airhop, hiển thị danh tính được tạo trên thiết bị mà không có tài khoản.",
 
@@ -159,66 +164,79 @@ const strings: Strings = {
   "home.features.messaging.summary":
     "Mọi thứ một ứng dụng nhắn tin có, với hạ tầng phía sau bằng không.",
   "home.features.messaging.dms.name": "Tin nhắn riêng",
-  "home.features.messaging.dms.line": "Mã hóa đầu cuối, có báo đã gửi và đã đọc.",
-  "home.features.messaging.location.name": "Kênh theo vị trí",
-  "home.features.messaging.location.line":
-    "Các phòng gắn với một nơi, từ một dãy phố tới cả một vùng.",
+  "home.features.messaging.dms.line":
+    "Mã hóa đầu cuối, có báo đã gửi và đã đọc.",
   "home.features.messaging.groups.name": "Kênh và nhóm riêng",
   "home.features.messaging.groups.line":
     "Liên kết mời vào phòng, hoặc một danh sách có chữ ký tối đa 64 người.",
+  "home.features.messaging.location.name": "Kênh theo vị trí",
+  "home.features.messaging.location.line":
+    "Các phòng gắn với một nơi, từ một dãy phố tới cả một vùng.",
   "home.features.messaging.board.name": "Bảng tin",
-  "home.features.messaging.board.line": "Thông báo ghim vào một khu vực tối đa bảy ngày.",
+  "home.features.messaging.board.line":
+    "Thông báo ghim vào một khu vực tối đa bảy ngày.",
+  "home.features.messaging.files.name": "Ảnh, video và tệp",
+  "home.features.messaging.files.line":
+    "Mọi định dạng, tối đa 1 MiB, không cần sóng.",
+  "home.features.messaging.notes.name": "Tin nhắn thoại",
+  "home.features.messaging.notes.line":
+    "Âm thanh đã ghi, nhanh hơn gõ chỉ đường.",
   "home.features.messaging.voice.name": "Thoại và video trực tiếp",
   "home.features.messaging.voice.line":
     "Giữ micro để nói, hoặc phát trực tiếp bằng camera, tới bất kỳ ai trong tầm.",
   "home.features.messaging.ring.name": "Gọi chuông",
   "home.features.messaging.ring.line":
     "Làm điện thoại của một liên hệ ở gần đổ chuông để họ xem tin nhắn.",
-  "home.features.messaging.notes.name": "Tin nhắn thoại",
-  "home.features.messaging.notes.line": "Âm thanh đã ghi, nhanh hơn gõ chỉ đường.",
-  "home.features.messaging.files.name": "Ảnh, video và tệp",
-  "home.features.messaging.files.line": "Mọi định dạng, tối đa 1 MiB, không cần sóng.",
   "home.features.messaging.forward.name": "Lưu và chuyển tiếp",
   "home.features.messaging.forward.line":
     "Được niêm phong và mang theo bởi một điện thoại ở gần cho tới khi đến nơi.",
 
   "home.features.identity.title": "Danh tính",
-  "home.features.identity.summary": "Không có gì để đăng ký, không có gì để tịch thu.",
+  "home.features.identity.summary":
+    "Không có gì để đăng ký, không có gì để tịch thu.",
   "home.features.identity.keys.name": "Danh tính bằng cặp khóa",
   "home.features.identity.keys.line":
     "Tạo trên chính máy này, lưu trong kho khóa của hệ điều hành.",
   "home.features.identity.names.name": "Tên dễ đọc",
-  "home.features.identity.names.line": "Suy ra từ khóa của bạn, không chọn và không đăng ký.",
+  "home.features.identity.names.line":
+    "Suy ra từ khóa của bạn, không chọn và không đăng ký.",
   "home.features.identity.qr.name": "Danh bạ qua QR",
-  "home.features.identity.qr.line": "Một lần quét mang theo khóa của họ, không chỉ tên.",
+  "home.features.identity.qr.line":
+    "Một lần quét mang theo khóa của họ, không chỉ tên.",
   "home.features.identity.forward.name": "Bảo mật chuyển tiếp",
-  "home.features.identity.forward.line": "Khóa bị lộ cũng không mở được tin nhắn cũ.",
+  "home.features.identity.forward.line":
+    "Khóa bị lộ cũng không mở được tin nhắn cũ.",
   "home.features.identity.move.name": "Chuyển sang điện thoại mới",
-  "home.features.identity.move.line": "Trò chuyện và ví được chuyển đi, rồi máy cũ tự xóa.",
+  "home.features.identity.move.line":
+    "Trò chuyện và ví được chuyển đi, rồi máy cũ tự xóa.",
   "home.features.identity.panic.name": "Xóa khẩn cấp",
-  "home.features.identity.panic.line": "Mọi khóa và mọi tin nhắn bị hủy trong vài giây.",
+  "home.features.identity.panic.line":
+    "Mọi khóa và mọi tin nhắn bị hủy trong chưa đầy một giây.",
 
   "home.features.networking.title": "Mạng",
   "home.features.networking.summary": "Chính các điện thoại là mạng.",
   "home.features.networking.mesh.name": "Mạng mesh Bluetooth",
   "home.features.networking.mesh.line":
     "Không internet, không router, trên những điện thoại mọi người đã có.",
+  "home.features.networking.hops.name": "Chuyển tiếp nhiều chặng",
+  "home.features.networking.hops.line":
+    "Mỗi điện thoại chuyển tin đi tiếp, tối đa bảy chặng.",
+  "home.features.networking.wifi.name": "Đường nhanh Wi-Fi",
+  "home.features.networking.wifi.line":
+    "Truyền nhanh hơn giữa hai máy Android hoặc hai iPhone.",
   "home.features.networking.lan.name": "Mạng cục bộ",
   "home.features.networking.lan.line":
     "Wi-Fi chung hoặc điểm phát sóng, iPhone và Android cùng nhau.",
-  "home.features.networking.hops.name": "Chuyển tiếp nhiều chặng",
-  "home.features.networking.hops.line": "Mỗi điện thoại chuyển tin đi tiếp, tối đa bảy chặng.",
   "home.features.networking.bridge.name": "Cầu mesh",
   "home.features.networking.bridge.line":
     "Nối cuộc trò chuyện công khai của bạn với một nhóm ngoài tầm qua internet.",
-  "home.features.networking.wifi.name": "Đường nhanh Wi-Fi",
-  "home.features.networking.wifi.line": "Truyền nhanh hơn giữa hai máy Android hoặc hai iPhone.",
   "home.features.networking.bitchat.name": "Tương thích bitchat",
   "home.features.networking.bitchat.line":
     "Cả hai ứng dụng vào cùng một mạng mesh mà không cần thiết lập.",
 
   "home.features.internet.title": "Internet",
-  "home.features.internet.summary": "Một phần mở rộng, không bao giờ là điều kiện bắt buộc.",
+  "home.features.internet.summary":
+    "Một phần mở rộng, không bao giờ là điều kiện bắt buộc.",
   "home.features.internet.nostr.name": "Dự phòng qua Nostr",
   "home.features.internet.nostr.line":
     "Tin nhắn riêng và kênh theo vị trí vẫn chạy khi đã ra ngoài tầm sóng.",
@@ -235,14 +253,17 @@ const strings: Strings = {
   "home.features.optional.title": "Tùy chọn",
   "home.features.optional.summary": "Mặc định tắt. Bật khi bạn muốn.",
   "home.features.optional.cashu.name": "Ecash Cashu",
-  "home.features.optional.cashu.line": "Trả tiền cho người bên cạnh khi không máy nào trực tuyến.",
+  "home.features.optional.cashu.line":
+    "Trả tiền cho người bên cạnh khi không máy nào trực tuyến.",
   "home.features.optional.lightning.name": "Lightning",
-  "home.features.optional.lightning.line": "Nạp hoặc rút bằng bitcoin qua mạng Lightning.",
+  "home.features.optional.lightning.line":
+    "Nạp hoặc rút bằng bitcoin qua mạng Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
     "Trả tiền cho một liên hệ Nostr, được khóa bằng khóa của họ để chỉ người đó tiêu được.",
   "home.features.optional.recovery.name": "Khôi phục ví",
-  "home.features.optional.recovery.line": "Mười hai từ dựng lại số dư của bạn trên điện thoại mới.",
+  "home.features.optional.recovery.line":
+    "Mười hai từ dựng lại số dư của bạn trên điện thoại mới.",
 
   "home.compare.eyebrow": "So sánh",
   "home.compare.title": "Ngoại tuyến, không cần thiết bị thêm, và mở.",
@@ -256,8 +277,10 @@ const strings: Strings = {
   "home.compare.col.open_source": "Mã nguồn mở",
   "home.compare.mark.yes": "Có",
   "home.compare.mark.no": "Không",
-  "home.compare.mark.partial": "Một phần, ứng dụng khách là mã nguồn mở, máy chủ thì không",
-  "home.compare.mark.partial_hint": "Ứng dụng khách là mã nguồn mở, máy chủ thì không",
+  "home.compare.mark.partial":
+    "Một phần, ứng dụng khách là mã nguồn mở, máy chủ thì không",
+  "home.compare.mark.partial_hint":
+    "Ứng dụng khách là mã nguồn mở, máy chủ thì không",
   "home.compare.transport.servers": "Máy chủ tập trung",
   "home.compare.transport.onion": "Định tuyến củ hành (nút dịch vụ)",
   "home.compare.transport.nostr": "Relay Nostr",
@@ -269,7 +292,8 @@ const strings: Strings = {
   "home.explore.sub":
     "Mã nguồn, giao thức và kế hoạch đều công khai. Các giới hạn cũng vậy. Hãy tự kiểm tra trước khi tin lời chúng tôi.",
   "home.explore.audit.chip": "Chờ kiểm định",
-  "home.explore.audit.headline": "Airhop chưa từng qua kiểm định an ninh từ bên ngoài.",
+  "home.explore.audit.headline":
+    "Airhop chưa từng qua kiểm định an ninh từ bên ngoài.",
   "home.explore.audit.body":
     "{headline} Toàn bộ mã nguồn được tự tay rà soát và chạy qua một {review} trước khi phát hành, và thư viện mật mã mà nó dùng đã được Cure53 kiểm định, nhưng điều đó không thay thế một cuộc kiểm định chính thức cho chính ứng dụng. Một cuộc kiểm định được lên kế hoạch cho {version}. Từ nay đến lúc đó, đừng dựa vào nó cho những tình huống nhạy cảm.",
   "home.explore.audit.link.review": "tác nhân rà soát an ninh",
@@ -286,7 +310,8 @@ const strings: Strings = {
   "home.explore.roadmap.desc":
     "Mục tiêu các phiên bản từ v0.5.0 tới v2.0.0, gồm cả cuộc kiểm định đã lên kế hoạch.",
   "home.explore.vision.title": "Tầm nhìn",
-  "home.explore.vision.desc": "Vì sao Airhop tồn tại, và những nguyên tắc không đổi dưới áp lực.",
+  "home.explore.vision.desc":
+    "Vì sao Airhop tồn tại, và những nguyên tắc không đổi dưới áp lực.",
   "home.explore.brand.title": "Bộ nhận diện",
   "home.explore.brand.desc":
     "Chú chim pixel, các token màu và kiểu chữ, tài nguyên báo chí và văn bản mẫu.",
@@ -359,11 +384,13 @@ const strings: Strings = {
   "seo.privacy.breadcrumb": "Chính sách quyền riêng tư",
 
   "seo.terms.title": "Điều khoản dịch vụ — Airhop",
-  "seo.terms.description": "Các điều khoản điều chỉnh việc sử dụng ứng dụng và trang web Airhop.",
+  "seo.terms.description":
+    "Các điều khoản điều chỉnh việc sử dụng ứng dụng và trang web Airhop.",
   "seo.terms.breadcrumb": "Điều khoản dịch vụ",
 
   "seo.notfound.title": "Không tìm thấy trang — Airhop",
-  "seo.notfound.description": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
+  "seo.notfound.description":
+    "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
 };
 
 const plurals: Plurals = {

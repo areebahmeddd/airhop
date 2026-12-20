@@ -144,7 +144,7 @@ describe("parseBitchatVerifyQr", () => {
     });
   });
 
-  // Both directions, as bitchat checks: a future stamp must not buy a longer
+  // Both directions: a future stamp must not buy a longer
   // life than a fresh one gets.
   it("refuses a future-dated code just as firmly", () => {
     const qr = makeQr();

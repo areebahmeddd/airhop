@@ -14,7 +14,7 @@
 // one envelope, so nothing here may re-seal.
 //
 // Envelope wire format (COURIER_ENV payload, and a kind 1401 drop's content):
-// TLVs of [type u8][length u16 BE][value], as bitchat's envelope.
+// TLVs of [type u8][length u16 BE][value].
 //   0x01  recipient tag   HMAC-SHA256(recipientNoisePub, dayEpoch)[0:16]
 //   0x02  expiry          Unix milliseconds, u64 BE
 //   0x03  ciphertext      Noise X sealed payload
@@ -61,10 +61,9 @@ const REMOTE_HANDOVER_COOLDOWN_MS = 10 * 60 * 1000;
 
 // ---- Seal prologues ----
 
-// The Noise X prologue bitchat seals with (NoiseEncryptionService
-// courierPrologue and prekeyPrologue). A static seal (v1) and a one-time-prekey
-// seal (v2) differ, and the v2 one binds the prekey ID, so a ciphertext cannot
-// be opened against another prekey.
+// The Noise X prologues. A static seal (v1) and a one-time-prekey seal (v2)
+// differ, and the v2 one binds the prekey ID, so a ciphertext cannot be opened
+// against another prekey.
 export const COURIER_PROLOGUE = new TextEncoder().encode("bitchat-courier-v1");
 const PREKEY_PROLOGUE_PREFIX = new TextEncoder().encode("bitchat-prekey-v1");
 
@@ -86,7 +85,7 @@ export function sealPrologue(prekeyID: number | undefined): Uint8Array {
 
 // ---- Recipient tag ----
 
-// Matches bitchat's recipient tag:
+// Recipient tag:
 // HMAC-SHA256(key=noiseStaticKey,
 //             message="bitchat-courier-tag-v1" || epochDay_BE4)[0:16]
 // epochDay = floor(unixSeconds / 86400) as u32 BE (rotates daily).
@@ -97,7 +96,7 @@ export function computeRecipientTag(
   nowMs: number = Date.now(),
 ): Uint8Array {
   const epochDay = Math.floor(nowMs / (86400 * 1000));
-  // 4-byte BE u32 epoch day, as bitchat writes it.
+  // 4-byte BE u32 epoch day.
   const dayBuf = new Uint8Array(4);
   new DataView(dayBuf.buffer).setUint32(0, epochDay >>> 0, false);
   const message = new Uint8Array(TAG_CONTEXT.length + 4);
@@ -108,9 +107,9 @@ export function computeRecipientTag(
 }
 
 // Every tag a peer's mail may carry right now: yesterday's, today's and
-// tomorrow's, as bitchat's candidateTags. The sender stamps the tag at seal
-// time, so mail carried across midnight bears yesterday's, and a sender whose
-// clock runs ahead seals with tomorrow's.
+// tomorrow's. The sender stamps the tag at seal time, so mail carried across
+// midnight bears yesterday's, and a sender whose clock runs ahead seals with
+// tomorrow's.
 export function candidateTags(
   noisePubKey: Uint8Array,
   nowMs: number = Date.now(),
@@ -161,7 +160,7 @@ export function encodeEnvelopePayload(env: SealedEnvelope): Uint8Array {
 
   appendTlv(ENV_TLV_CIPHERTEXT, env.ciphertext, bytes);
 
-  // Omit copies TLV when == 1 (carry-only); matches bitchat's wire format
+  // Omit copies TLV when == 1 (carry-only).
   if (env.copies > 1) {
     appendTlv(ENV_TLV_COPIES, new Uint8Array([env.copies & 0xff]), bytes);
   }
@@ -211,8 +210,7 @@ export function decodeEnvelopePayload(
         if (len > 0 && len <= MAX_ENVELOPE_BYTES) ciphertext = value;
         break;
       case ENV_TLV_COPIES:
-        // Clamped, exactly as bitchat clamps it in CourierEnvelope's
-        // initializer. See MAX_COPIES.
+        // Clamped; see MAX_COPIES.
         if (len === 1) copies = Math.min(Math.max(value[0], 1), MAX_COPIES);
         break;
       case ENV_TLV_PREKEY_ID:
@@ -278,8 +276,7 @@ export class CourierStore {
   // Persisted, because carriage spans hours and a React Native process does
   // not: backgrounding, an OEM battery manager and a swipe away all end it, and
   // an in-memory bag loses every envelope this device promised to carry while
-  // the depositor's outbox still believes a courier holds it. bitchat persists
-  // for the same reason (CourierStore.persistLocked, quotas re-applied on load).
+  // the depositor's outbox still believes a courier holds it.
   //
   // MMKV rather than the keychain: an envelope is someone else's ciphertext,
   // sealed to a key this device does not hold. Wiped on panic all the same (see
@@ -378,11 +375,10 @@ export class CourierStore {
     // A second entry would carry its own budget and its own sprayedTo, letting
     // one message fill the bag and the mesh-wide copy count grow per encounter.
     //
-    // The budget rises only while nothing has been sprayed yet, as bitchat does
-    // it (CourierStore.deposit): before a spray a carry-only copy may arrive
-    // ahead of the original and the larger is right; after one, replaying the
-    // depositor's packet must never replenish what was spent, or the scheme
-    // never terminates.
+    // The budget rises only while nothing has been sprayed yet: before a spray
+    // a carry-only copy may arrive ahead of the original and the larger is
+    // right; after one, replaying the depositor's packet must never replenish
+    // what was spent, or the scheme never terminates.
     const dupe = this.envelopes.find((e) =>
       equalBytes(e.ciphertext, env.ciphertext),
     );
@@ -439,7 +435,7 @@ export class CourierStore {
   // accepted onto that peer's own link. Retiring before then loses the mail to
   // a refused write: a link mid-setup refuses, and so does a queue already
   // full when this runs from `onAnnounce`, beside the announce, the prekey
-  // bundle and a gossip round. bitchat splits handover the same way.
+  // bundle and a gossip round.
   //
   // The copy carries a budget of 1: it is going to its destination, not to
   // another carrier, so there is nothing left for it to spray.
@@ -472,11 +468,10 @@ export class CourierStore {
     return true;
   }
 
-  // Envelopes addressed to a peer heard only through relays, as bitchat's
-  // envelopesForRemoteHandover. Speculative: the copy is flooded toward them
-  // and nothing confirms it arrived, so the envelope stays carried until a
-  // handover over their own link, or its expiry. Offering starts the
-  // cooldown, since a flood has no acceptance to wait for.
+  // Envelopes addressed to a peer heard only through relays. Speculative: the
+  // copy is flooded toward them and nothing confirms it arrived, so the
+  // envelope stays carried until a handover over their own link, or its expiry.
+  // Offering starts the cooldown, since a flood has no acceptance to wait for.
   offerRemoteHandover(
     tags: Uint8Array[],
     now: number = Date.now(),
@@ -511,7 +506,7 @@ export class CourierStore {
   // once the write is accepted, so a refused one leaves this peer eligible to be
   // sprayed again on the next encounter.
   //
-  // Four exclusions, each load-bearing, and bitchat applies all four:
+  // Four exclusions, each load-bearing:
   //
   //   copies < 2   nothing to halve; a carry-only copy is the end of its branch
   //   sprayedTo    once per peer, not once per announce. Announces arrive
@@ -596,9 +591,8 @@ export class CourierStore {
   // Verified mail is evicted before favorite mail, oldest first. The tier of
   // the INCOMING envelope matters too: a verified arrival may never displace a
   // favorite, because that would let anyone who has merely announced push a
-  // contact's mail out of a full pool. bitchat states the same rule: evict a
-  // favorite only when the incoming envelope is itself a favorite, otherwise
-  // reject.
+  // contact's mail out of a full pool. A favorite is evicted only when the
+  // incoming envelope is itself a favorite; otherwise the arrival is refused.
   //
   // Not one score over tier and age: that always returns an index for a
   // non-empty pool, which would make the "pool full, all favorites" refusal

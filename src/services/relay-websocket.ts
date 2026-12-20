@@ -16,8 +16,8 @@ import {
 } from "@bridge/NativeAirhopRelaySocket";
 import type { EventSubscription } from "react-native";
 
-// Per-process unique id source. A plain counter is enough for uniqueness within
-// one app run and, unlike a random id, is fully deterministic.
+// A counter rather than a random id: unique within the process is all an id
+// needs.
 let nextId = 0;
 
 // Read when a socket is constructed, so a route change reaches every socket

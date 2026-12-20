@@ -131,10 +131,10 @@ const SECOND_PREFIX = "link2:";
 
 // Simultaneous central-role links a phone can hold. A radio limit, not a policy
 // one: Android controllers manage roughly seven GATT client connections and
-// refuse the rest with status 133. The same cap bitchat and both Airhop
-// native modules enforce. Without this the simulation would let 25 phones hold
-// 300 simultaneous connections, which is not a network any of this code will
-// ever meet, and would hide the crowd behavior that actually matters.
+// refuse the rest with status 133. The same cap both native modules enforce.
+// Without this the simulation would let 25 phones hold 300 simultaneous
+// connections, which is not a network any of this code will ever meet, and
+// would hide the crowd behavior that actually matters.
 const MAX_CENTRAL_LINKS = 6;
 
 export class RadioFabric {
@@ -178,9 +178,9 @@ export class RadioFabric {
   }
 
   // A phone whose GATT central role negotiates a small MTU (185 here, leaving
-  // 182 bytes a notification). Every link it dials from
-  // then on carries no larger notification to it, and the phone serving that
-  // link is told so at link-up, as native tells it.
+  // 182 bytes a notification). Every link it dials from then on carries no
+  // larger notification to it, and the phone serving that link is told so at
+  // link-up, as native tells it.
   limitNotifications(deviceID: string, maxFrame: number): void {
     this.notifyLimits.set(deviceID, maxFrame);
   }

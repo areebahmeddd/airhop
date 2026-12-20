@@ -156,11 +156,11 @@ describe("expiry", () => {
   });
 
   it("gives up after MAX_SEND_ATTEMPTS real send opportunities", () => {
-    // bitchat's number with bitchat's meaning. An attempt is charged only when
-    // something actually went out over a route that could have acked it, and
-    // retries fire on delivery opportunities rather than on a timer, so eight is
-    // eight genuine chances. Charged per timer tick this same constant would
-    // turn a seven-day queue into six minutes.
+    // An attempt is charged only when something actually went out over a route
+    // that could have acked it, and retries fire on delivery opportunities
+    // rather than on a timer, so eight is eight genuine chances. Charged per
+    // timer tick this same constant would turn a seven-day queue into six
+    // minutes.
     const now = Date.now();
     enqueue("tried", PEER_A, now);
     for (let i = 0; i < MAX_SEND_ATTEMPTS; i++) {

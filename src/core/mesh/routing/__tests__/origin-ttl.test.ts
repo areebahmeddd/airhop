@@ -41,4 +41,10 @@ describe("originTtl", () => {
       expect([...draws(type, 8)].sort()).toEqual([3, 4, 5]);
     }
   });
+
+  test("live video always starts at its ceiling of 2", () => {
+    for (const degree of [0, 4, 12]) {
+      expect([...draws(PacketType.VIDEO_FRAME, degree)]).toEqual([2]);
+    }
+  });
 });

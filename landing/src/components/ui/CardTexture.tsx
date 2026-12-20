@@ -16,7 +16,9 @@ export default function CardTexture({
     <>
       <span
         className={`pointer-events-none absolute inset-x-0 opacity-30 transition-opacity duration-300 group-hover:opacity-60 ${
-          corner === "top" ? "dot-field top-0 h-48" : "dot-field-up bottom-0 h-32"
+          corner === "top"
+            ? "dot-field top-0 h-48"
+            : "dot-field-up bottom-0 h-32"
         }`}
         aria-hidden="true"
       />

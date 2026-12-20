@@ -155,7 +155,6 @@ function linkCount(n: number): string {
 
 const QUALITY_LABEL: Record<LiveVideoSendSummary["quality"], string> = {
   low: "Low",
-  medium: "Medium",
   high: "High",
 };
 

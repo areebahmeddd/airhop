@@ -783,31 +783,7 @@ test("B09 an internet DM shows the contact's name and is acknowledged once", asy
     20_000,
   );
 
-  (
-    alice.mesh as unknown as {
-      addVerifiedContact: (card: unknown, opts: unknown) => boolean;
-    }
-  ).addVerifiedContact(
-    {
-      peerID: bob.peerID,
-      noisePubKey: bob.identity.noiseStaticPubKey,
-      signingPubKey: bob.identity.signingPubKey,
-      nickname: "bob",
-      nostrPubKey: hexToBytes(bob.nostrPubkey),
-    },
-    { inPerson: true },
-  );
-  // What the QR flow writes beside the call above.
-  (alice.store("contactsStore").getState().addContact as (c: unknown) => void)({
-    peerID: bob.peerID,
-    noisePubKeyHex: bytesToHex(bob.identity.noiseStaticPubKey),
-    signingPubKeyHex: bytesToHex(bob.identity.signingPubKey),
-    nickname: "bob",
-    addedAtMs: s.world.wallClock(),
-    source: "qr",
-    verifiedAtMs: s.world.wallClock(),
-    nostrPubkeyHex: bob.nostrPubkey,
-  });
+  scanCard(s, alice, bob);
   (
     alice.store("contactsStore").getState().setLocalNickname as (
       peerID: string,
@@ -894,7 +870,7 @@ function outboxIDs(d: SimDevice): string[] {
   );
 }
 
-// Every copy of `text` bob shows, across all his threads.
+// Every copy of `text` a phone shows, across all its threads.
 function copiesOf(d: SimDevice, text: string): number {
   return Object.values(d.allMessages())
     .flat()

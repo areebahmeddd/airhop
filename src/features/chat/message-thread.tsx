@@ -441,17 +441,13 @@ interface Props {
   localNickname: string;
   localPeerID: string;
   onBack: () => void;
-  // Set together (id + an incrementing counter) when opening this thread
-  // from a search result, so the thread scrolls to and flashes that one
-  // message. The counter, not just the id, is what actually triggers the
-  // effect, so re-tapping the same search result while already here still
-  // re-scrolls (an id-only dependency wouldn't re-fire on an unchanged id).
+  // Set together when opening this thread from a search result, so it scrolls
+  // to and flashes that message. The counter, not the id, fires the effect, so
+  // tapping the same result again while already here still re-scrolls.
   targetMessageId?: string;
   targetMessageTrigger?: number;
-  // Ask the parent to switch the active chat to this channel, used both
-  // right after forwarding a message (land where it went, not silently stay
-  // put) and when picking "Message" on a channel sender's profile sheet
-  // (jump straight into the DM with them).
+  // Switches the active chat: after a forward, to land where the message went,
+  // and from "Message" on a sender's profile sheet, to open the DM.
   onNavigateToChannel: (channel: string) => void;
   // Unread waiting on the list this thread was opened from, so the back button
   // can say what is behind it. Scoped by the parent to the matching side:
@@ -850,8 +846,8 @@ const videoAttachmentStyles = StyleSheet.create({
   },
 });
 
-// Document subtitle in the WhatsApp style, e.g. "PDF · 2.3 MiB". Returns null
-// when neither an extension nor a size is known.
+// Document subtitle, e.g. "PDF · 2.3 MiB", or null when neither an extension
+// nor a size is known.
 function docSubtitle(attachment: ChatAttachment): string | null {
   const parts: string[] = [];
   const ext = fileExtension(attachment.name, attachment.mimeType);
@@ -885,8 +881,8 @@ function fileExtension(name?: string, mimeType?: string): string | null {
 //
 // They go for ordinary reasons: the retention window, the received-media
 // quota, or Clear. The message row survives each, and nothing on the
-// wire brings the file back, since neither Airhop nor bitchat has a resend
-// request. So the bubble says so and offers to ask the sender in words.
+// wire brings the file back, since there is no resend request. So the bubble
+// says so and offers to ask the sender in words.
 //
 // Answered during render rather than in an effect: `exists` is a synchronous
 // stat, and an effect would render one frame of a working bubble first. Only
@@ -1098,11 +1094,10 @@ function ImageAttachment({
         if (alive && h > 0) setAspect(w / h);
       },
       () => {
-        // The file is not readable. Overwhelmingly this means retention, the
-        // received-media quota or Clear removed it, so every thread eventually
-        // scrolls back into this state. Rendering the frame anyway would leave
-        // a blank gray box with nothing to explain it, which reads as the app
-        // being broken rather than as the photo having expired.
+        // Unreadable almost always means retention, the received-media quota
+        // or Clear removed it, so every thread eventually scrolls into this
+        // state. A blank frame would read as the app broken rather than the
+        // photo expired.
         if (alive) setFailedUri(uri);
       },
     );
@@ -1206,10 +1201,9 @@ function VoiceNoteBubble({
     durationMs > 0
       ? Math.round(durationMs / 1000)
       : Math.round(status.duration);
-  // Paused partway through still counts as "in the middle of this clip", so the
-  // readout and the fill both stay where the audio actually is. Only a clip
-  // sitting at its start reads as the whole duration, the way every messenger
-  // does it.
+  // Paused partway through still counts as in the clip, so the readout and the
+  // fill stay where the audio is. Only a clip at its start reads as the whole
+  // duration.
   const partWayIn = status.currentTime > 0 && status.currentTime < totalSecs;
   const shownSecs =
     isPlaying || partWayIn ? Math.floor(status.currentTime) : totalSecs;
@@ -1218,14 +1212,12 @@ function VoiceNoteBubble({
   const progress =
     status.duration > 0 ? Math.min(1, status.currentTime / status.duration) : 0;
 
-  // Tap anywhere on the bars to jump there, the gesture people expect from a
-  // voice note. Deliberately a tap and not a
-  // drag: these bubbles live inside a scrolling list, and a scrubber that
-  // swallows vertical movement would make the thread feel stuck. The row is
-  // held left to right, as the trimmer's strip is, because `locationX` is
-  // measured from the physical left on both platforms; the bars take no
-  // touches, or a tap landing on one would report its position inside that
-  // 3pt bar.
+  // Tap anywhere on the bars to jump there. A tap, not a drag: these bubbles
+  // live inside a scrolling list, and a scrubber that swallows vertical
+  // movement would make the thread feel stuck. The row is held left to right,
+  // as the trimmer's strip is, because `locationX` is measured from the
+  // physical left on both platforms; the bars take no touches, or a tap landing
+  // on one would report its position inside that 3pt bar.
   const [waveWidth, setWaveWidth] = useState(0);
   function handleSeek(e: GestureResponderEvent): void {
     if (waveWidth <= 0 || status.duration <= 0) return;
@@ -1236,11 +1228,9 @@ function VoiceNoteBubble({
     void player.seekTo(fraction * status.duration).catch(() => {});
   }
 
-  // The play button sits on a neutral surface circle (same pattern as every
-  // other icon-in-a-circle in this app), so its icon is always readable
-  // regardless of theme. The waveform bars and duration text sit directly
-  // on the bubble itself, so those still need to track isMine like the
-  // message text next to them does.
+  // The play icon sits on a neutral circle, readable in either theme. The bars
+  // and duration sit on the bubble itself, so they follow isMine as the
+  // message text does.
   const barColor = isMine ? styles.barOnMyBubble : styles.barOnTheirBubble;
   const textColor = isMine ? styles.textOnMyBubble : styles.textOnTheirBubble;
 
@@ -1341,18 +1331,17 @@ export default function MessageThread({
       s.peers.get(peerIDOfDm(channel))?.isRelay === true,
   );
 
-  // Geohash channels live over Nostr, keyed by the user's location cell. The
-  // location prompt itself happens once at mesh startup (alongside the Bluetooth
-  // permissions); here we just re-resolve the cell when the channel opens, in
-  // case the user has moved. No-op without permission.
+  // Geohash channels live over Nostr, keyed by the user's location cell, which
+  // is re-resolved when the channel opens (below) in case the user has moved.
+  // Nothing happens without location permission.
   const isGeo = isGeoChannel(channel);
   // Media is offered only where it can deliver: the Bluetooth mesh channel and
   // mesh DMs, where a photo or voice note for a peer out of range goes through
   // a Blossom server. Off in location/teleported cells (Nostr-scoped) and
   // private channels/groups, whose posts carry no file (a group's voice note
-  // is the mic's, below). Matches bitchat.
-  // Never toward a relay node, which opens nothing it is sent: every
-  // attachment (ecash, location and live video included) and voice go with it.
+  // is the mic's, below). Never toward a relay node, which opens nothing it is
+  // sent: every attachment (ecash, location and live video included) and voice
+  // go with it.
   const mediaAllowed = canSendMedia(channel) && !dmWithRelay;
   // Non-null exactly when media is off here. The attach and mic buttons stay on
   // screen but grayed, and say this when tapped: a control that vanishes leaves
@@ -1365,7 +1354,7 @@ export default function MessageThread({
       showAlert(t("chat.thread.not_available"), mediaBlocked);
   }
   // Teleported cells are keyed `geohash:<gh>`; the header shows them as `#<gh>`,
-  // matching bitchat's location-channel badge, not the raw internal key.
+  // not the raw internal key.
   const isManualGeo = isManualGeoChannel(channel);
   const channelLabel = isManualGeo ? `#${manualGeohashOf(channel)}` : channel;
   // Private group channels (`group:<id>`): messages are ChaCha20-Poly1305
@@ -1594,12 +1583,12 @@ export default function MessageThread({
   const dmInternetReachable =
     dmPeerID !== null &&
     dmReachesOverInternet(dmPeerID, dmContactNostr, nostrConnected);
-  // A contact we hold NO keys for: added from a bare peer ID (typed, pasted, or
+  // A contact we hold no keys for: added from a bare peer ID (typed, pasted, or
   // an airhop://peer link) and never met.
   //
   // A peer ID is SHA-256 of their Noise key, so it identifies them and encrypts
   // nothing. With no Noise key there is no session and no courier envelope
-  // (both are sealed TO that key), and with no Nostr pubkey there is no
+  // (both are sealed to that key), and with no Nostr pubkey there is no
   // gift-wrap either, so nothing can carry a message until we are physically
   // near them or they hand us a card.
   //
@@ -1609,8 +1598,7 @@ export default function MessageThread({
   const dmContactNoise = useContactsStore((s) =>
     dmPeerID !== null ? s.contacts[dmPeerID]?.noisePubKeyHex : undefined,
   );
-  // Whose remote media loads on sight, as bitchat decides it: a verified
-  // contact's, and a group's.
+  // Whose remote media loads on sight: a verified contact's, and a group's.
   const remoteMediaTrusted = useContactsStore(
     (s) => isGroup || (dmPeerID !== null && isVerified(s.contacts[dmPeerID])),
   );
@@ -1812,7 +1800,7 @@ export default function MessageThread({
   // it derives from; the React copy is for the hint's text, glyph and color and
   // flips at most twice per hold.
   const cancelArmedShared = useSharedValue(false);
-  // Whether THIS hold can be locked, and whether it already was.
+  // Whether this hold can be locked, and whether it already was.
   //
   // Read from the gesture worklet, so both are shared values rather than the
   // refs the rest of the hold uses. Locking is offered only once the press has
@@ -1826,7 +1814,7 @@ export default function MessageThread({
   // or the accessibility toggle) rather than by holding the mic.
   //
   // Decides what the recording bar offers. On a hold, a finger is on the mic and
-  // nothing in the bar is reachable: lifting to reach a button IS the release,
+  // nothing in the bar is reachable: lifting to reach a button is the release,
   // which sends. Started by tap there is no held finger, so the bar's own
   // controls are the way out.
   const [handsFreeRecording, setHandsFreeRecording] = useState(false);
@@ -1854,7 +1842,7 @@ export default function MessageThread({
   // Live: the capture layer already stops adding frames past MAX_BURST_MS, so
   // this is the UI catching up with a burst that has already ended, while the
   // button is still held.
-  // Note: nothing else stops it. At 16 kbps a recording would cross the
+  // Nothing else stops it. At 16 kbps a recording would cross the
   // 512 KiB voice cap at about 260 s, and `rejectIfTooLarge` deliberately
   // skips voice, so an over-long note would be refused by the transport at
   // send with the audio already gone.
@@ -1919,10 +1907,10 @@ export default function MessageThread({
   // does.
   const voiceSeekers = useRef(new Map<string, (bySecs: number) => void>());
   // A live stream's sound is the same speaker: a note given sound silences the
-  // stream, and a stream unmuted stops the note. Whatever the user starts (a
-  // note, a video, the trimmer's preview, a stream's sound) also silences a
-  // live voice burst; the burst still shows as talking and still arrives as a
-  // voice note.
+  // stream, and a stream unmuted stops the note. A note, a video or the
+  // trimmer's preview also silences a live voice burst, which still shows as
+  // talking and still arrives as a voice note. A stream's sound does not: it
+  // shares live voice's player, so it waits for the burst to end.
   const liveVideoReceiver = getMeshService()?.liveVideoReceiver ?? null;
   useEffect(() => {
     if (playingMessageId === null) return;
@@ -1931,14 +1919,8 @@ export default function MessageThread({
   }, [liveVideoReceiver, playingMessageId]);
   useEffect(() => {
     if (liveVideoReceiver === null) return;
-    // On a stream gaining sound only, not on a repeat of the same report: a
-    // burst that starts while the stream plays is the user's to hear.
-    let audible = liveVideoReceiver.audible;
     return liveVideoReceiver.subscribe(() => {
-      const now = liveVideoReceiver.audible;
-      if (now !== null) setPlayingMessageId(null);
-      if (now !== null && now !== audible) getMeshService()?.silenceLiveVoice();
-      audible = now;
+      if (liveVideoReceiver.audible !== null) setPlayingMessageId(null);
     });
   }, [liveVideoReceiver]);
   // An open microphone would pick up whatever the speaker is playing, so every
@@ -1990,24 +1972,22 @@ export default function MessageThread({
   const [showChannelInfo, setShowChannelInfo] = useState(false);
   const [showDMInfo, setShowDMInfo] = useState(false);
   const [pickingTimer, setPickingTimer] = useState(false);
-  // Channel-message sender profile sheet: tap a message's avatar/name to
-  // see who they are and message them, same as tapping a peer on the Mesh
-  // tab. Not used in a DM thread (only one other participant there,
-  // already reachable via the header).
+  // The sender profile sheet, opened from a channel message's avatar or name as
+  // a peer is from the Mesh tab. Not used in a DM, whose one other person is
+  // reachable from the header.
   const [senderInfoTarget, setSenderInfoTarget] = useState<{
     peerID: string;
     nickname: string;
   } | null>(null);
-  // Copy affordance for the sender profile sheet's Nostr key, same tap-to-copy
-  // behavior as the contact-info sheet.
+  // Tap-to-copy for the sender sheet's Nostr key, as on the contact-info sheet.
   const { copied: senderKeyCopied, copy: copySenderKey } = useCopy();
   function handleCopySenderKey(peerID: string): void {
     copySenderKey(peerID.slice(NOSTR_ID_PREFIX.length));
   }
-  // Notices (bulletin board) sheet for this channel.
+  // The board notices sheet for this channel.
   const [showNotices, setShowNotices] = useState(false);
   // A picked attachment held for review before sending, so the user can add a
-  // caption (WhatsApp-style) instead of it firing off the instant it is chosen.
+  // caption instead of it firing off the instant it is chosen.
   const [pendingAttachment, setPendingAttachment] =
     useState<PendingAttachment | null>(null);
   // What the caption sheet draws. It slides out after the attachment is
@@ -2030,10 +2010,10 @@ export default function MessageThread({
   const [composerNotice, setComposerNotice] = useState<AttachmentNotice | null>(
     null,
   );
-  // Brief confirmation pill. Separate from composerNotice: that strip explains why a
-  // message has not arrived and belongs above the compose bar; this confirms
-  // something the user just did and has to show up wherever they did it,
-  // including over the full-screen photo viewer.
+  // Brief confirmation pill. Separate from composerNotice: that strip explains
+  // why a message has not arrived and belongs above the compose bar; this
+  // confirms something the user just did and has to show wherever they did it,
+  // over the full-screen photo viewer included.
   //
   // The glyph travels with the line. The pill defaults to a tick, which would
   // put "Not saved" and "Can't open file" under a checkmark.
@@ -2066,14 +2046,13 @@ export default function MessageThread({
   // truth rather than a flag that can disagree with the set.
   const [pickedIds, setPickedIds] = useState<Set<string>>(new Set());
   const [showBulkForward, setShowBulkForward] = useState(false);
-  // Set right after scrolling to a search result, cleared after a brief flash.
-  // Purely a transient UI cue: nothing about it is persisted.
+  // Set right after scrolling to a message, cleared after a brief flash.
   const [highlightedMessageId, setHighlightedMessageId] = useState<
     string | null
   >(null);
   const highlightTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // The message a scroll is headed for, with the retries left once the list
-  // has to render its way there: a search result, a pin or a quoted message.
+  // has to render its way there: a search result or a quoted message.
   const scrollTargetRef = useRef<{ id: string; retries: number } | null>(null);
   const prevScrollTrigger = useRef(targetMessageTrigger ?? 0);
 
@@ -2247,16 +2226,14 @@ export default function MessageThread({
     [msgs, selectedIds],
   );
 
-  // Read receipts for this DM. Best-effort, and a no-op for channels (there is
-  // no per-recipient receipt for a broadcast).
+  // Read receipts for this DM. Best-effort, and a no-op for channels, where a
+  // broadcast has no per-recipient receipt.
   //
-  // Gated on the app actually being in the foreground. The thread stays mounted
-  // when you switch away, so without this a message arriving while the app is in
-  // your pocket would be reported back as "read", telling the other person you
-  // saw something you have not seen. A read receipt is a claim about a human,
-  // not about a process, and it is the one piece of presence people notice being
-  // wrong. Re-runs when we come back, so opening the app does send the receipts
-  // that were correctly withheld.
+  // Gated on the app being in the foreground. The thread stays mounted when you
+  // switch away, so without this a message arriving while the phone is in your
+  // pocket would be reported as read. A read receipt is a claim about a human,
+  // not a process. Re-runs on return, so opening the app sends the receipts
+  // that were withheld.
   const [appActive, setAppActive] = useState(
     () => AppState.currentState === "active",
   );
@@ -2504,7 +2481,7 @@ export default function MessageThread({
   }, [keyboardInset]);
 
   // Scroll to a message and briefly flash it. Shared by search-result jumps
-  // and the pinned-messages sheet so both behave identically.
+  // and taps on a reply's quote, so both behave the same.
   const scrollToMessage = useCallback(
     (id: string) => {
       const index = msgs.findIndex((m) => m.id === id);
@@ -2528,9 +2505,9 @@ export default function MessageThread({
     [msgs],
   );
 
-  // Scroll to a message opened from a search result. Guarded by the same
-  // fire-once-per-increment counter as StartNewSheet's `trigger`, so remounts and
-  // re-renders don't re-fire it, but re-tapping the same search result does.
+  // Scroll to a message opened from a search result. Fires once per increment
+  // of the trigger, as StartNewSheet's does, so a remount or re-render does not
+  // re-fire it but tapping the same result again does.
   useEffect(() => {
     if (
       targetMessageTrigger === undefined ||
@@ -2606,7 +2583,7 @@ export default function MessageThread({
     }
   }
 
-  // Show a brief status hint, then auto-clear after 4 seconds.
+  // A brief status hint that clears itself after 4 seconds.
   function showNotice(kind: AttachmentNotice): void {
     if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
     setComposerNotice(kind);
@@ -2619,9 +2596,9 @@ export default function MessageThread({
   //
   // A DM rides a TLV with a one-byte length field, so its budget is 255 UTF-8
   // bytes and belongs to the wire. A public room's is the spam filter's 1200
-  // characters, past which bitchat, and Airhop, hide the message. Groups and
-  // private channels are sealed to members and keep the 2000-character
-  // composer. The budget is per-conversation, not global.
+  // characters, past which receivers hide the message. Groups and private
+  // channels are sealed to members and keep the 2000-character composer. The
+  // budget is per-conversation, not global.
   //
   // Enforced while typing rather than on send. A send-time refusal is the wrong
   // shape for a hard protocol limit: the text is already written, and the only
@@ -2633,7 +2610,7 @@ export default function MessageThread({
   // reply always has room to say something.
   //
   // Worked out per render rather than memoized: the snippet is the preview in
-  // the language being read, as bitchat sends it, so it follows a switch.
+  // the language being read, so it follows a switch.
   const quote =
     replyTarget === null
       ? null
@@ -2795,10 +2772,9 @@ export default function MessageThread({
     transmit(pending.msg);
   }
 
-  // Resend a failed message: flip it back to sending and run the send path,
-  // which resets the status on the outcome. Reached by tapping the red failed
-  // mark on the bubble. An attachment re-reads its file and re-sends the bytes;
-  // a text message runs the same transmit path.
+  // Resend a failed message, from the red failed mark on its bubble: back to
+  // sending, then the send path settles the status on the outcome. An
+  // attachment re-reads its file and re-sends the bytes.
   function handleRetryMessage(item: ChatMessage): void {
     if (item.status !== "failed") return;
     const setStatus = useChatStore.getState().setMessageStatus;
@@ -2900,9 +2876,8 @@ export default function MessageThread({
     addMessage(msg);
     setDraft("");
 
-    // Undo send is a preference (General settings). When it is off, there is no
-    // hold window: transmit right away with no pill. Otherwise hold the message
-    // for the chosen number of seconds behind the undo pill.
+    // Undo send (General settings) off means no hold window and no pill.
+    // Otherwise the message waits the chosen seconds behind the undo pill.
     if (undoSendSeconds <= 0) {
       transmit(msg);
       return;
@@ -2946,15 +2921,24 @@ export default function MessageThread({
   }
 
   // Flush a held message when the thread unmounts, so leaving a chat still sends
-  // what you typed and never leaves an orphaned timer.
+  // what you typed and never leaves an orphaned timer. Leaving the app sends it
+  // too: nothing can undo it from the background, and iOS suspends the timer
+  // until the next wake.
   useEffect(() => {
-    return () => {
+    const flush = (): void => {
       const pending = pendingSendRef.current;
-      if (pending) {
-        clearTimeout(pending.timer);
-        pendingSendRef.current = null;
-        transmitRef.current(pending.msg);
-      }
+      if (!pending) return;
+      clearTimeout(pending.timer);
+      pendingSendRef.current = null;
+      setHeldMessage(null);
+      transmitRef.current(pending.msg);
+    };
+    const sub = AppState.addEventListener("change", (next) => {
+      if (next === "background") flush();
+    });
+    return () => {
+      sub.remove();
+      flush();
     };
   }, []);
 
@@ -3062,15 +3046,12 @@ export default function MessageThread({
       // settles below once the transfer either leaves or finds no route.
       status: "sending",
     };
-    // Same follow as a text send, and it also covers this path's own quirk: a
-    // photo's height is not known when its bubble mounts, because
-    // ImageAttachment reads the file with Image.getSize and grows the row once
-    // it answers. The scroll for the new message therefore lands on a bubble
-    // that is still short. followOwnMessage marks the reader as being at the
-    // end, so the growth afterwards (a content-size change with no new message
-    // in it) re-pins under the ordinary at-bottom rule instead of being
-    // declined. Only for the thread on screen: forwarding sends into another
-    // one, and that must not move the list the user is looking at.
+    // Same follow as a text send. A photo's height is unknown when its bubble
+    // mounts (ImageAttachment grows the row once Image.getSize answers), so the
+    // scroll lands on a bubble still short. followOwnMessage marks the reader
+    // as at the end, so that later growth re-pins under the ordinary at-bottom
+    // rule instead of being declined. Only for the thread on screen: a forward
+    // into another one must not move the list the user is looking at.
     if (targetChannel === channel) followOwnMessage();
     // Held until its bytes are read: a clear or a trim that takes the row
     // meanwhile must not delete the file out from under the read.
@@ -3292,9 +3273,9 @@ export default function MessageThread({
     // any other caller (see forward-rules.ts).
     if (!forwardAllowed(targetChannel, [source])) return false;
     // A place is addressed to one person, so it does not travel on. Forwarding
-    // would send the summary text with no pin attached, and would become a real
-    // leak the day somebody extends this to carry one. Passing on where a
-    // friend is standing is not a long-press away.
+    // would send the summary text with no pin attached, and would leak a
+    // position the day this is extended to carry one. Passing on where a friend
+    // is standing should not be a long-press away.
     if (source.locationPin) {
       showAlert(
         t("chat.location.no_forward"),
@@ -3515,7 +3496,7 @@ export default function MessageThread({
 
   // How the sender sheet names whoever it was opened for.
   //
-  // The sheet is opened FROM a message, so it has to say what the label above
+  // The sheet is opened from a message, so it has to say what the label above
   // that bubble says. For a location peer that carried name is the only source
   // there is: their nickname rides the `n` tag on channel messages, and nothing
   // records it until a conversation with them opens, so resolving from the
@@ -3538,7 +3519,7 @@ export default function MessageThread({
     // Bind the cell before opening the thread, exactly as the info sheet's members
     // list does.
     //
-    // The binding is what tells the send path to write from our PER-CELL
+    // The binding is what tells the send path to write from our per-cell
     // identity. Without it a reply falls through to our durable Nostr key, so a
     // person we met under a pseudonym is handed our permanent identity (the
     // very leak the per-cell scheme exists to prevent), and "Keep this person"
@@ -3725,9 +3706,9 @@ export default function MessageThread({
   // A photo is resized first. A camera file is measured in megabytes and a sent
   // photo is fitted to 256 KiB, so without this step the common case (open
   // camera, take a picture, send it) could not work at all. The sheet closes
-  // straight away and the bubble appears when the resize lands, which is the
-  // ordering every messenger uses. A photo the encoder cannot open is refused
-  // before any bubble, rather than sent with its metadata.
+  // straight away and the bubble appears when the resize lands. A photo the
+  // encoder cannot open is refused before any bubble, rather than sent with
+  // its metadata.
   function confirmPendingAttachment(): void {
     const p = pendingAttachment;
     if (p === null) return;
@@ -3808,7 +3789,7 @@ export default function MessageThread({
   ): Promise<void> {
     // A group post carries no attachment, so a group burst is kept only where
     // its recording can go through a Blossom server for the members out of
-    // range, as bitchat sends it; otherwise those in range heard it live.
+    // range; otherwise those in range heard it live.
     if (isGroup && !sendsMediaRemotely(channel, "voice")) return;
     try {
       // Named after the burst it is a recording of, in bitchat's
@@ -4601,7 +4582,7 @@ export default function MessageThread({
     explainMediaBlocked();
   }
 
-  // Inbound bursts only make sound while THIS conversation is what the user is
+  // Inbound bursts only make sound while this conversation is what the user is
   // looking at, with the app in front of them. The service compares the burst's
   // own channel against what we report here, so a burst keyed up in the public
   // room never plays over a DM the user is reading, and vice versa. Cleared on
@@ -4744,7 +4725,7 @@ export default function MessageThread({
       // Nothing below is safe on one that is not: expo-audio's stop() returns
       // silently when the recorder was never started (AudioRecorder.swift
       // guards on its own state), while `uri` keeps pointing at the last note
-      // this screen recorded, which adoptIntoAttachmentCache has already MOVED
+      // this screen recorded, which adoptIntoAttachmentCache has already moved
       // into the cache. So the branch would adopt a path with no file behind
       // it and post a voice message that plays nothing (or, if that file is
       // somehow still there, send the same note a second time).
@@ -4786,7 +4767,7 @@ export default function MessageThread({
           "voice",
           uri,
           wireMediaName("voice", "m4a"),
-          // bitchat's name for AAC-in-MP4, which the recorder produces.
+          // AAC-in-MP4, which the recorder produces.
           "audio/mp4",
           durationMs,
           { sizeBytes },
@@ -4871,9 +4852,8 @@ export default function MessageThread({
             </View>
           );
         }
-        // Auto-download off: incoming photos stay collapsed behind a tap
-        // instead of rendering inline immediately. Own sent photos always
-        // show since they're already local.
+        // Auto-download off: incoming photos stay collapsed behind a tap.
+        // Sent photos always show, since they are already local.
         const revealed =
           isMine || autoDownloadMedia || revealedAttachments.has(messageId);
         if (!revealed) {
@@ -4888,8 +4868,6 @@ export default function MessageThread({
             />
           );
         }
-        // Tap a loaded photo to view it full-screen, the standard gesture in
-        // WhatsApp / Signal / Telegram.
         return (
           <ImageAttachment
             uri={attachment.uri}
@@ -4935,11 +4913,10 @@ export default function MessageThread({
           />
         );
       case "video": {
-        // Same reveal pattern as images: a received video shows a poster with a
-        // play badge and only mounts the (heavy) player once tapped. Own videos
-        // and auto-download show the player straight away. There is no thumbnail
-        // generation, so the poster is a neutral surface plus the universal play
-        // affordance rather than a frame grab.
+        // Same reveal as images: a received video shows a poster and mounts the
+        // heavy player only once tapped, while sent videos and auto-download
+        // show the player at once. Nothing generates thumbnails, so the poster
+        // is a neutral surface with a play badge rather than a frame grab.
         const videoRevealed =
           isMine || autoDownloadMedia || revealedAttachments.has(messageId);
         if (!videoRevealed) {
@@ -5328,7 +5305,6 @@ export default function MessageThread({
     return paidSendIds.has(messageId);
   }
 
-  // Show a date separator when consecutive messages are from different days.
   function needsDateSeparator(idx: number): boolean {
     return (
       idx === 0 ||
@@ -6224,7 +6200,10 @@ export default function MessageThread({
             {slashMatches.map((c) => (
               <Pressable
                 key={c.cmd}
-                style={styles.slashRow}
+                style={({ pressed }) => [
+                  styles.slashRow,
+                  pressed && styles.rowPressed,
+                ]}
                 onPress={() => setDraft(`/${c.cmd} `)}
                 accessibilityRole="button"
                 accessibilityLabel={T("chat.cmd.a11y", {
@@ -6253,7 +6232,10 @@ export default function MessageThread({
             {mentionMatches.map((c) => (
               <Pressable
                 key={c.id}
-                style={styles.mentionRow}
+                style={({ pressed }) => [
+                  styles.mentionRow,
+                  pressed && styles.rowPressed,
+                ]}
                 onPress={() => {
                   const next = applyMention(draft, c.nickname, mentionCaret);
                   setDraft(next.text);
@@ -6433,6 +6415,7 @@ export default function MessageThread({
               // defaults. A switch here would promise more than it can deliver:
               // the learned dictionary belongs to the OS, so turning it off only
               // stops future learning in this one field.
+              //
               // Return starts a new line and the arrow sends, on a hardware
               // keyboard too. Sending on Return leaves no way to write a second
               // paragraph, and blurring on submit drops the keyboard after every
@@ -6539,13 +6522,14 @@ export default function MessageThread({
                           micSlideStyle,
                         ]}
                       >
-                        {/* The mic, until the slide turns it into a discard. The
-                      radio glyph already means "the mesh" elsewhere (peer list,
-                      radar, network settings), so state is carried by color:
+                        {/* The mic, until the slide turns it into a discard. A
+                      radio glyph for live would clash with its meaning of "the
+                      mesh" elsewhere (peer list, radar, network settings), so
+                      state is carried by color:
 
                         muted  hold records a voice note
                         accent hold goes out live
-                        danger you are live right now
+                        danger the mic is open, or letting go discards
 
                       Busy is the border, a separate property, so "live
                       available" and "someone else is talking" can both show at
@@ -6577,7 +6561,7 @@ export default function MessageThread({
         {(isRecording || isTalkingLive || noteBar !== null) && (
           <View style={styles.recordingBar}>
             {/* Started by tap, an ordinary button ends it. Started by holding the
-              button, lifting IS the release and a tap here would land after
+              button, lifting is the release and a tap here would land after
               the send, so that path gets slide-to-cancel instead. */}
             {barHandsFree ? (
               <Pressable
@@ -6709,7 +6693,10 @@ export default function MessageThread({
           <React.Fragment key={action}>
             {i > 0 && <View style={styles.attachSeparator} />}
             <Pressable
-              style={styles.attachOption}
+              style={({ pressed }) => [
+                styles.attachOption,
+                pressed && styles.rowPressed,
+              ]}
               onPress={() => handleAttachAction(action)}
               accessibilityRole="button"
               accessibilityLabel={T(labelKey)}
@@ -7234,6 +7221,9 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     },
     mentionList: {
       maxHeight: 176,
+    },
+    rowPressed: {
+      backgroundColor: Colors.surfacePressed,
     },
     mentionRow: {
       flexDirection: "row",

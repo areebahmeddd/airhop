@@ -456,10 +456,9 @@ export const LANGUAGE_ORDER: LanguageCode[] = [
 ];
 
 const BY_SEGMENT = new Map(
-  LANGUAGE_ORDER.filter((code) => LANGUAGES[code].segment !== "").map((code) => [
-    LANGUAGES[code].segment,
-    code,
-  ]),
+  LANGUAGE_ORDER.filter((code) => LANGUAGES[code].segment !== "").map(
+    (code) => [LANGUAGES[code].segment, code],
+  ),
 );
 
 export function basenameFor(code: LanguageCode): string {
@@ -473,9 +472,11 @@ export function resolveLanguage(pathname: string): LanguageCode {
 }
 
 export function localizedPath(code: LanguageCode, route: string): string {
-  const trimmed = route.length > 1 && route.endsWith("/") ? route.slice(0, -1) : route;
+  const trimmed =
+    route.length > 1 && route.endsWith("/") ? route.slice(0, -1) : route;
   const base = basenameFor(code);
-  const path = base === "/" ? trimmed : trimmed === "/" ? base : `${base}${trimmed}`;
+  const path =
+    base === "/" ? trimmed : trimmed === "/" ? base : `${base}${trimmed}`;
   return path === "/" ? "/" : `${path}/`;
 }
 
@@ -494,11 +495,16 @@ const TAG_ALIASES: [string, LanguageCode][] = [
 ];
 
 const BY_TAG = new Map<string, LanguageCode>([
-  ...LANGUAGE_ORDER.map((code): [string, LanguageCode] => [code.toLowerCase(), code]),
+  ...LANGUAGE_ORDER.map((code): [string, LanguageCode] => [
+    code.toLowerCase(),
+    code,
+  ]),
   ...TAG_ALIASES,
 ]);
 
-export function matchLanguage(preferred: readonly string[]): LanguageCode | null {
+export function matchLanguage(
+  preferred: readonly string[],
+): LanguageCode | null {
   for (const tag of preferred) {
     const subtags = tag.toLowerCase().split("-");
     while (subtags.length > 0) {

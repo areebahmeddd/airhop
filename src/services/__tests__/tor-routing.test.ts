@@ -1056,8 +1056,8 @@ describe("bridge modes", () => {
   });
 
   // The user backs out of a bridge change and turns Tor off while the new
-  // start runs, and then it is refused (every WebTunnel line on a stale iPhone
-  // build is): Tor off already set the state, so no hold may follow it.
+  // start runs, and then it is refused: Tor off already set the state, so no
+  // hold may follow it.
   test("a restart refused after Tor was turned off holds nothing", async () => {
     await setTorRouting(true);
     mockStartTor.mockImplementation(async () => {

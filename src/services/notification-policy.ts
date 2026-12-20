@@ -1,15 +1,10 @@
-// Notification policy: the pure decisions behind message notifications.
+// The pure decisions behind message notifications: whether to raise one, and
+// with what text. notification-service.ts owns the side effects (presenting,
+// dismissing, badging).
 //
-// Free of any platform API so it is trivially unit-testable and so the rules
-// live in one obvious place. notification-service.ts owns the side effects
-// (presenting, dismissing, badging); this file only answers "should we, and
-// with what text".
-//
-// "With what text" is why the translation runtime is imported here. That is a
-// pure catalog lookup, not a platform call: the strings are plain TypeScript
-// compiled into the bundle, and the one native read behind it (the device's
-// language list) is mocked in tests and falls back to English if it throws. The
-// decisions above it stay independent of it either way.
+// The translation runtime is a catalog lookup, not a platform call: the one
+// native read behind it (the device's language list) is mocked in tests and
+// falls back to English if it throws.
 
 import {
   RingRefusalReason,
@@ -25,8 +20,7 @@ import {
 } from "@utils/channel-key";
 import { messagePreviewText } from "@utils/message-preview";
 
-// One-line preview of an attachment, mirroring how WhatsApp/Signal summarize a
-// media message in the notification and chat list.
+// One-line summary of an attachment, in place of a body.
 export function attachmentSummary(attachment: ChatAttachment): string {
   switch (attachment.type) {
     case "image":
@@ -148,6 +142,13 @@ export function offersQuickActions(p: {
 // subscription's replay or a gossip backfill rings none of them.
 export const ROOM_REPLAY_WINDOW_MS = 5 * 60 * 1000;
 
+// A mesh room or a location cell with no key: whoever is in range reads it.
+export function isOpenRoom(channel: string, hasChannelKey: boolean): boolean {
+  return (
+    (channel.startsWith("#") || isManualGeoChannel(channel)) && !hasChannelKey
+  );
+}
+
 // Public rooms only: a late DM, group or private channel message is still news.
 export function isReplayedRoomMessage(p: {
   channel: string;
@@ -155,10 +156,27 @@ export function isReplayedRoomMessage(p: {
   hasChannelKey: boolean;
   nowMs: number;
 }): boolean {
-  const publicRoom =
-    (p.channel.startsWith("#") || isManualGeoChannel(p.channel)) &&
-    !p.hasChannelKey;
-  return publicRoom && p.nowMs - p.timestampMs > ROOM_REPLAY_WINDOW_MS;
+  return (
+    isOpenRoom(p.channel, p.hasChannelKey) &&
+    p.nowMs - p.timestampMs > ROOM_REPLAY_WINDOW_MS
+  );
+}
+
+// A busy public room would otherwise ring for every line. Its card rings once
+// in this window and is left as it stands until then; a mention, a DM, a group
+// or a private channel rings every time.
+export const ROOM_ALERT_COOLDOWN_MS = 2 * 60 * 1000;
+
+export function isRoomAlertRepeat(p: {
+  openRoom: boolean;
+  mentionsMe: boolean;
+  lastAlertAtMs: number | undefined;
+  nowMs: number;
+}): boolean {
+  if (!p.openRoom || p.mentionsMe || p.lastAlertAtMs === undefined) {
+    return false;
+  }
+  return p.nowMs - p.lastAlertAtMs < ROOM_ALERT_COOLDOWN_MS;
 }
 
 // A soft haptic replaces the banner while the app is open and the user is on a

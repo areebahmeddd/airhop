@@ -229,6 +229,8 @@ export const strings: Strings = {
   "chat.channels.leave_body":
     "Umalis sa {name}? Titigil kang tumanggap ng mga mensahe nito, at aalisin sa device na ito ang kasaysayan nito.",
   "chat.channels.more_options": "Iba pang opsyon para sa {name}",
+  "chat.channels.row_hint":
+    "I-tap nang dalawang beses at pindutin nang matagal para sa iba pang opsyon",
   "chat.channels.teleported_tag": "{level}  ·  nagteleport",
 
   // ---- Chats: direct message list ----
@@ -242,9 +244,6 @@ export const strings: Strings = {
   "chat.dm.in_range": "nasa saklaw",
   "chat.dm.row_hint":
     "I-tap nang dalawang beses at pindutin nang matagal para sa iba pang opsyon",
-  "chat.channels.row_hint":
-    "I-tap nang dalawang beses at pindutin nang matagal para sa iba pang opsyon",
-  "chat.draft_preview": "Draft: {draft}",
   "chat.dm.none": "Walang direktang mensahe",
   "chat.dm.none_desc":
     "Pumunta sa tab na Mesh at i-tap ang isang peer para magsimula ng naka-encrypt na direktang mensahe.",
@@ -252,8 +251,6 @@ export const strings: Strings = {
   "chat.group.info": "Impormasyon ng grupo",
   "chat.dm.pin": "I-pin ang chat",
   "chat.dm.unpin": "I-unpin ang chat",
-  "chat.pin_limit": "Hanggang {max} chat lang ang puwedeng i-pin",
-  "chat.pin_limit_body": "Mag-unpin ng isa para magkaroon ng puwang.",
   "chat.dm.mute": "I-mute ang chat",
   "chat.dm.unmute": "I-unmute ang chat",
   "chat.dm.clear_body":
@@ -276,6 +273,7 @@ export const strings: Strings = {
   "chat.more": "Higit pa",
   "chat.no_messages": "Wala pang mensahe",
   "chat.sender_preview": "{sender}: {preview}",
+  "chat.draft_preview": "Draft: {draft}",
   "chat.presence.nearby_none": "Walang malapit",
   "chat.presence.active_none": "Walang aktibo",
   "chat.you": "Ikaw",
@@ -283,6 +281,8 @@ export const strings: Strings = {
   "chat.a11y.group": "Grupong {name}",
   "chat.a11y.muted": "naka-mute",
   "chat.a11y.pinned": "naka-pin",
+  "chat.pin_limit": "Hanggang {max} chat lang ang puwedeng i-pin",
+  "chat.pin_limit_body": "Mag-unpin ng isa para magkaroon ng puwang.",
 
   // ---- Chats: start something new ----
   "chat.new.title": "Magsimula ng bago",
@@ -533,7 +533,6 @@ export const strings: Strings = {
   "chat.thread.jump_latest": "Tumalon sa pinakabagong mensahe",
   "chat.thread.nostr_key": "Pampublikong susi sa Nostr",
   "chat.thread.in_range": "Nasa saklaw",
-  "chat.voice.not_recorded": "Hindi na-record ang voice note",
   "chat.thread.message": "Mensahe",
   "chat.thread.message_placeholder": "Mensahe…",
   "chat.thread.length_full": "Puno na ang mensahe",
@@ -630,9 +629,16 @@ export const strings: Strings = {
   "chat.info.sending": "Ipinapadala…",
   "chat.info.failed": "Nabigong maipadala",
   "chat.info.courier": "Dinala ng isang kaibigan",
+  "chat.info.courier_desc":
+    "Ibinigay sa mesh para sa paghahatid na kayang-kaya",
   "chat.info.sent": "Naipadala",
   "chat.info.queued": "Naghihintay maipadala",
+  "chat.info.queued_desc":
+    "Hawak sa teleponong ito hanggang may ruta papunta sa kanila",
   "chat.info.waiting": "Naghihintay…",
+  "chat.info.reclaimed": "Nabawi",
+  "chat.info.reclaimed_desc":
+    "Ibinalik mo ang bayad na ito sa wallet mo, kaya hindi ito maihahatid",
   "chat.action.info": "Impormasyon ng mensahe",
   "chat.action.save_photos": "I-save sa mga larawan",
   "chat.action.save_copy": "Mag-save ng kopya",
@@ -675,49 +681,6 @@ export const strings: Strings = {
   "chat.attach.live": "Mag-live",
   "chat.attach.live_desc": "I-stream ang camera mo sa mga tao sa malapit",
   "chat.attach.title": "Maglakip",
-
-  // ---- Chat: location pin ----
-  "chat.location.sent_summary": "Naibahagi ang lokasyon",
-  "chat.location.received_summary": "Ibinahagi ang lokasyon niya",
-  "chat.location.title": "Lokasyon",
-  "chat.location.away": "{distance} pa-{direction}",
-  "chat.location.accuracy": "±{distance}",
-  "chat.location.open_maps": "Buksan sa Maps",
-  "chat.location.no_forward": "Hindi ipinapasa ang mga lokasyon",
-  "chat.location.no_forward_body":
-    "Sa isang tao lang ipinapadala ang lokasyon. Ibahagi na lang ang sa iyo kung gusto mong mayroon nito ang iba.",
-  "chat.location.no_fix":
-    "Payagan ang lokasyon para makita kung gaano ito kalayo",
-  "chat.location.send_title": "Ipadala ang lokasyon mo",
-  "chat.location.send_body":
-    "Isang punto lang ang makikita ni {name}: kung nasaan ka ngayon. Hindi ito patuloy na nag-a-update.",
-  "chat.location.send": "Ipadala ang lokasyon",
-  "chat.location.finding": "Hinahanap ang lokasyon mo…",
-  "chat.location.no_location": "Hindi nakuha ang lokasyon mo",
-  "chat.location.no_location_body":
-    "Payagan ang access sa lokasyon at tiyaking naka-on ang mga serbisyo ng lokasyon, tapos subukan ulit.",
-  "chat.location.not_delivered": "Hindi naipadala ang lokasyon mo",
-  "chat.location.not_delivered_body":
-    "Sulit lang ipadala ang lokasyon habang ito ay napapanahon, kaya hindi ito ipinipila para mamaya. Subukan ulit kapag naaabot na si {name}.",
-  "chat.location.direction.n": "hilaga",
-  "chat.location.direction.ne": "hilagang-silangan",
-  "chat.location.direction.e": "silangan",
-  "chat.location.direction.se": "timog-silangan",
-  "chat.location.direction.s": "timog",
-  "chat.location.direction.sw": "timog-kanluran",
-  "chat.location.direction.w": "kanluran",
-  "chat.location.direction.nw": "hilagang-kanluran",
-
-  // ---- Chat: ring ----
-  "chat.ring.sent_summary": "Naipadala ang tawag",
-  "chat.ring.received_summary": "Tumawag sa iyo",
-  "chat.ring.alert.title": "Tumatawag si {sender}",
-  "chat.ring.alert.body": "Suriin ang iyong mga mensahe",
-  "chat.ring.alert.open": "Buksan",
-  "chat.ring.alert.snooze": "I-snooze ng 1 oras",
-  "chat.ring.sent_snoozed": "Naipadala ang tawag · ipinagpaliban",
-  "chat.ring.sent_too_soon": "Naipadala ang tawag · masyadong maaga",
-  "chat.ring.sent_not_allowed": "Naipadala ang tawag · hindi pinapayagan",
   "chat.attach.send_anyway": "Ipadala pa rin",
   "chat.attach.bitchat_unopenable": "Maaaring hindi nila ito mabuksan",
   "chat.attach.bitchat_unopenable_body":
@@ -801,6 +764,49 @@ export const strings: Strings = {
   "media.blocked.location_channel":
     "Umaabot ang channel ng lokasyon sa mga tao sa pamamagitan ng internet, at dumadaan sa Bluetooth ang larawan, file at voice note, kaya hindi talaga ito makakarating.",
 
+  // ---- Chats: location pin ----
+  "chat.location.sent_summary": "Naibahagi ang lokasyon",
+  "chat.location.received_summary": "Ibinahagi ang lokasyon niya",
+  "chat.location.title": "Lokasyon",
+  "chat.location.away": "{distance} pa-{direction}",
+  "chat.location.accuracy": "±{distance}",
+  "chat.location.open_maps": "Buksan sa Maps",
+  "chat.location.no_forward": "Hindi ipinapasa ang mga lokasyon",
+  "chat.location.no_forward_body":
+    "Sa isang tao lang ipinapadala ang lokasyon. Ibahagi na lang ang sa iyo kung gusto mong mayroon nito ang iba.",
+  "chat.location.no_fix":
+    "Payagan ang lokasyon para makita kung gaano ito kalayo",
+  "chat.location.send_title": "Ipadala ang lokasyon mo",
+  "chat.location.send_body":
+    "Isang punto lang ang makikita ni {name}: kung nasaan ka ngayon. Hindi ito patuloy na nag-a-update.",
+  "chat.location.send": "Ipadala ang lokasyon",
+  "chat.location.finding": "Hinahanap ang lokasyon mo…",
+  "chat.location.no_location": "Hindi nakuha ang lokasyon mo",
+  "chat.location.no_location_body":
+    "Payagan ang access sa lokasyon at tiyaking naka-on ang mga serbisyo ng lokasyon, tapos subukan ulit.",
+  "chat.location.not_delivered": "Hindi naipadala ang lokasyon mo",
+  "chat.location.not_delivered_body":
+    "Sulit lang ipadala ang lokasyon habang ito ay napapanahon, kaya hindi ito ipinipila para mamaya. Subukan ulit kapag naaabot na si {name}.",
+  "chat.location.direction.n": "hilaga",
+  "chat.location.direction.ne": "hilagang-silangan",
+  "chat.location.direction.e": "silangan",
+  "chat.location.direction.se": "timog-silangan",
+  "chat.location.direction.s": "timog",
+  "chat.location.direction.sw": "timog-kanluran",
+  "chat.location.direction.w": "kanluran",
+  "chat.location.direction.nw": "hilagang-kanluran",
+
+  // ---- Chats: ring ----
+  "chat.ring.sent_summary": "Naipadala ang tawag",
+  "chat.ring.received_summary": "Tumawag sa iyo",
+  "chat.ring.alert.title": "Tumatawag si {sender}",
+  "chat.ring.alert.body": "Suriin ang iyong mga mensahe",
+  "chat.ring.alert.open": "Buksan",
+  "chat.ring.alert.snooze": "I-snooze ng 1 oras",
+  "chat.ring.sent_snoozed": "Naipadala ang tawag · ipinagpaliban",
+  "chat.ring.sent_too_soon": "Naipadala ang tawag · masyadong maaga",
+  "chat.ring.sent_not_allowed": "Naipadala ang tawag · hindi pinapayagan",
+
   // ---- Chats: voice ----
   "chat.voice.unavailable": "Walang voice note dito",
   "chat.voice.hold_live": "Pindutin nang matagal para makipag-usap nang live",
@@ -816,6 +822,7 @@ export const strings: Strings = {
   "chat.voice.limit_sent":
     "Naabot ang limitasyong dalawang minuto, naipadala ang note",
   "chat.voice.stop_send": "Itigil ang pagre-record at ipadala",
+  "chat.voice.not_recorded": "Hindi na-record ang voice note",
   "chat.video_note.hold": "Pindutin nang matagal para mag-record ng video note",
   "chat.video_note.a11y_toggle":
     "I-double tap para simulan o itigil ang pag-record.",
@@ -844,18 +851,6 @@ export const strings: Strings = {
     "Puwedeng manood ang lahat ng nasa abot ng Bluetooth.",
   "chat.live_video.audience_dm": "Si {name} lang ang puwedeng manood.",
   "chat.live_video.nobody": "Walang nasa abot na puwedeng manood ngayon.",
-  "chat.live_video.quality_low": "Mababa",
-  "chat.live_video.quality_medium": "Katamtaman",
-  "chat.live_video.quality_high": "Mataas",
-  "chat.live_video.quality_low_hint":
-    "Umaabot sa mga taong ilang hop ang layo sa Bluetooth",
-  "chat.live_video.quality_medium_hint":
-    "Mas malinaw, para sa mga nanonood sa Wi-Fi Aware o sa parehong Wi-Fi",
-  "chat.live_video.quality_high_hint":
-    "Pinakamalinaw, para sa mga nanonood sa Wi-Fi Aware o sa parehong Wi-Fi",
-  "chat.live_video.quality_needs_wifi": "Kailangan ng Wi-Fi sa malapit",
-  "chat.live_video.quality_bluetooth_note":
-    "Kailangan ng Wi-Fi sa malapit para sa Katamtaman at Mataas",
   "chat.live_video.signal_good": "Nakakasabay",
   "chat.live_video.signal_weak": "Nahuhuli",
   "chat.live_video.signal_poor":
@@ -901,13 +896,6 @@ export const strings: Strings = {
     "Nasa wallet mo na ang lahat ng laman ng token na ito, kaya walang naidagdag.",
 
   // ---- Chats: channel info ----
-  "chat.info.courier_desc":
-    "Ibinigay sa mesh para sa paghahatid na kayang-kaya",
-  "chat.info.queued_desc":
-    "Hawak sa teleponong ito hanggang may ruta papunta sa kanila",
-  "chat.info.reclaimed": "Nabawi",
-  "chat.info.reclaimed_desc":
-    "Ibinalik mo ang bayad na ito sa wallet mo, kaya hindi ito maihahatid",
   "chat.info.about": "Tungkol dito",
   "chat.info.group_desc":
     "Isang pribadong grupo. Ang mga miyembro lang nito ang makakabasa nito, sa Bluetooth man o sa internet.",
@@ -1303,7 +1291,7 @@ export const strings: Strings = {
   "wallet.send.building": "Binubuo…",
   "wallet.send.build": "Bumuo ng token",
   "wallet.send.inexact_body":
-    "Hindi kayang gawing eksaktong {amount} {unit} ng mga barya mo nang offline. Ang pinakamaliit na token na kaya mong buuin ay {spend} {unit}, at walang sukli kapag offline: mapupunta sa tatanggap ang dagdag na {extra} {unit}.\n\nKapag nag-refresh sa mint habang online, mahahati ang mga barya mo sa mga denominasyong eksaktong bagay dito.",
+    "Hindi kayang gawing eksaktong {amount} {unit} ng mga barya mo nang offline. Ang pinakamaliit na token na kaya mong buuin ay {spend} {unit}, at walang sukli kapag offline: mapupunta sa tatanggap ang dagdag na {extra} {unit}.",
   "wallet.send.send_amount": "Magpadala ng {amount}",
   "wallet.send.sent_to": "{amount} {unit} ang naipadala kay {name}",
   "wallet.send.sent_to_body":
@@ -1644,7 +1632,7 @@ export const strings: Strings = {
     "Hindi tumatakbo ang serbisyo ng mesh, kaya walang paraan para ipasa ang token. Walang naibawas.",
   "wallet.xfer.could_not_send": "Hindi naipadala",
   "wallet.xfer.inexact_body":
-    "Hindi kayang gawing eksaktong {amount} {unit} ng mga barya mo nang offline. Ang pinakamaliit na token na kaya mong buuin ay {spend} {unit}, at mapupunta sa kanila ang dagdag na {extra} {unit} nang walang paraan para mabawi ito.\n\nKapag nag-refresh sa mint habang online, nahahati ang mga barya mo sa mga denominasyong eksaktong bagay dito.",
+    "Hindi kayang gawing eksaktong {amount} {unit} ng mga barya mo nang offline. Ang pinakamaliit na token na kaya mong buuin ay {spend} {unit}, at mapupunta sa kanila ang dagdag na {extra} {unit} nang walang paraan para mabawi ito.",
   "wallet.xfer.send_amount": "Magpadala ng {amount}",
   "wallet.xfer.mesh_offline": "Offline ang mesh",
 
@@ -2027,74 +2015,16 @@ export const strings: Strings = {
   "settings.section.network": "Network at mga relay",
   "settings.section.network_desc":
     "Fallback sa internet, mga relay ng Nostr, pagkatugma sa bitchat",
+  "settings.section.storage": "Imbakan at datos",
+  "settings.section.storage_desc": "Paggamit at cache",
   "settings.section.permissions": "Mga Pahintulot",
   "settings.section.permissions_desc":
     "Bluetooth, lokasyon, mga abiso, camera, mikropono",
-  "settings.section.storage": "Imbakan at datos",
   "settings.section.diagnostics": "Diagnostics",
-
-  // ---- Settings: group headings ----
-  "settings.group.transports": "Mga Transport",
-  "settings.group.internet": "Internet",
-  "settings.group.nearby": "Sa malapit",
-  "settings.group.sync": "Sync",
-  "settings.group.messages": "Mga Mensahe",
-  "settings.group.local": "Lokal",
-  "settings.group.media": "Media",
-  "settings.group.reset": "I-reset",
-  "settings.group.always_on": "Laging naka-on",
-  "settings.group.notifications": "Mga Abiso",
-  "settings.group.lock": "Lock ng app",
-  "settings.group.blocked": "Naka-block",
-  "settings.group.theme": "Tema",
-  "settings.group.font": "Font",
-  "settings.group.language": "Wika",
   "settings.section.diagnostics_desc":
     "Status ng koneksyon at mga device sa malapit",
-
-  // ---- Settings: diagnostics ----
-  "settings.diag.ble_links": "Mga link ng Bluetooth",
-  "settings.diag.ble_links_desc":
-    "Mga device na direktang nakakonekta sa teleponong ito",
-  "settings.diag.lan": "Lokal na network",
-  "settings.diag.lan_desc": "Mga telepono sa iisang Wi-Fi network",
-  "settings.diag.wifi": "Wi-Fi Aware",
-  "settings.diag.wifi_about": "Telepono sa telepono nang walang router",
-  "settings.diag.wifi_active": "Gumagana",
-  "settings.diag.wifi_unsupported": "Hindi suportado sa device na ito",
-  "settings.diag.wifi_permission": "Hinarangan ng isang pahintulot",
-  "settings.diag.wifi_unavailable": "Hindi available sa ngayon",
-  "settings.diag.wifi_unpaired": "Walang nakapares",
-  "settings.diag.wifi_unknown": "Naghihintay sa radyo",
-  "settings.diag.relays": "Mga relay ng Nostr",
-  "settings.diag.relays_desc":
-    "Ginagamit para sa mga channel ng lokasyon at abot sa internet",
-  "settings.diag.connected": "Nakakonekta",
-  "settings.diag.disconnected": "Hindi nakakonekta",
-  "settings.diag.peer_direct": "Direktang link",
-  "settings.diag.peer_relayed": "Narinig sa pamamagitan ng ibang device",
-  "settings.diag.peer_relay_direct": "Relay node · Direktang link",
-  "settings.diag.peer_relay_relayed":
-    "Relay node · Narinig sa pamamagitan ng ibang device",
-  "settings.diag.rssi": "{dbm} dBm",
-  "settings.diag.no_rssi": "Walang pagbasa ng signal",
-  "settings.diag.no_peers": "Walang tao sa saklaw",
-  "settings.diag.gcs_size": "Laki ng filter",
-  "settings.diag.gcs_size_desc":
-    "Pinakamalaking sync filter na ipinadala sa ere",
-  "settings.diag.fpr": "Antas ng false positive",
-  "settings.diag.fpr_desc":
-    "Gaano kadalas iginigiit ng filter na may packet tayong wala naman",
-  "settings.diag.footnote":
-    "Walang mababago rito. Nakatakda ang mga halagang ito para manatiling tugma ang Airhop sa bitchat.",
-  "settings.diag.share": "Ibahagi ang diagnostics",
-  "settings.diag.share_desc":
-    "Estado ng transport at settings para sa bug report. Walang mensahe, pangalan, o susi kailanman.",
-  "settings.diag.share_fallback":
-    "Hindi mabuksan ang pagbabahagi. Kinopya na lang ang report.",
-  "settings.section.storage_desc": "Paggamit at cache",
   "settings.section.appearance": "Anyo",
-  "settings.section.appearance_desc": "Tema, font at wika",
+  "settings.section.appearance_desc": "Tema at wika",
   "settings.section.help": "Tulong at feedback",
   "settings.section.help_desc":
     "Kontakin kami, mag-ulat ng bug, o basahin ang FAQ",
@@ -2102,6 +2032,22 @@ export const strings: Strings = {
   "settings.section.support_desc": "Tumulong para tuloy-tuloy ang pagbuo",
   "settings.section.about": "Tungkol dito",
   "settings.section.about_desc": "Bersyon, talaan ng pagbabago, at source code",
+
+  // ---- Settings: group headings ----
+  "settings.group.messages": "Mga Mensahe",
+  "settings.group.media": "Media",
+  "settings.group.reset": "I-reset",
+  "settings.group.always_on": "Laging naka-on",
+  "settings.group.lock": "Lock ng app",
+  "settings.group.notifications": "Mga Abiso",
+  "settings.group.blocked": "Naka-block",
+  "settings.group.internet": "Internet",
+  "settings.group.local": "Lokal",
+  "settings.group.transports": "Mga Transport",
+  "settings.group.nearby": "Sa malapit",
+  "settings.group.sync": "Sync",
+  "settings.group.theme": "Tema",
+  "settings.group.language": "Wika",
 
   // ---- Settings: general ----
   "settings.general.undo": "I-undo ang pagpapadala",
@@ -2310,7 +2256,7 @@ export const strings: Strings = {
     "Kapag pinindot nang matagal ang mikropono, ipinapadala ang boses mo sa lahat ng nasa saklaw ng Bluetooth habang nagsasalita ka, at tumutugtog sa telepono mo ang boses nila. Kapag binitawan mo ito, ipinapadala rin ang parehong audio bilang voice note.",
   "settings.conn.live_voice_off_title": "I-off ang live na boses?",
   "settings.conn.live_voice_off_body":
-    "Kapag pinindot nang matagal ang mikropono, voice note ang nire-record. Naipapadala ito kapag binitawan mo, at walang makakarinig nito hangga't hindi nila ito pinapatugtog.",
+    "Hindi ka na makakapagsalita nang live, at hindi na patutugtugin ang live na boses ng iba. Darating pa rin ito bilang voice note.",
   "settings.conn.live_video": "Live na video",
   "settings.conn.live_video_desc":
     "I-stream ang camera mo sa mga tao sa malapit, at panoorin ang kanila",
@@ -2326,7 +2272,7 @@ export const strings: Strings = {
     "Iruta ang trapiko ng Nostr sa Tor para sa dagdag na privacy",
   "settings.conn.tor_on_title": "Iruta ang trapiko ng Nostr sa Tor?",
   "settings.conn.tor_on_body":
-    "Titigil ang mga relay sa pagkakita ng IP address mo. Mas matagal ang pagkonekta at mas mabagal dumating ang mga mensahe. Hindi apektado ang Bluetooth.",
+    "Titigil ang mga relay ng Nostr sa pagkakita ng IP address mo. Mas matagal ang pagkonekta at mas mabagal dumating ang mga mensahe. Hindi apektado ang Bluetooth.",
   "settings.conn.tor_off_title": "I-off ang pagruruta sa Tor?",
   "settings.conn.tor_off_body":
     "Babalik ang trapiko ng Nostr sa karaniwan mong koneksyon, kaya makikita ulit ng mga relay ang IP address mo. Hindi apektado ang Bluetooth sa dalawang paraan.",
@@ -2379,7 +2325,7 @@ export const strings: Strings = {
     "Ilalathala ang pampubliko mong mga mensaheng #bluetooth sa barangay mo sa pamamagitan ng internet, kaya mababasa ito ng mga taong lampas sa saklaw ng Bluetooth. Dadalhin din ng telepono mo ang mga itinulay na mensahe ng mga teleponong malapit gamit ang data mo. Hindi kailanman itinutulay ang mga pribadong mensahe, at pinananatiling lokal ng “malapit lang” ang isang partikular na mensahe.",
   "settings.conn.bridge_off_title": "I-off ang mesh bridge?",
   "settings.conn.bridge_off_body":
-    "Mananatiling muli sa saklaw ng Bluetooth ang pampubliko mong mga mensaheng #bluetooth, at titigil ang telepono mo sa pagdadala ng mga itinulay na mensahe para sa iba. Lalabas pa rin dito ang mga mensaheng dala ng isang tulay na malapit sa pamamagitan ng Bluetooth.",
+    "Mananatiling muli sa saklaw ng Bluetooth ang pampubliko mong mga mensaheng #bluetooth, at titigil ang telepono mo sa pagdadala ng mga itinulay na mensahe para sa iba.",
   "settings.conn.bridge_needs_location": "Kailangan ng lokasyon ng mesh bridge",
   "settings.conn.bridge_needs_location_desc":
     "Hinahanap nito ang barangay mo mula sa isang pagtukoy ng lokasyon. Magbigay ng lokasyon para magsimulang magtulay.",
@@ -2390,6 +2336,23 @@ export const strings: Strings = {
     "Gumagamit ng internet ang Tor, ang bridge at ang gateway. I-on ang Fallback sa internet sa ilalim ng Network para magamit ang mga ito.",
   "settings.conn.turn_on": "I-on",
   "settings.conn.turn_off": "I-off",
+
+  // ---- Settings: storage and data ----
+  "settings.storage.mesh_traffic": "Trapiko ng mesh",
+  "settings.storage.storage_usage": "Paggamit ng imbakan",
+  "settings.storage.storage_usage_desc":
+    "Mga mensahe, ecash, at naka-cache na attachment",
+  "settings.storage.session_usage":
+    "Session na ito · {sent} ang naipadala, {received} ang natanggap",
+  "settings.storage.cache": "Cache",
+  "settings.storage.cache_desc": "{size} na attachment",
+  "settings.storage.clear_cache": "Linisin ang cache ng attachment",
+  "settings.storage.clear": "Linisin",
+  "settings.storage.clear_title": "Linisin ang naka-cache na media?",
+  "settings.storage.clear_body":
+    "Aalisin sa device na ito ang mga larawan, video, voice note at file, pati ang naipadala at ang natanggap. Hindi na ito maida-download muli: sasabihin iyon ng mga bula nila, at puwede mong hilingin sa nagpadala na ipadala itong muli. Hindi magagalaw ang mga mensahe at ang wallet.",
+  "settings.storage.cleared": "Nalinis ang cache",
+  "settings.storage.freed": "Nagbakante ng {size}.",
 
   // ---- Settings: permissions ----
   "settings.permissions.bluetooth": "Bluetooth",
@@ -2415,31 +2378,53 @@ export const strings: Strings = {
     "Buksan ang mga setting ng sistema para baguhin ang pahintulot na ito",
   "settings.permissions.system": "Sistema",
 
-  // ---- Settings: storage and data ----
-  "settings.storage.mesh_traffic": "Trapiko ng mesh",
-  "settings.storage.storage_usage": "Paggamit ng imbakan",
-  "settings.storage.storage_usage_desc":
-    "Mga mensahe, ecash, at naka-cache na attachment",
-  "settings.storage.session_usage":
-    "Session na ito · {sent} ang naipadala, {received} ang natanggap",
-  "settings.storage.cache": "Cache",
-  "settings.storage.cache_desc": "{size} na attachment",
-  "settings.storage.clear_cache": "Linisin ang cache ng attachment",
-  "settings.storage.clear": "Linisin",
-  "settings.storage.clear_title": "Linisin ang naka-cache na media?",
-  "settings.storage.clear_body":
-    "Aalisin sa device na ito ang mga larawan, video, voice note at file, pati ang naipadala at ang natanggap. Hindi na ito maida-download muli: sasabihin iyon ng mga bula nila, at puwede mong hilingin sa nagpadala na ipadala itong muli. Hindi magagalaw ang mga mensahe at ang wallet.",
-  "settings.storage.cleared": "Nalinis ang cache",
-  "settings.storage.freed": "Nagbakante ng {size}.",
+  // ---- Settings: diagnostics ----
+  "settings.diag.ble_links": "Mga link ng Bluetooth",
+  "settings.diag.ble_links_desc":
+    "Mga device na direktang nakakonekta sa teleponong ito",
+  "settings.diag.lan": "Lokal na network",
+  "settings.diag.lan_desc": "Mga telepono sa iisang Wi-Fi network",
+  "settings.diag.wifi": "Wi-Fi Aware",
+  "settings.diag.wifi_about": "Telepono sa telepono nang walang router",
+  "settings.diag.wifi_active": "Gumagana",
+  "settings.diag.wifi_unsupported": "Hindi suportado sa device na ito",
+  "settings.diag.wifi_permission": "Hinarangan ng isang pahintulot",
+  "settings.diag.wifi_unavailable": "Hindi available sa ngayon",
+  "settings.diag.wifi_unpaired": "Walang nakapares",
+  "settings.diag.wifi_unknown": "Naghihintay sa radyo",
+  "settings.diag.relays": "Mga relay ng Nostr",
+  "settings.diag.relays_desc":
+    "Ginagamit para sa mga channel ng lokasyon at abot sa internet",
+  "settings.diag.connected": "Nakakonekta",
+  "settings.diag.disconnected": "Hindi nakakonekta",
+  "settings.diag.peer_direct": "Direktang link",
+  "settings.diag.peer_relayed": "Narinig sa pamamagitan ng ibang device",
+  "settings.diag.peer_relay_direct": "Relay node · Direktang link",
+  "settings.diag.peer_relay_relayed":
+    "Relay node · Narinig sa pamamagitan ng ibang device",
+  "settings.diag.rssi": "{dbm} dBm",
+  "settings.diag.no_rssi": "Walang pagbasa ng signal",
+  "settings.diag.no_peers": "Walang tao sa saklaw",
+  "settings.diag.gcs_size": "Laki ng filter",
+  "settings.diag.gcs_size_desc":
+    "Pinakamalaking sync filter na ipinadala sa ere",
+  "settings.diag.fpr": "Antas ng false positive",
+  "settings.diag.fpr_desc":
+    "Gaano kadalas iginigiit ng filter na may packet tayong wala naman",
+  "settings.diag.footnote":
+    "Walang mababago rito. Nakatakda ang mga halagang ito para manatiling tugma ang Airhop sa bitchat.",
+  "settings.diag.share": "Ibahagi ang diagnostics",
+  "settings.diag.share_desc":
+    "Estado ng transport at settings para sa bug report. Walang mensahe, pangalan, o susi kailanman.",
+  "settings.diag.share_fallback":
+    "Hindi mabuksan ang pagbabahagi. Kinopya na lang ang report.",
 
   // ---- Settings: appearance ----
   "settings.theme.set_a11y": "Itakda ang anyo sa {value}",
-  "settings.font.set_a11y": "Itakda ang monospace na font sa {value}",
-  "settings.font.system": "Sistema",
-  "settings.font.system_desc":
-    "Ginagamit ang default na monospace na font ng device mo",
-  "settings.font.jetbrains": "JetBrains Mono",
-  "settings.font.jetbrains_desc": "Makabago at madaling basahin",
+  "settings.theme.light": "Maliwanag",
+  "settings.theme.light_desc": "Laging gamitin ang maliwanag na palette",
+  "settings.theme.dark": "Madilim",
+  "settings.theme.dark_desc": "Laging gamitin ang madilim na palette",
   "settings.language.en": "Ingles",
   "settings.language.am": "Amharic",
   "settings.language.ar": "Arabe",
@@ -2488,10 +2473,6 @@ export const strings: Strings = {
   "settings.language.rtl_title": "Buksang muli ang Airhop para matapos ito",
   "settings.language.rtl_body":
     "Binabago ng paglipat sa {value} ang direksyon ng pagbasa, at kapag nagsisimula lang ito nakakapagpalit ng direksyon ang Airhop. Isara ito at buksang muli para matapos ang paglipat. Walang mawawala, at mananatiling konektado ang mesh mo hangga't hindi mo ito ginagawa.",
-  "settings.theme.light": "Maliwanag",
-  "settings.theme.light_desc": "Laging gamitin ang maliwanag na palette",
-  "settings.theme.dark": "Madilim",
-  "settings.theme.dark_desc": "Laging gamitin ang madilim na palette",
 
   // ---- Settings: profile and identity ----
   "settings.status.online": "Online",
@@ -2645,29 +2626,11 @@ export const strings: Strings = {
   "settings.about.licenses_desc": "Mga open source na pakete ng ibang partido",
   "settings.about.licenses_a11y": "Tingnan ang mga lisensya ng ibang partido",
   "settings.version.codename": "Pangalang kodigo",
-  "settings.version.checking": "Sinusuri",
   "settings.version.check": "Maghanap ng update",
-  "settings.version.checking_title": "Naghahanap ng update",
-  "settings.version.up_to_date": "Nasa pinakabagong bersyon ka.",
-  "settings.version.release_notes": "Tingnan ang mga tala ng release",
   "settings.version.credit": "Ginawa nang may {heart} ni {author}",
   "settings.version.heart_a11y": "pagmamahal",
   "settings.version.number": "Bersyon {version}",
-  "settings.version.update_to": "Mag-update sa {version}",
-  "settings.version.update_to_a11y": "Mag-update sa bersyon {version}",
   "settings.version.released_under": "Inilabas sa ilalim ng {license}",
-  "settings.version.notes_a11y":
-    "Tingnan ang mga tala ng release para sa bersyon {version}",
-  "settings.version.tor_paused":
-    "Naka-pause ang paghahanap ng update habang naka-on ang Tor, para hindi nito mabunyag ang IP mo. Tingnan ang pahina ng mga release sa isang browser.",
-  "settings.version.internet_off":
-    "Naka-pause ang mga update habang naka-off ang internet. I-on ang {setting} sa Settings.",
-  "settings.version.check_failed":
-    "Hindi nakapaghanap ng update. Suriin ang koneksyon mo at subukan ulit.",
-  "settings.version.downloading": "Nagda-download {percent}%",
-  "settings.version.install": "I-install",
-  "settings.version.download_failed":
-    "Nabigo ang pag-download. Suriin ang iyong koneksyon at subukan ulit.",
 
   // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.too_large": "{size} ang {kind}, lampas sa limitasyong {cap}.",
@@ -2753,6 +2716,16 @@ export const plurals: Plurals = {
     other: "{count} araw ang nakalipas",
   },
 
+  // ---- App shell: tabs, sub-tabs, search ----
+  "a11y.unread_count": {
+    one: "{label}, {count} hindi pa nababasa",
+    other: "{label}, {count} hindi pa nababasa",
+  },
+  "a11y.new_count": {
+    one: "{label}, {count} bago",
+    other: "{label}, {count} bago",
+  },
+
   // ---- Chats: channel list ----
   "chat.channels.show_more": {
     one: "Ipakita ang {count} pa",
@@ -2764,53 +2737,34 @@ export const plurals: Plurals = {
   },
 
   // ---- Chats: vocabulary shared by both lists ----
-  "a11y.unread_count": {
-    one: "{label}, {count} hindi pa nababasa",
-    other: "{label}, {count} hindi pa nababasa",
-  },
-  "a11y.new_count": {
-    one: "{label}, {count} bago",
-    other: "{label}, {count} bago",
-  },
   "chat.a11y.unread": {
     one: "{count} hindi pa nababasa",
     other: "{count} hindi pa nababasa",
   },
-  "chat.thread.length_left": {
-    one: "{count} ang natitira",
-    other: "{count} ang natitira",
+  "chat.presence.active": {
+    one: "{count} ang aktibo",
+    other: "{count} ang aktibo",
   },
-  "settings.general.retention_days": {
-    one: "{count} araw",
-    other: "{count} araw",
+  "chat.presence.nearby": {
+    one: "{count} ang malapit",
+    other: "{count} ang malapit",
   },
-  "chat.info.group_reach": {
-    one: "{reachable} sa {count} miyembro ang maaabot",
-    other: "{reachable} sa {count} miyembro ang maaabot",
+  "chat.presence.members": {
+    one: "{count} miyembro",
+    other: "{count} miyembro",
   },
+
+  // ---- Chats: private groups ----
   "chat.group_members": {
     one: "Pribadong grupo  ·  {count} miyembro",
     other: "Pribadong grupo  ·  {count} miyembro",
   },
-  "chat.select.count": {
-    one: "{count} ang napili",
-    other: "{count} ang napili",
-  },
-  "chat.select.forward": {
-    one: "I-forward ang {count} mensahe",
-    other: "I-forward ang {count} mensahe",
-  },
-  "chat.forward.too_many_public": {
-    one: "Nagpapakita lang ang pampublikong kuwarto ng {count} sunod-sunod na mensahe mula sa isang tao, kaya mawawala ang iba. Magpasa ng mas kaunti sa bawat pagkakataon.",
-    other:
-      "Nagpapakita lang ang pampublikong kuwarto ng {count} sunod-sunod na mensahe mula sa isang tao, kaya mawawala ang iba. Magpasa ng mas kaunti sa bawat pagkakataon.",
-  },
-  "chat.voice.live_speaking_count": {
-    one: "{count} ang nagsasalita",
-    other: "{count} ang nagsasalita",
-  },
 
-  // ---- Chats: thread ----
+  // ---- Chats: message thread ----
+  "chat.thread.length_left": {
+    one: "{count} ang natitira",
+    other: "{count} ang natitira",
+  },
   "chat.thread.queued_more": {
     one: "{count} pa ang naghihintay maipadala",
     other: "{count} pa ang naghihintay maipadala",
@@ -2835,10 +2789,34 @@ export const plurals: Plurals = {
     one: "{count} bagong mahalagang paskil · buksan ang Mga paskil",
     other: "{count} bagong mahalagang paskil · buksan ang Mga paskil",
   },
+  "chat.select.count": {
+    one: "{count} ang napili",
+    other: "{count} ang napili",
+  },
+  "chat.select.forward": {
+    one: "I-forward ang {count} mensahe",
+    other: "I-forward ang {count} mensahe",
+  },
+
+  // ---- Chats: message actions and info ----
+  "chat.info.group_reach": {
+    one: "{reachable} sa {count} miyembro ang maaabot",
+    other: "{reachable} sa {count} miyembro ang maaabot",
+  },
+
+  // ---- Chats: voice ----
+  "chat.voice.live_speaking_count": {
+    one: "{count} ang nagsasalita",
+    other: "{count} ang nagsasalita",
+  },
+
+  // ---- Chats: channel info ----
   "chat.info.add_count": {
     one: "Magdagdag ng {count}",
     other: "Magdagdag ng {count}",
   },
+
+  // ---- Chats: bulletin board notices ----
   "chat.notices.fades_in_hours": {
     one: "kukupas sa loob ng {count} oras",
     other: "kukupas sa loob ng {count} oras",
@@ -2859,38 +2837,46 @@ export const plurals: Plurals = {
     other: "Linisin ang {count} abiso",
   },
 
-  // ---- Mesh: peer list ----
+  // ---- Chats: forward ----
+  "chat.forward.too_many_public": {
+    one: "Nagpapakita lang ang pampublikong kuwarto ng {count} sunod-sunod na mensahe mula sa isang tao, kaya mawawala ang iba. Magpasa ng mas kaunti sa bawat pagkakataon.",
+    other:
+      "Nagpapakita lang ang pampublikong kuwarto ng {count} sunod-sunod na mensahe mula sa isang tao, kaya mawawala ang iba. Magpasa ng mas kaunti sa bawat pagkakataon.",
+  },
+
+  // ---- Mesh: status banner ----
+  "mesh.banner.bridge_across": {
+    one: "Naka-on ang mesh bridge · {count} tao sa kabila ng tulay",
+    other: "Naka-on ang mesh bridge · {count} tao sa kabila ng tulay",
+  },
+
+  // ---- Mesh: radar ----
   "mesh.peers_in_range": {
     one: "{count} peer ang nasa saklaw",
     other: "{count} peer ang nasa saklaw",
   },
+
+  // ---- Mesh: peer list ----
   "mesh.peer.hops_away": {
     one: "{count} hop ang layo",
     other: "{count} hop ang layo",
   },
-  "chat.presence.active": {
-    one: "{count} ang aktibo",
-    other: "{count} ang aktibo",
-  },
-  "chat.presence.nearby": {
-    one: "{count} ang malapit",
-    other: "{count} ang malapit",
-  },
-  "chat.presence.members": {
-    one: "{count} miyembro",
-    other: "{count} miyembro",
-  },
 
-  // ---- Mesh: status banners ----
-  "mesh.banner.bridge_across": {
-    one: "Naka-on ang mesh bridge · {count} tao sa kabila ng tulay",
-    other: "Naka-on ang mesh bridge · {count} tao sa kabila ng tulay",
+  // ---- Wallet: send ----
+  "wallet.send.stale_fee_note": {
+    one: "Huling sinuri ang mga bayarin {count} araw ang nakalipas. Kung itinaas ng mint na ito ang bayarin nito mula noon, maaaring bahagyang mas mahal ang padala.",
+    other:
+      "Huling sinuri ang mga bayarin {count} araw ang nakalipas. Kung itinaas ng mint na ito ang bayarin nito mula noon, maaaring bahagyang mas mahal ang padala.",
   },
 
   // ---- Wallet: mints ----
   "wallet.mint.split_across": {
     one: "Nahahati ang balanse sa {count} mint. Ilipat ito sa isa.",
     other: "Nahahati ang balanse sa {count} mint. Ilipat ito sa isa.",
+  },
+  "wallet.mint.unconfirmed_count": {
+    one: "{count} hindi pa nakumpirma",
+    other: "{count} hindi pa nakumpirma",
   },
   "wallet.mint.remove_pending": {
     one: "Hindi pa naaayos ang {count} bayad sa {mint}. Kapag inalis ang mint, iiwan na ito, kasama ang anumang maibabalik pa sana nito.",
@@ -2922,6 +2908,10 @@ export const plurals: Plurals = {
   },
 
   // ---- Wallet: pending and activity ----
+  "wallet.spent_removed_detail": {
+    one: "Nagastos na ang {count} barya at inalis na.",
+    other: "Nagastos na ang {count} barya at inalis na.",
+  },
   "wallet.activity.show_more": {
     one: "Ipakita ang {count} pa",
     other: "Ipakita ang {count} pa",
@@ -2930,29 +2920,18 @@ export const plurals: Plurals = {
     one: "Ipakita ang {count} pang bayad",
     other: "Ipakita ang {count} pang bayad",
   },
-  "wallet.mint.unconfirmed_count": {
-    one: "{count} hindi pa nakumpirma",
-    other: "{count} hindi pa nakumpirma",
-  },
-  "wallet.send.stale_fee_note": {
-    one: "Huling sinuri ang mga bayarin {count} araw ang nakalipas. Kung itinaas ng mint na ito ang bayarin nito mula noon, maaaring bahagyang mas mahal ang padala.",
-    other:
-      "Huling sinuri ang mga bayarin {count} araw ang nakalipas. Kung itinaas ng mint na ito ang bayarin nito mula noon, maaaring bahagyang mas mahal ang padala.",
-  },
-  "wallet.spent_removed_detail": {
-    one: "Nagastos na ang {count} barya at inalis na.",
-    other: "Nagastos na ang {count} barya at inalis na.",
-  },
 
-  // ---- Settings ----
-  "settings.diag.no_peers_desc": {
-    one: "{count} bukas na link ng radyo",
-    other: "{count} bukas na link ng radyo",
-  },
+  // ---- Settings: general ----
   "settings.general.undo_seconds": {
     one: "{count} segundo",
     other: "{count} segundo",
   },
+  "settings.general.retention_days": {
+    one: "{count} araw",
+    other: "{count} araw",
+  },
+
+  // ---- Settings: network and relays ----
   "settings.network.custom_added": {
     one: "{count} sa {max} ang naidagdag",
     other: "{count} sa {max} ang naidagdag",
@@ -2963,7 +2942,13 @@ export const plurals: Plurals = {
       "Puwede kang magdagdag ng {count} relay. Mag-alis ng isa para makapagdagdag ng iba.",
   },
 
-  // ---- Transfers ----
+  // ---- Settings: diagnostics ----
+  "settings.diag.no_peers_desc": {
+    one: "{count} bukas na link ng radyo",
+    other: "{count} bukas na link ng radyo",
+  },
+
+  // ---- Transfers: attachment kinds and the floating badge ----
   "transfer.badge.active_count": {
     one: "{count} transfer",
     other: "{count} transfer",

@@ -215,10 +215,9 @@ describe("media retention", () => {
   });
 
   it("returns to the seven-day default on a panic wipe", () => {
-    // Seven days is the default, matching bitchat's sweep. A wipe leaves a
-    // first-run device. Inheriting the previous person's 30-day window would
-    // leave the next one holding media longer than the default promises,
-    // without ever having chosen it.
+    // Seven days is the default. A wipe leaves a first-run device. Inheriting
+    // the previous person's 30-day window would leave the next one holding
+    // media longer than the default promises, without ever having chosen it.
     useSettingsStore.getState().setMediaRetentionDays(30);
     useSettingsStore.getState().reset();
     expect(state().mediaRetentionDays).toBe(7);

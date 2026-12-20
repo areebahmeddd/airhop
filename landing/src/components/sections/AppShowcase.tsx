@@ -45,7 +45,8 @@ const SCREENS: {
 const STACK_DEPTH = 2;
 
 function cardStyle(depth: number, index: number): CSSProperties {
-  if (depth < 0) return { zIndex: index, opacity: 0, transform: "translateY(1.5rem)" };
+  if (depth < 0)
+    return { zIndex: index, opacity: 0, transform: "translateY(1.5rem)" };
   const step = Math.min(depth, STACK_DEPTH);
   return {
     zIndex: index,
@@ -64,9 +65,10 @@ export default function AppShowcase() {
   function select(index: number) {
     setActive(index);
     setLoaded((prev) => {
-      const stack = Array.from({ length: STACK_DEPTH + 1 }, (_, d) => index - d).filter(
-        (i) => i >= 0 && !prev.includes(i),
-      );
+      const stack = Array.from(
+        { length: STACK_DEPTH + 1 },
+        (_, d) => index - d,
+      ).filter((i) => i >= 0 && !prev.includes(i));
       return stack.length ? [...prev, ...stack] : prev;
     });
   }
@@ -82,7 +84,7 @@ export default function AppShowcase() {
 
         <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="lg:hidden">
-            <div className="no-scrollbar border-line flex overflow-x-auto border-b">
+            <div className="no-scrollbar flex overflow-x-auto border-b border-line">
               {SCREENS.map((screen, i) => (
                 <button
                   key={screen.base}
@@ -97,7 +99,9 @@ export default function AppShowcase() {
                     });
                   }}
                   className={`label relative flex min-h-11 shrink-0 grow items-center justify-center px-2 text-[10px] font-semibold tracking-widest transition-colors duration-150 ${
-                    i === active ? "text-ink" : "text-secondary hover:text-ink active:opacity-80"
+                    i === active
+                      ? "text-ink"
+                      : "text-secondary hover:text-ink active:opacity-80"
                   }`}
                 >
                   {T(screen.titleKey)}
@@ -105,9 +109,11 @@ export default function AppShowcase() {
                     <motion.span
                       layoutId="showcase-tab"
                       aria-hidden="true"
-                      className="bg-ink absolute inset-x-2 -bottom-px h-0.5 rounded-full"
+                      className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-ink"
                       transition={
-                        reduceMotion ? { duration: 0 } : { duration: 0.25, ease: "easeOut" }
+                        reduceMotion
+                          ? { duration: 0 }
+                          : { duration: 0.25, ease: "easeOut" }
                       }
                     />
                   ) : null}
@@ -116,7 +122,7 @@ export default function AppShowcase() {
             </div>
             <p
               aria-live="polite"
-              className="text-secondary mx-auto mt-4 min-h-[2lh] max-w-sm text-center text-sm leading-snug"
+              className="mx-auto mt-4 min-h-[2lh] max-w-sm text-center text-sm leading-snug text-secondary"
             >
               {T(SCREENS[active].captionKey)}
             </p>
@@ -132,23 +138,27 @@ export default function AppShowcase() {
                 className={`relative flex min-h-11 flex-col items-start gap-1 rounded-2xl border p-5 text-start transition-colors duration-200 ${
                   i === active
                     ? "border-line bg-inner"
-                    : "hover:bg-card-subtle active:bg-inner border-transparent bg-transparent"
+                    : "border-transparent bg-transparent hover:bg-card-subtle active:bg-inner"
                 }`}
               >
                 {i === active ? (
                   <motion.span
                     layoutId="showcase-indicator"
                     aria-hidden="true"
-                    className="bg-ink absolute start-0 top-5 bottom-5 w-[3px] rounded-full"
+                    className="absolute start-0 top-5 bottom-5 w-[3px] rounded-full bg-ink"
                     transition={
-                      reduceMotion ? { duration: 0 } : { duration: 0.25, ease: "easeOut" }
+                      reduceMotion
+                        ? { duration: 0 }
+                        : { duration: 0.25, ease: "easeOut" }
                     }
                   />
                 ) : null}
-                <span className="label text-ink text-[11px] font-semibold tracking-widest">
+                <span className="label text-[11px] font-semibold tracking-widest text-ink">
                   {T(screen.titleKey)}
                 </span>
-                <span className="text-secondary text-sm leading-snug">{T(screen.captionKey)}</span>
+                <span className="text-sm leading-snug text-secondary">
+                  {T(screen.captionKey)}
+                </span>
               </button>
             ))}
           </div>
@@ -168,7 +178,7 @@ export default function AppShowcase() {
                 <div
                   key={screen.base}
                   aria-hidden={i === active ? undefined : true}
-                  className="border-line bg-card-subtle absolute inset-0 origin-top overflow-hidden rounded-2xl border transition-[transform,opacity] duration-300 ease-out"
+                  className="absolute inset-0 origin-top overflow-hidden rounded-2xl border border-line bg-card-subtle transition-[transform,opacity] duration-300 ease-out"
                   style={cardStyle(active - i, i)}
                 >
                   {loaded.includes(i) ? (

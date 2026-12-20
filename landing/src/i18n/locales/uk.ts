@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Нижній колонтитул",
   "footer.tagline": "Приватний mesh-зв’язок",
-  "footer.credit": "© Зроблено з {heart} автором {author}",
   "footer.group.download": "Завантажити",
   "footer.group.resources": "Матеріали",
   "footer.group.social": "Соцмережі",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Умови використання",
   "footer.link.privacy": "Політика конфіденційності",
   "footer.link.license": "Ліцензія проєкту",
+  "footer.credit": "© Зроблено з {heart} автором {author}",
 
-  "settings.theme.group": "Кольорова тема",
-  "settings.theme.light": "Світла тема",
-  "settings.theme.dark": "Темна тема",
   "settings.language.label": "Мова",
   "settings.language.suggestion": "Переглянути цю сторінку українською",
   "settings.language.dismiss": "Закрити",
+  "settings.theme.group": "Кольорова тема",
+  "settings.theme.light": "Світла тема",
+  "settings.theme.dark": "Темна тема",
 
   "home.hero.release": "Останній випуск",
   "home.hero.title": "Листування, що працює без інтернету.",
@@ -49,15 +49,18 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "без облікових записів",
   "home.hero.body.no_tracking": "без стеження",
   "home.hero.download": "Завантажити застосунок",
-  "home.hero.badges": "Ліцензія MIT · Вільний і з відкритим кодом · Працює з bitchat",
   "home.hero.group.mobile": "Мобільні",
   "home.hero.group.other": "Інше",
   "home.hero.option.zapstore": "Підписано в Nostr",
   "home.hero.option.apk": "Пряме завантаження",
   "home.hero.option.soon": "Незабаром",
+  "home.hero.option.relay": "Вузол-ретранслятор",
+  "home.hero.badges":
+    "Ліцензія MIT · Вільний і з відкритим кодом · Працює з bitchat",
 
   "home.about.eyebrow": "Що таке Airhop",
-  "home.about.title": "Більшість застосунків залежать від центрального сервера.",
+  "home.about.title":
+    "Більшість застосунків залежать від центрального сервера.",
   "home.about.sub":
     "За сервером можна стежити, його можна вимкнути чи заблокувати. В Airhop його немає, тож немає компанії, на яку тиснути, і сервісу, який закрити.",
   "home.about.card": "Технічний огляд",
@@ -68,10 +71,11 @@ const strings: Strings = {
   "home.about.body.identity":
     "Ваша особистість — це пара ключів {ed25519}, створена на вашому пристрої та збережена в {ios_keychain} або {android_keystore}. Немає ні облікових записів, ні реєстрації, ні чогось, що торкається сервера, тобто після видалення застосунку не лишається нічого, що вело б до вас.",
   "home.about.body.crypto":
-    "Кожен сеанс використовує протокол {noise} для автентифікованого рукостискання. Живі особисті повідомлення використовують алгоритм {ratchet}, тобто ключ, що витік згодом, не відкриє вже надісланих повідомлень. Екстрене стирання знищує всі ключі та повідомлення за лічені секунди.",
+    "Кожен сеанс використовує протокол {noise} для автентифікованого рукостискання. Живі особисті повідомлення використовують алгоритм {ratchet}, тобто ключ, що витік згодом, не відкриє вже надісланих повідомлень. Екстрене стирання знищує всі ключі та повідомлення менш ніж за секунду.",
   "home.about.body.internet":
     "Коли ви та ваш контакт поза межами Bluetooth, ретранслятори {nostr} слугують мостом через інтернет із приватними повідомленнями, загорнутими у форматі {nip17}, тож mesh сягає всього світу, поки ви обоє в мережі. Підтримка {tor} доступна на iOS і Android, через {arti}, з мостами {obfs4}, {snowflake} і {webtunnel} для мереж, які блокують Tor.",
-  "home.about.optional.title": "В Airhop є додаткові можливості, які можна ввімкнути:",
+  "home.about.optional.title":
+    "В Airhop є додаткові можливості, які можна ввімкнути:",
   "home.about.optional.payments.label": "Офлайн-платежі:",
   "home.about.optional.payments.body":
     "Надсилайте й отримуйте платежі через mesh за протоколом {cashu} {ecash}.",
@@ -86,9 +90,11 @@ const strings: Strings = {
   "home.situations.disaster.line":
     "Вежі не працюють. Оголошення на дошці доходить до кожного, хто проходить повз.",
   "home.situations.offgrid.label": "Поза мережею",
-  "home.situations.offgrid.line": "Другий день на маршруті. Остання поділка сигналу зникла вчора.",
+  "home.situations.offgrid.line":
+    "Другий день на маршруті. Остання поділка сигналу зникла вчора.",
   "home.situations.protest.label": "Протест",
-  "home.situations.protest.line": "QR-код на листівці відкриває зашифрований канал для ходи.",
+  "home.situations.protest.line":
+    "QR-код на листівці відкриває зашифрований канал для ходи.",
   "home.situations.festival.label": "Фестиваль",
   "home.situations.festival.line":
     "На майданчику немає сигналу. Повідомлення стрибають через телефони незнайомців.",
@@ -119,7 +125,7 @@ const strings: Strings = {
     "Екран гаманця застосунку Airhop із балансом ecash, який можна надіслати через Bluetooth.",
   "home.showcase.identity.title": "Особистість",
   "home.showcase.identity.caption":
-    "Без реєстрації, без номера телефону, без пошти. Лише ключ, який ніколи не залишає цей телефон.",
+    "Без реєстрації, без номера телефону, без пошти. Лише ключ, який є тільки на вашому телефоні.",
   "home.showcase.identity.alt":
     "Екран профілю застосунку Airhop з особистістю, створеною на пристрої, без облікового запису.",
 
@@ -155,64 +161,78 @@ const strings: Strings = {
     "Чат, особистість, мережа та гроші. Усе зроблено так, щоб працювати без сигналу, без облікового запису й без посередників.",
 
   "home.features.messaging.title": "Повідомлення",
-  "home.features.messaging.summary": "Усе, що є в месенджері, за нульової інфраструктури позаду.",
+  "home.features.messaging.summary":
+    "Усе, що є в месенджері, за нульової інфраструктури позаду.",
   "home.features.messaging.dms.name": "Приватні повідомлення",
-  "home.features.messaging.dms.line": "Наскрізне шифрування, позначки про доставку та прочитання.",
-  "home.features.messaging.location.name": "Канали за місцем",
-  "home.features.messaging.location.line": "Кімнати, прив’язані до місця, від кварталу до регіону.",
+  "home.features.messaging.dms.line":
+    "Наскрізне шифрування, позначки про доставку та прочитання.",
   "home.features.messaging.groups.name": "Приватні канали та групи",
   "home.features.messaging.groups.line":
     "Запрошення до кімнати або підписаний список до 64 учасників.",
+  "home.features.messaging.location.name": "Канали за місцем",
+  "home.features.messaging.location.line":
+    "Кімнати, прив’язані до місця, від кварталу до регіону.",
   "home.features.messaging.board.name": "Дошка оголошень",
-  "home.features.messaging.board.line": "Оголошення, закріплені за місцевістю до семи днів.",
+  "home.features.messaging.board.line":
+    "Оголошення, закріплені за місцевістю до семи днів.",
+  "home.features.messaging.files.name": "Фото, відео та файли",
+  "home.features.messaging.files.line":
+    "Будь-який формат, до 1 МіБ, без сигналу.",
+  "home.features.messaging.notes.name": "Голосові нотатки",
+  "home.features.messaging.notes.line":
+    "Записаний звук, швидше, ніж набирати вказівки.",
   "home.features.messaging.voice.name": "Живий голос і відео",
   "home.features.messaging.voice.line":
     "Утримуйте мікрофон, щоб говорити, або ведіть пряму трансляцію з камери для всіх поблизу.",
   "home.features.messaging.ring.name": "Подзвонити",
   "home.features.messaging.ring.line":
     "Змусьте телефон контакту поблизу задзвонити, щоб він перевірив повідомлення.",
-  "home.features.messaging.notes.name": "Голосові нотатки",
-  "home.features.messaging.notes.line": "Записаний звук, швидше, ніж набирати вказівки.",
-  "home.features.messaging.files.name": "Фото, відео та файли",
-  "home.features.messaging.files.line": "Будь-який формат, до 1 МіБ, без сигналу.",
   "home.features.messaging.forward.name": "Зберегти й передати",
   "home.features.messaging.forward.line":
     "Запечатане й перенесене телефоном поблизу, доки не дійде до адресата.",
 
   "home.features.identity.title": "Особистість",
-  "home.features.identity.summary": "Нема чого реєструвати й нема чого вилучати.",
+  "home.features.identity.summary":
+    "Нема чого реєструвати й нема чого вилучати.",
   "home.features.identity.keys.name": "Особистість як пара ключів",
   "home.features.identity.keys.line":
     "Створена на цьому телефоні, збережена у сховищі ключів системи.",
   "home.features.identity.names.name": "Читні імена",
-  "home.features.identity.names.line": "Виводяться з вашого ключа, їх не обирають і не реєструють.",
+  "home.features.identity.names.line":
+    "Виводяться з вашого ключа, їх не обирають і не реєструють.",
   "home.features.identity.qr.name": "Контакти через QR",
-  "home.features.identity.qr.line": "Одне сканування передає їхні ключі, а не лише ім’я.",
+  "home.features.identity.qr.line":
+    "Одне сканування передає їхні ключі, а не лише ім’я.",
   "home.features.identity.forward.name": "Пряма секретність",
-  "home.features.identity.forward.line": "Ключ, що витік, не відкриє минулих повідомлень.",
+  "home.features.identity.forward.line":
+    "Ключ, що витік, не відкриє минулих повідомлень.",
   "home.features.identity.move.name": "Перехід на новий телефон",
-  "home.features.identity.move.line": "Чати й гаманець переїжджають, а старий телефон стирає себе.",
+  "home.features.identity.move.line":
+    "Чати й гаманець переїжджають, а старий телефон стирає себе.",
   "home.features.identity.panic.name": "Екстрене стирання",
   "home.features.identity.panic.line":
-    "Кожен ключ і кожне повідомлення знищуються за лічені секунди.",
+    "Кожен ключ і кожне повідомлення знищуються менш ніж за секунду.",
 
   "home.features.networking.title": "Мережа",
   "home.features.networking.summary": "Телефони і є мережею.",
   "home.features.networking.mesh.name": "Bluetooth-mesh",
   "home.features.networking.mesh.line":
     "Без інтернету, без роутера, на телефонах, які в людей уже є.",
-  "home.features.networking.lan.name": "Локальна мережа",
-  "home.features.networking.lan.line": "Спільний Wi-Fi або точка доступу, iPhone і Android разом.",
   "home.features.networking.hops.name": "Ретрансляція ланцюжком",
   "home.features.networking.hops.line":
     "Кожен телефон передає повідомлення далі, до семи переходів.",
+  "home.features.networking.wifi.name": "Швидкий шлях через Wi-Fi",
+  "home.features.networking.wifi.line":
+    "Швидша передача між двома Android або двома iPhone.",
+  "home.features.networking.lan.name": "Локальна мережа",
+  "home.features.networking.lan.line":
+    "Спільний Wi-Fi або точка доступу, iPhone і Android разом.",
   "home.features.networking.bridge.name": "Міст між mesh",
   "home.features.networking.bridge.line":
     "Зв’язує ваш публічний чат із групою поза межами досяжності через інтернет.",
-  "home.features.networking.wifi.name": "Швидкий шлях через Wi-Fi",
-  "home.features.networking.wifi.line": "Швидша передача між двома Android або двома iPhone.",
   "home.features.networking.bitchat.name": "Сумісність із bitchat",
-  "home.features.networking.bitchat.line": "Обидва застосунки входять в одну mesh без налаштувань.",
+  "home.features.networking.bitchat.line":
+    "Обидва застосунки входять в одну mesh без налаштувань.",
 
   "home.features.internet.title": "Інтернет",
   "home.features.internet.summary": "Доповнення, але ніколи не вимога.",
@@ -230,9 +250,11 @@ const strings: Strings = {
     "Маршрутизація на обох платформах, щоб ретранслятори ніколи не бачили вашу IP.",
 
   "home.features.optional.title": "Додатково",
-  "home.features.optional.summary": "Типово вимкнено. Вмикається, коли захочете.",
+  "home.features.optional.summary":
+    "Типово вимкнено. Вмикається, коли захочете.",
   "home.features.optional.cashu.name": "Ecash на Cashu",
-  "home.features.optional.cashu.line": "Платіть людині поруч, коли жоден телефон не в мережі.",
+  "home.features.optional.cashu.line":
+    "Платіть людині поруч, коли жоден телефон не в мережі.",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
     "Поповнення й виведення в біткоїні через мережу Lightning.",
@@ -240,7 +262,8 @@ const strings: Strings = {
   "home.features.optional.nutzaps.line":
     "Платіть контакту в Nostr із блокуванням на його ключ, щоб витратити міг лише він.",
   "home.features.optional.recovery.name": "Відновлення гаманця",
-  "home.features.optional.recovery.line": "Дванадцять слів відновлять баланс на новому телефоні.",
+  "home.features.optional.recovery.line":
+    "Дванадцять слів відновлять баланс на новому телефоні.",
 
   "home.compare.eyebrow": "Порівняння",
   "home.compare.title": "Офлайн, без окремого обладнання й відкритий.",
@@ -267,7 +290,8 @@ const strings: Strings = {
   "home.explore.sub":
     "Код, протокол і плани відкриті. Обмеження теж. Перевірте самі, перш ніж вірити нам на слово.",
   "home.explore.audit.chip": "Аудит очікується",
-  "home.explore.audit.headline": "Airhop ще не проходив зовнішнього аудиту безпеки.",
+  "home.explore.audit.headline":
+    "Airhop ще не проходив зовнішнього аудиту безпеки.",
   "home.explore.audit.body":
     "{headline} Увесь код переглядається особисто й перед випуском проходить через {review}, а криптографічна бібліотека, яку він використовує, пройшла аудит Cure53, але це не замінює формального аудиту самого застосунку. Його заплановано на {version}. До того не покладайтеся на нього в чутливих випадках.",
   "home.explore.audit.link.review": "агент перевірки безпеки",
@@ -281,9 +305,11 @@ const strings: Strings = {
   "home.explore.architecture.desc":
     "Повний технічний розбір, від натискання «надіслати» до байтів в ефірі.",
   "home.explore.roadmap.title": "Дорожня карта",
-  "home.explore.roadmap.desc": "Цілі версій від v0.5.0 до v2.0.0, включно із запланованим аудитом.",
+  "home.explore.roadmap.desc":
+    "Цілі версій від v0.5.0 до v2.0.0, включно із запланованим аудитом.",
   "home.explore.vision.title": "Бачення",
-  "home.explore.vision.desc": "Навіщо існує Airhop і які принципи не змінюються під тиском.",
+  "home.explore.vision.desc":
+    "Навіщо існує Airhop і які принципи не змінюються під тиском.",
   "home.explore.brand.title": "Бренд-кит",
   "home.explore.brand.desc":
     "Піксельний птах, токени кольору й типографіки, матеріали для преси та готові тексти.",
@@ -322,7 +348,8 @@ const strings: Strings = {
   "page.terms.title": "Умови використання",
 
   "page.notfound.title": "Сторінку не знайдено",
-  "page.notfound.body": "Сторінка, яку ви шукаєте, не існує або була переміщена.",
+  "page.notfound.body":
+    "Сторінка, яку ви шукаєте, не існує або була переміщена.",
 
   "page.english_only": "Ця сторінка доступна лише англійською.",
 
@@ -356,11 +383,13 @@ const strings: Strings = {
   "seo.privacy.breadcrumb": "Політика конфіденційності",
 
   "seo.terms.title": "Умови використання — Airhop",
-  "seo.terms.description": "Умови, що регулюють користування застосунком і сайтом Airhop.",
+  "seo.terms.description":
+    "Умови, що регулюють користування застосунком і сайтом Airhop.",
   "seo.terms.breadcrumb": "Умови використання",
 
   "seo.notfound.title": "Сторінку не знайдено — Airhop",
-  "seo.notfound.description": "Сторінка, яку ви шукаєте, не існує або була переміщена.",
+  "seo.notfound.description":
+    "Сторінка, яку ви шукаєте, не існує або була переміщена.",
 };
 
 const plurals: Plurals = {

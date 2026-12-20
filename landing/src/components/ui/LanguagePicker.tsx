@@ -15,7 +15,13 @@ import { useLocation } from "react-router-dom";
 
 const ROW = "flex w-full items-center gap-3 rounded-[10px] px-2.5 py-2";
 
-function Label({ language, active }: { language: LanguageSpec; active: boolean }) {
+function Label({
+  language,
+  active,
+}: {
+  language: LanguageSpec;
+  active: boolean;
+}) {
   const current = useLanguage();
 
   return (
@@ -28,14 +34,18 @@ function Label({ language, active }: { language: LanguageSpec; active: boolean }
         {language.shortCode}
       </span>
       <span className="min-w-0 flex-1">
-        <span className={`block truncate text-[13px] ${active ? "text-ink" : "text-secondary"}`}>
+        <span
+          className={`block truncate text-[13px] ${active ? "text-ink" : "text-secondary"}`}
+        >
           {languageName(current, language.code)}
         </span>
-        <span className="text-mute block truncate text-[11px]">
+        <span className="block truncate text-[11px] text-mute">
           <bdi lang={language.code}>{language.endonym}</bdi>
         </span>
       </span>
-      {active ? <Check size={14} className="text-ink shrink-0" aria-hidden="true" /> : null}
+      {active ? (
+        <Check size={14} className="shrink-0 text-ink" aria-hidden="true" />
+      ) : null}
     </>
   );
 }
@@ -89,7 +99,7 @@ export default function LanguagePicker() {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={panelId}
-        className="border-line bg-inner text-secondary hover:border-line-strong hover:text-ink active:bg-hover relative flex h-7 items-center gap-1.5 rounded-full border ps-2.5 pe-1.5 font-mono text-[10px] font-semibold tracking-[0.18em] transition-colors duration-150 after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']"
+        className="relative flex h-7 items-center gap-1.5 rounded-full border border-line bg-inner ps-2.5 pe-1.5 font-mono text-[10px] font-semibold tracking-[0.18em] text-secondary transition-colors duration-150 after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-[''] hover:border-line-strong hover:text-ink active:bg-hover"
       >
         <Languages size={12} aria-hidden="true" />
         <span className="sr-only">{T("settings.language.label")}</span>
@@ -109,7 +119,7 @@ export default function LanguagePicker() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="border-line bg-card absolute end-0 bottom-full z-40 mb-2 w-64 overflow-hidden rounded-2xl border p-1.5"
+            className="absolute end-0 bottom-full z-40 mb-2 w-64 overflow-hidden rounded-2xl border border-line bg-card p-1.5"
           >
             <ul className="no-scrollbar max-h-60 space-y-0.5 overflow-x-hidden overflow-y-auto">
               {LANGUAGE_ORDER.map((code) => {
@@ -126,7 +136,7 @@ export default function LanguagePicker() {
                         href={localizedPath(code, pathname)}
                         hrefLang={code}
                         onClick={() => rememberLanguage(code)}
-                        className={`${ROW} hover:bg-inner active:bg-hover transition-colors duration-150`}
+                        className={`${ROW} transition-colors duration-150 hover:bg-inner active:bg-hover`}
                       >
                         <Label language={spec} active={false} />
                       </a>

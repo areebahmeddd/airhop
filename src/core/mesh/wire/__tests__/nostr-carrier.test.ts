@@ -1,4 +1,4 @@
-// NostrCarrier wire codec (0x28), byte-compatible with bitchat.
+// NostrCarrier wire codec (0x28).
 import {
   CARRIER_MAX_EVENT_JSON_BYTES,
   CarrierDirection,

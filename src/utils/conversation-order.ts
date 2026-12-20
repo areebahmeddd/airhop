@@ -2,8 +2,7 @@
 //
 // Chat apps order a conversation list two ways at once: pinned threads sit at
 // the top, and within each group the most recently active thread comes first.
-// Keeping this in one pure, tested function means both lists stay consistent and
-// neither drifts its own subtly different rule.
+// One pure function, so the two lists cannot drift into different rules.
 
 import type { ChatMessage } from "@store/chat-store";
 import { previewRow } from "./thread-interactions";

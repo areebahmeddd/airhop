@@ -26,7 +26,7 @@ Before you change anything, confirm the tree is green:
 npm run typecheck && npm run lint && npm test
 ```
 
-For protocol work, clone bitchat into `bitchat/` as [`AGENTS.md`](AGENTS.md) describes. It is not part of this repository.
+For protocol work, read bitchat's source on [GitHub](https://github.com/permissionlesstech/bitchat), as [`AGENTS.md`](AGENTS.md) describes. It is not part of this repository.
 
 ## 3. Make the Change
 

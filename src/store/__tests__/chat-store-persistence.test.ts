@@ -53,15 +53,14 @@ describe("chat persistence window", () => {
   }
 
   function say(text: string): void {
-    useChatStore.getState().addMessage({
-      id: `m-${text}`,
-      channel: "#bluetooth",
-      senderID: "aabbccdd00112233",
-      senderNickname: "alice",
-      text,
-      timestampMs: Date.now(),
-      isMine: false,
-    });
+    useChatStore.getState().addMessage(
+      makeMessage({
+        id: `m-${text}`,
+        channel: "#bluetooth",
+        text,
+        timestampMs: Date.now(),
+      }),
+    );
   }
 
   it("a burst lands on disk as its last state when the window closes", () => {

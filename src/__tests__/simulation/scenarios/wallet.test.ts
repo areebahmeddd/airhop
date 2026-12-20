@@ -159,7 +159,7 @@ test("W01 a mint that speaks real BDHKE issues verifiable ecash", async () => {
   s.assert(true);
 });
 
-test("W02 ecash moves device to device with the radio off", async () => {
+test("W02 ecash moves device to device with no mint reachable", async () => {
   const s = (scenario = new Scenario({
     id: "W02",
     title: "offline send over BLE, redeemed later when online",
@@ -474,7 +474,7 @@ test("W05 a mint that dies mid-swap does not destroy the input proofs", async ()
     `${inputs.filter((p) => mint.isSpent(p.secret)).length}/${inputs.length} inputs spent at the mint`,
   );
 
-  // The honest position afterwards: alice's reserve still shows the value as
+  // The honest position afterward: alice's reserve still shows the value as
   // hers until the mint says otherwise, and the app must not report it twice.
   s.check(
     "alice's books still balance",
@@ -2409,6 +2409,43 @@ test("W34 a withdrawal the mint is still paying is held, not refused", async () 
     "the quote settles it: paid, with the unused reserve back as change",
     alice.reservedBalance() === 0 && alice.totalHeld() === before - 103,
     `reserved=${alice.reservedBalance()} held=${alice.totalHeld()} expected=${before - 103}`,
+  );
+  s.expectNone("process health", noCrashes(devices));
+  s.assert(true);
+});
+
+test("W35 a move whose payment failed leaves no deposit waiting", async () => {
+  const s = (scenario = new Scenario({
+    id: "W35",
+    title: "consolidate: the melt is refused, the deposit row closes",
+    seed: 135,
+  }));
+  const mintA = new MintFabric(s.world, "https://mint-a.test");
+  const mintB = new MintFabric(s.world, "https://mint-b.test");
+  mintA.install();
+  mintB.install();
+  const { devices } = room(s, [android("alice", 11)]);
+  const [alice] = devices;
+  await alice.walletReady();
+  await alice.addMint(mintA.url);
+  await alice.addMint(mintB.url);
+  await alice.depositSats(256, mintA.url);
+  const before = alice.totalHeld();
+
+  mintA.setConditions({ meltFails: true });
+  const moved = await alice.consolidate(mintA.url, mintB.url);
+
+  s.check("the move could not report success", moved === null);
+  // Nothing will pay that invoice, so a pending row would wait out its expiry.
+  s.check(
+    "no deposit is left waiting for money",
+    alice.pendingTxCount("mint") === 0,
+    `pending=${alice.pendingTxCount("mint")}`,
+  );
+  s.check(
+    "and the source coins are back",
+    alice.reservedBalance() === 0 && alice.totalHeld() === before,
+    `reserved=${alice.reservedBalance()} held=${alice.totalHeld()} before=${before}`,
   );
   s.expectNone("process health", noCrashes(devices));
   s.assert(true);

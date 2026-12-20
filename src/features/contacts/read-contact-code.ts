@@ -1,6 +1,6 @@
 // A scanned contact code read to the card it carries, whichever app showed it.
 //
-//   airhop:v1/<base64url>   our contact card
+//   airhop:v1/<base64url>   an Airhop contact card
 //   bitchat://verify?...    a bitchat verification QR, signed and time-boxed
 //
 // Shared by adding and verifying, so a bitchat user's code is read the same
@@ -22,8 +22,9 @@ export function readContactCode(
   const text = raw.trim();
   const card = decodeQRContent(text);
   if (card) return card;
-  // Ours but unreadable, unsigned or failing its signature: refused out loud,
-  // since a forged card is exactly what the signature is there to catch.
+  // Airhop's format but unreadable, unsigned or failing its signature: refused
+  // out loud, since a forged card is exactly what the signature is there to
+  // catch.
   if (isContactQR(text)) return "tampered";
   const bitchat = parseBitchatVerifyQr(raw);
   if (bitchat === null) return null;

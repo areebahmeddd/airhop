@@ -139,10 +139,10 @@ describe("buildDiagnosticsReport", () => {
       ...SNAPSHOT,
       liveVideo: {
         sending: {
-          quality: "medium",
+          quality: "low",
           elapsedMs: 84_900,
           withSound: true,
-          videoBitrate: 41_500,
+          videoBitrate: 14_000,
           packetBudget: 24,
           congested: true,
           skipping: false,
@@ -153,8 +153,8 @@ describe("buildDiagnosticsReport", () => {
     expect(report).toContain(
       [
         "Live video",
-        "  Sending: Medium for 84 s, microphone on",
-        "  Video bitrate: 42 kbps, paced to 24 packets a second",
+        "  Sending: Low for 84 s, microphone on",
+        "  Video bitrate: 14 kbps, paced to 24 packets a second",
         "  Signal: falling behind",
         "  Receiving: 1 stream",
         "",
@@ -272,7 +272,10 @@ describe("buildDiagnosticsReport", () => {
       "Ingress faults: 3 (last: RangeError, undecoded)",
     );
   });
+});
 
+// The collector that reads the live stores and the platform into a snapshot.
+describe("getDiagnosticsReport", () => {
   it("reports a running Bluetooth mesh as active and a blocker by name", async () => {
     useMeshStateStore.setState({ bleBlocker: "none" });
     expect(await getDiagnosticsReport()).toContain("  Bluetooth: active · ");

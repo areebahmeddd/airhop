@@ -1,5 +1,5 @@
-// BUD-02 uploads against a fake fetch: the request bitchat makes, the
-// checks on the reply, and moving on from a server that fails.
+// BUD-02 uploads against a fake fetch: the request, the checks on the reply,
+// and moving on from a server that fails.
 
 import { useSettingsStore } from "@store/settings-store";
 

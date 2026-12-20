@@ -44,7 +44,7 @@ const MAX_LABEL_LENGTH = 63;
 const IPV4 = /^\d{1,3}(\.\d{1,3}){3}$/;
 
 // Anything in the C0/C1 ranges plus DEL. NUL is already refused when the file is
-// read; these are the rest, which survive a UTF-8 decode and would be carried
+// parsed; these are the rest, which survive a UTF-8 decode and would be carried
 // into the generated module and shipped. Written as a scan rather than a regex
 // so the control characters stay out of the source file itself.
 function hasControlChars(value) {

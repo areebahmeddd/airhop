@@ -2,8 +2,7 @@
 // inbox's whole lookback on every subscribe, so without a record that outlives
 // the process each launch opens, files and acknowledges the week again: a
 // burst of DELIVERED acks that tells every sender we are online, and a thread
-// the user deleted reappearing. bitchat keeps the same record
-// (NostrProcessedEventStore) for the same reason.
+// the user deleted reappearing.
 //
 // Keyed by whatever names one delivery: a gift wrap's event ID, so a sender's
 // retry (a new wrap) is still acknowledged, or for courier mail the sender's
@@ -28,8 +27,8 @@ export const PROCESSED_EVENTS_STORAGE_ID = "nostr-processed-events";
 // volume; evicting the oldest costs at most one reopen of an old delivery.
 const MAX_IDS = 5_000;
 
-// Past the lookback, a wrap's created_at may sit 15 minutes either side of
-// when it was recorded, so a relay can still replay it that much longer.
+// Kept past the lookback, which a delivery's own date check stretches by the
+// 15 minutes of clock skew it allows, so a relay's replay cannot reopen one.
 const RETAIN_MARGIN_MS = 60 * 60 * 1000;
 
 // Longer than chat-store's 400 ms PERSIST_THROTTLE_MS, so the row lands first.

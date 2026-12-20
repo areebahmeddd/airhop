@@ -1,16 +1,15 @@
-// Binary encode/decode for the bitchat wire format.
+// Binary encode/decode for the packet wire format.
 //
-// Byte-identical to bitchat's binary protocol, so each side decodes the
-// other's packets and verifies their signatures (older bitchat releases aside,
-// for the compressed case in PROTOCOLS.md section 2.2). Two header versions
+// Each side decodes the other's packets and verifies their signatures
+// (PROTOCOLS.md section 2.2 covers the compressed case). Two header versions
 // coexist:
 //
 //   v1 header (14 bytes):  version type ttl timestamp(8) flags payloadLen(u16)
 //   v2 header (16 bytes):  version type ttl timestamp(8) flags payloadLen(u32)
 //
 // bitchat emits its core broadcasts (ANNOUNCE, message, leave) as v1 and uses v2
-// for file transfer and source-routed packets; both sides decode either. We
-// decode both and emit v2 (bitchat decodes v2 for every type).
+// for file transfer and source-routed packets. We decode both and emit only v2,
+// which bitchat decodes for every type.
 //
 // Variable sections (in order after the fixed header):
 //   senderID     (8 bytes, always present)
@@ -23,11 +22,11 @@
 // A frame of a padded type is then PKCS#7-padded to the next wire block
 // (message-padding.ts).
 //
-//   timestamp is MILLISECONDS since the Unix epoch (bitchat unit).
+//   timestamp is MILLISECONDS since the Unix epoch.
 //   payloadLength = payload bytes + (isCompressed ? originalSize field : 0);
 //                   it does NOT include the route block.
 //
-// Signing, as bitchat signs: encode the packet with ttl=0, isRSR cleared, and
+// Signing: encode the packet with ttl=0, isRSR cleared, and
 // no signature, pad it by the SIGNING block rule, then Ed25519-sign. Receivers
 // re-encode identically to verify. Clearing TTL lets relays decrement it, and
 // clearing isRSR lets a packet be re-tagged as a solicited sync response,
@@ -181,7 +180,7 @@ export function padsBLEFrame(type: PacketType): boolean {
   }
 }
 
-// Encode a packet to bitchat's binary wire format.
+// Encode a packet to the binary wire format.
 //
 // `padding` defaults to the per-type wire policy above and, when on, pads to
 // the wire block. signingBytes() encodes unpadded and applies the signing block
@@ -194,7 +193,7 @@ export function encodePacket(
   const lengthFieldBytes = version === 2 ? 4 : 2;
   const headerSize = version === 2 ? V2_HEADER_SIZE : V1_HEADER_SIZE;
 
-  // Compress the payload when bitchat would, keeping the original size so the
+  // Compress the payload when it pays, keeping the original size so the
   // receiver can restore it. Route bytes are never compressed.
   let payload = p.payload;
   let isCompressed = false;
@@ -312,7 +311,7 @@ export function encodePacket(
 
 export function decodePacket(raw: Uint8Array): Packet | null {
   // Decode as-is first, for an unpadded frame, then retry after stripping
-  // PKCS#7 padding, as bitchat decodes.
+  // PKCS#7 padding.
   const direct = decodeCore(raw);
   if (direct !== null) return direct;
   const unpadded = unpad(raw);
@@ -439,7 +438,7 @@ function signingBytes(p: Packet): Uint8Array {
     false,
   );
   // Padded for every type, whatever the wire policy, and by the signing rule
-  // rather than the wire one, which is what bitchat signs over. Where the two
+  // rather than the wire one, which is what the signature covers. Where the two
   // rules part (unsigned encodings of 241 to 255, 497 to 511, 513 to 767, 1009
   // to 1023, 1025 to 1791 off the 256 grid, and 2033 to 2047 bytes), the wire
   // rule would sign a preimage a verifier refuses.
@@ -464,7 +463,7 @@ export function verifyPacket(p: Packet, signingPubKey: Uint8Array): boolean {
 }
 
 // Compute the 16-byte packet ID used for GCS gossip-sync and deduplication.
-// The same ID bitchat computes, since gossip sync exchanges it:
+// Gossip sync exchanges it, so every client computes it the same way:
 //   SHA-256(type[1] | senderID[8] | timestamp_u64_BE[8] | payload)[0:16]
 export function computePacketId(p: Packet): Uint8Array {
   const tsBuf = new Uint8Array(8);
@@ -489,8 +488,8 @@ export function isForMe(p: Packet, myPeerIDBytes: Uint8Array): boolean {
 // Check whether the packet is addressed to everyone rather than to one peer.
 //
 // Three encodings mean the same thing on the wire, and all three are accepted:
-//   - HAS_RECIPIENT clear, recipientID field absent. What we and bitchat
-//     emit, and what BROADCAST_ID stands in for after decoding.
+//   - HAS_RECIPIENT clear, recipientID field absent. What this node emits,
+//     and what BROADCAST_ID stands in for after decoding.
 //   - recipientID all-zeros, the decoded form of the case above.
 //   - recipientID all-0xFF with HAS_RECIPIENT set, the broadcast sentinel.
 //     Dropping these would silently lose a sender's live voice and public file

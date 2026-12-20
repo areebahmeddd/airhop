@@ -22,6 +22,7 @@
 
 import type { Proof, ProofLike } from "@cashu/cashu-ts";
 import { finalizeEvent, type Event } from "nostr-tools";
+import { validateRelayUrl } from "../nostr/geo-relay";
 import type { NostrClient } from "../nostr/nostr-client";
 
 export const KIND_NUTZAP = 9321;
@@ -97,8 +98,8 @@ export async function publishNutzapInfo(params: {
       created_at: Math.floor(Date.now() / 1000),
       tags: [
         ...params.relays.slice(0, MAX_RELAYS).map((url) => ["relay", url]),
-        // Trailing entries are accepted units. Airhop holds only sat, listed
-        // explicitly so a sender need not guess.
+        // Trailing entries are accepted units: sat only, the one unit Airhop
+        // mints into, listed so a sender need not guess.
         ...mints.map((url) => ["mint", url, "sat"]),
         ["pubkey", params.p2pkPubkey.toLowerCase()],
       ],
@@ -163,7 +164,10 @@ export function parseNutzapInfo(event: Event): NutzapInfo | null {
         .map((unit) => unit.toLowerCase());
       if (units.length > 0) mintUnits[value] = units;
     } else if (name === "relay" && relays.length < MAX_RELAYS) {
-      if (/^wss?:\/\//i.test(value)) relays.push(value);
+      // Held to the rule for any relay a peer names: wss to a public host. A
+      // payee's list cannot point this phone at its own network.
+      const relay = validateRelayUrl(value);
+      if (relay !== null && !relays.includes(relay)) relays.push(relay);
     } else if (name === "pubkey" && p2pkPubkey === undefined) {
       p2pkPubkey = compressedLockKey(value);
     }
@@ -230,9 +234,6 @@ export async function publishNutzap(params: {
       tags: [
         // One tag per proof is the NIP-61 wire format. An array in `content`
         // is an event no other Nostr wallet can read.
-        // The DLEQ witness with its blinding factor `r`: without `r` it
-        // convinces nobody but the mint's own client, and NIP-61 asks
-        // observers to verify it (NUT-12).
         ...params.proofs.map((proof) => [
           "proof",
           JSON.stringify({
@@ -241,6 +242,9 @@ export async function publishNutzap(params: {
             secret: proof.secret,
             C: proof.C,
             ...(proof.witness !== undefined ? { witness: proof.witness } : {}),
+            // The DLEQ witness with its blinding factor `r`: without `r` it
+            // convinces nobody but the mint's own client, and NIP-61 asks
+            // observers to verify it (NUT-12).
             ...(proof.dleq !== undefined
               ? {
                   dleq: {

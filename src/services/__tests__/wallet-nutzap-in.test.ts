@@ -14,7 +14,7 @@ import { KIND_NUTZAP } from "@core/payments/nutzap";
 import { secp256k1 } from "@noble/curves/secp256k1.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { useBlockedStore } from "@store/blocked-store";
-import { accountKey, useWalletStore } from "@store/wallet-store";
+import { useWalletStore } from "@store/wallet-store";
 import type { Event } from "nostr-tools";
 import { MintFabric } from "../../__tests__/simulation/harness/mint-fabric";
 import { World } from "../../__tests__/simulation/harness/world";
@@ -24,7 +24,7 @@ import {
   resetWalletService,
   startNutzapWatcher,
 } from "../wallet-service";
-import { openMintWorld } from "./wallet-test-helpers";
+import { openMintWorld, spendable } from "./wallet-test-helpers";
 
 jest.setTimeout(60_000);
 
@@ -56,9 +56,7 @@ const client = {
 } as unknown as NostrClient;
 
 function held(): number {
-  return (
-    useWalletStore.getState().proofs[accountKey(fabric.url, UNIT)] ?? []
-  ).reduce((sum, p) => sum + p.amount, 0);
+  return spendable(fabric.url);
 }
 
 function nutzapRows() {

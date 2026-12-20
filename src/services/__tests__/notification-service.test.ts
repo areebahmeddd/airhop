@@ -73,6 +73,9 @@ jest.mock("../notification-policy", () => ({
   shouldHapticPing: () => false,
   shouldSystemNotify: () => true,
   notificationContentFor: () => ({ title: "title", body: "body" }),
+  isRoomAlertRepeat: jest.requireActual<
+    typeof import("../notification-policy")
+  >("../notification-policy").isRoomAlertRepeat,
 }));
 
 import type { ChatMessage } from "@store/chat-store";
@@ -80,6 +83,7 @@ import type { QuickAction } from "@store/held-quick-actions";
 import {
   configureNotifications,
   dismissAllNotifications,
+  dismissMessageNotificationFor,
   dismissMessageNotifications,
   dismissPaymentNotifications,
   dismissPreviewNotifications,
@@ -329,17 +333,35 @@ describe("a message card", () => {
   test("carries the buttons only when offered, registered once per language", async () => {
     mockSetCategory.mockClear();
 
-    await handleInboundMessage(msg, 1, false, true);
+    await handleInboundMessage(msg, 1, { quickActions: true });
     expect(lastContent().categoryIdentifier).toBe("message");
-    await handleInboundMessage(msg, 1, false, true);
+    await handleInboundMessage(msg, 1, { quickActions: true });
     expect(mockSetCategory).toHaveBeenCalledTimes(1);
 
-    await handleInboundMessage(msg, 1, false, false);
+    await handleInboundMessage(msg, 1);
     expect(lastContent().categoryIdentifier).toBeUndefined();
 
     mockLanguage = "de";
-    await handleInboundMessage(msg, 1, false, true);
+    await handleInboundMessage(msg, 1, { quickActions: true });
     expect(mockSetCategory).toHaveBeenCalledTimes(2);
+  });
+
+  test("rings once per window for a busy public room, every time for a mention", async () => {
+    const room = { channel: "#bluetooth", isMine: false } as ChatMessage;
+    await handleInboundMessage(room, 1, { openRoom: true });
+    await handleInboundMessage(room, 2, { openRoom: true });
+    expect(mockSchedule).toHaveBeenCalledTimes(1);
+
+    await handleInboundMessage(room, 3, { openRoom: true, mentionsMe: true });
+    expect(mockSchedule).toHaveBeenCalledTimes(2);
+    // Nor does the next plain line replace the mention's card at once.
+    await handleInboundMessage(room, 4, { openRoom: true });
+    expect(mockSchedule).toHaveBeenCalledTimes(2);
+
+    // Read, so the card is gone and the next line is news again.
+    await dismissMessageNotificationFor("#bluetooth");
+    await handleInboundMessage(room, 1, { openRoom: true });
+    expect(mockSchedule).toHaveBeenCalledTimes(3);
   });
 
   test("says when a reply typed into it did not go out, and opens its chat", async () => {

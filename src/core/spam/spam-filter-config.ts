@@ -1,6 +1,6 @@
 // Limits for the public spam filter. Identical to the limits bitchat ships,
-// apart from the mesh backdate and its history budget below, so a message it
-// hides is hidden here too.
+// apart from the mesh backdate with its history budget and the reply-header
+// allowances below.
 
 import { MAX_AGE_MESSAGE_MS } from "../mesh/sync/gossip-sync";
 
@@ -26,10 +26,10 @@ export const LINK_BUCKET: TokenBucketConfig = {
 };
 
 // Gossip sync serves public mesh messages as old as its window, so a mesh
-// sender's timestamps are trusted that far back. bitchat clamps to
-// an hour, where a sync of the afternoon's history reads as one sender's
-// burst. A relay sender keeps the hour: its `created_at` is its own to pick,
-// and every hour trusted is another hour of refill it can spread a flood over.
+// sender's timestamps are trusted that far back. bitchat clamps to an hour,
+// where a sync of the afternoon's history reads as one sender's burst. A relay
+// sender keeps the hour: its `created_at` is its own to pick, and every hour
+// trusted is another hour of refill it can spread a flood over.
 const MESH_MAX_BACKDATE_SECONDS = MAX_AGE_MESSAGE_MS / 1000;
 
 // A message judged more than an hour back is synced history, and also spends

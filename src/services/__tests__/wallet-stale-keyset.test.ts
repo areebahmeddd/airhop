@@ -29,6 +29,7 @@ import {
 } from "../wallet-service";
 import {
   openMintWorld,
+  receiveOffline,
   spendable,
   strangersTokenAt,
 } from "./wallet-test-helpers";
@@ -139,13 +140,7 @@ describe("a nutzap lock after the mint rotated", () => {
 
 describe("an offline receipt redeemed after the mint rotated", () => {
   it("is swapped on the next pass, never refused or left to replay", async () => {
-    const token = await strangersToken(8);
-    useSettingsStore.setState({ internetEnabled: false });
-    try {
-      expect((await receiveToken(token)).outcome).toBe("stored");
-    } finally {
-      useSettingsStore.setState({ internetEnabled: true });
-    }
+    await receiveOffline(await strangersToken(8));
     fabric.rotateKeyset();
 
     // The automatic redeem prices from the cached keysets, so it meets the

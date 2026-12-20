@@ -3,7 +3,12 @@ import { Arrow, Box, FILL, INK, LINE, MONO, MUTED, SOFT } from "./primitives";
 export function NoiseHandshake() {
   const msgs = [
     { y: 96, dir: 1, label: "e", note: "initiator ephemeral, in the clear" },
-    { y: 152, dir: -1, label: "e, ee, s, es", note: "responder ephemeral + its static, encrypted" },
+    {
+      y: 152,
+      dir: -1,
+      label: "e, ee, s, es",
+      note: "responder ephemeral + its static, encrypted",
+    },
     { y: 208, dir: 1, label: "s, se", note: "initiator static, encrypted" },
   ];
   return (
@@ -16,8 +21,22 @@ export function NoiseHandshake() {
       <Arrow id="nh-arrow" />
       <Box x={90} y={20} w={180} h={48} label="Initiator" strong />
       <Box x={650} y={20} w={180} h={48} label="Responder" strong />
-      <line x1={180} y1={72} x2={180} y2={268} stroke={LINE} strokeDasharray="3 4" />
-      <line x1={740} y1={72} x2={740} y2={268} stroke={LINE} strokeDasharray="3 4" />
+      <line
+        x1={180}
+        y1={72}
+        x2={180}
+        y2={268}
+        stroke={LINE}
+        strokeDasharray="3 4"
+      />
+      <line
+        x1={740}
+        y1={72}
+        x2={740}
+        y2={268}
+        stroke={LINE}
+        strokeDasharray="3 4"
+      />
       {msgs.map((m, i) => (
         <g key={i}>
           <line
@@ -29,7 +48,14 @@ export function NoiseHandshake() {
             strokeWidth={1.3}
             markerEnd="url(#nh-arrow)"
           />
-          <rect x={370} y={m.y - 30} width={180} height={26} rx={2} fill={FILL} />
+          <rect
+            x={370}
+            y={m.y - 30}
+            width={180}
+            height={26}
+            rx={2}
+            fill={FILL}
+          />
           <text
             x={460}
             y={m.y - 12}
@@ -74,7 +100,14 @@ export function NoiseHandshake() {
       >
         two directional keys, both sides authenticated
       </text>
-      <text x={460} y={284} textAnchor="middle" fontFamily={MONO} fontSize={9.5} fill={MUTED}>
+      <text
+        x={460}
+        y={284}
+        textAnchor="middle"
+        fontFamily={MONO}
+        fontSize={9.5}
+        fill={MUTED}
+      >
         Noise_XX_25519_ChaChaPoly_SHA256
       </text>
     </svg>

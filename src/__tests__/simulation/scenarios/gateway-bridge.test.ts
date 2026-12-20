@@ -82,9 +82,8 @@ import { advanceFor, Scenario, waitForCoarse } from "../harness/scenario";
 
 jest.setTimeout(240_000);
 
-// bitchat's NOSTR_CARRIER. Counting these on the air is how a scenario knows a
-// gateway was actually asked to carry something, rather than inferring it from
-// a side effect.
+// Counting these on the air is how a scenario knows a gateway was actually
+// asked to carry something, rather than inferring it from a side effect.
 const NOSTR_CARRIER = 0x28;
 // Geohash channel message, the thing a gateway publishes on someone's behalf.
 const KIND_GEOHASH_MESSAGE = 20000;
@@ -106,7 +105,7 @@ const AIRHOP_ONLY_TYPES: ReadonlySet<number> = new Set([
 
 const CELL_CHANNEL = "#city";
 // The public Bluetooth room, which is what the bridge stitches across islands.
-const MESH_CHANNEL = "#bluetooth";
+const BRIDGE_CHANNEL = "#bluetooth";
 
 // A signed geohash-channel note, composed the way any client does: kind 20000
 // with a `g` tag naming its cell. Signed with a throwaway key, because what the
@@ -124,7 +123,6 @@ function signedGeohashNote(geohash: string, content: string): string {
   );
   return JSON.stringify(event);
 }
-const BRIDGE_CHANNEL = "#bluetooth";
 
 let scenario: Scenario | null = null;
 
@@ -403,7 +401,7 @@ test("N03 two gateways in one room do not each publish the same message", async 
 test("N04 a gateway that loses its connection mid-conversation degrades quietly", async () => {
   const s = (scenario = new Scenario({
     id: "N04",
-    title: "the carrier walks into a lift; the mesh must not care",
+    title: "the carrier walks into an elevator; the mesh must not care",
     seed: 703,
   }));
   const radio = new RadioFabric(s.world);
@@ -431,38 +429,39 @@ test("N04 a gateway that loses its connection mid-conversation degrades quietly"
   await cellsResolved(s, cast, CELL_CHANNEL);
   await waitForCoarse(s.world, () => stranded.seesGateway(), 60_000);
 
-  stranded.send(CELL_CHANNEL, "before the lift");
+  stranded.send(CELL_CHANNEL, "before the elevator");
   await settleIn(s, 30_000);
   const before = relay
     .eventsOfKind(KIND_GEOHASH_MESSAGE)
-    .filter((e) => e.content.includes("before the lift")).length;
+    .filter((e) => e.content.includes("before the elevator")).length;
   s.check("the first message got out", before >= 1, `${before} copies`);
 
   // The gateway loses its connection without telling anybody.
   relay.setOffline("gateway", true);
   await settleIn(s, 20_000);
 
-  stranded.send(CELL_CHANNEL, "during the lift");
+  stranded.send(CELL_CHANNEL, "in the elevator");
   await settleIn(s, 30_000);
 
   s.check(
     "the second message did not reach the relays, correctly",
     relay
       .eventsOfKind(KIND_GEOHASH_MESSAGE)
-      .filter((e) => e.content.includes("during the lift")).length === 0,
+      .filter((e) => e.content.includes("in the elevator")).length === 0,
     "no gateway had a connection to carry it",
   );
-  // Recovery, recorded rather than asserted.
+  // The republish after recovery is recorded rather than asserted.
   //
   // The two properties above are the ones that matter and they hold every run:
   // a message gets out while a carrier has signal, and stops going out the
   // moment none does: it is never published by a gateway that cannot reach a
   // relay. What is timing-dependent is how quickly the world returns to normal
-  // afterwards: the pool reconnects on its own backoff, the geohash
-  // subscription re-opens, and the local mesh copy depends on where the flood
-  // happened to be when the connection dropped. Asserting a deadline on that
-  // would make this scenario flaky depending on which test ran before it, which
-  // is exactly the kind of red that teaches nothing.
+  // afterward: the pool reconnects on its own backoff (checked below only
+  // against a generous budget), the geohash subscription re-opens, and the
+  // local mesh copy depends on where the flood happened to be when the
+  // connection dropped. Asserting a deadline on the republish would make this
+  // scenario flaky depending on which test ran before it, which is exactly the
+  // kind of red that teaches nothing.
   relay.setOffline("gateway", false);
   const reconnected = await waitForCoarse(
     s.world,
@@ -475,13 +474,13 @@ test("N04 a gateway that loses its connection mid-conversation degrades quietly"
     `${relay.connectionCount("gateway")} relay connections`,
   );
 
-  stranded.send(CELL_CHANNEL, "after the lift");
+  stranded.send(CELL_CHANNEL, "after the elevator");
   const leftAgain = await waitForCoarse(
     s.world,
     () =>
       relay
         .eventsOfKind(KIND_GEOHASH_MESSAGE)
-        .some((e) => e.content.includes("after the lift")),
+        .some((e) => e.content.includes("after the elevator")),
     120_000,
   );
   s.world.say(
@@ -499,7 +498,7 @@ test("N04 a gateway that loses its connection mid-conversation degrades quietly"
 test("N12 a deposit that lands just after the carrier drops is held, then published", async () => {
   const s = (scenario = new Scenario({
     id: "N12",
-    title: "the lift doors close with a message in flight",
+    title: "the elevator doors close with a message in flight",
     seed: 719,
   }));
   const radio = new RadioFabric(s.world);
@@ -1153,7 +1152,7 @@ test("N09 both features under a hostile network and a moving crowd", async () =>
   s.assert(true);
 });
 
-// Mixed room: bitchat carrying Airhop's gateway and bridge traffic
+// ---- Mixed room: bitchat carrying Airhop's gateway and bridge traffic ----
 
 test("N10 a bitchat phone relays gateway traffic it is not part of", async () => {
   const s = (scenario = new Scenario({
@@ -1309,14 +1308,14 @@ test("N11 a bitchat phone in a bridged room neither breaks nor is broken by it",
     30_000,
   );
   s.check("the island formed", met, `peers=${local.peers().length}`);
-  for (const d of airhops) d.joinChannel(MESH_CHANNEL);
+  for (const d of airhops) d.joinChannel(BRIDGE_CHANNEL);
 
   // A bitchat phone speaks into the shared room. It knows nothing about the
   // bridge, so this is an ordinary signed public message.
-  guest.sendPublicMessage(MESH_CHANNEL, "hello from bitchat");
+  guest.sendPublicMessage(BRIDGE_CHANNEL, "hello from bitchat");
   const heard = await waitForCoarse(
     s.world,
-    () => bridge.texts(MESH_CHANNEL).includes("hello from bitchat"),
+    () => bridge.texts(BRIDGE_CHANNEL).includes("hello from bitchat"),
     30_000,
   );
   s.check("the Airhop bridge rendered the bitchat message", heard);
@@ -1324,7 +1323,7 @@ test("N11 a bitchat phone in a bridged room neither breaks nor is broken by it",
   // And the reverse: Airhop's own room traffic still reaches it while the
   // bridge is running. A bridge that broke plain mesh delivery for a bitchat
   // neighbor would be worse than no bridge.
-  bridge.send(MESH_CHANNEL, "hello from airhop");
+  bridge.send(BRIDGE_CHANNEL, "hello from airhop");
   const echoed = await waitForCoarse(
     s.world,
     () => guest.seen.publicMessages.some((m) => m.text === "hello from airhop"),
@@ -1393,7 +1392,7 @@ test("N13 an Airhop gateway carries a bitchat phone's message to the internet", 
 
   // The gateway has to know who the bitchat phone is before it will act on a
   // deposit: the rate limit keys to an authenticated identity, so an unheard
-  // depositor is refused. That is bitchat's rule too.
+  // depositor is refused.
   const known = await waitForCoarse(
     s.world,
     () => gateway.peers().includes(phone.peerID),
@@ -1492,7 +1491,7 @@ test("N14 an Airhop gateway will not publish a deposit aimed at another cell", a
 
 test("N16 a phone with the gateway off spends no signature check on a deposit", async () => {
   // The Schnorr check is the expensive gate, so anyone in range could make a
-  // phone run it at will if it came first. bitchat runs it last.
+  // phone run it at will if it came first.
   const s = (scenario = new Scenario({
     id: "N16",
     title: "the cheap gateway gates run before the signature check",
@@ -1548,10 +1547,7 @@ test("N16 a phone with the gateway off spends no signature check on a deposit", 
   phone.depositWithGateway(neighbor.peerID, cell, carried);
   const published = await waitForCoarse(
     s.world,
-    () =>
-      relay
-        .eventsOfKind(KIND_GEOHASH_MESSAGE)
-        .some((e) => e.content === "carried by the neighbor"),
+    () => publishedText(relay, "carried by the neighbor"),
     30_000,
   );
   s.check("with the gateway on, the deposit was published", published);
@@ -1638,7 +1634,9 @@ test("N15 a bridge ignores deposits whose sender it cannot verify", async () => 
   s.check("the bridge is up and has heard mallory", bridgeUp);
 
   const published = (text: string): number =>
-    relay.eventsOfKind(20000).filter((e) => e.content.startsWith(text)).length;
+    relay
+      .eventsOfKind(KIND_GEOHASH_MESSAGE)
+      .filter((e) => e.content.startsWith(text)).length;
   for (let i = 0; i < 20; i++) {
     const forgedID = bytesToHex(
       Uint8Array.from({ length: 8 }, (_, j) => (i * 13 + j * 7 + 1) & 0xff),
@@ -1748,18 +1746,9 @@ test("N18 a lone phone's bridged room message reads as sent", async () => {
   lone.joinChannel(BRIDGE_CHANNEL);
   lone.joinChannel(CELL_CHANNEL);
   await cellsResolved(s, [lone], CELL_CHANNEL);
-  const bridge = (
-    lone.mesh as unknown as {
-      bridgeService: { advertisedBridgeGeohash: () => string | undefined };
-    }
-  ).bridgeService;
   s.check(
     "the phone is online with a rendezvous cell",
-    await waitForCoarse(
-      s.world,
-      () => bridge.advertisedBridgeGeohash() !== undefined,
-      90_000,
-    ),
+    await waitForCoarse(s.world, () => servedCell(lone) !== undefined, 90_000),
   );
 
   const sent = lone.sendChannelMessage(BRIDGE_CHANNEL, "anyone out there");
@@ -2065,8 +2054,7 @@ test("N22 a deposit made while the bridge's relays are down goes out when they r
   relay.setOffline("bridge", true);
   local.send(BRIDGE_CHANNEL, text);
   await advanceFor(s.world, 5_000);
-  const published = (): boolean =>
-    relay.eventsOfKind(20000).some((e) => e.content === text);
+  const published = (): boolean => publishedText(relay, text);
   s.check("nothing reached the relays during the outage", !published());
 
   relay.setOffline("bridge", false);

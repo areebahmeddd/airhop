@@ -15,7 +15,7 @@ import { revalidateTorRouting } from "./tor-routing";
 import { mintNetworkBlock, reconcile, reconcileIfDue } from "./wallet-service";
 
 // A Wi-Fi to cellular handoff reports several states inside a second; a change
-// counts once it has held this long, the same window bitchat uses.
+// counts once it has held this long.
 const SETTLE_MS = 2_500;
 
 interface Reading {

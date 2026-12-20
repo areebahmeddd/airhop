@@ -1,14 +1,16 @@
 // Noise_X_25519_ChaChaPoly_SHA256 one-way sealing.
 //
-// Used for courier envelopes: the sender seals a message to a known recipient
-// static key. The recipient can decrypt and verify the sender's identity.
+// Used for courier envelopes and for sealed internet DMs between Airhop phones:
+// the sender seals a message to a known recipient key, and the recipient can
+// decrypt it and verify the sender's identity.
 //
 // Single-message pattern: -> e, es, s, ss
 //
 // Wire format: [32 e_pub][48 enc_s+tag][payload_len+16 enc_payload+tag]
 //
 // Unlike XX, there is no response from the recipient. This means:
-// - No forward secrecy: compromise of the recipient's static key exposes mail.
+// - No forward secrecy: compromise of the recipient's key exposes mail, which
+//   is why both callers seal to a one-time prekey when they hold one.
 // - The sender's identity is authenticated inside the ciphertext.
 //
 // The prologue is mixed into the transcript before the recipient's static key,
@@ -23,6 +25,8 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { concatBytes } from "@noble/hashes/utils.js";
 import { makeNonce, noiseHkdf } from "./noise-primitives";
 
+// 31 bytes. Noise zero-pads a name no longer than the hash rather than hashing
+// it, which initSymState does by copying it into a zeroed 32-byte h.
 const PROTOCOL_NAME_BYTES = new TextEncoder().encode(
   "Noise_X_25519_ChaChaPoly_SHA256",
 );

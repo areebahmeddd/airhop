@@ -33,7 +33,14 @@ export function RouterLadder() {
     >
       <Arrow id="rl-arrow" />
       <Box x={16} y={116} w={130} h={56} label="You tap send" strong />
-      <line x1={148} y1={144} x2={196} y2={144} stroke={LINE} markerEnd="url(#rl-arrow)" />
+      <line
+        x1={148}
+        y1={144}
+        x2={196}
+        y2={144}
+        stroke={LINE}
+        markerEnd="url(#rl-arrow)"
+      />
       {rungs.map((r, i) => {
         const y = 26 + i * 88;
         return (
@@ -60,10 +67,22 @@ export function RouterLadder() {
               {r.n}
             </text>
             <Box x={284} y={y} w={244} h={64} label={r.label} sub={r.note} />
-            <text x={552} y={y + 28} fontFamily={MONO} fontSize={10.5} fill={MUTED}>
+            <text
+              x={552}
+              y={y + 28}
+              fontFamily={MONO}
+              fontSize={10.5}
+              fill={MUTED}
+            >
               {r.cond}
             </text>
-            <text x={552} y={y + 47} fontFamily={MONO} fontSize={10.5} fill={INK}>
+            <text
+              x={552}
+              y={y + 47}
+              fontFamily={MONO}
+              fontSize={10.5}
+              fill={INK}
+            >
               {r.res}
             </text>
             {i < 2 && (
@@ -80,11 +99,12 @@ export function RouterLadder() {
         );
       })}
       <text x={16} y={306} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        Bluetooth is the path that always exists. The link registry takes Wi-Fi Aware or LAN instead
-        when one reaches the peer, and all three
+        Bluetooth is the path that always exists. The link registry takes Wi-Fi
+        Aware or LAN instead when one reaches the peer, and all three
       </text>
       <text x={16} y={322} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        carry the same Noise session, so the router never has to know which radio it got.
+        carry the same Noise session, so the router never has to know which
+        radio it got.
       </text>
     </svg>
   );

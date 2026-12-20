@@ -77,13 +77,19 @@ function AuditNotice() {
   const nodes = useMemo(
     () => ({
       headline: (
-        <strong className="text-ink font-semibold">{T("home.explore.audit.headline")}</strong>
+        <strong className="font-semibold text-ink">
+          {T("home.explore.audit.headline")}
+        </strong>
       ),
       review: (
-        <TextLink href={REPO_LINKS.securityReview}>{T("home.explore.audit.link.review")}</TextLink>
+        <TextLink href={REPO_LINKS.securityReview}>
+          {T("home.explore.audit.link.review")}
+        </TextLink>
       ),
       version: (
-        <TextLink href={`${REPO_LINKS.roadmapDoc}#v150-security-hardening`}>v1.5.0</TextLink>
+        <TextLink href={`${REPO_LINKS.roadmapDoc}#v150-security-hardening`}>
+          v1.5.0
+        </TextLink>
       ),
     }),
     [T],
@@ -110,14 +116,14 @@ export default function Explore() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="group border-line bg-card hover:border-line-strong relative mx-auto mt-10 max-w-6xl overflow-hidden rounded-2xl border p-6 transition-colors duration-200 sm:p-8"
+          className="group relative mx-auto mt-10 max-w-6xl overflow-hidden rounded-2xl border border-line bg-card p-6 transition-colors duration-200 hover:border-line-strong sm:p-8"
         >
           <CardTexture Icon={ShieldAlert} />
 
           <div className="relative mb-4 flex justify-center">
             <Chip as="h3" label={T("home.explore.audit.chip")} />
           </div>
-          <p className="text-secondary relative mx-auto max-w-3xl text-center text-sm leading-relaxed">
+          <p className="relative mx-auto max-w-3xl text-center text-sm leading-relaxed text-secondary">
             <AuditNotice />
           </p>
         </motion.div>
@@ -130,14 +136,16 @@ export default function Explore() {
                 <CardTexture Icon={item.Icon} corner="bottom" />
 
                 <span className="relative min-w-0">
-                  <span className="text-ink block text-sm font-medium">{T(item.titleKey)}</span>
-                  <span className="text-secondary mt-1.5 block text-[13px] leading-snug">
+                  <span className="block text-sm font-medium text-ink">
+                    {T(item.titleKey)}
+                  </span>
+                  <span className="mt-1.5 block text-[13px] leading-snug text-secondary">
                     {T(item.descKey)}
                   </span>
                 </span>
                 <Arrow
                   size={14}
-                  className={`text-secondary group-hover:text-ink relative mt-0.5 shrink-0 transition-all duration-150 group-hover:translate-x-0.5 ${item.internal ? "rtl:group-hover:-translate-x-0.5" : "group-hover:-translate-y-0.5"}`}
+                  className={`relative mt-0.5 shrink-0 text-secondary transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-ink ${item.internal ? "rtl:group-hover:-translate-x-0.5" : "group-hover:-translate-y-0.5"}`}
                   aria-hidden="true"
                 />
               </>

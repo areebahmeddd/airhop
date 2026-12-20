@@ -67,11 +67,11 @@ jobs:
       - name: Run type check
         run: npm run typecheck
 
-      - name: Check formatting
-        run: npm run format:check
-
       - name: Run linter
         run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
 
   test:
     name: Unit Tests

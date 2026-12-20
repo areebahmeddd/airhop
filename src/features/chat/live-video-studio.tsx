@@ -1,11 +1,10 @@
 // Going live: a full-screen camera that previews exactly the 3:4 frame
 // viewers get, then streams it to the chat it was opened from.
 //
-// Before going live the quality, the camera and the microphone can all be
-// changed; once live only the camera can, since START has told viewers what
-// the stream carries. Over Bluetooth only Low is offered: Medium and High need
-// more packets a second than a Bluetooth link carries, and settle below Low's
-// picture there, so they stay in view, disabled, with the reason. End, close
+// The route picks the quality (liveVideoQualityFor): once as the camera opens,
+// and again at Go live, since peers come and go while the preview runs. Before
+// going live the camera and the microphone can be changed; once live only the
+// camera can, since START has told viewers what the stream carries. End, close
 // and system back ask first (End, Discard or Keep streaming). Every other way
 // out (the app going to the background, the camera being taken, the thread
 // going away) ends the stream with END and hands its recording back to the
@@ -18,10 +17,7 @@
 
 import type { CameraFacing } from "@bridge/NativeAirhopVideo";
 import { AirhopCameraPreview } from "@bridge/NativeAirhopVideoViews";
-import {
-  LIVE_VIDEO_QUALITIES,
-  type LiveVideoQualityName,
-} from "@core/mesh/video/live-video-quality";
+import { liveVideoQualityFor } from "@core/mesh/video/live-video-quality";
 import { t, useT, type TranslationKey } from "@i18n";
 import { acknowledged } from "@platform/haptics";
 import {
@@ -46,7 +42,6 @@ import {
   MIN_TOUCH,
   PRESSED_OPACITY,
   Radius,
-  Shadow,
   Spacing,
   useThemeColors,
 } from "@ui/theme";
@@ -71,18 +66,6 @@ import LiveBadge from "./live-badge";
 import RingAlertSheet from "./ring-alert-sheet";
 
 type Phase = "preview" | "starting" | "live" | "ending";
-
-const QUALITIES: { name: LiveVideoQualityName; labelKey: TranslationKey }[] = [
-  { name: "low", labelKey: "chat.live_video.quality_low" },
-  { name: "medium", labelKey: "chat.live_video.quality_medium" },
-  { name: "high", labelKey: "chat.live_video.quality_high" },
-];
-
-const QUALITY_HINT: Record<LiveVideoQualityName, TranslationKey> = {
-  low: "chat.live_video.quality_low_hint",
-  medium: "chat.live_video.quality_medium_hint",
-  high: "chat.live_video.quality_high_hint",
-};
 
 const CONTROL_SIZE = MIN_TOUCH;
 // How often the timer and the signal meter refresh while live.
@@ -128,17 +111,21 @@ export default function LiveVideoStudio({
   const styles = useMemo(() => createStyles(Colors), [Colors]);
 
   const [phase, setPhase] = useState<Phase>("preview");
-  const [quality, setQuality] = useState<LiveVideoQualityName>("low");
-  // Read when the camera reopens for a new quality; a flip goes to the open
-  // camera directly. Nothing renders from it, so it is a ref, not state.
+  // The route's preset as the studio opens. Every preset is 3:4, so the frame
+  // keeps its shape when Go live reopens the camera at another.
+  const [initialQuality] = useState(() =>
+    liveVideoQualityFor(
+      getMeshService()?.liveVideoOverBluetooth(channel) === true,
+    ),
+  );
+  const cameraQualityRef = useRef(initialQuality);
+  // Read when the camera reopens. A flip goes to the open camera directly.
   const facingRef = useRef<CameraFacing>("front");
   const [micOn, setMicOn] = useState(micAllowed);
   const [cameraReady, setCameraReady] = useState(false);
   const [confirmingEnd, setConfirmingEnd] = useState(false);
   const [stats, setStats] = useState<LiveVideoSendStats | null>(null);
   const [canGoLive, setCanGoLive] = useState(false);
-  // Whether the stream would leave over Bluetooth, which only Low fits.
-  const [overBluetooth, setOverBluetooth] = useState(false);
   // Whether the stream carries sound: the mic switch, unless no microphone
   // opened.
   const [liveWithSound, setLiveWithSound] = useState(true);
@@ -159,16 +146,9 @@ export default function LiveVideoStudio({
     callbacks.current = { onClose, onFinished, onToast };
   });
 
-  // The camera follows the quality, so the preview always shows the frame the
-  // stream will have.
   useEffect(() => {
-    if (phaseRef.current !== "preview") return;
     let canceled = false;
-    setCameraReady(false);
-    LiveVideoSendSession.openCamera(
-      LIVE_VIDEO_QUALITIES[quality],
-      facingRef.current,
-    )
+    LiveVideoSendSession.openCamera(initialQuality, facingRef.current)
       .then(() => {
         if (!canceled) setCameraReady(true);
       })
@@ -180,7 +160,7 @@ export default function LiveVideoStudio({
     return () => {
       canceled = true;
     };
-  }, [quality]);
+  }, [initialQuality]);
 
   // Whether anyone can watch: re-asked throughout, since peers walk into and
   // out of range with the camera open, and a stream sent to nobody should say
@@ -191,7 +171,6 @@ export default function LiveVideoStudio({
       // A DM peer who walks into range with no session yet gets one opened.
       mesh?.prepareLiveVideo(channel);
       setCanGoLive(mesh?.canSendLiveVideo(channel) === true);
-      setOverBluetooth(mesh?.liveVideoOverBluetooth(channel) === true);
     };
     check();
     const timer = setInterval(check, 2_000);
@@ -222,21 +201,37 @@ export default function LiveVideoStudio({
     const mesh = getMeshService();
     if (mesh === null || phaseRef.current !== "preview") return;
     setPhaseBoth("starting");
-    const session = await mesh.startLiveVideo(
-      channel,
-      LIVE_VIDEO_QUALITIES[quality],
-      micOn,
-      () => {
-        // Said by the thread once the studio has closed: shown now, it would
-        // fade under this modal while END drains.
-        void end(false).then(() =>
-          callbacks.current.onToast(t("chat.live_video.camera_lost")),
-        );
-      },
-    );
+    const preset = liveVideoQualityFor(mesh.liveVideoOverBluetooth(channel));
+    if (preset !== cameraQualityRef.current) {
+      setCameraReady(false);
+      const opened = await LiveVideoSendSession.openCamera(
+        preset,
+        facingRef.current,
+      ).then(
+        () => true,
+        () => false,
+      );
+      // Widened: the check at the top narrowed the ref to "preview", and
+      // narrowing does not see the await.
+      if ((phaseRef.current as Phase) !== "starting") return;
+      if (!opened) {
+        setPhaseBoth("preview");
+        callbacks.current.onToast(t("common.camera_failed"));
+        callbacks.current.onClose();
+        return;
+      }
+      cameraQualityRef.current = preset;
+      setCameraReady(true);
+    }
+    const session = await mesh.startLiveVideo(channel, preset, micOn, () => {
+      // Said by the thread once the studio has closed: shown now, it would
+      // fade under this modal while END drains.
+      void end(false).then(() =>
+        callbacks.current.onToast(t("chat.live_video.camera_lost")),
+      );
+    });
     // Ended while starting (the camera lost, the studio closing) by a caller
-    // that has already stopped the stream. Widened: the check at the top
-    // narrowed the ref to "preview", and narrowing does not see the await.
+    // that has already stopped the stream.
     if ((phaseRef.current as Phase) !== "starting") return;
     if (session === null) {
       setPhaseBoth("preview");
@@ -252,7 +247,7 @@ export default function LiveVideoStudio({
     // Sent to the background while starting, which the AppState listener
     // below only acts on once live.
     if (AppState.currentState === "background") void end(false);
-  }, [channel, quality, micOn, end, setPhaseBoth]);
+  }, [channel, micOn, end, setPhaseBoth]);
 
   const endRef = useRef(end);
   useEffect(() => {
@@ -345,21 +340,10 @@ export default function LiveVideoStudio({
     setMicOn((on) => !on);
   }, [micAllowed]);
 
-  // A preset chosen on Wi-Fi that is out of reach once the only way out is
-  // Bluetooth goes back to Low rather than going live at a quality the link
-  // cannot carry. The disabled tabs and the note under them say why, so a
-  // toast would only repeat them.
-  useEffect(() => {
-    if (!overBluetooth || quality === "low") return;
-    if (phaseRef.current !== "preview") return;
-    setQuality("low");
-  }, [overBluetooth, quality]);
-
   const live = phase === "live";
   const ending = phase === "ending";
   const busy = phase === "starting" || ending;
   useAnnounce(ending ? T("chat.live_video.ending") : null);
-  const preset = LIVE_VIDEO_QUALITIES[quality];
   const signal = signalOf(stats);
   const audience =
     audienceName === null
@@ -430,7 +414,7 @@ export default function LiveVideoStudio({
           <View
             style={[
               styles.frame,
-              { aspectRatio: preset.width / preset.height },
+              { aspectRatio: initialQuality.width / initialQuality.height },
               live && styles.frameLive,
             ]}
           >
@@ -501,89 +485,42 @@ export default function LiveVideoStudio({
               disabled={busy}
             />
           ) : (
-            <>
-              <View style={styles.tabs} accessibilityRole="radiogroup">
-                {QUALITIES.map(({ name, labelKey }) => {
-                  const needsWifi = overBluetooth && name !== "low";
-                  return (
-                    <Pressable
-                      key={name}
-                      style={({ pressed }) => [
-                        styles.tab,
-                        quality === name && styles.tabActive,
-                        needsWifi && styles.disabled,
-                        !needsWifi && pressed && styles.dimmed,
-                      ]}
-                      onPress={() => setQuality(name)}
-                      disabled={needsWifi}
-                      accessibilityRole="radio"
-                      accessibilityState={{
-                        checked: quality === name,
-                        disabled: needsWifi,
-                      }}
-                      accessibilityHint={
-                        needsWifi
-                          ? T("chat.live_video.quality_needs_wifi")
-                          : undefined
-                      }
-                    >
-                      <Text
-                        style={[
-                          styles.tabText,
-                          quality === name && styles.tabTextActive,
-                        ]}
-                      >
-                        {T(labelKey)}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-              <View style={styles.hints}>
-                <Text style={styles.hint}>{T(QUALITY_HINT[quality])}</Text>
-                {overBluetooth && (
-                  <Text style={styles.hint}>
-                    {T("chat.live_video.quality_bluetooth_note")}
-                  </Text>
-                )}
-              </View>
-              <View style={styles.actions}>
-                <Pressable
-                  onPress={toggleMic}
-                  style={({ pressed }) => [
-                    styles.round,
-                    !micOn && styles.roundOff,
-                    !micAllowed && styles.disabled,
-                    pressed && styles.roundPressed,
-                  ]}
-                  accessibilityRole="switch"
-                  accessibilityState={{ checked: micOn }}
-                  accessibilityLabel={T("chat.live_video.mic")}
-                  accessibilityHint={
-                    micAllowed
-                      ? undefined
-                      : T("permission.blocked_body", {
-                          purpose: T("chat.perm.live_video_purpose"),
-                        })
-                  }
-                >
-                  <Feather
-                    name={micOn ? "mic" : "mic-off"}
-                    size={18}
-                    color={micOn ? Colors.textPrimary : Colors.textMuted}
-                  />
-                </Pressable>
-                <PrimaryButton
-                  style={styles.goLive}
-                  label={T("chat.live_video.go_live")}
-                  onPress={() => void goLive()}
-                  disabled={!canGoLive || !cameraReady}
-                  accessibilityHint={
-                    canGoLive ? undefined : T("chat.live_video.nobody")
-                  }
+            <View style={styles.actions}>
+              <Pressable
+                onPress={toggleMic}
+                style={({ pressed }) => [
+                  styles.round,
+                  !micOn && styles.roundOff,
+                  !micAllowed && styles.disabled,
+                  pressed && styles.roundPressed,
+                ]}
+                accessibilityRole="switch"
+                accessibilityState={{ checked: micOn }}
+                accessibilityLabel={T("chat.live_video.mic")}
+                accessibilityHint={
+                  micAllowed
+                    ? undefined
+                    : T("permission.blocked_body", {
+                        purpose: T("chat.perm.live_video_purpose"),
+                      })
+                }
+              >
+                <Feather
+                  name={micOn ? "mic" : "mic-off"}
+                  size={18}
+                  color={micOn ? Colors.textPrimary : Colors.textMuted}
                 />
-              </View>
-            </>
+              </Pressable>
+              <PrimaryButton
+                style={styles.goLive}
+                label={T("chat.live_video.go_live")}
+                onPress={() => void goLive()}
+                disabled={!canGoLive || !cameraReady}
+                accessibilityHint={
+                  canGoLive ? undefined : T("chat.live_video.nobody")
+                }
+              />
+            </View>
           )}
         </View>
       </SafeAreaView>
@@ -675,46 +612,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       paddingBottom: Spacing.base,
       paddingTop: Spacing.md,
       gap: Spacing.md,
-    },
-    tabs: {
-      flexDirection: "row",
-      backgroundColor: Colors.surfaceRaised,
-      borderRadius: Radius.full,
-      padding: Spacing["2xs"],
-    },
-    tab: {
-      flex: 1,
-      minHeight: MIN_TOUCH,
-      alignItems: "center",
-      justifyContent: "center",
-      borderRadius: Radius.full,
-      // Transparent when inactive, so selecting changes the border's color
-      // and never the control's geometry.
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: "transparent",
-    },
-    // In dark `surface` sits darker than the track and the shadow vanishes,
-    // so the hairline carries the thumb, as in the app's other segments.
-    tabActive: {
-      backgroundColor: Colors.surface,
-      borderColor: Colors.border,
-      ...Shadow.low,
-    },
-    tabText: {
-      fontSize: FontSize.sm,
-      fontWeight: FontWeight.medium,
-      color: Colors.textSecondary,
-    },
-    tabTextActive: { color: Colors.textPrimary },
-    // The quality's hint and, over Bluetooth, why two are off: one note, so
-    // closer together than the footer's rows.
-    hints: {
-      gap: Spacing.xs,
-    },
-    hint: {
-      fontSize: FontSize.sm,
-      color: Colors.textMuted,
-      textAlign: "center",
     },
     actions: {
       flexDirection: "row",

@@ -1,13 +1,12 @@
 // A brief confirmation pill: "Saved to your photos", and anything else where
 // the user did something small and deserves to see that it worked.
 //
-// Fills the gap between the app's two other feedback surfaces, neither of
-// which fits.
-// An alert dialog demands a tap for news nobody needs to acknowledge; the muted
-// status strip above the compose bar is quiet enough to miss, and it is behind
-// a full-screen photo when the action was taken from there. So: same pill the
-// Undo Send window uses (surface fill, hairline border, fully rounded), floated
-// over whatever it is confirming, gone on its own.
+// Neither of the app's other feedback surfaces fits: an alert demands a tap for
+// news nobody needs to acknowledge, and the muted status strip above the
+// compose bar is easy to miss, and hidden when the action came from a
+// full-screen photo. So this is the Undo Send pill's shape (surface fill,
+// hairline border, fully rounded), floated over whatever it confirms and gone
+// on its own.
 //
 // Positioned absolutely inside its parent rather than mounted globally, because
 // the one place it is needed most is inside a Modal, and a globally mounted

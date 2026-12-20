@@ -1,4 +1,4 @@
-// Raw-DEFLATE payload compression, at parity with bitchat's.
+// Raw-DEFLATE payload compression, at parity with reference zlib.
 import { deflateRaw } from "pako";
 import {
   compress,
@@ -9,7 +9,7 @@ import {
 } from "../packet-compression";
 
 describe("packet-compression", () => {
-  it("threshold matches bitchat (100 bytes)", () => {
+  it("threshold is 100 bytes", () => {
     expect(COMPRESSION_THRESHOLD).toBe(100);
   });
 
@@ -68,7 +68,7 @@ describe("packet-compression", () => {
   // @types/node). Regenerate with:
   //   node -e "const z=require('zlib');console.log(z.deflateRawSync(Buffer.from(INPUT),{level:6}).toString('hex'))"
   // Vectors below were produced with zlib 1.3.1.
-  describe("bitchat wire parity (reference zlib vectors)", () => {
+  describe("wire parity (reference zlib vectors)", () => {
     const fromHex = (hex: string): Uint8Array =>
       new Uint8Array(
         (hex.match(/../g) ?? []).map((byte) => parseInt(byte, 16)),
@@ -149,9 +149,6 @@ describe("packet-compression", () => {
 // it as a claim and caps the output at it while inflating. Without that cap a
 // packet declaring 100 bytes can carry a stream that expands to a gigabyte, and
 // any unauthenticated peer in radio range can crash the app with one.
-//
-// bitchat bounds the output the same way: it inflates into a buffer allocated
-// at exactly originalSize.
 describe("decompress bounds a lying size claim", () => {
   // Highly compressible, so a small stream expands a long way. 4 MiB of zeros
   // deflates to a few KB and is enough to show the cap working without making

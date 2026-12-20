@@ -4,7 +4,7 @@
 // a BOARD_POST (0x23) and, on a location channel, is also bridged to Nostr as a
 // kind-1 note so people who are online but out of Bluetooth range see it.
 //
-// Two scopes, mirroring bitchat:
+// Two scopes:
 //   Geo   this location cell (geo board posts + Nostr location notes)
 //   Mesh  the Bluetooth-local board (geohash "", BLE-only)
 //
@@ -67,10 +67,9 @@ const HOUR_MS = 60 * 60 * 1000;
 // for a week.
 const DEFAULT_LIFETIME_MS = 24 * HOUR_MS;
 
-// bitchat's lifetimes, so both apps offer one vocabulary. A null lifetime
-// is the permanent (∞) option, offered only in a location cell: it is a
-// standalone Nostr note with no expiry, while a board post lives at most the
-// wire's 7 days.
+// A null lifetime is the permanent (∞) option, offered only in a location cell:
+// it is a standalone Nostr note with no expiry, while a board post lives at
+// most the wire's 7 days.
 const EXPIRY_OPTIONS: {
   labelKey: TranslationKey | null;
   lifetimeMs: number | null;
@@ -230,9 +229,9 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
 
   function handlePost() {
     if (!canPost) return;
-    // Permanent (∞) is a Nostr-only note in a location cell, as bitchat's is:
-    // no mesh board post and no NIP-40 expiry. It needs a relay, so the draft
-    // clears only once it is published.
+    // Permanent (∞) is a Nostr-only note in a location cell: no mesh board post
+    // and no NIP-40 expiry. It needs a relay, so the draft clears only once it
+    // is published.
     if (
       scope === "here" &&
       effectiveLifetimeMs === null &&

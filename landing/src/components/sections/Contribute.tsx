@@ -38,14 +38,14 @@ export default function Contribute() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="group border-line bg-card hover:border-line-strong relative flex flex-col gap-3 overflow-hidden rounded-2xl border p-6 transition-colors duration-200 sm:p-8"
+            className="group relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-line bg-card p-6 transition-colors duration-200 hover:border-line-strong sm:p-8"
           >
             <CardTexture Icon={GitPullRequest} />
 
             <div className="relative">
               <Chip as="h3" label={T("home.contribute.contribute.chip")} />
             </div>
-            <p className="text-secondary relative flex-1 text-sm leading-relaxed">
+            <p className="relative flex-1 text-sm leading-relaxed text-secondary">
               {T("home.contribute.contribute.body")}
             </p>
             <a
@@ -55,7 +55,11 @@ export default function Contribute() {
               className={`${BUTTON_QUIET} relative w-fit`}
             >
               {T("home.contribute.contribute.cta")}
-              <ArrowUpRight size={14} aria-hidden="true" className={BUTTON_ARROW} />
+              <ArrowUpRight
+                size={14}
+                aria-hidden="true"
+                className={BUTTON_ARROW}
+              />
             </a>
           </motion.div>
 
@@ -64,14 +68,14 @@ export default function Contribute() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.2, delay: 0.05, ease: "easeOut" }}
-            className="group border-line bg-card hover:border-line-strong relative flex flex-col gap-3 overflow-hidden rounded-2xl border p-6 transition-colors duration-200 sm:p-8"
+            className="group relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-line bg-card p-6 transition-colors duration-200 hover:border-line-strong sm:p-8"
           >
             <CardTexture Icon={Heart} />
 
             <div className="relative">
               <Chip as="h3" label={T("home.contribute.sponsor.chip")} />
             </div>
-            <p className="text-secondary relative flex-1 text-sm leading-relaxed">
+            <p className="relative flex-1 text-sm leading-relaxed text-secondary">
               {T("home.contribute.sponsor.body")}
             </p>
             <div className="relative flex flex-wrap gap-3">
@@ -82,7 +86,11 @@ export default function Contribute() {
                 className={BUTTON_PRIMARY}
               >
                 {T("home.contribute.sponsor.donate")}
-                <ArrowUpRight size={14} aria-hidden="true" className={BUTTON_ARROW} />
+                <ArrowUpRight
+                  size={14}
+                  aria-hidden="true"
+                  className={BUTTON_ARROW}
+                />
               </a>
               <a
                 href={SPONSOR_URL}
@@ -91,7 +99,11 @@ export default function Contribute() {
                 className={BUTTON_QUIET}
               >
                 {T("home.contribute.sponsor.github")}
-                <ArrowUpRight size={14} aria-hidden="true" className={BUTTON_ARROW} />
+                <ArrowUpRight
+                  size={14}
+                  aria-hidden="true"
+                  className={BUTTON_ARROW}
+                />
               </a>
             </div>
           </motion.div>

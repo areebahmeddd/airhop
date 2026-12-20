@@ -63,18 +63,17 @@ const BURST_KIND_MASK = 0x7f;
 
 // Largest AAC frame one DATA entry may carry: the 13-bit ADTS frame length
 // (8,191) minus its 7-byte header, so every accepted frame can be written into
-// the finalized voice note without the length field wrapping. bitchat
-// refuses a longer frame on decode, and so does this side.
+// the finalized voice note without the length field wrapping. A longer frame
+// is refused on decode.
 export const MAX_FRAME_BYTES = 0x1fff - 7;
 
-// Maximum encoded bytes per DATA packet payload (content budget per packet).
-// bitchat's budget too.
+// Largest burst packet payload, header included.
 const PTT_MAX_BURST_BYTES = 210;
 
-// Maximum frames per DATA packet (guard against misconfiguration).
+// Most frames one DATA packet may carry. The decoder refuses more.
 const MAX_FRAMES_PER_PACKET = 8;
 
-// How long one hold may keep sending, bitchat's limit.
+// How long one hold may keep sending.
 //
 // Past this the session stays open but stops encoding: the gesture belongs to
 // the user, so releasing still ends the burst normally with an END packet and
@@ -121,9 +120,7 @@ const RETRACT_REPEAT_MS = [110, 330];
 // Below this the press was a tap on the mic rather than a hold, and both ends
 // should be left with nothing: the talker sees no bubble in their own thread,
 // so a listener must not be holding a third of a second of audio as a voice
-// note. That is why a short burst is RETRACTED and not ended, the same call
-// bitchat makes: below its own minimum it sends CANCELED and deletes the file
-// rather than delivering it.
+// note. That is why a short burst is RETRACTED and not ended.
 //
 // The threshold itself is ours, not bitchat's (theirs is 1 s). Airhop's
 // voice-note recorder uses this same floor, so a hold either becomes a message
@@ -212,8 +209,7 @@ export class VoiceCaptureSession {
   private readonly senderIDBytes: Uint8Array;
   private readonly groupID: Uint8Array | undefined;
   // Bytes in front of the frames in every DATA packet, which the 210-byte
-  // budget has to cover: 27 for a group burst, as bitchat's packetizer
-  // counts.
+  // budget has to cover: 27 for a group burst.
   private readonly headerSize: number;
 
   constructor(config: VoiceCaptureConfig, backend: AudioCaptureBackend) {
@@ -289,12 +285,11 @@ export class VoiceCaptureSession {
     // MIN_BURST_KEEP_MS: the tail is deliberately not flushed first, because
     // the point is that nothing survives this press on either side.
     //
-    // Measured in captured audio, not in how long the button was down. bitchat
-    // checks both because its frame counter can outlive the hold; ours cannot,
-    // since a frame exists only if the microphone produced it. So the frame
-    // count already covers the case the wall clock is there for (a long hold
-    // that captured nothing because the mic never opened), and covers it more
-    // honestly, without counting the time the mic took to open as speech.
+    // Measured in captured audio, not in how long the button was down. A frame
+    // exists only if the microphone produced it, so the frame count already
+    // covers the case a wall clock would (a long hold that captured nothing
+    // because the mic never opened), and covers it more honestly, without
+    // counting the time the mic took to open as speech.
     if (this.recordedDurationMs < MIN_BURST_KEEP_MS) {
       this.discard();
       this.retract();
@@ -305,8 +300,8 @@ export class VoiceCaptureSession {
 
     // The length of the audio, not of the press. They differ by however long
     // the microphone took to open, which is hundreds of milliseconds on a cold
-    // start and would otherwise be reported to the far side as speech. Same
-    // quantity bitchat sends (encoded frames x frame duration).
+    // start and would otherwise be reported to the far side as speech: encoded
+    // frames x frame duration.
     this.emit(
       encodeBurstEnd(
         this.burstID,
@@ -332,7 +327,7 @@ export class VoiceCaptureSession {
   }
 
   // The burst ID as lowercase hex, which is how both the receiver's session key
-  // and bitchat's `voice_<16 hex>` note name spell it.
+  // and the `voice_<16 hex>` note name spell it.
   get burstIDHex(): string {
     return bytesToHex(this.burstID);
   }
@@ -351,7 +346,7 @@ export class VoiceCaptureSession {
     // than emitted oversize. The encoder's ~130-byte frames never reach this;
     // it stops a misconfigured encoder from pushing every voice packet into
     // the fragment scheduler, which is the one thing the 210-byte budget
-    // exists to prevent. bitchat drops it the same way.
+    // exists to prevent.
     if (this.headerSize + frameCost > PTT_MAX_BURST_BYTES) return;
     // This frame is going into the burst, so the burst now exists. Announce it
     // before anything carrying audio can go out ahead of it.
@@ -394,8 +389,7 @@ export class VoiceCaptureSession {
   // the wire with no audio behind it, and both clients turn a bare START into a
   // live bubble. The far side then shows LIVE for the three seconds its idle
   // timeout takes to give up. Sending START with the audio means a burst that
-  // captured nothing is simply never mentioned. bitchat sends START with its
-  // first frames for the same reason.
+  // captured nothing is simply never mentioned.
   private sendStartIfNeeded(): void {
     if (this.startSent) return;
     this.startSent = true;
@@ -485,7 +479,7 @@ export class VoiceCaptureSession {
 }
 
 // ---- VoiceBurstPacket encode/decode ----
-// Matches bitchat's encoding exactly. Each encoder takes an optional 16-byte
+// Each encoder takes an optional 16-byte
 // group ID; without one the bytes are the one-to-one and public form,
 // unchanged.
 
@@ -653,7 +647,7 @@ export type BurstPacket =
     })
   | (BurstHeader & { kind: "canceled" });
 
-// Strict, as bitchat is: every control packet has an exact length, a trailing
+// Strict: every control packet has an exact length, a trailing
 // or missing byte refuses the packet, and so does any kind bit outside the four
 // the format defines.
 export function decodeBurstPacket(payload: Uint8Array): BurstPacket | null {
@@ -683,7 +677,7 @@ export function decodeBurstPacket(payload: Uint8Array): BurstPacket | null {
       return { ...header, kind: "start", codec };
     }
     case BurstFlags.DATA: {
-      // Strict, as bitchat's decoder is: an empty or oversized frame, a
+      // Strict: an empty or oversized frame, a
       // byte left over that cannot hold a length, or a frame past the
       // per-packet cap refuses the whole packet rather than playing whatever
       // parsed.

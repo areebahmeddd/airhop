@@ -131,11 +131,11 @@ const SKIP_FILES = [
   "src/data/world-geometry.ts",
   // The catalog itself.
   "src/i18n/",
-  // Diagnostics bundle for maintainers triaging bug reports, not user-facing text.
-  // Keep it in English so reports are consistent and comparable across locales.
+  // Diagnostics bundle for maintainers, kept in English so every report reads
+  // the same whatever the reporter's language.
   "src/services/diagnostics-export.ts",
-  // Protocol internals: strings here are thrown for stack traces, never shown to users.
-  // Raw error strings shown on the two screens come from the remote mint.
+  // Protocol internals: strings here are thrown for stack traces, never shown.
+  // The raw errors a wallet screen does show come from the mint, not from here.
   "src/core/",
   "src/bridge/",
 ];
@@ -170,6 +170,8 @@ const IGNORE = new Set([
   // Error class names, assigned to `this.name` so a stack trace reads well.
   "WalletError",
   "AttachmentTooLargeError",
+  // Thrown only to reach the catch beside it, which shows catalog copy.
+  "qr render failed",
   // The transmitted /slap payload, which bitchat matches as an English
   // substring. Extracting it stops the two apps understanding each other.
   "around a bit with a large trout",
@@ -274,8 +276,6 @@ function looksLikeCopy(value) {
   }
   // Native event names crossing the bridge: "AirhopBLE.linkConnected".
   if (/^[A-Z]\w*\.\w+$/.test(value)) return false;
-  // A bundled font family: "JetBrainsMono_400Regular".
-  if (/^[A-Za-z]+_\d+\w*$/.test(value)) return false;
   if (/^(https?|wss?|mailto|data|file):/.test(value)) return false;
   if (/^[0-9a-f]{8,}$/i.test(value)) return false;
   // Already extracted: a translation key.
@@ -295,8 +295,11 @@ function collect(file) {
   let inBlock = false;
   lines.forEach((line, index) => {
     const trimmed = line.trim();
-    const opens = /\{?\/\*/.test(line);
-    const closes = /\*\//.test(line);
+    // A line comment can neither open nor close a block: "sections/*" in one
+    // would otherwise hide everything down to the next "*/".
+    const lineComment = !inBlock && trimmed.startsWith("//");
+    const opens = !lineComment && /\{?\/\*/.test(line);
+    const closes = !lineComment && /\*\//.test(line);
     const wasInBlock = inBlock;
     if (opens && !closes) inBlock = true;
     else if (closes) inBlock = false;
@@ -530,7 +533,7 @@ if (frozen.length > 0) {
   console.error(
     `\n${String(frozen.length)} translation(s) evaluated at module load, which freeze in\n` +
       "the language the app started in. Move them to a key table the component\n" +
-      "translates on render (see CHANNEL_SCOPE in features/chat/channel-list.tsx):\n",
+      "translates on render (see CHANNEL_SCOPE in features/chat/default-channels.ts):\n",
   );
   for (const f of frozen) console.error(`  ${f}`);
   process.exit(1);

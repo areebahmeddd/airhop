@@ -1,9 +1,9 @@
 // The single filled CTA surface for a screen's primary action (onboarding,
-// confirmations). Near-black fill + inverse text, matching the same
-// iMessage-style inversion used for outgoing message bubbles. The outline
-// variant is the bordered pill of a second action beside it, as in the sheets,
-// and the danger variant is that pill for a destructive one: the red is in the
-// label, so the action does not outweigh the safe choice next to it.
+// confirmations): near-black fill and inverse text, the same inversion as an
+// outgoing message bubble. The outline variant is the bordered pill of a second
+// action beside it, as in the sheets, and the danger variant is that pill for a
+// destructive one: the red is in the label, so the action does not outweigh the
+// safe choice next to it.
 
 import {
   Feather,

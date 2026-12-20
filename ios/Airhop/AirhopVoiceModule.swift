@@ -5,9 +5,9 @@
 // sound. No protocol, no routing, no buffering policy: those live in
 // voice-capture.ts, flood-router.ts, and voice-player.ts respectively.
 //
-// Format is fixed by the wire protocol (VoiceBurstCodec.aacLC16kMono = 0x01,
-// shared with bitchat): AAC-LC, 16 kHz, mono, 16 kbps, 1024 samples per frame,
-// raw frames with no ADTS header. AVAudioConverter produces exactly that.
+// Format is fixed by the wire protocol (VoiceBurstCodec.aacLC16kMono = 0x01):
+// AAC-LC, 16 kHz, mono, 16 kbps, 1024 samples per frame, raw frames with no
+// ADTS header. AVAudioConverter produces exactly that.
 //
 // Threading contract: every exported method returns immediately. Capture runs
 // on the audio engine's own render thread and playback on an AVAudioPlayerNode,
@@ -48,7 +48,7 @@ private enum VoiceConst {
   // given up on. A route that connects and disconnects repeatedly (a car
   // stereo at the edge of range) would otherwise rebuild forever, and a
   // burst that has been interrupted eight times has nothing worth hearing
-  // left in it. Matches bitchat's maxEngineRestarts in PTTBurstPlayer.swift.
+  // left in it.
   static let maxPlaybackRestarts = 8
   // Rebuilds further apart than this are not a loop, so they reset the count.
   static let playbackRestartWindow: TimeInterval = 10
@@ -65,11 +65,8 @@ private enum VoiceEvent {
   static let playbackLevel = "AirhopVoice.playbackLevel"
 }
 
-/// Loudness of a buffer of float PCM, 0 (silence) to 1 (clipping).
-///
-/// Plain RMS, deliberately unshaped: speech sits low on a linear scale, so a
-/// meter drawn straight from this barely moves. The curve that makes it read
-/// well belongs in the UI, where it can be tuned without rebuilding the app.
+/// Loudness of a buffer of float PCM, 0 (silence) to 1 (clipping). Plain RMS,
+/// deliberately unshaped; NativeAirhopVoice.ts says why the curve is the UI's.
 private func rmsLevel(of buffer: AVAudioPCMBuffer) -> Double {
   guard let channel = buffer.floatChannelData?[0], buffer.frameLength > 0 else { return 0 }
   let count = Int(buffer.frameLength)
@@ -169,7 +166,7 @@ final class AirhopVoiceModule: RCTEventEmitter {
   // Recreated on every burst, never reused, for the same reason as
   // `captureEngine` above: an engine built against one audio session does not
   // survive that session being reconfigured, and Airhop reconfigures often.
-  // See beginPlayback.
+  // See startPlaybackEngine.
   private var playbackEngine = AVAudioEngine()
   private var playerNode = AVAudioPlayerNode()
   private var playbackConverter: AVAudioConverter?
@@ -760,8 +757,7 @@ final class AirhopVoiceModule: RCTEventEmitter {
   /// trails arrival by the jitter window, so the tail is still scheduled when
   /// END lands, and AVAudioPlayerNode.stop() discards it. JS waits on this
   /// before handing the audio session back, since that reconfigure would
-  /// rebuild the engine under the tail and lose it the same way. Matches
-  /// finishAfterDrain in bitchat's PTTBurstPlayer.swift.
+  /// rebuild the engine under the tail and lose it the same way.
   @objc func finishPlayback(
     _ resolve: @escaping RCTPromiseResolveBlock,
     rejecter reject: @escaping RCTPromiseRejectBlock

@@ -27,7 +27,7 @@ const fs = require("fs");
 // generated formats are excluded rather than trusted: they legitimately hold
 // arbitrary bytes, and flagging them would train people to ignore this check.
 const TEXT_FILE =
-  /\.(ts|tsx|js|jsx|mjs|cjs|json|md|ya?ml|kt|swift|java|h|m|mm|rb|sh|gradle|pro|xml|plist|strings|css|html)$/i;
+  /\.(ts|tsx|js|jsx|mjs|cjs|json|md|ya?ml|kt|swift|java|h|m|mm|rb|sh|gradle|pro|xml|plist|strings|stringsdict|css|html|rs|go|toml|txt)$/i;
 
 // Paths holding third-party or generated content this repository does not
 // author and must not rewrite.

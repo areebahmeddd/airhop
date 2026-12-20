@@ -47,7 +47,7 @@ What each feature is for, and when someone would reach for it.
 - Private channels. An invite-only room where the key rides inside the invite link, so anyone you send it to can read. No member cap. Put a QR on a flyer and a few hundred people join through the day.
 - Public channels. Open rooms anyone nearby can join. `#bluetooth` stays inside Bluetooth range.
 - Location channels. Rooms scoped to a cell, from a block to a region, bridged over the internet, so `#city` works when you are the only person on your street with the app. Open any cell by its geohash to follow a place you are not in.
-- Bulletin board. Signed notices that outlive a conversation, pinned to your mesh or your area for an hour to seven days, with an urgent flag. "Water station at the south entrance," left for whoever walks past an hour later.
+- Bulletin board. Signed notices that outlive a conversation, pinned to your mesh or your area for 1 to 7 days, with an urgent flag. "Water station at the south entrance," left for whoever walks past an hour later.
 - Ring. A doorbell for someone in range, for when a message may sit unseen. Their phone rings for 45 seconds or until they look, and only contacts they have allowed can do it. You have lost your friend in the crowd, so you ring them instead of typing "where are you" again.
 
 ### Sharing
@@ -72,7 +72,7 @@ What each feature is for, and when someone would reach for it.
 ### Networking
 
 - Bluetooth mesh. The part that works when nothing else does. No towers, no router, no bill.
-- Multi-hop routing. Messages relay through up to seven phones, so two people who cannot see each other still connect through the strangers between them.
+- Multi-hop routing. Messages relay through up to 7 phones, so two people who cannot see each other still connect through the strangers between them.
 - Wi-Fi Aware. Two Androids, or two iPhones, move large files over a direct Wi-Fi link, steadier than Bluetooth and leaving the radio free. It never crosses platforms.
 - Local network. On one shared Wi-Fi, an iPhone and an Android carry the whole mesh straight to each other. Off until you turn it on, since joining announces you to everyone else on the network.
 - Relay nodes. Airlink, Airhop's relay firmware, turns an ESP32 board into a node that speaks the same protocol as a phone, so a fixed node can hold a mesh open where nobody is standing.
@@ -81,7 +81,7 @@ What each feature is for, and when someone would reach for it.
 ### Internet
 
 - Nostr bridging. Picks up where Bluetooth range ends, without a server we own.
-- Photos and voice notes over the internet. One for someone out of range, or a voice note to a group, is encrypted on the phone and left on a public media server, as bitchat sends it. Only the people in the conversation get the key.
+- Photos and voice notes over the internet. One for someone out of range, or a voice note to a group, is encrypted on the phone and left on a public media server. Only the people in the conversation get the key.
 - Geo-relay discovery. Location channels pick relays near that place, so people in one city converge on the same ones.
 - Mesh bridge. Joins your local `#bluetooth` room to another crowd too far away to reach by radio.
 - Internet gateway. Off by default. Turn it on and your phone carries public location traffic for nearby people who have no connection of their own.
@@ -92,7 +92,7 @@ What each feature is for, and when someone would reach for it.
 - Cashu ecash. Send value device to device with no internet and no payment company. Settle a shared bill in a dead zone; the recipient redeems whenever they are back online.
 - Lightning. Top up and cash out through a mint you pick, whenever you have a connection.
 - Nutzaps. Pay a Nostr identity in ecash when you do have a connection, locked to their key so only they can spend it.
-- Wallet recovery. Off by default. Turn it on and twelve words rebuild your balance on a new phone.
+- Wallet recovery. Off by default. Turn it on and 12 words rebuild your balance on a new phone.
 
 ## What We Are Not Building
 
@@ -106,7 +106,7 @@ What each feature is for, and when someone would reach for it.
 ## What Success Looks Like
 
 - An Airhop node and a bitchat node find each other over Bluetooth and exchange messages with no configuration
-- A message crosses five hops of strangers' phones in a city with no internet
+- A message crosses 5 hops of strangers' phones in a city with no internet
 - An iPhone and an Android carry the mesh to each other over a shared Wi-Fi network, with the Bluetooth radio idle
 - Live voice stays intelligible across a three-device relay chain
 - 500 sats reach a contact with no connection on either phone, and redeem when one of them is back online

@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "Piè di pagina",
   "footer.tagline": "Comunicazione mesh privata",
-  "footer.credit": "© Fatto con {heart} da {author}",
   "footer.group.download": "Scarica",
   "footer.group.resources": "Risorse",
   "footer.group.social": "Social",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "Termini di servizio",
   "footer.link.privacy": "Informativa sulla privacy",
   "footer.link.license": "Licenza del progetto",
+  "footer.credit": "© Fatto con {heart} da {author}",
 
-  "settings.theme.group": "Tema colore",
-  "settings.theme.light": "Tema chiaro",
-  "settings.theme.dark": "Tema scuro",
   "settings.language.label": "Lingua",
   "settings.language.suggestion": "Vedi questa pagina in italiano",
   "settings.language.dismiss": "Chiudi",
+  "settings.theme.group": "Tema colore",
+  "settings.theme.light": "Tema chiaro",
+  "settings.theme.dark": "Tema scuro",
 
   "home.hero.release": "Ultima versione",
   "home.hero.title": "Messaggistica che funziona senza internet.",
@@ -49,12 +49,14 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "nessun account",
   "home.hero.body.no_tracking": "nessun tracciamento",
   "home.hero.download": "Scarica l'app",
-  "home.hero.badges": "Licenza MIT · Libero e open source · Compatibile con bitchat",
   "home.hero.group.mobile": "Mobile",
   "home.hero.group.other": "Altro",
   "home.hero.option.zapstore": "Firmato su Nostr",
   "home.hero.option.apk": "Download diretto",
   "home.hero.option.soon": "Presto disponibile",
+  "home.hero.option.relay": "Nodo relay",
+  "home.hero.badges":
+    "Licenza MIT · Libero e open source · Compatibile con bitchat",
 
   "home.about.eyebrow": "Cos'è Airhop",
   "home.about.title": "Quasi tutte le app dipendono da un server centrale.",
@@ -68,10 +70,11 @@ const strings: Strings = {
   "home.about.body.identity":
     "La tua identità è una coppia di chiavi {ed25519} generata sul tuo dispositivo e conservata in {ios_keychain} o {android_keystore}. Non ci sono account, né registrazioni, né nulla che tocchi un server: una volta eliminata l'app, non resta nulla che risalga a te.",
   "home.about.body.crypto":
-    "Ogni sessione usa il protocollo {noise} per un handshake autenticato. I messaggi diretti in tempo reale usano l'algoritmo {ratchet}: anche una chiave trapelata in seguito non permette di aprire i messaggi già inviati. La cancellazione d'emergenza distrugge tutte le chiavi e i messaggi in pochi secondi.",
+    "Ogni sessione usa il protocollo {noise} per un handshake autenticato. I messaggi diretti in tempo reale usano l'algoritmo {ratchet}: anche una chiave trapelata in seguito non permette di aprire i messaggi già inviati. La cancellazione d'emergenza distrugge tutte le chiavi e i messaggi in meno di un secondo.",
   "home.about.body.internet":
     "Quando tu e un contatto siete fuori dalla portata del Bluetooth, i relay {nostr} fanno da ponte via internet, con messaggi diretti incartati nel formato {nip17}, così la rete mesh si estende a tutto il mondo ogni volta che siete entrambi online. Il supporto {tor} è disponibile su iOS e Android, tramite {arti}, con bridge {obfs4}, {snowflake} e {webtunnel} per le reti che bloccano Tor.",
-  "home.about.optional.title": "Airhop ha funzioni opzionali che puoi attivare:",
+  "home.about.optional.title":
+    "Airhop ha funzioni opzionali che puoi attivare:",
   "home.about.optional.payments.label": "Pagamenti offline:",
   "home.about.optional.payments.body":
     "Invia e ricevi pagamenti sulla rete mesh usando il protocollo {cashu} {ecash}.",
@@ -121,7 +124,7 @@ const strings: Strings = {
     "La schermata del portafoglio dell'app Airhop, con un saldo in ecash che può essere inviato via Bluetooth.",
   "home.showcase.identity.title": "Identità",
   "home.showcase.identity.caption":
-    "Nessuna registrazione, nessun numero di telefono, nessuna email. Solo una chiave che non lascia mai questo telefono.",
+    "Nessuna registrazione, nessun numero di telefono, nessuna email. Solo una chiave che esiste soltanto sul tuo telefono.",
   "home.showcase.identity.alt":
     "La schermata del profilo dell'app Airhop, con un'identità generata sul dispositivo e senza account.",
 
@@ -160,60 +163,72 @@ const strings: Strings = {
   "home.features.messaging.summary":
     "Tutto quello che ha un'app di messaggistica, con zero infrastruttura dietro.",
   "home.features.messaging.dms.name": "Messaggi diretti privati",
-  "home.features.messaging.dms.line": "Cifrati end-to-end, con conferme di consegna e di lettura.",
-  "home.features.messaging.location.name": "Canali per luogo",
-  "home.features.messaging.location.line": "Stanze legate a un posto, da un isolato a una regione.",
+  "home.features.messaging.dms.line":
+    "Cifrati end-to-end, con conferme di consegna e di lettura.",
   "home.features.messaging.groups.name": "Canali e gruppi privati",
   "home.features.messaging.groups.line":
     "Link d'invito per una stanza, o un elenco firmato fino a 64 persone.",
+  "home.features.messaging.location.name": "Canali per luogo",
+  "home.features.messaging.location.line":
+    "Stanze legate a un posto, da un isolato a una regione.",
   "home.features.messaging.board.name": "Bacheca",
-  "home.features.messaging.board.line": "Avvisi affissi a un'area per un massimo di sette giorni.",
+  "home.features.messaging.board.line":
+    "Avvisi affissi a un'area per un massimo di sette giorni.",
+  "home.features.messaging.files.name": "Foto, video e file",
+  "home.features.messaging.files.line":
+    "Qualsiasi formato, fino a 1 MiB, senza bisogno di segnale.",
+  "home.features.messaging.notes.name": "Note vocali",
+  "home.features.messaging.notes.line":
+    "Audio registrato, più veloce che scrivere indicazioni.",
   "home.features.messaging.voice.name": "Voce e video dal vivo",
   "home.features.messaging.voice.line":
     "Tieni premuto il microfono per parlare, o vai in diretta con la fotocamera, con chiunque sia a portata.",
   "home.features.messaging.ring.name": "Squilla",
   "home.features.messaging.ring.line":
     "Fai squillare il telefono di un contatto vicino perché controlli i messaggi.",
-  "home.features.messaging.notes.name": "Note vocali",
-  "home.features.messaging.notes.line": "Audio registrato, più veloce che scrivere indicazioni.",
-  "home.features.messaging.files.name": "Foto, video e file",
-  "home.features.messaging.files.line":
-    "Qualsiasi formato, fino a 1 MiB, senza bisogno di segnale.",
   "home.features.messaging.forward.name": "Memorizza e inoltra",
   "home.features.messaging.forward.line":
     "Sigillato e trasportato da un telefono vicino finché non arriva a destinazione.",
 
   "home.features.identity.title": "Identità",
-  "home.features.identity.summary": "Niente da registrare, niente da sequestrare.",
+  "home.features.identity.summary":
+    "Niente da registrare, niente da sequestrare.",
   "home.features.identity.keys.name": "Identità a coppia di chiavi",
   "home.features.identity.keys.line":
     "Creata su questo telefono, conservata nel portachiavi del sistema.",
   "home.features.identity.names.name": "Nomi leggibili",
-  "home.features.identity.names.line": "Derivati dalla tua chiave, mai scelti né registrati.",
+  "home.features.identity.names.line":
+    "Derivati dalla tua chiave, mai scelti né registrati.",
   "home.features.identity.qr.name": "Contatti via QR",
-  "home.features.identity.qr.line": "Una scansione porta le loro chiavi, non solo il nome.",
+  "home.features.identity.qr.line":
+    "Una scansione porta le loro chiavi, non solo il nome.",
   "home.features.identity.forward.name": "Segretezza in avanti",
-  "home.features.identity.forward.line": "Una chiave trapelata non apre i messaggi passati.",
+  "home.features.identity.forward.line":
+    "Una chiave trapelata non apre i messaggi passati.",
   "home.features.identity.move.name": "Passaggio a un nuovo telefono",
   "home.features.identity.move.line":
     "Chat e portafoglio si spostano, poi il vecchio telefono si cancella.",
   "home.features.identity.panic.name": "Cancellazione d'emergenza",
-  "home.features.identity.panic.line": "Ogni chiave e ogni messaggio distrutti in pochi secondi.",
+  "home.features.identity.panic.line":
+    "Ogni chiave e ogni messaggio distrutti in meno di un secondo.",
 
   "home.features.networking.title": "Rete",
   "home.features.networking.summary": "I telefoni sono la rete.",
   "home.features.networking.mesh.name": "Rete mesh Bluetooth",
   "home.features.networking.mesh.line":
     "Senza internet, senza router, su telefoni che la gente ha già.",
-  "home.features.networking.lan.name": "Rete locale",
-  "home.features.networking.lan.line": "Wi-Fi condiviso o hotspot, iPhone e Android insieme.",
   "home.features.networking.hops.name": "Inoltro multi-hop",
-  "home.features.networking.hops.line": "Ogni telefono passa i messaggi, fino a sette salti.",
+  "home.features.networking.hops.line":
+    "Ogni telefono passa i messaggi, fino a sette salti.",
+  "home.features.networking.wifi.name": "Corsia veloce Wi-Fi",
+  "home.features.networking.wifi.line":
+    "Trasferimenti più rapidi tra due Android o due iPhone.",
+  "home.features.networking.lan.name": "Rete locale",
+  "home.features.networking.lan.line":
+    "Wi-Fi condiviso o hotspot, iPhone e Android insieme.",
   "home.features.networking.bridge.name": "Ponte mesh",
   "home.features.networking.bridge.line":
     "Collega la tua chat pubblica a un gruppo fuori portata, tramite internet.",
-  "home.features.networking.wifi.name": "Corsia veloce Wi-Fi",
-  "home.features.networking.wifi.line": "Trasferimenti più rapidi tra due Android o due iPhone.",
   "home.features.networking.bitchat.name": "Compatibile con bitchat",
   "home.features.networking.bitchat.line":
     "Entrambe le app entrano nella stessa rete mesh senza configurazione.",
@@ -234,12 +249,14 @@ const strings: Strings = {
     "Instradato su entrambe le piattaforme, così i relay non vedono mai il tuo IP.",
 
   "home.features.optional.title": "Opzionale",
-  "home.features.optional.summary": "Disattivato di default. Attivo quando vuoi.",
+  "home.features.optional.summary":
+    "Disattivato di default. Attivo quando vuoi.",
   "home.features.optional.cashu.name": "Ecash Cashu",
   "home.features.optional.cashu.line":
     "Paga chi ti sta accanto senza che nessun telefono sia online.",
   "home.features.optional.lightning.name": "Lightning",
-  "home.features.optional.lightning.line": "Ricarica o preleva in bitcoin sulla rete Lightning.",
+  "home.features.optional.lightning.line":
+    "Ricarica o preleva in bitcoin sulla rete Lightning.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
     "Paga un contatto Nostr, bloccato sulla sua chiave in modo che solo lui possa spenderlo.",
@@ -259,7 +276,8 @@ const strings: Strings = {
   "home.compare.col.open_source": "Open source",
   "home.compare.mark.yes": "Sì",
   "home.compare.mark.no": "No",
-  "home.compare.mark.partial": "Parziale, i client sono open source, i server no",
+  "home.compare.mark.partial":
+    "Parziale, i client sono open source, i server no",
   "home.compare.mark.partial_hint": "I client sono open source, i server no",
   "home.compare.transport.servers": "Server centralizzati",
   "home.compare.transport.onion": "Onion routing (nodi di servizio)",
@@ -272,7 +290,8 @@ const strings: Strings = {
   "home.explore.sub":
     "Il codice, il protocollo e i piani sono pubblici. Anche i limiti. Verifica da solo prima di crederci sulla parola.",
   "home.explore.audit.chip": "Audit in attesa",
-  "home.explore.audit.headline": "Airhop non ha ancora ricevuto un audit di sicurezza esterno.",
+  "home.explore.audit.headline":
+    "Airhop non ha ancora ricevuto un audit di sicurezza esterno.",
   "home.explore.audit.body":
     "{headline} Tutto il codice viene riletto personalmente e passato attraverso un {review} prima della pubblicazione, e la libreria crittografica che usa è certificata da Cure53, ma questo non sostituisce un audit formale dell'app stessa. Ne è previsto uno per la {version}. Fino ad allora non affidarti all'app per usi sensibili.",
   "home.explore.audit.link.review": "agente di revisione della sicurezza",
@@ -289,7 +308,8 @@ const strings: Strings = {
   "home.explore.roadmap.desc":
     "Gli obiettivi di versione dalla v0.5.0 alla v2.0.0, incluso l'audit previsto.",
   "home.explore.vision.title": "Visione",
-  "home.explore.vision.desc": "Perché Airhop esiste e i principi che non cambiano sotto pressione.",
+  "home.explore.vision.desc":
+    "Perché Airhop esiste e i principi che non cambiano sotto pressione.",
   "home.explore.brand.title": "Kit del marchio",
   "home.explore.brand.desc":
     "L'uccellino in pixel, i token di colore e tipografia, i materiali per la stampa e i testi pronti.",
@@ -362,11 +382,13 @@ const strings: Strings = {
   "seo.privacy.breadcrumb": "Informativa sulla privacy",
 
   "seo.terms.title": "Termini di servizio — Airhop",
-  "seo.terms.description": "I termini che regolano l'uso dell'app e del sito Airhop.",
+  "seo.terms.description":
+    "I termini che regolano l'uso dell'app e del sito Airhop.",
   "seo.terms.breadcrumb": "Termini di servizio",
 
   "seo.notfound.title": "Pagina non trovata — Airhop",
-  "seo.notfound.description": "La pagina che cerchi non esiste o è stata spostata.",
+  "seo.notfound.description":
+    "La pagina che cerchi non esiste o è stata spostata.",
 };
 
 const plurals: Plurals = {

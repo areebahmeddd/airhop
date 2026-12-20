@@ -3,7 +3,13 @@ import Chip from "@/components/ui/Chip";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { useT, type TranslationKey } from "@/i18n";
 import type { LucideIcon } from "lucide-react";
-import { Bluetooth, Globe, KeyRound, MessageCircle, SlidersHorizontal } from "lucide-react";
+import {
+  Bluetooth,
+  Globe,
+  KeyRound,
+  MessageCircle,
+  SlidersHorizontal,
+} from "lucide-react";
 import { motion } from "motion/react";
 
 interface FeatureGroup {
@@ -76,7 +82,10 @@ const GROUPS: FeatureGroup[] = [
         nameKey: "home.features.identity.names.name",
         lineKey: "home.features.identity.names.line",
       },
-      { nameKey: "home.features.identity.qr.name", lineKey: "home.features.identity.qr.line" },
+      {
+        nameKey: "home.features.identity.qr.name",
+        lineKey: "home.features.identity.qr.line",
+      },
       {
         nameKey: "home.features.identity.forward.name",
         lineKey: "home.features.identity.forward.line",
@@ -196,23 +205,27 @@ export default function Features() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.2, delay: gi * 0.04, ease: "easeOut" }}
-              className={`group border-line bg-card hover:border-line-strong relative flex flex-col overflow-hidden rounded-2xl border p-6 transition-colors duration-200 sm:p-8 ${group.span}`}
+              className={`group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-card p-6 transition-colors duration-200 hover:border-line-strong sm:p-8 ${group.span}`}
             >
               <CardTexture Icon={group.Icon} />
 
               <div className="relative">
                 <Chip as="h3" label={T(group.titleKey)} />
-                <p className="text-secondary mt-3 text-[13px] leading-snug">
+                <p className="mt-3 text-[13px] leading-snug text-secondary">
                   {T(group.summaryKey)}
                 </p>
               </div>
               <dl
-                className={`border-line relative mt-5 grid flex-1 gap-x-10 gap-y-4 border-t pt-5 ${group.cols}`}
+                className={`relative mt-5 grid flex-1 gap-x-10 gap-y-4 border-t border-line pt-5 ${group.cols}`}
               >
                 {group.items.map((item) => (
                   <div key={item.nameKey} className="flex flex-col gap-0.5">
-                    <dt className="text-ink text-sm font-medium">{T(item.nameKey)}</dt>
-                    <dd className="text-secondary text-[13px] leading-snug">{T(item.lineKey)}</dd>
+                    <dt className="text-sm font-medium text-ink">
+                      {T(item.nameKey)}
+                    </dt>
+                    <dd className="text-[13px] leading-snug text-secondary">
+                      {T(item.lineKey)}
+                    </dd>
                   </div>
                 ))}
               </dl>

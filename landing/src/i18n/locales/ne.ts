@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "फुटर",
   "footer.tagline": "निजी मेस सञ्चार",
-  "footer.credit": "© {author} ले {heart} सहित बनाएको",
   "footer.group.download": "डाउनलोड",
   "footer.group.resources": "स्रोतहरू",
   "footer.group.social": "सामाजिक",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "सेवाका सर्तहरू",
   "footer.link.privacy": "गोपनीयता नीति",
   "footer.link.license": "परियोजना इजाजतपत्र",
+  "footer.credit": "© {author} ले {heart} सहित बनाएको",
 
-  "settings.theme.group": "रङ थिम",
-  "settings.theme.light": "उज्यालो थिम",
-  "settings.theme.dark": "अँध्यारो थिम",
   "settings.language.label": "भाषा",
   "settings.language.suggestion": "यो पृष्ठ नेपालीमा हेर्नुहोस्",
   "settings.language.dismiss": "बन्द गर्नुहोस्",
+  "settings.theme.group": "रङ थिम",
+  "settings.theme.light": "उज्यालो थिम",
+  "settings.theme.dark": "अँध्यारो थिम",
 
   "home.hero.release": "पछिल्लो संस्करण",
   "home.hero.title": "इन्टरनेटविनै चल्ने सन्देश आदानप्रदान।",
@@ -49,12 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "कुनै खाता छैन",
   "home.hero.body.no_tracking": "कुनै ट्र्याकिङ छैन",
   "home.hero.download": "एप डाउनलोड गर्नुहोस्",
-  "home.hero.badges": "MIT इजाजतपत्र · निःशुल्क र खुला स्रोत · bitchat सँग मिल्ने",
   "home.hero.group.mobile": "मोबाइल",
   "home.hero.group.other": "अन्य",
   "home.hero.option.zapstore": "Nostr मा हस्ताक्षरित",
   "home.hero.option.apk": "सिधा डाउनलोड",
   "home.hero.option.soon": "चाँडै आउँदै",
+  "home.hero.option.relay": "रिले नोड",
+  "home.hero.badges": "MIT इजाजतपत्र · निःशुल्क र खुला स्रोत · bitchat सँग मिल्ने",
 
   "home.about.eyebrow": "Airhop के हो",
   "home.about.title": "धेरैजसो एपहरू एउटा केन्द्रीय सर्भरमा निर्भर हुन्छन्।",
@@ -68,10 +69,11 @@ const strings: Strings = {
   "home.about.body.identity":
     "तपाईंको परिचय भनेको तपाईंकै उपकरणमा बनेको र {ios_keychain} वा {android_keystore} मा राखिएको {ed25519} साँचो जोडी हो। कुनै खाता छैन, दर्ता छैन, र कुनै सर्भरलाई छुने कुरा पनि छैन; अर्थात् एप मेटाएपछि तपाईंसम्म पुर्‍याउने केही बाँकी रहँदैन।",
   "home.about.body.crypto":
-    "हरेक सत्रले प्रमाणित ह्यान्डसेकका लागि {noise} प्रोटोकल प्रयोग गर्छ। प्रत्यक्ष सन्देशहरूले {ratchet} एल्गोरिदम प्रयोग गर्छन्; अर्थात् पछि कुनै साँचो चुहिए पनि पठाइसकेका सन्देशहरू खोल्न सकिँदैन। आपत्कालीन मेटाइले सबै साँचो र सन्देश केही सेकेन्डमै नष्ट गर्छ।",
+    "हरेक सत्रले प्रमाणित ह्यान्डसेकका लागि {noise} प्रोटोकल प्रयोग गर्छ। प्रत्यक्ष सन्देशहरूले {ratchet} एल्गोरिदम प्रयोग गर्छन्; अर्थात् पछि कुनै साँचो चुहिए पनि पठाइसकेका सन्देशहरू खोल्न सकिँदैन। आपत्कालीन मेटाइले सबै साँचो र सन्देश एक सेकेन्डभन्दा कम समयमै नष्ट गर्छ।",
   "home.about.body.internet":
     "तपाईं र तपाईंको सम्पर्क Bluetooth को पहुँचबाहिर हुँदा {nostr} रिलेहरूले इन्टरनेटमार्फत पुलको काम गर्छन्, र {nip17} ढाँचामा बेरिएका सिधा सन्देशहरू प्रयोग हुन्छन्; त्यसैले दुवै जना अनलाइन हुँदा मेस विश्वभर फैलिन्छ। {tor} को सहयोग iOS र Android दुवैमा {arti} मार्फत उपलब्ध छ, र Tor रोक्ने सञ्जालका लागि {obfs4}, {snowflake} र {webtunnel} ब्रिजहरू पनि छन्।",
-  "home.about.optional.title": "Airhop मा तपाईंले चाहेमा खोल्न सकिने वैकल्पिक सुविधाहरू छन्:",
+  "home.about.optional.title":
+    "Airhop मा तपाईंले चाहेमा खोल्न सकिने वैकल्पिक सुविधाहरू छन्:",
   "home.about.optional.payments.label": "अफलाइन भुक्तानी:",
   "home.about.optional.payments.body":
     "{cashu} {ecash} प्रोटोकल प्रयोग गरेर मेसमार्फत भुक्तानी पठाउनुहोस् र प्राप्त गर्नुहोस्।",
@@ -83,24 +85,30 @@ const strings: Strings = {
   "home.situations.sub":
     "प्राकृतिक प्रकोप, इन्टरनेट बन्द, ठूला प्रदर्शन, वा सञ्जालबाहिर बिताइएको सामान्य सप्ताहन्त।",
   "home.situations.disaster.label": "प्रकोप",
-  "home.situations.disaster.line": "टावरहरू ठप्प छन्। सूचना पाटीको खबर त्यहाँबाट हिँड्ने सबैसम्म पुग्छ।",
+  "home.situations.disaster.line":
+    "टावरहरू ठप्प छन्। सूचना पाटीको खबर त्यहाँबाट हिँड्ने सबैसम्म पुग्छ।",
   "home.situations.offgrid.label": "सञ्जालबाहिर",
-  "home.situations.offgrid.line": "बाटोमा दोस्रो दिन। अन्तिम सिग्नलको धर्को हिजै हरायो।",
+  "home.situations.offgrid.line":
+    "बाटोमा दोस्रो दिन। अन्तिम सिग्नलको धर्को हिजै हरायो।",
   "home.situations.protest.label": "प्रदर्शन",
-  "home.situations.protest.line": "पर्चामा छापिएको एउटा QR कोडले जुलुसका लागि गुप्तीकृत च्यानल खोल्छ।",
+  "home.situations.protest.line":
+    "पर्चामा छापिएको एउटा QR कोडले जुलुसका लागि गुप्तीकृत च्यानल खोल्छ।",
   "home.situations.festival.label": "उत्सव",
-  "home.situations.festival.line": "मैदानमा सिग्नल छैन। सन्देशहरू अपरिचितहरूका फोन हुँदै उफ्रिन्छन्।",
+  "home.situations.festival.line":
+    "मैदानमा सिग्नल छैन। सन्देशहरू अपरिचितहरूका फोन हुँदै उफ्रिन्छन्।",
 
   "home.showcase.eyebrow": "एप हेर्नुहोस्",
   "home.showcase.title": "सामान्य म्यासेन्जर, इन्टरनेटविनै।",
-  "home.showcase.sub": "कुराकानी, च्यानल, वालेट र परिचय। माथिबाट चिनेजानेकै, तल मेसले काम गरिरहेको।",
+  "home.showcase.sub":
+    "कुराकानी, च्यानल, वालेट र परिचय। माथिबाट चिनेजानेकै, तल मेसले काम गरिरहेको।",
   "home.showcase.mesh.title": "मेस",
   "home.showcase.mesh.caption":
     "पहुँचभित्रका सबै जना, कति नजिक छन् त्यसै अनुसार मिलाइएका। कसैलाई पहिले थप्नु पर्दैन।",
   "home.showcase.mesh.alt":
     "Airhop एपको मेस स्क्रिन, जसमा नजिकका चार उपकरण सिग्नलको बलअनुसार रडारमा मिलाइएका छन्।",
   "home.showcase.chats.title": "कुराकानी",
-  "home.showcase.chats.caption": "सामान्य कुराकानी। हरेक सन्देश पुर्‍याउने फोनहरूले त्यसलाई खोल्न सक्दैनन्।",
+  "home.showcase.chats.caption":
+    "सामान्य कुराकानी। हरेक सन्देश पुर्‍याउने फोनहरूले त्यसलाई खोल्न सक्दैनन्।",
   "home.showcase.chats.alt":
     "बत्ती गएको बेला Airhop मा भएको सिधा सन्देशको कुराकानी, तीनवटा फोन हुँदै पुर्‍याइएको।",
   "home.showcase.channels.title": "च्यानल",
@@ -115,7 +123,7 @@ const strings: Strings = {
     "Airhop एपको वालेट स्क्रिन, जसमा Bluetooth मार्फत पठाउन सकिने ecash मौज्दात देखाइएको छ।",
   "home.showcase.identity.title": "परिचय",
   "home.showcase.identity.caption":
-    "दर्ता छैन, फोन नम्बर छैन, इमेल छैन। यो फोन कहिल्यै नछोड्ने एउटा साँचो मात्र।",
+    "दर्ता छैन, फोन नम्बर छैन, इमेल छैन। तपाईंको फोनमा मात्र रहने एउटा साँचो मात्र।",
   "home.showcase.identity.alt":
     "Airhop एपको प्रोफाइल स्क्रिन, जसमा खाताविनै उपकरणमै बनेको परिचय देखाइएको छ।",
 
@@ -151,62 +159,79 @@ const strings: Strings = {
     "कुराकानी, परिचय, सञ्जाल र पैसा। सबै सिग्नलविनै, खाताविनै र बीचमा केही नराखी चल्ने गरी बनाइएका।",
 
   "home.features.messaging.title": "सन्देश",
-  "home.features.messaging.summary": "म्यासेन्जरमा हुने सबथोक, पछाडि शून्य पूर्वाधारसहित।",
+  "home.features.messaging.summary":
+    "म्यासेन्जरमा हुने सबथोक, पछाडि शून्य पूर्वाधारसहित।",
   "home.features.messaging.dms.name": "निजी सिधा सन्देश",
-  "home.features.messaging.dms.line": "अन्त्यदेखि अन्त्यसम्म गुप्तीकृत, पुगेको र पढेको जानकारीसहित।",
-  "home.features.messaging.location.name": "स्थान च्यानल",
-  "home.features.messaging.location.line": "ठाउँसँग जोडिएका कोठाहरू, एउटा टोलदेखि एउटा क्षेत्रसम्म।",
+  "home.features.messaging.dms.line":
+    "अन्त्यदेखि अन्त्यसम्म गुप्तीकृत, पुगेको र पढेको जानकारीसहित।",
   "home.features.messaging.groups.name": "निजी च्यानल र समूह",
-  "home.features.messaging.groups.line": "कोठाका लागि निम्तो लिंक, वा 64 जनासम्मको हस्ताक्षरित सूची।",
+  "home.features.messaging.groups.line":
+    "कोठाका लागि निम्तो लिंक, वा 64 जनासम्मको हस्ताक्षरित सूची।",
+  "home.features.messaging.location.name": "स्थान च्यानल",
+  "home.features.messaging.location.line":
+    "ठाउँसँग जोडिएका कोठाहरू, एउटा टोलदेखि एउटा क्षेत्रसम्म।",
   "home.features.messaging.board.name": "सूचना पाटी",
   "home.features.messaging.board.line": "कुनै क्षेत्रमा सात दिनसम्म टाँसिने सूचनाहरू।",
+  "home.features.messaging.files.name": "फोटो, भिडियो र फाइल",
+  "home.features.messaging.files.line": "जुनसुकै ढाँचा, 1 MiB सम्म, सिग्नल नचाहिने।",
+  "home.features.messaging.notes.name": "आवाज सन्देश",
+  "home.features.messaging.notes.line":
+    "रेकर्ड गरिएको आवाज, बाटो टाइप गर्नुभन्दा छिटो।",
   "home.features.messaging.voice.name": "प्रत्यक्ष आवाज र भिडियो",
   "home.features.messaging.voice.line":
     "माइक थिचेर बोल्नुहोस्, वा क्यामेराबाट प्रत्यक्ष प्रसारण गर्नुहोस्, पहुँचभित्रका जोसुकैलाई।",
   "home.features.messaging.ring.name": "घण्टी बजाउनुहोस्",
-  "home.features.messaging.ring.line": "नजिकको सम्पर्कको फोनमा घण्टी बजाउनुहोस्, ताकि उनले सन्देश हेरून्।",
-  "home.features.messaging.notes.name": "आवाज सन्देश",
-  "home.features.messaging.notes.line": "रेकर्ड गरिएको आवाज, बाटो टाइप गर्नुभन्दा छिटो।",
-  "home.features.messaging.files.name": "फोटो, भिडियो र फाइल",
-  "home.features.messaging.files.line": "जुनसुकै ढाँचा, 1 MiB सम्म, सिग्नल नचाहिने।",
+  "home.features.messaging.ring.line":
+    "नजिकको सम्पर्कको फोनमा घण्टी बजाउनुहोस्, ताकि उनले सन्देश हेरून्।",
   "home.features.messaging.forward.name": "राखेर पठाउने",
-  "home.features.messaging.forward.line": "छाप लगाइएको र प्राप्तकर्तासम्म नपुगुन्जेल नजिकको फोनले बोकेको।",
+  "home.features.messaging.forward.line":
+    "छाप लगाइएको र प्राप्तकर्तासम्म नपुगुन्जेल नजिकको फोनले बोकेको।",
 
   "home.features.identity.title": "परिचय",
   "home.features.identity.summary": "दर्ता गर्ने केही छैन, जफत गर्ने केही छैन।",
   "home.features.identity.keys.name": "साँचो जोडीको परिचय",
-  "home.features.identity.keys.line": "यही फोनमा बनेको, प्रणालीको साँचो भण्डारमा राखिएको।",
+  "home.features.identity.keys.line":
+    "यही फोनमा बनेको, प्रणालीको साँचो भण्डारमा राखिएको।",
   "home.features.identity.names.name": "पढ्न मिल्ने नाम",
-  "home.features.identity.names.line": "तपाईंको साँचोबाट बनेका, न छानिन्छन् न दर्ता गरिन्छन्।",
+  "home.features.identity.names.line":
+    "तपाईंको साँचोबाट बनेका, न छानिन्छन् न दर्ता गरिन्छन्।",
   "home.features.identity.qr.name": "QR सम्पर्क",
-  "home.features.identity.qr.line": "एकपटक स्क्यान गर्दा नाम मात्र होइन, उनीहरूका साँचो पनि आउँछ।",
+  "home.features.identity.qr.line":
+    "एकपटक स्क्यान गर्दा नाम मात्र होइन, उनीहरूका साँचो पनि आउँछ।",
   "home.features.identity.forward.name": "फरवार्ड सेक्रेसी",
   "home.features.identity.forward.line": "चुहिएको साँचोले पुराना सन्देश खोल्न सक्दैन।",
   "home.features.identity.move.name": "नयाँ फोनमा सार्ने",
-  "home.features.identity.move.line": "च्याट र वालेट सर्छन्, त्यसपछि पुरानो फोनले आफैँलाई मेटाउँछ।",
+  "home.features.identity.move.line":
+    "च्याट र वालेट सर्छन्, त्यसपछि पुरानो फोनले आफैँलाई मेटाउँछ।",
   "home.features.identity.panic.name": "आपत्कालीन मेटाइ",
-  "home.features.identity.panic.line": "हरेक साँचो र हरेक सन्देश केही सेकेन्डमै नष्ट।",
+  "home.features.identity.panic.line":
+    "हरेक साँचो र हरेक सन्देश एक सेकेन्डभन्दा कम समयमै नष्ट।",
 
   "home.features.networking.title": "सञ्जाल",
   "home.features.networking.summary": "फोनहरू नै सञ्जाल हुन्।",
   "home.features.networking.mesh.name": "Bluetooth मेस",
-  "home.features.networking.mesh.line": "इन्टरनेट छैन, राउटर छैन, मानिसहरूसँग पहिल्यै भएका फोनहरूमै।",
-  "home.features.networking.lan.name": "स्थानीय नेटवर्क",
-  "home.features.networking.lan.line": "साझा Wi-Fi वा हटस्पट, iPhone र Android सँगै।",
+  "home.features.networking.mesh.line":
+    "इन्टरनेट छैन, राउटर छैन, मानिसहरूसँग पहिल्यै भएका फोनहरूमै।",
   "home.features.networking.hops.name": "बहु-हप रिले",
   "home.features.networking.hops.line": "हरेक फोनले सन्देश अघि बढाउँछ, सात हपसम्म।",
+  "home.features.networking.wifi.name": "Wi-Fi छिटो बाटो",
+  "home.features.networking.wifi.line":
+    "दुई Android वा दुई iPhone बीच छिटो पठाउने।",
+  "home.features.networking.lan.name": "स्थानीय नेटवर्क",
+  "home.features.networking.lan.line":
+    "साझा Wi-Fi वा हटस्पट, iPhone र Android सँगै।",
   "home.features.networking.bridge.name": "मेस पुल",
   "home.features.networking.bridge.line":
     "तपाईंको सार्वजनिक कुराकानीलाई इन्टरनेटमार्फत पहुँचबाहिरको भीडसँग जोड्छ।",
-  "home.features.networking.wifi.name": "Wi-Fi छिटो बाटो",
-  "home.features.networking.wifi.line": "दुई Android वा दुई iPhone बीच छिटो पठाउने।",
   "home.features.networking.bitchat.name": "bitchat सँग मिल्ने",
-  "home.features.networking.bitchat.line": "दुवै एप कुनै मिलानविनै उही मेसमा जोडिन्छन्।",
+  "home.features.networking.bitchat.line":
+    "दुवै एप कुनै मिलानविनै उही मेसमा जोडिन्छन्।",
 
   "home.features.internet.title": "इन्टरनेट",
   "home.features.internet.summary": "एउटा थप सुविधा, कहिल्यै अनिवार्यता होइन।",
   "home.features.internet.nostr.name": "Nostr विकल्प",
-  "home.features.internet.nostr.line": "सिधा सन्देश र स्थान च्यानलहरू रेडियोको पहुँचबाहिर पनि चलिरहन्छन्।",
+  "home.features.internet.nostr.line":
+    "सिधा सन्देश र स्थान च्यानलहरू रेडियोको पहुँचबाहिर पनि चलिरहन्छन्।",
   "home.features.internet.relays.name": "भौगोलिक रिले खोज",
   "home.features.internet.relays.line":
     "300 भन्दा बढी स्वतन्त्र सार्वजनिक रिले, तीमध्ये कुनै पनि हाम्रो होइन।",
@@ -223,16 +248,19 @@ const strings: Strings = {
   "home.features.optional.cashu.line":
     "कुनै पनि फोन अनलाइन नभएकै बेला छेउमा भएको मान्छेलाई भुक्तानी गर्नुहोस्।",
   "home.features.optional.lightning.name": "Lightning",
-  "home.features.optional.lightning.line": "Lightning सञ्जालमार्फत bitcoin मा थप्नुहोस् वा निकाल्नुहोस्।",
+  "home.features.optional.lightning.line":
+    "Lightning सञ्जालमार्फत bitcoin मा थप्नुहोस् वा निकाल्नुहोस्।",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
     "Nostr सम्पर्कलाई भुक्तानी गर्नुहोस्, उनकै कुञ्जीमा ताल्चा लगाएर, ताकि उनी मात्र खर्च गर्न सकून्।",
   "home.features.optional.recovery.name": "वालेट पुनःप्राप्ति",
-  "home.features.optional.recovery.line": "बाह्र शब्दले नयाँ फोनमा तपाईंको ब्यालेन्स फेरि बनाउँछन्।",
+  "home.features.optional.recovery.line":
+    "बाह्र शब्दले नयाँ फोनमा तपाईंको ब्यालेन्स फेरि बनाउँछन्।",
 
   "home.compare.eyebrow": "तुलनामा",
   "home.compare.title": "अफलाइन, थप उपकरणविनै, र खुला।",
-  "home.compare.sub": "यहाँको हरेक एप कुनै न कुनै कुरामा राम्रो छ। तर सञ्जाल नचल्दा पनि चल्नेचाहिँ केही मात्र हुन्।",
+  "home.compare.sub":
+    "यहाँको हरेक एप कुनै न कुनै कुरामा राम्रो छ। तर सञ्जाल नचल्दा पनि चल्नेचाहिँ केही मात्र हुन्।",
   "home.compare.col.project": "परियोजना",
   "home.compare.col.transport": "प्रसारण",
   "home.compare.col.encryption": "गुप्तीकरण",
@@ -254,22 +282,28 @@ const strings: Strings = {
   "home.explore.sub":
     "कोड, प्रोटोकल र योजनाहरू सार्वजनिक छन्। सीमाहरू पनि। हाम्रो कुरा पत्याउनुअघि आफैँ जाँच्नुहोस्।",
   "home.explore.audit.chip": "लेखापरीक्षण बाँकी",
-  "home.explore.audit.headline": "Airhop को अहिलेसम्म बाह्य सुरक्षा लेखापरीक्षण भएको छैन।",
+  "home.explore.audit.headline":
+    "Airhop को अहिलेसम्म बाह्य सुरक्षा लेखापरीक्षण भएको छैन।",
   "home.explore.audit.body":
     "{headline} सबै कोड आफैँ हेरिन्छ र सार्वजनिक गर्नुअघि एउटा {review} बाट पास गराइन्छ, र यसले प्रयोग गर्ने गुप्तीकरण पुस्तकालय Cure53 द्वारा लेखापरीक्षित छ; तर त्यो एपकै औपचारिक लेखापरीक्षणको विकल्प होइन। एउटा लेखापरीक्षण {version} का लागि तय छ। त्यतिन्जेल संवेदनशील प्रयोगका लागि यसमा भर नपर्नुहोस्।",
   "home.explore.audit.link.review": "सुरक्षा समीक्षा एजेन्ट",
   "home.explore.source.title": "स्रोत कोड",
-  "home.explore.source.desc": "सबै GitHub मा MIT अन्तर्गत। इस्यु, पुल रिक्वेस्ट र छलफल खुला छन्।",
+  "home.explore.source.desc":
+    "सबै GitHub मा MIT अन्तर्गत। इस्यु, पुल रिक्वेस्ट र छलफल खुला छन्।",
   "home.explore.protocol.title": "प्रोटोकल विनिर्देश",
-  "home.explore.protocol.desc": "ठ्याक्कै प्रसारण ढाँचा, BLE UUID र स्थिरांकहरू, bitchat सँग साझा।",
+  "home.explore.protocol.desc":
+    "ठ्याक्कै प्रसारण ढाँचा, BLE UUID र स्थिरांकहरू, bitchat सँग साझा।",
   "home.explore.architecture.title": "संरचना",
-  "home.explore.architecture.desc": "पठाउनुहोस् थिच्नेदेखि रेडियोमा जाने बाइटसम्मको पूरा प्राविधिक विवरण।",
+  "home.explore.architecture.desc":
+    "पठाउनुहोस् थिच्नेदेखि रेडियोमा जाने बाइटसम्मको पूरा प्राविधिक विवरण।",
   "home.explore.roadmap.title": "मार्गचित्र",
-  "home.explore.roadmap.desc": "v0.5.0 देखि v2.0.0 सम्मका संस्करण लक्ष्यहरू, तय भएको लेखापरीक्षणसहित।",
+  "home.explore.roadmap.desc":
+    "v0.5.0 देखि v2.0.0 सम्मका संस्करण लक्ष्यहरू, तय भएको लेखापरीक्षणसहित।",
   "home.explore.vision.title": "दृष्टिकोण",
   "home.explore.vision.desc": "Airhop किन छ, र दबाबमा पनि नबदलिने सिद्धान्तहरू।",
   "home.explore.brand.title": "ब्रान्ड किट",
-  "home.explore.brand.desc": "पिक्सेल चरा, रङ र अक्षरका टोकन, प्रेस सामग्री र तयारी लेख।",
+  "home.explore.brand.desc":
+    "पिक्सेल चरा, रङ र अक्षरका टोकन, प्रेस सामग्री र तयारी लेख।",
 
   "home.contribute.eyebrow": "यो परियोजनालाई सहयोग गर्नुहोस्",
   "home.contribute.title": "स्वतन्त्र, र खुला रूपमा।",

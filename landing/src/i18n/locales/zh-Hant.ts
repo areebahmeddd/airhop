@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "頁尾",
   "footer.tagline": "私密的網狀通訊",
-  "footer.credit": "© 由 {author} 用 {heart} 打造",
   "footer.group.download": "下載",
   "footer.group.resources": "資源",
   "footer.group.social": "社群",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "服務條款",
   "footer.link.privacy": "隱私權政策",
   "footer.link.license": "專案授權",
+  "footer.credit": "© 由 {author} 用 {heart} 打造",
 
-  "settings.theme.group": "配色主題",
-  "settings.theme.light": "淺色主題",
-  "settings.theme.dark": "深色主題",
   "settings.language.label": "語言",
   "settings.language.suggestion": "以繁體中文檢視本頁",
   "settings.language.dismiss": "關閉",
+  "settings.theme.group": "配色主題",
+  "settings.theme.light": "淺色主題",
+  "settings.theme.dark": "深色主題",
 
   "home.hero.release": "最新版本",
   "home.hero.title": "沒有網路也能用的即時通訊。",
@@ -49,12 +49,13 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "沒有帳號",
   "home.hero.body.no_tracking": "沒有追蹤",
   "home.hero.download": "下載應用程式",
-  "home.hero.badges": "MIT 授權 · 免費開源 · 相容 bitchat",
   "home.hero.group.mobile": "行動裝置",
   "home.hero.group.other": "其他",
   "home.hero.option.zapstore": "在 Nostr 上簽署",
   "home.hero.option.apk": "直接下載",
   "home.hero.option.soon": "即將推出",
+  "home.hero.option.relay": "中繼節點",
+  "home.hero.badges": "MIT 授權 · 免費開源 · 相容 bitchat",
 
   "home.about.eyebrow": "什麼是 Airhop",
   "home.about.title": "大多數應用程式都依賴一台中央伺服器。",
@@ -68,49 +69,60 @@ const strings: Strings = {
   "home.about.body.identity":
     "你的身分是一組在本機產生的 {ed25519} 金鑰，保存在 {ios_keychain} 或 {android_keystore} 之中。沒有帳號，沒有註冊，也沒有任何東西會接觸伺服器，也就是說刪除應用程式後，不會留下任何指向你的線索。",
   "home.about.body.crypto":
-    "每個工作階段都使用 {noise} 協定完成經過驗證的交握。即時私訊使用 {ratchet} 演算法，也就是說即使金鑰日後外洩，也無法開啟已傳送的訊息。緊急抹除會在數秒內銷毀所有金鑰與訊息。",
+    "每個工作階段都使用 {noise} 協定完成經過驗證的交握。即時私訊使用 {ratchet} 演算法，也就是說即使金鑰日後外洩，也無法開啟已傳送的訊息。緊急抹除會在一秒內銷毀所有金鑰與訊息。",
   "home.about.body.internet":
     "當你和聯絡人都超出 Bluetooth 範圍時，{nostr} 中繼會作為透過網際網路的橋樑，使用 {nip17} 形式包裝的私訊，因此只要你們雙方都在線上，網狀網路就能延伸到全世界。{tor} 支援在 iOS 與 Android 上皆可使用，透過 {arti} 實作，並為封鎖 Tor 的網路提供 {obfs4}、{snowflake} 與 {webtunnel} 橋接。",
   "home.about.optional.title": "Airhop 提供了一些可以自行開啟的功能：",
   "home.about.optional.payments.label": "離線支付：",
-  "home.about.optional.payments.body": "使用 {cashu} {ecash} 協定在網狀網路上收付款項。",
+  "home.about.optional.payments.body":
+    "使用 {cashu} {ecash} 協定在網狀網路上收付款項。",
   "home.about.body.compatible":
     "Airhop 在協定層與 bitchat 相容。同一網狀網路中的 Airhop 裝置與 bitchat 裝置會自動互相發現，無需任何設定即可交換訊息。",
 
   "home.situations.eyebrow": "什麼時候用得上",
   "home.situations.title": "為網路中斷的那一天準備。",
-  "home.situations.sub": "天災、網路封鎖、大規模抗議，或者只是一個沒有訊號的普通週末。",
+  "home.situations.sub":
+    "天災、網路封鎖、大規模抗議，或者只是一個沒有訊號的普通週末。",
   "home.situations.disaster.label": "災害",
-  "home.situations.disaster.line": "基地台癱瘓。公佈欄上的通知能傳給每一個路過的人。",
+  "home.situations.disaster.line":
+    "基地台癱瘓。公佈欄上的通知能傳給每一個路過的人。",
   "home.situations.offgrid.label": "離網",
   "home.situations.offgrid.line": "上山第二天。最後一格訊號昨天就消失了。",
   "home.situations.protest.label": "抗議",
-  "home.situations.protest.line": "傳單上的一個 QR 碼就能為遊行開啟一條加密頻道。",
+  "home.situations.protest.line":
+    "傳單上的一個 QR 碼就能為遊行開啟一條加密頻道。",
   "home.situations.festival.label": "音樂節",
-  "home.situations.festival.line": "場地裡沒有訊號。訊息在陌生人的手機之間跳躍傳遞。",
+  "home.situations.festival.line":
+    "場地裡沒有訊號。訊息在陌生人的手機之間跳躍傳遞。",
 
   "home.showcase.eyebrow": "看看應用程式",
   "home.showcase.title": "一個普通的通訊軟體，只是不用連網。",
-  "home.showcase.sub": "聊天、頻道、錢包與身分。表面上一切如常，底下由網狀網路承擔全部工作。",
+  "home.showcase.sub":
+    "聊天、頻道、錢包與身分。表面上一切如常，底下由網狀網路承擔全部工作。",
   "home.showcase.mesh.title": "網狀網路",
-  "home.showcase.mesh.caption": "範圍內的所有人，依距離遠近排列。不需要先加任何人。",
+  "home.showcase.mesh.caption":
+    "範圍內的所有人，依距離遠近排列。不需要先加任何人。",
   "home.showcase.mesh.alt":
     "Airhop 應用程式的網狀網路畫面，依訊號強度在雷達圖上排列了四個附近的節點。",
   "home.showcase.chats.title": "聊天",
   "home.showcase.chats.caption": "再普通不過的對話。轉送訊息的手機無法開啟它。",
-  "home.showcase.chats.alt": "停電期間 Airhop 中的一次私訊對話，經過三支手機轉送。",
+  "home.showcase.chats.alt":
+    "停電期間 Airhop 中的一次私訊對話，經過三支手機轉送。",
   "home.showcase.channels.title": "頻道",
-  "home.showcase.channels.caption": "公開房間小到一個街區，大到整個區域，對身處其中的任何人開放。",
+  "home.showcase.channels.caption":
+    "公開房間小到一個街區，大到整個區域，對身處其中的任何人開放。",
   "home.showcase.channels.alt":
     "Airhop 應用程式的聊天畫面，列出依街區、社區、城市與區域劃分的公開頻道。",
   "home.showcase.wallet.title": "錢包",
   "home.showcase.wallet.caption":
     "在雙方手機都沒連網的情況下，透過 Bluetooth 把 ecash 交給身邊的人。",
-  "home.showcase.wallet.alt": "Airhop 應用程式的錢包畫面，顯示可透過 Bluetooth 傳送的 ecash 餘額。",
+  "home.showcase.wallet.alt":
+    "Airhop 應用程式的錢包畫面，顯示可透過 Bluetooth 傳送的 ecash 餘額。",
   "home.showcase.identity.title": "身分",
   "home.showcase.identity.caption":
-    "無需註冊，無需手機號碼，無需電子郵件。只有一把永遠不離開這支手機的金鑰。",
-  "home.showcase.identity.alt": "Airhop 應用程式的個人資料畫面，顯示在裝置上產生、無需帳號的身分。",
+    "無需註冊，無需手機號碼，無需電子郵件。只有一把僅存於你手機上的金鑰。",
+  "home.showcase.identity.alt":
+    "Airhop 應用程式的個人資料畫面，顯示在裝置上產生、無需帳號的身分。",
 
   "home.how.eyebrow": "運作方式",
   "home.how.title": "網狀網路會自己形成。",
@@ -122,9 +134,11 @@ const strings: Strings = {
   "home.how.discover.line":
     "執行 Airhop 或 bitchat 的手機會透過 Bluetooth 自動找到彼此。無需配對，無需設定。",
   "home.how.relay.title": "轉送",
-  "home.how.relay.line": "訊息在手機之間跳躍，最多七跳。中間的手機永遠看不到自己轉送的內容。",
+  "home.how.relay.line":
+    "訊息在手機之間跳躍，最多七跳。中間的手機永遠看不到自己轉送的內容。",
   "home.how.reach.title": "傳得更遠",
-  "home.how.reach.line": "有網路時，Nostr 中繼會把同一場對話帶得更遠，也可以選擇經由 Tor 轉送。",
+  "home.how.reach.line":
+    "有網路時，Nostr 中繼會把同一場對話帶得更遠，也可以選擇經由 Tor 轉送。",
   "home.how.diagram": "BLE 網狀網路 · 本地點對點網路",
   "home.how.legend.node": "BLE 網狀網路節點（離線）",
   "home.how.legend.relay": "多跳轉送（Noise XX 加密）",
@@ -142,30 +156,37 @@ const strings: Strings = {
     "聊天、身分、組網與支付。所有功能都為沒有訊號、沒有帳號、中間沒有任何人而設計。",
 
   "home.features.messaging.title": "訊息",
-  "home.features.messaging.summary": "通訊軟體該有的一切，背後卻沒有任何基礎設施。",
+  "home.features.messaging.summary":
+    "通訊軟體該有的一切，背後卻沒有任何基礎設施。",
   "home.features.messaging.dms.name": "私密私訊",
   "home.features.messaging.dms.line": "端對端加密，附送達與已讀回條。",
-  "home.features.messaging.location.name": "位置頻道",
-  "home.features.messaging.location.line": "與地點綁定的房間，從一個街區到一整個區域。",
   "home.features.messaging.groups.name": "私密頻道與群組",
-  "home.features.messaging.groups.line": "房間邀請連結，或最多 64 人的簽署名單。",
+  "home.features.messaging.groups.line":
+    "房間邀請連結，或最多 64 人的簽署名單。",
+  "home.features.messaging.location.name": "位置頻道",
+  "home.features.messaging.location.line":
+    "與地點綁定的房間，從一個街區到一整個區域。",
   "home.features.messaging.board.name": "公佈欄",
   "home.features.messaging.board.line": "釘在某個區域最多七天的通知。",
-  "home.features.messaging.voice.name": "即時語音和影像",
-  "home.features.messaging.voice.line": "按住麥克風講話，或用相機直播，範圍內的人都能收到。",
-  "home.features.messaging.ring.name": "響鈴",
-  "home.features.messaging.ring.line": "讓附近聯絡人的手機響鈴，提醒對方查看訊息。",
-  "home.features.messaging.notes.name": "語音留言",
-  "home.features.messaging.notes.line": "錄好的音訊，比打字說明路線更快。",
   "home.features.messaging.files.name": "照片、影片與檔案",
   "home.features.messaging.files.line": "任意格式，最大 1 MiB，無需訊號。",
+  "home.features.messaging.notes.name": "語音留言",
+  "home.features.messaging.notes.line": "錄好的音訊，比打字說明路線更快。",
+  "home.features.messaging.voice.name": "即時語音和影像",
+  "home.features.messaging.voice.line":
+    "按住麥克風講話，或用相機直播，範圍內的人都能收到。",
+  "home.features.messaging.ring.name": "響鈴",
+  "home.features.messaging.ring.line":
+    "讓附近聯絡人的手機響鈴，提醒對方查看訊息。",
   "home.features.messaging.forward.name": "儲存轉送",
-  "home.features.messaging.forward.line": "封裝後由附近的手機攜帶，直到送達對方。",
+  "home.features.messaging.forward.line":
+    "封裝後由附近的手機攜帶，直到送達對方。",
 
   "home.features.identity.title": "身分",
   "home.features.identity.summary": "沒有什麼需要註冊，也沒有什麼可以被沒收。",
   "home.features.identity.keys.name": "金鑰對身分",
-  "home.features.identity.keys.line": "在這支手機上產生，保存在系統的鑰匙圈中。",
+  "home.features.identity.keys.line":
+    "在這支手機上產生，保存在系統的鑰匙圈中。",
   "home.features.identity.names.name": "可讀的名字",
   "home.features.identity.names.line": "由你的金鑰推導而來，無需選擇或註冊。",
   "home.features.identity.qr.name": "QR 聯絡人",
@@ -173,50 +194,64 @@ const strings: Strings = {
   "home.features.identity.forward.name": "前向保密",
   "home.features.identity.forward.line": "金鑰外洩也解不開過去的訊息。",
   "home.features.identity.move.name": "移轉到新手機",
-  "home.features.identity.move.line": "聊天與錢包隨之移轉，舊手機隨後自行抹除。",
+  "home.features.identity.move.line":
+    "聊天與錢包隨之移轉，舊手機隨後自行抹除。",
   "home.features.identity.panic.name": "緊急抹除",
-  "home.features.identity.panic.line": "所有金鑰與訊息在數秒內銷毀。",
+  "home.features.identity.panic.line": "所有金鑰與訊息在一秒內銷毀。",
 
   "home.features.networking.title": "組網",
   "home.features.networking.summary": "手機本身就是網路。",
   "home.features.networking.mesh.name": "Bluetooth 網狀網路",
-  "home.features.networking.mesh.line": "不用網路，不用路由器，就在人們已有的手機上。",
-  "home.features.networking.lan.name": "區域網路",
-  "home.features.networking.lan.line": "共用 Wi-Fi 或熱點，iPhone 與 Android 互通。",
+  "home.features.networking.mesh.line":
+    "不用網路，不用路由器，就在人們已有的手機上。",
   "home.features.networking.hops.name": "多跳中繼",
   "home.features.networking.hops.line": "每支手機都會轉送訊息，最多七跳。",
-  "home.features.networking.bridge.name": "網狀橋接",
-  "home.features.networking.bridge.line": "透過網際網路，把你的公開聊天和範圍外的人群連起來。",
   "home.features.networking.wifi.name": "Wi-Fi 快速通道",
-  "home.features.networking.wifi.line": "兩台 Android 或兩台 iPhone 之間傳輸更快。",
+  "home.features.networking.wifi.line":
+    "兩台 Android 或兩台 iPhone 之間傳輸更快。",
+  "home.features.networking.lan.name": "區域網路",
+  "home.features.networking.lan.line":
+    "共用 Wi-Fi 或熱點，iPhone 與 Android 互通。",
+  "home.features.networking.bridge.name": "網狀橋接",
+  "home.features.networking.bridge.line":
+    "透過網際網路，把你的公開聊天和範圍外的人群連起來。",
   "home.features.networking.bitchat.name": "相容 bitchat",
-  "home.features.networking.bitchat.line": "兩個應用程式無需設定即可加入同一個網狀網路。",
+  "home.features.networking.bitchat.line":
+    "兩個應用程式無需設定即可加入同一個網狀網路。",
 
   "home.features.internet.title": "網際網路",
   "home.features.internet.summary": "是補充，從來不是前提。",
   "home.features.internet.nostr.name": "Nostr 備援",
-  "home.features.internet.nostr.line": "私訊與位置頻道在無線電範圍之外照常收發。",
+  "home.features.internet.nostr.line":
+    "私訊與位置頻道在無線電範圍之外照常收發。",
   "home.features.internet.relays.name": "地理中繼探索",
-  "home.features.internet.relays.line": "300 多個獨立的公共中繼，沒有一個是我們的。",
+  "home.features.internet.relays.line":
+    "300 多個獨立的公共中繼，沒有一個是我們的。",
   "home.features.internet.gateway.name": "網際網路閘道",
-  "home.features.internet.gateway.line": "借出你的連線，讓附近離線的手機也能進入位置頻道。",
+  "home.features.internet.gateway.line":
+    "借出你的連線，讓附近離線的手機也能進入位置頻道。",
   "home.features.internet.tor.name": "Tor 整合",
-  "home.features.internet.tor.line": "兩個平台都走 Tor，中繼永遠看不到你的 IP。",
+  "home.features.internet.tor.line":
+    "兩個平台都走 Tor，中繼永遠看不到你的 IP。",
 
   "home.features.optional.title": "選用",
   "home.features.optional.summary": "預設關閉。想開再開。",
   "home.features.optional.cashu.name": "Cashu ecash",
   "home.features.optional.cashu.line": "雙方手機都沒連網，也能付錢給身邊的人。",
   "home.features.optional.lightning.name": "Lightning",
-  "home.features.optional.lightning.line": "透過 Lightning 網路用 bitcoin 儲值或提領。",
+  "home.features.optional.lightning.line":
+    "透過 Lightning 網路用 bitcoin 儲值或提領。",
   "home.features.optional.nutzaps.name": "Nutzaps",
-  "home.features.optional.nutzaps.line": "付款給 Nostr 聯絡人，鎖定在對方的金鑰上，只有對方能花。",
+  "home.features.optional.nutzaps.line":
+    "付款給 Nostr 聯絡人，鎖定在對方的金鑰上，只有對方能花。",
   "home.features.optional.recovery.name": "錢包復原",
-  "home.features.optional.recovery.line": "十二個單字即可在新手機上復原你的餘額。",
+  "home.features.optional.recovery.line":
+    "十二個單字即可在新手機上復原你的餘額。",
 
   "home.compare.eyebrow": "橫向比較",
   "home.compare.title": "離線可用、無需額外硬體、完全開放。",
-  "home.compare.sub": "這裡的每個應用程式都有各自的長處。但只有一部分在網路失效時仍然可用。",
+  "home.compare.sub":
+    "這裡的每個應用程式都有各自的長處。但只有一部分在網路失效時仍然可用。",
   "home.compare.col.project": "專案",
   "home.compare.col.transport": "傳輸方式",
   "home.compare.col.encryption": "加密",
@@ -235,22 +270,28 @@ const strings: Strings = {
 
   "home.explore.eyebrow": "開放且坦誠",
   "home.explore.title": "這裡的每一條說法都可以查證。",
-  "home.explore.sub": "程式碼、協定與計畫都是公開的，限制也是。在相信我們之前，請自己查證。",
+  "home.explore.sub":
+    "程式碼、協定與計畫都是公開的，限制也是。在相信我們之前，請自己查證。",
   "home.explore.audit.chip": "稽核待進行",
   "home.explore.audit.headline": "Airhop 尚未接受外部安全稽核。",
   "home.explore.audit.body":
     "{headline} 所有程式碼都經過人工審閱，並在發布前通過{review}檢查，其使用的密碼學函式庫已通過 Cure53 稽核，但這並不能取代對應用程式本身的正式稽核。稽核計畫在 {version} 進行。在那之前，請勿在敏感情境中依賴它。",
   "home.explore.audit.link.review": "安全審查代理",
   "home.explore.source.title": "原始碼",
-  "home.explore.source.desc": "全部在 GitHub 上以 MIT 授權開放。議題、拉取請求與討論皆已開放。",
+  "home.explore.source.desc":
+    "全部在 GitHub 上以 MIT 授權開放。議題、拉取請求與討論皆已開放。",
   "home.explore.protocol.title": "協定規格",
-  "home.explore.protocol.desc": "確切的傳輸格式、BLE UUID 與常數，與 bitchat 共用。",
+  "home.explore.protocol.desc":
+    "確切的傳輸格式、BLE UUID 與常數，與 bitchat 共用。",
   "home.explore.architecture.title": "架構",
-  "home.explore.architecture.desc": "完整的技術拆解，從點擊傳送到無線電上的位元組。",
+  "home.explore.architecture.desc":
+    "完整的技術拆解，從點擊傳送到無線電上的位元組。",
   "home.explore.roadmap.title": "藍圖",
-  "home.explore.roadmap.desc": "從 v0.5.0 到 v2.0.0 的版本目標，包括計畫中的稽核。",
+  "home.explore.roadmap.desc":
+    "從 v0.5.0 到 v2.0.0 的版本目標，包括計畫中的稽核。",
   "home.explore.vision.title": "願景",
-  "home.explore.vision.desc": "Airhop 存在的理由，以及在壓力下也不會改變的原則。",
+  "home.explore.vision.desc":
+    "Airhop 存在的理由，以及在壓力下也不會改變的原則。",
   "home.explore.brand.title": "品牌資源",
   "home.explore.brand.desc": "像素小鳥、顏色與字體變數、媒體素材與標準文案。",
 
@@ -275,7 +316,8 @@ const strings: Strings = {
   "page.faq.eyebrow": "常見問題",
   "page.faq.title": "常見問題",
   "page.faq.meta": "關於 Airhop 的常見疑問。",
-  "page.faq.contact": "這裡沒有解答的問題，可以寄到 {email}，或在 {github} 上發起討論。",
+  "page.faq.contact":
+    "這裡沒有解答的問題，可以寄到 {email}，或在 {github} 上發起討論。",
 
   "page.brand.eyebrow": "品牌",
   "page.brand.title": "品牌資源",

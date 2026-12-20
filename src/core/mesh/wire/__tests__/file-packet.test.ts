@@ -1,5 +1,5 @@
-// The file-transfer TLV (bitchat's file packet): round trips, the MIME
-// allow-list, the size caps and the file names put on the wire. That the bytes
+// The file-transfer TLV: round trips, the MIME allow-list, the size caps and
+// the file names put on the wire. That the bytes
 // decode in bitchat is pinned in file-packet-bitchat-compat.test.ts.
 import {
   decodeFilePacket,
@@ -55,6 +55,21 @@ describe("file-packet", () => {
       expect(dec.mimeType).toBe("audio/m4a");
     });
 
+    // The TLV is an unsigned u32, so its top bit is a large value, not a sign.
+    it("drops a duration longer than any capped file could play", () => {
+      const decode = (durationMs: number) =>
+        decodeFilePacket(
+          encodeFilePacket({
+            mimeType: "audio/m4a",
+            content: new Uint8Array(8),
+            durationMs,
+          })!,
+        )!.durationMs;
+      expect(decode(0x8000_0000)).toBeUndefined();
+      expect(decode(2 * 60 * 60 * 1000)).toBeUndefined();
+      expect(decode(20 * 60 * 1000)).toBe(20 * 60 * 1000);
+    });
+
     it("round-trips an attachment caption (Airhop extension)", () => {
       const content = new Uint8Array(64).fill(9);
       const dec = decodeFilePacket(
@@ -71,7 +86,7 @@ describe("file-packet", () => {
       expect(dec.content).toEqual(content);
     });
 
-    it("omits the caption tag when there is no caption (bitchat parity)", () => {
+    it("omits the caption tag when there is no caption", () => {
       const enc = encodeFilePacket({
         mimeType: "image/jpeg",
         content: new Uint8Array(16).fill(1),
@@ -95,7 +110,7 @@ describe("file-packet", () => {
       ).toBeNull();
     });
 
-    it("skips unknown TLV tags (forward compatible, mirrors bitchat)", () => {
+    it("skips unknown TLV tags (forward compatible)", () => {
       // An unknown 0x09 tag (u16 len) ahead of a valid packet.
       const enc = encodeFilePacket({ mimeType: "image/png", content: PNG })!;
       const withUnknown = new Uint8Array([
@@ -225,7 +240,7 @@ describe("resolveMimeType", () => {
 });
 
 describe("maxBytesForType", () => {
-  it("caps photos and voice notes tighter than files, matching bitchat", () => {
+  it("caps photos and voice notes tighter than files", () => {
     expect(maxBytesForType("image")).toBe(MAX_IMAGE_BYTES);
     expect(maxBytesForType("voice")).toBe(MAX_VOICE_BYTES);
     expect(maxBytesForType("document")).toBe(MAX_FILE_BYTES);
@@ -262,7 +277,7 @@ describe("large payloads", () => {
 // extension rather than the MIME beside it. iOS rejects a save outright when
 // there is none (expo-media-library EmptyFileExtensionException).
 describe("wireFileName", () => {
-  it("generates bitchat's stable-ID shape when nothing was named", () => {
+  it("generates the stable-ID shape when nothing was named", () => {
     expect(wireFileName("image", undefined, "image/jpeg")).toMatch(
       /^img_[0-9a-f-]{36}\.jpg$/,
     );
@@ -293,8 +308,8 @@ describe("wireFileName", () => {
   });
 
   // The bytes decide the extension. A live-voice burst finalizes as ADTS AAC,
-  // so calling it .m4a to win bitchat's stable ID would promise a container
-  // that is not there.
+  // so calling it .m4a to win the stable ID would promise a container that is
+  // not there.
   it("does not rename a burst's AAC into an m4a", () => {
     expect(wireFileName("voice", undefined, "audio/aac")).toMatch(
       /^voice_[0-9a-f-]{36}\.aac$/,

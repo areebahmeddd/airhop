@@ -1,17 +1,16 @@
-// A stack of slim contextual banners surfacing Mesh-tab state: a deliberate
-// pause (Away), hard blockers (Bluetooth off, permission), and calm notes
-// (location off, relaying via Nostr, Tor on, gateway on). Shown on the Mesh
+// A stack of slim banners for the Mesh tab's state: a deliberate pause (Away),
+// hard blockers (Bluetooth off, permission), and calm notes (location off,
+// relaying via Nostr, Tor, the gateway or the bridge on). Shown on the Mesh
 // tab, and inside a location channel for its one note (location off).
 //
-// Each banner carries a semantic tone, surfaced only as the color of the leading
-// dot so distinct network states read at a glance: red = blocker, amber = a
-// feature off, blue = internet relay, purple = Tor, teal = gateway, muted = a
-// calm pause. The bar itself stays neutral (subtle tint, secondary text); the
-// dot is the single point of color, keeping the Mesh tab minimal.
+// Each banner's tone shows only as the color of its leading dot, so distinct
+// network states read at a glance: red a blocker, amber a feature off, blue the
+// internet relay, purple Tor, teal the gateway, indigo the bridge, muted a calm
+// pause. The bar itself stays neutral, so the dot is its one point of color.
 //
-// Several can be active at once (e.g. Bluetooth AND location off), so they
-// render one below the other, severity-first. Renders nothing when the list is
-// empty, so a healthy mesh with peers shows no chrome at all.
+// Several can be up at once (Bluetooth and location both off), so they stack,
+// severity first. Nothing renders when the list is empty, so a healthy mesh
+// shows no chrome at all.
 
 import { t, useLanguage } from "@i18n";
 import type {

@@ -50,7 +50,7 @@ export default function Navbar() {
         className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-4 transition-[padding,background-color,border-color] duration-200 ease-out md:px-6 ${
           condensed
             ? "border-line bg-canvas/85 py-1.5 backdrop-blur-md"
-            : "bg-canvas border-transparent py-2.5"
+            : "border-transparent bg-canvas py-2.5"
         }`}
       >
         <Link
@@ -59,8 +59,10 @@ export default function Navbar() {
           aria-label={T("nav.home")}
           onClick={() => setIsOpen(false)}
         >
-          <PixelBird className="text-ink h-4 w-auto" />
-          <span className="text-ink font-mono text-sm font-bold tracking-[0.34em]">AIRHOP</span>
+          <PixelBird className="h-4 w-auto text-ink" />
+          <span className="font-mono text-sm font-bold tracking-[0.34em] text-ink">
+            AIRHOP
+          </span>
         </Link>
 
         <div className="hidden items-center gap-1 md:flex">
@@ -75,12 +77,16 @@ export default function Navbar() {
           type="button"
           ref={toggleRef}
           onClick={() => setIsOpen(!isOpen)}
-          className="text-ink hover:bg-inner active:bg-hover flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-150 md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-inner active:bg-hover md:hidden"
           aria-label={isOpen ? T("nav.menu.close") : T("nav.menu.open")}
           aria-expanded={isOpen}
           aria-controls={MENU_ID}
         >
-          {isOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          {isOpen ? (
+            <X size={22} aria-hidden="true" />
+          ) : (
+            <Menu size={22} aria-hidden="true" />
+          )}
         </button>
       </nav>
 
@@ -92,14 +98,14 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="border-line bg-card absolute inset-x-3 top-full z-40 mt-2 flex flex-col rounded-2xl border p-2 md:hidden"
+            className="absolute inset-x-3 top-full z-40 mt-2 flex flex-col rounded-2xl border border-line bg-card p-2 md:hidden"
           >
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.href}
                 to={item.href}
                 onClick={() => setIsOpen(false)}
-                className="text-ink hover:bg-inner active:bg-hover flex min-h-11 items-center rounded-[10px] px-3 text-[15px] font-medium transition-colors duration-150"
+                className="flex min-h-11 items-center rounded-[10px] px-3 text-[15px] font-medium text-ink transition-colors duration-150 hover:bg-inner active:bg-hover"
               >
                 {T(item.labelKey)}
               </Link>

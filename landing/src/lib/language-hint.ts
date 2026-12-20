@@ -21,7 +21,9 @@ function hasPreference(): boolean {
 export function suggestLanguage(current: LanguageCode): LanguageCode | null {
   if (hasPreference()) return null;
 
-  const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const preferred = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language];
   const match = matchLanguage(preferred);
   return match !== null && match !== current ? match : null;
 }

@@ -14,7 +14,7 @@ export default function EnglishContent({
   return (
     <>
       {isEnglish ? null : (
-        <p className="border-line bg-card-subtle text-mute mt-8 flex items-center gap-2 rounded-2xl border px-4 py-3 text-[13px]">
+        <p className="mt-8 flex items-center gap-2 rounded-2xl border border-line bg-card-subtle px-4 py-3 text-[13px] text-mute">
           <Info size={14} className="shrink-0" aria-hidden="true" />
           {T("page.english_only")}
         </p>

@@ -56,8 +56,8 @@ export const MAX_SEND_ATTEMPTS = 8;
 export const ATTEMPT_MIN_INTERVAL_MS = 2 * 60 * 1000;
 
 // An accepted relay copy is republished daily, as cover for a relay that
-// prunes it, the day a courier drop and bitchat's outbox both last. One no
-// relay accepted waits only the attempt spacing.
+// prunes it, the day a courier drop lasts. One no relay accepted waits only the
+// attempt spacing.
 export const NOSTR_REPUBLISH_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
 // Whether `msg` may go to relays again now.
@@ -90,8 +90,8 @@ interface OutboxState {
   enqueue: (msg: Omit<PendingMessage, "attempts">) => PendingMessage[];
   // Take a message off the queue, normally because a receipt confirmed it.
   resolve: (id: string) => void;
-  // Take messages off the queue that are gone from this phone (disappearing
-  // messages). Each entry holds the plaintext, which must not outlive its row.
+  // Take messages off the queue whose rows are gone (disappearing messages, a
+  // cleared or left conversation), since each entry holds the plaintext.
   discard: (ids: ReadonlySet<string>) => void;
   // Everything still owed to a given peer, oldest first.
   forPeer: (peerID: string) => PendingMessage[];

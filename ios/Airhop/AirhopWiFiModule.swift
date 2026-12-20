@@ -22,8 +22,8 @@
 // which is why `serve`'s defer removes it.
 //
 // Discovery is symmetric with no serviceSpecificInfo to break a tie before
-// connecting, so each pair would open two connections and MeshService would
-// rebind `wifiPeerToLink` to whichever announced last. Hence the link hello.
+// connecting, so each pair would open two connections and the peer would be
+// bound to whichever announced last. Hence the link hello.
 import Foundation
 import Network
 import OSLog
@@ -221,7 +221,7 @@ private actor WiFiAwareTransport {
       )
       .run { found in
         for endpoint in found {
-          Task { await self.considerDial(endpoint) }
+          Task { self.considerDial(endpoint) }
         }
       }
     } catch {
@@ -597,8 +597,8 @@ final class AirhopWiFiModule: RCTEventEmitter {
 
   /// `#available` narrows the scope it guards but does not reliably carry into
   /// an escaping closure, and this runs inside a `Task`. An annotated method
-  /// gives that closure a context of its own, which is why all three exported
-  /// methods hand off to one of these.
+  /// gives that closure a context of its own, which is why every exported
+  /// method hands off to one of these.
   @available(iOS 26.0, *)
   private func start(
     resolve: @escaping RCTPromiseResolveBlock,

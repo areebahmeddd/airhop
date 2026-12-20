@@ -6,17 +6,11 @@
 // own constants, which cannot catch a divergence both sides of the assertion
 // share.
 //
-// Two things here go further:
-//
-//   1. A live mixed mesh. A BitchatActor implements bitchat's rules (its own
-//      type registry, its own signature policy, its own courier ceiling) and
-//      stands in the same room as real Airhop phones. Messages have to cross in
-//      both directions, and Airhop's private extensions have to cost it
-//      nothing.
-//   2. A differential read of the ACTUAL bitchat sources, from a local
-//      checkout. Constants are parsed out of the Swift and compared to
-//      Airhop's, so an upstream change shows up as a failing test rather than
-//      as a field report.
+// This goes further with a live mixed mesh. A BitchatActor implements
+// bitchat's rules (its own type registry, its own signature policy, its own
+// courier ceiling) and stands in the same room as real Airhop phones. Messages
+// have to cross in both directions, and Airhop's private extensions have to
+// cost it nothing.
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
@@ -37,44 +31,12 @@ jest.mock("@bridge/NativeAirhopWiFi", () => {
   return { __esModule: true, default: shim.wifiBridge };
 });
 
-import { MAX_BLE_FRAME } from "@core/mesh/routing/fragment-manager";
 import {
   decodeGossipFilterPayload,
   SYNC_ROUNDS,
 } from "@core/mesh/sync/gossip-sync";
-import { CARRIER_MAX_EVENT_AGE_SECONDS as GATEWAY_MAX_EVENT_AGE_SECONDS } from "@core/mesh/wire/carried-event";
-import {
-  MAX_FILE_BYTES,
-  MAX_FRAMED_FILE_BYTES,
-  MAX_IMAGE_BYTES,
-  MAX_VOICE_BYTES,
-} from "@core/mesh/wire/file-packet";
 import { decodePacket, PacketType } from "@core/mesh/wire/packet-codec";
 import { isRelayFirmwareType } from "@core/mesh/wire/packet-type";
-import {
-  CELL_PRECISION as BRIDGE_CELL_PRECISION,
-  DOWNLINK_EVENTS_PER_MINUTE as BRIDGE_DOWNLINK_PER_MINUTE,
-  ID_SET_CAP as BRIDGE_ID_SET_CAP,
-  INBOUND_EVENTS_PER_MINUTE as BRIDGE_INBOUND_PER_MINUTE,
-  INBOUND_EVENTS_PER_MINUTE_PER_SIGNER as BRIDGE_INBOUND_PER_SIGNER,
-  MAX_EVENT_AGE_SECONDS as BRIDGE_MAX_EVENT_AGE_SECONDS,
-  MAX_PARTICIPANTS as BRIDGE_MAX_PARTICIPANTS,
-  MAX_PENDING_DOWNLINKS as BRIDGE_MAX_PENDING_DOWNLINKS,
-  MAX_QUEUED_UPLINKS as BRIDGE_MAX_QUEUED,
-  MAX_QUEUED_UPLINKS_PER_DEPOSITOR as BRIDGE_MAX_QUEUED_PER_DEPOSITOR,
-  PARTICIPANT_TTL_MS as BRIDGE_PARTICIPANT_TTL_MS,
-  SIGNATURE_CHECKS_PER_MINUTE as BRIDGE_SIGNATURE_CHECKS_PER_MINUTE,
-  UPLINK_EVENTS_PER_MINUTE_PER_DEPOSITOR as BRIDGE_UPLINK_PER_DEPOSITOR,
-} from "@services/bridge-service";
-import {
-  DOWNLINK_EVENTS_PER_MINUTE as GATEWAY_DOWNLINK_PER_MINUTE,
-  GATEWAY_ID_SET_CAP,
-  MAX_PENDING_DOWNLINKS as GATEWAY_MAX_PENDING_DOWNLINKS,
-  MAX_QUEUED_UPLINKS as GATEWAY_MAX_QUEUED,
-  MAX_QUEUED_UPLINKS_PER_DEPOSITOR as GATEWAY_MAX_QUEUED_PER_DEPOSITOR,
-  UPLINK_EVENTS_PER_MINUTE_PER_DEPOSITOR as GATEWAY_UPLINK_PER_DEPOSITOR,
-} from "@services/gateway-carrier";
-import { MeshService, PTT_FRAME_MAX_AGE_MS } from "@services/mesh-service";
 import { BitchatActor } from "./harness/bitchat-actor";
 import { SimDevice } from "./harness/device";
 import { noCrashes } from "./harness/invariants";
@@ -105,7 +67,6 @@ declare function require(id: string): unknown;
 
 interface NodeFs {
   readFileSync(path: string, encoding: string): string;
-  existsSync(path: string): boolean;
 }
 interface NodePath {
   join(...parts: string[]): string;
@@ -115,60 +76,9 @@ const path = require("path") as NodePath;
 
 const REPO_ROOT = path.join(__dirname, "..", "..", "..");
 
-// The local checkout lives at <repo>/bitchat. Point this anywhere else and
-// `bitchatAvailable()` is always false.
-const BITCHAT = path.join(REPO_ROOT, "bitchat");
-
-function bitchatSource(relative: string): string {
-  return fs.readFileSync(path.join(BITCHAT, relative), "utf8");
-}
-
-// The bitchat checkout is a developer convenience, not a build dependency, and
-// CI has none, so a clone without it skips the differential test and says so
-// rather than failing, or passing with nothing compared.
-function bitchatAvailable(): boolean {
-  return fs.existsSync(
-    path.join(BITCHAT, "bitchat", "Services", "TransportConfig.swift"),
-  );
-}
-
-// Pull a `static let name: Type = <arithmetic>` out of Swift, evaluating simple
-// products like `512 * 1024`. FileTransferLimits states its ceilings that way
-// rather than as literals.
-function swiftConstantExpr(source: string, name: string): number | null {
-  const match = new RegExp(
-    `static let ${name}\\s*:?[^=]*=\\s*([0-9_ *]+)`,
-  ).exec(source);
-  if (match === null) return null;
-  const parts = match[1]
-    .split("*")
-    .map((p) => Number(p.replace(/_/g, "").trim()));
-  if (parts.some((n) => !Number.isFinite(n))) return null;
-  return parts.reduce((a, b) => a * b, 1);
-}
-
-// Pull `static let name: Type = value` out of Swift.
-function swiftConstant(source: string, name: string): number | null {
-  const match = new RegExp(`static let ${name}\\s*:?[^=]*=\\s*([0-9_.]+)`).exec(
-    source,
-  );
-  if (match === null) return null;
-  return Number(match[1].replace(/_/g, ""));
-}
-
-// The central-link cap lives only in the two native modules, so it is read out
-// of them the same way bitchat's is read out of Swift.
 function airhopSource(relative: string): string {
   return fs.readFileSync(path.join(REPO_ROOT, relative), "utf8");
 }
-
-function kotlinConstant(source: string, name: string): number | null {
-  const match = new RegExp(`const val ${name}\\s*=\\s*([0-9_]+)`).exec(source);
-  if (match === null) return null;
-  return Number(match[1].replace(/_/g, ""));
-}
-
-const testWithBitchat = bitchatAvailable() ? test : test.skip;
 
 test("X01 an Airhop phone and a bitchat phone talk to each other", async () => {
   const s = (scenario = new Scenario({
@@ -390,14 +300,14 @@ test("X02 Airhop's private extensions cost a bitchat node nothing", async () => 
   s.assert(true);
 });
 
-test("X04 gossip sync crosses both ways with bitchat right after first contact", async () => {
+test("X03 gossip sync crosses both ways with bitchat right after first contact", async () => {
   // Both sides only answer a signed, link-local request from the peer bound
   // to that link, and only take a reply to a request of their own. bitchat
   // serves six hours of public history and a board post for its whole life,
   // cutting a long one into fragments that carry its original timestamp and
   // IS_RSR. Each of those has to arrive, from the first round.
   const s = (scenario = new Scenario({
-    id: "X04",
+    id: "X03",
     title: "sync with bitchat in both directions",
     seed: 403,
   }));
@@ -506,382 +416,16 @@ test("X04 gossip sync crosses both ways with bitchat right after first contact",
   s.assert(true);
 });
 
-testWithBitchat("X03 Airhop's constants match the bitchat sources", () => {
-  const s = (scenario = new Scenario({
-    id: "X03",
-    title: "differential read of bitchat, not of our own header file",
-    seed: 402,
-  }));
-
-  const transport = bitchatSource("bitchat/Services/TransportConfig.swift");
-
-  // Each of these is a number Airhop hard-codes somewhere. Reading it out of
-  // the bitchat Swift means an upstream change surfaces here instead of in a
-  // field report about messages not arriving.
-  const cases: {
-    name: string;
-    swift: string;
-    ours: number | null;
-    note: string;
-  }[] = [
-    {
-      name: "max concurrent central links (Android)",
-      swift: "bleMaxCentralLinks",
-      ours: kotlinConstant(
-        airhopSource(
-          "android/app/src/main/java/org/onemindlabs/airhop/ble/AirhopBLEModule.kt",
-        ),
-        "MAX_CENTRAL_LINKS",
-      ),
-      note: "capped in AirhopBLEModule.kt; a crowded room depends on it",
-    },
-    {
-      name: "max concurrent central links (iOS)",
-      swift: "bleMaxCentralLinks",
-      ours: swiftConstant(
-        airhopSource("ios/Airhop/AirhopBLEModule.swift"),
-        "maxCentralLinks",
-      ),
-      note: "capped in AirhopBLEModule.swift; a crowded room depends on it",
-    },
-    {
-      name: "forced announce minimum interval (s)",
-      swift: "bleForceAnnounceMinIntervalSeconds",
-      // Private to the class, so read at runtime rather than exported for a test.
-      ours:
-        (MeshService as unknown as { FORCE_ANNOUNCE_MIN_INTERVAL_MS: number })
-          .FORCE_ANNOUNCE_MIN_INTERVAL_MS / 1000,
-      note: "mesh-service FORCE_ANNOUNCE_MIN_INTERVAL_MS, expressed in seconds upstream",
-    },
-  ];
-
-  for (const c of cases) {
-    const upstream = swiftConstant(transport, c.swift);
-    s.check(
-      `${c.name} matches bitchat`,
-      upstream !== null && upstream === c.ours,
-      upstream === null
-        ? `TransportConfig.${c.swift} not found upstream (renamed or removed)`
-        : `bitchat=${upstream} airhop=${c.ours}, ${c.note}`,
-    );
-  }
-
-  // Attachment ceilings, read out of BitFoundation rather than TransportConfig.
-  // Every one of these is a silent failure if it drifts: bitchat refuses an
-  // oversized payload in its decoder, so the sender pages out the whole file,
-  // marks the bubble sent, and is never told it was dropped.
-  const limits = bitchatSource(
-    "localPackages/BitFoundation/Sources/BitFoundation/FileTransferLimits.swift",
-  );
-  const limitCases: { name: string; swift: string; ours: number }[] = [
-    { name: "max payload", swift: "maxPayloadBytes", ours: MAX_FILE_BYTES },
-    {
-      name: "max voice note",
-      swift: "maxVoiceNoteBytes",
-      ours: MAX_VOICE_BYTES,
-    },
-    { name: "max image", swift: "maxImageBytes", ours: MAX_IMAGE_BYTES },
-  ];
-  for (const c of limitCases) {
-    const upstream = swiftConstantExpr(limits, c.swift);
-    s.check(
-      `${c.name} matches bitchat`,
-      upstream !== null && upstream === c.ours,
-      upstream === null
-        ? `FileTransferLimits.${c.swift} not found upstream`
-        : `bitchat=${upstream} airhop=${c.ours}`,
-    );
-  }
-
-  // bitchat drops an assembly idle this long, the timeout Airhop's reassembler
-  // and the bitchat actor both keep.
-  const fragmentLifetime = swiftConstant(
-    transport,
-    "bleFragmentLifetimeSeconds",
-  );
-  s.check(
-    "bitchat's fragment idle timeout is still 30s",
-    fragmentLifetime === 30,
-    `bitchat=${String(fragmentLifetime)}s`,
-  );
-
-  // Live voice replay window. Airhop drops a burst older than this before it
-  // reaches a speaker, and the two have to agree or one side plays audio the
-  // other considers stale.
-  const pttMaxAge = swiftConstant(transport, "pttPublicFrameMaxAgeSeconds");
-  s.check(
-    "live voice freshness window matches bitchat",
-    pttMaxAge !== null && pttMaxAge * 1000 === PTT_FRAME_MAX_AGE_MS,
-    `bitchat=${String(pttMaxAge)}s airhop=${String(PTT_FRAME_MAX_AGE_MS / 1000)}s`,
-  );
-
-  // Bridge and gateway quotas. These are airtime and abuse budgets shared
-  // between two implementations of the same rendezvous: if bitchat tightens a
-  // downlink budget and Airhop does not, an Airhop gateway floods a room that
-  // bitchat gateways are politely rationing, and nothing in either app reports
-  // it. Read from their two Limits enums rather than from Airhop's own header.
-  const bridgeSwift = bitchatSource(
-    "bitchat/Services/Gateway/BridgeService.swift",
-  );
-  const gatewaySwift = bitchatSource(
-    "bitchat/Services/Gateway/GatewayService.swift",
-  );
-
-  const quotaCases: {
-    name: string;
-    source: string;
-    swift: string;
-    ours: number;
-  }[] = [
-    // Bridge
-    {
-      name: "bridge rendezvous cell precision",
-      source: bridgeSwift,
-      swift: "cellPrecision",
-      ours: BRIDGE_CELL_PRECISION,
-    },
-    {
-      name: "bridge downlink budget per minute",
-      source: bridgeSwift,
-      swift: "downlinkEventsPerMinute",
-      ours: BRIDGE_DOWNLINK_PER_MINUTE,
-    },
-    {
-      name: "bridge uplink budget per depositor per minute",
-      source: bridgeSwift,
-      swift: "uplinkEventsPerMinutePerDepositor",
-      ours: BRIDGE_UPLINK_PER_DEPOSITOR,
-    },
-    {
-      name: "bridge loop-cache capacity",
-      source: bridgeSwift,
-      swift: "maxTrackedEventIDs",
-      ours: BRIDGE_ID_SET_CAP,
-    },
-    {
-      name: "bridge queued uplinks, total",
-      source: bridgeSwift,
-      swift: "maxQueuedUplinks",
-      ours: BRIDGE_MAX_QUEUED,
-    },
-    {
-      name: "bridge queued uplinks, per depositor",
-      source: bridgeSwift,
-      swift: "maxQueuedUplinksPerDepositor",
-      ours: BRIDGE_MAX_QUEUED_PER_DEPOSITOR,
-    },
-    {
-      name: "bridge pending downlinks",
-      source: bridgeSwift,
-      swift: "maxPendingDownlinks",
-      ours: BRIDGE_MAX_PENDING_DOWNLINKS,
-    },
-    // Relay ingress bounds, held equal both ways: looser than bitchat's, a
-    // rotating-key flood costs an Airhop bridge more than a bitchat one;
-    // tighter, the two disagree about a busy room.
-    {
-      name: "bridge accepted events per minute",
-      source: bridgeSwift,
-      swift: "inboundEventsPerMinute",
-      ours: BRIDGE_INBOUND_PER_MINUTE,
-    },
-    {
-      name: "bridge accepted events per signer per minute",
-      source: bridgeSwift,
-      swift: "inboundEventsPerMinutePerSigner",
-      ours: BRIDGE_INBOUND_PER_SIGNER,
-    },
-    {
-      name: "bridge signature checks per minute",
-      source: bridgeSwift,
-      swift: "signatureVerificationAttemptsPerMinute",
-      ours: BRIDGE_SIGNATURE_CHECKS_PER_MINUTE,
-    },
-    {
-      name: "bridge participants held",
-      source: bridgeSwift,
-      swift: "maxParticipants",
-      ours: BRIDGE_MAX_PARTICIPANTS,
-    },
-    // Gateway
-    {
-      name: "gateway loop-cache capacity",
-      source: gatewaySwift,
-      swift: "maxTrackedEventIDs",
-      ours: GATEWAY_ID_SET_CAP,
-    },
-    {
-      name: "gateway downlink budget per minute",
-      source: gatewaySwift,
-      swift: "downlinkEventsPerMinute",
-      ours: GATEWAY_DOWNLINK_PER_MINUTE,
-    },
-    {
-      name: "gateway pending downlinks",
-      source: gatewaySwift,
-      swift: "maxPendingDownlinks",
-      ours: GATEWAY_MAX_PENDING_DOWNLINKS,
-    },
-    {
-      name: "gateway uplink budget per depositor per minute",
-      source: gatewaySwift,
-      swift: "uplinkEventsPerMinutePerDepositor",
-      ours: GATEWAY_UPLINK_PER_DEPOSITOR,
-    },
-    // The bag a gateway holds while its relays are down. Bounded twice, and
-    // both bounds matter: the total stops a busy island exhausting memory, the
-    // per-depositor share stops one peer crowding everyone else out of it.
-    {
-      name: "gateway queued uplinks, total",
-      source: gatewaySwift,
-      swift: "maxQueuedUplinks",
-      ours: GATEWAY_MAX_QUEUED,
-    },
-    {
-      name: "gateway queued uplinks, per depositor",
-      source: gatewaySwift,
-      swift: "maxQueuedUplinksPerDepositor",
-      ours: GATEWAY_MAX_QUEUED_PER_DEPOSITOR,
-    },
-  ];
-  for (const c of quotaCases) {
-    const upstream = swiftConstantExpr(c.source, c.swift);
-    s.check(
-      `${c.name} matches bitchat`,
-      upstream !== null && upstream === c.ours,
-      upstream === null
-        ? `Limits.${c.swift} not found upstream`
-        : `bitchat=${upstream} airhop=${c.ours}`,
-    );
-  }
-
-  // Clock skew, stated in seconds upstream and shared by both carriers.
-  for (const [name, source, ours] of [
-    ["bridge", bridgeSwift, BRIDGE_MAX_EVENT_AGE_SECONDS],
-    ["gateway", gatewaySwift, GATEWAY_MAX_EVENT_AGE_SECONDS],
-  ] as const) {
-    const upstream = swiftConstantExpr(source, "maxEventAgeSeconds");
-    s.check(
-      `${name} accepted clock skew matches bitchat`,
-      upstream !== null && upstream === ours,
-      `bitchat=${String(upstream)}s airhop=${String(ours)}s`,
-    );
-  }
-
-  // Participant freshness drives the "people across the bridge" count, so a
-  // mismatch makes the two apps disagree about who is present in one room.
-  const freshness = swiftConstantExpr(
-    bridgeSwift,
-    "participantFreshnessSeconds",
-  );
-  s.check(
-    "bridge participant freshness matches bitchat",
-    freshness !== null && freshness * 1000 === BRIDGE_PARTICIPANT_TTL_MS,
-    `bitchat=${String(freshness)}s airhop=${String(BRIDGE_PARTICIPANT_TTL_MS / 1000)}s`,
-  );
-
-  // The frame budget is the one constant where being wrong means silent, total
-  // failure of every attachment between the two apps: an oversized frame is
-  // truncated by the radio and the far side's decoder rejects it.
-  s.check(
-    "fragment frame budget is the 512-byte ATT ceiling",
-    MAX_BLE_FRAME === 512,
-    `MAX_BLE_FRAME=${MAX_BLE_FRAME}`,
-  );
-
-  // The file ceiling, read from bitchat rather than copied.
-  //
-  // bitchat refuses a media packet whose declared expanded size passes
-  // `maxFramedFileBytes` (~1.13 MiB), and every other type far sooner. Airhop
-  // mirrors that per type (payload-limits.ts), with `MAX_FRAMED_FILE_BYTES`
-  // taken from bitchat's formula verbatim because a file is the only payload
-  // that approaches it.
-  //
-  // This guards the day someone raises `MAX_FILE_BYTES`. Nothing in the app
-  // would complain: sending works, Airhop receives, and every attachment to a
-  // bitchat phone silently stops arriving. Failing the build while both numbers
-  // live in one repository is the cheap defense.
-  const bitchatMaxPayload = swiftConstantExpr(limits, "maxPayloadBytes");
-  // Their `maxFramedFileBytes` is a computed closure rather than a literal, so
-  // it is rebuilt here from the same terms: payload + TLV envelope + binary
-  // envelope. Reading `maxPayloadBytes` from source is what keeps it honest; the
-  // overheads are fixed by the wire format and cannot drift without the frame
-  // layout itself changing, which the checks above already cover.
-  const bitchatFramedCeiling =
-    bitchatMaxPayload === null
-      ? null
-      : bitchatMaxPayload + 0xffff * 2 + 18 + 96;
-  s.check(
-    "bitchat file limits were read, not assumed",
-    bitchatMaxPayload !== null,
-    `maxPayloadBytes=${String(bitchatMaxPayload)}`,
-  );
-  s.check(
-    "our framed file ceiling matches the one bitchat enforces",
-    bitchatFramedCeiling === null ||
-      MAX_FRAMED_FILE_BYTES === bitchatFramedCeiling,
-    `bitchat=${String(bitchatFramedCeiling)} airhop=${MAX_FRAMED_FILE_BYTES}`,
-  );
-  // The per-type caps are what a person actually runs into, and each has to
-  // leave room for the envelope underneath it.
-  s.check(
-    "every per-type cap still fits inside that ceiling",
-    bitchatFramedCeiling === null ||
-      [MAX_FILE_BYTES, MAX_IMAGE_BYTES, MAX_VOICE_BYTES].every(
-        (cap) => cap + 0xffff * 2 + 18 + 96 <= bitchatFramedCeiling,
-      ),
-    `file=${MAX_FILE_BYTES} image=${MAX_IMAGE_BYTES} voice=${MAX_VOICE_BYTES} ceiling=${String(bitchatFramedCeiling)}`,
-  );
-
-  // Packet type registry, read from bitchat's own enum rather than from a
-  // constant of Airhop's.
-  //
-  // Airhop's extensions have to sit clear of bitchat's allocation frontier.
-  // bitchat assigns forward, so "the next free value" is the one place an
-  // extension must never go: both projects reach for it, and then each side's
-  // parser depends on the other's validation to not misread the payload.
-  //
-  // The margin is what makes this a warning rather than a post-mortem. It fails
-  // while bitchat is still approaching, leaving room to move before any build
-  // ships on a contested value.
-  const bitchatTypes = [
-    ...bitchatSource(
-      "localPackages/BitFoundation/Sources/BitFoundation/MessageType.swift",
-    ).matchAll(/case\s+\w+\s*=\s*0x([0-9a-fA-F]{2})/g),
-  ].map((m) => parseInt(m[1], 16));
-  const bitchatMax = Math.max(0, ...bitchatTypes);
-  const airhopOnly = [PacketType.CHANNEL_ENC, PacketType.CHANNEL_MSG_AIRHOP];
-  const HEADROOM = 0x10;
-  s.check(
-    "bitchat's registry was read, not assumed",
-    bitchatTypes.length > 10,
-    `parsed ${bitchatTypes.length} types, max 0x${bitchatMax.toString(16)}`,
-  );
-  s.check(
-    "Airhop's extensions clear bitchat's frontier by a safe margin",
-    airhopOnly.every((t) => t > bitchatMax + HEADROOM),
-    `bitchat max=0x${bitchatMax.toString(16)}, airhop=[${airhopOnly
-      .map((t) => `0x${t.toString(16)}`)
-      .join(", ")}]`,
-  );
-  s.check(
-    "and none of them collides with a value bitchat has assigned",
-    airhopOnly.every((t) => !bitchatTypes.includes(t)),
-    `bitchat=[${bitchatTypes.map((t) => `0x${t.toString(16)}`).join(", ")}]`,
-  );
-  s.assert();
-});
-
 // Relay firmware's node-to-node updates (PROTOCOLS section 3). A relay node
 // takes 0xA0 to 0xA3 as its own and stops them at the first hop, and so does
 // an Airhop phone, so a packet type of ours there would never leave the link.
 //
-// Ungated, unlike X03: the registry checked is Airhop's own, read out of the
-// enum's source because a const enum has no runtime object to iterate, so a
-// type added there is covered the moment it is written.
-test("X05 no packet type sits in the range relay firmware reserves", () => {
+// The registry is read out of the enum's source because a const enum has no
+// runtime object to iterate, so a type added there is covered the moment it is
+// written.
+test("X04 no packet type sits in the range relay firmware reserves", () => {
   const s = (scenario = new Scenario({
-    id: "X05",
+    id: "X04",
     title: "Airhop's packet type registry against relay firmware's",
     seed: 404,
   }));

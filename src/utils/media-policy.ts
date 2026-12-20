@@ -14,10 +14,9 @@
 //     broadcasting unencrypted media would quietly break that privacy.
 //   - Geohash DMs (`dm:nostr_<pubkey>`) are Nostr-only pseudonym chats.
 //
-// bitchat draws the same line (media only in the mesh room and mesh peer DMs),
-// so the two apps agree on what a channel can carry. A photo or voice note to
-// a DM peer out of range, and a voice note to a group, can go through a
-// Blossom server instead, sealed end to end; remote-media-send.ts decides that.
+// A photo or voice note to a DM peer out of range, and a voice note to a group,
+// can go through a Blossom server instead, sealed end to end;
+// remote-media-send.ts decides that.
 
 import { MESH_PUBLIC_CHANNEL } from "@core/router/message-router";
 import { t } from "@i18n";
@@ -28,8 +27,8 @@ import {
   isNostrDmChannel,
 } from "./channel-key";
 
-// The public BLE broadcast channel: bitchat's single mesh room, which its UI
-// labels "bluetooth" rather than naming as a channel.
+// The public BLE broadcast channel: the single mesh room, labeled "bluetooth"
+// rather than named as a channel.
 //
 // Re-exported here, in a util with no service dependencies, because both the
 // mesh service and the chat screens need it and neither may import the other

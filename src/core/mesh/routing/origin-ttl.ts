@@ -3,20 +3,21 @@
 // A relay takes a hop off the TTL, so a packet still carrying the most any
 // relay could emit was written by whoever just transmitted it. To a passive
 // listener that separates "this phone is nearby" from "this phone is talking".
-// Drawing from the top three values of the range blurs it: relays at this
-// degree emit at most one below the class ceiling (relayLimit), so the lower
-// two values look relayed and about a third of packets, those at the ceiling,
+// Drawing from the top 3 values of the range blurs it: relays at this
+// degree emit at most 1 below the class ceiling (relayLimit), so the lower
+// 2 values look relayed and about a third of packets, those at the ceiling,
 // stay attributable. Removing the signal entirely needs relays that sometimes
 // decline to decrement, which is a coordinated protocol change. Signature
 // safe, since TTL is zeroed in the signed bytes so relays can decrement.
 //
 // The ceiling follows this phone's degree: 7 sparse, 6 at mid degree (7 for
-// an urgent board post), 5 dense, and a live stream's 7 or 5. That is
-// what neighbors at the same degree clamp to anyway, so reach is unchanged at
-// the top. The cost is a dense originator whose neighbors are sparse: they
-// would relay at full depth, and it starts up to two hops short of that.
-// Public text, board posts and group messages backfill over gossip; the rest
-// accept it.
+// an urgent board post), 5 dense, and live voice's 7 or 5. That is what
+// neighbors at the same degree clamp to anyway, so reach is unchanged at the
+// top. The cost is a dense originator whose neighbors are sparse: they would
+// relay at full depth, and it starts up to 2 hops short of that. Public text,
+// board posts and group messages backfill over gossip, and the rest accept it.
+// Live video's ceiling is 2, with nothing below it that still relays, so its
+// streamer stays identifiable.
 //
 // Applies to broadcasts that carry content we authored: public and private
 // channel messages, group messages, board posts, public files, live voice and
@@ -44,9 +45,7 @@ export function originTtl(
   isUrgentBoard = false,
 ): number {
   const ceiling = relayLimit(type, isUrgentBoard, degree);
-  return (
-    ceiling -
-    ORIGIN_TTL_SPREAD +
-    Math.floor(secureRandom() * (ORIGIN_TTL_SPREAD + 1))
-  );
+  // Never below 2: a packet at TTL 1 is never relayed.
+  const lowest = Math.max(2, ceiling - ORIGIN_TTL_SPREAD);
+  return lowest + Math.floor(secureRandom() * (ceiling - lowest + 1));
 }

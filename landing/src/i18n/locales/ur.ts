@@ -16,7 +16,6 @@ const strings: Strings = {
 
   "footer.aria": "فوٹر",
   "footer.tagline": "نجی میش رابطہ",
-  "footer.credit": "© {author} نے {heart} کے ساتھ بنایا",
   "footer.group.download": "ڈاؤن لوڈ",
   "footer.group.resources": "وسائل",
   "footer.group.social": "سماجی",
@@ -33,13 +32,14 @@ const strings: Strings = {
   "footer.link.terms": "شرائط استعمال",
   "footer.link.privacy": "رازداری کی پالیسی",
   "footer.link.license": "منصوبے کا لائسنس",
+  "footer.credit": "© {author} نے {heart} کے ساتھ بنایا",
 
-  "settings.theme.group": "رنگ کی تھیم",
-  "settings.theme.light": "روشن تھیم",
-  "settings.theme.dark": "گہری تھیم",
   "settings.language.label": "زبان",
   "settings.language.suggestion": "یہ صفحہ اردو میں دیکھیں",
   "settings.language.dismiss": "بند کریں",
+  "settings.theme.group": "رنگ کی تھیم",
+  "settings.theme.light": "روشن تھیم",
+  "settings.theme.dark": "گہری تھیم",
 
   "home.hero.release": "تازہ ترین ریلیز",
   "home.hero.title": "ایسی پیغام رسانی جو انٹرنیٹ کے بغیر چلے۔",
@@ -49,12 +49,14 @@ const strings: Strings = {
   "home.hero.body.no_accounts": "کوئی اکاؤنٹ نہیں",
   "home.hero.body.no_tracking": "کوئی نگرانی نہیں",
   "home.hero.download": "ایپ ڈاؤن لوڈ کریں",
-  "home.hero.badges": "MIT لائسنس · مفت اور اوپن سورس · bitchat کے ساتھ ہم آہنگ",
   "home.hero.group.mobile": "موبائل",
   "home.hero.group.other": "دیگر",
   "home.hero.option.zapstore": "Nostr پر دستخط شدہ",
   "home.hero.option.apk": "براہ راست ڈاؤن لوڈ",
   "home.hero.option.soon": "جلد آ رہا ہے",
+  "home.hero.option.relay": "ریلے نوڈ",
+  "home.hero.badges":
+    "MIT لائسنس · مفت اور اوپن سورس · bitchat کے ساتھ ہم آہنگ",
 
   "home.about.eyebrow": "Airhop کیا ہے",
   "home.about.title": "زیادہ تر ایپس ایک مرکزی سرور پر منحصر ہوتی ہیں۔",
@@ -68,10 +70,11 @@ const strings: Strings = {
   "home.about.body.identity":
     "آپ کی شناخت ایک {ed25519} کلید جوڑا ہے جو آپ کے آلے پر بنتا ہے اور {ios_keychain} یا {android_keystore} میں محفوظ رہتا ہے۔ نہ کوئی اکاؤنٹ ہے، نہ رجسٹریشن، اور نہ کوئی ایسی چیز جو کسی سرور کو چھوئے، یعنی ایپ حذف کرنے کے بعد آپ تک پہنچنے والا کچھ باقی نہیں رہتا۔",
   "home.about.body.crypto":
-    "ہر سیشن تصدیق شدہ مصافحے کے لیے {noise} پروٹوکول استعمال کرتا ہے۔ براہ راست پیغامات {ratchet} الگورتھم استعمال کرتے ہیں، یعنی اگر بعد میں کوئی کلید افشا ہو بھی جائے تو پہلے بھیجے گئے پیغامات نہیں کھولے جا سکتے۔ ہنگامی صفائی چند سیکنڈ میں تمام کلیدیں اور پیغامات تباہ کر دیتی ہے۔",
+    "ہر سیشن تصدیق شدہ مصافحے کے لیے {noise} پروٹوکول استعمال کرتا ہے۔ براہ راست پیغامات {ratchet} الگورتھم استعمال کرتے ہیں، یعنی اگر بعد میں کوئی کلید افشا ہو بھی جائے تو پہلے بھیجے گئے پیغامات نہیں کھولے جا سکتے۔ ہنگامی صفائی ایک سیکنڈ سے بھی کم وقت میں تمام کلیدیں اور پیغامات تباہ کر دیتی ہے۔",
   "home.about.body.internet":
     "جب آپ اور آپ کا رابطہ Bluetooth کی حد سے باہر ہوں تو {nostr} ریلے انٹرنیٹ کے ذریعے پل کا کام کرتے ہیں، اور {nip17} طرز کے لپٹے ہوئے براہ راست پیغامات استعمال ہوتے ہیں، چنانچہ جب بھی آپ دونوں آن لائن ہوں میش پوری دنیا تک پھیل جاتا ہے۔ {tor} کی سہولت iOS اور Android دونوں پر {arti} کے ذریعے دستیاب ہے، اور Tor کو روکنے والے نیٹ ورکس کے لیے {obfs4}، {snowflake} اور {webtunnel} برجز بھی ہیں۔",
-  "home.about.optional.title": "Airhop میں کچھ اختیاری خصوصیات ہیں جنہیں آپ آن کر سکتے ہیں:",
+  "home.about.optional.title":
+    "Airhop میں کچھ اختیاری خصوصیات ہیں جنہیں آپ آن کر سکتے ہیں:",
   "home.about.optional.payments.label": "آف لائن ادائیگیاں:",
   "home.about.optional.payments.body":
     "{cashu} {ecash} پروٹوکول کے ذریعے میش پر ادائیگیاں بھیجیں اور وصول کریں۔",
@@ -86,9 +89,11 @@ const strings: Strings = {
   "home.situations.disaster.line":
     "ٹاور بند ہیں۔ بورڈ پر لگا اعلان ہر اس شخص تک پہنچتا ہے جو پاس سے گزرے۔",
   "home.situations.offgrid.label": "نیٹ ورک سے باہر",
-  "home.situations.offgrid.line": "راستے پر دوسرا دن۔ سگنل کی آخری لکیر کل غائب ہو گئی۔",
+  "home.situations.offgrid.line":
+    "راستے پر دوسرا دن۔ سگنل کی آخری لکیر کل غائب ہو گئی۔",
   "home.situations.protest.label": "احتجاج",
-  "home.situations.protest.line": "پرچے پر چھپا ایک QR کوڈ جلوس کے لیے ایک خفیہ چینل کھول دیتا ہے۔",
+  "home.situations.protest.line":
+    "پرچے پر چھپا ایک QR کوڈ جلوس کے لیے ایک خفیہ چینل کھول دیتا ہے۔",
   "home.situations.festival.label": "میلہ",
   "home.situations.festival.line":
     "میدان میں سگنل نہیں۔ پیغامات اجنبیوں کے فون سے ہوتے ہوئے آگے بڑھتے ہیں۔",
@@ -119,7 +124,7 @@ const strings: Strings = {
     "Airhop ایپ کی والٹ اسکرین، جس میں ecash کا بیلنس دکھایا گیا ہے جسے Bluetooth سے بھیجا جا سکتا ہے۔",
   "home.showcase.identity.title": "شناخت",
   "home.showcase.identity.caption":
-    "نہ سائن اپ، نہ فون نمبر، نہ ای میل۔ بس ایک کلید جو اس فون سے کبھی باہر نہیں جاتی۔",
+    "نہ سائن اپ، نہ فون نمبر، نہ ای میل۔ بس ایک کلید جو صرف آپ کے فون پر رہتی ہے۔",
   "home.showcase.identity.alt":
     "Airhop ایپ کی پروفائل اسکرین، جس میں آلے پر بنی ہوئی، بغیر اکاؤنٹ کے شناخت دکھائی گئی ہے۔",
 
@@ -158,23 +163,29 @@ const strings: Strings = {
   "home.features.messaging.summary":
     "وہ سب کچھ جو ایک پیغام رساں میں ہوتا ہے، پیچھے صفر ڈھانچے کے ساتھ۔",
   "home.features.messaging.dms.name": "نجی براہ راست پیغامات",
-  "home.features.messaging.dms.line": "سرے سے سرے تک خفیہ، ترسیل اور پڑھے جانے کی رسید کے ساتھ۔",
-  "home.features.messaging.location.name": "مقام کے چینل",
-  "home.features.messaging.location.line": "کسی جگہ سے جڑے کمرے، ایک محلے سے پورے خطے تک۔",
+  "home.features.messaging.dms.line":
+    "سرے سے سرے تک خفیہ، ترسیل اور پڑھے جانے کی رسید کے ساتھ۔",
   "home.features.messaging.groups.name": "نجی چینل اور گروپ",
-  "home.features.messaging.groups.line": "کمرے کے لیے دعوتی لنک، یا 64 تک کی دستخط شدہ فہرست۔",
+  "home.features.messaging.groups.line":
+    "کمرے کے لیے دعوتی لنک، یا 64 تک کی دستخط شدہ فہرست۔",
+  "home.features.messaging.location.name": "مقام کے چینل",
+  "home.features.messaging.location.line":
+    "کسی جگہ سے جڑے کمرے، ایک محلے سے پورے خطے تک۔",
   "home.features.messaging.board.name": "اطلاعاتی بورڈ",
-  "home.features.messaging.board.line": "کسی علاقے پر سات دن تک لگے رہنے والے اعلانات۔",
+  "home.features.messaging.board.line":
+    "کسی علاقے پر سات دن تک لگے رہنے والے اعلانات۔",
+  "home.features.messaging.files.name": "تصاویر، ویڈیو اور فائلیں",
+  "home.features.messaging.files.line":
+    "کوئی بھی فارمیٹ، 1 MiB تک، بغیر کسی سگنل کے۔",
+  "home.features.messaging.notes.name": "صوتی پیغامات",
+  "home.features.messaging.notes.line":
+    "ریکارڈ شدہ آواز، راستہ ٹائپ کرنے سے تیز۔",
   "home.features.messaging.voice.name": "براہ راست آواز اور ویڈیو",
   "home.features.messaging.voice.line":
     "مائیک دبا کر بات کریں، یا کیمرے سے براہ راست نشر کریں، حد کے اندر کسی کے لیے بھی۔",
   "home.features.messaging.ring.name": "گھنٹی بجائیں",
   "home.features.messaging.ring.line":
     "قریبی رابطے کے فون کی گھنٹی بجائیں تاکہ وہ اپنے پیغامات دیکھیں۔",
-  "home.features.messaging.notes.name": "صوتی پیغامات",
-  "home.features.messaging.notes.line": "ریکارڈ شدہ آواز، راستہ ٹائپ کرنے سے تیز۔",
-  "home.features.messaging.files.name": "تصاویر، ویڈیو اور فائلیں",
-  "home.features.messaging.files.line": "کوئی بھی فارمیٹ، 1 MiB تک، بغیر کسی سگنل کے۔",
   "home.features.messaging.forward.name": "محفوظ کر کے آگے بھیجنا",
   "home.features.messaging.forward.line":
     "مہربند اور قریبی فون کے ذریعے اٹھایا گیا، جب تک وہ اپنے وصول کنندہ تک نہ پہنچ جائے۔",
@@ -182,33 +193,41 @@ const strings: Strings = {
   "home.features.identity.title": "شناخت",
   "home.features.identity.summary": "نہ کچھ رجسٹر کرنے کو، نہ کچھ ضبط کرنے کو۔",
   "home.features.identity.keys.name": "کلید جوڑے کی شناخت",
-  "home.features.identity.keys.line": "اسی فون پر بنی، نظام کی کلید زنجیر میں محفوظ۔",
+  "home.features.identity.keys.line":
+    "اسی فون پر بنی، نظام کی کلید زنجیر میں محفوظ۔",
   "home.features.identity.names.name": "پڑھے جانے والے نام",
-  "home.features.identity.names.line": "آپ کی کلید سے اخذ شدہ، نہ چنے جاتے ہیں نہ رجسٹر ہوتے ہیں۔",
+  "home.features.identity.names.line":
+    "آپ کی کلید سے اخذ شدہ، نہ چنے جاتے ہیں نہ رجسٹر ہوتے ہیں۔",
   "home.features.identity.qr.name": "QR رابطے",
-  "home.features.identity.qr.line": "ایک اسکین ان کی کلیدیں لاتا ہے، صرف نام نہیں۔",
+  "home.features.identity.qr.line":
+    "ایک اسکین ان کی کلیدیں لاتا ہے، صرف نام نہیں۔",
   "home.features.identity.forward.name": "فارورڈ سیکریسی",
-  "home.features.identity.forward.line": "لیک ہوئی کلید پرانے پیغامات نہیں کھول سکتی۔",
+  "home.features.identity.forward.line":
+    "لیک ہوئی کلید پرانے پیغامات نہیں کھول سکتی۔",
   "home.features.identity.move.name": "نئے فون پر منتقلی",
   "home.features.identity.move.line":
     "چیٹس اور والیٹ ساتھ جاتے ہیں، پھر پرانا فون خود کو مٹا دیتا ہے۔",
   "home.features.identity.panic.name": "ہنگامی صفائی",
-  "home.features.identity.panic.line": "ہر کلید اور ہر پیغام چند سیکنڈ میں تباہ۔",
+  "home.features.identity.panic.line":
+    "ہر کلید اور ہر پیغام ایک سیکنڈ سے بھی کم وقت میں تباہ۔",
 
   "home.features.networking.title": "نیٹ ورکنگ",
   "home.features.networking.summary": "فون ہی نیٹ ورک ہیں۔",
   "home.features.networking.mesh.name": "Bluetooth میش",
   "home.features.networking.mesh.line":
     "نہ انٹرنیٹ، نہ راؤٹر، انہی فونوں پر جو لوگوں کے پاس پہلے سے ہیں۔",
-  "home.features.networking.lan.name": "مقامی نیٹ ورک",
-  "home.features.networking.lan.line": "مشترکہ Wi-Fi یا ہاٹ اسپاٹ، iPhone اور Android ساتھ ساتھ۔",
   "home.features.networking.hops.name": "ملٹی ہاپ ریلے",
-  "home.features.networking.hops.line": "ہر فون پیغامات آگے بڑھاتا ہے، سات ہاپ تک۔",
+  "home.features.networking.hops.line":
+    "ہر فون پیغامات آگے بڑھاتا ہے، سات ہاپ تک۔",
+  "home.features.networking.wifi.name": "Wi-Fi تیز راستہ",
+  "home.features.networking.wifi.line":
+    "دو Android یا دو iPhone کے درمیان تیز منتقلی۔",
+  "home.features.networking.lan.name": "مقامی نیٹ ورک",
+  "home.features.networking.lan.line":
+    "مشترکہ Wi-Fi یا ہاٹ اسپاٹ، iPhone اور Android ساتھ ساتھ۔",
   "home.features.networking.bridge.name": "میش پل",
   "home.features.networking.bridge.line":
     "آپ کی عوامی گفتگو کو انٹرنیٹ کے ذریعے حد سے باہر موجود ہجوم سے جوڑتا ہے۔",
-  "home.features.networking.wifi.name": "Wi-Fi تیز راستہ",
-  "home.features.networking.wifi.line": "دو Android یا دو iPhone کے درمیان تیز منتقلی۔",
   "home.features.networking.bitchat.name": "bitchat کے ساتھ ہم آہنگ",
   "home.features.networking.bitchat.line":
     "دونوں ایپس بغیر کسی ترتیب کے ایک ہی میش میں شامل ہو جاتی ہیں۔",
@@ -234,12 +253,14 @@ const strings: Strings = {
   "home.features.optional.cashu.line":
     "اپنے ساتھ کھڑے شخص کو ادائیگی کریں، جبکہ کوئی فون آن لائن نہ ہو۔",
   "home.features.optional.lightning.name": "Lightning",
-  "home.features.optional.lightning.line": "Lightning نیٹ ورک پر bitcoin میں رقم ڈالیں یا نکالیں۔",
+  "home.features.optional.lightning.line":
+    "Lightning نیٹ ورک پر bitcoin میں رقم ڈالیں یا نکالیں۔",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
     "کسی Nostr رابطے کو ادائیگی کریں، ان کی کلید سے مقفل تاکہ صرف وہی خرچ کر سکے۔",
   "home.features.optional.recovery.name": "والٹ کی بحالی",
-  "home.features.optional.recovery.line": "بارہ الفاظ نئے فون پر آپ کا بیلنس دوبارہ بنا دیتے ہیں۔",
+  "home.features.optional.recovery.line":
+    "بارہ الفاظ نئے فون پر آپ کا بیلنس دوبارہ بنا دیتے ہیں۔",
 
   "home.compare.eyebrow": "موازنے میں",
   "home.compare.title": "آف لائن، بغیر اضافی آلات کے، اور کھلا۔",
@@ -266,12 +287,14 @@ const strings: Strings = {
   "home.explore.sub":
     "کوڈ، پروٹوکول اور منصوبے سب عوامی ہیں۔ حدود بھی۔ ہماری بات ماننے سے پہلے خود جانچ لیں۔",
   "home.explore.audit.chip": "آڈٹ باقی ہے",
-  "home.explore.audit.headline": "Airhop کا اب تک کوئی بیرونی سیکیورٹی آڈٹ نہیں ہوا۔",
+  "home.explore.audit.headline":
+    "Airhop کا اب تک کوئی بیرونی سیکیورٹی آڈٹ نہیں ہوا۔",
   "home.explore.audit.body":
     "{headline} سارا کوڈ ذاتی طور پر دیکھا جاتا ہے اور جاری کرنے سے پہلے ایک {review} سے گزرتا ہے، اور جو خفیہ کاری کی لائبریری یہ استعمال کرتا ہے اس کا Cure53 آڈٹ ہو چکا ہے، مگر یہ ایپ کے باقاعدہ آڈٹ کی جگہ نہیں لے سکتا۔ ایک آڈٹ {version} کے لیے طے ہے۔ تب تک حساس کاموں کے لیے اس پر انحصار نہ کریں۔",
   "home.explore.audit.link.review": "سیکیورٹی جائزہ ایجنٹ",
   "home.explore.source.title": "سورس کوڈ",
-  "home.explore.source.desc": "سب کچھ GitHub پر MIT کے تحت۔ ایشو، پل ریکویسٹ اور بحثیں کھلی ہیں۔",
+  "home.explore.source.desc":
+    "سب کچھ GitHub پر MIT کے تحت۔ ایشو، پل ریکویسٹ اور بحثیں کھلی ہیں۔",
   "home.explore.protocol.title": "پروٹوکول کی تفصیلات",
   "home.explore.protocol.desc":
     "درست ترسیلی فارمیٹ، BLE UUID اور مستقل اقدار، bitchat کے ساتھ مشترک۔",
@@ -279,11 +302,14 @@ const strings: Strings = {
   "home.explore.architecture.desc":
     "مکمل تکنیکی جائزہ، بھیجیں دبانے سے لے کر ریڈیو پر جاتے بائٹ تک۔",
   "home.explore.roadmap.title": "روڈ میپ",
-  "home.explore.roadmap.desc": "v0.5.0 سے v2.0.0 تک کے ورژن اہداف، طے شدہ آڈٹ سمیت۔",
+  "home.explore.roadmap.desc":
+    "v0.5.0 سے v2.0.0 تک کے ورژن اہداف، طے شدہ آڈٹ سمیت۔",
   "home.explore.vision.title": "وژن",
-  "home.explore.vision.desc": "Airhop کیوں ہے، اور وہ اصول جو دباؤ میں بھی نہیں بدلتے۔",
+  "home.explore.vision.desc":
+    "Airhop کیوں ہے، اور وہ اصول جو دباؤ میں بھی نہیں بدلتے۔",
   "home.explore.brand.title": "برانڈ کٹ",
-  "home.explore.brand.desc": "پکسل پرندہ، رنگ اور طباعت کے ٹوکن، پریس مواد اور تیار متن۔",
+  "home.explore.brand.desc":
+    "پکسل پرندہ، رنگ اور طباعت کے ٹوکن، پریس مواد اور تیار متن۔",
 
   "home.contribute.eyebrow": "اس منصوبے کا ساتھ دیں",
   "home.contribute.title": "خودمختار، اور سب کے سامنے۔",
@@ -319,7 +345,8 @@ const strings: Strings = {
   "page.terms.title": "شرائط استعمال",
 
   "page.notfound.title": "صفحہ نہیں ملا",
-  "page.notfound.body": "آپ جو صفحہ ڈھونڈ رہے ہیں وہ موجود نہیں یا منتقل کر دیا گیا ہے۔",
+  "page.notfound.body":
+    "آپ جو صفحہ ڈھونڈ رہے ہیں وہ موجود نہیں یا منتقل کر دیا گیا ہے۔",
 
   "page.english_only": "یہ صفحہ صرف انگریزی میں دستیاب ہے۔",
 
@@ -353,11 +380,13 @@ const strings: Strings = {
   "seo.privacy.breadcrumb": "رازداری کی پالیسی",
 
   "seo.terms.title": "شرائط استعمال — Airhop",
-  "seo.terms.description": "Airhop ایپ اور ویب سائٹ کے استعمال کو کنٹرول کرنے والی شرائط۔",
+  "seo.terms.description":
+    "Airhop ایپ اور ویب سائٹ کے استعمال کو کنٹرول کرنے والی شرائط۔",
   "seo.terms.breadcrumb": "شرائط استعمال",
 
   "seo.notfound.title": "صفحہ نہیں ملا — Airhop",
-  "seo.notfound.description": "آپ جو صفحہ ڈھونڈ رہے ہیں وہ موجود نہیں یا منتقل کر دیا گیا ہے۔",
+  "seo.notfound.description":
+    "آپ جو صفحہ ڈھونڈ رہے ہیں وہ موجود نہیں یا منتقل کر دیا گیا ہے۔",
 };
 
 const plurals: Plurals = {

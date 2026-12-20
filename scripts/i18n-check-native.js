@@ -141,13 +141,18 @@ for (const code of lprojs) {
 // every `pt-*` outside Brazil, which is what those countries write.
 const PARENT_QUALIFIER = { "pt-PT": "values-pt" };
 
+// Android still matches Indonesian, Hebrew and Yiddish resources by their
+// retired ISO codes, so `values-id` goes unread under an Indonesian locale.
+const LEGACY_LANGUAGE = { id: "in", he: "iw", yi: "ji" };
+
 // Otherwise the legacy qualifier takes a two-letter language and a `-r` region;
 // a script, or a three-letter language, needs the `b+` form. A subtag's length
 // separates the two: `Hans` is a script, `BR` a region.
 function qualifier(code) {
   const parent = PARENT_QUALIFIER[code];
   if (parent !== undefined) return parent;
-  const [lang, sub] = code.split("-");
+  const [bcp47, sub] = code.split("-");
+  const lang = LEGACY_LANGUAGE[bcp47] ?? bcp47;
   if (sub !== undefined) {
     return sub.length === 2
       ? `values-${lang}-r${sub.toUpperCase()}`
@@ -187,8 +192,9 @@ function readPlurals(file) {
 
 const QUANTITIES = ["zero", "one", "two", "few", "many", "other"];
 
-// aapt2 reads these before the XML parser does, so they fail the build rather
-// than the review.
+// Both fail the Android build rather than the review: aapt2 rejects a bare
+// apostrophe inside <string> (an orthography such as Malagasy's haraton'ny
+// writes them), and the XML parser a raw metacharacter.
 const BARE_APOSTROPHE = /(^|[^\\])'/;
 const UNESCAPED_XML = /&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)|<|>/;
 
@@ -253,9 +259,6 @@ for (const [dir, code] of wanted) {
     if (value === undefined) errors.push(`android ${code}: missing ${key}`);
     else if (value.trim().length === 0)
       errors.push(`android ${code}: empty ${key}`);
-    // aapt2 rejects a bare apostrophe inside <string>, so an orthography that
-    // writes them (Malagasy's haraton'ny) breaks the build rather than degrading
-    // it. The XML metacharacters below are the parser's problem, not aapt's.
     else if (BARE_APOSTROPHE.test(value))
       errors.push(
         `android ${code}: unescaped apostrophe in ${key}, write \\' instead`,

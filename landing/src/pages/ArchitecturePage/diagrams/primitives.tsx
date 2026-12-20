@@ -3,7 +3,7 @@ export const MUTED = "var(--dg-mute)";
 export const LINE = "var(--dg-line)";
 export const FILL = "var(--dg-fill)";
 export const SOFT = "var(--dg-soft)";
-export const MONO = "JetBrains Mono, ui-monospace, monospace";
+export const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 
 export function Arrow({ id }: { id: string }) {
   return (
@@ -75,7 +75,15 @@ export function Box({ x, y, w, h, label, sub, strong, dashed }: BoxProps) {
   );
 }
 
-export function Caption({ x, y, children }: { x: number; y: number; children: string }) {
+export function Caption({
+  x,
+  y,
+  children,
+}: {
+  x: number;
+  y: number;
+  children: string;
+}) {
   return (
     <text
       x={x}

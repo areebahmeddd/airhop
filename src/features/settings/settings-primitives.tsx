@@ -358,9 +358,11 @@ export function SettingLinkRow({
 // thumb reads as a hole punched in the green track and vanishes against the
 // off-track. The off-track uses borderStrong so the control keeps a visible
 // outline on a surface-colored row.
+//
 // A disabled switch is dimmed rather than recolored, so it still reads as on
 // or off at a glance. RN grays the control inconsistently across platforms,
 // so the opacity is set here.
+//
 // It is named after its row unless told otherwise. Disabled goes into the
 // accessibility state on both platforms: RN's Switch puts it there on Android
 // only and leaves iOS to the native control.

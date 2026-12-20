@@ -1,4 +1,4 @@
-// Terms of Service, rendered in-app. Mirrors the content AND structure
+// Terms of Service, rendered in-app. Mirrors the content and structure
 // published at airhop.1mindlabs.org/terms-of-service, with the same sections,
 // order, and bold emphasis.
 //
@@ -23,7 +23,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: "Acceptable use",
     paragraphs: [
-      "You may use Airhop for lawful purposes only. You are responsible for complying with the laws of your jurisdiction, including any regulations governing encrypted communications, radio frequency use, and peer-to-peer networks. Do not use Airhop to facilitate illegal activity or to harm others.",
+      "You may use Airhop for lawful purposes only. You are responsible for complying with the laws of your jurisdiction, including any regulations governing encrypted communications, radio frequency use, and peer-to-peer networks. Do not use Airhop to facilitate illegal activity or to harass, threaten, or otherwise harm others. There is no tolerance for objectionable content or abusive users.",
     ],
   },
   {
@@ -31,6 +31,7 @@ const SECTIONS: LegalSection[] = [
     paragraphs: [
       "Public channels, location channels, and bulletin-board notices are visible to anyone in range or in the same area, including people using other compatible apps. Treat anything posted there as public. You are responsible for what you post.",
       "**There is no central server, so we cannot moderate, edit, or delete what you or anyone else sends.** Deleting your own notice broadcasts a signed retraction that other devices honor, and notices expire on their own, but a copy that has already reached another device may remain there.",
+      "You can block anyone, so you no longer see them or receive their messages, and report abuse to [hi@areeb.dev](mailto:hi@areeb.dev).",
       "If you turn on the internet gateway or the mesh bridge, your device relays other people's public messages over the internet: location-channel traffic for the gateway, public #bluetooth chat for the bridge. You do not author that content and cannot control it.",
     ],
   },

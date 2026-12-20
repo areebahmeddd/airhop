@@ -353,16 +353,19 @@ const targets: Target[] = [
   {
     name: "decodeGroupState",
     decode: decodeGroupState,
-    seed: () =>
-      encodeGroupState({
+    // The creator must be in the roster, or the seed itself is refused.
+    seed: () => {
+      const roster = members();
+      return encodeGroupState({
         groupID: bytes(16),
         name: `g${String(int(1e4))}`,
         epoch: int(1 << 20),
-        members: members(),
-        creatorFingerprint: bytesToHex(bytes(32)),
+        members: roster,
+        creatorFingerprint: roster[0].fingerprint,
         key: bytes(32),
         signature: bytes(64),
-      }),
+      });
+    },
   },
   {
     name: "decodeGroupEnvelope",

@@ -431,8 +431,8 @@ test("M18 a relay cuts a long packet for its narrow link but never re-cuts a fra
 
 test("M19 live DM voice crosses a link too narrow for one sealed frame", async () => {
   // A sealed live frame is padded past what a 182-byte notification carries.
-  // Written whole it is refused at the link and the burst is silent; cut
-  // into fragments, as bitchat sends it, every frame arrives.
+  // Written whole it is refused at the link and the burst is silent; cut into
+  // fragments, every frame arrives.
   const s = (scenario = new Scenario({
     id: "M19",
     title: "live DM voice over a 182-byte link",
@@ -1101,7 +1101,7 @@ test("M07 a recorded voice burst cannot be replayed later at someone else", asyn
 
   // A fresh burst under alice's ID signed by a stranger's key, padded past one
   // frame so it arrives as fragments. Nobody fragments a real burst, and a
-  // reassembled packet is never relayed, so this is a way round the relay
+  // reassembled packet is never relayed, so this is a way around the relay
   // gate; it must meet the same check there.
   const strangerKey = ed25519.utils.randomSecretKey();
   const forgedBurst = randomBytes(8);
@@ -1628,7 +1628,7 @@ test("M12 a photo Airhop sends is reassembled by a bitchat phone", async () => {
 });
 
 test("M13 past 100 MiB of received media, the oldest file goes and the newest plays", async () => {
-  // bitchat keeps received media under a 100 MiB quota, oldest first. The
+  // Received media stays under a 100 MiB quota, oldest evicted first. The
   // disk is filled directly rather than over a radio: it is the eviction that
   // is under test, not 100 MiB of Bluetooth.
   const s = (scenario = new Scenario({

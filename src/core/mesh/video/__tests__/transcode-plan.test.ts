@@ -1,6 +1,5 @@
-// The transcode plan, case for case against bitchat's VideoTranscoder.plan
-// (its VideoTranscoderTests, then the same formula worked by hand), and the
-// Airhop budget above it.
+// The transcode plan, case for case against bitchat's (its own test cases,
+// then the same formula worked by hand), and the Airhop budget above it.
 
 import {
   MAX_BITCHAT_VIDEO_BYTES,

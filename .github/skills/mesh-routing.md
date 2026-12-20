@@ -12,19 +12,19 @@ Which packets a node passes on, how far and how soon, how large packets are cut 
 
 ## Key Files
 
-| Path                                                                              | Holds                                                                                  |
-| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `src/core/mesh/routing/flood-router.ts`                                           | `relayDecision`, `relayLimit`, `FloodRouter` (`seen`, `receive`, `admit`, `originate`) |
-| `src/core/mesh/routing/deduplicator.ts`                                           | The packet-ID seen set (the router holds three: packets, fragments, live media)        |
-| `src/core/mesh/links/write-deadline.ts`                                           | Which packet types are live media, and the deadline their link writes carry            |
-| `src/core/mesh/routing/fragment-manager.ts`                                       | Fragmentation and reassembly                                                           |
-| `src/core/mesh/routing/origin-ttl.ts`                                             | The TTL a broadcast this node authors leaves with                                      |
-| `src/core/mesh/routing/source-route.ts`                                           | `nextHopFor`: following another node's source route                                    |
-| `src/core/mesh/sync/gossip-sync.ts`, `request-sync-manager.ts`, `packet-store.ts` | GCS gossip sync                                                                        |
-| `src/services/mesh-service.ts`                                                    | Ingress gates (`isFreshOrSolicited`, `mayRelay`), dispatch                             |
-| `bitchat/bitchat/Services/RelayController.swift`                                  | Reference: the relay decision                                                          |
-| `bitchat/bitchat/Services/BLE/`                                                   | Reference: `BLEService`, `BLEFragmentHandler`, `BLEIngressPacketGuard`                 |
-| `bitchat/bitchat/Sync/GossipSyncManager.swift`                                    | Reference: gossip sync                                                                 |
+| Path                                                                                                                                       | Holds                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| `src/core/mesh/routing/flood-router.ts`                                                                                                    | `relayDecision`, `relayLimit`, `FloodRouter` (`seen`, `receive`, `admit`, `originate`) |
+| `src/core/mesh/routing/deduplicator.ts`                                                                                                    | The packet-ID seen set (the router holds three: packets, fragments, live media)        |
+| `src/core/mesh/links/write-deadline.ts`                                                                                                    | Which packet types are live media, and the deadline their link writes carry            |
+| `src/core/mesh/routing/fragment-manager.ts`                                                                                                | Fragmentation and reassembly                                                           |
+| `src/core/mesh/routing/origin-ttl.ts`                                                                                                      | The TTL a broadcast this node authors leaves with                                      |
+| `src/core/mesh/routing/source-route.ts`                                                                                                    | `nextHopFor`: following another node's source route                                    |
+| `src/core/mesh/sync/gossip-sync.ts`, `request-sync-manager.ts`, `packet-store.ts`                                                          | GCS gossip sync                                                                        |
+| `src/services/mesh-service.ts`                                                                                                             | Ingress gates (`isFreshOrSolicited`, `mayRelay`), dispatch                             |
+| [`bitchat/Services/RelayController.swift`](https://github.com/permissionlesstech/bitchat/blob/main/bitchat/Services/RelayController.swift) | Reference: the relay decision                                                          |
+| [`bitchat/Services/BLE/`](https://github.com/permissionlesstech/bitchat/tree/main/bitchat/Services/BLE)                                    | Reference: `BLEService`, `BLEFragmentHandler`, `BLEIngressPacketGuard`                 |
+| [`bitchat/Sync/GossipSyncManager.swift`](https://github.com/permissionlesstech/bitchat/blob/main/bitchat/Sync/GossipSyncManager.swift)     | Reference: gossip sync                                                                 |
 
 ## Ingress, in Order
 
@@ -44,21 +44,22 @@ A packet rebuilt from fragments goes through `admit`, not `receive`: it is dedup
 
 ## Relay Decision
 
-`relayDecision` in `flood-router.ts` transcribes bitchat's `RelayController.decide`. TTL is capped at 7 and decremented **before** the relay.
+`relayDecision` in `flood-router.ts` transcribes bitchat's `RelayController.decide`, with live video capped at 2 hops as LIVE_VIDEO_V1 sets. TTL is capped at 7 and decremented **before** the relay.
 
 - **Never relayed:** `REQUEST_SYNC`, relay firmware's update types `0xA0` to `0xA3` (`isRelayFirmwareType`), anything with `ttl <= 1`, and a packet whose sender or recipient is this node. The caller still handles it, which is how an announce under our own ID reveals the identity running elsewhere.
 - **Full depth** (`ttl - 1`): handshakes, and with a recipient `NOISE_ENCRYPTED`, `COURIER_ENV`, `PING`, `PONG`, `NOSTR_CARRIER` and fragments.
 - **Clamped by degree** (`relayLimit`), the relayed copy carrying one less than the cap or its own TTL, whichever is lower:
 
-| Class                                     | Degree ≤ 2 | 3 to 5 | ≥ 6 |
-| ----------------------------------------- | ---------- | ------ | --- |
-| Broadcast fragments, live voice and video | 7          | 7      | 5   |
-| Announces, urgent board posts             | 7          | 7      | 5   |
-| Other broadcasts                          | 7          | 6      | 5   |
+| Class                           | Degree ≤ 2 | 3 to 5 | ≥ 6 |
+| ------------------------------- | ---------- | ------ | --- |
+| Broadcast fragments, live voice | 7          | 7      | 5   |
+| Live video                      | 2          | 2      | 2   |
+| Announces, urgent board posts   | 7          | 7      | 5   |
+| Other broadcasts                | 7          | 6      | 5   |
 
 An all-`0xFF` recipient counts as a broadcast, so such a fragment is clamped rather than relayed at full depth.
 
-**Origin TTL.** A broadcast this node authors (channel, group, board, public file, live voice per burst, live video per stream) draws its TTL from `[ceiling - 2, ceiling]` of `relayLimit` at this node's degree, so the maximum alone does not mark the author. Announces keep `7`, because a directly heard announce is recognized by `ttl === ANNOUNCE_TTL`; directed traffic, prekey bundles and gateway carriers keep `7` too.
+**Origin TTL.** A broadcast this node authors (channel, group, board, public file, live voice per burst, live video per stream) draws its TTL from `[max(2, ceiling - 2), ceiling]` of `relayLimit` at this node's degree, so the maximum alone does not mark the author. Live video's ceiling is `2`, so a stream always starts there. Announces keep `7`, because a directly heard announce is recognized by `ttl === ANNOUNCE_TTL`; directed traffic, prekey bundles and gateway carriers keep `7` too.
 
 **Jitter.** Every relay waits a random delay so a room's relays do not collide: 10 to 35 ms for handshakes, 20 to 60 ms for other directed traffic, 8 to 25 ms for broadcast fragments and live voice and video, and for other broadcasts 10 to 40, 60 to 150, 80 to 180 or 100 to 220 ms at degree ≤ 2, 3 to 5, 6 to 9 and 10 up.
 
@@ -102,13 +103,13 @@ Oldest evicted on overflow. Fragments go in a second set of the same size and ex
 [up to 464 bytes: data]
 ```
 
-512 = 16 v2 header + 8 senderID + 8 recipientID + 13 fragment header + 3 worst-case compression (a payload that shrinks by one byte gains a 4-byte size field) + 464 data. A narrower frame carries its size less those 48 (`fragmentDataSize`). Fragments are unsigned; authenticity belongs to the inner packet, verified after reassembly. A fragment copies only `ttl`, `recipientID` and `IS_RSR` from the packet it carries. The flag is there because bitchat accepts a reassembled sync reply only when every fragment carried it, and Airhop holds a reassembled `IS_RSR` packet to the same rule (`AssemblyInfo.allRSR`).
+512 = 16 v2 header + 8 senderID + 8 recipientID + 13 fragment header + 3 worst-case compression (a payload that shrinks by 1 byte gains a 4-byte size field) + 464 data. A narrower frame carries its size less those 48 (`fragmentDataSize`). Fragments are unsigned; authenticity belongs to the inner packet, verified after reassembly. A fragment copies only `ttl`, `recipientID` and `IS_RSR` from the packet it carries. The flag is there because bitchat accepts a reassembled sync reply only when every fragment carried it, and Airhop holds a reassembled `IS_RSR` packet to the same rule (`AssemblyInfo.allRSR`).
 
-- **No nesting.** A fragment whose inner type is `FRAGMENT` is refused at decode, as bitchat refuses it.
+- **No nesting.** A fragment whose inner type is `FRAGMENT` is refused at decode.
 - **One set of fragments per send, cut for the narrowest link.** A packet goes whole when every Bluetooth link it reaches delivers it whole, and otherwise is cut once for the narrowest of them (`broadcastBluetooth`), so the same fragments fit every neighbor and every hop beyond. A link too narrow for even one fragment (`MIN_FRAGMENT_FRAME`, the 48 bytes of envelope plus the 64-byte minimum) is left out of that choice and takes only what fits it whole, so one such neighbor cannot shrink everyone's fragments to nothing. A peer's roomiest link comes first.
-- **Never cut a fragment again.** A relayed `FRAGMENT` goes whole, as bitchat sends it, to every link it fits and none narrower than `MIN_FRAGMENT_FRAME`, so a short last fragment cannot open an assembly the rest of its stream never reaches (`fragmentFloor`). bitchat's own fragments can exceed 512 bytes (below), and a fragment wrapped in fragments is dropped there.
+- **Never cut a fragment again.** A relayed `FRAGMENT` goes whole to every link it fits and none narrower than `MIN_FRAGMENT_FRAME`, so a short last fragment cannot open an assembly the rest of its stream never reaches (`fragmentFloor`). bitchat's own fragments can exceed 512 bytes (below), and a fragment wrapped in fragments is dropped there.
 - **Refused before it starts.** A send that would need more than 10,000 fragments, the most a receiver accepts, fails before its first fragment (`canFragment`). A paced Bluetooth file also has a floor of its own: the narrowest frame that lands it within half the receiver's 5-minute assembly lifetime (`PACED_SEND_LIMIT_MS`, `smallestFragmentFrame`). In a room a neighbor under that floor is left out of the budget and the fanout, as one under `MIN_FRAGMENT_FRAME` is, since it could not finish the file anyway; the file is refused only when no Bluetooth neighbor clears it and no Wi-Fi Aware or LAN one is there. A DM whose link is under it fails. Only a large file meets it: 1 MiB to the room misses a 182-byte neighbor and reaches the rest in full frames.
-- **Live frames are cut unpaced.** A sealed live packet (DM or group voice, DM video) too long for its link goes as fragments written back to back with the live deadline (`sendLiveOnLink`), as bitchat sends it; a full-frame link still takes it in one write. Public live packets fit a full frame and skip a narrower link.
+- **Live frames are cut unpaced.** A sealed live packet (DM or group voice, DM video) too long for its link goes as fragments written back to back with the live deadline (`sendLiveOnLink`); a full-frame link still takes it in one write. Public live packets fit a full frame and skip a narrower link.
 
 | Parameter                 | Value                                                                                   |
 | ------------------------- | --------------------------------------------------------------------------------------- |

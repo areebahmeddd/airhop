@@ -7,10 +7,9 @@
 
 import appConfig from "../../app.json";
 
-// This build's version, not the newest release on GitHub. The Version screen
-// fetches that separately when the user asks it to check for updates. Always
-// plain X.Y.Z, a release candidate included, since iOS takes nothing else and
-// device transfer compares it numerically.
+// This build's version, not the newest release. Always plain X.Y.Z, a release
+// candidate included, since iOS takes nothing else and device transfer compares
+// it numerically.
 export const APP_VERSION: string = appConfig.expo.version;
 
 // The last two digits of the build number (the Android versionCode and iOS
@@ -34,10 +33,6 @@ export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`;
 // GitHub redirects /releases/latest to the newest published release, so this
 // opens the current release notes with no network round trip of its own.
 export const LATEST_RELEASE_PAGE = `${GITHUB_URL}/releases/latest`;
-
-// Returns the newest release as JSON (tag_name, html_url). Used only by the
-// manual "Check for updates" action.
-export const LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 
 export const NEW_ISSUE_URL = `${GITHUB_URL}/issues/new`;
 

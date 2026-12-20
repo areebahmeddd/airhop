@@ -14,7 +14,6 @@ export const strings = {
 
   "footer.aria": "Footer",
   "footer.tagline": "Private mesh communication",
-  "footer.credit": "© Made with {heart} by {author}",
   "footer.group.download": "Download",
   "footer.group.resources": "Resources",
   "footer.group.social": "Social",
@@ -31,13 +30,14 @@ export const strings = {
   "footer.link.terms": "Terms of Service",
   "footer.link.privacy": "Privacy Policy",
   "footer.link.license": "Project License",
+  "footer.credit": "© Made with {heart} by {author}",
 
-  "settings.theme.group": "Color theme",
-  "settings.theme.light": "Light theme",
-  "settings.theme.dark": "Dark theme",
   "settings.language.label": "Language",
   "settings.language.suggestion": "View this page in English",
   "settings.language.dismiss": "Dismiss",
+  "settings.theme.group": "Color theme",
+  "settings.theme.light": "Light theme",
+  "settings.theme.dark": "Dark theme",
 
   "home.hero.release": "Latest release",
   "home.hero.title": "Messaging that works without the internet.",
@@ -47,12 +47,14 @@ export const strings = {
   "home.hero.body.no_accounts": "no accounts",
   "home.hero.body.no_tracking": "no tracking",
   "home.hero.download": "Download the app",
-  "home.hero.badges": "MIT licensed · Free and open source · Works with bitchat",
   "home.hero.group.mobile": "Mobile",
   "home.hero.group.other": "Other",
   "home.hero.option.zapstore": "Signed on Nostr",
   "home.hero.option.apk": "Direct download",
   "home.hero.option.soon": "Coming soon",
+  "home.hero.option.relay": "Relay node",
+  "home.hero.badges":
+    "MIT licensed · Free and open source · Works with bitchat",
 
   "home.about.eyebrow": "What is Airhop",
   "home.about.title": "Most apps depend on a central server.",
@@ -66,7 +68,7 @@ export const strings = {
   "home.about.body.identity":
     "Your identity is an {ed25519} key pair generated on your device and stored in {ios_keychain} or {android_keystore}. There are no accounts, no registrations, and nothing that touches any server, so deleting the app leaves nothing that links back to you.",
   "home.about.body.crypto":
-    "Every session uses the {noise} protocol for an authenticated handshake. Live direct messages use the {ratchet} algorithm, so a key leaked later cannot open messages already sent. Panic wipe destroys all keys and messages in seconds.",
+    "Every session uses the {noise} protocol for an authenticated handshake. Live direct messages use the {ratchet} algorithm, so a key leaked later cannot open messages already sent. Panic wipe destroys all keys and messages in under a second.",
   "home.about.body.internet":
     "When you and a contact are out of Bluetooth range, {nostr} relays serve as an internet bridge, using {nip17}-shaped gift-wrapped direct messages, so the mesh extends globally whenever both of you are online. {tor} support is available on both iOS and Android, using {arti}, with {obfs4}, {snowflake} and {webtunnel} bridges for networks that block Tor.",
   "home.about.optional.title": "Airhop has optional features you can enable:",
@@ -84,9 +86,11 @@ export const strings = {
   "home.situations.disaster.line":
     "Towers are down. A notice on the board reaches whoever walks past.",
   "home.situations.offgrid.label": "Off-grid",
-  "home.situations.offgrid.line": "Two days into the trail. The last bar disappeared yesterday.",
+  "home.situations.offgrid.line":
+    "Two days into the trail. The last bar disappeared yesterday.",
   "home.situations.protest.label": "Protest",
-  "home.situations.protest.line": "A QR code on a flyer opens an encrypted channel for the march.",
+  "home.situations.protest.line":
+    "A QR code on a flyer opens an encrypted channel for the march.",
   "home.situations.festival.label": "Festival",
   "home.situations.festival.line":
     "No signal at the grounds. Messages hop through strangers’ phones.",
@@ -117,7 +121,7 @@ export const strings = {
     "The wallet screen of the Airhop app, showing an ecash balance that can be sent over Bluetooth.",
   "home.showcase.identity.title": "Identity",
   "home.showcase.identity.caption":
-    "No sign up, no phone number, no email. Just a key that never leaves this phone.",
+    "No sign up, no phone number, no email. Just a key that lives only on your phone.",
   "home.showcase.identity.alt":
     "The profile screen of the Airhop app, showing an identity generated on the device with no account.",
 
@@ -156,23 +160,29 @@ export const strings = {
   "home.features.messaging.summary":
     "Everything a messenger has, with zero infrastructure behind it.",
   "home.features.messaging.dms.name": "Private DMs",
-  "home.features.messaging.dms.line": "End-to-end encrypted, with delivery and read receipts.",
-  "home.features.messaging.location.name": "Location channels",
-  "home.features.messaging.location.line": "Rooms tied to a place, from one block to a region.",
+  "home.features.messaging.dms.line":
+    "End-to-end encrypted, with delivery and read receipts.",
   "home.features.messaging.groups.name": "Private channels and groups",
-  "home.features.messaging.groups.line": "Invite links for a room, or a signed list of up to 64.",
+  "home.features.messaging.groups.line":
+    "Invite links for a room, or a signed list of up to 64.",
+  "home.features.messaging.location.name": "Location channels",
+  "home.features.messaging.location.line":
+    "Rooms tied to a place, from one block to a region.",
   "home.features.messaging.board.name": "Bulletin board",
-  "home.features.messaging.board.line": "Notices pinned to an area for up to 7 days.",
+  "home.features.messaging.board.line":
+    "Notices pinned to an area for up to 7 days.",
+  "home.features.messaging.files.name": "Photos, video and files",
+  "home.features.messaging.files.line":
+    "Any format, up to 1 MiB, with no signal needed.",
+  "home.features.messaging.notes.name": "Voice notes",
+  "home.features.messaging.notes.line":
+    "Recorded audio, faster than typing directions.",
   "home.features.messaging.voice.name": "Live voice and video",
   "home.features.messaging.voice.line":
     "Hold the mic to talk, or stream live video, to anyone in range.",
   "home.features.messaging.ring.name": "Ring",
   "home.features.messaging.ring.line":
     "Make a nearby contact's phone ring so they check their messages.",
-  "home.features.messaging.notes.name": "Voice notes",
-  "home.features.messaging.notes.line": "Recorded audio, faster than typing directions.",
-  "home.features.messaging.files.name": "Photos, video and files",
-  "home.features.messaging.files.line": "Any format, up to 1 MiB, with no signal needed.",
   "home.features.messaging.forward.name": "Store-and-forward",
   "home.features.messaging.forward.line":
     "Sealed and carried by a nearby phone until it reaches them.",
@@ -180,51 +190,65 @@ export const strings = {
   "home.features.identity.title": "Identity",
   "home.features.identity.summary": "Nothing to register, nothing to seize.",
   "home.features.identity.keys.name": "Key pair identity",
-  "home.features.identity.keys.line": "Made on this phone, stored in the OS keychain.",
+  "home.features.identity.keys.line":
+    "Made on this phone, stored in the OS keychain.",
   "home.features.identity.names.name": "Human-readable names",
-  "home.features.identity.names.line": "Derived from your key, never chosen or registered.",
+  "home.features.identity.names.line":
+    "Derived from your key, never chosen or registered.",
   "home.features.identity.qr.name": "QR contacts",
-  "home.features.identity.qr.line": "One scan carries their keys, not just their name.",
+  "home.features.identity.qr.line":
+    "One scan carries their keys, not just their name.",
   "home.features.identity.forward.name": "Forward secrecy",
-  "home.features.identity.forward.line": "A leaked key cannot unlock past messages.",
+  "home.features.identity.forward.line":
+    "A leaked key cannot unlock past messages.",
   "home.features.identity.move.name": "Transfer to a new phone",
   "home.features.identity.move.line":
     "Chats and wallet move over, then the old phone erases itself.",
   "home.features.identity.panic.name": "Panic wipe",
-  "home.features.identity.panic.line": "Every key and message destroyed in seconds.",
+  "home.features.identity.panic.line":
+    "Every key and message destroyed in under a second.",
 
   "home.features.networking.title": "Networking",
   "home.features.networking.summary": "The phones are the network.",
   "home.features.networking.mesh.name": "Bluetooth mesh",
-  "home.features.networking.mesh.line": "No internet, no router, on phones people already own.",
-  "home.features.networking.lan.name": "Local network",
-  "home.features.networking.lan.line": "Shared Wi-Fi or a hotspot, iPhone and Android together.",
+  "home.features.networking.mesh.line":
+    "No internet, no router, on phones people already own.",
   "home.features.networking.hops.name": "Multi-hop relay",
-  "home.features.networking.hops.line": "Every phone passes messages on, up to 7 hops.",
+  "home.features.networking.hops.line":
+    "Every phone passes messages on, up to 7 hops.",
+  "home.features.networking.wifi.name": "Wi-Fi fast path",
+  "home.features.networking.wifi.line":
+    "Faster transfers between two Androids or two iPhones.",
+  "home.features.networking.lan.name": "Local network",
+  "home.features.networking.lan.line":
+    "Shared Wi-Fi or a hotspot, iPhone and Android together.",
   "home.features.networking.bridge.name": "Mesh bridge",
   "home.features.networking.bridge.line":
     "Links your public chat with a crowd out of range, over the internet.",
-  "home.features.networking.wifi.name": "Wi-Fi fast path",
-  "home.features.networking.wifi.line": "Faster transfers between two Androids or two iPhones.",
   "home.features.networking.bitchat.name": "bitchat compatible",
-  "home.features.networking.bitchat.line": "Both apps join the same mesh with no setup.",
+  "home.features.networking.bitchat.line":
+    "Both apps join the same mesh with no setup.",
 
   "home.features.internet.title": "Internet",
   "home.features.internet.summary": "An extension, never a requirement.",
   "home.features.internet.nostr.name": "Nostr fallback",
-  "home.features.internet.nostr.line": "DMs and location channels keep flowing beyond radio range.",
+  "home.features.internet.nostr.line":
+    "DMs and location channels keep flowing beyond radio range.",
   "home.features.internet.relays.name": "Geo-relay discovery",
-  "home.features.internet.relays.line": "300+ independent public relays, none of them ours.",
+  "home.features.internet.relays.line":
+    "300+ independent public relays, none of them ours.",
   "home.features.internet.gateway.name": "Internet gateway",
   "home.features.internet.gateway.line":
     "Lend your connection so a nearby offline phone reaches location channels.",
   "home.features.internet.tor.name": "Tor integration",
-  "home.features.internet.tor.line": "Routed on both platforms, so relays never see your IP.",
+  "home.features.internet.tor.line":
+    "Routed on both platforms, so relays never see your IP.",
 
   "home.features.optional.title": "Optional",
   "home.features.optional.summary": "Off by default. On when you want it.",
   "home.features.optional.cashu.name": "Cashu ecash",
-  "home.features.optional.cashu.line": "Pay the person beside you with neither phone online.",
+  "home.features.optional.cashu.line":
+    "Pay the person beside you with neither phone online.",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
     "Top up or cash out in bitcoin over the Lightning network.",
@@ -232,7 +256,8 @@ export const strings = {
   "home.features.optional.nutzaps.line":
     "Pay a Nostr contact, locked to their key so only they can spend it.",
   "home.features.optional.recovery.name": "Wallet recovery",
-  "home.features.optional.recovery.line": "12 words rebuild your balance on a new phone.",
+  "home.features.optional.recovery.line":
+    "12 words rebuild your balance on a new phone.",
 
   "home.compare.eyebrow": "How it compares",
   "home.compare.title": "Offline, hardware-free, and open.",
@@ -246,7 +271,8 @@ export const strings = {
   "home.compare.col.open_source": "Open source",
   "home.compare.mark.yes": "Yes",
   "home.compare.mark.no": "No",
-  "home.compare.mark.partial": "Partial, clients are open source, servers are not",
+  "home.compare.mark.partial":
+    "Partial, clients are open source, servers are not",
   "home.compare.mark.partial_hint": "Clients are open source, servers are not",
   "home.compare.transport.servers": "Centralized servers",
   "home.compare.transport.onion": "Onion routing (service nodes)",
@@ -259,7 +285,8 @@ export const strings = {
   "home.explore.sub":
     "The code, protocol, and plans are public. So are the limitations. Check them yourself before taking our word for it.",
   "home.explore.audit.chip": "Audit pending",
-  "home.explore.audit.headline": "Airhop has not yet had an external security audit.",
+  "home.explore.audit.headline":
+    "Airhop has not yet had an external security audit.",
   "home.explore.audit.body":
     "{headline} All code is personally reviewed and run through a {review} before shipping, and the cryptographic library it uses is Cure53 audited, but that is not a substitute for a formal audit of the app itself. One is planned for {version}. Do not rely on it for sensitive use cases until then.",
   "home.explore.audit.link.review": "security review agent",
@@ -279,7 +306,8 @@ export const strings = {
   "home.explore.vision.desc":
     "Why Airhop exists, and the principles that do not change under pressure.",
   "home.explore.brand.title": "Brand kit",
-  "home.explore.brand.desc": "The pixel bird, color and type tokens, press assets and boilerplate.",
+  "home.explore.brand.desc":
+    "The pixel bird, color and type tokens, press assets and boilerplate.",
 
   "home.contribute.eyebrow": "Support this project",
   "home.contribute.title": "Independent, and in the open.",
@@ -315,7 +343,8 @@ export const strings = {
   "page.terms.title": "Terms of Service",
 
   "page.notfound.title": "Page not found",
-  "page.notfound.body": "The page you are looking for does not exist or has been moved.",
+  "page.notfound.body":
+    "The page you are looking for does not exist or has been moved.",
 
   "page.english_only": "This page is available in English only.",
 
@@ -353,7 +382,8 @@ export const strings = {
   "seo.terms.breadcrumb": "Terms of Service",
 
   "seo.notfound.title": "Page Not Found — Airhop",
-  "seo.notfound.description": "The page you are looking for does not exist or has been moved.",
+  "seo.notfound.description":
+    "The page you are looking for does not exist or has been moved.",
 };
 
 export const plurals = {

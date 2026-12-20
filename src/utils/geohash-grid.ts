@@ -152,8 +152,8 @@ export function geohashNeighbors(
   const out: { direction: NeighborDirection; geohash: string }[] = [];
   for (const direction of NEIGHBOR_DIRECTIONS) {
     const [dLat, dLon] = OFFSETS[direction];
-    // Clamp latitude: there is no cell north of the pole, so that neighbor
-    // simply does not exist rather than wrapping to nonsense.
+    // No cell lies past a pole, so that neighbor is skipped rather than
+    // wrapped to nonsense.
     const nextLat = lat + dLat * latStep;
     if (nextLat > 90 || nextLat < -90) continue;
     // Longitude wraps, and the date line is an ordinary edge to a geohash.

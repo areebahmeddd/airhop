@@ -1,6 +1,6 @@
-// What a group shows in place of the composer when there is nothing to send
-// under: an invite's Join or Decline, since nothing is read or sent in a group
-// until the user joins it, and Leave once its creator removed us.
+// What a group shows in place of the composer while nothing can be sent in it:
+// an invite's Join or Decline, since nothing is read or sent in a group until
+// the user joins it, and Leave once its creator has removed them.
 
 import { peerIDFromFingerprint } from "@core/crypto/peer-id";
 import { t, useT } from "@i18n";

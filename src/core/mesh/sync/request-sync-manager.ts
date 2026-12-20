@@ -14,7 +14,7 @@
 // This is why requests are unicast: a broadcast request has no peer to register
 // against, so nothing it draws back can be attributed.
 
-// How long a request stays answerable. Matches bitchat's 30s responseWindow:
+// How long a request stays answerable:
 // long enough for a responder to diff its whole store and stream the misses
 // back over a congested link, short enough that a recorded response is useless
 // by the time it could be replayed.

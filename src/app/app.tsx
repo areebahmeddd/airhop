@@ -3,7 +3,6 @@ import "react-native-get-random-values";
 
 import { loadIdentity } from "@core/crypto/identity";
 import { sweepOrphanedSecrets } from "@core/crypto/keychain";
-import { JetBrainsMono_400Regular } from "@expo-google-fonts/jetbrains-mono";
 import ChannelList from "@features/chat/channel-list";
 import ChatFilterSheet from "@features/chat/chat-filter-sheet";
 import ChatSearchResults from "@features/chat/chat-search-results";
@@ -132,7 +131,6 @@ import { chatListOf, type ChatList } from "@utils/chat-list";
 import { isMeshLink } from "@utils/deep-link";
 import { sumUnread } from "@utils/unread";
 import { peerIDToUsername } from "@utils/username";
-import { useFonts } from "expo-font";
 import { NavigationBar } from "expo-navigation-bar";
 import { StatusBar } from "expo-status-bar";
 import React, {
@@ -302,12 +300,6 @@ function AppContent(): React.JSX.Element {
   // flight, and a wipe supersedes both.
   const bootGeneration = useRef(0);
   const eraseAndBootRef = useRef<(() => void) | null>(null);
-  // Load JetBrains Mono in the background so it is ready the instant a user
-  // picks it under Appearance. Startup is NOT gated on it: the app defaults to
-  // the system monospace, so there is nothing to wait for and a missing/unlinked
-  // font can never delay or hang launch. The mono bits switch over live once it
-  // is loaded (see useThemeColors).
-  useFonts({ JetBrainsMono_400Regular });
   const [onboardingStep, setOnboardingStep] = useState<OnboardingStep | null>(
     null,
   );
@@ -397,8 +389,8 @@ function AppContent(): React.JSX.Element {
     NavigationBar.setStyle(resolvedTheme === "dark" ? "light" : "dark");
   }, [resolvedTheme]);
 
-  // On mount: check for an existing persisted identity. If found, skip
-  // onboarding and start the BLE mesh service immediately.
+  // On mount: read the identity, then boot the mesh with it or show
+  // onboarding.
   useEffect(() => {
     // Wrapped so the launch can be held behind an unfinished wipe below.
     //
@@ -612,7 +604,8 @@ function AppContent(): React.JSX.Element {
       } else {
         cancelSearchRef.current();
       }
-      return true; // prevent default (close app)
+      // Consumed, or back would close the app.
+      return true;
     });
     return () => sub.remove();
   }, [isInThread, isSearching]);
@@ -671,13 +664,8 @@ function AppContent(): React.JSX.Element {
     return () => clearInterval(handle);
   }, [hasTransfers]);
 
-  // Local message notifications. There is no push server: the running process
-  // raises these itself the instant a message lands over any transport (BLE,
-  // WiFi, courier, Nostr), so a backgrounded app still alerts. On Android the
-  // mesh foreground service keeps the process alive to make that possible; on
-  // iOS it fires whenever the OS has the app awake. See notification-service.
-  // The ref lets a notification tap open the right thread without re-registering
-  // the handler on every render.
+  // Lets a notification tap open the right thread without re-registering the
+  // handler on every render.
   const openChannelRef = useRef<(channel: string) => void>(() => undefined);
   // Same trick for the tab navigator, which a tapped nearby-peers notice uses
   // to land on Mesh.
@@ -729,9 +717,10 @@ function AppContent(): React.JSX.Element {
       // Never compare the BLE permission against the last known value and act
       // only on a change. Every blocker that is not a permission (Bluetooth
       // switched off, a grant that has not yet reached the Bluetooth stack)
-      // would then come back to a mesh that decided nothing needed doing. The controller is a reconciler: it reads the
-      // device itself and issues only the calls that change something, so calling
-      // it on every resume is both correct and free.
+      // would then come back to a mesh that decided nothing needed doing. The
+      // controller is a reconciler: it reads the device itself and issues only
+      // the calls that change something, so calling it on every resume is both
+      // correct and free.
       getMeshService()?.retryRadios();
     };
     syncPermissions();
@@ -837,8 +826,7 @@ function AppContent(): React.JSX.Element {
   // Without that the app contradicts itself: the OS notification fires (it is
   // gated on foreground alone, correctly), while the chat store sees the thread
   // as active and files the message as already read, so the user taps the
-  // notification and finds no unread badge and no app icon count. Every
-  // mainstream messenger treats leaving the app as leaving the conversation.
+  // notification and finds no unread badge and no app icon count.
   //
   // Coming back marks it read again, which is the same rule as opening it.
   useEffect(() => {
@@ -935,8 +923,7 @@ function AppContent(): React.JSX.Element {
     openChannelRef.current = openChannel;
   });
 
-  // Open the bell screen and mark its backlog seen, so the badge clears the way
-  // it does when you open any notifications list.
+  // Open the bell screen and mark its backlog seen, which clears the badge.
   function openActivityCenter(): void {
     useActivityStore.getState().markAllSeen();
     setShowActivity(true);
@@ -1006,6 +993,19 @@ function AppContent(): React.JSX.Element {
   useEffect(() => {
     navigateToTabRef.current = navigateToTab;
   });
+
+  // The shell as a first run finds it, after any wipe in this process. A link
+  // or token from before belongs to the identity just destroyed, and the tab
+  // and thread left open (Profile, for a panic wipe) would greet the new one.
+  function resetShellToFirstRun(): void {
+    setLocalPeerID(FALLBACK_PEER_ID);
+    setWelcomeAgreed(false);
+    setWelcomeGreeted(false);
+    setPendingJoinLink(null);
+    setWalletAction(null);
+    setTab("mesh");
+    setChatView({ kind: "list" });
+  }
 
   function openDMFromMesh(channel: string): void {
     setLastThread(channel);
@@ -1153,6 +1153,7 @@ function AppContent(): React.JSX.Element {
               role="sender"
               onErase={() => {
                 setTransferRecovery(null);
+                resetShellToFirstRun();
                 setWipeInProgress(true);
                 eraseAndBootRef.current?.();
               }}
@@ -1193,6 +1194,7 @@ function AppContent(): React.JSX.Element {
             onRetry={() => startBootRef.current?.()}
             onStartOver={() => {
               setKeysUnreadable(false);
+              resetShellToFirstRun();
               setWipeInProgress(true);
               eraseAndBootRef.current?.();
             }}
@@ -1203,8 +1205,7 @@ function AppContent(): React.JSX.Element {
   }
 
   // Render nothing until the identity check resolves, so a returning user never
-  // sees a flash of the welcome screen. The font is not waited for (see
-  // useFonts above).
+  // sees a flash of the welcome screen.
   if (!appReady) {
     return (
       <GestureHandlerRootView style={styles.flexFill}>
@@ -1297,7 +1298,8 @@ function AppContent(): React.JSX.Element {
               {!isInThread && tab !== "profile" && (
                 <View style={styles.header}>
                   {tab === "chats" && chatView.kind === "list" ? (
-                    // Chats header: title left, segmented + New button right
+                    // Chats header: the title, then the segmented control and
+                    // the New button.
                     <>
                       <Text
                         style={styles.headerTitle}
@@ -1467,8 +1469,8 @@ function AppContent(): React.JSX.Element {
                       </View>
                     </>
                   ) : tab === "mesh" ? (
-                    // Mesh header: title left, view toggle + add-contact button
-                    // right. Radar is the default view.
+                    // Mesh header: the title, then the view toggle (radar by
+                    // default) and the add-contact button.
                     <>
                       <Text
                         style={styles.headerTitle}
@@ -1573,8 +1575,8 @@ function AppContent(): React.JSX.Element {
                       </View>
                     </>
                   ) : tab === "wallet" ? (
-                    // Wallet header: title left, the Cashu explainer right, in
-                    // the same icon-box style as Mesh's "add contact" pill.
+                    // Wallet header: the title, then the Cashu explainer in the
+                    // same icon-box style as Mesh's "add contact" pill.
                     <>
                       <Text
                         style={styles.headerTitle}
@@ -1605,7 +1607,6 @@ function AppContent(): React.JSX.Element {
                       </View>
                     </>
                   ) : (
-                    // Standard header: just the title
                     <Text
                       style={styles.headerTitle}
                       numberOfLines={1}
@@ -1737,8 +1738,9 @@ function AppContent(): React.JSX.Element {
                           : undefined
                       }
                       onNavigateToChannel={openChannel}
-                      // Scoped to this thread's list so the back button reflects what the user
-                      // actually returns to, matching the Channels/Direct split.
+                      // Scoped to this thread's list so the back button
+                      // reflects what the user returns to, matching the
+                      // Channels/Direct split.
                       backUnreadCount={
                         chatListOf(openThread) === "dms"
                           ? dmsUnread
@@ -1807,19 +1809,7 @@ function AppContent(): React.JSX.Element {
                         // All that is left here is putting the shell back to
                         // a first-run state.
                         setWipeInProgress(false);
-                        setLocalPeerID(FALLBACK_PEER_ID);
-                        setWelcomeAgreed(false);
-                        setWelcomeGreeted(false);
-                        // A link or token from before the wipe belongs to
-                        // the identity just destroyed.
-                        setPendingJoinLink(null);
-                        setWalletAction(null);
-                        // Reset navigation to the fresh-start landing tab.
-                        // Panic wipe is triggered from Profile, so without this
-                        // the re-onboarded app reopens on the Profile screen
-                        // instead of Mesh.
-                        setTab("mesh");
-                        setChatView({ kind: "list" });
+                        resetShellToFirstRun();
                         setOnboardingStep("welcome");
                       }}
                     />

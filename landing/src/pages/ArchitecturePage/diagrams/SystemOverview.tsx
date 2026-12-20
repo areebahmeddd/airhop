@@ -22,7 +22,14 @@ export function SystemOverview() {
         stroke={LINE}
         strokeDasharray="4 3"
       />
-      <Box x={32} y={54} w={244} h={44} label="src/ui" sub="passive screens, theme tokens" />
+      <Box
+        x={32}
+        y={54}
+        w={244}
+        h={44}
+        label="src/ui"
+        sub="passive screens, theme tokens"
+      />
       <Box
         x={32}
         y={110}
@@ -39,7 +46,14 @@ export function SystemOverview() {
         label="src/store"
         sub="Zustand + MMKV, encrypted at rest"
       />
-      <Box x={32} y={222} w={244} h={44} label="src/services" sub="mesh-service · wallet-service" />
+      <Box
+        x={32}
+        y={222}
+        w={244}
+        h={44}
+        label="src/services"
+        sub="mesh-service · wallet-service"
+      />
       <Box
         x={32}
         y={278}
@@ -61,11 +75,47 @@ export function SystemOverview() {
       <Caption x={352} y={26}>
         TRANSPORT
       </Caption>
-      <Box x={348} y={54} w={200} h={48} label="BLE mesh" sub="no internet · 7 hops" strong />
-      <Box x={348} y={114} w={200} h={48} label="LAN (mDNS)" sub="no internet · one network" />
-      <Box x={348} y={174} w={200} h={48} label="Wi-Fi Aware" sub="no internet · same OS only" />
-      <Box x={348} y={234} w={200} h={48} label="Nostr relays" sub="internet · optional Tor" />
-      <Box x={348} y={294} w={200} h={48} label="Courier" sub="no internet · carried by peers" />
+      <Box
+        x={348}
+        y={54}
+        w={200}
+        h={48}
+        label="BLE mesh"
+        sub="no internet · 7 hops"
+        strong
+      />
+      <Box
+        x={348}
+        y={114}
+        w={200}
+        h={48}
+        label="LAN (mDNS)"
+        sub="no internet · one network"
+      />
+      <Box
+        x={348}
+        y={174}
+        w={200}
+        h={48}
+        label="Wi-Fi Aware"
+        sub="no internet · same OS only"
+      />
+      <Box
+        x={348}
+        y={234}
+        w={200}
+        h={48}
+        label="Nostr relays"
+        sub="internet · optional Tor"
+      />
+      <Box
+        x={348}
+        y={294}
+        w={200}
+        h={48}
+        label="Courier"
+        sub="no internet · carried by peers"
+      />
       <Box
         x={348}
         y={354}

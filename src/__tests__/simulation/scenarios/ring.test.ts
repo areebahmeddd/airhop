@@ -180,7 +180,7 @@ test("RG03 a ring lands, and opening the thread answers it", async () => {
 test("RG04 a refused ring is answered with the reason, never left ringing", async () => {
   const s = (scenario = new Scenario({
     id: "RG04",
-    title: "grant revoked between proof and ring; then the cooldown",
+    title: "the cooldown, then a grant revoked between proof and ring",
   }));
   const { alice, bob } = await acquainted(s);
   bob.allowRing(alice.peerID, true);

@@ -371,7 +371,7 @@ export default function DepositSheet({
   );
 }
 
-// For the Lightning wallet the user pays it FROM.
+// Hands the invoice to the Lightning wallet that will pay it.
 function openInvoiceInWallet(invoice: string): Promise<void> {
   return handOffToWallet(`lightning:${invoice}`);
 }
@@ -394,7 +394,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     scrollSheet: {
       maxHeight: "80%",
     },
-    // A scrolling body's own spacing.
     sheetBody: {
       gap: Spacing.md,
     },
@@ -481,6 +480,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.textInverse,
       fontWeight: FontWeight.bold,
     },
+    // White in both themes: a scanner wants dark modules on a light ground.
     qrFrame: {
       alignSelf: "center",
       padding: Spacing.base,
