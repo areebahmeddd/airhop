@@ -141,13 +141,18 @@ for (const code of lprojs) {
 // every `pt-*` outside Brazil, which is what those countries write.
 const PARENT_QUALIFIER = { "pt-PT": "values-pt" };
 
+// Android still matches Indonesian, Hebrew and Yiddish resources by their
+// retired ISO codes, so `values-id` goes unread under an Indonesian locale.
+const LEGACY_LANGUAGE = { id: "in", he: "iw", yi: "ji" };
+
 // Otherwise the legacy qualifier takes a two-letter language and a `-r` region;
 // a script, or a three-letter language, needs the `b+` form. A subtag's length
 // separates the two: `Hans` is a script, `BR` a region.
 function qualifier(code) {
   const parent = PARENT_QUALIFIER[code];
   if (parent !== undefined) return parent;
-  const [lang, sub] = code.split("-");
+  const [bcp47, sub] = code.split("-");
+  const lang = LEGACY_LANGUAGE[bcp47] ?? bcp47;
   if (sub !== undefined) {
     return sub.length === 2
       ? `values-${lang}-r${sub.toUpperCase()}`
