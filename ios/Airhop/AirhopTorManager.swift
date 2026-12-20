@@ -235,8 +235,7 @@ public final class AirhopTorManager: ObservableObject {
     // listener and may reach the network. None of that belongs on the thread
     // drawing the settings screen.
     //
-    // Strong: the manager is the app's singleton, so there is no cycle to
-    // break, and a weak capture is a var the main-actor hops cannot share.
+    // Strong: the manager is the app's singleton, so there is nothing to leak.
     Task.detached(priority: .userInitiated) {
       // Transports first, because Arti needs the ports they landed on and
       // those are assigned by the library rather than chosen.
