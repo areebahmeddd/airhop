@@ -559,9 +559,8 @@ jobs:
           overwrite_files: false
           draft: true
 
-  # The release stays a draft until its assets are on it, so a failed build
-  # never leaves a public release, or a "latest", without its APK. TestFlight
-  # is not waited on: the GitHub release carries nothing from it.
+  # Kept a draft until every asset is on it, so a failed build never publishes
+  # an empty release. Not gated on TestFlight, which attaches nothing here.
   publish:
     name: Publish release
     runs-on: ubuntu-24.04
