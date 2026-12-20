@@ -85,6 +85,16 @@ export async function locationPermissionState(): Promise<{
   }
 }
 
+// A live fix. Only one the user asked for may raise Android's "turn on
+// location accuracy" dialog: with location off, any other would cover the
+// screen at every launch and every refresh.
+function liveFix(asked: boolean): Promise<Location.LocationObject> {
+  return Location.getCurrentPositionAsync({
+    accuracy: Location.Accuracy.Balanced,
+    mayShowUserSettingsDialog: asked,
+  });
+}
+
 // Current coarse position, or null if unavailable or denied. Served from a
 // short cache so several callers on one screen do not each trigger a fix.
 //
@@ -122,9 +132,7 @@ export async function getCoarseLocation(
     const resolved =
       position ??
       (await withTimeout<Location.LocationObject | null>(
-        Location.getCurrentPositionAsync({
-          accuracy: Location.Accuracy.Balanced,
-        }),
+        liveFix(false),
         COARSE_FIX_TIMEOUT_MS,
         null,
       ));
@@ -170,8 +178,8 @@ function pinnable(position: Location.LocationObject | null): boolean {
 }
 
 // A recent fix for a location pin, or null if denied, off, too slow, or too
-// coarse to point at anything.
-export async function getPinLocation(): Promise<PinFix | null> {
+// coarse to point at anything. `asked` is whether the user asked for it.
+export async function getPinLocation(asked = true): Promise<PinFix | null> {
   if (!(await hasLocationPermission())) return null;
   try {
     const lastKnown = await Location.getLastKnownPositionAsync({
@@ -181,9 +189,7 @@ export async function getPinLocation(): Promise<PinFix | null> {
     const position = pinnable(lastKnown)
       ? lastKnown
       : await withTimeout<Location.LocationObject | null>(
-          Location.getCurrentPositionAsync({
-            accuracy: Location.Accuracy.Balanced,
-          }),
+          liveFix(asked),
           PIN_FIX_TIMEOUT_MS,
           null,
         );
@@ -217,7 +223,7 @@ export async function getFreshLocation(): Promise<Coords | null> {
     return hereCache;
   }
   const generation = hereGeneration;
-  hereInFlight ??= getPinLocation().finally(() => {
+  hereInFlight ??= getPinLocation(false).finally(() => {
     hereInFlight = null;
   });
   const fix = await hereInFlight;
