@@ -269,7 +269,6 @@ final class AirhopVideoCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDel
 enum VideoError: Error {
   case permission
   case camera
-  case encoder
 }
 
 // MARK: - Module

@@ -410,8 +410,8 @@ final class VideoTranscodePass {
 // never asked again, and would hold the group, and every transcode queued
 // behind this one, forever. A watchdog on the pump's queue finishes it once
 // the writer or reader has stopped. All of a pump's state is touched only on
-// its queue.
-final class VideoTranscodePump {
+// its queue, which is what makes it safe to hand between queues.
+final class VideoTranscodePump: @unchecked Sendable {
   // How often the watchdog looks. A failure is rare and final, so half a
   // second late costs nothing.
   private static let watchdogInterval: DispatchTimeInterval = .milliseconds(500)

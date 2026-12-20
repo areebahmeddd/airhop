@@ -221,7 +221,7 @@ private actor WiFiAwareTransport {
       )
       .run { found in
         for endpoint in found {
-          Task { await self.considerDial(endpoint) }
+          Task { self.considerDial(endpoint) }
         }
       }
     } catch {

@@ -234,7 +234,10 @@ public final class AirhopTorManager: ObservableObject {
     // acquires Arti's state-directory lock, and starting a transport opens a
     // listener and may reach the network. None of that belongs on the thread
     // drawing the settings screen.
-    Task.detached(priority: .userInitiated) { [weak self] in
+    //
+    // Strong: the manager is the app's singleton, so there is no cycle to
+    // break, and a weak capture is a var the main-actor hops cannot share.
+    Task.detached(priority: .userInitiated) {
       // Transports first, because Arti needs the ports they landed on and
       // those are assigned by the library rather than chosen.
       //
@@ -243,7 +246,7 @@ public final class AirhopTorManager: ObservableObject {
       // to have one.
       guard let ports = AirhopIPtProxy.shared.start(AirhopTransport.named(in: lines)) else {
         await MainActor.run {
-          self?.failAttempt(epoch)
+          self.failAttempt(epoch)
           completion?(.transports)
         }
         return
@@ -266,7 +269,7 @@ public final class AirhopTorManager: ObservableObject {
         AirhopIPtProxy.shared.stop()
       }
       await MainActor.run {
-        guard let self, epoch == self.attemptEpoch else {
+        guard epoch == self.attemptEpoch else {
           // Superseded by a later attempt, which owns the outcome.
           // Reported as success: the path monitor bumps the epoch on a
           // network change, and failing here would have the JS side
