@@ -304,6 +304,21 @@ export function isGroupAdmin(
   );
 }
 
+// The creator stays in the roster and the admin list of every state: the
+// creator pin reads the creator's key from the roster, and bitchat refuses a
+// state that drops either.
+function keepsCreator(
+  state: Pick<
+    GroupStatePayload,
+    "creatorFingerprint" | "adminFingerprints" | "members"
+  >,
+): boolean {
+  return (
+    state.members.some((m) => m.fingerprint === state.creatorFingerprint) &&
+    groupAdmins(state).includes(state.creatorFingerprint)
+  );
+}
+
 export function groupStateSigner(
   state: Pick<GroupStatePayload, "creatorFingerprint" | "signerFingerprint">,
 ): string {
@@ -570,6 +585,7 @@ export function verifyGroupState(
   opts: GroupStateVerifyOptions = {},
 ): boolean {
   if (payload.members.length > GROUP_MAX_MEMBERS) return false;
+  if (!keepsCreator(payload)) return false;
   const signerFingerprint = groupStateSigner(payload);
   const signer = payload.members.find(
     (m) => m.fingerprint === signerFingerprint,
@@ -808,6 +824,12 @@ export function decodeGroupState(data: Uint8Array): GroupStatePayload | null {
       return null;
     }
   }
+  const admins = adminFingerprints ?? [creatorFingerprint];
+  if (
+    !keepsCreator({ creatorFingerprint, adminFingerprints: admins, members })
+  ) {
+    return null;
+  }
   return {
     groupID,
     name,
@@ -815,7 +837,7 @@ export function decodeGroupState(data: Uint8Array): GroupStatePayload | null {
     epoch,
     members,
     creatorFingerprint,
-    adminFingerprints: adminFingerprints ?? [creatorFingerprint],
+    adminFingerprints: admins,
     signerFingerprint: signerFingerprint ?? creatorFingerprint,
     crewModeEnabled,
     signature,

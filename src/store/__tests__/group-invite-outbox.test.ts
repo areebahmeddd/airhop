@@ -28,7 +28,7 @@ function state(groupByte: number, epoch: number): Uint8Array {
         nickname: "ana",
       },
     ],
-    creatorFingerprint: "cd".repeat(32),
+    creatorFingerprint: "ab".repeat(32),
     key: new Uint8Array(32).fill(epoch),
     signature: new Uint8Array(64),
   };
