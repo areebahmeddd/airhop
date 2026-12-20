@@ -623,7 +623,7 @@ export default function ArchitecturePage() {
               <p>
                 Display names are not chosen and cannot be registered. The peer ID is{" "}
                 <C>hex(SHA-256(noiseStaticPub)).slice(0, 16)</C>, and the display name is a
-                deterministic function of its first two bytes, so <C>swift-falcon-6925</C> is a
+                deterministic function of its first 2 bytes, so <C>swift-falcon-6925</C> is a
                 label for a key, not proof of one. There are only 65,536 such names, and anyone can
                 generate keys until one matches. To bind a name to a person you actually know, scan
                 their QR code: the card carries their real public keys, and the peer ID is checked
@@ -808,7 +808,7 @@ export default function ArchitecturePage() {
                 both apps spread a message the same distance.
               </p>
 
-              <Figure caption="A message crossing four hops of the seven it is allowed. Both arms of each loop deliver a copy, but a phone forwards only the first one it sees.">
+              <Figure caption="A message crossing 4 hops of the 7 it is allowed. Both arms of each loop deliver a copy, but a phone forwards only the first one it sees.">
                 <FloodPropagation />
               </Figure>
 
@@ -1200,7 +1200,7 @@ export default function ArchitecturePage() {
 
               <p>
                 A video can be any length, but{" "}
-                <strong className="text-ink">up to one minute of it is sent</strong>. Before
+                <strong className="text-ink">up to 1 minute of it is sent</strong>. Before
                 sending, a trimmer under the preview lets you pick which minute, or any shorter
                 part; left alone, a longer video sends its first minute. That part is then shrunk to
                 whoever receives it, the same way a photo is. Anything a bitchat phone might get, in
@@ -1281,8 +1281,8 @@ export default function ArchitecturePage() {
                 30 to 60 ms. The receiver then holds 350 ms of audio before starting, which is what
                 turns an irregular stream of packets into a voice.{" "}
                 <strong className="text-ink">
-                  Mouth to ear is about half a second on one hop, and stays under a second across
-                  three.
+                  Mouth to ear is about half a second on 1 hop, and stays under a second across
+                  3 hops.
                 </strong>{" "}
                 Relaying voice uses a tighter jitter window than ordinary traffic (8 to 25 ms rather
                 than up to 220) for exactly this reason: the ordinary window would spend the whole
@@ -1355,7 +1355,7 @@ export default function ArchitecturePage() {
                 head={["Quality", "Picture", "Rate", "Meant for"]}
                 rows={[
                   ["Low", "144 x 192, 8 fps", "18 kbps", "People several hops away"],
-                  ["Medium", "240 x 320, 12 fps", "56 kbps", "One or two hops"],
+                  ["Medium", "240 x 320, 12 fps", "56 kbps", "1 or 2 hops"],
                   ["High", "480 x 640, 24 fps", "360 kbps", "Right next to you"],
                 ]}
               />

@@ -74,12 +74,12 @@ export default function PrivacyPage() {
                 <strong>Private group state.</strong> Group names, member lists, and the current
                 group key are stored locally so you can keep reading the group. A change to the
                 group that a member or a relay has not yet accepted waits on your device, for up to
-                seven days, until it can be delivered. They are removed by panic wipe or by removing
+                7 days, until it can be delivered. They are removed by panic wipe or by removing
                 the app.
               </li>
               <li>
                 <strong>Bulletin-board notices.</strong> Signed public notices, and the deletion
-                markers that retract them, persist until the author's chosen expiry, at most seven
+                markers that retract them, persist until the author's chosen expiry, at most 7
                 days. These are public to the mesh or area they were posted to, not private
                 messages. A note left in a location channel with no expiry goes only to Nostr
                 relays, which keep it under their own policies.
@@ -87,7 +87,7 @@ export default function PrivacyPage() {
               <li>
                 <strong>Media attachments.</strong> Photos, videos, voice notes, and files you send
                 or receive are written to the app's cache so they stay viewable. They are deleted
-                automatically once they pass the retention window set in General (seven days by
+                automatically once they pass the retention window set in General (7 days by
                 default), and also by panic wipe, by clearing the cache in settings, or by removing
                 the app. Received files share a 100 MiB budget, and the oldest are removed first
                 once it is full.
@@ -95,7 +95,7 @@ export default function PrivacyPage() {
               <li>
                 <strong>Queued outgoing messages.</strong> A private message that has not yet been
                 delivered stays in a local queue on your device so it can be sent once the recipient
-                is reachable again. It is <strong>dropped after seven days</strong> if it never goes
+                is reachable again. It is <strong>dropped after 7 days</strong> if it never goes
                 through.
               </li>
               <li>
@@ -498,7 +498,7 @@ export default function PrivacyPage() {
             <h2 className="text-ink text-base font-semibold">How long data is kept</h2>
             <ul className="marker:text-mute list-disc space-y-2 ps-5 text-[15px] leading-[1.75]">
               <li>
-                <strong>Undelivered private messages:</strong> until delivered, or seven days,
+                <strong>Undelivered private messages:</strong> until delivered, or 7 days,
                 whichever comes first.
               </li>
               <li>
@@ -507,11 +507,11 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Public bulletin-board notices:</strong> until the author's chosen expiry, at
-                most seven days.
+                most 7 days.
               </li>
               <li>
                 <strong>Media attachments:</strong> deleted automatically after the window you
-                choose in General (seven days by default, or 14 or 30). There is no keep-forever
+                choose in General (7 days by default, or 14 or 30). There is no keep-forever
                 option. Also removed by clearing the cache, a panic wipe, or removing the app.
               </li>
               <li>
