@@ -1295,7 +1295,7 @@ export const strings: Strings = {
   "wallet.send.send_amount": "Envoyer {amount}",
   "wallet.send.sent_to": "{amount} {unit} envoyés à {name}",
   "wallet.send.sent_to_body":
-    "{route} Il reste récupérable dans Activité jusqu’à ce que tu confirmes la réception, ou que le mint nous dise que le jeton a été encaissé.",
+    "{route} Il reste récupérable dans Activité jusqu’à ce que tu confirmes la réception, ou que le mint indique que le jeton a été encaissé.",
   "wallet.send.copy_token": "Copier le jeton",
   "wallet.send.share_token": "Partager le jeton",
   "wallet.send.open_in_wallet": "Ouvrir ce jeton dans un autre portefeuille",
@@ -2258,7 +2258,7 @@ export const strings: Strings = {
     "En maintenant le micro, ta voix part vers tous ceux qui sont à portée du Bluetooth pendant que tu parles, et la leur sort de ton téléphone. Quand tu relâches, le même son part aussi sous forme de note vocale.",
   "settings.conn.live_voice_off_title": "Désactiver la voix en direct ?",
   "settings.conn.live_voice_off_body":
-    "Maintenir le micro enregistrera plutôt une note vocale. Elle part quand tu relâches, et personne ne l’entend tant qu’il ne la lance pas.",
+    "Tu ne peux plus parler en direct, et la voix en direct des autres n’est pas jouée. Elle arrive tout de même comme une note vocale.",
   "settings.conn.live_video": "Vidéo en direct",
   "settings.conn.live_video_desc":
     "Diffuse ta caméra aux personnes à proximité et regarde la leur",
@@ -2274,7 +2274,7 @@ export const strings: Strings = {
     "Fais passer le trafic Nostr par Tor pour plus de confidentialité",
   "settings.conn.tor_on_title": "Faire passer le trafic Nostr par Tor ?",
   "settings.conn.tor_on_body":
-    "Les relais cesseront de voir ton adresse IP. La connexion prend plus de temps et les messages arrivent plus lentement. Le Bluetooth n’est pas concerné.",
+    "Les relais Nostr cesseront de voir ton adresse IP. La connexion prend plus de temps et les messages arrivent plus lentement. Le Bluetooth n’est pas concerné.",
   "settings.conn.tor_off_title": "Désactiver le routage par Tor ?",
   "settings.conn.tor_off_body":
     "Le trafic Nostr repasse par ta connexion habituelle, donc les relais reverront ton adresse IP. Dans les deux cas, le Bluetooth n’est pas concerné.",
@@ -2330,7 +2330,7 @@ export const strings: Strings = {
     "Tes messages publics sur #bluetooth seront publiés dans ton quartier par internet, pour que des gens hors de portée du Bluetooth puissent les lire. Ton téléphone transportera aussi les messages reliés des téléphones proches avec tes données. Les messages privés ne passent jamais par le pont, et « à proximité seulement » garde un message donné en local.",
   "settings.conn.bridge_off_title": "Désactiver le pont maillé ?",
   "settings.conn.bridge_off_body":
-    "Tes messages publics sur #bluetooth restent de nouveau à portée du Bluetooth, et ton téléphone cesse de transporter les messages reliés pour les autres. Les messages qu’un pont proche apporte par Bluetooth s’affichent toujours ici.",
+    "Tes messages publics sur #bluetooth restent de nouveau à portée du Bluetooth, et ton téléphone cesse de transporter les messages reliés pour les autres.",
   "settings.conn.bridge_needs_location":
     "Le pont maillé a besoin de la localisation",
   "settings.conn.bridge_needs_location_desc":

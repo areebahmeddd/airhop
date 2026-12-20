@@ -2192,7 +2192,7 @@ export const strings: Strings = {
     "マイクを押している間、話す声がBluetooth圏内の全員に届き、相手の声もこの端末で再生されます。指を離すと、同じ音声がボイスメモとしても送信されます。",
   "settings.conn.live_voice_off_title": "ライブ通話をオフにしますか",
   "settings.conn.live_voice_off_body":
-    "マイクを押すと、代わりにボイスメモを録音します。指を離すと送信され、相手が再生するまで誰にも聞かれません。",
+    "ライブ通話で話せなくなり、他の人のライブ通話も再生されなくなります。音声はボイスメモとして届きます。",
   "settings.conn.live_video": "ライブ動画",
   "settings.conn.live_video_desc": "近くの人にカメラを配信し、相手の配信も視聴",
   "settings.conn.live_video_on_title": "ライブ動画をオンにしますか",
@@ -2207,7 +2207,7 @@ export const strings: Strings = {
     "プライバシーを高めるため、Nostrの通信をTor経由にします",
   "settings.conn.tor_on_title": "Nostrの通信をTor経由にしますか",
   "settings.conn.tor_on_body":
-    "リレーからあなたのIPアドレスが見えなくなります。接続に時間がかかり、メッセージの到着も遅くなります。Bluetoothには影響しません。",
+    "NostrリレーからあなたのIPアドレスが見えなくなります。接続に時間がかかり、メッセージの到着も遅くなります。Bluetoothには影響しません。",
   "settings.conn.tor_off_title": "Tor経由の通信をオフにしますか",
   "settings.conn.tor_off_body":
     "Nostrの通信は通常の接続に戻るので、リレーから再びIPアドレスが見えます。どちらにしてもBluetoothには影響しません。",
@@ -2262,7 +2262,7 @@ export const strings: Strings = {
     "あなたの公開#bluetoothメッセージがインターネット経由で近隣に公開され、Bluetooth圏外の人も読めるようになります。あなたの端末は、近くの端末の橋渡しメッセージもあなたの通信で運びます。プライベートメッセージが橋渡しされることはなく、「近くのみ」にすればそのメッセージだけをローカルに留められます。",
   "settings.conn.bridge_off_title": "メッシュブリッジをオフにしますか",
   "settings.conn.bridge_off_body":
-    "あなたの公開#bluetoothメッセージは再びBluetooth圏内に留まり、あなたの端末はほかの人の橋渡しメッセージを運ばなくなります。近くの橋渡し端末がBluetoothで届けるメッセージは、引き続きここに表示されます。",
+    "あなたの公開#bluetoothメッセージは再びBluetooth圏内に留まり、あなたの端末はほかの人の橋渡しメッセージを運ばなくなります。",
   "settings.conn.bridge_needs_location":
     "メッシュブリッジには位置情報が必要です",
   "settings.conn.bridge_needs_location_desc":

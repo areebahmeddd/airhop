@@ -2193,7 +2193,7 @@ export const strings: Strings = {
     "Att hålla in mikrofonen skickar din röst till alla inom Bluetooth-räckhåll medan du talar, och deras röst spelas upp i din telefon. När du släpper skickas samma ljud också som ett röstmeddelande.",
   "settings.conn.live_voice_off_title": "Stänga av direktröst?",
   "settings.conn.live_voice_off_body":
-    "Att hålla in mikrofonen spelar in ett röstmeddelande i stället. Det skickas när du släpper, och ingen hör det förrän de spelar upp det.",
+    "Du kan inte längre prata direkt, och andras direktröst spelas inte upp. Den kommer ändå fram som ett röstmeddelande.",
   "settings.conn.live_video": "Livevideo",
   "settings.conn.live_video_desc":
     "Strömma din kamera till folk i närheten och se deras",
@@ -2209,7 +2209,7 @@ export const strings: Strings = {
     "Skicka Nostr-trafik genom Tor för extra integritet",
   "settings.conn.tor_on_title": "Skicka Nostr-trafik genom Tor?",
   "settings.conn.tor_on_body":
-    "Reläer slutar se din IP-adress. Det tar längre tid att ansluta och meddelanden kommer fram långsammare. Bluetooth påverkas inte.",
+    "Nostr-reläer slutar se din IP-adress. Det tar längre tid att ansluta och meddelanden kommer fram långsammare. Bluetooth påverkas inte.",
   "settings.conn.tor_off_title": "Stänga av Tor-routing?",
   "settings.conn.tor_off_body":
     "Nostr-trafiken går tillbaka över din vanliga uppkoppling, så reläerna ser din IP-adress igen. Bluetooth påverkas inte i något av fallen.",
@@ -2263,7 +2263,7 @@ export const strings: Strings = {
     "Dina öppna #bluetooth-meddelanden publiceras till din stadsdel över internet, så folk bortom Bluetooth-räckhåll kan läsa dem. Din telefon bär också bryggade meddelanden åt telefoner i närheten med din data. Privata meddelanden bryggas aldrig, och ”endast i närheten” håller ett enskilt meddelande lokalt.",
   "settings.conn.bridge_off_title": "Stänga av meshbryggan?",
   "settings.conn.bridge_off_body":
-    "Dina öppna #bluetooth-meddelanden stannar inom Bluetooth-räckhåll igen, och din telefon slutar bära bryggade meddelanden åt andra. Meddelanden som en brygga i närheten för fram över Bluetooth visas fortfarande här.",
+    "Dina öppna #bluetooth-meddelanden stannar inom Bluetooth-räckhåll igen, och din telefon slutar bära bryggade meddelanden åt andra.",
   "settings.conn.bridge_needs_location": "Meshbryggan behöver plats",
   "settings.conn.bridge_needs_location_desc":
     "Den hittar din stadsdel utifrån en platsbestämning. Ge platsbehörighet för att börja brygga.",

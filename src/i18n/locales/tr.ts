@@ -1264,7 +1264,7 @@ export const strings: Strings = {
   "wallet.send.send_amount": "{amount} gönder",
   "wallet.send.sent_to": "{name} kişisine {amount} {unit} gönderildi",
   "wallet.send.sent_to_body":
-    "{route} Aldıklarını onaylayana ya da darphane jetonun bozdurulduğunu bize söyleyene kadar Etkinlik altında geri alınabilir kalır.",
+    "{route} Aldıklarını onaylayana ya da darphane jetonun bozdurulduğunu bildirene kadar Etkinlik altında geri alınabilir kalır.",
   "wallet.send.copy_token": "Jetonu kopyala",
   "wallet.send.share_token": "Jetonu paylaş",
   "wallet.send.open_in_wallet": "Bu jetonu başka bir cüzdanda aç",
@@ -2201,7 +2201,7 @@ export const strings: Strings = {
     "Mikrofonu basılı tutmak, sen konuştukça sesini Bluetooth menzilindeki herkese gönderir ve onların sesi senin telefonunda çalar. Bıraktığında aynı ses sesli not olarak da gönderilir.",
   "settings.conn.live_voice_off_title": "Canlı ses kapatılsın mı?",
   "settings.conn.live_voice_off_body":
-    "Mikrofonu basılı tutmak bunun yerine sesli not kaydeder. Bıraktığında gönderilir ve oynatana kadar kimse duymaz.",
+    "Artık canlı konuşamazsın, başkalarının canlı sesi de çalınmaz. Yine de sesli not olarak gelir.",
   "settings.conn.live_video": "Canlı video",
   "settings.conn.live_video_desc":
     "Kameranı yakındaki kişilere yayınla ve onlarınkini izle",
@@ -2218,7 +2218,7 @@ export const strings: Strings = {
   "settings.conn.tor_on_title":
     "Nostr trafiği Tor üzerinden yönlendirilsin mi?",
   "settings.conn.tor_on_body":
-    "Aktarıcılar IP adresini görmeyi bırakır. Bağlanmak daha uzun sürer ve mesajlar daha yavaş ulaşır. Bluetooth etkilenmez.",
+    "Nostr aktarıcıları IP adresini görmeyi bırakır. Bağlanmak daha uzun sürer ve mesajlar daha yavaş ulaşır. Bluetooth etkilenmez.",
   "settings.conn.tor_off_title": "Tor yönlendirmesi kapatılsın mı?",
   "settings.conn.tor_off_body":
     "Nostr trafiği olağan bağlantına döner, dolayısıyla aktarıcılar IP adresini yeniden görür. Bluetooth her iki durumda da etkilenmez.",
@@ -2271,7 +2271,7 @@ export const strings: Strings = {
     "Herkese açık #bluetooth mesajların internet üzerinden mahallene yayımlanacak, böylece Bluetooth menzilinin ötesindekiler de okuyabilecek. Telefonun ayrıca yakındaki telefonların köprülenen mesajlarını kendi verinle taşıyacak. Özel mesajlar asla köprülenmez ve “yalnızca yakında” tek bir mesajı yerel tutar.",
   "settings.conn.bridge_off_title": "Mesh köprüsü kapatılsın mı?",
   "settings.conn.bridge_off_body":
-    "Herkese açık #bluetooth mesajların yeniden Bluetooth menzilinde kalır ve telefonun başkaları için köprülenen mesajları taşımayı bırakır. Yakındaki bir köprünün Bluetooth ile getirdiği mesajlar burada görünmeye devam eder.",
+    "Herkese açık #bluetooth mesajların yeniden Bluetooth menzilinde kalır ve telefonun başkaları için köprülenen mesajları taşımayı bırakır.",
   "settings.conn.bridge_needs_location": "Mesh köprüsü konum gerektiriyor",
   "settings.conn.bridge_needs_location_desc":
     "Mahalleni bir konum tespitinden bulur. Köprülemeyi başlatmak için konum izni ver.",

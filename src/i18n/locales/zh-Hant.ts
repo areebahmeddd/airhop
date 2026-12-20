@@ -2052,7 +2052,7 @@ export const strings: Strings = {
     "按住麥克風時，你說的話會邊說邊送給藍牙範圍內的每個人，他們的聲音也會在你手機上播放。放開後，同一段語音還會作為語音留言送出。",
   "settings.conn.live_voice_off_title": "要關閉即時語音嗎？",
   "settings.conn.live_voice_off_body":
-    "按住麥克風會改成錄一則語音留言。放開後才送出，別人不點開就聽不到。",
+    "你將無法再即時通話，別人的即時語音也不會播放。它仍會作為語音留言送達。",
   "settings.conn.live_video": "直播影片",
   "settings.conn.live_video_desc": "向附近的人直播你的相機，也觀看他們的直播",
   "settings.conn.live_video_on_title": "要開啟直播影片嗎？",
@@ -2066,7 +2066,7 @@ export const strings: Strings = {
   "settings.conn.tor_desc": "把 Nostr 流量經 Tor 轉送，多一層隱私",
   "settings.conn.tor_on_title": "要把 Nostr 流量經 Tor 轉送嗎？",
   "settings.conn.tor_on_body":
-    "中繼將看不到你的 IP 位址。連線會比較久，訊息也來得比較慢。藍牙不受影響。",
+    "Nostr 中繼將看不到你的 IP 位址。連線會比較久，訊息也來得比較慢。藍牙不受影響。",
   "settings.conn.tor_off_title": "要關閉 Tor 路由嗎？",
   "settings.conn.tor_off_body":
     "Nostr 流量會回到你原本的連線上，中繼又看得到你的 IP 位址了。不管哪一種，藍牙都不受影響。",
@@ -2118,7 +2118,7 @@ export const strings: Strings = {
     "你在公開 #bluetooth 裡的訊息會透過網路發布到你所在的鄰里，所以藍牙範圍外的人也讀得到。你的手機還會用你的行動數據，為附近的手機轉送橋接訊息。私密訊息永遠不會被橋接，而「僅限附近」能讓某一則訊息留在本地。",
   "settings.conn.bridge_off_title": "要關閉網狀網路橋接嗎？",
   "settings.conn.bridge_off_body":
-    "你在公開 #bluetooth 裡的訊息又只留在藍牙範圍內，你的手機也不再為別人轉送橋接訊息。附近的橋接裝置透過藍牙帶來的訊息仍會顯示在這裡。",
+    "你在公開 #bluetooth 裡的訊息又只留在藍牙範圍內，你的手機也不再為別人轉送橋接訊息。",
   "settings.conn.bridge_needs_location": "網狀網路橋接需要定位",
   "settings.conn.bridge_needs_location_desc":
     "它靠一次定位來確定你所在的鄰里。授予定位權限即可開始橋接。",

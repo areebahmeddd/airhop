@@ -2269,7 +2269,7 @@ export const strings: Strings = {
     "Kapag pinindot nang matagal ang mikropono, ipinapadala ang boses mo sa lahat ng nasa saklaw ng Bluetooth habang nagsasalita ka, at tumutugtog sa telepono mo ang boses nila. Kapag binitawan mo ito, ipinapadala rin ang parehong audio bilang voice note.",
   "settings.conn.live_voice_off_title": "I-off ang live na boses?",
   "settings.conn.live_voice_off_body":
-    "Kapag pinindot nang matagal ang mikropono, voice note ang nire-record. Naipapadala ito kapag binitawan mo, at walang makakarinig nito hangga't hindi nila ito pinapatugtog.",
+    "Hindi ka na makakapagsalita nang live, at hindi na patutugtugin ang live na boses ng iba. Darating pa rin ito bilang voice note.",
   "settings.conn.live_video": "Live na video",
   "settings.conn.live_video_desc":
     "I-stream ang camera mo sa mga tao sa malapit, at panoorin ang kanila",
@@ -2285,7 +2285,7 @@ export const strings: Strings = {
     "Iruta ang trapiko ng Nostr sa Tor para sa dagdag na privacy",
   "settings.conn.tor_on_title": "Iruta ang trapiko ng Nostr sa Tor?",
   "settings.conn.tor_on_body":
-    "Titigil ang mga relay sa pagkakita ng IP address mo. Mas matagal ang pagkonekta at mas mabagal dumating ang mga mensahe. Hindi apektado ang Bluetooth.",
+    "Titigil ang mga relay ng Nostr sa pagkakita ng IP address mo. Mas matagal ang pagkonekta at mas mabagal dumating ang mga mensahe. Hindi apektado ang Bluetooth.",
   "settings.conn.tor_off_title": "I-off ang pagruruta sa Tor?",
   "settings.conn.tor_off_body":
     "Babalik ang trapiko ng Nostr sa karaniwan mong koneksyon, kaya makikita ulit ng mga relay ang IP address mo. Hindi apektado ang Bluetooth sa dalawang paraan.",
@@ -2338,7 +2338,7 @@ export const strings: Strings = {
     "Ilalathala ang pampubliko mong mga mensaheng #bluetooth sa barangay mo sa pamamagitan ng internet, kaya mababasa ito ng mga taong lampas sa saklaw ng Bluetooth. Dadalhin din ng telepono mo ang mga itinulay na mensahe ng mga teleponong malapit gamit ang data mo. Hindi kailanman itinutulay ang mga pribadong mensahe, at pinananatiling lokal ng “malapit lang” ang isang partikular na mensahe.",
   "settings.conn.bridge_off_title": "I-off ang mesh bridge?",
   "settings.conn.bridge_off_body":
-    "Mananatiling muli sa saklaw ng Bluetooth ang pampubliko mong mga mensaheng #bluetooth, at titigil ang telepono mo sa pagdadala ng mga itinulay na mensahe para sa iba. Lalabas pa rin dito ang mga mensaheng dala ng isang tulay na malapit sa pamamagitan ng Bluetooth.",
+    "Mananatiling muli sa saklaw ng Bluetooth ang pampubliko mong mga mensaheng #bluetooth, at titigil ang telepono mo sa pagdadala ng mga itinulay na mensahe para sa iba.",
   "settings.conn.bridge_needs_location": "Kailangan ng lokasyon ng mesh bridge",
   "settings.conn.bridge_needs_location_desc":
     "Hinahanap nito ang barangay mo mula sa isang pagtukoy ng lokasyon. Magbigay ng lokasyon para magsimulang magtulay.",

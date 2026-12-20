@@ -2163,7 +2163,7 @@ export const strings: Strings = {
     "마이크를 누르고 있으면 말하는 즉시 블루투스 범위 안의 모두에게 목소리가 전달되고, 상대방의 목소리도 내 휴대폰에서 재생됩니다. 손을 떼면 같은 음성이 음성 메모로도 전송됩니다.",
   "settings.conn.live_voice_off_title": "실시간 음성을 끌까요?",
   "settings.conn.live_voice_off_body":
-    "마이크를 누르고 있으면 대신 음성 메모가 녹음됩니다. 손을 떼면 전송되고, 상대가 재생하기 전까지는 아무도 듣지 못합니다.",
+    "더 이상 실시간으로 말할 수 없고, 다른 사람의 실시간 음성도 재생되지 않습니다. 음성은 음성 메모로 도착합니다.",
   "settings.conn.live_video": "라이브 영상",
   "settings.conn.live_video_desc":
     "근처 사람들에게 카메라를 스트리밍하고 그들의 방송도 보세요",
@@ -2179,7 +2179,7 @@ export const strings: Strings = {
     "추가 프라이버시를 위해 Nostr 트래픽을 Tor로 보냅니다",
   "settings.conn.tor_on_title": "Nostr 트래픽을 Tor로 보낼까요?",
   "settings.conn.tor_on_body":
-    "릴레이가 내 IP 주소를 더 이상 보지 못합니다. 연결에 시간이 더 걸리고 메시지도 느리게 도착합니다. 블루투스에는 영향이 없습니다.",
+    "Nostr 릴레이가 내 IP 주소를 더 이상 보지 못합니다. 연결에 시간이 더 걸리고 메시지도 느리게 도착합니다. 블루투스에는 영향이 없습니다.",
   "settings.conn.tor_off_title": "Tor 경로 설정을 끌까요?",
   "settings.conn.tor_off_body":
     "Nostr 트래픽이 일반 연결로 돌아가므로 릴레이가 다시 내 IP 주소를 보게 됩니다. 어느 쪽이든 블루투스에는 영향이 없습니다.",
@@ -2233,7 +2233,7 @@ export const strings: Strings = {
     "공개 #bluetooth 메시지가 인터넷을 통해 내 동네에 게시되어, 블루투스 범위 밖의 사람들도 읽을 수 있게 됩니다. 내 휴대폰은 내 데이터로 근처 휴대폰들의 브리지된 메시지도 전달합니다. 비공개 메시지는 절대 브리지되지 않으며, “근처만”을 쓰면 해당 메시지 하나는 지역에 머무릅니다.",
   "settings.conn.bridge_off_title": "메시 브리지를 끌까요?",
   "settings.conn.bridge_off_body":
-    "공개 #bluetooth 메시지가 다시 블루투스 범위 안에만 머물고, 내 휴대폰은 더 이상 다른 사람의 브리지된 메시지를 전달하지 않습니다. 근처 브리지가 블루투스로 전해 주는 메시지는 계속 여기에 표시됩니다.",
+    "공개 #bluetooth 메시지가 다시 블루투스 범위 안에만 머물고, 내 휴대폰은 더 이상 다른 사람의 브리지된 메시지를 전달하지 않습니다.",
   "settings.conn.bridge_needs_location": "메시 브리지에는 위치가 필요합니다",
   "settings.conn.bridge_needs_location_desc":
     "위치 측정으로 내 동네를 찾습니다. 브리지를 시작하려면 위치 권한을 허용하세요.",

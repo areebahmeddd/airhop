@@ -2240,7 +2240,7 @@ export const strings: Strings = {
     "Manter o microfone premido envia a tua voz a toda a gente dentro do alcance do Bluetooth à medida que falas, e a voz deles toca no teu telemóvel. Quando largas, o mesmo áudio também é enviado como nota de voz.",
   "settings.conn.live_voice_off_title": "Desligar a voz em direto?",
   "settings.conn.live_voice_off_body":
-    "Manter o microfone premido grava antes uma nota de voz. Ela sai quando largares, e ninguém a ouve até a reproduzir.",
+    "Deixas de poder falar em direto, e a voz em direto dos outros não é reproduzida. Chega na mesma como uma nota de voz.",
   "settings.conn.live_video": "Vídeo em direto",
   "settings.conn.live_video_desc":
     "Transmite a tua câmara para pessoas por perto e vê as delas",
@@ -2256,7 +2256,7 @@ export const strings: Strings = {
     "Encaminha o tráfego Nostr pelo Tor para mais privacidade",
   "settings.conn.tor_on_title": "Encaminhar o tráfego Nostr pelo Tor?",
   "settings.conn.tor_on_body":
-    "Os relays deixam de ver o teu endereço IP. Ligar demora mais e as mensagens chegam mais devagar. O Bluetooth não é afetado.",
+    "Os relays do Nostr deixam de ver o teu endereço IP. Ligar demora mais e as mensagens chegam mais devagar. O Bluetooth não é afetado.",
   "settings.conn.tor_off_title": "Desligar o encaminhamento por Tor?",
   "settings.conn.tor_off_body":
     "O tráfego Nostr volta à tua ligação normal, por isso os relays voltam a ver o teu endereço IP. De qualquer forma, o Bluetooth não é afetado.",
@@ -2312,7 +2312,7 @@ export const strings: Strings = {
     "As tuas mensagens públicas em #bluetooth vão ser publicadas no teu bairro pela Internet, para que quem está além do alcance do Bluetooth as possa ler. O teu telemóvel também vai levar as mensagens da ponte dos telemóveis por perto com os teus dados. As mensagens privadas nunca passam pela ponte, e “só por perto” mantém qualquer mensagem local.",
   "settings.conn.bridge_off_title": "Desligar a ponte de malha?",
   "settings.conn.bridge_off_body":
-    "As tuas mensagens públicas em #bluetooth voltam a ficar dentro do alcance do Bluetooth, e o teu telemóvel deixa de levar mensagens da ponte para os outros. As mensagens que uma ponte por perto traz por Bluetooth continuam a aparecer aqui.",
+    "As tuas mensagens públicas em #bluetooth voltam a ficar dentro do alcance do Bluetooth, e o teu telemóvel deixa de levar mensagens da ponte para os outros.",
   "settings.conn.bridge_needs_location":
     "A ponte de malha precisa da localização",
   "settings.conn.bridge_needs_location_desc":

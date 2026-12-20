@@ -1282,7 +1282,7 @@ export const strings: Strings = {
   "wallet.send.send_amount": "Enviar {amount}",
   "wallet.send.sent_to": "{amount} {unit} enviados a {name}",
   "wallet.send.sent_to_body":
-    "{route} Se puede recuperar en Actividad hasta que confirmes que lo recibieron, o hasta que la casa de moneda nos diga que el token se canjeó.",
+    "{route} Se puede recuperar en Actividad hasta que confirmes que lo recibieron, o hasta que la casa de moneda indique que el token se canjeó.",
   "wallet.send.copy_token": "Copiar el token",
   "wallet.send.share_token": "Compartir el token",
   "wallet.send.open_in_wallet": "Abrir este token en otra cartera",
@@ -2239,7 +2239,7 @@ export const strings: Strings = {
     "Al mantener pulsado el micrófono, tu voz llega a todos los que estén al alcance del Bluetooth según hablas, y la suya suena en tu teléfono. Al soltarlo, el mismo audio también se envía como nota de voz.",
   "settings.conn.live_voice_off_title": "¿Desactivar la voz en directo?",
   "settings.conn.live_voice_off_body":
-    "Mantener pulsado el micrófono grabará una nota de voz. Se envía al soltar, y nadie la oye hasta que la reproduce.",
+    "Ya no podrás hablar en directo, y la voz en directo de otros no se reproducirá. Llegará igualmente como una nota de voz.",
   "settings.conn.live_video": "Vídeo en directo",
   "settings.conn.live_video_desc":
     "Transmite tu cámara a la gente cercana y mira la suya",
@@ -2255,7 +2255,7 @@ export const strings: Strings = {
     "Envía el tráfico de Nostr por Tor para más privacidad",
   "settings.conn.tor_on_title": "¿Enviar el tráfico de Nostr por Tor?",
   "settings.conn.tor_on_body":
-    "Los relés dejarán de ver tu dirección IP. Conectarse lleva más tiempo y los mensajes llegan más despacio. El Bluetooth no se ve afectado.",
+    "Los relés de Nostr dejarán de ver tu dirección IP. Conectarse lleva más tiempo y los mensajes llegan más despacio. El Bluetooth no se ve afectado.",
   "settings.conn.tor_off_title": "¿Desactivar el enrutado por Tor?",
   "settings.conn.tor_off_body":
     "El tráfico de Nostr vuelve por tu conexión normal, así que los relés verán de nuevo tu dirección IP. En ambos casos el Bluetooth no se ve afectado.",
@@ -2310,7 +2310,7 @@ export const strings: Strings = {
     "Tus mensajes públicos de #bluetooth se publicarán en tu barrio por internet, para que puedan leerlos personas fuera del alcance del Bluetooth. Tu teléfono también llevará los mensajes enlazados de los teléfonos cercanos usando tus datos. Los mensajes privados nunca cruzan el puente, y «solo cerca» mantiene local cualquier mensaje concreto.",
   "settings.conn.bridge_off_title": "¿Desactivar el puente de malla?",
   "settings.conn.bridge_off_body":
-    "Tus mensajes públicos de #bluetooth vuelven a quedarse al alcance del Bluetooth, y tu teléfono deja de llevar mensajes enlazados para otros. Los mensajes que un puente cercano trae por Bluetooth siguen apareciendo aquí.",
+    "Tus mensajes públicos de #bluetooth vuelven a quedarse al alcance del Bluetooth, y tu teléfono deja de llevar mensajes enlazados para otros.",
   "settings.conn.bridge_needs_location":
     "El puente de malla necesita la ubicación",
   "settings.conn.bridge_needs_location_desc":

@@ -592,7 +592,7 @@ export const strings = {
   "chat.thread.mention": "Mention {name}",
   "chat.thread.someone_talking": "{hold}. {name} is talking.",
   "chat.thread.attach_note":
-    "Videos and files send over Bluetooth range only. Photos and voice notes also reach internet contacts while you’re online.",
+    "Videos and files send only within Bluetooth range. Photos and voice notes also reach internet contacts while you’re online.",
   "chat.thread.media_securing":
     "Setting up encryption with them first. Try again in a moment.",
   "chat.thread.media_unsupported":
@@ -1282,7 +1282,7 @@ export const strings = {
   "wallet.send.send_amount": "Send {amount}",
   "wallet.send.sent_to": "{amount} {unit} sent to {name}",
   "wallet.send.sent_to_body":
-    "{route} It stays reclaimable in Activity until you confirm they got it, or until the mint tells us the token was redeemed.",
+    "{route} It stays reclaimable in Activity until you confirm they got it, or until the mint reports the token was redeemed.",
   "wallet.send.copy_token": "Copy token",
   "wallet.send.share_token": "Share token",
   "wallet.send.open_in_wallet": "Open this token in another wallet",
@@ -2200,7 +2200,7 @@ export const strings = {
     "Holding the mic sends your voice to everyone in Bluetooth range as you speak, and their voice plays on your phone. When you let go, the same audio is also sent as a voice note.",
   "settings.conn.live_voice_off_title": "Turn off live voice?",
   "settings.conn.live_voice_off_body":
-    "Holding the mic records a voice note instead. It sends when you let go, and nobody hears it until they play it.",
+    "You can no longer talk live, and live voice from others does not play. It still arrives as a voice note.",
   "settings.conn.live_video": "Live video",
   "settings.conn.live_video_desc":
     "Stream your camera to people nearby, and watch theirs",
@@ -2215,7 +2215,7 @@ export const strings = {
   "settings.conn.tor_desc": "Route Nostr traffic through Tor for extra privacy",
   "settings.conn.tor_on_title": "Route Nostr traffic through Tor?",
   "settings.conn.tor_on_body":
-    "Relays stop seeing your IP address. Connecting takes longer and messages arrive slower. Bluetooth is unaffected.",
+    "Nostr relays stop seeing your IP address. Connecting takes longer and messages arrive slower. Bluetooth is unaffected.",
   "settings.conn.tor_off_title": "Turn off Tor routing?",
   "settings.conn.tor_off_body":
     "Nostr traffic goes back over your ordinary connection, so relays see your IP address again. Bluetooth is unaffected either way.",
@@ -2268,7 +2268,7 @@ export const strings = {
     "Your public #bluetooth messages will be published to your neighborhood over the internet, so people beyond Bluetooth range can read them. Your phone also carries nearby phones’ bridged messages over your data. Private messages are never bridged, and “nearby only” keeps any single message local.",
   "settings.conn.bridge_off_title": "Turn off the mesh bridge?",
   "settings.conn.bridge_off_body":
-    "Your public #bluetooth messages stay in Bluetooth range again, and your phone stops carrying bridged messages for others. Messages a nearby bridge carries over Bluetooth still appear here.",
+    "Your public #bluetooth messages stay in Bluetooth range again, and your phone stops carrying bridged messages for others.",
   "settings.conn.bridge_needs_location": "Mesh bridge needs location",
   "settings.conn.bridge_needs_location_desc":
     "It finds your neighborhood from a location fix. Grant location to start bridging.",

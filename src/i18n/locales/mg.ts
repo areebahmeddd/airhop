@@ -2279,7 +2279,7 @@ export const strings: Strings = {
     "Ny fihazonana ny mikrô dia mandefa ny feonao amin'ny olona rehetra ao anatin'ny fetran'ny Bluetooth raha vao miteny ianao, ary maneno eo amin'ny findinao ny feony. Rehefa avelanao ny mikrô, dia alefa ho naoty feo koa io feo io ihany.",
   "settings.conn.live_voice_off_title": "Vonoina ny feo mivantana?",
   "settings.conn.live_voice_off_body":
-    "Ny fihazonana ny mikrô dia mandrakitra naoty feo kosa. Alefa izy rehefa avelanao, ary tsy misy mandre azy raha tsy mampandeha azy.",
+    "Tsy afaka miresaka mivantana intsony ianao, ary tsy alefa intsony ny feo mivantanan'ny hafa. Tonga ho naoty feo ihany izy.",
   "settings.conn.live_video": "Horonan-tsary mivantana",
   "settings.conn.live_video_desc":
     "Alefaso mivantana amin'ny olona akaiky ny fakantsarinao, ary jereo ny azy ireo",
@@ -2295,7 +2295,7 @@ export const strings: Strings = {
     "Ento amin'ny Tor ny fifamoivoizana Nostr ho fiarovana fanampiny",
   "settings.conn.tor_on_title": "Hoentina amin'ny Tor ny fifamoivoizana Nostr?",
   "settings.conn.tor_on_body":
-    "Tsy hahita ny adiresy IP-nao intsony ny mpanelanelana. Maharitra ela kokoa ny fifandraisana ary miadana kokoa ny fahatongavan'ny hafatra. Tsy voakasika ny Bluetooth.",
+    "Tsy hahita ny adiresy IP-nao intsony ny mpanelanelana Nostr. Maharitra ela kokoa ny fifandraisana ary miadana kokoa ny fahatongavan'ny hafatra. Tsy voakasika ny Bluetooth.",
   "settings.conn.tor_off_title": "Vonoina ny fitondrana amin'ny Tor?",
   "settings.conn.tor_off_body":
     "Miverina amin'ny fifandraisanao mahazatra ny fifamoivoizana Nostr, ka hahita ny adiresy IP-nao indray ny mpanelanelana. Na ahoana na ahoana, tsy voakasika ny Bluetooth.",
@@ -2352,7 +2352,7 @@ export const strings: Strings = {
     "Havoaka any amin'ny fokontaninao amin'ny Internet ny hafatrao #bluetooth ho an'ny daholobe, ka ho vakin'ny olona ivelan'ny fetran'ny Bluetooth. Hitondra ihany koa ny hafatra mandalo tetezana ho an'ny findy akaiky amin'ny angonao ny findinao. Tsy mandalo tetezana mihitsy ny hafatra manokana, ary ny “akaiky ihany” dia mitazona ny hafatra tsirairay eo an-toerana.",
   "settings.conn.bridge_off_title": "Vonoina ny tetezan'ny harato?",
   "settings.conn.bridge_off_body":
-    "Miverina mijanona ao anatin'ny fetran'ny Bluetooth ny hafatrao #bluetooth ho an'ny daholobe, ary mitsahatra tsy mitondra hafatra mandalo tetezana ho an'ny hafa intsony ny findinao. Mbola miseho eto ihany ny hafatra entin'ny tetezana akaiky amin'ny Bluetooth.",
+    "Miverina mijanona ao anatin'ny fetran'ny Bluetooth ny hafatrao #bluetooth ho an'ny daholobe, ary mitsahatra tsy mitondra hafatra mandalo tetezana ho an'ny hafa intsony ny findinao.",
   "settings.conn.bridge_needs_location": "Mila toerana ny tetezan'ny harato",
   "settings.conn.bridge_needs_location_desc":
     "Mahita ny fokontaninao avy amin'ny toerana izy. Avelao ny toerana mba hanombohana ny tetezana.",

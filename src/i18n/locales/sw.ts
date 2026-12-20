@@ -1275,7 +1275,7 @@ export const strings: Strings = {
   "wallet.send.send_amount": "Tuma {amount}",
   "wallet.send.sent_to": "{amount} {unit} zimetumwa kwa {name}",
   "wallet.send.sent_to_body":
-    "{route} Bado inaweza kurudishwa chini ya Shughuli hadi uthibitishe kuwa wameipata, au hadi mint itakapotuambia kuwa tokeni imekombolewa.",
+    "{route} Bado inaweza kurudishwa chini ya Shughuli hadi uthibitishe kuwa wameipata, au hadi mint itakaporipoti kuwa tokeni imekombolewa.",
   "wallet.send.copy_token": "Nakili tokeni",
   "wallet.send.share_token": "Shiriki tokeni",
   "wallet.send.open_in_wallet": "Fungua tokeni hii kwenye pochi nyingine",
@@ -2232,7 +2232,7 @@ export const strings: Strings = {
     "Kushikilia maikrofoni hutuma sauti yako kwa kila mtu aliye ndani ya masafa ya Bluetooth unapozungumza, na sauti yao husikika kwenye simu yako. Ukiiachilia, sauti hiyo hiyo pia hutumwa kama noti ya sauti.",
   "settings.conn.live_voice_off_title": "Uzime sauti ya moja kwa moja?",
   "settings.conn.live_voice_off_body":
-    "Kushikilia maikrofoni hurekodi noti ya sauti badala yake. Hutumwa ukiachia, na hakuna anayeisikia hadi waichezeshe.",
+    "Hutaweza tena kuzungumza moja kwa moja, na sauti ya moja kwa moja ya wengine haitachezwa. Bado itafika kama noti ya sauti.",
   "settings.conn.live_video": "Video ya moja kwa moja",
   "settings.conn.live_video_desc":
     "Tiririsha kamera yako kwa watu walio karibu, na utazame zao",
@@ -2248,7 +2248,7 @@ export const strings: Strings = {
     "Elekeza trafiki ya Nostr kupitia Tor kwa faragha zaidi",
   "settings.conn.tor_on_title": "Uelekeze trafiki ya Nostr kupitia Tor?",
   "settings.conn.tor_on_body":
-    "Relay zitaacha kuona anwani yako ya IP. Kuunganisha huchukua muda mrefu zaidi na jumbe hufika polepole zaidi. Bluetooth haiathiriki.",
+    "Relay za Nostr zitaacha kuona anwani yako ya IP. Kuunganisha huchukua muda mrefu zaidi na jumbe hufika polepole zaidi. Bluetooth haiathiriki.",
   "settings.conn.tor_off_title": "Uzime uelekezaji wa Tor?",
   "settings.conn.tor_off_body":
     "Trafiki ya Nostr hurudi kwenye muunganisho wako wa kawaida, kwa hivyo relay huona anwani yako ya IP tena. Bluetooth haiathiriki vyovyote vile.",
@@ -2303,7 +2303,7 @@ export const strings: Strings = {
     "Jumbe zako za umma za #bluetooth zitachapishwa kwenye mtaa wako kupitia intaneti, kwa hivyo watu walio nje ya masafa ya Bluetooth wataweza kuzisoma. Simu yako pia itabeba jumbe zilizovushwa kwa ajili ya simu zilizo karibu kwa kutumia data yako. Jumbe za faragha hazivushwi kamwe, na “karibu pekee” huweka ujumbe wowote mmoja hapa hapa.",
   "settings.conn.bridge_off_title": "Uzime daraja la mesh?",
   "settings.conn.bridge_off_body":
-    "Jumbe zako za umma za #bluetooth zitabaki tena ndani ya masafa ya Bluetooth, na simu yako itaacha kubeba jumbe zilizovushwa kwa ajili ya wengine. Jumbe ambazo daraja lililo karibu huleta kupitia Bluetooth bado zitaonekana hapa.",
+    "Jumbe zako za umma za #bluetooth zitabaki tena ndani ya masafa ya Bluetooth, na simu yako itaacha kubeba jumbe zilizovushwa kwa ajili ya wengine.",
   "settings.conn.bridge_needs_location": "Daraja la mesh linahitaji mahali",
   "settings.conn.bridge_needs_location_desc":
     "Hutafuta mtaa wako kutokana na usomaji wa mahali. Toa ruhusa ya mahali ili kuanza kuvusha.",

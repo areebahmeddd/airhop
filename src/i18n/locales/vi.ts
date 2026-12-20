@@ -2194,7 +2194,7 @@ export const strings: Strings = {
     "Giữ micrô sẽ truyền giọng bạn tới mọi người trong tầm Bluetooth ngay khi bạn nói, và giọng họ phát trên điện thoại của bạn. Khi bạn thả tay, chính đoạn âm thanh đó cũng được gửi dưới dạng tin nhắn thoại.",
   "settings.conn.live_voice_off_title": "Tắt thoại trực tiếp?",
   "settings.conn.live_voice_off_body":
-    "Thay vào đó, giữ micrô sẽ ghi một tin nhắn thoại. Nó gửi khi bạn thả tay, và không ai nghe được cho tới khi họ bấm phát.",
+    "Bạn không thể thoại trực tiếp nữa, và thoại trực tiếp của người khác không được phát. Nó vẫn tới dưới dạng tin nhắn thoại.",
   "settings.conn.live_video": "Video trực tiếp",
   "settings.conn.live_video_desc":
     "Phát camera của bạn cho người ở gần, và xem buổi phát của họ",
@@ -2209,7 +2209,7 @@ export const strings: Strings = {
   "settings.conn.tor_desc": "Đưa lưu lượng Nostr qua Tor để riêng tư hơn",
   "settings.conn.tor_on_title": "Đưa lưu lượng Nostr qua Tor?",
   "settings.conn.tor_on_body":
-    "Các bộ chuyển tiếp sẽ không còn thấy địa chỉ IP của bạn. Việc kết nối lâu hơn và tin nhắn tới chậm hơn. Bluetooth không bị ảnh hưởng.",
+    "Các bộ chuyển tiếp Nostr sẽ không còn thấy địa chỉ IP của bạn. Việc kết nối lâu hơn và tin nhắn tới chậm hơn. Bluetooth không bị ảnh hưởng.",
   "settings.conn.tor_off_title": "Tắt định tuyến qua Tor?",
   "settings.conn.tor_off_body":
     "Lưu lượng Nostr quay về đường kết nối thông thường của bạn, nên các bộ chuyển tiếp lại thấy địa chỉ IP của bạn. Dù thế nào Bluetooth cũng không bị ảnh hưởng.",
@@ -2262,7 +2262,7 @@ export const strings: Strings = {
     "Tin nhắn #bluetooth công khai của bạn sẽ được đăng ra khu dân cư của bạn qua Internet, nên người ngoài tầm Bluetooth cũng đọc được. Điện thoại của bạn cũng sẽ chuyển tin nhắn bắc cầu cho các điện thoại ở gần bằng dữ liệu của bạn. Tin nhắn riêng tư không bao giờ được bắc cầu, và “chỉ ở gần” giữ riêng từng tin nhắn ở lại tại chỗ.",
   "settings.conn.bridge_off_title": "Tắt cầu nối mạng lưới?",
   "settings.conn.bridge_off_body":
-    "Tin nhắn #bluetooth công khai của bạn lại ở trong tầm Bluetooth, và điện thoại của bạn thôi chuyển tin nhắn bắc cầu cho người khác. Tin nhắn mà một cầu nối ở gần mang tới qua Bluetooth vẫn hiện ở đây.",
+    "Tin nhắn #bluetooth công khai của bạn lại ở trong tầm Bluetooth, và điện thoại của bạn thôi chuyển tin nhắn bắc cầu cho người khác.",
   "settings.conn.bridge_needs_location": "Cầu nối mạng lưới cần vị trí",
   "settings.conn.bridge_needs_location_desc":
     "Nó tìm ra khu dân cư của bạn từ một lần định vị. Hãy cấp quyền vị trí để bắt đầu bắc cầu.",

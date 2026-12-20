@@ -2232,7 +2232,7 @@ export const strings: Strings = {
     "Segurando o microfone, sua voz vai para todo mundo dentro do alcance do Bluetooth enquanto você fala, e a deles sai no seu celular. Quando você solta, o mesmo áudio também é enviado como nota de voz.",
   "settings.conn.live_voice_off_title": "Desligar a voz ao vivo?",
   "settings.conn.live_voice_off_body":
-    "Segurar o microfone passa a gravar uma nota de voz. Ela sai quando você solta, e ninguém ouve até tocar.",
+    "Você não pode mais falar ao vivo, e a voz ao vivo dos outros não toca. Ela ainda chega como uma nota de voz.",
   "settings.conn.live_video": "Vídeo ao vivo",
   "settings.conn.live_video_desc":
     "Transmita sua câmera para pessoas por perto e assista às delas",
@@ -2248,7 +2248,7 @@ export const strings: Strings = {
     "Faça o tráfego Nostr passar pelo Tor para mais privacidade",
   "settings.conn.tor_on_title": "Fazer o tráfego Nostr passar pelo Tor?",
   "settings.conn.tor_on_body":
-    "Os relays deixam de ver seu endereço IP. Conectar demora mais e as mensagens chegam mais devagar. O Bluetooth não é afetado.",
+    "Os relays do Nostr deixam de ver seu endereço IP. Conectar demora mais e as mensagens chegam mais devagar. O Bluetooth não é afetado.",
   "settings.conn.tor_off_title": "Desligar o roteamento por Tor?",
   "settings.conn.tor_off_body":
     "O tráfego Nostr volta pela sua conexão comum, então os relays veem seu endereço IP de novo. De um jeito ou de outro, o Bluetooth não é afetado.",
@@ -2303,7 +2303,7 @@ export const strings: Strings = {
     "Suas mensagens públicas no #bluetooth serão publicadas no seu bairro pela internet, para que pessoas fora do alcance do Bluetooth possam ler. Seu celular também vai levar as mensagens da ponte dos celulares por perto usando seus dados. Mensagens privadas nunca cruzam a ponte, e “só por perto” mantém qualquer mensagem específica na área.",
   "settings.conn.bridge_off_title": "Desligar a ponte de malha?",
   "settings.conn.bridge_off_body":
-    "Suas mensagens públicas no #bluetooth voltam a ficar dentro do alcance do Bluetooth, e seu celular para de levar mensagens da ponte para os outros. As mensagens que uma ponte por perto traz pelo Bluetooth continuam aparecendo aqui.",
+    "Suas mensagens públicas no #bluetooth voltam a ficar dentro do alcance do Bluetooth, e seu celular para de levar mensagens da ponte para os outros.",
   "settings.conn.bridge_needs_location":
     "A ponte de malha precisa da localização",
   "settings.conn.bridge_needs_location_desc":

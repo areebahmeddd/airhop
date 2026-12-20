@@ -2049,7 +2049,7 @@ export const strings: Strings = {
     "按住麦克风时，你说的话会边说边发给蓝牙范围内的每个人，他们的声音也会在你手机上播放。松开后，同一段语音还会作为语音留言发出。",
   "settings.conn.live_voice_off_title": "关闭实时语音？",
   "settings.conn.live_voice_off_body":
-    "按住麦克风会改为录一条语音留言。松手后才发出，别人不点开就听不到。",
+    "你将无法再实时通话，别人的实时语音也不会播放。它仍会作为语音留言送达。",
   "settings.conn.live_video": "直播视频",
   "settings.conn.live_video_desc": "向附近的人直播你的摄像头，也观看他们的直播",
   "settings.conn.live_video_on_title": "开启直播视频？",
@@ -2063,7 +2063,7 @@ export const strings: Strings = {
   "settings.conn.tor_desc": "把 Nostr 流量经 Tor 转发，进一步保护隐私",
   "settings.conn.tor_on_title": "把 Nostr 流量经 Tor 转发？",
   "settings.conn.tor_on_body":
-    "中继将看不到你的 IP 地址。连接会更慢，消息也来得更慢。蓝牙不受影响。",
+    "Nostr 中继将看不到你的 IP 地址。连接会更慢，消息也来得更慢。蓝牙不受影响。",
   "settings.conn.tor_off_title": "关闭 Tor 路由？",
   "settings.conn.tor_off_body":
     "Nostr 流量会回到你的普通连接上，中继又能看到你的 IP 地址了。无论哪种方式，蓝牙都不受影响。",
@@ -2115,7 +2115,7 @@ export const strings: Strings = {
     "你在公开 #bluetooth 里的消息会通过互联网发布到你所在的社区，所以蓝牙范围之外的人也能读到。你的手机还会用你的流量，为附近的手机转运桥接消息。私密消息永远不会被桥接，而“仅限附近”能让某一条消息留在本地。",
   "settings.conn.bridge_off_title": "关闭网状网络桥接？",
   "settings.conn.bridge_off_body":
-    "你在公开 #bluetooth 里的消息又只留在蓝牙范围内，你的手机也不再为别人转运桥接消息。附近的桥接设备通过蓝牙带来的消息仍会显示在这里。",
+    "你在公开 #bluetooth 里的消息又只留在蓝牙范围内，你的手机也不再为别人转运桥接消息。",
   "settings.conn.bridge_needs_location": "网状网络桥接需要定位",
   "settings.conn.bridge_needs_location_desc":
     "它靠一次定位来确定你所在的社区。授予定位权限即可开始桥接。",

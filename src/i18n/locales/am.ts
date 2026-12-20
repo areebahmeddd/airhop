@@ -1176,7 +1176,7 @@ export const strings: Strings = {
   "wallet.send.send_amount": "{amount} ላክ",
   "wallet.send.sent_to": "{amount} {unit} ወደ {name} ተልኳል",
   "wallet.send.sent_to_body":
-    "{route} እነሱ መቀበላቸውን እስክታረጋግጥ ድረስ፣ ወይም ሚንቱ ቶከኑ መመንዘሩን እስኪነግረን ድረስ፣ በእንቅስቃሴ ስር መልሶ የሚገኝ ሆኖ ይቆያል።",
+    "{route} እነሱ መቀበላቸውን እስክታረጋግጥ ድረስ፣ ወይም ሚንቱ ቶከኑ መመንዘሩን እስኪያሳውቅ ድረስ፣ በእንቅስቃሴ ስር መልሶ የሚገኝ ሆኖ ይቆያል።",
   "wallet.send.copy_token": "ቶከኑን ቅዳ",
   "wallet.send.share_token": "ቶከኑን አጋራ",
   "wallet.send.open_in_wallet": "ይህን ቶከን በሌላ ቦርሳ ውስጥ ክፈት",
@@ -2053,7 +2053,7 @@ export const strings: Strings = {
     "ማይኩን ተጭነህ ስትይዝ ድምፅህ እየተናገርክ ሳለ በብሉቱዝ ክልል ውስጥ ላሉ ሁሉ ይላካል፤ የእነሱም ድምፅ በስልክህ ላይ ይሰማል። ስትለቀው ያው ድምፅ እንደ ድምፅ መልእክትም ይላካል።",
   "settings.conn.live_voice_off_title": "ቀጥታ ድምፅ ይጥፋ?",
   "settings.conn.live_voice_off_body":
-    "ማይኩን ተጭነህ ስትይዝ በምትኩ የድምፅ መልእክት ይቀዳል። ስትለቀው ይላካል፤ እስኪያጫውቱትም ማንም አይሰማውም።",
+    "ከእንግዲህ በቀጥታ ማውራት አትችልም፤ የሌሎች ቀጥታ ድምፅም አይጫወትም። ግን አሁንም እንደ የድምፅ መልእክት ይደርሳል።",
   "settings.conn.live_video": "ቀጥታ ቪዲዮ",
   "settings.conn.live_video_desc": "ካሜራዎን በአቅራቢያ ላሉ ሰዎች ያሰራጩ፣ የእነሱንም ይመልከቱ",
   "settings.conn.live_video_on_title": "ቀጥታ ቪዲዮ ይብራ?",
@@ -2067,7 +2067,7 @@ export const strings: Strings = {
   "settings.conn.tor_desc": "ለተጨማሪ ግላዊነት የNostr ትራፊክን በTor በኩል አሳልፍ",
   "settings.conn.tor_on_title": "የNostr ትራፊክ በTor በኩል ይሂድ?",
   "settings.conn.tor_on_body":
-    "አስተላላፊዎች የIP አድራሻህን ማየት ያቆማሉ። መገናኘት ረዥም ጊዜ ይወስዳል፤ መልእክቶችም ቀስ ብለው ይደርሳሉ። ብሉቱዝ አይነካም።",
+    "የNostr አስተላላፊዎች የIP አድራሻህን ማየት ያቆማሉ። መገናኘት ረዥም ጊዜ ይወስዳል፤ መልእክቶችም ቀስ ብለው ይደርሳሉ። ብሉቱዝ አይነካም።",
   "settings.conn.tor_off_title": "የTor አቅጣጫ ይጥፋ?",
   "settings.conn.tor_off_body":
     "የNostr ትራፊክ ወደ ተራው ግንኙነትህ ይመለሳል፤ ስለዚህ አስተላላፊዎች እንደገና የIP አድራሻህን ያያሉ። በሁለቱም መንገድ ብሉቱዝ አይነካም።",
@@ -2119,7 +2119,7 @@ export const strings: Strings = {
     "ይፋዊ የ#bluetooth መልእክቶችህ በኢንተርኔት በኩል ወደ ሰፈርህ ይሰራጫሉ፤ ስለዚህ ከብሉቱዝ ክልል ውጭ ያሉ ሰዎችም ሊያነቧቸው ይችላሉ። ስልክህ በአቅራቢያ ላሉ ስልኮችም በድልድይ የሚሻገሩ መልእክቶችን በዳታህ ያደርሳል። የግል መልእክቶች ፈጽሞ በድልድይ አይሻገሩም፤ “በአቅራቢያ ብቻ” ደግሞ ማንኛውንም ነጠላ መልእክት በአካባቢው ያቆየዋል።",
   "settings.conn.bridge_off_title": "የሜሽ ድልድይ ይጥፋ?",
   "settings.conn.bridge_off_body":
-    "ይፋዊ የ#bluetooth መልእክቶችህ እንደገና በብሉቱዝ ክልል ውስጥ ይቀራሉ፤ ስልክህም ለሌሎች በድልድይ የሚሻገሩ መልእክቶችን ማድረስ ያቆማል። በአቅራቢያ ያለ ድልድይ በብሉቱዝ የሚያመጣቸው መልእክቶች ግን አሁንም እዚህ ይታያሉ።",
+    "ይፋዊ የ#bluetooth መልእክቶችህ እንደገና በብሉቱዝ ክልል ውስጥ ይቀራሉ፤ ስልክህም ለሌሎች በድልድይ የሚሻገሩ መልእክቶችን ማድረስ ያቆማል።",
   "settings.conn.bridge_needs_location": "የሜሽ ድልድይ አካባቢ ይፈልጋል",
   "settings.conn.bridge_needs_location_desc":
     "ሰፈርህን ከአካባቢ ንባብ ያገኘዋል። ድልድዩን ለመጀመር የአካባቢ ፈቃድ ስጥ።",

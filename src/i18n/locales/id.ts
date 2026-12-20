@@ -1278,7 +1278,7 @@ export const strings: Strings = {
   "wallet.send.send_amount": "Kirim {amount}",
   "wallet.send.sent_to": "{amount} {unit} terkirim ke {name}",
   "wallet.send.sent_to_body":
-    "{route} Ini tetap bisa ditarik kembali di bagian Aktivitas sampai kamu memastikan mereka menerimanya, atau sampai mint memberi tahu kami bahwa tokennya sudah ditukar.",
+    "{route} Ini tetap bisa ditarik kembali di bagian Aktivitas sampai kamu memastikan mereka menerimanya, atau sampai mint melaporkan bahwa tokennya sudah ditukar.",
   "wallet.send.copy_token": "Salin token",
   "wallet.send.share_token": "Bagikan token",
   "wallet.send.open_in_wallet": "Buka token ini di dompet lain",
@@ -2221,7 +2221,7 @@ export const strings: Strings = {
     "Menahan mikrofon mengirim suaramu ke semua orang dalam jangkauan Bluetooth selagi kamu bicara, dan suara mereka diputar di ponselmu. Saat kamu melepasnya, audio yang sama juga dikirim sebagai catatan suara.",
   "settings.conn.live_voice_off_title": "Matikan suara langsung?",
   "settings.conn.live_voice_off_body":
-    "Menahan mikrofon akan merekam catatan suara. Ia terkirim saat kamu lepaskan, dan tidak ada yang mendengarnya sampai mereka memutarnya.",
+    "Kamu tidak bisa lagi bicara langsung, dan suara langsung orang lain tidak diputar. Suaranya tetap tiba sebagai catatan suara.",
   "settings.conn.live_video": "Video langsung",
   "settings.conn.live_video_desc":
     "Siarkan kamera Anda ke orang di sekitar, dan tonton siaran mereka",
@@ -2237,7 +2237,7 @@ export const strings: Strings = {
     "Alirkan lalu lintas Nostr lewat Tor demi privasi tambahan",
   "settings.conn.tor_on_title": "Alirkan lalu lintas Nostr lewat Tor?",
   "settings.conn.tor_on_body":
-    "Relai berhenti melihat alamat IP-mu. Menyambung jadi lebih lama dan pesan tiba lebih lambat. Bluetooth tidak terpengaruh.",
+    "Relai Nostr berhenti melihat alamat IP-mu. Menyambung jadi lebih lama dan pesan tiba lebih lambat. Bluetooth tidak terpengaruh.",
   "settings.conn.tor_off_title": "Matikan perutean Tor?",
   "settings.conn.tor_off_body":
     "Lalu lintas Nostr kembali lewat sambungan biasamu, jadi relai melihat alamat IP-mu lagi. Bluetooth tetap tidak terpengaruh.",
@@ -2292,7 +2292,7 @@ export const strings: Strings = {
     "Pesan publik #bluetooth-mu akan diterbitkan ke lingkunganmu lewat internet, jadi orang di luar jangkauan Bluetooth bisa membacanya. Ponselmu juga membawa pesan yang dijembatani untuk ponsel di dekat sini dengan datamu. Pesan pribadi tidak pernah dijembatani, dan “hanya di dekat sini” menjaga satu pesan tetap lokal.",
   "settings.conn.bridge_off_title": "Matikan jembatan mesh?",
   "settings.conn.bridge_off_body":
-    "Pesan publik #bluetooth-mu kembali bertahan dalam jangkauan Bluetooth, dan ponselmu berhenti membawa pesan yang dijembatani untuk orang lain. Pesan yang dibawa jembatan di dekat sini lewat Bluetooth tetap muncul di sini.",
+    "Pesan publik #bluetooth-mu kembali bertahan dalam jangkauan Bluetooth, dan ponselmu berhenti membawa pesan yang dijembatani untuk orang lain.",
   "settings.conn.bridge_needs_location": "Jembatan mesh butuh lokasi",
   "settings.conn.bridge_needs_location_desc":
     "Ia menemukan lingkunganmu dari penentuan posisi. Beri izin lokasi untuk mulai menjembatani.",

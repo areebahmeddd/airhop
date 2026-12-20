@@ -1293,7 +1293,7 @@ export const strings: Strings = {
   "wallet.send.send_amount": "{amount} senden",
   "wallet.send.sent_to": "{amount} {unit} an {name} gesendet",
   "wallet.send.sent_to_body":
-    "{route} Es bleibt unter Aktivität zurückholbar, bis du bestätigst, dass es angekommen ist, oder bis der Mint uns meldet, dass der Token eingelöst wurde.",
+    "{route} Es bleibt unter Aktivität zurückholbar, bis du bestätigst, dass es angekommen ist, oder bis der Mint meldet, dass der Token eingelöst wurde.",
   "wallet.send.copy_token": "Token kopieren",
   "wallet.send.share_token": "Token teilen",
   "wallet.send.open_in_wallet": "Diesen Token in einer anderen Wallet öffnen",
@@ -2260,7 +2260,7 @@ export const strings: Strings = {
     "Wenn du das Mikrofon hältst, geht deine Stimme beim Sprechen an alle in Bluetooth-Reichweite, und ihre Stimme wird auf deinem Telefon abgespielt. Wenn du loslässt, wird dasselbe Audio zusätzlich als Sprachnotiz gesendet.",
   "settings.conn.live_voice_off_title": "Live-Sprache ausschalten?",
   "settings.conn.live_voice_off_body":
-    "Das Mikrofon zu halten nimmt dann stattdessen eine Sprachnotiz auf. Sie geht raus, wenn du loslässt, und niemand hört sie, bis sie abgespielt wird.",
+    "Du kannst nicht mehr live sprechen, und Live-Sprache von anderen wird nicht abgespielt. Sie kommt trotzdem als Sprachnotiz an.",
   "settings.conn.live_video": "Live-Video",
   "settings.conn.live_video_desc":
     "Streame deine Kamera an Menschen in der Nähe und sieh ihre",
@@ -2276,7 +2276,7 @@ export const strings: Strings = {
     "Nostr-Verkehr für zusätzliche Privatsphäre über Tor leiten",
   "settings.conn.tor_on_title": "Nostr-Verkehr über Tor leiten?",
   "settings.conn.tor_on_body":
-    "Relays sehen deine IP-Adresse nicht mehr. Der Verbindungsaufbau dauert länger, und Nachrichten kommen langsamer an. Bluetooth ist nicht betroffen.",
+    "Nostr-Relays sehen deine IP-Adresse nicht mehr. Der Verbindungsaufbau dauert länger, und Nachrichten kommen langsamer an. Bluetooth ist nicht betroffen.",
   "settings.conn.tor_off_title": "Tor-Routing ausschalten?",
   "settings.conn.tor_off_body":
     "Nostr-Verkehr läuft wieder über deine gewöhnliche Verbindung, sodass Relays deine IP-Adresse wieder sehen. Bluetooth ist so oder so nicht betroffen.",
@@ -2331,7 +2331,7 @@ export const strings: Strings = {
     "Deine öffentlichen #bluetooth-Nachrichten werden über das Internet in deinem Viertel veröffentlicht, sodass Menschen außerhalb der Bluetooth-Reichweite sie lesen können. Dein Telefon trägt außerdem gebrückte Nachrichten für Telefone in der Nähe über deine Daten. Private Nachrichten werden nie gebrückt, und „nur in der Nähe“ hält jede einzelne Nachricht lokal.",
   "settings.conn.bridge_off_title": "Die Mesh-Brücke ausschalten?",
   "settings.conn.bridge_off_body":
-    "Deine öffentlichen #bluetooth-Nachrichten bleiben wieder in Bluetooth-Reichweite, und dein Telefon trägt keine gebrückten Nachrichten mehr für andere. Nachrichten, die eine Brücke in der Nähe per Bluetooth bringt, erscheinen hier weiterhin.",
+    "Deine öffentlichen #bluetooth-Nachrichten bleiben wieder in Bluetooth-Reichweite, und dein Telefon trägt keine gebrückten Nachrichten mehr für andere.",
   "settings.conn.bridge_needs_location": "Die Mesh-Brücke braucht den Standort",
   "settings.conn.bridge_needs_location_desc":
     "Sie ermittelt dein Viertel aus einer Standortbestimmung. Erlaube den Standort, um zu brücken.",

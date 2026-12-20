@@ -1279,7 +1279,7 @@ export const strings: Strings = {
   "wallet.send.send_amount": "Wyślij {amount}",
   "wallet.send.sent_to": "Wysłano {amount} {unit} do {name}",
   "wallet.send.sent_to_body":
-    "{route} Da się to odzyskać w sekcji Aktywność, dopóki nie potwierdzisz, że dostali, albo dopóki mennica nie powie nam, że token został zrealizowany.",
+    "{route} Da się to odzyskać w sekcji Aktywność, dopóki nie potwierdzisz, że dostali, albo dopóki mennica nie zgłosi, że token został zrealizowany.",
   "wallet.send.copy_token": "Kopiuj token",
   "wallet.send.share_token": "Udostępnij token",
   "wallet.send.open_in_wallet": "Otwórz ten token w innym portfelu",
@@ -2220,7 +2220,7 @@ export const strings: Strings = {
     "Przytrzymanie mikrofonu wysyła twój głos do wszystkich w zasięgu Bluetooth na bieżąco, a ich głos odtwarza się w twoim telefonie. Gdy go puścisz, to samo nagranie zostanie też wysłane jako notatka głosowa.",
   "settings.conn.live_voice_off_title": "Wyłączyć głos na żywo?",
   "settings.conn.live_voice_off_body":
-    "Przytrzymanie mikrofonu nagrywa zamiast tego notatkę głosową. Wysyła się po puszczeniu i nikt jej nie usłyszy, dopóki jej nie odtworzy.",
+    "Nie możesz już mówić na żywo, a głos innych na żywo nie jest odtwarzany. I tak dotrze jako notatka głosowa.",
   "settings.conn.live_video": "Wideo na żywo",
   "settings.conn.live_video_desc":
     "Transmituj kamerę do osób w pobliżu i oglądaj ich transmisje",
@@ -2236,7 +2236,7 @@ export const strings: Strings = {
     "Kieruj ruch Nostr przez Tor dla większej prywatności",
   "settings.conn.tor_on_title": "Kierować ruch Nostr przez Tor?",
   "settings.conn.tor_on_body":
-    "Przekaźniki przestają widzieć twój adres IP. Łączenie trwa dłużej, a wiadomości docierają wolniej. Bluetooth pozostaje bez zmian.",
+    "Przekaźniki Nostr przestają widzieć twój adres IP. Łączenie trwa dłużej, a wiadomości docierają wolniej. Bluetooth pozostaje bez zmian.",
   "settings.conn.tor_off_title": "Wyłączyć trasowanie przez Tor?",
   "settings.conn.tor_off_body":
     "Ruch Nostr wraca na zwykłe połączenie, więc przekaźniki znów widzą twój adres IP. Bluetooth tak czy inaczej pozostaje bez zmian.",
@@ -2290,7 +2290,7 @@ export const strings: Strings = {
     "Twoje publiczne wiadomości #bluetooth będą publikowane w twojej dzielnicy przez internet, więc ludzie poza zasięgiem Bluetooth będą mogli je czytać. Twój telefon będzie też przenosić wiadomości z mostu dla telefonów w pobliżu, korzystając z twojego transferu. Wiadomości prywatne nigdy nie idą przez most, a „tylko w pobliżu” zatrzymuje pojedynczą wiadomość lokalnie.",
   "settings.conn.bridge_off_title": "Wyłączyć most mesh?",
   "settings.conn.bridge_off_body":
-    "Twoje publiczne wiadomości #bluetooth znów zostają w zasięgu Bluetooth, a twój telefon przestaje przenosić wiadomości z mostu dla innych. Wiadomości, które most w pobliżu przynosi przez Bluetooth, nadal będą się tu pojawiać.",
+    "Twoje publiczne wiadomości #bluetooth znów zostają w zasięgu Bluetooth, a twój telefon przestaje przenosić wiadomości z mostu dla innych.",
   "settings.conn.bridge_needs_location": "Most mesh potrzebuje lokalizacji",
   "settings.conn.bridge_needs_location_desc":
     "Znajduje twoją dzielnicę na podstawie ustalenia pozycji. Przyznaj lokalizację, żeby zacząć mostkowanie.",

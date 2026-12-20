@@ -1278,7 +1278,7 @@ export const strings: Strings = {
   "wallet.send.send_amount": "{amount} sturen",
   "wallet.send.sent_to": "{amount} {unit} naar {name} gestuurd",
   "wallet.send.sent_to_body":
-    "{route} Je kunt het terugnemen onder Activiteit tot je bevestigt dat ze het hebben, of tot de mint ons vertelt dat het token is ingewisseld.",
+    "{route} Je kunt het terugnemen onder Activiteit tot je bevestigt dat ze het hebben, of tot de mint meldt dat het token is ingewisseld.",
   "wallet.send.copy_token": "Token kopiëren",
   "wallet.send.share_token": "Token delen",
   "wallet.send.open_in_wallet": "Dit token in een andere portemonnee openen",
@@ -2227,7 +2227,7 @@ export const strings: Strings = {
     "Als je de microfoon ingedrukt houdt, gaat je stem terwijl je praat naar iedereen binnen Bluetooth-bereik, en die van hen komt uit jouw telefoon. Als je loslaat, wordt hetzelfde geluid ook als spraakbericht verstuurd.",
   "settings.conn.live_voice_off_title": "Live spraak uitzetten?",
   "settings.conn.live_voice_off_body":
-    "De microfoon ingedrukt houden neemt dan een spraakbericht op. Het gaat weg als je loslaat, en niemand hoort het tot ze het afspelen.",
+    "Je kunt niet meer live praten, en live spraak van anderen wordt niet afgespeeld. Die komt toch aan als spraakbericht.",
   "settings.conn.live_video": "Livevideo",
   "settings.conn.live_video_desc":
     "Stream je camera naar mensen in de buurt en kijk naar die van hen",
@@ -2243,7 +2243,7 @@ export const strings: Strings = {
     "Laat Nostr-verkeer via Tor lopen voor extra privacy",
   "settings.conn.tor_on_title": "Nostr-verkeer via Tor laten lopen?",
   "settings.conn.tor_on_body":
-    "Relays zien je IP-adres niet meer. Verbinden duurt langer en berichten komen trager aan. Bluetooth verandert niet.",
+    "Nostr-relays zien je IP-adres niet meer. Verbinden duurt langer en berichten komen trager aan. Bluetooth verandert niet.",
   "settings.conn.tor_off_title": "Routeren via Tor uitzetten?",
   "settings.conn.tor_off_body":
     "Nostr-verkeer gaat weer over je gewone verbinding, dus relays zien je IP-adres weer. Bluetooth verandert hoe dan ook niet.",
@@ -2297,7 +2297,7 @@ export const strings: Strings = {
     "Je openbare #bluetooth-berichten worden via internet in je buurt gepubliceerd, zodat mensen buiten Bluetooth-bereik ze kunnen lezen. Je telefoon brengt met jouw data ook gekoppelde berichten over voor telefoons in de buurt. Privéberichten gaan nooit over de brug, en “alleen dichtbij” houdt een los bericht lokaal.",
   "settings.conn.bridge_off_title": "Meshbrug uitzetten?",
   "settings.conn.bridge_off_body":
-    "Je openbare #bluetooth-berichten blijven weer binnen Bluetooth-bereik, en je telefoon brengt geen gekoppelde berichten meer over voor anderen. Berichten die een brug in de buurt via Bluetooth brengt, verschijnen hier nog steeds.",
+    "Je openbare #bluetooth-berichten blijven weer binnen Bluetooth-bereik, en je telefoon brengt geen gekoppelde berichten meer over voor anderen.",
   "settings.conn.bridge_needs_location": "De meshbrug heeft locatie nodig",
   "settings.conn.bridge_needs_location_desc":
     "Hij vindt je buurt aan de hand van een locatiemeting. Geef locatietoestemming om te gaan koppelen.",

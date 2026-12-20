@@ -1283,7 +1283,7 @@ export const strings: Strings = {
   "wallet.send.send_amount": "Hantar {amount}",
   "wallet.send.sent_to": "{amount} {unit} dihantar kepada {name}",
   "wallet.send.sent_to_body":
-    "{route} Ia kekal boleh dituntut semula di bawah Aktiviti sehingga anda mengesahkan mereka menerimanya, atau sehingga mint memberitahu kami token itu sudah ditebus.",
+    "{route} Ia kekal boleh dituntut semula di bawah Aktiviti sehingga anda mengesahkan mereka menerimanya, atau sehingga mint melaporkan token itu sudah ditebus.",
   "wallet.send.copy_token": "Salin token",
   "wallet.send.share_token": "Kongsi token",
   "wallet.send.open_in_wallet": "Buka token ini dalam dompet lain",
@@ -2232,7 +2232,7 @@ export const strings: Strings = {
     "Menahan mikrofon menghantar suara anda kepada semua orang dalam jangkauan Bluetooth sambil anda bercakap, dan suara mereka dimainkan pada telefon anda. Apabila anda melepaskannya, audio yang sama turut dihantar sebagai nota suara.",
   "settings.conn.live_voice_off_title": "Matikan suara langsung?",
   "settings.conn.live_voice_off_body":
-    "Menahan mikrofon akan merakam nota suara sebaliknya. Ia dihantar apabila anda lepaskan, dan tiada siapa mendengarnya sehingga mereka memainkannya.",
+    "Anda tidak lagi boleh bercakap secara langsung, dan suara langsung orang lain tidak dimainkan. Ia tetap tiba sebagai nota suara.",
   "settings.conn.live_video": "Video langsung",
   "settings.conn.live_video_desc":
     "Strim kamera anda kepada orang berdekatan, dan tonton siaran mereka",
@@ -2248,7 +2248,7 @@ export const strings: Strings = {
     "Halakan trafik Nostr melalui Tor untuk privasi tambahan",
   "settings.conn.tor_on_title": "Halakan trafik Nostr melalui Tor?",
   "settings.conn.tor_on_body":
-    "Geganti berhenti melihat alamat IP anda. Menyambung mengambil masa lebih lama dan mesej sampai lebih perlahan. Bluetooth tidak terjejas.",
+    "Geganti Nostr berhenti melihat alamat IP anda. Menyambung mengambil masa lebih lama dan mesej sampai lebih perlahan. Bluetooth tidak terjejas.",
   "settings.conn.tor_off_title": "Matikan penghalaan Tor?",
   "settings.conn.tor_off_body":
     "Trafik Nostr kembali melalui sambungan biasa anda, jadi geganti melihat alamat IP anda semula. Bluetooth tetap tidak terjejas.",
@@ -2304,7 +2304,7 @@ export const strings: Strings = {
     "Mesej awam #bluetooth anda akan diterbitkan ke kejiranan anda melalui internet, jadi orang di luar jangkauan Bluetooth boleh membacanya. Telefon anda juga membawa mesej yang dijambatani untuk telefon berdekatan menggunakan data anda. Mesej peribadi tidak pernah dijambatani, dan “berdekatan sahaja” mengekalkan satu mesej tertentu di tempatan.",
   "settings.conn.bridge_off_title": "Matikan jambatan mesh?",
   "settings.conn.bridge_off_body":
-    "Mesej awam #bluetooth anda kembali kekal dalam jangkauan Bluetooth, dan telefon anda berhenti membawa mesej yang dijambatani untuk orang lain. Mesej yang dibawa oleh jambatan berdekatan melalui Bluetooth masih muncul di sini.",
+    "Mesej awam #bluetooth anda kembali kekal dalam jangkauan Bluetooth, dan telefon anda berhenti membawa mesej yang dijambatani untuk orang lain.",
   "settings.conn.bridge_needs_location": "Jambatan mesh memerlukan lokasi",
   "settings.conn.bridge_needs_location_desc":
     "Ia mencari kejiranan anda daripada penetapan kedudukan. Berikan kebenaran lokasi untuk mula menjambatani.",
