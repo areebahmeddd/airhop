@@ -153,7 +153,6 @@ jobs:
           name: ${{ steps.title.outputs.name }}
           body_path: RELEASE_NOTES.md
           prerelease: ${{ steps.resolve.outputs.prerelease }}
-          # Published by the publish job once every asset is on it.
           draft: true
 
   # Runs npm and Gradle, and so thousands of packages' code, which is why it
@@ -524,8 +523,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     needs: release
-    # Proves the published source matches this release, which the SBOM alone
-    # does not.
+    # Publishes SHA-256 hashes of tracked source files to verify source integrity.
+    # Complements the SBOM by proving the source matches this release.
     permissions:
       contents: write
       id-token: write
