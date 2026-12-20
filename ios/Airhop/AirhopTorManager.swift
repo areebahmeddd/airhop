@@ -234,8 +234,6 @@ public final class AirhopTorManager: ObservableObject {
     // acquires Arti's state-directory lock, and starting a transport opens a
     // listener and may reach the network. None of that belongs on the thread
     // drawing the settings screen.
-    //
-    // Strong: the manager is the app's singleton, so there is nothing to leak.
     Task.detached(priority: .userInitiated) {
       // Transports first, because Arti needs the ports they landed on and
       // those are assigned by the library rather than chosen.
