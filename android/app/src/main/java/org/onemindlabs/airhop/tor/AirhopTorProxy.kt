@@ -46,8 +46,7 @@ object AirhopTorProxy {
     // Where traffic goes while Tor is wanted but not yet listening. Nothing can
     // listen on port 0, so every connection fails at once; an empty answer
     // would not do, since OkHttp reads it as DIRECT.
-    private val HELD =
-        Proxy(Proxy.Type.SOCKS, InetSocketAddress(LOOPBACK, 0))
+    private val HELD = Proxy(Proxy.Type.SOCKS, InetSocketAddress(LOOPBACK, 0))
 
     // Written from the module's worker, read on whichever thread opens a
     // connection.
