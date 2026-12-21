@@ -23,6 +23,8 @@ export interface Spec extends TurboModule {
   //
   //   UNSUPPORTED   no watch link on this phone: iOS without WatchConnectivity
   //                 support, Android without Google Play services
+  //   SEND_FAILED   Android: the Data Layer refused the write, as it does with
+  //                 no Wear OS app on the phone
   setState(json: string): Promise<void>;
   // The ID of the panic request the watch sent, or null, cleared as it is
   // read so a request is answered once.

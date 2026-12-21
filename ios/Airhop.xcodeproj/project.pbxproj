@@ -27,6 +27,8 @@
 		A17H0P77B140A537DA25BDCF /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A17H0PF11FDBB12D087E7F60 /* InfoPlist.strings */; };
 		A1D3C4E5B6074F1288AA0101 /* AirhopLANModule.mm in Sources */ = {isa = PBXBuildFile; fileRef = A1D3C4E5B6074F1288AA0103 /* AirhopLANModule.mm */; };
 		A1D3C4E5B6074F1288AA0102 /* AirhopLANModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D3C4E5B6074F1288AA0104 /* AirhopLANModule.swift */; };
+		A1D3C4E5B6074F1288AA0801 /* AirhopWatchModule.mm in Sources */ = {isa = PBXBuildFile; fileRef = A1D3C4E5B6074F1288AA0803 /* AirhopWatchModule.mm */; };
+		A1D3C4E5B6074F1288AA0802 /* AirhopWatchModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D3C4E5B6074F1288AA0804 /* AirhopWatchModule.swift */; };
 		A1D3C4E5B6074F1288AA0201 /* AirhopIPtProxy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D3C4E5B6074F1288AA0202 /* AirhopIPtProxy.swift */; };
 		A1D3C4E5B6074F1288AA0301 /* Framing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D3C4E5B6074F1288AA0303 /* Framing.swift */; };
 		A1D3C4E5B6074F1288AA0302 /* AwareDial.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D3C4E5B6074F1288AA0304 /* AwareDial.swift */; };
@@ -136,6 +138,8 @@
 		A17H0PF3DE03A02653ACD3A3 /* pt-PT */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = "pt-PT"; path = "Airhop/pt-PT.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0103 /* AirhopLANModule.mm */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = sourcecode.cpp.objcpp; name = AirhopLANModule.mm; path = Airhop/AirhopLANModule.mm; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0104 /* AirhopLANModule.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AirhopLANModule.swift; path = Airhop/AirhopLANModule.swift; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0803 /* AirhopWatchModule.mm */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = sourcecode.cpp.objcpp; name = AirhopWatchModule.mm; path = Airhop/AirhopWatchModule.mm; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0804 /* AirhopWatchModule.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AirhopWatchModule.swift; path = Airhop/AirhopWatchModule.swift; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0202 /* AirhopIPtProxy.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AirhopIPtProxy.swift; path = Airhop/AirhopIPtProxy.swift; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0303 /* Framing.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = Framing.swift; path = Airhop/Transport/Framing.swift; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0304 /* AwareDial.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AwareDial.swift; path = Airhop/Transport/AwareDial.swift; sourceTree = "<group>"; };
@@ -275,6 +279,8 @@
 				A1D3C4E5B6074F1288AA0202 /* AirhopIPtProxy.swift */,
 				A1D3C4E5B6074F1288AA0103 /* AirhopLANModule.mm */,
 				A1D3C4E5B6074F1288AA0104 /* AirhopLANModule.swift */,
+				A1D3C4E5B6074F1288AA0803 /* AirhopWatchModule.mm */,
+				A1D3C4E5B6074F1288AA0804 /* AirhopWatchModule.swift */,
 				A1D3C4E5B6074F1288AA0304 /* AwareDial.swift */,
 				A1D3C4E5B6074F1288AA0303 /* Framing.swift */,
 				A1D3C4E5B6074F1288AA0308 /* LinkWriteQueue.swift */,
@@ -708,6 +714,8 @@
 				A1D3C4E5B6074F1288AA0201 /* AirhopIPtProxy.swift in Sources */,
 				A1D3C4E5B6074F1288AA0101 /* AirhopLANModule.mm in Sources */,
 				A1D3C4E5B6074F1288AA0102 /* AirhopLANModule.swift in Sources */,
+				A1D3C4E5B6074F1288AA0801 /* AirhopWatchModule.mm in Sources */,
+				A1D3C4E5B6074F1288AA0802 /* AirhopWatchModule.swift in Sources */,
 				A1D3C4E5B6074F1288AA0302 /* AwareDial.swift in Sources */,
 				A1D3C4E5B6074F1288AA0301 /* Framing.swift in Sources */,
 				A1D3C4E5B6074F1288AA0307 /* LinkWriteQueue.swift in Sources */,

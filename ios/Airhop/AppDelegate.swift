@@ -11,8 +11,8 @@ class AppDelegate: ExpoAppDelegate, ExpoReactNativeFactoryProvider {
   var reactNativeDelegate: ExpoReactNativeFactoryDelegate?
   var reactNativeFactory: RCTReactNativeFactory?
 
-  // React Native started for a Bluetooth relaunch, before any scene, waiting
-  // for SceneDelegate to put it on screen.
+  // React Native started for a Bluetooth or watch relaunch, before any scene,
+  // waiting for SceneDelegate to put it on screen.
   private var sceneLessRootView: UIView?
 
   public override func application(
@@ -39,6 +39,12 @@ class AppDelegate: ExpoAppDelegate, ExpoReactNativeFactoryProvider {
         }
       }
     #endif
+
+    // At launch, since iOS relaunches the app in the background for a watch's
+    // panic request and delivers it to whichever delegate is set by then.
+    AirhopWatchSession.shared.activate { [weak self] in
+      self?.startReactNativeWithoutScene()
+    }
 
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }

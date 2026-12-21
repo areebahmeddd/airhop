@@ -159,6 +159,21 @@
       android:name="org.onemindlabs.airhop.service.AirhopBootService"
       android:foregroundServiceType="connectedDevice"
       android:exported="false"/>
+    <!-- A panic request from Airhop on the watch. exported=true because Google
+         Play services binds it from its own process; WearableListenerService
+         refuses any other caller. -->
+    <service
+      android:name="org.onemindlabs.airhop.watch.AirhopWatchListenerService"
+      android:exported="true">
+      <intent-filter>
+        <action android:name="com.google.android.gms.wearable.REQUEST_RECEIVED"/>
+        <data android:scheme="wear" android:host="*" android:path="/airhop/panic"/>
+      </intent-filter>
+    </service>
+    <!-- See AirhopWatchTaskService: the headless task answering that request. -->
+    <service
+      android:name="org.onemindlabs.airhop.watch.AirhopWatchTaskService"
+      android:exported="false"/>
     <!-- exported=true: BOOT_COMPLETED is a protected broadcast, and Android 12
          requires every component with an intent filter to state exported. -->
     <receiver

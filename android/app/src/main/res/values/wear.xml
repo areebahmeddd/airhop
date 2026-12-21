@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Lets Airhop on a watch find the phone running Airhop among its nodes.
+       Must match PHONE_CAPABILITY in android/wear. Kept through resource
+       shrinking by raw/keep.xml, since Play services reads it, not the app. -->
+  <string-array name="android_wear_capabilities" translatable="false">
+    <item>airhop_phone</item>
+  </string-array>
+</resources>
