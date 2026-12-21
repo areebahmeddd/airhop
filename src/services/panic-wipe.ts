@@ -167,6 +167,12 @@ export function panicWipe(): Promise<PanicWipeResult> {
   return running;
 }
 
+// The wipe in flight, for a caller that must wait for one it did not start
+// without ever starting one itself.
+export function runningPanicWipe(): Promise<PanicWipeResult> | null {
+  return running;
+}
+
 async function runPanicWipe(): Promise<PanicWipeResult> {
   // Silence a live Ring alert first: emptying this store stops
   // ring-alert-sheet's loop and its overlay before the rest of the sequence

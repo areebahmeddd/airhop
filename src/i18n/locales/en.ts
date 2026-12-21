@@ -2099,6 +2099,9 @@ export const strings = {
   "settings.security.app_lock_no_screen_lock": "Set a screen lock first",
   "settings.security.app_lock_no_screen_lock_body":
     "App lock opens Airhop with your phone’s own screen lock, and this phone has none. Add a passcode, PIN or pattern in the phone’s settings, then turn this on.",
+  "settings.security.watch_panic": "Panic wipe from watch",
+  "settings.security.watch_panic_desc":
+    "Lets Airhop on your paired watch wipe this phone. Anyone wearing your unlocked watch could use it.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Internet fallback",
@@ -2488,9 +2491,6 @@ export const strings = {
   "settings.qr.note":
     "This contains your public keys, which allow others to message you from anywhere. Share it only with people you trust. It won’t change unless you wipe your identity.",
   "settings.qr.code_label": "Contact code",
-  "settings.security.watch_panic": "Panic wipe from watch",
-  "settings.security.watch_panic_desc":
-    "Lets Airhop on your paired watch wipe this phone. Anyone wearing your unlocked watch could use it.",
   "settings.qr.copy_code": "Copy contact code",
   "settings.qr.share": "Share QR code",
   "settings.qr.share_short": "Share QR",

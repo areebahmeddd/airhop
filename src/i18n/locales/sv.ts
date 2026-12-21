@@ -2089,6 +2089,9 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "Ställ in ett skärmlås först",
   "settings.security.app_lock_no_screen_lock_body":
     "Applåset öppnar Airhop med telefonens eget skärmlås, och den här telefonen har inget. Lägg till en lösenkod, pinkod eller ett mönster i telefonens inställningar och slå sedan på det här.",
+  "settings.security.watch_panic": "Panikrensning från klockan",
+  "settings.security.watch_panic_desc":
+    "Låter Airhop på din parkopplade klocka rensa den här telefonen. Vem som helst som bär din upplåsta klocka kan använda den.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Internet som reserv",
@@ -2486,9 +2489,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "Den innehåller dina publika nycklar, som låter andra skriva till dig var som helst ifrån. Dela den bara med folk du litar på. Den ändras inte om du inte rensar din identitet.",
   "settings.qr.code_label": "Kontaktkod",
-  "settings.security.watch_panic": "Panikrensning från klockan",
-  "settings.security.watch_panic_desc":
-    "Låter Airhop på din parkopplade klocka rensa den här telefonen. Vem som helst som bär din upplåsta klocka kan använda den.",
   "settings.qr.copy_code": "Kopiera kontaktkod",
   "settings.qr.share": "Dela QR-kod",
   "settings.qr.share_short": "Dela QR",

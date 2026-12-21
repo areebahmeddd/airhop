@@ -2087,6 +2087,9 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "Hãy đặt khóa màn hình trước",
   "settings.security.app_lock_no_screen_lock_body":
     "Khóa ứng dụng mở Airhop bằng chính khóa màn hình của điện thoại, mà điện thoại này chưa có. Hãy thêm mật mã, PIN hoặc hình mở khóa trong cài đặt của điện thoại, rồi bật mục này.",
+  "settings.security.watch_panic": "Xóa khẩn cấp từ đồng hồ",
+  "settings.security.watch_panic_desc":
+    "Cho phép Airhop trên đồng hồ đã ghép đôi xóa điện thoại này. Bất kỳ ai đeo đồng hồ đang mở khóa của bạn đều có thể dùng.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Dự phòng Internet",
@@ -2484,9 +2487,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "Mã này chứa các khóa công khai của bạn, cho phép người khác nhắn tin cho bạn từ bất cứ đâu. Chỉ chia sẻ nó với những người bạn tin. Nó không đổi trừ khi bạn xóa sạch danh tính của mình.",
   "settings.qr.code_label": "Mã liên hệ",
-  "settings.security.watch_panic": "Xóa khẩn cấp từ đồng hồ",
-  "settings.security.watch_panic_desc":
-    "Cho phép Airhop trên đồng hồ đã ghép đôi xóa điện thoại này. Bất kỳ ai đeo đồng hồ đang mở khóa của bạn đều có thể dùng.",
   "settings.qr.copy_code": "Sao chép mã liên hệ",
   "settings.qr.share": "Chia sẻ mã QR",
   "settings.qr.share_short": "Chia sẻ QR",

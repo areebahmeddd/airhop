@@ -2021,6 +2021,9 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "पहले स्क्रीन लॉक सेट करें",
   "settings.security.app_lock_no_screen_lock_body":
     "ऐप लॉक Airhop को आपके फ़ोन के अपने स्क्रीन लॉक से खोलता है, और इस फ़ोन में कोई स्क्रीन लॉक नहीं है। फ़ोन की सेटिंग में पासकोड, पिन या पैटर्न जोड़ें, फिर इसे चालू करें।",
+  "settings.security.watch_panic": "घड़ी से पैनिक वाइप",
+  "settings.security.watch_panic_desc":
+    "आपकी जोड़ी गई घड़ी पर Airhop को यह फ़ोन मिटाने देता है। आपकी अनलॉक घड़ी पहने कोई भी इसका इस्तेमाल कर सकता है।",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "इंटरनेट फ़ॉलबैक",
@@ -2394,9 +2397,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "इसमें आपकी सार्वजनिक कुंजियाँ हैं, जिनसे दूसरे आपको कहीं से भी संदेश भेज सकते हैं। इसे सिर्फ़ भरोसेमंद लोगों से साझा करें। जब तक आप अपनी पहचान न मिटाएँ, यह नहीं बदलेगा।",
   "settings.qr.code_label": "संपर्क कोड",
-  "settings.security.watch_panic": "घड़ी से पैनिक वाइप",
-  "settings.security.watch_panic_desc":
-    "आपकी जोड़ी गई घड़ी पर Airhop को यह फ़ोन मिटाने देता है। आपकी अनलॉक घड़ी पहने कोई भी इसका इस्तेमाल कर सकता है।",
   "settings.qr.copy_code": "संपर्क कोड कॉपी करें",
   "settings.qr.share": "QR कोड साझा करें",
   "settings.qr.share_short": "QR साझा करें",

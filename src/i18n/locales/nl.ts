@@ -2122,6 +2122,9 @@ export const strings: Strings = {
     "Stel eerst een schermvergrendeling in",
   "settings.security.app_lock_no_screen_lock_body":
     "De app-vergrendeling opent Airhop met de eigen schermvergrendeling van je telefoon, en deze telefoon heeft er geen. Voeg een toegangscode, pincode of patroon toe in de instellingen van de telefoon en zet dit daarna aan.",
+  "settings.security.watch_panic": "Noodwissen vanaf horloge",
+  "settings.security.watch_panic_desc":
+    "Laat Airhop op je gekoppelde horloge deze telefoon wissen. Iedereen die je ontgrendelde horloge draagt, kan het gebruiken.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Terugval op internet",
@@ -2524,9 +2527,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "Hij bevat je publieke sleutels, waarmee anderen je van overal kunnen schrijven. Deel hem alleen met mensen die je vertrouwt. Hij verandert niet, tenzij je je identiteit wist.",
   "settings.qr.code_label": "Contactcode",
-  "settings.security.watch_panic": "Noodwissen vanaf horloge",
-  "settings.security.watch_panic_desc":
-    "Laat Airhop op je gekoppelde horloge deze telefoon wissen. Iedereen die je ontgrendelde horloge draagt, kan het gebruiken.",
   "settings.qr.copy_code": "Contactcode kopiëren",
   "settings.qr.share": "QR-code delen",
   "settings.qr.share_short": "QR delen",

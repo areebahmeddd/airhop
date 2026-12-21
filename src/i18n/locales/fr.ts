@@ -2149,6 +2149,9 @@ export const strings: Strings = {
     "Configure d’abord un verrouillage d’écran",
   "settings.security.app_lock_no_screen_lock_body":
     "Le verrouillage de l’app ouvre Airhop avec le verrouillage d’écran de ton téléphone, et ce téléphone n’en a pas. Ajoute un code, un PIN ou un schéma dans les réglages du téléphone, puis active ceci.",
+  "settings.security.watch_panic": "Effacement d’urgence depuis la montre",
+  "settings.security.watch_panic_desc":
+    "Permet à Airhop sur votre montre jumelée d’effacer ce téléphone. Toute personne portant votre montre déverrouillée pourrait s’en servir.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Repli par internet",
@@ -2558,9 +2561,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "Il contient tes clés publiques, qui permettent aux autres de t’écrire de n’importe où. Ne le partage qu’avec des gens de confiance. Il ne changera pas tant que tu n’effaces pas ton identité.",
   "settings.qr.code_label": "Code de contact",
-  "settings.security.watch_panic": "Effacement d’urgence depuis la montre",
-  "settings.security.watch_panic_desc":
-    "Permet à Airhop sur votre montre jumelée d’effacer ce téléphone. Toute personne portant votre montre déverrouillée pourrait s’en servir.",
   "settings.qr.copy_code": "Copier le code de contact",
   "settings.qr.share": "Partager le code QR",
   "settings.qr.share_short": "Partager le QR",

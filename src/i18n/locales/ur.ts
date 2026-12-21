@@ -2074,6 +2074,9 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "پہلے اسکرین لاک سیٹ کریں",
   "settings.security.app_lock_no_screen_lock_body":
     "ایپ لاک Airhop کو آپ کے فون کے اپنے اسکرین لاک سے کھولتا ہے، اور اس فون میں کوئی اسکرین لاک نہیں۔ فون کی سیٹنگز میں پاس کوڈ، پن یا پیٹرن شامل کریں، پھر اسے آن کریں۔",
+  "settings.security.watch_panic": "گھڑی سے ہنگامی صفائی",
+  "settings.security.watch_panic_desc":
+    "آپ کی جوڑی گئی گھڑی پر Airhop کو یہ فون صاف کرنے دیتا ہے۔ آپ کی ان لاک گھڑی پہنا ہوا کوئی بھی شخص اسے استعمال کر سکتا ہے۔",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "انٹرنیٹ کا متبادل",
@@ -2467,9 +2470,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "اس میں آپ کی عوامی کلیدیں ہیں، جن سے دوسرے آپ کو کہیں سے بھی پیغام بھیج سکتے ہیں۔ اسے صرف ان لوگوں سے شیئر کریں جن پر آپ بھروسا کرتے ہیں۔ جب تک آپ اپنی شناخت نہ مٹائیں یہ نہیں بدلے گا۔",
   "settings.qr.code_label": "رابطہ کوڈ",
-  "settings.security.watch_panic": "گھڑی سے ہنگامی صفائی",
-  "settings.security.watch_panic_desc":
-    "آپ کی جوڑی گئی گھڑی پر Airhop کو یہ فون صاف کرنے دیتا ہے۔ آپ کی ان لاک گھڑی پہنا ہوا کوئی بھی شخص اسے استعمال کر سکتا ہے۔",
   "settings.qr.copy_code": "رابطہ کوڈ کاپی کریں",
   "settings.qr.share": "QR کوڈ شیئر کریں",
   "settings.qr.share_short": "QR شیئر کریں",

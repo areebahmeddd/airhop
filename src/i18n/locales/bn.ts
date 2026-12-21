@@ -2039,6 +2039,9 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "আগে একটি স্ক্রিন লক সেট করুন",
   "settings.security.app_lock_no_screen_lock_body":
     "অ্যাপ লক আপনার ফোনের নিজস্ব স্ক্রিন লক দিয়ে Airhop খোলে, আর এই ফোনে কোনো স্ক্রিন লক নেই। ফোনের সেটিংসে একটি পাসকোড, পিন বা প্যাটার্ন যোগ করুন, তারপর এটি চালু করুন।",
+  "settings.security.watch_panic": "ঘড়ি থেকে জরুরি মোছা",
+  "settings.security.watch_panic_desc":
+    "আপনার জোড়া লাগানো ঘড়ির Airhop-কে এই ফোন মুছে ফেলতে দেয়। আপনার আনলক করা ঘড়ি যিনি পরে আছেন, তিনিই এটি ব্যবহার করতে পারবেন।",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "ইন্টারনেট বিকল্প",
@@ -2418,9 +2421,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "এতে আপনার পাবলিক কী আছে, যা দিয়ে অন্যরা যেকোনো জায়গা থেকে আপনাকে বার্তা পাঠাতে পারে। কেবল বিশ্বাসী লোকদের সঙ্গেই এটি ভাগ করুন। নিজের পরিচয় মুছে না ফেলা পর্যন্ত এটি বদলায় না।",
   "settings.qr.code_label": "পরিচিতি কোড",
-  "settings.security.watch_panic": "ঘড়ি থেকে জরুরি মোছা",
-  "settings.security.watch_panic_desc":
-    "আপনার জোড়া লাগানো ঘড়ির Airhop-কে এই ফোন মুছে ফেলতে দেয়। আপনার আনলক করা ঘড়ি যিনি পরে আছেন, তিনিই এটি ব্যবহার করতে পারবেন।",
   "settings.qr.copy_code": "পরিচিতি কোড কপি করুন",
   "settings.qr.share": "QR কোড ভাগ করুন",
   "settings.qr.share_short": "QR ভাগ করুন",

@@ -1955,6 +1955,9 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "請先設定螢幕鎖",
   "settings.security.app_lock_no_screen_lock_body":
     "App 鎖用手機本身的螢幕鎖開啟 Airhop，而這支手機沒有設定螢幕鎖。請在手機設定中加入密碼、PIN 碼或圖形，然後再開啟此項。",
+  "settings.security.watch_panic": "從手錶緊急抹除",
+  "settings.security.watch_panic_desc":
+    "允許已配對手錶上的 Airhop 抹除這支手機。任何戴著你已解鎖手錶的人都能使用。",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "網路備援",
@@ -2324,9 +2327,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "它包含你的公鑰，別人憑它就能從任何地方傳訊息給你。只分享給你信任的人。除非你抹除自己的身分，否則它不會變。",
   "settings.qr.code_label": "聯絡人代碼",
-  "settings.security.watch_panic": "從手錶緊急抹除",
-  "settings.security.watch_panic_desc":
-    "允許已配對手錶上的 Airhop 抹除這支手機。任何戴著你已解鎖手錶的人都能使用。",
   "settings.qr.copy_code": "複製聯絡人代碼",
   "settings.qr.share": "分享 QR 碼",
   "settings.qr.share_short": "分享 QR 碼",

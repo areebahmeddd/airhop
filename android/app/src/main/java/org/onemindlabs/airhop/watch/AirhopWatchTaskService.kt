@@ -21,8 +21,8 @@ private const val TAG = "AirhopWatchTaskService"
 // Must match TASK_KEY in src/services/watch-link.ts.
 private const val TASK_KEY = "Airhop.WatchPanic"
 
-// Covers a cold JS bundle load and the wipe after it. A task still running at
-// this point has stalled, and the watch has stopped waiting at 60 s too.
+// Counted from when JS is up and the task starts, so it covers the wipe; a task
+// still running at this point has stalled.
 private const val TASK_TIMEOUT_MS = 60_000L
 
 class AirhopWatchTaskService : HeadlessJsTaskService() {
@@ -31,6 +31,16 @@ class AirhopWatchTaskService : HeadlessJsTaskService() {
     // and is answered there through the same task.
     override fun getTaskConfig(intent: Intent?): HeadlessJsTaskConfig =
         HeadlessJsTaskConfig(TASK_KEY, Arguments.createMap(), TASK_TIMEOUT_MS, true)
+
+    // A start Android redelivers after the process died: the request lived in
+    // that process and died with it, so this boots no JS for nothing.
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (flags and START_FLAG_REDELIVERY != 0) {
+            stopSelf(startId)
+            return START_NOT_STICKY
+        }
+        return super.onStartCommand(intent, flags, startId)
+    }
 
     companion object {
         // False when Android refuses the start, so the watch is told to open

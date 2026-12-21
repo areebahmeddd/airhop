@@ -2150,6 +2150,9 @@ export const strings: Strings = {
     "Richte zuerst eine Displaysperre ein",
   "settings.security.app_lock_no_screen_lock_body":
     "Die App-Sperre öffnet Airhop mit der Displaysperre deines Telefons, und dieses Telefon hat keine. Lege in den Einstellungen des Telefons einen Code, eine PIN oder ein Muster fest und schalte dies dann ein.",
+  "settings.security.watch_panic": "Panik-Löschung von der Uhr",
+  "settings.security.watch_panic_desc":
+    "Lässt Airhop auf deiner gekoppelten Uhr dieses Telefon löschen. Jeder, der deine entsperrte Uhr trägt, könnte es nutzen.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Internet-Rückfallebene",
@@ -2559,9 +2562,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "Er enthält deine öffentlichen Schlüssel, mit denen andere dir von überall schreiben können. Teile ihn nur mit Menschen, denen du vertraust. Er ändert sich nicht, außer du löschst deine Identität.",
   "settings.qr.code_label": "Kontaktcode",
-  "settings.security.watch_panic": "Panik-Löschung von der Uhr",
-  "settings.security.watch_panic_desc":
-    "Lässt Airhop auf deiner gekoppelten Uhr dieses Telefon löschen. Jeder, der deine entsperrte Uhr trägt, könnte es nutzen.",
   "settings.qr.copy_code": "Kontaktcode kopieren",
   "settings.qr.share": "QR-Code teilen",
   "settings.qr.share_short": "QR teilen",

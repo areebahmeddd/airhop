@@ -2112,6 +2112,9 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "Atur kunci layar dulu",
   "settings.security.app_lock_no_screen_lock_body":
     "Kunci aplikasi membuka Airhop dengan kunci layar ponselmu sendiri, dan ponsel ini tidak punya. Tambahkan kode sandi, PIN, atau pola di pengaturan ponsel, lalu nyalakan ini.",
+  "settings.security.watch_panic": "Pembersihan darurat dari jam tangan",
+  "settings.security.watch_panic_desc":
+    "Memungkinkan Airhop di jam tangan yang tersambung membersihkan ponsel ini. Siapa pun yang memakai jam tangan Anda yang tidak terkunci bisa memakainya.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Cadangan internet",
@@ -2515,9 +2518,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "Ini berisi kunci publikmu, yang memungkinkan orang lain mengirimimu pesan dari mana saja. Bagikan hanya kepada orang yang kamu percaya. Kode ini tidak berubah kecuali kamu menghapus identitasmu.",
   "settings.qr.code_label": "Kode kontak",
-  "settings.security.watch_panic": "Pembersihan darurat dari jam tangan",
-  "settings.security.watch_panic_desc":
-    "Memungkinkan Airhop di jam tangan yang tersambung membersihkan ponsel ini. Siapa pun yang memakai jam tangan Anda yang tidak terkunci bisa memakainya.",
   "settings.qr.copy_code": "Salin kode kontak",
   "settings.qr.share": "Bagikan kode QR",
   "settings.qr.share_short": "Bagikan QR",

@@ -6,6 +6,7 @@
 // honored is decided in TypeScript.
 package org.onemindlabs.airhop.watch
 
+import android.os.SystemClock
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReactContextBaseJavaModule
@@ -15,6 +16,8 @@ import com.google.android.gms.common.GoogleApiAvailability
 import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import java.util.concurrent.atomic.AtomicReference
+
+private class PendingRequest(val id: String, val receivedAt: Long)
 
 class AirhopWatchModule(private val reactContext: ReactApplicationContext) :
     ReactContextBaseJavaModule(reactContext) {
@@ -45,7 +48,7 @@ class AirhopWatchModule(private val reactContext: ReactApplicationContext) :
 
     @ReactMethod
     fun takePanicRequest(promise: Promise) {
-        promise.resolve(pendingRequest.getAndSet(null))
+        promise.resolve(takeFreshRequest())
     }
 
     // The headless task, not this call, holds the process while JS answers.
@@ -71,16 +74,24 @@ class AirhopWatchModule(private val reactContext: ReactApplicationContext) :
         // module, and often no JS runtime, in existence yet. One slot: a second
         // request before the first is answered replaces it, and the first
         // watch's wait times out into "Could not confirm".
-        private val pendingRequest = AtomicReference<String?>(null)
+        private val pendingRequest = AtomicReference<PendingRequest?>(null)
 
         internal fun offerPanicRequest(id: String) {
-            pendingRequest.set(id)
+            pendingRequest.set(PendingRequest(id, SystemClock.elapsedRealtime()))
         }
 
         // Withdraws a request no task will answer, so a later launch does not
         // act on one the watch has already reported as undelivered.
         internal fun withdrawPanicRequest(id: String) {
-            pendingRequest.compareAndSet(id, null)
+            pendingRequest.updateAndGet { if (it?.id == id) null else it }
+        }
+
+        // A request is never queued: one JS did not take in time is dropped,
+        // so a stalled start cannot wipe the phone long after the watch gave up.
+        private fun takeFreshRequest(): String? {
+            val request = pendingRequest.getAndSet(null) ?: return null
+            val age = SystemClock.elapsedRealtime() - request.receivedAt
+            return if (age <= WatchLink.REQUEST_TTL_MS) request.id else null
         }
     }
 }

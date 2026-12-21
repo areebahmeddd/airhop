@@ -2014,6 +2014,9 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "ਪਹਿਲਾਂ ਸਕ੍ਰੀਨ ਲੌਕ ਸੈੱਟ ਕਰੋ",
   "settings.security.app_lock_no_screen_lock_body":
     "ਐਪ ਲੌਕ Airhop ਨੂੰ ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੇ ਆਪਣੇ ਸਕ੍ਰੀਨ ਲੌਕ ਨਾਲ ਖੋਲ੍ਹਦਾ ਹੈ, ਅਤੇ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਕੋਈ ਸਕ੍ਰੀਨ ਲੌਕ ਨਹੀਂ ਹੈ। ਫ਼ੋਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਪਾਸਕੋਡ, ਪਿੰਨ ਜਾਂ ਪੈਟਰਨ ਜੋੜੋ, ਫਿਰ ਇਸ ਨੂੰ ਚਾਲੂ ਕਰੋ।",
+  "settings.security.watch_panic": "ਘੜੀ ਤੋਂ ਸੰਕਟ ਸਫ਼ਾਈ",
+  "settings.security.watch_panic_desc":
+    "ਤੁਹਾਡੀ ਜੋੜੀ ਹੋਈ ਘੜੀ ਉੱਤੇ Airhop ਨੂੰ ਇਹ ਫ਼ੋਨ ਸਾਫ਼ ਕਰਨ ਦਿੰਦਾ ਹੈ। ਤੁਹਾਡੀ ਅਨਲੌਕ ਘੜੀ ਪਹਿਨਣ ਵਾਲਾ ਕੋਈ ਵੀ ਇਸ ਨੂੰ ਵਰਤ ਸਕਦਾ ਹੈ।",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "ਇੰਟਰਨੈੱਟ ਸਹਾਰਾ",
@@ -2387,9 +2390,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "ਇਸ ਵਿੱਚ ਤੁਹਾਡੀਆਂ ਜਨਤਕ ਕੁੰਜੀਆਂ ਹਨ, ਜੋ ਹੋਰਾਂ ਨੂੰ ਕਿਤੋਂ ਵੀ ਤੁਹਾਨੂੰ ਸੁਨੇਹਾ ਭੇਜਣ ਦਿੰਦੀਆਂ ਹਨ। ਇਹ ਸਿਰਫ਼ ਉਹਨਾਂ ਲੋਕਾਂ ਨਾਲ ਸਾਂਝਾ ਕਰੋ ਜਿਨ੍ਹਾਂ ’ਤੇ ਤੁਸੀਂ ਭਰੋਸਾ ਕਰਦੇ ਹੋ। ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਆਪਣੀ ਪਛਾਣ ਮਿਟਾ ਨਹੀਂ ਦਿੰਦੇ, ਇਹ ਨਹੀਂ ਬਦਲੇਗਾ।",
   "settings.qr.code_label": "ਸੰਪਰਕ ਕੋਡ",
-  "settings.security.watch_panic": "ਘੜੀ ਤੋਂ ਸੰਕਟ ਸਫ਼ਾਈ",
-  "settings.security.watch_panic_desc":
-    "ਤੁਹਾਡੀ ਜੋੜੀ ਹੋਈ ਘੜੀ ਉੱਤੇ Airhop ਨੂੰ ਇਹ ਫ਼ੋਨ ਸਾਫ਼ ਕਰਨ ਦਿੰਦਾ ਹੈ। ਤੁਹਾਡੀ ਅਨਲੌਕ ਘੜੀ ਪਹਿਨਣ ਵਾਲਾ ਕੋਈ ਵੀ ਇਸ ਨੂੰ ਵਰਤ ਸਕਦਾ ਹੈ।",
   "settings.qr.copy_code": "ਸੰਪਰਕ ਕੋਡ ਨਕਲ ਕਰੋ",
   "settings.qr.share": "QR ਕੋਡ ਸਾਂਝਾ ਕਰੋ",
   "settings.qr.share_short": "QR ਸਾਂਝਾ ਕਰੋ",

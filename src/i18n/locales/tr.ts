@@ -2095,6 +2095,9 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "Önce bir ekran kilidi ayarla",
   "settings.security.app_lock_no_screen_lock_body":
     "Uygulama kilidi Airhop'u telefonunun kendi ekran kilidiyle açar, bu telefonda ise hiç yok. Telefonun ayarlarından bir parola, PIN veya desen ekle, sonra bunu aç.",
+  "settings.security.watch_panic": "Saatten panik temizliği",
+  "settings.security.watch_panic_desc":
+    "Eşlenmiş saatinizdeki Airhop'un bu telefonu temizlemesine izin verir. Kilidi açık saatinizi takan herkes bunu kullanabilir.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "İnternet yedeği",
@@ -2489,9 +2492,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "Bu, başkalarının sana her yerden yazmasını sağlayan açık anahtarlarını içerir. Yalnızca güvendiğin kişilerle paylaş. Kimliğini silmediğin sürece değişmez.",
   "settings.qr.code_label": "Kişi kodu",
-  "settings.security.watch_panic": "Saatten panik temizliği",
-  "settings.security.watch_panic_desc":
-    "Eşlenmiş saatinizdeki Airhop'un bu telefonu temizlemesine izin verir. Kilidi açık saatinizi takan herkes bunu kullanabilir.",
   "settings.qr.copy_code": "Kişi kodunu kopyala",
   "settings.qr.share": "QR kodu paylaş",
   "settings.qr.share_short": "QR paylaş",

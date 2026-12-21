@@ -2165,6 +2165,9 @@ export const strings: Strings = {
     "Mametraha hidin'ny efijery aloha",
   "settings.security.app_lock_no_screen_lock_body":
     "Ny hidin'ny fampiharana dia manokatra ny Airhop amin'ny hidin'ny efijery an'ny findainao ihany, nefa tsy manana izany ity finday ity. Ampio kaody, PIN na sary ao amin'ny fikirakiran'ny finday, avy eo alefaso ity.",
+  "settings.security.watch_panic": "Famafana maika avy amin'ny famantaranandro",
+  "settings.security.watch_panic_desc":
+    "Mamela ny Airhop ao amin'ny famantaranandro mifandray hamafa ity finday ity. Na iza na iza manao ny famantaranandronao tsy mihidy dia afaka mampiasa izany.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Fialana amin'ny Internet",
@@ -2580,9 +2583,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "Misy ny lakilenao ho an'ny daholobe izy, izay mamela ny hafa hanoratra aminao avy any amin'ny toerana rehetra. Zarao amin'ny olona atokisanao ihany izy. Tsy miova izy raha tsy fafanao ny maha-ianao anao.",
   "settings.qr.code_label": "Kaody fifandraisana",
-  "settings.security.watch_panic": "Famafana maika avy amin'ny famantaranandro",
-  "settings.security.watch_panic_desc":
-    "Mamela ny Airhop ao amin'ny famantaranandro mifandray hamafa ity finday ity. Na iza na iza manao ny famantaranandronao tsy mihidy dia afaka mampiasa izany.",
   "settings.qr.copy_code": "Adikao ny kaody fifandraisana",
   "settings.qr.share": "Zarao ny kaody QR",
   "settings.qr.share_short": "Zarao ny QR",

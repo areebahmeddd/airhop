@@ -17,7 +17,7 @@ import { useSettingsStore } from "@store/settings-store";
 import { sumUnread } from "@utils/unread";
 import { AppRegistry, Platform } from "react-native";
 import { nativeEvents } from "./native-events";
-import type { PanicWipeResult } from "./panic-wipe";
+import { runningPanicWipe, type PanicWipeResult } from "./panic-wipe";
 import { isPanicWipePending } from "./wipe-marker";
 
 // The payload's shape. A watch reading a version it does not know shows only
@@ -57,6 +57,9 @@ export function watchStatePayload(
 }
 
 let started = false;
+// False once the phone shows it has no watch link at all (Android without
+// Google Play services), so the setting is not offered and nothing retries.
+let linkAvailable = NativeAirhopWatch != null;
 let fallbackRunner: WipeRunner | null = null;
 let screenRunner: WipeRunner | null = null;
 let lastAnswer: PanicAnswer | null = null;
@@ -81,13 +84,22 @@ function pushNow(): void {
     clearTimeout(timer);
     timer = null;
   }
+  if (!linkAvailable) return;
   const payload = currentPayload();
   if (payload === lastSent) return;
   lastSent = payload;
-  NativeAirhopWatch?.setState(payload).catch(() => {
-    // No watch link on this phone. Forgotten, so a later push tries again.
+  NativeAirhopWatch?.setState(payload).catch((e: unknown) => {
+    if ((e as { code?: unknown }).code === "UNSUPPORTED") {
+      linkAvailable = false;
+      return;
+    }
+    // A refused write. Forgotten, so the next push tries again.
     lastSent = null;
   });
+}
+
+export function watchLinkAvailable(): boolean {
+  return linkAvailable;
 }
 
 function schedulePush(): void {
@@ -109,8 +121,8 @@ export function setWatchWipeRunner(runner: WipeRunner | null): void {
 
 // Answers the request waiting in native, if any. Every path that might have
 // one calls this, and each gets the answer in flight: the Android headless task
-// must not end, and let its timers pause, while a wipe it found already running
-// is still going. A call during one takes again once it settles, since the
+// must not end, and let its timers pause, while the wipe it answers with is
+// still going. A call during one takes again once it settles, since the
 // request it was made for may have landed after that answer's take.
 export function answerPanicRequest(): Promise<void> {
   if (inFlight !== null) {
@@ -128,6 +140,19 @@ export function answerPanicRequest(): Promise<void> {
   return inFlight;
 }
 
+// What answers a request, or null to refuse it. A wipe already running here is
+// joined, and one a dead session left half done (its marker) is finished,
+// whatever the setting: both are a wipe the person already asked for, and
+// starting a second beside either would race it.
+function wipeFor(): WipeRunner | null {
+  const running = runningPanicWipe();
+  if (running !== null) return () => running;
+  if (!isPanicWipePending() && !useSettingsStore.getState().watchPanicEnabled) {
+    return null;
+  }
+  return screenRunner ?? fallbackRunner;
+}
+
 async function respond(): Promise<void> {
   if (!NativeAirhopWatch) return;
   const id = await NativeAirhopWatch.takePanicRequest().catch(() => null);
@@ -135,13 +160,9 @@ async function respond(): Promise<void> {
   // task of a request that landed after the take.
   if (id === null) return;
   try {
-    // A wipe already running from the phone. A second would race it, and its
-    // result is not this request's to report, so the watch is left to say it
-    // could not confirm.
-    if (isPanicWipePending()) return;
-    const runner = screenRunner ?? fallbackRunner;
+    const runner = wipeFor();
     let outcome: PanicOutcome = "refused";
-    if (useSettingsStore.getState().watchPanicEnabled && runner !== null) {
+    if (runner !== null) {
       let keysDestroyed = false;
       try {
         ({ keysDestroyed } = await runner());
@@ -175,9 +196,14 @@ export function startWatchLink(fallback: WipeRunner): void {
   if (Platform.OS === "android") {
     AppRegistry.registerHeadlessTask(TASK_KEY, () => answerPanicRequest);
   } else {
+    // iOS always mounts the app it relaunches, so a request that lands before
+    // the screen registers waits for setWatchWipeRunner rather than wiping
+    // headless while the app boots.
     nativeEvents(NativeAirhopWatch).addListener(
       "AirhopWatch.panicRequested",
-      () => void answerPanicRequest(),
+      () => {
+        if (screenRunner !== null) void answerPanicRequest();
+      },
     );
   }
 }

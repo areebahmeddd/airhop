@@ -1952,6 +1952,9 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "请先设置屏幕锁",
   "settings.security.app_lock_no_screen_lock_body":
     "应用锁用手机自身的屏幕锁打开 Airhop，而这台手机没有设置屏幕锁。请在手机设置中添加密码、PIN 码或图案，然后再开启此项。",
+  "settings.security.watch_panic": "从手表紧急抹除",
+  "settings.security.watch_panic_desc":
+    "允许已配对手表上的 Airhop 抹除这部手机。任何戴着你已解锁手表的人都能使用它。",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "互联网回退",
@@ -2320,9 +2323,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "它包含你的公钥，别人凭它就能从任何地方给你发消息。只分享给你信任的人。除非你抹除自己的身份，否则它不会变。",
   "settings.qr.code_label": "联系人代码",
-  "settings.security.watch_panic": "从手表紧急抹除",
-  "settings.security.watch_panic_desc":
-    "允许已配对手表上的 Airhop 抹除这部手机。任何戴着你已解锁手表的人都能使用它。",
   "settings.qr.copy_code": "复制联系人代码",
   "settings.qr.share": "分享二维码",
   "settings.qr.share_short": "分享二维码",

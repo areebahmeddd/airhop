@@ -1956,6 +1956,9 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "ตั้งการล็อกหน้าจอก่อน",
   "settings.security.app_lock_no_screen_lock_body":
     "ล็อกแอปเปิด Airhop ด้วยการล็อกหน้าจอของโทรศัพท์เอง และโทรศัพท์เครื่องนี้ยังไม่มี เพิ่มรหัสผ่าน PIN หรือรูปแบบในการตั้งค่าโทรศัพท์ แล้วจึงเปิดตัวเลือกนี้",
+  "settings.security.watch_panic": "ล้างข้อมูลฉุกเฉินจากนาฬิกา",
+  "settings.security.watch_panic_desc":
+    "ให้ Airhop บนนาฬิกาที่จับคู่ไว้ล้างข้อมูลโทรศัพท์เครื่องนี้ได้ ใครก็ตามที่สวมนาฬิกาของคุณขณะปลดล็อกอยู่สามารถใช้ได้",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "อินเทอร์เน็ตสำรอง",
@@ -2323,9 +2326,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "สิ่งนี้บรรจุกุญแจสาธารณะของคุณ ซึ่งทำให้คนอื่นส่งข้อความถึงคุณจากที่ไหนก็ได้ แชร์กับคนที่คุณไว้ใจเท่านั้น มันจะไม่เปลี่ยนเว้นแต่คุณจะล้างตัวตนของตัวเอง",
   "settings.qr.code_label": "รหัสผู้ติดต่อ",
-  "settings.security.watch_panic": "ล้างข้อมูลฉุกเฉินจากนาฬิกา",
-  "settings.security.watch_panic_desc":
-    "ให้ Airhop บนนาฬิกาที่จับคู่ไว้ล้างข้อมูลโทรศัพท์เครื่องนี้ได้ ใครก็ตามที่สวมนาฬิกาของคุณขณะปลดล็อกอยู่สามารถใช้ได้",
   "settings.qr.copy_code": "คัดลอกรหัสผู้ติดต่อ",
   "settings.qr.share": "แชร์คิวอาร์โค้ด",
   "settings.qr.share_short": "แชร์ QR",

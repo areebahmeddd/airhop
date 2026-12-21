@@ -2134,6 +2134,9 @@ export const strings: Strings = {
     "Primero configura un bloqueo de pantalla",
   "settings.security.app_lock_no_screen_lock_body":
     "El bloqueo de la app abre Airhop con el propio bloqueo de pantalla de tu teléfono, y este teléfono no tiene ninguno. Añade un código, un PIN o un patrón en los ajustes del teléfono y luego activa esto.",
+  "settings.security.watch_panic": "Borrado de emergencia desde el reloj",
+  "settings.security.watch_panic_desc":
+    "Permite que Airhop en tu reloj vinculado borre este teléfono. Cualquiera que lleve tu reloj desbloqueado podría usarlo.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Respaldo por internet",
@@ -2536,9 +2539,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "Contiene tus claves públicas, que permiten a otros escribirte desde cualquier sitio. Compártelo solo con gente de confianza. No cambiará a menos que borres tu identidad.",
   "settings.qr.code_label": "Código de contacto",
-  "settings.security.watch_panic": "Borrado de emergencia desde el reloj",
-  "settings.security.watch_panic_desc":
-    "Permite que Airhop en tu reloj vinculado borre este teléfono. Cualquiera que lleve tu reloj desbloqueado podría usarlo.",
   "settings.qr.copy_code": "Copiar el código de contacto",
   "settings.qr.share": "Compartir el código QR",
   "settings.qr.share_short": "Compartir QR",

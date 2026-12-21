@@ -2075,6 +2075,9 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "اول یک قفل صفحه تنظیم کنید",
   "settings.security.app_lock_no_screen_lock_body":
     "قفل برنامه Airhop را با قفل صفحهٔ خود گوشی باز می‌کند، و این گوشی قفلی ندارد. در تنظیمات گوشی یک رمز عبور، پین یا الگو بگذارید، سپس این را روشن کنید.",
+  "settings.security.watch_panic": "پاک‌سازی اضطراری از ساعت",
+  "settings.security.watch_panic_desc":
+    "به Airhop روی ساعت جفت‌شده‌تان اجازه می‌دهد این گوشی را پاک کند. هر کسی که ساعت قفل‌نشدهٔ شما را بر دست دارد می‌تواند از آن استفاده کند.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "اینترنت جایگزین",
@@ -2467,9 +2470,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "این کلیدهای عمومی شما را در بر دارد، که به دیگران اجازه می‌دهد از هر جایی به شما پیام بدهند. تنها با کسانی که به آن‌ها اعتماد دارید هم‌رسانی کنید. تا وقتی هویت خود را پاک نکنید تغییر نمی‌کند.",
   "settings.qr.code_label": "کد مخاطب",
-  "settings.security.watch_panic": "پاک‌سازی اضطراری از ساعت",
-  "settings.security.watch_panic_desc":
-    "به Airhop روی ساعت جفت‌شده‌تان اجازه می‌دهد این گوشی را پاک کند. هر کسی که ساعت قفل‌نشدهٔ شما را بر دست دارد می‌تواند از آن استفاده کند.",
   "settings.qr.copy_code": "کپی کد مخاطب",
   "settings.qr.share": "هم‌رسانی کد QR",
   "settings.qr.share_short": "هم‌رسانی QR",

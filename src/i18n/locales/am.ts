@@ -1956,6 +1956,9 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "መጀመሪያ የማያ ገጽ መቆለፊያ አዘጋጅ",
   "settings.security.app_lock_no_screen_lock_body":
     "የመተግበሪያ መቆለፊያ Airhopን በስልክህ የራሱ የማያ ገጽ መቆለፊያ ይከፍታል፤ ይህ ስልክ ግን የለውም። በስልኩ ቅንብሮች ውስጥ የይለፍ ኮድ፣ ፒን ወይም ስርዓተ-ጥለት ጨምር፣ ከዚያ ይህን አብራ።",
+  "settings.security.watch_panic": "ከሰዓት አስቸኳይ ማጽዳት",
+  "settings.security.watch_panic_desc":
+    "የተጣመረው ሰዓትዎ ላይ ያለው Airhop ይህን ስልክ እንዲያጸዳ ያስችላል። ያልተቆለፈ ሰዓትዎን የለበሰ ማንኛውም ሰው ሊጠቀምበት ይችላል።",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "የኢንተርኔት አማራጭ",
@@ -2323,9 +2326,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "ይህ ሌሎች ከየትም ሆነው መልእክት እንዲልኩልህ የሚያስችሉ ይፋዊ ቁልፎችህን ይዟል። ከምታምናቸው ሰዎች ጋር ብቻ አጋራው። ማንነትህን እስካልደመሰስክ ድረስ አይቀየርም።",
   "settings.qr.code_label": "የእውቂያ ኮድ",
-  "settings.security.watch_panic": "ከሰዓት አስቸኳይ ማጽዳት",
-  "settings.security.watch_panic_desc":
-    "የተጣመረው ሰዓትዎ ላይ ያለው Airhop ይህን ስልክ እንዲያጸዳ ያስችላል። ያልተቆለፈ ሰዓትዎን የለበሰ ማንኛውም ሰው ሊጠቀምበት ይችላል።",
   "settings.qr.copy_code": "የእውቂያ ኮድን ቅዳ",
   "settings.qr.share": "QR ኮድን አጋራ",
   "settings.qr.share_short": "QR አጋራ",

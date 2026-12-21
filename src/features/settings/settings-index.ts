@@ -9,6 +9,7 @@
 // diagnostics readouts and the relay lists.
 
 import { getLanguage, type TranslationKey, type Translator } from "@i18n";
+import { watchLinkAvailable } from "@services/watch-link";
 import type { FeatherIconName } from "@react-native-vector-icons/feather/static";
 import { scoreMatch, searchKey } from "@utils/search-text";
 import { Platform } from "react-native";
@@ -104,6 +105,8 @@ export interface SettingsEntry {
   target: SettingsTarget;
   // Set only for a row one platform does not render.
   platform?: "android" | "ios";
+  // Set only for a row shown when the phone can do what it controls.
+  available?: () => boolean;
 }
 
 // The hub's own name, worn by the rows that live on it.
@@ -413,6 +416,7 @@ export const SETTINGS_INDEX = [
     sectionKey: "settings.section.privacy",
     icon: "watch",
     target: { kind: "row", view: "security", id: "watch-panic" },
+    available: watchLinkAvailable,
   },
   {
     key: "hide-previews",
@@ -671,6 +675,7 @@ export function searchSettings(query: string, T: Translator): SettingsHit[] {
     if (entry.platform !== undefined && entry.platform !== Platform.OS) {
       continue;
     }
+    if (entry.available?.() === false) continue;
     const label = T(entry.labelKey);
     const section = T(entry.sectionKey);
     const description =

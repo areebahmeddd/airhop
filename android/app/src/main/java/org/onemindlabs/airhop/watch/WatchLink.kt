@@ -19,6 +19,11 @@ internal object WatchLink {
     val ACK_DELIVERED = byteArrayOf(1)
     val ACK_NOT_DELIVERED = byteArrayOf(0)
 
+    // How long a delivered request waits for JS to take it. Past the watch's
+    // own wait, so a slow cold start still answers, and short enough that the
+    // wipe never lands as a surprise long after.
+    const val REQUEST_TTL_MS = 90_000L
+
     private val REQUEST_ID = Regex("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 
     // A request carries only its ID, a random UUID the watch matches the

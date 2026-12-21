@@ -2131,6 +2131,9 @@ export const strings: Strings = {
     "Define primeiro um bloqueio de ecrã",
   "settings.security.app_lock_no_screen_lock_body":
     "O bloqueio da app abre o Airhop com o próprio bloqueio de ecrã do teu telemóvel, e este telemóvel não tem nenhum. Adiciona um código, PIN ou padrão nas definições do telemóvel e depois ativa isto.",
+  "settings.security.watch_panic": "Limpeza de emergência a partir do relógio",
+  "settings.security.watch_panic_desc":
+    "Permite que o Airhop no relógio emparelhado limpe este telemóvel. Qualquer pessoa que use o seu relógio desbloqueado poderia usá-la.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Recurso à Internet",
@@ -2537,9 +2540,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "Contém as tuas chaves públicas, que permitem que te escrevam de qualquer lugar. Partilha-o só com quem confias. Não muda a menos que apagues a tua identidade.",
   "settings.qr.code_label": "Código de contacto",
-  "settings.security.watch_panic": "Limpeza de emergência a partir do relógio",
-  "settings.security.watch_panic_desc":
-    "Permite que o Airhop no relógio emparelhado limpe este telemóvel. Qualquer pessoa que use o seu relógio desbloqueado poderia usá-la.",
   "settings.qr.copy_code": "Copiar o código de contacto",
   "settings.qr.share": "Partilhar o código QR",
   "settings.qr.share_short": "Partilhar QR",

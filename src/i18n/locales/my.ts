@@ -2013,6 +2013,9 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "မျက်နှာပြင်လော့ခ်ကို အရင်သတ်မှတ်ပါ",
   "settings.security.app_lock_no_screen_lock_body":
     "အက်ပ်လော့ခ်သည် Airhop ကို သင့်ဖုန်း၏ ကိုယ်ပိုင် မျက်နှာပြင်လော့ခ်ဖြင့် ဖွင့်ပေးသော်လည်း ဤဖုန်းတွင် မရှိပါ။ ဖုန်းဆက်တင်တွင် လျှို့ဝှက်ကုဒ်၊ PIN သို့မဟုတ် ပုံစံတစ်ခု ထည့်ပြီး ၎င်းကို ဖွင့်ပါ။",
+  "settings.security.watch_panic": "နာရီမှ အရေးပေါ် ဖျက်ခြင်း",
+  "settings.security.watch_panic_desc":
+    "တွဲထားသော နာရီပေါ်ရှိ Airhop ကို ဤဖုန်းကို ဖျက်ခွင့်ပြုသည်။ သော့မခတ်ထားသော သင့်နာရီကို ဝတ်ထားသူ မည်သူမဆို အသုံးပြုနိုင်သည်။",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "အင်တာနက်အရန်",
@@ -2390,9 +2393,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "ဤအရာတွင် သင့်အများသုံးသော့များ ပါဝင်ပြီး အခြားသူများက မည်သည့်နေရာမှမဆို သင့်ကို မက်ဆေ့ဂျ်ပို့နိုင်စေသည်။ ယုံကြည်ရသူများနှင့်သာ မျှဝေပါ။ သင့်အထောက်အထားကို မဖျက်မချင်း ပြောင်းလဲမည် မဟုတ်ပါ။",
   "settings.qr.code_label": "အဆက်အသွယ်ကုဒ်",
-  "settings.security.watch_panic": "နာရီမှ အရေးပေါ် ဖျက်ခြင်း",
-  "settings.security.watch_panic_desc":
-    "တွဲထားသော နာရီပေါ်ရှိ Airhop ကို ဤဖုန်းကို ဖျက်ခွင့်ပြုသည်။ သော့မခတ်ထားသော သင့်နာရီကို ဝတ်ထားသူ မည်သူမဆို အသုံးပြုနိုင်သည်။",
   "settings.qr.copy_code": "အဆက်အသွယ်ကုဒ် ကူးပါ",
   "settings.qr.share": "QR ကုဒ် မျှဝေပါ",
   "settings.qr.share_short": "QR မျှဝေပါ",

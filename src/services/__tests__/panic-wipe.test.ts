@@ -17,7 +17,7 @@ import {
 import { stopNotificationPipeline } from "../notification-pipeline";
 import { dismissAllNotifications } from "../notification-service";
 import { setNutzapWatcher } from "../nutzap-watcher-handle";
-import { MMKV_STORE_IDS, panicWipe } from "../panic-wipe";
+import { MMKV_STORE_IDS, panicWipe, runningPanicWipe } from "../panic-wipe";
 import { cancelAllVideoPreparation } from "../video-prepare";
 import {
   currentWipeGeneration,
@@ -172,10 +172,13 @@ describe("panicWipe", () => {
   });
 
   test("joins a wipe already running rather than starting a second", async () => {
+    expect(runningPanicWipe()).toBeNull();
     const first = panicWipe();
     const second = panicWipe();
     expect(second).toBe(first);
+    expect(runningPanicWipe()).toBe(first);
     await first;
+    expect(runningPanicWipe()).toBeNull();
     expect(mockClearKeys).toHaveBeenCalledTimes(1);
     // Settled, the next call is a wipe of its own.
     await panicWipe();

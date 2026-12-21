@@ -73,7 +73,11 @@ import {
   setNotificationsActiveChannel,
   setTabNavigator,
 } from "@services/notification-service";
-import { panicWipe, type PanicWipeResult } from "@services/panic-wipe";
+import {
+  panicWipe,
+  runningPanicWipe,
+  type PanicWipeResult,
+} from "@services/panic-wipe";
 import { applyPresence } from "@services/presence-service";
 import {
   notifyTorAppForeground,
@@ -82,6 +86,10 @@ import {
 import { discardStaleVideoWork } from "@services/video-prepare";
 import { reconcileIfDue } from "@services/wallet-service";
 import { setWatchWipeRunner, startWatchLink } from "@services/watch-link";
+import {
+  currentWipeGeneration,
+  isCurrentWipeGeneration,
+} from "@services/wipe-generation";
 import { isPanicWipePending } from "@services/wipe-marker";
 import { useActivityStore } from "@store/activity-store";
 import { selectLockOpen, useAppLockStore } from "@store/app-lock-store";
@@ -184,9 +192,10 @@ registerBootStartTask();
 registerKeepAliveTask();
 
 // A watch's panic request can wake Android into a headless task with nothing
-// mounted, so this wipe runs with no screen. The mesh goes first, as on the You tab, so nothing it receives is
-// written back into the stores being cleared. AppContent swaps in its own wipe
-// while it is up, so the wiping screen covers the rest.
+// mounted, so this wipe runs with no screen. The mesh goes first, as on the You
+// tab, so nothing it receives is written back into the stores being cleared.
+// AppContent swaps in its own wipe while it is up, so the wiping screen covers
+// the rest.
 startWatchLink(async () => {
   destroyMeshService();
   const result = await panicWipe();
@@ -414,11 +423,25 @@ function AppContent(): React.JSX.Element {
     // so an unreadable keychain then goes to welcome rather than asking.
     const startBoot = (justWiped = false): void => {
       const generation = ++bootGeneration.current;
+      const wipeGeneration = currentWipeGeneration();
       setCheckingKeys(true);
       // Never rejects, and time-boxed: this one answer decides what renders.
       void readLaunchIdentity().then((found) => {
         if (generation !== bootGeneration.current) return;
         setCheckingKeys(false);
+        // A wipe began while the identity was read, from outside this screen
+        // (a watch's headless task on Android): what was read is being
+        // destroyed, so the wiping screen covers it and the boot comes after.
+        if (!isCurrentWipeGeneration(wipeGeneration)) {
+          setWipeInProgress(true);
+          void (runningPanicWipe() ?? Promise.resolve())
+            .catch(() => undefined)
+            .then(() => {
+              setWipeInProgress(false);
+              startBoot(true);
+            });
+          return;
+        }
         const plan = planLaunch(found, justWiped);
         if (plan.kind === "ask") {
           setKeysUnreadable(true);
@@ -506,9 +529,9 @@ function AppContent(): React.JSX.Element {
 
     const eraseAndBoot = (): Promise<PanicWipeResult> =>
       (async () => {
-        // Torn down first, as the in-session wipe does. `startBoot` has not
-        // run, but the process can outlive the Activity and still hold a mesh,
-        // and a live one keeps writing into the stores being cleared.
+        // Torn down first, as the in-session wipe does. The mesh may be up
+        // (a watch's wipe, or a process that outlived the Activity), and a
+        // live one keeps writing into the stores being cleared.
         destroyMeshService();
         // A read that started before the wipe must not boot what it found.
         bootGeneration.current += 1;
@@ -555,10 +578,16 @@ function AppContent(): React.JSX.Element {
   // wipe. Declared after the mount effect, so eraseAndBootRef is set by the
   // time this runs and the boot it started is superseded.
   useEffect(() => {
+    const eraseAndBoot = eraseAndBootRef.current;
+    if (eraseAndBoot === null) return;
     setWatchWipeRunner(() => {
+      // Whatever screen was up is about an identity that is going, the
+      // transfer question and the unreadable-keys screen included.
+      setTransferRecovery(null);
+      setKeysUnreadable(false);
       resetShellToFirstRun();
       setWipeInProgress(true);
-      return eraseAndBootRef.current?.() ?? panicWipe();
+      return eraseAndBoot();
     });
     return () => setWatchWipeRunner(null);
   }, []);

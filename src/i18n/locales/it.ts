@@ -2138,6 +2138,9 @@ export const strings: Strings = {
     "Imposta prima un blocco schermo",
   "settings.security.app_lock_no_screen_lock_body":
     "Il blocco app apre Airhop con il blocco schermo del telefono stesso, e questo telefono non ne ha uno. Aggiungi un codice, un PIN o una sequenza nelle impostazioni del telefono, poi attiva questa opzione.",
+  "settings.security.watch_panic": "Cancellazione d’emergenza dall’orologio",
+  "settings.security.watch_panic_desc":
+    "Permette ad Airhop sull’orologio abbinato di cancellare questo telefono. Chiunque indossi il tuo orologio sbloccato potrebbe usarla.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Ripiego su internet",
@@ -2545,9 +2548,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "Contiene le tue chiavi pubbliche, che permettono agli altri di scriverti da ovunque. Condividilo solo con persone di cui ti fidi. Non cambierà a meno che tu non cancelli la tua identità.",
   "settings.qr.code_label": "Codice contatto",
-  "settings.security.watch_panic": "Cancellazione d’emergenza dall’orologio",
-  "settings.security.watch_panic_desc":
-    "Permette ad Airhop sull’orologio abbinato di cancellare questo telefono. Chiunque indossi il tuo orologio sbloccato potrebbe usarla.",
   "settings.qr.copy_code": "Copia il codice contatto",
   "settings.qr.share": "Condividi il codice QR",
   "settings.qr.share_short": "Condividi QR",

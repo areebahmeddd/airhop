@@ -15,7 +15,7 @@ import React
 import UIKit
 import WatchConnectivity
 
-// Must match WatchLink.swift in the watch app.
+// Must match WatchLink in the watch app's State/WatchState.swift.
 enum WatchConst {
   // The application context's one key. iOS keeps only the newest context and
   // hands it to the watch when the two next meet.
@@ -26,6 +26,11 @@ enum WatchConst {
   static let deliveredKey = "delivered"
 
   static let panicRequestedEvent = "AirhopWatch.panicRequested"
+
+  // How long a delivered request waits for JS to take it. Past the watch's own
+  // wait, so a slow cold start still answers, and short enough that the wipe
+  // never lands as a surprise long after.
+  static let requestTTL: Duration = .seconds(90)
 }
 
 final class AirhopWatchSession: NSObject, WCSessionDelegate {
@@ -35,7 +40,8 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
   // JS calls in on another, so everything mutable is touched here only.
   private let queue = DispatchQueue(label: "org.onemindlabs.airhop.watch")
   private var latestState: String?
-  private var pendingRequest: String?
+  // The request and when it arrived, on a clock that runs through sleep.
+  private var pendingRequest: (id: String, at: ContinuousClock.Instant)?
   private var onRequest: (@MainActor () -> Void)?
 
   // Main thread only.
@@ -44,7 +50,9 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
   // Weak: the module a JS listener is attached to, nil while none is.
   weak var listener: AirhopWatchModule?
 
-  // Deliberately no private init: NSObject is required for WCSessionDelegate.
+  private override init() {
+    super.init()
+  }
 
   // Called from the app delegate at launch. `onRequest` runs on the main thread
   // when a request arrives, so a background relaunch can start what answers it.
@@ -69,7 +77,10 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
   func takePanicRequest() -> String? {
     queue.sync {
       defer { pendingRequest = nil }
-      return pendingRequest
+      // A request is never queued: one JS did not take in time is dropped.
+      guard let request = pendingRequest, request.at.duration(to: .now) <= WatchConst.requestTTL
+      else { return nil }
+      return request.id
     }
   }
 
@@ -103,6 +114,11 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
     // Throws only for the states the guard has ruled out, or one that changed
     // since; the next sessionWatchStateDidChange sends it again.
     try? session.updateApplicationContext([WatchConst.stateKey: latestState])
+    // A context lands when the system finds it convenient. A watch app on
+    // screen, which may be waiting on a panic answer, gets it now as well.
+    if session.isReachable {
+      session.sendMessage([WatchConst.stateKey: latestState], replyHandler: nil)
+    }
   }
 
   // MARK: WCSessionDelegate
@@ -145,7 +161,7 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
     // One slot: a second request before the first is answered replaces it, and
     // the first watch's wait times out into "Could not confirm".
     let start = queue.sync {
-      pendingRequest = id
+      pendingRequest = (id, .now)
       return onRequest
     }
     Task { @MainActor in

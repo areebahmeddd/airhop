@@ -10,6 +10,7 @@ import { t, useT, type TranslationKey } from "@i18n";
 import { Feather } from "@react-native-vector-icons/feather/static";
 import { disableAppLock, enableAppLock } from "@services/app-lock";
 import { openBackgroundNoticeSettings } from "@services/background-notice";
+import { watchLinkAvailable } from "@services/watch-link";
 import { showAlert } from "@store/alert-store";
 import { useBlockedStore } from "@store/blocked-store";
 import {
@@ -168,29 +169,31 @@ export default function SecurityScreen({ onBack }: Props): React.JSX.Element {
           </View>
         </View>
 
-        {/* Always shown: whether a watch is paired is the OS's to know, and
-            the switch does nothing until one asks. */}
-        <View style={styles.section}>
-          <UpperText style={styles.sectionTitle}>
-            {T("settings.group.watch")}
-          </UpperText>
-          <View style={styles.settingsGroup}>
-            <SettingRow
-              id="watch-panic"
-              icon="watch"
-              label={T("settings.security.watch_panic")}
-              description={T("settings.security.watch_panic_desc")}
-              control={
-                <SettingSwitch
-                  value={watchPanicEnabled}
-                  onValueChange={(v) =>
-                    useSettingsStore.getState().setWatchPanicEnabled(v)
-                  }
-                />
-              }
-            />
+        {/* Shown wherever a watch could connect, paired or not: the switch
+            does nothing until a watch asks. */}
+        {watchLinkAvailable() && (
+          <View style={styles.section}>
+            <UpperText style={styles.sectionTitle}>
+              {T("settings.group.watch")}
+            </UpperText>
+            <View style={styles.settingsGroup}>
+              <SettingRow
+                id="watch-panic"
+                icon="watch"
+                label={T("settings.security.watch_panic")}
+                description={T("settings.security.watch_panic_desc")}
+                control={
+                  <SettingSwitch
+                    value={watchPanicEnabled}
+                    onValueChange={(v) =>
+                      useSettingsStore.getState().setWatchPanicEnabled(v)
+                    }
+                  />
+                }
+              />
+            </View>
           </View>
-        </View>
+        )}
 
         <View style={styles.section}>
           <UpperText style={styles.sectionTitle}>

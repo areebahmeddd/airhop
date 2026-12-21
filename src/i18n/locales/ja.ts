@@ -2091,6 +2091,9 @@ export const strings: Strings = {
     "先に画面ロックを設定してください",
   "settings.security.app_lock_no_screen_lock_body":
     "アプリロックは端末自体の画面ロックでAirhopを開きますが、この端末には画面ロックがありません。端末の設定でパスコード、PIN、パターンのいずれかを追加してから、オンにしてください。",
+  "settings.security.watch_panic": "ウォッチから緊急消去",
+  "settings.security.watch_panic_desc":
+    "ペアリングしたウォッチのAirhopからこのスマートフォンを消去できるようにします。ロック解除されたウォッチを身に着けた人なら誰でも使えます。",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "インターネットへの切り替え",
@@ -2485,9 +2488,6 @@ export const strings: Strings = {
   "settings.qr.note":
     "これにはあなたの公開鍵が含まれ、他の人がどこからでもメッセージを送れるようになります。信頼できる相手にだけ共有してください。識別情報を消去しない限り変わりません。",
   "settings.qr.code_label": "連絡先コード",
-  "settings.security.watch_panic": "ウォッチから緊急消去",
-  "settings.security.watch_panic_desc":
-    "ペアリングしたウォッチのAirhopからこのスマートフォンを消去できるようにします。ロック解除されたウォッチを身に着けた人なら誰でも使えます。",
   "settings.qr.copy_code": "連絡先コードをコピー",
   "settings.qr.share": "QRコードを共有",
   "settings.qr.share_short": "QRを共有",
