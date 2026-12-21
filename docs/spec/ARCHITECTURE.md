@@ -901,11 +901,11 @@ Two things are out of its reach, and the confirmation sheet names the second. Wi
 
 ### Smartwatch companions
 
-The Apple Watch and Wear OS apps are remotes for the phone, not mesh nodes: neither OS lets a watch app run the background Bluetooth a node needs. A watch holds no keys and no history. Notifications, rings included, reach it through the OS's own mirroring.
+The Apple Watch and Wear OS apps are remotes for the phone, not mesh nodes: a watch has neither the battery nor the radio time to be a useful node, and the phone already is one. A watch holds no keys and no history. Notifications, rings included, reach it through the OS's own mirroring.
 
 The phone sends one small JSON state: the unread count the app icon badge shows, whether the watch may ask for a panic wipe, and how its last request ended. It travels as WatchConnectivity's application context on iOS (also sent as a message while the watch app is on screen) and as an urgent Data Layer item on Android, which Google may relay through its servers, so it carries nothing a message could be rebuilt from. Pushes coalesce to one a second, and an unchanged state is not sent again. A watch that cannot read the state's version asks for the phone app instead of showing a count. The count also shows as a complication on both watches and as a tile on Wear OS.
 
-Panic from the watch is off until turned on under Privacy & security, a switch hidden where no watch can connect (Android without Google Play services). The watch confirms, then sends one request with a random ID, only while the phone is reachable. Nothing is queued: the phone drops a request it has not taken within 90 s. It acknowledges at once and decides in TypeScript: refused while the setting is off, otherwise the You tab's wipe. The answer returns in the state, keyed to the ID, and says whether the keys are gone. A watch that hears none within 90 s says it could not confirm, until a late answer replaces that.
+Panic from the watch is off until turned on under Privacy & security, a switch hidden where no watch can connect (Android without Google Play services or a Wear OS companion app). The watch confirms, then sends one request with a random ID, only while the phone is reachable. Nothing is queued: the phone drops a request it has not taken within 90 s. It acknowledges at once and decides in TypeScript: refused while the setting is off, otherwise the same wipe as the You tab. The answer returns in the state, keyed to the ID, and says whether the keys are gone. A watch that hears none within 90 s says it could not confirm, until a late answer replaces that.
 
 A request can wake a closed app. On Android it starts a headless JS task that wipes with no screen. On iOS it relaunches the app in the background, and the screen answers once mounted, so nothing boots under the identity being erased. A request during a wipe joins it, and one that finds a wipe a dead session left half done finishes it whatever the setting.
 
@@ -1088,6 +1088,7 @@ Two settings for one question, so the split is deliberate:
 | Everything rendered by React Native                                         | The in-app picker    |
 | iOS permission dialogs, Android's foreground notice, the home screen widget | The OS per-app value |
 | Reverse-geocoded place names                                                | The OS per-app value |
+| The watch apps                                                              | The watch's language |
 
 On the default "system" preference the two agree, because the device language is re-sampled on every foreground edge. Android needs that: it recreates the Activity for a language change while keeping the JS context alive.
 
@@ -1155,7 +1156,7 @@ The native layer exposes an identical TypeScript interface on both platforms, so
 
 Gradle builds `android/` into an `.aab` and Xcode builds `ios/` into an `.ipa`, and the stores treat the result as a fully native app.
 
-Android is automated end to end. `ci.yml` builds a full R8-minified release on every change, so a broken keep rule or a dependency that stops being 16 KiB aligned fails a pull request rather than a tagged release. `release.yml` builds the APK and AAB unsigned in one job, with no secrets, and signs them in a second job that checks out nothing and runs only the SDK's build tools, refusing any signer but the release certificate pinned in the workflow. The GitHub release stays a draft until the signed APK, the SBOM and the source manifest are on it, so a failed build never publishes an empty release.
+Android is automated end to end. `ci.yml` builds a full R8-minified release on every change, so a broken keep rule or a dependency that stops being 16 KiB aligned fails a pull request rather than a tagged release. `release.yml` builds the APK and the phone and Wear OS AABs unsigned in one job, with no secrets, and signs them in a second job that checks out nothing and runs only the SDK's build tools, refusing any signer but the release certificate pinned in the workflow. The GitHub release stays a draft until the signed APK, the SBOM and the source manifest are on it, so a failed build never publishes an empty release.
 
 iOS is automated up to review submission. `ci.yml` compiles an unsigned Release build on a macOS runner, so native and release-only breakage fails the same pull request Android does. The `ios-release` job in `release.yml` signs with the distribution certificate, uploads to TestFlight through fastlane and pushes the listing; submitting for review is done by hand.
 
@@ -1183,6 +1184,7 @@ Android:
 | Android Gradle plugin | `9.2.1`         | React Native's catalog                       | No                       |
 | NDK (app)             | `27.1.12297006` | `setup-android/action.yml`                   | No, matches React Native |
 | `minSdk`              | `31`            | `android/gradle.properties`                  | Yes                      |
+| `minSdk` (Wear OS)    | `33`            | `android/wear/build.gradle`                  | Yes                      |
 | `compileSdk`          | Expo's          | the `expo-root-project` plugin               | No, bump Expo            |
 
 React Native caps both. Gradle 9.7 and later embed Kotlin 2.4, which React Native's and Expo's Gradle plugins, compiled with Kotlin 2.2, cannot read, so Gradle stays on 9.6. React Native recommends JDK 17 and warns about newer ones, and compiles every module to Java 17 bytecode whichever JDK runs Gradle, so the JDK stays on the 21 CI already runs.
@@ -1196,6 +1198,7 @@ Apple:
 | Swift language mode | `5.0`    | `SWIFT_VERSION` in `project.pbxproj` | Yes, but mode 6 is a migration   |
 | swift-tools-version | `5.9`    | `ios/Package.swift`                  | Yes, in step with the mode       |
 | Deployment target   | `17.0`   | `project.pbxproj`                    | Yes                              |
+| watchOS target      | `10.0`   | `project.pbxproj`                    | Yes                              |
 | CocoaPods           | `1.17.0` | `Gemfile.lock`                       | Yes, with the Podfile.lock guard |
 
 The Tor client and its transports, all in `native/arti/TOOLCHAIN.env`:
@@ -1237,7 +1240,7 @@ Hardware requires native code. Routing, crypto, Nostr and payments do not, and n
 | `AirhopAppModule`   | Both     | Process-level operations: recent log and the mesh snapshot on both; relaunch, start on boot, APK sharing and the ring loop on Android only, which iOS rejects                                                                 |
 | `AirhopWatchModule` | Both     | The watch link: hands the state string to WatchConnectivity or the Data Layer, and holds a watch's panic request until JS takes it                                                                                            |
 
-Services and widgets sit beside the modules rather than among them. On Android, `AirhopForegroundService` keeps the process, and so the mesh, alive in the background, and `AirhopBootReceiver` with `AirhopBootService` handles the opt-in start after a reboot. The home screen widget is `AirhopMeshWidget` on Android and the `AirhopWidget` WidgetKit extension on iOS, each showing the reachable count and the time it was counted, drawn from the snapshot JS pushes (the iOS one reads it from the App Group the app writes it to).
+Services and widgets sit beside the modules rather than among them. On Android, `AirhopForegroundService` keeps the process, and so the mesh, alive in the background, `AirhopBootReceiver` with `AirhopBootService` handles the opt-in start after a reboot, and `AirhopWatchListenerService` with `AirhopWatchTaskService` takes a watch's panic request. The home screen widget is `AirhopMeshWidget` on Android and the `AirhopWidget` WidgetKit extension on iOS, each showing the reachable count and the time it was counted, drawn from the snapshot JS pushes (the iOS one reads it from the App Group the app writes it to).
 
 None of them knows anything about packets, routing or encryption.
 

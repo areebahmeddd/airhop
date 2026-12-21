@@ -1,9 +1,10 @@
 // The state the phone sends (src/services/watch-link.ts), the panic flow it
 // drives, and where the watch keeps the last one for its complication.
 //
-// Shared by the watch app, its widget and the test package, with the same
-// rules as WatchState.kt. Its own folder because SwiftPM reads every *.lproj
-// under a target path as a resource.
+// Shared by the watch app, its widget and the test package, with the rules of
+// WatchState.kt less its OPEN_PHONE result, which only Android can report. Its
+// own folder because SwiftPM reads every *.lproj under a target path as a
+// resource.
 import Foundation
 
 // Must match WatchConst in AirhopWatchModule.swift on the phone.
@@ -87,7 +88,7 @@ enum PanicResult: Equatable {
   case erased
   case keysKept
   case refused
-  // Acknowledged, but no answer came back in time.
+  // No answer in time: the phone may or may not have acted.
   case unconfirmed
   // The request never reached the phone.
   case phoneAway

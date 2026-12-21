@@ -12,19 +12,14 @@ import WatchConnectivity
 
 // Must match WatchLink in the watch app's State/WatchState.swift.
 enum WatchConst {
-  // The application context's one key. iOS keeps only the newest context and
-  // hands it to the watch when the two next meet.
   static let stateKey = "json"
-  // A message carrying a panic request's ID, a random UUID the watch matches
-  // the answer against. The reply acknowledges it before the phone acts.
   static let panicKey = "panic"
   static let deliveredKey = "delivered"
 
   static let panicRequestedEvent = "AirhopWatch.panicRequested"
 
-  // How long a delivered request waits for JS to take it. Past the watch's own
-  // wait, so a slow cold start still answers, and short enough that the wipe
-  // never lands as a surprise long after.
+  // How long a delivered request waits for JS to take it: as long as the watch
+  // waits for an answer, so a wipe never lands as a surprise long after.
   static let requestTTL: Duration = .seconds(90)
 }
 
@@ -80,11 +75,13 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
   }
 
   // Behind any state already handed to `queue`, so the answer JS pushed just
-  // before is with WatchConnectivity before iOS may suspend the app.
+  // before is with WatchConnectivity before iOS may suspend the app. A request
+  // that landed since keeps the task for the answer it is owed.
   func endPanicRequestAfterPending(_ done: @escaping () -> Void) {
     queue.async {
+      let waiting = self.pendingRequest != nil
       Task { @MainActor in
-        self.endPanicRequest()
+        if !waiting { self.endPanicRequest() }
         done()
       }
     }

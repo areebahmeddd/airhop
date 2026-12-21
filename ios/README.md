@@ -17,6 +17,7 @@ Sources are under `Airhop/`, one Swift file per module with an `.mm` beside it t
 | `AirhopVideoModule.swift` | Live video, recording and the transcode; codecs in `AirhopVideoMedia`   |
 | `AirhopTorModule.swift`   | The bridge face of the embedded Tor client                              |
 | `AirhopTorManager.swift`  | Boots Arti and owns its SOCKS5 proxy                                    |
+| `AirhopWatchModule.swift` | WatchConnectivity, holding a watch's panic request for JS               |
 | `AirhopRelaySocket.swift` | Capped WebSocket for every relay connection, via that proxy or direct   |
 | `AirhopIPtProxy.swift`    | The pluggable transports Arti dials to reach a bridge                   |
 | `AirhopLog.swift`         | One `os_log` category per module, read back into the export             |
@@ -32,6 +33,8 @@ Elsewhere:
 | Path                      | Holds                                                    |
 | ------------------------- | -------------------------------------------------------- |
 | `AirhopWidget/`           | The home screen widget extension, and its `State/`       |
+| `AirhopWatch/`            | The Apple Watch app, and its `State/`                    |
+| `AirhopWatchWidget/`      | The watch complication                                   |
 | `Frameworks/`             | The Tor client and its transports, built under `native/` |
 | `Podfile`, `Podfile.lock` | React Native and Expo pods; the lock is checked in CI    |
 | `Package.swift`, `Tests/` | The Swift test harness, see below                        |
@@ -52,7 +55,7 @@ Run these from the project root. Pod versions come from `node_modules`, so a dep
 
 ## Tests
 
-The pure pieces (`Transport/`, `VideoSurfaces/`, `VideoTranscode/` and the widget's `State/`) compile twice: into the app, and into a Swift package rooted here (`Package.swift`) that exists only so they can be tested without a simulator or a scheme. Anything that touches a radio is covered by the simulator under `src/__tests__/` and by devices.
+The pure pieces (`Transport/`, `VideoSurfaces/`, `VideoTranscode/` and both `State/` folders) compile twice: into the app, and into a Swift package rooted here (`Package.swift`) that exists only so they can be tested without a simulator or a scheme. Anything that touches a radio is covered by the simulator under `src/__tests__/` and by devices.
 
 ```sh
 swift test --package-path ios
@@ -65,7 +68,7 @@ Keep new logic of that kind in a pure enum in one of those package directories, 
 swift-format, as shipped with Xcode, checked in CI.
 
 ```sh
-swift format --in-place --recursive Airhop AirhopWidget Tests Package.swift
+swift format --in-place --recursive Airhop AirhopWidget AirhopWatch AirhopWatchWidget Tests Package.swift
 git diff --exit-code -- .    # what CI checks: the formatter changed nothing
 ```
 

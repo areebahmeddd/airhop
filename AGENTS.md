@@ -45,6 +45,7 @@ Then read the [skill](#skills) for the subsystem you are about to touch.
 | Runtime wiring: mesh, wallet, Tor, anything touching a mint      | `src/services/`                                    |
 | Which peers the LAN transport dials, and the cap on it           | `src/services/lan-dial-policy.ts`                  |
 | Dialing a session peer at the LAN address it handed over         | `src/services/lan-direct-dial.ts`                  |
+| What the watch is told, and how its panic request is answered    | `src/services/watch-link.ts`                       |
 | Screen logic                                                     | `src/features/`                                    |
 | UI components, hooks, theme tokens                               | `src/ui/`                                          |
 | Thin wrappers over OS APIs (permissions, haptics)                | `src/platform/`                                    |
@@ -58,9 +59,10 @@ Then read the [skill](#skills) for the subsystem you are about to touch.
 | Native module specs (hand-maintained, interop layer)             | `src/bridge/`                                      |
 | Root component and tab state machine                             | `src/app/`                                         |
 | Whole-app lifecycle and simulation suites                        | `src/__tests__/`                                   |
-| Native unit tests (the pure pieces beside each module)           | `android/app/src/test/`, `ios/Tests/`              |
+| Native unit tests (the pure pieces beside each module)           | `android/*/src/test/`, `ios/Tests/`                |
 | iOS native                                                       | `ios/`                                             |
 | Android native                                                   | `android/`                                         |
+| Watch apps (Wear OS, Apple Watch and its complication)           | `android/wear/`, `ios/AirhopWatch*/`               |
 | Embedded Tor client (Rust, both platforms)                       | `native/arti/`                                     |
 | Pluggable transports (Go, both platforms)                        | `native/iptproxy/`                                 |
 | Every protocol constant                                          | [`docs/spec/PROTOCOLS.md`](docs/spec/PROTOCOLS.md) |
@@ -95,8 +97,9 @@ Then read the [skill](#skills) for the subsystem you are about to touch.
 ### Native Code
 
 - Swift lives in `ios/`, Kotlin in `android/`. They expose **raw bytes** to TypeScript: no protocol logic, no routing decisions, no crypto.
-- Each spec in `src/bridge/` has one module behind it. `AirhopBLEModule`, `AirhopVoiceModule`, `AirhopVideoModule`, `AirhopWiFiModule`, `AirhopLANModule`, `AirhopTorModule`, `AirhopAppModule` and `AirhopWatchModule` exist on both platforms; `AirhopRelaySocket` and `AirhopWiFiPairing` are iOS only. Android also runs `AirhopForegroundService`, `AirhopBootReceiver` with `AirhopBootService` for the opt-in start after a reboot, and the `AirhopMeshWidget` home screen widget; these are services and receivers, not modules.
+- Each spec in `src/bridge/` has one module behind it. `AirhopBLEModule`, `AirhopVoiceModule`, `AirhopVideoModule`, `AirhopWiFiModule`, `AirhopLANModule`, `AirhopTorModule`, `AirhopAppModule` and `AirhopWatchModule` exist on both platforms; `AirhopRelaySocket` and `AirhopWiFiPairing` are iOS only. Android also runs `AirhopForegroundService`, `AirhopBootReceiver` with `AirhopBootService` for the opt-in start after a reboot, `AirhopWatchListenerService` with `AirhopWatchTaskService` for a watch's panic request, and the `AirhopMeshWidget` home screen widget; these are services and receivers, not modules.
 - `AirhopAppModule` diverges by platform: iOS rejects `restart`, `setAutoStartOnBoot`, `copyApkToCache`, `startRingAlert` and `stopRingAlert`, since it can relaunch nothing, has no boot receiver, has no sideloading to share an APK into, and has no ringtone loop outside CallKit. `setMeshSnapshot` runs on both: the home screen widget is the Kotlin `AirhopMeshWidget` on Android and the `AirhopWidget` extension on iOS, which share their rules (`MeshWidgetState.kt`, `MeshWidgetState.swift`) and their copy (`npm run i18n:native`).
+- The watch apps (`android/wear/`, `ios/AirhopWatch/`) run no JS. They read the watch state the phone sends and confirm a panic request, and hold no keys, no history and no mesh.
 - `native/arti/` (Rust) and `native/iptproxy/` (Go) are the one exception to "raw bytes only": a Tor client and its pluggable transports, each owning a SOCKS5 listener and its own lifecycle. They still know nothing about mesh packets, routing or message encryption, and both platforms build the same sources.
 
 ### Build Order

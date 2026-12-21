@@ -52,7 +52,7 @@ enum class PanicResult {
     ERASED,
     KEYS_KEPT,
     REFUSED,
-    // Acknowledged, but no answer came back in time.
+    // No answer in time: the phone may or may not have acted.
     UNCONFIRMED,
     // The request never reached the phone.
     PHONE_AWAY,

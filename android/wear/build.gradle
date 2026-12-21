@@ -34,7 +34,7 @@ android {
         // Wear OS 4. Wear OS 3 is API 30, older than the Android 12 floor the
         // phone holds and the background rules both apps are written against.
         minSdk = 33
-        targetSdk = 36
+        targetSdk = rootProject.ext.targetSdkVersion
         versionCode = WEAR_VERSION_CODE_OFFSET + phoneVersionCode
         versionName = expoConfig.version
     }

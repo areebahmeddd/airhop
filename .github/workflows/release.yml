@@ -294,8 +294,6 @@ jobs:
             unsigned/airhop.aab \
             "$ANDROID_KEY_ALIAS"
 
-          # The same key: the Data Layer connects the watch app only to a phone
-          # app signed with the same certificate.
           "${JAVA_HOME}/bin/jarsigner" \
             -keystore "$KEYSTORE" \
             -storepass:env ANDROID_KEYSTORE_PASSWORD \

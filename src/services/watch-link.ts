@@ -1,10 +1,8 @@
-// The phone's side of the watch companion. The watch is a remote, never a node:
-// it is told only the unread count, whether it may ask for a panic wipe, and
-// how its last request ended. The Data Layer may relay this through Google's
+// The phone's side of the watch companion: the state it pushes and the panic
+// requests it answers. The Data Layer may relay the state through Google's
 // servers, so it carries nothing a message could be rebuilt from.
 //
-// Module level: the state keeps moving with no screen, and an Android request
-// arrives in a headless task with no UI at all.
+// Module level, since an Android request arrives in a headless task with no UI.
 
 import NativeAirhopWatch from "@bridge/NativeAirhopWatch";
 import { useChatStore } from "@store/chat-store";
@@ -33,7 +31,7 @@ interface PanicAnswer {
   outcome: PanicOutcome;
 }
 
-export type WipeRunner = () => Promise<PanicWipeResult>;
+type WipeRunner = () => Promise<PanicWipeResult>;
 
 // The answer rides on every later push: the watch keeps only the newest state,
 // so a count change right after it would otherwise replace it unread.
@@ -51,8 +49,8 @@ function watchStatePayload(
 }
 
 let started = false;
-// False once native reports no watch link (Android without Google Play
-// services): the setting is hidden and nothing retries.
+// False once native reports no watch link: the setting is hidden and nothing
+// retries.
 let linkAvailable = NativeAirhopWatch != null;
 let fallbackRunner: WipeRunner | null = null;
 let screenRunner: WipeRunner | null = null;
@@ -98,9 +96,9 @@ function schedulePush(): void {
   if (timer === null) timer = setTimeout(pushNow, COALESCE_MS);
 }
 
-// The on-screen wipe, the You tab's path, so the wiping screen and onboarding
-// follow. Registering also answers a request that woke the app: answering any
-// earlier would wipe headless while the app boots on the identity.
+// The on-screen wipe, so the wiping screen and onboarding follow. Registering
+// also answers a request that woke the app: answering any earlier would wipe
+// headless while the app boots on the identity.
 export function setWatchWipeRunner(runner: WipeRunner | null): void {
   screenRunner = runner;
   if (runner !== null) void answerPanicRequest();
@@ -114,15 +112,35 @@ export function answerPanicRequest(): Promise<void> {
     again = true;
     return inFlight;
   }
-  inFlight = (async () => {
-    do {
-      again = false;
-      await respond();
-    } while (again);
-  })().finally(() => {
+  inFlight = answerAll().finally(() => {
     inFlight = null;
   });
   return inFlight;
+}
+
+// Takes until none is left. A request taken after a wipe gets that wipe's
+// outcome: the wipe has reset the setting that would now refuse it.
+async function answerAll(): Promise<void> {
+  if (!NativeAirhopWatch) return;
+  let wiped: PanicOutcome | null = null;
+  let took = false;
+  try {
+    let id: string | null;
+    do {
+      again = false;
+      id = await NativeAirhopWatch.takePanicRequest().catch(() => null);
+      if (id === null) continue;
+      took = true;
+      const outcome: PanicOutcome = wiped ?? (await outcomeOf(wipeFor()));
+      if (outcome !== "refused") wiped = outcome;
+      lastAnswer = { id, outcome };
+      pushNow();
+    } while (id !== null || again);
+  } finally {
+    // Only after a take: ending with nothing taken could close the iOS
+    // background task of a request still on its way.
+    if (took) await NativeAirhopWatch.endPanicRequest().catch(() => undefined);
+  }
 }
 
 // Null refuses. A wipe already running is joined, and one a dead session left
@@ -136,28 +154,14 @@ function wipeFor(): WipeRunner | null {
   return screenRunner ?? fallbackRunner;
 }
 
-async function respond(): Promise<void> {
-  if (!NativeAirhopWatch) return;
-  const id = await NativeAirhopWatch.takePanicRequest().catch(() => null);
-  // Ending with nothing taken could close the iOS background task of a
-  // request that landed after the take.
-  if (id === null) return;
+async function outcomeOf(runner: WipeRunner | null): Promise<PanicOutcome> {
+  if (runner === null) return "refused";
   try {
-    const runner = wipeFor();
-    let outcome: PanicOutcome = "refused";
-    if (runner !== null) {
-      let keysDestroyed = false;
-      try {
-        ({ keysDestroyed } = await runner());
-      } catch {
-        // The wipe marker stays set, so the next launch finishes the job.
-      }
-      outcome = keysDestroyed ? "erased" : "keys_kept";
-    }
-    lastAnswer = { id, outcome };
-    pushNow();
-  } finally {
-    await NativeAirhopWatch.endPanicRequest().catch(() => undefined);
+    const { keysDestroyed } = await runner();
+    return keysDestroyed ? "erased" : "keys_kept";
+  } catch {
+    // The wipe marker stays set, so the next launch finishes the job.
+    return "keys_kept";
   }
 }
 

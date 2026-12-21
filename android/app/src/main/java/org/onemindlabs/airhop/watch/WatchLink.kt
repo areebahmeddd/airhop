@@ -3,12 +3,9 @@
 package org.onemindlabs.airhop.watch
 
 internal object WatchLink {
-    // One DataItem the phone overwrites; the watch gets the newest when in reach.
     const val STATE_PATH = "/airhop/state"
     const val STATE_KEY = "json"
 
-    // A request the phone acknowledges before it acts; the answer comes back in
-    // the state.
     const val PANIC_PATH = "/airhop/panic"
 
     // Whether a JS task will answer, or the watch should ask for the app.

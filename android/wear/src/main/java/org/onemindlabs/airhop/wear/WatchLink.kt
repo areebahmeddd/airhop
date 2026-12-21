@@ -4,11 +4,9 @@
 package org.onemindlabs.airhop.wear
 
 internal object WatchLink {
-    // The urgent DataItem the phone overwrites with each new state.
     const val STATE_PATH = "/airhop/state"
     const val STATE_KEY = "json"
 
-    // The panic request, an RPC the phone acknowledges before it acts.
     const val PANIC_PATH = "/airhop/panic"
     val ACK_DELIVERED = byteArrayOf(1)
 

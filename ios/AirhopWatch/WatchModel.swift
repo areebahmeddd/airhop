@@ -49,12 +49,10 @@ final class WatchModel: NSObject {
     request = id
     panic = .sending
     timeout = Task {
-      try? await Task.sleep(for: sendTimeout)
-      if panic == .sending {
-        panic = .finished(.unconfirmed)
-        // The answer may already be here, ahead of the acknowledgment.
-        update(nil)
-      }
+      guard (try? await Task.sleep(for: sendTimeout)) != nil, panic == .sending else { return }
+      panic = .finished(.unconfirmed)
+      // The answer may already be here, ahead of the acknowledgment.
+      recheckPanic()
     }
     session.sendMessage(
       [WatchLink.panicKey: id],
@@ -83,6 +81,8 @@ final class WatchModel: NSObject {
     {
       try? await Task.sleep(for: .milliseconds(100))
     }
+    // Lets the last delivery's hop to the main actor run first.
+    await Task.yield()
   }
 
   // Only the errors that say the message never left mean the phone is away. A
@@ -96,7 +96,7 @@ final class WatchModel: NSObject {
     default:
       panic = .finished(.unconfirmed)
       // The answer may already be here, ahead of the reply that failed.
-      update(nil)
+      recheckPanic()
     }
   }
 
@@ -111,10 +111,12 @@ final class WatchModel: NSObject {
     }
     panic = .waiting(id: id)
     // The answer may have landed before the acknowledgment did.
-    update(nil)
+    recheckPanic()
     timeout = Task {
-      try? await Task.sleep(for: answerTimeout)
-      if panic == .waiting(id: id) { panic = .finished(.unconfirmed) }
+      guard (try? await Task.sleep(for: answerTimeout)) != nil, panic == .waiting(id: id) else {
+        return
+      }
+      panic = .finished(.unconfirmed)
     }
   }
 
@@ -133,12 +135,10 @@ final class WatchModel: NSObject {
       }
     }
     state = next
-    update(nil)
+    recheckPanic()
   }
 
-  // Nil keeps the state and only re-checks a waiting request against it.
-  private func update(_ next: WatchState?) {
-    if let next { state = next }
+  private func recheckPanic() {
     let status = panic.after(state, request: request)
     if status != panic, case .finished = status { timeout?.cancel() }
     panic = status

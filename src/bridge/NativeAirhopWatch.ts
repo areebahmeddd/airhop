@@ -4,7 +4,7 @@
 // Hand-maintained, not Codegen input. See NativeAirhopBLE.ts for why.
 //
 // Backed by AirhopWatchModule.kt (Android) and AirhopWatchModule.swift (iOS).
-// Native carries the state down and a panic request up, and judges neither;
+// Native carries the state and the panic request and judges neither;
 // services/watch-link.ts does.
 //
 // Events emitted by native code:
@@ -19,7 +19,8 @@ export interface Spec extends TurboModule {
   // Replaces the watch's state. Delivered when the watch can be reached; only
   // the newest survives.
   //
-  //   UNSUPPORTED   no watch link on this phone (Android without Play services)
+  //   UNSUPPORTED   no watch link on this phone (Android without Play services
+  //                 or a Wear OS companion app)
   //   SEND_FAILED   the Data Layer refused the write (Android)
   setState(json: string): Promise<void>;
   // The waiting request's ID, cleared as it is read. Null once 90 s old, so a

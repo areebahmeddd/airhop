@@ -78,17 +78,17 @@ Pre-releases stay until deleted by hand. A TestFlight build expires on its own a
 
 ### Secrets
 
-| Secret                                         | Holds                                                         |
-| ---------------------------------------------- | ------------------------------------------------------------- |
-| `APP_STORE_CONNECT_KEY_ID`                     | API key ID                                                    |
-| `APP_STORE_CONNECT_ISSUER_ID`                  | API key issuer                                                |
-| `APP_STORE_CONNECT_KEY_P8`                     | base64 of the `.p8`                                           |
-| `APPLE_TEAM_ID`                                | the 10-character team ID, under Membership details            |
-| `IOS_CERTIFICATE_BASE64`                       | base64 of the Apple Distribution `.p12`                       |
-| `IOS_CERTIFICATE_PASSWORD`                     | password set when the `.p12` was exported                     |
-| `IOS_PROVISIONING_PROFILE_BASE64`              | base64 of the app's App Store `.mobileprovision`              |
-| `IOS_WIDGET_PROVISIONING_PROFILE_BASE64`       | base64 of the widget's App Store `.mobileprovision`           |
-| `IOS_WATCH_PROVISIONING_PROFILE_BASE64`        | base64 of the watch app's App Store `.mobileprovision`        |
+| Secret                                         | Holds                                                           |
+| ---------------------------------------------- | --------------------------------------------------------------- |
+| `APP_STORE_CONNECT_KEY_ID`                     | API key ID                                                      |
+| `APP_STORE_CONNECT_ISSUER_ID`                  | API key issuer                                                  |
+| `APP_STORE_CONNECT_KEY_P8`                     | base64 of the `.p8`                                             |
+| `APPLE_TEAM_ID`                                | the 10-character team ID, under Membership details              |
+| `IOS_CERTIFICATE_BASE64`                       | base64 of the Apple Distribution `.p12`                         |
+| `IOS_CERTIFICATE_PASSWORD`                     | password set when the `.p12` was exported                       |
+| `IOS_PROVISIONING_PROFILE_BASE64`              | base64 of the app's App Store `.mobileprovision`                |
+| `IOS_WIDGET_PROVISIONING_PROFILE_BASE64`       | base64 of the widget's App Store `.mobileprovision`             |
+| `IOS_WATCH_PROVISIONING_PROFILE_BASE64`        | base64 of the watch app's App Store `.mobileprovision`          |
 | `IOS_WATCH_WIDGET_PROVISIONING_PROFILE_BASE64` | base64 of the watch complication's App Store `.mobileprovision` |
 
 ### Making the Certificate and Profiles

@@ -18,6 +18,7 @@ Sources are under `app/src/main/java/org/onemindlabs/airhop/`.
 | `tor/`       | `AirhopTorModule`, the Arti bindings, the SOCKS proxy, the transports |
 | `service/`   | The foreground service that keeps the mesh alive, and the boot path   |
 | `widget/`    | `AirhopMeshWidget`: the home screen widget and the state it draws     |
+| `watch/`     | `AirhopWatchModule`: the Wear OS link, and its headless panic task    |
 
 Each module has a `*Package.kt` beside it that registers it with the bridge. The TypeScript side of every contract is in `src/bridge/`.
 
@@ -30,6 +31,8 @@ Elsewhere under `app/`:
 | `gradle.lockfile`   | Every resolved dependency, checked in CI              |
 
 Both binaries are pinned by hash. `native/README.md` covers rebuilding them.
+
+`wear/` is the Wear OS app: a Gradle module of its own in Compose, with no React Native, and its own `gradle.lockfile`.
 
 ## Building
 
@@ -44,14 +47,15 @@ Adding or bumping a dependency changes what Gradle resolves. Regenerate the lock
 # from android/
 ./gradlew dependencies --write-locks
 ./gradlew :app:dependencies --write-locks
+./gradlew :wear:dependencies --write-locks
 ```
 
 ## Tests
 
-JVM tests, no device, under `app/src/test/`. They cover the pure pieces: `Framing` and `FrameReader`, `AwareDial` (the Aware follow-up messages, hello frame, tiebreak and backoff), the BLE link write queue, the LAN interface filter and IPv4 literals, the Tor proxy selector, status word and start failures, the transports a bridge list names, the voice playback bursts, the video surface registry and transcode media, and the widget's state. Anything that touches a radio is covered by the simulator under `src/__tests__/` and by devices.
+JVM tests, no device, under `app/src/test/`. They cover the pure pieces: `Framing` and `FrameReader`, `AwareDial` (the Aware follow-up messages, hello frame, tiebreak and backoff), the BLE link write queue, the LAN interface filter and IPv4 literals, the Tor proxy selector, status word and start failures, the transports a bridge list names, the voice playback bursts, the video surface registry and transcode media, the widget's state and the watch request ID. `wear/src/test/` covers the watch's state and panic flow. Anything that touches a radio is covered by the simulator under `src/__tests__/` and by devices.
 
 ```sh
-cd android && ./gradlew :app:testDebugUnitTest
+cd android && ./gradlew :app:testDebugUnitTest :wear:testDebugUnitTest
 ```
 
 Keep new logic of that kind in a pure object beside its module, so it can be tested the same way.
@@ -62,8 +66,8 @@ ktfmt, pinned to one version and checked in CI.
 
 ```sh
 curl -sSfL -o /tmp/ktfmt.jar https://repo1.maven.org/maven2/com/facebook/ktfmt/0.64/ktfmt-0.64-with-dependencies.jar
-java -jar /tmp/ktfmt.jar --kotlinlang-style app/src            # format
-java -jar /tmp/ktfmt.jar --kotlinlang-style --dry-run app/src  # what CI checks
+java -jar /tmp/ktfmt.jar --kotlinlang-style app/src wear/src            # format
+java -jar /tmp/ktfmt.jar --kotlinlang-style --dry-run app/src wear/src  # what CI checks
 ```
 
 ## Logging

@@ -1,6 +1,5 @@
-// AirhopWatchModule: the phone's end of the Wear OS Data Layer. Carries the
-// state down and holds a watch's panic request until JS takes it, reading
-// neither.
+// The phone's end of the Wear OS Data Layer. Carries the state to the watch and
+// holds its panic request until JS takes it, reading neither.
 package org.onemindlabs.airhop.watch
 
 import android.os.SystemClock
@@ -10,6 +9,8 @@ import com.facebook.react.bridge.ReactContextBaseJavaModule
 import com.facebook.react.bridge.ReactMethod
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailability
+import com.google.android.gms.common.api.AvailabilityException
+import com.google.android.gms.wearable.DataClient
 import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
 import java.util.concurrent.atomic.AtomicReference
@@ -21,20 +22,41 @@ class AirhopWatchModule(private val reactContext: ReactApplicationContext) :
 
     override fun getName(): String = "AirhopWatch"
 
+    // Checked once per runtime: a phone without Play services or a Wear OS
+    // companion app has no Data Layer, and every write would fail.
+    @Volatile private var linkChecked = false
+
     @ReactMethod
     fun setState(json: String, promise: Promise) {
-        val availability = GoogleApiAvailability.getInstance()
-        if (availability.isGooglePlayServicesAvailable(reactContext) != ConnectionResult.SUCCESS) {
-            promise.reject("UNSUPPORTED", "Google Play services unavailable")
+        val client = Wearable.getDataClient(reactContext)
+        if (linkChecked) {
+            putState(client, json, promise)
             return
         }
+        GoogleApiAvailability.getInstance()
+            .checkApiAvailability(client)
+            .addOnSuccessListener {
+                linkChecked = true
+                putState(client, json, promise)
+            }
+            .addOnFailureListener { e ->
+                val code = (e as? AvailabilityException)?.getConnectionResult(client)?.errorCode
+                if (code == ConnectionResult.SERVICE_UPDATING) {
+                    promise.reject("SEND_FAILED", "Google Play services is updating")
+                } else {
+                    promise.reject("UNSUPPORTED", "No Wear OS Data Layer on this phone")
+                }
+            }
+    }
+
+    private fun putState(client: DataClient, json: String, promise: Promise) {
         val request =
             PutDataMapRequest.create(WatchLink.STATE_PATH)
                 .apply { dataMap.putString(WatchLink.STATE_KEY, json) }
                 .asPutDataRequest()
                 // A batched sync could hold a panic answer for minutes.
                 .setUrgent()
-        Wearable.getDataClient(reactContext)
+        client
             .putDataItem(request)
             .addOnSuccessListener { promise.resolve(null) }
             .addOnFailureListener { e -> promise.reject("SEND_FAILED", e.message, e) }

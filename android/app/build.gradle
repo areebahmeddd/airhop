@@ -162,8 +162,7 @@ dependencies {
     implementation("androidx.media3:media3-transformer:1.9.1")
     implementation("androidx.media3:media3-effect:1.9.1")
 
-    // The Wear OS Data Layer (AirhopWatchModule): the unread count down to the
-    // watch, a panic request up from it.
+    // The Wear OS Data Layer, for AirhopWatchModule.
     implementation("com.google.android.gms:play-services-wearable:20.0.1")
 
     def isGifEnabled = (findProperty('expo.gif.enabled') ?: "") == "true";

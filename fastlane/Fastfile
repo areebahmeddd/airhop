@@ -1,7 +1,7 @@
 # iOS release lanes, run by the ios-release job in release.yml. Signing files
 # are decoded from workflow secrets on the runner: the distribution certificate
-# and four App Store profiles, for the app, the AirhopWidget extension it
-# embeds, the AirhopWatch app it embeds, and that app's AirhopWatchWidget.
+# and one App Store profile per target: the app, AirhopWidget, AirhopWatch and
+# AirhopWatchWidget.
 
 skip_docs
 

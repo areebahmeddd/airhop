@@ -98,6 +98,9 @@ struct ContentView: View {
   private func finished(_ result: PanicResult) -> some View {
     ScrollView {
       VStack(spacing: 12) {
+        Text("watch_panic")
+          .font(.headline)
+          .accessibilityAddTraits(.isHeader)
         Text(resultText(result))
           .multilineTextAlignment(.center)
         Button {

@@ -191,7 +191,7 @@ npm install
 1. Install [Xcode](https://developer.apple.com/xcode) from the Mac App Store, which also installs the iOS Simulator and base build tools
 2. Open Xcode at least once and let it install any additional required components when prompted
 3. Go to **Xcode** then **Settings** then **Locations**, and select **Xcode 26** in the **Command Line Tools** dropdown
-4. Go to **Xcode** then **Settings** then **Components**, and install the **iOS 26** platform if it is not already installed
+4. Go to **Xcode** then **Settings** then **Components**, and install the **iOS 26** and **watchOS 26** platforms if they are not already installed
 5. Run `bundle install` from the project root to get the CocoaPods version `Gemfile.lock` pins, then `bundle exec pod install --project-directory=ios`
 6. Launch an **iPhone 16 Pro** simulator from the device dropdown, then run `npm run ios`
 

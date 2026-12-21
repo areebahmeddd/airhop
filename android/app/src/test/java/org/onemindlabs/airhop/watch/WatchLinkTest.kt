@@ -24,7 +24,6 @@ class WatchLinkTest {
                 id.dropLast(1),
                 "a".repeat(36),
                 "zzzzzzzz-zzzz-zzzz-zzzz-zzzzzzzzzzzz",
-                // The watch sends Java's lowercase form; one ID has one spelling.
                 id.uppercase(),
             )) {
             assertNull(request, WatchLink.requestId(request.toByteArray(Charsets.US_ASCII)))

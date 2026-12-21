@@ -179,6 +179,7 @@ private fun ResultScreen(result: PanicResult, onDone: () -> Unit) {
         edgeButton = { EdgeButton(onClick = onDone) { Text(stringResource(R.string.watch_done)) } },
     ) { contentPadding ->
         TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
+            item { ListHeader { Text(stringResource(R.string.watch_panic)) } }
             item { Message(resultText(result)) }
         }
     }

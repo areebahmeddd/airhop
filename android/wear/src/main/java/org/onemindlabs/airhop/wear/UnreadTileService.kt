@@ -3,6 +3,7 @@
 package org.onemindlabs.airhop.wear
 
 import androidx.wear.protolayout.ActionBuilders
+import androidx.wear.protolayout.LayoutElementBuilders
 import androidx.wear.protolayout.ModifiersBuilders
 import androidx.wear.protolayout.TimelineBuilders
 import androidx.wear.protolayout.material3.MaterialScope
@@ -40,15 +41,24 @@ class UnreadTileService : Material3TileService() {
                     if (state == null) {
                         text(getString(R.string.watch_open_phone).layoutString, maxLines = 3)
                     } else {
-                        text(
-                            state.unread.toString().layoutString,
-                            typography = Typography.DISPLAY_LARGE,
-                        )
+                        // In the main slot: the layout drops a bottom label
+                        // with no bottom slot under it.
+                        LayoutElementBuilders.Column.Builder()
+                            .addContent(
+                                text(
+                                    state.unread.toString().layoutString,
+                                    typography = Typography.DISPLAY_LARGE,
+                                )
+                            )
+                            .addContent(
+                                text(
+                                    getString(R.string.watch_unread).layoutString,
+                                    typography = Typography.LABEL_MEDIUM,
+                                )
+                            )
+                            .build()
                     }
                 },
-                labelForBottomSlot =
-                    if (state == null) null
-                    else ({ text(getString(R.string.watch_unread).layoutString) }),
                 onClick = openApp,
             )
         return TileBuilders.Tile.Builder()

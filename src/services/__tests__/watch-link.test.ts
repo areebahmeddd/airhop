@@ -199,7 +199,6 @@ describe("panic request", () => {
   });
 
   it("joins a wipe already running and reports its result, whatever the setting", async () => {
-    mockWipePending = true;
     mockRunning = Promise.resolve({ keysDestroyed: true });
     const fallback = jest.fn();
     mockTake.mockResolvedValueOnce("r6");
@@ -239,6 +238,22 @@ describe("panic request", () => {
       panic: false,
       answer: { id: "r12", outcome: "erased" },
     });
+  });
+
+  it("answers a request taken after a wipe with that wipe's outcome", async () => {
+    settings.getState().setWatchPanicEnabled(true);
+    const wipe = jest.fn(() => {
+      settings.getState().setWatchPanicEnabled(false);
+      return Promise.resolve({ keysDestroyed: true });
+    });
+    mockTake.mockResolvedValueOnce("r13").mockResolvedValueOnce("r14");
+    link.startWatchLink(wipe);
+    await link.answerPanicRequest();
+    expect(wipe).toHaveBeenCalledTimes(1);
+    expect(sent().at(-1)).toMatchObject({
+      answer: { id: "r14", outcome: "erased" },
+    });
+    expect(mockEnd).toHaveBeenCalledTimes(1);
   });
 
   it("gives every caller the answer in flight, then takes again", async () => {
