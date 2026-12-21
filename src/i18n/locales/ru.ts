@@ -1139,7 +1139,7 @@ export const strings: Strings = {
   "mesh.radar.ring_hint":
     "Положение кольца отражает силу сигнала, а не расстояние",
   "mesh.radar.set_online":
-    "Поставьте статус «В сети» в профиле, чтобы находить узлы",
+    "Поставьте статус «В сети» на вкладке «Вы», чтобы находить узлы",
   "mesh.radar.peer_in_range": "{name}, в зоне действия",
   "mesh.radar.peer_recent": "{name}, недавно виден",
   "mesh.radar.relay_in_range": "{name}, узел-ретранслятор, в зоне действия",

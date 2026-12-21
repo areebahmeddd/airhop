@@ -1173,7 +1173,7 @@ export const strings: Strings = {
   "mesh.radar.ring_hint":
     "Ny toerana eo amin'ny faribolana dia maneho ny herin'ny famantarana, fa tsy ny halavirana",
   "mesh.radar.set_online":
-    "Ataovy An-tserasera ny toe-javatrao ao amin'ny mombamomba mba hahitana teboka",
+    "Ataovy An-tserasera ny toe-javatrao ao amin'ny takelaka Ianao mba hahitana teboka",
   "mesh.radar.peer_in_range": "{name}, ao anatin'ny fetra",
   "mesh.radar.peer_recent": "{name}, hita vao haingana",
   "mesh.radar.relay_in_range":

@@ -1059,7 +1059,7 @@ export const strings: Strings = {
   "mesh.radar.sonar_hint": "播放一次聲納掃描。掃描本來就是持續進行的。",
   "mesh.radar.paused": "網狀網路已暫停 · 你處於離開狀態",
   "mesh.radar.ring_hint": "圓環位置反映的是訊號強度，不是距離",
-  "mesh.radar.set_online": "在個人頁把狀態設為上線就能找到節點",
+  "mesh.radar.set_online": "在「我」分頁把狀態設為上線就能找到節點",
   "mesh.radar.peer_in_range": "{name}，在範圍內",
   "mesh.radar.peer_recent": "{name}，最近見過",
   "mesh.radar.relay_in_range": "{name}，中繼節點，在範圍內",

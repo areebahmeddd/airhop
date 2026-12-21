@@ -1091,8 +1091,7 @@ export const strings: Strings = {
   "mesh.radar.sonar_hint": "يشغّل نبضة سونار. البحث مستمر أصلًا.",
   "mesh.radar.paused": "الشبكة متوقفة · أنت غائب",
   "mesh.radar.ring_hint": "موضع الحلقة يعكس قوة الإشارة، لا المسافة",
-  "mesh.radar.set_online":
-    "اضبط حالتك على متصل في الملف الشخصي لاكتشاف النظراء",
+  "mesh.radar.set_online": "اضبط حالتك على متصل في تبويب «أنت» لاكتشاف النظراء",
   "mesh.radar.peer_in_range": "{name}، ضمن النطاق",
   "mesh.radar.peer_recent": "{name}، شوهد مؤخرًا",
   "mesh.radar.relay_in_range": "{name}، عقدة تمرير، ضمن النطاق",

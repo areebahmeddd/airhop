@@ -1151,7 +1151,7 @@ export const strings: Strings = {
   "mesh.radar.ring_hint":
     "De plek van de ring weerspiegelt de signaalsterkte, niet de afstand",
   "mesh.radar.set_online":
-    "Zet je status in je profiel op Online om peers te vinden",
+    "Zet je status op het Jij-tabblad op Online om peers te vinden",
   "mesh.radar.peer_in_range": "{name}, binnen bereik",
   "mesh.radar.peer_recent": "{name}, onlangs gezien",
   "mesh.radar.relay_in_range": "{name}, relayknooppunt, binnen bereik",

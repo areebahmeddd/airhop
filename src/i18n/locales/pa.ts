@@ -1091,7 +1091,7 @@ export const strings: Strings = {
     "ਸੋਨਾਰ ਵਾਲੀ ਫੇਰੀ ਵਜਾਉਂਦਾ ਹੈ। ਖੋਜ ਤਾਂ ਪਹਿਲਾਂ ਹੀ ਲਗਾਤਾਰ ਚੱਲਦੀ ਹੈ।",
   "mesh.radar.paused": "ਮੈਸ਼ ਰੁਕਿਆ · ਤੁਸੀਂ ਦੂਰ ਹੋ",
   "mesh.radar.ring_hint": "ਛੱਲੇ ਦੀ ਥਾਂ ਸਿਗਨਲ ਦੀ ਤਾਕਤ ਦਰਸਾਉਂਦੀ ਹੈ, ਦੂਰੀ ਨਹੀਂ",
-  "mesh.radar.set_online": "ਪੀਅਰ ਲੱਭਣ ਲਈ ਪ੍ਰੋਫ਼ਾਈਲ ਵਿੱਚੋਂ ਆਪਣੀ ਹਾਲਤ ਆਨਲਾਈਨ ਸੈੱਟ ਕਰੋ",
+  "mesh.radar.set_online": "ਪੀਅਰ ਲੱਭਣ ਲਈ “ਤੁਸੀਂ” ਟੈਬ ਵਿੱਚੋਂ ਆਪਣੀ ਹਾਲਤ ਆਨਲਾਈਨ ਸੈੱਟ ਕਰੋ",
   "mesh.radar.peer_in_range": "{name}, ਪਹੁੰਚ ਵਿੱਚ",
   "mesh.radar.peer_recent": "{name}, ਹਾਲ ਹੀ ਵਿੱਚ ਦਿਸੇ",
   "mesh.radar.relay_in_range": "{name}, ਰਿਲੇ ਨੋਡ, ਪਹੁੰਚ ਵਿੱਚ",

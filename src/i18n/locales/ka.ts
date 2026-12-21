@@ -1138,7 +1138,7 @@ export const strings: Strings = {
   "mesh.radar.ring_hint":
     "რგოლზე პოზიცია სიგნალის სიძლიერეს ასახავს, და არა მანძილს",
   "mesh.radar.set_online":
-    "დააყენე შენი სტატუსი პროფილში ონლაინზე, რომ კვანძები აღმოაჩინო",
+    "დააყენე შენი სტატუსი „შენ“ ჩანართში ონლაინზე, რომ კვანძები აღმოაჩინო",
   "mesh.radar.peer_in_range": "{name}, მიღწევადია",
   "mesh.radar.peer_recent": "{name}, ცოტა ხნის წინ ნანახი",
   "mesh.radar.relay_in_range": "{name}, სარელეო კვანძი, მიღწევადია",

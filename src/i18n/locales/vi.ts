@@ -1132,7 +1132,7 @@ export const strings: Strings = {
   "mesh.radar.ring_hint":
     "Vị trí trên vòng phản ánh cường độ tín hiệu, không phải khoảng cách",
   "mesh.radar.set_online":
-    "Hãy đặt trạng thái của bạn thành Trực tuyến trong phần Hồ sơ để tìm ra nút mạng",
+    "Hãy đặt trạng thái của bạn thành Trực tuyến trong thẻ Bạn để tìm ra nút mạng",
   "mesh.radar.peer_in_range": "{name}, trong tầm",
   "mesh.radar.peer_recent": "{name}, vừa thấy gần đây",
   "mesh.radar.relay_in_range": "{name}, nút chuyển tiếp, trong tầm",

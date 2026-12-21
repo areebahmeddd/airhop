@@ -1153,7 +1153,7 @@ export const strings: Strings = {
   "mesh.radar.ring_hint":
     "A posição do anel reflete a força do sinal, não a distância",
   "mesh.radar.set_online":
-    "Deixe seu status como Online no perfil para descobrir pares",
+    "Deixe seu status como Online na aba Você para descobrir pares",
   "mesh.radar.peer_in_range": "{name}, ao alcance",
   "mesh.radar.peer_recent": "{name}, visto há pouco",
   "mesh.radar.relay_in_range": "{name}, nó repetidor, ao alcance",

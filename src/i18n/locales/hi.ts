@@ -1095,7 +1095,7 @@ export const strings: Strings = {
     "एक सोनार स्वीप बजाता है। स्कैनिंग तो पहले से लगातार चल रही है।",
   "mesh.radar.paused": "मेश रुका है · आप दूर हैं",
   "mesh.radar.ring_hint": "छल्ले की जगह सिग्नल की मज़बूती दिखाती है, दूरी नहीं",
-  "mesh.radar.set_online": "पीअर ढूँढ़ने के लिए प्रोफ़ाइल में अपनी स्थिति ऑनलाइन करें",
+  "mesh.radar.set_online": "पीअर ढूँढ़ने के लिए “आप” टैब में अपनी स्थिति ऑनलाइन करें",
   "mesh.radar.peer_in_range": "{name}, पहुँच में",
   "mesh.radar.peer_recent": "{name}, हाल में दिखे",
   "mesh.radar.relay_in_range": "{name}, रिले नोड, पहुँच में",

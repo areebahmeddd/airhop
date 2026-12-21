@@ -1160,7 +1160,7 @@ export const strings: Strings = {
   "mesh.radar.ring_hint":
     "La posizione dell’anello riflette la potenza del segnale, non la distanza",
   "mesh.radar.set_online":
-    "Imposta il tuo stato su Online nel profilo per trovare i peer",
+    "Imposta il tuo stato su Online nella scheda Tu per trovare i peer",
   "mesh.radar.peer_in_range": "{name}, nel raggio",
   "mesh.radar.peer_recent": "{name}, visto di recente",
   "mesh.radar.relay_in_range": "{name}, nodo relay, nel raggio",

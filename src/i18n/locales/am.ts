@@ -1056,7 +1056,7 @@ export const strings: Strings = {
   "mesh.radar.sonar_hint": "የሶናር ድምፅ ያሰማል። ማሰሱ አስቀድሞ ቀጣይነት ያለው ነው።",
   "mesh.radar.paused": "ሜሽ ቆሟል · አንተ ራቅ ብለሃል",
   "mesh.radar.ring_hint": "የክቡ ቦታ የምልክት ጥንካሬን ያንጸባርቃል እንጂ ርቀትን አይደለም",
-  "mesh.radar.set_online": "አቻዎችን ለማግኘት በመገለጫህ ውስጥ ሁኔታህን ወደ ኦንላይን አድርግ",
+  "mesh.radar.set_online": "አቻዎችን ለማግኘት በ«አንተ» ትር ውስጥ ሁኔታህን ወደ ኦንላይን አድርግ",
   "mesh.radar.peer_in_range": "{name}፣ በክልል ውስጥ",
   "mesh.radar.peer_recent": "{name}፣ በቅርቡ የታዩ",
   "mesh.radar.relay_in_range": "{name}፣ የማስተላለፊያ ኖድ፣ በክልል ውስጥ",

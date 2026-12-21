@@ -1123,7 +1123,7 @@ export const strings: Strings = {
   "mesh.radar.paused": "مش متوقف است · شما دور هستید",
   "mesh.radar.ring_hint": "جای حلقه بازتاب قدرت سیگنال است، نه فاصله",
   "mesh.radar.set_online":
-    "برای یافتن همتاها وضعیت خود را در نمایه روی برخط بگذارید",
+    "برای یافتن همتاها وضعیت خود را در زبانهٔ «شما» روی برخط بگذارید",
   "mesh.radar.peer_in_range": "{name}، در محدوده",
   "mesh.radar.peer_recent": "{name}، به‌تازگی دیده شده",
   "mesh.radar.relay_in_range": "{name}، گرهٔ بازپخش، در محدوده",

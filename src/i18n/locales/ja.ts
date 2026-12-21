@@ -1136,7 +1136,7 @@ export const strings: Strings = {
   "mesh.radar.paused": "メッシュを一時停止中 · 離席中です",
   "mesh.radar.ring_hint": "リングの位置は距離ではなく電波強度を表します",
   "mesh.radar.set_online":
-    "ピアを見つけるにはプロフィールでステータスをオンラインにしてください",
+    "ピアを見つけるには「あなた」タブでステータスをオンラインにしてください",
   "mesh.radar.peer_in_range": "{name}、圏内",
   "mesh.radar.peer_recent": "{name}、最近見かけました",
   "mesh.radar.relay_in_range": "{name}、リレーノード、圏内",

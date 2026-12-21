@@ -1059,7 +1059,7 @@ export const strings: Strings = {
   "mesh.radar.sonar_hint": "播放一次声呐扫描。扫描本来就是持续进行的。",
   "mesh.radar.paused": "网状网络已暂停 · 你处于离开状态",
   "mesh.radar.ring_hint": "圆环位置反映的是信号强度，不是距离",
-  "mesh.radar.set_online": "在个人页把状态设为在线即可发现节点",
+  "mesh.radar.set_online": "在“我”标签页把状态设为在线即可发现节点",
   "mesh.radar.peer_in_range": "{name}，在范围内",
   "mesh.radar.peer_recent": "{name}，最近见过",
   "mesh.radar.relay_in_range": "{name}，中继节点，在范围内",

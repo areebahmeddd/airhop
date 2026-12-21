@@ -1167,7 +1167,7 @@ export const strings: Strings = {
   "mesh.radar.ring_hint":
     "La position de l’anneau reflète la force du signal, pas la distance",
   "mesh.radar.set_online":
-    "Mets ton statut sur En ligne dans le profil pour découvrir des pairs",
+    "Mets ton statut sur En ligne dans l’onglet Toi pour découvrir des pairs",
   "mesh.radar.peer_in_range": "{name}, à portée",
   "mesh.radar.peer_recent": "{name}, vu récemment",
   "mesh.radar.relay_in_range": "{name}, nœud relais, à portée",

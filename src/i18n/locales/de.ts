@@ -1165,7 +1165,7 @@ export const strings: Strings = {
   "mesh.radar.ring_hint":
     "Die Ringposition spiegelt die Signalstärke wider, nicht die Entfernung",
   "mesh.radar.set_online":
-    "Setze deinen Status im Profil auf Online, um Peers zu finden",
+    "Setze deinen Status im Du-Tab auf Online, um Peers zu finden",
   "mesh.radar.peer_in_range": "{name}, in Reichweite",
   "mesh.radar.peer_recent": "{name}, kürzlich gesehen",
   "mesh.radar.relay_in_range": "{name}, Relay-Knoten, in Reichweite",

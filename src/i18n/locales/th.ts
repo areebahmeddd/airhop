@@ -1061,7 +1061,7 @@ export const strings: Strings = {
   "mesh.radar.sonar_hint": "เล่นเสียงกวาดโซนาร์ การสแกนทำงานต่อเนื่องอยู่แล้ว",
   "mesh.radar.paused": "เมชหยุดชั่วคราว · คุณไม่อยู่",
   "mesh.radar.ring_hint": "ตำแหน่งของวงแหวนสะท้อนความแรงสัญญาณ ไม่ใช่ระยะทาง",
-  "mesh.radar.set_online": "ตั้งสถานะของคุณเป็นออนไลน์ในโปรไฟล์เพื่อค้นหาเพียร์",
+  "mesh.radar.set_online": "ตั้งสถานะของคุณเป็นออนไลน์ในแท็บ “คุณ” เพื่อค้นหาเพียร์",
   "mesh.radar.peer_in_range": "{name} อยู่ในระยะ",
   "mesh.radar.peer_recent": "{name} เพิ่งเห็นล่าสุด",
   "mesh.radar.relay_in_range": "{name} โหนดรีเลย์ อยู่ในระยะ",

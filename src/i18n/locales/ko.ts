@@ -1118,7 +1118,7 @@ export const strings: Strings = {
   "mesh.radar.paused": "메시 일시 중지 · 자리 비움 상태",
   "mesh.radar.ring_hint": "원의 위치는 거리가 아니라 신호 세기를 반영합니다",
   "mesh.radar.set_online":
-    "피어를 찾으려면 프로필에서 상태를 온라인으로 설정하세요",
+    "피어를 찾으려면 “나” 탭에서 상태를 온라인으로 설정하세요",
   "mesh.radar.peer_in_range": "{name}, 범위 내",
   "mesh.radar.peer_recent": "{name}, 최근에 본 사람",
   "mesh.radar.relay_in_range": "{name}, 릴레이 노드, 범위 내",

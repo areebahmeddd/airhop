@@ -1103,7 +1103,7 @@ export const strings: Strings = {
   "mesh.radar.sonar_hint": "একবার সোনার ঝাড়ে। খোঁজা এমনিতেই একটানা চলছে।",
   "mesh.radar.paused": "মেশ থেমে আছে · আপনি দূরে",
   "mesh.radar.ring_hint": "বৃত্তে অবস্থান সংকেতের জোর বোঝায়, দূরত্ব নয়",
-  "mesh.radar.set_online": "পিয়ার খুঁজে পেতে প্রোফাইলে নিজের অবস্থা অনলাইন করুন",
+  "mesh.radar.set_online": "পিয়ার খুঁজে পেতে “আপনি” ট্যাবে নিজের অবস্থা অনলাইন করুন",
   "mesh.radar.peer_in_range": "{name}, নাগালের মধ্যে",
   "mesh.radar.peer_recent": "{name}, সম্প্রতি দেখা",
   "mesh.radar.relay_in_range": "{name}, রিলে নোড, নাগালের মধ্যে",
