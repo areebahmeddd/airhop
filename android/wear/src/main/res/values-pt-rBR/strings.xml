@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Não lidas</string>
+  <string name="watch_open_phone">Abra o Airhop no seu celular</string>
+  <string name="watch_phone_away">Celular não conectado</string>
+  <string name="watch_panic">Limpeza de emergência</string>
+  <string name="watch_panic_off">Ative isso no Airhop do seu celular</string>
+  <string name="watch_confirm_title">Apagar seu celular?</string>
+  <string name="watch_confirm_body">Destrói todas as chaves, mensagens e ecash do seu celular. Não dá para desfazer.</string>
+  <string name="watch_wipe_now">Apagar agora</string>
+  <string name="watch_cancel">Cancelar</string>
+  <string name="watch_wiping">Apagando</string>
+  <string name="watch_wiped">Celular apagado</string>
+  <string name="watch_keys_kept">Não foi possível destruir as chaves. Desbloqueie o celular e abra o Airhop.</string>
+  <string name="watch_unconfirmed">Não foi possível confirmar. Confira seu celular.</string>
+  <string name="watch_done">Pronto</string>
+  <string name="watch_widget_description">Mensagens não lidas no seu celular</string>
+  <string name="watch_unread_count">Não lidas: %1$s</string>
+</resources>

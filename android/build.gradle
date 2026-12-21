@@ -8,6 +8,9 @@ buildscript {
     classpath('com.facebook.react:react-native-gradle-plugin')
     def kotlinVersion = findProperty('android.kotlinVersion')
     classpath(kotlinVersion ? "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion" : 'org.jetbrains.kotlin:kotlin-gradle-plugin')
+    // For the Wear OS app's Compose UI. Unversioned: the Kotlin plugin's BOM
+    // pins it to the Kotlin version above, which the compiler plugin must match.
+    classpath(kotlinVersion ? "org.jetbrains.kotlin:compose-compiler-gradle-plugin:$kotlinVersion" : 'org.jetbrains.kotlin:compose-compiler-gradle-plugin')
   }
 }
 

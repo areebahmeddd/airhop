@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">未读</string>
+  <string name="watch_open_phone">在手机上打开 Airhop</string>
+  <string name="watch_phone_away">手机未连接</string>
+  <string name="watch_panic">紧急抹除</string>
+  <string name="watch_panic_off">请在手机上的 Airhop 中开启</string>
+  <string name="watch_confirm_title">抹除你的手机？</string>
+  <string name="watch_confirm_body">销毁手机上的所有密钥、消息和 ecash。此操作无法撤销。</string>
+  <string name="watch_wipe_now">立即抹除</string>
+  <string name="watch_cancel">取消</string>
+  <string name="watch_wiping">抹除中</string>
+  <string name="watch_wiped">手机已抹除</string>
+  <string name="watch_keys_kept">密钥无法销毁。请解锁手机，然后打开 Airhop。</string>
+  <string name="watch_unconfirmed">无法确认。请查看手机。</string>
+  <string name="watch_done">完成</string>
+  <string name="watch_widget_description">手机上的未读消息</string>
+  <string name="watch_unread_count">未读：%1$s</string>
+</resources>

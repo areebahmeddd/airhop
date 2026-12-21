@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Non letti</string>
+  <string name="watch_open_phone">Apri Airhop sul telefono</string>
+  <string name="watch_phone_away">Telefono non connesso</string>
+  <string name="watch_panic">Cancellazione d’emergenza</string>
+  <string name="watch_panic_off">Attivala in Airhop sul telefono</string>
+  <string name="watch_confirm_title">Cancellare il telefono?</string>
+  <string name="watch_confirm_body">Distrugge tutte le chiavi, i messaggi e gli ecash sul telefono. Non si può annullare.</string>
+  <string name="watch_wipe_now">Cancella ora</string>
+  <string name="watch_cancel">Annulla</string>
+  <string name="watch_wiping">Cancellazione in corso</string>
+  <string name="watch_wiped">Telefono cancellato</string>
+  <string name="watch_keys_kept">Non è stato possibile distruggere le chiavi. Sblocca il telefono, poi apri Airhop.</string>
+  <string name="watch_unconfirmed">Impossibile confermare. Controlla il telefono.</string>
+  <string name="watch_done">Fatto</string>
+  <string name="watch_widget_description">Messaggi non letti sul telefono</string>
+  <string name="watch_unread_count">Non letti: %1$s</string>
+</resources>

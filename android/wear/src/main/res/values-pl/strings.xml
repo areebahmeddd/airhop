@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Nieprzeczytane</string>
+  <string name="watch_open_phone">Otwórz Airhop na telefonie</string>
+  <string name="watch_phone_away">Telefon niepołączony</string>
+  <string name="watch_panic">Awaryjne czyszczenie</string>
+  <string name="watch_panic_off">Włącz to w Airhop na telefonie</string>
+  <string name="watch_confirm_title">Wyczyścić telefon?</string>
+  <string name="watch_confirm_body">Niszczy wszystkie klucze, wiadomości i ecash na telefonie. Tego nie można cofnąć.</string>
+  <string name="watch_wipe_now">Wyczyść teraz</string>
+  <string name="watch_cancel">Anuluj</string>
+  <string name="watch_wiping">Czyszczenie</string>
+  <string name="watch_wiped">Telefon wyczyszczony</string>
+  <string name="watch_keys_kept">Nie udało się zniszczyć kluczy. Odblokuj telefon, a potem otwórz Airhop.</string>
+  <string name="watch_unconfirmed">Nie udało się potwierdzić. Sprawdź telefon.</string>
+  <string name="watch_done">Gotowe</string>
+  <string name="watch_widget_description">Nieprzeczytane wiadomości na telefonie</string>
+  <string name="watch_unread_count">Nieprzeczytane: %1$s</string>
+</resources>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <uses-feature android:name="android.hardware.type.watch"/>
+
+  <!-- No backup: the app stores nothing of its own, and the Data Layer keeps
+       the phone's last state inside Google Play services. -->
+  <application
+    android:label="@string/app_name"
+    android:icon="@mipmap/ic_launcher"
+    android:roundIcon="@mipmap/ic_launcher_round"
+    android:allowBackup="false"
+    android:dataExtractionRules="@xml/data_extraction_rules"
+    android:supportsRtl="true"
+    android:theme="@android:style/Theme.DeviceDefault">
+
+    <!-- A companion: it does nothing without Airhop on the phone, so Play pairs
+         it with the phone app rather than listing it on its own. -->
+    <meta-data
+      android:name="com.google.android.wearable.standalone"
+      android:value="false"/>
+
+    <activity
+      android:name=".MainActivity"
+      android:exported="true"
+      android:taskAffinity="">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+
+    <!-- A new state from the phone, while the app is closed. exported=true
+         because Google Play services binds it from its own process;
+         WearableListenerService refuses any other caller. -->
+    <service
+      android:name=".StateListenerService"
+      android:exported="true">
+      <intent-filter>
+        <action android:name="com.google.android.gms.wearable.DATA_CHANGED"/>
+        <data android:scheme="wear" android:host="*" android:path="/airhop/state"/>
+      </intent-filter>
+    </service>
+
+    <!-- exported=true for the system tile host; the permission keeps everyone
+         else out. -->
+    <service
+      android:name=".UnreadTileService"
+      android:exported="true"
+      android:label="@string/app_name"
+      android:description="@string/watch_widget_description"
+      android:icon="@drawable/ic_mark"
+      android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+      <intent-filter>
+        <action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER"/>
+      </intent-filter>
+      <meta-data
+        android:name="androidx.wear.tiles.PREVIEW"
+        android:resource="@drawable/ic_mark"/>
+    </service>
+
+    <!-- exported=true for the watch face; the permission keeps everyone else
+         out. UPDATE_PERIOD_SECONDS 0: updates come only when the phone sends a
+         new state (StateListenerService), never on a timer. -->
+    <service
+      android:name=".UnreadComplicationService"
+      android:exported="true"
+      android:label="@string/watch_unread"
+      android:icon="@drawable/ic_mark"
+      android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+      <intent-filter>
+        <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/>
+      </intent-filter>
+      <meta-data
+        android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+        android:value="SHORT_TEXT"/>
+      <meta-data
+        android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+        android:value="0"/>
+    </service>
+  </application>
+</manifest>

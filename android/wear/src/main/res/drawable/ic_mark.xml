@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Airhop mark as a white mask, the phone's notification_icon.xml: the
+     complication's monochromatic image and the tile picker's icon, both of
+     which the watch face tints. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <path
+      android:fillColor="#FFFFFFFF"
+      android:pathData="M1,6h2v2h-2zM3,6h2v2h-2zM19,6h2v2h-2zM21,6h2v2h-2zM3,8h2v2h-2zM5,8h2v2h-2zM17,8h2v2h-2zM19,8h2v2h-2zM5,10h2v2h-2zM7,10h2v2h-2zM11,10h2v2h-2zM15,10h2v2h-2zM17,10h2v2h-2zM7,12h2v2h-2zM9,12h2v2h-2zM11,12h2v2h-2zM13,12h2v2h-2zM15,12h2v2h-2zM9,14h2v2h-2zM11,14h2v2h-2zM13,14h2v2h-2zM11,16h2v2h-2z"/>
+</vector>

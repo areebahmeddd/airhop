@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Ongelezen</string>
+  <string name="watch_open_phone">Open Airhop op je telefoon</string>
+  <string name="watch_phone_away">Telefoon niet verbonden</string>
+  <string name="watch_panic">Noodwissen</string>
+  <string name="watch_panic_off">Zet dit aan in Airhop op je telefoon</string>
+  <string name="watch_confirm_title">Je telefoon wissen?</string>
+  <string name="watch_confirm_body">Vernietigt alle sleutels, berichten en ecash op je telefoon. Dit kan niet ongedaan worden gemaakt.</string>
+  <string name="watch_wipe_now">Nu wissen</string>
+  <string name="watch_cancel">Annuleren</string>
+  <string name="watch_wiping">Bezig met wissen</string>
+  <string name="watch_wiped">Telefoon gewist</string>
+  <string name="watch_keys_kept">De sleutels konden niet worden vernietigd. Ontgrendel je telefoon en open dan Airhop.</string>
+  <string name="watch_unconfirmed">Niet bevestigd. Kijk op je telefoon.</string>
+  <string name="watch_done">Klaar</string>
+  <string name="watch_widget_description">Ongelezen berichten op je telefoon</string>
+  <string name="watch_unread_count">Ongelezen: %1$s</string>
+</resources>

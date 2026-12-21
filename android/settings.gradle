@@ -36,4 +36,7 @@ rootProject.name = 'Airhop'
 expoAutolinking.useExpoVersionCatalog()
 
 include ':app'
+// The Wear OS companion: a remote for the phone, shipped in the same Play
+// listing under the same applicationId. See wear/build.gradle.
+include ':wear'
 includeBuild(expoAutolinking.reactNativeGradlePlugin)

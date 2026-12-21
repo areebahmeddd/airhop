@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">படிக்காதவை</string>
+  <string name="watch_open_phone">உங்கள் ஃபோனில் Airhop-ஐத் திறக்கவும்</string>
+  <string name="watch_phone_away">ஃபோன் இணைக்கப்படவில்லை</string>
+  <string name="watch_panic">அவசர அழிப்பு</string>
+  <string name="watch_panic_off">உங்கள் ஃபோனின் Airhop-இல் இதை இயக்கவும்</string>
+  <string name="watch_confirm_title">உங்கள் ஃபோனை அழிக்கவா?</string>
+  <string name="watch_confirm_body">உங்கள் ஃபோனில் உள்ள எல்லா சாவிகள், செய்திகள், ecash ஆகியவற்றை அழிக்கும். இதைத் திரும்பப் பெற முடியாது.</string>
+  <string name="watch_wipe_now">இப்போதே அழி</string>
+  <string name="watch_cancel">ரத்துசெய்</string>
+  <string name="watch_wiping">அழிக்கிறது</string>
+  <string name="watch_wiped">ஃபோன் அழிக்கப்பட்டது</string>
+  <string name="watch_keys_kept">சாவிகளை அழிக்க முடியவில்லை. ஃபோனின் பூட்டைத் திறந்து, பின் Airhop-ஐத் திறக்கவும்.</string>
+  <string name="watch_unconfirmed">உறுதிசெய்ய முடியவில்லை. உங்கள் ஃபோனைப் பாருங்கள்.</string>
+  <string name="watch_done">முடிந்தது</string>
+  <string name="watch_widget_description">உங்கள் ஃபோனில் படிக்காத செய்திகள்</string>
+  <string name="watch_unread_count">படிக்காதவை: %1$s</string>
+</resources>

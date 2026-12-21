@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">မဖတ်ရသေး</string>
+  <string name="watch_open_phone">သင့်ဖုန်းတွင် Airhop ကို ဖွင့်ပါ</string>
+  <string name="watch_phone_away">ဖုန်း ချိတ်ဆက်မထားပါ</string>
+  <string name="watch_panic">အရေးပေါ် ဖျက်ခြင်း</string>
+  <string name="watch_panic_off">သင့်ဖုန်းရှိ Airhop တွင် ၎င်းကို ဖွင့်ပါ</string>
+  <string name="watch_confirm_title">သင့်ဖုန်းကို ဖျက်မလား။</string>
+  <string name="watch_confirm_body">သင့်ဖုန်းရှိ သော့၊ မက်ဆေ့ဂျ်နှင့် ecash အားလုံးကို ဖျက်ဆီးသည်။ ပြန်ပြင်၍ မရပါ။</string>
+  <string name="watch_wipe_now">ယခု ဖျက်ပါ</string>
+  <string name="watch_cancel">မလုပ်တော့</string>
+  <string name="watch_wiping">ဖျက်နေသည်</string>
+  <string name="watch_wiped">ဖုန်းကို ဖျက်ပြီးပါပြီ</string>
+  <string name="watch_keys_kept">သော့များကို မဖျက်ဆီးနိုင်ပါ။ ဖုန်းကို သော့ဖွင့်ပြီး Airhop ကို ဖွင့်ပါ။</string>
+  <string name="watch_unconfirmed">အတည်မပြုနိုင်ပါ။ သင့်ဖုန်းကို စစ်ဆေးပါ။</string>
+  <string name="watch_done">ပြီးပါပြီ</string>
+  <string name="watch_widget_description">သင့်ဖုန်းရှိ မဖတ်ရသေးသော မက်ဆေ့ဂျ်များ</string>
+  <string name="watch_unread_count">မဖတ်ရသေး: %1$s</string>
+</resources>

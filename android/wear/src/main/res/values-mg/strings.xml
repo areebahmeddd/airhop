@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Tsy voavaky</string>
+  <string name="watch_open_phone">Sokafy ny Airhop ao amin\'ny findainao</string>
+  <string name="watch_phone_away">Tsy mifandray ny finday</string>
+  <string name="watch_panic">Famafana maika</string>
+  <string name="watch_panic_off">Alefaso ao amin\'ny Airhop amin\'ny findainao ity</string>
+  <string name="watch_confirm_title">Hofafana ve ny findainao?</string>
+  <string name="watch_confirm_body">Mandrava ny lakile, hafatra ary ecash rehetra ao amin\'ny findainao. Tsy azo averina intsony izany.</string>
+  <string name="watch_wipe_now">Fafao izao</string>
+  <string name="watch_cancel">Foano</string>
+  <string name="watch_wiping">Fafana</string>
+  <string name="watch_wiped">Voafafa ny finday</string>
+  <string name="watch_keys_kept">Tsy voarava ny lakile. Sokafy ny findainao, dia sokafy ny Airhop.</string>
+  <string name="watch_unconfirmed">Tsy voamarina. Jereo ny findainao.</string>
+  <string name="watch_done">Vita</string>
+  <string name="watch_widget_description">Hafatra tsy voavaky ao amin\'ny findainao</string>
+  <string name="watch_unread_count">Tsy voavaky: %1$s</string>
+</resources>

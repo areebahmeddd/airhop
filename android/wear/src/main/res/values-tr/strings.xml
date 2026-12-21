@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Okunmamış</string>
+  <string name="watch_open_phone">Telefonunuzda Airhop\'u açın</string>
+  <string name="watch_phone_away">Telefon bağlı değil</string>
+  <string name="watch_panic">Panik temizliği</string>
+  <string name="watch_panic_off">Bunu telefonunuzdaki Airhop\'ta açın</string>
+  <string name="watch_confirm_title">Telefonunuz temizlensin mi?</string>
+  <string name="watch_confirm_body">Telefonunuzdaki tüm anahtarları, mesajları ve ecash\'i yok eder. Bu geri alınamaz.</string>
+  <string name="watch_wipe_now">Şimdi temizle</string>
+  <string name="watch_cancel">İptal</string>
+  <string name="watch_wiping">Temizleniyor</string>
+  <string name="watch_wiped">Telefon temizlendi</string>
+  <string name="watch_keys_kept">Anahtarlar yok edilemedi. Telefonunuzun kilidini açın, ardından Airhop\'u açın.</string>
+  <string name="watch_unconfirmed">Onaylanamadı. Telefonunuza bakın.</string>
+  <string name="watch_done">Bitti</string>
+  <string name="watch_widget_description">Telefonunuzdaki okunmamış mesajlar</string>
+  <string name="watch_unread_count">Okunmamış: %1$s</string>
+</resources>

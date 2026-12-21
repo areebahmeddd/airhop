@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Chưa đọc</string>
+  <string name="watch_open_phone">Mở Airhop trên điện thoại</string>
+  <string name="watch_phone_away">Chưa kết nối điện thoại</string>
+  <string name="watch_panic">Xóa khẩn cấp</string>
+  <string name="watch_panic_off">Bật mục này trong Airhop trên điện thoại</string>
+  <string name="watch_confirm_title">Xóa điện thoại của bạn?</string>
+  <string name="watch_confirm_body">Hủy mọi khóa, tin nhắn và ecash trên điện thoại. Không thể hoàn tác.</string>
+  <string name="watch_wipe_now">Xóa ngay</string>
+  <string name="watch_cancel">Hủy</string>
+  <string name="watch_wiping">Đang xóa</string>
+  <string name="watch_wiped">Đã xóa điện thoại</string>
+  <string name="watch_keys_kept">Không hủy được khóa. Mở khóa điện thoại rồi mở Airhop.</string>
+  <string name="watch_unconfirmed">Không xác nhận được. Hãy kiểm tra điện thoại.</string>
+  <string name="watch_done">Xong</string>
+  <string name="watch_widget_description">Tin nhắn chưa đọc trên điện thoại</string>
+  <string name="watch_unread_count">Chưa đọc: %1$s</string>
+</resources>
