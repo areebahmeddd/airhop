@@ -154,7 +154,20 @@ export interface PanicWipeResult {
   keysDestroyed: boolean;
 }
 
-export async function panicWipe(): Promise<PanicWipeResult> {
+// The wipe running now. A second caller joins it rather than starting another:
+// a watch's request can wake a headless Android task that wipes while the app
+// opens and resumes the same wipe from its marker, and two sequences
+// interleaving would each clear the marker while the other still runs.
+let running: Promise<PanicWipeResult> | null = null;
+
+export function panicWipe(): Promise<PanicWipeResult> {
+  running ??= runPanicWipe().finally(() => {
+    running = null;
+  });
+  return running;
+}
+
+async function runPanicWipe(): Promise<PanicWipeResult> {
   // Silence a live Ring alert first: emptying this store stops
   // ring-alert-sheet's loop and its overlay before the rest of the sequence
   // starts. The tray copy goes with every other notification near the end.

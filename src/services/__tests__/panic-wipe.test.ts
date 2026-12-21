@@ -171,6 +171,17 @@ describe("panicWipe", () => {
     expect(mockClearKeys).toHaveBeenCalledTimes(1);
   });
 
+  test("joins a wipe already running rather than starting a second", async () => {
+    const first = panicWipe();
+    const second = panicWipe();
+    expect(second).toBe(first);
+    await first;
+    expect(mockClearKeys).toHaveBeenCalledTimes(1);
+    // Settled, the next call is a wipe of its own.
+    await panicWipe();
+    expect(mockClearKeys).toHaveBeenCalledTimes(2);
+  });
+
   test("clears every persisted partition, by name", async () => {
     // Open, so the wallet takes the clear-through-its-handle path this asserts.
     await bootstrapWalletStorage();
