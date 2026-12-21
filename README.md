@@ -73,6 +73,7 @@ Read the [Airhop whitepaper](https://areeb.dev/airhop-whitepaper.pdf) for the fu
 |                   | Forward secrecy           | A key stolen later cannot unlock past messages                                                                                      |
 |                   | Transfer to a new phone   | Move your identity, chats and wallet to a new phone by scanning a code                                                              |
 |                   | Panic wipe                | Triple-tap instantly erases keys and local messages (nuke your account)                                                             |
+|                   | Watch companions          | Unread count on Apple Watch and Wear OS, and a panic wipe from your wrist if you allow it                                           |
 | 🕸️ **Networking** | Bluetooth mesh            | Communicate with nearby devices without internet                                                                                    |
 |                   | Multi-hop routing         | Messages automatically relay across nearby devices (up to 7 hops)                                                                   |
 |                   | Wi-Fi Aware               | Faster file transfers between two Android phones or two iPhones                                                                     |

@@ -69,6 +69,7 @@ Airhop is encrypted peer-to-peer messaging over a Bluetooth mesh, with Wi-Fi Awa
 │  AirhopVideoModule H.264 camera, surface decode, MP4 record, transcode   │
 │  AirhopTorModule   Arti (Rust), obfs4, Snowflake, WebTunnel (Go)         │
 │  AirhopAppModule   restart, boot start, ring alert, APK share            │
+│  AirhopWatchModule WatchConnectivity / Wear OS Data Layer                │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -103,7 +104,7 @@ Dependencies point down only: screens read stores and call the mesh service, the
 | [Lightning](#wallet-operations)                      | No                        | Yes                  | Top up or cash out through a mint the user chooses (NUT-04 / NUT-05)                                                                    |
 | [Wallet recovery](#recovery)                         | No                        | Yes                  | A 12-word phrase rebuilds the balance from the mints that signed it (NUT-13 / NUT-09)                                                   |
 | [Contact verification](#verifying-a-contact)         | Yes, QR or safety code    | n/a                  | A camera scan, or each reading their own six-word safety code to the other                                                              |
-| [Panic wipe](#panic-wipe)                            | Yes                       | Yes                  | Panic button on the You tab. Destroys keys, messages, groups, board, prekeys                                                            |
+| [Panic wipe](#panic-wipe)                            | Yes                       | Yes                  | Panic button on the You tab, or a paired watch if allowed. Destroys keys, messages, groups, board, prekeys                              |
 | [bitchat compatibility](#ground-rules)               | Yes                       | Yes                  | Same wire format both directions. Airhop-only types cross a bitchat mesh unread                                                         |
 
 ## 2. Identity
@@ -881,7 +882,9 @@ The app-switcher snapshot stays blank either way (iOS cover, Android recents).
 
 ### Panic wipe
 
-Triggered from the You tab. One tap opens a confirmation sheet; three quick taps skip it and wipe immediately.
+Triggered from the You tab. One tap opens a confirmation sheet; three quick taps skip it and wipe immediately. A paired watch can trigger it too, once allowed ([Smartwatch companions](#smartwatch-companions)).
+
+One wipe runs at a time: a second call while one is in flight joins it rather than starting another, since two sequences interleaving would each clear the marker while the other still runs.
 
 1. Issue the delete of every private key in the keychain
 2. Clear or delete every MMKV partition, including the encrypted wallet file, without waiting for the keychain, so a stalled Keystore cannot hold the messages on disk
@@ -897,6 +900,20 @@ The keychain step is best-effort like the rest, and the wipe continues past a fa
 The app is left in a first-run state and drops to onboarding. The process is not terminated and the sandbox is not otherwise touched.
 
 Two things are out of its reach, and the confirmation sheet names the second. Wi-Fi Aware pairings on iOS live in the system's paired list, and Apple offers no API to remove one. Photos saved to the gallery belong to the system's photo library, not the app.
+
+### Smartwatch companions
+
+The Apple Watch and Wear OS apps are remotes for the phone, not mesh nodes: neither OS lets a watch app run the background Bluetooth a node needs. A watch holds no keys and no history. Notifications, rings included, reach it through the OS's own mirroring, so reading and replying need nothing from Airhop.
+
+The phone tells the watch three things in one small JSON state: the unread count the app icon badge shows (muted conversations left out), whether the watch may ask for a panic wipe, and how its last request ended. It travels as WatchConnectivity's application context on iOS and as one urgent Data Layer item on Android. Google may relay a Data Layer item through its servers when Bluetooth is down, a second reason the state carries nothing a message could be rebuilt from. Arrivals coalesce into at most one push a second, and an unchanged state is never sent again. The state carries a version, and a watch that cannot read it asks for the phone app rather than showing a count it does not trust.
+
+The watch shows the count in its app, as a complication (WidgetKit accessory families on watchOS, a short-text complication on Wear OS) and as a Wear OS tile. Its digits are Latin in every language, like the phone's widget.
+
+Panic from the watch is off until turned on under Security on the phone. The watch asks for confirmation, then sends one request carrying a random ID, and only while the phone is reachable. A request is never queued, so a watch out of range says so rather than wiping later. The phone acknowledges at once, then decides in TypeScript: refused while the setting is off, otherwise the same wipe the You tab runs. The answer comes back in the state, keyed to the request's ID, and a watch that hears none within 60 s says it could not confirm. `keysDestroyed` reaches the wrist too, so a watch never claims the keys are gone when the keychain refused.
+
+A request can wake a phone app that is not running. On Android it starts a headless JS task, which wipes with no screen. On iOS it relaunches the app in the background under a background task, and the request is answered once the app has mounted, by the screen's own wipe, so nothing boots under the identity being erased. A request that arrives while another wipe runs is left unanswered rather than reporting a result that is not its own.
+
+The watch apps ship inside the phone app's store listings: on Google Play as a Wear OS bundle under the same application ID and signing key, and on the App Store embedded in the iOS app.
 
 ### Moving to a new phone
 
@@ -1224,6 +1241,7 @@ Hardware requires native code. Routing, crypto, Nostr and payments do not, and n
 | `AirhopTorModule`   | Both     | Embedded Arti's lifecycle and bootstrap status                                                                                                                                                                                |
 | `AirhopRelaySocket` | iOS      | The WebSocket every relay connection rides, through Arti's SOCKS5 or direct, with a 1 MiB cap on an incoming message                                                                                                          |
 | `AirhopAppModule`   | Both     | Process-level operations: recent log and the mesh snapshot on both; relaunch, start on boot, APK sharing and the ring loop on Android only, which iOS rejects                                                                 |
+| `AirhopWatchModule` | Both     | The watch link: hands the state string to WatchConnectivity or the Data Layer, and holds a watch's panic request until JS takes it                                                                                            |
 
 Services and widgets sit beside the modules rather than among them. On Android, `AirhopForegroundService` keeps the process, and so the mesh, alive in the background, and `AirhopBootReceiver` with `AirhopBootService` handles the opt-in start after a reboot. The home screen widget is `AirhopMeshWidget` on Android and the `AirhopWidget` WidgetKit extension on iOS, each showing the reachable count and the time it was counted, drawn from the snapshot JS pushes (the iOS one reads it from the App Group the app writes it to).
 

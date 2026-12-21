@@ -46,7 +46,7 @@ Wire decoders are fuzzed, and where bitchat publishes or implies a byte layout a
 
 Each simulated phone is a fully isolated copy of the app driven through a modeled OS and radio. A conformance suite runs a bitchat actor beside Airhop phones, with messages crossing in both directions.
 
-**Still cannot be verified without hardware:** real BLE discovery timing, MTU negotiation, CoreBluetooth on real silicon, OEM battery managers, and real Tor circuits. The simulation models the OS contract; it cannot prove the hardware honors it.
+**Still cannot be verified without hardware:** real BLE discovery timing, MTU negotiation, CoreBluetooth on real silicon, OEM battery managers, real Tor circuits, and the watch links (WatchConnectivity and the Wear OS Data Layer). The simulation models the OS contract; it cannot prove the hardware honors it.
 
 **Built with:** Claude in Claude Code, working against bitchat's source as the protocol source of truth. The multi-device simulation, the adversarial scenarios, and the [security review](SECURITY-REVIEW.md) were produced the same way. Every claim here is meant to be checkable against the code rather than taken on trust.
 
@@ -164,3 +164,10 @@ What exists, grouped by the milestone that opened each area; later work in an ar
 - [x] Navigation shell: 4-tab state machine (Chats / Mesh / Wallet / You), sub-tab segment (Channels / Direct)
 - [x] Accessibility audit
 - [x] App Store and Play Store submission
+
+### v1.1.0: Smartwatch Companions
+
+- [x] Apple Watch app (watchOS 10+) over WatchConnectivity, with an unread-count complication
+- [x] Wear OS app (Wear OS 4+) over the Data Layer, with an unread-count tile and complication
+- [x] Panic from the wrist: off by default, confirmed on the watch, sent only while the phone is reachable, answered with whether the keys are gone
+- [x] Both watch apps tested in CI, built and signed by the release flow, and shipped inside the phone app's store listings
