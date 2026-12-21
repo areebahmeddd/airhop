@@ -73,6 +73,17 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
     }
   }
 
+  // Behind any state already handed to `queue`, so the answer JS pushed just
+  // before is with WatchConnectivity before iOS may suspend the app.
+  func endPanicRequestAfterPending(_ done: @escaping () -> Void) {
+    queue.async {
+      Task { @MainActor in
+        self.endPanicRequest()
+        done()
+      }
+    }
+  }
+
   @MainActor
   func endPanicRequest() {
     guard backgroundTask != .invalid else { return }
@@ -209,9 +220,6 @@ final class AirhopWatchModule: RCTEventEmitter {
     _ resolve: @escaping RCTPromiseResolveBlock,
     rejecter reject: @escaping RCTPromiseRejectBlock
   ) {
-    Task { @MainActor in
-      AirhopWatchSession.shared.endPanicRequest()
-      resolve(nil)
-    }
+    AirhopWatchSession.shared.endPanicRequestAfterPending { resolve(nil) }
   }
 }
