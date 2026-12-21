@@ -154,10 +154,8 @@ export interface PanicWipeResult {
   keysDestroyed: boolean;
 }
 
-// The wipe running now. A second caller joins it rather than starting another:
-// a watch's request can wake a headless Android task that wipes while the app
-// opens and resumes the same wipe from its marker, and two sequences
-// interleaving would each clear the marker while the other still runs.
+// A second caller joins the wipe in flight: two interleaved sequences would
+// each clear the marker while the other still runs.
 let running: Promise<PanicWipeResult> | null = null;
 
 export function panicWipe(): Promise<PanicWipeResult> {
@@ -167,8 +165,7 @@ export function panicWipe(): Promise<PanicWipeResult> {
   return running;
 }
 
-// The wipe in flight, for a caller that must wait for one it did not start
-// without ever starting one itself.
+// The wipe in flight, for a caller that must never start one.
 export function runningPanicWipe(): Promise<PanicWipeResult> | null {
   return running;
 }

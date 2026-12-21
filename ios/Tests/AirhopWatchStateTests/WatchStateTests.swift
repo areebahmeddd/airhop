@@ -2,11 +2,8 @@ import XCTest
 
 @testable import AirhopWatchState
 
-// The same cases as WatchStateTest.kt, so the two watches are held to one
-// reading of the phone's state.
+// The same cases as WatchStateTest.kt.
 final class WatchStateTests: XCTestCase {
-
-  // MARK: Parsing
 
   func testTheStateThePhoneSendsIsRead() {
     XCTAssertEqual(
@@ -42,13 +39,17 @@ final class WatchStateTests: XCTestCase {
     XCTAssertNil(WatchState(json: #"{"v":1,"unread":-1,"panic":true}"#))
   }
 
-  // MARK: The panic flow
-
-  func testAWaitEndsOnTheAnswerToItsOwnRequest() {
-    let state = WatchState(
-      unread: 0, panicAllowed: false, answer: PanicAnswer(id: "mine", outcome: .erased))
-
-    XCTAssertEqual(PanicStatus.waiting(id: "mine").after(state, request: nil), .finished(.erased))
+  func testAWaitEndsOnItsOwnAnswer() {
+    let cases: [(PanicOutcome, PanicResult)] = [
+      (.erased, .erased),
+      (.keysKept, .keysKept),
+      (.refused, .refused),
+    ]
+    for (outcome, result) in cases {
+      let state = WatchState(
+        unread: 0, panicAllowed: true, answer: PanicAnswer(id: "id", outcome: outcome))
+      XCTAssertEqual(PanicStatus.waiting(id: "id").after(state, request: nil), .finished(result))
+    }
   }
 
   func testAnEarlierRequestsAnswerDoesNotEndAWait() {
@@ -60,19 +61,6 @@ final class WatchStateTests: XCTestCase {
     XCTAssertEqual(
       waiting.after(WatchState(unread: 2, panicAllowed: true, answer: nil), request: nil), waiting)
     XCTAssertEqual(waiting.after(nil, request: nil), waiting)
-  }
-
-  func testEveryOutcomeMapsToItsResult() {
-    let cases: [(PanicOutcome, PanicResult)] = [
-      (.erased, .erased),
-      (.keysKept, .keysKept),
-      (.refused, .refused),
-    ]
-    for (outcome, result) in cases {
-      let state = WatchState(
-        unread: 0, panicAllowed: true, answer: PanicAnswer(id: "id", outcome: outcome))
-      XCTAssertEqual(PanicStatus.waiting(id: "id").after(state, request: nil), .finished(result))
-    }
   }
 
   func testOnlyAWaitOrAnUnconfirmedRequestIsEndedByAnAnswer() {
@@ -94,8 +82,6 @@ final class WatchStateTests: XCTestCase {
     XCTAssertEqual(unconfirmed.after(state, request: "other"), unconfirmed)
     XCTAssertEqual(unconfirmed.after(state, request: nil), unconfirmed)
   }
-
-  // MARK: The store
 
   func testTheStoreKeepsTheLastState() {
     let defaults = UserDefaults(suiteName: #function)!

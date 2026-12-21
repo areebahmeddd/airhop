@@ -40,7 +40,6 @@ class UnreadTileService : Material3TileService() {
                     if (state == null) {
                         text(getString(R.string.watch_open_phone).layoutString, maxLines = 3)
                     } else {
-                        // Latin digits in every language, as the phone app writes them.
                         text(
                             state.unread.toString().layoutString,
                             typography = Typography.DISPLAY_LARGE,

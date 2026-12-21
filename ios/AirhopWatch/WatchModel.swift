@@ -10,9 +10,7 @@ import WidgetKit
 // the watch cannot say either way.
 private let sendTimeout: Duration = .seconds(15)
 
-// The phone drops a request it has not taken within 90 s, so an answer much
-// later than that is not coming. One that still lands replaces "Could not
-// confirm" (PanicStatus.after).
+// The phone drops a request it has not taken within 90 s.
 private let answerTimeout: Duration = .seconds(90)
 
 // How long a background wake waits for WatchConnectivity to hand over what it

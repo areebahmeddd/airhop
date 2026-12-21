@@ -882,9 +882,7 @@ The app-switcher snapshot stays blank either way (iOS cover, Android recents).
 
 ### Panic wipe
 
-Triggered from the You tab. One tap opens a confirmation sheet; three quick taps skip it and wipe immediately. A paired watch can trigger it too, once allowed ([Smartwatch companions](#smartwatch-companions)).
-
-One wipe runs at a time: a second call while one is in flight joins it rather than starting another, since two sequences interleaving would each clear the marker while the other still runs.
+Triggered from the You tab. One tap opens a confirmation sheet; three quick taps skip it and wipe immediately. A paired watch can trigger it too, once allowed ([Smartwatch companions](#smartwatch-companions)). A second trigger while a wipe runs joins it.
 
 1. Issue the delete of every private key in the keychain
 2. Clear or delete every MMKV partition, including the encrypted wallet file, without waiting for the keychain, so a stalled Keystore cannot hold the messages on disk
@@ -903,17 +901,13 @@ Two things are out of its reach, and the confirmation sheet names the second. Wi
 
 ### Smartwatch companions
 
-The Apple Watch and Wear OS apps are remotes for the phone, not mesh nodes: neither OS lets a watch app run the background Bluetooth a node needs. A watch holds no keys and no history. Notifications, rings included, reach it through the OS's own mirroring, so reading and replying need nothing from Airhop.
+The Apple Watch and Wear OS apps are remotes for the phone, not mesh nodes: neither OS lets a watch app run the background Bluetooth a node needs. A watch holds no keys and no history. Notifications, rings included, reach it through the OS's own mirroring.
 
-The phone tells the watch three things in one small JSON state: the unread count the app icon badge shows (muted conversations left out), whether the watch may ask for a panic wipe, and how its last request ended. It travels as WatchConnectivity's application context on iOS, sent as a message too while the watch app is on screen, since a context lands when the system finds it convenient, and as one urgent Data Layer item on Android. Google may relay a Data Layer item through its servers when Bluetooth is down, a second reason the state carries nothing a message could be rebuilt from. Arrivals coalesce into at most one push a second, and an unchanged state is never sent again. The state carries a version, and a watch that cannot read it asks for the phone app rather than showing a count it does not trust.
+The phone sends one small JSON state: the unread count the app icon badge shows, whether the watch may ask for a panic wipe, and how its last request ended. It travels as WatchConnectivity's application context on iOS (also sent as a message while the watch app is on screen) and as an urgent Data Layer item on Android, which Google may relay through its servers, so it carries nothing a message could be rebuilt from. Pushes coalesce to one a second, and an unchanged state is not sent again. A watch that cannot read the state's version asks for the phone app instead of showing a count. The count also shows as a complication on both watches and as a tile on Wear OS.
 
-The watch shows the count in its app, as a complication (WidgetKit accessory families on watchOS, rectangular included for the Smart Stack, and a short-text complication on Wear OS) and as a Wear OS tile. Its digits are Latin in every language, like the phone's widget.
+Panic from the watch is off until turned on under Privacy & security, a switch hidden where no watch can connect (Android without Google Play services). The watch confirms, then sends one request with a random ID, only while the phone is reachable. Nothing is queued: the phone drops a request it has not taken within 90 s. It acknowledges at once and decides in TypeScript: refused while the setting is off, otherwise the You tab's wipe. The answer returns in the state, keyed to the ID, and says whether the keys are gone. A watch that hears none within 90 s says it could not confirm, until a late answer replaces that.
 
-Panic from the watch is off until turned on under Privacy & security on the phone, which offers the switch only where a watch could connect (not on Android without Google Play services). The watch asks for confirmation, then sends one request carrying a random ID, and only while the phone is reachable. A request is never queued: a watch out of range says so, and a request the phone has not taken within 90 s is dropped there. The phone acknowledges at once, then decides in TypeScript: refused while the setting is off, otherwise the same wipe the You tab runs. The answer comes back in the state, keyed to the request's ID. A watch that hears none within 90 s, or whose request may have arrived without being acknowledged, says it could not confirm rather than guess, and an answer that lands later still replaces that. `keysDestroyed` reaches the wrist too, so a watch never claims the keys are gone when the keychain refused.
-
-A request can wake a phone app that is not running. On Android it starts a headless JS task, which wipes with no screen. On iOS it relaunches the app in the background under a background task, and the request is answered once the app has mounted, by the screen's own wipe, so nothing boots under the identity being erased. A request that arrives while a wipe already runs joins it and reports how it ended, and one that finds a wipe a dead session left half done finishes it, whatever the setting, since both are a wipe the person already asked for. A launch whose identity read overlaps a wipe started outside the screen shows the wiping screen and boots after it.
-
-The watch apps ship inside the phone app's store listings: on Google Play as a Wear OS bundle under the same application ID and signing key, and on the App Store embedded in the iOS app.
+A request can wake a closed app. On Android it starts a headless JS task that wipes with no screen. On iOS it relaunches the app in the background, and the screen answers once mounted, so nothing boots under the identity being erased. A request during a wipe joins it, and one that finds a wipe a dead session left half done finishes it whatever the setting.
 
 ### Moving to a new phone
 

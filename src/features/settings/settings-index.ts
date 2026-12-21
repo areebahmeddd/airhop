@@ -105,7 +105,7 @@ export interface SettingsEntry {
   target: SettingsTarget;
   // Set only for a row one platform does not render.
   platform?: "android" | "ios";
-  // Set only for a row shown when the phone can do what it controls.
+  // Set only for a row hidden where the phone cannot do what it controls.
   available?: () => boolean;
 }
 

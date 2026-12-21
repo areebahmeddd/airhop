@@ -57,11 +57,11 @@ Add the file before tagging a final release. Without it, the release still build
 
 ## iOS Release
 
-`scripts/release.sh X.Y.Z` stamps the app, the widget extension and the watch app and its complication with `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` before it commits and tags, so the tag already carries both. Pushing the tag `vX.Y.Z` runs `ios-release` in `.github/workflows/release.yml` on a macOS runner:
+`scripts/release.sh X.Y.Z` stamps every target (the app, its widget, the watch app and its complication) with `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` before it commits and tags, so the tag already carries both. Pushing the tag `vX.Y.Z` runs `ios-release` in `.github/workflows/release.yml` on a macOS runner:
 
 1. Check every secret below is set, so a missing one fails with its name rather than deep inside fastlane.
-2. Decode the distribution certificate and the four App Store profiles, for the app, its widget extension, the watch app and the watch complication, from secrets.
-3. `fastlane ios beta`: import them into a temporary keychain, sign all four targets for `APPLE_TEAM_ID`, archive, upload to TestFlight. The watch app ships inside the iPhone app's IPA.
+2. Decode the distribution certificate and the four targets' App Store profiles from secrets.
+3. `fastlane ios beta`: import them into a temporary keychain, sign all four targets for `APPLE_TEAM_ID`, archive, upload to TestFlight.
 4. Attest the IPA and keep it as a workflow artifact for 90 days.
 5. `fastlane ios metadata`: create or update the App Store version, listing and screenshots. Skipped for a release candidate.
 
@@ -108,7 +108,7 @@ openssl pkcs12 -export -inkey distribution.key -in distribution.pem -out airhop-
 
 The export password becomes `IOS_CERTIFICATE_PASSWORD`.
 
-The app embeds a widget extension and a watch app, which embeds its own complication. The app and its widget share an App Group, which is where the app leaves the mesh snapshot the widget draws; the watch app and its complication use the same group on the watch, for the phone's last unread count. Each target needs its own App ID and profile:
+The app embeds a widget extension and a watch app, which embeds its own complication. Each app shares an App Group with its widget, where it leaves what the widget draws. Each target needs its own App ID and profile:
 
 1. Under Identifiers, App Groups, register `group.org.onemindlabs.airhop`.
 2. On the App ID `org.onemindlabs.airhop`, enable App Groups and select that group, beside the capabilities it already has.
@@ -125,7 +125,7 @@ base64 -w0 airhop-watch.mobileprovision
 base64 -w0 airhop-watch-widget.mobileprovision
 ```
 
-All five expire, and the portal shows the dates. Regenerate a profile whenever a capability is added to its App ID, since the profile pins the entitlement set. The group ID is also written in `ios/Airhop/Airhop.entitlements`, `ios/AirhopWidget/AirhopWidget.entitlements` and `MeshWidgetState.swift`, and for the watch in `ios/AirhopWatch/AirhopWatch.entitlements`, `ios/AirhopWatchWidget/AirhopWatchWidget.entitlements` and `WatchState.swift`. Those and the portal must agree, or a widget reads an empty store.
+All five expire, and the portal shows the dates. Regenerate a profile whenever a capability is added to its App ID, since the profile pins the entitlement set. The group ID is also written in each target's `.entitlements`, `MeshWidgetState.swift` and `WatchState.swift`. Those and the portal must agree, or a widget reads an empty store.
 
 ## Adding a Language
 

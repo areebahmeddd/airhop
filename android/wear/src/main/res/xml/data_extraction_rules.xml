@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Nothing leaves the watch through Android's backup or transfer. The app
-     writes nothing of its own, so this only keeps a later file from slipping
-     into one; the phone app's rules say the same for the same reason. -->
+<!-- Nothing leaves the watch through backup or device transfer, so a file
+     added later cannot slip into one. -->
 <data-extraction-rules>
   <cloud-backup>
     <exclude domain="root" path="." />

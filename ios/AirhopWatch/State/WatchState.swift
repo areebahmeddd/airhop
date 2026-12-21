@@ -1,12 +1,9 @@
 // The state the phone sends (src/services/watch-link.ts), the panic flow it
 // drives, and where the watch keeps the last one for its complication.
 //
-// Compiled into the watch app, the watch widget extension and the test
-// package. The same rules as WatchState.kt on Wear OS, so the two watches read
-// a state alike.
-//
-// Its own folder because Package.swift builds it, and SwiftPM reads every
-// *.lproj under a target path as a resource.
+// Shared by the watch app, its widget and the test package, with the same
+// rules as WatchState.kt. Its own folder because SwiftPM reads every *.lproj
+// under a target path as a resource.
 import Foundation
 
 // Must match WatchConst in AirhopWatchModule.swift on the phone.
@@ -102,10 +99,9 @@ enum PanicStatus: Equatable {
   case waiting(id: String)
   case finished(PanicResult)
 
-  // A wait ends only on the answer to its own request: the state keeps the
-  // last answer, so one to an earlier request may still be riding on it. The
-  // answer to `request` also replaces "Could not confirm" when it arrives late,
-  // after a wrist down or a slow phone outlasted the watch's patience.
+  // A wait ends only on its own request's answer: the state keeps the last
+  // one, which may answer an earlier request. A late answer to `request` also
+  // replaces "Could not confirm".
   func after(_ state: WatchState?, request: String?) -> PanicStatus {
     let id: String?
     switch self {

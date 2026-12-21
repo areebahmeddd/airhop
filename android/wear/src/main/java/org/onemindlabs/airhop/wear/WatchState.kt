@@ -70,10 +70,9 @@ sealed interface PanicStatus {
     data class Finished(val result: PanicResult) : PanicStatus
 }
 
-// A wait ends only on the answer to its own request: the state keeps the last
-// answer, so one to an earlier request may still be riding on it. The answer to
-// `request` also replaces "Could not confirm" when it arrives late, after a slow
-// phone outlasted the watch's patience.
+// A wait ends only on its own request's answer: the state keeps the last one,
+// which may answer an earlier request. A late answer to `request` also replaces
+// "Could not confirm".
 fun PanicStatus.after(state: WatchState?, request: String?): PanicStatus {
     val id =
         when (this) {

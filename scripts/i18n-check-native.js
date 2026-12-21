@@ -524,8 +524,7 @@ for (const code of codes) {
 // ---- Watch apps ----
 
 // Wear OS holds the source copy, `watch_` throughout; `app_name` is a proper
-// noun. The Apple Watch app and its complication share one set of tables
-// written from it, the way the iOS widget's are written from the phone's.
+// noun. The Apple Watch app and its complication share the tables written from it.
 const WATCH = path.join(ROOT, "ios", "AirhopWatch");
 const wearBase = readResources(path.join(WEAR_RES, "values", "strings.xml"));
 const watchKeys = Object.keys(wearBase).filter((k) => k.startsWith("watch_"));

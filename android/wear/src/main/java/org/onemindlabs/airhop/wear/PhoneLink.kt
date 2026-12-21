@@ -26,9 +26,8 @@ internal object PhoneLink {
     // node, the one phone included.
     val stateFilterUri: Uri = stateUri.buildUpon().authority("*").build()
 
-    // The newest state the Data Layer holds on this watch. It keeps the last
-    // DataItem through a restart and while the phone is away, so this answers
-    // without the phone in reach.
+    // The last state the Data Layer holds, kept through a restart and while the
+    // phone is away.
     suspend fun readState(context: Context): WatchState? =
         try {
             val items = Wearable.getDataClient(context).getDataItems(stateUri).await()

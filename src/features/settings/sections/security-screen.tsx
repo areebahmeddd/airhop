@@ -169,8 +169,7 @@ export default function SecurityScreen({ onBack }: Props): React.JSX.Element {
           </View>
         </View>
 
-        {/* Shown wherever a watch could connect, paired or not: the switch
-            does nothing until a watch asks. */}
+        {/* Paired or not: the switch does nothing until a watch asks. */}
         {watchLinkAvailable() && (
           <View style={styles.section}>
             <UpperText style={styles.sectionTitle}>

@@ -1,9 +1,6 @@
-// AirhopWatchModule: the phone's end of the Wear OS Data Layer.
-//
-// Carries the state string src/services/watch-link.ts builds down to the watch
-// and holds the panic request AirhopWatchListenerService received until JS
-// takes it. Reads neither: the payload is opaque here, and whether a request is
-// honored is decided in TypeScript.
+// AirhopWatchModule: the phone's end of the Wear OS Data Layer. Carries the
+// state down and holds a watch's panic request until JS takes it, reading
+// neither.
 package org.onemindlabs.airhop.watch
 
 import android.os.SystemClock
@@ -24,8 +21,6 @@ class AirhopWatchModule(private val reactContext: ReactApplicationContext) :
 
     override fun getName(): String = "AirhopWatch"
 
-    // Nothing is logged on failure: with no Wear OS app on the phone every push
-    // fails the same way, and JS already retries on the next one.
     @ReactMethod
     fun setState(json: String, promise: Promise) {
         val availability = GoogleApiAvailability.getInstance()
@@ -37,8 +32,7 @@ class AirhopWatchModule(private val reactContext: ReactApplicationContext) :
             PutDataMapRequest.create(WatchLink.STATE_PATH)
                 .apply { dataMap.putString(WatchLink.STATE_KEY, json) }
                 .asPutDataRequest()
-                // Urgent: a count or a panic answer that waits for the next
-                // batched sync is stale by the time it lands.
+                // A batched sync could hold a panic answer for minutes.
                 .setUrgent()
         Wearable.getDataClient(reactContext)
             .putDataItem(request)
@@ -57,37 +51,28 @@ class AirhopWatchModule(private val reactContext: ReactApplicationContext) :
         promise.resolve(null)
     }
 
-    // ---- Required NativeEventEmitter contract ----
+    // Required by NativeEventEmitter. Android emits nothing: a request runs the
+    // Airhop.WatchPanic headless task.
+    @ReactMethod fun addListener(@Suppress("UNUSED_PARAMETER") eventName: String) {}
 
-    @ReactMethod
-    fun addListener(@Suppress("UNUSED_PARAMETER") eventName: String) {
-        // Android emits nothing: a request runs the Airhop.WatchPanic headless task.
-    }
-
-    @ReactMethod
-    fun removeListeners(@Suppress("UNUSED_PARAMETER") count: Double) {
-        // Android emits nothing: a request runs the Airhop.WatchPanic headless task.
-    }
+    @ReactMethod fun removeListeners(@Suppress("UNUSED_PARAMETER") count: Double) {}
 
     companion object {
-        // Process-wide, since the listener service receives the request with no
-        // module, and often no JS runtime, in existence yet. One slot: a second
-        // request before the first is answered replaces it, and the first
-        // watch's wait times out into "Could not confirm".
+        // Process-wide: the listener service receives a request before any module
+        // or JS runtime exists. One slot, so a second request replaces the first.
         private val pendingRequest = AtomicReference<PendingRequest?>(null)
 
         internal fun offerPanicRequest(id: String) {
             pendingRequest.set(PendingRequest(id, SystemClock.elapsedRealtime()))
         }
 
-        // Withdraws a request no task will answer, so a later launch does not
-        // act on one the watch has already reported as undelivered.
+        // For a request no task will answer, which the watch already reported
+        // undelivered.
         internal fun withdrawPanicRequest(id: String) {
             pendingRequest.updateAndGet { if (it?.id == id) null else it }
         }
 
-        // A request is never queued: one JS did not take in time is dropped,
-        // so a stalled start cannot wipe the phone long after the watch gave up.
+        // A request is never queued: one JS has not taken in time is dropped.
         private fun takeFreshRequest(): String? {
             val request = pendingRequest.getAndSet(null) ?: return null
             val age = SystemClock.elapsedRealtime() - request.receivedAt

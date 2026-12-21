@@ -26,9 +26,7 @@ import kotlinx.coroutines.withTimeout
 // the watch cannot say either way.
 private const val SEND_TIMEOUT_MS = 15_000L
 
-// The phone drops a request it has not taken within 90 s, so an answer much
-// later than that is not coming. One that still lands replaces "Could not
-// confirm" (PanicStatus.after).
+// The phone drops a request it has not taken within 90 s.
 private const val ANSWER_TIMEOUT_MS = 90_000L
 
 class WatchModel(app: Application) :

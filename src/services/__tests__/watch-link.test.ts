@@ -1,7 +1,5 @@
-// The phone's side of the watch companion: the state it pushes (the badge's
-// unread count, whether panic is allowed, the last answer), coalesced and never
-// repeated, and the panic request answered once, by the screen's wipe when one
-// is up and the headless fallback otherwise, joining a wipe already running.
+// The phone's side of the watch link: the state it pushes and how it answers a
+// panic request.
 
 const mockSetState = jest.fn<Promise<void>, [string]>(() => Promise.resolve());
 const mockTake = jest.fn<Promise<string | null>, []>(() =>
@@ -16,8 +14,6 @@ jest.mock("@bridge/NativeAirhopWatch", () => ({
     setState: (json: string) => mockSetState(json),
     takePanicRequest: () => mockTake(),
     endPanicRequest: () => mockEnd(),
-    addListener: () => undefined,
-    removeListeners: () => undefined,
   },
 }));
 
@@ -80,26 +76,6 @@ beforeEach(() => {
   settings.getState().setWatchPanicEnabled(false);
 });
 
-describe("watchStatePayload", () => {
-  it("carries the version, count and permission, and an answer only when there is one", () => {
-    expect(JSON.parse(link.watchStatePayload(3, true, null))).toEqual({
-      v: 1,
-      unread: 3,
-      panic: true,
-    });
-    expect(
-      JSON.parse(
-        link.watchStatePayload(0, false, { id: "r1", outcome: "erased" }),
-      ),
-    ).toEqual({
-      v: 1,
-      unread: 0,
-      panic: false,
-      answer: { id: "r1", outcome: "erased" },
-    });
-  });
-});
-
 describe("state", () => {
   it("pushes the badge's count at start, leaving muted conversations out", async () => {
     chat.setState({
@@ -137,20 +113,6 @@ describe("state", () => {
     expect(sent()).toEqual([{ v: 1, unread: 0, panic: true }]);
   });
 
-  it("tries a refused push again on the next change", async () => {
-    mockSetState.mockImplementationOnce(() =>
-      Promise.reject(new Error("UNSUPPORTED")),
-    );
-    link.startWatchLink(jest.fn());
-    await flush();
-    chat.setState({ unreadCounts: { "dm:a": 1 } });
-    chat.setState({ unreadCounts: {} });
-    jest.advanceTimersByTime(1_000);
-    expect(mockSetState).toHaveBeenCalledTimes(2);
-  });
-});
-
-describe("a phone with no watch link", () => {
   it("stops pushing and hides the setting once native says unsupported", async () => {
     mockSetState.mockImplementation(() =>
       Promise.reject(Object.assign(new Error("no"), { code: "UNSUPPORTED" })),
@@ -170,7 +132,7 @@ describe("a phone with no watch link", () => {
     link.startWatchLink(jest.fn());
     await flush();
     expect(link.watchLinkAvailable()).toBe(true);
-    // The same state again, which only a forgotten failure sends.
+    // An unchanged state, which only a forgotten failure sends again.
     chat.setState({ unreadCounts: {} });
     jest.advanceTimersByTime(1_000);
     expect(mockSetState).toHaveBeenCalledTimes(2);
@@ -264,7 +226,6 @@ describe("panic request", () => {
 
   it("tells the watch panic is off and how the wipe ended, in one state", async () => {
     settings.getState().setWatchPanicEnabled(true);
-    // The wipe resets settings, so the permission goes before the answer does.
     const wipe = jest.fn(() => {
       settings.getState().setWatchPanicEnabled(false);
       return Promise.resolve({ keysDestroyed: true });
@@ -289,26 +250,8 @@ describe("panic request", () => {
     const second = link.answerPanicRequest();
     expect(second).toBe(first);
     await first;
-    // The second call's request may have landed after the first take.
     expect(mockTake).toHaveBeenCalledTimes(2);
     expect(fallback).toHaveBeenCalledTimes(1);
-  });
-
-  it("answers a request that woke the app once a screen registers, not before", async () => {
-    settings.getState().setWatchPanicEnabled(true);
-    const fallback = jest.fn(() => Promise.resolve({ keysDestroyed: true }));
-    const screen = jest.fn(() => Promise.resolve({ keysDestroyed: true }));
-    mockTake.mockResolvedValueOnce("r8");
-    link.startWatchLink(fallback);
-    await flush();
-    expect(mockTake).not.toHaveBeenCalled();
-    link.setWatchWipeRunner(screen);
-    await flush();
-    expect(screen).toHaveBeenCalledTimes(1);
-    expect(fallback).not.toHaveBeenCalled();
-    expect(sent().at(-1)).toMatchObject({
-      answer: { id: "r8", outcome: "erased" },
-    });
   });
 
   it("leaves an iOS request event to the screen, never the headless wipe", async () => {

@@ -169,5 +169,4 @@ What exists, grouped by the milestone that opened each area; later work in an ar
 
 - [x] Apple Watch app (watchOS 10+) over WatchConnectivity, with an unread-count complication
 - [x] Wear OS app (Wear OS 4+) over the Data Layer, with an unread-count tile and complication
-- [x] Panic from the wrist: off by default, confirmed on the watch, sent only while the phone is reachable, answered with whether the keys are gone
-- [x] Both watch apps tested in CI, and built and signed by the release flow inside the phone app's bundles
+- [x] Panic wipe from the watch, off by default and never queued

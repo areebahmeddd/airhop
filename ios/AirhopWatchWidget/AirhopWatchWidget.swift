@@ -1,9 +1,8 @@
 // The watch's complication: the phone's unread count on the watch face and in
 // the Smart Stack, opening the app on a tap.
 //
-// It reads nothing from the phone itself. The watch app writes each state it
-// receives into the App Group and asks WidgetKit to reload, so this and the
-// app cannot disagree.
+// It reads only what the watch app writes to the App Group, so the two cannot
+// disagree.
 import SwiftUI
 import WidgetKit
 
@@ -61,9 +60,8 @@ struct UnreadView: View {
 
   @ViewBuilder
   private var content: some View {
-    // Latin digits in every language, as the phone app writes them. Before the
-    // phone has sent anything there is no count, rather than a zero that would
-    // read as none unread.
+    // Before the phone has sent anything there is no count, rather than a zero
+    // that would read as none unread.
     let count = entry.unread.map { String($0) }
     switch family {
     case .accessoryInline:

@@ -1,14 +1,9 @@
-// The phone's end of WatchConnectivity, for Airhop on Apple Watch.
+// The phone's end of WatchConnectivity, for Airhop on Apple Watch. Carries the
+// state watch-link.ts builds to the watch and holds the watch's panic request
+// until JS takes it, reading neither. Mirrors AirhopWatchModule.kt.
 //
-// Carries the state string src/services/watch-link.ts builds down to the watch
-// and holds the panic request the watch sent until JS takes it. Reads neither:
-// the payload is opaque here, and whether a request is honored is decided in
-// TypeScript. Mirrors AirhopWatchModule.kt, which does the same over the Wear
-// OS Data Layer.
-//
-// The session lives in AirhopWatchSession, activated from the app delegate at
-// launch: iOS relaunches the app in the background for a watch message and
-// delivers it to whichever delegate is set by then, which is before JS exists.
+// The session lives in AirhopWatchSession, which the app delegate activates at
+// launch, before JS exists.
 
 import Foundation
 import React

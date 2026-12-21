@@ -1,12 +1,8 @@
-// Gets the JS runtime up for a watch's panic request and hands off to the
-// "Airhop.WatchPanic" headless task (src/services/watch-link.ts), which
-// decides whether to wipe and sends the answer back.
+// Runs the "Airhop.WatchPanic" headless task for a watch's panic request.
 //
-// A plain started service, not a foreground one. Play services is bound to
-// AirhopWatchListenerService while it calls this, which counts the app as in
-// the foreground, so the start is allowed without a notification; the Data
-// Layer is not among Android 12's exemptions for starting a foreground service
-// from the background, so promoting would fail exactly when it matters.
+// A plain started service: Play services' binding to the listener counts the
+// app as foreground, so the start is allowed, while a foreground service start
+// from the background would be refused (the Data Layer is not an exemption).
 package org.onemindlabs.airhop.watch
 
 import android.content.Context
@@ -21,19 +17,16 @@ private const val TAG = "AirhopWatchTaskService"
 // Must match TASK_KEY in src/services/watch-link.ts.
 private const val TASK_KEY = "Airhop.WatchPanic"
 
-// Counted from when JS is up and the task starts, so it covers the wipe; a task
-// still running at this point has stalled.
+// Counted from when JS is up; a wipe still running by then has stalled.
 private const val TASK_TIMEOUT_MS = 60_000L
 
 class AirhopWatchTaskService : HeadlessJsTaskService() {
 
-    // isAllowedInForeground: the request may land while the app is on screen,
-    // and is answered there through the same task.
+    // Allowed in the foreground: a request may land with the app on screen.
     override fun getTaskConfig(intent: Intent?): HeadlessJsTaskConfig =
         HeadlessJsTaskConfig(TASK_KEY, Arguments.createMap(), TASK_TIMEOUT_MS, true)
 
-    // A start Android redelivers after the process died: the request lived in
-    // that process and died with it, so this boots no JS for nothing.
+    // A redelivered start follows a process death, which took the request with it.
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (flags and START_FLAG_REDELIVERY != 0) {
             stopSelf(startId)
@@ -43,13 +36,12 @@ class AirhopWatchTaskService : HeadlessJsTaskService() {
     }
 
     companion object {
-        // False when Android refuses the start, so the watch is told to open
-        // the app rather than wait for an answer that cannot come.
+        // False when Android refuses the start, so the watch asks for the app.
         fun start(context: Context): Boolean =
             try {
                 context.startService(Intent(context, AirhopWatchTaskService::class.java))
-                // After the start, not before: a refused start never reaches
-                // onDestroy, the only place this lock is released.
+                // After the start: only onDestroy releases it, which a refused
+                // start never reaches.
                 HeadlessJsTaskService.acquireWakeLockNow(context)
                 true
             } catch (e: IllegalStateException) {

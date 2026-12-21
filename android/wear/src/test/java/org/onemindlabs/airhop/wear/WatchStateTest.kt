@@ -7,8 +7,6 @@ import org.junit.Test
 
 class WatchStateTest {
 
-    // ---- Parsing ----
-
     @Test
     fun theStateThePhoneSendsIsRead() {
         assertEquals(
@@ -52,16 +50,17 @@ class WatchStateTest {
         assertNull(WatchState.parse("""{"v":1,"unread":-1,"panic":true}"""))
     }
 
-    // ---- The panic flow ----
-
     @Test
-    fun aWaitEndsOnTheAnswerToItsOwnRequest() {
-        val state = WatchState(0, false, PanicAnswer("mine", PanicOutcome.ERASED))
-
-        assertEquals(
-            PanicStatus.Finished(PanicResult.ERASED),
-            PanicStatus.Waiting("mine").after(state, null),
-        )
+    fun aWaitEndsOnItsOwnAnswer() {
+        for ((outcome, result) in
+            listOf(
+                PanicOutcome.ERASED to PanicResult.ERASED,
+                PanicOutcome.KEYS_KEPT to PanicResult.KEYS_KEPT,
+                PanicOutcome.REFUSED to PanicResult.REFUSED,
+            )) {
+            val state = WatchState(0, true, PanicAnswer("id", outcome))
+            assertEquals(PanicStatus.Finished(result), PanicStatus.Waiting("id").after(state, null))
+        }
     }
 
     @Test
@@ -72,19 +71,6 @@ class WatchStateTest {
         assertSame(waiting, waiting.after(state, null))
         assertSame(waiting, waiting.after(WatchState(2, true, null), null))
         assertSame(waiting, waiting.after(null, null))
-    }
-
-    @Test
-    fun everyOutcomeMapsToItsResult() {
-        for ((outcome, result) in
-            listOf(
-                PanicOutcome.ERASED to PanicResult.ERASED,
-                PanicOutcome.KEYS_KEPT to PanicResult.KEYS_KEPT,
-                PanicOutcome.REFUSED to PanicResult.REFUSED,
-            )) {
-            val state = WatchState(0, true, PanicAnswer("id", outcome))
-            assertEquals(PanicStatus.Finished(result), PanicStatus.Waiting("id").after(state, null))
-        }
     }
 
     @Test

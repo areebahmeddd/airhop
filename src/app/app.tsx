@@ -191,11 +191,9 @@ type MainTab = "chats" | "mesh" | "wallet" | "profile";
 registerBootStartTask();
 registerKeepAliveTask();
 
-// A watch's panic request can wake Android into a headless task with nothing
-// mounted, so this wipe runs with no screen. The mesh goes first, as on the You
-// tab, so nothing it receives is written back into the stores being cleared.
-// AppContent swaps in its own wipe while it is up, so the wiping screen covers
-// the rest.
+// A watch's request can wake Android into a headless task with no screen, so
+// this wipe runs there. The mesh goes first, as on the You tab, so nothing it
+// receives is written back into the stores being cleared.
 startWatchLink(async () => {
   destroyMeshService();
   const result = await panicWipe();
@@ -429,9 +427,8 @@ function AppContent(): React.JSX.Element {
       void readLaunchIdentity().then((found) => {
         if (generation !== bootGeneration.current) return;
         setCheckingKeys(false);
-        // A wipe began while the identity was read, from outside this screen
-        // (a watch's headless task on Android): what was read is being
-        // destroyed, so the wiping screen covers it and the boot comes after.
+        // A wipe began outside this screen while the identity was read (a
+        // watch's headless task): boot after it, not on what it destroys.
         if (!isCurrentWipeGeneration(wipeGeneration)) {
           setWipeInProgress(true);
           void (runningPanicWipe() ?? Promise.resolve())
@@ -529,9 +526,8 @@ function AppContent(): React.JSX.Element {
 
     const eraseAndBoot = (): Promise<PanicWipeResult> =>
       (async () => {
-        // Torn down first, as the in-session wipe does. The mesh may be up
-        // (a watch's wipe, or a process that outlived the Activity), and a
-        // live one keeps writing into the stores being cleared.
+        // Torn down first, as the in-session wipe does: a live mesh keeps
+        // writing into the stores being cleared.
         destroyMeshService();
         // A read that started before the wipe must not boot what it found.
         bootGeneration.current += 1;
@@ -571,18 +567,12 @@ function AppContent(): React.JSX.Element {
     startBoot();
   }, []);
 
-  // A wipe a watch asked for lands where the KeysUnreadable "Start over" does:
-  // the wiping screen first, then onboarding. Unmounted, the watch link falls
-  // back to the wipe registered at module load. Registering also answers a
-  // request that woke the app, so an iOS relaunch is answered here, by this
-  // wipe. Declared after the mount effect, so eraseAndBootRef is set by the
-  // time this runs and the boot it started is superseded.
+  // A watch's wipe lands where "Start over" does: the wiping screen, then
+  // onboarding. After the mount effect, so eraseAndBootRef is set.
   useEffect(() => {
     const eraseAndBoot = eraseAndBootRef.current;
     if (eraseAndBoot === null) return;
     setWatchWipeRunner(() => {
-      // Whatever screen was up is about an identity that is going, the
-      // transfer question and the unreadable-keys screen included.
       setTransferRecovery(null);
       setKeysUnreadable(false);
       resetShellToFirstRun();

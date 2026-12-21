@@ -1,33 +1,27 @@
-// The Data Layer contract between this phone and Airhop on a Wear OS watch.
-// The watch app is its own module with nothing shared at build time, so
-// android/wear holds a copy of this file: a change here is a change there.
+// The Data Layer contract with Airhop on Wear OS. android/wear holds a copy, with
+// nothing shared at build time: a change here is a change there.
 package org.onemindlabs.airhop.watch
 
 internal object WatchLink {
-    // One urgent DataItem the phone overwrites. The Data Layer keeps only the
-    // newest, and syncs it to the watch whenever the two next meet.
+    // One DataItem the phone overwrites; the watch gets the newest when in reach.
     const val STATE_PATH = "/airhop/state"
     const val STATE_KEY = "json"
 
-    // An RPC (MessageClient.sendRequest) the phone acknowledges at once, before
-    // it acts, so the watch can tell a phone that has the request from one that
-    // never got it. The answer itself comes back in the state.
+    // A request the phone acknowledges before it acts; the answer comes back in
+    // the state.
     const val PANIC_PATH = "/airhop/panic"
 
-    // The acknowledgment: the request reached a JS runtime that will answer it,
-    // or it could not, so the watch asks for the app to be opened instead.
+    // Whether a JS task will answer, or the watch should ask for the app.
     val ACK_DELIVERED = byteArrayOf(1)
     val ACK_NOT_DELIVERED = byteArrayOf(0)
 
-    // How long a delivered request waits for JS to take it. Past the watch's
-    // own wait, so a slow cold start still answers, and short enough that the
-    // wipe never lands as a surprise long after.
+    // How long a request waits for JS: enough for a cold start, too short for a
+    // wipe to land as a surprise.
     const val REQUEST_TTL_MS = 90_000L
 
     private val REQUEST_ID = Regex("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 
-    // A request carries only its ID, a random UUID the watch matches the
-    // answer against. Anything else is not from Airhop's watch app.
+    // A request is only its ID, a lowercase UUID; anything else is rejected.
     fun requestId(bytes: ByteArray): String? {
         if (bytes.size != 36) return null
         val id = bytes.toString(Charsets.US_ASCII)
