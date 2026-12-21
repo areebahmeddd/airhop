@@ -2,6 +2,15 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v1.0.12 · Albatross (2026-12-21)
+
+### What's New
+
+- fixes: app, wallet and docs by @areebahmeddd in #113
+- chore: upstream sync by @areebahmeddd in #105
+
+**Full changelog:** [v1.0.11..v1.0.12](https://github.com/areebahmeddd/airhop/compare/v1.0.11..v1.0.12)
+
 ## v1.0.11 · Albatross (2026-11-21)
 
 ### What's New

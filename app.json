@@ -2,10 +2,10 @@
   "expo": {
     "name": "Airhop",
     "slug": "airhop",
-    "version": "1.0.11",
+    "version": "1.0.12",
     "extra": {
-      "versionCode": 1001199,
-      "releaseDate": "2026-11-21"
+      "versionCode": 1001299,
+      "releaseDate": "2026-12-21"
     }
   }
 }
