@@ -90,6 +90,9 @@ interface SettingsState {
   // See services/app-lock.
   appLockEnabled: boolean;
   appLockDelaySeconds: AppLockDelaySeconds;
+  // Whether a paired watch may ask this phone to panic wipe. Off by default:
+  // anyone holding an unlocked watch could otherwise erase the phone.
+  watchPanicEnabled: boolean;
   // Whether the mesh keeps running after the app is closed.
   backgroundMeshEnabled: boolean;
   // Android only: start the mesh automatically after boot.
@@ -150,6 +153,7 @@ interface SettingsState {
   setRingAlertsEnabled: (enabled: boolean) => void;
   setAppLockEnabled: (enabled: boolean) => void;
   setAppLockDelaySeconds: (seconds: AppLockDelaySeconds) => void;
+  setWatchPanicEnabled: (enabled: boolean) => void;
   setBackgroundMeshEnabled: (enabled: boolean) => void;
   setAutoStartOnBoot: (enabled: boolean) => void;
   setLanTransportEnabled: (enabled: boolean) => void;
@@ -194,6 +198,7 @@ const DEFAULTS = {
   ringAlertsEnabled: true,
   appLockEnabled: false,
   appLockDelaySeconds: 0 as AppLockDelaySeconds,
+  watchPanicEnabled: false,
   backgroundMeshEnabled: true,
   autoStartOnBoot: false,
   lanTransportEnabled: false,
@@ -218,9 +223,11 @@ const DEFAULTS = {
 // transfer: native state, what this OS has been asked, and how this phone may
 // spend its battery. Background running is among them because iOS has no row
 // for it, so an Android phone's "off" carried to an iPhone could never be
-// turned back on.
+// turned back on. The watch is paired to this phone, so its panic permission
+// stays too.
 export const DEVICE_SETTINGS = [
   "frameLanguage",
+  "watchPanicEnabled",
   "backgroundMeshEnabled",
   "autoStartOnBoot",
   "torStartPending",
@@ -277,6 +284,9 @@ export const useSettingsStore = create<SettingsState>()(
       },
       setAppLockDelaySeconds(seconds) {
         set({ appLockDelaySeconds: seconds });
+      },
+      setWatchPanicEnabled(enabled) {
+        set({ watchPanicEnabled: enabled });
       },
       setBackgroundMeshEnabled(enabled) {
         set({ backgroundMeshEnabled: enabled });

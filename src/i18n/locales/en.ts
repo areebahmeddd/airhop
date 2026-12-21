@@ -1986,6 +1986,7 @@ export const strings = {
   "settings.group.always_on": "Always on",
   "settings.group.lock": "App lock",
   "settings.group.notifications": "Notifications",
+  "settings.group.watch": "Watch",
   "settings.group.blocked": "Blocked",
   "settings.group.internet": "Internet",
   "settings.group.local": "Local",
@@ -2487,6 +2488,9 @@ export const strings = {
   "settings.qr.note":
     "This contains your public keys, which allow others to message you from anywhere. Share it only with people you trust. It won’t change unless you wipe your identity.",
   "settings.qr.code_label": "Contact code",
+  "settings.security.watch_panic": "Panic wipe from watch",
+  "settings.security.watch_panic_desc":
+    "Lets Airhop on your paired watch wipe this phone. Anyone wearing your unlocked watch could use it.",
   "settings.qr.copy_code": "Copy contact code",
   "settings.qr.share": "Share QR code",
   "settings.qr.share_short": "Share QR",

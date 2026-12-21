@@ -1959,6 +1959,7 @@ export const strings: Strings = {
   "settings.group.always_on": "ہمیشہ چالو",
   "settings.group.lock": "ایپ لاک",
   "settings.group.notifications": "اطلاعات",
+  "settings.group.watch": "گھڑی",
   "settings.group.blocked": "مسدود",
   "settings.group.internet": "انٹرنیٹ",
   "settings.group.local": "مقامی",
@@ -2466,6 +2467,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "اس میں آپ کی عوامی کلیدیں ہیں، جن سے دوسرے آپ کو کہیں سے بھی پیغام بھیج سکتے ہیں۔ اسے صرف ان لوگوں سے شیئر کریں جن پر آپ بھروسا کرتے ہیں۔ جب تک آپ اپنی شناخت نہ مٹائیں یہ نہیں بدلے گا۔",
   "settings.qr.code_label": "رابطہ کوڈ",
+  "settings.security.watch_panic": "گھڑی سے ہنگامی صفائی",
+  "settings.security.watch_panic_desc":
+    "آپ کی جوڑی گئی گھڑی پر Airhop کو یہ فون صاف کرنے دیتا ہے۔ آپ کی ان لاک گھڑی پہنا ہوا کوئی بھی شخص اسے استعمال کر سکتا ہے۔",
   "settings.qr.copy_code": "رابطہ کوڈ کاپی کریں",
   "settings.qr.share": "QR کوڈ شیئر کریں",
   "settings.qr.share_short": "QR شیئر کریں",

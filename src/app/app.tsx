@@ -73,7 +73,7 @@ import {
   setNotificationsActiveChannel,
   setTabNavigator,
 } from "@services/notification-service";
-import { panicWipe } from "@services/panic-wipe";
+import { panicWipe, type PanicWipeResult } from "@services/panic-wipe";
 import { applyPresence } from "@services/presence-service";
 import {
   notifyTorAppForeground,
@@ -81,6 +81,7 @@ import {
 } from "@services/tor-routing";
 import { discardStaleVideoWork } from "@services/video-prepare";
 import { reconcileIfDue } from "@services/wallet-service";
+import { setWatchWipeRunner, startWatchLink } from "@services/watch-link";
 import { isPanicWipePending } from "@services/wipe-marker";
 import { useActivityStore } from "@store/activity-store";
 import { selectLockOpen, useAppLockStore } from "@store/app-lock-store";
@@ -181,6 +182,21 @@ type MainTab = "chats" | "mesh" | "wallet" | "profile";
 // run at module load rather than wait for it.
 registerBootStartTask();
 registerKeepAliveTask();
+
+// A watch's panic request can wake the app with nothing mounted (a headless
+// Android task, an iOS wake before the first frame), so this wipe runs with no
+// screen. The mesh goes first, as on the You tab, so nothing it receives is
+// written back into the stores being cleared. AppContent swaps in its own wipe
+// while it is up, so the wiping screen covers the rest.
+startWatchLink(async () => {
+  destroyMeshService();
+  const result = await panicWipe();
+  // After panicWipe, whose own store reset would otherwise clear it.
+  if (!result.keysDestroyed) {
+    useMeshStateStore.getState().setWipeIncomplete(true);
+  }
+  return result;
+});
 
 // "Stop mesh" on the Android background notification. The native service
 // hands it here rather than tearing things down itself, so stopping from the
@@ -299,7 +315,7 @@ function AppContent(): React.JSX.Element {
   // Only the latest identity read may act: a retry supersedes one still in
   // flight, and a wipe supersedes both.
   const bootGeneration = useRef(0);
-  const eraseAndBootRef = useRef<(() => void) | null>(null);
+  const eraseAndBootRef = useRef<(() => Promise<PanicWipeResult>) | null>(null);
   const [onboardingStep, setOnboardingStep] = useState<OnboardingStep | null>(
     null,
   );
@@ -489,8 +505,8 @@ function AppContent(): React.JSX.Element {
       });
     };
 
-    const eraseAndBoot = (): void => {
-      void (async () => {
+    const eraseAndBoot = (): Promise<PanicWipeResult> =>
+      (async () => {
         // Torn down first, as the in-session wipe does. `startBoot` has not
         // run, but the process can outlive the Activity and still hold a mesh,
         // and a live one keeps writing into the stores being cleared.
@@ -512,8 +528,8 @@ function AppContent(): React.JSX.Element {
         }
         setWipeInProgress(false);
         startBoot(true);
+        return { keysDestroyed };
       })();
-    };
     startBootRef.current = startBoot;
     eraseAndBootRef.current = eraseAndBoot;
 
@@ -523,7 +539,7 @@ function AppContent(): React.JSX.Element {
     // an identity this launch is about to destroy, and the mesh must not
     // advertise one.
     if (resumingWipe.current) {
-      eraseAndBoot();
+      void eraseAndBoot();
       return;
     }
     // The recovery screen resumes the launch once answered.
@@ -531,6 +547,19 @@ function AppContent(): React.JSX.Element {
     // A send that died mid-stream moved nothing.
     if (readMoveMarker() === "sending") clearMoveMarker();
     startBoot();
+  }, []);
+
+  // A wipe a watch asked for lands where the KeysUnreadable "Start over" does:
+  // the wiping screen first, then onboarding. Unmounted, the watch link falls
+  // back to the wipe registered at module load. Declared after the mount
+  // effect, so eraseAndBootRef is set by the time this runs.
+  useEffect(() => {
+    setWatchWipeRunner(() => {
+      resetShellToFirstRun();
+      setWipeInProgress(true);
+      return eraseAndBootRef.current?.() ?? panicWipe();
+    });
+    return () => setWatchWipeRunner(null);
   }, []);
 
   // iOS answers a relaunch before first unlock as unreadable, and the unlock
@@ -1155,7 +1184,7 @@ function AppContent(): React.JSX.Element {
                 setTransferRecovery(null);
                 resetShellToFirstRun();
                 setWipeInProgress(true);
-                eraseAndBootRef.current?.();
+                void eraseAndBootRef.current?.();
               }}
               onKeep={() => {
                 clearMoveMarker();
@@ -1196,7 +1225,7 @@ function AppContent(): React.JSX.Element {
               setKeysUnreadable(false);
               resetShellToFirstRun();
               setWipeInProgress(true);
-              eraseAndBootRef.current?.();
+              void eraseAndBootRef.current?.();
             }}
           />
         </SafeAreaProvider>

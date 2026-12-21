@@ -2018,6 +2018,7 @@ export const strings: Strings = {
   "settings.group.always_on": "Sempre attivo",
   "settings.group.lock": "Blocco app",
   "settings.group.notifications": "Notifiche",
+  "settings.group.watch": "Orologio",
   "settings.group.blocked": "Bloccati",
   "settings.group.internet": "Internet",
   "settings.group.local": "Locale",
@@ -2544,6 +2545,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "Contiene le tue chiavi pubbliche, che permettono agli altri di scriverti da ovunque. Condividilo solo con persone di cui ti fidi. Non cambierà a meno che tu non cancelli la tua identità.",
   "settings.qr.code_label": "Codice contatto",
+  "settings.security.watch_panic": "Cancellazione d’emergenza dall’orologio",
+  "settings.security.watch_panic_desc":
+    "Permette ad Airhop sull’orologio abbinato di cancellare questo telefono. Chiunque indossi il tuo orologio sbloccato potrebbe usarla.",
   "settings.qr.copy_code": "Copia il codice contatto",
   "settings.qr.share": "Condividi il codice QR",
   "settings.qr.share_short": "Condividi QR",

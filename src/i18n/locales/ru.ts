@@ -1986,6 +1986,7 @@ export const strings: Strings = {
   "settings.group.always_on": "Всегда включено",
   "settings.group.lock": "Блокировка приложения",
   "settings.group.notifications": "Уведомления",
+  "settings.group.watch": "Часы",
   "settings.group.blocked": "Заблокированные",
   "settings.group.internet": "Интернет",
   "settings.group.local": "Локально",
@@ -2505,6 +2506,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "В нём ваши публичные ключи, которые позволяют другим писать вам откуда угодно. Делитесь им только с теми, кому доверяете. Он не изменится, пока вы не сотрёте свою личность.",
   "settings.qr.code_label": "Код контакта",
+  "settings.security.watch_panic": "Экстренная очистка с часов",
+  "settings.security.watch_panic_desc":
+    "Позволяет Airhop на сопряжённых часах стереть этот телефон. Воспользоваться этим может любой, на ком ваши разблокированные часы.",
   "settings.qr.copy_code": "Копировать код контакта",
   "settings.qr.share": "Поделиться QR-кодом",
   "settings.qr.share_short": "Поделиться QR",

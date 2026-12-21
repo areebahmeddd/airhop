@@ -1970,6 +1970,7 @@ export const strings: Strings = {
   "settings.group.always_on": "Luôn bật",
   "settings.group.lock": "Khóa ứng dụng",
   "settings.group.notifications": "Thông báo",
+  "settings.group.watch": "Đồng hồ",
   "settings.group.blocked": "Đã chặn",
   "settings.group.internet": "Internet",
   "settings.group.local": "Nội bộ",
@@ -2483,6 +2484,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "Mã này chứa các khóa công khai của bạn, cho phép người khác nhắn tin cho bạn từ bất cứ đâu. Chỉ chia sẻ nó với những người bạn tin. Nó không đổi trừ khi bạn xóa sạch danh tính của mình.",
   "settings.qr.code_label": "Mã liên hệ",
+  "settings.security.watch_panic": "Xóa khẩn cấp từ đồng hồ",
+  "settings.security.watch_panic_desc":
+    "Cho phép Airhop trên đồng hồ đã ghép đôi xóa điện thoại này. Bất kỳ ai đeo đồng hồ đang mở khóa của bạn đều có thể dùng.",
   "settings.qr.copy_code": "Sao chép mã liên hệ",
   "settings.qr.share": "Chia sẻ mã QR",
   "settings.qr.share_short": "Chia sẻ QR",

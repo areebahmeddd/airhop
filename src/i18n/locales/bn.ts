@@ -1925,6 +1925,7 @@ export const strings: Strings = {
   "settings.group.always_on": "সবসময় চালু",
   "settings.group.lock": "অ্যাপ লক",
   "settings.group.notifications": "বিজ্ঞপ্তি",
+  "settings.group.watch": "ঘড়ি",
   "settings.group.blocked": "ব্লক করা",
   "settings.group.internet": "ইন্টারনেট",
   "settings.group.local": "স্থানীয়",
@@ -2417,6 +2418,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "এতে আপনার পাবলিক কী আছে, যা দিয়ে অন্যরা যেকোনো জায়গা থেকে আপনাকে বার্তা পাঠাতে পারে। কেবল বিশ্বাসী লোকদের সঙ্গেই এটি ভাগ করুন। নিজের পরিচয় মুছে না ফেলা পর্যন্ত এটি বদলায় না।",
   "settings.qr.code_label": "পরিচিতি কোড",
+  "settings.security.watch_panic": "ঘড়ি থেকে জরুরি মোছা",
+  "settings.security.watch_panic_desc":
+    "আপনার জোড়া লাগানো ঘড়ির Airhop-কে এই ফোন মুছে ফেলতে দেয়। আপনার আনলক করা ঘড়ি যিনি পরে আছেন, তিনিই এটি ব্যবহার করতে পারবেন।",
   "settings.qr.copy_code": "পরিচিতি কোড কপি করুন",
   "settings.qr.share": "QR কোড ভাগ করুন",
   "settings.qr.share_short": "QR ভাগ করুন",

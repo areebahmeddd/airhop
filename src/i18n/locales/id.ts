@@ -1994,6 +1994,7 @@ export const strings: Strings = {
   "settings.group.always_on": "Selalu menyala",
   "settings.group.lock": "Kunci aplikasi",
   "settings.group.notifications": "Notifikasi",
+  "settings.group.watch": "Jam tangan",
   "settings.group.blocked": "Diblokir",
   "settings.group.internet": "Internet",
   "settings.group.local": "Lokal",
@@ -2514,6 +2515,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "Ini berisi kunci publikmu, yang memungkinkan orang lain mengirimimu pesan dari mana saja. Bagikan hanya kepada orang yang kamu percaya. Kode ini tidak berubah kecuali kamu menghapus identitasmu.",
   "settings.qr.code_label": "Kode kontak",
+  "settings.security.watch_panic": "Pembersihan darurat dari jam tangan",
+  "settings.security.watch_panic_desc":
+    "Memungkinkan Airhop di jam tangan yang tersambung membersihkan ponsel ini. Siapa pun yang memakai jam tangan Anda yang tidak terkunci bisa memakainya.",
   "settings.qr.copy_code": "Salin kode kontak",
   "settings.qr.share": "Bagikan kode QR",
   "settings.qr.share_short": "Bagikan QR",

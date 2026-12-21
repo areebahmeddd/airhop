@@ -1901,6 +1901,7 @@ export const strings: Strings = {
   "settings.group.always_on": "ਹਮੇਸ਼ਾ ਚਾਲੂ",
   "settings.group.lock": "ਐਪ ਲੌਕ",
   "settings.group.notifications": "ਸੂਚਨਾਵਾਂ",
+  "settings.group.watch": "ਘੜੀ",
   "settings.group.blocked": "ਬਲਾਕ ਕੀਤੇ",
   "settings.group.internet": "ਇੰਟਰਨੈੱਟ",
   "settings.group.local": "ਸਥਾਨਕ",
@@ -2386,6 +2387,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "ਇਸ ਵਿੱਚ ਤੁਹਾਡੀਆਂ ਜਨਤਕ ਕੁੰਜੀਆਂ ਹਨ, ਜੋ ਹੋਰਾਂ ਨੂੰ ਕਿਤੋਂ ਵੀ ਤੁਹਾਨੂੰ ਸੁਨੇਹਾ ਭੇਜਣ ਦਿੰਦੀਆਂ ਹਨ। ਇਹ ਸਿਰਫ਼ ਉਹਨਾਂ ਲੋਕਾਂ ਨਾਲ ਸਾਂਝਾ ਕਰੋ ਜਿਨ੍ਹਾਂ ’ਤੇ ਤੁਸੀਂ ਭਰੋਸਾ ਕਰਦੇ ਹੋ। ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਆਪਣੀ ਪਛਾਣ ਮਿਟਾ ਨਹੀਂ ਦਿੰਦੇ, ਇਹ ਨਹੀਂ ਬਦਲੇਗਾ।",
   "settings.qr.code_label": "ਸੰਪਰਕ ਕੋਡ",
+  "settings.security.watch_panic": "ਘੜੀ ਤੋਂ ਸੰਕਟ ਸਫ਼ਾਈ",
+  "settings.security.watch_panic_desc":
+    "ਤੁਹਾਡੀ ਜੋੜੀ ਹੋਈ ਘੜੀ ਉੱਤੇ Airhop ਨੂੰ ਇਹ ਫ਼ੋਨ ਸਾਫ਼ ਕਰਨ ਦਿੰਦਾ ਹੈ। ਤੁਹਾਡੀ ਅਨਲੌਕ ਘੜੀ ਪਹਿਨਣ ਵਾਲਾ ਕੋਈ ਵੀ ਇਸ ਨੂੰ ਵਰਤ ਸਕਦਾ ਹੈ।",
   "settings.qr.copy_code": "ਸੰਪਰਕ ਕੋਡ ਨਕਲ ਕਰੋ",
   "settings.qr.share": "QR ਕੋਡ ਸਾਂਝਾ ਕਰੋ",
   "settings.qr.share_short": "QR ਸਾਂਝਾ ਕਰੋ",

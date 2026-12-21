@@ -1994,6 +1994,7 @@ export const strings: Strings = {
   "settings.group.always_on": "Zawsze włączone",
   "settings.group.lock": "Blokada aplikacji",
   "settings.group.notifications": "Powiadomienia",
+  "settings.group.watch": "Zegarek",
   "settings.group.blocked": "Zablokowani",
   "settings.group.internet": "Internet",
   "settings.group.local": "Lokalnie",
@@ -2516,6 +2517,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "Zawiera twoje klucze publiczne, dzięki którym inni mogą napisać do ciebie skądkolwiek. Udostępniaj go tylko osobom, którym ufasz. Nie zmieni się, dopóki nie wyczyścisz swojej tożsamości.",
   "settings.qr.code_label": "Kod kontaktu",
+  "settings.security.watch_panic": "Awaryjne czyszczenie z zegarka",
+  "settings.security.watch_panic_desc":
+    "Pozwala Airhop na sparowanym zegarku wyczyścić ten telefon. Może z tego skorzystać każdy, kto nosi Twój odblokowany zegarek.",
   "settings.qr.copy_code": "Kopiuj kod kontaktu",
   "settings.qr.share": "Udostępnij kod QR",
   "settings.qr.share_short": "Udostępnij QR",

@@ -1896,6 +1896,7 @@ export const strings: Strings = {
   "settings.group.always_on": "सधैँ खुला",
   "settings.group.lock": "एप लक",
   "settings.group.notifications": "सूचना",
+  "settings.group.watch": "घडी",
   "settings.group.blocked": "रोकिएका",
   "settings.group.internet": "इन्टरनेट",
   "settings.group.local": "स्थानीय",
@@ -2386,6 +2387,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "यसमा तपाईंका सार्वजनिक कुञ्जी छन्, जसले अरूलाई तपाईंसम्म जहाँबाट पनि सन्देश पठाउन दिन्छ। यो भरोसा गर्ने मानिससँग मात्र साझा गर्नुहोस्। तपाईंले आफ्नो पहिचान नमेटेसम्म यो बदलिँदैन।",
   "settings.qr.code_label": "सम्पर्क कोड",
+  "settings.security.watch_panic": "घडीबाट आपत्कालीन सफाइ",
+  "settings.security.watch_panic_desc":
+    "जोडिएको घडीमा रहेको Airhop लाई यो फोन मेटाउन दिन्छ। अनलक गरिएको तपाईंको घडी लगाउने जो कोहीले यसलाई चलाउन सक्छ।",
   "settings.qr.copy_code": "सम्पर्क कोड प्रतिलिपि गर्नुहोस्",
   "settings.qr.share": "QR कोड साझा गर्नुहोस्",
   "settings.qr.share_short": "QR साझा गर्नुहोस्",

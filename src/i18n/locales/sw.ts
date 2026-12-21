@@ -2007,6 +2007,7 @@ export const strings: Strings = {
   "settings.group.always_on": "Daima imewashwa",
   "settings.group.lock": "Kufuli ya programu",
   "settings.group.notifications": "Arifa",
+  "settings.group.watch": "Saa",
   "settings.group.blocked": "Waliozuiwa",
   "settings.group.internet": "Intaneti",
   "settings.group.local": "Ndani",
@@ -2531,6 +2532,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "Huu una funguo zako za umma, zinazowaruhusu wengine kukutumia ujumbe kutoka popote. Ushiriki tu na watu unaowaamini. Hautabadilika isipokuwa ufute utambulisho wako.",
   "settings.qr.code_label": "Msimbo wa anwani",
+  "settings.security.watch_panic": "Ufutaji wa dharura kutoka kwenye saa",
+  "settings.security.watch_panic_desc":
+    "Huruhusu Airhop kwenye saa yako iliyooanishwa kufuta simu hii. Yeyote aliyevaa saa yako ambayo haijafungwa anaweza kuitumia.",
   "settings.qr.copy_code": "Nakili msimbo wa anwani",
   "settings.qr.share": "Shiriki msimbo wa QR",
   "settings.qr.share_short": "Shiriki QR",

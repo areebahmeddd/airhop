@@ -1844,6 +1844,7 @@ export const strings: Strings = {
   "settings.group.always_on": "ሁልጊዜ በርቷል",
   "settings.group.lock": "የመተግበሪያ መቆለፊያ",
   "settings.group.notifications": "ማሳወቂያዎች",
+  "settings.group.watch": "ሰዓት",
   "settings.group.blocked": "የታገዱ",
   "settings.group.internet": "ኢንተርኔት",
   "settings.group.local": "አካባቢያዊ",
@@ -2322,6 +2323,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "ይህ ሌሎች ከየትም ሆነው መልእክት እንዲልኩልህ የሚያስችሉ ይፋዊ ቁልፎችህን ይዟል። ከምታምናቸው ሰዎች ጋር ብቻ አጋራው። ማንነትህን እስካልደመሰስክ ድረስ አይቀየርም።",
   "settings.qr.code_label": "የእውቂያ ኮድ",
+  "settings.security.watch_panic": "ከሰዓት አስቸኳይ ማጽዳት",
+  "settings.security.watch_panic_desc":
+    "የተጣመረው ሰዓትዎ ላይ ያለው Airhop ይህን ስልክ እንዲያጸዳ ያስችላል። ያልተቆለፈ ሰዓትዎን የለበሰ ማንኛውም ሰው ሊጠቀምበት ይችላል።",
   "settings.qr.copy_code": "የእውቂያ ኮድን ቅዳ",
   "settings.qr.share": "QR ኮድን አጋራ",
   "settings.qr.share_short": "QR አጋራ",

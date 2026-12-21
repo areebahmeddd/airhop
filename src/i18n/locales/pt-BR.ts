@@ -2006,6 +2006,7 @@ export const strings: Strings = {
   "settings.group.always_on": "Sempre ligado",
   "settings.group.lock": "Bloqueio do app",
   "settings.group.notifications": "Notificações",
+  "settings.group.watch": "Relógio",
   "settings.group.blocked": "Bloqueados",
   "settings.group.internet": "Internet",
   "settings.group.local": "Local",
@@ -2528,6 +2529,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "Ele contém suas chaves públicas, que permitem escreverem para você de qualquer lugar. Compartilhe só com gente de confiança. Ele não muda a menos que você apague sua identidade.",
   "settings.qr.code_label": "Código de contato",
+  "settings.security.watch_panic": "Limpeza de emergência pelo relógio",
+  "settings.security.watch_panic_desc":
+    "Permite que o Airhop no seu relógio pareado apague este celular. Qualquer pessoa usando seu relógio desbloqueado poderia usar isso.",
   "settings.qr.copy_code": "Copiar o código de contato",
   "settings.qr.share": "Compartilhar o código QR",
   "settings.qr.share_short": "Compartilhar QR",

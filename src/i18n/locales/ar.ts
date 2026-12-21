@@ -1905,6 +1905,7 @@ export const strings: Strings = {
   "settings.group.always_on": "مفعّل دائمًا",
   "settings.group.lock": "قفل التطبيق",
   "settings.group.notifications": "الإشعارات",
+  "settings.group.watch": "الساعة",
   "settings.group.blocked": "المحظورون",
   "settings.group.internet": "الإنترنت",
   "settings.group.local": "محلي",
@@ -2396,6 +2397,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "يحتوي على مفاتيحك العامة، التي تتيح للآخرين مراسلتك من أي مكان. شاركه فقط مع من تثق بهم. ولن يتغير ما لم تمسح هويتك.",
   "settings.qr.code_label": "رمز جهة الاتصال",
+  "settings.security.watch_panic": "المسح الطارئ من الساعة",
+  "settings.security.watch_panic_desc":
+    "يتيح لتطبيق Airhop على ساعتك المقترنة مسح هذا الهاتف. يستطيع استخدامه أي شخص يرتدي ساعتك وهي غير مقفلة.",
   "settings.qr.copy_code": "نسخ رمز جهة الاتصال",
   "settings.qr.share": "مشاركة رمز الاستجابة السريعة",
   "settings.qr.share_short": "مشاركة الرمز",

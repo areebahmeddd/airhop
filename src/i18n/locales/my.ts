@@ -1900,6 +1900,7 @@ export const strings: Strings = {
   "settings.group.always_on": "အမြဲဖွင့်ထား",
   "settings.group.lock": "အက်ပ်လော့ခ်",
   "settings.group.notifications": "အကြောင်းကြားချက်များ",
+  "settings.group.watch": "နာရီ",
   "settings.group.blocked": "ပိတ်ဆို့ထားသည်",
   "settings.group.internet": "အင်တာနက်",
   "settings.group.local": "စက်တွင်း",
@@ -2389,6 +2390,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "ဤအရာတွင် သင့်အများသုံးသော့များ ပါဝင်ပြီး အခြားသူများက မည်သည့်နေရာမှမဆို သင့်ကို မက်ဆေ့ဂျ်ပို့နိုင်စေသည်။ ယုံကြည်ရသူများနှင့်သာ မျှဝေပါ။ သင့်အထောက်အထားကို မဖျက်မချင်း ပြောင်းလဲမည် မဟုတ်ပါ။",
   "settings.qr.code_label": "အဆက်အသွယ်ကုဒ်",
+  "settings.security.watch_panic": "နာရီမှ အရေးပေါ် ဖျက်ခြင်း",
+  "settings.security.watch_panic_desc":
+    "တွဲထားသော နာရီပေါ်ရှိ Airhop ကို ဤဖုန်းကို ဖျက်ခွင့်ပြုသည်။ သော့မခတ်ထားသော သင့်နာရီကို ဝတ်ထားသူ မည်သူမဆို အသုံးပြုနိုင်သည်။",
   "settings.qr.copy_code": "အဆက်အသွယ်ကုဒ် ကူးပါ",
   "settings.qr.share": "QR ကုဒ် မျှဝေပါ",
   "settings.qr.share_short": "QR မျှဝေပါ",

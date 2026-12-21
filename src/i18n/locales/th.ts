@@ -1844,6 +1844,7 @@ export const strings: Strings = {
   "settings.group.always_on": "เปิดอยู่เสมอ",
   "settings.group.lock": "ล็อกแอป",
   "settings.group.notifications": "การแจ้งเตือน",
+  "settings.group.watch": "นาฬิกา",
   "settings.group.blocked": "ถูกบล็อก",
   "settings.group.internet": "อินเทอร์เน็ต",
   "settings.group.local": "ภายใน",
@@ -2322,6 +2323,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "สิ่งนี้บรรจุกุญแจสาธารณะของคุณ ซึ่งทำให้คนอื่นส่งข้อความถึงคุณจากที่ไหนก็ได้ แชร์กับคนที่คุณไว้ใจเท่านั้น มันจะไม่เปลี่ยนเว้นแต่คุณจะล้างตัวตนของตัวเอง",
   "settings.qr.code_label": "รหัสผู้ติดต่อ",
+  "settings.security.watch_panic": "ล้างข้อมูลฉุกเฉินจากนาฬิกา",
+  "settings.security.watch_panic_desc":
+    "ให้ Airhop บนนาฬิกาที่จับคู่ไว้ล้างข้อมูลโทรศัพท์เครื่องนี้ได้ ใครก็ตามที่สวมนาฬิกาของคุณขณะปลดล็อกอยู่สามารถใช้ได้",
   "settings.qr.copy_code": "คัดลอกรหัสผู้ติดต่อ",
   "settings.qr.share": "แชร์คิวอาร์โค้ด",
   "settings.qr.share_short": "แชร์ QR",

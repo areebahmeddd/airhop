@@ -57,6 +57,7 @@ export type SettingId =
   | "forward-secrecy"
   | "signed-packets"
   | "app-lock"
+  | "watch-panic"
   | "hide-previews"
   | "ring-alerts"
   | "internet"
@@ -404,6 +405,14 @@ export const SETTINGS_INDEX = [
     sectionKey: "settings.section.privacy",
     icon: "lock",
     target: { kind: "row", view: "security", id: "app-lock" },
+  },
+  {
+    key: "watch-panic",
+    labelKey: "settings.security.watch_panic",
+    descriptionKey: "settings.security.watch_panic_desc",
+    sectionKey: "settings.section.privacy",
+    icon: "watch",
+    target: { kind: "row", view: "security", id: "watch-panic" },
   },
   {
     key: "hide-previews",

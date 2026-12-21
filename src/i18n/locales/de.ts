@@ -2033,6 +2033,7 @@ export const strings: Strings = {
   "settings.group.always_on": "Immer an",
   "settings.group.lock": "App-Sperre",
   "settings.group.notifications": "Mitteilungen",
+  "settings.group.watch": "Uhr",
   "settings.group.blocked": "Blockiert",
   "settings.group.internet": "Internet",
   "settings.group.local": "Lokal",
@@ -2558,6 +2559,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "Er enthält deine öffentlichen Schlüssel, mit denen andere dir von überall schreiben können. Teile ihn nur mit Menschen, denen du vertraust. Er ändert sich nicht, außer du löschst deine Identität.",
   "settings.qr.code_label": "Kontaktcode",
+  "settings.security.watch_panic": "Panik-Löschung von der Uhr",
+  "settings.security.watch_panic_desc":
+    "Lässt Airhop auf deiner gekoppelten Uhr dieses Telefon löschen. Jeder, der deine entsperrte Uhr trägt, könnte es nutzen.",
   "settings.qr.copy_code": "Kontaktcode kopieren",
   "settings.qr.share": "QR-Code teilen",
   "settings.qr.share_short": "QR teilen",

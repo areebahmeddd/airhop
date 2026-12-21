@@ -1,0 +1,217 @@
+// The phone's side of the watch companion: the state it pushes (the badge's
+// unread count, whether panic is allowed, the last answer), coalesced and never
+// repeated, and the panic request answered once, by the screen's wipe when one
+// is up and the headless fallback otherwise, never while another wipe runs.
+
+const mockSetState = jest.fn<Promise<void>, [string]>(() => Promise.resolve());
+const mockTake = jest.fn<Promise<string | null>, []>(() =>
+  Promise.resolve(null),
+);
+const mockEnd = jest.fn<Promise<void>, []>(() => Promise.resolve());
+let mockWipePending = false;
+
+jest.mock("@bridge/NativeAirhopWatch", () => ({
+  __esModule: true,
+  default: {
+    setState: (json: string) => mockSetState(json),
+    takePanicRequest: () => mockTake(),
+    endPanicRequest: () => mockEnd(),
+    addListener: () => undefined,
+    removeListeners: () => undefined,
+  },
+}));
+
+jest.mock("../wipe-marker", () => ({
+  isPanicWipePending: () => mockWipePending,
+}));
+
+import type * as ChatStore from "@store/chat-store";
+import type * as SettingsStore from "@store/settings-store";
+import type * as WatchLink from "../watch-link";
+
+// Module state (started, the last answer) lives per load, so each test loads
+// the link afresh, with the stores it reads from the same registry.
+let link: typeof WatchLink;
+let chat: typeof ChatStore.useChatStore;
+let settings: typeof SettingsStore.useSettingsStore;
+
+const sent = (): unknown[] =>
+  mockSetState.mock.calls.map(([json]) => JSON.parse(json) as unknown);
+
+const flush = async (): Promise<void> => {
+  for (let i = 0; i < 10; i++) await Promise.resolve();
+};
+
+beforeAll(() => {
+  jest.useFakeTimers();
+});
+
+beforeEach(() => {
+  mockSetState.mockClear().mockImplementation(() => Promise.resolve());
+  mockTake.mockReset().mockResolvedValue(null);
+  mockEnd.mockClear();
+  mockWipePending = false;
+  jest.isolateModules(() => {
+    link = jest.requireActual<typeof WatchLink>("../watch-link");
+    chat =
+      jest.requireActual<typeof ChatStore>("@store/chat-store").useChatStore;
+    settings = jest.requireActual<typeof SettingsStore>(
+      "@store/settings-store",
+    ).useSettingsStore;
+  });
+  chat.setState({ unreadCounts: {}, mutedChannels: [] });
+  settings.getState().setWatchPanicEnabled(false);
+});
+
+describe("watchStatePayload", () => {
+  it("carries the version, count and permission, and an answer only when there is one", () => {
+    expect(JSON.parse(link.watchStatePayload(3, true, null))).toEqual({
+      v: 1,
+      unread: 3,
+      panic: true,
+    });
+    expect(
+      JSON.parse(
+        link.watchStatePayload(0, false, { id: "r1", outcome: "erased" }),
+      ),
+    ).toEqual({
+      v: 1,
+      unread: 0,
+      panic: false,
+      answer: { id: "r1", outcome: "erased" },
+    });
+  });
+});
+
+describe("state", () => {
+  it("pushes the badge's count at start, leaving muted conversations out", async () => {
+    chat.setState({
+      unreadCounts: { "#mesh": 2, "dm:a": 3 },
+      mutedChannels: ["#mesh"],
+    });
+    link.startWatchLink(jest.fn());
+    await flush();
+    expect(sent()).toEqual([{ v: 1, unread: 3, panic: false }]);
+  });
+
+  it("coalesces a burst of arrivals into one push", () => {
+    link.startWatchLink(jest.fn());
+    mockSetState.mockClear();
+    chat.setState({ unreadCounts: { "dm:a": 1 } });
+    chat.setState({ unreadCounts: { "dm:a": 2 } });
+    chat.setState({ unreadCounts: { "dm:a": 3 } });
+    expect(mockSetState).not.toHaveBeenCalled();
+    jest.advanceTimersByTime(1_000);
+    expect(sent()).toEqual([{ v: 1, unread: 3, panic: false }]);
+  });
+
+  it("never repeats an unchanged state", () => {
+    link.startWatchLink(jest.fn());
+    mockSetState.mockClear();
+    chat.setState({ mutedChannels: [] });
+    jest.advanceTimersByTime(1_000);
+    expect(mockSetState).not.toHaveBeenCalled();
+  });
+
+  it("sends the permission at once", () => {
+    link.startWatchLink(jest.fn());
+    mockSetState.mockClear();
+    settings.getState().setWatchPanicEnabled(true);
+    expect(sent()).toEqual([{ v: 1, unread: 0, panic: true }]);
+  });
+
+  it("tries a refused push again on the next change", async () => {
+    mockSetState.mockImplementationOnce(() =>
+      Promise.reject(new Error("UNSUPPORTED")),
+    );
+    link.startWatchLink(jest.fn());
+    await flush();
+    chat.setState({ unreadCounts: { "dm:a": 1 } });
+    chat.setState({ unreadCounts: {} });
+    jest.advanceTimersByTime(1_000);
+    expect(mockSetState).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("panic request", () => {
+  it("refuses while the setting is off, and wipes nothing", async () => {
+    const fallback = jest.fn();
+    mockTake.mockResolvedValueOnce("r1");
+    link.startWatchLink(fallback);
+    await flush();
+    expect(fallback).not.toHaveBeenCalled();
+    expect(sent().at(-1)).toEqual({
+      v: 1,
+      unread: 0,
+      panic: false,
+      answer: { id: "r1", outcome: "refused" },
+    });
+    expect(mockEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("runs the screen's wipe over the fallback, and reports the keys gone", async () => {
+    settings.getState().setWatchPanicEnabled(true);
+    const fallback = jest.fn();
+    const screen = jest.fn(() => Promise.resolve({ keysDestroyed: true }));
+    link.startWatchLink(fallback);
+    await flush();
+    link.setWatchWipeRunner(screen);
+    mockTake.mockResolvedValueOnce("r2");
+    await link.answerPanicRequest();
+    expect(screen).toHaveBeenCalledTimes(1);
+    expect(fallback).not.toHaveBeenCalled();
+    expect(sent().at(-1)).toMatchObject({
+      answer: { id: "r2", outcome: "erased" },
+    });
+  });
+
+  it("falls back to the headless wipe with no screen", async () => {
+    settings.getState().setWatchPanicEnabled(true);
+    const fallback = jest.fn(() => Promise.resolve({ keysDestroyed: true }));
+    mockTake.mockResolvedValueOnce("r3");
+    link.startWatchLink(fallback);
+    await flush();
+    expect(fallback).toHaveBeenCalledTimes(1);
+  });
+
+  it("never claims the keys gone when the keychain refused or the wipe threw", async () => {
+    settings.getState().setWatchPanicEnabled(true);
+    link.startWatchLink(() => Promise.resolve({ keysDestroyed: false }));
+    await flush();
+    mockTake.mockResolvedValueOnce("r4");
+    await link.answerPanicRequest();
+    expect(sent().at(-1)).toMatchObject({
+      answer: { id: "r4", outcome: "keys_kept" },
+    });
+
+    link.setWatchWipeRunner(() => Promise.reject(new Error("boom")));
+    mockTake.mockResolvedValueOnce("r5");
+    await link.answerPanicRequest();
+    expect(sent().at(-1)).toMatchObject({
+      answer: { id: "r5", outcome: "keys_kept" },
+    });
+  });
+
+  it("leaves a request unanswered while another wipe runs", async () => {
+    settings.getState().setWatchPanicEnabled(true);
+    mockWipePending = true;
+    const fallback = jest.fn();
+    mockTake.mockResolvedValueOnce("r6");
+    link.startWatchLink(fallback);
+    await flush();
+    expect(fallback).not.toHaveBeenCalled();
+    expect(sent().some((s) => "answer" in (s as object))).toBe(false);
+    expect(mockEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("gives every caller the one answer in flight", async () => {
+    link.startWatchLink(jest.fn());
+    await flush();
+    mockTake.mockClear().mockResolvedValueOnce("r7");
+    const first = link.answerPanicRequest();
+    const second = link.answerPanicRequest();
+    expect(second).toBe(first);
+    await first;
+    expect(mockTake).toHaveBeenCalledTimes(1);
+  });
+});

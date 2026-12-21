@@ -1945,6 +1945,7 @@ export const strings: Strings = {
   "settings.group.always_on": "항상 켜짐",
   "settings.group.lock": "앱 잠금",
   "settings.group.notifications": "알림",
+  "settings.group.watch": "워치",
   "settings.group.blocked": "차단됨",
   "settings.group.internet": "인터넷",
   "settings.group.local": "로컬",
@@ -2443,6 +2444,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "여기에는 공개 키가 담겨 있어 다른 사람이 어디서든 메시지를 보낼 수 있습니다. 신뢰하는 사람에게만 공유하세요. 신원을 지우지 않는 한 바뀌지 않습니다.",
   "settings.qr.code_label": "연락처 코드",
+  "settings.security.watch_panic": "워치에서 긴급 삭제",
+  "settings.security.watch_panic_desc":
+    "페어링된 워치의 Airhop이 이 휴대폰을 삭제할 수 있게 합니다. 잠금 해제된 워치를 찬 사람은 누구나 사용할 수 있습니다.",
   "settings.qr.copy_code": "연락처 코드 복사",
   "settings.qr.share": "QR 코드 공유",
   "settings.qr.share_short": "QR 공유",

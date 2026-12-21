@@ -2006,6 +2006,7 @@ export const strings: Strings = {
   "settings.group.always_on": "Sentiasa hidup",
   "settings.group.lock": "Kunci apl",
   "settings.group.notifications": "Pemberitahuan",
+  "settings.group.watch": "Jam tangan",
   "settings.group.blocked": "Disekat",
   "settings.group.internet": "Internet",
   "settings.group.local": "Setempat",
@@ -2527,6 +2528,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "Ini mengandungi kunci awam anda, yang membolehkan orang lain menghantar mesej kepada anda dari mana-mana. Kongsikannya hanya dengan orang yang anda percayai. Ia tidak akan berubah melainkan anda membersihkan identiti anda.",
   "settings.qr.code_label": "Kod kenalan",
+  "settings.security.watch_panic": "Pembersihan panik dari jam tangan",
+  "settings.security.watch_panic_desc":
+    "Membolehkan Airhop pada jam tangan yang dipasangkan membersihkan telefon ini. Sesiapa yang memakai jam tangan anda yang tidak berkunci boleh menggunakannya.",
   "settings.qr.copy_code": "Salin kod kenalan",
   "settings.qr.share": "Kongsi kod QR",
   "settings.qr.share_short": "Kongsi QR",

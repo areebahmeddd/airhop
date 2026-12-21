@@ -2029,6 +2029,7 @@ export const strings: Strings = {
   "settings.group.always_on": "Toujours actif",
   "settings.group.lock": "Verrouillage de l’app",
   "settings.group.notifications": "Notifications",
+  "settings.group.watch": "Montre",
   "settings.group.blocked": "Bloqués",
   "settings.group.internet": "Internet",
   "settings.group.local": "Local",
@@ -2557,6 +2558,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "Il contient tes clés publiques, qui permettent aux autres de t’écrire de n’importe où. Ne le partage qu’avec des gens de confiance. Il ne changera pas tant que tu n’effaces pas ton identité.",
   "settings.qr.code_label": "Code de contact",
+  "settings.security.watch_panic": "Effacement d’urgence depuis la montre",
+  "settings.security.watch_panic_desc":
+    "Permet à Airhop sur votre montre jumelée d’effacer ce téléphone. Toute personne portant votre montre déverrouillée pourrait s’en servir.",
   "settings.qr.copy_code": "Copier le code de contact",
   "settings.qr.share": "Partager le code QR",
   "settings.qr.share_short": "Partager le QR",

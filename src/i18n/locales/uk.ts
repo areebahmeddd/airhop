@@ -1980,6 +1980,7 @@ export const strings: Strings = {
   "settings.group.always_on": "Завжди увімкнено",
   "settings.group.lock": "Блокування застосунку",
   "settings.group.notifications": "Сповіщення",
+  "settings.group.watch": "Годинник",
   "settings.group.blocked": "Заблоковані",
   "settings.group.internet": "Інтернет",
   "settings.group.local": "Локально",
@@ -2500,6 +2501,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "Він містить ваші відкриті ключі, які дають іншим змогу написати вам звідусіль. Діліться ним лише з людьми, яким довіряєте. Він не зміниться, доки ви не зітрете свою особистість.",
   "settings.qr.code_label": "Код контакту",
+  "settings.security.watch_panic": "Екстрене стирання з годинника",
+  "settings.security.watch_panic_desc":
+    "Дозволяє Airhop на спареному годиннику стерти цей телефон. Скористатися цим може будь-хто, на кому ваш розблокований годинник.",
   "settings.qr.copy_code": "Копіювати код контакту",
   "settings.qr.share": "Поділитися QR-кодом",
   "settings.qr.share_short": "Поділитися QR",

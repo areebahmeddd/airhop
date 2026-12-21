@@ -1984,6 +1984,7 @@ export const strings: Strings = {
   "settings.group.always_on": "எப்போதும் இயக்கத்தில்",
   "settings.group.lock": "ஆப் பூட்டு",
   "settings.group.notifications": "அறிவிப்புகள்",
+  "settings.group.watch": "கடிகாரம்",
   "settings.group.blocked": "தடுக்கப்பட்டவை",
   "settings.group.internet": "இணையம்",
   "settings.group.local": "உள்ளூர்",
@@ -2498,6 +2499,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "இதில் உங்கள் பொதுச் சாவிகள் உள்ளன, அவை மற்றவர்கள் எங்கிருந்தும் உங்களுக்குச் செய்தி அனுப்ப அனுமதிக்கும். நீங்கள் நம்பும் நபர்களுடன் மட்டுமே இதைப் பகிருங்கள். உங்கள் அடையாளத்தை அழிக்கும் வரை இது மாறாது.",
   "settings.qr.code_label": "தொடர்புக் குறியீடு",
+  "settings.security.watch_panic": "கடிகாரத்திலிருந்து அவசர அழிப்பு",
+  "settings.security.watch_panic_desc":
+    "இணைக்கப்பட்ட உங்கள் கடிகாரத்தில் உள்ள Airhop இந்த ஃபோனை அழிக்க அனுமதிக்கும். பூட்டு திறந்த உங்கள் கடிகாரத்தை அணிந்த யாரும் இதைப் பயன்படுத்தலாம்.",
   "settings.qr.copy_code": "தொடர்புக் குறியீட்டை நகலெடு",
   "settings.qr.share": "QR குறியீட்டைப் பகிர்",
   "settings.qr.share_short": "QR பகிர்",

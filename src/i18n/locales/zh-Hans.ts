@@ -1844,6 +1844,7 @@ export const strings: Strings = {
   "settings.group.always_on": "始终开启",
   "settings.group.lock": "应用锁",
   "settings.group.notifications": "通知",
+  "settings.group.watch": "手表",
   "settings.group.blocked": "已屏蔽",
   "settings.group.internet": "互联网",
   "settings.group.local": "本地",
@@ -2319,6 +2320,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "它包含你的公钥，别人凭它就能从任何地方给你发消息。只分享给你信任的人。除非你抹除自己的身份，否则它不会变。",
   "settings.qr.code_label": "联系人代码",
+  "settings.security.watch_panic": "从手表紧急抹除",
+  "settings.security.watch_panic_desc":
+    "允许已配对手表上的 Airhop 抹除这部手机。任何戴着你已解锁手表的人都能使用它。",
   "settings.qr.copy_code": "复制联系人代码",
   "settings.qr.share": "分享二维码",
   "settings.qr.share_short": "分享二维码",

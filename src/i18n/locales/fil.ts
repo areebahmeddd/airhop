@@ -2040,6 +2040,7 @@ export const strings: Strings = {
   "settings.group.always_on": "Laging naka-on",
   "settings.group.lock": "Lock ng app",
   "settings.group.notifications": "Mga Abiso",
+  "settings.group.watch": "Relo",
   "settings.group.blocked": "Naka-block",
   "settings.group.internet": "Internet",
   "settings.group.local": "Lokal",
@@ -2563,6 +2564,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "Naglalaman ito ng mga pampubliko mong susi, na nagpapahintulot sa iba na mag-mensahe sa iyo mula saanman. Ibahagi ito sa mga taong pinagkakatiwalaan mo lang. Hindi ito magbabago maliban kung buburahin mo ang pagkakakilanlan mo.",
   "settings.qr.code_label": "Contact code",
+  "settings.security.watch_panic": "Panic wipe mula sa relo",
+  "settings.security.watch_panic_desc":
+    "Hinahayaan ang Airhop sa nakapares mong relo na linisin ang teleponong ito. Magagamit ito ng sinumang suot ang naka-unlock mong relo.",
   "settings.qr.copy_code": "Kopyahin ang contact code",
   "settings.qr.share": "Ibahagi ang QR code",
   "settings.qr.share_short": "Ibahagi ang QR",

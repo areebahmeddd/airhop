@@ -1984,6 +1984,7 @@ export const strings: Strings = {
   "settings.group.always_on": "ყოველთვის ჩართული",
   "settings.group.lock": "აპის დაბლოკვა",
   "settings.group.notifications": "შეტყობინებები",
+  "settings.group.watch": "საათი",
   "settings.group.blocked": "დაბლოკილი",
   "settings.group.internet": "ინტერნეტი",
   "settings.group.local": "ლოკალური",
@@ -2498,6 +2499,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "ის შენს საჯარო გასაღებებს შეიცავს, რომლებიც სხვებს ნებისმიერი ადგილიდან მოწერის საშუალებას აძლევს. გააზიარე მხოლოდ მათთან, ვისაც ენდობი. ის არ შეიცვლება, სანამ შენს ვინაობას არ წაშლი.",
   "settings.qr.code_label": "საკონტაქტო კოდი",
+  "settings.security.watch_panic": "საგანგებო წაშლა საათიდან",
+  "settings.security.watch_panic_desc":
+    "Airhop-ს დაწყვილებულ საათზე ამ ტელეფონის წაშლის საშუალებას აძლევს. მისი გამოყენება შეუძლია ნებისმიერს, ვისაც თქვენი განბლოკილი საათი უკეთია.",
   "settings.qr.copy_code": "საკონტაქტო კოდის კოპირება",
   "settings.qr.share": "QR კოდის გაზიარება",
   "settings.qr.share_short": "QR-ის გაზიარება",

@@ -1973,6 +1973,7 @@ export const strings: Strings = {
   "settings.group.always_on": "常時オン",
   "settings.group.lock": "アプリロック",
   "settings.group.notifications": "通知",
+  "settings.group.watch": "ウォッチ",
   "settings.group.blocked": "ブロック中",
   "settings.group.internet": "インターネット",
   "settings.group.local": "ローカル",
@@ -2484,6 +2485,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "これにはあなたの公開鍵が含まれ、他の人がどこからでもメッセージを送れるようになります。信頼できる相手にだけ共有してください。識別情報を消去しない限り変わりません。",
   "settings.qr.code_label": "連絡先コード",
+  "settings.security.watch_panic": "ウォッチから緊急消去",
+  "settings.security.watch_panic_desc":
+    "ペアリングしたウォッチのAirhopからこのスマートフォンを消去できるようにします。ロック解除されたウォッチを身に着けた人なら誰でも使えます。",
   "settings.qr.copy_code": "連絡先コードをコピー",
   "settings.qr.share": "QRコードを共有",
   "settings.qr.share_short": "QRを共有",

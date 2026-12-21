@@ -2004,6 +2004,7 @@ export const strings: Strings = {
   "settings.group.always_on": "Altijd aan",
   "settings.group.lock": "App-vergrendeling",
   "settings.group.notifications": "Meldingen",
+  "settings.group.watch": "Horloge",
   "settings.group.blocked": "Geblokkeerd",
   "settings.group.internet": "Internet",
   "settings.group.local": "Lokaal",
@@ -2523,6 +2524,9 @@ export const strings: Strings = {
   "settings.qr.note":
     "Hij bevat je publieke sleutels, waarmee anderen je van overal kunnen schrijven. Deel hem alleen met mensen die je vertrouwt. Hij verandert niet, tenzij je je identiteit wist.",
   "settings.qr.code_label": "Contactcode",
+  "settings.security.watch_panic": "Noodwissen vanaf horloge",
+  "settings.security.watch_panic_desc":
+    "Laat Airhop op je gekoppelde horloge deze telefoon wissen. Iedereen die je ontgrendelde horloge draagt, kan het gebruiken.",
   "settings.qr.copy_code": "Contactcode kopiëren",
   "settings.qr.share": "QR-code delen",
   "settings.qr.share_short": "QR delen",
