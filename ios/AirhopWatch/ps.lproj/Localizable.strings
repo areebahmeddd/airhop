@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-ps/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "نالوستي";
+"watch_open_phone" = "په خپل تلیفون کې Airhop پرانیزئ";
+"watch_phone_away" = "تلیفون وصل نه دی";
+"watch_panic" = "بېړنۍ پاکونه";
+"watch_confirm_title" = "ستاسو تلیفون پاک شي؟";
+"watch_confirm_body" = "ستاسو په تلیفون کې ټول کیلي، پیغامونه او ecash له منځه وړي. دا بېرته نه شي ګرځول کېدای.";
+"watch_wipe_now" = "همدا اوس پاک کړئ";
+"watch_cancel" = "لغوه کړئ";
+"watch_wiping" = "پاکېږي";
+"watch_wiped" = "تلیفون پاک شو";
+"watch_keys_kept" = "کیلي له منځه ونه وړل شوې. خپل تلیفون خلاص کړئ، بیا Airhop پرانیزئ.";
+"watch_unconfirmed" = "تایید نه شو. خپل تلیفون وګورئ.";
+"watch_done" = "بشپړ";
+"watch_widget_description" = "ستاسو په تلیفون کې نالوستي پیغامونه";
+"watch_unread_count" = "نالوستي: %1$@";

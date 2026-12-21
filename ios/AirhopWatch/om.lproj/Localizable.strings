@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-om/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Hin dubbifamne";
+"watch_open_phone" = "Bilbila kee irratti Airhop bani";
+"watch_phone_away" = "Bilbilli hin hidhamne";
+"watch_panic" = "Balleessa hatattamaa";
+"watch_confirm_title" = "Bilbila kee balleessitaa?";
+"watch_confirm_body" = "Furtuuwwan, ergaawwan fi ecash bilbila kee irra jiru hunda balleessa. Kana deebisuun hin danda'amu.";
+"watch_wipe_now" = "Amma balleessi";
+"watch_cancel" = "Dhiisi";
+"watch_wiping" = "Balleessaa jira";
+"watch_wiped" = "Bilbilli balleeffame";
+"watch_keys_kept" = "Furtuuwwan balleessuun hin danda'amne. Bilbila kee bani, achiis Airhop bani.";
+"watch_unconfirmed" = "Raggaasisuun hin danda'amne. Bilbila kee ilaali.";
+"watch_done" = "Xumuri";
+"watch_widget_description" = "Ergaawwan hin dubbifamne bilbila kee irratti";
+"watch_unread_count" = "Hin dubbifamne: %1$@";

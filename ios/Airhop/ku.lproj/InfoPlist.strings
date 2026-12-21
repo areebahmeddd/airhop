@@ -1,0 +1,10 @@
+/* Keys mirror ios/Airhop/Info.plist, the English copy. Guarded by npm run i18n:native. */
+
+"NSBluetoothAlwaysUsageDescription" = "Airhop Bluetoothê bi kar tîne da ku bi amûrên li nêzîk ên li ser tevnê re têkilî dayne.";
+"NSLocalNetworkUsageDescription" = "Airhop şebekeya herêmî bi kar tîne da ku ji bo veguhastinên mezin (vîdyo, pelên mezin) rasterast bi amûrên li nêzîk ve girê bide.";
+"NSCameraUsageDescription" = "Airhop kamerayê bi kar tîne da ku koda QR ya têkiliyekê skan bike, û wêne û vîdyoyan bikişîne da ku bi kesên li nêzîk re parve bike.";
+"NSMicrophoneUsageDescription" = "Airhop mîkrofonê bi kar tîne da ku peyamên dengî û vîdyoyî tomar bike û dengê zindî bigihîne kesên li nêzîk.";
+"NSPhotoLibraryUsageDescription" = "Airhop digihîje galeriya te ya wêneyan da ku wêne û vîdyoyan li ser tevnê parve bike.";
+"NSPhotoLibraryAddUsageDescription" = "Dema ku tu hildibijêrî wêneyekî an vîdyoyekê tomar bikî, û dema ku tu koda xwe ya QR daxî, Airhop wan di galeriya te ya wêneyan de tomar dike.";
+"NSFaceIDUsageDescription" = "Airhop Face ID bi kar tîne da ku bipejirîne ku tu yî: ji bo vekirina sepanê dema kilîda sepanê vekirî be, û berî nîşandana hevoka te ya vegerandinê an veguhastina nasnameya te bo telefoneke nû.";
+"NSLocationWhenInUseUsageDescription" = "Airhop cihê te yê texmînî bi kar tîne da ku te bixe kanalên deverê yên li nêzîk (kolan, bajar, herêm). Cihê te yê tam qet ji amûra te dernakeve.";

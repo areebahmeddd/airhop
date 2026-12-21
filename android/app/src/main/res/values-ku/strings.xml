@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">Tevn</string>
+  <string name="mesh_channel_description">Tevna Airhop li paşperdeyê çalak dihêle</string>
+  <string name="mesh_notification_title">Tevna Airhop çalak e</string>
+  <string name="mesh_notification_text">Peyamên li nêzîk dibîne û derbas dike</string>
+  <string name="mesh_notification_stop">Tevnê rawestîne</string>
+  <string name="mesh_bluetooth_off">Bluetooth girtî ye · skan nake</string>
+  <string name="widget_label">Kesên li nêzîk</string>
+  <string name="widget_description">Kesên li nêzîk, û kengî hatin hejmartin</string>
+  <string name="widget_nobody">kes li nêzîk nîne</string>
+  <string name="widget_as_of">di %1$s de</string>
+  <string name="widget_paused">Tevn rawestiyaye</string>
+  <string name="widget_unset">Airhopê veke</string>
+  <string name="widget_stale">Ji bo nûkirinê Airhopê veke</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="one">%1$s kes li nêzîk</item>
+    <item quantity="other">%1$s kes li nêzîk</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="one">kes li nêzîk</item>
+    <item quantity="other">kes li nêzîk</item>
+  </plurals>
+</resources>

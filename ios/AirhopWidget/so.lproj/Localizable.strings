@@ -1,0 +1,10 @@
+/* Written from android/app/src/main/res/values-so/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"mesh_bluetooth_off" = "Bluetooth oo dansan · raadin ma jirto";
+"widget_label" = "Dadka u dhow";
+"widget_description" = "Dadka u dhow, iyo goorta la tiriyay";
+"widget_nobody" = "qofna kuma jiro xadka";
+"widget_as_of" = "markay ahayd %1$@";
+"widget_paused" = "Shabagga waa la hakiyay";
+"widget_unset" = "Fur Airhop";
+"widget_stale" = "Fur Airhop si loo cusbooneysiiyo";

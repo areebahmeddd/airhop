@@ -1,0 +1,10 @@
+/* Keys mirror ios/Airhop/Info.plist, the English copy. Guarded by npm run i18n:native. */
+
+"NSBluetoothAlwaysUsageDescription" = "Airhop ምስ ኣብ መርበብ ዘለዉ ኣብ ቀረባ መሳርሒታት ንምርኻብ ብሉቱዝ ይጥቀም።";
+"NSLocalNetworkUsageDescription" = "Airhop ንዓበይቲ ምልውዋጣት (ቪድዮ፣ ዓበይቲ ፋይላት) ምስ ኣብ ቀረባ ዘለዉ መሳርሒታት ብቐጥታ ንምርኻብ ከባብያዊ ኔትዎርክ ይጥቀም።";
+"NSCameraUsageDescription" = "Airhop QR ኮድ ናይ ርክብ ንምንባብ፣ ከምኡውን ምስ ኣብ ቀረባ ዘለዉ ሰባት ዝካፈሉ ስእልታትን ቪድዮታትን ንምቕራጽ ካሜራ ይጥቀም።";
+"NSMicrophoneUsageDescription" = "Airhop መልእኽትታት ድምጽን ቪድዮን ንምቕራጽ፣ ከምኡውን ቀጥታ ድምጺ ናብ ኣብ ቀረባ ዘለዉ ሰባት ንምብጻሕ ማይክሮፎን ይጥቀም።";
+"NSPhotoLibraryUsageDescription" = "Airhop ስእልታትን ቪድዮታትን ብመርበብ ንምክፋል ናብ መኽዘን ስእልታትኩም ይኣቱ።";
+"NSPhotoLibraryAddUsageDescription" = "Airhop ሓደ ክትዕቅቡ ምስ መረጽኩም፣ ከምኡውን QR ኮድኩም ምስ ኣውረድኩም፣ ስእልታትን ቪድዮታትን ኣብ መኽዘን ስእልታትኩም ይዕቅብ።";
+"NSFaceIDUsageDescription" = "Airhop ንስኹም ምዃንኩም ንምጽዳቕ Face ID ይጥቀም: ቁልፊ ኣፕ በሪሁ ምስ ዝኸውን ኣፕ ንምኽፋት፣ ከምኡውን ሓረግ ምምላስኩም ቅድሚ ምርኣዩ ወይ መንነትኩም ናብ ሓድሽ ስልኪ ቅድሚ ምስግጋሩ።";
+"NSLocationWhenInUseUsageDescription" = "Airhop ኣብ ቀረባ ዘለዉ ቻነላት ቦታ (ጎደና፣ ከተማ፣ ክልል) ንምእታውኩም ግምታዊ ኣቀማምጣኹም ይጥቀም። ልክዕ ኣቀማምጣኹም ካብ መሳርሒኹም ፈጺሙ ኣይወጽእን።";

@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">Shabagga</string>
+  <string name="mesh_channel_description">Wuxuu shabagga Airhop gadaasha ku hayaa isagoo firfircoon</string>
+  <string name="mesh_notification_title">Shabagga Airhop oo firfircoon</string>
+  <string name="mesh_notification_text">Raadinaya oo gudbinaya fariimaha u dhow</string>
+  <string name="mesh_notification_stop">Jooji shabagga</string>
+  <string name="mesh_bluetooth_off">Bluetooth oo dansan · raadin ma jirto</string>
+  <string name="widget_label">Dadka u dhow</string>
+  <string name="widget_description">Dadka u dhow, iyo goorta la tiriyay</string>
+  <string name="widget_nobody">qofna kuma jiro xadka</string>
+  <string name="widget_as_of">markay ahayd %1$s</string>
+  <string name="widget_paused">Shabagga waa la hakiyay</string>
+  <string name="widget_unset">Fur Airhop</string>
+  <string name="widget_stale">Fur Airhop si loo cusbooneysiiyo</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="one">%1$s qof oo xadka ku jira</item>
+    <item quantity="other">%1$s qof oo xadka ku jira</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="one">qof oo xadka ku jira</item>
+    <item quantity="other">qof oo xadka ku jira</item>
+  </plurals>
+</resources>

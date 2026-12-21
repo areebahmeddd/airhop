@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">Raga</string>
+  <string name="mesh_channel_description">Yana barin ragar Airhop tana aiki a bayan fage</string>
+  <string name="mesh_notification_title">Ragar Airhop na aiki</string>
+  <string name="mesh_notification_text">Ana ganowa da isar da saƙonnin kusa</string>
+  <string name="mesh_notification_stop">Dakatar da raga</string>
+  <string name="mesh_bluetooth_off">Bluetooth a kashe · ba a sikani</string>
+  <string name="widget_label">Mutanen da ke cikin zango</string>
+  <string name="widget_description">Mutanen da ke cikin zango, da lokacin da aka ƙirga su</string>
+  <string name="widget_nobody">babu kowa cikin zango</string>
+  <string name="widget_as_of">a %1$s</string>
+  <string name="widget_paused">An dakatar da raga</string>
+  <string name="widget_unset">Buɗe Airhop</string>
+  <string name="widget_stale">Buɗe Airhop don sabuntawa</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="one">Mutum %1$s na cikin zango</item>
+    <item quantity="other">Mutum %1$s suna cikin zango</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="one">mutum cikin zango</item>
+    <item quantity="other">mutane cikin zango</item>
+  </plurals>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">نەخوێندراوە</string>
+  <string name="watch_open_phone">Airhop لەسەر مۆبایلەکەتان بکەنەوە</string>
+  <string name="watch_phone_away">مۆبایل پەیوەست نییە</string>
+  <string name="watch_panic">سڕینەوەی بەپەلە</string>
+  <string name="watch_confirm_title">مۆبایلەکەتان بسڕدرێتەوە؟</string>
+  <string name="watch_confirm_body">هەموو کلیل، پەیام و ecash لەسەر مۆبایلەکەتان لەناو دەبات. ناتوانرێت ئەم کارە بگەڕێندرێتەوە.</string>
+  <string name="watch_wipe_now">دەستبەجێ سڕینەوە</string>
+  <string name="watch_cancel">پاشگەزبوونەوە</string>
+  <string name="watch_wiping">دەسڕدرێتەوە</string>
+  <string name="watch_wiped">مۆبایل سڕایەوە</string>
+  <string name="watch_keys_kept">نەتوانرا کلیلەکان لەناو ببرێن. قفڵی مۆبایلەکەتان بکەنەوە، پاشان Airhop بکەنەوە.</string>
+  <string name="watch_unconfirmed">نەتوانرا دڵنیا بکرێتەوە. مۆبایلەکەتان بپشکنن.</string>
+  <string name="watch_done">تەواو</string>
+  <string name="watch_widget_description">پەیامە نەخوێندراوەکانی سەر مۆبایلەکەتان</string>
+  <string name="watch_unread_count">نەخوێندراوە: %1$s</string>
+</resources>

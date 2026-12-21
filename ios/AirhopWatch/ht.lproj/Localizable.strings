@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-ht/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Pa li";
+"watch_open_phone" = "Louvri Airhop sou telefòn ou";
+"watch_phone_away" = "Telefòn nan pa konekte";
+"watch_panic" = "Destriksyon ijans";
+"watch_confirm_title" = "Detwi telefòn ou?";
+"watch_confirm_body" = "Detwi tout kle, mesaj ak ecash sou telefòn ou. Ou pa ka defèt sa.";
+"watch_wipe_now" = "Detwi kounye a";
+"watch_cancel" = "Anile";
+"watch_wiping" = "Ap detwi";
+"watch_wiped" = "Destriksyon an fèt";
+"watch_keys_kept" = "Kle yo pa t ka detwi. Louvri telefòn ou, apre sa louvri Airhop.";
+"watch_unconfirmed" = "Pa t ka konfime. Gade telefòn ou.";
+"watch_done" = "Fini";
+"watch_widget_description" = "Mesaj ou pa li sou telefòn ou";
+"watch_unread_count" = "Pa li: %1$@";

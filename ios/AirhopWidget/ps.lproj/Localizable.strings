@@ -1,0 +1,10 @@
+/* Written from android/app/src/main/res/values-ps/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"mesh_bluetooth_off" = "بلوتوث بند دی · لټون نه کېږي";
+"widget_label" = "په رسه کې کسان";
+"widget_description" = "په رسه کې کسان، او کله چې وشمېرل شول";
+"widget_nobody" = "هېڅوک په رسه کې نشته";
+"widget_as_of" = "په %1$@";
+"widget_paused" = "مېش درول شوی";
+"widget_unset" = "Airhop پرانیزئ";
+"widget_stale" = "د تازه کولو لپاره Airhop پرانیزئ";

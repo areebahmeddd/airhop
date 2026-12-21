@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Ba a karanta ba</string>
+  <string name="watch_open_phone">Buɗe Airhop a wayarku</string>
+  <string name="watch_phone_away">Ba a haɗa waya ba</string>
+  <string name="watch_panic">Shafewar gaggawa</string>
+  <string name="watch_confirm_title">A shafe wayarku?</string>
+  <string name="watch_confirm_body">Yana lalata dukkan maɓallai, saƙonni da ecash a wayarku. Ba za a iya mayar da wannan baya ba.</string>
+  <string name="watch_wipe_now">Shafe yanzu</string>
+  <string name="watch_cancel">Soke</string>
+  <string name="watch_wiping">Ana shafewa</string>
+  <string name="watch_wiped">An shafe waya</string>
+  <string name="watch_keys_kept">An kasa lalata maɓallai. Buɗe kullen wayarku, sannan buɗe Airhop.</string>
+  <string name="watch_unconfirmed">An kasa tabbatarwa. Duba wayarku.</string>
+  <string name="watch_done">An gama</string>
+  <string name="watch_widget_description">Saƙonnin da ba a karanta ba a wayarku</string>
+  <string name="watch_unread_count">Ba a karanta ba: %1$s</string>
+</resources>

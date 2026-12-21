@@ -1,0 +1,10 @@
+/* Keys mirror ios/Airhop/Info.plist, the English copy. Guarded by npm run i18n:native. */
+
+"NSBluetoothAlwaysUsageDescription" = "Airhop بلوتوث کاروي، تر څو په مېش کې له نږدې وسیلو سره ونښلي.";
+"NSLocalNetworkUsageDescription" = "Airhop ځایي شبکه کاروي، تر څو د لوی لېږد (ویډیو، لوی فایلونه) لپاره له نږدې وسیلو سره مستقیم ونښلي.";
+"NSCameraUsageDescription" = "Airhop کمره کاروي، تر څو د یوې اړیکې QR کوډ سکن کړي، او له نږدې کسانو سره د شریکولو لپاره انځورونه او ویډیوګانې واخلي.";
+"NSMicrophoneUsageDescription" = "Airhop مایکروفون کاروي، تر څو غږیز او ویډیويي پیغامونه ثبت کړي او ژوندی غږ نږدې کسانو ته ورسوي.";
+"NSPhotoLibraryUsageDescription" = "Airhop ستاسو ګالري ته لاسرسی مومي، تر څو د مېش له لارې انځورونه او ویډیوګانې شریکې کړي.";
+"NSPhotoLibraryAddUsageDescription" = "Airhop انځورونه او ویډیوګانې ستاسو په ګالري کې هغه وخت ساتي چې تاسو یې د ساتلو انتخاب وکړئ، او کله چې خپل QR کوډ ډاونلوډ کړئ.";
+"NSFaceIDUsageDescription" = "Airhop له Face ID څخه کار اخلي، تر څو تایید کړي چې تاسو یاست: کله چې د اپ قفل فعال وي، د اپ د پرانیستلو لپاره، او مخکې له دې چې ستاسو د بیارغونې عبارت وښيي یا ستاسو هویت نوي تلیفون ته ولېږدوي.";
+"NSLocationWhenInUseUsageDescription" = "Airhop ستاسو اټکلي موقعیت کاروي، تر څو تاسو د نږدې سیمو په چینلونو (کوڅه، ښار، سیمه) کې ځای پر ځای کړي. ستاسو دقیق موقعیت هېڅکله له وسیلې څخه نه وځي.";

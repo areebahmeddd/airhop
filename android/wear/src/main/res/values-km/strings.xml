@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">មិនទាន់អាន</string>
+  <string name="watch_open_phone">បើក Airhop លើទូរស័ព្ទ</string>
+  <string name="watch_phone_away">ទូរស័ព្ទមិនបានភ្ជាប់</string>
+  <string name="watch_panic">លុបសម្អាតបន្ទាន់</string>
+  <string name="watch_confirm_title">លុបសម្អាតទូរស័ព្ទឬ?</string>
+  <string name="watch_confirm_body">បំផ្លាញកូនសោ សារ និង ecash ទាំងអស់លើទូរស័ព្ទរបស់អ្នក។ សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។</string>
+  <string name="watch_wipe_now">លុបសម្អាតឥឡូវ</string>
+  <string name="watch_cancel">បោះបង់</string>
+  <string name="watch_wiping">កំពុងលុបសម្អាត</string>
+  <string name="watch_wiped">បានលុបសម្អាតទូរស័ព្ទ</string>
+  <string name="watch_keys_kept">មិនអាចបំផ្លាញកូនសោបានទេ។ សូមដោះសោទូរស័ព្ទ រួចបើក Airhop។</string>
+  <string name="watch_unconfirmed">មិនអាចបញ្ជាក់បានទេ។ សូមពិនិត្យទូរស័ព្ទរបស់អ្នក។</string>
+  <string name="watch_done">រួចរាល់</string>
+  <string name="watch_widget_description">សារមិនទាន់អានលើទូរស័ព្ទរបស់អ្នក</string>
+  <string name="watch_unread_count">មិនទាន់អាន៖ %1$s</string>
+</resources>

@@ -1,0 +1,10 @@
+/* Keys mirror ios/Airhop/Info.plist, the English copy. Guarded by npm run i18n:native. */
+
+"NSBluetoothAlwaysUsageDescription" = "Airhop wuxuu u isticmaalaa Bluetooth si uu ula xiriiro qalabka u dhow ee shabagga ku jira.";
+"NSLocalNetworkUsageDescription" = "Airhop wuxuu u isticmaalaa shabakadda maxalliga ah si uu si toos ah ugu xirmo qalabka u dhow, si xog badan loogu wareejiyo (muuqaallo, faylal waaweyn).";
+"NSCameraUsageDescription" = "Airhop wuxuu u isticmaalaa kamaradda si uu u akhriyo koodhka QR ee xiriir, iyo si uu u qaado sawiro iyo muuqaallo lala wadaago dadka u dhow.";
+"NSMicrophoneUsageDescription" = "Airhop wuxuu u isticmaalaa makarafoonka si uu u duubo fariimo cod iyo muuqaal ah, iyo si uu codka tooska ah ugu gudbiyo dadka u dhow.";
+"NSPhotoLibraryUsageDescription" = "Airhop wuxuu galaa kaydka sawiradaada si uu sawiro iyo muuqaallo ugu wadaago shabagga.";
+"NSPhotoLibraryAddUsageDescription" = "Airhop wuxuu sawiro iyo muuqaallo ku kaydiyaa kaydka sawiradaada marka aad doorato inaad mid kaydiso, iyo marka aad soo dejiso koodhkaaga QR.";
+"NSFaceIDUsageDescription" = "Airhop wuxuu u isticmaalaa Face ID si uu u caddeeyo inaad adigu tahay: si app-ka loo furo marka qufulka Airhop shidan yahay, iyo ka hor inta aan la muujin erayadaada soo celinta ama aqoonsigaaga loo wareejin taleefan cusub.";
+"NSLocationWhenInUseUsageDescription" = "Airhop wuxuu u isticmaalaa goobtaada qiyaasta ah si uu kuugu daro kanaalada deegaanka u dhow (waddo, magaalo, aag). Goobtaada saxda ah weligeed kama baxdo qalabkaaga.";

@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-si/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "නොකියවූ";
+"watch_open_phone" = "ඔබේ දුරකථනයේ Airhop විවෘත කරන්න";
+"watch_phone_away" = "දුරකථනය සම්බන්ධ වී නැත";
+"watch_panic" = "හදිසි මකා දැමීම";
+"watch_confirm_title" = "දුරකථනය මකා දමන්නද?";
+"watch_confirm_body" = "ඔබේ දුරකථනයේ සියලු යතුරු, පණිවිඩ සහ ecash විනාශ කරයි. මෙය අහෝසි කළ නොහැක.";
+"watch_wipe_now" = "දැන් මකා දමන්න";
+"watch_cancel" = "අවලංගු කරන්න";
+"watch_wiping" = "මකා දමමින්";
+"watch_wiped" = "දුරකථනය මකා දමන ලදී";
+"watch_keys_kept" = "යතුරු විනාශ කළ නොහැකි විය. දුරකථනය අගුලු හැර, Airhop විවෘත කරන්න.";
+"watch_unconfirmed" = "තහවුරු කළ නොහැකි විය. ඔබේ දුරකථනය පරීක්ෂා කරන්න.";
+"watch_done" = "නිමයි";
+"watch_widget_description" = "ඔබේ දුරකථනයේ නොකියවූ පණිවිඩ";
+"watch_unread_count" = "නොකියවූ: %1$@";

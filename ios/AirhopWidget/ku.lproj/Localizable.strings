@@ -1,0 +1,10 @@
+/* Written from android/app/src/main/res/values-ku/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"mesh_bluetooth_off" = "Bluetooth girtî ye · skan nake";
+"widget_label" = "Kesên li nêzîk";
+"widget_description" = "Kesên li nêzîk, û kengî hatin hejmartin";
+"widget_nobody" = "kes li nêzîk nîne";
+"widget_as_of" = "di %1$@ de";
+"widget_paused" = "Tevn rawestiyaye";
+"widget_unset" = "Airhopê veke";
+"widget_stale" = "Ji bo nûkirinê Airhopê veke";

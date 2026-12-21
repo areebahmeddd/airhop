@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-b+ckb/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "نەخوێندراوە";
+"watch_open_phone" = "Airhop لەسەر مۆبایلەکەتان بکەنەوە";
+"watch_phone_away" = "مۆبایل پەیوەست نییە";
+"watch_panic" = "سڕینەوەی بەپەلە";
+"watch_confirm_title" = "مۆبایلەکەتان بسڕدرێتەوە؟";
+"watch_confirm_body" = "هەموو کلیل، پەیام و ecash لەسەر مۆبایلەکەتان لەناو دەبات. ناتوانرێت ئەم کارە بگەڕێندرێتەوە.";
+"watch_wipe_now" = "دەستبەجێ سڕینەوە";
+"watch_cancel" = "پاشگەزبوونەوە";
+"watch_wiping" = "دەسڕدرێتەوە";
+"watch_wiped" = "مۆبایل سڕایەوە";
+"watch_keys_kept" = "نەتوانرا کلیلەکان لەناو ببرێن. قفڵی مۆبایلەکەتان بکەنەوە، پاشان Airhop بکەنەوە.";
+"watch_unconfirmed" = "نەتوانرا دڵنیا بکرێتەوە. مۆبایلەکەتان بپشکنن.";
+"watch_done" = "تەواو";
+"watch_widget_description" = "پەیامە نەخوێندراوەکانی سەر مۆبایلەکەتان";
+"watch_unread_count" = "نەخوێندراوە: %1$@";

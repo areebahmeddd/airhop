@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Pa li</string>
+  <string name="watch_open_phone">Louvri Airhop sou telefòn ou</string>
+  <string name="watch_phone_away">Telefòn nan pa konekte</string>
+  <string name="watch_panic">Destriksyon ijans</string>
+  <string name="watch_confirm_title">Detwi telefòn ou?</string>
+  <string name="watch_confirm_body">Detwi tout kle, mesaj ak ecash sou telefòn ou. Ou pa ka defèt sa.</string>
+  <string name="watch_wipe_now">Detwi kounye a</string>
+  <string name="watch_cancel">Anile</string>
+  <string name="watch_wiping">Ap detwi</string>
+  <string name="watch_wiped">Destriksyon an fèt</string>
+  <string name="watch_keys_kept">Kle yo pa t ka detwi. Louvri telefòn ou, apre sa louvri Airhop.</string>
+  <string name="watch_unconfirmed">Pa t ka konfime. Gade telefòn ou.</string>
+  <string name="watch_done">Fini</string>
+  <string name="watch_widget_description">Mesaj ou pa li sou telefòn ou</string>
+  <string name="watch_unread_count">Pa li: %1$s</string>
+</resources>

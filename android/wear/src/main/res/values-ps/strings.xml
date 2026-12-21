@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">نالوستي</string>
+  <string name="watch_open_phone">په خپل تلیفون کې Airhop پرانیزئ</string>
+  <string name="watch_phone_away">تلیفون وصل نه دی</string>
+  <string name="watch_panic">بېړنۍ پاکونه</string>
+  <string name="watch_confirm_title">ستاسو تلیفون پاک شي؟</string>
+  <string name="watch_confirm_body">ستاسو په تلیفون کې ټول کیلي، پیغامونه او ecash له منځه وړي. دا بېرته نه شي ګرځول کېدای.</string>
+  <string name="watch_wipe_now">همدا اوس پاک کړئ</string>
+  <string name="watch_cancel">لغوه کړئ</string>
+  <string name="watch_wiping">پاکېږي</string>
+  <string name="watch_wiped">تلیفون پاک شو</string>
+  <string name="watch_keys_kept">کیلي له منځه ونه وړل شوې. خپل تلیفون خلاص کړئ، بیا Airhop پرانیزئ.</string>
+  <string name="watch_unconfirmed">تایید نه شو. خپل تلیفون وګورئ.</string>
+  <string name="watch_done">بشپړ</string>
+  <string name="watch_widget_description">ستاسو په تلیفون کې نالوستي پیغامونه</string>
+  <string name="watch_unread_count">نالوستي: %1$s</string>
+</resources>
