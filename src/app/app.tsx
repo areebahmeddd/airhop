@@ -183,9 +183,8 @@ type MainTab = "chats" | "mesh" | "wallet" | "profile";
 registerBootStartTask();
 registerKeepAliveTask();
 
-// A watch's panic request can wake the app with nothing mounted (a headless
-// Android task, an iOS wake before the first frame), so this wipe runs with no
-// screen. The mesh goes first, as on the You tab, so nothing it receives is
+// A watch's panic request can wake Android into a headless task with nothing
+// mounted, so this wipe runs with no screen. The mesh goes first, as on the You tab, so nothing it receives is
 // written back into the stores being cleared. AppContent swaps in its own wipe
 // while it is up, so the wiping screen covers the rest.
 startWatchLink(async () => {
@@ -551,8 +550,10 @@ function AppContent(): React.JSX.Element {
 
   // A wipe a watch asked for lands where the KeysUnreadable "Start over" does:
   // the wiping screen first, then onboarding. Unmounted, the watch link falls
-  // back to the wipe registered at module load. Declared after the mount
-  // effect, so eraseAndBootRef is set by the time this runs.
+  // back to the wipe registered at module load. Registering also answers a
+  // request that woke the app, so an iOS relaunch is answered here, by this
+  // wipe. Declared after the mount effect, so eraseAndBootRef is set by the
+  // time this runs and the boot it started is superseded.
   useEffect(() => {
     setWatchWipeRunner(() => {
       resetShellToFirstRun();

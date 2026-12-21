@@ -138,7 +138,7 @@ describe("panic request", () => {
     const fallback = jest.fn();
     mockTake.mockResolvedValueOnce("r1");
     link.startWatchLink(fallback);
-    await flush();
+    await link.answerPanicRequest();
     expect(fallback).not.toHaveBeenCalled();
     expect(sent().at(-1)).toEqual({
       v: 1,
@@ -170,7 +170,7 @@ describe("panic request", () => {
     const fallback = jest.fn(() => Promise.resolve({ keysDestroyed: true }));
     mockTake.mockResolvedValueOnce("r3");
     link.startWatchLink(fallback);
-    await flush();
+    await link.answerPanicRequest();
     expect(fallback).toHaveBeenCalledTimes(1);
   });
 
@@ -198,20 +198,47 @@ describe("panic request", () => {
     const fallback = jest.fn();
     mockTake.mockResolvedValueOnce("r6");
     link.startWatchLink(fallback);
-    await flush();
+    await link.answerPanicRequest();
     expect(fallback).not.toHaveBeenCalled();
     expect(sent().some((s) => "answer" in (s as object))).toBe(false);
     expect(mockEnd).toHaveBeenCalledTimes(1);
   });
 
-  it("gives every caller the one answer in flight", async () => {
-    link.startWatchLink(jest.fn());
-    await flush();
+  it("gives every caller the answer in flight, then takes again", async () => {
+    settings.getState().setWatchPanicEnabled(true);
+    const fallback = jest.fn(() => Promise.resolve({ keysDestroyed: true }));
+    link.startWatchLink(fallback);
     mockTake.mockClear().mockResolvedValueOnce("r7");
     const first = link.answerPanicRequest();
     const second = link.answerPanicRequest();
     expect(second).toBe(first);
     await first;
+    // The second call's request may have landed after the first take.
+    expect(mockTake).toHaveBeenCalledTimes(2);
+    expect(fallback).toHaveBeenCalledTimes(1);
+  });
+
+  it("answers a request that woke the app once a screen registers, not before", async () => {
+    settings.getState().setWatchPanicEnabled(true);
+    const fallback = jest.fn(() => Promise.resolve({ keysDestroyed: true }));
+    const screen = jest.fn(() => Promise.resolve({ keysDestroyed: true }));
+    mockTake.mockResolvedValueOnce("r8");
+    link.startWatchLink(fallback);
+    await flush();
+    expect(mockTake).not.toHaveBeenCalled();
+    link.setWatchWipeRunner(screen);
+    await flush();
+    expect(screen).toHaveBeenCalledTimes(1);
+    expect(fallback).not.toHaveBeenCalled();
+    expect(sent().at(-1)).toMatchObject({
+      answer: { id: "r8", outcome: "erased" },
+    });
+  });
+
+  it("ends nothing when no request was waiting", async () => {
+    link.startWatchLink(jest.fn());
+    await link.answerPanicRequest();
     expect(mockTake).toHaveBeenCalledTimes(1);
+    expect(mockEnd).not.toHaveBeenCalled();
   });
 });

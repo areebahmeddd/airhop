@@ -63,6 +63,7 @@ let lastAnswer: PanicAnswer | null = null;
 let lastSent: string | null = null;
 let timer: ReturnType<typeof setTimeout> | null = null;
 let inFlight: Promise<void> | null = null;
+let again = false;
 
 // The same number as the app icon badge (notification-pipeline), muted
 // conversations left out, so the wrist and the phone never disagree.
@@ -96,16 +97,32 @@ function schedulePush(): void {
 // The wipe a watch request runs while the app is on screen: the same path as
 // the You tab's, so the wiping screen covers it and onboarding follows. Without
 // one, the fallback given to startWatchLink runs the wipe with no screen.
+//
+// A screen registering is also when a request that woke the app gets
+// answered. An iOS relaunch fires its event before anything listens, and
+// answering it any earlier would run the headless wipe while the app mounts
+// and boots on the identity being erased.
 export function setWatchWipeRunner(runner: WipeRunner | null): void {
   screenRunner = runner;
+  if (runner !== null) void answerPanicRequest();
 }
 
 // Answers the request waiting in native, if any. Every path that might have
-// one calls this, and each gets the same answer in flight: the Android headless
-// task must not end, and let its timers pause, while a wipe it found already
-// running is still going.
+// one calls this, and each gets the answer in flight: the Android headless task
+// must not end, and let its timers pause, while a wipe it found already running
+// is still going. A call during one takes again once it settles, since the
+// request it was made for may have landed after that answer's take.
 export function answerPanicRequest(): Promise<void> {
-  inFlight ??= respond().finally(() => {
+  if (inFlight !== null) {
+    again = true;
+    return inFlight;
+  }
+  inFlight = (async () => {
+    do {
+      again = false;
+      await respond();
+    } while (again);
+  })().finally(() => {
     inFlight = null;
   });
   return inFlight;
@@ -113,9 +130,11 @@ export function answerPanicRequest(): Promise<void> {
 
 async function respond(): Promise<void> {
   if (!NativeAirhopWatch) return;
+  const id = await NativeAirhopWatch.takePanicRequest().catch(() => null);
+  // Nothing taken, nothing to end: ending here could close the iOS background
+  // task of a request that landed after the take.
+  if (id === null) return;
   try {
-    const id = await NativeAirhopWatch.takePanicRequest().catch(() => null);
-    if (id === null) return;
     // A wipe already running from the phone. A second would race it, and its
     // result is not this request's to report, so the watch is left to say it
     // could not confirm.
@@ -140,7 +159,7 @@ async function respond(): Promise<void> {
 }
 
 // Idempotent. `fallback` runs a watch-requested wipe when no screen has set a
-// runner: a headless Android task, or an iOS relaunch before the app mounts.
+// runner, which in practice is a headless Android task.
 export function startWatchLink(fallback: WipeRunner): void {
   fallbackRunner = fallback;
   if (started || !NativeAirhopWatch) return;
@@ -161,6 +180,4 @@ export function startWatchLink(fallback: WipeRunner): void {
       () => void answerPanicRequest(),
     );
   }
-  // A request that woke the app arrives before anything listens.
-  void answerPanicRequest();
 }
