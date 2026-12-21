@@ -75,7 +75,7 @@ class UnreadTileService : TileService() {
                             text(getString(R.string.watch_open_phone).layoutString, maxLines = 3)
                         } else {
                             text(
-                                formatCount(state.unread).layoutString,
+                                state.unread.toString().layoutString,
                                 typography = Typography.DISPLAY_LARGE,
                             )
                         }

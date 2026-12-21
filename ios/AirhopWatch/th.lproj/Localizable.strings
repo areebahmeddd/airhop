@@ -1,0 +1,18 @@
+/* Written from android/wear/src/main/res/values-th/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "ยังไม่ได้อ่าน";
+"watch_open_phone" = "เปิด Airhop บนโทรศัพท์ของคุณ";
+"watch_phone_away" = "ไม่ได้เชื่อมต่อโทรศัพท์";
+"watch_panic" = "ล้างข้อมูลฉุกเฉิน";
+"watch_panic_off" = "เปิดใช้ใน Airhop บนโทรศัพท์ของคุณ";
+"watch_confirm_title" = "ล้างข้อมูลโทรศัพท์ไหม";
+"watch_confirm_body" = "ทำลายกุญแจ ข้อความ และ ecash ทั้งหมดบนโทรศัพท์ของคุณ ย้อนกลับไม่ได้";
+"watch_wipe_now" = "ล้างเดี๋ยวนี้";
+"watch_cancel" = "ยกเลิก";
+"watch_wiping" = "กำลังล้าง";
+"watch_wiped" = "ล้างข้อมูลโทรศัพท์แล้ว";
+"watch_keys_kept" = "ทำลายกุญแจไม่สำเร็จ ปลดล็อกโทรศัพท์ แล้วเปิด Airhop";
+"watch_unconfirmed" = "ยืนยันไม่ได้ ตรวจดูโทรศัพท์ของคุณ";
+"watch_done" = "เสร็จสิ้น";
+"watch_widget_description" = "ข้อความที่ยังไม่ได้อ่านบนโทรศัพท์ของคุณ";
+"watch_unread_count" = "ยังไม่ได้อ่าน: %1$@";

@@ -1,0 +1,18 @@
+/* Written from android/wear/src/main/res/values/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Unread";
+"watch_open_phone" = "Open Airhop on your phone";
+"watch_phone_away" = "Phone not connected";
+"watch_panic" = "Panic wipe";
+"watch_panic_off" = "Turn this on in Airhop on your phone";
+"watch_confirm_title" = "Wipe your phone?";
+"watch_confirm_body" = "Destroys all keys, messages and ecash on your phone. This cannot be undone.";
+"watch_wipe_now" = "Wipe now";
+"watch_cancel" = "Cancel";
+"watch_wiping" = "Wiping";
+"watch_wiped" = "Phone wiped";
+"watch_keys_kept" = "Keys could not be destroyed. Unlock your phone, then open Airhop.";
+"watch_unconfirmed" = "Could not confirm. Check your phone.";
+"watch_done" = "Done";
+"watch_widget_description" = "Unread messages on your phone";
+"watch_unread_count" = "Unread: %1$@";

@@ -1,0 +1,18 @@
+/* Written from android/wear/src/main/res/values-sv/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Olästa";
+"watch_open_phone" = "Öppna Airhop på telefonen";
+"watch_phone_away" = "Telefonen är inte ansluten";
+"watch_panic" = "Panikrensning";
+"watch_panic_off" = "Slå på det här i Airhop på telefonen";
+"watch_confirm_title" = "Rensa telefonen?";
+"watch_confirm_body" = "Förstör alla nycklar, meddelanden och all ecash på telefonen. Det går inte att ångra.";
+"watch_wipe_now" = "Rensa nu";
+"watch_cancel" = "Avbryt";
+"watch_wiping" = "Rensar";
+"watch_wiped" = "Telefonen rensad";
+"watch_keys_kept" = "Nycklarna kunde inte förstöras. Lås upp telefonen och öppna sedan Airhop.";
+"watch_unconfirmed" = "Kunde inte bekräftas. Titta på telefonen.";
+"watch_done" = "Klar";
+"watch_widget_description" = "Olästa meddelanden på telefonen";
+"watch_unread_count" = "Olästa: %1$@";

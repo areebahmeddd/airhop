@@ -1,0 +1,18 @@
+/* Written from android/wear/src/main/res/values-ms/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Belum dibaca";
+"watch_open_phone" = "Buka Airhop pada telefon anda";
+"watch_phone_away" = "Telefon tidak bersambung";
+"watch_panic" = "Pembersihan panik";
+"watch_panic_off" = "Hidupkan ini dalam Airhop pada telefon anda";
+"watch_confirm_title" = "Bersihkan telefon anda?";
+"watch_confirm_body" = "Memusnahkan semua kunci, mesej dan ecash pada telefon anda. Tindakan ini tidak boleh dibuat asal.";
+"watch_wipe_now" = "Bersihkan sekarang";
+"watch_cancel" = "Batal";
+"watch_wiping" = "Membersihkan";
+"watch_wiped" = "Telefon dibersihkan";
+"watch_keys_kept" = "Kunci tidak dapat dimusnahkan. Buka kunci telefon anda, kemudian buka Airhop.";
+"watch_unconfirmed" = "Tidak dapat disahkan. Semak telefon anda.";
+"watch_done" = "Selesai";
+"watch_widget_description" = "Mesej belum dibaca pada telefon anda";
+"watch_unread_count" = "Belum dibaca: %1$@";

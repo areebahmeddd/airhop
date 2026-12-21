@@ -2,8 +2,6 @@
 // drives. Pure, so a unit test covers both without a watch.
 package org.onemindlabs.airhop.wear
 
-import java.text.NumberFormat
-import java.util.Locale
 import org.json.JSONException
 import org.json.JSONObject
 
@@ -86,8 +84,3 @@ fun PanicStatus.after(state: WatchState?): PanicStatus {
         }
     return PanicStatus.Finished(result)
 }
-
-// In the watch's own digits, which Persian and Bengali, among others, write
-// differently.
-fun formatCount(count: Int, locale: Locale = Locale.getDefault()): String =
-    NumberFormat.getIntegerInstance(locale).format(count)

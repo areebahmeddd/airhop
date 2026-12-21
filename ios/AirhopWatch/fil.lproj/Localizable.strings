@@ -1,0 +1,18 @@
+/* Written from android/wear/src/main/res/values-b+fil/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Hindi pa nababasa";
+"watch_open_phone" = "Buksan ang Airhop sa iyong telepono";
+"watch_phone_away" = "Hindi nakakonekta ang telepono";
+"watch_panic" = "Panic wipe";
+"watch_panic_off" = "I-on ito sa Airhop sa iyong telepono";
+"watch_confirm_title" = "Linisin ang telepono mo?";
+"watch_confirm_body" = "Winawasak ang lahat ng susi, mensahe at ecash sa iyong telepono. Hindi na ito maibabalik.";
+"watch_wipe_now" = "Maglinis na";
+"watch_cancel" = "Kanselahin";
+"watch_wiping" = "Naglilinis";
+"watch_wiped" = "Nalinis na ang telepono";
+"watch_keys_kept" = "Hindi nawasak ang mga susi. I-unlock ang telepono mo, saka buksan ang Airhop.";
+"watch_unconfirmed" = "Hindi makumpirma. Tingnan ang iyong telepono.";
+"watch_done" = "Tapos na";
+"watch_widget_description" = "Mga hindi pa nababasang mensahe sa iyong telepono";
+"watch_unread_count" = "Hindi pa nababasa: %1$@";

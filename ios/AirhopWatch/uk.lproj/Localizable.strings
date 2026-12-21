@@ -1,0 +1,18 @@
+/* Written from android/wear/src/main/res/values-uk/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Непрочитані";
+"watch_open_phone" = "Відкрийте Airhop на телефоні";
+"watch_phone_away" = "Телефон не підключено";
+"watch_panic" = "Екстрене стирання";
+"watch_panic_off" = "Увімкніть це в Airhop на телефоні";
+"watch_confirm_title" = "Стерти телефон?";
+"watch_confirm_body" = "Знищує всі ключі, повідомлення та ecash на телефоні. Це не можна скасувати.";
+"watch_wipe_now" = "Стерти зараз";
+"watch_cancel" = "Скасувати";
+"watch_wiping" = "Стираємо";
+"watch_wiped" = "Телефон стерто";
+"watch_keys_kept" = "Не вдалося знищити ключі. Розблокуйте телефон, а потім відкрийте Airhop.";
+"watch_unconfirmed" = "Не вдалося підтвердити. Перевірте телефон.";
+"watch_done" = "Готово";
+"watch_widget_description" = "Непрочитані повідомлення на телефоні";
+"watch_unread_count" = "Непрочитані: %1$@";

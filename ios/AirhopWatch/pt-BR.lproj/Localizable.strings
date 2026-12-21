@@ -1,0 +1,18 @@
+/* Written from android/wear/src/main/res/values-pt-rBR/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Não lidas";
+"watch_open_phone" = "Abra o Airhop no seu celular";
+"watch_phone_away" = "Celular não conectado";
+"watch_panic" = "Limpeza de emergência";
+"watch_panic_off" = "Ative isso no Airhop do seu celular";
+"watch_confirm_title" = "Apagar seu celular?";
+"watch_confirm_body" = "Destrói todas as chaves, mensagens e ecash do seu celular. Não dá para desfazer.";
+"watch_wipe_now" = "Apagar agora";
+"watch_cancel" = "Cancelar";
+"watch_wiping" = "Apagando";
+"watch_wiped" = "Celular apagado";
+"watch_keys_kept" = "Não foi possível destruir as chaves. Desbloqueie o celular e abra o Airhop.";
+"watch_unconfirmed" = "Não foi possível confirmar. Confira seu celular.";
+"watch_done" = "Pronto";
+"watch_widget_description" = "Mensagens não lidas no seu celular";
+"watch_unread_count" = "Não lidas: %1$@";

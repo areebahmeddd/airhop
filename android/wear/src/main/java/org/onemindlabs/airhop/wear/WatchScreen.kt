@@ -126,7 +126,7 @@ private fun HomeScreen(
                 else -> {
                     item {
                         Text(
-                            formatCount(state.unread),
+                            state.unread.toString(),
                             modifier = Modifier.fillMaxWidth(),
                             style = MaterialTheme.typography.displayLarge,
                             textAlign = TextAlign.Center,

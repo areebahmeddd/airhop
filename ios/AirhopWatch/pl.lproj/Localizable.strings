@@ -1,0 +1,18 @@
+/* Written from android/wear/src/main/res/values-pl/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Nieprzeczytane";
+"watch_open_phone" = "Otwórz Airhop na telefonie";
+"watch_phone_away" = "Telefon niepołączony";
+"watch_panic" = "Awaryjne czyszczenie";
+"watch_panic_off" = "Włącz to w Airhop na telefonie";
+"watch_confirm_title" = "Wyczyścić telefon?";
+"watch_confirm_body" = "Niszczy wszystkie klucze, wiadomości i ecash na telefonie. Tego nie można cofnąć.";
+"watch_wipe_now" = "Wyczyść teraz";
+"watch_cancel" = "Anuluj";
+"watch_wiping" = "Czyszczenie";
+"watch_wiped" = "Telefon wyczyszczony";
+"watch_keys_kept" = "Nie udało się zniszczyć kluczy. Odblokuj telefon, a potem otwórz Airhop.";
+"watch_unconfirmed" = "Nie udało się potwierdzić. Sprawdź telefon.";
+"watch_done" = "Gotowe";
+"watch_widget_description" = "Nieprzeczytane wiadomości na telefonie";
+"watch_unread_count" = "Nieprzeczytane: %1$@";

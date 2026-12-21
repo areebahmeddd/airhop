@@ -1,0 +1,18 @@
+/* Written from android/wear/src/main/res/values-nl/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Ongelezen";
+"watch_open_phone" = "Open Airhop op je telefoon";
+"watch_phone_away" = "Telefoon niet verbonden";
+"watch_panic" = "Noodwissen";
+"watch_panic_off" = "Zet dit aan in Airhop op je telefoon";
+"watch_confirm_title" = "Je telefoon wissen?";
+"watch_confirm_body" = "Vernietigt alle sleutels, berichten en ecash op je telefoon. Dit kan niet ongedaan worden gemaakt.";
+"watch_wipe_now" = "Nu wissen";
+"watch_cancel" = "Annuleren";
+"watch_wiping" = "Bezig met wissen";
+"watch_wiped" = "Telefoon gewist";
+"watch_keys_kept" = "De sleutels konden niet worden vernietigd. Ontgrendel je telefoon en open dan Airhop.";
+"watch_unconfirmed" = "Niet bevestigd. Kijk op je telefoon.";
+"watch_done" = "Klaar";
+"watch_widget_description" = "Ongelezen berichten op je telefoon";
+"watch_unread_count" = "Ongelezen: %1$@";

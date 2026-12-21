@@ -28,7 +28,8 @@ class UnreadComplicationService : SuspendingComplicationDataSourceService() {
     }
 
     private fun shortText(unread: Int): ShortTextComplicationData {
-        val count = formatCount(unread)
+        // Latin digits in every language, as the phone app writes them.
+        val count = unread.toString()
         val openApp =
             PendingIntent.getActivity(
                 this,

@@ -1,13 +1,15 @@
 // Guards the strings the OS renders, which never reach `t()` and so are invisible
 // to `catalog.test.ts`: the iOS permission prompts in `<code>.lproj/`, the
 // Android foreground-service notice and home screen widget in `values-*/`, the
-// iOS widget's tables, and the locale list Android 13's per-app picker reads.
+// iOS widget's tables, the locale list Android 13's per-app picker reads, and
+// both watch apps, which run no JS at all.
 //
 //   npm run i18n:native
-//   npm run i18n:native -- --write    rewrite the iOS widget tables first
+//   npm run i18n:native -- --write    rewrite the iOS widget and watch tables first
 //
-// The two widgets say the same words, so the iOS tables are written from the
-// Android copy rather than edited: change values-*/strings.xml, then --write.
+// The two widgets say the same words, and so do the two watch apps, so the iOS
+// tables are written from the Android copy rather than edited: change
+// values-*/strings.xml (android/wear's for the watch), then --write.
 //
 // Without it a language ships a complete catalog and still shows an English
 // system dialog, silently. Swift needs no equivalent: its `reject()` messages are
@@ -29,6 +31,7 @@ const IOS = path.join(ROOT, "ios", "Airhop");
 const PLIST = path.join(IOS, "Info.plist");
 const PBX = path.join(ROOT, "ios", "Airhop.xcodeproj", "project.pbxproj");
 const RES = path.join(ROOT, "android", "app", "src", "main", "res");
+const WEAR_RES = path.join(ROOT, "android", "wear", "src", "main", "res");
 
 // Read from the type union so this and the app cannot disagree about what
 // ships. The pseudolocale is never inferred, so it never reaches a dialog.
@@ -518,6 +521,122 @@ for (const code of codes) {
   }
 }
 
+// ---- Watch apps ----
+
+// Wear OS holds the source copy, `watch_` throughout; `app_name` is a proper
+// noun. The Apple Watch app and its complication share one set of tables
+// written from it, the way the iOS widget's are written from the phone's.
+const WATCH = path.join(ROOT, "ios", "AirhopWatch");
+const wearBase = readResources(path.join(WEAR_RES, "values", "strings.xml"));
+const watchKeys = Object.keys(wearBase).filter((k) => k.startsWith("watch_"));
+if (watchKeys.length === 0) {
+  errors.push("wear: values/strings.xml declares no watch_* strings");
+}
+
+const wearOverlays = fs
+  .readdirSync(WEAR_RES)
+  .filter((n) => n.startsWith("values-"));
+for (const [dir, code] of wanted) {
+  if (!wearOverlays.includes(dir))
+    errors.push(`wear: missing res/${dir} (${code})`);
+}
+for (const dir of wearOverlays) {
+  if (!wanted.has(dir))
+    errors.push(`wear: res/${dir} is not a language the app ships`);
+}
+
+for (const [dir, code] of wanted) {
+  const file = path.join(WEAR_RES, dir, "strings.xml");
+  if (!fs.existsSync(file)) {
+    errors.push(`wear ${code}: res/${dir} has no strings.xml`);
+    continue;
+  }
+  const strings = readResources(file);
+  for (const key of watchKeys) {
+    const value = strings[key];
+    if (value === undefined) errors.push(`wear ${code}: missing ${key}`);
+    else if (value.trim().length === 0)
+      errors.push(`wear ${code}: empty ${key}`);
+    else if (BARE_APOSTROPHE.test(value))
+      errors.push(
+        `wear ${code}: unescaped apostrophe in ${key}, write \\' instead`,
+      );
+    else if (UNESCAPED_XML.test(value))
+      errors.push(`wear ${code}: unescaped & < or > in ${key}`);
+    else if (placeholders(value) !== placeholders(wearBase[key]))
+      errors.push(`wear ${code}: ${key} placeholders differ from English`);
+  }
+  for (const key of Object.keys(strings)) {
+    if (!watchKeys.includes(key)) {
+      errors.push(`wear ${code}: unknown key ${key}`);
+    }
+  }
+}
+
+const WEAR_XML = [
+  path.join(ROOT, "android/wear/src/main/AndroidManifest.xml"),
+];
+for (const file of WEAR_XML) {
+  for (const m of fs.readFileSync(file, "utf8").matchAll(XML_COPY)) {
+    if (m[1] !== "" && !m[1].startsWith("@")) {
+      errors.push(
+        `wear: ${path.relative(ROOT, file)} has literal copy "${m[1]}"`,
+      );
+    }
+  }
+}
+
+function watchStrings(dir, strings) {
+  const lines = [
+    `/* Written from android/wear/src/main/res/${dir}/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */`,
+    "",
+    ...watchKeys.map(
+      (k) => `"${k}" = "${stringsValue(plain(strings[k] ?? ""))}";`,
+    ),
+  ];
+  return lines.join("\n") + "\n";
+}
+
+const watchLprojs = fs.existsSync(WATCH)
+  ? fs
+      .readdirSync(WATCH)
+      .filter((n) => n.endsWith(".lproj"))
+      .map((n) => n.slice(0, -".lproj".length))
+  : [];
+for (const code of watchLprojs) {
+  if (!codes.includes(code)) {
+    errors.push(`ios watch: ${code}.lproj is not a language the app ships`);
+  }
+}
+
+for (const code of codes) {
+  const dir = code === "en" ? "values" : qualifier(code);
+  const file = path.join(WEAR_RES, dir, "strings.xml");
+  if (!fs.existsSync(file)) continue; // reported above
+  const text = watchStrings(dir, readResources(file));
+  const target = path.join(WATCH, `${code}.lproj`, "Localizable.strings");
+  if (WRITE) {
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, text);
+  } else if (!fs.existsSync(target)) {
+    errors.push(`ios watch: missing ${code}.lproj/Localizable.strings`);
+  } else if (fs.readFileSync(target, "utf8") !== text) {
+    errors.push(
+      `ios watch ${code}: Localizable.strings differs from wear res/${dir}, run npm run i18n:native -- --write`,
+    );
+  }
+  // The project names the phone widget's table and the watch's by the same
+  // relative path, so both have to be there.
+  const ref = `${code}.lproj/Localizable.strings`;
+  const refs =
+    pbx.split(`${ref};`).length - 1 + (pbx.split(`${ref}";`).length - 1);
+  if (refs < 2) {
+    errors.push(
+      `ios watch ${code}: Localizable.strings not referenced by project.pbxproj`,
+    );
+  }
+}
+
 // ---- Report ----
 
 if (errors.length > 0) {
@@ -529,5 +648,6 @@ if (errors.length > 0) {
 console.log(
   `${codes.length} languages. iOS: ${plistKeys.length} permission strings each. ` +
     `Android: ${androidKeys.length + androidPlurals.length} notice and widget strings each. ` +
-    `iOS widget: ${widgetKeys.length + widgetPlurals.length} strings each.`,
+    `iOS widget: ${widgetKeys.length + widgetPlurals.length} strings each. ` +
+    `Watch apps: ${watchKeys.length} strings each.`,
 );

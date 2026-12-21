@@ -1,0 +1,18 @@
+/* Written from android/wear/src/main/res/values-fa/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "خوانده‌نشده";
+"watch_open_phone" = "Airhop را روی گوشی‌تان باز کنید";
+"watch_phone_away" = "گوشی وصل نیست";
+"watch_panic" = "پاک‌سازی اضطراری";
+"watch_panic_off" = "این را در Airhop روی گوشی‌تان روشن کنید";
+"watch_confirm_title" = "گوشی‌تان پاک شود؟";
+"watch_confirm_body" = "همهٔ کلیدها، پیام‌ها و ecash روی گوشی‌تان را نابود می‌کند. این کار برگشت‌پذیر نیست.";
+"watch_wipe_now" = "همین حالا پاک کن";
+"watch_cancel" = "لغو";
+"watch_wiping" = "در حال پاک کردن";
+"watch_wiped" = "گوشی پاک شد";
+"watch_keys_kept" = "کلیدها نابود نشدند. قفل گوشی را باز کنید و سپس Airhop را باز کنید.";
+"watch_unconfirmed" = "تأیید نشد. گوشی‌تان را بررسی کنید.";
+"watch_done" = "انجام شد";
+"watch_widget_description" = "پیام‌های خوانده‌نشده روی گوشی‌تان";
+"watch_unread_count" = "خوانده‌نشده: %1$@";

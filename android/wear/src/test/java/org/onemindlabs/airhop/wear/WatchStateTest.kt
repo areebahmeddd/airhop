@@ -1,6 +1,5 @@
 package org.onemindlabs.airhop.wear
 
-import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -94,13 +93,5 @@ class WatchStateTest {
 
         assertSame(PanicStatus.Idle, PanicStatus.Idle.after(state))
         assertSame(PanicStatus.Sending, PanicStatus.Sending.after(state))
-    }
-
-    // ---- Formatting ----
-
-    @Test
-    fun theCountIsWrittenInTheWatchsDigits() {
-        assertEquals("1,234", formatCount(1234, Locale.US))
-        assertEquals("۱۲", formatCount(12, Locale.forLanguageTag("fa")))
     }
 }
