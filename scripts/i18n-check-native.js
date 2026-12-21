@@ -573,9 +573,7 @@ for (const [dir, code] of wanted) {
   }
 }
 
-const WEAR_XML = [
-  path.join(ROOT, "android/wear/src/main/AndroidManifest.xml"),
-];
+const WEAR_XML = [path.join(ROOT, "android/wear/src/main/AndroidManifest.xml")];
 for (const file of WEAR_XML) {
   for (const m of fs.readFileSync(file, "utf8").matchAll(XML_COPY)) {
     if (m[1] !== "" && !m[1].startsWith("@")) {
