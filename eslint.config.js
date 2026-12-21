@@ -81,7 +81,7 @@ module.exports = defineConfig([
           selector:
             "Property[key.name=/^(marginLeft|marginRight|paddingLeft|paddingRight|borderLeftWidth|borderRightWidth|borderLeftColor|borderRightColor|borderTopLeftRadius|borderTopRightRadius|borderBottomLeftRadius|borderBottomRightRadius)$/]",
           message:
-            "Physical style property. Use the logical form (marginStart/marginEnd, paddingStart/paddingEnd, borderStartWidth/borderEndWidth, borderTopStartRadius/borderTopEndRadius, borderBottomStartRadius/borderBottomEndRadius) so it flips in Arabic, Persian and Urdu.",
+            "Physical style property. Use the logical form (marginStart/marginEnd, paddingStart/paddingEnd, borderStartWidth/borderEndWidth, borderTopStartRadius/borderTopEndRadius, borderBottomStartRadius/borderBottomEndRadius) so it flips in right-to-left languages.",
         },
         {
           selector:

@@ -25,32 +25,42 @@ import {
 import { am } from "./locales/am";
 import { ar } from "./locales/ar";
 import { bn } from "./locales/bn";
+import { ckb } from "./locales/ckb";
 import { de } from "./locales/de";
 import { en } from "./locales/en";
 import { es } from "./locales/es";
 import { fa } from "./locales/fa";
 import { fil } from "./locales/fil";
 import { fr } from "./locales/fr";
+import { ha } from "./locales/ha";
 import { hi } from "./locales/hi";
+import { ht } from "./locales/ht";
 import { id } from "./locales/id";
 import { it } from "./locales/it";
 import { ja } from "./locales/ja";
 import { ka } from "./locales/ka";
+import { km } from "./locales/km";
 import { ko } from "./locales/ko";
+import { ku } from "./locales/ku";
 import { mg } from "./locales/mg";
 import { ms } from "./locales/ms";
 import { my } from "./locales/my";
 import { ne } from "./locales/ne";
 import { nl } from "./locales/nl";
+import { om } from "./locales/om";
 import { pa } from "./locales/pa";
 import { pl } from "./locales/pl";
+import { ps } from "./locales/ps";
 import { ptBR } from "./locales/pt-BR";
 import { ptPT } from "./locales/pt-PT";
 import { ru } from "./locales/ru";
+import { si } from "./locales/si";
+import { so } from "./locales/so";
 import { sv } from "./locales/sv";
 import { sw } from "./locales/sw";
 import { ta } from "./locales/ta";
 import { th } from "./locales/th";
+import { ti } from "./locales/ti";
 import { tr } from "./locales/tr";
 import type { Locale, PluralKey, TranslationKey } from "./locales/types";
 import { uk } from "./locales/uk";
@@ -75,31 +85,41 @@ const REAL: Partial<Record<LanguageCode, Locale>> = {
   am,
   ar,
   bn,
+  ckb,
   de,
   es,
   fa,
   fil,
   fr,
+  ha,
   hi,
+  ht,
   id,
   it,
   ja,
   ka,
+  km,
   ko,
+  ku,
   mg,
   ms,
   my,
   ne,
   nl,
+  om,
   pa,
   pl,
+  ps,
   "pt-BR": ptBR,
   "pt-PT": ptPT,
   ru,
+  si,
+  so,
   sv,
   sw,
   ta,
   th,
+  ti,
   tr,
   uk,
   ur,
@@ -133,11 +153,13 @@ function catalogFor(code: LanguageCode): Locale {
 // catalog, sampled once and re-sampled on the foreground edge.
 
 // Retired codes a device still reports: `tl` for Filipino on Android, `in` the
-// legacy Java Indonesian. Chinese and Portuguese stay out of it, since
-// both have two variants and resolve below rather than through one alias.
+// legacy Java Indonesian. `kmr` is Kurmanji's ISO 639-3 code, which CLDR folds
+// into `ku`. Chinese and Portuguese stay out of it, since both have two
+// variants and resolve below rather than through one alias.
 const LANGUAGE_ALIASES: Record<string, LanguageCode> = {
   tl: "fil",
   in: "id",
+  kmr: "ku",
 };
 
 // The first of the phone's preferred languages that ships, the way both OSes
@@ -162,6 +184,10 @@ function matchTag(tag: string): LanguageCode | null {
   // script with no letters in common, so it is no match. Android's resource
   // layer already declines it on script; this is the same rule in JavaScript.
   if (/^pa[-_](PK|Arab)/i.test(tag)) return null;
+
+  // The script picks the Kurdish catalog, never the region: Arabic script is
+  // Sorani, and a bare `ku` is Kurmanji to CLDR and both OSes.
+  if (/^(ku|kmr)[-_]Arab/i.test(tag)) return "ckb";
 
   const base = tag.split("-")[0];
   // Neither two-variant language may match on its base alone: guessing
@@ -273,7 +299,7 @@ export function activeLanguage(pref: LanguagePreference): LanguageCode {
 // picker can say so instead of looking broken.
 //
 // The second clause is a first launch on a right-to-left phone set to a
-// language Airhop does not ship (Hebrew, Pashto): React Native mirrors the
+// language Airhop does not ship (Hebrew, Sindhi): React Native mirrors the
 // frame from the device locale, the fallback is English, and no shipped
 // language fits the frame. English is rendered, but mirrored until a restart
 // lets `applyLayoutDirection` take hold.

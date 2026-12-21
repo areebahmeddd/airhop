@@ -9,6 +9,14 @@ import { PLURAL_CATEGORIES, selectPlural } from "../plurals";
 
 const CODES = Object.keys(PLURAL_CATEGORIES);
 
+// ICU answers a language it lacks with the machine's default locale. Haitian
+// Creole is the one such language, and its rule is English's by design.
+const REFERENCE: Record<string, string> = { ht: "en" };
+
+function cldr(code: string): Intl.PluralRules {
+  return new Intl.PluralRules(REFERENCE[code] ?? code);
+}
+
 // Past the 0 to 2000 sweep: the round millions French and Spanish treat
 // specially, and large numbers whose last digits land on the teen and hundred
 // boundaries the rules test.
@@ -32,7 +40,7 @@ describe("plural rules match CLDR", () => {
   });
 
   it.each(CODES)("%s agrees with Intl.PluralRules on 0 to 2000", (code) => {
-    const reference = new Intl.PluralRules(code);
+    const reference = cldr(code);
     const disagreements: string[] = [];
     for (const n of everyInteger()) {
       const expected = reference.select(n);
@@ -49,7 +57,7 @@ describe("plural rules match CLDR", () => {
   it.each(CODES)(
     "%s agrees with Intl.PluralRules on the edge cases",
     (code) => {
-      const reference = new Intl.PluralRules(code);
+      const reference = cldr(code);
       const disagreements: string[] = [];
       for (const n of EDGE_CASES) {
         const expected = reference.select(n);
@@ -67,8 +75,7 @@ describe("plural rules match CLDR", () => {
   it.each(CODES)("%s declares exactly the categories CLDR reports", (code) => {
     // PLURAL_CATEGORIES drives what a translator must supply, so a wrong entry
     // means a form nothing selects, or a missing form at runtime.
-    const reference = new Intl.PluralRules(code).resolvedOptions()
-      .pluralCategories;
+    const reference = cldr(code).resolvedOptions().pluralCategories;
     expect([code, [...PLURAL_CATEGORIES[code]].sort()]).toEqual([
       code,
       [...reference].sort(),

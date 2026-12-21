@@ -103,10 +103,10 @@ describe("terminal punctuation", () => {
   // "1.5" and "e.g."; CJK writes no space and its terminators never appear
   // inside a number. Thai is exempt: it has no sentence-final punctuation at
   // all, and the stops it does write are abbreviation markers.
-  const SENTENCE_BREAK = /[.!?؟۔।።။]["'”»)]?\s|[。！？]/u;
+  const SENTENCE_BREAK = /[.!?؟۔।።။។]["'”»)]?\s|[。！？]/u;
   // A trailing placeholder is terminated by whatever fills it. Only the final
   // position counts; one mid-string still needs real punctuation after it.
-  const TERMINATED = /([.!?…؟۔।።။。！？]["'”»)]?|\{\w+\})$/u;
+  const TERMINATED = /([.!?…؟۔।።။។。！？]["'”»)]?|\{\w+\})$/u;
 
   const PROSE = CODES.filter(
     (code) => code !== PSEUDO_LANGUAGE && code !== "th",
@@ -427,7 +427,7 @@ describe("the pseudolocale bounds every real translation", () => {
 // `mymr` for Burmese and `arabext` for Persian.
 describe("numerals", () => {
   const NON_LATIN_DIGIT =
-    /[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF\u0BE6-\u0BEF\u0E50-\u0E59\u1040-\u1049\u1369-\u1371\uFF10-\uFF19]/u;
+    /[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF\u0BE6-\u0BEF\u0DE6-\u0DEF\u0E50-\u0E59\u1040-\u1049\u17E0-\u17E9\u1369-\u1371\uFF10-\uFF19]/u;
 
   for (const code of CODES) {
     it(`${code} writes numbers in the digits the app renders`, () => {

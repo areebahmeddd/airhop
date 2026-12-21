@@ -135,12 +135,12 @@ function readPluralCategories() {
 // Latin protocol names.
 const FOREIGN_SCRIPT = /[぀-ヿ㐀-䶿一-鿿가-힯ሀ-፿]/u;
 
-// The languages that legitimately contain those blocks.
-const CJK_LANGUAGES = new Set(["ja", "ko", "zh-Hans", "zh-Hant", "am"]);
+// The languages written in those blocks.
+const OWN_SCRIPT = new Set(["ja", "ko", "zh-Hans", "zh-Hant", "am", "ti"]);
 
 function validate(code, english, translated, categories) {
   const errors = [];
-  const checkScript = !CJK_LANGUAGES.has(code);
+  const checkScript = !OWN_SCRIPT.has(code);
 
   const enKeys = Object.keys(english.strings);
   const trKeys = Object.keys(translated.strings ?? {});

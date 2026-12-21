@@ -65,9 +65,9 @@ interface SettingsState {
   // is required to apply a right-to-left layout direction.
   language: LanguagePreference;
   // Language recorded for the native layout direction, read once during i18n
-  // startup to tell Arabic, Persian and Urdu apart. Reset carries it through,
-  // and so does the panic wipe (it resets after clearing storage), since the
-  // native RTL flag it describes survives both.
+  // startup to tell the right-to-left languages apart. Reset carries it
+  // through, and so does the panic wipe (it resets after clearing storage),
+  // since the native RTL flag it describes survives both.
   frameLanguage: LanguageCode | null;
   // Seconds to hold a sent message for undo. Zero sends immediately.
   undoSendSeconds: number;

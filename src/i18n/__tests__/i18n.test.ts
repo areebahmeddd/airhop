@@ -40,8 +40,8 @@ describe("language table", () => {
     // Facts about languages, not a record of translation progress, so the table
     // does not grow as catalogs land. The literal is the tripwire: adding a
     // language is meant to fail here once.
-    expect(LANGUAGE_ORDER).toHaveLength(35);
-    expect(new Set(LANGUAGE_ORDER).size).toBe(35);
+    expect(LANGUAGE_ORDER).toHaveLength(45);
+    expect(new Set(LANGUAGE_ORDER).size).toBe(45);
   });
 
   it("keeps the pseudolocale out of the language list", () => {
@@ -63,7 +63,7 @@ describe("language table", () => {
 
   it("marks exactly the right-to-left languages", () => {
     const rtl = LANGUAGE_ORDER.filter(isRTL);
-    expect(rtl.sort()).toEqual(["ar", "fa", "ur"]);
+    expect(rtl.sort()).toEqual(["ar", "ckb", "fa", "ps", "ur"]);
   });
 
   it("gives every language a distinct short code and endonym", () => {
@@ -129,7 +129,7 @@ describe("which language is on screen", () => {
 });
 
 describe("a mirrored frame with nothing to fill it", () => {
-  // A first launch on a phone set to Hebrew or Pashto: React Native mirrors
+  // A first launch on a phone set to Hebrew or Sindhi: React Native mirrors
   // the frame from the device locale, and no shipped language reads right to
   // left in its place, so English is rendered. Mirrored, it needs the restart
   // that `applyLayoutDirection` has already queued.
@@ -239,6 +239,13 @@ describe("device language", () => {
     // Gurmukhi is the catalog; Pakistan reads Shahmukhi and cannot use it.
     ["pa-PK", "en"],
     ["pa-Arab-PK", "en"],
+    // Kurdish is two scripts: the script decides, never the region.
+    ["ckb-IQ", "ckb"],
+    ["ku-Arab", "ckb"],
+    ["ku-Arab-IQ", "ckb"],
+    ["ku-IQ", "ku"],
+    ["ku-Latn-SY", "ku"],
+    ["kmr", "ku"],
     ["", "en"],
   ])("resolves %s to %s", (tag, expected) => {
     expect(languageForTags([tag])).toBe(expected);

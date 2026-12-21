@@ -24,25 +24,35 @@ export type LanguageCode =
   | "fr"
   | "ka"
   | "de"
+  | "ht"
+  | "ha"
   | "hi"
   | "id"
   | "it"
   | "ja"
+  | "km"
   | "ko"
+  | "ku"
+  | "ckb"
   | "mg"
   | "ms"
   | "ne"
+  | "om"
+  | "ps"
   | "fa"
   | "pl"
   | "pt-BR"
   | "pt-PT"
   | "pa"
   | "ru"
+  | "si"
+  | "so"
   | "es"
   | "sw"
   | "sv"
   | "ta"
   | "th"
+  | "ti"
   | "tr"
   | "uk"
   | "ur"
@@ -70,6 +80,8 @@ export type ScriptClass =
   | "tamil"
   | "bengali"
   | "gurmukhi"
+  | "sinhala"
+  | "khmer"
   | "georgian";
 
 export interface LanguageSpec {
@@ -199,6 +211,24 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     direction: "ltr",
     script: "latin",
   },
+  ht: {
+    code: "ht",
+    shortCode: "HT",
+    endonym: "kreyòl ayisyen",
+    englishName: "Haitian Creole",
+    nameKey: "settings.language.ht",
+    direction: "ltr",
+    script: "latin",
+  },
+  ha: {
+    code: "ha",
+    shortCode: "HA",
+    endonym: "hausa",
+    englishName: "Hausa",
+    nameKey: "settings.language.ha",
+    direction: "ltr",
+    script: "latin",
+  },
   hi: {
     code: "hi",
     shortCode: "HI",
@@ -235,6 +265,15 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     direction: "ltr",
     script: "japanese",
   },
+  km: {
+    code: "km",
+    shortCode: "KM",
+    endonym: "ខ្មែរ",
+    englishName: "Khmer",
+    nameKey: "settings.language.km",
+    direction: "ltr",
+    script: "khmer",
+  },
   ko: {
     code: "ko",
     shortCode: "KO",
@@ -243,6 +282,26 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     nameKey: "settings.language.ko",
     direction: "ltr",
     script: "hangul",
+  },
+  // Kurdish is two catalogs in two scripts, so each row names its dialect and
+  // carries its ISO 639-3 short code.
+  ku: {
+    code: "ku",
+    shortCode: "KMR",
+    endonym: "kurdî (kurmancî)",
+    englishName: "Kurdish (Kurmanji)",
+    nameKey: "settings.language.ku",
+    direction: "ltr",
+    script: "latin",
+  },
+  ckb: {
+    code: "ckb",
+    shortCode: "CKB",
+    endonym: "کوردی (سۆرانی)",
+    englishName: "Kurdish (Sorani)",
+    nameKey: "settings.language.ckb",
+    direction: "rtl",
+    script: "arabic",
   },
   mg: {
     code: "mg",
@@ -270,6 +329,24 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     nameKey: "settings.language.ne",
     direction: "ltr",
     script: "devanagari",
+  },
+  om: {
+    code: "om",
+    shortCode: "OM",
+    endonym: "afaan oromoo",
+    englishName: "Oromo",
+    nameKey: "settings.language.om",
+    direction: "ltr",
+    script: "latin",
+  },
+  ps: {
+    code: "ps",
+    shortCode: "PS",
+    endonym: "پښتو",
+    englishName: "Pashto",
+    nameKey: "settings.language.ps",
+    direction: "rtl",
+    script: "arabic",
   },
   fa: {
     code: "fa",
@@ -325,6 +402,24 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     direction: "ltr",
     script: "cyrillic",
   },
+  si: {
+    code: "si",
+    shortCode: "SI",
+    endonym: "සිංහල",
+    englishName: "Sinhala",
+    nameKey: "settings.language.si",
+    direction: "ltr",
+    script: "sinhala",
+  },
+  so: {
+    code: "so",
+    shortCode: "SO",
+    endonym: "soomaali",
+    englishName: "Somali",
+    nameKey: "settings.language.so",
+    direction: "ltr",
+    script: "latin",
+  },
   es: {
     code: "es",
     shortCode: "ES",
@@ -369,6 +464,15 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     nameKey: "settings.language.th",
     direction: "ltr",
     script: "thai",
+  },
+  ti: {
+    code: "ti",
+    shortCode: "TI",
+    endonym: "ትግርኛ",
+    englishName: "Tigrinya",
+    nameKey: "settings.language.ti",
+    direction: "ltr",
+    script: "ethiopic",
   },
   tr: {
     code: "tr",
