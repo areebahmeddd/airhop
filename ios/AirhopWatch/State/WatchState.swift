@@ -103,11 +103,17 @@ enum PanicStatus: Equatable {
   case finished(PanicResult)
 
   // A wait ends only on the answer to its own request: the state keeps the
-  // last answer, so one to an earlier request may still be riding on it.
-  func after(_ state: WatchState?) -> PanicStatus {
-    guard case .waiting(let id) = self, let answer = state?.answer, answer.id == id else {
-      return self
+  // last answer, so one to an earlier request may still be riding on it. The
+  // answer to `request` also replaces "Could not confirm" when it arrives late,
+  // after a wrist down or a slow phone outlasted the watch's patience.
+  func after(_ state: WatchState?, request: String?) -> PanicStatus {
+    let id: String?
+    switch self {
+    case .waiting(let waiting): id = waiting
+    case .finished(.unconfirmed): id = request
+    default: id = nil
     }
+    guard let id, let answer = state?.answer, answer.id == id else { return self }
     switch answer.outcome {
     case .erased: return .finished(.erased)
     case .keysKept: return .finished(.keysKept)

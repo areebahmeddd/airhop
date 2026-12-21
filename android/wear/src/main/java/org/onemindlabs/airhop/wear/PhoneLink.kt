@@ -22,6 +22,10 @@ internal object PhoneLink {
     val stateUri: Uri =
         Uri.Builder().scheme(PutDataRequest.WEAR_URI_SCHEME).path(WatchLink.STATE_PATH).build()
 
+    // The listener's filter needs a host, or it ignores the path: `*` is any
+    // node, the one phone included.
+    val stateFilterUri: Uri = stateUri.buildUpon().authority("*").build()
+
     // The newest state the Data Layer holds on this watch. It keeps the last
     // DataItem through a restart and while the phone is away, so this answers
     // without the phone in reach.

@@ -21,7 +21,7 @@ struct ContentView: View {
       // A proper noun, never translated.
       .navigationTitle(Text(verbatim: "Airhop"))
     }
-    // Cancel is the default, per Apple's guidance for a destructive action.
+    // A second, explicit tap on the destructive button, with Cancel beside it.
     .alert(Text("watch_confirm_title"), isPresented: $confirming) {
       Button(role: .destructive) {
         model.requestWipe()
@@ -46,13 +46,16 @@ struct ContentView: View {
     if let state = model.state {
       ScrollView {
         VStack(spacing: 4) {
-          // Latin digits in every language, as the phone app writes them.
-          Text(verbatim: String(state.unread))
-            .font(.system(.largeTitle, weight: .bold))
-            .monospacedDigit()
-            .privacySensitive()
-          Text("watch_unread")
-            .foregroundStyle(.secondary)
+          VStack(spacing: 4) {
+            // Latin digits in every language, as the phone app writes them.
+            Text(verbatim: String(state.unread))
+              .font(.system(.largeTitle, weight: .bold))
+              .monospacedDigit()
+              .privacySensitive()
+            Text("watch_unread")
+              .foregroundStyle(.secondary)
+          }
+          .accessibilityElement(children: .combine)
           if !dimmed {
             panicButton(state)
           }
@@ -76,9 +79,9 @@ struct ContentView: View {
     }
     .buttonStyle(.borderedProminent)
     .tint(Palette.dangerFill)
-    .disabled(!(state.panicAllowed && model.reachable))
+    .disabled(!(state.panicAllowed && model.reachable == true))
     .padding(.top, 8)
-    if !model.reachable {
+    if model.reachable == false {
       hint("watch_phone_away")
     } else if !state.panicAllowed {
       hint("watch_panic_off")

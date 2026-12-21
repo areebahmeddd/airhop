@@ -71,9 +71,16 @@ sealed interface PanicStatus {
 }
 
 // A wait ends only on the answer to its own request: the state keeps the last
-// answer, so one to an earlier request may still be riding on it.
-fun PanicStatus.after(state: WatchState?): PanicStatus {
-    if (this !is PanicStatus.Waiting) return this
+// answer, so one to an earlier request may still be riding on it. The answer to
+// `request` also replaces "Could not confirm" when it arrives late, after a slow
+// phone outlasted the watch's patience.
+fun PanicStatus.after(state: WatchState?, request: String?): PanicStatus {
+    val id =
+        when (this) {
+            is PanicStatus.Waiting -> id
+            PanicStatus.Finished(PanicResult.UNCONFIRMED) -> request
+            else -> null
+        } ?: return this
     val answer = state?.answer ?: return this
     if (answer.id != id) return this
     val result =

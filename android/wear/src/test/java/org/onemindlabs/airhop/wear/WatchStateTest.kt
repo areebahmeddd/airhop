@@ -60,7 +60,7 @@ class WatchStateTest {
 
         assertEquals(
             PanicStatus.Finished(PanicResult.ERASED),
-            PanicStatus.Waiting("mine").after(state),
+            PanicStatus.Waiting("mine").after(state, null),
         )
     }
 
@@ -69,9 +69,9 @@ class WatchStateTest {
         val waiting = PanicStatus.Waiting("mine")
         val state = WatchState(2, true, PanicAnswer("earlier", PanicOutcome.ERASED))
 
-        assertSame(waiting, waiting.after(state))
-        assertSame(waiting, waiting.after(WatchState(2, true, null)))
-        assertSame(waiting, waiting.after(null))
+        assertSame(waiting, waiting.after(state, null))
+        assertSame(waiting, waiting.after(WatchState(2, true, null), null))
+        assertSame(waiting, waiting.after(null, null))
     }
 
     @Test
@@ -83,15 +83,27 @@ class WatchStateTest {
                 PanicOutcome.REFUSED to PanicResult.REFUSED,
             )) {
             val state = WatchState(0, true, PanicAnswer("id", outcome))
-            assertEquals(PanicStatus.Finished(result), PanicStatus.Waiting("id").after(state))
+            assertEquals(PanicStatus.Finished(result), PanicStatus.Waiting("id").after(state, null))
         }
     }
 
     @Test
-    fun onlyAWaitIsEndedByAnAnswer() {
+    fun onlyAWaitOrAnUnconfirmedRequestIsEndedByAnAnswer() {
         val state = WatchState(0, true, PanicAnswer("id", PanicOutcome.ERASED))
+        val away = PanicStatus.Finished(PanicResult.PHONE_AWAY)
 
-        assertSame(PanicStatus.Idle, PanicStatus.Idle.after(state))
-        assertSame(PanicStatus.Sending, PanicStatus.Sending.after(state))
+        assertSame(PanicStatus.Idle, PanicStatus.Idle.after(state, "id"))
+        assertSame(PanicStatus.Sending, PanicStatus.Sending.after(state, "id"))
+        assertSame(away, away.after(state, "id"))
+    }
+
+    @Test
+    fun aLateAnswerReplacesCouldNotConfirm() {
+        val unconfirmed = PanicStatus.Finished(PanicResult.UNCONFIRMED)
+        val state = WatchState(0, false, PanicAnswer("mine", PanicOutcome.ERASED))
+
+        assertEquals(PanicStatus.Finished(PanicResult.ERASED), unconfirmed.after(state, "mine"))
+        assertSame(unconfirmed, unconfirmed.after(state, "other"))
+        assertSame(unconfirmed, unconfirmed.after(state, null))
     }
 }

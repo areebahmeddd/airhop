@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -36,14 +37,18 @@ fun WatchScreen(model: WatchModel) {
     var confirming by rememberSaveable { mutableStateOf(false) }
     val panic = model.panic
     val haptics = LocalHapticFeedback.current
+    // Saved, so a recreated screen does not play a result it already played.
+    var felt by rememberSaveable { mutableStateOf<PanicResult?>(null) }
 
     LaunchedEffect(panic) {
-        if (panic is PanicStatus.Finished) {
+        val result = (panic as? PanicStatus.Finished)?.result
+        if (result != null && result != felt) {
             haptics.performHapticFeedback(
-                if (panic.result == PanicResult.ERASED) HapticFeedbackType.Confirm
+                if (result == PanicResult.ERASED) HapticFeedbackType.Confirm
                 else HapticFeedbackType.Reject
             )
         }
+        felt = result
     }
 
     AppScaffold {
@@ -52,7 +57,7 @@ fun WatchScreen(model: WatchModel) {
                 HomeScreen(
                     state = model.state,
                     loaded = model.loaded,
-                    phoneReachable = model.phoneNode != null,
+                    phoneReachable = model.phoneReachable,
                     onPanic = { confirming = true },
                 )
             PanicStatus.Sending,
@@ -95,7 +100,7 @@ fun WatchScreen(model: WatchModel) {
 private fun HomeScreen(
     state: WatchState?,
     loaded: Boolean,
-    phoneReachable: Boolean,
+    phoneReachable: Boolean?,
     onPanic: () -> Unit,
 ) {
     val listState = rememberTransformingLazyColumnState()
@@ -107,7 +112,7 @@ private fun HomeScreen(
             if (state != null) {
                 EdgeButton(
                     onClick = onPanic,
-                    enabled = state.panicAllowed && phoneReachable,
+                    enabled = state.panicAllowed && phoneReachable == true,
                     colors =
                         ButtonDefaults.buttonColors(
                             containerColor = AirhopColors.dangerFill,
@@ -124,16 +129,27 @@ private fun HomeScreen(
             when {
                 state == null -> if (loaded) item { Message(R.string.watch_open_phone) }
                 else -> {
+                    // Latin digits in every language, as the phone app writes them.
+                    val count = state.unread.toString()
                     item {
+                        val label = stringResource(R.string.watch_unread_count, count)
                         Text(
-                            state.unread.toString(),
-                            modifier = Modifier.fillMaxWidth(),
+                            count,
+                            modifier =
+                                Modifier.fillMaxWidth().semantics { contentDescription = label },
                             style = MaterialTheme.typography.displayLarge,
                             textAlign = TextAlign.Center,
                         )
                     }
-                    item { Message(R.string.watch_unread, secondary = true) }
-                    if (!phoneReachable) {
+                    item {
+                        // Already spoken with the count above.
+                        Message(
+                            R.string.watch_unread,
+                            secondary = true,
+                            modifier = Modifier.clearAndSetSemantics {},
+                        )
+                    }
+                    if (phoneReachable == false) {
                         item { Message(R.string.watch_phone_away, secondary = true) }
                     } else if (!state.panicAllowed) {
                         item { Message(R.string.watch_panic_off, secondary = true) }
@@ -180,10 +196,14 @@ private fun resultText(result: PanicResult): Int =
     }
 
 @Composable
-private fun Message(@StringRes text: Int, secondary: Boolean = false) {
+private fun Message(
+    @StringRes text: Int,
+    modifier: Modifier = Modifier,
+    secondary: Boolean = false,
+) {
     Text(
         stringResource(text),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         color =
             if (secondary) MaterialTheme.colorScheme.onSurfaceVariant
             else MaterialTheme.colorScheme.onSurface,

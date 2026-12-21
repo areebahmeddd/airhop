@@ -48,7 +48,7 @@ final class WatchStateTests: XCTestCase {
     let state = WatchState(
       unread: 0, panicAllowed: false, answer: PanicAnswer(id: "mine", outcome: .erased))
 
-    XCTAssertEqual(PanicStatus.waiting(id: "mine").after(state), .finished(.erased))
+    XCTAssertEqual(PanicStatus.waiting(id: "mine").after(state, request: nil), .finished(.erased))
   }
 
   func testAnEarlierRequestsAnswerDoesNotEndAWait() {
@@ -56,9 +56,10 @@ final class WatchStateTests: XCTestCase {
     let state = WatchState(
       unread: 2, panicAllowed: true, answer: PanicAnswer(id: "earlier", outcome: .erased))
 
-    XCTAssertEqual(waiting.after(state), waiting)
-    XCTAssertEqual(waiting.after(WatchState(unread: 2, panicAllowed: true, answer: nil)), waiting)
-    XCTAssertEqual(waiting.after(nil), waiting)
+    XCTAssertEqual(waiting.after(state, request: nil), waiting)
+    XCTAssertEqual(
+      waiting.after(WatchState(unread: 2, panicAllowed: true, answer: nil), request: nil), waiting)
+    XCTAssertEqual(waiting.after(nil, request: nil), waiting)
   }
 
   func testEveryOutcomeMapsToItsResult() {
@@ -70,16 +71,28 @@ final class WatchStateTests: XCTestCase {
     for (outcome, result) in cases {
       let state = WatchState(
         unread: 0, panicAllowed: true, answer: PanicAnswer(id: "id", outcome: outcome))
-      XCTAssertEqual(PanicStatus.waiting(id: "id").after(state), .finished(result))
+      XCTAssertEqual(PanicStatus.waiting(id: "id").after(state, request: nil), .finished(result))
     }
   }
 
-  func testOnlyAWaitIsEndedByAnAnswer() {
+  func testOnlyAWaitOrAnUnconfirmedRequestIsEndedByAnAnswer() {
     let state = WatchState(
       unread: 0, panicAllowed: true, answer: PanicAnswer(id: "id", outcome: .erased))
 
-    XCTAssertEqual(PanicStatus.idle.after(state), .idle)
-    XCTAssertEqual(PanicStatus.sending.after(state), .sending)
+    XCTAssertEqual(PanicStatus.idle.after(state, request: "id"), .idle)
+    XCTAssertEqual(PanicStatus.sending.after(state, request: "id"), .sending)
+    XCTAssertEqual(
+      PanicStatus.finished(.phoneAway).after(state, request: "id"), .finished(.phoneAway))
+  }
+
+  func testALateAnswerReplacesCouldNotConfirm() {
+    let unconfirmed = PanicStatus.finished(.unconfirmed)
+    let state = WatchState(
+      unread: 0, panicAllowed: false, answer: PanicAnswer(id: "mine", outcome: .erased))
+
+    XCTAssertEqual(unconfirmed.after(state, request: "mine"), .finished(.erased))
+    XCTAssertEqual(unconfirmed.after(state, request: "other"), unconfirmed)
+    XCTAssertEqual(unconfirmed.after(state, request: nil), unconfirmed)
   }
 
   // MARK: The store

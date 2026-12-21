@@ -20,19 +20,37 @@ internal object AirhopColors {
     val onStatus = Color(0xFFFFFFFF)
 }
 
+// Every role set, so no Material default hue reaches a component.
 private val scheme =
     ColorScheme(
         primary = AirhopColors.textPrimary,
+        primaryDim = AirhopColors.textSecondary,
         onPrimary = AirhopColors.bg,
         primaryContainer = AirhopColors.surfaceRaised,
         onPrimaryContainer = AirhopColors.textPrimary,
+        secondary = AirhopColors.textPrimary,
+        secondaryDim = AirhopColors.textSecondary,
+        onSecondary = AirhopColors.bg,
+        secondaryContainer = AirhopColors.surfaceRaised,
+        onSecondaryContainer = AirhopColors.textPrimary,
+        tertiary = AirhopColors.textPrimary,
+        tertiaryDim = AirhopColors.textSecondary,
+        onTertiary = AirhopColors.bg,
+        tertiaryContainer = AirhopColors.surfaceRaised,
+        onTertiaryContainer = AirhopColors.textPrimary,
+        surfaceContainerLow = AirhopColors.bg,
         surfaceContainer = AirhopColors.surfaceRaised,
+        surfaceContainerHigh = AirhopColors.surfaceRaised,
+        outline = AirhopColors.textSecondary,
+        outlineVariant = AirhopColors.surfaceRaised,
         onSurface = AirhopColors.textPrimary,
         onSurfaceVariant = AirhopColors.textSecondary,
         background = Color.Black,
         onBackground = AirhopColors.textPrimary,
         error = AirhopColors.danger,
         onError = AirhopColors.bg,
+        errorContainer = AirhopColors.dangerFill,
+        onErrorContainer = AirhopColors.onStatus,
     )
 
 @Composable

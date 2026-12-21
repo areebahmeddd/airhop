@@ -6,9 +6,14 @@ import Observation
 import WatchConnectivity
 import WidgetKit
 
-// The phone's background task gives up within about 30 s, and its JS answers
-// well inside that, so an answer later than this is not coming.
-private let answerTimeout: Duration = .seconds(60)
+// A request the phone has not acknowledged by now may still have reached it, so
+// the watch cannot say either way.
+private let sendTimeout: Duration = .seconds(15)
+
+// The phone drops a request it has not taken within 90 s, so an answer much
+// later than that is not coming. One that still lands replaces "Could not
+// confirm" (PanicStatus.after).
+private let answerTimeout: Duration = .seconds(90)
 
 // How long a background wake waits for WatchConnectivity to hand over what it
 // woke the app for, before letting the system suspend it again.
@@ -18,10 +23,14 @@ private let deliveryWait: Duration = .seconds(5)
 @Observable
 final class WatchModel: NSObject {
   private(set) var state: WatchState?
-  private(set) var reachable = false
+  // Nil until the session first reports, so the screen does not flash "Phone
+  // not connected" while it activates.
+  private(set) var reachable: Bool?
   private(set) var panic: PanicStatus = .idle
 
   @ObservationIgnored private var timeout: Task<Void, Never>?
+  // The last request sent, whose answer may still land after the watch gave up.
+  @ObservationIgnored private var request: String?
   @ObservationIgnored private let defaults = UserDefaults(suiteName: WatchStore.suiteName)
 
   override init() {
@@ -39,17 +48,25 @@ final class WatchModel: NSObject {
       return
     }
     let id = UUID().uuidString
+    request = id
     panic = .sending
+    timeout = Task {
+      try? await Task.sleep(for: sendTimeout)
+      if panic == .sending {
+        panic = .finished(.unconfirmed)
+        // The answer may already be here, ahead of the acknowledgment.
+        update(nil)
+      }
+    }
     session.sendMessage(
       [WatchLink.panicKey: id],
       replyHandler: { reply in
         let delivered = reply[WatchLink.deliveredKey] as? Bool ?? false
         Task { @MainActor in self.acknowledged(id, delivered: delivered) }
       },
-      errorHandler: { _ in
-        Task { @MainActor in
-          if self.panic == .sending { self.panic = .finished(.phoneAway) }
-        }
+      errorHandler: { error in
+        let code = (error as? WCError)?.code
+        Task { @MainActor in self.failed(code) }
       }
     )
   }
@@ -70,8 +87,24 @@ final class WatchModel: NSObject {
     }
   }
 
+  // Only the errors that say the message never left mean the phone is away. A
+  // reply that timed out or failed may follow a request the phone acted on.
+  private func failed(_ code: WCError.Code?) {
+    guard panic == .sending else { return }
+    timeout?.cancel()
+    switch code {
+    case .notReachable, .deliveryFailed, .sessionNotActivated, .companionAppNotInstalled:
+      panic = .finished(.phoneAway)
+    default:
+      panic = .finished(.unconfirmed)
+      // The answer may already be here, ahead of the reply that failed.
+      update(nil)
+    }
+  }
+
   private func acknowledged(_ id: String, delivered: Bool) {
     guard panic == .sending else { return }
+    timeout?.cancel()
     // The phone refuses only a request it cannot read, which this app never
     // sends, so there is nothing more specific to say.
     guard delivered else {
@@ -89,20 +122,26 @@ final class WatchModel: NSObject {
 
   private func receive(_ json: String?) {
     guard let json else { return }
-    if let defaults {
-      WatchStore.write(json, to: defaults)
-      WidgetCenter.shared.reloadTimelines(ofKind: WatchStore.kind)
-    }
     // A version this app cannot read clears the state, so the screen asks for
     // the phone app rather than showing a count it no longer trusts.
-    state = WatchState(json: json)
+    let next = WatchState(json: json)
+    if let defaults {
+      let shown = WatchStore.read(from: defaults)?.unread
+      WatchStore.write(json, to: defaults)
+      // The complication shows only the count, and reloads come from a daily
+      // budget, so a new permission or answer does not spend one.
+      if next?.unread != shown {
+        WidgetCenter.shared.reloadTimelines(ofKind: WatchStore.kind)
+      }
+    }
+    state = next
     update(nil)
   }
 
   // Nil keeps the state and only re-checks a waiting request against it.
   private func update(_ next: WatchState?) {
     if let next { state = next }
-    let status = panic.after(state)
+    let status = panic.after(state, request: request)
     if status != panic, case .finished = status { timeout?.cancel() }
     panic = status
   }
@@ -127,6 +166,13 @@ extension WatchModel: WCSessionDelegate {
     didReceiveApplicationContext applicationContext: [String: Any]
   ) {
     let json = applicationContext[WatchLink.stateKey] as? String
+    Task { @MainActor in self.receive(json) }
+  }
+
+  // The same state, sent as a message while the watch app is on screen, since
+  // an application context lands when the system finds it convenient.
+  nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+    let json = message[WatchLink.stateKey] as? String
     Task { @MainActor in self.receive(json) }
   }
 

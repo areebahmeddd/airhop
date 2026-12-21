@@ -20,9 +20,12 @@
       android:name="com.google.android.wearable.standalone"
       android:value="false"/>
 
+    <!-- singleTop: the launcher, the tile and the complication all open this
+         one screen, and a second copy would not know a request was waiting. -->
     <activity
       android:name=".MainActivity"
       android:exported="true"
+      android:launchMode="singleTop"
       android:taskAffinity="">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>

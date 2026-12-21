@@ -22,12 +22,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 
-// A request the phone has not acknowledged by now did not reach it.
+// A request the phone has not acknowledged by now may still have reached it, so
+// the watch cannot say either way.
 private const val SEND_TIMEOUT_MS = 15_000L
 
-// The phone's headless task gives up at 60 s, so an answer later than that is
-// not coming.
-private const val ANSWER_TIMEOUT_MS = 60_000L
+// The phone drops a request it has not taken within 90 s, so an answer much
+// later than that is not coming. One that still lands replaces "Could not
+// confirm" (PanicStatus.after).
+private const val ANSWER_TIMEOUT_MS = 90_000L
 
 class WatchModel(app: Application) :
     AndroidViewModel(app),
@@ -37,6 +39,9 @@ class WatchModel(app: Application) :
     private val dataClient = Wearable.getDataClient(app)
     private val capabilityClient = Wearable.getCapabilityClient(app)
     private var answerTimeout: Job? = null
+    private var phoneNode: String? = null
+    // The last request sent, whose answer may still land after the watch gave up.
+    private var request: String? = null
 
     var state by mutableStateOf<WatchState?>(null)
         private set
@@ -46,20 +51,24 @@ class WatchModel(app: Application) :
     var loaded by mutableStateOf(false)
         private set
 
-    var phoneNode by mutableStateOf<String?>(null)
+    // Null until the first capability answer, so the screen does not flash
+    // "Phone not connected" while it is still being asked.
+    var phoneReachable by mutableStateOf<Boolean?>(null)
         private set
 
     var panic by mutableStateOf<PanicStatus>(PanicStatus.Idle)
         private set
 
     init {
-        dataClient.addListener(this, PhoneLink.stateUri, DataClient.FILTER_LITERAL)
+        dataClient.addListener(this, PhoneLink.stateFilterUri, DataClient.FILTER_LITERAL)
         capabilityClient.addListener(this, WatchLink.PHONE_CAPABILITY)
         viewModelScope.launch {
-            update(PhoneLink.readState(app))
+            val stored = PhoneLink.readState(app)
+            // A state the listener delivered meanwhile is newer than this read.
+            if (state == null) update(stored)
             loaded = true
         }
-        viewModelScope.launch { phoneNode = PhoneLink.reachablePhone(app) }
+        viewModelScope.launch { setPhone(PhoneLink.reachablePhone(app)) }
     }
 
     override fun onDataChanged(events: DataEventBuffer) {
@@ -67,7 +76,12 @@ class WatchModel(app: Application) :
     }
 
     override fun onCapabilityChanged(info: CapabilityInfo) {
-        phoneNode = PhoneLink.pickPhone(info.nodes)
+        setPhone(PhoneLink.pickPhone(info.nodes))
+    }
+
+    private fun setPhone(node: String?) {
+        phoneNode = node
+        phoneReachable = node != null
     }
 
     fun requestWipe() {
@@ -78,25 +92,29 @@ class WatchModel(app: Application) :
             return
         }
         val id = UUID.randomUUID().toString()
+        request = id
         panic = PanicStatus.Sending
         viewModelScope.launch {
-            val delivered =
-                try {
-                    withTimeout(SEND_TIMEOUT_MS) { PhoneLink.sendPanic(getApplication(), node, id) }
-                } catch (e: ApiException) {
-                    null
-                } catch (e: TimeoutCancellationException) {
-                    null
-                }
             panic =
-                when (delivered) {
-                    null -> PanicStatus.Finished(PanicResult.PHONE_AWAY)
-                    false -> PanicStatus.Finished(PanicResult.OPEN_PHONE)
-                    true -> PanicStatus.Waiting(id)
+                try {
+                    if (
+                        withTimeout(SEND_TIMEOUT_MS) {
+                            PhoneLink.sendPanic(getApplication(), node, id)
+                        }
+                    ) {
+                        PanicStatus.Waiting(id)
+                    } else {
+                        PanicStatus.Finished(PanicResult.OPEN_PHONE)
+                    }
+                } catch (e: ApiException) {
+                    PanicStatus.Finished(PanicResult.PHONE_AWAY)
+                } catch (e: TimeoutCancellationException) {
+                    PanicStatus.Finished(PanicResult.UNCONFIRMED)
                 }
-            if (delivered != true) return@launch
-            // The answer may have landed before the acknowledgment did.
+            // The answer may have landed before the acknowledgment did, or
+            // before the send gave up.
             update(null)
+            if (panic != PanicStatus.Waiting(id)) return@launch
             answerTimeout = launch {
                 delay(ANSWER_TIMEOUT_MS)
                 if (panic == PanicStatus.Waiting(id)) {
@@ -113,7 +131,7 @@ class WatchModel(app: Application) :
     // Null keeps the state and only re-checks a waiting request against it.
     private fun update(next: WatchState?) {
         if (next != null) state = next
-        val status = panic.after(state)
+        val status = panic.after(state, request)
         if (status is PanicStatus.Finished && panic is PanicStatus.Waiting) answerTimeout?.cancel()
         panic = status
     }

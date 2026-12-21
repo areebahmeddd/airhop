@@ -15,7 +15,10 @@ struct UnreadWidget: Widget {
     }
     .configurationDisplayName(Text(verbatim: "Airhop"))
     .description("watch_widget_description")
-    .supportedFamilies([.accessoryCircular, .accessoryCorner, .accessoryInline])
+    // Rectangular is the one family the Smart Stack shows.
+    .supportedFamilies([
+      .accessoryCircular, .accessoryCorner, .accessoryInline, .accessoryRectangular,
+    ])
   }
 }
 
@@ -77,6 +80,27 @@ struct UnreadView: View {
           if let count { Text(verbatim: count) }
         }
         .accessibilityLabel(Text(verbatim: count.map(unreadLabel) ?? "Airhop"))
+    case .accessoryRectangular:
+      HStack(spacing: 8) {
+        PixelMark()
+          .fill(.primary)
+          .frame(width: 22, height: 12)
+          .accessibilityHidden(true)
+        VStack(alignment: .leading, spacing: 0) {
+          Text(verbatim: "Airhop")
+            .font(.headline)
+            .widgetAccentable()
+          if let count {
+            Text(verbatim: unreadLabel(count))
+          } else {
+            Text("watch_open_phone")
+              .foregroundStyle(.secondary)
+              .lineLimit(2)
+          }
+        }
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .accessibilityElement(children: .combine)
     default:
       ZStack {
         AccessoryWidgetBackground()
