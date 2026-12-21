@@ -318,13 +318,6 @@ const strings: Strings = {
   "home.contribute.title": "Unabhängig und offen.",
   "home.contribute.sub":
     "Es gibt keine Investoren, keine Werbung und keine Bezahlversion. Alle Funktionen bleiben so oder so kostenlos, und die Arbeit finanzieren die Menschen, die sie nützlich finden.",
-  "home.contribute.contribute.chip": "Mitmachen",
-  "home.contribute.contribute.body":
-    "Gib dem Repository einen Stern, öffne Issues und schick Pull Requests. Fehlerberichte, Funktionsvorschläge und Codebeiträge sind alle willkommen.",
-  "home.contribute.contribute.cta": "Auf GitHub ansehen",
-  "home.contribute.sponsor.chip": "Sponsern",
-  "home.contribute.sponsor.body":
-    "Wenn Airhop dir nützt, hilft eine einmalige Spende oder ein regelmäßiges Sponsoring sehr dabei, die Entwicklung am Laufen zu halten.",
   "home.contribute.sponsor.donate": "Einmal spenden",
   "home.contribute.sponsor.github": "Auf GitHub sponsern",
 

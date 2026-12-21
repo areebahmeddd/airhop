@@ -69,7 +69,7 @@ export default function LanguageSuggestion() {
               href={localizedPath(suggested, pathname)}
               hrefLang={suggested}
               onClick={() => rememberLanguage(suggested)}
-              className="group inline-flex min-w-0 items-center gap-1.5 truncate transition-colors duration-150 hover:text-ink"
+              className="group inline-flex min-w-0 items-center gap-1.5 self-stretch truncate transition-colors duration-150 hover:text-ink"
             >
               <span className="truncate">
                 {T("settings.language.suggestion")}

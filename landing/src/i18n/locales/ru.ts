@@ -316,13 +316,6 @@ const strings: Strings = {
   "home.contribute.title": "Независимо и в открытую.",
   "home.contribute.sub":
     "Нет инвесторов, нет рекламы и нет платного тарифа. Все функции в любом случае остаются бесплатными, а работу оплачивают те, кому она пригодилась.",
-  "home.contribute.contribute.chip": "Участвовать",
-  "home.contribute.contribute.body":
-    "Поставьте звезду репозиторию, открывайте issue и присылайте pull request. Отчёты об ошибках, предложения функций и вклад в код — всё это приветствуется.",
-  "home.contribute.contribute.cta": "Открыть на GitHub",
-  "home.contribute.sponsor.chip": "Спонсировать",
-  "home.contribute.sponsor.body":
-    "Если Airhop вам полезен, разовое пожертвование или регулярное спонсорство очень помогает поддерживать разработку.",
   "home.contribute.sponsor.donate": "Пожертвовать один раз",
   "home.contribute.sponsor.github": "Спонсировать на GitHub",
 

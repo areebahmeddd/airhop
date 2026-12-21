@@ -308,13 +308,6 @@ const strings: Strings = {
   "home.contribute.title": "مستقل، وفي العلن.",
   "home.contribute.sub":
     "لا مستثمرين ولا إعلانات ولا نسخة مدفوعة. كل الميزات تبقى مجانية على أي حال، والعمل يموّله من يجده مفيدًا.",
-  "home.contribute.contribute.chip": "المساهمة",
-  "home.contribute.contribute.body":
-    "ضع نجمة للمستودع، وافتح المشكلات، وأرسل طلبات الدمج. تقارير الأخطاء واقتراحات الميزات ومساهمات الشيفرة كلها مرحّب بها.",
-  "home.contribute.contribute.cta": "عرضه على GitHub",
-  "home.contribute.sponsor.chip": "الرعاية",
-  "home.contribute.sponsor.body":
-    "إن كان Airhop مفيدًا لك، فتبرّع لمرة واحدة أو رعاية متكررة يقطعان شوطًا طويلًا في إبقاء التطوير نشطًا.",
   "home.contribute.sponsor.donate": "تبرّع لمرة واحدة",
   "home.contribute.sponsor.github": "الرعاية عبر GitHub",
 

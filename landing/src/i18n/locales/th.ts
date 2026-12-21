@@ -298,13 +298,6 @@ const strings: Strings = {
   "home.contribute.title": "อิสระ และเปิดเผย",
   "home.contribute.sub":
     "ไม่มีนักลงทุน ไม่มีโฆษณา และไม่มีรุ่นเสียเงิน ทุกฟีเจอร์ยังคงฟรีอยู่ดี และงานนี้ได้ทุนจากผู้ที่เห็นว่ามันมีประโยชน์",
-  "home.contribute.contribute.chip": "ร่วมพัฒนา",
-  "home.contribute.contribute.body":
-    "กดดาวให้ที่เก็บโค้ด เปิดอิชชู และส่งพูลรีเควสต์ รายงานข้อบกพร่อง ข้อเสนอฟีเจอร์ และการร่วมเขียนโค้ด ยินดีต้อนรับทั้งหมด",
-  "home.contribute.contribute.cta": "ดูบน GitHub",
-  "home.contribute.sponsor.chip": "สนับสนุน",
-  "home.contribute.sponsor.body":
-    "ถ้า Airhop มีประโยชน์กับคุณ การบริจาคครั้งเดียวหรือการสนับสนุนต่อเนื่องช่วยให้การพัฒนาดำเนินต่อไปได้มาก",
   "home.contribute.sponsor.donate": "บริจาคครั้งเดียว",
   "home.contribute.sponsor.github": "สนับสนุนบน GitHub",
 

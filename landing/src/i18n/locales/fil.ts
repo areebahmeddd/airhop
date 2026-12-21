@@ -321,13 +321,6 @@ const strings: Strings = {
   "home.contribute.title": "Malaya, at hayag.",
   "home.contribute.sub":
     "Walang mamumuhunan, walang ads, at walang bayad na bersyon. Nananatiling libre ang lahat ng tampok kahit ano pa, at pinopondohan ang gawain ng mga taong nakikinabang dito.",
-  "home.contribute.contribute.chip": "Mag-ambag",
-  "home.contribute.contribute.body":
-    "Bigyan ng bituin ang repository, magbukas ng issue, at magpadala ng pull request. Malugod na tinatanggap ang mga ulat ng bug, mungkahing tampok at ambag na code.",
-  "home.contribute.contribute.cta": "Tingnan sa GitHub",
-  "home.contribute.sponsor.chip": "Mag-sponsor",
-  "home.contribute.sponsor.body":
-    "Kung kapaki-pakinabang sa iyo ang Airhop, malaking tulong ang isahang donasyon o paulit-ulit na sponsorship para manatiling aktibo ang pagbuo.",
   "home.contribute.sponsor.donate": "Mag-donate nang isang beses",
   "home.contribute.sponsor.github": "Mag-sponsor sa GitHub",
 

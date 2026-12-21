@@ -324,13 +324,6 @@ const strings: Strings = {
   "home.contribute.title": "Mahaleo tena, ary am-pahibemaso.",
   "home.contribute.sub":
     "Tsy misy mpampiasa vola, tsy misy dokambarotra, ary tsy misy karazana andoavam-bola. Maimaim-poana foana ny fiasa rehetra, ary vatsian'ny olona mahita azy ho mahasoa ny asa.",
-  "home.contribute.contribute.chip": "Mandray anjara",
-  "home.contribute.contribute.body":
-    "Omeo kintana ny tahiry, sokafy ny issue, ary alefaso ny pull request. Raisina an-tanan-droa ny tatitra diso, ny soso-kevitra momba ny fiasa, ary ny fandraisana anjara amin'ny kaody.",
-  "home.contribute.contribute.cta": "Jereo ao amin'ny GitHub",
-  "home.contribute.sponsor.chip": "Manohana",
-  "home.contribute.sponsor.body":
-    "Raha mahasoa anao ny Airhop, dia manampy be amin'ny fitazonana ny fampandrosoana ho velona ny fanomezana indray mandeha na ny fanohanana mitohy.",
   "home.contribute.sponsor.donate": "Manomeza indray mandeha",
   "home.contribute.sponsor.github": "Manohana ao amin'ny GitHub",
 

@@ -310,13 +310,6 @@ const strings: Strings = {
   "home.contribute.title": "လွတ်လပ်ပြီး ပွင့်လင်းစွာ။",
   "home.contribute.sub":
     "ရင်းနှီးမြှုပ်နှံသူမရှိ၊ ကြော်ငြာမရှိ၊ ငွေပေးရသောအဆင့်လည်းမရှိ။ လုပ်ဆောင်ချက်အားလုံး မည်သို့ပင်ဖြစ်စေ အခမဲ့ဖြစ်နေမည်ဖြစ်ပြီး ဤအလုပ်ကို အသုံးဝင်သည်ဟု ယူဆသူများက ထောက်ပံ့ထားသည်။",
-  "home.contribute.contribute.chip": "ပါဝင်ကူညီရန်",
-  "home.contribute.contribute.body":
-    "သိုလှောင်ရာကို ကြယ်ပေးပါ၊ issue ဖွင့်ပါ၊ pull request ပို့ပါ။ ချွတ်ယွင်းချက်အစီရင်ခံစာများ၊ လုပ်ဆောင်ချက်အကြံပြုချက်များနှင့် ကုဒ်ပါဝင်မှုများ အားလုံးကို ကြိုဆိုပါသည်။",
-  "home.contribute.contribute.cta": "GitHub တွင် ကြည့်ရန်",
-  "home.contribute.sponsor.chip": "ပံ့ပိုးရန်",
-  "home.contribute.sponsor.body":
-    "Airhop သည် သင့်အတွက် အသုံးဝင်ပါက တစ်ကြိမ်တည်းလှူဒါန်းမှု သို့မဟုတ် ပုံမှန်ပံ့ပိုးမှုသည် ဖွံ့ဖြိုးတိုးတက်မှုဆက်လက်လုပ်ဆောင်ရန် များစွာအထောက်အကူပြုသည်။",
   "home.contribute.sponsor.donate": "တစ်ကြိမ်လှူဒါန်းရန်",
   "home.contribute.sponsor.github": "GitHub တွင် ပံ့ပိုးရန်",
 

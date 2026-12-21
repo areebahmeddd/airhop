@@ -314,13 +314,6 @@ const strings: Strings = {
   "home.contribute.title": "독립적으로, 공개된 채로.",
   "home.contribute.sub":
     "투자자도 광고도 유료 등급도 없습니다. 모든 기능은 어떤 경우에도 무료로 남고, 이 일은 쓸모를 느낀 사람들이 지탱합니다.",
-  "home.contribute.contribute.chip": "기여하기",
-  "home.contribute.contribute.body":
-    "저장소에 별을 주고, 이슈를 열고, 풀 리퀘스트를 보내주세요. 버그 신고, 기능 제안, 코드 기여 모두 환영합니다.",
-  "home.contribute.contribute.cta": "GitHub에서 보기",
-  "home.contribute.sponsor.chip": "후원",
-  "home.contribute.sponsor.body":
-    "Airhop이 도움이 되었다면, 한 번의 기부나 정기 후원이 개발을 이어가는 데 큰 힘이 됩니다.",
   "home.contribute.sponsor.donate": "한 번 기부하기",
   "home.contribute.sponsor.github": "GitHub에서 후원하기",
 

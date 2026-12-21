@@ -318,13 +318,6 @@ const strings: Strings = {
   "home.contribute.title": "独立して、開かれたまま。",
   "home.contribute.sub":
     "投資家も広告も有料版もありません。どの機能もいずれにせよ無料のままで、この仕事は役に立つと感じた人たちが支えています。",
-  "home.contribute.contribute.chip": "貢献する",
-  "home.contribute.contribute.body":
-    "リポジトリにスターを付け、Issue を立て、プルリクエストを送ってください。不具合の報告も、機能の提案も、コードの貢献も歓迎します。",
-  "home.contribute.contribute.cta": "GitHub で見る",
-  "home.contribute.sponsor.chip": "スポンサー",
-  "home.contribute.sponsor.body":
-    "Airhop が役に立っているなら、一度きりの寄付でも継続的な支援でも、開発を続ける大きな助けになります。",
   "home.contribute.sponsor.donate": "一度だけ寄付する",
   "home.contribute.sponsor.github": "GitHub でスポンサーになる",
 

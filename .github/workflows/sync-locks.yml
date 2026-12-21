@@ -72,8 +72,6 @@ jobs:
       - name: Set up JavaScript toolchain
         uses: ./.github/actions/setup-js
 
-      # CocoaPods and its gems come from Gemfile.lock, so a CocoaPods bump there
-      # lands in Podfile.lock's COCOAPODS line here.
       - name: Set up Ruby and CocoaPods
         uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
@@ -99,8 +97,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     needs: [gradle, pods]
-    # A manual run on main still regenerates, leaving the lockfiles as this
-    # run's artifacts, but never pushes there.
     if: github.ref != 'refs/heads/main'
     permissions:
       contents: write

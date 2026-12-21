@@ -314,13 +314,6 @@ const strings: Strings = {
   "home.contribute.title": "சுயேச்சையாக, வெளிப்படையாக.",
   "home.contribute.sub":
     "முதலீட்டாளர்கள் இல்லை, விளம்பரங்கள் இல்லை, கட்டணப் பதிப்பு இல்லை. எப்படியிருந்தாலும் அனைத்து அம்சங்களும் இலவசமாகவே இருக்கும், இந்த வேலைக்கு நிதி அளிப்பது இதைப் பயனுள்ளதாகக் கருதுபவர்கள்.",
-  "home.contribute.contribute.chip": "பங்களிக்க",
-  "home.contribute.contribute.body":
-    "களஞ்சியத்திற்கு நட்சத்திரம் இடுங்கள், சிக்கல்களைத் திறங்கள், pull request அனுப்புங்கள். பிழை அறிக்கைகள், அம்ச முன்மொழிவுகள், நிரல் பங்களிப்புகள் அனைத்தும் வரவேற்கப்படுகின்றன.",
-  "home.contribute.contribute.cta": "GitHub இல் பார்க்க",
-  "home.contribute.sponsor.chip": "நிதியுதவி",
-  "home.contribute.sponsor.body":
-    "Airhop உங்களுக்குப் பயனுள்ளதாக இருந்தால், ஒருமுறை நன்கொடை அல்லது தொடர் நிதியுதவி வளர்ச்சியைத் தொடர்வதற்கு மிகவும் உதவும்.",
   "home.contribute.sponsor.donate": "ஒருமுறை நன்கொடை",
   "home.contribute.sponsor.github": "GitHub இல் நிதியுதவி",
 

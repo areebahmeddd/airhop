@@ -313,13 +313,6 @@ export const strings = {
   "home.contribute.title": "Independent, and in the open.",
   "home.contribute.sub":
     "There are no investors, no ads, and no paid tier. Every feature stays free either way, and the work is funded by the people who find it useful.",
-  "home.contribute.contribute.chip": "Contribute",
-  "home.contribute.contribute.body":
-    "Star the repo, open issues, and submit pull requests. Bug reports, feature proposals, and code contributions are all welcome.",
-  "home.contribute.contribute.cta": "View on GitHub",
-  "home.contribute.sponsor.chip": "Sponsor",
-  "home.contribute.sponsor.body":
-    "If Airhop is useful to you, a one-time donation or a recurring sponsorship goes a long way toward keeping development active.",
   "home.contribute.sponsor.donate": "Donate once",
   "home.contribute.sponsor.github": "Sponsor on GitHub",
 

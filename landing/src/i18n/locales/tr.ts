@@ -319,13 +319,6 @@ const strings: Strings = {
   "home.contribute.title": "Bağımsız ve açıkta.",
   "home.contribute.sub":
     "Yatırımcı yok, reklam yok, ücretli sürüm yok. Tüm özellikler her hâlükârda ücretsiz kalıyor ve bu iş, onu faydalı bulan insanlarca finanse ediliyor.",
-  "home.contribute.contribute.chip": "Katkıda bulun",
-  "home.contribute.contribute.body":
-    "Depoya yıldız verin, konu açın ve çekme isteği gönderin. Hata bildirimleri, özellik önerileri ve kod katkıları hepsi memnuniyetle karşılanır.",
-  "home.contribute.contribute.cta": "GitHub'da görüntüle",
-  "home.contribute.sponsor.chip": "Sponsor ol",
-  "home.contribute.sponsor.body":
-    "Airhop size faydalı oluyorsa, tek seferlik bir bağış ya da düzenli bir sponsorluk geliştirmeyi sürdürmeye çok yardımcı olur.",
   "home.contribute.sponsor.donate": "Bir kez bağış yap",
   "home.contribute.sponsor.github": "GitHub'da sponsor ol",
 

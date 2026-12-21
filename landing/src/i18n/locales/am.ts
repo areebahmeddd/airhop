@@ -305,13 +305,6 @@ const strings: Strings = {
   "home.contribute.title": "ራሱን የቻለ፣ በግልጽ።",
   "home.contribute.sub":
     "ባለሀብቶች የሉም፣ ማስታወቂያ የለም፣ የሚከፈልበት ደረጃም የለም። ሁሉም ባህሪያት ለማንኛውም ነጻ ሆነው ይቀጥላሉ፤ ሥራውም ጠቃሚ ሆኖ ባገኙት ሰዎች ይደገፋል።",
-  "home.contribute.contribute.chip": "አስተዋጽኦ ያድርጉ",
-  "home.contribute.contribute.body":
-    "ማከማቻውን ኮከብ ይስጡት፣ ጉዳዮችን ይክፈቱ፣ pull request ይላኩ። የስህተት ሪፖርቶች፣ የባህሪ ሀሳቦችና የኮድ አስተዋጽኦዎች ሁሉ እንኳን ደህና መጡ።",
-  "home.contribute.contribute.cta": "በ GitHub ላይ ይመልከቱ",
-  "home.contribute.sponsor.chip": "ስፖንሰር",
-  "home.contribute.sponsor.body":
-    "Airhop ለእርስዎ ጠቃሚ ከሆነ አንድ ጊዜ የሚደረግ ልገሳ ወይም ተከታታይ ድጋፍ ልማቱ እንዲቀጥል በእጅጉ ይረዳል።",
   "home.contribute.sponsor.donate": "አንድ ጊዜ ይለግሱ",
   "home.contribute.sponsor.github": "በ GitHub ላይ ስፖንሰር ያድርጉ",
 

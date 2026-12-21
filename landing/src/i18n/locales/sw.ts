@@ -322,13 +322,6 @@ const strings: Strings = {
   "home.contribute.title": "Huru, na kwa uwazi.",
   "home.contribute.sub":
     "Hakuna wawekezaji, hakuna matangazo, wala toleo la kulipia. Vipengele vyote hubaki bure vyovyote vile, na kazi hii hufadhiliwa na wale wanaoiona ina manufaa.",
-  "home.contribute.contribute.chip": "Changia",
-  "home.contribute.contribute.body":
-    "Ipe nyota hazina ya msimbo, fungua masuala na tuma pull request. Ripoti za hitilafu, mapendekezo ya vipengele na michango ya msimbo yote inakaribishwa.",
-  "home.contribute.contribute.cta": "Tazama kwenye GitHub",
-  "home.contribute.sponsor.chip": "Fadhili",
-  "home.contribute.sponsor.body":
-    "Kama Airhop ina manufaa kwako, mchango wa mara moja au ufadhili wa mara kwa mara husaidia sana kuendeleza maendeleo.",
   "home.contribute.sponsor.donate": "Changia mara moja",
   "home.contribute.sponsor.github": "Fadhili kwenye GitHub",
 

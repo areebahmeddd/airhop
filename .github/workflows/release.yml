@@ -10,7 +10,6 @@ permissions:
   contents: read
 
 env:
-  # The release certificate's SHA-256, checked against every signed APK and AAB.
   ANDROID_SIGNING_CERT_SHA256: 60d09487087c3ea4c3fbb325aebd354be629be99092020dc48b578065c18a949
 
 concurrency:
@@ -22,7 +21,6 @@ jobs:
     name: Create Release
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    # The version and changelog are already in the tagged commit.
     permissions:
       contents: write
     outputs:
@@ -155,8 +153,6 @@ jobs:
           prerelease: ${{ steps.resolve.outputs.prerelease }}
           draft: true
 
-  # Runs npm and Gradle, and so thousands of packages' code, which is why it
-  # gets no secret and no write token. The key lives only in android-sign.
   android-build:
     name: Build Android release (unsigned)
     runs-on: ubuntu-24.04
@@ -194,8 +190,6 @@ jobs:
             -PreactNativeArchitectures=arm64-v8a,armeabi-v7a \
             -Pairhop.unsignedRelease=true
 
-      # versionName and versionCode are stamped from app.json, which only the
-      # release commit sets, so a mismatch means this is not the tagged code.
       - name: Check the version and stage
         env:
           VERSION: ${{ needs.release.outputs.version }}
@@ -224,8 +218,6 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # The only job that sees the signing key. It checks out nothing and uses only
-  # the runner's preinstalled SDK build tools and JDK.
   android-sign:
     name: Sign and publish Android release
     runs-on: ubuntu-24.04
@@ -339,7 +331,6 @@ jobs:
           overwrite_files: false
           draft: true
 
-      # Attest the uploaded AAB before Play re-signs it.
       - name: Attest AAB build provenance
         id: attest-aab
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
@@ -368,7 +359,6 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 60
     needs: release
-    # Sign, upload to TestFlight, push the listing. Review submission is manual.
     permissions:
       contents: read
       id-token: write
@@ -414,8 +404,6 @@ jobs:
           ruby-version: "3.4"
           bundler-cache: false
 
-      # Frozen: installs exactly what Gemfile.lock names, verified against its
-      # CHECKSUMS, and fails rather than resolve anything new.
       - name: Install fastlane and CocoaPods
         env:
           BUNDLE_FROZEN: "true"
@@ -456,7 +444,6 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: bundle exec fastlane ios beta
 
-      # Apple re-signs for distribution, so this attests the upload, like the AAB.
       - name: Attest IPA build provenance
         id: attest-ipa
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
@@ -523,8 +510,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     needs: release
-    # Publishes SHA-256 hashes of tracked source files to verify source integrity.
-    # Complements the SBOM by proving the source matches this release.
     permissions:
       contents: write
       id-token: write
@@ -559,8 +544,6 @@ jobs:
           overwrite_files: false
           draft: true
 
-  # Kept a draft until every asset is on it, so a failed build never publishes
-  # an empty release. Not gated on TestFlight, which attaches nothing here.
   publish:
     name: Publish release
     runs-on: ubuntu-24.04

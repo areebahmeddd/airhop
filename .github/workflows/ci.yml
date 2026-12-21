@@ -42,7 +42,6 @@ jobs:
         with:
           persist-credentials: false
 
-      # Verify the committed Gradle wrapper matches the official release.
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
@@ -98,8 +97,6 @@ jobs:
           files: ./coverage/lcov.info
           fail_ci_if_error: true
 
-  # Build the production release on every change to catch release-only
-  # issues before they reach a tagged release.
   android-build:
     name: Android Build
     runs-on: ubuntu-24.04
@@ -118,7 +115,6 @@ jobs:
       - name: Set up Android toolchain
         uses: ./.github/actions/setup-android
 
-      # Kotlin counterpart of format:check; ktfmt has no config, so the pin is the policy.
       - name: Check Kotlin formatting
         env:
           KTFMT_VERSION: "0.64"
@@ -129,9 +125,6 @@ jobs:
           echo "${KTFMT_SHA256}  ktfmt.jar" | sha256sum -c -
           java -jar ktfmt.jar --kotlinlang-style --dry-run --set-exit-if-changed android/app/src
 
-      # Build the same release artifacts and ABI set shipped in production.
-      # Dependency locking also fails this step when android/app/gradle.lockfile
-      # no longer matches what node_modules resolves to.
       - name: Build release APK and AAB
         working-directory: android
         run: |
@@ -150,8 +143,6 @@ jobs:
         working-directory: android
         run: ./gradlew :app:testDebugUnitTest --no-daemon
 
-      # Verify native libraries meet Android 15's 16 KiB page alignment
-      # requirement to avoid Play Store upload failures.
       - name: Check 16 KiB page alignment
         run: |
           set -euo pipefail
@@ -198,8 +189,6 @@ jobs:
 
           echo "All ${CHECKED} 64-bit native libraries are 16 KiB aligned."
 
-  # Build the production iOS app on every change to catch native and
-  # release-only build issues before a tagged release.
   ios-build:
     name: iOS Build
     runs-on: macos-26
@@ -220,7 +209,6 @@ jobs:
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
 
-      # Swift counterpart of format:check; swift-format uses Xcode defaults.
       - name: Check Swift formatting
         run: |
           set -euo pipefail
@@ -230,15 +218,12 @@ jobs:
       - name: Run Swift unit tests
         run: swift test --package-path ios
 
-      # CocoaPods and its gems come from Gemfile.lock.
       - name: Set up Ruby and CocoaPods
         uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "3.4"
           bundler-cache: true
 
-      # A local podspec whose version no longer matches the lock, as after an
-      # Expo bump, fails pod install outright, so the check below never runs.
       - name: Install CocoaPods dependencies
         working-directory: ios
         run: |
@@ -250,10 +235,6 @@ jobs:
             exit 1
           fi
 
-      # For any other drift, pod install rewrites the lock in place and this
-      # step catches the diff. That includes the COCOAPODS line, so it also
-      # fails when Gemfile.lock pins a different CocoaPods from the one that
-      # wrote Podfile.lock.
       - name: Verify Podfile.lock is in sync
         run: |
           set -euo pipefail

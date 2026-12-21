@@ -318,13 +318,6 @@ const strings: Strings = {
   "home.contribute.title": "Oberoende, och i öppen dager.",
   "home.contribute.sub":
     "Det finns inga investerare, ingen reklam och ingen betalversion. Alla funktioner förblir gratis ändå, och arbetet finansieras av de som har nytta av det.",
-  "home.contribute.contribute.chip": "Bidra",
-  "home.contribute.contribute.body":
-    "Stjärnmärk arkivet, öppna ärenden och skicka pull requests. Buggrapporter, funktionsförslag och kodbidrag är alla välkomna.",
-  "home.contribute.contribute.cta": "Visa på GitHub",
-  "home.contribute.sponsor.chip": "Sponsra",
-  "home.contribute.sponsor.body":
-    "Om Airhop är till nytta för dig hjälper en engångsdonation eller ett återkommande stöd mycket för att hålla utvecklingen igång.",
   "home.contribute.sponsor.donate": "Donera en gång",
   "home.contribute.sponsor.github": "Sponsra på GitHub",
 

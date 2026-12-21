@@ -319,13 +319,6 @@ const strings: Strings = {
   "home.contribute.title": "Independente e às claras.",
   "home.contribute.sub":
     "Não há investidores, nem anúncios, nem versão paga. Todas as funcionalidades continuam gratuitas de qualquer forma, e o trabalho é financiado por quem o acha útil.",
-  "home.contribute.contribute.chip": "Contribuir",
-  "home.contribute.contribute.body":
-    "Dê uma estrela ao repositório, abra issues e envie pull requests. Relatórios de erros, propostas de funcionalidades e contribuições de código são todos bem-vindos.",
-  "home.contribute.contribute.cta": "Ver no GitHub",
-  "home.contribute.sponsor.chip": "Patrocinar",
-  "home.contribute.sponsor.body":
-    "Se o Airhop lhe é útil, um donativo único ou um patrocínio recorrente ajuda muito a manter o desenvolvimento ativo.",
   "home.contribute.sponsor.donate": "Doar uma vez",
   "home.contribute.sponsor.github": "Patrocinar no GitHub",
 

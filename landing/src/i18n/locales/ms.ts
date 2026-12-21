@@ -320,13 +320,6 @@ const strings: Strings = {
   "home.contribute.title": "Bebas, dan terbuka.",
   "home.contribute.sub":
     "Tiada pelabur, tiada iklan, dan tiada versi berbayar. Semua ciri kekal percuma pada mana-mana keadaan, dan kerja ini dibiayai oleh mereka yang mendapati ia berguna.",
-  "home.contribute.contribute.chip": "Menyumbang",
-  "home.contribute.contribute.body":
-    "Beri bintang kepada repositori, buka isu dan hantar pull request. Laporan pepijat, cadangan ciri dan sumbangan kod semuanya dialu-alukan.",
-  "home.contribute.contribute.cta": "Lihat di GitHub",
-  "home.contribute.sponsor.chip": "Tajaan",
-  "home.contribute.sponsor.body":
-    "Jika Airhop berguna kepada anda, sumbangan sekali sahaja atau tajaan berulang banyak membantu memastikan pembangunan berterusan.",
   "home.contribute.sponsor.donate": "Derma sekali",
   "home.contribute.sponsor.github": "Tajaan di GitHub",
 

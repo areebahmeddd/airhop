@@ -320,13 +320,6 @@ const strings: Strings = {
   "home.contribute.title": "Độc lập, và công khai.",
   "home.contribute.sub":
     "Không có nhà đầu tư, không quảng cáo, không bản trả phí. Mọi tính năng vẫn miễn phí, và công việc được tài trợ bởi những người thấy nó hữu ích.",
-  "home.contribute.contribute.chip": "Đóng góp",
-  "home.contribute.contribute.body":
-    "Gắn sao cho kho mã, mở issue và gửi pull request. Báo lỗi, đề xuất tính năng và đóng góp mã đều được chào đón.",
-  "home.contribute.contribute.cta": "Xem trên GitHub",
-  "home.contribute.sponsor.chip": "Tài trợ",
-  "home.contribute.sponsor.body":
-    "Nếu Airhop hữu ích với bạn, một khoản quyên góp một lần hoặc tài trợ định kỳ giúp rất nhiều để giữ việc phát triển tiếp tục.",
   "home.contribute.sponsor.donate": "Quyên góp một lần",
   "home.contribute.sponsor.github": "Tài trợ trên GitHub",
 

@@ -298,13 +298,6 @@ const strings: Strings = {
   "home.contribute.title": "独立，且公开。",
   "home.contribute.sub":
     "没有投资人，没有广告，也没有付费版。所有功能无论如何都保持免费，这份工作由觉得它有用的人资助。",
-  "home.contribute.contribute.chip": "参与贡献",
-  "home.contribute.contribute.body":
-    "给仓库点个星标、提交议题、发起拉取请求。缺陷报告、功能提案和代码贡献都欢迎。",
-  "home.contribute.contribute.cta": "在 GitHub 上查看",
-  "home.contribute.sponsor.chip": "赞助",
-  "home.contribute.sponsor.body":
-    "如果 Airhop 对你有用，一次性捐赠或定期赞助都能大大帮助开发持续下去。",
   "home.contribute.sponsor.donate": "捐赠一次",
   "home.contribute.sponsor.github": "在 GitHub 上赞助",
 

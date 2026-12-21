@@ -1,111 +1,90 @@
 import CardTexture from "@/components/ui/CardTexture";
-import Chip from "@/components/ui/Chip";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { useT } from "@/i18n";
-import { REPO_URL, SITE_URL, SPONSOR_URL } from "@/lib/links";
-import { ArrowUpRight, GitPullRequest, Heart } from "lucide-react";
+import { localizedPath, useLanguage, useT } from "@/i18n";
+import { SITE_URL, SPONSOR_URL } from "@/lib/links";
+import { ArrowUpRight, HandCoins, Heart, type LucideIcon } from "lucide-react";
 import { motion } from "motion/react";
 
 const DODO_PRODUCT_ID = "pdt_0NkbLWhlAvN1028Lzqwed";
 
-const DODO_CHECKOUT_URL =
-  `https://checkout.dodopayments.com/buy/${DODO_PRODUCT_ID}` +
-  `?quantity=1&redirect_url=${encodeURIComponent(`${SITE_URL}/#support`)}`;
+function checkoutUrl(returnTo: string): string {
+  return (
+    `https://checkout.dodopayments.com/buy/${DODO_PRODUCT_ID}` +
+    `?quantity=1&redirect_url=${encodeURIComponent(returnTo)}`
+  );
+}
 
-const BUTTON_PRIMARY =
-  "group/btn inline-flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-canvas transition-opacity duration-150 hover:opacity-90";
-const BUTTON_QUIET =
-  "group/btn inline-flex h-11 items-center gap-2 rounded-full border border-line bg-inner px-6 text-sm font-medium text-ink transition-colors duration-150 hover:border-line-strong hover:bg-hover";
+const BUTTON_BASE =
+  "group/btn inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-medium select-none";
+const BUTTON_PRIMARY = `${BUTTON_BASE} bg-ink text-canvas transition-opacity duration-150 hover:opacity-90 active:opacity-80`;
+const BUTTON_QUIET = `${BUTTON_BASE} border border-line bg-inner text-ink transition-colors duration-150 hover:border-line-strong hover:bg-hover active:bg-hover`;
 
-const BUTTON_ARROW =
-  "transition-transform duration-150 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5";
+function SupportLink({
+  href,
+  label,
+  Icon,
+  className,
+}: {
+  href: string;
+  label: string;
+  Icon: LucideIcon;
+  className: string;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+    >
+      <Icon size={16} aria-hidden="true" />
+      {label}
+      <ArrowUpRight
+        size={14}
+        aria-hidden="true"
+        className="transition-transform duration-150 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+      />
+    </a>
+  );
+}
 
 export default function Contribute() {
   const T = useT();
+  const language = useLanguage();
 
   return (
     <section id="support" className="px-6 py-12 md:px-10 md:py-16">
-      <div className="mx-auto max-w-7xl">
-        <SectionHeader
-          eyebrow={T("home.contribute.eyebrow")}
-          title={T("home.contribute.title")}
-          sub={T("home.contribute.sub")}
-        />
+      <div className="group relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-line bg-card px-6 py-14 transition-colors duration-200 hover:border-line-strong sm:px-12 sm:py-20">
+        <CardTexture Icon={Heart} />
 
-        <div className="mx-auto mt-10 grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2">
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="group relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-line bg-card p-6 transition-colors duration-200 hover:border-line-strong sm:p-8"
-          >
-            <CardTexture Icon={GitPullRequest} />
-
-            <div className="relative">
-              <Chip as="h3" label={T("home.contribute.contribute.chip")} />
-            </div>
-            <p className="relative flex-1 text-sm leading-relaxed text-secondary">
-              {T("home.contribute.contribute.body")}
-            </p>
-            <a
-              href={REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${BUTTON_QUIET} relative w-fit`}
-            >
-              {T("home.contribute.contribute.cta")}
-              <ArrowUpRight
-                size={14}
-                aria-hidden="true"
-                className={BUTTON_ARROW}
-              />
-            </a>
-          </motion.div>
+        <div className="relative">
+          <SectionHeader
+            eyebrow={T("home.contribute.eyebrow")}
+            title={T("home.contribute.title")}
+            sub={T("home.contribute.sub")}
+          />
 
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.2, delay: 0.05, ease: "easeOut" }}
-            className="group relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-line bg-card p-6 transition-colors duration-200 hover:border-line-strong sm:p-8"
+            transition={{ duration: 0.25, delay: 0.05, ease: "easeOut" }}
+            className="mx-auto mt-8 flex max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center"
           >
-            <CardTexture Icon={Heart} />
-
-            <div className="relative">
-              <Chip as="h3" label={T("home.contribute.sponsor.chip")} />
-            </div>
-            <p className="relative flex-1 text-sm leading-relaxed text-secondary">
-              {T("home.contribute.sponsor.body")}
-            </p>
-            <div className="relative flex flex-wrap gap-3">
-              <a
-                href={DODO_CHECKOUT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={BUTTON_PRIMARY}
-              >
-                {T("home.contribute.sponsor.donate")}
-                <ArrowUpRight
-                  size={14}
-                  aria-hidden="true"
-                  className={BUTTON_ARROW}
-                />
-              </a>
-              <a
-                href={SPONSOR_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={BUTTON_QUIET}
-              >
-                {T("home.contribute.sponsor.github")}
-                <ArrowUpRight
-                  size={14}
-                  aria-hidden="true"
-                  className={BUTTON_ARROW}
-                />
-              </a>
-            </div>
+            <SupportLink
+              href={checkoutUrl(
+                `${SITE_URL}${localizedPath(language, "/")}#support`,
+              )}
+              label={T("home.contribute.sponsor.donate")}
+              Icon={HandCoins}
+              className={BUTTON_PRIMARY}
+            />
+            <SupportLink
+              href={SPONSOR_URL}
+              label={T("home.contribute.sponsor.github")}
+              Icon={Heart}
+              className={BUTTON_QUIET}
+            />
           </motion.div>
         </div>
       </div>

@@ -317,13 +317,6 @@ const strings: Strings = {
   "home.contribute.title": "დამოუკიდებელი და ღიად.",
   "home.contribute.sub":
     "არც ინვესტორებია, არც რეკლამა და არც ფასიანი დონე. ყველა შესაძლებლობა ისედაც უფასო რჩება, სამუშაოს კი ისინი აფინანსებენ, ვისაც ის სასარგებლოდ მიაჩნია.",
-  "home.contribute.contribute.chip": "წვლილის შეტანა",
-  "home.contribute.contribute.body":
-    "დაუყენეთ ვარსკვლავი რეპოზიტორიას, გახსენით issue-ები და გამოაგზავნეთ pull request-ები. შეცდომების შესახებ ცნობები, შესაძლებლობების წინადადებები და კოდში შეტანილი წვლილი, ყველაფერი მისასალმებელია.",
-  "home.contribute.contribute.cta": "ნახვა GitHub-ზე",
-  "home.contribute.sponsor.chip": "სპონსორობა",
-  "home.contribute.sponsor.body":
-    "თუ Airhop თქვენთვის სასარგებლოა, ერთჯერადი შემოწირულობა ან მუდმივი სპონსორობა დიდად დაეხმარება განვითარების გაგრძელებას.",
   "home.contribute.sponsor.donate": "ერთჯერადი შემოწირულობა",
   "home.contribute.sponsor.github": "სპონსორობა GitHub-ზე",
 

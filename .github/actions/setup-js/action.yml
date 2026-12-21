@@ -21,8 +21,6 @@ runs:
       with:
         node-version: ${{ inputs.node-version }}
         cache: ${{ inputs.cache }}
-        # Follows `cache` explicitly, so adding a packageManager field to
-        # package.json cannot turn caching back on for a job that switched it off.
         package-manager-cache: ${{ inputs.cache != '' }}
 
     - name: Install dependencies

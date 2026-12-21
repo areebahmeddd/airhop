@@ -315,13 +315,6 @@ const strings: Strings = {
   "home.contribute.title": "خودمختار، اور سب کے سامنے۔",
   "home.contribute.sub":
     "نہ سرمایہ کار ہیں، نہ اشتہار، نہ کوئی ادائیگی والا درجہ۔ ہر خصوصیت ویسے بھی مفت رہتی ہے، اور یہ کام انہی لوگوں سے چلتا ہے جنہیں یہ کارآمد لگتا ہے۔",
-  "home.contribute.contribute.chip": "حصہ ڈالیں",
-  "home.contribute.contribute.body":
-    "ریپازٹری کو ستارہ دیں، ایشو کھولیں اور پل ریکویسٹ بھیجیں۔ بگ رپورٹ، خصوصیات کی تجاویز اور کوڈ میں حصہ، سب خوش آمدید ہیں۔",
-  "home.contribute.contribute.cta": "GitHub پر دیکھیں",
-  "home.contribute.sponsor.chip": "سرپرستی",
-  "home.contribute.sponsor.body":
-    "اگر Airhop آپ کے کام آتا ہے تو ایک بار کا عطیہ یا مستقل سرپرستی ترقی کو جاری رکھنے میں بہت مدد دیتی ہے۔",
   "home.contribute.sponsor.donate": "ایک بار عطیہ کریں",
   "home.contribute.sponsor.github": "GitHub پر سرپرست بنیں",
 

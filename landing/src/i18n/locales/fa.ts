@@ -315,13 +315,6 @@ const strings: Strings = {
   "home.contribute.title": "مستقل، و در فضای باز.",
   "home.contribute.sub":
     "نه سرمایه‌گذاری هست، نه تبلیغی، نه نسخهٔ پولی. همهٔ قابلیت‌ها در هر حال رایگان می‌مانند، و این کار را کسانی تأمین می‌کنند که آن را مفید می‌دانند.",
-  "home.contribute.contribute.chip": "مشارکت",
-  "home.contribute.contribute.body":
-    "به مخزن ستاره بدهید، ایشو باز کنید و pull request بفرستید. گزارش باگ، پیشنهاد قابلیت و مشارکت در کد، همه پذیرفته‌اند.",
-  "home.contribute.contribute.cta": "دیدن در GitHub",
-  "home.contribute.sponsor.chip": "پشتیبانی مالی",
-  "home.contribute.sponsor.body":
-    "اگر Airhop برایتان مفید است، یک کمک مالی یک‌باره یا پشتیبانی دوره‌ای کمک بزرگی به فعال ماندن توسعه می‌کند.",
   "home.contribute.sponsor.donate": "کمک یک‌باره",
   "home.contribute.sponsor.github": "پشتیبانی در GitHub",
 

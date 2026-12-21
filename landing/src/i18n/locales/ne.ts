@@ -309,13 +309,6 @@ const strings: Strings = {
   "home.contribute.title": "स्वतन्त्र, र खुला रूपमा।",
   "home.contribute.sub":
     "कुनै लगानीकर्ता छैनन्, विज्ञापन छैन, सशुल्क संस्करण छैन। जे भए पनि सबै सुविधा निःशुल्कै रहन्छन्, र यो काम यसलाई उपयोगी ठान्नेहरूले नै धानेका छन्।",
-  "home.contribute.contribute.chip": "योगदान",
-  "home.contribute.contribute.body":
-    "रिपोजिटरीलाई तारा दिनुहोस्, इस्यु खोल्नुहोस् र पुल रिक्वेस्ट पठाउनुहोस्। त्रुटि प्रतिवेदन, सुविधाका सुझाव र कोडमा योगदान सबैको स्वागत छ।",
-  "home.contribute.contribute.cta": "GitHub मा हेर्नुहोस्",
-  "home.contribute.sponsor.chip": "प्रायोजन",
-  "home.contribute.sponsor.body":
-    "Airhop तपाईंलाई उपयोगी लागेको छ भने एकपटकको सहयोग वा नियमित प्रायोजनले विकास जारी राख्न धेरै मद्दत गर्छ।",
   "home.contribute.sponsor.donate": "एकपटक सहयोग गर्नुहोस्",
   "home.contribute.sponsor.github": "GitHub मा प्रायोजन गर्नुहोस्",
 

@@ -319,13 +319,6 @@ const strings: Strings = {
   "home.contribute.title": "Independen, dan terbuka.",
   "home.contribute.sub":
     "Tidak ada investor, tidak ada iklan, dan tidak ada versi berbayar. Semua fitur tetap gratis apa pun yang terjadi, dan pekerjaannya didanai orang-orang yang merasa terbantu.",
-  "home.contribute.contribute.chip": "Berkontribusi",
-  "home.contribute.contribute.body":
-    "Beri bintang pada repositori, buka issue, dan kirim pull request. Laporan bug, usulan fitur, dan kontribusi kode semuanya disambut baik.",
-  "home.contribute.contribute.cta": "Lihat di GitHub",
-  "home.contribute.sponsor.chip": "Sponsori",
-  "home.contribute.sponsor.body":
-    "Kalau Airhop bermanfaat bagi Anda, donasi sekali atau sponsor berkala sangat membantu menjaga pengembangan tetap aktif.",
   "home.contribute.sponsor.donate": "Donasi sekali",
   "home.contribute.sponsor.github": "Sponsori di GitHub",
 

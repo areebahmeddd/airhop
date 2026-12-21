@@ -299,13 +299,6 @@ const strings: Strings = {
   "home.contribute.title": "獨立，且公開。",
   "home.contribute.sub":
     "沒有投資人，沒有廣告，也沒有付費版。所有功能無論如何都保持免費，這份工作由覺得它有用的人資助。",
-  "home.contribute.contribute.chip": "參與貢獻",
-  "home.contribute.contribute.body":
-    "給儲存庫點個星、提交議題、發起拉取請求。錯誤回報、功能提案與程式碼貢獻都歡迎。",
-  "home.contribute.contribute.cta": "在 GitHub 上檢視",
-  "home.contribute.sponsor.chip": "贊助",
-  "home.contribute.sponsor.body":
-    "如果 Airhop 對你有用，一次性捐款或定期贊助都能大大幫助開發持續下去。",
   "home.contribute.sponsor.donate": "捐款一次",
   "home.contribute.sponsor.github": "在 GitHub 上贊助",
 

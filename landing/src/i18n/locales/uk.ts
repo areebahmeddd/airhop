@@ -318,13 +318,6 @@ const strings: Strings = {
   "home.contribute.title": "Незалежно й відкрито.",
   "home.contribute.sub":
     "Немає інвесторів, реклами й платного тарифу. Усі можливості й так лишаються безкоштовними, а роботу оплачують ті, кому вона стала в пригоді.",
-  "home.contribute.contribute.chip": "Долучитися",
-  "home.contribute.contribute.body":
-    "Поставте зірку репозиторію, відкривайте issue та надсилайте pull request. Звіти про помилки, пропозиції можливостей і внесок у код — усе вітається.",
-  "home.contribute.contribute.cta": "Відкрити на GitHub",
-  "home.contribute.sponsor.chip": "Підтримати",
-  "home.contribute.sponsor.body":
-    "Якщо Airhop вам корисний, разова пожертва або регулярна підтримка дуже допомагають тримати розробку живою.",
   "home.contribute.sponsor.donate": "Пожертвувати один раз",
   "home.contribute.sponsor.github": "Підтримати на GitHub",
 

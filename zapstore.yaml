@@ -2,3 +2,4 @@ repository: https://github.com/areebahmeddd/airhop
 license: MIT
 website: https://airhop.1mindlabs.org
 tags: [messaging, p2p, mesh, bluetooth, offline, nostr, cashu, privacy]
+supported_nips: ["01", "09", "17", "19", "21", "40", "42", "44", "59", "61"]

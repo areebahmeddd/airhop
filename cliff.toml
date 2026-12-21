@@ -26,8 +26,7 @@ body = """
 ### New Contributors
 
 {% for contributor in newcomers %}\
-- @{{ contributor.username }} made their first contribution\
-{% if contributor.pr_numbers %} in #{{ contributor.pr_numbers | first }}{% endif %}
+- @{{ contributor.username }}
 {% endfor %}
 {% endif %}\
 {% if previous.version %}**Full changelog:** [{{ previous.version }}..{{ version }}](https://github.com/areebahmeddd/airhop/compare/{{ previous.version }}..{{ version }})
