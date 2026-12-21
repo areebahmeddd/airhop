@@ -31,7 +31,7 @@ fastlane/
 
 ## Who Reads What
 
-- **Google Play** reads nothing from the repository. Copy `android/en-US` into the Play Console by hand. The Wear OS app is the same listing: upload `airhop-wear.aab`, from the same `airhop-playstore-aab` artifact as the phone's bundle, to a Wear OS track, with at least one Wear OS screenshot.
+- **Google Play** reads nothing from the repository. Copy `android/en-US` into the Play Console by hand.
 - **Zapstore** reads `android/en-US` from GitHub on every publish.
 - **App Store** gets `metadata/ios` and `screenshots/`, pushed by `fastlane ios metadata` after a final release's TestFlight upload. What's New comes from `android/en-US/changelogs/<versionCode>.txt`, so one changelog file serves both stores.
 
