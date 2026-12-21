@@ -1,7 +1,7 @@
 # iOS release lanes, run by the ios-release job in release.yml. Signing files
 # are decoded from workflow secrets on the runner: the distribution certificate
-# and two App Store profiles, one for the app and one for the AirhopWidget
-# extension it embeds.
+# and four App Store profiles, for the app, the AirhopWidget extension it
+# embeds, the AirhopWatch app it embeds, and that app's AirhopWatchWidget.
 
 skip_docs
 
@@ -13,6 +13,10 @@ SCHEME = "Airhop"
 APP_IDENTIFIER = CredentialsManager::AppfileConfig.try_fetch_value(:app_identifier)
 WIDGET_TARGET = "AirhopWidget"
 WIDGET_IDENTIFIER = "#{APP_IDENTIFIER}.widget"
+WATCH_TARGET = "AirhopWatch"
+WATCH_IDENTIFIER = "#{APP_IDENTIFIER}.watchkitapp"
+WATCH_WIDGET_TARGET = "AirhopWatchWidget"
+WATCH_WIDGET_IDENTIFIER = "#{WATCH_IDENTIFIER}.widget"
 
 platform :ios do
   private_lane :authenticate do
@@ -36,12 +40,15 @@ platform :ios do
       keychain_name: ENV.fetch("MATCH_KEYCHAIN_NAME"),
       keychain_password: ENV.fetch("MATCH_KEYCHAIN_PASSWORD"),
     )
-    profile_path = ENV.fetch("IOS_PROVISIONING_PROFILE_FILE")
-    install_provisioning_profile(path: profile_path)
-    profile_uuid = FastlaneCore::ProvisioningProfile.uuid(profile_path)
-    widget_profile_path = ENV.fetch("IOS_WIDGET_PROVISIONING_PROFILE_FILE")
-    install_provisioning_profile(path: widget_profile_path)
-    widget_profile_uuid = FastlaneCore::ProvisioningProfile.uuid(widget_profile_path)
+    install_profile = lambda do |variable|
+      path = ENV.fetch(variable)
+      install_provisioning_profile(path: path)
+      FastlaneCore::ProvisioningProfile.uuid(path)
+    end
+    profile_uuid = install_profile.call("IOS_PROVISIONING_PROFILE_FILE")
+    widget_profile_uuid = install_profile.call("IOS_WIDGET_PROVISIONING_PROFILE_FILE")
+    watch_profile_uuid = install_profile.call("IOS_WATCH_PROVISIONING_PROFILE_FILE")
+    watch_widget_profile_uuid = install_profile.call("IOS_WATCH_WIDGET_PROVISIONING_PROFILE_FILE")
 
     # The checked-in project has no team and no signing style, so ci.yml can
     # build it unsigned. Signing is applied here, on the throwaway runner, one
@@ -49,6 +56,8 @@ platform :ios do
     [
       [SCHEME, APP_IDENTIFIER, profile_uuid],
       [WIDGET_TARGET, WIDGET_IDENTIFIER, widget_profile_uuid],
+      [WATCH_TARGET, WATCH_IDENTIFIER, watch_profile_uuid],
+      [WATCH_WIDGET_TARGET, WATCH_WIDGET_IDENTIFIER, watch_widget_profile_uuid],
     ].each do |target, identifier, uuid|
       update_code_signing_settings(
         path: PROJECT,
@@ -72,6 +81,8 @@ platform :ios do
         provisioningProfiles: {
           APP_IDENTIFIER => profile_uuid,
           WIDGET_IDENTIFIER => widget_profile_uuid,
+          WATCH_IDENTIFIER => watch_profile_uuid,
+          WATCH_WIDGET_IDENTIFIER => watch_widget_profile_uuid,
         },
       },
     )

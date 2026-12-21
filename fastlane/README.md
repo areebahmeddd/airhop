@@ -31,7 +31,7 @@ fastlane/
 
 ## Who Reads What
 
-- **Google Play** reads nothing from the repository. Copy `android/en-US` into the Play Console by hand.
+- **Google Play** reads nothing from the repository. Copy `android/en-US` into the Play Console by hand. The Wear OS app is the same listing: upload `airhop-wear.aab`, from the same `airhop-playstore-aab` artifact as the phone's bundle, to a Wear OS track, with at least one Wear OS screenshot.
 - **Zapstore** reads `android/en-US` from GitHub on every publish.
 - **App Store** gets `metadata/ios` and `screenshots/`, pushed by `fastlane ios metadata` after a final release's TestFlight upload. What's New comes from `android/en-US/changelogs/<versionCode>.txt`, so one changelog file serves both stores.
 
@@ -57,11 +57,11 @@ Add the file before tagging a final release. Without it, the release still build
 
 ## iOS Release
 
-`scripts/release.sh X.Y.Z` stamps the app and the widget extension with `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` before it commits and tags, so the tag already carries both. Pushing the tag `vX.Y.Z` runs `ios-release` in `.github/workflows/release.yml` on a macOS runner:
+`scripts/release.sh X.Y.Z` stamps the app, the widget extension and the watch app and its complication with `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` before it commits and tags, so the tag already carries both. Pushing the tag `vX.Y.Z` runs `ios-release` in `.github/workflows/release.yml` on a macOS runner:
 
 1. Check every secret below is set, so a missing one fails with its name rather than deep inside fastlane.
-2. Decode the distribution certificate and the two App Store profiles, the app's and the widget extension's, from secrets.
-3. `fastlane ios beta`: import them into a temporary keychain, sign both targets for `APPLE_TEAM_ID`, archive, upload to TestFlight.
+2. Decode the distribution certificate and the four App Store profiles, for the app, its widget extension, the watch app and the watch complication, from secrets.
+3. `fastlane ios beta`: import them into a temporary keychain, sign all four targets for `APPLE_TEAM_ID`, archive, upload to TestFlight. The watch app ships inside the iPhone app's IPA.
 4. Attest the IPA and keep it as a workflow artifact for 90 days.
 5. `fastlane ios metadata`: create or update the App Store version, listing and screenshots. Skipped for a release candidate.
 
@@ -78,16 +78,18 @@ Pre-releases stay until deleted by hand. A TestFlight build expires on its own a
 
 ### Secrets
 
-| Secret                                   | Holds                                               |
-| ---------------------------------------- | --------------------------------------------------- |
-| `APP_STORE_CONNECT_KEY_ID`               | API key ID                                          |
-| `APP_STORE_CONNECT_ISSUER_ID`            | API key issuer                                      |
-| `APP_STORE_CONNECT_KEY_P8`               | base64 of the `.p8`                                 |
-| `APPLE_TEAM_ID`                          | the 10-character team ID, under Membership details  |
-| `IOS_CERTIFICATE_BASE64`                 | base64 of the Apple Distribution `.p12`             |
-| `IOS_CERTIFICATE_PASSWORD`               | password set when the `.p12` was exported           |
-| `IOS_PROVISIONING_PROFILE_BASE64`        | base64 of the app's App Store `.mobileprovision`    |
-| `IOS_WIDGET_PROVISIONING_PROFILE_BASE64` | base64 of the widget's App Store `.mobileprovision` |
+| Secret                                         | Holds                                                         |
+| ---------------------------------------------- | ------------------------------------------------------------- |
+| `APP_STORE_CONNECT_KEY_ID`                     | API key ID                                                    |
+| `APP_STORE_CONNECT_ISSUER_ID`                  | API key issuer                                                |
+| `APP_STORE_CONNECT_KEY_P8`                     | base64 of the `.p8`                                           |
+| `APPLE_TEAM_ID`                                | the 10-character team ID, under Membership details            |
+| `IOS_CERTIFICATE_BASE64`                       | base64 of the Apple Distribution `.p12`                       |
+| `IOS_CERTIFICATE_PASSWORD`                     | password set when the `.p12` was exported                     |
+| `IOS_PROVISIONING_PROFILE_BASE64`              | base64 of the app's App Store `.mobileprovision`              |
+| `IOS_WIDGET_PROVISIONING_PROFILE_BASE64`       | base64 of the widget's App Store `.mobileprovision`           |
+| `IOS_WATCH_PROVISIONING_PROFILE_BASE64`        | base64 of the watch app's App Store `.mobileprovision`        |
+| `IOS_WATCH_WIDGET_PROVISIONING_PROFILE_BASE64` | base64 of the watch complication's App Store `.mobileprovision` |
 
 ### Making the Certificate and Profiles
 
@@ -106,22 +108,24 @@ openssl pkcs12 -export -inkey distribution.key -in distribution.pem -out airhop-
 
 The export password becomes `IOS_CERTIFICATE_PASSWORD`.
 
-The app embeds a widget extension, and the two share an App Group, which is where the app leaves the mesh snapshot the widget draws. Each needs its own App ID and profile:
+The app embeds a widget extension and a watch app, which embeds its own complication. The app and its widget share an App Group, which is where the app leaves the mesh snapshot the widget draws; the watch app and its complication use the same group on the watch, for the phone's last unread count. Each target needs its own App ID and profile:
 
 1. Under Identifiers, App Groups, register `group.org.onemindlabs.airhop`.
 2. On the App ID `org.onemindlabs.airhop`, enable App Groups and select that group, beside the capabilities it already has.
-3. Register the App ID `org.onemindlabs.airhop.widget`, with App Groups enabled and the same group selected. It needs nothing else.
-4. Under Profiles, create an App Store Connect profile for each App ID with the distribution certificate, and download both. The app's profile has to be made after step 2, so it carries the group.
+3. Register the App IDs `org.onemindlabs.airhop.widget`, `org.onemindlabs.airhop.watchkitapp` and `org.onemindlabs.airhop.watchkitapp.widget`, each with App Groups enabled and the same group selected. They need nothing else.
+4. Under Profiles, create an App Store Connect profile for each App ID with the distribution certificate, and download all four. The app's profile has to be made after step 2, so it carries the group.
 
-base64 the certificate and both profiles into the secrets:
+base64 the certificate and the four profiles into the secrets:
 
 ```bash
 base64 -w0 airhop-distribution.p12
 base64 -w0 airhop.mobileprovision
 base64 -w0 airhop-widget.mobileprovision
+base64 -w0 airhop-watch.mobileprovision
+base64 -w0 airhop-watch-widget.mobileprovision
 ```
 
-All three expire, and the portal shows the dates. Regenerate a profile whenever a capability is added to its App ID, since the profile pins the entitlement set. The group ID is also written in `ios/Airhop/Airhop.entitlements`, `ios/AirhopWidget/AirhopWidget.entitlements` and `MeshWidgetState.swift`. Those three and the portal must agree, or the widget reads an empty store and shows "Open Airhop".
+All five expire, and the portal shows the dates. Regenerate a profile whenever a capability is added to its App ID, since the profile pins the entitlement set. The group ID is also written in `ios/Airhop/Airhop.entitlements`, `ios/AirhopWidget/AirhopWidget.entitlements` and `MeshWidgetState.swift`, and for the watch in `ios/AirhopWatch/AirhopWatch.entitlements`, `ios/AirhopWatchWidget/AirhopWatchWidget.entitlements` and `WatchState.swift`. Those and the portal must agree, or a widget reads an empty store.
 
 ## Adding a Language
 
