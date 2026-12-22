@@ -64,8 +64,9 @@ const strings: Strings = {
   "home.about.card": "Apèsi teknik",
   "home.about.link.mesh": "mesh Bluetooth Low Energy",
   "home.about.link.wire_protocol": "pwotokòl kominikasyon",
+  "home.about.link.security_model": "modèl sekirite",
   "home.about.body.built":
-    "Airhop se yon aplikasyon sous louvri pou iOS ak Android pou mesaj chifre dirèkteman ant aparèy sou yon {mesh}. Li bati sou fondasyon {bitchat}, epi li reyitilize menm {wire_protocol} ak menm modèl sekirite a. Li mache san okenn koneksyon entènèt, epi mesaj yo pase otomatikman de aparèy an aparèy ki toupre (anviwon 30 a 50 mèt pou chak etap anndan kay, pi lwen deyò), jiska 7 etap.",
+    "Airhop se yon aplikasyon sous louvri pou iOS ak Android pou mesaj chifre dirèkteman ant aparèy sou yon {mesh}. Li bati sou fondasyon {bitchat}, epi li reyitilize menm {wire_protocol} ak menm {security_model} a. Li mache san okenn koneksyon entènèt, epi mesaj yo pase otomatikman de aparèy an aparèy ki toupre (anviwon 30 a 50 mèt pou chak etap anndan kay, pi lwen deyò), jiska 7 etap.",
   "home.about.body.identity":
     "Idantite ou se yon pè kle {ed25519} ki fèt sou aparèy ou epi ki estoke nan {ios_keychain} oswa {android_keystore}. Pa gen kont, pa gen enskripsyon, e anyen pa touche okenn sèvè, kidonk si ou efase aplikasyon an, pa gen anyen ki rete ki mennen sou ou.",
   "home.about.body.crypto":

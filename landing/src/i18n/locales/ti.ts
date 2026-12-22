@@ -64,8 +64,9 @@ const strings: Strings = {
   "home.about.card": "ቴክኒካዊ መግለጺ",
   "home.about.link.mesh": "መርበብ Bluetooth Low Energy",
   "home.about.link.wire_protocol": "ፕሮቶኮል ምልውዋጥ",
+  "home.about.link.security_model": "ሞዴል ድሕንነቱ",
   "home.about.body.built":
-    "Airhop ኣብ iOS ከምኡ እውን Android ዝሰርሕ፣ ብመገዲ {mesh} ካብ ሰብ ናብ ሰብ ዝተመስጠረ መልእኽትታት ዘመሓላልፍ ክፉት ምንጪ ኣፕ እዩ። ኣብ መሰረት {bitchat} ዝተሃንጸ ኮይኑ፣ ነቲ {wire_protocol} ከምኡ እውን ሞዴል ድሕንነቱ ዳግማይ ይጥቀመሉ። ብዘይ ዋላ ሓንቲ ምትእስሳር ኢንተርነት ይሰርሕ፣ መልእኽትታት ድማ ብኣውቶማቲክ ብመገዲ ኣብ ቀረባ ዘለዉ መሳርሒታት ይመሓላለፉ (ኣብ ውሽጢ ህንጻ ንነፍሲ ወከፍ ስጉምቲ ጋዳ 30 ክሳብ 50 ሜትሮ፣ ኣብ ክፉት ቦታ ድማ ዝያዳ)፣ ክሳብ 7 ስጉምትታት።",
+    "Airhop ኣብ iOS ከምኡ እውን Android ዝሰርሕ፣ ብመገዲ {mesh} ካብ ሰብ ናብ ሰብ ዝተመስጠረ መልእኽትታት ዘመሓላልፍ ክፉት ምንጪ ኣፕ እዩ። ኣብ መሰረት {bitchat} ዝተሃንጸ ኮይኑ፣ ነቲ {wire_protocol} ከምኡ እውን {security_model} ዳግማይ ይጥቀመሉ። ብዘይ ዋላ ሓንቲ ምትእስሳር ኢንተርነት ይሰርሕ፣ መልእኽትታት ድማ ብኣውቶማቲክ ብመገዲ ኣብ ቀረባ ዘለዉ መሳርሒታት ይመሓላለፉ (ኣብ ውሽጢ ህንጻ ንነፍሲ ወከፍ ስጉምቲ ጋዳ 30 ክሳብ 50 ሜትሮ፣ ኣብ ክፉት ቦታ ድማ ዝያዳ)፣ ክሳብ 7 ስጉምትታት።",
   "home.about.body.identity":
     "መንነትኩም ኣብ መሳርሒኹም ዝፍጠር፣ ኣብ {ios_keychain} ወይ {android_keystore} ዝዕቀብ ጽምዲ መፍትሕታት {ed25519} እዩ። ሕሳብ የለን፣ ምዝገባ የለን፣ ንዝኾነ ሰርቨር ዝትንክፍ ነገር እውን የለን፤ ስለዚ ኣፕ ምስ ደምሰስኩም ናባኹም ዝመርሕ ዋላ ሓደ ኣሰር ኣይተርፍን።",
   "home.about.body.crypto":

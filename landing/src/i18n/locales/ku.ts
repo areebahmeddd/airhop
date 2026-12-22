@@ -65,8 +65,9 @@ const strings: Strings = {
   "home.about.card": "Kurteya teknîkî",
   "home.about.link.mesh": "tevna Bluetooth Low Energy",
   "home.about.link.wire_protocol": "protokola pêwendiyê",
+  "home.about.link.security_model": "modela ewlehiyê",
   "home.about.body.built":
-    "Airhop sepaneke çavkaniya vekirî ya iOS û Androidê ye ji bo peyamên şîfrekirî yên ji kesî bo kesî li ser {mesh}. Ew li ser bingeha {bitchat} hatiye avakirin û {wire_protocol} û modela ewlehiyê ya wê ji nû ve bi kar tîne. Bê tu girêdana înternetê dixebite, û peyam bixweber di nav amûrên li nêzîk re derbas dibin (li hundir her gav nêzîkî 30 heta 50 metre, li derve dûrtir), heta 7 gav.",
+    "Airhop sepaneke çavkaniya vekirî ya iOS û Androidê ye ji bo peyamên şîfrekirî yên ji kesî bo kesî li ser {mesh}. Ew li ser bingeha {bitchat} hatiye avakirin û {wire_protocol} û {security_model} ya wê ji nû ve bi kar tîne. Bê tu girêdana înternetê dixebite, û peyam bixweber di nav amûrên li nêzîk re derbas dibin (li hundir her gav nêzîkî 30 heta 50 metre, li derve dûrtir), heta 7 gav.",
   "home.about.body.identity":
     "Nasnameya te ji cotek miftên {ed25519} pêk tê ku li ser amûra te tê çêkirin û di {ios_keychain} an {android_keystore} de tê hilanîn. Ne hesab, ne qeydkirin û ne jî tiştek ku digihîje serverekî heye, ji ber vê yekê dema tu sepanê jê bibî, tu şopek ku te nîşan bide namîne.",
   "home.about.body.crypto":

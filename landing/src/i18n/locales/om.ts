@@ -66,8 +66,9 @@ const strings: Strings = {
   "home.about.card": "Ilaalcha teeknikaa",
   "home.about.link.mesh": "mesh Bluetooth Low Energy",
   "home.about.link.wire_protocol": "pirootokoolii walqunnamtii",
+  "home.about.link.security_model": "akkaataa nageenya",
   "home.about.body.built":
-    "Airhop appii madda banaa iOS fi Android irratti {mesh} irra ergaa iccitiin eegame meeshaa irraa meeshaatti erguuf hojjetamedha. Bu'uura {bitchat} irratti ijaarame, {wire_protocol} isaa fi akkaataa nageenya isaa irra deebi'ee itti fayyadama. Interneetii tokkollee malee hojjeta, ergaawwanis meeshaalee dhihoo jiran keessa ofumaan dabarfamu (mana keessatti tarkaanfii tokkoon gara meetira 30 hanga 50, bakka banaatti caalaa), hanga tarkaanfii 7.",
+    "Airhop appii madda banaa iOS fi Android irratti {mesh} irra ergaa iccitiin eegame meeshaa irraa meeshaatti erguuf hojjetamedha. Bu'uura {bitchat} irratti ijaarame, {wire_protocol} isaa fi {security_model} isaa irra deebi'ee itti fayyadama. Interneetii tokkollee malee hojjeta, ergaawwanis meeshaalee dhihoo jiran keessa ofumaan dabarfamu (mana keessatti tarkaanfii tokkoon gara meetira 30 hanga 50, bakka banaatti caalaa), hanga tarkaanfii 7.",
   "home.about.body.identity":
     "Eenyummaan kee cimdii furtuu {ed25519} kan meeshaa kee irratti uumamee {ios_keychain} ykn {android_keystore} keessatti kuufamedha. Akkaawuntiin, galmeen, wanti sarvarii tuqu tokkollee hin jiru, kanaaf appii haquun wanta gara keetti deebi'u tokkollee hin hambisu.",
   "home.about.body.crypto":

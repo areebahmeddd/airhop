@@ -66,8 +66,9 @@ const strings: Strings = {
   "home.about.card": "Dulmar farsamo",
   "home.about.link.mesh": "shabagga Bluetooth Low Energy",
   "home.about.link.wire_protocol": "borotokoolka isgaarsiinta",
+  "home.about.link.security_model": "qaabka amnigiisa",
   "home.about.body.built":
-    "Airhop waa app isha furan oo iOS iyo Android ah, oo loogu talagalay fariimo la sireeyay oo qof ilaa qof ah, kuna socda {mesh}. Waxaa lagu dhisay aasaaska {bitchat}, isagoo dib u adeegsanaya {wire_protocol} iyo qaabka amnigiisa. Wuxuu shaqeeyaa internet la'aan buuxda, fariimuhuna si iskood ah ayay ugu gudbaan qalabka u dhow (qiyaastii 30 ilaa 50 mitir tallaabo kasta gudaha, in ka badan meel bannaan), ilaa 7 tallaabo.",
+    "Airhop waa app isha furan oo iOS iyo Android ah, oo loogu talagalay fariimo la sireeyay oo qof ilaa qof ah, kuna socda {mesh}. Waxaa lagu dhisay aasaaska {bitchat}, isagoo dib u adeegsanaya {wire_protocol} iyo {security_model}. Wuxuu shaqeeyaa internet la'aan buuxda, fariimuhuna si iskood ah ayay ugu gudbaan qalabka u dhow (qiyaastii 30 ilaa 50 mitir tallaabo kasta gudaha, in ka badan meel bannaan), ilaa 7 tallaabo.",
   "home.about.body.identity":
     "Aqoonsigaagu waa lammaane fure {ed25519} ah oo lagu sameeyay qalabkaaga laguna kaydiyay {ios_keychain} ama {android_keystore}. Ma jiraan akoon, diiwaangelin, ama wax taabta server, markaa tirtiridda app-ka kama tagto wax adiga kugu xira.",
   "home.about.body.crypto":

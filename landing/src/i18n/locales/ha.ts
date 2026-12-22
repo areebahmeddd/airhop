@@ -65,8 +65,9 @@ const strings: Strings = {
   "home.about.card": "Bayanin fasaha",
   "home.about.link.mesh": "ragar Bluetooth Low Energy",
   "home.about.link.wire_protocol": "ƙa'idar sadarwa",
+  "home.about.link.security_model": "tsarin tsaronsa",
   "home.about.body.built":
-    "Airhop buɗaɗɗiyar manhaja ce ta iOS da Android don saƙonni masu rufin sirri daga waya zuwa waya ta {mesh}. An gina shi a kan tushen {bitchat}, yana amfani da {wire_protocol} da tsarin tsaronsa. Yana aiki ba tare da intanet ko kaɗan ba, kuma ana isar da saƙonni da kansu ta na'urorin da ke kusa (kusan mita 30 zuwa 50 a kowane mataki a cikin gini, fiye da haka a fili), har zuwa mataki 7.",
+    "Airhop buɗaɗɗiyar manhaja ce ta iOS da Android don saƙonni masu rufin sirri daga waya zuwa waya ta {mesh}. An gina shi a kan tushen {bitchat}, yana amfani da {wire_protocol} da {security_model}. Yana aiki ba tare da intanet ko kaɗan ba, kuma ana isar da saƙonni da kansu ta na'urorin da ke kusa (kusan mita 30 zuwa 50 a kowane mataki a cikin gini, fiye da haka a fili), har zuwa mataki 7.",
   "home.about.body.identity":
     "Shaidarku maɓallai biyu ne na {ed25519} da aka ƙirƙira a wayarku kuma aka adana a {ios_keychain} ko {android_keystore}. Babu asusu, babu rajista, kuma babu abin da ya taɓa wata sabar, don haka goge manhajar ba ya barin komai da zai danganta da ku.",
   "home.about.body.crypto":
