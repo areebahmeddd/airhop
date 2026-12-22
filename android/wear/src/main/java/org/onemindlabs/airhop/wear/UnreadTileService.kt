@@ -50,9 +50,15 @@ class UnreadTileService :
         val layout =
             primaryLayout(
                 titleSlot = { text(getString(R.string.app_name).layoutString) },
+                // Its text names a color each time: the slot's default is a role
+                // outside this scheme, in the library's lavender.
                 mainSlot = {
                     if (state == null) {
-                        text(getString(R.string.watch_open_phone).layoutString, maxLines = 3)
+                        text(
+                            getString(R.string.watch_open_phone).layoutString,
+                            color = colorScheme.onSurface,
+                            maxLines = 3,
+                        )
                     } else {
                         // In the main slot: the layout drops a bottom label
                         // with no bottom slot under it.
@@ -61,6 +67,7 @@ class UnreadTileService :
                                 text(
                                     state.unread.toString().layoutString,
                                     typography = Typography.DISPLAY_LARGE,
+                                    color = colorScheme.onSurface,
                                 )
                             )
                             .addContent(
