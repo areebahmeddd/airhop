@@ -59,7 +59,7 @@
       </intent-filter>
       <meta-data
         android:name="androidx.wear.tiles.PREVIEW"
-        android:resource="@drawable/ic_mark"/>
+        android:resource="@drawable/tile_preview"/>
     </service>
 
     <!-- exported=true for the watch face; the permission keeps everyone else
