@@ -3,13 +3,22 @@
 package org.onemindlabs.airhop.wear
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -17,7 +26,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.AlertDialog
@@ -28,6 +40,8 @@ import androidx.wear.compose.material3.CircularProgressIndicator
 import androidx.wear.compose.material3.EdgeButton
 import androidx.wear.compose.material3.IconButtonDefaults
 import androidx.wear.compose.material3.ListHeader
+import androidx.wear.compose.material3.LocalContentColor
+import androidx.wear.compose.material3.LocalTextStyle
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
@@ -73,8 +87,6 @@ fun WatchScreen(model: WatchModel) {
                 )
         }
 
-        val wipeNow = stringResource(R.string.watch_wipe_now)
-        val cancel = stringResource(R.string.watch_cancel)
         AlertDialog(
             visible = confirming,
             onDismissRequest = { confirming = false },
@@ -86,22 +98,30 @@ fun WatchScreen(model: WatchModel) {
                         confirming = false
                         model.requestWipe()
                     },
-                    modifier = Modifier.semantics { contentDescription = wipeNow },
                     colors =
                         IconButtonDefaults.filledIconButtonColors(
                             containerColor = AirhopColors.dangerFill,
                             contentColor = AirhopColors.onStatus,
                         ),
-                )
+                ) {
+                    Spoken(R.string.watch_wipe_now, AlertDialogDefaults.ConfirmIcon)
+                }
             },
             dismissButton = {
-                AlertDialogDefaults.DismissButton(
-                    onClick = { confirming = false },
-                    modifier = Modifier.semantics { contentDescription = cancel },
-                )
+                AlertDialogDefaults.DismissButton(onClick = { confirming = false }) {
+                    Spoken(R.string.watch_cancel, AlertDialogDefaults.DismissIcon)
+                }
             },
         )
     }
+}
+
+// The library's icons speak "Confirm" and "Dismiss", so a label set on the
+// button would be read beside theirs rather than in their place.
+@Composable
+private fun Spoken(@StringRes label: Int, icon: @Composable RowScope.() -> Unit) {
+    val text = stringResource(label)
+    Row(Modifier.clearAndSetSemantics { contentDescription = text }, content = icon)
 }
 
 @Composable
@@ -123,9 +143,13 @@ private fun HomeScreen(
         },
     ) { contentPadding ->
         TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
-            item { ListHeader { Text(stringResource(R.string.app_name)) } }
             when {
-                state == null -> if (loaded) item { Message(R.string.watch_open_phone) }
+                state == null -> {
+                    item { ListHeader { Text(stringResource(R.string.app_name)) } }
+                    if (loaded) item { Message(R.string.watch_open_phone) }
+                }
+                // No title here: on a small round screen it pushes the panic
+                // button below the fold.
                 else -> {
                     // Latin digits in every language, as the phone app writes them.
                     val count = state.unread.toString()
@@ -167,17 +191,33 @@ private fun PanicButton(onClick: () -> Unit, enabled: Boolean = true) {
                 contentColor = AirhopColors.onStatus,
             ),
     ) {
-        Text(stringResource(R.string.watch_panic))
+        // Hyphenated, then shrunk to fit: the curve leaves two short lines, and
+        // a destructive button must not end in an ellipsis in any language.
+        val style = LocalTextStyle.current
+        BasicText(
+            stringResource(R.string.watch_panic),
+            style =
+                style.copy(
+                    color = LocalContentColor.current,
+                    textAlign = TextAlign.Center,
+                    hyphens = Hyphens.Auto,
+                ),
+            maxLines = 2,
+            autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = style.fontSize),
+        )
     }
 }
 
 @Composable
 private fun WipingScreen() {
-    val listState = rememberTransformingLazyColumnState()
-    ScreenScaffold(scrollState = listState) { contentPadding ->
-        TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
-            item { CircularProgressIndicator() }
-            item { Message(R.string.watch_wiping) }
+    ScreenScaffold { contentPadding ->
+        Column(
+            modifier = Modifier.fillMaxSize().padding(contentPadding),
+            verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            CircularProgressIndicator()
+            Message(R.string.watch_wiping)
         }
     }
 }
