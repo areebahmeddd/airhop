@@ -33,6 +33,16 @@ export type LanguageCode =
   | "tr"
   | "uk"
   | "ur"
+  | "ht"
+  | "ha"
+  | "km"
+  | "ku"
+  | "ckb"
+  | "om"
+  | "ps"
+  | "si"
+  | "so"
+  | "ti"
   | "vi";
 
 type ScriptClass =
@@ -49,7 +59,9 @@ type ScriptClass =
   | "tamil"
   | "bengali"
   | "gurmukhi"
-  | "georgian";
+  | "georgian"
+  | "sinhala"
+  | "khmer";
 
 export interface LanguageSpec {
   code: LanguageCode;
@@ -415,6 +427,106 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     intlLocale: "mg",
     segment: "mg",
   },
+  ht: {
+    code: "ht",
+    shortCode: "HT",
+    endonym: "kreyòl ayisyen",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "ht_HT",
+    intlLocale: "ht",
+    segment: "ht",
+  },
+  ha: {
+    code: "ha",
+    shortCode: "HA",
+    endonym: "hausa",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "ha_NG",
+    intlLocale: "ha",
+    segment: "ha",
+  },
+  km: {
+    code: "km",
+    shortCode: "KM",
+    endonym: "ខ្មែរ",
+    direction: "ltr",
+    script: "khmer",
+    ogLocale: "km_KH",
+    intlLocale: "km",
+    segment: "km",
+  },
+  ku: {
+    code: "ku",
+    shortCode: "KMR",
+    endonym: "kurdî (kurmancî)",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "ku_TR",
+    intlLocale: "ku",
+    segment: "ku",
+  },
+  ckb: {
+    code: "ckb",
+    shortCode: "CKB",
+    endonym: "کوردی (سۆرانی)",
+    direction: "rtl",
+    script: "arabic",
+    ogLocale: "ckb_IQ",
+    intlLocale: "ckb-u-nu-latn",
+    segment: "ckb",
+  },
+  om: {
+    code: "om",
+    shortCode: "OM",
+    endonym: "afaan oromoo",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "om_ET",
+    intlLocale: "om",
+    segment: "om",
+  },
+  ps: {
+    code: "ps",
+    shortCode: "PS",
+    endonym: "پښتو",
+    direction: "rtl",
+    script: "arabic",
+    ogLocale: "ps_AF",
+    intlLocale: "ps-u-nu-latn",
+    segment: "ps",
+  },
+  si: {
+    code: "si",
+    shortCode: "SI",
+    endonym: "සිංහල",
+    direction: "ltr",
+    script: "sinhala",
+    ogLocale: "si_LK",
+    intlLocale: "si",
+    segment: "si",
+  },
+  so: {
+    code: "so",
+    shortCode: "SO",
+    endonym: "soomaali",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "so_SO",
+    intlLocale: "so",
+    segment: "so",
+  },
+  ti: {
+    code: "ti",
+    shortCode: "TI",
+    endonym: "ትግርኛ",
+    direction: "ltr",
+    script: "ethiopic",
+    ogLocale: "ti_ER",
+    intlLocale: "ti",
+    segment: "ti",
+  },
 };
 
 export const LANGUAGE_ORDER: LanguageCode[] = [
@@ -430,25 +542,35 @@ export const LANGUAGE_ORDER: LanguageCode[] = [
   "fr",
   "ka",
   "de",
+  "ht",
+  "ha",
   "hi",
   "id",
   "it",
   "ja",
+  "km",
   "ko",
+  "ku",
+  "ckb",
   "mg",
   "ms",
   "ne",
+  "om",
+  "ps",
   "fa",
   "pl",
   "pt-BR",
   "pt-PT",
   "pa",
   "ru",
+  "si",
+  "so",
   "es",
   "sw",
   "sv",
   "ta",
   "th",
+  "ti",
   "tr",
   "uk",
   "ur",
@@ -492,6 +614,8 @@ const TAG_ALIASES: [string, LanguageCode][] = [
   ["pt-mz", "pt-PT"],
   ["in", "id"],
   ["tl", "fil"],
+  ["kmr", "ku"],
+  ["ku-arab", "ckb"],
 ];
 
 const BY_TAG = new Map<string, LanguageCode>([

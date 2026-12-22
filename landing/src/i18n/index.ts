@@ -53,6 +53,16 @@ const LOADERS: Record<
   pa: () => import("./locales/pa.ts"),
   ru: () => import("./locales/ru.ts"),
   es: () => import("./locales/es.ts"),
+  ps: () => import("./locales/ps.ts"),
+  ckb: () => import("./locales/ckb.ts"),
+  ku: () => import("./locales/ku.ts"),
+  ti: () => import("./locales/ti.ts"),
+  si: () => import("./locales/si.ts"),
+  km: () => import("./locales/km.ts"),
+  ha: () => import("./locales/ha.ts"),
+  so: () => import("./locales/so.ts"),
+  om: () => import("./locales/om.ts"),
+  ht: () => import("./locales/ht.ts"),
 };
 
 const CATALOGS = new Map<LanguageCode, Locale>([[DEFAULT_LANGUAGE, en]]);
@@ -87,12 +97,18 @@ export interface PluralTranslator {
   (key: PluralKey, count: number, vars?: TranslationVars): string;
 }
 
+function intlLocale(language: LanguageCode): string {
+  return Intl.PluralRules.supportedLocalesOf(language).length > 0
+    ? LANGUAGES[language].intlLocale
+    : LANGUAGES[DEFAULT_LANGUAGE].intlLocale;
+}
+
 const PLURAL_RULES = new Map<LanguageCode, Intl.PluralRules>();
 
 function pluralRules(language: LanguageCode): Intl.PluralRules {
   let rules = PLURAL_RULES.get(language);
   if (!rules) {
-    rules = new Intl.PluralRules(language);
+    rules = new Intl.PluralRules(intlLocale(language));
     PLURAL_RULES.set(language, rules);
   }
   return rules;
@@ -103,7 +119,7 @@ const NUMBER_FORMATS = new Map<LanguageCode, Intl.NumberFormat>();
 function formatNumber(language: LanguageCode, value: number): string {
   let format = NUMBER_FORMATS.get(language);
   if (!format) {
-    format = new Intl.NumberFormat(LANGUAGES[language].intlLocale);
+    format = new Intl.NumberFormat(intlLocale(language));
     NUMBER_FORMATS.set(language, format);
   }
   return format.format(value);
@@ -122,7 +138,7 @@ function formatIsoDate(
   const key = `${language}:${month}`;
   let format = DATE_FORMATS.get(key);
   if (!format) {
-    format = new Intl.DateTimeFormat(LANGUAGES[language].intlLocale, {
+    format = new Intl.DateTimeFormat(intlLocale(language), {
       year: "numeric",
       month,
       day: "numeric",
@@ -201,7 +217,7 @@ export function languageName(
 ): string {
   let names = DISPLAY_NAMES.get(inLanguage);
   if (!names) {
-    names = new Intl.DisplayNames([LANGUAGES[inLanguage].code], {
+    names = new Intl.DisplayNames([intlLocale(inLanguage)], {
       type: "language",
     });
     DISPLAY_NAMES.set(inLanguage, names);
