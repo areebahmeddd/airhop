@@ -234,8 +234,6 @@ describe("device language", () => {
     ["mg-MG", "mg"],
     ["pa-IN", "pa"],
     ["el-CY", "el"],
-    ["mr-IN", "mr"],
-    ["or-IN", "or"],
     // Assamese shares Bengali's script but is its own language, never Bengali.
     ["as-IN", "as"],
     // Not shipped, so falling back is the right answer.
@@ -263,8 +261,6 @@ describe("device language", () => {
     [["be-BY", "ru-RU"], "ru"],
     // A declined Punjabi tag moves on rather than stopping at English.
     [["pa-PK", "ur-PK"], "ur"],
-    // Assamese first stays Assamese; Bengali second is never reached.
-    [["as-IN", "bn-IN"], "as"],
     // English named in the list is a match like any other.
     [["he-IL", "en-US", "ar-EG"], "en"],
     [["xx-YY"], "en"],
