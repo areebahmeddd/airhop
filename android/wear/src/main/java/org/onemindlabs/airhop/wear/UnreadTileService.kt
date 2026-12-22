@@ -2,20 +2,33 @@
 // button here, so a wipe always goes through the app's confirmation.
 package org.onemindlabs.airhop.wear
 
+import androidx.compose.ui.graphics.toArgb
 import androidx.wear.protolayout.ActionBuilders
 import androidx.wear.protolayout.LayoutElementBuilders
 import androidx.wear.protolayout.ModifiersBuilders
 import androidx.wear.protolayout.TimelineBuilders
+import androidx.wear.protolayout.material3.ColorScheme
 import androidx.wear.protolayout.material3.MaterialScope
 import androidx.wear.protolayout.material3.Typography
 import androidx.wear.protolayout.material3.primaryLayout
 import androidx.wear.protolayout.material3.text
+import androidx.wear.protolayout.types.argb
 import androidx.wear.protolayout.types.layoutString
 import androidx.wear.tiles.Material3TileService
 import androidx.wear.tiles.RequestBuilders
 import androidx.wear.tiles.TileBuilders
 
-class UnreadTileService : Material3TileService() {
+// The app's own grays rather than the watch face's colors: the roles this layout
+// draws with.
+private val tileScheme =
+    ColorScheme(
+        onBackground = AirhopColors.textPrimary.toArgb().argb,
+        onSurface = AirhopColors.textPrimary.toArgb().argb,
+        onSurfaceVariant = AirhopColors.textSecondary.toArgb().argb,
+    )
+
+class UnreadTileService :
+    Material3TileService(allowDynamicTheme = false, defaultColorScheme = tileScheme) {
 
     override suspend fun MaterialScope.tileResponse(
         requestParams: RequestBuilders.TileRequest
@@ -54,6 +67,7 @@ class UnreadTileService : Material3TileService() {
                                 text(
                                     getString(R.string.watch_unread).layoutString,
                                     typography = Typography.LABEL_MEDIUM,
+                                    color = colorScheme.onSurfaceVariant,
                                 )
                             )
                             .build()
