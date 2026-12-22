@@ -66,8 +66,9 @@ const strings: Strings = {
   "home.about.card": "Teknikal na pangkalahatang-ideya",
   "home.about.link.mesh": "Bluetooth Low Energy mesh",
   "home.about.link.wire_protocol": "protokol ng paghahatid",
+  "home.about.link.security_model": "modelo ng seguridad",
   "home.about.body.built":
-    "Ang Airhop ay open source na app para sa iOS at Android para sa pribadong pagmemensahe nang direkta sa pagitan ng mga device sa pamamagitan ng {mesh}. Nakabatay ito sa pundasyon ng {bitchat}, ginagamit muli ang {wire_protocol} at modelo ng seguridad nito. Gumagana ito nang walang anumang koneksyon sa internet, at ang mga mensahe ay awtomatikong ipinapasa sa mga device na malapit (humigit-kumulang 30 hanggang 50 metro bawat hakbang sa loob ng gusali, mas malayo sa labas), hanggang 7 hakbang.",
+    "Ang Airhop ay open source na app para sa iOS at Android para sa pribadong pagmemensahe nang direkta sa pagitan ng mga device sa pamamagitan ng {mesh}. Nakabatay ito sa pundasyon ng {bitchat}, ginagamit muli ang {wire_protocol} at {security_model} nito. Gumagana ito nang walang anumang koneksyon sa internet, at ang mga mensahe ay awtomatikong ipinapasa sa mga device na malapit (humigit-kumulang 30 hanggang 50 metro bawat hakbang sa loob ng gusali, mas malayo sa labas), hanggang 7 hakbang.",
   "home.about.body.identity":
     "Ang iyong pagkakakilanlan ay isang pares ng susing {ed25519} na nilikha sa iyong device at nakaimbak sa {ios_keychain} o {android_keystore}. Walang account, walang pagpaparehistro, at walang anumang dumadaan sa server, kaya kapag binura mo ang app, walang naiiwang anumang makakaugnay sa iyo.",
   "home.about.body.crypto":

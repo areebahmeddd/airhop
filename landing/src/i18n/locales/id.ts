@@ -65,8 +65,9 @@ const strings: Strings = {
   "home.about.card": "Gambaran teknis",
   "home.about.link.mesh": "mesh Bluetooth Low Energy",
   "home.about.link.wire_protocol": "protokol transmisi",
+  "home.about.link.security_model": "model keamanannya",
   "home.about.body.built":
-    "Airhop adalah aplikasi sumber terbuka untuk iOS dan Android untuk perpesanan privat antarperangkat lewat {mesh}. Aplikasi ini dibangun di atas fondasi {bitchat}, memakai ulang {wire_protocol} dan model keamanannya. Aplikasi ini bekerja tanpa koneksi internet sama sekali, dan pesan diteruskan otomatis melalui perangkat di sekitar (sekitar 30 sampai 50 meter per lompatan di dalam ruangan, lebih jauh di ruang terbuka), hingga 7 lompatan.",
+    "Airhop adalah aplikasi sumber terbuka untuk iOS dan Android untuk perpesanan privat antarperangkat lewat {mesh}. Aplikasi ini dibangun di atas fondasi {bitchat}, memakai ulang {wire_protocol} dan {security_model}. Aplikasi ini bekerja tanpa koneksi internet sama sekali, dan pesan diteruskan otomatis melalui perangkat di sekitar (sekitar 30 sampai 50 meter per lompatan di dalam ruangan, lebih jauh di ruang terbuka), hingga 7 lompatan.",
   "home.about.body.identity":
     "Identitas Anda adalah pasangan kunci {ed25519} yang dibuat di perangkat Anda dan disimpan di {ios_keychain} atau {android_keystore}. Tidak ada akun, tidak ada pendaftaran, dan tidak ada yang menyentuh server mana pun, artinya setelah aplikasi dihapus, tidak ada yang tersisa yang mengarah kembali ke Anda.",
   "home.about.body.crypto":

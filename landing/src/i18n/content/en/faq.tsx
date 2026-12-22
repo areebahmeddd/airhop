@@ -1662,9 +1662,9 @@ export const FAQ_SECTIONS: FaqSection[] = [
             </TextLink>{" "}
             checks it. Each{" "}
             <TextLink href={REPO_LINKS.releases}>release</TextLink>&apos;s notes
-            also carry a command that proves the download was built from its tag
-            by this repository. After the first install, Android refuses any
-            update signed by a different key.
+            also carry commands that prove the download was built from its tag
+            by this repository and has not changed since. After the first
+            install, Android refuses any update signed by a different key.
           </>
         ),
       },
