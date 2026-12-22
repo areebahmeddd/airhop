@@ -1,0 +1,10 @@
+/* Written from android/app/src/main/res/values-as/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"mesh_bluetooth_off" = "ব্লুটুথ অফ · স্কেন কৰা হোৱা নাই";
+"widget_label" = "পৰিসৰৰ ভিতৰত থকা লোক";
+"widget_description" = "পৰিসৰৰ ভিতৰত থকা লোক, আৰু কেতিয়া গণনা কৰা হৈছিল";
+"widget_nobody" = "পৰিসৰৰ ভিতৰত কোনো নাই";
+"widget_as_of" = "%1$@ অনুসৰি";
+"widget_paused" = "মেশ্ব ৰখোৱা হৈছে";
+"widget_unset" = "Airhop খোলক";
+"widget_stale" = "ৰিফ্ৰেশ্ব কৰিবলৈ Airhop খোলক";

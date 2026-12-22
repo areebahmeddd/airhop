@@ -154,15 +154,18 @@
 		A17H0P0F5B954CB716E56E57 /* si */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = si; path = Airhop/si.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P100D0B961CE1BA4DA5 /* om */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = om; path = Airhop/om.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P171FA68CEF91040B0C /* fil */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = fil; path = Airhop/fil.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A17H0P19CBC0E9C7D97BEB02 /* el */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = el; path = Airhop/el.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P1CAAE2B574C725813D /* tr */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = tr; path = Airhop/tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P2194DB402A03871644 /* ht */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ht; path = Airhop/ht.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P32A0B2CD87D9DB2E9C /* am */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = am; path = Airhop/am.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P38F23E7869E3B02CDC /* ms */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ms; path = Airhop/ms.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A17H0P4465B26A8F2F064FC0 /* as */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = as; path = Airhop/as.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P461B16F42482897141 /* uk */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = uk; path = Airhop/uk.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P47665BAC34DD1F5D32 /* en */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = en; path = Airhop/en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P476A65CD7313FB1228 /* it */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = it; path = Airhop/it.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P4BF81CFAB2E8C63E7E /* ar */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ar; path = Airhop/ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P4CBAB500D1563578CB /* th */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = th; path = Airhop/th.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A17H0P4F80D4D9044F9AF3C8 /* or */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = or; path = Airhop/or.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P51A772BC401F8407FD /* vi */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = vi; path = Airhop/vi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P58729A8ED7E59D400A /* zh-Hans */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "Airhop/zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		A17H0P5A4B71ACC20A5AE5FE /* de */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = de; path = Airhop/de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -173,18 +176,23 @@
 		A17H0P76C794747E69B95063 /* hi */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = hi; path = Airhop/hi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P77EE7CC261285BD223 /* ha */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ha; path = Airhop/ha.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P7D43007BEC1ABD8EFF /* fa */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = fa; path = Airhop/fa.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A17H0P7E1F2418720D3EB0C5 /* te */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = te; path = Airhop/te.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P7E3C6B6B0016F0C27A /* mg */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = mg; path = Airhop/mg.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P89C3C4F1B66E0FCFC7 /* ru */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ru; path = Airhop/ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P8A36C7A4B55A976B99 /* ps */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ps; path = Airhop/ps.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A17H0P9153501DDD12916742 /* kn */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = kn; path = Airhop/kn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P946B734E080FB7009C /* nl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = nl; path = Airhop/nl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P954BEC60C05D4FDAD1 /* sw */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = sw; path = Airhop/sw.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0P9A463E9E1017243C97 /* id */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = id; path = Airhop/id.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A17H0P9EF7D787934ED81E9A /* lo */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = lo; path = Airhop/lo.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0PA992AE8E6710E3FBB3 /* ne */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ne; path = Airhop/ne.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0PAA2D0684DE4D36D991 /* zh-Hant */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "Airhop/zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		A17H0PAB177D153012A22A23 /* sv */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = sv; path = Airhop/sv.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0PAB191009553F1E31FD /* ckb */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ckb; path = Airhop/ckb.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0PB182460197CE3BE7F8 /* km */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = km; path = Airhop/km.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A17H0PB2729241B85E988879 /* gu */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = gu; path = Airhop/gu.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0PB36173EF5FC1BE0C85 /* pl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = pl; path = Airhop/pl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A17H0PB9E743FEF8550A84BB /* mr */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = mr; path = Airhop/mr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0PBB970EB9BB9014D1DA /* ka */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ka; path = Airhop/ka.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0PC51FF96DF0857CFAD0 /* ti */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ti; path = Airhop/ti.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0PCC3E579B9F12924653 /* fr */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = fr; path = Airhop/fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -195,6 +203,7 @@
 		A17H0PEF7CE9AA6F970B92A3 /* bn */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = bn; path = Airhop/bn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0PF1C8242768F53DC32B /* pa */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = pa; path = Airhop/pa.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A17H0PF3DE03A02653ACD3A3 /* pt-PT */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = "pt-PT"; path = "Airhop/pt-PT.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		A17H0PF6C10EF42668783E0B /* ml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ml; path = Airhop/ml.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0103 /* AirhopLANModule.mm */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = sourcecode.cpp.objcpp; name = AirhopLANModule.mm; path = Airhop/AirhopLANModule.mm; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0104 /* AirhopLANModule.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AirhopLANModule.swift; path = Airhop/AirhopLANModule.swift; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0623 /* ps */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ps; path = ps.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -207,6 +216,15 @@
 		A1D3C4E5B6074F1288AA062A /* so */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = so; path = so.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA062B /* om */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = om; path = om.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA062C /* ht */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ht; path = ht.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA062D /* as */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = as; path = as.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA062E /* el */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA062F /* gu */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = gu; path = gu.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0630 /* lo */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = lo; path = lo.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0631 /* ml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ml; path = ml.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0632 /* mr */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = mr; path = mr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0633 /* or */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = or; path = or.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0634 /* te */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = te; path = te.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0635 /* kn */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = kn; path = kn.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0723 /* ps */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = ps; path = ps.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0724 /* ckb */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = ckb; path = ckb.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0725 /* ku */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = ku; path = ku.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
@@ -217,6 +235,15 @@
 		A1D3C4E5B6074F1288AA072A /* so */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = so; path = so.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA072B /* om */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = om; path = om.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA072C /* ht */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = ht; path = ht.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA072D /* as */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = as; path = as.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA072E /* el */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = el; path = el.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA072F /* gu */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = gu; path = gu.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0730 /* lo */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = lo; path = lo.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0731 /* ml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = ml; path = ml.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0732 /* mr */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = mr; path = mr.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0733 /* or */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = or; path = or.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0734 /* te */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = te; path = te.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0735 /* kn */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.stringsdict; name = kn; path = kn.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0803 /* AirhopWatchModule.mm */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = sourcecode.cpp.objcpp; name = AirhopWatchModule.mm; path = Airhop/AirhopWatchModule.mm; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0804 /* AirhopWatchModule.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AirhopWatchModule.swift; path = Airhop/AirhopWatchModule.swift; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0202 /* AirhopIPtProxy.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = AirhopIPtProxy.swift; path = Airhop/AirhopIPtProxy.swift; sourceTree = "<group>"; };
@@ -234,6 +261,15 @@
 		A1D3C4E5B6074F1288AA0B2A /* so */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = so; path = so.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0B2B /* om */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = om; path = om.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A1D3C4E5B6074F1288AA0B2C /* ht */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ht; path = ht.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0B2D /* as */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = as; path = as.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0B2E /* el */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0B2F /* gu */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = gu; path = gu.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0B30 /* lo */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = lo; path = lo.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0B31 /* ml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ml; path = ml.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0B32 /* mr */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = mr; path = mr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0B33 /* or */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = or; path = or.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0B34 /* te */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = te; path = te.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1D3C4E5B6074F1288AA0B35 /* kn */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = kn; path = kn.lproj/Localizable.strings; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = Airhop/SplashScreen.storyboard; sourceTree = "<group>"; };
 		B5B7883FE2864809B556B722 /* AirhopVoiceModule.mm */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = sourcecode.cpp.objcpp; name = AirhopVoiceModule.mm; path = Airhop/AirhopVoiceModule.mm; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
@@ -464,15 +500,24 @@
 			isa = PBXGroup;
 			children = (
 				A33AEAAF84D170DE67C198A8 /* Airhop */,
+				A17H0P4465B26A8F2F064FC0 /* as */,
 				A17H0PAB191009553F1E31FD /* ckb */,
+				A17H0P19CBC0E9C7D97BEB02 /* el */,
+				A17H0PB2729241B85E988879 /* gu */,
 				A17H0P77EE7CC261285BD223 /* ha */,
 				A17H0P2194DB402A03871644 /* ht */,
 				A17H0PB182460197CE3BE7F8 /* km */,
+				A17H0P9153501DDD12916742 /* kn */,
 				A17H0P6C64D7F552BC524760 /* ku */,
+				A17H0P9EF7D787934ED81E9A /* lo */,
+				A17H0PF6C10EF42668783E0B /* ml */,
+				A17H0PB9E743FEF8550A84BB /* mr */,
 				A17H0P100D0B961CE1BA4DA5 /* om */,
+				A17H0P4F80D4D9044F9AF3C8 /* or */,
 				A17H0P8A36C7A4B55A976B99 /* ps */,
 				A17H0P0F5B954CB716E56E57 /* si */,
 				A17H0P0280127A94DA142D59 /* so */,
+				A17H0P7E1F2418720D3EB0C5 /* te */,
 				A17H0PC51FF96DF0857CFAD0 /* ti */,
 			);
 			name = ExpoModulesProviders;
@@ -568,24 +613,42 @@
 			isa = PBXGroup;
 			children = (
 				A1D3C4E5B6074F1288AA0511 /* MeshWidgetState.swift */,
+				A1D3C4E5B6074F1288AA062D /* as */,
+				A1D3C4E5B6074F1288AA072D /* as */,
 				A1D3C4E5B6074F1288AA0624 /* ckb */,
 				A1D3C4E5B6074F1288AA0724 /* ckb */,
+				A1D3C4E5B6074F1288AA062E /* el */,
+				A1D3C4E5B6074F1288AA072E /* el */,
+				A1D3C4E5B6074F1288AA062F /* gu */,
+				A1D3C4E5B6074F1288AA072F /* gu */,
 				A1D3C4E5B6074F1288AA0629 /* ha */,
 				A1D3C4E5B6074F1288AA0729 /* ha */,
 				A1D3C4E5B6074F1288AA062C /* ht */,
 				A1D3C4E5B6074F1288AA072C /* ht */,
 				A1D3C4E5B6074F1288AA0628 /* km */,
 				A1D3C4E5B6074F1288AA0728 /* km */,
+				A1D3C4E5B6074F1288AA0635 /* kn */,
+				A1D3C4E5B6074F1288AA0735 /* kn */,
 				A1D3C4E5B6074F1288AA0625 /* ku */,
 				A1D3C4E5B6074F1288AA0725 /* ku */,
+				A1D3C4E5B6074F1288AA0630 /* lo */,
+				A1D3C4E5B6074F1288AA0730 /* lo */,
+				A1D3C4E5B6074F1288AA0631 /* ml */,
+				A1D3C4E5B6074F1288AA0731 /* ml */,
+				A1D3C4E5B6074F1288AA0632 /* mr */,
+				A1D3C4E5B6074F1288AA0732 /* mr */,
 				A1D3C4E5B6074F1288AA062B /* om */,
 				A1D3C4E5B6074F1288AA072B /* om */,
+				A1D3C4E5B6074F1288AA0633 /* or */,
+				A1D3C4E5B6074F1288AA0733 /* or */,
 				A1D3C4E5B6074F1288AA0623 /* ps */,
 				A1D3C4E5B6074F1288AA0723 /* ps */,
 				A1D3C4E5B6074F1288AA0627 /* si */,
 				A1D3C4E5B6074F1288AA0727 /* si */,
 				A1D3C4E5B6074F1288AA062A /* so */,
 				A1D3C4E5B6074F1288AA072A /* so */,
+				A1D3C4E5B6074F1288AA0634 /* te */,
+				A1D3C4E5B6074F1288AA0734 /* te */,
 				A1D3C4E5B6074F1288AA0626 /* ti */,
 				A1D3C4E5B6074F1288AA0726 /* ti */,
 			);
@@ -612,15 +675,24 @@
 			isa = PBXGroup;
 			children = (
 				A1D3C4E5B6074F1288AA0914 /* WatchState.swift */,
+				A1D3C4E5B6074F1288AA0B2D /* as */,
 				A1D3C4E5B6074F1288AA0B24 /* ckb */,
+				A1D3C4E5B6074F1288AA0B2E /* el */,
+				A1D3C4E5B6074F1288AA0B2F /* gu */,
 				A1D3C4E5B6074F1288AA0B29 /* ha */,
 				A1D3C4E5B6074F1288AA0B2C /* ht */,
 				A1D3C4E5B6074F1288AA0B28 /* km */,
+				A1D3C4E5B6074F1288AA0B35 /* kn */,
 				A1D3C4E5B6074F1288AA0B25 /* ku */,
+				A1D3C4E5B6074F1288AA0B30 /* lo */,
+				A1D3C4E5B6074F1288AA0B31 /* ml */,
+				A1D3C4E5B6074F1288AA0B32 /* mr */,
 				A1D3C4E5B6074F1288AA0B2B /* om */,
+				A1D3C4E5B6074F1288AA0B33 /* or */,
 				A1D3C4E5B6074F1288AA0B23 /* ps */,
 				A1D3C4E5B6074F1288AA0B27 /* si */,
 				A1D3C4E5B6074F1288AA0B2A /* so */,
+				A1D3C4E5B6074F1288AA0B34 /* te */,
 				A1D3C4E5B6074F1288AA0B26 /* ti */,
 			);
 			path = State;
@@ -749,14 +821,17 @@
 				Base,
 				am,
 				ar,
+				as,
 				bn,
 				ckb,
 				de,
+				el,
 				en,
 				es,
 				fa,
 				fil,
 				fr,
+				gu,
 				ha,
 				hi,
 				ht,
@@ -765,14 +840,19 @@
 				ja,
 				ka,
 				km,
+				kn,
 				ko,
 				ku,
+				lo,
 				mg,
+				ml,
+				mr,
 				ms,
 				my,
 				ne,
 				nl,
 				om,
+				or,
 				pa,
 				pl,
 				ps,
@@ -784,6 +864,7 @@
 				sv,
 				sw,
 				ta,
+				te,
 				th,
 				ti,
 				tr,

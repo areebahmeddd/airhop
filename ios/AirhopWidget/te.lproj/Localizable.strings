@@ -1,0 +1,10 @@
+/* Written from android/app/src/main/res/values-te/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"mesh_bluetooth_off" = "బ్లూటూత్ ఆఫ్ · స్కాన్ చేయడం లేదు";
+"widget_label" = "పరిధిలోని వ్యక్తులు";
+"widget_description" = "పరిధిలోని వ్యక్తులు, వారిని ఎప్పుడు లెక్కించారు";
+"widget_nobody" = "పరిధిలో ఎవరూ లేరు";
+"widget_as_of" = "%1$@ నాటికి";
+"widget_paused" = "మెష్ పాజ్ చేయబడింది";
+"widget_unset" = "Airhop తెరువు";
+"widget_stale" = "రిఫ్రెష్ చేయడానికి Airhop తెరవండి";

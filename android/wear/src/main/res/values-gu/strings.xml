@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">ન વાંચેલ</string>
+  <string name="watch_open_phone">ફોન પર Airhop ખોલો</string>
+  <string name="watch_phone_away">ફોન કનેક્ટ નથી</string>
+  <string name="watch_panic">ઇમરજન્સી વાઇપ</string>
+  <string name="watch_confirm_title">ફોન ભૂંસી નાખીએ?</string>
+  <string name="watch_confirm_body">ફોન પરની બધી કી, સંદેશા અને ecash નષ્ટ કરે છે. આ પૂર્વવત્ કરી શકાતું નથી.</string>
+  <string name="watch_wipe_now">હમણાં ભૂંસો</string>
+  <string name="watch_cancel">રદ કરો</string>
+  <string name="watch_wiping">ભૂંસાય છે</string>
+  <string name="watch_wiped">ફોન ભૂંસાયો</string>
+  <string name="watch_keys_kept">કી નષ્ટ થઈ નહીં. ફોન અનલૉક કરો, પછી Airhop ખોલો.</string>
+  <string name="watch_unconfirmed">પુષ્ટિ થઈ નહીં. ફોન તપાસો.</string>
+  <string name="watch_done">થઈ ગયું</string>
+  <string name="watch_widget_description">તમારા ફોન પરના ન વાંચેલ સંદેશા</string>
+  <string name="watch_unread_count">ન વાંચેલ: %1$s</string>
+</resources>

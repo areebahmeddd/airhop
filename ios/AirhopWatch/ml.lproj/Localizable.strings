@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-ml/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "വായിക്കാത്തവ";
+"watch_open_phone" = "ഫോണിൽ Airhop തുറക്കുക";
+"watch_phone_away" = "ഫോൺ കണക്റ്റ് ചെയ്തിട്ടില്ല";
+"watch_panic" = "അടിയന്തര മായ്ക്കൽ";
+"watch_confirm_title" = "ഫോൺ മായ്ക്കണോ?";
+"watch_confirm_body" = "ഫോണിലെ എല്ലാ കീകളും സന്ദേശങ്ങളും ecash ടോക്കണുകളും നശിപ്പിക്കും. ഇത് പഴയപടിയാക്കാനാകില്ല.";
+"watch_wipe_now" = "ഇപ്പോൾ മായ്ക്കുക";
+"watch_cancel" = "റദ്ദാക്കുക";
+"watch_wiping" = "മായ്ക്കുന്നു";
+"watch_wiped" = "ഫോൺ മായ്ച്ചു";
+"watch_keys_kept" = "കീകൾ നശിപ്പിക്കാനായില്ല. ഫോൺ അൺലോക്ക് ചെയ്ത് Airhop തുറക്കുക.";
+"watch_unconfirmed" = "സ്ഥിരീകരിക്കാനായില്ല. ഫോൺ പരിശോധിക്കുക.";
+"watch_done" = "പൂർത്തിയായി";
+"watch_widget_description" = "ഫോണിലെ വായിക്കാത്ത സന്ദേശങ്ങൾ";
+"watch_unread_count" = "വായിക്കാത്തവ: %1$@";

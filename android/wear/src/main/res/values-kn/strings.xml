@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">ಓದದವು</string>
+  <string name="watch_open_phone">ಫೋನ್ನಲ್ಲಿ Airhop ತೆರೆಯಿರಿ</string>
+  <string name="watch_phone_away">ಫೋನ್ ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ</string>
+  <string name="watch_panic">ತುರ್ತು ಅಳಿಸುವಿಕೆ</string>
+  <string name="watch_confirm_title">ಫೋನ್ ಪೂರ್ತಿ ಅಳಿಸಬೇಕೇ?</string>
+  <string name="watch_confirm_body">ಫೋನ್ನ ಎಲ್ಲಾ ಕೀಗಳು, ಸಂದೇಶಗಳು ಮತ್ತು ecash ನಾಶವಾಗುತ್ತವೆ. ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+  <string name="watch_wipe_now">ಪೂರ್ತಿ ಅಳಿಸಿ</string>
+  <string name="watch_cancel">ರದ್ದುಮಾಡಿ</string>
+  <string name="watch_wiping">ಅಳಿಸಲಾಗುತ್ತಿದೆ</string>
+  <string name="watch_wiped">ಫೋನ್ ಪೂರ್ತಿ ಅಳಿಸಲಾಗಿದೆ</string>
+  <string name="watch_keys_kept">ಕೀಗಳನ್ನು ನಾಶಪಡಿಸಲಾಗಲಿಲ್ಲ. ಫೋನ್ ಅನ್ಲಾಕ್ ಮಾಡಿ, ನಂತರ Airhop ತೆರೆಯಿರಿ.</string>
+  <string name="watch_unconfirmed">ದೃಢೀಕರಿಸಲಾಗಲಿಲ್ಲ. ಫೋನ್ ಪರಿಶೀಲಿಸಿ.</string>
+  <string name="watch_done">ಮುಗಿದಿದೆ</string>
+  <string name="watch_widget_description">ನಿಮ್ಮ ಫೋನ್ನಲ್ಲಿನ ಓದದ ಸಂದೇಶಗಳು</string>
+  <string name="watch_unread_count">ಓದದವು: %1$s</string>
+</resources>

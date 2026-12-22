@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">নপঢ়া</string>
+  <string name="watch_open_phone">ফ\'নত Airhop খোলক</string>
+  <string name="watch_phone_away">ফ\'ন সংযুক্ত নহয়</string>
+  <string name="watch_panic">জৰুৰীকালীন মচি পেলোৱা</string>
+  <string name="watch_confirm_title">আপোনাৰ ফ\'ন মচি পেলাবনে?</string>
+  <string name="watch_confirm_body">আপোনাৰ ফ\'নৰ সকলো কী, বাৰ্তা আৰু ecash ধ্বংস কৰে। ইয়াক ঘূৰাই আনিব নোৱাৰি।</string>
+  <string name="watch_wipe_now">এতিয়াই মচি পেলাওক</string>
+  <string name="watch_cancel">বাতিল কৰক</string>
+  <string name="watch_wiping">মচি পেলোৱা হৈছে</string>
+  <string name="watch_wiped">ফ\'ন মচি পেলোৱা হ\'ল</string>
+  <string name="watch_keys_kept">কী ধ্বংস কৰিব পৰা নগ\'ল। ফ\'ন আনলক কৰক, তাৰ পিছত Airhop খোলক।</string>
+  <string name="watch_unconfirmed">নিশ্চিত কৰিব পৰা নগ\'ল। আপোনাৰ ফ\'ন চাওক।</string>
+  <string name="watch_done">হ\'ল</string>
+  <string name="watch_widget_description">আপোনাৰ ফ\'নত নপঢ়া বাৰ্তা</string>
+  <string name="watch_unread_count">নপঢ়া: %1$s</string>
+</resources>

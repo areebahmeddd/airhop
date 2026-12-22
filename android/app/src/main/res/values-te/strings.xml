@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">మెష్ నెట్వర్క్</string>
+  <string name="mesh_channel_description">Airhop మెష్ను బ్యాక్గ్రౌండ్లో యాక్టివ్గా ఉంచుతుంది</string>
+  <string name="mesh_notification_title">Airhop మెష్ యాక్టివ్గా ఉంది</string>
+  <string name="mesh_notification_text">సమీప సందేశాలను కనుగొని చేరవేస్తోంది</string>
+  <string name="mesh_notification_stop">మెష్ ఆపు</string>
+  <string name="mesh_bluetooth_off">బ్లూటూత్ ఆఫ్ · స్కాన్ చేయడం లేదు</string>
+  <string name="widget_label">పరిధిలోని వ్యక్తులు</string>
+  <string name="widget_description">పరిధిలోని వ్యక్తులు, వారిని ఎప్పుడు లెక్కించారు</string>
+  <string name="widget_nobody">పరిధిలో ఎవరూ లేరు</string>
+  <string name="widget_as_of">%1$s నాటికి</string>
+  <string name="widget_paused">మెష్ పాజ్ చేయబడింది</string>
+  <string name="widget_unset">Airhop తెరువు</string>
+  <string name="widget_stale">రిఫ్రెష్ చేయడానికి Airhop తెరవండి</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="one">పరిధిలో %1$s వ్యక్తి</item>
+    <item quantity="other">పరిధిలో %1$s మంది</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="one">వ్యక్తి పరిధిలో</item>
+    <item quantity="other">మంది పరిధిలో</item>
+  </plurals>
+</resources>
