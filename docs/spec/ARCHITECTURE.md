@@ -1055,7 +1055,7 @@ Every user-facing string lives in one catalog per language, compiled into the bu
 
 ### Why it matters
 
-The app is scoped to blackouts, protests and disasters. The languages spoken there are Persian, Arabic, Pashto, Kurdish, Urdu, Hindi, Bengali, Punjabi, Tamil, Sinhala, Khmer, Indonesian, Filipino, Nepali, Ukrainian, Russian, Tigrinya, Somali, Oromo, Hausa and Haitian Creole. An English-only UI during a shutdown in Tehran or Dhaka does not reach the person it was built for.
+The app is scoped to blackouts, protests and disasters. The languages spoken there are Persian, Arabic, Pashto, Kurdish, Urdu, Hindi, Bengali, Assamese, Marathi, Gujarati, Punjabi, Odia, Telugu, Kannada, Malayalam, Tamil, Sinhala, Khmer, Indonesian, Filipino, Nepali, Ukrainian, Russian, Tigrinya, Somali, Oromo, Hausa and Haitian Creole. An English-only UI during a shutdown in Tehran or Dhaka does not reach the person it was built for.
 
 Several of those read right to left and many are written in scripts with rendering rules the code has to know about, so this is a correctness concern rather than a presentation one. A mention that never fires, a name that reorders the punctuation around it and a row frozen in last week's language are all silent: nothing looks broken, and the feature does not work.
 
