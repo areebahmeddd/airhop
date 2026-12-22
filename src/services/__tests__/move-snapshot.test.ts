@@ -15,6 +15,7 @@ import {
   snapshotForMove,
 } from "../move-snapshot";
 import { MMKV_STORE_IDS } from "../panic-wipe";
+import { bumpWipeGeneration } from "../wipe-generation";
 import { condemnIdentity, isIdentityCondemned } from "../wipe-marker";
 
 // The same three the panic wipe test replaces: each reaches a native runtime
@@ -211,6 +212,26 @@ describe("transfer apply", () => {
 
     // Otherwise the next launch would delete the identity that just arrived.
     expect(isIdentityCondemned()).toBe(false);
+  });
+
+  it("leaves no identity behind when a wipe begins during its write", async () => {
+    const identity = await oldPhone();
+    const sections = asMap(await snapshotForMove(true));
+    freshPhone();
+    // Already a mock, which freshPhone puts back to its defaults.
+    const setItem = jest.mocked(SecureStore.setItemAsync);
+    const write = setItem.getMockImplementation();
+    setItem.mockImplementation(async (key, value) => {
+      // The wipe's delete has already run by the time this lands.
+      if (key === KEYCHAIN_ITEMS.identity) bumpWipeGeneration();
+      await write?.(key, value);
+    });
+
+    await expect(
+      applyMove(sections, identity.noiseStaticPubKey),
+    ).rejects.toBeInstanceOf(MoveApplyError);
+    expect(await readSecret(KEYCHAIN_ITEMS.identity)).toBeNull();
+    expect(readMoveMarker()).not.toBe("committed");
   });
 
   it("refuses an identity that is not the one the handshake proved", async () => {

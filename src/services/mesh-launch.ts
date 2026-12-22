@@ -94,6 +94,8 @@ export async function startMeshWithPermissions(
   identity: Identity,
   nickname: string,
 ): Promise<void> {
+  const generation = currentWipeGeneration();
+
   // Explain the ask before the OS makes it: only while the permission is not
   // yet held, and once per install, so a user who declined is not lectured
   // again on every launch.
@@ -130,6 +132,9 @@ export async function startMeshWithPermissions(
     PERMISSION_PROMPT_TIMEOUT_MS,
     null,
   );
+  // A watch can wipe the phone while either wait is up, and this identity must
+  // not come back online after it.
+  if (!isCurrentWipeGeneration(generation)) return;
   if (perm !== null) applyBlePermissionResult(perm);
 
   // Apply the persisted Tor preference BEFORE the mesh starts, so the very first

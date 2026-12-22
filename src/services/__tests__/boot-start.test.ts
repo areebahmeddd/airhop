@@ -96,6 +96,7 @@ jest.mock("../move-marker", () => ({
 }));
 
 import { registerBootStartTask } from "../boot-start";
+import { bumpWipeGeneration } from "../wipe-generation";
 
 const IDENTITY = { peerID: "a1b2c3d4e5f60718" };
 
@@ -199,6 +200,17 @@ describe("bootStartMesh", () => {
     expect(mockInitMeshService).not.toHaveBeenCalled();
     expect(mockPrimeTor).not.toHaveBeenCalled();
     expect(mockStartPipeline).not.toHaveBeenCalled();
+  });
+
+  test("starts nothing when a watch wipes the phone during its checks", async () => {
+    mockHasBlePermissions.mockImplementation(() => {
+      bumpWipeGeneration();
+      return Promise.resolve(true);
+    });
+
+    await runBoot();
+
+    expect(mockInitMeshService).not.toHaveBeenCalled();
   });
 
   test("starts nothing when start-on-boot is off", async () => {
