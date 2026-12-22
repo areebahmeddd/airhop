@@ -234,6 +234,45 @@ describe("transfer apply", () => {
     expect(readMoveMarker()).not.toBe("committed");
   });
 
+  it("never writes the identity once a wipe has begun", async () => {
+    const identity = await oldPhone();
+    const sections = asMap(await snapshotForMove(true));
+    freshPhone();
+    // The prekey deletes, the last step before the identity's write.
+    const deleteItem = jest.mocked(SecureStore.deleteItemAsync);
+    const remove = deleteItem.getMockImplementation();
+    deleteItem.mockImplementation(async (key) => {
+      bumpWipeGeneration();
+      await remove?.(key);
+    });
+    const setItem = jest.mocked(SecureStore.setItemAsync);
+    setItem.mockClear();
+
+    await expect(
+      applyMove(sections, identity.noiseStaticPubKey),
+    ).rejects.toBeInstanceOf(MoveApplyError);
+    expect(setItem.mock.calls.map(([key]) => key)).not.toContain(
+      KEYCHAIN_ITEMS.identity,
+    );
+  });
+
+  it("commits nothing when a wipe begins while the identity is read back", async () => {
+    const identity = await oldPhone();
+    const sections = asMap(await snapshotForMove(true));
+    freshPhone();
+    const getItem = jest.mocked(SecureStore.getItemAsync);
+    const read = getItem.getMockImplementation();
+    getItem.mockImplementation(async (key) => {
+      if (key === KEYCHAIN_ITEMS.identity) bumpWipeGeneration();
+      return (await read?.(key)) ?? null;
+    });
+
+    await expect(
+      applyMove(sections, identity.noiseStaticPubKey),
+    ).rejects.toBeInstanceOf(MoveApplyError);
+    expect(readMoveMarker()).not.toBe("committed");
+  });
+
   it("refuses an identity that is not the one the handshake proved", async () => {
     await oldPhone();
     const sections = asMap(await snapshotForMove(true));
