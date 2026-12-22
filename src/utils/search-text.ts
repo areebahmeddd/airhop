@@ -8,8 +8,8 @@ export const ZWNJ = "\u200c";
 // NFC first: the same word typed on two keyboards can arrive composed or
 // decomposed, and those are different strings to indexOf. Isolates are the bidi
 // marks the app wraps user content in; they are never typed. The zero-width
-// non-joiner is spelling in Persian, Telugu, Kannada and others, and most
-// people type the word without it.
+// non-joiner is correct spelling in Persian and several Indic scripts, but
+// people often type the word without it.
 export function searchKey(text: string): string {
   return stripIsolates(text.normalize("NFC"))
     .toLowerCase()

@@ -218,17 +218,12 @@ export function searchableMessageText(message: ChatMessage): string {
   return parts.join(" ").trim() || messagePreviewText(message);
 }
 
-// One canonical form for matching, one for showing, from the same text.
+// One form for matching, one for showing, from the same text. Both come back
+// together because `buildSnippet` slices by index, so a snippet cut from a
+// different string than the one matched highlights the wrong characters.
 //
-// NFC for the reason `mentionsNickname` gives: two keyboards emit the same
-// accented character differently, which Vietnamese and Korean hit hardest.
-// Isolates stripped because a system row is searched through `messageBody`, and
-// a query never contains them.
-//
-// Both come back together because `buildSnippet` slices by index, so a snippet
-// cut from a different string than the one matched highlights the wrong
-// characters. Lowercasing is length-preserving except for Turkish "İ", where
-// `display` steps down to the folded form to keep every offset valid.
+// Lowercasing is length-preserving except for Turkish "İ", where `display`
+// steps down to the folded form to keep every offset valid.
 interface Searchable {
   // Matched against. Never rendered.
   hay: string;
@@ -264,8 +259,8 @@ function buildSnippet(
   hayLength: number,
 ): { snippet: string; matchStart: number; matchEnd: number } {
   const matchIndex = displayIndex(text, hayIndex);
-  // The match's last character, not the one after it, so a joiner that follows
-  // stays out of the highlight.
+  // From the match's last character rather than the one after it, which keeps a
+  // joiner that follows out of the highlight.
   const afterMatch = displayIndex(text, hayIndex + hayLength - 1) + 1;
   // Each edge moves inward to a character boundary, so the window never opens
   // on half an emoji or a mark cut from its letter.
