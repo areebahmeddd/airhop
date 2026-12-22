@@ -58,7 +58,7 @@ Add the file before tagging a final release. Without it, the release still build
 
 ## iOS Release
 
-`scripts/release.sh X.Y.Z` stamps every target (the app, its widget, the watch app and its complication) with `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` before it commits and tags, so the tag already carries both. Pushing the tag `vX.Y.Z` runs `ios-release` in `.github/workflows/release.yml` on a macOS runner:
+`scripts/release.sh X.Y.Z` stamps every target with `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` before it commits and tags, so the tag already carries both. Pushing the tag `vX.Y.Z` runs `ios-release` in `.github/workflows/release.yml` on a macOS runner:
 
 1. Check every secret below is set, so a missing one fails with its name rather than deep inside fastlane.
 2. Decode the distribution certificate and the four targets' App Store profiles from secrets.
@@ -109,7 +109,7 @@ openssl pkcs12 -export -inkey distribution.key -in distribution.pem -out airhop-
 
 The export password becomes `IOS_CERTIFICATE_PASSWORD`.
 
-The app embeds a widget extension and a watch app, which embeds its own complication. Each app shares an App Group with its widget, where it leaves what the widget draws. Each target needs its own App ID and profile:
+The app embeds a widget extension and a watch app, which embeds its own. Each app shares an App Group with its widget, where it leaves what the widget draws. Each target needs its own App ID and profile:
 
 1. Under Identifiers, App Groups, register `group.org.onemindlabs.airhop`.
 2. On the App ID `org.onemindlabs.airhop`, enable App Groups and select that group, beside the capabilities it already has.
