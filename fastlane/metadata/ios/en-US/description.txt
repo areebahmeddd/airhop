@@ -12,7 +12,6 @@ FEATURES
 - Live video to one contact or everyone nearby
 - Bulletin boards for local announcements
 - Cashu ecash payments
-- Works with your smartwatch
 
 WORKS WITH BITCHAT
 
