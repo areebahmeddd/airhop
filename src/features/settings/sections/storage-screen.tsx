@@ -1,10 +1,8 @@
-// Storage & Data sub-screen: a meter, not a settings screen. Nothing here is a
-// preference, so there is nothing to decide; you come to read a number or to
-// free some space. Media preferences live in General, where taste belongs.
+// Storage & Data sub-screen: a meter, not a settings screen. Media preferences
+// live in General.
 //
-// Every number here is real:
-//   - Storage Usage: MMKV byteSize across the partitions, plus the on-disk
-//     size of cached attachments.
+//   - Storage Usage: MMKV byteSize across the partitions, plus the on-disk size
+//     of cached attachments.
 //   - Mesh traffic: bytes sent and received this session, tracked in
 //     mesh-service.ts. Resets when the app restarts.
 //   - Cache: the same on-disk attachment total, with a Clear action that
@@ -138,10 +136,9 @@ export default function StorageScreen({ onBack }: Props): React.JSX.Element {
                 <Text
                   style={[
                     styles.settingValue,
-                    // Dimmed when there is nothing to clear, because the handler
-                    // returns early in that case and every other confirm-then-act
-                    // row in Settings responds to a tap. A full-contrast "Clear"
-                    // that does nothing is the row lying about being live.
+                    // Dimmed when there is nothing to clear, because the
+                    // handler returns early in that case and a full-contrast
+                    // "Clear" would look live.
                     stats.cacheBytes === 0 ? styles.settingValueMuted : null,
                   ]}
                 >

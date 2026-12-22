@@ -115,7 +115,8 @@ module.exports = defineConfig([
     },
   },
   {
-    // format.ts owns the decision, and benchmarks print to a terminal rather than to a user.
+    // format.ts owns the decision, and benchmarks print to a terminal rather
+    // than to a user.
     files: ["src/utils/format.ts", "src/**/__benchmarks__/**/*.{ts,tsx}"],
     rules: {
       "no-restricted-syntax": "off",

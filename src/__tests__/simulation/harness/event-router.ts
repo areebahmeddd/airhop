@@ -1,35 +1,25 @@
-// One event emitter per phone, enforced rather than hoped for.
-//
-// THE PROBLEM
+// One event emitter per phone.
 //
 // `mesh-service.ts` subscribes to native events through React Native's global
 // `DeviceEventEmitter`, and the native modules emit through the same one. That
-// is correct for an app, where there is one phone. For a simulation it means
-// every phone must have its own emitter, or each one receives every other one's
-// native events.
+// is correct for an app, where there is one phone. In a simulation every phone
+// needs its own, or each one receives every other one's native events.
 //
-// The obvious answer, `jest.isolateModules`, does not deliver it. Stores,
-// mesh-service and the native harness modules ARE isolated per sandbox, but
-// `react-native` is not: it is pinned by the jest-expo preset before any test
-// code runs, and survives `jest.resetModules()`. Worse, Babel compiles
-// `DeviceEventEmitter.addListener(...)` into a property read on the react-native
-// namespace at CALL time, so even swapping the emitter between sandbox builds
-// does not help: by the time any phone actually subscribes, every phone reads
-// whatever was installed last.
+// `jest.isolateModules` does not deliver that. Stores, mesh-service and the
+// native harness modules are isolated per sandbox, but `react-native` is pinned
+// by the jest-expo preset before any test code runs and survives
+// `jest.resetModules()`. Swapping the emitter between sandbox builds does not
+// help either: Babel compiles `DeviceEventEmitter.addListener(...)` into a
+// property read at call time, so every phone reads whatever was installed last.
 //
-// The symptom is silent and total. Every phone registers links it is not party
-// to, and every phone receives every packet delivered to anyone, so a four-hop
-// relay chain "succeeds" with nothing having relayed anything. The suite goes
-// green while testing nothing.
+// The failure is silent. Every phone registers links it is not party to and
+// receives every packet delivered to anyone, so a four-hop relay chain
+// "succeeds" with nothing having relayed anything.
 //
-// THE FIX
-//
-// Install one router in place of the shared emitter and give it an explicit
-// notion of which phone is currently executing. Subscriptions are filed under
-// that phone; emissions are delivered only to it. There is no ambiguity to
-// resolve at call time because the harness always knows whose code it is
-// running: `DeviceOS.runOnThread` wraps every native-to-JS callback, and
-// `SimDevice.launch` wraps subscription.
+// So one router replaces the shared emitter and is told which phone is
+// executing: `DeviceOS.runOnThread` wraps every native-to-JS callback, and
+// `SimDevice.launch` wraps subscription. Subscriptions are filed under that
+// phone, and emissions are delivered only to it.
 //
 // smoke.test.ts asserts this holds. If that test goes red, nothing else in this
 // directory means anything.
@@ -87,23 +77,12 @@ class DeviceEventRouter {
   }
 
   emit(eventType: string, body?: unknown): void {
-    // Deliver only to the phone whose code is running. An emission with no
-    // device context is a harness bug, and reaches only the unowned bucket
-    // rather than every phone.
+    // An emission with no device context is a harness bug, and reaches only the
+    // unowned bucket rather than every phone.
     const events = this.bucket(this.current);
     const set = events.get(eventType);
     if (set === undefined) return;
     for (const listener of [...set]) listener(body);
-  }
-
-  removeAllListeners(eventType?: string): void {
-    const events = this.bucket(this.current);
-    if (eventType === undefined) events.clear();
-    else events.delete(eventType);
-  }
-
-  listenerCount(eventType: string): number {
-    return this.bucket(this.current).get(eventType)?.size ?? 0;
   }
 
   // Drop everything a phone subscribed, for teardown.
@@ -111,8 +90,8 @@ class DeviceEventRouter {
     this.byDevice.delete(deviceID);
   }
 
-  // Listeners registered with no device context. Anything here is a harness
-  // bug: it would receive events from every phone.
+  // Listeners registered with no device context, which is always a harness bug:
+  // no phone's events would reach them.
   unownedCount(): number {
     let n = 0;
     for (const set of this.unowned.values()) n += set.size;
@@ -133,19 +112,17 @@ class DeviceEventRouter {
   }
 }
 
-// ONE router for the process, parked on globalThis.
+// One router for the process, parked on globalThis, the one namespace no module
+// registry can duplicate.
 //
-// A module-scope `const router = new DeviceEventRouter()` is NOT enough. Jest
-// evaluates a `jest.mock` factory in whichever registry first requires the
-// mocked module, which for a sandboxed phone is that phone's isolated registry.
-// So the factory's `require("./event-router")` and this harness's own import
-// would resolve to DIFFERENT copies of this file, each with its own router.
-// mesh-service would subscribe on one while `runAs` set the current device on
-// the other, every listener would fall into the unowned bucket, and every phone
-// would receive every other phone's native events, all while looking correctly
-// wired.
-//
-// globalThis is the one namespace no module registry can duplicate.
+// A module-scope `const router` is not enough. Jest evaluates a `jest.mock`
+// factory in whichever registry first requires the mocked module, which for a
+// sandboxed phone is that phone's isolated registry. The factory's
+// `require("./event-router")` and this harness's own import would resolve to
+// different copies of this file. mesh-service would subscribe on one while
+// `runAs` set the current device on the other, every listener would fall into
+// the unowned bucket, and every phone would receive every other phone's native
+// events.
 const ROUTER_KEY = "__airhopSimEventRouter";
 
 function sharedRouter(): DeviceEventRouter {

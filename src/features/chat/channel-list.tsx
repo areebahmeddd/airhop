@@ -220,22 +220,17 @@ export default function ChannelList({
   }, [channels]);
 
   const [infoChannel, setInfoChannel] = useState<string | null>(null);
-  // Seed from the module-level set so returning to Chats restores which sections
-  // the user had collapsed instead of snapping them all back open.
   const [collapsedSections, setCollapsedSections] = useState<Set<string>>(
     () => new Set(persistedCollapsedSections),
   );
   useEffect(() => {
     persistedCollapsedSections = collapsedSections;
   }, [collapsedSections]);
-  // Seed from the module-level flag so returning to Chats restores the last
-  // expand/collapse choice instead of snapping back to collapsed.
   const [showAllDefault, setShowAllDefault] = useState(persistedShowAllDefault);
   useEffect(() => {
     persistedShowAllDefault = showAllDefault;
   }, [showAllDefault]);
   const [refreshing, setRefreshing] = useState(false);
-  // Which "Your channels" row currently has its swipe-revealed More sheet open.
   const [moreOptionsChannel, setMoreOptionsChannel] = useState<string | null>(
     null,
   );
@@ -369,9 +364,9 @@ export default function ChannelList({
     // One line, as a preview is: newlines and runs of spaces collapse.
     const draft = loadDraft(item).replace(/\s+/g, " ").trim();
     const unread = unreadCounts[item] ?? 0;
-    // A teleported cell (geohash:<gh>) is a location channel keyed by a fixed
-    // geohash. It has no CHANNEL_SCOPE entry, so its scope line is derived from
-    // the geohash length (its coverage level) and marked teleported.
+    // A teleported cell (geohash:<gh>) has no CHANNEL_SCOPE entry, so its scope
+    // line is derived from the geohash length (its coverage level) and marked
+    // teleported.
     const isManualGeo = isManualGeoChannel(item);
     const manualGh = isManualGeo ? (manualGeohashOf(item) ?? "") : "";
     const scopeTag = isManualGeo
@@ -394,8 +389,7 @@ export default function ChannelList({
     const isPinned = isYourChannel && pinnedChannels.includes(item);
     const isMuted = mutedChannels.includes(item);
     // #bluetooth counts Bluetooth peers in range; a geohash channel counts
-    // people active in its cell over Nostr, where a Bluetooth count would read
-    // "0 nearby" with a city's worth of people on it.
+    // people active in its cell over Nostr.
     const isGeo = isGeoChannel(item);
     // Others only: "nearby" and "active" say who else can hear you, as the
     // Mesh tab counts them, and alone the row says so rather than "1 nearby".
@@ -454,7 +448,6 @@ export default function ChannelList({
         accessibilityHint={t("chat.channels.row_hint")}
       >
         <View style={styles.channelRowBody}>
-          {/* Head line: channel name + timestamp + pin indicator */}
           <View style={styles.channelRowHead}>
             <View style={styles.channelNameGroup}>
               {isManualGeo && (
@@ -480,7 +473,6 @@ export default function ChannelList({
             </View>
           </View>
 
-          {/* Scope tag + place name + live count for location channels */}
           {scopeTag !== undefined && (
             <Text style={styles.channelScope} numberOfLines={1}>
               {scopeTag}
@@ -489,7 +481,6 @@ export default function ChannelList({
             </Text>
           )}
 
-          {/* Foot line: preview + unread badge */}
           <View style={styles.channelRowFoot}>
             {draft.length > 0 ? (
               // One template, so a language can put the draft where its
@@ -528,9 +519,8 @@ export default function ChannelList({
       </Pressable>
     );
 
-    // Every row (Your channels and Default channels alike) swipes from the
-    // trailing edge to reveal More, the one way to reach chat info, so there
-    // is no separate inline info icon anywhere.
+    // Every row swipes from the trailing edge to reveal More, so there is no
+    // separate inline info icon.
     return (
       <Animated.View
         layout={LinearTransition.duration(Duration.slow)}

@@ -1,8 +1,7 @@
 // The one empty state in the app.
 //
-// An empty list is the first thing a new user sees on most of the surfaces
-// using this, so icon size, opacity, title color and spacing are fixed here
-// rather than per caller, where they drift.
+// Icon size, opacity, title color and spacing are fixed here so they cannot
+// drift between callers.
 //
 // Two variants, because there are two jobs:
 //
@@ -12,9 +11,8 @@
 //            with nothing in it). Sits inline, no vertical centering, so it does
 //            not shove the sections around it.
 //
-// The three parts are announced as one utterance rather than three stops: an
-// empty state is a single sentence to a screen reader, and the icon is
-// decoration that should never be read at all.
+// The three parts are announced as one utterance, and the decorative icon is
+// never read.
 
 import {
   Feather,
@@ -30,8 +28,7 @@ import {
   useThemeColors,
 } from "../theme";
 
-// Held down so the glyph reads as a watermark behind the words rather than
-// competing with them for the eye. One value, not 0.4 or 0.6 by file.
+// Low, so the glyph reads as a watermark behind the words.
 const ICON_OPACITY = 0.4;
 
 interface Props {

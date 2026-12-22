@@ -36,7 +36,7 @@ export interface PendingMessage {
   timerSetAtMs?: number;
 }
 
-// Give up after this long. A week-old "hi" is noise, not a message.
+// Give up after this long. A week-old "hi" is noise.
 export const OUTBOX_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 // Per recipient, so one unreachable conversation cannot evict another's mail.
@@ -50,9 +50,9 @@ export const MAX_PENDING_PER_PEER = 100;
 export const MAX_SEND_ATTEMPTS = 8;
 
 // The least time between two charged attempts on one message. Opportunities
-// cluster: a direct peer announces every fifteen to thirty seconds and each
-// announce flushes the queue, so charged per announce the eight attempts would
-// be gone in minutes. Sends in between still go out; they are not charged.
+// cluster: a direct peer announces every 15 to 30 s and each announce flushes
+// the queue, so charged per announce all MAX_SEND_ATTEMPTS would be gone in
+// minutes. Sends in between still go out; they are not charged.
 export const ATTEMPT_MIN_INTERVAL_MS = 2 * 60 * 1000;
 
 // An accepted relay copy is republished daily, as cover for a relay that

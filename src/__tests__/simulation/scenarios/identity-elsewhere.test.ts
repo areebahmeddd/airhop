@@ -3,9 +3,8 @@
 // phone after the new one had everything). Two phones built from the same seed
 // are exactly that: same keys, same peer ID, both announcing.
 //
-// Each case pins both halves of the warning: that it rises for a real second
-// phone, and that it never rises for the echoes a phone hears of itself, which
-// every phone in a mesh hears constantly.
+// Each case pins both halves of the warning: it rises for a real second phone,
+// and never for the echoes every phone in a mesh hears of itself.
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (

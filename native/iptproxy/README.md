@@ -15,7 +15,7 @@ build-apple.sh         the xcframework, on a Mac
 build-in-container.sh  Android, end to end; the supported path
 ```
 
-Pins live in [`../arti/TOOLCHAIN.env`](../arti/TOOLCHAIN.env). One file for both native builds, because they share an NDK and a container.
+Pins live in [`../arti/TOOLCHAIN.env`](../arti/TOOLCHAIN.env), one file for both native builds, since they share an NDK and a container.
 
 ## Building
 
@@ -45,10 +45,10 @@ npm run verify:vendored
 
 ## What the Build Verifies
 
-- **Exactly the ABIs and slices the app packages.** A missing one is what a partial target list produces, and it only surfaces on a user's phone. An extra one is upstream's default list creeping back in, which would commit a macOS slice nothing links.
+- **Exactly the ABIs and slices the app packages.** A missing one surfaces only on a user's phone. An extra one means upstream's default list came back, which would commit a macOS slice nothing links.
 - **16 KiB page alignment** (Android). Google Play requires it. Read back with `llvm-readelf`, never assumed from the toolchain default.
 - **The generated binding surface.** gomobile derives class and symbol names from the Go package, so a rename upstream would otherwise surface as a crash on a phone or a compile error in the app.
-- **No build-machine paths.** An absolute path from a developer's disk inside a shipped binary is both a reproducibility failure and a small leak about whoever built it.
+- **No build-machine paths.** An absolute path from a developer's disk breaks reproducibility and leaks who built the binary.
 
 ## Deliberate Choices
 
@@ -60,7 +60,7 @@ npm run verify:vendored
 
 **dnstt is built but unused.** It is compiled in and there is no build tag to leave it out. Excluding it would mean forking, which costs more than the bytes do.
 
-**No `sdkmanager`.** gomobile needs an `android.jar` to compile its generated bindings. The platform package is unpacked directly in the [Dockerfile](../arti/Dockerfile), because `sdkmanager` resolves versions when it runs and would decide at build time what the pin is meant to decide.
+**No `sdkmanager`.** gomobile needs an `android.jar` to compile its generated bindings. The platform package is unpacked directly in the [Dockerfile](../arti/Dockerfile), because `sdkmanager` resolves versions when it runs, which would bypass the pin.
 
 ## Updating IPtProxy
 

@@ -1,16 +1,10 @@
-// What must be true of Airhop after ANY sequence of events.
+// What must be true of Airhop after any sequence of events.
 //
-// This file is the reason the chaos tiers are worth running. For two phones and
-// a scripted exchange you can write down the expected outcome. For twenty
-// phones, a flapping radio and a lossy relay set you cannot: the number
-// of legal outcomes is enormous, and enumerating them would mean encoding the
-// implementation's behavior as the expectation, which tests nothing.
-//
-// So the assertions here are properties, not outcomes. "Everyone who could hear
-// it ended up with the same messages" is true of a correct system under every
-// interleaving and false under none of them. A property that survives a
-// thousand random schedules is evidence; a scripted expectation that passes
-// once is not.
+// For two phones and a scripted exchange the expected outcome can be written
+// down. For twenty phones, a flapping radio and a lossy relay set, the number
+// of legal outcomes is enormous, and enumerating them would encode the
+// implementation's behavior as the expectation. So the assertions here are
+// properties that hold under every interleaving.
 //
 // Each check returns findings rather than throwing, so one scenario reports
 // every way it went wrong instead of only the first.
@@ -24,26 +18,23 @@ export interface Finding {
 }
 
 // A message identity that is stable across devices. The store's `id` is the
-// protocol message id, which is exactly what dedup is supposed to key on, so
-// using it here is the point: if two rows share an id, the app rendered one
-// message twice.
+// protocol message id dedup keys on, so two rows sharing one mean the app
+// rendered one message twice.
 function key(m: SeenMessage): string {
   return m.id;
 }
 
 // Everyone listed ended up with the same set of messages in the channel.
 //
-// Deliberately compares SETS, not sequences. Two devices can legitimately order
-// two messages sent in the same millisecond differently, because they arrived in
-// different orders and the tie-break is local. Requiring identical sequences
-// would fail on correct behavior, which is how a harness loses its credibility.
+// Compares sets, not sequences. Two devices can legitimately order two messages
+// sent in the same millisecond differently, because they arrived in different
+// orders and the tie-break is local.
 //
 // A device is only expected to hold messages it did not write. The sender's own
-// copy is a DIFFERENT row with a DIFFERENT id: message-thread.tsx mints a local
+// copy is a different row with a different id: message-thread.tsx mints a local
 // id for the optimistic echo, while the wire copy carries the id
-// sendChannelMessage generated. That is correct behavior (a broadcaster never
-// receives its own broadcast back), so comparing raw id sets across devices
-// would report a failure on a perfectly converged room.
+// sendChannelMessage generated, and a broadcaster never receives its own
+// broadcast back.
 export function convergence(devices: SimDevice[], channel: string): Finding[] {
   if (devices.length < 2) return [];
   const inboundOf = new Map<string, Map<string, string>>();
@@ -213,15 +204,12 @@ export class StatusWatcher {
           if (rank === undefined) continue;
           const id = `${d.id}|${m.id}`;
           const prev = this.best.get(id);
-          // A give-up is not the state running backwards, it is the sender
-          // finally admitting the message is not going.
-          //
-          // The outbox drops a message once it is past its TTL or its attempt
-          // budget, and the bubble has to stop showing an hourglass over
-          // something already discarded. That is queued/sent/carried -> failed,
-          // which is a rank DECREASE, permitted here and nowhere else. What must
-          // never happen is a give-up contradicting a receipt: delivered or read
-          // means it arrived, and no amount of local retrying changes that.
+          // A give-up is not the state running backwards: the outbox drops a
+          // message past its TTL or its attempt budget, and the bubble has to
+          // stop showing an hourglass over something discarded. That is queued,
+          // sent or carried -> failed, a rank decrease permitted here and
+          // nowhere else. A give-up must never contradict a receipt: delivered
+          // or read means it arrived.
           const isGiveUp =
             m.status === "failed" &&
             prev !== undefined &&
@@ -282,11 +270,10 @@ export function unreadCoherent(
   return findings;
 }
 
-// The aggregate badge equals the sum of the parts, since a badge that disagrees
-// with the list beneath it reads as a broken app.
-// The badge is computed by the app's own `sumUnread`, which skips muted
-// conversations; the parts are the threads that exist and are not muted, so an
-// unread count left behind for a thread that is gone shows up here too.
+// The aggregate badge equals the sum of the parts. The badge is computed by the
+// app's own `sumUnread`, which skips muted conversations; the parts are the
+// threads that exist and are not muted, so an unread count left behind for a
+// thread that is gone shows up here too.
 export function badgeMatchesThreads(devices: SimDevice[]): Finding[] {
   const findings: Finding[] = [];
   for (const d of devices) {
@@ -327,9 +314,8 @@ export function noOversizedFrames(radio: {
   ];
 }
 
-// No device died. An uncaught exception on a thread the OS owns is process
-// death, and the OS model records it rather than letting the harness carry on
-// as if a thrown callback were survivable.
+// No device died: an uncaught exception on a thread the OS owns is process
+// death, and the OS model records it.
 export function noCrashes(devices: SimDevice[]): Finding[] {
   return devices
     .filter((d) => d.os.crashed !== null)

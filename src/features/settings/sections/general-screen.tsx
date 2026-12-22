@@ -1,11 +1,10 @@
-// General sub-screen: the preferences that answer to taste rather than to a
-// domain. Every other section owns a subject (privacy, network, storage, help)
-// and its rows are about that subject; these are about how you like the app to
-// behave. Messages first, then media, with reset kept apart at the bottom.
+// General sub-screen: how you like the app to behave, where every other section
+// owns a subject (privacy, network, storage, help). Messages first, then media,
+// with reset kept apart at the bottom.
 //
 // The media rows are here rather than under Storage & Data, where WhatsApp and
 // Signal keep theirs: theirs gate downloads and bandwidth, and these save no
-// byte, so they do not belong on a screen that reports usage.
+// byte.
 
 import {
   useT,
@@ -111,12 +110,9 @@ const QUALITY_META: Record<
 };
 const QUALITY_ORDER: UploadQuality[] = ["low", "medium", "high"];
 
-// One line per option, because the number alone decides nothing: "7 days" and
-// "30 days" only become a choice once the tradeoff is named.
-//
-// Keyed on the union rather than `number`, so adding a fourth option to
-// MEDIA_RETENTION_DAY_OPTIONS is a compile error here until it has copy. The
-// alternative is a picker that silently renders one blank row.
+// One line per option, because the number alone does not name the tradeoff.
+// Keyed on the union, so adding an option to MEDIA_RETENTION_DAY_OPTIONS is a
+// compile error here until it has copy.
 const RETENTION_DESCRIPTION: Record<MediaRetentionDays, TranslationKey> = {
   7: "settings.general.retention_7_desc",
   14: "settings.general.retention_14_desc",
@@ -190,8 +186,7 @@ export default function GeneralScreen({ onBack }: Props): React.JSX.Element {
     useState(false);
 
   // A longer window, or Off, deletes nothing and needs no question. A shorter
-  // one deletes history at once and for good, so it is confirmed, naming what
-  // goes, and applied only on a yes.
+  // one deletes history at once and for good, so it is confirmed first.
   function chooseMessageRetention(days: MessageRetentionDays): void {
     setShowMessageRetentionSheet(false);
     if (

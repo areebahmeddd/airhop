@@ -2,8 +2,7 @@
 // signing, the app lock, notification privacy, and the blocked-peer list.
 //
 // The connectivity toggles (live voice and video, Tor, gateway, bridge) sit on
-// the settings hub itself rather than one drill-in away here, because they are
-// the switches people come to flip. See connectivity-group.tsx.
+// the settings hub itself. See connectivity-group.tsx.
 
 import { t, useT, type TranslationKey } from "@i18n";
 import { Feather } from "@react-native-vector-icons/feather/static";

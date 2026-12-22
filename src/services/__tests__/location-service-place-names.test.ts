@@ -1,8 +1,7 @@
-// Place names are a best-effort nicety layered on top of a feature that must
-// work with no network at all. These pin the failure behavior, because that is
-// the behavior that actually ships in a blackout: a lookup that cannot happen
-// must leave the cell unnamed and silent, never throw, never block, and never
-// cache a wrong answer that would stick around after connectivity returns.
+// Place names are best-effort, on top of a feature that must work with no
+// network at all. A lookup that cannot happen must leave the cell unnamed and
+// silent, never throw, never block, and never cache a wrong answer that would
+// stick around after connectivity returns.
 
 import { useMeshStateStore } from "@store/mesh-state-store";
 import { placeNameKey, usePlaceNamesStore } from "@store/place-names-store";

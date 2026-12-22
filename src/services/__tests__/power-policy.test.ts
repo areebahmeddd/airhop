@@ -1,6 +1,5 @@
 // The power policy decides how hard the radios run. It is a pure function of
-// four facts, which is the whole reason it lives in TypeScript rather than in
-// the native module: the decision is testable here, and native keeps only the
+// four facts, kept in TypeScript so it can be tested here; native has only the
 // mechanism.
 //
 // Two properties matter more than any individual mapping:
@@ -195,9 +194,8 @@ describe("PowerPolicy", () => {
 
   test("a pocketed discharge steps down once, at critical, and never back up", () => {
     // A day in a pocket: 100% down to 2%, backgrounded, one reading per
-    // percent. A correct policy changes mode exactly twice (into power-saver at
-    // the start, then into ultra-low-power once critical) and never goes back
-    // up, because the battery never does.
+    // percent. A correct policy changes mode exactly twice: into power-saver at
+    // the start, then into ultra-low-power once critical.
     const policy = new PowerPolicy();
     const applied: string[] = [];
     for (let pct = 100; pct >= 2; pct--) {

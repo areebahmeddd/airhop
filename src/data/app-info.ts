@@ -1,9 +1,8 @@
 // App identity, and every URL that points back at the project.
 //
-// One place so the About and Version screens agree, and so neither hardcodes a
-// version literal: the running version is read from app.json, which is the
-// single source of truth for what this build actually is. Every GitHub link is
-// derived from one repo slug for the same reason.
+// One place so the About and Version screens agree. The version is read from
+// app.json, the source of truth for what this build is, and every GitHub link
+// is derived from one repo slug.
 
 import appConfig from "../../app.json";
 

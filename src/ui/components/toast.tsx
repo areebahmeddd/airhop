@@ -1,16 +1,14 @@
 // A brief confirmation pill: "Saved to your photos", and anything else where
-// the user did something small and deserves to see that it worked.
+// the user did something small and should see that it worked.
 //
-// Neither of the app's other feedback surfaces fits: an alert demands a tap for
-// news nobody needs to acknowledge, and the muted status strip above the
-// compose bar is easy to miss, and hidden when the action came from a
-// full-screen photo. So this is the Undo Send pill's shape (surface fill,
-// hairline border, fully rounded), floated over whatever it confirms and gone
-// on its own.
+// An alert demands a tap for news nobody needs to acknowledge, and the muted
+// status strip above the compose bar is easy to miss, and hidden when the
+// action came from a full-screen photo. So this is the Undo Send pill's shape
+// (surface fill, hairline border, fully rounded), floated over whatever it
+// confirms and gone on its own.
 //
-// Positioned absolutely inside its parent rather than mounted globally, because
-// the one place it is needed most is inside a Modal, and a globally mounted
-// toast renders behind those.
+// Positioned absolutely inside its parent rather than mounted globally: a
+// globally mounted toast renders behind a Modal, where it is needed most.
 
 import {
   Feather,
@@ -31,11 +29,9 @@ import Animated, {
 } from "react-native-reanimated";
 import { Duration, FontSize, Radius, Spacing, useThemeColors } from "../theme";
 
-// Long enough to read a few words without looking for it, short enough that it
-// never sits in the way of the next thing. A longer line stays longer: about a
-// second to notice the pill, then average silent reading speed (some 240 words
-// a minute), up to a ceiling, so a sentence that explains something is not gone
-// before it is read.
+// Long enough to read a few words, short enough not to sit in the way. A longer
+// line stays longer: about a second to notice the pill, then average silent
+// reading speed (some 240 words a minute), up to a ceiling.
 const MIN_VISIBLE_MS = 2200;
 const NOTICE_MS = 1000;
 const READ_MS_PER_CHAR = 50;

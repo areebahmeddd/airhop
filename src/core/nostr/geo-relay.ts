@@ -4,8 +4,8 @@
 // Relay list source: assets/data/nostr_relays.csv, bundled at build time.
 // Rows: Relay URL,Latitude,Longitude
 //
-// Nearest-relay selection uses the Haversine great-circle formula. The caller
-// provides GPS coordinates; this module returns the N nearest relay URLs.
+// Nearest-relay selection uses the Haversine great-circle formula, measured
+// from the center of a geohash cell.
 
 import { isPublicHostname } from "@utils/public-hostname";
 
@@ -77,11 +77,10 @@ export function parseRelaysCsv(csv: string): RelayEntry[] {
 
 // bitchat's four built-in relays, matched host for host: widely reachable and
 // reliable carriers of NIP-59 gift-wraps. One literal for the two roles below,
-// because two hand-kept copies give nothing to catch an edit landing on one.
+// so an edit cannot land on only one of them.
 //
-// Alphabetical, not by distance: nearestRelays re-sorts by the query point
-// anyway, and every client opens all four wherever it is, so a distance order
-// would dress a fixed global set up as a ranking it does not have.
+// Alphabetical, the order Settings lists them in: every client opens all four
+// wherever it is, and nearestRelays re-sorts by the query point anyway.
 const WELL_KNOWN_RELAYS: RelayEntry[] = [
   { url: "wss://nos.lol", lat: 40.7128, lng: -74.006 },
   { url: "wss://offchain.pub", lat: 51.5074, lng: -0.1278 },
@@ -89,8 +88,8 @@ const WELL_KNOWN_RELAYS: RelayEntry[] = [
   { url: "wss://relay.primal.net", lat: 40.7128, lng: -74.006 },
 ];
 
-// Geo role: the directory has no nearby entries, or there is no GPS fix. Reads
-// the coordinates, which matter to nothing else here.
+// Geo role: used when the directory is empty. The only reader of the
+// coordinates above.
 const FALLBACK_RELAYS: RelayEntry[] = WELL_KNOWN_RELAYS;
 
 // DM role: NostrClient's default pool for gift-wrapped DMs, private channels and
@@ -103,8 +102,8 @@ export const DEFAULT_DM_RELAYS: readonly string[] = WELL_KNOWN_RELAYS.map(
 export class GeoRelayDirectory {
   private entries: RelayEntry[] = [];
 
-  // For the CSV form of the directory, which only tests and regeneration see:
-  // Metro does not bundle .csv, so the app loads the generated TypeScript module
+  // For the CSV form of the directory, which only tests load: Metro does not
+  // bundle .csv, so the app loads the generated TypeScript module
   // (src/data/relays.ts) through loadEntries instead.
   load(csv: string): void {
     this.loadEntries(parseRelaysCsv(csv));
@@ -135,12 +134,11 @@ export class GeoRelayDirectory {
 
     const sorted = pool
       .map((e) => ({ url: e.url, km: haversineKm(lat, lng, e.lat, e.lng) }))
-      // Ties break on URL, not insertion order. This is load-bearing for
-      // interop, not cosmetic: publisher and subscriber must independently
-      // arrive at the SAME relay set, or messages get published to relays the
-      // other side never subscribed to and the channel silently drops traffic.
-      // Many relays in the directory share identical coordinates, so ties are
-      // common rather than exotic.
+      // Ties break on URL, not insertion order: publisher and subscriber must
+      // independently arrive at the same relay set, or messages get published
+      // to relays the other side never subscribed to and the channel silently
+      // drops traffic. Many relays in the directory share identical
+      // coordinates, so ties are common.
       .sort((a, b) => (a.km !== b.km ? a.km - b.km : a.url < b.url ? -1 : 1));
 
     return sorted.slice(0, count).map((e) => e.url);
@@ -148,10 +146,9 @@ export class GeoRelayDirectory {
 
   // Relays nearest the CENTER of a geohash cell, not the user's own position.
   //
-  // This distinction is essential: every participant in a cell must converge on
-  // the same relay set. Selecting by personal position would give two people in
-  // opposite corners of the same city cell different relays, and they would
-  // never see each other's messages despite being "in" the same channel.
+  // Every participant in a cell must converge on the same relay set. Selecting
+  // by personal position would give two people in opposite corners of the same
+  // city cell different relays, and they would never see each other's messages.
   closestRelaysToGeohash(
     geohash: string,
     decodeCenter: (hash: string) => { lat: number; lng: number },
@@ -237,9 +234,8 @@ export function validateRelayUrl(raw: string): string | null {
 
 // The host to show a user for a relay URL. Every relay reaching the UI is
 // wss:// (validateRelayUrl normalizes to it, and the directory is wss-only), so
-// the scheme is the same noise on every row. Shared by every screen that lists
-// relays so they never diverge on how a relay looks. Display only: the full URL
-// stays the identity everywhere else, including as the key for removal.
+// the scheme says nothing on a row. Display only: the full URL stays the
+// identity everywhere else, including as the key for removal.
 export function relayDisplayHost(url: string): string {
   return url.replace(/^wss:\/\//, "");
 }

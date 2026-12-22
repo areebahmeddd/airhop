@@ -7,10 +7,9 @@
 // shape. Handlers run inline on the socket callback would turn however much
 // arrives at once into one unbroken block of JS with no frame in between.
 //
-// These assert the shape. The properties that matter are that nothing is
-// dispatched synchronously from the socket callback, that a burst is spread
-// across turns rather than run as one, that order survives, and that a handler
-// which throws does not strand the queue behind it.
+// These assert the shape: nothing is dispatched synchronously from the socket
+// callback, a burst is spread across turns, order survives, and a handler that
+// throws does not strand the queue behind it.
 
 import type { Event } from "nostr-tools";
 import { NostrClient } from "../nostr-client";
@@ -84,8 +83,7 @@ describe("the inbound pump", () => {
 
     emit(eventWithId("a"));
 
-    // The whole point: returning from the socket callback with nothing run is
-    // what leaves the thread free for the frame that is due.
+    // Nothing has run, so the thread is free for the frame that is due.
     expect(seen).toEqual([]);
   });
 
@@ -109,7 +107,7 @@ describe("the inbound pump", () => {
     // On real timers its connection poll would outlive the test, failed or not.
     try {
       const seen: string[] = [];
-      // Each handler burns ~3ms, so an 8ms slice fits a couple and a burst of
+      // Each handler burns ~3 ms, so an 8 ms slice fits a couple and a burst of
       // twelve cannot be one turn's work however the slice lands.
       client.subscribe([{ kinds: [1] }], (e) => {
         const until = Date.now() + 3;

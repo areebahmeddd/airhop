@@ -1,9 +1,8 @@
 // Why an incoming attachment was refused, and whether to say so.
 //
-// The receive path drops a bad attachment in four places, all of them silently.
-// From the outside that is indistinguishable from the file never being sent: the
-// sender's bubble says "sent", the recipient sees nothing, and telling the two
-// apart means reading the decoder.
+// A refused attachment is dropped without a trace, which looks the same as the
+// file never being sent: the sender's bubble says "sent" and the recipient sees
+// nothing.
 //
 // Two rules decide whether a refusal becomes a visible line:
 //

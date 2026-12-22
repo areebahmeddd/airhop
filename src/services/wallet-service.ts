@@ -10,8 +10,8 @@
 //     whose DLEQ check fails is refused. Offline, only coins whose DLEQ proves
 //     the mint signed them are credited, marked unverified, capped per account,
 //     spent last and redeemed first when online.
-//  3. No mint call goes over the clear net while Tor is on (iOS: Arti wraps
-//     only WebSockets, not fetch).
+//  3. No mint call goes over the clear net while Tor is on, unless the user
+//     allows it (iOS: Arti wraps only WebSockets, not fetch).
 //  4. A (mint, unit) pair is one account; units never mix.
 //
 // Offline is the normal case: `getWallet` builds from cached keysets, so fees,
@@ -146,8 +146,7 @@ export { WalletError } from "./wallet-errors";
 // mint that accepts the connection and never answers (captive portal, cell
 // handover, overloaded mint) would otherwise hold the confirm button spinning,
 // and the reconcile pass, which walks mints one at a time and which every later
-// caller joins, with it. 20s is generous for a slow round trip and inside a
-// user's patience.
+// caller joins, with it.
 const MINT_REQUEST_TIMEOUT_MS = 20_000;
 
 // A bolt11 melt legitimately takes longer while Lightning routes. Aborting does
@@ -4499,10 +4498,9 @@ async function lockProofsOnce(
 // ---- Nutzap send ----
 
 // Money only, not delivery: DMs, retries and fallbacks live in
-// `payment-router.ts`, the one module that imports both mesh and wallet.
-// Delivery here would leave the DM out of the thread, unretried on a dropped
-// relay, and on a publish timeout could reserve a second set of proofs for the
-// same payment.
+// `payment-router.ts`. Delivery here would leave the DM out of the thread,
+// unretried on a dropped relay, and on a publish timeout could reserve a second
+// set of proofs for the same payment.
 
 export interface NutzapTarget {
   // A mint they listed that we hold enough at, keyed as this wallet keys it.

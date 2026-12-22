@@ -75,8 +75,8 @@ export async function writeSecret(
   await SecureStore.setItemAsync(item, value, OPTIONS);
 }
 
-// Synchronous, for the one caller that is: the prekey store answers inside
-// packet handling and must not leave a write in flight across a teardown.
+// Synchronous, for the prekey stores: they answer inside packet handling and
+// must not leave a write in flight across a teardown.
 // Same null-or-throw contract as readSecret.
 export function readSecretSync(item: KeychainItem): string | null {
   return SecureStore.getItem(item, OPTIONS);
@@ -106,42 +106,34 @@ export async function wipeAllSecrets(): Promise<void> {
 // anything defied it. Called at launch, and only on the branch where there is
 // definitively no identity to own them.
 //
-// This is what turns a failed panic wipe from permanent into a retry. The wipe
-// most likely to fail is the one that matters: `AFTER_FIRST_UNLOCK` refuses
+// This turns a failed panic wipe into a retry. `AFTER_FIRST_UNLOCK` refuses
 // reads and deletes on a phone that has booted but not been unlocked, which is
-// exactly the seizure the gesture exists for. Without a retry the keys stay for
-// good. The next launch is past that unlock, where the same delete usually just
-// works.
+// exactly the seizure the gesture exists for. The next launch is past that
+// unlock, where the same delete usually works. The sweep need not know a wipe
+// happened: a secret with no identity has no owner and no reader, so deleting
+// it is always correct. The identity cannot be judged that way, so it alone
+// carries a flag (services/wipe-marker).
 //
-// Not framed as "retry the wipe", because it does not need to know a wipe ever
-// happened. A secret with no identity to own it has no owner and no reader, so
-// deleting it is unconditionally correct. The identity cannot be judged that
-// way, which is why it alone carries a flag (services/wipe-marker).
+// Three things are not swept:
 //
-// The identity itself is deliberately NOT swept, and the reason is a race rather
-// than a scruple. The caller runs this without waiting, on its way to showing
-// the welcome screen, and the very next thing onboarding does is WRITE an
-// identity. A delete still in flight when that lands would destroy the key the
-// user just created, leaving an app that cannot start, which is far worse than
-// the leftover this exists to fix. Nothing is lost by skipping it: the launch
-// runs this only on a confirmed absence, never after a failed read, and an
-// identity still present there is a condemned one that launch-identity already
-// tried to delete.
+//   * The identity. The caller runs this without waiting, and the next thing
+//     onboarding does is write an identity. A delete still in flight then would
+//     destroy the key the user just created and leave an app that cannot start.
+//     Nothing is lost by skipping it: the launch runs this only on a confirmed
+//     absence, never after a failed read, and an identity still present there
+//     is a condemned one that launch-identity already tried to delete.
+//   * The wallet's file key. The wallet partition opens under it at launch on
+//     every install, identity or not, and deleting it leaves that partition
+//     writing under a key the next launch cannot find. It guards nothing a wipe
+//     has not already cleared.
+//   * The prekeys (IDENTITY_PREKEY_ITEMS). The mesh can mint and hand out a
+//     batch right after onboarding, and a late delete would drop keys peers are
+//     already sealing to. The panic wipe deletes them, and so does the launch
+//     that deletes a condemned identity.
 //
-// Nor is the wallet's file key: the wallet partition opens under it at launch
-// on every install, identity or not, and deleting it leaves that partition
-// writing under a key the next launch cannot find. It guards nothing a wipe has
-// not already cleared.
-//
-// Nor are the prekeys (IDENTITY_PREKEY_ITEMS), for the identity's reason: the
-// mesh can mint and hand out a batch right after onboarding, and a delete
-// landing late would drop keys peers are already sealing to. The panic wipe
-// deletes them, and so does the launch that deletes a condemned identity.
-//
-// Returns true ONLY when a leftover is positively confirmed: the delete was
-// refused AND a read afterwards still hands back a value. A keychain that
-// refuses both is unreadable rather than dirty, and claiming otherwise would put
-// an alarm about data at rest in front of someone whose device is merely locked.
+// Returns true only when a leftover is confirmed: the delete was refused and a
+// read afterwards still hands back a value. A keychain that refuses both is
+// unreadable, and reporting it would alarm someone whose phone is only locked.
 export async function sweepOrphanedSecrets(): Promise<boolean> {
   const orphanable = Object.values(KEYCHAIN_ITEMS).filter(
     (item) =>

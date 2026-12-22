@@ -1,9 +1,7 @@
-// Inline text formatting: the same delimiters WhatsApp and Slack use, since
-// those are the convention most people already type without thinking about
-// it. *bold*, _italic_, ~strike~, `code`. There is no wire syntax for any of
-// this: a peer that does not parse it just sees the literal asterisks, so this
-// is purely a local rendering choice, safe to change without a protocol version
-// bump.
+// Inline text formatting with the delimiters WhatsApp and Slack use: *bold*,
+// _italic_, ~strike~, `code`. There is no wire syntax for it: a peer that does
+// not parse it sees the literal asterisks, so this is a local rendering choice,
+// safe to change without a protocol version bump.
 //
 // A delimiter only opens at the start of the text or after whitespace, and
 // only closes at the end or before a non-word character (the same boundary

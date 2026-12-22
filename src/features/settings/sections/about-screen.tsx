@@ -1,10 +1,6 @@
 // About sub-screen: version, release notes, source, and third-party licenses.
-//
-// The version shown is this build's own version (from app.json, the single
-// source of truth), not a hand-edited constant. Tapping the row opens the
-// Version screen, where the running version can be checked against the latest
-// GitHub release. Release notes open GitHub's /releases/latest, which always
-// redirects to the newest published release, so no fetch happens here.
+// Release notes open GitHub's /releases/latest, which redirects to the newest
+// published release, so no fetch happens here.
 //
 // No Build Number row: all it tells a user is whether this is a release
 // candidate, and the version already says so (1.1.0-rc.2).

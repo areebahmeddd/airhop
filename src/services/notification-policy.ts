@@ -74,11 +74,9 @@ export function notificationContentFor(
     }
     return { title: msg.senderNickname, body: messagePreview(msg) };
   }
-  // A mention is the one message in a busy room actually addressed to you, and
-  // it is already the only thing allowed past a mute. Reading identically to
-  // every other line would make the notification the user most needs to pick
-  // out the hardest to find. Names the sender rather than the room, since who
-  // is asking is the useful half.
+  // A mention gets its own title, so the one line in a busy room addressed to
+  // the user stands out. It names the sender rather than the room, since who is
+  // asking is the useful half.
   if (mentionsMe) {
     if (hidePreviews) {
       return {
@@ -91,9 +89,8 @@ export function notificationContentFor(
       body: messagePreview(msg),
     };
   }
-  // A redacted channel notification keeps the room name. The channel a person
-  // is in is not the secret the body is, and without it every notification
-  // would be identical and none would be worth tapping.
+  // A redacted channel notification keeps the room name: it is not the secret
+  // the body is, and without it every notification would read the same.
   const title = channelLabel ?? msg.channel;
   if (hidePreviews) {
     return { title, body: t("notif.hidden.channel") };
@@ -110,9 +107,8 @@ export function notificationContentFor(
 }
 
 // A system-tray notification is raised only for an inbound message that arrives
-// while the app is not in the foreground. In the foreground the live unread
-// badges already tell the story, so a banner would just be noise. Local system
-// notices (isSystem) are never externalized.
+// while the app is not in the foreground, where the live unread badges cover
+// it. Local system notices (isSystem) are never externalized.
 export function shouldSystemNotify(p: {
   isMine: boolean;
   isSystem?: boolean;
@@ -180,8 +176,7 @@ export function isRoomAlertRepeat(p: {
 }
 
 // A soft haptic replaces the banner while the app is open and the user is on a
-// different conversation: enough of a nudge to notice, without stacking system
-// notifications on top of an app you are already looking at.
+// different conversation.
 export function shouldHapticPing(p: {
   isMine: boolean;
   isSystem?: boolean;
@@ -212,22 +207,17 @@ export function paymentNotificationContent(
   };
 }
 
-// The floor between two nearby notices. The mesh finding someone is worth
-// knowing about; it is not worth knowing about every time a radio flaps or a
-// peer walks in and out of a doorway, and a phone in a pocket in a room full of
-// Airhop users would otherwise buzz all afternoon. An hour makes this an
-// occasional "the mesh is alive around you", which is all it is meant to be.
+// The floor between two nearby notices, so a flapping radio or a peer walking
+// in and out of range does not notify every time.
 export const NEARBY_COOLDOWN_MS = 60 * 60 * 1000;
 
 // Whether the mesh coming alive nearby is worth a notification right now.
 //
-// Three rules, and all of them exist to keep this rare:
+// Three rules keep this rare:
 //
-//   * Foreground is never notified. The Mesh tab is showing the same peers
-//     live, so a banner would be telling the user what is already on screen.
-//   * Only the rising edge from an empty mesh. Peers joining a mesh that
-//     already had someone in it change nothing worth interrupting for: you have
-//     been told the mesh is alive.
+//   * Foreground is never notified: the Mesh tab shows the same peers live.
+//   * Only the rising edge from an empty mesh. The user already knows a mesh
+//     with someone in it is alive.
 //   * A cooldown on top, because the edge itself can repeat.
 export function shouldNotifyNearby(p: {
   appActive: boolean;
@@ -248,9 +238,7 @@ export function shouldNotifyNearby(p: {
   return true;
 }
 
-// Deliberately says nothing about who. A lock screen is the most public surface
-// the app has, peers are pseudonymous anyway, and the useful fact is only that
-// there is a mesh around you.
+// Deliberately says nothing about who, since it can show on a lock screen.
 export function nearbyNotificationContent(peerCount: number): {
   title: string;
   body: string;

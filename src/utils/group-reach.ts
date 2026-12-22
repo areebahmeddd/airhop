@@ -1,14 +1,12 @@
 // How much of a private group a message could actually have got to.
 //
-// Groups have no read receipts and are not getting any: a receipt is a directed
-// message to the author, so it needs a pairwise Noise session with them, and a
-// group deliberately has none. Its epoch key is symmetric precisely so sixteen
-// people can read each other without sixteen sessions each. Adding receipts
-// would turn that star into a full mesh of up to 120 handshakes.
+// Groups have no read receipts: a receipt is a directed message to the author,
+// so it needs a pairwise Noise session with them, and a group deliberately has
+// none. Its epoch key is symmetric so that members can read each other without
+// a session per pair.
 //
-// What can be answered for free is the question people actually have on a mesh,
-// which is not "did they read it" but "did it get out". The roster is known, and
-// so is who is currently reachable, so the two can be compared locally with no
+// What can be answered is whether a message got out. The roster is known, and
+// so is who is currently reachable, so the two are compared locally with no
 // packet, no session and nothing reported by anyone else.
 //
 // Two counting rules, both so the number agrees with the member list beside it:
@@ -32,9 +30,8 @@ export interface GroupReach {
 // their stores, so this stays a pure function the tests can drive directly.
 //
 // A member is identified on the roster by fingerprint and on the radio by peer
-// ID, and the peer ID is the first 16 hex of the fingerprint, a consequence of
-// peerID = SHA-256(noiseStaticPub)[0:8]. channel-info-sheet and mesh-service
-// rely on the same mapping.
+// ID, which is the first 16 hex of the fingerprint, since peerID =
+// SHA-256(noiseStaticPub)[0:8].
 export function groupReach(
   memberFingerprints: readonly string[],
   localPeerID: string,

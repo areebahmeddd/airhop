@@ -11,10 +11,9 @@
 // Everything else only appends.
 //
 // Pure and synchronized, with no Android dependency: the module calls it from
-// the native-modules thread, the main handler and GATT binder threads alike.
-// It never reads the bytes; an entry expires only by the time-to-live its
-// caller gave it, and the time it was handed over is the only clock on a
-// write the radio holds.
+// the native-modules thread, the main handler and GATT binder threads alike. It
+// never reads the bytes; an entry expires only by the time-to-live its caller
+// gave it.
 package org.onemindlabs.airhop.ble
 
 internal class LinkWriteQueue(
@@ -218,19 +217,19 @@ internal class LinkWriteQueue(
         // up within a connection interval or two.
         const val RETRY_DELAY_MS = 15L
 
-        // About two seconds of refusals at RETRY_DELAY_MS. A stack refusing
-        // that long is wedged: a live entry is dropped so it cannot pin the
-        // queue, and one with no deadline takes the link down (Next.WEDGED).
+        // About 2 s of refusals at RETRY_DELAY_MS. A stack refusing that long
+        // is wedged: a live entry is dropped so it cannot pin the queue, and
+        // one with no deadline takes the link down (Next.WEDGED).
         const val MAX_REFUSALS = 128
 
         // Times a write is retried after a failed completion callback.
         const val MAX_FAILURES = 3
 
-        // The same two seconds MAX_REFUSALS allows. A write the stack took
-        // reports back within a few connection intervals, so one silent this
-        // long has lost its callback. Misjudging a slow one costs little: the
-        // stack refuses the next write while it still holds one, and the
-        // refusal retry covers that.
+        // The same 2 s MAX_REFUSALS allows. A write the stack took reports back
+        // within a few connection intervals, so one silent this long has lost
+        // its callback. Misjudging a slow one costs little: the stack refuses
+        // the next write while it still holds one, and the refusal retry covers
+        // that.
         const val STALL_TIMEOUT_MS = 2_000L
     }
 }

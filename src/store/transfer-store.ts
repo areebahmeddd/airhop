@@ -42,9 +42,8 @@ export interface Transfer {
   transferredBytes: number;
   startedAtMs: number;
   updatedAtMs: number;
-  // Smoothed transfer rate in bytes/sec (exponential moving average of recent
-  // samples). Reflects current throughput, not a lifetime average, so it tracks
-  // a stall or speed-up the way a real download indicator does.
+  // Smoothed transfer rate in bytes/sec: an exponential moving average of
+  // recent samples, so it tracks a stall or a speed-up.
   speedBps: number;
   status: TransferStatus;
   // A send still waiting behind another in the shared radio queue. Exempt from
@@ -69,8 +68,8 @@ interface TransferState {
   cancel: (id: string) => void;
   dismiss: (id: string) => void;
   // Sweep in-flight transfers and promote quiet ones to "stalled", then "failed".
-  // Driven off a wall clock rather than an event because the whole point is to
-  // catch the absence of events (a peer that stopped sending). Idempotent.
+  // Driven off a wall clock because it has to catch the absence of events (a
+  // peer that stopped sending). Idempotent.
   reconcile: () => void;
   // In flight (active or stalled), in one direction or both.
   activeCount: (direction?: TransferDirection) => number;
@@ -87,8 +86,8 @@ const SPEED_ALPHA = 0.4;
 const SETTLE_MS = 4000;
 
 // No progress for this long flips an in-flight transfer to "stalled". A healthy
-// transfer lands a fragment every 25 ms, so a gap this long is a genuine gap
-// rather than the normal cadence.
+// transfer lands a fragment every 25 ms, so this is well outside the normal
+// cadence.
 const STALL_AFTER_MS = 12_000;
 
 // A transfer that stays silent this long is declared failed: the peer is out of
@@ -258,11 +257,6 @@ export const useTransferStore = create<TransferState>()((set, get) => ({
     set({ transfers: {} });
   },
 }));
-
-// Current smoothed transfer rate in bytes/sec.
-export function transferSpeedBps(t: Transfer): number {
-  return t.speedBps;
-}
 
 // Seconds remaining at the current smoothed speed, or null when not yet known.
 export function transferEtaSec(t: Transfer): number | null {

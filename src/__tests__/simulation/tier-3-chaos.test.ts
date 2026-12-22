@@ -1,14 +1,11 @@
-// Chaos: the world is actively hostile, and the schedule is chosen by a seed.
+// Chaos: a hostile world, on a schedule chosen by a seed.
 //
-// The scenarios above this file each describe one failure. These describe a
-// CLASS of failure and let a seeded generator pick the particulars, then assert
-// only properties that must hold whatever it picked. A property that survives a
-// few thousand random schedules is evidence; a scripted expectation that passes
-// once is not.
+// Where the other tiers each describe one failure, a seeded generator picks the
+// particulars here, and only properties that must hold whatever it picked are
+// asserted.
 //
-// Every failure prints its seed. Re-running that seed reproduces the run
-// exactly, on any machine, which is the only thing that makes a chaos suite
-// worth having.
+// Every failure prints its seed, and re-running that seed repeats the schedule
+// (see scenario.ts for what it does not fix).
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
@@ -140,8 +137,8 @@ test("C03 replaying captured packets does not duplicate anything", async () => {
     `${captured.length} frames`,
   );
 
-  // Play it all back, several times over. Every copy after the first is the
-  // same packet ID to the deduplicator, so a few rounds test as much as many.
+  // Every copy after the first is the same packet ID to the deduplicator, so a
+  // few rounds test as much as many.
   const rounds = 5;
   let missed = 0;
   for (let round = 0; round < rounds; round++) {
@@ -190,13 +187,10 @@ test("C04 a Sybil flood of fake peers does not evict the real ones", async () =>
     20_000,
   );
 
-  // Establish alice as a settled direct neighbor before the flood starts.
-  //
-  // The property under test is that a flood cannot evict an ESTABLISHED
-  // neighbor. Bob can learn alice's identity from a relayed announce (which is
-  // enough to display her messages) before her direct announce has bound his
-  // link to her, and flooding in that window would be testing the setup rather
-  // than the defense.
+  // Establish alice as a settled direct neighbor before the flood starts. Bob
+  // can learn alice's identity from a relayed announce (enough to display her
+  // messages) before her direct announce has bound his link to her, and
+  // flooding in that window would test the setup rather than the defense.
   const established = await waitForCoarse(
     s.world,
     () => bob.isDirectPeer(alice.peerID),
@@ -208,13 +202,12 @@ test("C04 a Sybil flood of fake peers does not evict the real ones", async () =>
     `bob sees alice as direct: ${String(bob.isDirectPeer(alice.peerID))}`,
   );
 
-  // Each fake peer is internally consistent: a real keypair, a peer ID properly
-  // derived from it, a correctly signed announce. Nothing about any one of them
-  // is detectably wrong, which is exactly what makes a Sybil flood a resource
+  // Each fake peer is internally consistent: a real keypair, a peer ID derived
+  // from it, a correctly signed announce. That makes a Sybil flood a resource
   // problem rather than a signature problem.
   //
-  // Past the 200-peer cap, by enough to show the cap rather than the flood is
-  // what stops the list.
+  // Past the 200-peer cap, by enough to show that the cap is what stops the
+  // list.
   const fakes = 250;
   let missed = 0;
   for (let i = 0; i < fakes; i++) {
@@ -268,11 +261,10 @@ test("C04 a Sybil flood of fake peers does not evict the real ones", async () =>
     bob.peers().includes(alice.peerID),
     `bob knows ${bob.peerCount()} peers; alice=${alice.peerID} present=${String(bob.peers().includes(alice.peerID))}`,
   );
-  // Boundedness is the property, not any particular number. 250 fakes must not
-  // produce 250 entries: the list is capped, and the only things allowed above
-  // the cap are peers we hold an actual BLE link to, which cannot be invented.
-  // The floor is the control: a list that never filled to the cap would mean
-  // the fakes were refused for some other reason and the cap went untested.
+  // The list is capped, and the only things allowed above the cap are peers we
+  // hold an actual BLE link to, which cannot be invented. The floor is the
+  // control: a list that never filled to the cap would mean the fakes were
+  // refused for some other reason and the cap went untested.
   const directNeighbors = 2;
   s.check(
     "the flood filled the list to its cap",
@@ -334,8 +326,7 @@ test("C05 a phone killed mid-conversation comes back consistent", async () => {
     `bob thread=[${bob.texts(channel).join(" | ")}]`,
   );
 
-  // Nobody re-sends what bob missed: alice holds it, and gossip sync is what
-  // has to bring it back to him.
+  // Nobody re-sends what bob missed: gossip sync has to bring it back to him.
   const recovered = await waitForCoarse(
     s.world,
     () => bob.texts(channel).includes("while bob was dead"),
@@ -347,7 +338,6 @@ test("C05 a phone killed mid-conversation comes back consistent", async () => {
     `bob thread=[${bob.texts(channel).join(" | ")}]`,
   );
 
-  // And the conversation continues.
   alice.send(channel, "after bob came back");
   const resumed = await waitForCoarse(
     s.world,
@@ -401,9 +391,8 @@ test("C06 a panic wipe leaves nothing behind and the room carries on", async () 
     bob.bleLinkCount() === 2,
     `bobServiceLinks=${bob.bleLinkCount()} radioLinks=${radio.linkCount()}`,
   );
-  // Each of these is the precondition for one check after the wipe. Without
-  // them a wipe that destroyed nothing would pass against a phone that held
-  // nothing.
+  // The preconditions for the checks after the wipe, which would otherwise pass
+  // against a phone that held nothing.
   const inboundDm = alice
     .messages(`dm:${bob.peerID}`)
     .some((m) => !m.isMine && m.text === "a private thing to forget");
@@ -441,9 +430,8 @@ test("C06 a panic wipe leaves nothing behind and the room carries on", async () 
       ),
     ),
   );
-  // A wiped phone is a fresh install, and a fresh install has the default
-  // location channels. What must not survive is anything the USER accumulated:
-  // messages, contacts, custom channels, unread state.
+  // A wiped phone is a fresh install, which has the default location channels.
+  // Nothing the user accumulated may survive.
   const defaults = new Set([
     "#bluetooth",
     "#block",
@@ -495,13 +483,10 @@ test("C07 seeded soak: eight phones, hundreds of random events", async () => {
     s,
     Array.from({ length: 8 }, (_, i) => android(`p${String(i)}`, 5 + i * 7)),
   );
-  // Wi-Fi runs alongside Bluetooth for the whole soak.
-  //
-  // Every scenario in wifi.test.ts is deterministic and small: two or three phones,
-  // a link brought up or torn down at a moment the test chose. None of that
-  // answers what happens when Wi-Fi flaps in a crowded room while people
-  // background their phones and the Bluetooth radio is already degraded. The
-  // phones here are all Android, so any pair can link.
+  // Wi-Fi runs alongside Bluetooth for the whole soak. The scenarios in
+  // wifi.test.ts are deterministic and small; this one flaps Wi-Fi in a crowded
+  // room while people background their phones and the Bluetooth radio is
+  // already degraded. The phones are all Android, so any pair can link.
   const wifi = new WifiFabric(s.world);
   for (const d of devices) wifi.add(d);
 
@@ -516,9 +501,8 @@ test("C07 seeded soak: eight phones, hundreds of random events", async () => {
     30_000,
   );
 
-  // Everything a phone or the world can plausibly do, drawn at random. The
-  // point is not any individual action, it is that no ORDERING of them breaks
-  // an invariant.
+  // Everything a phone or the world can plausibly do, drawn at random: no
+  // ordering of them may break an invariant.
   const sentTexts: string[] = [];
   let sendSeq = 0;
   const actions: { name: string; run: () => void }[] = [
@@ -631,7 +615,6 @@ test("C07 seeded soak: eight phones, hundreds of random events", async () => {
   await advanceFor(s.world, 35_000);
   watcher.sample();
 
-  // No outcome is asserted. Only properties.
   s.expectNone("nothing crashed", noCrashes(devices));
   s.expectNone("no message rendered twice", exactlyOnce(devices));
   s.expectNone("no duplicated text", noDuplicateText(devices, channel));
@@ -653,9 +636,8 @@ test("C07 seeded soak: eight phones, hundreds of random events", async () => {
     radio.packetsDelivered > 100,
     `${radio.packetsDelivered} packets, ${radio.packetsDropped} dropped, ${radio.packetsCorrupted} corrupted`,
   );
-  // Without this, the two Wi-Fi actions could be silently doing nothing and the
-  // soak would still pass every invariant, which is the failure mode where a
-  // test reports coverage it does not have.
+  // Without this, the two Wi-Fi actions could be doing nothing and the soak
+  // would still pass every invariant.
   s.check(
     "Wi-Fi was genuinely part of the churn, not a no-op action",
     wifi.framesCarried > 0,

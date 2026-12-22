@@ -55,8 +55,8 @@ class AirhopForegroundService : Service() {
     //
     // startForegroundService() can succeed and this call still throw a moment
     // later, when the app has slipped into the background in between. The mesh
-    // runs fine in the foreground either way, so the service stands down rather
-    // than take the whole app with it.
+    // still runs in the foreground, so the service stands down rather than take
+    // the whole app with it.
     private fun promoteToForeground() {
         try {
             val shown = reading
@@ -88,21 +88,19 @@ class AirhopForegroundService : Service() {
         if (intent?.action == ACTION_STOP) {
             // Hand the shutdown to JS when there is a JS to hand it to, so the
             // mesh comes down the same way the in-app Status picker brings it
-            // down (radios, relays, presence). Stopped here unconditionally as
-            // well: the notification has to disappear the moment it is tapped,
-            // whether or not anything answered.
+            // down (radios, relays, presence). The service also stops here
+            // unconditionally, so the notification disappears the moment it is
+            // tapped.
             AirhopBLEModule.requestMeshStop()
             detach()
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             stopSelf()
             return START_NOT_STICKY
         }
-        // NOT_STICKY on purpose. This service is only useful as a companion to
-        // the running JS runtime: it holds the process up so BLE and the relay
-        // socket survive backgrounding. If the OS kills the process, letting
-        // Android resurrect the service alone would put a "mesh active"
-        // notification on screen with no mesh behind it, leaving force-stop as
-        // the only way out.
+        // NOT_STICKY on purpose. This service only holds the process up for the
+        // running JS runtime. If the OS kills the process, letting Android
+        // resurrect the service alone would put a "mesh active" notification on
+        // screen with no mesh behind it.
         return START_NOT_STICKY
     }
 
@@ -173,8 +171,7 @@ class AirhopForegroundService : Service() {
             .setContentTitle(getString(R.string.mesh_notification_title))
             .setContentText(peerLine(shown))
             // The same drawable the manifest points expo-notifications at, so
-            // the notice sitting in the shade all day and a notice about a
-            // message are recognizably one app.
+            // this notice and a message notice look like one app.
             .setSmallIcon(R.drawable.notification_icon)
             .setColor(ContextCompat.getColor(this, R.color.notification_icon_color))
             .setOngoing(true)

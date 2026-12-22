@@ -1,9 +1,8 @@
 // The one tap-to-copy in the app: clipboard, haptic, and the tick that stands
 // in for the copy glyph while it lasts.
 //
-// The timer is reffed and cleared on unmount because every control that offers
-// this sits inside a bottom sheet, and dismissing the sheet is the likeliest
-// thing to happen in the second after a copy.
+// The timer is cleared on unmount, because dismissing the sheet the control
+// sits in is the likeliest thing to happen in the second after a copy.
 //
 // The visual half lives in ui/components/copy-glyph.tsx.
 

@@ -1,10 +1,6 @@
 // A short note from the person who made this, shown once over the welcome
-// screen. Fresh install and panic wipe both land back on "welcome", so mounting
-// it there covers both without any extra flag.
-//
-// It exists to say four things plainly, before anyone assumes otherwise: who
-// built it, who did not, where bugs go, and where a kind word helps. Everything
-// else belongs elsewhere.
+// screen, after a fresh install or a panic wipe: who built the app, who did
+// not, where bugs go, and where a kind word helps.
 
 import { APP_STORE_URL, GITHUB_URL, PLAY_STORE_URL } from "@data/app-info";
 import { useT } from "@i18n";
@@ -24,8 +20,7 @@ import { Linking, Platform, StyleSheet, Text, View } from "react-native";
 const EMAIL_ADDRESS = "hi@areeb.dev";
 const EMAIL_URL = `mailto:${EMAIL_ADDRESS}`;
 
-// Point at the one store the user can actually review on, rather than naming
-// both and making them work out which is theirs.
+// The one store the user can actually review on.
 const STORE_NAME = Platform.OS === "ios" ? "App Store" : "Play Store";
 const STORE_URL = Platform.OS === "ios" ? APP_STORE_URL : PLAY_STORE_URL;
 
@@ -42,8 +37,6 @@ export default function HelloSheet({
   const T = useT();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
 
-  // Built once and shared by both paragraphs that mention GitHub, so the two
-  // links can never drift apart.
   const links = useMemo(
     () => ({
       github: (

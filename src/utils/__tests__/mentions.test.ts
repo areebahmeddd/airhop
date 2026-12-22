@@ -172,7 +172,7 @@ describe("mentionsNickname across Unicode encodings", () => {
 
 // Every script's full stop, not ASCII's. A mention closed by one of the marks
 // below has to count, or it does not pass a mute and raises no mention
-// notification, in a third of the languages Airhop ships.
+// notification.
 describe("mentionsNickname across scripts", () => {
   const TERMINATORS: [string, string][] = [
     ["Japanese full stop", "。"],

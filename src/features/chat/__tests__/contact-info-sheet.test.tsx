@@ -78,8 +78,6 @@ it("says the master switch refuses every ring while it is off", async () => {
   ).toBeTruthy();
 });
 
-// A relay node in range, in a thread opened from history: equipment, so the
-// sheet says what it is and offers nothing that assumes a person.
 describe("a relay node", () => {
   afterEach(() => {
     usePeerStore.getState().clearAll();

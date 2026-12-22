@@ -37,8 +37,9 @@
 //
 // A change to that lifecycle needs one here.
 //
-// Alongside src/platform/ble-permissions.ts, whose fine-location requirement and
-// grant, deny and blocked handling are reproduced against the OS model.
+// Permissions follow src/platform/ble-permissions.ts: the same required set,
+// and its grant, deny and blocked handling against the OS model. The optional
+// Wi-Fi and local network permissions are not modeled.
 
 import type { Identity } from "@core/crypto/identity";
 import { ed25519, x25519 } from "@noble/curves/ed25519.js";

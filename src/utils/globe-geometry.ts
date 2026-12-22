@@ -5,9 +5,9 @@
 // Worklets, for the renderer on the UI thread.
 //
 // Points travel as flat arrays rather than point objects: a frame walks some
-// eight thousand of them, and an object each is garbage on every frame. A
-// projected ring is `DiscRing` (disc units, see globe-math.ts); everything
-// after the limb split is interleaved [x0, y0, x1, y1, ...].
+// 8,000 of them, and an object each is garbage on every frame. A projected ring
+// is `DiscRing` (disc units, see globe-math.ts); everything after the limb
+// split is interleaved [x0, y0, x1, y1, ...].
 
 import { normalizeLon, unproject } from "./globe-math";
 import type { RingSet } from "./world-data";

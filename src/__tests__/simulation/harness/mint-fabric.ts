@@ -1,23 +1,17 @@
 // A Cashu mint that exists only in this process.
 //
-// The seam is `globalThis.fetch`, which is what @cashu/cashu-ts uses for every
-// call. Everything above the wire therefore runs for real: real blinding, real
-// unblinding, real proof selection, real fee arithmetic, real DLEQ
-// verification. The mint does real BDHKE too (it is only forty lines of
-// secp256k1), because a mint that returned made-up signatures would make every
-// DLEQ check pass or fail for the wrong reason, and DLEQ is precisely what
-// stands between a user and a forged token.
+// The seam is `globalThis.fetch`, which @cashu/cashu-ts uses for every call, so
+// blinding, unblinding, proof selection, fee arithmetic and DLEQ verification
+// all run for real. The mint does real BDHKE too: made-up signatures would make
+// every DLEQ check pass or fail for the wrong reason.
 //
 // What this buys that a stubbed wallet cannot:
 //
-//   * Double-spend is REAL. The mint keeps a spent set, and the second person
-//     to present a proof is refused by the same code path a real mint uses.
-//   * Value conservation is checkable. Everything the mint ever signed is
-//     known (`totalIssued`) and so is everything it kept in fees
-//     (`feesCollected`), so "no sat was created or destroyed" is an arithmetic
-//     fact rather than an assumption. Both terms are needed once a mint charges:
-//     a swap reissues LESS than it takes, and the difference is not lost, it is
-//     the mint's.
+//   * Double-spend is refused as on a real mint, from a spent set.
+//   * Value conservation is checkable. Everything the mint ever signed is known
+//     (`totalIssued`) and so is everything it kept in fees (`feesCollected`).
+//     Both terms are needed once a mint charges, since a swap reissues less
+//     than it takes.
 //   * Failure is injectable at the transport, so "the mint went away mid-swap"
 //     is the same event the app would see in a tunnel.
 
@@ -45,18 +39,15 @@ const DENOMINATIONS = [
 // the amount has to be encoded properly even though the payload is nonsense.
 const NANO_BTC_PER_SAT = 10;
 
-// NUT-19: the endpoints where a repeated request must return the first
-// response rather than being processed again. These are exactly the three that
-// move value and have no quote to ask about afterward, which is why losing
-// their answer is the failure worth engineering around.
+// NUT-19: the endpoints where a repeated request must return the first response
+// rather than being processed again. All three move value.
 const CACHED_ENDPOINTS = [
   { method: "POST", path: "/v1/mint/bolt11" },
   { method: "POST", path: "/v1/melt/bolt11" },
   { method: "POST", path: "/v1/swap" },
 ] as const;
 
-// How long the mint holds a cached response, in seconds. Real mints keep it for
-// long enough to cover a restart and no longer; an hour is typical.
+// How long the mint holds a cached response, in seconds.
 const NUT19_TTL_SECONDS = 3600;
 
 export function simInvoice(sats: number): string {
@@ -68,17 +59,9 @@ function simInvoiceSats(request: string): number {
   return nano / NANO_BTC_PER_SAT;
 }
 
-// NUT-00 hash_to_curve, domain-separated exactly as the spec requires. Getting
-// this wrong would make every signature verify against nothing.
-//
-// The separator is `Secp256k1_HashToCurve_Cashu_`, verified against the NUT-00
-// test vectors in mint-fabric.test.ts. The fabric's own double-spend check
-// cannot catch a wrong one, since `yFor` compares the fabric's Y against the
-// fabric's Y. NUT-07 `checkstate` can, because the CLIENT computes Y with
-// cashu-ts: under a wrong separator every proof comes back UNSPENT, and any
-// scenario relying on the mint reporting a spent proof (reconcile settling a
-// send, refreshAccount dropping spent proofs) could neither fail when wrong nor
-// pass when right.
+// NUT-00 hash_to_curve, domain-separated as the spec requires and checked
+// against its test vector and cashu-ts in mint-fabric.test.ts, which says why a
+// wrong separator would go unnoticed here.
 const DOMAIN = new TextEncoder().encode("Secp256k1_HashToCurve_Cashu_");
 
 function hashToCurve(
@@ -101,22 +84,19 @@ function hashToCurve(
 export interface MintConditions {
   // Every call fails at the transport, as it does with no internet.
   offline: boolean;
-  // HTTP 500 from the mint itself, which is a different failure: reachable but
-  // refusing.
+  // HTTP 500 from the mint itself: reachable but refusing.
   serverError: boolean;
   // Round-trip delay.
   latencyMs: number;
   // The mint accepts a swap, marks the inputs spent, then fails before
-  // returning the outputs. The nastiest real failure: value has moved and the
-  // client does not know where.
+  // returning the outputs. Value has moved and the client does not know where.
   swapVanishes: boolean;
-  // The mint completes the swap in full (inputs spent, outputs signed,
-  // response cached), and then the answer never reaches the wallet. Distinct
-  // from `swapVanishes` in the one way that matters: there IS a successful
-  // response, so a NUT-19 mint can hand the same one back to an identical
-  // retry. This is the ordinary shape of the failure (a dropped connection, an
-  // OS kill on a backgrounded app), and the one the persisted swap preview
-  // exists to survive.
+  // The mint completes the swap in full (inputs spent, outputs signed, response
+  // cached), and then the answer never reaches the wallet. Unlike
+  // `swapVanishes`, there is a successful response, so a NUT-19 mint can hand
+  // the same one back to an identical retry. This is the ordinary shape of the
+  // failure (a dropped connection, an OS kill on a backgrounded app), and the
+  // one the persisted swap preview exists to survive.
   swapResponseLost: boolean;
   // The same failure on a deposit: the mint signs the outputs and marks the
   // quote ISSUED, and the answer never reaches the wallet. There is a quote to
@@ -133,20 +113,16 @@ export interface MintConditions {
   // up.
   //
   // Zero by default, so a scenario opts into fees rather than inheriting them
-  // into arithmetic written without one. Turn it on to prove the wallet sizes a
-  // send so the recipient gets the amount on the label, and funds a melt so the
-  // mint does not refuse it a sat short. It has to be set BEFORE the mint is
-  // added: the wallet caches `input_fee_ppk` with the keyset and prices offline
-  // from that cache.
+  // into arithmetic written without one. Set it before the mint is added: the
+  // wallet caches `input_fee_ppk` with the keyset and prices offline from that
+  // cache.
   inputFeePpk: number;
   // The Lightning invoice for a deposit is never paid. The quote stays UNPAID,
-  // so claiming it must refuse rather than mint coins nobody paid for. This is
-  // what a user tapping "I've paid" too early actually produces.
+  // so claiming it must refuse, as when a user taps "I've paid" too early.
   depositUnpaid: boolean;
   // Routing reserve quoted on a melt, in sats. A real mint cannot know the
   // Lightning fee in advance, so it over-reserves and returns the unused part
-  // as change (NUT-08). Zero means "quote exactly", which is the easy case and
-  // not the one that loses money.
+  // as change (NUT-08). Zero means "quote exactly".
   meltFeeReserve: number;
   // Of that reserve, what the route actually cost. The difference comes back as
   // change. Only meaningful when meltFeeReserve > 0.
@@ -155,21 +131,19 @@ export interface MintConditions {
   // them on a failed payment has eaten the sender's money.
   meltFails: boolean;
   // The mint pays the invoice, marks the inputs spent, and then the response
-  // never reaches the wallet. The worst melt failure and the realistic one: a
-  // dropped connection at exactly the wrong moment. The wallet cannot know
-  // whether it paid, so it must not guess in either direction: releasing the
-  // proofs would double-count money that is gone, dropping them would throw away
-  // the unused routing reserve the mint is holding for it.
+  // never reaches the wallet. The wallet cannot know whether it paid, so it
+  // must not guess in either direction: releasing the proofs would double-count
+  // money that is gone, dropping them would throw away the unused routing
+  // reserve the mint is holding for it.
   meltVanishes: boolean;
   // The mint pays and signs the change against a keyset it does not list, so
   // the wallet cannot fetch the keys to unblind it.
   //
-  // A rotation landing between the quote and the settlement, and a trap rather
-  // than a failure: the invoice is PAID and the inputs are burned, but the one
-  // call the wallet made came back as an error. Every other melt failure leaves
-  // the inputs untouched, so reading this one the same way restores proofs the
-  // mint has already spent and discards the blanks that are the only route to
-  // the change.
+  // A rotation landing between the quote and the settlement: the invoice is
+  // paid and the inputs are burned, but the one call the wallet made came back
+  // as an error. Most melt failures leave the inputs untouched, and reading
+  // this one the same way restores proofs the mint has already spent and
+  // discards the blanks that are the only route to the change.
   meltChangeKeysetUnknown: boolean;
   // The Lightning payment is still routing when the mint answers: the inputs
   // are held, the quote reads PENDING and no change is signed until
@@ -188,9 +162,9 @@ export interface MintConditions {
   // and /v1/restore answers 404, as on a mint that never implemented it.
   nut09: boolean;
   // HTTP failures that carry no NUT error, per endpoint, keyed by path
-  // ("/v1/swap", "/v1/restore", "/v1/melt/bolt11"). They say nothing about
-  // what the mint did, which is the point: a wallet that reads one as a
-  // refusal discards the only data that could rebuild the coins.
+  // ("/v1/swap", "/v1/restore", "/v1/melt/bolt11"). They say nothing about what
+  // the mint did, so a wallet that reads one as a refusal discards the only
+  // data that could rebuild the coins.
   httpFailures: Record<string, EndpointFailure>;
 }
 
@@ -233,8 +207,7 @@ const PROXY_PAGE =
 
 // A well-formed keyset id (NUT-02 version byte + 14 hex) that no fabric will
 // ever serve keys for, so a signature stamped with it is unresolvable rather
-// than malformed. Getting refused at parse time would exercise a different path
-// entirely.
+// than refused at parse time.
 const UNLISTED_KEYSET_ID = "00ffffffffffffff";
 
 interface Signature {
@@ -258,9 +231,9 @@ interface FabricQuote {
   // The bolt11 string. NUT-05 echoes it back as `request` on every melt
   // quote and melt response, and cashu-ts refuses a response without it.
   request?: string;
-  // Change signed against the wallet's blank outputs. Held on the quote so
-  // a later `checkMeltQuote` can return it, which is the ONLY way a wallet
-  // recovers its unused routing reserve after a melt response goes missing.
+  // Change signed against the wallet's blank outputs. Held on the quote so a
+  // later `checkMeltQuote` can return it, the only way a wallet recovers its
+  // unused routing reserve after a melt response goes missing.
   change?: Signature[];
   // A melt still routing under `meltRoutesSlowly`, settled by
   // `settlePendingMelts`.
@@ -285,19 +258,16 @@ export class MintFabric {
   private conditions: MintConditions = { ...DEFAULT_CONDITIONS };
   private readonly quotes = new Map<string, FabricQuote>();
   // Every blinded message the mint has ever signed, keyed by B_. NUT-09 restore
-  // is exactly a lookup in this table: the wallet re-derives its blinded
-  // messages from the seed and asks "which of these do you recognize".
+  // is a lookup in this table.
   private readonly signedByB = new Map<
     string,
     { id: string; amount: number; C_: string; dleq: { e: string; s: string } }
   >();
   private previousFetch: typeof globalThis.fetch | undefined;
 
-  // NUT-19: successful responses on the endpoints below, keyed by method, path
-  // and request payload. A wallet whose answer went missing can retry the
-  // identical request and be handed the same signatures rather than "already
-  // spent", which is the only thing standing between a dropped connection and
-  // lost money on a swap. Only 200s are stored, as the spec requires: a mint
+  // NUT-19: successful responses on CACHED_ENDPOINTS, keyed by method, path and
+  // request payload, so an identical retry is handed the same signatures rather
+  // than "already spent". Only 200s are stored, as the spec requires: a mint
   // that cached its failures would replay them forever.
   private readonly responseCache = new Map<string, string>();
 
@@ -306,9 +276,7 @@ export class MintFabric {
   doubleSpendRefusals = 0;
   totalIssued = 0;
   cacheHits = 0;
-  // NUT-02 input fees the mint has kept. Value conservation only closes with
-  // this term: a swap destroys more than it reissues, and the difference is not
-  // lost, it is the mint's.
+  // NUT-02 input fees the mint has kept.
   feesCollected = 0;
 
   constructor(
@@ -338,15 +306,14 @@ export class MintFabric {
         secp256k1.getPublicKey(priv, true),
       );
     }
-    // NUT-02: the keyset ID is DERIVED from the public keys, not chosen. A mint
+    // NUT-02: the keyset ID is derived from the public keys, not chosen. A mint
     // that picks an id the client cannot reproduce has its whole keyset
-    // discarded as invalid, which surfaces as "no active keyset for unit sat"
-    // rather than as anything about ids. Deriving it with the client's own
-    // function makes disagreement impossible by construction.
-    // v1 ids ("00" plus 14 hex) by default, carried whole in a `cashuB` token.
-    // `keysetVersion: 1` gives a v2 id, carried as 8 bytes that only this
-    // mint's keyset list expands. A v2 id also covers the unit and fee, so it
-    // holds only while `inputFeePpk` stays 0.
+    // discarded as invalid, which surfaces as "no active keyset for unit sat",
+    // so the client's own function derives it here. v1 ids ("00" plus 14 hex)
+    // by default, carried whole in a `cashuB` token. `keysetVersion: 1` gives a
+    // v2 id, carried as 8 bytes that only this mint's keyset list expands. A v2
+    // id also covers the unit and fee, so it holds only while `inputFeePpk`
+    // stays 0.
     const id =
       this.keysetVersion === 1
         ? deriveKeysetId(publicKeys, {
@@ -391,14 +358,13 @@ export class MintFabric {
 
   // ---- fees ----
 
-  // NUT-02: accumulate the per-input rate, then round the TOTAL up.
+  // NUT-02: accumulate the per-input rate, then round the total up.
   //
   //     fees = (sum of input_fee_ppk over the inputs + 999) // 1000
   //
   // Rounding per input instead would overcharge any multi-proof spend, and
   // rounding down would let a wallet underpay by a sat, which a real mint
-  // refuses outright. Both are silent until somebody's send is rejected, so the
-  // arithmetic is written the way the spec writes it.
+  // refuses.
   private feeFor(inputCount: number): number {
     if (inputCount <= 0) return 0;
     return Math.floor((inputCount * this.conditions.inputFeePpk + 999) / 1000);
@@ -409,9 +375,7 @@ export class MintFabric {
   private async handle(input: unknown, init?: unknown): Promise<Response> {
     const url = typeof input === "string" ? input : String(input);
     // Anything not addressed to this mint goes to whoever was installed before
-    // it. That chaining is what lets two mints exist at once, which a
-    // consolidate scenario needs: without it the second `install()` would
-    // shadow the first and every call to mint A would 404.
+    // it, so two mints can exist at once, which a consolidate scenario needs.
     if (!url.startsWith(this.url)) {
       if (this.previousFetch !== undefined) {
         return this.previousFetch(input as RequestInfo, init as RequestInit);
@@ -448,8 +412,8 @@ export class MintFabric {
     }
 
     const response = this.dispatch(path, this.parseBody(init));
-    // Only successful responses, and only after the endpoint has decided. A
-    // 400 that is cached is a refusal the wallet can never retry past.
+    // Only successful responses, once the endpoint has decided: a cached 400 is
+    // a refusal the wallet can never retry past.
     if (cacheKey !== null && response.status === 200) {
       this.responseCache.set(cacheKey, await response.text());
     }
@@ -487,16 +451,14 @@ export class MintFabric {
   }
 
   // The mint has done everything it was asked and the wire gives out on the way
-  // back, which is why this sits here rather than inside `swap`: the inputs are
-  // spent, the outputs are signed, and the response is in the cache.
+  // back, so this sits here rather than inside `swap`: the inputs are spent,
+  // the outputs are signed, and the response is in the cache.
   //
-  // It fires on a cache hit too, so the condition models a network that is down
-  // rather than one packet going astray. That distinction is the whole scenario:
-  // cashu-ts retries a lost request by itself when the mint advertises NUT-19,
-  // so a single dropped response is already handled inside the library and never
-  // reaches the wallet's own recovery. What the persisted preview is for is the
-  // outage that outlives the retry budget, or the process that does not survive
-  // to see the answer.
+  // It fires on a cache hit too, so the condition models a network that is
+  // down. cashu-ts retries a lost request by itself when the mint advertises
+  // NUT-19, so a single dropped response never reaches the wallet's own
+  // recovery. The persisted preview is for the outage that outlives the retry
+  // budget, or the process that does not survive to see the answer.
   private failIfSwapResponseLost(path: string): void {
     if (this.conditions.swapResponseLost && path.startsWith("/v1/swap")) {
       this.world.say(
@@ -532,10 +494,8 @@ export class MintFabric {
     return this.json({ detail: `unhandled ${path}` }, 404);
   }
 
-  // The NUT-19 key: method, path and payload. Every cached endpoint is a POST,
-  // so the method is implied by there being a body at all. Returns null when
-  // this request is not cacheable, which is also what a mint with NUT-19 off
-  // answers for everything.
+  // The NUT-19 key: method, path and payload. Null when this request is not
+  // cacheable, or when the mint has NUT-19 off.
   private cacheKeyFor(path: string, rawBody: string | null): string | null {
     if (!this.conditions.nut19 || rawBody === null) return null;
     const cached = CACHED_ENDPOINTS.find((entry) =>
@@ -611,10 +571,10 @@ export class MintFabric {
         ...(this.conditions.nut09 ? { "9": { supported: true } } : {}),
         "11": { supported: true },
         "12": { supported: true },
-        // NUT-19 states its settings inline rather than as `supported`, and the
-        // shape is load-bearing: a wallet reads `cached_endpoints` to decide
-        // whether replaying a lost swap is worth a round trip. `ttl` is in
-        // SECONDS, and null would mean the cache never expires.
+        // NUT-19 states its settings inline rather than as `supported`: a
+        // wallet reads `cached_endpoints` to decide whether replaying a lost
+        // swap is worth a round trip. `ttl` is in seconds, and null would mean
+        // the cache never expires.
         ...(this.conditions.nut19
           ? {
               "19": {
@@ -757,8 +717,7 @@ export class MintFabric {
       );
     }
 
-    // Double-spend check next, before anything is marked. Whoever gets here
-    // second is refused, which is the entire security model of ecash.
+    // Double-spend check next, before anything is marked.
     for (const input of inputs) {
       const y = this.yFor(input.secret);
       if (this.spentYs.has(y)) {
@@ -776,8 +735,8 @@ export class MintFabric {
 
     // NUT-02: sum(inputs) - fees == sum(outputs). Enforced as an inequality
     // because a wallet is free to ask for less than it is owed, and refused as
-    // a whole when it asks for more: a mint that quietly signed a sat it was not
-    // paid for would make every fee-handling bug in the wallet invisible.
+    // a whole when it asks for more, or a fee-handling bug in the wallet would
+    // go unseen.
     const inputSum = inputs.reduce((a, b) => a + b.amount, 0);
     const outputSum = outputs.reduce((a, b) => a + b.amount, 0);
     const fee = this.feeFor(inputs.length);
@@ -904,10 +863,10 @@ export class MintFabric {
   // asks which the mint already signed; the mint answers with the matching
   // subset, in the SAME order it received them, paired with their signatures.
   //
-  // Deliberately says nothing about whether a returned proof is still unspent.
-  // That is NUT-07's job, and the wallet does that separately: a restore that
-  // silently dropped spent proofs would hide exactly the case where a user
-  // restores an old phrase and thinks they are richer than they are.
+  // Says nothing about whether a returned proof is still unspent. That is
+  // NUT-07's job, and the wallet asks it separately; dropping spent proofs here
+  // would hide the case where a user restores an old phrase and thinks they are
+  // richer than they are.
   private restore(body: Record<string, unknown>): Response {
     if (!this.conditions.nut09) return this.json({ detail: "Not Found" }, 404);
     const outputs = (body.outputs ?? []) as {
@@ -965,10 +924,8 @@ export class MintFabric {
     const inputSum = inputs.reduce((a, b) => a + b.amount, 0);
     const fee = this.feeFor(inputs.length);
 
-    // The inputs have to cover the invoice, the routing reserve AND the input
-    // fee. Checked before anything is attempted, the way a real mint does: a
-    // wallet that funded a melt a sat short would otherwise have its payment
-    // half-made here and refused in the wild.
+    // The inputs have to cover the invoice, the routing reserve and the input
+    // fee. Checked before anything is attempted, the way a real mint does.
     if (
       quote !== undefined &&
       inputSum - fee < quote.amount + this.conditions.meltFeeReserve
@@ -983,10 +940,9 @@ export class MintFabric {
       );
     }
 
-    // A failed Lightning payment must leave the inputs alone. The mint has paid
-    // nobody, so burning them would be the mint eating the sender's money, and
-    // the wallet's whole recovery story for a failed melt depends on the proofs
-    // still being valid when it releases the reservation.
+    // A failed Lightning payment must leave the inputs alone: the wallet's
+    // recovery for a failed melt depends on the proofs still being valid when
+    // it releases the reservation.
     if (this.conditions.meltFails) {
       this.world.say("MINT_MELT_FAILED", "route not found, inputs untouched");
       return this.json({ detail: "Payment failed.", code: 20004 }, 400);
@@ -1011,8 +967,8 @@ export class MintFabric {
     const change = this.payMelt(quote, { inputs, blanks, fee });
 
     if (this.conditions.meltVanishes) {
-      // Paid, inputs burned, change signed, and the wallet hears nothing. It
-      // must not guess. Only the quote can tell it what happened.
+      // Paid, inputs burned, change signed, and the wallet hears nothing. Only
+      // the quote can tell it what happened.
       this.world.say("MINT_MELT_VANISHED", "paid, but the answer never landed");
       throw new TypeError("Network request failed");
     }
@@ -1079,11 +1035,10 @@ export class MintFabric {
     //
     //   inputs - input fee - invoice amount - what the route actually cost
     //
-    // NOT merely the unused reserve. Those differ whenever the wallet could not
-    // assemble inputs summing exactly to amount + reserve, which is the normal
-    // case for a balance made of powers of two. Getting this wrong makes the
-    // fabric quietly pocket the difference, and a wallet losing money to
-    // over-payment looks like a passing test.
+    // Not merely the unused reserve. The two differ whenever the wallet could
+    // not assemble inputs summing exactly to amount + reserve, the normal case
+    // for a balance made of powers of two, and the fabric would quietly pocket
+    // the difference.
     const inputSum = inputs.reduce((a, b) => a + b.amount, 0);
     const reserve = this.conditions.meltFeeReserve;
     const unused = Math.max(
@@ -1112,8 +1067,8 @@ export class MintFabric {
         `${String(unused - remaining)} sat of ${String(reserve)} reserve returned`,
       );
     }
-    // Kept on the quote either way. A wallet that never saw this response comes
-    // back later and asks the quote for it, which is the whole recovery path.
+    // Kept on the quote either way, for a wallet that never saw this response
+    // and asks the quote later.
     if (quote !== undefined) quote.change = change;
     return change;
   }
@@ -1126,16 +1081,11 @@ export class MintFabric {
 
   // C_ = k * B_. The wallet unblinds this into a signature it can present back.
   //
-  // The NUT-12 witness rides along, because a real mint issues one and the
-  // wallet's offline forgery check is only meaningful against tokens that have
-  // one. Without it `verifyTokenOffline` can only ever answer "unchecked", so
-  // the branch that ACCEPTS a legitimately signed token would go unexercised
-  // and an offline receive could not be distinguished from a forgery.
-  //
-  // The proof comes from cashu-ts rather than being hand-rolled here. It is the
-  // reference implementation of the spec being modeled, so a witness it
-  // produces is the one a real mint would produce. Writing one here would only
-  // demonstrate that it agrees with itself.
+  // The NUT-12 witness rides along, as on a real mint. Without it
+  // `verifyTokenOffline` can only answer "unchecked", so the branch that
+  // accepts a legitimately signed token would go unexercised. It comes from
+  // cashu-ts because a hand-rolled one would only demonstrate that it agrees
+  // with itself.
   private blindSign(output: { amount: number; B_: string; id: string }): {
     id: string;
     amount: number;

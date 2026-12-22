@@ -2,11 +2,10 @@
 // the newest sample enters at the end and the shape scrolls left as somebody
 // speaks.
 //
-// One reading arrives roughly fifteen times a second from whichever pipeline is
-// running, which is fast enough to read as speech and far too fast to put
-// through React. The whole history therefore lives in one shared value and the
-// bars animate on the UI thread, the same reason the slide-to-cancel travel
-// does: a thread of hundreds of bubbles must not re-render for a meter.
+// About fifteen readings arrive a second, far too fast to put through React.
+// The whole history therefore lives in one shared value and the bars animate on
+// the UI thread, so a thread of hundreds of bubbles does not re-render for a
+// meter.
 
 import { Radius } from "@ui/theme";
 import React from "react";
@@ -21,20 +20,20 @@ import Animated, {
 export const WAVE_BARS = 12;
 
 // The floor. A bar never disappears, so an idle meter reads as a quiet line
-// rather than a gap where a control should be.
+// rather than a gap.
 const WAVE_MIN_HEIGHT = 3;
 
 // The ceilings, one per row. The sending bar is its own strip and can afford
 // the taller meter the static bars use. The incoming banner is a single thin
-// line above the composer, so its meter is sized to sit inside that without
-// pushing the row taller when somebody shouts.
+// line above the composer, so its meter must fit inside without pushing the row
+// taller.
 export const WAVE_MAX_HEIGHT = 16;
 export const WAVE_INCOMING_MAX_HEIGHT = 11;
 
 // Speech RMS lands around 0.05 to 0.25 of full scale, so a bar drawn straight
-// from it would barely leave the floor. The square root opens up the quiet end
-// where speech actually lives, and the gain puts an ordinary talking voice near
-// the top of the track without pinning it there.
+// from it would barely leave the floor. The square root opens up that quiet
+// end, and the gain puts an ordinary talking voice near the top of the track
+// without pinning it there.
 const WAVE_GAIN = 1.8;
 
 // Long enough to smooth the step between samples, short enough that the meter

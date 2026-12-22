@@ -23,7 +23,6 @@ const PROTOCOL_NAME_BYTES = new TextEncoder().encode(
 
 const TRANSPORT_NONCE_PREFIX_LEN = 4;
 const TAG_LEN = 16;
-// Sliding-window replay protection covers the last 1024 nonces.
 const REPLAY_WINDOW = 1024;
 const REPLAY_BYTES = REPLAY_WINDOW >> 3; // 128 bytes
 
@@ -58,8 +57,7 @@ export interface NoiseSession {
 
 // ---- Internal helpers ----
 
-// Encrypt with ChaCha20-Poly1305. Returns ciphertext+tag (no nonce prefix).
-// Used during the handshake and inside the transport helpers.
+// Returns ciphertext+tag, with no nonce prefix.
 function chachaEncrypt(
   key: Uint8Array,
   n: number,
@@ -146,7 +144,6 @@ function makeTransportSession(
       if (sendCounter > 0xffffffff)
         throw new Error("Noise: send nonce exhausted");
       const n = sendCounter++;
-      // Encrypt without nonce prefix during AEAD, then prepend the 4-byte BE nonce.
       const ciphertextWithTag = chachaEncrypt(
         sk,
         n,
@@ -392,9 +389,8 @@ export class NoiseHandshake {
       throw new Error("Noise: handshake not complete");
     }
 
-    // Three outputs, not two. HKDF derives each block from the previous one, so
-    // k1 and k2 are bit-identical to a two-output split: the transport keys
-    // are untouched by asking for a third value here.
+    // HKDF derives each block from the previous one, so asking for a third
+    // leaves k1 and k2 as a two-output split gives them (see exporterSecret).
     const [k1, k2, exporterSecret] = noiseHkdf(this.ck, new Uint8Array(0), 3);
 
     // Initiator sends with k1, receives with k2. Responder is flipped.

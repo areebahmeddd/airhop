@@ -12,7 +12,7 @@ export const CANCEL_SLIDE_DISARM = 70;
 
 // How far the finger lifts before a held recording becomes a hands-free one.
 //
-// Shorter than the cancel slide because the two must never be ambiguous: a
-// diagonal drag has to resolve to one of them, and cancel is the destructive
-// answer, so it takes the longer, more deliberate travel.
+// Shorter than the cancel slide: a diagonal drag has to resolve to one of them,
+// and cancel is the destructive answer, so it takes the longer, more deliberate
+// travel.
 export const LOCK_SLIDE_DISTANCE = 64;

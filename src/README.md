@@ -41,7 +41,7 @@ The mesh protocol is the largest subsystem, so it is grouped by concern rather t
 | `voice/`     | Live push-to-talk capture and playback                            |
 | `video/`     | Live video packets, erasure code, and a sent video's shrink plan  |
 
-`wire/` holds the bytes that must stay compatible with bitchat, so a change to byte layout is visible as a change under one directory.
+`wire/` holds the bytes that must stay compatible with bitchat, so a change to the byte layout shows up under one directory.
 
 ### Module Specifiers
 

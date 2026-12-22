@@ -9,8 +9,7 @@ import com.facebook.react.uimanager.ViewManager
 class AirhopLANPackage : ReactPackage {
 
     // No API gate: NsdManager predates this app's floor. The module reports its
-    // own unavailability instead, since a device with mDNS can still be on no
-    // network at all.
+    // own unavailability instead.
     @Suppress("OVERRIDE_DEPRECATION")
     override fun createNativeModules(reactContext: ReactApplicationContext): List<NativeModule> =
         listOf(AirhopLANModule(reactContext))

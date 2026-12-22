@@ -1,14 +1,12 @@
 // An attachment Airhop sends must decode in bitchat.
 //
-// This is the closest thing to a cross-client field test that CI can run.
 // `decodeLikeBitchat` below is a faithful port of bitchat's file packet
 // decoder, kept literal so it can be diffed against the original. Airhop's real
 // encoder is run through it.
 //
 // The failure this guards is silent on both ends. bitchat logs a decode failure
 // to its own console and shows nothing; Airhop pages out every fragment, marks
-// the bubble sent, and is never told. So the encoding contract is pinned here
-// rather than discovered in the field.
+// the bubble sent, and is never told.
 
 import {
   encodeFilePacket,
@@ -198,18 +196,13 @@ describe("an Airhop attachment decodes in bitchat", () => {
 // ---- Port of bitchat's finalized-voice-note matcher ----
 //
 // A live burst reaches its listeners twice: as the audio they hear while it is
-// being spoken, and afterwards as an ordinary voice note carrying the same
-// seconds of speech for anyone who was out of range. bitchat shows one row for
-// both, and the ONLY thing that tells it they are the same thing is the note's
-// file name: it pulls the burst ID out of the name and looks for a burst it
-// already assembled under that ID.
+// being spoken, and afterwards as an ordinary voice note for anyone who was out
+// of range. bitchat shows one row for both, and the ONLY thing that ties them
+// together is the note's file name: it pulls the burst ID out of the name and
+// looks for a burst it already assembled under that ID. On a miss nothing
+// errors, and the listener sees a second bubble repeating the burst they heard.
 //
-// Miss, and nothing errors anywhere. The listener simply sees the burst they
-// heard and then a second bubble repeating it, and the sender has no way to
-// know.
-//
-// A port of how bitchat reads a burst ID out of a voice file name, kept literal
-// so it can be diffed against the original.
+// Kept literal so it can be diffed against the original.
 function burstIDLikeBitchat(fileName: string): string | null {
   if (!fileName.startsWith("voice_")) return null;
   const afterPrefix = fileName.slice("voice_".length);

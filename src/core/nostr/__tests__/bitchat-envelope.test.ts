@@ -102,9 +102,8 @@ describe("the contact-card envelope", () => {
   const CARD = Uint8Array.from({ length: 138 }, (_, i) => i & 0xff);
 
   // It is still a bitchat1 envelope, so a bitchat client parses the packet and
-  // then drops it on the unknown payload type, which is the right outcome for
-  // a client with no concept of keeping someone from a geohash. What must NOT
-  // happen is it being mistaken for a message, which the exact type pins.
+  // then drops it on the unknown payload type. It must never be mistaken for a
+  // message, which the exact type pins.
   it("round-trips the card bytes untouched", () => {
     const wire = encodeBitchatCardEnvelope("aabbccdd00112233", null, CARD);
     const env = decodeBitchatEnvelope(wire)!;
@@ -112,9 +111,8 @@ describe("the contact-card envelope", () => {
     expect(Array.from(env.body!)).toEqual(Array.from(CARD));
   });
 
-  // Not a message: no id, no text. So it renders no bubble and earns no
-  // delivery or read receipt: a card is something you accept, not something
-  // that arrives in the conversation.
+  // No id and no text, so it renders no bubble and earns no delivery or read
+  // receipt.
   it("carries no message identity", () => {
     const env = decodeBitchatEnvelope(
       encodeBitchatCardEnvelope("aabbccdd00112233", null, CARD),
@@ -123,8 +121,7 @@ describe("the contact-card envelope", () => {
     expect(env.content).toBe("");
   });
 
-  // The other direction: every existing type must keep reading exactly as it
-  // did, with no stray body attached. A null recipient is the geohash DM form.
+  // Neither carries a stray body. A null recipient is the geohash DM form.
   it("leaves ordinary messages and receipts alone", () => {
     const msg = decodeBitchatEnvelope(
       encodeBitchatDmEnvelope("aabbccdd00112233", null, "m-1", "hello")!,

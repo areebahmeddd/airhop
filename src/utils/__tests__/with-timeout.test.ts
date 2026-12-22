@@ -1,7 +1,6 @@
-// A promise that never settles is the failure this exists for, and it is the
-// one no amount of try/catch catches. These cases pin the three properties the
-// launch path depends on: a healthy promise is untouched, a silent one yields
-// the fallback, and a genuinely broken one still reports as broken.
+// A promise that never settles is one no try/catch catches. These cases pin the
+// three properties the launch path depends on: a healthy promise is untouched,
+// a silent one yields the fallback, and a broken one still rejects.
 
 import { settleOr, withTimeout } from "../with-timeout";
 

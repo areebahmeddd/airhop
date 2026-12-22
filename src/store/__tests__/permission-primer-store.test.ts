@@ -1,8 +1,7 @@
 // The primer sits directly in front of BLE startup: startMeshWithPermissions
-// awaits it before requesting anything. That makes "never hangs" the property
-// that actually matters here: a promise left unresolved would hold the radios
-// down for the whole session, which is a worse bug than the confusing
-// permission prompt the primer exists to prevent.
+// awaits it before requesting anything. So the property that matters is "never
+// hangs": a promise left unresolved would hold the radios down for the whole
+// session.
 
 import {
   acknowledgePermissionPrimer,

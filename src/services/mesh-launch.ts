@@ -69,9 +69,8 @@ import {
 // launch-identity). Each is a backstop against a step that can hang
 // rather than fail, which the app cannot detect from the inside.
 
-// The primer is a sheet the user dismisses, so this is deliberately long enough
-// to read it twice. It guards against the sheet never appearing at all, and is
-// not a limit on how long someone may take.
+// Long enough to read the sheet twice: it guards against the sheet never
+// appearing, not against a slow reader.
 const PRIMER_TIMEOUT_MS = 120_000;
 
 // How long the permission conversation may hold the mesh start.
@@ -104,12 +103,11 @@ export async function startMeshWithPermissions(
   // CoreBluetooth's own prompt, carrying NSBluetoothAlwaysUsageDescription, is
   // the primer.
   //
-  // Both awaits below are time-boxed. The primer resolves on a sheet the user
-  // has to dismiss, and the permission dialog can be orphaned (see
-  // PERMISSION_PROMPT_TIMEOUT_MS). Either going quiet would leave the app with
-  // no mesh and a Mesh tab reading "starting..." for the rest of the session.
-  // Missing a deadline costs only how quickly the banner is right: the radio
-  // controller reads the real grant off the device on its first pass.
+  // The primer and the prompt are both time-boxed: either going quiet would
+  // leave the app with no mesh and a Mesh tab reading "starting..." for the
+  // rest of the session. Missing a deadline costs only how quickly the banner
+  // is right, since the radio controller reads the real grant off the device on
+  // its first pass.
   const settings = useSettingsStore.getState();
   if (
     !settings.permissionPrimerSeen &&
@@ -122,11 +120,9 @@ export async function startMeshWithPermissions(
     acknowledgePermissionPrimer();
   }
 
-  // `null` is "the OS never answered", which is different from every answer it
-  // could have given and must not be rendered as one. Nothing is published for
-  // it: the controller's own reading of the device is the better source, and
-  // guessing here would put a red banner over a permission the user may well
-  // have granted.
+  // `null` is "the OS never answered". Nothing is published for it: the
+  // controller reads the device itself, and guessing here could put a red
+  // banner over a permission the user has granted.
   const perm = await settleOr<BlePermissionResult | null>(
     ensureBlePermissions(),
     PERMISSION_PROMPT_TIMEOUT_MS,
@@ -140,11 +136,9 @@ export async function startMeshWithPermissions(
   // relay pool is built on the right socket: the capped one on iOS, routed
   // through Tor for a Tor user, so the clear net never leaks.
   //
-  // Guarded because it is the last thing standing between here and the mesh
-  // existing. As a bare call, a throw here stops initMeshService on the next line
-  // from running, and because this function is void-ed at both call sites the
-  // failure is silent: a fully rendered app whose getMeshService() returns null
-  // forever.
+  // Guarded because a throw here would stop initMeshService below from running,
+  // and most callers void this function, so it would fail silently: a fully
+  // rendered app whose getMeshService() returns null forever.
   try {
     primeTorRoutingOnStartup();
   } catch {
@@ -170,15 +164,10 @@ export async function startMeshWithPermissions(
 
 // Turn a permission answer into the one reason the mesh cannot run.
 export function applyBlePermissionResult(perm: BlePermissionResult): void {
-  // Record WHY the mesh cannot run, not merely that it cannot.
-  //
-  // A single "granted" boolean would collapse two situations that need
-  // different responses: denied but re-askable, and denied for good. Only the
-  // first is fixed by asking again, so rendering both as "Bluetooth permission
-  // needed" sends half of them nowhere. The controller re-reads the device on
-  // its first pass and corrects this either way; setting it here means the
-  // banner is right during the very first frames rather than after the first
-  // reconcile.
+  // Denied but re-askable and denied for good need different fixes: only the
+  // first is solved by asking again. The controller re-reads the device on its
+  // first pass and corrects this either way; setting it here makes the banner
+  // right from the first frames.
   const blocker = useMeshStateStore.getState().setBleBlocker;
   // Recorded separately, and BEFORE the mesh starts, so the controller's first
   // reconcile refines the platform's coarse "denied" into the permanent form
@@ -193,16 +182,14 @@ export function applyBlePermissionResult(perm: BlePermissionResult): void {
   }
   if (!perm.granted && perm.blockedForever) {
     // The OS will not prompt again, so the only way out is Settings. Same
-    // deep-linked dialog the camera and photo flows use, rather than a
-    // dead-end box reciting a path to tap through.
+    // deep-linked dialog the camera and photo flows use.
     showBlockedAlert({
       label: t("permission.bluetooth.label"),
       purpose: t("permission.bluetooth.purpose"),
     });
   }
-  // A denial that can still be re-asked gets no dialog. The Mesh banner already
-  // says what is wrong and carries the button that fixes it, and stacking a
-  // modal on top of that is two things to dismiss for one problem.
+  // A denial that can still be re-asked gets no dialog: the Mesh banner already
+  // says what is wrong and carries the button that fixes it.
 }
 
 // The mesh startMeshDependents last ran for. See below.
@@ -218,8 +205,8 @@ function mintSetKey(mints: Record<string, unknown>): string {
 // Everything that rides on a started mesh: notifications, the wallet, and the
 // permission prompts that are not the mesh's own.
 //
-// Separated from the mesh start so it is unmistakable that nothing here can
-// prevent the mesh existing. Every branch is fire-and-forget by design.
+// Every branch is fire-and-forget, so nothing here can prevent the mesh
+// existing.
 //
 // Once per mesh, whoever started it. A launch that finds a mesh already
 // running (a boot start, or an Activity recreated under the foreground
@@ -261,11 +248,9 @@ export function startMeshDependents(): void {
     const unlocked = await initWalletService();
     if (!unlocked || !isCurrentWipeGeneration(generation)) return;
 
-    // Settling leftovers is a background chore, not a prerequisite. It walks
-    // every pending deposit and reserved send, one mint round trip at a time,
-    // so on a bad network it can take minutes. Awaiting it here would hold the
-    // nutzap watcher behind it and quietly drop incoming payments for that
-    // whole window. Nothing below depends on its result.
+    // Not awaited: it walks every pending deposit and reserved send, one mint
+    // round trip at a time, so on a bad network it can take minutes, and the
+    // nutzap watcher waiting behind it would miss incoming payments meanwhile.
     void reconcile().catch(() => {
       // Offline, or the mint is down. Retried on the next launch.
     });
@@ -273,11 +258,10 @@ export function startMeshDependents(): void {
     // Register how to (re)attach the nutzap watcher, then attach it.
     //
     // Registered rather than only called, because the watcher captures a
-    // NostrClient and that instance dies with every transport rebuild, so without
-    // rebinding, toggling Tor or internet fallback ends NIP-61 for the rest of the
-    // session and silently stops redeeming incoming payments. The mesh service
-    // calls the rebinder after it builds a transport, so the subscription follows
-    // the client instead of outliving it.
+    // NostrClient, which dies with every transport rebuild: without rebinding,
+    // toggling Tor or internet fallback would silently stop redeeming incoming
+    // payments for the rest of the session. The mesh service calls the rebinder
+    // after it builds a transport.
     setNutzapRebinder(() => {
       const live = getMeshService()?.getNostrClient();
       const myPubkey = getMeshService()?.getNostrPubKeyHex();
@@ -364,14 +348,12 @@ export function startMeshDependents(): void {
 
 // Carry out the fix a Mesh banner offers.
 //
-// The banner names an intent; this turns it into the platform call. Keeping the
-// two apart means the store stays free of native imports and Linking, and the
-// copy for a blocker lives next to the logic that decides the blocker applies.
+// The banner names an intent and this turns it into the platform call, which
+// keeps the store free of native imports and Linking.
 //
-// Every branch ends by re-reading the device rather than assuming the fix
-// worked: the user may cancel the Bluetooth dialog, or wander out of Settings
-// without changing anything, and a banner that clears itself optimistically is
-// how you end up with a green UI over a dead radio.
+// A radio fix ends by re-reading the device rather than assuming it worked: the
+// user may cancel the Bluetooth dialog, or leave Settings without changing
+// anything, and a banner that cleared itself would hide a dead radio.
 //
 // Not the Tor screen: that is in-app navigation, handled where the tab state
 // lives.
@@ -410,19 +392,15 @@ export async function handleBannerAction(
       // Walk the ladder for this device and stop at the first screen that
       // opens: the OEM's own autostart list where one is known (Xiaomi's,
       // Oppo's, vivo's), then the standard battery-optimization list, which
-      // exists everywhere and is where the whitelist actually lives. There is
-      // no single Android surface for this, which is exactly why describing
-      // where to tap does not work: the path differs on every skin.
+      // exists everywhere and is where the whitelist actually lives.
       //
       // The two kinds dispatch differently and cannot be swapped: an ACTION
       // goes through sendIntent, which builds Intent(action) and pre-resolves
       // it, while a URL goes through openURL, which builds ACTION_VIEW on the
       // parsed URI. An action posted as an `intent:` URL resolves to nothing.
       //
-      // Acknowledged either way. The whitelist itself is not readable back, so
-      // "did it work" is unanswerable; taking the user to the right screen is
-      // the whole of what the app can do, and repeating the advice afterwards
-      // would be nagging someone who has already acted on it.
+      // Acknowledged either way: the app cannot tell whether the fix took, so
+      // repeating the advice would nag someone who has already acted on it.
       useSettingsStore.getState().markBackgroundLimitsAcknowledged();
       let opened = false;
       for (const target of getBatterySettingsTargets()) {
@@ -438,8 +416,8 @@ export async function handleBannerAction(
       }
       // Nothing on the ladder resolved: an OEM that has moved its screens and a
       // stripped build with no battery settings activity. The app's own
-      // settings page always exists and battery controls are reachable from it,
-      // so it is a landing place rather than a dead end.
+      // settings page always exists, and battery controls are reachable from
+      // it.
       if (!opened) await Linking.openSettings().catch(() => undefined);
       // Nothing about the radios changed, so there is nothing to re-read.
       return;

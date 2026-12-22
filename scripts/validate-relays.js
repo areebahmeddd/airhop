@@ -138,10 +138,9 @@ function validateRows(rows) {
       );
       return;
     }
-    // A dotted quad passes the hostname pattern, so it has to be refused by
-    // name. Loopback and private ranges are the ones that matter: a relay the
-    // app dials on every launch must not be able to point at the device itself
-    // or at something inside whoever's network compiled the directory.
+    // The reason is at IPV4. Loopback and private ranges matter most: a relay
+    // the app dials on every launch must not point at the device itself or into
+    // the user's own network.
     if (IPV4.test(host)) {
       reject(
         `${at}: relay host must be a domain name, not an IP ("${rawHost}")`,

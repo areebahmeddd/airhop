@@ -130,8 +130,6 @@ export interface Spec extends TurboModule {
 //   AirhopBLE.powerStateChanged { batteryPercent, charging }  Android
 //   AirhopBLE.meshStopRequested {}                    Android
 //
-// Several carry a constraint worth stating.
-//
 // linkConnected's maxFrame is the longest frame the link delivers whole, a raw
 // number TypeScript sizes fragments by. A central link takes long writes, so at
 // least 512; a peripheral link notifies, which cannot be a long write, so only

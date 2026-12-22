@@ -8,12 +8,10 @@
 //   1. A permission grant is visible to the app before the Bluetooth stack
 //      honors it. A call issued in that window throws SecurityException; with
 //      the error swallowed and nothing retrying, a fresh install would sit with
-//      both radios dead behind a UI claiming everything is fine, until the user
-//      force-quit and relaunched.
+//      both radios dead until the user relaunched.
 //   2. On iOS, reporting every CBManager state callback to JS as a radio change
-//      would schedule a restart, which constructs a new CBManager, which fires a
-//      state callback: fourteen central and fourteen peripheral managers in ten
-//      seconds on an idle phone.
+//      would schedule a restart, which constructs a new CBManager, which fires
+//      another state callback, without end.
 //   3. Going Invisible is not stopping the mesh. Tied to advertising, the
 //      Android foreground service would go down with it and silently end
 //      background operation for a mesh still meant to be scanning and relaying.
@@ -24,17 +22,13 @@
 //     FACTS (radio on? permission held?).
 //   - reconcile() computes the single reason we cannot run, publishes it, and
 //     issues only the native calls needed to close the gap.
-//   - It is idempotent. Calling it when nothing has changed does nothing, which
-//     is what makes it safe to call from an event handler, a resume, a timer,
-//     and a user tap without any of them needing to know about the others.
-//   - Native calls that cannot succeed REJECT with a reason rather than
-//     resolving into the void, and a rejection schedules a retry with backoff
-//     instead of being discarded.
+//   - It is idempotent, so an event handler, a resume, a timer and a user tap
+//     can each call it without knowing about the others.
+//   - Native calls that cannot succeed reject with a reason, and a rejection
+//     schedules a retry with backoff.
 //
-// The backoff is deliberately not a fixed sleep after permissions are granted.
-// A flat wait is both too long on a fast device and too short on a slow one;
-// retrying until the stack actually accepts the call is correct on every
-// device and instant on most.
+// The backoff stands in for a fixed sleep after permissions are granted, which
+// would be too long on a fast device and too short on a slow one.
 
 import AirhopBLE from "@bridge/NativeAirhopBLE";
 import { BLE_SERVICE_UUID } from "@core/mesh/wire/ble-service-uuid";
@@ -106,11 +100,10 @@ function blockerFor(
   if (facts.authorization === "denied") {
     return permissionBlocked ? "permission-blocked" : "permission-denied";
   }
-  // "unknown" means the platform has not reported yet, which means it has not
-  // reported the POWER state either. Checked before poweredOn for exactly that
-  // reason: reading the not-yet-initialized default as "the radio is off" would
-  // open every iOS cold launch with "Bluetooth off · mesh unavailable" on a
-  // perfectly healthy phone.
+  // "unknown" means the platform has not reported yet, the POWER state
+  // included, so it is checked before poweredOn: reading the default as "the
+  // radio is off" would open every iOS cold launch with "Bluetooth off · mesh
+  // unavailable" on a healthy phone.
   if (facts.authorization === "unknown") return "starting";
   if (!facts.poweredOn) return "adapter-off";
   return "none";
@@ -178,14 +171,12 @@ export class RadioController {
     void this.reconcile();
   }
 
-  // Record that the mesh is stopping, without touching the radios yet.
-  //
-  // Splitting this out is what lets a caller say goodbye on links that are
-  // still open. `stop()` reaches the native "stop scanning, stop advertising"
-  // call before it returns, so anything sent afterwards is handed to a
-  // transport already told to shut down. Suspending first takes the decision
-  // out of reach of any later event, then the caller applies the teardown when
-  // its farewells are on the wire.
+  // Record that the mesh is stopping, without touching the radios yet, so a
+  // caller can say goodbye on links that are still open. `stop()` reaches the
+  // native "stop scanning, stop advertising" call before it returns, so
+  // anything sent afterwards goes to a transport already told to shut down.
+  // Suspending first keeps any later event from restarting the radios; the
+  // caller stops them once its farewells are on the wire.
   //
   // Safe to leave suspended: nothing restarts the radios while `running` is
   // false, so the only cost of a delayed `stop()` is the radios staying up for
@@ -213,9 +204,8 @@ export class RadioController {
     void this.reconcile();
   }
 
-  // The radio changed under us, or the user came back to the app, or they tapped
-  // a banner. All three mean "the facts may have moved"; none of them need to
-  // know what the others are doing.
+  // The facts may have moved: the radio changed under us, the user came back to
+  // the app, or they tapped a banner.
   refresh(): void {
     this.attempt = 0;
     this.advertiseRefusals = 0;
@@ -224,9 +214,7 @@ export class RadioController {
     // An aggressive OEM battery manager can reap a foreground service without
     // telling anyone, and there is no callback for it. With "we started it"
     // cached, a reaped service would never come back for the rest of the
-    // session, and the mesh would silently stop surviving backgrounding. A resume
-    // is precisely the moment that belief is least trustworthy, so drop it and
-    // let the reconcile below re-assert.
+    // session, and the mesh would silently stop surviving backgrounding.
     this.backgroundServiceOn = null;
     void this.reconcile();
   }
@@ -376,8 +364,7 @@ export class RadioController {
       // half-up. Whether the background service stays is backgroundWanted's call.
       this.actual = { scanning: false, advertising: false };
       await this.setBackgroundService(this.backgroundWanted(blocker));
-      // Whatever the battery is doing, it is not why the mesh is down. Two
-      // explanations for one empty radar is one too many.
+      // Whatever the battery is doing, it is not why the mesh is down.
       useMeshStateStore.getState().setPowerSaving(false);
       // "unsupported" and the two permission refusals will not change without
       // the user acting, and each has a banner asking them to; polling would
@@ -568,14 +555,11 @@ export class RadioController {
     // A device with no BLE peripheral role never gets asked again.
     //
     // Some chipsets report a null bluetoothLeAdvertiser, and native answers
-    // UNSUPPORTED. That is not a transient refusal. Treated as one, the backoff
-    // capped at five seconds would send startAdvertising that often for as long
-    // as the mesh ran, on a question whose answer cannot change.
+    // UNSUPPORTED. Treated as transient, the backoff would call
+    // startAdvertising every 5 s for as long as the mesh ran.
     //
-    // Scanning and relaying are untouched, so the mesh still works from this
-    // phone's side. What it loses is being discovered, which is why the store is
-    // told: the Mesh tab says so once rather than leaving someone to wonder why
-    // they can see everyone and nobody answers.
+    // Scanning and relaying are untouched. What the phone loses is being
+    // discovered, so the store is told and the Mesh tab says so.
     const wantAdvertise = target.advertising && !this.advertisingUnsupported;
     if (force || wantAdvertise !== this.actual.advertising) {
       try {
@@ -588,8 +572,7 @@ export class RadioController {
       } catch (e) {
         if ((e as { code?: string } | undefined)?.code === "UNSUPPORTED") {
           this.latchAdvertisingUnsupported();
-          // Deliberately NOT a failure. Returning false here would schedule the
-          // retry this whole branch exists to stop.
+          // Deliberately NOT a failure, which would schedule a retry.
         } else {
           ok = false;
         }
@@ -599,9 +582,8 @@ export class RadioController {
     return ok;
   }
 
-  // Latched once native answers UNSUPPORTED to startAdvertising: this chipset
-  // has no peripheral role and never will. Never cleared, because nothing about
-  // a device changes that. See applyRadios.
+  // Latched when the chipset has no peripheral role, and never cleared. See
+  // applyRadios.
   private advertisingUnsupported = false;
 
   private latchAdvertisingUnsupported(): void {

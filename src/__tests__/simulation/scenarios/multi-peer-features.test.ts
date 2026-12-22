@@ -1,15 +1,9 @@
 // The features that only mean anything with more than two phones in the room.
 //
-// Store-and-forward, private groups and the bulletin board all have unit tests
-// for their wire formats and their stores. None of that says whether the
-// FEATURE works, because every one of them is defined by what a third device
-// does: a courier is a phone carrying somebody else's mail, a group is
-// meaningful only because a non-member is present and cannot read it. The
-// internet gateway and the mesh bridge have their own file,
-// gateway-bridge.test.ts.
-//
-// So most scenarios here put a bystander in the room and assert what they can
-// and cannot see.
+// Courier mail, private groups and the bulletin board are each defined by what
+// a third device does: a courier carries somebody else's mail, and a group
+// matters because a non-member is present and cannot read it. So most scenarios
+// here put a bystander in the room and assert what they can and cannot see.
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
@@ -128,10 +122,9 @@ test("F01 a private group is unreadable to the phone standing next to it", async
     30_000,
   );
 
-  // No prior conversation. Grouping people you have never messaged is the
-  // ordinary case (you pick them off the radar), and the invite has to survive
-  // the handshake it triggers.
-  // Dave is in the room and is NOT invited. That is the whole point.
+  // No prior conversation: people are picked off the radar, so the invite has
+  // to survive the handshake it triggers. Dave is in the room and is not
+  // invited.
   const groupID = alice.createGroup("south gate crew", [
     bob.peerID,
     carol.peerID,
@@ -725,6 +718,10 @@ test("F07d an admin's unchanged answer keeps the key-sync cooldown", async () =>
     askForGroupKey: (g: Held, observedEpoch: number, admin: string) => void;
   };
   const sends = jest.spyOn(mesh.router, "sendNoisePayload");
+  const answers = jest.spyOn(
+    (alice.mesh as unknown as typeof mesh).router,
+    "sendNoisePayload",
+  );
   const asks = (): number =>
     sends.mock.calls.filter(
       ([peer, type]) =>
@@ -736,10 +733,18 @@ test("F07d an admin's unchanged answer keeps the key-sync cooldown", async () =>
     await s.world.advance(3_000);
   }
   s.check("one request inside the cooldown", asks() === 1, `asks=${asks()}`);
+  s.check(
+    "alice answered it",
+    answers.mock.calls.some(
+      ([peer, type]) =>
+        peer === bob.peerID && type === NoisePayloadType.GROUP_KEY_UPDATE,
+    ),
+  );
   await s.world.advance(10_000);
   mesh.askForGroupKey(held, held.epoch + 1, aliceFingerprint);
   s.check("another once it has passed", asks() === 2, `asks=${asks()}`);
   sends.mockRestore();
+  answers.mockRestore();
 
   s.expectNone("process health", noCrashes(cast));
   s.assert(true);

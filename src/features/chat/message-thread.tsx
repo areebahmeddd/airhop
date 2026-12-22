@@ -364,9 +364,9 @@ const ATTACH_OPTIONS: {
   // front of everybody in range.
   dmOnly?: boolean;
   // Narrower again: needs a durable mesh identity, not a per-cell geohash
-  // pseudonym. A pin travels inside a Noise session, and a pseudonym has none,
-  // so offering it there is a control that can only ever fail. Ecash does not
-  // need this, since `payPerson` can reach a Nostr key by nutzap.
+  // pseudonym. A pin travels inside a Noise session, and a pseudonym has none.
+  // Ecash does not need this, since `payPerson` can reach a Nostr key by
+  // nutzap.
   meshOnly?: boolean;
   // Live video: the Bluetooth room or a mesh DM, never a location channel,
   // which has no radio under it.
@@ -422,8 +422,6 @@ const ATTACH_OPTIONS: {
     icon: "map-pin",
     labelKey: "chat.attach.location",
     descKey: "chat.attach.location_desc",
-    // Addressed to a person, never broadcast: a pin in a public channel puts
-    // your position in front of everybody in range.
     dmOnly: true,
     meshOnly: true,
   },
@@ -477,32 +475,30 @@ const LANDING_SETTLE_MS = 150;
 const SHEET_HANDOFF_MS = 250;
 
 // The attachment-review sheet darkens the screen further than the standard
-// scrim: the point of that sheet is to look at one photo, and the thread behind
-// it competing for attention defeats that.
+// scrim, so the thread behind it does not compete with the one photo.
 const COMPOSER_SCRIM = "rgba(0,0,0,0.85)";
 
 // A voice note is speech on a ~18 KiB/s radio, so it is recorded as speech:
-// mono, 16 kHz (the band a voice actually occupies), 16 kbps. A two-minute note
-// is then about 235 KiB, some 15 s of airtime in a room. The stock HIGH_QUALITY
-// preset is 44.1 kHz stereo at 128 kbps, eight times the bytes for nothing
-// anyone can hear on a phone speaker, which would put a one-minute note over
-// the 512 KiB wire cap and spend a minute of Bluetooth getting there. Still AAC
-// in an .m4a container, so bitchat and any ordinary player read it unchanged.
+// mono, 16 kHz (the band a voice occupies), 16 kbps. A two-minute note is then
+// about 235 KiB, some 15 s of airtime in a room. The stock HIGH_QUALITY preset
+// is 44.1 kHz stereo at 128 kbps, eight times the bytes for no audible gain on
+// a phone speaker, which would put a one-minute note over the 512 KiB wire cap.
+// Still AAC in an .m4a container, so bitchat and any ordinary player read it
+// unchanged.
 const VOICE_RECORDING = {
   ...RecordingPresets.HIGH_QUALITY,
   sampleRate: 16000,
   numberOfChannels: 1,
   bitRate: 16000,
-  // Puts a loudness reading on the recorder's status, which is what draws the
-  // meter for a plain voice note. The live path gets the same number from its
-  // own frames; this is the only way to get it for this one.
+  // Puts a loudness reading on the recorder's status, which draws the meter for
+  // a plain voice note. The live path gets the same number from its own frames.
   isMeteringEnabled: true,
 };
 
 // How often the voice-note meter reads the recorder. The live path reports
 // about fifteen times a second on its own clock; this is deliberately slower,
-// because every read is a call across the bridge and ten a second is already
-// past what the eye resolves in a twelve-bar meter.
+// because every read is a call across the bridge and ten a second is enough for
+// a twelve-bar meter.
 const VOICE_METER_POLL_MS = 100;
 
 // How long a video waits for a linked peer's proof before its budget is set.
@@ -522,8 +518,8 @@ function viewerReplayKey(rowID: string): string {
 }
 
 // The live-burst ceiling in seconds, for the HUD. Derived from the value the
-// capture layer actually enforces, so the badge cannot claim a burst is still
-// going out after the encoder has stopped feeding it.
+// capture layer enforces, so the badge cannot claim a burst is still going out
+// after the encoder has stopped feeding it.
 const BURST_MAX_SECS = Math.floor(MAX_BURST_MS / 1000);
 
 const VIDEO_NOTE_SIZE = 200;
@@ -546,11 +542,9 @@ function systemRowIcon(
 }
 
 // Drawn sizes for the compose row's three controls and the jump-to-latest pill.
-// All four sit below the 44pt floor on purpose, because the compose bar has to
-// stay slim and the pill has to stay out of the way of the messages under it;
-// each one carries hitSlopFor() to make the target up. Named so the size and the
-// slop cannot fall out of step, which is exactly how a 40pt button ends up with
-// a 36pt button's padding.
+// All four sit below the 44pt floor, because the compose bar has to stay slim
+// and the pill has to stay out of the way of the messages under it; each one
+// carries hitSlopFor() to make the target up.
 const COMPOSE_ATTACH_SIZE = 36;
 const COMPOSE_BUTTON_SIZE = 40;
 const JUMP_BUTTON_SIZE = 36;
@@ -565,13 +559,13 @@ const PAYMENT_CLAIM_HEIGHT = 28;
 // note. The copy says the number ("Back 5 seconds"), so change both together.
 const VOICE_SEEK_STEP_SECS = 5;
 
-// Fixed bar heights for the voice-note waveform. A constant, not a literal in
-// the render, so the playhead math below has one length to divide by.
+// Fixed bar heights for the voice-note waveform, shared with the playhead math
+// below.
 const VOICE_WAVE_BARS = [6, 12, 8, 16, 10, 14, 8, 6, 12, 10, 8, 14];
 
-// What to call the attachment inside a resend request. Its own map rather than
-// the transfer labels, which are capitalized for a progress card; this is a
-// word mid-sentence.
+// What to call the attachment inside a resend request. Separate from the
+// transfer labels, which are capitalized for a progress card; this is a word
+// mid-sentence.
 const RESEND_KIND_KEY: Record<ChatAttachment["type"], TranslationKey> = {
   image: "chat.media.kind_photo",
   video: "chat.media.kind_video",
@@ -615,8 +609,7 @@ function VideoAttachment({
   const Colors = useThemeColors();
   const present = useAttachmentPresent(uri);
   const player = useVideoPlayer(uri, (p) => {
-    // Don't autoplay: a thread can hold several videos and they would all
-    // start at once when the list renders.
+    // A thread can hold several videos, so none of them starts on its own.
     p.loop = false;
   });
   // The thread can also hand it the speaker, which is how a screen reader
@@ -891,8 +884,8 @@ function useAttachmentPresent(uri: string): boolean {
   return useMemo(() => attachmentPresent(uri), [uri]);
 }
 
-// The same question outside a render, for the actions that need an answer at
-// the moment they are taken rather than at the moment a bubble was drawn.
+// The same question outside a render, for actions that need the answer at the
+// moment they are taken.
 function attachmentPresent(uri: string): boolean {
   try {
     return new FileSystem.File(uri).exists;
@@ -902,8 +895,7 @@ function attachmentPresent(uri: string): boolean {
   }
 }
 
-// The one way the app says a file is no longer here. Shared by every kind, so a
-// lost photo, voice note, video and document all read the same.
+// The one way the app says a file is no longer here, shared by every kind.
 function AttachmentUnavailable({
   kind,
   onAskResend,
@@ -1064,9 +1056,8 @@ function CollapsedMediaPlaceholder({
 
 // A photo in a bubble, sized to its own shape.
 //
-// The dimensions are read off the file rather than carried in the attachment:
-// a photo that arrived from a peer has no metadata beyond its bytes, so this is
-// the one path that works for both what we sent and what we received.
+// The dimensions are read off the file rather than carried in the attachment: a
+// photo that arrived from a peer has no metadata beyond its bytes.
 function ImageAttachment({
   uri,
   onPress,
@@ -1080,9 +1071,8 @@ function ImageAttachment({
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
   const [aspect, setAspect] = useState<number | null>(null);
-  // The uri that failed to load, rather than a boolean. A new uri makes the
-  // stored one stale on its own, so nothing has to reset state in the effect
-  // body and trigger a second render on every image.
+  // The uri that failed to load, rather than a boolean: a new uri makes the
+  // stored one stale on its own, so the effect has no state to reset.
   const [failedUri, setFailedUri] = useState<string | null>(null);
   const gone = failedUri === uri;
 
@@ -1094,10 +1084,9 @@ function ImageAttachment({
         if (alive && h > 0) setAspect(w / h);
       },
       () => {
-        // Unreadable almost always means retention, the received-media quota
-        // or Clear removed it, so every thread eventually scrolls into this
-        // state. A blank frame would read as the app broken rather than the
-        // photo expired.
+        // Unreadable almost always means retention, the received-media quota or
+        // Clear removed it. A blank frame would read as the app broken rather
+        // than the photo expired.
         if (alive) setFailedUri(uri);
       },
     );
@@ -1193,10 +1182,9 @@ function VoiceNoteBubble({
     [],
   );
 
-  // How long the clip runs. The sender's own figure is authoritative when it is
-  // there, but a voice note from bitchat has none: bitchat's file packet has no
-  // duration field. The player knows the real answer once the file is loaded,
-  // which covers every source.
+  // How long the clip runs. The sender's own figure wins when it is there, but
+  // bitchat's file packet has no duration field, so the player's answer covers
+  // the rest once the file is loaded.
   const totalSecs =
     durationMs > 0
       ? Math.round(durationMs / 1000)
@@ -1213,11 +1201,11 @@ function VoiceNoteBubble({
     status.duration > 0 ? Math.min(1, status.currentTime / status.duration) : 0;
 
   // Tap anywhere on the bars to jump there. A tap, not a drag: these bubbles
-  // live inside a scrolling list, and a scrubber that swallows vertical
-  // movement would make the thread feel stuck. The row is held left to right,
-  // as the trimmer's strip is, because `locationX` is measured from the
-  // physical left on both platforms; the bars take no touches, or a tap landing
-  // on one would report its position inside that 3pt bar.
+  // live inside a scrolling list, and a scrubber that swallowed vertical
+  // movement would block the scroll. The row is held left to right, as the
+  // trimmer's strip is, because `locationX` is measured from the physical left
+  // on both platforms; the bars take no touches, or a tap landing on one would
+  // report its position inside that 3pt bar.
   const [waveWidth, setWaveWidth] = useState(0);
   function handleSeek(e: GestureResponderEvent): void {
     if (waveWidth <= 0 || status.duration <= 0) return;
@@ -1255,8 +1243,8 @@ function VoiceNoteBubble({
           color={Colors.textPrimary}
         />
       </Pressable>
-      {/* Decorative bars, not a real waveform: the file is never analyzed.
-          They carry position only. */}
+      {/* Decorative bars, not a real waveform: the file is never analyzed. They
+          show position only. */}
       <Pressable
         style={styles.attachVoiceWave}
         onPress={handleSeek}
@@ -1309,7 +1297,6 @@ export default function MessageThread({
   const messages = useChatStore((s) => s.messages);
   const addMessage = useChatStore((s) => s.addMessage);
   const addChannel = useChatStore((s) => s.addChannel);
-  // Subscribe to the stable peer map and derive the reachable list locally.
   const peers = usePeerStore((s) => s.peers);
   const [peerClock, setPeerClock] = useState(() => Date.now());
   useEffect(() => {
@@ -1344,8 +1331,8 @@ export default function MessageThread({
   // go with it.
   const mediaAllowed = canSendMedia(channel) && !dmWithRelay;
   // Non-null exactly when media is off here. The attach and mic buttons stay on
-  // screen but grayed, and say this when tapped: a control that vanishes leaves
-  // people wondering whether the app is broken or they are in the wrong place.
+  // screen but grayed, and say this when tapped, since a control that vanishes
+  // reads as a broken app.
   const mediaBlocked = dmWithRelay
     ? t("chat.thread.relay_no_media")
     : mediaBlockedReason(channel);
@@ -1387,14 +1374,13 @@ export default function MessageThread({
   useEffect(() => {
     if (inviteWithdrawn) onBack();
   }, [inviteWithdrawn, onBack]);
-  // A private channel is exactly one that holds an encryption key: the same test
-  // the info sheet makes as `isPrivate`, so the header and the sheet you reach
-  // by tapping it cannot disagree about the room. One predicate, two uses.
+  // A private channel is exactly one that holds an encryption key: the same
+  // test the info sheet makes as `isPrivate`, so the header and the sheet it
+  // opens cannot disagree about the room.
   //
   // It also decides who is worth inviting. The public mesh channel and the
-  // location channels are already on everyone's list, so a link to one hands
-  // over nothing they do not have; a teleported cell is keyed `geohash:<gh>`,
-  // which the invite format cannot carry at all.
+  // location channels are already on everyone's list, and a teleported cell is
+  // keyed `geohash:<gh>`, which the invite format cannot carry at all.
   const isPrivate = useChatStore((s) => s.channelKeys[channel] !== undefined);
   useEffect(() => {
     if (!isGeo) return;
@@ -1498,13 +1484,12 @@ export default function MessageThread({
   const nostrConnected = useMeshStateStore((s) => s.nostrConnected);
   // A location channel is a Nostr cell, so with no relay up it reaches only the
   // people in Bluetooth range. A teleported cell is a place nobody nearby is in
-  // and never goes out over Bluetooth, so it reaches nobody at all. Both are
-  // worth saying before the user types, not after a message goes quiet.
+  // and never goes out over Bluetooth, so it reaches nobody at all. The user is
+  // told before typing.
   //
-  // A DM with a location-channel pseudonym is the third case: that
-  // conversation has no Bluetooth half to fall back on (their per-cell key is
-  // the only address we hold), so with no relay it reaches nobody while the
-  // thread looks perfectly ordinary.
+  // A DM with a location-channel pseudonym is the third case: it has no
+  // Bluetooth half to fall back on (their per-cell key is the only address we
+  // hold), so with no relay it reaches nobody.
   const needsInternet = (isGeo || isNostrDmChannel(channel)) && !nostrConnected;
 
   // Without location a named location channel has no cell, so it runs over
@@ -1519,13 +1504,10 @@ export default function MessageThread({
   // then its place name and/or live count.
   const channelSubtitleParts: string[] = [];
   // Kind first, and only the encrypted kind is named. A private channel must
-  // never fall through to the "Public channel" default when nobody is nearby: it
-  // would claim the opposite of the truth while sitting next to its own invite
-  // button, and of everything on this line that is the one thing that must not
-  // mislead, since it is a claim about who can read the room. Public stays
-  // unmarked because it is the default the rest of the app already assumes, and
-  // leading with the kind means a narrow screen ellipsizes the live count
-  // rather than the label that carries the privacy.
+  // never fall through to the "Public channel" default when nobody is nearby,
+  // since that would misstate who can read the room. Public stays unmarked as
+  // the app-wide default, and leading with the kind means a narrow screen
+  // ellipsizes the live count rather than the label that carries the privacy.
   if (isPrivate) {
     channelSubtitleParts.push(T("chat.thread.private_channel"));
   }
@@ -1548,7 +1530,7 @@ export default function MessageThread({
   }
   // On the public mesh channel, show that it is bridged (and how many are
   // reachable across the bridge) so people in the thread know their messages
-  // are reaching beyond Bluetooth, not just the Mesh-tab banner.
+  // reach beyond Bluetooth.
   if (channel === BRIDGE_CHANNEL && bridgeActive) {
     channelSubtitleParts.push(
       bridgePeopleAcross > 0
@@ -1556,9 +1538,8 @@ export default function MessageThread({
         : t("chat.thread.bridged"),
     );
   }
-  // Nothing live to report: name the kind rather than guess. A location channel
-  // whose cell has not resolved yet is still a location channel, not the plain
-  // public room a single fallback would call it.
+  // Nothing live to report: name the kind. A location channel whose cell has
+  // not resolved yet is still a location channel, not a public room.
   const channelSubtitle =
     channelSubtitleParts.length > 0
       ? channelSubtitleParts.join("  ·  ")
@@ -1573,10 +1554,10 @@ export default function MessageThread({
     dmPeerID !== null && onlinePeers.some((p) => p.peerID === dmPeerID);
   // Whether this DM can still be delivered when the peer is not nearby: either
   // they are a Nostr-only correspondent, or we hold their durable Nostr pubkey
-  // (from a v2 QR card or a past mesh session), and a relay is live.
-  // Drives honest banner copy: an offline peer we can still reach over the
-  // internet must not be shown the same "we'll deliver when they're nearby"
-  // line as an unreachable one, nor the reverse.
+  // (from a v2 QR card or a past mesh session), and a relay is live. Picks the
+  // banner copy: a peer we can reach over the internet must not be shown the
+  // same "we'll deliver when they're nearby" line as an unreachable one, nor
+  // the reverse.
   const dmContactNostr = useContactsStore((s) =>
     dmPeerID !== null ? s.contacts[dmPeerID]?.nostrPubkeyHex : undefined,
   );
@@ -1592,9 +1573,9 @@ export default function MessageThread({
   // gift-wrap either, so nothing can carry a message until we are physically
   // near them or they hand us a card.
   //
-  // Worth its own line because the composer's ordinary "we'll deliver when a
-  // route appears" is, for this one case, a promise that waiting cannot keep:
-  // it queues hopefully for a week and then fails. See the notice below.
+  // It has its own notice because the composer's ordinary "we'll deliver when a
+  // route appears" is a promise that waiting cannot keep here: the message
+  // queues for a week and then fails.
   const dmContactNoise = useContactsStore((s) =>
     dmPeerID !== null ? s.contacts[dmPeerID]?.noisePubKeyHex : undefined,
   );
@@ -1621,18 +1602,15 @@ export default function MessageThread({
   //
   // We can still write to them (the per-cell key is derived from the cell, not
   // from where we are standing), but our inbox for that cell is no longer
-  // subscribed, so nothing they send comes back. A thread that half works, with
-  // nothing on screen to say which half, reads as the app being broken.
+  // subscribed, so nothing they send comes back, and the thread has to say so.
   //
-  // Both halves are store-derived, so this is plain render-time state rather
-  // than a poll: the cell a conversation belongs to is persisted beside the
-  // conversation, and the cells we are listening in are republished whenever
-  // the mesh re-resolves them.
+  // Both halves are store-derived, so this needs no poll: the cell a
+  // conversation belongs to is persisted beside the conversation, and the cells
+  // we are listening in are republished whenever the mesh re-resolves them.
   //
   // `liveGeoCells === null` means we cannot tell (no position fix, or the mesh
-  // is stopped) and must read exactly like "fine": telling someone a
-  // conversation has been left behind because a location fix has not landed
-  // would be the same kind of lie as saying nothing at all.
+  // is stopped) and must read exactly like "fine", so a late location fix never
+  // shows a conversation as left behind.
   const geoDmPubkey =
     dmPeerID !== null && isNostrId(dmPeerID)
       ? dmPeerID.slice(NOSTR_ID_PREFIX.length)
@@ -1706,8 +1684,8 @@ export default function MessageThread({
     if (mentionQuery === null) return [];
     // Matching, de-duplication and the self-check all run on the normalized
     // key. A group roster and a geohash participant list carry nicknames that
-    // never passed through the announce decoder, so they can still arrive in
-    // either Unicode encoding; comparing raw strings showed one person twice.
+    // never passed through the announce decoder, so they can arrive in either
+    // Unicode encoding, and comparing raw strings would show one person twice.
     const q = nicknameKey(mentionQuery);
     const self = nicknameKey(localNickname);
     const seen = new Set<string>();
@@ -1751,20 +1729,20 @@ export default function MessageThread({
   const liveTalkingRef = useRef(false);
   // Which press of the mic button we are on, and whether that press went live.
   // Refs rather than state because the gesture handlers are async and read
-  // these after awaits, where a render-old closure would lie to them.
+  // these after awaits, where a render's closure would be stale.
   const holdSeqRef = useRef(0);
   const liveHoldRef = useRef(false);
   // How a press ended, for the window where it ended before the microphone had
   // finished opening.
   //
-  // Nothing else knows. Opening the mic takes long enough for a whole hold to
-  // come and go inside it, and until it resolves the press that started it is
-  // the only thing holding the burst. The release handlers cannot close a
-  // burst that does not exist yet, and calling into the service mid-open would
-  // leave a live microphone behind whatever they did. So they record the verdict
-  // and the start applies it. Keyed by press, so a second press landing in the
-  // same window cannot inherit the first one's ending. It is never cleared:
-  // press numbers only ever go up, so a stale verdict matches nothing.
+  // Opening the mic takes long enough for a whole hold to come and go inside
+  // it, and until it resolves the press that started it is the only thing
+  // holding the burst. The release handlers cannot close a burst that does not
+  // exist yet, and calling into the service mid-open would leave a live
+  // microphone behind. So they record the verdict and the start applies it.
+  // Keyed by press, so a second press landing in the same window cannot inherit
+  // the first one's ending. It is never cleared: press numbers only ever go up,
+  // so a stale verdict matches nothing.
   const holdOutcomeRef = useRef<{ hold: number; canceled: boolean } | null>(
     null,
   );
@@ -1786,8 +1764,8 @@ export default function MessageThread({
     [waveLevels],
   );
   // Flatten it. The meter is shared by the sending bar and the receiving
-  // banner, and whichever appears next must not open showing the tail of the
-  // last thing that was said.
+  // banner, and whichever appears next must not open on the tail of the last
+  // one.
   const resetWave = useCallback((): void => {
     waveHistory.current.fill(0);
     waveLevels.value = [...waveHistory.current];
@@ -1804,19 +1782,18 @@ export default function MessageThread({
   //
   // Read from the gesture worklet, so both are shared values rather than the
   // refs the rest of the hold uses. Locking is offered only once the press has
-  // settled on the recording path: a live burst is a floor, and leaving one open
-  // with no finger on the button would broadcast the room a microphone nobody
-  // is holding.
+  // settled on the recording path: a live burst left open with no finger on the
+  // button would broadcast a microphone nobody is holding.
   const lockAvailableShared = useSharedValue(false);
   const lockedShared = useSharedValue(false);
   const [cancelArmed, setCancelArmed] = useState(false);
   // Whether the recording was started by tap ("Voice note" in the attach sheet,
   // or the accessibility toggle) rather than by holding the mic.
   //
-  // Decides what the recording bar offers. On a hold, a finger is on the mic and
-  // nothing in the bar is reachable: lifting to reach a button is the release,
-  // which sends. Started by tap there is no held finger, so the bar's own
-  // controls are the way out.
+  // Decides what the recording bar offers. On a hold, lifting the finger to
+  // reach a button is the release, which sends, so the bar's controls are
+  // unreachable. Started by tap there is no held finger, so they are the way
+  // out.
   const [handsFreeRecording, setHandsFreeRecording] = useState(false);
   const liveVoiceEnabled = useSettingsStore((s) => s.liveVoiceEnabled);
   // Whether a note recording is open right now, for the unmount cleanup. That
@@ -1828,24 +1805,25 @@ export default function MessageThread({
   });
   const [recordingSecs, setRecordingSecs] = useState(0);
   const recordingTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  // Seconds elapsed, counted beside the state rather than from it. The tick
-  // needs to compare against the ceiling in the same pass that increments, and
-  // a state updater is the wrong place to decide anything.
+  // Seconds elapsed, counted beside the state rather than from it: the tick
+  // compares against the ceiling in the same pass that increments, which a
+  // state updater must not do.
   const elapsedRef = useRef(0);
   // When the recorder opened, for the note's length. The tick above counts
   // whole seconds, which puts every note under one second at zero.
   const recordStartedAtRef = useRef(0);
   // The recording ceiling, which applies to both paths for different reasons.
-  // Derived from the elapsed count the HUD already shows rather than a second
-  // timer, so the two can never disagree.
+  // Derived from the elapsed count the HUD already shows, so the two can never
+  // disagree.
   //
   // Live: the capture layer already stops adding frames past MAX_BURST_MS, so
   // this is the UI catching up with a burst that has already ended, while the
   // button is still held.
-  // Nothing else stops it. At 16 kbps a recording would cross the
-  // 512 KiB voice cap at about 260 s, and `rejectIfTooLarge` deliberately
-  // skips voice, so an over-long note would be refused by the transport at
-  // send with the audio already gone.
+  //
+  // Recorded: nothing else stops it. At 16 kbps a recording would cross the 512
+  // KiB voice cap at about 260 s, and `rejectIfTooLarge` deliberately skips
+  // voice, so an over-long note would be refused by the transport at send with
+  // the audio already gone.
   const atRecordingLimit = recordingSecs >= BURST_MAX_SECS;
   const burstEnded = isTalkingLive && atRecordingLimit;
   // VoiceOver's half of the live voice rows, which TalkBack hears through
@@ -1874,7 +1852,7 @@ export default function MessageThread({
     atLimitRef.current = atRecordingLimit;
   });
   // Which voice note is playing, by message id. One at a time: starting a
-  // second pauses the first, since two clips over one speaker is noise.
+  // second pauses the first.
   const [playingMessageId, setPlayingMessageId] = useState<string | null>(null);
   // Lets go of the speaker only while `id` still holds it, since a release can
   // land after another player has claimed.
@@ -1991,8 +1969,7 @@ export default function MessageThread({
   const [pendingAttachment, setPendingAttachment] =
     useState<PendingAttachment | null>(null);
   // What the caption sheet draws. It slides out after the attachment is
-  // cleared, so it keeps the last one rather than collapsing to the document
-  // placeholder mid-slide.
+  // cleared, so it keeps the last one until then.
   const [sheetAttachment, setSheetAttachment] =
     useState<PendingAttachment | null>(null);
   if (pendingAttachment !== null && pendingAttachment !== sheetAttachment) {
@@ -2015,8 +1992,8 @@ export default function MessageThread({
   // confirms something the user just did and has to show wherever they did it,
   // over the full-screen photo viewer included.
   //
-  // The glyph travels with the line. The pill defaults to a tick, which would
-  // put "Not saved" and "Can't open file" under a checkmark.
+  // The glyph travels with the line, since the pill defaults to a tick, which
+  // would put "Not saved" under a checkmark.
   const [toast, setToast] = useState<{
     message: string;
     icon: FeatherIconName;
@@ -2042,8 +2019,7 @@ export default function MessageThread({
   const [nearbyOnly, setNearbyOnly] = useState(false);
   const [forwardSource, setForwardSource] = useState<ChatMessage | null>(null);
   // Selection mode: the ids picked for a bulk forward, entered from the
-  // long-press menu. Empty set means not selecting, so there is one source of
-  // truth rather than a flag that can disagree with the set.
+  // long-press menu. An empty set means not selecting.
   const [pickedIds, setPickedIds] = useState<Set<string>>(new Set());
   const [showBulkForward, setShowBulkForward] = useState(false);
   // Set right after scrolling to a message, cleared after a brief flash.
@@ -2170,19 +2146,18 @@ export default function MessageThread({
   // Stated, never scored: the messages are unconfirmed, not failed, and a peer
   // who returns weeks later really does receive them. It is also the only
   // visible trace of someone who wiped and came back as a new identity, which
-  // is unlinkable on purpose, so this says what is true of the transport and
-  // guesses nothing about the person. See utils/delivery-silence.
+  // is unlinkable on purpose, so this guesses nothing about the person. See
+  // utils/delivery-silence.
   //
   // Recomputed on the peer clock so it appears without needing the thread
-  // reopened; the value changes once a week at most, so the cost is a compare.
+  // reopened.
   const unconfirmedFrom = useMemo(
     () => (isDM ? unconfirmedSince(threadMsgs, peerClock) : null),
     [isDM, threadMsgs, peerClock],
   );
 
   // The live selection, narrowed to messages still in this thread, so a pick
-  // that expires or is deleted drops out of the selection bar. An empty set
-  // means not selecting, so there is no separate flag to disagree with it.
+  // that expires or is deleted drops out of the selection bar.
   const selectedIds = useMemo(
     () => new Set(msgs.filter((m) => pickedIds.has(m.id)).map((m) => m.id)),
     [msgs, pickedIds],
@@ -2200,9 +2175,8 @@ export default function MessageThread({
     return () => sub.remove();
   }, [selecting]);
   // One attachment anywhere in the selection blocks every room that refuses
-  // media. Blocking the whole target rather than dropping the odd message is
-  // the point: a partial forward is worse than none, because the recipient gets
-  // a conversation with a hole in it and nobody is told.
+  // media. The whole target is blocked because a partial forward would give the
+  // recipient a conversation with a hole in it and tell nobody.
   const selectedCarriesMedia = useMemo(
     () => msgs.some((m) => selectedIds.has(m.id) && m.attachment !== undefined),
     [msgs, selectedIds],
@@ -2231,9 +2205,8 @@ export default function MessageThread({
   //
   // Gated on the app being in the foreground. The thread stays mounted when you
   // switch away, so without this a message arriving while the phone is in your
-  // pocket would be reported as read. A read receipt is a claim about a human,
-  // not a process. Re-runs on return, so opening the app sends the receipts
-  // that were withheld.
+  // pocket would be reported as read. Re-runs on return, so opening the app
+  // sends the receipts that were withheld.
   const [appActive, setAppActive] = useState(
     () => AppState.currentState === "active",
   );
@@ -2274,10 +2247,9 @@ export default function MessageThread({
   const atBottomRef = useRef(true);
   // True until the reader takes hold of the list, by dragging it or by being
   // sent to a specific message. Until then we are still placing them at the
-  // newest message (or the first unread, below), and every layout measurement
-  // the list reports is another chance to do that: opening a thread is not one
-  // event, it is one per batch FlatList renders. Treating those as the reader's
-  // own position would scroll a reopened thread down two or three times over.
+  // newest message (or the first unread, below), once per batch FlatList
+  // renders. Treating those layout measurements as the reader's own position
+  // would scroll a reopened thread down two or three times over.
   const landingRef = useRef(true);
   // The oldest unread message in a DM or group opened with several waiting,
   // where the landing places the reader instead of the end. Read once, at
@@ -2291,13 +2263,11 @@ export default function MessageThread({
     unreadLandingRef.current = index === null ? null : msgs[index].id;
   }
   // Message count the list has already been scrolled for, seeded with what is
-  // on screen at mount so the first measurement counts as landing, not as new
-  // content. This is what separates "a message arrived" from "the list is still
-  // measuring itself".
+  // on screen at mount so the first measurement counts as landing. This is what
+  // separates "a message arrived" from "the list is still measuring itself".
   const msgCountRef = useRef(msgs.length);
   // How far the last scroll event put us from the end. The settle pass below
-  // reads it to tell an arrival from a near miss, so it is the evidence that
-  // the landing worked rather than an assumption that it did.
+  // reads it to tell an arrival from a near miss.
   const distanceFromBottomRef = useRef<number | null>(null);
   // Pending confirmation that the landing arrived, armed by each content-size
   // change and therefore only reached once the list holds still.
@@ -2305,12 +2275,12 @@ export default function MessageThread({
   // Set when the reader sends into the thread they are looking at, and consumed
   // by the content-size change their message causes. See followOwnMessage.
   const ownSendRef = useRef(false);
-  // The one piece of it the UI needs, so the jump-to-latest pill can appear.
+  // Whether the jump-to-latest pill shows.
   const [showJumpToLatest, setShowJumpToLatest] = useState(false);
   // The newest message when the reader last left the end, so the pill can say
   // how many have arrived while they were reading back. An ID, not a count: a
   // full thread trims one row for each that arrives, so its length stays put.
-  // Null while they are at the end, where nothing is waiting by definition.
+  // Null while they are at the end.
   const [awayAfterID, setAwayAfterID] = useState<string | null>(null);
 
   function handleListScroll(e: NativeSyntheticEvent<NativeScrollEvent>): void {
@@ -2320,12 +2290,12 @@ export default function MessageThread({
     distanceFromBottomRef.current = distanceFromBottom;
     // A tolerance rather than an exact match: momentum, a keyboard resize or a
     // half-pixel layout rounding all leave you a few points short of the true
-    // end, and none of them mean the reader has scrolled away.
+    // end.
     const atBottom = distanceFromBottom <= AT_BOTTOM_TOLERANCE;
     atBottomRef.current = atBottom;
     // While still landing, a scroll event is our own placement caught mid-way
-    // through the list settling, not the reader moving. Offering to jump to
-    // the latest message at that point flashes a pill they never earned.
+    // through the list settling, not the reader moving, so it must not flash
+    // the pill.
     if (landingRef.current) return;
     setShowJumpToLatest((shown) => (shown === !atBottom ? shown : !atBottom));
     // Mark where they left, once, and forget it the moment they are back. Only
@@ -2350,16 +2320,16 @@ export default function MessageThread({
 
   // Take the reader to their own message.
   //
-  // The one case that overrides "leave someone who scrolled up where they are",
-  // because they asked for it by sending: the message went to the end of the
-  // thread, and leaving them in history with it off screen reads as a send that
-  // did not work. Only for sends into the thread on screen; forwarding into
-  // another conversation must not move this one.
+  // The one case that overrides "leave someone who scrolled up where they are":
+  // they sent a message, which went to the end of the thread, and leaving it
+  // off screen reads as a send that did not work. Only for sends into the
+  // thread on screen; forwarding into another conversation must not move this
+  // one.
   function followOwnMessage(): void {
     ownSendRef.current = true;
-    // We are deliberately putting them at the end, so that is the truth from
-    // here. Without it, a photo settling its real height a moment later would
-    // read the stale "scrolled away" position and decline to follow it down.
+    // We are putting them at the end. Without this, a photo settling its real
+    // height a moment later would read the stale "scrolled away" position and
+    // decline to follow it down.
     atBottomRef.current = true;
     setShowJumpToLatest(false);
     setAwayAfterID(null);
@@ -2369,12 +2339,11 @@ export default function MessageThread({
   // list back to the reader.
   //
   // Re-armed by every content-size change, so it fires once, after the last
-  // batch, rather than part way down a thread still rendering itself. The landing
-  // has to end here: the jump-to-latest pill is suppressed for its whole duration,
-  // and a landing that ends only on a drag leaves a thread resting short of the
-  // end with nothing to escape with. From here the ordinary at-bottom rule takes
-  // over, which re-pins on layout shifts just the same, so nothing that relied on
-  // landing loses it.
+  // batch. The landing has to end here: the jump-to-latest pill is suppressed
+  // for its whole duration, and a landing that ends only on a drag leaves a
+  // thread resting short of the end with nothing to escape with. From here the
+  // ordinary at-bottom rule takes over, which re-pins on layout shifts just the
+  // same.
   function scheduleLandingSettle(): void {
     if (settleTimerRef.current) clearTimeout(settleTimerRef.current);
     settleTimerRef.current = setTimeout(() => {
@@ -2426,10 +2395,10 @@ export default function MessageThread({
 
   // Take the reader to the end and treat them as being there from now on.
   //
-  // Three callers, and they are the whole of the rule: the jump-to-latest pill
-  // (they asked), keying up (see handleTalkStart), and someone else taking the
-  // floor (see the PTT activity listener). Only refs and setters, so its
-  // identity is stable and the listener below subscribes once.
+  // Called when they ask (the jump-to-latest pill), when they key up (see
+  // handleTalkStart), and when someone else takes the floor (see the PTT
+  // activity listener). Only refs and setters, so its identity is stable and
+  // the listener below subscribes once.
   const jumpToLatest = useCallback((): void => {
     atBottomRef.current = true;
     setShowJumpToLatest(false);
@@ -2440,8 +2409,7 @@ export default function MessageThread({
   // Open a second bottom sheet once the first has finished sliding out. One
   // pending handoff at a time, and canceled when the thread goes away: two of
   // these racing would open the wrong sheet, or open one over a thread the user
-  // has already left. The action sheet's own close is what this is waiting on,
-  // so the delay tracks that animation.
+  // has already left.
   const handoffTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(
     () => () => {
@@ -2459,18 +2427,15 @@ export default function MessageThread({
 
   // Opening the keyboard shortens the list without changing its content, so no
   // content-size event fires and the newest messages end up hidden behind the
-  // compose bar. Follow the keyboard down to the latest message: you almost
-  // always start typing in reply to what you were just reading.
+  // compose bar. Follow the keyboard down to the latest message.
   //
   // Keyed on the keyboard alone. Adding the message count would re-run this for
   // every message that arrives while the keyboard is open, racing the animated
-  // scroll against the instant one onContentSizeChange already does for new
-  // content, and two scrollers fighting over the same list read as a stutter.
+  // scroll against the instant one onContentSizeChange already does, which
+  // stutters.
   //
-  // Only for a reader already at the bottom, which is the case this exists for:
-  // the list got shorter under them and took the newest messages with it. Someone
-  // reading further up tapped the composer on purpose and expects to keep looking
-  // at what they were looking at.
+  // Only for a reader already at the bottom: someone reading further up expects
+  // to keep looking at what they were looking at.
   useEffect(() => {
     if (keyboardInset <= 0 || !atBottomRef.current) return;
     const id = setTimeout(
@@ -2486,8 +2451,8 @@ export default function MessageThread({
     (id: string) => {
       const index = msgs.findIndex((m) => m.id === id);
       if (index === -1) return;
-      // Being sent to a message ends the landing: the reader is looking at a
-      // specific point in the thread now, so nothing may pull them off it.
+      // Being sent to a message ends the landing, so nothing may pull the
+      // reader off it.
       landingRef.current = false;
       scrollTargetRef.current = { id, retries: 3 };
       listRef.current?.scrollToIndex({
@@ -2529,12 +2494,10 @@ export default function MessageThread({
   // Claim an ecash token found inside a received message.
   //
   // This goes through the wallet service rather than writing proofs straight
-  // into the store, which is the difference between "the card said 500 sats so
-  // we added 500 sats" and actually checking. The service verifies the mint's
-  // DLEQ signature offline and refuses a forgery outright, swaps at the mint
-  // when there is internet (the only thing that proves the token has not
-  // already been spent elsewhere), and otherwise stores it as unconfirmed so
-  // the balance stays honest about what it does and does not know.
+  // into the store. The service verifies the mint's DLEQ signature offline and
+  // refuses a forgery outright, swaps at the mint when there is internet (the
+  // only thing that proves the token has not already been spent elsewhere), and
+  // otherwise stores it as unconfirmed.
   async function claimToken(embedded: ChatToken): Promise<void> {
     if (claimingToken !== null) return;
     setClaimingToken(embedded.raw);
@@ -2600,10 +2563,9 @@ export default function MessageThread({
   // channels are sealed to members and keep the 2000-character composer. The
   // budget is per-conversation, not global.
   //
-  // Enforced while typing rather than on send. A send-time refusal is the wrong
-  // shape for a hard protocol limit: the text is already written, and the only
-  // thing left to say is "delete some of that". This is what `maxLength` would
-  // do if it could count bytes.
+  // Enforced while typing rather than on send, when the text is already written
+  // and could only be refused. This is what `maxLength` would do if it could
+  // count bytes.
   //
   // A reply's quote rides in the same message, so it spends from the same
   // budget. In a DM it may take at most half, cutting its snippet first, so a
@@ -2631,8 +2593,7 @@ export default function MessageThread({
         ? publicCharsLeft(quotePrefix + draft)
         : null;
 
-  // Only near the end. An always-on counter turns a one-line reply into a
-  // metered exercise; this explains the stop before it happens, then leaves.
+  // Shown only near the end, to explain the stop before it happens.
   const DRAFT_COUNTER_FROM = 40;
   const showDraftCounter =
     draftLeft !== null && draftLeft <= DRAFT_COUNTER_FROM;
@@ -2675,10 +2636,10 @@ export default function MessageThread({
     );
   }
 
-  // Screenshot detection. Who gets told, and why, lives in `media-policy` beside
-  // the other per-channel capability rules; the short version is that a notice
-  // goes out only where it is encrypted to a bounded set, never onto a public
-  // room or a location cell that would publish it to relays.
+  // Screenshot detection. Who gets told, and why, lives in `media-policy`
+  // beside the other per-channel capability rules: a notice goes out only where
+  // it is encrypted to a bounded set, never onto a public room or a location
+  // cell that would publish it to relays.
   const tellsPeersOnScreenshot = notifiesOnScreenshot(channel, isPrivate);
   useEffect(() => {
     const subscription = ScreenCapture.addScreenshotListener(() => {
@@ -2705,8 +2666,8 @@ export default function MessageThread({
           service.sendChannelMessage(channel, text);
         }
       }
-      // Say which of the two happened. Claiming the room was told when it was
-      // not is the same class of mistake as the broadcast itself.
+      // Say which of the two happened: the row must not claim the room was told
+      // when it was not.
       const screenshotKey = told
         ? "chat.screenshot.you_took"
         : "chat.screenshot.you_took_private";
@@ -2722,8 +2683,7 @@ export default function MessageThread({
         isMine: true,
         isSystem: true,
       });
-      // A toast, not a dialog: the screenshot already happened and the row
-      // above records it, so there is nothing to answer. A dialog would also
+      // A toast, not a dialog: there is nothing to answer, and a dialog would
       // take the touch from a held mic or video note, which then sends, and
       // replace any confirmation already on screen.
       setToast({
@@ -2828,9 +2788,9 @@ export default function MessageThread({
     }
     if (emote.kind === "emote") {
       // An emote expands a short command into a whole sentence, so it is the
-      // one way text can pass the composer budget and still overrun it. Clamp
-      // again rather than refuse: the emote is decoration, and a trimmed trout
-      // beats a message that encodes to null and vanishes.
+      // one way text can pass the composer budget and still overrun it. Clamped
+      // again rather than refused: a trimmed emote beats a message that encodes
+      // to null and vanishes.
       text = clampDraft(emote.text);
     } else if (replyTarget !== null) {
       // An emote is matched by its exact shape on arrival, so only plain text
@@ -3005,7 +2965,7 @@ export default function MessageThread({
     // refuses media). Sending anyway would leave a bubble here that reaches
     // nobody, so refuse at the source. The composer disables its attach button
     // and the forward sheet grays the target, both with the reason; this is the
-    // backstop that keeps any future caller from reopening the hole.
+    // backstop for any other caller.
     if (
       !canSendMedia(targetChannel) &&
       !sendsMediaRemotely(targetChannel, type)
@@ -3040,10 +3000,9 @@ export default function MessageThread({
         sizeBytes: options?.sizeBytes,
       },
       forwarded: options?.forwarded,
-      // An attachment carries a status of its own, so a photo does not sit
-      // unmarked beside a text message with ticks. It starts as "sending"
-      // (reading the file and pacing it over the radio is not instant) and
-      // settles below once the transfer either leaves or finds no route.
+      // An attachment carries a status, as a text message does. It starts as
+      // "sending" (reading the file and pacing it over the radio takes time)
+      // and settles below once the transfer either leaves or finds no route.
       status: "sending",
     };
     // Same follow as a text send. A photo's height is unknown when its bubble
@@ -3092,14 +3051,12 @@ export default function MessageThread({
         );
       } catch (err) {
         // The bubble is already on screen, so mark it failed the way an
-        // unreachable send is: the thread should not show a message as sent
-        // when nothing left the device.
+        // unreachable send is.
         useChatStore
           .getState()
           .setMessageStatus(targetChannel, msg.id, "failed");
         // Only our own size messages are fit to show: anything else is a
-        // runtime error, and "Maximum call stack size exceeded" tells the
-        // sender nothing they can act on.
+        // runtime error the sender cannot act on.
         showAlert(
           t("chat.attach.not_sent"),
           err instanceof AttachmentTooLargeError
@@ -3266,16 +3223,15 @@ export default function MessageThread({
   }
 
   // Returns false when there was nothing to forward, so the caller can leave
-  // the reader where they are instead of walking them into a thread to look at
-  // a message that never arrived.
+  // the reader where they are instead of opening a thread the message never
+  // reached.
   function forwardMessage(source: ChatMessage, targetChannel: string): boolean {
     // The forward sheet grays every room for ecash; this is the backstop for
     // any other caller (see forward-rules.ts).
     if (!forwardAllowed(targetChannel, [source])) return false;
     // A place is addressed to one person, so it does not travel on. Forwarding
     // would send the summary text with no pin attached, and would leak a
-    // position the day this is extended to carry one. Passing on where a friend
-    // is standing should not be a long-press away.
+    // position if this were ever extended to carry one.
     if (source.locationPin) {
       showAlert(
         t("chat.location.no_forward"),
@@ -3298,12 +3254,9 @@ export default function MessageThread({
     const body = messageBody(source);
     if (source.attachment) {
       // Attachments live in a cache that retention, the received-media quota
-      // and Clear all empty. The bubble already says the file is gone; say the
-      // same thing here rather than starting a send whose only outcome is a
-      // red mark in a room the reader was not in a moment ago.
+      // and Clear all empty. Say the file is gone, as the bubble does, rather
+      // than start a send that can only fail in another room.
       if (!attachmentPresent(source.attachment.uri)) {
-        // The same sentence the bubble is already showing, so the answer to
-        // "why not" is one the reader has seen before.
         showAlert(t("chat.attach.not_sent"), t("chat.media.gone_note"));
         return false;
       }
@@ -3321,10 +3274,8 @@ export default function MessageThread({
         source.attachment.name,
         source.attachment.mimeType,
         source.attachment.durationMs,
-        // Carry the caption (it lives on the message text) so a forwarded photo
-        // keeps its caption, the way it arrived. The size comes along too, or
-        // the copy loses the "PDF · 412 KiB" line the original had for no reason
-        // the reader can see.
+        // Carry the caption (it lives on the message text) and the size, or the
+        // copy loses the "PDF · 412 KiB" line the original had.
         {
           targetChannel,
           forwarded: true,
@@ -3372,13 +3323,12 @@ export default function MessageThread({
     return true;
   }
 
-  // Bulk forward. Sent oldest-first so the target thread reads in the same order
-  // the reader saw them here, and one at a time through the same single-message
-  // path, so an attachment forwards exactly as it does on its own.
+  // Bulk forward. Sent oldest-first so the target thread reads in the same
+  // order as this one, and one at a time through the same single-message path,
+  // so an attachment forwards exactly as it does on its own.
   //
-  // True when any of them went, which is what decides whether the reader is
-  // taken to the target thread. A selection where every attachment has aged out
-  // of the cache moves nobody anywhere.
+  // True when any of them went, which decides whether the reader is taken to
+  // the target thread.
   function forwardSelected(targetChannel: string): boolean {
     const picked = msgs
       .filter((m) => selectedIds.has(m.id))
@@ -3388,12 +3338,11 @@ export default function MessageThread({
     if (!forwardAllowed(targetChannel, picked)) return false;
     let sent = false;
     for (const m of picked) sent = forwardMessage(m, targetChannel) || sent;
-    // Nothing went, so nothing has changed: the sheet stays open on the target
-    // list and the selection stays made, ready for a room that can take it.
+    // Nothing went: the sheet stays open on the target list and the selection
+    // stays made, ready for a room that can take it.
     if (!sent) return false;
-    // Only the picks: the sheet closes itself after its confirmation tick, and
-    // pulling it out from under that would drop the one bit of feedback the
-    // forward gives.
+    // Only the picks: the sheet closes itself after its confirmation tick,
+    // which is the only feedback the forward gives.
     setPickedIds(new Set());
     return true;
   }
@@ -3488,8 +3437,7 @@ export default function MessageThread({
   }
 
   // A DM has one other person in it, so the avatar opens the same card the
-  // header does. The per-message sender sheet would state that one identity in
-  // a second shape.
+  // header does.
   function handlePressDMSender(): void {
     setShowDMInfo(true);
   }
@@ -3525,9 +3473,9 @@ export default function MessageThread({
     // very leak the per-cell scheme exists to prevent), and "Keep this person"
     // never appears, because there is no cell for the card to travel over.
     if (isNostrId(peerID)) {
-      // `nickname` is the `nick#last4` this very message list rendered, so the
-      // conversation carries the name the channel showed rather than falling
-      // back to "anon#last4" the moment it leaves the channel.
+      // `nickname` is the `nick#last4` this message list rendered, so the
+      // conversation keeps the name the channel showed rather than falling back
+      // to "anon#last4".
       getMeshService()?.openGeoDm(
         channel,
         peerID.slice(NOSTR_ID_PREFIX.length),
@@ -3550,11 +3498,10 @@ export default function MessageThread({
   // `prepareImageForSend` and `prepareVideoForSend` fit them under the budget,
   // and a 6 MB camera shot is the ordinary case rather than an error.
   //
-  // Otherwise the file is accepted, a caption sheet opens, a bubble appears,
-  // and only then does reading the bytes throw, leaving a failed message for
-  // something that was never sendable. `fileSize` is absent on some
-  // platforms, in which case this waves it through and the read-time check in
-  // `sendBytes` still catches it.
+  // Without this, a caption sheet opens, a bubble appears, and only then does
+  // reading the bytes throw, leaving a failed message for something that was
+  // never sendable. `fileSize` is absent on some platforms, in which case this
+  // waves it through and the read-time check in `sendBytes` still catches it.
   function rejectIfTooLarge(
     type: ChatAttachment["type"],
     sizeBytes: number | undefined,
@@ -3684,8 +3631,8 @@ export default function MessageThread({
   // stores it but shows it as a "[file] name.ext" line it cannot open. Null
   // for anything else.
   //
-  // Channels and groups are skipped: they have many recipients of unknown kinds,
-  // so a warning there would fire almost always and mean almost nothing.
+  // Channels and groups are skipped: they have many recipients of unknown
+  // kinds, so a warning there would fire almost every time.
   function bitchatMediaCaution(
     type: ChatAttachment["type"],
   ): { title: string; body: string } | null {
@@ -3703,12 +3650,10 @@ export default function MessageThread({
   // Send the staged attachment with its optional caption, then clear the
   // composer.
   //
-  // A photo is resized first. A camera file is measured in megabytes and a sent
-  // photo is fitted to 256 KiB, so without this step the common case (open
-  // camera, take a picture, send it) could not work at all. The sheet closes
-  // straight away and the bubble appears when the resize lands. A photo the
-  // encoder cannot open is refused before any bubble, rather than sent with
-  // its metadata.
+  // A photo is resized first: a camera file is measured in megabytes and a sent
+  // photo is fitted to 256 KiB. The sheet closes straight away and the bubble
+  // appears when the resize lands. A photo the encoder cannot open is refused
+  // before any bubble, rather than sent with its metadata.
   function confirmPendingAttachment(): void {
     const p = pendingAttachment;
     if (p === null) return;
@@ -3732,8 +3677,7 @@ export default function MessageThread({
             caption,
           });
         };
-        // Nothing on this screen shows it, so say it before the send rather
-        // than leaving the user with a sent tick and a confused friend.
+        // Nothing on this screen shows it, so say it before the send.
         const caution = bitchatMediaCaution(p.type);
         if (caution !== null) {
           showAlert(caution.title, caution.body, [
@@ -3798,14 +3742,13 @@ export default function MessageThread({
       // That name is the only thing tying this file to the live bubble a
       // listener already has on screen. bitchat matches the two by burst ID and
       // swaps the finished audio into the existing row; a name it cannot parse
-      // matches nothing, and the same few seconds of speech arrive twice: once
-      // as the burst they heard, once as a note repeating it. bitchat takes the
-      // 16 characters after `voice_` and requires every one of them to be hex.
+      // matches nothing, and the same speech arrives twice: once as the burst
+      // they heard, once as a note repeating it. bitchat takes the 16
+      // characters after `voice_` and requires every one of them to be hex.
       //
       // The extension stays `.aac`, because that is what the bytes are: a live
       // burst finalizes as ADTS AAC, not an MP4 container. bitchat also wants
-      // `.m4a`, which this file cannot honestly claim, so there the note
-      // arrives beside the burst.
+      // `.m4a`, so there the note arrives beside the burst.
       const wireName = `voice_${burstIDHex}.aac`;
       // Written straight into the attachment cache, under the prefix a recorded
       // note is adopted into, so both are swept and cleared alike.
@@ -3841,27 +3784,24 @@ export default function MessageThread({
       setRecordingSecs(elapsedRef.current);
       if (elapsedRef.current < BURST_MAX_SECS) return;
 
-      // The ceiling, and it lands here so both paths reach it through one
-      // clock. Stopping the timer is what freezes the display, and the meter
-      // goes flat beside it: a bar still counting over audio nobody is
-      // recording is the app lying about what it is doing.
+      // The ceiling, enforced here so both paths reach it through one clock.
+      // The timer stops and the meter goes flat, so the bar does not count over
+      // audio nobody is recording.
       clearInterval(recordingTimerRef.current ?? undefined);
       recordingTimerRef.current = null;
       resetWave();
 
       // The ref, not the state: this fires from a timer that can be a render
-      // ahead of it, and being wrong here either sends a live burst as a note
-      // or leaves a note recording past its own size cap.
+      // ahead of it, and a stale read would either send a live burst as a note
+      // or leave a note recording past its own size cap.
       if (liveHoldRef.current) return;
 
-      // A note is ended rather than parked, because nothing else bounds the
-      // file: at 16 kbps it would go on to cross the 512 KiB voice limit at
-      // about 260 s, and `rejectIfTooLarge` skips voice, so the transport would
-      // refuse it at send with the audio already gone.
+      // A note is ended here because nothing else bounds the file (see
+      // atRecordingLimit).
       //
       // Sent rather than left under a Send button, which over a recorder that
       // has already stopped would read as though more could still be said. The
-      // toast is what stops the send looking spontaneous.
+      // toast says why it was sent.
       setToast({ message: t("chat.voice.limit_sent"), icon: "mic-off" });
       void stopRecording();
     }, 1000);
@@ -3884,9 +3824,8 @@ export default function MessageThread({
   // Live voice opens the mic through the native module, not expo-audio, so on
   // iOS the session sits in `.playAndRecord` and expo-audio does not know. Left
   // there, every later playback routes to the earpiece and reads as a broken
-  // play button, surfacing later on an unrelated message. That includes the
-  // unwatched exits: backgrounding mid-burst, leaving the thread mid-burst,
-  // and capture dying.
+  // play button. That includes the unwatched exits: backgrounding mid-burst,
+  // leaving the thread mid-burst, and capture dying.
   async function releaseAudioSession(): Promise<void> {
     await setAudioForPlayback().catch(() => {});
   }
@@ -3910,15 +3849,15 @@ export default function MessageThread({
     });
   }
 
-  // Hold the mic. One gesture, and the app picks the delivery that the mesh can
-  // actually manage right now:
+  // Hold the mic. One gesture, and the app picks the delivery the mesh can
+  // manage right now:
   //
   //   live burst   when the native audio module exists, somebody is in
   //                Bluetooth range to hear it, and live voice is switched on
   //   voice note   otherwise
   //
-  // The choice is made per press rather than once at startup, because the thing
-  // it depends on (is anyone in range) changes as people walk around.
+  // The choice is made per press, because whether anyone is in range changes as
+  // people walk around.
   //
   // Returns whether the microphone opened and is still this press's, the
   // contract `startRecording` keeps.
@@ -3926,8 +3865,8 @@ export default function MessageThread({
     silencePlayback();
     setHandsFreeRecording(false);
     // Opening the mic is not instant: a permission prompt can sit on screen for
-    // seconds, and the audio session itself takes a moment. A finger can be
-    // long gone by the time either finishes, so every press takes a number and
+    // seconds, and the audio session itself takes a moment. The finger can be
+    // gone by the time either finishes, so every press takes a number and
     // anything that resolves against an older one is discarded. Without this, a
     // quick tap would leave the microphone open and streaming with nothing held
     // down.
@@ -3946,10 +3885,9 @@ export default function MessageThread({
       return false;
     }
     if (!canGoLive) {
-      // A microphone that never opened leaves the button armed and red with
-      // nothing behind it until the finger lifts. The permission itself is
-      // already explained by ensurePermission; this is only the button telling
-      // the truth about what it is doing, which is nothing.
+      // A microphone that never opened must not leave the button armed and red
+      // until the finger lifts. ensurePermission has already explained the
+      // permission itself.
       const started = await startRecording(hold);
       if (!started) setIsPTTActive(false);
       return started;
@@ -3994,18 +3932,16 @@ export default function MessageThread({
     const live = outcome === true;
     if (hold !== holdSeqRef.current) {
       // The hold ended while the mic was opening. Close the burst the way the
-      // user closed it, rather than merely closing it: a swipe has to retract,
-      // or the far side keeps playing audio the talker took back, and a release
-      // has to deliver its note, or the words are heard live by everyone in
-      // range and exist nowhere afterwards. Same two endings the held path has;
-      // this is only the case where the finger got there first.
+      // user closed it: a swipe has to retract, or the far side keeps playing
+      // audio the talker took back, and a release has to deliver its note, or
+      // the words are heard live by everyone in range and exist nowhere
+      // afterwards.
       //
       // Unless a newer press is already holding this burst. `startVoiceBurst`
       // hands the press that arrives mid-open the burst that is already open
-      // rather than a second one, so there is exactly one microphone and one
-      // ending, and the ending belongs to whoever has the button now. Closing
-      // it here would take the burst out from under a finger that is still
-      // down.
+      // rather than a second one, so there is one microphone and one ending,
+      // which belongs to whoever has the button. Closing it here would take the
+      // burst out from under a finger that is still down.
       if (live && !liveHoldRef.current) {
         if (
           holdOutcomeRef.current?.hold === hold &&
@@ -4033,10 +3969,10 @@ export default function MessageThread({
     if (live) {
       liveHoldRef.current = true;
       setIsTalkingLive(true);
-      // Live is not composing: the words are leaving the phone as they are
-      // spoken, so the view goes to the end now rather than when the burst
-      // finalizes into a voice note. A recorded note is composing and follows
-      // the same rule as text, moving the view only on send.
+      // Live is not composing: the words leave the phone as they are spoken, so
+      // the view goes to the end now rather than when the burst finalizes into
+      // a voice note. A recorded note follows the same rule as text, moving the
+      // view only on send.
       jumpToLatest();
       startRecordingTimer();
       return true;
@@ -4049,9 +3985,8 @@ export default function MessageThread({
       setToast({ message: t("chat.perm.recording_stopped"), icon: "mic-off" });
       return false;
     }
-    // Live was offered and could not start. Fall back rather than dropping the
-    // press: the user held the button and expects to have said something.
-    // Except in a group, which takes no note.
+    // Live was offered and could not start. Fall back to a note rather than
+    // dropping the press, except in a group, which takes no note.
     if (isGroup) {
       await releaseAudioSession();
       setIsPTTActive(false);
@@ -4070,9 +4005,8 @@ export default function MessageThread({
     holdOutcomeRef.current = { hold: holdSeqRef.current, canceled: false };
     holdSeqRef.current += 1;
     setIsPTTActive(false);
-    // The ref, not the state: this handler can be a render behind, and being
-    // wrong here means either a stuck microphone or a voice note that never
-    // sends.
+    // The ref, not the state: this handler can be a render behind, and a stale
+    // read means either a stuck microphone or a voice note that never sends.
     if (!liveHoldRef.current) {
       await stopRecording();
       return;
@@ -4082,11 +4016,8 @@ export default function MessageThread({
     stopRecordingTimer();
     const finalized = await getMeshService()?.stopVoiceBurst();
     await releaseAudioSession();
-    // The same audio, now as an ordinary voice note. People in range heard it
-    // live; this is what reaches anyone who was not, and what stays in the
-    // thread afterwards. It rides the existing attachment path, so it is a
-    // normal message row with a normal bubble and needs no special handling on
-    // either end.
+    // The same audio, as an ordinary voice note, for anyone who was not in
+    // range and for the thread afterwards.
     //
     // Null for a hold too short to be a message: that decision belongs beside
     // the frame count that makes it, and the burst was retracted rather than
@@ -4108,9 +4039,9 @@ export default function MessageThread({
   // The bar states which case is running before the finger lifts.
   async function handleTalkCancel(): Promise<void> {
     // Same invalidation as handleTalkEnd, so a burst still opening its mic
-    // closes itself instead of running on unheld, and the same verdict, which
-    // here is what stops a swipe caught inside that window from being delivered
-    // as an ordinary release. See holdOutcomeRef.
+    // closes itself instead of running on unheld. The verdict stops a swipe
+    // caught inside that window from being delivered as an ordinary release.
+    // See holdOutcomeRef.
     holdOutcomeRef.current = { hold: holdSeqRef.current, canceled: true };
     holdSeqRef.current += 1;
     setIsPTTActive(false);
@@ -4160,8 +4091,7 @@ export default function MessageThread({
   }, []);
 
   // The hold became hands-free. The microphone is already open and stays open;
-  // all that changes is who is holding it, which is now the bar rather than a
-  // finger, so the X and Send appear exactly as they do for a tapped voice note.
+  // the X and Send appear exactly as they do for a tapped voice note.
   const lockTalk = useCallback((): void => {
     held();
     setCancelArmed(false);
@@ -4216,12 +4146,11 @@ export default function MessageThread({
       },
       onUpdate: (e) => {
         "worklet";
-        // Locked: the finger no longer steers anything. The bar's own X and
-        // Send are the way out from here.
+        // Locked: the finger no longer steers anything.
         if (lockedShared.value) return;
         // Lift to lock, but only on a hold that is recording a note and only
-        // while it is not already sliding toward cancel. Checking the slide
-        // is what keeps a diagonal drag from doing both.
+        // while it is not already sliding toward cancel, so a diagonal drag
+        // cannot do both.
         if (
           lockAvailableShared.value &&
           cancelSlide.value === 0 &&
@@ -4247,9 +4176,8 @@ export default function MessageThread({
       },
       onFinalize: () => {
         "worklet";
-        // A locked hold has already handed the recording to the bar, so
-        // lifting is not a release: ending it here is what would send a note
-        // the user has not finished.
+        // A locked hold has already handed the recording to the bar, so lifting
+        // is not a release and must not send the note.
         if (lockedShared.value) {
           lockedShared.value = false;
           return;
@@ -4426,8 +4354,8 @@ export default function MessageThread({
   }
 
   // The button follows the finger, so the slide reads as dragging the recording
-  // away rather than as missing the button. It also shrinks, which is the same
-  // progress again for a thumb covering the hint text.
+  // away. It also shrinks, which shows the same progress to a thumb covering
+  // the hint text.
   const micSlideStyle = useAnimatedStyle(() => ({
     transform: [
       { translateX: (isRTLLayout ? 1 : -1) * cancelSlide.value },
@@ -4436,8 +4364,7 @@ export default function MessageThread({
   }));
 
   // Whether to offer the lock. Mirrors the gesture's own condition, minus the
-  // travel: a note recording is running, nothing is sliding toward cancel, and
-  // the bar is not already hands-free.
+  // travel.
   const lockHintVisible =
     isRecording && !isTalkingLive && !handsFreeRecording && !cancelArmed;
 
@@ -4472,19 +4399,16 @@ export default function MessageThread({
           : names,
       );
       // Someone taking the floor moves the view, where an arriving message does
-      // not. Their audio is already playing out of this phone, so the
-      // interruption has happened either way; following it puts the voice note
-      // it finalizes into, and the mic to answer with, where they belong.
-      // Only on the transition into talking, not once per burst packet.
+      // not: their audio is already playing out of this phone. Only on the
+      // transition into talking, not once per burst packet.
       const talking = names.length > 0;
       if (talking && !liveTalkingRef.current) {
         jumpToLatest();
-        // A live voice and a voice note would play over each other, so the note
-        // pauses.
+        // A live voice and a voice note would play over each other.
         setPlayingMessageId(null);
       }
-      // Nobody is holding the floor any more, so the banner is about to go and
-      // its meter must not be left showing the last thing that was said.
+      // Nobody is holding the floor, so the banner is about to go and its meter
+      // must not keep the last thing that was said.
       if (!talking) resetWave();
       liveTalkingRef.current = talking;
     });
@@ -4496,12 +4420,11 @@ export default function MessageThread({
   // microphone is open the recording bar is up and the incoming banner is
   // hidden behind it, so the bars have to be the user's own voice.
   //
-  // The two directions really can overlap, and not only in the obvious way. A
-  // DM burst reaches you over any number of hops, but sending one needs a
-  // direct link to that peer, so a peer two hops away streams to you while your
-  // own hold falls back to a voice note, which is metered by the poll below,
-  // off a different clock. Both pushing into one history is a meter that
-  // matches neither voice.
+  // The two directions can overlap. A DM burst reaches you over any number of
+  // hops, but sending one needs a direct link to that peer, so a peer 2 hops
+  // away streams to you while your own hold falls back to a voice note, which
+  // is metered by the poll below, off a different clock. Both pushing into one
+  // history would match neither voice.
   useEffect(() => {
     const service = getMeshService();
     if (!service) return;
@@ -4519,12 +4442,12 @@ export default function MessageThread({
   }, [pushWaveLevel, isRecording]);
 
   // The same meter for an ordinary voice note, which is recorded by expo-audio
-  // rather than by the live pipeline and so has no frames to ride along on.
+  // and so has no live frames to read.
   //
   // Polled off the recorder rather than read from `recorderState`, whose every
   // sample is a re-render of the whole thread. Metering is in decibels; the
   // conversion turns that back into the same 0-to-1 amplitude the live path
-  // reports, so both feed one curve and the two bars look alike.
+  // reports, so both feed one curve.
   useEffect(() => {
     if (!isRecording || isTalkingLive || atRecordingLimit) return;
     const timer = setInterval(() => {
@@ -4598,12 +4521,11 @@ export default function MessageThread({
   // the user. Backgrounding the app or taking a call while still holding the
   // button lands here, and live voice is foreground-only by design.
   //
-  // Ended, not abandoned: the release path, exactly. Whatever was said has
-  // already been heard by everyone in range, so it is a message, and a message
-  // has to leave a record: the far side gets its END, the thread gets its
-  // voice note, and anyone who was out of range still receives it. Ending the
-  // burst without the note would leave listeners holding audio that exists
-  // nowhere else, including in the talker's own thread.
+  // Ended through the release path. Whatever was said has already been heard by
+  // everyone in range, so the far side gets its END, the thread gets its voice
+  // note, and anyone who was out of range still receives it. Without the note,
+  // listeners would hold audio that exists nowhere else, including in the
+  // talker's own thread.
   useEffect(() => {
     if (appActive) return;
     if (!liveHoldRef.current) return;
@@ -4611,14 +4533,13 @@ export default function MessageThread({
   }, [appActive]);
 
   // A voice note being recorded was heard by nobody, so leaving the app
-  // discards it: held, locked or hands-free alike. Sending half a thought the
-  // user never finished is worse than asking them to say it again, and the
-  // toast is waiting when they come back to explain the missing bar.
+  // discards it: held, locked or hands-free alike. The toast is waiting when
+  // the user comes back to explain the missing bar.
   //
-  // On "background" only, not the `appActive` flip above. iOS goes inactive
-  // for Control Center and the notification shade, and a glance at either
-  // must not cost a note the user is still recording. Nothing was sent live,
-  // so there is no far side for a late ending to strand.
+  // On "background" only, not the `appActive` flip above. iOS goes inactive for
+  // Control Center and the notification shade, and a glance at either must not
+  // cost a note the user is still recording. Nothing was sent live, so there is
+  // no far side for a late ending to strand.
   useEffect(() => {
     const sub = AppState.addEventListener("change", (next) => {
       if (next !== "background") return;
@@ -4630,13 +4551,13 @@ export default function MessageThread({
   }, []);
 
   // Leaving the thread mid-hold. The same ending as backgrounding, for the same
-  // reason: the words were already heard, so they get their END and their note.
+  // reason.
   //
-  // Through the ref, not a copy of the work. The cleanup is created once and
-  // would otherwise close over the first render's channel and nickname, and
-  // send the note into whichever conversation this screen opened on. Everything
-  // it needs (the store write, the transfer, the audio session) outlives the
-  // component, so the send completes after the screen is gone.
+  // Through the ref: the cleanup is created once and would otherwise close over
+  // the first render's channel and nickname, and send the note into whichever
+  // conversation this screen opened on. Everything it needs (the store write,
+  // the transfer, the audio session) outlives the component, so the send
+  // completes after the screen is gone.
   useEffect(
     () => () => {
       if (liveHoldRef.current) {
@@ -4644,14 +4565,11 @@ export default function MessageThread({
         return;
       }
       // A note recording nobody is holding: hands-free, or a hold that was
-      // locked. Discarded rather than sent, which is what the interruption
-      // rule above already says about audio nobody has heard, and unlike a
-      // live burst there is no far side waiting on a close.
+      // locked. Discarded, as when the app is backgrounded.
       //
       // Left running, it would outlive the screen: the microphone stays open
       // and the audio session stays in record mode, which routes every later
-      // playback to the earpiece. Also reachable through the attach sheet's
-      // Voice note; lift-to-lock makes it ordinary.
+      // playback to the earpiece.
       if (recordingRef.current) void talkRef.current.cancel();
     },
     [],
@@ -4662,10 +4580,10 @@ export default function MessageThread({
   // describing a bar that is not on screen.
   //
   // `hold` is the press this belongs to; everything after an await is checked
-  // against it. Opening the mic is not instant (a permission prompt can sit for
-  // seconds), so a quick tap released first would otherwise start recording
-  // unheld, leaving a bar only another full hold could dismiss. Same rule as
-  // the live path. Omitted by hands-free callers, which have no release to race.
+  // against it, as in handleTalkStart. A quick tap released first would
+  // otherwise start recording unheld, leaving a bar only another full hold
+  // could dismiss. Omitted by hands-free callers, which have no release to
+  // race.
   async function startRecording(hold?: number): Promise<boolean> {
     const stillHeld = (): boolean =>
       hold === undefined || hold === holdSeqRef.current;
@@ -4692,16 +4610,14 @@ export default function MessageThread({
       startRecordingTimer();
       // A recording is running, so the hold can be locked. Set here rather than
       // where the path was chosen: a denied permission or a failed prepare
-      // would otherwise leave the lift-to-lock gesture offered over a recorder
-      // that never opened, and locking it would raise a bar with nothing behind
-      // it. Also covers the live path falling back to a note.
+      // would otherwise offer the lift-to-lock gesture over a recorder that
+      // never opened. Also covers the live path falling back to a note.
       lockAvailableShared.value = true;
       return true;
     } catch {
       // Hand the session back before bailing out. Leaving allowsRecording on
-      // keeps iOS in play-and-record, which routes playback to the earpiece:
-      // one failed recording and every voice note afterwards sounds broken,
-      // with nothing on screen to explain why.
+      // keeps iOS in play-and-record, which routes every later playback to the
+      // earpiece.
       await releaseAudioSession();
       showAlert(T("chat.thread.error"), t("chat.perm.record_failed"));
       return false;
@@ -4726,13 +4642,12 @@ export default function MessageThread({
       // silently when the recorder was never started (AudioRecorder.swift
       // guards on its own state), while `uri` keeps pointing at the last note
       // this screen recorded, which adoptIntoAttachmentCache has already moved
-      // into the cache. So the branch would adopt a path with no file behind
-      // it and post a voice message that plays nothing (or, if that file is
-      // somehow still there, send the same note a second time).
+      // into the cache. The branch would post a voice message with no file
+      // behind it, or, if that file is somehow still there, send the same note
+      // a second time.
       //
-      // Read through getStatus() rather than `recorderState`, for the reason
-      // the meter poll gives: the hook's value can be a render behind, and
-      // this handler is the one place that must not be.
+      // Read through getStatus() rather than `recorderState`, which can be a
+      // render behind.
       if (!audioRecorder.getStatus().isRecording) return;
       await audioRecorder.stop();
       // A tap, not a message: the same floor a live burst is retracted under,
@@ -4747,9 +4662,8 @@ export default function MessageThread({
       const recorded = audioRecorder.uri;
       if (!recorded) {
         // The recorder produced nothing. Say so: the bar closes either way, and
-        // a hold-to-record that silently vanishes reads as the message having
-        // been sent. The start path already alerts on failure; this is the other
-        // half of the same feature.
+        // a recording that silently vanishes reads as the message having been
+        // sent.
         setToast({ message: t("chat.voice.not_recorded"), icon: "mic-off" });
         return;
       }
@@ -4774,11 +4688,10 @@ export default function MessageThread({
         );
       send();
     } catch {
-      // Same reasoning as the empty-recording branch above: never fail mute.
+      // As the empty-recording branch above.
       setToast({ message: t("chat.voice.not_recorded"), icon: "mic-off" });
     } finally {
-      // Always, even if stop() threw: an audio session left in record mode
-      // sends every later playback to the earpiece instead of the speaker.
+      // Always, even if stop() threw; see releaseAudioSession.
       await releaseAudioSession();
     }
   }
@@ -4973,13 +4886,11 @@ export default function MessageThread({
   // Get an attachment out of Airhop and onto the device.
   //
   // Received files live in the app's private cache: cleared with the cache,
-  // gone on uninstall, and invisible to every other app. Documents have the
-  // share sheet (below); this is the way out for a photo or video, the thing
-  // people most want to keep.
+  // gone on uninstall, and invisible to every other app.
   //
-  // Photos and videos go to the system gallery, which is where someone looks
-  // for them. Everything else has no gallery to go to, so it gets the share
-  // sheet, which can hand it to Files, a mail app, or anything else installed.
+  // Photos and videos go to the system gallery. Everything else has no gallery
+  // to go to, so it gets the share sheet, which can hand it to Files, a mail
+  // app, or anything else installed.
   //
   // `insideViewer`: the photo viewer is a Modal and every dialog is a
   // BottomSheet, which is another Modal at the app root. Two cannot present at
@@ -5012,10 +4923,9 @@ export default function MessageThread({
     try {
       // Asset.create, not saveToLibraryAsync.
       //
-      // saveToLibraryAsync is not merely deprecated in expo-media-library: the
-      // exported symbol is a stub that throws unconditionally. Inside the
-      // try/catch below that failure is invisible: the user grants photo
-      // permission and Save still reports "not saved".
+      // saveToLibraryAsync is a stub in expo-media-library that throws
+      // unconditionally, and the catch below would hide it: the user grants
+      // photo permission and Save still reports "not saved".
       await MediaLibrary.Asset.create(attachment.uri);
       setToast({
         message:
@@ -5025,8 +4935,7 @@ export default function MessageThread({
         icon: "check",
       });
     } catch {
-      // A toast reaches the user in both places; the adjacent share button is
-      // the way out either way.
+      // A toast shows both in the thread and inside the viewer.
       setToast({ message: t("chat.media.not_saved"), icon: "x-circle" });
     }
   }
@@ -5354,8 +5263,8 @@ export default function MessageThread({
           )}
         </Pressable>
 
-        {/* The count replaces the title while selecting: it is the one place
-            with room, and opening the info sheet would lose the picks. */}
+        {/* The count replaces the title while selecting, since opening the info
+            sheet would lose the picks. */}
         {selecting ? (
           <View style={styles.headerCenter}>
             <Text style={styles.channelTitle} numberOfLines={1}>
@@ -5380,7 +5289,6 @@ export default function MessageThread({
             })}
           >
             {isDM ? (
-              // DM: avatar + name, right after the back arrow.
               <View style={styles.headerDmId}>
                 {dmWithRelay ? (
                   <RelayGlyph
@@ -5518,9 +5426,9 @@ export default function MessageThread({
           ref={listRef}
           data={msgs}
           keyExtractor={(item) => item.id}
-          // Keep a long thread cheap to update: render fewer rows per batch and
-          // keep a smaller window mounted, so a keyboard toggle or a new message
-          // doesn't churn the whole list. The bubble itself is memoized.
+          // Keep a long thread cheap to update: fewer rows per batch and a
+          // smaller mounted window, so a keyboard toggle or a new message
+          // doesn't churn the whole list.
           initialNumToRender={20}
           maxToRenderPerBatch={12}
           windowSize={11}
@@ -5528,14 +5436,13 @@ export default function MessageThread({
           onViewableItemsChanged={onViewableItemsChanged}
           viewabilityConfig={viewabilityConfig}
           // Hold the reader's place when rows are removed above them. A full
-          // thread trims its oldest message for each new one, so in a busy
-          // room someone reading back has the ground move under them every
-          // time a message arrives. Pinning the first visible row is React
-          // Native's own answer for chat lists.
+          // thread trims its oldest message for each new one, so in a busy room
+          // the list would move under someone reading back every time a message
+          // arrives.
           //
           // `autoscrollToTopThreshold` is deliberately unset: that is the part
           // that scrolls on its own, and where the view goes is decided by
-          // resolveThreadScroll. This prop only stops content shifting.
+          // resolveThreadScroll.
           maintainVisibleContentPosition={{ minIndexForVisible: 1 }}
           renderItem={({ item, index }) => {
             // A 1:1 thread names the other person in its header, so a name on
@@ -5769,13 +5676,12 @@ export default function MessageThread({
           }}
           onScroll={handleListScroll}
           // The reader taking hold of the list ends the landing: from here on
-          // their position is theirs, and only being at the bottom brings the
-          // thread along with new messages.
+          // only being at the bottom brings the thread along with new messages.
           onScrollBeginDrag={() => {
             landingRef.current = false;
           }}
-          // 16ms would fire this every frame; 100 is plenty to know which end of
-          // the thread someone is reading, and costs a fraction as much.
+          // 16 ms would fire this every frame; 100 is enough to know which end
+          // of the thread someone is reading.
           scrollEventThrottle={100}
           onContentSizeChange={() => {
             // Suppressed while a search-result message is flashed: a stray
@@ -5784,13 +5690,11 @@ export default function MessageThread({
             if (highlightedMessageId || msgs.length === 0) return;
 
             // Did the thread gain a message, or is the list only measuring
-            // itself? That is the whole question here, and the rule that
-            // answers it lives in resolveThreadScroll.
+            // itself? The rule that answers it lives in resolveThreadScroll.
             const countChanged = msgs.length !== msgCountRef.current;
             msgCountRef.current = msgs.length;
-            // Consumed here, not left set: it describes this one measurement,
-            // and a send that has already been followed must not also claim the
-            // next image that finishes loading.
+            // Consumed here: a send that has already been followed must not
+            // also claim the next image that finishes loading.
             const ownMessage = ownSendRef.current;
             ownSendRef.current = false;
             if (ownMessage) unreadLandingRef.current = null;
@@ -5807,14 +5711,13 @@ export default function MessageThread({
             });
             if (scroll === "none") return;
             listRef.current?.scrollToEnd({ animated: scroll === "animated" });
-            // Keep the flag honest: content that grew between our scroll and
-            // the throttled scroll event it triggers would otherwise report the
-            // reader as having moved away from a bottom they never left.
+            // Content that grew between our scroll and the throttled scroll
+            // event it triggers would otherwise report the reader as having
+            // moved away from a bottom they never left.
             if (landingRef.current) {
               atBottomRef.current = true;
-              // This event is the only thing driving the landing, so the landing
-              // would otherwise end wherever the last one happened to leave it.
-              // Re-arm the check instead: it runs once the batches stop coming.
+              // This event is the only thing driving the landing, so re-arm the
+              // check, which runs once the batches stop coming.
               scheduleLandingSettle();
             }
           }}
@@ -5856,9 +5759,7 @@ export default function MessageThread({
                 {isDM
                   ? T("chat.thread.empty_desc")
                   : t("chat.thread.say_something", {
-                      // Never the raw store key: a group's key is
-                      // "group:<id>", which would read as "Say something
-                      // in group:7920...". Same label the header shows.
+                      // Never the raw store key: a group's is "group:<id>".
                       channel: isGroup ? displayName : channelLabel,
                     })}
               </Text>
@@ -5868,8 +5769,7 @@ export default function MessageThread({
           contentContainerStyle={styles.list}
         />
 
-        {/* The other half of not auto-scrolling. Badged with what has arrived
-            since, because that count is the reason to take the trip. */}
+        {/* Badged with what has arrived since the reader left the end. */}
         {showJumpToLatest && msgs.length > 0 && (
           <Pressable
             style={({ pressed }) => [
@@ -5912,8 +5812,8 @@ export default function MessageThread({
 
       {/* No route to this person, and waiting will not make one. Said before
           the first send, or the queue holds a message for a week and then calls
-          it failed. Outranks every other DM notice: those explain a slow route,
-          this one says there is none. */}
+          it failed. Outranks the other DM notices, which explain a slow
+          route. */}
       {dmKeyless && !showDraftCounter && !selecting && (
         <View style={styles.noticeBar}>
           <Feather name="alert-circle" size={12} color={Colors.textMuted} />
@@ -6335,9 +6235,9 @@ export default function MessageThread({
                 ? TP("chat.voice.live_speaking_count", liveTalkers.length)
                 : T("chat.voice.live_speaking", { name: liveTalker })}
             </Text>
-            {/* A still badge looks the same whether someone is speaking or the
-                link died mid-sentence; this meter is the difference. One voice
-                however many are named: only the floor holder is played. */}
+            {/* The meter tells someone speaking from a link that died
+                mid-sentence. One voice however many are named: only the floor
+                holder is played. */}
             <VoiceWave
               levels={waveLevels}
               maxHeight={WAVE_INCOMING_MAX_HEIGHT}
@@ -6412,14 +6312,13 @@ export default function MessageThread({
               // a runaway paste cannot build a packet nothing will carry.
               maxLength={2000}
               // Autocorrect, spellcheck and capitalization stay at the platform
-              // defaults. A switch here would promise more than it can deliver:
-              // the learned dictionary belongs to the OS, so turning it off only
-              // stops future learning in this one field.
+              // defaults: the learned dictionary belongs to the OS, so turning
+              // it off only stops future learning in this one field.
               //
               // Return starts a new line and the arrow sends, on a hardware
               // keyboard too. Sending on Return leaves no way to write a second
-              // paragraph, and blurring on submit drops the keyboard after every
-              // message, when the next one is usually on its way.
+              // paragraph, and blurring on submit drops the keyboard after
+              // every message.
               submitBehavior="newline"
               selectionColor={Colors.selection}
               // The placeholder is the only thing naming this field, and it vanishes
@@ -6441,8 +6340,8 @@ export default function MessageThread({
                 <Feather name="arrow-up" size={18} color={Colors.textInverse} />
               </Pressable>
             ) : !micAllowed ? (
-              // Voice is media, so it is off wherever attachments are, and it says
-              // so the same way rather than leaving a gap in the bar.
+              // Voice is media, so it is off wherever attachments are, and says
+              // so the same way.
               <Pressable
                 style={[styles.pttButton, styles.composeDisabled]}
                 onPress={explainMicBlocked}
@@ -6454,8 +6353,8 @@ export default function MessageThread({
                 <Feather name="mic" size={16} color={Colors.textMuted} />
               </Pressable>
             ) : (
-              // PTT button: hold to talk, slide back to cancel. The video note
-              // sits beside it while nothing is being said.
+              // Hold to talk, slide back to cancel. The video note sits beside
+              // it while nothing is being said.
               micAllowed && (
                 <>
                   {mediaAllowed &&
@@ -6468,12 +6367,11 @@ export default function MessageThread({
                     margin gives those points back to the layout. */}
                     <View
                       style={styles.pttTarget}
-                      // Inert while the bar owns the recording. A press here would
-                      // otherwise start a second recorder over the one already
-                      // running and, worse, send it on release: the gesture's
-                      // finalize has no way to tell a press that did nothing from a
-                      // release that meant something. The bar's Send and X are the
-                      // controls in this state, under a screen reader too.
+                      // Inert while the bar owns the recording. A press here
+                      // would otherwise start a second recorder over the one
+                      // already running and send it on release. The bar's Send
+                      // and X are the controls in this state, under a screen
+                      // reader too.
                       pointerEvents={
                         handsFreeRecording || videoNote.active ? "none" : "auto"
                       }
@@ -6491,10 +6389,9 @@ export default function MessageThread({
                             ? T("chat.voice.hold_live")
                             : T("chat.voice.hold_record")
                       }
-                      // A hold-and-slide cannot be performed with a screen reader
-                      // on, so this is a start/stop toggle there. No cancel: a
-                      // gesture that exists only as a distance has no accessible
-                      // form.
+                      // A hold-and-slide cannot be performed with a screen
+                      // reader on, so this is a start/stop toggle there, with
+                      // no cancel.
                       accessibilityHint={T("chat.voice.a11y_toggle")}
                       // The double tap arrives differently on each platform;
                       // see screen-reader-actions.ts.
@@ -6510,10 +6407,10 @@ export default function MessageThread({
                         style={[
                           styles.pttButton,
                           isPTTActive && styles.pttButtonActive,
-                          // Somebody else has the floor. The button still works: a
-                          // mesh has no floor arbiter, and refusing to send would
-                          // desync the moment the network partitions. It just says
-                          // so first.
+                          // Somebody else has the floor. The button still
+                          // works: a mesh has no floor arbiter, and refusing to
+                          // send would desync the moment the network
+                          // partitions.
                           liveTalker !== null &&
                             !isPTTActive &&
                             styles.pttButtonBusy,
@@ -6617,10 +6514,11 @@ export default function MessageThread({
                 <Feather name="lock" size={13} color={Colors.textMuted} />
               </View>
             )}
-            {/* A voice note can be canceled before anyone hears it; a live burst
-              already played on the other phone. The sender must tell at once. */}
-            {/* Past the ceiling nothing goes out, so the badge says it ended and
-              drops the red: letting go is all that is left. */}
+            {/* A voice note can be canceled before anyone hears it; a live
+                burst already played on the other phone, so the sender must know
+                which this is. */}
+            {/* Past the ceiling nothing goes out, so the badge says it ended
+                and drops the red. */}
             {isTalkingLive && (
               <LiveBadge ended={burstEnded} accessibilityLiveRegion="polite" />
             )}
@@ -6925,18 +6823,17 @@ export default function MessageThread({
         onClose={() => setActionSheet(null)}
         onForward={() => {
           // Let the action sheet's own close animation finish before the
-          // forward sheet slides up: opening both at once reads as a glitch
-          // rather than a handoff between two bottom sheets.
+          // forward sheet slides up.
           const target = actionSheet;
           if (target) scheduleSheetHandoff(() => setForwardSource(target));
         }}
         onCopy={() => {
           if (!actionSheet) return;
-          // What is on screen, not what is in the store: for a row Airhop wrote,
-          // `text` holds the rendering from the moment it was saved, so copying
-          // it hands over the previous language after a switch. Stripped because
-          // a clipboard is somewhere else's input. A message carrying an ecash
-          // token is a bearer secret like the wallet's.
+          // What is on screen, not what is in the store: for a row Airhop
+          // wrote, `text` holds the rendering from the moment it was saved, so
+          // copying it hands over the previous language after a switch.
+          // Stripped because it is pasted into other apps. A message carrying
+          // an ecash token is a bearer secret like the wallet's.
           const text = stripIsolates(messageBody(actionSheet));
           void (
             mayContainToken(text)
@@ -6946,8 +6843,7 @@ export default function MessageThread({
           acknowledged();
         }}
         onInfo={() => {
-          // Same close-then-open handoff as Forward, so the two sheets don't
-          // fight for the screen.
+          // Same close-then-open handoff as Forward.
           const target = actionSheet;
           if (target) scheduleSheetHandoff(() => setInfoMessageId(target.id));
         }}

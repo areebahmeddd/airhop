@@ -7,11 +7,9 @@
 // share one public chat. Mesh-only peers (no internet) reach the rendezvous
 // through a nearby bridge peer via toBridge/fromBridge carriers.
 //
-// Dedup stays simple: both the radio copy and the bridged copy key the timeline
-// row on the same content-derived stable ID, so duplicates collapse in either
-// arrival order without alias-removal bookkeeping. The radio copy still wins
-// the row: the chat store replaces a bridged row when the signed radio copy
-// arrives, since the hint the bridged row is keyed on is unsigned.
+// The bridged copy's timeline row is keyed by its signed event and names the
+// radio copy's row in an unsigned hint. The signed radio copy wins: a later
+// bridged copy is dropped, and an earlier one is replaced by the chat store.
 //
 // Two halves, with different consent:
 //   - Receiving fromBridge carriers over the radio is passive and leaks
@@ -292,9 +290,8 @@ export class BridgeService {
     if (!this.networkAllowed()) return;
     const cell = await this.resolveCell();
     // Re-check after the await: resolveCell() can take seconds on a cold GPS
-    // fix, and the user (or a Tor rebuild) may have disabled the bridge in that
-    // window. Without this, teardown would run and then this stale call would
-    // re-open a relay subscription while disabled, leaking it for the session.
+    // fix, and the user (or a Tor rebuild) may have disabled the bridge
+    // meanwhile. Reopening the subscription then would leak it for the session.
     if (!this.networkAllowed()) return;
     if (cell !== this.activeCell) {
       this.resubscribe(cell);
@@ -402,13 +399,11 @@ export class BridgeService {
   private resubscribe(cell: string | null): void {
     this.subscription?.close();
     this.subscription = null;
-    // Everyone counted "across" was across the OLD cell. Carrying them into the
-    // new one would inflate the banner with people the user has just walked
-    // away from, for as long as their ten-minute presence TTL has left to run.
+    // Everyone counted "across" was across the OLD cell, and would inflate the
+    // banner until their presence TTL ran out.
     this.participants.clear();
-    // And let the first heartbeat into the new cell go out immediately rather
-    // than waiting out the rate limit from the previous one, which leaves the
-    // device in a cell nobody there can see it in for up to half a minute.
+    // Let the first heartbeat into the new cell go out at once rather than wait
+    // out the rate limit from the previous one.
     this.lastPresenceAtMs = 0;
     // Downlinks held for the old ring are no longer this island's business.
     this.pendingDownlinks = [];
@@ -950,23 +945,19 @@ export class BridgeService {
     return this.uplinkDeposits.tryAcquire(depositor, Date.now());
   }
 
-  // Relay connectivity moved under us. Re-publish the status, because `active`
-  // depends on it and nothing else recomputes on that edge.
-  //
-  // Refresh, teardown and an inbound participant event also emit it, but all
-  // three need working relays, so without this the banner would claim to be
-  // bridging islands for as long as an outage lasts, bounded only by the
-  // four-minute presence tick.
+  // Relay connectivity moved under us. `active` depends on it, and the other
+  // paths that emit the status need working relays, so without this the banner
+  // would claim to be bridging islands into an outage, until the next presence
+  // tick.
   onRelayConnectivityChanged(): void {
     this.emitStatus();
   }
 
   private emitStatus(): void {
     this.hooks.onStatus({
-      // The same predicate the advertised capability uses, relays included,
-      // so a phone with the toggle on and every relay down never tells its
-      // owner it is bridging islands. A status indicator that over-claims is
-      // the failure the banner layer exists to prevent.
+      // The same predicate the advertised capability uses, relays included, so
+      // a phone with the toggle on and every relay down never tells its owner
+      // it is bridging islands.
       active: this.advertisedBridgeGeohash() !== undefined,
       cell: this.activeCell ?? undefined,
       peopleAcross: this.peopleAcross(),

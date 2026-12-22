@@ -16,7 +16,7 @@ const CONTENT_REFILL_PER_SEC = 0.5;
 const MAX_BUCKETS = 2000;
 const BUCKET_IDLE_MS = 10 * 60 * 1000;
 
-// Content key prefix.
+// Code points of normalized text a content key keeps.
 const CONTENT_KEY_CHARS = 256;
 
 interface Bucket {
@@ -24,10 +24,9 @@ interface Bucket {
   lastRefillMs: number;
 }
 
-// Normalized text, unhashed. A quoted reply is keyed by its
-// parts, so replies to one message do not share a bucket just because a long
-// quote header filled the prefix. None for a reaction, which only its sender's
-// bucket limits.
+// Normalized text, unhashed. A quoted reply is keyed by its parts, so replies
+// to one message do not share a bucket just because a long quote header filled
+// the prefix. Null for a reaction, which only its sender's bucket limits.
 export function publicContentKey(text: string): string | null {
   if (parseReaction(text) !== null) return null;
   return replyAwareContentKey(text, normalizeContent);

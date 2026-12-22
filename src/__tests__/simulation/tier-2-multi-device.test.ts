@@ -1,8 +1,6 @@
-// Tier B: more than two people, more than one transport, nothing simple.
-//
-// Tier A proves the app works. This tier proves it works when the room is
-// bigger than the radio, when somebody walks out mid-sentence, and when two
-// transports both have a claim on the same message.
+// Tier B: more than two people and more than one transport. The room is bigger
+// than the radio, people walk out mid-sentence, and two transports both have a
+// claim on the same message.
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
@@ -121,12 +119,10 @@ test("B01 a message crosses a chain of phones that cannot hear each other", asyn
   //
   // A public message is only displayed by a node that already holds the
   // author's signing key, which arrives in the author's ANNOUNCE and has to be
-  // relayed hop by hop down the line. Speaking the instant the LINKS are up
-  // races that: the far nodes relay the message correctly but cannot yet
-  // authenticate it, so they forward without displaying, and nothing re-sends
-  // it. That is the signature rule working as designed, but it makes "did it
-  // arrive" a question about announce timing rather than about routing, which
-  // is what this scenario is for.
+  // relayed hop by hop. Speaking the instant the links are up races that: the
+  // far nodes relay the message but cannot yet authenticate it, so they forward
+  // without displaying, and this scenario would measure announce timing rather
+  // than routing.
   const chainKnowsSender = await waitForCoarse(
     s.world,
     () => devices.slice(1).every((d) => d.peers().includes(devices[0].peerID)),
@@ -155,14 +151,10 @@ test("B01 a message crosses a chain of phones that cannot hear each other", asyn
     devices.map((d) => `${d.id}=${d.texts(channel).length}`).join(" "),
   );
 
-  // Give the chain time to converge before judging it.
-  //
-  // A node several hops out can still receive a public message BEFORE the
-  // author's ANNOUNCE, and what closes that gap is gossip sync re-serving the
-  // message once the key is known, on its own cadence. Asserting convergence the
-  // instant the far end lights up would be asserting that no node is ever one
-  // hop behind on identity, which is untrue of any flood network, and would make
-  // this scenario flaky rather than wrong.
+  // Give the chain time to converge before judging it. A node several hops out
+  // can still receive a public message before the author's ANNOUNCE, and gossip
+  // sync closes that gap by re-serving the message on its own cadence once the
+  // key is known.
   await waitForCoarse(
     s.world,
     () => convergence(devices, channel).length === 0,
@@ -210,8 +202,8 @@ test("B02 a lossy, jittery, duplicating radio still converges", async () => {
   devices[0].send(channel, "lossy hello");
   devices[3].send(channel, "lossy reply");
 
-  // A flood on a 20%-loss radio can miss a phone, and gossip sync is what
-  // makes up for it, one round every 15s. Two rounds and more, so a phone the
+  // A flood on a 20%-loss radio can miss a phone, and gossip sync makes up for
+  // it, one round every 15 s. This is more than two rounds, so a phone the
   // flood missed has been asked at least twice.
   await advanceFor(s.world, 35_000);
   await waitForCoarse(
@@ -279,8 +271,7 @@ test("B03 corrupted packets are rejected and nothing crashes", async () => {
   );
   s.expectNone("no forged senders", noForgedSenders(devices));
   s.expectNone("exactly once", exactlyOnce(devices));
-  // A corrupted packet must never surface as content. Every rendered message
-  // has to be one that was actually sent.
+  // A corrupted packet must never surface as content.
   const legitimate = new Set<string>();
   for (let i = 0; i < 12; i++) legitimate.add(`message ${i}`);
   const bogus: string[] = [];
@@ -396,10 +387,10 @@ test("B05 a backgrounded iPhone disappears from Android but keeps its link", asy
     `links=[${radio.linkedPairs().join(", ")}]`,
   );
 
-  // Now drop the link and ask the question that actually matters: which side
-  // can still DISCOVER the other. Asserting on link existence would be wrong:
-  // iOS keeps its central role in the background, so the iPhone dials out and
-  // a link reappears regardless of what Android can see.
+  // Drop the link and check which side can still discover the other. Asserting
+  // on link existence would be wrong: iOS keeps its central role in the
+  // background, so the iPhone dials out and a link reappears whatever Android
+  // can see.
   radio.setIsolated("iphone", true);
   await waitFor(s.world, () => !radio.isLinked("droid", "iphone"), 10_000);
   radio.setIsolated("iphone", false);
@@ -463,7 +454,6 @@ test("B06 twenty-five phones in one room converge on one channel", async () => {
 
   const channel = "#bluetooth";
   for (const d of devices) d.joinChannel(channel);
-  // Five people talk at once, as they do.
   for (const i of [0, 5, 11, 17, 23]) {
     devices[i].send(channel, `shout from ${devices[i].id}`);
   }
@@ -486,9 +476,9 @@ test("B06 twenty-five phones in one room converge on one channel", async () => {
     received.every((n, i) => n === (shouters.has(i) ? 4 : 5)),
     `inbound per phone: ${received.join(",")}`,
   );
-  // A crowd is capped at six central links per phone, so the room cannot be a
-  // full graph, and the proof that it was a mesh is a shout that reached
-  // someone its author held no link to. That copy had to be relayed.
+  // A crowd is capped at 6 central links per phone, so the room cannot be a
+  // full graph. A shout that reached someone its author held no link to had to
+  // be relayed.
   const byPeer = new Map(devices.map((d) => [d.peerID, d]));
   const relayed = devices.flatMap((d) =>
     d
@@ -518,7 +508,6 @@ test("B07 a crowd forming does not drown itself in control traffic", async () =>
   const { radio, devices } = phones(s, 12, "android", 2);
   for (const d of devices) d.launch();
 
-  // Let the room form completely.
   await advanceFor(s.world, 3000);
 
   const announce = radio.countOfType(0x01);
@@ -526,17 +515,14 @@ test("B07 a crowd forming does not drown itself in control traffic", async () =>
   const total = radio.packetsDelivered;
 
   // A link-up must not mint a freshly timestamped ANNOUNCE and PREKEY_BUNDLE
-  // and broadcast the bundle to EVERY link rather than the new one. A fresh
-  // timestamp means a fresh packet ID, which no relay anywhere in the mesh can
-  // deduplicate, so each such packet flood-fills the whole room at TTL 7:
-  // twelve phones forming a room would put thousands of prekey bundles and
-  // announces on the air inside half a second.
+  // and broadcast the bundle to every link rather than the new one. A fresh
+  // timestamp means a fresh packet ID, which no relay can deduplicate, so each
+  // such packet floods the whole room at TTL 7: twelve phones forming a room
+  // would put thousands of them on the air inside half a second.
   //
-  // The numbers below are ceilings at about twice what this seed carries
-  // (2,061 packets: 1,018 announces, 1,043 prekey bundles), not targets. They
-  // are here to fail loudly if control traffic goes quadratic, and tight
-  // enough that doubling it does too. Re-measure if the seed or the room
-  // changes.
+  // The numbers below are ceilings at about twice what this seed carries (2,061
+  // packets: 1,018 announces, 1,043 prekey bundles), tight enough to fail if
+  // control traffic doubles. Re-measure if the seed or the room changes.
   s.check(
     "the room settled rather than growing without bound",
     total < 4_500,
@@ -621,11 +607,10 @@ test("B08 a message sent to a peer that just rebooted still arrives, once", asyn
 
 test("B08b a rehandshake with a peer whose last announce is past the TTL ends on one ratchet", async () => {
   // The ratchet is seeded when a handshake completes, from what we know of the
-  // peer then, and that lookup must not go through the 60s reachability
-  // window. Through it, a peer whose last announce had aged out would get no
-  // fresh ratchet and keep the previous session's: alice seals to her new
-  // chain, bob opens with his old one, and every DM between them fails
-  // silently.
+  // peer then, and that lookup must not go through the 60 s reachability
+  // window. Through it, a peer whose last announce had aged out would keep the
+  // previous session's ratchet: alice seals to her new chain, bob opens with
+  // his old one, and every DM between them fails silently.
   const s = (scenario = new Scenario({
     id: "B08b",
     title: "rehandshake against an aged-out announce",
@@ -687,12 +672,11 @@ test("B08b a rehandshake with a peer whose last announce is past the TTL ends on
 });
 
 test("B08c a rehandshake whose msg3 is lost converges without a restart", async () => {
-  // Alice comes back from a crash and writes to bob, which opens a new
-  // session. She completes it on bob's msg2; her msg3 never reaches him, so he
-  // keeps the old one. Each side now seals under keys the other does not
-  // hold, and neither side's recovery fires, since each still has a session.
-  // She then walks out of range for longer than his attempt lasts, as the
-  // link that lost msg3 usually means.
+  // Alice comes back from a crash and writes to bob, which opens a new session.
+  // She completes it on bob's msg2; her msg3 never reaches him, so he keeps the
+  // old one. Each side now seals under keys the other does not hold, and
+  // neither side's recovery fires, since each still has a session. She then
+  // walks out of range for longer than his attempt lasts.
   const s = (scenario = new Scenario({
     id: "B08c",
     title: "rehandshake with a lost msg3",

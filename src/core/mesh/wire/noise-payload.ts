@@ -1,9 +1,8 @@
 // Inner payload of a NOISE_ENCRYPTED direct message.
 //
 // Once the Noise session decrypts the packet, the plaintext is a NoisePayload: a
-// single type byte followed by a body. That byte is what distinguishes a private
-// message from a receipt on the same encrypted channel. It is not optional:
-// bitchat rejects an unknown first byte, so raw text here is dropped outright.
+// single type byte followed by a body. The byte is not optional: bitchat
+// rejects an unknown first byte, so raw text here is dropped outright.
 
 import {
   completeDmTimer,
@@ -19,8 +18,8 @@ export const NoisePayloadType = {
   PRIVATE_MESSAGE: 0x01,
   READ_RECEIPT: 0x02,
   DELIVERED: 0x03,
-  GROUP_INVITE: 0x06, // creator-signed group state (invite)
-  GROUP_KEY_UPDATE: 0x07, // creator-signed group state (key rotation / roster)
+  GROUP_INVITE: 0x06, // admin-signed group state (invite)
+  GROUP_KEY_UPDATE: 0x07, // admin-signed group state (key rotation / roster)
   // One live push-to-talk burst packet. The body is a VoiceBurstPacket, the
   // same bytes a public burst carries in a VOICE_FRAME packet, so one wire
   // format serves both scopes and only the envelope differs.
@@ -38,8 +37,7 @@ export const NoisePayloadType = {
   PRIVATE_FILE: 0x20,
   PRIVATE_FILE_LEGACY_ALIAS: 0x09,
   // Capabilities and signing key, proven inside the session instead of
-  // asserted in an announce. See peer-state-packet.ts for why that difference
-  // is the whole point.
+  // asserted in an announce. See peer-state-packet.ts for why.
   AUTHENTICATED_PEER_STATE: 0x21,
   // The sender's Nostr key, signed by that key over its Noise and signing
   // keys, so a contact stays reachable over the internet once out of range.
@@ -84,8 +82,7 @@ export const NoisePayloadType = {
   // met under pseudonyms can choose to become durable contacts. Body is the
   // binary a QR encodes (core/crypto/contact-exchange) plus a proof
   // (core/nostr/geo-card-proof.ts), so one format serves the camera and the
-  // wire. Travels only inside a gift wrap; bitchat drops the unknown type,
-  // which is the right outcome for a client with no such contacts.
+  // wire. Travels only inside a gift wrap; bitchat drops the unknown type.
   CONTACT_CARD: 0x58,
 } as const;
 export type NoisePayloadTypeValue =
@@ -109,9 +106,8 @@ const EXTENDED_CONTENT_MAX_BYTES = 16_000;
 //
 // A wire limit, not a product decision: the private message packet writes one
 // byte of length per field, and bitchat refuses anything longer. Raising it
-// needs a versioned or negotiated format; reinterpreting
-// the existing length byte in place corrupts a legitimate 255-byte DM from
-// every deployed client.
+// needs a versioned or negotiated format; reinterpreting the existing length
+// byte in place corrupts a legitimate 255-byte DM from every deployed client.
 //
 // Exported so the composer enforces the same budget the wire does: a longer DM
 // encodes to null and goes nowhere on any transport.

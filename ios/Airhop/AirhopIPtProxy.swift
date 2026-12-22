@@ -124,8 +124,7 @@ final class AirhopIPtProxy: @unchecked Sendable {
 
   /// Stop the transports and delete everything they wrote.
   ///
-  /// Panic wipe only. The state directory records which transports ran, and a
-  /// gesture that promises local state is gone cannot leave that behind.
+  /// Panic wipe only: the state directory records which transports ran.
   func wipeState() {
     lock.lock()
     stopLocked()

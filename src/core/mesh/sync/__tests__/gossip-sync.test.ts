@@ -1,9 +1,7 @@
 // The filter two phones exchange to work out what each is missing.
 //
-// A Golomb-coded set is compact enough to gossip over BLE, which is the only
-// reason catch-up is affordable at all. The encoding is shared with bitchat, so
-// these pin the bytes as much as the behavior: a filter this app builds must
-// be readable by an app it was not compiled with.
+// A Golomb-coded set is compact enough to gossip over BLE. The encoding is
+// shared with bitchat, so these pin the bytes as much as the behavior.
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
@@ -231,10 +229,10 @@ describe("GossipSync: link-local contract", () => {
     expect(bytesToHex(pkt.recipientID)).toBe(PEER);
   });
 
-  // Responses must not go back carrying their ORIGINAL ttl (5-7, whatever
-  // they were heard at). The requester's flood router would see each one as
-  // new (which it is, that is exactly why it was sent) and re-flood it, so one
-  // peer catching up after a partition would re-flood the whole archive.
+  // Responses must not go back carrying their ORIGINAL ttl (5-7, whatever they
+  // were heard at). The requester's flood router would see each one as new and
+  // re-flood it, so one peer catching up after a partition would re-flood the
+  // whole archive.
   test("responses come back at ttl 0 and tagged IS_RSR", () => {
     const gs = new GossipSync();
     gs.track(makePacket(PacketType.ANNOUNCE, 0, new Uint8Array([1])));
@@ -275,8 +273,7 @@ describe("GossipSync: link-local contract", () => {
 describe("GossipSync: candidate age bounds", () => {
   const identity = makeIdentity();
 
-  // Presence that outlives its sender is a lie the mesh tells about who is in
-  // the room.
+  // A stale announce would show somebody who has already left.
   test("an announce older than 60s is neither advertised nor offered", () => {
     const gs = new GossipSync();
     gs.track(makePacket(PacketType.ANNOUNCE, 61_000, new Uint8Array([1])));
@@ -423,11 +420,9 @@ describe("isSyncReplyInWindow", () => {
 });
 
 describe("GossipSync: sinceTimestamp cursor", () => {
-  // The cursor is a disclaimer about filter coverage, not a request boundary.
-  // Emitting it when the filter covers everything would tell every peer to
-  // withhold anything older than our oldest packet, which for a device that
-  // just joined is precisely the history it turned up to collect. The F02
-  // latecomer scenario catches the same thing across simulated phones.
+  // The cursor states what the filter covers. Emitting it when the filter
+  // covers everything would tell every peer to withhold anything older than our
+  // oldest packet, which for a device that just joined is the history it needs.
   test("no cursor is sent when the filter covers everything held", () => {
     const identity = makeIdentity();
     const gs = new GossipSync();
@@ -462,9 +457,8 @@ describe("GossipSync: sinceTimestamp cursor", () => {
     expect(decoded.since!).toBeGreaterThan(Date.now() - 2000);
   });
 
-  // An overflowing filter must not encode to nothing: an empty filter does not
-  // read as "I could not tell you", it reads as "I have nothing", so the
-  // responder would reply with its entire store.
+  // An overflowing filter must not encode to nothing: an empty filter reads as
+  // "I have nothing", so the responder would reply with its entire store.
   test("an overflowing filter still describes the newest packets", () => {
     const gs = new GossipSync();
     for (let i = 0; i < 2000; i++) {
@@ -524,9 +518,8 @@ describe("GossipSync: sinceTimestamp cursor", () => {
 });
 
 describe("GossipSync: response rate limiting", () => {
-  // A response can replay the whole store. A peer that asks in a tight loop is
-  // an amplifier pointed at us and at the shared radio, so bound how often one
-  // peer can make us pay for a diff pass.
+  // A response can replay the whole store, so a peer that asks in a tight loop
+  // would use us to flood the shared radio.
   test("one peer gets at most 8 answers in the window", () => {
     const gs = new GossipSync();
     gs.track(makePacket(PacketType.CHANNEL_MSG, 0, new Uint8Array([1])));

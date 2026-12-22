@@ -20,8 +20,7 @@ import React, { useMemo } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-// Diameter of the identity card's avatar. Named so its border radius stays a
-// circle if the size is ever tuned.
+// Diameter of the identity card's avatar, named so its radius stays a circle.
 const AVATAR_SIZE = 72;
 
 interface Props {
@@ -133,15 +132,14 @@ export default function UsernameScreen({
   );
 }
 
-// Built per render rather than as a module constant: the labels are
-// translated, so the table has to be able to change language.
+// Built per render because its labels are translated.
 function identityProps(
   T: Translator,
 ): { label: string; value: string; accent: boolean }[] {
   return [
     {
       label: T("onboarding.username.prop.algorithm"),
-      // A cryptosystem name, not prose. Never translated, never transliterated.
+      // A cryptosystem name, never translated.
       value: "Ed25519 + X25519",
       accent: false,
     },

@@ -6,8 +6,7 @@
 // screen always shows the current era's bird.
 //
 // This is the source of truth, read by the Version screen and by the release
-// workflow, which appends the bird to the GitHub release title. Opening a new
-// era is a one-line change here.
+// workflow, which appends the bird to the GitHub release title.
 
 export const RELEASE_BIRDS: Record<string, string> = {
   "1": "Albatross",

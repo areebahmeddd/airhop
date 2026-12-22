@@ -3,9 +3,8 @@
 // There are no map tiles, by decision. A tile is an HTTP call to somebody's
 // server on every pan: a fingerprint, a dependency, and a gray square in
 // exactly the conditions this app exists for. So a pin gets no map, and the
-// one map-like surface, the globe that picks a location channel, draws bundled
-// geometry instead. Opening the pin in a maps app stays available as a handoff
-// the user chooses, which is a different thing.
+// globe that picks a location channel draws bundled geometry. Opening a pin in
+// a maps app is a handoff the user chooses.
 
 const EARTH_RADIUS_M = 6_371_000;
 
@@ -52,8 +51,8 @@ export function bearingDegrees(from: Point, to: Point): number {
 // The eight-point compass label for a bearing.
 //
 // Eight rather than sixteen: "northeast" is a direction somebody walks in,
-// "east-northeast" is one they have to think about. The arrow already carries
-// the precision the extra words would.
+// "east-northeast" is one they have to think about, and the arrow already
+// carries the precision.
 export type CompassPoint = "n" | "ne" | "e" | "se" | "s" | "sw" | "w" | "nw";
 
 const COMPASS: readonly CompassPoint[] = [
@@ -75,9 +74,9 @@ export function compassPoint(bearing: number): CompassPoint {
 
 // Round a distance to a precision the reading supports.
 //
-// A phone fix is good to tens of meters, so "183 m" spends three digits on one
-// digit of truth and reads as authority the number does not have. 10 m under a
-// kilometer, a tenth of a kilometer above it.
+// A phone fix is good to tens of meters, so "183 m" claims precision the
+// reading does not have. 10 m steps under a kilometer, a tenth of a kilometer
+// above it.
 //
 // Value and unit rather than a string, so the caller formats through the i18n
 // number formatter instead of concatenating here.

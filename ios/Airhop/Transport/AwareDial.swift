@@ -13,7 +13,7 @@ enum AwareDial {
   static let tokenBytes = 8
 
   // Wait before the next dial to a device whose link ended or whose dial
-  // failed, doubling to a minute.
+  // failed, doubling to 60 s.
   static let redialFloor: Duration = .seconds(2)
   static let redialCeiling: Duration = .seconds(60)
 

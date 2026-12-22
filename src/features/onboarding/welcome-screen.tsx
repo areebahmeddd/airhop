@@ -134,8 +134,7 @@ export default function WelcomeScreen({
               onPress={onContinue}
               disabled={!agreed}
               accessibilityLabel={T("onboarding.welcome.cta")}
-              // A dimmed button with no stated reason is a dead end; the hint
-              // is read as focus lands, before the tap that would do nothing.
+              // Says why the button is dimmed, read as focus lands.
               accessibilityHint={
                 agreed ? undefined : T("onboarding.welcome.cta_hint")
               }

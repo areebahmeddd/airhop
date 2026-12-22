@@ -103,7 +103,7 @@ export default function GroupInviteBar({
 }
 
 // Removed by the creator: the key is gone, so nothing typed could be sent. The
-// thread stays as a record, and leaving is what is left to do.
+// thread stays as a record until the user leaves.
 export function GroupRemovedBar({
   channel,
   name,

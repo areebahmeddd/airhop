@@ -111,7 +111,7 @@ Read the [Airhop whitepaper](https://areeb.dev/airhop-whitepaper.pdf) for the fu
 
 ## Transports
 
-Airhop chooses a transport per message. Bluetooth is the only one that needs no internet and no network at all, which is why it is the default. The others are used when they are available, and courier is what runs when none of them are.
+Airhop chooses a transport per message. Bluetooth is the default, since it needs no internet or network and works between any two phones. The others are used when they are available, and courier runs when none of them are.
 
 |                   | BLE mesh                                               | LAN (mDNS + TCP)                        | Wi-Fi Aware                                | Nostr relays                    | Courier                                  |
 | ----------------- | ------------------------------------------------------ | --------------------------------------- | ------------------------------------------ | ------------------------------- | ---------------------------------------- |
@@ -132,7 +132,7 @@ Notes on the numbers:
 - LAN and Wi-Fi Aware need no such pacing, since the 25 ms delay is a Bluetooth requirement rather than a protocol one. The Bluetooth-sized fragments stay regardless: the receiver reassembles by index and a peer may be relaying to Bluetooth next.
 - Wi-Fi Aware doesn't work across platforms. Apple requires pairing that Android can't complete, so connections are limited to Android-to-Android or iPhone-to-iPhone (iOS 26+, paired once).
 - Nostr relays carry small signed events, not file bytes. A photo or voice note for someone out of radio range, or a voice note to a group, goes the way bitchat sends one ([Blossom](https://github.com/nostr-protocol/nips/blob/master/B7.md)): encrypted on the phone under a key of its own, uploaded to a public media server, and pointed at by a private message that carries the key. The server holds ciphertext it cannot open and sees the uploading and downloading IP addresses. Videos and other files travel only over Bluetooth, LAN or Wi-Fi, since bitchat renders only photos and voice notes this way.
-- A courier envelope is sealed to a one-time prekey before it leaves, so the carrier holding it cannot read it, and it is dropped after 24 hours if nobody meets the recipient.
+- A courier envelope is sealed to the recipient before it leaves, under a one-time prekey when the sender holds one, so the carrier cannot read it. It is dropped after 24 hours if nobody meets the recipient.
 
 Timing intervals:
 
@@ -140,7 +140,7 @@ Timing intervals:
 | -------------------------- | ------------------------------ | ------------------------------------------------------------------- |
 | Presence broadcast         | On a new link, then 15 to 30 s | Silent with nobody linked, so a lone phone spends nothing on it     |
 | Gossip sync                | 1 s on a new link, then 15 s   | Lets a peer returning from out of range catch up on missed messages |
-| Direct peer timeout        | 45 s                           | Handles unreported link drops beyond broadcast                      |
+| Direct peer timeout        | 45 s                           | Backstop for a link drop the radio never reported                   |
 | Mesh peer timeout          | 60 s                           | Relayed peers get longer, since multi-hop packets arrive late       |
 | Geohash presence heartbeat | 40 to 80 s                     | Randomized so a fixed interval cannot fingerprint the sender        |
 | Geohash participant window | 5 min                          | Covers several heartbeats, so a missed round does not drop the peer |

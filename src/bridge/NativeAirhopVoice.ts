@@ -2,12 +2,11 @@
 //
 // Hand-maintained, not Codegen input. See NativeAirhopBLE.ts for why.
 //
-// This is the one part of PTT that cannot live in TypeScript. The wire format,
-// jitter buffer and routing are already in JS (core/mesh/voice/ and
-// core/mesh/routing/). What JS cannot do is tap the microphone and hand back
-// encoded frames fifteen times a second, or decode and play them with sub-second
-// latency. expo-audio records to and plays from a file, so it is the wrong shape
-// here and is left to voice notes.
+// The wire format, jitter buffer and routing are in JS (core/mesh/voice/ and
+// core/mesh/routing/). Native does what JS cannot: tap the microphone and hand
+// back encoded frames about 15 times a second, and decode and play them with
+// sub-second latency. expo-audio works through files, so only voice notes use
+// it.
 //
 // Android is backed by AirhopVoiceModule.kt (AudioRecord + MediaCodec), iOS by
 // AirhopVoiceModule.swift (AVAudioEngine + AVAudioConverter). Both produce and
@@ -52,13 +51,12 @@ export interface Spec extends TurboModule {
   stopCapture(): Promise<void>;
 
   // Open the playback pipeline for one incoming burst. Safe to call when one is
-  // already open: the existing pipeline is torn down first, which is what "one
-  // voice at a time" means in practice.
+  // already open: the existing pipeline is torn down first.
   //
-  // iOS plays under the .playback category with .spokenAudio and
-  // .mixWithOthers while nothing is capturing, so a
-  // burst neither drops Bluetooth headphones to call quality nor ducks other
-  // audio. It moves to .playAndRecord only while capture runs.
+  // iOS plays under the .playback category with .spokenAudio and .mixWithOthers
+  // while nothing is capturing, so a burst neither drops Bluetooth headphones
+  // to call quality nor ducks other audio. It moves to .playAndRecord only
+  // while capture runs.
   startPlayback(): Promise<void>;
 
   // Queue frames in order. They play as they arrive; pacing and gap-filling are

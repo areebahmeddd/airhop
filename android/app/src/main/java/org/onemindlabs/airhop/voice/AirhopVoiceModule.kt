@@ -105,21 +105,21 @@ private const val CODEC_TIMEOUT_US = 10_000L
 // this bounds one that never does, so it cannot hold the mic or the stop.
 private const val TAIL_FLUSH_TIMEOUT_MS = 300L
 
-// Cap on frames waiting to be played. At 64 ms a frame this is about two
-// seconds of audio; past that the sender is outrunning the speaker and the
-// oldest audio is already stale, so drop rather than grow without bound.
+// Cap on frames waiting to be played. At 64 ms a frame this is about 2 s of
+// audio; past that the sender is outrunning the speaker and the oldest audio is
+// already stale, so drop rather than grow without bound.
 private const val MAX_QUEUED_FRAMES = 32
 
 // How long a new capture waits for the previous one to hand the microphone
-// back. Teardown is AudioRecord.stop/release plus MediaCodec.stop/release,
-// tens of milliseconds in the ordinary case; past this something is wedged and
-// proceeding anyway at least surfaces a real AudioRecord failure to the user
-// instead of hanging on the button.
+// back. Teardown is AudioRecord.stop/release plus MediaCodec.stop/release, tens
+// of milliseconds in the ordinary case. Past this something is wedged, and
+// proceeding surfaces a real AudioRecord failure instead of hanging on the
+// button.
 private const val CAPTURE_HANDOFF_TIMEOUT_MS = 500L
 
 // How many times a finished burst polls the decoder for the frames it is still
 // holding. Each poll waits up to CODEC_TIMEOUT_US, so this bounds the flush at
-// a tenth of a second for a decoder that never reports end of stream.
+// 100 ms for a decoder that never reports end of stream.
 private const val DECODER_FLUSH_POLLS = 10
 
 // Slack on top of the written-but-unplayed audio a finished burst waits out
@@ -147,18 +147,16 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
 
     // Which capture a running thread belongs to, bumped on every start.
     //
-    // A capture thread does not die the moment it is asked to: it finishes the
-    // read it is in, flushes the encoder's tail, then stops and releases
-    // AudioRecord and MediaCodec. All of that outlives the stopCapture() call
-    // that triggered it, and on a walkie-talkie the next press lands inside
-    // that window routinely. Without a generation the dying thread's teardown
+    // A capture thread outlives the stopCapture() call that ends it: it finishes
+    // the read it is in, flushes the encoder's tail, then releases AudioRecord
+    // and MediaCodec, and on a walkie-talkie the next press routinely lands
+    // inside that window. Without a generation the dying thread's teardown
     // clears `capturing` out from under its successor, whose loop then exits
-    // before its first read (the burst opens, reports success, and captures
-    // nothing), and its flushed tail frames are delivered to the successor's
-    // listener as if they were the new burst's audio.
+    // before its first read, and its flushed tail frames are delivered to the
+    // successor's listener as the new burst's audio.
     //
-    // Not by a stop: the tail it flushes, the last ~200 ms of the hold, is still
-    // that burst's audio. Only a start arriving first disowns it.
+    // A stop does not bump it: the tail it flushes, the last ~200 ms of the
+    // hold, is still that burst's audio. Only a start arriving first disowns it.
     private val captureGeneration = AtomicInteger(0)
 
     @Volatile private var captureThread: Thread? = null
@@ -172,11 +170,10 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
 
     @Volatile private var currentRun: CaptureRun? = null
 
-    // Loudness of the most recent block of microphone audio, ridden along on the
-    // next frame event rather than sent on its own. The frames already cross the
-    // bridge fifteen times a second, which is the rate a meter wants, so this
-    // costs no extra traffic and cannot drift out of step with the audio it
-    // describes.
+    // Loudness of the most recent block of microphone audio, carried on the next
+    // frame event rather than sent on its own. Frames cross the bridge about 15
+    // times a second, which is the rate a meter wants, and the level cannot
+    // drift out of step with the audio it describes.
     @Volatile private var captureLevel = 0.0
 
     // ---- Playback state ----
@@ -532,10 +529,9 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
             // rebuild it from the codec byte, so it never goes on the wire.
             val isConfig = info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0
             // The tail flush runs after the burst was told to stop, so a frame
-            // from here can reach a listener that already belongs to the next
-            // one. Audio outlives its burst; it must not be attributed to
-            // another. Buffers are still released below, so the codec drains
-            // cleanly either way.
+            // from here could reach a listener that already belongs to the next
+            // one. It is dropped, but its buffer is still released so the codec
+            // drains cleanly.
             if (captureGeneration.get() != generation) {
                 encoder.releaseOutputBuffer(index, false)
                 if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) return true
@@ -733,8 +729,8 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
                 output.position(info.offset)
                 output.get(pcm, 0, info.size)
                 emitPlaybackLevel(rmsLevel(pcm, info.size))
-                // Blocking write, but on the playback thread only: this is the
-                // speaker setting the pace, which is exactly right.
+                // Blocking write, on the playback thread only: the speaker sets
+                // the pace.
                 val bytes = track.write(pcm, 0, pcm.size)
                 if (bytes > 0) frames += bytes / (2 * CHANNELS)
             }
@@ -775,8 +771,7 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
     }
 
     // Loudness of audio just handed to the speaker. Unlike capture there is no
-    // existing event to ride along on, so this is its own, at the same fifteen
-    // a second the frames arrive at.
+    // existing event to carry it, so it has its own, at the rate frames arrive.
     private fun emitPlaybackLevel(level: Double) {
         emitEvent(EVT_PLAYBACK_LEVEL, WritableNativeMap().apply { putDouble("level", level) })
     }

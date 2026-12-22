@@ -1,11 +1,10 @@
 // The Wi-Fi fast path's reconciler, which retries an attach that can succeed
-// later and stops asking one that never will. A reconciler that gets that
-// permanent/transient split wrong is worse than none.
+// later and stops asking one that never will.
 //
 // The properties that matter:
-//   * A device that CAN run the fast path eventually does, whatever order the
+//   * A device that can run the fast path eventually does, whatever order the
 //     radio and the permission arrive in.
-//   * A device that CANNOT is asked exactly once. Retrying an unsupported radio
+//   * A device that cannot is asked exactly once. Retrying an unsupported radio
 //     on a timer costs battery for the life of the process.
 //   * Losing the radio is recoverable. Latched "started" over a dead session,
 //     every later start would resolve instantly having done nothing.
@@ -198,8 +197,8 @@ test("backs off when the transport keeps dropping seconds after it starts", asyn
   expect(mockStartWiFi.mock.calls.length - afterStart).toBeLessThan(10);
 });
 
-// The ladder is for a transport nothing has spoken for. A radio saying it is
-// back is not that, and must not be made to wait out a climb it did not cause.
+// The ladder is for a transport nothing has reported on. A radio saying it is
+// back is retried at once rather than waiting out the ladder.
 test("retries at once when the radio reports itself available again", async () => {
   mockStartWiFi.mockImplementation(() => rejectWith("WIFI_AWARE_UNAVAILABLE"));
   const wifi = new WiFiController();
@@ -329,11 +328,10 @@ describe("stopping", () => {
 
 describe("an availability drop during an attach", () => {
   test("does not latch the transport started against a radio that has gone", async () => {
-    // The latch this reconciler exists to prevent. The drop forgets `started`
-    // and schedules a retry; if the stale attach then resolved and re-asserted
-    // `started`, every retry and every refresh would return early at the
-    // "already started" guard, leaving the fast path dead for the rest of the
-    // session.
+    // The drop forgets `started` and schedules a retry. If the stale attach
+    // then resolved and re-asserted `started`, every retry and refresh would
+    // return early at the "already started" guard, leaving the fast path dead
+    // for the rest of the session.
     let finishAttach: () => void = () => undefined;
     mockStartWiFi.mockImplementation(
       () =>
@@ -359,10 +357,10 @@ describe("an availability drop during an attach", () => {
   });
 });
 
-// What the controller TELLS the rest of the app. The Mesh tab shows a neutral
-// note when the fast path is off, so the reporting has to be honest about which
-// of "off", "never had it" and "we don't know" applies, and quiet when nothing
-// has changed, since the reconciler runs on a retry ladder.
+// What the controller reports to the rest of the app. The Mesh tab shows a
+// neutral note when the fast path is off, so a report has to tell "off", "never
+// had it" and "we don't know" apart, and stay quiet when nothing has changed,
+// since the reconciler runs on a retry ladder.
 describe("reporting the fast path's state", () => {
   test("reports it live once native attaches", async () => {
     mockStartWiFi.mockResolvedValue(undefined);
@@ -390,7 +388,7 @@ describe("reporting the fast path's state", () => {
   });
 
   // Switching Wi-Fi off mid-session, which is the banner's real trigger. Native
-  // reports the drop, the retry re-reads the radio, and THAT is what names it.
+  // reports the drop, and the retry, which re-reads the radio, names it.
   test("reports Wi-Fi off once the retry confirms the radio is the reason", async () => {
     mockStartWiFi.mockResolvedValue(undefined);
     const seen: string[] = [];
@@ -443,7 +441,7 @@ describe("reporting the fast path's state", () => {
     expect(seen).toEqual([]);
   });
 
-  // And it retracts a stale claim: a transport that WAS up and then failed for
+  // And it retracts a stale claim: a transport that was up and then failed for
   // an unnameable reason must stop being reported as live.
   test("retracts a live claim when a later attach fails unnameably", async () => {
     mockStartWiFi.mockResolvedValue(undefined);
@@ -485,9 +483,8 @@ describe("reporting the fast path's state", () => {
 //
 // Apple's Wi-Fi Aware has no unpaired mode, so an attach with nothing paired
 // stands up a listener and a browser that can never find anybody. The gate is
-// also the only thing that can tear the transport back down when the user
-// removes their last pairing in the Settings app, which is a state change native
-// has no other way to report.
+// also the only thing that tears the transport down when the user removes their
+// last pairing in the Settings app.
 describe("the pairing gate", () => {
   test("refuses to attach while nothing is paired", async () => {
     mockStartWiFi.mockResolvedValue(undefined);
@@ -500,8 +497,8 @@ describe("the pairing gate", () => {
 
     expect(mockStartWiFi).not.toHaveBeenCalled();
     expect(wifi.isStarted).toBe(false);
-    // Reported once, and NOT retried on the ladder: no amount of asking again
-    // changes it, and the pairing module runs a pass the moment it does.
+    // Reported once and never retried on the ladder: asking again changes
+    // nothing, and the pairing module runs a pass once a device is paired.
     expect(seen).toEqual(["unpaired"]);
   });
 
@@ -543,9 +540,8 @@ describe("the pairing gate", () => {
   });
 
   test("treats a native unpaired refusal the same way, without a retry ladder", async () => {
-    // Defense in depth: the gate above should have caught this, so reaching
-    // native at all means the two disagreed. The response is the same either
-    // way, and it must not become a poll.
+    // The gate above should have caught this, so reaching native means the two
+    // disagreed. The response is the same, and it must not become a poll.
     mockStartWiFi.mockImplementation(() => rejectWith("WIFI_AWARE_UNPAIRED"));
     const seen: string[] = [];
     const wifi = new WiFiController((state) => seen.push(state));

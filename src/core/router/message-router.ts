@@ -10,7 +10,10 @@
 import { equalBytes } from "@noble/curves/utils.js";
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import { type NoiseSession } from "../crypto/noise-xx";
-import { ANNOUNCE_CONNECTED_MAX_MS } from "../mesh/discovery/announce-manager";
+import {
+  ANNOUNCE_CONNECTED_MAX_MS,
+  Capability,
+} from "../mesh/discovery/announce-manager";
 import { originTtl } from "../mesh/routing/origin-ttl";
 import type { DmTimer } from "../mesh/wire/dm-timer";
 import {
@@ -32,9 +35,9 @@ import {
 // a binding that went without markIndirect. A peer on a held link needs no
 // window at all (see `live`).
 //
-// Derived rather than a literal, because ANNOUNCE is the only thing that
-// refreshes lastSeenMs: a window narrower than one announce interval expires
-// peers that are still there.
+// Derived rather than a literal, because an idle peer is heard only through its
+// ANNOUNCE: a window narrower than one announce interval expires peers that are
+// still there.
 const DIRECT_PEER_TTL_MS = ANNOUNCE_CONNECTED_MAX_MS * 1.5;
 
 // Timeout for mesh peers learned via relayed ANNOUNCEs (not directly connected).
@@ -82,25 +85,15 @@ export interface PeerEntry {
   session?: NoiseSession;
 }
 
-// Capability bits, kept here so registry queries need not import
-// announce-manager.
-const CAPABILITY_GATEWAY = 1 << 2;
-const CAPABILITY_BRIDGE = 1 << 7;
-
 // Ceiling on how many peers the registry will remember.
 //
 // Entries here are created from ANNOUNCE packets, which are unauthenticated
 // input: anyone in radio range can mint an unlimited number of internally
 // consistent identities (real keypair, correctly derived peer ID, valid
-// self-signature) and announce them. Nothing about any individual one is
-// detectably wrong, which is what makes a Sybil flood a resource problem rather
-// than a signature problem.
-//
-// Reads are TTL-bounded, so a flood never makes a fake peer look reachable,
-// but without a cap the underlying map would grow for the life of the process
-// and every reachablePeers() scan would walk all of it. 200 matches
-// prekey-store.ts, which caps the same class of gossiped, attacker-supplied
-// state the same way.
+// self-signature) and announce them, and no signature check can refuse them.
+// Without a cap the map would grow for the life of the process and every
+// reachablePeers() scan would walk all of it. 200 matches prekey-store.ts,
+// which caps the same class of attacker-supplied state.
 const MAX_TRACKED_PEERS = 200;
 
 // Live map of recently seen peers (keyed by peerID hex string).
@@ -145,8 +138,7 @@ export class PeerRegistry {
       if (!equalBytes(existing.noisePubKey, entry.noisePubKey)) return;
     }
 
-    // `trusted` is a caller-supplied hint about the source, not peer state, so
-    // it is dropped rather than stored.
+    // `trusted` describes the source, not the peer, so it is not stored.
     const { trusted: _trusted, ...fields } = entry;
     this.peers.set(entry.peerID, {
       ...fields,
@@ -156,12 +148,9 @@ export class PeerRegistry {
       // which carries one.
       nostrPubkey: entry.nostrPubkey ?? existing?.nostrPubkey,
       capabilities: entry.capabilities ?? existing?.capabilities,
-      // Session-authenticated state outranks anything an announce carries, and
-      // `update()` is the announce path. Capabilities that arrived proven (0x21)
-      // stay proven, and a signing key that arrived proven stays flagged as such.
-      // Otherwise the next announce would quietly reduce a proof back to a claim:
-      // a public announce with the bit off must not overwrite
-      // session-authenticated state.
+      // `update()` is the announce path, and state proven in a session (0x21)
+      // outranks anything an announce carries. Taken from `existing` alone, or
+      // the next announce would quietly reduce a proof back to a claim.
       authenticatedCapabilities: existing?.authenticatedCapabilities,
       signingKeyAuthenticated: existing?.signingKeyAuthenticated,
       bridgeGeohash: entry.bridgeGeohash ?? existing?.bridgeGeohash,
@@ -178,13 +167,13 @@ export class PeerRegistry {
   // stands. Everything else (unknown peer, first proof, repeat of the same
   // proof) returns true.
   //
-  // A proof MAY replace a trust-on-first-use pin. That is the point rather than
-  // a loophole: TOFU binds whoever announced first, and an attacker can win
-  // that race by announcing a victim's peer ID with their own signing key. A
-  // session only completes when the remote static key hashes to the claimed
-  // peer ID, so a proof means possession of the real Noise private key, which
-  // no observer can fake. Proven beats assumed; the reverse never happens,
-  // because `update()` above cannot clear these fields.
+  // A proof may replace a trust-on-first-use pin, on purpose: TOFU binds
+  // whoever announced first, and an attacker can win that race by announcing a
+  // victim's peer ID with their own signing key. A session only completes when
+  // the remote static key hashes to the claimed peer ID, so a proof means
+  // possession of the real Noise private key, which no observer can fake. An
+  // announce never undoes one, because `update()` above cannot clear these
+  // fields.
   setAuthenticatedState(
     peerID: string,
     signingPubKey: Uint8Array,
@@ -231,8 +220,7 @@ export class PeerRegistry {
   //
   // Direct peers are never evicted. A direct peer is one we hold an actual
   // link to, which no amount of announcing can fake, so they are the entries
-  // most worth keeping and the ones an attacker most wants pushed out. Anything
-  // already past its TTL goes first, since it is dead weight either way.
+  // most worth keeping and the ones an attacker most wants pushed out.
   private enforceCap(): void {
     if (this.peers.size <= MAX_TRACKED_PEERS) return;
     const evictable = [...this.peers.values()]
@@ -377,7 +365,7 @@ export class PeerRegistry {
   // (fewer hops), then most-recently-seen.
   firstReachableGateway(): PeerEntry | undefined {
     return this.reachablePeers()
-      .filter((e) => ((e.capabilities ?? 0) & CAPABILITY_GATEWAY) !== 0)
+      .filter((e) => ((e.capabilities ?? 0) & Capability.gateway) !== 0)
       .sort(
         (a, b) =>
           Number(b.isDirect) - Number(a.isDirect) ||
@@ -394,7 +382,7 @@ export class PeerRegistry {
   // messages through. Prefers direct peers, then most-recently-seen.
   firstReachableBridge(): PeerEntry | undefined {
     return this.reachablePeers()
-      .filter((e) => ((e.capabilities ?? 0) & CAPABILITY_BRIDGE) !== 0)
+      .filter((e) => ((e.capabilities ?? 0) & Capability.bridge) !== 0)
       .sort(
         (a, b) =>
           Number(b.isDirect) - Number(a.isDirect) ||
@@ -465,8 +453,8 @@ export function encodeMeshPublicPayload(text: string): Uint8Array {
   return new TextEncoder().encode(text);
 }
 
-// Decoded strictly, so a malformed or non-text
-// payload is dropped rather than rendered as a row of replacement characters.
+// Decoded strictly, so a malformed or non-text payload is dropped rather than
+// rendered as a row of replacement characters.
 export function decodeMeshPublicPayload(payload: Uint8Array): string | null {
   if (payload.length < 1) return null;
   try {
@@ -641,8 +629,6 @@ export class MessageRouter {
   ): "sent" | "needs-courier" {
     const peer = this.registry.get(recipientPeerID);
 
-    // This is the path a bitchat peer's DM travels: NOISE_ENCRYPTED carrying a
-    // NoisePayload private message.
     if (peer?.session !== undefined) {
       const payload = encodeDmPayload(messageID, text, peer.session, timer);
       // Content longer than one PrivateMessagePacket (255 bytes) falls through
@@ -708,9 +694,7 @@ export class MessageRouter {
   //
   // For a whole file: one Noise ciphertext of a few hundred kilobytes still has
   // to be split into single-write frames and paced onto the radio, and that
-  // scheduler lives in file-transfer-service. Returning the packet lets the
-  // sealing decision stay here (it needs the session) while fragmentation stays
-  // there.
+  // scheduler lives in file-transfer-service.
   //
   // Returns null when no session exists, so the caller can fall back or wait.
   // A session passed in is enough on its own: a reply to a peer past its

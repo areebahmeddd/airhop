@@ -2,14 +2,12 @@
 //
 // With `expo-location` mocked as `{}`, `getCoarseLocation()` returns null and
 // the named location channels (#block through #region) resolve to no geohash
-// cell. No cell means nothing is published to Nostr, so a gateway has nothing to
-// uplink, a bridge has no rendezvous cell to meet in, and a scenario can only
-// assert that nothing happened. Placing the phones somewhere is what makes the
-// internet gateway and the mesh bridge testable at all.
+// cell. Nothing is then published to Nostr, so a gateway has nothing to uplink
+// and a bridge has no rendezvous cell to meet in.
 //
-// Coordinates are per phone, so two devices can share a cell (neighbors) or
-// sit in different ones (different cities), which is the distinction both
-// features are built around.
+// Coordinates are per phone, so two devices can share a cell (neighbors) or sit
+// in different ones (different cities), the distinction both features are built
+// around.
 
 export interface Coords {
   lat: number;
@@ -24,7 +22,6 @@ export const PLACES: Record<string, Coords> = {
   bengaluruNorth: { lat: 12.9816, lng: 77.5946 },
   // Far enough to share nothing.
   london: { lat: 51.5074, lng: -0.1278 },
-  tokyo: { lat: 35.6762, lng: 139.6503 },
 };
 
 interface DeviceLocation {

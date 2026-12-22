@@ -10,17 +10,14 @@
 // storage left, and a failed sweep must not stop the app from opening.
 //
 // The window is read at each sweep rather than subscribed to. Shortening it in
-// General sweeps at once (sweepMediaNow): someone choosing a week because the
-// phone itself is the risk should not keep a month of media for up to another
-// half day. Lengthening it cannot bring anything back, since the files are already
-// gone.
+// General sweeps at once (sweepMediaNow), so someone who chose a week does not
+// keep a month of media for up to another half day.
 
 import { useSettingsStore } from "@store/settings-store";
 import { sweepExpiredAttachments } from "./attachment-cache";
 
 // Keeps any file within half a day of its deadline, against a shortest window
-// of a week. More often would repeat a directory listing on every app switch
-// for nothing.
+// of a week.
 export const SWEEP_INTERVAL_MS = 12 * 60 * 60 * 1000;
 
 const DAY_MS = 24 * 60 * 60 * 1000;

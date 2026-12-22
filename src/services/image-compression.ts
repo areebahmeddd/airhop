@@ -4,9 +4,8 @@
 // A phone camera produces several megabytes, and Bluetooth carries about
 // 18 KiB/s: even a photo at the 512 KiB photo budget takes half a minute.
 //
-// It changes nothing on the wire. The result is an ordinary JPEG in an ordinary
-// FILE_TRANSFER packet, so a bitchat peer sees a photo it already knew how to
-// read. The only difference is that it arrives.
+// It changes nothing on the wire: the result is an ordinary JPEG in an ordinary
+// FILE_TRANSFER packet, which bitchat reads like any photo.
 //
 // It is also what strips a photo's metadata. A JPEG or WebP is always
 // re-encoded, however small: the Android picker copies the camera's EXIF, GPS
@@ -51,11 +50,9 @@ const MIN_QUALITY = 0.3;
 // stubborn one walks down the list. The lower rungs shrink the edge as well:
 // past a point it is resolution costing the bytes, not the quality.
 //
-// Starting from the setting is what makes it mean something. Applied only to the
-// picker, which this step then re-encodes over the top of, "High" and "Medium"
-// produce the same file for exactly the photos big enough to care. Low starts
-// lower and lands in one pass; High starts high, keeps more detail, and may take
-// a pass or two to fit.
+// It starts from the setting because this step re-encodes over the picker's
+// output: applied only to the picker, High and Medium would produce the same
+// file for exactly the photos big enough to care.
 function attemptsFor(quality: number): { maxEdge: number; compress: number }[] {
   const step = (factor: number): number =>
     Math.max(MIN_QUALITY, Math.round(quality * factor * 100) / 100);
@@ -137,10 +134,9 @@ async function fitToBudget(
 ): Promise<PreparedImage | null> {
   const original: PreparedImage = {
     uri,
-    // Resolved, never assumed. Defaulting an unlabeled file to image/jpeg
-    // would put that on the wire for a PNG, and the receiver checks the
-    // declared type against the file's magic bytes: it would throw the photo
-    // away for lying about itself.
+    // Resolved, never assumed: the receiver checks the declared type against
+    // the file's magic bytes, so an unlabeled PNG sent as image/jpeg would be
+    // thrown away.
     mimeType: resolveMimeType(mimeType, name),
     name: name ?? "photo.jpg",
     sizeBytes: fileSize(uri),
@@ -149,11 +145,9 @@ async function fitToBudget(
   // produces and the mesh does not carry, resolves to octet-stream, so it goes
   // through the JPEG pass below and arrives as a photo.
   //
-  // The type is also checked against the bytes. A caller may have renamed the
-  // file (`.png` on a JPEG) and passed no usable type, so the type came from
-  // the name; the receiver compares the declared type with the magic bytes and
-  // drops a mismatch, so a mislabeled file is re-encoded into a JPEG that is
-  // what it says.
+  // The type is also checked against the bytes. A renamed file (`.png` on a
+  // JPEG) with no usable type got its type from the name, and the receiver
+  // drops a mismatch, so it is re-encoded into a JPEG that is what it says.
   //
   // So is the header, since bitchat refuses an image with an edge past
   // 4096 px or more than 120 frames. One past either is re-encoded like a

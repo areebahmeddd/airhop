@@ -19,9 +19,8 @@ import { messageBody } from "./message-text";
 import { scoreMatch, searchKey, ZWNJ } from "./search-text";
 import { isCharacterBoundary, truncateToCodePoints } from "./utf8-budget";
 
-// Message results are capped so the results view never renders an unbounded
-// list. The underlying scan is cheap (messages are capped per-channel at
-// the store level already), so this cap is purely a display concern.
+// Capped so the results view never renders an unbounded list. The scan itself
+// is cheap, since the store caps messages per thread.
 const MAX_MESSAGE_RESULTS = 40;
 // Characters of context shown on each side of the match in a snippet.
 const SNIPPET_RADIUS = 30;
@@ -294,9 +293,8 @@ export function searchChats(query: string, channels: string[]): ChatHit[] {
     });
   }
   return hits.sort(
-    // Ordered in the language being read, not the runner's: `localeCompare`
-    // with no locale asks the engine for its default, which is the device's and
-    // therefore the one value that differs from the app's.
+    // Ordered in the language being read: `localeCompare` with no locale uses
+    // the device's, which may not be the app's.
     (a, b) =>
       b.score - a.score ||
       a.displayName.localeCompare(b.displayName, getLanguage()),

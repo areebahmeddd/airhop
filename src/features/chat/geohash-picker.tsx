@@ -2,14 +2,13 @@
 // geohash.
 //
 // The cell under the crosshair is the selection, and zoom sets its size. The
-// picker hands back a geohash and decides nothing: the jump sheet that opened
-// it still chooses between the user's own named channel and a teleport, so
-// that rule lives in one place.
+// picker only hands back a geohash: the jump sheet that opened it chooses
+// between the user's own named channel and a teleport.
 //
 // Nothing here touches the network. The world is bundled Natural Earth
 // geometry, and no place name is looked up for where the globe points: the OS
-// geocoder would send that position to Apple or Google, which is exactly what
-// browsing a map should not do. The globe's city names are the orientation.
+// geocoder would send that position to Apple or Google. The globe's city names
+// are the orientation.
 
 import { useT } from "@i18n";
 import { Feather } from "@react-native-vector-icons/feather/static";

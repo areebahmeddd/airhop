@@ -99,11 +99,10 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-// The receive path drops a bad attachment in four places, all of them silently.
-// From the outside that is identical to the file never being sent, which is the
-// hardest kind of bug to get a report about. These pin where the resulting
-// system line may and may not appear, because the line is a surface anyone in
-// radio range can reach and the "may not" half is the security-relevant one.
+// A bad attachment is dropped silently in most places, which from the outside
+// looks the same as the file never being sent. These pin where the system line
+// about it may and may not appear: anyone in radio range can trigger it, so the
+// "may not" half is the security-relevant one.
 describe("an attachment that cannot be read", () => {
   const SENDER = "1122334455667788";
   const SENDER_BYTES = new Uint8Array([
@@ -165,8 +164,8 @@ describe("an attachment that cannot be read", () => {
   });
 
   it("stays silent on a broadcast attachment", async () => {
-    // Anyone in range can put a malformed broadcast on the air. A line per bad
-    // packet would be a spam channel wearing a helpful face.
+    // Anyone in range can put a malformed broadcast on the air, so a line per
+    // bad packet would be a way to spam the reader.
     const { service } = makeService();
     useChatStore.getState().addChannel(DM);
 
@@ -178,8 +177,7 @@ describe("an attachment that cannot be read", () => {
 
   it("never conjures a thread that does not exist yet", async () => {
     // Otherwise a stranger creates a conversation in someone's list out of pure
-    // garbage: the same "attacker creates UI state" shape the channel-tag check
-    // exists to close.
+    // garbage.
     const { service } = makeService();
 
     service.onFileTransfer(packet(ME_BYTES, true));

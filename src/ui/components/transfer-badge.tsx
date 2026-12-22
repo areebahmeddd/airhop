@@ -78,9 +78,9 @@ export default function TransferBadge({
         size={16}
         color={stalled ? Colors.syncing : Colors.accent}
       />
-      {/* Capped like the tab bar's labels: this is a fixed-height floating pill
-          with a filename in it, so at the largest OS text size an uncapped label
-          would burst the shape rather than become more readable. */}
+      {/* Capped like the tab bar's labels: this is a fixed-height floating
+          pill, so an uncapped label at the largest OS text size would burst
+          it. */}
       <Text
         style={styles.label}
         numberOfLines={1}

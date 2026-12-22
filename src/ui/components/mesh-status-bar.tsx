@@ -42,9 +42,8 @@ const RESUME_PILL_HEIGHT = 24;
 interface Props {
   banners: MeshBanner[];
   // Perform a banner's one-tap fix. Every blocker a user can act on carries
-  // one: the settings in question (the Bluetooth switch, the app's own
-  // permission page) are not somewhere people think to look when a chat app
-  // says it cannot see anyone.
+  // one, since the settings in question (the Bluetooth switch, the app's own
+  // permission page) are not where people think to look.
   onAction?: (kind: BannerAction) => void;
   // Put an advisory away for good. Only banners marked dismissible offer this;
   // a real blocker has no x, because hiding it would leave an empty radar with
@@ -52,8 +51,7 @@ interface Props {
   onDismiss?: (key: string) => void;
 }
 
-// The dot color for each tone. This is the only place a banner shows its hue;
-// the bar background and text are the same neutral for every banner.
+// The dot color for each tone, the only place a banner shows its hue.
 function dotColor(
   tone: BannerTone,
   Colors: ReturnType<typeof useThemeColors>,
@@ -76,13 +74,11 @@ function dotColor(
   }
 }
 
-// What the button promises to do, for a screen reader. The visible label is
-// deliberately terse ("Turn on"), which reads as an unanswered question without
-// the surrounding banner text that a screen reader announces separately.
+// What the button promises to do, for a screen reader: the visible label is
+// terse ("Turn on") and the banner text is announced separately.
 //
 // Module-level `t` rather than the hook: this is called during render from the
-// component below, which subscribes to the locale itself, so the lookup is
-// always current without threading a translator through.
+// component below, which subscribes to the locale itself.
 function actionHint(kind: BannerAction): string {
   switch (kind) {
     case "resume":
@@ -106,9 +102,8 @@ export default function MeshStatusBar({
   onDismiss,
 }: Props): React.JSX.Element | null {
   const Colors = useThemeColors();
-  // The accessibility hints below are built with the module-level `t`, so this
-  // is what makes them re-read on a language change rather than relying on an
-  // ancestor to re-render.
+  // The accessibility hints below use the module-level `t`, so this is what
+  // re-reads them on a language change.
   void useLanguage();
   // The live region below is Android's; this is VoiceOver's.
   useAnnounce(banners.map((banner) => banner.label).join("\n"));
@@ -126,9 +121,8 @@ export default function MeshStatusBar({
           style={[
             styles.bar,
             { backgroundColor: Colors.accentGhost },
-            // Several banners can be up at once, and with one flat tint behind
-            // all of them they run together as a single paragraph. A hairline
-            // between keeps them countable.
+            // One flat tint behind several banners runs them together, so a
+            // hairline between keeps them countable.
             index > 0 && {
               borderTopWidth: StyleSheet.hairlineWidth,
               borderTopColor: Colors.border,

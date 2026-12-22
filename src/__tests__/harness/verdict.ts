@@ -1,10 +1,7 @@
-// A scenario records what it observed, then asserts once at the end.
-//
-// A bare expect() fails on the first mismatch and throws the rest of the
-// picture away, which for a lifecycle bug is exactly the wrong trade: the
-// interesting question is never "which assertion failed" but "what was the
-// sequence that got us there". Collecting every check and printing it against
-// the trace turns a red test into a readable account of the device's session.
+// A scenario records what it observed, then asserts once at the end. A bare
+// expect() stops at the first mismatch, while a lifecycle bug is explained by
+// the sequence that led to it, so every check is collected and printed against
+// the trace.
 
 import type { DeviceOS } from "./os";
 

@@ -1,20 +1,15 @@
 // Permissions sub-screen: what the OS has granted this app, in one list.
 //
-// Two things are deliberately not true here, because pretending otherwise is
-// how a permissions screen becomes a lie:
-//
 //   * Nothing on this screen can revoke a permission. No mobile OS lets an app
 //     hand one back (Android 13+ has revokeSelfPermissionOnKill, but it kills
 //     the process to do it, and iOS has no equivalent at all). So switching a
-//     granted row off opens system settings, where revoking actually happens,
-//     and the switch stays on until the OS says otherwise.
+//     granted row off opens system settings, and the switch stays on until the
+//     OS says otherwise.
 //   * The state is whatever the OS says right now, re-read every time this
-//     screen comes forward. A permission changed in system settings takes
-//     effect the moment the user comes back, which is the case a cached copy
-//     gets wrong.
-//
-// What each row can do is ask, when the OS is still willing to be asked. Once
-// it is not, the only honest action left is to open Settings.
+//     screen comes forward, since a permission changed in system settings takes
+//     effect the moment the user comes back.
+//   * What each row can do is ask, while the OS is still willing to be asked.
+//     Once it is not, the only action left is to open Settings.
 
 import {
   ensureBlePermissions,
@@ -77,15 +72,14 @@ type PermState = "granted" | "askable" | "blocked" | "unmanaged";
 interface PermMeta {
   key: PermKey;
   // What settings search calls this row. Separate from `key`, which is the
-  // permission's own name in the platform layer: one is ours to rename, the
-  // other is not.
+  // permission's own name in the platform layer.
   searchId: SettingId;
   icon: FeatherIconName;
   labelKey: TranslationKey;
   // Two halves, in the same order on every row: what Airhop uses it for, then
-  // what breaks without it. The second half is a consequence, not a
-  // justification: people deciding whether to revoke need to know the cost.
-  // Both halves live in one key so a translator can join or reorder them.
+  // what breaks without it, since people deciding whether to revoke need to
+  // know the cost. Both halves live in one key so a translator can join or
+  // reorder them.
   needKey: TranslationKey;
 }
 
@@ -196,8 +190,8 @@ export default function PermissionsScreen({
           // Android cannot be asked whether a denial is permanent without an
           // Activity, so the answer comes from the last request that was made:
           // the store flag the mesh banner already reads. Without it this row
-          // could only ever say "askable", offering an Allow that the OS
-          // silently swallows for someone who has refused twice.
+          // could only say "askable", offering an Allow that the OS silently
+          // swallows for someone who has refused twice.
           return useMeshStateStore.getState().blePermissionBlocked
             ? "blocked"
             : "askable";
@@ -219,9 +213,7 @@ export default function PermissionsScreen({
     });
   }, []);
 
-  // On mount, and again whenever the app comes back to the foreground: the user
-  // leaves for system settings, changes something, and comes back expecting
-  // this list to agree.
+  // On mount, and again whenever the app comes back to the foreground.
   useEffect(() => {
     // Deferred a tick so the first read lands as an ordinary async update
     // rather than a setState inside the effect body.
@@ -243,27 +235,24 @@ export default function PermissionsScreen({
         case "bluetooth": {
           const result = await ensureBlePermissions();
           // Whether the refusal is permanent is only knowable from the request
-          // itself, so it has to be recorded wherever a request happens, not
-          // only on the startup path. Missing it here would leave a stale
-          // "blocked" over a permission the user has since granted.
+          // itself, so it has to be recorded wherever a request happens, or a
+          // stale "blocked" would sit over a permission the user has since
+          // granted.
           useMeshStateStore
             .getState()
             .setBlePermissionBlocked(result.blockedForever);
           // Everything else is left to the radio controller. A grant is not the
-          // same as a working radio (Bluetooth may still be off, and on Android
-          // the stack honors a fresh grant a moment after the app can see it),
-          // and the controller is the one place that knows how to tell those
-          // apart.
+          // same as a working radio: Bluetooth may still be off, and on Android
+          // the stack honors a fresh grant a moment after the app can see it.
           getMeshService()?.retryRadios();
           break;
         }
         case "location": {
           const granted = await requestLocationPermission();
           useMeshStateStore.getState().setLocationGranted(granted);
-          // Re-resolve the location channels, exactly as the startup path does
-          // after the same grant. Without it the grant is recorded and nothing
-          // acts on it, so #block and its neighbors stay empty until the next
-          // app resume, which reads as the permission not having worked.
+          // Re-resolve the location channels, as the startup path does after
+          // the same grant. Without it #block and its neighbors stay empty
+          // until the next app resume.
           if (granted) {
             getMeshService()?.refreshGeoChannels();
           }
@@ -298,13 +287,11 @@ export default function PermissionsScreen({
     await refresh();
   }
 
-  // The trailing control for a row: one switch, reading the OS state.
-  //
-  // Switching on is the only move that happens in-app, and only from "askable".
-  // Every other direction lands in system settings, because that is the only
-  // place the OS lets a grant change. The switch is controlled by `states`, so
-  // it snaps back the moment it is let go and only moves once the OS agrees,
-  // which is what makes it honest rather than decorative.
+  // The trailing control for a row: one switch, reading the OS state. Switching
+  // on is the only move that happens in-app, and only from "askable". Every
+  // other direction lands in system settings, the only place the OS lets a
+  // grant change. The switch is controlled by `states`, so it snaps back when
+  // let go and only moves once the OS agrees.
   function action(key: PermKey, state: PermState): React.ReactNode {
     // iOS Bluetooth: nothing to read, so nothing to show but the way out.
     if (state === "unmanaged") {

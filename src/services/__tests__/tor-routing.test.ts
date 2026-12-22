@@ -8,11 +8,10 @@
 // file also pins the one place they still differ.
 //
 // Android installs no WebSocket shim. iOS gives nostr-tools RelayWebSocket,
-// because React Native's own cannot speak SOCKS5 there. Android needs no such
-// swap: the proxy is installed one layer lower, into the OkHttp client that
-// `fetch` and WebSocket are both built from, so every socket the app opens is
-// already covered. Asserting that here is what stops somebody "fixing" the
-// asymmetry by installing a shim that would do nothing but break relay traffic.
+// because React Native's own cannot speak SOCKS5 there. On Android the proxy
+// sits one layer lower, in the OkHttp client that `fetch` and WebSocket are
+// both built from, so every socket the app opens is already covered and a shim
+// would only break relay traffic.
 
 const mockGetTorStatus = jest.fn<
   Promise<{
@@ -59,10 +58,9 @@ const mockSetTorBridgeLines = jest.fn((next: string) => {
   mockBridgeLines = next;
 });
 
-// Writes back, the way the real store does. A mock that lets code persist a
-// preference and then read the old value hides exactly the bug this suite is
-// meant to catch: the enable path sets torEnabled before awaiting the bootstrap
-// and re-reads it afterwards to confirm the user still wants Tor.
+// Writes back, the way the real store does: the enable path sets torEnabled
+// before awaiting the bootstrap and re-reads it afterwards to confirm the user
+// still wants Tor.
 const mockSetTorEnabled = jest.fn((next: boolean) => {
   mockTorEnabled = next;
 });
@@ -232,8 +230,8 @@ describe("enabling Tor on Android", () => {
   });
 
   test("never swaps the WebSocket implementation", async () => {
-    // The whole point of the Android design. A shim here would replace working
-    // relay sockets with ones dialing a native module that does not exist.
+    // A shim here would replace working relay sockets with ones dialing a
+    // native module that does not exist.
     primeTorRoutingOnStartup();
     await setTorRouting(true);
     await setTorRouting(false);
@@ -292,7 +290,7 @@ describe("enabling Tor on Android", () => {
   });
 
   test("consent withdrawn during the bootstrap is not overridden", async () => {
-    // Sixty seconds is long enough to toggle Tor back off, or to panic wipe. An
+    // The wait is long enough to toggle Tor back off, or to panic wipe. An
     // enable resolving afterwards must not assert routing over sockets that are
     // back on the clear net.
     mockAwaitTorReady.mockImplementation(async () => {
@@ -1124,7 +1122,7 @@ describe("a bridge mode with nothing to apply", () => {
     const result = await setTorRouting(true);
 
     // Starting here would give a direct connection while the screen says
-    // bridges are on, which is the failure this whole path exists to prevent.
+    // bridges are on.
     expect(result.ok).toBe(false);
     // Its own reason, so the screen can say which bridges are missing rather
     // than blaming the network.

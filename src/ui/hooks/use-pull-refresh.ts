@@ -12,12 +12,11 @@
 // where the accent is near-white and the puck defaults to white: a white spinner
 // on a white disc reads as a blank circle.
 //
-// Deliberately a hook and NOT a wrapper component. On Android, ScrollView
-// renders `refreshControl` as the PARENT of the scroll view, via
-// `cloneElement(refreshControl, {style}, <NativeScrollView/>)`. A wrapper that
-// did not forward both the injected style and the children would drop the entire
-// scrollable content. Spreading props keeps a real RefreshControl at each call
-// site, which is the only shape that clone is safe with.
+// A hook and NOT a wrapper component. On Android, ScrollView renders
+// `refreshControl` as the PARENT of the scroll view, via
+// `cloneElement(refreshControl, {style}, <NativeScrollView/>)`, so a wrapper
+// that did not forward both the injected style and the children would drop the
+// entire scrollable content.
 
 import { useMemo } from "react";
 import { useThemeColors } from "../theme";

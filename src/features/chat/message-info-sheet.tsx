@@ -1,7 +1,6 @@
 // Message info: the delivery timeline for one of your own outgoing messages,
-// the "i" / "Message info" action from the long-press menu. Mirrors WhatsApp's
-// info screen: a preview of the message, then when it was sent, delivered and
-// read.
+// opened from "Message info" in the long-press menu. A preview of the message,
+// then when it was sent, delivered and read.
 //
 // What each scope can honestly say differs, so each gets its own answer:
 //
@@ -69,8 +68,8 @@ export default function MessageInfoSheet({
   const deliveredAtMs = message?.deliveredAtMs ?? message?.readAtMs;
 
   // Live rather than sampled at send time: people walk in and out of range, and
-  // the sheet is opened to ask the question now. All three stores are
-  // subscribed, so an open sheet updates as the mesh changes.
+  // the sheet answers for now. All three stores are subscribed, so an open
+  // sheet updates as the mesh changes.
   const groupRoster = useGroupStore((s) => {
     const c = message?.channel ?? "";
     if (!isGroupChannel(c)) return undefined;
@@ -133,8 +132,7 @@ export default function MessageInfoSheet({
             )}
             {/* Queued has not left the device, so it gets its own line rather
                 than falling through to "Sent" below. Same glyph and wording as
-                the bubble's hourglass, so the two never disagree about the
-                same message. */}
+                the bubble's hourglass. */}
             {status === "queued" && (
               <InfoLine
                 styles={styles}
@@ -146,8 +144,8 @@ export default function MessageInfoSheet({
             )}
 
             {/* The sender took an ecash payment back. Terminal, so it replaces
-                the Sent/Delivered/Read lines below rather than adding to them:
-                those would describe a payment that no longer exists. */}
+                the Sent/Delivered/Read lines below, which would describe a
+                payment that no longer exists. */}
             {status === "reclaimed" && (
               <InfoLine
                 styles={styles}
@@ -208,10 +206,8 @@ export default function MessageInfoSheet({
                       />
                     </>
                   )}
-                  {/* A group can say how much of its roster is within reach,
-                      which is the question that matters on a mesh: not "did
-                      they read it" but "did it get out". Deliberately not
-                      dressed up as delivery, since nothing confirmed it. */}
+                  {/* A group can say how much of its roster is within reach.
+                      Not presented as delivery, since nothing confirmed it. */}
                   {isGroup && reach !== null && (
                     <InfoLine
                       styles={styles}

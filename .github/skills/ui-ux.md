@@ -39,11 +39,9 @@ The design system's values and the interaction rules behind them, for anyone add
 
 ## The Rule
 
-A value is right when a rule produced it and wrong when somebody picked it.
+Derive a value from a rule, never by eye. Most of the rules here are about relationships between elements: radius against padding, a target against the thing it represents, one gesture's timing against the same gesture elsewhere.
 
-Quality lives in the relationships between elements, not in any element: radius against padding, target against the thing it represents, one gesture's timing against the same gesture elsewhere. None of it shows in a screenshot; all of it shows in the hand.
-
-Corollary: solving something once is half the job. It is finished when the answer is a token, a shared component, or a lint rule. Drift is a correct decision that never propagated.
+A fix is finished when it is a token, a shared component or a lint rule, so every screen gets it.
 
 ## Every Tap Reports
 
@@ -63,7 +61,7 @@ style={({ pressed }) => [styles.cta, pressed && styles.ctaPressed]}
 
 A row cannot dim: a white row on an off-white page loses nothing visible. An accent button cannot darken: its fill is the accent, so darkening means recoloring the label, which reads as a state change. Always the `style={({ pressed }) => ...}` callback, never component state, which re-renders twice per tap.
 
-Feedback under 400 ms is the point (Doherty). Anything slower needs its own progress.
+Feedback lands within 400 ms (Doherty). Anything slower needs its own progress.
 
 ## Targets Match Their Meaning
 
@@ -82,11 +80,9 @@ Grow **height only** when targets are adjacent. Two 44pt-wide targets whose cent
 inner radius = outer radius - padding
 ```
 
-A rounded box inside a rounded box holds a constant gap around the corner only at that value. Too large and the corners bulge toward each other, too small and they pinch. The eye registers it without naming it.
+A rounded box inside a rounded box holds a constant gap around the corner only at that value. Too large and the corners bulge toward each other, too small and they pinch.
 
 The scales are built to compose. `Radius.lg` minus `Spacing.xs`, `sm` or `md` lands exactly on `Radius.md`, `sm` or `xs`. Above `lg` they stop lining up, so compute the value rather than reaching for the nearest token.
-
-A hand-typed radius sitting next to a token is the tell that someone eyeballed it.
 
 ## Optical, Not Mathematical
 
@@ -105,7 +101,7 @@ A group's hairline insets to where the **label** starts, never to the row's padd
 const ROW_LABEL_INSET = SETTING_ICON_WIDTH + Spacing.base + Spacing.sm; // derived, not typed
 ```
 
-Things that are the same object must match in **every** property. Three badges at the same size with three different line heights are three objects to the eye.
+Things that are the same object must match in **every** property: badges of one size share one line height too.
 
 ## Contrast Floors
 
@@ -121,17 +117,17 @@ Shadows do not read on a dark canvas, so anything relying on one for separation 
 
 ## Speak the User's Language
 
-Nielsen's second heuristic. Never surface protocol vocabulary. "0 mints, 0 proofs" is the wallet describing its own plumbing in the most prominent slot on the screen.
+Nielsen's second heuristic. Never surface protocol vocabulary, such as "0 mints, 0 proofs" on the wallet card.
 
-Say nothing rather than something empty. A card with nothing to report reports nothing; the conditional notes that appear only when relevant are the ones that read as personal.
+Show nothing rather than something empty. A note appears only when it is relevant.
 
 An alert demands a tap for news nobody needs to acknowledge. Use `Toast` or an in-place tick for confirmations, and keep an alert only where it carries information the user must act on. Never delete real information just to remove a dialog.
 
 ## Motion and Haptics
 
-Durations come from `Duration`, so a list reorder, a sheet dismissal and a toast fade read as one app moving. Reanimated defaults to `ReduceMotion.System` and needs no second gate; anything on `Animated` does, via `useReducedMotion()` from `src/ui/hooks/use-reduced-motion.ts`. `AppModal` already turns a sliding Modal into a fade.
+Durations come from `Duration`, so motion matches across screens. Reanimated defaults to `ReduceMotion.System` and needs no second gate; anything on `Animated` does, via `useReducedMotion()` from `src/ui/hooks/use-reduced-motion.ts`. `AppModal` already turns a sliding Modal into a fade.
 
-Haptics come from `@platform/haptics` by name, never `expo-haptics` directly. This is lint-enforced. A gesture threshold that changes the outcome earns a tick, because a threshold is otherwise invisible: the scrim fades continuously and says nothing about where the line is.
+Haptics come from `@platform/haptics` by name, never `expo-haptics` directly. This is lint-enforced. A gesture threshold that changes the outcome earns a tick, because nothing on screen shows where it is.
 
 On Android, a verb that answers a touch plays a system haptic constant, which honors the touch feedback switch. A verb that answers an event (a payment settling, a message arriving, a ring) stays a vibration, so that switch never mutes news. A new verb picks its side by the same test.
 

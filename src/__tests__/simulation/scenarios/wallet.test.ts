@@ -66,10 +66,9 @@ const android = (id: string, seedByte: number): DeviceSpec => ({
   internetEnabled: true,
 });
 
-// Rewrite a token so it claims twice what the mint signed, which is the forgery
-// worth defending against: the payload still decodes and still names a real
-// keyset, so nothing short of checking the witness against the mint's keys can
-// tell it apart from the genuine article.
+// Rewrite a token so it claims twice what the mint signed. The payload still
+// decodes and still names a real keyset, so only checking the witness against
+// the mint's keys can tell it apart.
 function tamperToken(raw: string): string {
   const decoded = getDecodedToken(raw, []);
   const proofs = decoded.proofs.map((p, i) => ({
@@ -149,7 +148,7 @@ test("W01 a mint that speaks real BDHKE issues verifiable ecash", async () => {
   );
   // Minted proofs come straight from the mint, so nothing is pending its word
   // on whether they are unspent. The offline DLEQ check is a separate question
-  // and is covered by W14.
+  // (W14).
   s.check(
     "nothing is left waiting on the mint to confirm it",
     alice.unverifiedBalance() === 0,
@@ -183,8 +182,7 @@ test("W02 ecash moves device to device with no mint reachable", async () => {
     `alice=${before.alice} bob=${before.bob}`,
   );
 
-  // The mint goes away entirely: this is the dead-zone case the whole feature
-  // exists for.
+  // The mint goes away entirely: the dead zone.
   mint.setConditions({ offline: true });
 
   const prepared = await alice.prepareSend(120);
@@ -201,7 +199,7 @@ test("W02 ecash moves device to device with no mint reachable", async () => {
     `reserved=${alice.reservedBalance()} spendable=${alice.balance()}`,
   );
 
-  // Hand it over as a chat message, which is how a payment actually travels.
+  // Hand it over as a chat message, which is how a payment travels.
   if (prepared !== null) {
     alice.send(`dm:${bob.peerID}`, prepared);
     await waitFor(
@@ -210,9 +208,8 @@ test("W02 ecash moves device to device with no mint reachable", async () => {
       20_000,
     );
   }
-  // Offline there is no change, so the amount that actually moves is whatever
-  // the wallet had to reserve to cover 120. Asserting on 120 would be asserting
-  // that change exists offline, which is the one thing Cashu cannot do.
+  // Offline there is no change, so the amount that moves is whatever the wallet
+  // had to reserve to cover 120.
   const handedOver = alice.reservedBalance();
   const received = await bob.receiveToken(prepared ?? "");
   s.check("bob could claim the token with no internet", received);
@@ -266,8 +263,8 @@ test("W03 the same token cannot be redeemed twice", async () => {
   for (const d of devices) await d.addMint(mint.url);
   await alice.depositSats(500);
 
-  // Whoever holds a bearer token can try to spend it. Alice hands the same one
-  // to two people, and only the mint resolves it.
+  // Alice hands the same bearer token to two people, and only the mint resolves
+  // it.
   const token = await alice.prepareSend(64);
   s.check("a token was produced", token !== null);
   if (token === null) {
@@ -322,11 +319,9 @@ test("W04 an undelivered send is reclaimable rather than lost", async () => {
 
   const token = await alice.prepareSend(100);
   s.check("a token was prepared", token !== null);
-  // Offline there is no change: the wallet cannot make exactly 100 out of
-  // {256, 32, 8, 4}, so it spends the smallest set that covers it and the
-  // difference goes to the recipient. That is the documented behavior, and the
-  // number to assert is "something left the balance and is accounted for", not
-  // a figure that assumes change exists.
+  // Offline there is no change, and {256, 32, 8, 4} cannot make exactly 100, so
+  // the wallet spends the smallest set that covers it and the difference goes
+  // to the recipient. The checks are therefore bounds, not an exact figure.
   const reserved = alice.reservedBalance();
   s.check(
     "the value left the spendable balance",
@@ -456,8 +451,8 @@ test("W05 a mint that dies mid-swap does not destroy the input proofs", async ()
   await bob.receiveToken(token ?? "");
   // The swap did not complete, so bob holds nothing from it yet: no balance,
   // verified or not, and one swap kept on disk to replay, which is how the
-  // value comes back (W17). What must never happen is credit for money the
-  // mint may never sign for.
+  // value comes back (W17). He must never be credited for money the mint may
+  // never sign for.
   s.check(
     "bob is credited nothing, and keeps the swap to replay",
     bob.balance() === 0 &&
@@ -465,8 +460,7 @@ test("W05 a mint that dies mid-swap does not destroy the input proofs", async ()
       bob.pendingSwapPreviews() === 1,
     `bob balance=${bob.balance()} unverified=${bob.unverifiedBalance()} previews=${bob.pendingSwapPreviews()}`,
   );
-  // Burned at the mint with no signatures sent back, which is what makes this
-  // the nasty case rather than an ordinary refusal.
+  // Burned at the mint with no signatures sent back.
   const inputs = getDecodedToken(token ?? "", []).proofs;
   s.check(
     "and the mint really did burn the inputs without completing the swap",
@@ -474,8 +468,8 @@ test("W05 a mint that dies mid-swap does not destroy the input proofs", async ()
     `${inputs.filter((p) => mint.isSpent(p.secret)).length}/${inputs.length} inputs spent at the mint`,
   );
 
-  // The honest position afterward: alice's reserve still shows the value as
-  // hers until the mint says otherwise, and the app must not report it twice.
+  // Alice's reserve still shows the value as hers until the mint says
+  // otherwise, and the app must not report it twice.
   s.check(
     "alice's books still balance",
     alice.totalHeld() === 400,
@@ -505,16 +499,12 @@ test("W06 a locked nutzap that reached its owner late stops looking pending", as
   // The state a nutzap lands in when the relay refuses the kind 9321 and no
   // transport carries the token either: the proofs are gone from alice's wallet
   // (locked to bob's key, so not hers to reclaim), there is no reservation, and
-  // the transaction sits pending holding the token as the only way to the money.
-  //
-  // Staged rather than driven, because the fabric cannot make a relay refuse a
-  // publish. Everything after this point is real: a real token, a real mint, and
-  // the real reconcile.
+  // the transaction sits pending holding the token as the only way to the
+  // money. The state is staged; the token, the mint and the reconcile after it
+  // are real.
   //
   // 200 is not a sum of the denominations alice holds, so the token is the
-  // smallest one that covers it. Asserting on the real figure rather than the
-  // requested one is the point: an inexact offline send overpays, and a test
-  // that pretended otherwise would be hiding it.
+  // smallest one that covers it, and the checks use that figure.
   const token = await alice.prepareSend(200);
   const sent = 224;
   const txId = alice.lastSendTxId();
@@ -534,7 +524,7 @@ test("W06 a locked nutzap that reached its owner late stops looking pending", as
 
   // The outbox gets it there and bob redeems it. Nothing tells alice: no
   // receipt, no relay event, no reservation. Only the nutzap pass in reconcile
-  // stops it sitting in Activity forever, offering a token already spent.
+  // stops it sitting in Activity, offering a token already spent.
   await bob.receiveToken(token ?? "");
   s.check(
     "bob really did redeem it",
@@ -568,9 +558,8 @@ test("W07 a nutzap crosses the internet, locked to a key only the recipient hold
   mint.install();
   const relay = new RelayFabric(s.world);
   const radio = new RadioFabric(s.world);
-  // No radio link between them on purpose: this is the rail for someone you
-  // cannot reach over Bluetooth, which is the only time the ladder reaches for
-  // NIP-61 at all.
+  // No radio link between them: this is the rail for someone you cannot reach
+  // over Bluetooth, the only time the ladder reaches for NIP-61.
   const alice = SimDevice.create(s.world, android("alice", 11), relay);
   const bob = SimDevice.create(s.world, android("bob", 22), relay);
   radio.add(alice);
@@ -610,7 +599,7 @@ test("W07 a nutzap crosses the internet, locked to a key only the recipient hold
     result?.final === true,
   );
   // Nothing is reserved on a nutzap: the coins were swapped into new ones bound
-  // to bob's key. Offering a reclaim here would be offering money that is gone.
+  // to bob's key, so there is nothing to offer a reclaim on.
   s.check(
     "alice holds no reservation against it",
     alice.reservedBalance() === 0,
@@ -769,9 +758,8 @@ test("W08 withdrawing to Lightning returns the unused routing reserve", async ()
   const mint = new MintFabric(s.world);
   mint.install();
   // A real mint cannot know the Lightning fee before it routes, so it holds
-  // back a reserve and refunds what it did not spend. Quoting exactly is the
-  // easy case; this is the one where sats go missing if the change path is
-  // wrong, because the reserve leaves the wallet either way.
+  // back a reserve and refunds what it did not spend. The reserve leaves the
+  // wallet either way, so sats go missing if the change path is wrong.
   mint.setConditions({ meltFeeReserve: 16, meltActualFee: 3 });
   const { devices } = room(s, [android("alice", 11)]);
   const [alice] = devices;
@@ -804,7 +792,7 @@ test("W08 withdrawing to Lightning returns the unused routing reserve", async ()
     result?.fee === 3,
     `fee=${String(result?.fee)}`,
   );
-  // The arithmetic that matters: exactly amount + real fee left the wallet.
+  // Exactly amount + real fee left the wallet.
   s.check(
     "alice is down the invoice plus the real fee, and nothing else",
     alice.totalHeld() === before - 103,
@@ -846,10 +834,9 @@ test("W09 a Lightning payment that fails gives the money back", async () => {
     "the withdrawal reports failure rather than success",
     result === null,
   );
-  // The mint paid nobody, so the proofs it was offered are still good. A wallet
-  // that left them reserved would show the user a balance they cannot spend,
-  // and one that dropped them would have burned the money for a payment that
-  // never happened.
+  // The mint paid nobody, so the proofs it was offered are still good. Left
+  // reserved, they would show as a balance the user cannot spend; dropped, they
+  // would be burned for a payment that never happened.
   s.check(
     "every sat is still alice's",
     alice.totalHeld() === before,
@@ -861,8 +848,8 @@ test("W09 a Lightning payment that fails gives the money back", async () => {
     `spendable=${alice.balance()} reserved=${alice.reservedBalance()}`,
   );
 
-  // And it must be genuinely spendable, not merely counted: the mint never
-  // marked those proofs spent, so a real withdrawal should now succeed.
+  // The mint never marked those proofs spent, so a real withdrawal should now
+  // succeed.
   mint.setConditions({ meltFails: false, meltActualFee: 2 });
   const retry = await alice.withdraw(simInvoice(100));
   s.check(
@@ -927,11 +914,10 @@ test("W10 a wiped phone gets its money back from twelve words", async () => {
     `unverified=${alice.unverifiedBalance()}`,
   );
 
-  // The counter test. Restore has to push the derivation cursor past everything
-  // the mint has already signed, or the very next swap re-derives a blinded
-  // message the mint has seen and is refused as a duplicate. That failure does
-  // not show up in the balance: it shows up the first time the user tries to
-  // spend, which is the worst possible moment to discover it.
+  // Restore has to push the derivation cursor past everything the mint has
+  // already signed, or the very next swap re-derives a blinded message the mint
+  // has seen and is refused as a duplicate. The balance does not show that
+  // failure; the first attempt to spend does.
   const token = await alice.prepareSend(64);
   s.check(
     "and spending after a restore still works",
@@ -968,9 +954,9 @@ test("W11 a withdrawal whose answer never arrives is resolved, not guessed", asy
   const result = await alice.withdraw(simInvoice(100));
   s.check("the withdrawal could not report success", result === null);
 
-  // The only honest position: the money is neither spendable nor written off.
-  // Releasing it would let the user spend proofs the mint has already burned;
-  // dropping it would throw away the routing reserve the mint is holding.
+  // The money is neither spendable nor written off. Releasing it would let the
+  // user spend proofs the mint has already burned; dropping it would throw away
+  // the routing reserve the mint is holding.
   s.check(
     "the coins stay reserved rather than being handed back",
     alice.reservedBalance() > 0,
@@ -991,7 +977,7 @@ test("W11 a withdrawal whose answer never arrives is resolved, not guessed", asy
     `reserved=${alice.reservedBalance()}`,
   );
   // 13 of the 16 sat reserve comes back, recovered from the blank outputs the
-  // wallet stored BEFORE the request. Without those it would be gone for good.
+  // wallet stored before the request. Without those it would be gone for good.
   s.check(
     "and recovered the unused routing reserve from the stored blanks",
     alice.totalHeld() === before - 103,
@@ -1009,9 +995,8 @@ test("W21 a withdrawal whose change is unreachable is not read as a refusal", as
   }));
   const mint = new MintFabric(s.world);
   mint.install();
-  // The reading of the error is what decides whether money survives here. The
-  // invoice is paid and the inputs are burned, so handing the proofs back the
-  // way an ordinary melt failure demands would show a balance the mint has
+  // The invoice is paid and the inputs are burned, so handing the proofs back,
+  // as an ordinary melt failure demands, would show a balance the mint has
   // already spent, and drop the blanks that are the only route to the reserve.
   mint.setConditions({
     meltFeeReserve: 16,
@@ -1039,8 +1024,8 @@ test("W21 a withdrawal whose change is unreachable is not read as a refusal", as
     `before=${before} after=${alice.totalHeld()}`,
   );
 
-  // The quote is the authority, exactly as it is for a lost response. It says
-  // PAID, so the transaction closes on what the mint actually did.
+  // The quote is the authority, as it is for a lost response. It says PAID, so
+  // the transaction closes on what the mint did.
   await alice.reconcile();
 
   s.check(
@@ -1066,16 +1051,15 @@ test("W12 a balance split across two mints can be moved onto one", async () => {
     title: "consolidate: melt at the source, mint at the destination",
     seed: 112,
   }));
-  // Two mints at once. A Cashu token names exactly one mint, so a balance split
-  // between them genuinely cannot pay a sum neither covers: that is a protocol
-  // fact, not a UI limitation, and moving value between them means a real
+  // A Cashu token names exactly one mint, so a balance split between two cannot
+  // pay a sum neither covers, and moving value between them means a real
   // Lightning round trip.
   const mintA = new MintFabric(s.world, "https://mint-a.test");
   const mintB = new MintFabric(s.world, "https://mint-b.test");
-  // A non-zero reserve at the source is what makes this realistic. Consolidate
-  // deliberately under-shoots to leave room for the Lightning fee, and with no
-  // reserve there are no blank outputs, so that headroom would be lost to the
-  // mint rather than refunded. Real mints quote a reserve; so does this one.
+  // A non-zero reserve at the source, as real mints quote. Consolidate
+  // under-shoots to leave room for the Lightning fee, and with no reserve there
+  // are no blank outputs, so that headroom would be lost to the mint rather
+  // than refunded.
   mintA.setConditions({ meltFeeReserve: 8, meltActualFee: 1 });
   mintA.install();
   mintB.install();
@@ -1103,11 +1087,9 @@ test("W12 a balance split across two mints can be moved onto one", async () => {
     alice.balanceAt(mintB.url) === beforeB + (moved?.received ?? -1),
     `B=${alice.balanceAt(mintB.url)} was ${beforeB} received=${String(moved?.received)}`,
   );
-  // Consolidate has to under-shoot: it cannot know the Lightning fee before
-  // quoting, so it holds a buffer back and the unused part returns as change to
-  // the SOURCE mint. The user ends up heavily weighted onto one mint rather
-  // than perfectly emptied, which is the honest outcome of a fee it cannot
-  // predict, not a bug.
+  // Consolidate cannot know the Lightning fee before quoting, so it holds a
+  // buffer back and the unused part returns as change to the source mint, which
+  // is left with a little rather than perfectly emptied.
   s.check(
     "the bulk of the source balance made it across",
     (moved?.received ?? 0) >= 230,
@@ -1120,9 +1102,8 @@ test("W12 a balance split across two mints can be moved onto one", async () => {
     alice.totalHeld() === before - (moved?.fee ?? 0),
     `held=${alice.totalHeld()} before=${before} fee=${String(moved?.fee)}`,
   );
-  // The reserve was 8 and the route cost 1. Reporting 8 would be telling the
-  // user a move cost eight times what it did, and would disagree with the
-  // balance in front of them.
+  // The reserve was 8 and the route cost 1. Reporting 8 would disagree with the
+  // balance in front of the user.
   s.check(
     "and the fee reported is what the route charged, not the reserve held",
     moved?.fee === 1,
@@ -1186,8 +1167,7 @@ test("W13 Tor on iOS blocks mint traffic instead of leaking it", async () => {
     `held=${iphone.totalHeld()} reserved=${iphone.reservedBalance()}`,
   );
 
-  // The offline paths are the whole point of the app and must be unaffected:
-  // building a token touches no mint.
+  // The offline paths must be unaffected: building a token touches no mint.
   const token = await iphone.prepareSend(64);
   s.check(
     "but handing ecash to someone still works with Tor up",
@@ -1217,8 +1197,8 @@ test("W14 a tampered token is refused in a dead zone, a real one is not", async 
   await alice.walletReady();
   await bob.walletReady();
   await alice.addMint(mint.url);
-  // Bob must know the mint's keys BEFORE the lights go out. Cached keys are
-  // what makes the check possible offline, and fetching them is an online act.
+  // Bob must know the mint's keys before the mint goes away: the offline check
+  // uses the cached keys, and fetching them is an online act.
   await bob.addMint(mint.url);
   await alice.depositSats(500);
   await waitFor(s.world, () => alice.peers().includes(bob.peerID), 20_000);
@@ -1246,11 +1226,9 @@ test("W14 a tampered token is refused in a dead zone, a real one is not", async 
     `dleq=${accepted?.dleq ?? "none"}`,
   );
 
-  // The attack, built from a SECOND token bob has never seen. Tampering with
-  // the one he just accepted would prove nothing: those secrets are already in
-  // his wallet, so the duplicate check refuses it before the witness is ever
-  // examined, and the forgery gate could be removed entirely without the
-  // scenario noticing.
+  // The attack, built from a second token bob has never seen. The secrets of
+  // the one he just accepted are already in his wallet, so the duplicate check
+  // would refuse it before the witness is ever examined.
   const second = await alice.prepareSend(32);
   s.check("alice built a second, unseen token", second !== null);
   if (second === null) {
@@ -1606,9 +1584,8 @@ test("W28 a token from before a key rotation still pays", async () => {
 
 test("W15 an unpaid invoice mints nothing, however hard the user taps", async () => {
   // Tapping "I've paid" before the payment settles, or after it failed. The
-  // mint has had no money, so the only correct outcome is a refusal. Minting
-  // here would create coins backed by nothing, and the wallet would show a
-  // balance that no mint will honor.
+  // mint has had no money, so minting here would create coins backed by
+  // nothing.
   const s = (scenario = new Scenario({
     id: "W15",
     title: "claiming a deposit whose invoice was never paid",
@@ -1640,8 +1617,8 @@ test("W15 an unpaid invoice mints nothing, however hard the user taps", async ()
     `mint issued ${mint.totalIssued}`,
   );
 
-  // The invoice is paid for real, and the same tap now works. This is what
-  // makes the refusal a "not yet" rather than a dead end.
+  // The invoice is paid for real, and the same tap now works: the refusal was a
+  // "not yet".
   mint.setConditions({ depositUnpaid: false });
   const retried = await alice.depositSats(500);
   s.check("paying the invoice makes the same claim succeed", retried);
@@ -1658,12 +1635,11 @@ test("W15 an unpaid invoice mints nothing, however hard the user taps", async ()
 test("W16 a balance the mint has already spent does not linger", async () => {
   // The phantom balance a lost swap response leaves behind. The mint took the
   // inputs, the answer never arrived, so the wallet still lists proofs the mint
-  // considers spent. Nothing pending records it, which is why the other
-  // reconcile passes cannot find it: they all follow a transaction.
+  // considers spent. Nothing pending records it, so the other reconcile passes,
+  // which all follow a transaction, cannot find it.
   //
-  // Left alone the number is not merely stale, it is a trap. The next send
-  // selects those proofs and fails at the mint, and the user is told they have
-  // money they cannot spend.
+  // Left alone, the next send selects those proofs and fails at the mint, and
+  // the user is told they have money they cannot spend.
   const s = (scenario = new Scenario({
     id: "W16",
     title: "reconcile drops proofs the mint reports spent",
@@ -1678,8 +1654,8 @@ test("W16 a balance the mint has already spent does not linger", async () => {
   await alice.depositSats(500);
   s.check("alice starts with the deposit", alice.balance() === 500);
 
-  // Spend half of them behind the wallet's back, which is exactly what the mint
-  // sees after a swap whose response was lost.
+  // Spend half of them behind the wallet's back, as the mint sees it after a
+  // swap whose response was lost.
   const amounts = new Map(
     Object.values(
       alice.store("walletStore").getState().proofs as Record<
@@ -1725,18 +1701,17 @@ test("W16 a balance the mint has already spent does not linger", async () => {
 });
 
 test("W17 a swap whose answer never came back is replayed, not written off", async () => {
-  // The failure the rest of the wallet has no answer for. A melt can ask its
-  // quote what happened and a deposit can ask its; a swap has neither. The mint
-  // takes the inputs, signs the outputs, and answers exactly once, so a
-  // connection that gives out on the way back leaves the money spent at the mint
-  // and the outputs nowhere: the blinding factors that would unblind them were
-  // only ever in the memory of the call that sent the request.
+  // A melt can ask its quote what happened and a deposit can ask its; a swap
+  // has neither. The mint takes the inputs, signs the outputs, and answers
+  // exactly once, so a connection that gives out on the way back leaves the
+  // money spent at the mint and the outputs nowhere: the blinding factors that
+  // would unblind them were only in the memory of the call that sent the
+  // request.
   //
-  // What makes it survivable is that the prepared swap is written to disk before
-  // the request leaves, so both the exact request and the blinding factors
-  // outlive the process. Replaying that request against a mint implementing
-  // NUT-19 is answered from its cache with the signatures it produced the first
-  // time.
+  // It is survivable because the prepared swap is written to disk before the
+  // request leaves, so both the exact request and the blinding factors outlive
+  // the process. Replaying that request against a mint implementing NUT-19 is
+  // answered from its cache with the signatures it produced the first time.
   const s = (scenario = new Scenario({
     id: "W17",
     title: "lost swap response recovered from the persisted preview (NUT-19)",
@@ -1759,10 +1734,9 @@ test("W17 a swap whose answer never came back is replayed, not written off", asy
   const handedOver = alice.reservedBalance();
   alice.confirmLastSend();
 
-  // The network goes down for longer than cashu-ts will retry. That bound
-  // matters: a single dropped response is already handled inside the library
-  // against a NUT-19 mint, so an outage is the only thing that reaches the
-  // wallet's own recovery.
+  // The network goes down for longer than cashu-ts will retry. A single dropped
+  // response is already handled inside the library against a NUT-19 mint, so
+  // only an outage reaches the wallet's own recovery.
   mint.setConditions({ swapResponseLost: true });
   const received = await bob.receiveTokenResult(token);
 
@@ -1781,24 +1755,22 @@ test("W17 a swap whose answer never came back is replayed, not written off", asy
     bob.unverifiedBalance() === bob.balance() && bob.balance() === handedOver,
     `balance=${bob.balance()} unverified=${bob.unverifiedBalance()}`,
   );
-  // The bit that makes the rest possible. Without a preview on disk there is
-  // nothing to replay and nothing that names the outputs the mint is holding.
+  // Without a preview on disk there is nothing to replay and nothing that names
+  // the outputs the mint is holding.
   s.check(
     "and the swap is on disk, waiting to be replayed",
     bob.pendingSwapPreviews() === 1,
     `previews=${bob.pendingSwapPreviews()}`,
   );
 
-  // The OS reclaims the process and bob opens the app again later. Everything
-  // in memory is gone; only what was written survives.
+  // The OS reclaims the process and bob opens the app again later.
   bob.relaunch();
   await bob.walletReady();
   mint.setConditions({ swapResponseLost: false });
 
-  // Bob pulls to refresh before anything has reconciled, which is one tap away
-  // on the Wallet screen. The mint will call these proofs spent, because they
-  // are, and a refresh that acted on that would empty the balance seconds
-  // before the replay refilled it.
+  // Bob pulls to refresh before anything has reconciled. The mint will call
+  // these proofs spent, because they are, and a refresh that acted on that
+  // would empty the balance just before the replay refilled it.
   await bob.refreshWallet();
   s.check(
     "a refresh before the replay does not take the money away and give it back",
@@ -1827,7 +1799,7 @@ test("W17 a swap whose answer never came back is replayed, not written off", asy
     bob.pendingSwapPreviews() === 0,
     `previews=${bob.pendingSwapPreviews()}`,
   );
-  // The proofs bob now holds have to be the swap's OUTPUTS, not the burned
+  // The proofs bob now holds have to be the swap's outputs, not the burned
   // inputs he stored while the answer was in doubt. A balance made of spent
   // proofs looks identical until he tries to spend it, so ask the mint: the
   // NUT-07 pass inside a refresh drops anything it says is gone.
@@ -1851,10 +1823,9 @@ test("W20 a mint that charges input fees is paid what it asks, and no more", asy
   // parts per thousand per input, which under NUT-02's round-the-total-up rule
   // is a whole sat on any spend of ten proofs or fewer.
   //
-  // Two claims are on the line, and both are things the wallet says out loud.
   // The Send sheet promises "they receive N" while showing a larger figure
   // leaving the balance, which is only true if the sender covers the fee the
-  // RECIPIENT will pay on their swap. And a melt has to be funded for the
+  // recipient will pay on their swap. And a melt has to be funded for the
   // invoice, the routing reserve and the input fee together, or the mint
   // refuses it a sat short after the user has already confirmed.
   const s = (scenario = new Scenario({
@@ -1906,7 +1877,7 @@ test("W20 a mint that charges input fees is paid what it asks, and no more", asy
   alice.confirmLastSend();
 
   s.check("bob redeemed it at the mint", received);
-  // The claim the Send sheet makes. Bob asked for nothing and reads 100.
+  // Bob asked for nothing and reads 100, as the Send sheet promised.
   s.check(
     "so 'send 100' really did mean 'they get 100'",
     bob.balance() === 100,
@@ -1917,16 +1888,16 @@ test("W20 a mint that charges input fees is paid what it asks, and no more", asy
     mint.feesCollected === handedOver - 100,
     `fees=${mint.feesCollected} handed over ${handedOver}`,
   );
-  // Conservation, with the term that only exists once a mint charges. Nothing
-  // was created or destroyed; the difference is not lost, it is the mint's.
+  // Conservation, with the term that only exists once a mint charges: the
+  // difference is the mint's.
   s.check(
     "and every sat is accounted for",
     alice.totalHeld() + bob.totalHeld() + mint.feesCollected === 511,
     `alice=${alice.totalHeld()} bob=${bob.totalHeld()} fees=${mint.feesCollected}`,
   );
 
-  // The melt side. Getting this wrong is worse than a mispriced send, because
-  // the refusal lands after the user has confirmed the payment.
+  // The melt side. Mispriced, it is refused after the user has confirmed the
+  // payment.
   const feesBefore = mint.feesCollected;
   const heldBefore = alice.totalHeld();
   const withdrawn = await alice.withdraw(simInvoice(64));
@@ -1943,7 +1914,7 @@ test("W20 a mint that charges input fees is paid what it asks, and no more", asy
     `fees=${mint.feesCollected} was ${feesBefore}`,
   );
   // 64 left over Lightning, 1 went to the route, and the rest of what the mint
-  // took is fees. Anything else on either side is a sat invented or destroyed.
+  // took is fees.
   s.check(
     "and the books still close across the mint, both phones and Lightning",
     alice.totalHeld() ===
@@ -1966,9 +1937,9 @@ test("W19 a withdrawal does not lock the whole balance while Lightning routes", 
   // can sit in routing for minutes.
   //
   // Nothing is lost (`prepareMelt` sizes the NUT-08 blanks from the real
-  // overage), but a user who walks out of range with four fifths of their
-  // money locked behind a payment cannot hand anybody ecash. So the selection
-  // is broken up first and only what the payment needs is tied up.
+  // overage), but a user who walks out of range meanwhile could not hand
+  // anybody ecash. So the selection is broken up first and only what the
+  // payment needs is tied up.
   const s = (scenario = new Scenario({
     id: "W19",
     title: "an oversized melt selection is swapped down before it is reserved",
@@ -1976,9 +1947,8 @@ test("W19 a withdrawal does not lock the whole balance while Lightning routes", 
   }));
   const mint = new MintFabric(s.world);
   mint.install();
-  // The melt is left hanging on purpose. A payment that settles immediately
-  // never shows what was tied up, and the whole point is what the user can do
-  // while it is still in flight.
+  // The melt is left hanging: a payment that settles immediately never shows
+  // what was tied up while it was in flight.
   mint.setConditions({
     meltFeeReserve: 8,
     meltActualFee: 1,
@@ -1999,7 +1969,7 @@ test("W19 a withdrawal does not lock the whole balance while Lightning routes", 
   s.check("the withdrawal is still in flight", result === null);
 
   // 108 is the invoice plus the quoted routing reserve. Without the swap down
-  // this reads 512: the entire balance, held against a 100 sat payment.
+  // this reads 512.
   s.check(
     "only what the payment needs is reserved",
     alice.reservedBalance() === 108,
@@ -2016,8 +1986,8 @@ test("W19 a withdrawal does not lock the whole balance while Lightning routes", 
     `held=${alice.totalHeld()}`,
   );
 
-  // The part that matters: the remainder is usable in the dead zone, while the
-  // payment is still unresolved and no mint can be reached.
+  // The remainder is usable in the dead zone, while the payment is still
+  // unresolved and no mint can be reached.
   mint.setConditions({ offline: true });
   const token = await alice.prepareSend(16);
   s.check(
@@ -2028,7 +1998,6 @@ test("W19 a withdrawal does not lock the whole balance while Lightning routes", 
   alice.reclaimLastSend();
   mint.setConditions({ offline: false });
 
-  // And the payment itself still settles.
   await alice.reconcile();
   s.check(
     "the withdrawal settles once the mint can be asked",
@@ -2045,16 +2014,15 @@ test("W19 a withdrawal does not lock the whole balance while Lightning routes", 
 });
 
 test("W18 a mint with no response cache still gives the outputs back", async () => {
-  // NUT-19 is the fast path, not the guarantee. Plenty of mints do not cache,
-  // and against one of those an identical replay is simply a second spend: the
-  // inputs are gone and the request is refused.
+  // Plenty of mints do not cache (NUT-19), and against one of those an
+  // identical replay is a second spend: the inputs are gone and the request is
+  // refused.
   //
-  // The backstop is NUT-09, used in a way a seed scan cannot manage. The exact
-  // blinded messages are on the transaction, so the mint can be asked whether it
-  // ever signed THESE, and a signature coming back is proof the swap completed
-  // along with everything needed to unblind it. It does not depend on the
-  // secrets having been derived from a phrase, because the blinding factors were
-  // persisted rather than re-derived.
+  // The backstop is NUT-09. The exact blinded messages are on the transaction,
+  // so the mint can be asked whether it ever signed these, and a signature
+  // coming back is proof the swap completed along with everything needed to
+  // unblind it. It does not depend on the secrets having been derived from a
+  // phrase, because the blinding factors were persisted rather than re-derived.
   const s = (scenario = new Scenario({
     id: "W18",
     title: "lost swap recovered by NUT-09 from a mint that does not cache",
@@ -2150,8 +2118,8 @@ test("W22 a deposit whose answer never arrives is rebuilt, not written off", asy
       `balance=${alice.balance()}`,
     );
 
-    // The wire comes back. On any launch the wallet asks the mint, sees
-    // ISSUED, and rebuilds the coins from the outputs it kept.
+    // On any launch the wallet asks the mint, sees ISSUED, and rebuilds the
+    // coins from the outputs it kept.
     mint.setConditions({ mintResponseLost: false });
     await alice.reconcile();
     s.check(

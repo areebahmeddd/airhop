@@ -221,8 +221,7 @@ final class AirhopBLEModule: RCTEventEmitter {
     if let restored = AirhopBLERestoration.shared.takeCentral() {
       restored.delegate = self
       centralManager = restored
-      // Must be retained: CoreBluetooth abandons a connection whose
-      // CBPeripheral is deallocated.
+      // Must be retained; see centralLinks.
       for peripheral in AirhopBLERestoration.shared.takeRestoredPeripherals() {
         peripheral.delegate = self
         centralLinks[centralLinkID(for: peripheral)] = peripheral
@@ -507,9 +506,8 @@ final class AirhopBLEModule: RCTEventEmitter {
           "supported": false,
           "poweredOn": false,
           "authorization": "unknown",
-          // Present here as well as in the full answer below: the
-          // reconciler reads every field, and a missing one arrives in
-          // JS as undefined rather than as an error anyone would see.
+          // The reconciler reads every field, and a missing one arrives in JS
+          // as undefined rather than as an error.
           "batteryPercent": -1,
           "charging": false,
           "powerSaveMode": false,
@@ -550,9 +548,8 @@ final class AirhopBLEModule: RCTEventEmitter {
     }
   }
 
-  // iOS has no API to turn the radio on from inside an app, by design. Resolve
-  // false and let the caller fall back to opening Settings, rather than
-  // pretending to offer something the platform will not do.
+  // iOS has no API to turn the radio on from inside an app. Resolve false, and
+  // the caller falls back to opening Settings.
   @objc
   func requestEnableBluetooth(
     _ resolve: @escaping RCTPromiseResolveBlock,
@@ -854,13 +851,10 @@ extension AirhopBLEModule: CBCentralManagerDelegate {
   ) {
     let linkID = centralLinkID(for: peripheral)
     guard centralLinks[linkID] == nil else { return }
-    // Ceiling on simultaneous central-role links. A phone in a crowded room
-    // that dials every advertiser it sees exhausts the controller and thrashes;
-    // flood routing reaches the rest of the room through the links it has.
+    // Past the ceiling, flood routing reaches the rest of a crowded room
+    // through the links it has.
     guard centralLinks.count < Self.maxCentralLinks else { return }
-    // Retain before connecting. CoreBluetooth does not hold a strong
-    // reference during the attempt, so a peripheral that is only referenced
-    // locally gets deallocated and the connection silently never completes.
+    // Retained before connecting; see centralLinks.
     peripheral.delegate = self
     centralLinks[linkID] = peripheral
     central.connect(peripheral, options: nil)

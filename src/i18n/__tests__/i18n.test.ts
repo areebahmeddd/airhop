@@ -163,8 +163,7 @@ describe("layout direction", () => {
 });
 
 describe("device language", () => {
-  // What real phones report, not what a spec says they ought to. Every tag
-  // resolving to English is somebody reading English beside a finished catalog.
+  // What real phones report, not what a spec says they ought to.
   it.each([
     ["en-US", "en"],
     ["en-GB", "en"],

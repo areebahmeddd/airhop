@@ -6,8 +6,7 @@
 // appears. An entry left behind would hand over, on the next route, a token whose
 // proofs are back in the sender's spendable balance.
 //
-// These tests pin that invariant, and the DM's own state alongside it, since a
-// bubble stuck on "Sending" is what the user sees go wrong.
+// The DM's own status is pinned alongside, so no bubble is stuck on "Sending".
 
 // payment-router pulls in mesh-service, which resolves the native BLE and Wi-Fi
 // TurboModules at import time. Nothing here starts the mesh, so bare stubs are

@@ -135,9 +135,8 @@ object AirhopIPtProxy {
         //
         // First line to touch the generated binding, so gomobile's static
         // initializer loads libgojni here. A Go-side nil surfaces as a throw
-        // rather than null, and a missing or rejected library as an Error, which
-        // is why this catches Throwable. Either has to stop the start rather
-        // than reach Arti.
+        // rather than null, and a missing or rejected library as an Error, hence
+        // Throwable. Either has to stop the start rather than reach Arti.
         val created =
             try {
                 Controller(dir.absolutePath, false, false, "ERROR", null)

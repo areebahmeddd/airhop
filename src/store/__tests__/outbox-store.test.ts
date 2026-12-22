@@ -1,5 +1,4 @@
-// This queue is the difference between "queued for delivery" being true and
-// being a lie, so the properties that matter are: nothing is lost, nothing is
+// The outbox keeps "queued for delivery" true: nothing is lost, nothing is
 // delivered twice, and nothing lingers forever.
 
 import {
@@ -150,17 +149,14 @@ describe("expiry", () => {
     const dropped = state().evictExpired(now);
 
     // A silent eviction would leave the sender's message under a "waiting to
-    // send" hourglass forever for something that is never going out again. The
-    // caller marks these failed.
+    // send" hourglass forever. The caller marks these failed.
     expect(dropped.map((m) => m.id)).toEqual(["stale"]);
   });
 
   it("gives up after MAX_SEND_ATTEMPTS real send opportunities", () => {
-    // An attempt is charged only when something actually went out over a route
-    // that could have acked it, and retries fire on delivery opportunities
-    // rather than on a timer, so eight is eight genuine chances. Charged per
-    // timer tick this same constant would turn a seven-day queue into six
-    // minutes.
+    // An attempt is charged only when something went out over a route that
+    // could have acked it, never per timer tick, which would give up on a
+    // week-long queue in minutes.
     const now = Date.now();
     enqueue("tried", PEER_A, now);
     for (let i = 0; i < MAX_SEND_ATTEMPTS; i++) {

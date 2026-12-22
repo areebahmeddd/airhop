@@ -16,11 +16,10 @@ beforeEach(() => {
 // app.tsx owns that distinction and clears it when the app leaves the
 // foreground: a thread still on screen behind a locked phone is not being read.
 //
-// Getting this wrong is invisible in the store and loud to a user. The OS
-// notification is gated on foreground alone, so it fires; if the store still
-// counted the thread as active it would file the message as already read, and
-// the user would tap the notification to find no unread badge and no app icon
-// count. These pin both halves of the rule.
+// The OS notification is gated on foreground alone, so it fires; if the store
+// still counted the thread as active it would file the message as already read,
+// and the user would tap the notification to find no unread badge and no app
+// icon count.
 describe("unread while the app is away", () => {
   it("counts a message that arrives with no conversation being read", () => {
     const s = useChatStore.getState();

@@ -10,10 +10,9 @@ export interface NearbyPeer {
   lastSeenMs: number;
   noisePubKeyHex: string; // hex of 32-byte X25519 pub
   rssi?: number; // dBm
-  // Whether we hold a link to this peer (Bluetooth, Wi-Fi Aware or LAN),
-  // rather than hearing them relayed through the mesh. A direct peer cannot be
-  // invented: it takes an actual connection. That makes it the one thing worth
-  // protecting when the list has to be trimmed.
+  // Whether we hold a link to this peer (Bluetooth, Wi-Fi Aware or LAN), rather
+  // than hearing them relayed through the mesh. It takes an actual connection,
+  // so a direct peer cannot be invented and is never trimmed.
   isDirect?: boolean;
   // A relay node rather than a person, per the relay role TLV. Changes how the
   // peer is drawn, takes away the actions that make no sense against a box on
@@ -117,9 +116,8 @@ export function countReachablePeers(
 }
 
 // The same reachable set, as IDs, for a caller that has to intersect it with a
-// roster rather than just size it. Takes the map for the same reason as above,
-// so a component can derive it from the value it already subscribes to instead
-// of reaching back into the store and losing its reactivity.
+// roster. Takes the map so a component can derive it from the value it already
+// subscribes to.
 export function reachablePeerIDs(
   peers: Map<string, NearbyPeer>,
   nowMs: number = Date.now(),
@@ -143,11 +141,10 @@ export const usePeerStore = create<PeerState>()((set, get) => ({
       // updates carry no `rssi`, so a plain replace would wipe the signal reading
       // on every announce and flicker between a real value and undefined.
       next.set(peer.peerID, { ...existing, ...peer, lastSeenMs: Date.now() });
-      // Bound the list on insert.
-      //
-      // Directly connected peers are never trimmed: holding a link to someone
-      // is proof they exist, and they are exactly who an attacker would
-      // want pushed off the radar. Everything else goes oldest-seen first.
+      // Bound the list on insert. Directly connected peers are never trimmed: a
+      // held link is proof they exist, and they are exactly who an attacker
+      // would want pushed off the radar. Everything else goes oldest-seen
+      // first.
       if (existing === undefined && next.size > MAX_TRACKED_PEERS) {
         const evictable = [...next.values()]
           .filter((p) => p.isDirect !== true)

@@ -131,13 +131,11 @@ export function encodeBitchatPrekeysEnvelope(
 }
 
 // Build the "bitchat1:" content for a contact card handed over inside a
-// conversation. The body is the same binary a QR carries, so a card that arrives
-// this way goes through exactly the checks a scanned one does.
+// location DM: the card's binary followed by its proof (geo-card-proof.ts).
 //
-// No message ID: a card is not a message, gets no bubble and no receipt. It is
-// wrapped in the same envelope only because that is the shape this transport
-// carries, and because a bitchat client then drops it on the unknown type rather
-// than rendering something it cannot read.
+// No message ID: a card is not a message, and gets no bubble and no receipt. In
+// this envelope, a bitchat client drops it on the unknown type rather than
+// rendering something it cannot read.
 export function encodeBitchatCardEnvelope(
   senderPeerID: string | null,
   recipientPeerID: string | null,
@@ -241,9 +239,8 @@ export function decodeBitchatEnvelope(s: string): BitchatDmContent | null {
     np.type === NoisePayloadType.GROUP_INVITE ||
     np.type === NoisePayloadType.GROUP_KEY_UPDATE
   ) {
-    // Handed back as bytes and validated by the caller, not here: a card is only
-    // trustworthy once its peer ID is checked against SHA-256 of its Noise key,
-    // and that check lives with the one place that already does it.
+    // Handed back as unvalidated bytes: each type has its own checks, which are
+    // the caller's to run.
     return {
       type: np.type,
       messageID: "",

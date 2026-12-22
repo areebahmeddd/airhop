@@ -179,10 +179,8 @@ describe("noise-payload", () => {
 // envelope sealed as raw UTF-8 is dropped by every bitchat recipient, and one
 // read as raw UTF-8 renders a binary structure as message text.
 //
-// These are the bytes bitchat writes for a private message and reads out of a
-// courier envelope. Pinned as literal hex rather than a
-// round trip through our own encoder, because a round trip agrees with itself
-// whatever it produces.
+// Pinned as literal hex, since a round trip through our own encoder agrees with
+// itself whatever it produces.
 describe("the courier envelope plaintext", () => {
   it("is a typed private message, byte for byte", () => {
     const sealed = encodeNoisePrivateMessage("id1", "hi");

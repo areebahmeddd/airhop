@@ -122,14 +122,14 @@ interface Props {
   renderToken: (token: ChatToken) => React.ReactNode;
   renderAttachment: (attachment: ChatAttachment) => React.ReactNode;
   // This row's interactive state, flattened for the memo comparator: photo
-  // revealed, voice note playing, token being claimed.
+  // revealed, voice note playing, token being claimed. Row-scoped, so one tap
+  // re-renders one bubble.
   //
   // The comparator cannot check the render props themselves. They are fresh
   // closures every parent render, so comparing them would defeat the memo (the
   // composer's draft changes per keystroke), and ignoring them would freeze the
   // bubble on its first render, so a tap on load, play or claim would show
   // nothing.
-  // Row-scoped, so one tap re-renders one bubble.
   renderState: string;
   formatTime: (ms: number) => string;
   onLongPress: (item: ChatMessage) => void;
@@ -138,14 +138,13 @@ interface Props {
   // Tapping the avatar or name opens that sender's profile; in a DM, the same
   // card the header opens.
   onPressSender?: (item: ChatMessage) => void;
-  // Briefly true right after navigating here from a search result, so the
-  // matched message is unmistakable among a screen of otherwise-identical
-  // bubbles. A border ring (not a background wash) so it reads the same way
-  // on both the light "theirs" bubble and the near-black "mine" bubble.
+  // Briefly true right after navigating here from a search result. A border
+  // ring rather than a background wash, so it reads the same on both the light
+  // "theirs" bubble and the near-black "mine" bubble.
   highlighted?: boolean;
-  // Selection mode, for forwarding several messages at once. When `selecting`
-  // is true a plain tap toggles this row instead of doing nothing, and the
-  // sender/avatar taps are suppressed so the whole row is one target.
+  // Selection mode, for forwarding several messages at once: a tap toggles this
+  // row, and the sender/avatar taps are suppressed so the whole row is one
+  // target.
   selecting?: boolean;
   selected?: boolean;
   onToggleSelect?: (item: ChatMessage) => void;
@@ -255,8 +254,8 @@ function MessageBubble({
     item.text.length === 0 &&
     tokens.length === 0;
 
-  // While selecting, the row itself is the target: the avatar and the sender
-  // name stop opening a profile so a tap anywhere reads the same way.
+  // While selecting, the avatar and the sender name do not open a profile, so
+  // the whole row is one target.
   const senderPress =
     selecting === true || onPressSender === undefined
       ? undefined
@@ -375,16 +374,16 @@ function MessageBubble({
       }
     >
       {/* Leading check, only while selecting. Outside the bubble so it reads as
-          a row control rather than part of the message, and on the same side for
-          everyone so a mixed thread has one column of checks. */}
+          a row control, and on the same side for everyone so a mixed thread has
+          one column of checks. */}
       {selecting === true && (
         <SelectCheck
           selected={selected === true}
           style={[
             styles.selectCheck,
-            // Own rows pack to the end, so the check needs the free space on its
-            // trailing side to stay in the same column as the one on a received
-            // row. Without it the check hugs the bubble and the column zigzags.
+            // Own rows pack to the end, so the check needs the free space on
+            // its trailing side to stay in the same column as the one on a
+            // received row.
             item.isMine && styles.selectCheckLeading,
           ]}
         />
@@ -534,8 +533,8 @@ function MessageBubble({
               </View>
             )}
 
-            {/* A ring is tagged like a forwarded message, icon and label
-                above the text, so it stands out in a thread. */}
+            {/* A ring is tagged like a forwarded message, icon and label above
+                the text. */}
             {item.ring === true && (
               <View style={styles.ringTag}>
                 <Feather
@@ -563,8 +562,8 @@ function MessageBubble({
             )}
 
             {/* A pin's text is the one-line summary the conversation list and
-                notifications read, so it is suppressed here where the card
-                says the same thing better. */}
+                notifications read, so it is suppressed here, where the card
+                says the same thing. */}
             {item.locationPin && (
               <LocationCard pin={item.locationPin} isMine={item.isMine} />
             )}
@@ -620,7 +619,6 @@ function MessageBubble({
                         : styles.messageCodeTheirs,
                     },
                     handleLongPress,
-                    // While selecting, a tap anywhere on the message picks it.
                     selecting === true ? handleToggle : openLink,
                   )}
                 </Text>
@@ -646,9 +644,8 @@ function MessageBubble({
               >
                 {formatTime(item.timestampMs)}
               </Text>
-              {/* Delivery ticks, own outgoing messages only (never on system
-                  notices or received messages). A failed message's mark is
-                  tappable to resend. */}
+              {/* Delivery ticks, own outgoing messages only. A failed message's
+                  mark is tappable to resend. */}
               {item.isMine &&
                 !item.isSystem &&
                 item.status !== undefined &&
@@ -684,12 +681,11 @@ function MessageBubble({
   );
 }
 
-// Splits on *bold*, _italic_, ~strike~ and `code` first (see
-// message-format.ts for the delimiter rules), then runs the mention/link pass
-// below over each span's own text. Formatting spans do not nest inside one
-// another, so a second marker inside a span is left as plain characters; code
-// is left out of the mention/link pass too, since its content is verbatim.
-// A message with no delimiters at all never leaves the fast path.
+// Splits on *bold*, _italic_, ~strike~ and `code` first (see message-format.ts
+// for the delimiter rules), then runs the mention/link pass below over each
+// span's own text. Formatting spans do not nest, so a second marker inside a
+// span is left as plain characters; code skips the mention/link pass, since its
+// content is verbatim. A message with no delimiters takes the fast path.
 function renderMessageText(
   text: string,
   mentionStyle: StyleProp<TextStyle>,
@@ -796,9 +792,8 @@ function renderInlineTokens(
         key={key++}
         style={linkStyle}
         onPress={() => onPressLink(trimmed)}
-        // Holding a link opens the message actions rather than dead-ending.
-        // Text has no delayLongPress, so it crosses at the platform default
-        // rather than LONG_PRESS_MS.
+        // Holding a link opens the message actions. Text has no delayLongPress,
+        // so it crosses at the platform default rather than LONG_PRESS_MS.
         onLongPress={onLongPress}
         suppressHighlighting
         accessibilityRole="link"

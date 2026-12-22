@@ -1,10 +1,10 @@
-// Attachments and voice: the two features whose bugs only show up when
-// something else is happening at the same moment.
+// Attachments and voice, whose bugs tend to show up when something else is
+// happening at the same moment.
 //
-// A photo is one FILE_TRANSFER packet split into fragments that each fit a single
-// BLE write, paced onto the radio 25 to 30 ms apart. A live voice burst is a
-// stream of small packets that must NOT enter the fragment scheduler. Both share
-// one radio. Every scenario here is about what happens when they share it badly.
+// A photo is one FILE_TRANSFER packet split into fragments that each fit a
+// single BLE write, paced onto the radio 25 to 30 ms apart. A live voice burst
+// is a stream of small packets that must not enter the fragment scheduler. Both
+// share one radio.
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
@@ -71,7 +71,7 @@ import { Scenario, waitFor } from "../harness/scenario";
 // so restated here, and M14 fails if the two ever disagree.
 const MAX_INBOUND_CARDS = 3;
 
-// An attachment packet that CLAIMS to come from `claimedPeerID`.
+// An attachment packet that claims to come from `claimedPeerID`.
 function forgeAttachment(opts: {
   claimedPeerID: string;
   recipientPeerID?: string;
@@ -223,8 +223,8 @@ test("M10 a photo at the send budget arrives, every frame legal", async () => {
   const channel = "#bluetooth";
   for (const d of devices) d.joinChannel(channel);
 
-  // A full-size photo is hundreds of fragments, the path where a sizing mistake
-  // or a stalled assembly actually shows up.
+  // A full-size photo is hundreds of fragments, where a sizing mistake or a
+  // stalled assembly shows up.
   const photo = media.jpeg(MAX_SENT_IMAGE_BYTES);
   const accepted = alice.sendAttachment(channel, photo, {
     type: "image",
@@ -742,8 +742,7 @@ test("M03 a file that lies about its type is refused", async () => {
   s.check("a genuine photo gets through", good);
 
   // Now bytes whose magic says PDF while the packet claims JPEG. The receiver
-  // checks magic against the declared type precisely so a file cannot lie about
-  // what it is (PROTOCOLS.md 3.2).
+  // checks magic against the declared type (PROTOCOLS.md 3.2).
   alice.sendAttachment(channel, media.pdf(8_000), {
     type: "image",
     name: "not-really.jpg",
@@ -898,10 +897,9 @@ test("M08 an attachment cannot be forged, misrouted, or aimed at a room you neve
     `bob sees [${captions().join(" | ")}]`,
   );
 
-  // 3. Confused deputy: correctly signed by mallory, but addressed to ALICE.
-  //    Bob is only a relay here and must forward without ever rendering it.
-  //    Rendered, it would land in bob's thread with mallory, which is how a
-  //    private photo would leak to every node within seven hops of either end.
+  // 3. Confused deputy: correctly signed by mallory, but addressed to alice.
+  //    Bob is only a relay here and must forward without ever rendering it, or
+  //    a private photo would leak to every node within 7 hops of either end.
   radio.injectTo(
     bob.id,
     mallory.id,
@@ -927,7 +925,7 @@ test("M08 an attachment cannot be forged, misrouted, or aimed at a room you neve
 
   // 4. Channel injection: a genuinely signed broadcast from mallory tagged for
   //    a room bob never joined. Honoring the tag verbatim would create the
-  //    room on the spot to hold it.
+  //    room to hold it.
   radio.injectTo(
     bob.id,
     mallory.id,
@@ -973,9 +971,8 @@ test("M08 an attachment cannot be forged, misrouted, or aimed at a room you neve
     !captions().includes("public, claiming alice"),
   );
 
-  // The control: a real attachment from alice still arrives. A rule that
-  // dropped everything would pass every check above and be worthless. A DM
-  // attachment needs a session, which a text opens.
+  // The control: a real attachment from alice still arrives. A DM attachment
+  // needs a session, which a text opens.
   alice.send(`dm:${bob.peerID}`, "photo coming");
   await waitFor(
     s.world,
@@ -996,22 +993,21 @@ test("M08 an attachment cannot be forged, misrouted, or aimed at a room you neve
   s.check("a genuine attachment from alice still arrives", arrived);
 
   s.expectNone("no forged senders", noForgedSenders(devices));
-  // No frame-size check here. This scenario deliberately injects packets far
-  // past the link limit, and bob relaying one is the app under test behaving
-  // correctly rather than a sender sizing a frame wrong.
+  // No frame-size check here: this scenario injects packets far past the link
+  // limit, and bob is right to relay one.
   s.expectNone("process health", noCrashes(devices));
   s.assert();
 });
 
 test("M07 a recorded voice burst cannot be replayed later at someone else", async () => {
-  // Live voice is the one feature where a signature alone is not enough.
+  // For live voice a signature alone is not enough.
   //
   // The signing preimage normalizes ttl and isRSR, so a captured VOICE_FRAME
-  // replays byte-for-byte and verifies perfectly against the real speaker's
+  // replays byte for byte and verifies against the real speaker's
   // announce-bound key. The deduplicator is no defense either: its window is
-  // five minutes and its state is per device, so it has nothing to say about a
-  // phone that never heard the original. Without a freshness bound, someone
-  // could record Alice in one room and play her voice out of a stranger's phone
+  // five minutes and its state is per device, so it knows nothing for a phone
+  // that never heard the original. Without a freshness bound, someone could
+  // record Alice in one room and play her voice out of a stranger's phone
   // later, attributed to her and presented as live.
   const s = (scenario = new Scenario({
     id: "M07",
@@ -1036,8 +1032,8 @@ test("M07 a recorded voice burst cannot be replayed later at someone else", asyn
   carol.listenTo(channel);
   dave.listenTo(channel);
 
-  // Capture everything Alice puts on the air, exactly as an attacker with a
-  // radio would. No keys, no session, no cooperation from anyone.
+  // Capture everything Alice puts on the air, as an attacker with a radio and
+  // no keys would.
   const captured: string[] = [];
   const untap = radio.tapWrites((fromID, _linkID, dataBase64) => {
     if (fromID === alice.id) captured.push(dataBase64);
@@ -1085,7 +1081,7 @@ test("M07 a recorded voice burst cannot be replayed later at someone else", asyn
     `played=${String(dave.voice?.framesPlayed.length)} relayed=${daveRelayed}`,
   );
 
-  // Well past the 30s window. Also past the deduplicator's five minutes, so
+  // Well past the 30 s window. Also past the deduplicator's five minutes, so
   // dedup cannot be what refuses the replay.
   await s.world.advance(10 * 60 * 1000);
 
@@ -1159,7 +1155,7 @@ test("M05 live push-to-talk reaches the other phone's speaker", async () => {
   const channel = "#bluetooth";
   for (const d of devices) d.joinChannel(channel);
 
-  // Bob is looking at the thread, which is what makes audio audible at all.
+  // Bob is looking at the thread, without which live audio does not play.
   bob.listenTo(channel);
   s.check(
     "alice may talk on this channel",
@@ -1172,7 +1168,7 @@ test("M05 live push-to-talk reaches the other phone's speaker", async () => {
   // Hold the button for about a second of speech.
   await s.world.advance(1_000);
   await alice.stopVoiceBurst();
-  // Past the 350ms jitter buffer, so the receiver has released what it holds.
+  // Past the 350 ms jitter buffer, so the receiver has released what it holds.
   await s.world.advance(2_000);
 
   s.check(
@@ -1268,15 +1264,14 @@ test("M06 talking while a file is in flight starves neither", async () => {
 });
 
 test("M09 a private photo is sealed in the session, not signed in the open", async () => {
-  // What this is really about: a DM attachment sent as a signed FILE_TRANSFER.
-  // Signed means a relay cannot forge it; it does NOT mean a relay cannot read
-  // it, so a private photo in that form is legible to every node it passes
-  // through. A DM attachment therefore goes only sealed, and with no proof of
-  // the capability to open one, it does not go at all.
+  // A DM attachment sent as a signed FILE_TRANSFER cannot be forged by a relay,
+  // but every node it passes through can read it. A DM attachment therefore
+  // goes only sealed, and with no proof of the capability to open one, it does
+  // not go at all.
   //
   // The seal is gated on the recipient having proven capability bit 8 inside a
-  // Noise session (payload 0x21), never on the bit it announced: an announce
-  // is self-signed with a key it carries itself, so gating on that would let
+  // Noise session (payload 0x21), never on the bit it announced: an announce is
+  // self-signed with a key it carries itself, so gating on that would let
   // anyone in radio range clear the bit for a peer and force every attachment
   // back into the clear.
   const s = (scenario = new Scenario({
@@ -1290,8 +1285,8 @@ test("M09 a private photo is sealed in the session, not signed in the open", asy
     android("relay", 33),
   ]);
   const [alice, bob] = devices;
-  // A DM attachment needs a DIRECT link, not merely a known peer: a file is far
-  // too large to flood, so mesh-service refuses the send outright without one.
+  // A DM attachment needs a direct link: a file is far too large to flood, so
+  // mesh-service refuses the send outright without one.
   const direct = await waitFor(
     s.world,
     () => alice.isDirectPeer(bob.peerID) && bob.isDirectPeer(alice.peerID),
@@ -1299,15 +1294,14 @@ test("M09 a private photo is sealed in the session, not signed in the open", asy
   );
   s.check("alice and bob hold a direct link", direct);
 
-  // Each side keys the thread by the OTHER peer.
+  // Each side keys the thread by the other peer.
   const aliceThread = `dm:${bob.peerID}`;
   const bobThread = `dm:${alice.peerID}`;
   alice.openThread(aliceThread);
   bob.openThread(bobThread);
 
   // A DM has to happen first: the Noise session, and therefore the 0x21 proof
-  // that authorizes sealing, is established by talking. This is the real
-  // sequence a person goes through, not a shortcut around it.
+  // that authorizes sealing, is established by talking.
   alice.send(aliceThread, "sending you the photo");
   const talked = await waitFor(
     s.world,
@@ -1316,12 +1310,10 @@ test("M09 a private photo is sealed in the session, not signed in the open", asy
   );
   s.check("a session was established by the first message", talked);
 
-  // Then wait for the thing that actually authorizes sealing, rather than
-  // treating "the text arrived" as a proxy for it. Bob receiving alice's
-  // message proves alice's session works; it does NOT prove alice has yet
-  // processed bob's 0x21 coming the other way, and that is what she needs.
-  // A send in that window is refused, which would test the refusal (M15)
-  // rather than the seal.
+  // Bob receiving alice's message proves alice's session works, not that alice
+  // has processed bob's 0x21 coming the other way, which is what authorizes
+  // sealing. A send in that window is refused, which would test the refusal
+  // (M15) rather than the seal.
   const sealable = await waitFor(
     s.world,
     () => alice.mesh?.canSealPrivateMedia(bob.peerID) === true,
@@ -1379,11 +1371,10 @@ test("M09 a private photo is sealed in the session, not signed in the open", asy
     `saw ${String(fragments.length)} fragments`,
   );
 
-  // The load-bearing assertion. Checking only for a whole FILE_TRANSFER packet
-  // would be worthless: a 20KB file is always split, so no whole file packet is
-  // transmitted either way, and that check passes just as happily when the
-  // photo crosses the mesh in the clear. The fragment header names the inner
-  // type it carries (byte 12), which is what distinguishes the two wire forms.
+  // A 20 KB file is always split, so checking only for a whole FILE_TRANSFER
+  // packet would pass even with the photo crossing the mesh in the clear. The
+  // fragment header names the inner type it carries (byte 12), which
+  // distinguishes the two wire forms.
   const innerTypes = new Set(
     fragments.map((f) => (f.payload.length > 12 ? f.payload[12] : -1)),
   );
@@ -1539,15 +1530,12 @@ test("M16 a private photo shows delivered once the other phone has it", async ()
 test("M12 a photo Airhop sends is reassembled by a bitchat phone", async () => {
   // Byte fixtures prove Airhop's file TLV matches bitchat's layout, and the
   // radio's link limit proves each frame is legal, but neither says a node
-  // playing by bitchat's rules can put the fragments back together and get the
-  // original photo out. bitchat's decoder rejects a frame over the ATT ceiling,
-  // so an oversized fragment means no photo ever arrives, silently, in both
-  // directions.
+  // playing by bitchat's rules can reassemble the fragments and get the
+  // original photo out.
   //
-  // Sent at the real send budget, so this also stands as the guard on it:
-  // 256 KiB is about eleven seconds of paced fragments, and bitchat abandons a
-  // stream thirty seconds after its FIRST fragment. Raise the budget far enough
-  // and this scenario reports an expired assembly instead of a photo.
+  // Sent at the real send budget, so this also guards it: bitchat abandons a
+  // stream that takes no new fragment for 30 s, and a send that stalls reports
+  // an expired assembly instead of a photo.
   const s = (scenario = new Scenario({
     id: "M12",
     title: "Airhop photo, reassembled and decoded by bitchat's rules",
@@ -1570,7 +1558,7 @@ test("M12 a photo Airhop sends is reassembled by a bitchat phone", async () => {
   alice.joinChannel(channel);
 
   // An unverifiable file packet is dropped, and the signing key travels in the
-  // ANNOUNCE, so there is nothing to test until the two have met.
+  // ANNOUNCE, so the two have to meet first.
   const met = await waitFor(
     s.world,
     () => bitchat.seen.knownPeers.has(alice.peerID),

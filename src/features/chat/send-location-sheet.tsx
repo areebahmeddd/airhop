@@ -76,8 +76,8 @@ export default function SendLocationSheet({
     setBlocked(false);
     setPhase("sending");
 
-    // Asked at the moment it is needed, as the geohash channels do. Someone
-    // who never sends a pin is never prompted.
+    // Asked at the moment it is needed, so someone who never sends a pin is
+    // never prompted.
     const granted = await requestLocationPermission();
     if (stale()) return;
     // A refusal is the user's own answer, so it is shown but not felt. The
@@ -98,9 +98,8 @@ export default function SendLocationSheet({
     }
 
     const sent = getMeshService()?.sendLocationPin(peerID, fix);
-    // Null means no session carried it. A pin is not queued, so this is a real
-    // failure with an explanation rather than a pending clock over something
-    // that would arrive stale.
+    // Null means no session carried it. A pin is not queued, since it would
+    // arrive stale, so this is a real failure with an explanation.
     if (sent === null || sent === undefined) {
       rejected();
       setPhase("failed-send");
@@ -160,7 +159,6 @@ export default function SendLocationSheet({
         ) : (
           <>
             <Text style={styles.title}>{T("chat.location.send_title")}</Text>
-            {/* Stated before the tap rather than after. */}
             <Text style={styles.sub}>
               {T("chat.location.send_body", { name: displayName })}
             </Text>

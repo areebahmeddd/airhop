@@ -14,15 +14,14 @@ class MainActivity : ReactActivity() {
         setTheme(R.style.AppTheme)
         super.onCreate(null)
 
-        // Keep the open conversation out of the app switcher, which otherwise
-        // shows a screenshot of the last frame. Android draws the icon instead.
-        // Android 12 and 12L have no such switch, so the snapshot stays there.
+        // Keep the open conversation out of the app switcher, which otherwise shows
+        // a screenshot of the last frame. Android draws the icon instead. Android
+        // 12 and 12L have no such switch, so the snapshot stays there.
         //
-        // Declarative rather than an overlay on onPause: a permission dialog pauses
-        // the activity without the user having left, and an overlay there would
-        // dim the screen behind every onboarding prompt. Not FLAG_SECURE either,
-        // which would also block the ordinary screenshots Airhop answers with a
-        // notice.
+        // An overlay on onPause would also dim the screen behind every permission
+        // dialog, which pauses the activity without the user having left.
+        // FLAG_SECURE would also block the ordinary screenshots Airhop answers with
+        // a notice.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             setRecentsScreenshotEnabled(false)
         }

@@ -8,8 +8,7 @@
 //
 // This is the only transport that reaches an iPhone and an Android phone over
 // something other than Bluetooth. Wi-Fi Aware cannot: Apple demands a paired
-// data path Android cannot complete. Being plain IP, this does not care which
-// phone anyone owns.
+// data path Android cannot complete.
 //
 // Discovery and dialing are split, unlike AirhopWiFi where native connects to
 // whatever it finds. mDNS finds EVERYONE on the network, and connecting to
@@ -59,10 +58,9 @@ export interface Spec extends TurboModule {
 
   // Open a link to a peer reported by `peerDiscovered`.
   //
-  // Named by its service name, which is all the app knows and all it should:
-  // Bonjour on iOS resolves lazily at connect time, and Android keeps the
-  // address it resolved. Resolves once the socket is up; `linkConnected`
-  // follows with the link ID.
+  // Named by its service name: Bonjour on iOS resolves lazily at connect time,
+  // and Android keeps the address it resolved. Resolves once the socket is up;
+  // `linkConnected` follows with the link ID.
   //
   // Idempotent: a peer already linked resolves without opening a second socket.
   // The controller walks its dial plan on a timer, since a link can drop while

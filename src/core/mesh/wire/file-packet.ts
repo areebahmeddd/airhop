@@ -99,14 +99,13 @@ export function liveVideoStreamOf(name: string | undefined): string | null {
 
 // The wire name for an attachment.
 //
-// The name is not cosmetic: the receiver writes it to disk, and the photo
-// library and the audio player both read the type off the extension rather than
-// the MIME that traveled beside it. iOS rejects a save outright when there is
-// none (expo-media-library EmptyFileExtensionException).
+// The receiver writes the name to disk, and the photo library and the audio
+// player both read the type off the extension rather than the MIME that
+// traveled beside it. iOS rejects a save outright when there is none
+// (expo-media-library EmptyFileExtensionException).
 //
 // A supplied name is kept and only gains an extension if it had none. A missing
-// one is generated, in the stable-ID shape for photos and voice notes,
-// which costs nothing because neither is shown by name.
+// one is generated, in the stable-ID shape for photos and voice notes.
 //
 // The extension follows the MIME type, never the reverse. A live-voice burst
 // finalizes as ADTS AAC rather than an MP4 container, so it is `.aac` and gets
@@ -199,11 +198,8 @@ function uuidV4(): string {
 
 // ---- MIME allow-list ----
 
-// bitchat accepts every one of these, including video, but only renders images
-// and voice notes: an unrecognized type resolves to application/octet-stream,
-// and only images and voice surface as media.
-// So a video or a document reaches a bitchat peer and lands as a plain
-// "[file] name.ext" line it cannot open. Airhop renders both properly.
+// bitchat accepts every one of these, but a document lands there as a plain
+// "[file] name.ext" line it cannot open. Airhop renders it properly.
 const BITCHAT_ALLOWED_MIME = new Set([
   "image/jpeg",
   "image/jpg",
@@ -225,8 +221,8 @@ const BITCHAT_ALLOWED_MIME = new Set([
   "application/octet-stream",
 ]);
 
-// The video Airhop sends (EXTENSION_BY_MIME); bitchat sends none. Anything
-// else labeled video/* would go to the OS player unchecked.
+// The video Airhop sends (EXTENSION_BY_MIME). Anything else labeled video/*
+// would go to the OS player unchecked.
 const AIRHOP_VIDEO_MIME = new Set(["video/mp4", "video/quicktime"]);
 
 export function isAllowedMime(mime: string | undefined): boolean {
@@ -386,15 +382,14 @@ const MIME_BY_EXTENSION: Record<string, string> = {
   mov: "video/quicktime",
 };
 
-// The MIME type to put on the wire, which is never blank and never something
-// the far side will refuse.
+// The MIME type to put on the wire, never blank and never one the far side will
+// refuse.
 //
-// A receiver on either client drops a file whose type is not on the
-// allow-list, and an empty string is not on the allow-list, so a picker that
-// returns no type would make an attachment that sends successfully, shows a
-// full progress bar, and silently never arrives. Anything unrecognized becomes
-// application/octet-stream, which bitchat accepts and renders as a document, so
-// the file lands even when its type does not.
+// A receiver on either client drops a file whose type is not on the allow-list,
+// the empty string included, so a picker that returns no type would make an
+// attachment that sends successfully and silently never arrives. Anything
+// unrecognized becomes application/octet-stream, which bitchat accepts and
+// renders as a document.
 export function resolveMimeType(
   declared: string | undefined,
   fileName: string | undefined,
@@ -405,8 +400,7 @@ export function resolveMimeType(
   return MIME_BY_EXTENSION[ext] ?? "application/octet-stream";
 }
 
-// The most a send may carry for each kind: send-side budgets. Both clients
-// accept up to
+// The most a send may carry for each kind. Both clients accept up to
 // MAX_FILE_BYTES of any type on receive, so these bound airtime rather than
 // guard the far side, and are checked before the first fragment goes out.
 export function maxBytesForType(type: AttachmentKind): number {

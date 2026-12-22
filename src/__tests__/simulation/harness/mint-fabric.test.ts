@@ -1,20 +1,16 @@
 // The simulated mint has to agree with the real world about hash_to_curve.
 //
-// A fake mint that is merely self-consistent is worse than no fake mint: every
-// scenario written against it passes, and none of them mean anything. A wrong
-// domain separator in `hashToCurve` (say `Secp256k1_HashToCurvePoint_Cashu_`
-// for NUT-00's `Secp256k1_HashToCurve_Cashu_`) fails nothing inside the
-// fabric, because the only consumer compares the fabric's Y against the
-// fabric's own Y, and double-spend refusal still works. It breaks NUT-07
-// `checkstate`, where the CLIENT computes Y using cashu-ts: every proof comes
-// back UNSPENT forever, so no scenario can observe the mint reporting a spent
-// proof.
+// A wrong domain separator in `hashToCurve` (say
+// `Secp256k1_HashToCurvePoint_Cashu_` for NUT-00's
+// `Secp256k1_HashToCurve_Cashu_`) fails nothing inside the fabric, because the
+// only consumer compares the fabric's Y against the fabric's own Y, and
+// double-spend refusal still works. It breaks NUT-07 `checkstate`, where the
+// client computes Y using cashu-ts: every proof comes back UNSPENT forever, so
+// no scenario can observe the mint reporting a spent proof.
 //
-// The assertion that matters is therefore not "matches a constant I typed in"
-// but "matches the library the app actually ships". Comparing against cashu-ts
-// pins the fabric to the exact counterparty it has to interoperate with, and
-// cannot drift the way a hand-copied vector can. The NUT-00 vector is kept as
-// well, so a bug in BOTH implementations still has something to fail against.
+// So the fabric is compared against cashu-ts, the library the app ships. The
+// NUT-00 vector is kept as well, so a bug in both implementations still has
+// something to fail against.
 
 import {
   hashToCurve as cashuHashToCurve,
@@ -58,9 +54,8 @@ describe("mint fabric hash_to_curve", () => {
   });
 
   it("agrees with cashu-ts for a wallet-shaped secret string", () => {
-    // Real proofs carry a random hex STRING as the secret, and Y is taken over
-    // its UTF-8 bytes, not over the bytes it decodes to. Getting that wrong is
-    // the other way these two can silently disagree.
+    // Real proofs carry a random hex string as the secret, and Y is taken over
+    // its UTF-8 bytes, not over the bytes it decodes to.
     const secret =
       "407915bc212be61a77e3e6d2aeb4c727980bda51cd06a6afc29e2861768a7837";
     const bytes = new TextEncoder().encode(secret);
@@ -70,17 +65,14 @@ describe("mint fabric hash_to_curve", () => {
   });
 });
 
-// The other half of the same argument. A mint that ACCEPTS whatever a wallet
-// offers cannot tell a correctly priced transaction from an underpaid one, so
-// every scenario about fees would pass with the fee arithmetic removed
-// entirely. NUT-02 is enforced here for the same reason double-spend is: it is
-// what a real mint would do, and it is what makes a fee bug in the wallet
-// visible.
+// A mint that accepts whatever a wallet offers cannot tell a correctly priced
+// transaction from an underpaid one, so every scenario about fees would pass
+// with the fee arithmetic removed.
 //
-// The two refusals set the fee AFTER the wallet has cached the keyset, which is
-// not a trick to get a failure: it is exactly the situation an offline-first wallet
-// lives in. Fees are cached for a day so a send can be priced with no signal,
-// and a mint that raised its rate since then takes more than the quote said.
+// The two refusals set the fee after the wallet has cached the keyset, the
+// situation an offline-first wallet lives in: fees are cached for a day so a
+// send can be priced with no signal, and a mint that raised its rate since then
+// takes more than the quote said.
 describe("NUT-02 input fees", () => {
   async function fundedWallet(fabric: MintFabric, sats: number) {
     const wallet = new Wallet(new Mint(fabric.url), { unit: "sat" });

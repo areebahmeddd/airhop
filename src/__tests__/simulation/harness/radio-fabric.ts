@@ -1,13 +1,11 @@
 // The Bluetooth medium: the air between the phones.
 //
-// Everything above this line in the stack is the real Airhop. Everything below
-// it is physics. The fabric owns exactly the facts a radio cannot know about
-// itself (who is close enough to hear whom, how long a packet takes to arrive,
-// whether it arrives at all) and nothing else. It has no idea what a packet
-// means, which is the point: a medium that understood the protocol could not
-// find a protocol bug.
+// The fabric owns the facts a radio cannot know about itself: who is close
+// enough to hear whom, how long a packet takes to arrive, and whether it
+// arrives. It has no idea what a packet means, because a medium that understood
+// the protocol could not find a protocol bug.
 //
-// Behaviors modeled here because they are real and they break things:
+// Behaviors modeled here:
 //
 //   * Discovery is not instant. A scanner takes a while to see an advertiser,
 //     and a GATT connection takes longer still. Code that assumes a peer is
@@ -15,13 +13,12 @@
 //   * A backgrounded iPhone is invisible to an Android scanner. CoreBluetooth
 //     moves the service UUID into the advertisement overflow area and drops the
 //     local name; only another iOS device scanning for that UUID can read it.
-//     Established links keep working. This asymmetry is the single most
-//     surprising thing about the real network and it is enforced here.
+//     Established links keep working.
 //   * Links are ordered but lossy. GATT delivers in order on a given link, so
-//     reordering is OFF by default and has to be asked for; loss, duplication
-//     and corruption are all real and all off by default too.
-//   * Range is not symmetric in general, but it always is here: asymmetric
-//     range is a rabbit hole, and no scenario needs it.
+//     reordering is off by default and has to be asked for; loss, duplication
+//     and corruption are off by default too.
+//   * Range is always symmetric here, though not in general: no scenario needs
+//     the asymmetric case.
 
 import { MAX_BLE_FRAME } from "@core/mesh/routing/fragment-manager";
 import type { RadioPort } from "../../harness/android-native";
@@ -32,9 +29,8 @@ import type { World } from "./world";
 // What the medium needs from anything plugged into it.
 //
 // Deliberately narrower than SimDevice. The air does not know what software a
-// phone is running, and neither should this: a bitchat node and an Airhop node
-// are the same kind of object here, which is the only way a mixed mesh can be
-// tested honestly.
+// phone is running, so a bitchat node and an Airhop node are the same kind of
+// object here.
 export interface RadioNode {
   readonly id: string;
   readonly platform: Platform;
@@ -132,9 +128,8 @@ const SECOND_PREFIX = "link2:";
 // Simultaneous central-role links a phone can hold. A radio limit, not a policy
 // one: Android controllers manage roughly seven GATT client connections and
 // refuse the rest with status 133. The same cap both native modules enforce.
-// Without this the simulation would let 25 phones hold 300 simultaneous
-// connections, which is not a network any of this code will ever meet, and
-// would hide the crowd behavior that actually matters.
+// Without it the simulation would let 25 phones hold 300 simultaneous
+// connections and hide how a real crowd behaves.
 const MAX_CENTRAL_LINKS = 6;
 
 export class RadioFabric {
@@ -164,10 +159,9 @@ export class RadioFabric {
   bytesOnAir = 0;
   // Frames a sender offered that no BLE link could carry whole.
   framesOversized = 0;
-  // Airtime by packet type. The medium does not decode packets: it reads byte
-  // [1] of the frame, which is the type, and nothing else. That is enough to
-  // answer "what is this room actually spending its radio on", which is the
-  // question a crowded mesh lives or dies by.
+  // Airtime by packet type, to show what a crowded room spends its radio on.
+  // The medium reads byte [1] of the frame, which is the type, and nothing
+  // else.
   readonly typeCounts = new Map<number, number>();
 
   constructor(private readonly world: World) {
@@ -327,12 +321,10 @@ export class RadioFabric {
   // Can `scanner` currently see `advertiser`? This is where the platform
   // asymmetry lives.
   //
-  // Public so a scenario can assert on DISCOVERY DIRECTION rather than on
-  // whether a link exists. Those are different questions, and conflating them
-  // gets the backgrounded-iPhone case wrong: Android cannot discover a
-  // backgrounded iPhone, but the iPhone can still discover Android and dial
-  // out, so a link reappears anyway. Asserting "no link" would be asserting
-  // something false about the platform.
+  // Public so a scenario can assert on discovery direction rather than on
+  // whether a link exists. Android cannot discover a backgrounded iPhone, but
+  // the iPhone can still discover Android and dial out, so a link reappears
+  // anyway and asserting "no link" would be wrong about the platform.
   canDiscover(scannerID: string, advertiserID: string): boolean {
     return this.visible(scannerID, advertiserID);
   }
@@ -347,9 +339,8 @@ export class RadioFabric {
     if (!advertiser.native.discoverable) return false;
     if (advertiser.spec.canAdvertise === false) return false;
 
-    // The rule that costs iPhone-to-Android discovery. An iPhone whose app is
-    // backgrounded still advertises, but only into the overflow area, which
-    // only another iPhone reads.
+    // A backgrounded iPhone advertises only into the overflow area, which only
+    // another iPhone reads.
     if (
       advertiser.platform === "ios" &&
       scanner.platform === "android" &&
@@ -429,8 +420,7 @@ export class RadioFabric {
 
   // How much slower discovery is for a scanner whose app is in the background.
   // iOS keeps scanning under the bluetooth-central background mode, but the
-  // scan is throttled and coalesced rather than continuous, so a connection
-  // that takes a moment in the foreground takes a long time behind it.
+  // scan is throttled and coalesced rather than continuous.
   private static readonly BACKGROUND_SCAN_PENALTY = 10;
 
   private scheduleDiscovery(
@@ -477,9 +467,8 @@ export class RadioFabric {
 
   private openLink(key: string, scanner: string, advertiser: string): void {
     if (this.links.has(key)) return;
-    // Re-check at connect time: five other discoveries may have completed while
-    // this one was in flight, which is exactly how a real controller ends up
-    // over its limit.
+    // Re-check at connect time: other discoveries may have completed while this
+    // one was in flight, which is how a real controller ends up over its limit.
     if (this.centralLinkCount(scanner) >= MAX_CENTRAL_LINKS) return;
     const s = this.devices.get(scanner);
     const a = this.devices.get(advertiser);
@@ -544,14 +533,10 @@ export class RadioFabric {
     this.countType(dataBase64);
 
     // A real link cannot carry a frame past the ATT attribute ceiling, nor a
-    // notification past its central's MTU. Android truncates the write to
-    // MTU-3 and the far side's decoder rejects what is left; iOS refuses it
-    // outright. Either way nothing arrives, so the fabric drops it and counts
-    // it.
-    //
-    // A fabric that accepts any size lets an oversized fragment pass every
-    // simulation while every attachment vanishes on real hardware.
-    // `framesOversized` exists so a scenario can assert it never happened.
+    // notification past its central's MTU. Android truncates the write to MTU-3
+    // and the far side's decoder rejects what is left; iOS refuses it outright.
+    // The fabric drops it and counts it, or an oversized fragment would pass
+    // every simulation while attachments vanish on real hardware.
     const limit = link.a === fromID ? link.aMaxFrame : link.bMaxFrame;
     if (bytes > limit) {
       this.framesOversized++;
@@ -619,7 +604,7 @@ export class RadioFabric {
     });
   }
 
-  // Flip one byte of the base64. The decoder must reject the result; the app
+  // Replace one base64 character. The decoder must reject the result; the app
   // must not die.
   private mangle(dataBase64: string): string {
     if (dataBase64.length < 8) return dataBase64;
@@ -630,7 +615,7 @@ export class RadioFabric {
     return dataBase64.slice(0, i) + replacement + dataBase64.slice(i + 1);
   }
 
-  // Byte [1] of a v2 frame is the packet type. Base64 encodes 3 bytes per 4
+  // Byte [1] of a frame is the packet type. Base64 encodes 3 bytes per 4
   // characters, so the first four characters carry bytes 0-2 and byte [1] is
   // bits 6-13 of that group.
   private countType(dataBase64: string): void {
@@ -646,12 +631,9 @@ export class RadioFabric {
 
   // ---- adversary ----
 
-  // Listen to everything on the air.
-  //
-  // This is not a test hook so much as a capability anybody within thirty
-  // meters already has: BLE is a broadcast medium, and a passive listener
-  // records whatever is transmitted. Scenarios use it to capture traffic and
-  // replay it later. Returns an unsubscribe.
+  // Listen to everything on the air, as anybody in range can: BLE is a
+  // broadcast medium. Scenarios use it to capture traffic and replay it later.
+  // Returns an unsubscribe.
   private readonly taps: ((
     fromID: string,
     linkID: string,
@@ -671,10 +653,9 @@ export class RadioFabric {
   // Put arbitrary bytes on the wire toward a device, as a hostile phone in the
   // room would.
   //
-  // Deliberately NOT routed through a SimDevice: an attacker is not running
-  // Airhop, and modeling one as a device would lend it Airhop's own restraint.
-  // This writes straight into the victim's radio over a link it already holds,
-  // which is exactly the capability anybody within thirty meters has.
+  // Deliberately not routed through a SimDevice: modeling an attacker as a
+  // device would lend it Airhop's own restraint. This writes straight into the
+  // victim's radio over a link it already holds.
   injectTo(victimID: string, viaPeerID: string, dataBase64: string): boolean {
     const key = pairKey(victimID, viaPeerID);
     const link = this.links.get(key);

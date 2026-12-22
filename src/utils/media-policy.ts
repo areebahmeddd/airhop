@@ -37,9 +37,8 @@ import {
 // allowed, and which room shows the bridge toggle.
 //
 // The name itself is owned by the CHANNEL_MSG codec, which needs it to decide
-// whether a payload is bitchat's bare UTF-8 or an Airhop frame. Two spellings
-// of the same room would put that decision out of step with the routing, so
-// there is one constant and this is a view onto it.
+// whether a payload is bitchat's bare UTF-8 or an Airhop frame. A second
+// spelling here would put that decision out of step with the routing.
 export const BRIDGE_CHANNEL = MESH_PUBLIC_CHANNEL;
 
 export function canSendMedia(channel: string): boolean {
@@ -75,10 +74,9 @@ export function notifiesOnScreenshot(
   return hasChannelKey;
 }
 
-// Why media is off here, in one sentence, for the disabled attach and mic
-// buttons. Showing them grayed rather than hiding them answers "where did the
-// plus go" before it is asked, and this is what they say when tapped. Returns
-// null wherever media IS allowed, so a caller can key off this one call.
+// Why media is off here, in one sentence, shown when a disabled attach or mic
+// button is tapped. Null wherever media IS allowed, so a caller can key off
+// this one call.
 export function mediaBlockedReason(channel: string): string | null {
   if (canSendMedia(channel)) return null;
   if (isNostrDmChannel(channel)) {

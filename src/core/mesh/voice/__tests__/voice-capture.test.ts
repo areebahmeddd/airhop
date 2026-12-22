@@ -209,9 +209,6 @@ describe("packetizer budget", () => {
     }
   });
 
-  // The budget only helps if it survives encoding, so this is the assertion
-  // that protects live voice.
-  //
   // The 210-byte budget bounds the payload, but the radio carries the encoded
   // frame: 16 header + 8 senderID + payload + 64 signature. Padding that
   // ~309-byte frame rounds it up to the next block, which costs airtime on
@@ -219,9 +216,8 @@ describe("packetizer budget", () => {
   // into the fragment scheduler.
   //
   // The padding check compares against the frame's own unpadded encoding rather
-  // than against a size limit. A limit is a moving target: a padded voice frame
-  // can land exactly on MAX_BLE_FRAME, where a "fits in one frame" assertion
-  // passes with the padding back. Comparing a frame to itself cannot drift.
+  // than a size limit: a padded voice frame can land exactly on MAX_BLE_FRAME,
+  // where a "fits in one frame" assertion would still pass.
   it("never emits a FRAME that would need fragmentation", async () => {
     const { packets, session, feed } = makeSession();
     await session.startPtt();
@@ -319,9 +315,9 @@ describe("DM burst scoping", () => {
   });
 });
 
-// Closing a burst is the one decision that belongs to the person holding the
-// button, and it has to survive everything that can stop the microphone without
-// them: a Noise session dropping, the last peer in range walking off.
+// Closing a burst belongs to the person holding the button, and it has to
+// survive everything that can stop the microphone without them: a Noise session
+// dropping, the last peer in range walking off.
 describe("burst close is the talker's decision", () => {
   const kinds = (packets: Packet[]) =>
     packets.map((p) => decodeBurstPacket(p.payload)?.kind);
@@ -381,8 +377,8 @@ describe("burst close is the talker's decision", () => {
 
     expect(kinds(packets)).toContain("canceled");
     expect(kinds(packets)).not.toContain("end");
-    // And nothing is left to send as a note, so the thread stays empty on both
-    // sides rather than only on one.
+    // Nothing is left to send as a note, so the thread stays empty on both
+    // sides.
     expect(session.finalizedRecording()).toBeNull();
   });
 
@@ -517,8 +513,7 @@ describe("CANCELED is repeated", () => {
     expect(new Set(canceled.map((p) => p.timestamp)).size).toBeGreaterThan(1);
   });
 
-  // A burst nobody was told about is a burst nobody has to be told about. See
-  // sendStartIfNeeded.
+  // No START went out, so there is nothing to close. See sendStartIfNeeded.
   it("says nothing at all for a hold that captured no audio", async () => {
     const { packets, session } = makeSession();
     await session.startPtt();
@@ -535,10 +530,9 @@ describe("CANCELED is repeated", () => {
     expect(packets).toHaveLength(0);
   });
 
-  // The corollary: audio is never sent ahead of the burst it belongs to. A DATA
-  // packet arriving first is recoverable in bitchat, but only by guessing
-  // the codec, and the guess is only right because 0x01 is the only value the
-  // format defines.
+  // A DATA packet arriving first is recoverable in bitchat, but only by
+  // guessing the codec, and the guess is only right because 0x01 is the only
+  // value the format defines.
   it("announces the burst before any audio in it", async () => {
     const { packets, session, feed } = makeSession();
     await session.startPtt();

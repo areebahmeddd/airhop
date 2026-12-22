@@ -358,15 +358,14 @@ describe("packet-codec", () => {
     });
   });
 
-  // Signatures cover the RE-ENCODED packet, so a re-encode has
-  // to reproduce the originator's exact bytes. DEFLATE output is not canonical
-  // and the two implementations use different encoders (Apple's
-  // compression_encode_buffer in bitchat, pako here), so a re-encode must reuse
-  // the payload as received rather than compressing again.
+  // Signatures cover the RE-ENCODED packet, so a re-encode has to reproduce the
+  // originator's exact bytes. DEFLATE output is not canonical and the two
+  // implementations use different encoders (Apple's compression_encode_buffer
+  // in bitchat, pako here), so a re-encode must reuse the payload as received
+  // rather than compressing again.
   //
   // These tests stand in for a foreign encoder using pako's pre-2.2 hash: it
-  // emits a VALID but different DEFLATE stream for the same input, which is
-  // exactly the shape of the cross-implementation difference.
+  // emits a VALID but different DEFLATE stream for the same input.
   describe("foreign-encoder compatibility", () => {
     const LEGACY_ENCODER: NonNullable<Parameters<typeof deflateRaw>[1]> = {
       level: 6,
@@ -388,12 +387,12 @@ describe("packet-codec", () => {
     // going through encodePacket. Building the fixture with our own encoder
     // would be circular: it would re-compress and the frame would stop being
     // foreign, so the tests would pass even without the wire-form reuse.
+    //
     // `blockSize` separates the two senses of padding that the protocol keeps
-    // apart. The SIGNING PREIMAGE is padded for every type on every
-    // implementation, by the signing rule, so a preimage is always built with
-    // signingBlockSize. The wire frame follows the per-type policy, and
-    // ANNOUNCE, which this fixture builds, is one of the types bitchat does not
-    // pad. Getting these the same way around is the whole point of the fixture.
+    // apart. The SIGNING PREIMAGE is padded for every type, by the signing
+    // rule, so a preimage is always built with signingBlockSize. The wire frame
+    // follows the per-type policy, and ANNOUNCE, which this fixture builds, is
+    // one of the types bitchat does not pad.
     function buildFrame(
       ttl: number,
       compressedPayload: Uint8Array,
@@ -480,9 +479,8 @@ describe("packet-codec", () => {
       expect(Array.from(encodePacket(decoded))).toEqual(Array.from(frame));
     });
 
-    // Decoder tolerance is not optional: an implementation that pads a type we
-    // do not must still be readable here, or a peer changing its padding
-    // policy silently becomes unreachable rather than noisily incompatible.
+    // An implementation that pads a type we do not must still be readable here,
+    // or a peer changing its padding policy silently becomes unreachable.
     it("decodes and verifies a foreign frame that WAS padded", () => {
       const payload = new TextEncoder().encode(TEXT);
       const foreignBytes = deflateRaw(payload, LEGACY_ENCODER);

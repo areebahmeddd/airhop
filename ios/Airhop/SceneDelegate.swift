@@ -52,8 +52,7 @@ class SceneDelegate: ExpoAppSceneDelegate {
     super.sceneDidEnterBackground(scene)
     guard privacyCover == nil, let window else { return }
     // The launch storyboard, so the switcher shows what opening the app shows:
-    // the mark on the system background, in the current appearance. No second
-    // asset, and nothing to keep in step with the theme.
+    // the mark on the system background, in the current appearance.
     guard
       let cover = UIStoryboard(name: "SplashScreen", bundle: nil)
         .instantiateInitialViewController()?.view

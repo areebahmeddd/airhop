@@ -1,7 +1,6 @@
 // Progress cards for the attachments currently moving through this thread.
 // Files crawl over Bluetooth (~18 KiB/s), so one at the 1 MiB cap takes about a
-// minute; showing live percent, speed and ETA is the difference between
-// "working" and "frozen" from the user's side.
+// minute, and without live percent, speed and ETA it would look frozen.
 //
 // A video still being shrunk shows here too, ahead of the transfers, since it
 // is the step before one: its bubble appears only once it is ready to send.
@@ -10,11 +9,7 @@ import { tPlural, useT } from "@i18n";
 import { Feather } from "@react-native-vector-icons/feather/static";
 import { getMeshService } from "@services/mesh-service";
 import { cancelVideoPreparation } from "@services/video-prepare";
-import {
-  transferEtaSec,
-  transferSpeedBps,
-  useTransferStore,
-} from "@store/transfer-store";
+import { transferEtaSec, useTransferStore } from "@store/transfer-store";
 import { useVideoPrepStore, type VideoPrep } from "@store/video-prep-store";
 import {
   FontSize,
@@ -97,7 +92,6 @@ export default function TransferProgressList({
   const Colors = useThemeColors();
   const T = useT();
   const styles = useMemo(() => createTransferStyles(Colors), [Colors]);
-  // Subscribe to the whole map, then filter, so any advance() re-renders us.
   const transfers = useTransferStore((s) => s.transfers);
   const mine = Object.values(transfers)
     .filter((t) => t.channel === channel)
@@ -108,8 +102,7 @@ export default function TransferProgressList({
   if (mine.length === 0 && preparing.length === 0) return null;
 
   // Only the front of the queue gets a card: a row of identical cards at 0%
-  // would push the thread and the compose bar up the screen while reporting
-  // nothing.
+  // would push the thread and the compose bar up the screen.
   const shown = mine.slice(0, TRANSFER_CARD_LIMIT);
   const queued = mine.length - shown.length;
 
@@ -126,7 +119,7 @@ export default function TransferProgressList({
                 Math.round((t.transferredBytes / t.totalBytes) * 100),
               )
             : 0;
-        const speed = transferSpeedBps(t);
+        const speed = t.speedBps;
         const eta = transferEtaSec(t);
 
         // `t` here is the Transfer, which shadows the module translator, so

@@ -1,8 +1,7 @@
-// The LAN transport differs from the other two in a way worth pinning down: it
-// does not run because the mesh is running, it runs because somebody asked for
-// it. Publishing an mDNS record tells everyone on the network, and whoever runs
-// the network, that this phone is carrying Airhop, so consent is a precondition
-// rather than a preference.
+// Unlike the other two transports, LAN does not run because the mesh is
+// running: it runs because somebody asked for it. Publishing an mDNS record
+// tells everyone on the network, and whoever runs the network, that this phone
+// is carrying Airhop, so consent is a precondition.
 //
 // The properties that matter:
 //   * Nothing is published until the user turns it on AND the mesh is up.

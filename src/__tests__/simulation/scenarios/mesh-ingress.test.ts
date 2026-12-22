@@ -1,10 +1,6 @@
 // What a phone does with packets arriving in an awkward order or at an awkward
-// time: its own fragments echoed back, a prekey bundle that arrived before its
-// owner proved their key, live voice from a talker whose clock runs ahead,
-// live voice the listener silenced by playing something else, a DM held up by
-// a handshake that never answers, a relay node's announce marking it as
-// equipment, a neighbor whose announces stop while its link stays up, and a DM
-// queued behind one no route can carry.
+// time: its own fragments echoed back, voice from a clock running ahead, a
+// handshake that never answers.
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.

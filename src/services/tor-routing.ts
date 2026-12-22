@@ -21,8 +21,8 @@
 // made before a circuit exists fails instead of falling back. Protection starts
 // when the user consents, not when the circuit finishes forming.
 //
-// This is the single choke point for the Tor decision, so the socket factory,
-// the native client and the persisted preference cannot drift apart.
+// This is the single choke point for the Tor decision, which keeps the socket
+// factory, the native client and the persisted preference in step.
 
 import { isRelaySocketNativeAvailable } from "@bridge/NativeAirhopRelaySocket";
 import NativeAirhopTor, {
@@ -315,9 +315,8 @@ async function enableTorRouting(restarting = false): Promise<TorRoutingResult> {
   }
 
   // A mode that needs lines but has none would start a direct connection while
-  // the screen says bridges are on. Refuse instead: this is the failure the
-  // whole path exists to prevent, and it is the answer Arti gives to an empty
-  // bridge list too.
+  // the screen says bridges are on. Refused, as Arti refuses an empty bridge
+  // list too.
   if (needsBridgeLines() && bridgeLinesForStart() === "") {
     return { ok: false, reason: "no-bridges" };
   }
@@ -400,16 +399,16 @@ async function enableTorRouting(restarting = false): Promise<TorRoutingResult> {
   }
 }
 
-// `restarting` is a bridge change: Tor comes straight back up, so the pool is
-// torn down and held rather than reopened on the direct route in between. It
-// goes before the stop, because on Android the stop is what routes new sockets
-// around the proxy.
+// `restarting` is a bridge change: Tor comes straight back up, so nothing may
+// reach the clear net in the gap. The pool is torn down and held rather than
+// reopened on the direct route, and that goes before the stop, because on
+// Android the stop is what routes new sockets around the proxy.
 async function disableTorRouting(restarting = false): Promise<void> {
   stopWatchingTorBootstrap();
-  // Not for a bridge change: Tor comes straight back, and a pool rebuilt in the
-  // gap (a foreground revalidation reading the stopping client as ready) must
-  // fail on the Tor socket rather than open on the direct one, as Android's
-  // keepHeld does for HTTP.
+  // Not for a bridge change: a pool rebuilt in the gap (a foreground
+  // revalidation reading the stopping client as ready) must fail on the Tor
+  // socket rather than open on the direct one, as Android's keepHeld does for
+  // HTTP.
   if (!restarting) routeRelaysDirect();
   // The stop ends whatever start the marker was for, a bridge change's
   // included (its new start sets it again). This is also how Tor off leaves
@@ -426,17 +425,16 @@ async function disableTorRouting(restarting = false): Promise<void> {
   }
   // The preference goes down first, so anything still racing sees consent
   // withdrawn and stands down instead of writing over this. Not for a bridge
-  // change: Tor comes straight back, and dropping the preference for the gap
-  // would reopen the iOS mint gate and let a wallet pass go out on the clear
-  // net.
+  // change: dropping the preference for the gap would reopen the iOS mint gate
+  // and let a wallet pass go out on the clear net.
   if (!restarting) useSettingsStore.getState().setTorEnabled(false);
   setTorActive(false);
   setTorBootstrap("idle");
   // Native puts its HTTP client back on a direct route inside stopTor, after the
   // client is down, so there is no instant in which the proxy is gone while
-  // something still believes it is covered. Not for a bridge change: Tor comes
-  // straight back, so Android keeps the HTTP stack held across the gap, and a
-  // wallet call made in it fails rather than reaching the mint directly.
+  // something still believes it is covered. For a bridge change Android keeps
+  // the HTTP stack held across the gap, and a wallet call made in it fails
+  // rather than reaching the mint directly.
   await NativeAirhopTor?.stopTor(restarting).catch(() => {});
   if (!restarting) getMeshService()?.restartNostr();
 }
@@ -575,11 +573,9 @@ export function applyInternetAvailability(enabled: boolean): void {
   void NativeAirhopTor?.stopTor(false).catch(() => {});
 }
 
-// Tell Arti which side of the screen the app is on, so it can sleep in the
-// background and wake on return.
-//
-// Ungated on the preference: with nothing running it is a no-op on both
-// platforms.
+// Tell Arti whether the app is on screen, so it can sleep in the background and
+// wake on return. Ungated on the preference: with nothing running it is a no-op
+// on both platforms.
 export function notifyTorAppForeground(foreground: boolean): void {
   void NativeAirhopTor?.setAppForeground(foreground).catch(() => {
     // The foreground re-check below still corrects the claim; what is lost is
@@ -589,10 +585,8 @@ export function notifyTorAppForeground(foreground: boolean): void {
 
 // Re-check Tor on app foreground and stand the claim down if it has gone away.
 //
-// A status snapshot, not the event feed that watchTorBootstrap already
-// subscribes to. The feed reports transitions; this answers "what is true right
-// now", which is the question a resume asks after a gap the feed could not
-// report during.
+// A status snapshot, not the event feed that watchTorBootstrap subscribes to,
+// since the feed could not report transitions during the gap before a resume.
 //
 // `isStarting` is treated as still-fine: a bootstrap in progress is normal for
 // the first seconds after launch, and standing the claim down there would

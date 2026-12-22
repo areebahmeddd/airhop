@@ -9,8 +9,7 @@
 //
 // The pure decisions (whether to notify, and the text) live in
 // notification-policy.ts. This module owns the platform side effects and the
-// small amount of module-level state the policy needs: whether the app is
-// foregrounded, and which conversation is currently open.
+// state the policy needs.
 
 import { getLanguage, t } from "@i18n";
 import { arrived } from "@platform/haptics";
@@ -76,8 +75,7 @@ const MAX_SEEN_RESPONSES = 32;
 const PAYMENT_ID_PREFIX = "payment_";
 
 // The floor between two arrival haptics. A busy room while another thread is
-// open would otherwise buzz on every message; one pulse per burst still says
-// something came in.
+// open would otherwise buzz on every message.
 const ARRIVED_COOLDOWN_MS = 3_000;
 
 // Own channel, same reason nearby has one: per-category system control, so
@@ -274,17 +272,11 @@ export async function configureNotifications(): Promise<void> {
       }),
   });
 
-  // Channel creation is best-effort, and its failure must not take the tap
-  // routing below with it.
-  //
-  // These three awaits must stay wrapped. Unwrapped inside a function called as
-  // `void configureNotifications()`, a rejection from any of them does two things
-  // at once: it escapes as an unhandled rejection, which the global handler turns
-  // into the full-screen error fallback, and it skips the response listener, so
-  // notification taps stop routing for the whole session. The `configured` latch
-  // is set before the first await, so nothing ever retries. A channel that could
-  // not be created costs a default-styled notification; it should never cost the
-  // app its UI.
+  // Channel creation is best-effort, and these awaits must stay wrapped.
+  // Callers void this function, so a rejection would escape as an unhandled
+  // one, which the global handler turns into the full-screen error fallback,
+  // and it would skip the response listener, so taps would stop routing for the
+  // whole session: the `configured` latch is already set and nothing retries.
   if (Platform.OS === "android") {
     try {
       await Notifications.setNotificationChannelAsync(MESSAGES_CHANNEL_ID, {
@@ -326,13 +318,11 @@ export async function configureNotifications(): Promise<void> {
 
   // Launched by tapping a notification while the app was killed.
   //
-  // The synchronous reader, not the deprecated `getLastNotificationResponseAsync`:
-  // the response is already in memory by the time the module loads, and awaiting
-  // it would open a window in which the tapped conversation could be overtaken by
-  // whatever tab the app was going to open anyway.
-  //
-  // Guarded for the same reason as the channels above: routing the tap is a
-  // nicety, and losing the listener to it would be a bad trade.
+  // The synchronous reader, not the deprecated
+  // `getLastNotificationResponseAsync`: the response is already in memory by
+  // the time the module loads, and awaiting it would open a window in which the
+  // tapped conversation could be overtaken by whatever tab the app was going to
+  // open anyway. Guarded for the same reason as the channels above.
   try {
     const last = Notifications.getLastNotificationResponse();
     if (last) routeFromResponse(last);
@@ -538,10 +528,6 @@ export async function handleInboundMessage(
 // with the reachable count before and after. Almost every call is a no-op:
 // shouldNotifyNearby only lets through an empty mesh coming alive while the app
 // is in the background, and then only once per cooldown.
-//
-// The one background event that is not a message and still worth surfacing.
-// On Android the foreground service keeps the mesh scanning with the app off
-// screen, so peers really are found while nobody is looking.
 export async function handleNearbyPeers(
   peerCount: number,
   previousPeerCount: number,
@@ -579,7 +565,7 @@ export async function handleNearbyPeers(
     });
   } catch {
     // Permission denied or the platform refused it. The Mesh tab shows the same
-    // peers the moment the app is opened, so nothing is actually lost.
+    // peers once the app is opened.
   }
 }
 
@@ -626,9 +612,8 @@ export async function dismissPaymentNotifications(): Promise<void> {
   }
 }
 
-// Drop the nearby notice once the user is in the app: they can see the mesh for
-// themselves now, and a stale "someone nearby" from ten minutes ago is worse
-// than none. Also called when the notice itself is tapped.
+// Drop the nearby notice once the user is in the app and can see the mesh for
+// themselves. Also called when the notice itself is tapped.
 export async function dismissNearbyNotification(): Promise<void> {
   try {
     await Notifications.dismissNotificationAsync(NEARBY_NOTIFICATION_ID);
@@ -912,9 +897,9 @@ async function cancelScheduledRings(): Promise<void> {
 //
 // For the panic wipe. A delivered notification carries a sender nickname and a
 // message preview and lives in the system tray, not in any store the wipe
-// clears, so it survives the process and keeps rendering on the lock screen of a
-// phone whose database has just been destroyed. Nothing else should call this:
-// clearing someone's whole tray is the wipe's business and nobody else's.
+// clears, so it survives the process and keeps rendering on the lock screen of
+// a phone whose database has just been destroyed. Nothing else should call
+// this.
 export async function dismissAllNotifications(): Promise<void> {
   // A held tap or answer names a conversation the wipe has just destroyed.
   pendingChannel = null;

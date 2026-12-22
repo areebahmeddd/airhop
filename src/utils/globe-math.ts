@@ -66,7 +66,7 @@ export function makeProjector(centerLat: number, centerLon: number): Projector {
 
 // Projects point `i` of `terms`, which holds sinLat, cosLat, sinLon, cosLon
 // per point (see world-data.ts), into `out`. Writes rather than returns so a
-// frame of eight thousand points allocates nothing.
+// frame of 8,000 points allocates nothing.
 export function projectPrepared(
   p: Projector,
   terms: Float64Array,

@@ -11,9 +11,8 @@
 //               means the string was truncated; two opening brackets in one
 //               sentence mean two translations were concatenated.
 //
-// Placeholders, protocol tokens and proper nouns pass through untouched. One
-// that got accented would be a bug this file invented rather than one it found,
-// and `catalog.test.ts` holds it to the same rules as a real catalog.
+// Placeholders, protocol tokens and proper nouns pass through untouched, and
+// `catalog.test.ts` holds this locale to the same rules as a real catalog.
 
 import type { Locale, PluralForms, Strings } from "./locales/types";
 
@@ -86,9 +85,8 @@ const ACCENTS: Record<string, string> = {
 const PRESERVED =
   /(\{\w+\}|airhop:\/\/|#bluetooth|npub1|\/hug|\/slap|\/who|\/msg|Ed25519|X25519|Lightning|bitchat|Airhop|Cashu|Nostr|GitHub|Tor)/g;
 
-// A floor, not the answer: a flat ratio can still come out shorter than a real
-// translation, and an instrument that reports safe when it is not is worse than
-// none. `pseudoLocale` pads past the longest shipped translation instead.
+// Only a floor: a flat ratio can still come out shorter than a real
+// translation, so `pseudoLocale` pads past the longest shipped one instead.
 const MIN_EXPANSION = 0.4;
 
 // Clearance over the longest real translation, so a screen has to be

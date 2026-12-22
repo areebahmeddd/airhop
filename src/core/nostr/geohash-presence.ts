@@ -165,9 +165,7 @@ export class GeohashPresence {
   // Subscribe to a geohash channel: chat messages AND presence heartbeats.
   //
   // Both kinds share one subscription because both count as "this pubkey is
-  // here" for the participant list. The one-hour lookback lets someone opening
-  // a channel see recent conversation instead of an empty room, and the limit
-  // caps the initial replay burst.
+  // here" for the participant list.
   subscribeChannel(
     geohash: string,
     onEvent: EventHandler,
@@ -235,15 +233,12 @@ export class GeohashPresence {
       },
       this.privKey,
     );
-    // Known offline: don't spend a publish timeout on a doomed send. Hand the
-    // signed event straight back so the caller can ferry it over the mesh.
     if (!relaysConnected) return { event, delivered: false };
     try {
       await this.client.publish(event, relays, this.privKey);
       return { event, delivered: true };
     } catch {
-      // No relay ACKed (offline, or none reachable for this cell). The event is
-      // fully signed and valid; the caller decides whether to ferry it.
+      // No relay ACKed: offline, or none reachable for this cell.
       return { event, delivered: false };
     }
   }
@@ -256,10 +251,10 @@ export class GeohashPresence {
       {
         kind: KIND_PRESENCE,
         created_at: Math.floor(Date.now() / 1000),
-        // Presence carries the geohash tag and NOTHING else: no nickname, and
-        // an empty body. A heartbeat says "someone is in this cell". Attaching
-        // a name would turn a presence beacon into a location disclosure tied
-        // to a person. Names travel only on chat events the user chose to send.
+        // The geohash tag and nothing else. A heartbeat says "someone is in
+        // this cell", and a nickname would turn it into a location disclosure
+        // tied to a person. Names travel only on chat events the user chose to
+        // send.
         tags: [["g", geohash]],
         content: "",
       },
@@ -269,17 +264,17 @@ export class GeohashPresence {
   }
 }
 
-// How long to wait before the next round of heartbeats. Randomized 40-80s per
-// the spec: a fixed cadence is itself a fingerprint, and the average of 60s is
-// what keeps a peer inside everyone else's five-minute online window with room
-// for a missed round.
+// How long to wait before the next round of heartbeats. Randomized 40-80 s per
+// the spec: a fixed cadence is itself a fingerprint, and the average of 60 s
+// keeps a peer inside everyone else's 5 minute online window with room for a
+// missed round.
 export function nextHeartbeatDelayMs(
   random: () => number = secureRandom,
 ): number {
   return HEARTBEAT_MIN_MS + random() * (HEARTBEAT_MAX_MS - HEARTBEAT_MIN_MS);
 }
 
-// Gap between two cells' heartbeats inside one round, 2-5s per the spec.
+// Gap between two cells' heartbeats inside one round, 2-5 s per the spec.
 //
 // Each cell uses a different derived key, but publishing them together still
 // leaks: three unfamiliar pubkeys arriving in the same instant, round after

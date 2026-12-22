@@ -9,10 +9,9 @@ import com.facebook.react.uimanager.ViewManager
 class AirhopTorPackage : ReactPackage {
 
     // Registered unconditionally, even on a build where libarti_airhop.so is
-    // missing for this ABI. The module answers for itself through
-    // ArtiNative.isAvailable and reports a stopped client, which is what lets
-    // the Tor toggle explain itself rather than the app crashing the first time
-    // somebody opens Settings.
+    // missing for this ABI. The module then reports a stopped client
+    // (ArtiNative.isAvailable), so the Tor toggle can explain itself instead of
+    // the app crashing.
     @Suppress("OVERRIDE_DEPRECATION")
     override fun createNativeModules(reactContext: ReactApplicationContext): List<NativeModule> =
         listOf(AirhopTorModule(reactContext))

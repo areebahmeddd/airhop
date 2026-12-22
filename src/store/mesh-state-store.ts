@@ -1,16 +1,14 @@
 // Transport health for the Mesh-tab status banners.
 //
 // Without this, "Bluetooth is switched off", "you denied the permission",
-// "location is off" and "nobody is nearby" all render identically, as an empty
-// peer list and a radar spinning "Scanning for nearby peers..." forever, which
-// no user can diagnose.
+// "location is off" and "nobody is nearby" all look the same: an empty peer
+// list and a radar that keeps scanning.
 //
-// The Mesh tab can show SEVERAL banners at once (e.g. Bluetooth off AND location
-// off), so this exposes an ordered list rather than a single state. Order is
-// severity-first: a hard blocker outranks an informational note.
+// Several can apply at once (Bluetooth off AND location off), so this gives an
+// ordered list rather than a single state, hard blockers before informational
+// notes.
 //
-// Not persisted: every field is live device state that must be re-read on
-// launch, never restored from disk.
+// Not persisted: every field is live device state, re-read on launch.
 
 import { t, tPlural, useLanguage } from "@i18n";
 import {
@@ -47,25 +45,20 @@ export type TorBootstrapPhase = "idle" | "starting" | "blocked";
 // photos and files between two phones on the same platform. BLE carries
 // everything without it, so none of this is ever a blocker.
 //
-//   unknown      not asked yet, or a failure we cannot name. Says nothing,
-//                which is the only honest thing to render for "no reading".
+//   unknown      not asked yet, or a failure we cannot name. Says nothing.
 //   unsupported  no Aware hardware, or iOS below 26.
 //   active       attached, publishing and subscribing.
 //   unavailable  the device has it, but not right now: Wi-Fi switched off,
 //                tethering, battery saver. Android only, since iOS exposes no
-//                equivalent reading. The only state worth a banner: it is the
-//                one the user can undo, and the difference it makes (a video
-//                that arrives in seconds rather than minutes) is otherwise
-//                invisible.
+//                equivalent reading. The only state worth a banner, since it
+//                is the one the user can undo.
 //   unpaired     iOS only. Everything works and nothing is paired, so there is
-//                nobody to reach. A resting state rather than a fault, shown on
-//                the Network screen beside the control that answers it.
-//   permission   NEARBY_WIFI_DEVICES missing. Android only, and not surfaced,
-//                but not because it could not be: from API 33 that permission
-//                shares a group with the BLUETOOTH_* ones, so the single dialog
-//                that grants Bluetooth grants it too and this state is close to
-//                unreachable. A banner for it would carry more weight than the
-//                situation has.
+//                nobody to reach. A resting state, shown on the Network screen
+//                beside the control that answers it.
+//   permission   NEARBY_WIFI_DEVICES missing. Android only, and not surfaced:
+//                from API 33 that permission shares a group with the
+//                BLUETOOTH_* ones, so the dialog that grants Bluetooth grants
+//                it too and this state is close to unreachable.
 //   off          the user switched it off. A resting state.
 //   unstable     paused for this session because the transport kept dying
 //                within a minute of starting. On some phones opening an Aware
@@ -97,11 +90,8 @@ export type LanState =
 
 // The single reason the BLE mesh cannot run right now, or "none".
 //
-// One value rather than independent booleans (adapterEnabled,
-// permissionGranted and the like). Booleans describe states that cannot occur,
-// and nothing stops them contradicting each other, which is how "permission
-// granted, Bluetooth on, radios dead" becomes a state the UI has no vocabulary
-// for. One value, set from one place, cannot disagree with itself.
+// One value rather than independent booleans (adapterEnabled, permissionGranted
+// and the like), which could contradict each other.
 //
 // Ordered loosely by how early it stops us:
 //   unsupported            no BLE hardware. Nothing will ever fix this.
@@ -142,30 +132,24 @@ export interface MeshBanner {
   key: string;
   label: string;
   tone: BannerTone;
-  // A one-tap way out, when one exists. A blocker the user cannot act on from
-  // the banner is a blocker they have to go and research, and the Mesh tab is
-  // where they are already looking.
+  // A one-tap way out, when one exists.
   action?: { label: string; kind: BannerAction };
   // Whether the user can put this one away for good.
   //
-  // Only advisories are dismissible. A real blocker is not: hiding "Bluetooth
-  // is off" would leave an empty radar with nothing explaining it, which is the
-  // state this whole banner system exists to eliminate. Advice about a phone's
-  // background behavior is different: it is true, it is worth saying once,
-  // and a user who has read it should not have to read it forever.
+  // Only advisories are dismissible. Hiding a real blocker such as "Bluetooth
+  // is off" would leave an empty radar with nothing explaining it.
   dismissible?: boolean;
 }
 
 interface MeshStateStore {
-  // Why the BLE mesh cannot run, or "none". Starts at "starting" rather than
-  // "none": on the very first render nothing has asked the device anything yet,
-  // and claiming a healthy mesh before checking would hide a dead radio.
-  // "starting" is honest and renders as a calm note rather than an alarm.
+  // Why the BLE mesh cannot run, or "none". Starts at "starting": on the first
+  // render nothing has asked the device anything yet, and claiming a healthy
+  // mesh would hide a dead radio.
   bleBlocker: BleBlocker;
   // This device's Bluetooth chipset has no peripheral role, so it can scan and
-  // relay but can never advertise. Distinct from every BleBlocker: the mesh is
-  // working, one half of it is simply unavailable on this hardware and always
-  // will be. Set once by the radio controller, off a native UNSUPPORTED refusal.
+  // relay but never advertise. Not a BleBlocker: the mesh is working without
+  // that half. Set once by the radio controller, off a native UNSUPPORTED
+  // refusal.
   bleAdvertisingUnsupported: boolean;
   // Whether a Bluetooth permission refusal is permanent ("Don't allow" twice on
   // Android, any denial on iOS).
@@ -176,11 +160,10 @@ interface MeshStateStore {
   // to "ask again", and the banner would offer a prompt the OS silently
   // swallows.
   blePermissionBlocked: boolean;
-  // Whether the radios are deliberately running a reduced scan that the user
-  // would notice: a low battery with the app open. Set by the radio controller,
-  // which is the only thing that knows both the power mode and whether anyone is
-  // looking. Never true while backgrounded: a slower scan nobody is waiting on
-  // is not worth a banner.
+  // Whether the radios are running a reduced scan that the user would notice: a
+  // low battery with the app open. Set by the radio controller, which knows
+  // both the power mode and whether anyone is looking. Never true while
+  // backgrounded.
   powerSaving: boolean;
   // Foreground location permission. Powers the geohash public channels; the BLE
   // mesh works without it, so its banner is informational, not a hard blocker.
@@ -219,10 +202,9 @@ interface MeshStateStore {
   //             bootstrap that stopped making progress, which is what a network
   //             filtering Tor looks like, or one that ran out its deadline
   //
-  // Separate from `torActive` on purpose. That flag is a privacy claim and must
-  // stay false while a circuit is only forming; this is the explanation for WHY
-  // the claim is not yet true, which is the difference between a user who
-  // thinks the app is broken and one who knows to wait or move network.
+  // Separate from `torActive`, which is a privacy claim and must stay false
+  // while a circuit is only forming. This explains why the claim is not yet
+  // true, so the user knows to wait or move network.
   torBootstrap: TorBootstrapPhase;
   // Hold the Nostr transport DOWN, because Tor is wanted and no circuit can
   // carry it. While this is true mesh-service refuses to build the transport and
@@ -435,13 +417,8 @@ export function locationOffBanner(label: string): MeshBanner {
   };
 }
 
-// One blocker, one banner, one way out.
-//
-// Every branch names the specific thing that is wrong rather than a category,
-// because the generic version of this ("Bluetooth permission needed") is advice
-// that cannot be acted on: it would cover a revoked permission, a permanently
-// blocked one, and a location downgrade, and only one of those is fixed by
-// granting Bluetooth.
+// One blocker, one banner, one way out. Each branch names the specific thing
+// that is wrong, so the user can act on it.
 function bleBlockerBanner(
   blocker: BleBlocker,
   otherLocalTransport: boolean,
@@ -450,9 +427,8 @@ function bleBlockerBanner(
     case "none":
       return null;
 
-    // Not a fault, and not worth alarming anyone over: the radios are coming
-    // up. It appears for a beat on a cold start and while a fresh grant settles.
-    // Saying so beats both a red banner and a silent lie.
+    // Not a fault: the radios are coming up. It appears for a beat on a cold
+    // start and while a fresh grant settles.
     case "starting":
       return {
         key: "ble-starting",
@@ -468,10 +444,9 @@ function bleBlockerBanner(
       };
 
     // Red only when it leaves nothing. Wi-Fi Aware and LAN carry the mesh
-    // without Bluetooth, so "mesh unavailable" over a working LAN is false, and
-    // a red banner over a working mesh teaches people to ignore the color. The
-    // action stays either way: Bluetooth is still worth back for range, for the
-    // screen being off, and for the other platform.
+    // without Bluetooth, so "mesh unavailable" over a working LAN is false. The
+    // action stays either way: Bluetooth is still worth having for range, for
+    // the screen being off, and for the other platform.
     case "adapter-off":
       return {
         key: "ble-adapter-off",
@@ -509,22 +484,19 @@ function bleBlockerBanner(
 // Resolve the ordered set of banners from presence + transport health + peers.
 //
 // Order = severity: a deliberate pause and hard blockers come first, then the
-// informational notes. "Away" is special: it stops the whole mesh, so it is the
-// only thing worth saying and it short-circuits the rest (telling someone their
-// Bluetooth is off while they chose to go dark would be noise). Invisible is
-// intentionally NOT special-cased: it still scans and relays, so its banners
-// track real connectivity.
+// informational notes. "Away" stops the whole mesh, so it short-circuits the
+// rest. Invisible does not: it still scans and relays, so its banners track
+// real connectivity.
 export function computeMeshBanners(inputs: MeshBannerInputs): MeshBanner[] {
   const banners: MeshBanner[] = [];
 
   // A panic wipe that did not commit, and the one banner that outranks even
   // Away, because it is not about the mesh at all.
   //
-  // The wipe already raises an alert when the keychain refuses something, but an
-  // alert is dismissed once and then gone, leaving an app that looks like a
-  // fresh install over data that is still on the device. Under duress "did it
-  // work?" must not be a guess, and the natural response to a guess is doing it
-  // again. So the claim stands on screen until it stops being true.
+  // The wipe already raises an alert when the keychain refuses something, but
+  // an alert is dismissed once and then gone, leaving an app that looks like a
+  // fresh install over data still on the device. So the warning stays on screen
+  // until it stops being true.
   //
   // Nothing to tap: the retry is automatic on the next launch (the condemned
   // identity in launch-identity, the rest in sweepOrphanedSecrets), and that
@@ -557,9 +529,7 @@ export function computeMeshBanners(inputs: MeshBannerInputs): MeshBanner[] {
     return banners;
   }
 
-  // The one thing standing between the user and a working mesh, said plainly,
-  // with the button that fixes it. Exactly one of these can apply, because
-  // bleBlocker is one value.
+  // At most one of these can apply, because bleBlocker is one value.
   const blocked = bleBlockerBanner(
     inputs.bleBlocker,
     hasOtherLocalTransport(inputs),
@@ -579,11 +549,9 @@ export function computeMeshBanners(inputs: MeshBannerInputs): MeshBanner[] {
     });
   }
 
-  // A permanent property of the hardware, not a fault and not actionable: some
-  // chipsets ship no BLE peripheral role, so the phone can see everyone and
-  // nobody can see it. Said once, then dismissible, because it will be true for
-  // as long as the user owns the phone and there is no button that changes it.
-  // Ranked below the hard blockers: the mesh IS working.
+  // Some chipsets ship no BLE peripheral role, so the phone can see everyone
+  // and nobody can see it. Permanent and not actionable, so it is dismissible,
+  // and ranked below the hard blockers because the mesh is working.
   if (inputs.advertisingUnsupported === true) {
     banners.push({
       key: "ble-advertising-unsupported",
@@ -593,11 +561,10 @@ export function computeMeshBanners(inputs: MeshBannerInputs): MeshBanner[] {
     });
   }
 
-  // Aggressive OEM background management is the last remaining way the mesh can
-  // stop relaying without anything announcing it: the foreground service is
-  // reaped, no callback fires, and the app only finds out because it comes back
-  // to a stopped mesh. It ranks above the location note because it affects the
-  // mesh itself rather than one feature that rides on it.
+  // Aggressive OEM background management can stop the mesh without anything
+  // announcing it: the foreground service is reaped and no callback fires. It
+  // ranks above the location note because it affects the mesh itself rather
+  // than one feature that rides on it.
   if (
     inputs.backgroundLimitsBrand !== undefined &&
     inputs.backgroundLimitsBrand.length > 0
@@ -623,9 +590,8 @@ export function computeMeshBanners(inputs: MeshBannerInputs): MeshBanner[] {
   }
 
   // Not a fault: the phone is low or in Battery Saver, and the app has turned
-  // the scan down to bursts. Worth saying only because the visible symptom,
-  // peers taking half a minute to appear, is otherwise indistinguishable from a
-  // broken mesh. Muted rather than amber, because nothing is wrong. No button:
+  // the scan down to bursts. Worth saying because the symptom, peers taking
+  // half a minute to appear, otherwise looks like a broken mesh. No button:
   // charging or leaving Battery Saver clears it.
   if (inputs.powerSaving === true) {
     banners.push({
@@ -636,22 +602,15 @@ export function computeMeshBanners(inputs: MeshBannerInputs): MeshBanner[] {
   }
 
   // The Wi-Fi Aware fast path exists on this device but is not usable right
-  // now, which in practice means Wi-Fi is switched off. Placed above the
-  // internet block rather than inside it, and deliberately: Aware is a direct
-  // phone-to-phone radio, so it is just as relevant in pure-Bluetooth mode.
+  // now, which in practice means Wi-Fi is switched off. Above the internet
+  // block because Aware is a direct phone-to-phone radio, just as relevant in
+  // pure-Bluetooth mode.
   //
-  // Neutral, and with no button, because nothing is broken. Every message, photo
-  // and file still goes over BLE; what is lost is speed, and a video that takes
-  // minutes instead of seconds is otherwise an unexplained slowness the user
-  // would reasonably read as the app being bad at its job.
+  // Neutral, and with no button, because nothing is broken: every message,
+  // photo and file still goes over BLE, only slower.
   //
-  // Only "unavailable" says anything. "unsupported" is hardware that never had
-  // the fast path; "permission" is near-unreachable, since the permission shares
-  // an OS group with the Bluetooth ones and is granted by the same dialog; and
-  // "unpaired" is the resting state of any iPhone whose owner has not paired
-  // anyone, so a banner would be nagging someone about a feature they never
-  // asked for. The Network screen carries that one, beside the control that
-  // answers it. None of the three is a note the user can act on here.
+  // Only "unavailable" says anything. See WifiFastPath for why the other states
+  // stay quiet here.
   if (inputs.wifiFastPath === "unavailable") {
     banners.push({
       key: "wifi-fast-path",
@@ -681,8 +640,7 @@ export function computeMeshBanners(inputs: MeshBannerInputs): MeshBanner[] {
     });
   }
 
-  // Tor indicator: a calm, persistent reminder that internet traffic is onion
-  // routed, so the user can trust (and verify) their privacy at a glance.
+  // Tor indicator: internet traffic is onion routed.
   if (inputs.torActive) {
     banners.push({
       key: "tor",
@@ -690,19 +648,17 @@ export function computeMeshBanners(inputs: MeshBannerInputs): MeshBanner[] {
       tone: "tor",
     });
   } else if (inputs.torBootstrap === "starting") {
-    // Not the purple claim: a circuit still forming is not onion routing yet,
-    // and saying so would be the overstatement the whole Tor path avoids.
+    // Not the purple claim: a circuit still forming is not onion routing yet.
     banners.push({
       key: "tor-starting",
       label: t("mesh.banner.tor_starting"),
       tone: "caution",
     });
   } else if (inputs.torBootstrap === "blocked") {
-    // The terminal state on a network that filters Tor. Naming the mesh keeps
-    // it from reading as "the app is broken": everything local still works, and
-    // only the internet half is paused. The way out (another bridge, Try again
-    // after a start that never answered, or Tor off) is on the Tor screen, and
-    // a user who never opens Settings would otherwise stay offline.
+    // The terminal state on a network that filters Tor. Everything local still
+    // works, and only the internet half is paused. The way out (another bridge,
+    // Try again after a start that never answered, or Tor off) is on the Tor
+    // screen.
     banners.push({
       key: "tor-blocked",
       label: t("mesh.banner.tor_blocked"),
@@ -711,8 +667,8 @@ export function computeMeshBanners(inputs: MeshBannerInputs): MeshBanner[] {
     });
   }
 
-  // Gateway indicator: this device is spending its data/battery relaying nearby
-  // offline peers' location messages to the internet, so make that visible.
+  // Gateway indicator: this device is spending its data and battery relaying
+  // nearby offline peers' location messages to the internet.
   if (inputs.gatewayEnabled) {
     banners.push({
       key: "gateway",
@@ -741,11 +697,9 @@ export function computeMeshBanners(inputs: MeshBannerInputs): MeshBanner[] {
 // Hook form for components: recomputes as presence, permissions, relay, Tor and
 // peers change.
 export function useMeshBanners(): MeshBanner[] {
-  // Every banner label and action below is translated at call time, so the
-  // language is a real input to this computation. Subscribing states that
-  // outright: without it the banners would still refresh, but only because a
-  // parent happened to re-render, which is the kind of coupling that survives
-  // exactly until somebody memoizes the parent.
+  // The labels are translated at call time, so the language is an input.
+  // Without this subscription they would refresh only when a parent
+  // re-rendered.
   void useLanguage();
   const presenceStatus = useMeshStateStore((s) => s.presenceStatus);
   const bleBlocker = useMeshStateStore((s) => s.bleBlocker);

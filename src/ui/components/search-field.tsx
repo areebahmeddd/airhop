@@ -2,7 +2,7 @@
 // the chat list and inside Settings.
 //
 // The bar only. Whatever sits beside it (a cancel arrow, a filter row) belongs
-// to the screen, which is where the two surfaces genuinely differ.
+// to the screen.
 
 import { Feather } from "@react-native-vector-icons/feather/static";
 import React, { useMemo } from "react";

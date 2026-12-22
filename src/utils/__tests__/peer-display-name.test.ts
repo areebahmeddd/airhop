@@ -1,4 +1,4 @@
-// Who a peer is, as shown on four screens.
+// Who a peer is, wherever a screen names them.
 //
 // Three names can exist for one person: a label the user typed, the name on the
 // card they scanned, and the name they broadcast. The order between them is a
@@ -89,7 +89,6 @@ describe("resolvePeerOwnName", () => {
     announce("otter");
     addContact({ nickname: "otter-card", localNickname: "Sam from the roof" });
     expect(resolvePeerOwnName(PEER)).toBe("otter-card");
-    // And the two disagree on purpose: that is the whole point of the pair.
     expect(resolveDisplayName(PEER)).toBe("Sam from the roof");
   });
 

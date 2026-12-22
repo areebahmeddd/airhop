@@ -23,8 +23,8 @@
 //
 // Decoding is all-or-nothing: duplicate required fields, non-minimal
 // capabilities, malformed lengths, missing fields and unknown versions all
-// change no state. Acting on half an identity proof is how a downgrade gets
-// through.
+// change no state, since acting on half an identity proof would allow a
+// downgrade.
 
 const VERSION_1 = 0x01;
 

@@ -1,11 +1,10 @@
 // A model of the operating system, not of Airhop.
 //
-// Lifecycle bugs live in the gap between what the app believes about the
-// device and what the device is actually doing. A test that mocks the native
-// module away cannot find them, because the mock agrees with the app by
-// construction. So this file models the OS side of that gap (the rules Android
-// and iOS actually enforce), and the native modules are modeled separately
-// (android-native.ts, ios-native.ts) as code running ON this OS.
+// Lifecycle bugs live in the gap between what the app believes about the device
+// and what the device is doing, and a mocked native module agrees with the app
+// by construction. So this file models the rules Android and iOS enforce, and
+// the native modules (android-native.ts, ios-native.ts) are modeled separately
+// as code running on this OS.
 //
 // Everything the OS enforces here is a real, documented behavior:
 //
@@ -14,17 +13,16 @@
 //     checked against the second. Modeled as `permissionSettleMs`.
 //   - Turning the adapter off invalidates every GATT handle the app holds. The
 //     handles stay non-null and look alive; every call through them fails.
-//   - An uncaught exception on any Android thread kills the process. There is no
-//     "it threw but carried on": a BroadcastReceiver that throws takes the app
-//     with it.
+//   - An uncaught exception on any Android thread kills the process, a
+//     BroadcastReceiver's included.
 //   - Reaching JS from native is only legal while a React runtime exists.
 //     Bridgeless RN throws IllegalStateException otherwise.
 //   - startForegroundService() from the background is refused on Android 12+.
 //   - CoreBluetooth reports state asynchronously after a manager is constructed,
 //     and drops any command issued before it reaches poweredOn.
 //
-// The trace this records is the deliverable: it shows a scenario wedging and
-// which call was swallowed, without a device in hand.
+// The trace this records shows where a scenario wedged and which call was
+// swallowed.
 
 export type Platform = "android" | "ios";
 
@@ -55,8 +53,7 @@ export type CBManagerState =
 
 export interface TraceEvent {
   atMs: number;
-  // Where the line came from, so a trace reads as a conversation between
-  // layers rather than a flat log.
+  // Which layer the line came from.
   source: "os" | "native" | "js" | "user" | "verdict";
   kind: string;
   detail?: string;
@@ -121,9 +118,8 @@ export interface DeviceOptions {
   // to read the time rather than count it. Left unset, the device keeps its own
   // counter and `advance()` works as it does for a single-device lifecycle test.
   clock?: () => number;
-  // Where trace lines go when this device is one of many. Without it a device
-  // only has its own trace, which is unreadable for a scenario whose whole point
-  // is the order of events ACROSS devices.
+  // Where trace lines go when this device is one of many, so one timeline holds
+  // the order of events across devices.
   sink?: (event: TraceEvent) => void;
   // Label used by the shared sink to say which phone a line came from.
   label?: string;
@@ -154,8 +150,8 @@ export class DeviceOS {
 
   // What the app is told it has (PermissionsAndroid.check).
   private granted: Partial<Record<AndroidPermission, PermissionState>> = {};
-  // What the Bluetooth stack will actually honor right now. Lags `granted` by
-  // permissionSettleMs. This split is the whole point of the model.
+  // What the Bluetooth stack will honor right now. Lags `granted` by
+  // permissionSettleMs.
   private enforced = new Set<AndroidPermission>();
 
   private nowMs = 0;
@@ -188,13 +184,10 @@ export class DeviceOS {
     this.runAs = opts.runAs;
   }
 
-  // There is exactly one clock in this harness: Jest's fake timers. The OS
-  // model, the native modules, and the real mesh-service (whose timers are bare
-  // setTimeouts) all schedule onto it, so their ordering in a scenario is the
-  // same ordering they would have on a device.
-  // Running two clocks side by side would let the harness invent an interleave
-  // that hardware never produces, which is the one thing a race-condition
-  // harness must not do.
+  // The one clock is Jest's fake timers. The OS model, the native modules and
+  // the real mesh-service (whose timers are bare setTimeouts) all schedule onto
+  // it, so a scenario's ordering is one a device could produce. A second clock
+  // would let the harness invent interleavings that hardware never does.
 
   get now(): number {
     return this.clock?.() ?? this.nowMs;
@@ -240,15 +233,13 @@ export class DeviceOS {
       .join("\n");
   }
 
-  // Run a block the way the OS runs it: on a thread with no exception handler
-  // above it. Android does not have a concept of a callback that throws and is
-  // ignored: the process dies. Modeling that honestly is what lets the harness
-  // tell a swallowed error from an app crash.
+  // Run a block the way Android runs a callback: on a thread with no exception
+  // handler above it, where a throw kills the process.
   runOnThread(name: string, fn: () => void): void {
     if (this.crashed !== null) return;
     try {
-      // Everything native hands to JS goes through here, which makes it the one
-      // place that can tell the event router whose phone is executing.
+      // Everything native hands to JS goes through here, so this is where the
+      // event router learns whose phone is executing.
       if (this.runAs !== undefined) this.runAs(fn);
       else fn();
     } catch (e) {
@@ -256,9 +247,8 @@ export class DeviceOS {
     }
   }
 
-  // The first crash is the one that killed the process; anything after it ran
-  // in a process that no longer exists. The stack goes into the trace because
-  // the verdict is useless without knowing which listener threw.
+  // The first crash killed the process, so later ones are ignored. The stack
+  // goes into the trace to show which listener threw.
   recordCrash(e: unknown, thread: string): void {
     if (this.crashed !== null) return;
     const err = e instanceof Error ? e : new Error(String(e));
@@ -324,8 +314,8 @@ export class DeviceOS {
       if (this.adapter === "on") return;
       this.emitAdapter("turningOn");
       this.schedule(120, () => {
-        // Every GATT handle from before the toggle is dead. Anything the app
-        // still holds is a lie it has not discovered yet.
+        // Every GATT handle from before the toggle is dead, whatever the app
+        // still holds.
         this.emitAdapter("on");
       });
     } else {
@@ -336,8 +326,8 @@ export class DeviceOS {
     }
   }
 
-  // Bumped on every power cycle. A native module holding a handle from an
-  // earlier generation is holding an invalid handle, whether or not it knows.
+  // Bumped on every power cycle. A handle from an earlier generation is
+  // invalid, whether or not the native module knows.
   gattGeneration = 0;
 
   startForegroundService(): void {

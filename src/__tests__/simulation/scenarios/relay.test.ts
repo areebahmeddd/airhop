@@ -112,8 +112,7 @@ test("R01 two phones out of range of each other talk through a relay", async () 
   radio.add(relay);
   s.track(alice, bob);
 
-  // Alice and bob cannot hear each other, and there is no third PERSON between
-  // them. Only the relay.
+  // Alice and bob cannot hear each other, and only the relay is between them.
   radio.setTopology([
     ["alice", "pole"],
     ["bob", "pole"],
@@ -128,10 +127,9 @@ test("R01 two phones out of range of each other talk through a relay", async () 
   const linked = await waitFor(s.world, () => relay.seen.received > 0, 30_000);
   s.check("the relay is carrying traffic", linked, `${relay.seen.received}`);
 
-  // Discovery first, and the ordering is the property rather than setup. A
-  // public message is verified against a signing key learned from an ANNOUNCE,
-  // so a relay does not make two strangers reachable: it makes their announces
-  // reachable. Sending before that lands is correctly dropped at the far end.
+  // A public message is verified against a signing key learned from an
+  // ANNOUNCE, so the relay has to carry alice's announce to bob first. A
+  // message sent before that lands is correctly dropped at the far end.
   const found = await waitFor(
     s.world,
     () => bob.peers().includes(alice.peerID),
@@ -263,8 +261,7 @@ test("R03 a chain of relays carries a message further than one hop", async () =>
 
 test("R04 relays in a loop do not trade a packet forever", async () => {
   // Three nodes wired in a ring have a path back to themselves. Without dedup
-  // and TTL one message circles until the air is full, which is worse than no
-  // relay at all.
+  // and TTL one message would circle until the air is full.
   const s = (scenario = new Scenario({
     id: "R04",
     title: "a ring of relays settles instead of resonating",

@@ -16,9 +16,8 @@ import { deflateRaw, Inflate } from "pako";
 // Don't compress below this size.
 export const COMPRESSION_THRESHOLD = 100;
 
-// decompress()'s own ceiling.
-// The decoder refuses far smaller sizes per packet type before calling it (see
-// payload-limits.ts); this bounds any other caller.
+// decompress()'s own ceiling. The decoder refuses far smaller sizes per packet
+// type before calling it (see payload-limits.ts); this bounds any other caller.
 export const MAX_PAYLOAD_BYTES = 10 * 1024 * 1024;
 
 // zlib DEFAULT_COMPRESSION. Do not change: it would break the parity above.
@@ -57,15 +56,12 @@ export function compress(data: Uint8Array): Uint8Array | null {
 
 // Decompress raw DEFLATE. Returns null on failure, overflow or size mismatch.
 //
-// `originalSize` is a number the sender put on the wire, so it is a claim rather
-// than a fact. Output is capped at that claim while inflating rather than
-// measured afterwards: a packet can declare 100 bytes and carry a stream that
-// expands to a gigabyte, and inflating it whole before noticing is an
-// out-of-memory crash any unauthenticated peer in radio range can trigger.
-//
-// Stopping at the first byte over the limit is the same bound as inflating into
-// a buffer sized at exactly `originalSize`. A valid stream inflates to exactly
-// `originalSize`, so nothing legitimate is refused.
+// `originalSize` is the sender's claim. Output is capped at it while inflating
+// rather than measured afterwards: a packet can declare 100 bytes and carry a
+// stream that expands to a gigabyte, and inflating it whole would be an
+// out-of-memory crash any unauthenticated peer in radio range can trigger. A
+// valid stream inflates to exactly `originalSize`, so nothing legitimate is
+// refused.
 export function decompress(
   compressed: Uint8Array,
   originalSize: number,
@@ -79,8 +75,7 @@ export function decompress(
 
   // pako hands each output chunk here and does not guard the call, so throwing
   // aborts the inflate loop instead of letting it run the bomb to completion.
-  // Every throw is caught below and reported as a refusal, which keeps this
-  // function's "never throws" contract.
+  // Every throw is caught below and reported as a refusal.
   inflator.onData = (chunk: unknown): void => {
     const bytes = chunk as Uint8Array;
     produced += bytes.length;

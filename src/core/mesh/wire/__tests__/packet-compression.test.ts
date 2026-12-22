@@ -224,15 +224,14 @@ describe("payload ceiling", () => {
   });
 });
 
-// The bound is a resource limit, not a behavior change: an unbounded inflate
-// reaches the same verdict, it just pays for the whole expansion first. No
-// correctness assertion can tell the two apart, so this measures the cost.
+// An unbounded inflate reaches the same verdict after paying for the whole
+// expansion, so no correctness assertion can tell the two apart and this
+// measures the cost.
 //
-// Written like a perf floor rather than a tight timing test. A 64 KiB stream
-// that expands to 64 MiB takes roughly 150ms to inflate whole and roughly 2ms
-// to refuse at the bound, so the threshold sits clear of both: about 17x above
-// what the bounded path needs on a loaded runner, and about 3x below what the
-// unbounded path costs. It catches the bound being removed, never noise.
+// A 64 KiB stream that expands to 64 MiB takes roughly 150 ms to inflate whole
+// and roughly 2 ms to refuse at the bound, so the threshold sits clear of both:
+// about 17x above what the bounded path needs on a loaded runner, and about 3x
+// below what the unbounded path costs.
 describe("decompress refuses a bomb without expanding it", () => {
   const EXPANDED = 64 * 1024 * 1024;
   const REFUSAL_BUDGET_MS = 50;
@@ -243,7 +242,7 @@ describe("decompress refuses a bomb without expanding it", () => {
     // and level 1 makes it several times faster to construct.
     const bomb = deflateRaw(new Uint8Array(EXPANDED), { level: 1 });
     // Comfortably inside the ~1.1 MiB the fragment reassembler admits, so an
-    // attacker really can deliver this. The size is realistic, not contrived.
+    // attacker really can deliver this.
     expect(bomb.length).toBeLessThan(512 * 1024);
 
     const started = performance.now();

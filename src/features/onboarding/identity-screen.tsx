@@ -21,8 +21,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Animated, Easing, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-// Diameter of the keygen spinner ring. Named so the radius below cannot drift
-// out of step with it and quietly stop being a circle.
+// Diameter of the keygen spinner ring, named so its radius stays a circle.
 const SPINNER_SIZE = 64;
 
 interface Props {
@@ -31,22 +30,17 @@ interface Props {
 
 // Minimum time the screen stays up. Keygen and the keychain write usually
 // finish far sooner, and the screen would flash by unread. A failure waits too:
-// an error screen after 80 ms reads as a mistake the user made rather than as
+// an error after 80 ms reads as a mistake the user made rather than as
 // attempted work.
 const MIN_DISPLAY_MS = 5000;
 
-// The steps fade in one after another rather than arriving as a block, so the
-// screen has a pulse over the seconds it is held rather than being four static
-// lines and a spinner.
+// The steps fade in one after another, so the screen shows progress over the
+// seconds it is held. Decoration only: it never gates the transition, which
+// waits on the real work and MIN_DISPLAY_MS alone.
 //
-// Decoration only. It never gates the transition, which waits on the real work
-// and MIN_DISPLAY_MS alone, so a sequence still in flight cannot hold the user
-// here and a Keystore slower than the sequence is unaffected by it.
-//
-// The last line lands at 300 + 3 x 1000 + one fade, leaving about a second and
-// a half to read it before MIN_DISPLAY_MS elapses. Widening the stagger past
-// ~1500 spends that margin, which means lengthening MIN_DISPLAY_MS too: this
-// screen is also what a panic wipe returns to.
+// The last line lands at 300 + 3 x 1000 + one fade, leaving about 1.5 s to read
+// it before MIN_DISPLAY_MS elapses. Widening the stagger past ~1500 spends that
+// margin, which means lengthening MIN_DISPLAY_MS too.
 const STEP_FIRST_MS = 300;
 const STEP_STAGGER_MS = 1000;
 
@@ -63,19 +57,16 @@ export default function IdentityScreen({
   const reducedMotion = useReducedMotion();
 
   const steps = STEP_KEYS.map((key) => T(key));
-  // The work either produced a key pair on disk or it did not.
-  //
-  // A failure must not fall through to `onComplete` with a timestamp shaped like
-  // a peer ID. Onboarding accepts it, and the user lands in an app whose mesh can
-  // never start (loadIdentity finds nothing) with no screen saying why.
+  // A failure must not fall through to `onComplete`: onboarding would accept
+  // it, and the user would land in an app whose mesh can never start
+  // (loadIdentity finds nothing) with no screen saying why.
   const [failed, setFailed] = useState(false);
   // Bumped by Try again to re-run the effect below. A Keystore refuses for
   // reasons that pass: locked mid-write, or storage momentarily full.
   const [attempt, setAttempt] = useState(0);
   // Held apart from the work below so that toggling reduce-motion restarts the
-  // reveal and nothing else. Folded in, it would be a dependency of the effect
-  // that generates the keys, and flipping the switch mid-screen would run
-  // keygen a second time.
+  // reveal and nothing else. Folded in, flipping the switch mid-screen would
+  // run keygen a second time.
   useEffect(() => {
     for (const value of stepAnims) value.setValue(0);
     const reveal = Animated.sequence([
@@ -85,8 +76,7 @@ export default function IdentityScreen({
         stepAnims.map((value) =>
           Animated.timing(value, {
             toValue: 1,
-            // Reduce-motion keeps the sequence and drops the fade: the pacing
-            // is what says the work has stages, the fade is only how it lands.
+            // Reduce-motion keeps the pacing and drops the fade.
             duration: reducedMotion ? 0 : Duration.base,
             useNativeDriver: true,
           }),
@@ -282,8 +272,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       alignSelf: "stretch",
       backgroundColor: Colors.surface,
       borderRadius: Radius.lg,
-      // Every card in the app carries a hairline edge. Without one, this card has
-      // no boundary at all on the near-white onboarding background.
+      // Without the hairline this card has no boundary on the near-white
+      // onboarding background.
       borderWidth: 1,
       borderColor: Colors.border,
       padding: Spacing.base,
@@ -300,8 +290,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       borderRadius: Radius.xs,
       backgroundColor: Colors.textMuted,
     },
-    // Catalog sentences, so prose. Also the first screen a new install shows,
-    // the worst place for a script the monospace has no glyphs for.
+    // Catalog sentences, so prose: the monospace has no glyphs for some
+    // scripts.
     stepText: {
       fontSize: FontSize.xs,
       color: Colors.textMuted,

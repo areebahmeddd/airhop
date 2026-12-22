@@ -114,8 +114,7 @@ export default function VerifyContactScreen({
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [compared, setCompared] = useState(false);
   const [cameraFailed, setCameraFailed] = useState(false);
-  // Only the first read per scan session counts, so a code lingering in frame
-  // can't fire the handler repeatedly.
+  // Only the first read per scan session counts while a code lingers in frame.
   const scannedRef = useRef(false);
 
   const contact = useContactsStore((s) => s.contacts[peerID]);
@@ -165,11 +164,9 @@ export default function VerifyContactScreen({
   const codes: Codes | null | undefined =
     drawn !== null && drawn.key === codesKey ? drawn.codes : undefined;
 
-  // Fresh session each time the sheet is shown.
-  //
-  // The camera permission belongs to the camera stage, not here. Opening this
-  // screen does not mean opening a camera, and prompting for one the user may
-  // never reach is the kind of ask that gets denied by reflex.
+  // Fresh session each time the sheet is shown. The camera permission belongs
+  // to the camera stage, not here: a prompt for a camera the user may never
+  // reach gets denied by reflex.
   function handleShow(): void {
     scannedRef.current = false;
     setOutcome(null);
@@ -207,9 +204,7 @@ export default function VerifyContactScreen({
 
     // Guard 1: the code must belong to THIS contact, not just any Airhop user.
     if (card.peerID.toLowerCase() !== peerID.toLowerCase()) {
-      // Felt, not just shown. The phone is held up at the other screen through a
-      // viewfinder, so the outcome has to reach the hand as well as the eye,
-      // and these two outcomes are the security answer this screen exists for.
+      // Felt as well as shown: the phone is held up at the other screen.
       rejected();
       setOutcome("mismatch");
       return;
@@ -224,15 +219,13 @@ export default function VerifyContactScreen({
       setOutcome("tampered");
       return;
     }
-    // Upgrade the record to verified. Nothing already saved needs defending
-    // here: addContact merges, keeps the earliest added date, and never lets a
-    // write drop a chosen nickname. The scan replaces a learned Nostr key with
-    // the card's, as it replaces the mesh keys.
+    // Upgrade the record to verified. addContact merges, keeps the earliest
+    // added date, and never lets a write drop a chosen nickname. The scan
+    // replaces a learned Nostr key with the card's, as it replaces the mesh
+    // keys.
     //
-    // `verifiedAtMs` is the one thing this screen has to say, because it is the
-    // only screen that witnesses the moment. It drives the "Verified since"
-    // line, which is about trust established now rather than when the two of
-    // you first met on the mesh.
+    // `verifiedAtMs` drives the "Verified since" line, which is about trust
+    // established now rather than when the two of you first met on the mesh.
     const now = Date.now();
     useContactsStore.getState().addContact({
       peerID: card.peerID,
@@ -255,9 +248,9 @@ export default function VerifyContactScreen({
     setOutcome(null);
   }
 
-  // Three states, not two. `permission == null` (never asked) and a denial both
-  // have to keep CameraView unmounted; only an outright grant may mount it.
-  // Treating "not yet answered" as permitted mounts a black preview.
+  // Three states: `permission == null` (never asked) and a denial both keep
+  // CameraView unmounted, and only an outright grant may mount it. Treating
+  // "not yet answered" as permitted mounts a black preview.
   const granted = permission?.granted === true;
   const denied = permission != null && !permission.granted;
   const awaitingAnswer = !granted && !denied;

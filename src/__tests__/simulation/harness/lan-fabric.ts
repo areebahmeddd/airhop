@@ -1,26 +1,24 @@
 // The LAN transport, as a fabric.
 //
-// A network, not a set of pairs. That is what separates it from WifiFabric:
-// mDNS reveals EVERY device at once, the shape Bluetooth cannot produce and the
-// one `lan-dial-policy.ts` exists to survive. A fabric that revealed peers pair
-// by pair would never exercise it.
+// A network, not a set of pairs. That separates it from WifiFabric: mDNS
+// reveals every device at once, which Bluetooth cannot do and which
+// `lan-dial-policy.ts` exists to survive.
 //
-// Three rules it models, all real and all easy to get wrong:
+// Four rules it models:
 //
 //   1. Discovery is a network. Joining reveals you to everyone already there,
 //      and them to you, in one go.
 //   2. Linking is a decision. The fabric never opens a link on its own: a
-//      device dials, having been told who to. A wrong cap shows up here as a
-//      wrong socket count.
-//   3. Client isolation exists. Most venue Wi-Fi passes mDNS and drops the TCP,
-//      and nothing in the app can detect it before trying.
-//   4. mDNS filtering exists too. Ships, hotels and conferences drop the
-//      multicast and still pass the TCP, so only a dial at an address handed
-//      over some other way gets through. Every device has an address on its
-//      network's /24, and a publishing device a port.
+//      device dials, so a wrong cap shows up here as a wrong socket count.
+//   3. Client isolation. Most venue Wi-Fi passes mDNS and drops the TCP, and
+//      nothing in the app can detect it before trying.
+//   4. mDNS filtering. Ships, hotels and conferences drop the multicast and
+//      still pass the TCP, so only a dial at an address handed over some other
+//      way gets through. Every device has an address on its network's /24, and
+//      a publishing device a port.
 //
-// Deliberately NOT modeled: MTU, loss, per-hop latency. A LAN link is a TCP
-// socket, up or not, carrying whole frames. Same reasoning WifiFabric records.
+// Deliberately not modeled: MTU, loss, per-hop latency. A LAN link is a TCP
+// socket, up or down, carrying whole frames.
 
 import type { World } from "./world";
 
@@ -59,11 +57,6 @@ function pairKey(a: string, b: string): string {
   return a < b ? `${a}|${b}` : `${b}|${a}`;
 }
 
-function base64ByteLength(b64: string): number {
-  const padding = b64.endsWith("==") ? 2 : b64.endsWith("=") ? 1 : 0;
-  return Math.max(0, (b64.length * 3) / 4 - padding);
-}
-
 interface Publisher {
   readonly deviceID: string;
   readonly instanceName: string;
@@ -91,10 +84,9 @@ export class LanFabric {
   private readonly links = new Set<string>();
   private disposed = false;
 
-  // Counters a scenario can assert on. `dialsRefused` is the client-isolation
-  // one: peers were found and none of them could be reached.
+  // Counters a scenario can assert on. `dialsRefused` counts dials that reached
+  // nobody, client isolation included.
   framesCarried = 0;
-  bytesCarried = 0;
   dialsAttempted = 0;
   dialsRefused = 0;
 
@@ -170,7 +162,7 @@ export class LanFabric {
   }
 
   // Make a network behave the way most guest Wi-Fi does: mDNS crosses, TCP does
-  // not. Cannot be detected before dialing, which is the point.
+  // not.
   setClientIsolation(network: string, isolated: boolean): void {
     if (isolated) this.isolated.add(network);
     else this.isolated.delete(network);
@@ -219,8 +211,7 @@ export class LanFabric {
     if (this.disposed) return;
     const network = this.joined.get(deviceID);
     if (network === undefined) {
-      // Publishing while on no network reaches nobody, which is exactly what
-      // the real module reports as unavailable.
+      // Publishing while on no network reaches nobody.
       this.world.say("LAN_NO_NETWORK", `${deviceID} published with no network`);
       return;
     }
@@ -259,8 +250,7 @@ export class LanFabric {
     });
   }
 
-  // A device dialed a peer it was told about. This is the only way a link
-  // comes up: the fabric never decides.
+  // A device dialed a peer it was told about.
   private onConnect(fromID: string, serviceName: string): void {
     if (this.disposed) return;
     this.dialsAttempted++;
@@ -275,9 +265,7 @@ export class LanFabric {
       return;
     }
     if (this.isolated.has(network)) {
-      // The access point drops it. Discovery worked and the connection does
-      // not, which is exactly what a venue network does and what the app can
-      // only find out by trying.
+      // The access point drops it, although discovery worked.
       this.dialsRefused++;
       this.world.say(
         "LAN_ISOLATED_DIAL",
@@ -370,7 +358,6 @@ export class LanFabric {
     if (to === undefined) return;
 
     this.framesCarried++;
-    this.bytesCarried += base64ByteLength(dataBase64);
 
     // A whole frame in one piece, on a later tick so nothing in the app can
     // depend on a synchronous write.

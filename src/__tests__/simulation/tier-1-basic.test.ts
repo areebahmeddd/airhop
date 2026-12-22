@@ -1,9 +1,7 @@
-// Tier A: the app working, with nothing going wrong.
-//
-// These are the scenarios that must never be red. Every one of them is a thing
+// Tier A: the app working, with nothing going wrong. Each scenario is something
 // a user does in the first five minutes: turn the app on, see somebody, say
-// something, get a reply. Tiers B and C exist to break these; if a Tier A
-// scenario fails, nothing below it is worth reading yet.
+// something, get a reply. If one fails, fix it before reading a failure in
+// tiers B and C.
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
@@ -260,7 +258,7 @@ test("A05 messages sent at the same instant all survive on every device", async 
   const channel = "#bluetooth";
   for (const d of devices) d.joinChannel(channel);
 
-  // No awaits between them: all three hit the radio on the same tick.
+  // All three hit the radio on the same tick.
   alice.send(channel, "from alice");
   bob.send(channel, "from bob");
   carol.send(channel, "from carol");
@@ -305,8 +303,8 @@ test("A06 the person who answered the handshake can speak first", async () => {
 
   // Opening the thread sends read receipts. The responder's Double Ratchet has
   // no sending chain until it has received a ratchet message, so the encrypt
-  // path must cope with that here, inside a UI handler, where nothing above it
-  // could catch a throw.
+  // path must cope with that inside a UI handler, where nothing above it could
+  // catch a throw.
   let openThrew: string | null = null;
   try {
     bob.openThread(`dm:${alice.peerID}`);

@@ -1,27 +1,22 @@
 // The same-platform fast path, as a fabric.
 //
 // Both platforms run Wi-Fi Aware, the same NAN protocol, behind one TypeScript
-// interface. Airhop treats it as one optional transport that beats BLE when it
-// exists, which is the whole reason it is worth simulating: the mesh engine is
-// supposed to not care which radio carried a packet.
+// interface, and the mesh engine is supposed not to care which radio carried a
+// packet.
 //
-// Deliberately far simpler than RadioFabric. A BLE link is the interesting one
-// to model badly-behaved: it has an MTU ceiling, RSSI, loss and jitter, and the
-// app's correctness depends on coping with all of it. A Wi-Fi link is a socket:
-// it is either up or it is not, it carries a whole frame, and it is orders of
-// magnitude faster. Modeling loss and MTU here would be inventing failure modes
-// the transport does not have.
+// Far simpler than RadioFabric on purpose. A BLE link has an MTU ceiling, RSSI,
+// loss and jitter for the app to cope with. A Wi-Fi link is a socket: it is up
+// or down, and it carries a whole frame, so modeling loss and MTU here would
+// invent failure modes the transport does not have.
 //
-// Two rules it DOES model, because both are real constraints and both are easy
-// things to get wrong:
+// Two rules it does model:
 //
 //   1. An Android phone and an iPhone never form a Wi-Fi link, however close they
 //      stand. Both speak NAN, but Apple requires a paired device for every data
 //      path and refuses an open one, and Android cannot complete Apple's
 //      pairing. Same protocol, still not a cross-platform path.
-//   2. Two iPhones only link once they are paired. Pairing is the whole shape of
-//      Apple's API, so a scenario that forgets it is asserting something the
-//      field will never do. Android has no such gate and needs none.
+//   2. Two iPhones only link once they are paired, as Apple's API requires.
+//      Android has no such gate.
 
 import type { Platform } from "../../harness/os";
 import type { World } from "./world";
@@ -92,12 +87,10 @@ export class WifiFabric {
     this.world.say("WIFI_PAIRED", `${aID} <-> ${bID}`);
   }
 
-  // Bring a link up between two devices, as discovery would.
-  //
-  // Refuses and says so rather than failing quietly, under the two rules above.
-  // Apple's browser only ever names devices already in the paired list, so two
-  // unpaired iPhones have nothing to discover. A scenario that expected either
-  // link is asserting something that cannot happen in the field.
+  // Bring a link up between two devices, as discovery would. A pair the two
+  // rules above forbid is refused and logged. Apple's browser only names
+  // devices already in the paired list, so two unpaired iPhones have nothing to
+  // discover.
   link(aID: string, bID: string): boolean {
     if (this.disposed) return false;
     const a = this.nodes.get(aID);
@@ -126,8 +119,7 @@ export class WifiFabric {
     if (this.links.has(key)) return true;
     this.links.add(key);
     this.world.say("WIFI_LINK_UP", `${aID} <-> ${bID}`);
-    // Each side learns a handle naming the other, which is what it will write
-    // back to.
+    // Each side learns a handle naming the other, and writes back to it.
     this.ports.get(aID)?.emit("AirhopWiFi.linkConnected", {
       linkID: handleFor(bID),
     });
@@ -168,10 +160,9 @@ export class WifiFabric {
     this.framesCarried++;
     this.bytesCarried += base64ByteLength(dataBase64);
 
-    // A whole frame, in one piece. There is no MTU here: the point of the fast
-    // path is that a payload BLE would have to fragment into hundreds of writes
-    // crosses in a single one. Still delivered on a later tick, so nothing in
-    // the app can depend on a synchronous write.
+    // A whole frame in one piece, where BLE would fragment into hundreds of
+    // writes. Still delivered on a later tick, so nothing in the app can depend
+    // on a synchronous write.
     this.world.carry(1, () => {
       if (this.disposed) return;
       to.emit("AirhopWiFi.packetReceived", {

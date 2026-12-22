@@ -1,13 +1,10 @@
 // Add-contact screen: for a peer that isn't visible on the mesh radar.
 //
-// Entry-first: tapping "Add contact" opens a small hub, not the camera. From
-// there a peer ID or contact code can be pasted or typed, or their QR scanned
-// with the camera or picked from a saved image in the gallery. This keeps the
-// common case (someone texts you their ID) one paste away, and treats the camera
-// as a deliberate choice rather than an interruption. All three paths converge
-// on the same confirm step (avatar, username, peer ID, then Add Contact) before
-// a contact is actually added, so identity is always double-checked regardless
-// of how the ID arrived.
+// Tapping "Add contact" opens a small hub, not the camera. From there a peer ID
+// or contact code can be pasted or typed, or their QR scanned with the camera
+// or picked from a saved image in the gallery. All three paths converge on the
+// same confirm step (avatar, username, peer ID, then Add Contact), so identity
+// is double-checked regardless of how the ID arrived.
 //
 // Two things vary by route, independently:
 //
@@ -81,16 +78,15 @@ function parsePeerID(raw: string): string | null {
 }
 
 // Result of reading a scanned payload. A full contact card carries the peer's
-// public keys; a bare peer ID (manual entry, a shared deep link)
-// identifies them but proves nothing and cannot seed an encrypted session.
+// public keys; a bare peer ID identifies them but proves nothing and cannot
+// seed an encrypted session.
 interface ScanResult {
   peerID: string;
   card: ContactCard | null;
 }
 
 // Parse anything this screen accepts: a contact code (readContactCode), else a
-// bare peer ID, as 16 hex or airhop://peer. The formats are unambiguous, so
-// order is about cost rather than precedence.
+// bare peer ID, as 16 hex or airhop://peer.
 function parseScan(raw: string): ScanResult | ContactCodeRefusal | null {
   const code = readContactCode(raw);
   if (typeof code === "string") return code;
@@ -118,7 +114,6 @@ export default function AddContactScreen({
   const styles = useMemo(() => createStyles(Colors), [Colors]);
   const [stage, setStage] = useState<Stage>("entry");
   const [foundPeerID, setFoundPeerID] = useState<string | null>(null);
-  // Keys from a scanned contact card, when the payload carried them.
   const [foundCard, setFoundCard] = useState<ContactCard | null>(null);
   // Whether the card was read off the other phone through this camera.
   //
@@ -131,8 +126,8 @@ export default function AddContactScreen({
   const [error, setError] = useState<string | null>(null);
   const [, requestCameraPermission, getCameraPermission] =
     useCameraPermissions();
-  // Guards against onBarcodeScanned firing repeatedly while a code stays
-  // in frame: only the first read in a scan session is used.
+  // onBarcodeScanned fires repeatedly while a code stays in frame: only the
+  // first read in a scan session is used.
   const hasScannedRef = useRef(false);
 
   function resetAll(): void {
@@ -155,8 +150,7 @@ export default function AddContactScreen({
     const result = parseScan(data);
     if (result === null) return; // Unrecognized, keep scanning.
     // Recognized and refused. Reported rather than ignored: through a
-    // viewfinder an expired bitchat code looks exactly like an unreadable one,
-    // and the fix ("ask them to show it again") is only obvious once said.
+    // viewfinder an expired bitchat code looks exactly like an unreadable one.
     if (!isScanResult(result)) {
       hasScannedRef.current = true;
       rejected();
@@ -201,11 +195,10 @@ export default function AddContactScreen({
     setStage("confirm");
   }
 
-  // Permission is settled BEFORE the camera stage is entered, not alongside it.
-  // Mounting CameraView while the OS prompt is still up hands it a denied
-  // camera, and expo-camera doesn't re-acquire the device when the answer
-  // arrives, so the preview stays black for good. Asking first means the camera
-  // view only ever mounts with a camera it can actually open.
+  // Permission is settled BEFORE the camera stage is entered. Mounting
+  // CameraView while the OS prompt is still up hands it a denied camera, and
+  // expo-camera doesn't re-acquire the device when the answer arrives, so the
+  // preview stays black for good.
   async function handleScanWithCamera(): Promise<void> {
     setError(null);
     const granted = await ensurePermission(
@@ -227,8 +220,7 @@ export default function AddContactScreen({
   }
 
   // The camera opened but the device wouldn't start (already in use by another
-  // app, or unavailable on this hardware). Say so instead of leaving the black
-  // preview to speak for itself.
+  // app, or unavailable on this hardware).
   function handleCameraMountError(): void {
     setError(t("contacts.scan.camera_failed"));
     setStage("entry");
@@ -248,10 +240,10 @@ export default function AddContactScreen({
       setError(t("contacts.scan.photo_needed"));
       return;
     }
-    // Inside the try, not before it. The launch can reject on its own (the OS
-    // refusing to present, a provider crash), and this runs from an onPress as
-    // a bare async call, so a rejection outside it goes unhandled and the error
-    // line is never set.
+    // Inside the try: the launch can reject on its own (the OS refusing to
+    // present, a provider crash), and this runs from an onPress as a bare async
+    // call, so a rejection outside it goes unhandled and the error line is
+    // never set.
     try {
       const picked = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ["images"],
@@ -300,11 +292,11 @@ export default function AddContactScreen({
     const prior = useContactsStore.getState().getContact(peerID);
 
     if (card) {
-      // Reject a card whose peer ID isn't the fingerprint of its own Noise key.
-      // Such a QR is claiming an identity it cannot prove. Accepting it would
-      // mean every DM "to that contact" gets encrypted to whoever forged it.
-      // One not read by the camera is also refused when it names a different
-      // key from the one held for them, which only the camera may replace.
+      // Reject a card whose peer ID isn't the fingerprint of its own Noise key:
+      // accepting it would encrypt every DM "to that contact" to whoever forged
+      // it. One not read by the camera is also refused when it names a
+      // different key from the one held for them, which only the camera may
+      // replace.
       const result = getMeshService()?.addVerifiedContact(card, {
         inPerson: foundInPerson,
       });
@@ -350,8 +342,7 @@ export default function AddContactScreen({
         source: "manual",
       });
     }
-    // else: already saved and a bare ID carries nothing new. Leave their record
-    // untouched and just open the conversation.
+    // else: already saved, and a bare ID carries nothing new.
 
     resetAll();
     onPeerFound(peerID);
@@ -360,9 +351,8 @@ export default function AddContactScreen({
   const foundUsername = foundPeerID ? peerIDToUsername(foundPeerID) : "";
   const canContinueManual = isScanResult(parseScan(input.trim()));
 
-  // Is this peer already saved? Drives the confirm step: an existing contact is
-  // shown by their saved name with a "Message" action, a new one with "Add
-  // Contact". Reactive so the sheet reflects a contact added moments earlier.
+  // Drives the confirm step: an existing contact is shown by their saved name
+  // with a "Message" action, a new one with "Add Contact".
   const existingContact = useContactsStore((s) =>
     foundPeerID ? s.contacts[foundPeerID] : undefined,
   );
@@ -371,9 +361,9 @@ export default function AddContactScreen({
     existingContact && existingContact.nickname.trim().length > 0
       ? existingContact.nickname
       : foundUsername;
-  // Confirm-step status. An existing contact takes precedence; otherwise the
-  // pill answers two questions, not one: does this phone hold their keys, and
-  // did it see where they came from. A pasted card answers the first only.
+  // Confirm-step status. For a new contact the pill answers two questions: does
+  // this phone hold their keys, and did it see where they came from. A pasted
+  // card answers the first only.
   const confirmPill: {
     label: string;
     color: string;
@@ -405,12 +395,11 @@ export default function AddContactScreen({
     ? T("contacts.qr.message")
     : T("contacts.qr.add");
 
-  // The entry and confirm steps ride in a bottom sheet, matching the app's other
-  // sheets (contact info, channel info). The camera is a full-bleed surface
-  // stacked OVER that sheet rather than replacing it: dismissing one modal in
-  // the same frame as another is presented is how you end up with neither, and
-  // keeping the sheet mounted underneath means backing out of the camera lands
-  // exactly where it left off.
+  // The entry and confirm steps ride in a bottom sheet. The camera is a
+  // full-bleed surface stacked OVER that sheet rather than replacing it:
+  // dismissing one modal in the same frame as another is presented can leave
+  // neither, and the sheet mounted underneath means backing out of the camera
+  // lands where it left off.
   return (
     <>
       <AppModal

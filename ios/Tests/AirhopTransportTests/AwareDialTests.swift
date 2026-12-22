@@ -6,8 +6,6 @@ final class AwareDialTests: XCTestCase {
   private let low = Data([0, 0, 0, 0, 0, 0, 0, 1])
   private let high = Data([0, 0, 0, 0, 0, 0, 0, 2])
 
-  // ---- Tiebreak ----
-
   func testLowerTokenIsLower() {
     XCTAssertTrue(AwareDial.isLower(low, than: high))
     XCTAssertFalse(AwareDial.isLower(high, than: low))
@@ -40,8 +38,6 @@ final class AwareDialTests: XCTestCase {
     XCTAssertFalse(AwareDial.keeps(localToken: low, peerToken: low, weInitiated: true))
     XCTAssertFalse(AwareDial.keeps(localToken: low, peerToken: low, weInitiated: false))
   }
-
-  // ---- Redial ----
 
   func testRedialDoublesFromTwoSecondsToAMinute() {
     XCTAssertEqual(AwareDial.nextRedial(after: nil), .seconds(4))

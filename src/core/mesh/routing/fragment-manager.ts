@@ -33,9 +33,8 @@ import { maxPayloadBytes } from "../wire/payload-limits";
 // signature encode to 557 bytes, 45 over the limit. Android writes without
 // response, so the stack truncates to MTU-3 and the far side's decoder fails
 // reading a signature whose last bytes never arrive; iOS falls back to a long
-// write, which cannot exceed 512 either. Every fragment of every attachment
-// would be discarded before any handler saw it, with no error on either side.
-// Live voice would not show it, since a burst is 210 bytes and never fragments.
+// write, which cannot exceed 512 either. Every fragment would be discarded
+// before any handler saw it, with no error on either side.
 export const MAX_BLE_FRAME = 512;
 
 // Bytes consumed by the fragment header inside the payload.
@@ -136,14 +135,12 @@ const MAX_TOTAL_BYTES = 8 * 1024 * 1024;
 // How long a partial assembly may sit SILENT before it is dropped. Measured
 // from the last fragment that arrived, not from the first.
 //
-// That distinction is the whole point. A 512 KiB file is about 1,130
-// fragments, and the sender paces them 25 ms apart to one peer and 30 ms to
-// the room, so it cannot arrive in under ~28 seconds; a 1 MiB file takes about
-// 56 seconds at the shorter spacing. A timeout on total duration
-// would delete the half-built file mid-transfer, and the fragments still coming
-// in would start a fresh assembly that could never reach its total, losing the
-// file silently. Idle time is the thing that actually means the sender is
-// gone.
+// A 512 KiB file is about 1,130 fragments, and the sender paces them 25 ms
+// apart to one peer and 30 ms to the room, so it cannot arrive in under ~28 s;
+// a 1 MiB file takes about 56 s at the shorter spacing. A timeout on total
+// duration would delete the half-built file mid-transfer, and the fragments
+// still coming in would start a fresh assembly that could never reach its
+// total, losing the file silently.
 const TIMEOUT_MS = 30_000;
 // And a cap on the whole, so a sender trickling one fragment every half-minute
 // cannot hold a slot and its bytes for good. A full-frame 1 MiB file takes
@@ -178,9 +175,9 @@ export interface AssemblyInfo {
   // more than one (or the caller named none). Only a stream carried by a
   // single link can be attributed to the peer on that link.
   origin: string | null;
-  // Whether every fragment carried IS_RSR. A reassembled sync reply passes
-  // only when this holds, so a fresh stream of
-  // unflagged fragments cannot smuggle an old packet in as a solicited reply.
+  // Whether every fragment carried IS_RSR. A reassembled sync reply passes only
+  // when this holds, so a fresh stream of unflagged fragments cannot smuggle an
+  // old packet in as a solicited reply.
   allRSR: boolean;
 }
 
@@ -309,9 +306,9 @@ export function decodeFragmentPayload(
   const total = view.getUint16(10, false);
 
   if (total === 0 || total > MAX_FRAGMENTS || index >= total) return null;
-  // A fragment of a fragment is refused: no
-  // conformant sender cuts one again, and nesting is how a stream would hide
-  // its real type from the per-type checks above it.
+  // A fragment of a fragment is refused: no conformant sender cuts one again,
+  // and nesting is how a stream would hide its real type from the per-type
+  // checks above it.
   if (payload[12] === PacketType.FRAGMENT) return null;
   const dataLength = payload.length - FRAG_HEADER_LEN;
   if (dataLength === 0) return null;
@@ -438,11 +435,10 @@ export class FragmentManager {
       maxAssemblyBytes(asm.originalType)
     ) {
       // Refuse the fragment, keep the assembly. Deleting the stream here would
-      // make one cheap packet a remote kill switch for somebody else's transfer:
-      // inflate past the ceiling, aim it at any (sender, streamID) observable
-      // on the air, and a 90%-complete photo is gone with no error at either
-      // end. A genuinely oversized stream still cannot complete and ages out on
-      // the idle timeout like any stalled one.
+      // let one cheap packet cancel somebody else's transfer: inflate past the
+      // ceiling and aim it at any (sender, streamID) heard on the air. A
+      // genuinely oversized stream still cannot complete and ages out on the
+      // idle timeout.
       return;
     }
 
@@ -453,8 +449,7 @@ export class FragmentManager {
     if (asm.origin !== origin) asm.origin = null;
     if (!isRSR) asm.allRSR = false;
     asm.minTTL = Math.min(asm.minTTL, ttl);
-    // Progress keeps the assembly alive: a transfer that is still arriving is
-    // not a stale one, however long it has been running.
+    // Progress keeps the assembly alive, up to MAX_ASSEMBLY_LIFETIME_MS.
     asm.updatedAt = Date.now();
     this.assemblies.delete(key);
     this.assemblies.set(key, asm);
@@ -516,7 +511,8 @@ export class FragmentManager {
     return false;
   }
 
-  // Purge assemblies that have received nothing for TIMEOUT_MS.
+  // Purge assemblies idle past TIMEOUT_MS or older than
+  // MAX_ASSEMBLY_LIFETIME_MS.
   evictExpired(): void {
     const now = Date.now();
     for (const [key, asm] of this.assemblies) {

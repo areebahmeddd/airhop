@@ -5,15 +5,14 @@
 // finish hands-free. A ring fills as the note runs out, and it sends itself
 // when the ring closes. Only those send: a release, the bar's Send, or the
 // limit. Anything else that ends a recording (leaving the app or the thread, a
-// call taking the camera) discards it, as it discards a voice note, since a
-// half-recorded note was heard by nobody and is rarely what was meant. The
+// call taking the camera) discards it, as it discards a voice note. The
 // finished clip goes out as an ordinary video file (see videoNoteName), so
 // nothing on the wire changes.
 //
-// Self-contained on purpose: the mic's state machine also drives live voice,
-// and a second recorder threaded through it would put both at risk. The thread
-// renders the button, the overlay and, in the same recording bar a voice note
-// uses, the timer and controls (`bar`); it is handed a finished file.
+// Self-contained: the mic's state machine also drives live voice, and a second
+// recorder threaded through it would put both at risk. The thread renders the
+// button, the overlay and, in the same recording bar a voice note uses, the
+// timer and controls (`bar`); it is handed a finished file.
 
 import { MIN_BURST_KEEP_MS } from "@core/mesh/voice/voice-capture";
 import { MAX_FILE_BYTES, MAX_VIDEO_SECONDS } from "@core/mesh/wire/file-packet";
@@ -569,7 +568,7 @@ export function useVideoNoteRecorder({
             fill="none"
             strokeDasharray={RING_LENGTH}
             animatedProps={ringProps}
-            // Starts at twelve o'clock, as a clock hand would.
+            // Starts at twelve o'clock.
             transform={`rotate(-90 ${RING_SIZE / 2} ${RING_SIZE / 2})`}
           />
         </Svg>

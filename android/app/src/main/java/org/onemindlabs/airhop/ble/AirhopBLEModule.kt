@@ -81,8 +81,8 @@ private const val EVT_RSSI_UPDATED = "AirhopBLE.rssiUpdated"
 // the central's MTU exchange landed after its subscription.
 private const val EVT_LINK_MAX_FRAME_CHANGED = "AirhopBLE.linkMaxFrameChanged"
 // Bluetooth radio turned on/off at the OS level. Without this the UI cannot
-// tell "Bluetooth is off" apart from "nobody is nearby". Both look like an
-// empty peer list, which is impossible for a user to diagnose.
+// tell "Bluetooth is off" apart from "nobody is nearby", since both look like
+// an empty peer list.
 private const val EVT_ADAPTER_STATE = "AirhopBLE.adapterStateChanged"
 // The platform refused a scan after startScan() returned cleanly. Without it
 // the reconciler believes it is scanning and never retries.
@@ -122,13 +122,11 @@ private const val MAX_CENTRAL_LINKS = 6
 // How hard to run the radios.
 //
 // Mechanism only. The decision lives in TypeScript (services/power-policy.ts),
-// beside "whether to run the radios at all", where it can be unit tested. This
-// enum is the vocabulary the two sides share.
+// where it can be unit tested. This enum is the vocabulary the two sides share.
 //
-// The five knobs move together on purpose. A duty-cycled LOW_POWER scan next to
-// a LOW_LATENCY advertise at full TX power saves almost nothing: the advertiser
-// is transmitting continuously either way. Battery is only won by turning all of
-// them down at once.
+// The knobs move together on purpose. A duty-cycled LOW_POWER scan next to a
+// LOW_LATENCY advertise at full TX power saves almost nothing, because the
+// advertiser is transmitting continuously either way.
 private enum class PowerMode(
     val scanMode: Int,
     val advertiseMode: Int,
@@ -174,9 +172,8 @@ private enum class PowerMode(
     );
 
     companion object {
-        // Unknown names fall back to BALANCED rather than throwing. A bad string
-        // is a bug in the caller, and taking the mesh down over it would turn a
-        // typo into an outage.
+        // Unknown names fall back to BALANCED rather than throwing, so a
+        // caller's typo cannot take the mesh down.
         fun fromName(name: String): PowerMode =
             when (name) {
                 "performance" -> PERFORMANCE
@@ -203,9 +200,8 @@ private const val ATT_WRITE_OVERHEAD = 3
 // that keeps preparing chunks past this must not grow the buffer to meet it.
 private const val MAX_BLE_FRAME = 512
 
-// How far the battery must move before it is worth telling JS about. Android
-// delivers ACTION_BATTERY_CHANGED on every 1% step; forwarding all of them would
-// be a bridge crossing per percent for a decision whose thresholds are ten
+// How far the battery must move before JS is told. Android delivers
+// ACTION_BATTERY_CHANGED on every 1% step, and the policy's thresholds are 10
 // points apart.
 private const val BATTERY_REPORT_STEP = 5
 
@@ -215,11 +211,10 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     override fun getName(): String = "AirhopBLE"
 
     // Both nullable and both resolved lazily. The module is built eagerly by
-    // AirhopBLEPackage.createNativeModules, during ReactHost construction, so a
-    // device with no Bluetooth radio, or an adapter mid-reset, would otherwise
-    // fail a non-null check before any Airhop code ran and with nothing above
-    // it to catch: an app that fails to launch, not one that fails to find
-    // peers.
+    // AirhopBLEPackage.createNativeModules, during ReactHost construction, so
+    // on a device with no Bluetooth radio, or an adapter mid-reset, a non-null
+    // check would fail with nothing above it to catch, and the app would not
+    // launch.
     private val bluetoothManager: BluetoothManager? by lazy {
         try {
             reactContext.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager
@@ -298,18 +293,16 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // repeatedly.
     //
     // Lives in native rather than TypeScript because it is about connection
-    // lifetime and needs no knowledge of packets. "Did any byte arrive" is
-    // enough to tell a peer from a prober, so no protocol logic moves down
-    // here.
+    // lifetime and needs no knowledge of packets: "did any byte arrive" is
+    // enough to tell a peer from a prober.
 
     // Silence allowed after a link comes up before we conclude nothing is
-    // coming. A real peer announces within a few seconds (announce-manager's
-    // isolated interval is ~4s), so 15s is generous.
+    // coming. An isolated peer re-announces every 4 s (announce-manager.ts), so
+    // 15 s is generous.
     private val firstTrafficDeadlineMs = 15_000L
 
-    // Silence allowed mid-session. Matches the mesh's 60s reachability window:
-    // past it the peer is already considered gone upstairs, so the slot is held
-    // for a peer nobody believes in.
+    // Silence allowed mid-session. Matches the mesh's 60 s reachability window:
+    // past it JS already considers the peer gone.
     private val inactivityTimeoutMs = 60_000L
 
     // Error disconnects, and the window they must fall inside, before a device
@@ -341,9 +334,9 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     private fun isBlocked(address: String): Boolean {
         val until = blockedUntil[address] ?: return false
         if (SystemClock.elapsedRealtime() >= until) {
-            // Blocks expire on their own. A device broken an hour ago may be
-            // fine now, and a permanent blocklist would shrink the mesh for
-            // reasons nobody can see.
+            // Blocks expire on their own: a device broken an hour ago may be
+            // fine now, and a permanent blocklist would silently shrink the
+            // mesh.
             blockedUntil.remove(address)
             errorHistory.remove(address)
             return false
@@ -481,9 +474,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     private var listenerCount = 0
 
     // The last state we told JS about, so an unchanged report is never sent
-    // twice. Combined with the reconciler in radio-controller.ts, this is what
-    // keeps an adapter event from triggering a restart that triggers another
-    // adapter event.
+    // twice. With the reconciler in radio-controller.ts, this keeps an adapter
+    // event from triggering a restart that triggers another adapter event.
     @Volatile private var lastReportedEnabled: Boolean? = null
 
     // Current radio effort. Starts BALANCED so a mesh that comes up before JS
@@ -513,8 +505,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                 charging = isCharging
 
                 // Only speak up when the number has moved enough to possibly change
-                // a decision, or the charger went in or out. The thresholds that
-                // matter live in TypeScript; this only filters how chatty it gets.
+                // a decision, or the charger went in or out.
                 val movedEnough =
                     lastReportedBattery < 0 ||
                         kotlin.math.abs(percent - lastReportedBattery) >= BATTERY_REPORT_STEP
@@ -561,8 +552,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                     // Tear down on TURNING_OFF rather than waiting for OFF. By the
                     // time OFF arrives the stack has already invalidated every
                     // handle we hold, and any call we make in between is rejected
-                    // as API misuse. Getting our own state retired first means JS
-                    // stops addressing dead links immediately.
+                    // as API misuse.
                     BluetoothAdapter.STATE_TURNING_OFF -> {
                         releaseRadioState()
                         emitAdapterState(false)
@@ -620,19 +610,17 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     private fun registerAdapterReceiver() {
         if (receiverRegistered) return
         try {
-            // NOT_EXPORTED: this only ever listens to a protected system
-            // broadcast, so nothing outside the app has any business reaching
-            // it. Required to be explicit from API 34 on, and ContextCompat
-            // makes it a no-op below that.
+            // NOT_EXPORTED: only the system sends these broadcasts. Required to
+            // be explicit from API 34 on, and ContextCompat makes it a no-op
+            // below that.
             ContextCompat.registerReceiver(
                 reactContext,
                 adapterStateReceiver,
                 IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED),
                 ContextCompat.RECEIVER_NOT_EXPORTED,
             )
-            // ACTION_BATTERY_CHANGED is a protected system broadcast and is
-            // sticky, so registering returns the current level immediately -
-            // no first-reading gap to work around.
+            // ACTION_BATTERY_CHANGED is sticky, so registering returns the
+            // current level immediately.
             ContextCompat.registerReceiver(
                 reactContext,
                 batteryReceiver,
@@ -686,14 +674,9 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // ---- Duty-cycled scanning ----
     //
     // In the low-power modes the scanner runs in bursts instead of continuously:
-    // a couple of seconds on, half a minute off. It is invisible above this line:
-    // JS asked for "scanning", and scanning is what it gets, at whatever rate the
-    // current mode affords.
-    //
-    // Deliberately not reported as a link or adapter change: a peer discovered
-    // in the next burst behaves exactly as one discovered a moment later under a
-    // continuous scan, and telling JS the radio stopped would have the
-    // reconciler try to "fix" a state that is working as intended.
+    // a second or two on, half a minute off. The duty cycle is not reported to JS
+    // as a link or adapter change, or the reconciler would try to "fix" a state
+    // that is working as intended.
 
     @Volatile private var scanningRequested = false
     @Volatile private var scanBurstActive = false
@@ -719,8 +702,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         mainHandler.removeCallbacks(scanBurstToggle)
         scanningRequested = true
         startPlatformScan()
-        // Continuous modes never schedule a toggle, so there is no timer to pay
-        // for when the app is on screen.
+        // Continuous modes never schedule a toggle.
         if (powerMode.scanOnMs > 0L) {
             mainHandler.postDelayed(scanBurstToggle, powerMode.scanOnMs)
         }
@@ -763,11 +745,9 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     }
 
     // The JS runtime backing this module is going away (the app is being torn
-    // down, or Metro is reloading). Everything below is driven from TypeScript,
-    // so without JS the radios have nobody to hand packets to and the "mesh
-    // active" notification is claiming something that is no longer true. Leaving
-    // them up burns battery and makes the app look wedged on reopen: an ongoing
-    // notification over a mesh that can't answer.
+    // down, or Metro is reloading). Without JS the radios have nobody to hand
+    // packets to, so leaving them up burns battery and keeps an ongoing "mesh
+    // active" notification over a mesh that cannot answer.
     override fun invalidate() {
         if (receiverRegistered) {
             try {
@@ -822,19 +802,17 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         super.invalidate()
     }
 
-    // Drop everything the OS has already invalidated when Bluetooth is switched
-    // off, so a re-enable starts from a clean slate.
+    // Drop everything the OS has already invalidated when Bluetooth is switched off,
+    // so a re-enable starts from a clean slate.
     //
-    // Android tears the GATT server and every connection down with the adapter,
-    // but our handles stay non-null and look alive. Without this, `startAdvertising`
-    // on the way back would hit `setupGattServer`'s `gattServer != null` guard,
-    // return early, and advertise against a server that no longer exists: peers
-    // discover us and every write then fails. That is the "Bluetooth came back
-    // but nothing works until I restart the app" case.
+    // Android tears the GATT server and every connection down with the adapter, but
+    // our handles stay non-null and look alive. Without this, `startAdvertising` on
+    // the way back would hit `setupGattServer`'s `gattServer != null` guard, return
+    // early, and advertise against a server that no longer exists: peers discover us
+    // and every write then fails.
     //
-    // Links are announced as disconnected before the maps are cleared, so JS
-    // stops addressing them immediately rather than discovering they are gone
-    // one failed write at a time.
+    // Links are announced as disconnected before the maps are cleared, so JS stops
+    // addressing them immediately rather than one failed write at a time.
     private fun releaseRadioState() {
         for (linkID in peripheralLinks.keys + centralLinks.keys) {
             emitEvent(
@@ -845,9 +823,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             )
         }
         stopRssiPolling()
-        // The adapter took the scan and the advertiser down with it, so the
-        // duty-cycle timer has nothing left to toggle. Canceling it here is
-        // what stops a burst firing against a dead radio on the way out.
+        // The adapter took the scan and the advertiser down with it. Canceling
+        // the duty-cycle timer stops a burst firing against a dead radio.
         stopScanCycle()
         advertisingActive = false
         for (gatt in centralLinks.values) {
@@ -1031,9 +1008,9 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     }
 
     // onReadRemoteRssi only fires in response to an explicit readRemoteRssi(), so
-    // rssiUpdated depends on this poller. The cadence comes from the current power
-    // mode: signal strength only feeds the radar's ring placement, which is not
-    // worth a radio round trip per peer every five seconds on a pocketed phone.
+    // rssiUpdated depends on this poller. The cadence follows the power mode:
+    // signal strength only feeds the radar's ring placement, which is not worth a
+    // radio round trip per peer every 5 s on a pocketed phone.
     private var rssiPollingActive = false
     private val rssiPoller =
         object : Runnable {
@@ -1069,10 +1046,9 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     @ReactMethod
     fun startAdvertising(serviceUUID: String, localName: String, promise: Promise) {
         // Refuse loudly when we cannot actually advertise. The platform advertiser
-        // accepts startAdvertising() against an adapter that is off or a permission
-        // that has not settled, reports nothing, and does nothing. The reconciler
-        // retries on rejection, so an honest refusal is what makes recovery
-        // automatic.
+        // accepts startAdvertising() with the adapter off or a permission not yet
+        // settled, does nothing and reports nothing, and the reconciler retries
+        // only on a rejection.
         val bt = adapter
         if (bt == null) {
             promise.reject("UNSUPPORTED", "This device has no Bluetooth adapter")
@@ -1575,8 +1551,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         // The module instance backing the live JS runtime, or null if there
         // isn't one. The background notification's "Stop mesh" action is
         // handled by a Service, which has no bridge of its own; this is how it
-        // reaches JS so the teardown runs through the one code path that knows
-        // how to shut a mesh down (see services/presence-service.ts).
+        // reaches JS, so the teardown runs through the one path that knows how
+        // to shut a mesh down (services/presence-service.ts).
         @Volatile private var live: AirhopBLEModule? = null
 
         // Ask JS to stop the mesh. Returns false when there is no JS to ask (the
@@ -1585,9 +1561,9 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         fun requestMeshStop(): Boolean {
             val module = live
             if (module == null || !module.reactContext.hasActiveReactInstance()) {
-                // The notification is about to disappear either way, so the radios
-                // have to come down or they keep scanning and advertising with
-                // nothing behind them and no UI left that can stop them.
+                // The notification is about to disappear either way, and radios
+                // left up would keep scanning and advertising with no UI left to
+                // stop them.
                 forceStopRadios()
                 return false
             }
@@ -1616,9 +1592,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                 module.stopRssiPolling()
                 // stopScanCycle(), not a bare stopScan: the latter leaves
                 // scanningRequested true with the duty-cycle toggle queued, and
-                // restarts the scanner seconds later with the notification gone
-                // and no UI left to stop it. Called from onStartCommand, so
-                // removeCallbacks is on the main thread as required.
+                // restarts the scanner seconds later. Called from onStartCommand,
+                // so removeCallbacks is on the main thread as required.
                 module.stopScanCycle()
                 // No timer on the advertiser, but the flag must come down too or
                 // a later setPowerMode restarts it.
@@ -1684,22 +1659,20 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
 
     // ---- Event emitter helpers ----
 
-    // Reaching JS from native, safely. Every caller below runs on a thread the OS
-    // owns: BroadcastReceiver.onReceive is the main thread, the GATT callbacks are
-    // binder threads, and none of them has an exception handler above it, so an
-    // uncaught throw on any of them kills the process.
+    // Reaching JS from native, safely. Many callers run on a thread the OS owns
+    // (BroadcastReceiver.onReceive on the main thread, the GATT callbacks on
+    // binder threads) with no exception handler above them, so an uncaught throw
+    // kills the process.
     //
     // Under bridgeless React Native (newArchEnabled=true) getJSModule throws
-    // IllegalStateException whenever no runtime is attached, and there are three
-    // ordinary windows where that is true: before the JS bundle has finished
-    // loading, after Android destroys the Activity while the foreground service
-    // keeps the process, and during a dev reload.
+    // IllegalStateException whenever no runtime is attached: before the JS bundle
+    // has finished loading, after Android destroys the Activity while the
+    // foreground service keeps the process, and during a dev reload.
     //
-    // Both a check and a catch, deliberately: hasActiveReactInstance() can stop
-    // being true between the test and the call, so the check saves the common
-    // case and the catch covers the race. A dropped event is always the right
-    // outcome here: there is nobody to deliver it to, and the reconciler re-reads
-    // the real state on the next resume.
+    // Both a check and a catch: hasActiveReactInstance() can stop being true
+    // between the test and the call. A dropped event is the right outcome, since
+    // there is nobody to deliver it to, and the reconciler re-reads the real state
+    // on the next resume.
     private fun emitEvent(name: String, body: WritableNativeMap) {
         if (!reactContext.hasActiveReactInstance()) return
         try {
@@ -1748,9 +1721,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                 val linkID = "c:${device.address}"
                 if (centralLinks.containsKey(linkID)) return
 
-                // A device that repeatedly disconnects with an error is refused
-                // before we spend a connection slot on it. Every retry costs one of
-                // the six or seven this radio has.
+                // Refused before we spend a connection slot on it.
                 if (isBlocked(device.address)) return
 
                 // At capacity: stay a peripheral to this one. It can still dial us,
@@ -1790,9 +1761,9 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                 Log.e(TAG, "Scan failed: $errorCode")
                 // Stand down rather than note the burst died. The duty-cycle toggle
                 // is still queued and would restart the scan within seconds, which
-                // against SCAN_FAILED_SCANNING_TOO_FREQUENTLY spends the next window
-                // being refused again while JS holds a backoff it believes it is
-                // enforcing. The restart belongs to the reconciler.
+                // against SCAN_FAILED_SCANNING_TOO_FREQUENTLY is refused again while
+                // JS believes it is enforcing a backoff. The restart belongs to the
+                // reconciler.
                 //
                 // The scan is still stopped, not just marked stopped: a failure
                 // reported after registration leaves this callback registered,

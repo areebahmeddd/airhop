@@ -1,16 +1,11 @@
-// A scenario: a world, some phones, a story, and a verdict.
+// A scenario: a world, some phones, and a verdict. As in the lifecycle harness,
+// every check is collected and printed against the timeline, because a
+// multi-device failure is explained by the sequence across the phones.
 //
-// The reporting style matches the lifecycle harness: collect every check, then
-// print the whole account against the timeline. For a multi-device failure the
-// interesting question is never "which assertion failed" but "what was the
-// sequence across five phones that got there", and a bare expect() throws that
-// away on the first mismatch.
-//
-// Every scenario also prints its seed. A red soak run is only useful if it can
-// be re-run, and the seed fixes its schedule: every fabric draw, the app's own
-// jitter and the wall clock (see world.ts). Keys, nonces and handshake
-// ephemerals stay truly random, so a re-run repeats the schedule with
-// different ciphertext.
+// Every scenario also prints its seed. The seed fixes the schedule: every
+// fabric draw, the app's own jitter and the wall clock (see world.ts). Keys,
+// nonces and handshake ephemerals stay truly random, so a re-run repeats the
+// schedule with different ciphertext.
 
 import type { SimDevice } from "./device";
 import type { Finding } from "./invariants";
@@ -140,10 +135,7 @@ export async function waitFor(
   return false;
 }
 
-// Let the world run for a while with nothing to wait for, which is how a
-// scenario says "and then some time passed". Written out as `waitFor(world, ()
-// => false, ms)` it reads as a mistake, since waiting for `false` looks like a
-// bug rather than a deliberate sleep.
+// Let the world run for a while with nothing to wait for.
 export async function advanceFor(world: World, ms: number): Promise<void> {
   await waitFor(world, () => false, ms);
 }

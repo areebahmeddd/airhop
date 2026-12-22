@@ -203,17 +203,15 @@ startWatchLink(async () => {
   return result;
 });
 
-// "Stop mesh" on the Android background notification. The native service
-// hands it here rather than tearing things down itself, so stopping from the
-// notification and stopping from the Status picker are the same action: the
-// radios come down, the gateway switches off, and presence lands on Away, so
-// reopening the app shows "Mesh paused · You're away" with a way back, not a
-// dead mesh wearing a green dot.
+// "Stop mesh" on the Android background notification. The native service hands
+// it here, so stopping from the notification and from the Status picker are the
+// same action: the radios come down, the gateway switches off, and presence
+// lands on Away, so reopening the app shows the paused banner with a way back.
 //
-// At module load for the same reason as the task above: the notification
-// outlives the UI. After a swipe from recents, or a boot start, no component
-// is mounted to hear it, and native only stops the radios itself when there is
-// no JS at all.
+// At module load for the same reason as the tasks above: the notification
+// outlives the UI. After a swipe from recents, or a boot start, no component is
+// mounted to hear it, and native only stops the radios itself when there is no
+// JS at all.
 DeviceEventEmitter.addListener("AirhopBLE.meshStopRequested", () => {
   const mesh = getMeshService();
   applyPresence("away", mesh === null ? "" : peerIDToUsername(mesh.peerID));
@@ -236,26 +234,21 @@ const FALLBACK_PEER_ID = "0000000000000000";
 
 // ---- Root component ----
 
-// The root, and nothing else: everything the app does lives in AppContent
-// below.
-//
-// The boundary has to be OUTSIDE that component rather than somewhere inside
-// its tree, because the failures worth surviving are the ones that take the
-// shell down with them: a throw while rendering the tab bar, or from a decoder
-// running off a packet that arrived a moment ago. A boundary mounted under the
-// thing that broke catches nothing.
+// Everything the app does lives in AppContent below. The boundary has to be
+// OUTSIDE that component, because the failures worth surviving are the ones
+// that take the shell down with them: a throw while rendering the tab bar, or
+// from a decoder running off a packet that just arrived.
 //
 // It sits outside the providers too. GestureHandlerRootView and
-// SafeAreaProvider are ordinary components that can themselves fail to mount,
-// and the fallback screen is deliberately built to need neither of them.
+// SafeAreaProvider can themselves fail to mount, and the fallback screen needs
+// neither of them.
 export default function App(): React.JSX.Element {
   const boundary = useRef<ErrorBoundary>(null);
 
-  // React catches what it renders. Everything else (a rejected promise nobody
-  // awaited, a throw inside a native event listener, a setTimeout callback)
-  // goes to ErrorUtils instead, and in a release build the default handler
-  // there ends the process. Routed onto the same screen so both kinds of
-  // failure look the same to the person holding the phone.
+  // React catches what it renders. Everything else (an unawaited rejection, a
+  // throw inside a native event listener, a setTimeout callback) goes to
+  // ErrorUtils, whose default handler ends the process in a release build. Both
+  // land on the same screen.
   useEffect(() => {
     installGlobalErrorHandler((error) => boundary.current?.showError(error));
   }, []);
@@ -271,10 +264,10 @@ function AppContent(): React.JSX.Element {
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
   const resolvedTheme = useResolvedTheme();
-  // App is the root, so subscribing here is what makes a language change
-  // re-render every screen below it, the same way useThemeColors does for a
-  // theme change. It is also why the formatters in utils/format.ts can read
-  // the language at call time instead of each being a hook.
+  // App is the root, so subscribing here re-renders every screen below it on a
+  // language change, as useThemeColors does for the theme. That is what lets
+  // the formatters in utils/format.ts read the language at call time instead of
+  // each being a hook.
   const T = useT();
   const TP = useTPlural();
 
@@ -295,9 +288,8 @@ function AppContent(): React.JSX.Element {
     () => isPanicWipePending() || readMoveMarker() === "receiving",
   );
   // The same answer, where the mount effect can read it. Seeded from the state
-  // above so the marker is consulted once per launch rather than from two places
-  // that could disagree, and a ref so the effect stays mount-only instead of
-  // carrying a dependency it must never re-run on.
+  // above, so the marker is consulted once per launch, and a ref, so the effect
+  // stays mount-only.
   const resumingWipe = useRef(wipeInProgress);
   // A transfer left unresolved is asked about before anything starts (see
   // services/move-marker). A resuming wipe clears the marker instead.
@@ -385,26 +377,21 @@ function AppContent(): React.JSX.Element {
   const meshBanners = useMeshBanners();
   const primerVisible = usePermissionPrimerStore((s) => s.visible);
 
-  // Android system nav bar: tint its buttons/pill to the theme, the same way the
-  // status bar does, so the top and bottom chrome read as one themed surface.
-  // Driven by the in-app theme, not the OS scheme, so forcing dark while the
-  // phone is light still gets light buttons. Under edge-to-edge the bar is
-  // transparent and the app's content draws behind it, so only the button
-  // contrast is left to set. No-op on iOS, which has no such bar. Like the
-  // status bar's, the style names the button color: the library's type docs
-  // say it names the bar, but native maps "dark" to dark buttons.
+  // Android system nav bar: tint its buttons to the in-app theme, not the OS
+  // scheme, so forcing dark while the phone is light still gets light buttons.
+  // Under edge-to-edge the bar is transparent and the app draws behind it, so
+  // only the button contrast is left to set. No-op on iOS, which has no such
+  // bar. The style names the button color: the library's type docs say it names
+  // the bar, but native maps "dark" to dark buttons.
   //
   // Set imperatively rather than through the declarative <NavigationBar>
-  // component, and the difference is the whole point. That component keeps a
-  // module-level stack of mounted entries and re-derives the native state
-  // whenever the stack changes, including when it EMPTIES. Unmounting the last
-  // one therefore fires `ExpoNavigationBar.setHidden(false)` on a setImmediate,
-  // unawaited and uncaught. The one moment the stack empties is teardown: the
-  // Activity is destroyed, React unmounts the root, and the call lands on an
-  // app context whose activity is already gone, so it rejects with "The current
-  // activity is no longer available" as an unhandled rejection nobody can catch
-  // from here. Setting the style directly has no unmount path, so there is
-  // nothing left to fire into a dead Activity.
+  // component. That component keeps a module-level stack of mounted entries,
+  // and unmounting the last one fires `ExpoNavigationBar.setHidden(false)` on a
+  // setImmediate, unawaited and uncaught. That happens when the Activity is
+  // destroyed and React unmounts the root, so the call lands on an app context
+  // whose activity is gone and rejects with "The current activity is no longer
+  // available", an unhandled rejection that cannot be caught from here. Setting
+  // the style directly has no unmount path.
   useEffect(() => {
     if (Platform.OS !== "android") return;
     NavigationBar.setStyle(resolvedTheme === "dark" ? "light" : "dark");
@@ -449,21 +436,20 @@ function AppContent(): React.JSX.Element {
           setLocalPeerID(existing.peerID);
           setOnboardingStep(null);
           // Android can destroy the Activity while the foreground service keeps
-          // the process (and the JS runtime, and the mesh) alive. Reopening then
-          // remounts this component with everything already set up, and tearing
-          // that down to rebuild it makes a reopen feel like a hang: a full
-          // stop() says goodbye to every peer, drops the relay pool, and bounces
-          // the foreground service, all to arrive back where it started.
+          // the process, the JS runtime and the mesh alive. Reopening then
+          // remounts this component with everything already set up, and a
+          // restart would feel like a hang: a full stop() says goodbye to every
+          // peer, drops the relay pool and bounces the foreground service, all
+          // to arrive back where it started.
           //
-          // So a cold start is exactly: no mesh at all, or one belonging to a
+          // So start only when there is no mesh, or one belonging to a
           // different identity (a wipe re-onboarded as someone else). An
-          // existing mesh is left alone whatever state it is in, including
-          // stopped, because the only things that stop it are the user choosing
-          // Away and the notification's "Stop mesh". Restarting it here would
-          // undo a decision they just made, from an event they didn't trigger.
+          // existing mesh is left alone even when stopped, because the only
+          // things that stop it are the user choosing Away and the
+          // notification's "Stop mesh", and restarting it here would undo that.
           //
-          // What rides on it is another matter: a boot start ran none of the
-          // parts that need the app, so they run now, once for this mesh.
+          // A boot start ran none of the parts that need the app, so they run
+          // now, once for this mesh.
           const existingMesh = getMeshService();
           if (existingMesh?.peerID !== existing.peerID) {
             void startMeshWithPermissions(
@@ -481,7 +467,6 @@ function AppContent(): React.JSX.Element {
             setChatView({ kind: "thread", channel: lastThread });
           }
         } else {
-          // No identity: show the welcome/onboarding flow.
           setOnboardingStep("welcome");
           // A condemned identity the keychain would not delete again. Set after
           // any wipe in this session has reset the store, and onboarding's
@@ -491,31 +476,26 @@ function AppContent(): React.JSX.Element {
           }
           if (plan.sweep) {
             // No identity means nothing on this device owns a wallet secret, so
-            // anything still in the keychain is a leftover: in practice, a panic
-            // wipe the Keystore refused while the phone was locked. Sweeping here
-            // is what makes that wipe retry itself instead of failing once and
-            // staying failed.
+            // anything still in the keychain is a leftover: in practice, a
+            // panic wipe the Keystore refused while the phone was locked.
+            // Sweeping here retries it. A first install finds nothing.
             //
-            // Deliberately not awaited: it is a keychain round trip and the
-            // welcome screen must not wait on it. That is also why the sweep
-            // leaves the identity item alone: the very next thing onboarding does
-            // is write one, and a delete still in flight would take it with it.
-            // See sweepOrphanedSecrets. A first install finds nothing and this is
-            // two no-op deletes.
+            // Not awaited, since the welcome screen must not wait on a keychain
+            // round trip. The sweep therefore leaves the identity item alone:
+            // onboarding writes one next, and a delete still in flight would
+            // take it. See sweepOrphanedSecrets.
             void sweepOrphanedSecrets()
               .then((leftovers) => {
-                // Only ever raises the banner. Clearing is not this call's to do:
-                // a wipe in THIS session sets the flag from its own result, and it
-                // could still be in flight, since the primer, the OS dialogs and
-                // the mesh start all sit between. Every launch re-derives it from
-                // scratch, which is what makes it self-clearing.
+                // Only ever raises the banner. A wipe in THIS session sets the
+                // flag from its own result, and could still be in flight. Every
+                // launch re-derives the flag, so it clears itself.
                 if (leftovers) {
                   useMeshStateStore.getState().setWipeIncomplete(true);
                 }
               })
               .catch(() => {
-                // Unreachable keychain. It said nothing about data at rest, so
-                // the banner says nothing either.
+                // An unreachable keychain says nothing about data at rest, so
+                // neither does the banner.
               });
           }
         }
@@ -535,8 +515,7 @@ function AppContent(): React.JSX.Element {
           ({ keysDestroyed } = await panicWipe());
         } catch {
           // The marker is still set, so the next launch tries again. This one
-          // still has to open: an app that will not start is not a safer place
-          // to be stuck than one wiped twice.
+          // still has to open.
         }
         // Set AFTER panicWipe, whose own store reset would otherwise clear it.
         // The banner then stands until a launch shows it is no longer true.
@@ -624,13 +603,10 @@ function AppContent(): React.JSX.Element {
   // announce arrives, which can happen while it is open. Derived rather than
   // synced into state, so no frame renders a channel that is already gone.
   const channelRedirects = useChatStore((s) => s.channelRedirects);
-  // Scoped to the Chats tab, because "open" has to mean "on screen".
-  //
-  // chatView survives a tab switch by design, so without the tab test a thread
-  // left behind on Chats would stay the active channel while the user looks at
-  // the radar or the wallet. Everything downstream trusts that: inbound messages
-  // to it would be marked read, with no haptic, no bell entry and no unread
-  // count, while nobody is looking at them.
+  // Scoped to the Chats tab, because "open" has to mean "on screen". chatView
+  // survives a tab switch by design, so without the tab test inbound messages
+  // to a thread left behind on Chats would be marked read, with no haptic, bell
+  // entry or unread count, while nobody is looking at them.
   const openThread =
     tab === "chats" && chatView.kind === "thread"
       ? (channelRedirects[chatView.channel] ?? chatView.channel)
@@ -639,14 +615,14 @@ function AppContent(): React.JSX.Element {
     onboardingStep === null && tab === "chats" && chatView.kind === "search";
   const username = peerIDToUsername(localPeerID);
 
-  // Android hardware/gesture back button: exit a message thread, or cancel
-  // an in-progress search. Otherwise back would fall through to minimizing
-  // the app while either is open.
-  // Reached through a ref, so the subscription depends only on whether it should
-  // exist rather than on a function identity that changes every render. Listing
-  // `handleCancelSearch` itself would tear down and re-register the OS back
-  // handler on each render; capturing render-zero's copy would eventually cancel
-  // a search using stale state.
+  // Android hardware/gesture back button: exit a message thread, or cancel an
+  // in-progress search. Otherwise back would minimize the app while either is
+  // open.
+  //
+  // The handlers are reached through refs, so the subscription depends only on
+  // whether it should exist. Listing `handleCancelSearch` itself would
+  // re-register the OS back handler on each render, and capturing the first
+  // render's copy would eventually cancel a search using stale state.
   const cancelSearchRef = useRef(handleCancelSearch);
   const closeThreadRef = useRef(closeThread);
   useEffect(() => {
@@ -685,11 +661,8 @@ function AppContent(): React.JSX.Element {
     startMessageRetention((ids) => getMeshService()?.forgetReadAcks(ids));
   }, []);
 
-  // Settle messages the last process left mid-send, once per JS runtime.
-  //
-  // Same shape as the sweep above, and here for the same reason: nothing else
-  // owns them. See failStaleSending for why they are failed rather than
-  // re-sent.
+  // Settle messages the last process left mid-send, once per JS runtime. See
+  // failStaleSending for why they are failed rather than re-sent.
   useEffect(() => {
     settleStaleSendsOnce();
   }, []);
@@ -704,11 +677,10 @@ function AppContent(): React.JSX.Element {
     });
   }, []);
 
-  // Transfer watchdog: promote quiet transfers to "stalled", then "failed", on a
-  // wall clock. This is what turns a bar frozen mid-progress (peer out of range)
-  // into an honest "waiting for peer" and eventually a themed failure, rather
-  // than a silent lie. Only ticks while transfers exist, so it costs nothing at
-  // rest. See transfer-store reconcile().
+  // Transfer watchdog: promote quiet transfers to "stalled", then "failed", on
+  // a wall clock, so a peer going out of range shows as waiting and eventually
+  // as a failure instead of a frozen bar. Only ticks while transfers exist. See
+  // transfer-store reconcile().
   const hasTransfers = useTransferStore(
     (s) => Object.keys(s.transfers).length > 0,
   );
@@ -749,35 +721,28 @@ function AppContent(): React.JSX.Element {
     // AppState, and the listener below carries every change after it.
     //
     // Re-read the permissions on every return to the foreground: the user may
-    // have changed either in system Settings while the app was away, and
-    // coming back is the only signal there is. Bluetooth adapter changes already
-    // arrive as native events, so they need no polling here.
+    // have changed either in system Settings, and coming back is the only
+    // signal there is. Bluetooth adapter changes already arrive as native
+    // events, so they need no polling here.
     //
-    // Both are checks, never requests: prompting someone who just walked back
-    // into the app would be ambushing them.
+    // Both are checks, never requests: a return to the app must not raise a
+    // prompt.
     const syncPermissions = (): void => {
       void hasLocationPermission().then((granted) => {
         const store = useMeshStateStore.getState();
         const changed = store.locationGranted !== granted;
         store.setLocationGranted(granted);
         // Re-resolve the location channels and the bridge when the answer
-        // actually moved, in either direction.
-        //
-        // Leaving for system Settings and coming back is the main way a location
-        // grant changes: a grant opens the named channels, a revoke closes them
-        // and takes the bridge off its cell. Gated on the change so an ordinary
+        // moved: a grant opens the named channels, a revoke closes them and
+        // takes the bridge off its cell. Gated on the change so an ordinary
         // resume does not re-subscribe every cell.
         if (changed) getMeshService()?.refreshGeoChannels();
       });
-      // Re-check the radios unconditionally.
-      //
-      // Never compare the BLE permission against the last known value and act
-      // only on a change. Every blocker that is not a permission (Bluetooth
-      // switched off, a grant that has not yet reached the Bluetooth stack)
-      // would then come back to a mesh that decided nothing needed doing. The
-      // controller is a reconciler: it reads the device itself and issues only
-      // the calls that change something, so calling it on every resume is both
-      // correct and free.
+      // Re-check the radios unconditionally. Acting only on a changed BLE
+      // permission would miss every blocker that is not a permission (Bluetooth
+      // switched off, a grant that has not yet reached the Bluetooth stack).
+      // The controller reads the device itself and issues only the calls that
+      // change something, so calling it on every resume is free.
       getMeshService()?.retryRadios();
     };
     syncPermissions();
@@ -789,25 +754,21 @@ function AppContent(): React.JSX.Element {
     notifyTorAppForeground(AppState.currentState !== "background");
     const sub = AppState.addEventListener("change", (next) => {
       setAppActive(next === "active");
-      // "inactive" is NOT backgrounded, and this is the one consumer that has to
-      // know the difference.
+      // "inactive" is NOT backgrounded: the app is on screen but not receiving
+      // events (a permission dialog, the app switcher, an incoming call).
+      // Reading it as backgrounded would drop the radios to power-saver, and
+      // every mode change restarts the scanner, so the OS permission dialog on
+      // the very first launch would bounce the scan off and on underneath
+      // itself.
       //
-      // It means the app is on screen but not receiving events: a permission
-      // dialog on top of it, the app switcher open, an incoming call. Reading it
-      // as backgrounded would tell the power policy nobody is watching, which
-      // drops the radios to power-saver, and every mode change restarts the
-      // scanner: the OS permission dialog, the most common way into this state
-      // on the very first launch, would bounce the scan off and on underneath
-      // itself. Everything else here still treats it as "not active", which is
-      // right for them: a notification should be raised and chat state flushed,
-      // because the user genuinely is not reading the screen. The app-switcher
-      // cover is not one of them, and is native for exactly this reason: it hangs
-      // off backgrounding, not off focus.
+      // Everything else here treats it as "not active", which is right for
+      // them: the user is not reading the screen, so notifications are raised
+      // and chat state is flushed. The native app-switcher cover also hangs off
+      // backgrounding, not focus.
       getMeshService()?.setAppForeground(next !== "background");
-      // Arti needs the same signal, and needs it on the "background" boundary
-      // rather than on "active": an app switcher or a permission dialog does not
-      // suspend the process, so treating those as a suspension would put Tor to
-      // sleep for nothing. Both platforms, and a no-op when Tor is off.
+      // Arti needs the same boundary: an app switcher or a permission dialog
+      // does not suspend the process, so counting those would put Tor to sleep
+      // for nothing. Both platforms, and a no-op when Tor is off.
       notifyTorAppForeground(next !== "background");
       if (next !== "active") {
         // Chat persistence is throttled, so leaving the foreground is the last
@@ -831,12 +792,12 @@ function AppContent(): React.JSX.Element {
         // Leaving the app is also how a Lightning invoice gets paid: the user
         // switches to their Lightning wallet, pays, and comes back. Without
         // this, the deposit lands only if the deposit sheet is still open (it
-        // polls) or the user thinks to pull to refresh.
+        // polls) or the user pulls to refresh.
         //
-        // Throttled and deduplicated inside the service, and returns
-        // immediately: a pass is minutes of mint round trips and must never be
-        // awaited on the foreground path. Also settles a melt whose response was
-        // lost and a reserved send the recipient has since redeemed.
+        // Throttled and deduplicated inside the service, and never awaited
+        // here: a pass can be minutes of mint round trips. Also settles a melt
+        // whose response was lost and a reserved send the recipient has since
+        // redeemed.
         reconcileIfDue();
         // The foreground service can keep this process alive for weeks, so a
         // launch alone does not keep media inside its window.
@@ -874,18 +835,14 @@ function AppContent(): React.JSX.Element {
   }, [appReady, onboardingStep]);
 
   // The single answer to "which conversation is the user reading right now".
-  //
-  // Every consumer of that fact reads it from here: the chat store decides
-  // whether an arriving message counts as unread, and the notifier decides
-  // whether to buzz and which delivered notification to clear.
+  // From it the chat store decides whether an arriving message counts as
+  // unread, and the notifier decides whether to buzz and which delivered
+  // notification to clear.
   //
   // Backgrounded counts as NOT reading, even with a thread still on screen.
-  // Without that the app contradicts itself: the OS notification fires (it is
-  // gated on foreground alone, correctly), while the chat store sees the thread
-  // as active and files the message as already read, so the user taps the
-  // notification and finds no unread badge and no app icon count.
-  //
-  // Coming back marks it read again, which is the same rule as opening it.
+  // Otherwise the OS notification fires (it is gated on foreground alone) while
+  // the chat store files the message as already read, and the user taps through
+  // to no unread badge and no app icon count.
   useEffect(() => {
     const reading = present ? openThread : "";
     setActiveChannel(reading);
@@ -964,12 +921,8 @@ function AppContent(): React.JSX.Element {
     // under Direct; a no-op when opened from the list itself.
     setChatSubTab(chatListOf(channel));
     // The thread render is gated on `tab === "chats"`, so setting the view
-    // without the tab would open nothing: a tapped notification, a deep link or
-    // the restored last thread would land on whatever tab is showing.
-    //
-    // `false` keeps the view: navigateToTab resets chatView to the list when it
-    // is told to, and this caller has already chosen a thread. Matches
-    // openDMFromMesh and openTransferChannel.
+    // without the tab would open nothing. `false` because navigateToTab would
+    // otherwise reset chatView to the list.
     navigateToTab("chats", false);
     setChatView({ kind: "thread", channel });
   }
@@ -986,7 +939,6 @@ function AppContent(): React.JSX.Element {
     setShowActivity(true);
   }
 
-  // Tapping a notification-center row: close the sheet and jump to that thread.
   function openChannelFromActivity(channel: string): void {
     setShowActivity(false);
     openChannel(channel);
@@ -1173,11 +1125,8 @@ function AppContent(): React.JSX.Element {
 
   // ---- Render ----
 
-  // A wipe is running. Say so, and say nothing else.
-  //
-  // No controls, deliberately: there is nothing to cancel, and the sequence
-  // resumes if the process dies here. All the user needs is the difference
-  // between working and hung.
+  // The wiping screen. No controls, deliberately: there is nothing to cancel,
+  // and the sequence resumes if the process dies here.
   //
   // Ahead of the appReady gate because a resumed wipe runs before the identity
   // is read, while appReady is still false. Rendered without the tab shell, so
@@ -1261,8 +1210,6 @@ function AppContent(): React.JSX.Element {
     );
   }
 
-  // Render nothing until the identity check resolves, so a returning user never
-  // sees a flash of the welcome screen.
   if (!appReady) {
     return (
       <GestureHandlerRootView style={styles.flexFill}>
@@ -1355,8 +1302,6 @@ function AppContent(): React.JSX.Element {
               {!isInThread && tab !== "profile" && (
                 <View style={styles.header}>
                   {tab === "chats" && chatView.kind === "list" ? (
-                    // Chats header: the title, then the segmented control and
-                    // the New button.
                     <>
                       <Text
                         style={styles.headerTitle}
@@ -1526,8 +1471,6 @@ function AppContent(): React.JSX.Element {
                       </View>
                     </>
                   ) : tab === "mesh" ? (
-                    // Mesh header: the title, then the view toggle (radar by
-                    // default) and the add-contact button.
                     <>
                       <Text
                         style={styles.headerTitle}
@@ -1632,8 +1575,6 @@ function AppContent(): React.JSX.Element {
                       </View>
                     </>
                   ) : tab === "wallet" ? (
-                    // Wallet header: the title, then the Cashu explainer in the
-                    // same icon-box style as Mesh's "add contact" pill.
                     <>
                       <Text
                         style={styles.headerTitle}
@@ -1861,10 +1802,9 @@ function AppContent(): React.JSX.Element {
                           .catch(() => {});
                       }}
                       onWipe={() => {
-                        // The mesh is already down and its keys released: the
-                        // wipe does that first, before it clears anything.
-                        // All that is left here is putting the shell back to
-                        // a first-run state.
+                        // The wipe took the mesh down and released its keys
+                        // before it cleared anything, so all that is left is
+                        // putting the shell back to a first-run state.
                         setWipeInProgress(false);
                         resetShellToFirstRun();
                         setOnboardingStep("welcome");
@@ -2012,8 +1952,7 @@ function AppContent(): React.JSX.Element {
 // ---- Config ----
 
 // Module-level tables cannot call a hook, so they hold keys rather than text
-// and the component translates on render. This is the pattern for every static
-// table in the app: the table stays a table, and the language stays live.
+// and the component translates on render, which keeps the language live.
 const HEADER_TITLES: Record<MainTab, TranslationKey> = {
   chats: "nav.tab.chats",
   mesh: "nav.tab.mesh",
@@ -2099,9 +2038,9 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       flexDirection: "row",
       alignItems: "center",
       gap: Spacing.sm,
-      // minWidth 0 is required, not decorative: a flex item's default minimum
-      // is its content size, so without it the row cannot shrink below the
-      // segment labels whatever flexShrink says.
+      // minWidth 0: a flex item's default minimum is its content size, so
+      // without it the row cannot shrink below the segment labels whatever
+      // flexShrink says.
       flexShrink: 1,
       minWidth: 0,
     },

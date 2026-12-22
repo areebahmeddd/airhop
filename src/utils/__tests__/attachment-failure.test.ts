@@ -27,8 +27,7 @@ describe("attachmentFailureKey", () => {
   it("has a distinct, non-empty line for every reason", () => {
     const lines = REASONS.map(lineFor);
     for (const line of lines) expect(line.length).toBeGreaterThan(0);
-    // Distinct, or the reasons collapse into one unhelpful string and the
-    // enum stops earning its keep.
+    // Distinct, or the reasons collapse into one unhelpful string.
     expect(new Set(lines).size).toBe(REASONS.length);
   });
 

@@ -3,10 +3,9 @@
 // UI. Every step below is a check, never a request: unlike
 // startMeshWithPermissions in mesh-launch, nothing here can prompt.
 //
-// The boot-start sync lives in ./boot-sync instead: this file pulls in
-// mesh-service.ts, which loads the native BLE module at import, and callers
-// that only need to mirror the setting (panic-wipe.ts, settings screens)
-// must not drag that in.
+// The boot-start sync lives in ./boot-sync, for callers (panic-wipe.ts, the
+// settings screens) that must not load mesh-service.ts and the native BLE
+// module it pulls in.
 
 import { loadIdentity } from "@core/crypto/identity";
 import { hasBlePermissions } from "@platform/ble-permissions";

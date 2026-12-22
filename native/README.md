@@ -61,6 +61,6 @@ The container image carries neither `rustfmt` nor `clippy`, so run both on a hos
 ```sh
 cd native/arti
 cargo fmt
-cargo fmt --check          # what CI expects
+cargo fmt --check          # CI does not run this
 cargo clippy --all-targets
 ```

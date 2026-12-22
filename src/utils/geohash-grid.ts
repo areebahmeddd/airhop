@@ -111,11 +111,10 @@ export function encodeGeohash(
 
 // The eight cells touching this one, and the compass direction of each.
 //
-// Walking the grid by arithmetic rather than by table: step half a cell past the
-// edge in each direction and re-encode at the same precision. It is a few more
-// operations than the classic border/neighbor lookup tables, and it cannot get
-// the wrap-around at the poles or the date line wrong, which those tables
-// famously do.
+// Arithmetic rather than a table: step half a cell past the edge in each
+// direction and re-encode at the same precision. It is a few more operations
+// than the classic border/neighbor lookup tables, which get the wrap-around at
+// the poles or the date line wrong.
 const NEIGHBOR_DIRECTIONS = [
   "N",
   "NE",

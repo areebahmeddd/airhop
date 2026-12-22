@@ -1,8 +1,7 @@
 // Checks every hand-written rule in `plurals.ts` against CLDR itself.
 //
-// Node ships full ICU, so `Intl.PluralRules` here IS the data a polyfill would
-// have bundled. Hermes has neither, which is why plurals.ts exists; this is
-// where the two are reconciled.
+// Node ships full ICU, so `Intl.PluralRules` here is the reference. Hermes has
+// no `Intl.PluralRules`, which is why plurals.ts exists.
 
 import type { LanguageCode } from "../languages";
 import { PLURAL_CATEGORIES, selectPlural } from "../plurals";

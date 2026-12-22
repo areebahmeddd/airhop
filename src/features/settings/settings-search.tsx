@@ -1,7 +1,6 @@
 // Settings search: the field, and the ranked list under it.
 //
-// Deliberately a sibling of the chat search above the chat list: same bar, same
-// cancel arrow, so there is one search gesture in the app rather than two.
+// Uses the same bar and cancel arrow as the search above the chat list.
 //
 // What it searches lives in settings-index; what a result does belongs to the
 // hub, which owns the navigation. This screen hands back the entry.
@@ -91,8 +90,6 @@ export default function SettingsSearch({
           // A tap on a result opens it rather than only dismissing the keyboard.
           keyboardShouldPersistTaps="handled"
         >
-          {/* One bordered group, the shape every settings list is in: a result
-              and the row it leads to should not look like different things. */}
           <View style={shared.settingsGroup}>
             {hits.map((hit, i) => (
               <React.Fragment key={hit.entry.key}>

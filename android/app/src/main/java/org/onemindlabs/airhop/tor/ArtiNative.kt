@@ -6,8 +6,7 @@
 package org.onemindlabs.airhop.tor
 
 // Decoded from the packed word nativeStatus returns. The native side owns this
-// state and nothing here caches it: asking is a lock and a few bit shifts,
-// cheaper than the bookkeeping a mirror needs to stay honest.
+// state and nothing here caches it: asking is a lock and a few bit shifts.
 data class ArtiStatus(
     val running: Boolean,
     // Bootstrapped and carrying traffic. The only flag that may back a claim
@@ -20,7 +19,7 @@ data class ArtiStatus(
     // 0 to 100, Arti's own estimate.
     val progress: Int,
     // Circuits run through a bridge rather than a public relay. Decoded so the
-    // class mirrors the whole status word; nothing reads it yet.
+    // class mirrors the whole status word; the app does not read it.
     val bridged: Boolean,
 ) {
     companion object {

@@ -2,8 +2,7 @@
 //
 // For the lifecycle tests, and for a simulated phone with no relay fabric.
 // Starting the mesh also builds the Nostr transport, and nostr-tools'
-// SimplePool would open real sockets to public relays from inside CI. That is
-// wrong on four counts: a test must not depend on the internet, the
+// SimplePool would open real sockets to public relays from inside CI. Those
 // connections outlive the test (Jest force-kills the worker over the open
 // handles), a slow relay would make an unrelated assertion flake, and on Node
 // 22 and later a refused one kills the worker outright (nostr-tools closes the
@@ -11,9 +10,8 @@
 // close, until the stack runs out).
 //
 // Swapping the implementation rather than disabling the internet setting keeps
-// the code path honest: buildNostrTransport still runs, the pool is still
-// created, reconnect logic still schedules, and the sockets fail to open,
-// which is what a phone with no signal sees.
+// buildNostrTransport, the pool and the reconnect logic running. The sockets
+// fail to open, as on a phone with no signal.
 
 import { useWebSocketImplementation } from "nostr-tools/pool";
 
@@ -33,8 +31,8 @@ export class OfflineWebSocket {
 
   constructor(readonly url: string) {
     // Fail asynchronously, as a real connection failure does. The timer is
-    // unref'd where the runtime supports it so it can never be the thing
-    // keeping the process alive.
+    // unref'd where the runtime supports it, so it never keeps the process
+    // alive.
     this.timer = setTimeout(() => {
       this.readyState = OfflineWebSocket.CLOSED;
       this.onerror?.();

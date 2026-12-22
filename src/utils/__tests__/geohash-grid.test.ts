@@ -1,7 +1,6 @@
-// A wrong neighbor walks the user somewhere they did not point at, and the
-// cases that break neighbor math are exactly the ones nobody tests by hand:
-// the poles and the date line. Values below are checked against the published
-// geohash grid rather than against our own implementation.
+// A wrong neighbor walks the user somewhere they did not point at, and neighbor
+// math breaks at the poles and the date line. Values below are checked against
+// the published geohash grid rather than against our own implementation.
 
 import {
   geohashBounds,

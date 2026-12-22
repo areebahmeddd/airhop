@@ -55,10 +55,9 @@ export type MessageStatus =
 // Progression rank, so a status only ever moves forward (a late "delivered"
 // never downgrades a message that is already "read").
 //
-// "reclaimed" outranks everything deliberately. It is terminal, and it describes
-// the money rather than the packet: once the proofs are back in the sender's
-// balance, a late receipt must not relabel the bubble "delivered" and imply the
-// recipient was paid.
+// "reclaimed" outranks everything. It describes the money rather than the
+// packet: once the proofs are back in the sender's balance, a late receipt must
+// not relabel the bubble "delivered" and imply the recipient was paid.
 const STATUS_RANK: Record<MessageStatus, number> = {
   sending: 0,
   failed: 1,
@@ -184,9 +183,8 @@ export interface ChatMessage {
   reactionID?: string;
   // A place somebody sent, rendered as a card instead of a bubble.
   //
-  // On the message rather than in a store of its own because a pin is a
-  // message: one point, one moment, no updates, so it lives and dies with the
-  // row it arrived in and the panic wipe takes it with everything else. See
+  // On the message rather than in a store of its own, so it lives and dies with
+  // the row it arrived in and the panic wipe takes it too. See
   // core/mesh/wire/location-pin.ts.
   //
   // `takenAtMs` is separate from the message timestamp: a pin that waited in a
@@ -266,42 +264,36 @@ interface ChatState {
   // thread and handing someone met pseudonymously our permanent identity, the
   // exact link per-cell identities exist to prevent.
   //
-  // Persisted here rather than in a store of its own so it is written, cleared
-  // and wiped with the conversation it describes. Absence means the thread is
-  // NOT a geohash DM: it is someone who reached our durable identity and whose
-  // peer ID we do not know yet, and replying to them from that identity is
-  // correct.
+  // Persisted here so it is written, cleared and wiped with the conversation it
+  // describes. Absence means the thread is NOT a geohash DM: it is someone who
+  // reached our durable identity and whose peer ID we do not know yet, so
+  // replying from that identity is correct.
   geoDmCells: Record<string, string>;
   // Each mesh chat's disappearing timer, by channel (DmChatTimer).
   dmTimers: Record<string, DmChatTimer>;
   // The name a location-channel peer goes by, keyed by their per-cell pubkey.
   //
-  // A geohash nickname rides the `n` tag on their CHANNEL messages, so it is
-  // known where they are talking and nowhere else: a geo DM carries no nickname
-  // at all. Without this the same person reads as "NeverDie#0c08" in the
-  // channel and "anon#0c08" everywhere their conversation appears (the DM list,
-  // the thread header, the contact sheet), because those all resolve from the
-  // pubkey alone and the pubkey does not know it.
+  // A geohash nickname rides the `n` tag on their CHANNEL messages, and a geo
+  // DM carries none. Without this the same person reads as "NeverDie#0c08" in
+  // the channel and "anon#0c08" in the DM list, the thread header and the
+  // contact sheet, which have only the pubkey to resolve from.
   //
   // Recorded when a conversation with them opens either way, and kept current
-  // as they post in the cell: the conversation is the only reason to keep it.
-  // Bounded by conversations rather than by everyone ever seen in a cell.
+  // as they post in the cell, so it is bounded by conversations rather than by
+  // everyone ever seen in a cell.
   geoDmNames: Record<string, string>;
   // How far a contact-card exchange has got in a location DM, keyed by their
   // per-cell pubkey.
   //
-  // Both halves are needed before the two threads may be folded into one, and
-  // the reason is attribution rather than tidiness. Merging is what switches our
-  // replies from the pseudonymous per-cell rail onto the durable one, and the
-  // durable inbox recognizes a sender only by a Nostr key it already knows.
-  // (It cannot do otherwise: the envelope carries a sender peer ID, but that
+  // Both halves are needed before the two threads may be folded into one.
+  // Merging switches our replies from the pseudonymous per-cell rail onto the
+  // durable one, and the durable inbox recognizes a sender only by a Nostr key
+  // it already knows. (The envelope also carries a sender peer ID, but that
   // field is unauthenticated, so trusting it would let anyone file a message
   // into anyone's thread.)
   //
-  // So switching rails before they hold OUR card lands our messages in a second,
-  // unattributed thread on their side, the exact split this feature exists to
-  // heal. Waiting until both have been exchanged means both people cross over at
-  // the same moment, and neither ever sees the conversation fork.
+  // Switching rails before they hold OUR card would therefore land our messages
+  // in a second, unattributed thread on their side.
   geoCardExchange: Record<string, { theirPeerID?: string; sentMine?: boolean }>;
   // When each conversation was last cleared or deleted, in ms. Relays and sync
   // replay history on every reconnect, so a message older than this is a replay
@@ -350,9 +342,8 @@ interface ChatState {
     pubkey: string,
     half: { theirPeerID?: string; sentMine?: boolean },
   ) => void;
-  // Both halves are done and the threads have been folded together, so the
-  // bookkeeping (and the record of which cell we met in) has no one left to
-  // serve.
+  // Both halves are done and the threads folded together, so drop the
+  // bookkeeping and the record of which cell we met in.
   clearGeoCardExchange: (pubkey: string) => void;
   // True when the thread holds the row afterwards, new or already there. False
   // when it is refused as older than the thread's last clear, or trimmed on
@@ -431,11 +422,10 @@ interface ChatState {
   clearAll: () => void;
 }
 
-// Inbound-message observers. A side channel so features like notifications can
-// react to a new message from someone else without the store importing them
-// (which would couple this pure state container to UI/native concerns). Fired
-// once per genuinely-new, not-mine message; suppression decisions belong to the
-// observer, not here.
+// Inbound-message observers, so features like notifications can react to a new
+// message from someone else without this store importing them. Fired once per
+// genuinely-new, not-mine message; suppression decisions belong to the
+// observer.
 type InboundListener = (msg: ChatMessage) => void;
 const inboundListeners = new Set<InboundListener>();
 
@@ -675,9 +665,8 @@ function throttledChatStorage(): PersistStorage<PersistedChat> {
 }
 
 // Force anything still in the window to disk. Called when the app is about to
-// stop being able to write (backgrounding, or a deliberate shutdown), because
-// a throttle that loses the last 400ms of a conversation on the way out is a
-// worse bug than the one it fixes.
+// stop being able to write (backgrounding, or a deliberate shutdown), or the
+// last 400 ms of a conversation would be lost.
 export function flushChatPersistence(): void {
   if (writeTimer !== null) {
     clearTimeout(writeTimer);
@@ -835,10 +824,10 @@ export const useChatStore = create<ChatState>()(
           }
           // Insert by timestamp instead of appending. Mesh messages can arrive
           // out of order (a multi-hop relay is slower than a direct link but
-          // still carries the ORIGINAL sender timestamp), which otherwise
-          // renders bubbles out of sequence and makes the date-separator check
-          // (which only compares adjacent items) emit a stray "Yesterday" in
-          // the middle of today's conversation.
+          // still carries the ORIGINAL sender timestamp). Appended, bubbles
+          // would sit out of sequence and the date separator, which only
+          // compares adjacent items, would emit a stray "Yesterday" in today's
+          // conversation.
           // Linear scan from the end: the common case is a genuinely newest
           // message, which lands on the first comparison.
           let insertAt = base.length;
@@ -919,24 +908,19 @@ export const useChatStore = create<ChatState>()(
           let changed = false;
           const next = existing.map((m) => {
             if (m.id !== id) return m;
-            // Never move backwards: a stray "delivered" after "read" is ignored.
-            // The one exception is an explicit reset to "sending": that is only
-            // ever set locally by a retry (never by a late receipt), and it must
-            // be allowed to pull a "failed" bubble back so the retry shows its
-            // in-progress state instead of staying red. "reclaimed" is exempt
-            // from that too: the proofs are back in the sender's wallet, so
-            // there is nothing left to retry.
+            // Never move backwards: a stray "delivered" after "read" is
+            // ignored. The exception is a reset to "sending", set only by a
+            // local retry, which must pull a "failed" bubble back so the retry
+            // shows its progress. "reclaimed" is exempt from that too: the
+            // proofs are back in the sender's wallet, so there is nothing left
+            // to retry.
             if (m.status === "reclaimed") return m;
-            // "failed" is a local give-up, not a late receipt, so it is exempt
-            // from the rank rule in the same way "sending" is, but only over
-            // the statuses a give-up can legitimately correct.
-            //
-            // It ranks BELOW sent/carried/queued, which are exactly the states
-            // an undeliverable message sits in, so the rank rule alone would
-            // leave an hourglass forever over a message the outbox has already
-            // dropped. It must still never overwrite delivered or read: those
-            // are proof the message arrived, and a lost receipt is not a lost
-            // message.
+            // "failed" is a local give-up, not a late receipt, and it ranks
+            // BELOW sent/carried/queued, the states an undeliverable message
+            // sits in. The rank rule alone would leave an hourglass forever
+            // over a message the outbox has dropped, so "failed" may replace
+            // those. It must never overwrite delivered or read: those are proof
+            // the message arrived, and a lost receipt is not a lost message.
             const isLocalGiveUp =
               status === "failed" &&
               (m.status === undefined ||
@@ -1168,10 +1152,9 @@ export const useChatStore = create<ChatState>()(
           delete channelKeys[channel];
           const channelReach = { ...state.channelReach };
           delete channelReach[channel];
-          // A deleted geohash DM must not leave its cell behind. The binding is
-          // a record of where we were when we spoke to someone, and outliving
-          // the conversation it belongs to is exactly the kind of location
-          // breadcrumb the per-cell identities exist to avoid.
+          // A deleted geohash DM must not leave its cell behind: the binding
+          // records where we were when we spoke to someone, the kind of
+          // location breadcrumb per-cell identities exist to avoid.
           const geoDmCells = { ...state.geoDmCells };
           const geoDmNames = { ...state.geoDmNames };
           const geoCardExchange = { ...state.geoCardExchange };
@@ -1475,9 +1458,8 @@ export const useChatStore = create<ChatState>()(
         // Persisted: a notification in the shade, the last-thread restore and
         // an old bell row all outlive the session holding a stale name.
         channelRedirects: state.channelRedirects,
-        // Persisted for the reason given on the field: without it, a relaunch
-        // turns a reply to a location-channel DM into a message from our
-        // durable identity.
+        // Persisted, or a relaunch would turn a reply to a location-channel DM
+        // into a message from our durable identity.
         geoDmCells: state.geoDmCells,
         dmTimers: state.dmTimers,
         geoDmNames: state.geoDmNames,

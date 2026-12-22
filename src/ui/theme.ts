@@ -73,11 +73,9 @@ export const Colors = {
   online: "#147638", // peer is reachable
   // A status dot is a meaningful UI indicator, so it owes 3:1 against its own
   // background (WCAG 1.4.11). A pale #CCCCCC measures 1.6:1 on a white row and
-  // cannot be seen, which makes "this peer has gone quiet" unreadable at exactly
-  // the size it matters most.
+  // cannot be seen.
   offline: "#909090", // peer timed out
   syncing: "#D97706", // BLE scanning / Nostr reconnecting
-  syncingDim: "rgba(217,119,6,0.10)", // caution banner bg (location off)
   danger: "#DC2626", // destructive actions, panic wipe
   dangerDim: "rgba(220,38,38,0.08)",
   // A red fill carrying white text (onStatus), such as the LIVE pill: 4.8:1.
@@ -96,13 +94,10 @@ export const Colors = {
   // Each hue names a distinct network state so the Mesh tab reads at a glance.
   // Every -Dim is the same hue at low alpha.
   relay: "#2563EB", // traffic carried over the internet (Nostr relay)
-  relayDim: "rgba(37,99,235,0.09)",
   tor: "#7C3AED", // onion-routed internet traffic (Tor)
   torDim: "rgba(124,58,237,0.09)",
   gateway: "#0D9488", // this device relaying for offline peers (gateway)
-  gatewayDim: "rgba(13,148,136,0.09)",
   bridge: "#4F46E5", // public mesh chat stitched across islands (bridge)
-  bridgeDim: "rgba(79,70,229,0.09)",
 
   // ---- Globe picker ----
   // Two grays for water and land and nothing more: the accent is the selected
@@ -127,10 +122,9 @@ export const Colors = {
   mediaBackdrop: "#000000",
 } as const;
 
-// Dark variant, same keys as Colors so a screen swaps the whole palette by
-// swapping which object it reads. Screens reach it through useThemeColors()
-// below rather than importing either palette directly, which is what makes the
-// theme setting apply everywhere.
+// Dark variant, same keys as Colors. Screens reach it through useThemeColors()
+// below rather than importing either palette, or the theme setting would not
+// apply.
 export const DarkColors = {
   // ---- Backgrounds ----
   bg: "#0B0B0B",
@@ -175,7 +169,6 @@ export const DarkColors = {
   // Same 3:1 non-text floor as the light palette (see Colors.offline).
   offline: "#6A6A6A",
   syncing: "#F59E0B",
-  syncingDim: "rgba(245,158,11,0.16)",
   danger: "#EF4444",
   dangerDim: "rgba(239,68,68,0.15)",
   // Dark `danger` is lifted to read as ink on near-black (5.2:1 on bg), which
@@ -192,13 +185,10 @@ export const DarkColors = {
   // Brighter hues for the dark canvas, and every -Dim carries more alpha to stay
   // visible on near-black.
   relay: "#3B82F6",
-  relayDim: "rgba(59,130,246,0.16)",
   tor: "#8B5CF6",
   torDim: "rgba(139,92,246,0.16)",
   gateway: "#14B8A6",
-  gatewayDim: "rgba(20,184,166,0.16)",
   bridge: "#6366F1",
-  bridgeDim: "rgba(99,102,241,0.16)",
 
   // ---- Globe picker ----
   // Same roles as the light palette. Land is lifted above the water rather
@@ -243,8 +233,7 @@ export const TAB_BAR_CLEARANCE = 96;
 export const FontSize = {
   // Floor of the scale. Only for glyph-sized text inside a fixed circle or
   // track: unread counts, the radar's ring labels. Anything a user has to READ
-  // starts at `xs`. Nothing goes below this: a 9pt digit is illegible on a
-  // dense screen and has no token to justify itself.
+  // starts at `xs`.
   "2xs": 10,
   xs: 11,
   sm: 13,
@@ -273,19 +262,17 @@ export const LineHeight = {
 //
 // Body copy is left uncapped: someone who has turned text size up wants their
 // messages bigger, and every list row in this app grows to fit. The caps exist
-// only for text living inside a fixed-size container that cannot grow with it,
-// where uncapped scaling does not aid legibility, it clips the glyph or bursts
-// the shape. Each one names the container it is protecting.
+// only for text inside a fixed-size container, where uncapped scaling clips the
+// glyph or bursts the shape.
 export const MaxFontScale = {
   // Labels inside fixed chrome: tab bar labels, segmented-control text.
   chrome: 1.4,
-  // Digits inside a 15-18pt badge circle, and the radar's ring labels.
+  // Digits inside a 16-18pt badge circle, and the radar's ring labels.
   badge: 1.2,
 } as const;
 
-// Shared motion durations, in ms. One vocabulary so a list reorder, a sheet
-// dismissal and a toast fade read as the same app moving rather than three
-// components each guessing.
+// Shared motion durations, in ms, so a list reorder, a sheet dismissal and a
+// toast fade read as the same app moving.
 //
 // Anything built on these must also respect the OS "reduce motion" switch
 // (WCAG 2.3.3). Reanimated does so on its own; `Animated` goes through
@@ -326,13 +313,13 @@ export const Radius = {
   full: 999,
 } as const;
 
-// One value for "this control is inactive", so header pills, sheet confirms and
-// settings switches cannot drift apart. 0.4 is the floor at which a glyph still
-// reads as a shape (so the control's affordance survives) while clearly not
-// inviting a tap.
-// WCAG exempts inactive controls from the 4.5:1 text rule (1.4.3), which is why
-// this is allowed to be a dim rather than a color change, but every disabled
-// control also carries accessibilityState.disabled so it is never dim ALONE.
+// One value for "this control is inactive", shared by header pills, sheet
+// confirms and settings switches. 0.4 is the floor at which a glyph still reads
+// as a shape while clearly not inviting a tap.
+//
+// WCAG exempts inactive controls from the 4.5:1 text rule (1.4.3), but every
+// disabled control also carries accessibilityState.disabled so it is never dim
+// ALONE.
 export const DISABLED_OPACITY = 0.4;
 
 // The press treatment for a surface with nothing neutral to darken: an accent
@@ -455,10 +442,8 @@ const AVATAR_PALETTE = [
 ] as const;
 
 // Tint an opaque #RRGGBB token with an alpha, e.g. withAlpha(accent, 0.08).
-//
-// Never by string concatenation (`color + "22"`): a magic hex pair reads as
-// nothing, and it produces garbage when the input is shorthand or already
-// carries an alpha channel.
+// Never by string concatenation (`color + "22"`), which produces garbage when
+// the input is shorthand or already carries an alpha channel.
 export function withAlpha(hex: string, alpha: number): string {
   const clamped = Math.round(Math.min(1, Math.max(0, alpha)) * 255);
   return `${hex}${clamped.toString(16).padStart(2, "0")}`;
@@ -472,13 +457,12 @@ export function avatarColor(seed: string): string {
   return AVATAR_PALETTE[h % AVATAR_PALETTE.length];
 }
 
-// The two palettes the app actually has. The preference can also be "system",
-// which is not a palette but the absence of a choice; everything downstream of
-// resolveTheme() deals in this pair only.
+// The two palettes the app has. "system" is a preference, not a palette, and
+// resolveTheme() turns it into one of these.
 export type ResolvedTheme = "light" | "dark";
 
 // Shared by useThemeColors() and useResolvedTheme() so both always agree on
-// which mode is active. "system" is the absence of a choice, resolved here.
+// which mode is active.
 function resolveTheme(
   preference: ThemePreference,
   systemScheme: ColorSchemeName | null,
@@ -500,9 +484,7 @@ export function useThemeColors(): Record<keyof typeof Colors, string> {
     : Colors;
 }
 
-// Same resolution as useThemeColors(), but returns just "light" | "dark",
-// for callers that need the mode itself (e.g. StatusBar's `style` prop)
-// rather than the palette.
+// The mode itself rather than its palette, e.g. for StatusBar's `style` prop.
 export function useResolvedTheme(): ResolvedTheme {
   const preference = useSettingsStore((s) => s.theme);
   const systemScheme = useColorScheme();

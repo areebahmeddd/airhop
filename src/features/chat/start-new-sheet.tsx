@@ -1,9 +1,9 @@
 // The Chats header "+" flow: pick what to start, then fill in that form.
 // Mounted beside the Chats list, not inside channel-list, because the Direct
-// sub-tab unmounts that list and the "+" must work on both; one mount means
-// no second chooser to keep in sync. Channel and group sit side by side because
-// both are private and encrypted, so their real difference (shareable link, no
-// cap vs a fixed signed roster on Bluetooth) is stated at the choice.
+// sub-tab unmounts that list and the "+" must work on both. Channel and group
+// sit side by side because both are private and encrypted, so their real
+// difference (shareable link, no cap vs a fixed signed roster on Bluetooth) is
+// stated at the choice.
 
 import { generateChannelKey } from "@core/mesh/rooms/channel-crypto";
 import { useT } from "@i18n";
@@ -102,7 +102,7 @@ export function StartNewSheet({
     joinPrivateChannel(name, generateChannelKey(), newChannelOverNostr);
     resetJoinModal();
     // Without this, a channel started from the Direct sub-tab appears on the
-    // other one and reads as nothing having happened.
+    // other one, as if nothing had happened.
     onOpenChannel(name);
   }
 

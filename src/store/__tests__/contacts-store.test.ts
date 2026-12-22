@@ -102,7 +102,6 @@ describe("local nicknames", () => {
     state().setLocalNickname("aabbccdd00112233", "Ravi");
 
     expect(state().nicknameFor("aabbccdd00112233")).toBe("Ravi");
-    // Still there, which is the whole reason it is a separate field.
     expect(state().ownNicknameFor("aabbccdd00112233")).toBe("swift");
     expect(state().getContact("aabbccdd00112233")?.nickname).toBe("swift");
   });

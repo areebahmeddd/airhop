@@ -8,8 +8,7 @@
 // turns stale (an alarm each draw sets), every 30 minutes (updatePeriodMillis),
 // after a boot, and on a clock, zone or language change.
 //
-// RemoteViews only, no Glance or Compose: one small layout needs no new
-// dependency.
+// RemoteViews only, so one small layout needs no Glance or Compose dependency.
 package org.onemindlabs.airhop.widget
 
 import android.app.AlarmManager

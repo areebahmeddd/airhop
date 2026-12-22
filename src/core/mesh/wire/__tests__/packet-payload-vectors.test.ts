@@ -2,9 +2,8 @@
 // channel message, the file packet, the fragment header, the voice burst, and
 // the group state.
 //
-// Sibling of packet-frame-vectors.test.ts, which pins the packet envelope itself
-// (header layout, flags, signature coverage, packet ID). Between them they cover
-// both halves: that file owns the frame, this one owns what rides inside it.
+// packet-frame-vectors.test.ts pins the packet envelope itself (header layout,
+// flags, signature coverage, packet ID).
 //
 // A test that encodes and decodes with Airhop's own codec proves only that we
 // agree with ourselves.

@@ -44,14 +44,10 @@ class MainApplication : Application(), ReactApplication {
 
     override fun onCreate() {
         super.onCreate()
-        // Before loadReactNative, and it has to be. OkHttpClientProvider caches the
-        // first client it builds and offers no way to replace it, so a factory
-        // installed after React Native has made a request would apply to nothing and
-        // the Tor toggle would silently cover only the sockets opened later.
-        //
-        // Installing the factory does not route anything through Tor. It only puts
-        // the decision somewhere AirhopTorProxy can change later, and the default is
-        // a direct connection, which is what a user with Tor off expects.
+        // Before loadReactNative: a factory installed after React Native has built
+        // its first client applies to nothing (see AirhopTorProxy.install).
+        // Installing routes nothing through Tor by itself; the default is a direct
+        // connection.
         AirhopTorProxy.install(this)
         DefaultNewArchitectureEntryPoint.releaseLevel =
             try {

@@ -2,9 +2,8 @@
 // AirhopBLEModule.kt, running against the OS model.
 //
 // It tracks the Kotlin branch for branch, so a scenario failure is evidence
-// about the real module rather than about a convenient approximation. What it
-// CANNOT do is prove the Kotlin compiles or that the platform behaves as
-// modeled; that still needs a device build. What it does prove is that the
+// about the real module. It cannot prove that the Kotlin compiles or that the
+// platform behaves as modeled, which needs a device build. It proves that the
 // logic, given the OS behaviors in os.ts, produces the right sequence of calls
 // and the right state.
 //
@@ -86,9 +85,9 @@ export class AndroidBleModule implements BleNativeModule {
   private peripheralLinks = new Map<string, { generation: number }>();
   private centralLinks = new Map<string, { generation: number }>();
 
-  // Reproduced, not transcribed: what the platform advertiser/scanner is
-  // actually doing, so the harness can assert on it. The Kotlin holds no such
-  // flags: it calls through to the adapter every time.
+  // What the platform's advertiser and scanner are actually doing, for the
+  // harness to assert on. The Kotlin holds no such flags: it calls through to
+  // the adapter every time.
   advertising = false;
   scanning = false;
 
@@ -170,9 +169,8 @@ export class AndroidBleModule implements BleNativeModule {
   // The Kotlin catch only reaches the native half of the emit, getJSModule
   // failing with no instance, which the runtime check stands for here. The
   // listener runs later on the JS thread, out of Kotlin's reach, and a throw
-  // there is a fatal JS exception that a release build turns into a crash. So a
-  // listener that throws kills the modeled process rather than vanishing,
-  // which is what lets every "process survived" verdict fail.
+  // there crashes a release build. So a listener that throws kills the modeled
+  // process.
   private emitEvent(name: string, body: Record<string, unknown>): void {
     if (this.os.crashed !== null) return;
     if (!this.os.jsRuntimeReady) {
@@ -213,10 +211,9 @@ export class AndroidBleModule implements BleNativeModule {
     });
   }
 
-  // The effort level native is currently applying. Observable so a scenario can
-  // assert that a pocketed phone actually stopped scanning flat out. The duty
-  // cycle itself lives below the JS boundary and is deliberately invisible to
-  // it, so this is the only thing there is to check.
+  // The effort level native is applying, so a scenario can assert that a
+  // pocketed phone stopped scanning flat out. The duty cycle itself lives below
+  // the JS boundary and is invisible to it.
   powerMode = "balanced";
 
   // Kotlin setPowerMode. It reports no link or adapter change: a duty-cycled
@@ -476,8 +473,8 @@ export class AndroidBleModule implements BleNativeModule {
     });
   }
 
-  // Bytes arriving from the medium. Delivered on a binder thread, as a real
-  // GATT callback is, so an unguarded throw in JS is process death here too.
+  // Bytes arriving from the medium, on a binder thread as a real GATT callback
+  // is.
   fabricDeliver(linkID: string, dataBase64: string): void {
     if (!this.centralLinks.has(linkID) && !this.peripheralLinks.has(linkID)) {
       return;

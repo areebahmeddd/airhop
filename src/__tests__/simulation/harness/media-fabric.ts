@@ -1,17 +1,14 @@
 // Media: a filesystem, a microphone and a speaker, per phone.
 //
-// Attachments and live voice are the two features whose bugs only appear when
-// something else is happening at the same time, so they cannot be tested with a
-// stub that always succeeds. What is needed instead is media that behaves like
-// media: files that are actually written and can actually be read back, bytes
-// whose magic numbers match their declared MIME (because the receiver checks,
-// and a file that lies is dropped), and a microphone that produces frames on a
-// clock rather than all at once.
+// Attachments and live voice break when something else is happening at the same
+// time, which a stub that always succeeds cannot show. So files are written and
+// can be read back, their magic numbers match their declared MIME (the receiver
+// drops a file that lies), and the microphone produces frames on a clock rather
+// than all at once.
 //
-// Everything here is per-sandbox. `jest.mock` factories re-run inside each
+// Everything here is per phone. `jest.mock` factories re-run inside each
 // isolated module registry, so a module-scope store in this file is one phone's
-// storage, exactly as the MMKV mock already works. Two phones cannot see each
-// other's files, which is the whole point.
+// storage, as with the MMKV mock.
 
 interface Node {
   bytes: Uint8Array;
@@ -54,8 +51,8 @@ export function createExpoFileSystemMock(): unknown {
       disk.set(this.uri, { bytes });
     }
 
-    // Reading back is what makes a received attachment "playable" in a
-    // scenario: the bubble has a uri, and the uri has the bytes that were sent.
+    // Reading back is how a scenario tells a playable attachment from a bubble
+    // with a uri: the uri has the bytes that were sent.
     bytes(): Uint8Array {
       return disk.get(this.uri)?.bytes ?? new Uint8Array(0);
     }
@@ -96,9 +93,8 @@ export function createExpoFileSystemMock(): unknown {
 }
 
 // The receiver checks a file's declared MIME against its magic bytes and drops
-// anything that disagrees (wire/file-packet.ts mimeMatchesMagic). Test media
-// therefore has to carry real headers, or every attachment scenario would pass
-// vacuously by failing at the same place.
+// anything that disagrees (wire/file-packet.ts mimeMatchesMagic), so test media
+// has to carry real headers.
 
 function withHeader(header: number[], totalBytes: number): Uint8Array {
   const out = new Uint8Array(Math.max(totalBytes, header.length));
@@ -130,36 +126,28 @@ export function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
 }
 
 // What the fake native voice module recorded about a phone's audio, so a
-// scenario can assert that sound actually reached the speaker rather than that
-// a promise resolved.
+// scenario can assert that sound reached the speaker.
 export interface VoiceRecord {
   captureStarted: number;
   captureStopped: number;
   playbackStarted: number;
   playbackFinished: number;
-  playbackStopped: number;
   // Every frame handed to the speaker, in order.
   framesPlayed: Uint8Array[];
 }
 
 const FRAME_INTERVAL_MS = 64;
 
-// A microphone that emits one AAC-LC frame every 64ms, which is what a real
-// 16kHz mono encoder produces at 1024 samples per frame. Emitting on a clock
-// rather than in a burst is the point: it is what puts voice packets in
-// contention with a file transfer, and contention is the bug surface.
+// A microphone that emits one AAC-LC frame every 64 ms, as a real mono encoder
+// does at 16 kHz and 1024 samples per frame. Emitting on a clock is what puts
+// voice packets in contention with a file transfer.
 //
-// The emitter is BOUND from inside the sandbox rather than captured here, and
-// that detail is load-bearing.
-//
-// A `jest.mock` factory does not reliably resolve `react-native` to the same
-// copy the sandboxed app is using: the factory is declared by the test file, so
-// its `require` can land in the outer module registry while the phone's
-// voice-audio-backend.ts holds the isolated registry's RCTDeviceEventEmitter. Two
-// different emitters means frames are emitted into a listener list that is
-// permanently empty, and the microphone silently produces nothing. Handing the
-// emit function in from inside `jest.isolateModules` removes the ambiguity
-// entirely: the caller there is provably in the phone's own registry.
+// The emitter is bound from inside the sandbox because a `jest.mock` factory
+// does not reliably resolve `react-native` to the copy the sandboxed app uses.
+// The factory is declared by the test file, so its `require` can land in the
+// outer module registry while the phone's voice-audio-backend.ts holds the
+// isolated registry's RCTDeviceEventEmitter. Frames would then go to an emitter
+// nobody listens on, and the microphone would silently produce nothing.
 export function createNativeVoiceMock(): {
   module: unknown;
   record: VoiceRecord;
@@ -171,7 +159,6 @@ export function createNativeVoiceMock(): {
     captureStopped: 0,
     playbackStarted: 0,
     playbackFinished: 0,
-    playbackStopped: 0,
     framesPlayed: [],
   };
   let timer: ReturnType<typeof setInterval> | null = null;
@@ -222,9 +209,7 @@ export function createNativeVoiceMock(): {
     async finishPlayback(): Promise<void> {
       record.playbackFinished++;
     },
-    async stopPlayback(): Promise<void> {
-      record.playbackStopped++;
-    },
+    async stopPlayback(): Promise<void> {},
     addListener(): void {
       // NativeEventEmitter contract
     },

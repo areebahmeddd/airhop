@@ -1,23 +1,21 @@
 // AirhopAppModule: process-level operations that belong to no radio.
 //
-// Each is here because only this process can do it. Restart, since layout
-// direction moves only on a fresh process and a warm start recreates
-// the Activity under a surviving JS context. Recent log, since Android lets a
-// process read its own logcat lines and nobody else's. APK copy, since sharing
-// the app to a phone without it means handing over the install file itself.
-// Ring alert, since a notification sounds once and from Android 15 repeated
-// ones from the same app get quieter, while the foreground service already
-// holds the process up for a ringtone and vibration loop the way the telecom
-// stack rings a call. And what the app shows outside itself: the mesh snapshot
-// on the background notice and the home screen widget, and the notice's
-// settings page. The service's start and stop stay with the radios in
-// AirhopBLEModule.
+// - Restart: layout direction moves only on a fresh process, and a warm start
+//   recreates the Activity under a surviving JS context.
+// - Recent log: Android lets a process read its own logcat lines and nobody
+//   else's.
+// - APK copy: sharing the app to a phone without it means handing over the
+//   install file itself.
+// - Ring alert: a notification sounds once, and from Android 15 repeated ones
+//   from the same app get quieter, so this loops a ringtone and vibration.
+// - What the app shows outside itself: the mesh snapshot on the background
+//   notice and the home screen widget, and the notice's settings page. The
+//   service's start and stop stay with the radios in AirhopBLEModule.
 //
 // Policy stays in TypeScript: this file decides nothing about when to ring or
-// for how long, only honors ringer mode and Do Not Disturb, and stops when
-// JS says so or the duration runs out. It counts no peers either, only passes
-// on what JS counted. Mirrors AirhopAppModule.swift, which runs the log and the
-// mesh snapshot and rejects the rest.
+// for how long, only honors ringer mode and Do Not Disturb, and stops when JS
+// says so or the duration runs out. Nor does it count peers.
+// AirhopAppModule.swift implements the subset iOS can run and rejects the rest.
 package org.onemindlabs.airhop.app
 
 import android.app.NotificationManager
@@ -72,8 +70,8 @@ private val LOG_TAGS =
         "AndroidRuntime",
     )
 
-// Lines, not time. A busy mesh writes a lot and a quiet one very little, and a
-// cap by count bounds the bundle either way.
+// Lines, not time: a cap by count bounds the bundle whether the mesh is busy or
+// quiet.
 private const val LOG_MAX_LINES = 3000
 
 // Cache subdirectory the OS may reclaim, same as the update download.
@@ -338,9 +336,8 @@ class AirhopAppModule(private val reactContext: ReactApplicationContext) :
 
     // The process's recent logcat, filtered to LOG_TAGS, oldest first.
     //
-    // `-d` dumps and exits rather than following, and `-t` bounds it. The
-    // `*:S` at the end silences every tag not listed, which is what makes the
-    // allowlist an allowlist rather than a highlight.
+    // `-d` dumps and exits rather than following, and `-t` bounds it. The `*:S`
+    // at the end silences every tag not listed.
     @ReactMethod
     fun recentLog(promise: Promise) {
         Thread {

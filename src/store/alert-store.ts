@@ -35,10 +35,8 @@ export const useAlertStore = create<AlertState>((set) => ({
       visible: true,
       title,
       message,
-      // Translated here rather than held as a module constant, because `show`
-      // runs at the moment the alert is raised and `t` resolves the language
-      // then. A default button built once at import would freeze in whichever
-      // language the app started in.
+      // Translated as the alert is raised. A default button built once at
+      // import would freeze in whichever language the app started in.
       buttons:
         buttons && buttons.length > 0 ? buttons : [{ text: t("common.ok") }],
     });

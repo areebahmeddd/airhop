@@ -1,8 +1,8 @@
-// The red LIVE pill, one object wherever something is live: the bubble in the
-// thread, the studio sending a stream and the full-screen viewer watching it,
-// and live voice, heard or sent. `ended` is the same pill once nothing more
-// goes out (a burst past its ceiling): no dot and no red, since the red says
-// "on air".
+// The red LIVE pill, shared by everything that is live: the bubble in the
+// thread, the studio sending a stream, the full-screen viewer watching it, and
+// live voice, heard or sent. `ended` is the same pill once nothing more goes
+// out (a burst past its ceiling): no dot and no red, since the red says "on
+// air".
 
 import { useT } from "@i18n";
 import UpperText from "@ui/components/upper-text";

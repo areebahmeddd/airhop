@@ -353,9 +353,8 @@ describe("two sends at once", () => {
 });
 
 // Receiving is where a token can be credited twice, or credited when it was
-// never anybody else's. Only the offline paths are exercised here, which is
-// deliberate: they are the ones that decide whether the money is real before
-// any mint is asked, and they are what runs when there is no signal.
+// never anybody else's. Only the offline paths are exercised here: they decide
+// whether the money is real before any mint is asked.
 describe("receiving a token", () => {
   it("refuses an unreadable token without touching the balance", async () => {
     const before = spendable();

@@ -70,9 +70,9 @@ const RETIRED_GRACE_MS = MAX_BUNDLE_AGE_FOR_SEALING_MS + 25 * 60 * 60 * 1000;
 const HEADER_BYTES = 12;
 const RECORD_BYTES = 52;
 
-// Time since a key was spent. One further ahead than the bundle skew allowance
-// is no live window but a clock stepped back, and counts as infinitely old so a
-// spent key cannot outlive the step; a smaller gap counts as none. Unused keys
+// Time since a key was spent. A stamp further ahead than the bundle skew
+// allowance means the clock stepped back; it counts as infinitely old, so a
+// spent key cannot outlive the step. A smaller gap counts as none. Unused keys
 // are restamped instead (see prune).
 function elapsed(stamp: number, now: number): number {
   const delta = now - stamp;

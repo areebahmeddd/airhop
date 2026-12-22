@@ -42,7 +42,7 @@ Wire decoders are fuzzed, and where bitchat publishes or implies a byte layout a
 - Replay and Sybil floods
 - Panic wipe
 - Crash recovery
-- A seeded soak of hundreds of random events across eight phones
+- A seeded soak of hundreds of random events across 8 phones
 
 Each simulated phone is a fully isolated copy of the app driven through a modeled OS and radio. A conformance suite runs a bitchat actor beside Airhop phones, with messages crossing in both directions.
 

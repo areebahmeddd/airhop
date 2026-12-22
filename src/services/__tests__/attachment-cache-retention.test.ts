@@ -1,8 +1,6 @@
-// What the attachment cache's retention sweep deletes, and the cache clears
-// beside it; when the sweep runs is media-retention.test.ts. Without the sweep
-// only the panic wipe deletes media, and a photo outlives the conversation it
-// belonged to by months. These pin what gets deleted, and more importantly what
-// does not.
+// What the attachment cache's retention sweep deletes and what it must keep,
+// and the cache clears beside it; when the sweep runs is
+// media-retention.test.ts.
 
 interface FakeFile {
   name: string;
@@ -13,10 +11,8 @@ interface FakeFile {
   delete: () => void;
 }
 
-// The state the mocked filesystem reads. Declared on globalThis because
-// jest.mock factories are hoisted above every module-scope binding in this
-// file, so a plain `const` would still be in its temporal dead zone when the
-// factory runs.
+// The state the mocked filesystem reads. On globalThis because jest.mock
+// factories are hoisted above module-scope bindings.
 declare global {
   var __disk: FakeFile[];
   var __dirExists: boolean;
@@ -237,8 +233,7 @@ describe("sweepExpiredAttachments", () => {
   });
 
   // The sweep runs at launch and every delete is a synchronous native call, so
-  // it is bounded. The bound is not a silent truncation: it runs again next
-  // launch, and nothing older is being created behind it.
+  // it is bounded, and the rest goes on the next one.
   it("bounds how much it deletes in one pass, and finishes on the next", () => {
     for (let i = 0; i < 250; i++) {
       put({ name: `airhop_${String(i)}.jpg`, ageMs: 30 * DAY, size: 10 });

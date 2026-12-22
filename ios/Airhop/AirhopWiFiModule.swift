@@ -11,8 +11,8 @@
 //   AirhopWiFi.linkDisconnected    { linkID }
 //   AirhopWiFi.availabilityChanged { available }
 //
-// Still not a cross-platform path: Apple demands a paired data path and refuses
-// an open one, and Android cannot complete Apple's pairing.
+// Not a cross-platform path: Apple demands a paired data path and refuses an
+// open one, and Android cannot complete Apple's pairing.
 //
 // Two of Apple's rules shape the whole file:
 //
@@ -213,9 +213,8 @@ private actor WiFiAwareTransport {
   private func runBrowser(_ service: WASubscribableService) async {
     do {
       // `.continue` forever: this is the mesh's standing discovery, not a
-      // one-shot picker. `.allPairedDevices` is taken to be live, so a
-      // device paired mid-browse turns up without a restart; a second
-      // pairing that needs a relaunch would point here.
+      // one-shot picker. `.allPairedDevices` is taken to be live, so a device
+      // paired mid-browse turns up without a restart.
       _ = try await NetworkBrowser(
         for: .wifiAware(.connecting(to: .allPairedDevices, from: service))
       )
@@ -478,8 +477,8 @@ private actor WiFiAwareTransport {
     links[linkID]?.handle.task?.cancel()
   }
 
-  /// Forget a link and tell TypeScript. Idempotent: `serve`'s defer runs once
-  /// per link and nothing else calls it.
+  /// Forget a link and tell TypeScript. A no-op for one `stop` has already
+  /// cleared and reported.
   private func retire(_ linkID: String) {
     guard let link = links.removeValue(forKey: linkID) else { return }
     if let deviceID = link.deviceID {

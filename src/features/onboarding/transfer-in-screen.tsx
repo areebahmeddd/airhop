@@ -216,7 +216,6 @@ export default function TransferInScreen({
         );
       case "awaiting":
         // Names the old phone's button, so the two screens agree.
-
         return busyPanel(
           T("onboarding.transfer.waiting_old", {
             action: T("settings.transfer.confirm_cta"),

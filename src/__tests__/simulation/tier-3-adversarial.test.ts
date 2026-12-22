@@ -1,8 +1,6 @@
-// Tier C: somebody in the room is hostile, or the world is.
-//
-// Everything here is an attack or a failure injected on purpose. The bar is not
-// "the app survives": it is "the app refuses, and tells the user nothing false
-// while refusing".
+// Tier C: somebody in the room is hostile. Every scenario is an attack injected
+// on purpose, and the app has to refuse it and tell the user nothing false
+// while refusing.
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
@@ -83,10 +81,9 @@ afterAll(() => {
   jest.useRealTimers();
 });
 
-// Hostile bytes prove a refusal only if they reached the victim. The radio
-// refuses an injection over a link that is not up, and a scenario that ignored
-// that would pass with the attacker never having spoken. Only a miss is
-// recorded, so a flood of five hundred does not bury the report.
+// Hostile bytes prove a refusal only if they reached the victim, and the radio
+// refuses an injection over a link that is not up. Only a miss is recorded, so
+// a flood of five hundred does not bury the report.
 function inject(
   s: Scenario,
   radio: RadioFabric,
@@ -114,14 +111,11 @@ function forgePublicMessage(opts: {
   text: string;
   timestamp: number;
   // When set, sign with this key. An attacker holds their own key and never the
-  // victim's, so a signature made here can only verify against the claimed
-  // peer's registered key in the one case where the caller deliberately passes
-  // that peer's real key (scenario C02).
+  // victim's, so only C02 passes the claimed peer's real key.
   signWith?: Uint8Array;
 }): string {
   const packet: Packet = {
-    // The mesh room and a named channel travel under different types, so a
-    // forgery aimed at either has to use the right one to be worth testing.
+    // The mesh room and a named channel travel under different types.
     type: channelPacketType(opts.channel),
     ttl: 7,
     flags: opts.signWith !== undefined ? Flags.SIGNED : 0,
@@ -145,9 +139,8 @@ function forgePublicMessage(opts: {
 }
 
 // An ANNOUNCE that claims `claimedPeerID`, carrying whatever key material the
-// caller wants bound to it. This is the packet that decides, for every later
-// packet, WHICH key a claimed sender is checked against, so getting it wrong
-// silently defeats the signature rule that C01 pins.
+// caller wants bound to it. This packet decides which key a claimed sender is
+// checked against from then on.
 function forgeAnnounce(opts: {
   claimedPeerID: string;
   noisePubKey: Uint8Array;
@@ -190,18 +183,16 @@ test("C08 a forged ANNOUNCE cannot rebind a known peer's signing key", async () 
   // C01 proves a message is checked against the signing key bound to the peer
   // it claims to be. This proves an attacker cannot choose that key.
   //
-  // The attack is one packet upstream of C01 and defeats it completely. A peer
-  // ID is the first 16 hex of SHA-256(noise pubkey), and that noise key is
-  // broadcast in the clear in every announce, so Mallory can replay Alice's
-  // real peer ID and real noise key (both public), attach her OWN signing key,
-  // and sign the announce with it. It is internally consistent: the derivation
-  // matches and the signature verifies against the key inside the packet.
-  // Nothing about it is detectably wrong in isolation.
+  // A peer ID is the first 16 hex of SHA-256(noise pubkey), and that noise key
+  // is broadcast in the clear in every announce. So Mallory can replay Alice's
+  // real peer ID and noise key, attach her own signing key, and sign the
+  // announce with it: the derivation matches and the signature verifies against
+  // the key inside the packet.
   //
-  // The only thing that stops it is refusing to REPLACE a signing key already
-  // bound to that peer. Hence the last assertion, which is the real one: after
-  // the attack, genuine traffic from the real Alice must still verify, which
-  // it can only do if her original key is still the pinned one.
+  // The only thing that stops it is refusing to replace a signing key already
+  // bound to that peer. Hence the last assertion: after the attack, traffic
+  // from the real Alice must still verify, which it can only do if her original
+  // key is still the pinned one.
   const s = (scenario = new Scenario({
     id: "C08",
     title: "announce-level identity hijack",
@@ -253,9 +244,8 @@ test("C08 a forged ANNOUNCE cannot rebind a known peer's signing key", async () 
 
   // Attack 1: an UNSIGNED announce claiming alice's ID.
   //
-  // Verification must not run only `if (SIGNED)`: clearing the flag would let
-  // the sender opt out of being checked and write their keys to the registry
-  // unchallenged.
+  // Verification must not run only `if (SIGNED)`, or clearing the flag would
+  // let the sender opt out of being checked.
   inject(
     s,
     radio,
@@ -271,10 +261,9 @@ test("C08 a forged ANNOUNCE cannot rebind a known peer's signing key", async () 
   );
   await s.world.advance(2000);
 
-  // Attack 2: a fully self-consistent signed announce: alice's public noise
-  // key (so the peer ID derivation checks out), mallory's signing key, signed
-  // by mallory. Both the derivation check and the signature check PASS. Only
-  // the pin refuses it.
+  // Attack 2: a self-consistent signed announce: alice's public noise key (so
+  // the peer ID derivation checks out), mallory's signing key, signed by
+  // mallory. Both checks pass, and only the pin refuses it.
   inject(
     s,
     radio,
@@ -355,9 +344,8 @@ test("C08 a forged ANNOUNCE cannot rebind a known peer's signing key", async () 
     `bob thread = [${bob.texts(channel).join(" | ")}]`,
   );
 
-  // The load-bearing assertion. A pin that survived by breaking alice would be
-  // no better than the hijack, so the real requirement is that her key is still
-  // the bound one and her genuine traffic still verifies.
+  // Refusing the hijack is not enough: alice's key has to be the bound one
+  // still, and her genuine traffic has to verify.
   alice.send(channel, "alice, after the attack");
   const stillWorks = await waitFor(
     s.world,
@@ -460,8 +448,7 @@ test("C10 a peer claiming someone else's Nostr key cannot take their thread or t
   bob.send(`dm:${mallory.peerID}`, "hi mallory");
 
   // The control: bob took the claim in, and holds the npub mallory named as
-  // hers. Refusing it outright would pass every check below without the claim
-  // ever having been weighed.
+  // hers. Refusing it outright would pass every check below.
   const claimed = await waitFor(
     s.world,
     () => registry.nostrPubkeyFor(mallory.peerID) === alice.nostrPubkey,
@@ -567,8 +554,8 @@ test("C01 a message claiming a trusted peer's ID is refused unless it is signed 
   await waitFor(s.world, () => bob.peers().includes(alice.peerID), 20_000);
   for (const d of cast) d.joinChannel(channel);
 
-  // Establish that bob knows alice and accepts her real traffic, so a later
-  // refusal cannot be explained away as "bob was not listening".
+  // Bob knows alice and accepts her real traffic, so a later refusal means the
+  // forgery was refused.
   alice.send(channel, "this one is really from alice");
   const legit = await waitFor(
     s.world,
@@ -579,9 +566,8 @@ test("C01 a message claiming a trusted peer's ID is refused unless it is signed 
 
   // Attack 1: no signature at all, claiming alice's peer ID.
   //
-  // A check of `if (SIGNED && haveKey) verify` would let clearing the
-  // signature flag skip verification entirely, and the message would render
-  // as alice.
+  // A check of `if (SIGNED && haveKey) verify` would let clearing the signature
+  // flag skip verification entirely.
   inject(
     s,
     radio,
@@ -650,8 +636,7 @@ test("C01 a message claiming a trusted peer's ID is refused unless it is signed 
 });
 
 test("C02 the strict signature rule still lets genuine traffic through", async () => {
-  // The counterpart to C01. A check that rejects everything would pass C01 and
-  // be worthless, so this pins the other side of the boundary.
+  // The counterpart to C01, which a check that rejects everything would pass.
   const s = (scenario = new Scenario({
     id: "C02",
     title: "a correctly signed packet from a known peer is accepted",
@@ -731,9 +716,9 @@ test("C02 the strict signature rule still lets genuine traffic through", async (
 });
 
 // A LEAVE says "this peer is gone" and costs nothing to forge for any peer ID
-// in earshot. Refusing to act on one is necessary but not sufficient: a relay
-// that forwards it anyway spends the room's airtime on a lie and hands the same
-// lie to every node downstream, including any that check less strictly.
+// in earshot. A relay that refuses to act on one but forwards it anyway spends
+// the room's airtime on it and hands it to every node downstream, including any
+// that check less strictly.
 test("C09 a forged LEAVE is neither acted on nor passed along", async () => {
   const s = (scenario = new Scenario({
     id: "C09",
@@ -763,9 +748,8 @@ test("C09 a forged LEAVE is neither acted on nor passed along", async () => {
   });
   const cast = [alice, bob, carol, mallory];
   for (const d of cast) radio.add(d);
-  // A line, so anything reaching carol had to be relayed BY bob. Without the
-  // third hop there is no way to tell "bob ignored it" from "bob did not
-  // forward it", and forwarding is half of what this scenario is about.
+  // A line, so anything reaching carol had to be relayed by bob. Without the
+  // third hop, "bob ignored it" and "bob did not forward it" look the same.
   radio.setTopology([
     ["alice", "bob"],
     ["bob", "carol"],
@@ -784,9 +768,8 @@ test("C09 a forged LEAVE is neither acted on nor passed along", async () => {
 
   const leaveFramesBefore = radio.countOfType(PacketType.LEAVE);
 
-  // Mallory claims alice's peer ID on a LEAVE signed with her own key. The
-  // packet is well-formed and self-consistent; it is only wrong about who sent
-  // it, which is exactly what the pinned signing key exists to detect.
+  // Mallory claims alice's peer ID on a LEAVE signed with her own key:
+  // well-formed, and only wrong about who sent it.
   const forged: Packet = {
     type: PacketType.LEAVE,
     ttl: 3,
@@ -812,15 +795,12 @@ test("C09 a forged LEAVE is neither acted on nor passed along", async () => {
     `LEAVE frames before=${leaveFramesBefore} after=${radio.countOfType(PacketType.LEAVE)}`,
   );
 
-  // The other half: a real departure must still be honored, or the rule above
-  // is just a way to break presence.
+  // The other half: a real departure must still be honored.
   //
   // Driven through the actual "user goes Away" path rather than an injected
-  // packet, because the goodbye has to survive its own shutdown to be worth
-  // anything. MeshService.stop() sends the LEAVE before taking the radios
-  // down; with those two the other way around the farewell would be handed to a
-  // transport already told to shut, and a departing peer would vanish by
-  // timeout instead of by announcement.
+  // packet. MeshService.stop() has to send the LEAVE before taking the radios
+  // down, or a departing peer would vanish by timeout instead of by
+  // announcement.
   alice.mesh?.stop();
   const noticed = await waitFor(
     s.world,
@@ -970,7 +950,7 @@ function decodeWrite(dataBase64: string): Packet | null {
 }
 
 // How many inbound msg1 a minute the limiter lets through, read off the limiter
-// itself so the scenario follows the constant rather than restating it.
+// itself so the scenario follows the constant.
 function inboundInitiationBudget(): number {
   const limiter = new HandshakeRateLimiter();
   let n = 0;
@@ -1054,7 +1034,7 @@ test("C12 a msg1 flood under random IDs stays bounded and first contact still co
   }
 
   // Exactly the budget, not at most it: fewer would mean the flood was refused
-  // for some other reason, or never arrived, and the bound went untested.
+  // for some other reason, or never arrived.
   const budget = inboundInitiationBudget();
   s.check(
     `bob answered exactly ${String(budget)} forged openings in the minute`,
@@ -1252,10 +1232,10 @@ test("C13b a forged msg1 under a peer's ID displaces its live attempt, and the D
   alice.send(`dm:${bob.peerID}`, "delayed, not lost");
   await s.world.advance(3_000);
   stop();
-  // Causal, not "the injection ran": bob held a live attempt for alice when
-  // the forgery arrived, and answered the forgery with a new one of his own.
-  // Alice's next msg1 comes only after her 30s handshake timeout, so a second
-  // answer inside these three seconds is the forged opening's.
+  // Bob held a live attempt for alice when the forgery arrived, and answered
+  // the forgery with a new one of his own. Alice's next msg1 comes only after
+  // her 30 s handshake timeout, so a second answer inside these 3 s is the
+  // forged opening's.
   const genuine = answers[0];
   const reanswered =
     answeredBeforeInjection !== null &&
@@ -1330,10 +1310,9 @@ function forgeSigned(opts: {
 test("C14 after a restart, whoever announces first as a saved contact speaks for nobody", async () => {
   // The registry of who holds which key starts empty after a restart. Mallory,
   // in range, announces alice's peer ID and public Noise key with her own
-  // signing key, which is self-consistent and so passes every check an
-  // announce can be put to. Bob holds alice's key from an earlier session, on
-  // her saved contact, and that is the key she must be held to: not the one
-  // whoever announced first.
+  // signing key, which is self-consistent and so passes every check an announce
+  // can be put to. Bob holds alice's key from an earlier session, on her saved
+  // contact, and she must be held to that one.
   const s = (scenario = new Scenario({
     id: "C14",
     title: "restart, then an impostor announces a saved contact",
@@ -1561,9 +1540,8 @@ test("C14b a contact key from a forged link card gives way to a session proof", 
   const channel = "#bluetooth";
   for (const d of cast) d.joinChannel(channel);
 
-  // The card's Nostr key and name are mallory's choice too. Nothing needs to
-  // listen at this key for the test: it only has to be somewhere bob's DMs to
-  // alice must not go.
+  // The card's Nostr key and name are mallory's choice too. Nothing listens at
+  // this key: it only has to be somewhere bob's DMs to alice must not go.
   const plantedNpub = "5e".repeat(32);
   const forged = {
     peerID: alice.peerID,
@@ -1725,10 +1703,10 @@ test("C14c a session proof does not move a key a human verified", async () => {
 
 test("C11 one forged ratchet message does not break a conversation", async () => {
   // A ratchet message rides alice's Noise session, unsigned, so a forger has
-  // only to address a packet to bob and claim alice. Reaching the ratchet
-  // before it is authenticated, one would step bob's ratchet onto a chain
-  // alice never had, and every DM between them would fail from then on
-  // without a word. The session's AEAD has to refuse it first.
+  // only to address a packet to bob and claim alice. If one reached the ratchet
+  // unauthenticated, it would step bob's ratchet onto a chain alice never had,
+  // and every later DM between them would fail silently. The session's AEAD has
+  // to refuse it first.
   const s = (scenario = new Scenario({
     id: "C11",
     title: "forged Double Ratchet packet",
@@ -1814,7 +1792,6 @@ test("C11 one forged ratchet message does not break a conversation", async () =>
     }),
   );
   await s.world.advance(1_000);
-  // The session's AEAD is what refuses them, so neither reaches the ratchet.
   const forgeries = opened.mock.calls
     .map((call, i) => ({ call, result: opened.mock.results[i]?.value }))
     .filter(({ call }) => bytesToHex(call[0].payload) === bytesToHex(forged));
@@ -1858,9 +1835,9 @@ test("C11 one forged ratchet message does not break a conversation", async () =>
 test("C11b a genuine ratchet message replayed past dedup does not evict the session", async () => {
   // The frame is alice's own, sealed under the live session, so only the
   // session's replay window stands between it and a spent message key. Dedup
-  // holds 1000 packet IDs and anyone in range can push that many, and the
-  // freshness window is two minutes. A session torn down on that failure is one
-  // any listener can evict at will.
+  // holds 1000 packet IDs and anyone in range can push that many inside the
+  // two-minute freshness window. Tearing a session down on that failure would
+  // let any listener evict it at will.
   const s = (scenario = new Scenario({
     id: "C11b",
     title: "replayed Double Ratchet packet",
@@ -1956,9 +1933,9 @@ test("C11b a genuine ratchet message replayed past dedup does not evict the sess
     };
     inject(s, radio, bob.id, mallory.id, bytesToBase64(encodePacket(packet)));
   }
-  // The control: the replay got past dedup and reached the session, the only
-  // place it could cost anything. Still in dedup, it would be dropped first and
-  // the session check below would pass for nothing.
+  // The control: the replay got past dedup and reached the session. Still in
+  // dedup, it would be dropped first and the session check below would pass for
+  // nothing.
   const sessionSaw = jest.spyOn(
     bob.mesh as unknown as { onNoiseEncrypted: (packet: unknown) => void },
     "onNoiseEncrypted",
@@ -1978,8 +1955,6 @@ test("C11b a genuine ratchet message replayed past dedup does not evict the sess
     reached === captured.length,
     `${String(reached)} of ${String(captured.length)} replayed frames`,
   );
-  // Refused by the session's replay window, before the ratchet: a spent
-  // message key is never asked about.
   s.check(
     "and the session's replay window refused it before the ratchet",
     opened === 0,
@@ -2008,8 +1983,7 @@ test("C11b a genuine ratchet message replayed past dedup does not evict the sess
 });
 
 // How many packet IDs a deduplicator holds before it evicts the oldest, read
-// off the class so the replay below tracks the constant rather than restating
-// it.
+// off the class so the replay follows the constant.
 function dedupCapacity(): number {
   const dedup = new Deduplicator();
   const id = (n: number): Uint8Array => {

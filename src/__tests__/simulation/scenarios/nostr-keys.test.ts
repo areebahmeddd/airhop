@@ -1,32 +1,12 @@
 // One person, one thread, whichever way they first reached you.
 //
-//   NK01  A card scanned one way, a chat over Nostr, then a meeting over
-//         Bluetooth: the npub's own DMs name the peer and the peer's proven
-//         session names the npub, so the threads fold, the reply's tick moves
-//         and the mail queued for the npub goes over the mesh.
-//   NK02  The same two halves the other way around: the session's key first,
-//         the Nostr DM naming the peer after, which moves a stranger's earlier
-//         claim on that npub, and keeps the key past the launch.
-//   NK03  The key a session handed over outlives a relaunch for a peer whose
-//         DM went unanswered, without making them a contact.
-//   NK04  Internet DMs between Airhop phones go sealed to one-time keys the
-//         session handed over, and a phone that lost its keys is handed fresh
-//         ones and the DM goes again.
-//   NK05  A sealed DM from an npub nobody maps proves its sender, and a phone
-//         holding none of the peer's keys sends under the long-term key and
-//         is handed a batch.
-//   NK06  A plain NIP-17 DM from a Nostr client outside bitchat is filed as
-//         text under its npub with no receipt, a "verify:" probe is not, and
-//         the reply goes back as that client reads it, once: plain NIP-17,
-//         settled when a relay takes it, and a long one sent offline goes
-//         once relays return. A bitchat1: envelope from the same npub turns
-//         the replies back to bitchat's form.
-//   NK07  A DM down a direct link that silently stalls reaches its peer over
-//         Nostr seconds later, and shows once.
-//   NK08  A DM to a peer in range whose handshake never answers waits out
-//         the handshake, then goes over Nostr, and shows once.
-//   NK09  A bitchat favorite notice over Nostr is neither shown nor
-//         acknowledged, while a message beside it gets its receipt.
+// An npub and a peer are joined only once each names the other: the npub's own
+// DM names the peer, and the peer's proven session names the npub. Then the
+// threads fold into one, in whichever order the two halves came.
+//
+// The rest is what keeps internet DMs working after that: the key outliving a
+// relaunch, the one-time keys DMs are sealed to, plain NIP-17 for clients that
+// read nothing else, and failover from a radio link that stalls.
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (

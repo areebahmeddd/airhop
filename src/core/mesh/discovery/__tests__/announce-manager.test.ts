@@ -44,14 +44,9 @@ function makeIdentity(): Identity {
 const BITCHAT_LOCAL_SUPPORTED = 0x29;
 
 // Walk the announce payload and return the value of one TLV, or null if that
-// type is absent.
-//
-// Asking the structure rather than searching the hex dump. `makeIdentity`
-// generates fresh random keys on every run, so a payload carries 64 bytes of
-// noise that any short hex needle will eventually appear inside. A "0501" found
-// two thirds of the way through a public key says nothing about whether a
-// capabilities TLV was written, and a test that reads it that way fails roughly
-// once in every few hundred CI runs for no reason.
+// type is absent. Searching the hex dump instead would fail now and then: the
+// keys are random on every run, and a short needle sometimes appears inside
+// one.
 function readTlv(payload: Uint8Array, wantType: number): Uint8Array | null {
   let off = 0;
   while (off + 2 <= payload.length) {
@@ -152,8 +147,7 @@ describe("ANNOUNCE capabilities TLV", () => {
   it("gateway-on announce carries the exact bytes 05 01 04", () => {
     const id = makeIdentity();
     const payload = encodeAnnouncePayload(id, "alice", Capability.gateway);
-    // Type 0x05, length 1, value 0x04, read as a TLV rather than matched as
-    // text, so a chance collision inside a key cannot answer for it.
+    // Type 0x05, length 1, value 0x04.
     expect(readTlv(payload, TLV_CAPABILITIES)).toEqual(
       new Uint8Array([Capability.gateway]),
     );
@@ -346,8 +340,8 @@ describe("relay TLVs (0xB0, 0xB1)", () => {
   });
 
   it("the relay tail does not disturb the keys ahead of it", () => {
-    // The half that actually matters. A relay is only useful if we still learn
-    // its Noise and signing keys, which is what lets it join the mesh at all.
+    // A relay is only useful if we still learn its Noise and signing keys,
+    // which is what lets it join the mesh at all.
     const id = makeIdentity();
     const base = encodeAnnouncePayload(id, "AirhopRelay-4213");
     const info = decodeAnnouncePayload(
@@ -376,9 +370,9 @@ describe("relay TLVs (0xB0, 0xB1)", () => {
 
   it("a signed relay announce passes validation with the flag intact", () => {
     // The flag rides inside signed bytes, so it reaches us only if the whole
-    // announce verifies. It is also why the flag proves nothing: the node
-    // signing the claim is the node making it, which is the entire reason this
-    // decides presentation and never capability.
+    // announce verifies. It still proves nothing, since the node signing the
+    // claim is the node making it, so it decides presentation and never
+    // capability.
     const id = makeIdentity();
     const mgr = new AnnounceManager();
     const pkt = mgr.buildPacket(id, "AirhopRelay-4213");
@@ -395,8 +389,8 @@ describe("relay TLVs (0xB0, 0xB1)", () => {
     const pkt = mgr.buildPacket(id, "AirhopRelay-4213");
     pkt.payload = withRelayTail(pkt.payload, 0x01);
     pkt.signature = signPacket(pkt, id.signingPrivKey);
-    // Flip the flag in flight. Nothing special protects this byte; it is covered
-    // by the same signature as the keys, so the packet is simply dropped.
+    // Flip the flag in flight. The signature that covers the keys covers this
+    // byte too, so the packet is dropped.
     pkt.payload[pkt.payload.length - 1] = 0x00;
     expect(mgr.validateAndParse(pkt)).toBeNull();
   });

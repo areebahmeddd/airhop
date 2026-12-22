@@ -1,16 +1,12 @@
 // How to tear down live Tor state, held where the panic wipe can reach it.
 //
-// Same shape, and the same reason, as nutzap-watcher-handle. tor-routing owns
-// the native status subscription and the module-level "is Tor routing" flag, but
-// it reaches the mesh service at import time, and panic-wipe.ts has to stay
+// tor-routing owns the native status subscription and the relay route, but it
+// reaches the mesh service at import time, and panic-wipe.ts has to stay
 // loadable without a native host. A module with no imports of its own sits
-// between them and belongs to neither.
+// between them, like nutzap-watcher-handle.
 //
-// Without this a wipe leaves the native TorStatusChanged listener, whose
-// callback keeps writing into the store the wipe has just reset, and the module
-// flag true while the store says false. Neither is dangerous on its own (Arti
-// is stopped by then, so no event is coming), but a wipe that leaves live
-// listeners and disagreeing copies of a privacy flag has not finished.
+// Without this a wipe leaves the native status listener writing into the store
+// the wipe has just reset, and the relay route on a Tor proxy that has stopped.
 
 type TeardownFn = () => void;
 
@@ -21,8 +17,8 @@ export function setTorTeardown(next: TeardownFn | null): void {
   teardown = next;
 }
 
-// Drop the status subscription and reset the routing flag. Safe to call when
-// nothing is installed.
+// Drop the status subscription and reset the route and the Tor claim. Safe to
+// call when nothing is installed.
 export function teardownTorState(): void {
   try {
     teardown?.();

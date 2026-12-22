@@ -38,7 +38,7 @@ interface Props {
   // cache, so without this a photo or a document dies with the cache.
   onSave: () => void;
   // Enter selection mode with this message picked, for forwarding several at
-  // once. Same place WhatsApp and Signal put it: the long-press menu.
+  // once.
   onSelect: () => void;
   // Offered only in a public room, where a stranger's message is the one place
   // to act on them.
@@ -81,11 +81,9 @@ export default function MessageActionSheet({
     message.isMine && !message.isSystem && message.status !== undefined;
 
   // A row Airhop wrote is not forwarded (see forwardMessage), so it is not
-  // offered. A place is, and explains why not when tapped: someone looking for
-  // how to pass a location on is told, rather than finding nothing.
-  // A live stream has nothing to forward until it ends as a recording.
-  // A Blossom file's marker carries the key to it, so it is neither copied nor
-  // passed on.
+  // offered. A place is offered, and explains why not when tapped. A live
+  // stream has nothing to forward until it ends as a recording. A Blossom
+  // file's marker carries the key to it, so it is neither copied nor passed on.
   const carriesMediaKey = hasRemoteMediaMarkerPrefix(message.text);
   const canForward =
     (message.systemKey === undefined || message.locationPin !== undefined) &&
@@ -171,7 +169,7 @@ export default function MessageActionSheet({
 
   return (
     <BottomSheet visible onClose={onClose} sheetStyle={styles.sheet}>
-      {/* The palette first, as every messenger puts it: one tap from the hold. */}
+      {/* The palette first: one tap from the hold. */}
       {onReact && (
         <View style={styles.reactionGroup}>
           {QUICK_REACTION_PALETTE.map((emoji) => {
