@@ -10,11 +10,7 @@
 # every lookup misses, and the first attempt to switch Tor on throws
 # UnsatisfiedLinkError.
 #
-# Debug builds are not minified, so this fails only in release, and only for the
-# one feature. Named explicitly rather than through the usual blanket
-# `-keepclasseswithmembernames class * { native <methods>; }`, because this is
-# the only JNI in the app and a rule that says which class and why is worth more
-# than one that quietly covers whatever appears later.
+# Debug builds are not minified, so this fails only in release.
 -keep class org.onemindlabs.airhop.tor.ArtiNative {
     native <methods>;
 }

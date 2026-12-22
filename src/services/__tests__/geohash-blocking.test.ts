@@ -194,9 +194,8 @@ describe("a blocked person in a location channel", () => {
     h.emitChannelEvent(channelEvent(noisy, "hello"));
     expect(h.service.participantsFor(CHANNEL)).toHaveLength(1);
 
-    // Blocking is an action taken about somebody already in the room. Their
-    // participant row lives for minutes, and waiting it out would mean the
-    // block visibly does nothing for the first several minutes.
+    // Their participant row lives for minutes, and waiting it out would mean
+    // the block visibly does nothing until then.
     block(noisy);
     expect(h.service.participantsFor(CHANNEL)).toEqual([]);
   });

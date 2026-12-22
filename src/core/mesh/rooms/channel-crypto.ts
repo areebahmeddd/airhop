@@ -2,14 +2,14 @@
 //
 // Every custom (user-created) channel is private: it has a random 32-byte key,
 // created with the channel and carried to invitees inside the invite link. The
-// key is the channel's real identity and its read/write credential, whoever
+// key is the channel's real identity and its read/write credential: whoever
 // holds it is a member.
 //
 // Messages are sealed with XChaCha20-Poly1305 (AEAD, random 24-byte nonce),
-// the same cipher family as the DM transport. There is deliberately NO channel
-// tag on the BLE wire: a receiver trial-decrypts with each key it holds, so a
-// sniffer can't even tell which private channel a blob belongs to, and a
-// non-member's decrypt simply fails (the auth tag won't verify).
+// the same cipher family as the DM transport. The BLE wire deliberately carries
+// no channel tag: a receiver trial-decrypts with each key it holds, so a
+// sniffer cannot tell which private channel a blob belongs to, and a
+// non-member's decrypt fails on the auth tag.
 //
 // The sealed payload also carries the sender's id and nickname. Over BLE the
 // packet is individually signed too, but over Nostr every member's event is

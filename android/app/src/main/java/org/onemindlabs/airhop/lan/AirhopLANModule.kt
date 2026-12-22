@@ -1,17 +1,15 @@
 // The LAN transport: mDNS discovery over ordinary TCP.
 //
-// The only transport that reaches an iPhone from an Android phone over
-// something other than Bluetooth. Wi-Fi Aware cannot, because Apple demands a
-// paired data path Android has no way to complete. This is plain IP, so it does
-// not care which phone anyone owns.
+// The only transport besides Bluetooth that reaches an iPhone from an Android
+// phone. Wi-Fi Aware cannot, because Apple demands a paired data path Android
+// has no way to complete.
 //
-// Framing, the accept loop, the read loop and the link registry are the same
-// shapes AirhopWiFiModule uses, deliberately: both carry the same length-
-// prefixed Airhop packets, so a bug fixed in one is recognizable in the other.
-// What differs is above the socket. Aware connects to whatever it finds; this
-// connects only where it is told to, because mDNS returns everyone and
-// connecting to everyone is a full mesh. That decision lives in TypeScript
-// (services/lan-dial-policy.ts).
+// Framing, the accept loop, the read loop and the link registry deliberately
+// have the same shape as in AirhopWiFiModule, so a bug fixed in one is
+// recognizable in the other. What differs is above the socket. Aware connects
+// to whatever it finds; this connects only where it is told to, because mDNS
+// returns everyone and connecting to everyone is a full mesh. That decision
+// lives in TypeScript (services/lan-dial-policy.ts).
 //
 // The instance name comes from TypeScript and is never the peer ID (see
 // services/lan-controller.ts for why it rotates). A transfer to a new phone
@@ -66,9 +64,9 @@ private const val TAG = "AirhopLANModule"
 // `NSBonjourServices` entry in the iOS Info.plist byte for byte; a mismatch is
 // two apps that cannot see each other.
 //
-// Not Wi-Fi Aware's `_airhop-mesh-v1._tcp`. Two services, named apart so neither
-// reads as a typo of the other: Aware is a radio protocol needing no network,
-// this is mDNS over an ordinary one.
+// Named apart from Wi-Fi Aware's `_airhop-mesh-v1._tcp` so neither reads as a
+// typo of the other: Aware is a radio protocol needing no network, this is mDNS
+// over an ordinary one.
 private const val SERVICE_TYPE = "_airhop-lan-v1._tcp"
 
 // Interface names that can carry local peers: Wi-Fi joined or served, ethernet,
@@ -90,12 +88,12 @@ private const val EVT_MOVE_CLOSED = "AirhopLAN.moveClosed"
 
 // Liveness, the same numbers as the Wi-Fi module: a zero-length heartbeat every
 // 8 s against FrameReader's read deadline, so a peer that walked off the network
-// without a FIN is closed in about thirty seconds. LAN outranks Bluetooth for a
-// peer held on both, so a dead one would take every DM until noticed.
+// without a FIN is closed in about 30 s. LAN outranks Bluetooth for a peer held
+// on both, so a dead one would take every DM until noticed.
 private const val HEARTBEAT_MS = 8_000L
 
-// A write blocked this long means the peer stopped reading. The same thirty
-// seconds the read side allows a frame.
+// A write blocked this long means the peer stopped reading. The same 30 s the
+// read side allows a frame.
 private const val WRITE_STALL_MS = FrameReader.FRAME_DEADLINE_MS
 
 // Inbound caps, counted on open links. Over a cap the socket is closed at once
@@ -253,7 +251,7 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
     // Held so a repeat dial for a peer already linked can resolve without
     // opening a second socket. TypeScript walks its dial plan on a timer, since
     // a link can drop while the peer's mDNS record stays visible, and it does
-    // not track which names are linked: that is this module's knowledge.
+    // not track which names are linked.
     private val linkByName = ConcurrentHashMap<String, String>()
     private val nameByLink = ConcurrentHashMap<String, String>()
 
@@ -272,9 +270,9 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
     // The Wi-Fi and ethernet networks joined now, as the callback reports them.
     private val localNetworks = ConcurrentHashMap.newKeySet<Network>()
 
-    // Multicast is dropped by Wi-Fi power save unless something holds this lock,
-    // which is why the app can find peers while the screen is on and silently
-    // stops the moment it is off. Held for as long as the transport runs.
+    // Wi-Fi power save drops multicast unless something holds this lock, which
+    // would end discovery the moment the screen goes off. Held for as long as
+    // the transport runs.
     private var multicastLock: WifiManager.MulticastLock? = null
 
     // Which set of listeners is current. Bumped by teardown, so one we stopped
@@ -430,7 +428,7 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
     // Not gated on whether Android serves mDNS on a tethering interface (13 and
     // up does). That ships through Play system updates, so the OS version does
     // not answer it, and a host nobody answers reads the same as an empty
-    // network, which this transport already reports honestly.
+    // network.
     private fun hasLocalNetwork(): Boolean =
         try {
             NetworkInterface.getNetworkInterfaces().asSequence().any { iface ->
@@ -474,9 +472,8 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
                     acquire()
                 }
             } catch (e: Exception) {
-                // Not fatal. Discovery still works with the screen on, which is
-                // when most of it happens, so a missing lock is a degradation
-                // rather than a reason to refuse the transport.
+                // Not fatal: discovery still works with the screen on, which is
+                // when most of it happens.
                 Log.w(TAG, "No multicast lock: ${e.message}")
                 null
             }
@@ -665,9 +662,8 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
                         discovered.containsKey(info.serviceName) || discovered.size < MAX_DISCOVERED
                     if (host != null && info.serviceName != instanceName && room) {
                         discovered[info.serviceName] = Resolved(host, info.port)
-                        // The name only. The address stays here, in
-                        // `discovered`, because it is this module's business to
-                        // dial and nobody above needs it.
+                        // The name only: the address is for this module to
+                        // dial, and nobody above needs it.
                         emitEvent(
                             EVT_PEER_DISCOVERED,
                             WritableNativeMap().apply {
@@ -691,8 +687,8 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
             return
         }
         // Idempotent. The caller re-walks its plan on a timer to heal a dropped
-        // link, and asking for one that is already up must cost a resolve, not
-        // a second socket.
+        // link, and asking for one that is already up must not open a second
+        // socket.
         val existing = linkByName[serviceName]
         if (existing != null && links.containsKey(existing)) {
             promise.resolve(null)

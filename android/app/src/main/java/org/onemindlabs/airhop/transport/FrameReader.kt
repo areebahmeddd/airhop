@@ -14,7 +14,7 @@ import java.net.SocketTimeoutException
 // set aside and the next read resumed as a prefix. A frame must also finish
 // within FRAME_DEADLINE_MS of its first byte: a peer that drips one byte just
 // inside every read timeout never trips the per-read check, and would hold a
-// thread for as long as it cared to.
+// thread indefinitely.
 internal class FrameReader(
     private val input: InputStream,
     private val now: () -> Long,
@@ -66,12 +66,12 @@ internal class FrameReader(
     companion object {
         // A heartbeat every 8 s (the modules' HEARTBEAT_MS) against a 10 s read
         // deadline, three misses allowed: a peer that walked off without a FIN is
-        // closed in about thirty seconds.
+        // closed in about 30 s.
         const val READ_TIMEOUT_MS = 10_000
         const val IDLE_LIMIT = 3
 
-        // The same thirty seconds, for a whole frame. A full 64 KiB frame then
-        // needs about 2.1 KiB/s, well under Bluetooth.
+        // The same 30 s, for a whole frame. A full 64 KiB frame then needs
+        // about 2.1 KiB/s, well under Bluetooth.
         const val FRAME_DEADLINE_MS = READ_TIMEOUT_MS.toLong() * IDLE_LIMIT
 
         private val EMPTY = ByteArray(0)

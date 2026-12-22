@@ -68,9 +68,8 @@ afterAll(() => {
   jest.useRealTimers();
 });
 
-// Everything a given phone puts on the air, decoded. The tap is the only
-// honest place to ask "what actually went out": a device's own state cannot
-// tell you what it chose to relay.
+// Everything a given phone puts on the air, decoded. A device's own state
+// cannot say what it chose to relay, so the tap is where to ask.
 function watchAir(
   radio: RadioFabric,
   fromID: string,
@@ -85,9 +84,8 @@ function watchAir(
 }
 
 // A public message genuinely signed by `author`, stamped at whatever time the
-// caller wants. Signing with the author's real key is the point: it removes the
-// signature rule from the question entirely, so anything that refuses the
-// packet refused it for the reason under test.
+// caller wants. Signing with the author's real key takes the signature rule out
+// of the question, so a refusal is for the reason under test.
 function signedPublicMessage(
   author: SimDevice,
   channel: string,
@@ -167,8 +165,7 @@ test("SY01 catching up after a partition does not re-flood the mesh", async () =
   // Sync responses must not carry their original ttl. The requester's flood
   // router would see each one as new, which it is, and forward it to every
   // other neighbor, who would forward it again. One phone rejoining after a
-  // partition would push the entire archive across the mesh, and the symptom
-  // is a room that gets slower the longer it runs.
+  // partition would push the entire archive across the mesh.
   const s = (scenario = new Scenario({
     id: "SY01",
     title: "a rejoining phone catches up without rebroadcasting what it learns",
@@ -230,17 +227,15 @@ test("SY01 catching up after a partition does not re-flood the mesh", async () =
   );
 
   // Give any scheduled relay its chance before judging. A relay is jittered by
-  // up to 220ms, so asserting the instant the text appears would race the timer
-  // and pass for the wrong reason: the storm would simply not have started
-  // yet. Three seconds is well past the window and past a further sync round.
+  // up to 220 ms, so asserting the instant the text appears would race the
+  // timer and pass before the storm had started. 3 s is well past that window.
   await s.world.advance(3_000);
 
-  // The load-bearing half. Catching up is only correct if it stays local: a
-  // node that relays what it was just handed turns one catch-up into a storm.
-  // Carol answering dave's own sync request, which may land in this window, is
-  // not a relay: a well-formed answer is IS_RSR at ttl 0 and never forwarded.
-  // Only ttl 0 is excused, since an answer with a live ttl is the storm this
-  // scenario catches.
+  // Catching up is only correct if it stays local: a node that relays what it
+  // was just handed turns one catch-up into a storm. Carol answering dave's own
+  // sync request, which may land in this window, is not a relay: a well-formed
+  // answer is IS_RSR at ttl 0 and never forwarded. An answer with a live ttl is
+  // not excused.
   const aliceSenderID = alice.peerID;
   const rebroadcast = carolAir.packets.filter(
     (p) =>
@@ -260,9 +255,9 @@ test("SY01 catching up after a partition does not re-flood the mesh", async () =
 });
 
 test("SY02 a phone's own sync requests never leave the link", async () => {
-  // REQUEST_SYNC is a question about what the phone on the far end of THIS
-  // link is missing. Relaying it asks a node that was never being addressed,
-  // and every hop it travels multiplies the answers.
+  // REQUEST_SYNC is a question about what the phone on the far end of this link
+  // is missing. Relaying it asks a node that was never being addressed, and
+  // every hop it travels multiplies the answers.
   const s = (scenario = new Scenario({
     id: "SY02",
     title: "every sync request goes out at ttl 0",
@@ -278,7 +273,7 @@ test("SY02 a phone's own sync requests never leave the link", async () => {
 
   devices[0].send(channel, "something to sync about");
 
-  // Watch the middle phone: it is the only one with somewhere to relay TO.
+  // Watch the middle phone: it is the only one with somewhere to relay to.
   const bobAir = watchAir(radio, devices[1].id);
   await s.world.advance(40_000);
   bobAir.stop();
@@ -311,11 +306,10 @@ test("SY03 an old packet is refused even when its signature is perfect", async (
   // the original. Someone can record a message in one room and play it into
   // strangers' phones later, attributed to its author and presented as current.
   //
-  // The test is built as a matched pair. Two messages, both signed with
-  // alice's real key, both injected by a phone that is not alice, into a phone
-  // that has met alice but never saw either message. They differ in exactly one
-  // field: the timestamp. If only the stale one is refused, the age check is
-  // what refused it: not the signature rule, not dedup, not routing.
+  // A matched pair: two messages signed with alice's real key, both injected by
+  // a phone that is not alice, into a phone that has met alice but never saw
+  // either message. They differ only in the timestamp, so if only the stale one
+  // is refused, the age check refused it.
   const s = (scenario = new Scenario({
     id: "SY03",
     title: "a matched pair differing only in age",
@@ -333,8 +327,7 @@ test("SY03 an old packet is refused even when its signature is perfect", async (
   });
 
   // Everyone meets first, so carol holds alice's signing key. Without that,
-  // both messages would be dropped for being unverifiable and the test would
-  // pass while proving nothing.
+  // both messages would be dropped for being unverifiable.
   radio.setFullMesh();
   for (const d of devices) d.launch();
   const channel = "#bluetooth";
@@ -383,9 +376,8 @@ test("SY03 an old packet is refused even when its signature is perfect", async (
     `carol thread = [${carol.texts(channel).join(" | ")}]`,
   );
 
-  // The control. Same author, same key, same injector, same link: only the
-  // timestamp differs. A check that rejected both would pass the assertion
-  // above and be worthless.
+  // The control: the same author, key, injector and link, with only the
+  // timestamp changed.
   const freshAt = s.world.wallClock();
   radio.injectTo(
     carol.id,
@@ -444,10 +436,10 @@ test("SY03 an old packet is refused even when its signature is perfect", async (
 
 test("SY04 a route planned by another node is followed, not flooded", async () => {
   // Airhop never plans routes, since publishing a crowd's adjacency graph is
-  // the wrong price for routing bandwidth (PROTOCOLS.md 2.3). A
-  // bitchat peer that has planned one is still owed the hop it asked for, or we
-  // become a node other implementations route around. The forged packet here
-  // stands in for that peer.
+  // the wrong price for routing bandwidth (PROTOCOLS.md 2.3). A bitchat peer
+  // that has planned one is still owed the hop it asked for, or other
+  // implementations would route around us. The forged packet here stands in for
+  // that peer.
   const s = (scenario = new Scenario({
     id: "SY04",
     title: "an intermediate hop unicasts along the route instead of flooding",
@@ -456,8 +448,8 @@ test("SY04 a route planned by another node is followed, not flooded", async () =
   const { radio, devices } = phones(s, ["alice", "bob", "carol", "dave"]);
   const [alice, bob, carol] = devices;
 
-  // Bob has TWO onward neighbors. With one, following a route and flooding
-  // look identical from the air and the test could not tell them apart.
+  // Bob has two onward neighbors. With one, following a route and flooding look
+  // identical from the air.
   radio.setTopology([
     ["alice", "bob"],
     ["bob", "carol"],
@@ -760,7 +752,7 @@ test("SY09 a bitchat transfer that outlasts the window still completes", async (
     );
   }
 
-  // Under the 30s idle timeout, so only the freshness window is in play.
+  // Under the 30 s idle timeout, so only the freshness window is in play.
   // Kept inside the public spam filter's 1200 characters, and made of
   // four-byte characters so it still runs to enough fragments.
   const gapMs = 25_000;
@@ -1070,8 +1062,7 @@ async function askedNeighbor(s: Scenario): Promise<{
 
 test("SY12 a sync reply is taken only inside the window it would be served for", async () => {
   // bitchat serves six hours of public history, so a reply that old is
-  // backfill. One from just past it is a recording wearing the flag, and the
-  // pair either side of the line is what pins where the line is.
+  // backfill. One from just past it is a recording wearing the flag.
   const s = (scenario = new Scenario({
     id: "SY12",
     title: "old IS_RSR replays against the message window",
@@ -1141,8 +1132,7 @@ test("SY13 a sync reply carrying TTL is refused", async () => {
 });
 
 test("SY14 a stale packet at TTL 0 without IS_RSR is refused", async () => {
-  // A packet at TTL 0 with no flag is refused once it is stale: TTL 0 alone
-  // claims nothing.
+  // TTL 0 alone claims nothing.
   const s = (scenario = new Scenario({
     id: "SY14",
     title: "TTL 0 is not a sync reply",
@@ -1196,7 +1186,7 @@ test("SY10 catching up on someone who has since gone quiet", async () => {
   );
   s.check("bob heard alice while carol was away", bobHeard);
 
-  // Past the 60s a peer stays reachable, well inside the sync window.
+  // Past the 60 s a peer stays reachable, well inside the sync window.
   s.world.say("TOPOLOGY_CHANGE", "alice leaves; bob is alone");
   radio.setTopology([]);
   await s.world.advance(3 * 60_000);

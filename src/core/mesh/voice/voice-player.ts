@@ -25,12 +25,10 @@ const JITTER_BUFFER_MS = 350;
 
 // A session is dropped if no new frame arrives within this window.
 //
-// This is the safety net under every burst that never says goodbye: a talker
-// who walks out of range, or whose END was lost on the way. bitchat's timeout
-// is 3 s too, so the same silence resolves at the same moment on either side
-// rather than leaving one of them showing a talker the other has already given
-// up on. Comfortably clear of the 350 ms jitter buffer, so ordinary gaps never
-// trip it.
+// This ends a burst whose talker walked out of range or whose END was lost.
+// bitchat's timeout is 3 s too, so the same silence resolves at the same moment
+// on either side. Comfortably clear of the 350 ms jitter buffer, so ordinary
+// gaps never trip it.
 const SESSION_TIMEOUT_MS = 3_000;
 
 // Maximum frames held in the jitter buffer per session (prevents memory abuse
@@ -43,12 +41,10 @@ const MAX_CONCURRENT_SESSIONS = 8;
 // Total audio bytes one burst may deliver before it is cut off, and the rate it
 // may deliver them at.
 //
-// The buffer cap above bounds MEMORY; these bound TIME. Without them a peer in
-// range can hold the floor indefinitely, streaming into whichever room the
-// listener happens to be looking at, and an honest client's own 120-second limit
-// is no help because a hostile one simply does not have it. Real speech arrives
-// at about 2 kB/s (16 kbps), so the rate ceiling is generous enough that a
-// burst crossing it is not speech.
+// The buffer cap above bounds memory; these bound time. Without them a peer in
+// range can hold the floor indefinitely, since a hostile client does not apply
+// the sender's own 120 s limit. Real speech arrives at about 2 kB/s (16 kbps),
+// so a burst crossing the rate ceiling is not speech.
 const MAX_BURST_BYTES = 384 * 1024;
 const MAX_BYTES_PER_SECOND = 6_000;
 
@@ -170,8 +166,7 @@ class VoiceSession {
       this.receivedBytes > MAX_BURST_BYTES ||
       this.receivedBytes > MAX_BYTES_PER_SECOND * elapsedSec
     ) {
-      // Play what legitimately arrived, then close. Cutting off mid-sentence is
-      // the right outcome for a burst that is no longer plausibly speech.
+      // Play what legitimately arrived, then close.
       this.markEnded();
       this.flush();
       this.destroy();
@@ -186,13 +181,11 @@ class VoiceSession {
     if (late || this.buffer.some((entry) => entry.seq === seq)) return true;
 
     if (this.buffer.length >= MAX_BUFFERED_FRAMES) {
-      // Drop oldest entry to make room (buffer overrun protection).
       this.buffer.shift();
     }
 
     this.buffer.push({ seq, frames, arrivedMs: performance.now() });
 
-    // Sort buffer by sequence number (handles reordering).
     this.buffer.sort((a, b) => seqDiff(a.seq, b.seq));
 
     // The straggler an END was waiting for.
@@ -288,8 +281,8 @@ class VoiceSession {
 
   private deliverFrames(isFinal: boolean): void {
     if (this.buffer.length === 0) {
-      // Nothing to deliver. If END was received and no more data is expected,
-      // still signal completion.
+      // Nothing to deliver, but a burst that has ended still signals
+      // completion.
       if (isFinal && this.endReceived && !this.ended) {
         this.signalDone();
       }
@@ -320,7 +313,6 @@ class VoiceSession {
 
     if (toDeliver.length === 0) return;
 
-    // Flatten all frames from all DATA packets in sequence order.
     const rawFrames = toDeliver.flatMap((entry) => entry.frames);
 
     // Somebody else has the floor: this burst is counted as a talker and still
@@ -331,7 +323,7 @@ class VoiceSession {
       this.backend
         .playFrames(this.burstIDHex, this.codec, rawFrames)
         .catch(() => {
-          // Best-effort: playback errors are non-fatal.
+          // Playback is best-effort.
         });
     }
 
@@ -370,27 +362,22 @@ export class VoicePlayer {
   //
   // Every other way a session ends is driven by a packet arriving, and the
   // caller re-reads `activeSessions` right after handing us that packet. The
-  // idle timeout is the one that fires with nothing arriving, which is exactly
-  // the case where the talker went quiet without saying so. Without this the
-  // live pill naming them would outlive the audio, waiting for a packet that
-  // is never coming.
+  // idle timeout fires with nothing arriving, so without this the live pill
+  // would keep naming a talker who has gone quiet.
   private readonly onSessionsChanged: () => void;
   // Key: "${senderPeerID}:${burstIDHex}"
   private sessions = new Map<string, VoiceSession>();
   // Which burst is being heard, of however many are arriving.
   //
   // One voice at a time. A mesh has no floor arbiter, so two people keying up
-  // at once is ordinary rather than exceptional, and there is exactly one
-  // speaker to play them through. Mixing was never on the table (neither client
-  // does it), but neither is handing the speaker back and forth: each burst
-  // arrives about fifteen packets a second, so alternating between two of them
-  // tears down and rebuilds the whole decode-and-play pipeline thirty times a
-  // second and leaves both voices unintelligible.
+  // at once is ordinary, and there is one speaker to play them through. Neither
+  // client mixes, and alternating between bursts that each arrive at about 15
+  // packets a second would rebuild the decode-and-play pipeline on every packet
+  // and leave both voices unintelligible.
   //
   // So the first burst to produce audio keeps the speaker until it ends. The
   // others are still counted as talkers (the banner says how many), and their
-  // voice notes still arrive afterwards, so nothing is lost; it is only not
-  // heard live.
+  // voice notes still arrive afterwards.
   private floorKey: string | null = null;
   // Bursts closed by END, CANCELED or a cap, oldest first (MAX_CLOSED_MEMORY).
   // A packet for one of these opens nothing. One for a burst whose END is still
@@ -417,8 +404,7 @@ export class VoicePlayer {
   }
 
   // The same burst bytes, however they arrived: broadcast in a VOICE_FRAME
-  // packet, or sealed inside a peer's Noise session as a DM. Everything from
-  // here down is scope-agnostic, which is the point of the shared format.
+  // packet, or sealed inside a peer's Noise session as a DM.
   //
   // A group burst (`groupID` set) is accepted here as it is, so the caller has
   // to have checked the roster and the thread first; see decodeBurstPacket.
@@ -443,15 +429,13 @@ export class VoicePlayer {
         break;
       }
       case "data": {
-        // A burst whose START we never saw. Two ordinary things cause this and
-        // neither should mean silence: the START packet was lost (one dropped
-        // packet at the head of a burst would otherwise mute the whole thing),
-        // or we walked into range while somebody was already mid-sentence.
+        // A burst whose START we never saw: the packet was lost, or we walked
+        // into range while somebody was already mid-sentence. Neither should
+        // mean silence.
         //
-        // Starting from a DATA packet is safe because the codec is not really
-        // in question: 0x01 is the only value the format defines, and a burst
-        // in any other codec would have been refused at the START anyway. This
-        // is a receive-side recovery, so nothing on the wire changes.
+        // Starting from a DATA packet is safe because 0x01 is the only codec
+        // the format defines, and a burst in any other would have been refused
+        // at the START.
         const session =
           this.sessions.get(key) ??
           this.openSession(
@@ -486,9 +470,8 @@ export class VoicePlayer {
         if (session) session.destroy();
         this.sessions.delete(key);
         // The one case that silences the speaker rather than letting it finish.
-        // A retraction means the talker wants what they said thrown away, and
-        // up to two seconds of it can still be queued in the audio pipeline;
-        // stopping the session there is what stops it being played.
+        // The talker wants what they said thrown away, and up to 2 s of it can
+        // still be queued in the audio pipeline.
         this.stopFloor(key, burstIDHex);
         break;
       }
@@ -502,11 +485,10 @@ export class VoicePlayer {
     codec: VoiceCodecId,
     openedFromStart: boolean,
   ): VoiceSession {
-    // Only so many bursts can be in flight at once. Every one holds a jitter
-    // buffer, and only one of them can be making sound, so past this point a
-    // new burst buys nothing at the cost of memory. The oldest goes rather than
-    // refusing the new one: a talker who just started is likelier to be the one
-    // being listened to than one whose buffer has gone stale.
+    // Every burst holds a jitter buffer and only one can be making sound, so
+    // past the cap one has to go. The oldest goes rather than refusing the new
+    // one: a talker who just started is likelier to be the one being listened
+    // to than one whose buffer has gone stale.
     if (this.sessions.size >= MAX_CONCURRENT_SESSIONS) {
       const oldest = this.sessions.keys().next().value;
       if (oldest !== undefined) {
@@ -553,9 +535,7 @@ export class VoicePlayer {
   }
 
   // Give up the floor without touching what is already playing. The burst that
-  // was waiting behind takes it on its next batch, so somebody who keyed up
-  // while another person was talking is heard from the moment the floor frees
-  // rather than not at all.
+  // was waiting behind takes it on its next batch.
   private releaseFloor(key: string): void {
     if (this.floorKey === key) this.floorKey = null;
   }

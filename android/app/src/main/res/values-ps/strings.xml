@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">مېش شبکه</string>
+  <string name="mesh_channel_description">د Airhop مېش په شالید کې فعال ساتي</string>
+  <string name="mesh_notification_title">د Airhop مېش فعال دی</string>
+  <string name="mesh_notification_text">نږدې پیغامونه مومي او تېروي</string>
+  <string name="mesh_notification_stop">مېش ودروئ</string>
+  <string name="mesh_bluetooth_off">بلوتوث بند دی · لټون نه کېږي</string>
+  <string name="widget_label">په رسه کې کسان</string>
+  <string name="widget_description">په رسه کې کسان، او کله چې وشمېرل شول</string>
+  <string name="widget_nobody">هېڅوک په رسه کې نشته</string>
+  <string name="widget_as_of">په %1$s</string>
+  <string name="widget_paused">مېش درول شوی</string>
+  <string name="widget_unset">Airhop پرانیزئ</string>
+  <string name="widget_stale">د تازه کولو لپاره Airhop پرانیزئ</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="one">%1$s کس په رسه کې</item>
+    <item quantity="other">%1$s کسان په رسه کې</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="one">کس په رسه کې</item>
+    <item quantity="other">کسان په رسه کې</item>
+  </plurals>
+</resources>

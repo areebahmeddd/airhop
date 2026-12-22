@@ -2,8 +2,7 @@
 //
 // The list shows `messagePreviewText` under every conversation. An attachment
 // sent with no caption has an empty `text`, so without a fallback the row is an
-// empty line and the conversation looks like nothing happened. Every branch
-// below is a shape that reaches the list in normal use.
+// empty line.
 import { getEncodedToken, type Token } from "@cashu/cashu-ts";
 import { bytesToBase64Url } from "@core/encoding/base64";
 import {
@@ -53,7 +52,6 @@ describe("messagePreviewText", () => {
     ).toBe("on the roof");
   });
 
-  // The reason this module exists: no caption must not mean no row.
   it.each([
     ["voice", "transfer.kind.voice_preview"],
     ["image", "transfer.kind.photo_preview"],
@@ -85,8 +83,6 @@ describe("messagePreviewText", () => {
     ).toBe(t("transfer.kind.document_preview"));
   });
 
-  // Nothing to show is the only case allowed to be empty, and it cannot happen
-  // for a message that carries either half.
   it("returns empty only when there is neither text nor attachment", () => {
     expect(messagePreviewText(message())).toBe("");
   });

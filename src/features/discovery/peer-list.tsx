@@ -78,9 +78,8 @@ export default function PeerList({
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
   // Selected, not whole-store: a wholesale chat-store subscription re-renders
-  // the radar on every inbound message. In a crowded room, with announces and
-  // per-link RSSI polls arriving continuously, this is the one place in the app
-  // with real render-thrash exposure.
+  // the radar on every inbound message, on top of the announces and per-link
+  // RSSI polls that arrive continuously in a crowded room.
   const peers = usePeerStore((s) => s.peers);
   const evictStale = usePeerStore((s) => s.evictStale);
   const addChannel = useChatStore((s) => s.addChannel);
@@ -90,8 +89,8 @@ export default function PeerList({
   const [selectedPeer, setSelectedPeer] = useState<NearbyPeer | null>(null);
   // The sheet reads the live entry, so a rename, a new direct link or a fresh
   // announce shows while it is open. The last live entry is the fallback once
-  // the peer ages out of the store, which is what lets the sheet say when they
-  // were last seen instead of vanishing under the user's thumb.
+  // the peer ages out of the store, so the sheet can say when they were last
+  // seen instead of vanishing.
   const livePeer = selectedPeer ? peers.get(selectedPeer.peerID) : undefined;
   const shownPeer = livePeer ?? selectedPeer;
   // Kept current while live, or the fallback would date "last seen" from the
@@ -170,22 +169,19 @@ export default function PeerList({
     setProbe(null);
   }
 
-  // How far away a peer is, in hops rather than meters.
+  // How far away a peer is, in hops rather than meters. RSSI swings tens of dB
+  // with orientation, bodies and walls; a hop count is a fact about the
+  // network.
   //
-  // Hops is the honest measure. RSSI swings tens of dB with orientation, bodies
-  // and walls, which is why the radar labels its rings by signal; a hop count is
-  // a fact about the network and means the same in a field and in a crowd.
-  //
-  // Only ever run on request. A ping floods at TTL 7, so firing one per sheet
-  // open would put a packet across the whole mesh per tap, which is the airtime
-  // a crowded room cannot spare. Never run for a direct neighbor: `isDirect` is
-  // bound to a GATT link we hold, so the answer is one hop without asking.
+  // Only ever run on request: a ping floods at TTL 7, so one per sheet open
+  // would spend a packet across the whole mesh on every tap. Never run for a
+  // direct neighbor: `isDirect` is bound to a GATT link we hold, so the answer
+  // is one hop without asking.
   async function handleCheckDistance(peerID: string): Promise<void> {
     if (probe?.peerID === peerID && probe.result === "pending") return;
     setProbe({ peerID, result: "pending" });
     const answer = await getMeshService()?.sendMeshPing(peerID);
-    // Nothing inside the timeout, or no mesh service. Both are "asked and got
-    // nothing", which is an answer and has to read as one.
+    // Nothing inside the timeout, or no mesh service: asked, and got nothing.
     const result: ProbeState = answer ?? "no-reply";
     // The sheet may have moved on or been dismissed during the round trip.
     // A stale answer on the wrong person is worse than none.
@@ -321,9 +317,8 @@ export default function PeerList({
                 onPress={() => copy(shownPeer.peerID)}
                 hitSlop={HIT_SLOP}
                 accessibilityRole="button"
-                // The ID itself is 16 characters of hex, which a screen reader
-                // spells out one character at a time. The label states the
-                // action; the value is not something anyone listens to.
+                // The ID is 16 characters of hex, which a screen reader spells
+                // out one at a time, so the label states the action instead.
                 accessibilityLabel={
                   copiedPeerID
                     ? T("mesh.peer.id_copied")
@@ -430,9 +425,7 @@ export default function PeerList({
   );
 }
 
-// "How far away is this person", answered in hops.
-//
-// The split between the first two states is the design: a direct neighbor is
+// "How far away is this person", answered in hops. A direct neighbor is
 // answered from what the radio already holds, and only a relayed peer costs a
 // packet. See handleCheckDistance.
 //
@@ -541,9 +534,8 @@ function createDistanceStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontSize: FontSize.sm,
       color: Colors.textMuted,
     },
-    // Prose, not data: both users of this are catalog sentences. The monospace
-    // has glyphs for three of the thirteen scripts Airhop ships, and digits are
-    // pinned to Latin anyway (see `@utils/format`).
+    // Prose, not data: both users of this are catalog sentences, and the
+    // monospace covers only some of the scripts Airhop ships.
     detail: {
       fontSize: FontSize.xs,
       color: Colors.textMuted,

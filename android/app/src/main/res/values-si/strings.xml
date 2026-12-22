@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">මෙෂ් ජාලය</string>
+  <string name="mesh_channel_description">Airhop මෙෂ් ජාලය පසුබිමේ සක්‍රියව තබා ගනී</string>
+  <string name="mesh_notification_title">Airhop මෙෂ් ජාලය සක්‍රියයි</string>
+  <string name="mesh_notification_text">අසල පණිවිඩ සොයා ගනිමින් යොමු කරමින්</string>
+  <string name="mesh_notification_stop">මෙෂ් ජාලය නවත්වන්න</string>
+  <string name="mesh_bluetooth_off">බ්ලූටූත් ක්‍රියාවිරහිතයි · ස්කෑන් නොකරයි</string>
+  <string name="widget_label">පරාසය තුළ සිටින අය</string>
+  <string name="widget_description">පරාසය තුළ සිටින අය, සහ ඔවුන් ගණන් කළ වේලාව</string>
+  <string name="widget_nobody">පරාසය තුළ කිසිවෙකු නැත</string>
+  <string name="widget_as_of">%1$s වන විට</string>
+  <string name="widget_paused">මෙෂ් විරාම කර ඇත</string>
+  <string name="widget_unset">Airhop විවෘත කරන්න</string>
+  <string name="widget_stale">යාවත්කාලීන කිරීමට Airhop විවෘත කරන්න</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="one">පරාසය තුළ පුද්ගලයන් %1$s</item>
+    <item quantity="other">පරාසය තුළ පුද්ගලයන් %1$s</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="one">පරාසය තුළ සිටින අය</item>
+    <item quantity="other">පරාසය තුළ සිටින අය</item>
+  </plurals>
+</resources>

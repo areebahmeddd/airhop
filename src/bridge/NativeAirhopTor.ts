@@ -7,12 +7,11 @@
 // shared object behind AirhopTorModule.kt. The two modules expose this identical
 // surface, so nothing above here branches on platform for Tor's lifecycle.
 //
-// One difference survives, and it is about coverage rather than lifecycle. On
-// Android the proxy is installed into React Native's OkHttp clients and as the
-// process's default selector, so every web request the Java stack makes is
-// covered, `fetch` and downloads included. On iOS only the Nostr WebSocket goes
-// through Tor, which is why a mint request there has to be refused rather than
-// routed. See services/tor-routing.ts.
+// They differ in coverage. On Android the proxy is installed into React
+// Native's OkHttp clients and as the process's default selector, so every web
+// request the Java stack makes is covered, `fetch` and downloads included. On
+// iOS only the Nostr WebSocket goes through Tor, so a mint request there has to
+// be refused rather than routed. See services/tor-routing.ts.
 import type { EventSubscription, TurboModule } from "react-native";
 import {
   NativeEventEmitter,
@@ -71,18 +70,17 @@ export interface Spec extends TurboModule {
 
   // Tell Arti which side of the screen the app is on, so it can sleep.
   //
-  // Not advisory, and it means the same thing on both platforms even though the
-  // pressure differs. iOS suspends the process, so circuits do not survive a
-  // long background spell either way; Android keeps it alive through the
-  // foreground service, so without this a backgrounded Airhop keeps a consensus
-  // fresh and guards warm all day on a battery.
+  // iOS suspends the process, so circuits do not survive a long background
+  // spell either way. Android keeps it alive through the foreground service, so
+  // without this a backgrounded Airhop would keep a consensus fresh and guards
+  // warm on battery.
   //
-  // Dormancy rather than a stop, deliberately. Stopping would drop the guards,
-  // cost the user a fresh bootstrap on every return to the app, and make the
-  // device look like a brand new client to a guard each time.
+  // Dormancy rather than a stop. Stopping would drop the guards, cost the user
+  // a fresh bootstrap on every return to the app, and make the device look like
+  // a new client to a guard each time.
   //
-  // Safe to call whatever the Tor preference says: with nothing running it is a
-  // no-op.
+  // A no-op with nothing running, so safe to call whatever the Tor preference
+  // says.
   setAppForeground(foreground: boolean): Promise<void>;
 
   getTorStatus(): Promise<TorStatus>;

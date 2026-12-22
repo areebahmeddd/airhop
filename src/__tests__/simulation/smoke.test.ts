@@ -1,6 +1,6 @@
-// The first thing the simulation has to prove: two phones, one air, and they
-// find each other on their own. Everything else in this directory depends on
-// this working, so it is kept small and read as the harness's own unit test.
+// Two phones on one medium find each other on their own. Everything else in
+// this directory depends on this working, so it is kept small and read as the
+// harness's own unit test.
 
 // Every phone needs its own event emitter. See harness/event-router.ts.
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
@@ -8,10 +8,9 @@ jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
     require("./harness/event-router") as { routerModule: () => unknown }
   ).routerModule(),
 );
-// The factory bodies must be EAGER, not a lazy `get default()`. A getter fires
-// at call time, which for a sandboxed device is after jest.isolateModules has
-// already closed, so every phone would resolve the OUTER registry's shim and
-// share one native module. Resolving here binds each sandbox to its own.
+// The factory bodies must be eager, not a lazy `get default()`. A getter fires
+// at call time, after jest.isolateModules has closed, so every phone would
+// resolve the outer registry's shim and share one native module.
 jest.mock("@bridge/NativeAirhopBLE", () => {
   const shim = require("../harness/bridge-shim");
   return { __esModule: true, default: shim.bleBridge };
@@ -105,10 +104,9 @@ describe("simulation harness", () => {
     expect(relay.relayUrls().length).toBeGreaterThan(0);
   });
 
-  // The load-bearing assumption of this whole directory. If two phones shared a
-  // DeviceEventEmitter, each would receive the other's native events directly:
-  // a relayed delivery would appear to work with nothing relaying it, and every
-  // multi-hop and isolation scenario would pass for the wrong reason.
+  // If two phones shared a DeviceEventEmitter, each would receive the other's
+  // native events directly, and every multi-hop and isolation scenario would
+  // pass with nothing relayed.
   test("phones do not share an event emitter", async () => {
     const radio = new RadioFabric(world);
     const a = SimDevice.create(world, {
@@ -130,10 +128,9 @@ describe("simulation harness", () => {
     for (const d of [a, b, c]) d.launch();
     await world.advance(3000);
 
-    // There is deliberately ONE router object; what must be separate is the
-    // listener set behind it. Each phone's subscriptions are filed under its own
-    // id, and nothing may be registered without a device context: an unowned
-    // listener would receive every phone's events.
+    // There is one router object; what must be separate is the listener set
+    // behind it. Each phone's subscriptions are filed under its own id, and
+    // nothing may be registered without a device context.
     const router = eventRouter();
     expect(router.unownedCount()).toBe(0);
     for (const d of [a, b, c]) {

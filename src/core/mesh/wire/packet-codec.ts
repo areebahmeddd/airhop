@@ -26,11 +26,11 @@
 //   payloadLength = payload bytes + (isCompressed ? originalSize field : 0);
 //                   it does NOT include the route block.
 //
-// Signing: encode the packet with ttl=0, isRSR cleared, and
-// no signature, pad it by the SIGNING block rule, then Ed25519-sign. Receivers
-// re-encode identically to verify. Clearing TTL lets relays decrement it, and
-// clearing isRSR lets a packet be re-tagged as a solicited sync response,
-// without invalidating the signature.
+// Signing: encode the packet with ttl=0, isRSR cleared and no signature, pad it
+// by the SIGNING block rule, then Ed25519-sign. Receivers re-encode identically
+// to verify. Clearing TTL lets relays decrement it, and clearing isRSR lets a
+// packet be re-tagged as a solicited sync response, without invalidating the
+// signature.
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { concatBytes } from "@noble/hashes/utils.js";
@@ -151,19 +151,17 @@ function headerSizeFor(version: number): number | null {
 
 // Whether a packet of this type is padded to a fixed block on the wire.
 //
-// Two different things are called padding here, and conflating them breaks the
-// protocol in opposite directions. The signing preimage is padded for every
-// type always, by its own block rule, so pad bytes sit inside the signed
-// material of every signed packet; signingBytes() does that and this function
-// has no part in it. The outbound frame is padded only where its length would
-// leak something, which is what this decides.
+// Two different things are called padding here. The signing preimage is always
+// padded, for every type and by its own block rule; signingBytes() does that
+// and this function has no part in it. The outbound frame is padded only where
+// its length would leak something, which is what this decides.
 //
 // Padding hides plaintext length behind ciphertext length. On a type whose size
 // is already public it buys nothing and costs airtime on a ~18 KiB/s radio: a
 // 41-byte PING becomes 256 bytes, and a 298-byte voice burst becomes 512, the
-// whole fragment frame budget and past most negotiated MTUs. Voice is the one
-// type where that cost is a broken feature rather than wasted bytes, since the
-// 210-byte burst budget exists to keep it out of the fragment scheduler.
+// whole fragment frame budget and past most negotiated MTUs. For voice that
+// would push bursts into the fragment scheduler, which the 210-byte burst
+// budget exists to avoid.
 export function padsBLEFrame(type: PacketType): boolean {
   switch (type) {
     // Noise transport and handshake frames: ciphertext length is message
@@ -376,10 +374,10 @@ function decodeCore(raw: Uint8Array): Packet | null {
   if (isCompressed) {
     if (payloadLen < lengthFieldBytes) return null;
     // payloadLen is a claim made by the sender; this bounds the read against
-    // what actually arrived. A 24-byte frame declaring COMPRESSED with
-    // payloadLength 4 leaves `off` exactly at the end of the buffer, and DataView
-    // THROWS on an out-of-range read rather than returning null like the rest of
-    // the failure paths here. A malformed frame must decode to null, never throw.
+    // what actually arrived. DataView throws on an out-of-range read, and a
+    // malformed frame must decode to null, never throw: a 24-byte frame
+    // declaring COMPRESSED with payloadLength 4 leaves `off` exactly at the end
+    // of the buffer.
     if (off + lengthFieldBytes > raw.length) return null;
     const origSize =
       version === 2 ? view.getUint32(off, false) : view.getUint16(off, false);

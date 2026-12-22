@@ -59,12 +59,10 @@ function wifiStatusText(state: WifiFastPath): string {
   }
 }
 
-// What the LAN row says, per state the controller can report.
-//
-// "searching" deliberately reads as an empty network rather than as a fault.
-// Most venue Wi-Fi blocks peer-to-peer traffic at the access point, and nothing
-// in the app can tell that apart from nobody being there, so the copy must not
-// claim to know which it is.
+// What the LAN row says, per state the controller can report. "searching"
+// deliberately reads as an empty network rather than as a fault: most venue
+// Wi-Fi blocks peer-to-peer traffic at the access point, and nothing in the app
+// can tell that apart from nobody being there.
 function lanStatusText(state: LanState): string {
   switch (state) {
     case "active":
@@ -117,9 +115,9 @@ export default function NetworkScreen({ onBack }: Props): React.JSX.Element {
 
   const [relaysExpanded, setRelaysExpanded] = useState(false);
   const [dmRelaysExpanded, setDmRelaysExpanded] = useState(false);
-  // Read the live pool where there is one, so this cannot quietly drift from
-  // what the client actually opened; fall back to the constant it is built from
-  // when the transport is down, which is still what messages would use.
+  // Read the live pool where there is one, so this cannot drift from what the
+  // client opened; fall back to the constant it is built from when the
+  // transport is down.
   const dmRelays = getMeshService()?.getNostrClient()?.activeRelays ?? [
     ...DEFAULT_DM_RELAYS,
   ];
@@ -224,7 +222,7 @@ export default function NetworkScreen({ onBack }: Props): React.JSX.Element {
 
   // Removing the last relay while discovery is off turns discovery back on in
   // the store (RELAY_SOURCE_INVARIANT). Say so, rather than let a switch the
-  // user deliberately set change itself with no explanation.
+  // user set change itself unexplained.
   function handleRemoveRelay(url: string): void {
     const wasLast = !geoRelayDiscovery && customRelays.length === 1;
     removeCustomRelay(url);
@@ -275,9 +273,9 @@ export default function NetworkScreen({ onBack }: Props): React.JSX.Element {
               }
             />
             <GroupDivider />
-            {/* Custom relays: an expandable sub-section. Collapsed by default so
-                the common user never sees it; power users open it to pin their
-                own relays (used alongside discovery, or alone when it is off). */}
+            {/* Custom relays: an expandable sub-section, collapsed by default
+                since only power users pin their own relays (used alongside
+                discovery, or alone when it is off). */}
             <Pressable
               style={styles.settingRow}
               onPress={() => setRelaysExpanded((v) => !v)}
@@ -307,9 +305,8 @@ export default function NetworkScreen({ onBack }: Props): React.JSX.Element {
                 color={internetEnabled ? Colors.textMuted : Colors.borderStrong}
               />
             </Pressable>
-            {/* Kept in the order the user added them, not sorted. This is their
-                own list, and re-ordering someone's entries under them is
-                surprising in a way that re-ordering a built-in set is not. */}
+            {/* Kept in the order the user added them, not sorted: it is their
+                own list. */}
             {relaysExpanded && internetEnabled && (
               <>
                 {customRelays.map((url) => (
@@ -318,8 +315,7 @@ export default function NetworkScreen({ onBack }: Props): React.JSX.Element {
                     <View style={styles.settingRow}>
                       {/* Muted, not a green check. Colors.online means "is
                           reachable", and nothing here has contacted this relay:
-                          it is configured, not verified. The palette is
-                          monochrome outside real status for that reason. */}
+                          it is configured, not verified. */}
                       <View style={styles.settingIcon}>
                         <Feather
                           name="server"
@@ -402,11 +398,10 @@ export default function NetworkScreen({ onBack }: Props): React.JSX.Element {
               </>
             )}
             <GroupDivider />
-            {/* Message relays: read-only, and deliberately sitting right below
-                custom relays. That adjacency is the explanation. Custom relays
-                say "location channels and the mesh bridge", these say "direct
-                messages", and seeing them together is what stops someone
-                pinning a relay and expecting their DMs to follow. */}
+            {/* Message relays: read-only, and deliberately right below custom
+                relays. Those say "location channels and the mesh bridge", these
+                say "direct messages", which stops someone pinning a relay and
+                expecting their DMs to follow. */}
             <Pressable
               style={styles.settingRow}
               onPress={() => setDmRelaysExpanded((v) => !v)}
@@ -470,10 +465,9 @@ export default function NetworkScreen({ onBack }: Props): React.JSX.Element {
           </View>
         </View>
 
-        {/* The one transport that is off by default. Publishing an mDNS record
-            tells every device on the network, and whoever runs it, that this
-            phone is carrying Airhop, so the description says that rather than
-            selling the speed. */}
+        {/* LAN is the one transport that is off by default. Publishing an mDNS
+            record tells every device on the network, and whoever runs it, that
+            this phone is carrying Airhop, and the description says so. */}
         <View style={styles.section}>
           <UpperText style={styles.sectionTitle}>
             {T("settings.group.local")}
@@ -541,9 +535,8 @@ export default function NetworkScreen({ onBack }: Props): React.JSX.Element {
         </View>
 
         {/* Two actions because Apple's pairing is two-sided: one phone browses
-            and the other advertises, at the same moment. There is no one-tap
-            version to build, so the screen names each half rather than hiding it
-            behind a button that works half the time. */}
+            and the other advertises, at the same moment, so there is no one-tap
+            version. */}
         {pairingSupported && (
           <View style={styles.section}>
             <UpperText style={styles.sectionTitle}>

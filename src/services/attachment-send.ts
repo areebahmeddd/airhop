@@ -109,19 +109,13 @@ export function mediaUnsupported(channel: string): boolean {
   );
 }
 
-// A caption rides the file packet as an Airhop TLV (0x07) that bitchat skips
-// as an unknown tag, so a bitchat recipient gets the photo and none of the
-// words. Rather than warn about it, the caption follows the file as an
-// ordinary DM: bitchat renders that natively, so the intent survives even
-// though the representation cannot.
-//
-// No local echo. The caption is already on the attachment bubble, and a
-// second bubble would show the sender their own words twice for a difference
-// that is not theirs to care about.
+// A caption rides the file packet as an Airhop TLV (0x07) that bitchat skips as
+// an unknown tag, so a bitchat recipient gets it as an ordinary DM after the
+// file. No local echo: the caption is already on the attachment bubble.
 //
 // DMs only, and only to a peer we KNOW is bitchat. `peerRunsAirhop` returns
-// undefined for a peer we have not identified, and a channel has recipients
-// of both kinds: sending there would double the caption for every Airhop
+// undefined for a peer we have not identified, and a channel has recipients of
+// both kinds, so sending there would double the caption for every Airhop
 // reader to fix it for some bitchat ones.
 //
 // A caption the composer did not clamp (a forwarded one, written for a room)
@@ -186,21 +180,19 @@ export async function deliverAttachment(
     channel,
     bytes,
     meta,
-    // Settled once every fragment has actually been taken by the radio, or
-    // once the transfer has given up or been canceled. The bubble stays on
-    // its clock face until then: a photo is thousands of paced writes, not
-    // one, and calling it sent the moment it is queued would let a transfer
-    // the radio never carried look delivered.
+    // Settled once every fragment has been taken by the radio, or once the
+    // transfer has given up or been canceled. A photo is hundreds of paced
+    // writes, so calling it sent when it is queued would let a transfer the
+    // radio never carried look delivered.
     (delivered) => {
       setStatus(channel, id, delivered ? "sent" : "failed");
-      // After the file, not before: the caption should land under the photo
-      // it belongs to, and a transfer that never left should not leave a
-      // stray line of commentary about a photo that never came.
+      // After the file, so the caption lands under the photo it belongs to, and
+      // only if the file left.
       if (delivered) sendCaptionForBitchat(channel, caption);
     },
   );
-  // No route right now: mark it failed so the bubble shows the same red,
-  // tap-to-retry mark a text message would, rather than a confident card.
+  // No route right now: mark it failed, so the bubble shows the same red,
+  // tap-to-retry mark a text message would.
   if (!reached) {
     setStatus(channel, id, "failed");
     notice(mediaRefusedNotice(channel, meta.type));

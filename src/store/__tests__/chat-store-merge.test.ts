@@ -199,13 +199,11 @@ describe("mergeChannel carries per-thread settings", () => {
 
 // The exchange only counts when both cards have crossed.
 //
-// Merging is what moves replies off the pseudonymous per-cell rail onto the
-// durable one, and the durable inbox files a message by the Nostr key it came
-// from. Until the other side holds our card they cannot know that key is us, so
+// Merging moves replies off the pseudonymous per-cell rail onto the durable
+// one, and the durable inbox files a message by the Nostr key it came from.
+// Until the other side holds our card they cannot know that key is us, so
 // crossing over early lands our messages in a second, unattributed thread on
-// their side: the exact split this feature exists to heal.
-//
-// Both halves are recorded here, and the merge decision reads them from here.
+// their side.
 describe("the contact-card exchange state", () => {
   const PEER_CELL_KEY = "dd".repeat(32);
   const THEIR_PEER_ID = "1122334455667788";

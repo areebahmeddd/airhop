@@ -32,11 +32,9 @@ import {
   View,
 } from "react-native";
 
-// What the dial says when there are no peers, per reason.
-//
-// The banner above the radar carries the button that fixes each of these; this
-// is the same fact restated where the user is actually looking. It must never
-// say "Scanning..." over a radio that is not scanning.
+// What the dial says when there are no peers, per reason. The dial must never
+// say "Scanning..." over a radio that is not scanning. The banner above it
+// carries the button that fixes each of these.
 function blockerHeadline(blocker: BleBlocker): string {
   switch (blocker) {
     case "none":
@@ -91,22 +89,18 @@ interface Props {
 const RSSI_STRONG = -60; // dBm, roughly same-room
 const RSSI_MEDIUM = -80; // dBm, beyond that it's the edge of usable range
 
-// Recency fallback thresholds, used only when RSSI is unavailable.
 const RING_THRESHOLDS: [number, number] = [15_000, 45_000]; // ms
 
 // Radii as fraction of half the canvas size (C).
 const RING_FR: [number, number, number] = [0.3, 0.54, 0.78];
-// Keys, translated on render.
 const RING_LABEL_KEYS: [TranslationKey, TranslationKey, TranslationKey] = [
   "mesh.radar.signal_strong",
   "mesh.radar.signal_medium",
   "mesh.radar.signal_weak",
 ];
 
-// Cardinal letters as data rather than four near-identical JSX blocks with four
-// different hand-tuned offset pairs. Each offset is relative to the canvas
-// center and expressed against the outer ring radius, so the set stays put if
-// the ring fractions above are ever retuned.
+// Each offset is relative to the canvas center and expressed against the outer
+// ring radius, so the set stays put if the ring fractions above are retuned.
 const COMPASS: {
   label: string;
   top: (r: number) => number;
@@ -149,14 +143,12 @@ function RadarView({ peers, now, onSelectPeer }: Props): React.JSX.Element {
   // One value, so the dial and its caption can never disagree about whether a
   // scan is running.
   const blocker = useMeshStateStore((s) => s.bleBlocker);
-  // An endlessly expanding ring is the textbook vestibular trigger, and it
-  // carries nothing the status line below the dial does not already say in
-  // words. So under "reduce motion" the sweep does not run at all (WCAG 2.3.3)
-  // and the center tap answers with a haptic instead of a wave.
+  // An endlessly expanding ring is a vestibular trigger, and the status line
+  // below the dial already says the same in words. So under "reduce motion" the
+  // sweep does not run at all (WCAG 2.3.3) and the center tap answers with a
+  // haptic instead of a wave.
   const reducedMotion = useReducedMotion();
-  // The sonar means "a scan is running". It sweeps when one is, and stops when
-  // one is not, whichever of the three reasons applies. Anything else is the
-  // screen claiming to look for peers while the radio sits idle.
+  // The sonar means "a scan is running", so it sweeps only when one is.
   const scanning = !away && blocker === "none";
 
   const [ring1] = useState(() => new Animated.Value(0));
@@ -178,10 +170,8 @@ function RadarView({ peers, now, onSelectPeer }: Props): React.JSX.Element {
   // events, so a manual rescan would find nothing a moment's wait would not.
   function handleCenterPress(): void {
     if (reducedMotion) {
-      // The wave is the whole feedback for this tap, so with motion off the
-      // touch still has to land somewhere. A selection tick is the quietest
-      // acknowledgment the OS offers, which suits an action that is
-      // deliberately cosmetic anyway.
+      // The wave is the whole feedback for this tap, so with motion off a
+      // selection tick, the quietest acknowledgment the OS offers, stands in.
       acknowledged();
       return;
     }
@@ -213,12 +203,9 @@ function RadarView({ peers, now, onSelectPeer }: Props): React.JSX.Element {
     dotAnimRef.current.start();
   }
 
-  // Staggered sonar pulse: three expanding rings at the outer boundary.
-  // When nothing is scanning, nothing sweeps. The rings are collapsed to zero
-  // rather than left frozen mid-bloom: a stalled half-drawn ring reads as the
-  // app having hung, an empty dial reads as switched off, which is the truth.
-  // The line under the radar says which of the three reasons it is, and the
-  // center tap keeps its own one-shot wave so the screen still answers a touch.
+  // Staggered sonar pulse: three expanding rings at the outer boundary. When
+  // nothing is scanning the rings are collapsed to zero rather than left frozen
+  // mid-bloom, which would read as the app having hung.
   useEffect(() => {
     if (!scanning || reducedMotion) {
       ring1.setValue(0);
@@ -256,8 +243,6 @@ function RadarView({ peers, now, onSelectPeer }: Props): React.JSX.Element {
     return () => anim.stop();
   }, [ring1, ring2, ring3, scanning, reducedMotion]);
 
-  // Unmounting mid-tap must not leave an animation callback holding a handle to
-  // this component.
   useEffect(() => {
     return () => {
       waveAnimRef.current?.stop();
@@ -279,12 +264,9 @@ function RadarView({ peers, now, onSelectPeer }: Props): React.JSX.Element {
     }
   }
 
-  // Stable angle derived from the peer ID.
-  //
-  // Not `indexInRing / countInRing`, which makes a peer's position a function of
-  // how many OTHER peers share its ring: anyone joining or leaving would send
-  // every dot to a new angle. Hashing the ID keeps each peer parked in one spot
-  // for as long as it's visible.
+  // Stable angle derived from the peer ID, so each peer stays in one spot for
+  // as long as it's visible. `indexInRing / countInRing` would send every dot
+  // to a new angle whenever anyone joined or left the ring.
   function peerAngle(peerID: string): number {
     let hash = 0;
     for (let i = 0; i < peerID.length; i++) {
@@ -524,7 +506,7 @@ function PeerNode({
       hitSlop={hitSlopFor(AVATAR_SIZE)}
       accessibilityRole="button"
       // The glyph is what tells a sighted user this is equipment, so the label
-      // has to say it too or the dial reads as one more person.
+      // says it too.
       accessibilityLabel={T(
         peer.isRelay === true
           ? isOnline

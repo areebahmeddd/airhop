@@ -1,7 +1,6 @@
 // The counting rules behind "4 of 6 members reachable" in the message info
 // sheet. Both exclusions exist so the number agrees with the member list the
-// reader can open next to it; a count that disagrees with a visible list is
-// worse than no count, because only one of them can be believed.
+// reader can open next to it.
 
 import { groupReach } from "../group-reach";
 

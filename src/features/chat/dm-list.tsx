@@ -1,9 +1,7 @@
 // Direct list screen: one-on-one conversations ("dm:<peerID>") and the private
 // groups ("group:<id>") beside them, ordered together, as utils/chat-list
-// assigns them. Swipe or long-press a row for More, the same gesture as the
-// Channels list, so both chat surfaces manage conversations consistently. A
-// group's More offers what a person's does except the person: its info, and
-// Leave in place of remove, block and delete.
+// assigns them. Swipe or long-press a row for More, as on the Channels list. A
+// group's More offers its info, and Leave in place of remove, block and delete.
 
 import { t, tPlural, useT } from "@i18n";
 import { directionMark, trailingSwipeActions } from "@i18n/layout";
@@ -145,9 +143,7 @@ export default function DmList({
   );
   const [refreshing, setRefreshing] = useState(false);
   const [moreOptionsDM, setMoreOptionsDM] = useState<string | null>(null);
-  // Which DM's contact-info sheet is open (null when closed).
   const [infoChannel, setInfoChannel] = useState<string | null>(null);
-  // Which group's info sheet is open (null when closed).
   const [groupInfoChannel, setGroupInfoChannel] = useState<string | null>(null);
   const swipeableRefs = useRef(new Map<string, SwipeableMethods>()).current;
 
@@ -253,9 +249,8 @@ export default function DmList({
       {
         text: T("common.delete"),
         style: "destructive",
-        // Only the conversation view is removed. The peer stays in contacts
-        // (unlike Remove contact), so this is a clean "hide this chat" rather
-        // than "forget this person".
+        // Only the conversation is removed. The peer stays in contacts, unlike
+        // Remove contact.
         onPress: () => leaveConversation(channel),
       },
     ]);
@@ -407,7 +402,6 @@ export default function DmList({
                 />
               )}
 
-              {/* Content */}
               <View style={styles.rowContent}>
                 <View style={styles.rowTop}>
                   <View style={styles.nameRow}>
@@ -912,8 +906,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       gap: Spacing.md,
       paddingVertical: Spacing.md,
       paddingHorizontal: Spacing.base,
-      // Same 44pt floor as the channel list's sheet. Half the rows here are
-      // destructive, which is where an undersized target costs the most.
+      // Padding alone leaves the row under 44pt.
       minHeight: MIN_TOUCH,
     },
     moreDivider: {

@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-ku/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Nexwendî";
+"watch_open_phone" = "Airhopê li ser telefona xwe veke";
+"watch_phone_away" = "Telefon ne girêdayî ye";
+"watch_panic" = "Jêbirina lezgîn";
+"watch_confirm_title" = "Telefona xwe jê bibe?";
+"watch_confirm_body" = "Li ser telefona te hemû miftan, peyaman û ecashê tune dike. Ev nayê paşvegerandin.";
+"watch_wipe_now" = "Niha jê bibe";
+"watch_cancel" = "Betal bike";
+"watch_wiping" = "Tê jêbirin";
+"watch_wiped" = "Telefon hat jêbirin";
+"watch_keys_kept" = "Mifte nehatin tunekirin. Kilîda telefonê veke, paşê Airhopê veke.";
+"watch_unconfirmed" = "Nehat pejirandin. Li telefona xwe binêre.";
+"watch_done" = "Temam";
+"watch_widget_description" = "Peyamên nexwendî li ser telefona te";
+"watch_unread_count" = "Nexwendî: %1$@";

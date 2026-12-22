@@ -1,0 +1,10 @@
+/* Written from android/app/src/main/res/values-om/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"mesh_bluetooth_off" = "Bluetooth cufaa dha · hin sakatta'u";
+"widget_label" = "Namoota daangaa keessa jiran";
+"widget_description" = "Namoota daangaa keessa jiran, fi yeroo itti lakkaa'aman";
+"widget_nobody" = "namni daangaa keessa hin jiru";
+"widget_as_of" = "%1$@ irratti";
+"widget_paused" = "Mesh dhaabbate";
+"widget_unset" = "Airhop bani";
+"widget_stale" = "Haaromsuuf Airhop bani";

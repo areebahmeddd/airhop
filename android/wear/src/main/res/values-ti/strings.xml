@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">ዘይተነበ</string>
+  <string name="watch_open_phone">ኣብ ስልክኹም Airhop ክፈቱ</string>
+  <string name="watch_phone_away">ስልኪ ኣይተራኸበን</string>
+  <string name="watch_panic">ህጹጽ ምጽራግ</string>
+  <string name="watch_confirm_title">ስልክኹም ይጽረግ?</string>
+  <string name="watch_confirm_body">ኣብ ስልክኹም ዘለዉ ኩሉ መፍትሕታት፣ መልእኽትታት ከምኡውን ecash የዕኑ። እዚ ክምለስ ኣይክእልን እዩ።</string>
+  <string name="watch_wipe_now">ሕጂ ጽረግ</string>
+  <string name="watch_cancel">ሰርዝ</string>
+  <string name="watch_wiping">ይጽረግ ኣሎ</string>
+  <string name="watch_wiped">ስልኪ ተጸሪጉ</string>
+  <string name="watch_keys_kept">መፍትሕታት ክዓንዉ ኣይከኣሉን። ስልክኹም ክፈቱ፣ ድሕሪኡ Airhop ክፈቱ።</string>
+  <string name="watch_unconfirmed">ክጸድቕ ኣይከኣለን። ስልክኹም ርኣዩ።</string>
+  <string name="watch_done">ተዛዚሙ</string>
+  <string name="watch_widget_description">ኣብ ስልክኹም ዘለዉ ዘይተነበቡ መልእኽትታት</string>
+  <string name="watch_unread_count">ዘይተነበ: %1$s</string>
+</resources>

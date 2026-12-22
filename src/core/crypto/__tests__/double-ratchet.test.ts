@@ -78,7 +78,6 @@ describe("Double Ratchet", () => {
     const ct1 = ratchetEncrypt(alice, encode("second"));
     const ct2 = ratchetEncrypt(alice, encode("third"));
 
-    // Deliver out of order: 2, 0, 1
     expect(decode(ratchetDecrypt(bob, ct2))).toBe("third");
     expect(decode(ratchetDecrypt(bob, ct0))).toBe("first");
     expect(decode(ratchetDecrypt(bob, ct1))).toBe("second");
@@ -113,7 +112,6 @@ describe("Double Ratchet", () => {
     ratchetDecrypt(bob, ratchetEncrypt(alice, encode("ping")));
     ratchetDecrypt(alice, ratchetEncrypt(bob, encode("pong")));
 
-    // After a round-trip, Alice's ratchet key pair has been rotated.
     expect(bytesToHex(alice.DHs.pub)).not.toBe(aliceDhPub0);
   });
 

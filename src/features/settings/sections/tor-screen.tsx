@@ -3,12 +3,10 @@
 //
 // A screen rather than a switch: Tor carries a second choice, how it reaches
 // the network, and a row that both toggles and drills in is two controls in one
-// place. The row on the hub shows the current state, so the answer is
-// visible without opening this.
+// place. The row on the hub shows the current state.
 //
-// The toggle asks for confirmation. Turning Tor on is a real change in what this
-// device tells the network about itself, and the connectivity group asks before
-// every one of those.
+// The toggle asks for confirmation, as the connectivity toggles do, because Tor
+// changes what this device tells the network about itself.
 
 import { useT, type TranslationKey } from "@i18n";
 import { Feather } from "@react-native-vector-icons/feather/static";
@@ -115,14 +113,12 @@ export default function TorScreen({ onBack }: Props): React.JSX.Element {
   // sheet keeps its words while it slides away.
   const [pendingOn, setPendingOn] = useState(false);
 
-  // What the client is doing, said plainly. `torActive` is the only flag that
-  // may claim traffic is onion routed, so nothing else here implies it.
+  // What the client is doing. `torActive` is the only flag that may claim
+  // traffic is onion routed, so nothing else here implies it.
   function statusText(): string {
     // Ahead of the ordinary states: this one the user did not choose, and a
     // bare "blocked" would not say what happened or what to do.
     if (recovered) return T("settings.tor.recovered");
-    // A switch's position is a control, not a readout, and this row is where
-    // every other state is put in words.
     if (!torEnabled) return T("common.off");
     // The internet switch stops Arti on purpose, which is neither starting nor
     // blocked.
@@ -170,10 +166,8 @@ export default function TorScreen({ onBack }: Props): React.JSX.Element {
   }
 
   // Changing this while Tor runs restarts the client, because bridges are fixed
-  // when it is built. The status row says so while it happens rather than
-  // pretending the switch was instant. With no client running the choice is
-  // only saved, so it skips the guard, which would dim every control for a
-  // frame on each tap.
+  // when it is built. With no client running the choice is only saved, so it
+  // skips the guard, which would dim every control for a frame on each tap.
   function applyMode(mode: TorBridgeMode, lines?: string): void {
     const change = (): Promise<TorRoutingResult> =>
       setTorBridgeMode(mode, lines);

@@ -1,18 +1,16 @@
 // The internet: a set of Nostr relays that exist only in this process.
 //
-// The seam is `useWebSocketImplementation`, which nostr-tools exposes precisely
-// so the socket can be swapped (Airhop already uses it to route through Tor).
-// Installing a virtual socket instead of stubbing NostrClient means EVERYTHING
-// above the wire runs for real: the actual SimplePool, its actual reconnect and
-// backoff, actual subscription bookkeeping, actual REQ/EVENT/OK/EOSE framing,
-// actual gift-wrap encryption. The only fiction is that the bytes never leave
-// the process.
+// The seam is `useWebSocketImplementation`, which nostr-tools exposes so the
+// socket can be swapped (Airhop already uses it to route through Tor). With a
+// virtual socket, everything above the wire runs for real: SimplePool, its
+// reconnect and backoff, subscription bookkeeping, REQ/EVENT/OK/EOSE framing
+// and gift-wrap encryption.
 //
-// That distinction matters more than it looks. A mocked NostrClient would agree
-// with Airhop about what a subscription is. A relay that speaks NIP-01 badly
-// (dropping an OK, never sending EOSE, delivering an event twice, going away
-// mid-subscription) disagrees in exactly the ways real relays do, and those
-// are the disagreements that produce duplicate messages and stuck spinners.
+// A mocked NostrClient would agree with Airhop about what a subscription is. A
+// relay that speaks NIP-01 badly (dropping an OK, never sending EOSE,
+// delivering an event twice, going away mid-subscription) disagrees the way
+// real relays do, and that is what produces duplicate messages and stuck
+// spinners.
 
 import type { Prng } from "./prng";
 import type { World } from "./world";
@@ -129,8 +127,8 @@ class VirtualSocket {
     private readonly fabric: RelayFabric,
     readonly deviceID: string,
   ) {
-    // Connection is asynchronous, as it is on a real network. Code that assumes
-    // a socket is usable on the line after construction is wrong.
+    // Asynchronous, as on a real network: a socket is not usable straight after
+    // construction.
     setTimeout(() => this.settleConnect(), 5);
   }
 
@@ -234,8 +232,7 @@ class VirtualSocket {
     this.onmessage?.({ data: raw });
   }
 
-  // The relay went away without a close frame, which is what actually happens
-  // when a phone loses signal.
+  // The relay went away without a close frame, as when a phone loses signal.
   killFromRelay(): void {
     if (this.readyState === VirtualSocket.CLOSED) return;
     this.readyState = VirtualSocket.CLOSED;

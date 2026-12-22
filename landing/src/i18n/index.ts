@@ -19,40 +19,59 @@ const LOADERS: Record<
   Exclude<LanguageCode, "en">,
   () => Promise<{ locale: Locale }>
 > = {
-  ar: () => import("./locales/ar.ts"),
   am: () => import("./locales/am.ts"),
+  ar: () => import("./locales/ar.ts"),
+  as: () => import("./locales/as.ts"),
+  bn: () => import("./locales/bn.ts"),
   my: () => import("./locales/my.ts"),
-  ne: () => import("./locales/ne.ts"),
-  ta: () => import("./locales/ta.ts"),
-  th: () => import("./locales/th.ts"),
-  ur: () => import("./locales/ur.ts"),
-  "zh-Hant": () => import("./locales/zh-Hant.ts"),
-  ja: () => import("./locales/ja.ts"),
-  ko: () => import("./locales/ko.ts"),
-  fil: () => import("./locales/fil.ts"),
-  ms: () => import("./locales/ms.ts"),
-  sw: () => import("./locales/sw.ts"),
-  vi: () => import("./locales/vi.ts"),
-  pl: () => import("./locales/pl.ts"),
-  tr: () => import("./locales/tr.ts"),
-  uk: () => import("./locales/uk.ts"),
-  nl: () => import("./locales/nl.ts"),
-  it: () => import("./locales/it.ts"),
-  sv: () => import("./locales/sv.ts"),
   "zh-Hans": () => import("./locales/zh-Hans.ts"),
+  "zh-Hant": () => import("./locales/zh-Hant.ts"),
+  nl: () => import("./locales/nl.ts"),
+  fil: () => import("./locales/fil.ts"),
   fr: () => import("./locales/fr.ts"),
+  ka: () => import("./locales/ka.ts"),
   de: () => import("./locales/de.ts"),
+  el: () => import("./locales/el.ts"),
+  gu: () => import("./locales/gu.ts"),
+  ht: () => import("./locales/ht.ts"),
+  ha: () => import("./locales/ha.ts"),
   hi: () => import("./locales/hi.ts"),
   id: () => import("./locales/id.ts"),
+  it: () => import("./locales/it.ts"),
+  ja: () => import("./locales/ja.ts"),
+  kn: () => import("./locales/kn.ts"),
+  km: () => import("./locales/km.ts"),
+  ko: () => import("./locales/ko.ts"),
+  ku: () => import("./locales/ku.ts"),
+  ckb: () => import("./locales/ckb.ts"),
+  lo: () => import("./locales/lo.ts"),
+  mg: () => import("./locales/mg.ts"),
+  ms: () => import("./locales/ms.ts"),
+  ml: () => import("./locales/ml.ts"),
+  mr: () => import("./locales/mr.ts"),
+  ne: () => import("./locales/ne.ts"),
+  or: () => import("./locales/or.ts"),
+  om: () => import("./locales/om.ts"),
+  ps: () => import("./locales/ps.ts"),
   fa: () => import("./locales/fa.ts"),
+  pl: () => import("./locales/pl.ts"),
   "pt-BR": () => import("./locales/pt-BR.ts"),
   "pt-PT": () => import("./locales/pt-PT.ts"),
-  bn: () => import("./locales/bn.ts"),
-  ka: () => import("./locales/ka.ts"),
-  mg: () => import("./locales/mg.ts"),
   pa: () => import("./locales/pa.ts"),
   ru: () => import("./locales/ru.ts"),
+  si: () => import("./locales/si.ts"),
+  so: () => import("./locales/so.ts"),
   es: () => import("./locales/es.ts"),
+  sw: () => import("./locales/sw.ts"),
+  sv: () => import("./locales/sv.ts"),
+  ta: () => import("./locales/ta.ts"),
+  te: () => import("./locales/te.ts"),
+  th: () => import("./locales/th.ts"),
+  ti: () => import("./locales/ti.ts"),
+  tr: () => import("./locales/tr.ts"),
+  uk: () => import("./locales/uk.ts"),
+  ur: () => import("./locales/ur.ts"),
+  vi: () => import("./locales/vi.ts"),
 };
 
 const CATALOGS = new Map<LanguageCode, Locale>([[DEFAULT_LANGUAGE, en]]);
@@ -87,12 +106,21 @@ export interface PluralTranslator {
   (key: PluralKey, count: number, vars?: TranslationVars): string;
 }
 
+function intlLocale(
+  language: LanguageCode,
+  formatter: { supportedLocalesOf(locales: string): string[] },
+): string {
+  return formatter.supportedLocalesOf(language).length > 0
+    ? LANGUAGES[language].intlLocale
+    : LANGUAGES[DEFAULT_LANGUAGE].intlLocale;
+}
+
 const PLURAL_RULES = new Map<LanguageCode, Intl.PluralRules>();
 
 function pluralRules(language: LanguageCode): Intl.PluralRules {
   let rules = PLURAL_RULES.get(language);
   if (!rules) {
-    rules = new Intl.PluralRules(language);
+    rules = new Intl.PluralRules(intlLocale(language, Intl.PluralRules));
     PLURAL_RULES.set(language, rules);
   }
   return rules;
@@ -103,7 +131,7 @@ const NUMBER_FORMATS = new Map<LanguageCode, Intl.NumberFormat>();
 function formatNumber(language: LanguageCode, value: number): string {
   let format = NUMBER_FORMATS.get(language);
   if (!format) {
-    format = new Intl.NumberFormat(LANGUAGES[language].intlLocale);
+    format = new Intl.NumberFormat(intlLocale(language, Intl.NumberFormat));
     NUMBER_FORMATS.set(language, format);
   }
   return format.format(value);
@@ -122,12 +150,15 @@ function formatIsoDate(
   const key = `${language}:${month}`;
   let format = DATE_FORMATS.get(key);
   if (!format) {
-    format = new Intl.DateTimeFormat(LANGUAGES[language].intlLocale, {
-      year: "numeric",
-      month,
-      day: "numeric",
-      timeZone: "UTC",
-    });
+    format = new Intl.DateTimeFormat(
+      intlLocale(language, Intl.DateTimeFormat),
+      {
+        year: "numeric",
+        month,
+        day: "numeric",
+        timeZone: "UTC",
+      },
+    );
     DATE_FORMATS.set(key, format);
   }
   return format.format(date);
@@ -201,7 +232,7 @@ export function languageName(
 ): string {
   let names = DISPLAY_NAMES.get(inLanguage);
   if (!names) {
-    names = new Intl.DisplayNames([LANGUAGES[inLanguage].code], {
+    names = new Intl.DisplayNames([intlLocale(inLanguage, Intl.DisplayNames)], {
       type: "language",
     });
     DISPLAY_NAMES.set(inLanguage, names);

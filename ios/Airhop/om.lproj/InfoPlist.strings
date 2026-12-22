@@ -1,0 +1,10 @@
+/* Keys mirror ios/Airhop/Info.plist, the English copy. Guarded by npm run i18n:native. */
+
+"NSBluetoothAlwaysUsageDescription" = "Airhop meeshaalee dhiyoo mesh irra jiran waliin wal qunnamuuf Bluetooth fayyadama.";
+"NSLocalNetworkUsageDescription" = "Airhop geejjiba guddaaf (viidiyoo, faayiliiwwan gurguddaa) meeshaalee dhiyoo waliin kallattiin hidhachuuf neetworkii naannoo fayyadama.";
+"NSCameraUsageDescription" = "Airhop koodii QR qunnamtii sakatta'uuf, akkasumas suuraa fi viidiyoo namoota dhiyoo waliin qooddu kaasuuf kaameraa fayyadama.";
+"NSMicrophoneUsageDescription" = "Airhop ergaawwan sagalee fi viidiyoo waraabuuf, akkasumas sagalee battalaa namoota dhiyootti geessuuf maayikiroofoonii fayyadama.";
+"NSPhotoLibraryUsageDescription" = "Airhop suuraa fi viidiyoo karaa mesh qooduuf kuusaa suuraa kee fayyadama.";
+"NSPhotoLibraryAddUsageDescription" = "Airhop yeroo ati tokko olkaa'uu filattu, akkasumas yeroo koodii QR kee buufattu, suuraa fi viidiyoo kuusaa suuraa keetti olkaa'a.";
+"NSFaceIDUsageDescription" = "Airhop ati ta'uu kee raggaasisuuf Face ID fayyadama: yeroo cufiinsi appii banaa ta'e appii banuuf, akkasumas osoo gaalee deebisaa kee hin agarsiisin ykn eenyummaa kee gara bilbila haaraatti hin ce'isin dura.";
+"NSLocationWhenInUseUsageDescription" = "Airhop chaanaaliiwwan iddoo dhiyoo (daandii, magaalaa, biyya) keessa si kaa'uuf iddoo kee isa tilmaamaa fayyadama. Iddoon kee sirriin gonkumaa meeshaa kee irraa hin ba'u.";

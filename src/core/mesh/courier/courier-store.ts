@@ -96,7 +96,6 @@ export function computeRecipientTag(
   nowMs: number = Date.now(),
 ): Uint8Array {
   const epochDay = Math.floor(nowMs / (86400 * 1000));
-  // 4-byte BE u32 epoch day.
   const dayBuf = new Uint8Array(4);
   new DataView(dayBuf.buffer).setUint32(0, epochDay >>> 0, false);
   const message = new Uint8Array(TAG_CONTEXT.length + 4);
@@ -360,20 +359,18 @@ export class CourierStore {
     if (env.expiryMs < now) return false;
     // Reject an expiry past the policy lifetime. Without this a depositor sets
     // its own retention: one envelope stamped years out would hold a pool slot
-    // for as long as the app is installed. The slack absorbs clock skew between
-    // two phones, nothing more.
+    // for as long as the app is installed.
     if (env.expiryMs > now + ENVELOPE_TTL_MS + EXPIRY_SLACK_MS) return false;
     if (env.ciphertext.length > MAX_ENVELOPE_BYTES) return false;
 
     this.evictExpired();
 
     // Identical ciphertext is the same envelope. Merging keeps spray-and-wait a
-    // splitting scheme rather than a minting one, and duplicates are guaranteed
-    // rather than exotic: a sender seals once per pass and hands the same bytes
-    // to every courier in it, so any two of them meeting already hold what the
-    // other offers.
-    // A second entry would carry its own budget and its own sprayedTo, letting
-    // one message fill the bag and the mesh-wide copy count grow per encounter.
+    // splitting scheme rather than a minting one. Duplicates are routine: a
+    // sender hands the same bytes to every courier in a pass, so any two of
+    // them that meet already hold what the other offers. A second entry would
+    // carry its own budget and its own sprayedTo, letting one message fill the
+    // bag and the mesh-wide copy count grow per encounter.
     //
     // The budget rises only while nothing has been sprayed yet: before a spray
     // a carry-only copy may arrive ahead of the original and the larger is
@@ -506,7 +503,7 @@ export class CourierStore {
   // once the write is accepted, so a refused one leaves this peer eligible to be
   // sprayed again on the next encounter.
   //
-  // Four exclusions, each load-bearing:
+  // Four exclusions:
   //
   //   copies < 2   nothing to halve; a carry-only copy is the end of its branch
   //   sprayedTo    once per peer, not once per announce. Announces arrive
@@ -594,10 +591,8 @@ export class CourierStore {
   // contact's mail out of a full pool. A favorite is evicted only when the
   // incoming envelope is itself a favorite; otherwise the arrival is refused.
   //
-  // Not one score over tier and age: that always returns an index for a
-  // non-empty pool, which would make the "pool full, all favorites" refusal
-  // at the call site unreachable and let a verified envelope displace a
-  // favorite.
+  // Two passes rather than one score over tier and age, which would always find
+  // an index in a full pool, so a verified arrival could displace a favorite.
   private findEvictionCandidate(incoming: CourierTier): number {
     let bestIdx = -1;
     let bestAge = -1;

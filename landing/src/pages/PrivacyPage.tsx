@@ -323,14 +323,13 @@ export default function PrivacyPage() {
                 photo or voice note for someone out of Bluetooth range, or a
                 voice note to a group, is encrypted on your phone and uploaded
                 to a public Blossom media server, with the link and key sent
-                inside the private message or group post, as bitchat does. One
-                sent to you is fetched when you tap it, or on its own from a
-                verified contact or in a group. The server sees the IP address
-                of whoever uploads or fetches the file and when, never the
-                content, which the recipient checks against the digests the
-                message carries. Nothing is uploaded or fetched with the
-                internet switch off, or on iOS while Tor is on; on Android, Tor
-                covers both.
+                inside the private message or group post. One sent to you is
+                fetched when you tap it, or on its own from a verified contact
+                or in a group. The server sees the IP address of whoever uploads
+                or fetches the file and when, never the content, which the
+                recipient checks against the digests the message carries.
+                Nothing is uploaded or fetched with the internet switch off, or
+                on iOS while Tor is on; on Android, Tor covers both.
               </li>
               <li>
                 <strong>Third-party relays.</strong> Nostr relays are operated

@@ -1,18 +1,14 @@
 // The world every simulated phone lives in: one clock, one timeline, one set of
 // fabrics.
 //
-// There is exactly ONE clock here, and it is Jest's fake timers. Every device's
-// OS model, every native module, the real mesh-service's own setTimeouts, and
-// every fabric schedule onto it. That is not a convenience: it is the property
-// that makes the whole harness trustworthy. Two clocks would let the simulation
-// invent an interleaving that hardware cannot produce, and a race-condition
-// harness that reports impossible races is worse than no harness, because every
-// failure has to be argued about before it can be believed.
+// The one clock is Jest's fake timers. Every device's OS model, every native
+// module, the real mesh-service's own setTimeouts and every fabric schedule
+// onto it. Two clocks would let the simulation invent an interleaving that
+// hardware cannot produce, and no failure could then be believed.
 //
-// The merged timeline is the second half of the deal. A multi-device bug is
-// never explained by one device's log; it is explained by seeing device B's
-// scan start three milliseconds after device A's advertise stopped. So every
-// device writes into one ordered trace tagged with who it was.
+// The timeline is merged because a multi-device bug is not explained by one
+// device's log: every device writes into one ordered trace tagged with who it
+// was.
 //
 // A world also pins the two inputs a schedule depends on that nothing above
 // would otherwise fix: the wall clock starts at SIM_EPOCH_MS, and Math.random
@@ -30,8 +26,8 @@ export interface WorldEvent extends TraceEvent {
   who: string;
 }
 
-// The wall clock every world starts at. Fixed so a timestamp in a trace means
-// the same thing on every run; any instant would do, so long as it never moves.
+// The wall clock every world starts at. Any instant would do, so long as it
+// never moves.
 export const SIM_EPOCH_MS = Date.UTC(2026, 0, 1);
 
 // Modern fake timers hang their clock off the patched setTimeout. Checked
@@ -46,7 +42,7 @@ function fakeTimersInstalled(): boolean {
 
 export interface WorldOptions {
   seed?: number;
-  // Printed on failure so a red run can be re-run byte for byte.
+  // Printed with a failure.
   name?: string;
 }
 
@@ -83,18 +79,17 @@ export class World {
     return this.nowMs;
   }
 
-  // Everything a device does reads the time through this, so a device's OS
-  // model never counts its own milliseconds.
+  // A device's OS model reads the time through this rather than counting its
+  // own milliseconds.
   readonly clock = (): number => this.nowMs;
 
   // Epoch milliseconds, which is what a packet timestamp field carries.
   //
   // Distinct from `now`, which is elapsed simulated time and starts at 0. A
   // hand-forged packet stamped with `now` looks decades stale to the receiver's
-  // freshness window, so it is dropped for being old rather than for whatever
-  // the scenario was testing, and the test passes for the wrong reason.
-  // Anything building a packet by hand stamps it with this; app code already
-  // does, via Date.now() under the same fake timers.
+  // freshness window, so it is dropped for being old and the test passes for
+  // the wrong reason. Anything building a packet by hand stamps it with this;
+  // app code already does, via Date.now() under the same fake timers.
   readonly wallClock = (): number => Date.now();
 
   record(who: string, event: TraceEvent): void {
@@ -133,11 +128,10 @@ export class World {
   // (every native call is a Promise) land in a realistic order relative to
   // timers rather than all at once at the end.
   //
-  // The step size is a real trade. Too coarse and two events that a device would
-  // have seen milliseconds apart arrive in the same tick, hiding orderings. Too
-  // fine and a 60-second scenario takes 12,000 iterations. 5ms sits under the
-  // shortest thing anything in Airhop schedules (the 8ms voice relay jitter
-  // floor), so no scheduled event can be skipped over.
+  // The step size is a trade. Too coarse, and two events a device would have
+  // seen milliseconds apart arrive in the same tick, hiding orderings. Too
+  // fine, and a long scenario takes too many iterations. 5 ms sits under the
+  // shortest thing Airhop schedules, the 8 ms voice relay jitter floor.
   async advance(ms: number, stepMs = 5): Promise<void> {
     let remaining = ms;
     while (remaining > 0) {
@@ -152,21 +146,18 @@ export class World {
 
   // Advance until nothing is left to do, or the budget runs out.
   //
-  // "Quiet" is deliberately defined as no new trace lines and no frame on any
-  // medium, rather than no pending timers: Airhop always has pending timers
-  // (announce, gossip, outbox sweep), so waiting for an empty timer queue would
-  // never return. The question is whether "the network has stopped saying
-  // anything new", which is what convergence checks need. Frames count because
-  // a delivery writes no trace line: a relay hop or a sync answer would
-  // otherwise land after settle() had already called the room converged.
+  // "Quiet" means no new trace lines and no frame on any medium. Airhop always
+  // has pending timers (announce, gossip, outbox sweep), so waiting for an
+  // empty timer queue would never return. Frames count because a delivery
+  // writes no trace line: a relay hop or a sync answer would otherwise land
+  // after settle() had already called the room converged.
   //
-  // The step here is coarser than a precise advance() on purpose. Settling is
-  // about draining a network that has already been set in motion, not about
-  // observing a race, and jest.advanceTimersByTime runs every timer due inside
-  // the window in the right order either way. The only fidelity given up is the
-  // interleaving of promise continuations against timers within one 25ms slice,
-  // which no scenario asserts on, and it makes a crowded room finish in
-  // seconds instead of minutes.
+  // The step here is coarser than a precise advance() on purpose.
+  // jest.advanceTimersByTime runs every timer due inside the window in the
+  // right order either way. The only fidelity given up is the interleaving of
+  // promise continuations against timers within one 25 ms slice, which no
+  // scenario asserts on, and a crowded room finishes in seconds instead of
+  // minutes.
   async settle(budgetMs = 30_000, quietMs = 500): Promise<void> {
     let quietFor = 0;
     let lastCount = this.events.length;
@@ -194,9 +185,7 @@ export class World {
   //
   // Under fake timers a bare `await` on anything that schedules a timeout (a
   // mint round trip, store hydration, a retry backoff) deadlocks: the promise
-  // is waiting for a clock that only advances when somebody asks it to, and the
-  // await is what stopped anybody asking. Driving the clock while waiting is
-  // the only correct way to await app code from a scenario.
+  // waits for a clock that only advances when somebody asks it to.
   async resolve<T>(promise: Promise<T>, budgetMs = 60_000): Promise<T> {
     let settled = false;
     let value: T | undefined;
@@ -240,8 +229,8 @@ export class World {
       .join("\n");
   }
 
-  // The last N lines, which is what you actually want on a soak failure where
-  // the timeline is 40,000 rows long.
+  // The last N lines, for a soak failure whose timeline runs to tens of
+  // thousands of rows.
   formatTail(n = 120): string {
     const rows = this.events.slice(-n);
     return rows
@@ -259,15 +248,14 @@ export class World {
       try {
         fn();
       } catch {
-        // A teardown that throws must not hide the teardown after it, and the
-        // scenario has already made its findings by this point.
+        // A teardown that throws must not stop the teardowns after it.
       }
     }
     this.closers.length = 0;
     this.randomSpy.mockRestore();
-    // The event router is process-wide by necessity (see event-router.ts), so
-    // it outlives this world. Clear it, or the next scenario inherits these
-    // phones' subscriptions under the same device ids.
+    // The event router is process-wide (see event-router.ts), so it outlives
+    // this world. Clear it, or the next scenario inherits these phones'
+    // subscriptions under the same device ids.
     eventRouter().reset();
   }
 }

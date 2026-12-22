@@ -74,8 +74,7 @@ describe("computeMeshBanners", () => {
   });
 
   // Bluetooth off is only a blocker when it leaves nothing. Said over a working
-  // LAN or Wi-Fi Aware link it is false, and a red banner over a working mesh
-  // is how people learn to ignore the color.
+  // LAN or Wi-Fi Aware link it is false.
   it("softens Bluetooth-off while another local transport carries the mesh", () => {
     for (const inputs of [
       { lanState: "active" as const },
@@ -142,8 +141,7 @@ describe("computeMeshBanners", () => {
   });
 
   // Each blocker has to be nameable on its own, because each sends the user
-  // somewhere different. Collapsed into one boolean pair, they would say
-  // "Bluetooth permission needed" over a granted permission.
+  // somewhere different.
   it("gives every blocker its own banner and its own way out", () => {
     const cases: [
       MeshBannerInputs["bleBlocker"],
@@ -345,8 +343,7 @@ describe("computeMeshBanners", () => {
   });
 
   // Blockers must never be dismissible: hiding "Bluetooth is off" would leave
-  // an empty radar with nothing explaining it, which is the exact state this
-  // whole system exists to eliminate.
+  // an empty radar with nothing explaining it.
   it("never lets a hard blocker be dismissed away", () => {
     for (const blocker of [
       "adapter-off",
@@ -360,9 +357,8 @@ describe("computeMeshBanners", () => {
   });
 
   // The battery-saver note is informational, not a fault: the mesh is working,
-  // just looking around less often. It exists because the visible symptom (a
-  // peer taking half a minute to appear) is otherwise indistinguishable from
-  // the app being broken.
+  // just looking around less often. The visible symptom (a peer taking half a
+  // minute to appear) otherwise looks like the app being broken.
   it("explains a reduced scan the user would otherwise read as broken", () => {
     const banners = computeMeshBanners({ ...HEALTHY, powerSaving: true });
     const note = banners.find((b) => b.key === "power-saving");
@@ -406,19 +402,17 @@ describe("computeMeshBanners", () => {
   });
 });
 
-// A wrong clock is the one failure the freshness window can cause, and it is
-// completely silent from inside the app: every packet is held to a two-minute
-// window, so a drifted phone rejects everyone and is rejected by everyone. The
-// radio is fine, the links are up, and the room is empty, which reads as
-// "nobody is here" rather than "your clock is wrong".
+// A wrong clock is silent from inside the app: every packet is held to a
+// 2-minute window, so a drifted phone rejects everyone and is rejected by
+// everyone. The radio is fine, the links are up, and the room is empty, which
+// reads as "nobody is here".
 describe("clock skew banner", () => {
   it("says what is wrong and what to do about it", () => {
     const banners = computeMeshBanners({ ...HEALTHY, clockSkewed: true });
     expect(banners).toHaveLength(1);
     expect(banners[0].key).toBe("clock-skew");
     expect(banners[0].tone).toBe("caution");
-    // No action button: nothing in the app can set the system clock, and a
-    // button that cannot fix the thing it names is worse than prose.
+    // No action button: nothing in the app can set the system clock.
     expect(banners[0].action).toBeUndefined();
   });
 
@@ -470,8 +464,7 @@ describe("the Wi-Fi fast-path note", () => {
 
   // NEARBY_WIFI_DEVICES shares an OS permission group with the Bluetooth ones
   // from API 33, so the dialog that grants Bluetooth grants it too and this
-  // state is close to unreachable. A banner would carry more weight than the
-  // situation has.
+  // state is close to unreachable.
   it("says nothing about a near-unreachable permission state", () => {
     expect(
       computeMeshBanners({ ...HEALTHY, wifiFastPath: "permission" }),

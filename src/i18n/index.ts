@@ -24,33 +24,52 @@ import {
 } from "./languages";
 import { am } from "./locales/am";
 import { ar } from "./locales/ar";
+import { as } from "./locales/as";
 import { bn } from "./locales/bn";
+import { ckb } from "./locales/ckb";
 import { de } from "./locales/de";
+import { el } from "./locales/el";
 import { en } from "./locales/en";
 import { es } from "./locales/es";
 import { fa } from "./locales/fa";
 import { fil } from "./locales/fil";
 import { fr } from "./locales/fr";
+import { gu } from "./locales/gu";
+import { ha } from "./locales/ha";
 import { hi } from "./locales/hi";
+import { ht } from "./locales/ht";
 import { id } from "./locales/id";
 import { it } from "./locales/it";
 import { ja } from "./locales/ja";
 import { ka } from "./locales/ka";
+import { km } from "./locales/km";
+import { kn } from "./locales/kn";
 import { ko } from "./locales/ko";
+import { ku } from "./locales/ku";
+import { lo } from "./locales/lo";
 import { mg } from "./locales/mg";
+import { ml } from "./locales/ml";
+import { mr } from "./locales/mr";
 import { ms } from "./locales/ms";
 import { my } from "./locales/my";
 import { ne } from "./locales/ne";
 import { nl } from "./locales/nl";
+import { om } from "./locales/om";
+import { or } from "./locales/or";
 import { pa } from "./locales/pa";
 import { pl } from "./locales/pl";
+import { ps } from "./locales/ps";
 import { ptBR } from "./locales/pt-BR";
 import { ptPT } from "./locales/pt-PT";
 import { ru } from "./locales/ru";
+import { si } from "./locales/si";
+import { so } from "./locales/so";
 import { sv } from "./locales/sv";
 import { sw } from "./locales/sw";
 import { ta } from "./locales/ta";
+import { te } from "./locales/te";
 import { th } from "./locales/th";
+import { ti } from "./locales/ti";
 import { tr } from "./locales/tr";
 import type { Locale, PluralKey, TranslationKey } from "./locales/types";
 import { uk } from "./locales/uk";
@@ -67,39 +86,58 @@ export { upperCase } from "./upper-case";
 
 // ---- The catalogs ----
 //
-// Adding a language is one line here plus its file. The value is a `Locale`,
-// derived from `en.ts`, so a catalog missing a key does not compile: no coverage
-// threshold, no partial state, no runtime fallback.
-const REAL: Partial<Record<LanguageCode, Locale>> = {
-  en,
+// Adding a language is one line here plus its file. A language without a
+// catalog does not compile, and neither does a catalog missing a key: no
+// coverage threshold, no partial state, no runtime fallback.
+const REAL: Record<Exclude<LanguageCode, typeof PSEUDO_LANGUAGE>, Locale> = {
   am,
   ar,
+  as,
   bn,
+  ckb,
   de,
+  el,
+  en,
   es,
   fa,
   fil,
   fr,
+  gu,
+  ha,
   hi,
+  ht,
   id,
   it,
   ja,
   ka,
+  km,
+  kn,
   ko,
+  ku,
+  lo,
   mg,
+  ml,
+  mr,
   ms,
   my,
   ne,
   nl,
+  om,
+  or,
   pa,
   pl,
+  ps,
   "pt-BR": ptBR,
   "pt-PT": ptPT,
   ru,
+  si,
+  so,
   sv,
   sw,
   ta,
+  te,
   th,
+  ti,
   tr,
   uk,
   ur,
@@ -119,7 +157,8 @@ export const PICKER_LANGUAGES: LanguageCode[] = __DEV__
   ? [...LANGUAGE_ORDER, PSEUDO_LANGUAGE]
   : LANGUAGE_ORDER;
 
-export function isShipped(code: LanguageCode): boolean {
+// False for a stored preference this build has no catalog for.
+function isShipped(code: LanguageCode): boolean {
   return CATALOGS[code] !== undefined;
 }
 
@@ -132,12 +171,14 @@ function catalogFor(code: LanguageCode): Locale {
 // What "system" means: the first of the phone's preferred languages that has a
 // catalog, sampled once and re-sampled on the foreground edge.
 
-// Retired codes a device still reports: `tl` for Filipino on Android, `in` the
-// legacy Java Indonesian. Chinese and Portuguese stay out of it, since
-// both have two variants and resolve below rather than through one alias.
+// Retired codes a device still reports: `in`, Java's legacy Indonesian, and `tl`
+// for Filipino on Android. `kmr` is Kurmanji's ISO 639-3 code, which CLDR folds
+// into `ku`. Chinese and Portuguese stay out of it, since both have two
+// variants and resolve below rather than through one alias.
 const LANGUAGE_ALIASES: Record<string, LanguageCode> = {
-  tl: "fil",
   in: "id",
+  kmr: "ku",
+  tl: "fil",
 };
 
 // The first of the phone's preferred languages that ships, the way both OSes
@@ -146,7 +187,7 @@ const LANGUAGE_ALIASES: Record<string, LanguageCode> = {
 export function languageForTags(tags: readonly string[]): LanguageCode {
   for (const tag of tags) {
     const code = matchTag(tag);
-    if (code !== null && isShipped(code)) return code;
+    if (code !== null) return code;
   }
   return DEFAULT_LANGUAGE;
 }
@@ -162,6 +203,10 @@ function matchTag(tag: string): LanguageCode | null {
   // script with no letters in common, so it is no match. Android's resource
   // layer already declines it on script; this is the same rule in JavaScript.
   if (/^pa[-_](PK|Arab)/i.test(tag)) return null;
+
+  // The script picks the Kurdish catalog, never the region: Arabic script is
+  // Sorani, and a bare `ku` is Kurmanji to CLDR and both OSes.
+  if (/^(ku|kmr)[-_]Arab/i.test(tag)) return "ckb";
 
   const base = tag.split("-")[0];
   // Neither two-variant language may match on its base alone: guessing
@@ -257,8 +302,8 @@ export type LanguagePreference = LanguageCode | "system";
 // What a preference means right now, before the direction rule is applied.
 export function resolvePreference(pref: LanguagePreference): LanguageCode {
   const code = pref === "system" ? getDeviceLanguage() : pref;
-  // A device language, or a preference written by a build that shipped more
-  // languages than this one, may name a code with no catalog.
+  // A preference written by a build that shipped more languages than this one
+  // may name a code with no catalog.
   return isShipped(code) ? code : DEFAULT_LANGUAGE;
 }
 
@@ -273,7 +318,7 @@ export function activeLanguage(pref: LanguagePreference): LanguageCode {
 // picker can say so instead of looking broken.
 //
 // The second clause is a first launch on a right-to-left phone set to a
-// language Airhop does not ship (Hebrew, Pashto): React Native mirrors the
+// language Airhop does not ship (Hebrew, Sindhi): React Native mirrors the
 // frame from the device locale, the fallback is English, and no shipped
 // language fits the frame. English is rendered, but mirrored until a restart
 // lets `applyLayoutDirection` take hold.
@@ -287,8 +332,7 @@ export function needsRelaunch(pref: LanguagePreference): boolean {
 
 // Pinning direction to the app's language matters even for a left-to-right one:
 // React Native otherwise mirrors the whole layout on a device set to Arabic or
-// Hebrew, putting English text in a right-to-left frame. Pinned, the app looks
-// the same everywhere, the guarantee the bundled catalog gives the text.
+// Hebrew, putting English text in a right-to-left frame.
 //
 // Takes effect on the next launch, so the language is recorded for `initI18n`
 // to read back. Called at boot and again whenever the wanted language moves,
@@ -450,10 +494,9 @@ export function isPluralKey(key: string): key is PluralKey {
 // number the app renders.
 //
 // The grouping is the useful half: Hindi, Punjabi and Tamil group by lakh,
-// Georgian by thin space. The digits are not, because `utils/format.ts` pins
-// machine data to Latin and `catalog.test.ts` forbids a catalog its own
-// numerals; a locale-native digit here would be the one source of a second digit
-// system in one sentence. Bengali, Burmese and Persian are the three affected.
+// Georgian by thin space. Native digits would put a second digit system in one
+// sentence, since `utils/format.ts` pins machine data to Latin and
+// `catalog.test.ts` forbids a catalog its own numerals.
 //
 // Requested through the BCP-47 extension rather than the `numberingSystem`
 // option, for the reason `latinLocale()` gives: Hermes ships a partial Intl, and
@@ -466,9 +509,8 @@ function formatCount(language: LanguageCode, count: number): string {
     try {
       format = new Intl.NumberFormat(`${language}-u-nu-latn`);
     } catch {
-      // Hermes carries a partial Intl and an OEM may carry less. A plain
-      // decimal is a worse number than a grouped one, and far better than a
-      // screen that throws while rendering a list.
+      // Hermes carries a partial Intl. An ungrouped number beats a screen that
+      // throws.
       format = { format: (n: number) => String(n) } as Intl.NumberFormat;
     }
     COUNT_FORMATS.set(language, format);
@@ -501,11 +543,8 @@ function getTPlural(language: LanguageCode): PluralTranslator {
   if (translator === undefined) {
     translator = (key, count, vars) => {
       const forms = catalogFor(language).plurals[key];
-      // The exact match first, as ICU orders it. The `?? forms.other` is
-      // unreachable while `catalog.test.ts` holds every catalog to
-      // `PLURAL_CATEGORIES`, and kept because the type cannot prove it: every
-      // category but `other` is optional, and `other` is the one CLDR
-      // guarantees everywhere.
+      // The exact match first, as ICU orders it. `?? forms.other` is for the
+      // type, which makes every category but `other` optional.
       const template =
         (count === 1 ? forms["=1"] : undefined) ??
         forms[selectPlural(language, count)] ??

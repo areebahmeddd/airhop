@@ -41,7 +41,7 @@ export function sendsMediaRemotely(
 export type RemoteMediaSendResult = "sent" | "dropped" | "failed";
 
 // Uploads the file and sends the marker for row `messageID`, then the caption
-// as a DM of its own, as Airhop sends one to bitchat beside a mesh file.
+// as a DM of its own.
 export async function sendRemoteMedia(
   channel: string,
   messageID: string,

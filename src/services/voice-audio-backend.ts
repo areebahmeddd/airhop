@@ -5,7 +5,6 @@
 // Everything above these two classes is platform-agnostic: the burst wire
 // format, the jitter buffer, the relay policy. Everything below them is
 // AudioRecord/MediaCodec on Android and AVAudioEngine/AVAudioConverter on iOS.
-// This file is the seam, and it is deliberately thin.
 //
 // If the native module is missing (a platform where it did not register),
 // `isLiveVoiceAvailable` reports false and holding the mic records a voice
@@ -149,13 +148,11 @@ export class NativeAudioPlayback implements AudioPlaybackBackend {
   // The speaker has gone quiet: no burst is playing and none is about to.
   //
   // Playing a burst puts the audio session into the recording-capable state the
-  // native module needs, and nothing else takes it back out: every existing
-  // path that restores it hangs off the microphone being released, and a
-  // listener who never talks never releases anything. Left there, the session
-  // stays active and ducking, so the podcast a user was half-listening to is
-  // quieter for the rest of the app's life. Whoever owns this decides whether
-  // handing it back is safe right now; see mesh-service, which is the layer
-  // that knows whether the microphone is also in use.
+  // native module needs, and the other paths that restore it hang off the
+  // microphone being released, which a listener who never talks never does.
+  // Left there, the session stays active and keeps ducking other apps' audio.
+  // mesh-service decides whether handing it back is safe, since it knows
+  // whether the microphone is also in use.
   private readonly onIdle: () => void;
   private levelSub: EventSubscription | null = null;
 

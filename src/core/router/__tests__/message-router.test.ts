@@ -492,7 +492,7 @@ describe("MessageRouter", () => {
     ).toBeNull();
   });
 
-  // lastSeenMs is refreshed only by ANNOUNCE, which arrives on a 15-30s jitter.
+  // An idle peer is heard only through its ANNOUNCE, on a 15-30 s jitter.
   // A DIRECT_PEER_TTL_MS under that ceiling hides a peer on a live link from
   // `get()` for part of every cycle, and the DM path resolves its session
   // through `get()`. Messages would then be dropped with no error and no retry,
@@ -745,10 +745,10 @@ describe("message ID (cross-transport dedupe)", () => {
 // covers the steady state but loses the race: whoever announces first wins the
 // pin, and the real peer can then never correct it.
 //
-// State that arrives inside a completed Noise session is different in kind: a
-// session only completes when the remote static key hashes to the claimed peer
-// ID, so it proves possession of the private key. These tests pin the ordering
-// that follows: proven beats assumed, and assumed never overwrites proven.
+// A Noise session only completes when the remote static key hashes to the
+// claimed peer ID, so state that arrives inside one proves possession of the
+// private key. These tests pin the ordering that follows: proven beats assumed,
+// and assumed never overwrites proven.
 describe("PeerRegistry: authenticated peer state", () => {
   const PEER = "aabbccdd00112233";
   const ANNOUNCED_KEY = new Uint8Array(32).fill(0x11);
@@ -780,8 +780,6 @@ describe("PeerRegistry: authenticated peer state", () => {
     expect(r.hasAuthenticatedCapability(PEER, CAP_MEDIA)).toBe(true);
   });
 
-  // The heal. TOFU binds whoever announced first; a proof means possession of
-  // the real Noise private key, which no observer can fake.
   test("a proof corrects a trust-on-first-use pin", () => {
     const r = withAnnouncedPeer();
     r.setAuthenticatedState(PEER, PROVEN_KEY, CAP_MEDIA);

@@ -11,9 +11,9 @@
 // content-size change for this function to see. Everything else arrives here.
 //
 // A peer's message never moves the reader. The jump-to-latest pill offers the
-// trip with a count of what has arrived, and the choice stays theirs.
+// trip with a count of what has arrived.
 //
-// A chat list is told "your content is now this tall" for two very different
+// A chat list is told "your content is now this tall" for two different
 // reasons, and it cannot tell them apart from the event alone:
 //
 //   * the list is measuring itself: FlatList reports once per batch it
@@ -21,11 +21,10 @@
 //     changed, and an image finishing layout produces another later,
 //   * a message actually arrived.
 //
-// Treating the first kind as the second is what makes a thread appear to scroll
-// itself down several times when you reopen it: the same landing, performed
-// once per batch, animated. So the decision is made here, from the reader's
-// position and whether the message count moved, and it is the same rule for
-// every caller.
+// Treating the first kind as the second makes a reopened thread appear to
+// scroll itself down several times: the same landing, once per batch, animated.
+// So the decision is made here, from the reader's position and whether the
+// message count moved.
 
 export interface ThreadScrollInput {
   // The reader has not taken hold of the list yet: no drag, no jump to a
@@ -51,17 +50,13 @@ export function resolveThreadScroll({
   countChanged,
   ownMessage,
 }: ThreadScrollInput): ThreadScroll {
-  // Your own message is the one thing that earns the trip regardless of where
-  // you were reading, because sending IS the request to be at the end: the
-  // message went to the bottom of the thread, and a composer that files your
-  // words somewhere off screen reads as a failed send. Every chat app answers a
-  // send the same way, and it is the only exception to the rule below.
+  // Sending is the request to be at the end, wherever you were reading: a
+  // composer that files your words somewhere off screen reads as a failed send.
+  // The only exception to the rule below.
   if (ownMessage) return "animated";
-  // Scrolling up is a deliberate act: reading back, quoting something, looking
-  // at an old photo. Yanking someone to the bottom because a peer typed, or
-  // because an image two screens up finished loading, is the single most
-  // disruptive thing a chat list can do. The jump-to-latest pill offers the
-  // trip instead, and the choice stays theirs.
+  // Scrolling up is deliberate: reading back, quoting something, looking at an
+  // old photo. A peer's message, or an image two screens up finishing its load,
+  // must not pull the reader away from it.
   if (!landing && !atBottom) return "none";
   return countChanged ? "animated" : "instant";
 }
@@ -83,13 +78,10 @@ export interface LandingSettleInput {
   // Distance from the end the last scroll event reported, or null if none has
   // come back since the last placement.
   distanceFromBottom: number | null;
-  // How far off the end still counts as arrived. Deliberately much tighter than
-  // the "has the reader wandered off" tolerance: those are different questions.
-  // Deciding somebody drifted away can afford to be generous, because being
-  // wrong only shows a pill they can ignore. Deciding a placement landed
-  // cannot, because being wrong is the bug: a gap of well under one bubble is
-  // exactly what this exists to close, and a generous threshold would call it
-  // arrived and walk away.
+  // How far off the end still counts as arrived. Much tighter than the "has the
+  // reader wandered off" tolerance: being wrong about that only shows a pill
+  // they can ignore, while a landing a fraction of a bubble short is the bug
+  // this exists to close.
   tolerance: number;
 }
 
@@ -98,8 +90,7 @@ export function resolveLandingSettle({
   tolerance,
 }: LandingSettleInput): LandingSettle {
   // No scroll event since the last placement means no evidence of arriving.
-  // Correct rather than assume: scrolling to an end you are already at costs
-  // nothing, while skipping it is the whole defect.
+  // Scrolling to an end you are already at costs nothing.
   if (distanceFromBottom === null) return "correct";
   return distanceFromBottom > tolerance ? "correct" : "finish";
 }

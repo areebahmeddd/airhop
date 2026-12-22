@@ -36,6 +36,13 @@ describe("scoreMatch", () => {
     expect(score("भंडारण और डेटा", "डेटा")).toBe(2);
   });
 
+  it("does not start a word after a zero-width non-joiner", () => {
+    // The Telugu suffix "in" on "phone" is not a word of its own.
+    expect(
+      score("\u0c2b\u0c4b\u0c28\u0c4d\u200c\u0c32\u0c4b", "\u0c32\u0c4b"),
+    ).toBe(0);
+  });
+
   it("keeps a short match inside unspaced Han, kana and Thai", () => {
     expect(score("隐藏通知预览", "预览")).toBe(1);
     expect(score("通知のプレビューを隠す", "隠す")).toBe(1);

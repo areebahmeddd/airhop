@@ -550,9 +550,8 @@ describe("bareToken bounds", () => {
 
 describe("satsToBtc", () => {
   it("shifts the decimal point without rounding", () => {
-    // A sat is exactly 1e-8 BTC, so every one of these is exact rather than
-    // approximate. Dividing by 1e8 in floating point is what would introduce
-    // error, and a balance that rounds up is a balance that lies.
+    // A sat is exactly 1e-8 BTC, so every one of these is exact. Dividing by
+    // 1e8 in floating point would introduce error, and could round up.
     expect(satsToBtc(100_000_000)).toBe("1");
     expect(satsToBtc(21_500)).toBe("0.000215");
     expect(satsToBtc(1)).toBe("0.00000001");

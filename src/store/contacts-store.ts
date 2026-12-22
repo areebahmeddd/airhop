@@ -70,17 +70,13 @@ export interface Contact {
   //
   // `nickname` is what the peer calls themselves, and it must survive being
   // relabeled: the contact sheet shows both, so "who they say they are" stays
-  // checkable after you have renamed them to something you recognize. Writing
-  // your label over theirs would destroy the only copy of it you hold.
+  // checkable after a rename.
   //
-  // Never leaves the device. It is not announced, not carried in a card, and
-  // not what anyone else sees.
-  //
-  // Available for any contact whose keys we hold, see setLocalNickname.
+  // Never leaves the device. Available for any contact whose keys we hold, see
+  // setLocalNickname.
   localNickname?: string;
   // When the confirmation happened, which is not when the contact was saved.
-  // Holding them apart is what lets `addContact` keep the earliest `addedAtMs`
-  // unconditionally. Written with `verification`, never without it.
+  // Written with `verification`, never without it.
   verifiedAtMs?: number;
   // Whether this contact may Ring you: an alert that rings/vibrates through
   // mute until acknowledged. Absent or false means no. A per-contact grant,
@@ -124,9 +120,7 @@ interface ContactsState {
   contacts: Record<string, Contact>;
 
   // Save or update a contact. Merges onto an existing record and can never
-  // weaken one, whichever caller writes it. The policy lives here rather than
-  // in the callers, because a rule several of them have to remember is not a
-  // rule:
+  // weaken one, whichever caller writes it:
   //
   //   source           never decreases (see SOURCE_RANK)
   //   verification     kept once earned; only a write carrying one may set it
@@ -140,12 +134,11 @@ interface ContactsState {
   //                    (replaceNostrPubkey)
   //   noise/signing    filled when absent, replaced only by an in-person scan
   //
-  // The last is the security-relevant one. `signingPubKeyHex` is not a display
-  // field: mesh-service checks every signature against it ahead of any key an
-  // announce pinned, and refuses an announce that contradicts it, which is what
-  // stops someone announcing first after a restart. The registry already
-  // refuses an over-the-air re-pin, and this holds the durable copy to the
-  // same rule.
+  // The last is the security-relevant one. mesh-service checks every signature
+  // against `signingPubKeyHex` ahead of any key an announce pinned, and refuses
+  // an announce that contradicts it, which is what stops someone announcing
+  // first after a restart. The registry already refuses an over-the-air re-pin,
+  // and this holds the durable copy to the same rule.
   addContact: (contact: Contact) => void;
   // Save a peer as an unverified contact if not already saved. The one entry
   // point for the Signal-style "people you message are kept" behavior, so
@@ -205,10 +198,7 @@ interface ContactsState {
   //
   // Gated on holding their keys, not on verification. The label is typed
   // against one specific peer ID and never leaves the device, so no attacker
-  // can cause one, and the sheet keeps `ownNicknameFor` beside it so the
-  // claimed identity stays checkable after a rename. A label on an identity the
-  // app cannot address is a label on nothing, which is the case the gate still
-  // refuses.
+  // can cause one, and the sheet keeps `ownNicknameFor` beside it.
   setLocalNickname: (peerID: string, nickname: string) => void;
   // Grant or revoke Ring for one contact. Same key gate as setLocalNickname.
   setAllowRing: (peerID: string, allow: boolean) => void;
@@ -227,7 +217,6 @@ interface ContactsState {
 }
 
 // Fold an incoming record onto what is stored, per the rules on `addContact`.
-// Pure, so the policy is one testable function rather than four conventions.
 function mergeContact(prior: Contact | undefined, next: Contact): Contact {
   if (prior === undefined) {
     // A camera scan confirms as it imports, so stamp both here rather than
@@ -244,9 +233,8 @@ function mergeContact(prior: Contact | undefined, next: Contact): Contact {
     SOURCE_RANK[next.source] > SOURCE_RANK[prior.source]
       ? next.source
       : prior.source;
-  // Only an in-person write may replace keys already held. Anything else fills
-  // an empty slot and nothing more. See addContact for why the signing key is
-  // not merely cosmetic.
+  // Only an in-person write may replace keys already held; anything else fills
+  // an empty slot. See addContact for why.
   const mayReplaceKeys = next.source === "qr";
   const pick = (priorKey: string, nextKey: string): string => {
     if (priorKey.length === 0) return nextKey;
@@ -483,18 +471,14 @@ export const useContactsStore = create<ContactsState>()(
         return get().contacts[peerID];
       },
 
-      // Your own label wins over theirs. Everything downstream reads names
-      // through here, so one line puts a local nickname on the DM list, the
-      // radar, channel messages and notifications at once.
+      // Your own label wins over theirs. Every screen reads names through here.
       nicknameFor(peerID) {
         const contact = get().contacts[peerID];
         const name = contact?.localNickname ?? contact?.nickname;
         return name !== undefined && name.length > 0 ? name : undefined;
       },
 
-      // What the peer calls themselves, ignoring any label you have put on
-      // them. The contact sheet shows this beside your name for them, so the
-      // identity you verified stays checkable after renaming.
+      // Shown beside your name for them on the contact sheet.
       ownNicknameFor(peerID) {
         const nickname = get().contacts[peerID]?.nickname;
         return nickname !== undefined && nickname.length > 0

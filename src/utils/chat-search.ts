@@ -2,9 +2,7 @@
 // content matches ("Messages") for the search bar above the chat list.
 //
 // Deterministic scoring only: prefix match > word-boundary match > any
-// substring match, recency as the tiebreaker within a score tier. No fuzzy
-// matching, no external dependency: this is what the query actually needs
-// to read as "top hits" instead of a raw chronological dump.
+// substring match, recency as the tiebreaker within a score tier.
 
 import {
   hasRemoteMediaMarkerPrefix,
@@ -18,12 +16,11 @@ import { conversationDisplayName } from "./conversation-display-name";
 import { formatTokenSummary } from "./format";
 import { messagePreviewText } from "./message-preview";
 import { messageBody } from "./message-text";
-import { scoreMatch, searchKey } from "./search-text";
+import { scoreMatch, searchKey, ZWNJ } from "./search-text";
 import { isCharacterBoundary, truncateToCodePoints } from "./utf8-budget";
 
-// Message results are capped so the results view never renders an unbounded
-// list. The underlying scan is cheap (messages are capped per-channel at
-// the store level already), so this cap is purely a display concern.
+// Capped so the results view never renders an unbounded list. The scan itself
+// is cheap, since the store caps messages per thread.
 const MAX_MESSAGE_RESULTS = 40;
 // Characters of context shown on each side of the match in a snippet.
 const SNIPPET_RADIUS = 30;
@@ -218,36 +215,50 @@ export function searchableMessageText(message: ChatMessage): string {
   return parts.join(" ").trim() || messagePreviewText(message);
 }
 
-// One canonical form for matching, one for showing, from the same text.
+// One form for matching, one for showing, from the same text. Both come back
+// together because `buildSnippet` slices by index, so a snippet cut from a
+// different string than the one matched highlights the wrong characters.
 //
-// NFC for the reason `mentionsNickname` gives: two keyboards emit the same
-// accented character differently, which Vietnamese and Korean hit hardest.
-// Isolates stripped because a system row is searched through `messageBody`, and
-// a query never contains them.
-//
-// Both come back together because `buildSnippet` slices by index, so a snippet
-// cut from a different string than the one matched highlights the wrong
-// characters. Lowercasing is length-preserving except for Turkish "İ", where
-// `display` steps down to the folded form to keep every offset valid.
+// Lowercasing is length-preserving except for Turkish "İ", where `display`
+// steps down to the folded form to keep every offset valid.
 interface Searchable {
   // Matched against. Never rendered.
   hay: string;
-  // Rendered. Same length as `hay`, so an index into one is an index into both.
+  // Rendered. The same characters as `hay` plus any zero-width non-joiner,
+  // which `displayIndex` steps over.
   display: string;
 }
 
 function searchable(text: string): Searchable {
   const display = stripIsolates(text.normalize("NFC"));
-  const hay = display.toLowerCase();
-  return { hay, display: hay.length === display.length ? display : hay };
+  const lower = display.toLowerCase();
+  return {
+    hay: searchKey(text),
+    display: lower.length === display.length ? display : lower,
+  };
 }
 
+// Where the character at `hayIndex` sits in `display`.
+function displayIndex(display: string, hayIndex: number): number {
+  let index = 0;
+  for (let seen = 0; index < display.length; index++) {
+    if (display[index] === ZWNJ) continue;
+    if (seen === hayIndex) break;
+    seen++;
+  }
+  return index;
+}
+
+// `hayIndex` and `hayLength` locate the match in `hay`; `text` is `display`.
 function buildSnippet(
   text: string,
-  matchIndex: number,
-  matchLength: number,
+  hayIndex: number,
+  hayLength: number,
 ): { snippet: string; matchStart: number; matchEnd: number } {
-  const afterMatch = matchIndex + matchLength;
+  const matchIndex = displayIndex(text, hayIndex);
+  // From the match's last character rather than the one after it, which keeps a
+  // joiner that follows out of the highlight.
+  const afterMatch = displayIndex(text, hayIndex + hayLength - 1) + 1;
   // Each edge moves inward to a character boundary, so the window never opens
   // on half an emoji or a mark cut from its letter.
   let start = Math.max(0, matchIndex - SNIPPET_RADIUS);
@@ -258,7 +269,11 @@ function buildSnippet(
   const suffix = end < text.length ? "…" : "";
   const snippet = prefix + text.slice(start, end) + suffix;
   const matchStart = prefix.length + (matchIndex - start);
-  return { snippet, matchStart, matchEnd: matchStart + matchLength };
+  return {
+    snippet,
+    matchStart,
+    matchEnd: matchStart + (afterMatch - matchIndex),
+  };
 }
 
 export function searchChats(query: string, channels: string[]): ChatHit[] {
@@ -278,9 +293,8 @@ export function searchChats(query: string, channels: string[]): ChatHit[] {
     });
   }
   return hits.sort(
-    // Ordered in the language being read, not the runner's: `localeCompare`
-    // with no locale asks the engine for its default, which is the device's and
-    // therefore the one value that differs from the app's.
+    // Ordered in the language being read: `localeCompare` with no locale uses
+    // the device's, which may not be the app's.
     (a, b) =>
       b.score - a.score ||
       a.displayName.localeCompare(b.displayName, getLanguage()),

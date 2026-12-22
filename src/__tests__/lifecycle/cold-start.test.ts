@@ -1,9 +1,6 @@
 // What happens between tapping the icon and having a mesh: permissions, the
 // radios and the choices a launch restores, then what launch reads from the
 // keychain and what it refuses to boot.
-//
-// Every check asserts what a CORRECT app does. The traces printed on failure
-// say why, and are worth reading when one goes red.
 
 jest.mock("@bridge/NativeAirhopBLE", () => ({
   __esModule: true,
@@ -80,8 +77,7 @@ installOfflineWebSocket();
 
 // How long a fresh grant takes to become effective in the Bluetooth stack (see
 // permissionSettleMs in os.ts). Airhop retries until the stack accepts rather
-// than waiting a flat delay, which is correct on a slow device and instant on a
-// fast one.
+// than waiting a flat delay.
 const REAL_GRANT_SETTLE_MS = 600;
 
 // A phone with working Wi-Fi Aware. Without one the shim answers as a phone
@@ -261,7 +257,7 @@ describe("cold start and permissions", () => {
 
   // Picking "Approximate" must not stop the mesh. The manifest gives
   // BLUETOOTH_SCAN the neverForLocation flag, so the scanner is outside
-  // location's reach; without it this is the worst first run the app can have.
+  // location's reach.
   test("S04 Android 12+ with location refused and the OS toggle off: the mesh is unaffected", async () => {
     const os = new DeviceOS({
       platform: "android",
@@ -323,7 +319,6 @@ describe("cold start and permissions", () => {
       os.setPermission(p, "denied");
     }
 
-    // Cold relaunch.
     native = androidDevice(os);
     app = new AppShell({ os, answer: () => "granted" });
     app.bootJsRuntime();
@@ -527,10 +522,9 @@ describe("cold start and permissions", () => {
     await os.advance(500);
     v.check("scanning to begin with", native.scanning);
 
-    // Android allows about five scan starts per 30 second window and silently
+    // Android allows about five scan starts per 30-second window and silently
     // refuses the rest. The duty cycle plus a couple of power-mode changes can
-    // reach that, and without this event the app would go blind with the radar
-    // still spinning.
+    // reach that, and the app would go blind with the radar still spinning.
     native.simulateScanFailure(6);
     await os.advance(1000);
 
@@ -622,9 +616,8 @@ describe("cold start and permissions", () => {
   //
   // Native answers UNSUPPORTED when bluetoothLeAdvertiser is null. Treated as a
   // transient refusal, it would have reconcileOnce retry on a backoff capped at
-  // five seconds for as long as the mesh ran. The answer cannot change, so that
-  // loop would produce nothing but battery and log spend, plus a user who could
-  // see everyone and had no idea why nobody answered.
+  // 5 s for as long as the mesh ran, and the user would see everyone with no
+  // idea why nobody answered.
   test("S13 a device that cannot advertise is asked once, and told so", async () => {
     const os = new DeviceOS({
       platform: "android",
@@ -641,7 +634,7 @@ describe("cold start and permissions", () => {
     app = new AppShell({ os });
     app.bootJsRuntime();
     await app.startMeshWithPermissions();
-    // Far longer than the 5s backoff cap, so a retry loop would be obvious.
+    // Far longer than the 5 s backoff cap, so a retry loop would show.
     await os.advance(60_000);
 
     v.check("process survived", os.crashed === null, os.crashed ?? undefined);
@@ -685,9 +678,9 @@ describe("cold start and permissions", () => {
     v.assert();
   });
 
-  // Invisible is a choice about who can see this phone, so it has to outlive
-  // the process: a reopen, the language restart and a boot start must never
-  // put the advertisement back on air behind the user's back.
+  // Invisible has to outlive the process: a reopen, the language restart and a
+  // boot start must never put the advertisement back on air behind the user's
+  // back.
   test("S35 Invisible survives a relaunch and a boot start without advertising", async () => {
     const os = new DeviceOS({ platform: "android", apiLevel: 34 });
     os.setPermission("android.permission.BLUETOOTH_SCAN", "granted");
@@ -871,8 +864,8 @@ describe("cold start and permissions", () => {
   // read already says all is well. JS records "not advertising"; native keeps
   // the intent and acts on it once the manager comes up. Away inside that
   // window sees no advertising to stop, so only the shutdown path's forced
-  // stops clear the latch. Without them the manager coming up announces a user
-  // who just chose to be invisible.
+  // stops clear the latch, or the manager coming up announces a user who just
+  // chose to be invisible.
   test("S20 iOS stays invisible after Away lands on a latched start", async () => {
     const os = new DeviceOS({ platform: "ios" });
     const v = new Verdict(

@@ -171,10 +171,8 @@ describe("replaying a stored preview", () => {
       const first = await wallet.completeSwap(preview);
       expect(first.keep.length).toBeGreaterThan(0);
 
-      // The mint caches by request, so an identical replay is answered from the
-      // cache rather than treated as a second spend. That the outputs come back
-      // the same is the recovery working; that the BODY is the same is why it
-      // could.
+      // The mint caches by request, so an identical body is answered from the
+      // cache, with the same outputs, rather than treated as a second spend.
       const replayed = await wallet.completeSwap(rebuilt);
       expect(bodies).toHaveLength(2);
       expect(bodies[1]).toBe(bodies[0]);

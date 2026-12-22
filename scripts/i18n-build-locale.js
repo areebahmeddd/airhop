@@ -128,19 +128,17 @@ function readPluralCategories() {
   return out;
 }
 
-// A glyph that strayed in from another translation, invisible to every other
-// check: not a placeholder, not a protocol token, not a spelling mistake in any
-// dictionary, and it renders normally beside the rest. Only CJK and Ethiopic,
-// so the rule stays free of false positives on catalogs that legitimately carry
-// Latin protocol names.
+// A glyph that strayed in from another translation renders normally beside the
+// rest, and no other check sees it. Only CJK and Ethiopic, the scripts no other
+// catalog borrows from.
 const FOREIGN_SCRIPT = /[぀-ヿ㐀-䶿一-鿿가-힯ሀ-፿]/u;
 
-// The languages that legitimately contain those blocks.
-const CJK_LANGUAGES = new Set(["ja", "ko", "zh-Hans", "zh-Hant", "am"]);
+// The languages written in those blocks.
+const OWN_SCRIPT = new Set(["am", "ja", "ko", "ti", "zh-Hans", "zh-Hant"]);
 
 function validate(code, english, translated, categories) {
   const errors = [];
-  const checkScript = !CJK_LANGUAGES.has(code);
+  const checkScript = !OWN_SCRIPT.has(code);
 
   const enKeys = Object.keys(english.strings);
   const trKeys = Object.keys(translated.strings ?? {});

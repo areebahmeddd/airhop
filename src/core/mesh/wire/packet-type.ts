@@ -24,10 +24,9 @@ export const enum PacketType {
   VIDEO_FRAME = 0x2d, // Live video packet (LIVE_VIDEO_V1)
 
   // Airhop extensions, allocated at 0x50 to stay clear of bitchat's frontier.
-  // It assigns forward, up to 0x2D (live video), so anything just past its
-  // last allocated value is contested ground: one byte with two meanings
-  // makes each side's parser depend on the other's validation to not misfire.
-  // 0x50 leaves them 34 values of room. bitchat relays these types unread.
+  // It assigns forward, up to 0x2D (live video), so anything just past its last
+  // allocated value could come to mean two things. 0x50 leaves them 34 values
+  // of room. bitchat relays these types unread.
   CHANNEL_ENC = 0x50, // Airhop private channel: XChaCha20-Poly1305 sealed msg
   // Not 0x02: bitchat's BLE mesh has one public room, so a location cell sent as
   // 0x02 would render there, addressed to an audience its author never chose, on
@@ -35,11 +34,11 @@ export const enum PacketType {
   CHANNEL_MSG_AIRHOP = 0x51,
 }
 
-// 0xA0 to 0xA3: Airlink's node-to-node update protocol (MANIFEST,
-// REQUEST, CHUNK, STATUS), reserved in PROTOCOLS.md section 3. A node sends
-// them at TTL 0 to the node beside it, so no phone ever relays one, and no
-// Airhop type may be allocated here: a node takes the range as its own and
-// stops it at the first hop.
+// 0xA0 to 0xA3: Airlink's node-to-node update protocol (MANIFEST, REQUEST,
+// CHUNK, STATUS), reserved in PROTOCOLS.md section 3. A node sends them at TTL
+// 0 to the node beside it, so no phone ever relays one, and no Airhop type may
+// be allocated here: a node takes the range as its own and stops it at the
+// first hop.
 export function isRelayFirmwareType(type: number): boolean {
   return type >= 0xa0 && type <= 0xa3;
 }

@@ -72,10 +72,9 @@ export function transmitMessage(
     // Private group: seal under the epoch key, broadcast it (0x25), and
     // gift-wrap it to each member out of range with a Nostr route.
     //
-    // Reporting "sent" whenever the packet is merely sealed gives a message to
-    // a group nobody is in range of a tick it has not earned. Groups have no
-    // delivery receipts, so this tick is all the user gets and it has to be
-    // true: a link, or a live relay taking a member's copy.
+    // Sealing the packet does not make it "sent". Groups have no delivery
+    // receipts, so this tick is all the user gets and it has to be true: a
+    // link, or a live relay taking a member's copy.
     const sent = service.sendGroupMessage(
       groupIDOf(msgChannel),
       msg.text,
@@ -97,10 +96,9 @@ export function transmitMessage(
       }
     } else {
       // Sealed but nobody in range and no relay route. NOT a failure: the
-      // packet stays a gossip candidate for six hours, so the first member to
+      // packet stays a gossip candidate for 6 hours, so the first member to
       // come into range and ask for a sync gets it. That is the common case
-      // for a group, whose members are rarely all nearby, so failing it would
-      // paint most group messages red for something that is about to work.
+      // for a group, whose members are rarely all nearby.
       setStatus(msgChannel, msg.id, "queued");
       notice("group-queued");
     }
@@ -142,7 +140,7 @@ export function transmitMessage(
         if (announce) notice("no-reach");
       } else {
         // A public mesh room's audience IS whoever is in range, and the packet
-        // stays a gossip candidate for six hours, so the next neighbor to
+        // stays a gossip candidate for 6 hours, so the next neighbor to
         // turn up gets it: waiting, not broken, as in the group branch above.
         setStatus(msgChannel, msg.id, "queued");
         if (announce) notice("no-reach");

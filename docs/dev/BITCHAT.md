@@ -25,7 +25,7 @@ How bitchat works, for Airhop contributors who need to match or compare against 
 
 ## 1. Project Vision and Core Philosophy
 
-bitchat is a **decentralized, peer-to-peer messaging application** designed for secure, private, censorship-resistant communication that works **with or without the internet**. Its closest cultural reference is IRC, but implemented entirely without servers, accounts, or phone numbers.
+bitchat is a **decentralized, peer-to-peer messaging application** designed for secure, private, censorship-resistant communication that works **with or without the internet**. It resembles IRC without servers, accounts or phone numbers.
 
 ### 1.1 Core Beliefs
 
@@ -204,7 +204,7 @@ Private messages use a 3-layer wrapping scheme:
 2. **Seal** (kind 13): The rumor encrypted to the recipient's key, signed by the **sender's real key** (authentication).
 3. **Gift Wrap** (kind 1059): The seal encrypted under a **throwaway ephemeral key**. The outer layer hides the sender's identity from relay operators.
 
-This means relays learn neither who is talking to whom nor what they are saying.
+Relays learn neither who is talking to whom nor what they are saying.
 
 The cipher inside each layer is bitchat's legacy `v2:` construction ([PROTOCOLS.md section 7.1](../spec/PROTOCOLS.md#71-the-nostr-dm-construction-is-not-the-published-nip-44)). bitchat also speaks the published NIP-44 v2 and plain NIP-17 to standard Nostr clients, and learns each npub's mode from what that npub sends it: an npub that sends a legacy `bitchat1:` DM gets legacy back, and one that sends content without the `bitchat1:` prefix is answered in NIP-44 v2 from then on.
 
@@ -312,7 +312,7 @@ When no transport can deliver:
 1. The message is **sealed** (Noise X) into a **courier envelope**.
 2. The envelope is handed to up to **3 connected peers** who may physically encounter the recipient, and re-deposited whenever a new eligible courier connects until 3 distinct couriers carry it.
 
-**Opaque addressing:** The only routing information is a **16-byte rotating recipient tag**: an HMAC of the recipient's static key and the UTC day. Only parties who already know the recipient's key can compute this tag. Couriers see nothing about sender, recipient, or content. Tags rotate daily. They are NOT unlinkable: anyone who has heard a peer's announce can compute that peer's tag for any day. See [PROTOCOLS.md section 6.3](../spec/PROTOCOLS.md#63-recipient-tag-and-seal).
+**Opaque addressing:** The only routing information is a **16-byte rotating recipient tag**: an HMAC of the recipient's static key and the UTC day. Only parties who already know the recipient's key can compute this tag. Couriers see nothing about sender, recipient, or content. Tags rotate daily. They are not unlinkable: anyone who has heard a peer's announce can compute that peer's tag for any day. See [PROTOCOLS.md section 6.3](../spec/PROTOCOLS.md#63-recipient-tag-and-seal).
 
 **Trust tiers:**
 
@@ -411,7 +411,7 @@ A "gateway" device can bridge the BLE mesh to the Nostr internet:
 - Hold the mic button to record; on release the whole `.m4a` ships as a `fileTransfer` (type `0x22`), so the receiver hears it only once the entire file arrives.
 - Supported MIME types: `audio/mp4`, `audio/m4a`, `audio/aac`, `audio/mpeg` (mp3), `audio/wav`, `audio/ogg`.
 - PDFs and arbitrary binary (`application/octet-stream`) are also allowed.
-- Subject to the **1 MiB limit**; long recordings will be rejected.
+- Subject to the **1 MiB limit**.
 - **Geohash channels**: media cannot be sent.
 
 ### 8.3 Video
@@ -445,7 +445,7 @@ Scopes:
 - Each burst shares an 8-byte random `burstID`; sequence numbers allow gap detection.
 - Jitter buffer: 350 ms before playback starts.
 - **No delivery acks, no retransmit** for individual frames (live audio; reliability is the fallback voice note).
-- Bandwidth math: BLE mesh moves ~18 KiB/s per link; voice needs ~2 KiB/s; fits with margin.
+- The BLE mesh moves ~18 KiB/s per link and voice needs ~2 KiB/s, so a burst fits with margin.
 
 **Pipeline:** the design is in `docs/PUSH-TO-TALK-DESIGN.md` in the bitchat repository.
 
@@ -476,7 +476,7 @@ Without internet, bitchat is a local encrypted mesh chat for people in the same 
 ### 10.1 What Is Private
 
 - **Message content**: all private messages are E2E encrypted (Noise XX on mesh, NIP-17 on Nostr).
-- **Relay operators**: Nostr relays see only encrypted event blobs; the sender/recipient identities are hidden by the gift-wrap layer.
+- **Relay operators**: Nostr relays see only encrypted event blobs; the gift wrap hides the sender, and a relay sees only the recipient's key.
 - **Courier carriers**: couriers carry opaque ciphertext addressed by a daily-rotating tag; they learn nothing about sender, recipient, or content.
 - **Tor**: all internet traffic is onion-routed, hiding IP address from relay operators. No bridges or pluggable transports, so the connection to the Tor network is itself visible to anyone inspecting traffic.
 
@@ -714,6 +714,9 @@ Airhop holds to every limit a carrier or peer enforces, because anything on the 
 | Couriers per message | 3       | 4      |
 | Reassembly budget    | 16 MiB  | 8 MiB  |
 
-The outbox is the sender's own queue and never goes on the wire. Courier envelopes held by others still expire at 24 h, as bitchat carriers enforce, so the sender's queue is the only thing that can deliver on a later encounter, and a week covers people who do not meet daily. Retries stay bounded by the 8-attempt cap rather than the clock, so the longer life costs no airtime. The inbox window follows it, because a sender republishes unacknowledged mail only on a delivery opportunity, so a 1-day window would lose a message to someone away longer than that. Fragment size and courier count are the sender's choice, and 8 MiB still reassembles seven full files at once ([PROTOCOLS.md section 3.4](../spec/PROTOCOLS.md#34-fragmentation-the-budget-is-the-frame)).
+- **Outbox TTL.** The outbox is the sender's own queue and never goes on the wire. Courier envelopes held by others still expire at 24 h, as bitchat carriers enforce, so the sender's queue is the only thing that can deliver on a later encounter, and a week covers people who do not meet daily. Retries stay bounded by the 8-attempt cap rather than the clock, so the longer life costs no airtime.
+- **DM inbox window.** It follows the outbox, because a sender republishes unacknowledged mail only on a delivery opportunity, so a 1-day window would lose a message to someone away longer than that.
+- **Fragment size and couriers.** Both are the sender's choice.
+- **Reassembly budget.** 8 MiB still reassembles seven full files at once ([PROTOCOLS.md section 3.4](../spec/PROTOCOLS.md#34-fragmentation-the-budget-is-the-frame)).
 
-_For how Airhop behaves, read [ARCHITECTURE.md](../spec/ARCHITECTURE.md). The bitchat protocol is public domain (Unlicense). Airhop is MIT licensed._
+_The bitchat protocol is public domain (Unlicense). Airhop is MIT licensed._

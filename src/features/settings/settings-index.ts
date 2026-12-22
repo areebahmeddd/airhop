@@ -105,7 +105,6 @@ export interface SettingsEntry {
   platform?: "android" | "ios";
 }
 
-// The hub's own name, worn by the rows that live on it.
 const HUB: TranslationKey = "nav.tab.profile";
 
 export const SETTINGS_INDEX = [
@@ -655,8 +654,7 @@ export function searchSettings(query: string, T: Translator): SettingsHit[] {
     .filter((w) => w.length > 0);
   if (words.length === 0) return [];
   const hits: SettingsHit[] = [];
-  // Widened: the const assertion holds the literals to the shape, it is not
-  // meant to be read back one tuple member at a time.
+  // Widened: the const assertion makes each entry its own literal type.
   const entries: readonly SettingsEntry[] = SETTINGS_INDEX;
   for (const entry of entries) {
     if (entry.platform !== undefined && entry.platform !== Platform.OS) {

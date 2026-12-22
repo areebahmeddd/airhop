@@ -1,25 +1,19 @@
 // The LAN transport, end to end through the real mesh engine.
 //
-// What makes this worth simulating rather than unit testing: mDNS reveals every
-// device on a network at once, which is a shape Bluetooth cannot produce and
-// therefore a shape nothing else in this suite exercises. The cap that keeps it
-// survivable is a pure function with its own tests; these scenarios check that
-// the cap is actually reached through the controller, the registry, the router
-// and the radios, with no help.
+// mDNS reveals every device on a network at once, which Bluetooth never does.
+// The cap that keeps that survivable is a pure function with its own tests;
+// these scenarios check that it holds through the controller, the registry, the
+// router and the radios.
 //
 // The properties that matter:
 //
-//   * Nothing is published until the user asks. This is the only transport
-//     where consent is a precondition, because an mDNS record tells everyone on
-//     the network, and whoever runs it, that this phone is carrying Airhop.
-//   * A message crosses between an iPhone and an Android phone. Neither
-//     Bluetooth range nor Wi-Fi Aware is available here, so if it arrives, it
-//     arrived over LAN. This is the gap the transport exists to fill.
-//   * A crowded network does not become a full mesh. Thirty phones each hold
-//     eight links, not twenty-nine.
-//   * Client isolation looks like an empty network and not like a bug. Most
-//     venue Wi-Fi lets mDNS through and drops the TCP, and the app cannot tell
-//     before trying.
+//   * Nothing is published until the user asks. An mDNS record tells everyone
+//     on the network, and whoever runs it, that this phone is carrying Airhop.
+//   * A message crosses between an iPhone and an Android phone, which cannot
+//     hold a Wi-Fi Aware link to each other.
+//   * A crowded network does not become a full mesh.
+//   * Client isolation looks like an empty network. Most venue Wi-Fi lets mDNS
+//     through and drops the TCP, and the app cannot tell before trying.
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
@@ -166,8 +160,7 @@ test("L02 an iPhone and an Android phone meet over the network", async () => {
     heard,
     `b=[${b.texts(channel).join("|")}]`,
   );
-  // The proof it went over LAN and not some path the harness left open: the
-  // fabric counted the bytes itself.
+  // The proof it went over LAN: the fabric counted the bytes itself.
   s.check(
     "over the LAN fabric, which carried every byte",
     lan.framesCarried > 0 && lan.linkCount() === 1,
@@ -189,8 +182,8 @@ test("L03 a crowded network does not become a full mesh", async () => {
     title: "the cap holds through the whole stack",
     seed: 702,
   }));
-  // Twelve phones is past the eight-link cap while staying inside the time a
-  // scenario should take. Uncapped this is 66 links; capped it is 48.
+  // Twelve phones is past the eight-link cap while keeping the scenario short.
+  // Uncapped this is 66 links; capped it is 48.
   const specs = Array.from({ length: 12 }, (_, i) =>
     phone(`p${String(i)}`, 10 + i),
   );
@@ -279,7 +272,7 @@ test("L03b a message relays across the LAN ring with no Bluetooth anywhere", asy
     seed: 705,
   }));
   // Twelve phones is past the eight-link cap, so the ring is not a full mesh
-  // and at least one pair is two hops apart. With no Bluetooth between anyone,
+  // and at least one pair is 2 hops apart. With no Bluetooth between anyone,
   // anything that arrives was relayed by a LAN peer.
   const specs = Array.from({ length: 12 }, (_, i) =>
     phone(`p${String(i)}`, 40 + i),
@@ -293,8 +286,8 @@ test("L03b a message relays across the LAN ring with no Bluetooth anywhere", asy
   const channel = "#bluetooth";
   for (const d of devices) d.joinChannel(channel);
 
-  // The ring wraps, so the first and last phones are neighbors. Pick a peer
-  // the ring genuinely leaves two hops away rather than assuming one.
+  // The ring wraps, so the first and last phones are neighbors. Pick a peer the
+  // ring leaves 2 hops away.
   const [first] = devices;
   const last = devices.find(
     (d) => d !== first && !lan.isLinked(first.id, d.id),
@@ -483,7 +476,7 @@ test("L07 a location pin is the first thing said in a LAN conversation", async (
   s.check("they met", met);
 
   // A pin is never queued, being worth something only while it is current, so
-  // the first legitimately fails. What matters is that it starts the handshake.
+  // the first is refused and starts the handshake.
   const first = a.sendLocationPin(b.peerID, 12.9716, 77.5946);
   s.check(
     "the first pin does not go, because there is no session yet",

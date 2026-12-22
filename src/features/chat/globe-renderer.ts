@@ -2,9 +2,8 @@
 //
 // Layers go in this order: water, graticule, land fills, coastlines, borders,
 // the limb, city dots and names, the selected cell and its eight neighbors with
-// their labels, then the crosshair. No decoration (a starfield, an atmosphere
-// glow, gradient shading), which the flat monochrome style has no place for;
-// the limb is a hairline instead. Lakes are filled as water.
+// their labels, then the crosshair. The flat monochrome style has no starfield,
+// glow or shading; the limb is a hairline. Lakes are filled as water.
 //
 // The paints arrive ready (globe-view.tsx), widths included; only alpha is
 // changed here, per label and per city as they fade toward the limb.
@@ -345,7 +344,6 @@ function drawCities(
     if (sx < -50 || sx > f.width + 50 || sy < -50 || sy > f.height + 50) {
       continue;
     }
-    // Fades toward the limb.
     const alpha = Math.min(Math.max(out.cosC, 0.25), 1);
     const capital = cities.capital[i] === 1;
     const important = capital || cities.megacity[i] === 1;
@@ -476,8 +474,7 @@ function drawCells(
   }
 }
 
-// Four ticks round a dot at the screen center. Static rather than pulsing at
-// rest: the selection does not need announcing twice.
+// Four ticks round a dot at the screen center.
 function drawCrosshair(
   canvas: SkCanvas,
   ink: GlobeInk,

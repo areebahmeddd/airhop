@@ -1,0 +1,10 @@
+/* Written from android/app/src/main/res/values-ti/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"mesh_bluetooth_off" = "ብሉቱዝ ጠፊኡ ኣሎ · ኣይድህስስን";
+"widget_label" = "ኣብ ውሽጢ ርሕቀት ዘለዉ ሰባት";
+"widget_description" = "ኣብ ውሽጢ ርሕቀት ዘለዉ ሰባት፣ መዓስ ከም ዝተቖጽሩ";
+"widget_nobody" = "ኣብ ውሽጢ ርሕቀት ሰብ የለን";
+"widget_as_of" = "ኣብ %1$@";
+"widget_paused" = "መርበብ ደው ኢሉ";
+"widget_unset" = "Airhop ክፈት";
+"widget_stale" = "ንምሕዳስ Airhop ክፈት";

@@ -9,10 +9,10 @@
 // throws "You are trying to require a file outside of the scope of the test
 // code". Accessors are skipped, as jest-expo's own native environment does.
 //
-// And a suite's real timers end with it, as jest-environment-jsdom's do when it
-// closes its window. A store's trailing save timer (chat-store's write throttle,
-// started by any update) otherwise outlives the suite and holds the worker open
-// until Jest force-exits it.
+// A suite's real timers end with it too, as jest-environment-jsdom's do when it
+// closes its window. A store's trailing save timer (chat-store's write
+// throttle) otherwise outlives the suite and holds the worker open until Jest
+// force-exits it.
 //
 // jest-environment-node is a devDependency of its own so that this is Jest 30's:
 // @react-native/jest-preset depends on Jest 29's, which npm would otherwise

@@ -59,7 +59,7 @@ export function makeService(accepted = true, usesBleRadio?: () => boolean) {
 // Fire the pacer's timer, then let the awaited transport answer settle so the
 // next tick is scheduled. Advancing fake timers alone only does the first half.
 //
-// The default clears the widest fragment spacing (30ms, the broadcast one), so
+// The default clears the widest fragment spacing (30 ms, the broadcast one), so
 // it fires whichever of the two the service scheduled. Callers waiting on a
 // refusal pass the longer backoff explicitly.
 export async function tick(times = 1, ms = 30): Promise<void> {

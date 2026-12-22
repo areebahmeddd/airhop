@@ -51,13 +51,10 @@ export default function NotificationCenter({
   const entries = useActivityStore((s) => s.entries);
   const clearAll = useActivityStore((s) => s.clearAll);
 
-  // Two things a person can mean by "deal with these", offered together.
-  //
   // Clearing empties this list and nothing else, as a notification shade does:
   // the messages stay unread and their rows keep a count. Marking read clears
   // both, and stays separate so Clear never loses track of something nobody
-  // looked at. Clearing sits behind a confirm, like every other irreversible
-  // action here.
+  // looked at. Clearing asks first, like every other irreversible action here.
   function markAllRead(): void {
     const chat = useChatStore.getState();
     // Their tray entries go too, or read messages stay on the lock screen.
@@ -170,9 +167,8 @@ function Row({
   // Formatted once for both the visible time and the row label below.
   const timeLabel = formatListTimestamp(entry.timestampMs);
   // The row's whole content, in reading order, then where the tap goes. A label
-  // of only the destination ("Open #city") leaves the sender, the preview, the
-  // time and the unseen dot silent, and a screen reader user hears a list of
-  // identical "Open" buttons.
+  // of only the destination ("Open #city") would leave a screen reader user
+  // with a list of identical "Open" buttons.
   const a11y = [
     entry.seen ? null : T("chat.notif.new"),
     name,
@@ -241,8 +237,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: Colors.border,
     },
-    // 44pt tall, not 32: this is a full-screen modal's own header, so its two
-    // controls are the only way out of it and the only way to clear the list.
+    // Full touch height: this header's two controls are the only way out of the
+    // full-screen modal and the only way to clear the list.
     headerBtn: {
       minWidth: 60,
       height: MIN_TOUCH,

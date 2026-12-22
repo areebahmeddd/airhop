@@ -1620,7 +1620,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - react-native-skia (3.14.0):
+  - react-native-skia (3.15.0):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2791,7 +2791,7 @@ SPEC CHECKSUMS:
   React-mutationobservernativemodule: 99d454b54ece6ce25325cd5b14fcf5c5fbc43ab4
   react-native-get-random-values: 625b34d7f8a66d85c594071603f748d756bd90da
   react-native-safe-area-context: 56700b839169ce88ffcec68c40447916fe512462
-  react-native-skia: 667a8155c6db4f16d631020b303bc7c5f85a78bc
+  react-native-skia: a70dc28acc899b2cf0707603b63a10099da2e1b3
   react-native-vector-icons-feather: b7803717bd0da65cc6f229f3165d997a3a9ecb97
   react-native-vector-icons-material-design-icons: 2feb568484fd30aa33dbff7fc440eab8fa92346c
   React-NativeModulesApple: 7e06f2afe67d07bb332be671993683e3265b67dc

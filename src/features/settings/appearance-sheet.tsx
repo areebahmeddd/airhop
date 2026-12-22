@@ -3,7 +3,6 @@
 // except a language that waits on a relaunch.
 
 import {
-  isShipped,
   LANGUAGES,
   needsRelaunch,
   PICKER_LANGUAGES,
@@ -35,10 +34,8 @@ import { useSharedStyles } from "./settings-primitives";
 // Keys, translated on render.
 //
 // There is no "System default" row. An untouched install already follows the
-// phone (see ThemePreference), so the row would only ever restate what the tick
-// is already sitting on, and asking someone to choose between "dark" and "dark
-// because your phone is" is a choice about plumbing, not about appearance.
-// Picking a side here pins it; not picking one keeps tracking the phone.
+// phone (see ThemePreference), so the row would only restate the tick. Picking
+// a side here pins it.
 const THEME_META: Record<
   ResolvedTheme,
   {
@@ -204,7 +201,7 @@ export default function AppearanceSheet({
               <Text style={shared.optionDescription}>{deviceEndonym}</Text>
             </View>
             {phoneLanguageRow.pending && (
-              <Text style={styles.languageSoon}>
+              <Text style={styles.languagePending}>
                 {T("settings.language.pending")}
               </Text>
             )}
@@ -214,7 +211,6 @@ export default function AppearanceSheet({
           </Pressable>
           {PICKER_LANGUAGES.map((code) => {
             const spec = LANGUAGES[code];
-            const shipped = isShipped(code);
             const { selected, pending } = languageRowState(
               code,
               languagePreference,
@@ -229,10 +225,8 @@ export default function AppearanceSheet({
                 <Pressable
                   style={({ pressed }) => [
                     styles.optionRowGrouped,
-                    !shipped && styles.languageRowSoon,
                     pressed && shared.rowPressed,
                   ]}
-                  disabled={!shipped}
                   onPress={() => {
                     // `@i18n` pins the direction and App raises the restart
                     // notice, not this row. The sheet stays open while a
@@ -240,22 +234,14 @@ export default function AppearanceSheet({
                     setLanguage(code);
                     if (!needsRelaunch(code)) onClose();
                   }}
-                  accessibilityRole={shipped ? "button" : undefined}
-                  accessibilityState={
-                    shipped ? { selected, disabled: false } : { disabled: true }
-                  }
+                  accessibilityRole="button"
+                  accessibilityState={{ selected }}
                   accessibilityLabel={
-                    shipped
-                      ? pending
-                        ? T("settings.language.pending_a11y", {
-                            value: a11yName,
-                          })
-                        : T("settings.language.set_a11y", {
-                            value: a11yName,
-                          })
-                      : T("settings.language.soon_a11y", {
+                    pending
+                      ? T("settings.language.pending_a11y", {
                           value: a11yName,
                         })
+                      : T("settings.language.set_a11y", { value: a11yName })
                   }
                 >
                   <View style={styles.optionIconGrouped}>
@@ -267,13 +253,8 @@ export default function AppearanceSheet({
                         UI language can still find their own row. */}
                     <Text style={shared.optionDescription}>{spec.endonym}</Text>
                   </View>
-                  {!shipped && (
-                    <Text style={styles.languageSoon}>
-                      {T("settings.language.soon")}
-                    </Text>
-                  )}
                   {pending && (
-                    <Text style={styles.languageSoon}>
+                    <Text style={styles.languagePending}>
                       {T("settings.language.pending")}
                     </Text>
                   )}
@@ -327,10 +308,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontWeight: FontWeight.semibold,
       color: Colors.textMuted,
     },
-    languageRowSoon: {
-      opacity: 0.55,
-    },
-    languageSoon: {
+    languagePending: {
       fontSize: FontSize.xs,
       color: Colors.textMuted,
       flexShrink: 0,

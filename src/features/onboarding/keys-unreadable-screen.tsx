@@ -1,8 +1,7 @@
 // Shown at launch when the keychain did not answer (see
 // services/launch-identity). Onboarding here would write over an identity the
 // keychain may still hold, so the person is asked instead: unlock and try
-// again, or deliberately start over. A key that stays corrupt would otherwise
-// trap them, which is what the second way out is for.
+// again, or deliberately start over, the way out when a key stays corrupt.
 
 import { useT } from "@i18n";
 import { showAlert } from "@store/alert-store";

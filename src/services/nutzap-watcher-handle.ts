@@ -1,12 +1,10 @@
 // The live NIP-61 nutzap subscription, held where both the startup path and the
 // panic wipe can reach it.
 //
-// Held here, in a module with no imports of its own and therefore no cycle,
-// rather than at app scope where only the app could stop it. A panic wipe
+// A module with no imports of its own, and therefore no cycle. A panic wipe
 // destroys the mesh, the keys and every store; a subscription left running
-// against the wiped identity holds that identity's Nostr private key alive in a
-// closure for the rest of the process, which is what the wipe exists to
-// prevent.
+// against the wiped identity would hold its Nostr private key alive in a
+// closure for the rest of the process.
 
 type StopFn = () => void;
 
@@ -32,12 +30,9 @@ export function stopNutzapWatcher(): void {
 
 // How to build a watcher against whatever Nostr client is current.
 //
-// The watcher captures a NostrClient instance, and that instance does not
-// survive a transport rebuild: toggling Tor, or turning internet fallback off
-// and on, constructs a new client and leaves the old subscription pointing at a
-// closed pool. Were it installed only at startup, either toggle would silently
-// end NIP-61 for the rest of the session, and incoming nutzaps would stop being
-// redeemed with nothing to say so.
+// The watcher captures a NostrClient instance, which does not survive a
+// transport rebuild (toggling Tor or internet fallback), so it has to be
+// rebuilt with the client or incoming nutzaps stop being redeemed.
 //
 // Registered by the startup path, which owns the wallet keys and the alert it
 // raises, and called by the mesh service after it builds a transport. The

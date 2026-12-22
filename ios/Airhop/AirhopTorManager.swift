@@ -48,8 +48,8 @@ private func airhop_tor_status() -> Int32
 private func airhop_tor_summary(_ buf: UnsafeMutablePointer<CChar>, _ len: Int32) -> Int32
 
 /// Return codes from the native client, mirroring AIRHOP_TOR_* in
-/// native/arti/src/lib.rs. Only the ones the app distinguishes are named;
-/// every other failure is reported by its number, which is enough to look up.
+/// native/arti/src/lib.rs. Only the ones the app distinguishes are named; every
+/// other failure is reported by its number.
 enum AirhopTorRC {
   static let ok: Int32 = 0
   static let alreadyRunning: Int32 = -1
@@ -78,7 +78,7 @@ struct ArtiStatus {
   let ready: Bool
   let blocked: Bool
   /// Circuits run through a bridge rather than a public relay. Decoded so the
-  /// struct mirrors the whole status word; nothing reads it yet.
+  /// struct mirrors the whole status word; nothing reads it.
   let bridged: Bool
   let progress: Int
 
@@ -193,16 +193,13 @@ public final class AirhopTorManager: ObservableObject {
   /// safe to call from several places at once.
   ///
   /// `completion` is called once the native start has answered, which is what
-  /// `AirhopTorModule.startTor` resolves on. A failure means one thing: a start
-  /// was attempted and failed. Already running, or no start attempted, is
-  /// nil, because the caller has nothing to unwind.
+  /// `AirhopTorModule.startTor` resolves on. Calling it sooner would clear
+  /// `torStartPending` in `tor-routing.ts` while the client was still being
+  /// built. A failure means a start was attempted and failed. Already running,
+  /// or no start attempted, is nil, because the caller has nothing to unwind.
   ///
-  /// Calling it before the native side answers would clear `torStartPending`
-  /// in `tor-routing.ts` while the client was still being built, leaving iOS
-  /// without the marker Android has.
-  ///
-  /// Nil for the internal callers, the path monitor and the foreground resume,
-  /// which want the attempt made and have nobody to answer.
+  /// The internal callers, the path monitor and the foreground resume, pass
+  /// none: they have nobody to answer.
   func startIfNeeded(completion: (@MainActor (AirhopTorStartFailure?) -> Void)? = nil) {
     guard allowAutoStart, isAppForeground else {
       // Nothing attempted, so nothing to report as failed. The next
@@ -287,9 +284,8 @@ public final class AirhopTorManager: ObservableObject {
           completion?(.arti(rc))
           return
         }
-        // The listener is bound by the time start returns, so there is
-        // nothing to probe for: no SOCKS reachability poll, and no second
-        // timeout to go with one.
+        // The listener is bound by the time start returns, so there is no SOCKS
+        // port to probe for.
         NotificationCenter.default.post(name: .AirhopTorWillStart, object: nil)
         self.startStatusPoll(epoch)
         self.startPathMonitorIfNeeded()
@@ -315,12 +311,11 @@ public final class AirhopTorManager: ObservableObject {
       let status = ArtiStatus.current
       if status.ready { return true }
       // Give up as soon as the answer is known. A bridge deadline runs to
-      // three minutes, and Arti reporting a blockage, or an attempt that
-      // failed before it began, is that answer already. Waiting out the
-      // rest would leave the user on a spinner for a refused bridge line.
+      // 180 s, and Arti reporting a blockage, or an attempt that failed before
+      // it began, is that answer already.
       //
-      // `isStarting` covers the window between dispatching a start and
-      // the client existing, where `running` is legitimately false.
+      // `isStarting` covers the window between dispatching a start and the
+      // client existing, where `running` is legitimately false.
       if status.blocked { return false }
       if !status.running, await !MainActor.run(body: { self.isStarting }) {
         return false
@@ -399,9 +394,8 @@ public final class AirhopTorManager: ObservableObject {
     // Chained behind any stop still running, so the newest one finishing
     // means every earlier one has, and waiting on it is enough.
     let previous = pendingStop
-    // Off the main actor: stop waits for the runtime to wind down, bounded
-    // in Rust at two seconds, and that must not land on the thread drawing
-    // the toggle the user just tapped.
+    // Off the main actor: stop waits for the runtime to wind down, bounded in
+    // Rust at 2 s.
     let stop = Task.detached(priority: .userInitiated) {
       if let previous { await previous.value }
       _ = airhop_tor_stop()
@@ -441,11 +435,10 @@ public final class AirhopTorManager: ObservableObject {
 
   /// Stop Arti and destroy everything it has written to disk. Panic wipe only.
   ///
-  /// The data directory sits under Application Support, so nothing the wipe
-  /// already did reached it. It holds a cached consensus, chosen guards,
-  /// directory information and timestamps: on-disk evidence that this device
-  /// used Tor, from around here, at around this time. A gesture that promises
-  /// local state is gone cannot leave it behind.
+  /// The data directory holds a cached consensus, chosen guards, directory
+  /// information and timestamps: on-disk evidence that this device used Tor,
+  /// from around here, at around this time. It sits under Application Support,
+  /// which nothing else in the wipe reaches.
   ///
   /// Waits for Arti to be down before deleting, because a directory removed
   /// under a running client is one the client is free to rewrite.
@@ -467,10 +460,9 @@ public final class AirhopTorManager: ObservableObject {
     isStarting = false
 
     guard let dir = dataDirectoryURL() else { return }
-    // Both the stop and the delete run off the main actor. `airhop_tor_stop`
+    // Both the stop and the delete run off the main actor: `airhop_tor_stop`
     // blocks while the runtime winds down and `removeItem` walks a directory
-    // tree, and neither belongs on the main thread during a gesture whose
-    // whole appeal is that it is instant.
+    // tree.
     await Task.detached(priority: .userInitiated) {
       _ = airhop_tor_stop()
       // The transports write state too: which of them ran is the same
@@ -489,18 +481,17 @@ public final class AirhopTorManager: ObservableObject {
   private var pollTask: Task<Void, Never>?
 
   /// Whether the poll has said the current stall already, so it is said once
-  /// rather than every ten seconds. Rearmed when the stall clears, and by each
-  /// new poll. A property rather than a local in the poll, because the
-  /// main-actor closure that writes it is @Sendable.
+  /// rather than every 10 s. Rearmed when the stall clears, and by each new
+  /// poll. A property rather than a local in the poll, because the main-actor
+  /// closure that writes it is @Sendable.
   private var stallReported = false
 
   /// Mirror Arti's status into the published properties.
   ///
   /// Polling, not a callback, because a callback from a Rust thread into Swift
-  /// would need its own lifetime rules and the thing being watched changes a
-  /// handful of times a minute. The interval is what keeps it cheap: once a
-  /// second while something is happening, once every ten seconds when nothing
-  /// is. The same cadence as AirhopTorModule.kt.
+  /// would need its own lifetime rules and the status changes a handful of
+  /// times a minute. Every 1 s while something is happening and every 10 s when
+  /// nothing is, the same cadence as AirhopTorModule.kt.
   ///
   /// A stall is reported once and the poll goes on while Arti runs: Arti keeps
   /// retrying after a blockage, and a bridge can land well past the deadline.
@@ -525,10 +516,8 @@ public final class AirhopTorManager: ObservableObject {
             self.stopStatusPoll()
             return true
           }
-          // Blocked is Arti saying it cannot get there from here, the
-          // answer a censored network gives, and reporting it is the
-          // difference between "Airhop is broken" and "this network
-          // blocks Tor". The deadline is the backstop: neither
+          // Blocked is Arti saying it cannot get there from here, the answer a
+          // censored network gives. The deadline is the backstop: neither
           // progressing nor admitting it.
           let stuck = status.blocked || (!status.ready && Date() >= deadline)
           if stuck, !self.stallReported { self.reportStall(epoch) }

@@ -3,10 +3,10 @@
 // process's own recent log.
 //
 // A file offered to the share sheet, never sent on its own, and there is no
-// endpoint to send it to: an app whose pitch is that nothing leaves the phone
-// unasked does not get to add telemetry. Built from a plain snapshot so what
-// goes in is unit-testable and what stays out is deliberate: no message
-// content, nicknames, keys, or peer IDs beyond the counts Diagnostics shows.
+// endpoint to send it to: nothing leaves the phone unasked. Built from a plain
+// snapshot so what goes in is unit-testable. It leaves out message content,
+// nicknames, keys and peer IDs; peers appear only as the counts Diagnostics
+// shows.
 
 import NativeAirhopApp from "@bridge/NativeAirhopApp";
 import NativeAirhopWiFi from "@bridge/NativeAirhopWiFi";

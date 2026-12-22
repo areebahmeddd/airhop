@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">Rezo mesh</string>
+  <string name="mesh_channel_description">Kenbe mesh Airhop la aktif an aryèplan</string>
+  <string name="mesh_notification_title">Mesh Airhop aktif</string>
+  <string name="mesh_notification_text">Ap chèche moun toupre epi ap pase mesaj</string>
+  <string name="mesh_notification_stop">Kanpe mesh la</string>
+  <string name="mesh_bluetooth_off">Bluetooth etenn · li pa chèche</string>
+  <string name="widget_label">Moun toupre</string>
+  <string name="widget_description">Moun toupre, ak lè yo te konte yo</string>
+  <string name="widget_nobody">pèsonn toupre</string>
+  <string name="widget_as_of">a %1$s</string>
+  <string name="widget_paused">Mesh la an poz</string>
+  <string name="widget_unset">Louvri Airhop</string>
+  <string name="widget_stale">Louvri Airhop pou rafrechi</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="one">%1$s moun toupre</item>
+    <item quantity="other">%1$s moun toupre</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="one">moun toupre</item>
+    <item quantity="other">moun toupre</item>
+  </plurals>
+</resources>

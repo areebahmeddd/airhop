@@ -58,13 +58,12 @@ interface Props {
   // sheet must not answer that with a tick.
   onForward: (targetChannel: string) => boolean;
   // Whether the selection carries an attachment. Media only travels where
-  // canSendMedia allows, so a room that refuses it cannot be a target: the
-  // send would leave a bubble here and reach nobody, and in a mixed selection
-  // the text would arrive without it.
+  // canSendMedia allows, so a room that refuses it cannot be a target: the send
+  // would leave a bubble here and reach nobody, and in a mixed selection the
+  // text would arrive without it.
   //
-  // Blocked rooms stay on screen, grayed, and say why when tapped. Same rule
-  // as the composer's attach button: a target that vanishes leaves people
-  // wondering whether they are in the wrong place.
+  // Blocked rooms stay on screen, grayed, and say why when tapped, as the
+  // composer's attach button does.
   carriesMedia?: boolean;
   // The text of every plain text message in the selection. A DM holds far less
   // than a channel, so a long one grays the DM targets the same way media
@@ -80,9 +79,9 @@ interface Props {
 
 type ForwardKind = "channel" | "group" | "location" | "dm";
 
-// One source of truth for what a channel key is, its section, and its icon.
-// Location rooms by level (#block) and teleported cells alike are Locations:
-// both publish to the area's relays, which "Channels" would not suggest.
+// A channel key's section and icon. Location rooms by level (#block) and
+// teleported cells alike are Locations: both publish to the area's relays,
+// which "Channels" would not suggest.
 function kindOf(channel: string): ForwardKind {
   if (isDmChannel(channel)) return "dm";
   if (isGroupChannel(channel)) return "group";
@@ -148,10 +147,10 @@ export default function ForwardSheet({
     })).filter((s) => s.data.length > 0);
   }, [channels, excludeChannel, groups, blocked]);
 
-  // The half-second before the sheet closes is there to let the checkmark
-  // register as confirmation. It has to be cancellable: the sheet is draggable,
-  // so the user can dismiss it inside that window, and a timer that outlived it
-  // would fire onClose() at whatever is on screen half a second later.
+  // The half-second before the sheet closes lets the checkmark register. It has
+  // to be cancellable: the sheet is draggable, so the user can dismiss it
+  // inside that window, and a timer that outlived it would fire onClose() at
+  // whatever is on screen by then.
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(
     () => () => {
@@ -217,8 +216,8 @@ export default function ForwardSheet({
 
   function send(channel: string): void {
     if (closeTimer.current) return;
-    // Nothing left: the caller has already explained why, and the sheet stays
-    // open on the target list so the tap can be spent on something else.
+    // Nothing was sent: the caller has already explained why, and the sheet
+    // stays open on the target list so another can be picked.
     if (!onForward(channel)) return;
     setSentTo(channel);
     closeTimer.current = setTimeout(() => {

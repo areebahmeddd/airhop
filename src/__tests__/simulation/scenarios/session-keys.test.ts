@@ -1,18 +1,9 @@
 // What a Noise session carries beyond the messages: who runs the Double
-// Ratchet, the Nostr key that reaches a peer over the internet, and when the
-// session itself is renewed.
+// Ratchet, the Nostr key that reaches a peer over the internet, the
+// disappearing timer, and when the session itself is renewed.
 //
-//   SK01-SK03c The Nostr key and the ratchet bit ride inside the session
-//              (0x54, bit 26 of 0x21), never the public announce. A
-//              bitchat peer's signed 0x22 replaces his npub and is answered
-//              once a session.
-//   SK04-SK07  The daily rekey: who starts it, the minute a replaced session
-//              keeps decrypting (longer while a file is arriving), a peer
-//              that restarted, and a wipe mid-rekey.
-//   SK08       A session alone earns no Nostr key: a DM has to pass first.
-//   SK09-SK10c The disappearing timer: shared by both phones, held until the
-//              peer proves it runs Airhop, and sent again until acknowledged.
-//   SK11       A ratchet message held back and restamped is not shown as new.
+// The Nostr key and the ratchet bit ride inside the session (0x54, bit 26 of
+// 0x21), never the public announce.
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   (
@@ -81,8 +72,7 @@ const android = (id: string, seedByte: number): DeviceSpec => ({
   seedByte,
 });
 
-// The mesh service's session state, read across the sandbox the way the
-// adversarial suite reads its registry.
+// The mesh service's session state, read across the sandbox.
 interface Bound {
   session: unknown;
   role: "initiator" | "responder";

@@ -1,0 +1,10 @@
+/* Written from android/app/src/main/res/values-km/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"mesh_bluetooth_off" = "ប៊្លូធូសបិទ · មិនស្កេន";
+"widget_label" = "អ្នកប្រើក្នុងរង្វង់";
+"widget_description" = "អ្នកប្រើក្នុងរង្វង់ និងពេលដែលបានរាប់";
+"widget_nobody" = "គ្មាននរណាម្នាក់ក្នុងរង្វង់";
+"widget_as_of" = "គិតត្រឹម %1$@";
+"widget_paused" = "បណ្ដាញសំណាញ់ផ្អាក";
+"widget_unset" = "បើក Airhop";
+"widget_stale" = "បើក Airhop ដើម្បីធ្វើឱ្យស្រស់";

@@ -193,15 +193,10 @@ export function initReceiver(
   };
 }
 
-// Whether this ratchet can encrypt yet.
-//
-// A receiver-initialized state has NO sending chain: the Double Ratchet gives
-// it one only when it performs a DH ratchet step, which happens on the first
-// message it receives. So the side that answered the handshake cannot send
-// until the side that started it has spoken. That is the algorithm working
-// correctly, not a defect, but it means every caller has to ask before
-// encrypting, because `ratchetEncrypt` throws rather than returning null, and an
-// exception on the send path is not something a UI can do anything useful with.
+// Whether this ratchet can encrypt yet. A receiver-initialized state gets its
+// sending chain from the DH ratchet step on the first message it receives, so
+// the side that answered the handshake cannot send until the side that started
+// it has spoken. Ask before encrypting: `ratchetEncrypt` throws without one.
 export function canEncrypt(state: RatchetState): boolean {
   return state.CKs !== null;
 }
@@ -233,7 +228,6 @@ export function ratchetEncrypt(
   const headerBytes = encodeHeader(header);
   const ciphertext = aeadEncrypt(mk, plaintext, headerBytes);
 
-  // [header][ciphertext+tag]
   const out = new Uint8Array(HEADER_LEN + ciphertext.length);
   out.set(headerBytes, 0);
   out.set(ciphertext, HEADER_LEN);

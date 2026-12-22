@@ -40,7 +40,7 @@ TLV with 2-byte big-endian lengths. Broadcast and relayed; never carried by goss
 
 The signature covers, in order: the 1-byte-length-prefixed context `"bitchat-prekey-bundle-v1"`, the 32-byte Noise key, a 1-byte prekey count, each (id BE, key), then `generatedAt` BE. Duplicate prekey IDs are refused at decode, so one consumed ID never shadows another.
 
-**Accepting one** (`onPrekeyBundle`, as bitchat's `BLEService.handlePrekeyBundle`):
+**Accepting one** (`onPrekeyBundle`, bitchat's `BLEService.handlePrekeyBundle`):
 
 - **Owner.** `hex(SHA-256(noiseStaticPublicKey))[0:16]`, and the packet's `senderID` must be that owner. Our own bundle coming back is ignored.
 - **Signatures.** The packet signature and the bundle signature must both verify against `bundleSigningKey(owner)`: a key the owner proved in a session (`0x21`), or a verified contact's. Never the announce pin or an unverified card, since whoever signed the bundle reads the mail sealed to it.
@@ -55,7 +55,7 @@ The signature covers, in order: the 1-byte-length-prefixed context `"bitchat-pre
 - **Single use, consumed first.** Consume the prekey the moment an envelope opens under it, before any block, payload-type or message-ID check can return, then publish a fresh bundle (`emitPrekeyBundle(true)`) so senders stop using it.
 - **One prekey per message.** `PeerPrekeyStore.assign(noiseKey, messageID)` returns the prekey already assigned to that message, so every re-seal for a new courier or a retry spends the same one (bitchat's `assignRecipientPrekey`). A newer bundle from the owner keeps used IDs and assignments for prekeys it still offers.
 - **Grace, then gone.** A consumed private key is kept 48 h so a second in-flight envelope sealed to it still opens, then dropped. At most 8 consumed keys are kept whatever their age, an Airhop-only cap: anyone holding our bundle can spend prekeys at will, and every one kept grows a keychain value some platforms cap near 2 KiB.
-- **A clock set back.** A spent key's age is read from when it was spent, and a stamp more than 5 minutes ahead of the clock means the clock stepped back, so the key counts as expired at once rather than outliving the step; a smaller gap counts as no time (`elapsed`, as bitchat's `LocalPrekeyStore`). An unused key keeps opening instead, since senders may already have sealed to it: `prune` restamps it to the step, so its retention restarts there rather than being lost or lengthened.
+- **A clock set back.** A spent key's age is read from when it was spent, and a stamp more than 5 minutes ahead of the clock means the clock stepped back, so the key counts as expired at once rather than outliving the step; a smaller gap counts as no time (`elapsed`, bitchat's `LocalPrekeyStore`). An unused key keeps opening instead, since senders may already have sealed to it: `prune` restamps it to the step, so its retention restarts there rather than being lost or lengthened.
 - **Retired after a month.** An unused key leaves the bundle 30 days after it was made and opens for 7 days and 25 h more: the bundle is re-dated every 3 days, so the last one listing a key can be dated the day it left, a sender may seal to that for 7 days, and the envelope may travel a day. Each record stores when its key was made.
 
 ## Envelope

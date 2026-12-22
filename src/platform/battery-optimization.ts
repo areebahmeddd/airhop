@@ -2,21 +2,18 @@
 //
 // On Android, aggressive battery management from OEM skins (Xiaomi MIUI,
 // Samsung One UI, Huawei EMUI, Oppo ColorOS, vivo Funtouch) reaps foreground
-// services. That breaks BLE scanning, the foreground service that holds the
-// process up, and the Nostr relay socket. The app cannot fix it from code; the
-// only fix is the user whitelisting Airhop, and there is no single Android
-// screen for that, which is exactly why describing where to tap does not work.
-//
-// This module answers "where should this device be sent", as an ORDERED list of
-// targets to try. The caller walks it and stops at the first one that opens.
+// services. That takes down BLE scanning and the Nostr relay socket with the
+// process. Code cannot fix it, only the user whitelisting Airhop, and no single
+// Android screen does that, so this module gives an ORDERED list of targets for
+// this device. The caller walks it and stops at the first one that opens.
 //
 // A settings ACTION is not a URL and must not be posted as one. React Native's
-// `Linking.openURL` builds `Intent(ACTION_VIEW, Uri.parse(url))` and never calls
-// `Intent.parseUri` (IntentModule.kt), so an `intent:#Intent;action=...;end`
-// string resolves to nothing and throws. `Linking.sendIntent(action)` builds
-// `Intent(action)` and pre-resolves it against the package manager, rejecting
-// cleanly when nothing handles it. Hence a target that says which of the two it
-// is, and a caller that dispatches accordingly.
+// `Linking.openURL` builds `Intent(ACTION_VIEW, Uri.parse(url))` and never
+// calls `Intent.parseUri` (IntentModule.kt), so an
+// `intent:#Intent;action=...;end` string resolves to nothing and throws.
+// `Linking.sendIntent(action)` builds `Intent(action)` and pre-resolves it
+// against the package manager, rejecting cleanly when nothing handles it. A
+// target therefore says which of the two it is.
 //
 // The two lists below answer different questions. "This brand kills background
 // services" is not "this brand exposes a screen to deep-link to": Samsung's
@@ -71,10 +68,8 @@ export const AGGRESSIVE_OEMS: readonly string[] = [
 // at the autostart list the standard action does not cover. Checked in order;
 // first match wins.
 //
-// Every one of these is undocumented and disappears between skin versions,
-// which is why they are only ever the FIRST thing tried and never the only
-// thing: resolveBatterySettingsTargets always appends the standard action
-// behind them.
+// Every one of these is undocumented and disappears between skin versions, so
+// resolveBatterySettingsTargets always appends the standard action behind them.
 export const OEM_DEEP_LINKS: readonly { brand: string; uri: string }[] = [
   // Xiaomi / MIUI
   { brand: "xiaomi", uri: "miui://battery/autostart" },

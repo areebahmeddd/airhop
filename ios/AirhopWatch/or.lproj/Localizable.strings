@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-or/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "ପଢ଼ାଯାଇନଥିବା";
+"watch_open_phone" = "ଫୋନରେ Airhop ଆପ ଖୋଲନ୍ତୁ";
+"watch_phone_away" = "ଫୋନ ସଂଯୁକ୍ତ ନୁହେଁ";
+"watch_panic" = "ଜରୁରୀ ଲିଭାଇବା";
+"watch_confirm_title" = "ଆପଣଙ୍କ ଫୋନ ଲିଭାଇବେ?";
+"watch_confirm_body" = "ଆପଣଙ୍କ ଫୋନରେ ଥିବା ସମସ୍ତ କୀ, ମେସେଜ ଓ ecash ନଷ୍ଟ କରେ। ଏହାକୁ ଆଉ ଫେରାଇ ହେବ ନାହିଁ।";
+"watch_wipe_now" = "ଏବେ ଲିଭାନ୍ତୁ";
+"watch_cancel" = "ବାତିଲ କରନ୍ତୁ";
+"watch_wiping" = "ଲିଭାଯାଉଛି";
+"watch_wiped" = "ଫୋନ ଲିଭାଗଲା";
+"watch_keys_kept" = "କୀ ନଷ୍ଟ କରିହେଲା ନାହିଁ। ଫୋନ ଅନଲକ କରନ୍ତୁ, ତା ପରେ Airhop ଆପ ଖୋଲନ୍ତୁ।";
+"watch_unconfirmed" = "ନିଶ୍ଚିତ କରିହେଲା ନାହିଁ। ଆପଣଙ୍କ ଫୋନ ଦେଖନ୍ତୁ।";
+"watch_done" = "ହୋଇଗଲା";
+"watch_widget_description" = "ଆପଣଙ୍କ ଫୋନରେ ପଢ଼ାଯାଇନଥିବା ମେସେଜ";
+"watch_unread_count" = "ପଢ଼ାଯାଇନଥିବା: %1$@";

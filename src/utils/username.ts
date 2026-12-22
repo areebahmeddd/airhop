@@ -298,10 +298,9 @@ export function isNostrId(id: string): boolean {
   return id.startsWith(NOSTR_ID_PREFIX);
 }
 
-// Short, honest label for a Nostr-only correspondent. They have no Noise-key
-// fingerprint to derive an adjective-noun name from, so the label is the tail of
-// their public key, npub-style. The last 6 chars disambiguate plenty and this
-// is the single formatting used everywhere a Nostr peer is named.
+// Label for a Nostr-only correspondent. They have no Noise-key fingerprint to
+// derive an adjective-noun name from, so it is the tail of their public key,
+// npub-style.
 export function nostrShortLabel(id: string): string {
   return `npub…${id.slice(-6)}`;
 }
@@ -313,7 +312,6 @@ export function nostrShortLabel(id: string): string {
 // label instead of running the byte math (which would otherwise index the word
 // lists with NaN and yield "undefined-undefined-...").
 export function peerIDToUsername(peerID: string): string {
-  // Nostr-only peer: no mesh fingerprint to map. Name it by its key tail.
   if (isNostrId(peerID)) return nostrShortLabel(peerID);
   if (peerID.length < 4) {
     throw new Error("username: peerID must be at least 4 hex characters");
@@ -334,8 +332,8 @@ export function peerIDToUsername(peerID: string): string {
 // read to each other.
 //
 // Same lists the generated usernames come from, and never translated for the
-// same reason: both sides must land on identical words, and a localized code
-// means two people reading different strings and concluding they were attacked.
+// same reason: both sides must land on identical words, or a code that matches
+// reads as an attack.
 //
 // Adjective and noun alternate rather than drawing from one list. Six nouns
 // read as a list to memorize; "swift falcon amber river" reads as a phrase, and

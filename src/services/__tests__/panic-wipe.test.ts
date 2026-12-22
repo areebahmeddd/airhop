@@ -189,9 +189,8 @@ describe("panicWipe", () => {
     // Open, so the wallet takes the clear-through-its-handle path this asserts.
     await bootstrapWalletStorage();
     await panicWipe();
-    // Asserted by id rather than by count. Derived from the constant, so adding
-    // a persisted store extends this automatically rather than failing and
-    // inviting someone to bump a number.
+    // Derived from the constant, so a new persisted store is covered here
+    // without an edit.
     expect(clearedPartitions()).toEqual(
       expect.arrayContaining([...MMKV_STORE_IDS]),
     );
@@ -536,9 +535,8 @@ describe("panicWipe", () => {
 });
 
 // Chat persistence is throttled: a write sits in a 400ms window holding a
-// complete plaintext snapshot of every thread in memory, armed to put it back
-// on disk. A wipe that clears the store and the file but leaves that snapshot
-// armed is a wipe with a queued write of the data it just destroyed.
+// complete plaintext snapshot of every thread in memory. Left armed, it would
+// put back on disk what the wipe just destroyed.
 describe("panic wipe and the persistence throttle", () => {
   beforeEach(() => {
     jest.useFakeTimers();
@@ -562,8 +560,8 @@ describe("panic wipe and the persistence throttle", () => {
 
     await panicWipe();
 
-    // Run every timer the throttle could possibly have left armed, then read
-    // the file back the way a forensic tool would.
+    // Run every timer the throttle could have left armed, then read the file
+    // back.
     jest.runOnlyPendingTimers();
 
     const { createMMKV } = require("react-native-mmkv") as {

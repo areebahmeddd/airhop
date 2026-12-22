@@ -1,15 +1,12 @@
 // Keyboard geometry, measured rather than guessed.
 //
-// Android is edge-to-edge from Expo SDK 54 on, which means the activity window
-// does not shrink when the IME opens even with `adjustResize`: the keyboard
-// simply draws over the app. `KeyboardAvoidingView` inherits that problem (its
-// Android path relies on the window resize), so anything anchored to the bottom
-// of the screen (the compose bar, a sheet's text field) ends up underneath the
-// keyboard. Reading the IME frame directly and lifting by that amount is the one
-// approach that behaves the same on both platforms.
-//
-// The catch is that the two platforms do not measure the keyboard from the same
-// place:
+// Android is edge-to-edge from Expo SDK 54 on, so the activity window does not
+// shrink when the IME opens even with `adjustResize`: the keyboard draws over
+// the app. `KeyboardAvoidingView` relies on that window resize, so anything
+// anchored to the bottom of the screen (the compose bar, a sheet's text field)
+// ends up underneath the keyboard. Reading the IME frame and lifting by that
+// amount works on both platforms, which measure the keyboard from different
+// places:
 //
 //   * iOS reports the keyboard's frame in screen coordinates. Its height runs
 //     to the very bottom of the screen and therefore covers the home indicator.
@@ -33,8 +30,7 @@ const HIDE_EVENT =
 
 // The platform's own keyboard height, 0 when closed. Re-fires while the
 // keyboard stays open if its height changes (a suggestion strip appearing, an
-// emoji panel opening), so the value tracks the real IME rather than its first
-// frame.
+// emoji panel opening).
 function useKeyboardHeight(): number {
   const [height, setHeight] = useState(0);
 

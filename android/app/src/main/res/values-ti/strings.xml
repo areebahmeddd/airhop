@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">መርበብ</string>
+  <string name="mesh_channel_description">መርበብ Airhop ኣብ ድሕረ ባይታ ንጡፍ ይገብሮ</string>
+  <string name="mesh_notification_title">መርበብ Airhop ንጡፍ እዩ</string>
+  <string name="mesh_notification_text">ኣብ ቀረባ ዘለዉ መልእኽትታት ይረክብን የመሓላልፍን ኣሎ</string>
+  <string name="mesh_notification_stop">መርበብ ደው ኣብል</string>
+  <string name="mesh_bluetooth_off">ብሉቱዝ ጠፊኡ ኣሎ · ኣይድህስስን</string>
+  <string name="widget_label">ኣብ ውሽጢ ርሕቀት ዘለዉ ሰባት</string>
+  <string name="widget_description">ኣብ ውሽጢ ርሕቀት ዘለዉ ሰባት፣ መዓስ ከም ዝተቖጽሩ</string>
+  <string name="widget_nobody">ኣብ ውሽጢ ርሕቀት ሰብ የለን</string>
+  <string name="widget_as_of">ኣብ %1$s</string>
+  <string name="widget_paused">መርበብ ደው ኢሉ</string>
+  <string name="widget_unset">Airhop ክፈት</string>
+  <string name="widget_stale">ንምሕዳስ Airhop ክፈት</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="one">ኣብ ውሽጢ ርሕቀት %1$s ሰብ</item>
+    <item quantity="other">ኣብ ውሽጢ ርሕቀት %1$s ሰባት</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="one">ሰብ ኣብ ውሽጢ ርሕቀት</item>
+    <item quantity="other">ሰባት ኣብ ውሽጢ ርሕቀት</item>
+  </plurals>
+</resources>

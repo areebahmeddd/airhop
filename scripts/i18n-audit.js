@@ -5,12 +5,11 @@
 //   npm run i18n:audit -- --max 40  fail if more than N remain (CI ratchet)
 //   npm run i18n:audit -- --unused  keys in the catalog nothing references
 //
-// Two directions of one question. `--max` counts copy that never reached the
-// catalog, `--unused` counts catalog entries no code reaches any more, and both
-// drift silently: the first leaves a screen untranslatable, the second leaves a
-// translator working on a string nobody reads. `--max` is a ratchet, so a commit
-// that adds a hardcoded string fails until it is extracted or the ceiling is
-// deliberately raised.
+// `--max` counts copy that never reached the catalog, which leaves a screen
+// untranslatable. `--unused` counts catalog entries no code reaches, which
+// leaves a translator working on a string nobody reads. `--max` is a ratchet,
+// so a commit that adds a hardcoded string fails until it is extracted or the
+// ceiling is deliberately raised.
 //
 // A heuristic, not a compiler. It looks for literals and JSX text that read like
 // display copy and skips what must not be translated (SKIP_FILES), identifiers,

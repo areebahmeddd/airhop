@@ -2,13 +2,11 @@
 //
 // An invite read off another phone, copied out of a message that arrived over
 // the mesh, or written down, is pasted here. A link the OS hands over (a tap in
-// another app) only fills this sheet in, rather than taking effect: an app or a
-// redirecting page can fire one, and only the Join tap says the person wanted
-// it. A pasted invite and a tapped one therefore land in the same place.
+// another app) only fills this sheet in: an app or a redirecting page can fire
+// one, and only the Join tap says the person wanted it.
 //
-// It accepts every Airhop link rather than only channel invites: rejecting a
-// valid peer or contact link because the sheet is named "join" would be a
-// dead end for no reason. What the link will do is stated before you commit.
+// It accepts every Airhop link, peer and contact links included, and states
+// what the link will do before the user commits.
 
 import { isValidChannelKey } from "@core/mesh/rooms/channel-crypto";
 import { t, useT } from "@i18n";
@@ -84,8 +82,8 @@ export function JoinLinkSheet({
     return parsed;
   }, [input]);
 
-  // One line describing what Join will do. Only shown once something has been
-  // typed, so an empty sheet is not already complaining.
+  // One line describing what Join will do. Null until something is typed, so an
+  // empty sheet shows no error.
   const preview = useMemo(() => {
     if (input.trim().length === 0) return null;
     if (link === null) {

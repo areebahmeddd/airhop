@@ -270,6 +270,31 @@ describe("snippets read as written", () => {
     const { snippet, matchStart, matchEnd } = hits[0];
     expect(snippet.slice(matchStart, matchEnd)).toBe("stanbul");
   });
+
+  it("matches with or without the zero-width non-joiner", () => {
+    // Telugu "in the phone", as Android spells it and as most people type it.
+    const joined = "\u0c2b\u0c4b\u0c28\u0c4d\u0c32\u0c4b";
+    const spelled = "\u0c2b\u0c4b\u0c28\u0c4d\u200c\u0c32\u0c4b";
+    for (const [query, text] of [
+      [joined, spelled],
+      [spelled, joined],
+    ]) {
+      const hits = searchMessages(query, {
+        "#city": [msg({ id: "a", text: `Tor ${text} ok` })],
+      });
+      expect(hits).toHaveLength(1);
+      const { snippet, matchStart, matchEnd } = hits[0];
+      expect(snippet.slice(matchStart, matchEnd)).toBe(text);
+    }
+  });
+
+  it("leaves a non-joiner after the match out of the highlight", () => {
+    const phone = "\u0c2b\u0c4b\u0c28\u0c4d";
+    const [hit] = searchMessages(phone, {
+      "#city": [msg({ id: "a", text: `${phone}\u200c\u0c32\u0c4b` })],
+    });
+    expect(hit.snippet.slice(hit.matchStart, hit.matchEnd)).toBe(phone);
+  });
 });
 
 // A snippet is a window cut out of the middle of a message, at an index counted

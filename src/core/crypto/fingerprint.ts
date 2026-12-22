@@ -49,8 +49,8 @@ export function peerFingerprint(
 
 // Signal's safety-number stretching (NumericFingerprintGenerator): 5,200
 // rounds of SHA-512, each over the previous digest and the fingerprint again.
-// Every key an attacker tries costs this many hashes, which is what turns the
-// 42 bits below into a bound worth stating.
+// Every key an attacker tries costs this many hashes, on top of the 42 bits
+// below.
 const SAFETY_CODE_ITERATIONS = 5200;
 
 // A code is public (it is read aloud), so caching it holds nothing secret. A
@@ -66,12 +66,11 @@ const codeCache = new Map<string, Uint8Array>();
 // costing 5,200 SHA-512 rounds, roughly 2^54 hash operations per targeted
 // person, all done before the two people speak. Within reach of a determined,
 // funded attacker, and the reason scanning the QR in person, which compares
-// the full keys, stays the strong path. Every extra word is another to read
-// over a bad line, and a code nobody finishes reading protects nothing.
+// the full keys, stays the strong path. No more than six, because every extra
+// word is another to read over a bad line.
 //
 // Slow by design: long enough to stall a frame on a slow phone, so it runs off
-// the render path, and the last few codes are cached (CODE_CACHE_LIMIT) so a
-// screen reopened does not stretch the same fingerprint again.
+// the render path.
 export function safetyCode(fingerprint: Uint8Array): Uint8Array {
   if (fingerprint.length !== 32) {
     throw new Error("safetyCode: a fingerprint is 32 bytes");

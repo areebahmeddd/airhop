@@ -14,10 +14,9 @@
 // This is why requests are unicast: a broadcast request has no peer to register
 // against, so nothing it draws back can be attributed.
 
-// How long a request stays answerable:
-// long enough for a responder to diff its whole store and stream the misses
-// back over a congested link, short enough that a recorded response is useless
-// by the time it could be replayed.
+// How long a request stays answerable: long enough for a responder to diff its
+// whole store and stream the misses back over a congested link, short enough
+// that a recorded response is useless by the time it could be replayed.
 export const RESPONSE_WINDOW_MS = 30_000;
 
 export class RequestSyncManager {
@@ -46,8 +45,7 @@ export class RequestSyncManager {
     if (!isRSR) return false;
     const requestedAt = this.pending.get(peerID);
     if (requestedAt === undefined) return false;
-    // Not deleted on match: one request draws many packets, and the window is
-    // what bounds it, not a single use.
+    // Not deleted on match: one request draws many packets.
     return now - requestedAt <= RESPONSE_WINDOW_MS;
   }
 

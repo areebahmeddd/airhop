@@ -1,10 +1,8 @@
 // Applying a presence choice to the running mesh.
 //
 // Presence is the one setting that starts and stops radios, so it has to be
-// reached from more than one place: the Status picker in Profile, and the "Stop
-// mesh" action on the Android background notification. Two copies of "what Away
-// means" would drift the moment either changed, and the drift would show up as
-// a green dot over a dead mesh.
+// reached from more than one place, such as the Status picker in Profile and
+// the "Stop mesh" action on the Android background notification.
 //
 // Deliberately does NOT live in mesh-state-store: that store is imported by
 // mesh-service, so putting the mesh calls there would close an import cycle.
@@ -35,18 +33,12 @@ export function applyPresence(next: PresenceStatus, nickname: string): void {
     // Coming back from Away means the whole mesh was stopped, so it needs a
     // real start; from Invisible only advertising was off.
     if (current === "away") mesh?.start(nickname);
-    // Stated unconditionally, not only on the Invisible edge.
-    //
-    // Discoverability is intent the radio controller holds across a stop:
-    // suspend() and stop() clear `running` and leave `discoverable` alone, on
-    // purpose, so an outage does not make an Invisible user discoverable when
-    // the radio returns. So Online has to undo it itself: Invisible, then Away,
-    // then Online would otherwise restart the mesh still holding
-    // discoverable=false, scanning and relaying but never advertising, while
-    // the profile dot says Online.
-    //
-    // setDiscoverable is a no-op when the value already matches, so saying it
-    // every time costs nothing and removes the ordering dependency entirely.
+    // Stated unconditionally, not only on the Invisible edge. The radio
+    // controller holds `discoverable` across a stop on purpose, so an outage
+    // does not make an Invisible user discoverable when the radio returns. So
+    // Invisible, then Away, then Online would otherwise restart the mesh
+    // scanning and relaying but never advertising, while the profile dot says
+    // Online.
     mesh?.setDiscoverable(true);
   } else if (next === "away") {
     mesh?.stop();

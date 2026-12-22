@@ -11,7 +11,7 @@
 //   0x03  Ed25519 signing pub (32 bytes)
 //   0x04  neighbor IDs       (bitchat; skipped, never written)
 //   0x05  capabilities       (bitchat bitfield)
-//   0x06  bridge cell        (bitchat; decoded, ignored)
+//   0x06  bridge cell        (bitchat; the geohash a bridge serves)
 //   0xB0  firmware version   (Airlink; read, never written)
 //   0xB1  relay role         (Airlink; read, never written)
 //
@@ -36,8 +36,8 @@ import { fitNickname, normalizeNickname } from "./nickname";
 // to keep steady-state traffic (and battery) low.
 const ANNOUNCE_ISOLATED_MS = 4_000;
 const ANNOUNCE_CONNECTED_MIN_MS = 15_000;
-// Exported because ANNOUNCE is the only thing that refreshes a peer's
-// lastSeenMs, so every downstream expiry window has to be wider than this.
+// Exported because an idle peer is heard only through its ANNOUNCE, so every
+// downstream expiry window has to be wider than this.
 // message-router derives DIRECT_PEER_TTL_MS from it instead of restating it.
 export const ANNOUNCE_CONNECTED_MAX_MS = 30_000;
 
@@ -52,19 +52,17 @@ export const ANNOUNCE_TTL = 7;
 // correctly signed and correctly key-bound, so every other check passes, and a
 // peer who left hours ago keeps reappearing in the room.
 //
-// bitchat uses the same 15 minutes but only looks backwards. Ours is
-// symmetric yet never tighter in the direction bitchat checks, so no announce
-// a bitchat device would accept is refused here. The forward bound is the cheap
-// half: it costs nothing and stops a peer parking a far-future timestamp, which
-// is the obvious way to make a packet that never goes stale.
+// bitchat uses the same 15 minutes but only looks backwards. Ours is symmetric
+// and never tighter in the direction bitchat checks, so no announce a bitchat
+// device would accept is refused here for its age. The forward bound stops a
+// peer sending a far-future timestamp that never goes stale.
 export const ANNOUNCE_MAX_SKEW_MS = 15 * 60 * 1000;
 
 // Whether an ANNOUNCE is close enough to our clock to act on.
 //
-// The `now < ANNOUNCE_MAX_SKEW_MS` guard accepts everything early in the epoch
-// rather than underflowing. A device whose clock has not been set yet should
-// still be able to join a mesh, and unsigned subtraction on a near-zero clock is
-// how that turns into silently dropping every packet instead.
+// A clock still near the epoch has not been set yet, and accepts everything:
+// the device can still join a mesh instead of dropping every announce as too
+// far from its own time.
 export function isAnnounceFresh(
   timestampMs: number,
   nowMs: number,
@@ -75,30 +73,28 @@ export function isAnnounceFresh(
 }
 
 // ANNOUNCE TLV types. 0x01-0x06 are bitchat's and must not be reused. An
-// unknown tag is skipped, and no announce carries a Nostr key.
+// unknown tag is skipped.
 const TLV_NICKNAME = 0x01;
 const TLV_NOISE_PUB = 0x02;
 const TLV_SIGNING_PUB = 0x03;
 const TLV_CAPABILITIES = 0x05; // capabilities bitfield (little-endian)
-const TLV_BRIDGE_GEOHASH = 0x06; // bridge cell (decoded, ignored)
+const TLV_BRIDGE_GEOHASH = 0x06; // the geohash a bridge serves
 // A geohash is at most 12 characters.
 const MAX_GEOHASH_BYTES = 12;
 
 // Airlink's own TLVs, read but never written.
 //
-// An Airlink relay is a full peer, not a repeater: it holds a Noise identity
-// and signs announces, so it lands in the roster looking like a person nobody
-// can reach. 0xB1 is the one byte that says otherwise, bit 0 meaning
-// "dedicated relay"; 0xB0 beside it names the firmware's version. Both sit far
-// outside the 0x01-0x06 range bitchat assigns, so there is no collision to
-// manage, and a phone that does not know them skips them.
+// An Airlink relay holds a Noise identity and signs announces, so it lands in
+// the roster looking like a person nobody can reach. Bit 0 of 0xB1 marks it as
+// a dedicated relay; 0xB0 beside it carries the firmware's version. Both sit
+// far outside the 0x01-0x06 range bitchat assigns, and a phone that does not
+// know them skips them.
 //
-// Presentation only, and it has to stay that way. The byte is inside the signed
-// payload, but a node signs its own announce, so anyone can claim to be a relay.
-// The claim draws the peer as equipment, drops its message and pay actions and
-// leaves it out of the people counts and the nearby alert, none of which is
-// worth forging: a device that wants to go unnoticed can simply stay silent.
-// Airlink commits to the same contract where it writes the byte.
+// Presentation only, and it has to stay that way: a node signs its own
+// announce, so anyone can claim to be a relay. The claim draws the peer as
+// equipment, drops its message and pay actions and leaves it out of the people
+// counts and the nearby alert. A forger gains nothing by it, since a device
+// that wants to go unnoticed can stay silent.
 const TLV_FIRMWARE_VERSION = 0xb0;
 const TLV_RELAY_ROLE = 0xb1;
 const RELAY_ROLE_DEDICATED = 1 << 0;
@@ -312,8 +308,7 @@ export class AnnounceManager {
   // window only; ingress refuses anything older.
   private readonly stamped: number[] = [];
 
-  // A signed ANNOUNCE ready to send. Nonzero capabilities ride TLV 0x05; TLV
-  // 0x04 is never written (see encodeAnnouncePayload).
+  // A signed ANNOUNCE ready to send. Nonzero capabilities ride TLV 0x05.
   buildPacket(
     identity: Identity,
     nickname: string,

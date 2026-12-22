@@ -1,13 +1,10 @@
 // Jest mock for expo-audio.
 //
-// The real module reaches for a native audio session at import time, which is
-// fatal rather than merely unavailable under jest-expo: ExpoAudio.ts reads a
-// prototype off a native class that does not exist in node, so anything that
-// transitively imports it throws before a single test runs. mesh-service does,
-// through services/audio-session.
+// The real module reads a prototype off a native class at import time. That
+// class does not exist in node, so anything that transitively imports it throws
+// before a test runs, and mesh-service does, through services/audio-session.
 //
-// The surface is only what the app imports, and it is inert: nothing asserts on
-// audio, so the point is that importing the modules under test works.
+// Inert, and only the surface the app imports: nothing asserts on audio.
 const setAudioModeAsync = jest.fn(async () => undefined);
 
 const recorderState = {

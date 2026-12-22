@@ -27,6 +27,7 @@ import {
   FontFamily,
   FontSize,
   FontWeight,
+  HEADER_ICON_SIZE,
   hitSlopFor,
   LineHeight,
   MIN_TOUCH,
@@ -85,9 +86,8 @@ import SettingsSearch from "./settings-search";
 import TransferOutFlow from "./transfer-out-flow";
 
 // Share sheets are fire-and-forget: a rejection (the OS refusing to present, a
-// provider crash) is not something the user can act on, and leaving it
-// unhandled turns the app's front-door "share my ID" pair into an unhandled
-// rejection and a button that visibly did nothing.
+// provider crash) is not something the user can act on, so it is swallowed
+// rather than left unhandled.
 async function shareOrIgnore(
   content: Parameters<typeof Share.share>[0],
 ): Promise<void> {
@@ -102,11 +102,10 @@ async function shareOrIgnore(
 // entirely, Invisible keeps scanning but stops advertising.
 type Status = PresenceStatus;
 
-// Colors and the translator are both passed in, and both for the same reason:
-// this table is built inside a useMemo, so anything it closes over has to be a
-// value the memo can be keyed on. The module-level `t` is not reactive, so
-// react-hooks/exhaustive-deps cannot ask for it, and the memo would go on
-// returning the old language's labels after a switch.
+// Colors and the translator are passed in because this table is built inside a
+// useMemo, so anything it closes over has to be a value the memo can be keyed
+// on. The module-level `t` is not reactive, so the memo would keep the old
+// language's labels after a switch.
 function getStatusMeta(
   Colors: ReturnType<typeof useThemeColors>,
   T: Translator,
@@ -143,21 +142,19 @@ function getStatusMeta(
 
 const STATUS_ORDER: Status[] = ["online", "away", "invisible"];
 
-// Diameter of the presence dot overlaid on the profile avatar. Named so its
-// radius follows it rather than being a hand-halved 9.
+// Diameter of the presence dot overlaid on the profile avatar.
 const STATUS_DOT_SIZE = 18;
 
-// The round icon buttons in this screen's own header. Same 32pt pill and 18pt
-// glyph the app header wears on the other three tabs.
-const HEADER_BTN_SIZE = 32;
+// The glyph in this screen's own header buttons, the size the app header uses on
+// the other three tabs.
 const HEADER_GLYPH = 18;
 
 // The code and the mark in its middle.
 //
-// 220 rather than 200 because the card carries a full contact card at
-// error-correction H, which is a dense grid, and the extra points keep each
-// module comfortably above the size a camera needs. It still clears
-// the sheet's padding on the narrowest supported phone.
+// 220 because the card carries a full contact card at error-correction H, a
+// dense grid, and that keeps each module comfortably above the size a camera
+// needs while still clearing the sheet's padding on the narrowest supported
+// phone.
 //
 // The mark is capped at a fifth of the code. Past roughly 30% the occluded area
 // exceeds what even H can recover and the code stops scanning at an angle.
@@ -165,8 +162,8 @@ const QR_SIZE = 220;
 const QR_LOGO_SIZE = 44;
 const AIRHOP_MARK = require("../../../assets/images/icon.png") as number;
 
-// Copy glyph in the peer ID box. Shared by the icon and the inset that keeps the
-// ID centered against it, so the two can never drift apart.
+// Copy glyph in the peer ID box, shared by the icon and the inset that keeps
+// the ID centered against it.
 const COPY_GLYPH = 15;
 
 // Where hardware back should land for a sub-screen nested one level deeper
@@ -183,18 +180,17 @@ interface Props {
   peerID: string;
   username: string;
   // Raised before anything is destroyed, so the shell can put its wiping screen
-  // up. Separate from `onWipe`, which lands when the wipe has finished: the gap
-  // between them is seconds on a phone with a full cache, and the sheet has no
-  // way to say so.
+  // up. Separate from `onWipe`, which lands when the wipe has finished, seconds
+  // later on a phone with a full cache.
   onWipeStart?: () => void;
   onWipe?: () => void;
   onResumeMesh?: () => void;
   // A transfer that ended unconfirmed after its screen was gone: the shell asks
   // what to do with this phone, as a relaunch would.
   onTransferUnconfirmed?: () => void;
-  // This screen owns a navigation stack the shell cannot see: its sections are
-  // early returns, not routes. The shell needs its depth so a horizontal swipe
-  // inside a section goes back rather than stepping to the next tab.
+  // This screen owns a navigation stack the shell cannot see. The shell needs
+  // its depth so a horizontal swipe inside a section goes back rather than
+  // stepping to the next tab.
   onCanGoBackChange?: (canGoBack: boolean) => void;
   // Bumped by the shell to pop one level. A counter rather than a boolean, so
   // repeated pops each register.
@@ -232,17 +228,13 @@ export default function ProfileScreen({
   const searchOrigin = useRef<SettingsView | null>(null);
   const [showQRModal, setShowQRModal] = useState(false);
   // Both share actions are sheets rather than the OS share sheet straight from
-  // the pill, because the one moment worth explaining what you are handing over
-  // then has nowhere to say it. Each carries the one sentence that stops it being
-  // the wrong choice.
+  // the pill, so each can say what is being handed over before it is.
   const [showPeerIDModal, setShowPeerIDModal] = useState(false);
-  // Two independent ticks: copying the ID must not put a tick on the contact
-  // code as well.
+  // Two independent ticks, one per copy button.
   const { copied: idCopied, copy: copyPeerID } = useCopy();
   const { copied: codeCopied, copy: copyContactCode } = useCopy();
-  // Presence lives in the app-level mesh-state store, not local state, so it
-  // survives this screen unmounting on a tab switch and never drifts out of sync
-  // with the actual mesh (which stays stopped/hidden until changed again).
+  // Presence lives in the app-level mesh-state store, so it survives this
+  // screen unmounting on a tab switch and never drifts from the actual mesh.
   const status = useMeshStateStore((s) => s.presenceStatus);
   const [showStatusModal, setShowStatusModal] = useState(false);
   const [showWipeModal, setShowWipeModal] = useState(false);
@@ -303,8 +295,8 @@ export default function ProfileScreen({
     searchOrigin.current = target.view;
   }
 
-  // One way back out of a sub-screen, used by three things: the header chevron,
-  // the Android back button, and the shell's back-swipe.
+  // Shared by the header chevron, the Android back button, and the shell's
+  // back-swipe.
   const goBack = useCallback(() => {
     setView((current) => {
       if (current === "root") return current;
@@ -316,7 +308,6 @@ export default function ProfileScreen({
     });
   }, []);
 
-  // Android hardware/gesture back: leave a sub-screen instead of exiting.
   useEffect(() => {
     if (view === "root") return;
     const sub = BackHandler.addEventListener("hardwareBackPress", () => {
@@ -326,8 +317,6 @@ export default function ProfileScreen({
     return () => sub.remove();
   }, [view, goBack]);
 
-  // Tell the shell whether there is anywhere to go back to, so it can turn its
-  // tab-stepping swipe into a back-swipe while inside a section.
   useEffect(() => {
     onCanGoBackChange?.(view !== "root");
   }, [view, onCanGoBackChange]);
@@ -341,11 +330,9 @@ export default function ProfileScreen({
     goBack();
   }, [popSignal, goBack]);
 
-  // Its own shape rather than a SettingRow, so it wires up the highlight
-  // by hand.
+  // Not a SettingRow, so it wires up the highlight by hand.
   const wipeHighlight = useSettingHighlight("wipe");
 
-  // See the guard at the top of handleConfirmWipe.
   const wipeInFlight = useRef(false);
 
   async function handleConfirmWipe(): Promise<void> {
@@ -356,54 +343,42 @@ export default function ProfileScreen({
     if (wipeInFlight.current) return;
     wipeInFlight.current = true;
 
-    // Order matters. The mesh comes down first: it is a live process with
-    // radios open and relay subscriptions running, and anything that lands
-    // while the wipe is in flight would be written straight back into the
-    // stores the wipe just cleared. Stopping first also lets the goodbye packet
-    // go out under the identity that is about to cease existing, which is the
-    // last honest moment to send it. Destroying rather than stopping releases
-    // the key material too.
+    // Order matters. The mesh comes down first: anything its radios or relay
+    // subscriptions received while the wipe is in flight would be written
+    // straight back into the stores the wipe just cleared. Stopping first also
+    // lets the goodbye packet go out under the identity that is about to cease
+    // existing. Destroying rather than stopping releases the key material too.
     destroyMeshService();
 
-    // Then hand the screen over, before the first destructive step rather than
-    // after the last. Both calls are synchronous and neither can fail, so the
-    // tap is answered immediately whatever the wipe does next. An irreversible
-    // action that looks like a tap that never registered invites the user to
-    // kill the app, which is how a wipe ends up half-finished.
+    // Then hand the screen over, before the first destructive step. Both calls
+    // are synchronous and neither can fail, so the tap is answered at once. An
+    // irreversible action that looks like a tap that never registered invites
+    // the user to kill the app, which is how a wipe ends up half-finished.
     setShowWipeModal(false);
     onWipeStart?.();
 
-    // Never leaves the app mid-wipe.
-    //
     // `await panicWipe()` must stay wrapped: both callers invoke this as
-    // `void handleConfirmWipe()`, so an unwrapped rejection skips everything
-    // below and `onWipe` is never called, stranding the shell on the wiping
-    // screen for the rest of the session.
-    //
-    // Catching does not paper over the failure. panicWipe leaves its marker set
-    // when it throws, so the next launch finishes the wipe; this only makes
-    // sure the user can reach that launch.
+    // `void handleConfirmWipe()`, so an unwrapped rejection would skip `onWipe`
+    // and strand the shell on the wiping screen for the rest of the session.
+    // panicWipe leaves its marker set when it throws, so the next launch
+    // finishes the wipe.
     let keysDestroyed = false;
     try {
       ({ keysDestroyed } = await panicWipe());
     } catch {
       // The wipe itself is internally best-effort, so reaching here means
-      // something outside it threw. The app still drops to onboarding below,
-      // because a half-wiped app the user cannot leave is the worse end state.
+      // something outside it threw. The app still drops to onboarding below.
     }
     onWipe?.();
-    // The one claim that must not be made falsely. Everything else is gone
-    // either way; if the OS refused to release the keys, the user has to know,
-    // because the whole point of the gesture was the keys.
+    // If the OS refused to release the keys, the user has to know, because the
+    // keys were the point of the gesture.
     //
-    // Said twice, and both are needed. The alert is the interruption: it lands
-    // the moment it is known, while the person is still standing over the
-    // decision. The banner is the memory: an alert is dismissed once and then
-    // the app looks exactly like a fresh install over data that is still here,
-    // and "did it work?" becomes a guess, which under duress is answered by
-    // wiping again. Set after panicWipe, whose own store reset would otherwise
-    // clear it. Re-derived on every launch, which retries the deletes, so a
-    // retry that succeeds takes it away.
+    // Said twice, and both are needed. The alert lands while the person is
+    // still standing over the decision. The banner remains after it is
+    // dismissed, when the app would otherwise look exactly like a fresh install
+    // over data that is still here. Set after panicWipe, whose own store reset
+    // would otherwise clear it. Every launch re-derives it and retries the
+    // deletes, so a retry that succeeds takes it away.
     if (!keysDestroyed) {
       useMeshStateStore.getState().setWipeIncomplete(true);
       showAlert(
@@ -430,7 +405,7 @@ export default function ProfileScreen({
   const wipeTapCount = useRef(0);
   const wipeTapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // The triple-tap window is a live timer on an irreversible action, so it goes
-  // with the screen rather than outliving it.
+  // with the screen.
   useEffect(() => {
     return () => {
       if (wipeTapTimer.current) clearTimeout(wipeTapTimer.current);
@@ -464,10 +439,8 @@ export default function ProfileScreen({
     await shareOrIgnore({ message: peerID });
   }
 
-  // The ID is the one string on this screen nobody can retype from memory, and
-  // selecting it by hand fights the sheet's pan-to-dismiss. Same tap-to-copy the
-  // contact sheet uses for a peer's ID, with the tick replacing the glyph in
-  // place rather than a dialog over a sheet.
+  // Tap to copy, because selecting the ID by hand fights the sheet's
+  // pan-to-dismiss.
   function handleCopyPeerID(): void {
     copyPeerID(peerID);
   }
@@ -487,8 +460,7 @@ export default function ProfileScreen({
 
   async function handleDownloadQR(): Promise<void> {
     // writeOnly: saving one image needs permission to add to the library, not
-    // to read everything already in it. Asking for less is both faster to grant
-    // and the honest ask.
+    // to read everything already in it.
     const granted = await ensurePermission(
       () => MediaLibrary.getPermissionsAsync(true),
       () => MediaLibrary.requestPermissionsAsync(true),
@@ -514,10 +486,6 @@ export default function ProfileScreen({
   }
 
   // Render the code to a PNG in the cache and hand back its uri.
-  //
-  // Shared by Share and Save, because both need the same bytes and the ref's
-  // callback API is easier to reason about wrapped once than threaded through
-  // two handlers.
   async function writeQRToCache(): Promise<string | null> {
     const ref = qrRef.current;
     if (ref === null) return null;
@@ -544,8 +512,8 @@ export default function ProfileScreen({
   }
 
   async function handleShareQR(): Promise<void> {
-    // Share the code, not a link to a bare peer ID. An ID is a hash of the Noise
-    // key and carries no keys at all, so from `airhop://peer/<id>` alone the
+    // Share the code, not a link to a bare peer ID. An ID is a hash of the
+    // Noise key and carries no keys, so from `airhop://peer/<id>` alone the
     // recipient can only message back from inside Bluetooth range. The image
     // and the text fallback both carry what the QR shows.
     const uri = await writeQRToCache();
@@ -557,8 +525,7 @@ export default function ProfileScreen({
         });
         return;
       } catch {
-        // Fall through: a refused share sheet should still leave a way to send
-        // the code as text.
+        // Fall through: still leave a way to send the code as text.
       }
     }
     await shareOrIgnore({
@@ -568,7 +535,7 @@ export default function ProfileScreen({
   }
 
   // Guards against a double tap starting two overlapping copies of the same
-  // cache file. See diagnostics-screen's identical guard on shareDiagnostics.
+  // cache file.
   const sharingApkRef = useRef(false);
 
   async function handleShareApk(): Promise<void> {
@@ -703,7 +670,7 @@ export default function ProfileScreen({
             }}
             accessibilityRole="button"
             accessibilityLabel={T("settings.search.a11y")}
-            hitSlop={hitSlopFor(HEADER_BTN_SIZE)}
+            hitSlop={hitSlopFor(HEADER_ICON_SIZE)}
           >
             <Feather
               name="search"
@@ -719,7 +686,7 @@ export default function ProfileScreen({
             onPress={() => setShowStatusModal(true)}
             accessibilityRole="button"
             accessibilityLabel={T("settings.status.edit")}
-            hitSlop={hitSlopFor(HEADER_BTN_SIZE)}
+            hitSlop={hitSlopFor(HEADER_ICON_SIZE)}
           >
             <Feather
               name="edit-2"
@@ -1027,8 +994,8 @@ export default function ProfileScreen({
           </View>
         </BottomSheet>
 
-        {/* A sheet, not the OS share sheet: it has to say what a bare ID
-            cannot do, which is what most people reach for it to do. */}
+        {/* A sheet, not the OS share sheet: it has to say what a bare ID cannot
+            do. */}
         <BottomSheet
           visible={showPeerIDModal}
           onClose={() => setShowPeerIDModal(false)}
@@ -1217,8 +1184,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       justifyContent: "space-between",
     },
     headerBtn: {
-      width: HEADER_BTN_SIZE,
-      height: HEADER_BTN_SIZE,
+      width: HEADER_ICON_SIZE,
+      height: HEADER_ICON_SIZE,
       borderRadius: Radius.full,
       alignItems: "center",
       justifyContent: "center",

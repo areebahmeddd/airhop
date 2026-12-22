@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Μη αναγνωσμένα</string>
+  <string name="watch_open_phone">Ανοίξτε το Airhop στο τηλέφωνο</string>
+  <string name="watch_phone_away">Το τηλέφωνο δεν είναι συνδεδεμένο</string>
+  <string name="watch_panic">Διαγραφή έκτακτης ανάγκης</string>
+  <string name="watch_confirm_title">Πλήρης διαγραφή του τηλεφώνου σας;</string>
+  <string name="watch_confirm_body">Καταστρέφει όλα τα κλειδιά, τα μηνύματα και το ecash στο τηλέφωνό σας. Αυτή η ενέργεια δεν αναιρείται.</string>
+  <string name="watch_wipe_now">Διαγραφή τώρα</string>
+  <string name="watch_cancel">Ακύρωση</string>
+  <string name="watch_wiping">Διαγραφή σε εξέλιξη</string>
+  <string name="watch_wiped">Το τηλέφωνο διαγράφηκε πλήρως</string>
+  <string name="watch_keys_kept">Δεν ήταν δυνατή η καταστροφή των κλειδιών. Ξεκλειδώστε το τηλέφωνο και ανοίξτε το Airhop.</string>
+  <string name="watch_unconfirmed">Χωρίς επιβεβαίωση. Ελέγξτε το τηλέφωνό σας.</string>
+  <string name="watch_done">Τέλος</string>
+  <string name="watch_widget_description">Μη αναγνωσμένα μηνύματα στο τηλέφωνό σας</string>
+  <string name="watch_unread_count">Μη αναγνωσμένα: %1$s</string>
+</resources>

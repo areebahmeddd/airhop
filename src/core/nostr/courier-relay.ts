@@ -77,9 +77,8 @@ export async function publishCourierDrop(
 // for the caller to open with the recipient's static key, or with the one-time
 // prekey named by `prekeyID` on a v2 envelope.
 //
-// The one way in. `since` makes a relay replay everything still parked before
-// EOSE, so this covers backfill as well as live arrivals; a second one-shot
-// fetch beside it would only drift out of step with the format.
+// `since` makes a relay replay what is still parked before EOSE, so this covers
+// backfill as well as live arrivals.
 export function subscribeCourierDrops(
   recipientTags: Uint8Array[],
   client: NostrClient,

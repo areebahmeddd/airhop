@@ -65,7 +65,7 @@ ktfmt, pinned to one version and checked in CI.
 ```sh
 curl -sSfL -o /tmp/ktfmt.jar https://repo1.maven.org/maven2/com/facebook/ktfmt/0.64/ktfmt-0.64-with-dependencies.jar
 java -jar /tmp/ktfmt.jar --kotlinlang-style app/src wear/src            # format
-java -jar /tmp/ktfmt.jar --kotlinlang-style --dry-run app/src wear/src  # what CI checks
+java -jar /tmp/ktfmt.jar --kotlinlang-style --dry-run --set-exit-if-changed app/src wear/src  # what CI checks
 ```
 
 ## Logging

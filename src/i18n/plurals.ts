@@ -49,7 +49,7 @@ const filipino: Rule = (i) => {
 // language says "million" rather than the digits.
 const frenchLike: Rule = (i) => {
   if (i === 0 || i === 1) return "one";
-  if (i !== 0 && i % 1_000_000 === 0) return "many";
+  if (i % 1_000_000 === 0) return "many";
   return "other";
 };
 
@@ -95,39 +95,58 @@ const arabic: Rule = (i) => {
 
 // ---- The table ----
 //
-// Every language Airhop declares: the rule is a fact about the language, so a
-// catalog landing never touches this file. `plurals.test.ts` asserts every code
-// in LANGUAGES appears here.
-const RULES = {
+// Typed by code, so a language without a rule does not compile.
+const RULES: Record<LanguageCode, Rule> = {
   am: oneIsZeroOrOne,
   ar: arabic,
+  as: oneIsZeroOrOne,
   bn: oneIsZeroOrOne,
+  ckb: oneIsOne,
   de: oneIsOne,
+  el: oneIsOne,
   en: oneIsOne,
   es: spanishLike,
   fa: oneIsZeroOrOne,
   fil: filipino,
   fr: frenchLike,
+  gu: oneIsZeroOrOne,
+  ha: oneIsOne,
   hi: oneIsZeroOrOne,
+  // CLDR has no Haitian Creole data. Nouns stay bare after a number
+  // ("2 mesaj"), so English's shape fits.
+  ht: oneIsOne,
   id: otherOnly,
   it: spanishLike,
   ja: otherOnly,
   ka: oneIsOne,
+  km: otherOnly,
+  kn: oneIsZeroOrOne,
   ko: otherOnly,
+  ku: oneIsOne,
+  lo: otherOnly,
   mg: oneIsZeroOrOne,
+  ml: oneIsOne,
+  mr: oneIsOne,
   ms: otherOnly,
   my: otherOnly,
   ne: oneIsOne,
   nl: oneIsOne,
-  pl: polish,
+  om: oneIsOne,
+  or: oneIsOne,
   pa: oneIsZeroOrOne,
+  pl: polish,
+  ps: oneIsOne,
   "pt-BR": frenchLike,
   "pt-PT": spanishLike,
   ru: russianLike,
+  si: oneIsZeroOrOne,
+  so: oneIsOne,
   sv: oneIsOne,
   sw: oneIsOne,
   ta: oneIsOne,
+  te: oneIsOne,
   th: otherOnly,
+  ti: oneIsZeroOrOne,
   tr: oneIsOne,
   uk: russianLike,
   ur: oneIsOne,
@@ -136,7 +155,7 @@ const RULES = {
   "zh-Hant": otherOnly,
   // The pseudolocale derives from English, so it plurals like English.
   "qps-ploc": oneIsOne,
-} satisfies Record<string, Rule>;
+};
 
 // The categories a language actually uses.
 //
@@ -150,36 +169,55 @@ const RULES = {
  * `scripts/i18n-build-locale.js` reads it by name. The app never imports it:
  * selection runs on the rules above.
  */
-export const PLURAL_CATEGORIES: Record<string, PluralCategory[]> = {
+export const PLURAL_CATEGORIES: Record<LanguageCode, PluralCategory[]> = {
   am: ["one", "other"],
   ar: ["zero", "one", "two", "few", "many", "other"],
+  as: ["one", "other"],
   bn: ["one", "other"],
+  ckb: ["one", "other"],
   de: ["one", "other"],
+  el: ["one", "other"],
   en: ["one", "other"],
   es: ["one", "many", "other"],
   fa: ["one", "other"],
   fil: ["one", "other"],
   fr: ["one", "many", "other"],
+  gu: ["one", "other"],
+  ha: ["one", "other"],
   hi: ["one", "other"],
+  ht: ["one", "other"],
   id: ["other"],
   it: ["one", "many", "other"],
   ja: ["other"],
   ka: ["one", "other"],
+  km: ["other"],
+  kn: ["one", "other"],
   ko: ["other"],
+  ku: ["one", "other"],
+  lo: ["other"],
   mg: ["one", "other"],
+  ml: ["one", "other"],
+  mr: ["one", "other"],
   ms: ["other"],
   my: ["other"],
   ne: ["one", "other"],
   nl: ["one", "other"],
-  pl: ["one", "few", "many", "other"],
+  om: ["one", "other"],
+  or: ["one", "other"],
   pa: ["one", "other"],
+  pl: ["one", "few", "many", "other"],
+  ps: ["one", "other"],
   "pt-BR": ["one", "many", "other"],
   "pt-PT": ["one", "many", "other"],
   ru: ["one", "few", "many", "other"],
+  si: ["one", "other"],
+  so: ["one", "other"],
   sv: ["one", "other"],
   sw: ["one", "other"],
   ta: ["one", "other"],
+  te: ["one", "other"],
   th: ["other"],
+  ti: ["one", "other"],
   tr: ["one", "other"],
   uk: ["one", "few", "many", "other"],
   ur: ["one", "other"],
@@ -198,10 +236,5 @@ export function selectPlural(
   count: number,
 ): PluralCategory {
   if (!Number.isInteger(count)) return "other";
-  const rule: Rule | undefined = RULES[language];
-  // Unreachable while the test above holds. `other` instead of a throw
-  // because a wrong plural is a cosmetic bug and a crash in the middle of a
-  // message list is not.
-  if (rule === undefined) return "other";
-  return rule(Math.abs(count));
+  return RULES[language](Math.abs(count));
 }

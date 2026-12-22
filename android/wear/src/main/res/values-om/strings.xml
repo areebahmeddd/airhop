@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Hin dubbifamne</string>
+  <string name="watch_open_phone">Bilbila kee irratti Airhop bani</string>
+  <string name="watch_phone_away">Bilbilli hin hidhamne</string>
+  <string name="watch_panic">Balleessa hatattamaa</string>
+  <string name="watch_confirm_title">Bilbila kee balleessitaa?</string>
+  <string name="watch_confirm_body">Furtuuwwan, ergaawwan fi ecash bilbila kee irra jiru hunda balleessa. Kana deebisuun hin danda\'amu.</string>
+  <string name="watch_wipe_now">Amma balleessi</string>
+  <string name="watch_cancel">Dhiisi</string>
+  <string name="watch_wiping">Balleessaa jira</string>
+  <string name="watch_wiped">Bilbilli balleeffame</string>
+  <string name="watch_keys_kept">Furtuuwwan balleessuun hin danda\'amne. Bilbila kee bani, achiis Airhop bani.</string>
+  <string name="watch_unconfirmed">Raggaasisuun hin danda\'amne. Bilbila kee ilaali.</string>
+  <string name="watch_done">Xumuri</string>
+  <string name="watch_widget_description">Ergaawwan hin dubbifamne bilbila kee irratti</string>
+  <string name="watch_unread_count">Hin dubbifamne: %1$s</string>
+</resources>

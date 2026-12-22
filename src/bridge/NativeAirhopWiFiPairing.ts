@@ -49,8 +49,7 @@ export interface PairingColors {
 
 export interface Spec extends TurboModule {
   // Both facts in one answer, matching getRadioState on the BLE side: they are
-  // read together on every refresh, and two calls could return a pair of answers
-  // that never held at the same moment.
+  // read together, and two calls could return a pair that never held at once.
   getPairingState(): Promise<PairingState>;
 
   // Show the system pairing sheet.
@@ -59,12 +58,11 @@ export interface Spec extends TurboModule {
   // browse for a device that has made itself discoverable, or "discoverable" to
   // advertise so the other one can find this.
   //
-  // `labels` and `colors` are the screen that launches Apple's sheet, which is
-  // Airhop's rather than the system's. Both cross the bridge for the same reason:
-  // native owns no user-facing content and no visual value. The strings come
-  // from the catalog and the colors from `useThemeColors()`, so the screen
-  // follows the app's theme without Swift holding a second palette that would
-  // drift from src/ui/theme.ts.
+  // `labels` and `colors` are for the screen that launches Apple's sheet, which
+  // is Airhop's rather than the system's. The strings come from the catalog and
+  // the colors from `useThemeColors()`: native owns no user-facing copy and no
+  // visual value, since a second palette in Swift would drift from
+  // src/ui/theme.ts.
   //
   // Resolves when the screen is dismissed, paired or not: the result arrives
   // through devicesChanged. Rejects with WIFI_AWARE_UNSUPPORTED or NO_PRESENTER.

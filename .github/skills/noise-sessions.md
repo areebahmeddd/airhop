@@ -44,9 +44,9 @@ msg2  responder -> initiator   <- e, ee, s, es  96 bytes
 msg3  initiator -> responder   -> s, se         64 bytes
 ```
 
-The prologue is empty on every mesh session, as bitchat sends it; only a device transfer binds one, to the scanned code. The payload length alone says which message it is.
+The prologue is empty on every mesh session; only a device transfer binds one, to the scanned code. The payload length alone says which message it is.
 
-**Roles.** Whoever sends msg1 is the initiator. A 32-byte msg1 is answered as responder even mid-handshake (a peer restart, or a stale attempt of ours), carrying any queued DMs across. The one exception is a crossed initiation: while we hold a live initiator attempt and our peer ID sorts lower, the incoming msg1 is ignored and the peer yields, as in bitchat, so exactly one session forms. The claimed sender of a msg1 is unauthenticated, so a forged one can displace a live attempt, as it can in bitchat; the rate limit bounds it and the next attempt or the outbox recovers (simulation C13b).
+**Roles.** Whoever sends msg1 is the initiator. A 32-byte msg1 is answered as responder even mid-handshake (a peer restart, or a stale attempt of ours), carrying any queued DMs across. The one exception is a crossed initiation: while we hold a live initiator attempt and our peer ID sorts lower, the incoming msg1 is ignored and the peer yields, so exactly one session forms. The claimed sender of a msg1 is unauthenticated, so a forged one can displace a live attempt; the rate limit bounds it and the next attempt or the outbox recovers (simulation C13b).
 
 **Completing.** msg2 and msg3 are read on a `clone()` of the pending handshake, which is replaced only by a bound session, so one forged or garbled reply cannot end a genuine handshake. After `split()` the session's remote static key must hash to the claimed peer ID (`sessionBindsTo`), or it is discarded. The initiator completes on msg2, one message before the responder, so it sends msg3 **first**, then its `0x21` identity proof, then releases queued DMs and group invites over plain Noise. The responder, completing on msg3, sends its proof first too. Neither seeds the ratchet yet (see Double Ratchet).
 
@@ -93,7 +93,7 @@ A session is renewed by a fresh XX handshake at 21.6 h of age (90% of 24 h), che
 [4-byte BE nonce][ciphertext + 16-byte Poly1305 tag]
 ```
 
-The nonce is prepended so the receiver can decrypt out of order (bitchat's `useExtractedNonce: true`). The 12-byte AEAD nonce inside is `00 00 00 00 | counter u32 LE | 00 00 00 00`, as in bitchat's `NoiseCipherState`.
+The nonce is prepended so the receiver can decrypt out of order (bitchat's `useExtractedNonce: true`). The 12-byte AEAD nonce inside is `00 00 00 00 | counter u32 LE | 00 00 00 00`.
 
 **Replay window.** 1024 nonces per session; `decrypt()` throws on a replay or anything further back. Bit `o` records nonce `highest - o`, LSB-first (byte `o >> 3`, mask `1 << (o & 7)`). A new highest nonce ages every offset by `shift`, which on this layout is a **left** shift within each byte, carrying from the byte below:
 

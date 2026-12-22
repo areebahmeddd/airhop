@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">Mesh</string>
+  <string name="mesh_channel_description">Mesh Airhop duuba keessatti hojii irra tursiisa</string>
+  <string name="mesh_notification_title">Mesh Airhop hojii irra jira</string>
+  <string name="mesh_notification_text">Ergaawwan dhiyoo argachaa fi dabarsaa jira</string>
+  <string name="mesh_notification_stop">Mesh dhaabi</string>
+  <string name="mesh_bluetooth_off">Bluetooth cufaa dha · hin sakatta\'u</string>
+  <string name="widget_label">Namoota daangaa keessa jiran</string>
+  <string name="widget_description">Namoota daangaa keessa jiran, fi yeroo itti lakkaa\'aman</string>
+  <string name="widget_nobody">namni daangaa keessa hin jiru</string>
+  <string name="widget_as_of">%1$s irratti</string>
+  <string name="widget_paused">Mesh dhaabbate</string>
+  <string name="widget_unset">Airhop bani</string>
+  <string name="widget_stale">Haaromsuuf Airhop bani</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="one">Namni %1$s daangaa keessa jira</item>
+    <item quantity="other">Namni %1$s daangaa keessa jira</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="one">nama daangaa keessa jiru</item>
+    <item quantity="other">nama daangaa keessa jiru</item>
+  </plurals>
+</resources>

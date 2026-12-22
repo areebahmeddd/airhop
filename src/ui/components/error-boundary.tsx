@@ -1,9 +1,8 @@
 // The last line between a JavaScript exception and a dead app.
 //
 // Release React Native has no red box: an exception during render, or handed to
-// ErrorUtils from an async path, terminates the process. Airhop parses
-// attacker-supplied bytes off the radio on nearly every path, so "this will
-// never throw" is not a plan.
+// ErrorUtils from an async path, terminates the process, and Airhop parses
+// attacker-supplied bytes off the radio on nearly every path.
 //
 // Two entry points, because errors arrive two ways:
 //
@@ -55,15 +54,13 @@ export class ErrorBoundary extends React.Component<Props, State> {
 
   componentDidCatch(error: Error, info: React.ErrorInfo): void {
     // To the console and nothing else. There is no crash reporter, by design:
-    // the Privacy screen promises no telemetry, and a stack trace from a
-    // messenger is what that promise exists to cover. Dev builds land in Metro,
+    // the Privacy screen promises no telemetry. Dev builds land in Metro,
     // release builds in logcat for whoever holds the phone. The tag is one
     // dotted token so the i18n audit reads it as an identifier.
     console.error("Airhop.ErrorBoundary", error, info.componentStack);
   }
 
-  // Called by the shell when a fatal arrives from outside React, so both paths
-  // land on the same screen rather than one of them being invisible.
+  // Called by the shell when a fatal arrives from outside React.
   showError(error: Error): void {
     if (this.state.error !== null) return;
     this.setState({ error });
@@ -80,10 +77,9 @@ export class ErrorBoundary extends React.Component<Props, State> {
 }
 
 // Not themed through useThemeColors: that hook reads the settings store, which
-// reads MMKV, and the failure this screen exists to survive may be the store. A
-// fallback that can throw is not a fallback. useColorScheme has nothing behind
-// it but the OS config. The cost is that this screen follows the system rather
-// than a manual light/dark override.
+// reads MMKV, and the failure this screen has to survive may be the store.
+// useColorScheme reads only the OS config. The cost is that this screen follows
+// the system rather than a manual light/dark override.
 function Fallback({ onRetry }: { onRetry: () => void }): React.JSX.Element {
   const C: ThemeColors = useColorScheme() === "dark" ? DarkColors : Colors;
   const styles = createStyles(C);
@@ -116,9 +112,8 @@ let handlerInstalled = false;
 let deliverFatal: ((error: Error) => void) | null = null;
 
 // Chain onto React Native's global handler so errors React never sees reach the
-// same screen. Development is unchanged: the red box is the whole debugging
-// surface. In release a fatal is intercepted and not passed on, since the
-// default handler's job there is to terminate the process.
+// same screen. Development keeps the red box. In release a fatal is intercepted
+// and not passed on, since the default handler would terminate the process.
 export function installGlobalErrorHandler(
   onFatal: (error: Error) => void,
 ): void {

@@ -2,8 +2,7 @@
 // the OS Alert.alert box. Mounted once at the app root (app.tsx).
 //
 // It rides the app's one BottomSheet, so a confirm or a notice slides up within
-// a thumb's reach like every picker and panel, rather than as a card in the
-// middle of the screen.
+// a thumb's reach like every other sheet.
 //
 // Buttons stack full-width, the most notable action on top: the others first (a
 // default one filled, a destructive one in red), then the cancel button, if
@@ -129,8 +128,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       alignItems: "center",
       justifyContent: "center",
     },
-    // Every button answers the press: a confirm that does not acknowledge the
-    // tap reads as "it didn't take", which is how a wipe gets tapped twice.
+    // Every button answers the press, or a confirm reads as "it didn't take"
+    // and a wipe gets tapped twice.
     btnFilledPressed: {
       opacity: PRESSED_OPACITY,
     },

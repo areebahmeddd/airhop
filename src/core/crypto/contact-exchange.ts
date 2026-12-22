@@ -17,8 +17,7 @@
 //
 // Total: 106 + nicknameLen bytes. Every card carries all three keys: the Noise
 // and signing keys for BLE, and the Nostr key so a contact met only by QR (never
-// over Bluetooth) is still reachable over the internet. There is exactly one card
-// format, with no older one left to read.
+// over Bluetooth) is still reachable over the internet.
 //
 // The QR (and a shared link or pasted code, which are the same string) is that
 // card followed by a 64-byte Ed25519 signature by the signing key it names:
@@ -41,10 +40,8 @@ import {
 import { base64UrlToBytes, bytesToBase64Url } from "../encoding/base64";
 import { fitNickname, normalizeNickname } from "../mesh/discovery/nickname";
 
-// A card read from our own `airhop:v1/` format, where the Nostr key is part of
-// the fixed layout and therefore always present. Narrower than ContactCard so
-// callers of the decoders below need no guard for a field that format cannot
-// omit.
+// A card read from our own `airhop:v1/` format, where the Nostr key is always
+// present, so callers of the decoders below need no guard for it.
 export type AirhopContactCard = ContactCard & { nostrPubKey: Uint8Array };
 
 export interface ContactCard {
@@ -52,12 +49,8 @@ export interface ContactCard {
   noisePubKey: Uint8Array; // 32-byte X25519
   signingPubKey: Uint8Array; // 32-byte Ed25519
   nickname: string; // 0-32 UTF-8 bytes
-  // 32-byte secp256k1 (Nostr identity).
-  //
-  // Optional because a card can come from a bitchat verification QR, where the
-  // npub field is itself optional. Our own `airhop:v1/` cards always carry one
-  // (encodeContactCard refuses without it), so absence means "read from
-  // bitchat, mesh-only contact" rather than a malformed card of ours.
+  // 32-byte secp256k1 (Nostr identity). Absent only on a card read from a
+  // bitchat verification QR, where the npub is optional: a mesh-only contact.
   nostrPubKey?: Uint8Array;
 }
 
@@ -76,10 +69,8 @@ export function encodeContactCard(card: ContactCard): Uint8Array {
   if (card.signingPubKey.length !== 32) {
     throw new Error("contact-exchange: signingPubKey must be 32 bytes");
   }
-  // Required here even though the field is optional on the type: `airhop:v1/`
-  // has a fixed-width Nostr key at the end, so there is no way to encode a card
-  // without one. Absence only ever comes from a bitchat QR, which is read and
-  // never re-emitted.
+  // Required here though optional on the type: the format's Nostr key is fixed
+  // width, and a card read from a bitchat QR is never re-emitted.
   if (card.nostrPubKey === undefined || card.nostrPubKey.length !== 32) {
     throw new Error("contact-exchange: nostrPubKey must be 32 bytes");
   }
@@ -149,8 +140,6 @@ export function decodeContactCard(buf: Uint8Array): AirhopContactCard {
   };
 }
 
-// URI scheme for QR codes. Standard scanners launch the app via deep link.
-// Content: "airhop:v1/<base64url(ContactCard binary || signature)>"
 const QR_SCHEME = "airhop:v1/";
 const CARD_CONTEXT = utf8ToBytes("airhop-contact-card-v1");
 const SIGNATURE_SIZE = 64;

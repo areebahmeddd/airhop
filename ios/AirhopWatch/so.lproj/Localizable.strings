@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-so/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Aan la akhrin";
+"watch_open_phone" = "Fur Airhop taleefankaaga";
+"watch_phone_away" = "Taleefanku kuma xirna";
+"watch_panic" = "Masaxid degdeg ah";
+"watch_confirm_title" = "Taleefankaaga ma masaxdaa?";
+"watch_confirm_body" = "Waxay burburisaa dhammaan furayaasha, fariimaha iyo ecash-ka taleefankaaga. Tan lagama noqon karo.";
+"watch_wipe_now" = "Hadda masax";
+"watch_cancel" = "Jooji";
+"watch_wiping" = "Waa la masaxayaa";
+"watch_wiped" = "Taleefanka waa la masaxay";
+"watch_keys_kept" = "Furayaasha lama burburin karin. Qufulka ka fur taleefankaaga, kadibna fur Airhop.";
+"watch_unconfirmed" = "Lama ansixin karin. Eeg taleefankaaga.";
+"watch_done" = "Dhammee";
+"watch_widget_description" = "Fariimaha aan la akhrin ee taleefankaaga";
+"watch_unread_count" = "Aan la akhrin: %1$@";

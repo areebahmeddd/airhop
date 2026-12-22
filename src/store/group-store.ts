@@ -314,18 +314,17 @@ export const useGroupStore = create<GroupState>((set, get) => {
       // An older epoch is ignored: the newest key and roster win. And a group
       // keeps the creator it was created with.
       //
-      // The epoch guard above orders updates but says nothing about who is
-      // allowed to make them, and the caller only checks that a state is signed
-      // by the creator it names, which an attacker satisfies by naming
-      // themselves. groupID and epoch travel in cleartext in every group
-      // message, so both are free to read off the air: anyone could send a
-      // self-signed state for a known groupID at a higher epoch and replace the
-      // key, the roster and the creator in one step. Members would then encrypt
-      // to a key the attacker holds, while the real group silently stopped
-      // seeing them.
+      // The epoch guard orders updates but says nothing about who may make
+      // them, and the caller only checks that a state is signed by the creator
+      // it names, which an attacker satisfies by naming themselves. groupID and
+      // epoch travel in cleartext in every group message, so anyone could send
+      // a self-signed state for a known groupID at a higher epoch and replace
+      // the key, the roster and the creator in one step. Members would then
+      // encrypt to a key the attacker holds, while the real group silently
+      // stopped seeing them.
       //
-      // Pinning here rather than at the call site because this is the last
-      // point every path goes through, local and remote alike.
+      // Pinned here because this is the last point every path goes through,
+      // local and remote alike.
       if (existing !== undefined && !supersedes(entry, existing)) return state;
       const groups = [
         ...state.groups.filter((g) => g.groupID !== entry.groupID),

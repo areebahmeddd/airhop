@@ -15,9 +15,8 @@
 //
 // The prologue is mixed into the transcript before the recipient's static key,
 // as Noise always does, and must match on both sides or nothing opens. It is
-// required rather than defaulting to empty because bitchat always seals
-// with one, and an empty prologue fails silently: callers pass the courier
-// layer's wire constants (COURIER_PROLOGUE, prekeyPrologue).
+// required rather than defaulting to empty because bitchat always seals with
+// one, and an empty prologue fails silently against it.
 
 import { chacha20poly1305 } from "@noble/ciphers/chacha.js";
 import { x25519 } from "@noble/curves/ed25519.js";
@@ -33,8 +32,7 @@ const PROTOCOL_NAME_BYTES = new TextEncoder().encode(
 
 const TAG_LEN = 16;
 
-// Symmetric state bundled into a plain object to avoid class overhead
-// for a one-shot operation.
+// Noise's SymmetricState and the CipherState inside it.
 type SymState = {
   h: Uint8Array;
   ck: Uint8Array;

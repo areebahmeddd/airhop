@@ -1,14 +1,9 @@
-// bitchat compatibility, tested against bitchat rather than against ourselves.
+// bitchat compatibility, tested against bitchat's rules rather than Airhop's.
 //
-// VISION.md principle 6 says Airhop nodes must talk to bitchat nodes, and
-// principle 7 says that when in doubt Airhop does what bitchat does.
-// packet-frame-vectors.test.ts already pins byte offsets, but against Airhop's
-// own constants, which cannot catch a divergence both sides of the assertion
-// share.
-//
-// This goes further with a live mixed mesh. A BitchatActor implements
-// bitchat's rules (its own type registry, its own signature policy, its own
-// courier ceiling) and stands in the same room as real Airhop phones. Messages
+// packet-frame-vectors.test.ts pins byte offsets against Airhop's own
+// constants, which cannot catch a divergence both sides of the assertion share.
+// Here a BitchatActor implements bitchat's rules (its type registry, signature
+// policy and courier ceiling) in the same room as real Airhop phones. Messages
 // have to cross in both directions, and Airhop's private extensions have to
 // cost it nothing.
 
@@ -59,9 +54,8 @@ afterAll(() => {
   jest.useRealTimers();
 });
 
-// Node's fs/path, declared rather than pulled in via @types/node. The app ships
-// with no Node type dependency, and adding one for a test's readFileSync would
-// widen the dependency surface of a shipping product.
+// Node's fs and path, declared rather than pulled in via @types/node, which the
+// app does not otherwise need.
 declare const __dirname: string;
 declare function require(id: string): unknown;
 
@@ -118,7 +112,6 @@ test("X01 an Airhop phone and a bitchat phone talk to each other", async () => {
     `airhop sees [${airhop.peers().join(",")}], bitchat sees [${[...bitchat.seen.knownPeers].join(",")}]`,
   );
 
-  // Airhop speaks; bitchat must hear it.
   airhop.send(channel, "from airhop to bitchat");
   const heardByBitchat = await waitFor(
     s.world,
@@ -134,7 +127,6 @@ test("X01 an Airhop phone and a bitchat phone talk to each other", async () => {
     `bitchat heard [${bitchat.seen.publicMessages.map((m) => m.text).join(" | ")}]`,
   );
 
-  // bitchat speaks; Airhop must hear it.
   bitchat.sendPublicMessage(channel, "from bitchat to airhop");
   const heardByAirhop = await waitFor(
     s.world,
@@ -184,9 +176,8 @@ test("X02 Airhop's private extensions cost a bitchat node nothing", async () => 
     id: "bitchat",
     seedByte: 220,
   });
-  // A line, so every Airhop-to-Airhop packet has to pass THROUGH the bitchat
-  // node. If its handling of an unknown type were destructive, this is where it
-  // would show.
+  // A line, so every Airhop-to-Airhop packet has to pass through the bitchat
+  // node, where destructive handling of an unknown type would show.
   radio.add(a);
   radio.add(bitchat);
   radio.add(b);
@@ -203,19 +194,16 @@ test("X02 Airhop's private extensions cost a bitchat node nothing", async () => 
   for (const d of [a, b]) d.joinChannel(publicChannel);
   await waitFor(s.world, () => radio.linkCount() === 2, 30_000);
 
-  // A private channel is an Airhop-only construct sealed as 0x50. Both Airhop
-  // phones join it; the bitchat node in the middle must relay without
-  // understanding, and must not choke.
+  // A private channel is an Airhop-only construct sealed as 0x50. The bitchat
+  // node in the middle must relay it without understanding it.
   const privateChannel = "#secret";
   const key = new Uint8Array(32).fill(9);
   for (const d of [a, b]) d.joinPrivateChannel(privateChannel, key);
 
-  // A two-hop peer is only knowable once its ANNOUNCE has been relayed, and a
-  // public message from a peer whose signing key you do not hold is refused
-  // (that is the point of the signature rule). So wait for the topology to be
-  // known before speaking, and assert that it becomes known at all, which is
-  // itself the interesting property here, since the relay in the middle is a
-  // bitchat node.
+  // A 2-hop peer is only known once its ANNOUNCE has been relayed, here by a
+  // bitchat node, and a public message from a peer whose signing key is not
+  // held is refused. So wait for the peer before speaking, and assert that it
+  // becomes known at all.
   const learnedAcrossHop = await waitForCoarse(
     s.world,
     () => b.peers().includes(a.peerID),
@@ -260,8 +248,8 @@ test("X02 Airhop's private extensions cost a bitchat node nothing", async () => 
     ),
     `bitchat heard [${bitchat.seen.publicMessages.map((m) => m.text).join(" | ")}]`,
   );
-  // The message must reach the far Airhop phone THROUGH the bitchat relay while
-  // staying invisible to the relay's own user.
+  // The named channel must reach the far Airhop phone through the bitchat relay
+  // while staying invisible to the relay's own user.
   s.check(
     "the named channel crossed the bitchat node to the far Airhop phone",
     b.texts(namedChannel).includes("neighborhood, not bitchat's room"),
@@ -420,9 +408,8 @@ test("X03 gossip sync crosses both ways with bitchat right after first contact",
 // takes 0xA0 to 0xA3 as its own and stops them at the first hop, and so does
 // an Airhop phone, so a packet type of ours there would never leave the link.
 //
-// The registry is read out of the enum's source because a const enum has no
-// runtime object to iterate, so a type added there is covered the moment it is
-// written.
+// Read out of the enum's source, because a const enum has no runtime object to
+// iterate, so a type added there is covered.
 test("X04 no packet type sits in the range relay firmware reserves", () => {
   const s = (scenario = new Scenario({
     id: "X04",

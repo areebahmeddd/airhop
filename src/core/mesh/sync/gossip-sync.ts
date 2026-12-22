@@ -52,10 +52,9 @@ export const GCS_TARGET_FPR = 0.01; // 1%
 const GCS_MAX_P = 32;
 
 // One store per kind of packet, so one kind flooding cannot evict another's
-// history. Group messages are opaque to
-// anyone outside the group and so carried unverified. Board posts take the
-// board store's own cap; a post is a control frame, so 200 need no byte
-// budget.
+// history. Group messages are opaque to anyone outside the group and so carried
+// unverified. Board posts take the board store's own cap; a post is a control
+// frame, so 200 need no byte budget.
 const MESSAGE_CAPACITY = 1000;
 const MESSAGE_BUDGET_BYTES = 8 * 1024 * 1024;
 const GROUP_CAPACITY = 200;
@@ -92,10 +91,9 @@ export const MAX_AGE_MESSAGE_MS = 6 * 60 * 60 * 1000;
 // backstop against an entry sitting in the sync store forever.
 const MAX_AGE_BOARD_MS = 7 * 24 * 60 * 60 * 1000;
 
-// Group messages, same window public messages get. A group
-// is a conversation, and a member who was away for a while is the case backfill
-// exists for. A roster change rotates the epoch key, so a message sealed under
-// the old one stops being readable whatever its age.
+// Group messages get the window public messages do. A roster change rotates the
+// epoch key, so a message sealed under the old one stops being readable
+// whatever its age.
 const MAX_AGE_GROUP_MS = MAX_AGE_MESSAGE_MS;
 
 // One REQUEST_SYNC can replay the whole store, so a peer asking in a tight loop
@@ -130,18 +128,15 @@ const TYPE_BIT_AIRHOP_CHANNEL = 24;
 
 // Map a packet type to its SyncTypeFlags bit, or null when it is not gossiped.
 //
-// FILE_TRANSFER is bit 7 in bitchat and is deliberately absent here, which is
-// the one place this table diverges from theirs. An attachment is up to 1 MiB,
-// so serving one from sync is about a minute of exclusive radio time
-// per asking peer, against a GCS filter sized at 400 bytes for items that are
-// small and numerous.
+// FILE_TRANSFER is bit 7 in bitchat and is deliberately absent here. An
+// attachment is up to 1 MiB, so serving one from sync is about a minute of
+// exclusive radio time per asking peer.
 //
 // The interop cost is bounded and symmetric: a bitchat peer may ask for bit 7
 // and we answer with nothing, and we never ask for it ourselves. Neither side
-// errors, because an unmatched bit maps to no type. What it means for a user is
-// that a channel attachment missed while out of range is not backfilled, where
-// text, board posts and group messages are. Media on the mesh is best-effort at
-// the moment it is sent.
+// errors, because an unmatched bit maps to no type. A channel attachment missed
+// while out of range is therefore not backfilled, where text, board posts and
+// group messages are.
 function syncBitForType(type: PacketType): number | null {
   switch (type) {
     case PacketType.ANNOUNCE:
@@ -175,10 +170,10 @@ export interface SyncRound {
 // again, and with six hours of messages held that takes minutes rather than
 // days.
 //
-// The rounds: announces, public and group messages together every 15 s, and
-// board posts alone every 60 s. Airhop's
-// named channels ride the message round. That is at most three requests per
-// peer in any 30 s, well inside the eight a responder answers.
+// Announces, public and group messages go together every 15 s, with Airhop's
+// named channels riding that round, and board posts alone every 60 s. That is
+// at most three requests per peer in any 30 s, well inside the eight a
+// responder answers.
 export const SYNC_ROUNDS: readonly SyncRound[] = [
   {
     types:
@@ -281,8 +276,8 @@ function deriveP(fpr: number): number {
 }
 
 // Roughly how many elements fit in a filter of this size at this P:
-// N_max ~= floor((8 * sizeBytes) / (P + 2)). An estimate
-// only; the encoder below trims further if the real encoding overflows.
+// N_max ~= floor((8 * sizeBytes) / (P + 2)). An estimate only; the encoder
+// below trims further if the real encoding overflows.
 function estimateMaxElements(sizeBytes: number, p: number): number {
   return Math.max(1, Math.floor((8 * sizeBytes) / (p + 2)));
 }
@@ -336,9 +331,8 @@ export function buildGcsFilter(
       : encodeGolombRice(sorted, p);
   };
 
-  // Shrink until it fits. Dropping 10% per pass converges quickly. Emitting
-  // nothing on overflow would be worse than it sounds: an empty filter reads as
-  // "I have nothing", so the responder replies with its entire store, and
+  // Shrink until it fits, dropping 10% per pass. An empty filter on overflow
+  // would read as "I have nothing" and draw the responder's entire store, and
   // overflow is likeliest on the busiest mesh.
   let count = Math.min(h64s.length, cap);
   let encoded = encodeFirst(count);
@@ -566,9 +560,9 @@ export function decodeGossipFilterPayload(
   }
 
   if (p === undefined || m === undefined || data === undefined) return null;
-  // m 0 would make every membership test a division by
-  // zero, and a p outside 1..32 is no filter anyone built. m 1 stays valid; it
-  // is the empty filter meaning "I hold nothing".
+  // m 0 would make every membership test a division by zero, and a p outside
+  // 1..32 is no filter anyone built. m 1 stays valid; it is the empty filter
+  // meaning "I hold nothing".
   if (p < 1 || p > GCS_MAX_P || m === 0) return null;
   return { p, m, data, types, since };
 }
@@ -620,9 +614,7 @@ export class GossipSync {
     identity: GossipSyncIdentity;
     wiring: GossipSyncWiring;
   } | null = null;
-  // Not a deduplicator: a peer asks every 15s and gets an answer. This only
-  // caps one asking far faster, since each answer costs a store scan and a
-  // burst of writes on a shared radio.
+  // Caps a peer asking far faster than its 15 s tick (RESPONSE_LIMIT_MAX).
   private readonly rateLimiter = new SlidingWindowLimiter(
     RESPONSE_LIMIT_MAX,
     RESPONSE_LIMIT_WINDOW_MS,
@@ -812,10 +804,9 @@ export class GossipSync {
 
     // The cursor goes out only when the filter could not cover everything we
     // hold. It means "my filter was truncated and reaches back this far", not
-    // "do not send me anything older than my oldest packet". Getting that
-    // backwards breaks catch-up silently: a device that just joined holds only
-    // recent packets because it was not there, so a cursor at its oldest entry
-    // would withhold exactly the history it turned up to collect.
+    // "do not send me anything older than my oldest packet": a device that just
+    // joined holds only recent packets, so a cursor at its oldest entry would
+    // withhold exactly the history it turned up to collect.
     const since =
       includedCount > 0 && includedCount < candidates.length
         ? candidates[includedCount - 1].timestamp
@@ -877,8 +868,6 @@ export class GossipSync {
       // drop, every round, forever.
       if (!isFreshCandidate(packet, now)) continue;
 
-      // Only offer a packet whose type the requester actually asked for, so a
-      // board round never draws announces and vice versa.
       if (!inTypes(packet.type, requestedTypes)) continue;
 
       // Outside the requester's filter coverage: not missing, just older than

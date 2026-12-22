@@ -121,23 +121,17 @@ function verifiedStableID(
 // Classify + extract an inbound rendezvous event. Returns null if it is not a
 // well-formed bridge event (missing `r` tag, or an unhandled kind).
 //
-// The `m`-tag fields are a radio-copy HINT only: sender, timestamp and content
+// The `m`-tag fields are a radio-copy hint only: sender, timestamp and content
 // are all public, so a different Nostr signer can copy them, and they never
 // authenticate anyone.
 //
-// What they DO have to be is self-consistent, and that is checked here rather
-// than trusted. The hint is only returned when it equals a fresh
-// `bridgeStableID` over this event's own sender, timestamp and content.
-//
-// That single check is what stops the hint being a write primitive. It is used
-// as the timeline row identity, so an unverified hint would let anyone who can
-// compute a message's stable ID (which needs only its public sender, timestamp
-// and text) publish a rendezvous event that lands on that exact row on every
-// far island and displaces the genuine copy, with different text under the
-// original's identity. Requiring the hash to match its own content means
-// claiming somebody's row costs a SHA-256 preimage rather than a guess: an
-// attacker can still publish, but only under an id derived from what they
-// actually said, which is a new row rather than a substituted one.
+// The hint is returned only when it equals a fresh `bridgeStableID` over this
+// event's own sender, timestamp and content, because it becomes the timeline
+// row identity. Unverified, it would let anyone who can compute a message's
+// stable ID (which needs only public fields) publish different text that lands
+// on that exact row on every far island and displaces the genuine copy.
+// Verified, claiming somebody's row costs a SHA-256 preimage, and what an
+// attacker publishes gets a row of its own.
 export function parseBridgeEvent(event: NostrEvent): ParsedBridgeEvent | null {
   const cell = event.tags.find(
     (t) => t.length >= 2 && t[0] === TAG_RENDEZVOUS,

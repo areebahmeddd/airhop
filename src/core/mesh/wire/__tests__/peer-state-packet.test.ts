@@ -43,8 +43,7 @@ describe("encode / decode", () => {
   });
 
   test("an empty capability set still encodes one byte", () => {
-    // "Always at least one byte so an empty set is distinguishable from an
-    // absent TLV." A zero-length value would be a different statement.
+    // At least one byte, so an empty set is distinguishable from an absent TLV.
     const encoded = encodePeerStatePacket({
       capabilities: 0,
       signingPubKey: KEY,

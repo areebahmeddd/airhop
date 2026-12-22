@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-ha/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Ba a karanta ba";
+"watch_open_phone" = "Buɗe Airhop a wayarku";
+"watch_phone_away" = "Ba a haɗa waya ba";
+"watch_panic" = "Shafewar gaggawa";
+"watch_confirm_title" = "A shafe wayarku?";
+"watch_confirm_body" = "Yana lalata dukkan maɓallai, saƙonni da ecash a wayarku. Ba za a iya mayar da wannan baya ba.";
+"watch_wipe_now" = "Shafe yanzu";
+"watch_cancel" = "Soke";
+"watch_wiping" = "Ana shafewa";
+"watch_wiped" = "An shafe waya";
+"watch_keys_kept" = "An kasa lalata maɓallai. Buɗe kullen wayarku, sannan buɗe Airhop.";
+"watch_unconfirmed" = "An kasa tabbatarwa. Duba wayarku.";
+"watch_done" = "An gama";
+"watch_widget_description" = "Saƙonnin da ba a karanta ba a wayarku";
+"watch_unread_count" = "Ba a karanta ba: %1$@";

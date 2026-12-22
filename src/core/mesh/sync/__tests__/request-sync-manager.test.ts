@@ -17,10 +17,9 @@ describe("RequestSyncManager", () => {
     expect(m.isValidResponse("alice", true, T0 + 1_000)).toBe(true);
   });
 
-  // The flag alone is a claim, and anyone within radio range can set it. If
-  // this ever returns true, the freshness window has a hole the width of the
-  // protocol: an attacker tags recorded traffic as a sync response and every
-  // replay bypasses the age check.
+  // The flag alone is a claim, and anyone within radio range can set it. Were
+  // this to return true, an attacker could tag recorded traffic as a sync
+  // response and every replay would bypass the age check.
   test("an unsolicited RSR packet is refused", () => {
     const m = new RequestSyncManager();
     expect(m.isValidResponse("mallory", true, T0)).toBe(false);

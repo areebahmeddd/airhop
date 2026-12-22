@@ -36,9 +36,6 @@
 //     sender identity.
 //   - A legacy rumor's recipient tag is not checked: the seal is encrypted to
 //     the recipient's key, so only a rumor meant for us can open at all.
-//   - The seal (kind 13) is signed by the sender's real key, which is what
-//     authenticates them to the recipient. Only the gift-wrap layer is
-//     anonymous.
 
 import { hkdf } from "@noble/hashes/hkdf.js";
 import { sha256 } from "@noble/hashes/sha2.js";
@@ -115,9 +112,8 @@ export function wrapDm(
   };
   const rumorJson = JSON.stringify(rumor);
 
-  // Step 2: Seal (kind 13). Encrypt the rumor to the recipient with bitchat's
-  // nip44-v2 flavor, sign with the sender's real key so the recipient can
-  // authenticate who sent it.
+  // Step 2: Seal (kind 13), signed with the sender's real key so the recipient
+  // can authenticate who sent it.
   const sealEvent = finalizeEvent(
     {
       kind: KIND_SEAL,
@@ -128,8 +124,8 @@ export function wrapDm(
     senderPrivKey,
   );
 
-  // Step 3: Gift wrap (kind 1059). Encrypt the seal with a throwaway ephemeral
-  // key so relays cannot see the sender.
+  // Step 3: Gift wrap (kind 1059), under a throwaway key so relays cannot see
+  // the sender.
   const ephemeralPrivKey = generateSecretKey();
   const ephemeralPubkey = getPublicKey(ephemeralPrivKey);
 
@@ -278,8 +274,7 @@ export function unwrapDm(
 
   // Step 2: Verify the seal's signature. Per NIP-17 the seal is signed by the
   // real sender key; without this check DMs are forgeable by anyone who knows
-  // the recipient's pubkey. The seal is BIP-340 Schnorr, which nostr-tools
-  // verifyEvent checks.
+  // the recipient's pubkey.
   if (!verifyEvent(seal)) {
     throw new Error("Seal signature invalid");
   }
@@ -321,15 +316,11 @@ export function unwrapDm(
     throw new Error("Rumor is not a well-formed NIP-17 DM");
   }
 
-  // The rumor's own clock has to be plausible.
-  //
   // The gift wrap's outer timestamp is randomized by design (NIP-17), so the
   // inner rumor's `created_at` is the only claim about when this was sent, and
-  // nothing signs it into a window. A relay, or the sender, can date it
-  // arbitrarily. Threads sort by time, so a far-future rumor pins itself to the
-  // bottom of a conversation for good and a far-past one buries itself in
-  // history where it is never seen. Neither breaks the crypto above; both let
-  // someone choose where their message lands in your timeline.
+  // the sender can date it arbitrarily. Threads sort by time, so a far-future
+  // rumor would pin itself to the bottom of a conversation for good and a
+  // far-past one would bury itself in history where it is never seen.
   //
   // The exact lookback, unlike the wrap window, so a rewrapped envelope cannot
   // revive an old message.

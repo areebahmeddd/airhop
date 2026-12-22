@@ -1,0 +1,10 @@
+/* Keys mirror ios/Airhop/Info.plist, the English copy. Guarded by npm run i18n:native. */
+
+"NSBluetoothAlwaysUsageDescription" = "Airhop na amfani da Bluetooth don sadarwa da na'urorin kusa a cikin ragar.";
+"NSLocalNetworkUsageDescription" = "Airhop na amfani da hanyar sadarwa ta gida don haɗawa kai tsaye da na'urorin kusa domin tura manyan abubuwa cikin sauri (bidiyo, manyan fayiloli).";
+"NSCameraUsageDescription" = "Airhop na amfani da kyamara don sikana lambar QR ta abokin hulɗa, da kuma ɗaukar hotuna da bidiyo don raba wa mutanen kusa.";
+"NSMicrophoneUsageDescription" = "Airhop na amfani da makirufo don naɗa saƙonnin murya da na bidiyo, da kuma isar da murya kai tsaye ga mutanen kusa.";
+"NSPhotoLibraryUsageDescription" = "Airhop na shiga ɗakin hotunanku don raba hotuna da bidiyo ta ragar.";
+"NSPhotoLibraryAddUsageDescription" = "Airhop na ajiye hotuna da bidiyo a ɗakin hotunanku idan kun zaɓi ajiye ɗaya, da kuma idan kun sauke lambar QR ɗinku.";
+"NSFaceIDUsageDescription" = "Airhop na amfani da Face ID don tabbatar cewa ku ne: don buɗe manhajar idan kullen manhaja a kunne yake, da kuma kafin a nuna kalmomin dawowa ko a mayar da shaidarku zuwa sabuwar waya.";
+"NSLocationWhenInUseUsageDescription" = "Airhop na amfani da wurinku na kusan-kusa don sanya ku a tashoshin wuraren kusa (layi, birni, yanki). Ainihin wurinku ba ya taɓa barin na'urarku.";

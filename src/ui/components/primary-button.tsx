@@ -31,14 +31,12 @@ interface Props {
   label: string;
   onPress: () => void;
   accessibilityLabel?: string;
-  // Spoken after the label, for saying WHY a disabled CTA is disabled. A dimmed
-  // button with no stated blocker is the most common dead end in an onboarding
-  // flow, and it is invisible to a screen reader without this.
+  // Spoken after the label, for saying WHY a disabled CTA is disabled, which is
+  // otherwise invisible to a screen reader.
   accessibilityHint?: string;
   style?: StyleProp<ViewStyle>;
-  // When true the button reads as inactive: muted fill, muted label, no
-  // press feedback, and taps do nothing. Used for gated CTAs (e.g. an
-  // agreement checkbox must be ticked first).
+  // Reads as inactive and ignores taps. Used for gated CTAs (e.g. an agreement
+  // checkbox must be ticked first).
   disabled?: boolean;
   variant?: "filled" | "outline" | "danger";
   // A glyph before the label, drawn in the label's color so it follows the

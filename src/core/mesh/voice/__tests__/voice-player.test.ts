@@ -87,11 +87,10 @@ function makeDataPacket(seed: number, seq: number, data?: Uint8Array): Packet {
   };
 }
 
-// A talker who walks out of range mid-sentence sends no END and no CANCELED:
-// the packets simply stop. Nothing arrives to notice that by, so the player's
-// own timeout is the only thing that ends the burst, and it has to say so, or
-// the screen keeps naming somebody who stopped talking seconds ago. The timeout
-// matches bitchat's so both give up together.
+// A talker who walks out of range mid-sentence sends no END and no CANCELED, so
+// the player's own timeout is the only thing that ends the burst, and it has to
+// report it or the screen keeps naming somebody who has stopped talking. The
+// timeout matches bitchat's so both give up together.
 describe("a talker who stops without saying so", () => {
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => {
@@ -121,8 +120,7 @@ describe("a talker who stops without saying so", () => {
     // They walk off. No END, no CANCELED, just silence.
     jest.advanceTimersByTime(3_000);
     expect(player.activeSessions).toHaveLength(0);
-    // And somebody was told, rather than the burst quietly disappearing from a
-    // list nothing re-reads.
+    // The change was reported, since nothing re-reads the list.
     expect(changes).toEqual([0]);
   });
 });
@@ -313,9 +311,8 @@ describe("VoicePlayer inbound burst caps", () => {
   });
 });
 
-// Three people in a room, two of them talking. There is one speaker, so only
-// one of them can be heard; the question is whether the third person hears one
-// voice cleanly or two voices shredding each other.
+// There is one speaker, so when two people talk at once only one of them can be
+// heard, and the other must not break up that voice.
 describe("two people talking at once", () => {
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => {

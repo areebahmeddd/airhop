@@ -11,9 +11,8 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import { zustandStorage } from "./mmkv";
 
 // "system" is the unset state, not a listed choice: until you pick a side the
-// app is whichever the phone is, and follows it when the phone changes. The
-// Appearance picker offers only light and dark, and ticks the resolved one, so
-// there is never a row that means "no, really, the other one".
+// app follows the phone. The Appearance picker offers only light and dark, and
+// ticks the resolved one.
 export type ThemePreference = "light" | "dark" | "system";
 export type UploadQuality = "low" | "medium" | "high";
 
@@ -26,15 +25,13 @@ export const UPLOAD_QUALITY_VALUES: Record<UploadQuality, number> = {
 
 // How long an attachment stays on disk before the retention sweep removes it.
 //
-// A choice rather than a constant because the ends of the range are different
-// situations the app cannot tell apart. A week suits a phone carried through a
-// protest, where an old photo on a seized device is the risk. A month suits the
-// mesh as an everyday messenger somewhere with no reliable signal, where losing
-// a picture is the risk.
+// A choice because the app cannot tell which risk applies. A week suits a phone
+// carried through a protest, where the risk is an old photo on a seized device.
+// A month suits the mesh as an everyday messenger somewhere with no reliable
+// signal, where the risk is losing a picture.
 //
 // No "keep forever": the threat model says an attachment must not outlive its
-// conversation, and an unbounded option would retire that promise for whoever
-// picked it.
+// conversation.
 export const MEDIA_RETENTION_DAY_OPTIONS = [7, 14, 30] as const;
 export type MediaRetentionDays = (typeof MEDIA_RETENTION_DAY_OPTIONS)[number];
 
@@ -65,9 +62,9 @@ interface SettingsState {
   // is required to apply a right-to-left layout direction.
   language: LanguagePreference;
   // Language recorded for the native layout direction, read once during i18n
-  // startup to tell Arabic, Persian and Urdu apart. Reset carries it through,
-  // and so does the panic wipe (it resets after clearing storage), since the
-  // native RTL flag it describes survives both.
+  // startup to tell the right-to-left languages apart. Reset carries it
+  // through, and so does the panic wipe (it resets after clearing storage),
+  // since the native RTL flag it describes survives both.
   frameLanguage: LanguageCode | null;
   // Seconds to hold a sent message for undo. Zero sends immediately.
   undoSendSeconds: number;

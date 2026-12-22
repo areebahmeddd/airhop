@@ -1,0 +1,21 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">ເຄືອຂ່າຍເມຊ</string>
+  <string name="mesh_channel_description">ໃຫ້ເມຊ Airhop ເຮັດວຽກຢູ່ໃນພື້ນຫຼັງ</string>
+  <string name="mesh_notification_title">ເມຊ Airhop ເຮັດວຽກຢູ່</string>
+  <string name="mesh_notification_text">ກຳລັງຄົ້ນຫາ ແລະ ສົ່ງຜ່ານຂໍ້ຄວາມໃກ້ຄຽງ</string>
+  <string name="mesh_notification_stop">ຢຸດເມຊ</string>
+  <string name="mesh_bluetooth_off">ບລູທູດປິດຢູ່ · ບໍ່ໄດ້ສະແກນ</string>
+  <string name="widget_label">ຄົນທີ່ຢູ່ໃນໄລຍະ</string>
+  <string name="widget_description">ຄົນທີ່ຢູ່ໃນໄລຍະ ແລະ ເວລາທີ່ນັບ</string>
+  <string name="widget_nobody">ບໍ່ມີໃຜຢູ່ໃນໄລຍະ</string>
+  <string name="widget_as_of">ເມື່ອ %1$s</string>
+  <string name="widget_paused">ເມຊຢຸດຊົ່ວຄາວ</string>
+  <string name="widget_unset">ເປີດ Airhop</string>
+  <string name="widget_stale">ເປີດ Airhop ເພື່ອໂຫຼດຄືນ</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="other">%1$s ຄົນຢູ່ໃນໄລຍະ</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="other">ຄົນຢູ່ໃນໄລຍະ</item>
+  </plurals>
+</resources>

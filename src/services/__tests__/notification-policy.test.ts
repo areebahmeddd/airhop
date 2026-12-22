@@ -1,8 +1,6 @@
-// Notification policy: the pure rules for whether and how to notify.
-//
-// These decide when a message pulls the user out of whatever they are doing, so
-// the truth table matters: notify in the background, stay quiet on the chat you
-// are reading, never notify for your own messages or local system notices.
+// Notification policy: the pure rules for whether and how to notify. Notify in
+// the background, stay quiet on the chat being read, never notify for the
+// user's own messages or local system notices.
 
 // Notification copy substitutes a sender, a room and a count, so it carries the
 // directional isolates `interpolate` adds. A lock screen is where those matter

@@ -1,0 +1,21 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">បណ្ដាញសំណាញ់</string>
+  <string name="mesh_channel_description">រក្សាបណ្ដាញសំណាញ់ Airhop ឱ្យដំណើរការនៅផ្ទៃខាងក្រោយ</string>
+  <string name="mesh_notification_title">បណ្ដាញសំណាញ់ Airhop កំពុងដំណើរការ</string>
+  <string name="mesh_notification_text">កំពុងស្វែងរក និងបញ្ជូនបន្តសារនៅក្បែរ</string>
+  <string name="mesh_notification_stop">បញ្ឈប់បណ្ដាញសំណាញ់</string>
+  <string name="mesh_bluetooth_off">ប៊្លូធូសបិទ · មិនស្កេន</string>
+  <string name="widget_label">អ្នកប្រើក្នុងរង្វង់</string>
+  <string name="widget_description">អ្នកប្រើក្នុងរង្វង់ និងពេលដែលបានរាប់</string>
+  <string name="widget_nobody">គ្មាននរណាម្នាក់ក្នុងរង្វង់</string>
+  <string name="widget_as_of">គិតត្រឹម %1$s</string>
+  <string name="widget_paused">បណ្ដាញសំណាញ់ផ្អាក</string>
+  <string name="widget_unset">បើក Airhop</string>
+  <string name="widget_stale">បើក Airhop ដើម្បីធ្វើឱ្យស្រស់</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="other">អ្នកប្រើ %1$s នាក់ក្នុងរង្វង់</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="other">អ្នកប្រើក្នុងរង្វង់</item>
+  </plurals>
+</resources>

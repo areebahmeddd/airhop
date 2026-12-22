@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">ପଢ଼ାଯାଇନଥିବା</string>
+  <string name="watch_open_phone">ଫୋନରେ Airhop ଆପ ଖୋଲନ୍ତୁ</string>
+  <string name="watch_phone_away">ଫୋନ ସଂଯୁକ୍ତ ନୁହେଁ</string>
+  <string name="watch_panic">ଜରୁରୀ ଲିଭାଇବା</string>
+  <string name="watch_confirm_title">ଆପଣଙ୍କ ଫୋନ ଲିଭାଇବେ?</string>
+  <string name="watch_confirm_body">ଆପଣଙ୍କ ଫୋନରେ ଥିବା ସମସ୍ତ କୀ, ମେସେଜ ଓ ecash ନଷ୍ଟ କରେ। ଏହାକୁ ଆଉ ଫେରାଇ ହେବ ନାହିଁ।</string>
+  <string name="watch_wipe_now">ଏବେ ଲିଭାନ୍ତୁ</string>
+  <string name="watch_cancel">ବାତିଲ କରନ୍ତୁ</string>
+  <string name="watch_wiping">ଲିଭାଯାଉଛି</string>
+  <string name="watch_wiped">ଫୋନ ଲିଭାଗଲା</string>
+  <string name="watch_keys_kept">କୀ ନଷ୍ଟ କରିହେଲା ନାହିଁ। ଫୋନ ଅନଲକ କରନ୍ତୁ, ତା ପରେ Airhop ଆପ ଖୋଲନ୍ତୁ।</string>
+  <string name="watch_unconfirmed">ନିଶ୍ଚିତ କରିହେଲା ନାହିଁ। ଆପଣଙ୍କ ଫୋନ ଦେଖନ୍ତୁ।</string>
+  <string name="watch_done">ହୋଇଗଲା</string>
+  <string name="watch_widget_description">ଆପଣଙ୍କ ଫୋନରେ ପଢ଼ାଯାଇନଥିବା ମେସେଜ</string>
+  <string name="watch_unread_count">ପଢ଼ାଯାଇନଥିବା: %1$s</string>
+</resources>

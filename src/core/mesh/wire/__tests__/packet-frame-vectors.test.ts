@@ -4,9 +4,9 @@
 //
 // All of it is a wire contract shared with bitchat, so it is pinned to the
 // literal bytes PROTOCOLS.md gives rather than to whatever the current code
-// produces. A change here is a
-// protocol change and has to be deliberate: the same key must derive the same
-// peer ID on every app and every version, or identities move.
+// produces. A change here is a protocol change and has to be deliberate: the
+// same key must derive the same peer ID on every app and every version, or
+// identities move.
 
 import { ed25519 } from "@noble/curves/ed25519.js";
 import { sha256 } from "@noble/hashes/sha2.js";
@@ -138,9 +138,8 @@ describe("packet header byte layout (v2)", () => {
   // Core is 16 header + 8 senderID + 8 recipientID + 3 payload + 64 sig = 99,
   // and an ANNOUNCE goes out at exactly that: only Noise frames are padded on
   // the wire, because an announce's length reveals nothing its cleartext TLVs
-  // do not already publish. The
-  // signing preimage is padded for every type, which is a separate thing and is
-  // covered in packet-codec.test.ts.
+  // do not already publish. The signing preimage is padded for every type,
+  // which packet-codec.test.ts covers.
   test("an announce frame goes out unpadded", () =>
     expect(buf.length).toBe(99));
 

@@ -1,7 +1,7 @@
-// Global search results: ranked "Chats" (name matches) and "Messages"
-// (content matches) sections, shown in place of the channel/DM list while
-// the App-level search bar has an active query. One search across every chat,
-// as the major messengers have it, not scoped to the selected sub-tab.
+// Global search results: ranked "Chats" (name matches) and "Messages" (content
+// matches) sections, shown in place of the channel/DM list while the App-level
+// search bar has an active query. It searches every chat, not only the selected
+// sub-tab.
 
 import { isUrgent } from "@core/mesh/wire/board-packet";
 import { t, useT, type TranslationKey } from "@i18n";

@@ -35,27 +35,25 @@ private enum VoiceConst {
   static let samplesPerFrame: AVAudioFrameCount = 1024
   // Generous ceiling for one encoded frame; ~130 bytes is typical at 16 kbps.
   static let maxEncodedFrameBytes = 1024
-  // About two seconds of audio, counting both what the player node holds and
-  // what waits for it. Past that the sender is outrunning the speaker and the
-  // oldest audio is already stale, so the oldest waiting frame is dropped.
+  // About 2 s of audio, counting both what the player node holds and what waits
+  // for it. Past that the sender is outrunning the speaker and the oldest audio
+  // is already stale, so the oldest waiting frame is dropped.
   static let maxQueuedFrames = 32
-  // How far ahead of the speaker the player node is fed, about half a second.
-  // A scheduled buffer cannot be taken back, so only what waits behind this
-  // can be dropped; and the node is topped up as each frame is heard, so this
-  // has to cover a Bluetooth output path's latency or the node runs dry.
+  // How far ahead of the speaker the player node is fed, about 0.5 s. A
+  // scheduled buffer cannot be taken back, so only what waits behind this can
+  // be dropped; and the node is topped up as each frame is heard, so this has
+  // to cover a Bluetooth output path's latency or the node runs dry.
   static let scheduledAhead = 8
-  // How many times one burst may rebuild its playback engine before being
-  // given up on. A route that connects and disconnects repeatedly (a car
-  // stereo at the edge of range) would otherwise rebuild forever, and a
-  // burst that has been interrupted eight times has nothing worth hearing
-  // left in it.
+  // How many times one burst may rebuild its playback engine before being given
+  // up on. A route that connects and disconnects repeatedly (a car stereo at
+  // the edge of range) would otherwise rebuild forever.
   static let maxPlaybackRestarts = 8
   // Rebuilds further apart than this are not a loop, so they reset the count.
   static let playbackRestartWindow: TimeInterval = 10
   // Longest a finished burst may take to play out its tail before the speaker
-  // is released anyway: a full queue (about two seconds) plus a second of
-  // slack. Only a pipeline that stopped reporting finished buffers gets near
-  // it, and that must not keep the speaker and the session forever.
+  // is released anyway: a full queue (about 2 s) plus 1 s of slack. Only a
+  // pipeline that stopped reporting finished buffers gets near it, and that
+  // must not keep the speaker and the session forever.
   static let maxDrainSeconds = Double(maxQueuedFrames) * 0.064 + 1
 }
 
@@ -128,23 +126,21 @@ final class AirhopVoiceModule: RCTEventEmitter {
   // MARK: Capture state
 
   // Recreated on every capture, never reused. An engine whose input unit was
-  // instantiated against an earlier audio session keeps reporting a dead
-  // 0 Hz input and silently fails to enable the microphone, and Airhop hands
-  // the session back to playback-only between every burst (the mic button's
-  // release path calls setAudioForPlayback). So the second hold and every one
-  // after it would capture nothing while reporting success: the burst goes
-  // live on the far side and no audio ever follows.
+  // instantiated against an earlier audio session keeps reporting a dead 0 Hz
+  // input and silently fails to enable the microphone, and Airhop hands the
+  // session back to playback-only after every burst (setAudioForPlayback).
+  // Reused, every hold after the first would report success and capture
+  // nothing.
   private var captureEngine = AVAudioEngine()
   // Whether `captureEngine`'s input unit has been instantiated by us. Reading
   // `inputNode` on an engine that was never armed instantiates it against
   // whatever session happens to be active, which is the state this class
   // exists to avoid, so teardown has to know not to touch it.
   private var captureEngineArmed = false
-  // Loudness of the most recent block of microphone audio, ridden along on the
-  // next frame event rather than sent on its own. The frames already cross the
-  // bridge fifteen times a second, which is the rate a meter wants, so this
-  // costs no extra traffic and cannot drift out of step with the audio it
-  // describes.
+  // Loudness of the most recent block of microphone audio, sent with the next
+  // frame event rather than on its own. Frames cross the bridge about 15 times
+  // a second, the rate a meter wants, and the level cannot drift out of step
+  // with the audio it describes.
   private var captureLevel: Double = 0
   private var isCapturing = false
   private let captureGeneration = VoiceCaptureGeneration()
@@ -455,23 +451,20 @@ final class AirhopVoiceModule: RCTEventEmitter {
 
   /// The ways a live capture dies without the tap ever saying so.
   ///
-  /// The tap is not an error channel: when the route dies or the engine is
-  /// reconfigured, buffers simply stop arriving. Nothing in
-  /// handleCapturedBuffer can tell that apart from a talker who has gone
-  /// quiet, so the burst has to be ended from here instead.
+  /// When the route dies or the engine is reconfigured, buffers simply stop
+  /// arriving. Nothing in handleCapturedBuffer can tell that apart from a
+  /// talker who has gone quiet, so the burst has to be ended from here instead.
   ///
   /// A call, Siri, or a switch to another app usually leave AppState, and
   /// message-thread.tsx ends the hold on that by the same route a user's
   /// release takes, which also delivers the voice note. An interruption is
   /// therefore acted on only after a grace, and only if that ending has not
   /// already come: a call ringing in as a banner interrupts the session with
-  /// the app still active, and nothing else would end the burst. Otherwise
-  /// these are hardware going away while the app stays in the foreground,
-  /// which nothing above this layer can observe.
+  /// the app still active, and nothing else would end the burst.
   ///
   /// Each observer is scoped to this engine and this session rather than to
-  /// every notification of its kind, and carries the generation of the
-  /// capture that registered it.
+  /// every notification of its kind, and carries the generation of the capture
+  /// that registered it.
   private func observeCaptureFailures(generation: UInt64) {
     let center = NotificationCenter.default
     let session = AVAudioSession.sharedInstance()
@@ -527,10 +520,8 @@ final class AirhopVoiceModule: RCTEventEmitter {
   /// A capture that died on its own rather than one the user stopped.
   ///
   /// Ends the burst and tells JS, which stops the session so listeners get a
-  /// proper END instead of a three-second timeout, and shows the talker that
-  /// the microphone is gone. Without it the button stays lit, the meter holds
-  /// whatever the last syllable measured, and the talker goes on talking to
-  /// nobody.
+  /// proper END instead of a timeout, and shows the talker that the microphone
+  /// is gone.
   ///
   /// Reported only by the capture that is still current, matching failCapture
   /// in AirhopVoiceModule.kt: a notification for a burst that has already
@@ -812,14 +803,12 @@ final class AirhopVoiceModule: RCTEventEmitter {
 
   /// Builds the engine and node this burst plays through, and starts them.
   ///
-  /// A fresh pair every time, never reused, because a running engine does not
-  /// survive its session being reconfigured underneath it, and this app
-  /// reconfigures constantly: releaseAudioSession() hands the category back to
-  /// playback the moment a talker lets go, which lands under a burst that is
-  /// still playing whenever two people talk over each other (the ordinary
-  /// case on a busy channel, not an exotic one). Reused, the engine stays
-  /// wedged and every later burst is silent until the app restarts, the same
-  /// failure the capture side already recreates to avoid.
+  /// A fresh pair every time, because a running engine does not survive its
+  /// session being reconfigured underneath it, and releaseAudioSession() hands
+  /// the category back to playback the moment a talker lets go. That lands
+  /// under a burst still playing whenever two people talk over each other, the
+  /// ordinary case on a busy channel. Reused, the engine stays wedged and every
+  /// later burst is silent until the app restarts.
   ///
   /// Both replaced together, so a node is never left attached to an engine
   /// that has been let go.
@@ -908,18 +897,14 @@ final class AirhopVoiceModule: RCTEventEmitter {
   /// Rebuilds a dead engine mid-burst and plays on.
   ///
   /// The audio already handed to the old node is gone: up to
-  /// VoiceConst.scheduledAhead frames, about half a second. Recovering it is
-  /// what bitchat's PTTBurstPlayer does by keeping every scheduled buffer and
-  /// replaying the unfinished tail, and it is deliberately not done here. Their
-  /// player owns the jitter buffer, so that list already exists; Airhop's lives
-  /// in voice-player.ts, and keeping every scheduled buffer here too would put
-  /// a second copy of that state on this side of the bridge to save a syllable
-  /// or two. Frames still waiting for room are kept and play on the new node.
+  /// VoiceConst.scheduledAhead frames, about 0.5 s. Recovering it would mean
+  /// keeping every scheduled buffer and replaying the unfinished tail, a second
+  /// copy of the jitter buffer voice-player.ts holds, to save a syllable or
+  /// two. Frames still waiting for room are kept and play on the new node.
   ///
   /// Deliberately no configureSession(): the reconfigure is normally the app
   /// handing the category back on purpose, or a capture escalating it, and
   /// re-asserting a category here would fight whichever made the change.
-  /// Playing under whatever category is now active is exactly right.
   private func restartPlayback() {
     guard isPlaying, let pcmFormat else { return }
     let now = Date()
@@ -1077,9 +1062,8 @@ final class AirhopVoiceModule: RCTEventEmitter {
     sendEvent(withName: VoiceEvent.captureError, body: ["message": message])
   }
 
-  /// Loudness of audio just handed to the speaker. Unlike capture there is no
-  /// existing event to ride along on, so this is its own, at the same fifteen
-  /// a second the frames arrive at.
+  /// Loudness of audio just handed to the speaker. Playback has no existing
+  /// event to carry it, so this is its own, about 15 a second like the frames.
   private func emitPlaybackLevel(_ level: Double) {
     guard bridge != nil else { return }
     sendEvent(withName: VoiceEvent.playbackLevel, body: ["level": level])

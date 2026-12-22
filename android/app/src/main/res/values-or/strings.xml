@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">ମେସ ନେଟୱାର୍କ</string>
+  <string name="mesh_channel_description">ବ୍ୟାକଗ୍ରାଉଣ୍ଡରେ Airhop ମେସ ସକ୍ରିୟ ରଖେ</string>
+  <string name="mesh_notification_title">Airhop ମେସ ସକ୍ରିୟ</string>
+  <string name="mesh_notification_text">ପାଖର ମେସେଜ ଖୋଜୁଛି ଓ ଆଗକୁ ପଠାଉଛି</string>
+  <string name="mesh_notification_stop">ମେସ ବନ୍ଦ କରନ୍ତୁ</string>
+  <string name="mesh_bluetooth_off">ବ୍ଲୁଟୁଥ ବନ୍ଦ · ସ୍କାନ କରୁନାହିଁ</string>
+  <string name="widget_label">ପରିସର ଭିତରେ ଥିବା ଲୋକ</string>
+  <string name="widget_description">ପରିସର ଭିତରେ ଥିବା ଲୋକ, ଏବଂ ସେମାନଙ୍କୁ କେବେ ଗଣାଗଲା</string>
+  <string name="widget_nobody">ପରିସର ଭିତରେ କେହି ନାହାନ୍ତି</string>
+  <string name="widget_as_of">%1$s ସୁଦ୍ଧା</string>
+  <string name="widget_paused">ମେସ ବିରତ</string>
+  <string name="widget_unset">Airhop ଆପ ଖୋଲନ୍ତୁ</string>
+  <string name="widget_stale">ରିଫ୍ରେସ କରିବାକୁ Airhop ଆପ ଖୋଲନ୍ତୁ</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="one">ପରିସର ଭିତରେ %1$s ଜଣ</item>
+    <item quantity="other">ପରିସର ଭିତରେ %1$s ଜଣ</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="one">ଜଣ ପରିସର ଭିତରେ</item>
+    <item quantity="other">ଜଣ ପରିସର ଭିତରେ</item>
+  </plurals>
+</resources>

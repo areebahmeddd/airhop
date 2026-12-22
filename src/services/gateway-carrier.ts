@@ -81,10 +81,9 @@ export class GatewayCarrier {
   // ferry once.
   private readonly publishedEventIDs = new BoundedIdSet(GATEWAY_ID_SET_CAP);
   private readonly rebroadcastEventIDs = new BoundedIdSet(GATEWAY_ID_SET_CAP);
-  // Deposits accepted while the relays were down, waiting for a connection.
-  // Without this a mesh-only peer that hands its message to a gateway during a
-  // momentary outage loses it silently: the deposit is directed, so no other
-  // peer ever saw it, and the sender has no way to know it went nowhere.
+  // Deposits accepted while the relays were down, waiting for a connection. A
+  // deposit is directed, so no other peer holds a copy, and its sender has no
+  // way to know it went nowhere.
   private queuedUplinks: {
     depositor: string;
     geohash: string;
@@ -92,12 +91,11 @@ export class GatewayCarrier {
   }[] = [];
   // Bumped each time the bag is dropped (dropQueuedUplinks).
   private uplinkConsent = 0;
-  // Sliding 60s window of downlink-rebroadcast timestamps, bounding BLE airtime.
+  // Sliding 60 s window of downlink-rebroadcast timestamps, bounding BLE
+  // airtime.
   private downlinkSendTimes: number[] = [];
   private pendingDownlinks: { event: NostrEvent; geohash: string }[] = [];
   private downlinkTimer: ReturnType<typeof setTimeout> | null = null;
-  // Per-depositor sliding 60s windows of uplink deposits, so one mesh peer
-  // cannot make our gateway spam relays.
   private readonly uplinkDeposits = new SlidingWindowLimiter(
     UPLINK_EVENTS_PER_MINUTE_PER_DEPOSITOR,
     60_000,
@@ -146,15 +144,12 @@ export class GatewayCarrier {
     if (carrier.direction === CarrierDirection.FROM_GATEWAY) {
       // Downlink: render the ferried geohash chat into its channel.
       //
-      // The same three structural gates the uplink applies below, for the same
-      // reason. A downlink carrier is unsigned at the packet layer by design
-      // (it is a broadcast), so the only thing vouching for the payload is the
-      // inner event's own Nostr signature, and that proves who wrote it, not
-      // that it belongs in this room, this cell, or this moment. Without these,
-      // anyone in BLE range could take any correctly signed event off a public
-      // relay and have it rendered as live chat here: a months-old message
-      // replayed as current, or a kind-1 note the author never posted as chat.
-      // BridgeService.handleDownlink already gates its own path this way.
+      // A downlink carrier is unsigned at the packet layer by design (it is a
+      // broadcast), and the inner event's own signature proves who wrote it,
+      // not that it belongs in this room, this cell, or this moment. Without
+      // the kind, cell and freshness gates of fitsCell, anyone in BLE range
+      // could take any correctly signed event off a public relay and have it
+      // rendered as live chat here.
       if (!this.fitsCell(event, carrier.geohash)) return;
       if (!verifyEvent(event)) return;
       this.seenCarrierEventIDs.add(event.id);
@@ -177,8 +172,7 @@ export class GatewayCarrier {
 
     // Structural gate: only ever publish a fresh event of a carried kind whose
     // own #g tag matches the carrier's cell. Without this the gateway is an
-    // open proxy that would relay any kind, any content, to any cell on a mesh
-    // peer's say-so.
+    // open proxy for any mesh peer.
     const depositor = bytesToHex(packet.senderID);
     if (!this.fitsCell(event, carrier.geohash)) return;
 
@@ -188,9 +182,8 @@ export class GatewayCarrier {
     // them, or bad signature).
     if (!this.hooks.senderIsAuthentic(packet, depositor)) return;
 
-    // Absorb a repeat of something already handled, before the rate limit
-    // spends a token on it: already published by us, or already waiting in the
-    // bag.
+    // Absorb a repeat of something already published or held before the rate
+    // limit spends a token on it.
     if (
       this.publishedEventIDs.has(event.id) ||
       this.queuedUplinks.some((q) => q.event.id === event.id)
@@ -198,7 +191,6 @@ export class GatewayCarrier {
       return;
     }
 
-    // Per-depositor rate limit so one peer cannot make us flood relays.
     if (!this.uplinkDeposits.tryAcquire(depositor, Date.now())) return;
 
     if (!verifyEvent(event)) return;

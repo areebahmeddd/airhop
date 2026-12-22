@@ -23,8 +23,7 @@ export function readContactCode(
   const card = decodeQRContent(text);
   if (card) return card;
   // Airhop's format but unreadable, unsigned or failing its signature: refused
-  // out loud, since a forged card is exactly what the signature is there to
-  // catch.
+  // out loud, since it may be a forged card.
   if (isContactQR(text)) return "tampered";
   const bitchat = parseBitchatVerifyQr(raw);
   if (bitchat === null) return null;

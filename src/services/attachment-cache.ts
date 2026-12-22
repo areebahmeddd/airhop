@@ -14,12 +14,11 @@ import { Platform } from "react-native";
 // Only the attachment cache files Airhop writes carry this prefix, so a
 // directory sweep never touches anything else in the shared cache dir. Exported
 // because anything else that generates an attachment file (see
-// image-compression) has to land under the same prefix, or the Storage screen
-// would report a size that its Clear button cannot free.
+// image-compression) has to land under it: a file outside it outlives the
+// retention window, is missing from the Storage total, and cannot be cleared.
 //
-// The prefix bounds the routine sweeps (sweepExpiredAttachments,
-// getAttachmentCacheBytes and clearAttachmentCache) and deliberately not the
-// panic wipe, which empties the directory outright (wipeCacheDirectory).
+// The prefix does not bound the panic wipe, which empties the directory
+// outright (wipeCacheDirectory).
 export const CACHE_FILE_PREFIX = "airhop_";
 
 // Received files, apart from sent ones, so the quota below counts only what
@@ -85,14 +84,10 @@ export function enforceIncomingQuota(
 // Distinguishes two files adopted inside the same millisecond.
 let adoptSeq = 0;
 
-// Move a locally produced file into the attachment cache under the prefix, and
-// return where it landed. Used for everything sent: the image resizer, the voice
-// recorder, and the pickers' copies of a document, a video or a photo sent as
-// it is, all of which land elsewhere by default.
-//
-// The prefix is what `sweepExpiredAttachments`, `getAttachmentCacheBytes` and
-// `clearAttachmentCache` match on, so a file outside it outlives the retention
-// window, is missing from the Storage total, and cannot be cleared.
+// Move a locally produced file into the attachment cache under
+// CACHE_FILE_PREFIX, and return where it landed. Used for everything sent: the
+// image resizer, the voice recorder, and the pickers' copies of a document, a
+// video or a photo sent as it is, all of which land elsewhere by default.
 //
 // Best-effort: on failure the original path is returned and stays usable.
 export async function adoptIntoAttachmentCache(
@@ -280,25 +275,17 @@ export function getAttachmentCacheBytes(): number {
   return attachmentFiles().reduce((sum, file) => sum + file.size, 0);
 }
 
-// How long a received or sent attachment stays on disk by default: seven days.
-// The person can choose 14 or 30 in General (settings-store's
-// mediaRetentionDays), and the received-media quota above can remove a file
-// sooner. Files sit in the OS cache directory, which the system may reclaim
-// under storage pressure, but that is not a retention guarantee anyone should
-// rely on.
-//
-// Seven days is long enough that a thread stays browsable across a week away
-// from signal, and short enough that a seized phone is not an archive.
+// How long an attachment stays on disk by default: 7 days, long enough that a
+// thread stays browsable across a week away from signal, and short enough that
+// a seized phone is not an archive. The person can choose 14 or 30 in General
+// (settings-store's mediaRetentionDays). The received-media quota above, or the
+// OS reclaiming its cache directory under storage pressure, can remove a file
+// sooner.
 export const MEDIA_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
-// Most files removed in one pass.
-//
-// Each delete is a synchronous native call, and this runs at launch, so an
-// unbounded sweep over a very large cache would show up as a slow start. The
-// bound is safe rather than a silent truncation: the sweep is idempotent and
-// runs every launch, so a backlog drains over the next few starts and the
-// oldest files still go first in wall-clock terms because nothing older is
-// being created behind them.
+// Most files removed in one pass. Each delete is a synchronous native call and
+// this runs at launch, so an unbounded sweep over a very large cache would show
+// up as a slow start. Whatever is left goes in the next sweeps.
 const MAX_SWEEP_DELETIONS = 200;
 
 // The time a sent file was put under the prefix, which adoptIntoAttachmentCache
@@ -344,8 +331,8 @@ function deleteIfExpired(
 // and each received file, since a foreground service can keep the process alive
 // for weeks.
 //
-// A file whose age cannot be read is kept. The alternative is deleting user
-// content on the strength of a missing timestamp.
+// A file whose age cannot be read is kept: a missing timestamp is no ground for
+// deleting user content.
 export function sweepExpiredAttachments(
   now: number = Date.now(),
   maxAgeMs: number = MEDIA_MAX_AGE_MS,
@@ -379,9 +366,7 @@ export function clearAttachmentCache(): number {
 // Empty the whole cache directory, for the panic wipe alone.
 //
 // clearAttachmentCache above deletes only files carrying our own prefix (and
-// the iOS tmp copies), which is right for a "free up space" button and wrong
-// for a wipe, because files the user would expect to be destroyed do not
-// match it:
+// the iOS tmp copies), which misses files a wipe must destroy:
 //
 //   * the pickers' copies of anything picked and never sent, which sit in
 //     their own subdirectories under the user's own filenames.
@@ -389,10 +374,9 @@ export function clearAttachmentCache(): number {
 //     underscore, and a PNG of the identity's full contact card named after
 //     its peer ID.
 //
-// Everything under the cache directory belongs to this app and is by definition
-// regenerable, so a wipe should take all of it rather than chase prefixes that
-// will drift again the next time an attachment path is added. Recursive, and
-// best-effort per entry: one locked file must not abort the rest.
+// Everything under the cache directory belongs to this app and can be
+// regenerated, so a wipe takes all of it rather than chase prefixes. Recursive,
+// and best-effort per entry: one locked file must not abort the rest.
 //
 // Async on purpose: see WIPE_YIELD_EVERY.
 export async function wipeCacheDirectory(): Promise<void> {
@@ -409,15 +393,12 @@ export async function wipeCacheDirectory(): Promise<void> {
   if (tmp !== null) await emptyDirectory(tmp, progress, 0);
 }
 
-// How many entries to remove before handing the thread back.
+// How many entries to remove before handing the thread back: roughly one frame
+// of deletes. No entry is skipped.
 //
 // Every File and Directory call in expo-file-system is synchronous, so an
-// unbroken walk owns the JS thread: no frame drawn, no touch handled, no timer
-// fired until it returns. Over a whole cache directory that is long enough to
-// read as a hung app. sweepExpiredAttachments bounds itself for the same reason.
-//
-// Roughly one frame of synchronous deletes. Bounds how long the thread is held,
-// not how much is destroyed: no entry is skipped.
+// unbroken walk over a whole cache directory holds the JS thread long enough to
+// read as a hung app.
 const WIPE_YIELD_EVERY = 32;
 
 function yieldToEventLoop(): Promise<void> {

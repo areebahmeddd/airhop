@@ -25,8 +25,7 @@ describe("chat persistence window", () => {
     // Switching timer implementations orphans any handle armed under the old
     // one, and an orphaned handle would make the throttle believe a write is
     // already scheduled and silently drop every later one. Dropping the window
-    // first is the same primitive the panic wipe uses, and it is what makes
-    // these tests independent of whatever ran before them.
+    // first makes these tests independent of whatever ran before them.
     dropPendingChatPersistence();
     useChatStore.getState().clearAll();
     jest.runOnlyPendingTimers();
@@ -68,8 +67,7 @@ describe("chat persistence window", () => {
     // Nothing on disk yet: the window is still open.
     expect(readFile()).not.toContain("msg-19");
     jest.advanceTimersByTime(500);
-    // And when it closes, the LAST state lands: not the first, and not each
-    // of the twenty in turn.
+    // When it closes, the LAST state lands, not each write in turn.
     expect(readFile()).toContain("msg-19");
     expect(readFile()).toContain("msg-0");
   });

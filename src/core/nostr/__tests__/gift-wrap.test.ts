@@ -130,7 +130,7 @@ describe("unwrapDm error cases", () => {
 });
 
 // The rumor's created_at is the only claim about when a DM was sent, so an
-// unchecked value lets a sender or a relay choose where it lands in a thread.
+// unchecked value lets a sender choose where it lands in a thread.
 describe("rumor timestamp window", () => {
   // A rumor is built by wrapDm at the current time, so the only way to test the
   // bounds is to move the clock the check reads.
@@ -309,8 +309,8 @@ describe("rumor shape", () => {
   });
 });
 
-// bitchat speaks two ciphers and learns each npub's from what that
-// npub sends. Airhop opens both and answers in one.
+// bitchat speaks two ciphers and learns each npub's from what that npub sends.
+// Airhop opens both.
 describe("standard NIP-44 v2 gift wraps", () => {
   type Pair = { priv: Uint8Array; pub: string };
 
@@ -574,10 +574,10 @@ describe("standard NIP-44 v2 gift wraps", () => {
   });
 });
 
-// The risk: bitchat records the mode of whatever an npub
-// sends it, and answers a NIP-44 sender in NIP-44, which would split the
-// conversation from every legacy-only client. So whatever the content, and
-// whatever a peer sent us, every layer wrapDm writes is the legacy cipher.
+// bitchat records the mode of whatever an npub sends it, and answers a NIP-44
+// sender in NIP-44, which would split the conversation from every legacy-only
+// client. So whatever the content, and whatever a peer sent us, every layer
+// wrapDm writes is the legacy cipher.
 describe("wrapDm sends only bitchat's legacy envelope", () => {
   it.each([
     ["a bitchat1: envelope", "bitchat1:AQID"],

@@ -2,8 +2,8 @@
 // bordered-group row list, the back-header and scroll body, and the bottom-sheet
 // pattern. One shared StyleSheet so every sub-screen matches pixel-for-pixel.
 //
-// It also owns the search-highlight plumbing, for the same reason it owns the
-// row: search names a row on a screen it does not render.
+// It also owns the search-highlight plumbing, since search names a row on a
+// screen it does not render.
 
 import { useT } from "@i18n";
 import { chevronBack, chevronForward } from "@i18n/layout";
@@ -49,8 +49,7 @@ import {
 } from "react-native";
 import type { SettingId } from "./settings-index";
 
-// The diameter of an option row's leading dot, named so its radius cannot drift
-// off center.
+// The diameter of an option row's leading dot.
 const OPTION_DOT_SIZE = 34;
 
 // The fixed leading column every row reserves for its icon, with or without
@@ -504,9 +503,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       backgroundColor: Colors.border,
       marginStart: ROW_LABEL_INSET,
     },
-    // A row with a description is comfortably past the touch floor already; one
-    // without (a bare label plus a switch) comes to about 39pt. The minimum only
-    // ever affects those.
+    // A row with a description is past the touch floor already; one without (a
+    // bare label plus a switch) comes to about 39pt.
     settingRow: {
       flexDirection: "row",
       alignItems: "center",
@@ -617,8 +615,6 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontWeight: FontWeight.bold,
       color: Colors.textInverse,
     },
-    // Applied by the screens that use the pair: the styles live here, the
-    // Pressables do not.
     sheetBtnPressed: {
       backgroundColor: Colors.surfacePressed,
     },

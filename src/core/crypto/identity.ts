@@ -18,8 +18,6 @@ import { peerIDFromNoiseKey } from "./peer-id";
 export interface Identity {
   noiseStaticPrivKey: Uint8Array;
   noiseStaticPubKey: Uint8Array;
-  // Ed25519 key pair. Signs packets, and is the SEED the Nostr identity is
-  // derived from, not the Nostr identity itself.
   signingPrivKey: Uint8Array;
   signingPubKey: Uint8Array;
   // peerIDFromNoiseKey(noiseStaticPubKey)

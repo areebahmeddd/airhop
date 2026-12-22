@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-km/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "មិនទាន់អាន";
+"watch_open_phone" = "បើក Airhop លើទូរស័ព្ទ";
+"watch_phone_away" = "ទូរស័ព្ទមិនបានភ្ជាប់";
+"watch_panic" = "លុបសម្អាតបន្ទាន់";
+"watch_confirm_title" = "លុបសម្អាតទូរស័ព្ទឬ?";
+"watch_confirm_body" = "បំផ្លាញកូនសោ សារ និង ecash ទាំងអស់លើទូរស័ព្ទរបស់អ្នក។ សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។";
+"watch_wipe_now" = "លុបសម្អាតឥឡូវ";
+"watch_cancel" = "បោះបង់";
+"watch_wiping" = "កំពុងលុបសម្អាត";
+"watch_wiped" = "បានលុបសម្អាតទូរស័ព្ទ";
+"watch_keys_kept" = "មិនអាចបំផ្លាញកូនសោបានទេ។ សូមដោះសោទូរស័ព្ទ រួចបើក Airhop។";
+"watch_unconfirmed" = "មិនអាចបញ្ជាក់បានទេ។ សូមពិនិត្យទូរស័ព្ទរបស់អ្នក។";
+"watch_done" = "រួចរាល់";
+"watch_widget_description" = "សារមិនទាន់អានលើទូរស័ព្ទរបស់អ្នក";
+"watch_unread_count" = "មិនទាន់អាន៖ %1$@";

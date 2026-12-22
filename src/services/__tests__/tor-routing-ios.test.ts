@@ -5,10 +5,9 @@
 // RelaySocket module is present here). `Platform.OS` is read per call, so nothing
 // else forces the split.
 //
-// The gap these cover: `enableTorRouting` awaits `awaitTorReady` before it
-// claims anything, so a user toggling Tor on gets an honest answer. But
-// `primeTorRoutingOnStartup` cannot wait, since it runs before the mesh exists.
-// It routes the relay socket through Tor and lets Arti bootstrap behind it, and
+// `enableTorRouting` awaits `awaitTorReady` before it claims anything.
+// `primeTorRoutingOnStartup` cannot wait, since it runs before the mesh exists:
+// it routes the relay socket through Tor and lets Arti bootstrap behind it, and
 // the claim rises only when the status feed or a foreground revalidation
 // reports ready.
 //
@@ -286,7 +285,6 @@ describe("enabling Tor on iOS", () => {
     // the clear net they had just opted out of. Both are left alone.
     expect(result).toEqual({ ok: false, reason: "timeout" });
     expect(mockStopTor).not.toHaveBeenCalled();
-    // Claiming Tor here would be the whole failure this path exists to avoid.
     expect(useMeshStateStore.getState().torActive).toBe(false);
   });
 
@@ -405,10 +403,8 @@ describe("startup priming on iOS", () => {
   });
 });
 
-// The live bootstrap signal, which is what iOS has instead of Android's probe.
-//
-// Three moments are reported: starting, started, and could not connect. The
-// Mesh banner is where they surface.
+// The live status feed, as the Mesh banner shows it: starting, started, or
+// could not connect.
 describe("bootstrap reporting on iOS", () => {
   it("reports blocked, and drops the claim, when Arti gives up", async () => {
     mockTorEnabled = true;
@@ -417,10 +413,8 @@ describe("bootstrap reporting on iOS", () => {
     jest.clearAllMocks();
 
     // Neither ready nor starting, with the preference still on: Arti is done
-    // trying. This is what a network that filters Tor looks like. The native
-    // side emits this terminally; a poll loop that simply ended would leave
-    // `isStarting` true forever, and this branch and its banner would be
-    // unreachable.
+    // trying, as on a network that filters Tor. Native must emit this at the
+    // end of its poll, or `isStarting` would stay true forever.
     emitStatus({ isReady: false, isStarting: false });
 
     expect(mockSetTorBootstrap).toHaveBeenCalledWith("blocked");
@@ -434,9 +428,8 @@ describe("bootstrap reporting on iOS", () => {
     emitStatus({ isReady: false, isStarting: false });
     expect(useMeshStateStore.getState().torActive).toBe(false);
 
-    // Bootstrap recovered on its own, which is the common case after a network
-    // change. The banner should go back to the real Tor claim without the user
-    // touching anything.
+    // Bootstrap recovered on its own, as after a network change, so the claim
+    // returns without the user touching anything.
     emitStatus({ isReady: true });
 
     expect(useMeshStateStore.getState().torActive).toBe(true);
@@ -449,8 +442,7 @@ describe("bootstrap reporting on iOS", () => {
     await Promise.resolve();
     jest.clearAllMocks();
 
-    // Tor switched off mid-bootstrap. A "blocked" banner here would be alarming
-    // about something the user just chose.
+    // Tor switched off mid-bootstrap is the user's choice, not a blockage.
     mockTorEnabled = false;
     emitStatus({ isReady: false, isStarting: false });
 

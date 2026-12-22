@@ -1243,8 +1243,7 @@ export function newGroupKey(): Uint8Array {
 // What to do with a group state that has already passed
 // verifyGroupStateFromSender.
 //
-// Pure, because the bug it prevents is one of ordering rather than of any
-// single check, and the ordering is what the tests pin.
+// Pure, so tests can pin the order of the checks.
 export type GroupStateAction = "reject" | "remove" | "apply";
 
 export interface GroupStateContext {
@@ -1329,8 +1328,8 @@ export function groupStateAction(
     return "reject";
   }
   if (!state.members.some((m) => m.fingerprint === ctx.myFingerprint)) {
-    // Only a group we actually hold can be removed; a roster that never
-    // included us is not an eviction, it is simply not our business.
+    // Only a group we hold can be removed. A roster that never included us is
+    // not an eviction.
     return ctx.heldCreatorFingerprint === undefined ? "reject" : "remove";
   }
   return "apply";

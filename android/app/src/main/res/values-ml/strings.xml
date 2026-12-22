@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">മെഷ് നെറ്റ്‌വർക്ക്</string>
+  <string name="mesh_channel_description">Airhop മെഷ് പശ്ചാത്തലത്തിൽ സജീവമായി നിലനിർത്തുന്നു</string>
+  <string name="mesh_notification_title">Airhop മെഷ് സജീവം</string>
+  <string name="mesh_notification_text">സമീപത്തെ സന്ദേശങ്ങൾ കണ്ടെത്തുകയും കൈമാറുകയും ചെയ്യുന്നു</string>
+  <string name="mesh_notification_stop">മെഷ് നിർത്തുക</string>
+  <string name="mesh_bluetooth_off">ബ്ലൂടൂത്ത് ഓഫ് · സ്കാൻ ചെയ്യുന്നില്ല</string>
+  <string name="widget_label">പരിധിയിലുള്ളവർ</string>
+  <string name="widget_description">പരിധിയിലുള്ളവരും അവരെ എണ്ണിയ സമയവും</string>
+  <string name="widget_nobody">പരിധിയിൽ ആരുമില്ല</string>
+  <string name="widget_as_of">%1$s പ്രകാരം</string>
+  <string name="widget_paused">മെഷ് താൽക്കാലികമായി നിർത്തി</string>
+  <string name="widget_unset">Airhop തുറക്കുക</string>
+  <string name="widget_stale">പുതുക്കാൻ Airhop തുറക്കുക</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="one">പരിധിയിൽ %1$s ആൾ</item>
+    <item quantity="other">പരിധിയിൽ %1$s പേർ</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="one">ആൾ പരിധിയിൽ</item>
+    <item quantity="other">പേർ പരിധിയിൽ</item>
+  </plurals>
+</resources>

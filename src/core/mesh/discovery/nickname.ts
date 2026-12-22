@@ -5,15 +5,14 @@
 // U+0065 followed by the combining acute U+0301. The two render identically and
 // compare unequal, so without a single canonical form the mesh sees two people.
 //
-// The failure this prevents is silent. Mentions match on the nickname string,
-// so a mention typed on one platform against a name announced by another simply
-// does not fire: no error, no notification, no way for either side to tell why.
-// The same mismatch splits autocomplete into duplicate entries and lets one peer
-// occupy two rows of a participant list.
+// The failure is silent. Mentions match on the nickname string, so a mention
+// typed on one platform against a name announced by another would not fire,
+// with no error on either side. The same mismatch splits autocomplete into
+// duplicate entries and lets one peer occupy two rows of a participant list.
 //
-// NFC (composed) is the form chosen here because it is what the web platform,
-// Swift's `precomposedStringWithCanonicalMapping` and bitchat all settle on, so
-// normalizing here agrees with what the other implementations store.
+// NFC (composed) is what the web platform, Swift's
+// `precomposedStringWithCanonicalMapping` and bitchat all settle on, so
+// normalizing here agrees with what other implementations store.
 //
 // This is a local canonicalization, not a wire change. The packet still carries
 // whatever bytes the sender chose, peer IDs derive from keys rather than names,
@@ -34,9 +33,8 @@ export function normalizeNickname(nickname: string): string {
   }).trim();
 }
 
-// The key to compare or de-duplicate a nickname by. Use this rather than
-// calling toLowerCase() on a raw string: the whole point is that a raw string
-// may be in either encoding.
+// The key to compare or de-duplicate a nickname by, in place of toLowerCase()
+// on a raw string, which may be in either encoding.
 export function nicknameKey(nickname: string): string {
   return normalizeNickname(nickname).toLowerCase();
 }
@@ -53,10 +51,9 @@ const DANGLING_NICKNAME = /[\p{M}\u200D\uFE0E\uFE0F]/u;
 // Fit a nickname into a byte budget, canonicalized first.
 //
 // Truncation counts UTF-8 bytes and drops whole code points. Slicing the string
-// instead would count UTF-16 units, which is the wrong unit twice over: a name
-// of 32 emoji is 128 bytes, four times the budget, and a slice can land in the
-// middle of a surrogate pair and emit a lone half that decodes to a replacement
-// character on the far side.
+// would count UTF-16 units: 32 emoji are 128 bytes, four times the budget, and
+// a slice can split a surrogate pair, which decodes to a replacement character
+// on the far side.
 export function fitNickname(nickname: string, maxBytes: number): Uint8Array {
   const encoder = new TextEncoder();
   const codePoints = [...normalizeNickname(nickname)];

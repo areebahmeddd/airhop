@@ -1,26 +1,21 @@
 // A bitchat phone, standing in the same room as the Airhop ones.
 //
-// VISION.md puts wire compatibility among the non-negotiables. A compat test
-// that only checks Airhop against ITSELF cannot find a divergence, because both
-// sides share the bug. So this node is written to bitchat's rules rather than
-// to Airhop's, and its whole job is to disagree when Airhop is wrong:
+// VISION.md puts wire compatibility among the non-negotiables, and a test that
+// only checks Airhop against itself cannot find a divergence, because both
+// sides share the bug. So this node follows bitchat's rules:
 //
 //   * It interprets only the packet types bitchat defines. Airhop's own
 //     extensions (CHANNEL_ENC 0x50, CHANNEL_MSG_AIRHOP 0x51) reach no
-//     handler, while still being RELAYED like any other packet, as bitchat
+//     handler, while still being relayed like any other packet, as bitchat
 //     relays a type it does not know.
-//     Both halves matter: Airhop's extras must cost bitchat nothing AND must
-//     still cross a mesh made of phones that relay them.
 //   * It refuses a courier envelope whose expiry is beyond 24h + 1h slack,
 //     as bitchat's courier store does, so an Airhop envelope past that ceiling
 //     is lost on every bitchat phone.
 //   * It verifies signatures before displaying or relaying, and relays with the
 //     TTL decrement and dedup any bitchat node performs.
 //
-// It deliberately does NOT reuse Airhop's mesh-service. It does reuse
-// packet-codec, because that file IS the claim under test: if Airhop's encoder
-// and bitchat's decoder disagree, the byte layout is wrong, and the layout is
-// the thing both projects have agreed on.
+// It deliberately does not reuse Airhop's mesh-service. It does reuse
+// packet-codec, because the byte layout is what both projects have agreed on.
 
 import {
   decodeGossipFilterPayload,
@@ -58,11 +53,10 @@ import type { World } from "./world";
 // The packet types bitchat defines. Anything outside this set reaches no
 // handler on a real bitchat build.
 //
-// 0x2A to 0x2C are listed as raw numbers because Airhop has no constant for
-// them: 0x2A and 0x2B are reserved upstream for courier spray-ack, and 0x2C is
-// announceV2. They are here so this actor claims the range bitchat actually
-// claims, which is what makes a future Airhop type landing on one of them fail
-// a scenario instead of passing quietly.
+// 0x2A to 0x2C are raw numbers because Airhop has no constant for them: 0x2A
+// and 0x2B are reserved upstream for courier spray-ack, and 0x2C is announceV2.
+// Listing them makes a future Airhop type landing on one of them fail a
+// scenario.
 const BITCHAT_KNOWN_TYPES = new Set<number>([
   0x2a,
   0x2b,
@@ -158,8 +152,8 @@ export interface BitchatObservations {
   publicMessages: { senderID: string; text: string; channel: string }[];
   // Peers it learned about from a verified ANNOUNCE.
   knownPeers: Set<string>;
-  // Packet types it dropped as unknown, with a count each. This is the
-  // interesting one: it should contain Airhop's extensions and nothing else.
+  // Packet types it did not interpret, with a count each. Should contain
+  // Airhop's extensions and nothing else.
   droppedUnknownTypes: Map<number, number>;
   // Courier envelopes refused for stamping an expiry past bitchat's ceiling.
   refusedCourierEnvelopes: number;
@@ -175,9 +169,9 @@ export interface BitchatObservations {
     mime: string;
     content: Uint8Array;
   }[];
-  // Fragment streams abandoned because they did not complete inside bitchat's
-  // assembly window. The window runs from the FIRST fragment, so this is what a
-  // sender that paces too slowly, or sends too much, looks like from here.
+  // Fragment streams abandoned because no new fragment arrived inside bitchat's
+  // assembly window, which is what a sender that paces too slowly, or whose
+  // fragments are dropped, looks like from here.
   expiredAssemblies: number;
   relayed: number;
   // Gateway downlinks it accepted: a `fromGateway` carrier broadcast by an
@@ -268,9 +262,8 @@ export class BitchatActor implements RadioNode {
     this.signingPubKey = ed25519.getPublicKey(this.signingPrivKey);
     const noisePriv = new Uint8Array(32).fill(seed + 1);
     this.noiseStaticPubKey = x25519.getPublicKey(noisePriv);
-    // PROTOCOLS.md section 7: hex(SHA-256(noiseStaticPubKey)).slice(0, 16).
-    // Derived the same way Airhop derives it, because that derivation is itself
-    // part of the compatibility contract.
+    // PROTOCOLS.md section 7: hex(SHA-256(noiseStaticPubKey)).slice(0, 16). The
+    // derivation is itself part of the compatibility contract.
     this.peerID = bytesToHex(sha256(this.noiseStaticPubKey)).slice(0, 16);
   }
 
@@ -525,12 +518,11 @@ export class BitchatActor implements RadioNode {
 
   // Say something in the public room, the way a bitchat user does.
   //
-  // Derived from bitchat's own source, never from Airhop's encoder: an actor
-  // that encodes with the code under test agrees with it by construction.
-  // bitchat sends the text's UTF-8 bytes as the payload and decodes the
-  // payload as UTF-8 on arrival: the text and nothing else. `channel` is taken
-  // so call sites read like Airhop's, but it never reaches the wire, and any
-  // other channel is something this actor cannot send.
+  // Written out rather than encoded by Airhop, since an actor that encodes with
+  // the code under test agrees with it by construction. bitchat sends the
+  // text's UTF-8 bytes as the payload and nothing else. `channel` is taken so
+  // call sites read like Airhop's, but it never reaches the wire, and any other
+  // channel is something this actor cannot send.
   sendPublicMessage(channel: string, text: string): void {
     if (channel !== BITCHAT_MESH_ROOM) {
       throw new Error(
@@ -572,14 +564,10 @@ export class BitchatActor implements RadioNode {
       if (oldest !== undefined) this.dedup.delete(oldest);
     }
 
-    // The property under test: a type bitchat does not define is never
-    // interpreted, and not interpreting it costs nothing.
-    //
-    // It is not dropped from the mesh. bitchat's type switch only logs an
-    // unknown type, then schedules a relay like every other packet, and its
-    // relay decision sees nothing special in one, so it takes the ordinary
-    // broadcast relay path. Forwarding bytes a node cannot read is what lets a
-    // mesh carry types not every node implements.
+    // A type bitchat does not define is never interpreted, but it is not
+    // dropped from the mesh. bitchat logs an unknown type, then schedules a
+    // relay like every other packet, which is what lets a mesh carry types not
+    // every node implements.
     const unknownType = !BITCHAT_KNOWN_TYPES.has(packet.type);
     if (unknownType) {
       this.seen.droppedUnknownTypes.set(
@@ -645,10 +633,10 @@ export class BitchatActor implements RadioNode {
   // Deposit a signed geohash event with a gateway, as a mesh-only bitchat phone
   // does when it has no internet of its own.
   //
-  // Directed at the gateway, carrying a `toGateway` carrier. The event is
-  // Schnorr-signed by the caller (the scenario supplies it), because a gateway
-  // that published unsigned events on a neighbor's say-so would be an open
-  // proxy: bitchat verifies before publishing and so must Airhop.
+  // Directed at the gateway, carrying a `toGateway` carrier. The caller
+  // supplies the event Schnorr-signed: a gateway that published unsigned events
+  // on a neighbor's say-so would be an open proxy, so bitchat verifies before
+  // publishing and so must Airhop.
   depositWithGateway(
     gatewayPeerID: string,
     geohash: string,
@@ -689,8 +677,7 @@ export class BitchatActor implements RadioNode {
     if (carrier.direction === CarrierDirection.FROM_GATEWAY) {
       if (directed) return; // a directed downlink is malformed
       // Receivers verify the carried event themselves rather than trusting the
-      // gateway that ferried it, which is the whole reason the carrier adds no
-      // encryption: a gateway can drop but never forge.
+      // gateway that ferried it: a gateway can drop but never forge.
       let parsed: { id?: unknown } | null = null;
       try {
         parsed = JSON.parse(new TextDecoder().decode(carrier.eventJSON)) as {
@@ -706,8 +693,8 @@ export class BitchatActor implements RadioNode {
       });
       return;
     }
-    // toGateway/toBridge deposits are for a gateway to act on. This node runs
-    // no gateway, so it does nothing beyond the relay every node performs.
+    // toGateway and toBridge deposits are for a gateway to act on, and this
+    // node runs none.
   }
 
   private onAnnounce(packet: Packet, senderID: string, linkID: string): void {
@@ -787,10 +774,9 @@ export class BitchatActor implements RadioNode {
   // and it rejects a payload shorter than the header, a total above 10,000, and
   // an index at or past the total.
   //
-  // The frame SIZE rule is not enforced here: the radio fabric drops an
-  // oversized frame before it reaches any node, which is what a real link does.
-  // So a sender that frames too large shows up as a stream that never completes,
-  // exactly as it does on hardware.
+  // The frame size rule is not enforced here: the radio fabric drops an
+  // oversized frame before it reaches any node, so a sender that frames too
+  // large shows up as a stream that never completes, as it does on hardware.
   private onFragment(packet: Packet, senderID: string): void {
     const p = packet.payload;
     if (p.length <= FRAG_HEADER_LEN) return;
@@ -852,10 +838,9 @@ export class BitchatActor implements RadioNode {
   }
 
   // A whole file packet, reassembled or small enough to have arrived intact.
-  // The TLV parse is Airhop's, deliberately: the layout is the thing both
-  // projects agreed on, so reusing it is the same reasoning that has this file
-  // reuse packet-codec. What is written by hand above is bitchat's POLICY, which
-  // is where the two actually diverge.
+  // The TLV parse is Airhop's, deliberately: as with packet-codec, the layout
+  // is agreed. What is written by hand above is bitchat's policy, where the two
+  // diverge.
   private onFileTransfer(packet: Packet): void {
     const file = decodeFilePacket(packet.payload);
     if (file === null) return;
@@ -872,10 +857,8 @@ export class BitchatActor implements RadioNode {
   }
 
   private onCourierEnvelope(packet: Packet): void {
-    // bitchat refuses anything stamped beyond its own ceiling rather
-    // than clamping it: a sender that asks for longer carriage gets none. The
-    // expiry rides in the envelope TLV; a scenario that wants to exercise this
-    // stamps it, and what matters here is the ceiling, not the parse.
+    // bitchat refuses anything stamped beyond its own ceiling rather than
+    // clamping it. The expiry rides in the envelope TLV.
     const expiry = readCourierExpiryMs(packet.payload);
     if (expiry === null) return;
     const ceiling =

@@ -1,6 +1,6 @@
 // The file-transfer TLV: round trips, the MIME allow-list, the size caps and
-// the file names put on the wire. That the bytes
-// decode in bitchat is pinned in file-packet-bitchat-compat.test.ts.
+// the file names put on the wire. That the bytes decode in bitchat is pinned in
+// file-packet-bitchat-compat.test.ts.
 import {
   decodeFilePacket,
   encodeFilePacket,
@@ -252,8 +252,7 @@ describe("large payloads", () => {
   it("encodes a photo-sized file without blowing the call stack", () => {
     // Spreading the content into Array.push passes every byte as a function
     // argument, and anything past a few tens of KB throws a RangeError from
-    // inside the encoder, so an attachment big enough to matter would never
-    // make it onto the wire at all.
+    // inside the encoder.
     const big = new Uint8Array(400 * 1024);
     big.set(PNG, 0);
     for (let i = PNG.length; i < big.length; i++) big[i] = i & 0xff;

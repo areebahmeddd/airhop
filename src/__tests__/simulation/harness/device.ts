@@ -1,28 +1,23 @@
 // One simulated phone.
 //
-// The problem this file solves: Airhop is full of module-scope singletons, by
-// design. `getMeshService()` returns one mesh. `useChatStore` is one store.
-// `createMMKV({id})` returns one instance per id. That is correct for an app,
-// where there is one phone, and fatal for a simulation, where twenty phones
-// have to disagree with each other about the state of the world.
+// Airhop is full of module-scope singletons, by design: one mesh, one of each
+// store, one MMKV instance per id. That is correct for an app, where there is
+// one phone, and fatal for a simulation, where twenty phones have to disagree
+// with each other about the state of the world.
 //
-// The answer is not to refactor the app. It is `jest.isolateModules`, which
-// builds a fresh module registry: a second copy of mesh-service, of every
-// store and of the MMKV mock. Native events, which `react-native` would share
-// across every registry, go through the event router instead. Each phone is
-// therefore a closure over its own private copy of the entire app, and nothing
-// in src/ has to change to allow it.
+// So each phone is built under `jest.isolateModules`, which gives it a second
+// copy of mesh-service, of every store and of the MMKV mock. Native events,
+// which `react-native` would share across every registry, go through the event
+// router instead. Nothing in src/ has to change to allow it.
 //
-// Two consequences worth knowing before reading further:
+// Two consequences:
 //
 //   * Types cannot cross the boundary usefully. Device A's `ChatMessage` class
-//     identity differs from device B's. Everything this file hands back is
+//     identity differs from device B's, so everything this file hands back is
 //     structural, and every cross-device comparison is by value.
 //   * Whatever a scenario wants to do to a phone has to be exposed here as a
-//     method. That is a feature: the control surface below is deliberately what
-//     a USER can do (send, open, background, kill, wipe), not what an internal
-//     function can do. If a scenario cannot be written against this surface,
-//     that is a finding about the app, not a gap in the harness.
+//     method. The control surface is deliberately what a user can do (send,
+//     open, background, kill, wipe), not what an internal function can do.
 
 import type { Identity } from "@core/crypto/identity";
 import type { LinkRegistry } from "@core/mesh/links/link-registry";
@@ -92,8 +87,7 @@ export interface DeviceSpec {
   platform: Platform;
   apiLevel?: number;
   nickname?: string;
-  // Identity determinism: a scenario's trace must differ only because of the
-  // scenario, never because of a fresh random key.
+  // Fixed so a scenario's trace never differs because of a fresh random key.
   seedByte?: number;
   adapter?: "on" | "off";
   locationServicesEnabled?: boolean;
@@ -106,8 +100,7 @@ export interface DeviceSpec {
   internetEnabled?: boolean;
   gatewayEnabled?: boolean;
   bridgeEnabled?: boolean;
-  // The LAN transport is off unless the user turns it on, so a scenario that
-  // wants it has to say so, the same way a person would.
+  // The LAN transport is off unless the user turns it on, and so it is here.
   lanEnabled?: boolean;
   liveVoiceEnabled?: boolean;
   liveVideoEnabled?: boolean;
@@ -133,7 +126,7 @@ export interface SeenMessage {
   attachment?: {
     type: string;
     // Where the received bytes were cached. Reading it back is how a scenario
-    // asserts an attachment is actually playable rather than merely rendered.
+    // asserts an attachment is playable rather than merely rendered.
     uri?: string;
     name?: string;
     mimeType?: string;
@@ -161,8 +154,8 @@ interface Inner {
   // What its microphone and speaker actually did.
   voice: VoiceRecord | null;
   wallet: WalletServiceLike;
-  // The payment ladder every screen calls. Held so a scenario can pay the way
-  // the app pays, rather than reaching past it into the wallet primitives.
+  // The payment ladder every screen calls, so a scenario pays the way the app
+  // pays.
   pay: PayLike;
   // The thread's own send: transport choice, contact save and the status the
   // row settles on.
@@ -178,16 +171,13 @@ interface Inner {
   // The real wipe, every partition and the keychain registry included. Null
   // unless the spec asked for it.
   panicWipe: (() => Promise<{ keysDestroyed: boolean }>) | null;
-  // Installs a Wi-Fi native module into THIS sandbox's copy of the bridge shim.
-  // Captured inside the registry for the same reason everything else here is:
-  // the shim holds a module-scope singleton, and each phone has its own copy.
+  // Installs a Wi-Fi native module into this sandbox's copy of the bridge shim,
+  // which holds a module-scope singleton.
   installWifi: (m: WifiNativeModule | null) => void;
   installLan: (m: LanNativeModule | null) => void;
   // The event emitter this phone's native module and mesh-service share. Held
-  // ONLY so the harness can prove, in a test, that two phones do not share one.
-  // If they ever did, every scenario in this directory would be meaningless:
-  // each phone would receive every other phone's native events directly, and a
-  // multi-hop delivery would "work" without anything being relayed.
+  // only so a test can prove that two phones do not share one (see
+  // event-router.ts).
   emitter: object;
   // Pulled out of the store module so balances can be read the same way the
   // Wallet screen reads them.
@@ -256,12 +246,9 @@ interface StoreLike {
   setState: (partial: Record<string, unknown>) => void;
 }
 
-// Invoke a store action across the sandbox boundary.
-//
-// Everything coming out of an isolated registry is `unknown` here: device A's
-// zustand store is not device B's, and neither is the one this file was
-// compiled against. Rather than lie about the types with a cast at every call
-// site, there is one place that does the check.
+// Invoke a store action across the sandbox boundary. Everything coming out of
+// an isolated registry is `unknown` here, so this is the one place that checks
+// it.
 function call(store: StoreLike, action: string, ...args: unknown[]): unknown {
   const fn = store.getState()[action];
   if (typeof fn !== "function") return undefined;
@@ -311,7 +298,6 @@ interface MeshLike {
   cancelVoiceBurst: () => Promise<void>;
   cancelTransfer: (transferId: string) => void;
   retryRadios: () => void;
-  setDiscoverable: (enabled: boolean) => void;
   stop: () => void;
   dispose: () => void;
   getContactCard: () => unknown;
@@ -351,8 +337,8 @@ export class SimDevice {
   // Set once the app has been launched. A device can exist (be in the world,
   // have a phone number) without its app running.
   private launched = false;
-  // The screen uses Math.random() to keep two sends in the same millisecond
-  // apart. A counter does the same job and keeps a scenario reproducible.
+  // A counter keeps two sends in the same millisecond apart, where the screen
+  // uses Math.random().
   private msgSeq = 0;
 
   private constructor(
@@ -404,12 +390,9 @@ export class SimDevice {
     return this.inner.mesh.getMeshService();
   }
 
-  // Wire this phone into a Wi-Fi fabric.
-  //
-  // Writes go out through the shim's installed module; inbound events are
-  // raised on THIS device's own emitter, which is what mesh-service subscribed
-  // to. Going through the emitter rather than calling mesh-service directly is
-  // the point: it exercises the same listener wiring production uses.
+  // Wire this phone into a Wi-Fi fabric. Writes go out through the shim's
+  // installed module; inbound events are raised on this device's own emitter,
+  // which exercises the listener wiring production uses.
   attachWifiPort(port: WifiPort): void {
     const emitter = this.inner.emitter as {
       emit: (event: string, body: Record<string, unknown>) => void;
@@ -517,8 +500,8 @@ export class SimDevice {
   foreground(): void {
     this.inner.os.appForeground = true;
     this.inner.os.log("user", "APP_ACTIVE");
-    // Unconditional on resume; the controller reads the device itself rather
-    // than the resume handler guessing what changed.
+    // Unconditional on resume, as in the app; the controller reads the device
+    // itself.
     this.mesh?.retryRadios();
     this.inner.native.radioPort?.radiosChanged();
   }
@@ -542,10 +525,6 @@ export class SimDevice {
 
   setBluetooth(on: boolean): void {
     this.inner.os.setBluetooth(on);
-  }
-
-  setDiscoverable(enabled: boolean): void {
-    this.mesh?.setDiscoverable(enabled);
   }
 
   setSetting(key: string, value: unknown): void {
@@ -645,8 +624,7 @@ export class SimDevice {
     return this.messages(channel).find((m) => m.id === id)?.status ?? "missing";
   }
 
-  // Kept for scenarios that want the raw service outcome rather than the
-  // screen's interpretation of it.
+  // The raw service outcome, without the screen's interpretation of it.
   sendChannelMessage(
     channel: string,
     text: string,
@@ -756,8 +734,8 @@ export class SimDevice {
   }
 
   // Peers on a held link or heard from inside REACHABLE_TTL_MS, which is what
-  // the radar draws.
-  // The map outlives reachability, so `peers` is the wider set.
+  // the radar draws. The map outlives reachability, so `peers` is the wider
+  // set.
   reachablePeers(): string[] {
     const state = this.inner.stores.peerStore.getState() as {
       reachablePeers?: () => { peerID: string }[];
@@ -779,10 +757,8 @@ export class SimDevice {
     return this.inner.emitter;
   }
 
-  // How many BLE links the SERVICE believes it has, as opposed to how many the
-  // radio actually holds. A gap between the two is a state desynchronization
-  // and is exactly the kind of bug that makes a healthy phone go silent, so it
-  // is worth being able to see both.
+  // How many BLE links the service believes it has, as opposed to how many the
+  // radio holds. A gap between the two makes a healthy phone go silent.
   bleLinkCount(): number {
     return this.bleLinkIDs().length;
   }
@@ -803,7 +779,7 @@ export class SimDevice {
   // Whether this phone has heard a neighbor advertise the gateway capability
   // (ANNOUNCE TLV 0x05). A phone with no signal can only ask for help once it
   // knows somebody is offering it, so scenarios wait on this rather than on
-  // mere peer discovery.
+  // peer discovery.
   seesGateway(): boolean {
     const registry = (
       this.mesh as unknown as {
@@ -1008,8 +984,7 @@ export class SimDevice {
     }));
   }
 
-  // The bytes behind a received attachment. This is what "playable" means: the
-  // bubble points at a uri, and the uri has the sender's bytes.
+  // The bytes behind a received attachment.
   readAttachment(uri: string): Uint8Array | null {
     return this.inner.fs?.__disk.get(uri)?.bytes ?? null;
   }
@@ -1078,7 +1053,7 @@ export class SimDevice {
     }
   }
 
-  // Top up over Lightning: request a quote, then claim it once paid.
+  // Top up over Lightning: request a quote, then claim it.
   async depositSats(amount: number, mintUrl?: string): Promise<boolean> {
     const mint = mintUrl ?? this.firstMintUrl();
     if (mint === null) return false;
@@ -1120,7 +1095,7 @@ export class SimDevice {
 
   // What the Send sheet shows before the user commits: what the recipient gets,
   // what leaves the balance, and the mint fee that separates the two. Spends
-  // nothing, so a scenario can assert on the pricing without moving any money.
+  // nothing.
   async sendQuote(amount: number): Promise<{
     amount: number;
     spend: number;
@@ -1173,10 +1148,9 @@ export class SimDevice {
     return result.outcome === "swapped" || result.outcome === "stored";
   }
 
-  // The same receive, with the verdict kept rather than reduced to yes/no.
-  // `dleq` is the offline forgery check, which is the whole decision when there
-  // is no mint to ask, and a scenario cannot assert on it through a boolean.
-  // Null means the receive was refused outright.
+  // The same receive, with the verdict kept rather than reduced to yes or no.
+  // `dleq` is the offline forgery check, the whole decision when there is no
+  // mint to ask. Null means the receive was refused outright.
   async receiveTokenResult(
     raw: string,
   ): Promise<{ amount: number; outcome: string; dleq?: string } | null> {
@@ -1246,9 +1220,9 @@ export class SimDevice {
     return this.accounts().reduce((a, b) => a + b.balance, 0);
   }
 
-  // Every proof secret this phone holds. Lets a scenario reach past the wallet
-  // and tell the mint a proof was spent by somebody else, which is the only way
-  // to build the phantom balance a lost swap response leaves behind.
+  // Every proof secret this phone holds. Lets a scenario tell the mint a proof
+  // was spent by somebody else, which builds the phantom balance a lost swap
+  // response leaves behind.
   secrets(): string[] {
     const store = this.inner.stores.walletStore;
     const proofs = (
@@ -1268,19 +1242,16 @@ export class SimDevice {
     return this.accounts().reduce((a, b) => a + b.reserved, 0);
   }
 
-  // Everything this device is accountable for. The invariant that matters:
-  // summed across every device this can only ever equal what the mint issued.
+  // Everything this device is accountable for. Summed across every device, this
+  // can only ever equal what the mint issued.
   totalHeld(): number {
     return this.balance() + this.reservedBalance();
   }
 
   // ---- Lightning out (melt) ----
 
-  // Withdraw to a bolt11 invoice: quote it, then pay it.
-  //
-  // Two calls rather than one because that is how the sheet works, and because
-  // the interesting failures live between them. Returns null when either half
-  // failed, having logged which.
+  // Withdraw to a bolt11 invoice: quote it, then pay it, in two calls as the
+  // sheet does. Returns null when either half failed, having logged which.
   async withdraw(invoice: string): Promise<{
     paid: number;
     fee: number;
@@ -1377,8 +1348,8 @@ export class SimDevice {
     }
   }
 
-  // Balance held at one specific mint, for asserting that value actually moved
-  // between them rather than merely summing to the right total.
+  // Balance held at one specific mint, for asserting that value moved between
+  // them.
   balanceAt(mintUrl: string, unit = "sat"): number {
     const proofs = (
       this.inner.stores.walletStore.getState().proofs as Record<
@@ -1427,8 +1398,8 @@ export class SimDevice {
   // ---- backup and recovery ----
 
   // Turn on the recovery phrase. Every coin minted or swapped after this uses
-  // deterministic secrets derived from it (NUT-13), which is the only reason a
-  // restore can find anything at all.
+  // deterministic secrets derived from it (NUT-13), which is what a restore
+  // finds.
   async enableBackup(): Promise<string | null> {
     const wallet = this.inner.wallet as unknown as {
       enableWalletBackup: () => Promise<{ phrase: string; existed: boolean }>;
@@ -1481,17 +1452,16 @@ export class SimDevice {
 
   // ---- payments ----
 
-  // Pay someone the way every screen in the app pays them: through the one
-  // ladder, so a scenario exercises the rail choice rather than a primitive the
-  // UI never calls.
+  // Pay someone the way every screen in the app does: through the one ladder,
+  // so a scenario exercises the rail choice.
   async pay(params: {
     peerID?: string;
     nostrPubkey?: string;
     amount: number;
     memo?: string;
   }): Promise<{ rail: string; amount: number; final: boolean } | null> {
-    // payPerson asks before it commits. A scenario that calls pay() means it,
-    // so the harness taps the confirm the way the user would: hide, then press.
+    // payPerson asks before it commits, so the harness taps the confirm the way
+    // the user would: hide, then press.
     const alerts = this.inner.stores.alertStore as unknown as {
       getState: () => {
         visible: boolean;
@@ -1528,9 +1498,9 @@ export class SimDevice {
   // Announce how to nutzap this phone (kind 10019) and start redeeming what
   // arrives.
   //
-  // The app does both of these on launch; the harness does not run it, so
-  // a scenario that wants the receive half has to ask for it. Returns false when
-  // there is no Nostr client, which is the honest answer for an offline device.
+  // The app does both of these on launch; the harness does not run it, so a
+  // scenario that wants the receive half has to ask for it. Returns false when
+  // there is no Nostr client, as on an offline device.
   async startNutzapReceiving(): Promise<boolean> {
     const mesh = this.inner.mesh.getMeshService();
     if (mesh === null) return false;
@@ -1594,9 +1564,9 @@ export class SimDevice {
   }
 
   // Transactions still holding a swap preview, meaning a /v1/swap whose answer
-  // this phone never saw. The count is what a scenario asserts on either side of
-  // a reconcile: non-zero is money the mint may be holding against outputs only
-  // this device can unblind, and zero afterward is the recovery having run.
+  // this phone never saw. Non-zero is money the mint may be holding against
+  // outputs only this device can unblind, and zero after a reconcile is the
+  // recovery having run.
   pendingSwapPreviews(): number {
     const history = this.inner.stores.walletStore.getState().history as
       { status: string; swapPreview?: unknown }[] | undefined;
@@ -1634,9 +1604,8 @@ export class SimDevice {
     );
   }
 
-  // Rewrite a transaction. For putting the wallet into a state a scenario needs
-  // to START from, where building up to it honestly would mean driving a relay
-  // failure the fabric cannot stage.
+  // Rewrite a transaction, to start a scenario from a wallet state it did not
+  // act out.
   updateTx(txId: string, patch: Record<string, unknown>): void {
     call(this.inner.stores.walletStore, "updateTx", txId, patch);
   }
@@ -1680,16 +1649,12 @@ function buildSandbox(
   jest.resetModules();
 
   jest.isolateModules(() => {
-    // `react-native` is shared across sandboxes whatever the isolation, so
-    // every phone would hear every other phone's native events: a phone would
-    // register links it is not party to, and a multi-hop delivery would
-    // "succeed" with nothing relaying it. The shared DeviceEventEmitter is
-    // replaced by the event router, via a jest.mock in each test file (see
-    // harness/event-router.ts), so nothing is installed here. What matters is
-    // that every entry into THIS phone's code runs inside
-    // `eventRouter().runAs(id, ...)`: launch() below does it for subscription,
-    // and DeviceOS.runOnThread for every native-to-JS callback. smoke.test.ts
-    // asserts it holds; if that goes red, nothing else here means anything.
+    // `react-native` is shared across sandboxes whatever the isolation, so each
+    // test file's jest.mock replaces its DeviceEventEmitter with the event
+    // router (see event-router.ts) and nothing is installed here. What matters
+    // is that every entry into this phone's code runs inside
+    // `eventRouter().runAs(id, ...)`: launch() does it for subscription, and
+    // DeviceOS.runOnThread for every native-to-JS callback.
     const androidMod = require(
       P.android,
     ) as typeof import("../../harness/android-native");
@@ -1815,7 +1780,7 @@ function buildSandbox(
 
     // Resolved through the sandbox's own registry, so each phone gets its own
     // disk and its own microphone. Both are optional: a scenario that does not
-    // mock them simply has no media, and nothing here fails.
+    // mock them has no media.
     let fs: Inner["fs"] = null;
     let voice: Inner["voice"] = null;
     try {
@@ -1836,9 +1801,8 @@ function buildSandbox(
         };
       };
       voice = voiceMod.default?.__record ?? null;
-      // Bind the fake microphone to THIS phone's event emitter. Doing it here
-      // rather than in the jest.mock factory is what guarantees it is the same
-      // emitter voice-audio-backend.ts subscribes on; see media-fabric.ts.
+      // Bind the fake microphone to this phone's event emitter, the one
+      // voice-audio-backend.ts subscribes on; see media-fabric.ts.
       const rn = require("react-native") as {
         DeviceEventEmitter: {
           emit: (event: string, body: Record<string, unknown>) => void;
@@ -1864,7 +1828,7 @@ function buildSandbox(
       "setTorRouting"
     >;
     // Under this phone's frame: expo-notifications subscribes at import, and a
-    // listener filed outside any device would hear every phone's events.
+    // listener filed outside any device would never hear this phone's events.
     // The global fetch is put back afterward: something in that import graph
     // installs its own, which would shadow a mint fabric installed before this
     // phone was built and send every wallet call nowhere.

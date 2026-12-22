@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-ti/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "ዘይተነበ";
+"watch_open_phone" = "ኣብ ስልክኹም Airhop ክፈቱ";
+"watch_phone_away" = "ስልኪ ኣይተራኸበን";
+"watch_panic" = "ህጹጽ ምጽራግ";
+"watch_confirm_title" = "ስልክኹም ይጽረግ?";
+"watch_confirm_body" = "ኣብ ስልክኹም ዘለዉ ኩሉ መፍትሕታት፣ መልእኽትታት ከምኡውን ecash የዕኑ። እዚ ክምለስ ኣይክእልን እዩ።";
+"watch_wipe_now" = "ሕጂ ጽረግ";
+"watch_cancel" = "ሰርዝ";
+"watch_wiping" = "ይጽረግ ኣሎ";
+"watch_wiped" = "ስልኪ ተጸሪጉ";
+"watch_keys_kept" = "መፍትሕታት ክዓንዉ ኣይከኣሉን። ስልክኹም ክፈቱ፣ ድሕሪኡ Airhop ክፈቱ።";
+"watch_unconfirmed" = "ክጸድቕ ኣይከኣለን። ስልክኹም ርኣዩ።";
+"watch_done" = "ተዛዚሙ";
+"watch_widget_description" = "ኣብ ስልክኹም ዘለዉ ዘይተነበቡ መልእኽትታት";
+"watch_unread_count" = "ዘይተነበ: %1$@";

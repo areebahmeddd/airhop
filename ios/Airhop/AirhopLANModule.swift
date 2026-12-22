@@ -14,7 +14,7 @@
 //   * Classic `NWConnection` and `NWListener`, not the iOS 26 generic
 //     `NetworkConnection<TCP>`. Wi-Fi Aware needs iOS 26 regardless; this must
 //     run on the app's floor, and Bonjour over Network framework has been there
-//     since iOS 12. No availability gate anywhere below.
+//     since iOS 12.
 //   * Discovery and dialing are split, because Bonjour returns the whole
 //     network and who to dial is a decision. TypeScript makes it
 //     (services/lan-dial-policy.ts) and this opens what it is told to.
@@ -24,10 +24,10 @@
 // The instance name comes from TypeScript and is never the peer ID. See
 // services/lan-controller.ts for why it rotates.
 //
-// Foreground only, structurally. iOS has no background mode for a listening
-// socket, and a suspended app has its listener reclaimed without getting it back
-// on resume. Bluetooth keeps the mesh alive with the screen off, and the Network
-// screen says so.
+// Foreground only. iOS has no background mode for a listening socket, and a
+// suspended app has its listener reclaimed without getting it back on resume.
+// Bluetooth keeps the mesh alive with the screen off, and the Network screen
+// says so.
 
 import Foundation
 import Network
@@ -173,8 +173,7 @@ private final class LANTransport {
   /// linkID by peer name, so a repeat dial for a peer already linked resolves
   /// without opening a second socket. TypeScript walks its dial plan on a
   /// timer, since a link can drop while the peer's Bonjour record stays
-  /// visible, and it does not track which names are linked: that is this
-  /// module's knowledge.
+  /// visible, and it does not track which names are linked.
   private var linkByName: [String: String] = [:]
   private var instanceName: String?
   private var linkSeq = 0
@@ -1119,8 +1118,8 @@ final class AirhopLANModule: RCTEventEmitter {
     ]
   }
 
-  /// Callers are framework callbacks with no bridge above them, and sending
-  /// into a departed runtime traps.
+  /// Callers are framework callbacks with no bridge above them, and with
+  /// the runtime gone there is nobody to send to.
   private func emit(_ name: String, _ body: [String: Any]) {
     guard bridge != nil else { return }
     sendEvent(withName: name, body: body)

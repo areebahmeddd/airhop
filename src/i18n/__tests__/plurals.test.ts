@@ -1,78 +1,59 @@
 // Checks every hand-written rule in `plurals.ts` against CLDR itself.
 //
-// Node ships full ICU, so `Intl.PluralRules` here IS the data a polyfill would
-// have bundled. Hermes has neither, which is why plurals.ts exists; this is
-// where the two are reconciled.
+// Node ships full ICU, so `Intl.PluralRules` here is the reference. Hermes has
+// no `Intl.PluralRules`, which is why plurals.ts exists.
 
-import { LANGUAGES } from "../languages";
+import type { LanguageCode } from "../languages";
 import { PLURAL_CATEGORIES, selectPlural } from "../plurals";
 
-const CODES = Object.keys(PLURAL_CATEGORIES);
+const CODES = Object.keys(PLURAL_CATEGORIES) as LanguageCode[];
 
-// Past the 0 to 2000 sweep: the round millions French and Spanish treat
-// specially, and large numbers whose last digits land on the teen and hundred
-// boundaries the rules test.
-const EDGE_CASES = [
-  10_000, 100_000, 1_000_000, 1_000_001, 2_000_000, 10_000_000, 100_000_000,
-  1_000_000_000, 999_999, 1_000_100, 123_456, 111_111,
-];
+// ICU answers a language it lacks with the machine's default locale. Haitian
+// Creole is the one such language, and its rule is English's by design.
+const REFERENCE: Partial<Record<LanguageCode, string>> = { ht: "en" };
 
-function everyInteger(): number[] {
-  return Array.from({ length: 2001 }, (_, n) => n);
+function cldr(code: LanguageCode): Intl.PluralRules {
+  return new Intl.PluralRules(REFERENCE[code] ?? code);
 }
 
-describe("plural rules match CLDR", () => {
-  it("covers every language in the picker", () => {
-    // A language with no rule takes the `other` fallback and mispluralizes
-    // every count on every screen.
-    const missing = Object.keys(LANGUAGES).filter(
-      (code) => !CODES.includes(code),
-    );
-    expect(missing).toEqual([]);
-  });
+// Every integer to 2000, then the round millions French and Spanish treat
+// specially, and large numbers whose last digits land on the teen and hundred
+// boundaries the rules test.
+const COUNTS = [
+  ...Array.from({ length: 2001 }, (_, n) => n),
+  10_000,
+  100_000,
+  111_111,
+  123_456,
+  999_999,
+  1_000_000,
+  1_000_001,
+  1_000_100,
+  2_000_000,
+  10_000_000,
+  100_000_000,
+  1_000_000_000,
+];
 
-  it.each(CODES)("%s agrees with Intl.PluralRules on 0 to 2000", (code) => {
-    const reference = new Intl.PluralRules(code);
+describe("plural rules match CLDR", () => {
+  it.each(CODES)("%s agrees with Intl.PluralRules", (code) => {
+    const reference = cldr(code);
     const disagreements: string[] = [];
-    for (const n of everyInteger()) {
+    for (const n of COUNTS) {
       const expected = reference.select(n);
-      const actual = selectPlural(code as never, n);
+      const actual = selectPlural(code, n);
       if (expected !== actual) {
-        disagreements.push(
-          `${code} ${String(n)}: CLDR ${expected}, got ${actual}`,
-        );
+        disagreements.push(`${String(n)}: CLDR ${expected}, got ${actual}`);
       }
     }
     expect(disagreements).toEqual([]);
   });
 
-  it.each(CODES)(
-    "%s agrees with Intl.PluralRules on the edge cases",
-    (code) => {
-      const reference = new Intl.PluralRules(code);
-      const disagreements: string[] = [];
-      for (const n of EDGE_CASES) {
-        const expected = reference.select(n);
-        const actual = selectPlural(code as never, n);
-        if (expected !== actual) {
-          disagreements.push(
-            `${code} ${String(n)}: CLDR ${expected}, got ${actual}`,
-          );
-        }
-      }
-      expect(disagreements).toEqual([]);
-    },
-  );
-
   it.each(CODES)("%s declares exactly the categories CLDR reports", (code) => {
     // PLURAL_CATEGORIES drives what a translator must supply, so a wrong entry
     // means a form nothing selects, or a missing form at runtime.
-    const reference = new Intl.PluralRules(code).resolvedOptions()
-      .pluralCategories;
-    expect([code, [...PLURAL_CATEGORIES[code]].sort()]).toEqual([
-      code,
-      [...reference].sort(),
-    ]);
+    const reference = cldr(code).resolvedOptions().pluralCategories;
+    expect([...PLURAL_CATEGORIES[code]].sort()).toEqual([...reference].sort());
   });
 });
 

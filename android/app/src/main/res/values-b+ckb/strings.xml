@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">تۆڕی مەش</string>
+  <string name="mesh_channel_description">مەشی Airhop لە پاشبنەمادا چالاک دەهێڵێتەوە</string>
+  <string name="mesh_notification_title">مەشی Airhop چالاکە</string>
+  <string name="mesh_notification_text">دۆزینەوە و تێپەڕاندنی پەیامە نزیکەکان</string>
+  <string name="mesh_notification_stop">ڕاگرتنی مەش</string>
+  <string name="mesh_bluetooth_off">بلووتووس ناچالاکە · سکان ناکات</string>
+  <string name="widget_label">هاوتاکان لە مەودادا</string>
+  <string name="widget_description">هاوتاکان لە مەودادا، و کەی ژمێردران</string>
+  <string name="widget_nobody">کەس لە مەودادا نییە</string>
+  <string name="widget_as_of">لە %1$s ژمێردرا</string>
+  <string name="widget_paused">مەش ڕاگیراوە</string>
+  <string name="widget_unset">کردنەوەی Airhop</string>
+  <string name="widget_stale">بۆ نوێکردنەوە، Airhop بکەنەوە</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="one">%1$s هاوتا لە مەودادا</item>
+    <item quantity="other">%1$s هاوتا لە مەودادا</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="one">هاوتا لە مەودادا</item>
+    <item quantity="other">هاوتا لە مەودادا</item>
+  </plurals>
+</resources>

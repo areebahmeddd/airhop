@@ -54,8 +54,7 @@ const MAX_RELAY_COUNT = 5;
 // rendezvous, which must stay intact) PLUS the user's custom relays, appended
 // last by mergeGeoRelays. Capping that back to MAX_RELAY_COUNT would trim from
 // the tail and so drop exactly the custom entries, silently undoing the setting
-// for anyone who left geo-relay discovery on: the UI would report the relay
-// added and it would never be contacted. Sized to hold both halves.
+// for anyone who left geo-relay discovery on.
 const MAX_OVERRIDE_RELAY_COUNT = GEO_RELAY_COUNT + MAX_CUSTOM_RELAYS;
 
 // How long to wait for a publish ACK from at least one relay. A post a relay
@@ -72,10 +71,9 @@ const CONNECT_TIMEOUT_MS = 10_000;
 // Ceiling on a one-shot read (querySync). Without it a query resolves only
 // once its relay has sent EOSE, which never happens on a connection that went
 // away without closing, as when you walk out of Wi-Fi range mid-request.
-// The promise would then never settle, and any UI awaiting it stays in its
-// loading state for the rest of the session with no way back. Returning
-// whatever arrived inside the window is both bounded and honest: these reads
-// are best-effort lookups across a relay set that is never guaranteed complete.
+// The promise would then never settle, and any UI awaiting it would load for
+// the rest of the session. Whatever arrived inside the window is returned:
+// these are best-effort lookups across a relay set never guaranteed complete.
 // Counted per relay from its connect, so a relay slow to connect adds up to
 // CONNECT_TIMEOUT_MS on top.
 const QUERY_MAX_WAIT_MS = 6_000;
@@ -442,15 +440,13 @@ export class NostrClient {
   // subscriber handler runs inline on the JS thread the instant an event lands. A
   // handler is not cheap here: it writes a zustand store (and so re-renders),
   // decrypts gift wraps, and walks the notices list. A burst (a cold start with
-  // several cells backfilling at once, a busy cell, or simply a relay that
-  // decides to send a lot) would run as one unbroken block of JS with no frame
-  // in between. The symptom is not a crash but a freeze: animations that
-  // need JS between steps stop mid-loop, and taps queue up unanswered, which is
-  // indistinguishable from a hang to the person holding the phone.
+  // several cells backfilling at once, or a relay that sends a lot) would run
+  // as one unbroken block of JS, freezing animations and leaving taps
+  // unanswered.
   //
   // So handlers are queued and drained in slices instead. Ordering is preserved,
   // nothing is dispatched from inside the socket callback, and the thread gets a
-  // turn between slices, so the UI stays live under any inbound rate.
+  // turn between slices.
   //
   // The Schnorr check is queued with its handler (see subscribe), since it is
   // the costliest step of all: on the socket callback, a busy location
@@ -460,10 +456,8 @@ export class NostrClient {
   // Returns whether the event was queued, so a subscription treats as delivered
   // only what its handler will actually see.
   private enqueue(handler: EventHandler, event: Event): boolean {
-    // Back-pressure rather than unbounded growth. A queue this deep means we are
-    // thousands of events behind, at which point the newest are the ones we can
-    // most afford to drop: every subscription in the app backfills, so anything
-    // missed comes back on the next one.
+    // The newest are the ones to drop: every subscription in the app backfills,
+    // so anything missed comes back on the next one.
     if (this.pending.length >= MAX_PENDING_EVENTS) return false;
     this.pending.push([handler, event]);
     this.scheduleDrain();
@@ -485,9 +479,8 @@ export class NostrClient {
       try {
         handler(event);
       } catch {
-        // One malformed event must not stop the queue behind it. The handlers
-        // parse attacker-supplied content, so a throw here is an expected
-        // outcome rather than a bug worth taking the pump down for.
+        // The handlers parse attacker-supplied content, so a throw is expected
+        // and must not stop the queue behind it.
       }
     }
     this.draining = false;
@@ -700,18 +693,17 @@ export class NostrClient {
     });
   }
 
-  // Close all relay connections. ALL of them, not just the default set.
+  // Close every relay connection, not just the default set.
   //
-  // Not `pool.close(this.relays)`, which closes only the URLs it is handed.
-  // `this.relays` is the merged DM set, capped at five, so that leaves behind
-  // every socket opened through a per-call relay override: each geohash cell the
-  // user has opened, and every bridge rendezvous cell. Those are exactly the
-  // relays that know the most about where somebody is.
+  // Not `pool.close(this.relays)`, which closes only the default DM relays and
+  // leaves behind every socket opened through a per-call relay override: each
+  // geohash cell the user has opened, and every bridge rendezvous cell. Those
+  // are the relays that know the most about where somebody is.
   //
   // Left open, they would stay connected after the internet is turned off, on
   // going Away, and after a panic wipe, and enabling Tor would rebuild the DM
-  // pool on the Tor socket while they stayed on the clear net, holding the
-  // device's real IP open to the relays it had just been bridging through.
+  // pool on the Tor socket while they stayed on the clear net, showing those
+  // relays the device's real IP.
   // nostr-tools closes a relay on its own only after 20 s with no subscription
   // or publish open on it, and each of those relays holds a subscription for as
   // long as its cell is in use.

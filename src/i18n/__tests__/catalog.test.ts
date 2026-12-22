@@ -14,7 +14,7 @@
 // catalog automatically.
 
 import { CATALOGS, pluralTranslatorFor } from "../index";
-import type { LanguageCode } from "../languages";
+import { LANGUAGES, type LanguageCode } from "../languages";
 import { en } from "../locales/en";
 import type { Locale } from "../locales/types";
 import { PLURAL_CATEGORIES } from "../plurals";
@@ -28,6 +28,18 @@ function catalog(code: LanguageCode): Locale {
   return CATALOGS[code] as Locale;
 }
 
+// Every string and plural form, a form keyed as "key.category".
+function allText(code: LanguageCode): [string, string][] {
+  const { strings, plurals } = catalog(code);
+  const forms = Object.entries(plurals).flatMap(([key, byCategory]) =>
+    Object.entries(byCategory).map(([category, value]): [string, string] => [
+      `${key}.${category}`,
+      value,
+    ]),
+  );
+  return [...Object.entries(strings), ...forms];
+}
+
 function placeholders(value: string): string[] {
   return [...value.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 }
@@ -36,17 +48,16 @@ describe.each(CODES)("%s", (code) => {
   const locale = catalog(code);
 
   it("has no empty strings", () => {
-    const empty = Object.entries(locale.strings)
+    const empty = allText(code)
       .filter(([, value]) => value.trim().length === 0)
       .map(([key]) => key);
     expect(empty).toEqual([]);
   });
 
   it("uses the same placeholders as English in every string", () => {
-    // The interpolation contract: `{amount}` in English must survive into every
-    // translation, in any position, or the value silently never appears. Order
-    // goes unchecked: reordering is exactly what translators need to be free to
-    // do, and why placeholders are named, never positional.
+    // `{amount}` in English must survive into every translation, or the value
+    // silently never appears. Order goes unchecked, since translators need to
+    // reorder.
     const mismatched: string[] = [];
     for (const [key, source] of Object.entries(en.strings)) {
       const expected = placeholders(source);
@@ -61,15 +72,9 @@ describe.each(CODES)("%s", (code) => {
   });
 
   it("invents no placeholders in any plural form", () => {
-    // Deliberately a subset rule, not the exact-match rule used for plain
-    // strings above. The exact-one form may legitimately drop the count:
-    // English itself says "Someone nearby" for `=1` and "{count} people
-    // nearby" for the rest, and other languages inline the number in different
-    // forms again.
-    //
-    // What is never legitimate is a placeholder nothing will fill. `count` is
-    // always allowed because tPlural injects it whether or not the caller
-    // passes it.
+    // A subset rule, unlike the strings above: the exact-one form may drop the
+    // count ("Someone nearby"). What is never right is a placeholder nothing
+    // will fill. `count` is always allowed because tPlural injects it.
     const invented: string[] = [];
     for (const [key, forms] of Object.entries(en.plurals)) {
       const allowed = new Set(["count"]);
@@ -101,33 +106,28 @@ describe("terminal punctuation", () => {
   // Two shapes, because scripts differ on whether a space follows a terminator.
   // A space-delimited one needs the whitespace to tell a sentence break from
   // "1.5" and "e.g."; CJK writes no space and its terminators never appear
-  // inside a number. Thai is exempt: it has no sentence-final punctuation at
-  // all, and the stops it does write are abbreviation markers.
-  const SENTENCE_BREAK = /[.!?؟۔।።။]["'”»)]?\s|[。！？]/u;
+  // inside a number. Thai and Lao are exempt: neither has sentence-final
+  // punctuation, and the stops Thai does write are abbreviation markers.
+  // Greek's question mark is the semicolon, which counts only in Greek, since
+  // elsewhere it joins clauses rather than ending a sentence.
+  const sentenceBreak = (extra: string) =>
+    new RegExp(`[.!?؟۔।።။។${extra}]["'”»)]?\\s|[。！？]`, "u");
   // A trailing placeholder is terminated by whatever fills it. Only the final
   // position counts; one mid-string still needs real punctuation after it.
-  const TERMINATED = /([.!?…؟۔।።။。！？]["'”»)]?|\{\w+\})$/u;
+  const terminated = (extra: string) =>
+    new RegExp(`([.!?…؟۔।።။។。！？${extra}]["'”»)]?|\\{\\w+\\})$`, "u");
 
   const PROSE = CODES.filter(
-    (code) => code !== PSEUDO_LANGUAGE && code !== "th",
+    (code) => code !== PSEUDO_LANGUAGE && code !== "th" && code !== "lo",
   );
 
   it.each(PROSE)("%s finishes every sentence it starts", (code) => {
+    const extra = code === "el" ? ";" : "";
+    const breaks = sentenceBreak(extra);
+    const ends = terminated(extra);
     const unfinished: string[] = [];
-    const strings: Record<string, string> = {
-      ...catalog(code).strings,
-      // Plural forms are prose too, and `wallet.backup.already_spent` is the
-      // longest string in the catalog.
-      ...Object.fromEntries(
-        Object.entries(catalog(code).plurals).flatMap(([key, forms]) =>
-          Object.entries(forms)
-            .filter((form): form is [string, string] => form[1] !== undefined)
-            .map(([category, value]) => [`${key}.${category}`, value]),
-        ),
-      ),
-    };
-    for (const [key, value] of Object.entries(strings)) {
-      if (SENTENCE_BREAK.test(value) && !TERMINATED.test(value)) {
+    for (const [key, value] of allText(code)) {
+      if (breaks.test(value) && !ends.test(value)) {
         unfinished.push(`${key}: "${value}"`);
       }
     }
@@ -216,7 +216,7 @@ describe("do not translate", () => {
 
   it.each(CODES)("%s does not translate the emote verbs", (code) => {
     const offenders: string[] = [];
-    for (const [key, value] of Object.entries(catalog(code).strings)) {
+    for (const [key, value] of allText(code)) {
       for (const word of MUST_BE_ABSENT) {
         if (new RegExp(`(^|\\s)${word}(\\s|$)`).test(value)) {
           offenders.push(`${key}: ${word}`);
@@ -272,7 +272,7 @@ describe("English source conventions", () => {
     // Apple's HIG, the Microsoft Style Guide and Chicago all specify the
     // typographic forms for interface prose.
     const offenders: string[] = [];
-    for (const [key, value] of Object.entries(en.strings)) {
+    for (const [key, value] of allText("en")) {
       if (value.includes("'")) offenders.push(`${key}: straight apostrophe`);
       if (value.includes('"')) offenders.push(`${key}: straight quote`);
     }
@@ -339,23 +339,7 @@ describe("English source conventions", () => {
       // one country, and the protocol documentation, are metric.
     };
     const offenders: string[] = [];
-    // Widened to `string` before iterating: `en.plurals` carries literal types,
-    // which a [string, string] predicate cannot narrow to.
-    const plurals: Record<
-      string,
-      Record<string, string | undefined>
-    > = en.plurals;
-    const strings: Record<string, string> = {
-      ...en.strings,
-      ...Object.fromEntries(
-        Object.entries(plurals).flatMap(([key, forms]) =>
-          Object.entries(forms)
-            .filter((form): form is [string, string] => form[1] !== undefined)
-            .map(([category, value]) => [`${key}.${category}`, value]),
-        ),
-      ),
-    };
-    for (const [key, value] of Object.entries(strings)) {
+    for (const [key, value] of allText("en")) {
       for (const [british, american] of Object.entries(BRITISH)) {
         if (new RegExp(`\\b${british}\\b`, "i").test(value)) {
           offenders.push(`${key}: "${british}" should be "${american}"`);
@@ -372,10 +356,9 @@ describe("the pseudolocale bounds every real translation", () => {
   // key. That holds by construction, and stops holding silently the moment
   // somebody changes the padding.
   const REAL = CODES.filter((code) => code !== PSEUDO_LANGUAGE);
+  const pseudo = catalog(PSEUDO_LANGUAGE);
 
   it("is at least as long as the longest real string, key by key", () => {
-    const pseudo = CATALOGS[PSEUDO_LANGUAGE];
-    if (pseudo === undefined) return; // release build, nothing to check
     const short: string[] = [];
     for (const key of Object.keys(en.strings) as (keyof typeof en.strings)[]) {
       const longest = Math.max(
@@ -392,8 +375,6 @@ describe("the pseudolocale bounds every real translation", () => {
     // Compared across every category rather than the matching one: Arabic's
     // `many` runs far longer than English's `other`, and the widest form is
     // what a row has to hold.
-    const pseudo = CATALOGS[PSEUDO_LANGUAGE];
-    if (pseudo === undefined) return;
     const short: string[] = [];
     for (const key of Object.keys(en.plurals) as (keyof typeof en.plurals)[]) {
       const longest = Math.max(
@@ -416,6 +397,24 @@ describe("the pseudolocale bounds every real translation", () => {
   });
 });
 
+// A glyph that strayed in from another translation renders normally beside the
+// rest and no other rule sees it. Only the scripts no catalog borrows from.
+describe("foreign scripts", () => {
+  const STRAY =
+    /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Ethiopic}]/u;
+  const OWN_SCRIPT = new Set(["han", "japanese", "hangul", "ethiopic"]);
+
+  it.each(CODES.filter((code) => !OWN_SCRIPT.has(LANGUAGES[code].script)))(
+    "%s has no Chinese, Japanese, Korean or Ethiopic characters",
+    (code) => {
+      const stray = allText(code)
+        .filter(([, value]) => STRAY.test(value))
+        .map(([key]) => key);
+      expect(stray).toEqual([]);
+    },
+  );
+});
+
 // One digit system across the whole app.
 //
 // `@utils/format` pins machine data to `latn` and `formatCount` pins prose
@@ -423,44 +422,41 @@ describe("the pseudolocale bounds every real translation", () => {
 // left that could disagree with the number beside it: an undo-send picker
 // listing "۲ ثانیه" above a rendered "5 ثانیه".
 //
-// Both halves are checked, because a bare locale resolves to `beng` for Bengali,
-// `mymr` for Burmese and `arabext` for Persian.
+// Rendered counts are checked as well as catalog text, because a bare locale can
+// resolve to its own digits, as Bengali does.
 describe("numerals", () => {
-  const NON_LATIN_DIGIT =
-    /[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF\u0BE6-\u0BEF\u0E50-\u0E59\u1040-\u1049\u1369-\u1371\uFF10-\uFF19]/u;
+  // Any decimal digit but 0 to 9, whatever its script; Ethiopic numerals are
+  // not decimal digits to Unicode, so they are named.
+  const NON_LATIN_DIGIT = /[^\P{Nd}0-9]|[\u1369-\u1371]/u;
 
-  for (const code of CODES) {
-    it(`${code} writes numbers in the digits the app renders`, () => {
-      const stray: string[] = [];
-      for (const [key, value] of Object.entries(catalog(code).strings)) {
-        const found = NON_LATIN_DIGIT.exec(value);
-        if (found !== null) stray.push(`${key}: "${found[0]}"`);
-      }
-      expect(stray).toEqual([]);
-    });
-  }
+  it.each(CODES)("%s writes numbers in the digits the app renders", (code) => {
+    const stray: string[] = [];
+    for (const [key, value] of allText(code)) {
+      const found = NON_LATIN_DIGIT.exec(value);
+      if (found !== null) stray.push(`${key}: "${found[0]}"`);
+    }
+    expect(stray).toEqual([]);
+  });
 
   // Rendered rather than reasoned about, so an ICU upgrade that moves the
   // numbering system fails here.
   const PLURAL_KEYS = Object.keys(en.plurals) as (keyof typeof en.plurals)[];
 
-  for (const code of CODES) {
-    it(`${code} renders plural counts in the same digits`, () => {
-      const stray: string[] = [];
-      for (const key of PLURAL_KEYS) {
-        // Reaches every category the shipped languages use, Arabic's six and
-        // the Romance round million included.
-        for (const count of [0, 1, 2, 5, 11, 21, 101, 1000, 1_000_000]) {
-          const rendered = pluralTranslatorFor(code)(key, count);
-          const found = NON_LATIN_DIGIT.exec(rendered);
-          if (found !== null) {
-            stray.push(`${key} @ ${String(count)}: "${found[0]}"`);
-          }
+  it.each(CODES)("%s renders plural counts in the same digits", (code) => {
+    const stray: string[] = [];
+    for (const key of PLURAL_KEYS) {
+      // Reaches every category the shipped languages use, Arabic's six and
+      // the Romance round million included.
+      for (const count of [0, 1, 2, 5, 11, 21, 101, 1000, 1_000_000]) {
+        const rendered = pluralTranslatorFor(code)(key, count);
+        const found = NON_LATIN_DIGIT.exec(rendered);
+        if (found !== null) {
+          stray.push(`${key} @ ${String(count)}: "${found[0]}"`);
         }
       }
-      expect(stray).toEqual([]);
-    });
-  }
+    }
+    expect(stray).toEqual([]);
+  });
 });
 
 // Typographic consistency per locale, deliberately not a house style.
@@ -473,15 +469,9 @@ describe("numerals", () => {
 // What is always wrong is one catalog using both.
 describe("apostrophes", () => {
   it.each(CODES)("%s does not mix straight and typographic", (code) => {
-    const locale = catalog(code);
-    const all = [
-      ...Object.values(locale.strings),
-      ...Object.values(locale.plurals).flatMap((forms) =>
-        Object.values(forms).filter((v): v is string => v !== undefined),
-      ),
-    ].join(" ");
-    const straight = all.includes("'");
-    const typographic = all.includes("’");
-    expect([code, straight && typographic]).toEqual([code, false]);
+    const all = allText(code)
+      .map(([, value]) => value)
+      .join(" ");
+    expect(all.includes("'") && all.includes("’")).toBe(false);
   });
 });

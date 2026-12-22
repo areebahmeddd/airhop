@@ -158,14 +158,14 @@ private const val PATH_REFUSED_FAST_MS = 2_000L
 
 private const val MAINTENANCE_MS = 15_000L
 
-// A heartbeat every 8 s against FrameReader's read deadline: a dead link
-// closes in about thirty seconds. A socket that has not sent its hello within
-// HELLO_TIMEOUT_MS is not a link at all.
+// A heartbeat every 8 s against FrameReader's read deadline: a dead link closes
+// in about 30 s. A socket that has not sent its hello within HELLO_TIMEOUT_MS
+// is not a link at all.
 private const val HEARTBEAT_MS = 8_000L
 private const val HELLO_TIMEOUT_MS = 5_000L
 
-// A write blocked this long means the peer stopped reading. The same thirty
-// seconds the read side allows a frame.
+// A write blocked this long means the peer stopped reading. The same 30 s the
+// read side allows a frame.
 private const val WRITE_STALL_MS = FrameReader.FRAME_DEADLINE_MS
 
 // How long stopWiFi lets queued writes go out before releasing the paths.
@@ -883,9 +883,9 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
     }
 
     // Instant communication mode runs discovery and path setup at full duty for
-    // a session's first thirty seconds, which is where every start and restart
-    // spends its time. The setter throws where the device has it off, and only
-    // some chipsets accept 5 GHz for it.
+    // a session's first 30 s, which is where every start and restart spends its
+    // time. The setter throws where the device has it off, and only some
+    // chipsets accept 5 GHz for it.
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private fun instantModeOn(): Boolean {
         val on = runCatching { awareManager()?.isInstantCommunicationModeEnabled == true }
@@ -1634,7 +1634,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
     // ---- Helpers ----
 
     // Every caller is on the state thread or an IO thread with no handler
-    // above it, and getJSModule throws whenever no runtime is attached.
+    // above it, and with no runtime attached there is nobody to deliver to.
     private fun emitEvent(name: String, params: WritableNativeMap) {
         if (!reactContext.hasActiveReactInstance()) return
         try {

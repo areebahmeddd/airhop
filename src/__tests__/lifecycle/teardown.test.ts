@@ -1,7 +1,6 @@
-// The paths where something is being torn down, replaced, or raced. These are
-// where a lifecycle bug is most expensive, because the state being handled is
-// either about to stop existing (a wipe) or has to survive (a conversation, a
-// queued message).
+// The paths where something is being torn down, replaced, or raced, and the
+// state being handled is either about to stop existing (a wipe) or has to
+// survive (a conversation, a queued message).
 
 jest.mock("@bridge/NativeAirhopBLE", () => ({
   __esModule: true,
@@ -62,9 +61,9 @@ describe("teardown, replacement and races", () => {
 
   test("S21 going Away while a reconcile is mid-flight must not revive the radios", async () => {
     // The controller reads the device before touching a radio, and that read is
-    // async. Presence changes are synchronous, so "Away" can land in exactly
-    // that window, and without a re-check afterward the pass would go on to
-    // start the radios the user just asked to stop.
+    // async. Presence changes are synchronous, so "Away" can land in that
+    // window, and without a re-check afterward the pass would start the radios
+    // the user just asked to stop.
     const os = new DeviceOS({
       platform: "android",
       apiLevel: 34,
@@ -175,8 +174,7 @@ describe("teardown, replacement and races", () => {
 
   test("S25 app remounted repeatedly (config changes) does not stack radios", async () => {
     // Rotation, theme change, font-scale change: Android recreates the Activity
-    // and React remounts. The radios and the foreground service must ride
-    // through every remount.
+    // and React remounts.
     const os = new DeviceOS({ platform: "android", apiLevel: 34 });
     const v = new Verdict("S25", "five remounts over a live mesh", os);
     const native = androidDevice(os);
@@ -199,8 +197,7 @@ describe("teardown, replacement and races", () => {
   });
 
   test("S26 Invisible survives a Bluetooth outage without becoming discoverable", async () => {
-    // Invisible is a deliberate privacy choice. Coming back from any recovery
-    // path must not quietly re-advertise the user.
+    // No recovery path may quietly re-advertise the user.
     const os = new DeviceOS({ platform: "android", apiLevel: 34 });
     const v = new Verdict("S26", "Invisible through a BT power cycle", os);
     const native = androidDevice(os);
@@ -318,9 +315,9 @@ describe("teardown, replacement and races", () => {
   });
 
   test("S29 a pocketed phone stops scanning flat out", async () => {
-    // The unit tests in power-policy.test.ts prove the decision. This proves the
-    // wiring: that the decision actually reaches native, through the reconciler,
-    // on the events that should trigger it.
+    // The unit tests in power-policy.test.ts prove the decision. This proves it
+    // reaches native, through the reconciler, on the events that should trigger
+    // it.
     const os = new DeviceOS({ platform: "android", apiLevel: 34 });
     const v = new Verdict(
       "S29",
@@ -440,11 +437,10 @@ describe("teardown, replacement and races", () => {
 
   test("S31 Away then Online inside the goodbye grace keeps the radios up", async () => {
     // stop() holds the radios open for a moment so the LEAVE reaches the wire,
-    // then tears them down on a timer. That timer is a decision taken 150ms
-    // before it acts, and a user who taps Away and changes their mind lands
-    // squarely inside it. Firing it blindly would take down radios the user has
-    // just asked for, leaving the mesh dark with the UI saying Online: a state
-    // nothing else would correct, because no further event is coming.
+    // then tears them down on a timer 150 ms later. A user who taps Away and
+    // changes their mind lands inside that window. Firing the timer blindly
+    // would leave the mesh dark with the UI saying Online, and no further event
+    // is coming to correct it.
     const os = new DeviceOS({ platform: "android", apiLevel: 34 });
     const v = new Verdict(
       "S31",
@@ -464,7 +460,7 @@ describe("teardown, replacement and races", () => {
     await os.advance(50);
     applyPresence("online", "tester");
 
-    // Well past the grace: if the stale teardown fires, this is where it lands.
+    // Well past the grace, where a stale teardown would have fired.
     await os.advance(5000);
 
     v.check(
@@ -494,8 +490,8 @@ describe("teardown, replacement and races", () => {
       `mode=${native.powerMode}`,
     );
 
-    // The user turns Battery Saver on for a long day out. Nothing else moves:
-    // the battery is healthy and the app stays on screen.
+    // The user turns Battery Saver on for a long day out, with the battery
+    // healthy and the app on screen.
     native.setPowerSaveMode(true);
     await os.advance(1000);
     v.check(

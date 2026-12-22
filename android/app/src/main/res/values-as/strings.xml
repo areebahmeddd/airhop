@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">মেশ্ব নেটৱৰ্ক</string>
+  <string name="mesh_channel_description">বেকগ্ৰাউণ্ডত Airhop মেশ্ব সক্ৰিয় কৰি ৰাখে</string>
+  <string name="mesh_notification_title">Airhop মেশ্ব সক্ৰিয়</string>
+  <string name="mesh_notification_text">ওচৰৰ বাৰ্তা বিচাৰি আছে আৰু আগবঢ়াই দিছে</string>
+  <string name="mesh_notification_stop">মেশ্ব বন্ধ কৰক</string>
+  <string name="mesh_bluetooth_off">ব্লুটুথ অফ · স্কেন কৰা হোৱা নাই</string>
+  <string name="widget_label">পৰিসৰৰ ভিতৰত থকা লোক</string>
+  <string name="widget_description">পৰিসৰৰ ভিতৰত থকা লোক, আৰু কেতিয়া গণনা কৰা হৈছিল</string>
+  <string name="widget_nobody">পৰিসৰৰ ভিতৰত কোনো নাই</string>
+  <string name="widget_as_of">%1$s অনুসৰি</string>
+  <string name="widget_paused">মেশ্ব ৰখোৱা হৈছে</string>
+  <string name="widget_unset">Airhop খোলক</string>
+  <string name="widget_stale">ৰিফ্ৰেশ্ব কৰিবলৈ Airhop খোলক</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="one">পৰিসৰৰ ভিতৰত %1$s জন লোক</item>
+    <item quantity="other">পৰিসৰৰ ভিতৰত %1$s জন লোক</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="one">পৰিসৰৰ ভিতৰত থকা লোক</item>
+    <item quantity="other">পৰিসৰৰ ভিতৰত থকা লোক</item>
+  </plurals>
+</resources>

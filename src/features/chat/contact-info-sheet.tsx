@@ -1,11 +1,9 @@
-// Contact info sheet: the single source of truth for "who is this DM with".
+// Contact info sheet: who a DM is with, their reachability, verification and
+// encryption, plus rename, verify, pay and ring. Removing or blocking lives on
+// the DM list's More sheet.
 //
-// Shown from two places, deliberately one component so they never drift:
-// tapping the header inside a DM thread, and the "Contact info" action on
-// the DM list's More sheet. Shows identity, how long you have been
-// chatting, reachability, verification, and the encryption guarantee, plus
-// rename, verify, pay and ring. Removing or blocking lives on the DM list's
-// More sheet, not here.
+// Opened from the header inside a DM thread and from "Contact info" on the DM
+// list's More sheet.
 
 import { RingRefusalReason } from "@core/mesh/wire/ring-payload";
 import { useT, useTPlural } from "@i18n";
@@ -142,27 +140,22 @@ export default function ContactInfoSheet({
   // What they call themselves, which the sheet keeps showing after a rename so
   // the identity that was verified never disappears behind a label.
   const ownName = peerID ? resolvePeerOwnName(peerID) : "";
-  // The pencil is offered to any peer and says why when it cannot be used: a
-  // missing control cannot teach that renaming exists or what unlocks it.
+  // The pencil is offered to any peer and says why when it cannot be used,
+  // since a missing control cannot teach what unlocks renaming.
   //
-  // That includes a location-channel pseudonym, which cannot be renamed since
-  // a per-cell name changes when someone moves and a label pinned to it would
-  // outlive what it names. There the answer is a real path, swap cards and
-  // then rename, and the note below names the step.
+  // A location-channel pseudonym cannot be renamed: a per-cell name changes
+  // when someone moves, and a label pinned to it would outlive what it names.
+  // The note below names the way there: swap cards, then rename.
   const canRename = peerID !== null;
   // Renaming needs their keys, not their verification. See setLocalNickname
   // for why that is the whole gate.
   const renameable = hasKeys(contact);
   // The ring grant needs the same keys, and a person to grant it to.
   const ringGrantable = renameable && !isRelay;
-  // Held as "which peer is this about" rather than a bare boolean, and derived
-  // back below.
-  //
-  // This sheet is mounted once and reused for everyone, so plain flags would
-  // leak between people: the blocked note would show before anything was
-  // tapped, and a half-typed name for one person would still be in the field
-  // when the sheet reopened on another, one tap from the wrong contact.
-  // Comparing against the peer makes that impossible rather than unlikely.
+  // Held as the peer it is about, because this sheet is mounted once and reused
+  // for everyone. A plain flag would show the blocked note before anything was
+  // tapped, and leave one person's half-typed name in the field when the sheet
+  // reopened on another.
   const [editingFor, setEditingFor] = useState<string | null>(null);
   const [blockedFor, setBlockedFor] = useState<string | null>(null);
   const [draftName, setDraftName] = useState("");
@@ -171,8 +164,7 @@ export default function ContactInfoSheet({
 
   function commitRename(): void {
     if (peerID !== null) {
-      // An empty field clears the label and hands them their own name back,
-      // which is the only "undo" this needs.
+      // An empty field clears the label and restores their own name.
       useContactsStore.getState().setLocalNickname(peerID, draftName);
     }
     setEditingFor(null);
@@ -182,9 +174,9 @@ export default function ContactInfoSheet({
   //
   // Only for a location-channel pseudonym we still have a cell bound to, since
   // that cell is the encrypted channel the card travels over. A cell key works
-  // only in its own cell, so both sides lose the thread as soon as either moves.
-  // The card hands over the keys (see sendGeoDm for what the envelope already
-  // carried), which is what makes them reachable anywhere.
+  // only in its own cell, so both sides lose the thread as soon as either
+  // moves. The card hands over the keys that make them reachable anywhere (see
+  // sendGeoDm for what the envelope already carried).
   const geoDmPubkey = isAnonymous
     ? (peerID?.slice(NOSTR_ID_PREFIX.length) ?? null)
     : null;
@@ -192,19 +184,16 @@ export default function ContactInfoSheet({
     geoDmPubkey !== null ? s.geoDmCells[geoDmPubkey] : undefined,
   );
   // A relay has to be able to carry the card. Without one the send is a silent
-  // no-op that would still flip the button to "Shared", which is worse than the
-  // button not being there: it would claim we had told them who we are.
+  // no-op that would still flip the button to "Shared".
   //
-  // `nostrConnected` is the whole condition, not just a network check. It is
-  // reset when the mesh stops (Away) and when the internet toggle goes off, so
-  // one subscription covers every way this can be unavailable. The thread's own
-  // notice explains the state; this only decides whether to offer the action.
+  // `nostrConnected` is reset when the mesh stops (Away) and when the internet
+  // toggle goes off, so it covers every way this can be unavailable. The
+  // thread's own notice explains the state.
   const nostrConnected = useMeshStateStore((s) => s.nostrConnected);
   const canKeep =
     geoDmPubkey !== null && geoDmCell !== undefined && nostrConnected;
-  // Read from the store rather than held locally, so "already shared" survives
-  // closing the sheet and relaunching the app, and a durable identity is never
-  // given away twice because the button forgot.
+  // Read from the store, so "already shared" survives closing the sheet and
+  // relaunching the app, and a durable identity is never given away twice.
   const kept = useChatStore((s) =>
     geoDmPubkey !== null
       ? s.geoCardExchange[geoDmPubkey]?.sentMine === true
@@ -216,11 +205,9 @@ export default function ContactInfoSheet({
     getMeshService()?.shareContactCardOverGeoDm(geoDmPubkey);
   }
 
-  // The identifier under the name is the one string in this sheet nobody can
-  // retype, and for a Nostr contact it is the only handle they have at all.
-  // Selecting it by hand fights the sheet's pan-to-dismiss gesture, so copying
-  // is a tap. The check replaces the glyph in place: no dialog on top of a
-  // sheet for something this small.
+  // The identifier under the name cannot be retyped, and for a Nostr contact it
+  // is the only handle they have. Selecting it by hand fights the sheet's
+  // pan-to-dismiss gesture, so copying is a tap.
   const { copied, copy } = useCopy();
   const idValue =
     peerID === null
@@ -262,12 +249,11 @@ export default function ContactInfoSheet({
       if (every !== null) clearInterval(every);
     };
   }, [channel, ringTimerRunning]);
-  // Why there is no Ring button, or what became of the last ring, so an
-  // absent control is never a mystery. Shown for the same people the grant
-  // switch is shown for. A tap the mesh could not carry (the peer store's
-  // 60 s window outlives the registry's 45 s for a direct peer) reads as
-  // "nearby only" rather than a haptic and silence; keyed by peer, since this
-  // sheet is reused for everyone.
+  // Why there is no Ring button, or what became of the last ring. Shown for the
+  // same people the grant switch is shown for. A tap the mesh could not carry
+  // (the peer store's 60 s window outlives the registry's 45 s for a direct
+  // peer) reads as "nearby only"; keyed by peer, since this sheet is reused for
+  // everyone.
   const [ringFailedFor, setRingFailedFor] = useState<string | null>(null);
   const ringHint: string | null = !ringGrantable
     ? null
@@ -310,8 +296,6 @@ export default function ContactInfoSheet({
       useContactsStore.getState().setAllowRing(peerID, allow);
   }
 
-  // The info card's rows, top to bottom. Relationship leads, then the
-  // always-on encryption guarantee, then verification (the trust signal).
   const infoRows: {
     key: string;
     icon?: FeatherIconName;
@@ -375,8 +359,7 @@ export default function ContactInfoSheet({
                       date: formatLongDate(contact.verifiedAtMs),
                     })
                   : T("chat.contact.verified"),
-              // Which channel did the confirming. Equally strong either way; the
-              // line is so somebody can tell later how they checked.
+              // Which channel did the confirming. Equally strong either way.
               sub:
                 contact?.verification === "fingerprint"
                   ? T("chat.contact.verified_desc_compared")
@@ -400,9 +383,8 @@ export default function ContactInfoSheet({
       >
         {peerID && (
           <>
-            {/* Rename. Same corner slot the channel sheet uses for its
-                bookmark, so the sheets share one place for "the action about
-                this thing itself". */}
+            {/* Rename, in the corner slot the channel sheet uses for its
+                bookmark. */}
             {canRename && !editingName && (
               <Pressable
                 style={styles.cornerBtn}
@@ -465,28 +447,26 @@ export default function ContactInfoSheet({
               ) : (
                 <Text style={styles.name}>{name}</Text>
               )}
-              {/* Only when the two differ, so an unrenamed contact is not told
-                  their name twice. Blank is the clear action. */}
+              {/* Only when the two differ. Blank is the clear action. */}
               {!editingName && contact?.localNickname !== undefined && (
                 <UpperText style={styles.renameHint}>
                   {T("chat.contact.renamed_by_you")}
                 </UpperText>
               )}
-              {/* The reason, on the tap that asked for it. Verify sits a few
-                  rows below, so the explanation and the fix are on one screen. */}
+              {/* The reason, on the tap that asked for it. */}
               {renameBlocked && !renameable && (
                 <Text style={styles.renameBlockedNote}>
-                  {/* A pseudonym has no durable identity to label, so the
-                      answer is "swap cards first". A mesh peer we hold no keys
-                      for has a nearer fix. */}
+                  {/* A pseudonym has no durable identity to label, so cards are
+                      swapped first. A mesh peer we hold no keys for has a
+                      nearer fix. */}
                   {isAnonymous
                     ? T("chat.contact.rename_needs_contact")
                     : T("chat.contact.rename_needs_keys")}
                 </Text>
               )}
-              {/* A Nostr peer has no short mesh ID, its identifier IS a
-                      64-hex public key. Box and label it so it reads as a
-                      deliberate credential, not a stray string. */}
+              {/* A Nostr peer has no short mesh ID: its identifier is a 64-hex
+                  public key, boxed and labeled so it reads as a credential
+                  rather than a stray string. */}
               {isNostrId(peerID) ? (
                 <Pressable
                   style={styles.keyBox}
@@ -505,18 +485,15 @@ export default function ContactInfoSheet({
                       color={Colors.textMuted}
                     />
                   </View>
-                  {/* Why this key is not a lasting handle. Said here, under the
-                      key itself, because that is where somebody decides whether
-                      to treat it as a contact. */}
+                  {/* Why this key is not a lasting handle. */}
                   <Text style={styles.keyBoxNote}>
                     {T("chat.contact.cell_key_note")}
                   </Text>
                 </Pressable>
               ) : (
-                // Who they are, in the two forms that matter: the name they
-                // go by, and the ID that is actually bound to their keys. Both
-                // stay visible after a rename, so a label the user chose can
-                // never hide the identity they verified.
+                // The name they go by, and the ID that is bound to their keys.
+                // Both stay visible after a rename, so a chosen label can never
+                // hide the identity that was verified.
                 <View style={styles.identityBox}>
                   <View style={styles.identityRow}>
                     <Text style={styles.identityLabel}>
@@ -621,9 +598,9 @@ export default function ContactInfoSheet({
             </View>
 
             <View style={styles.actions}>
-              {/* Paying is the one thing you can do with any correspondent,
-                  mesh or Nostr, near or far: the rail is chosen for you. It
-                  sits below verification because trust comes before money. */}
+              {/* Verify, then Pay: trust comes before money. Pay works for any
+                  correspondent, mesh or Nostr, since the rail is chosen for
+                  you. */}
               {canVerify && (
                 <PrimaryButton
                   icon="shield"
@@ -632,10 +609,9 @@ export default function ContactInfoSheet({
                 />
               )}
               {/* The counterpart to Verify for someone met in a location
-                  channel, where Verify cannot apply: there is no lasting
-                  identity to check yet, and this is what creates one. Disabled
-                  rather than hidden once tapped, so the screen confirms the send
-                  instead of the button quietly vanishing. */}
+                  channel, who has no lasting identity to check until this
+                  creates one. Disabled rather than hidden once tapped, so the
+                  screen confirms the send. */}
               {canKeep && (
                 <PrimaryButton
                   icon={kept ? "check" : "user-plus"}

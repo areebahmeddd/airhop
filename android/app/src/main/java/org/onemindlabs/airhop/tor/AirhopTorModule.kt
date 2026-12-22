@@ -59,10 +59,10 @@ class AirhopTorModule(private val reactContext: ReactApplicationContext) :
 
     // awaitTorReady gets its own thread instead of sharing the scheduler.
     //
-    // It blocks for the caller's whole timeout, up to a minute, and the
+    // It blocks for the caller's whole timeout, minutes with a bridge, and the
     // scheduler has one thread: sharing it would starve the status poll, and
-    // TorStatusChanged would go quiet during the window the Mesh banner exists
-    // to narrate. Cached, not fixed, since waits are rare and overlap briefly.
+    // TorStatusChanged would go quiet just when the Mesh banner narrates the
+    // start. Cached, not fixed, since waits are rare and overlap briefly.
     private val waiters = Executors.newCachedThreadPool { r ->
         Thread(r, "airhop-tor-await").apply { isDaemon = true }
     }
@@ -130,13 +130,11 @@ class AirhopTorModule(private val reactContext: ReactApplicationContext) :
                 Log.e(TAG, "arti start failed (rc=$rc)")
                 AirhopIPtProxy.stop()
                 emitStatus()
-                // Rejected, not resolved, so the caller learns now.
-                //
-                // A start that fails outright will not succeed by waiting: the
-                // library is missing for this ABI, or the state directory is
-                // unwritable. Resolving would send JS into its 60-second
-                // readiness wait to learn what this line already knows, and the
-                // user would watch a spinner for a minute.
+                // Rejected, not resolved: a start that fails outright (the
+                // library is missing for this ABI, the state directory is
+                // unwritable) will not succeed by waiting, and resolving would
+                // send JS into its readiness wait to learn what this line
+                // already knows.
                 //
                 // Traffic stays held: a toggle unwinds through stopTor, and a
                 // start at launch stays failed closed, even when another app
@@ -272,8 +270,7 @@ class AirhopTorModule(private val reactContext: ReactApplicationContext) :
         return WritableNativeMap().apply {
             putBoolean("isReady", status.ready)
             // Running, not yet carrying traffic, and not stuck. Blocked is not
-            // "starting": the banner has to be able to say the network refused
-            // rather than spinning forever.
+            // "starting": the banner has to be able to say the network refused.
             putBoolean("isStarting", status.running && !status.ready && !status.blocked)
             // Matches iOS: the port is reported only once it is usable, so a
             // caller cannot read a port out of a status and dial into a circuit
@@ -315,8 +312,8 @@ class AirhopTorModule(private val reactContext: ReactApplicationContext) :
         pollTask = null
     }
 
-    // Only when it has actually moved: a poll every second that emits every
-    // second is a bridge crossing and a React render for an unchanged banner.
+    // Only when it has moved: every emit is a bridge crossing and a React
+    // render.
     private fun emitStatus() {
         if (listenerCount == 0) return
         val map = statusMap()

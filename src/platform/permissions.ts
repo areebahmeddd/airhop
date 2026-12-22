@@ -1,9 +1,7 @@
 // One way to ask for a runtime permission, so camera and photo access behave
 // the same everywhere in the app.
 //
-// The three states people actually hit are distinct and want distinct
-// treatment, and treating them as one boolean is where permission flows usually
-// go wrong:
+// Three states, each wanting its own treatment:
 //
 //   undetermined  the OS prompt has never been shown. Show it. Saying anything
 //                 of the app's own first is a second dialog nobody asked for.
@@ -35,9 +33,7 @@ interface Copy {
   purpose: string;
 }
 
-// Tell the user their only remaining option and take them there. Deep-linking
-// into Settings rather than describing where to tap is the difference between a
-// dead end and a two-tap fix.
+// Tell the user their only remaining option and take them there.
 export function showBlockedAlert({ label, purpose }: Copy): void {
   showAlert(
     t("permission.blocked_title", { label }),

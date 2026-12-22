@@ -17,6 +17,7 @@
 // Its own scheme rather than `airhop:`, so the system camera opens nothing.
 
 import { base64UrlToBytes, bytesToBase64Url } from "../encoding/base64";
+import { ipv4Octets } from "./local-subnet";
 
 export interface MoveInvite {
   publicKey: Uint8Array;
@@ -32,14 +33,6 @@ export const MOVE_TOKEN_BYTES = 16;
 // Wi-Fi, a hotspot and a tethered cable, with room to spare.
 export const MAX_MOVE_HOSTS = 4;
 const HEADER_BYTES = 1 + 2 + KEY_BYTES + MOVE_TOKEN_BYTES + 1;
-const IPV4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
-
-function ipv4Bytes(host: string): number[] | null {
-  const match = IPV4.exec(host);
-  if (match === null) return null;
-  const octets = match.slice(1).map(Number);
-  return octets.every((o) => o <= 255) ? octets : null;
-}
 
 export function isMoveInvite(text: string): boolean {
   return text.startsWith(SCHEME);
@@ -60,7 +53,7 @@ export function encodeMoveInvite(invite: MoveInvite): string {
     throw new Error("move-invite: port out of range");
   }
   const hosts = invite.hosts
-    .map(ipv4Bytes)
+    .map(ipv4Octets)
     .filter((h): h is number[] => h !== null)
     .slice(0, MAX_MOVE_HOSTS);
   if (hosts.length === 0) {

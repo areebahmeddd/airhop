@@ -1,15 +1,14 @@
-// The internet gateway and the mesh bridge, tested for real.
+// The internet gateway and the mesh bridge.
 //
-// Both need phones actually placed somewhere (harness/location-fabric.ts).
-// With `expo-location` mocked as `{}`, a named location channel resolves to no
+// Both need phones placed somewhere (harness/location-fabric.ts). With
+// `expo-location` mocked as `{}`, a named location channel resolves to no
 // geohash cell, so there is nothing to uplink and nowhere to meet, and a
 // scenario here would pass with nothing crossing.
 //
-// The distinction that matters throughout: a phone with no internet is NOT a
-// phone with the internet switched off. Turning it off in settings tears down
-// the Nostr transport entirely, and with it the geohash service that asks a
-// gateway for help. The real user is someone whose relays are simply
-// unreachable (no signal, a dead hotel wifi), which is `relay.setOffline`.
+// A phone with no internet is not a phone with the internet switched off. The
+// switch tears down the Nostr transport, and with it the geohash service that
+// asks a gateway for help. The user these features are for has unreachable
+// relays (no signal, a dead hotel Wi-Fi), which is `relay.setOffline`.
 
 jest.mock("expo-location", () =>
   (
@@ -145,8 +144,8 @@ const android = (id: string, seedByte: number): DeviceSpec => ({
   id,
   platform: "android",
   seedByte,
-  // Everyone in these scenarios WANTS the internet. Whether they have it is
-  // decided by the relay fabric, which is the honest split.
+  // Everyone here wants the internet. Whether they have it is decided by the
+  // relay fabric.
   internetEnabled: true,
 });
 
@@ -156,12 +155,9 @@ async function settleIn(s: Scenario, ms = 30_000): Promise<void> {
 }
 
 // Wait until every phone has a position fix and has resolved the named channel
-// to a real cell.
-//
-// This is setup, not a workaround. A location channel IS a geohash cell, and a
-// phone that has not got a fix yet has no cell to post to: its message stays a
-// plain mesh broadcast and never reaches the gateway or bridge path at all.
-// Racing that leaves a scenario asserting nothing.
+// to a real cell. A location channel is a geohash cell, and a phone with no fix
+// has no cell to post to: its message stays a plain mesh broadcast and never
+// reaches the gateway or bridge path.
 async function cellsResolved(
   s: Scenario,
   devices: SimDevice[],
@@ -199,7 +195,6 @@ test("N01 a phone with no signal reaches its city channel through a neighbor", a
   }
   s.track(...cast);
 
-  // The stranded phone has no signal. Not "internet off": no signal.
   relay.setOffline("stranded", true);
   for (const d of cast) d.launch();
 
@@ -450,18 +445,10 @@ test("N04 a gateway that loses its connection mid-conversation degrades quietly"
       .filter((e) => e.content.includes("in the elevator")).length === 0,
     "no gateway had a connection to carry it",
   );
-  // The republish after recovery is recorded rather than asserted.
-  //
-  // The two properties above are the ones that matter and they hold every run:
-  // a message gets out while a carrier has signal, and stops going out the
-  // moment none does: it is never published by a gateway that cannot reach a
-  // relay. What is timing-dependent is how quickly the world returns to normal
-  // afterward: the pool reconnects on its own backoff (checked below only
+  // The republish after recovery is recorded rather than asserted, because its
+  // timing varies: the pool reconnects on its own backoff (checked below
   // against a generous budget), the geohash subscription re-opens, and the
-  // local mesh copy depends on where the flood happened to be when the
-  // connection dropped. Asserting a deadline on the republish would make this
-  // scenario flaky depending on which test ran before it, which is exactly the
-  // kind of red that teaches nothing.
+  // local mesh copy depends on where the flood was when the connection dropped.
   relay.setOffline("gateway", false);
   const reconnected = await waitForCoarse(
     s.world,
@@ -622,10 +609,9 @@ function twoIslands(
     relay,
   );
   // The ordinary phones opt in too. The Connectivity toggle is per-user consent
-  // for YOUR public messages to leave the mesh: bridgeOutgoing checks the
-  // SENDER's own setting, so a phone with it off keeps its words on the radio
-  // no matter who around it is bridging. That is the right default and it is
-  // what N06 asserts.
+  // for your own public messages to leave the mesh: bridgeOutgoing checks the
+  // sender's setting, so a phone with it off keeps its words on the radio
+  // whoever around it is bridging.
   const localA = SimDevice.create(
     s.world,
     { ...android("localA", 22), bridgeEnabled: opts.bridge },
@@ -651,12 +637,11 @@ function twoIslands(
     ["bridgeA", "localA"],
     ["bridgeB", "localB"],
   ]);
-  // The ordinary phones have no signal. This is deliberate and it is what the
-  // feature is for: bridging is ORIGINATOR-driven, so a phone that can publish
-  // for itself simply does, and a relay never re-bridges somebody else's
-  // message (that is loop rule 3, and noteRadioMessage exists to enforce it).
-  // A phone with no signal is the one that has to deposit through a bridge, via
-  // the toBridge/fromBridge carriers, which is the path under test.
+  // The ordinary phones have no signal, so they have to deposit through a
+  // bridge, via the toBridge/fromBridge carriers, which is the path under test.
+  // Bridging is originator-driven: a phone that can publish for itself does,
+  // and a relay never re-bridges somebody else's message (noteRadioMessage
+  // enforces that).
   relay.setOffline("localA", true);
   relay.setOffline("localB", true);
   for (const d of devices) d.launch();
@@ -686,8 +671,8 @@ test("N05 two groups who cannot hear each other share one public room", async ()
   for (const d of devices) d.joinChannel(CELL_CHANNEL);
   const located = await cellsResolved(s, devices, CELL_CHANNEL);
   s.check("every phone has a position fix", located);
-  // A bridging phone only advertises the bridge capability once it is online
-  // WITH a known cell, so wait for its island to see it before speaking.
+  // A bridging phone advertises the bridge capability only once it is online
+  // with a known cell, so wait for its island to see it before speaking.
   const bridgeUp = await waitForCoarse(
     s.world,
     () => localA.seesBridge() && localB.seesBridge(),
@@ -733,7 +718,6 @@ test("N05 two groups who cannot hear each other share one public room", async ()
     )}`,
   );
 
-  // Both directions.
   localB.send(BRIDGE_CHANNEL, "yes, we are over here");
   const cameBack = await waitForCoarse(
     s.world,
@@ -832,12 +816,9 @@ test("N07 a message marked nearby-only is never bridged", async () => {
 
 // Seeds N08 runs under.
 //
-// One seed is one fixed interleaving, so a single green run proves determinism,
-// not robustness. Whether the crossing succeeds depends on the interleaving, so
-// it is asserted across several the scenario was never tuned for. 720 is the
-// seed it was written against; the rest are arbitrary.
-//
-// Each seed is its own test, so the hooks above give every run a clean world.
+// One seed is one fixed interleaving, and whether the crossing succeeds depends
+// on the interleaving, so it is asserted across several arbitrary ones. Each
+// seed is its own test, so the hooks above give every run a clean world.
 const COMBINED_ROLE_SEEDS = [720, 101, 202, 303, 404, 505, 606, 707, 808];
 
 test.each(COMBINED_ROLE_SEEDS)(
@@ -851,19 +832,17 @@ test.each(COMBINED_ROLE_SEEDS)(
     const radio = new RadioFabric(s.world);
     const relay = new RelayFabric(s.world);
 
-    // Island A: a phone that both bridges AND acts as a gateway, plus a phone
-    // with no signal at all. Island B: an ordinary bridged island.
-    // Deliberately ONE phone carrying both roles. That is the realistic case
-    // (whoever has signal in a group ends up being both the bridge and the
-    // gateway), and it is the combination worth proving, not just each half.
+    // Island A: one phone that both bridges and acts as a gateway, plus a phone
+    // with no signal. Whoever has signal in a group often ends up being both,
+    // so the combination is worth proving and not only each half. Island B: an
+    // ordinary bridged island.
     const hub = SimDevice.create(
       s.world,
       { ...android("hub", 11), bridgeEnabled: true, gatewayEnabled: true },
       relay,
     );
-    // Everyone opts in to bridging: bridgeOutgoing checks the SENDER's own
-    // setting, so the phone with no signal has to have it on for its words to
-    // leave the mesh at all.
+    // Everyone opts in to bridging, the phone with no signal included: its own
+    // setting decides whether its words leave the mesh.
     const stranded = SimDevice.create(
       s.world,
       { ...android("stranded", 22), bridgeEnabled: true },
@@ -906,8 +885,8 @@ test.each(COMBINED_ROLE_SEEDS)(
     );
     await settleIn(s, 20_000);
 
-    // The stranded phone talks in the public room. It has no signal, so its words
-    // reach the far island only if the hub both carries AND bridges.
+    // The stranded phone has no signal, so its words reach the far island only
+    // if the hub both carries and bridges.
     stranded.send(BRIDGE_CHANNEL, "from the phone with no signal");
     stranded.send(CELL_CHANNEL, "and in the city channel too");
     // Wait for the crossing rather than a fixed settle: it depends on a deposit
@@ -927,15 +906,24 @@ test.each(COMBINED_ROLE_SEEDS)(
         `cell events=${relay.eventsOfKind(KIND_GEOHASH_MESSAGE).length}`,
     );
 
-    // The other half, and the easier one to lose: carrying for someone must
-    // never cost you your own copy.
+    s.check(
+      "the city channel post reached the far bridge over the internet",
+      await waitForCoarse(
+        s.world,
+        () =>
+          bridgeB.texts(CELL_CHANNEL).includes("and in the city channel too"),
+        60_000,
+      ),
+      `bridgeB=[${bridgeB.texts(CELL_CHANNEL).join(" | ")}]`,
+    );
+
+    // Carrying for someone must never cost you your own copy.
     s.check(
       "the phone doing both jobs still has the message on its own timeline",
       hub.texts(BRIDGE_CHANNEL).includes("from the phone with no signal"),
       `hub timeline=[${hub.texts(BRIDGE_CHANNEL).join(" | ")}]`,
     );
 
-    // What must hold either way.
     s.check(
       "the stranded phone never opened a connection of its own",
       relay.connectionCount("stranded") === 0,
@@ -1112,7 +1100,7 @@ test("N09 both features under a hostile network and a moving crowd", async () =>
   await settleIn(s, 60_000);
 
   // No outcome is asserted: with toggles flipping and relays swallowing, which
-  // messages crossed is not knowable. Only properties are.
+  // messages crossed is not knowable.
   s.expectNone("nothing crashed", noCrashes(devices));
   s.expectNone("no message rendered twice", exactlyOnce(devices));
   s.expectNone(
@@ -1164,14 +1152,12 @@ test("N10 a bitchat phone relays gateway traffic it is not part of", async () =>
   const relay = new RelayFabric(s.world);
 
   // gateway <-> bitchat <-> stranded. The only path out for the stranded phone
-  // runs through a node that has no idea what a gateway is.
+  // runs through a bitchat node.
   //
-  // This is the property the whole gateway story rests on in a mixed room, and
-  // it is not something Airhop can verify against itself: `0x28` is a type
-  // bitchat DEFINES but does not have to act on, so the question is whether it
-  // relays the packet or drops it. A drop here would strand every mesh-only
-  // phone whose nearest gateway happens to be two hops away past a bitchat
-  // phone.
+  // `0x28` is a type bitchat defines but does not have to act on, so the
+  // question is whether it relays the packet or drops it. A drop would strand
+  // every mesh-only phone whose nearest gateway is 2 hops away past a bitchat
+  // phone, and Airhop cannot verify this against itself.
   const gateway = SimDevice.create(
     s.world,
     { ...android("gateway", 11), gatewayEnabled: true },
@@ -1251,11 +1237,9 @@ test("N10 a bitchat phone relays gateway traffic it is not part of", async () =>
     carriersRelayed > 0,
     `carriers relayed: ${carriersRelayed}`,
   );
-  // The compatibility claim in both directions: nothing Airhop sent looked
-  // like an unknown type to it beyond Airhop's own extensions (the cell
-  // message itself travels as one). A gateway carrier is 0x28, which bitchat
-  // defines, so a drop here would be a registry divergence rather than a
-  // policy choice.
+  // Nothing Airhop sent looked like an unknown type to it beyond Airhop's own
+  // extensions (the cell message itself travels as one). A gateway carrier is
+  // 0x28, which bitchat defines, so a drop here would be a registry divergence.
   s.check(
     "and dropped nothing as unknown but Airhop's own extensions",
     [...middle.seen.droppedUnknownTypes.keys()].every((t) =>
@@ -1299,8 +1283,7 @@ test("N11 a bitchat phone in a bridged room neither breaks nor is broken by it",
   relay.setOffline("local", true);
   for (const d of airhops) d.launch();
   guest.launch();
-  // No join: a bitchat node records every public message it verifies, which is
-  // exactly the behavior under test.
+  // No join: a bitchat node records every public message it verifies.
 
   const met = await waitForCoarse(
     s.world,
@@ -1310,8 +1293,8 @@ test("N11 a bitchat phone in a bridged room neither breaks nor is broken by it",
   s.check("the island formed", met, `peers=${local.peers().length}`);
   for (const d of airhops) d.joinChannel(BRIDGE_CHANNEL);
 
-  // A bitchat phone speaks into the shared room. It knows nothing about the
-  // bridge, so this is an ordinary signed public message.
+  // A bitchat phone speaks into the shared room with an ordinary signed public
+  // message.
   guest.sendPublicMessage(BRIDGE_CHANNEL, "hello from bitchat");
   const heard = await waitForCoarse(
     s.world,
@@ -1321,8 +1304,7 @@ test("N11 a bitchat phone in a bridged room neither breaks nor is broken by it",
   s.check("the Airhop bridge rendered the bitchat message", heard);
 
   // And the reverse: Airhop's own room traffic still reaches it while the
-  // bridge is running. A bridge that broke plain mesh delivery for a bitchat
-  // neighbor would be worse than no bridge.
+  // bridge is running.
   bridge.send(BRIDGE_CHANNEL, "hello from airhop");
   const echoed = await waitForCoarse(
     s.world,
@@ -1335,9 +1317,8 @@ test("N11 a bitchat phone in a bridged room neither breaks nor is broken by it",
     `bitchat saw ${guest.seen.publicMessages.length} public messages`,
   );
 
-  // The bridge's own rendezvous machinery is Airhop-only. Whatever it puts on
-  // the radio must cost the bitchat node nothing: either a type it defines and
-  // relays, or nothing at all. What it must never do is get counted as junk.
+  // Whatever the bridge puts on the radio has to be a type bitchat defines and
+  // relays, never one it counts as junk.
   s.check(
     "nothing the bridge emitted was junk to bitchat",
     guest.seen.droppedUnknownTypes.size === 0,
@@ -1361,10 +1342,9 @@ test("N13 an Airhop gateway carries a bitchat phone's message to the internet", 
   const radio = new RadioFabric(s.world);
   const relay = new RelayFabric(s.world);
 
-  // The mixed-room case that matters most for the gateway promise: the phone
-  // with no signal is running bitchat, and the only carrier in range is
-  // running Airhop. Nothing about this works unless the carrier wire format,
-  // the directed-packet convention and the structural gate all agree.
+  // The phone with no signal is running bitchat, and the only carrier in range
+  // is running Airhop. This works only if the carrier wire format, the
+  // directed-packet convention and the structural gate all agree.
   const gateway = SimDevice.create(
     s.world,
     { ...android("gateway", 11), gatewayEnabled: true },
@@ -1400,9 +1380,8 @@ test("N13 an Airhop gateway carries a bitchat phone's message to the internet", 
   );
   s.check("the gateway heard the bitchat phone's announce", known);
 
-  // A signed geohash note, exactly as a bitchat phone composes one: kind 20000
-  // with a `g` tag naming the cell it is destined for. The gateway's structural
-  // gate checks both before publishing anything on a stranger's behalf.
+  // The gateway's structural gate checks the kind and the `g` tag before
+  // publishing anything on a stranger's behalf.
   phone.depositWithGateway(
     gateway.peerID,
     cell,
@@ -1472,7 +1451,7 @@ test("N14 an Airhop gateway will not publish a deposit aimed at another cell", a
   const before = relay.publishCount;
   // The carrier says one cell; the signed event inside says another. Without
   // the `g`-tag check a gateway is an open proxy: anyone in radio range could
-  // have it publish to any cell in the world on their say-so.
+  // have it publish to any cell in the world.
   phone.depositWithGateway(
     gateway.peerID,
     cell,

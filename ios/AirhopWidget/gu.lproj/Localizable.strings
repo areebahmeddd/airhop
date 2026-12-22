@@ -1,0 +1,10 @@
+/* Written from android/app/src/main/res/values-gu/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"mesh_bluetooth_off" = "બ્લૂટૂથ બંધ · સ્કૅન બંધ";
+"widget_label" = "રેન્જમાં રહેલા લોકો";
+"widget_description" = "રેન્જમાં રહેલા લોકો, અને તેમની ગણતરી ક્યારે થઈ";
+"widget_nobody" = "રેન્જમાં કોઈ નથી";
+"widget_as_of" = "%1$@ મુજબ";
+"widget_paused" = "મેશ થોભાવેલ";
+"widget_unset" = "Airhop ખોલો";
+"widget_stale" = "રિફ્રેશ કરવા Airhop ખોલો";

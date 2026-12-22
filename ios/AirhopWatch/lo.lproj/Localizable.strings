@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-lo/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "ຍັງບໍ່ໄດ້ອ່ານ";
+"watch_open_phone" = "ເປີດ Airhop ໃນໂທລະສັບ";
+"watch_phone_away" = "ບໍ່ໄດ້ເຊື່ອມຕໍ່ໂທລະສັບ";
+"watch_panic" = "ລ້າງສຸກເສີນ";
+"watch_confirm_title" = "ລ້າງໂທລະສັບບໍ?";
+"watch_confirm_body" = "ທຳລາຍກະແຈ, ຂໍ້ຄວາມ ແລະ ecash ທັງໝົດໃນໂທລະສັບ ຍົກເລີກຄືນບໍ່ໄດ້";
+"watch_wipe_now" = "ລ້າງດຽວນີ້";
+"watch_cancel" = "ຍົກເລີກ";
+"watch_wiping" = "ກຳລັງລ້າງ";
+"watch_wiped" = "ລ້າງໂທລະສັບແລ້ວ";
+"watch_keys_kept" = "ທຳລາຍກະແຈບໍ່ໄດ້ ປົດລັອກໂທລະສັບ ແລ້ວເປີດ Airhop";
+"watch_unconfirmed" = "ຢືນຢັນບໍ່ໄດ້ ກວດເບິ່ງໂທລະສັບ";
+"watch_done" = "ແລ້ວໆ";
+"watch_widget_description" = "ຂໍ້ຄວາມທີ່ຍັງບໍ່ໄດ້ອ່ານໃນໂທລະສັບ";
+"watch_unread_count" = "ຍັງບໍ່ໄດ້ອ່ານ: %1$@";

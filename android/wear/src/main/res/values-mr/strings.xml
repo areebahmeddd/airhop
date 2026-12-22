@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">न वाचलेले</string>
+  <string name="watch_open_phone">फोनवर Airhop उघडा</string>
+  <string name="watch_phone_away">फोन कनेक्ट नाही</string>
+  <string name="watch_panic">आपत्कालीन मिटवणे</string>
+  <string name="watch_confirm_title">तुमचा फोन मिटवायचा?</string>
+  <string name="watch_confirm_body">तुमच्या फोनवरील सर्व की, संदेश आणि ecash नष्ट करते. हे पूर्ववत करता येत नाही.</string>
+  <string name="watch_wipe_now">आत्ताच मिटवा</string>
+  <string name="watch_cancel">रद्द करा</string>
+  <string name="watch_wiping">मिटवत आहे</string>
+  <string name="watch_wiped">फोन मिटवला</string>
+  <string name="watch_keys_kept">एन्क्रिप्शन की नष्ट करता आल्या नाहीत. फोन अनलॉक करा, मग Airhop उघडा.</string>
+  <string name="watch_unconfirmed">पुष्टी करता आली नाही. तुमचा फोन तपासा.</string>
+  <string name="watch_done">पूर्ण झाले</string>
+  <string name="watch_widget_description">तुमच्या फोनवरील न वाचलेले संदेश</string>
+  <string name="watch_unread_count">न वाचलेले: %1$s</string>
+</resources>

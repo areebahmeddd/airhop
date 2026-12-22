@@ -1,0 +1,10 @@
+/* Written from android/app/src/main/res/values-el/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"mesh_bluetooth_off" = "Bluetooth ανενεργό · χωρίς σάρωση";
+"widget_label" = "Άτομα εντός εμβέλειας";
+"widget_description" = "Άτομα εντός εμβέλειας και πότε μετρήθηκαν";
+"widget_nobody" = "κανείς εντός εμβέλειας";
+"widget_as_of" = "στις %1$@";
+"widget_paused" = "Το mesh σε παύση";
+"widget_unset" = "Ανοίξτε το Airhop";
+"widget_stale" = "Ανοίξτε το Airhop για ανανέωση";

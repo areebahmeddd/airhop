@@ -1,9 +1,7 @@
 // A location pin: one place, sent once, to one person.
 //
 // A message rather than a session: no timer, no repeating send, no background
-// location, nothing left running. Live sharing would need a GPS subscription
-// held open, an expiry enforced on both sides, and background location on both
-// platforms, for a case a fresh pin every few minutes already covers.
+// location, nothing left running.
 //
 // Fixed width, since every field is present on every pin and a TLV would cost
 // bytes to say so:
@@ -20,8 +18,8 @@
 // phone GPS, and an integer encodes identically where a float's last bits do
 // not. i32 covers the range with room to spare.
 //
-// The timestamp is the fix, not the send. A pin that spent four minutes in a
-// composer is four minutes old, and the receiver has to be able to say so.
+// The timestamp is the fix, not the send, so the receiver can say how old a pin
+// that waited in a composer is.
 
 export const LOCATION_PIN_VERSION = 1;
 export const LOCATION_PIN_BYTES = 19;

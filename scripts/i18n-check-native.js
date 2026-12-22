@@ -98,6 +98,47 @@ for (const code of lprojs) {
 }
 
 const pbx = fs.readFileSync(PBX, "utf8");
+const lprojPaths = new Map(
+  [
+    ...pbx.matchAll(
+      /(\w{24}) \/\* [^*]+ \*\/ = \{isa = PBXFileReference;[^}]* path = "?([^";]*\.lproj\/[^";]+)"?;/g,
+    ),
+  ].map((m) => [m[1], m[2]]),
+);
+
+// Xcode bundles a translation only from the file's variant group. One listed in
+// an ordinary group builds without a warning and never ships.
+function checkVariantGroups(label, name, expected) {
+  const groups = [
+    ...pbx.matchAll(
+      new RegExp(
+        `/\\* ${name.replace(".", "\\.")} \\*/ = \\{\\s*isa = PBXVariantGroup;\\s*children = \\(([^)]*)\\)`,
+        "g",
+      ),
+    ),
+  ].map((m) =>
+    [...m[1].matchAll(/\w{24}/g)].map((id) => lprojPaths.get(id[0]) ?? ""),
+  );
+  if (groups.length !== expected) {
+    errors.push(
+      `${label}: project.pbxproj has ${groups.length} ${name} variant group(s), expected ${expected}`,
+    );
+  }
+  for (const paths of groups) {
+    for (const code of codes) {
+      const file = `${code}.lproj/${name}`;
+      if (!paths.some((p) => p === file || p.endsWith(`/${file}`))) {
+        errors.push(`${label} ${code}: not in a ${name} variant group`);
+      }
+    }
+  }
+}
+
+checkVariantGroups("ios", "InfoPlist.strings", 1);
+// The widget's and the watch's.
+checkVariantGroups("ios widget or watch", "Localizable.strings", 2);
+checkVariantGroups("ios widget", "Localizable.stringsdict", 1);
+
 for (const code of lprojs) {
   const file = path.join(IOS, `${code}.lproj`, "InfoPlist.strings");
   if (!fs.existsSync(file)) {
@@ -120,9 +161,6 @@ for (const code of lprojs) {
       errors.push(`ios ${code}: unknown key ${key}`);
   }
 
-  if (!pbx.includes(`Airhop/${code}.lproj/InfoPlist.strings`)) {
-    errors.push(`ios ${code}: not referenced by project.pbxproj`);
-  }
   if (!new RegExp(`^\\t+"?${code}"?,$`, "m").test(pbx)) {
     errors.push(`ios ${code}: not in knownRegions`);
   }
@@ -138,9 +176,9 @@ for (const code of lprojs) {
 // every `pt-*` outside Brazil, which is what those countries write.
 const PARENT_QUALIFIER = { "pt-PT": "values-pt" };
 
-// Android still matches Indonesian, Hebrew and Yiddish resources by their
-// retired ISO codes, so `values-id` goes unread under an Indonesian locale.
-const LEGACY_LANGUAGE = { id: "in", he: "iw", yi: "ji" };
+// Android still matches Indonesian resources by the retired ISO code, so
+// `values-id` goes unread under an Indonesian locale.
+const LEGACY_LANGUAGE = { id: "in" };
 
 // Otherwise the legacy qualifier takes a two-letter language and a `-r` region;
 // a script, or a three-letter language, needs the `b+` form. A subtag's length
@@ -504,14 +542,6 @@ for (const code of codes) {
         `ios widget ${code}: ${name} differs from res/${dir}, run npm run i18n:native -- --write`,
       );
     }
-    // Up to the closing `;`, or Localizable.strings would match the
-    // .stringsdict reference too.
-    const ref = `${code}.lproj/${name}`;
-    if (!pbx.includes(`${ref};`) && !pbx.includes(`${ref}";`)) {
-      errors.push(
-        `ios widget ${code}: ${name} not referenced by project.pbxproj`,
-      );
-    }
   }
 }
 
@@ -614,15 +644,6 @@ for (const code of codes) {
   } else if (fs.readFileSync(target, "utf8") !== text) {
     errors.push(
       `ios watch ${code}: Localizable.strings differs from wear res/${dir}, run npm run i18n:native -- --write`,
-    );
-  }
-  // The phone widget's table and the watch's share this relative path.
-  const ref = `${code}.lproj/Localizable.strings`;
-  const refs =
-    pbx.split(`${ref};`).length - 1 + (pbx.split(`${ref}";`).length - 1);
-  if (refs < 2) {
-    errors.push(
-      `ios watch ${code}: Localizable.strings not referenced by project.pbxproj`,
     );
   }
 }

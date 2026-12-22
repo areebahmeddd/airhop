@@ -77,19 +77,15 @@ import { sweepMediaIfDue } from "./media-retention";
 // fragments and the transfer never completes on the far side.
 //
 // Two values, because the cost of a fragment is not the same on both paths: a
-// directed one is a single write, a broadcast one is a write per connected link,
-// so the same timer costs N times the airtime in a room of N peers. Addressed
-// packets get the shorter one. A 20 ms per-fragment write-time estimate sizes a
-// timeout, not a spacing; anything under 25 ms loses packets.
+// directed one is a single write, a broadcast one is a write per connected
+// link, so the same timer costs N times the airtime in a room of N peers.
+// Addressed packets get the shorter one; anything under 25 ms loses packets.
 const FRAGMENT_SPACING_DIRECTED_MS = 25;
 export const FRAGMENT_SPACING_MS = 30;
 
-// Spacing when nothing on the path touches the Bluetooth radio.
-//
-// The gap above is a Bluetooth requirement, not a protocol one: the stack drops
-// fragments handed over faster than it can write them. A socket has flow
-// control of its own and needs no help, so the only reason to keep a timer at
-// all is to yield between fragments and leave the UI responsive.
+// Spacing when nothing on the path touches the Bluetooth radio. A socket has
+// flow control of its own, so the timer only yields between fragments, which
+// keeps the UI responsive.
 //
 // Fragment SIZE does not change with it. The receiver reassembles by index, the
 // next hop may be Bluetooth, and bitchat refuses an over-size frame as it
@@ -99,17 +95,16 @@ const FAST_LINK_SPACING_MS = 0;
 
 // How long to wait after the radio REFUSES a fragment before offering it again.
 //
-// The spacing above assumes the link can always take the next write, and one-way
-// that is roughly true. It stops being true the moment the same link is also
-// carrying a transfer in the other direction, which is what two people sending a
-// photo at the same time does. The stack's write queue fills, it starts
-// refusing, and backing off is the only thing that lets it drain.
+// One way, a link can take writes at the spacing above. When it is also
+// carrying a transfer in the other direction (two people sending each other a
+// photo), the stack's write queue fills and it starts refusing, and only
+// backing off lets it drain.
 const REFUSED_BACKOFF_MS = 60;
 
 // How many consecutive refusals a single transfer tolerates before it is
-// declared failed. At the backoff above this is about fifteen seconds of a link
-// that will not take a single byte, which is a peer that has gone, not a busy
-// radio. Counted per transfer so one dead conversation cannot fail another.
+// declared failed. At the backoff above this is about 15 s of a link that will
+// not take a single byte, which is a peer that has gone, not a busy radio.
+// Counted per transfer so one dead conversation cannot fail another.
 const REFUSAL_LIMIT = 250;
 
 // The longest a paced Bluetooth send may plan to take, fragments times
@@ -143,20 +138,17 @@ export interface AttachmentMeta {
 }
 
 // Both resolve to whether the RADIO ACCEPTED the packet, not whether anyone
-// received it (there are no per-fragment acknowledgments on this wire). A
-// false is the transport saying "my write queue is full, do not hand me another
-// one yet", which is the difference between pacing and losing a file: a refused
-// fragment that is not offered again is a stream the far side can never
-// complete, and it has no way to ask for it.
+// received it (there are no per-fragment acknowledgments on this wire). False
+// means the write queue is full: the fragment has to be offered again, or the
+// far side can never complete the stream, and it has no way to ask for it.
 //
 // On Bluetooth, accepted means queued on the link, not sent: a disconnect can
 // still discard it. See BleQueuesFn.
 //
 // "Paced" is in the names because TypeScript will not defend that boolean.
-// message-router's BroadcastFn/UnicastFn are a fire-and-forget `=> void` pair,
-// and a `Promise<boolean>` is silently assignable to a `void` return: crossing
-// the two type-checks, and the only symptom is dropped fragments on a busy
-// radio.
+// message-router's BroadcastFn/UnicastFn return void, and a `Promise<boolean>`
+// is silently assignable to a `void` return: crossing the two type-checks, and
+// the only symptom is dropped fragments on a busy radio.
 //
 // A broadcast is handed the transfer's frame: the narrowest Bluetooth link its
 // fragments may go down, so a neighbor left out of the budget is left out of
@@ -180,8 +172,8 @@ export type SendOutcome = (delivered: boolean) => void;
 // not proven it can read one (no session, or no authenticated bit 8), and the
 // DM then does not go: it is never sent in the clear.
 //
-// Injected rather than reached for, so this service keeps knowing nothing about
-// sessions, capabilities or the registry.
+// Injected, so this service knows nothing about sessions, capabilities or the
+// registry.
 export type SealFileFn = (
   recipientPeerID: string,
   fileTlv: Uint8Array,
@@ -239,23 +231,17 @@ export type FrameBudgetFn = (
   floor: number,
 ) => number | undefined;
 
-// Answer a sealed photo or voice note with a DELIVERED carrying its stable ID,
-// which is what the sender's bubble is keyed by. Injected for the same reason
-// as SealFileFn.
+// Answer sealed media that has a stable ID with a DELIVERED carrying it, which
+// is what the sender's bubble is keyed by. Injected for the same reason as
+// SealFileFn.
 export type AckPrivateFileFn = (
   senderPeerID: string,
   messageID: string,
 ) => void;
 
-// Naming lives in wireFileName(), which owns the extension and the stable-ID
-// shape together. Nothing here may put localized UI copy on the wire: a display
-// word is not a file name, and one without an extension arrives as a file the
-// OS cannot open.
-
-// The one send failure worth repeating to the sender verbatim: it names a
-// limit they can do something about. Everything else that can go wrong in here
-// is a runtime fault, and the UI says so in its own words rather than putting a
-// stack-machine message in front of a person.
+// The one send failure worth repeating to the sender verbatim: it names a limit
+// they can do something about. Anything else is a runtime fault, which the UI
+// reports in its own words.
 export class AttachmentTooLargeError extends Error {
   constructor(message: string) {
     super(message);
@@ -436,8 +422,7 @@ export class FileTransferService {
           this.outQueue.splice(i, 1);
         }
       }
-      // The bubble is still showing "sending". Settle it, or it sits on a clock
-      // face forever for a transfer that is never coming back.
+      // Settle the bubble, or it shows "sending" forever.
       tx?.onOutcome?.(false);
     }
     useTransferStore.getState().cancel(transferId);
@@ -483,6 +468,8 @@ export class FileTransferService {
     // the file is on disk, so the name follows the MIME. Never the picker's raw
     // value, since an empty or unrecognized type is dropped on arrival.
     const mimeType = resolveMimeType(meta.mimeType, meta.name || undefined);
+    // Never localized UI copy: a display word without an extension arrives as a
+    // file the OS cannot open.
     const fileName = wireFileName(meta.type, meta.name, mimeType);
 
     const tlv = encodeFilePacket({
@@ -608,9 +595,8 @@ export class FileTransferService {
     weight?: number,
   ): void {
     this.outQueue.push({ pkt, isDM, recipientPeerID, transferId, weight });
-    // Paced from the first fragment, not just between them. Scheduling this one
-    // on the Bluetooth gap and the rest on the real one costs a transfer its
-    // whole head start on a link that never needed the gap.
+    // Paced from the first fragment, not just between them: scheduling this one
+    // on the Bluetooth gap would delay a transfer on a link that needs none.
     this.scheduleDrain(this.spacingFor(isDM, recipientPeerID));
   }
 
@@ -620,9 +606,9 @@ export class FileTransferService {
   // transfer is paced for the radio, since the queue that overflows is shared.
   // Only when nothing on the path is Bluetooth can the gap go.
   //
-  // Absent the caller's answer this stays on the Bluetooth timings. A transfer
-  // that is slower than it needed to be is a nuisance; one paced faster than
-  // the radio can take drops fragments and never completes.
+  // Absent the caller's answer this stays on the Bluetooth timings: slower than
+  // needed is a nuisance, while faster than the radio can take drops fragments
+  // and never completes.
   private spacingFor(isDM: boolean, recipientPeerID: string): number {
     if (this.usesBleRadio?.(recipientPeerID, isDM) === false) {
       return FAST_LINK_SPACING_MS;
@@ -640,13 +626,11 @@ export class FileTransferService {
 
   // Hand exactly one fragment to the radio and react to what it says.
   //
-  // The whole file depends on this being honest. Counting progress the instant a
-  // fragment is handed over lets a refused write march the sender to 100% and
-  // "sent" while the receiver waits forever on a stream missing its third
-  // fragment. A refusal keeps the fragment instead: it goes back to the front of
-  // the queue (order matters to nothing on the wire, but retrying out of order
-  // would leave gaps behind), the pacing eases off to let the stack drain, and
-  // nothing is counted as sent until it is.
+  // Progress counts only accepted fragments. Counted as they are handed over, a
+  // refused write would march the sender to 100% and "sent" while the receiver
+  // waits forever on an incomplete stream. A refused fragment goes back to the
+  // front of the queue, so no gap is left behind, and the pacing eases off to
+  // let the stack drain.
   private async drainOne(): Promise<void> {
     const next = this.outQueue.shift();
     if (next === undefined) return;
@@ -663,17 +647,15 @@ export class FileTransferService {
     }
 
     let accepted = false;
-    // Held across the await, and only the await.
+    // Held across the await, and only the await. `drainTimer` is cleared before
+    // this runs, so without a second flag an enqueue landing while the
+    // transport is still answering (a second transfer beginning during a first)
+    // starts a parallel drain: two loops shifting one queue, handing the radio
+    // fragments twice as fast as the spacing allows.
     //
-    // `drainTimer` is cleared before this runs, so without a second flag an
-    // enqueue landing while the transport is still answering starts a parallel
-    // drain: two loops shifting one queue, handing the radio fragments twice as
-    // fast as the spacing allows. That is the packet loss the spacing exists to
-    // prevent, and a second transfer beginning during a first is ordinary.
-    //
-    // Released before the tail re-schedules below, which is safe because
-    // everything after the await is synchronous and nothing can interleave with
-    // it. Releasing later would swallow that schedule and stall the queue.
+    // Released before the tail re-schedules below: releasing later would
+    // swallow that schedule and stall the queue. Everything after the await is
+    // synchronous, so nothing can interleave with it.
     this.draining = true;
     try {
       accepted = next.isDM
@@ -777,9 +759,8 @@ export class FileTransferService {
     if (tx === undefined) return;
     this.outbound.delete(transferId);
     useTransferStore.getState().finish(transferId);
-    // Every fragment has left the radio, as far as this side can tell. Only a
-    // sealed photo or voice note hears more, through its stable-ID DELIVERED;
-    // nothing else does.
+    // Every fragment has left the radio, as far as this side can tell. Only
+    // sealed media with a stable ID hears more, through its DELIVERED.
     tx.onOutcome?.(true);
   }
 
@@ -880,9 +861,8 @@ export class FileTransferService {
     const senderPeerID = bytesToHex(packet.senderID);
 
     // Resolved from the header alone, before the payload is touched, so a
-    // packet that fails to decode can still be told apart from one that was
-    // simply passing through on its way to somebody else. Relayed traffic must
-    // stay silent: it is not our failure and not our business.
+    // packet that fails to decode can still be told apart from one passing
+    // through on its way to somebody else, which must stay silent.
     const directedToMe =
       sealed || isForMe(packet, hexToBytes(this.identity.peerID));
 
@@ -1008,9 +988,7 @@ export class FileTransferService {
       } catch {
         // Never created.
       }
-      // Decoded and validated, then the disk refused it. Worth saying out loud:
-      // unlike the checks above, this one is the receiver's problem to fix
-      // (free space, permissions) rather than the sender's to resend around.
+      // Reported because the receiver can fix it (free space, permissions).
       this.noteRejected(senderPeerID, directedToMe, "storage");
       return;
     }

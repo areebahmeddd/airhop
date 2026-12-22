@@ -1,11 +1,9 @@
 // The words a message row shows, resolved at the moment it is displayed.
 //
-// Almost every message in the store is user content: somebody typed it, and it
-// is shown exactly as typed. A handful are not. Airhop writes rows of its own
-// into the same store, and those are the app's words, so they belong in the
-// language the reader has chosen now rather than the one active when the row
-// was saved. A store row outlives the moment it was written, so `t()` at write
-// time bakes a language into MMKV permanently.
+// Almost every message in the store is user content, shown exactly as typed.
+// Airhop also writes rows of its own into the same store, and those belong in
+// the language the reader has chosen now. A row outlives the moment it was
+// written, so `t()` at write time would bake a language into MMKV permanently.
 //
 // Rule for callers: anything putting a message on a screen, into a notification
 // or into a search haystack goes through here. Reading `.text` directly is
@@ -53,9 +51,8 @@ export function messageBody(message: ChatMessage): string {
   return parseReply(text)?.body ?? text;
 }
 
-// The same rule for the bell. An entry sits in the notification center until a
-// hundred newer ones push it out, so it has the same freezing problem and takes
-// the same treatment.
+// The same rule for the bell, whose entries stay until 100 newer ones push them
+// out.
 export function activityPreview(entry: ActivityEntry): string {
   if (entry.previewKey === undefined) return entry.preview;
   return translateStored(entry.previewKey, entry.previewVars);

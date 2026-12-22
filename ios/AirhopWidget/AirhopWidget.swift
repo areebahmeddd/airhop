@@ -170,9 +170,9 @@ private struct BundleCopy: MeshWidgetCopy {
     NSLocalizedString("mesh_bluetooth_off", comment: "")
   }
 
-  // Latin digits, as the app writes them, where Arabic, Persian, Bengali,
-  // Burmese and Nepali default to their own. Components keep the rest of the
-  // user's locale, the 12 or 24-hour choice included.
+  // Latin digits, as the app writes them, where some locales default to their
+  // own. Components keep the rest of the user's locale, the 12 or 24-hour
+  // choice included.
   private func time(_ date: Date) -> String {
     var components = Locale.Components(locale: .current)
     components.numberingSystem = Locale.NumberingSystem("latn")

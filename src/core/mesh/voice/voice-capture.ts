@@ -21,10 +21,8 @@
 // seq 0 is reserved for the START packet. DATA packets start at seq 1.
 // Codec 0x01 = AAC-LC 16 kHz mono.
 //
-// START is sent with the first captured frame, not when the button goes down.
-// A burst is only real once there is audio in it, and announcing one before the
-// microphone has produced anything is what turns a failed capture into a live
-// bubble on the far side that never plays. See sendStartIfNeeded.
+// START is sent with the first captured frame, not when the button goes down;
+// see sendStartIfNeeded.
 //
 // DATA packets batch multiple encoded frames (each prefixed with a u16 length)
 // into a single VOICE_FRAME packet up to PTT_MAX_BURST_BYTES (210 bytes) so
@@ -75,13 +73,10 @@ const MAX_FRAMES_PER_PACKET = 8;
 
 // How long one hold may keep sending.
 //
-// Past this the session stays open but stops encoding: the gesture belongs to
-// the user, so releasing still ends the burst normally with an END packet and
-// still produces the voice note. Nothing is torn down under their finger. What
-// stops is airtime, which matters because a burst is ~2 KiB/s of a link that
-// carries ~18 KiB/s in total, and because every listener cuts a burst off at
-// its own inbound ceiling anyway. Enforcing it here means one sender stops
-// sending, rather than every receiver independently deciding to stop listening.
+// Past this the session stays open but stops sending: releasing the button
+// still ends the burst normally, with an END packet and the voice note. A burst
+// is ~2 KiB/s of a link that carries ~18 KiB/s in total, and every listener
+// cuts it off at its own inbound ceiling anyway.
 export const MAX_BURST_MS = 120_000;
 
 // Ceiling on the finalized voice note kept for a burst. At ~130 bytes a frame
@@ -103,30 +98,27 @@ const MS_PER_FRAME = 64;
 // When the repeats of a CANCELED packet go out, in ms after the first.
 //
 // CANCELED is the one packet in this format whose loss the receiver cannot
-// recover from. A burst that simply stops is covered on both clients by a
-// three-second idle timeout that turns it into a finished voice note, which is
-// the right answer for a dropped END. There is no equivalent for a retraction:
-// a lost CANCELED means the far side keeps and plays exactly the audio the
-// talker asked it to throw away.
+// recover from. A lost END is covered on both clients by a 3 s idle timeout
+// that turns the burst into a finished voice note, but a lost CANCELED means
+// the far side keeps and plays the audio the talker asked it to throw away.
 //
 // It is also the packet most likely to be dropped, because it is written the
-// instant a burst has finished saturating the link. So it goes out three times
-// over a third of a second. Repeats are idempotent on every client (a CANCELED
-// for a burst already gone is ignored), and the whole retraction costs 33 bytes.
+// instant a burst has finished saturating the link. So it goes out 3 times over
+// a third of a second. Repeats are idempotent on every client (a CANCELED for a
+// burst already gone is ignored), and the whole retraction costs 33 bytes.
 const RETRACT_REPEAT_MS = [110, 330];
 
 // Shortest hold that counts as having said something.
 //
 // Below this the press was a tap on the mic rather than a hold, and both ends
 // should be left with nothing: the talker sees no bubble in their own thread,
-// so a listener must not be holding a third of a second of audio as a voice
-// note. That is why a short burst is RETRACTED and not ended.
+// so a listener must not keep the audio as a voice note. That is why a short
+// burst is RETRACTED and not ended.
 //
-// The threshold itself is ours, not bitchat's (theirs is 1 s). Airhop's
-// voice-note recorder uses this same floor, so a hold either becomes a message
-// or does not, whichever path carries it: the delivery strategy never decides
-// whether the message exists. 500 ms is short enough to be a tap. Nothing on
-// the wire depends on it: receivers enforce no minimum, on either client.
+// The threshold is ours, not bitchat's (theirs is 1 s). Airhop's voice-note
+// recorder uses this same floor, so whether a hold becomes a message does not
+// depend on which path carries it. Nothing on the wire depends on it: receivers
+// enforce no minimum, on either client.
 export const MIN_BURST_KEEP_MS = 500;
 
 // ---- Types ----
@@ -171,12 +163,11 @@ export class VoiceCaptureSession {
 
   // Whether the microphone is open for this burst.
   //
-  // One flag, because there is one thing that opens it and one thing that
-  // closes it: the user's finger. Nothing else may end a burst early (not a
-  // peer walking out of range, not a Noise session going away), because the
-  // hold is also a recording, and a recording that stops when the radio does is
-  // a message the talker loses half of without being told. The wire is
-  // best-effort on top of that; see emit().
+  // Only the user's finger opens and closes it. Nothing else may end a burst
+  // early (not a peer walking out of range, not a Noise session going away),
+  // because the hold is also a recording, and stopping it with the radio would
+  // lose half the message without telling the talker. The wire is best-effort
+  // on top of that; see emit().
   //
   // Starts false, so a release or a cancel that arrives before the mic was ever
   // opened is a no-op rather than an END or a CANCELED for a zeroed burst ID.
@@ -185,8 +176,8 @@ export class VoiceCaptureSession {
   // belongs to this burst. Never set by a cancel, whose tail must not go out.
   private flushing: Promise<void> | null = null;
   // Whether this burst has announced itself. Until the first frame is captured
-  // nobody has been told the burst exists, so there is nothing to end, nothing
-  // to retract, and no bubble anywhere to clean up. See sendStartIfNeeded.
+  // nobody has been told the burst exists, so there is nothing to end or
+  // retract. See sendStartIfNeeded.
   private startSent = false;
   private burstID = new Uint8Array(BURST_ID_SIZE);
   // One draw per burst, in startPtt. Per frame, at ~15 a second, an observer
@@ -281,15 +272,12 @@ export class VoiceCaptureSession {
       this.flushing = null;
     }
 
-    // A hold too short to be a message is retracted, not ended. See
-    // MIN_BURST_KEEP_MS: the tail is deliberately not flushed first, because
-    // the point is that nothing survives this press on either side.
+    // A hold too short to be a message is retracted, not ended
+    // (MIN_BURST_KEEP_MS), so the tail is not flushed first.
     //
-    // Measured in captured audio, not in how long the button was down. A frame
-    // exists only if the microphone produced it, so the frame count already
-    // covers the case a wall clock would (a long hold that captured nothing
-    // because the mic never opened), and covers it more honestly, without
-    // counting the time the mic took to open as speech.
+    // Measured in captured audio, not in how long the button was down, so a
+    // long hold whose mic never opened counts as empty and the time the mic
+    // took to open does not count as speech.
     if (this.recordedDurationMs < MIN_BURST_KEEP_MS) {
       this.discard();
       this.retract();
@@ -298,10 +286,8 @@ export class VoiceCaptureSession {
 
     this.flushPending();
 
-    // The length of the audio, not of the press. They differ by however long
-    // the microphone took to open, which is hundreds of milliseconds on a cold
-    // start and would otherwise be reported to the far side as speech: encoded
-    // frames x frame duration.
+    // The length of the audio, not of the press: on a cold start the microphone
+    // can take hundreds of milliseconds to open.
     this.emit(
       encodeBurstEnd(
         this.burstID,
@@ -336,20 +322,17 @@ export class VoiceCaptureSession {
 
   private addFrame(frameData: Uint8Array): void {
     // Past the burst ceiling, drop the frame. Deliberately silent: the button
-    // is still held, and the release path is what reports the burst as finished.
-    // Dropping here caps the live stream and the finalized note together, since
-    // both are fed from this one call.
+    // is still held, and the release path reports the burst as finished.
+    // Dropping here caps the live stream and the finalized note together.
     if (performance.now() - this.burstStartMs >= MAX_BURST_MS) return;
 
     const frameCost = 2 + frameData.length; // u16 length prefix + data
     // A single frame that cannot fit a packet on its own is dropped rather
     // than emitted oversize. The encoder's ~130-byte frames never reach this;
-    // it stops a misconfigured encoder from pushing every voice packet into
-    // the fragment scheduler, which is the one thing the 210-byte budget
-    // exists to prevent.
+    // it stops a misconfigured encoder from pushing every voice packet into the
+    // fragment scheduler.
     if (this.headerSize + frameCost > PTT_MAX_BURST_BYTES) return;
-    // This frame is going into the burst, so the burst now exists. Announce it
-    // before anything carrying audio can go out ahead of it.
+    // Before anything carrying audio can go out ahead of it.
     this.sendStartIfNeeded();
     if (
       this.pendingFrames.length > 0 &&
@@ -384,12 +367,10 @@ export class VoiceCaptureSession {
   // Announce the burst, once, on the first frame that will be sent.
   //
   // Deliberately not done when the button goes down. A microphone that fails to
-  // open (a stale audio session, a call holding the input, a permission
-  // revoked between the check and the press) would otherwise leave a START on
-  // the wire with no audio behind it, and both clients turn a bare START into a
-  // live bubble. The far side then shows LIVE for the three seconds its idle
-  // timeout takes to give up. Sending START with the audio means a burst that
-  // captured nothing is simply never mentioned.
+  // open (a stale audio session, a call holding the input, a permission revoked
+  // between the check and the press) would leave a START on the wire with no
+  // audio behind it, and both clients turn a bare START into a live bubble that
+  // shows LIVE until the 3 s idle timeout.
   private sendStartIfNeeded(): void {
     if (this.startSent) return;
     this.startSent = true;
@@ -403,10 +384,8 @@ export class VoiceCaptureSession {
   // signature: the copies are distinct packets rather than replays, which keeps
   // them clear of the freshness window and the flood deduplicator alike.
   private retract(): void {
-    // Nobody was ever told about this burst, so there is nothing to take back.
-    // Saying so anyway costs three signed packets on a link that carries about
-    // 18 KiB/s, and every receiver would drop them as control packets for a
-    // burst they never saw.
+    // Nobody was told about this burst, and receivers would drop three signed
+    // packets for one they never saw.
     if (!this.startSent) return;
     this.emit(encodeBurstCanceled(this.burstID, this.seq, this.groupID));
     for (const delay of RETRACT_REPEAT_MS) {
@@ -451,14 +430,12 @@ export class VoiceCaptureSession {
   //
   // Best-effort, always. A frame that cannot go out (nobody in range, a Noise
   // session that went away when the peer walked off) is dropped and the burst
-  // carries on: live audio has no queue worth waiting in, but the microphone is
-  // still open and the recording is still accumulating, so the words survive as
-  // the voice note the release sends. Stopping the capture here instead would
-  // cost the talker the second half of a sentence every time a link flaps,
-  // which on Bluetooth is often, and tell them nothing.
+  // carries on: live audio has no queue worth waiting in, and the recording is
+  // still accumulating, so the words survive as the voice note the release
+  // sends. Stopping the capture here would lose the rest of the sentence every
+  // time a link flaps, which on Bluetooth is often.
   private emit(burstPayload: Uint8Array): void {
-    // A DM burst is sealed to one peer and never broadcast. Same bytes, and
-    // the only difference is the envelope they travel in.
+    // A DM burst is sealed to one peer and never broadcast.
     if (this.config.onDmPayload !== undefined) {
       this.config.onDmPayload(burstPayload);
       return;
@@ -479,9 +456,8 @@ export class VoiceCaptureSession {
 }
 
 // ---- VoiceBurstPacket encode/decode ----
-// Each encoder takes an optional 16-byte
-// group ID; without one the bytes are the one-to-one and public form,
-// unchanged.
+// Each encoder takes an optional 16-byte group ID; without one the bytes are
+// the one-to-one and public form.
 
 function assertGroupID(groupID: Uint8Array): void {
   if (groupID.length !== GROUP_ID_LENGTH) {
@@ -576,15 +552,12 @@ export function encodeBurstCanceled(
 
 // Wrap raw AAC frames in ADTS headers to make a standalone, playable file.
 //
-// The frames on the wire are bare AAC: no container, no header, because the
-// codec byte already says what they are and every byte saved is Bluetooth time.
-// A file needs to be self-describing, and ADTS is the cheapest way to do that:
-// seven bytes in front of each frame carrying the profile, sample rate, and
-// channel count. Every player on both platforms reads it, and audio/aac is on
-// bitchat's MIME allow-list, so the result travels as an ordinary voice note.
-//
-// This is what lets a live burst also become something durable: the people in
-// range heard it as it was spoken, and everyone else gets the recording.
+// The frames on the wire are bare AAC: no container and no header, because the
+// codec byte already says what they are. A file needs to be self-describing,
+// and ADTS is the cheapest way: seven bytes in front of each frame carrying the
+// profile, sample rate and channel count. Every player on both platforms reads
+// it, and audio/aac is on bitchat's MIME allow-list, so the result travels as
+// an ordinary voice note.
 const ADTS_HEADER_BYTES = 7;
 // Sampling frequency index 8 = 16 kHz, in the MPEG-4 table.
 const ADTS_FREQ_INDEX_16K = 8;
@@ -647,9 +620,9 @@ export type BurstPacket =
     })
   | (BurstHeader & { kind: "canceled" });
 
-// Strict: every control packet has an exact length, a trailing
-// or missing byte refuses the packet, and so does any kind bit outside the four
-// the format defines.
+// Strict: every control packet has an exact length, a trailing or missing byte
+// refuses the packet, and so does any kind bit outside the four the format
+// defines.
 export function decodeBurstPacket(payload: Uint8Array): BurstPacket | null {
   if (payload.length < BURST_HEADER_SIZE) return null;
   const burstID = payload.slice(0, BURST_ID_SIZE);
@@ -677,10 +650,9 @@ export function decodeBurstPacket(payload: Uint8Array): BurstPacket | null {
       return { ...header, kind: "start", codec };
     }
     case BurstFlags.DATA: {
-      // Strict: an empty or oversized frame, a
-      // byte left over that cannot hold a length, or a frame past the
-      // per-packet cap refuses the whole packet rather than playing whatever
-      // parsed.
+      // An empty or oversized frame, a byte left over that cannot hold a
+      // length, or a frame past the per-packet cap refuses the whole packet
+      // rather than playing whatever parsed.
       const frames: Uint8Array[] = [];
       let off = 0;
       while (off < rest.length) {

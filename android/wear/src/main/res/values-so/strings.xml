@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Aan la akhrin</string>
+  <string name="watch_open_phone">Fur Airhop taleefankaaga</string>
+  <string name="watch_phone_away">Taleefanku kuma xirna</string>
+  <string name="watch_panic">Masaxid degdeg ah</string>
+  <string name="watch_confirm_title">Taleefankaaga ma masaxdaa?</string>
+  <string name="watch_confirm_body">Waxay burburisaa dhammaan furayaasha, fariimaha iyo ecash-ka taleefankaaga. Tan lagama noqon karo.</string>
+  <string name="watch_wipe_now">Hadda masax</string>
+  <string name="watch_cancel">Jooji</string>
+  <string name="watch_wiping">Waa la masaxayaa</string>
+  <string name="watch_wiped">Taleefanka waa la masaxay</string>
+  <string name="watch_keys_kept">Furayaasha lama burburin karin. Qufulka ka fur taleefankaaga, kadibna fur Airhop.</string>
+  <string name="watch_unconfirmed">Lama ansixin karin. Eeg taleefankaaga.</string>
+  <string name="watch_done">Dhammee</string>
+  <string name="watch_widget_description">Fariimaha aan la akhrin ee taleefankaaga</string>
+  <string name="watch_unread_count">Aan la akhrin: %1$s</string>
+</resources>

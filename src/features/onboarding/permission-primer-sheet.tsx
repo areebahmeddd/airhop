@@ -77,9 +77,8 @@ export default function PermissionPrimerSheet({
   const rows = useMemo(() => reasons(T), [T]);
 
   return (
-    // Dismissing by drag or backdrop counts as acknowledged. The sheet is an
-    // explanation, not a question, so there is no wrong way to close it and
-    // nothing should be waiting on a specific gesture.
+    // Dismissing by drag or backdrop counts as acknowledged: the sheet is an
+    // explanation, not a question.
     <BottomSheet
       visible={visible}
       onClose={onAcknowledge}

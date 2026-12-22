@@ -81,7 +81,7 @@ const EXPIRY_OPTIONS: {
     labelKey: "chat.notices.7_days",
     lifetimeMs: BoardWireConstants.MAX_LIFETIME_MS,
   },
-  // The infinity glyph is a symbol, not a word, and reads the same everywhere.
+  // The infinity glyph is a symbol, so it has no catalog key.
   { labelKey: null, lifetimeMs: null },
 ];
 
@@ -174,7 +174,6 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
 
   // Scope tab. Derived, not stored: default to the location cell when one is
   // resolved, else the mesh board, and let an explicit tab tap override that.
-  // (Avoids a setState-in-effect just to seed the default.)
   const [scopeOverride, setScopeOverride] = useState<"here" | "mesh" | null>(
     null,
   );
@@ -209,7 +208,6 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
   const blockedAliases = useBlockedStore((s) => s.blockedAliases);
 
   const scopeGeohash = scope === "here" && geohash !== null ? geohash : "";
-  // Derived directly; the React Compiler memoizes it from the reads below.
   const livePosts = posts.filter(
     (p) => p.geohash === scopeGeohash && p.expiresAt > now,
   );
@@ -375,7 +373,6 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
             </Pressable>
           )}
 
-          {/* Expiry: the same segmented control as the scope tabs. */}
           <View style={styles.expiryChips} accessibilityRole="radiogroup">
             {expiryOptions.map((opt) => (
               <Pressable
@@ -411,10 +408,9 @@ export function NoticesSheet({ visible, onClose, channel }: Props) {
             ))}
           </View>
         </View>
-        {/* ∞ is the one step with no way back: every other note stops existing
-            on its own, this one is a standalone Nostr note that relays keep and
-            that stays tied to this cell. Say so at the moment it is picked,
-            rather than after the fact. */}
+        {/* ∞ cannot be undone: every other note expires on its own, but this
+            one is a standalone Nostr note that relays keep and that stays tied
+            to this cell. Say so when it is picked. */}
         {effectiveLifetimeMs === null && (
           <View style={styles.permanentNote}>
             <Feather

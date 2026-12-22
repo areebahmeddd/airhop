@@ -21,8 +21,6 @@
 
 import { create } from "zustand";
 
-// Grouped identity, then body, then place, then time, so the two timestamps sit
-// together and every literal that builds one reads in the same order.
 export interface LocationNote {
   id: string; // Nostr event id
   pubkey: string; // per-cell author pubkey (unlinkable)

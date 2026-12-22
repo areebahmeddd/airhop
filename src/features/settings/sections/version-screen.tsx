@@ -196,9 +196,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       alignItems: "center",
       gap: Spacing.xs,
     },
-    // The number is machine data, "Version {version}" is a sentence around it,
-    // and the sentence is what the face renders. Same call as `settingValue`: a
-    // value through a catalog key is prose.
+    // A value through a catalog key is prose, as `settingValue` is.
     version: {
       fontSize: FontSize.sm,
       color: Colors.textMuted,

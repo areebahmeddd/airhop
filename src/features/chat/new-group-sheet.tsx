@@ -121,9 +121,8 @@ export function NewGroupSheet({ visible, onClose, onBack, onCreated }: Props) {
       scrollable
     >
       <Text style={styles.title}>{T("chat.group.create_title")}</Text>
-      {/* Same scannable card as the create-channel sheet, so the two sides
-          of the chooser stay comparable: what it protects, who can get in,
-          how far it reaches. */}
+      {/* Same card as the create-channel sheet, so the two choices compare
+          directly: what it protects, who can get in, how far it reaches. */}
       <View style={styles.privacyNote}>
         <View style={styles.privacyNoteRow}>
           <Feather

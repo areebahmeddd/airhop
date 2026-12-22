@@ -1,0 +1,10 @@
+/* Written from android/app/src/main/res/values-b+ckb/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"mesh_bluetooth_off" = "بلووتووس ناچالاکە · سکان ناکات";
+"widget_label" = "هاوتاکان لە مەودادا";
+"widget_description" = "هاوتاکان لە مەودادا، و کەی ژمێردران";
+"widget_nobody" = "کەس لە مەودادا نییە";
+"widget_as_of" = "لە %1$@ ژمێردرا";
+"widget_paused" = "مەش ڕاگیراوە";
+"widget_unset" = "کردنەوەی Airhop";
+"widget_stale" = "بۆ نوێکردنەوە، Airhop بکەنەوە";

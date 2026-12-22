@@ -107,9 +107,9 @@ export function resolveDisplayName(peerID: string): string {
 
 // The name the peer goes by, ignoring any local label the user has put on them.
 //
-// The same chain as above minus step 1, and it exists for one screen: the
-// contact sheet shows this beside the name it displays, so renaming somebody
-// never hides who they say they are. Everywhere else wants resolveDisplayName.
+// The same chain as above minus step 1, for the contact sheet, which shows it
+// beside the name it displays so renaming somebody never hides who they say
+// they are. Everywhere else wants resolveDisplayName.
 export function resolvePeerOwnName(peerID: string): string {
   if (isNostrId(peerID)) return nostrPseudonym(peerID);
 

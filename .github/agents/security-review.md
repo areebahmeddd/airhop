@@ -18,7 +18,7 @@ You are the Security Review agent for Airhop. You audit a change for security vu
 
 Airhop's security guarantees (from `docs/design/VISION.md`):
 
-1. All messages are end-to-end encrypted (Noise XX for live sessions, with a Double Ratchet inside between Airhop peers; Noise X to a one-time prekey for courier mail)
+1. Every private message is end-to-end encrypted (Noise XX for live sessions, with a Double Ratchet inside between Airhop peers; Noise X for courier mail, to a one-time prekey when one is held)
 2. Every packet is Ed25519-signed and verified, apart from the kinds bitchat also leaves unsigned
 3. Private keys are stored only in the keychain (iOS Keychain / Android Keystore) and never leave the phone, with one exception: a device transfer (section 9) moves the identity to the owner's new phone, and the old phone erases itself
 4. Message content at rest stays under OS file encryption and is never backed up or copied off the phone (ARCHITECTURE.md, "Data at rest")
@@ -54,7 +54,13 @@ Check for:
 
 ### 3. Packet Signing & Verification
 
-**Rule:** Every outgoing packet is signed, except the types bitchat leaves unsigned (Noise handshakes, Noise transport, fragments, ping, pong and carrier broadcasts). Noise transport (`NOISE_ENCRYPTED`) carries every DM, receipt and Double Ratchet message (Noise payload `0x55`) unsigned, as bitchat sends it: the session's AEAD authenticates it to the recipient alone, so a DM over the mesh is deniable (courier mail and internet DMs are not: a courier deposit and a gift wrap's seal are signed; the `0x57` DM prekey batch inside is signed and names its recipient, so it shows two phones exchanged keys, never what they said). A signature arriving on one (bitchat signs a DM it source-routes) is ignored. A group message from bitchat arrives unsigned and authenticates inside its ciphertext, so its handler keys on the inner signing key, never the outer sender ID. Every signed incoming packet is verified before display or action, and one that fails is dropped silently. Encoding never signs and decoding never verifies: whoever builds a packet calls `signPacket`, and whoever acts on one calls `verifyPacket`. Relaying is separate: a relay forwards bytes it may not be able to check, except the types `mayRelay` verifies before the relay decision (listed below).
+**Rule:** Every outgoing packet is signed, except the types bitchat leaves unsigned (Noise handshakes, Noise transport, fragments, ping, pong and carrier broadcasts).
+
+Noise transport (`NOISE_ENCRYPTED`) carries every DM, receipt and Double Ratchet message (Noise payload `0x55`) unsigned: the session's AEAD authenticates it to the recipient alone, so a DM over the mesh is deniable. Courier mail and internet DMs are not, since a courier deposit and a gift wrap's seal are signed. The `0x57` DM prekey batch is signed too and names its recipient, so it shows two phones exchanged keys, never what they said. A signature arriving on a `NOISE_ENCRYPTED` packet is ignored (a source-routed DM can carry one).
+
+A group message from bitchat arrives unsigned and authenticates inside its ciphertext, so its handler keys on the inner signing key, never the outer sender ID.
+
+Every signed incoming packet is verified before display or action, and one that fails is dropped silently. Encoding never signs and decoding never verifies: whoever builds a packet calls `signPacket`, and whoever acts on one calls `verifyPacket`. Relaying is separate: a relay forwards bytes it may not be able to check, except the types `mayRelay` verifies before the relay decision (listed below).
 
 Check for:
 
@@ -85,8 +91,8 @@ Check for:
 
 Check for:
 
-- Nonce counter reset between sessions: **FAIL** (must start at 0 and increment per-message)
-- Static key reuse across sessions (static keys are long-term; ephemeral keys are per-handshake): **FAIL** if ephemeral keys are cached
+- Nonce counter reset or reused within a session: **FAIL** (it starts at 0 with each session's fresh keys and increments per message)
+- Ephemeral key cached or reused across handshakes: **FAIL** (only the static key is long-term)
 - MixHash/MixKey called out of order versus the Noise XX pattern: **FAIL**
 - Prologue data not included in hash if used: **FAIL**
 - A courier seal or open without bitchat's prologue for its version (`sealPrologue`): **FAIL**
@@ -152,7 +158,7 @@ The one sanctioned path for identity keys to leave the phone. Check for:
 | ----------------------------------- | ------------------------------------------------------------------------------------ |
 | M1: Improper Credential Usage       | Private keys in the keychain registry only?                                          |
 | M2: Inadequate Supply Chain         | Crypto from the audited `@noble` libraries only? Native binaries match the lock?     |
-| M3: Insecure Authentication         | No authentication = no auth bypass. Verify no session tokens stored insecurely.      |
+| M3: Insecure Authentication         | No accounts, so no login to bypass. Any session token stored insecurely?             |
 | M4: Insufficient Input Validation   | BLE input validated at boundary (section 4 above)?                                   |
 | M5: Insecure Communication          | With Tor on, all clearnet through it? DMs over BLE via Noise XX?                     |
 | M6: Inadequate Privacy Controls     | Location accessed? If yes, user consent checked?                                     |

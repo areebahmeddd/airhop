@@ -20,9 +20,8 @@
 // further restricted to coarse precisions (geohash-presence.ts).
 //
 // Degradation: with location denied, the NAMED channels resolve to no cell and
-// keep working over BLE. Location is an enhancement, never a requirement.
-// Teleported channels (geohash:<gh>) carry a fixed geohash, so they stay live
-// over the internet even with no location fix.
+// keep working over BLE. Teleported channels (geohash:<gh>) carry a fixed
+// geohash, so they stay live over the internet even with no location fix.
 
 import { BoardWireConstants } from "@core/mesh/wire/board-packet";
 import { isFavoriteControl } from "@core/mesh/wire/favorite-control";
@@ -103,11 +102,11 @@ import { MAX_READ_ACKS_PER_CHAT, ReadAckQueue } from "./read-ack-queue";
 // messages, presence and geo DMs.
 //
 // Relaying is deliberately out of scope. The gateway hands every inbound event
-// to the mesh before this runs, matching `routePacket`, which keeps relaying for
-// a blocked sender. A block says what you read, not who the mesh serves.
+// to the mesh before this runs, matching `routePacket`, which keeps relaying
+// for a blocked sender.
 //
-// Not a shield either: cells key on a fresh identity, so someone determined
-// reappears under a new pubkey. This stops the ordinary case.
+// Cells key on a fresh identity, so someone determined can still reappear under
+// a new pubkey.
 function isBlockedPubkey(pubkey: string): boolean {
   return useBlockedStore.getState().isBlocked(nostrId(pubkey));
 }
@@ -154,10 +153,11 @@ export function geohashLevelName(gh: string): string {
 // Max age of a per-cell DM.
 const GEO_DM_LOOKBACK_SECONDS = 24 * 60 * 60;
 
-// How long a sender stays listed as present in a channel after their last post.
-// Paired with the 40-80s presence heartbeat (nextHeartbeatDelayMs in
-// core/nostr/geohash-presence.ts), so five minutes is about four missed rounds
-// of slack. Shortening one without the other makes the list flicker.
+// How long someone stays listed as present in a channel after they were last
+// heard, by a message or a presence heartbeat. Paired with the 40-80 s
+// heartbeat (nextHeartbeatDelayMs in core/nostr/geohash-presence.ts), so 5
+// minutes is about 4 missed rounds of slack. Shortening one without the other
+// makes the list flicker.
 const PARTICIPANT_TTL_MS = 5 * 60 * 1000;
 // The participant cap per cell. A key costs nothing to mint, so the window
 // alone does not bound a flood of fresh ones.
@@ -167,9 +167,9 @@ const MAX_PARTICIPANTS_PER_CHANNEL = 1337;
 //
 // A Nostr event arrives behind nothing but the relay's own size limit, and
 // addMessage persists, so an oversized one sits on every device in the cell
-// across restarts. Three bytes per UTF-16 unit is the composer's own 2000 at its
-// widest, so no compliant client is cut, and cutting beats dropping: one over
-// the limit is likelier buggy than hostile.
+// across restarts. Three bytes per UTF-16 unit is the composer's own 2000 at
+// its widest, so no compliant client is cut. Cut rather than dropped, since one
+// over the limit is likelier buggy than hostile.
 const MAX_INBOUND_MESSAGE_BYTES = 2000 * 3;
 
 // Cap on the flood-limit pause for a join's history replay, if EOSE never
@@ -195,19 +195,8 @@ const MAX_NOTE_EXPIRY_MS = 10 * 365 * 86_400_000;
 // urgency is trusted only from a signed board post.
 const TAG_TOPIC = "t";
 
-// How far back the location-note feed looks.
-//
-// Without a `since`, five joined cells each pull their relays' 200 most recent
-// `#g` notes however old they are. A note that predates this window is either
-// NIP-40 expired or older than the 7-day life of the board post it mirrors, so
-// it has nothing to show; asking for it only buys a bigger cold-start burst to
-// verify and throw away.
-const GEO_NOTE_LOOKBACK_SECONDS = 7 * 24 * 60 * 60;
-
 // Deletions are asked for by author, and this caps how many authors one filter
-// may name. Ordered by when we last heard from them, so the cap drops the
-// authors whose notes are oldest, which are the ones nearest to aging out of
-// the window above anyway.
+// may name. The authors of the newest notes come first.
 const MAX_DELETION_AUTHORS = 128;
 
 // Debounce on rebuilding a cell's deletion subscription. A backfill hands us a
@@ -216,8 +205,8 @@ const MAX_DELETION_AUTHORS = 128;
 const DELETION_RESUBSCRIBE_DEBOUNCE_MS = 2_000;
 
 // Hooks the mesh layer supplies so geohash chat can cross the mesh/internet
-// boundary through a gateway peer. Both are optional; without them the service
-// is a plain internet-only geohash client.
+// boundary through a gateway peer. Without them the service is a plain
+// internet-only geohash client.
 export interface GatewayHooks {
   // Relays were unreachable for our own post: ferry the signed event to a nearby
   // internet gateway peer over the mesh (uplink carrier), if one is reachable.
@@ -263,9 +252,8 @@ export class GeohashChannelService {
   // notes, scoped to the authors we have actually heard from. See
   // resubscribeDeletions for why this is not one standing filter.
   private readonly deletionSubscriptions = new Map<string, () => void>();
-  // channel -> authors of the notes we hold there, in the order we last saw
-  // them, which is what MAX_DELETION_AUTHORS trims against.
-  private readonly noteAuthors = new Map<string, Set<string>>();
+  // channel -> the authors that subscription names.
+  private readonly deletionAuthors = new Map<string, Set<string>>();
   // channel -> pending debounce for the above.
   private readonly deletionResubscribes = new Map<
     string,
@@ -326,9 +314,8 @@ export class GeohashChannelService {
     this.publicLimiter = publicLimiter;
     this.spamFilter = spamFilter;
     this.geohashSeed = deriveGeohashSeed(signingPrivKey);
-    // Load the vendored relay directory synchronously. It is kept current by a
-    // weekly CI sync (see geo-relay-source.ts); we never fetch it at runtime,
-    // so there is nothing to refresh here.
+    // Vendored and never fetched at runtime (see geo-relay-source.ts), so there
+    // is nothing to refresh here.
     this.relayDirectory.loadEntries(loadGeoRelays());
   }
 
@@ -358,10 +345,8 @@ export class GeohashChannelService {
   // Safe to call repeatedly; re-resolves location and re-subscribes only where
   // the geohash actually changed.
   async refresh(): Promise<void> {
-    // Location may be null (denied or off). That only affects the named
-    // channels, whose cell is derived from where the user is. Teleported
-    // channels carry a fixed geohash and stay live regardless, so a missing fix
-    // takes down only the named ones.
+    // Null when denied or off, which takes down only the named channels (see
+    // resolveGeohash).
     const coords = await getCoarseLocation();
     this.coords = coords;
 
@@ -389,10 +374,9 @@ export class GeohashChannelService {
       this.subscribeChannel(channel, geohash);
     }
 
-    // Decided here, once, from the state that actually exists, rather than
-    // started as a side effect of a cell changing. Leaving every location
-    // channel would otherwise leave a heartbeat timer running forever with
-    // nothing to announce into.
+    // Decided here, once, from the state that actually exists: started as a
+    // side effect of a cell changing, the timer would run on after the user
+    // left every location channel.
     if (this.foreground && this.broadcastableCells().length > 0) {
       this.startPresenceHeartbeat();
     } else {
@@ -416,9 +400,7 @@ export class GeohashChannelService {
     for (const channel of [...this.subscriptions.keys()]) {
       const geohash = this.channelGeohash.get(channel);
       if (geohash === undefined) continue;
-      // Note authors go with the subscription and repopulate as it replays.
-      // Restoring them would be worse: rememberNoteAuthor re-arms the deletion
-      // filter only for an author it has not seen.
+      // The deletion subscription goes too, and returns as the notes replay.
       this.unsubscribeChannel(channel);
       this.channelGeohash.set(channel, geohash);
       this.subscribeChannel(channel, geohash);
@@ -487,24 +469,22 @@ export class GeohashChannelService {
     return null;
   }
 
-  // Whether a position has been resolved. The UI uses this to explain that a
-  // location channel is running BLE-only rather than leaving it silently local.
+  // Whether a position has been resolved. Without one the named channels run
+  // BLE-only.
   get hasLocation(): boolean {
     return this.coords !== null;
   }
 
-  // Publish the cells we are currently listening for geo DMs in.
+  // Publish the cells we are currently listening for geo DMs in, which a thread
+  // compares its own cell against to say it has been left behind. The per-cell
+  // DM inbox is opened per SUBSCRIBED channel, so leaving the channel, or
+  // moving until the cell resolves elsewhere, ends it silently, while sending
+  // still works (the key is derived from the cell, not from where we are
+  // standing).
   //
-  // The per-cell DM inbox is opened per SUBSCRIBED channel, so leaving the
-  // channel, or simply moving until the cell resolves elsewhere, ends it with
-  // nothing said. Sending still works either way (the key is derived from the
-  // cell, not from where we are standing), so this is the RECEIVING half, and it
-  // is the half a conversation goes quiet on. A thread compares its own cell
-  // against this to say so out loud.
-  //
-  // `null` when we have no position: with no fix, "not listening there" and
-  // "no idea where we are" look the same, and only the first is worth telling
-  // a thread about. Null says nothing, which is the honest answer.
+  // `null` when we have no position: "not listening there" and "no idea where
+  // we are" then look the same, and only the first is worth telling a thread
+  // about.
   private publishLiveCells(): void {
     if (!this.hasLocation) {
       useMeshStateStore.getState().setLiveGeoCells(null);
@@ -572,12 +552,9 @@ export class GeohashChannelService {
       );
   }
 
-  // Everyone who has posted in this channel recently, newest first.
-  //
-  // Derived from actual messages rather than presence heartbeats on purpose:
-  // presence is only broadcast at coarse precisions (privacy), so it cannot
-  // populate a block- or neighborhood-level participant list, and "people who
-  // spoke here" is a more honest definition of who is in a channel anyway.
+  // Everyone heard in this channel within PARTICIPANT_TTL_MS, by a message or a
+  // presence heartbeat. Heartbeats are only broadcast at coarse precisions
+  // (privacy), so a block or neighborhood lists only people who spoke there.
   participantsFor(channel: string): GeoParticipant[] {
     const map = this.participants.get(channel);
     if (map === undefined) return [];
@@ -594,11 +571,8 @@ export class GeohashChannelService {
 
   // ---- Presence heartbeat ----
 
-  // Tell the cells we are in that somebody is here.
-  //
-  // Without this an Airhop user reads the participant count and never appears
-  // in anyone else's. A room that says "2 people" when five are reading it is
-  // worse than no count, because people act on it.
+  // Tell the cells we are in that somebody is here. Without this an Airhop user
+  // reads the participant count and never appears in anyone else's.
   //
   // Three rules from the cross-platform spec:
   //
@@ -636,14 +610,10 @@ export class GeohashChannelService {
     }
   }
 
-  // The cells we may announce presence into right now.
-  //
-  // A teleported cell is somewhere the user is NOT. Announcing presence there
-  // would be a false statement about their location, which is worse than an
-  // undercount, and the `t=teleport` marker on messages exists precisely
-  // because the two are different things. Fine-grained cells are excluded by
-  // mayBroadcastPresence; see geohash-presence.ts for why that restriction is the
-  // feature rather than a limitation.
+  // The cells we may announce presence into right now. A teleported cell is
+  // somewhere the user is NOT, so announcing presence there would be a false
+  // statement about their location. Fine-grained cells are excluded by
+  // mayBroadcastPresence, for privacy (see geohash-presence.ts).
   private broadcastableCells(): string[] {
     const cells = [...this.channelGeohash.entries()]
       .filter(([channel]) => !isManualGeoChannel(channel))
@@ -658,8 +628,6 @@ export class GeohashChannelService {
   private async broadcastPresenceRound(): Promise<void> {
     const unique = this.broadcastableCells();
     for (let i = 0; i < unique.length; i++) {
-      // Spacing inside a round: a plain timer rather than a scheduler, because
-      // the round is a sequence rather than a set of independent jobs.
       if (i > 0) await sleep(decorrelationDelayMs());
       // The timer may have been canceled while we were spacing the round out.
       if (this.heartbeatTimer === null) return;
@@ -801,7 +769,7 @@ export class GeohashChannelService {
     if (channel === undefined) return;
     const self = this.identityFor(geohash).pubKeyHex;
     if (this.handleLocationNote(event, geohash, self)) {
-      this.rememberNoteAuthor(channel, geohash, event.pubkey);
+      this.watchNoteAuthor(channel, geohash, event.pubkey);
     }
   }
 
@@ -886,10 +854,9 @@ export class GeohashChannelService {
   // one. Returns the cell if so, and undefined for a peer who reached our
   // durable identity, where replying from it is the correct thing to do.
   //
-  // Read from the persisted store rather than a field, so the answer is the same
-  // on the first launch of a conversation and every one after it. The cell is
-  // all that is needed: our per-cell key is derived from (seed, geohash), so we
-  // can still write from it long after we have left the cell.
+  // Read from the persisted store, so the answer survives a relaunch. The cell
+  // is all that is needed: our per-cell key is derived from (seed, geohash), so
+  // we can still write from it long after we have left the cell.
   geohashForGeoDmPeer(pubkey: string): string | undefined {
     return useChatStore.getState().geoDmCells[pubkey];
   }
@@ -956,22 +923,19 @@ export class GeohashChannelService {
   }
 
   // Hand our durable contact card to someone we met under a location-channel
-  // pseudonym, so the two of us can keep talking once either of us moves.
-  //
-  // The one thing that can cross the gap per-cell identities create on purpose:
-  // a cell key works only in its own cell, so both sides lose the thread as soon
-  // as either one moves.
+  // pseudonym. A cell key works only in its own cell, so without this both
+  // sides lose the thread as soon as either one moves.
   //
   // It is the first thing to name us: the envelopes so far carried a random
-  // sender ID (see sendGeoDm). The card holds our peer ID and the Noise, Ed25519
-  // and durable Nostr keys, an identity they can verify, encrypt to and reach
-  // anywhere.
+  // sender ID (see sendGeoDm). The card holds our peer ID and the Noise,
+  // Ed25519 and durable Nostr keys, an identity they can verify, encrypt to and
+  // reach anywhere.
   //
   // Never automatic, and never a reply to receiving one. It has to be a tap.
   //
   // Still written from our PER-CELL key, like every other message in this
-  // conversation. The card in the payload is what discloses us; the envelope
-  // around it stays pseudonymous, so a relay learns nothing new.
+  // conversation, so a relay learns nothing new: only the card in the payload
+  // discloses us.
   sendContactCard(
     geohash: string,
     recipientPubkey: string,
@@ -1077,13 +1041,11 @@ export class GeohashChannelService {
     const env = decodeBitchatEnvelope(dm.content);
     if (env === null) return;
 
-    // Resolved, not assumed. Once a card exchange completes we fold this
-    // pseudonymous thread into the durable one, but the other side only stops
-    // using this rail when OUR card reaches them, and that is a relay round trip
-    // away. Anything they send in between arrives here addressed to a name that
-    // is now an alias, and writing to it directly would file the message in a
-    // thread the user can no longer open. resolveChannel is exactly the contract
-    // for "anything still holding the old name".
+    // Resolved, not assumed. A completed card exchange folds this pseudonymous
+    // thread into the durable one, but the other side only stops using this
+    // rail when OUR card reaches them. Anything they send in between is
+    // addressed to a name that is now an alias, and writing to it directly
+    // would file the message in a thread the user can no longer open.
     const pseudonymous = dmChannel(nostrId(dm.senderPubkey));
     const channel = useChatStore.getState().resolveChannel(pseudonymous);
     // A geo DM carries no nickname. One recorded for the conversation is
@@ -1121,13 +1083,9 @@ export class GeohashChannelService {
       useOutboxStore.getState().resolve(env.messageID);
       return;
     }
-    // They chose to tell us who they durably are. Accepting it is what turns a
-    // conversation that dies when either of us moves into one that does not.
-    //
-    // No bubble and no receipt: a card is not a message. What the reader gets is
-    // the system line the mesh layer writes once the card has actually been
-    // accepted: saying "they shared their contact" for one that failed its
-    // binding check would be worse than silence.
+    // They chose to tell us who they durably are. No bubble and no receipt,
+    // since a card is not a message: the mesh layer writes a system line once
+    // the card has passed its binding check.
     if (env.type === NoisePayloadType.CONTACT_CARD) {
       if (env.body !== undefined) {
         // Before the card: completing the exchange drops the cell again.
@@ -1312,12 +1270,13 @@ export class GeohashChannelService {
 
     // Location-note feed: kind-1 notes tagged to this cell (standalone notes
     // and bitchat board posts bridged to Nostr) surface in the notices sheet.
+    // No `since`: a permanent note must outlast any window, and `limit` bounds
+    // the backfill.
     const notesClose = this.client.subscribe(
       [
         {
           kinds: [KIND_TEXT_NOTE],
           "#g": [geohash],
-          since: Math.floor(Date.now() / 1000) - GEO_NOTE_LOOKBACK_SECONDS,
           limit: 200,
         },
       ],
@@ -1332,7 +1291,7 @@ export class GeohashChannelService {
         // dropped by handleLocationNote, and a deletion for either could never
         // apply to anything on screen.
         if (this.handleLocationNote(event, geohash, identity.pubKeyHex)) {
-          this.rememberNoteAuthor(channel, geohash, event.pubkey);
+          this.watchNoteAuthor(channel, geohash, event.pubkey);
         }
       },
       undefined,
@@ -1342,34 +1301,15 @@ export class GeohashChannelService {
     this.noteSubscriptions.set(channel, () => notesClose.close());
   }
 
-  // Note the author of a note we now hold, and rebuild this cell's deletion
-  // subscription if that is somebody new.
-  private rememberNoteAuthor(
+  // Rebuild this cell's deletion subscription if it does not cover the author
+  // of a note we now hold.
+  private watchNoteAuthor(
     channel: string,
     geohash: string,
     pubkey: string,
   ): void {
-    let authors = this.noteAuthors.get(channel);
-    if (authors === undefined) {
-      authors = new Set();
-      this.noteAuthors.set(channel, authors);
-    }
-    const known = authors.has(pubkey);
-    // Re-inserted even when known, so the set stays ordered by last-seen and
-    // the trim below drops the stalest rather than an arbitrary 128. Only a
-    // genuinely new author is worth a resubscribe.
-    authors.delete(pubkey);
-    authors.add(pubkey);
-    // Bounded to what a filter can carry, so a busy cell cannot grow this
-    // without limit for the life of the subscription.
-    while (authors.size > MAX_DELETION_AUTHORS) {
-      const oldest = authors.values().next();
-      if (oldest.done === true) break;
-      authors.delete(oldest.value);
-    }
-    if (known) return;
-    const pending = this.deletionResubscribes.get(channel);
-    if (pending !== undefined) return;
+    if (this.deletionAuthors.get(channel)?.has(pubkey) === true) return;
+    if (this.deletionResubscribes.has(channel)) return;
     this.deletionResubscribes.set(
       channel,
       setTimeout(() => {
@@ -1384,34 +1324,33 @@ export class GeohashChannelService {
   // Deletions that can retract the notes on screen, asked for BY AUTHOR.
   //
   // Never a bare `{ kinds: [5], limit: 200 }` on the note subscription. With no
-  // author, no tag and no `since` that requests every deletion event the relay
-  // holds plus a standing feed of every new one. Five joined cells across five
-  // geo relays apiece would pull thousands of events with nothing to do with this
-  // app. Every one of them costs a SHA-256 and a schnorr verify inside
-  // nostr-tools' socket handler, on the JS thread, before our handler is even
-  // reached, which is enough to freeze the app on a fresh install with WiFi
-  // on.
+  // author and no tag that requests every deletion event the relay
+  // holds plus a standing feed of every new one, and each costs a SHA-256 and a
+  // schnorr verify inside nostr-tools' socket handler, on the JS thread, before
+  // our handler is reached. Across several cells and relays that is enough to
+  // freeze the app.
   //
-  // Scoping by author loses nothing. handleNoteDeletion already refuses any
-  // deletion not signed by the same key that signed the note (`e` tags are
-  // free to write), so a deletion from an author we hold no note from could never
-  // have applied. The relay filters it rather than the client paying for it
-  // first.
+  // Scoping by author loses nothing: handleNoteDeletion refuses any deletion
+  // not signed by the key that signed the note.
   private resubscribeDeletions(channel: string, geohash: string): void {
     const close = this.deletionSubscriptions.get(channel);
     if (close !== undefined) {
       close();
       this.deletionSubscriptions.delete(channel);
     }
-    const authors = [...(this.noteAuthors.get(channel) ?? [])];
+    // The store keeps a cell's notes newest first.
+    const notes = useLocationNotesStore.getState().notesForGeohash(geohash);
+    const authors = [...new Set(notes.map((n) => n.pubkey))].slice(
+      0,
+      MAX_DELETION_AUTHORS,
+    );
+    this.deletionAuthors.set(channel, new Set(authors));
     if (authors.length === 0) return;
     const deletionsClose = this.client.subscribe(
       [
         {
           kinds: [KIND_DELETION],
           authors,
-          // A deletion older than the notes it could retract is unusable.
-          since: Math.floor(Date.now() / 1000) - GEO_NOTE_LOOKBACK_SECONDS,
         },
       ],
       (event) => this.handleNoteDeletion(event),
@@ -1427,9 +1366,8 @@ export class GeohashChannelService {
   // events signed by the same key that signed the note.
   private handleNoteDeletion(event: NostrEvent): void {
     const notices = useLocationNotesStore.getState();
-    // Flattened once per event rather than once per `e` tag. A deletion may
-    // carry many, so rebuilding the whole cross-cell note list and rescanning it
-    // for each one is work that grows with the product of the two.
+    // Flattened once per event rather than once per `e` tag, since a deletion
+    // may carry many.
     let held: { id: string; pubkey: string }[] | null = null;
     for (const [tag, value] of event.tags) {
       if (tag !== "e" || value === undefined) continue;
@@ -1442,18 +1380,22 @@ export class GeohashChannelService {
 
   // Parse a kind-1 location note into the notices store. Our own bridged copy
   // is skipped: the signed board post already renders it, carrying urgency and
-  // supporting merged deletion. A received note is never urgent (see
-  // TAG_TOPIC); a bridged urgent post keeps its badge through the board copy,
-  // which wins the merge in the notices sheet.
+  // supporting merged deletion. Our own permanent note has no board post, so
+  // after a restart this is what brings it back. A received note is never
+  // urgent (see TAG_TOPIC); a bridged urgent post keeps its badge through the
+  // board copy, which wins the merge in the notices sheet.
   //
   // Returns whether the note was kept, which is what decides whether its author
-  // is worth watching for deletions. See rememberNoteAuthor.
+  // is worth watching for deletions. See watchNoteAuthor.
   private handleLocationNote(
     event: NostrEvent,
     geohash: string,
     selfPubkey: string,
   ): boolean {
-    if (event.pubkey === selfPubkey) return false;
+    const expirationSec = event.tags.find(([t]) => t === TAG_EXPIRATION)?.[1];
+    const isOwn = event.pubkey === selfPubkey;
+    // Only a bridged copy carries an expiry (publishBoardNote).
+    if (isOwn && expirationSec !== undefined) return false;
     // Same rule as the channel: a block silences them on the board too.
     if (isBlockedPubkey(event.pubkey)) return false;
     const matched = event.tags.find(
@@ -1461,7 +1403,6 @@ export class GeohashChannelService {
     );
     if (matched === undefined) return false;
     if (isPlaceFeedOnly(event)) return false;
-    const expirationSec = event.tags.find(([t]) => t === TAG_EXPIRATION)?.[1];
     const expiresAtMs =
       expirationSec !== undefined
         ? parseNip40ExpirationMs(expirationSec)
@@ -1489,9 +1430,9 @@ export class GeohashChannelService {
           ? expiresAtMs
           : undefined,
     });
-    // Log a live note on the bell + the room's board badge. Own notes are
-    // already filtered above; the recency gate skips replayed history.
-    if (Date.now() - createdAtMs <= ROOM_REPLAY_WINDOW_MS) {
+    // Log someone else's live note on the bell + the room's board badge. The
+    // recency gate skips replayed history.
+    if (!isOwn && Date.now() - createdAtMs <= ROOM_REPLAY_WINDOW_MS) {
       const channel =
         this.namedChannelForGeohash(geohash) ?? geohashChannel(geohash);
       // Same shape as the mesh board's bell entry in mesh-service. An absent
@@ -1543,7 +1484,7 @@ export class GeohashChannelService {
     // Dropped with the subscription: the authors belong to the cell that was
     // just left, and carrying them into the next one would ask its relays for
     // deletions by people who never posted there.
-    this.noteAuthors.delete(channel);
+    this.deletionAuthors.delete(channel);
     this.channelGeohash.delete(channel);
   }
 

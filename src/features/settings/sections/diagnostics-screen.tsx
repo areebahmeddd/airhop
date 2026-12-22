@@ -1,18 +1,16 @@
-// Diagnostics sub-screen: what the radios are actually doing, right now.
+// Diagnostics sub-screen: what the radios are actually doing, right now. It
+// answers what a field report cannot: when two phones cannot see each other, is
+// the radio connected, is anyone being discovered, and how strong is the
+// signal.
 //
-// Read-only, deliberately and completely. Protocol parameters (GCS filter size,
-// GATT link caps, relay on/off) are not settings: the constants match bitchat
-// byte for byte, so a slider that changes one stops this node interoperating.
-// The link cap is a safety limit (Android refuses past about 7 GATT clients),
-// and turning relay off makes a node a freeloader on everyone else's mesh.
+// Read-only, deliberately. Protocol parameters (GCS filter size, GATT link
+// caps, relay on/off) are not settings: the constants match bitchat byte for
+// byte, so changing one stops this node interoperating. The link cap is a
+// safety limit (Android refuses past about 7 GATT clients), and turning relay
+// off makes a node a freeloader on everyone else's mesh.
 //
-// So this screen answers questions and offers no decisions. The question it
-// exists for is the one a field report cannot answer without it: when two phones
-// cannot see each other, is the radio connected, is anyone being discovered, and
-// how strong is the signal.
-//
-// Every number is live. Peers come from the same store the Mesh tab renders, so
-// what is shown here and what is shown there can never disagree.
+// Peers come from the same store the Mesh tab renders, so the two cannot
+// disagree.
 
 import {
   TRANSPORT_KINDS,
@@ -57,8 +55,8 @@ interface Props {
 const REFRESH_MS = 2000;
 
 // The Wi-Fi fast path, in words. `unknown` is deliberately not "off": it means
-// the module has not answered yet, which is a different thing from unsupported
-// and is worth telling apart when a device never reports.
+// the module has not answered yet, which is worth telling apart from
+// unsupported when a device never reports.
 function wifiLabel(state: string): string {
   switch (state) {
     case "active":
@@ -224,14 +222,10 @@ export default function DiagnosticsScreen({
           </View>
         </View>
 
-        {/* Who the radio can currently hear. The one section a bug report
-            usually turns on: name, how we know them, and how loud they are. */}
         <View style={styles.section}>
           {/* The count rides beside the heading rather than inside it, so the
-              heading stays a plain word like every other one and the number is
-              still readable without counting rows. Shown at zero too: on a
-              diagnostics screen "0" is an answer, and a count that appears only
-              sometimes is one the reader cannot trust. */}
+              heading stays a plain word like every other one. Shown at zero
+              too: on a diagnostics screen "0" is an answer. */}
           <View style={local.headingRow}>
             <UpperText style={styles.sectionTitle}>
               {T("settings.group.nearby")}
@@ -252,9 +246,8 @@ export default function DiagnosticsScreen({
                 <React.Fragment key={peer.peerID}>
                   {i > 0 && <GroupDivider />}
                   <SettingRow
-                    // Relay first: what a peer IS outranks how we reached it,
-                    // and a relay we hold a link to is still not a person.
-                    // The tower is the relay's glyph everywhere else too.
+                    // Relay first: a relay we hold a link to is still not a
+                    // person.
                     icon={peer.isDirect ? "link" : "share-2"}
                     iconOverride={
                       peer.isRelay === true ? (

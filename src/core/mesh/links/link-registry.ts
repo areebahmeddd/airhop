@@ -25,9 +25,8 @@ import { MAX_BLE_FRAME } from "../routing/fragment-manager";
 import { BLE_PACKET_BUDGET } from "../video/live-video-quality";
 import { LIVE_WRITE_TTL_MS } from "./write-deadline";
 
-// The order every observable list is enumerated in. Distinct from
-// `SEND_PREFERENCE`: this is "what order do we list things in", that is "which
-// link do we use".
+// The order every observable list is enumerated in. `SEND_PREFERENCE` is the
+// separate question of which link a send uses.
 //
 // Bluetooth first, and LAN last: couriers are the first few `directPeers()`,
 // and a phone on a busy network holds more LAN peers than Bluetooth ones. A
@@ -89,7 +88,6 @@ export interface FastestResult {
   readonly queued: number;
 }
 
-// Not exported: callers pass an object literal.
 interface FastestOptions {
   readonly ttlMs: number;
   // The link the bytes arrived on, for a relay, excluded as `fanout` excludes
@@ -97,7 +95,6 @@ interface FastestOptions {
   readonly exclude?: string;
 }
 
-// Not exported: callers pass an object literal.
 interface BroadcastOptions {
   // Restrict to one transport.
   readonly kind?: TransportKind;
@@ -185,12 +182,9 @@ export class LinkRegistry {
   }
 
   // Returns the peer only when this was its last link, so the caller can run
-  // whatever else its departure owes. Sessions, presence and sync budgets are
-  // not this file's business.
-  //
-  // Nothing is returned while the peer still holds another link. It has not
-  // gone anywhere, and reporting a departure would retire a live neighbor's
-  // session state and drop it off the radar until its next announce.
+  // whatever else its departure owes. A peer still holding another link has not
+  // left, and reporting it would retire a live neighbor's session state and
+  // drop it off the radar until its next announce.
   close(linkID: string): string | undefined {
     this.kindByLink.delete(linkID);
     this.depthByLink.delete(linkID);
@@ -201,10 +195,9 @@ export class LinkRegistry {
     return this.dropBinding(peerID, linkID) ? peerID : undefined;
   }
 
-  // Every link on one transport at once, for when the OS withdraws it or the mesh
-  // stops. Not equivalent to closing them from outside: in both cases the
-  // disconnect events that would have done so are no longer being delivered, so
-  // nothing else clears them and a later send goes down a dead socket.
+  // Every link on one transport at once, for when the OS withdraws it or the
+  // mesh stops. In both cases the disconnect events are no longer delivered, so
+  // nothing else clears these links and a later send goes down a dead socket.
   closeAll(kind: TransportKind): void {
     for (const linkID of this.linkIDs(kind)) this.close(linkID);
   }
@@ -289,8 +282,8 @@ export class LinkRegistry {
     return this.linksByPeer.has(peerID);
   }
 
-  // Preference-ordered, so a peer held on both transports comes back on the
-  // faster one. `kind` pins it to one transport.
+  // Preference-ordered, so a peer held on several transports comes back on the
+  // fastest. `kind` pins it to one transport.
   linkFor(peerID: string, kind?: TransportKind): Link | undefined {
     const links = this.linksFor(peerID);
     return kind === undefined
@@ -414,13 +407,11 @@ export class LinkRegistry {
   }
 
   // How crowded the mesh looks. The flood router scales relay jitter and the
-  // time-critical TTL cap by it.
+  // time-critical TTL cap by it. It counts peers rather than links, and
+  // Bluetooth only:
   //
-  // Peers, not links, and Bluetooth only. Both halves matter:
-  //
-  //   * Peers, because Bluetooth is dual-role. Two phones that meet each dial
-  //     the other, so one neighbor is two links, and counting links reads a
-  //     room as twice as crowded as it is.
+  //   * Peers, because one neighbor met in both Bluetooth roles is two links,
+  //     and counting links reads a room as twice as crowded as it is.
   //   * Bluetooth, because the delay exists for radio contention. Every phone
   //     in earshot hears a packet at the same instant and rebroadcasting
   //     together drowns the room out. A socket on another transport does not
@@ -532,12 +523,11 @@ export class LinkRegistry {
   // order (inSendOrder), and one per link nobody has announced on, since that
   // could be anyone.
   //
-  // One per peer because Bluetooth is dual-role: two phones that meet each dial
-  // the other, and writing both links doubles the airtime of everything the
-  // mesh floods for a copy the far deduplicator throws away. Per transport, so
-  // a peer also held on LAN keeps getting its Bluetooth copy. A link too narrow
-  // for `frame` drops out, taking the write with it when it was the peer's
-  // last.
+  // One per peer, since writing both links to a neighbor met in both Bluetooth
+  // roles doubles the airtime of everything the mesh floods, for a copy the far
+  // deduplicator throws away. Per transport, so a peer also held on LAN keeps
+  // getting its Bluetooth copy. A link too narrow for `frame` drops out, taking
+  // the write with it when it was the peer's last.
   private fanout(options: BroadcastOptions): string[][] {
     const ingressPeer =
       options.exclude === undefined

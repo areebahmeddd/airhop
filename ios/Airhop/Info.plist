@@ -38,14 +38,13 @@
 	<!-- Export compliance. Apple ships every app from the United States, so US
 	     export rules attach to it whoever wrote it and wherever they live.
 
-	     Read the key name carefully: it asks about NON-EXEMPT encryption, not
-	     about encryption. Airhop plainly uses encryption, but under the EAR that
-	     is only "non-standard cryptography" when the algorithm is proprietary or
+	     The key asks about NON-EXEMPT encryption. Under the EAR, encryption is
+	     "non-standard cryptography" only when the algorithm is proprietary or
 	     unpublished. Every primitive here is a published standard (X25519,
 	     RFC 7748; Ed25519, RFC 8032; ChaCha20-Poly1305, RFC 8439; SHA-256; HKDF,
 	     RFC 5869; secp256k1 Schnorr, BIP-340) composed by published
 	     specifications: the Noise Protocol Framework, Signal's Double Ratchet,
-	     and NIP-44. Nothing is invented here.
+	     and NIP-44.
 
 	     Publicly available encryption source code performing standard
 	     cryptography is not subject to the EAR, and since a 2021 BIS rule it
@@ -175,7 +174,7 @@
 
 	     Apple requires DNS-SD form with a name component of at most 15
 	     characters from [A-Za-z0-9-]; an invalid one traps the app on launch
-	     rather than failing at use, which is why it is worth stating that here.
+	     rather than failing at use.
 
 	     Both keys present because Airhop is symmetric: every device publishes so
 	     it can be found and subscribes so it can find, and the framework

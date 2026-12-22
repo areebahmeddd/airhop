@@ -107,16 +107,14 @@ export function GeohashJumpSheet({
   // its first read.
   const canPick = visible && globeAvailable();
 
-  // The cell this phone is standing in, at neighborhood precision. Null with
-  // no location grant, which is why every part of this sheet that uses it is
-  // conditional rather than assumed.
+  // The cell this phone is standing in, at neighborhood precision. Null with no
+  // location grant.
   const homeCell = visible
     ? (getMeshService()?.getChannelGeohash("#neighborhood") ?? null)
     : null;
 
   // The eight cells touching yours, one tap each: people most often want the
-  // next street or the next town over. The globe and the field cover anywhere
-  // further.
+  // next street or the next town over.
   const neighbors = useMemo(
     () => (homeCell ? geohashNeighbors(homeCell) : []),
     [homeCell],
@@ -124,16 +122,15 @@ export function GeohashJumpSheet({
 
   const bookmarks = useGeohashBookmarksStore((s) => s.bookmarks);
   const placeNames = usePlaceNamesStore((s) => s.names);
-  // Resolve names for saved places so the list reads "~Old Town"
-  // rather than a bare geohash. Best-effort and cached in the store.
+  // Resolve names for saved places. Best-effort and cached in the store.
   useEffect(() => {
     if (!visible) return;
     for (const gh of bookmarks) resolvePlaceName(gh);
   }, [visible, bookmarks]);
 
-  // And for the cells around you, which is what makes Nearby readable: "N ·
-  // Old Town" is a place, "N · #tdr1v9" is a string. Eight lookups on open,
-  // once ever, since the store caches a cell's name forever.
+  // And for the cells around you, so Nearby shows place names rather than
+  // geohashes. The store caches a cell's name forever, so this is eight lookups
+  // once.
   useEffect(() => {
     if (!visible) return;
     for (const n of neighbors) resolvePlaceName(n.geohash);
@@ -141,8 +138,7 @@ export function GeohashJumpSheet({
 
   // The typed cell, once it is long enough to mean somewhere. Debounced:
   // resolving on every keystroke would geocode "r", "rd", "rdr" and so on,
-  // which is five wasted round trips and five prefixes of your destination
-  // handed to the platform geocoder for no reason.
+  // handing the platform geocoder every prefix of the destination.
   useEffect(() => {
     if (!visible || !isValidGeohash(input)) return;
     const timer = setTimeout(() => {
@@ -157,8 +153,8 @@ export function GeohashJumpSheet({
   // fine either way.
   const typedName = valid ? placeNames[placeNameKey(input)] : undefined;
   // If the entered cell is one the user is already standing in, "Go" opens that
-  // existing channel rather than a duplicate teleported room. Read live from the
-  // mesh service; it only changes when the user physically moves.
+  // existing channel rather than a duplicate teleported room. Read live from
+  // the mesh service; it only changes when the user physically moves.
   const localChannel = valid
     ? (getMeshService()?.localGeoChannelFor(input) ?? null)
     : null;
@@ -535,9 +531,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontSize: FontSize.sm,
       color: Colors.danger,
     },
-    // ---- Saved places (bookmarks) ----
-    // flexShrink, so with the keyboard up the list yields height rather than
-    // pushing Back and Go out of the clipped sheet.
+    // flexShrink, so with the keyboard up the saved places yield height rather
+    // than pushing Back and Go out of the clipped sheet.
     saved: {
       gap: Spacing.sm,
       flexShrink: 1,

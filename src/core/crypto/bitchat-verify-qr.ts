@@ -6,15 +6,12 @@
 // session afterwards. Scanning one there fails outright if the peer is not in
 // the current peer list.
 //
-// Airhop reads it for what it carries rather than for what it means to them: the
-// Noise and Ed25519 public keys, the nickname, and optionally an npub. That is
-// exactly a contact card, and it is the only way an Airhop user can pick up a
-// bitchat user's identity in person: bitchat cannot read our `airhop:v1/`
-// format, and this is the only reader Airhop has for theirs.
+// Airhop reads it as a contact card: the Noise and Ed25519 public keys, the
+// nickname, and optionally an npub. It is the only way to pick up a bitchat
+// user's identity in person, since bitchat cannot read our `airhop:v1/` format.
 //
-// One-way by nature. We do not answer their challenge protocol, so the bitchat
-// user learns nothing and sees no verification on their side. The UI must not
-// imply otherwise.
+// One-way: we do not answer their challenge, so the bitchat user sees no
+// verification on their side, and the UI must not imply otherwise.
 //
 // Format:
 //   bitchat://verify?v=1&noise=<64 hex>&sign=<64 hex>&nick=<utf8>
@@ -36,12 +33,9 @@ import { peerIDFromNoiseKey } from "./peer-id";
 // purpose be replayed as another.
 const CONTEXT = "bitchat-verify-v1";
 
-// How far the QR's timestamp may sit from ours, in either direction.
-//
-// Both directions on purpose: a future-dated stamp must not buy
-// a QR a longer life than a fresh one gets. This is what stops a screenshot from
-// working tomorrow, and it is the one security property their format has that
-// ours does not.
+// How far the QR's timestamp may sit from ours, in either direction, or a
+// future-dated stamp would buy a QR a longer life than a fresh one gets. This
+// stops a screenshot from working tomorrow, which our own format does not.
 const MAX_AGE_MS = 5 * 60 * 1000;
 
 const HEX_32 = /^[0-9a-f]{64}$/i;
@@ -86,8 +80,8 @@ function canonicalBytes(f: {
 }
 
 // A bitchat npub carries the same 32-byte secp256k1 key our card stores raw.
-// Absent, or malformed, leaves the contact mesh-only, which is a real bitchat
-// user, not an error, since the field is optional on their side too.
+// Absent or malformed leaves the contact mesh-only rather than refused: the
+// field is optional in their format.
 function nostrKeyFromNpub(npub: string): Uint8Array | undefined {
   if (npub.length === 0) return undefined;
   try {

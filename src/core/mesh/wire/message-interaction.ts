@@ -1,13 +1,12 @@
 // In-text conventions for reactions, quoted replies, public message IDs and
 // Blossom media markers.
 //
-// None of these is a packet type. Each is ordinary message text that
-// bitchat gives meaning to, sent wherever a text message goes: mesh
-// broadcast, location channel, DM and group. So the bounds below are the
-// receiver's, byte for byte: a reaction this side accepts and bitchat
-// refuses shows there as raw text. Reactions are held tighter than that: one
-// emoji on an ID-token target, so words pinned onto a message as a reaction
-// show as the message they are.
+// None of these is a packet type. Each is ordinary message text that bitchat
+// gives meaning to, sent wherever a text message goes: mesh broadcast, location
+// channel, DM and group. So the bounds below are the receiver's, byte for byte:
+// a reaction this side accepts and bitchat refuses shows there as raw text.
+// Reactions are held tighter than that: one emoji on an ID-token target, so
+// words pinned onto a message as a reaction show as the message they are.
 //
 // Swift counts in grapheme clusters (`String.count`) and trims with Foundation
 // character sets, neither of which JavaScript has. `graphemes` and the two trim

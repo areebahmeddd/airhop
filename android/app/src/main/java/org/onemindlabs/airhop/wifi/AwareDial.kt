@@ -44,8 +44,8 @@ internal object AwareDial {
     const val HELLO_VERSION: Byte = 0x01
     const val HELLO_BYTES = 4 + 1 + INSTANCE_BYTES
 
-    // Per-peer retry backoff: 3 s doubling to a minute. Jitter is the caller's,
-    // so the ladder itself stays checkable.
+    // Per-peer retry backoff: 3 s doubling to 60 s. Jitter is the caller's, so
+    // the ladder itself stays checkable.
     const val BACKOFF_BASE_MS = 3_000L
     const val BACKOFF_MAX_MS = 60_000L
 

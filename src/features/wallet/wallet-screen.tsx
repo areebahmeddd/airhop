@@ -1412,9 +1412,8 @@ export default function WalletScreen({
     (mintList.length === 0 ? T("wallet.choose.needs_mint") : null);
 
   // The phrase exists from wallet creation; what backup adds is twelve words
-  // written down and kept. So it reads safe only once verified: an unwritten
-  // phrase implies a safety net that is not there, and unconfirmed is shown as
-  // unsafe, not half-safe.
+  // written down and kept. So it reads safe only once verified: an unconfirmed
+  // phrase implies a safety net that is not there.
   const backupSafe = backupEnabled && backupVerified;
   const backupStatus = backupEnabled
     ? backupVerified
@@ -3922,7 +3921,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontWeight: FontWeight.semibold,
     },
     // Exactly one Activity row tall, the height of the recovery phrase row
-    // above it, rather than a box held open for rows that are not there.
+    // above it.
     activityEmpty: {
       minHeight: ACTIVITY_ROW_HEIGHT,
       alignItems: "center",

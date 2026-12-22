@@ -1,0 +1,10 @@
+/* Keys mirror ios/Airhop/Info.plist, the English copy. Guarded by npm run i18n:native. */
+
+"NSBluetoothAlwaysUsageDescription" = "Airhop ໃຊ້ບລູທູດເພື່ອສື່ສານກັບອຸປະກອນໃກ້ຄຽງໃນເມຊ";
+"NSLocalNetworkUsageDescription" = "Airhop ໃຊ້ເຄືອຂ່າຍທ້ອງຖິ່ນເພື່ອເຊື່ອມຕໍ່ກັບອຸປະກອນໃກ້ຄຽງໂດຍກົງ ສຳລັບການໂອນຂໍ້ມູນຂະໜາດໃຫຍ່ (ວິດີໂອ, ໄຟລ໌ໃຫຍ່)";
+"NSCameraUsageDescription" = "Airhop ໃຊ້ກ້ອງເພື່ອສະແກນລະຫັດ QR ຂອງຜູ້ຕິດຕໍ່ ແລະ ຖ່າຍຮູບ ແລະ ວິດີໂອເພື່ອແບ່ງປັນກັບຄົນໃກ້ຄຽງ";
+"NSMicrophoneUsageDescription" = "Airhop ໃຊ້ໄມໂຄຣໂຟນເພື່ອບັນທຶກຂໍ້ຄວາມສຽງ ແລະ ຂໍ້ຄວາມວິດີໂອ ແລະ ເພື່ອສົ່ງສຽງສົດໄປຫາຄົນໃກ້ຄຽງ";
+"NSPhotoLibraryUsageDescription" = "Airhop ເຂົ້າເຖິງຄັງຮູບພາບຂອງທ່ານເພື່ອແບ່ງປັນຮູບພາບ ແລະ ວິດີໂອຜ່ານເມຊ";
+"NSPhotoLibraryAddUsageDescription" = "Airhop ບັນທຶກຮູບພາບ ແລະ ວິດີໂອໃສ່ຄັງຮູບພາບຂອງທ່ານ ເມື່ອທ່ານເລືອກບັນທຶກ ແລະ ເມື່ອທ່ານດາວໂຫຼດລະຫັດ QR ຂອງທ່ານ";
+"NSFaceIDUsageDescription" = "Airhop ໃຊ້ Face ID ເພື່ອຢືນຢັນວ່າແມ່ນທ່ານ: ເພື່ອເປີດແອັບເມື່ອລັອກແອັບເປີດຢູ່ ແລະ ກ່ອນສະແດງວະລີກູ້ຄືນຂອງທ່ານ ຫຼື ຍ້າຍຕົວຕົນຂອງທ່ານໄປໂທລະສັບໃໝ່";
+"NSLocationWhenInUseUsageDescription" = "Airhop ໃຊ້ສະຖານທີ່ໂດຍປະມານຂອງທ່ານເພື່ອພາທ່ານເຂົ້າຊ່ອງພື້ນທີ່ໃກ້ຄຽງ (ຄຸ້ມ, ເມືອງ, ພາກພື້ນ) ຕຳແໜ່ງທີ່ແນ່ນອນຂອງທ່ານຈະບໍ່ອອກຈາກອຸປະກອນຂອງທ່ານເລີຍ";

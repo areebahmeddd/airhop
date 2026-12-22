@@ -1,10 +1,8 @@
 // The one place that decides whether the LAN transport should be running, and
 // makes reality match.
 //
-// Same reconciler as wifi-controller.ts, and for the same reasons: a DESIRED
-// state, an OBSERVED outcome, one idempotent pass that closes the gap, and a
-// retry when it cannot. Read that file for why one fire-and-forget start call
-// is not enough.
+// Same reconciler as wifi-controller.ts: a DESIRED state, an OBSERVED outcome,
+// one idempotent pass that closes the gap, and a retry when it cannot.
 //
 // Two things differ from the other transports.
 //
@@ -43,10 +41,8 @@ const STABLE_RUN_MS = 60_000;
 
 // How long to wait after a discovery before dialing.
 //
-// mDNS answers arrive in a burst, one per device. Dialing on the first means
-// planning a ring of two, then replanning as each further answer lands.
-// Settling first costs half a second nobody is watching and produces one
-// correct plan instead of N wrong ones.
+// mDNS answers arrive in a burst, one per device. Dialing on the first would
+// plan a ring of two, then replan as each further answer lands.
 const DISCOVERY_SETTLE_MS = 500;
 
 // How often to walk the dial plan again while the transport is running.
@@ -332,9 +328,7 @@ export class LANController {
 
   // Open the links the ring says are ours to open.
   //
-  // Runs on every arrival and departure, and again on a timer, so a link that
-  // dropped while its peer stayed visible is reopened. Native is idempotent, so
-  // a peer already linked costs one resolved call.
+  // Runs on every arrival and departure, and again on a timer (DIAL_REVIEW_MS).
   private dialPlanned(): void {
     if (!this.started || !this.wanted) return;
     const targets = dialTargets(this.instanceName, [...this.discovered]);
@@ -346,9 +340,8 @@ export class LANController {
       };
       NativeAirhopLAN?.connectToPeer(name).then(settle, () => {
         // A refused connect is usually client isolation, which never clears,
-        // but it can also be a peer that has not finished opening its listener.
-        // Either way the next review asks again; the cost of asking is one
-        // rejected promise.
+        // but it can also be a peer that has not finished opening its listener,
+        // so the next review asks again.
         settle();
       });
     }
@@ -487,7 +480,7 @@ export class LANController {
     return this.lastFailure;
   }
 
-  // Peers currently visible on the network, for the Mesh tab's neutral note.
+  // Peers currently visible on the network.
   get discoveredCount(): number {
     return this.discovered.size;
   }

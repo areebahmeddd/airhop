@@ -38,7 +38,7 @@ internal class PlaybackBurst(val generation: Int) {
         callback()
     }
 
-    // Called by the playback thread as its very last step.
+    // Called by the playback thread as its last step.
     fun markReleased() {
         val callbacks =
             synchronized(this) {
@@ -93,13 +93,13 @@ internal class PlaybackBursts(private val maxQueuedFrames: Int) {
     fun isCurrent(burst: PlaybackBurst): Boolean = generation.get() == burst.generation
 
     // Queues a frame for the current burst. False when there is none, or it has
-    // already ended: late audio is worthless, which is why nothing retransmits.
+    // already ended: late audio is worthless.
     @Synchronized
     fun enqueue(frame: ByteArray): Boolean {
         val burst = current ?: return false
         if (burst.finishing || frame.isEmpty()) return false
         // Drop the oldest rather than block the bridge when the speaker is
-        // behind: the queue holding means the audio in it is already stale.
+        // behind: a full queue means the audio in it is already stale.
         while (burst.frames.size >= maxQueuedFrames) burst.frames.poll()
         burst.frames.offer(frame)
         return true

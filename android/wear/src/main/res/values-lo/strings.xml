@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">ຍັງບໍ່ໄດ້ອ່ານ</string>
+  <string name="watch_open_phone">ເປີດ Airhop ໃນໂທລະສັບ</string>
+  <string name="watch_phone_away">ບໍ່ໄດ້ເຊື່ອມຕໍ່ໂທລະສັບ</string>
+  <string name="watch_panic">ລ້າງສຸກເສີນ</string>
+  <string name="watch_confirm_title">ລ້າງໂທລະສັບບໍ?</string>
+  <string name="watch_confirm_body">ທຳລາຍກະແຈ, ຂໍ້ຄວາມ ແລະ ecash ທັງໝົດໃນໂທລະສັບ ຍົກເລີກຄືນບໍ່ໄດ້</string>
+  <string name="watch_wipe_now">ລ້າງດຽວນີ້</string>
+  <string name="watch_cancel">ຍົກເລີກ</string>
+  <string name="watch_wiping">ກຳລັງລ້າງ</string>
+  <string name="watch_wiped">ລ້າງໂທລະສັບແລ້ວ</string>
+  <string name="watch_keys_kept">ທຳລາຍກະແຈບໍ່ໄດ້ ປົດລັອກໂທລະສັບ ແລ້ວເປີດ Airhop</string>
+  <string name="watch_unconfirmed">ຢືນຢັນບໍ່ໄດ້ ກວດເບິ່ງໂທລະສັບ</string>
+  <string name="watch_done">ແລ້ວໆ</string>
+  <string name="watch_widget_description">ຂໍ້ຄວາມທີ່ຍັງບໍ່ໄດ້ອ່ານໃນໂທລະສັບ</string>
+  <string name="watch_unread_count">ຍັງບໍ່ໄດ້ອ່ານ: %1$s</string>
+</resources>

@@ -73,9 +73,9 @@ import { resetWalletService } from "./wallet-service";
 import { bumpWipeGeneration } from "./wipe-generation";
 import { beginPanicWipe, condemnIdentity, endPanicWipe } from "./wipe-marker";
 
-// Ceiling on the two best-effort steps that run after the data is destroyed.
-// Long enough for a normal native round trip, short enough that the confirm
-// sheet never looks stuck on the one gesture that has to feel instant.
+// Ceiling on each best-effort step that runs after the keys and stores are
+// destroyed. Long enough for a normal native round trip, short enough that the
+// confirm sheet, held until the wipe resolves, never looks stuck.
 const BEST_EFFORT_TIMEOUT_MS = 2_000;
 
 // Ceiling on the keychain wipe, the one step everything else waits behind.
@@ -145,8 +145,7 @@ export const MMKV_STORE_IDS = [
 ] as const;
 
 // What the wipe managed to do. Only the one claim the caller must not make
-// falsely: everything else is best-effort and its failure changes nothing the
-// user needs to decide about.
+// falsely; everything else is best-effort.
 export interface PanicWipeResult {
   // False when the OS refused to release the keys: a locked Keychain on a
   // device that has booted but not been unlocked, which is precisely the
@@ -187,8 +186,7 @@ async function runPanicWipe(): Promise<PanicWipeResult> {
 
   // 0b. Stop the live NIP-61 nutzap subscription. It holds this identity's
   //     Nostr private key in a closure and a relay subscription under its
-  //     pubkey, so leaving it running would keep the two things a wipe most
-  //     needs gone alive for the rest of the process.
+  //     pubkey, and left running would keep both for the rest of the process.
   stopNutzapWatcher();
   // And forget HOW to rebuild it. The rebinder closes over this identity's wipe
   // generation and its wallet keys, and the mesh calls it on every transport
@@ -221,13 +219,9 @@ async function runPanicWipe(): Promise<PanicWipeResult> {
   //    Guarded, and the wipe continues either way. This is the step most likely
   //    to fail: the Keychain is unreadable on a device that has booted but not
   //    been unlocked, which is exactly the seizure scenario the panic wipe
-  //    exists for. A throw that abandoned everything below would leave every
-  //    MMKV partition, the wallet file and the media cache on disk behind a
-  //    confirmation haptic.
-  //
-  //    Continuing is strictly better: the data goes even if the keys resist, and
-  //    `keysDestroyed` is returned so the UI can tell the user the one thing
-  //    they must not be lied to about.
+  //    exists for. A throw here would leave every MMKV partition, the wallet
+  //    file and the media cache on disk; continuing destroys them even if the
+  //    keys resist, and `keysDestroyed` tells the caller.
   //
   //    wipeAllSecrets walks the item registry (expo-secure-store has no
   //    clear-all), attempting each even after one fails and throwing only if
@@ -254,8 +248,7 @@ async function runPanicWipe(): Promise<PanicWipeResult> {
   // See wipeWalletStorage.
   wipeWalletStorage();
 
-  // 3. Reset Zustand in-memory state so stale data does not appear after wipe.
-  //    MMKV clearing above only affects persistence; live store state is separate.
+  // 3. Reset Zustand in-memory state, which clearing MMKV does not touch.
   useChatStore.getState().clearAll();
   useWalletStore.getState().clearAll();
   usePeerStore.getState().clearAll();
@@ -287,11 +280,8 @@ async function runPanicWipe(): Promise<PanicWipeResult> {
     blePermissionBlocked: false,
     presenceStatus: "online",
     nostrConnected: false,
-    // Tor is reset because it is a privacy *claim*, not just cosmetic state.
-    // The wipe tears the transport down, but this flag drives the "Tor on ·
-    // internet traffic routed" banner, so left set, the UI would keep
-    // promising onion routing that is no longer running. A security indicator
-    // that over-claims is worse than none.
+    // This flag drives the "Tor on · internet traffic routed" banner, so left
+    // set, the UI would keep promising onion routing the wipe has torn down.
     torActive: false,
     torBootstrap: "idle",
     // The gate holding the Nostr transport down while Tor is wanted and no
@@ -302,9 +292,7 @@ async function runPanicWipe(): Promise<PanicWipeResult> {
     nostrBlockedByTor: false,
     bridgeActive: false,
     bridgePeopleAcross: 0,
-    // Also a claim rather than cosmetic state, drawn from traffic that no
-    // longer exists. A first-run state should not open by diagnosing a mesh the
-    // user has just destroyed.
+    // Drawn from the traffic of the mesh just destroyed.
     clockSkewed: false,
     // About an identity this wipe just destroyed.
     identityElsewhere: false,
@@ -319,9 +307,7 @@ async function runPanicWipe(): Promise<PanicWipeResult> {
     // with every other setting. Left set, the Network screen would keep
     // describing a network this phone is no longer publishing on.
     lanState: "off",
-    // Which cells we were listening in is a record of where the user was. It
-    // goes with the mesh that was just destroyed, and null is the honest value
-    // for a device that is no longer listening anywhere.
+    // Which cells we were listening in is a record of where the user was.
     liveGeoCells: null,
     // Cleared, not set, and the caller raises it a moment later if the keychain
     // actually refused something. A wipe that works must not leave the warning
@@ -385,16 +371,9 @@ async function runPanicWipe(): Promise<PanicWipeResult> {
 
   // Tray and Tor, LAST on purpose.
   //
-  // Neither runs before the keys, stores and cache are gone, because both are
-  // slow: dismissing the shade is a native round trip, and wiping Arti polls
-  // for its process to exit before deleting a directory tree. For a gesture
-  // whose threat model is a phone being taken, running them first would spend
-  // the seconds that matter on the notification shade and a Tor consensus
-  // cache while the keys and the messages are still on disk. Neither depends on
-  // the keys existing, so both belong after the data is gone.
-  //
-  // Time-boxed: both are best-effort, but the caller holds the confirm sheet
-  // until this resolves.
+  // Both are slow: dismissing the shade is a native round trip, and wiping Arti
+  // polls for it to stop before deleting a directory tree. Neither depends on
+  // the keys existing, so neither may delay the keys, stores and cache.
   //
   // Dismiss every notification already in the shade. Each carries a sender
   // nickname and a message preview and survives the process, so a wipe that
@@ -420,10 +399,9 @@ async function runPanicWipe(): Promise<PanicWipeResult> {
   //
   // The module rather than tor-routing, deliberately: tor-routing pulls in the
   // BLE native module at import, and this file has to stay loadable without a
-  // native host. Best-effort, like every other step here. The JS side goes
-  // first: the native status listener writes into the very store this wipe
-  // reset above, and the module-level routing flag would otherwise stay true
-  // while the store said false.
+  // native host. The JS side goes first: the native status listener writes into
+  // the store this wipe reset above, and the relay route would stay on a proxy
+  // that has stopped.
   teardownTorState();
   try {
     await settleOr(
@@ -448,9 +426,5 @@ async function runPanicWipe(): Promise<PanicWipeResult> {
   //    makes the next launch pick it up. See endPanicWipe.
   endPanicWipe();
 
-  // Whether the secrets themselves actually went. Everything else above is
-  // best-effort and reported as done; this one the caller has to be able to tell
-  // the user about, because "your keys are destroyed" is the single claim a
-  // panic wipe must never make falsely.
   return { keysDestroyed };
 }

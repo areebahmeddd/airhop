@@ -305,18 +305,13 @@ describe("replay window", () => {
 
 // The seam between Noise and the Double Ratchet.
 //
-// seedRatchet takes the ratchet's root key from `exporterSecret`. Three
-// properties have to hold together, and a change to any one silently breaks or
-// weakens every Airhop-to-Airhop DM, so all three are pinned here.
+// seedRatchet takes the ratchet's root key from `exporterSecret`. A change to
+// any property below silently breaks or weakens every Airhop-to-Airhop DM.
 //
-// The middle one is the easiest to get wrong. `handshakeHash` looks like a
-// seed, since Noise XX mixes both parties' ephemerals into it. It does, but it
-// mixes the ephemeral PUBLIC keys, via mixHash, while the secret DH outputs go
-// into the chaining key via mixKey. Every input to the hash is a byte that went
-// over the air, so a seed taken from it lets an observer who captured the
-// handshake recompute the root key outright. Checking only that the seed is not
-// derivable from the STATIC keys cannot catch that; the transcript itself has
-// to be checked.
+// `handshakeHash` looks like a seed, since Noise XX mixes both parties'
+// ephemerals into it. But it mixes the ephemeral PUBLIC keys, via mixHash; the
+// secret DH outputs go into the chaining key, via mixKey. A seed taken from it
+// would let an observer who captured the handshake recompute the root key.
 describe("Double Ratchet seeding", () => {
   function completeHandshake(iPriv: Uint8Array, rPriv: Uint8Array) {
     const initiator = NoiseHandshake.createInitiator(iPriv);
@@ -335,9 +330,6 @@ describe("Double Ratchet seeding", () => {
   });
 
   test("the seed is NOT the public transcript hash", () => {
-    // The handshake hash is a channel binder and is public by construction.
-    // Anyone who recorded the three packets holds it, so if the seed were equal
-    // to it (or derived from it) the ratchet would be forgeable by a bystander.
     const iKeys = makeKeypair();
     const rKeys = makeKeypair();
     const { i } = completeHandshake(iKeys.priv, rKeys.priv);

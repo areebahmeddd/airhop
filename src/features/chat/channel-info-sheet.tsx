@@ -175,15 +175,11 @@ export default function ChannelInfoSheet({
     }
   }, [channelGeohash]);
 
-  // Which relays carry this cell, and which of them the user added in
-  // Settings. Listed nearest-first, which is how the directory returns them:
-  // unlike the fixed Message relays list, distance is what actually chose these,
-  // so the order carries real information and is left alone.
-  //
-  // Collapsed by default: the count answers "is this reaching the
-  // internet at all", and the list answers "did my own relay get used", which
-  // is the question the Network screen cannot answer on its own because the set
-  // is chosen per cell rather than once.
+  // Relays carrying this cell, in the directory's nearest-first order, since
+  // distance is what chose them. Collapsed by default: the count shows whether
+  // the channel reaches the internet, and the list shows whether the user's own
+  // relay is used, which the Network screen cannot, because the set is chosen
+  // per cell.
   const [relaysExpanded, setRelaysExpanded] = useState(false);
   const customRelays = useSettingsStore((s) => s.customRelays);
   const geoRelayDiscovery = useSettingsStore((s) => s.geoRelayDiscovery);
@@ -193,10 +189,9 @@ export default function ChannelInfoSheet({
       channelGeohash === null
         ? []
         : (getMeshService()?.getGeohashRelays(channelGeohash) ?? []),
-    // The service reads both relay settings out of the store rather than taking
-    // them as arguments, so they are real inputs here even though this closure
-    // does not name them: without them the list would keep showing the relays
-    // from before the user edited the setting.
+    // The service reads both relay settings from the store, so this closure
+    // does not name them. Without them here the list would keep the relays from
+    // before an edit.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [channelGeohash, customRelays, geoRelayDiscovery],
   );
@@ -232,8 +227,8 @@ export default function ChannelInfoSheet({
   // the built-in location channels have none and are public plaintext.
   const isPrivate = channelKeys[channel] !== undefined;
   const overNostr = channelReach[channel] === "ble+nostr";
-  // A private group is also end-to-end encrypted (a signed roster + epoch key),
-  // just via group-store rather than a chat-store channel key.
+  // A private group is also end-to-end encrypted, through group-store rather
+  // than a chat-store channel key.
   const encrypted = isPrivate || isGroup;
   const groupIDHex = isGroup ? groupIDOf(channel) : "";
   const groupMembers = groupRaw?.members ?? [];
@@ -262,10 +257,9 @@ export default function ChannelInfoSheet({
         ? T("chat.info.teleported_desc")
         : T("chat.info.custom_desc"));
 
-  // The at-a-glance facts, computed once so the card below stays declarative:
-  // privacy (is it encrypted), reach (which transports carry it) and location
-  // (the geohash, for geo channels). "unlock" for public, distinct from the
-  // reach row's "globe".
+  // The at-a-glance facts: privacy (is it encrypted) and reach (which
+  // transports carry it). "unlock" for public, distinct from the reach row's
+  // "globe".
   const privacyIcon: FeatherIconName = encrypted ? "lock" : "unlock";
   const privacyColor = encrypted ? Colors.e2ee : Colors.danger;
   const privacyLabel = encrypted
@@ -294,8 +288,7 @@ export default function ChannelInfoSheet({
     reachLabel = T("chat.transport.both");
   }
 
-  // One adaptive caveat under the card: whichever nuance actually matters for
-  // this channel, rather than three stacked explanations.
+  // The one caveat under the card: whichever matters most for this channel.
   const detailHint = isGroup
     ? T("chat.group.reach")
     : isManualGeo
@@ -363,11 +356,9 @@ export default function ChannelInfoSheet({
 
   function handleAddMembers(): void {
     if (addSelected.size === 0) return;
-    // Same as remove: this returns false when we are not the creator, when
-    // none of the picked peers has usable keys, or when the roster would pass
-    // the cap, and unreported all three look identical to success. Success
-    // needs nothing said: the roster below is a live subscription, so the new
-    // members appear in it.
+    // Returns false when this node is not the creator, when none of the picked
+    // peers has usable keys, or when the roster would pass the cap. Success
+    // needs no message: the new members appear in the live roster below.
     const ok =
       getMeshService()?.addGroupMembers(groupIDHex, [...addSelected]) === true;
     setAddSelected(new Set());
@@ -377,12 +368,11 @@ export default function ChannelInfoSheet({
     }
   }
 
-  // One unified member list for all channel kinds. A group's signed roster, a
-  // geo cell's active participants, a private channel's proven key-holders, or
-  // the nearby BLE peers all normalize to the same shape and render identically
-  // (You row, chat action, search). This is a roster, so it lists and counts
-  // you: a group roster already has you, and the others-only lists gain a "You"
-  // row. The header's "nearby" and "active" are presence, and count others only.
+  // One member list for all channel kinds: a group's signed roster, a geo
+  // cell's active participants, a private channel's proven key-holders, or the
+  // nearby BLE peers. This is a roster, so it lists and counts you: a group
+  // roster already has you, and the others-only lists gain a "You" row. The
+  // header's "nearby" and "active" are presence, and count others only.
   //
   // The nearby-peers fallback is right for `#bluetooth`, where radio range is
   // the room, and wrong for anything invite-only, where membership is
@@ -465,8 +455,8 @@ export default function ChannelInfoSheet({
 
   return (
     <BottomSheet visible onClose={onClose} sheetStyle={styles.sheet} scrollable>
-      {/* Corner action at the end, mirroring the pencil on the contact sheet:
-              a location channel with a resolved cell gets a bookmark toggle. */}
+      {/* A location channel with a resolved cell gets a bookmark toggle in the
+          corner, where the contact sheet has its pencil. */}
       {isGeo && geohash !== null && (
         <Pressable
           style={({ pressed }) => [
@@ -490,8 +480,6 @@ export default function ChannelInfoSheet({
         </Pressable>
       )}
 
-      {/* Centered header: icon + name + scope tag, with an optional corner
-              action (bookmark, for location channels). */}
       <View style={styles.headerCenter}>
         <View style={styles.iconWrap}>
           <Feather
@@ -539,9 +527,8 @@ export default function ChannelInfoSheet({
           <Text style={styles.description}>{resolvedDescription}</Text>
         </View>
 
-        {/* At a glance: privacy, reach, and (for a location channel) the
-                geohash, as one compact card. This states what actually happens
-                on the wire; the caveat that matters sits just below it. */}
+        {/* Privacy, reach and (for a location channel) the geohash, with the
+            caveat below. */}
         <View style={styles.factsWrap}>
           <View style={styles.factsCard}>
             <View style={styles.factRow}>
@@ -589,9 +576,8 @@ export default function ChannelInfoSheet({
                     />
                   </Pressable>
                 </View>
-                {/* Relays carrying this cell. Same disclosure idiom as Custom
-                    relays in Settings > Network, so the two screens that talk
-                    about relays behave the same way. */}
+                {/* Relays carrying this cell. Same disclosure pattern as Custom
+                    relays in Settings > Network. */}
                 <View style={styles.factDivider} />
                 <Pressable
                   style={({ pressed }) => [
@@ -644,9 +630,6 @@ export default function ChannelInfoSheet({
           <Text style={styles.factHint}>{detailHint}</Text>
         </View>
 
-        {/* Members: a group's signed roster, a geo cell's active
-                participants, or the nearby BLE peers, one layout for all three,
-                with a "You" row, a search toggle, and a chat action per member. */}
         <View style={styles.section}>
           <View style={styles.memberHeaderRow}>
             <UpperText style={styles.sectionLabel}>
@@ -685,8 +668,6 @@ export default function ChannelInfoSheet({
           )}
 
           <View style={styles.memberList}>
-            {/* You: your own row, no chat action (you can't DM yourself);
-                    the right side reads "You". */}
             {showYouRow && youMatches && (
               <View style={styles.memberRow}>
                 <Avatar
@@ -763,9 +744,7 @@ export default function ChannelInfoSheet({
           </View>
         </View>
 
-        {/* Actions: add members (creator only), then leave. Both full-width
-            pills in one stack, so a group's two management actions read as a
-            pair instead of one sitting under the roster and one below it. */}
+        {/* Add members (creator only), then leave. */}
         {!isDefault ? (
           <View style={styles.actions}>
             {canAddMembers && (
@@ -997,9 +976,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontWeight: FontWeight.medium,
       color: Colors.textMuted,
     },
-    // Relay hosts sit inside the facts card, indented to start under the row's
-    // label rather than its icon: a fact row is a 16px icon plus a Spacing.md
-    // gap, so the hosts hang off the same edge as "Relays" above them.
+    // Relay hosts line up with the row's label: past a 16px icon and a
+    // Spacing.md gap.
     relayList: {
       paddingBottom: Spacing.md,
       paddingStart: 16 + Spacing.md,

@@ -1,0 +1,10 @@
+/* Keys mirror ios/Airhop/Info.plist, the English copy. Guarded by npm run i18n:native. */
+
+"NSBluetoothAlwaysUsageDescription" = "මෙෂ් ජාලයේ අසල උපාංග සමඟ සන්නිවේදනය කිරීමට Airhop බ්ලූටූත් භාවිත කරයි.";
+"NSLocalNetworkUsageDescription" = "විශාල දත්ත හුවමාරු (වීඩියෝ, විශාල ගොනු) සඳහා අසල උපාංගවලට සෘජුව සම්බන්ධ වීමට Airhop ප්‍රාදේශීය ජාලය භාවිත කරයි.";
+"NSCameraUsageDescription" = "සම්බන්ධතාවක QR කේතය ස්කෑන් කිරීමට, සහ අසල සිටින අය සමඟ බෙදා ගැනීමට ඡායාරූප සහ වීඩියෝ ගැනීමට Airhop කැමරාව භාවිත කරයි.";
+"NSMicrophoneUsageDescription" = "හඬ සහ වීඩියෝ සටහන් පටිගත කිරීමට සහ අසල සිටින අයට සජීවී හඬ රැගෙන යාමට Airhop මයික්‍රොෆෝනය භාවිත කරයි.";
+"NSPhotoLibraryUsageDescription" = "මෙෂ් ජාලය හරහා රූප සහ වීඩියෝ බෙදා ගැනීමට Airhop ඔබේ ඡායාරූප පුස්තකාලයට ප්‍රවේශ වේ.";
+"NSPhotoLibraryAddUsageDescription" = "ඔබ ඡායාරූපයක් හෝ වීඩියෝවක් සුරැකීමට තෝරන විට, සහ ඔබේ QR කේතය බාගන්නා විට, Airhop ඒවා ඔබේ ඡායාරූප පුස්තකාලයට සුරකියි.";
+"NSFaceIDUsageDescription" = "මෙය ඔබ බව තහවුරු කිරීමට Airhop Face ID භාවිත කරයි: යෙදුම් අගුල ක්‍රියාත්මක විට යෙදුම විවෘත කිරීමට, සහ ඔබේ ප්‍රතිසාධන වචන පෙළ පෙන්වීමට හෝ ඔබේ අනන්‍යතාව නව දුරකථනයකට ගෙන යාමට පෙර.";
+"NSLocationWhenInUseUsageDescription" = "ඔබව අසල ප්‍රදේශවල ස්ථාන නාලිකාවල (වීදි කොටස, නගරය, කලාපය) තැබීමට Airhop ඔබේ ආසන්න ස්ථානය භාවිත කරයි. ඔබේ නිවැරදි ස්ථානය කිසිවිටෙක ඔබේ උපාංගයෙන් පිටතට නොයයි.";

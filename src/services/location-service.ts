@@ -58,13 +58,10 @@ export async function hasLocationPermission(): Promise<boolean> {
   }
 }
 
-// The same reading, keeping the distinction a boolean throws away: whether the
-// OS will still show its prompt.
-//
-// The Permissions screen needs this: a permanently denied location must not
-// render as an ordinary "Allow" whose tap is a silent no-op, the one state where
-// the only useful action is a trip to Settings. Everything that just wants a
-// yes/no keeps using hasLocationPermission.
+// The same reading, plus whether the OS will still show its prompt. The
+// Permissions screen needs it: a permanently denied location must not render as
+// an ordinary "Allow" whose tap does nothing, when only a trip to Settings
+// helps.
 export async function locationPermissionState(): Promise<{
   granted: boolean;
   canAskAgain: boolean;
@@ -77,10 +74,9 @@ export async function locationPermissionState(): Promise<{
       canAskAgain,
     };
   } catch {
-    // Unreadable. "Can ask again" is the recoverable guess: it offers the
-    // prompt, which is harmless if it turns out to be a no-op, where guessing
-    // blocked would send someone to Settings for a permission they could have
-    // granted in place.
+    // Unreadable. "Can ask again" is the recoverable guess: a prompt that turns
+    // out to be a no-op is harmless, where guessing blocked would send someone
+    // to Settings for a permission they could have granted in place.
     return { granted: false, canAskAgain: true };
   }
 }

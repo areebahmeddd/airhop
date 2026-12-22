@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="mesh_channel_name">Δίκτυο mesh</string>
+  <string name="mesh_channel_description">Διατηρεί το mesh του Airhop ενεργό στο παρασκήνιο</string>
+  <string name="mesh_notification_title">Το mesh του Airhop είναι ενεργό</string>
+  <string name="mesh_notification_text">Εντοπισμός και αναμετάδοση κοντινών μηνυμάτων</string>
+  <string name="mesh_notification_stop">Διακοπή mesh</string>
+  <string name="mesh_bluetooth_off">Bluetooth ανενεργό · χωρίς σάρωση</string>
+  <string name="widget_label">Άτομα εντός εμβέλειας</string>
+  <string name="widget_description">Άτομα εντός εμβέλειας και πότε μετρήθηκαν</string>
+  <string name="widget_nobody">κανείς εντός εμβέλειας</string>
+  <string name="widget_as_of">στις %1$s</string>
+  <string name="widget_paused">Το mesh σε παύση</string>
+  <string name="widget_unset">Ανοίξτε το Airhop</string>
+  <string name="widget_stale">Ανοίξτε το Airhop για ανανέωση</string>
+  <plurals name="mesh_notification_peers">
+    <item quantity="one">%1$s άτομο εντός εμβέλειας</item>
+    <item quantity="other">%1$s άτομα εντός εμβέλειας</item>
+  </plurals>
+  <plurals name="widget_in_range" tools:ignore="ImpliedQuantity">
+    <item quantity="one">άτομο εντός εμβέλειας</item>
+    <item quantity="other">άτομα εντός εμβέλειας</item>
+  </plurals>
+</resources>

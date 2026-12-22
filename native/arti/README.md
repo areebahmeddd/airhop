@@ -1,6 +1,6 @@
 # Airhop's Embedded Tor Client
 
-One Rust crate, compiled twice: a static library linked into the iOS app and a shared object loaded by the Android app. Both expose the same operations, so "Tor is on" means the same thing on either phone and there is one implementation to fix when it does not.
+One Rust crate, compiled twice: a static library linked into the iOS app and a shared object loaded by the Android app. Both expose the same operations, so "Tor is on" means the same thing on either phone.
 
 The app gets a SOCKS5 listener on `127.0.0.1:39050` and a status word. There is no `tor` binary, no `torrc`, no control port, and no third-party app to install.
 
@@ -58,14 +58,14 @@ Neither script trusts its toolchain:
 - **That the client starts.** `cargo test` runs the lifecycle test in `src/lib.rs` on the host before any ABI is cross compiled. Everything else on this list reads the finished library rather than calling it, so a crate that aborts on its first `start` passes all of them.
 - **Exported symbols.** Every entry point the Swift and Kotlin sides bind, in every slice. A symbol present in one architecture and missing from another is what a partial rebuild produces, and the linker only catches it when somebody happens to build for that architecture.
 - **16 KiB page alignment** (Android). Google Play requires it. Read back with `llvm-readelf`, never assumed from the toolchain default.
-- **No build-machine paths.** An absolute path from a developer's disk inside a shipped binary is both a reproducibility failure and a small leak about whoever built it.
+- **No build-machine paths.** An absolute path from a developer's disk breaks reproducibility and leaks who built the binary.
 
 ## Updating Arti
 
 1. Bump `arti-client` and `tor-rtcompat` in `Cargo.toml` and `ARTI_CLIENT_VERSION` in `TOOLCHAIN.env`.
 2. Regenerate `Cargo.lock` and **review every dependency change**. This is a Tor client, so the dependency graph is part of the security review.
 3. Rebuild both platforms, re-record the hashes, and update the `arti` entry in `src/data/licenses.ts`.
-4. Read the upstream changelog for API and cargo-feature breaks. Both happen. A dropped feature is the easy case, since it fails at resolve time with a list of what is available. An API change fails at compile time in `lib.rs`.
+4. Read the upstream changelog for API and cargo-feature breaks. A dropped feature fails at resolve time with a list of what is available. An API change fails at compile time in `lib.rs`.
 5. Run `cargo audit` in this directory, by hand rather than in CI, as with govulncheck for the transports. These findings are known and accepted:
    - RUSTSEC-2023-0071 (`rsa`): a timing attack on decryption, while Arti only verifies RSA signatures.
    - RUSTSEC-2024-0436 (`paste`), RUSTSEC-2025-0141 (`bincode`) and RUSTSEC-2026-0542 (`humantime`): unmaintained.
@@ -81,13 +81,13 @@ Run the container build twice from clean and confirm `SHA256SUMS.android` does n
 
 **Features.** `rustls`, not `native-tls`, so there is no OpenSSL and no dependence on the platform trust store beneath the circuit. `compression` is an upstream default that `default-features = false` would otherwise drop, and it matters on mobile: uncompressed directory downloads cost bandwidth.
 
-**Bridges are an argument to `start`, not a setter beside it.** They are fixed when the client is constructed, so a setter called afterwards would silently do nothing. Anything that cleared it would let a later start take a direct route for a user who asked not to have one. The transports themselves live in [`native/iptproxy`](../iptproxy); this crate only receives the loopback ports they landed on.
+**Bridges are an argument to `start`, not a setter beside it.** They are fixed when the client is constructed, so a setter called afterwards would silently do nothing, and clearing it would let a later start go direct for a user who asked for a bridge. The transports themselves live in [`native/iptproxy`](../iptproxy); this crate only receives the loopback ports they landed on.
 
 **A cryptographic provider is chosen here.** rustls needs one and arti does not pick. `tor-rtcompat` takes rustls with no provider feature and requires the application to install one. Without it, rustls panics inside `TorClient::builder`. `ring` rather than the `aws-lc-rs` upstream prefers, because aws-lc-rs needs cmake and libclang inside the container for three Android ABIs and two Apple slices, while ring builds with the NDK clang and is already in the graph under `rustls-webpki`. The cost is the hybrid post-quantum handshake aws-lc-rs would add. Both the cargo feature and an explicit `install_default` are set, because feature unification is something a later dependency change can undo silently.
 
 **`libc` is held at 0.2.189 in `Cargo.lock`, and `mio` at 1.2.4, the last release that accepts it.** `tor-memquota` needs `sysinfo` 0.38, whose Apple process code calls `proc_pidinfo`, which `libc` 0.2.190 and later declare for macOS only, so the iOS slices fail to compile. A `cargo update` that raises either has to wait for a `sysinfo` that builds for iOS against the newer `libc`.
 
-**Panics are caught, not aborted.** Unwinding across an FFI boundary is undefined behavior, so every entry point runs inside `catch_panic`, which returns `AIRHOP_TOR_ERR_PANIC` and puts the message in the status summary. Aborting is the simpler way to be sound and the wrong trade: it takes the Bluetooth mesh, the wallet and the courier store with it, none of which depend on Tor.
+**Panics are caught, not aborted.** Unwinding across an FFI boundary is undefined behavior, so every entry point runs inside `catch_panic`, which returns `AIRHOP_TOR_ERR_PANIC` and puts the message in the status summary. Aborting would also be sound, but it would take down the Bluetooth mesh, the wallet and the courier store, none of which depend on Tor.
 
 **The listener binds before bootstrap.** `start` returns only once the port is accepting, so a caller that gets `AIRHOP_TOR_OK` may dial immediately. This is also why neither platform needs to probe the port to find out whether it is up.
 

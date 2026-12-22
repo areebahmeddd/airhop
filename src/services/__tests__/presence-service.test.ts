@@ -68,9 +68,7 @@ describe("presence transitions", () => {
     applyPresence("away", "someone");
     applyPresence("online", "someone");
 
-    // Restarting alone is not enough: the mesh would scan and relay while the
-    // controller still held the Invisible choice, advertising to nobody while
-    // reporting itself Online.
+    // Restarting alone is not enough: the controller still holds Invisible.
     expect(mockStart).toHaveBeenCalledWith("someone");
     expect(mockSetDiscoverable).toHaveBeenLastCalledWith(true);
     expect(useMeshStateStore.getState().presenceStatus).toBe("online");

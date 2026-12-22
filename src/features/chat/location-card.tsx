@@ -1,9 +1,8 @@
 // A place, rendered inside a message bubble.
 //
 // No map, by design. Tiles are an HTTP call to somebody's server: a
-// fingerprint, a dependency, and a gray square in exactly the conditions this
-// app exists for. What a person in a crowd needs is a direction and a distance,
-// which is what this draws.
+// fingerprint, a dependency, and a gray square when offline. The card draws a
+// direction and a distance instead.
 //
 // The arrow points against true north marked on the card, not against how the
 // phone is held: a compass heading would need a subscription and would swing
@@ -67,8 +66,7 @@ function formatMeters(meters: number): string {
   return `${formatNumber(value)} ${unit}`;
 }
 
-// Keyed the way `compassPoint` names them, so this is a lookup rather than a
-// switch that can fall out of step with the eight points.
+// Keyed the way `compassPoint` names them.
 const DIRECTION_KEYS = {
   n: "chat.location.direction.n",
   ne: "chat.location.direction.ne",
@@ -106,11 +104,11 @@ export default function LocationCard({
   // good without a location grant.
   const [here, setHere] = useState<Point | null>(null);
 
-  // Read once per card, and only against an existing grant. Never prompts:
-  // somebody else's pin is theirs to read, not a reason to raise a permission
-  // dialog, and the card says what is missing instead. `getFreshLocation` holds
-  // "here" to the age and accuracy a sent pin must meet, and shares one fix
-  // across the cards in a thread.
+  // Read once per card, and only against an existing grant: reading somebody
+  // else's pin is no reason to raise a permission dialog, and the card says
+  // what is missing instead. `getFreshLocation` holds "here" to the age and
+  // accuracy a sent pin must meet, and shares one fix across the cards in a
+  // thread.
   useEffect(() => {
     if (isMine) return;
     let alive = true;
@@ -140,8 +138,7 @@ export default function LocationCard({
   return (
     <View style={styles.card}>
       <View style={styles.header}>
-        {/* A ring with a north mark and an arrow rotated to the bearing, so
-            the drawing carries the same fact the words do. */}
+        {/* A ring with a north mark and an arrow rotated to the bearing. */}
         <View style={styles.dial}>
           <Text style={[styles.northMark, isMine && styles.secondaryMine]}>
             N
@@ -174,13 +171,11 @@ export default function LocationCard({
               })}
             </Text>
           ) : (
-            // No fix of our own, so nothing to measure from. Said plainly
-            // rather than drawn as an arrow pointing nowhere.
+            // No fix of our own, so nothing to measure from.
             <Text style={styles.muted}>{T("chat.location.no_fix")}</Text>
           )}
-          {/* The age of the fix, not of the message, and its accuracy when
-              the OS gave one: a stale or approximate point is the one way
-              this card can mislead. */}
+          {/* The age of the fix, not of the message, and its accuracy when the
+              OS gave one, so a stale or approximate point does not mislead. */}
           <Text style={[styles.muted, isMine && styles.secondaryMine]}>
             {pin.accuracyM === undefined
               ? formatAgo(pin.takenAtMs)
@@ -191,8 +186,7 @@ export default function LocationCard({
         </View>
       </View>
 
-      {/* Both sides: checking what you sent is as reasonable as opening what
-          you were sent. */}
+      {/* Shown on both sides, so a sender can check what they sent. */}
       <Pressable
         style={({ pressed }) => [styles.action, pressed && styles.pressed]}
         onPress={() => openInMaps(pin)}

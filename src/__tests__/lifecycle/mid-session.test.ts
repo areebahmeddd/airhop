@@ -52,8 +52,7 @@ function resetStores(): void {
 }
 
 // A signed ANNOUNCE from `peer`, as a neighbor sends one the moment a link
-// comes up. Without it the mesh has never heard of anyone on the link, and a
-// scenario about losing a peer has no peer to lose.
+// comes up. Without it the mesh has never heard of anyone on the link.
 function announceFrom(peer: Identity, nickname: string): string {
   const packet: Packet = {
     type: PacketType.ANNOUNCE,
@@ -301,9 +300,8 @@ describe("mid-session radio chaos and lifecycle", () => {
     await os.advance(3000);
 
     const presence = useMeshStateStore.getState().presenceStatus;
-    // Stopping the mesh was a deliberate choice, made from outside the app.
-    // Reopening must NOT quietly undo it: that would be the app overruling a
-    // decision the user just made, from an event they did not trigger.
+    // Stopping the mesh was a deliberate choice, made from outside the app, so
+    // reopening must not quietly undo it.
     v.check(
       "reopening does not silently restart a mesh the user stopped",
       presence === "away" && !native.scanning,
@@ -313,7 +311,7 @@ describe("mid-session radio chaos and lifecycle", () => {
       "the background service is released, so no notification outlives the mesh",
       !os.foregroundServiceRunning,
     );
-    // What it must do instead is offer the way back where the user is looking.
+    // What it must do instead is offer the way back.
     const paused = computeMeshBanners({
       presenceStatus: presence,
       bleBlocker: useMeshStateStore.getState().bleBlocker,
@@ -332,7 +330,6 @@ describe("mid-session radio chaos and lifecycle", () => {
       `banner: ${JSON.stringify(paused[0])}`,
     );
 
-    // And that button works.
     applyPresence("online", "tester");
     await os.advance(3000);
     v.check(

@@ -12,12 +12,9 @@
 //     while charging, would flip modes repeatedly, and every flip restarts the
 //     scanner, which costs more than it saves.
 //   * The policy lives in TypeScript rather than in the native module, because
-//     the radios are already owned by one reconciler (radio-controller.ts) and
-//     "how hard" belongs next to "whether at all". It also makes the decision a
-//     pure function, so it is tested here rather than on a device.
-//
-// Native keeps only the mechanism: it observes the battery, reports it, and
-// applies whichever mode it is told. No policy on that side.
+//     the radios are already owned by one reconciler (radio-controller.ts), and
+//     a pure function can be tested without a device. Native observes the
+//     battery, reports it, and applies whichever mode it is told.
 
 export type PowerMode =
   "performance" | "balanced" | "power-saver" | "ultra-low-power";
@@ -82,8 +79,7 @@ export function bandFor(
 //
 // Foreground on battery is BALANCED rather than PERFORMANCE on purpose: a
 // balanced scan still discovers peers in seconds, which is fast enough for
-// somebody watching the Mesh tab, and reserving the most expensive setting for
-// "plugged in" is what keeps the app from being the reason a phone dies.
+// somebody watching the Mesh tab.
 export function modeFor(
   inputs: PowerInputs,
   previousBand: BatteryBand | null = null,

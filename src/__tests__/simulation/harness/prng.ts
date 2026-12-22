@@ -1,12 +1,8 @@
-// Deterministic randomness, because chaos you cannot replay is noise.
+// Deterministic randomness. Every scenario draws its faults from one of these,
+// seeded from a number the scenario prints, so a failing soak run can be
+// repeated on any machine.
 //
-// Every scenario draws its faults from one of these, seeded from a number the
-// scenario prints. A soak run that fails on seed 91744 fails on seed 91744
-// again, on any machine, forever, which is the difference between "the fuzzer
-// found something" and "the fuzzer found something and we can go look at it".
-//
-// xorshift128 rather than Math.random for exactly that reason, and rather than
-// a dependency because it is twenty lines.
+// xoshiro128**, seeded through mulberry32, rather than a dependency.
 
 export class Prng {
   private s0: number;
@@ -15,8 +11,7 @@ export class Prng {
   private s3: number;
 
   constructor(readonly seed: number) {
-    // splitmix64-style expansion so neighboring seeds do not produce
-    // correlated streams. Seed 1 and seed 2 must look nothing alike.
+    // Expanded so neighboring seeds do not produce correlated streams.
     let x = seed >>> 0 || 0x9e3779b9;
     const next = (): number => {
       x = (x + 0x6d2b79f5) >>> 0;

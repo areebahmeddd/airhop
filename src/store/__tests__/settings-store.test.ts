@@ -51,8 +51,8 @@ describe("customRelays", () => {
 
   it("accepts up to MAX_CUSTOM_RELAYS and refuses the rest", () => {
     // The cap is what lets NostrClient size its per-call ceiling to hold the
-    // cell's interop set plus every pinned relay. Without a bound here, a long
-    // list would start getting trimmed again and pinned relays would go quiet.
+    // cell's interop set plus every pinned relay. Without it a long list would
+    // be trimmed and pinned relays would go quiet.
     for (let i = 0; i < MAX_CUSTOM_RELAYS + 3; i++) {
       state().addCustomRelay(`relay${i}.example.com`);
     }
@@ -200,9 +200,6 @@ describe("customRelays rehydration", () => {
   });
 });
 
-// A setting whose default is the load-bearing part: the wrong one silently
-// harms the person least likely to go looking for it, so it is pinned rather
-// than left to be noticed.
 describe("media retention", () => {
   it("offers only bounded windows, never keep-forever", () => {
     // The threat model says an attachment must not outlive its conversation.
@@ -215,9 +212,8 @@ describe("media retention", () => {
   });
 
   it("returns to the seven-day default on a panic wipe", () => {
-    // Seven days is the default. A wipe leaves a first-run device. Inheriting
-    // the previous person's 30-day window would leave the next one holding
-    // media longer than the default promises, without ever having chosen it.
+    // A wipe leaves a first-run device. Inheriting the previous person's 30-day
+    // window would keep the next one's media longer than the default promises.
     useSettingsStore.getState().setMediaRetentionDays(30);
     useSettingsStore.getState().reset();
     expect(state().mediaRetentionDays).toBe(7);

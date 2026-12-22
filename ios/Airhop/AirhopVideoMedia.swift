@@ -679,7 +679,7 @@ final class VideoMp4Writer {
   private static let readyTimeout: TimeInterval = 0.25
   // The last video sample has no successor to take its length from.
   private static let fallbackFrameDurationUs: Int64 = 66_666
-  // About two minutes; a longer dropout ends the stream anyway.
+  // About 2 minutes; a longer dropout ends the stream anyway.
   private static let maxSilenceFrames = 2_000
 
   let url: URL

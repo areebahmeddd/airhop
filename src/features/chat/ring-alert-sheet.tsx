@@ -125,8 +125,7 @@ export default function RingAlertSheet(): React.JSX.Element {
     }
     let pulse: ReturnType<typeof setInterval> | null = null;
     let canceled = false;
-    // Haptics only where the loop could not start, so a phone in silent mode
-    // still says something under the thumb.
+    // Haptics only where the loop could not start, as in silent mode.
     void startRingAlert(remainingMs).then((ringing) => {
       if (ringing || canceled) return;
       ringPulse();

@@ -3,7 +3,7 @@
 // iOS's RCTEventEmitter sends nothing while its listener count is zero, and
 // only the module's own addListener raises it. A subscription made through
 // DeviceEventEmitter alone works on Android and is silent on an iPhone, so
-// every Airhop module's events are checked here against the calls its module
+// every Airhop module's events are checked here against the calls that module
 // received.
 
 jest.mock("@bridge/NativeAirhopBLE", () => ({

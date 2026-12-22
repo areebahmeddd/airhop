@@ -1,0 +1,10 @@
+/* Keys mirror ios/Airhop/Info.plist, the English copy. Guarded by npm run i18n:native. */
+
+"NSBluetoothAlwaysUsageDescription" = "Airhop itilize Bluetooth pou kominike ak aparèy ki toupre sou mesh la.";
+"NSLocalNetworkUsageDescription" = "Airhop itilize rezo lokal la pou konekte dirèkteman ak aparèy ki toupre pou transfè ki bezwen anpil kapasite (videyo, gwo fichye).";
+"NSCameraUsageDescription" = "Airhop itilize kamera a pou eskane kòd QR yon kontak, epi pou pran foto ak videyo pou pataje ak moun toupre.";
+"NSMicrophoneUsageDescription" = "Airhop itilize mikwofòn nan pou anrejistre mesaj vwa ak mesaj videyo, epi pou pote vwa an dirèk bay moun toupre.";
+"NSPhotoLibraryUsageDescription" = "Airhop gen aksè nan galri foto ou pou pataje foto ak videyo sou mesh la.";
+"NSPhotoLibraryAddUsageDescription" = "Airhop anrejistre foto ak videyo nan galri foto ou lè ou chwazi anrejistre youn, ak lè ou telechaje kòd QR ou.";
+"NSFaceIDUsageDescription" = "Airhop itilize Face ID pou konfime se ou: pou louvri aplikasyon an lè kadna aplikasyon an limen, ak anvan li montre fraz rekiperasyon ou oswa transfere idantite ou sou yon nouvo telefòn.";
+"NSLocationWhenInUseUsageDescription" = "Airhop itilize lokalizasyon apwoksimatif ou pou mete w nan chanèl zòn ki toupre (blòk, vil, rejyon). Pozisyon egzak ou pa janm kite aparèy ou.";

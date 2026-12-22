@@ -1,6 +1,6 @@
 # Airhop: Glossary
 
-Short definitions of the terms used across the docs and the code, for anyone reading them for the first time. Each entry says what the term means and where Airhop uses it. The behavior itself is specified in [ARCHITECTURE.md](../spec/ARCHITECTURE.md) and the constants in [PROTOCOLS.md](../spec/PROTOCOLS.md). For how bitchat does the same things, see [BITCHAT.md](BITCHAT.md).
+Short definitions of the terms used across the docs and the code, for anyone reading them for the first time. The behavior itself is specified in [ARCHITECTURE.md](../spec/ARCHITECTURE.md) and the constants in [PROTOCOLS.md](../spec/PROTOCOLS.md). For how bitchat does the same things, see [BITCHAT.md](BITCHAT.md).
 
 ## Airhop and bitchat Terms
 
@@ -74,7 +74,7 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 **NIP (Nostr Implementation Possibility)**: A numbered Nostr specification. The full list is at [github.com/nostr-protocol/nips](https://github.com/nostr-protocol/nips).
 
-**[NIP-17](https://github.com/nostr-protocol/nips/blob/master/17.md)**: Nostr private direct messages, wrapped in gift wrap so relays see neither sender, recipient nor content.
+**[NIP-17](https://github.com/nostr-protocol/nips/blob/master/17.md)**: Nostr private direct messages, wrapped in gift wrap so a relay sees the recipient's key but neither the sender nor the content.
 
 **[NIP-29](https://github.com/nostr-protocol/nips/blob/master/29.md)**: Relay-managed groups. Not used, because it puts membership enforcement on a relay ([ARCHITECTURE.md section 7](../spec/ARCHITECTURE.md#nip-29-was-not-used)).
 

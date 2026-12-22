@@ -4,19 +4,14 @@
 //
 //   "By tapping Get started, you agree to our Terms of Service and Privacy Policy."
 //
-// where two of those spans are tappable links. The tempting version concatenates
-// three <Text> fragments, and it is wrong in most languages: German puts the
-// verb at the end, Arabic and Persian read the other way, and Japanese has no
-// "our ... and ..." to split on. Any translator handed three fragments has to
-// translate half a sentence three times and cannot reorder them.
+// where two of those spans are tappable links. Concatenating three <Text>
+// fragments is wrong in most languages: German puts the verb at the end, Arabic
+// and Persian read the other way, and Japanese has no "our ... and ..." to
+// split on. A translator handed three fragments cannot reorder them.
 //
 // So the whole sentence stays one string with named placeholders, and the
 // placeholders are filled with React nodes rather than text. The translator
 // moves `{terms}` wherever their language puts it, and the link goes with it.
-//
-// This is the same idea as react-i18next's <Trans>, minus the HTML-ish tag
-// parsing, which is not needed here and is the part that makes <Trans> hard
-// to hand to a translator.
 
 import { stripInvisibles } from "@utils/strip-invisibles";
 import React from "react";

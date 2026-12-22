@@ -1,33 +1,24 @@
-// How long a conversation has been going unanswered by the transport.
+// How long a conversation has gone without any proof of delivery.
 //
 // A DM that was published but never delivered looks exactly like one sent a
-// minute ago: a single tick, and nothing else. Over weeks that is far too quiet
-// to notice, and it is the shape of every permanent disappearance: a peer who
-// uninstalled, lost their phone, or panic-wiped and came back as a new identity
-// (which is unlinkable by design, so no app can ever say which).
-//
-// Two rules keep this honest.
+// minute ago: a single tick. Over weeks that is too quiet to notice, and it is
+// all a permanent disappearance leaves: a peer who uninstalled, lost their
+// phone, or panic-wiped and came back as a new, unlinkable identity.
 //
 // It is INFORMATIONAL, never a status. Marking these failed would be wrong:
-// gift wraps sit on relays and the inbox asks for them with no lower time bound,
-// so a peer who returns after three weeks genuinely does receive everything. The
-// message is not lost; it is unconfirmed, and those are different claims.
+// gift wraps sit on relays and the inbox asks for them with no lower time
+// bound, so a peer who returns after three weeks still receives everything.
 //
 // It keys on DELIVERY, never on replies. Someone reading and choosing not to
-// answer is a normal conversation, and nagging about it would be the app
-// commenting on a relationship. What is worth saying is that nothing has
-// reached them.
+// answer is a normal conversation.
 
 import type { ChatMessage } from "@store/chat-store";
 
 // How long without any confirmation before it is worth saying.
 //
-// Matched to the outbox's own TTL, which is the app's existing judgment about
-// when a message stops being worth chasing ("a week-old 'hi' is noise, not a
-// message"). Shorter would fire on an ordinary holiday; much longer and the
-// answer arrives too late to act on. A week of sending into silence is a fact
-// about the transport rather than about the other person, which is why it can
-// be said plainly without guessing why.
+// Matched to the outbox's own TTL, when the app stops chasing a message.
+// Shorter would fire on an ordinary holiday; much longer and the answer arrives
+// too late to act on.
 export const DELIVERY_SILENCE_MS = 7 * 24 * 60 * 60 * 1000;
 
 // Whether this message is itself proof the other side received something.
@@ -44,9 +35,8 @@ function isConfirmed(msg: ChatMessage): boolean {
 // is nothing worth saying: a healthy conversation, one with no outgoing messages
 // at all, or one whose silence is still inside the window.
 //
-// Returning the OLDEST unconfirmed send rather than the newest is what makes the
-// date mean something. It answers "since when has this been going nowhere",
-// which is the question a reader has, instead of "when did you last try".
+// Returns the OLDEST unconfirmed send, which answers "since when has nothing
+// got through" rather than "when did you last try".
 export function unconfirmedSince(
   messages: readonly ChatMessage[],
   nowMs: number,

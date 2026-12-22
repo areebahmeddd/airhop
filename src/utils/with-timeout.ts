@@ -1,27 +1,25 @@
 // Bound a promise that has no business taking forever.
 //
-// An unbounded await on the launch path is a way for the app to never open. Two
+// An unbounded await on the launch path can keep the app from ever opening. Two
 // that must always be bounded:
 //
 //   * `readSecret` for the identity, which gates the whole first render. A
 //     Keystore that stalls leaves a bare background-colored screen with no
-//     text, no spinner and no way out, which looks exactly like a hung splash.
+//     text, no spinner and no way out.
 //   * `PermissionsAndroid.requestMultiple`, whose promise is tied to the
 //     permission dialog's activity. The dialog runs in another process, and an
 //     Activity destroyed or recreated while it is up orphans the promise. Held
-//     behind that await, the mesh never starts: a phone that never scans and a
-//     Mesh tab stuck on "starting" for the session.
+//     behind that await, the mesh never starts for the session.
 //
-// Neither of those is a state the app can detect from the inside, because a
-// promise that will never settle is indistinguishable from one that is about to.
-// The only defense is a deadline.
+// A promise that will never settle is indistinguishable from one that is about
+// to, so the only defense is a deadline.
 //
 // A timeout is NOT an error here. Every caller has a defensible answer for "we
 // do not know yet" (re-onboard, ask again later, let the reconciler read the
-// device itself), so this resolves with a fallback rather than rejecting, and
-// the caller stays linear. A late-arriving real answer is ignored: whatever the
-// fallback set in motion has already happened, and applying a stale result on
-// top of it is how you get two identities or two prompts.
+// device itself), so this resolves with a fallback rather than rejecting. A
+// late real answer is ignored: the fallback has already been acted on, and
+// applying a stale result on top of it is how you get two identities or two
+// prompts.
 
 // Resolve with `fallback` if `promise` has not settled within `ms`.
 //
@@ -58,10 +56,9 @@ export function withTimeout<T>(
   });
 }
 
-// The same, for a promise whose rejection is as uninteresting as its silence.
-// Used where the caller's only question is "did we get an answer in time", and
-// a native module that is missing, older, or refusing is answered the same way
-// as one that never replied.
+// The same, with a rejection treated as silence, for a caller whose only
+// question is "did we get an answer in time". A native module that is missing,
+// older, or refusing is answered the same way as one that never replied.
 export function settleOr<T>(
   promise: Promise<T>,
   ms: number,

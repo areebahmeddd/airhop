@@ -258,11 +258,10 @@ describe("reservations", () => {
   });
 
   it("never lets a reused id replace a reservation with different coins", () => {
-    // The case the check above cannot reach. Retrying with the SAME coins is
-    // refused either way, because those coins are no longer spendable. Retrying
-    // with DIFFERENT ones is only refused by the id check, and without it the
-    // reservation is overwritten: the first coins are then in neither the
-    // spendable pool nor any reservation, so the balance simply loses them.
+    // Retrying with the SAME coins is refused either way, because they are no
+    // longer spendable. Retrying with DIFFERENT ones is refused only by the id
+    // check. Without it the reservation is overwritten, and the first coins are
+    // then in neither the spendable pool nor any reservation.
     const first = makeProof(32, "first");
     const second = makeProof(8, "second");
     state().addProofs(MINT, "sat", [first, second]);

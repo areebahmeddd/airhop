@@ -1,0 +1,10 @@
+/* Written from android/app/src/main/res/values-ht/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"mesh_bluetooth_off" = "Bluetooth etenn · li pa chèche";
+"widget_label" = "Moun toupre";
+"widget_description" = "Moun toupre, ak lè yo te konte yo";
+"widget_nobody" = "pèsonn toupre";
+"widget_as_of" = "a %1$@";
+"widget_paused" = "Mesh la an poz";
+"widget_unset" = "Louvri Airhop";
+"widget_stale" = "Louvri Airhop pou rafrechi";

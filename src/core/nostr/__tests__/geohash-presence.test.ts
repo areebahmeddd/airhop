@@ -9,7 +9,7 @@ import {
   nextHeartbeatDelayMs,
 } from "../geohash-presence";
 
-// Two points ~1km apart in central London, and one far away.
+// Two points ~1 km apart in central London, and one far away.
 const LONDON = { lat: 51.5074, lng: -0.1278 };
 const LONDON_NEARBY = { lat: 51.5145, lng: -0.127 };
 const TOKYO = { lat: 35.6762, lng: 139.6503 };

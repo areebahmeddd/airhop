@@ -213,8 +213,7 @@ export class IosBleModule implements BleNativeModule {
     this.applyState();
   }
 
-  // Answers honestly before any manager exists, by building the
-  // one shared manager here rather than reading a nil.
+  // Answers before any manager exists, by building the one shared manager here.
   async getRadioState(): Promise<RadioStateReport> {
     const manager = this.ensureCentralManager();
     let authorization: RadioStateReport["authorization"];
@@ -230,8 +229,6 @@ export class IosBleModule implements BleNativeModule {
       supported: manager.state !== "unsupported" && this.os.hasBluetooth,
       poweredOn: manager.state === "poweredOn",
       authorization,
-      // Never gates BLE on iOS: CoreBluetooth has no location coupling to
-      // assert away, so there is nothing for the blocker to consider.
       // CoreBluetooth exposes no scan-rate control, so a battery reading would
       // have nothing to drive.
       batteryPercent: -1,
@@ -301,7 +298,7 @@ export class IosBleModule implements BleNativeModule {
     this.peripheralLinks.clear();
   }
 
-  // The method that can leave an iPhone invisible.
+  // A missed rebuild here leaves the iPhone undiscoverable.
   private peripheralManagerDidUpdateState(): void {
     const state = this.peripheralManager?.state ?? "unknown";
     switch (state) {
@@ -395,12 +392,11 @@ export class IosBleModule implements BleNativeModule {
 
   radioPort: RadioPort | null = null;
 
-  // The rule that costs iPhone-to-Android discovery: once the app leaves the
-  // foreground CoreBluetooth moves the service UUID into the advertisement
-  // overflow area and drops the local name, so only another iOS device scanning
-  // for that exact UUID can still see it. Modeled here rather than in the
-  // medium because it is a property of THIS radio, and the medium only has to
-  // ask whether the far side is an iPhone.
+  // Once the app leaves the foreground CoreBluetooth moves the service UUID
+  // into the advertisement overflow area and drops the local name, so only
+  // another iOS device scanning for that exact UUID can still see it. A
+  // property of this radio, so it is modeled here; the medium only asks whether
+  // the scanner is an Android phone.
   get discoverable(): boolean {
     return this.advertising;
   }
@@ -487,5 +483,3 @@ export class IosBleModule implements BleNativeModule {
     });
   }
 }
-
-export { EVT_ADAPTER_STATE, EVT_LINK_CONNECTED, EVT_LINK_DISCONNECTED };

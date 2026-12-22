@@ -22,9 +22,8 @@ import { resolveDisplayName } from "@utils/peer-display-name";
 import { finalizeEvent, type Event as NostrEvent } from "nostr-tools";
 import { GeohashChannelService } from "../geohash-channel-service";
 
-// The position the service resolves cells from. Driven per test so "we have no
-// idea where we are" and "we are definitely somewhere else" stay
-// distinguishable, which is the whole point of the signal under test.
+// The position the service resolves cells from. Driven per test so having no
+// position and being somewhere else stay distinguishable.
 let mockCoords: { lat: number; lng: number } | null = null;
 
 jest.mock("../location-service", () => ({
@@ -390,12 +389,8 @@ describe("geohash DM", () => {
 // The binding from a location-channel peer to the cell we met them in has to
 // outlive the process. Without it, opening such a thread from the Direct list
 // and sending falls through to the caller's MAIN Nostr identity: the recipient
-// sees a message from a key they have never seen (a second thread, not a
-// reply), and a person we have only ever met pseudonymously in a location
-// channel is handed our permanent identity.
-//
-// It lives in chat-store, which is persisted, so these pin both halves: the
-// binding outlives the service, and its absence still means "not a geohash DM".
+// gets a second thread from a key they have never seen, and a person we have
+// only ever met pseudonymously is handed our permanent identity.
 describe("the geo-DM cell binding", () => {
   const GEOHASH = "u4pruy";
   const PEER = "bb".repeat(32);
@@ -478,12 +473,9 @@ describe("the geo-DM cell binding", () => {
   });
 });
 
-// Which cells we are still listening in, which is what lets a conversation say
-// it has been left behind rather than just going quiet.
-//
-// The per-cell DM inbox exists per SUBSCRIBED channel. Sending survives moving
-// away (the key is derived from the cell, not from where you stand); receiving
-// does not. A thread compares its own cell against this list to say so.
+// Which cells we are still listening in, which a thread compares its own cell
+// against to say it has been left behind. Sending survives moving away (the key
+// is derived from the cell); receiving does not.
 describe("the live-cell signal", () => {
   beforeEach(() => {
     useChatStore.getState().clearAll();
@@ -635,11 +627,10 @@ describe("handing over a contact card in a location channel", () => {
 
 // The window between one side merging and the other finding out.
 //
-// Our card takes a relay round trip to reach them, so for a few seconds after we
-// fold the threads together they are still writing on the pseudonymous rail. A
-// message arriving then is addressed to a name that has become an alias, and
-// filing it there would put it in a thread the user can no longer open: a
-// message that is received, stored, and invisible.
+// Our card takes a relay round trip to reach them, so after we fold the threads
+// together they are still writing on the pseudonymous rail. A message filed
+// under that name, now an alias, would be stored in a thread the user can no
+// longer open.
 describe("messages arriving after a merge", () => {
   const GEOHASH = "u4pruy";
   const THEIR_PEER_ID = "99887766554433aa";
@@ -694,13 +685,11 @@ describe("messages arriving after a merge", () => {
   });
 });
 
-// One person, one name, wherever their conversation appears.
-//
 // A geohash nickname rides the `n` tag on CHANNEL messages and nothing else (a
 // geo DM carries none), so the pubkey alone can only ever produce "anon#last4".
-// Unless the name the channel rendered travels with the conversation, the
-// channel shows "NeverDie#0c08" while every other surface shows "anon#0c08":
-// same person, two names.
+// Unless the name the channel rendered travels with the conversation, one
+// person has two names: "NeverDie#0c08" in the channel and "anon#0c08"
+// everywhere else.
 describe("carrying a location peer's name out of the channel", () => {
   const GEOHASH = "u4pruy";
   const PUBKEY = `${"ab".repeat(31)}0c08`;

@@ -122,11 +122,7 @@ interface PersistedEntry {
   r: number | null; // tombstone retainUntil, null for posts
 }
 
-function keyEq(a: Uint8Array, b: Uint8Array): boolean {
-  return bytesToHex(a) === bytesToHex(b);
-}
-
-function idEq(a: Uint8Array, b: Uint8Array): boolean {
+function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
   return bytesToHex(a) === bytesToHex(b);
 }
 
@@ -180,13 +176,13 @@ export const useBoardStore = create<BoardState>((set, get) => {
     if (
       tombstones.some(
         (t) =>
-          idEq(t.tombstone.postID, post.postID) &&
-          keyEq(t.tombstone.authorSigningKey, post.authorSigningKey),
+          sameBytes(t.tombstone.postID, post.postID) &&
+          sameBytes(t.tombstone.authorSigningKey, post.authorSigningKey),
       )
     ) {
       return { result: "rejected", posts };
     }
-    if (posts.some((p) => idEq(p.postID, post.postID))) {
+    if (posts.some((p) => sameBytes(p.postID, post.postID))) {
       return { result: "duplicate", posts };
     }
 
@@ -250,23 +246,23 @@ export const useBoardStore = create<BoardState>((set, get) => {
     let nextPosts = posts;
     let kept = tombstones;
 
-    const target = posts.find((p) => idEq(p.postID, tombstone.postID));
+    const target = posts.find((p) => sameBytes(p.postID, tombstone.postID));
     if (target !== undefined) {
       // Only the author's key can delete: the tombstone signature was already
       // verified against its embedded key, so requiring that key to match the
       // post's author key suffices.
-      if (!keyEq(target.authorSigningKey, tombstone.authorSigningKey)) {
+      if (!sameBytes(target.authorSigningKey, tombstone.authorSigningKey)) {
         return { result: "rejected", posts, tombstones };
       }
       retainUntil = target.expiresAt;
       isOrphan = false;
-      nextPosts = posts.filter((p) => !idEq(p.postID, tombstone.postID));
+      nextPosts = posts.filter((p) => !sameBytes(p.postID, tombstone.postID));
       // The author has spoken for this ID, so other keys' claims on it are
       // void, and dropping them frees the orphan slots they held.
       kept = tombstones.filter(
         (t) =>
-          !idEq(t.tombstone.postID, tombstone.postID) ||
-          keyEq(t.tombstone.authorSigningKey, tombstone.authorSigningKey),
+          !sameBytes(t.tombstone.postID, tombstone.postID) ||
+          sameBytes(t.tombstone.authorSigningKey, tombstone.authorSigningKey),
       );
       // A geohash post is also bridged to Nostr as a kind-1 note, and the
       // notices sheet hides that note only while this post exists. Removing the
@@ -406,7 +402,8 @@ export const useBoardStore = create<BoardState>((set, get) => {
 
     isOwnPost(post: BoardPost, mySigningKey: Uint8Array): boolean {
       return (
-        mySigningKey.length > 0 && keyEq(post.authorSigningKey, mySigningKey)
+        mySigningKey.length > 0 &&
+        sameBytes(post.authorSigningKey, mySigningKey)
       );
     },
 
@@ -423,7 +420,9 @@ export const useBoardStore = create<BoardState>((set, get) => {
     // offered to peers by sync until they expire.
     forgetAuthor(signingKey: Uint8Array): void {
       const { posts } = get();
-      const kept = posts.filter((p) => !keyEq(p.authorSigningKey, signingKey));
+      const kept = posts.filter(
+        (p) => !sameBytes(p.authorSigningKey, signingKey),
+      );
       if (kept.length === posts.length) return;
       set({ posts: kept });
       persist();

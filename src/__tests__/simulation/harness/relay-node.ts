@@ -3,9 +3,9 @@
 // No identity, no keys, no announces. It reads the packet header, decrements
 // TTL, and re-broadcasts on every link but the one the packet arrived on.
 //
-// Deliberately dumber than BitchatActor, which is a peer: it announces, signs,
-// keeps a roster, reassembles files. A relay needs none of that, and this file
-// exists to hold Airhop to that. See PROTOCOLS.md section 10.
+// Deliberately dumber than BitchatActor, a peer that announces, signs, keeps a
+// roster and reassembles files. This holds Airhop to needing none of that from
+// a relay (PROTOCOLS.md section 10).
 
 import {
   computePacketId,
@@ -69,8 +69,8 @@ export interface RelayNodeOptions {
 export class RelayNode implements RadioNode {
   readonly id: string;
   readonly platform: Platform;
-  // The fabric keys links on this. A real relay has no peer ID at all, which is
-  // the point being tested: nothing in Airhop's relay path ever looks it up.
+  // The fabric keys links on this. A real relay has no peer ID, and nothing in
+  // Airhop's relay path looks one up.
   readonly peerID: string;
   readonly spec: { canAdvertise?: boolean } = {};
   readonly os = { appForeground: true };
@@ -78,11 +78,9 @@ export class RelayNode implements RadioNode {
   readonly seen = {
     received: 0,
     relayed: 0,
-    droppedExpired: 0,
     droppedDuplicate: 0,
-    // Distinct packets forwarded. A ring is safe only if each node forwards a
-    // given packet once, so this against `relayed` states that directly.
-    // A raw counter cannot: announce traffic never stops.
+    // Distinct packets forwarded. Equal to `relayed` when each node forwards a
+    // given packet once, which is what makes a ring safe.
     relayedIDs: new Set<string>(),
   };
 
@@ -96,8 +94,8 @@ export class RelayNode implements RadioNode {
   ) {
     this.id = opts.id;
     this.platform = opts.platform ?? "android";
-    // Not derived from any key, because there is no key. A label for the
-    // fabric, and nothing Airhop will ever verify or address.
+    // A label for the fabric. There is no key to derive it from, and Airhop
+    // never verifies or addresses it.
     this.peerID = `relay${opts.id}`.padEnd(16, "0").slice(0, 16);
   }
 
@@ -147,8 +145,7 @@ export class RelayNode implements RadioNode {
       packet = decodePacket(base64Decode(dataBase64));
     } catch {
       // The header is all a relay parses, so a malformed frame is the only
-      // thing it can fail on. Dropped, never thrown: nobody restarts a node on
-      // a pole.
+      // thing it can fail on. Dropped, never thrown.
       return;
     }
     if (packet === null) return;
@@ -167,10 +164,7 @@ export class RelayNode implements RadioNode {
 
     // Forwarding at 1 hands the next node a packet at 0, and a mesh of relays
     // never settles.
-    if (packet.ttl <= 1) {
-      this.seen.droppedExpired++;
-      return;
-    }
+    if (packet.ttl <= 1) return;
 
     this.seen.relayed++;
     this.seen.relayedIDs.add(packetID);

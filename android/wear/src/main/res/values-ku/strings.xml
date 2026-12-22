@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Nexwendî</string>
+  <string name="watch_open_phone">Airhopê li ser telefona xwe veke</string>
+  <string name="watch_phone_away">Telefon ne girêdayî ye</string>
+  <string name="watch_panic">Jêbirina lezgîn</string>
+  <string name="watch_confirm_title">Telefona xwe jê bibe?</string>
+  <string name="watch_confirm_body">Li ser telefona te hemû miftan, peyaman û ecashê tune dike. Ev nayê paşvegerandin.</string>
+  <string name="watch_wipe_now">Niha jê bibe</string>
+  <string name="watch_cancel">Betal bike</string>
+  <string name="watch_wiping">Tê jêbirin</string>
+  <string name="watch_wiped">Telefon hat jêbirin</string>
+  <string name="watch_keys_kept">Mifte nehatin tunekirin. Kilîda telefonê veke, paşê Airhopê veke.</string>
+  <string name="watch_unconfirmed">Nehat pejirandin. Li telefona xwe binêre.</string>
+  <string name="watch_done">Temam</string>
+  <string name="watch_widget_description">Peyamên nexwendî li ser telefona te</string>
+  <string name="watch_unread_count">Nexwendî: %1$s</string>
+</resources>

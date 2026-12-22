@@ -32,10 +32,9 @@ const CURVE_ORDER = secp256k1.Point.Fn.ORDER;
 const NONCE_SIZE = 24;
 const TAG_SIZE = 16;
 
-// Normalize a secret key so its public key has an even Y (BIP-340). A raw random
-// scalar can land on odd Y, which would make the x-only (0x02||x) point we use in
-// ECDH the wrong (negated) point and break interop. Schnorr keys are always
-// even-Y, so the scalar is negated (n - d) when needed.
+// Normalize a secret key so its public key has an even Y (BIP-340), negating
+// the scalar (n - d) when needed. With an odd Y, the x-only (0x02||x) point
+// used in ECDH would be the negated one and break interop.
 export function normalizeSecretKeyEvenY(priv: Uint8Array): Uint8Array {
   const pub = secp256k1.getPublicKey(priv, true);
   if (pub[0] === 0x02) return priv;
@@ -95,7 +94,6 @@ export function bitchatNip44Decrypt(
   const nonce = data.slice(0, NONCE_SIZE);
   const ctTag = data.slice(NONCE_SIZE);
   const priv = normalizeSecretKeyEvenY(recipientPriv);
-  // The sender's x-only key is even-Y by convention; try 0x02 then 0x03.
   for (const parity of [0x02, 0x03] as const) {
     try {
       const key = conversationKey(priv, senderXOnly, parity);

@@ -1,8 +1,7 @@
 // The composer measures its budget in UTF-8 bytes because the wire does. Every
-// test here is a case where counting characters instead would be wrong, and
-// wrong in the direction that loses a message: a DM that overruns its TLV
-// encodes to null and is dropped on every transport with nothing shown at
-// either end.
+// test here is a case where counting characters would lose a message: a DM that
+// overruns its TLV encodes to null and is dropped on every transport with
+// nothing shown at either end.
 
 import {
   PRIVATE_MESSAGE_MAX_CONTENT_BYTES,
@@ -52,9 +51,8 @@ describe("truncateToUtf8Bytes", () => {
 });
 
 describe("the budget matches what the wire actually accepts", () => {
-  // The point of the exercise: whatever the composer allows must encode. If the
-  // constant and the encoder ever disagree, this fails rather than shipping a
-  // composer that accepts text the transport silently drops.
+  // Whatever the composer allows must encode. If the constant and the encoder
+  // ever disagree, the transport silently drops text the composer accepted.
   const encode = (text: string): Uint8Array | null =>
     encodePrivateMessagePacket("m-1", text);
 

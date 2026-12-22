@@ -3,12 +3,10 @@
 // file-transfer-service-receive.test.ts; retention and the cache clears are
 // attachment-cache-retention.test.ts.
 //
-// Pacing is the half whose failure is invisible on one device: dispatching
-// every fragment in a tight loop "works" locally (the callbacks all fire) and
-// only fails on the far side of a real radio, where the transport silently
-// drops everything past its queue depth and the transfer never reassembles. So
-// those assertions are about WHEN packets are handed to the transport, not just
-// that they are.
+// Dispatching every fragment in a tight loop works on one device (the callbacks
+// all fire) and only fails on a real radio, where the transport silently drops
+// everything past its queue depth. So the pacing assertions are about WHEN
+// packets are handed to the transport, not just that they are.
 
 import { decodeFilePacket } from "@core/mesh/wire/file-packet";
 import { PacketType, type Packet } from "@core/mesh/wire/packet-codec";
@@ -204,13 +202,11 @@ describe("outbound pacing", () => {
   });
 });
 
-// Two phones sending a photo to each other at the same time. The fragment
-// spacing already sits at what BLE carries one-way, so the second direction
-// fills the stack's write queue and it starts refusing. A refusal that is
-// dropped is a fragment the receiver can never ask for, so its stream stalls
-// at a couple of percent and dies on the idle timeout, while the sender
-// marches to 100% and reports "sent". Nothing on this wire acknowledges a
-// fragment, so holding on to a refused one is the only thing that can save it.
+// Two phones sending a photo to each other at the same time. The second
+// direction fills the stack's write queue and it starts refusing. Nothing on
+// this wire acknowledges a fragment, so if a refused one is dropped the
+// receiver's stream stalls and dies on the idle timeout while the sender
+// marches to 100% and reports "sent".
 describe("radio backpressure", () => {
   it("keeps a refused fragment instead of counting it as sent", async () => {
     const { service, broadcast } = makeService(false);

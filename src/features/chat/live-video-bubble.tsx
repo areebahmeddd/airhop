@@ -1,8 +1,8 @@
 // A stream someone is sending, drawn live in their bubble: the picture, a red
 // LIVE badge with how long it has run, and a sound button. Tapping the picture
-// opens the full-screen viewer with sound, as a video opens in any messenger;
-// the button turns the sound on or off in place. Silent until asked, as a
-// video note is, and a stream sent without sound has no button.
+// opens the full-screen viewer with sound; the button turns the sound on or off
+// in place. Silent until asked, as a video note is, and a stream sent without
+// sound has no button.
 //
 // The picture comes from the native surface the receiver decodes onto; this
 // only mounts it and says what state the stream is in. It keeps playing under

@@ -1,9 +1,9 @@
 // The rule: a row Airhop wrote is re-rendered in the language the reader has
 // chosen, and a row a person wrote is never touched.
 //
-// The bug this guards is invisible in a screenshot. `t()` at write time produces
-// the right string on the day it runs and stores it; it only goes wrong later,
-// for a user who switches language and finds their history did not.
+// `t()` at write time stores the right string on the day it runs, and goes
+// wrong only later, for a user who switches language and finds their history
+// did not.
 
 import { stripIsolates } from "@i18n";
 import { en } from "@i18n/locales/en";
@@ -49,7 +49,6 @@ function entry(fields: Partial<ActivityEntry>): ActivityEntry {
 
 describe("messageText", () => {
   it("returns user content untouched", () => {
-    // The common case, and the one that must never change.
     expect(messageText(message({ text: "meet me at the north gate" }))).toBe(
       "meet me at the north gate",
     );
@@ -62,8 +61,8 @@ describe("messageText", () => {
   });
 
   it("re-renders a system row from its key, ignoring the stored text", () => {
-    // The stored text is deliberately wrong here. If the resolver ever reads it
-    // in preference to the key, this is the assertion that notices.
+    // The stored text is deliberately wrong, so reading it instead of the key
+    // fails.
     const row = message({
       text: "STALE, WRITTEN IN A LANGUAGE YOU NO LONGER READ",
       isSystem: true,

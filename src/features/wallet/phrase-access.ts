@@ -1,9 +1,8 @@
 // The owner check in front of the recovery phrase.
 //
 // The twelve words move every coin to any phone, silently, so they are shown
-// only once the OS has confirmed the owner: the same check a device transfer
-// asks for. With no screen lock there is no owner to ask, so they show, just
-// as a transfer goes ahead.
+// only once the OS has confirmed the owner. With no screen lock there is no
+// owner to ask, so they show, as a device transfer goes ahead.
 
 import { t } from "@i18n";
 import { confirmDeviceOwner } from "@platform/device-auth";

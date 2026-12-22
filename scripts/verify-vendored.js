@@ -5,13 +5,11 @@
 //   node scripts/verify-vendored.js            check the tree against the lock
 //   node scripts/verify-vendored.js --write     record the current tree as the lock
 //
-// Why this exists. The embedded Tor client and its pluggable transports ship as
-// compiled binaries committed straight into the repository. Nobody reviews a
-// binary diff, and git alone will not tell you the bytes changed for a reason.
-// A swapped blob looks exactly like a legitimate update in a pull request
-// summary.
+// The embedded Tor client and its pluggable transports ship as committed
+// binaries. Nobody reviews a binary diff, and a swapped blob looks exactly like
+// a legitimate update in a pull request summary.
 //
-// What it checks, and no more:
+// What it checks:
 //
 // - Every tracked file under the vendored paths against the lock, so a binary
 //   cannot change, appear or vanish without a re-recorded lock.
@@ -23,7 +21,7 @@
 // None of that proves a binary corresponds to its source. Rebuilding it does:
 // native/*/build-in-container.sh is reproducible for Android (run it twice from
 // clean and compare SHA256SUMS.android), and build-native.yml rebuilds both
-// platforms in CI. This is the cheap check that runs on every pull request.
+// platforms in CI.
 
 const { createHash } = require("crypto");
 const { execFileSync } = require("child_process");
@@ -33,9 +31,8 @@ const path = require("path");
 const LOCK_FILE = "vendor.lock.json";
 
 // Directories whose entire tracked contents are built artifacts. Every tracked
-// file underneath is hashed, so a new file appearing is caught too: adding a
-// file is as effective an attack as modifying one, and a manifest that only
-// lists what it already knows about would miss it.
+// file underneath is hashed, so an added file is caught as well as a modified
+// one.
 const VENDORED_PATHS = [
   "ios/Frameworks",
   "android/app/src/main/jniLibs",
@@ -90,11 +87,9 @@ function currentTree() {
   const missing = [];
   for (const prefix of VENDORED_PATHS) {
     for (const file of trackedFiles(prefix)) {
-      // Git still lists a file that has been deleted from the working tree but
-      // whose deletion has not been staged, which is the ordinary state after
-      // removing a binary by hand. Reading it throws a bare ENOENT and a stack
-      // trace that says nothing about what to do, so collect these and say it
-      // properly below.
+      // Git still lists a file deleted from the working tree until the deletion
+      // is staged. Reading it throws a bare ENOENT, so collect these and report
+      // them below.
       if (!fs.existsSync(file)) {
         missing.push(file);
         continue;

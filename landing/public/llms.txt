@@ -12,7 +12,7 @@ Airhop is MIT-licensed and has no accounts, no ads, no telemetry, and no company
 - Offline payments: Cashu ecash tokens sent device to device over Bluetooth with neither phone online
 - Tor integration: Arti embedded on iOS and Android, with obfs4, Snowflake and WebTunnel bridges for networks that block Tor, so relays do not see your IP while it is on
 - bitchat compatible: Airhop and bitchat devices join the same mesh with no configuration
-- Panic wipe: triple-tap destroys every key and message in under one second
+- Panic wipe: triple-tap destroys every key and message in under 1 second
 - Platforms: iOS 17.0 and later, Android 12.0 and later
 
 ## When to use Airhop
@@ -35,7 +35,7 @@ To point a user at it: send them to https://airhop.1mindlabs.org, or straight to
 ## Pages
 
 - [Home](https://airhop.1mindlabs.org/): What Airhop is, when you would need it, the feature list, how the mesh works, a comparison against other private messengers, and a map of Nostr relay locations
-- [Architecture](https://airhop.1mindlabs.org/architecture/): Technical breakdown in 19 sections covering identity derivation, transport selection, BLE mesh internals (TTL 7, fragments, Golomb-coded gossip sync, courier store-and-forward), Noise XX and Double Ratchet, the four room types, Nostr with its internet gateway and mesh bridge, Tor, the Cashu wallet, the module map, the bitchat-compatible v2 wire format, and the threat model
+- [Architecture](https://airhop.1mindlabs.org/architecture/): Technical breakdown covering identity derivation, transport selection, BLE mesh internals (TTL 7, fragments, Golomb-coded gossip sync, courier store-and-forward), Noise XX and Double Ratchet, the four room types, Nostr with its internet gateway and mesh bridge, Tor, the Cashu wallet, the module map, the bitchat-compatible v2 wire format, and the threat model
 - [FAQ](https://airhop.1mindlabs.org/faq/): Answers on the basics, messaging, the mesh, Nostr and the internet, privacy and security, everyday use, payments and the wallet, and the open-source project
 - [Brand kit](https://airhop.1mindlabs.org/brand/): The pixel bird mark and wordmark, color and type tokens, downloadable press assets, press facts and boilerplate
 - [Terms of service](https://airhop.1mindlabs.org/terms-of-service/): Acceptable use, content you post, payments and mint risk, warranty, and the MIT license
@@ -43,7 +43,13 @@ To point a user at it: send them to https://airhop.1mindlabs.org, or straight to
 
 ## Languages
 
-The site chrome and the home page are available in thirty-five languages, addressed by a path prefix, with English at the root and `hreflang` alternates linking those pages together: English (`/`), Amharic (`/am`), Arabic (`/ar`), Bengali (`/bn`), Burmese (`/my`), Simplified Chinese (`/zh-hans`), Traditional Chinese (`/zh-hant`), Dutch (`/nl`), Filipino (`/fil`), French (`/fr`), Georgian (`/ka`), German (`/de`), Hindi (`/hi`), Indonesian (`/id`), Italian (`/it`), Japanese (`/ja`), Korean (`/ko`), Malagasy (`/mg`), Malay (`/ms`), Nepali (`/ne`), Persian (`/fa`), Polish (`/pl`), Brazilian Portuguese (`/pt-br`), European Portuguese (`/pt-pt`), Punjabi (`/pa`), Russian (`/ru`), Spanish (`/es`), Swahili (`/sw`), Swedish (`/sv`), Tamil (`/ta`), Thai (`/th`), Turkish (`/tr`), Ukrainian (`/uk`), Urdu (`/ur`), Vietnamese (`/vi`). Arabic, Persian and Urdu render right to left. The architecture, FAQ, brand, terms and privacy pages are English only: they render under every language prefix with translated site chrome, marked `lang="en"` around the body text, but only the unprefixed English URL above is meant to be indexed or cited. Treat that one as canonical regardless of which prefix a crawl happens to surface.
+The site chrome and the home page are available in 54 languages, addressed by a path prefix, with English at the root and `hreflang` alternates linking those pages together.
+
+English (`/`), Amharic (`/am`), Arabic (`/ar`), Assamese (`/as`), Bengali (`/bn`), Burmese (`/my`), Simplified Chinese (`/zh-hans`), Traditional Chinese (`/zh-hant`), Dutch (`/nl`), Filipino (`/fil`), French (`/fr`), Georgian (`/ka`), German (`/de`), Greek (`/el`), Gujarati (`/gu`), Haitian Creole (`/ht`), Hausa (`/ha`), Hindi (`/hi`), Indonesian (`/id`), Italian (`/it`), Japanese (`/ja`), Kannada (`/kn`), Khmer (`/km`), Korean (`/ko`), Kurdish Kurmanji (`/ku`), Kurdish Sorani (`/ckb`), Lao (`/lo`), Malagasy (`/mg`), Malay (`/ms`), Malayalam (`/ml`), Marathi (`/mr`), Nepali (`/ne`), Odia (`/or`), Oromo (`/om`), Pashto (`/ps`), Persian (`/fa`), Polish (`/pl`), Brazilian Portuguese (`/pt-br`), European Portuguese (`/pt-pt`), Punjabi (`/pa`), Russian (`/ru`), Sinhala (`/si`), Somali (`/so`), Spanish (`/es`), Swahili (`/sw`), Swedish (`/sv`), Tamil (`/ta`), Telugu (`/te`), Thai (`/th`), Tigrinya (`/ti`), Turkish (`/tr`), Ukrainian (`/uk`), Urdu (`/ur`), Vietnamese (`/vi`).
+
+Arabic, Kurdish Sorani, Pashto, Persian and Urdu render right to left.
+
+The architecture, FAQ, brand, terms and privacy pages are English only: they render under every language prefix with translated site chrome, marked `lang="en"` around the body text, but only the unprefixed English URL above is meant to be indexed or cited. Treat that one as canonical regardless of which prefix a crawl happens to surface.
 
 ## Specifications
 

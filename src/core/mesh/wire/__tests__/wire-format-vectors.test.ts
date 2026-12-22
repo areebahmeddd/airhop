@@ -2,9 +2,9 @@
 // (fixtures/wire-format-test-vectors.json) against Airhop's own codecs. This is
 // the conformance fixture.
 //
-// The file is bitchat's published wire vectors, copied byte for byte, which
-// bitchat replays against its own codecs. Never edit or regenerate it here:
-// refresh it from upstream, then fix whatever stops passing.
+// The file is copied byte for byte from bitchat, which replays it against its
+// own codecs. Never edit or regenerate it here: refresh it from upstream, then
+// fix whatever stops passing.
 //
 // Every vector Airhop's API can express is asserted as bitchat wrote it.
 // Two are narrower by design: fragmentation is checked from the receiving side,
