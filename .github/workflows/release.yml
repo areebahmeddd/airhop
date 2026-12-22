@@ -99,10 +99,13 @@ jobs:
           apksigner verify --print-certs airhop.apk
           \`\`\`
 
-          It should list exactly one signer, with this certificate SHA-256 digest:
-          \`${ANDROID_SIGNING_CERT_SHA256}\`
+          It must list exactly one signer, with this SHA-256 certificate digest:
 
-          The APK also carries SLSA build provenance. This confirms it was built by this repository's release workflow from tag ${TAG}, on a GitHub-hosted runner:
+          \`\`\`
+          ${ANDROID_SIGNING_CERT_SHA256}
+          \`\`\`
+
+          Confirm that this repository's release workflow built it from ${TAG}:
 
           \`\`\`
           gh attestation verify airhop.apk --repo ${GITHUB_REPOSITORY} \\
@@ -110,9 +113,9 @@ jobs:
             --source-ref refs/tags/${TAG} --deny-self-hosted-runners
           \`\`\`
 
-          For offline checks, the same provenance is attached as \`airhop.apk.intoto.jsonl\`.
+          The build provenance is also attached as \`airhop.apk.intoto.jsonl\`, for offline checks.
 
-          The release is immutable. This confirms the APK is the exact file it was published with:
+          Confirm that the APK has not changed since this release was published:
 
           \`\`\`
           gh release verify-asset ${TAG} airhop.apk --repo ${GITHUB_REPOSITORY}
@@ -123,15 +126,13 @@ jobs:
           <details>
           <summary><strong>Verify the source</strong></summary>
 
-          \`airhop-${TAG}-sources.sha256\` lists the SHA-256 of every tracked file in this release. Save it next to your clone, not inside it, then run this from the clone:
+          \`airhop-${TAG}-sources.sha256\` lists the SHA-256 of every file in this release. Save it in the root of the source, then run:
 
           \`\`\`
-          git checkout ${TAG}
-          sha256sum -c ../airhop-${TAG}-sources.sha256
-          git status --porcelain
+          sha256sum -c airhop-${TAG}-sources.sha256
           \`\`\`
 
-          Every file should report \`OK\`, which confirms none was changed. The last command must print nothing, which confirms no extra file was added (the build compiles whatever is present).
+          Every file must report \`OK\`, which confirms none was changed. The list's header shows how to check that none was added.
 
           </details>
           EOF
