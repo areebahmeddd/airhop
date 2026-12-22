@@ -1,6 +1,5 @@
-// The permission conversation can hold the mesh start for minutes, and a watch
-// can wipe the phone while it does. The erased identity must not come back
-// online when the prompt is answered.
+// A watch can wipe the phone while the permission prompt holds the mesh start,
+// and the erased identity must not come online once it is answered.
 
 const mockInitMeshService = jest.fn();
 let mockAnswerPrompt: (answer: {

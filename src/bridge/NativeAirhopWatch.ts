@@ -3,9 +3,8 @@
 //
 // Hand-maintained, not Codegen input. See NativeAirhopBLE.ts for why.
 //
-// Backed by AirhopWatchModule.kt (Android) and AirhopWatchModule.swift (iOS).
-// Native carries the state and the panic request and judges neither;
-// services/watch-link.ts does.
+// Backed by AirhopWatchModule.kt (Android) and AirhopWatchModule.swift (iOS),
+// which read neither the state nor the request; services/watch-link.ts does.
 //
 // Events emitted by native code:
 //
@@ -23,8 +22,8 @@ export interface Spec extends TurboModule {
   //                 services or a Wear OS companion app)
   //   SEND_FAILED   the Data Layer refused the write (Android)
   setState(json: string): Promise<void>;
-  // The waiting request's ID, cleared as it is read. Null once 90 s old, so a
-  // stalled start never wipes long after the watch gave up.
+  // The waiting request's ID, cleared as it is read. Null once 90 s old, when the
+  // watch has given up on it.
   takePanicRequest(): Promise<string | null>;
   // Ends the background time iOS granted for the request. Resolves at once on
   // Android, whose headless task ends with the JS promise.

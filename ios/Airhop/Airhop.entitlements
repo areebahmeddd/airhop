@@ -3,26 +3,17 @@
 <plist version="1.0">
   <dict>
     <!-- Wi-Fi Aware, for the same-platform fast path (AirhopWiFiModule.swift).
-         Both values, because every device publishes the service to be found
-         and subscribes to find. A managed capability: it has to be enabled for
-         the App ID and present in the provisioning profile before the app can
-         be signed, and the framework refuses at runtime otherwise. A build
-         without it still runs the mesh, since Bluetooth carries everything. -->
+         Every device both publishes the service and subscribes to it. -->
     <key>com.apple.developer.wifi-aware</key>
     <array>
       <string>Publish</string>
       <string>Subscribe</string>
     </array>
     <!-- Time Sensitive notifications, for the Ring alert (notification-service.ts).
-         iOS honors the interruption level only when the App ID carries this
-         capability; without it a ring still arrives as an ordinary
-         notification. Critical alerts are not requested: they bypass the
-         silent switch and Apple grants them to nobody. -->
+         Without it a ring arrives as an ordinary notification. -->
     <key>com.apple.developer.usernotifications.time-sensitive</key>
     <true/>
-    <!-- The App Group the home screen widget reads the mesh snapshot from
-         (MeshWidgetState.swift, AirhopWidget.entitlements). Like the two above,
-         it has to be enabled for the App ID and present in the profile. -->
+    <!-- Shared with the home screen widget, which reads the mesh snapshot here. -->
     <key>com.apple.security.application-groups</key>
     <array>
       <string>group.org.onemindlabs.airhop</string>

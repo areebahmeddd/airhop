@@ -132,8 +132,7 @@ export async function startMeshWithPermissions(
     PERMISSION_PROMPT_TIMEOUT_MS,
     null,
   );
-  // A watch can wipe the phone while either wait is up, and this identity must
-  // not come back online after it.
+  // A watch wiped the phone during either wait.
   if (!isCurrentWipeGeneration(generation)) return;
   if (perm !== null) applyBlePermissionResult(perm);
 

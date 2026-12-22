@@ -1,6 +1,5 @@
-// Receives a watch's panic request, starting the process if it has to. Only
-// Airhop with the same package and signing key can reach it, through Play
-// services, which WearableListenerService checks on every call.
+// Receives a watch's panic request, starting the process if it has to. The Data
+// Layer delivers only from Airhop signed with the same key.
 package org.onemindlabs.airhop.watch
 
 import com.google.android.gms.tasks.Task

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Nothing leaves the watch through backup or device transfer, so a file
-     added later cannot slip into one. -->
+<!-- Nothing leaves the watch through backup or device transfer. -->
 <data-extraction-rules>
   <cloud-backup>
     <exclude domain="root" path="." />

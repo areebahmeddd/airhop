@@ -1,14 +1,12 @@
 // Airhop on Wear OS: a remote for the phone, never a mesh node. It holds no
-// keys and no history, only the last state the phone sent over the Data
-// Layer. Plain Android and Compose, no React Native: there is no JS here.
+// keys and no history, only the last state the phone sent.
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "org.jetbrains.kotlin.plugin.compose"
 
 def projectRoot = rootDir.getAbsoluteFile().getParentFile().getAbsolutePath()
 
-// The phone's version, stamped into app.json by scripts/release.sh, so one
-// release versions both apps.
+// The phone's version, so one release versions both apps.
 def expoConfig = new groovy.json.JsonSlurper()
     .parseText(new File(projectRoot, "app.json").text).expo
 def phoneVersionCode = expoConfig.extra?.versionCode
@@ -16,9 +14,8 @@ if (!(phoneVersionCode instanceof Integer) || phoneVersionCode <= 0) {
     throw new GradleException("app.json expo.extra.versionCode must be a positive integer, got ${phoneVersionCode}")
 }
 
-// Play wants every bundle of one app unique in version code across form
-// factors. A billion above the phone's keeps the two apart for as long as the
-// phone's code stays below 1.1 billion, and still under Play's 2.1 billion cap.
+// Play wants a unique version code for every bundle of one app, and caps them at
+// 2.1 billion.
 def WEAR_VERSION_CODE_OFFSET = 1_000_000_000
 
 android {
@@ -27,18 +24,15 @@ android {
 
     namespace = 'org.onemindlabs.airhop.wear'
     defaultConfig {
-        // The phone's applicationId and, in release, its signing key: the Data
-        // Layer only connects an app to its own package with the same
-        // certificate on the other device.
+        // The Data Layer only connects apps with the same package and signing key,
+        // so both match the phone's.
         applicationId = 'org.onemindlabs.airhop'
-        // Wear OS 4. Wear OS 3 is API 30, older than the Android 12 floor the
-        // phone holds and the background rules both apps are written against.
+        // Wear OS 4. Wear OS 3 is API 30, below the phone app's Android 12 floor.
         minSdk = 33
         targetSdk = rootProject.ext.targetSdkVersion
         versionCode = WEAR_VERSION_CODE_OFFSET + phoneVersionCode
         versionName = expoConfig.version
     }
-    // The phone's signing setup, key and all, for the reason above.
     signingConfigs {
         debug {
             storeFile = file('../app/debug.keystore')
@@ -90,7 +84,7 @@ kotlin {
 }
 
 dependencies {
-    // The Data Layer, the phone's own version (app/build.gradle).
+    // The Wear OS Data Layer. Keep in step with app/build.gradle.
     implementation("com.google.android.gms:play-services-wearable:20.0.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0")
 
@@ -101,7 +95,6 @@ dependencies {
     implementation("androidx.wear.watchface:watchface-complications-data-source-ktx:1.3.0")
 
     testImplementation("junit:junit:4.13.2")
-    // The real org.json: the android.jar a unit test compiles against has only
-    // stubs that throw.
+    // android.jar has only stubs that throw in a unit test.
     testImplementation("org.json:json:20261213")
 }

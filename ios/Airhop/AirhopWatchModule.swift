@@ -1,9 +1,8 @@
 // The phone's end of WatchConnectivity, for Airhop on Apple Watch. Carries the
 // state watch-link.ts builds to the watch and holds the watch's panic request
-// until JS takes it, reading neither. Mirrors AirhopWatchModule.kt.
+// until JS takes it, reading neither.
 //
-// The session lives in AirhopWatchSession, which the app delegate activates at
-// launch, before JS exists.
+// The session outlives any JS runtime: the app delegate activates it at launch.
 
 import Foundation
 import React
@@ -18,34 +17,32 @@ enum WatchConst {
 
   static let panicRequestedEvent = "AirhopWatch.panicRequested"
 
-  // How long a delivered request waits for JS to take it: as long as the watch
-  // waits for an answer, so a wipe never lands as a surprise long after.
+  // As long as the watch waits for an answer, so a wipe never lands after it
+  // gave up.
   static let requestTTL: Duration = .seconds(90)
 }
 
 final class AirhopWatchSession: NSObject, WCSessionDelegate {
   static let shared = AirhopWatchSession()
 
-  // WatchConnectivity calls its delegate on a background queue of its own, and
-  // JS calls in on another, so everything mutable is touched here only.
+  // WatchConnectivity and JS call in on different queues, so mutable state is
+  // touched only here.
   private let queue = DispatchQueue(label: "org.onemindlabs.airhop.watch")
   private var latestState: String?
-  // The request and when it arrived, on a clock that runs through sleep.
+  // A clock that runs through sleep.
   private var pendingRequest: (id: String, at: ContinuousClock.Instant)?
   private var onRequest: (@MainActor () -> Void)?
 
   // Main thread only.
   private var backgroundTask: UIBackgroundTaskIdentifier = .invalid
 
-  // Weak: the module a JS listener is attached to, nil while none is.
   private weak var listener: AirhopWatchModule?
 
   private override init() {
     super.init()
   }
 
-  // Called from the app delegate at launch. `onRequest` runs on the main thread
-  // when a request arrives, so a background relaunch can start what answers it.
+  // `onRequest` starts React Native when a request relaunched the app with none.
   func activate(onRequest: @escaping @MainActor () -> Void) {
     guard WCSession.isSupported() else { return }
     queue.sync { self.onRequest = onRequest }
@@ -65,8 +62,8 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
     }
   }
 
-  // Kept, then sent when it can be: a context set before activation completes,
-  // or with no watch app installed, throws and is gone.
+  // Kept as well as sent: a context set before activation completes, or with no
+  // watch app installed, is lost.
   func setState(_ json: String) {
     queue.async {
       self.latestState = json
@@ -77,16 +74,14 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
   func takePanicRequest() -> String? {
     queue.sync {
       defer { pendingRequest = nil }
-      // A request is never queued: one JS did not take in time is dropped.
       guard let request = pendingRequest, request.at.duration(to: .now) <= WatchConst.requestTTL
       else { return nil }
       return request.id
     }
   }
 
-  // Behind any state already handed to `queue`, so the answer JS pushed just
-  // before is with WatchConnectivity before iOS may suspend the app. A request
-  // that landed since keeps the task for the answer it is owed.
+  // Queued behind the answer JS just pushed, so it is sent before iOS may
+  // suspend the app. A request that landed since keeps the task.
   func endPanicRequestAfterPending(_ done: @escaping () -> Void) {
     queue.async {
       let waiting = self.pendingRequest != nil
@@ -113,11 +108,9 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
       session.isPaired,
       session.isWatchAppInstalled
     else { return }
-    // Throws only for the states the guard has ruled out, or one that changed
-    // since; the next sessionWatchStateDidChange sends it again.
     try? session.updateApplicationContext([WatchConst.stateKey: latestState])
-    // A context lands when the system finds it convenient. A watch app on
-    // screen, which may be waiting on a panic answer, gets it now as well.
+    // A context lands when the system finds it convenient, and a watch app on
+    // screen may be waiting on a panic answer.
     if session.isReachable {
       session.sendMessage([WatchConst.stateKey: latestState], replyHandler: nil)
     }
@@ -133,15 +126,13 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
     queue.async { self.sendLatest() }
   }
 
-  // A watch paired, unpaired, or installed or removed Airhop.
   func sessionWatchStateDidChange(_ session: WCSession) {
     queue.async { self.sendLatest() }
   }
 
   func sessionDidBecomeInactive(_ session: WCSession) {}
 
-  // The user switched to another watch. Apple's documented response is to
-  // activate again, which connects the session to the new one.
+  // The user switched watches; activating again connects to the new one.
   func sessionDidDeactivate(_ session: WCSession) {
     WCSession.default.activate()
   }
@@ -151,8 +142,7 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
     didReceiveMessage message: [String: Any],
     replyHandler: @escaping ([String: Any]) -> Void
   ) {
-    // One spelling per ID, as the watch generates it, so the answer it waits
-    // for carries the same string back.
+    // Only the watch's own spelling, since it matches the answer by string.
     guard
       let id = message[WatchConst.panicKey] as? String,
       UUID(uuidString: id)?.uuidString == id
@@ -160,20 +150,18 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
       replyHandler([WatchConst.deliveredKey: false])
       return
     }
-    // One slot: a second request before the first is answered replaces it, and
-    // the first watch's wait times out into "Could not confirm".
     let start = queue.sync {
       pendingRequest = (id, .now)
       return onRequest
     }
     Task { @MainActor in
-      // Time to start React Native and wipe while iOS would otherwise suspend
-      // a background relaunch within seconds. JS ends it when it has answered.
+      // iOS suspends a background relaunch within seconds, sooner than a wipe
+      // takes. JS ends this once it has answered.
       if self.backgroundTask == .invalid {
         self.backgroundTask = UIApplication.shared.beginBackgroundTask(
           withName: "Airhop watch panic"
         ) {
-          // UIKit calls the expiration handler on the main thread.
+          // UIKit calls this on the main thread.
           MainActor.assumeIsolated { AirhopWatchSession.shared.endPanicRequest() }
         }
       }
@@ -201,7 +189,7 @@ final class AirhopWatchModule: RCTEventEmitter {
     AirhopWatchSession.shared.detach(self)
   }
 
-  // A departed runtime traps on send; JS asks for the request itself on start.
+  // Sending through a departed runtime traps, and the next one asks on start.
   func panicRequested() {
     guard bridge != nil else { return }
     sendEvent(withName: WatchConst.panicRequestedEvent, body: [:])

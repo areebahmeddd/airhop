@@ -1,8 +1,7 @@
 // Runs the "Airhop.WatchPanic" headless task for a watch's panic request.
 //
-// A plain started service, begun while Play services is bound to the listener. A
-// foreground service start from the background would be refused, since the Data
-// Layer is not an exemption. Android may still refuse this one; see start().
+// A plain started service: Android refuses a foreground service start from the
+// background here, since the Data Layer is not an exemption.
 package org.onemindlabs.airhop.watch
 
 import android.content.Context
@@ -22,7 +21,6 @@ private const val TASK_TIMEOUT_MS = 60_000L
 
 class AirhopWatchTaskService : HeadlessJsTaskService() {
 
-    // Allowed in the foreground: a request may land with the app on screen.
     override fun getTaskConfig(intent: Intent?): HeadlessJsTaskConfig =
         HeadlessJsTaskConfig(TASK_KEY, Arguments.createMap(), TASK_TIMEOUT_MS, true)
 
@@ -39,8 +37,8 @@ class AirhopWatchTaskService : HeadlessJsTaskService() {
         // False when Android refuses the start, so the watch asks for the app.
         fun start(context: Context): Boolean =
             try {
-                // No acquireWakeLockNow here: startTask takes the lock on the main
-                // thread, and racing it from this one could leak a second.
+                // No acquireWakeLockNow: startTask takes the lock on the main thread,
+                // and racing it could leak a second.
                 context.startService(Intent(context, AirhopWatchTaskService::class.java))
                 true
             } catch (e: IllegalStateException) {

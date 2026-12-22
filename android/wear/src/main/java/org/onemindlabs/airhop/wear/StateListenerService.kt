@@ -1,5 +1,4 @@
-// Wakes for a new state from the phone while the app is closed, so the tile
-// and the complication follow the phone's count without the app open.
+// Keeps the tile and the complication on the phone's count with the app closed.
 package org.onemindlabs.airhop.wear
 
 import com.google.android.gms.wearable.DataEventBuffer

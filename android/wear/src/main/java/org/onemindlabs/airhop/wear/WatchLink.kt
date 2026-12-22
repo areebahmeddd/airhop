@@ -1,6 +1,5 @@
-// The Data Layer contract between Airhop on this watch and Airhop on the phone.
-// A copy of the phone's watch/WatchLink.kt, with nothing shared at build time:
-// a change here is a change there.
+// The Data Layer contract with Airhop on the phone, whose watch/WatchLink.kt must
+// match.
 package org.onemindlabs.airhop.wear
 
 internal object WatchLink {

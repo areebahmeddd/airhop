@@ -2,7 +2,5 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/iconBackground"/>
     <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
-    <!-- For a launcher that tints icons to the wearer's theme, which would
-         otherwise tint the color icon itself. -->
     <monochrome android:drawable="@drawable/ic_launcher_monochrome"/>
 </adaptive-icon>

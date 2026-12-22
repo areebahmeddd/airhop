@@ -1,20 +1,17 @@
 // The watch app's state: the phone's latest, whether the phone is in reach,
-// and where a panic request stands. Also the watch's WatchConnectivity
-// session, since this is the one object alive for as long as the app is.
+// and where a panic request stands.
 import Foundation
 import Observation
 import WatchConnectivity
 import WidgetKit
 
-// A request the phone has not acknowledged by now may still have reached it, so
-// the watch cannot say either way.
+// A request not acknowledged by now may still have reached the phone.
 private let sendTimeout: Duration = .seconds(15)
 
 // The phone drops a request it has not taken within 90 s.
 private let answerTimeout: Duration = .seconds(90)
 
-// How long a background wake waits for WatchConnectivity to hand over what it
-// woke the app for, before letting the system suspend it again.
+// How long a background wake waits for the state it was woken for.
 private let deliveryWait: Duration = .seconds(5)
 
 @MainActor
@@ -51,7 +48,6 @@ final class WatchModel: NSObject {
     timeout = Task {
       guard (try? await Task.sleep(for: sendTimeout)) != nil, panic == .sending else { return }
       panic = .finished(.unconfirmed)
-      // The answer may already be here, ahead of the acknowledgment.
       recheckPanic()
     }
     session.sendMessage(
@@ -71,8 +67,8 @@ final class WatchModel: NSObject {
     if case .finished = panic { panic = .idle }
   }
 
-  // For a background wake: WatchConnectivity delivers what it woke the app for
-  // through the delegate, and the system suspends the app when this returns.
+  // Holds a background wake open until the delegate has the state: the system
+  // suspends the app when this returns.
   func waitForDelivery() async {
     let clock = ContinuousClock()
     let deadline = clock.now + deliveryWait
@@ -95,7 +91,6 @@ final class WatchModel: NSObject {
       panic = .finished(.phoneAway)
     default:
       panic = .finished(.unconfirmed)
-      // The answer may already be here, ahead of the reply that failed.
       recheckPanic()
     }
   }
@@ -103,8 +98,6 @@ final class WatchModel: NSObject {
   private func acknowledged(_ id: String, delivered: Bool) {
     guard panic == .sending else { return }
     timeout?.cancel()
-    // The phone refuses only a request it cannot read, which this app never
-    // sends, so there is nothing more specific to say.
     guard delivered else {
       panic = .finished(.unconfirmed)
       return
@@ -116,20 +109,17 @@ final class WatchModel: NSObject {
       }
       panic = .finished(.unconfirmed)
     }
-    // The answer may have landed before the acknowledgment did.
     recheckPanic()
   }
 
   private func receive(_ json: String?) {
     guard let json else { return }
-    // A version this app cannot read clears the state, so the screen asks for
-    // the phone app rather than showing a count it no longer trusts.
     let next = WatchState(json: json)
     if let defaults {
       let shown = WatchStore.read(from: defaults)?.unread
       WatchStore.write(json, to: defaults)
-      // The complication shows only the count, and reloads come from a daily
-      // budget, so a new answer alone does not spend one.
+      // Reloads come from a daily budget, and the complication shows only the
+      // count.
       if next?.unread != shown {
         WidgetCenter.shared.reloadTimelines(ofKind: WatchStore.kind)
       }
@@ -138,6 +128,7 @@ final class WatchModel: NSObject {
     recheckPanic()
   }
 
+  // The answer can land before the acknowledgment, or after the wait gave up.
   private func recheckPanic() {
     let status = panic.after(state, request: request)
     if status != panic, case .finished = status { timeout?.cancel() }
@@ -167,8 +158,7 @@ extension WatchModel: WCSessionDelegate {
     Task { @MainActor in self.receive(json) }
   }
 
-  // The same state, sent as a message while the watch app is on screen, since
-  // an application context lands when the system finds it convenient.
+  // The same state, sent at once while the watch app is on screen.
   nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
     let json = message[WatchLink.stateKey] as? String
     Task { @MainActor in self.receive(json) }

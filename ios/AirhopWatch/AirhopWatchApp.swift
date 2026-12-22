@@ -1,6 +1,5 @@
 // Airhop on Apple Watch: a remote for the phone, never a mesh node. It holds no
-// keys and no history, only the last state the phone sent over
-// WatchConnectivity, which the complication also reads.
+// keys and no history, only the last state the phone sent.
 import SwiftUI
 
 @main
@@ -12,8 +11,7 @@ struct AirhopWatchApp: App {
       ContentView()
         .environment(model)
     }
-    // A new state from the phone while the app is not on screen. Handled, so
-    // the complication follows the phone's count without the app being opened.
+    // Keeps the complication on the phone's count with the app closed.
     .backgroundTask(.watchConnectivity) {
       await model.waitForDelivery()
     }

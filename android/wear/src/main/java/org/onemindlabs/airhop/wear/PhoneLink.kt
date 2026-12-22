@@ -22,12 +22,10 @@ internal object PhoneLink {
     val stateUri: Uri =
         Uri.Builder().scheme(PutDataRequest.WEAR_URI_SCHEME).path(WatchLink.STATE_PATH).build()
 
-    // The listener's filter needs a host, or it ignores the path: `*` is any
-    // node, the one phone included.
+    // A listener's filter without a host ignores the path. `*` is any node.
     val stateFilterUri: Uri = stateUri.buildUpon().authority("*").build()
 
-    // The last state the Data Layer holds, kept through a restart and while the
-    // phone is away.
+    // The Data Layer keeps it through a restart and while the phone is away.
     suspend fun readState(context: Context): WatchState? =
         try {
             val items = Wearable.getDataClient(context).getDataItems(stateUri).await()
@@ -75,8 +73,6 @@ internal object PhoneLink {
         return ack.contentEquals(WatchLink.ACK_DELIVERED)
     }
 
-    // The tile and the complication read the state when asked, so a new one
-    // only has to tell them to ask again.
     fun refreshSurfaces(context: Context) {
         TileService.getUpdater(context).requestUpdate(UnreadTileService::class.java)
         ComplicationDataSourceUpdateRequester.create(

@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <!-- The launcher icon's backdrop, the phone app's own (app/res/values). -->
   <color name="iconBackground">#ffffff</color>
 </resources>

@@ -1,5 +1,4 @@
-// The Data Layer contract with Airhop on Wear OS. android/wear holds a copy, with
-// nothing shared at build time: a change here is a change there.
+// The Data Layer contract with Airhop on Wear OS, whose WatchLink.kt must match.
 package org.onemindlabs.airhop.watch
 
 internal object WatchLink {
@@ -12,13 +11,12 @@ internal object WatchLink {
     val ACK_DELIVERED = byteArrayOf(1)
     val ACK_NOT_DELIVERED = byteArrayOf(0)
 
-    // How long a request waits for JS: enough for a cold start, too short for a
-    // wipe to land as a surprise.
+    // As long as the watch waits for an answer, so a wipe never lands after it
+    // gave up.
     const val REQUEST_TTL_MS = 90_000L
 
     private val REQUEST_ID = Regex("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 
-    // A request is only its ID, a lowercase UUID; anything else is rejected.
     fun requestId(bytes: ByteArray): String? {
         if (bytes.size != 36) return null
         val id = bytes.toString(Charsets.US_ASCII)

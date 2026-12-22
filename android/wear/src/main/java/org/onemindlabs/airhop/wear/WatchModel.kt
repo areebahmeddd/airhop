@@ -1,6 +1,6 @@
 // The app's state: the phone's latest, whether the phone is in reach, and where
-// a panic request stands. A ViewModel so a request in flight survives the
-// activity being recreated, for a font size or language change.
+// a panic request stands. A ViewModel, so a request in flight survives the
+// activity being recreated.
 package org.onemindlabs.airhop.wear
 
 import android.app.Application
@@ -23,8 +23,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 
-// A request the phone has not acknowledged by now may still have reached it, so
-// the watch cannot say either way.
+// A request not acknowledged by now may still have reached the phone.
 private const val SEND_TIMEOUT_MS = 15_000L
 
 // The phone drops a request it has not taken within 90 s.
@@ -115,8 +114,7 @@ class WatchModel(app: Application) :
                 } catch (e: TimeoutCancellationException) {
                     PanicStatus.Finished(PanicResult.UNCONFIRMED)
                 }
-            // The answer may have landed before the acknowledgment did, or
-            // before the send gave up.
+            // The answer can land before the acknowledgment.
             update(null)
             if (panic != PanicStatus.Waiting(id)) return@launch
             answerTimeout = launch {

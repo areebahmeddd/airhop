@@ -1,6 +1,4 @@
-// Objective-C bridge for AirhopWatchModule.swift, with the same method set as
-// AirhopWatchModule.kt, so one spec (src/bridge/NativeAirhopWatch.ts) covers
-// both platforms.
+// Objective-C bridge for AirhopWatchModule.swift.
 #import <React/RCTBridgeModule.h>
 #import <React/RCTEventEmitter.h>
 

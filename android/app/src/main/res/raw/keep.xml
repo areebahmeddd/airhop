@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Resources the shrinker cannot see used. Not packaged into the app. -->
+<!-- Read by Play services, so the shrinker sees no use of it. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
   tools:keep="@array/android_wear_capabilities"/>

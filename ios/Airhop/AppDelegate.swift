@@ -40,8 +40,8 @@ class AppDelegate: ExpoAppDelegate, ExpoReactNativeFactoryProvider {
       }
     #endif
 
-    // At launch, since iOS relaunches the app in the background for a watch's
-    // panic request and delivers it to whichever delegate is set by then.
+    // Before launch ends, so a watch's request that relaunched the app finds its
+    // delegate.
     AirhopWatchSession.shared.activate { [weak self] in
       self?.startReactNativeWithoutScene()
     }
@@ -51,11 +51,9 @@ class AppDelegate: ExpoAppDelegate, ExpoReactNativeFactoryProvider {
 
   // Local state stays on this phone. MMKV (chat history, contacts, group and
   // channel keys) lives under Documents and Arti's guards and consensus under
-  // Application Support, both of which iOS copies into iCloud and iTunes
-  // backups by default. Restoring one would not bring Airhop back anyway, since
-  // the identity is a this-device-only keychain item, so a backup only copies
-  // the data off the phone. Moving phones belongs to an in-app transfer that
-  // moves the identity rather than cloning it.
+  // Application Support, both of which iOS backs up by default. A restore could
+  // not bring Airhop back, since the identity never leaves this device's
+  // keychain, so a backup would only copy the data off the phone.
   //
   // Apple documents the flag per item and lets some file operations reset it,
   // so it goes on the folder and on everything already inside, every launch.

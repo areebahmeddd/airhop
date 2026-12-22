@@ -1,6 +1,5 @@
 // Airhop's dark palette from src/ui/theme.ts, on the black Wear OS requires.
-// Monochrome like the phone app: the one color is the panic wipe's red, since
-// it is the one destructive action.
+// Monochrome like the phone app, with red for the panic wipe alone.
 package org.onemindlabs.airhop.wear
 
 import androidx.compose.runtime.Composable
@@ -13,9 +12,7 @@ internal object AirhopColors {
     val surfaceRaised = Color(0xFF1F1F1F)
     val textPrimary = Color(0xFFF5F5F5)
     val textSecondary = Color(0xFFA6A6A6)
-    // Dark `danger`, lifted to read as ink on near-black.
     val danger = Color(0xFFEF4444)
-    // `dangerFill` with `onStatus` on it, for the panic button.
     val dangerFill = Color(0xFFDC2626)
     val onStatus = Color(0xFFFFFFFF)
 }

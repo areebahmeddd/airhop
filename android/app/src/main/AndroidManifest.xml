@@ -10,24 +10,18 @@
   <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
   <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE"/>
   <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
-  <!-- neverForLocation: a scan result is read for the service UUID, the peer
-       ID in the scan response and RSSI, none of which is a position. The flag
-       decouples the mesh from the location permission and toggle, which is
-       what lets discovery run in the background. The system scrubs
-       iBeacon and Eddystone payloads in exchange; Airhop's 128-bit service
-       data is untouched. -->
+  <!-- neverForLocation frees the mesh from the location permission and toggle,
+       which is what lets discovery run in the background. The system strips
+       iBeacon and Eddystone payloads in exchange, and Airhop uses neither. -->
   <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
   <uses-permission android:name="android.permission.CAMERA"/>
   <!-- ConnectivityManager.requestNetwork() throws SecurityException without
-       this, and it is the only way to stand up a Wi-Fi Aware data path.
-       Discovery works without it, so the absence is invisible until two peers
-       open a socket. Normal protection level, granted on install. -->
+       this, and it is the only way to open a Wi-Fi Aware data path. Discovery
+       works without it, so its absence shows only once two peers connect. -->
   <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
   <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
-  <!-- Lets the LAN transport hold a MulticastLock. Wi-Fi power save drops
-       multicast when the screen goes off, and mDNS is multicast, so without
-       this discovery stops the moment the phone is pocketed. Normal protection
-       level, granted on install. -->
+  <!-- For the LAN transport's MulticastLock. Wi-Fi power save drops multicast,
+       and mDNS with it, once the screen goes off. -->
   <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
   <!-- Required for Android 14+ to keep BLE active in a foreground service. -->
@@ -43,10 +37,7 @@
        same-platform Wi-Fi fast path is optional, so a denial never blocks the
        BLE mesh. Below API 33 Aware needs fine location instead, so Android 12
        and 12L go without the fast path rather than see a location prompt for
-       it.
-
-       neverForLocation for the same reason as BLUETOOTH_SCAN: a Wi-Fi Aware peer
-       handle is an opaque discovery token, not a position. -->
+       it. -->
   <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation"/>
   <!-- Android 17 drops local network traffic without this, including the
        Wi-Fi Aware data path (link-local IPv6) and the LAN transport. Once
@@ -54,7 +45,6 @@
        requests it on API 37+, in the Nearby devices group the Bluetooth
        permissions already use. -->
   <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK"/>
-  <!-- Android 13+ runtime permission for local message notifications. -->
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
   <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" tools:replace="android:maxSdkVersion"/>
   <!-- No broad media access. From API 33 the image picker is the system photo
@@ -69,21 +59,15 @@
   <uses-permission android:name="android.permission.RECORD_AUDIO"/>
   <uses-permission android:name="android.permission.VIBRATE"/>
   <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32" tools:replace="android:maxSdkVersion"/>
-  <!-- Hardware, stated explicitly. Play hides an app from devices lacking a
-       required feature and infers requirements from permissions: CAMERA
-       implies an autofocus camera and RECORD_AUDIO a microphone, neither of
-       which the mesh needs, while nothing implies Bluetooth LE, the one thing
-       it cannot run without. -->
+  <!-- Play hides an app from devices lacking a required feature, and infers
+       requirements from permissions: CAMERA implies an autofocus camera and
+       RECORD_AUDIO a microphone, neither of which the mesh needs, while nothing
+       implies Bluetooth LE, the one thing it cannot run without. -->
   <uses-feature android:name="android.hardware.bluetooth" android:required="true"/>
   <uses-feature android:name="android.hardware.bluetooth_le" android:required="true"/>
-  <!-- QR scanning and capture are optional: a contact can be added from a link
-       and attachments picked from the library. -->
   <uses-feature android:name="android.hardware.camera" android:required="false"/>
   <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
-  <!-- Voice notes and push-to-talk are optional. -->
   <uses-feature android:name="android.hardware.microphone" android:required="false"/>
-  <!-- The same-platform fast path is optional; phones without it run on the
-       BLE mesh. -->
   <uses-feature android:name="android.hardware.wifi.aware" android:required="false"/>
   <!-- react-native-skia declares Vulkan 1.1 required, which would hide the
        whole app from every phone without it for the sake of one screen. The
@@ -114,12 +98,9 @@
          compatibility mode is the better experience. Android 17 removed this
          opt-out, so it stops applying there whatever the targetSdk. -->
     <property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true"/>
-    <!-- Read by expo-notifications at runtime. Written here rather than through
-         the config plugin because prebuild is never run in this repo, so the
-         plugin's app.json options would generate nothing. Without them a
-         notification falls back to the launcher icon, which Android renders
-         through its mask as a white blob. AirhopForegroundService uses the same
-         pair so the two notices look like one app. -->
+    <!-- Read by expo-notifications, here because prebuild never runs in this
+         repo. Without them a notification shows the launcher icon as a white
+         blob. AirhopForegroundService uses the same pair. -->
     <meta-data android:name="expo.modules.notifications.default_notification_icon" android:resource="@drawable/notification_icon"/>
     <meta-data android:name="expo.modules.notifications.default_notification_color" android:resource="@color/notification_icon_color"/>
     <!-- No expo-audio AudioControlsService and no
@@ -149,19 +130,16 @@
         <data android:scheme="cashu"/>
       </intent-filter>
     </activity>
-    <!-- Keeps the mesh radios running with the app off screen. -->
     <service
       android:name="org.onemindlabs.airhop.service.AirhopForegroundService"
       android:foregroundServiceType="connectedDevice"
       android:exported="false"/>
-    <!-- See AirhopBootReceiver: the mesh restart itself lands here. -->
     <service
       android:name="org.onemindlabs.airhop.service.AirhopBootService"
       android:foregroundServiceType="connectedDevice"
       android:exported="false"/>
-    <!-- A panic request from Airhop on the watch. exported=true because Google
-         Play services binds it from its own process; WearableListenerService
-         refuses any other caller. -->
+    <!-- A panic request from the watch. exported=true for Google Play services;
+         WearableListenerService refuses any other caller. -->
     <service
       android:name="org.onemindlabs.airhop.watch.AirhopWatchListenerService"
       android:exported="true">
@@ -170,12 +148,10 @@
         <data android:scheme="wear" android:host="*" android:path="/airhop/panic"/>
       </intent-filter>
     </service>
-    <!-- See AirhopWatchTaskService: the headless task answering that request. -->
     <service
       android:name="org.onemindlabs.airhop.watch.AirhopWatchTaskService"
       android:exported="false"/>
-    <!-- exported=true: BOOT_COMPLETED is a protected broadcast, and Android 12
-         requires every component with an intent filter to state exported. -->
+    <!-- exported=true is safe: only the system can send BOOT_COMPLETED. -->
     <receiver
       android:name="org.onemindlabs.airhop.service.AirhopBootReceiver"
       android:exported="true">

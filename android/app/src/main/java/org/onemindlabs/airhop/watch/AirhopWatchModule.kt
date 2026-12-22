@@ -73,28 +73,24 @@ class AirhopWatchModule(private val reactContext: ReactApplicationContext) :
         promise.resolve(null)
     }
 
-    // Required by NativeEventEmitter. Android emits nothing: a request runs the
-    // Airhop.WatchPanic headless task.
+    // Required by the spec. Android runs a headless task instead of emitting.
     @ReactMethod fun addListener(@Suppress("UNUSED_PARAMETER") eventName: String) {}
 
     @ReactMethod fun removeListeners(@Suppress("UNUSED_PARAMETER") count: Double) {}
 
     companion object {
-        // Process-wide: the listener service receives a request before any module
-        // or JS runtime exists. One slot, so a second request replaces the first.
+        // Process-wide: a request can arrive before any JS runtime exists.
         private val pendingRequest = AtomicReference<PendingRequest?>(null)
 
         internal fun offerPanicRequest(id: String) {
             pendingRequest.set(PendingRequest(id, SystemClock.elapsedRealtime()))
         }
 
-        // For a request no task will answer, which the watch already reported
-        // undelivered.
+        // For a request no task will answer.
         internal fun withdrawPanicRequest(id: String) {
             pendingRequest.updateAndGet { if (it?.id == id) null else it }
         }
 
-        // A request is never queued: one JS has not taken in time is dropped.
         private fun takeFreshRequest(): String? {
             val request = pendingRequest.getAndSet(null) ?: return null
             val age = SystemClock.elapsedRealtime() - request.receivedAt

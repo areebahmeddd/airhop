@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The Airhop mark as a white mask, the phone's notification_icon.xml: the
-     complication's monochromatic image and the tile picker's icon, both of
-     which the watch face tints. -->
+<!-- The Airhop mark as a white mask, for the watch face to tint. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"

@@ -32,8 +32,6 @@ Elsewhere under `app/`:
 
 Both binaries are pinned by hash. `native/README.md` covers rebuilding them.
 
-`wear/` is the Wear OS app: a Gradle module of its own in Compose, with no React Native, and its own `gradle.lockfile`.
-
 ## Building
 
 ```sh

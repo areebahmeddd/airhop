@@ -11,16 +11,10 @@
 // tables are written from the Android copy rather than edited: change
 // values-*/strings.xml (android/wear's for the watch), then --write.
 //
-// Without it a language ships a complete catalog and still shows an English
-// system dialog, silently. Swift needs no equivalent: its `reject()` messages are
-// error codes JS branches on, not copy.
+// Swift's `reject()` messages are error codes JS branches on, not copy.
 //
-// Both platforms resolve these by the OS locale rather than the in-app picker,
-// so a phone set to English shows an English notice under a Thai UI. On the
-// default "system" preference the two agree, since the app re-samples the device
-// language on every foreground edge; pinning a language in the app leaves these
-// on the OS value deliberately. The localization section of
-// docs/spec/ARCHITECTURE.md has why.
+// Both platforms resolve these by the OS locale rather than the in-app picker.
+// The localization section of docs/spec/ARCHITECTURE.md has why.
 
 const fs = require("fs");
 const path = require("path");
@@ -622,8 +616,7 @@ for (const code of codes) {
       `ios watch ${code}: Localizable.strings differs from wear res/${dir}, run npm run i18n:native -- --write`,
     );
   }
-  // The project names the phone widget's table and the watch's by the same
-  // relative path, so both have to be there.
+  // The phone widget's table and the watch's share this relative path.
   const ref = `${code}.lproj/Localizable.strings`;
   const refs =
     pbx.split(`${ref};`).length - 1 + (pbx.split(`${ref}";`).length - 1);
