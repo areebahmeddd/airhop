@@ -11,6 +11,7 @@
 import { loadIdentity } from "@core/crypto/identity";
 import { hasBlePermissions } from "@platform/ble-permissions";
 import { settleStaleSendsOnce } from "@store/chat-store";
+import { useMeshStateStore } from "@store/mesh-state-store";
 import { useSettingsStore } from "@store/settings-store";
 import { peerIDToUsername } from "@utils/username";
 import { sleep } from "@utils/with-timeout";
@@ -67,6 +68,7 @@ async function bootStartMesh(): Promise<void> {
   if (!(await hasBlePermissions())) return; // nothing to ask from here
   // A watch wiped the phone during the reads above.
   if (!isCurrentWipeGeneration(generation)) return;
+  useMeshStateStore.getState().setHasIdentity(true);
 
   try {
     primeTorRoutingOnStartup();

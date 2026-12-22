@@ -18,8 +18,7 @@ import androidx.wear.tiles.Material3TileService
 import androidx.wear.tiles.RequestBuilders
 import androidx.wear.tiles.TileBuilders
 
-// The app's own grays rather than the watch face's colors: the roles this layout
-// draws with.
+// The app's own grays rather than the watch face's colors.
 private val tileScheme =
     ColorScheme(
         onBackground = AirhopColors.textPrimary.toArgb().argb,
@@ -33,7 +32,8 @@ class UnreadTileService :
     override suspend fun MaterialScope.tileResponse(
         requestParams: RequestBuilders.TileRequest
     ): TileBuilders.Tile {
-        val state = PhoneLink.readState(this@UnreadTileService)
+        val unread = PhoneLink.readState(this@UnreadTileService)?.unread
+        val name = getString(R.string.app_name).layoutString
         val openApp =
             ModifiersBuilders.Clickable.Builder()
                 .setOnClick(
@@ -49,23 +49,28 @@ class UnreadTileService :
                 .build()
         val layout =
             primaryLayout(
-                titleSlot = { text(getString(R.string.app_name).layoutString) },
-                // Its text names a color each time: the slot's default is a role
-                // outside this scheme, in the library's lavender.
+                // Nothing unread leaves the name alone, in the main slot.
+                titleSlot = if (unread == 0) null else ({ text(name) }),
+                // Each text names its color: the slot's default role is outside
+                // this scheme.
                 mainSlot = {
-                    if (state == null) {
+                    if (unread == null) {
                         text(
                             getString(R.string.watch_open_phone).layoutString,
                             color = colorScheme.onSurface,
                             maxLines = 3,
                         )
+                    } else if (unread == 0) {
+                        text(
+                            name,
+                            typography = Typography.TITLE_LARGE,
+                            color = colorScheme.onSurface,
+                        )
                     } else {
-                        // In the main slot: the layout drops a bottom label
-                        // with no bottom slot under it.
                         LayoutElementBuilders.Column.Builder()
                             .addContent(
                                 text(
-                                    state.unread.toString().layoutString,
+                                    unread.toString().layoutString,
                                     typography = Typography.DISPLAY_LARGE,
                                     color = colorScheme.onSurface,
                                 )

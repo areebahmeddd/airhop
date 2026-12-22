@@ -4,8 +4,7 @@ import SwiftUI
 
 struct ContentView: View {
   @Environment(WatchModel.self) private var model
-  // Always On: the wrist is down, so nothing is tappable and the count is
-  // redacted if the wearer hides sensitive data there.
+  // Always On with the wrist down, when nothing can be tapped.
   @Environment(\.isLuminanceReduced) private var dimmed
   @State private var confirming = false
 
@@ -18,10 +17,8 @@ struct ContentView: View {
         case .finished(let result): finished(result)
         }
       }
-      // A proper noun, never translated.
       .navigationTitle(Text(verbatim: "Airhop"))
     }
-    // A second, explicit tap on the destructive button, with Cancel beside it.
     .alert(Text("watch_confirm_title"), isPresented: $confirming) {
       Button(role: .destructive) {
         model.requestWipe()
@@ -43,19 +40,21 @@ struct ContentView: View {
 
   @ViewBuilder
   private var home: some View {
-    if let state = model.state {
+    if let unread = model.state?.unread {
       ScrollView {
         VStack(spacing: 4) {
-          VStack(spacing: 4) {
-            // Latin digits in every language, as the phone app writes them.
-            Text(verbatim: String(state.unread))
-              .font(.system(.largeTitle, weight: .bold))
-              .monospacedDigit()
-              .privacySensitive()
-            Text("watch_unread")
-              .foregroundStyle(.secondary)
+          if unread > 0 {
+            VStack(spacing: 4) {
+              // Latin digits in every language, as the phone app writes them.
+              Text(verbatim: String(unread))
+                .font(.system(.largeTitle, weight: .bold))
+                .monospacedDigit()
+                .privacySensitive()
+              Text("watch_unread")
+                .foregroundStyle(.secondary)
+            }
+            .accessibilityElement(children: .combine)
           }
-          .accessibilityElement(children: .combine)
           if !dimmed {
             panicButton
           }
@@ -69,8 +68,6 @@ struct ContentView: View {
 
   @ViewBuilder
   private var panicButton: some View {
-    // Red only while it would act; disabled, the system dims it and the line
-    // below says why.
     Button(role: .destructive) {
       confirming = true
     } label: {
@@ -137,8 +134,7 @@ struct ContentView: View {
   }
 }
 
-// `dangerFill` from src/ui/theme.ts, the one color on screen, since the panic
-// wipe is the one destructive action. The rest is the system's white on black.
+// `dangerFill` from src/ui/theme.ts.
 private enum Palette {
   static let dangerFill = Color(red: 220 / 255.0, green: 38 / 255.0, blue: 38 / 255.0)
 }

@@ -116,8 +116,8 @@ fun WatchScreen(model: WatchModel) {
     }
 }
 
-// The library's icons speak "Confirm" and "Dismiss", so a label set on the
-// button would be read beside theirs rather than in their place.
+// The library's icons speak "Confirm" and "Dismiss", and a label on the button
+// would be read as well as theirs.
 @Composable
 private fun Spoken(@StringRes label: Int, icon: @Composable RowScope.() -> Unit) {
     val text = stringResource(label)
@@ -132,49 +132,46 @@ private fun HomeScreen(
     onPanic: () -> Unit,
 ) {
     val listState = rememberTransformingLazyColumnState()
+    val unread = state?.unread
     ScreenScaffold(
         scrollState = listState,
         edgeButton = {
-            // Red only while it would act; disabled, it takes the theme's
-            // disabled colors and the line above says why.
-            if (state != null) {
+            if (unread != null) {
                 PanicButton(onClick = onPanic, enabled = phoneReachable == true)
             }
         },
     ) { contentPadding ->
         TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
-            when {
-                state == null -> {
-                    item { ListHeader { Text(stringResource(R.string.app_name)) } }
-                    if (loaded) item { Message(R.string.watch_open_phone) }
+            if (unread != null && unread > 0) {
+                // No title above a count: on a small round screen it pushes the
+                // panic button below the fold.
+                //
+                // Latin digits in every language, as the phone app writes them.
+                val count = unread.toString()
+                item {
+                    val label = stringResource(R.string.watch_unread_count, count)
+                    Text(
+                        count,
+                        modifier = Modifier.fillMaxWidth().semantics { contentDescription = label },
+                        style = MaterialTheme.typography.displayLarge,
+                        textAlign = TextAlign.Center,
+                    )
                 }
-                // No title here: on a small round screen it pushes the panic
-                // button below the fold.
-                else -> {
-                    // Latin digits in every language, as the phone app writes them.
-                    val count = state.unread.toString()
-                    item {
-                        val label = stringResource(R.string.watch_unread_count, count)
-                        Text(
-                            count,
-                            modifier =
-                                Modifier.fillMaxWidth().semantics { contentDescription = label },
-                            style = MaterialTheme.typography.displayLarge,
-                            textAlign = TextAlign.Center,
-                        )
-                    }
-                    item {
-                        // Already spoken with the count above.
-                        Message(
-                            R.string.watch_unread,
-                            secondary = true,
-                            modifier = Modifier.clearAndSetSemantics {},
-                        )
-                    }
-                    if (phoneReachable == false) {
-                        item { Message(R.string.watch_phone_away, secondary = true) }
-                    }
+                item {
+                    // Already spoken with the count above.
+                    Message(
+                        R.string.watch_unread,
+                        secondary = true,
+                        modifier = Modifier.clearAndSetSemantics {},
+                    )
                 }
+            } else {
+                item { ListHeader { Text(stringResource(R.string.app_name)) } }
+            }
+            if (unread == null) {
+                if (loaded) item { Message(R.string.watch_open_phone) }
+            } else if (phoneReachable == false) {
+                item { Message(R.string.watch_phone_away, secondary = true) }
             }
         }
     }
@@ -191,8 +188,8 @@ private fun PanicButton(onClick: () -> Unit, enabled: Boolean = true) {
                 contentColor = AirhopColors.onStatus,
             ),
     ) {
-        // Hyphenated, then shrunk to fit: the curve leaves two short lines, and
-        // a destructive button must not end in an ellipsis in any language.
+        // Hyphenated, then shrunk to fit: a destructive button must not end in an
+        // ellipsis in any language.
         val style = LocalTextStyle.current
         BasicText(
             stringResource(R.string.watch_panic),
@@ -228,8 +225,7 @@ private fun ResultScreen(result: PanicResult, onDone: () -> Unit, onRetry: () ->
     ScreenScaffold(
         scrollState = listState,
         edgeButton = {
-            // The phone dropped the request, so opening Airhop there wipes
-            // nothing until it is sent again.
+            // The phone dropped the request, so it has to be sent again.
             if (result == PanicResult.OPEN_PHONE) PanicButton(onClick = onRetry)
             else EdgeButton(onClick = onDone) { Text(stringResource(R.string.watch_done)) }
         },

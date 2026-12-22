@@ -191,9 +191,8 @@ type MainTab = "chats" | "mesh" | "wallet" | "profile";
 registerBootStartTask();
 registerKeepAliveTask();
 
-// A watch's request can wake Android into a headless task with no screen, so
-// this wipe runs there. The mesh goes first, as on the You tab, so nothing it
-// receives is written back into the stores being cleared.
+// The wipe for a watch's request that woke Android with no screen. The mesh goes
+// first, so nothing it receives is written back into the cleared stores.
 startWatchLink(async () => {
   destroyMeshService();
   const result = await panicWipe();
@@ -526,8 +525,8 @@ function AppContent(): React.JSX.Element {
 
     const eraseAndBoot = (): Promise<PanicWipeResult> =>
       (async () => {
-        // Torn down first, as the in-session wipe does: a live mesh keeps
-        // writing into the stores being cleared.
+        // Torn down first: a live mesh keeps writing into the stores being
+        // cleared.
         destroyMeshService();
         // A read that started before the wipe must not boot what it found.
         bootGeneration.current += 1;
@@ -567,8 +566,17 @@ function AppContent(): React.JSX.Element {
     startBoot();
   }, []);
 
-  // A watch's wipe lands where "Start over" does: the wiping screen, then
-  // onboarding. After the mount effect, so eraseAndBootRef is set.
+  // What the watch shows depends on it: a phone still in onboarding has nothing
+  // to count or wipe.
+  useEffect(() => {
+    if (!appReady) return;
+    useMeshStateStore
+      .getState()
+      .setHasIdentity(onboardingStep === null || onboardingStep === "reveal");
+  }, [appReady, onboardingStep]);
+
+  // A watch's wipe lands where "Start over" does. After the mount effect, so
+  // eraseAndBootRef is set.
   useEffect(() => {
     const eraseAndBoot = eraseAndBootRef.current;
     if (eraseAndBoot === null) return;

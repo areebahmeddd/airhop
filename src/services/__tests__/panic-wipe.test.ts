@@ -523,6 +523,7 @@ describe("panicWipe", () => {
       blePermissionBlocked: true,
       presenceStatus: "away",
       nostrConnected: true,
+      hasIdentity: true,
     });
     await panicWipe();
     const s = useMeshStateStore.getState();
@@ -530,6 +531,7 @@ describe("panicWipe", () => {
     expect(s.blePermissionBlocked).toBe(false);
     expect(s.presenceStatus).toBe("online");
     expect(s.nostrConnected).toBe(false);
+    expect(s.hasIdentity).toBe(false);
   });
 });
 

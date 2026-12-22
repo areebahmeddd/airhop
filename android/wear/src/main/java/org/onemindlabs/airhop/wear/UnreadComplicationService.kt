@@ -1,5 +1,5 @@
 // The complication: the phone's unread count on the watch face, opening the
-// app on a tap. Short text only, the one type a count fills without padding.
+// app on a tap.
 package org.onemindlabs.airhop.wear
 
 import android.app.PendingIntent
@@ -19,16 +19,17 @@ class UnreadComplicationService : SuspendingComplicationDataSourceService() {
     override fun getPreviewData(type: ComplicationType): ComplicationData? =
         if (type == ComplicationType.SHORT_TEXT) shortText(3) else null
 
-    // Before the phone has sent anything there is no count to show, rather
-    // than a zero that would read as none unread.
     override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData? {
         if (request.complicationType != ComplicationType.SHORT_TEXT) return null
-        val state = PhoneLink.readState(this) ?: return NoDataComplicationData()
-        return shortText(state.unread)
+        val unread = PhoneLink.readState(this)?.unread ?: return NoDataComplicationData()
+        return shortText(unread)
     }
 
     private fun shortText(unread: Int): ShortTextComplicationData {
-        val count = unread.toString()
+        // Short text cannot be empty, so nothing unread shows the name.
+        val name = getString(R.string.app_name)
+        val text = if (unread > 0) unread.toString() else name
+        val spoken = if (unread > 0) getString(R.string.watch_unread_count, text) else name
         val openApp =
             PendingIntent.getActivity(
                 this,
@@ -37,9 +38,8 @@ class UnreadComplicationService : SuspendingComplicationDataSourceService() {
                 PendingIntent.FLAG_IMMUTABLE,
             )
         return ShortTextComplicationData.Builder(
-                PlainComplicationText.Builder(count).build(),
-                PlainComplicationText.Builder(getString(R.string.watch_unread_count, count))
-                    .build(),
+                PlainComplicationText.Builder(text).build(),
+                PlainComplicationText.Builder(spoken).build(),
             )
             .setMonochromaticImage(
                 MonochromaticImage.Builder(Icon.createWithResource(this, R.drawable.ic_mark))

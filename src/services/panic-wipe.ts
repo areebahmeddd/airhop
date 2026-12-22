@@ -154,8 +154,8 @@ export interface PanicWipeResult {
   keysDestroyed: boolean;
 }
 
-// A second caller joins the wipe in flight: two interleaved sequences would
-// each clear the marker while the other still runs.
+// The wipe in flight, which a second caller joins: two interleaved sequences
+// would each clear the marker while the other still runs.
 let running: Promise<PanicWipeResult> | null = null;
 
 export function panicWipe(): Promise<PanicWipeResult> {
@@ -165,7 +165,6 @@ export function panicWipe(): Promise<PanicWipeResult> {
   return running;
 }
 
-// The wipe in flight, for a caller that must never start one.
 export function runningPanicWipe(): Promise<PanicWipeResult> | null {
   return running;
 }
@@ -309,6 +308,7 @@ async function runPanicWipe(): Promise<PanicWipeResult> {
     clockSkewed: false,
     // About an identity this wipe just destroyed.
     identityElsewhere: false,
+    hasIdentity: false,
     // Same rule, and no risk of disagreeing with the controller that publishes
     // it: destroyMeshService() ran before this, so the WiFiController holding
     // the last reading is already gone and the next one starts from "unknown"

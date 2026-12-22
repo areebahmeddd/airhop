@@ -12,6 +12,14 @@ final class WatchStateTests: XCTestCase {
     )
   }
 
+  func testAPhoneWithNoIdentitySendsNoCount() {
+    let state = WatchState(
+      json: #"{"v":1,"answer":{"id":"abc","outcome":"erased"}}"#)
+
+    XCTAssertEqual(
+      state, WatchState(unread: nil, answer: PanicAnswer(id: "abc", outcome: .erased)))
+  }
+
   func testAnAnswerIsReadWithItsOutcome() {
     let state = WatchState(
       json: #"{"v":1,"unread":0,"answer":{"id":"abc","outcome":"keys_kept"}}"#)
@@ -35,7 +43,7 @@ final class WatchStateTests: XCTestCase {
     XCTAssertNil(WatchState(json: nil))
     XCTAssertNil(WatchState(json: ""))
     XCTAssertNil(WatchState(json: "not json"))
-    XCTAssertNil(WatchState(json: #"{"v":1}"#))
+    XCTAssertNil(WatchState(json: #"{"v":1,"unread":"4"}"#))
     XCTAssertNil(WatchState(json: #"{"v":1,"unread":-1}"#))
   }
 

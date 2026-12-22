@@ -1,8 +1,5 @@
 // The watch's complication: the phone's unread count on the watch face and in
-// the Smart Stack, opening the app on a tap.
-//
-// It reads only what the watch app writes to the App Group, so the two cannot
-// disagree.
+// the Smart Stack, read from what the watch app writes to the App Group.
 import SwiftUI
 import WidgetKit
 
@@ -24,10 +21,12 @@ struct UnreadWidget: Widget {
 struct UnreadEntry: TimelineEntry {
   let date: Date
   let unread: Int?
+
+  // Nil at zero too: nothing unread shows the mark alone.
+  var count: String? { unread.flatMap { $0 > 0 ? String($0) : nil } }
 }
 
 struct UnreadTimeline: TimelineProvider {
-  // The gallery shows a sample count, so the face can be laid out around one.
   func placeholder(in context: Context) -> UnreadEntry {
     UnreadEntry(date: Date(), unread: 3)
   }
@@ -36,8 +35,7 @@ struct UnreadTimeline: TimelineProvider {
     completion(context.isPreview ? placeholder(in: context) : current())
   }
 
-  // `.never`: the app reloads on every state it receives, and nothing changes
-  // without one.
+  // `.never`: the app reloads it when the count changes.
   func getTimeline(in context: Context, completion: @escaping (Timeline<UnreadEntry>) -> Void) {
     completion(Timeline(entries: [current()], policy: .never))
   }
@@ -59,9 +57,7 @@ struct UnreadView: View {
 
   @ViewBuilder
   private var content: some View {
-    // Before the phone has sent anything there is no count, rather than a zero
-    // that would read as none unread.
-    let count = entry.unread.map { String($0) }
+    let count = entry.count
     switch family {
     case .accessoryInline:
       if let count {
@@ -91,7 +87,7 @@ struct UnreadView: View {
           if let count {
             Text(verbatim: unreadLabel(count))
               .privacySensitive()
-          } else {
+          } else if entry.unread == nil {
             Text("watch_open_phone")
               .foregroundStyle(.secondary)
               .lineLimit(2)
@@ -126,15 +122,12 @@ struct UnreadView: View {
   }
 }
 
-// "Unread: 3", from the extension's own Localizable tables. A label and a
-// value, which needs no plural forms in any language.
+// "Unread: 3": a label and a value, which needs no plural forms.
 private func unreadLabel(_ count: String) -> String {
   String.localizedStringWithFormat(NSLocalizedString("watch_unread_count", comment: ""), count)
 }
 
-// The Airhop mark, as AirhopWidget.swift draws it on the phone: one rectangle
-// per cell of its 11 by 6 grid. Mirror-symmetric, so right-to-left needs no
-// flipped copy.
+// The Airhop mark, as in AirhopWidget.swift.
 private struct PixelMark: Shape {
   private static let rows = [
     "##.......##",

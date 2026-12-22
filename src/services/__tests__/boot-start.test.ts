@@ -95,6 +95,13 @@ jest.mock("../move-marker", () => ({
   readMoveMarker: () => mockMoveMarker,
 }));
 
+const mockSetHasIdentity = jest.fn();
+jest.mock("@store/mesh-state-store", () => ({
+  useMeshStateStore: {
+    getState: () => ({ setHasIdentity: mockSetHasIdentity }),
+  },
+}));
+
 import { registerBootStartTask } from "../boot-start";
 import { bumpWipeGeneration } from "../wipe-generation";
 
@@ -136,6 +143,7 @@ describe("bootStartMesh", () => {
   test("starts the mesh and the notification pipeline for the stored identity", async () => {
     await runBoot();
 
+    expect(mockSetHasIdentity).toHaveBeenCalledWith(true);
     expect(mockInitMeshService).toHaveBeenCalledTimes(1);
     expect(mockStartPipeline).toHaveBeenCalledTimes(1);
     expect(mockStartReachability).toHaveBeenCalledTimes(1);
@@ -211,6 +219,7 @@ describe("bootStartMesh", () => {
     await runBoot();
 
     expect(mockInitMeshService).not.toHaveBeenCalled();
+    expect(mockSetHasIdentity).not.toHaveBeenCalled();
   });
 
   test("starts nothing when start-on-boot is off", async () => {

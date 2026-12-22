@@ -1,13 +1,11 @@
 // The state the phone sends (src/services/watch-link.ts) and the panic flow it
-// drives. Pure, so a unit test covers both without a watch.
+// drives.
 package org.onemindlabs.airhop.wear
 
 import org.json.JSONException
 import org.json.JSONObject
 
-// Must match STATE_VERSION in watch-link.ts. Any other version reads as no
-// state, which asks for the phone app to be opened, since an update there
-// is what brings the two back in step.
+// Must match STATE_VERSION in watch-link.ts. Any other reads as no state.
 private const val STATE_VERSION = 1
 
 enum class PanicOutcome(val wire: String) {
@@ -17,15 +15,17 @@ enum class PanicOutcome(val wire: String) {
 
 data class PanicAnswer(val id: String, val outcome: PanicOutcome)
 
-data class WatchState(val unread: Int, val answer: PanicAnswer?) {
+// `unread` is null while the phone has no identity: there is nothing to count or
+// wipe, so the watch asks for the phone app.
+data class WatchState(val unread: Int?, val answer: PanicAnswer?) {
     companion object {
         fun parse(json: String?): WatchState? {
             if (json == null) return null
             return try {
                 val root = JSONObject(json)
                 if (root.optInt("v") != STATE_VERSION) return null
-                val unread = root.getInt("unread")
-                if (unread < 0) return null
+                val unread = if (root.has("unread")) root.getInt("unread") else null
+                if (unread != null && unread < 0) return null
                 WatchState(unread, parseAnswer(root.optJSONObject("answer")))
             } catch (e: JSONException) {
                 null

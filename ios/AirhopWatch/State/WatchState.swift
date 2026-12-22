@@ -1,10 +1,8 @@
 // The state the phone sends (src/services/watch-link.ts), the panic flow it
 // drives, and where the watch keeps the last one for its complication.
 //
-// Shared by the watch app, its widget and the test package, with the rules of
-// WatchState.kt less its OPEN_PHONE result, which only Android can report. Its
-// own folder because SwiftPM reads every *.lproj under a target path as a
-// resource.
+// The same rules as WatchState.kt, less its OPEN_PHONE result, which only
+// Android can report.
 import Foundation
 
 // Must match WatchConst in AirhopWatchModule.swift on the phone.
@@ -15,12 +13,9 @@ enum WatchLink {
 }
 
 enum WatchStore {
-  // The App Group the watch app and AirhopWatchWidget.appex share. The phone
-  // app's group by name, but the watch has its own container: nothing here
-  // reaches the phone's store, or the reverse.
+  // The phone app's group by name, but a container of its own on the watch.
   static let suiteName = "group.org.onemindlabs.airhop"
 
-  // The widget's kind, which the app names when it asks for a reload.
   static let kind = "AirhopWatchUnread"
 
   private static let stateKey = "watchState"
@@ -45,15 +40,15 @@ struct PanicAnswer: Equatable {
 }
 
 struct WatchState: Equatable {
-  // Must match STATE_VERSION in watch-link.ts. Any other version reads as no
-  // state, which asks for the phone app to be opened, since an update there is
-  // what brings the two back in step.
+  // Must match STATE_VERSION in watch-link.ts. Any other reads as no state.
   static let version = 1
 
-  let unread: Int
+  // Nil while the phone has no identity: there is nothing to count or wipe, so
+  // the watch asks for the phone app.
+  let unread: Int?
   let answer: PanicAnswer?
 
-  init(unread: Int, answer: PanicAnswer?) {
+  init(unread: Int?, answer: PanicAnswer?) {
     self.unread = unread
     self.answer = answer
   }
@@ -62,11 +57,14 @@ struct WatchState: Equatable {
     guard
       let data = json?.data(using: .utf8),
       let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-      root["v"] as? Int == Self.version,
-      let unread = root["unread"] as? Int,
-      unread >= 0
+      root["v"] as? Int == Self.version
     else { return nil }
-    self.unread = unread
+    if let value = root["unread"] {
+      guard let unread = value as? Int, unread >= 0 else { return nil }
+      self.unread = unread
+    } else {
+      self.unread = nil
+    }
     self.answer = (root["answer"] as? [String: Any]).flatMap { answer in
       guard
         let id = answer["id"] as? String,

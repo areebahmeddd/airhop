@@ -16,6 +16,14 @@ class WatchStateTest {
     }
 
     @Test
+    fun aPhoneWithNoIdentitySendsNoCount() {
+        assertEquals(
+            WatchState(null, PanicAnswer("abc", PanicOutcome.ERASED)),
+            WatchState.parse("""{"v":1,"answer":{"id":"abc","outcome":"erased"}}"""),
+        )
+    }
+
+    @Test
     fun anAnswerIsReadWithItsOutcome() {
         val state =
             WatchState.parse("""{"v":1,"unread":0,"answer":{"id":"abc","outcome":"keys_kept"}}""")
@@ -42,7 +50,7 @@ class WatchStateTest {
         assertNull(WatchState.parse(null))
         assertNull(WatchState.parse(""))
         assertNull(WatchState.parse("not json"))
-        assertNull(WatchState.parse("""{"v":1}"""))
+        assertNull(WatchState.parse("""{"v":1,"unread":"many"}"""))
         assertNull(WatchState.parse("""{"v":1,"unread":-1}"""))
     }
 
