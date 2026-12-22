@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">অপঠিত</string>
+  <string name="watch_open_phone">আপনার ফোনে Airhop খুলুন</string>
+  <string name="watch_phone_away">ফোন সংযুক্ত নেই</string>
+  <string name="watch_panic">জরুরি মোছা</string>
+  <string name="watch_confirm_title">আপনার ফোন মুছবেন?</string>
+  <string name="watch_confirm_body">আপনার ফোনের সব কী, বার্তা ও ecash ধ্বংস করে। এটি আর ফেরানো যাবে না।</string>
+  <string name="watch_wipe_now">এখনই মুছুন</string>
+  <string name="watch_cancel">বাতিল</string>
+  <string name="watch_wiping">মোছা হচ্ছে</string>
+  <string name="watch_wiped">ফোন মোছা হয়েছে</string>
+  <string name="watch_keys_kept">কী ধ্বংস করা গেল না। ফোন আনলক করুন, তারপর Airhop খুলুন।</string>
+  <string name="watch_unconfirmed">নিশ্চিত করা গেল না। আপনার ফোন দেখুন।</string>
+  <string name="watch_done">হয়ে গেছে</string>
+  <string name="watch_widget_description">আপনার ফোনে অপঠিত বার্তা</string>
+  <string name="watch_unread_count">অপঠিত: %1$s</string>
+</resources>

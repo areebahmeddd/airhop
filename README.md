@@ -40,7 +40,7 @@
 
 Airhop is an iOS + Android app (macOS and Windows coming soon) for encrypted peer-to-peer communication over [Bluetooth mesh](https://en.wikipedia.org/wiki/Mesh_networking) networks, with [Nostr](https://nostr.org) internet bridging. **Our mission is to keep people connected during natural disasters, internet blackouts, mass protests, or any situation where networks are unavailable, surveilled, or shut down.**
 
-I built this at a 24-hour hackathon (July 2026) during my final year of undergrad, on top of the foundation of [bitchat](https://bitchat.free). It uses the same [BLE wire protocol](docs/spec/PROTOCOLS.md) and [service UUIDs](docs/spec/PROTOCOLS.md#1-ble-identifiers), so phones running Airhop discover and join the same mesh as nearby phones running bitchat, relay messages, and exchange DMs with zero setup. It also adds:
+I built this at a 24-hour hackathon (July 2026) during my final year of undergrad, on top of the foundation of [bitchat](https://bitchat.free). It uses the same [wire protocol](docs/spec/PROTOCOLS.md) and [security model](docs/spec/ARCHITECTURE.md#11-threat-model), so phones running Airhop discover and join the same mesh as nearby phones running bitchat, relay messages, and exchange DMs with zero setup. It also adds:
 
 - [Wi-Fi Aware](https://wi-fi.org/discover-wi-fi/wi-fi-aware) and [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) LAN links beyond Bluetooth
 - [Double Ratchet](https://signal.org/docs/specifications/doubleratchet) forward secrecy for direct messages
@@ -243,21 +243,21 @@ cd .. && npm run android
 
 ## Documentation
 
-| Document                                          | Description                                                      |
-| ------------------------------------------------- | ---------------------------------------------------------------- |
-| [VISION.md](docs/design/VISION.md)                | Why Airhop exists and what it will never compromise on           |
-| [ROADMAP.md](docs/design/ROADMAP.md)              | Version targets and gap analysis                                 |
-| [ARCHITECTURE.md](docs/spec/ARCHITECTURE.md)      | System architecture, design decisions, and stack rationale       |
-| [PROTOCOLS.md](docs/spec/PROTOCOLS.md)            | Wire format, BLE UUIDs, and protocol specifications              |
-| [BITCHAT.md](docs/dev/BITCHAT.md)                 | bitchat codebase deep dive and implementation reference          |
-| [PROGRESS.md](docs/dev/PROGRESS.md)               | What each milestone built                                        |
-| [CHANGELOG.md](docs/dev/CHANGELOG.md)             | What each release shipped                                        |
-| [SECURITY-REVIEW.md](docs/dev/SECURITY-REVIEW.md) | Threat model, attacks tested, findings, fixes and accepted risks |
-| [GLOSSARY.md](docs/dev/GLOSSARY.md)               | Definitions of technical terms used throughout the documentation |
-| [CONTRIBUTING.md](CONTRIBUTING.md)                | Development workflow and pull request guidelines                 |
-| [AGENTS.md](AGENTS.md)                            | The rules and conventions for changing the code                  |
-| [SECURITY.md](SECURITY.md)                        | Security policy and vulnerability reporting                      |
-| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)          | Community standards and expectations                             |
+| Document                                          | Description                                                              |
+| ------------------------------------------------- | ------------------------------------------------------------------------ |
+| [VISION.md](docs/design/VISION.md)                | Why Airhop exists and what it will never compromise on                   |
+| [ROADMAP.md](docs/design/ROADMAP.md)              | Version targets and gap analysis                                         |
+| [ARCHITECTURE.md](docs/spec/ARCHITECTURE.md)      | System architecture, threat model, design decisions, and stack rationale |
+| [PROTOCOLS.md](docs/spec/PROTOCOLS.md)            | Wire format, BLE UUIDs, and protocol specifications                      |
+| [BITCHAT.md](docs/dev/BITCHAT.md)                 | bitchat codebase deep dive and implementation reference                  |
+| [PROGRESS.md](docs/dev/PROGRESS.md)               | What each milestone built                                                |
+| [CHANGELOG.md](docs/dev/CHANGELOG.md)             | What each release shipped                                                |
+| [SECURITY-REVIEW.md](docs/dev/SECURITY-REVIEW.md) | Attacks tested, findings, fixes and accepted risks                       |
+| [GLOSSARY.md](docs/dev/GLOSSARY.md)               | Definitions of technical terms used throughout the documentation         |
+| [CONTRIBUTING.md](CONTRIBUTING.md)                | Development workflow and pull request guidelines                         |
+| [AGENTS.md](AGENTS.md)                            | The rules and conventions for changing the code                          |
+| [SECURITY.md](SECURITY.md)                        | Security policy and vulnerability reporting                              |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)          | Community standards and expectations                                     |
 
 ## Acknowledgments
 

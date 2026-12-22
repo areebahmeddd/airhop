@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-ka/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "წაუკითხავი";
+"watch_open_phone" = "გახსენით Airhop ტელეფონზე";
+"watch_phone_away" = "ტელეფონი არ არის დაკავშირებული";
+"watch_panic" = "საგანგებო წაშლა";
+"watch_confirm_title" = "წაიშალოს ტელეფონი?";
+"watch_confirm_body" = "ანადგურებს ყველა გასაღებს, შეტყობინებასა და ecash-ს ტელეფონზე. ამის გაუქმება შეუძლებელია.";
+"watch_wipe_now" = "წაშლა ახლავე";
+"watch_cancel" = "გაუქმება";
+"watch_wiping" = "იშლება";
+"watch_wiped" = "ტელეფონი წაიშალა";
+"watch_keys_kept" = "გასაღებების განადგურება ვერ მოხერხდა. განბლოკეთ ტელეფონი, შემდეგ გახსენით Airhop.";
+"watch_unconfirmed" = "დადასტურება ვერ მოხერხდა. შეამოწმეთ ტელეფონი.";
+"watch_done" = "მზადაა";
+"watch_widget_description" = "წაუკითხავი შეტყობინებები ტელეფონზე";
+"watch_unread_count" = "წაუკითხავი: %1$@";

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">읽지 않음</string>
+  <string name="watch_open_phone">휴대폰에서 Airhop을 여세요</string>
+  <string name="watch_phone_away">휴대폰이 연결되지 않음</string>
+  <string name="watch_panic">긴급 삭제</string>
+  <string name="watch_confirm_title">휴대폰을 삭제할까요?</string>
+  <string name="watch_confirm_body">휴대폰의 모든 키와 메시지, ecash를 파기합니다. 되돌릴 수 없습니다.</string>
+  <string name="watch_wipe_now">지금 삭제</string>
+  <string name="watch_cancel">취소</string>
+  <string name="watch_wiping">삭제하는 중</string>
+  <string name="watch_wiped">휴대폰을 삭제했습니다</string>
+  <string name="watch_keys_kept">키를 파기하지 못했습니다. 휴대폰 잠금을 해제한 뒤 Airhop을 여세요.</string>
+  <string name="watch_unconfirmed">확인하지 못했습니다. 휴대폰을 확인하세요.</string>
+  <string name="watch_done">완료</string>
+  <string name="watch_widget_description">휴대폰의 읽지 않은 메시지</string>
+  <string name="watch_unread_count">읽지 않음: %1$s</string>
+</resources>

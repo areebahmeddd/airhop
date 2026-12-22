@@ -3,6 +3,7 @@ import { loadIdentity } from "@core/crypto/identity";
 import { KEYCHAIN_ITEMS, readSecret, writeSecret } from "@core/crypto/keychain";
 import * as SecureStore from "expo-secure-store";
 import { writeNewIdentity } from "../launch-identity";
+import { bumpWipeGeneration } from "../wipe-generation";
 
 const secureStore = SecureStore as typeof SecureStore & { __reset: () => void };
 
@@ -32,5 +33,18 @@ test("a refused prekey delete writes no identity", async () => {
     .mockRejectedValueOnce(new Error("keystore locked"));
 
   await expect(writeNewIdentity()).rejects.toThrow("keystore locked");
+  expect(await loadIdentity()).toBeNull();
+});
+
+test("a watch's wipe during the write leaves no identity behind", async () => {
+  const setItem = jest.mocked(SecureStore.setItemAsync);
+  const write = setItem.getMockImplementation();
+  setItem.mockImplementationOnce(async (key, value) => {
+    // The wipe's delete has already run by the time this lands.
+    bumpWipeGeneration();
+    await write?.(key, value);
+  });
+
+  await expect(writeNewIdentity()).rejects.toThrow("wiped");
   expect(await loadIdentity()).toBeNull();
 });

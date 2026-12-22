@@ -11,6 +11,7 @@
 import { loadIdentity } from "@core/crypto/identity";
 import { hasBlePermissions } from "@platform/ble-permissions";
 import { settleStaleSendsOnce } from "@store/chat-store";
+import { useMeshStateStore } from "@store/mesh-state-store";
 import { useSettingsStore } from "@store/settings-store";
 import { peerIDToUsername } from "@utils/username";
 import { sleep } from "@utils/with-timeout";
@@ -30,6 +31,10 @@ import { handleQuickAction } from "./notification-actions";
 import { startNotificationPipeline } from "./notification-pipeline";
 import { applyStartupPresence } from "./presence-service";
 import { startReachabilityWatch } from "./reachability";
+import {
+  currentWipeGeneration,
+  isCurrentWipeGeneration,
+} from "./wipe-generation";
 import { isPanicWipePending } from "./wipe-marker";
 
 export { syncBootStart } from "./boot-sync";
@@ -56,10 +61,14 @@ async function bootStartMesh(): Promise<void> {
   const marker = readMoveMarker();
   if (marker !== null && marker !== "sending") return;
 
+  const generation = currentWipeGeneration();
   const identity = await loadIdentity();
   if (identity === null) return; // no onboarded identity to start as
   if (getMeshService()?.peerID === identity.peerID) return; // already running
   if (!(await hasBlePermissions())) return; // nothing to ask from here
+  // A watch wiped the phone during the reads above.
+  if (!isCurrentWipeGeneration(generation)) return;
+  useMeshStateStore.getState().setHasIdentity(true);
 
   try {
     primeTorRoutingOnStartup();

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The themed-icon layer, the same as the phone app's. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+  <path
+      android:fillColor="#FFFFFFFF"
+      android:pathData="M21,36h6v6h-6zM27,36h6v6h-6zM75,36h6v6h-6zM81,36h6v6h-6zM27,42h6v6h-6zM33,42h6v6h-6zM69,42h6v6h-6zM75,42h6v6h-6zM33,48h6v6h-6zM39,48h6v6h-6zM51,48h6v6h-6zM63,48h6v6h-6zM69,48h6v6h-6zM39,54h6v6h-6zM45,54h6v6h-6zM51,54h6v6h-6zM57,54h6v6h-6zM63,54h6v6h-6zM45,60h6v6h-6zM51,60h6v6h-6zM57,60h6v6h-6zM51,66h6v6h-6z"/>
+</vector>

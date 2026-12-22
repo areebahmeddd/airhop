@@ -36,6 +36,7 @@ export const REPO_LINKS = {
   contributing: `${REPO_URL}/blob/main/CONTRIBUTING.md`,
   securityReview: `${REPO_URL}/blob/main/.github/agents/security-review.md`,
   architectureDoc: `${REPO_URL}/blob/main/docs/spec/ARCHITECTURE.md`,
+  threatModelDoc: `${REPO_URL}/blob/main/docs/spec/ARCHITECTURE.md#11-threat-model`,
   protocolsDoc: `${REPO_URL}/blob/main/docs/spec/PROTOCOLS.md`,
   glossaryDoc: `${REPO_URL}/blob/main/docs/dev/GLOSSARY.md`,
   progressDoc: `${REPO_URL}/blob/main/docs/dev/PROGRESS.md`,

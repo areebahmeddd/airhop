@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-bn/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "অপঠিত";
+"watch_open_phone" = "আপনার ফোনে Airhop খুলুন";
+"watch_phone_away" = "ফোন সংযুক্ত নেই";
+"watch_panic" = "জরুরি মোছা";
+"watch_confirm_title" = "আপনার ফোন মুছবেন?";
+"watch_confirm_body" = "আপনার ফোনের সব কী, বার্তা ও ecash ধ্বংস করে। এটি আর ফেরানো যাবে না।";
+"watch_wipe_now" = "এখনই মুছুন";
+"watch_cancel" = "বাতিল";
+"watch_wiping" = "মোছা হচ্ছে";
+"watch_wiped" = "ফোন মোছা হয়েছে";
+"watch_keys_kept" = "কী ধ্বংস করা গেল না। ফোন আনলক করুন, তারপর Airhop খুলুন।";
+"watch_unconfirmed" = "নিশ্চিত করা গেল না। আপনার ফোন দেখুন।";
+"watch_done" = "হয়ে গেছে";
+"watch_widget_description" = "আপনার ফোনে অপঠিত বার্তা";
+"watch_unread_count" = "অপঠিত: %1$@";

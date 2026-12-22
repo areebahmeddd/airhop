@@ -36,4 +36,5 @@ rootProject.name = 'Airhop'
 expoAutolinking.useExpoVersionCatalog()
 
 include ':app'
+include ':wear'
 includeBuild(expoAutolinking.reactNativeGradlePlugin)

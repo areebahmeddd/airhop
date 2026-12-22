@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">ያልተነበቡ</string>
+  <string name="watch_open_phone">በስልክዎ ላይ Airhopን ይክፈቱ</string>
+  <string name="watch_phone_away">ስልኩ አልተገናኘም</string>
+  <string name="watch_panic">አስቸኳይ ማጽዳት</string>
+  <string name="watch_confirm_title">ስልክዎን ያጽዱ?</string>
+  <string name="watch_confirm_body">በስልክዎ ላይ ያሉትን ሁሉንም ቁልፎች፣ መልእክቶችና ecash ያጠፋል። ይህ ሊቀለበስ አይችልም።</string>
+  <string name="watch_wipe_now">አሁን አጽዳ</string>
+  <string name="watch_cancel">ሰርዝ</string>
+  <string name="watch_wiping">እየጸዳ ነው</string>
+  <string name="watch_wiped">ስልኩ ጸድቷል</string>
+  <string name="watch_keys_kept">ቁልፎቹ ሊጠፉ አልቻሉም። ስልክዎን ይክፈቱ፣ ከዚያ Airhopን ይክፈቱ።</string>
+  <string name="watch_unconfirmed">ማረጋገጥ አልተቻለም። ስልክዎን ይመልከቱ።</string>
+  <string name="watch_done">ተጠናቋል</string>
+  <string name="watch_widget_description">በስልክዎ ላይ ያሉ ያልተነበቡ መልእክቶች</string>
+  <string name="watch_unread_count">ያልተነበቡ: %1$s</string>
+</resources>

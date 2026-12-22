@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">ยังไม่ได้อ่าน</string>
+  <string name="watch_open_phone">เปิด Airhop บนโทรศัพท์ของคุณ</string>
+  <string name="watch_phone_away">ไม่ได้เชื่อมต่อโทรศัพท์</string>
+  <string name="watch_panic">ล้างข้อมูลฉุกเฉิน</string>
+  <string name="watch_confirm_title">ล้างข้อมูลโทรศัพท์ไหม</string>
+  <string name="watch_confirm_body">ทำลายกุญแจ ข้อความ และ ecash ทั้งหมดบนโทรศัพท์ของคุณ ย้อนกลับไม่ได้</string>
+  <string name="watch_wipe_now">ล้างเดี๋ยวนี้</string>
+  <string name="watch_cancel">ยกเลิก</string>
+  <string name="watch_wiping">กำลังล้าง</string>
+  <string name="watch_wiped">ล้างข้อมูลโทรศัพท์แล้ว</string>
+  <string name="watch_keys_kept">ทำลายกุญแจไม่สำเร็จ ปลดล็อกโทรศัพท์ แล้วเปิด Airhop</string>
+  <string name="watch_unconfirmed">ยืนยันไม่ได้ ตรวจดูโทรศัพท์ของคุณ</string>
+  <string name="watch_done">เสร็จสิ้น</string>
+  <string name="watch_widget_description">ข้อความที่ยังไม่ได้อ่านบนโทรศัพท์ของคุณ</string>
+  <string name="watch_unread_count">ยังไม่ได้อ่าน: %1$s</string>
+</resources>

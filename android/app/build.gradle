@@ -14,10 +14,8 @@ if (!(expoVersionCode instanceof Integer) || expoVersionCode <= 0) {
     throw new GradleException("app.json expo.extra.versionCode must be a positive integer, got ${expoVersionCode}")
 }
 
-// The React Native Gradle plugin's configuration. Every path is resolved
-// through node so the build follows whatever `npm install` put in
-// node_modules; the JS bundle is produced by Expo CLI (`export:embed`) so
-// Metro runs with the Expo config.
+// Paths resolve through node, so the build follows node_modules. Expo CLI makes
+// the JS bundle, so Metro runs with the Expo config.
 react {
     entryFile = file(["node", "-e", "require('expo/scripts/resolveAppEntry')", projectRoot, "android", "absolute"].execute(null, rootDir).text.trim())
     reactNativeDir = new File(["node", "--print", "require.resolve('react-native/package.json')"].execute(null, rootDir).text.trim()).getParentFile().getAbsoluteFile()
@@ -31,7 +29,6 @@ react {
     autolinkLibrariesWithApp()
 }
 
-// R8 in release builds, wired to proguard-rules.pro below.
 def enableMinifyInReleaseBuilds = (findProperty('android.enableMinifyInReleaseBuilds') ?: false).toBoolean()
 
 // JavaScriptCore, used only when Hermes is disabled in gradle.properties.
@@ -60,10 +57,8 @@ android {
             keyAlias = 'androiddebugkey'
             keyPassword = 'android'
         }
-        // The release key comes from four environment variables a developer
-        // can export to sign locally. Unset, this stays empty and the release
-        // buildType falls back to the debug key, so a local or PR build still
-        // installs. The keystore file is never committed.
+        // Set these to sign locally. Unset, a release build falls back to the
+        // debug key, so it still installs.
         release {
             def ksFile = System.getenv("ANDROID_KEYSTORE_FILE")
             if (ksFile) {
@@ -79,26 +74,17 @@ android {
             signingConfig = signingConfigs.debug
         }
         release {
-            // The release workflow passes -Pairhop.unsignedRelease=true and
-            // signs in a separate job, so no Gradle or npm code runs beside
-            // the key. With it set and no key in the environment, no
-            // signingConfig applies and the build comes out unsigned.
+            // The release workflow builds unsigned and signs in a job of its
+            // own, so no Gradle or npm code runs beside the key.
             def unsignedRelease = (findProperty('airhop.unsignedRelease') ?: 'false').toBoolean()
             if (System.getenv("ANDROID_KEYSTORE_FILE")) {
                 signingConfig = signingConfigs.release
             } else if (!unsignedRelease) {
                 signingConfig = signingConfigs.debug
             }
-            // No `ndk { abiFilters }` here, on purpose. The React Native plugin
-            // puts `reactNativeArchitectures` into defaultConfig's filters and
-            // AGP merges those with a buildType's rather than letting the
-            // narrower win, so a filter here can only add ABIs. A per-variant
-            // `packaging.jniLibs.excludes` misses the prebuilt React Native
-            // core, which arrives by another route. The property is the one
-            // control: gradle.properties holds the development set (with
-            // x86_64 for emulators) and the release workflows pass
-            // -PreactNativeArchitectures=arm64-v8a,armeabi-v7a. A release
-            // built locally without that flag is correct, just larger.
+            // No `ndk { abiFilters }`: AGP merges it with the set the React
+            // Native plugin takes from `reactNativeArchitectures`, so a filter
+            // here can only add ABIs. The property is the one control.
             def enableShrinkResources = findProperty('android.enableShrinkResourcesInReleaseBuilds') ?: 'false'
             shrinkResources = enableShrinkResources.toBoolean()
             minifyEnabled = enableMinifyInReleaseBuilds
@@ -145,9 +131,7 @@ dependencies {
     // Versioned by the React Native Gradle plugin.
     implementation("com.facebook.react:react-android")
 
-    // The pluggable transports, built by native/iptproxy and committed under
-    // libs/. A file, not a Maven coordinate: this repository produces and
-    // hashes the artifact.
+    // The pluggable transports, built by native/iptproxy.
     implementation(files("libs/IPtProxy.aar"))
 
     // Live video's camera (AirhopVideoModule). expo-camera uses CameraX too, and
@@ -161,6 +145,9 @@ dependencies {
     // must share one version, so these follow the one expo-video pins.
     implementation("androidx.media3:media3-transformer:1.9.1")
     implementation("androidx.media3:media3-effect:1.9.1")
+
+    // The Wear OS Data Layer. Keep in step with wear/build.gradle.
+    implementation("com.google.android.gms:play-services-wearable:20.0.1")
 
     def isGifEnabled = (findProperty('expo.gif.enabled') ?: "") == "true";
     def isWebpEnabled = (findProperty('expo.webp.enabled') ?: "") == "true";

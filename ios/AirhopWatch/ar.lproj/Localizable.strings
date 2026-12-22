@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-ar/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "غير مقروءة";
+"watch_open_phone" = "افتح Airhop على هاتفك";
+"watch_phone_away" = "الهاتف غير متصل";
+"watch_panic" = "المسح الطارئ";
+"watch_confirm_title" = "أتمسح هاتفك؟";
+"watch_confirm_body" = "يدمّر كل المفاتيح والرسائل والنقد الإلكتروني على هاتفك. لا يمكن التراجع عن ذلك.";
+"watch_wipe_now" = "امسح الآن";
+"watch_cancel" = "إلغاء";
+"watch_wiping" = "جارٍ المسح";
+"watch_wiped" = "تم مسح الهاتف";
+"watch_keys_kept" = "تعذّر تدمير المفاتيح. افتح قفل هاتفك، ثم افتح Airhop.";
+"watch_unconfirmed" = "تعذّر التأكيد. تحقّق من هاتفك.";
+"watch_done" = "تم";
+"watch_widget_description" = "الرسائل غير المقروءة على هاتفك";
+"watch_unread_count" = "غير مقروءة: %1$@";

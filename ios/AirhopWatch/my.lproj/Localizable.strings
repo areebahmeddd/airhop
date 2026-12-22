@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-my/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "မဖတ်ရသေး";
+"watch_open_phone" = "သင့်ဖုန်းတွင် Airhop ကို ဖွင့်ပါ";
+"watch_phone_away" = "ဖုန်း ချိတ်ဆက်မထားပါ";
+"watch_panic" = "အရေးပေါ် ဖျက်ခြင်း";
+"watch_confirm_title" = "သင့်ဖုန်းကို ဖျက်မလား။";
+"watch_confirm_body" = "သင့်ဖုန်းရှိ သော့၊ မက်ဆေ့ဂျ်နှင့် ecash အားလုံးကို ဖျက်ဆီးသည်။ ပြန်ပြင်၍ မရပါ။";
+"watch_wipe_now" = "ယခု ဖျက်ပါ";
+"watch_cancel" = "မလုပ်တော့";
+"watch_wiping" = "ဖျက်နေသည်";
+"watch_wiped" = "ဖုန်းကို ဖျက်ပြီးပါပြီ";
+"watch_keys_kept" = "သော့များကို မဖျက်ဆီးနိုင်ပါ။ ဖုန်းကို သော့ဖွင့်ပြီး Airhop ကို ဖွင့်ပါ။";
+"watch_unconfirmed" = "အတည်မပြုနိုင်ပါ။ သင့်ဖုန်းကို စစ်ဆေးပါ။";
+"watch_done" = "ပြီးပါပြီ";
+"watch_widget_description" = "သင့်ဖုန်းရှိ မဖတ်ရသေးသော မက်ဆေ့ဂျ်များ";
+"watch_unread_count" = "မဖတ်ရသေး: %1$@";

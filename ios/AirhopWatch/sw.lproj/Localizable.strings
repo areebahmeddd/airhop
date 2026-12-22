@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-sw/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Hazijasomwa";
+"watch_open_phone" = "Fungua Airhop kwenye simu yako";
+"watch_phone_away" = "Simu haijaunganishwa";
+"watch_panic" = "Ufutaji wa dharura";
+"watch_confirm_title" = "Ufute simu yako?";
+"watch_confirm_body" = "Huharibu funguo, jumbe na ecash zote kwenye simu yako. Haiwezi kutenduliwa.";
+"watch_wipe_now" = "Futa sasa";
+"watch_cancel" = "Ghairi";
+"watch_wiping" = "Inafuta";
+"watch_wiped" = "Simu imefutwa";
+"watch_keys_kept" = "Funguo hazikuweza kuharibiwa. Fungua simu yako, kisha ufungue Airhop.";
+"watch_unconfirmed" = "Haikuthibitishwa. Angalia simu yako.";
+"watch_done" = "Imekamilika";
+"watch_widget_description" = "Jumbe ambazo hazijasomwa kwenye simu yako";
+"watch_unread_count" = "Hazijasomwa: %1$@";

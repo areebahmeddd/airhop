@@ -158,17 +158,15 @@ it("replaces the reading at once when the clock is set back", () => {
   expect(mockSetSnapshot).toHaveBeenCalledTimes(counted + 1);
 });
 
-it("says the mesh is paused within a second of going Away, and back on return", () => {
+it("says the mesh is paused as it goes Away, with no timer, and back on return", () => {
   addPeer("aaaaaaaaaaaaaaaa");
   jest.advanceTimersByTime(1_000);
 
   useMeshStateStore.getState().setPresenceStatus("away");
-  jest.advanceTimersByTime(1_000);
   expect(readings().at(-1)).toEqual([1, false]);
 
   // Invisible still runs the mesh.
   useMeshStateStore.getState().setPresenceStatus("invisible");
-  jest.advanceTimersByTime(1_000);
   expect(readings().at(-1)).toEqual([1, true]);
 
   // Nothing else in the store pushes.

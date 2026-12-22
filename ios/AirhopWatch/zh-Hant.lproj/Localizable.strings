@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-b+zh+Hant/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "未讀";
+"watch_open_phone" = "在手機上開啟 Airhop";
+"watch_phone_away" = "手機未連線";
+"watch_panic" = "緊急抹除";
+"watch_confirm_title" = "要抹除你的手機嗎？";
+"watch_confirm_body" = "銷毀手機上的所有金鑰、訊息和 ecash。此動作無法復原。";
+"watch_wipe_now" = "立刻抹除";
+"watch_cancel" = "取消";
+"watch_wiping" = "抹除中";
+"watch_wiped" = "手機已抹除";
+"watch_keys_kept" = "金鑰無法銷毀。請解鎖手機，然後開啟 Airhop。";
+"watch_unconfirmed" = "無法確認。請查看手機。";
+"watch_done" = "完成";
+"watch_widget_description" = "手機上的未讀訊息";
+"watch_unread_count" = "未讀：%1$@";

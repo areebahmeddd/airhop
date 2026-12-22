@@ -65,8 +65,9 @@ const strings: Strings = {
   "home.about.card": "Muhtasari wa kiufundi",
   "home.about.link.mesh": "mesh ya Bluetooth Low Energy",
   "home.about.link.wire_protocol": "itifaki ya upitishaji",
+  "home.about.link.security_model": "muundo wake wa usalama",
   "home.about.body.built":
-    "Airhop ni programu ya chanzo huria kwa iOS na Android kwa ujumbe wa faragha kati ya vifaa moja kwa moja kupitia {mesh}. Imejengwa juu ya msingi wa {bitchat}, ikitumia tena {wire_protocol} na muundo wake wa usalama. Inafanya kazi bila muunganisho wowote wa intaneti, na ujumbe hupitishwa kiotomatiki kati ya vifaa vilivyo karibu (takriban mita 30 hadi 50 kwa kila hatua ndani ya jengo, zaidi nje), hadi hatua 7.",
+    "Airhop ni programu ya chanzo huria kwa iOS na Android kwa ujumbe wa faragha kati ya vifaa moja kwa moja kupitia {mesh}. Imejengwa juu ya msingi wa {bitchat}, ikitumia tena {wire_protocol} na {security_model}. Inafanya kazi bila muunganisho wowote wa intaneti, na ujumbe hupitishwa kiotomatiki kati ya vifaa vilivyo karibu (takriban mita 30 hadi 50 kwa kila hatua ndani ya jengo, zaidi nje), hadi hatua 7.",
   "home.about.body.identity":
     "Utambulisho wako ni jozi ya funguo za {ed25519} inayotengenezwa kwenye kifaa chako na kuhifadhiwa katika {ios_keychain} au {android_keystore}. Hakuna akaunti, hakuna usajili, wala kitu chochote kinachogusa seva, yaani programu ikifutwa haibaki chochote kinachokuelekea.",
   "home.about.body.crypto":

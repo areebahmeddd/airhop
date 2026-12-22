@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Sin leer</string>
+  <string name="watch_open_phone">Abre Airhop en tu teléfono</string>
+  <string name="watch_phone_away">Teléfono no conectado</string>
+  <string name="watch_panic">Borrado de emergencia</string>
+  <string name="watch_confirm_title">¿Borrar tu teléfono?</string>
+  <string name="watch_confirm_body">Destruye todas las claves, mensajes y ecash de tu teléfono. No se puede deshacer.</string>
+  <string name="watch_wipe_now">Borrar ahora</string>
+  <string name="watch_cancel">Cancelar</string>
+  <string name="watch_wiping">Borrando</string>
+  <string name="watch_wiped">Teléfono borrado</string>
+  <string name="watch_keys_kept">No se pudieron destruir las claves. Desbloquea tu teléfono y abre Airhop.</string>
+  <string name="watch_unconfirmed">No se pudo confirmar. Revisa tu teléfono.</string>
+  <string name="watch_done">Listo</string>
+  <string name="watch_widget_description">Mensajes sin leer en tu teléfono</string>
+  <string name="watch_unread_count">Sin leer: %1$s</string>
+</resources>

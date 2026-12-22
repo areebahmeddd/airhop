@@ -100,10 +100,9 @@ export function startBackgroundNotice(): void {
   };
   const stopPeers = usePeerStore.subscribe(settle);
   const stopMesh = useMeshStateStore.subscribe((state, prev) => {
-    if (
-      state.presenceStatus !== prev.presenceStatus ||
-      state.bleBlocker !== prev.bleBlocker
-    ) {
+    if (state.presenceStatus !== prev.presenceStatus) {
+      push(false);
+    } else if (state.bleBlocker !== prev.bleBlocker) {
       settle();
     }
   });

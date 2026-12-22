@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name" translatable="false">Airhop</string>
+  <string name="watch_unread">Unread</string>
+  <string name="watch_open_phone">Open Airhop on your phone</string>
+  <string name="watch_phone_away">Phone not connected</string>
+  <string name="watch_panic">Panic wipe</string>
+  <string name="watch_confirm_title">Wipe your phone?</string>
+  <string name="watch_confirm_body">Destroys all keys, messages and ecash on your phone. This cannot be undone.</string>
+  <string name="watch_wipe_now">Wipe now</string>
+  <string name="watch_cancel">Cancel</string>
+  <string name="watch_wiping">Wiping</string>
+  <string name="watch_wiped">Phone wiped</string>
+  <string name="watch_keys_kept">Keys could not be destroyed. Unlock your phone, then open Airhop.</string>
+  <string name="watch_unconfirmed">Could not confirm. Check your phone.</string>
+  <string name="watch_done">Done</string>
+  <string name="watch_widget_description">Unread messages on your phone</string>
+  <string name="watch_unread_count">Unread: %1$s</string>
+</resources>

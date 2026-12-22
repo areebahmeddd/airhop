@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-vi/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Chưa đọc";
+"watch_open_phone" = "Mở Airhop trên điện thoại";
+"watch_phone_away" = "Chưa kết nối điện thoại";
+"watch_panic" = "Xóa khẩn cấp";
+"watch_confirm_title" = "Xóa điện thoại của bạn?";
+"watch_confirm_body" = "Hủy mọi khóa, tin nhắn và ecash trên điện thoại. Không thể hoàn tác.";
+"watch_wipe_now" = "Xóa ngay";
+"watch_cancel" = "Hủy";
+"watch_wiping" = "Đang xóa";
+"watch_wiped" = "Đã xóa điện thoại";
+"watch_keys_kept" = "Không hủy được khóa. Mở khóa điện thoại rồi mở Airhop.";
+"watch_unconfirmed" = "Không xác nhận được. Hãy kiểm tra điện thoại.";
+"watch_done" = "Xong";
+"watch_widget_description" = "Tin nhắn chưa đọc trên điện thoại";
+"watch_unread_count" = "Chưa đọc: %1$@";

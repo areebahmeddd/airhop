@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Непрочитанные</string>
+  <string name="watch_open_phone">Откройте Airhop на телефоне</string>
+  <string name="watch_phone_away">Телефон не подключён</string>
+  <string name="watch_panic">Экстренная очистка</string>
+  <string name="watch_confirm_title">Стереть телефон?</string>
+  <string name="watch_confirm_body">Уничтожает все ключи, сообщения и ecash на телефоне. Это нельзя отменить.</string>
+  <string name="watch_wipe_now">Стереть сейчас</string>
+  <string name="watch_cancel">Отмена</string>
+  <string name="watch_wiping">Стираем</string>
+  <string name="watch_wiped">Телефон стёрт</string>
+  <string name="watch_keys_kept">Не удалось уничтожить ключи. Разблокируйте телефон и откройте Airhop.</string>
+  <string name="watch_unconfirmed">Не удалось подтвердить. Проверьте телефон.</string>
+  <string name="watch_done">Готово</string>
+  <string name="watch_widget_description">Непрочитанные сообщения на телефоне</string>
+  <string name="watch_unread_count">Непрочитанные: %1$s</string>
+</resources>

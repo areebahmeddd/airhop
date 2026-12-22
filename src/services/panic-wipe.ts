@@ -154,7 +154,22 @@ export interface PanicWipeResult {
   keysDestroyed: boolean;
 }
 
-export async function panicWipe(): Promise<PanicWipeResult> {
+// The wipe in flight, which a second caller joins: two interleaved sequences
+// would each clear the marker while the other still runs.
+let running: Promise<PanicWipeResult> | null = null;
+
+export function panicWipe(): Promise<PanicWipeResult> {
+  running ??= runPanicWipe().finally(() => {
+    running = null;
+  });
+  return running;
+}
+
+export function runningPanicWipe(): Promise<PanicWipeResult> | null {
+  return running;
+}
+
+async function runPanicWipe(): Promise<PanicWipeResult> {
   // Silence a live Ring alert first: emptying this store stops
   // ring-alert-sheet's loop and its overlay before the rest of the sequence
   // starts. The tray copy goes with every other notification near the end.
@@ -293,6 +308,7 @@ export async function panicWipe(): Promise<PanicWipeResult> {
     clockSkewed: false,
     // About an identity this wipe just destroyed.
     identityElsewhere: false,
+    hasIdentity: false,
     // Same rule, and no risk of disagreeing with the controller that publishes
     // it: destroyMeshService() ran before this, so the WiFiController holding
     // the last reading is already gone and the next one starts from "unknown"

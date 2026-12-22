@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Belum dibaca</string>
+  <string name="watch_open_phone">Buka Airhop pada telefon anda</string>
+  <string name="watch_phone_away">Telefon tidak bersambung</string>
+  <string name="watch_panic">Pembersihan panik</string>
+  <string name="watch_confirm_title">Bersihkan telefon anda?</string>
+  <string name="watch_confirm_body">Memusnahkan semua kunci, mesej dan ecash pada telefon anda. Tindakan ini tidak boleh dibuat asal.</string>
+  <string name="watch_wipe_now">Bersihkan sekarang</string>
+  <string name="watch_cancel">Batal</string>
+  <string name="watch_wiping">Membersihkan</string>
+  <string name="watch_wiped">Telefon dibersihkan</string>
+  <string name="watch_keys_kept">Kunci tidak dapat dimusnahkan. Buka kunci telefon anda, kemudian buka Airhop.</string>
+  <string name="watch_unconfirmed">Tidak dapat disahkan. Semak telefon anda.</string>
+  <string name="watch_done">Selesai</string>
+  <string name="watch_widget_description">Mesej belum dibaca pada telefon anda</string>
+  <string name="watch_unread_count">Belum dibaca: %1$s</string>
+</resources>

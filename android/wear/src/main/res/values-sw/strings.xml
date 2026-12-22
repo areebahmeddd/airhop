@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">Hazijasomwa</string>
+  <string name="watch_open_phone">Fungua Airhop kwenye simu yako</string>
+  <string name="watch_phone_away">Simu haijaunganishwa</string>
+  <string name="watch_panic">Ufutaji wa dharura</string>
+  <string name="watch_confirm_title">Ufute simu yako?</string>
+  <string name="watch_confirm_body">Huharibu funguo, jumbe na ecash zote kwenye simu yako. Haiwezi kutenduliwa.</string>
+  <string name="watch_wipe_now">Futa sasa</string>
+  <string name="watch_cancel">Ghairi</string>
+  <string name="watch_wiping">Inafuta</string>
+  <string name="watch_wiped">Simu imefutwa</string>
+  <string name="watch_keys_kept">Funguo hazikuweza kuharibiwa. Fungua simu yako, kisha ufungue Airhop.</string>
+  <string name="watch_unconfirmed">Haikuthibitishwa. Angalia simu yako.</string>
+  <string name="watch_done">Imekamilika</string>
+  <string name="watch_widget_description">Jumbe ambazo hazijasomwa kwenye simu yako</string>
+  <string name="watch_unread_count">Hazijasomwa: %1$s</string>
+</resources>

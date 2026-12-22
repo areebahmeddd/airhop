@@ -17,7 +17,7 @@ import {
 import { stopNotificationPipeline } from "../notification-pipeline";
 import { dismissAllNotifications } from "../notification-service";
 import { setNutzapWatcher } from "../nutzap-watcher-handle";
-import { MMKV_STORE_IDS, panicWipe } from "../panic-wipe";
+import { MMKV_STORE_IDS, panicWipe, runningPanicWipe } from "../panic-wipe";
 import { cancelAllVideoPreparation } from "../video-prepare";
 import {
   currentWipeGeneration,
@@ -169,6 +169,20 @@ describe("panicWipe", () => {
   test("wipes the keychain secrets exactly once", async () => {
     await panicWipe();
     expect(mockClearKeys).toHaveBeenCalledTimes(1);
+  });
+
+  test("joins a wipe already running rather than starting a second", async () => {
+    expect(runningPanicWipe()).toBeNull();
+    const first = panicWipe();
+    const second = panicWipe();
+    expect(second).toBe(first);
+    expect(runningPanicWipe()).toBe(first);
+    await first;
+    expect(runningPanicWipe()).toBeNull();
+    expect(mockClearKeys).toHaveBeenCalledTimes(1);
+    // Settled, the next call is a wipe of its own.
+    await panicWipe();
+    expect(mockClearKeys).toHaveBeenCalledTimes(2);
   });
 
   test("clears every persisted partition, by name", async () => {
@@ -509,6 +523,7 @@ describe("panicWipe", () => {
       blePermissionBlocked: true,
       presenceStatus: "away",
       nostrConnected: true,
+      hasIdentity: true,
     });
     await panicWipe();
     const s = useMeshStateStore.getState();
@@ -516,6 +531,7 @@ describe("panicWipe", () => {
     expect(s.blePermissionBlocked).toBe(false);
     expect(s.presenceStatus).toBe("online");
     expect(s.nostrConnected).toBe(false);
+    expect(s.hasIdentity).toBe(false);
   });
 });
 

@@ -1,0 +1,111 @@
+// The state the phone sends (src/services/watch-link.ts), the panic flow it
+// drives, and where the watch keeps the last one for its complication.
+//
+// The same rules as WatchState.kt, less its OPEN_PHONE result, which only
+// Android can report.
+import Foundation
+
+// Must match WatchConst in AirhopWatchModule.swift on the phone.
+enum WatchLink {
+  static let stateKey = "json"
+  static let panicKey = "panic"
+  static let deliveredKey = "delivered"
+}
+
+enum WatchStore {
+  // The phone app's group by name, but a container of its own on the watch.
+  static let suiteName = "group.org.onemindlabs.airhop"
+
+  static let kind = "AirhopWatchUnread"
+
+  private static let stateKey = "watchState"
+
+  static func read(from defaults: UserDefaults) -> WatchState? {
+    WatchState(json: defaults.string(forKey: stateKey))
+  }
+
+  static func write(_ json: String, to defaults: UserDefaults) {
+    defaults.set(json, forKey: stateKey)
+  }
+}
+
+enum PanicOutcome: String {
+  case erased
+  case keysKept = "keys_kept"
+}
+
+struct PanicAnswer: Equatable {
+  let id: String
+  let outcome: PanicOutcome
+}
+
+struct WatchState: Equatable {
+  // Must match STATE_VERSION in watch-link.ts. Any other reads as no state.
+  static let version = 1
+
+  // Nil while the phone has no identity: there is nothing to count or wipe, so
+  // the watch asks for the phone app.
+  let unread: Int?
+  let answer: PanicAnswer?
+
+  init(unread: Int?, answer: PanicAnswer?) {
+    self.unread = unread
+    self.answer = answer
+  }
+
+  init?(json: String?) {
+    guard
+      let data = json?.data(using: .utf8),
+      let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+      root["v"] as? Int == Self.version
+    else { return nil }
+    if let value = root["unread"] {
+      guard let unread = value as? Int, unread >= 0 else { return nil }
+      self.unread = unread
+    } else {
+      self.unread = nil
+    }
+    self.answer = (root["answer"] as? [String: Any]).flatMap { answer in
+      guard
+        let id = answer["id"] as? String,
+        !id.isEmpty,
+        let outcome = (answer["outcome"] as? String).flatMap(PanicOutcome.init(rawValue:))
+      else { return nil }
+      return PanicAnswer(id: id, outcome: outcome)
+    }
+  }
+}
+
+// How a panic request ended, as the watch reports it.
+enum PanicResult: Equatable {
+  case erased
+  case keysKept
+  // No answer in time: the phone may or may not have acted.
+  case unconfirmed
+  // The request never reached the phone.
+  case phoneAway
+}
+
+enum PanicStatus: Equatable {
+  case idle
+  case sending
+  case waiting(id: String)
+  case finished(PanicResult)
+
+  // A wait ends only on its own request's answer: the state keeps the last
+  // one, which may answer an earlier request. A late answer to `request` also
+  // replaces "Could not confirm".
+  func after(_ state: WatchState?, request: String?) -> PanicStatus {
+    let id: String?
+    switch self {
+    case .waiting(let waiting): id = waiting
+    case .finished(.unconfirmed): id = request
+    default: id = nil
+    }
+    guard let id, let answer = state?.answer, answer.id == id else { return self }
+    switch answer.outcome {
+    case .erased: return .finished(.erased)
+    case .keysKept: return .finished(.keysKept)
+    }
+  }
+}

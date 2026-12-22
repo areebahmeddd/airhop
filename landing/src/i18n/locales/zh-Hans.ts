@@ -64,8 +64,9 @@ const strings: Strings = {
   "home.about.card": "技术概览",
   "home.about.link.mesh": "Bluetooth Low Energy 网状网络",
   "home.about.link.wire_protocol": "传输协议",
+  "home.about.link.security_model": "安全模型",
   "home.about.body.built":
-    "Airhop 是一款面向 iOS 和 Android 的开源应用，基于 {mesh} 提供私密的点对点通讯。它建立在 {bitchat} 的基础之上，沿用其 {wire_protocol} 和安全模型。它在完全没有网络的情况下也能工作，消息会在附近设备之间自动转发（室内每跳约 30 到 50 米，空旷处更远），最多 7 跳。",
+    "Airhop 是一款面向 iOS 和 Android 的开源应用，基于 {mesh} 提供私密的点对点通讯。它建立在 {bitchat} 的基础之上，沿用其 {wire_protocol} 和{security_model}。它在完全没有网络的情况下也能工作，消息会在附近设备之间自动转发（室内每跳约 30 到 50 米，空旷处更远），最多 7 跳。",
   "home.about.body.identity":
     "你的身份是一对在本机生成的 {ed25519} 密钥，保存在 {ios_keychain} 或 {android_keystore} 中。没有账号，没有注册，也没有任何东西会接触服务器，也就是说删除应用后，不会留下任何指向你的线索。",
   "home.about.body.crypto":

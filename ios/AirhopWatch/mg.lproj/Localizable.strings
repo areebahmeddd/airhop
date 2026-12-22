@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-mg/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "Tsy voavaky";
+"watch_open_phone" = "Sokafy ny Airhop ao amin'ny findainao";
+"watch_phone_away" = "Tsy mifandray ny finday";
+"watch_panic" = "Famafana maika";
+"watch_confirm_title" = "Hofafana ve ny findainao?";
+"watch_confirm_body" = "Mandrava ny lakile, hafatra ary ecash rehetra ao amin'ny findainao. Tsy azo averina intsony izany.";
+"watch_wipe_now" = "Fafao izao";
+"watch_cancel" = "Foano";
+"watch_wiping" = "Fafana";
+"watch_wiped" = "Voafafa ny finday";
+"watch_keys_kept" = "Tsy voarava ny lakile. Sokafy ny findainao, dia sokafy ny Airhop.";
+"watch_unconfirmed" = "Tsy voamarina. Jereo ny findainao.";
+"watch_done" = "Vita";
+"watch_widget_description" = "Hafatra tsy voavaky ao amin'ny findainao";
+"watch_unread_count" = "Tsy voavaky: %1$@";

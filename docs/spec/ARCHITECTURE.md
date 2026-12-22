@@ -69,6 +69,7 @@ Airhop is encrypted peer-to-peer messaging over a Bluetooth mesh, with Wi-Fi Awa
 │  AirhopVideoModule H.264 camera, surface decode, MP4 record, transcode   │
 │  AirhopTorModule   Arti (Rust), obfs4, Snowflake, WebTunnel (Go)         │
 │  AirhopAppModule   restart, boot start, ring alert, APK share            │
+│  AirhopWatchModule WatchConnectivity / Wear OS Data Layer                │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -103,7 +104,7 @@ Dependencies point down only: screens read stores and call the mesh service, the
 | [Lightning](#wallet-operations)                      | No                        | Yes                  | Top up or cash out through a mint the user chooses (NUT-04 / NUT-05)                                                                    |
 | [Wallet recovery](#recovery)                         | No                        | Yes                  | A 12-word phrase rebuilds the balance from the mints that signed it (NUT-13 / NUT-09)                                                   |
 | [Contact verification](#verifying-a-contact)         | Yes, QR or safety code    | n/a                  | A camera scan, or each reading their own six-word safety code to the other                                                              |
-| [Panic wipe](#panic-wipe)                            | Yes                       | Yes                  | Panic button on the You tab. Destroys keys, messages, groups, board, prekeys                                                            |
+| [Panic wipe](#panic-wipe)                            | Yes                       | Yes                  | Panic button on the You tab, or a paired watch. Destroys keys, messages, groups, board, prekeys                                         |
 | [bitchat compatibility](#ground-rules)               | Yes                       | Yes                  | Same wire format both directions. Airhop-only types cross a bitchat mesh unread                                                         |
 
 ## 2. Identity
@@ -881,7 +882,7 @@ The app-switcher snapshot stays blank either way (iOS cover, Android recents).
 
 ### Panic wipe
 
-Triggered from the You tab. One tap opens a confirmation sheet; three quick taps skip it and wipe immediately.
+Triggered from the You tab. One tap opens a confirmation sheet; three quick taps skip it and wipe immediately. A paired watch can trigger it too ([Smartwatch companions](#smartwatch-companions)). A second trigger while a wipe runs joins it.
 
 1. Issue the delete of every private key in the keychain
 2. Clear or delete every MMKV partition, including the encrypted wallet file, without waiting for the keychain, so a stalled Keystore cannot hold the messages on disk
@@ -897,6 +898,16 @@ The keychain step is best-effort like the rest, and the wipe continues past a fa
 The app is left in a first-run state and drops to onboarding. The process is not terminated and the sandbox is not otherwise touched.
 
 Two things are out of its reach, and the confirmation sheet names the second. Wi-Fi Aware pairings on iOS live in the system's paired list, and Apple offers no API to remove one. Photos saved to the gallery belong to the system's photo library, not the app.
+
+### Smartwatch companions
+
+The Apple Watch and Wear OS apps are remotes for the phone, not mesh nodes: a watch has neither the battery nor the radio time to be a useful node, and the phone already is one. A watch holds no keys and no history. Notifications, rings included, reach it through the OS's own mirroring.
+
+The phone sends one small JSON state: the unread count the app icon badge shows, left out while the phone has no identity, and how the watch's last panic request ended. It travels as WatchConnectivity's application context on iOS (also sent as a message while the watch app is on screen) and as an urgent Data Layer item on Android, which Google may relay through its servers, so it carries nothing a message could be rebuilt from. Pushes coalesce to one a second, and an unchanged state is not sent again. The watch app shows the count when anything is unread, as do a complication on both watches and a tile on Wear OS. Before setup, after a wipe, or on a state version it cannot read, the watch asks for the phone app instead, with no panic button.
+
+Whoever holds the unlocked watch can wipe the phone, app lock or not. The watch confirms first, then sends one request with a random ID, only while the phone is reachable. Nothing is queued: the phone drops a request it has not taken within 90 s. It acknowledges at once and runs the same wipe as the You tab. The answer returns in the state, keyed to the ID, and says whether the keys are gone. A watch that hears none within 90 s says it could not confirm, until a late answer replaces that.
+
+A request can wake a closed app. On Android it starts a headless JS task that wipes with no screen. On iOS it relaunches the app in the background, and the screen answers once mounted, so nothing boots under the identity being erased. A request during a wipe joins it, and requests taken together share one wipe.
 
 ### Moving to a new phone
 
@@ -1077,6 +1088,7 @@ Two settings for one question, so the split is deliberate:
 | Everything rendered by React Native                                         | The in-app picker    |
 | iOS permission dialogs, Android's foreground notice, the home screen widget | The OS per-app value |
 | Reverse-geocoded place names                                                | The OS per-app value |
+| The watch apps                                                              | The watch's language |
 
 On the default "system" preference the two agree, because the device language is re-sampled on every foreground edge. Android needs that: it recreates the Activity for a language change while keeping the JS context alive.
 
@@ -1144,7 +1156,7 @@ The native layer exposes an identical TypeScript interface on both platforms, so
 
 Gradle builds `android/` into an `.aab` and Xcode builds `ios/` into an `.ipa`, and the stores treat the result as a fully native app.
 
-Android is automated end to end. `ci.yml` builds a full R8-minified release on every change, so a broken keep rule or a dependency that stops being 16 KiB aligned fails a pull request rather than a tagged release. `release.yml` builds the APK and AAB unsigned in one job, with no secrets, and signs them in a second job that checks out nothing and runs only the SDK's build tools, refusing any signer but the release certificate pinned in the workflow. The GitHub release stays a draft until the signed APK, the SBOM and the source manifest are on it, so a failed build never publishes an empty release.
+Android is automated end to end. `ci.yml` builds a full R8-minified release on every change, so a broken keep rule or a dependency that stops being 16 KiB aligned fails a pull request rather than a tagged release. `release.yml` builds the APK and the phone and Wear OS AABs unsigned in one job, with no secrets, and signs them in a second job that checks out nothing and runs only the SDK's build tools, refusing any signer but the release certificate pinned in the workflow. The GitHub release stays a draft until the signed APK, the SBOM and the source manifest are on it, so a failed build never publishes an empty release.
 
 iOS is automated up to review submission. `ci.yml` compiles an unsigned Release build on a macOS runner, so native and release-only breakage fails the same pull request Android does. The `ios-release` job in `release.yml` signs with the distribution certificate, uploads to TestFlight through fastlane and pushes the listing; submitting for review is done by hand.
 
@@ -1172,6 +1184,7 @@ Android:
 | Android Gradle plugin | `9.2.1`         | React Native's catalog                       | No                       |
 | NDK (app)             | `27.1.12297006` | `setup-android/action.yml`                   | No, matches React Native |
 | `minSdk`              | `31`            | `android/gradle.properties`                  | Yes                      |
+| `minSdk` (Wear OS)    | `33`            | `android/wear/build.gradle`                  | Yes                      |
 | `compileSdk`          | Expo's          | the `expo-root-project` plugin               | No, bump Expo            |
 
 React Native caps both. Gradle 9.7 and later embed Kotlin 2.4, which React Native's and Expo's Gradle plugins, compiled with Kotlin 2.2, cannot read, so Gradle stays on 9.6. React Native recommends JDK 17 and warns about newer ones, and compiles every module to Java 17 bytecode whichever JDK runs Gradle, so the JDK stays on the 21 CI already runs.
@@ -1185,6 +1198,7 @@ Apple:
 | Swift language mode | `5.0`    | `SWIFT_VERSION` in `project.pbxproj` | Yes, but mode 6 is a migration   |
 | swift-tools-version | `5.9`    | `ios/Package.swift`                  | Yes, in step with the mode       |
 | Deployment target   | `17.0`   | `project.pbxproj`                    | Yes                              |
+| watchOS target      | `10.0`   | `project.pbxproj`                    | Yes                              |
 | CocoaPods           | `1.17.0` | `Gemfile.lock`                       | Yes, with the Podfile.lock guard |
 
 The Tor client and its transports, all in `native/arti/TOOLCHAIN.env`:
@@ -1224,8 +1238,9 @@ Hardware requires native code. Routing, crypto, Nostr and payments do not, and n
 | `AirhopTorModule`   | Both     | Embedded Arti's lifecycle and bootstrap status                                                                                                                                                                                |
 | `AirhopRelaySocket` | iOS      | The WebSocket every relay connection rides, through Arti's SOCKS5 or direct, with a 1 MiB cap on an incoming message                                                                                                          |
 | `AirhopAppModule`   | Both     | Process-level operations: recent log and the mesh snapshot on both; relaunch, start on boot, APK sharing and the ring loop on Android only, which iOS rejects                                                                 |
+| `AirhopWatchModule` | Both     | The watch link: hands the state string to WatchConnectivity or the Data Layer, and holds a watch's panic request until JS takes it                                                                                            |
 
-Services and widgets sit beside the modules rather than among them. On Android, `AirhopForegroundService` keeps the process, and so the mesh, alive in the background, and `AirhopBootReceiver` with `AirhopBootService` handles the opt-in start after a reboot. The home screen widget is `AirhopMeshWidget` on Android and the `AirhopWidget` WidgetKit extension on iOS, each showing the reachable count and the time it was counted, drawn from the snapshot JS pushes (the iOS one reads it from the App Group the app writes it to).
+Services and widgets sit beside the modules rather than among them. On Android, `AirhopForegroundService` keeps the process, and so the mesh, alive in the background, `AirhopBootReceiver` with `AirhopBootService` handles the opt-in start after a reboot, and `AirhopWatchListenerService` with `AirhopWatchTaskService` takes a watch's panic request. The home screen widget is `AirhopMeshWidget` on Android and the `AirhopWidget` WidgetKit extension on iOS, each showing the reachable count and the time it was counted, drawn from the snapshot JS pushes (the iOS one reads it from the App Group the app writes it to).
 
 None of them knows anything about packets, routing or encryption.
 

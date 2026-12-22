@@ -17,6 +17,7 @@ import org.onemindlabs.airhop.tor.AirhopTorPackage
 import org.onemindlabs.airhop.tor.AirhopTorProxy
 import org.onemindlabs.airhop.video.AirhopVideoPackage
 import org.onemindlabs.airhop.voice.AirhopVoicePackage
+import org.onemindlabs.airhop.watch.AirhopWatchPackage
 import org.onemindlabs.airhop.wifi.AirhopWiFiPackage
 
 class MainApplication : Application(), ReactApplication {
@@ -36,6 +37,7 @@ class MainApplication : Application(), ReactApplication {
                     add(AirhopVideoPackage())
                     add(AirhopTorPackage())
                     add(AirhopAppPackage())
+                    add(AirhopWatchPackage())
                 },
         )
     }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">غیر پڑھے</string>
+  <string name="watch_open_phone">اپنے فون پر Airhop کھولیں</string>
+  <string name="watch_phone_away">فون منسلک نہیں</string>
+  <string name="watch_panic">ہنگامی صفائی</string>
+  <string name="watch_confirm_title">اپنا فون صاف کریں؟</string>
+  <string name="watch_confirm_body">آپ کے فون کی تمام کلیدیں، پیغامات اور ecash تباہ کر دیتا ہے۔ اسے واپس نہیں کیا جا سکتا۔</string>
+  <string name="watch_wipe_now">ابھی صاف کریں</string>
+  <string name="watch_cancel">منسوخ کریں</string>
+  <string name="watch_wiping">صاف کیا جا رہا ہے</string>
+  <string name="watch_wiped">فون صاف ہو گیا</string>
+  <string name="watch_keys_kept">کلیدیں تباہ نہ ہو سکیں۔ اپنا فون ان لاک کریں، پھر Airhop کھولیں۔</string>
+  <string name="watch_unconfirmed">تصدیق نہ ہو سکی۔ اپنا فون دیکھیں۔</string>
+  <string name="watch_done">ہو گیا</string>
+  <string name="watch_widget_description">آپ کے فون پر غیر پڑھے پیغامات</string>
+  <string name="watch_unread_count">غیر پڑھے: %1$s</string>
+</resources>

@@ -5,20 +5,9 @@
 //   node scripts/source-manifest.js --output airhop-v1.0.0-sources.sha256
 //                                   [--tag v1.0.0]
 //
-// Output is plain `sha256sum` format, so verification needs no tooling from here:
-//
-//   sha256sum -c airhop-v1.0.0-sources.sha256
-//
-// Comment lines are ignored by sha256sum, which is what lets the file carry its
-// own instructions.
-//
-// The completeness rule, which is the part that is easy to get wrong.
-// `sha256sum -c` only checks the files the manifest lists. A build compiles
-// every file present. So a hostile copy passes a hash check by adding a file
-// rather than modifying one, and the added file is compiled in. Verifying the
-// hashes is therefore only half the check; the other half is proving no extra
-// files exist. The manifest header spells that out, because a verification step
-// that misses it is worse than none: it produces confidence without coverage.
+// The output is `sha256sum` format, which ignores comment lines, so the file
+// carries its own instructions. They cover added files too: `sha256sum -c`
+// checks only what the manifest lists, while a build compiles whatever is there.
 
 const { createHash } = require("crypto");
 const { execFileSync } = require("child_process");
@@ -67,17 +56,15 @@ function main() {
     `# commit: ${commit}`,
     `# files:  ${files.length}`,
     `#`,
-    `# Verify the contents of the files listed here:`,
+    `# Run these from the root of the source. Every file must report OK:`,
     `#   sha256sum -c ${path.basename(args.output)}`,
     `#`,
-    `# Then verify that nothing EXTRA is present, which the line above cannot`,
-    `# tell you. The build compiles every file in the tree, not only the ones`,
-    `# listed here, so an added file passes a hash check and still changes the`,
-    `# build. From a git clone:`,
-    `#   git fetch --tags && git checkout ${tag} && git status --porcelain`,
-    `# That must print nothing. From a tarball, compare the file list instead:`,
+    `# An added file passes that check and still changes the build, so nothing`,
+    `# but this file may be extra. In a git clone:`,
+    `#   git status --porcelain`,
+    `# In a tarball:`,
     `#   diff <(find . -type f | sed 's|^\\./||' | sort) \\`,
-    `#        <(grep -v '^#' ${path.basename(args.output)} | awk '{print $2}' | sort)`,
+    `#        <(grep -v '^#' ${path.basename(args.output)} | cut -c67- | sort)`,
     `#`,
   ];
 

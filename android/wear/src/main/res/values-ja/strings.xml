@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">未読</string>
+  <string name="watch_open_phone">スマートフォンでAirhopを開いてください</string>
+  <string name="watch_phone_away">スマートフォンに接続されていません</string>
+  <string name="watch_panic">緊急消去</string>
+  <string name="watch_confirm_title">スマートフォンを消去しますか？</string>
+  <string name="watch_confirm_body">スマートフォンのすべての鍵、メッセージ、ecashを破棄します。元に戻せません。</string>
+  <string name="watch_wipe_now">今すぐ消去</string>
+  <string name="watch_cancel">キャンセル</string>
+  <string name="watch_wiping">消去中</string>
+  <string name="watch_wiped">スマートフォンを消去しました</string>
+  <string name="watch_keys_kept">鍵を破棄できませんでした。スマートフォンのロックを解除してからAirhopを開いてください。</string>
+  <string name="watch_unconfirmed">確認できませんでした。スマートフォンを確認してください。</string>
+  <string name="watch_done">完了</string>
+  <string name="watch_widget_description">スマートフォンの未読メッセージ</string>
+  <string name="watch_unread_count">未読：%1$s</string>
+</resources>

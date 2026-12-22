@@ -48,6 +48,10 @@ import { exportWalletState, importWalletState } from "@store/wallet-store";
 import { markInstallHadIdentity } from "./install-marker";
 import { setMoveMarker } from "./move-marker";
 import { MMKV_STORE_IDS } from "./panic-wipe";
+import {
+  currentWipeGeneration,
+  isCurrentWipeGeneration,
+} from "./wipe-generation";
 import { clearCondemnedIdentity } from "./wipe-marker";
 
 type StoreId = (typeof MMKV_STORE_IDS)[number];
@@ -299,11 +303,24 @@ function parseEntries(data: Uint8Array): Record<string, string> | null {
   }
 }
 
+// Throws if a panic wipe began since `generation`: a watch can start one while
+// the transfer is saving.
+function assertNotWiped(generation: number): void {
+  if (!isCurrentWipeGeneration(generation)) throw new MoveApplyError("storage");
+}
+
 async function writeAndVerify(
   item: (typeof KEYCHAIN_ITEMS)[SecretName],
   value: string,
+  generation: number,
 ): Promise<void> {
+  assertNotWiped(generation);
   await writeSecret(item, value);
+  if (!isCurrentWipeGeneration(generation)) {
+    // The wipe's delete may have run before this write landed.
+    await deleteSecret(item);
+    throw new MoveApplyError("storage");
+  }
   if ((await readSecret(item)) !== value) {
     throw new MoveApplyError("storage");
   }
@@ -316,6 +333,7 @@ export async function applyMove(
   sections: Map<string, Uint8Array>,
   senderNoiseKey: Uint8Array,
 ): Promise<string> {
+  const generation = currentWipeGeneration();
   for (const name of sections.keys()) {
     if (!isKnownSection(name)) throw new MoveApplyError("invalid");
   }
@@ -359,14 +377,18 @@ export async function applyMove(
       if (name === "identity") continue;
       const data = sections.get(SECRET_PREFIX + name);
       if (data !== undefined) {
-        await writeAndVerify(KEYCHAIN_ITEMS[name], fromUtf8.decode(data));
+        await writeAndVerify(
+          KEYCHAIN_ITEMS[name],
+          fromUtf8.decode(data),
+          generation,
+        );
       }
     }
     // Any prekeys here belong to an earlier identity, a condemned one whose
     // delete was refused, and the arriving identity must not hand them out:
     // that would link the two.
     await Promise.all(IDENTITY_PREKEY_ITEMS.map(deleteSecret));
-    await writeAndVerify(KEYCHAIN_ITEMS.identity, identityRaw);
+    await writeAndVerify(KEYCHAIN_ITEMS.identity, identityRaw, generation);
   } catch (error) {
     if (error instanceof MoveApplyError) throw error;
     throw new MoveApplyError("storage");
@@ -376,6 +398,7 @@ export async function applyMove(
   if (identity === null || !equalBytes(identity.noiseStaticPubKey, noiseKey)) {
     throw new MoveApplyError("storage");
   }
+  assertNotWiped(generation);
   // A condemned identity from an earlier refused wipe is overwritten now, and
   // this install owns the one that arrived.
   clearCondemnedIdentity();

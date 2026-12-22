@@ -68,6 +68,7 @@ private val LOG_TAGS =
         "AirhopBootService",
         "AirhopAppModule",
         "AirhopMeshWidget",
+        "AirhopWatchTaskService",
         "AndroidRuntime",
     )
 

@@ -11,8 +11,8 @@ class AppDelegate: ExpoAppDelegate, ExpoReactNativeFactoryProvider {
   var reactNativeDelegate: ExpoReactNativeFactoryDelegate?
   var reactNativeFactory: RCTReactNativeFactory?
 
-  // React Native started for a Bluetooth relaunch, before any scene, waiting
-  // for SceneDelegate to put it on screen.
+  // React Native started for a Bluetooth or watch relaunch, before any scene,
+  // waiting for SceneDelegate to put it on screen.
   private var sceneLessRootView: UIView?
 
   public override func application(
@@ -40,16 +40,20 @@ class AppDelegate: ExpoAppDelegate, ExpoReactNativeFactoryProvider {
       }
     #endif
 
+    // Before launch ends, so a watch's request that relaunched the app finds its
+    // delegate.
+    AirhopWatchSession.shared.activate { [weak self] in
+      self?.startReactNativeWithoutScene()
+    }
+
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
   // Local state stays on this phone. MMKV (chat history, contacts, group and
   // channel keys) lives under Documents and Arti's guards and consensus under
-  // Application Support, both of which iOS copies into iCloud and iTunes
-  // backups by default. Restoring one would not bring Airhop back anyway, since
-  // the identity is a this-device-only keychain item, so a backup only copies
-  // the data off the phone. Moving phones belongs to an in-app transfer that
-  // moves the identity rather than cloning it.
+  // Application Support, both of which iOS backs up by default. A restore could
+  // not bring Airhop back, since the identity never leaves this device's
+  // keychain, so a backup would only copy the data off the phone.
   //
   // Apple documents the flag per item and lets some file operations reset it,
   // so it goes on the folder and on everything already inside, every launch.

@@ -31,6 +31,11 @@ function Built() {
           {T("home.about.link.wire_protocol")}
         </TextLink>
       ),
+      security_model: (
+        <TextLink href={REPO_LINKS.threatModelDoc}>
+          {T("home.about.link.security_model")}
+        </TextLink>
+      ),
       ecash: (
         <TextLink href="https://en.wikipedia.org/wiki/Ecash">ecash</TextLink>
       ),

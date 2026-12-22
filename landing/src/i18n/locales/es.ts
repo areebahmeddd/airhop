@@ -65,8 +65,9 @@ const strings: Strings = {
   "home.about.card": "Resumen técnico",
   "home.about.link.mesh": "red mesh de Bluetooth Low Energy",
   "home.about.link.wire_protocol": "protocolo de transmisión",
+  "home.about.link.security_model": "modelo de seguridad",
   "home.about.body.built":
-    "Airhop es una app de código abierto para iOS y Android de mensajería privada entre pares sobre {mesh}. Está construida sobre la base de {bitchat}, reutilizando su {wire_protocol} y su modelo de seguridad. Funciona sin ninguna conexión a internet y los mensajes se retransmiten automáticamente entre dispositivos cercanos (unos 30 a 50 metros por salto en interiores, más al aire libre), hasta 7 saltos.",
+    "Airhop es una app de código abierto para iOS y Android de mensajería privada entre pares sobre {mesh}. Está construida sobre la base de {bitchat}, reutilizando su {wire_protocol} y su {security_model}. Funciona sin ninguna conexión a internet y los mensajes se retransmiten automáticamente entre dispositivos cercanos (unos 30 a 50 metros por salto en interiores, más al aire libre), hasta 7 saltos.",
   "home.about.body.identity":
     "Tu identidad es un par de claves {ed25519} generado en tu dispositivo y guardado en {ios_keychain} o {android_keystore}. No hay cuentas ni registros, y nada que toque ningún servidor, es decir, al eliminar la app no queda nada que apunte a ti.",
   "home.about.body.crypto":

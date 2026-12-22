@@ -258,6 +258,8 @@ interface MeshStateStore {
   // Another phone is running this identity, which splits its sessions between
   // the two. Cleared once the other goes quiet, and whenever the mesh stops.
   identityElsewhere: boolean;
+  // Whether this phone has an identity, or null until the keychain has said.
+  hasIdentity: boolean | null;
   // Chosen presence. Not persisted here: each mesh start sets it from the
   // settings store's stayInvisible (Invisible or Online), since Away lasts only
   // the session.
@@ -265,6 +267,7 @@ interface MeshStateStore {
 
   setClockSkewed: (skewed: boolean) => void;
   setIdentityElsewhere: (elsewhere: boolean) => void;
+  setHasIdentity: (has: boolean) => void;
   setBleBlocker: (blocker: BleBlocker) => void;
   setBleAdvertisingUnsupported: (unsupported: boolean) => void;
   setBlePermissionBlocked: (blocked: boolean) => void;
@@ -303,6 +306,7 @@ export const useMeshStateStore = create<MeshStateStore>()((set) => ({
   bridgePeopleAcross: 0,
   clockSkewed: false,
   identityElsewhere: false,
+  hasIdentity: null,
   presenceStatus: "online",
 
   setClockSkewed(skewed) {
@@ -310,6 +314,9 @@ export const useMeshStateStore = create<MeshStateStore>()((set) => ({
   },
   setIdentityElsewhere(elsewhere) {
     set({ identityElsewhere: elsewhere });
+  },
+  setHasIdentity(has) {
+    set({ hasIdentity: has });
   },
   setBleBlocker(blocker) {
     set({ bleBlocker: blocker });

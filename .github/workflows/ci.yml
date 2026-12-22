@@ -123,7 +123,7 @@ jobs:
           set -euo pipefail
           curl -sSfL -o ktfmt.jar "https://repo1.maven.org/maven2/com/facebook/ktfmt/${KTFMT_VERSION}/ktfmt-${KTFMT_VERSION}-with-dependencies.jar"
           echo "${KTFMT_SHA256}  ktfmt.jar" | sha256sum -c -
-          java -jar ktfmt.jar --kotlinlang-style --dry-run --set-exit-if-changed android/app/src
+          java -jar ktfmt.jar --kotlinlang-style --dry-run --set-exit-if-changed android/app/src android/wear/src
 
       - name: Build release APK and AAB
         working-directory: android
@@ -134,14 +134,14 @@ jobs:
             -PreactNativeArchitectures=arm64-v8a,armeabi-v7a \
             2>&1 | tee "$RUNNER_TEMP/gradle-build.log"; then
             if grep -q "part of the dependency lock state" "$RUNNER_TEMP/gradle-build.log"; then
-              echo "::error::android/app/gradle.lockfile is stale. Sync Native Lockfiles regenerates it on its own after a dependency change, or by hand on this branch."
+              echo "::error::A gradle.lockfile under android/ is stale. Sync Native Lockfiles regenerates it on its own after a dependency change, or by hand on this branch."
             fi
             exit 1
           fi
 
       - name: Run Android unit tests
         working-directory: android
-        run: ./gradlew :app:testDebugUnitTest --no-daemon
+        run: ./gradlew :app:testDebugUnitTest :wear:testDebugUnitTest --no-daemon
 
       - name: Check 16 KiB page alignment
         run: |
@@ -212,7 +212,7 @@ jobs:
       - name: Check Swift formatting
         run: |
           set -euo pipefail
-          swift format --in-place --recursive ios/Airhop ios/AirhopWidget ios/Tests ios/Package.swift
+          swift format --in-place --recursive ios/Airhop ios/AirhopWidget ios/AirhopWatch ios/AirhopWatchWidget ios/Tests ios/Package.swift
           git diff --exit-code -- ios
 
       - name: Run Swift unit tests

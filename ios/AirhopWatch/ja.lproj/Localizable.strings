@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-ja/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "未読";
+"watch_open_phone" = "スマートフォンでAirhopを開いてください";
+"watch_phone_away" = "スマートフォンに接続されていません";
+"watch_panic" = "緊急消去";
+"watch_confirm_title" = "スマートフォンを消去しますか？";
+"watch_confirm_body" = "スマートフォンのすべての鍵、メッセージ、ecashを破棄します。元に戻せません。";
+"watch_wipe_now" = "今すぐ消去";
+"watch_cancel" = "キャンセル";
+"watch_wiping" = "消去中";
+"watch_wiped" = "スマートフォンを消去しました";
+"watch_keys_kept" = "鍵を破棄できませんでした。スマートフォンのロックを解除してからAirhopを開いてください。";
+"watch_unconfirmed" = "確認できませんでした。スマートフォンを確認してください。";
+"watch_done" = "完了";
+"watch_widget_description" = "スマートフォンの未読メッセージ";
+"watch_unread_count" = "未読：%1$@";

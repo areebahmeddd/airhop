@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">خوانده‌نشده</string>
+  <string name="watch_open_phone">Airhop را روی گوشی‌تان باز کنید</string>
+  <string name="watch_phone_away">گوشی وصل نیست</string>
+  <string name="watch_panic">پاک‌سازی اضطراری</string>
+  <string name="watch_confirm_title">گوشی‌تان پاک شود؟</string>
+  <string name="watch_confirm_body">همهٔ کلیدها، پیام‌ها و ecash روی گوشی‌تان را نابود می‌کند. این کار برگشت‌پذیر نیست.</string>
+  <string name="watch_wipe_now">همین حالا پاک کن</string>
+  <string name="watch_cancel">لغو</string>
+  <string name="watch_wiping">در حال پاک کردن</string>
+  <string name="watch_wiped">گوشی پاک شد</string>
+  <string name="watch_keys_kept">کلیدها نابود نشدند. قفل گوشی را باز کنید و سپس Airhop را باز کنید.</string>
+  <string name="watch_unconfirmed">تأیید نشد. گوشی‌تان را بررسی کنید.</string>
+  <string name="watch_done">انجام شد</string>
+  <string name="watch_widget_description">پیام‌های خوانده‌نشده روی گوشی‌تان</string>
+  <string name="watch_unread_count">خوانده‌نشده: %1$s</string>
+</resources>

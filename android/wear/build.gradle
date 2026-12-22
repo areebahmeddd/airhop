@@ -1,0 +1,100 @@
+// Airhop on Wear OS: a remote for the phone, never a mesh node. It holds no
+// keys and no history, only the last state the phone sent.
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "org.jetbrains.kotlin.plugin.compose"
+
+def projectRoot = rootDir.getAbsoluteFile().getParentFile().getAbsolutePath()
+
+// The phone's version, so one release versions both apps.
+def expoConfig = new groovy.json.JsonSlurper()
+    .parseText(new File(projectRoot, "app.json").text).expo
+def phoneVersionCode = expoConfig.extra?.versionCode
+if (!(phoneVersionCode instanceof Integer) || phoneVersionCode <= 0) {
+    throw new GradleException("app.json expo.extra.versionCode must be a positive integer, got ${phoneVersionCode}")
+}
+
+// Play wants a unique version code for every bundle of one app, and caps them at
+// 2.1 billion.
+def WEAR_VERSION_CODE_OFFSET = 1_000_000_000
+
+android {
+    buildToolsVersion = rootProject.ext.buildToolsVersion
+    compileSdk = rootProject.ext.compileSdkVersion
+
+    namespace = 'org.onemindlabs.airhop.wear'
+    defaultConfig {
+        // The Data Layer only connects apps with the same package and signing key,
+        // so both match the phone's.
+        applicationId = 'org.onemindlabs.airhop'
+        // Wear OS 4. Wear OS 3 is API 30, below the phone app's Android 12 floor.
+        minSdk = 33
+        targetSdk = rootProject.ext.targetSdkVersion
+        versionCode = WEAR_VERSION_CODE_OFFSET + phoneVersionCode
+        versionName = expoConfig.version
+    }
+    signingConfigs {
+        debug {
+            storeFile = file('../app/debug.keystore')
+            storePassword = 'android'
+            keyAlias = 'androiddebugkey'
+            keyPassword = 'android'
+        }
+        release {
+            def ksFile = System.getenv("ANDROID_KEYSTORE_FILE")
+            if (ksFile) {
+                storeFile = file(ksFile)
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig = signingConfigs.debug
+        }
+        release {
+            // As in app/build.gradle: the release workflow builds unsigned and
+            // signs in a job of its own.
+            def unsignedRelease = (findProperty('airhop.unsignedRelease') ?: 'false').toBoolean()
+            if (System.getenv("ANDROID_KEYSTORE_FILE")) {
+                signingConfig = signingConfigs.release
+            } else if (!unsignedRelease) {
+                signingConfig = signingConfigs.debug
+            }
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt")
+        }
+    }
+    buildFeatures {
+        compose = true
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+dependencies {
+    // The Wear OS Data Layer. Keep in step with app/build.gradle.
+    implementation("com.google.android.gms:play-services-wearable:20.0.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0")
+
+    implementation("androidx.activity:activity-compose:1.13.1")
+    implementation("androidx.wear.compose:compose-material3:1.7.2")
+    implementation("androidx.wear.tiles:tiles:1.6.2")
+    implementation("androidx.wear.protolayout:protolayout-material3:1.4.2")
+    implementation("androidx.wear.watchface:watchface-complications-data-source-ktx:1.3.0")
+
+    testImplementation("junit:junit:4.13.2")
+    // android.jar has only stubs that throw in a unit test.
+    testImplementation("org.json:json:20261213")
+}

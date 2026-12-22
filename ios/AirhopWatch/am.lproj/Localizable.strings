@@ -1,0 +1,17 @@
+/* Written from android/wear/src/main/res/values-am/strings.xml by npm run i18n:native -- --write. Edit that file, not this one. */
+
+"watch_unread" = "ያልተነበቡ";
+"watch_open_phone" = "በስልክዎ ላይ Airhopን ይክፈቱ";
+"watch_phone_away" = "ስልኩ አልተገናኘም";
+"watch_panic" = "አስቸኳይ ማጽዳት";
+"watch_confirm_title" = "ስልክዎን ያጽዱ?";
+"watch_confirm_body" = "በስልክዎ ላይ ያሉትን ሁሉንም ቁልፎች፣ መልእክቶችና ecash ያጠፋል። ይህ ሊቀለበስ አይችልም።";
+"watch_wipe_now" = "አሁን አጽዳ";
+"watch_cancel" = "ሰርዝ";
+"watch_wiping" = "እየጸዳ ነው";
+"watch_wiped" = "ስልኩ ጸድቷል";
+"watch_keys_kept" = "ቁልፎቹ ሊጠፉ አልቻሉም። ስልክዎን ይክፈቱ፣ ከዚያ Airhopን ይክፈቱ።";
+"watch_unconfirmed" = "ማረጋገጥ አልተቻለም። ስልክዎን ይመልከቱ።";
+"watch_done" = "ተጠናቋል";
+"watch_widget_description" = "በስልክዎ ላይ ያሉ ያልተነበቡ መልእክቶች";
+"watch_unread_count" = "ያልተነበቡ: %1$@";

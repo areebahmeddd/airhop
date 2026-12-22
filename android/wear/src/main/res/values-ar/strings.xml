@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">غير مقروءة</string>
+  <string name="watch_open_phone">افتح Airhop على هاتفك</string>
+  <string name="watch_phone_away">الهاتف غير متصل</string>
+  <string name="watch_panic">المسح الطارئ</string>
+  <string name="watch_confirm_title">أتمسح هاتفك؟</string>
+  <string name="watch_confirm_body">يدمّر كل المفاتيح والرسائل والنقد الإلكتروني على هاتفك. لا يمكن التراجع عن ذلك.</string>
+  <string name="watch_wipe_now">امسح الآن</string>
+  <string name="watch_cancel">إلغاء</string>
+  <string name="watch_wiping">جارٍ المسح</string>
+  <string name="watch_wiped">تم مسح الهاتف</string>
+  <string name="watch_keys_kept">تعذّر تدمير المفاتيح. افتح قفل هاتفك، ثم افتح Airhop.</string>
+  <string name="watch_unconfirmed">تعذّر التأكيد. تحقّق من هاتفك.</string>
+  <string name="watch_done">تم</string>
+  <string name="watch_widget_description">الرسائل غير المقروءة على هاتفك</string>
+  <string name="watch_unread_count">غير مقروءة: %1$s</string>
+</resources>

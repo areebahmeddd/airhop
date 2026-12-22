@@ -63,8 +63,9 @@ export const strings = {
   "home.about.card": "Technical overview",
   "home.about.link.mesh": "Bluetooth Low Energy mesh",
   "home.about.link.wire_protocol": "wire protocol",
+  "home.about.link.security_model": "security model",
   "home.about.body.built":
-    "Airhop is an open-source iOS and Android app for encrypted peer-to-peer messaging over {mesh}. It is built on the foundation of {bitchat}, reusing its {wire_protocol} and security model. It works with zero internet connectivity, and messages relay automatically across nearby devices (roughly 30 to 50 meters per hop indoors, farther in the open), up to 7 hops.",
+    "Airhop is an open-source iOS and Android app for encrypted peer-to-peer messaging over {mesh}. It is built on the foundation of {bitchat}, using the same {wire_protocol} and {security_model}. It works with zero internet connectivity, and messages relay automatically across nearby devices (roughly 30 to 50 meters per hop indoors, farther in the open), up to 7 hops.",
   "home.about.body.identity":
     "Your identity is an {ed25519} key pair generated on your device and stored in {ios_keychain} or {android_keystore}. There are no accounts, no registrations, and nothing that touches any server, so deleting the app leaves nothing that links back to you.",
   "home.about.body.crypto":

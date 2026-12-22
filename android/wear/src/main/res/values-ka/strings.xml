@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_unread">წაუკითხავი</string>
+  <string name="watch_open_phone">გახსენით Airhop ტელეფონზე</string>
+  <string name="watch_phone_away">ტელეფონი არ არის დაკავშირებული</string>
+  <string name="watch_panic">საგანგებო წაშლა</string>
+  <string name="watch_confirm_title">წაიშალოს ტელეფონი?</string>
+  <string name="watch_confirm_body">ანადგურებს ყველა გასაღებს, შეტყობინებასა და ecash-ს ტელეფონზე. ამის გაუქმება შეუძლებელია.</string>
+  <string name="watch_wipe_now">წაშლა ახლავე</string>
+  <string name="watch_cancel">გაუქმება</string>
+  <string name="watch_wiping">იშლება</string>
+  <string name="watch_wiped">ტელეფონი წაიშალა</string>
+  <string name="watch_keys_kept">გასაღებების განადგურება ვერ მოხერხდა. განბლოკეთ ტელეფონი, შემდეგ გახსენით Airhop.</string>
+  <string name="watch_unconfirmed">დადასტურება ვერ მოხერხდა. შეამოწმეთ ტელეფონი.</string>
+  <string name="watch_done">მზადაა</string>
+  <string name="watch_widget_description">წაუკითხავი შეტყობინებები ტელეფონზე</string>
+  <string name="watch_unread_count">წაუკითხავი: %1$s</string>
+</resources>

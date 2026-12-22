@@ -1,10 +1,8 @@
 // swift-tools-version: 5.9
-// Test harness for the pure parts of the iOS native modules. The app target
-// compiles the same files from Airhop/Transport/, Airhop/VideoSurfaces/ and
-// Airhop/VideoTranscode/, and the app and the widget extension both compile
-// AirhopWidget/State/; this package exists so `swift test` can run them on any
-// Mac, and in CI, without a simulator or a scheme. Their own folders, because
-// SwiftPM reads every *.lproj under a target path as a resource.
+// Test harness for the pure parts of the iOS native code, so `swift test` runs
+// them without a simulator or a scheme. The Xcode targets compile the same
+// files. Each part has its own folder, because SwiftPM reads every *.lproj under
+// a target path as a resource.
 import PackageDescription
 
 let package = Package(
@@ -28,6 +26,15 @@ let package = Package(
       name: "AirhopWidgetStateTests",
       dependencies: ["AirhopWidgetState"],
       path: "Tests/AirhopWidgetStateTests"
+    ),
+    .target(
+      name: "AirhopWatchState",
+      path: "AirhopWatch/State"
+    ),
+    .testTarget(
+      name: "AirhopWatchStateTests",
+      dependencies: ["AirhopWatchState"],
+      path: "Tests/AirhopWatchStateTests"
     ),
     .target(
       name: "AirhopVideoSurfaces",

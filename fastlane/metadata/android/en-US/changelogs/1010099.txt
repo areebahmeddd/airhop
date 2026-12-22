@@ -1,0 +1,4 @@
+Smartwatch support and wider language coverage.
+
+- Smartwatch support, paired with your phone
+- Support for many more languages
