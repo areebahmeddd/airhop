@@ -1634,7 +1634,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
     // ---- Helpers ----
 
     // Every caller is on the state thread or an IO thread with no handler
-    // above it, and getJSModule throws whenever no runtime is attached.
+    // above it, and with no runtime attached there is nobody to deliver to.
     private fun emitEvent(name: String, params: WritableNativeMap) {
         if (!reactContext.hasActiveReactInstance()) return
         try {

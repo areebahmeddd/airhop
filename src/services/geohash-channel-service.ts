@@ -195,17 +195,9 @@ const MAX_NOTE_EXPIRY_MS = 10 * 365 * 86_400_000;
 // urgency is trusted only from a signed board post.
 const TAG_TOPIC = "t";
 
-// How far back the location-note feed looks.
-//
-// Without a `since`, every joined cell pulls its relays' 200 most recent `#g`
-// notes however old they are, a bigger cold-start burst to verify. 7 days is
-// the longest life of the board post a bridged note mirrors; a permanent note
-// older than that is not fetched.
-const GEO_NOTE_LOOKBACK_SECONDS = 7 * 24 * 60 * 60;
-
 // Deletions are asked for by author, and this caps how many authors one filter
 // may name. Ordered by when we last heard from them, so the cap drops the
-// authors whose notes are nearest to aging out of the window above.
+// one silent longest.
 const MAX_DELETION_AUTHORS = 128;
 
 // Debounce on rebuilding a cell's deletion subscription. A backfill hands us a
@@ -1282,12 +1274,13 @@ export class GeohashChannelService {
 
     // Location-note feed: kind-1 notes tagged to this cell (standalone notes
     // and bitchat board posts bridged to Nostr) surface in the notices sheet.
+    // No `since`: a permanent note must outlast any window, and `limit` bounds
+    // the backfill.
     const notesClose = this.client.subscribe(
       [
         {
           kinds: [KIND_TEXT_NOTE],
           "#g": [geohash],
-          since: Math.floor(Date.now() / 1000) - GEO_NOTE_LOOKBACK_SECONDS,
           limit: 200,
         },
       ],
@@ -1354,7 +1347,7 @@ export class GeohashChannelService {
   // Deletions that can retract the notes on screen, asked for BY AUTHOR.
   //
   // Never a bare `{ kinds: [5], limit: 200 }` on the note subscription. With no
-  // author, no tag and no `since` that requests every deletion event the relay
+  // author and no tag that requests every deletion event the relay
   // holds plus a standing feed of every new one, and each costs a SHA-256 and a
   // schnorr verify inside nostr-tools' socket handler, on the JS thread, before
   // our handler is reached. Across several cells and relays that is enough to
@@ -1375,8 +1368,6 @@ export class GeohashChannelService {
         {
           kinds: [KIND_DELETION],
           authors,
-          // A deletion older than the notes it could retract is unusable.
-          since: Math.floor(Date.now() / 1000) - GEO_NOTE_LOOKBACK_SECONDS,
         },
       ],
       (event) => this.handleNoteDeletion(event),

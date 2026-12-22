@@ -349,6 +349,7 @@ describe("location notes", () => {
   interface Subscription {
     onEvent: (event: Event) => void;
     kinds: number[];
+    since?: number;
   }
 
   function newService(
@@ -357,10 +358,14 @@ describe("location notes", () => {
   ): GeohashChannelService {
     const client = {
       subscribe: (
-        filters: { kinds: number[] }[],
+        filters: { kinds: number[]; since?: number }[],
         onEvent: (event: Event) => void,
       ) => {
-        subs.push({ onEvent, kinds: filters[0].kinds });
+        subs.push({
+          onEvent,
+          kinds: filters[0].kinds,
+          since: filters[0].since,
+        });
         return { close: () => undefined };
       },
       publish: async (event: Event) => {
@@ -477,6 +482,36 @@ describe("location notes", () => {
       "from afar",
       "not an id",
     ]);
+    service.stop();
+  });
+
+  // A permanent note has no expiry, so no age may hide it, nor its deletion.
+  it("shows a permanent note of any age and still honors its deletion", async () => {
+    const subs: Subscription[] = [];
+    const service = newService(subs);
+    const { geohash, deliver } = await openCell(subs, service);
+    const old = {
+      ...note(geohash, "mind the step", []),
+      created_at: Math.floor(Date.now() / 1000) - 90 * 86_400,
+    };
+
+    jest.useFakeTimers();
+    deliver(old);
+    jest.runOnlyPendingTimers();
+    jest.useRealTimers();
+    expect(subs.find((s) => s.kinds.includes(1))?.since).toBeUndefined();
+    expect(shown(geohash)).toEqual(["mind the step"]);
+    expect(useActivityStore.getState().entries).toEqual([]);
+
+    const deletions = subs.find((s) => s.kinds.includes(5))!;
+    expect(deletions.since).toBeUndefined();
+    deletions.onEvent({
+      ...old,
+      kind: 5,
+      id: "f".repeat(64),
+      tags: [["e", old.id]],
+    });
+    expect(shown(geohash)).toEqual([]);
     service.stop();
   });
 

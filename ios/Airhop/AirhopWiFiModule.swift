@@ -572,7 +572,7 @@ final class AirhopWiFiModule: RCTEventEmitter {
   }
 
   /// Callers are framework callbacks and detached tasks with no bridge above
-  /// them, and sending into a departed runtime traps.
+  /// them, and with the runtime gone there is nobody to send to.
   private func emit(_ name: String, _ body: [String: Any]) {
     guard bridge != nil else { return }
     sendEvent(withName: name, body: body)

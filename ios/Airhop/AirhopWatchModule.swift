@@ -189,7 +189,8 @@ final class AirhopWatchModule: RCTEventEmitter {
     AirhopWatchSession.shared.detach(self)
   }
 
-  // Sending through a departed runtime traps, and the next one asks on start.
+  // With the runtime gone there is nobody to tell, and the next one asks on
+  // start.
   func panicRequested() {
     guard bridge != nil else { return }
     sendEvent(withName: WatchConst.panicRequestedEvent, body: [:])

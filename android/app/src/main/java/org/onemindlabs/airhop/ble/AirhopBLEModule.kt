@@ -1664,15 +1664,12 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // binder threads) with no exception handler above them, so an uncaught throw
     // kills the process.
     //
-    // Under bridgeless React Native (newArchEnabled=true) getJSModule throws
-    // IllegalStateException whenever no runtime is attached: before the JS bundle
-    // has finished loading, after Android destroys the Activity while the
-    // foreground service keeps the process, and during a dev reload.
-    //
-    // Both a check and a catch: hasActiveReactInstance() can stop being true
-    // between the test and the call. A dropped event is the right outcome, since
-    // there is nobody to deliver it to, and the reconciler re-reads the real state
-    // on the next resume.
+    // No runtime is attached before the JS bundle has finished loading, after
+    // Android destroys the Activity while the foreground service keeps the
+    // process, and during a dev reload. React Native then drops the call and logs
+    // an error for each one, which the check avoids. A dropped event is the right
+    // outcome, since there is nobody to deliver it to, and the reconciler re-reads
+    // the real state on the next resume.
     private fun emitEvent(name: String, body: WritableNativeMap) {
         if (!reactContext.hasActiveReactInstance()) return
         try {
