@@ -35,7 +35,7 @@ const strings: Strings = {
   "footer.credit": "© {heart} waliin {author} hojjete",
 
   "settings.language.label": "Afaan",
-  "settings.language.suggestion": "Fuula kana Afaan Ingiliziitiin ilaali",
+  "settings.language.suggestion": "Fuula kana Afaan Oromootiin ilaali",
   "settings.language.dismiss": "Dhiisi",
   "settings.theme.group": "Bifa halluu",
   "settings.theme.light": "Bifa ifaa",

@@ -201,7 +201,7 @@ const strings: Strings = {
     "Ji mifteya te tên derxistin, qet nayên hilbijartin an qeydkirin.",
   "home.features.identity.qr.name": "Têkiliyên QR",
   "home.features.identity.qr.line": "Skanek miftan jî tîne, ne tenê navî.",
-  "home.features.identity.forward.name": "Forward secrecy",
+  "home.features.identity.forward.name": "Nepeniya pêşverû",
   "home.features.identity.forward.line":
     "Mifteyeke derketî nikare peyamên berê veke.",
   "home.features.identity.move.name": "Veguhastin bo telefona nû",

@@ -249,7 +249,7 @@ const strings: Strings = {
     "Amaahi isku xirkaaga si taleefan u dhow oo khadka ka maqan uu u gaaro kanaallada deegaanka.",
   "home.features.internet.tor.name": "Taageerada Tor",
   "home.features.internet.tor.line":
-    "Waxaa loo mariyaa labada nidaam, markaa xarumaha Nostr marnaba ma arkaan IP-gaaga.",
+    "Labada nidaamba xiriirku wuxuu maraa Tor, markaa xarumaha Nostr marnaba ma arkaan IP-gaaga.",
 
   "home.features.optional.title": "Ikhtiyaari",
   "home.features.optional.summary": "Dansan si caadi ah. Shid markaad rabto.",

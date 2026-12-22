@@ -106,8 +106,11 @@ export interface PluralTranslator {
   (key: PluralKey, count: number, vars?: TranslationVars): string;
 }
 
-function intlLocale(language: LanguageCode): string {
-  return Intl.PluralRules.supportedLocalesOf(language).length > 0
+function intlLocale(
+  language: LanguageCode,
+  formatter: { supportedLocalesOf(locales: string): string[] },
+): string {
+  return formatter.supportedLocalesOf(language).length > 0
     ? LANGUAGES[language].intlLocale
     : LANGUAGES[DEFAULT_LANGUAGE].intlLocale;
 }
@@ -117,7 +120,7 @@ const PLURAL_RULES = new Map<LanguageCode, Intl.PluralRules>();
 function pluralRules(language: LanguageCode): Intl.PluralRules {
   let rules = PLURAL_RULES.get(language);
   if (!rules) {
-    rules = new Intl.PluralRules(intlLocale(language));
+    rules = new Intl.PluralRules(intlLocale(language, Intl.PluralRules));
     PLURAL_RULES.set(language, rules);
   }
   return rules;
@@ -128,7 +131,7 @@ const NUMBER_FORMATS = new Map<LanguageCode, Intl.NumberFormat>();
 function formatNumber(language: LanguageCode, value: number): string {
   let format = NUMBER_FORMATS.get(language);
   if (!format) {
-    format = new Intl.NumberFormat(intlLocale(language));
+    format = new Intl.NumberFormat(intlLocale(language, Intl.NumberFormat));
     NUMBER_FORMATS.set(language, format);
   }
   return format.format(value);
@@ -147,12 +150,15 @@ function formatIsoDate(
   const key = `${language}:${month}`;
   let format = DATE_FORMATS.get(key);
   if (!format) {
-    format = new Intl.DateTimeFormat(intlLocale(language), {
-      year: "numeric",
-      month,
-      day: "numeric",
-      timeZone: "UTC",
-    });
+    format = new Intl.DateTimeFormat(
+      intlLocale(language, Intl.DateTimeFormat),
+      {
+        year: "numeric",
+        month,
+        day: "numeric",
+        timeZone: "UTC",
+      },
+    );
     DATE_FORMATS.set(key, format);
   }
   return format.format(date);
@@ -226,7 +232,7 @@ export function languageName(
 ): string {
   let names = DISPLAY_NAMES.get(inLanguage);
   if (!names) {
-    names = new Intl.DisplayNames([intlLocale(inLanguage)], {
+    names = new Intl.DisplayNames([intlLocale(inLanguage, Intl.DisplayNames)], {
       type: "language",
     });
     DISPLAY_NAMES.set(inLanguage, names);

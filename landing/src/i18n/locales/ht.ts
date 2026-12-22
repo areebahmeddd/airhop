@@ -35,7 +35,7 @@ const strings: Strings = {
   "footer.credit": "© Fèt ak {heart} pa {author}",
 
   "settings.language.label": "Lang",
-  "settings.language.suggestion": "Wè paj sa a an Angle",
+  "settings.language.suggestion": "Wè paj sa a an kreyòl ayisyen",
   "settings.language.dismiss": "Fèmen",
   "settings.theme.group": "Tèm koulè",
   "settings.theme.light": "Tèm klè",

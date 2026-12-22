@@ -731,6 +731,7 @@ const TAG_ALIASES: [string, LanguageCode][] = [
   ["tl", "fil"],
   ["kmr", "ku"],
   ["ku-arab", "ckb"],
+  ["kmr-arab", "ckb"],
 ];
 
 const BY_TAG = new Map<string, LanguageCode>([

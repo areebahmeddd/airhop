@@ -193,7 +193,7 @@ const strings: Strings = {
   "home.features.identity.names.line": "ካብ መፍትሕኩም ዝውጹ፣ ፈጺሞም ዘይምረጹ ወይ ዘይምዝገቡ።",
   "home.features.identity.qr.name": "ርክባት ብመገዲ QR",
   "home.features.identity.qr.line": "ሓደ ምንባብ ስሞም ጥራይ ዘይኮነስ መፍትሕታቶም እውን የምጽእ።",
-  "home.features.identity.forward.name": "Forward secrecy",
+  "home.features.identity.forward.name": "ድሕንነት ዝሓለፉ መልእኽትታት",
   "home.features.identity.forward.line": "ዝሰለኸ መፍትሕ ዝሓለፉ መልእኽትታት ክኸፍት ኣይክእልን።",
   "home.features.identity.move.name": "ናብ ሓድሽ ስልኪ ምስግጋር",
   "home.features.identity.move.line":

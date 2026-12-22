@@ -2,7 +2,7 @@ import type { Locale, Plurals, Strings } from "./types.ts";
 
 const strings: Strings = {
   "common.back_to_home": "ഹോമിലേക്ക് മടങ്ങുക",
-  "common.last_updated": "അവസാനം അപ്ഡേറ്റ് ചെയ്തത്: {date}",
+  "common.last_updated": "അവസാനം അപ്‌ഡേറ്റ് ചെയ്തത്: {date}",
   "common.swipe": "കാണാൻ സ്വൈപ്പ് ചെയ്യുക",
 
   "nav.aria": "പ്രധാനം",
@@ -70,19 +70,19 @@ const strings: Strings = {
   "home.about.body.identity":
     "നിങ്ങളുടെ ഐഡന്റിറ്റി ഉപകരണത്തിൽ തന്നെ സൃഷ്ടിച്ച ഒരു {ed25519} കീ ജോഡിയാണ്, അത് {ios_keychain} അല്ലെങ്കിൽ {android_keystore} എന്നതിൽ സൂക്ഷിക്കുന്നു. അക്കൗണ്ടുകളില്ല, രജിസ്ട്രേഷനില്ല, ഒരു സെർവറിലും എത്തുന്ന ഒന്നുമില്ല, അതിനാൽ ആപ്പ് ഇല്ലാതാക്കിയാൽ നിങ്ങളിലേക്ക് തിരിച്ചെത്തുന്ന ഒന്നും ബാക്കിയാവില്ല.",
   "home.about.body.crypto":
-    "ആധികാരികമായ ഹാൻഡ്ഷേക്കിനായി ഓരോ സെഷനും {noise} പ്രോട്ടോക്കോൾ ഉപയോഗിക്കുന്നു. തത്സമയ നേരിട്ടുള്ള സന്ദേശങ്ങൾ {ratchet} അൽഗോരിതം ഉപയോഗിക്കുന്നു, അതിനാൽ പിന്നീട് ചോരുന്ന ഒരു കീ കൊണ്ട് മുമ്പ് അയച്ച സന്ദേശങ്ങൾ തുറക്കാനാകില്ല. അടിയന്തര മായ്ക്കൽ ഒരു സെക്കൻഡിനുള്ളിൽ എല്ലാ കീകളും സന്ദേശങ്ങളും നശിപ്പിക്കുന്നു.",
+    "ആധികാരികമായ ഹാൻഡ്‌ഷേക്കിനായി ഓരോ സെഷനും {noise} പ്രോട്ടോക്കോൾ ഉപയോഗിക്കുന്നു. തത്സമയ നേരിട്ടുള്ള സന്ദേശങ്ങൾ {ratchet} അൽഗോരിതം ഉപയോഗിക്കുന്നു, അതിനാൽ പിന്നീട് ചോരുന്ന ഒരു കീ കൊണ്ട് മുമ്പ് അയച്ച സന്ദേശങ്ങൾ തുറക്കാനാകില്ല. അടിയന്തര മായ്ക്കൽ ഒരു സെക്കൻഡിനുള്ളിൽ എല്ലാ കീകളും സന്ദേശങ്ങളും നശിപ്പിക്കുന്നു.",
   "home.about.body.internet":
-    "നിങ്ങളും കോൺടാക്റ്റും Bluetooth പരിധിക്ക് പുറത്താകുമ്പോൾ {nostr} റിലേകൾ ഇന്റർനെറ്റ് ബ്രിഡ്ജായി പ്രവർത്തിക്കുകയും {nip17} രീതിയിലുള്ള ഗിഫ്റ്റ്-റാപ്പ് ചെയ്ത നേരിട്ടുള്ള സന്ദേശങ്ങൾ കൈമാറുകയും ചെയ്യുന്നു, അതിനാൽ നിങ്ങൾ ഇരുവരും ഓൺലൈനിലുള്ളപ്പോഴെല്ലാം മെഷ് ലോകമെമ്പാടും വ്യാപിക്കുന്നു. {tor} പിന്തുണ iOS, Android എന്നിവ രണ്ടിലും {arti} ഉപയോഗിച്ച് ലഭ്യമാണ്, Tor ബ്ലോക്ക് ചെയ്യുന്ന നെറ്റ്വർക്കുകൾക്കായി {obfs4}, {snowflake}, {webtunnel} ബ്രിഡ്ജുകളുമുണ്ട്.",
+    "നിങ്ങളും കോൺടാക്റ്റും Bluetooth പരിധിക്ക് പുറത്താകുമ്പോൾ {nostr} റിലേകൾ ഇന്റർനെറ്റ് ബ്രിഡ്ജായി പ്രവർത്തിക്കുകയും {nip17} രീതിയിലുള്ള ഗിഫ്റ്റ്-റാപ്പ് ചെയ്ത നേരിട്ടുള്ള സന്ദേശങ്ങൾ കൈമാറുകയും ചെയ്യുന്നു, അതിനാൽ നിങ്ങൾ ഇരുവരും ഓൺലൈനിലുള്ളപ്പോഴെല്ലാം മെഷ് ലോകമെമ്പാടും വ്യാപിക്കുന്നു. {tor} പിന്തുണ iOS, Android എന്നിവ രണ്ടിലും {arti} ഉപയോഗിച്ച് ലഭ്യമാണ്, Tor ബ്ലോക്ക് ചെയ്യുന്ന നെറ്റ്‌വർക്കുകൾക്കായി {obfs4}, {snowflake}, {webtunnel} ബ്രിഡ്ജുകളുമുണ്ട്.",
   "home.about.optional.title":
     "നിങ്ങൾക്ക് ഓണാക്കാവുന്ന ഐച്ഛിക ഫീച്ചറുകൾ Airhop ആപ്പിലുണ്ട്:",
-  "home.about.optional.payments.label": "ഓഫ്ലൈൻ പേയ്മെന്റുകൾ:",
+  "home.about.optional.payments.label": "ഓഫ്‌ലൈൻ പേയ്‌മെന്റുകൾ:",
   "home.about.optional.payments.body":
     "{cashu} {ecash} പ്രോട്ടോക്കോൾ ഉപയോഗിച്ച് മെഷ് വഴി പണം അയയ്ക്കുകയും സ്വീകരിക്കുകയും ചെയ്യുക.",
   "home.about.body.compatible":
     "Airhop വയർ തലത്തിൽ bitchat ആപ്പുമായി പൊരുത്തപ്പെടുന്നു. ഒരേ മെഷിലുള്ള ഒരു Airhop ഉപകരണവും ഒരു bitchat ഉപകരണവും പരസ്പരം സ്വയം കണ്ടെത്തുകയും ഒരു സജ്ജീകരണവുമില്ലാതെ സന്ദേശങ്ങൾ കൈമാറുകയും ചെയ്യും.",
 
   "home.situations.eyebrow": "ആവശ്യമുള്ളപ്പോൾ",
-  "home.situations.title": "നെറ്റ്വർക്ക് നിലയ്ക്കുന്ന ദിവസത്തിനായി.",
+  "home.situations.title": "നെറ്റ്‌വർക്ക് നിലയ്ക്കുന്ന ദിവസത്തിനായി.",
   "home.situations.sub":
     "പ്രകൃതിദുരന്തങ്ങൾ, ഇന്റർനെറ്റ് ബ്ലാക്കൗട്ടുകൾ, വൻ പ്രതിഷേധങ്ങൾ, അല്ലെങ്കിൽ പരിധിക്ക് പുറത്തുള്ള ഒരു സാധാരണ വാരാന്ത്യം.",
   "home.situations.disaster.label": "ദുരന്തം",
@@ -99,7 +99,7 @@ const strings: Strings = {
     "മൈതാനത്ത് സിഗ്നലില്ല. അപരിചിതരുടെ ഫോണുകളിലൂടെ സന്ദേശങ്ങൾ കൈമാറിപ്പോകുന്നു.",
 
   "home.showcase.eyebrow": "ആപ്പ് കാണുക",
-  "home.showcase.title": "ഒരു സാധാരണ മെസഞ്ചർ, ഓഫ്ലൈനിൽ.",
+  "home.showcase.title": "ഒരു സാധാരണ മെസഞ്ചർ, ഓഫ്‌ലൈനിൽ.",
   "home.showcase.sub":
     "ചാറ്റുകൾ, ചാനലുകൾ, ഒരു വാലറ്റ്, ഒരു ഐഡന്റിറ്റി. പുറമേ പരിചിതം, അടിയിൽ എല്ലാം ചെയ്യുന്നത് ഒരു മെഷ്.",
   "home.showcase.mesh.title": "മെഷ്",
@@ -114,7 +114,7 @@ const strings: Strings = {
     "വൈദ്യുതി മുടക്കത്തിനിടെ Airhop ആപ്പിലെ ഒരു നേരിട്ടുള്ള സന്ദേശ സംഭാഷണം, മൂന്ന് ഫോണുകളിലൂടെ കൈമാറിയത്.",
   "home.showcase.channels.title": "ചാനലുകൾ",
   "home.showcase.channels.caption":
-    "ഒരു തെരുവോളം ചെറുതോ ഒരു മേഖലയോളം വലുതോ ആയ പൊതു മുറികൾ, അവിടെയുള്ള ആർക്കും തുറന്നത്.",
+    "ഒരു തെരുവോളം ചെറുതോ ഒരു മേഖലയോളം വലുതോ ആയ പൊതു റൂമുകൾ, അവിടെയുള്ള ആർക്കും തുറന്നത്.",
   "home.showcase.channels.alt":
     "Airhop ആപ്പിലെ ചാറ്റുകൾ സ്ക്രീൻ, തെരുവ്, അയൽപക്കം, നഗരം, മേഖല എന്നിങ്ങനെ പരിധി നിശ്ചയിച്ച പൊതു ചാനലുകൾ കാണിക്കുന്നു.",
   "home.showcase.wallet.title": "വാലറ്റ്",
@@ -133,7 +133,7 @@ const strings: Strings = {
   "home.how.sub":
     "സമീപത്തുള്ള നോഡുകൾ Bluetooth വഴി സ്വയം കേടുതീർക്കുന്ന ഒരു മെഷ് രൂപപ്പെടുത്തുന്നു. ഇന്റർനെറ്റ് ഉള്ളപ്പോൾ Nostr റിലേകൾ അതിനെ വിപുലീകരിക്കുന്നു, ആരുടെയും നിയന്ത്രണത്തിലല്ലാത്ത സംവിധാനത്തിലൂടെ.",
   "home.how.cta": "ആർക്കിടെക്ചർ വായിക്കുക",
-  "home.how.paper": "വൈറ്റ്പേപ്പർ വായിക്കുക",
+  "home.how.paper": "വൈറ്റ്‌പേപ്പർ വായിക്കുക",
   "home.how.discover.title": "കണ്ടെത്തൽ",
   "home.how.discover.line":
     "Airhop അല്ലെങ്കിൽ bitchat ഉള്ള ഫോണുകൾ Bluetooth വഴി പരസ്പരം സ്വയം കണ്ടെത്തുന്നു. പെയറിംഗും സജ്ജീകരണവും വേണ്ട.",
@@ -143,8 +143,8 @@ const strings: Strings = {
   "home.how.reach.title": "കൂടുതൽ ദൂരേക്ക്",
   "home.how.reach.line":
     "ഇന്റർനെറ്റ് ഉള്ളപ്പോൾ Nostr റിലേകൾ അതേ സംഭാഷണം കൂടുതൽ ദൂരേക്ക് എത്തിക്കുന്നു, വേണമെങ്കിൽ Tor വഴി.",
-  "home.how.diagram": "BLE മെഷ് · പ്രാദേശിക പിയർ-ടു-പിയർ നെറ്റ്വർക്ക്",
-  "home.how.legend.node": "BLE മെഷ് നോഡ് (ഓഫ്ലൈൻ)",
+  "home.how.diagram": "BLE മെഷ് · പ്രാദേശിക പിയർ-ടു-പിയർ നെറ്റ്‌വർക്ക്",
+  "home.how.legend.node": "BLE മെഷ് നോഡ് (ഓഫ്‌ലൈൻ)",
   "home.how.legend.relay": "മൾട്ടി-ഹോപ്പ് കൈമാറ്റം (Noise XX എൻക്രിപ്ഷൻ)",
   "home.how.legend.bitchat": "ഒരേ മെഷിൽ bitchat ആപ്പുമായി പൊരുത്തം",
   "home.how.legend.nostr": "Nostr ബ്രിഡ്ജ് (ഇന്റർനെറ്റ്, ഓൺലൈനിലുള്ളപ്പോൾ)",
@@ -157,7 +157,7 @@ const strings: Strings = {
   "home.features.eyebrow": "ഇത് എന്ത് ചെയ്യുന്നു",
   "home.features.title": "ഒരു യഥാർത്ഥ മെസഞ്ചർ, ഡെമോ അല്ല.",
   "home.features.sub":
-    "ചാറ്റ്, ഐഡന്റിറ്റി, നെറ്റ്വർക്കിംഗ്, പണം. സിഗ്നലും അക്കൗണ്ടും ഇടനിലക്കാരും ഇല്ലാതെ പ്രവർത്തിക്കാൻ നിർമ്മിച്ചവ.",
+    "ചാറ്റ്, ഐഡന്റിറ്റി, നെറ്റ്‌വർക്കിംഗ്, പണം. സിഗ്നലും അക്കൗണ്ടും ഇടനിലക്കാരും ഇല്ലാതെ പ്രവർത്തിക്കാൻ നിർമ്മിച്ചവ.",
 
   "home.features.messaging.title": "സന്ദേശങ്ങൾ",
   "home.features.messaging.summary":
@@ -167,10 +167,10 @@ const strings: Strings = {
     "എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തത്, ഡെലിവറി, വായന രസീതുകളോടെ.",
   "home.features.messaging.groups.name": "സ്വകാര്യ ചാനലുകളും ഗ്രൂപ്പുകളും",
   "home.features.messaging.groups.line":
-    "ഒരു മുറിക്കുള്ള ക്ഷണ ലിങ്കുകൾ, അല്ലെങ്കിൽ 64 പേർ വരെയുള്ള ഒപ്പിട്ട പട്ടിക.",
+    "ഒരു റൂമിനുള്ള ക്ഷണ ലിങ്കുകൾ, അല്ലെങ്കിൽ 64 പേർ വരെയുള്ള ഒപ്പിട്ട പട്ടിക.",
   "home.features.messaging.location.name": "ലൊക്കേഷൻ ചാനലുകൾ",
   "home.features.messaging.location.line":
-    "ഒരു സ്ഥലവുമായി ബന്ധിപ്പിച്ച മുറികൾ, ഒരു തെരുവ് മുതൽ ഒരു മേഖല വരെ.",
+    "ഒരു സ്ഥലവുമായി ബന്ധിപ്പിച്ച റൂമുകൾ, ഒരു തെരുവ് മുതൽ ഒരു മേഖല വരെ.",
   "home.features.messaging.board.name": "നോട്ടീസ് ബോർഡ്",
   "home.features.messaging.board.line":
     "ഒരു പ്രദേശത്ത് 7 ദിവസം വരെ പതിക്കുന്ന നോട്ടീസുകൾ.",
@@ -210,8 +210,8 @@ const strings: Strings = {
   "home.features.identity.panic.line":
     "എല്ലാ കീകളും സന്ദേശങ്ങളും ഒരു സെക്കൻഡിനുള്ളിൽ നശിപ്പിക്കുന്നു.",
 
-  "home.features.networking.title": "നെറ്റ്വർക്കിംഗ്",
-  "home.features.networking.summary": "ഫോണുകൾ തന്നെയാണ് നെറ്റ്വർക്ക്.",
+  "home.features.networking.title": "നെറ്റ്‌വർക്കിംഗ്",
+  "home.features.networking.summary": "ഫോണുകൾ തന്നെയാണ് നെറ്റ്‌വർക്ക്.",
   "home.features.networking.mesh.name": "Bluetooth മെഷ്",
   "home.features.networking.mesh.line":
     "ഇന്റർനെറ്റും റൂട്ടറും വേണ്ട, ആളുകളുടെ കൈയിലുള്ള ഫോണുകൾ മതി.",
@@ -221,9 +221,9 @@ const strings: Strings = {
   "home.features.networking.wifi.name": "Wi-Fi വേഗപാത",
   "home.features.networking.wifi.line":
     "രണ്ട് Android ഫോണുകൾക്കോ രണ്ട് iPhone ഫോണുകൾക്കോ ഇടയിൽ വേഗമേറിയ ട്രാൻസ്ഫർ.",
-  "home.features.networking.lan.name": "ലോക്കൽ നെറ്റ്വർക്ക്",
+  "home.features.networking.lan.name": "ലോക്കൽ നെറ്റ്‌വർക്ക്",
   "home.features.networking.lan.line":
-    "പങ്കിട്ട Wi-Fi അല്ലെങ്കിൽ ഹോട്ട്സ്പോട്ട്, iPhone, Android എന്നിവ ഒരുമിച്ച്.",
+    "പങ്കിട്ട Wi-Fi അല്ലെങ്കിൽ ഹോട്ട്‌സ്പോട്ട്, iPhone, Android എന്നിവ ഒരുമിച്ച്.",
   "home.features.networking.bridge.name": "മെഷ് ബ്രിഡ്ജ്",
   "home.features.networking.bridge.line":
     "ഇന്റർനെറ്റ് വഴി നിങ്ങളുടെ പൊതു ചാറ്റിനെ പരിധിക്ക് പുറത്തുള്ള ആൾക്കൂട്ടവുമായി ബന്ധിപ്പിക്കുന്നു.",
@@ -239,12 +239,12 @@ const strings: Strings = {
   "home.features.internet.relays.name": "ജിയോ-റിലേ കണ്ടെത്തൽ",
   "home.features.internet.relays.line":
     "300+ സ്വതന്ത്ര പൊതു റിലേകൾ, അവയിലൊന്നും ഞങ്ങളുടേതല്ല.",
-  "home.features.internet.gateway.name": "ഇന്റർനെറ്റ് ഗേറ്റ്വേ",
+  "home.features.internet.gateway.name": "ഇന്റർനെറ്റ് ഗേറ്റ്‌വേ",
   "home.features.internet.gateway.line":
-    "സമീപത്തുള്ള ഓഫ്ലൈൻ ഫോണിന് ലൊക്കേഷൻ ചാനലുകളിൽ എത്താൻ നിങ്ങളുടെ കണക്ഷൻ പങ്കിടുക.",
+    "സമീപത്തുള്ള ഓഫ്‌ലൈൻ ഫോണിന് ലൊക്കേഷൻ ചാനലുകളിൽ എത്താൻ നിങ്ങളുടെ കണക്ഷൻ പങ്കിടുക.",
   "home.features.internet.tor.name": "Tor സംയോജനം",
   "home.features.internet.tor.line":
-    "രണ്ട് പ്ലാറ്റ്ഫോമിലും Tor വഴി, അതിനാൽ റിലേകൾ ഒരിക്കലും നിങ്ങളുടെ IP കാണുന്നില്ല.",
+    "രണ്ട് പ്ലാറ്റ്‌ഫോമിലും Tor വഴി, അതിനാൽ റിലേകൾ ഒരിക്കലും നിങ്ങളുടെ IP കാണുന്നില്ല.",
 
   "home.features.optional.title": "ഐച്ഛികം",
   "home.features.optional.summary": "ഡിഫോൾട്ടായി ഓഫ്. വേണമെങ്കിൽ ഓൺ.",
@@ -253,7 +253,7 @@ const strings: Strings = {
     "അടുത്തുള്ള ആൾക്ക് പണമടയ്ക്കുക, രണ്ട് ഫോണും ഓൺലൈനല്ലെങ്കിലും.",
   "home.features.optional.lightning.name": "Lightning",
   "home.features.optional.lightning.line":
-    "Lightning നെറ്റ്വർക്ക് വഴി bitcoin രൂപത്തിൽ പണം ചേർക്കുക അല്ലെങ്കിൽ പിൻവലിക്കുക.",
+    "Lightning നെറ്റ്‌വർക്ക് വഴി bitcoin രൂപത്തിൽ പണം ചേർക്കുക അല്ലെങ്കിൽ പിൻവലിക്കുക.",
   "home.features.optional.nutzaps.name": "Nutzaps",
   "home.features.optional.nutzaps.line":
     "ഒരു Nostr കോൺടാക്റ്റിന് പണമടയ്ക്കുക, അവരുടെ കീയിലേക്ക് ലോക്ക് ചെയ്തതിനാൽ അവർക്ക് മാത്രം ചെലവഴിക്കാം.",
@@ -262,14 +262,14 @@ const strings: Strings = {
     "12 വാക്കുകൾ പുതിയ ഫോണിൽ നിങ്ങളുടെ ബാലൻസ് വീണ്ടെടുക്കുന്നു.",
 
   "home.compare.eyebrow": "താരതമ്യം",
-  "home.compare.title": "ഓഫ്ലൈൻ, ഹാർഡ്വെയർ വേണ്ട, തുറന്നത്.",
+  "home.compare.title": "ഓഫ്‌ലൈൻ, ഹാർഡ്‌വെയർ വേണ്ട, തുറന്നത്.",
   "home.compare.sub":
-    "ഇവിടെയുള്ള ഓരോ ആപ്പും എന്തിലെങ്കിലും മികച്ചതാണ്. നെറ്റ്വർക്ക് നിലയ്ക്കുമ്പോൾ പ്രവർത്തിക്കുന്നത് അവയിൽ ചിലത് മാത്രം.",
+    "ഇവിടെയുള്ള ഓരോ ആപ്പും എന്തിലെങ്കിലും മികച്ചതാണ്. നെറ്റ്‌വർക്ക് നിലയ്ക്കുമ്പോൾ പ്രവർത്തിക്കുന്നത് അവയിൽ ചിലത് മാത്രം.",
   "home.compare.col.project": "പ്രോജക്റ്റ്",
   "home.compare.col.transport": "മാധ്യമം",
   "home.compare.col.encryption": "എൻക്രിപ്ഷൻ",
-  "home.compare.col.offline": "ഓഫ്ലൈനിൽ പ്രവർത്തിക്കും",
-  "home.compare.col.hardware_free": "ഹാർഡ്വെയർ വേണ്ട",
+  "home.compare.col.offline": "ഓഫ്‌ലൈനിൽ പ്രവർത്തിക്കും",
+  "home.compare.col.hardware_free": "ഹാർഡ്‌വെയർ വേണ്ട",
   "home.compare.col.open_source": "ഓപ്പൺ സോഴ്സ്",
   "home.compare.mark.yes": "അതെ",
   "home.compare.mark.no": "ഇല്ല",
@@ -300,7 +300,7 @@ const strings: Strings = {
   "home.explore.architecture.title": "ആർക്കിടെക്ചർ",
   "home.explore.architecture.desc":
     "അയയ്ക്കുക അമർത്തുന്നത് മുതൽ റേഡിയോയിലെ ബൈറ്റുകൾ വരെ, പൂർണ്ണ സാങ്കേതിക വിശദീകരണം.",
-  "home.explore.roadmap.title": "റോഡ്മാപ്പ്",
+  "home.explore.roadmap.title": "റോഡ്‌മാപ്പ്",
   "home.explore.roadmap.desc":
     "v0.5.0 മുതൽ v2.0.0 വരെയുള്ള പതിപ്പ് ലക്ഷ്യങ്ങൾ, ആസൂത്രണം ചെയ്ത ഓഡിറ്റ് ഉൾപ്പെടെ.",
   "home.explore.vision.title": "കാഴ്ചപ്പാട്",
@@ -343,13 +343,13 @@ const strings: Strings = {
 
   "seo.breadcrumb.home": "ഹോം",
 
-  "seo.home.title": "Airhop — സ്വകാര്യ, ഓഫ്ലൈൻ-ഫസ്റ്റ് മെസഞ്ചർ",
+  "seo.home.title": "Airhop — സ്വകാര്യ, ഓഫ്‌ലൈൻ-ഫസ്റ്റ് മെസഞ്ചർ",
   "seo.home.description":
     "iOS, Android എന്നിവയ്ക്കായി സ്വകാര്യ പിയർ-ടു-പിയർ സന്ദേശമയയ്ക്കൽ. ഇന്റർനെറ്റും സെർവറുകളും അക്കൗണ്ടുകളും വേണ്ട. എവിടെയും Bluetooth മെഷ് വഴി ആശയവിനിമയം നടത്തുക.",
 
   "seo.architecture.title": "ആർക്കിടെക്ചർ — Airhop",
   "seo.architecture.description":
-    "Airhop മുകളിൽ നിന്ന് താഴെ വരെ എങ്ങനെ പ്രവർത്തിക്കുന്നു: ഐഡന്റിറ്റി, മാധ്യമ തിരഞ്ഞെടുപ്പ്, Bluetooth മെഷ്, എൻക്രിപ്ഷൻ, ഇന്റർനെറ്റ് തലം, Tor, ഓഫ്ലൈൻ ecash, bitchat അനുയോജ്യമായ വയർ ഫോർമാറ്റ്.",
+    "Airhop മുകളിൽ നിന്ന് താഴെ വരെ എങ്ങനെ പ്രവർത്തിക്കുന്നു: ഐഡന്റിറ്റി, മാധ്യമ തിരഞ്ഞെടുപ്പ്, Bluetooth മെഷ്, എൻക്രിപ്ഷൻ, ഇന്റർനെറ്റ് തലം, Tor, ഓഫ്‌ലൈൻ ecash, bitchat അനുയോജ്യമായ വയർ ഫോർമാറ്റ്.",
   "seo.architecture.breadcrumb": "ആർക്കിടെക്ചർ",
   "seo.architecture.headline": "Airhop ആർക്കിടെക്ചർ",
   "seo.architecture.summary":
@@ -357,12 +357,12 @@ const strings: Strings = {
 
   "seo.faq.title": "പതിവായി ചോദിക്കുന്ന ചോദ്യങ്ങൾ — Airhop",
   "seo.faq.description":
-    "Airhop ആപ്പിലെ Bluetooth മെഷ് സന്ദേശമയയ്ക്കൽ, എൻക്രിപ്ഷൻ, ഓഫ്ലൈൻ പേയ്മെന്റുകൾ, Nostr ഇന്റർനെറ്റ് തലം, bitchat അനുയോജ്യത എന്നിവയെക്കുറിച്ചുള്ള ഉത്തരങ്ങൾ.",
+    "Airhop ആപ്പിലെ Bluetooth മെഷ് സന്ദേശമയയ്ക്കൽ, എൻക്രിപ്ഷൻ, ഓഫ്‌ലൈൻ പേയ്‌മെന്റുകൾ, Nostr ഇന്റർനെറ്റ് തലം, bitchat അനുയോജ്യത എന്നിവയെക്കുറിച്ചുള്ള ഉത്തരങ്ങൾ.",
   "seo.faq.breadcrumb": "പതിവ് ചോദ്യങ്ങൾ",
 
   "seo.brand.title": "ബ്രാൻഡ് കിറ്റ് — Airhop",
   "seo.brand.description":
-    "Airhop ബ്രാൻഡ് കിറ്റ്: പിക്സൽ പക്ഷി ചിഹ്നം, വേഡ്മാർക്ക്, നിറം, ടൈപ്പ് ടോക്കണുകൾ, പ്രസ് ഫയലുകൾ, ആമുഖ വിവരണം.",
+    "Airhop ബ്രാൻഡ് കിറ്റ്: പിക്സൽ പക്ഷി ചിഹ്നം, വേഡ്‌മാർക്ക്, നിറം, ടൈപ്പ് ടോക്കണുകൾ, പ്രസ് ഫയലുകൾ, ആമുഖ വിവരണം.",
   "seo.brand.breadcrumb": "ബ്രാൻഡ് കിറ്റ്",
 
   "seo.privacy.title": "സ്വകാര്യതാ നയം — Airhop",
@@ -372,7 +372,7 @@ const strings: Strings = {
 
   "seo.terms.title": "സേവന നിബന്ധനകൾ — Airhop",
   "seo.terms.description":
-    "Airhop ആപ്പിന്റെയും വെബ്സൈറ്റിന്റെയും ഉപയോഗം നിയന്ത്രിക്കുന്ന നിബന്ധനകൾ.",
+    "Airhop ആപ്പിന്റെയും വെബ്‌സൈറ്റിന്റെയും ഉപയോഗം നിയന്ത്രിക്കുന്ന നിബന്ധനകൾ.",
   "seo.terms.breadcrumb": "സേവന നിബന്ധനകൾ",
 
   "seo.notfound.title": "പേജ് കണ്ടെത്തിയില്ല — Airhop",
