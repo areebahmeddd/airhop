@@ -350,6 +350,7 @@ describe("location notes", () => {
     onEvent: (event: Event) => void;
     kinds: number[];
     since?: number;
+    authors?: string[];
   }
 
   function newService(
@@ -358,13 +359,14 @@ describe("location notes", () => {
   ): GeohashChannelService {
     const client = {
       subscribe: (
-        filters: { kinds: number[]; since?: number }[],
+        filters: { kinds: number[]; since?: number; authors?: string[] }[],
         onEvent: (event: Event) => void,
       ) => {
         subs.push({
           onEvent,
           kinds: filters[0].kinds,
           since: filters[0].since,
+          authors: filters[0].authors,
         });
         return { close: () => undefined };
       },
@@ -512,6 +514,59 @@ describe("location notes", () => {
       tags: [["e", old.id]],
     });
     expect(shown(geohash)).toEqual([]);
+    service.stop();
+  });
+
+  it("asks for deletions by the authors of the newest notes in a crowded cell", async () => {
+    const subs: Subscription[] = [];
+    const service = newService(subs);
+    const { geohash, deliver } = await openCell(subs, service);
+    const nowS = Math.floor(Date.now() / 1000);
+    const author = (i: number) => (i + 1).toString(16).padStart(64, "0");
+
+    jest.useFakeTimers();
+    // Newest first, the order a relay backfills in.
+    for (let i = 0; i < 200; i++) {
+      deliver({
+        ...note(geohash, `note ${i}`, []),
+        pubkey: author(i),
+        created_at: nowS - i * 3600,
+      });
+    }
+    jest.runOnlyPendingTimers();
+    jest.useRealTimers();
+    expect(subs.filter((s) => s.kinds.includes(5))).toHaveLength(1);
+    expect(subs.find((s) => s.kinds.includes(5))?.authors).toEqual(
+      Array.from({ length: 128 }, (_, i) => author(i)),
+    );
+    service.stop();
+  });
+
+  // The store is not persisted, so a restart leaves only what relays send back.
+  it("brings back our own permanent note after a restart, but not a bridged copy", async () => {
+    const subs: Subscription[] = [];
+    const published: Event[] = [];
+    const service = newService(subs, published);
+    const { geohash, deliver } = await openCell(subs, service);
+    await service.publishBoardNote(geohash, "for good", "alice", null, false);
+    await service.publishBoardNote(
+      geohash,
+      "for a day",
+      "alice",
+      Date.now() + 86_400_000,
+      false,
+    );
+    expect(shown(geohash)).toEqual(["for good"]);
+
+    const notes = published.filter((e) => e.kind === 1);
+    expect(notes).toHaveLength(2);
+    notes.forEach(deliver);
+    expect(shown(geohash)).toEqual(["for good"]);
+
+    useLocationNotesStore.getState().clearAll();
+    notes.forEach(deliver);
+    expect(shown(geohash)).toEqual(["for good"]);
+    expect(useActivityStore.getState().entries).toEqual([]);
     service.stop();
   });
 

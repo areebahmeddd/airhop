@@ -196,8 +196,7 @@ const MAX_NOTE_EXPIRY_MS = 10 * 365 * 86_400_000;
 const TAG_TOPIC = "t";
 
 // Deletions are asked for by author, and this caps how many authors one filter
-// may name. Ordered by when we last heard from them, so the cap drops the
-// one silent longest.
+// may name. The authors of the newest notes come first.
 const MAX_DELETION_AUTHORS = 128;
 
 // Debounce on rebuilding a cell's deletion subscription. A backfill hands us a
@@ -253,9 +252,8 @@ export class GeohashChannelService {
   // notes, scoped to the authors we have actually heard from. See
   // resubscribeDeletions for why this is not one standing filter.
   private readonly deletionSubscriptions = new Map<string, () => void>();
-  // channel -> authors of the notes we hold there, in the order we last saw
-  // them, which is what MAX_DELETION_AUTHORS trims against.
-  private readonly noteAuthors = new Map<string, Set<string>>();
+  // channel -> the authors that subscription names.
+  private readonly deletionAuthors = new Map<string, Set<string>>();
   // channel -> pending debounce for the above.
   private readonly deletionResubscribes = new Map<
     string,
@@ -402,9 +400,7 @@ export class GeohashChannelService {
     for (const channel of [...this.subscriptions.keys()]) {
       const geohash = this.channelGeohash.get(channel);
       if (geohash === undefined) continue;
-      // Note authors go with the subscription and repopulate as it replays.
-      // Restoring them would be worse: rememberNoteAuthor re-arms the deletion
-      // filter only for an author it has not seen.
+      // The deletion subscription goes too, and returns as the notes replay.
       this.unsubscribeChannel(channel);
       this.channelGeohash.set(channel, geohash);
       this.subscribeChannel(channel, geohash);
@@ -773,7 +769,7 @@ export class GeohashChannelService {
     if (channel === undefined) return;
     const self = this.identityFor(geohash).pubKeyHex;
     if (this.handleLocationNote(event, geohash, self)) {
-      this.rememberNoteAuthor(channel, geohash, event.pubkey);
+      this.watchNoteAuthor(channel, geohash, event.pubkey);
     }
   }
 
@@ -1295,7 +1291,7 @@ export class GeohashChannelService {
         // dropped by handleLocationNote, and a deletion for either could never
         // apply to anything on screen.
         if (this.handleLocationNote(event, geohash, identity.pubKeyHex)) {
-          this.rememberNoteAuthor(channel, geohash, event.pubkey);
+          this.watchNoteAuthor(channel, geohash, event.pubkey);
         }
       },
       undefined,
@@ -1305,34 +1301,15 @@ export class GeohashChannelService {
     this.noteSubscriptions.set(channel, () => notesClose.close());
   }
 
-  // Note the author of a note we now hold, and rebuild this cell's deletion
-  // subscription if that is somebody new.
-  private rememberNoteAuthor(
+  // Rebuild this cell's deletion subscription if it does not cover the author
+  // of a note we now hold.
+  private watchNoteAuthor(
     channel: string,
     geohash: string,
     pubkey: string,
   ): void {
-    let authors = this.noteAuthors.get(channel);
-    if (authors === undefined) {
-      authors = new Set();
-      this.noteAuthors.set(channel, authors);
-    }
-    const known = authors.has(pubkey);
-    // Re-inserted even when known, so the set stays ordered by last-seen and
-    // the trim below drops the stalest rather than an arbitrary 128. Only a
-    // genuinely new author is worth a resubscribe.
-    authors.delete(pubkey);
-    authors.add(pubkey);
-    // Bounded to what a filter can carry, so a busy cell cannot grow this
-    // without limit for the life of the subscription.
-    while (authors.size > MAX_DELETION_AUTHORS) {
-      const oldest = authors.values().next();
-      if (oldest.done === true) break;
-      authors.delete(oldest.value);
-    }
-    if (known) return;
-    const pending = this.deletionResubscribes.get(channel);
-    if (pending !== undefined) return;
+    if (this.deletionAuthors.get(channel)?.has(pubkey) === true) return;
+    if (this.deletionResubscribes.has(channel)) return;
     this.deletionResubscribes.set(
       channel,
       setTimeout(() => {
@@ -1361,7 +1338,13 @@ export class GeohashChannelService {
       close();
       this.deletionSubscriptions.delete(channel);
     }
-    const authors = [...(this.noteAuthors.get(channel) ?? [])];
+    // The store keeps a cell's notes newest first.
+    const notes = useLocationNotesStore.getState().notesForGeohash(geohash);
+    const authors = [...new Set(notes.map((n) => n.pubkey))].slice(
+      0,
+      MAX_DELETION_AUTHORS,
+    );
+    this.deletionAuthors.set(channel, new Set(authors));
     if (authors.length === 0) return;
     const deletionsClose = this.client.subscribe(
       [
@@ -1397,18 +1380,22 @@ export class GeohashChannelService {
 
   // Parse a kind-1 location note into the notices store. Our own bridged copy
   // is skipped: the signed board post already renders it, carrying urgency and
-  // supporting merged deletion. A received note is never urgent (see
-  // TAG_TOPIC); a bridged urgent post keeps its badge through the board copy,
-  // which wins the merge in the notices sheet.
+  // supporting merged deletion. Our own permanent note has no board post, so
+  // after a restart this is what brings it back. A received note is never
+  // urgent (see TAG_TOPIC); a bridged urgent post keeps its badge through the
+  // board copy, which wins the merge in the notices sheet.
   //
   // Returns whether the note was kept, which is what decides whether its author
-  // is worth watching for deletions. See rememberNoteAuthor.
+  // is worth watching for deletions. See watchNoteAuthor.
   private handleLocationNote(
     event: NostrEvent,
     geohash: string,
     selfPubkey: string,
   ): boolean {
-    if (event.pubkey === selfPubkey) return false;
+    const expirationSec = event.tags.find(([t]) => t === TAG_EXPIRATION)?.[1];
+    const isOwn = event.pubkey === selfPubkey;
+    // Only a bridged copy carries an expiry (publishBoardNote).
+    if (isOwn && expirationSec !== undefined) return false;
     // Same rule as the channel: a block silences them on the board too.
     if (isBlockedPubkey(event.pubkey)) return false;
     const matched = event.tags.find(
@@ -1416,7 +1403,6 @@ export class GeohashChannelService {
     );
     if (matched === undefined) return false;
     if (isPlaceFeedOnly(event)) return false;
-    const expirationSec = event.tags.find(([t]) => t === TAG_EXPIRATION)?.[1];
     const expiresAtMs =
       expirationSec !== undefined
         ? parseNip40ExpirationMs(expirationSec)
@@ -1444,9 +1430,9 @@ export class GeohashChannelService {
           ? expiresAtMs
           : undefined,
     });
-    // Log a live note on the bell + the room's board badge. Own notes are
-    // already filtered above; the recency gate skips replayed history.
-    if (Date.now() - createdAtMs <= ROOM_REPLAY_WINDOW_MS) {
+    // Log someone else's live note on the bell + the room's board badge. The
+    // recency gate skips replayed history.
+    if (!isOwn && Date.now() - createdAtMs <= ROOM_REPLAY_WINDOW_MS) {
       const channel =
         this.namedChannelForGeohash(geohash) ?? geohashChannel(geohash);
       // Same shape as the mesh board's bell entry in mesh-service. An absent
@@ -1498,7 +1484,7 @@ export class GeohashChannelService {
     // Dropped with the subscription: the authors belong to the cell that was
     // just left, and carrying them into the next one would ask its relays for
     // deletions by people who never posted there.
-    this.noteAuthors.delete(channel);
+    this.deletionAuthors.delete(channel);
     this.channelGeohash.delete(channel);
   }
 
