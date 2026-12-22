@@ -1,7 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-  <string name="mesh_channel_name">మెష్ నెట్వర్క్</string>
-  <string name="mesh_channel_description">Airhop మెష్ను బ్యాక్గ్రౌండ్లో యాక్టివ్గా ఉంచుతుంది</string>
-  <string name="mesh_notification_title">Airhop మెష్ యాక్టివ్గా ఉంది</string>
+  <string name="mesh_channel_name">మెష్ నెట్‌వర్క్</string>
+  <string name="mesh_channel_description">Airhop మెష్‌ను బ్యాక్‌గ్రౌండ్‌లో యాక్టివ్‌గా ఉంచుతుంది</string>
+  <string name="mesh_notification_title">Airhop మెష్ యాక్టివ్‌గా ఉంది</string>
   <string name="mesh_notification_text">సమీప సందేశాలను కనుగొని చేరవేస్తోంది</string>
   <string name="mesh_notification_stop">మెష్ ఆపు</string>
   <string name="mesh_bluetooth_off">బ్లూటూత్ ఆఫ్ · స్కాన్ చేయడం లేదు</string>

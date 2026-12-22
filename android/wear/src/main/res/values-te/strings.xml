@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="watch_unread">చదవనివి</string>
-  <string name="watch_open_phone">మీ ఫోన్లో Airhop తెరవండి</string>
+  <string name="watch_open_phone">మీ ఫోన్‌లో Airhop తెరవండి</string>
   <string name="watch_phone_away">ఫోన్ కనెక్ట్ కాలేదు</string>
   <string name="watch_panic">అత్యవసర తుడిచివేత</string>
-  <string name="watch_confirm_title">మీ ఫోన్ను తుడిచివేయాలా?</string>
-  <string name="watch_confirm_body">మీ ఫోన్లోని అన్ని కీలు, సందేశాలు, ecash ను నాశనం చేస్తుంది. దీన్ని రద్దు చేయడం సాధ్యం కాదు.</string>
+  <string name="watch_confirm_title">మీ ఫోన్‌ను తుడిచివేయాలా?</string>
+  <string name="watch_confirm_body">మీ ఫోన్‌లోని అన్ని కీలు, సందేశాలు, ecash ను నాశనం చేస్తుంది. దీన్ని రద్దు చేయడం సాధ్యం కాదు.</string>
   <string name="watch_wipe_now">ఇప్పుడే తుడిచివేయి</string>
   <string name="watch_cancel">రద్దు చేయి</string>
   <string name="watch_wiping">తుడిచివేస్తోంది</string>
   <string name="watch_wiped">ఫోన్ తుడిచివేయబడింది</string>
-  <string name="watch_keys_kept">కీలను నాశనం చేయలేకపోయింది. మీ ఫోన్ అన్లాక్ చేసి, Airhop తెరవండి.</string>
+  <string name="watch_keys_kept">కీలను నాశనం చేయలేకపోయింది. మీ ఫోన్ అన్‌లాక్ చేసి, Airhop తెరవండి.</string>
   <string name="watch_unconfirmed">నిర్ధారించలేకపోయింది. మీ ఫోన్ చూడండి.</string>
   <string name="watch_done">పూర్తయింది</string>
-  <string name="watch_widget_description">మీ ఫోన్లో చదవని సందేశాలు</string>
+  <string name="watch_widget_description">మీ ఫోన్‌లో చదవని సందేశాలు</string>
   <string name="watch_unread_count">చదవనివి: %1$s</string>
 </resources>

@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-  <string name="mesh_channel_name">ಮೆಶ್ ನೆಟ್ವರ್ಕ್</string>
+  <string name="mesh_channel_name">ಮೆಶ್ ನೆಟ್‌ವರ್ಕ್</string>
   <string name="mesh_channel_description">Airhop ಮೆಶ್ ಅನ್ನು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಸಕ್ರಿಯವಾಗಿಡುತ್ತದೆ</string>
   <string name="mesh_notification_title">Airhop ಮೆಶ್ ಸಕ್ರಿಯವಾಗಿದೆ</string>
   <string name="mesh_notification_text">ಸಮೀಪದ ಸಂದೇಶಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ ಮತ್ತು ರವಾನಿಸಲಾಗುತ್ತಿದೆ</string>

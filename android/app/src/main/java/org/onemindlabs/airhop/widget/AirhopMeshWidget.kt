@@ -192,9 +192,9 @@ private class ResourceCopy(private val context: Context) : MeshWidgetCopy {
     override fun asOf(atMs: Long): String = resources.getString(R.string.widget_as_of, time(atMs))
 
     // ICU rather than java.text, for two reasons. The numbers keyword keeps
-    // the digits Latin, as the app writes them, where Arabic, Persian, Bengali,
-    // Burmese and Nepali default to their own. And a locale's best pattern can
-    // use a field java.text predates, such as zh-Hant's day period in "Bh:mm".
+    // the digits Latin, as the app writes them, where some locales default to
+    // their own. And a locale's best pattern can use a field java.text predates,
+    // such as zh-Hant's day period in "Bh:mm".
     private fun time(atMs: Long): String {
         val skeleton = if (android.text.format.DateFormat.is24HourFormat(context)) "Hm" else "hm"
         val locale =

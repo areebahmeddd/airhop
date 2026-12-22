@@ -6,7 +6,7 @@
   <string name="watch_panic">ઇમરજન્સી વાઇપ</string>
   <string name="watch_confirm_title">ફોન ભૂંસી નાખીએ?</string>
   <string name="watch_confirm_body">ફોન પરની બધી કી, સંદેશા અને ecash નષ્ટ કરે છે. આ પૂર્વવત્ કરી શકાતું નથી.</string>
-  <string name="watch_wipe_now">હમણાં ભૂંસો</string>
+  <string name="watch_wipe_now">હમણાં ભૂંસી નાખો</string>
   <string name="watch_cancel">રદ કરો</string>
   <string name="watch_wiping">ભૂંસાય છે</string>
   <string name="watch_wiped">ફોન ભૂંસાયો</string>

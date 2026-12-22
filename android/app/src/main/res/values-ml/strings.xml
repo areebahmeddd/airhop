@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-  <string name="mesh_channel_name">മെഷ് നെറ്റ്വർക്ക്</string>
+  <string name="mesh_channel_name">മെഷ് നെറ്റ്‌വർക്ക്</string>
   <string name="mesh_channel_description">Airhop മെഷ് പശ്ചാത്തലത്തിൽ സജീവമായി നിലനിർത്തുന്നു</string>
   <string name="mesh_notification_title">Airhop മെഷ് സജീവം</string>
   <string name="mesh_notification_text">സമീപത്തെ സന്ദേശങ്ങൾ കണ്ടെത്തുകയും കൈമാറുകയും ചെയ്യുന്നു</string>
