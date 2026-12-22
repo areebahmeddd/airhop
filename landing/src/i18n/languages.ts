@@ -2,6 +2,7 @@ export type LanguageCode =
   | "en"
   | "am"
   | "ar"
+  | "as"
   | "bn"
   | "my"
   | "zh-Hans"
@@ -11,73 +12,72 @@ export type LanguageCode =
   | "fr"
   | "ka"
   | "de"
+  | "el"
+  | "gu"
+  | "ht"
+  | "ha"
   | "hi"
   | "id"
   | "it"
   | "ja"
+  | "kn"
+  | "km"
   | "ko"
+  | "ku"
+  | "ckb"
+  | "lo"
   | "mg"
   | "ms"
+  | "ml"
+  | "mr"
   | "ne"
+  | "or"
+  | "om"
+  | "ps"
   | "fa"
   | "pl"
   | "pt-BR"
   | "pt-PT"
   | "pa"
   | "ru"
+  | "si"
+  | "so"
   | "es"
   | "sw"
   | "sv"
   | "ta"
+  | "te"
   | "th"
+  | "ti"
   | "tr"
   | "uk"
   | "ur"
-  | "ht"
-  | "ha"
-  | "km"
-  | "ku"
-  | "ckb"
-  | "om"
-  | "ps"
-  | "si"
-  | "so"
-  | "ti"
-  | "vi"
-  | "as"
-  | "el"
-  | "gu"
-  | "kn"
-  | "lo"
-  | "ml"
-  | "mr"
-  | "or"
-  | "te";
+  | "vi";
 
 type ScriptClass =
-  | "latin"
-  | "cyrillic"
   | "arabic"
-  | "devanagari"
-  | "han"
-  | "japanese"
-  | "hangul"
-  | "thai"
-  | "myanmar"
-  | "ethiopic"
-  | "tamil"
   | "bengali"
-  | "gurmukhi"
+  | "cyrillic"
+  | "devanagari"
+  | "ethiopic"
   | "georgian"
-  | "sinhala"
-  | "khmer"
-  | "lao"
   | "greek"
   | "gujarati"
-  | "odia"
-  | "telugu"
+  | "gurmukhi"
+  | "han"
+  | "hangul"
+  | "japanese"
   | "kannada"
-  | "malayalam";
+  | "khmer"
+  | "lao"
+  | "latin"
+  | "malayalam"
+  | "myanmar"
+  | "odia"
+  | "sinhala"
+  | "tamil"
+  | "telugu"
+  | "thai";
 
 export interface LanguageSpec {
   code: LanguageCode;
@@ -103,6 +103,16 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     intlLocale: "en",
     segment: "",
   },
+  am: {
+    code: "am",
+    shortCode: "AM",
+    endonym: "አማርኛ",
+    direction: "ltr",
+    script: "ethiopic",
+    ogLocale: "am_ET",
+    intlLocale: "am",
+    segment: "am",
+  },
   ar: {
     code: "ar",
     shortCode: "AR",
@@ -112,6 +122,36 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     ogLocale: "ar_AR",
     intlLocale: "ar-u-nu-latn",
     segment: "ar",
+  },
+  as: {
+    code: "as",
+    shortCode: "AS",
+    endonym: "অসমীয়া",
+    direction: "ltr",
+    script: "bengali",
+    ogLocale: "as_IN",
+    intlLocale: "as-u-nu-latn",
+    segment: "as",
+  },
+  bn: {
+    code: "bn",
+    shortCode: "BN",
+    endonym: "বাংলা",
+    direction: "ltr",
+    script: "bengali",
+    ogLocale: "bn_BD",
+    intlLocale: "bn-u-nu-latn",
+    segment: "bn",
+  },
+  my: {
+    code: "my",
+    shortCode: "MY",
+    endonym: "မြန်မာ",
+    direction: "ltr",
+    script: "myanmar",
+    ogLocale: "my_MM",
+    intlLocale: "my-u-nu-latn",
+    segment: "my",
   },
   "zh-Hans": {
     code: "zh-Hans",
@@ -123,6 +163,36 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     intlLocale: "zh-Hans",
     segment: "zh-hans",
   },
+  "zh-Hant": {
+    code: "zh-Hant",
+    shortCode: "ZHT",
+    endonym: "繁體中文",
+    direction: "ltr",
+    script: "han",
+    ogLocale: "zh_TW",
+    intlLocale: "zh-Hant",
+    segment: "zh-hant",
+  },
+  nl: {
+    code: "nl",
+    shortCode: "NL",
+    endonym: "nederlands",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "nl_NL",
+    intlLocale: "nl",
+    segment: "nl",
+  },
+  fil: {
+    code: "fil",
+    shortCode: "FIL",
+    endonym: "filipino",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "fil_PH",
+    intlLocale: "fil",
+    segment: "fil",
+  },
   fr: {
     code: "fr",
     shortCode: "FR",
@@ -133,6 +203,16 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     intlLocale: "fr",
     segment: "fr",
   },
+  ka: {
+    code: "ka",
+    shortCode: "KA",
+    endonym: "ქართული",
+    direction: "ltr",
+    script: "georgian",
+    ogLocale: "ka_GE",
+    intlLocale: "ka",
+    segment: "ka",
+  },
   de: {
     code: "de",
     shortCode: "DE",
@@ -142,6 +222,46 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     ogLocale: "de_DE",
     intlLocale: "de",
     segment: "de",
+  },
+  el: {
+    code: "el",
+    shortCode: "EL",
+    endonym: "ελληνικά",
+    direction: "ltr",
+    script: "greek",
+    ogLocale: "el_GR",
+    intlLocale: "el",
+    segment: "el",
+  },
+  gu: {
+    code: "gu",
+    shortCode: "GU",
+    endonym: "ગુજરાતી",
+    direction: "ltr",
+    script: "gujarati",
+    ogLocale: "gu_IN",
+    intlLocale: "gu",
+    segment: "gu",
+  },
+  ht: {
+    code: "ht",
+    shortCode: "HT",
+    endonym: "kreyòl ayisyen",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "ht_HT",
+    intlLocale: "ht",
+    segment: "ht",
+  },
+  ha: {
+    code: "ha",
+    shortCode: "HA",
+    endonym: "hausa",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "ha_NG",
+    intlLocale: "ha",
+    segment: "ha",
   },
   hi: {
     code: "hi",
@@ -163,6 +283,166 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     intlLocale: "id",
     segment: "id",
   },
+  it: {
+    code: "it",
+    shortCode: "IT",
+    endonym: "italiano",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "it_IT",
+    intlLocale: "it",
+    segment: "it",
+  },
+  ja: {
+    code: "ja",
+    shortCode: "JA",
+    endonym: "日本語",
+    direction: "ltr",
+    script: "japanese",
+    ogLocale: "ja_JP",
+    intlLocale: "ja",
+    segment: "ja",
+  },
+  kn: {
+    code: "kn",
+    shortCode: "KN",
+    endonym: "ಕನ್ನಡ",
+    direction: "ltr",
+    script: "kannada",
+    ogLocale: "kn_IN",
+    intlLocale: "kn",
+    segment: "kn",
+  },
+  km: {
+    code: "km",
+    shortCode: "KM",
+    endonym: "ខ្មែរ",
+    direction: "ltr",
+    script: "khmer",
+    ogLocale: "km_KH",
+    intlLocale: "km",
+    segment: "km",
+  },
+  ko: {
+    code: "ko",
+    shortCode: "KO",
+    endonym: "한국어",
+    direction: "ltr",
+    script: "hangul",
+    ogLocale: "ko_KR",
+    intlLocale: "ko",
+    segment: "ko",
+  },
+  ku: {
+    code: "ku",
+    shortCode: "KMR",
+    endonym: "kurdî (kurmancî)",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "ku_TR",
+    intlLocale: "ku",
+    segment: "ku",
+  },
+  ckb: {
+    code: "ckb",
+    shortCode: "CKB",
+    endonym: "کوردی (سۆرانی)",
+    direction: "rtl",
+    script: "arabic",
+    ogLocale: "ckb_IQ",
+    intlLocale: "ckb-u-nu-latn",
+    segment: "ckb",
+  },
+  lo: {
+    code: "lo",
+    shortCode: "LO",
+    endonym: "ລາວ",
+    direction: "ltr",
+    script: "lao",
+    ogLocale: "lo_LA",
+    intlLocale: "lo",
+    segment: "lo",
+  },
+  mg: {
+    code: "mg",
+    shortCode: "MG",
+    endonym: "malagasy",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "mg_MG",
+    intlLocale: "mg",
+    segment: "mg",
+  },
+  ms: {
+    code: "ms",
+    shortCode: "MS",
+    endonym: "bahasa melayu",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "ms_MY",
+    intlLocale: "ms",
+    segment: "ms",
+  },
+  ml: {
+    code: "ml",
+    shortCode: "ML",
+    endonym: "മലയാളം",
+    direction: "ltr",
+    script: "malayalam",
+    ogLocale: "ml_IN",
+    intlLocale: "ml",
+    segment: "ml",
+  },
+  mr: {
+    code: "mr",
+    shortCode: "MR",
+    endonym: "मराठी",
+    direction: "ltr",
+    script: "devanagari",
+    ogLocale: "mr_IN",
+    intlLocale: "mr-u-nu-latn",
+    segment: "mr",
+  },
+  ne: {
+    code: "ne",
+    shortCode: "NE",
+    endonym: "नेपाली",
+    direction: "ltr",
+    script: "devanagari",
+    ogLocale: "ne_NP",
+    intlLocale: "ne-u-nu-latn",
+    segment: "ne",
+  },
+  or: {
+    code: "or",
+    shortCode: "OR",
+    endonym: "ଓଡ଼ିଆ",
+    direction: "ltr",
+    script: "odia",
+    ogLocale: "or_IN",
+    intlLocale: "or",
+    segment: "or",
+  },
+  om: {
+    code: "om",
+    shortCode: "OM",
+    endonym: "afaan oromoo",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "om_ET",
+    intlLocale: "om",
+    segment: "om",
+  },
+  ps: {
+    code: "ps",
+    shortCode: "PS",
+    endonym: "پښتو",
+    direction: "rtl",
+    script: "arabic",
+    ogLocale: "ps_AF",
+    intlLocale: "ps-u-nu-latn",
+    segment: "ps",
+  },
   fa: {
     code: "fa",
     shortCode: "FA",
@@ -172,6 +452,16 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     ogLocale: "fa_IR",
     intlLocale: "fa-u-nu-latn",
     segment: "fa",
+  },
+  pl: {
+    code: "pl",
+    shortCode: "PL",
+    endonym: "polski",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "pl_PL",
+    intlLocale: "pl",
+    segment: "pl",
   },
   "pt-BR": {
     code: "pt-BR",
@@ -213,6 +503,26 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     intlLocale: "ru",
     segment: "ru",
   },
+  si: {
+    code: "si",
+    shortCode: "SI",
+    endonym: "සිංහල",
+    direction: "ltr",
+    script: "sinhala",
+    ogLocale: "si_LK",
+    intlLocale: "si",
+    segment: "si",
+  },
+  so: {
+    code: "so",
+    shortCode: "SO",
+    endonym: "soomaali",
+    direction: "ltr",
+    script: "latin",
+    ogLocale: "so_SO",
+    intlLocale: "so",
+    segment: "so",
+  },
   es: {
     code: "es",
     shortCode: "ES",
@@ -223,25 +533,15 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     intlLocale: "es",
     segment: "es",
   },
-  nl: {
-    code: "nl",
-    shortCode: "NL",
-    endonym: "nederlands",
+  sw: {
+    code: "sw",
+    shortCode: "SW",
+    endonym: "kiswahili",
     direction: "ltr",
     script: "latin",
-    ogLocale: "nl_NL",
-    intlLocale: "nl",
-    segment: "nl",
-  },
-  it: {
-    code: "it",
-    shortCode: "IT",
-    endonym: "italiano",
-    direction: "ltr",
-    script: "latin",
-    ogLocale: "it_IT",
-    intlLocale: "it",
-    segment: "it",
+    ogLocale: "sw_KE",
+    intlLocale: "sw",
+    segment: "sw",
   },
   sv: {
     code: "sv",
@@ -253,15 +553,45 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     intlLocale: "sv",
     segment: "sv",
   },
-  pl: {
-    code: "pl",
-    shortCode: "PL",
-    endonym: "polski",
+  ta: {
+    code: "ta",
+    shortCode: "TA",
+    endonym: "தமிழ்",
     direction: "ltr",
-    script: "latin",
-    ogLocale: "pl_PL",
-    intlLocale: "pl",
-    segment: "pl",
+    script: "tamil",
+    ogLocale: "ta_IN",
+    intlLocale: "ta",
+    segment: "ta",
+  },
+  te: {
+    code: "te",
+    shortCode: "TE",
+    endonym: "తెలుగు",
+    direction: "ltr",
+    script: "telugu",
+    ogLocale: "te_IN",
+    intlLocale: "te",
+    segment: "te",
+  },
+  th: {
+    code: "th",
+    shortCode: "TH",
+    endonym: "ไทย",
+    direction: "ltr",
+    script: "thai",
+    ogLocale: "th_TH",
+    intlLocale: "th",
+    segment: "th",
+  },
+  ti: {
+    code: "ti",
+    shortCode: "TI",
+    endonym: "ትግርኛ",
+    direction: "ltr",
+    script: "ethiopic",
+    ogLocale: "ti_ER",
+    intlLocale: "ti",
+    segment: "ti",
   },
   tr: {
     code: "tr",
@@ -283,86 +613,6 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     intlLocale: "uk",
     segment: "uk",
   },
-  fil: {
-    code: "fil",
-    shortCode: "FIL",
-    endonym: "filipino",
-    direction: "ltr",
-    script: "latin",
-    ogLocale: "fil_PH",
-    intlLocale: "fil",
-    segment: "fil",
-  },
-  ms: {
-    code: "ms",
-    shortCode: "MS",
-    endonym: "bahasa melayu",
-    direction: "ltr",
-    script: "latin",
-    ogLocale: "ms_MY",
-    intlLocale: "ms",
-    segment: "ms",
-  },
-  sw: {
-    code: "sw",
-    shortCode: "SW",
-    endonym: "kiswahili",
-    direction: "ltr",
-    script: "latin",
-    ogLocale: "sw_KE",
-    intlLocale: "sw",
-    segment: "sw",
-  },
-  vi: {
-    code: "vi",
-    shortCode: "VI",
-    endonym: "tiếng việt",
-    direction: "ltr",
-    script: "latin",
-    ogLocale: "vi_VN",
-    intlLocale: "vi",
-    segment: "vi",
-  },
-  "zh-Hant": {
-    code: "zh-Hant",
-    shortCode: "ZHT",
-    endonym: "繁體中文",
-    direction: "ltr",
-    script: "han",
-    ogLocale: "zh_TW",
-    intlLocale: "zh-Hant",
-    segment: "zh-hant",
-  },
-  ja: {
-    code: "ja",
-    shortCode: "JA",
-    endonym: "日本語",
-    direction: "ltr",
-    script: "japanese",
-    ogLocale: "ja_JP",
-    intlLocale: "ja",
-    segment: "ja",
-  },
-  ko: {
-    code: "ko",
-    shortCode: "KO",
-    endonym: "한국어",
-    direction: "ltr",
-    script: "hangul",
-    ogLocale: "ko_KR",
-    intlLocale: "ko",
-    segment: "ko",
-  },
-  th: {
-    code: "th",
-    shortCode: "TH",
-    endonym: "ไทย",
-    direction: "ltr",
-    script: "thai",
-    ogLocale: "th_TH",
-    intlLocale: "th",
-    segment: "th",
-  },
   ur: {
     code: "ur",
     shortCode: "UR",
@@ -373,265 +623,15 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     intlLocale: "ur-u-nu-latn",
     segment: "ur",
   },
-  am: {
-    code: "am",
-    shortCode: "AM",
-    endonym: "አማርኛ",
-    direction: "ltr",
-    script: "ethiopic",
-    ogLocale: "am_ET",
-    intlLocale: "am",
-    segment: "am",
-  },
-  my: {
-    code: "my",
-    shortCode: "MY",
-    endonym: "မြန်မာ",
-    direction: "ltr",
-    script: "myanmar",
-    ogLocale: "my_MM",
-    intlLocale: "my-u-nu-latn",
-    segment: "my",
-  },
-  ne: {
-    code: "ne",
-    shortCode: "NE",
-    endonym: "नेपाली",
-    direction: "ltr",
-    script: "devanagari",
-    ogLocale: "ne_NP",
-    intlLocale: "ne-u-nu-latn",
-    segment: "ne",
-  },
-  ta: {
-    code: "ta",
-    shortCode: "TA",
-    endonym: "தமிழ்",
-    direction: "ltr",
-    script: "tamil",
-    ogLocale: "ta_IN",
-    intlLocale: "ta",
-    segment: "ta",
-  },
-  bn: {
-    code: "bn",
-    shortCode: "BN",
-    endonym: "বাংলা",
-    direction: "ltr",
-    script: "bengali",
-    ogLocale: "bn_BD",
-    intlLocale: "bn-u-nu-latn",
-    segment: "bn",
-  },
-  ka: {
-    code: "ka",
-    shortCode: "KA",
-    endonym: "ქართული",
-    direction: "ltr",
-    script: "georgian",
-    ogLocale: "ka_GE",
-    intlLocale: "ka",
-    segment: "ka",
-  },
-  mg: {
-    code: "mg",
-    shortCode: "MG",
-    endonym: "malagasy",
+  vi: {
+    code: "vi",
+    shortCode: "VI",
+    endonym: "tiếng việt",
     direction: "ltr",
     script: "latin",
-    ogLocale: "mg_MG",
-    intlLocale: "mg",
-    segment: "mg",
-  },
-  ht: {
-    code: "ht",
-    shortCode: "HT",
-    endonym: "kreyòl ayisyen",
-    direction: "ltr",
-    script: "latin",
-    ogLocale: "ht_HT",
-    intlLocale: "ht",
-    segment: "ht",
-  },
-  ha: {
-    code: "ha",
-    shortCode: "HA",
-    endonym: "hausa",
-    direction: "ltr",
-    script: "latin",
-    ogLocale: "ha_NG",
-    intlLocale: "ha",
-    segment: "ha",
-  },
-  km: {
-    code: "km",
-    shortCode: "KM",
-    endonym: "ខ្មែរ",
-    direction: "ltr",
-    script: "khmer",
-    ogLocale: "km_KH",
-    intlLocale: "km",
-    segment: "km",
-  },
-  ku: {
-    code: "ku",
-    shortCode: "KMR",
-    endonym: "kurdî (kurmancî)",
-    direction: "ltr",
-    script: "latin",
-    ogLocale: "ku_TR",
-    intlLocale: "ku",
-    segment: "ku",
-  },
-  ckb: {
-    code: "ckb",
-    shortCode: "CKB",
-    endonym: "کوردی (سۆرانی)",
-    direction: "rtl",
-    script: "arabic",
-    ogLocale: "ckb_IQ",
-    intlLocale: "ckb-u-nu-latn",
-    segment: "ckb",
-  },
-  om: {
-    code: "om",
-    shortCode: "OM",
-    endonym: "afaan oromoo",
-    direction: "ltr",
-    script: "latin",
-    ogLocale: "om_ET",
-    intlLocale: "om",
-    segment: "om",
-  },
-  ps: {
-    code: "ps",
-    shortCode: "PS",
-    endonym: "پښتو",
-    direction: "rtl",
-    script: "arabic",
-    ogLocale: "ps_AF",
-    intlLocale: "ps-u-nu-latn",
-    segment: "ps",
-  },
-  si: {
-    code: "si",
-    shortCode: "SI",
-    endonym: "සිංහල",
-    direction: "ltr",
-    script: "sinhala",
-    ogLocale: "si_LK",
-    intlLocale: "si",
-    segment: "si",
-  },
-  so: {
-    code: "so",
-    shortCode: "SO",
-    endonym: "soomaali",
-    direction: "ltr",
-    script: "latin",
-    ogLocale: "so_SO",
-    intlLocale: "so",
-    segment: "so",
-  },
-  ti: {
-    code: "ti",
-    shortCode: "TI",
-    endonym: "ትግርኛ",
-    direction: "ltr",
-    script: "ethiopic",
-    ogLocale: "ti_ER",
-    intlLocale: "ti",
-    segment: "ti",
-  },
-  as: {
-    code: "as",
-    shortCode: "AS",
-    endonym: "অসমীয়া",
-    direction: "ltr",
-    script: "bengali",
-    ogLocale: "as_IN",
-    intlLocale: "as-u-nu-latn",
-    segment: "as",
-  },
-  el: {
-    code: "el",
-    shortCode: "EL",
-    endonym: "ελληνικά",
-    direction: "ltr",
-    script: "greek",
-    ogLocale: "el_GR",
-    intlLocale: "el",
-    segment: "el",
-  },
-  gu: {
-    code: "gu",
-    shortCode: "GU",
-    endonym: "ગુજરાતી",
-    direction: "ltr",
-    script: "gujarati",
-    ogLocale: "gu_IN",
-    intlLocale: "gu",
-    segment: "gu",
-  },
-  kn: {
-    code: "kn",
-    shortCode: "KN",
-    endonym: "ಕನ್ನಡ",
-    direction: "ltr",
-    script: "kannada",
-    ogLocale: "kn_IN",
-    intlLocale: "kn",
-    segment: "kn",
-  },
-  lo: {
-    code: "lo",
-    shortCode: "LO",
-    endonym: "ລາວ",
-    direction: "ltr",
-    script: "lao",
-    ogLocale: "lo_LA",
-    intlLocale: "lo",
-    segment: "lo",
-  },
-  ml: {
-    code: "ml",
-    shortCode: "ML",
-    endonym: "മലയാളം",
-    direction: "ltr",
-    script: "malayalam",
-    ogLocale: "ml_IN",
-    intlLocale: "ml",
-    segment: "ml",
-  },
-  mr: {
-    code: "mr",
-    shortCode: "MR",
-    endonym: "मराठी",
-    direction: "ltr",
-    script: "devanagari",
-    ogLocale: "mr_IN",
-    intlLocale: "mr-u-nu-latn",
-    segment: "mr",
-  },
-  or: {
-    code: "or",
-    shortCode: "OR",
-    endonym: "ଓଡ଼ିଆ",
-    direction: "ltr",
-    script: "odia",
-    ogLocale: "or_IN",
-    intlLocale: "or",
-    segment: "or",
-  },
-  te: {
-    code: "te",
-    shortCode: "TE",
-    endonym: "తెలుగు",
-    direction: "ltr",
-    script: "telugu",
-    ogLocale: "te_IN",
-    intlLocale: "te",
-    segment: "te",
+    ogLocale: "vi_VN",
+    intlLocale: "vi",
+    segment: "vi",
   },
 };
 
