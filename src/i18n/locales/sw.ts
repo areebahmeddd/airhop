@@ -2007,7 +2007,6 @@ export const strings: Strings = {
   "settings.group.always_on": "Daima imewashwa",
   "settings.group.lock": "Kufuli ya programu",
   "settings.group.notifications": "Arifa",
-  "settings.group.watch": "Saa",
   "settings.group.blocked": "Waliozuiwa",
   "settings.group.internet": "Intaneti",
   "settings.group.local": "Ndani",
@@ -2125,9 +2124,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "Weka kufuli ya skrini kwanza",
   "settings.security.app_lock_no_screen_lock_body":
     "Kufuli ya programu hufungua Airhop kwa kufuli ya skrini ya simu yako yenyewe, na simu hii haina. Ongeza nambari ya siri, PIN au mchoro katika mipangilio ya simu, kisha uwashe hii.",
-  "settings.security.watch_panic": "Ufutaji wa dharura kutoka kwenye saa",
-  "settings.security.watch_panic_desc":
-    "Huruhusu Airhop kwenye saa yako iliyooanishwa kufuta simu hii. Yeyote aliyevaa saa yako ambayo haijafungwa anaweza kuitumia.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Akiba ya intaneti",

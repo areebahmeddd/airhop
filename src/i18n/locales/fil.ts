@@ -2040,7 +2040,6 @@ export const strings: Strings = {
   "settings.group.always_on": "Laging naka-on",
   "settings.group.lock": "Lock ng app",
   "settings.group.notifications": "Mga Abiso",
-  "settings.group.watch": "Relo",
   "settings.group.blocked": "Naka-block",
   "settings.group.internet": "Internet",
   "settings.group.local": "Lokal",
@@ -2159,9 +2158,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "Magtakda muna ng screen lock",
   "settings.security.app_lock_no_screen_lock_body":
     "Binubuksan ng lock ng app ang Airhop gamit ang sariling screen lock ng phone mo, at wala nito ang phone na ito. Magdagdag ng passcode, PIN o pattern sa settings ng phone, saka ito i-on.",
-  "settings.security.watch_panic": "Panic wipe mula sa relo",
-  "settings.security.watch_panic_desc":
-    "Hinahayaan ang Airhop sa nakapares mong relo na linisin ang teleponong ito. Magagamit ito ng sinumang suot ang naka-unlock mong relo.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Fallback sa internet",

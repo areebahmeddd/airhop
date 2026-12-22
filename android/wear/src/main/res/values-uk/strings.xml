@@ -4,7 +4,6 @@
   <string name="watch_open_phone">Відкрийте Airhop на телефоні</string>
   <string name="watch_phone_away">Телефон не підключено</string>
   <string name="watch_panic">Екстрене стирання</string>
-  <string name="watch_panic_off">Увімкніть це в Airhop на телефоні</string>
   <string name="watch_confirm_title">Стерти телефон?</string>
   <string name="watch_confirm_body">Знищує всі ключі, повідомлення та ecash на телефоні. Це не можна скасувати.</string>
   <string name="watch_wipe_now">Стерти зараз</string>

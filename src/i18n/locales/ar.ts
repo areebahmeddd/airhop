@@ -1905,7 +1905,6 @@ export const strings: Strings = {
   "settings.group.always_on": "مفعّل دائمًا",
   "settings.group.lock": "قفل التطبيق",
   "settings.group.notifications": "الإشعارات",
-  "settings.group.watch": "الساعة",
   "settings.group.blocked": "المحظورون",
   "settings.group.internet": "الإنترنت",
   "settings.group.local": "محلي",
@@ -2018,9 +2017,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "اضبط قفلًا للشاشة أولًا",
   "settings.security.app_lock_no_screen_lock_body":
     "يفتح قفل التطبيق Airhop بقفل شاشة هاتفك نفسه، وهذا الهاتف بلا قفل. أضف رمز مرور أو رقمًا سريًا أو نمطًا من إعدادات الهاتف، ثم شغّل هذا الخيار.",
-  "settings.security.watch_panic": "المسح الطارئ من الساعة",
-  "settings.security.watch_panic_desc":
-    "يتيح لتطبيق Airhop على ساعتك المقترنة مسح هذا الهاتف. يستطيع استخدامه أي شخص يرتدي ساعتك وهي غير مقفلة.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "الرجوع إلى الإنترنت",

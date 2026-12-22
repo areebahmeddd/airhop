@@ -2011,7 +2011,6 @@ export const strings: Strings = {
   "settings.group.always_on": "Sempre ligado",
   "settings.group.lock": "Bloqueio da app",
   "settings.group.notifications": "Notificações",
-  "settings.group.watch": "Relógio",
   "settings.group.blocked": "Bloqueados",
   "settings.group.internet": "Internet",
   "settings.group.local": "Local",
@@ -2131,9 +2130,6 @@ export const strings: Strings = {
     "Define primeiro um bloqueio de ecrã",
   "settings.security.app_lock_no_screen_lock_body":
     "O bloqueio da app abre o Airhop com o próprio bloqueio de ecrã do teu telemóvel, e este telemóvel não tem nenhum. Adiciona um código, PIN ou padrão nas definições do telemóvel e depois ativa isto.",
-  "settings.security.watch_panic": "Limpeza de emergência a partir do relógio",
-  "settings.security.watch_panic_desc":
-    "Permite que o Airhop no relógio emparelhado limpe este telemóvel. Qualquer pessoa que use o seu relógio desbloqueado poderia usá-la.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Recurso à Internet",

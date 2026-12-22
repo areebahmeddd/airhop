@@ -4,7 +4,6 @@
 "watch_open_phone" = "Buka Airhop pada telefon anda";
 "watch_phone_away" = "Telefon tidak bersambung";
 "watch_panic" = "Pembersihan panik";
-"watch_panic_off" = "Hidupkan ini dalam Airhop pada telefon anda";
 "watch_confirm_title" = "Bersihkan telefon anda?";
 "watch_confirm_body" = "Memusnahkan semua kunci, mesej dan ecash pada telefon anda. Tindakan ini tidak boleh dibuat asal.";
 "watch_wipe_now" = "Bersihkan sekarang";

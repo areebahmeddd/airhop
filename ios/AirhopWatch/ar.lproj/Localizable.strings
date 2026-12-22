@@ -4,7 +4,6 @@
 "watch_open_phone" = "افتح Airhop على هاتفك";
 "watch_phone_away" = "الهاتف غير متصل";
 "watch_panic" = "المسح الطارئ";
-"watch_panic_off" = "فعّل هذا من Airhop على هاتفك";
 "watch_confirm_title" = "أتمسح هاتفك؟";
 "watch_confirm_body" = "يدمّر كل المفاتيح والرسائل والنقد الإلكتروني على هاتفك. لا يمكن التراجع عن ذلك.";
 "watch_wipe_now" = "امسح الآن";

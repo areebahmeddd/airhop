@@ -5,7 +5,6 @@
   <string name="watch_open_phone">Open Airhop on your phone</string>
   <string name="watch_phone_away">Phone not connected</string>
   <string name="watch_panic">Panic wipe</string>
-  <string name="watch_panic_off">Turn this on in Airhop on your phone</string>
   <string name="watch_confirm_title">Wipe your phone?</string>
   <string name="watch_confirm_body">Destroys all keys, messages and ecash on your phone. This cannot be undone.</string>
   <string name="watch_wipe_now">Wipe now</string>

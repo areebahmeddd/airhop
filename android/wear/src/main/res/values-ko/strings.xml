@@ -4,7 +4,6 @@
   <string name="watch_open_phone">휴대폰에서 Airhop을 여세요</string>
   <string name="watch_phone_away">휴대폰이 연결되지 않음</string>
   <string name="watch_panic">긴급 삭제</string>
-  <string name="watch_panic_off">휴대폰의 Airhop에서 켜세요</string>
   <string name="watch_confirm_title">휴대폰을 삭제할까요?</string>
   <string name="watch_confirm_body">휴대폰의 모든 키와 메시지, ecash를 파기합니다. 되돌릴 수 없습니다.</string>
   <string name="watch_wipe_now">지금 삭제</string>

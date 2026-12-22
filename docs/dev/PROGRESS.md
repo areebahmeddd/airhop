@@ -169,4 +169,4 @@ What exists, grouped by the milestone that opened each area; later work in an ar
 
 - [x] Apple Watch app (watchOS 10+) over WatchConnectivity, with an unread-count complication
 - [x] Wear OS app (Wear OS 4+) over the Data Layer, with an unread-count tile and complication
-- [x] Panic wipe from the watch, off by default and never queued
+- [x] Panic wipe from the watch, confirmed on the watch and never queued

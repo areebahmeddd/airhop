@@ -1994,7 +1994,6 @@ export const strings: Strings = {
   "settings.group.always_on": "Zawsze włączone",
   "settings.group.lock": "Blokada aplikacji",
   "settings.group.notifications": "Powiadomienia",
-  "settings.group.watch": "Zegarek",
   "settings.group.blocked": "Zablokowani",
   "settings.group.internet": "Internet",
   "settings.group.local": "Lokalnie",
@@ -2112,9 +2111,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "Najpierw ustaw blokadę ekranu",
   "settings.security.app_lock_no_screen_lock_body":
     "Blokada aplikacji otwiera Airhop za pomocą blokady ekranu samego telefonu, a ten telefon jej nie ma. Dodaj kod, PIN lub wzór w ustawieniach telefonu, a potem włącz tę opcję.",
-  "settings.security.watch_panic": "Awaryjne czyszczenie z zegarka",
-  "settings.security.watch_panic_desc":
-    "Pozwala Airhop na sparowanym zegarku wyczyścić ten telefon. Może z tego skorzystać każdy, kto nosi Twój odblokowany zegarek.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Internet zapasowo",

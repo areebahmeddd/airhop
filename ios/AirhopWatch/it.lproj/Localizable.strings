@@ -4,7 +4,6 @@
 "watch_open_phone" = "Apri Airhop sul telefono";
 "watch_phone_away" = "Telefono non connesso";
 "watch_panic" = "Cancellazione d’emergenza";
-"watch_panic_off" = "Attivala in Airhop sul telefono";
 "watch_confirm_title" = "Cancellare il telefono?";
 "watch_confirm_body" = "Distrugge tutte le chiavi, i messaggi e gli ecash sul telefono. Non si può annullare.";
 "watch_wipe_now" = "Cancella ora";

@@ -4,7 +4,6 @@
   <string name="watch_open_phone">Telefonunuzda Airhop\'u açın</string>
   <string name="watch_phone_away">Telefon bağlı değil</string>
   <string name="watch_panic">Panik temizliği</string>
-  <string name="watch_panic_off">Bunu telefonunuzdaki Airhop\'ta açın</string>
   <string name="watch_confirm_title">Telefonunuz temizlensin mi?</string>
   <string name="watch_confirm_body">Telefonunuzdaki tüm anahtarları, mesajları ve ecash\'i yok eder. Bu geri alınamaz.</string>
   <string name="watch_wipe_now">Şimdi temizle</string>

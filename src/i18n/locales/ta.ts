@@ -1984,7 +1984,6 @@ export const strings: Strings = {
   "settings.group.always_on": "எப்போதும் இயக்கத்தில்",
   "settings.group.lock": "ஆப் பூட்டு",
   "settings.group.notifications": "அறிவிப்புகள்",
-  "settings.group.watch": "கடிகாரம்",
   "settings.group.blocked": "தடுக்கப்பட்டவை",
   "settings.group.internet": "இணையம்",
   "settings.group.local": "உள்ளூர்",
@@ -2100,9 +2099,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "முதலில் திரைப் பூட்டை அமையுங்கள்",
   "settings.security.app_lock_no_screen_lock_body":
     "ஆப் பூட்டு உங்கள் ஃபோனின் சொந்தத் திரைப் பூட்டால் Airhop ஐத் திறக்கிறது, இந்த ஃபோனில் அது இல்லை. ஃபோனின் அமைப்புகளில் கடவுக்குறியீடு, PIN அல்லது பேட்டர்னைச் சேர்த்து, பிறகு இதை இயக்குங்கள்.",
-  "settings.security.watch_panic": "கடிகாரத்திலிருந்து அவசர அழிப்பு",
-  "settings.security.watch_panic_desc":
-    "இணைக்கப்பட்ட உங்கள் கடிகாரத்தில் உள்ள Airhop இந்த ஃபோனை அழிக்க அனுமதிக்கும். பூட்டு திறந்த உங்கள் கடிகாரத்தை அணிந்த யாரும் இதைப் பயன்படுத்தலாம்.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "இணைய மாற்று",

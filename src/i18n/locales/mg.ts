@@ -2043,7 +2043,6 @@ export const strings: Strings = {
   "settings.group.always_on": "Mandeha foana",
   "settings.group.lock": "Hidin'ny fampiharana",
   "settings.group.notifications": "Fampandrenesana",
-  "settings.group.watch": "Famantaranandro",
   "settings.group.blocked": "Voasakana",
   "settings.group.internet": "Aterineto",
   "settings.group.local": "Eo an-toerana",
@@ -2165,9 +2164,6 @@ export const strings: Strings = {
     "Mametraha hidin'ny efijery aloha",
   "settings.security.app_lock_no_screen_lock_body":
     "Ny hidin'ny fampiharana dia manokatra ny Airhop amin'ny hidin'ny efijery an'ny findainao ihany, nefa tsy manana izany ity finday ity. Ampio kaody, PIN na sary ao amin'ny fikirakiran'ny finday, avy eo alefaso ity.",
-  "settings.security.watch_panic": "Famafana maika avy amin'ny famantaranandro",
-  "settings.security.watch_panic_desc":
-    "Mamela ny Airhop ao amin'ny famantaranandro mifandray hamafa ity finday ity. Na iza na iza manao ny famantaranandronao tsy mihidy dia afaka mampiasa izany.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Fialana amin'ny Internet",

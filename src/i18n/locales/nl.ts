@@ -2004,7 +2004,6 @@ export const strings: Strings = {
   "settings.group.always_on": "Altijd aan",
   "settings.group.lock": "App-vergrendeling",
   "settings.group.notifications": "Meldingen",
-  "settings.group.watch": "Horloge",
   "settings.group.blocked": "Geblokkeerd",
   "settings.group.internet": "Internet",
   "settings.group.local": "Lokaal",
@@ -2122,9 +2121,6 @@ export const strings: Strings = {
     "Stel eerst een schermvergrendeling in",
   "settings.security.app_lock_no_screen_lock_body":
     "De app-vergrendeling opent Airhop met de eigen schermvergrendeling van je telefoon, en deze telefoon heeft er geen. Voeg een toegangscode, pincode of patroon toe in de instellingen van de telefoon en zet dit daarna aan.",
-  "settings.security.watch_panic": "Noodwissen vanaf horloge",
-  "settings.security.watch_panic_desc":
-    "Laat Airhop op je gekoppelde horloge deze telefoon wissen. Iedereen die je ontgrendelde horloge draagt, kan het gebruiken.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Terugval op internet",

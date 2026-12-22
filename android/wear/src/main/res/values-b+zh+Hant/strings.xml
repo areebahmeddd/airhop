@@ -4,7 +4,6 @@
   <string name="watch_open_phone">在手機上開啟 Airhop</string>
   <string name="watch_phone_away">手機未連線</string>
   <string name="watch_panic">緊急抹除</string>
-  <string name="watch_panic_off">請在手機上的 Airhop 中開啟</string>
   <string name="watch_confirm_title">要抹除你的手機嗎？</string>
   <string name="watch_confirm_body">銷毀手機上的所有金鑰、訊息和 ecash。此動作無法復原。</string>
   <string name="watch_wipe_now">立刻抹除</string>

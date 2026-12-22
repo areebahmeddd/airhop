@@ -1896,7 +1896,6 @@ export const strings: Strings = {
   "settings.group.always_on": "सधैँ खुला",
   "settings.group.lock": "एप लक",
   "settings.group.notifications": "सूचना",
-  "settings.group.watch": "घडी",
   "settings.group.blocked": "रोकिएका",
   "settings.group.internet": "इन्टरनेट",
   "settings.group.local": "स्थानीय",
@@ -2010,9 +2009,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "पहिले स्क्रिन लक सेट गर्नुहोस्",
   "settings.security.app_lock_no_screen_lock_body":
     "एप लकले Airhop लाई तपाईंको फोनकै स्क्रिन लकले खोल्छ, र यो फोनमा स्क्रिन लक छैन। फोनको सेटिङमा पासकोड, पिन वा प्याटर्न थप्नुहोस्, त्यसपछि यो खोल्नुहोस्।",
-  "settings.security.watch_panic": "घडीबाट आपत्कालीन सफाइ",
-  "settings.security.watch_panic_desc":
-    "जोडिएको घडीमा रहेको Airhop लाई यो फोन मेटाउन दिन्छ। अनलक गरिएको तपाईंको घडी लगाउने जो कोहीले यसलाई चलाउन सक्छ।",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "इन्टरनेट विकल्प",

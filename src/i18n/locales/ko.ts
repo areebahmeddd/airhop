@@ -1945,7 +1945,6 @@ export const strings: Strings = {
   "settings.group.always_on": "항상 켜짐",
   "settings.group.lock": "앱 잠금",
   "settings.group.notifications": "알림",
-  "settings.group.watch": "워치",
   "settings.group.blocked": "차단됨",
   "settings.group.internet": "인터넷",
   "settings.group.local": "로컬",
@@ -2060,9 +2059,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "먼저 화면 잠금을 설정하세요",
   "settings.security.app_lock_no_screen_lock_body":
     "앱 잠금은 휴대폰 자체의 화면 잠금으로 Airhop을 여는데, 이 휴대폰에는 화면 잠금이 없습니다. 휴대폰 설정에서 암호, PIN 또는 패턴을 추가한 다음 이 설정을 켜세요.",
-  "settings.security.watch_panic": "워치에서 긴급 삭제",
-  "settings.security.watch_panic_desc":
-    "페어링된 워치의 Airhop이 이 휴대폰을 삭제할 수 있게 합니다. 잠금 해제된 워치를 찬 사람은 누구나 사용할 수 있습니다.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "인터넷 대체 경로",

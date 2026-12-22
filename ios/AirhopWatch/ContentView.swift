@@ -57,7 +57,7 @@ struct ContentView: View {
           }
           .accessibilityElement(children: .combine)
           if !dimmed {
-            panicButton(state)
+            panicButton
           }
         }
         .frame(maxWidth: .infinity)
@@ -68,7 +68,7 @@ struct ContentView: View {
   }
 
   @ViewBuilder
-  private func panicButton(_ state: WatchState) -> some View {
+  private var panicButton: some View {
     // Red only while it would act; disabled, the system dims it and the line
     // below says why.
     Button(role: .destructive) {
@@ -79,12 +79,10 @@ struct ContentView: View {
     }
     .buttonStyle(.borderedProminent)
     .tint(Palette.dangerFill)
-    .disabled(!(state.panicAllowed && model.reachable == true))
+    .disabled(model.reachable != true)
     .padding(.top, 8)
     if model.reachable == false {
       hint("watch_phone_away")
-    } else if !state.panicAllowed {
-      hint("watch_panic_off")
     }
   }
 
@@ -117,7 +115,6 @@ struct ContentView: View {
     switch result {
     case .erased: return "watch_wiped"
     case .keysKept: return "watch_keys_kept"
-    case .refused: return "watch_panic_off"
     case .unconfirmed: return "watch_unconfirmed"
     case .phoneAway: return "watch_phone_away"
     }

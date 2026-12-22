@@ -4,7 +4,6 @@
   <string name="watch_open_phone">अपने फ़ोन पर Airhop खोलें</string>
   <string name="watch_phone_away">फ़ोन कनेक्ट नहीं है</string>
   <string name="watch_panic">पैनिक वाइप</string>
-  <string name="watch_panic_off">इसे अपने फ़ोन पर Airhop में चालू करें</string>
   <string name="watch_confirm_title">अपना फ़ोन मिटाएँ?</string>
   <string name="watch_confirm_body">आपके फ़ोन की सभी कुंजियाँ, संदेश और ecash नष्ट कर देता है। इसे पलटा नहीं जा सकता।</string>
   <string name="watch_wipe_now">अभी मिटाएँ</string>

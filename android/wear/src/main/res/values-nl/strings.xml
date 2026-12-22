@@ -4,7 +4,6 @@
   <string name="watch_open_phone">Open Airhop op je telefoon</string>
   <string name="watch_phone_away">Telefoon niet verbonden</string>
   <string name="watch_panic">Noodwissen</string>
-  <string name="watch_panic_off">Zet dit aan in Airhop op je telefoon</string>
   <string name="watch_confirm_title">Je telefoon wissen?</string>
   <string name="watch_confirm_body">Vernietigt alle sleutels, berichten en ecash op je telefoon. Dit kan niet ongedaan worden gemaakt.</string>
   <string name="watch_wipe_now">Nu wissen</string>

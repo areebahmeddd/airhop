@@ -4,7 +4,6 @@
   <string name="watch_open_phone">በስልክዎ ላይ Airhopን ይክፈቱ</string>
   <string name="watch_phone_away">ስልኩ አልተገናኘም</string>
   <string name="watch_panic">አስቸኳይ ማጽዳት</string>
-  <string name="watch_panic_off">ይህን በስልክዎ ላይ ባለው Airhop ውስጥ ያብሩት</string>
   <string name="watch_confirm_title">ስልክዎን ያጽዱ?</string>
   <string name="watch_confirm_body">በስልክዎ ላይ ያሉትን ሁሉንም ቁልፎች፣ መልእክቶችና ecash ያጠፋል። ይህ ሊቀለበስ አይችልም።</string>
   <string name="watch_wipe_now">አሁን አጽዳ</string>

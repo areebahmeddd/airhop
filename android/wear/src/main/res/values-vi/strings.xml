@@ -4,7 +4,6 @@
   <string name="watch_open_phone">Mở Airhop trên điện thoại</string>
   <string name="watch_phone_away">Chưa kết nối điện thoại</string>
   <string name="watch_panic">Xóa khẩn cấp</string>
-  <string name="watch_panic_off">Bật mục này trong Airhop trên điện thoại</string>
   <string name="watch_confirm_title">Xóa điện thoại của bạn?</string>
   <string name="watch_confirm_body">Hủy mọi khóa, tin nhắn và ecash trên điện thoại. Không thể hoàn tác.</string>
   <string name="watch_wipe_now">Xóa ngay</string>

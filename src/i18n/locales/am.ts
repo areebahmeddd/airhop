@@ -1844,7 +1844,6 @@ export const strings: Strings = {
   "settings.group.always_on": "ሁልጊዜ በርቷል",
   "settings.group.lock": "የመተግበሪያ መቆለፊያ",
   "settings.group.notifications": "ማሳወቂያዎች",
-  "settings.group.watch": "ሰዓት",
   "settings.group.blocked": "የታገዱ",
   "settings.group.internet": "ኢንተርኔት",
   "settings.group.local": "አካባቢያዊ",
@@ -1956,9 +1955,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "መጀመሪያ የማያ ገጽ መቆለፊያ አዘጋጅ",
   "settings.security.app_lock_no_screen_lock_body":
     "የመተግበሪያ መቆለፊያ Airhopን በስልክህ የራሱ የማያ ገጽ መቆለፊያ ይከፍታል፤ ይህ ስልክ ግን የለውም። በስልኩ ቅንብሮች ውስጥ የይለፍ ኮድ፣ ፒን ወይም ስርዓተ-ጥለት ጨምር፣ ከዚያ ይህን አብራ።",
-  "settings.security.watch_panic": "ከሰዓት አስቸኳይ ማጽዳት",
-  "settings.security.watch_panic_desc":
-    "የተጣመረው ሰዓትዎ ላይ ያለው Airhop ይህን ስልክ እንዲያጸዳ ያስችላል። ያልተቆለፈ ሰዓትዎን የለበሰ ማንኛውም ሰው ሊጠቀምበት ይችላል።",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "የኢንተርኔት አማራጭ",

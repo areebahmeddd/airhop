@@ -1959,7 +1959,6 @@ export const strings: Strings = {
   "settings.group.always_on": "همیشه روشن",
   "settings.group.lock": "قفل برنامه",
   "settings.group.notifications": "اعلان‌ها",
-  "settings.group.watch": "ساعت",
   "settings.group.blocked": "مسدودشده",
   "settings.group.internet": "اینترنت",
   "settings.group.local": "محلی",
@@ -2075,9 +2074,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "اول یک قفل صفحه تنظیم کنید",
   "settings.security.app_lock_no_screen_lock_body":
     "قفل برنامه Airhop را با قفل صفحهٔ خود گوشی باز می‌کند، و این گوشی قفلی ندارد. در تنظیمات گوشی یک رمز عبور، پین یا الگو بگذارید، سپس این را روشن کنید.",
-  "settings.security.watch_panic": "پاک‌سازی اضطراری از ساعت",
-  "settings.security.watch_panic_desc":
-    "به Airhop روی ساعت جفت‌شده‌تان اجازه می‌دهد این گوشی را پاک کند. هر کسی که ساعت قفل‌نشدهٔ شما را بر دست دارد می‌تواند از آن استفاده کند.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "اینترنت جایگزین",

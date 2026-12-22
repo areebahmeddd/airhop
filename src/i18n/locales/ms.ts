@@ -2006,7 +2006,6 @@ export const strings: Strings = {
   "settings.group.always_on": "Sentiasa hidup",
   "settings.group.lock": "Kunci apl",
   "settings.group.notifications": "Pemberitahuan",
-  "settings.group.watch": "Jam tangan",
   "settings.group.blocked": "Disekat",
   "settings.group.internet": "Internet",
   "settings.group.local": "Setempat",
@@ -2125,9 +2124,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "Tetapkan kunci skrin dahulu",
   "settings.security.app_lock_no_screen_lock_body":
     "Kunci apl membuka Airhop dengan kunci skrin telefon anda sendiri, dan telefon ini tidak mempunyainya. Tambah kod laluan, PIN atau corak dalam tetapan telefon, kemudian hidupkan ini.",
-  "settings.security.watch_panic": "Pembersihan panik dari jam tangan",
-  "settings.security.watch_panic_desc":
-    "Membolehkan Airhop pada jam tangan yang dipasangkan membersihkan telefon ini. Sesiapa yang memakai jam tangan anda yang tidak berkunci boleh menggunakannya.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Sandaran internet",

@@ -1986,7 +1986,6 @@ export const strings: Strings = {
   "settings.group.always_on": "Всегда включено",
   "settings.group.lock": "Блокировка приложения",
   "settings.group.notifications": "Уведомления",
-  "settings.group.watch": "Часы",
   "settings.group.blocked": "Заблокированные",
   "settings.group.internet": "Интернет",
   "settings.group.local": "Локально",
@@ -2104,9 +2103,6 @@ export const strings: Strings = {
     "Сначала настройте блокировку экрана",
   "settings.security.app_lock_no_screen_lock_body":
     "Блокировка приложения открывает Airhop с помощью блокировки экрана самого телефона, а на этом телефоне её нет. Добавьте код, PIN-код или графический ключ в настройках телефона, затем включите эту функцию.",
-  "settings.security.watch_panic": "Экстренная очистка с часов",
-  "settings.security.watch_panic_desc":
-    "Позволяет Airhop на сопряжённых часах стереть этот телефон. Воспользоваться этим может любой, на ком ваши разблокированные часы.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Резервный интернет",

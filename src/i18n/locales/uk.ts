@@ -1980,7 +1980,6 @@ export const strings: Strings = {
   "settings.group.always_on": "Завжди увімкнено",
   "settings.group.lock": "Блокування застосунку",
   "settings.group.notifications": "Сповіщення",
-  "settings.group.watch": "Годинник",
   "settings.group.blocked": "Заблоковані",
   "settings.group.internet": "Інтернет",
   "settings.group.local": "Локально",
@@ -2097,9 +2096,6 @@ export const strings: Strings = {
     "Спершу налаштуйте блокування екрана",
   "settings.security.app_lock_no_screen_lock_body":
     "Блокування застосунку відкриває Airhop за допомогою блокування екрана самого телефона, а на цьому телефоні його немає. Додайте код, PIN-код або графічний ключ у налаштуваннях телефона, потім увімкніть цю функцію.",
-  "settings.security.watch_panic": "Екстрене стирання з годинника",
-  "settings.security.watch_panic_desc":
-    "Дозволяє Airhop на спареному годиннику стерти цей телефон. Скористатися цим може будь-хто, на кому ваш розблокований годинник.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Запасний інтернет",

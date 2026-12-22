@@ -2033,7 +2033,6 @@ export const strings: Strings = {
   "settings.group.always_on": "Immer an",
   "settings.group.lock": "App-Sperre",
   "settings.group.notifications": "Mitteilungen",
-  "settings.group.watch": "Uhr",
   "settings.group.blocked": "Blockiert",
   "settings.group.internet": "Internet",
   "settings.group.local": "Lokal",
@@ -2150,9 +2149,6 @@ export const strings: Strings = {
     "Richte zuerst eine Displaysperre ein",
   "settings.security.app_lock_no_screen_lock_body":
     "Die App-Sperre öffnet Airhop mit der Displaysperre deines Telefons, und dieses Telefon hat keine. Lege in den Einstellungen des Telefons einen Code, eine PIN oder ein Muster fest und schalte dies dann ein.",
-  "settings.security.watch_panic": "Panik-Löschung von der Uhr",
-  "settings.security.watch_panic_desc":
-    "Lässt Airhop auf deiner gekoppelten Uhr dieses Telefon löschen. Jeder, der deine entsperrte Uhr trägt, könnte es nutzen.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Internet-Rückfallebene",

@@ -2029,7 +2029,6 @@ export const strings: Strings = {
   "settings.group.always_on": "Toujours actif",
   "settings.group.lock": "Verrouillage de l’app",
   "settings.group.notifications": "Notifications",
-  "settings.group.watch": "Montre",
   "settings.group.blocked": "Bloqués",
   "settings.group.internet": "Internet",
   "settings.group.local": "Local",
@@ -2149,9 +2148,6 @@ export const strings: Strings = {
     "Configure d’abord un verrouillage d’écran",
   "settings.security.app_lock_no_screen_lock_body":
     "Le verrouillage de l’app ouvre Airhop avec le verrouillage d’écran de ton téléphone, et ce téléphone n’en a pas. Ajoute un code, un PIN ou un schéma dans les réglages du téléphone, puis active ceci.",
-  "settings.security.watch_panic": "Effacement d’urgence depuis la montre",
-  "settings.security.watch_panic_desc":
-    "Permet à Airhop sur votre montre jumelée d’effacer ce téléphone. Toute personne portant votre montre déverrouillée pourrait s’en servir.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Repli par internet",

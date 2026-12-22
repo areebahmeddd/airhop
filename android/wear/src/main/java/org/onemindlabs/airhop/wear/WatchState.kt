@@ -13,12 +13,11 @@ private const val STATE_VERSION = 1
 enum class PanicOutcome(val wire: String) {
     ERASED("erased"),
     KEYS_KEPT("keys_kept"),
-    REFUSED("refused"),
 }
 
 data class PanicAnswer(val id: String, val outcome: PanicOutcome)
 
-data class WatchState(val unread: Int, val panicAllowed: Boolean, val answer: PanicAnswer?) {
+data class WatchState(val unread: Int, val answer: PanicAnswer?) {
     companion object {
         fun parse(json: String?): WatchState? {
             if (json == null) return null
@@ -27,11 +26,7 @@ data class WatchState(val unread: Int, val panicAllowed: Boolean, val answer: Pa
                 if (root.optInt("v") != STATE_VERSION) return null
                 val unread = root.getInt("unread")
                 if (unread < 0) return null
-                WatchState(
-                    unread,
-                    root.getBoolean("panic"),
-                    parseAnswer(root.optJSONObject("answer")),
-                )
+                WatchState(unread, parseAnswer(root.optJSONObject("answer")))
             } catch (e: JSONException) {
                 null
             }
@@ -51,7 +46,6 @@ data class WatchState(val unread: Int, val panicAllowed: Boolean, val answer: Pa
 enum class PanicResult {
     ERASED,
     KEYS_KEPT,
-    REFUSED,
     // No answer in time: the phone may or may not have acted.
     UNCONFIRMED,
     // The request never reached the phone.
@@ -86,7 +80,6 @@ fun PanicStatus.after(state: WatchState?, request: String?): PanicStatus {
         when (answer.outcome) {
             PanicOutcome.ERASED -> PanicResult.ERASED
             PanicOutcome.KEYS_KEPT -> PanicResult.KEYS_KEPT
-            PanicOutcome.REFUSED -> PanicResult.REFUSED
         }
     return PanicStatus.Finished(result)
 }

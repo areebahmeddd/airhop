@@ -1973,7 +1973,6 @@ export const strings: Strings = {
   "settings.group.always_on": "常時オン",
   "settings.group.lock": "アプリロック",
   "settings.group.notifications": "通知",
-  "settings.group.watch": "ウォッチ",
   "settings.group.blocked": "ブロック中",
   "settings.group.internet": "インターネット",
   "settings.group.local": "ローカル",
@@ -2091,9 +2090,6 @@ export const strings: Strings = {
     "先に画面ロックを設定してください",
   "settings.security.app_lock_no_screen_lock_body":
     "アプリロックは端末自体の画面ロックでAirhopを開きますが、この端末には画面ロックがありません。端末の設定でパスコード、PIN、パターンのいずれかを追加してから、オンにしてください。",
-  "settings.security.watch_panic": "ウォッチから緊急消去",
-  "settings.security.watch_panic_desc":
-    "ペアリングしたウォッチのAirhopからこのスマートフォンを消去できるようにします。ロック解除されたウォッチを身に着けた人なら誰でも使えます。",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "インターネットへの切り替え",

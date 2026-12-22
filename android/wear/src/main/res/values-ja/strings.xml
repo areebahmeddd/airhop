@@ -4,7 +4,6 @@
   <string name="watch_open_phone">スマートフォンでAirhopを開いてください</string>
   <string name="watch_phone_away">スマートフォンに接続されていません</string>
   <string name="watch_panic">緊急消去</string>
-  <string name="watch_panic_off">スマートフォンのAirhopでオンにしてください</string>
   <string name="watch_confirm_title">スマートフォンを消去しますか？</string>
   <string name="watch_confirm_body">スマートフォンのすべての鍵、メッセージ、ecashを破棄します。元に戻せません。</string>
   <string name="watch_wipe_now">今すぐ消去</string>

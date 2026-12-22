@@ -4,7 +4,6 @@
 "watch_open_phone" = "Öffne Airhop auf deinem Telefon";
 "watch_phone_away" = "Telefon nicht verbunden";
 "watch_panic" = "Panik-Löschung";
-"watch_panic_off" = "Schalte das in Airhop auf deinem Telefon ein";
 "watch_confirm_title" = "Telefon löschen?";
 "watch_confirm_body" = "Vernichtet alle Schlüssel, Nachrichten und ecash auf deinem Telefon. Das lässt sich nicht rückgängig machen.";
 "watch_wipe_now" = "Jetzt löschen";

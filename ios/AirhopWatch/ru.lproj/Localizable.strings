@@ -4,7 +4,6 @@
 "watch_open_phone" = "Откройте Airhop на телефоне";
 "watch_phone_away" = "Телефон не подключён";
 "watch_panic" = "Экстренная очистка";
-"watch_panic_off" = "Включите это в Airhop на телефоне";
 "watch_confirm_title" = "Стереть телефон?";
 "watch_confirm_body" = "Уничтожает все ключи, сообщения и ecash на телефоне. Это нельзя отменить.";
 "watch_wipe_now" = "Стереть сейчас";

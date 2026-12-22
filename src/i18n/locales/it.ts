@@ -2018,7 +2018,6 @@ export const strings: Strings = {
   "settings.group.always_on": "Sempre attivo",
   "settings.group.lock": "Blocco app",
   "settings.group.notifications": "Notifiche",
-  "settings.group.watch": "Orologio",
   "settings.group.blocked": "Bloccati",
   "settings.group.internet": "Internet",
   "settings.group.local": "Locale",
@@ -2138,9 +2137,6 @@ export const strings: Strings = {
     "Imposta prima un blocco schermo",
   "settings.security.app_lock_no_screen_lock_body":
     "Il blocco app apre Airhop con il blocco schermo del telefono stesso, e questo telefono non ne ha uno. Aggiungi un codice, un PIN o una sequenza nelle impostazioni del telefono, poi attiva questa opzione.",
-  "settings.security.watch_panic": "Cancellazione d’emergenza dall’orologio",
-  "settings.security.watch_panic_desc":
-    "Permette ad Airhop sull’orologio abbinato di cancellare questo telefono. Chiunque indossi il tuo orologio sbloccato potrebbe usarla.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Ripiego su internet",

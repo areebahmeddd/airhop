@@ -4,7 +4,6 @@
 "watch_open_phone" = "Airhop را روی گوشی‌تان باز کنید";
 "watch_phone_away" = "گوشی وصل نیست";
 "watch_panic" = "پاک‌سازی اضطراری";
-"watch_panic_off" = "این را در Airhop روی گوشی‌تان روشن کنید";
 "watch_confirm_title" = "گوشی‌تان پاک شود؟";
 "watch_confirm_body" = "همهٔ کلیدها، پیام‌ها و ecash روی گوشی‌تان را نابود می‌کند. این کار برگشت‌پذیر نیست.";
 "watch_wipe_now" = "همین حالا پاک کن";

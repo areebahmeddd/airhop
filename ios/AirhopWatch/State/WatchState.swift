@@ -37,7 +37,6 @@ enum WatchStore {
 enum PanicOutcome: String {
   case erased
   case keysKept = "keys_kept"
-  case refused
 }
 
 struct PanicAnswer: Equatable {
@@ -52,12 +51,10 @@ struct WatchState: Equatable {
   static let version = 1
 
   let unread: Int
-  let panicAllowed: Bool
   let answer: PanicAnswer?
 
-  init(unread: Int, panicAllowed: Bool, answer: PanicAnswer?) {
+  init(unread: Int, answer: PanicAnswer?) {
     self.unread = unread
-    self.panicAllowed = panicAllowed
     self.answer = answer
   }
 
@@ -67,11 +64,9 @@ struct WatchState: Equatable {
       let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
       root["v"] as? Int == Self.version,
       let unread = root["unread"] as? Int,
-      unread >= 0,
-      let panic = root["panic"] as? Bool
+      unread >= 0
     else { return nil }
     self.unread = unread
-    self.panicAllowed = panic
     self.answer = (root["answer"] as? [String: Any]).flatMap { answer in
       guard
         let id = answer["id"] as? String,
@@ -87,7 +82,6 @@ struct WatchState: Equatable {
 enum PanicResult: Equatable {
   case erased
   case keysKept
-  case refused
   // No answer in time: the phone may or may not have acted.
   case unconfirmed
   // The request never reached the phone.
@@ -114,7 +108,6 @@ enum PanicStatus: Equatable {
     switch answer.outcome {
     case .erased: return .finished(.erased)
     case .keysKept: return .finished(.keysKept)
-    case .refused: return .finished(.refused)
     }
   }
 }

@@ -4,7 +4,6 @@
 "watch_open_phone" = "Open Airhop op je telefoon";
 "watch_phone_away" = "Telefoon niet verbonden";
 "watch_panic" = "Noodwissen";
-"watch_panic_off" = "Zet dit aan in Airhop op je telefoon";
 "watch_confirm_title" = "Je telefoon wissen?";
 "watch_confirm_body" = "Vernietigt alle sleutels, berichten en ecash op je telefoon. Dit kan niet ongedaan worden gemaakt.";
 "watch_wipe_now" = "Nu wissen";

@@ -1975,7 +1975,6 @@ export const strings: Strings = {
   "settings.group.always_on": "Alltid på",
   "settings.group.lock": "Applås",
   "settings.group.notifications": "Aviseringar",
-  "settings.group.watch": "Klocka",
   "settings.group.blocked": "Blockerade",
   "settings.group.internet": "Internet",
   "settings.group.local": "Lokalt",
@@ -2089,9 +2088,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "Ställ in ett skärmlås först",
   "settings.security.app_lock_no_screen_lock_body":
     "Applåset öppnar Airhop med telefonens eget skärmlås, och den här telefonen har inget. Lägg till en lösenkod, pinkod eller ett mönster i telefonens inställningar och slå sedan på det här.",
-  "settings.security.watch_panic": "Panikrensning från klockan",
-  "settings.security.watch_panic_desc":
-    "Låter Airhop på din parkopplade klocka rensa den här telefonen. Vem som helst som bär din upplåsta klocka kan använda den.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Internet som reserv",

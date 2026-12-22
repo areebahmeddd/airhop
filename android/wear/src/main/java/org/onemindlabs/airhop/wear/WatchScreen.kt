@@ -112,7 +112,7 @@ private fun HomeScreen(
             if (state != null) {
                 EdgeButton(
                     onClick = onPanic,
-                    enabled = state.panicAllowed && phoneReachable == true,
+                    enabled = phoneReachable == true,
                     colors =
                         ButtonDefaults.buttonColors(
                             containerColor = AirhopColors.dangerFill,
@@ -151,8 +151,6 @@ private fun HomeScreen(
                     }
                     if (phoneReachable == false) {
                         item { Message(R.string.watch_phone_away, secondary = true) }
-                    } else if (!state.panicAllowed) {
-                        item { Message(R.string.watch_panic_off, secondary = true) }
                     }
                 }
             }
@@ -190,7 +188,6 @@ private fun resultText(result: PanicResult): Int =
     when (result) {
         PanicResult.ERASED -> R.string.watch_wiped
         PanicResult.KEYS_KEPT -> R.string.watch_keys_kept
-        PanicResult.REFUSED -> R.string.watch_panic_off
         PanicResult.UNCONFIRMED -> R.string.watch_unconfirmed
         PanicResult.PHONE_AWAY -> R.string.watch_phone_away
         PanicResult.OPEN_PHONE -> R.string.watch_open_phone

@@ -1986,7 +1986,6 @@ export const strings = {
   "settings.group.always_on": "Always on",
   "settings.group.lock": "App lock",
   "settings.group.notifications": "Notifications",
-  "settings.group.watch": "Watch",
   "settings.group.blocked": "Blocked",
   "settings.group.internet": "Internet",
   "settings.group.local": "Local",
@@ -2099,9 +2098,6 @@ export const strings = {
   "settings.security.app_lock_no_screen_lock": "Set a screen lock first",
   "settings.security.app_lock_no_screen_lock_body":
     "App lock opens Airhop with your phone’s own screen lock, and this phone has none. Add a passcode, PIN or pattern in the phone’s settings, then turn this on.",
-  "settings.security.watch_panic": "Panic wipe from watch",
-  "settings.security.watch_panic_desc":
-    "Lets Airhop on your paired watch wipe this phone. Anyone wearing your unlocked watch could use it.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Internet fallback",

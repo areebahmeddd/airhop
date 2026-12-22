@@ -4,7 +4,6 @@
 "watch_open_phone" = "Abra o Airhop no telemóvel";
 "watch_phone_away" = "Telemóvel não ligado";
 "watch_panic" = "Limpeza de emergência";
-"watch_panic_off" = "Ative isto no Airhop do telemóvel";
 "watch_confirm_title" = "Limpar o telemóvel?";
 "watch_confirm_body" = "Destrói todas as chaves, mensagens e ecash do telemóvel. Não é possível anular.";
 "watch_wipe_now" = "Limpar agora";

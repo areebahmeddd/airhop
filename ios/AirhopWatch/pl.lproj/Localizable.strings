@@ -4,7 +4,6 @@
 "watch_open_phone" = "Otwórz Airhop na telefonie";
 "watch_phone_away" = "Telefon niepołączony";
 "watch_panic" = "Awaryjne czyszczenie";
-"watch_panic_off" = "Włącz to w Airhop na telefonie";
 "watch_confirm_title" = "Wyczyścić telefon?";
 "watch_confirm_body" = "Niszczy wszystkie klucze, wiadomości i ecash na telefonie. Tego nie można cofnąć.";
 "watch_wipe_now" = "Wyczyść teraz";

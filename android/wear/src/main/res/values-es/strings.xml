@@ -4,7 +4,6 @@
   <string name="watch_open_phone">Abre Airhop en tu teléfono</string>
   <string name="watch_phone_away">Teléfono no conectado</string>
   <string name="watch_panic">Borrado de emergencia</string>
-  <string name="watch_panic_off">Actívalo en Airhop en tu teléfono</string>
   <string name="watch_confirm_title">¿Borrar tu teléfono?</string>
   <string name="watch_confirm_body">Destruye todas las claves, mensajes y ecash de tu teléfono. No se puede deshacer.</string>
   <string name="watch_wipe_now">Borrar ahora</string>

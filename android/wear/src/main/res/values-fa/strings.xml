@@ -4,7 +4,6 @@
   <string name="watch_open_phone">Airhop را روی گوشی‌تان باز کنید</string>
   <string name="watch_phone_away">گوشی وصل نیست</string>
   <string name="watch_panic">پاک‌سازی اضطراری</string>
-  <string name="watch_panic_off">این را در Airhop روی گوشی‌تان روشن کنید</string>
   <string name="watch_confirm_title">گوشی‌تان پاک شود؟</string>
   <string name="watch_confirm_body">همهٔ کلیدها، پیام‌ها و ecash روی گوشی‌تان را نابود می‌کند. این کار برگشت‌پذیر نیست.</string>
   <string name="watch_wipe_now">همین حالا پاک کن</string>

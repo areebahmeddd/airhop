@@ -1959,7 +1959,6 @@ export const strings: Strings = {
   "settings.group.always_on": "ہمیشہ چالو",
   "settings.group.lock": "ایپ لاک",
   "settings.group.notifications": "اطلاعات",
-  "settings.group.watch": "گھڑی",
   "settings.group.blocked": "مسدود",
   "settings.group.internet": "انٹرنیٹ",
   "settings.group.local": "مقامی",
@@ -2074,9 +2073,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "پہلے اسکرین لاک سیٹ کریں",
   "settings.security.app_lock_no_screen_lock_body":
     "ایپ لاک Airhop کو آپ کے فون کے اپنے اسکرین لاک سے کھولتا ہے، اور اس فون میں کوئی اسکرین لاک نہیں۔ فون کی سیٹنگز میں پاس کوڈ، پن یا پیٹرن شامل کریں، پھر اسے آن کریں۔",
-  "settings.security.watch_panic": "گھڑی سے ہنگامی صفائی",
-  "settings.security.watch_panic_desc":
-    "آپ کی جوڑی گئی گھڑی پر Airhop کو یہ فون صاف کرنے دیتا ہے۔ آپ کی ان لاک گھڑی پہنا ہوا کوئی بھی شخص اسے استعمال کر سکتا ہے۔",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "انٹرنیٹ کا متبادل",

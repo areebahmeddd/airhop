@@ -6,12 +6,10 @@
 
 import NativeAirhopWatch from "@bridge/NativeAirhopWatch";
 import { useChatStore } from "@store/chat-store";
-import { useSettingsStore } from "@store/settings-store";
 import { sumUnread } from "@utils/unread";
 import { AppRegistry, Platform } from "react-native";
 import { nativeEvents } from "./native-events";
 import { runningPanicWipe, type PanicWipeResult } from "./panic-wipe";
-import { isPanicWipePending } from "./wipe-marker";
 
 // A watch that reads a version it does not know asks for the phone app, so a
 // change that breaks old readers bumps this.
@@ -24,7 +22,7 @@ const COALESCE_MS = 1_000;
 // Must match TASK_KEY in AirhopWatchTaskService.kt.
 const TASK_KEY = "Airhop.WatchPanic";
 
-type PanicOutcome = "erased" | "keys_kept" | "refused";
+type PanicOutcome = "erased" | "keys_kept";
 
 interface PanicAnswer {
   id: string;
@@ -35,22 +33,16 @@ type WipeRunner = () => Promise<PanicWipeResult>;
 
 // The answer rides on every later push: the watch keeps only the newest state,
 // so a count change right after it would otherwise replace it unread.
-function watchStatePayload(
-  unread: number,
-  panicAllowed: boolean,
-  answer: PanicAnswer | null,
-): string {
+function watchStatePayload(unread: number, answer: PanicAnswer | null): string {
   return JSON.stringify({
     v: STATE_VERSION,
     unread,
-    panic: panicAllowed,
     ...(answer ? { answer } : {}),
   });
 }
 
 let started = false;
-// False once native reports no watch link: the setting is hidden and nothing
-// retries.
+// False once native reports no watch link, so nothing retries.
 let linkAvailable = NativeAirhopWatch != null;
 let fallbackRunner: WipeRunner | null = null;
 let screenRunner: WipeRunner | null = null;
@@ -65,7 +57,6 @@ function currentPayload(): string {
   const chat = useChatStore.getState();
   return watchStatePayload(
     sumUnread(chat.unreadCounts, chat.mutedChannels),
-    useSettingsStore.getState().watchPanicEnabled,
     lastAnswer,
   );
 }
@@ -86,10 +77,6 @@ function pushNow(): void {
     }
     lastSent = null;
   });
-}
-
-export function watchLinkAvailable(): boolean {
-  return linkAvailable;
 }
 
 function schedulePush(): void {
@@ -118,46 +105,36 @@ export function answerPanicRequest(): Promise<void> {
   return inFlight;
 }
 
-// Takes until none is left. A request taken after a wipe gets that wipe's
-// outcome: the wipe has reset the setting that would now refuse it.
+// Takes until none is left. One wipe answers every request it took: a second
+// would only erase the first-run state the first one left.
 async function answerAll(): Promise<void> {
-  if (!NativeAirhopWatch) return;
-  let wiped: PanicOutcome | null = null;
+  const native = NativeAirhopWatch;
+  const fallback = fallbackRunner;
+  if (!native || fallback === null) return;
+  let outcome: PanicOutcome | null = null;
   let took = false;
   try {
     let id: string | null;
     do {
       again = false;
-      id = await NativeAirhopWatch.takePanicRequest().catch(() => null);
+      id = await native.takePanicRequest().catch(() => null);
       if (id === null) continue;
       took = true;
-      const outcome: PanicOutcome = wiped ?? (await outcomeOf(wipeFor()));
-      if (outcome !== "refused") wiped = outcome;
+      outcome ??= await wipe(screenRunner ?? fallback);
       lastAnswer = { id, outcome };
       pushNow();
     } while (id !== null || again);
   } finally {
     // Only after a take: ending with nothing taken could close the iOS
     // background task of a request still on its way.
-    if (took) await NativeAirhopWatch.endPanicRequest().catch(() => undefined);
+    if (took) await native.endPanicRequest().catch(() => undefined);
   }
 }
 
-// Null refuses. A wipe already running is joined, and one a dead session left
-// half done is finished, whatever the setting: the person asked for both.
-function wipeFor(): WipeRunner | null {
-  const running = runningPanicWipe();
-  if (running !== null) return () => running;
-  if (!isPanicWipePending() && !useSettingsStore.getState().watchPanicEnabled) {
-    return null;
-  }
-  return screenRunner ?? fallbackRunner;
-}
-
-async function outcomeOf(runner: WipeRunner | null): Promise<PanicOutcome> {
-  if (runner === null) return "refused";
+// Joins a wipe already running rather than starting a second.
+async function wipe(runner: WipeRunner): Promise<PanicOutcome> {
   try {
-    const { keysDestroyed } = await runner();
+    const { keysDestroyed } = await (runningPanicWipe() ?? runner());
     return keysDestroyed ? "erased" : "keys_kept";
   } catch {
     // The wipe marker stays set, so the next launch finishes the job.
@@ -173,9 +150,6 @@ export function startWatchLink(fallback: WipeRunner): void {
 
   pushNow();
   useChatStore.subscribe(schedulePush);
-  useSettingsStore.subscribe((state, prev) => {
-    if (state.watchPanicEnabled !== prev.watchPanicEnabled) pushNow();
-  });
 
   if (Platform.OS === "android") {
     AppRegistry.registerHeadlessTask(TASK_KEY, () => answerPanicRequest);

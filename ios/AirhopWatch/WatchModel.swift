@@ -129,7 +129,7 @@ final class WatchModel: NSObject {
       let shown = WatchStore.read(from: defaults)?.unread
       WatchStore.write(json, to: defaults)
       // The complication shows only the count, and reloads come from a daily
-      // budget, so a new permission or answer does not spend one.
+      // budget, so a new answer alone does not spend one.
       if next?.unread != shown {
         WidgetCenter.shared.reloadTimelines(ofKind: WatchStore.kind)
       }

@@ -4,7 +4,6 @@
 "watch_open_phone" = "अपने फ़ोन पर Airhop खोलें";
 "watch_phone_away" = "फ़ोन कनेक्ट नहीं है";
 "watch_panic" = "पैनिक वाइप";
-"watch_panic_off" = "इसे अपने फ़ोन पर Airhop में चालू करें";
 "watch_confirm_title" = "अपना फ़ोन मिटाएँ?";
 "watch_confirm_body" = "आपके फ़ोन की सभी कुंजियाँ, संदेश और ecash नष्ट कर देता है। इसे पलटा नहीं जा सकता।";
 "watch_wipe_now" = "अभी मिटाएँ";

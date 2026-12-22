@@ -104,7 +104,7 @@ Dependencies point down only: screens read stores and call the mesh service, the
 | [Lightning](#wallet-operations)                      | No                        | Yes                  | Top up or cash out through a mint the user chooses (NUT-04 / NUT-05)                                                                    |
 | [Wallet recovery](#recovery)                         | No                        | Yes                  | A 12-word phrase rebuilds the balance from the mints that signed it (NUT-13 / NUT-09)                                                   |
 | [Contact verification](#verifying-a-contact)         | Yes, QR or safety code    | n/a                  | A camera scan, or each reading their own six-word safety code to the other                                                              |
-| [Panic wipe](#panic-wipe)                            | Yes                       | Yes                  | Panic button on the You tab, or a paired watch if allowed. Destroys keys, messages, groups, board, prekeys                              |
+| [Panic wipe](#panic-wipe)                            | Yes                       | Yes                  | Panic button on the You tab, or a paired watch. Destroys keys, messages, groups, board, prekeys                                         |
 | [bitchat compatibility](#ground-rules)               | Yes                       | Yes                  | Same wire format both directions. Airhop-only types cross a bitchat mesh unread                                                         |
 
 ## 2. Identity
@@ -882,7 +882,7 @@ The app-switcher snapshot stays blank either way (iOS cover, Android recents).
 
 ### Panic wipe
 
-Triggered from the You tab. One tap opens a confirmation sheet; three quick taps skip it and wipe immediately. A paired watch can trigger it too, once allowed ([Smartwatch companions](#smartwatch-companions)). A second trigger while a wipe runs joins it.
+Triggered from the You tab. One tap opens a confirmation sheet; three quick taps skip it and wipe immediately. A paired watch can trigger it too ([Smartwatch companions](#smartwatch-companions)). A second trigger while a wipe runs joins it.
 
 1. Issue the delete of every private key in the keychain
 2. Clear or delete every MMKV partition, including the encrypted wallet file, without waiting for the keychain, so a stalled Keystore cannot hold the messages on disk
@@ -903,11 +903,11 @@ Two things are out of its reach, and the confirmation sheet names the second. Wi
 
 The Apple Watch and Wear OS apps are remotes for the phone, not mesh nodes: a watch has neither the battery nor the radio time to be a useful node, and the phone already is one. A watch holds no keys and no history. Notifications, rings included, reach it through the OS's own mirroring.
 
-The phone sends one small JSON state: the unread count the app icon badge shows, whether the watch may ask for a panic wipe, and how its last request ended. It travels as WatchConnectivity's application context on iOS (also sent as a message while the watch app is on screen) and as an urgent Data Layer item on Android, which Google may relay through its servers, so it carries nothing a message could be rebuilt from. Pushes coalesce to one a second, and an unchanged state is not sent again. A watch that cannot read the state's version asks for the phone app instead of showing a count. The count also shows as a complication on both watches and as a tile on Wear OS.
+The phone sends one small JSON state: the unread count the app icon badge shows, and how the watch's last panic request ended. It travels as WatchConnectivity's application context on iOS (also sent as a message while the watch app is on screen) and as an urgent Data Layer item on Android, which Google may relay through its servers, so it carries nothing a message could be rebuilt from. Pushes coalesce to one a second, and an unchanged state is not sent again. A watch that cannot read the state's version asks for the phone app instead of showing a count. The count also shows as a complication on both watches and as a tile on Wear OS.
 
-Panic from the watch is off until turned on under Privacy & security, a switch hidden where no watch can connect (Android without Google Play services or a Wear OS companion app). The watch confirms, then sends one request with a random ID, only while the phone is reachable. Nothing is queued: the phone drops a request it has not taken within 90 s. It acknowledges at once and decides in TypeScript: refused while the setting is off, otherwise the same wipe as the You tab. The answer returns in the state, keyed to the ID, and says whether the keys are gone. A watch that hears none within 90 s says it could not confirm, until a late answer replaces that.
+The watch confirms a panic wipe, then sends one request with a random ID, only while the phone is reachable. Nothing is queued: the phone drops a request it has not taken within 90 s. It acknowledges at once and runs the same wipe as the You tab. The answer returns in the state, keyed to the ID, and says whether the keys are gone. A watch that hears none within 90 s says it could not confirm, until a late answer replaces that.
 
-A request can wake a closed app. On Android it starts a headless JS task that wipes with no screen. On iOS it relaunches the app in the background, and the screen answers once mounted, so nothing boots under the identity being erased. A request during a wipe joins it, and one that finds a wipe a dead session left half done finishes it whatever the setting.
+A request can wake a closed app. On Android it starts a headless JS task that wipes with no screen. On iOS it relaunches the app in the background, and the screen answers once mounted, so nothing boots under the identity being erased. A request during a wipe joins it, and requests taken together share one wipe.
 
 ### Moving to a new phone
 

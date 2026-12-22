@@ -2014,7 +2014,6 @@ export const strings: Strings = {
   "settings.group.always_on": "Siempre activo",
   "settings.group.lock": "Bloqueo de la app",
   "settings.group.notifications": "Notificaciones",
-  "settings.group.watch": "Reloj",
   "settings.group.blocked": "Bloqueados",
   "settings.group.internet": "Internet",
   "settings.group.local": "Local",
@@ -2134,9 +2133,6 @@ export const strings: Strings = {
     "Primero configura un bloqueo de pantalla",
   "settings.security.app_lock_no_screen_lock_body":
     "El bloqueo de la app abre Airhop con el propio bloqueo de pantalla de tu teléfono, y este teléfono no tiene ninguno. Añade un código, un PIN o un patrón en los ajustes del teléfono y luego activa esto.",
-  "settings.security.watch_panic": "Borrado de emergencia desde el reloj",
-  "settings.security.watch_panic_desc":
-    "Permite que Airhop en tu reloj vinculado borre este teléfono. Cualquiera que lleve tu reloj desbloqueado podría usarlo.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "Respaldo por internet",

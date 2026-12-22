@@ -1984,7 +1984,6 @@ export const strings: Strings = {
   "settings.group.always_on": "ყოველთვის ჩართული",
   "settings.group.lock": "აპის დაბლოკვა",
   "settings.group.notifications": "შეტყობინებები",
-  "settings.group.watch": "საათი",
   "settings.group.blocked": "დაბლოკილი",
   "settings.group.internet": "ინტერნეტი",
   "settings.group.local": "ლოკალური",
@@ -2102,9 +2101,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "ჯერ დააყენე ეკრანის დაბლოკვა",
   "settings.security.app_lock_no_screen_lock_body":
     "აპის დაბლოკვა Airhop-ს ტელეფონის საკუთარი ეკრანის დაბლოკვით ხსნის, ამ ტელეფონს კი ის არ აქვს. დაამატე კოდი, PIN ან ნიმუში ტელეფონის პარამეტრებში და მერე ჩართე ეს.",
-  "settings.security.watch_panic": "საგანგებო წაშლა საათიდან",
-  "settings.security.watch_panic_desc":
-    "Airhop-ს დაწყვილებულ საათზე ამ ტელეფონის წაშლის საშუალებას აძლევს. მისი გამოყენება შეუძლია ნებისმიერს, ვისაც თქვენი განბლოკილი საათი უკეთია.",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "ინტერნეტზე გადასვლა",

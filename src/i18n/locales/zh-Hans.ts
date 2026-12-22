@@ -1844,7 +1844,6 @@ export const strings: Strings = {
   "settings.group.always_on": "始终开启",
   "settings.group.lock": "应用锁",
   "settings.group.notifications": "通知",
-  "settings.group.watch": "手表",
   "settings.group.blocked": "已屏蔽",
   "settings.group.internet": "互联网",
   "settings.group.local": "本地",
@@ -1952,9 +1951,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "请先设置屏幕锁",
   "settings.security.app_lock_no_screen_lock_body":
     "应用锁用手机自身的屏幕锁打开 Airhop，而这台手机没有设置屏幕锁。请在手机设置中添加密码、PIN 码或图案，然后再开启此项。",
-  "settings.security.watch_panic": "从手表紧急抹除",
-  "settings.security.watch_panic_desc":
-    "允许已配对手表上的 Airhop 抹除这部手机。任何戴着你已解锁手表的人都能使用它。",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "互联网回退",

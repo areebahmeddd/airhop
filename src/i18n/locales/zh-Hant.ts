@@ -1846,7 +1846,6 @@ export const strings: Strings = {
   "settings.group.always_on": "永遠開啟",
   "settings.group.lock": "App 鎖",
   "settings.group.notifications": "通知",
-  "settings.group.watch": "手錶",
   "settings.group.blocked": "已封鎖",
   "settings.group.internet": "網際網路",
   "settings.group.local": "本機",
@@ -1955,9 +1954,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "請先設定螢幕鎖",
   "settings.security.app_lock_no_screen_lock_body":
     "App 鎖用手機本身的螢幕鎖開啟 Airhop，而這支手機沒有設定螢幕鎖。請在手機設定中加入密碼、PIN 碼或圖形，然後再開啟此項。",
-  "settings.security.watch_panic": "從手錶緊急抹除",
-  "settings.security.watch_panic_desc":
-    "允許已配對手錶上的 Airhop 抹除這支手機。任何戴著你已解鎖手錶的人都能使用。",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "網路備援",

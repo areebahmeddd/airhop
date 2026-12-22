@@ -4,7 +4,6 @@
   <string name="watch_open_phone">Buka Airhop di ponsel Anda</string>
   <string name="watch_phone_away">Ponsel tidak tersambung</string>
   <string name="watch_panic">Pembersihan darurat</string>
-  <string name="watch_panic_off">Aktifkan ini di Airhop pada ponsel Anda</string>
   <string name="watch_confirm_title">Bersihkan ponsel Anda?</string>
   <string name="watch_confirm_body">Memusnahkan semua kunci, pesan, dan ecash di ponsel Anda. Tindakan ini tidak bisa dibatalkan.</string>
   <string name="watch_wipe_now">Bersihkan sekarang</string>

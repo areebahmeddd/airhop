@@ -1844,7 +1844,6 @@ export const strings: Strings = {
   "settings.group.always_on": "เปิดอยู่เสมอ",
   "settings.group.lock": "ล็อกแอป",
   "settings.group.notifications": "การแจ้งเตือน",
-  "settings.group.watch": "นาฬิกา",
   "settings.group.blocked": "ถูกบล็อก",
   "settings.group.internet": "อินเทอร์เน็ต",
   "settings.group.local": "ภายใน",
@@ -1956,9 +1955,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "ตั้งการล็อกหน้าจอก่อน",
   "settings.security.app_lock_no_screen_lock_body":
     "ล็อกแอปเปิด Airhop ด้วยการล็อกหน้าจอของโทรศัพท์เอง และโทรศัพท์เครื่องนี้ยังไม่มี เพิ่มรหัสผ่าน PIN หรือรูปแบบในการตั้งค่าโทรศัพท์ แล้วจึงเปิดตัวเลือกนี้",
-  "settings.security.watch_panic": "ล้างข้อมูลฉุกเฉินจากนาฬิกา",
-  "settings.security.watch_panic_desc":
-    "ให้ Airhop บนนาฬิกาที่จับคู่ไว้ล้างข้อมูลโทรศัพท์เครื่องนี้ได้ ใครก็ตามที่สวมนาฬิกาของคุณขณะปลดล็อกอยู่สามารถใช้ได้",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "อินเทอร์เน็ตสำรอง",

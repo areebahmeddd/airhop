@@ -1925,7 +1925,6 @@ export const strings: Strings = {
   "settings.group.always_on": "সবসময় চালু",
   "settings.group.lock": "অ্যাপ লক",
   "settings.group.notifications": "বিজ্ঞপ্তি",
-  "settings.group.watch": "ঘড়ি",
   "settings.group.blocked": "ব্লক করা",
   "settings.group.internet": "ইন্টারনেট",
   "settings.group.local": "স্থানীয়",
@@ -2039,9 +2038,6 @@ export const strings: Strings = {
   "settings.security.app_lock_no_screen_lock": "আগে একটি স্ক্রিন লক সেট করুন",
   "settings.security.app_lock_no_screen_lock_body":
     "অ্যাপ লক আপনার ফোনের নিজস্ব স্ক্রিন লক দিয়ে Airhop খোলে, আর এই ফোনে কোনো স্ক্রিন লক নেই। ফোনের সেটিংসে একটি পাসকোড, পিন বা প্যাটার্ন যোগ করুন, তারপর এটি চালু করুন।",
-  "settings.security.watch_panic": "ঘড়ি থেকে জরুরি মোছা",
-  "settings.security.watch_panic_desc":
-    "আপনার জোড়া লাগানো ঘড়ির Airhop-কে এই ফোন মুছে ফেলতে দেয়। আপনার আনলক করা ঘড়ি যিনি পরে আছেন, তিনিই এটি ব্যবহার করতে পারবেন।",
 
   // ---- Settings: network and relays ----
   "settings.network.internet": "ইন্টারনেট বিকল্প",
