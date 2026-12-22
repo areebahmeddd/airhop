@@ -55,10 +55,9 @@ describe.each(CODES)("%s", (code) => {
   });
 
   it("uses the same placeholders as English in every string", () => {
-    // The interpolation contract: `{amount}` in English must survive into every
-    // translation, in any position, or the value silently never appears. Order
-    // goes unchecked: reordering is exactly what translators need to be free to
-    // do, and why placeholders are named, never positional.
+    // `{amount}` in English must survive into every translation, or the value
+    // silently never appears. Order goes unchecked, since translators need to
+    // reorder.
     const mismatched: string[] = [];
     for (const [key, source] of Object.entries(en.strings)) {
       const expected = placeholders(source);
@@ -73,15 +72,9 @@ describe.each(CODES)("%s", (code) => {
   });
 
   it("invents no placeholders in any plural form", () => {
-    // Deliberately a subset rule, not the exact-match rule used for plain
-    // strings above. The exact-one form may legitimately drop the count:
-    // English itself says "Someone nearby" for `=1` and "{count} people
-    // nearby" for the rest, and other languages inline the number in different
-    // forms again.
-    //
-    // What is never legitimate is a placeholder nothing will fill. `count` is
-    // always allowed because tPlural injects it whether or not the caller
-    // passes it.
+    // A subset rule, unlike the strings above: the exact-one form may drop the
+    // count ("Someone nearby"). What is never right is a placeholder nothing
+    // will fill. `count` is always allowed because tPlural injects it.
     const invented: string[] = [];
     for (const [key, forms] of Object.entries(en.plurals)) {
       const allowed = new Set(["count"]);

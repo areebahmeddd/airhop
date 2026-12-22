@@ -34,10 +34,8 @@ import { useSharedStyles } from "./settings-primitives";
 // Keys, translated on render.
 //
 // There is no "System default" row. An untouched install already follows the
-// phone (see ThemePreference), so the row would only ever restate what the tick
-// is already sitting on, and asking someone to choose between "dark" and "dark
-// because your phone is" is a choice about plumbing, not about appearance.
-// Picking a side here pins it; not picking one keeps tracking the phone.
+// phone (see ThemePreference), so the row would only restate the tick. Picking
+// a side here pins it.
 const THEME_META: Record<
   ResolvedTheme,
   {
@@ -237,7 +235,7 @@ export default function AppearanceSheet({
                     if (!needsRelaunch(code)) onClose();
                   }}
                   accessibilityRole="button"
-                  accessibilityState={{ selected, disabled: false }}
+                  accessibilityState={{ selected }}
                   accessibilityLabel={
                     pending
                       ? T("settings.language.pending_a11y", {

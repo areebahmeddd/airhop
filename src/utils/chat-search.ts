@@ -2,9 +2,7 @@
 // content matches ("Messages") for the search bar above the chat list.
 //
 // Deterministic scoring only: prefix match > word-boundary match > any
-// substring match, recency as the tiebreaker within a score tier. No fuzzy
-// matching, no external dependency: this is what the query actually needs
-// to read as "top hits" instead of a raw chronological dump.
+// substring match, recency as the tiebreaker within a score tier.
 
 import {
   hasRemoteMediaMarkerPrefix,

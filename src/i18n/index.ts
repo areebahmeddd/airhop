@@ -332,8 +332,7 @@ export function needsRelaunch(pref: LanguagePreference): boolean {
 
 // Pinning direction to the app's language matters even for a left-to-right one:
 // React Native otherwise mirrors the whole layout on a device set to Arabic or
-// Hebrew, putting English text in a right-to-left frame. Pinned, the app looks
-// the same everywhere, the guarantee the bundled catalog gives the text.
+// Hebrew, putting English text in a right-to-left frame.
 //
 // Takes effect on the next launch, so the language is recorded for `initI18n`
 // to read back. Called at boot and again whenever the wanted language moves,
@@ -510,9 +509,8 @@ function formatCount(language: LanguageCode, count: number): string {
     try {
       format = new Intl.NumberFormat(`${language}-u-nu-latn`);
     } catch {
-      // Hermes carries a partial Intl and an OEM may carry less. A plain
-      // decimal is a worse number than a grouped one, and far better than a
-      // screen that throws while rendering a list.
+      // Hermes carries a partial Intl. An ungrouped number beats a screen that
+      // throws.
       format = { format: (n: number) => String(n) } as Intl.NumberFormat;
     }
     COUNT_FORMATS.set(language, format);
@@ -545,11 +543,8 @@ function getTPlural(language: LanguageCode): PluralTranslator {
   if (translator === undefined) {
     translator = (key, count, vars) => {
       const forms = catalogFor(language).plurals[key];
-      // The exact match first, as ICU orders it. The `?? forms.other` is
-      // unreachable while `catalog.test.ts` holds every catalog to
-      // `PLURAL_CATEGORIES`, and kept because the type cannot prove it: every
-      // category but `other` is optional, and `other` is the one CLDR
-      // guarantees everywhere.
+      // The exact match first, as ICU orders it. `?? forms.other` is for the
+      // type, which makes every category but `other` optional.
       const template =
         (count === 1 ? forms["=1"] : undefined) ??
         forms[selectPlural(language, count)] ??

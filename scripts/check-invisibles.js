@@ -3,20 +3,11 @@
 //
 //   node scripts/check-invisibles.js
 //
-// Why this exists. A literal control byte where an escape sequence was meant
-// (a character class intended as `[\x00-\x1f]` holding the raw bytes, a word
-// boundary holding a backspace) makes a regex silently match nothing, so the
-// check it guards accepts everything. The same byte makes git treat the file as
-// binary, so no diff of it is readable in review, and nothing in the toolchain
-// objects.
-//
-// The wider case is Trojan Source (CVE-2021-42574): bidirectional overrides and
-// zero-width characters let source read one way to a human and compile another.
-// Both failures share a root, which is why one check covers them. A character
-// that cannot be seen cannot be reviewed.
-//
-// Escape sequences are unaffected. Written in source, an escape is a backslash
-// followed by printable characters. Only the literal byte is refused.
+// A literal control byte where an escape sequence was meant makes a regex
+// silently match nothing, and makes git treat the file as binary, so its diff
+// cannot be reviewed. Bidirectional overrides and zero-width characters let
+// source read one way to a human and compile another (Trojan Source,
+// CVE-2021-42574). Only the literal character is refused, never its escape.
 //
 // Translation catalogs carry one narrow exemption, set out at LOCALE_ALLOWED.
 

@@ -48,7 +48,7 @@ React landing page for [airhop.1mindlabs.org](https://airhop.1mindlabs.org).
 
 ## Internationalization
 
-The site ships in 54 languages: Amharic, Arabic, Assamese, Bengali, Burmese, Chinese (Simplified), Chinese (Traditional), Dutch, English, Filipino, French, Georgian, German, Greek, Gujarati, Haitian Creole, Hausa, Hindi, Indonesian, Italian, Japanese, Kannada, Khmer, Korean, Kurdish (Kurmanji), Kurdish (Sorani), Lao, Malagasy, Malay, Malayalam, Marathi, Nepali, Odia, Oromo, Pashto, Persian, Polish, Portuguese (Brazil), Portuguese (Portugal), Punjabi, Russian, Sinhala, Somali, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Tigrinya, Turkish, Ukrainian, Urdu and Vietnamese.
+The site ships in Amharic, Arabic, Assamese, Bengali, Burmese, Chinese (Simplified), Chinese (Traditional), Dutch, English, Filipino, French, Georgian, German, Greek, Gujarati, Haitian Creole, Hausa, Hindi, Indonesian, Italian, Japanese, Kannada, Khmer, Korean, Kurdish (Kurmanji), Kurdish (Sorani), Lao, Malagasy, Malay, Malayalam, Marathi, Nepali, Odia, Oromo, Pashto, Persian, Polish, Portuguese (Brazil), Portuguese (Portugal), Punjabi, Russian, Sinhala, Somali, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Tigrinya, Turkish, Ukrainian, Urdu and Vietnamese.
 
 There is no i18n library. Catalogs are TypeScript modules in `src/i18n/locales/`, with `en.ts` as the source of truth, following the same design as the app: [`.github/skills/i18n.md`](../.github/skills/i18n.md).
 

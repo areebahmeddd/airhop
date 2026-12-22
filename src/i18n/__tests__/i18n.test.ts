@@ -275,18 +275,14 @@ describe("a line built only from values", () => {
   const LRM = "\u200e";
   const vars = { sender: "\u0623\u062d\u0645\u062f", preview: "hi" };
 
-  it("leads with the mark for its language's direction", () => {
+  it("leads with the mark for its language's direction, not the frame's", () => {
     // Isolates are skipped when a paragraph picks its direction, so without a
-    // mark "{sender}: {preview}" reads left to right in Arabic too.
+    // mark "{sender}: {preview}" reads left to right in Arabic too. A
+    // notification leaves the app's frame, so the frame has no say.
+    expect(I18nManager.isRTL).toBe(false);
     expect(translatorFor("ar")("notif.channel_message", vars)[0]).toBe(RLM);
     expect(translatorFor("fa")("notif.channel_message", vars)[0]).toBe(RLM);
     expect(translatorFor("en")("notif.channel_message", vars)[0]).toBe(LRM);
-  });
-
-  it("follows the language, not the frame it is drawn in", () => {
-    // A notification leaves the app's frame; the line is in its language.
-    expect(I18nManager.isRTL).toBe(false);
-    expect(translatorFor("ur")("notif.channel_message", vars)[0]).toBe(RLM);
   });
 
   it("marks any value-only template, not only the notification line", () => {

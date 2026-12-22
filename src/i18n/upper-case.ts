@@ -6,8 +6,7 @@
 // honoring its locale argument on both platforms.
 //
 // Georgian is left as written. Its capitals (Mtavruli) are not a heading style,
-// and older Android fonts lack the glyphs. Scripts without case pass through
-// `toUpperCase` untouched anyway.
+// and older Android fonts lack the glyphs.
 
 import { LANGUAGES, type LanguageCode } from "./languages";
 
