@@ -875,7 +875,7 @@ export const strings: Strings = {
   "chat.contact.verified_desc_compared": "ምስኦም ኮድ ኣነጻጺርኩም",
   "chat.contact.not_verified": "ዘይተረጋገጸ",
   "chat.contact.not_verified_desc":
-    "ብሓቂ ንሳቶም ምዃኖም ንምርግጋጽ፣ ኮዶም ኣንብቡ፣ ወይ ብተሌፎን ኮድ ኣነጻጽሩ",
+    "ብሓቂ ንሳቶም ምዃኖም ንምርግጋጽ፣ ብካሜራ ኮዶም ኣንብቡ፣ ወይ ብተሌፎን ኮድ ኣነጻጽሩ",
   "chat.contact.e2ee": "ካብ ጫፍ ክሳብ ጫፍ ዝተመስጠረ",
   "chat.contact.e2ee_nostr":
     "ብመገዲ NIP-17 gift wrap ዝተጠቕለለ፣ ስለዚ ሪለያት ከንብብዎ ኣይክእሉን",
@@ -1011,7 +1011,7 @@ export const strings: Strings = {
   "mesh.banner.bluetooth_off": "ብሉቱዝ ጠፊኡ · መርበብ ኣይሰርሕን",
   "mesh.banner.bluetooth_off_wifi": "ብሉቱዝ ጠፊኡ · መርበብ ብመገዲ Wi-Fi ይሰርሕ ኣሎ",
   "mesh.banner.permission_needed": "ፍቓድ ብሉቱዝ የድሊ",
-  "mesh.banner.blocked": "ብሉቱዝ ተኣጊዱ · ኣብ ቅጥዕታት ፍቐድዎ",
+  "mesh.banner.blocked": "ብሉቱዝ ኣይተፈቕደን · ኣብ ቅጥዕታት ፍቐድዎ",
   "mesh.banner.advertising_unsupported": "እዚ ስልኪ ንኻልኦት ይርኢ፣ ግን ክርከብ ኣይክእልን",
   "mesh.banner.paused": "መርበብ ደው ኢሉ · ኣብ ዕረፍቲ ኢኹም",
   "mesh.banner.location_off": "ኣቀማምጣ ጠፊኡ · ቻነላት ቦታ ኣብ ቀረባ ጥራይ ይበጽሑ",
@@ -1784,15 +1784,15 @@ export const strings: Strings = {
   "contacts.verify.choose_title": "ብኸመይ ክተረጋግጹ ትደልዩ?",
   "contacts.verify.choose_body":
     "ክልቲኦም ኣብዚ ስልኪ ዘለዉ መፍትሕታት ብሓቂ ናይ {name} ምዃኖም የረጋግጹ።",
-  "contacts.verify.method_scan": "ኮዶም ኣንብብ",
+  "contacts.verify.method_scan": "ብካሜራ ኮዶም ኣንብብ",
   "contacts.verify.method_scan_sub": "ምሳኹም ኣብዚ ኣለዉ",
   "contacts.verify.method_compare": "ኮድ ኣነጻጽር",
   "contacts.verify.method_compare_sub": "ብተሌፎን ንሓድሕድኩም ኣንብብዎ",
   "contacts.verify.no_keys":
-    "ገና ናይዚ ርክብ መፍትሕታት የለን። መልእኽቲ ስደዱሎም፣ ወይ ምስ ተራኸብኩም ኮዶም ኣንብቡ።",
+    "ገና ናይዚ ርክብ መፍትሕታት የለን። መልእኽቲ ስደዱሎም፣ ወይ ምስ ተራኸብኩም ብካሜራ ኮዶም ኣንብቡ።",
   "contacts.verify.compare_title": "ነዚኣቶም ንሓድሕድኩም ኣንብቡ",
   "contacts.verify.compare_body":
-    "ኣብ ስልኮም ክፍትሹዎ ኮድኩም ናብ {name} ኣንብቡ። ድሕሪኡ እቲ ዘንበብዎ ኮድ ምስቲ ኣብዚ ዘሎ ኮዶም ኣነጻጽሩ። ነፍሲ ወከፍኩም ነቲ ካልእ ኣብ ናይ ገዛእ ርእስኹም ስልኪ ከም ዝተረጋገጸ ምልክት ትገብሩ። bitchat ከምዚ ዓይነት ቃላት ኣየርእይን፣ ስለዚ ኣብ ክንድኡ ኮዶም ኣንብቡ።",
+    "ኣብ ስልኮም ክፍትሹዎ ኮድኩም ናብ {name} ኣንብቡ። ድሕሪኡ እቲ ዘንበብዎ ኮድ ምስቲ ኣብዚ ዘሎ ኮዶም ኣነጻጽሩ። ነፍሲ ወከፍኩም ነቲ ካልእ ኣብ ናይ ገዛእ ርእስኹም ስልኪ ከም ዝተረጋገጸ ምልክት ትገብሩ። bitchat ከምዚ ዓይነት ቃላት ኣየርእይን፣ ስለዚ ኣብ ክንድኡ ብካሜራ ኮዶም ኣንብቡ።",
   "contacts.verify.your_code": "ኮድኩም",
   "contacts.verify.their_code": "ኮዶም",
   "contacts.verify.codes_match": "ኮዶም ይሰማማዕ",

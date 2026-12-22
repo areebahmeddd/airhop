@@ -17,7 +17,7 @@ import { LANGUAGES, type LanguageCode } from "./languages";
 
 // Greek letters only, so a Latin "Café" in a Greek heading keeps its accent.
 const GREEK = "[\\u0370-\\u03FF\\u1F00-\\u1FFF]";
-const HIATUS = /([ΑΕΟΥΗ])\u0301([ΙΥ])(?!\u0308)/gu;
+const HIATUS = /([ΑΕΗΙΟΥΩ])\u0301([ΙΥ])(?!\u0308)/gu;
 const GREEK_ACCENT = new RegExp(`(${GREEK}\\u0308?)\\u0301`, "gu");
 
 function greekUpperCase(text: string): string {

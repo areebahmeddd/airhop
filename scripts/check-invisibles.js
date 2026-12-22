@@ -40,7 +40,7 @@ const SKIPPED = [/^ios\/Frameworks\//, /^assets\/data\//];
 const LOCALE_FILE =
   /(^|\/)i18n\/locales\/|\.lproj\/|(^|\/)res\/values-[^/]+\/[^/]+\.xml$/;
 
-// Joiners and direction marks. Persian, Pashto, Devanagari and Sinhala spell
+// Joiners and direction marks. Persian, Pashto and several Indic scripts spell
 // words with them, and unlike the bidi overrides they reorder nothing. Nothing
 // else in FORBIDDEN is relaxed.
 const LOCALE_ALLOWED = new Set([0x200c, 0x200d, 0x200e, 0x200f]);

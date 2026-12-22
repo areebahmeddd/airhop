@@ -430,8 +430,8 @@ describe("the pseudolocale bounds every real translation", () => {
 // left that could disagree with the number beside it: an undo-send picker
 // listing "۲ ثانیه" above a rendered "5 ثانیه".
 //
-// Both halves are checked, because a bare locale resolves to `beng` for Bengali,
-// `mymr` for Burmese and `arabext` for Persian.
+// Both halves are checked, because a bare locale can resolve to its own digits,
+// as Bengali does to `beng`.
 describe("numerals", () => {
   // Any decimal digit but 0 to 9, whatever its script; Ethiopic numerals are
   // not decimal digits to Unicode, so they are named.

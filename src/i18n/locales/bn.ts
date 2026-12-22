@@ -798,8 +798,8 @@ export const strings: Strings = {
   "chat.live_video.ending": "শেষ করা হচ্ছে…",
   "chat.live_video.end_title": "লাইভ ভিডিও শেষ করবেন?",
   "chat.live_video.end_body":
-    "শেষ করলে রেকর্ডিং এই চ্যাটে থাকবে। বাতিল করলে যারা দেখছেন সবাইকে এটি মুছে ফেলতে বলা হবে।",
-  "chat.live_video.discard": "বাতিল করুন",
+    "শেষ করলে রেকর্ডিং এই চ্যাটে থাকবে। মুছলে যারা দেখছেন সবাইকেও এটি মুছে ফেলতে বলা হবে।",
+  "chat.live_video.discard": "রেকর্ডিং মুছুন",
   "chat.live_video.keep": "স্ট্রিম চালিয়ে যান",
   "chat.live_video.audience_room": "ব্লুটুথ সীমার মধ্যে সবাই দেখতে পারবেন।",
   "chat.live_video.audience_dm": "শুধু {name} দেখতে পারবেন।",

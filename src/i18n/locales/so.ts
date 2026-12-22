@@ -955,7 +955,7 @@ export const strings: Strings = {
   "chat.contact.verified_desc_compared": "Waxaad isbarbar dhigteen koodhadh",
   "chat.contact.not_verified": "Lama xaqiijin",
   "chat.contact.not_verified_desc":
-    "Akhri koodhkooda, ama isbarbar dhiga mid inta aad wicitaan ku jirtaan, si aad u hubiso inay run ahaantii iyaga yihiin",
+    "Kamaradda ku akhri koodhkooda, ama isbarbar dhiga mid inta aad wicitaan ku jirtaan, si aad u hubiso inay run ahaantii iyaga yihiin",
   "chat.contact.e2ee": "Laga sireeyay dhinac ilaa dhinac",
   "chat.contact.e2ee_nostr":
     "Waxaa lagu duubay NIP-17, sidaa darteed xarumaha Nostr ma akhrin karaan",
@@ -1947,15 +1947,15 @@ export const strings: Strings = {
   "contacts.verify.choose_title": "Sidee baad rabtaa inaad u hubiso?",
   "contacts.verify.choose_body":
     "Labaduba waxay caddeeyaan in furayaasha taleefankan ku jira ay dhab ahaan yihiin kuwa {name}.",
-  "contacts.verify.method_scan": "Akhri koodhkooda",
+  "contacts.verify.method_scan": "Kamaradda ku akhri koodhkooda",
   "contacts.verify.method_scan_sub": "Way kula joogaan",
   "contacts.verify.method_compare": "Isbarbar dhig koodh",
   "contacts.verify.method_compare_sub": "Isu akhriya wicitaan dhexdiisa",
   "contacts.verify.no_keys":
-    "Weli ma jiraan furayaal xiriirkan. Fariin u dir, ama akhri koodhkooda marka aad kulantaan.",
+    "Weli ma jiraan furayaal xiriirkan. Fariin u dir, ama kamaradda ku akhri koodhkooda marka aad kulantaan.",
   "contacts.verify.compare_title": "Kuwan isu akhriya",
   "contacts.verify.compare_body":
-    "Koodhkaaga {name} u akhri si ay ugu hubiyaan taleefankooda. Kadib isbarbar dhig koodhka ay akhriyaan iyo koodhkooda halkan ku qoran. Midkiin kastaa wuxuu kan kale ku calaamadeeyaa “la xaqiijiyay” taleefankiisa. bitchat ma muujiyo erayadan oo kale, sidaa darteed taa beddelkeeda akhri koodhkooda.",
+    "Koodhkaaga {name} u akhri si ay ugu hubiyaan taleefankooda. Kadib isbarbar dhig koodhka ay akhriyaan iyo koodhkooda halkan ku qoran. Midkiin kastaa wuxuu kan kale ku calaamadeeyaa “la xaqiijiyay” taleefankiisa. bitchat ma muujiyo erayadan oo kale, sidaa darteed taa beddelkeeda kamaradda ku akhri koodhkooda.",
   "contacts.verify.your_code": "Koodhkaaga",
   "contacts.verify.their_code": "Koodhkooda",
   "contacts.verify.codes_match": "Koodhkoodu wuu waafaqsan yahay",

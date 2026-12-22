@@ -227,7 +227,7 @@ export const strings: Strings = {
   "chat.channels.teleported_tag": "{level}  ·  từ xa",
 
   // ---- Chats: direct message list ----
-  "chat.dm.clear": "Xóa cuộc trò chuyện",
+  "chat.dm.clear": "Xóa tin nhắn",
   "chat.dm.remove_contact": "Gỡ liên hệ",
   "chat.dm.block": "Chặn nút mạng này",
   "chat.dm.block_confirm": "Chặn",

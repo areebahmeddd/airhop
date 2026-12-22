@@ -816,8 +816,8 @@ export const strings: Strings = {
   "chat.live_video.ending": "სრულდება…",
   "chat.live_video.end_title": "დავასრულოთ პირდაპირი ვიდეო?",
   "chat.live_video.end_body":
-    "დასრულებისას ჩანაწერი ამ ჩატში რჩება. გაუქმებისას ყველა მაყურებელს ეთხოვება მისი წაშლა.",
-  "chat.live_video.discard": "გაუქმება",
+    "დასრულებისას ჩანაწერი ამ ჩატში რჩება. წაშლისას ყველა მაყურებელსაც ეთხოვება მისი წაშლა.",
+  "chat.live_video.discard": "ჩანაწერის წაშლა",
   "chat.live_video.keep": "გაგრძელება",
   "chat.live_video.audience_room":
     "ბლუთუზის დიაპაზონში მყოფ ყველას შეუძლია ყურება.",

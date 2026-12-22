@@ -794,8 +794,8 @@ export const strings: Strings = {
   "chat.live_video.ending": "ଶେଷ ହେଉଛି…",
   "chat.live_video.end_title": "ଲାଇଭ ଭିଡିଓ ଶେଷ କରିବେ?",
   "chat.live_video.end_body":
-    "ଶେଷ କଲେ ରେକର୍ଡିଂ ଏହି ଚାଟରେ ରହେ। ବାତିଲ କଲେ ଦେଖୁଥିବା ସମସ୍ତଙ୍କୁ ଏହାକୁ ହଟାଇବାକୁ କୁହାଯାଏ।",
-  "chat.live_video.discard": "ବାତିଲ କରନ୍ତୁ",
+    "ଶେଷ କଲେ ରେକର୍ଡିଂ ଏହି ଚାଟରେ ରହେ। ହଟାଇଲେ ଦେଖୁଥିବା ସମସ୍ତଙ୍କୁ ମଧ୍ୟ ଏହାକୁ ହଟାଇବାକୁ କୁହାଯାଏ।",
+  "chat.live_video.discard": "ରେକର୍ଡିଂ ହଟାଇ ଦିଅନ୍ତୁ",
   "chat.live_video.keep": "ଷ୍ଟ୍ରିମିଂ ଜାରି ରଖନ୍ତୁ",
   "chat.live_video.audience_room": "ବ୍ଲୁଟୁଥ ପରିସର ଭିତରେ ଥିବା ସମସ୍ତେ ଦେଖିପାରିବେ।",
   "chat.live_video.audience_dm": "କେବଳ {name} ଦେଖିପାରିବେ।",

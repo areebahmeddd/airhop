@@ -232,7 +232,7 @@ export const strings: Strings = {
   "chat.channels.teleported_tag": "{level}  ·  amehamishwa",
 
   // ---- Chats: direct message list ----
-  "chat.dm.clear": "Futa gumzo",
+  "chat.dm.clear": "Futa jumbe",
   "chat.dm.remove_contact": "Ondoa anwani",
   "chat.dm.block": "Zuia peer huyu",
   "chat.dm.block_confirm": "Zuia",

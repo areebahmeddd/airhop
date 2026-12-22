@@ -497,7 +497,7 @@ export function isPluralKey(key: string): key is PluralKey {
 // Georgian by thin space. The digits are not, because `utils/format.ts` pins
 // machine data to Latin and `catalog.test.ts` forbids a catalog its own
 // numerals; a locale-native digit here would be the one source of a second digit
-// system in one sentence. Bengali, Burmese and Persian are the three affected.
+// system in one sentence.
 //
 // Requested through the BCP-47 extension rather than the `numberingSystem`
 // option, for the reason `latinLocale()` gives: Hermes ships a partial Intl, and

@@ -231,7 +231,7 @@ export const strings: Strings = {
   "chat.channels.teleported_tag": "{level}  ·  avy lavitra",
 
   // ---- Chats: direct message list ----
-  "chat.dm.clear": "Fafao ny resaka",
+  "chat.dm.clear": "Fafao ny hafatra",
   "chat.dm.remove_contact": "Esory ny fifandraisana",
   "chat.dm.block": "Sakano ity teboka ity",
   "chat.dm.block_confirm": "Sakano",

@@ -224,7 +224,7 @@ export const strings: Strings = {
   "chat.channels.teleported_tag": "{level}  ·  দূৰৰ পৰা",
 
   // ---- Chats: direct message list ----
-  "chat.dm.clear": "চেট মচক",
+  "chat.dm.clear": "বাৰ্তা মচক",
   "chat.dm.remove_contact": "সম্পৰ্ক আঁতৰাওক",
   "chat.dm.block": "এই লোকজনক অৱৰোধ কৰক",
   "chat.dm.block_confirm": "অৱৰোধ কৰক",
@@ -1256,7 +1256,7 @@ export const strings: Strings = {
     "{mint} টাকশালৰ পৰা সংৰক্ষণ কৰা হ'ল, কিন্তু ই এতিয়াও খৰচ হোৱা নাই বুলি টাকশালে নিশ্চিত কৰা নাই। ইয়াৰ স্বাক্ষৰ শুদ্ধ, সেয়ে ট'কেনটো প্ৰকৃত। আপুনি অনলাইন হোৱাৰ লগে লগে ইয়াক টাকশালৰ সৈতে স্বয়ংক্ৰিয়ভাৱে নিশ্চিত কৰা হয়।",
   "wallet.receive.dleq_ok": "টাকশালৰ স্বাক্ষৰ শুদ্ধ, সেয়ে ট'কেনটো প্ৰকৃত।",
   "wallet.receive.dleq_warning":
-    "অনলাইনত নিশ্চিত নোহোৱালৈকে, তত্ত্বগতভাৱে প্ৰেৰকে ইয়াক আন ঠাইত খৰচ কৰিব পাৰিলেহেঁতেন।",
+    "অনলাইনত নিশ্চিত নোহোৱালৈকে, তত্ত্বগতভাৱে প্ৰেৰকে ইয়াক আন ঠাইত খৰচ কৰি থাকিব পাৰে।",
   "wallet.receive.failed": "লাভ কৰিব পৰা নগ'ল",
   "wallet.receive.title": "ecash লাভ কৰক",
   "wallet.receive.body":

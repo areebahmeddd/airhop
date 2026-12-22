@@ -788,8 +788,8 @@ export const strings: Strings = {
   "chat.live_video.ending": "ਖਤਮ ਹੋ ਰਿਹਾ ਹੈ…",
   "chat.live_video.end_title": "ਲਾਈਵ ਵੀਡੀਓ ਖਤਮ ਕਰਨੀ ਹੈ?",
   "chat.live_video.end_body":
-    "ਖਤਮ ਕਰਨ ਨਾਲ ਰਿਕਾਰਡਿੰਗ ਇਸੇ ਚੈਟ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ। ਰੱਦ ਕਰਨ ਨਾਲ ਦੇਖ ਰਹੇ ਸਾਰੇ ਲੋਕਾਂ ਨੂੰ ਇਸਨੂੰ ਮਿਟਾਉਣ ਲਈ ਕਿਹਾ ਜਾਂਦਾ ਹੈ।",
-  "chat.live_video.discard": "ਰੱਦ ਕਰੋ",
+    "ਖਤਮ ਕਰਨ ਨਾਲ ਰਿਕਾਰਡਿੰਗ ਇਸੇ ਚੈਟ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ। ਮਿਟਾਉਣ ਨਾਲ ਦੇਖ ਰਹੇ ਸਾਰੇ ਲੋਕਾਂ ਨੂੰ ਵੀ ਇਸਨੂੰ ਮਿਟਾਉਣ ਲਈ ਕਿਹਾ ਜਾਂਦਾ ਹੈ।",
+  "chat.live_video.discard": "ਰਿਕਾਰਡਿੰਗ ਮਿਟਾਓ",
   "chat.live_video.keep": "ਸਟ੍ਰੀਮ ਜਾਰੀ ਰੱਖੋ",
   "chat.live_video.audience_room": "ਬਲੂਟੁੱਥ ਦੀ ਰੇਂਜ ਵਿੱਚ ਹਰ ਕੋਈ ਦੇਖ ਸਕਦਾ ਹੈ।",
   "chat.live_video.audience_dm": "ਸਿਰਫ਼ {name} ਦੇਖ ਸਕਦੇ ਹਨ।",

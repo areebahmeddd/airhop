@@ -22,6 +22,7 @@ describe("upperCase", () => {
 
   it("keeps a Greek hiatus apart with a diaeresis", () => {
     expect(upperCase("Τσάι", "el")).toBe("ΤΣΑΪ");
+    expect(upperCase("Κατώι", "el")).toBe("ΚΑΤΩΪ");
     expect(upperCase("Προϊόν", "el")).toBe("ΠΡΟΪΟΝ");
   });
 
