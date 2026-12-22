@@ -112,6 +112,12 @@ jobs:
 
           For offline checks, the same provenance is attached as \`airhop.apk.intoto.jsonl\`.
 
+          The release is immutable. This confirms the APK is the exact file it was published with:
+
+          \`\`\`
+          gh release verify-asset ${TAG} airhop.apk --repo ${GITHUB_REPOSITORY}
+          \`\`\`
+
           </details>
 
           <details>
