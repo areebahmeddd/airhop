@@ -40,7 +40,7 @@
 
 Airhop is an iOS + Android app (macOS and Windows coming soon) for encrypted peer-to-peer communication over [Bluetooth mesh](https://en.wikipedia.org/wiki/Mesh_networking) networks, with [Nostr](https://nostr.org) internet bridging. **Our mission is to keep people connected during natural disasters, internet blackouts, mass protests, or any situation where networks are unavailable, surveilled, or shut down.**
 
-I built this at a 24-hour hackathon (July 2026) during my final year of undergrad, on top of the foundation of [bitchat](https://bitchat.free). It uses the same [BLE wire protocol](docs/spec/PROTOCOLS.md) and [service UUIDs](docs/spec/PROTOCOLS.md#1-ble-identifiers), so phones running Airhop discover and join the same mesh as nearby phones running bitchat, relay messages, and exchange DMs with zero setup. It also adds:
+I built this at a 24-hour hackathon (July 2026) during my final year of undergrad, on top of the foundation of [bitchat](https://bitchat.free). It uses the same [wire protocol](docs/spec/PROTOCOLS.md) and [security model](docs/spec/ARCHITECTURE.md#11-threat-model), so phones running Airhop discover and join the same mesh as nearby phones running bitchat, relay messages, and exchange DMs with zero setup. It also adds:
 
 - [Wi-Fi Aware](https://wi-fi.org/discover-wi-fi/wi-fi-aware) and [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS) LAN links beyond Bluetooth
 - [Double Ratchet](https://signal.org/docs/specifications/doubleratchet) forward secrecy for direct messages

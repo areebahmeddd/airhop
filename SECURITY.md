@@ -13,12 +13,13 @@ Android release APKs for `org.onemindlabs.airhop` are signed with one certificat
 60:D0:94:87:08:7C:3E:A4:C3:FB:B3:25:AE:BD:35:4B:E6:29:BE:99:09:20:20:DC:48:B5:78:06:5C:18:A9:49
 ```
 
-A genuine APK passes two checks:
+A genuine APK passes three checks:
 
 - `apksigner verify --print-certs airhop.apk` prints exactly one signer with that digest.
 - `gh attestation verify` passes with `--signer-workflow areebahmeddd/airhop/.github/workflows/release.yml --source-ref refs/tags/<tag> --deny-self-hosted-runners`.
+- `gh release verify-asset <tag> airhop.apk --repo areebahmeddd/airhop` passes, since releases are immutable once published.
 
-Every release's notes have both commands in full, under "Verify this download". An APK that fails either is not ours. Report where it came from through the channels above.
+Every release's notes have these commands in full, under "Verify this download". An APK that fails any is not ours. Report where it came from through the channels above.
 
 ## What to Include
 
