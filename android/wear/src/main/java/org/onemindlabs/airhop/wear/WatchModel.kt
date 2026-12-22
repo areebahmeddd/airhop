@@ -15,6 +15,7 @@ import com.google.android.gms.wearable.CapabilityInfo
 import com.google.android.gms.wearable.DataClient
 import com.google.android.gms.wearable.DataEventBuffer
 import com.google.android.gms.wearable.Wearable
+import com.google.android.gms.wearable.WearableStatusCodes
 import java.util.UUID
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.TimeoutCancellationException
@@ -105,7 +106,12 @@ class WatchModel(app: Application) :
                         PanicStatus.Finished(PanicResult.OPEN_PHONE)
                     }
                 } catch (e: ApiException) {
-                    PanicStatus.Finished(PanicResult.PHONE_AWAY)
+                    // Any other failure may follow a request the phone acted on.
+                    PanicStatus.Finished(
+                        if (e.statusCode == WearableStatusCodes.TARGET_NODE_NOT_CONNECTED)
+                            PanicResult.PHONE_AWAY
+                        else PanicResult.UNCONFIRMED
+                    )
                 } catch (e: TimeoutCancellationException) {
                     PanicStatus.Finished(PanicResult.UNCONFIRMED)
                 }

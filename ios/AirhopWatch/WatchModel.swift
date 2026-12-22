@@ -110,14 +110,14 @@ final class WatchModel: NSObject {
       return
     }
     panic = .waiting(id: id)
-    // The answer may have landed before the acknowledgment did.
-    recheckPanic()
     timeout = Task {
       guard (try? await Task.sleep(for: answerTimeout)) != nil, panic == .waiting(id: id) else {
         return
       }
       panic = .finished(.unconfirmed)
     }
+    // The answer may have landed before the acknowledgment did.
+    recheckPanic()
   }
 
   private func receive(_ json: String?) {

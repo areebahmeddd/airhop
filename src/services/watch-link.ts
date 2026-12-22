@@ -7,7 +7,8 @@
 import NativeAirhopWatch from "@bridge/NativeAirhopWatch";
 import { useChatStore } from "@store/chat-store";
 import { sumUnread } from "@utils/unread";
-import { AppRegistry, Platform } from "react-native";
+import { settleOr } from "@utils/with-timeout";
+import { AppRegistry, AppState, Platform } from "react-native";
 import { nativeEvents } from "./native-events";
 import { runningPanicWipe, type PanicWipeResult } from "./panic-wipe";
 
@@ -18,6 +19,9 @@ const STATE_VERSION = 1;
 // A busy room wakes the watch, and spends its widget reload budget, once per
 // burst rather than once per message.
 const COALESCE_MS = 1_000;
+
+// How long an answer may hold the background time its request was given.
+const ANSWER_PUSH_TIMEOUT_MS = 5_000;
 
 // Must match TASK_KEY in AirhopWatchTaskService.kt.
 const TASK_KEY = "Airhop.WatchPanic";
@@ -42,10 +46,9 @@ function watchStatePayload(unread: number, answer: PanicAnswer | null): string {
 }
 
 let started = false;
-// False once native reports no watch link, so nothing retries.
-let linkAvailable = NativeAirhopWatch != null;
 let fallbackRunner: WipeRunner | null = null;
 let screenRunner: WipeRunner | null = null;
+let screenMounted = false;
 let lastAnswer: PanicAnswer | null = null;
 let lastSent: string | null = null;
 let timer: ReturnType<typeof setTimeout> | null = null;
@@ -61,26 +64,23 @@ function currentPayload(): string {
   );
 }
 
-function pushNow(): void {
+// Never rejects. A state that did not go out is forgotten, so the next change or
+// return to the foreground sends it: a watch can be set up at any time.
+async function pushNow(): Promise<void> {
   if (timer !== null) {
     clearTimeout(timer);
     timer = null;
   }
-  if (!linkAvailable) return;
   const payload = currentPayload();
   if (payload === lastSent) return;
   lastSent = payload;
-  NativeAirhopWatch?.setState(payload).catch((e: unknown) => {
-    if ((e as { code?: unknown }).code === "UNSUPPORTED") {
-      linkAvailable = false;
-      return;
-    }
+  await NativeAirhopWatch?.setState(payload).catch(() => {
     lastSent = null;
   });
 }
 
 function schedulePush(): void {
-  if (timer === null) timer = setTimeout(pushNow, COALESCE_MS);
+  if (timer === null) timer = setTimeout(() => void pushNow(), COALESCE_MS);
 }
 
 // The on-screen wipe, so the wiping screen and onboarding follow. Registering
@@ -88,7 +88,9 @@ function schedulePush(): void {
 // headless while the app boots on the identity.
 export function setWatchWipeRunner(runner: WipeRunner | null): void {
   screenRunner = runner;
-  if (runner !== null) void answerPanicRequest();
+  if (runner === null) return;
+  screenMounted = true;
+  void answerPanicRequest();
 }
 
 // Callers share the answer in flight, so the Android headless task lives as
@@ -105,30 +107,29 @@ export function answerPanicRequest(): Promise<void> {
   return inFlight;
 }
 
-// Takes until none is left. One wipe answers every request it took: a second
-// would only erase the first-run state the first one left.
+// Takes until none is left, on one wipe: a second would only erase the first-run
+// state the first one left.
 async function answerAll(): Promise<void> {
   const native = NativeAirhopWatch;
   const fallback = fallbackRunner;
   if (!native || fallback === null) return;
   let outcome: PanicOutcome | null = null;
-  let took = false;
-  try {
-    let id: string | null;
-    do {
-      again = false;
-      id = await native.takePanicRequest().catch(() => null);
-      if (id === null) continue;
-      took = true;
+  let id: string | null;
+  do {
+    again = false;
+    id = await native.takePanicRequest().catch(() => null);
+    if (id !== null) {
       outcome ??= await wipe(screenRunner ?? fallback);
       lastAnswer = { id, outcome };
-      pushNow();
-    } while (id !== null || again);
-  } finally {
-    // Only after a take: ending with nothing taken could close the iOS
-    // background task of a request still on its way.
-    if (took) await native.endPanicRequest().catch(() => undefined);
-  }
+      // Awaited: Android may stop the process once this resolves.
+      await settleOr(pushNow(), ANSWER_PUSH_TIMEOUT_MS, undefined);
+    } else if (outcome !== null) {
+      // Only after a take: ending with nothing taken could close the iOS
+      // background task of a request still on its way. Inside the loop, so a
+      // request that lands meanwhile is taken too.
+      await native.endPanicRequest().catch(() => undefined);
+    }
+  } while (id !== null || again);
 }
 
 // Joins a wipe already running rather than starting a second.
@@ -148,18 +149,22 @@ export function startWatchLink(fallback: WipeRunner): void {
   if (started || !NativeAirhopWatch) return;
   started = true;
 
-  pushNow();
+  void pushNow();
   useChatStore.subscribe(schedulePush);
+  AppState.addEventListener("change", (next) => {
+    if (next === "active") void pushNow();
+  });
 
   if (Platform.OS === "android") {
     AppRegistry.registerHeadlessTask(TASK_KEY, () => answerPanicRequest);
   } else {
     // iOS always mounts the app it relaunches, so an early request waits for
-    // setWatchWipeRunner.
+    // setWatchWipeRunner. After that, a screen lost to a render error leaves
+    // the fallback to answer.
     nativeEvents(NativeAirhopWatch).addListener(
       "AirhopWatch.panicRequested",
       () => {
-        if (screenRunner !== null) void answerPanicRequest();
+        if (screenMounted) void answerPanicRequest();
       },
     );
   }

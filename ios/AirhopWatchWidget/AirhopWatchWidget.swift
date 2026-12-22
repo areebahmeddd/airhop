@@ -54,7 +54,6 @@ struct UnreadView: View {
 
   var body: some View {
     content
-      .privacySensitive()
       .containerBackground(.clear, for: .widget)
   }
 
@@ -67,6 +66,7 @@ struct UnreadView: View {
     case .accessoryInline:
       if let count {
         Text(verbatim: unreadLabel(count))
+          .privacySensitive()
       } else {
         Text(verbatim: "Airhop")
       }
@@ -75,7 +75,7 @@ struct UnreadView: View {
         .fill(.primary)
         .frame(width: 22, height: 12)
         .widgetLabel {
-          if let count { Text(verbatim: count) }
+          if let count { Text(verbatim: count).privacySensitive() }
         }
         .accessibilityLabel(Text(verbatim: count.map(unreadLabel) ?? "Airhop"))
     case .accessoryRectangular:
@@ -90,6 +90,7 @@ struct UnreadView: View {
             .widgetAccentable()
           if let count {
             Text(verbatim: unreadLabel(count))
+              .privacySensitive()
           } else {
             Text("watch_open_phone")
               .foregroundStyle(.secondary)
@@ -114,6 +115,7 @@ struct UnreadView: View {
               .minimumScaleFactor(0.5)
               .lineLimit(1)
               .widgetAccentable()
+              .privacySensitive()
           }
         }
         .padding(4)

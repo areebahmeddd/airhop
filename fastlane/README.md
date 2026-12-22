@@ -32,6 +32,7 @@ fastlane/
 ## Who Reads What
 
 - **Google Play** reads nothing from the repository. Copy `android/en-US` into the Play Console by hand.
+- **Wear OS** ships only through Google Play, as `airhop-wear.aab`. A phone and a watch app connect only when signed with the same certificate, so Play App Signing has to use the release key the GitHub and Zapstore APKs are signed with.
 - **Zapstore** reads `android/en-US` from GitHub on every publish.
 - **App Store** gets `metadata/ios` and `screenshots/`, pushed by `fastlane ios metadata` after a final release's TestFlight upload. What's New comes from `android/en-US/changelogs/<versionCode>.txt`, so one changelog file serves both stores.
 

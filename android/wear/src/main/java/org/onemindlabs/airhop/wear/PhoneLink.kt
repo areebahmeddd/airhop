@@ -66,7 +66,7 @@ internal object PhoneLink {
         (nodes.firstOrNull { it.isNearby } ?: nodes.firstOrNull())?.id
 
     // True once the phone has handed the request to Airhop, false when it could
-    // not start Airhop. Throws ApiException when the request never arrived.
+    // not start Airhop. Throws ApiException when no answer came back.
     suspend fun sendPanic(context: Context, nodeId: String, requestId: String): Boolean {
         val ack =
             Wearable.getMessageClient(context)

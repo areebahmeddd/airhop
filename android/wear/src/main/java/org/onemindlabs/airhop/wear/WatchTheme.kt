@@ -48,6 +48,7 @@ private val scheme =
         background = Color.Black,
         onBackground = AirhopColors.textPrimary,
         error = AirhopColors.danger,
+        errorDim = AirhopColors.danger,
         onError = AirhopColors.bg,
         errorContainer = AirhopColors.dangerFill,
         onErrorContainer = AirhopColors.onStatus,

@@ -38,7 +38,7 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
   private var backgroundTask: UIBackgroundTaskIdentifier = .invalid
 
   // Weak: the module a JS listener is attached to, nil while none is.
-  weak var listener: AirhopWatchModule?
+  private weak var listener: AirhopWatchModule?
 
   private override init() {
     super.init()
@@ -54,6 +54,16 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
   }
 
   var isSupported: Bool { WCSession.isSupported() }
+
+  func attach(_ module: AirhopWatchModule) {
+    queue.sync { listener = module }
+  }
+
+  func detach(_ module: AirhopWatchModule) {
+    queue.sync {
+      if listener === module { listener = nil }
+    }
+  }
 
   // Kept, then sent when it can be: a context set before activation completes,
   // or with no watch app installed, throws and is gone.
@@ -168,7 +178,7 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
         }
       }
       start?()
-      self.listener?.panicRequested()
+      self.queue.sync { self.listener }?.panicRequested()
     }
     replyHandler([WatchConst.deliveredKey: true])
   }
@@ -184,13 +194,11 @@ final class AirhopWatchModule: RCTEventEmitter {
   }
 
   override func startObserving() {
-    AirhopWatchSession.shared.listener = self
+    AirhopWatchSession.shared.attach(self)
   }
 
   override func stopObserving() {
-    if AirhopWatchSession.shared.listener === self {
-      AirhopWatchSession.shared.listener = nil
-    }
+    AirhopWatchSession.shared.detach(self)
   }
 
   // A departed runtime traps on send; JS asks for the request itself on start.

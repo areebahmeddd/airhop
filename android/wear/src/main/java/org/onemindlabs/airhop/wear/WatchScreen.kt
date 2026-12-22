@@ -62,7 +62,15 @@ fun WatchScreen(model: WatchModel) {
                 )
             PanicStatus.Sending,
             is PanicStatus.Waiting -> WipingScreen()
-            is PanicStatus.Finished -> ResultScreen(panic.result, onDone = model::dismissResult)
+            is PanicStatus.Finished ->
+                ResultScreen(
+                    panic.result,
+                    onDone = model::dismissResult,
+                    onRetry = {
+                        model.dismissResult()
+                        confirming = true
+                    },
+                )
         }
 
         val wipeNow = stringResource(R.string.watch_wipe_now)
@@ -110,17 +118,7 @@ private fun HomeScreen(
             // Red only while it would act; disabled, it takes the theme's
             // disabled colors and the line above says why.
             if (state != null) {
-                EdgeButton(
-                    onClick = onPanic,
-                    enabled = phoneReachable == true,
-                    colors =
-                        ButtonDefaults.buttonColors(
-                            containerColor = AirhopColors.dangerFill,
-                            contentColor = AirhopColors.onStatus,
-                        ),
-                ) {
-                    Text(stringResource(R.string.watch_panic))
-                }
+                PanicButton(onClick = onPanic, enabled = phoneReachable == true)
             }
         },
     ) { contentPadding ->
@@ -159,6 +157,21 @@ private fun HomeScreen(
 }
 
 @Composable
+private fun PanicButton(onClick: () -> Unit, enabled: Boolean = true) {
+    EdgeButton(
+        onClick = onClick,
+        enabled = enabled,
+        colors =
+            ButtonDefaults.buttonColors(
+                containerColor = AirhopColors.dangerFill,
+                contentColor = AirhopColors.onStatus,
+            ),
+    ) {
+        Text(stringResource(R.string.watch_panic))
+    }
+}
+
+@Composable
 private fun WipingScreen() {
     val listState = rememberTransformingLazyColumnState()
     ScreenScaffold(scrollState = listState) { contentPadding ->
@@ -170,11 +183,16 @@ private fun WipingScreen() {
 }
 
 @Composable
-private fun ResultScreen(result: PanicResult, onDone: () -> Unit) {
+private fun ResultScreen(result: PanicResult, onDone: () -> Unit, onRetry: () -> Unit) {
     val listState = rememberTransformingLazyColumnState()
     ScreenScaffold(
         scrollState = listState,
-        edgeButton = { EdgeButton(onClick = onDone) { Text(stringResource(R.string.watch_done)) } },
+        edgeButton = {
+            // The phone dropped the request, so opening Airhop there wipes
+            // nothing until it is sent again.
+            if (result == PanicResult.OPEN_PHONE) PanicButton(onClick = onRetry)
+            else EdgeButton(onClick = onDone) { Text(stringResource(R.string.watch_done)) }
+        },
     ) { contentPadding ->
         TransformingLazyColumn(state = listState, contentPadding = contentPadding) {
             item { ListHeader { Text(stringResource(R.string.watch_panic)) } }

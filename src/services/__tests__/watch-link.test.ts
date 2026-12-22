@@ -32,18 +32,20 @@ jest.mock("../panic-wipe", () => ({
 }));
 
 import type * as ChatStore from "@store/chat-store";
+import type * as ReactNative from "react-native";
 import type * as WatchLink from "../watch-link";
 
 // Module state (started, the last answer) lives per load, so each test loads
 // the link afresh, with the store it reads from the same registry.
 let link: typeof WatchLink;
 let chat: typeof ChatStore.useChatStore;
+let returnToForeground: () => void;
 
 const sent = (): unknown[] =>
   mockSetState.mock.calls.map(([json]) => JSON.parse(json) as unknown);
 
 const flush = async (): Promise<void> => {
-  for (let i = 0; i < 10; i++) await Promise.resolve();
+  for (let i = 0; i < 50; i++) await Promise.resolve();
 };
 
 const erased = () => Promise.resolve({ keysDestroyed: true });
@@ -62,6 +64,13 @@ beforeEach(() => {
     link = jest.requireActual<typeof WatchLink>("../watch-link");
     chat =
       jest.requireActual<typeof ChatStore>("@store/chat-store").useChatStore;
+    const { AppState } = jest.requireActual<typeof ReactNative>("react-native");
+    jest
+      .spyOn(AppState, "addEventListener")
+      .mockImplementation((_type, listener) => {
+        returnToForeground = () => listener("active");
+        return { remove: jest.fn() };
+      });
   });
   chat.setState({ unreadCounts: {}, mutedChannels: [] });
 });
@@ -96,20 +105,23 @@ describe("state", () => {
     expect(mockSetState).not.toHaveBeenCalled();
   });
 
-  it("stops pushing once native says unsupported", async () => {
-    mockSetState.mockImplementation(() =>
-      Promise.reject(Object.assign(new Error("no"), { code: "UNSUPPORTED" })),
+  it("reaches a watch set up later, once the app is back on screen", async () => {
+    mockSetState.mockImplementationOnce(() =>
+      Promise.reject(new Error("UNSUPPORTED")),
     );
     link.startWatchLink(jest.fn());
     await flush();
-    chat.setState({ unreadCounts: { "#mesh": 2 } });
-    jest.advanceTimersByTime(1_000);
-    expect(mockSetState).toHaveBeenCalledTimes(1);
+    returnToForeground();
+    await flush();
+    expect(mockSetState).toHaveBeenCalledTimes(2);
+    // Sent, so the next return has nothing to add.
+    returnToForeground();
+    expect(mockSetState).toHaveBeenCalledTimes(2);
   });
 
   it("retries a refused write on the next change", async () => {
     mockSetState.mockImplementationOnce(() =>
-      Promise.reject(Object.assign(new Error("no"), { code: "SEND_FAILED" })),
+      Promise.reject(new Error("SEND_FAILED")),
     );
     link.startWatchLink(jest.fn());
     await flush();
@@ -188,19 +200,51 @@ describe("panic request", () => {
     expect(mockEnd).toHaveBeenCalledTimes(1);
   });
 
-  it("gives every caller the answer in flight, then takes again", async () => {
+  it("holds the task until the answer has gone out", async () => {
+    link.startWatchLink(jest.fn(erased));
+    await flush();
+    let delivered = (): void => undefined;
+    mockSetState.mockImplementationOnce(
+      () => new Promise((resolve) => (delivered = resolve)),
+    );
+    mockTake.mockResolvedValueOnce("r11");
+    let done = false;
+    const answered = link.answerPanicRequest().then(() => (done = true));
+    await flush();
+    expect(done).toBe(false);
+    delivered();
+    await answered;
+    expect(mockEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it("takes a request that lands while the last one is closing", async () => {
+    const wipe = jest.fn(erased);
+    link.startWatchLink(wipe);
+    mockTake.mockResolvedValueOnce("r12");
+    mockEnd.mockImplementationOnce(() => {
+      mockTake.mockResolvedValueOnce("r13");
+      void link.answerPanicRequest();
+      return Promise.resolve();
+    });
+    await link.answerPanicRequest();
+    expect(sent().at(-1)).toMatchObject({
+      answer: { id: "r13", outcome: "erased" },
+    });
+    expect(wipe).toHaveBeenCalledTimes(1);
+  });
+
+  it("gives every caller the answer in flight", async () => {
     const fallback = jest.fn(erased);
     link.startWatchLink(fallback);
-    mockTake.mockClear().mockResolvedValueOnce("r8");
+    mockTake.mockResolvedValueOnce("r8");
     const first = link.answerPanicRequest();
     const second = link.answerPanicRequest();
     expect(second).toBe(first);
     await first;
-    expect(mockTake).toHaveBeenCalledTimes(2);
     expect(fallback).toHaveBeenCalledTimes(1);
   });
 
-  it("leaves an iOS request event to the screen, never the headless wipe", async () => {
+  it("leaves an iOS request event to the screen until it is lost", async () => {
     const fallback = jest.fn(erased);
     const screen = jest.fn(erased);
     link.startWatchLink(fallback);
@@ -218,6 +262,13 @@ describe("panic request", () => {
     await flush();
     expect(screen).toHaveBeenCalledTimes(2);
     expect(fallback).not.toHaveBeenCalled();
+
+    // The error screen has replaced it.
+    link.setWatchWipeRunner(null);
+    mockTake.mockResolvedValueOnce("r14");
+    mockEvent?.();
+    await flush();
+    expect(fallback).toHaveBeenCalledTimes(1);
   });
 
   it("ends nothing when no request was waiting", async () => {
