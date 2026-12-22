@@ -98,6 +98,7 @@ struct ContentView: View {
       VStack(spacing: 12) {
         Text("watch_panic")
           .font(.headline)
+          .multilineTextAlignment(.center)
           .accessibilityAddTraits(.isHeader)
         Text(resultText(result))
           .multilineTextAlignment(.center)
