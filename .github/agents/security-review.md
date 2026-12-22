@@ -54,7 +54,13 @@ Check for:
 
 ### 3. Packet Signing & Verification
 
-**Rule:** Every outgoing packet is signed, except the types bitchat leaves unsigned (Noise handshakes, Noise transport, fragments, ping, pong and carrier broadcasts). Noise transport (`NOISE_ENCRYPTED`) carries every DM, receipt and Double Ratchet message (Noise payload `0x55`) unsigned, as bitchat sends it: the session's AEAD authenticates it to the recipient alone, so a DM over the mesh is deniable (courier mail and internet DMs are not: a courier deposit and a gift wrap's seal are signed; the `0x57` DM prekey batch inside is signed and names its recipient, so it shows two phones exchanged keys, never what they said). A signature arriving on one (bitchat signs a DM it source-routes) is ignored. A group message from bitchat arrives unsigned and authenticates inside its ciphertext, so its handler keys on the inner signing key, never the outer sender ID. Every signed incoming packet is verified before display or action, and one that fails is dropped silently. Encoding never signs and decoding never verifies: whoever builds a packet calls `signPacket`, and whoever acts on one calls `verifyPacket`. Relaying is separate: a relay forwards bytes it may not be able to check, except the types `mayRelay` verifies before the relay decision (listed below).
+**Rule:** Every outgoing packet is signed, except the types bitchat leaves unsigned (Noise handshakes, Noise transport, fragments, ping, pong and carrier broadcasts).
+
+Noise transport (`NOISE_ENCRYPTED`) carries every DM, receipt and Double Ratchet message (Noise payload `0x55`) unsigned: the session's AEAD authenticates it to the recipient alone, so a DM over the mesh is deniable. Courier mail and internet DMs are not, since a courier deposit and a gift wrap's seal are signed. The `0x57` DM prekey batch is signed too and names its recipient, so it shows two phones exchanged keys, never what they said. A signature arriving on a `NOISE_ENCRYPTED` packet is ignored (a source-routed DM can carry one).
+
+A group message from bitchat arrives unsigned and authenticates inside its ciphertext, so its handler keys on the inner signing key, never the outer sender ID.
+
+Every signed incoming packet is verified before display or action, and one that fails is dropped silently. Encoding never signs and decoding never verifies: whoever builds a packet calls `signPacket`, and whoever acts on one calls `verifyPacket`. Relaying is separate: a relay forwards bytes it may not be able to check, except the types `mayRelay` verifies before the relay decision (listed below).
 
 Check for:
 

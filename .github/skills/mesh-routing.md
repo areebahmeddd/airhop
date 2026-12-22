@@ -33,7 +33,7 @@ Which packets a node passes on, how far and how soon, how large packets are cut 
 3. **Pre-relay checks** (`mayRelay`), run before a relay is scheduled:
    - `ANNOUNCE`: decodes, is fresh, names the peer its Noise key derives to, and verifies against the key it carries, never one pinned before it.
    - `CHANNEL_MSG`, `CHANNEL_MSG_AIRHOP`, `LEAVE`, `FILE_TRANSFER`: verifies against the key held for its sender.
-   - `VOICE_FRAME`, `VIDEO_FRAME`: verifies, is a broadcast, is not ours and is under 30 s old. Only the past is bounded, as in bitchat; a frame dated ahead is left to the 2 minute skew.
+   - `VOICE_FRAME`, `VIDEO_FRAME`: verifies, is a broadcast, is not ours and is under 30 s old. Only the past is bounded; a frame dated ahead is left to the 2 minute skew.
    - `BOARD_POST`: decodes, carries a valid author signature and, as a post, is still live.
    - Broadcast `NOSTR_CARRIER`: passes bitchat's carrier relay gate (`carrierMayRelay`): a kind its direction carries, fresh within 15 minutes, a valid Schnorr signature, at most 720 checks a minute.
 4. **Record and relay** (`FloodRouter.receive`): records the ID, returns `true` for the caller to handle, and schedules a relay when `relayDecision` allows. So ingress is **peek, check, then record**. Fragments skip the peek and the checks and go straight here: a duplicate fragment (our own echoed back, or a late copy) returns `false` and is never fed to reassembly.
@@ -65,7 +65,7 @@ An all-`0xFF` recipient counts as a broadcast, so such a fragment is clamped rat
 
 **No duplicate cancel.** A duplicate never withdraws a relay this node already scheduled. bitchat has a rule for it (`BLEReceivePipeline.shouldCancelScheduledRelayForDuplicate`, above two connected peers), but Bluetooth links are point to point: a neighbor's copy reaching us says nothing about whether our other neighbors have it, and the simulation of a crowded room loses messages with it.
 
-**Fanout.** `LinkRegistry` decides it, as bitchat does (`BLEFanoutSelector.collapseDuplicateLinksPerPeer`, `excludedPeerLinks`), since dual-role Bluetooth leaves most pairs on two links and writing both doubles the airtime.
+**Fanout.** `LinkRegistry` decides it (bitchat's `BLEFanoutSelector.collapseDuplicateLinksPerPeer`, `excludedPeerLinks`), since dual-role Bluetooth leaves most pairs on two links and writing both doubles the airtime.
 
 - **Broadcasts and relays** go once per neighbor per transport, on that neighbor's roomiest link (among equals, one a handshake proved, then the most recently bound), falling back to its other links on the same transport if the write is refused, plus once to every link no announce has bound yet. A relay skips every link of the peer it arrived from, not just the ingress link.
 - **Our own direct announce** goes on every link (`everyLink`), since it is what binds a link to its peer.
@@ -129,7 +129,7 @@ Three deliberate differences from bitchat: its chunk is 469 bytes under its smal
 
 `REQUEST_SYNC` is link-local: sent at TTL 0 to one link peer, never relayed whatever TTL it arrives with. So are relay firmware's `0xA0` to `0xA3`, which a node sends at TTL 0 to the node beside it.
 
-- **Answering.** Only a request that is plainly the link peer's own, as bitchat answers (`BLEService.handleRequestSync`): TTL 0, `senderID` equal to the peer bound to the link it arrived on, a signature verifying against the key held for that peer, and a recipient that is this node or no one. A request for another phone is dropped before the duplicate filter, since one sender's requests share a packet ID. The budget is 8 responses per 30 s per peer, and replies go back down that link only, at TTL 0 with `IS_RSR` set, on every fragment too when a reply needs more than one frame.
+- **Answering.** Only a request that is plainly the link peer's own (bitchat's `BLEService.handleRequestSync`): TTL 0, `senderID` equal to the peer bound to the link it arrived on, a signature verifying against the key held for that peer, and a recipient that is this node or no one. A request for another phone is dropped before the duplicate filter, since one sender's requests share a packet ID. The budget is 8 responses per 30 s per peer, and replies go back down that link only, at TTL 0 with `IS_RSR` set, on every fragment too when a reply needs more than one frame.
 - **Accepting a reply.** An `IS_RSR` packet is judged on the sync rules alone, fresh or not (bitchat's `BLEIngressPacketGuard`): TTL 0, arriving on the link bound to a peer we asked in the last 30 s, never dated past the 2 minute skew, and a type we sync within the age we serve it for (`isSyncReplyInWindow`).
 
 | Type                                                 | Served and accepted for                                    |
@@ -141,7 +141,7 @@ Three deliberate differences from bitchat: its chunk is 469 bytes under its smal
 
 The 6 h window is bitchat's `syncPublicMessageMaxAgeSeconds`, the default of `GossipSyncManager.Config.publicMessageMaxAgeSeconds`; its 900 s `maxMessageAgeSeconds` applies to the other types. Copy constants from where they are applied, not from the first config default that looks right.
 
-- **Rounds** (`SYNC_ROUNDS`): announces, public, named-channel and group messages every 15 s; board posts alone every 60 s. Each round has its own 400-byte filter and since-cursor. A peer's first direct link also gets every round 1 s after it binds (`requestNow`, as bitchat's `scheduleInitialSyncToPeer`), since the tick restarts with each launch and a phone that keeps relaunching would otherwise never catch up.
+- **Rounds** (`SYNC_ROUNDS`): announces, public, named-channel and group messages every 15 s; board posts alone every 60 s. Each round has its own 400-byte filter and since-cursor. A peer's first direct link also gets every round 1 s after it binds (`requestNow`, bitchat's `scheduleInitialSyncToPeer`), since the tick restarts with each launch and a phone that keeps relaunching would otherwise never catch up.
 - **Stores.** Only accepted packets are stored, one store per kind (public messages 1000 and 8 MiB, group messages 200 and 4 MiB, board posts 200, the latest announce per peer), so one kind cannot evict another and a forgery is never served. A sync reply this node refused is advertised in its filters, so peers stop offering it, but never served, until its author's signing key is first pinned: then it is dropped (`forgetDeclinedFrom`), and its IDs leave the flood router's dedup set (`FloodRouter.forget`), so the next round offers that history again and it is taken. A signed sync reply carrying our own packet is tracked again, so an author that relaunched can serve it, and is never shown as a second row.
 - **Never synced:** prekey bundles, DMs, live voice and video, files.
 - **Filter.** A Golomb-Coded Set, not a bloom filter; the false-positive formula differs.

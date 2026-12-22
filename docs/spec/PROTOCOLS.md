@@ -125,7 +125,7 @@ Padding is used in two places, each under its own rule.
 Both are PKCS#7, and they pad to different block sizes:
 
 - **On the wire** (`optimalBlockSize`), a frame grows to the next multiple of 256 bytes up to 2048, so a frame of up to 2048 bytes takes 0 to 255 pad bytes and none goes out at its true length. A larger frame is sent as it is. The same rule applies on every radio.
-- **For signing** (`signingBlockSize`), the unsigned encoding pads to the smallest of 256, 512, 1024 or 2048 bytes that fits it plus 16, the rule bitchat signs over. An encoding over 2032 bytes fits no block, and one needing more than 255 pad bytes (241 to 256, 497 to 768, 1009 to 1792) is signed unpadded.
+- **For signing** (`signingBlockSize`), the unsigned encoding pads to the smallest of 256, 512, 1024 or 2048 bytes that fits it plus 16. An encoding over 2032 bytes fits no block, and one needing more than 255 pad bytes (241 to 256, 497 to 768, 1009 to 1792) is signed unpadded.
 
 Do not pad every frame. It buys nothing for a type whose size is already public and costs airtime on a radio of about 18 KiB/s: a 41-byte `PING` becomes 256 bytes, and the largest live voice packet (298 bytes) becomes exactly 512, the whole fragment frame budget.
 
@@ -512,7 +512,7 @@ Ingress peeks, checks, then records. A copy whose ID is already recorded is drop
 
 The check has two costs. A genuine packet whose author's announce never reached this node stops here as it would at a bitchat relay. And for a public message or a file, a forger whose announce pinned a stranger's peer ID first already hides that stranger's messages and files at this node, and the check keeps this node from relaying them either. An announce is held only to what it proves on its own, so that forger cannot also stop the stranger's announces, which bitchat does withhold when they contradict its pin.
 
-A sync reply (`IS_RSR`) of either kind skips the check: it is never relayed, and its handler checks it in full.
+A sync reply (`IS_RSR`) carrying an announce or a public message skips the check: it is never relayed, and its handler checks it in full.
 
 bitchat also checks a `PREKEY_BUNDLE` and the fragment completing a reassembly it refuses. Airhop does neither: a bundle is relayed and held until its owner proves their key, which a refused relay would lose, and fragments are relayed as they arrive.
 

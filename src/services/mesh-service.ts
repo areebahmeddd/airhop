@@ -5760,7 +5760,7 @@ export class MeshService {
     // The signature is MANDATORY: verifying only when the sender set the
     // SIGNED flag would let the sender opt out of being checked. verifyPacket
     // returns false when SIGNED is clear, so one unconditional call covers both
-    // "no signature" and "bad signature", which bitchat refuses too.
+    // "no signature" and "bad signature".
     return verifyPacket(packet, info.signingPubKey) ? info : null;
   }
 

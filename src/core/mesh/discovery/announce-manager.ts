@@ -78,7 +78,7 @@ const TLV_NICKNAME = 0x01;
 const TLV_NOISE_PUB = 0x02;
 const TLV_SIGNING_PUB = 0x03;
 const TLV_CAPABILITIES = 0x05; // capabilities bitfield (little-endian)
-const TLV_BRIDGE_GEOHASH = 0x06; // bridge cell (decoded, ignored)
+const TLV_BRIDGE_GEOHASH = 0x06; // the geohash a bridge serves
 // A geohash is at most 12 characters.
 const MAX_GEOHASH_BYTES = 12;
 

@@ -33,7 +33,7 @@ export const NoisePayloadType = {
   // so one encoder serves both and only the envelope differs.
   //
   // 0x20 is the value every sender emits. 0x09 is an alias accepted on
-  // receive, as bitchat accepts it, and never emitted.
+  // receive and never emitted.
   PRIVATE_FILE: 0x20,
   PRIVATE_FILE_LEGACY_ALIAS: 0x09,
   // Capabilities and signing key, proven inside the session instead of

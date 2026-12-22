@@ -219,8 +219,8 @@ export class NoiseHandshake {
     // sealed in message 2: same key, different AAD, so the tag mismatches and no
     // handshake with bitchat completes.
     //
-    // Empty on every mesh session, as bitchat sends it. Only a transfer binds
-    // one, to the scanned code.
+    // Empty on every mesh session. Only a transfer binds one, to the scanned
+    // code.
     this.mixHash(prologue);
   }
 
