@@ -24,14 +24,17 @@ import {
 } from "./languages";
 import { am } from "./locales/am";
 import { ar } from "./locales/ar";
+import { as } from "./locales/as";
 import { bn } from "./locales/bn";
 import { ckb } from "./locales/ckb";
 import { de } from "./locales/de";
+import { el } from "./locales/el";
 import { en } from "./locales/en";
 import { es } from "./locales/es";
 import { fa } from "./locales/fa";
 import { fil } from "./locales/fil";
 import { fr } from "./locales/fr";
+import { gu } from "./locales/gu";
 import { ha } from "./locales/ha";
 import { hi } from "./locales/hi";
 import { ht } from "./locales/ht";
@@ -40,14 +43,19 @@ import { it } from "./locales/it";
 import { ja } from "./locales/ja";
 import { ka } from "./locales/ka";
 import { km } from "./locales/km";
+import { kn } from "./locales/kn";
 import { ko } from "./locales/ko";
 import { ku } from "./locales/ku";
+import { lo } from "./locales/lo";
 import { mg } from "./locales/mg";
+import { ml } from "./locales/ml";
+import { mr } from "./locales/mr";
 import { ms } from "./locales/ms";
 import { my } from "./locales/my";
 import { ne } from "./locales/ne";
 import { nl } from "./locales/nl";
 import { om } from "./locales/om";
+import { or } from "./locales/or";
 import { pa } from "./locales/pa";
 import { pl } from "./locales/pl";
 import { ps } from "./locales/ps";
@@ -59,6 +67,7 @@ import { so } from "./locales/so";
 import { sv } from "./locales/sv";
 import { sw } from "./locales/sw";
 import { ta } from "./locales/ta";
+import { te } from "./locales/te";
 import { th } from "./locales/th";
 import { ti } from "./locales/ti";
 import { tr } from "./locales/tr";
@@ -84,13 +93,16 @@ const REAL: Partial<Record<LanguageCode, Locale>> = {
   en,
   am,
   ar,
+  as,
   bn,
   ckb,
   de,
+  el,
   es,
   fa,
   fil,
   fr,
+  gu,
   ha,
   hi,
   ht,
@@ -99,14 +111,19 @@ const REAL: Partial<Record<LanguageCode, Locale>> = {
   ja,
   ka,
   km,
+  kn,
   ko,
   ku,
+  lo,
   mg,
+  ml,
+  mr,
   ms,
   my,
   ne,
   nl,
   om,
+  or,
   pa,
   pl,
   ps,
@@ -118,6 +135,7 @@ const REAL: Partial<Record<LanguageCode, Locale>> = {
   sv,
   sw,
   ta,
+  te,
   th,
   ti,
   tr,

@@ -101,18 +101,25 @@ describe("terminal punctuation", () => {
   // Two shapes, because scripts differ on whether a space follows a terminator.
   // A space-delimited one needs the whitespace to tell a sentence break from
   // "1.5" and "e.g."; CJK writes no space and its terminators never appear
-  // inside a number. Thai is exempt: it has no sentence-final punctuation at
-  // all, and the stops it does write are abbreviation markers.
-  const SENTENCE_BREAK = /[.!?؟۔।።။។]["'”»)]?\s|[。！？]/u;
+  // inside a number. Thai and Lao are exempt: neither has sentence-final
+  // punctuation, and the stops Thai does write are abbreviation markers.
+  // Greek's question mark is the semicolon, which counts only in Greek, since
+  // elsewhere it joins clauses rather than ending a sentence.
+  const sentenceBreak = (q: string) =>
+    new RegExp(`[.!?؟۔।።။។${q}]["'”»)]?\\s|[。！？]`, "u");
   // A trailing placeholder is terminated by whatever fills it. Only the final
   // position counts; one mid-string still needs real punctuation after it.
-  const TERMINATED = /([.!?…؟۔।።။។。！？]["'”»)]?|\{\w+\})$/u;
+  const terminated = (q: string) =>
+    new RegExp(`([.!?…؟۔।።။។。！？${q}]["'”»)]?|\\{\\w+\\})$`, "u");
 
   const PROSE = CODES.filter(
-    (code) => code !== PSEUDO_LANGUAGE && code !== "th",
+    (code) => code !== PSEUDO_LANGUAGE && code !== "th" && code !== "lo",
   );
 
   it.each(PROSE)("%s finishes every sentence it starts", (code) => {
+    const q = code === "el" ? ";" : "";
+    const SENTENCE_BREAK = sentenceBreak(q);
+    const TERMINATED = terminated(q);
     const unfinished: string[] = [];
     const strings: Record<string, string> = {
       ...catalog(code).strings,
@@ -426,8 +433,9 @@ describe("the pseudolocale bounds every real translation", () => {
 // Both halves are checked, because a bare locale resolves to `beng` for Bengali,
 // `mymr` for Burmese and `arabext` for Persian.
 describe("numerals", () => {
-  const NON_LATIN_DIGIT =
-    /[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF\u0BE6-\u0BEF\u0DE6-\u0DEF\u0E50-\u0E59\u1040-\u1049\u17E0-\u17E9\u1369-\u1371\uFF10-\uFF19]/u;
+  // Any decimal digit but 0 to 9, whatever its script; Ethiopic numerals are
+  // not decimal digits to Unicode, so they are named.
+  const NON_LATIN_DIGIT = /[^\P{Nd}0-9]|[\u1369-\u1371]/u;
 
   for (const code of CODES) {
     it(`${code} writes numbers in the digits the app renders`, () => {

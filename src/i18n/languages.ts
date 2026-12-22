@@ -15,6 +15,7 @@ export type LanguageCode =
   | "en"
   | "am"
   | "ar"
+  | "as"
   | "bn"
   | "my"
   | "zh-Hans"
@@ -24,19 +25,26 @@ export type LanguageCode =
   | "fr"
   | "ka"
   | "de"
+  | "el"
+  | "gu"
   | "ht"
   | "ha"
   | "hi"
   | "id"
   | "it"
   | "ja"
+  | "kn"
   | "km"
   | "ko"
   | "ku"
   | "ckb"
+  | "lo"
   | "mg"
   | "ms"
+  | "ml"
+  | "mr"
   | "ne"
+  | "or"
   | "om"
   | "ps"
   | "fa"
@@ -51,6 +59,7 @@ export type LanguageCode =
   | "sw"
   | "sv"
   | "ta"
+  | "te"
   | "th"
   | "ti"
   | "tr"
@@ -82,6 +91,13 @@ export type ScriptClass =
   | "gurmukhi"
   | "sinhala"
   | "khmer"
+  | "lao"
+  | "greek"
+  | "gujarati"
+  | "odia"
+  | "telugu"
+  | "kannada"
+  | "malayalam"
   | "georgian";
 
 export interface LanguageSpec {
@@ -129,6 +145,15 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     nameKey: "settings.language.ar",
     direction: "rtl",
     script: "arabic",
+  },
+  as: {
+    code: "as",
+    shortCode: "AS",
+    endonym: "অসমীয়া",
+    englishName: "Assamese",
+    nameKey: "settings.language.as",
+    direction: "ltr",
+    script: "bengali",
   },
   bn: {
     code: "bn",
@@ -211,6 +236,24 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     direction: "ltr",
     script: "latin",
   },
+  el: {
+    code: "el",
+    shortCode: "EL",
+    endonym: "ελληνικά",
+    englishName: "Greek",
+    nameKey: "settings.language.el",
+    direction: "ltr",
+    script: "greek",
+  },
+  gu: {
+    code: "gu",
+    shortCode: "GU",
+    endonym: "ગુજરાતી",
+    englishName: "Gujarati",
+    nameKey: "settings.language.gu",
+    direction: "ltr",
+    script: "gujarati",
+  },
   ht: {
     code: "ht",
     shortCode: "HT",
@@ -265,6 +308,15 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     direction: "ltr",
     script: "japanese",
   },
+  kn: {
+    code: "kn",
+    shortCode: "KN",
+    endonym: "ಕನ್ನಡ",
+    englishName: "Kannada",
+    nameKey: "settings.language.kn",
+    direction: "ltr",
+    script: "kannada",
+  },
   km: {
     code: "km",
     shortCode: "KM",
@@ -303,6 +355,15 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     direction: "rtl",
     script: "arabic",
   },
+  lo: {
+    code: "lo",
+    shortCode: "LO",
+    endonym: "ລາວ",
+    englishName: "Lao",
+    nameKey: "settings.language.lo",
+    direction: "ltr",
+    script: "lao",
+  },
   mg: {
     code: "mg",
     shortCode: "MG",
@@ -321,6 +382,24 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     direction: "ltr",
     script: "latin",
   },
+  ml: {
+    code: "ml",
+    shortCode: "ML",
+    endonym: "മലയാളം",
+    englishName: "Malayalam",
+    nameKey: "settings.language.ml",
+    direction: "ltr",
+    script: "malayalam",
+  },
+  mr: {
+    code: "mr",
+    shortCode: "MR",
+    endonym: "मराठी",
+    englishName: "Marathi",
+    nameKey: "settings.language.mr",
+    direction: "ltr",
+    script: "devanagari",
+  },
   ne: {
     code: "ne",
     shortCode: "NE",
@@ -329,6 +408,15 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     nameKey: "settings.language.ne",
     direction: "ltr",
     script: "devanagari",
+  },
+  or: {
+    code: "or",
+    shortCode: "OR",
+    endonym: "ଓଡ଼ିଆ",
+    englishName: "Odia",
+    nameKey: "settings.language.or",
+    direction: "ltr",
+    script: "odia",
   },
   om: {
     code: "om",
@@ -455,6 +543,15 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     nameKey: "settings.language.ta",
     direction: "ltr",
     script: "tamil",
+  },
+  te: {
+    code: "te",
+    shortCode: "TE",
+    endonym: "తెలుగు",
+    englishName: "Telugu",
+    nameKey: "settings.language.te",
+    direction: "ltr",
+    script: "telugu",
   },
   th: {
     code: "th",

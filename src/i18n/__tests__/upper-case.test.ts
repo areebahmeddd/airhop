@@ -14,6 +14,21 @@ describe("upperCase", () => {
     expect(upperCase("Kapalı", "tr")).toBe("KAPALI");
   });
 
+  it("drops the Greek accent from capitals", () => {
+    expect(upperCase("Ρυθμίσεις", "el")).toBe("ΡΥΘΜΙΣΕΙΣ");
+    expect(upperCase("Ειδοποιήσεις", "el")).toBe("ΕΙΔΟΠΟΙΗΣΕΙΣ");
+    expect(upperCase("Αύριο", "el")).toBe("ΑΥΡΙΟ");
+  });
+
+  it("keeps a Greek hiatus apart with a diaeresis", () => {
+    expect(upperCase("Τσάι", "el")).toBe("ΤΣΑΪ");
+    expect(upperCase("Προϊόν", "el")).toBe("ΠΡΟΪΟΝ");
+  });
+
+  it("leaves Latin accents in a Greek heading alone", () => {
+    expect(upperCase("Café", "el")).toBe("CAFÉ");
+  });
+
   it("uses the default mapping everywhere else", () => {
     expect(upperCase("Notifications", "en")).toBe("NOTIFICATIONS");
     expect(upperCase("Bildirimler", "de")).toBe("BILDIRIMLER");

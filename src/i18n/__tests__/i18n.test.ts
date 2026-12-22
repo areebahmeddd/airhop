@@ -40,8 +40,8 @@ describe("language table", () => {
     // Facts about languages, not a record of translation progress, so the table
     // does not grow as catalogs land. The literal is the tripwire: adding a
     // language is meant to fail here once.
-    expect(LANGUAGE_ORDER).toHaveLength(45);
-    expect(new Set(LANGUAGE_ORDER).size).toBe(45);
+    expect(LANGUAGE_ORDER).toHaveLength(54);
+    expect(new Set(LANGUAGE_ORDER).size).toBe(54);
   });
 
   it("keeps the pseudolocale out of the language list", () => {
@@ -233,6 +233,11 @@ describe("device language", () => {
     ["ka-GE", "ka"],
     ["mg-MG", "mg"],
     ["pa-IN", "pa"],
+    ["el-CY", "el"],
+    ["mr-IN", "mr"],
+    ["or-IN", "or"],
+    // Assamese shares Bengali's script but is its own language, never Bengali.
+    ["as-IN", "as"],
     // Not shipped, so falling back is the right answer.
     ["nb-NO", "en"],
     ["he-IL", "en"],
@@ -258,6 +263,8 @@ describe("device language", () => {
     [["be-BY", "ru-RU"], "ru"],
     // A declined Punjabi tag moves on rather than stopping at English.
     [["pa-PK", "ur-PK"], "ur"],
+    // Assamese first stays Assamese; Bengali second is never reached.
+    [["as-IN", "bn-IN"], "as"],
     // English named in the list is a match like any other.
     [["he-IL", "en-US", "ar-EG"], "en"],
     [["xx-YY"], "en"],
