@@ -299,6 +299,16 @@ describe("panic request", () => {
     expect(fallback).toHaveBeenCalledTimes(1);
   });
 
+  it("never wipes when native has no request, even as undefined", async () => {
+    mockTake.mockResolvedValueOnce(undefined as unknown as null);
+    const wipe = jest.fn(erased);
+    link.startWatchLink(wipe);
+    link.setWatchWipeRunner(wipe);
+    await flush();
+    expect(wipe).not.toHaveBeenCalled();
+    expect(sent()).toEqual([{ v: 1, unread: 0 }]);
+  });
+
   it("ends nothing when no request was waiting", async () => {
     link.startWatchLink(jest.fn());
     await link.answerPanicRequest();

@@ -228,7 +228,8 @@ final class AirhopWatchModule: RCTEventEmitter {
     _ resolve: @escaping RCTPromiseResolveBlock,
     rejecter reject: @escaping RCTPromiseRejectBlock
   ) {
-    resolve(AirhopWatchSession.shared.takePanicRequest())
+    // A bare nil reaches JS as undefined, not the null the spec promises.
+    resolve(AirhopWatchSession.shared.takePanicRequest() ?? NSNull())
   }
 
   @objc(endPanicRequest:rejecter:)

@@ -118,7 +118,8 @@ async function answerAll(): Promise<void> {
   do {
     again = false;
     id = await native.takePanicRequest().catch(() => null);
-    if (id !== null) {
+    // Truthy rather than non-null: only a real ID may wipe the phone.
+    if (id) {
       outcome ??= await wipe(screenRunner ?? fallback);
       lastAnswer = { id, outcome };
       // Awaited: Android may stop the process once this resolves.
@@ -129,7 +130,7 @@ async function answerAll(): Promise<void> {
       // request that lands meanwhile is taken too.
       await native.endPanicRequest().catch(() => undefined);
     }
-  } while (id !== null || again);
+  } while (id || again);
 }
 
 // Joins a wipe already running rather than starting a second.
