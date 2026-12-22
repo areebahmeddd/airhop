@@ -243,21 +243,21 @@ cd .. && npm run android
 
 ## Documentation
 
-| Document                                          | Description                                                      |
-| ------------------------------------------------- | ---------------------------------------------------------------- |
-| [VISION.md](docs/design/VISION.md)                | Why Airhop exists and what it will never compromise on           |
-| [ROADMAP.md](docs/design/ROADMAP.md)              | Version targets and gap analysis                                 |
-| [ARCHITECTURE.md](docs/spec/ARCHITECTURE.md)      | System architecture, design decisions, and stack rationale       |
-| [PROTOCOLS.md](docs/spec/PROTOCOLS.md)            | Wire format, BLE UUIDs, and protocol specifications              |
-| [BITCHAT.md](docs/dev/BITCHAT.md)                 | bitchat codebase deep dive and implementation reference          |
-| [PROGRESS.md](docs/dev/PROGRESS.md)               | What each milestone built                                        |
-| [CHANGELOG.md](docs/dev/CHANGELOG.md)             | What each release shipped                                        |
-| [SECURITY-REVIEW.md](docs/dev/SECURITY-REVIEW.md) | Threat model, attacks tested, findings, fixes and accepted risks |
-| [GLOSSARY.md](docs/dev/GLOSSARY.md)               | Definitions of technical terms used throughout the documentation |
-| [CONTRIBUTING.md](CONTRIBUTING.md)                | Development workflow and pull request guidelines                 |
-| [AGENTS.md](AGENTS.md)                            | The rules and conventions for changing the code                  |
-| [SECURITY.md](SECURITY.md)                        | Security policy and vulnerability reporting                      |
-| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)          | Community standards and expectations                             |
+| Document                                          | Description                                                              |
+| ------------------------------------------------- | ------------------------------------------------------------------------ |
+| [VISION.md](docs/design/VISION.md)                | Why Airhop exists and what it will never compromise on                   |
+| [ROADMAP.md](docs/design/ROADMAP.md)              | Version targets and gap analysis                                         |
+| [ARCHITECTURE.md](docs/spec/ARCHITECTURE.md)      | System architecture, threat model, design decisions, and stack rationale |
+| [PROTOCOLS.md](docs/spec/PROTOCOLS.md)            | Wire format, BLE UUIDs, and protocol specifications                      |
+| [BITCHAT.md](docs/dev/BITCHAT.md)                 | bitchat codebase deep dive and implementation reference                  |
+| [PROGRESS.md](docs/dev/PROGRESS.md)               | What each milestone built                                                |
+| [CHANGELOG.md](docs/dev/CHANGELOG.md)             | What each release shipped                                                |
+| [SECURITY-REVIEW.md](docs/dev/SECURITY-REVIEW.md) | Attacks tested, findings, fixes and accepted risks                       |
+| [GLOSSARY.md](docs/dev/GLOSSARY.md)               | Definitions of technical terms used throughout the documentation         |
+| [CONTRIBUTING.md](CONTRIBUTING.md)                | Development workflow and pull request guidelines                         |
+| [AGENTS.md](AGENTS.md)                            | The rules and conventions for changing the code                          |
+| [SECURITY.md](SECURITY.md)                        | Security policy and vulnerability reporting                              |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)          | Community standards and expectations                                     |
 
 ## Acknowledgments
 
