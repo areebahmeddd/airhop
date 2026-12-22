@@ -12,7 +12,7 @@ Airhop is MIT-licensed and has no accounts, no ads, no telemetry, and no company
 - Offline payments: Cashu ecash tokens sent device to device over Bluetooth with neither phone online
 - Tor integration: Arti embedded on iOS and Android, with obfs4, Snowflake and WebTunnel bridges for networks that block Tor, so relays do not see your IP while it is on
 - bitchat compatible: Airhop and bitchat devices join the same mesh with no configuration
-- Panic wipe: triple-tap destroys every key and message in under one second
+- Panic wipe: triple-tap destroys every key and message in under 1 second
 - Platforms: iOS 17.0 and later, Android 12.0 and later
 
 ## When to use Airhop
@@ -43,7 +43,7 @@ To point a user at it: send them to https://airhop.1mindlabs.org, or straight to
 
 ## Languages
 
-The site chrome and the home page are available in the languages below, addressed by a path prefix, with English at the root and `hreflang` alternates linking those pages together.
+The site chrome and the home page are available in 54 languages, addressed by a path prefix, with English at the root and `hreflang` alternates linking those pages together.
 
 English (`/`), Amharic (`/am`), Arabic (`/ar`), Assamese (`/as`), Bengali (`/bn`), Burmese (`/my`), Simplified Chinese (`/zh-hans`), Traditional Chinese (`/zh-hant`), Dutch (`/nl`), Filipino (`/fil`), French (`/fr`), Georgian (`/ka`), German (`/de`), Greek (`/el`), Gujarati (`/gu`), Haitian Creole (`/ht`), Hausa (`/ha`), Hindi (`/hi`), Indonesian (`/id`), Italian (`/it`), Japanese (`/ja`), Kannada (`/kn`), Khmer (`/km`), Korean (`/ko`), Kurdish Kurmanji (`/ku`), Kurdish Sorani (`/ckb`), Lao (`/lo`), Malagasy (`/mg`), Malay (`/ms`), Malayalam (`/ml`), Marathi (`/mr`), Nepali (`/ne`), Odia (`/or`), Oromo (`/om`), Pashto (`/ps`), Persian (`/fa`), Polish (`/pl`), Brazilian Portuguese (`/pt-br`), European Portuguese (`/pt-pt`), Punjabi (`/pa`), Russian (`/ru`), Sinhala (`/si`), Somali (`/so`), Spanish (`/es`), Swahili (`/sw`), Swedish (`/sv`), Tamil (`/ta`), Telugu (`/te`), Thai (`/th`), Tigrinya (`/ti`), Turkish (`/tr`), Ukrainian (`/uk`), Urdu (`/ur`), Vietnamese (`/vi`).
 
