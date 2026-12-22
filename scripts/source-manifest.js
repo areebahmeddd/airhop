@@ -7,7 +7,7 @@
 //
 // Output is plain `sha256sum` format, so verification needs no tooling from here:
 //
-//   sha256sum -c airhop-v1.0.0-sources.sha256
+//   sha256sum -c ../airhop-v1.0.0-sources.sha256
 //
 // Comment lines are ignored by sha256sum, which is what lets the file carry its
 // own instructions.
@@ -67,17 +67,21 @@ function main() {
     `# commit: ${commit}`,
     `# files:  ${files.length}`,
     `#`,
+    `# Save this file next to the source, not inside it. From a git clone,`,
+    `# check out the tag first:`,
+    `#   git fetch --tags && git checkout ${tag}`,
+    `#`,
     `# Verify the contents of the files listed here:`,
-    `#   sha256sum -c ${path.basename(args.output)}`,
+    `#   sha256sum -c ../${path.basename(args.output)}`,
     `#`,
     `# Then verify that nothing EXTRA is present, which the line above cannot`,
     `# tell you. The build compiles every file in the tree, not only the ones`,
     `# listed here, so an added file passes a hash check and still changes the`,
     `# build. From a git clone:`,
-    `#   git fetch --tags && git checkout ${tag} && git status --porcelain`,
+    `#   git status --porcelain`,
     `# That must print nothing. From a tarball, compare the file list instead:`,
     `#   diff <(find . -type f | sed 's|^\\./||' | sort) \\`,
-    `#        <(grep -v '^#' ${path.basename(args.output)} | awk '{print $2}' | sort)`,
+    `#        <(grep -v '^#' ../${path.basename(args.output)} | awk '{print $2}' | sort)`,
     `#`,
   ];
 

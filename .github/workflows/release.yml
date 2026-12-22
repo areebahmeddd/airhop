@@ -123,14 +123,15 @@ jobs:
           <details>
           <summary><strong>Verify the source</strong></summary>
 
-          \`airhop-${TAG}-sources.sha256\` lists the SHA-256 of every tracked file in this release:
+          \`airhop-${TAG}-sources.sha256\` lists the SHA-256 of every tracked file in this release. Save it next to your clone, not inside it, then run this from the clone:
 
           \`\`\`
-          sha256sum -c airhop-${TAG}-sources.sha256
-          git checkout ${TAG} && git status --porcelain
+          git checkout ${TAG}
+          sha256sum -c ../airhop-${TAG}-sources.sha256
+          git status --porcelain
           \`\`\`
 
-          The first command checks that no listed file was changed. The second must print nothing, which confirms no extra file was added (the build compiles whatever is present).
+          Every file should report \`OK\`, which confirms none was changed. The last command must print nothing, which confirms no extra file was added (the build compiles whatever is present).
 
           </details>
           EOF
