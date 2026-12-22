@@ -287,6 +287,14 @@ describe("snippets read as written", () => {
       expect(snippet.slice(matchStart, matchEnd)).toBe(text);
     }
   });
+
+  it("leaves a non-joiner after the match out of the highlight", () => {
+    const phone = "\u0c2b\u0c4b\u0c28\u0c4d";
+    const [hit] = searchMessages(phone, {
+      "#city": [msg({ id: "a", text: `${phone}\u200c\u0c32\u0c4b` })],
+    });
+    expect(hit.snippet.slice(hit.matchStart, hit.matchEnd)).toBe(phone);
+  });
 });
 
 // A snippet is a window cut out of the middle of a message, at an index counted

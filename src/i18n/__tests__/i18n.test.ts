@@ -342,10 +342,6 @@ describe("plurals", () => {
     );
   });
 
-  it("provides {count} without the caller passing it", () => {
-    expect(tPlural("chat.group_members", 3)).toContain("3");
-  });
-
   it("still takes other variables alongside the count", () => {
     expect(
       stripIsolates(

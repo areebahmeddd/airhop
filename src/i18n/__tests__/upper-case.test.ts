@@ -24,6 +24,9 @@ describe("upperCase", () => {
     expect(upperCase("Τσάι", "el")).toBe("ΤΣΑΪ");
     expect(upperCase("Κατώι", "el")).toBe("ΚΑΤΩΪ");
     expect(upperCase("Προϊόν", "el")).toBe("ΠΡΟΪΟΝ");
+    expect(upperCase("Ταΐζω", "el")).toBe("ΤΑΪΖΩ");
+    // Written with both already, so none is added.
+    expect(upperCase("Γάϊδαρος", "el")).toBe("ΓΑΪΔΑΡΟΣ");
   });
 
   it("leaves Latin accents in a Greek heading alone", () => {
