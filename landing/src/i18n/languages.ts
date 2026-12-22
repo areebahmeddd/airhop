@@ -43,7 +43,16 @@ export type LanguageCode =
   | "si"
   | "so"
   | "ti"
-  | "vi";
+  | "vi"
+  | "as"
+  | "el"
+  | "gu"
+  | "kn"
+  | "lo"
+  | "ml"
+  | "mr"
+  | "or"
+  | "te";
 
 type ScriptClass =
   | "latin"
@@ -61,7 +70,14 @@ type ScriptClass =
   | "gurmukhi"
   | "georgian"
   | "sinhala"
-  | "khmer";
+  | "khmer"
+  | "lao"
+  | "greek"
+  | "gujarati"
+  | "odia"
+  | "telugu"
+  | "kannada"
+  | "malayalam";
 
 export interface LanguageSpec {
   code: LanguageCode;
@@ -527,12 +543,103 @@ export const LANGUAGES: Record<LanguageCode, LanguageSpec> = {
     intlLocale: "ti",
     segment: "ti",
   },
+  as: {
+    code: "as",
+    shortCode: "AS",
+    endonym: "অসমীয়া",
+    direction: "ltr",
+    script: "bengali",
+    ogLocale: "as_IN",
+    intlLocale: "as-u-nu-latn",
+    segment: "as",
+  },
+  el: {
+    code: "el",
+    shortCode: "EL",
+    endonym: "ελληνικά",
+    direction: "ltr",
+    script: "greek",
+    ogLocale: "el_GR",
+    intlLocale: "el",
+    segment: "el",
+  },
+  gu: {
+    code: "gu",
+    shortCode: "GU",
+    endonym: "ગુજરાતી",
+    direction: "ltr",
+    script: "gujarati",
+    ogLocale: "gu_IN",
+    intlLocale: "gu",
+    segment: "gu",
+  },
+  kn: {
+    code: "kn",
+    shortCode: "KN",
+    endonym: "ಕನ್ನಡ",
+    direction: "ltr",
+    script: "kannada",
+    ogLocale: "kn_IN",
+    intlLocale: "kn",
+    segment: "kn",
+  },
+  lo: {
+    code: "lo",
+    shortCode: "LO",
+    endonym: "ລາວ",
+    direction: "ltr",
+    script: "lao",
+    ogLocale: "lo_LA",
+    intlLocale: "lo",
+    segment: "lo",
+  },
+  ml: {
+    code: "ml",
+    shortCode: "ML",
+    endonym: "മലയാളം",
+    direction: "ltr",
+    script: "malayalam",
+    ogLocale: "ml_IN",
+    intlLocale: "ml",
+    segment: "ml",
+  },
+  mr: {
+    code: "mr",
+    shortCode: "MR",
+    endonym: "मराठी",
+    direction: "ltr",
+    script: "devanagari",
+    ogLocale: "mr_IN",
+    intlLocale: "mr-u-nu-latn",
+    segment: "mr",
+  },
+  or: {
+    code: "or",
+    shortCode: "OR",
+    endonym: "ଓଡ଼ିଆ",
+    direction: "ltr",
+    script: "odia",
+    ogLocale: "or_IN",
+    intlLocale: "or",
+    segment: "or",
+  },
+  te: {
+    code: "te",
+    shortCode: "TE",
+    endonym: "తెలుగు",
+    direction: "ltr",
+    script: "telugu",
+    ogLocale: "te_IN",
+    intlLocale: "te",
+    segment: "te",
+  },
 };
 
 export const LANGUAGE_ORDER: LanguageCode[] = [
   "en",
   "am",
   "ar",
+  "as",
   "bn",
   "my",
   "zh-Hans",
@@ -542,19 +649,26 @@ export const LANGUAGE_ORDER: LanguageCode[] = [
   "fr",
   "ka",
   "de",
+  "el",
+  "gu",
   "ht",
   "ha",
   "hi",
   "id",
   "it",
   "ja",
+  "kn",
   "km",
   "ko",
   "ku",
   "ckb",
+  "lo",
   "mg",
   "ms",
+  "ml",
+  "mr",
   "ne",
+  "or",
   "om",
   "ps",
   "fa",
@@ -569,6 +683,7 @@ export const LANGUAGE_ORDER: LanguageCode[] = [
   "sw",
   "sv",
   "ta",
+  "te",
   "th",
   "ti",
   "tr",
