@@ -28,6 +28,10 @@ import {
 } from "@core/crypto/keychain";
 import { withTimeout } from "@utils/with-timeout";
 import { isLeftoverIdentity, markInstallHadIdentity } from "./install-marker";
+import {
+  currentWipeGeneration,
+  isCurrentWipeGeneration,
+} from "./wipe-generation";
 import { clearCondemnedIdentity, isIdentityCondemned } from "./wipe-marker";
 
 export type LaunchIdentity =
@@ -78,20 +82,27 @@ export async function readLaunchIdentity(): Promise<LaunchIdentity> {
 
 // Generate an identity and write it, for onboarding. Resolves to its peer ID,
 // and rejects when any keychain step is refused, which onboarding offers to
-// retry.
+// retry, or when a watch wipes the phone meanwhile.
 //
 // The prekey items are deleted first (IDENTITY_PREKEY_ITEMS): one a refused
 // delete or a reinstall left behind would go out signed by the new key,
 // linking the two identities. No mesh runs during onboarding, so unlike the
 // launch sweep no batch can be in flight.
 export async function writeNewIdentity(): Promise<string> {
+  const generation = currentWipeGeneration();
   const identity = await generateIdentity();
   await Promise.all(IDENTITY_PREKEY_ITEMS.map(deleteSecret));
+  if (!isCurrentWipeGeneration(generation)) throw new Error("wiped");
   // Recorded before the save, so a crash between the two cannot leave a new
   // identity that the next launch takes for a reinstall's leftover. Launch has
   // already cleared any leftover before onboarding shows.
   markInstallHadIdentity();
   await saveIdentity(identity);
+  if (!isCurrentWipeGeneration(generation)) {
+    // The wipe's delete may have run before this write landed.
+    await deleteSecret(KEYCHAIN_ITEMS.identity);
+    throw new Error("wiped");
+  }
   // A refused wipe's condemned flag names the old identity, so the next launch
   // must not delete this one.
   clearCondemnedIdentity();
