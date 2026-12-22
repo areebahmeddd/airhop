@@ -18,7 +18,7 @@ import { conversationDisplayName } from "./conversation-display-name";
 import { formatTokenSummary } from "./format";
 import { messagePreviewText } from "./message-preview";
 import { messageBody } from "./message-text";
-import { scoreMatch, searchKey } from "./search-text";
+import { scoreMatch, searchKey, ZWNJ } from "./search-text";
 import { isCharacterBoundary, truncateToCodePoints } from "./utf8-budget";
 
 // Message results are capped so the results view never renders an unbounded
@@ -232,22 +232,41 @@ export function searchableMessageText(message: ChatMessage): string {
 interface Searchable {
   // Matched against. Never rendered.
   hay: string;
-  // Rendered. Same length as `hay`, so an index into one is an index into both.
+  // Rendered. The same characters as `hay` plus any zero-width non-joiner,
+  // which `displayIndex` steps over.
   display: string;
 }
 
 function searchable(text: string): Searchable {
   const display = stripIsolates(text.normalize("NFC"));
-  const hay = display.toLowerCase();
-  return { hay, display: hay.length === display.length ? display : hay };
+  const lower = display.toLowerCase();
+  return {
+    hay: searchKey(text),
+    display: lower.length === display.length ? display : lower,
+  };
 }
 
+// Where the character at `hayIndex` sits in `display`.
+function displayIndex(display: string, hayIndex: number): number {
+  let index = 0;
+  for (let seen = 0; index < display.length; index++) {
+    if (display[index] === ZWNJ) continue;
+    if (seen === hayIndex) break;
+    seen++;
+  }
+  return index;
+}
+
+// `hayIndex` and `hayLength` locate the match in `hay`; `text` is `display`.
 function buildSnippet(
   text: string,
-  matchIndex: number,
-  matchLength: number,
+  hayIndex: number,
+  hayLength: number,
 ): { snippet: string; matchStart: number; matchEnd: number } {
-  const afterMatch = matchIndex + matchLength;
+  const matchIndex = displayIndex(text, hayIndex);
+  // The match's last character, not the one after it, so a joiner that follows
+  // stays out of the highlight.
+  const afterMatch = displayIndex(text, hayIndex + hayLength - 1) + 1;
   // Each edge moves inward to a character boundary, so the window never opens
   // on half an emoji or a mark cut from its letter.
   let start = Math.max(0, matchIndex - SNIPPET_RADIUS);
@@ -258,7 +277,11 @@ function buildSnippet(
   const suffix = end < text.length ? "…" : "";
   const snippet = prefix + text.slice(start, end) + suffix;
   const matchStart = prefix.length + (matchIndex - start);
-  return { snippet, matchStart, matchEnd: matchStart + matchLength };
+  return {
+    snippet,
+    matchStart,
+    matchEnd: matchStart + (afterMatch - matchIndex),
+  };
 }
 
 export function searchChats(query: string, channels: string[]): ChatHit[] {
