@@ -136,7 +136,7 @@ function readPluralCategories() {
 const FOREIGN_SCRIPT = /[぀-ヿ㐀-䶿一-鿿가-힯ሀ-፿]/u;
 
 // The languages written in those blocks.
-const OWN_SCRIPT = new Set(["ja", "ko", "zh-Hans", "zh-Hant", "am", "ti"]);
+const OWN_SCRIPT = new Set(["am", "ja", "ko", "ti", "zh-Hans", "zh-Hant"]);
 
 function validate(code, english, translated, categories) {
   const errors = [];
