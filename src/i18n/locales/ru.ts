@@ -2426,8 +2426,6 @@ export const strings: Strings = {
   "settings.language.ur": "Урду",
   "settings.language.vi": "Вьетнамский",
   "settings.language.pseudo": "Псевдоязык",
-  "settings.language.soon": "Скоро",
-  "settings.language.soon_a11y": "{value}, скоро",
   "settings.language.set_a11y": "Установить язык: {value}",
   "settings.language.pending": "При следующем запуске",
   "settings.language.pending_a11y":

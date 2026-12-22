@@ -2320,8 +2320,6 @@ export const strings: Strings = {
   "settings.language.ur": "الأردية",
   "settings.language.vi": "الفيتنامية",
   "settings.language.pseudo": "لغة زائفة",
-  "settings.language.soon": "قريبًا",
-  "settings.language.soon_a11y": "{value}، قريبًا",
   "settings.language.set_a11y": "ضبط اللغة على {value}",
   "settings.language.pending": "عند الفتح القادم",
   "settings.language.pending_a11y":

@@ -2311,8 +2311,6 @@ export const strings: Strings = {
   "settings.language.ur": "उर्दू",
   "settings.language.vi": "भियतनामी",
   "settings.language.pseudo": "छद्म भाषा",
-  "settings.language.soon": "चाँडै आउँदै",
-  "settings.language.soon_a11y": "{value}, चाँडै आउँदै",
   "settings.language.set_a11y": "भाषा {value} बनाउनुहोस्",
   "settings.language.pending": "अर्को पटक खोल्दा",
   "settings.language.pending_a11y":

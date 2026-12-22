@@ -2314,8 +2314,6 @@ export const strings: Strings = {
   "settings.language.ur": "အူရဒူ",
   "settings.language.vi": "ဗီယက်နမ်",
   "settings.language.pseudo": "စမ်းသပ်ဘာသာစကား",
-  "settings.language.soon": "မကြာမီ လာမည်",
-  "settings.language.soon_a11y": "{value}၊ မကြာမီ လာမည်",
   "settings.language.set_a11y": "ဘာသာစကားကို {value} အဖြစ် သတ်မှတ်ပါ",
   "settings.language.pending": "နောက်တစ်ကြိမ် ဖွင့်သည့်အခါ",
   "settings.language.pending_a11y":

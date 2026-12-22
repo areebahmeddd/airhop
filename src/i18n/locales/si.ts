@@ -2354,8 +2354,6 @@ export const strings: Strings = {
   "settings.language.ur": "උර්දු",
   "settings.language.vi": "වියට්නාම්",
   "settings.language.pseudo": "පරීක්ෂණ භාෂාව",
-  "settings.language.soon": "ළඟදීම",
-  "settings.language.soon_a11y": "{value}, ළඟදීම",
   "settings.language.set_a11y": "භාෂාව {value} ලෙස සකසන්න",
   "settings.language.pending": "ඊළඟ වතාවේ විවෘත කළ විට",
   "settings.language.pending_a11y":

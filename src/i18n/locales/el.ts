@@ -2509,8 +2509,6 @@ export const strings: Strings = {
   "settings.language.ur": "Ούρντου",
   "settings.language.vi": "Βιετναμικά",
   "settings.language.pseudo": "Ψευδογλώσσα",
-  "settings.language.soon": "Σύντομα",
-  "settings.language.soon_a11y": "{value}, σύντομα",
   "settings.language.set_a11y": "Ορισμός γλώσσας: {value}",
   "settings.language.pending": "Στο επόμενο άνοιγμα",
   "settings.language.pending_a11y":

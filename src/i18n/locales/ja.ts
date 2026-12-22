@@ -2401,8 +2401,6 @@ export const strings: Strings = {
   "settings.language.ur": "ウルドゥー語",
   "settings.language.vi": "ベトナム語",
   "settings.language.pseudo": "疑似ロケール",
-  "settings.language.soon": "近日対応",
-  "settings.language.soon_a11y": "{value}、近日対応",
   "settings.language.set_a11y": "言語を{value}に設定",
   "settings.language.pending": "次回起動時",
   "settings.language.pending_a11y":

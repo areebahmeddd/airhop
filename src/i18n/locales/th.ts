@@ -2252,8 +2252,6 @@ export const strings: Strings = {
   "settings.language.ur": "อูรดู",
   "settings.language.vi": "เวียดนาม",
   "settings.language.pseudo": "ภาษาจำลอง",
-  "settings.language.soon": "เร็ว ๆ นี้",
-  "settings.language.soon_a11y": "{value}, เร็ว ๆ นี้",
   "settings.language.set_a11y": "ตั้งภาษาเป็น {value}",
   "settings.language.pending": "เมื่อเปิดครั้งถัดไป",
   "settings.language.pending_a11y": "{value}, จะมีผลเมื่อคุณเปิด Airhop ครั้งถัดไป",

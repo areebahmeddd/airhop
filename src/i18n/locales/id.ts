@@ -2434,8 +2434,6 @@ export const strings: Strings = {
   "settings.language.ur": "Urdu",
   "settings.language.vi": "Vietnam",
   "settings.language.pseudo": "Pseudolokal",
-  "settings.language.soon": "Segera hadir",
-  "settings.language.soon_a11y": "{value}, segera hadir",
   "settings.language.set_a11y": "Setel bahasa ke {value}",
   "settings.language.pending": "Saat dibuka berikutnya",
   "settings.language.pending_a11y":

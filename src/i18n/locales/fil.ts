@@ -2480,8 +2480,6 @@ export const strings: Strings = {
   "settings.language.ur": "Urdu",
   "settings.language.vi": "Vietnamese",
   "settings.language.pseudo": "Pseudolocale",
-  "settings.language.soon": "Malapit nang dumating",
-  "settings.language.soon_a11y": "{value}, malapit nang dumating",
   "settings.language.set_a11y": "Itakda ang wika sa {value}",
   "settings.language.pending": "Sa susunod na pagbukas",
   "settings.language.pending_a11y":

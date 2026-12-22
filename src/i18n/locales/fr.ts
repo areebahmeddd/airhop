@@ -2472,8 +2472,6 @@ export const strings: Strings = {
   "settings.language.ur": "Ourdou",
   "settings.language.vi": "Vietnamien",
   "settings.language.pseudo": "Pseudo-langue",
-  "settings.language.soon": "Bientôt disponible",
-  "settings.language.soon_a11y": "{value}, bientôt disponible",
   "settings.language.set_a11y": "Régler la langue sur {value}",
   "settings.language.pending": "À la prochaine ouverture",
   "settings.language.pending_a11y":

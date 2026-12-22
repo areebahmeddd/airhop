@@ -2322,8 +2322,6 @@ export const strings: Strings = {
   "settings.language.ur": "उर्दू",
   "settings.language.vi": "वियतनामी",
   "settings.language.pseudo": "छद्म लोकेल",
-  "settings.language.soon": "जल्द आ रहा है",
-  "settings.language.soon_a11y": "{value}, जल्द आ रहा है",
   "settings.language.set_a11y": "भाषा {value} पर सेट करें",
   "settings.language.pending": "अगली बार खोलने पर",
   "settings.language.pending_a11y": "{value}, अगली बार Airhop खोलने पर लागू होगी",

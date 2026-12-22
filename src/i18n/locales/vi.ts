@@ -2402,8 +2402,6 @@ export const strings: Strings = {
   "settings.language.ur": "Tiếng Urdu",
   "settings.language.vi": "Tiếng Việt",
   "settings.language.pseudo": "Ngôn ngữ giả lập",
-  "settings.language.soon": "Sắp có",
-  "settings.language.soon_a11y": "{value}, sắp có",
   "settings.language.set_a11y": "Đặt ngôn ngữ thành {value}",
   "settings.language.pending": "Vào lần mở tới",
   "settings.language.pending_a11y":

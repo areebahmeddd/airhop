@@ -2440,8 +2440,6 @@ export const strings: Strings = {
   "settings.language.ur": "ئوردوو",
   "settings.language.vi": "ڤیەتنامی",
   "settings.language.pseudo": "زمانی تاقیکاری",
-  "settings.language.soon": "بەم زووانە",
-  "settings.language.soon_a11y": "{value}، بەم زووانە",
   "settings.language.set_a11y": "دانانی زمان بە {value}",
   "settings.language.pending": "لە کردنەوەی داهاتوودا",
   "settings.language.pending_a11y":

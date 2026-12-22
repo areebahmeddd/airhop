@@ -2411,8 +2411,6 @@ export const strings: Strings = {
   "settings.language.ur": "Urduca",
   "settings.language.vi": "Vietnamca",
   "settings.language.pseudo": "Sözde yerel ayar",
-  "settings.language.soon": "Yakında",
-  "settings.language.soon_a11y": "{value}, yakında",
   "settings.language.set_a11y": "Dili {value} yap",
   "settings.language.pending": "Bir sonraki açılışta",
   "settings.language.pending_a11y":

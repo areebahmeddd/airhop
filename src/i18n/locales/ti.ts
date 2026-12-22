@@ -2266,8 +2266,6 @@ export const strings: Strings = {
   "settings.language.ur": "ኡርዱ",
   "settings.language.vi": "ቬትናምኛ",
   "settings.language.pseudo": "ናይ ፈተነ ቋንቋ",
-  "settings.language.soon": "ቀልጢፉ ይመጽእ",
-  "settings.language.soon_a11y": "{value}፣ ቀልጢፉ ይመጽእ",
   "settings.language.set_a11y": "ቋንቋ ናብ {value} ቀይር",
   "settings.language.pending": "ኣብ ዝቕጽል ምኽፋት",
   "settings.language.pending_a11y": "{value}፣ Airhop ኣብ ዝቕጽል እትኸፍትዎ ይሰርሕ",

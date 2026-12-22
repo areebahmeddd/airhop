@@ -2476,8 +2476,6 @@ export const strings: Strings = {
   "settings.language.ur": "Afaan Urdu",
   "settings.language.vi": "Afaan Veetinam",
   "settings.language.pseudo": "Afaan yaalii",
-  "settings.language.soon": "Dhiyootti dhufa",
-  "settings.language.soon_a11y": "{value}, dhiyootti dhufa",
   "settings.language.set_a11y": "Afaan {value} godhi",
   "settings.language.pending": "Yeroo itti aanu banamu",
   "settings.language.pending_a11y":

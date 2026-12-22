@@ -49,7 +49,7 @@ const filipino: Rule = (i) => {
 // language says "million" rather than the digits.
 const frenchLike: Rule = (i) => {
   if (i === 0 || i === 1) return "one";
-  if (i !== 0 && i % 1_000_000 === 0) return "many";
+  if (i % 1_000_000 === 0) return "many";
   return "other";
 };
 
@@ -95,10 +95,8 @@ const arabic: Rule = (i) => {
 
 // ---- The table ----
 //
-// Every language Airhop declares: the rule is a fact about the language, so a
-// catalog landing never touches this file. `plurals.test.ts` asserts every code
-// in LANGUAGES appears here.
-const RULES = {
+// Typed by code, so a language without a rule does not compile.
+const RULES: Record<LanguageCode, Rule> = {
   am: oneIsZeroOrOne,
   ar: arabic,
   as: oneIsZeroOrOne,
@@ -135,8 +133,8 @@ const RULES = {
   nl: oneIsOne,
   om: oneIsOne,
   or: oneIsOne,
-  pl: polish,
   pa: oneIsZeroOrOne,
+  pl: polish,
   ps: oneIsOne,
   "pt-BR": frenchLike,
   "pt-PT": spanishLike,
@@ -157,7 +155,7 @@ const RULES = {
   "zh-Hant": otherOnly,
   // The pseudolocale derives from English, so it plurals like English.
   "qps-ploc": oneIsOne,
-} satisfies Record<string, Rule>;
+};
 
 // The categories a language actually uses.
 //
@@ -171,7 +169,7 @@ const RULES = {
  * `scripts/i18n-build-locale.js` reads it by name. The app never imports it:
  * selection runs on the rules above.
  */
-export const PLURAL_CATEGORIES: Record<string, PluralCategory[]> = {
+export const PLURAL_CATEGORIES: Record<LanguageCode, PluralCategory[]> = {
   am: ["one", "other"],
   ar: ["zero", "one", "two", "few", "many", "other"],
   as: ["one", "other"],
@@ -206,8 +204,8 @@ export const PLURAL_CATEGORIES: Record<string, PluralCategory[]> = {
   nl: ["one", "other"],
   om: ["one", "other"],
   or: ["one", "other"],
-  pl: ["one", "few", "many", "other"],
   pa: ["one", "other"],
+  pl: ["one", "few", "many", "other"],
   ps: ["one", "other"],
   "pt-BR": ["one", "many", "other"],
   "pt-PT": ["one", "many", "other"],
@@ -238,10 +236,5 @@ export function selectPlural(
   count: number,
 ): PluralCategory {
   if (!Number.isInteger(count)) return "other";
-  const rule: Rule | undefined = RULES[language];
-  // Unreachable while the test above holds. `other` instead of a throw
-  // because a wrong plural is a cosmetic bug and a crash in the middle of a
-  // message list is not.
-  if (rule === undefined) return "other";
-  return rule(Math.abs(count));
+  return RULES[language](Math.abs(count));
 }

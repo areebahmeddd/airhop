@@ -2250,8 +2250,6 @@ export const strings: Strings = {
   "settings.language.ur": "乌尔都语",
   "settings.language.vi": "越南语",
   "settings.language.pseudo": "伪语言环境",
-  "settings.language.soon": "即将推出",
-  "settings.language.soon_a11y": "{value}，即将推出",
   "settings.language.set_a11y": "把语言设为 {value}",
   "settings.language.pending": "下次打开时生效",
   "settings.language.pending_a11y": "{value}，将在你下次打开 Airhop 时生效",

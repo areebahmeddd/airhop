@@ -2367,8 +2367,6 @@ export const strings: Strings = {
   "settings.language.ur": "우르두어",
   "settings.language.vi": "베트남어",
   "settings.language.pseudo": "의사 로캘",
-  "settings.language.soon": "곧 제공",
-  "settings.language.soon_a11y": "{value}, 곧 제공",
   "settings.language.set_a11y": "언어를 {value}(으)로 설정",
   "settings.language.pending": "다음에 열 때 적용",
   "settings.language.pending_a11y": "{value}, 다음에 Airhop을 열 때 적용됩니다",

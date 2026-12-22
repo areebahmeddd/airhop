@@ -2388,8 +2388,6 @@ export const strings: Strings = {
   "settings.language.ur": "اردو",
   "settings.language.vi": "ویتنامی",
   "settings.language.pseudo": "زبان آزمایشی",
-  "settings.language.soon": "به‌زودی",
-  "settings.language.soon_a11y": "{value}، به‌زودی",
   "settings.language.set_a11y": "زبان روی {value} تنظیم شود",
   "settings.language.pending": "در باز شدن بعدی",
   "settings.language.pending_a11y":

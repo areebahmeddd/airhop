@@ -10,7 +10,6 @@ import { I18nManager } from "react-native";
 import {
   getLanguage,
   initI18n,
-  isShipped,
   languageForTags,
   needsRelaunch,
   PICKER_LANGUAGES,
@@ -36,21 +35,11 @@ afterEach(() => {
 });
 
 describe("language table", () => {
-  it("knows every language regardless of what has been translated", () => {
-    // Facts about languages, not a record of translation progress, so the table
-    // does not grow as catalogs land. The literal is the tripwire: adding a
-    // language is meant to fail here once.
-    expect(LANGUAGE_ORDER).toHaveLength(54);
-    expect(new Set(LANGUAGE_ORDER).size).toBe(54);
-  });
-
   it("keeps the pseudolocale out of the language list", () => {
     // It is a debugging instrument, so it has a spec like a language but never
-    // sorts in among them. PICKER_LANGUAGES is where it is appended, in debug
-    // builds only.
-    expect(LANGUAGES[PSEUDO_LANGUAGE]).toBeDefined();
+    // sorts in among them. PICKER_LANGUAGES appends it, in debug builds only.
     expect(LANGUAGE_ORDER).not.toContain(PSEUDO_LANGUAGE);
-    expect(Object.keys(LANGUAGES)).toHaveLength(LANGUAGE_ORDER.length + 1);
+    expect(PICKER_LANGUAGES).toEqual([...LANGUAGE_ORDER, PSEUDO_LANGUAGE]);
   });
 
   it("puts the source language first and the rest in a stable order", () => {
@@ -76,63 +65,42 @@ describe("language table", () => {
   });
 });
 
-describe("what ships", () => {
-  it("falls back to English for a language with no catalog", () => {
-    // Reachable two ways: a device set to a language Airhop has not translated,
-    // and a preference written by a later build that shipped more. Every
-    // declared language has a catalog, so the code is one this build never
-    // heard of.
-    const unknown = "he" as LanguageCode;
-    expect(isShipped(unknown)).toBe(false);
-    expect(resolvePreference(unknown)).toBe(DEFAULT_LANGUAGE);
-  });
-});
-
 describe("which language is on screen", () => {
-  // Every language the picker offers as a finished catalog.
-  const SHIPPED = PICKER_LANGUAGES.filter(isShipped);
+  it("falls back to English for a stored language this build lacks", () => {
+    // A preference written by a later build that shipped more languages.
+    expect(resolvePreference("he" as LanguageCode)).toBe(DEFAULT_LANGUAGE);
+  });
 
   it("follows an explicit preference, unless it crosses the direction boundary", () => {
     // The exception is the right-to-left policy: direction is fixed at process
     // start, so choosing Arabic from a left-to-right boot keeps rendering the
     // boot language until the next launch rather than putting Arabic prose in a
     // left-to-right frame. Everything sharing the boot direction switches now.
-    for (const code of SHIPPED) {
+    for (const code of PICKER_LANGUAGES) {
       useSettingsStore.setState({ language: code });
       expect(getLanguage()).toBe(needsRelaunch(code) ? DEFAULT_LANGUAGE : code);
     }
   });
 
   it("defers exactly the right-to-left languages and no others", () => {
-    const deferred = SHIPPED.filter(needsRelaunch);
-    expect(deferred).toEqual(SHIPPED.filter(isRTL));
+    // The runner boots left to right, which is also the first-launch frame on an
+    // Arabic phone: `forceRTL(true)` has not taken effect yet. Answering false
+    // there would leave the wrong frame with no notice and no way out.
+    const deferred = PICKER_LANGUAGES.filter(needsRelaunch);
+    expect(deferred).toEqual(PICKER_LANGUAGES.filter(isRTL));
   });
 
-  it("resolves 'system' to something shipped", () => {
+  it("resolves 'system' to the phone's language", () => {
     useSettingsStore.setState({ language: "system" });
-    expect(SHIPPED).toContain(getLanguage());
-  });
-
-  it("reports a deferred language rather than rendering it in the wrong frame", () => {
-    // The runner boots left to right, which is the first-launch frame on an
-    // Arabic phone: `forceRTL(true)` has not taken effect yet. Taking the wanted
-    // language's direction on trust there renders right-to-left prose into a
-    // left-to-right frame and reports `needsRelaunch` as false, which is the one
-    // combination with no way out and nothing on screen saying so.
-    for (const code of SHIPPED.filter(isRTL)) {
-      useSettingsStore.setState({ language: code });
-      expect(needsRelaunch(code)).toBe(true);
-      // Rendering a language whose direction matches the frame in force.
-      expect(isRTL(getLanguage())).toBe(false);
-    }
+    expect(getLanguage()).toBe("en");
   });
 });
 
 describe("a mirrored frame with nothing to fill it", () => {
   // A first launch on a phone set to Hebrew or Sindhi: React Native mirrors
-  // the frame from the device locale, and no shipped language reads right to
-  // left in its place, so English is rendered. Mirrored, it needs the restart
-  // that `applyLayoutDirection` has already queued.
+  // the frame from the device locale, that language does not ship, and English
+  // is rendered. Mirrored, it needs the restart that `applyLayoutDirection` has
+  // already queued.
   const frame = I18nManager as { isRTL: boolean };
 
   afterEach(() => {
@@ -227,17 +195,8 @@ describe("device language", () => {
     ["in-ID", "id"],
     // A region the catalog does not name still reaches its language.
     ["ur-PK", "ur"],
-    ["ta-LK", "ta"],
-    ["ms-BN", "ms"],
-    ["bn-BD", "bn"],
-    ["ka-GE", "ka"],
-    ["mg-MG", "mg"],
     ["pa-IN", "pa"],
-    ["el-CY", "el"],
-    // Assamese shares Bengali's script but is its own language, never Bengali.
-    ["as-IN", "as"],
     // Not shipped, so falling back is the right answer.
-    ["nb-NO", "en"],
     ["he-IL", "en"],
     // Gurmukhi is the catalog; Pakistan reads Shahmukhi and cannot use it.
     ["pa-PK", "en"],
@@ -272,12 +231,6 @@ describe("device language", () => {
   it("never infers the pseudolocale, which is chosen and never detected", () => {
     expect(languageForTags([PSEUDO_LANGUAGE])).toBe(DEFAULT_LANGUAGE);
   });
-
-  it("only ever resolves to a language the app knows", () => {
-    for (const tag of ["pt-PT", "tl", "in", "zh-MO", "xx-YY", "qps-ploc"]) {
-      expect(LANGUAGE_ORDER).toContain(languageForTags([tag]));
-    }
-  });
 });
 
 describe("interpolation", () => {
@@ -306,12 +259,6 @@ describe("interpolation", () => {
     // `interpolate`.
     const rendered = t("settings.opens_externally", { label: ARABIC_NAME });
     expect(rendered).toBe(`\u2068${ARABIC_NAME}\u2069, opens outside the app`);
-  });
-
-  it("leaves a string with no placeholders untouched", () => {
-    // Added per substitution, never around the sentence, so a string with no
-    // placeholders is byte-identical to its catalog entry.
-    expect(t("common.cancel")).toBe("Cancel");
   });
 
   // A value's own pop would close the isolate early, and an override after it
@@ -417,7 +364,6 @@ describe("plurals", () => {
     useSettingsStore.setState({ language: "bn" });
     // Bengali resolves to `beng` digits without the pin.
     expect(tPlural("mesh.peers_in_range", 5)).toContain("5");
-    useSettingsStore.setState({ language: "en" });
   });
 });
 

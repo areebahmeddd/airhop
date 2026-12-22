@@ -2494,8 +2494,6 @@ export const strings: Strings = {
   "settings.language.ur": "Ordo",
   "settings.language.vi": "Vietnamiana",
   "settings.language.pseudo": "Pseudolokaly",
-  "settings.language.soon": "Ho avy tsy ho ela",
-  "settings.language.soon_a11y": "{value}, ho avy tsy ho ela",
   "settings.language.set_a11y": "Ataovy {value} ny fiteny",
   "settings.language.pending": "Amin'ny fanokafana manaraka",
   "settings.language.pending_a11y":

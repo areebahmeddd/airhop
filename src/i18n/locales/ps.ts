@@ -2393,8 +2393,6 @@ export const strings: Strings = {
   "settings.language.ur": "اردو",
   "settings.language.vi": "وېتنامي",
   "settings.language.pseudo": "ازمېښتي ژبه",
-  "settings.language.soon": "ژر راځي",
-  "settings.language.soon_a11y": "{value}، ژر راځي",
   "settings.language.set_a11y": "ژبه {value} ته واړوئ",
   "settings.language.pending": "په راتلونکي پرانیستو",
   "settings.language.pending_a11y":

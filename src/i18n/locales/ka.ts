@@ -2415,8 +2415,6 @@ export const strings: Strings = {
   "settings.language.ur": "ურდუ",
   "settings.language.vi": "ვიეტნამური",
   "settings.language.pseudo": "ფსევდოლოკალი",
-  "settings.language.soon": "მალე",
-  "settings.language.soon_a11y": "{value}, მალე",
   "settings.language.set_a11y": "ენის დაყენება {value}-ზე",
   "settings.language.pending": "შემდეგი გახსნისას",
   "settings.language.pending_a11y":

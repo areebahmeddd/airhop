@@ -2380,8 +2380,6 @@ export const strings: Strings = {
   "settings.language.ur": "Oudou",
   "settings.language.vi": "Vyetnamyen",
   "settings.language.pseudo": "Pseudo-lang",
-  "settings.language.soon": "Talè konsa",
-  "settings.language.soon_a11y": "{value}, talè konsa",
   "settings.language.set_a11y": "Mete lang lan sou {value}",
   "settings.language.pending": "Pwochen fwa ou louvri",
   "settings.language.pending_a11y":

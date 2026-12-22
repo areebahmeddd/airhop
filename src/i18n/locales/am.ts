@@ -2253,8 +2253,6 @@ export const strings: Strings = {
   "settings.language.ur": "ኡርዱ",
   "settings.language.vi": "ቬትናምኛ",
   "settings.language.pseudo": "ሙከራ ቋንቋ",
-  "settings.language.soon": "በቅርቡ ይመጣል",
-  "settings.language.soon_a11y": "{value}፣ በቅርቡ ይመጣል",
   "settings.language.set_a11y": "ቋንቋን ወደ {value} አዘጋጅ",
   "settings.language.pending": "በሚቀጥለው ክፍት ጊዜ",
   "settings.language.pending_a11y": "{value}፣ በሚቀጥለው ጊዜ Airhop ን ስትከፍት ይሠራል",

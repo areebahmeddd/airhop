@@ -2413,8 +2413,6 @@ export const strings: Strings = {
   "settings.language.ur": "உருது",
   "settings.language.vi": "வியட்நாமியம்",
   "settings.language.pseudo": "போலி மொழி",
-  "settings.language.soon": "விரைவில் வருகிறது",
-  "settings.language.soon_a11y": "{value}, விரைவில் வருகிறது",
   "settings.language.set_a11y": "மொழியை {value} ஆக அமை",
   "settings.language.pending": "அடுத்த முறை திறக்கும்போது",
   "settings.language.pending_a11y":

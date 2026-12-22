@@ -2431,8 +2431,6 @@ export const strings: Strings = {
   "settings.language.ur": "Urdanci",
   "settings.language.vi": "Harshen Biyetinam",
   "settings.language.pseudo": "Harshen gwaji",
-  "settings.language.soon": "Yana nan tafe",
-  "settings.language.soon_a11y": "{value}, yana nan tafe",
   "settings.language.set_a11y": "Saita harshe zuwa {value}",
   "settings.language.pending": "A buɗewa ta gaba",
   "settings.language.pending_a11y":

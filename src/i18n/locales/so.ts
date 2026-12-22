@@ -2472,8 +2472,6 @@ export const strings: Strings = {
   "settings.language.ur": "Urduu",
   "settings.language.vi": "Fiitnaamays",
   "settings.language.pseudo": "Luqad tijaabo ah",
-  "settings.language.soon": "Dhowaan",
-  "settings.language.soon_a11y": "{value}, dhowaan",
   "settings.language.set_a11y": "Luqadda ka dhig {value}",
   "settings.language.pending": "Furitaanka xiga",
   "settings.language.pending_a11y":

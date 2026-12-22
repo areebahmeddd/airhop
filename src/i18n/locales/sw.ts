@@ -2445,8 +2445,6 @@ export const strings: Strings = {
   "settings.language.ur": "Kiurdu",
   "settings.language.vi": "Kivietnamu",
   "settings.language.pseudo": "Lugha bandia",
-  "settings.language.soon": "Inakuja hivi karibuni",
-  "settings.language.soon_a11y": "{value}, inakuja hivi karibuni",
   "settings.language.set_a11y": "Weka lugha kuwa {value}",
   "settings.language.pending": "Wakati wa kufungua tena",
   "settings.language.pending_a11y":

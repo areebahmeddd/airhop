@@ -2224,8 +2224,6 @@ export const strings: Strings = {
   "settings.language.ur": "ອູຣດູ",
   "settings.language.vi": "ຫວຽດນາມ",
   "settings.language.pseudo": "ພາສາທົດສອບ",
-  "settings.language.soon": "ມີໄວໆນີ້",
-  "settings.language.soon_a11y": "{value}, ມີໄວໆນີ້",
   "settings.language.set_a11y": "ຕັ້ງພາສາເປັນ {value}",
   "settings.language.pending": "ເມື່ອເປີດຄັ້ງຕໍ່ໄປ",
   "settings.language.pending_a11y": "{value}, ມີຜົນເມື່ອທ່ານເປີດ Airhop ຄັ້ງຕໍ່ໄປ",

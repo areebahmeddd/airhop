@@ -1,10 +1,8 @@
 // The languages Airhop ships.
 //
 // This table is facts about a language: what it calls itself, which way it
-// reads, what script it is written in. None of that depends on a translation
-// existing, so the gate lives elsewhere: `CATALOGS` in `index.ts` maps a code to
-// a compiled `Locale`, and a language is selectable only if it has an entry
-// there.
+// reads, what script it is written in. The catalogs are mapped in `index.ts`,
+// where a code listed here without one does not compile.
 //
 // The set and its metadata match `landing/src/i18n/languages.ts`, so the two
 // surfaces name, order and spell the same languages.
@@ -76,29 +74,29 @@ export type LanguageCode =
 // whether the glyphs exist on the device, how tall a line has to be, and whether
 // a line can break at a space.
 export type ScriptClass =
-  | "latin"
-  | "cyrillic"
   | "arabic"
-  | "devanagari"
-  | "han"
-  | "japanese"
-  | "hangul"
-  | "thai"
-  | "myanmar"
-  | "ethiopic"
-  | "tamil"
   | "bengali"
-  | "gurmukhi"
-  | "sinhala"
-  | "khmer"
-  | "lao"
+  | "cyrillic"
+  | "devanagari"
+  | "ethiopic"
+  | "georgian"
   | "greek"
   | "gujarati"
-  | "odia"
-  | "telugu"
+  | "gurmukhi"
+  | "han"
+  | "hangul"
+  | "japanese"
   | "kannada"
+  | "khmer"
+  | "lao"
+  | "latin"
   | "malayalam"
-  | "georgian";
+  | "myanmar"
+  | "odia"
+  | "sinhala"
+  | "tamil"
+  | "telugu"
+  | "thai";
 
 export interface LanguageSpec {
   code: LanguageCode;

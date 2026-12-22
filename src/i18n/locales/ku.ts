@@ -2422,8 +2422,6 @@ export const strings: Strings = {
   "settings.language.ur": "Urdûyî",
   "settings.language.vi": "Viyetnamî",
   "settings.language.pseudo": "Zimanê ceribandinê",
-  "settings.language.soon": "Di nêzîk de tê",
-  "settings.language.soon_a11y": "{value}, di nêzîk de tê",
   "settings.language.set_a11y": "Ziman bike {value}",
   "settings.language.pending": "Di vekirina din de",
   "settings.language.pending_a11y":

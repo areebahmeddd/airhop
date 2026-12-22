@@ -86,11 +86,10 @@ export { upperCase } from "./upper-case";
 
 // ---- The catalogs ----
 //
-// Adding a language is one line here plus its file. The value is a `Locale`,
-// derived from `en.ts`, so a catalog missing a key does not compile: no coverage
-// threshold, no partial state, no runtime fallback.
-const REAL: Partial<Record<LanguageCode, Locale>> = {
-  en,
+// Adding a language is one line here plus its file. A language without a
+// catalog does not compile, and neither does a catalog missing a key: no
+// coverage threshold, no partial state, no runtime fallback.
+const REAL: Record<Exclude<LanguageCode, typeof PSEUDO_LANGUAGE>, Locale> = {
   am,
   ar,
   as,
@@ -98,6 +97,7 @@ const REAL: Partial<Record<LanguageCode, Locale>> = {
   ckb,
   de,
   el,
+  en,
   es,
   fa,
   fil,
@@ -157,7 +157,8 @@ export const PICKER_LANGUAGES: LanguageCode[] = __DEV__
   ? [...LANGUAGE_ORDER, PSEUDO_LANGUAGE]
   : LANGUAGE_ORDER;
 
-export function isShipped(code: LanguageCode): boolean {
+// False for a stored preference this build has no catalog for.
+function isShipped(code: LanguageCode): boolean {
   return CATALOGS[code] !== undefined;
 }
 
@@ -170,14 +171,14 @@ function catalogFor(code: LanguageCode): Locale {
 // What "system" means: the first of the phone's preferred languages that has a
 // catalog, sampled once and re-sampled on the foreground edge.
 
-// Retired codes a device still reports: `tl` for Filipino on Android, `in` the
-// legacy Java Indonesian. `kmr` is Kurmanji's ISO 639-3 code, which CLDR folds
+// Retired codes a device still reports: `in`, Java's legacy Indonesian, and `tl`
+// for Filipino on Android. `kmr` is Kurmanji's ISO 639-3 code, which CLDR folds
 // into `ku`. Chinese and Portuguese stay out of it, since both have two
 // variants and resolve below rather than through one alias.
 const LANGUAGE_ALIASES: Record<string, LanguageCode> = {
-  tl: "fil",
   in: "id",
   kmr: "ku",
+  tl: "fil",
 };
 
 // The first of the phone's preferred languages that ships, the way both OSes
@@ -186,7 +187,7 @@ const LANGUAGE_ALIASES: Record<string, LanguageCode> = {
 export function languageForTags(tags: readonly string[]): LanguageCode {
   for (const tag of tags) {
     const code = matchTag(tag);
-    if (code !== null && isShipped(code)) return code;
+    if (code !== null) return code;
   }
   return DEFAULT_LANGUAGE;
 }
@@ -301,8 +302,8 @@ export type LanguagePreference = LanguageCode | "system";
 // What a preference means right now, before the direction rule is applied.
 export function resolvePreference(pref: LanguagePreference): LanguageCode {
   const code = pref === "system" ? getDeviceLanguage() : pref;
-  // A device language, or a preference written by a build that shipped more
-  // languages than this one, may name a code with no catalog.
+  // A preference written by a build that shipped more languages than this one
+  // may name a code with no catalog.
   return isShipped(code) ? code : DEFAULT_LANGUAGE;
 }
 
@@ -494,10 +495,9 @@ export function isPluralKey(key: string): key is PluralKey {
 // number the app renders.
 //
 // The grouping is the useful half: Hindi, Punjabi and Tamil group by lakh,
-// Georgian by thin space. The digits are not, because `utils/format.ts` pins
-// machine data to Latin and `catalog.test.ts` forbids a catalog its own
-// numerals; a locale-native digit here would be the one source of a second digit
-// system in one sentence.
+// Georgian by thin space. Native digits would put a second digit system in one
+// sentence, since `utils/format.ts` pins machine data to Latin and
+// `catalog.test.ts` forbids a catalog its own numerals.
 //
 // Requested through the BCP-47 extension rather than the `numberingSystem`
 // option, for the reason `latinLocale()` gives: Hermes ships a partial Intl, and
