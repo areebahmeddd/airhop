@@ -12,6 +12,7 @@ FEATURES
 - Live video to one contact or everyone nearby
 - Bulletin boards for local announcements
 - Cashu ecash payments
+- Apple Watch app: unread count on your watch face, and panic wipe for your phone
 
 WORKS WITH BITCHAT
 
