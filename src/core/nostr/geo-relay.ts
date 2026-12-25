@@ -75,16 +75,17 @@ export function parseRelaysCsv(csv: string): RelayEntry[] {
   return entries;
 }
 
-// bitchat's four built-in relays, matched host for host: widely reachable and
-// reliable carriers of NIP-59 gift-wraps. One literal for the two roles below,
+// bitchat's four built-in relays, matched host for host: reachable over Tor
+// (some large relays refuse exit nodes), and they hand back the NIP-59
+// gift-wraps they accept (some hide them). One literal for the two roles below,
 // so an edit cannot land on only one of them.
 //
 // Alphabetical, the order Settings lists them in: every client opens all four
 // wherever it is, and nearestRelays re-sorts by the query point anyway.
 const WELL_KNOWN_RELAYS: RelayEntry[] = [
-  { url: "wss://nos.lol", lat: 40.7128, lng: -74.006 },
-  { url: "wss://offchain.pub", lat: 51.5074, lng: -0.1278 },
-  { url: "wss://relay.damus.io", lat: 37.7749, lng: -122.4194 },
+  { url: "wss://nostr.bitcoiner.social", lat: 47.6743, lng: -117.112 },
+  { url: "wss://nostr.data.haus", lat: 50.4754, lng: 12.3683 },
+  { url: "wss://relay.ditto.pub", lat: 40.7357, lng: -74.1724 },
   { url: "wss://relay.primal.net", lat: 40.7128, lng: -74.006 },
 ];
 

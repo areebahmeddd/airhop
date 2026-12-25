@@ -132,9 +132,9 @@ describe("NostrClient relay targeting", () => {
   test("a publish with no relay list goes to the default DM pool", async () => {
     const client = open();
     expect(client.activeRelays).toEqual([
-      "wss://nos.lol",
-      "wss://offchain.pub",
-      "wss://relay.damus.io",
+      "wss://nostr.bitcoiner.social",
+      "wss://nostr.data.haus",
+      "wss://relay.ditto.pub",
       "wss://relay.primal.net",
     ]);
 
